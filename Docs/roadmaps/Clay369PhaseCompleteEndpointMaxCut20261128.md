@@ -4030,3 +4030,42 @@ NEXT multi-lane construction cut:
 (5) BSD choose original selected L-jet and arithmetic curve and prove their exact glue, rather than generic signed measures.
 (6) YM complete source native --safe then 4D OS/Wilson continuum mass gap.
 (7) RH same-xi global zero exclusion beyond reflection or acceptance metadata.
+
+
+## Section 67 — compiler-first source audit and exact PNP encoded-work weld (2026-11-29)
+
+**Scope**: This cut STOPPED adding speculative Fourier/Proj theorem layers while native Lean/Agda are unavailable. It inspected exact GitHub owner source and checked locally for Lean/Lake/Agda executables; none are installed in this execution container. This is a source-correctness and executable-semantics cut, NOT native proof acceptance. Existing owner heads at start: PNP #119 82f0019279173e2376192ba52b89542a204d0541, NS #123 ae4b82419b97ec596c7a4d61ff29230c089a1864, Hodge #124 ddec953b1211314d812b20d3ad154cab9e33f3f0. The full Clay endpoint questions remain OPEN.
+
+### Concrete PNP source and proof continuation
+
+Owner #119 new Welds/PNPOriginalEncodedEvaluationWorkWeldExact.lean at 97124a95ff658b18af9cb2715f17a68e38058ebe; native root Welds/PNPSection67EncodedEvaluationWorkAcceptanceExact.lean at 68dba39bf95ae2243a201f705d871e63c467676a.
+
+- Reuses the ORIGINAL finite CNF syntax, original unary List Bool serialization, Section66 actual decodeCNF_encode, and the exact Section61/62 full vs early evaluator counts; no new formula oracle and no new machine semantics.
+- full_eval_visits_le_encoded_bits proves that the one existing fully traversing source interpreter's clause+literal count is bounded by the ACTUAL encoded bits. Its first premise is the Section66 mathematical source-length bound, not an empirical timing guess.
+- early_eval_visits_le_encoded_bits uses the source early≤full countercontrol, so the same encoded input bounds the adaptive evaluator as well.
+- original_encoded_sat_decision_weld ties canonical bitstream decoding to the original SAT correctness theorem for concrete signed clauses. original_encoding_early_full_semantics ties both existing evaluator truth values to the same canonical roundtrip.
+- **All are UPPER bounds for two specific AST evaluators**, not the lower bounds needed for P≠NP. Parsing costs, direct Turing-machine time, shared subcomputations, advice/circuits, memoization and all alternate SAT algorithms remain outside this local theorem. Never claim unrestricted computational separation.
+
+### Executed finite falsification controls
+
+An independent exact Python model closely matching original Lean decodeCNFFuel/readUnary/decodeClauseFuel and the chosen fuel budget was executed locally:
+- 7,824 canonical source CNF formulas over n=0..4, all round-tripped;
+- 103,592 assignment-level truth and early-versus-full-visit comparisons;
+- exhaustive input bitstrings of lengths 0..12 over n=0..3, 530 accepted and 32,234 rejected; every accepted stream re-encoded to the IDENTICAL bytes.
+ALL checked assertions PASS. **This is NOT a proof that the original Lean source elaborates.** The test model is committed as scripts/check_clay_section67_parser_work_contract.py at 104f1cd2c6773f9dbe6f238be21fe0de5c00a892; the local executed version was equivalent in semantics, and the exact committed file itself was not invoked from its remote checkout. This distinction matters for receipts.
+
+The most significant remaining PNP proof after the canonical inverse is **parser soundness/canonicality on arbitrary accepted bitstrings** inside Lean, not only bounded Python exhaustive fixtures: if decodeCNF n bits = some φ, prove encodeCNF φ = bits. Then connect source input bits to faithful uniform machine transitions with explicit program size, step count, parsing, workspace, sharing/branching and demand-aware observational cost. Universal unrestricted P≠NP or P=NP endpoint still open.
+
+### Why native verification is P0
+
+The growing sections 55–67 depend on precise Mathlib tactic names, grading APIs and recursive Lean termination/proof normalization, and absence of sorry is NOT sufficient. Source inspection alone cannot certify any theorem. Demand native acceptance of Section55–67 owner heads before more consumer imports are added. In order: (1) compile imported dependency graph at exact pinned PR heads, (2) check each selected root and #print axioms output, (3) fix errors in the original mathematical owners, (4) run independent pinned RH admission, (5) reconcile theorem statements with original universal Clay endpoints. No GitHub CI as substitute for local owner's run. The runner itself refuses dirty checkouts, wrong branches, unpinned HEAD, missing files and untrusted axiom output.
+
+### Remaining five lanes unchanged
+
+- **NS #123** original Galerkin selected limit, complex raw pressure and convection, Fourier distribution tests and energy bounds are SOURCE-WRITTEN. Need native compilation, actual physical torus Fourier transform / smooth test identification, full spacetime weak identity and Parseval energy, then independent cutoff-uniform global critical regularity or concrete admissible counterexample.
+- **Hodge #124** cone homogeneous quotient with saturation, coordinate-power torsion and degree-balanced expression values is SOURCE-WRITTEN. Need native compilation, actual graded degree-zero localized ring, transition maps and scheme gluing at all boundary coordinates, proper cycle multiplicity/cohomology; universal Hodge across all varieties still unproved.
+- **BSD #124** original signed real Mellin and 2-Selmer/Sha-source donors do not yet provide selected normalized complex modular L-jet, exact arithmetic rank plus all-prime Sha; true BSD theorem unproved.
+- **YM #1536** original CMP102 scalar proof does not imply four-dimensional reflection-positive OS Yang–Mills measure or full Wilson mass gap, even if Agda --safe passes.
+- **RH #121/#108** xi conjugation/reflection and original source admission are not a global off-line zero-exclusion argument.
+
+**Acceptance campaign**: central runner scripts/check_clay_section36_native_campaign.py commit 717ab4aedafb70c40898d1d09de52b33bd1743db, schema Clay67NativeAcceptanceV1, with exactly 85 DISTINCT owner native root entries plus one separate RH source admission = **86 gates**. Fail-closed test source scripts/test_clay_section37_native_campaign_fail_closed.py commit 870729368f3590d7de08ee0fc33420f2c00d5320. Native 86-gate campaign has NOT been run. Static path uniqueness and source heads were checked. No universal Clay theorem solved or native-accepted in this Section67 cut.
