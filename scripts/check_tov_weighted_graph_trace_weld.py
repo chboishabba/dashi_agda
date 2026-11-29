@@ -1,8 +1,8 @@
 """W3.6 conditional degenerate graph-domain trace for original TOV wall.
-A Sturm–Liouville graph norm controls trace when J'=V*u-w*L*u,
-J=p*u', p>=a*t, |V|<=b, w<=c*t and finite graph norm.
+A strengthened graph norm including unweighted L2(u) controls trace when J'=V*u-w*L*u,
+J=p*u', p>=a*t, |V|<=b, w<=c*t, unweighted L2(u), and L2(w)(Lu).
 The original coefficient p is sourced from the repaired material action;
-the V / remainder domination and full coupled PDE remain UNPROVEN.
+the unweighted L2 control, V/remainder bounds and coupled PDE remain UNPROVEN.
 """
 import sympy as s
 
