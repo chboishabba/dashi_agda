@@ -1,0 +1,65 @@
+// Section53 independent mixed certificate referee. Node, assertions unconditional.
+function mixedCampaign(){
+"use strict";
+const ck=(x,m)=>{if(!x)throw Error(m||"check")},seq=n=>Array.from({length:n},(_,i)=>i),bit=i=>1n<<BigInt(i-1),par=x=>{let z=0;while(x){x&=x-1n;z^=1}return z},key=c=>[...new Set(c)].sort((a,b)=>a-b).join(","),norm=c=>[...new Set(c)].sort((a,b)=>a-b),valid=(F,x)=>F.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)))===(l>0)));
+class Refusal extends Error{}
+class Work{constructor(cap){this.cap=cap;this.left=cap}pay(n=1){ck(Number.isSafeInteger(n)&&n>=0);if(n>this.left)throw new Refusal("work");this.left-=n}}
+function source(n,F,B){ck(Number.isSafeInteger(n)&&n>=0&&Array.isArray(F)&&F.every(c=>Array.isArray(c)&&c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n)),"source");B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));return F.map(norm)}
+function clauses(ids,b){return seq(1<<ids.length).filter(x=>par(BigInt(x))!==b).map(x=>ids.map((i,j)=>x>>j&1?-i:i))}
+function row(r){return [r.ids.reduce((a,i)=>a|bit(i),0n),r.b]}
+function extract(F,B){let D=new Set(F.map(key)),S=new Map(),R=[];for(let c of F){let ids=[...new Set(c.map(Math.abs))].sort((a,b)=>a-b);if(ids.length===c.length&&ids.length&&ids.length<=4)S.set(ids.join(","),ids)}for(let ids of S.values())for(let b of [0,1]){B.pay(1+(1<<ids.length)*(ids.length+1));if(clauses(ids,b).every(c=>D.has(key(c))))R.push({ids,b})}return R}
+function checkRows(n,F,R,B){let D=new Set(F.map(key));return Array.isArray(R)&&R.every(r=>{if(!r||!Array.isArray(r.ids)||r.ids.length<1||r.ids.length>4||r.ids.some((i,j)=>!Number.isSafeInteger(i)||i<1||i>n||j>0&&i<=r.ids[j-1])||![0,1].includes(r.b))return false;B.pay(1+(1<<r.ids.length)*(1+r.ids.length));return clauses(r.ids,r.b).every(c=>D.has(key(c)))})}
+function basis(n,R,B){let M=new Map(),bad=null;for(let j=0;j<R.length;j++){let [a,b]=R[j],p=1n<<BigInt(j);while(a){B.pay(n+R.length+1);let k=a.toString(2).length;if(!M.has(k)){M.set(k,[a,b,p]);break}let [u,v,w]=M.get(k);a^=u;b^=v;p^=w}if(!a&&b){bad=p;break}}
+function query(a){let b=0,p=0n;while(a){B.pay(1);let k=a.toString(2).length;if(!M.has(k))return null;B.pay(n+R.length+1);let [u,v,w]=M.get(k);a^=u;b^=v;p^=w}return [b,p]}
+function model(){let x=0n;for(let [k,[a,b]] of [...M].sort((a,b)=>a[0]-b[0])){B.pay(n+1);if(par(a&x)!==b)x|=bit(k)}return x}return {bad,query,model}}
+function rup(F,c,B){let M=new Map();function set(l){let i=Math.abs(l),b=l>0;if(M.has(i))return M.get(i)===b;M.set(i,b);return true}for(let l of c)if(!set(-l))return true;while(true){let changed=false;for(let d of F){B.pay(1+d.length);if(d.some(l=>M.get(Math.abs(l))===(l>0)))continue;let U=d.filter(l=>!M.has(Math.abs(l)));if(!U.length)return true;if(U.length===1){if(!set(U[0]))return true;changed=true}}if(!changed)return false}}
+function verify(n,input,P,B){
+try{let F=source(n,input,B);if(!P||!Array.isArray(P.rup)||!Array.isArray(P.rows))return false;
+for(let c of P.rup){if(!Array.isArray(c)||c.some(l=>!Number.isSafeInteger(l)||!l||Math.abs(l)>n))return false;let d=norm(c);if(!rup(F,d,B))return false;F.push(d)}
+if(!checkRows(n,F,P.rows,B))return false;
+let D=new Set(F.map(key)),R0=P.rows.map(row);
+function combo(R,s,a,b){if(typeof s!=="string"||!/^(0|[1-9][0-9]*)$/.test(s))return false;B.pay(1+s.length);let p=BigInt(s);if(p>>BigInt(R.length))return false;let u=0n,v=0;for(let j=0;j<R.length;j++){B.pay(n+1);if(p&(1n<<BigInt(j))){u^=R[j][0];v^=R[j][1]}}return u===a&&v===b}
+function falses(R,c,E){return Array.isArray(E)&&E.length===c.length&&c.every((l,j)=>combo(R,E[j],bit(Math.abs(l)),Number(l<0)))}
+function clause(i){return Number.isSafeInteger(i)&&i>=0&&i<F.length?F[i]:null}
+function go(R,p,d){B.pay();if(!p||d>n+1)return false;
+if(p.tag==="xor")return combo(R,p.mask,0n,1);
+if(p.tag==="clause"){let c=clause(p.i);return c!==null&&falses(R,c,p.e)}
+if(p.tag==="unit"){let c=clause(p.i);return c!==null&&c.includes(p.l)&&falses(R,c.filter(l=>l!==p.l),p.e)&&go([...R,[bit(Math.abs(p.l)),Number(p.l>0)]],p.child,d+1)}
+if(p.tag==="split"){if(typeof p.a!=="string"||!/^[1-9][0-9]*$/.test(p.a))return false;B.pay(1+p.a.length);let a=BigInt(p.a);return !(a>>BigInt(n))&&go([...R,[a,0]],p.zero,d+1)&&go([...R,[a,1]],p.one,d+1)}
+if(p.tag!=="hall"||!Array.isArray(p.rows)||!Array.isArray(p.cols)||p.rows.length<=p.cols.length)return false;
+let U=new Set(),V=new Set(),I=new Set();
+for(let z of p.rows){let c=clause(z.i);if(I.has(z.i)||c===null||!c.length||c.some(l=>l<1)||!Array.isArray(z.drop))return false;I.add(z.i);let drop=new Map(z.drop);if(drop.size!==z.drop.length||[...drop.keys()].some(l=>!c.includes(l)))return false;for(let l of c){B.pay();if(drop.has(l)){if(!combo(R,drop.get(l),bit(l),0))return false}else{if(U.has(l))return false;U.add(l)}}}
+for(let C of p.cols){if(!Array.isArray(C)||!C.length)return false;for(let i=0;i<C.length;i++){let a=C[i];if(!U.has(a)||V.has(a))return false;V.add(a);for(let j=0;j<i;j++){B.pay();if(!D.has(key([-a,-C[j]])))return false}}}return U.size===V.size}
+return go(R0,P.tree,0)
+}catch(e){if(e instanceof Refusal)throw e;return false}}
+function hall(n,F,M,B){
+let P=[],used=new Set(),G=seq(n+1).map(()=>new Set());for(let c of F){B.pay(1+c.length);if(c.length===2&&c.every(l=>l<0)){let [a,b]=c.map(Math.abs);G[a].add(b);G[b].add(a)}}
+for(let [c,i] of F.map((c,i)=>[c,i]).filter(([c])=>c.length&&c.every(l=>l>0)).sort((a,b)=>b[0].length-a[0].length||a[1]-b[1])){let drop=[],keep=[];for(let l of c){let q=M.query(bit(l));if(q&&q[0]===0)drop.push([l,String(q[1])]);else keep.push(l)}if(keep.some(l=>used.has(l)))continue;keep.forEach(l=>used.add(l));P.push({i,drop,keep})}
+let cols=[],col=new Map();for(let a of [...used].sort((a,b)=>a-b)){let j=cols.findIndex(c=>{B.pay(1+c.length);return c.every(v=>G[a].has(v))});if(j<0){j=cols.length;cols.push([])}cols[j].push(a);col.set(a,j)}
+let E=P.map(p=>new Map(p.keep.map(a=>[col.get(a),a]))),match=new Map();function aug(i,seen){for(let j of E[i].keys()){B.pay();if(seen.has(j))continue;seen.add(j);if(!match.has(j)||aug(match.get(j),seen)){match.set(j,i);return true}}return false}
+for(let i=0;i<P.length;i++)if(!aug(i,new Set())){let L=new Set([i]),R=new Set(),todo=[i];while(todo.length){let a=todo.pop();for(let j of E[a].keys()){B.pay();if(R.has(j))continue;R.add(j);ck(match.has(j));let k=match.get(j);if(!L.has(k)){L.add(k);todo.push(k)}}}ck(L.size>R.size);let U=new Set([...L].flatMap(i=>P[i].keep));return {proof:{tag:"hall",rows:[...L].map(i=>({i:P[i].i,drop:P[i].drop})),cols:[...R].map(j=>cols[j].filter(a=>U.has(a)))}}}
+let chosen=new Set([...match].map(([j,i])=>E[i].get(j)));return {pins:[...used].map(a=>[bit(a),Number(chosen.has(a))])}}
+function solve(n,input,cap,proposed=null){
+let B=new Work(cap),stage="produce",stats={nodes:0,units:0,hall:0,splits:0,extracted:0};
+try{let F=source(n,input,B),R0=proposed===null?extract(F,B):proposed;ck(checkRows(n,F,R0,B),"source rows");stats.extracted=R0.length;
+function audit(x){B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));return valid(F,x)}
+function go(R,d){B.pay();stats.nodes++;ck(d<=n+1,"rank progress");let M=basis(n,R,B);if(M.bad!==null)return {proof:{tag:"xor",mask:String(M.bad)}};let branch=null;
+for(let i=0;i<F.length;i++){let c=F[i],E=[],U=[],yes=false;B.pay(1+c.length);for(let l of c){let q=M.query(bit(Math.abs(l)));if(!q){U.push(l);continue}if(q[0]===Number(l>0)){yes=true;break}E.push(String(q[1]))}if(yes)continue;if(!U.length)return {proof:{tag:"clause",i,e:E}};if(U.length===1){stats.units++;let l=U[0],z=go([...R,[bit(Math.abs(l)),Number(l>0)]],d+1);return z.proof?{proof:{tag:"unit",i,l,e:E,child:z.proof}}:z}if(!branch||U.length<branch.length)branch=U}
+let x=M.model();if(audit(x))return {witness:String(x)};let H=hall(n,F,M,B);if(H.proof){stats.hall++;return H}
+if(H.pins.length){let Q=basis(n,[...R,...H.pins],B);if(Q.bad===null){let y=Q.model();if(audit(y))return {witness:String(y)}}}
+ck(branch!==null,"missing residual");let a=bit(Math.abs(branch[0]));stats.splits++;let l=go([...R,[a,0]],d+1);if(!l.proof)return l;let r=go([...R,[a,1]],d+1);if(!r.proof)return r;return {proof:{tag:"split",a:String(a),zero:l.proof,one:r.proof}}}
+let z=go(R0.map(row),0);if(z.witness!==undefined){ck(audit(BigInt(z.witness)));return {status:"WITNESS",witness:z.witness,stats,work:cap-B.left}}
+let receipt={rows:R0,rup:[],tree:z.proof};stage="replay";let bytes=JSON.stringify(receipt).length;B.pay(bytes);let before=B.left;ck(verify(n,input,receipt,B),"proof replay");return {status:"EMPTY",receipt,stats,work:cap-B.left,replayWork:before-B.left,bytes}
+}catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",stage,reason:e.message,stats,work:cap-B.left};throw e}}
+function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
+function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
+for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([N>>i&1?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
+let C={random:0,sat:0,unsat:0,replayed:0,mixed:[],factoring:[],tamper:0,rup:0},seed=5301;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
+for(let k=0;k<240;k++){let n=1+rnd(8),F=seq(rnd(12)).map(()=>seq(rnd(5)).map(()=>{let v=1+rnd(n);return rnd(2)?v:-v}));if(k%3===0&&n>=3)F.push(...clauses([1,2,3],rnd(2)));let truth=seq(1<<n).filter(x=>valid(F,BigInt(x))),q=solve(n,F,10000000);ck(q.status===(truth.length?"WITNESS":"EMPTY"),"random");C.random++;if(truth.length){C.sat++;ck(truth.includes(Number(q.witness)))}else{C.unsat++;ck(verify(n,F,q.receipt,new Work(10000000)));C.replayed++}}
+for(let h of [4,8,16,24,40])for(let mode of ["plain","masked","enabled"]){let p=h+1,z=php(h,p,mode!=="plain",mode==="enabled"),q=solve(z.n,z.F,80000000);if(q.status!=="UNKNOWN")ck(q.status===(mode==="enabled"?"WITNESS":"EMPTY"),"mixed "+h+" "+mode+" "+q.status);if(mode==="masked"&&q.status==="EMPTY"){ck(q.receipt.tree.tag==="hall"&&q.stats.splits===0&&q.stats.units===0,"actual mixed root "+h);let bad=JSON.parse(JSON.stringify(q.receipt));bad.tree.rows.find(r=>r.drop.length).drop[0][1]="0";ck(!verify(z.n,z.F,bad,new Work(100000000)),"false pin");C.tamper++;let changed=z.F.slice(),j=changed.findIndex(c=>c.length===3&&c.some(l=>Math.abs(l)>p*h));changed.splice(j,1);ck(!verify(z.n,changed,q.receipt,new Work(100000000)),"missing source");C.tamper++}
+C.mixed.push({h,mode,n:z.n,clauses:z.F.length,status:q.status,stage:q.stage,stats:q.stats,work:q.work,bytes:q.bytes||0,replayWork:q.replayWork||0})}
+for(let [w,N] of [[3,15],[3,17],[3,21],[4,35],[4,37],[5,77],[5,83]]){let z=factor(w,N),q=solve(z.n,z.F,10000000);let truth=seq((1<<w)-2).some((_,i)=>N%(i+2)===0&&N/(i+2)>=2&&N/(i+2)<(1<<w));if(q.status!=="UNKNOWN")ck(q.status===(truth?"WITNESS":"EMPTY"),"factor");let factors=null;if(q.status==="WITNESS"){let x=BigInt(q.witness),m=(1n<<BigInt(w))-1n,a=Number(x&m),b=Number((x>>BigInt(w))&m);ck(a*b===N&&a>=2&&b>=2);factors=[a,b]}C.factoring.push({w,N,n:z.n,m:z.F.length,status:q.status,truth,factors,stats:q.stats,work:q.work})}
+let F=[[1,2],[-1,2],[1,-2],[-1,-2]],r={rows:[],rup:[[2],[-2],[]],tree:{tag:"clause",i:6,e:[]}};ck(verify(2,F,r,new Work(10000)));C.rup++;ck(!verify(2,[[1,2]],{rows:[],rup:[[]],tree:{tag:"clause",i:1,e:[]}},new Work(10000)));C.tamper++;let refused=solve(3,[[1,2,3]],0);ck(refused.status==="UNKNOWN"&&!refused.receipt);C.tamper++;
+return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and deletion-free RUP; unknown retained"}
+}
+console.log(JSON.stringify(mixedCampaign(),null,2));
