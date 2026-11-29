@@ -1063,6 +1063,19 @@
       "physical_paid": false,
       "scope": "Independent flux-chart time evolution with reconstructed geometry, conditional on smooth matching interior and positive collar; two homogeneous radial defects propagate from zero inner anchor. No smooth solution constructed.",
       "source_equation": "E=(r_t-r_t*,m_t-m_t*); delta=E_m/(r J²)+(L_r/2-m/(r² J²))*E_r; U_t-U_t*=-T^-1 e2 delta; E_y=B E"
+    },
+    "w8_analytic_endpoint_normal_form": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_nonlinear_flux_chart.py",
+      "checker": "scripts/check_tov_analytic_endpoint_normal_form.py",
+      "source_git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "checker_git_blob_sha1": "43a6807661bae274f7b80de18bbe8c8052d0fc25",
+      "physical_paid": false,
+      "scope": "Exact endpoint residue and coefficient-majorant regression; written CK-based analytic convergence proof of separate local centre and moving wall germs under positive margins; W4 fixed-label and W7 constraint defect owners retained. No nonstatic global matching, nonlinear smooth Cauchy wellposedness, or physical receiver proof.",
+      "source_equation": "det(nI-K_center)=n^3(n+3)^2; det(nI-K_wall)=n^4(n+1); normal majorant U_s=C0(B+ U_t+F+)/(1-C0 U R+); wall zero radius/mass defect anchors"
     }
   },
   "source_action_reconciliation": {
