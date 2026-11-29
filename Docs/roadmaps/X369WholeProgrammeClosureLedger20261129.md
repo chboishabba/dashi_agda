@@ -603,3 +603,6 @@ Remaining actual source bounds, recurrent observation/successor
 closure, multi-layer capacity pilot, transfer, general proof verifier,
 and original quality/cost; W5/W6 unchanged independent lanes. No
 existing registration or F5/F6 changes, no native execution handoff.
+
+### CURRENT controlling P0 — usable and trainable network
+User explicitly prioritizes native training curves, perplexity and usability. Leech #5 new docs/X369_P0_READY_TO_USE_20261129.md controls U0–U4 (corpus/checkpoint admission, native training, true resume, independent dev evaluation, prompt generation). Single-run learner dispatcher and generation source written, unrun. W0–W7 research endpoints remain but are not prerequisites to first network use; C3²/E8 multi-layer integration and general formal verification subsequent. No native acceptance or actual local assets yet. Prior registrations unchanged.
