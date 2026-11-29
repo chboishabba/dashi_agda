@@ -99,5 +99,6 @@
       "uniformAcceptanceDenominator": 256,
       "paths": 230800
     }
-  ]
+  ],
+  "paddingControl": "mu_L=0.996; mu_S=0.01..0.99; strict exponent comparison against 1.99"
 }
