@@ -68,6 +68,11 @@ def main() -> int:
                         help="apply exact probe-pass batches from this JSON before refreshing reports")
     parser.add_argument("--checkpoint-dir", type=Path,
                         default=Path(".dashi/round-stranded/probe-checkpoints"))
+    parser.add_argument("--preflight", action="store_true",
+                        help="run structural preflight over migration consumers after refresh")
+    parser.add_argument("--preflight-max-targets", type=int, default=0)
+    parser.add_argument("--apply-machine-safe", action="store_true",
+                        help="apply only preflight fixes classified machine_safe")
     args = parser.parse_args()
     root = args.repo_root.resolve()
     applied = []
@@ -82,6 +87,19 @@ def main() -> int:
             checkpoint = root / checkpoint
         applied = apply_probe_receipts(root, probe, checkpoint)
     refresh(root)
+    if args.preflight:
+        command = [
+            "scripts/round_migration_preflight.py",
+            "--repo-root", ".",
+            "--output", ".dashi/round-stranded/ym-preflight-repairs.json",
+        ]
+        if args.preflight_max_targets:
+            command.extend(["--max-targets", str(args.preflight_max_targets)])
+        if args.apply_machine_safe:
+            command.append("--apply-machine-safe")
+        _run(root, command)
+        if args.apply_machine_safe:
+            refresh(root)
     print(json.dumps({
         "applied_batch_results": applied,
         "applied_count": sum(item.get("status") == "applied" for item in applied),

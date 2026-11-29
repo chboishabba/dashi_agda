@@ -1,0 +1,254 @@
+{
+  "agda_invoked": false,
+  "apply_machine_safe": false,
+  "deletion_authorized": false,
+  "purpose": "structural Agda preflight and checkpointed machine-safe migration repairs",
+  "reports": [
+    {
+      "checks": [
+        {
+          "diagnostic": null,
+          "profile": {
+            "counts": {
+              "files_stat": 161,
+              "next_error_candidate_rows_upgraded": 156,
+              "next_error_candidates_decoded": 0,
+              "next_error_modules_scanned": 161
+            },
+            "stages_ms": {
+              "cache.identity": 20.528,
+              "closure.lookup": 132.408,
+              "db.open": 0.419,
+              "db.schema": 2.72,
+              "request.total": 324.733,
+              "source.stat": 3.234
+            }
+          },
+          "returncode": 0,
+          "status": "clean"
+        }
+      ],
+      "fixes": [],
+      "status": "clean",
+      "target": "DASHI/Physics/YangMills/BalabanActiveSourceDiscriminator2026Exact.agda"
+    },
+    {
+      "checks": [
+        {
+          "diagnostic": {
+            "code": "TSAGDA001",
+            "column": 7,
+            "confidence": "high",
+            "evidence": "dashi-index",
+            "evidence_sufficient": true,
+            "expected": "RenormalizedObservable <PhysicalThermodynamicClusterData receiver>",
+            "explanation": "RenormalizedObservable is a dependent projection of PhysicalThermodynamicClusterData; using it as a terminal type atom leaves its record receiver unapplied.",
+            "fixes": [
+              {
+                "applicability": "likely",
+                "edits": [],
+                "rationale": "Apply the projection to the model, e.g. RenormalizedObservable M.",
+                "title": "Apply RenormalizedObservable to its PhysicalThermodynamicClusterData receiver",
+                "validation": "typecheck"
+              }
+            ],
+            "found": "RenormalizedObservable",
+            "hint": "Apply the projection to the model, e.g. RenormalizedObservable M.",
+            "id": "3dee2ac519e502a6d4da2e91",
+            "line": 387,
+            "message": "RenormalizedObservable is a projection of PhysicalThermodynamicClusterData, so its outer shape is PhysicalThermodynamicClusterData \u2192 Set; it is used here unapplied.",
+            "minimum_evidence": "dashi-index",
+            "path": "/home/c/Documents/code/dashi_agda/DASHI/Physics/YangMills/BalabanClayT5ThermodynamicUniformIntegrabilityExact.agda",
+            "root_cause": "unapplied-dependent-projection",
+            "severity": "error"
+          },
+          "profile": {
+            "counts": {
+              "files_stat": 120,
+              "next_error_candidate_rows_upgraded": 113,
+              "next_error_candidates_decoded": 2,
+              "next_error_modules_scanned": 120
+            },
+            "stages_ms": {
+              "cache.identity": 15.278,
+              "closure.lookup": 126.691,
+              "db.open": 0.13,
+              "db.schema": 0.984,
+              "request.total": 279.382,
+              "source.stat": 2.605
+            }
+          },
+          "returncode": 0,
+          "status": "diagnostic"
+        }
+      ],
+      "fixes": [],
+      "status": "fix-queued",
+      "target": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171FiniteVolumeExact.agda"
+    },
+    {
+      "checks": [
+        {
+          "diagnostic": {
+            "code": "TSAGDA002",
+            "column": 6,
+            "confidence": "high",
+            "evidence": "dashi-index",
+            "evidence_sufficient": true,
+            "expected": null,
+            "explanation": "A projection receiver metavariable is used even though the source index found a matching record binder in scope.",
+            "fixes": [
+              {
+                "applicability": "likely",
+                "edits": [],
+                "rationale": "Pass the receiver explicitly, e.g. Eq171.equation171DefinesTOperationMass source \u2026 .",
+                "title": "Pass the projection receiver explicitly",
+                "validation": "typecheck"
+              }
+            ],
+            "found": "_",
+            "hint": "Pass the receiver explicitly, e.g. Eq171.equation171DefinesTOperationMass source \u2026 .",
+            "id": "f9e2c1097c716880cafdf672",
+            "line": 258,
+            "message": "Eq171.equation171DefinesTOperationMass uses '_' for its CMP122Equation171TOperationSemantics receiver, although source is a matching binder in scope; this leaves a projection receiver metavariable.",
+            "minimum_evidence": "dashi-index",
+            "path": "/home/c/Documents/code/dashi_agda/DASHI/Physics/YangMills/BalabanCMP122Equation171FiniteConstrainedRealizationExact.agda",
+            "root_cause": "implicit-projection-receiver",
+            "severity": "error"
+          },
+          "profile": {
+            "counts": {
+              "files_stat": 158,
+              "next_error_candidate_rows_upgraded": 150,
+              "next_error_candidates_decoded": 3,
+              "next_error_modules_scanned": 158
+            },
+            "stages_ms": {
+              "cache.identity": 19.239,
+              "closure.lookup": 147.665,
+              "db.open": 0.263,
+              "db.schema": 1.233,
+              "request.total": 434.816,
+              "source.stat": 3.789
+            }
+          },
+          "returncode": 0,
+          "status": "diagnostic"
+        }
+      ],
+      "fixes": [],
+      "status": "fix-queued",
+      "target": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact.agda"
+    },
+    {
+      "checks": [
+        {
+          "diagnostic": {
+            "code": "TSAGDA001",
+            "column": 7,
+            "confidence": "high",
+            "evidence": "dashi-index",
+            "evidence_sufficient": true,
+            "expected": "RenormalizedObservable <PhysicalThermodynamicClusterData receiver>",
+            "explanation": "RenormalizedObservable is a dependent projection of PhysicalThermodynamicClusterData; using it as a terminal type atom leaves its record receiver unapplied.",
+            "fixes": [
+              {
+                "applicability": "likely",
+                "edits": [],
+                "rationale": "Apply the projection to the model, e.g. RenormalizedObservable M.",
+                "title": "Apply RenormalizedObservable to its PhysicalThermodynamicClusterData receiver",
+                "validation": "typecheck"
+              }
+            ],
+            "found": "RenormalizedObservable",
+            "hint": "Apply the projection to the model, e.g. RenormalizedObservable M.",
+            "id": "3dee2ac519e502a6d4da2e91",
+            "line": 387,
+            "message": "RenormalizedObservable is a projection of PhysicalThermodynamicClusterData, so its outer shape is PhysicalThermodynamicClusterData \u2192 Set; it is used here unapplied.",
+            "minimum_evidence": "dashi-index",
+            "path": "/home/c/Documents/code/dashi_agda/DASHI/Physics/YangMills/BalabanClayT5ThermodynamicUniformIntegrabilityExact.agda",
+            "root_cause": "unapplied-dependent-projection",
+            "severity": "error"
+          },
+          "profile": {
+            "counts": {
+              "files_stat": 92,
+              "next_error_candidate_rows_upgraded": 85,
+              "next_error_candidates_decoded": 2,
+              "next_error_modules_scanned": 92
+            },
+            "stages_ms": {
+              "cache.identity": 17.058,
+              "closure.lookup": 119.43,
+              "db.open": 0.244,
+              "db.schema": 1.364,
+              "request.total": 227.532,
+              "source.stat": 1.797
+            }
+          },
+          "returncode": 0,
+          "status": "diagnostic"
+        }
+      ],
+      "fixes": [],
+      "status": "fix-queued",
+      "target": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119FiniteDensityEvaluationExact.agda"
+    },
+    {
+      "checks": [
+        {
+          "diagnostic": {
+            "code": "TSAGDA001",
+            "column": 7,
+            "confidence": "high",
+            "evidence": "dashi-index",
+            "evidence_sufficient": true,
+            "expected": "RenormalizedObservable <PhysicalThermodynamicClusterData receiver>",
+            "explanation": "RenormalizedObservable is a dependent projection of PhysicalThermodynamicClusterData; using it as a terminal type atom leaves its record receiver unapplied.",
+            "fixes": [
+              {
+                "applicability": "likely",
+                "edits": [],
+                "rationale": "Apply the projection to the model, e.g. RenormalizedObservable M.",
+                "title": "Apply RenormalizedObservable to its PhysicalThermodynamicClusterData receiver",
+                "validation": "typecheck"
+              }
+            ],
+            "found": "RenormalizedObservable",
+            "hint": "Apply the projection to the model, e.g. RenormalizedObservable M.",
+            "id": "3dee2ac519e502a6d4da2e91",
+            "line": 387,
+            "message": "RenormalizedObservable is a projection of PhysicalThermodynamicClusterData, so its outer shape is PhysicalThermodynamicClusterData \u2192 Set; it is used here unapplied.",
+            "minimum_evidence": "dashi-index",
+            "path": "/home/c/Documents/code/dashi_agda/DASHI/Physics/YangMills/BalabanClayT5ThermodynamicUniformIntegrabilityExact.agda",
+            "root_cause": "unapplied-dependent-projection",
+            "severity": "error"
+          },
+          "profile": {
+            "counts": {
+              "files_stat": 107,
+              "next_error_candidate_rows_upgraded": 100,
+              "next_error_candidates_decoded": 2,
+              "next_error_modules_scanned": 107
+            },
+            "stages_ms": {
+              "cache.identity": 18.034,
+              "closure.lookup": 118.127,
+              "db.open": 0.154,
+              "db.schema": 1.321,
+              "request.total": 258.599,
+              "source.stat": 2.443
+            }
+          },
+          "returncode": 0,
+          "status": "diagnostic"
+        }
+      ],
+      "fixes": [],
+      "status": "fix-queued",
+      "target": "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119GeneratedActionFiniteVolumeExact.agda"
+    }
+  ],
+  "schema_version": 1,
+  "target_count": 5
+}
