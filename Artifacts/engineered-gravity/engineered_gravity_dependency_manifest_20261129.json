@@ -855,6 +855,81 @@
       "physical_paid": false,
       "scope": "Fail-closed blob pin inventory of 13 EXISTING previously marked outstanding canonical/harmonic/York/master/graph constructors. Explicitly separates reusable identities from true moving physical weld; full master/other-PR exhaustive search not claimed.",
       "source_equation": "13 owner SHA1 blobs identical in full checkout; 3 necessary moving welds and 6 continuum obligations explicitly unpaid"
+    },
+    "w4_repaired_radial_action": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_causal_constitutive_repair.py",
+      "checker": "scripts/check_tov_repaired_radial_action_weld.py",
+      "source_git_blob_sha1": "26c53a7d6ce5dd8204a3e2098f57870a91acdf75",
+      "checker_git_blob_sha1": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "physical_paid": false,
+      "scope": "Exact spherical reduction of causal strain repair; bare W2/W3 is distinct. Corrected pressure first jet and radius-dependent degenerate wall trace.",
+      "source_equation": "D=d+2*c*b/F0; H=2*a*Y²/r²+V+c*(b²-2*b); W=D*X+H; X=f*Yr²-Yt²/N²; b=Y²/r²-1"
+    },
+    "w4_material_coordinate_evolution": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_radial_action_weld.py",
+      "checker": "scripts/check_tov_material_coordinate_evolution.py",
+      "source_git_blob_sha1": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "checker_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "physical_paid": false,
+      "scope": "Both distinct radial actions in monotone inverse material coordinate y=Y; eliminates lapse-time jet; exact first differentiated wall inverse. No time evolution existence.",
+      "source_equation": "r_t=-N*Z*J; m_y=4*pi*r²*J*rho; Z_t(label)=-N*Z*Z_y-N*S/(2*D); wall X=HY/DY; d(Cdot)/dZy=2*N*(f/J²+2*Z²)"
+    },
+    "w4_repaired_static_graph": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_causal_constitutive_repair.py",
+      "checker": "scripts/check_tov_repaired_static_graph_domain.py",
+      "source_git_blob_sha1": "26c53a7d6ce5dd8204a3e2098f57870a91acdf75",
+      "checker_git_blob_sha1": "a97a6bada5c4ac656dc9165f6fa1935b1c554ee2",
+      "physical_paid": false,
+      "scope": "Exact rational bounds for selected static repaired constrained radial quadratic form. Natural Friedrichs graph controls unweighted collar L2 and wall value. Not nonlinear or full coupled graph estimate.",
+      "source_equation": "G/r²>1.6893 at lambda=1/10; Vtilde>=141/1600 on collar; ||u||L²(collar)²<=||Lu||w*||u||w/vmin"
+    },
+    "w4_compatible_initial_data": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_repaired_compatible_initial_data.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "58400eb66a9620b3f9806688a1901d895fe40c57",
+      "physical_paid": false,
+      "scope": "Separate bare and repaired initial radial constraint shooting including first transported Euler wall compatibility. Finite mesh and numerical roots, not time evolution or continuum existence.",
+      "source_equation": "Nw²=f_w; X=HY/DY; D_t(X-HY/DY)=0; solved shape k, central lapse Nc, signed velocity slope h"
+    },
+    "w4_repaired_noether_receiver": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_radial_action_weld.py",
+      "checker": "scripts/check_tov_repaired_noether_receiver_closure.py",
+      "source_git_blob_sha1": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "checker_git_blob_sha1": "ed02ad454a29d83510686dca2332f44c19ffa7cf",
+      "physical_paid": false,
+      "scope": "Both radial actions full correct angular stress and covariant Noether, mass and lapse compatibility. Conditional fixed-mass spherical vacuum exterior no-go, not other geometries.",
+      "source_equation": "p_t=-W-r*partial_r_explicit(W)/2; div T=-grad Y*Euler; spherical vacuum m_r=m_t=0, same exterior mass and clock imply unchanged exterior curvature"
     }
+  },
+  "source_action_reconciliation": {
+    "schema": "tov-action-variant-v1",
+    "bare_owner": "scripts/check_engineered_gravity_tov_material.py",
+    "repaired_owner": "scripts/check_tov_causal_constitutive_repair.py",
+    "bare_and_repaired_share_static_background": true,
+    "off_background_identical": false,
+    "previous_W2_W3_scope": "Earlier nonlinear W2/W3 a,d,V shooting, pressure jets, Euler inverse and numerical lapse/angle receipts refer to the bare inverse action. They are not repaired-action stability or nonlinear receipts. Junction geometry and source-neutral identities transport only through exact assumptions. Earlier constant wall-gradient formula applies at R=1; general wall X=H_Y(1,R)/D_Y(1,R).",
+    "static_repaired_radial_graph": "proved for selected reduced Friedrichs operator only",
+    "physical_paid": false
   }
 }
