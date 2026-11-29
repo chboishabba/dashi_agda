@@ -374,6 +374,45 @@ module _ {Matrix Complex : Set} {N : Nat}
       (descendObservable n q w positive f)
       (descendObservable n q w positive g)
 
+  adjacentTelescope : (n q : Nat) (w : Test (Core.iterateBlocking (suc n) q)) →
+    PositiveWeight (Core.iterateBlocking (suc n) q) w →
+    ∀ f g →
+      bottomCovariance n (Core.blockingIndex q) w positive f g
+        ≡ bottomCovariance (suc n) q w positive f g
+          +ℝ stepResidualAt n q w positive f g
+  adjacentTelescope n q w positive f g =
+    let
+      m = Core.blockingIndex q
+      middle = descend n m w
+      midPositive = descendedPositive n m w positive
+      left = descendObservable n m w positive f
+      right = descendObservable n m w positive g
+    in
+    change
+      Step.fineCovariance m middle midPositive left right
+        ≡ Step.fineCovariance q (Adjacent.lowerWeight q middle midPositive)
+            (Adjacent.lowerPositive q middle midPositive)
+            (Adjacent.transport q middle midPositive left)
+            (Adjacent.transport q middle midPositive right)
+          +ℝ Adjacent.signedResidual q middle midPositive left right
+    Adjacent.adjacentExact q middle midPositive left right
+
+  adjacentAbsoluteBound : (n q : Nat) (w : Test (Core.iterateBlocking (suc n) q)) →
+    PositiveWeight (Core.iterateBlocking (suc n) q) w →
+    ∀ f g →
+      absℝ (bottomCovariance n (Core.blockingIndex q) w positive f g)
+        ≤ℝ absℝ (bottomCovariance (suc n) q w positive f g)
+          +ℝ absℝ (stepResidualAt n q w positive f g)
+  adjacentAbsoluteBound n q w positive f g =
+    subst
+      (λ x → absℝ x ≤ℝ
+        absℝ (bottomCovariance (suc n) q w positive f g)
+          +ℝ absℝ (stepResidualAt n q w positive f g))
+      (sym (adjacentTelescope n q w positive f g))
+      (absAddSubadditive
+        (bottomCovariance (suc n) q w positive f g)
+        (stepResidualAt n q w positive f g))
+
   trajectoryCovarianceExact : (n q : Nat) (w : Test (Core.iterateBlocking n q)) →
     (positive : PositiveWeight (Core.iterateBlocking n q) w) →
     ∀ f g → Step.fineCovariance (Core.iterateBlocking n q) w positive f g
@@ -383,17 +422,13 @@ module _ {Matrix Complex : Set} {N : Nat}
   trajectoryCovarianceExact (suc n) q w positive f g =
     let
       m = Core.blockingIndex q
-      middle = descend n m w
-      midPositive = descendedPositive n m w positive
-      left = descendObservable n m w positive f
-      right = descendObservable n m w positive g
       tail = accumulatedSignedResidual n m w positive f g
       residual = stepResidualAt n q w positive f g
       coarse = bottomCovariance (suc n) q w positive f g
     in
     trans (trajectoryCovarianceExact n m w positive f g)
       (trans (cong (λ x → x +ℝ tail)
-        (Adjacent.adjacentExact q middle midPositive left right))
+        (adjacentTelescope n q w positive f g))
         (+-assoc coarse residual tail))
 
   trajectoryCovarianceAbsoluteBound :
@@ -408,25 +443,15 @@ module _ {Matrix Complex : Set} {N : Nat}
   trajectoryCovarianceAbsoluteBound (suc n) q w positive f g =
     let
       m = Core.blockingIndex q
-      middle = descend n m w
-      midPositive = descendedPositive n m w positive
-      left = descendObservable n m w positive f
-      right = descendObservable n m w positive g
       tail = accumulatedAbsoluteResidual n m w positive f g
       residual = stepResidualAt n q w positive f g
       coarse = bottomCovariance (suc n) q w positive f g
-      middleAbsBound :
-        absℝ (Step.fineCovariance m middle midPositive left right)
-          ≤ℝ absℝ coarse +ℝ absℝ residual
-      middleAbsBound =
-        subst (λ x → absℝ x ≤ℝ absℝ coarse +ℝ absℝ residual)
-          (sym (Adjacent.adjacentExact q middle midPositive left right))
-          (absAddSubadditive coarse residual)
-      combined = +-mono-≤ middleAbsBound (≤ℝ-refl {a = tail})
+      combined = +-mono-≤ (adjacentAbsoluteBound n q w positive f g)
+        (≤ℝ-refl {a = tail})
     in
     ≤ℝ-trans (trajectoryCovarianceAbsoluteBound n m w positive f g)
       (subst (λ upper →
-        absℝ (Step.fineCovariance m middle midPositive left right) +ℝ tail ≤ℝ upper)
+        absℝ (bottomCovariance n m w positive f g) +ℝ tail ≤ℝ upper)
         (+-assoc (absℝ coarse) (absℝ residual) tail) combined)
 
   actualTrajectoryCovarianceExact : ∀ n q f g →

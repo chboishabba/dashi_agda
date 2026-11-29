@@ -1,3 +1,31 @@
+## 29 November 2026 — terminal-first dependency audit: retire Round-indexed priorities
+
+Controlling audit at PR #1557 head `4b661124c91fc168e66d832460ce794d40e5c47f` and master `c67d5d0e51f98d6171e77f440ddacc717a3201d8`. The earlier `Docs/physics/YMClayP0All31PurportedlyMissingDoubleCheckExistingOwnersPhysicalInputs20261124.md` is a prior reconciliation, not an authority. This section supersedes Round-based P0 entries wherever they demand a historical module that the selected terminal cone does not consume.
+
+Inspected actual proof bodies, not only proof-level metadata:
+- `DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda`, terminal `originalFullWilsonUniformGeometricClustering`, source record `OriginalSmallLargePhysicalSource`, covariance object `originalWilsonConnectedCovariance`.
+- `DASHI/Physics/YangMills/YMClayE1OriginalSUNFiniteCylinderLawsExact.agda`, `constructActualNativeFiniteIntegration`, `nativeSUNAsDependentE1Source`, and the uninhabited `ActualSelectedOriginalSUNConvergence.originalWilsonCylinderConverges`.
+- `DASHI/Physics/YangMills/YangMillsClayCMP119RealSelectedGapExact.agda`, `selectedContinuumCovarianceBelowSpectrumEnvelope`, `selectedSubgapModeClusteringUpper`, `positiveTransferGapCore`.
+- `DASHI/Physics/YangMills/YangMillsClayCMP119RealSameOSH3Exact.agda`, `physicalMassGapCertificate`, `h3PhysicalHamiltonianIsExactH2Reconstruction`.
+- `DASHI/Physics/YangMills/BalabanClayDenseCoreSpectralGapExact.agda`, `denseLocalClusteringImpliesGap`.
+- `DASHI/Physics/YangMills/YMClayRGLossBudgetToNonGaussianExact.agda`, `referenceRGUniformNoncollapse`, `asOriginalT5Nontriviality`, `continuumRGChargeIsNonzero`.
+- Later recipients on the same head: `YangMillsClayCMP119CompactSimplePhysicalH5Exact`, `YangMillsClayCMP119LiteralMassGapEndpointExact`, `YangMillsClayCMP119DirectSameSystemH6Exact`, `YangMillsClayCMP119LiteralH6EndpointExact`, `YangMillsClayPinnedLiteralCompilerExact`. No stronger successor outside this head was found on current master or fetched PR heads.
+
+Terminal-cone result: the transitive import cones of these endpoints do not contain `YMClayW1*`, `YMClayR445VariableDyadicBondSlotExact`, the historical Eq. (1.71) source modules, or literal CMP98 Q modules. Standalone R445 slot repair, historical Q/T completion, Eq. (1.71) correspondence, and historical Round completion are therefore not independently mandatory P0 obligations. Suspend standalone R445 slot repair. The slot module is a finite variable-label codec and negative control only: side-four native geometry, selected-bond injectivity, pair/spectator codec, adjacent Haar reindexing, native F19/R445 square and R445/R320 finite covariance already have canonical owners. Do not preserve a recently written failing module merely because it is recent.
+
+The accepted W1 one-step covariance bridge and the source-written arbitrary-depth conditional-covariance telescope are not currently consumed by the audited D1/E1/H3/D2/G1 cone. They remain source-calibration/side-branch algebra until an actual endpoint consumer is welded. No already accepted theorem subsumes the arbitrary-depth actual signed telescope; the elaboration repair is preserved without weakening its statements, but it is not a physical decay estimate and is not promoted to Clay progress.
+
+Acceptance boundary for the pending cut: light91/light92 apply only to the accepted 027a593993 source bytes (core `9f9c623a6226a6988b49b50cffa4df3987bfc54a01bcd9c6521e073f09c34256`, tower `6c7115b486390ff1a97601869fe608fa4f37e6f8da2e2c4cf63249484c793404`). Commit 27d17d054b modified both files; current core is `414a035f8a5d5f3f16afac3de2435373a7b1a3d9bafb2538adf42e7a9d63a000` and current tower is `b2bc8f2b55edf99869ec210b237c306a44936267ce21511f671accb11a525bc1`. The current tower previously returned kernel failure 42. The repaired downstream conditional covariance file is `a7ab6ee76f43d9c67b5732712c0758a80360a865350a27603ca7a711d3fa05da` and imports that failing tower, so its line-377 repair is `CONSTRUCTED_PENDING_KERNEL`, not an independent kernel result. Verification order is core, tower, conditional covariance, all on worker 1 only.
+
+Selected remaining cut, in order:
+1. Physical covariance endpoint: identify W1 `Step.fineCovariance` with `originalWilsonConnectedCovariance` on the same original finite Wilson source; translate blocking depth to `physicalBlockDistance`/`commonQ`; then prove the missing summable residual, bad-measure, matching and small-premium estimates that inhabit `OriginalSmallLargePhysicalSource`. Alternative direct full-Gibbs, connected-history and operator/spectral routes remain valid only if they discharge this terminal input with fewer unpaid estimates.
+2. Interacting continuum: construct genuine `originalWilsonCylinderConverges` and real sequential convergence laws, then the projective/UV/IR/tightness inputs for `nativeSUNAsDependentE1Source`; do not accept proof-level metadata or generic limit records as physical convergence.
+3. Gap and nontriviality: after covariance clustering and E1, discharge the literal finite Wilson OS/reflection positivity inputs, same-H physical package, `Gap.PositiveEnergy`, `CMP119RealSameOSH3`, H5 continuation, and the exact same-system H6/RG charge data. Historical Q, Eq. (1.71) and R445 geometry are paid only if a selected terminal dependence actually requires them.
+
+Source attribution in this section is to repository modules above; the external calibration of those modules remains in their headers. `YangMillsClaySolved=false` and `clayYangMillsPromoted=false`.
+
+---
+
 ## 29 November — source geometry correction: variable straight-pair order
 
 The earlier W1 variable source decodes a flat pair/spectator vector in CANONICAL site-major, axis-minor bond order. Even side 4 has first two labels on different axes. Consequently the previous arbitrary-depth real Haar/covariance algebra is valid as an algebraic reindexing of the Wilson density conditional on its authorities, but does NOT identify those pairs with actual geometric R445 straight paths. Do not promote it to physical R445 or CMP98 Q. Side-four original R445 already owns the physically sorted weight; reuse it.
