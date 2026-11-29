@@ -9,6 +9,7 @@ module DASHI.Moonshine.Paper9MonsterRankedHeckeConsumerExact where
 open import Agda.Builtin.Nat using (Nat; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Integer using (ℤ; +_; -_; _+_; _*_)
+import Agda.Builtin.List as List
 open import Data.Vec using (Vec; []; _∷_; head; tail)
 open import Data.Product using (_,_)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
@@ -374,3 +375,67 @@ imageStep r y h =
       (cong (decode r) (sym (stepCommutes r (decode r y))))
       (readback r (sourceStep r (decode r y)))))
       (trans (stepCommutes r (decode r y)) (cong (targetStep r) h)))
+
+-- The p=71 minimal family includes a second action T5. Both image
+-- blocks are transported directly, with the original T2/T5 commutator.
+sourceStep5 : Source Rank.r14 → Source Rank.r14
+sourceStep5 (x0 ∷ x1 ∷ x2 ∷ x3 ∷ x4 ∷ x5 ∷ x6 ∷ []) = ((((+ 2) * x2) + x6) ∷ ((((+ 3) * x1) + ((+ 2) * x3)) + x5) ∷ ((((+ 3) * x0) + ((+ 2) * x2)) + x3) ∷ (((((+ 2) * x1) + ((+ 2) * x2)) + ((+ 2) * x4)) + x5) ∷ (((((+ 2) * x3) + x4) + ((+ 2) * x5)) + x6) ∷ (((x1 + x3) + ((+ 2) * x4)) + ((+ 2) * x6)) ∷ (((((+ 3) * x0) + x4) + ((+ 2) * x5)) + ((+ 2) * x6)) ∷ [])
+
+targetStep5 : Target Rank.r14 → Target Rank.r14
+targetStep5 (x0 ∷ x1 ∷ x2 ∷ x3 ∷ x4 ∷ x5 ∷ x6 ∷ x7 ∷ x8 ∷ x9 ∷ x10 ∷ x11 ∷ x12 ∷ x13 ∷ x14 ∷ []) = (((+ 6) * x0) ∷ (((+ 2) * x3) + x7) ∷ ((((+ 3) * x2) + ((+ 2) * x4)) + x6) ∷ ((((+ 3) * x1) + ((+ 2) * x3)) + x4) ∷ (((((+ 2) * x2) + ((+ 2) * x3)) + ((+ 2) * x5)) + x6) ∷ (((((+ 2) * x4) + x5) + ((+ 2) * x6)) + x7) ∷ (((x2 + x4) + ((+ 2) * x5)) + ((+ 2) * x7)) ∷ (((((+ 3) * x1) + x5) + ((+ 2) * x6)) + ((+ 2) * x7)) ∷ (((+ 2) * x10) + x14) ∷ ((((+ 3) * x9) + ((+ 2) * x11)) + x13) ∷ ((((+ 3) * x8) + ((+ 2) * x10)) + x11) ∷ (((((+ 2) * x9) + ((+ 2) * x10)) + ((+ 2) * x12)) + x13) ∷ (((((+ 2) * x11) + x12) + ((+ 2) * x13)) + x14) ∷ (((x9 + x11) + ((+ 2) * x12)) + ((+ 2) * x14)) ∷ (((((+ 3) * x8) + x12) + ((+ 2) * x13)) + ((+ 2) * x14)) ∷ [])
+
+stepCommutes5 : ∀ (x : Source Rank.r14) →
+  encode Rank.r14 (sourceStep5 x) ≡ targetStep5 (encode Rank.r14 x)
+stepCommutes5 (x0 ∷ x1 ∷ x2 ∷ x3 ∷ x4 ∷ x5 ∷ x6 ∷ [])
+  rewrite RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((((((Κ (+ 2) ⊗ x2) ⊕ x6) ⊕ (((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5)) ⊕ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3)) ⊕ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5)) ⊕ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6)) ⊕ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6))) ⊕ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6))) , (Κ (+ 6) ⊗ ((((((x0 ⊕ x1) ⊕ x2) ⊕ x3) ⊕ x4) ⊕ x5) ⊕ x6)))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5) , ((Κ (+ 2) ⊗ (x1 ⊕ x2)) ⊕ ((Κ (+ 2) ⊗ x4) ⊕ x5)))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → ((((Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3)) ⊕ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5)) ⊕ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6)) , (((Κ (+ 3) ⊗ (((Κ (+ 2) ⊗ x2) ⊕ x3) ⊕ x4)) ⊕ (Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ x1) ⊕ x5))) ⊕ ((x3 ⊕ x5) ⊕ x6)))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5) ⊕ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3)) , (((Κ (+ 3) ⊗ x3) ⊕ (Κ (+ 2) ⊗ (x1 ⊕ x2))) ⊕ (((Κ (+ 3) ⊗ x0) ⊕ x1) ⊕ x5)))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → ((((Κ (+ 3) ⊗ ((Κ (+ 2) ⊗ x2) ⊕ x6)) ⊕ (((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5)) ⊕ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6))) , ((((Κ (+ 2) ⊗ (((Κ (+ 2) ⊗ x2) ⊕ x3) ⊕ x4)) ⊕ (Κ (+ 2) ⊗ (x1 ⊕ x2))) ⊕ (Κ (+ 2) ⊗ (x1 ⊕ (Κ (+ 2) ⊗ x6)))) ⊕ ((x3 ⊕ x5) ⊕ x6)))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6)))) , ((((Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ x1) ⊕ x5)) ⊕ (x1 ⊕ (Κ (+ 2) ⊗ x6))) ⊕ (Κ (+ 2) ⊗ ((x3 ⊕ x5) ⊕ x6))) ⊕ ((Κ (+ 2) ⊗ x4) ⊕ x5)))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5) ⊕ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6))) ⊕ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6))) , ((((((Κ (+ 2) ⊗ x2) ⊕ x3) ⊕ x4) ⊕ (((Κ (+ 3) ⊗ x0) ⊕ x1) ⊕ x5)) ⊕ (Κ (+ 2) ⊗ (x1 ⊕ (Κ (+ 2) ⊗ x6)))) ⊕ (Κ (+ 2) ⊗ ((Κ (+ 2) ⊗ x4) ⊕ x5))))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6)) ⊕ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6))) , ((((Κ (+ 3) ⊗ x3) ⊕ (x1 ⊕ (Κ (+ 2) ⊗ x6))) ⊕ (Κ (+ 2) ⊗ ((x3 ⊕ x5) ⊕ x6))) ⊕ (Κ (+ 2) ⊗ ((Κ (+ 2) ⊗ x4) ⊕ x5))))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3)) ⊕ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6))) , ((Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3)) ⊕ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6))))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → ((((Κ (+ 3) ⊗ (((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5)) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5))) ⊕ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6))) , (((Κ (+ 3) ⊗ (((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5)) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5))) ⊕ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6))))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → ((((Κ (+ 3) ⊗ ((Κ (+ 2) ⊗ x2) ⊕ x6)) ⊕ (Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3))) ⊕ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5)) , (((Κ (+ 3) ⊗ ((Κ (+ 2) ⊗ x2) ⊕ x6)) ⊕ (Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3))) ⊕ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5)))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5)) ⊕ (Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3))) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6))) ⊕ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6))) , ((((Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5)) ⊕ (Κ (+ 2) ⊗ (((Κ (+ 3) ⊗ x0) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ x3))) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6))) ⊕ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6))))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5)) ⊕ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6)) ⊕ (Κ (+ 2) ⊗ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6)))) ⊕ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6))) , ((((Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5)) ⊕ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6)) ⊕ (Κ (+ 2) ⊗ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6)))) ⊕ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6))))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5) ⊕ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5)) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6))) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6)))) , ((((((Κ (+ 3) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x3)) ⊕ x5) ⊕ ((((Κ (+ 2) ⊗ x1) ⊕ (Κ (+ 2) ⊗ x2)) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ x5)) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6))) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6)))))) refl x0 x1 x2 x3 x4 x5 x6
+  | RingZ.solve 7 (λ x0 x1 x2 x3 x4 x5 x6 → (((((Κ (+ 3) ⊗ ((Κ (+ 2) ⊗ x2) ⊕ x6)) ⊕ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6)) ⊕ (Κ (+ 2) ⊗ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6)))) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6)))) , ((((Κ (+ 3) ⊗ ((Κ (+ 2) ⊗ x2) ⊕ x6)) ⊕ ((((Κ (+ 2) ⊗ x3) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ x6)) ⊕ (Κ (+ 2) ⊗ (((x1 ⊕ x3) ⊕ (Κ (+ 2) ⊗ x4)) ⊕ (Κ (+ 2) ⊗ x6)))) ⊕ (Κ (+ 2) ⊗ ((((Κ (+ 3) ⊗ x0) ⊕ x4) ⊕ (Κ (+ 2) ⊗ x5)) ⊕ (Κ (+ 2) ⊗ x6)))))) refl x0 x1 x2 x3 x4 x5 x6
+  = refl
+
+data Mark71 : Set where
+  degree2 degree5 : Mark71
+
+sourceMarked : Mark71 → Source Rank.r14 → Source Rank.r14
+sourceMarked degree2 = sourceStep Rank.r14
+sourceMarked degree5 = sourceStep5
+
+targetMarked : Mark71 → Target Rank.r14 → Target Rank.r14
+targetMarked degree2 = targetStep Rank.r14
+targetMarked degree5 = targetStep5
+
+markedStepCommutes : ∀ l x → encode Rank.r14 (sourceMarked l x)
+  ≡ targetMarked l (encode Rank.r14 x)
+markedStepCommutes degree2 = stepCommutes Rank.r14
+markedStepCommutes degree5 = stepCommutes5
+
+-- Arbitrary alternating finite words, not just repeated powers.
+runSource : List.List Mark71 → Source Rank.r14 → Source Rank.r14
+runSource List.[] x = x
+runSource (l List.∷ ls) x = runSource ls (sourceMarked l x)
+
+runTarget : List.List Mark71 → Target Rank.r14 → Target Rank.r14
+runTarget List.[] y = y
+runTarget (l List.∷ ls) y = runTarget ls (targetMarked l y)
+
+wordCommutes : ∀ ls x → encode Rank.r14 (runSource ls x)
+  ≡ runTarget ls (encode Rank.r14 x)
+wordCommutes List.[] x = refl
+wordCommutes (l List.∷ ls) x = trans (wordCommutes ls (sourceMarked l x))
+  (cong (runTarget ls) (markedStepCommutes l x))
+
+wordReadback : ∀ ls x → decode Rank.r14 (runTarget ls (encode Rank.r14 x))
+  ≡ runSource ls x
+wordReadback ls x = trans (cong (decode Rank.r14) (sym (wordCommutes ls x)))
+  (readback Rank.r14 (runSource ls x))
