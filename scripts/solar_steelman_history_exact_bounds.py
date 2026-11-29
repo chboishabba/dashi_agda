@@ -9,11 +9,24 @@ def abs_upper(v):
     v=S.expand(v)
     return abs(S.re(v))+abs(S.im(v))
 
+def outward(v,side):
+    """Q(sqrt(2)) scalar enclosure: lower or upper exact rational bound."""
+    from solar_steelman_history_harmonic_enclosure import rational_quadratic
+    v=S.expand(v)
+    if v.is_Rational:return v
+    q,e=rational_quadratic(v)
+    assert q.is_Rational and e>=0
+    if side=='upper':return q+e
+    if side=='lower':return q-e
+    raise ValueError('unknown enclosure direction')
+
 def ratio_bounds(c):
-    low=c[0]-2*sum(abs_upper(c[k]) for k in range(1,5))
+    # Actual Fourier primitives contain sqrt(2). Bound numerator terms
+    # upwards and the positive denominator downwards before division.
+    low=outward(c[0],'lower')-2*sum(outward(abs_upper(c[k]),'upper') for k in range(1,5))
     assert low>0
-    d1=2*sum(k*abs_upper(c[k]) for k in range(1,5))
-    d2=2*sum(k*k*abs_upper(c[k]) for k in range(1,5))
+    d1=2*sum(k*outward(abs_upper(c[k]),'upper') for k in range(1,5))
+    d2=2*sum(k*k*outward(abs_upper(c[k]),'upper') for k in range(1,5))
     # R has two energy entries 1/S and two phase entries +/- S'/S.
     r=2*(1+d1)/low
     rp=2*d1/low**2+2*d2/low+2*d1*d1/low**2
