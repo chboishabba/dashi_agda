@@ -121,7 +121,7 @@ def ambient_bounds(m,a,gain=S.Integer(100),Wstar=S.Integer(100)):
     for j in a['order'][1:]:
         k=a['parent'][j];f=a['flows'][j];src=k if f>0 else j
         launch[src]+=(abs(f)+gain)*rb['r']/2
-    rb['a']=2*J+2*P+phase_source+rb['r']+rotor+reservoir+max(launch)
+    rb['a']=outward(2*J+2*P+phase_source+rb['r']+rotor+reservoir+max(launch),'upper')
     return rb
 
 def fixture():
