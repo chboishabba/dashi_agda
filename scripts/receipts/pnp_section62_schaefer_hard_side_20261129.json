@@ -1,5 +1,6 @@
 {
-  "sourceCommit": "c25bda1bdd61db1e9ada5eed216d4b3427974839",
+  "sourceCommit": "79b4140110cf00cb0e41a201fa5bc428fbb5a0cb",
+  "sourceBlob": "f469512b383cff1ae6b26304d505005f7041a34d",
   "execution": "exact JS function bodies in tool runtime",
   "status": "PASS",
   "stats": {
@@ -1621,7 +1622,7 @@
     "extensions": 1427,
     "reverseExtensions": 9,
     "maxTemplateClauses": 621,
-    "hardEmptyControl": 1
+    "hardEmptyControl": 2
   },
   "scope": "finite ternary idempotent clone certificates, canonical pp exact-one gadgets, shared pin orientation, 3CNF-to-positive-exact-one reduction; source witness extensions; no general SAT speedup"
 }
