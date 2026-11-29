@@ -139,6 +139,7 @@ ROOTS = {
   "Welds/PNPSection66WholeBitstreamInverseAcceptanceExact.lean",
   "Welds/PNPSection67EncodedEvaluationWorkAcceptanceExact.lean",
   "Welds/PNPSection68BitstreamSoundnessAcceptanceExact.lean",
+  "Welds/PNPSection68EncodedSATDecisionAcceptanceExact.lean",
  ]),
 }
 
