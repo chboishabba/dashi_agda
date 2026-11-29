@@ -342,6 +342,18 @@ PARTS["terminal"] += [
  ("BR322.exact","check_hopf369_br322_exact_port_lemma.py",())
 ]
 
+PARTS["terminal"] += [
+ ("BR323.driven3","check_hopf369_br323_driven_reservoir.py",("--n","3")),
+ ("BR323.driven5","check_hopf369_br323_driven_reservoir.py",("--n","5")),
+ ("BR323.driven7","check_hopf369_br323_driven_reservoir.py",("--n","7")),
+ ("BR323.driven9","check_hopf369_br323_driven_reservoir.py",("--n","9")),
+ ("BR323.zero7","check_hopf369_br323_driven_reservoir.py",("--n","7","--drive","zero")),
+ ("BR323.refine7","check_hopf369_br323_driven_reservoir.py",("--n","7","--steps","12","--dt",".0005")),
+ ("BR323.original7","check_hopf369_br323_driven_reservoir.py",("--n","7","--mode","original")),
+ ("BR323.original9","check_hopf369_br323_driven_reservoir.py",("--n","9","--mode","original")),
+ ("BR324.exact","check_hopf369_br324_reservoir_certificate.py",())
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
