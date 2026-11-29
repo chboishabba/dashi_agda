@@ -1084,3 +1084,93 @@ The implementation uses exact rational bivariate Taylor arithmetic, the W4 expli
 Reuse W4 repaired static Friedrichs graph proof, W5 actual moving principal cancellation, constraint elimination and compatibility recurrence together. The next mathematical target is a uniform commuted graph/trace estimate for the *time-dependent* material operator, with the radius trace supplied by that domain and lapse fixed by a single common exterior clock. Then prove centre regularity and match the interior/collar flux, construct nonlinear iteration and constraint propagation with uniform estimates, and reconstruct the common moving Israel/GHY corner geometry. The formal wall inverse is not an analytic or Cauchy evolution existence theorem. The fixed-mass spherical exterior no-go remains unchanged. No nonspherical, F8, G3/G4 or other lane physical claim is paid by the present radial result.
 
 Local exact replay: all three W5 checkers passed with per-checker 90s cap and their literal Git blobs verified. Runner registers them and the proof DAG pins their exact W4 source owner, with three added malformed-claim controls (55 declared). Full aggregate, native receiver, formal kernel and physical certification not run. All 12 lanes and 36 physical obligations remain OPEN.
+
+
+## W6 — Moving linearized time-graph estimate, mixed constraints, centre and spherical corner (29 Nov)
+
+Reopened actual head 07edfc07f3814a4a6c3839a8eea1ad38a8ec4314. W5 already constructs the source-specific moving singular symmetrizer, bounded uncommuted collar energy and all-order formal normal inverse. Reuse those, not a new recurrence. Rechecked Hopf #1554 head adb00c674590351169dc769501c8e2d34f19cc4b BR56 (blob c5897f13118f993e89f91cb0776bb03c680f0a09, derivative-paid graph conditional on true trace/tame coefficients), BR305 (4dc8e4b3cab9c10107a6fe1c3840ef6467634715, sourced FLRW subsidiary only), and original F8 two-level Israel trace (42b2a40e45504ff64bb57b77f8f5f4bfeb5bf51e, independent zero mode and reciprocal cancellation). These are useful existing donors, not source-identical TOV estimates. No new F8/G3/G4 physical admission in this cut.
+
+### W6.1 Exact conjugation pays the moving linearized time-commutator
+
+Use the W5 metric/radius shear \(u=(\widehat{\delta J},\delta Z)\), original principal matrix \(A=N[[Z,J],[f/J^3,Z]]\), symmetrizer \(H=[[f/J^4,Z/J],[Z/J,1]]\) and \(P=\operatorname{diag}(0,1)\). Fix a collar \(z=1-y\in(0,\delta]\), smooth compatible background, \(D=z k\) with positive bounded k, uniformly positive timelike margin \(X=f/J^2-Z^2\), positive lapse and material Jacobian, and bounded required derivatives. W5 yields \(u_t-Au_z=PAu/z+\text{bounded terms}\) (the regular part of \(D_y/D\) is retained). Instead of commuting this with a time-dependent singular matrix, set
+\[
+ w=A u,\quad {\cal G}=\partial_z+P/z,\quad Q=A^{-\mathsf T}HA^{-1}.
+\]
+Then the linearized equation is exactly of the form
+\[
+ w_t=A{\cal G}w+B w+C V+h,\quad V=(\delta r,\delta m,\delta q),\quad q=\log(N/\sqrt f).
+\]
+Here B,C collect bounded coefficient terms including derivatives of A, the W5 shear and the constraint substitutions; h is an independent regular inhomogeneity (zero for homogeneous linearization). Under the stated background assumptions, these coefficients and the finite number of derivatives used below are bounded. The source-specific identities \(QA=A^\mathsf TQ\) and
+\(\operatorname{sym}(QAP)=QA/2\) are checked in the new exact source. Thus in
+\(E[w]=\frac12\int_0^\delta D w^\mathsf TQw\,dz\),
+the \(D_z\) derivative of the principal flux cancels the singular work:
+\[
+ -D_z QA/2+(D/z)\operatorname{sym}(QAP)=-z k_z QA/2.
+\]
+All remaining volume terms have the regular weight D, including Q_t and D_t. The signed inner-face flux is \(D w^\mathsf TQA w/2\) at z=delta; the z=0 term vanishes for smooth compatible perturbations. Do not discard the inner flux.
+
+Let \(v=w_t\), \(T=A_t A^{-1}\). Since \({\cal G}\) is time-independent and \({\cal G}w=A^{-1}(v-Bw-CV-h)\),
+\[
+ v_t=A{\cal G}v+(B+T)v+(B_t-TB)w+C V_t+(C_t-TC)V+h_t-Th.
+\]
+No differentiated singular coefficient or additional spatial derivative remains. For arbitrary finite n the exact ordered Leibniz identity
+\[
+ [\partial_t^n,A]{\cal G}w
+ =\sum_{i=1}^n {n\choose i} A^{(i)}
+ \sum_{j=0}^{n-i}{n-i\choose j}
+ (A^{-1})^{(j)}(w^{(n-i-j+1)}-F^{(n-i-j)}),\quad F=Bw+CV+h
+\]
+uses w derivatives at most n and F derivatives at most n-1, with the order of matrix factors retained. Thus the linearized time hierarchy has no additional time derivative in its commutator. The coefficient derivatives of the *nonlinear unknown background* are not bounded by this argument; do not infer a quasilinear tame estimate.
+
+### W6.2 Actual mixed wall/inner constraint anchors
+
+The W5 constraint geometry gives \(V_z=B_c V+C_c w\) with bounded coefficients and the mass/relative lapse rows of \(C_c\) carrying an extra factor z. This follows from D,H vanishing on the fixed material surface; the unweighted radius row is retained. With fixed exterior mass M and common normalized exterior clock, \(\delta m(0)=\delta q(0)=0\). Supply only the radius value \(\delta r(\delta)\) from the interior. Integrate the radius row backwards from delta and mass/lapse forwards from 0, instead of assuming three independently prescribed inner anchors. If \(\|B_c\|\le M_c\), the mixed integral operator \(T_{B_c}\) on unweighted vector \(L^2(0,\delta)\) satisfies \(\|T_{B_c}\|\le M_c\delta\): for each row use Cauchy-Schwarz on its integration interval, bound the interval length by delta, integrate over z and sum the squared row bounds. Hence for \(M_c\delta\le1/2\) it has a unique Neumann inverse with norm at most 2. The forcing radius primitive is bounded using \(\int_0^\delta \log(\delta/z)\,dz=\delta\); the mass/lapse forcing uses \(\int_0^z s\,ds=z^2/2\). For a common row norm bound \(M_c\) after factoring z from the two weighted rows,
+\[
+ \|V\|_{L^2}\le 2\{\sqrt\delta\,|\text{anchor}|+M_c(\sqrt\delta+\delta^{3/2}/\sqrt6)\|w\|_z\},
+ \quad\|w\|_z^2=\int_0^\delta z|w|^2 dz.
+\]
+This estimate is valid for the distributional mixed integral solution, not a wall radius trace bound from the first energy. Time differentiation keeps the factor z in the mass/lapse forcing. Differentiating the constraint n times gives the same inverse for \(V^{(n)}\), lower derivatives and commutator products already paid inductively; wall mass/clock time anchors remain zero. Thus \(\|V^{(n)}\|_{L^2}\) is bounded by the time energies through n, interior radius anchors through n and the bounded coefficient jets.
+
+For smooth homogeneous perturbations, applying Young to the regular volume work, using these mixed constraint bounds and summing the energies of \(w^{(j)}\) through n proves the conditional collar inequality
+\[
+ \partial_t E_{\le n}\le C_n\big(E_{\le n}+\sum_{j\le n}|\partial_t^j\delta r(\delta)|^2\big)+
+ \sum_{j\le n}{D\over2}(w^{(j)})^\mathsf TQA w^{(j)}\big|_{\delta}.
+\]
+For inhomogeneous perturbations add the weighted squared time-source norms through n. Constants depend on the stated positive margins, collar length and finite background coefficient jets. This is a written linearized energy inequality, not a global evolution or a uniform nonlinear iteration. For a global result the signed artificial interface flux must cancel in a common interior energy, or be bounded by that interior estimate.
+
+### W6.3 One graph pays radius trace; two graphs pay material trace
+
+At fixed time put \(g={\cal G}w\). If \(w,g\in L^2(z\,dz)\), distributional integration gives \(w_1'=g_1\), \((zw_2)'=zg_2\). The homogeneous \(C/z\) branch is excluded by the weighted norm, so
+\[
+ w_2(z)=z^{-1}\int_0^z s g_2(s)\,ds,\quad |w_2(z)|\le 2^{-1/2}\|g_2\|_{L^2((0,z),s\,ds)}.
+\]
+In particular \(w_2\to0\), but \(w_1\) need not have a finite trace. Choose an averaging point \(\xi\in[\delta/2,\delta]\) with \(|w_1(\xi)|^2\le 8\|w_1\|_z^2/(3\delta^2)\). Cauchy-Schwarz gives
+\(|w_1(z)-w_1(\xi)|^2\le |\log(z/\xi)|\|g_1\|_z^2\), and its logarithm has integral at most \(2\delta\). Together these yield the conservative explicit estimate
+\[
+ \|w\|_{L^2}^2\le(8/\delta)\|w\|_z^2+5\delta\|g\|_z^2.
+\]
+Weighted Hardy integration by parts gives \(\|w_2/z\|_z\le\|g_2\|_z\); if \(g_2\in L^2(dz)\), the unweighted version gives \(\|w_2/z\|_{L^2}\le(2/3)\|g_2\|_{L^2}\). The boundary term at zero vanishes by the Cauchy-Schwarz formula and absolute continuity of the input integrals. The upper-end integration-by-parts boundary term has nonpositive sign and need not be discarded as zero.
+
+By W6.1, the first time graph controls g in weighted L2 from w_t, w,V and h. The unweighted w bound, mixed constraint solve and \(V_z=B_cV+C_c w\) then give \(V\in H^1\) on the collar, including an actual radius trace at z=0. This pays the W5 wall-position obstruction in the first time graph. It does NOT pay a material point trace: the function \(w_1=\log\log(1/z)\) near zero (smoothly cut off farther in) has finite weighted norm and finite weighted derivative, but diverges at zero.
+
+With two time levels above E0, the same first graph estimate for \(w_t\) gives \(w_t\in L^2(dz)\). Consequently \(g=A^{-1}(w_t-Bw-CV-h)\in L^2(dz)\) for homogeneous perturbations or an unweighted L2 inhomogeneity h. Now \(w_1\in H^1\), \(w_2/z\in L^2\), and \(w_2'=g_2-w_2/z\in L^2\). Hence \(w\in H^1\) with
+\[
+ |w_1(0)|\le\delta^{-1/2}\|w_1\|_{L^2}+\sqrt\delta\,\|g_1\|_{L^2},\quad w_2(0)=0.
+\]
+Since \(w_2=(Au)_2\), this last condition is exactly the linearized original Euler wall relation after the W5 shear, not an invented incoming boundary datum. Invert A and undo the shear, using the controlled V trace, to recover both physical material traces. This is a conditional **time-dependent linearized two-level collar graph-domain trace** for the actual moving radial principal matrix, not merely a static potential estimate. It is not an estimate for arbitrary finite-energy data at t=0, nor proof that the nonlinear solution propagates the required domain.
+
+### W6.4 Central pole and conditional spherical corner
+
+For a smooth isotropic centre use \(r=y q(y^2),\ Z=y v(y^2),\ m=y^3\mu(y^2),\ N=n(y^2)\) with q>0. Then \(J=q+2y^2q'\), f,N,J even, \(Z,J_y\) odd, \(f(0)=1\). In W4 Euler remainder S, the only possible 1/y residue comes from explicit \(D_Y,H_Y,D_r\) and \(2/r\). Substituting the actual bare or repaired action with \(b=y^2/r^2-1\), the sum gives exactly
+\[
+ \lim_{y\to0}y S=4(a(0)-d(0))/q(0)^2=0,
+\]
+since the original source has \(p_\theta(0)=p_r(0)\), \(F_0(0)=1\). In the repair the apparent extra strain poles cancel because \(b+1=q^{-2}\). Remaining terms are odd and O(y) on smooth parity profiles, so \(r_t/y\) and \(Z_t/y\) are regular even expressions near centre, assuming D stays positive there. This pays the source-specific central algebraic singularity; the actual higher radial centre energy and nonlinear estimates remain separate.
+
+For the spherical vacuum-matched timelike tube with common f, proper radial velocity \(v_\tau\), and common normalized polar slice, the normal boost has \(\eta=\operatorname{arsinh}(v_\tau/\sqrt f)\). The standard oriented Lorentzian joint density for a common sphere is proportional to \(4\pi R^2\eta/(8\pi G)\). The two faces have opposite outward orientation, hence opposite boost, and the joint terms cancel on a common matched embedding/slice. A mismatch in boost does not cancel. This is a conditional spherical corner integrand cancellation (also its variations tangent to the matched family), not the complete off-shell moving EH/GHY variation or nonspherical corner proof. Credit standard Hayward joint and Israel geometry; no new gravitational action claimed.
+
+### W6.5 Acceptance and genuinely remaining cut
+
+Three literal local SymPy scripts: check_tov_fixed_label_commuted_graph.py (6471ebd824d6f8863c7057c020b0785386d9f830), check_tov_fixed_label_center_corner.py (dd3dab4dc5c19568a150fbd4bc8f000e4e8fcf89), check_tov_fixed_label_mixed_constraint_graph.py (5cdb4328482dc8c2a11ba45800e69a54be71fdef). All three passed; source pin and runner integration recorded; 58 malformed-claim controls declared. Written analytic estimates above use the verified identities and explicit integral inequalities, not an independently formalized kernel theorem. Do not claim actual nonlinear evolution or full domain acceptance.
+
+Remaining radial max-cut: (i) derive a uniform nonlinear coefficient/graph-domain tame bound in the actual W4 action, including the shear and time derivatives at highest order; (ii) construct centre-to-collar common energy with no artificial flux/anchor deficit, using actual smooth parity and source constraint reconstruction; (iii) prove existence via compatible nonlinear iteration or a convergent analytic wall germ followed by genuine centre-compatible Cauchy matching, not merely a formal wall series; (iv) reconstruct a smooth Einstein solution with uniform constraint propagation, timelike monotone labels, matched mass/clock and full action variation. W5 formal recurrence, W6 linearized trace and conditional spherical corners are now written, so do not list them as wholly missing. The fixed-mass exterior no-go still holds. All-parity interior master trace, F8 original same-clock native/continuum, G3/G4 coupled physical source and empirical receivers remain independent. All twelve lanes and all 36 physical obligations stay open; full aggregate and native/kernel replay not run.
