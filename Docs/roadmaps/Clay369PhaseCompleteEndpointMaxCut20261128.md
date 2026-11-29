@@ -4069,3 +4069,51 @@ The growing sections 55–67 depend on precise Mathlib tactic names, grading API
 - **RH #121/#108** xi conjugation/reflection and original source admission are not a global off-line zero-exclusion argument.
 
 **Acceptance campaign**: central runner scripts/check_clay_section36_native_campaign.py commit 717ab4aedafb70c40898d1d09de52b33bd1743db, schema Clay67NativeAcceptanceV1, with exactly 85 DISTINCT owner native root entries plus one separate RH source admission = **86 gates**. Fail-closed test source scripts/test_clay_section37_native_campaign_fail_closed.py commit 870729368f3590d7de08ee0fc33420f2c00d5320. Native 86-gate campaign has NOT been run. Static path uniqueness and source heads were checked. No universal Clay theorem solved or native-accepted in this Section67 cut.
+
+
+## Section 68 — reverse CNF bitstream parser soundness and true/false/reject SAT weld (2026-11-29)
+
+**Geometry-first prioritization**: This cut addresses a genuine missing converse proof instead of stacking more speculative consumer theorems across the other Clay lanes while native Lean/Agda remains unavailable. Inspect original owner and imports before adding new assumptions. Start state PNP #119 68dba39bf95ae2243a201f705d871e63c467676a; NS #123 ae4b82419b97ec596c7a4d61ff29230c089a1864; Hodge/BSD #124 ddec953b1211314d812b20d3ad154cab9e33f3f0. All remain owner-PR branches, not assumed merged default.
+
+### Original source PNP #119: decode accepted input -> EXACT source bytes
+
+- Welds/PNPOriginalCNFBitstreamSoundnessExact.lean commit 7380cdc45c066306ea0673f78e65475650dff768. Consumes existing original signed CNF syntax, actual List Bool encoder, original recursive readUnary/decodeLiteral/decodeClauseFuel/decodeCNFFuel, and Section66 full encode→decode inverse. No predicate-oracle or replacement parser.
+- New SOURCE-WRITTEN converse theorems at four exact grammar levels, each with an accepted parser result as antecedent: readUnary_sound (consumed unary true-run and final false, preserving remainder); decodeLiteral_sound (Fin n index, polarity, original suffix); decodeClauseFuel_sound (entire original clause including delimiter); decodeCNFFuel_sound (entire original formula, including terminal false). The final decodeCNF_sound states that if the original parser accepts raw bitstream b as φ, then encodeCNF φ = b. Together with Section66 decodeCNF_encode this yields decodeCNF_iff_canonical.
+- Native acceptance Welds/PNPSection68BitstreamSoundnessAcceptanceExact.lean commit 3a3943175c93928d898926be216efeacc5b9453d. NO native Lean elaboration receipt. The converse proof bodies must be compiled before being treated as certified; all name/API issues and proof elaboration remain subject to native failure.
+- Meaning: parser can no longer silently accept a noncanonical source bitstream IF these proofs elaborate. The index and signs are the same original literal symbols, and every bit is accounted for. This is REPRESENTATION soundness, not polynomial SAT nor a superpolynomial lower bound.
+
+### Actual encoded input now has an explicit three-way SAT answer
+
+- Welds/PNPOriginalEncodedSATDecisionExact.lean commit 4129a2e0d3b737f58b1b86127b54afcf708e276d, acceptance Welds/PNPSection68EncodedSATDecisionAcceptanceExact.lean commit 29233344aecb73a819f365f0a1dda703574b4365.
+- Defines decideEncodedCNF n bits : Option Bool by applying the EXISTING original complete exhaustive CNF evaluator to the result of the EXISTING original bitstream parser. Four source-written theorems specify:
+    (1) canonical encodeCNF input returns some(decideCNF φ);
+    (2) some true iff bits encode a typed original CNF with an actual satisfying assignment;
+    (3) some false iff bits encode an original CNF with NO satisfying assignment;
+    (4) none iff NO typed canonical CNF φ encodes to these exact bits.
+- This is not a new efficient algorithm. It preserves Section60–62 exponential exhaustive search and its actual full/early comparison; proof of uniform bounded machine work over all inputs and resource-sharing accounting is STILL OPEN. Do not identify syntax encoding length or these AST visit receipts with general TM time.
+- Source acceptance is *not* kernel or Clay endpoint acceptance.
+
+### Executed adversarial reverse-direction controls
+
+Local independent exact Boolean implementation of the same original recursive parser grammar/fuel n+|bits|+2 passed:
+  canonical formulas n=0..4: 7,824;
+  canonical assignment checks: 103,592;
+  arbitrary bitstrings length 0 through 16 for each n=0..4: **655,355**;
+  parser accepted: **6,494**, rejected: **648,861**;
+  for EVERY accepted raw bitstream, encodeCNF(parsed φ) was IDENTICAL to the original input, and every source canonical formula decoded exactly.
+The bounded test script was committed at scripts/check_clay_section68_parser_soundness.py commit 0d2c61ab4095e46ad35b97e03217041bc156e301. The local script used the same parser semantics but was not byte-for-byte executed from the GitHub checkout, so **do not claim an exact committed-script execution receipt**. These are finite falsification tests and NOT native Lean proof.
+
+### All six mathematical endpoint gates remain distinct
+
+- PNP: after proper native Section64–68 owner source checking, actual encoded uniform machine state/step semantics including parsing, work memory, sharing, branching and clock cost; then unconditional P vs NP universal endpoint. Source algorithm cost only shows one exponential SAT solver and an early-exit countercontrol.
+- NS: same selected original Fourier pressure and raw momentum test sequence, physical torus Fourier transform and dense test-function identification, spacetime distributional equation, actual energy/trace, and **independent critical uniform continuation or counterexample**.
+- Hodge: selected original quotient cone power-torsion and homogeneous degree-balanced chart values remain SOURCE-WRITTEN; need actual graded degree-zero localization, overlap restriction/gluing, proper cycle and rational cohomology, ultimately universal Hodge across all smooth projective varieties.
+- BSD: chosen complex modular L-function/central jet and arithmetic rank/all-primary Sha beyond real signed Mellin and 2-Selmer sources; universal rank equality not yet achieved.
+- YM: native Agda --safe original CMP102 source and real 4D OS/reflection-positive continuum mass gap, not scalar zero alone.
+- RH: analytic same-ξ global nontrivial zero exclusion off critical line. Functional reflection, positive finite certificates and admission metadata do not pay this theorem.
+
+### Native campaign and fail-closed boundary
+
+Central runner scripts/check_clay_section36_native_campaign.py at commits b6df3c13c743e34f109c87b09b6c5c41ad066896 and 7c249ae5de587733f5da59c1f3055a4f1af86e15, schema Clay68NativeAcceptanceV1; **87 unique native original owner roots plus 1 independently pinned RH source admission = 88 mandatory gates**. Fail-closed tests scripts/test_clay_section37_native_campaign_fail_closed.py commit 41274ce829dcfbf0349494eb5fd0553a3975388f. The inventory is a selection; no 88-gate kernel receipt exists from this session. Lean/Lake/Agda binaries unavailable here. Next P0 should be exact native compilation and repairing these PNP proof bodies and Section55–67 chains before adding more source roots; local Python model PASS is never equivalent to native Lean PASS.
+
+**Success criterion**: do not mark any Clay problem complete without exact original universal statement, actual native proof acceptance, independent mathematical review and comprehensive countercontrols. No endpoint claimed solved in Section68.
