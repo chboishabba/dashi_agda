@@ -337,3 +337,65 @@ This supersedes any earlier language requiring C1–C4 semantic/trajectory
 completion before baseline training. Existing corpus tools remain useful
 but optional. New masking benchmark and actual corpus packer are not
 implemented by this documentation change; no execution or training claimed.
+
+
+### 29 November — warm checkpoint / ordinary corpus maximum cut
+
+Current user endpoint is learned geometric mechanism and independent
+generalization, not world construction. Reopened master and #1550
+GrokkingGeometricCrystallisationMemoryRoutingExact (hypothesis, not
+empirical sequence), ConsumerFibreRepairExact search owner, original
+joint indexed future theorem, and Leech source owners prepare_real_leech_tokens,
+strict dense token validator/trainer, historical paired restore/seed_weld,
+exact_seed_split and phase_reverse_solve. Reuse these rather than write
+another generic hypothesis or proof of supplied action. Prior PR heads
+#1550 ae84b4d, Leech #5 79c7f13, #1250 ea91ece, #1291 c68b44f,
+#1217 09166d5, #1554 adb00c6, SLR #80 1d4af59, Lean #125 1a96f69
+checked; independent donor trees not exhaustively re-audited.
+
+Leech #5 0d9c566 implements and documents five new source modules and
+regressions:
+- ordinary local token windows (116f1a9/bf10e49) into original dense
+  trainer, declared split and exact token-window collision guard;
+- formal completion masks (d308af5), exact original byte reopening and
+  private targets, no independent proof verification yet;
+- frozen original historical seed Reynolds decomposition/actual native
+  consumer intervention (993741d/4ebb37d), E, R, E+matched complementary
+  null, full reopened B vs original raw arithmetic;
+- cross-time exact delta decomposition (3c2ad0f), missing snapshots and
+  identity gates;
+- native dense corpus CE/layer probe (a9a61db), existing triad observer
+  and strict checkpoint loader; not task-character or MoE router evidence.
+
+Exact cross-time weld on a common orthogonal projector P:
+B_t=E_t+R_t with E_t=P B_t, R_t=(I-P)B_t. By linearity,
+Delta B=Delta E+Delta R; image and kernel orthogonality imply
+||Delta B||^2=||Delta E||^2+||Delta R||^2. The new receipt join checks
+these identities as rational arithmetic on actual stored bases, with
+same canonical chart and arm. This is not proof that a learned
+nonlinear recurrence is conjugate across time or that removal of R
+preserves future consumers. Existing joint consumer theorem and
+ConsumerFibreRepairExact give the exact latter exit: both observation
+and successor congruence, or retained actual separating residual.
+No additional universal proof axiom introduced, no new kernel run.
+
+Remaining:
+W0/W1/M0/M2/M4/M5 actual historical/fitted recurrent source reopening,
+full learned operator/chart/guard correspondence and numerical guards,
+future sufficiency on declared domain or witness; existing exact
+constructors not missing. W2/M3/M7 independent natural learned actions,
+signed phase and causal proof/language intervention; no forced SLR
+annotations. W3/M6 complete prior fixed registration and actual warm
+snapshot trajectories; separate parameter transplant training with
+matched architecture/function/capacity and optimizer clock. W4/M8
+original LILA R1-R5, N1-N5, native language baseline and independent
+quality/cost; formal corpus ordinary training, actual masks and isolated
+prover-owned unchanged-goal/axiom/import acceptance. W5 actual dyadic
+product, real lift, normalizer/cover class, char0 and FLM/JMD same object;
+W6 #1291/#1217/#1554 continuous metric/action/domain/energy and physical
+calibration; W7 native receipts and golden kernels. Original 67-module
+registration and active mod3 training owners unchanged. All five new
+test modules source-written, unrun; local private corpus and historical
+binary checkpoints unavailable. See Leech runbook for exact commands,
+limitations and next exits. No new W5/W6 implementation or acceptance
+claimed for this learning-focused cut.
