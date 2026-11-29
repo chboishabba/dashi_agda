@@ -3725,3 +3725,14 @@ RH #121 external admission is not global zero exclusion on the actual completed 
 PNP #119 original exhaustive SAT and shared Toffoli countergeometry prove that input-only read charging cannot lower bound unrestricted shared computational work; true P-vs-NP endpoint requires standard uniform computation cost and an unrestricted separation or polynomial algorithm.
 
 NO NATIVE PASS, NO UNIVERSAL ENDPOINT SOLVED. Commit source+native acceptance+roadmap together. Return to real mathematical obligations rather than multiplying interface layers.
+
+
+### Section 56 integrated pressure addition — actual infinite exchange source
+
+NS #123: OriginalPressureIntegratedTsumExact (Synthesis/NavierStokesOriginalPressureIntegratedTsumExact.lean) committed 5f356179a1a04c836608f387c9d364c3bd23663d. This source constructs original_pressureCell_continuousOn for complex physical pressure cell on each modal flow, original_integrated_pressure_abs_summable for integrals of the absolute norm over t∈[0,T], and original_pressure_time_tsum_exchange:
+∫₀ᵀ originalPressureSeries k (U t) dt = Σ_p ∫₀ᵀ pressureCell (embedMode k) (U p t) (U(k-p)t) dt.
+Finite-subset physical energy at each time, actual amplitude bound and translational lattice convolution prove a uniform B*T majorant on finite sums; continuous coefficients give interval integrability; actual MeasureTheory.integral_tsum_of_summable_integral_norm then pays the exchange. This is mathematical source-written, NOT compiled. The theorem applies all lattice output k including zero. New audit ClayNSSection56IntegratedPressureAcceptanceExact.lean commit cb832a9de1fa8e94b09a154fd83edd7ce5c39474.
+
+The remaining immediate NS local theorem is the quantitative U/V integrated pressure difference via original_pressure_cell_difference_bound + integrated strong squared error (same modal time carrier), then fixed-k limit, distributional physical Fourier equation, energy inequality and genuinely cutoff-independent regularity/continuation. Do not mistake time-tsum interchange for the critical endpoint.
+
+Current Section56 native campaign 27d432cc6c5ddfa09dbb1de4596037c5b5e8366d: 62 distinct selected original-owner roots + independent pinned RH admission = 63 required gates; fail-closed regression aed9cb0cb143f10756a88acd2b845bed63aa7b96. Previous 61-count ledger in first Section56 entry superseded by 62. Shell lookup confirms Lean/Lake/Agda binaries are absent from current assistant container. No native acceptance or universal endpoint claims.
