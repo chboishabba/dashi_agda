@@ -83,9 +83,57 @@ def original_port_observers(a,leaf_Q,p,include_rotor=True,include_material=False
         O.extend(dict(Qrows[k]) for k in range(176,323))
     return O
 
+def transported_word_rank(A_samples,O,p=65537,max_steps=80):
+    """Algebraic mixed-word span: [O A0^j, (O A0^j) A1, ...].
+    This is NOT an observability Gram for the fixed autonomous clock.
+    A rank-n result is an exact Q-rank result only for the rational centres
+    specialized at the supplied time samples.
+    """
+    import numpy as np
+    from scipy.sparse import csr_matrix
+    n=len(A_samples[0])
+    if any(len(A)!=n for A in A_samples):raise ValueError('matrix dimension mismatch')
+    piv={};X=[dict(row) for row in O]
+    for k in range(max_steps):
+        fresh=sum(int(add_pivot(row,piv,p)) for row in X)
+        if fresh==0 or len(piv)==n:break
+        X=multiply(X,A_samples[0],p)
+    W=np.zeros((len(piv),n),dtype=np.int64)
+    for i,row in enumerate(piv.values()):
+        for j,v in row.items():W[i,j]=v
+    basis={}
+    def update(X):
+        for row in X:
+            v=row.copy()
+            for k,pivot in basis.items():
+                fac=v[k]
+                if fac:v=(v-fac*pivot)%p
+            for k in range(n):
+                if v[k]:
+                    v=v*pow(int(v[k]),-1,p)%p
+                    basis[k]=v
+                    break
+    update(W)
+    ranks=[len(basis)]
+    for A in A_samples[1:]:
+        ir=[];jc=[];val=[]
+        for i,row in enumerate(A):
+            for j,v in row.items():
+                ir.append(i);jc.append(j);val.append(v)
+        operator=csr_matrix((np.array(val,dtype=np.int64),(ir,jc)),shape=(n,n))
+        transported=np.asarray(W@operator,dtype=np.int64)%p
+        update(transported)
+        ranks.append(len(basis))
+    return dict(prime=p,ranks=ranks,full_word_rank=len(basis)==n,
+                dimension=n,
+                status='MIXED_WORD_FULL_RANK_RATIONAL_CENTRE_ONLY'
+                       if len(basis)==n else 'MIXED_WORD_RANK_SHORTFALL_INCONCLUSIVE')
+
 def fixture():
     assert observe([{1:1},{0:1}],[{0:1}],65537,5)['full_rank']
     z=observe([{0:1},{1:1}],[{0:1}],65537,5)
     assert z['rank']==1 and z['status']=='MODULAR_RANK_SHORTFALL_INCONCLUSIVE'
-    print('PASS exact modular Krylov rank and shortfall refusal')
+    w=transported_word_rank([[{0:1},{1:1}],[{1:1},{0:1}]], [{0:1}], 65537,4)
+    assert w['ranks']==[1,2] and w['full_word_rank']
+    print('PASS exact modular Krylov and mixed-time transport rank/refusal')
 if __name__=='__main__':fixture()
