@@ -287,3 +287,46 @@ externalToBishopOwnedClayWitness analytic attachment characterization ext =
   externalToOwnedClayWitness analytic (bishopOwnedHalf analytic attachment)
     (bishopOwnedEq analytic attachment)
     (bishopOwnedLineMeansHalf analytic attachment characterization) ext
+
+
+-- Close the selected Bishop half-line predicate in both directions on the
+-- same original zero carrier; use the pre-existing owned strip and BIDI
+-- half characterization. These are transports, not proofs of RH.
+bishopHalfForEveryOriginalZero :
+  (analytic : AnalyticSubstrate) →
+  (attachment : Located.AnalyticLocatedHeightCarrierAttachment
+    analytic Height.bishopLocatedHeightCarrier) →
+  (characterization : BC.BishopCriticalLineHalfCharacterization analytic attachment) →
+  RiemannHypothesisFor analytic →
+  (s : C.Complex (A.carrier analytic)) →
+  Z.nontrivialZero (A.completed analytic) s →
+  bishopOwnedEq analytic attachment (C.realPart (A.carrier analytic) s)
+    (bishopOwnedHalf analytic attachment)
+bishopHalfForEveryOriginalZero analytic attachment characterization h s z =
+  bishopOwnedLineMeansHalf analytic attachment characterization s (h s z)
+
+originalRHFromEveryBishopHalf :
+  (analytic : AnalyticSubstrate) →
+  (attachment : Located.AnalyticLocatedHeightCarrierAttachment
+    analytic Height.bishopLocatedHeightCarrier) →
+  (characterization : BC.BishopCriticalLineHalfCharacterization analytic attachment) →
+  ((s : C.Complex (A.carrier analytic)) →
+    Z.nontrivialZero (A.completed analytic) s →
+    bishopOwnedEq analytic attachment (C.realPart (A.carrier analytic) s)
+      (bishopOwnedHalf analytic attachment)) →
+  RiemannHypothesisFor analytic
+originalRHFromEveryBishopHalf analytic attachment characterization h s z =
+  bishopOwnedHalfMeansLine analytic attachment characterization s (h s z)
+
+bishopOwnedClayWitnessRecoversAnalytic :
+  (analytic : AnalyticSubstrate) →
+  (attachment : Located.AnalyticLocatedHeightCarrierAttachment
+    analytic Height.bishopLocatedHeightCarrier) →
+  (characterization : BC.BishopCriticalLineHalfCharacterization analytic attachment) →
+  (witness : Clay.RiemannHypothesisWitness) →
+  W.strip witness ≡ bishopOwnedStrip analytic attachment characterization →
+  RiemannHypothesisFor analytic
+bishopOwnedClayWitnessRecoversAnalytic analytic attachment characterization =
+  ownedClayWitnessRecoversAnalytic analytic (bishopOwnedHalf analytic attachment)
+    (bishopOwnedEq analytic attachment)
+    (bishopOwnedLineMeansHalf analytic attachment characterization)
