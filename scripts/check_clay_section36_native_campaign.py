@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Section60 all-Clay native campaign, fail closed, exact owner checkouts.
+"""Section61 all-Clay native campaign, fail closed, exact owner checkouts.
 
 Every source and acceptance root is committed on its OWN PR branch.
 This runner checks original native Agda/Lean files in independently
@@ -24,7 +24,7 @@ Usage (replace placeholders with genuine original SHA pins):
     --require-head BSD_HODGE=<40-hex-commit>
     --require-head PNP=<40-hex-commit>
     --require-head RH=<40-hex-commit>
-    --report /checkout/dashi_agda_rollup/Docs/receipts/ClaySection60Native.json
+    --report /checkout/dashi_agda_rollup/Docs/receipts/ClaySection61Native.json
 
 The arguments are shown on separate lines for readability; pass them
 in ONE shell command (or put literal shell line-continuation characters
@@ -83,6 +83,7 @@ ROOTS = {
   "Synthesis/ClayNSSection59RawMomentumAcceptanceExact.lean",
   "Synthesis/ClayNSSection60FiniteFourierTestAcceptanceExact.lean",
   "Synthesis/ClayNSSection60PressureFourierDistributionAcceptanceExact.lean",
+  "Synthesis/ClayNSSection61PressureGradientAcceptanceExact.lean",
  ]),
  "BSD_HODGE": ("bsd_hodge_root", [
   "Synthesis/ClayBSDSection36AllDegreeMellinEnvelopeAcceptanceExact.lean",
@@ -121,6 +122,7 @@ ROOTS = {
   "Welds/PNPSection52SharedInternalCountercontrolAcceptanceExact.lean",
   "Welds/PNPSection54UniformSATBoundaryAcceptanceExact.lean",
   "Welds/PNPSection60ConcreteCNFAcceptanceExact.lean",
+  "Welds/PNPSection61CostedCNFAcceptanceExact.lean",
  ]),
 }
 
@@ -212,7 +214,7 @@ def main() -> int:
         help="Mandatory immutable Git HEAD pin, once per YM,NS,BSD_HODGE,PNP,RH")
     p.add_argument("--timeout", type=int, default=90)
     args = p.parse_args()
-    report = {"schema": "Clay60NativeAcceptanceV1",
+    report = {"schema": "Clay61NativeAcceptanceV1",
               "all_selected_roots_passed": False, "roots": {}, "checks": [],
               "meaning": "Selected finite theorem roots only; not universal Clay completion"}
     pins = {}
@@ -295,7 +297,7 @@ def main() -> int:
     out = args.report.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", encoding="utf8")
-    print("ALL-CLAY SECTION60 SELECTED ROOTS",
+    print("ALL-CLAY SECTION61 SELECTED ROOTS",
           "PASS" if report["all_selected_roots_passed"] else "FAIL",
           "checks", len(report["checks"]), "receipt", out)
     return 0 if report["all_selected_roots_passed"] else 2
