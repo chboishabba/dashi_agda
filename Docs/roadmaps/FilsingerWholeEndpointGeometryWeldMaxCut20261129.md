@@ -204,3 +204,19 @@ The reverse-solve slack explicitly states how much **additional** delayed forcin
 6. Independently validated physical source/Maxwell/material/pin/time evidence for L6–L10; no invention of data, physical damping or source amplitude.
 
 The proof direction has advanced from **frozen rank369 and cheap global infinity growth** to a **full 451D prescribed-clock rational-centre observation geometry** and exact quantified continuum/delay/source targets. The final quantitative witnesses, whole retarded return, nonlinear tube and original-world physical data remain OPEN.
+
+## IX. Reconciliation correction: store positivity **already closed**, and formal acceptance gates
+
+The actual original `mediator.pkl` 48-cell Fourier coefficients were independently checked on 2026-11-29. For **every cell** the exact identity
+
+[
+c_{0,i}-2\sum_{k=1}^{4}(|\Re c_{k,i}|+|\Im c_{k,i}|)=1
+]
+
+holds, along with (c_{-k,i}=\overline{c_{k,i}}). Therefore the original nominal periodic store (S_i(\theta)\ge1) uniformly in clock phase for **48/48** cells. This is not a hypothetical positivity assumption. The local exact run took 0.561s; receipt: `Artifacts/smith-filsinger/solar_history_all48_positive_store_floor_20261129.json`; committed reproducible source: `scripts/check_solar_steelman_actual_store_floor.py`. **Delete "prove nominal positive store" from L5 remaining lemmas.** L5 remains the *perturbed* coordinate-to-store factor, second derivative/Lipschitz bound of the full **delayed** return and radius (\rho\) satisfying all positivity/contraction margins. Do not confuse large positive offsets with independently paid physical energy.
+
+`scripts/solar_steelman_history_tangent_template_exact.py` now establishes the five local Jacobian templates for the original source/retarded full RHS, so L0's remaining proof is **index transport/composition** across the actual original 599 coordinates, not rediscovering single-cell ratio differentiation. `scripts/solar_steelman_history_delay_observation_weld.py` and `solar_steelman_history_observation_energy_weld.py` are the conditional exact algebraic completion of the integrated dissipative-output/flight/source return implication, awaiting the true full-history paid constants. This is a **larger coherent endpoint route** rather than repeated finite differences or unverified additional damping.
+
+**Controlling standalone acceptance runner:** `scripts/check_solar_steelman_history_whole_endpoint_fixtures.py --out <local-receipt.json>`. It executes all eight new exact mathematical proof-owner fixtures locally, each with a 90s cap, records SHA256 and exit codes, and explicitly labels successes **FIXTURE_PASS_ONLY** rather than strict 451D delayed or physical completion. Actual original-model runners for the 451D frozen/mixed-word screen, 451D prescribed-clock jet, material-cost reverse and exact 48-store floor are also committed. Current complete gate ledger `Artifacts/smith-filsinger/solar_history_whole_endpoint_geometry_gate_20261129.json` explicitly lists L0–L10 status. Checkpoint/data files stay in the user's trusted local work directory; no GitHub CI is required or claimed.
+
+**Final remaining critical path, prioritized without artificial bite-size milestones:** (A) symbolic global RHS↔599D delayed derivative; (B) reusable Fourier phase-domain whole-period enclosures and a robust true-Fourier observed energy Gram; (C) method-of-steps original delayed history forcing bound and physical signed flight/source ledger; (D) strict return Lyapunov/power and nonlinear second-derivative tube using the *already proven* unit store floor; (E) original-world source/Maxwell/material/pin/time empirical evidence and formal Agda/Lean kernel acceptance. If the original orbit admits a true unstable/neutral mode or an energy source payment deficit, preserve that as a valid falsifier, not conceal it behind a conditional record.
