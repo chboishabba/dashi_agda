@@ -101,6 +101,7 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
             "migration_plan": ".dashi/round-stranded/ym-migration-plan.json",
             "candidates": ".dashi/round-stranded/ym-migration-candidates.json",
             "live_bundle_plan": ".dashi/round-stranded/ym-live-bundle-plan.json",
+            "owner_ranking": ".dashi/round-stranded/ym-owner-ranking.json",
         },
         "interpretation": {
             "historical_files_on_disk_are_not_outstanding_proofs": True,
