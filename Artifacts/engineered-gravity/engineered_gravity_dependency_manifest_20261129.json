@@ -686,7 +686,7 @@
       "source_owner": "scripts/check_engineered_gravity_tov_material.py",
       "checker": "scripts/check_tov_material_moving_energy_weld.py",
       "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
-      "checker_git_blob_sha1": "03f53047aae370dabacec62dc729ca32f353a39d",
+      "checker_git_blob_sha1": "7c21ca4579a2c3c0a70d9ac9882a5d4977bf1972",
       "physical_paid": false,
       "scope": "Original TOV a,d,V coefficient yields positive interior scalar wave Hessians A,B and linearly degenerate material boundary, frozen principal moving-wall incoming/outgoing flux. Not the full coupled Einstein-matter symmetrizer or incoming wall boundary condition.",
       "source_equation": "A=2*r²*d/(N*sqrt(f)); B=2*r²*N*sqrt(f)*d; c=N*sqrt(f); flux=(c+Rdot)*incoming²/4+(Rdot-c)*outgoing²/4"
