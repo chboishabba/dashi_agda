@@ -55,8 +55,11 @@ def bernstein_controls(M,s):
 def polynomial_witness(P,H,A,B,C,R,mu,b,c,r,s):
     """PSD at EVERY Bernstein control matrix proves slab-wide inequalities."""
     matrices=weighted_inequalities(P,H,A,B,C,R,mu,b,c,r)
-    return {name:dict(admitted=all(psd(G) for G in (blocks:=bernstein_controls(v,s))),
-                      controls=len(blocks)) for name,v in matrices.items()}
+    out={}
+    for name,v in matrices.items():
+        blocks=bernstein_controls(v,s)
+        out[name]=dict(admitted=all(psd(G) for G in blocks),controls=len(blocks))
+    return out
 
 def norm_error_transfer(P,H,alpha_H,beta_P,error):
     """Convert a certified rectangular ||E||infty to weighted ||E||H->P.
