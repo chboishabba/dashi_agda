@@ -290,3 +290,50 @@ Four new test modules, in addition to the previous three and historic
 No private data accessed, no F5 access, no training/model/scheduler change.
 W5/W6 independent remaining source welds remain as above; no new
 Monster/physical acceptance claimed in this corpus-focused tranche.
+
+
+## Scope correction — corpus is not world or reasoning representation
+
+User clarification: Agda/Lean files, local GPT conversation text, and SLR
+exports are ordinary optional training corpora alongside or instead of
+TinyStories. Do NOT require world ingestion, OODA trajectory alignment,
+Stage13/pants/SLR interpretation, formal semantic annotation or cross-prover
+correspondence before ordinary token training. Previous corpus admission
+and source/trajectory adapters are optional provenance/diagnostic tools,
+not universal prerequisites. The original TinyStories/R1/R4 replication
+and active mod3 registration remain unchanged and separately labelled.
+
+Immediate experimental path:
+1. Reuse the existing tokenizer/fixed-window next-token training path
+   (Leech #5 scripts/train_lila_dense_gpu_smoke.py and its native token
+   validator) where compatible. Add ordinary text input/packing only
+   where necessary, with pinned corpus/tokenizer/sampling seeds, local
+   reviewed GPT text and independent train/dev/test manifests. Compare
+   single corpora and mixtures at matched token budget, model, objective,
+   data order and compute where applicable. No new semantic ontology.
+2. Construct a separate formal completion benchmark from independently
+   checked source files: hide a seeded span, proof body, lemma use, or
+   theorem body while retaining the permitted context; store the original
+   target privately. Prefix/suffix infilling requires an explicit prompt
+   serialization or objective; do not pass the target in the model input.
+   Use exact-match and token loss as diagnostics, but accept an alternative
+   proof if it checks the unchanged goal under a trusted original import
+   environment and proof policy. Reject sorry/admit, unapproved axioms,
+   changed statement or evaluation harness. Existing source span and
+   prover replay are useful but not sufficient for theorem acceptance.
+3. Distinguish random masks/within-family splits (completion/interpolation)
+   from held-out file, theorem family, repo or chronology (generalization).
+   Freeze test tasks before model selection; do not train on their solutions
+   or equivalent copies when making independent generalization claims.
+   Randomize masking within split; use seeded matched tasks across arms.
+4. Measure ordinary held-out CE/BPC, formal completion success and
+   kernel-checked proof success, sample/compute efficiency and existing
+   geometric/crystallisation observables. Only subsequently investigate
+   learned representations, optional structured feedback and interaction
+   with the world (SLR/LES/provers). The world, corpus, and evaluation
+   environment have independent contracts.
+
+This supersedes any earlier language requiring C1–C4 semantic/trajectory
+completion before baseline training. Existing corpus tools remain useful
+but optional. New masking benchmark and actual corpus packer are not
+implemented by this documentation change; no execution or training claimed.
