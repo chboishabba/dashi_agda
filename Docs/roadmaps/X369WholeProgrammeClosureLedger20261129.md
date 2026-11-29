@@ -399,3 +399,27 @@ test modules source-written, unrun; local private corpus and historical
 binary checkpoints unavailable. See Leech runbook for exact commands,
 limitations and next exits. No new W5/W6 implementation or acceptance
 claimed for this learning-focused cut.
+
+
+### Historical reverse engineering: trainable parameter-image weld
+
+Leech #5 43273ad reuses exact historical operator transport, paired
+seed_weld, exact_seed_split, prior phase reverse solve and frozen
+history intervention owners. Actual published direct-readout receipt
+A/B/E/R each satisfy 288/288 signed branch parity pairs, independently
+checked from stored strings. The inverse from six-coordinate paired
+seed basis to existing mean/residual parameters is explicit; preserve
+unused columns and reject any nonrepresentable component. Native cast
+defect retained. New historical_seed_training and fixed pilot scheduler
+write same-architecture fresh/full warm/E/R/E+matched parameter-image
+null training with same donor frame, reset AdamW, seeded draws, full
+recurrent trace replay and immutable bounded chunks (15 trajectories).
+Prior donor training is unequal; this is same-task continued learning,
+not new-task transfer or proven grokking acceleration. No changes to
+existing mod3 registration. Two new test suites unrun; actual binaries
+and native execution absent. Runbook in Leech multi-corpus roadmap.
+Next remain actual phase/recurrence/readout causal alignment, relative
+phase and matched nuisance, independent unknown-task and formal/language
+training, prover verification, actual future-consumer and numerical
+welds. W5/W6 independent paths unchanged, no new kernel claim. Continue
+implementation before operator handoff.
