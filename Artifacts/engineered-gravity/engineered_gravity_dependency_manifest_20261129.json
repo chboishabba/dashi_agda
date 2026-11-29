@@ -720,6 +720,36 @@
       "physical_paid": false,
       "scope": "Full variable-coefficient scalar principal energy identity, conditional wall flux and original material weight log-time transport in moving coordinates. Requires nonzero bounded material gradient, bounded metric/lapse jets and actual incoming boundary, not a full Einstein-matter graph estimate.",
       "source_equation": "E_t-(B*u_t*u_r)_r=force*u_t-A_t*u_t²/2+B_t*u_r²/2; d(Y²)~(lambda*(lambda+2)/(8pi*f0_wall))*g*(R-r), D_t d/d -> g_t/g when D_t Y=0"
+    },
+    "canonical_ghy_israel_two_face": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_harmonic_gauge_boundary.py",
+      "checker": "scripts/check_tov_canonical_interface_energy_weld.py",
+      "source_git_blob_sha1": "fc129b60d80d32eb32eab45e1c2b49d03e7b5db1",
+      "checker_git_blob_sha1": "73434ffa7038f2e0670650a36607d7a9822ee455",
+      "physical_paid": false,
+      "scope": "Common induced Lorentzian three-metric and matching gravitational canonical momentum cancel oriented EH+GHY first boundary variation and paired canonical symplectic current; trace reversal is injective. This is NOT a positive wave-energy estimate or full moving corner action; the original material scalar incoming trace is independent.",
+      "source_equation": "pi=sqrt(|gamma|)*(K^ab-K*gamma^ab), pi_inside=pi_outside iff all shared metric variations have zero first interface term; Israel map has zero scalar-incoming column"
+    },
+    "weighted_two_sector_scattering_guard": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_material_moving_energy_weld.py",
+      "checker": "scripts/check_tov_weighted_interface_scattering_guard.py",
+      "source_git_blob_sha1": "7c21ca4579a2c3c0a70d9ac9882a5d4977bf1972",
+      "checker_git_blob_sha1": "d3bf93a630c777615e59b926c8c9845edcfc6d60",
+      "physical_paid": false,
+      "scope": "Conditional gravitational/material two-sector positive characteristic flux comparator with material weight epsilon. Weighted isometry can be unbounded on the unweighted scalar trace as epsilon->0, so energy-conserving transmission alone does not supply physical graph trace; this is not a derived coupled Einstein-material characteristic map.",
+      "source_equation": "M=Wout^(-1/2)*O*Win^(1/2), M^T*Wout*M=Win; with material weights epsilon*a/b and fixed nonzero cross mixing M21~epsilon^(-1/2)"
     }
   }
 }
