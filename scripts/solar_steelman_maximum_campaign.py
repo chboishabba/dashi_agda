@@ -35,7 +35,7 @@ def load(path,upstream,src):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('stage',choices=['seven','metric','mediator','static','inverse','preflight','nonlinear','tangent','block','assemble','delay','delay-run','span','span-full','delay-tangent','delay-action','reciprocal','history-block','history-assemble','history-leaf','static-leaf','history-bounds','history-certify','history-cert-assemble','history-exact-leaf','history-contract','history-local-growth','history-matrix-piece','history-matrix-assemble'])
+    p.add_argument('stage',choices=['seven','metric','mediator','static','inverse','preflight','nonlinear','tangent','block','assemble','delay','delay-run','span','span-full','delay-tangent','delay-action','reciprocal','history-block','history-assemble','history-leaf','static-leaf','history-bounds','history-certify','history-cert-assemble','history-exact-leaf','history-contract','history-local-growth','history-matrix-piece','history-matrix-assemble','history-endpoint-piece'])
     p.add_argument('--work',required=True);p.add_argument('--tol',type=float,default=1e-7)
     p.add_argument('--perturb',type=float,default=0.);p.add_argument('--periods',type=int,default=1)
     p.add_argument('--start',type=int);p.add_argument('--stop',type=int);p.add_argument('--delay',type=float,default=.01)
@@ -140,12 +140,23 @@ def main():
         if x.local_growth:deps['growth']=sha(work/f'{prefix}_cert{x.degree}_growth.pkl')
         save(work/f'{prefix}_cert{x.degree}_power{x.power}{suffix}.pkl',z,deps,src)
         print(z['status'],flush=True)
+    elif x.stage=='history-endpoint-piece':
+        from solar_steelman_history_endpoint_partition import row
+        if x.cell is None or not 0<=x.cell<len(a['models']):raise ValueError('valid --cell required')
+        z=row(m,a,x.cell)
+        save(work/f'history_endpoint_{x.cell:03d}.pkl',z,dict(up,cell=x.cell),src)
+        print('PASS exact algebraic endpoint row',x.cell,flush=True)
     elif x.stage=='history-exact-leaf':
-        from solar_steelman_history_acceptance import leaf,exact_tangency,endpoint_ratio
+        from solar_steelman_history_acceptance import leaf,exact_tangency
+        from solar_steelman_history_endpoint_partition import assemble
         Q,L=leaf(m,a)
         assert exact_tangency(m,a,Q,L)
-        R=endpoint_ratio(m,a)
-        save(work/'history_exact_leaf.pkl',dict(Q=Q,L=L,R=R),up,src)
+        records={cell:load(work/f'history_endpoint_{cell:03d}.pkl',
+                    dict(up,cell=cell),src) for cell in range(len(a['models']))}
+        R,r0=assemble(m,a,records)
+        deps=dict(up,endpoints={str(cell):sha(work/f'history_endpoint_{cell:03d}.pkl')
+                                   for cell in records})
+        save(work/'history_exact_leaf.pkl',dict(Q=Q,L=L,R=R,R_bound=r0),deps,src)
         print('PASS exact structural leaf tangency and endpoint',Q.shape,flush=True)
     elif x.stage=='history-leaf':
         from solar_steelman_history_leaf import construct
