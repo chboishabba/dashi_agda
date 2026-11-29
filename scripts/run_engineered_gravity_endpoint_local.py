@@ -96,6 +96,7 @@ CORE=(
     "check_tov_weighted_interface_scattering_guard.py",
     "check_tov_material_levelset_characteristic_abi.py",
     "check_tov_source_boundary_rank_weld.py",
+    "check_tov_original_moving_israel_propagation.py",
     "check_tov_constrained_mass_hessian.py",
     "check_tov_causal_constitutive_repair.py",
     "check_tov_radial_dynamics.py",
