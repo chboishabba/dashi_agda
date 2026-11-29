@@ -19,7 +19,7 @@ def main():
         assert len(accepted["owners"][owner])==64 and accepted["status"]=="OPEN"
         # A standalone mathematical fixture must NOT match the pinned original owner.
         assert owner in accepted.get("mismatched_w1_sources",[])
-    for which in ("fake_stage","fake_lane","no_owner","repeat_weld","w1_physical_promotion","w1_bad_lane","w1_bad_blob","w2_physical_promotion","w2_wrong_source_pin","w2_flux_promotion","w2_flux_bad_blob","w2_mass_flux_promotion","w2_wall_frame_bad_pin","w2_constraint_family_bad_lane","w2_material_flux_promotion","w2_material_flux_bad_pin","w2_euler_frozen_false_promotion","w2_euler_firstjet_bad_pin","w3_false_promotion","w3_bad_source_pin","w3_bulk_false_promotion","w3_nonlinear_bad_pin","w3_angular_false_payment","w3_angular_source_swap","w3_lapse_false_payment","w3_lapse_bad_pin","w3_noether_false_payment","w3_noether_bad_pin","w3_bianchi_false_payment","w3_bianchi_bad_pin","w35_false_bianchi_completion","w35_fake_principal_source","w35_original_noether_false_payment","w35_original_noether_bad_source","w36_scalar_false_payment","w36_graph_fake_natural_trace","w36_transport_fake_full_IBVP","w36_transport_bad_source","w37_canonical_false_energy","w37_weighted_scattering_bad_source","w38_levelset_false_completion","w38_rank_bad_original_source","w38_wall_israel_false_payment","w38_wall_israel_bad_source","w39_fake_k2_physical","w39_bad_exterior_owner","w39_fake_master_energy","w39_bad_inventory_pin","w4_conflate_actions","w4_fake_repaired_graph","w4_fake_initial_evolution","w4_bad_corrected_source","w5_fake_nonlinear_energy","w5_fake_global_taylor","w5_bad_constraint_pin","w6_fake_nonlinear_graph","w6_fake_corner_variation","w6_bad_mixed_owner"):
+    for which in ("fake_stage","fake_lane","no_owner","repeat_weld","w1_physical_promotion","w1_bad_lane","w1_bad_blob","w2_physical_promotion","w2_wrong_source_pin","w2_flux_promotion","w2_flux_bad_blob","w2_mass_flux_promotion","w2_wall_frame_bad_pin","w2_constraint_family_bad_lane","w2_material_flux_promotion","w2_material_flux_bad_pin","w2_euler_frozen_false_promotion","w2_euler_firstjet_bad_pin","w3_false_promotion","w3_bad_source_pin","w3_bulk_false_promotion","w3_nonlinear_bad_pin","w3_angular_false_payment","w3_angular_source_swap","w3_lapse_false_payment","w3_lapse_bad_pin","w3_noether_false_payment","w3_noether_bad_pin","w3_bianchi_false_payment","w3_bianchi_bad_pin","w35_false_bianchi_completion","w35_fake_principal_source","w35_original_noether_false_payment","w35_original_noether_bad_source","w36_scalar_false_payment","w36_graph_fake_natural_trace","w36_transport_fake_full_IBVP","w36_transport_bad_source","w37_canonical_false_energy","w37_weighted_scattering_bad_source","w38_levelset_false_completion","w38_rank_bad_original_source","w38_wall_israel_false_payment","w38_wall_israel_bad_source","w39_fake_k2_physical","w39_bad_exterior_owner","w39_fake_master_energy","w39_bad_inventory_pin","w4_conflate_actions","w4_fake_repaired_graph","w4_fake_initial_evolution","w4_bad_corrected_source","w5_fake_nonlinear_energy","w5_fake_global_taylor","w5_bad_constraint_pin","w6_fake_nonlinear_graph","w6_fake_corner_variation","w6_bad_mixed_owner","w7_fake_flux_existence","w7_fake_global_time","w7_bad_defect_owner","w7_fake_numeric_evolution","w7_fake_patch_solution"):
         m=copy.deepcopy(original)
         if which=="fake_stage":m["lanes"]["A_shielding"]["unpaid_stages"].append("PROMOTED")
         elif which=="fake_lane":m["lanes"]["Fake_closure"]={}
@@ -78,10 +78,15 @@ def main():
         elif which=="w5_bad_constraint_pin":m["w3_original_action_boundary"]["w5_fixed_label_constraint_energy"]["checker_git_blob_sha1"]="bad-pin"
         elif which=="w6_fake_nonlinear_graph":m["w3_original_action_boundary"]["w6_commuted_graph"]["physical_paid"]=True
         elif which=="w6_fake_corner_variation":m["w3_original_action_boundary"]["w6_center_corner"]["physical_paid"]=True
-        else:m["w3_original_action_boundary"]["w6_mixed_constraint_graph"]["source_git_blob_sha1"]="bad-pin"
+        elif which=="w6_bad_mixed_owner":m["w3_original_action_boundary"]["w6_mixed_constraint_graph"]["source_git_blob_sha1"]="bad-pin"
+        elif which=="w7_fake_flux_existence":m["w3_original_action_boundary"]["w7_nonlinear_flux_chart"]["physical_paid"]=True
+        elif which=="w7_fake_global_time":m["w3_original_action_boundary"]["w7_global_radial_constraints"]["physical_paid"]=True
+        elif which=="w7_bad_defect_owner":m["w3_original_action_boundary"]["w7_reconstructed_mass_propagation"]["source_git_blob_sha1"]="bad-pin"
+        elif which=="w7_fake_numeric_evolution":m["w3_original_action_boundary"]["w7_global_constraint_numeric"]["physical_paid"]=True
+        else:m["w3_original_action_boundary"]["w7_patched_flux_constraint_defects"]["physical_paid"]=True
         try:audit(m)
         except (AssertionError,KeyError):pass
         else:raise AssertionError("admitted "+which)
-    print("PASS 12 lanes, 36 unpaid results, source presence nonpromotion, 58 malformed-claim controls")
+    print("PASS 12 lanes, 36 unpaid results, source presence nonpromotion, 63 malformed-claim controls")
 
 if __name__=="__main__":main()
