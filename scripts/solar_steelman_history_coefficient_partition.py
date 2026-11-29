@@ -26,7 +26,7 @@ def assemble(parts,n):
     if set(parts)!=expected:raise ValueError('incomplete or duplicate cell coverage')
     first=parts[-1]
     if len(first)!=4:raise ValueError('expected four matrix operators')
-    matrices=[S.MutableSparseMatrix(*P.shape) for P,e in first]
+    matrices=[S.MutableSparseMatrix(P.rows,P.cols,{}) for P,e in first]
     errors=[S.Integer(0)]*4
     for k in sorted(parts):
         z=parts[k]
