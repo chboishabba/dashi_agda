@@ -698,3 +698,26 @@ These equations solve *bidirectionally* for \(A_t\) and \(S\) if the original ma
 **Implemented:** \`scripts/check_tov_bianchi_bidirectional_propagation.py\` commit \`986963050b1878089fcee463feb07b35e338a734\`; \`scripts/check_tov_bianchi_principal_symbol_guard.py\` commit \`1157a6f0aee6b60092107a71c6a5fb416b380c0a\`. Both passed locally on independently written source-equivalent SymPy scripts within 45 seconds, preserving the exact derived equations and negative controls. Actual GitHub blobs for the two new scripts are \`ff315fe194acd878f5fb1e8417243d9bd84d6417\` and \`998e4b9a108607f00d15e8a0f96b44e5afbffc62\`; exact source and checker pins were added to the W3 proof ledger with \`physical_paid=false\`, and both registered in the checkpointed runner. The DAG now has 32 *declared* false-promotion/forged-source rejection controls. The *literal committed* script and full aggregate regression were **not** run in this environment; no claim of byte-identical replay or kernel acceptance.
 
 **Next serious W3.6 coordinated theorem construction:** find the **existing full Einstein harmonic/York and moving-wall graph-domain owners** on PRs/master, then transport their genuinely source-identical momentum evolution to the original material \(a,d,V\) in polar-areal chart. Prove an adequate derivative-controlled constraint-propagation estimate with material-wall incoming fields, regular centre and original exterior; or produce an explicit obstruction. Only then can the angular Einstein constraint be considered discharged as an evolved endpoint. Proceed with complete two-face GHY/corner/canonical energy and neutral same-event receiver afterward. Finite symbolic identities, toy frozen-frequency growth and a positive sampled numerics receipt are not continuum local IBVP theorems, and none resolves the original 12 physical terminal lanes.
+
+
+### W3.5 stronger same-action 4D material Noether closure
+
+After deriving the abstract Bianchi bidirectional residual, re-audited the **actual original \(a,d,V\) material stress**, with independently derived
+\[
+\begin{aligned}
+\rho&=d(Y^2)(fY_r^2+Y_t^2/N^2)+2a(Y^2)Y^2/r^2+V(Y^2),\\
+p_r&=d(Y^2)(fY_r^2+Y_t^2/N^2)-2a(Y^2)Y^2/r^2-V(Y^2),\\
+p_t&=-d(Y^2)(fY_r^2-Y_t^2/N^2)-V(Y^2),\\
+T^t{}_r&=-2d(Y^2)Y_tY_r/N^2,\quad T^r{}_t=-N^2f\,T^t{}_r.
+\end{aligned}
+\]
+Taking actual 4D covariant derivatives using the same polar-areal metric and the original full scalar Euler operator, **both components cancel exactly without separately postulating stress conservation**:
+\[
+\boxed{\nabla_\mu T^\mu{}_t=-Y_t\mathcal E_Y,\qquad
+\nabla_\mu T^\mu{}_r=-Y_r\mathcal E_Y.}
+\]
+This pays the specific **matter-conservation antecedent** required by the Bianchi residual equations, conditional on smooth original Euler solutions. It also makes the missing stress components diagnostic: omitting the original tangential stress breaks radial conservation; omitting momentum-source terms breaks temporal conservation. The original-action source is not a fitted stress tensor; no external G3/G4 material is silently identified with it.
+
+Implemented \`scripts/check_tov_original_stress_noether_4d.py\` in commit \`e5216d7323ef435f25cff0c1cddc1259783464ee\`; source-equivalent local exact SymPy execution PASSED, including two deliberately missing-source controls, after repairing an ineffective first negative-control substitution. The literal committed-source blob \`884068727ddf0edc2dacf3bfc10e7ed9d34d1729\` is pinned against the existing original material owner \`a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec\`; checkpointed runner registered it at \`8220bc08daadc7eaf17f9e8dfd0f0ee3576e1a49\`, and manifest at \`7ccc7bfe436dc84127611aa0a2b76bea4905c7da\`. Two further false-payment/source-substitution controls were committed at \`fe8ef26f8945ddb9e22df4063a25c9c2aa5708ce\` bringing the declared suite to 34; the full suite remains unrun here.
+
+**Actual remaining W3 theorem surface:** The original action now pays the local matter Noether relation, Euler plus Einstein mass integrability, and both conditional Bianchi residual dependencies. The missing mathematical endpoint is **not another static source identity**. It is an evolution/energy estimate for the original coupled Einstein–material system, with a source-identical radial momentum derivative, proper finite-time norm, the degenerate moving free boundary, incoming exterior and source-consistent junction/GHY/corner. The frozen Bianchi Jordan block forbids claiming same-order residual energy from the identity alone; a full strongly-hyperbolic formulation or derivative-controlled graph norm must be proved. Existing physical receiver, original F8 and G3/G4 source-specific requirements remain independently open.
