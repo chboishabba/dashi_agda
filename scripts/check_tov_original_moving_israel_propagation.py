@@ -9,7 +9,8 @@ def zero(q):
     assert s.simplify(s.factor(q))==0,s.factor(q)
 
 def main():
-    R,f,N,M,v,acc=s.symbols('R f N M v acc',positive=True)
+    R,f,N,M=s.symbols('R f N M',positive=True)
+    v,acc=s.symbols('v acc',real=True)
     rho,p,j=s.symbols('rho p j',real=True)
     # Source-derived Einstein radial and time mass constraints.
     mt=-4*s.pi*R*R*N*s.sqrt(f)*j
@@ -41,7 +42,6 @@ def main():
     assert s.factor(delta_angular_sq.subs({mi:1,mo:2}))!=0
     # If mass matched, common clock N²=f, wall acceleration and velocity,
     # and regular source vacuum, both principal curvatures match.
-    W=s.symbols('W',positive=True)
     zero(s.sqrt(fi+v*v).subs(mi,M)-s.sqrt(fo+v*v).subs(mo,M))
     zero((kt(nu_in,fr_in,ft_in)-kt(nu_ext,fr_ext,0)).subs({rho:0,p:0,j:0}))
     # Radial lapse matching follows from the original radial pressure
