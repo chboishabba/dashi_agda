@@ -13,7 +13,7 @@ let {k}=gates[R.kind],P=R.blocks,p=P.length,h=P[0]?.length;
 if(!Number.isSafeInteger(h)||h<1||P.some(r=>!Array.isArray(r)||r.length!==h||r.some(b=>!Array.isArray(b)||b.length!==k||b.some(i=>!Number.isSafeInteger(i)||i<1||i>n))))return {status:"REJECTED"};
 let flat=P.flat(2);if(new Set(flat).size!==flat.length)return {status:"REJECTED"};
 let zero=patterns(R.kind,0),one=patterns(R.kind,1),count=0;
-function coverage(blocks,opts){let d=1;for(let b of blocks){d*=opts.length;if(!Number.isSafeInteger(d)||d>B.left)throw new Refusal()}B.pay(d*(1+blocks.length*k));let stack=[[]];for(let b of blocks){let next=[];for(let c of stack)for(let a of opts)next.push([...c,...b.map((v,j)=>a>>j&1?-v:v)]);stack=next}
+function coverage(blocks,opts){let d=1;for(let b of blocks){d*=opts.length;if(!Number.isSafeInteger(d)||d>D.size)return false;if(d>B.left)throw new Refusal()}B.pay(d*(1+blocks.length*k));let stack=[[]];for(let b of blocks){let next=[];for(let c of stack)for(let a of opts)next.push([...c,...b.map((v,j)=>a>>j&1?-v:v)]);stack=next}
 for(let c of stack){count++;if(!D.has(key(c)))return false}return true}
 for(let row of P)if(!coverage(row,zero))return {status:"REJECTED",checked:count};
 for(let j=0;j<h;j++)for(let i=0;i<p;i++)for(let q=i+1;q<p;q++)if(!coverage([P[i][j],P[q][j]],one))return {status:"REJECTED",checked:count};
