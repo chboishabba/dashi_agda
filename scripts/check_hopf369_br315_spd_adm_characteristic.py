@@ -68,6 +68,10 @@ def run(n,mode):
                 sq=(vec*np.sqrt(vals))@vec.T
                 inv=(vec/np.sqrt(vals))@vec.T
                 eig,V=np.linalg.eigh(inv@Q@inv)
+                # Exact frozen-coefficient Maxwell light speed in this
+                # coordinate normal: alpha sqrt(h^{nn}), two polarizations.
+                wave=lapse[ix]*np.sqrt(np.linalg.inv(metric[ix])[axis,axis])/2
+                assert np.max(abs(np.sort(eig)-np.array([-wave,-wave,0,0,wave,wave])))<1e-10
                 absQ=sq@((V*abs(eig))@V.T)@sq
                 z=np.r_[E[ix],B[ix]]
                 flux=z@Q@z
