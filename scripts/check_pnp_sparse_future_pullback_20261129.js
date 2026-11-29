@@ -1,5 +1,5 @@
 // Section 48: sparse circuit-source Koopman closure with fail-closed resource caps.
-function campaign(){
+function campaign(kernelOnly){
 "use strict";
 const assert=(x,m)=>{if(!x)throw Error(m)},range=n=>Array.from({length:n},(_,i)=>i),bit=i=>1n<<BigInt(i);
 class Refusal extends Error{}
@@ -37,6 +37,7 @@ const lin=(M,x)=>M.reduce((s,r,i)=>s|(parity(r&x)<<BigInt(i)),0n);
 function matmul(A,B){return A.map(r=>{let z=0n;for(let i=0;i<B.length;i++)if(r&bit(i))z^=B[i];return z})}
 function jump(M,x,h){while(h){if(h&1n)x=lin(M,x);h>>=1n;if(h)M=matmul(M,M)}return x}
 function actual(a,x){let v=[];const read=w=>w[0]==="i"?Number((x>>BigInt(w[1]))&1n):v[w[1]];for(let [op,args] of a.gates){let y=op==="const"?+args[0]:op==="not"?1-read(args[0]):op==="and"?read(args[0])&read(args[1]):op==="or"?read(args[0])|read(args[1]):read(args[0])^read(args[1]);v.push(y)}return a.out.reduce((s,w,i)=>s|(BigInt(read(w))<<BigInt(i)),0n)}
+if(kernelOnly)return {compiler,actual,pack,parity,lin,jump};
 function partition(n,actions,obs){let N=1<<n,q=range(N).map(x=>actual(obs,BigInt(x)).toString());while(true){let m=new Map(),z=range(N).map(x=>{let k=JSON.stringify([q[x],...actions.map(a=>q[Number(actual(a,BigInt(x)))])]);if(!m.has(k))m.set(k,m.size);return m.get(k)});if(z.every((a,i)=>a===q[i]))return z;q=z}}
 let seed=4801;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 let counts={random:0,pairs:0,squares:0,observations:0,jumps:0,largeSquares:0,largeJumps:0,degreeCollapse:0,refusals:0,costedMaps:0,costedSteps:0,costedConsumers:0};
@@ -86,4 +87,5 @@ for(let limits of [{rank:0,terms:20,work:1000},{rank:20,terms:0,work:1000},{rank
  assert(dense.status==="CENSORED"&&dense.reason==="terms","dense refusal");counts.refusals++;
  return {status:"PASS",seed:4801,denseControl:{gates:gates.length,exactTerms:"531441",status:dense.status,stats:dense.stats},counts,large,scope:"exact sparse GF2 pullback on circuit descriptions; operation caps not calibrated bit-TM clocks; no universal polynomial bound"};
 }
-console.log(JSON.stringify(campaign(),null,2));
+if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
+module.exports=campaign(true);
