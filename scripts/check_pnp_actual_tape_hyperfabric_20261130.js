@@ -77,20 +77,36 @@ function fixtures(N){
  return F;
 }
 function small(N){let f=new Set([0,(1<<N)-1]);for(let i=0;(1<<i)<N;i++)f.add(seq(N).reduce((v,x)=>v|((x>>i&1)<<x),0));return f}
-let S={machines:0,originalRuns:0,actualEvents:0,alphaCandidates:0,componentComparisons:0,positiveReplays:0,ownedEvents:0,ownedInputBits:0,productChecks:0,signedPartitionChecks:0,negativeControls:0,zeroIntervals:0,nontrivialCrossings:0,canonicalCuts:0,accepted:0,rejected:0,rows:[]};
+let S={machines:0,originalRuns:0,actualEvents:0,alphaCandidates:0,componentComparisons:0,positiveReplays:0,ownedEvents:0,ownedInputBits:0,productChecks:0,signedPartitionChecks:0,negativeControls:0,zeroIntervals:0,nontrivialCrossings:0,canonicalCuts:0,spliceChecks:0,acceptedOutsideSupport:0,strictSpliceFibres:0,capacityViolationFibres:0,accepted:0,rejected:0,rows:[]};
 for(const N of [4,6,8]){let T=36,U=2**N,L=small(N);for(const M of fixtures(N)){let runs=seq(U).map(x=>run(M,x,N,T));S.machines++;S.originalRuns+=U;S.actualEvents+=runs.reduce((v,r)=>v+r.rows.length-1,0);
  for(const b of [3,6,9]){let map=new Map();for(const r of runs){let a=encode(r,T,b);map.set(JSON.stringify(a),a);ck(a.cross.length*b<=T,"average crossing capacity");S.canonicalCuts+=a.cuts.length}
  let as=[...map.values()],hits=Array(U).fill(0),accepted=Array(U).fill(0),signed=0,abs=0,allSigned=0;
  for(const alpha of as){S.alphaCandidates++;let P=prepare(alpha,N,T,b);ck(P,"actual alpha invalid");let factorSets=seq(P.bounds.length-1).map(()=>new Set()),coords=seq(P.bounds.length-1).map(()=>[]);
  for(const {u,v,j} of P.segments){if(u[2]===v[2])S.zeroIntervals++;for(let p=u[2];p<v[2];p++)coords[j].push(p)}
  if(alpha.cross.length)S.nontrivialCrossings++;
- let cnt=0,low=0;
+ let cnt=0,low=0,lowRows=[];
  for(let x=0;x<U;x++){
   let expected=eq(encode(runs[x],T,b),alpha),r=verify(M,x,N,T,b,alpha);ck(Boolean(r)===expected,"actual block replay mismatch");S.componentComparisons++;
   for(let j=0;j<coords.length;j++)if(local(M,x,N,T,alpha,P,j)){factorSets[j].add(coords[j].reduce((v,p,k)=>v|((x>>p&1)<<k),0))}
-  if(r){hits[x]++;accepted[x]+=+r.accept;cnt++;low+=+L.has(x);S.positiveReplays++;S.ownedEvents+=r.events;S.ownedInputBits+=r.reads}
+  if(r){hits[x]++;accepted[x]+=+r.accept;cnt++;low+=+L.has(x);if(L.has(x))lowRows.push(x);S.positiveReplays++;S.ownedEvents+=r.events;S.ownedInputBits+=r.reads}
  }
  let product=factorSets.reduce((v,z)=>v*z.size,1)*2**(N-alpha.end[2]);ck(product===cnt,"rectangle product");S.productChecks++;
+ // On the exact low-support intersection, form the rectangular closure by
+ // taking each block's projection independently. Include unread suffix as
+ // an independent unconstrained factor of the original computation.
+ if(lowRows.length){
+   let owned=[...coords,seq(N-alpha.end[2]).map(k=>k+alpha.end[2])];
+   let projections=owned.map(C=>new Set(lowRows.map(x=>C.reduce((v,p,k)=>v|((x>>p&1)<<k),0))));
+   let closure=projections.reduce((v,z)=>v*z.size,1),count=0,high=0;
+   for(let x=0;x<U;x++){
+     if(!owned.every((C,j)=>projections[j].has(C.reduce((v,p,k)=>v|((x>>p&1)<<k),0))))continue;
+     count++;ck(verify(M,x,N,T,b,alpha),"spliced actual input invalid");S.spliceChecks++;
+     if(!L.has(x)){high++;if(alpha.end[3]===A)S.acceptedOutsideSupport++}
+   }
+   ck(count===closure&&high===closure-lowRows.length,"rectangular closure cardinality");
+   if(closure>lowRows.length)S.strictSpliceFibres++;
+   if(closure>L.size&&alpha.end[3]===A)S.capacityViolationFibres++;
+ }
  let d=U*low-L.size*cnt;allSigned+=d;if(alpha.end[3]===A){signed+=d;abs+=Math.abs(d)}
  let bad={...alpha,end:[...alpha.end]};bad.end[3]=bad.end[3]===A?R:A;
  // If this label is another genuine alpha it can be valid for a different x,
