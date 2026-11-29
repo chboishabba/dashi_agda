@@ -15,7 +15,7 @@ module DASHI.Physics.YangMills.YangMillsFinitePhysicalMeasureLimitExact where
 
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Relation.Binary.PropositionalEquality using (subst)
+open import Relation.Binary.PropositionalEquality using (subst; sym)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _≤ℝ_)
@@ -84,7 +84,7 @@ finiteExpectationZero
         (Physical.partitionFunction
           (finiteMeasure family cutoff))
       ≡ 0ℝ)
-    (Finite.numeratorZero (integrationLaws family cutoff))
+    (sym (Finite.numeratorZero (integrationLaws family cutoff)))
     (Division.divideZero division
       (Physical.partitionFunction
         (finiteMeasure family cutoff))
@@ -106,8 +106,8 @@ finiteExpectationOne
         (Physical.partitionFunction
           (finiteMeasure family cutoff))
       ≡ 1ℝ)
-    (Finite.numeratorOneIsPartitionFunction
-      (integrationLaws family cutoff))
+    (sym (Finite.numeratorOneIsPartitionFunction
+      (integrationLaws family cutoff)))
     (Division.divideSelf division
       (Physical.partitionFunction
         (finiteMeasure family cutoff))
@@ -135,8 +135,8 @@ finiteExpectationAdd
       ≡
       finiteExpectation family cutoff left
         +ℝ finiteExpectation family cutoff right)
-    (Finite.numeratorAdd
-      (integrationLaws family cutoff) left right)
+    (sym (Finite.numeratorAdd
+      (integrationLaws family cutoff) left right))
     (Division.divideAddNumerator division
       (Finite.unnormalizedNumerator
         (finiteMeasure family cutoff) left)
@@ -166,8 +166,8 @@ finiteExpectationScale
           (finiteMeasure family cutoff))
       ≡
       scalar *ℝ finiteExpectation family cutoff observable)
-    (Finite.numeratorScale
-      (integrationLaws family cutoff) scalar observable)
+    (sym (Finite.numeratorScale
+      (integrationLaws family cutoff) scalar observable))
     (Division.divideScaleNumerator division
       scalar
       (Finite.unnormalizedNumerator

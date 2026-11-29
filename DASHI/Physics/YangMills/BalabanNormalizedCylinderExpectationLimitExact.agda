@@ -11,7 +11,7 @@ module DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact wh
 
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Equality using (_≡_)
-open import Relation.Binary.PropositionalEquality using (subst)
+open import Relation.Binary.PropositionalEquality using (subst; sym; trans)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _≤ℝ_)
@@ -99,6 +99,15 @@ record NormalizedCylinderSourceData
     continuumPartitionNonzero :
       Quotient.Nonzero quotient continuumPartitionFunction
 
+    realCoherentZero : 0ℝ ≡ Cylinder.zero algebra
+    realCoherentOne : 1ℝ ≡ Cylinder.one algebra
+    realCoherentAdd : ∀ left right →
+      left +ℝ right ≡ Cylinder.add algebra left right
+    realCoherentMultiply : ∀ left right →
+      left *ℝ right ≡ Cylinder.multiply algebra left right
+    realCoherentLessEqual : ∀ left right →
+      left ≤ℝ right → Cylinder.LessEqual algebra left right
+
     numeratorZero :
       ∀ n → unnormalizedNumerator n zeroObservable ≡ 0ℝ
 
@@ -181,7 +190,7 @@ finiteNormalizedZero
       Quotient.divide quotient numerator
         (partitionFunction dataSet n)
       ≡ 0ℝ)
-    (numeratorZero dataSet n)
+    (sym (numeratorZero dataSet n))
     (divideZero division
       (partitionFunction dataSet n)
       (finitePartitionNonzero dataSet n))
@@ -202,7 +211,7 @@ finiteNormalizedOne
       Quotient.divide quotient numerator
         (partitionFunction dataSet n)
       ≡ 1ℝ)
-    (numeratorOne dataSet n)
+    (sym (numeratorOne dataSet n))
     (divideSelf division
       (partitionFunction dataSet n)
       (finitePartitionNonzero dataSet n))
@@ -228,7 +237,7 @@ finiteNormalizedAdd
       ≡
       finiteNormalized dataSet n left
         +ℝ finiteNormalized dataSet n right)
-    (numeratorAdd dataSet n left right)
+    (sym (numeratorAdd dataSet n left right))
     (divideAddNumerator division
       (unnormalizedNumerator dataSet n left)
       (unnormalizedNumerator dataSet n right)
@@ -253,7 +262,7 @@ finiteNormalizedScale
       Quotient.divide quotient numerator
         (partitionFunction dataSet n)
       ≡ scalar *ℝ finiteNormalized dataSet n observable)
-    (numeratorScale dataSet n scalar observable)
+    (sym (numeratorScale dataSet n scalar observable))
     (divideScaleNumerator division
       scalar
       (unnormalizedNumerator dataSet n observable)
@@ -299,15 +308,31 @@ asScalarCylinderExpectationLimitData
   ; limitExpectation =
       continuumNormalized dataSet
   ; finiteZero =
-      finiteNormalizedZero dataSet
+      λ n → trans (finiteNormalizedZero dataSet n)
+        (realCoherentZero dataSet)
   ; finiteOne =
-      finiteNormalizedOne dataSet
+      λ n → trans (finiteNormalizedOne dataSet n)
+        (realCoherentOne dataSet)
   ; finiteAdd =
-      finiteNormalizedAdd dataSet
+      λ n left right →
+        trans (finiteNormalizedAdd dataSet n left right)
+          (realCoherentAdd dataSet
+            (finiteNormalized dataSet n left)
+            (finiteNormalized dataSet n right))
   ; finiteScale =
-      finiteNormalizedScale dataSet
+      λ n scalar observable →
+        trans (finiteNormalizedScale dataSet n scalar observable)
+          (realCoherentMultiply dataSet scalar
+            (finiteNormalized dataSet n observable))
   ; finitePositive =
-      finiteNormalizedPositive dataSet
+      λ n observable nonnegative →
+        subst
+          (λ zero → Cylinder.LessEqual algebra zero
+            (finiteNormalized dataSet n observable))
+          (realCoherentZero dataSet)
+          (realCoherentLessEqual dataSet 0ℝ
+            (finiteNormalized dataSet n observable)
+            (finiteNormalizedPositive dataSet n observable nonnegative))
   ; selectedConverges =
       normalizedConverges dataSet
   }
