@@ -83,15 +83,84 @@ theorem receiptFloor : ⌊(10:ℝ)^{d}*Real.pi⌋ = ({x}:ℤ) :=
 #print axioms receiptFloor
 """
 
+
+def agda_source(doc, module="Paper9LocalAdaptiveReceipt"):
+    """Emit proof inputs for the original Bishop same-real consumer.
+    Native decisions must elaborate; Python replay is not proof authority.
+    The checked positive adjacent sums may use different normalizations.
+    """
+    import re
+    require(re.fullmatch(r"[A-Z][A-Za-z0-9_]*", module) is not None, "Agda module name")
+    n,r,s,d,x=replay(doc)
+    get=lambda k:int(doc[k],16)
+    t,q,nt,nq=(get(k) for k in ("t","q","next_t","next_q"))
+    bits=doc["bits"]
+    require(x>=0,"nonnegative decimal bucket")
+    return f"""module {module} where
+
+open import Agda.Builtin.Nat using (Nat; suc; _*_)
+open import Data.Nat.Base using (_^_)
+import Data.Nat.Properties as NP
+open import Relation.Nullary.Decidable.Core using (from-yes)
+import Data.Integer.Base as Z
+import Data.Rational.Unnormalised as Q
+import Data.Rational.Unnormalised.Properties as QP
+import DASHI.Foundations.BishopChudnovskyRationalMidpointExact as CH
+import DASHI.Foundations.BishopChudnovskyWindowNestingExact as W
+import DASHI.Foundations.BishopChudnovskyAdaptiveDyadicWindowExact as Adapt
+import DASHI.Moonshine.CM163BishopHecke41AdaptiveGMPAcceptanceExact as Accept
+
+-- Original backend prefix coordinates; different common factors allowed.
+index bits sp r : Nat
+index = {n-1}
+bits = {bits}
+sp = {s-1}
+r = {r}
+
+left right : CH.PositiveSum
+left = CH.positiveSum {t-1} {q-1}
+right = CH.positiveSum {nt-1} {nq-1}
+
+decimalScale : Q.ℚᵘ
+decimalScale = Z.+_ (10 ^ {d}) Q./ 1
+
+digit : Z.ℤ
+digit = Z.+_ {x}
+
+prefixLeft : Adapt.SamePrefix left (W.v index)
+prefixLeft = record {{ cross = from-yes
+  ((CH.num left * CH.den (W.v index)) NP.≟ (CH.num (W.v index) * CH.den left)) }}
+prefixRight : Adapt.SamePrefix right (W.v (suc index))
+prefixRight = record {{ cross = from-yes
+  ((CH.num right * CH.den (W.v (suc index))) NP.≟ (CH.num (W.v (suc index)) * CH.den right)) }}
+
+receiptFloor : Accept.G.Decimal.Bucket decimalScale digit
+receiptFloor = Accept.bucket index bits sp r left right decimalScale digit
+  (from-yes (Adapt.scale bits NP.≟ suc sp))
+  (from-yes ((r * r) NP.≤? Adapt.target bits))
+  (from-yes (suc (Adapt.target bits) NP.≤? (suc r * suc r)))
+  prefixLeft prefixRight
+  (from-yes (Q.0ℚᵘ QP.<? decimalScale))
+  (from-yes ((digit Q./ 1) QP.≤?
+    (decimalScale Q.* CH.lower
+      (Accept.G.receiptWindow sp r (Adapt.lowBackend left right) (Adapt.highBackend left right)))))
+  (from-yes ((decimalScale Q.* CH.upper
+      (Accept.G.receiptWindow sp r (Adapt.lowBackend left right) (Adapt.highBackend left right))) QP.<?
+      (Z._+_ digit (Z.+_ 1) Q./ 1)))
+"""
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("receipt",type=Path)
     ap.add_argument("--emit-lean",type=Path)
+    ap.add_argument("--emit-agda",type=Path,help="emit original Bishop adaptive decimal proof input")
     args=ap.parse_args()
     doc=json.loads(args.receipt.read_text())
     values=replay(doc)
     if args.emit_lean:
         args.emit_lean.write_text(lean_source(*values))
+    if args.emit_agda:
+        args.emit_agda.write_text(agda_source(doc,args.emit_agda.stem),encoding="utf-8")
     print("integer receipt replay PASS; analytic/kernel acceptance not run")
 
 if __name__=="__main__":
