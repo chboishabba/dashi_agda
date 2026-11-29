@@ -4117,3 +4117,43 @@ The bounded test script was committed at scripts/check_clay_section68_parser_sou
 Central runner scripts/check_clay_section36_native_campaign.py at commits b6df3c13c743e34f109c87b09b6c5c41ad066896 and 7c249ae5de587733f5da59c1f3055a4f1af86e15, schema Clay68NativeAcceptanceV1; **87 unique native original owner roots plus 1 independently pinned RH source admission = 88 mandatory gates**. Fail-closed tests scripts/test_clay_section37_native_campaign_fail_closed.py commit 41274ce829dcfbf0349494eb5fd0553a3975388f. The inventory is a selection; no 88-gate kernel receipt exists from this session. Lean/Lake/Agda binaries unavailable here. Next P0 should be exact native compilation and repairing these PNP proof bodies and Section55–67 chains before adding more source roots; local Python model PASS is never equivalent to native Lean PASS.
 
 **Success criterion**: do not mark any Clay problem complete without exact original universal statement, actual native proof acceptance, independent mathematical review and comprehensive countercontrols. No endpoint claimed solved in Section68.
+
+
+## Section 69 — encoded-input execution receipts: canonical source bits, SAT result, and paid evaluation visits (2026-11-29)
+
+### Exact owner audit and source construction
+
+Original PNP #119 checked at 29233344aecb73a819f365f0a1dda703574b4365. Reused the Section60 genuine signed CNF syntax, Section61 full visitor, Section62 adaptive early visitor, Section63 unary List Bool codewords, Section64–66 canonical decoder/inverse and Section68 decode soundness plus encoded SAT trichotomy. In particular we MUST NOT turn the fully traversed interpreter's AST cost into a standard Turing-machine time, nor claim that its visits are a lower bound against arbitrary sharing-aware SAT algorithms.
+
+**New source** Welds/PNPOriginalEncodedCountedExecutionExact.lean, commit 93522a64adcbe7d40590a54cf13b98b2af33aa8e. **Native acceptance root** Welds/PNPSection69EncodedCountedExecutionAcceptanceExact.lean, commit daa4c79f1be8984e44f9c7751085ff00ad779da6. All source-written only, native Lean/Lake not run.
+
+Concrete original bitstream receivers:
+- `evalEncodedCNFCount n bits x : Option (Bool × Nat)`: actually decode original bytes and run the existing full clause/literal visitor on the decoded concrete source formula.
+- `evalEncodedCNFEarly n bits x : Option (Bool × Nat)`: same bytes and same assignment, but existing actual short-circuit evaluator.
+- Both return `none` on rejected parse; neither can turn malformed bits into `false`/UNSAT.
+- For each actual original formula φ, `evalEncodedCNFCount_encode` and `evalEncodedCNFEarly_encode` return respectively the SAME source evaluator's pair. The corresponding `*_sound` converses require a canonical typed φ whose encodeCNF matches EVERY supplied bit and whose value/cost is EXACTLY the same source evaluator's receipt.
+- For that chosen source interpreter, full visits ≤ actual encoded bit length; early visits ≤ full, and both compute identical truth. Importantly, the source parser is a function call, not a step-counted parser with sound measured time. These are **component evaluation visit bounds only**.
+
+### Executed independent finite adversarial model
+
+Local independent Python counterpart executed successfully with output: canonical formulas 7,824; assignment checks 103,592; cases with strict early-visit savings 86,759; arbitrary bitstrings n=0..3, length 0..12: 32,764 total, 530 accepted. Every accepted bitstream canonically re-encoded; every original formula round-tripped; full/early truth was identical, early visits ≤ full visits ≤ source bitstream length. Committed corresponding regression as scripts/check_clay_section69_encoded_execution.py, commit 654e7fc377ea1709642e1afafb4a13a3d399b463. The executed local counterpart was not invoked from its GitHub checkout; therefore do not claim the exact committed file had a tested execution receipt. Python bounded assertions are not Lean kernel proofs.
+
+### Honest next resource-construction layers
+
+P0.1: native Lean proof compiler repairs. Many Section55–69 owner modules are source-written but uncompiled here; no assertion that absence of sorry certifies their correctness. Run pinned local Lake/Lean once and repair exact Mathlib proofs on original owner branches. No GitHub CI substitute.
+P0.2: actual parser **work** measurement on raw List Bool, with successful/failure traces and number of bit inspections, not merely parser fuel. Include malformed length, unary run bounds, and variable-index memory.
+P0.3: assignment-dependent evaluation **internal machine** steps, not AST visits only; charge random/indexed variable reads, work tape, output, control flow and sharing/memoization, and prove simulation between these machine states and the original encoded source SAT semantics.
+P0.4: uniform polynomial-program family and faithful reductions, with exact clocked runtime/space, exhaustive witness handling, and hostile shared-internal alternatives. Any purported superpolynomial lower bound must quantify over ALL eligible polynomial-time machines, not one evaluator; conversely a proposed polytime solver needs source-encoded uniform runtime proofs.
+
+Other original Clay endpoints unchanged:
+- NS #123: original Fourier sequence velocity/pressure-convection constructions already present; requires physical periodic torus reconstruction, distributional spacetime equation, physical energy and separately universal smoothness/critical continuation.
+- Hodge #124: original quotient cone degree-balanced expressions/localizations; requires actual degree-zero graded Proj rings and gluing, proper algebraic cycles, correct rational cohomology and universal spanning.
+- BSD #124: original signed Mellin and arithmetic Selmer source; requires selected normalized complex elliptic L-function central jet, rank equality and all-prime Sha.
+- YM #1536: scalar CMP102 source is not original 4D Euclidean OS/Wilson mass gap, still requiring native Agda safe gate.
+- RH #121/#108: completed xi reflection and external source receipt cannot replace global off-line zero exclusion.
+
+### Section69 central acceptance selection
+
+scripts/check_clay_section36_native_campaign.py commit 1f00ac600f887fd6b0de81b855dc7724df35d176: exactly **88 distinct original owner native acceptance roots** plus one independent pinned RH source admission = **89 gates**, scheme Clay69NativeAcceptanceV1. scripts/test_clay_section37_native_campaign_fail_closed.py commit 9999b54beff3f2d618f7f09d181cdde16e427826 contains matching root and total assertions. Native Lean/Agda unavailable in assistant runtime, and neither the 89-gate runner nor all owner theorem bodies were native-accepted in this cut. The roadmap and all source/regression files stay committed with the PRs.
+
+Universal Millennium theorem status: OPEN; do not classify bounded satisfiability tests, signed analytic certificates, scalar closures, local projective chart algebra or weak Navier–Stokes finite Fourier constructions as solved full conjectures.
