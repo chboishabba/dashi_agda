@@ -32,6 +32,14 @@ def rat(v):
 @lru_cache(maxsize=4096)
 def norm(p):
     return bernstein_bound(S.Matrix([[p]]),s)
+
+@lru_cache(maxsize=4096)
+def lower_bernstein(p):
+    """Exact polynomial lower bound on the normalized unit slab."""
+    poly=S.Poly(p,s,domain=S.QQ)
+    n=max(0,int(poly.degree())) if not poly.is_zero else 0
+    return min(sum(poly.nth(j)*S.binomial(k,j)/S.binomial(n,j)
+                   for j in range(k+1)) for k in range(n+1))
 class Ball:
     def __init__(self,p,e=0):
         p=S.sympify(p)
@@ -115,6 +123,8 @@ def fixture():
     C,Z=trig(0,1,1,3)
     assert C.p==1-s*s/2 and Z.p==s-s**3/6 and C.e==S.Rational(1,24)
     assert (Ball(s,S.Rational(1,10))*Ball(2,S.Rational(1,10))).e==S.Rational(31,100)
+    assert lower_bernstein(2+s)==2
+    assert lower_bernstein(s*(1-s))==0
     q=Ball(S.sqrt(2)*s**2+S.Rational(3,2))
     assert q.p==S.Rational(3,2)+(SQRT2_LO+SQRT2_HI)*s**2/2
     assert q.e==(SQRT2_HI-SQRT2_LO)/2
