@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "pr": "https://github.com/chboishabba/dashi_agda/pull/1557",
   "branch_head_before_commit": "29cef2a4e988f663778507a583cc3dc8c9a169b4",
-  "scope": "accepted W1 normalization, integrated covariance, constructive Walsh, generic four-column source-family weld, variable-scale W1 producer, actual finite-cutoff Wilson source producer, and nested effective-blocking compatibility tranche",
+  "scope": "accepted W1 normalization, integrated covariance, constructive Walsh, generic four-column source-family weld, variable-scale W1 producer, actual finite-cutoff Wilson source producer, nested effective-blocking compatibility, generic finite real covariance telescope core, and source-derived one-step covariance bridge tranche",
   "clay_flags": {
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
@@ -152,6 +152,46 @@
         "actualTwoStepTower"
       ],
       "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light93",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light93-finite-rg-cov-core.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1FiniteRGRealCovarianceTelescopeExact.agda",
+      "declarations": [
+        "FiniteRGRealCovarianceStep",
+        "normalizedSub",
+        "fineExpectation",
+        "coarseExpectation",
+        "fineCovariance",
+        "coarseCovariance",
+        "conditionalFibreResidual",
+        "conditionalFibreResidualIsMomentDifference",
+        "covarianceDecomposition"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light94",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light94-finite-rg-cov-source.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1FiniteRGRealCovarianceSourceExact.agda",
+      "declarations": [
+        "physicalWeightPositive",
+        "spectatorWeight",
+        "spectatorWeightPositive",
+        "effectiveDensity",
+        "effectiveDensityPositive",
+        "totalWeight",
+        "totalWeightPositive",
+        "fibreNumerator",
+        "conditional",
+        "fineMoment",
+        "coarseMoment",
+        "fineMomentConditional",
+        "coarseMomentSub",
+        "finiteCovarianceStep",
+        "actualCovarianceDecompositionAt"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
     }
   ],
   "remaining_assumptions": [
@@ -163,6 +203,7 @@
     "fixed side-four 64-pair and 896-spectator F19 geometry",
     "legacy RealAnalysisAxioms real carrier in W1 and integrated covariance",
     "the actual variable Wilson producer is a finite-cutoff physical-density witness; the accepted finite two-step tower transports its effective density under the actual join, but is not literal CMP98 Q, an exact coarse/fine covariance telescope, or an equality between an effective blocked density and a fresh bare Wilson action",
+    "the accepted source-derived covariance bridge is one finite step from actual fine pairs to their effective coarse links; no multi-step or whole-telescope C0 = CN + sum residual identity is claimed",
     "source-family positivity and normalization remain inherited from SUN/Haar/exponential and W1 normalization producers"
   ],
   "remaining_conditional_socket": "w1F19NormalizationApplicationLevel",
@@ -193,13 +234,19 @@
     "YMClayW1SuccessiveEffectiveBlockingCoreExact": [
       "YMClayW1SuccessiveEffectiveBlockingExact"
     ],
-    "YMClayW1SuccessiveEffectiveBlockingExact": []
+    "YMClayW1SuccessiveEffectiveBlockingExact": [
+      "YMClayW1FiniteRGRealCovarianceTelescopeExact"
+    ],
+    "YMClayW1FiniteRGRealCovarianceTelescopeExact": [
+      "YMClayW1FiniteRGRealCovarianceSourceExact"
+    ],
+    "YMClayW1FiniteRGRealCovarianceSourceExact": []
   },
   "trust_boundary": {
     "local_kernel_acceptance": true,
     "transitive_axiom_free_acceptance": false,
-    "reason": "W1 and the integrated covariance module import the legacy RealAnalysisAxioms real carrier through existing source families; Walsh is --safe and constructive but does not certify those real-analysis roots.",
+    "reason": "W1, the integrated covariance modules, the finite real covariance core and the source-derived one-step bridge import the legacy RealAnalysisAxioms real carrier through existing source families; Walsh is --safe and constructive but does not certify those real-analysis roots.",
     "strict_safe_boundary_audit": "python3 scripts/audit_ym_legacy_real_safe_boundary.py --strict --json remains failing"
   },
-  "next_cut": "extend the accepted finite two-step effective tower to the full source-preserving RG trajectory and exact covariance telescope, complete literal CMP98 Q / CMP119 / CMP122-II source correspondence and sourceStepIsEquation171Mass, and reverse-solve X/E1/N1/D2/G1 from that same trajectory."
+  "next_cut": "reconcile and kernel-check the accepted source-derived one-step covariance bridge with the separate source-written arbitrary-depth conditional-covariance/telescope cut on this branch, complete the geometry and literal CMP98 Q / CMP119 / CMP122-II source correspondence and sourceStepIsEquation171Mass, and reverse-solve X/E1/N1/D2/G1 from the consolidated same-object trajectory."
 }
