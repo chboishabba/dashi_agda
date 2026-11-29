@@ -3985,3 +3985,48 @@ Date: 2026-11-29. All source owner heads checked on live PR refs before changes:
 ### Section65 follow-through — original CLAUSE decoder reverse-solve
 
 After the first Section65 commits, the actual same-source PNP bitstream parser proof was extended through the entire original clause: Welds/PNPOriginalCNFUnaryDecoderInverseExact.lean commit 3d90ff07171ed912ad54cd6b3a5df3f2bf7d6895 now contains decodeClauseFuel_encode. For any original typed Clause n, arbitrary trailing bit suffix and sufficiently large explicit fuel, decodeClauseFuel n fuel (encodeClause c ++ suffix)=some(c,suffix). It uses the exact proved signed-literal decoder inverse and an induction which pays one recursive node per literal plus the largest possible unary index n. Native acceptance root was updated at ac6b02103308af9e2b936c60bba106f279250227 to audit it. Remaining CNF full inversion is now exactly the OUTER decodeCNFFuel n fuel (encodeCNF φ) recursion, with a budget derived from the literal source encoded length and positive clause delimiters. This theorem is SOURCE-WRITTEN, NOT LEAN-COMPILED. No PNP complexity separation follows.
+
+
+## Section 66 — three-owner coarse-to-fine reverse-solve and full endpoint audit (2026-11-29)
+
+METHOD: original carrier -> existing donor theorem -> bidirectional source transport -> explicit error/countercontrol -> native acceptance. At each lane distinguish (A) constructed source, (B) exact unfinished transport, (C) actual universal Clay endpoint. The fact that a Lean file contains no sorry or has an acceptance import does not mean its theorem elaborates or is mathematically sound. All sections 55–66 remain native-UNEXECUTED here (lean/lake/agda missing). GitHub commits are source provenance, not proof execution. Do not collapse all-CI root count into mathematical result.
+
+**Owner heads checked before this cut**: PNP #119 ac6b02103308af9e2b936c60bba106f279250227; NS #123 e11c0d439dc4a0543e718bf9b8a9ade9d57ba9a0; Hodge/BSD #124 d8127e672df6101d71d29eccd09b75993f90c9b5; all-Clay #1551 7794e0358f825ec452e07e97c3a0177a86c0dda5. Canonical owners remain these PR branches, not default.
+
+### PNP #119: complete ORIGINAL encoded-CNF roundtrip is source-written
+
+- Updated original bitstream parser Welds/PNPOriginalCNFBitstreamDecoderExact.lean at d665367001eeabe0d64b8d201d62c3bac7faaa02: the canonical decoder's recursive fuel derives from actual bitstream length + declared variable bound n + 2 (not an external oracle), to pay the already constructed clause-level inverse and typed Fin n unary index.
+- New Welds/PNPOriginalCNFWholeBitstreamInverseExact.lean commit 33708990801c7efa3292e45a69c2694741d25aa0; native root Welds/PNPSection66WholeBitstreamInverseAcceptanceExact.lean commit 82f0019279173e2376192ba52b89542a204d0541.
+- Implements decodeCNFFuel_encode on actual original CNF syntax via induction, same parser, explicit cnfLiteralCount + clause count + n + 1 < fuel invariant, using Section65 decodeClauseFuel_encode; proves exact encoding bitstream pays recursive visits, derive decodeCNF n (encodeCNF φ) = some φ, and canonical encodeCNF_injective. No new semantic Boolean oracle or target-entailing hypothesis.
+- This is a **source-written whole-formula inverse** whose Lean elaboration remains UNVERIFIED; the inverse cannot be treated as verified until actual native acceptance passes. B still missing: prove decoder rejection/soundness for *all* malformed inputs and encoded finite syntax ↔ actual uniform TM/bitstream state, bound exact parser steps and sharing/workspace; C still unrestricted polynomial SAT algorithm or superpolynomial deterministic bound. An injective syntactic encoding is not P≠NP.
+
+### Hodge #124: genuine homogeneous degree-balanced values inside the original Proj principal-open rings
+
+- New Synthesis/MillenniumHodgeDicksonOriginalDegreeZeroChartValuesExact.lean commit f27535955a9e89e864523fd66b318b043596cd89; acceptance Synthesis/ClayHodgeSection66DegreeZeroChartValueAcceptanceExact.lean commit ddec953b1211314d812b20d3ad154cab9e33f3f0.
+- Reuses actualConeIdeal quotient, ALL coordinate Localizations.Away and the invertible principal-open generator, not field-valued coordinates. Builds originalChartDegreeZeroValue(j,p,d,hp) = map_j(p) * (map_j(x_j) unit inverse)^d with explicit original MvPolynomial.IsHomogeneous d evidence. Original cone relations vanish; degree-one chart coordinate normalizes to 1; homogeneous degree-balanced representatives multiply and degrees add. This construction is valid even if a boundary coordinate is zero-divisor in the original unreduced source ring, because its image is invertible in its actual principal open.
+- Important mathematical limit: this is a **map of witnessed degree-balanced fraction expressions INTO the true quotient localization**, not YET the degree-zero graded subring of that localization nor an identification with the entire original Proj D_+(x_j) chart. Need prove chart-wide degree zero quotient ring and independence of fraction representatives, genuine overlap transition/restriction maps, nilpotent/multiplicity accounting and proper algebraic cycles. Universal Hodge spanning on every smooth complex projective variety remains OPEN; a selected Dickson cone is not a universal proof. No native Lean run.
+
+### NS #123: continuous ORIGINAL raw+pressure test pairing, not external forcing
+
+- New Synthesis/NavierStokesOriginalMomentumTestLinearityExact.lean commit 78c3079e3a7da280bbfc81897a276b5ae57b5ef6; acceptance Synthesis/ClayNSSection66MomentumTestLinearityAcceptanceExact.lean commit ae4b82419b97ec596c7a4d61ff29230c089a1864.
+- Consumes the exact original raw momentum Fourier coefficient from Section59 and the Section65 energy-B bound on the weighted ℓ¹ first-order Fourier test seminorm. Defines originalMomentumFourierPair(U,test,i) := Σ_k test_k * originalRawMomentumRHS(k,U,i). Shows additivity and complex homogeneity on original admissible Fourier test sequences; proves Lipschitz-in-test bound ‖Pair(U,a)-Pair(U,b)‖ ≤ B·‖a-b‖_{weighted ℓ¹} with both source terms' summability fully paid.
+- This is the correct functional-analytic density interface before identifying smooth torus tests with Fourier rapidly decaying coefficients. It is NOT the physical spatial Fourier transform nor an unconditional global smoothness theorem. B missing: attach original smooth periodic torus Fourier coefficients and rapid decay, complete real physical distributional weak momentum with time test integration and original joint Parseval/Tonelli energy/initial trace. C missing: independently prove global critical norm and smooth continuation (or the precise Clay counterexample). Native Lean unrun.
+
+### Remaining exact original endpoints outside this three-owner source cut
+
+- YM Agda #1536/#1444: original CMP102 scalar (G=0), W1 Hessian/source covariance, candidate OS/Wilson donors. B: actual Agda --safe compile, W0b/W0c four-source mass, OS measure reflection positivity and scale-independent continuum transfer; C: true nontrivial 4D Yang–Mills quantum mass gap.
+- BSD Lean #124: original Selmer/Sha[2], signed real Mellin positive measure and selected elliptic curves. B: actual chosen normalized modular complex L(s,E) with analytic continuation/central derivatives, arithmetic rank and all-prime Sha; C: full BSD rank equality and Sha finiteness across all curves.
+- RH Lean #108/#121: functional reflection/conjugation/positive-radius and independently pinned external receipt. B: original analytic xi at every off-critical nontrivial zero, exclude rigorously with no assumption of the conclusion; C: all nontrivial zeros on the critical line. Source admission is NOT mathematical universal exclusion.
+
+### Acceptance and formal verification scope
+
+Section66 central all-Clay runner scripts/check_clay_section36_native_campaign.py commit ce08658ba6be6b59dacc19f39985894ce130f365 registers 84 DISTINCT owner acceptance roots (static path uniqueness checked), plus 1 separately pinned RH external-source admission = 85 mandatory gates, schema Clay66NativeAcceptanceV1. Regression scripts/test_clay_section37_native_campaign_fail_closed.py commit 5ccc2deab8a2878c37a0bb2ff3387bb01855f21a updates root-count and total-gate checks. Neither the all-Clay runner nor Lean/Agda compiler has been executed in this session. No native kernel PASS and no Millennium endpoint claimed.
+
+NEXT multi-lane construction cut:
+(1) Demand native compilation of new owner sources before further theorem proliferation, repairing exact proof APIs without new assumptions.
+(2) PNP prove actual finite parser decodes ONLY well-formed canonical code (if desired) and formalize literal uniform machine transitions/sharing with certified simulation.
+(3) Hodge build genuine graded degree-zero quotient localizations, chart overlaps and projective cycle class, not just degree-balanced representatives.
+(4) NS identify actual smooth periodic physical-space Fourier test coefficients and finish spacetime distributional equation; then independently attack cutoff-uniform critical regularity.
+(5) BSD choose original selected L-jet and arithmetic curve and prove their exact glue, rather than generic signed measures.
+(6) YM complete source native --safe then 4D OS/Wilson continuum mass gap.
+(7) RH same-xi global zero exclusion beyond reflection or acceptance metadata.
