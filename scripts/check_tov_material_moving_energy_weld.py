@@ -36,6 +36,15 @@ def main():
     Aw=s.simplify(s.limit(A/(1-r),r,1,dir='-'))
     Bw=s.simplify(s.limit(B/(1-r),r,1,dir='-'))
     zero(Bw/Aw-N*N*fwall)
+    # Uniform exact admissible lambda interval: on 0<=r<=1,
+    # x=r², x/3-x²/5 <= 5/36, attained at x=5/6.
+    x=s.symbols('x',nonnegative=True)
+    profile=x/s.Integer(3)-x*x/5
+    zero(profile.subs(x,s.Rational(5,6))-s.Rational(5,36))
+    zero(s.diff(profile,x).subs(x,s.Rational(5,6)))
+    uniform=1-s.Rational(5,36)*lam*(lam+2)
+    assert uniform.subs(lam,s.Rational(1,4))>0
+    # Thus F>0 for 0<lambda<=1/4; d>0 for 0<r<1.
     # Check a safe physical parameter interval, without universal positivity.
     for value in (s.Rational(1,20),s.Rational(1,10),s.Rational(1,4)):
         assert F.subs(lam,value).subs(r,1)>0
