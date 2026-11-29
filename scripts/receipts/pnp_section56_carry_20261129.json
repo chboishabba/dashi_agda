@@ -1,0 +1,275 @@
+{
+  "sourceCommit": "b7c3f7e66fb40ff1bafecf146be61ba9f204d313",
+  "execution": "exact JS function in tool runtime",
+  "status": "PASS",
+  "cases": [
+    {
+      "w": 3,
+      "N": 15,
+      "n": 106,
+      "m": 408,
+      "expected": "SAT",
+      "status": "WITNESS",
+      "roots": 6,
+      "gates": 99,
+      "adders": 12,
+      "stats": {
+        "nodes": 4,
+        "unit": 229,
+        "conflicts": 1
+      },
+      "work": 66230,
+      "factors": [
+        5,
+        3
+      ]
+    },
+    {
+      "w": 3,
+      "N": 17,
+      "n": 106,
+      "m": 408,
+      "expected": "UNSAT",
+      "status": "EMPTY",
+      "roots": 6,
+      "gates": 99,
+      "adders": 12,
+      "stats": {
+        "nodes": 7,
+        "unit": 478,
+        "conflicts": 4
+      },
+      "work": 176235,
+      "proofLines": 7,
+      "proofBytes": 106,
+      "replayWork": 65219,
+      "factors": null
+    },
+    {
+      "w": 3,
+      "N": 21,
+      "n": 106,
+      "m": 408,
+      "expected": "SAT",
+      "status": "WITNESS",
+      "roots": 6,
+      "gates": 99,
+      "adders": 12,
+      "stats": {
+        "nodes": 6,
+        "unit": 378,
+        "conflicts": 2
+      },
+      "work": 96920,
+      "factors": [
+        3,
+        7
+      ]
+    },
+    {
+      "w": 4,
+      "N": 35,
+      "n": 185,
+      "m": 719,
+      "expected": "SAT",
+      "status": "WITNESS",
+      "roots": 8,
+      "gates": 176,
+      "adders": 24,
+      "stats": {
+        "nodes": 7,
+        "unit": 720,
+        "conflicts": 2
+      },
+      "work": 249013,
+      "factors": [
+        5,
+        7
+      ]
+    },
+    {
+      "w": 4,
+      "N": 37,
+      "n": 185,
+      "m": 719,
+      "expected": "UNSAT",
+      "status": "EMPTY",
+      "roots": 8,
+      "gates": 176,
+      "adders": 24,
+      "stats": {
+        "nodes": 13,
+        "unit": 1585,
+        "conflicts": 7
+      },
+      "work": 760039,
+      "proofLines": 13,
+      "proofBytes": 177,
+      "replayWork": 283690,
+      "factors": null
+    },
+    {
+      "w": 5,
+      "N": 77,
+      "n": 286,
+      "m": 1118,
+      "expected": "SAT",
+      "status": "WITNESS",
+      "roots": 10,
+      "gates": 275,
+      "adders": 40,
+      "stats": {
+        "nodes": 21,
+        "unit": 3872,
+        "conflicts": 9
+      },
+      "work": 1451625,
+      "factors": [
+        11,
+        7
+      ]
+    },
+    {
+      "w": 5,
+      "N": 83,
+      "n": 286,
+      "m": 1118,
+      "expected": "UNSAT",
+      "status": "EMPTY",
+      "roots": 10,
+      "gates": 275,
+      "adders": 40,
+      "stats": {
+        "nodes": 29,
+        "unit": 5611,
+        "conflicts": 15
+      },
+      "work": 3151390,
+      "proofLines": 29,
+      "proofBytes": 410,
+      "replayWork": 1151402,
+      "factors": null
+    },
+    {
+      "w": 6,
+      "N": 143,
+      "n": 409,
+      "m": 1605,
+      "expected": "SAT",
+      "status": "WITNESS",
+      "roots": 12,
+      "gates": 396,
+      "adders": 60,
+      "stats": {
+        "nodes": 28,
+        "unit": 7458,
+        "conflicts": 12
+      },
+      "work": 3231071,
+      "factors": [
+        13,
+        11
+      ]
+    },
+    {
+      "w": 6,
+      "N": 149,
+      "n": 409,
+      "m": 1605,
+      "expected": "UNSAT",
+      "status": "EMPTY",
+      "roots": 12,
+      "gates": 396,
+      "adders": 60,
+      "stats": {
+        "nodes": 61,
+        "unit": 17300,
+        "conflicts": 31
+      },
+      "work": 11209650,
+      "proofLines": 61,
+      "proofBytes": 960,
+      "replayWork": 4054738,
+      "factors": null
+    },
+    {
+      "w": 7,
+      "N": 221,
+      "n": 554,
+      "m": 2180,
+      "expected": "SAT",
+      "status": "WITNESS",
+      "roots": 14,
+      "gates": 539,
+      "adders": 84,
+      "stats": {
+        "nodes": 14,
+        "unit": 4244,
+        "conflicts": 4
+      },
+      "work": 2462058,
+      "factors": [
+        17,
+        13
+      ]
+    },
+    {
+      "w": 7,
+      "N": 223,
+      "n": 554,
+      "m": 2180,
+      "expected": "UNSAT",
+      "status": "UNKNOWN",
+      "stage": "replay",
+      "roots": 14,
+      "gates": 539,
+      "adders": 84,
+      "stats": {
+        "nodes": 125,
+        "unit": 48590,
+        "conflicts": 63
+      },
+      "work": 23100510,
+      "factors": null
+    },
+    {
+      "w": 8,
+      "N": 437,
+      "n": 721,
+      "m": 2843,
+      "expected": "SAT",
+      "status": "UNKNOWN",
+      "stage": "search",
+      "roots": 16,
+      "gates": 704,
+      "adders": 112,
+      "stats": {
+        "nodes": 110,
+        "unit": 54699,
+        "conflicts": 53
+      },
+      "work": 29999998,
+      "factors": null
+    },
+    {
+      "w": 8,
+      "N": 439,
+      "n": 721,
+      "m": 2843,
+      "expected": "UNSAT",
+      "status": "UNKNOWN",
+      "stage": "search",
+      "roots": 16,
+      "gates": 704,
+      "adders": 112,
+      "stats": {
+        "nodes": 110,
+        "unit": 55155,
+        "conflicts": 53
+      },
+      "work": 29999998,
+      "factors": null
+    }
+  ],
+  "scope": "original clause table discovery; index-oriented gate ordering, ordinary DPLL/RUP; no arithmetic target passed to solver"
+}
