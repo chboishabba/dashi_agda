@@ -464,3 +464,39 @@ modules plus expanded pilot tests written but unrun. No actual local
 checkpoints, native executions or new formal kernel acceptance.
 See Leech runbook for exact command interfaces; implementation
 continues before operator handoff.
+
+
+### Matched dense corpus learning and independent restricted formal check
+
+Leech #5 60a6819 reopens original dense train/resume, strict loader,
+LeechConfig/LeechGPT, capacity controls, phase reverse solve and
+cross_time. New matched dense pilot b912f92/6a0045d with fixed scheduler
+a022015 uses fresh/warm x lambda_geo off/on, 3 seeds, unchanged
+architecture and data order, same initialization within each pair,
+reset AdamW and original native resume. This isolates original
+geometric regularizer, NOT the architecture. Warm prior budget is
+unequal. 12 trajectories, bounded child chunks, separate registration,
+no F5/heldout selection. New summary 4384adc binds development CE and
+layer probes to checkpoint, recomputes seeded row order, retains
+missing steps. Cross-corpus transfer remains independent evaluation.
+
+Restricted Lean checker 8864b6e accepts only fixed tactic alphabet
+in operator-reviewed standalone theorem goal tied to exact public task;
+pinned toolchain/library mount bytes, isolated namespace and actual
+Lean axiom report, fail closed. Not arbitrary candidate execution,
+automatic original statement correspondence or Agda acceptance.
+General safe prover-owned proof verification remains a real weld;
+no checker run claimed. Historical trajectory join 43ae3b5 attaches
+original cross_time and gauge/phase reverse solve to actual pilot
+training receipts, reports missing steps and unidentified charts,
+does not classify or infer causal grokking from observations.
+
+Remaining W1/W2 actual independently identified action, routing and
+dynamic matched nuisance, consumer/guard sufficiency; W3/W4 native
+campaigns, original fitted LILA claims, genuine matched architecture
+comparison, cross-task transfer, formal corpus training and general
+Lean/Agda verification. W5/W6 independent mathematical/physical
+source-specific closure unchanged. Five new test modules source-written
+and unrun; actual local corpus/checkpoints/prover sandbox and GPU
+unavailable. No new formal kernel or native acceptance. See Leech
+runbook for interfaces. Existing original registration unchanged.
