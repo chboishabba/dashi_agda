@@ -20,7 +20,7 @@ def run():
     energy_row=p.T
     assert energy_row.rank()==1 and len(energy_row.nullspace())==2
     # An *externally declared* full-rank source chart is required to map
-    # the actual three momentum/energy face samples to the three drives.
+    # the three directional energy-flux samples to the three drives.
     R=s.Matrix([[2,1,0],[0,3,1],[1,0,4]])
     assert R.det()!=0
     accepted=R.inv()*flux
@@ -36,7 +36,7 @@ def run():
     # must produce a refusal, not an auto-fitted new state.
     measured_power=source_work+s.Rational(1,17)
     assert s.simplify((p.T*accepted)[0]-measured_power)!=0
-    print('BR326 PASS literal ADM source-flux fixture, 2-dimensional energy-only ambiguity and exact full-rank conditional inverse')
+    print('BR326 PASS constructed ADM source-flux fixture, 2-dimensional energy-only ambiguity and exact full-rank conditional inverse')
     print('BR326 PASS wrong-map and wrong-work refusals; no physical port intertwiner certified')
     print('BR326 source U0',j,'source normal three-flux',flux.T,'conditional work',source_work)
 
