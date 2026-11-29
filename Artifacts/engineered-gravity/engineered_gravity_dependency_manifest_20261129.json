@@ -959,6 +959,45 @@
       "physical_paid": false,
       "scope": "Formal normal recurrence on prescribed timelike analytic wall, exact rational fifth-order residual replay both actions and signed velocities; not analytic convergence, global initial data or nonlinear existence.",
       "source_equation": "det((kI+P)A)=-k(k+1)N^2(f/J^2-Z^2), k>=1; independent r,m,N constraints and mass evolution replay"
+    },
+    "w6_commuted_graph": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_fixed_label_singular_symmetrizer.py",
+      "checker": "scripts/check_tov_fixed_label_commuted_graph.py",
+      "source_git_blob_sha1": "182f5a9ce382ce4c54d0bac70eaa50ec1c09575c",
+      "checker_git_blob_sha1": "6471ebd824d6f8863c7057c020b0785386d9f830",
+      "physical_paid": false,
+      "scope": "Conditional linearized moving-collar two-level time graph and trace estimate; bounded background, retained inner flux. No nonlinear IBVP.",
+      "source_equation": "w=A*u; G=partial_z+P/z; Q=A^-T*H*A^-1; sym(Q*A*P)=Q*A/2; G*w=A^-1*(w_t-F)"
+    },
+    "w6_center_corner": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_radial_action_weld.py",
+      "checker": "scripts/check_tov_fixed_label_center_corner.py",
+      "source_git_blob_sha1": "deca1a8749a20d78dbbead73477320c4c36f31fe",
+      "checker_git_blob_sha1": "dd3dab4dc5c19568a150fbd4bc8f000e4e8fcf89",
+      "physical_paid": false,
+      "scope": "Source-specific central pole cancellation on regular parity profiles, matched spherical boost corner term cancellation conditional on common embedding and clock. No general moving EH/GHY variation.",
+      "source_equation": "lim y*S=4*(a0-d0)/q^2=0; eta=asinh(v_tau/sqrt(f)); opposite oriented area*eta/(8*pi*G)"
+    },
+    "w6_mixed_constraint_graph": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_fixed_label_constraint_energy.py",
+      "checker": "scripts/check_tov_fixed_label_mixed_constraint_graph.py",
+      "source_git_blob_sha1": "779f643e78a11f00a4cacb3fc3a55e9c16ecb455",
+      "checker_git_blob_sha1": "5cdb4328482dc8c2a11ba45800e69a54be71fdef",
+      "physical_paid": false,
+      "scope": "Mixed anchor linearized collar constraint contraction and arbitrary time commutator recurrence, orders 1..8 checked. Interior radius anchor, signed flux and uniform nonlinear bounds unpaid.",
+      "source_equation": "V_z=B V+C w; ||T_B||<=M*delta; m,q wall anchors fixed; G*w^(j)=partial_t^j(A^-1*(w_t-F))"
     }
   },
   "source_action_reconciliation": {
