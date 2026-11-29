@@ -88,6 +88,7 @@ CORE=(
     "check_tov_bianchi_angular_dependency.py",
     "check_tov_bianchi_bidirectional_propagation.py",
     "check_tov_bianchi_principal_symbol_guard.py",
+    "check_tov_original_stress_noether_4d.py",
     "check_tov_mass_flux_surface_closure.py",
     "check_tov_wall_frame_stress_inverse.py",
     "check_tov_constrained_mass_hessian.py",
