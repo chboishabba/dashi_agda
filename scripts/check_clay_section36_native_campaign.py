@@ -77,6 +77,7 @@ ROOTS = {
   "Synthesis/ClayNSSection55PressureCellBoundAcceptanceExact.lean",
   "Synthesis/ClayNSSection56PressureWeightedDifferenceAcceptanceExact.lean",
   "Synthesis/ClayNSSection56PressureEnergyEnvelopeAcceptanceExact.lean",
+  "Synthesis/ClayNSSection56IntegratedPressureAcceptanceExact.lean",
  ]),
  "BSD_HODGE": ("bsd_hodge_root", [
   "Synthesis/ClayBSDSection36AllDegreeMellinEnvelopeAcceptanceExact.lean",
