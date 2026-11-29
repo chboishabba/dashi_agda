@@ -667,3 +667,6 @@ Leech 0df360a reported 8/8 P0 source tests, 329 source files, genuine repaired R
 
 ### CURRENT P0 learning stability / operational efficiency
 Preserve accepted original 0df360a native run, step0/step6 and optimizer. Leech #5 adds explicit warm stability branch, new reviewed lineage-connected group splits, full-domain sharded baseline/eval cadence and synchronized KV/history generation probe using old source. Proposed lower LR .1 from parent0, no empirical improvement claim. Existing ordinary corpus packer reused; actual corpus and new native receipts pending. No new mathematical or original dense gate. See P0 runbook.
+
+### CURRENT native stable learning and synchronized cache milestone
+Operator report: own recovered 3e-5 step10 dev CE 4.938933 vs 4.990333, PPL 139.621 vs 146.985, top1 down 231 to 215 of 2016. Two endpoints only. Source synchronized KV/history probe same 16 generated IDs at step6/10, 9.14x/7.96x speedup with nonzero FP residuals, no universal equivalence. Expanded 168-file Agda corpus 1024/64/128 windows, preflight PASS, actual training pending. Leech #5 explicit cached/full generation mode and durable curve/row coverage implementation, unrun. Preserve old pinned native source and optimizer; P0 larger learning and real usability; research parallel. Raw receipts local.
