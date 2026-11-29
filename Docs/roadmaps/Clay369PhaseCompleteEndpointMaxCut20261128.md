@@ -3736,3 +3736,26 @@ Finite-subset physical energy at each time, actual amplitude bound and translati
 The remaining immediate NS local theorem is the quantitative U/V integrated pressure difference via original_pressure_cell_difference_bound + integrated strong squared error (same modal time carrier), then fixed-k limit, distributional physical Fourier equation, energy inequality and genuinely cutoff-independent regularity/continuation. Do not mistake time-tsum interchange for the critical endpoint.
 
 Current Section56 native campaign 27d432cc6c5ddfa09dbb1de4596037c5b5e8366d: 62 distinct selected original-owner roots + independent pinned RH admission = 63 required gates; fail-closed regression aed9cb0cb143f10756a88acd2b845bed63aa7b96. Previous 61-count ledger in first Section56 entry superseded by 62. Shell lookup confirms Lean/Lake/Agda binaries are absent from current assistant container. No native acceptance or universal endpoint claims.
+
+
+## Section 57 — literal original two-flow integrated pressure continuity
+
+OWNER SOURCE: NS PR #123 Synthesis/NavierStokesOriginalIntegratedPressureDifferenceExact.lean committed 602d964a024c8943daa3865534e133e5bf4ef5f5 and corrected signature 26afc7c44682d78bd6b0cf98eddd4b084db66849. This is a substantial exact theorem body ported from the already existing IntegratedConvolutionLimitExact integrated divergence proof. It keeps SAME original lattice output k, same source U,V and squared error e(p)=∫₀ᵀ phaseMass(U_p-V_p), exact involutive map p↦k-p, integrated genuine finite-subset energy B, and source originalPressureSeries. The pressure (unprojected longitudinal scalar) has no output-frequency amplification.
+
+The source-written endpoint for every ε>0 and every k∈Lattice:
+‖∫₀ᵀ originalPressureSeries(k,U(t)) dt - ∫₀ᵀ originalPressureSeries(k,V(t)) dt‖
+≤ (Σ_p ∫₀ᵀ phaseMass(U_p(t)-V_p(t)) dt)/ε + ε B T.
+No imported conditional hypothesis containing pressure convergence; antecedents are precisely continuity, energy, original squared-error summability. This uses the Section56 original integral-tsum exchange and original pressureCell norm/weighted Young difference. It is source-written and NOT native elaborated; proof tactics and exact Mathlib APIs remain to be verified. Acceptance Synthesis/ClayNSSection57IntegratedPressureDifferenceAcceptanceExact.lean commit 329a3db387ee64149091308fda681c17b96d071d.
+
+Next within NS: actual selected original modal sequence supplies E_N→0 on the same interval. Consume that exact selected existence theorem, instantiate the bound uniformly in N, prove k-wise primitive convergence by letting N→∞ then ε→0 (not by inventing an assumed pressure limit). Then weld raw + projected + longitudinal pressure into one original Fourier distributional momentum identity and real physical-space reconstruction. Global classical NS remains open until an *independently proved* uniform critical/smoothness estimate and global continuation.
+
+Campaign: runner 82f27b931a65a9c01284c3fe1c6e8d4e14cc469f selects 63 unique original-owner acceptance roots + independent pinned RH admission = 64 gates, schema Clay57NativeAcceptanceV1. Fail-closed regression 8e134593bb9212e2a08878330eda0bc33fc0d89d. 63 root paths unique by direct parse; owner import sources exist in GitHub on NS PR branch; native code has NOT been elaborated. Do not claim proof accepted. The previous Section56 count 62+RH was superseded.
+
+All other Clay lanes, explicit source debt retained:
+- YM original CMP102 scalar Cauchy/outer wing chain must pass Agda --safe and then be connected to genuine 4D Yang–Mills Wilson/OS mass gap; scalar zero is not full field theorem.
+- BSD selected original complex Mellin/L-jet and rank/Sha bridge beyond repaired signed measure strictness and original two-Selmer quotient; no rank-Sha theorem inferred.
+- Hodge same projective cone carries source h-saturation, original overlap cocycle and generic projection degree; full h=0 Proj charts, proper cycle with multiplicities and primitive rational-class spanning remain open.
+- RH original completed xi reflection/external source admission does not exclude off-line zeros.
+- PNP original unrestricted Boolean SAT exhaustive enumerator and explicit shared-computation negative control leave full uniform TM computational lower bound/P=NP algorithm open.
+
+Acceptance order: kernel compile each source on pinned HEAD; axiom audit; mathematical endpoint check on original object; then cross-lane independent validation. No conditional interfaces disguising an unresolved theorem. GitHub source commits are not proof execution.
