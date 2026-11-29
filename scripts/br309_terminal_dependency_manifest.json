@@ -94,12 +94,12 @@
         "G4.reflectingDivCurl",
         "G4.anisotropicCharacteristic",
         "G4.exactProjectionWitness",
-        "G4.signedHarmonicPorts"
+        "G4.exactPortEnergy"
       ],
       "lane": "g4",
       "owner": "BR305 sourced subsidiary and BR297 independent temporal jets",
       "status": "held",
-      "unpaid": "Original Hopf source and full RMHD/Einstein gauge characteristic incoming boundary with local curl plus three harmonic ports, physical exterior and sourced continuum energy; reflecting magnetic dissipation is only a finite comparator"
+      "unpaid": "Actual energy-conjugate harmonic flux ports now constructed in finite reflecting model; next original Hopf coupled RMHD and Einstein gauge incoming characteristic boundary, physical external port driving, causal exterior, sourced continuum energy; reflecting electric condition remains nonradiative"
     },
     "G4.sbp": {
       "deps": [
@@ -314,6 +314,23 @@
         "G4.globalDivfreeProjection"
       ],
       "owner": "scripts/check_hopf369_br320_curl_harmonic_split.py"
+    },
+    "G4.dynamicalHarmonicPorts": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.signedHarmonicPorts",
+        "G4.localCurlDamping"
+      ],
+      "owner": "scripts/check_hopf369_br321_harmonic_energy_ports.py"
+    },
+    "G4.exactPortEnergy": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.dynamicalHarmonicPorts"
+      ],
+      "owner": "scripts/check_hopf369_br322_exact_port_lemma.py"
     }
   },
   "schema": "hopf369.proof-dependency.v1"
