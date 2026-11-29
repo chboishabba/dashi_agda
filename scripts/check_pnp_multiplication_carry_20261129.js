@@ -23,13 +23,17 @@ return {roots,gates:G.size,adders,unit:unit.size}
 function solve(n,F,cap,arith=false){
 let W=new Work(cap),stats={nodes:0,unit:0,conflicts:0},R=[],stage="decode",geo=null;
 try{
-geo=decode(n,F,W);stage="arithmetic";let additions=[],keys=new Set(F.map(key));
+geo=decode(n,F,W);stage="arithmetic";let additions=[],hints=[],keys=new Set(F.map(key)),sourceIds=new Map(F.map((c,i)=>[key(c),i]));
 function localRUP(C,c){let a=new Map(c.map(l=>[Math.abs(l),Number(l<0)]));while(true){let changed=false;for(let d of C){W.pay(1+d.length);if(d.some(l=>a.get(Math.abs(l))===Number(l>0)))continue;let U=d.filter(l=>!a.has(Math.abs(l)));if(!U.length)return true;if(U.length===1){let l=U[0];a.set(Math.abs(l),Number(l>0));changed=true}}if(!changed)return false}}
-if(arith)for(let q of geo.adders){let v=[...q.inputs,q.sum,q.carry],allowed=seq(8).map(m=>{let a=seq(3).map(j=>m>>j&1),t=a.reduce((s,x)=>s+x,0);return [...a,t&1,t>>1]});
+if(arith)for(let q of geo.adders){let v=[...q.inputs,q.sum,q.carry];ck(new Set(v).size===5,"distinct adder coordinates");let allowed=seq(8).map(m=>{let a=seq(3).map(j=>m>>j&1),t=a.reduce((s,x)=>s+x,0);return [...a,t&1,t>>1]});
 for(let m=0;m<243;m++){let t=m,c=[];for(let j=0;j<5;j++){let z=t%3;t=Math.floor(t/3);if(z)c.push(z===1?v[j]:-v[j])}W.pay(1+8*c.length);
 let violates=a=>c.every(l=>a[v.indexOf(Math.abs(l))]===Number(l<0));
 if(allowed.some(violates)||c.some((_,i)=>!allowed.some(a=>c.filter((_,j)=>j!==i).every(l=>a[v.indexOf(Math.abs(l))]===Number(l<0))))||keys.has(key(c)))continue;
-if(localRUP(q.local,c)){additions.push(c);keys.add(key(c))}
+if(localRUP(q.local,c)){
+let ids=q.local.map(d=>sourceIds.get(key(d)));ck(ids.every(i=>i!==undefined),"original local hints");
+let T=[...ids.map(i=>F[i]),...c.map(l=>[-l])],P={rows:[],rup:[[]],tree:{tag:"clause",i:T.length,e:[]}},V=new K.Work(W.left);
+try{ck(K.verify(n,T,P,V),"independent local RUP replay")}catch(e){if(e instanceof K.Refusal){W.pay(W.left-V.left);throw new Refusal()}throw e}W.pay(W.left-V.left);
+additions.push(c);hints.push(ids);keys.add(key(c))}
 }}
 stats.arithmeticClauses=additions.length;
 stage="search";let Fplus=[...F,...additions],D=Fplus.map(norm).filter(c=>!c.some(l=>c.includes(-l))),order=[...geo.roots,...seq(n).map(i=>i+1).filter(i=>!geo.roots.includes(i))];
@@ -43,10 +47,10 @@ for(let l of [-v,v]){let x=go([...path,l]);if(x!==null)return x}
 let C=path.map(l=>-l);W.pay(1+C.length);R.push(C);return null}
 let x=go([]);if(x!==null)return {status:"WITNESS",witness:String(x),stats,geometry:geo,work:cap-W.left};
 stage="replay";let receipt={rows:[],rup:R,tree:{tag:"clause",i:Fplus.length+R.length-1,e:[]}};let bytes=JSON.stringify(receipt).length;W.pay(bytes);let V=new K.Work(W.left);try{ck(K.verify(n,Fplus,receipt,V),"RUP augmented replay")}catch(e){if(e instanceof K.Refusal){W.pay(W.left-V.left);throw new Refusal();}throw e}let paid=W.left-V.left;W.pay(paid);
-return {status:"EMPTY",stats,geometry:geo,work:cap-W.left,proofLines:R.length,bytes,replayWork:paid,receipt,additions}
+return {status:"EMPTY",stats,geometry:geo,work:cap-W.left,proofLines:R.length,bytes,replayWork:paid,receipt,additions,hints}
 }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",stage,stats,geometry:geo,work:cap-W.left};throw e}}
 let R=[];for(let [w,N] of [[3,15],[3,17],[3,21],[4,35],[4,37],[5,77],[5,83],[6,143],[6,149],[7,221],[7,223],[8,437],[8,439]]){
-let {n,F}=K.factor(w,N);for(let arith of [false,true]){let q=solve(n,F,30000000,arith),truth=seq((1<<w)-2).some((_,i)=>N%(i+2)===0&&N/(i+2)>=2&&N/(i+2)<(1<<w));if(q.status!=="UNKNOWN")ck(q.status===(truth?"WITNESS":"EMPTY"),"decision");let factors=null;if(q.status==="WITNESS"){let x=BigInt(q.witness),m=(1n<<BigInt(w))-1n,a=Number(x&m),b=Number((x>>BigInt(w))&m);ck(a*b===N&&a>=2&&b>=2);factors=[a,b]}R.push({w,N,arith,n,m:F.length,expected:truth?"SAT":"UNSAT",status:q.status,stage:q.stage,roots:q.geometry?.roots.length,gates:q.geometry?.gates,adders:q.geometry?.adders.length,stats:q.stats,work:q.work,proofLines:q.proofLines,proofBytes:q.bytes,replayWork:q.replayWork,factors,witness:q.witness,receipt:q.receipt,additions:q.additions})}}
+let {n,F}=K.factor(w,N);for(let arith of [false,true]){let q=solve(n,F,30000000,arith),truth=seq((1<<w)-2).some((_,i)=>N%(i+2)===0&&N/(i+2)>=2&&N/(i+2)<(1<<w));if(q.status!=="UNKNOWN")ck(q.status===(truth?"WITNESS":"EMPTY"),"decision");let factors=null;if(q.status==="WITNESS"){let x=BigInt(q.witness),m=(1n<<BigInt(w))-1n,a=Number(x&m),b=Number((x>>BigInt(w))&m);ck(a*b===N&&a>=2&&b>=2);factors=[a,b]}R.push({w,N,arith,n,m:F.length,expected:truth?"SAT":"UNSAT",status:q.status,stage:q.stage,roots:q.geometry?.roots.length,gates:q.geometry?.gates,adders:q.geometry?.adders.length,stats:q.stats,work:q.work,proofLines:q.proofLines,proofBytes:q.bytes,replayWork:q.replayWork,factors,witness:q.witness,receipt:q.receipt,additions:q.additions,hints:q.hints})}}
 return {status:"PASS",cases:R,scope:"original clause table discovery; index-oriented gate ordering, ordinary DPLL/RUP, optional local RUP-checked prime carry consequences; no arithmetic target passed to solver"}
 }
 if(require.main===module)console.log(JSON.stringify(carryCampaign(require('./check_pnp_mixed_source_certificate_20261129.js')),null,2));
