@@ -934,3 +934,86 @@ The new advective canonical term \(\kappa\dot X(pq)_x\) is not equal to, and can
 **Source/acceptance treatment:** Added a separate fail-closed executable \`scripts/check_tov_w39_existing_owners_audit.py\` that computes Git SHA-1 **blob hashes** for all 13 preexisting owners in a full repo checkout, requires all three moving welds, rejects owner duplication and physical promotion, and insists the genuinely open items stay explicit. New W3.9 scripts are in the 90s checkpointed local runner, and the existing 12-lane fail-closed manifest pins each to its original owner with \`physical_paid=false\`. Four additional negative controls refuse false second-order Israel payment, altered exterior owner pins, confused canonical energy physical promotion and altered owner ledger, making **48 declared** rejection cases; these are not claimed run in a full checkout. Compact local source-*equivalent* SymPy independently passed common pullback/second canonical factorization and moving exterior flux/potential identities. Literal committed-script execution remains unverified until a full source checkout is available; no kernel/full PDE success claimed.
 
 **Genuine W3.10 closure frontier after aggressive owner reuse:** The remaining gaps are *not* second-order kinematics, not algebraic master inverse, not fixed-radius canonical normalizations, and not local York/harmonic jets. They are (1) obtain the **actual evolved, source-matched common K2 and moving EH+GHY corner/canonical current**; (2) prove the original interior coupled Einstein/York/harmonic–material incoming/gauge/constraint master-trace range at the moving boundary and match both RW/Zerilli exterior modes; (3) supply a uniform material unweighted \(L^2\) and weighted graph-domain estimate plus a suitable coupled hyperbolic symmetrizer, preserving the material-wall degeneracy and regular centre; (4) establish local-in-time Einstein–material free-boundary continuation with nonzero original source and physical corner; (5) obtain independent source-to-receiver and native formal acceptance. An existing fixed-radius/wall symbolic checker never automatically certifies the transport/composition. Continue from the existing 13 owners instead of reimplementing them.
+
+
+## W4 — Whole-programme reverse completion cut and original action-variant correction (29 Nov)
+
+**This section supersedes ambiguous W2–W3 language calling all off-background a,d,V equations “repaired”.** Do not discard valid bare-action equations, but do not apply repaired stability to a bare solution. The W3.9 13-owner ledger is retained. New whole-programme ledger \`Artifacts/engineered-gravity/whole_programme_reverse_frontier_20261129.json\` (commit \`afe4762219573c3dfa053cdaf5f6bea39e30d7e4\`) maps all 12 lanes and all 36 original terminal obligations to existing owners and exact reverse completion gates. Targeted integration-PR source reads, master comparison and donor PR #1554 BR56/76/305, #1241 KK source match, #1527 and #1555 inventories performed. Master has the existing KK same-action stress owner; the five W3.9 TOV owner files and G3 harmonic owner were absent in selected master requests. The connector reached a per-call limit during broader audit. **Not an exhaustive scan of master or every PR.** Attribution: classical variational elasticity, Einstein, Noether, Israel, GHY, Friedrichs and spectral theorem remain prior art; existing original DASHI constructions are reused, not rebranded. No empirical or positive-effect claim.
+
+### W4.1 Two different original action owners (critical reconciliation)
+
+The bare inverse material action is \`check_engineered_gravity_tov_material.py\`, source blob \`a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec\`. The causal repair is \`check_tov_causal_constitutive_repair.py\`, blob \`26c53a7d6ce5dd8204a3e2098f57870a91acdf75\`, adding the background-preserving normalized strain invariant \(c[(\mathrm{tr}C)^2-\mathrm{tr}(C^2)]/2\), \(c=\lambda(1-Y^2)/(16\pi)\). The bare model has a negative constrained radial mass Hessian direction; the repaired donor has a positive selected radial form and causal margin. They share the static background and its first action variation, **not the off-background stresses or second variation**. Previous W2/W3 nonlinear a,d,V pressure, shooting, lapse/angle and graph transport receipts must be interpreted as bare-action receipts unless the repair is explicitly included.
+
+Use \(X=fY_r^2-Y_t^2/N^2\), \(b=Y^2/r^2-1\), \(z=X/F_0(Y^2)-1\). In spherical symmetry the normalized residual is \(\operatorname{diag}(z,b,b)\). Thus the actual repair reduces exactly to \(c(2zb+b^2)\). Both actions can be represented by
+\[
+W=D(Y,r)X+H(Y,r),\quad
+D_{\rm repaired}=d+2cb/F_0,\quad
+H_{\rm repaired}=2aY^2/r^2+V+c(b^2-2b),
+\]
+with bare \(D=d,H=2aY^2/r^2+V\). The actual density and radial pressure are \(\rho=D(fY_r^2+Y_t^2/N^2)+H\), \(p_r=D(fY_r^2+Y_t^2/N^2)-H\). At the static slice the pressure label derivative differs by \(8c(r^2)/r\ne0\) in the interior. This invalidates the transfer of the prior bare numerical pressure/lapse evolution to the repaired action. All surface coefficients vanish at \(Y=1\) with regular field gradients. However the degenerate Euler trace is
+\[
+ X|_w=H_Y(1,R)/D_Y(1,R).
+\]
+The earlier constant \(F_0(1)\) wall formula is valid at \(R=1\), not generally a displaced radius: even the bare angular term depends on r. The exact repair reproduces the donor Hessian \(c(4z_1b_1+2b_1^2)\). Source-byte tested checker \`check_tov_repaired_radial_action_weld.py\` blob \`deca1a8749a20d78dbbead73477320c4c36f31fe\`.
+
+### W4.2 Coarse solve spherical bulk/constraints in fixed material coordinates
+
+Let \(Z=Y_t/N\), \(g=Y_r\), \(U=Y_t\); \(D,H\) are either of the two explicit action variants. Total Euler in areal chart is \(\mathcal E_Y=2D Z_t/N+S\) with
+\[
+ S=-D_Y(fg^2-Z^2)+H_Y-2fgD_r-D f_r g-2Df g_r-2Df g(2/r+\nu)-D Z f_t/(fN),
+\]
+where \(D_r,H_r\) without a total derivative denote explicit r-dependence at fixed label; \(\nu=N_r/N\). This removes the spurious independent lapse-time unknown exactly. On the monotone label chart \(y=Y,\ r=r(t,y),\ J=r_y>0\) and \(Z(t,y)=Y_t/N\) pulled back to the same event, \(g=1/J,\ g_r=-J_y/J^3,\ r_t=-NZJ\). The complete *radial* evolution and reconstruction system is
+\[
+\begin{aligned}
+r_t&=-NZJ,\quad J_t=-(NZJ)_y,\quad
+Z_t|_y=-NZ Z_y-NS/(2D),\\
+m_y&=4\pi r^2J\rho,\quad N_y=NJ\nu,\quad
+f=1-2m/r,\quad \nu=(m+4\pi r^3p_r)/(r^2f),\\
+f_t|_r&=-16\pi r D f N Z/J,\quad
+m_t|_y=4\pi r^2NZ(2Df/J-J\rho).
+\end{aligned}
+\]
+The domain is fixed \(y\in[0,1]\), with regular centre, positive metric and lapse, \(J>0\); source functions must use the selected action, not mix variants. This writes the radial evolution operators rather than assuming an independent momentum solution. Wall trace \(\mathcal C=f/J^2-Z^2-L(R)=0\), \(L(R)=H_Y(1,R)/D_Y(1,R)\). For simple wall zero \(D_Y\ne0\), smooth compatible fields and \(D_r(1,r)=0\), l'Hopital gives \(Z_t|_y=-NZ Z_y-N S_y/(2D_Y)\). At the vacuum wall \(m_t|_y=0\) and the coefficient of \(Z_y\) in \(\partial_t\mathcal C\) is exactly
+\[
+ 2N(f/J^2+2Z^2)>0.
+\]
+This is an actual reverse first-time-jet wall slope inverse: for known other regular jets solve \(\partial_t\mathcal C=0\) uniquely for \(Z_y\), not assume it follows from \(\mathcal C=0\). At zero wall speed \(Z=0\) it requires \(Z_y=0\). Source-byte tested \`check_tov_material_coordinate_evolution.py\` blob \`63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4\`. Remaining higher corner compatibility recurrence, weighted nonlinear estimates, local existence, and nonspherical constraints are not paid by this first jet.
+
+### W4.3 Actual static repaired radial graph and reduced linear evolution theorem
+
+Reuse existing constrained Hessian \`check_tov_causal_constitutive_repair.py\` and linear radial owner \`check_tov_radial_dynamics.py\` (blob \`cfde074ba47fe6ccb84f8640cdd17a5cb1d1b3e8\`), including mass constraint perturbation \(\delta m=8\pi r^2d_0 f_0 u\) and moving boundary term canceling the mixed endpoint coefficient \(C(1)=-2(\lambda+2)\). No new independent Hessian. With \(j=N/\sqrt f\), donor ground-state \(\psi=r e^{4r^2/5}\), transformed form on \(u/\psi=v\):
+\[
+ q[v]=\int_0^1 j\psi^2(B|v'|^2+G|v|^2)\,dr,\quad
+ B=r^2(1-r^2)(\lambda+1+r^2),\quad w=j\psi^2 K,\quad K=B/(fN^2).
+\]
+For \(\lambda=1/10\), independent exact 256 rational interval enclosure reproduces \(1.6893291252291331\le G/r^2\le14.7350314774232\) (decimal displays of exact rational bounds). In particular \(G>3r^2/2\). Donor \(f\ge93/100,\ 47/50\le j\le1\), hence \(K\le3r^2\). On collar \(r\in[1/2,1]\), put \(z=1-r\), \(p=j\psi^2 B\), \(V_g=j\psi^2 G\). Explicit bounds \(47z/800\le p\le21z,\ 0<w\le30z,\ 141/1600\le V_g\le5G_{\rm upper}\). The former “missing unweighted L2” is supplied by the existing repaired positive potential, for this specific selected reduced operator.
+
+**Written reduced operator proof:** Take the closure of the nonnegative quadratic form on \(C_c^\infty(0,1)\) in \(L^2(w\,dr)\). Smooth positive weights on compact subintervals give local H1 limits; a form-Cauchy sequence with zero L2(w) limit has zero distributional derivative on each compact subinterval, hence zero weighted derivative limit and zero potential limit (exhaust intervals). This proves closability. The closed Friedrichs form has \(q\ge \tfrac12\|v\|_w^2\), thus defines a positive self-adjoint operator \(L\ge1/2\). For \(v\in D(L)\), \(q[v]=\langle Lv,v\rangle_w\); in particular
+\[
+ \|v\|_{L^2(\text{collar})}^2\le (1600/141)\|Lv\|_w\|v\|_w .
+\]
+In wall coordinate \(z\), the distributional equation is \(J'=V_g v-wLv\), \(J=pv_z\). RHS is integrable on the collar by Cauchy–Schwarz and the coefficient bounds, so \(J\) has an absolutely continuous representative up to zero. Finite form energy and \(p\le21z\) force \(J(0)=0\). Integrating \(J'\) yields the W3.6b graph trace estimate, now with the unweighted norm derived from the **natural graph**; specifically
+\[
+|v(0)|\le(\sqrt{2/\delta}+2b\sqrt{\delta}/a)\sqrt{\|Lv\|_w\|v\|_w/v_{\min}}
++\sqrt{c/2}\,\delta\|Lv\|_w/a
+\]
+for \(0<\delta\le1/2\), \(a=47/800,b=5G_{\rm upper},c=30,v_{\min}=141/1600\). Ordinary form energy still cannot bound trace (logarithmic cutoff). This supplies the desired trace on the *selected static reduced repaired radial* Friedrichs graph. In this operator domain the spectral theorem constructs \(v(t)=\cos(t\sqrt L)v_0+L^{-1/2}\sin(t\sqrt L)v_1\) for \(v_0\in D(L),v_1\in D(L^{1/2})\), with \(v\in C(D(L)),v_t\in C(D(L^{1/2})),v_{tt}\in C(L^2(w))\) and conserved wave energy. Higher graph regularity follows by applying spectral powers. This is a written analytic proof of the reduced linear abstract wave problem, not an Agda/Lean kernel receipt, not a nonlinear moving graph domain, and not yet a proof that every reduced-domain solution reconstructs the full physical moving Einstein boundary. Source-byte tested interval and trace constants in \`check_tov_repaired_static_graph_domain.py\`, blob \`a97a6bada5c4ac656dc9165f6fa1935b1c554ee2\`.
+
+### W4.4 Solve nonlinear constraints and first wall compatibility simultaneously (both actions)
+
+Implemented \`check_tov_repaired_compatible_initial_data.py\`, blob \`58400eb66a9620b3f9806688a1901d895fe40c57\`. For \(\lambda=0.1\), radius initially 1, material velocity amplitude \(s=0.02\), use \(Y=r+k r(r^2-1)/2\), \(Y_t=-r(\lambda+2)s/(\lambda+1+r^2)+h r(r^2-1)/2\). Solve the actual radial mass/lapse ODE with three unknowns \(k,N_c,h\), imposing \(N_w^2=f_w,\mathcal C=0,D_t\mathcal C=0\). Compute l'Hopital Euler wall acceleration with analytic total derivative \(S_r\) (not guessed). Three meshes n=120,240,480 and reversed speed for both bare and repaired actions passed literal local execution. At n=480:
+- Bare: \(k=0.00021194251441272448,\ h=-0.07764972745898117,\ m_w=0.014000268410650343,\ \max|\mathrm{wall\ residual}|=6.67\cdot10^{-16}\), independent mass quadrature defect \(2.665\cdot10^{-13}\).
+- Repaired: \(k=0.00021242150507639801,\ h=-0.039602938126046115,\ m_w=0.014000733693421972,\ \max|\mathrm{wall\ residual}|=2.23\cdot10^{-16}\), independent mass quadrature defect \(2.657\cdot10^{-13}\).
+Velocity reversal reverses h, preserves m. The first differentiated wall constraint changes the velocity profile significantly; the previous W3.2 shooting did not impose it. Finite numerical initial-data result only; higher-order compatibility, rigorous continuum branch existence, full time development, energy and actual moving corners still required.
+
+### W4.5 Source consistency and negative receiver endpoint
+
+The angular stress of the two-action radial reduction is \(p_\theta=-W-r\partial_r^{\rm explicit}W/2\) (equal angular eigenvalues). With this actual angular source and full scalar Euler the independently checked covariant identities are \(\nabla_\mu T^\mu{}_t=-Y_t\mathcal E_Y,\ \nabla_\mu T^\mu{}_r=-Y_r\mathcal E_Y\); deleting the explicit angular strain term breaks radial Noether. The original lapse-time cancellation and radial mass integrability hold for both actions. Checker \`check_tov_repaired_noether_receiver_closure.py\`, blob \`ed02ad454a29d83510686dca2332f44c19ffa7cf\`. For any smooth spherical solution with vacuum exterior and regular source-matched moving wall, mass constancy implies \(m_r=m_t=0\) outside, \(N/\sqrt{1-2M/r}\) spatially constant, removable by common exterior clock normalization. Thus by the classical spherical vacuum result, the fixed-M exterior remains Schwarzschild. At a common exterior areal radius outside both walls, tidal eigenvalues, curvature invariant \(48M^2/r^6\), held acceleration \(M/(r^2\sqrt{1-2M/r})\) and normalized clock are unaffected by internal wall motion. **Conditional negative endpoint for spherical fixed-mass exterior gravity modification**, not an empirical statement or impossibility for nonspherical, changed ADM mass, material outside, or other actions. This is an acceptable mathematical terminal obstruction; do not optimize a positive effect out of an excluded branch.
+
+### W4.6 All-lane reverse cut and remaining true obligations
+
+Whole-programme reverse frontier JSON preserves every original owner and all 36 terminal physical unpaid claims. Shared ordered cuts: source identity/action and support; constrained Einstein/Euler evolution; actual moving-boundary graph energy and common geometry; same-event independent receiver inverse; literal native/continuum/physical acceptance. Existing F8 full complex Ricci pairs, Gauss/Israel inverse, two-level boundary acceleration cancellation and signed simultaneous capture are not missing; the actual source receipt and uniform physical graph/curvature remain unpaid. Hopf #1554 BR56 has conditional derivative-paid graph, BR76 nonorthogonal ADM wall flux, BR305 dimension 4/5 sourced subsidiary in FLRW, all useful donors but no same-action cross-geometry identification. KK #1241 owns matter-frame weak-field gate and master already has same-action stress; the Earth source and microscopic support remain open. OCT controller effective Ward and reciprocal bias Hessian are not microscopic material/current measurements. G3 harmonic finite-box comparator and same-source initial neutral/charged/horizontal/graph observers exist; actual source-preserving finite-time harmonic/constraint continuation remains open. G4 FRW momentum/Schur and independent solar RMHD are not yet the same Einstein–RMHD physical data. Full per-lane paths are recorded in the ledger.
+
+**Next implementation frontier:** (1) higher material compatibility hierarchy and actual fixed-label nonlinear evolution of the repaired action with independent constraint and wall residual checks; derive uniform time-dependent graph bounds from the above *static* proof and prove no derivative loss, then reconstruct source-specific moving exterior and corner action. (2) In parallel, use already existing F8 native and graph energy/source/clock consumer gates, original Hopf ADM/subsidiary donors and source-specific G3/G4 producers; solve actual physical incoming constraints and trace rather than imposing F8 geometry on TOV. (3) For A/C/E/F/H/I use actual conserved material/current/support action as reverse receiver input, solve sourced geometry or derive impossibility with independent null alternatives. (4) Full literal checkout, formal kernel where applicable, source/clock-matched native receiver and continuum/empirical acceptance. All 36 primary physical obligations remain unpaid; the spherical fixed-mass no-go and reduced radial graph theorem narrow what must be solved.
+
+All five W4 scripts locally executed with exact Git blob matches to committed bytes (90s max per checker; no CI). 52 negative controls now declared; full aggregate and formal kernel not run. Commit the roadmap, exact local execution receipt and all code with the PR. Never conflate source-algebra success, reduced-operator analytic proof, numerical compatible initial data, full Einstein free-boundary theorem, or measured device behaviour.
