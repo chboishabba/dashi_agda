@@ -17,3 +17,6 @@ LE2/IT3/TV1/W07: same admitted-path ledger projection constructor now source-wri
 LE3/LE4/IT2/IT4/OD1/OD5: source-bound actual SLR/ITIR/JMD proof and state-revision receipt joins, authenticated independent readback, selective invalidation and privacy/authority; no runtime execution yet.
 LE5/IT5/W05/W09/W14–W18: independent empirical and situated authority, safeguards, care, formation and ecological outcomes. No pilot or legal conclusion inferred.
 P6: exact-head local Agda/Lean acceptance and actual native replay. Next substantial cut: same-scope network transfer/stock/financial evidence census, actual native producer adapter contracts and replay fixtures, then robust candidate/baseline comparison across separately declared generation and material coordinates. No new generic controller.
+
+## Correction: actual world versus admitted accounting
+The temporal theorem constrains compatible ledger representations, not reality. Unauthorised or undocumented transfers, shortages, damage, loss, changed topology, failed deliveries and adverse outcomes must remain observable, even when no admitted trace exists. See [reality-first continuation](RelationalFederationRealityFirst20261129.md). Never force observed quantities into a predicted balance; retain signed discrepancy and missing evidence. No real-world cause or legal conclusion follows from mismatch.
