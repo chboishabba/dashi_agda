@@ -423,3 +423,44 @@ phase and matched nuisance, independent unknown-task and formal/language
 training, prover verification, actual future-consumer and numerical
 welds. W5/W6 independent paths unchanged, no new kernel claim. Continue
 implementation before operator handoff.
+
+
+### Historical recurrence/readout and formal completion continuation
+
+Leech #5 64f23ab reuses the prior exact transport, effective_dense,
+paired trace, original label permutations, FairResidualLinear, and
+phase_audit owners. New affine C3 component constructor gives exact
+rational E=PW, R=(I-P)W, P=(I+G+G^2)/3, for simultaneous input/output
+permutations. Relative input permutation H commutes with G and is
+orthogonal, hence P(HR)=0 and ||HR||=||R||, <E,HR>=0. This is a
+declared coordinate candidate, not the independently learned action
+or global nonlinear conjugacy. Bias separate. Original negative
+global-C3 and gauge-confounded fixed-null conclusions unchanged.
+
+New frozen native expert/transition/readout/joint intervention
+requires effective fold original recurrent trace parity, then
+measures actual routes, signs, weights, states, consumer logits and
+optional independent phase audit. New trainable effective-weight
+adapter retains original coefficients/frame, compensates frozen
+base, records native rounding error and extends the separate
+historical pilot to each affine scope. Same architecture and reset
+AdamW; no optimizer migration, no claim of equal initial function
+or new-task transfer. Pilot phase adapter reopens authenticated
+checkpoints and invokes original six-regime diagnostic. The exact
+future-consumer/guard/quotient weld remains independent; no sample
+claim implies arbitrary-word closure.
+
+Ordinary formal corpus path now includes native causal prefix
+completion without private reference, and separate exact-reference
+score/candidate reconstruction. No generated code executed. Missing
+proof verifier must independently preserve theorem statement,
+trusted environment/imports and allowed axioms, reject holes.
+No FIM-trained or alternative-proof success claim. Remaining W3/W4
+actual matched language baseline, unknown-task transfer and native
+learning; W2/W1 learned action, routing and relative phase vs nuisance,
+time-indexed causal summary and future sufficiency; W5/W6 independent
+mathematical/physical source endpoints unchanged. Five new test
+modules plus expanded pilot tests written but unrun. No actual local
+checkpoints, native executions or new formal kernel acceptance.
+See Leech runbook for exact command interfaces; implementation
+continues before operator handoff.
