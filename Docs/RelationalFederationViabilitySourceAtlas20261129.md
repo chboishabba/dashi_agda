@@ -52,3 +52,6 @@ See [source-attributed suite and LES reconciliation](RelationalFederationITIRSui
 
 ## Remaining ITIR components and LES finite incidence construction
 See [network proof and component attribution crosswalk](RelationalFederationLESNetwork20261129.md). Original LES/Aquaponics, SeaMeInIt manufacturing, JesusCrust UI runtime, upstream acrion/zelph and fork, fuzzymodo, JMD Solfunmeme Dioxus and itir-dioxus adaptation remain distinct. README-level source audit only. Network proof is new DASHI composition of prior LES formal owners, not original LES runtime work or empirical data. Exact local Python script receipt retained separately from kernel acceptance.
+
+## Temporal reproduction source lineage
+See [temporal network and financial reproduction](RelationalFederationTemporalReproduction20261129.md). New DASHI temporal composition consumes original LES quantity/spatial formal owners, earlier network incidence, circular finance and scoped option-path owners. Synthetic delayed delivery and bounded financial cases are not original LES observations or financial/legal findings. Exact local execution separate from kernel and native acceptance. Original LES, ITIR, JMD and intergenerational source authorities retained.
