@@ -64,6 +64,26 @@ def source_mentions(text: str, names: tuple[str, ...]) -> tuple[str, ...]:
     return tuple(sorted(name for name in names if re.search(rf"\b{re.escape(name)}\b", stripped)))
 
 
+def static_context_reasons(consumer_path: Path, item: dict, names: tuple[str, ...] | None) -> list[str]:
+    """Explain why textual absence cannot authorize import removal.
+
+    This is deliberately a syntactic guard.  It does not claim that any one
+    context is actually needed; it identifies cases that require either an
+    exact Agda probe receipt or a reviewed rewrite.
+    """
+    reasons = []
+    if names is None:
+        reasons.append("no-using-clause")
+    if item.get("open"):
+        reasons.append("opened-namespace")
+    stem = consumer_path.stem.lower()
+    if any(token in stem for token in ("everything", "validation", "audit", "manifest", "registry", "ledger")):
+        reasons.append("aggregation-or-validation-surface")
+    if item.get("alias"):
+        reasons.append("module-alias-scope")
+    return reasons
+
+
 def declared_names(path: Path) -> tuple[str, ...]:
     if not path.is_file():
         return ()
@@ -167,9 +187,10 @@ def build_plan(repo_root: Path, ledger: dict, mapping: dict[str, str]) -> dict:
                 # module parameters, or operator scope without a textual
                 # declaration reference. Only an explicit ``using`` import
                 # receives the conservative static-removal classification.
+                "static_context_reasons": static_context_reasons(path, item, names),
                 "textual_removal_class": (
                     "static-explicit-using"
-                    if not used and names is not None and not item["open"] and not alias
+                    if not used and not static_context_reasons(path, item, names)
                     else "context-sensitive"
                 ),
                 "mapped_declarations": {
@@ -190,6 +211,14 @@ def build_plan(repo_root: Path, ledger: dict, mapping: dict[str, str]) -> dict:
         "textual_removal_class_counts": {
             kind: sum(row.get("textual_removal_class") == kind for row in rows)
             for kind in sorted({row.get("textual_removal_class") for row in rows})
+        },
+        "static_context_reason_counts": {
+            reason: sum(reason in row.get("static_context_reasons", []) for row in rows)
+            for reason in sorted({
+                reason
+                for row in rows
+                for reason in row.get("static_context_reasons", [])
+            })
         },
         "rows": rows,
         "dependency_order": sorted(touched_consumers),
