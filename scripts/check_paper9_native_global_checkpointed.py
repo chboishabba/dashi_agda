@@ -33,6 +33,8 @@ STAGES = tuple(MOON + PREFIX + name + ".agda" for name in (
     "NativeFiniteAcceptanceExact",
     "PrimaryIntegerNodesAcceptanceExact",
     "OriginalGlobalAcceptanceExact",
+    "RawWindowFloorAcceptanceExact",
+    "AdaptiveGMPAcceptanceExact",
 ))
 TERMINAL = STAGES[-1]
 # Independent stronger matrix check, not a premise of the same-real endpoint.
