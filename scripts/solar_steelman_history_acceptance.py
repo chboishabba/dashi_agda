@@ -42,7 +42,7 @@ def endpoint_ratio(m,a):
     for k,(_,_,c) in enumerate(a['models']):
         z=S.simplify(sum(c.values()))
         dz=S.simplify(sum(S.I*j*v for j,v in c.items()))
-        assert z.is_Rational and z>0 and dz.is_Rational
+        assert z.is_positive and dz.is_real
         R[k,nc+k]=R[k,nc+n+k]=1/z
         R[k,nc+2*n+k]=dz/z;R[k,nc+3*n+k]=-dz/z
     return R
@@ -55,18 +55,31 @@ def section(Q,L,n,knots,R0):
     assert V*U==S.eye(k+h)
     return U,V,J
 
-def finite_bound(M,U,V,J,endpoint_error=0,p=1):
+def finite_bound(M,U,V,J,endpoint_error=0,p=1,endpoint_majorant=None):
     """Exact induced-norm upper bounds on projected finite approximation.
     ||z||_leaf=||Jz||inf, so ||z||inf<=||V||inf ||Jz||inf.
     R0 endpoint polynomial approximation uncertainty charged separately.
     """
     assert p>=1 and M.rows==M.cols==U.rows
-    assert all(v.is_Rational for X in (M,U,V,J) for v in X)
+    assert all(v.is_Rational for X in (M,U,V) for v in X)
+    assert not any(v.has(S.Float) for v in J)
+    if endpoint_majorant is not None:
+        endpoint_majorant=S.Rational(endpoint_majorant)
+        assert endpoint_majorant>=0
     A=V*M*U
     # Norm of a projected return power, conservative left-inverse factor.
     e=S.Rational(endpoint_error);assert e>=0
     def bound(P):
-        return (inf(J*P)+e*inf(U*P))*inf(V)
+        core=inf(U*P)
+        if endpoint_majorant is None:
+            if not all(v.is_Rational for v in J):
+                raise ValueError('algebraic endpoint needs an outward rational majorant')
+            readback=inf(J*P)
+        else:
+            # Exact endpoint R is algebraic. In the compatible-section norm,
+            # ||J P|| <= max(1,||R||) ||U P||; no endpoint rounding.
+            readback=max(1,endpoint_majorant)*core
+        return (readback+e*core)*inf(V)
     return dict(A=A,norm=bound(A),power=bound(A**p),projection=inf(U*V))
 
 def projected_error(U,V,r,state_error,history_error,clock_state=0,clock_history=0):
@@ -108,7 +121,7 @@ def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None):
     clock=clock_error(T,D,Dh)
     U,V,J=section(leaf_receipt['Q'],leaf_receipt['L'],leaf_receipt['R'].rows,knots,leaf_receipt['R'])
     M=S.Matrix([[q(v) for v in row] for row in aggregate['matrix']])
-    f=finite_bound(M,U,V,J,p=p)
+    f=finite_bound(M,U,V,J,p=p,endpoint_majorant=r)
     errors=aggregate['errors']
     u=projected_error(U,V,r,errors['state'],errors['history'],clock['state'],clock['history'])
     e=Dh*S.Rational(aggregate['spacing'])/2
@@ -130,5 +143,9 @@ def fixture():
     z=finite_bound(S.eye(3)/2,U,V,J,p=2)
     assert z['norm']==S.Rational(1,2) and z['power']==S.Rational(1,4)
     assert accept(dict(section_power=S.Rational(1,4),section_norm=S.Rational(1,2),return_norm=1,output_error=0,step_error=0),2)['contracting']
-    print('PASS exact rational section norm fixture')
+    R0=S.Matrix([[S.sqrt(2),0]])
+    Ua,Va,Ja=section(Q,L,1,1,R0)
+    za=finite_bound(S.eye(3)/2,Ua,Va,Ja,p=2,endpoint_majorant=2)
+    assert za['norm']>=S.Rational(1,2) and za['power']>=S.Rational(1,4)
+    print('PASS exact rational and algebraic compatible-section norm fixtures')
 if __name__=='__main__':fixture()
