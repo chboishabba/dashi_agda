@@ -1,5 +1,5 @@
-// Section53 independent mixed certificate referee. Node, assertions unconditional.
-function mixedCampaign(){
+// Section53 independent mixed certificate kernel and campaign. Node CJS; assertions unconditional.
+function mixedKernel(){
 "use strict";
 const ck=(x,m)=>{if(!x)throw Error(m||"check")},seq=n=>Array.from({length:n},(_,i)=>i),bit=i=>1n<<BigInt(i-1),par=x=>{let z=0;while(x){x&=x-1n;z^=1}return z},key=c=>[...new Set(c)].sort((a,b)=>a-b).join(","),norm=c=>[...new Set(c)].sort((a,b)=>a-b),valid=(F,x)=>F.every(c=>c.some(l=>Boolean(x&bit(Math.abs(l)))===(l>0)));
 class Refusal extends Error{}
@@ -54,6 +54,11 @@ let receipt={rows:R0,rup:[],tree:z.proof};stage="replay";let bytes=JSON.stringif
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([N>>i&1?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
+return {solve,verify,Work,Refusal,php,factor,clauses,valid,seq};
+}
+function mixedCampaign(){
+const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
+const ck=(x,m)=>{if(!x)throw Error(m||'check')};
 let C={random:0,sat:0,unsat:0,replayed:0,mixed:[],factoring:[],tamper:0,rup:0},seed=5301;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 for(let k=0;k<240;k++){let n=1+rnd(8),F=seq(rnd(12)).map(()=>seq(rnd(5)).map(()=>{let v=1+rnd(n);return rnd(2)?v:-v}));if(k%3===0&&n>=3)F.push(...clauses([1,2,3],rnd(2)));let truth=seq(1<<n).filter(x=>valid(F,BigInt(x))),q=solve(n,F,10000000);ck(q.status===(truth.length?"WITNESS":"EMPTY"),"random");C.random++;if(truth.length){C.sat++;ck(truth.includes(Number(q.witness)))}else{C.unsat++;ck(verify(n,F,q.receipt,new Work(10000000)));C.replayed++}}
 for(let h of [4,8,16,24,40])for(let mode of ["plain","masked","enabled"]){let p=h+1,z=php(h,p,mode!=="plain",mode==="enabled"),q=solve(z.n,z.F,80000000);if(q.status!=="UNKNOWN")ck(q.status===(mode==="enabled"?"WITNESS":"EMPTY"),"mixed "+h+" "+mode+" "+q.status);if(mode==="masked"&&q.status==="EMPTY"){ck(q.receipt.tree.tag==="hall"&&q.stats.splits===0&&q.stats.units===0,"actual mixed root "+h);let bad=JSON.parse(JSON.stringify(q.receipt));bad.tree.rows.find(r=>r.drop.length).drop[0][1]="0";ck(!verify(z.n,z.F,bad,new Work(100000000)),"false pin");C.tamper++;let changed=z.F.slice(),j=changed.findIndex(c=>c.length===3&&c.some(l=>Math.abs(l)>p*h));changed.splice(j,1);ck(!verify(z.n,changed,q.receipt,new Work(100000000)),"missing source");C.tamper++}
@@ -62,4 +67,16 @@ for(let [w,N] of [[3,15],[3,17],[3,21],[4,35],[4,37],[5,77],[5,83]]){let z=facto
 let F=[[1,2],[-1,2],[1,-2],[-1,-2]],r={rows:[],rup:[[2],[-2],[]],tree:{tag:"clause",i:6,e:[]}};ck(verify(2,F,r,new Work(10000)));C.rup++;ck(!verify(2,[[1,2]],{rows:[],rup:[[]],tree:{tag:"clause",i:1,e:[]}},new Work(10000)));C.tamper++;let refused=solve(3,[[1,2,3]],0);ck(refused.status==="UNKNOWN"&&!refused.receipt);C.tamper++;
 return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and deletion-free RUP; unknown retained"}
 }
-console.log(JSON.stringify(mixedCampaign(),null,2));
+// JSON stdin: {"n":..., "F":[...], "cap":..., "rows": optional proposed rows}.
+// --verify independently replays {"n":..., "F":..., "cap":..., "receipt":...}.
+if(typeof module!=="undefined"){
+ module.exports=mixedKernel();
+ if(require.main===module){
+  if(process.argv[2]==="--solve"||process.argv[2]==="--verify"){
+   const q=JSON.parse(require("fs").readFileSync(0,"utf8")),K=module.exports;
+   if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
+   if(process.argv[2]==="--solve")console.log(JSON.stringify(K.solve(q.n,q.F,q.cap,q.rows===undefined?null:q.rows)));
+   else {let B=new K.Work(q.cap);try{console.log(JSON.stringify({status:K.verify(q.n,q.F,q.receipt,B)?"VERIFIED":"REJECTED",work:q.cap-B.left}))}catch(e){if(!(e instanceof K.Refusal))throw e;console.log(JSON.stringify({status:"UNKNOWN",work:q.cap-B.left}))}}
+  }else console.log(JSON.stringify(mixedCampaign(),null,2));
+ }
+}
