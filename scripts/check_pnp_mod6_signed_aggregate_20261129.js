@@ -1,5 +1,5 @@
 // Section59 exact composite-modulus character and mass contraction.
-function modularAggregateCampaign(){
+function modularAggregateCampaign(kernelOnly){
 "use strict";
 const ck=(v,m)=>{if(!v)throw Error(m||"check")},seq=n=>Array.from({length:n},(_,i)=>i),bit=i=>1n<<BigInt(i);
 const mod=x=>((x%6)+6)%6;
@@ -9,7 +9,7 @@ function add([a,b],[c,d]){return [a+c,b+d]}
 class Refusal extends Error{}
 class Work{constructor(cap){this.cap=cap;this.left=cap}pay(v){if(!Number.isSafeInteger(v)||v<0||v>this.left)throw new Refusal();this.left-=v}}
 function orig(n,G,x){let z=0;for(let {op,lits} of G){let B=lits.map(l=>Number(Boolean(x&bit(Math.abs(l)-1))===(l>0)));z+=op==="and"?Number(B.every(Boolean)):op==="or"?Number(B.some(Boolean)):Number(B.reduce((s,v)=>s+v,0)%6===0)}return z%6}
-function solve(n,G,order,cap){
+function solve(n,G,order,cap,cut=n,maxStates=Infinity){
  let B=new Work(cap),S={width:0,peak:1,transitions:0,phaseOps:0},stage="source";
  try{
  ck(Number.isSafeInteger(n)&&n>=1&&order.length===n&&new Set(order).size===n&&order.every(i=>Number.isInteger(i)&&i>=0&&i<n),"order");
@@ -22,7 +22,9 @@ function solve(n,G,order,cap){
  let H=()=>seq(6).map(()=>0n),W=()=>seq(6).map(()=>null),Z=()=>seq(6).map(()=>[0n,0n]);
  let h=H(),w=W();h[base]=1n;w[base]=0n;let M=new Map([["",{h,w,z:seq(6).map(j=>phase[mod(j*base)].slice())}]]),prev=[];
  stage="frontier";
- for(let t=0;t<n;t++){
+ ck(Number.isInteger(cut)&&cut>=0&&cut<=n&&maxStates>=1,"cut");let t=0;
+ for(;t<cut;t++){
+   if(2*M.size>maxStates)break;
    B.pay(1+info.length);let next=info.filter(g=>g.first<=t&&t<g.last),touched=info.filter(g=>g.first<=t&&t<=g.last);
    S.width=Math.max(S.width,next.length);let idx=new Map(prev.map((g,i)=>[g.j,i])),N=new Map();
    for(let [key,q] of M)for(let b=0;b<=1;b++){
@@ -34,12 +36,14 @@ function solve(n,G,order,cap){
    }
    prev=next;M=N;S.peak=Math.max(S.peak,M.size);
  }
+ if(t<n)return {status:"PREFIX",cut:t,states:[...M.entries()].map(([key,q])=>({key,h:q.h,w:q.w,z:q.z})),live:prev.map(g=>g.j),work:cap-B.left,...S};
  ck(M.size===1&&M.has(""),"terminal frontier");let R=M.get("");
  stage="replay";let inv=H();for(let r=0;r<6;r++){let z=[0n,0n];for(let j=0;j<6;j++){B.pay(1);z=add(z,mul(R.z[j],phase[mod(-j*r)]))}ck(z[1]===0n&&z[0]%6n===0n,"integral inverse");inv[r]=z[0]/6n;ck(inv[r]===R.h[r]&&inv[r]>=0n,"signed inverse");if(R.w[r]!==null){B.pay(1+G.reduce((s,g)=>s+g.lits.length+1,0));ck(orig(n,G,R.w[r])===r&&R.h[r]>0n,"original witness")}else ck(R.h[r]===0n,"missing witness")}
  ck(inv.reduce((s,v)=>s+v,0n)===bit(n),"total mass");
  return {status:"EXACT",hist:R.h.map(String),witness:R.w.map(x=>x===null?null:String(x)),characters:R.z.map(p=>p.map(String)),work:cap-B.left,...S};
  }catch(e){if(e instanceof Refusal)return {status:"UNKNOWN",stage,work:cap-B.left,...S};throw e}
 }
+if(kernelOnly)return {solve,orig};
 let seed=5902;function rnd(n){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)%n}
 let S={small:0,points:0,channels:0,renamed:0,large:[],dense:[],refusals:0};
 for(let k=0;k<120;k++){let n=2+rnd(8),G=seq(rnd(2*n+1)).map(()=>({op:["and","or","mod6"][rnd(3)],lits:seq(rnd(9)).map(()=>{let v=1+rnd(n);return rnd(2)?v:-v})})),order=seq(n);
@@ -58,4 +62,4 @@ ck(solve(2,[{op:"and",lits:[1,2]}],[0,1],0).status==="UNKNOWN");S.refusals++;
 return {status:"PASS",stats:S,scope:"depth-two MOD6 of AND/OR/MOD6 literal gates, explicit order; exact cyclic group-ring character contraction with positive counts and original witnesses; modeled work"};
 }
 if(require.main===module)console.log(JSON.stringify(modularAggregateCampaign(),null,2));
-module.exports=modularAggregateCampaign;
+module.exports=modularAggregateCampaign(true);
