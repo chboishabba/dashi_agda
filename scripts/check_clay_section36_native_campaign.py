@@ -73,6 +73,7 @@ ROOTS = {
   "Synthesis/ClayNSSection50AllModePressureAcceptanceExact.lean",
   "Synthesis/ClayNSSection52PressureDifferenceAcceptanceExact.lean",
   "Synthesis/ClayNSSection53FinitePressureTimeAcceptanceExact.lean",
+  "Synthesis/ClayNSSection54OriginalPressureWorkAcceptanceExact.lean",
  ]),
  "BSD_HODGE": ("bsd_hodge_root", [
   "Synthesis/ClayBSDSection36AllDegreeMellinEnvelopeAcceptanceExact.lean",
@@ -95,6 +96,7 @@ ROOTS = {
   "Synthesis/ClayBSDSection50StrictMomentIntegralAcceptanceExact.lean",
   "Synthesis/ClayBSDSection52OriginalNumberFieldSelmerAcceptanceExact.lean",
   "Synthesis/ClayHodgeSection52GenericProjectionAcceptanceExact.lean",
+  "Synthesis/ClayHodgeSection54ConePowerCancellationAcceptanceExact.lean",
   "Synthesis/ClayHodgeSection51DistinctChartAcceptanceExact.lean",
  ]),
  "PNP": ("pnp_root", [
