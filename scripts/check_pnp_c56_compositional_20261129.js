@@ -17,7 +17,7 @@ let root=F.map(c=>ordinary(c,n));
 for(let [i,d] of P.defs.entries()){
 let y=n+i+1;stats.definitions++;ck(d&&typeof d==="object");
 if(d.kind==="table"){ck(Array.isArray(d.vars)&&d.vars.length<=4&&new Set(d.vars).size===d.vars.length&&d.vars.every(v=>Number.isInteger(v)&&v>=1&&v<=n)&&Array.isArray(d.values)&&d.values.length===2**d.vars.length&&d.values.every(v=>v===0||v===1),"table");for(let [x,b] of d.values.entries())root.push(ordinary([...d.vars.map((v,j)=>x>>j&1?-v:v),b?y:-y]))}
-else if(d.kind==="and"){ck(Array.isArray(d.lits),"and");let C=[];for(let l of d.lits){if(l===true)continue;if(l===false){C=[false];break}lit(l,n);C.push(l)}if(C[0]===false)root.push(ordinary([-y]));else{for(let l of C)root.push(ordinary([-y,l]));root.push(ordinary([y,...C.map(l=>-l)]))}}
+else if(d.kind==="and"){ck(Array.isArray(d.lits),"and");let C=[];for(let l of d.lits){if(typeof l==="boolean")continue;lit(l,n);C.push(l)}if(d.lits.includes(false))C=[false];if(C[0]===false)root.push(ordinary([-y]));else{for(let l of C)root.push(ordinary([-y,l]));root.push(ordinary([y,...C.map(l=>-l)]))}}
 else throw Error("definition kind")}
 function inconsistent(R){let M=new Map();for(let [s,b0] of R){let a=int(s),b=b0;while(a){B.pay(1+N);let j=a.toString(2).length;if(!M.has(j)){M.set(j,[a,b]);break}let [c,d]=M.get(j);a^=c;b^=d}if(!a&&b)return true}return false}
 function neg(C){return C.map(([a,b])=>[a,1-b])}
