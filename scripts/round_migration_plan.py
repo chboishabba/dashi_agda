@@ -163,6 +163,15 @@ def build_plan(repo_root: Path, ledger: dict, mapping: dict[str, str]) -> dict:
                 "historical_declared_names": list(historical_names),
                 "used_names": list(used),
                 "unused_historical_names": list(unused_historical_names),
+                # Unqualified imports can contribute opened names, instances,
+                # module parameters, or operator scope without a textual
+                # declaration reference. Only an explicit ``using`` import
+                # receives the conservative static-removal classification.
+                "textual_removal_class": (
+                    "static-explicit-using"
+                    if not used and names is not None and not item["open"] and not alias
+                    else "context-sensitive"
+                ),
                 "mapped_declarations": {
                     name: "::".join(by_name[name]) for name in used if name in by_name
                 },
@@ -177,6 +186,10 @@ def build_plan(repo_root: Path, ledger: dict, mapping: dict[str, str]) -> dict:
         "status_counts": {
             status: sum(row["status"] == status for row in rows)
             for status in sorted({row["status"] for row in rows})
+        },
+        "textual_removal_class_counts": {
+            kind: sum(row.get("textual_removal_class") == kind for row in rows)
+            for kind in sorted({row.get("textual_removal_class") for row in rows})
         },
         "rows": rows,
         "dependency_order": sorted(touched_consumers),
@@ -195,7 +208,10 @@ def apply_unused_import_removals(repo_root: Path, plan: dict) -> int:
     """
     by_path: dict[Path, list[dict]] = defaultdict(list)
     for row in plan["rows"]:
-        if row["status"] == "unused-import-remove-or-recheck":
+        if (
+            row["status"] == "unused-import-remove-or-recheck"
+            and row.get("textual_removal_class") == "static-explicit-using"
+        ):
             by_path[repo_root / row["consumer_path"]].append(row)
     changed = 0
     for path, rows in by_path.items():
