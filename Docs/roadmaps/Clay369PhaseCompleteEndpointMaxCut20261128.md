@@ -4181,3 +4181,35 @@ Universal Millennium theorem status: OPEN; do not classify bounded satisfiabilit
 
 ### Source acceptance bookkeeping
 Central runner `scripts/check_clay_section36_native_campaign.py` at `ec76cb8b290f6510716f556723f8168676af404b` records **89 DISTINCT original owner native acceptance roots + 1 separately pinned RH admission = 90 required gates**, schema `Clay70NativeAcceptanceV1`. Fail-closed test source at `0b8178b57f9130a62c0e7b2c545b7b173942ea3c` enforces root and total counts. All gates remain UNEXECUTED. Next cut should prioritise native elaboration/repair and an actual charged raw-bit parser transition machine rather than more abstract acceptance scaffolding.
+
+
+## Section 71 — five active Clay lanes, PNP frozen (2026-11-29)
+
+User instruction: **STOP working on PNP**. No PNP theorem, source, acceptance root, or solver activity was created or edited in this section. Previously selected PNP roots remain in historical all-Clay runner solely to prevent silently changing acceptance meaning. Do not start new PNP work without explicit authorization. The active lanes are NS, Hodge, BSD, YM and RH.
+
+### Original-owner audit before construction
+- NS Lean #123 `research/ns-native-proof-weld-20261127`, input head `ae4b82419b97ec596c7a4d61ff29230c089a1864`: exact donors `NavierStokesOriginalMomentumWeightedTestContinuityExact` and `NavierStokesOriginalMomentumTestLinearityExact` read. These derive the SAME original raw-convection + canonical-pressure Fourier pairing and first-order weighted test seminorm from finite-set energy B.
+- Hodge/BSD Lean #124 `research/clay-bsd-hodge-moment-orientation-20261127`, input head `ddec953b1211314d812b20d3ad154cab9e33f3f0`: actual `OriginalConeCoordinateLocalization` and `originalChartDegreeZeroValue` read. No claim the full ring equals its degree-zero Proj chart; no boundary non-zero-divisor hypothesis invented. BSD original selected L-series owner requires a further exact filename/source audit.
+- YM Agda #1536 `agent/ym-p0-cmp119-r445-master-weld-20261121`, head `1235c2c66c5e600a46a607d1c3e38f91fa6ade47`: the native Section48 scalar acceptance imports `YMClayCMP102OriginalOuterWingsClosedExact` and is not a 4D Euclidean OS measure or mass-gap proof.
+- RH Lean #121 `fix/alpoge-original-admission-axiom-log-20261126`, head `b9b95f5d7ef554148cb602c48cfa7b43e3507d28`: external original-source admission script requires actual pinned original SHA, full native Lean process and axiom output; name/reference/functional reflection alone does not prove RH.
+- Rollup Agda #1551 `research/clay-four-p0-rollup-20261124`: retained historical root inventory and enforced fail-closed amendments.
+
+### NS #123 — exact finite Fourier cutoff/tail weld
+`Synthesis/NavierStokesOriginalMomentumFourierTruncationExact.lean` committed at `9e06fcfcaada0de35388b5ca650a65be265ef992`; native audit `Synthesis/ClayNSSection71FourierTruncationAcceptanceExact.lean` at `e33be7502df5f0d6b1f4a7aaab323e6bda0f7eb8`. Defines the original test restricted to a finite lattice set S and its complementary tail, with exact pointwise decomposition `truncate+tail=test`. Source theorem bounds the original full momentum pairing truncation error by `B * originalMomentumTestSeminorm tail i`, consuming original same-flow energy B and Section66 continuity; no redefinition of pressure, no assumption that a tail is small unless its weighted summability/decay is independently proved. Tests supported entirely on S have exactly zero tail. This is a genuine analytic transport step toward smooth torus Fourier tests, not physical-space reconstruction itself and not a global smoothness result.
+
+**Next NS weld**: prove Fourier coefficients of ACTUAL smooth periodic torus test functions belong to the weighted sequence space and Fourier partial sums converge in its weight; then identify spatial pairing, integrate time and account for Parseval initial traces, and separately solve cutoff-uniform critical regularity/continuation. Native Lean acceptance remains UNRUN.
+
+### Hodge #124 — degree-zero original projective chart numerator equivalences
+`Synthesis/MillenniumHodgeDicksonOriginalDegreeZeroShiftExact.lean` at `4647830b837af7903602667c10a18a656116e1c8`; native audit `Synthesis/ClayHodgeSection71DegreeZeroShiftAcceptanceExact.lean` at `fca0d74234b5dc462c62296b67b9b44d8eab126a`. On the actual original cone quotient principal open, a homogeneous numerator p of degree d represents the same value after multiplying by its chart coordinate and raising denominator degree to d+1. Also same-degree numerators agreeing modulo the actualConeIdeal have equal degree-balanced chart values. These welds preserve the actual source ring's nonreduced boundary and DO NOT cancel coordinates in the unlocalized original ring. Homogeneity of the shifted numerator remains an explicit witness, not a forged result.
+
+**Next Hodge weld**: construct the actual degree-zero graded localization as a ring, show arbitrary equivalent homogeneous fractions descend, and prove restriction/gluing on all generator intersections. Then proper cycles/multiplicities/rational Hodge class and universal spanning; the selected Dickson cone alone cannot prove the Millennium conjecture. Native Lean acceptance remains UNRUN.
+
+### BSD, YM and RH outstanding
+- BSD selected curve needs exact elliptic complex modular L(s,E) normalized functional equation, actual derivative at s=1, arithmetic rank, and full all-primary Sha; real signed Mellin and 2-Selmer donors must be checked rather than presumed universal.
+- YM native Agda --safe scalar CMP102 gate, independent Wilson/OS measure and 4D continuum reconstruction, positive physical spectral mass gap and nontriviality. Scalar G=0 is not sufficient.
+- RH independently pinned original source/native axiom admission, plus true SAME completed xi analytic off-critical zero exclusion. External admission metadata does not imply that theorem.
+
+### Section71 acceptance and process
+Runner `scripts/check_clay_section36_native_campaign.py` commit `a3f5b3a452482ab2a1dccf9f7905b562d5fc0acf`, schema `Clay71NativeAcceptanceV1`, has **91 DISTINCT historical owner native acceptance roots**, including **unchanged 23 historical PNP roots** and two new active-lane NS/Hodge roots; plus one independent pinned RH admission = **92 total required gates**. Fail-closed tests `scripts/test_clay_section37_native_campaign_fail_closed.py` commit `58a70454c19566f0a4b6dbb905aed2e6c0e3b88f`. Root count is an acceptance inventory, not mathematical progress. No native Lean/Agda in the current assistant environment; all new proofs are source-written/UNCOMPILED. Validate at pinned original worktrees before any universal theorem claim.
+
+Keep all files committed to owner PR branches. PNP is frozen and must not be implemented further. Do not ask the user to run partial proof fragments until the intended implementation and formalization are ready.
