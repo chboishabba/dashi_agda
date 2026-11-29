@@ -40,7 +40,7 @@ def fixture():
     c={k:S.Integer(0) for k in range(-4,5)};c[0]=3
     a={'models':[(None,None,c)]}
     x=row(m,a,0);R,r=assemble(m,a,{0:x})
-    assert R.shape==(1,12) and R[0,7]==S.Rational(1,3)
+    assert R.shape==(1,44) and R[0,35]==S.Rational(1,3)
     assert r>=S.Rational(2,3)
     try:assemble(m,a,{})
     except ValueError:pass
