@@ -13,7 +13,8 @@ open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _<ℝ_; *-comm; *-assoc;
    *-distribʳ-+; mulSubDistributes; mulOneʳ; addSubCancel; subAddCancel;
-   subAddCancelMiddle; +-comm)
+   subAddCancelMiddle; +-comm; +-assoc; +-identityʳ; absℝ; _≤ℝ_;
+   absAddSubadditive; +-mono-≤; ≤ℝ-refl; ≤ℝ-trans)
 
 import DASHI.Physics.Closure.NSPeriodicModeInverseNormScaling as Inv
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
@@ -241,3 +242,203 @@ module _ {Matrix Complex : Set} {N : Nat}
   -- total-covariance theorem applies at every depth.
   module ActualStep (n q : Nat) =
     Step q (descend n q (top n q)) (actualDescendedPositive n q)
+
+  -- The following chart attachment is essential: equality of normalized
+  -- marked moments alone does NOT identify the covariance of the
+  -- transported conditional means on the next physical chart.
+  module Adjacent (q : Nat) (w : Test (Core.blockingIndex q))
+      (positive : PositiveWeight (Core.blockingIndex q) w) where
+
+    module U = Step (Core.blockingIndex q) w positive
+
+    lowerWeight : Test q
+    lowerWeight = lift q U.mass
+
+    lowerPositive : PositiveWeight q lowerWeight
+    lowerPositive pairs spectators =
+      effectivePositive (Core.blockingIndex q) w positive
+        (Tower.join theory traceData exponential beta oneLink bilateral divide
+          q pairs spectators)
+
+    module L = Step q lowerWeight lowerPositive
+
+    transport : Test (Core.blockingIndex q) → Test q
+    transport f = lift q (U.mean f)
+
+    liftedIntegral : (h : U.Coarse → ℝ) →
+      V.fineCoefficient q (lift q h) ≡ U.I h
+    liftedIntegral = Tower.liftedMassEqualsDensityMass
+      theory traceData exponential beta oneLink bilateral divide q
+
+    lowerNormalizerExact : L.Z ≡ U.Z
+    lowerNormalizerExact =
+      trans (sym L.originalNormalizerExact) (liftedIntegral U.mass)
+
+    normalizedLift : ∀ (h : U.Coarse → ℝ) →
+      L.normalize (V.fineCoefficient q (lift q h))
+        ≡ U.normalize (U.I h)
+    normalizedLift h =
+      trans (cong L.normalize (liftedIntegral h))
+        (cong (λ z → U.I h *ℝ Inv.reciprocal inverse z) lowerNormalizerExact)
+
+    lowerMeanExact : ∀ f →
+      L.normalize (V.fineCoefficient q (λ pairs spectators →
+        lowerWeight pairs spectators *ℝ transport f pairs spectators))
+      ≡ U.E (U.mean f)
+    lowerMeanExact f =
+      normalizedLift (λ blocks → U.mass blocks *ℝ U.mean f blocks)
+
+    lowerMixedExact : ∀ f g →
+      L.normalize (V.fineCoefficient q (λ pairs spectators →
+        (lowerWeight pairs spectators *ℝ transport f pairs spectators)
+          *ℝ transport g pairs spectators))
+      ≡ U.E (λ blocks → U.mean f blocks *ℝ U.mean g blocks)
+    lowerMixedExact f g =
+      trans (normalizedLift (λ blocks →
+        (U.mass blocks *ℝ U.mean f blocks) *ℝ U.mean g blocks))
+        (cong U.normalize (Cong.productIntegralCongruent oneLink _ _
+          (λ blocks → *-assoc (U.mass blocks) (U.mean f blocks) (U.mean g blocks))))
+
+    lowerCovarianceExact : ∀ f g →
+      L.fineCovariance (transport f) (transport g) ≡ U.coarseCovariance f g
+    lowerCovarianceExact f g =
+      trans
+        (cong (λ x → x -ℝ
+          (L.normalize (V.fineCoefficient q (λ pairs spectators →
+            lowerWeight pairs spectators *ℝ transport f pairs spectators))
+           *ℝ L.normalize (V.fineCoefficient q (λ pairs spectators →
+            lowerWeight pairs spectators *ℝ transport g pairs spectators))))
+          (lowerMixedExact f g))
+        (trans
+          (cong (λ x → U.E (λ blocks → U.mean f blocks *ℝ U.mean g blocks)
+            -ℝ (x *ℝ L.normalize (V.fineCoefficient q (λ pairs spectators →
+              lowerWeight pairs spectators *ℝ transport g pairs spectators))))
+            (lowerMeanExact f))
+          (cong (λ x → U.E (λ blocks → U.mean f blocks *ℝ U.mean g blocks)
+            -ℝ (U.E (U.mean f) *ℝ x))
+            (lowerMeanExact g)))
+
+    signedResidual : Test (Core.blockingIndex q) → Test (Core.blockingIndex q) → ℝ
+    signedResidual f g = U.E (U.conditionalCovariance f g)
+
+    adjacentExact : ∀ f g →
+      U.fineCovariance f g ≡
+        L.fineCovariance (transport f) (transport g) +ℝ signedResidual f g
+    adjacentExact f g =
+      trans (U.totalCovariance f g)
+        (cong (λ x → x +ℝ signedResidual f g) (sym (lowerCovarianceExact f g)))
+
+  -- Build the complete trajectory from one fine density and original
+  -- observables. At each descent, take the actual conditional mean on
+  -- that edge, not a mark divided by an unrelated bare normalizer.
+  descendObservable : (n q : Nat) (w : Test (Core.iterateBlocking n q)) →
+    PositiveWeight (Core.iterateBlocking n q) w →
+    Test (Core.iterateBlocking n q) → Test q
+  descendObservable zero q w positive f = f
+  descendObservable (suc n) q w positive f =
+    Adjacent.transport q (descend n (Core.blockingIndex q) w)
+      (descendedPositive n (Core.blockingIndex q) w positive)
+      (descendObservable n (Core.blockingIndex q) w positive f)
+
+  stepResidualAt : (n q : Nat) (w : Test (Core.iterateBlocking (suc n) q)) →
+    PositiveWeight (Core.iterateBlocking (suc n) q) w →
+    Test (Core.iterateBlocking (suc n) q) →
+    Test (Core.iterateBlocking (suc n) q) → ℝ
+  stepResidualAt n q w positive f g =
+    Adjacent.signedResidual q (descend n (Core.blockingIndex q) w)
+      (descendedPositive n (Core.blockingIndex q) w positive)
+      (descendObservable n (Core.blockingIndex q) w positive f)
+      (descendObservable n (Core.blockingIndex q) w positive g)
+
+  accumulatedSignedResidual : (n q : Nat) (w : Test (Core.iterateBlocking n q)) →
+    PositiveWeight (Core.iterateBlocking n q) w →
+    Test (Core.iterateBlocking n q) → Test (Core.iterateBlocking n q) → ℝ
+  accumulatedSignedResidual zero q w positive f g = 0ℝ
+  accumulatedSignedResidual (suc n) q w positive f g =
+    stepResidualAt n q w positive f g +ℝ
+      accumulatedSignedResidual n (Core.blockingIndex q) w positive f g
+
+  accumulatedAbsoluteResidual : (n q : Nat) (w : Test (Core.iterateBlocking n q)) →
+    PositiveWeight (Core.iterateBlocking n q) w →
+    Test (Core.iterateBlocking n q) → Test (Core.iterateBlocking n q) → ℝ
+  accumulatedAbsoluteResidual zero q w positive f g = 0ℝ
+  accumulatedAbsoluteResidual (suc n) q w positive f g =
+    absℝ (stepResidualAt n q w positive f g) +ℝ
+      accumulatedAbsoluteResidual n (Core.blockingIndex q) w positive f g
+
+  bottomCovariance : (n q : Nat) (w : Test (Core.iterateBlocking n q)) →
+    PositiveWeight (Core.iterateBlocking n q) w →
+    Test (Core.iterateBlocking n q) → Test (Core.iterateBlocking n q) → ℝ
+  bottomCovariance n q w positive f g =
+    Step.fineCovariance q (descend n q w) (descendedPositive n q w positive)
+      (descendObservable n q w positive f)
+      (descendObservable n q w positive g)
+
+  trajectoryCovarianceExact : (n q : Nat) (w : Test (Core.iterateBlocking n q)) →
+    (positive : PositiveWeight (Core.iterateBlocking n q) w) →
+    ∀ f g → Step.fineCovariance (Core.iterateBlocking n q) w positive f g
+      ≡ bottomCovariance n q w positive f g +ℝ accumulatedSignedResidual n q w positive f g
+  trajectoryCovarianceExact zero q w positive f g =
+    sym (+-identityʳ (Step.fineCovariance q w positive f g))
+  trajectoryCovarianceExact (suc n) q w positive f g =
+    let
+      m = Core.blockingIndex q
+      middle = descend n m w
+      midPositive = descendedPositive n m w positive
+      left = descendObservable n m w positive f
+      right = descendObservable n m w positive g
+      tail = accumulatedSignedResidual n m w positive f g
+      residual = stepResidualAt n q w positive f g
+      coarse = bottomCovariance (suc n) q w positive f g
+    in
+    trans (trajectoryCovarianceExact n m w positive f g)
+      (trans (cong (λ x → x +ℝ tail)
+        (Adjacent.adjacentExact q middle midPositive left right))
+        (+-assoc coarse residual tail))
+
+  trajectoryCovarianceAbsoluteBound :
+    (n q : Nat) (w : Test (Core.iterateBlocking n q)) →
+    (positive : PositiveWeight (Core.iterateBlocking n q) w) →
+    ∀ f g → absℝ (Step.fineCovariance (Core.iterateBlocking n q) w positive f g)
+      ≤ℝ absℝ (bottomCovariance n q w positive f g)
+        +ℝ accumulatedAbsoluteResidual n q w positive f g
+  trajectoryCovarianceAbsoluteBound zero q w positive f g =
+    subst (λ upper → absℝ (Step.fineCovariance q w positive f g) ≤ℝ upper)
+      (sym (+-identityʳ _)) ≤ℝ-refl
+  trajectoryCovarianceAbsoluteBound (suc n) q w positive f g =
+    let
+      m = Core.blockingIndex q
+      middle = descend n m w
+      midPositive = descendedPositive n m w positive
+      left = descendObservable n m w positive f
+      right = descendObservable n m w positive g
+      tail = accumulatedAbsoluteResidual n m w positive f g
+      residual = stepResidualAt n q w positive f g
+      coarse = bottomCovariance (suc n) q w positive f g
+      middleAbsBound :
+        absℝ (Step.fineCovariance m middle midPositive left right)
+          ≤ℝ absℝ coarse +ℝ absℝ residual
+      middleAbsBound =
+        subst (λ x → absℝ x ≤ℝ absℝ coarse +ℝ absℝ residual)
+          (sym (Adjacent.adjacentExact q middle midPositive left right))
+          (absAddSubadditive coarse residual)
+      combined = +-mono-≤ middleAbsBound (≤ℝ-refl {a = tail})
+    in
+    ≤ℝ-trans (trajectoryCovarianceAbsoluteBound n m w positive f g)
+      (subst (λ upper →
+        absℝ (Step.fineCovariance m middle midPositive left right) +ℝ tail ≤ℝ upper)
+        (+-assoc (absℝ coarse) (absℝ residual) tail) combined)
+
+  actualTrajectoryCovarianceExact : ∀ n q f g →
+    Step.fineCovariance (Core.iterateBlocking n q) (top n q) (actualTopPositive n q) f g
+      ≡ bottomCovariance n q (top n q) (actualTopPositive n q) f g
+        +ℝ accumulatedSignedResidual n q (top n q) (actualTopPositive n q) f g
+  actualTrajectoryCovarianceExact n q =
+    trajectoryCovarianceExact n q (top n q) (actualTopPositive n q)
+
+  actualTrajectoryCovarianceAbsoluteBound : ∀ n q f g →
+    absℝ (Step.fineCovariance (Core.iterateBlocking n q) (top n q) (actualTopPositive n q) f g)
+      ≤ℝ absℝ (bottomCovariance n q (top n q) (actualTopPositive n q) f g)
+        +ℝ accumulatedAbsoluteResidual n q (top n q) (actualTopPositive n q) f g
+  actualTrajectoryCovarianceAbsoluteBound n q =
+    trajectoryCovarianceAbsoluteBound n q (top n q) (actualTopPositive n q)
