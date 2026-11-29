@@ -49,6 +49,7 @@ def main():
     out=Path(a.out);tmp=out.with_suffix(out.suffix+'.tmp')
     tmp.write_text(json.dumps(z,indent=2,sort_keys=True)+'\n')
     tmp.replace(out)
-    print('RANK SCREEN',z.get('rank',z.get('ranks',[])[-1]),'/',z['dimension'],z['observer_class'],
+    rank=z['rank'] if 'rank' in z else z['ranks'][-1]
+    print('RANK SCREEN',rank,'/',z['dimension'],z['observer_class'],
           'prime',z['prime'],z['status'],flush=True)
 if __name__=='__main__':main()
