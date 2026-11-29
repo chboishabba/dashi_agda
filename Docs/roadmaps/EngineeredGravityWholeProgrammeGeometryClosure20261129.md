@@ -1266,3 +1266,88 @@ Consequently, a smooth global solution of this reduced system would pay the sphe
 Five new literal local source checks passed. Runner and proof manifest pin each, with 63 declared malformed-claim controls. Full aggregate, native F8, and kernel runs are not performed. Two initial source-hash mismatches were an extra newline in transferred scripts; actual committed bytes replayed and passed.
 
 Next: uniform nonlinear graph tame estimates in the nonlinear W chart, using the exact fixed singular projector, W6 graph-to-trace, the global constraint map and its weighted derivatives. Highest-order coefficient derivatives must be paid without assuming independent sup bounds of the unknown time jets. Combine with actual centre higher-energy estimates and common overlap flux, propagate domain compatibility and prove nonlinear iteration on a common time interval; or construct a convergent analytic solution with independently matched centre and wall data. W5 formal jets, W6 linearized energy, W7 explicit nonlinear reduction and conditional constraint propagation are now written: do not relist them as missing. They are not a substitute for the remaining existence theorem. All 12 lanes/36 original physical obligations remain open; no transfer to unrelated F8/G3/G4 geometry by resemblance.
+
+
+## W8 — Convergent analytic endpoint construction and reverse matching problem
+
+Actual starting head 42141548ca68e6d972412eecedc6eba84b332820 already contained W7 nonlinear flux chart, global radial constraint reconstruction and homogeneous radius/mass time-defect propagation. Reuse these, W5 formal normal inverse, W6 regular centre, and W4 separate bare/repaired actions. The following is a written analytic existence argument for local spherical endpoint germs, not a global Cauchy/free-boundary theorem or a nonlinear Sobolev energy estimate. Classical analytic Cauchy–Kowalevski and coefficient majorants are prior art.
+
+### W8.1 Analytic regular-singular normal lemma (proof)
+
+Let s be a real normal coordinate, t a tangential time coordinate, and v a finite-dimensional vector. In a complex polydisc about (t,s,v)=(0,0,0), suppose
+\[
+ s v_s=K(t)v+R(t,v)+s[B(t,s,v)v_t+F(t,s,v)],
+ \qquad v(t,0)=0,
+\]
+where all coefficients are analytic, R(t,v)=O(v^2) at v=0, and every positive integer n has nI-K(t) invertible on a common small complex t-disc, with operator norm of its inverse at most C/n there. (A uniform inverse bound follows when the spectrum of K(t) stays fixed in the nonpositive integers: on a smaller disc bound K, use Neumann inversion for n>2 sup||K|| and compactness for the finitely many smaller n.) No assumption is made about invertibility of K at n=0.
+
+Write v=sum_{n>=1} v_n(t)s^n. The coefficient of s^n yields
+\[
+ (nI-K(t))v_n=[s^n]\{R(t,v)+s(Bv_t+F)\}.
+\]
+The right side involves only v_j with j<n, including tangential derivatives. This recursively defines unique analytic coefficient germs. To prove convergence rather than just formal solvability, choose a positive radius a inside the common t-disc. Cauchy's coefficient bound on the inverse gives a coefficientwise row-sum majorant C_0(t)/n, where C_0(t)=C_*/(1-t/a) with C_* enlarged by the finite matrix dimension. For all remaining analytic coefficients use absolutely convergent nonnegative scalar series B_+,F_+,R_+ majorizing componentwise sums after replacing each component of v by a single U; R is bounded coefficientwise by U^2 R_+(t,U) since its constant and linear v terms vanish. The scalar series can be chosen by absolute Taylor coefficients and finite sums, on a smaller polydisc. Time derivative and product preserve coefficientwise majorization.
+
+Construct the scalar analytic majorant via the **ordinary nonsingular** Cauchy–Kowalevski equation
+\[
+ U_s={C_0(t)(B_+(t,s,U)U_t+F_+(t,s,U))
+          \over 1-C_0(t)U R_+(t,U)},\qquad U(t,0)=0 .
+\]
+The denominator equals one on s=0. Classical analytic CK gives a convergent solution germ. Its Taylor coefficients are nonnegative by the normal recurrence, since the reciprocal has a formal geometric expansion with nonnegative coefficients and U starts at normal order one. For a nonnegative series with no constant normal term, U^2/s is coefficientwise bounded by U U_s (each coefficient of U/s is bounded by the corresponding coefficient of U_s). Therefore the scalar equation also majorizes the original singular nonlinear residue after division by s. More explicitly, multiply the scalar equation by its denominator, compare the s^{n-1} coefficients, and use the factor 1/n and the already dominated v_j for j<n. The U U_s term uses only U_j with j<n at this order, so the induction is not circular. All components of v are dominated by U coefficientwise. Absolute convergence on a sufficiently small bidisc follows, and differentiation and analytic composition there prove the original equations. This proves existence and uniqueness among analytic germs with the specified boundary values. It does not give a prescribed macroscopic normal radius or uniform smooth-data stability. The simpler constant diagonal projector case has R=0 and inverse bounded directly by 1/n.
+
+### W8.2 Wall endpoint: actual analytic moving material Einstein collar
+
+Use W7 chart W=(JZ,(Z^2-f/J^2+L)/2), z=1-y, L=H_y/D_y, P=diag(0,1), A=N*T with det T=-X. Choose analytic R(t) near 1, a positive constant M near the static mass, and normalized exterior wall clock N_w=sqrt(1-2M/R). Require f_w>0, L(1,R)>0, and |R_t|<N_w sqrt(f_w). These are open conditions satisfied near the selected static background. Wall values are
+\[
+ r_0=R,\quad m_0=M,\quad N_0=N_w,\quad
+ W_{1,0}=-R_t/N_w,\quad W_{2,0}=0,\quad
+ J_0^2=(f_w-W_{1,0}^2)/L(1,R).
+\]
+Both actual action variants have D=(1-y^2)K with K positive near this wall and D_y nonzero. The W7 explicit chart inverse uses positive square root of (f-W_1^2)/(L-2W_2); analytic on a complex neighbourhood of these strictly positive real values. The full W7 flux system can now be solved **normal-first**:
+\[
+ W_z+PW/z=A^{-1}(W_t-\mathcal R),\quad
+ r_z=-J,\quad m_z=-4\pi r^2J\rho,\quad N_z=-NJ\nu.
+\]
+Every right-side coefficient outside the displayed singular projector is analytic in t,z,W,r,m,N: this follows from the exact W4 rational D,H, W7 regular remainder and positive denominator margins; no independent metric time jet occurs. Subtract the prescribed wall values (P W_0=0) from the five unknowns. The lemma has K=-diag(0,1,0,0,0), R=0, and det(nI-K)=n^4(n+1). It yields a unique convergent analytic one-sided wall germ for the actual nonlinear equations. For nonconstant R this germ has moving wall, not merely a static perturbation. W5 finite formal Taylor coefficients are instances of the same recurrence in the alternative local wall clock; uniqueness identifies them after using a common time gauge, not as an independent existence assumption.
+
+**Einstein consistency without a centre anchor:** W7.4 already proves the homogeneous radial ODE for actual-minus-target radius and mass time derivatives, E_y=B E, on the regular timelike collar, with B bounded even at the wall. At the new wall data E_r=R_t+N_w W_{1,0}=0 and E_m=0 because m_0=M constant and rho,D vanish at Y=1. Uniqueness of this regular linear ODE with zero **wall** anchor proves E=0 through the collar. Hence actual Euler and the radial, lapse and mixed Einstein constraints hold. W4.5 Noether and W3.4 angular Bianchi supply angular Einstein on the open collar. The W3.8 mass and Israel matching apply with the specified common Schwarzschild mass/clock and wall trajectory; W6 spherical boost joint integrands match under the stated common slice. This supplies a local analytic material/vacuum junction (piecewise analytic, not a claim of analytic extension of the material across vacuum). The source vanishes at the wall, but the first material derivatives need not match a vacuum material field. Neither arbitrary wall germ nor local analytic collar supplies a regular centre.
+
+### W8.3 Centre endpoint: regular-singular nonlinear normal equation, not just parity algebra
+
+Use y itself as normal coordinate, q=r/y, mu=m/y^3, state (q,J,Z,mu,N); then f=1-2y^2 mu/q. For each actual W4 action write D,H as analytic functions of x=y^2 and q: the angular strain factor is b=q^{-2}-1. Near the selected background q=J=1,Z=0,mu finite,N>0, D>0. Explicit areal partial derivatives are
+\[
+ D_Y=2y D_x-q D_q/y,\qquad D_r=D_q/y,
+\]
+and the same for H. Define the actual central source combination
+\[
+ B_c=qD_q(f/J^2-Z^2)-qH_q-2fD_q/J-4Df/(Jq).
+\]
+In W4 Euler remainder S, separate the principal J_y term and the displayed B_c/y. The remaining terms are analytic at y=0: f_r=y(2mu/q^2-8\pi q\rho), nu=y(mu+4\pi q^3p_r)/(q^2 f), and f_t|_r=-16\pi y q D f N Z/J; all explicit x derivatives have factors y. Thus W4 in this chart has
+\[
+ U_t+A U_y= -N e_2 B_c/(2D y)+\mathcal F_c,\quad U=(J,Z),
+\]
+where A=N[[Z,J],[f/J^3,Z]], the first regular source is -N nu Z J^2 and the second is the remaining analytic Euler terms. A is invertible near the timelike central state. Together with
+\[
+ y q_y=J-q,\quad
+ y\mu_y=4\pi q^2J\rho-3\mu,\quad N_y=NJ\nu
+\]
+this is exactly the analytic regular-singular normal system of W8.1, with residue at y=0 obtained by setting f=1 and retaining B_c there. In particular replacing the source by a guessed isotropic fluid is unnecessary.
+
+Prescribe analytic positive q_0(t) near 1, analytic positive N_c(t), and choose J_0=q_0,Z_0=0, mu_0=4pi q_0^3 rho_c/3 where rho_c is the actual density evaluated at the central state. At x=0 the bare action has a=d and F0=1, and repaired action gives
+\[
+ D=d+2c(q^{-2}-1),\quad H=2d/q^2+V+c(q^{-4}-4q^{-2}+3).
+\]
+Both satisfy B_c=0 on J=q,Z=0. The residue vector is (J-q,(-A^{-1}e_2 N B_c/(2D))_1,(-A^{-1}e_2 N B_c/(2D))_2,4pi q^2J rho-3mu,0). Its Jacobian K_c at the central state has top-left 3x3 block
+\[
+ \begin{pmatrix}-1&1&0\\2&-2&0\\0&0&0\end{pmatrix},
+\]
+with zero top-right block, fourth diagonal entry -3, fifth row zero. The remaining mass row does not affect its determinant:
+\[
+ \det(nI-K_c)=n^3(n+3)^2.
+\]
+This exact factorization for both actions is checked in the new script. Subtract prescribed central state; the residual beyond K_c v at y=0 is O(v^2), and subtracting that y=0 residue leaves an analytic multiple of y. Thus the common-disc inverse condition and the analytic majorant lemma apply, giving a unique convergent analytic centre germ. The normal equations are invariant under reflecting y and taking q,J,mu,N even, Z odd; the prescribed y=0 values are invariant, so uniqueness gives that parity. Consequently r is odd with positive linear slope, m has cubic zero, f=1+O(y^2), N even. These are regular spherical centre data; the radial Cartesian metric extends regularly. W7.3 radius and mass defects vanish at the centre and propagate, so all spherical Einstein/material equations hold through the regular centre by continuity. This establishes an actual local analytic centre solution, not a global matching proof.
+
+### W8.4 Reverse shooting: exact remaining analytic centre-to-wall weld
+
+For either action separately, the two local constructions are parameterized by analytic time germs (q_0,N_c) at the centre and (R,M) at the wall, with M constant and N_w=sqrt(f_w). They produce local analytic solutions, and all nondegenerate interior normal equations have analytic CK uniqueness as long as D>0,J>0,N>0,f>0,X>0 (use the original U chart if D_y vanishes). If analytic continuations from the two endpoints reach one common interior normal section with those margins, **matching the full five analytic time traces (r,m,N,J,Z)** there in a common time gauge suffices: ordinary noncharacteristic normal CK uniqueness glues the analytic germs on an overlap. Conversely any analytic global timelike regular-centre solution with a normalized wall supplies precisely these two endpoint germs and matching traces. This is the reverse shooting formulation, not an assertion that arbitrary choices match or that a finite set of jet constraints suffices. The known static solution is a compatible pair, but a nonstatic compatible pair has not been constructed by this argument. An actual inverse/implicit-function or tame estimate for this functional matching map, with a suitable analytic or smooth norm and physical initial data, is still needed. A local germ may terminate before the chosen section; the local proof gives no continuation radius to reach it. Keep the common clock and fixed mass conditions, and do not count each arbitrary wall trajectory as a physical global solution. W6/7 nonlinear time-energy construction remains an alternative route.
+
+Acceptance: new exact source script check_tov_analytic_endpoint_normal_form.py blob 43a6807661bae274f7b80de18bbe8c8052d0fc25 passed local literal SymPy execution. It checks central residue spectrum and isotropy, actual positive central coefficients, wall normal inverse, and finite coefficientwise majorant regressions. It is not a formal kernel check of the analytic CK argument. The written analytic proof above is the new mathematical endpoint result. Full aggregate/native, nonspherical, continuum global and physical certification remain unpaid. No positive receiver claim: the conditional spherical fixed-mass exterior obstruction persists.
