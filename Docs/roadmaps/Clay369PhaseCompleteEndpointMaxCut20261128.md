@@ -3759,3 +3759,18 @@ All other Clay lanes, explicit source debt retained:
 - PNP original unrestricted Boolean SAT exhaustive enumerator and explicit shared-computation negative control leave full uniform TM computational lower bound/P=NP algorithm open.
 
 Acceptance order: kernel compile each source on pinned HEAD; axiom audit; mathematical endpoint check on original object; then cross-lane independent validation. No conditional interfaces disguising an unresolved theorem. GitHub source commits are not proof execution.
+
+
+## Section 58 — original selected strong modal limit -> original longitudinal pressure integral convergence
+
+NS PR #123: Synthesis/NavierStokesOriginalSelectedPressureIntegralLimitExact.lean committed 2ca378ff2001b42c9d997084b2b8bf22fc3b7956, acceptance Synthesis/ClayNSSection58SelectedPressureLimitAcceptanceExact.lean 9b575e1d2b998512aa68621b2e6d19a43f335f3b. Source-written, NOT native accepted. Two lemmas:
+
+(1) original_pressure_integral_limit_of_modal_error consumes exact Section57 quantified integrated_original_pressure_difference on the SAME original V and U_n; for each epsilon>0, E_n/epsilon+epsilon*B*T majorizes pressure primitive difference; E_n->0 + epsilon arbitrariness implies convergence by Metric.tendsto_nhds. No assumed pressure convergence, independent pressure coefficient or cutoff frequency.
+
+(2) original_selected_modal_pressure_integral_limit consumes directly EXISTING integrated_modal_strong_limit (original selected Galerkin U_n, limit V, pointwise mode convergence, finite subset energy, original integrated dissipation). It derives V's finite-subset energy budget via existing finite_mass_limit and phaseMass_continuous, and obtains norm-error summability/tendsto from the source theorem; then instantiates (1) for every original lattice frequency k, including zero.
+
+This pays the **candidate fixed-output original pressure-primitive convergence weld** at source-level. The kernel has not elaborated either theorem. Next big NS chain: exact original raw/projection/pressure Fourier coefficient identity into distributional momentum, with Fourier/Parseval/Tonelli and divergence-free real physical reconstruction; pressure energy-work cancellation and physical energy inequality; independent cutoff-uniform critical regularity and global continuation. No Navier–Stokes universal solution inferred.
+
+Remaining five Clay owner-lane endpoint debts unchanged: YM scalar CMP102 --safe acceptance then physical Wilson/OS mass gap; BSD selected normalized complex Mellin L-jet, arithmetic rank and full Sha; Hodge all projective Proj chart rings h=0, proper cycle multiplicities and Hodge spanning; RH actual xi off-critical-line zero exclusion; PNP original uniform unrestricted shared-computation complexity separation or polynomial SAT algorithm. These are not solved by formal acceptance of NS.
+
+Native runner 3b7fb5b4183ce262392e8ff350048fa26f28dbaf inventory 64 unique original owner acceptance roots + separate pinned RH source admission = 65 required gates. Fail-closed tests f8a9e18b59ac288bda7b32058f101fc17dd15065. Schema Clay58NativeAcceptanceV1. Root uniqueness verified from exact runner source, native Lean/Agda and complete campaign NOT EXECUTED. Do not promote conditional endpoint assertions or mark kernel PASS without compiled receipts.
