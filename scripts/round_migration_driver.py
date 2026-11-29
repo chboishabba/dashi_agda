@@ -43,6 +43,10 @@ def refresh(root: Path) -> None:
         "--output", str(base / "ym-migration-reconciliation.json"),
     ])
     _run(root, ["scripts/round_migration_roadmap.py", "--repo-root", "."])
+    _run(root, [
+        "scripts/round_migration_owner_rank.py",
+        "--repo-root", ".",
+    ])
 
 
 def apply_probe_receipts(root: Path, probe_path: Path, checkpoint: Path) -> list[dict]:
