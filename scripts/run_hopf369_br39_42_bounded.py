@@ -307,6 +307,16 @@ PARTS["terminal"] += [
  ("BR315.original9","check_hopf369_br315_spd_adm_characteristic.py",("--n","9","--mode","original"))
 ]
 
+PARTS["terminal"] += [
+ ("BR316.manufactured5","check_hopf369_br316_divfree_energy_projection.py",("--n","5")),
+ ("BR316.manufactured7","check_hopf369_br316_divfree_energy_projection.py",("--n","7")),
+ ("BR316.manufactured9","check_hopf369_br316_divfree_energy_projection.py",("--n","9")),
+ ("BR316.original5","check_hopf369_br316_divfree_energy_projection.py",("--n","5","--mode","original")),
+ ("BR316.original7","check_hopf369_br316_divfree_energy_projection.py",("--n","7","--mode","original")),
+ ("BR316.original9","check_hopf369_br316_divfree_energy_projection.py",("--n","9","--mode","original")),
+ ("BR317.exact","check_hopf369_br317_exact_projection_lemma.py",())
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
