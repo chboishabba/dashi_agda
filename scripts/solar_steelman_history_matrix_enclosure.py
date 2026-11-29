@@ -169,12 +169,12 @@ def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False,material_ce
         A.add(W,phi,-2*drive*phase);A.add(W,W,-drive*drive*(1/Wstar))
     return tuple(Y.export() for Y in (A,D1,D2,R))
 
-def parity(m,a,delay,lo,hi,degree=8):
+def parity(m,a,delay,lo,hi,degree=8,certificate=None):
     """Numerical cross-owner diagnostic, not an exact derivative proof."""
     import numpy as np
     from solar_steelman_history_section import reduced
     mat,R,_,_,_=reduced(m,a,float(delay))
-    bounds=construct(m,a,lo,hi,degree)
+    bounds=construct(m,a,lo,hi,degree) if certificate is None else certificate
     worst=[]
     for u in (S.S.Zero,S.Rational(1,2),S.S.One):
         t=float(lo+(hi-lo)*u)
