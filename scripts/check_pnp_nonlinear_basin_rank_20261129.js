@@ -8,7 +8,7 @@ function rank(word,N){return N-degree(gcd(bit(N)|1n,word))}
 function direct(w,N){let m=bit(N)-1n,P=new Map();for(let j=0;j<N;j++){let z=w;while(z){let d=degree(z);if(P.has(d))z^=P.get(d);else{P.set(d,z);break}}w=((w<<1n)&m)|(w>>BigInt(N-1))}return P.size}
 function graph(n,kind,tap){let gates=[],emit=(op,args)=>{let i=gates.length;gates.push([op,args]);return G(i)},out=[];
 if(kind==="counter"){let c=emit("const",[1]);for(let i=0;i<n;i++){out.push(emit("xor",[I(i),c]));c=emit("and",[I(i),c])}}
-else{let p=emit("const",[0]),z=emit("const",[1]);for(let i=0;i<n;i++){if(tap>>i&1)p=emit("xor",[p,I(i)]);if(i)z=emit("and",[z,emit("not",[I(i)])])}out=[...seq(n-1).map(i=>I(i+1)),kind==="nonlinear"?emit("xor",[p,z]):p]}
+else{let p=emit("const",[0]),z=kind==="nonlinear"?emit("const",[1]):null;for(let i=0;i<n;i++){if(tap>>i&1)p=emit("xor",[p,I(i)]);if(i&&kind==="nonlinear")z=emit("and",[z,emit("not",[I(i)])])}out=[...seq(n-1).map(i=>I(i+1)),kind==="nonlinear"?emit("xor",[p,z]):p]}
 return {gates,out}}
 function target(n,kind){if(kind!=="singleton")return {gates:[],out:[I(kind==="low"?0:n-1)]};let gates=[],w=I(0);for(let i=1;i<n;i++){gates.push(["and",[w,I(i)]]);w=G(gates.length-1)}return {gates,out:[w]}}
 function primitive(n){let N=1<<n,ops=0;for(let tap=1;tap<N;tap+=2){let x=1,j=0;do{x=(x>>1)|(parity(x&tap)<<(n-1));j++;ops++;if(ops>10000000)throw Error("tap cap")}while(x!==1&&j<N);if(j===N-1)return {tap,ops}}throw Error("no primitive")}
