@@ -1,5 +1,6 @@
 {
-  "sourceCommit": "a3f2a0eefe9f87b0cb2d464cc6bcc0630d2287be",
+  "sourceCommit": "43c4231f1efd2b8999c570f334d425398cbc190e",
+  "sourceBlob": "e5b1c65cfe85d7220ffe1f6e6531b550e826ac46",
   "execution": "exact JS function body in tool runtime",
   "status": "PASS",
   "stats": {
@@ -13,6 +14,7 @@
           0
         ],
         "probes": 256,
+        "rawProbes": 37008,
         "histogram": {
           "0": 3,
           "1": 1,
@@ -36,6 +38,7 @@
           66
         ],
         "probes": 3040,
+        "rawProbes": 102656,
         "histogram": {
           "0": 4,
           "1": 12,
@@ -59,6 +62,7 @@
           828
         ],
         "probes": 11328,
+        "rawProbes": 230800,
         "histogram": {
           "0": 5,
           "1": 33,
