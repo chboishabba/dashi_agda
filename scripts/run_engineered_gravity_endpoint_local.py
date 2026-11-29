@@ -94,8 +94,8 @@ CORE=(
     "check_tov_moving_weight_transport.py",
     "check_tov_canonical_interface_energy_weld.py",
     "check_tov_weighted_interface_scattering_guard.py",
-    "check_tov_mass_flux_surface_closure.py",
-    "check_tov_wall_frame_stress_inverse.py",
+    "check_tov_material_levelset_characteristic_abi.py",
+    "check_tov_source_boundary_rank_weld.py",
     "check_tov_constrained_mass_hessian.py",
     "check_tov_causal_constitutive_repair.py",
     "check_tov_radial_dynamics.py",
@@ -151,6 +151,7 @@ def main():
     work=args.work.resolve(); work.mkdir(parents=True,exist_ok=True)
     ledger=work/"ledger.json"
     names=CORE+(DONORS if args.donors else ())
+    if len(names)!=len(set(names)):raise ValueError("duplicate checker registrations")
     if args.only:
         unknown=set(args.only)-set(names)
         if unknown: raise SystemExit("unknown checks: "+str(sorted(unknown)))
