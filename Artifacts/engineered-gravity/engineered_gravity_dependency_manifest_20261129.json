@@ -750,6 +750,36 @@
       "physical_paid": false,
       "scope": "Conditional gravitational/material two-sector positive characteristic flux comparator with material weight epsilon. Weighted isometry can be unbounded on the unweighted scalar trace as epsilon->0, so energy-conserving transmission alone does not supply physical graph trace; this is not a derived coupled Einstein-material characteristic map.",
       "source_equation": "M=Wout^(-1/2)*O*Win^(1/2), M^T*Wout*M=Win; with material weights epsilon*a/b and fixed nonzero cross mixing M21~epsilon^(-1/2)"
+    },
+    "original_material_levelset_characteristic": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_material_levelset_characteristic_abi.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "ee1886de250dd76352ca55a71f3849429788054d",
+      "physical_paid": false,
+      "scope": "Actual original scalar material level set Y(t,R(t))=1 yields Y_t=-Rdot Y_r, characteristic incoming/outgoing relation, normal conormal and signed moving energy flux. Linearized bounded wall velocity/metric speed coupling is O(sqrt(A)) where original A vanishes linearly. Only kinematic scalar channel, not full harmonic/York Einstein characteristic map, no graph trace or nonlinear wall evolution.",
+      "source_equation": "(c+Rdot)w_++(c-Rdot)w_-=0; delta w_+=-[(c-Rdot)delta w_-+2*sqrt(A)*Yr*(c*delta Rdot-Rdot*delta c)]/(c+Rdot); F_wall=-A*Rdot*(c²-Rdot²)*Yr²/2"
+    },
+    "original_source_israel_scalar_rank": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_canonical_interface_energy_weld.py",
+      "checker": "scripts/check_tov_source_boundary_rank_weld.py",
+      "source_git_blob_sha1": "73434ffa7038f2e0670650a36607d7a9822ee455",
+      "checker_git_blob_sha1": "8fa5cab06ae1417830744eb370ddcb02759ee20c",
+      "physical_paid": false,
+      "scope": "Actual original a,d,V functions vanish at material Y=1, hence regular source rho,p_r,j traces vanish. This does not guarantee exterior mass equality or full Israel; an independent mass mismatch makes angular curvature jump. The combined canonical gravitational plus scalar transported-level-set partial map has rank three of five variables, leaving outgoing scalar and wall velocity unknown.",
+      "source_equation": "Y=1 => a=d=V=0 and rho=p_r=j=0 for bounded field jets; angular Ktheta² difference=2*(m_out-m_in)/R³; rank3 of (delta gamma,delta pi,w+,w-,delta Rdot) partial boundary ABI"
     }
   }
 }
