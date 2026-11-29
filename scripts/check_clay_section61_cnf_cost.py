@@ -17,7 +17,8 @@ def counted_clause(c, x):
     val = False
     visits = 0
     for lit in c:
-        val = val or eval_literal(lit, x)
+        lit_truth = eval_literal(lit, x)
+        val = val or lit_truth
         visits += 1
     return val, visits
 
@@ -26,7 +27,8 @@ def counted_cnf(phi, x):
     visits = 0
     for clause in phi:
         v, count = counted_clause(clause, x)
-        val = val and v
+        clause_truth = v
+        val = val and clause_truth
         visits += count + 1
     return val, visits
 
