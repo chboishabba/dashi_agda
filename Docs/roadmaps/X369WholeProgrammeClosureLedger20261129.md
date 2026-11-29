@@ -174,3 +174,66 @@ registered GPU batch unchanged and previous actual source/kernels
 in their prescribed order. Full current regression and source
 execution not performed by author: container has NumPy/SymPy/Torch,
 no mmgroup/GAP, no repository network checkout and no user's GPU/PG.
+
+
+## 29 November scope reconciliation: general research corpus, not SLR-first
+
+The user confirms SLR is legitimate but must not be overindexed before
+general learning is established. Agda, Lean, local GPT research dialogues,
+SLR/PNF/GWB, original language corpus, synthetic algebra and experiment
+receipts are distinct source families. No production GWB closure is a
+global X369 prerequisite. Original R1/R4 source-specific acceptance still
+requires its original native SLR inputs and fitted assets; preserve this
+historical experiment rather than silently substitute another corpus.
+
+Rechecked current PR heads before this cut: #1550 2e43f8d, #1250 ea91ece,
+#1291 c68b44f, #1554 b57a4e7, Leech #5 67097ed, SLR #80 ea143b0,
+Lean #125 ce85f3a. Master search recovered HistoryIndexedProofExperimentActionLoopExact
+and ResidualSalienceSchedulerBidiExact; both rank/admit research moves
+without creating authority. The actual OODA loop and joint consumer
+theorem are already present on #1550. No new generic reasoning axioms.
+PR head metadata is not native or kernel acceptance; latest external
+owner files beyond these checked interfaces are not exhaustively audited.
+
+New DASHI/Cognition/PNF/X369ResearchCorpusConsumerWeldExact.agda
+ef4d23f specializes X369JointIndexedConsumerClosureExact to source
+address, research goal/consumer/residual/history/evidence, and original
+OODA move/outcome tags. Reuses arbitrary-word descent, history-only
+obstruction, and proves any equal-chart separating observation refutes
+future sufficiency. Declared outcome is not a ProofMoveReceipt.
+Actual kernel and source interpretation unrun.
+
+Leech #5 52820b1 contains source-neutral local corpus admission
+5b98be8, regression 4485f52, explicit research trajectory projection
+4fd3b80, regression 2ed57e9, and
+docs/X369_MULTI_CORPUS_RESEARCH_TRAJECTORY_20261129.md.
+Byte identity, duplicate/lineage/group split isolation, parent closure
+and acyclicity, declared outcome/evidence binding; no truth promotion.
+This is a local explicit manifest gate, not yet Git or GPT extraction,
+semantic deduplication, verified proof-state replay or a fitted learner.
+Do not upload private dialogue data, manifests or identifying receipts.
+
+### Concurrent cross-lane completion cuts
+
+| Cut | Owner / exact remaining weld | Exit condition |
+| --- | --- | --- |
+| C0 source acquisition (W0/W4) | immutable Git blobs/commits and proof coordinates; reviewed local dialogue branches; existing SLR native R1 and original LILA exports | explicit independently pinned source inventory, no fabricated authority |
+| C1 formal authority (W2/W7) | actual Lean/Agda proof-state and action replay, pinned imports/toolchain; cross-prover proposition maps, not name matches | independent kernel proof/negative receipts bound to exact source |
+| C2 research trajectories (W2) | master OODA loop, residual salience, spiral, Stage13 and pants; independent face source | source-linked goal/action/next state/residual, keep failed and alternative branches, separate candidate and verified observations |
+| C3 independent evaluation (W1/W3) | known lineage components, near-duplicate review, chronology and independent heldout | no known cross-split leakage; separate within-lineage forecasting from genuinely novel heldout; no reserved F5 access |
+| C4 common carrier (W0/W1/W2) | existing joint future-consumer theorem, tokenizer/spans, source-relative observed/transition action | exact full replay; chart either satisfies both squares or retains separating residual |
+| C5 learn unknown residual (W3/W4) | original matched same-function and dynamic-null comparisons, crystallisation, causal interventions | preregister geometry/formal/semantic feedback factorial and single/joint corpus transfer at matched compute/capacity; no rediscovery of supplied exact laws |
+| C6 native and formal acceptance (W7) | original gfx803 runner and independent golden verifiers | actual heldout proof/action/quality/cost receipts, selected kernel closure; keep unresolved visible |
+
+W5 independent critical path unchanged: actual dyadic factor and real
+Gx0 products, two-phase 3B lifts and actual quotient centralizer orbits,
+published class/cover correspondence, coherent scalar and characteristic
+comparison, selected original VOA product and FLM/JMD identification.
+W6 independent critical path unchanged: #1291/#1554/Paper2/8 continuous
+metric, actual indexed physical action and calibration/conservation.
+Do not wait on C0–C6 or SLR production closure to execute W5/W6.
+W3 existing six-arm x three-seed registration unchanged; finish it
+without changing owner hashes or selecting checkpoints on heldout.
+The new two module suites are additive to the historical 67-module
+registration, not a retroactive change of its accepted inventory.
+Run separately as documented in the new Leech runbook.
