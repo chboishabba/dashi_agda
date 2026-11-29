@@ -600,6 +600,21 @@
       "physical_paid": false,
       "scope": "Finite 120/240/480 radial source-identical lapse-time profile reconstructed from nonlinear W3.2 shoot with q_wall=0; signed velocity parity; no independent continuum acceptance.",
       "source_equation": "q(r)=-integral_r^wall q_r(s) ds; q_wall=0, source p_t independent q after material Euler"
+    },
+    "noether_mass_propagation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_mass_constraint_noether_propagation.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "1a5b58f153e6d226b3f9271af07ebf1062f03e8c",
+      "physical_paid": false,
+      "scope": "Exact spherical source-identical sigma-model Euler + Einstein radial mass/lapse/momentum constraints force compatibility of m_rt=m_tr; no assumption of independent density conservation, no finite-time Einstein evolution or GHY/corner. G3/G4 consumers require their own action and geometry transport.",
+      "source_equation": "rho_t - 2/r^2*(r^2*d*f*Y_t*Y_r)_r=Y_t*Euler + d*(Y_t*Y_r*(2*f*nu_r-f_r)+f_t*(Y_r^2+Y_t^2/(f*N^2)))=0 on original Einstein constraints"
     }
   }
 }
