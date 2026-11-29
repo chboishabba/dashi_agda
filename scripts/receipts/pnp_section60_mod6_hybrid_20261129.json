@@ -1,0 +1,228 @@
+{
+  "sourceCommit": "8763ac1de2fbf0a1e87991789322ac99f9ed6428",
+  "donorCommit": "b3d06c951fe78424da6c6cbad41a86071542fc86",
+  "status": "PASS",
+  "stats": {
+    "small": 96,
+    "channels": 576,
+    "points": 13308,
+    "dag": 48,
+    "dagPoints": 3696,
+    "large": [
+      {
+        "n": 32,
+        "status": "EXACT",
+        "hist": [
+          "748620747",
+          "732156341",
+          "699403442",
+          "683043950",
+          "699492227",
+          "732250589"
+        ],
+        "witness": [
+          "184549380",
+          "75497476",
+          "8388612",
+          "4",
+          "50331652",
+          "16777220"
+        ],
+        "cut": 24,
+        "prefixStates": 4,
+        "prefixPeak": 4,
+        "suffixBits": 8,
+        "work": 69919,
+        "suffixCalls": 4,
+        "cacheHits": 25,
+        "cacheMisses": 11
+      },
+      {
+        "n": 64,
+        "status": "EXACT",
+        "hist": [
+          "3076385695421697250",
+          "3077299523414281699",
+          "3075371175691559486",
+          "3072528995805323786",
+          "3071615167889002720",
+          "3073543515487686675"
+        ],
+        "witness": [
+          "1585267068834414592",
+          "648518346341351424",
+          "72057594037927936",
+          "0",
+          "432345564227567616",
+          "144115188075855872"
+        ],
+        "cut": 56,
+        "prefixStates": 2,
+        "prefixPeak": 2,
+        "suffixBits": 8,
+        "work": 418278,
+        "suffixCalls": 2,
+        "cacheHits": 7,
+        "cacheMisses": 9
+      },
+      {
+        "n": 128,
+        "status": "EXACT",
+        "hist": [
+          "56713722582177060852050421002265775805",
+          "56713742039064160980119481372923595104",
+          "56713747277043510714521269313632254960",
+          "56713733058135760302404232205934804755",
+          "56713713601248660174338985436840850771",
+          "56713708363269310439940218100170930061"
+        ],
+        "witness": [
+          "14621507953634074601941877663083790345",
+          "5981525981032121428067131771261550601",
+          "664613997892457936451903530140172297",
+          "9",
+          "3987683987354747618711421180841033737",
+          "1329227995784915872903807060280344585"
+        ],
+        "cut": 120,
+        "prefixStates": 4,
+        "prefixPeak": 4,
+        "suffixBits": 8,
+        "work": 3243055,
+        "suffixCalls": 4,
+        "cacheHits": 25,
+        "cacheMisses": 11
+      }
+    ],
+    "dense": [
+      {
+        "n": 12,
+        "hybrid": {
+          "status": "EXACT",
+          "hist": [
+            "1870",
+            "1536",
+            "554",
+            "118",
+            "16",
+            "2"
+          ],
+          "witness": [
+            "0",
+            "2056",
+            "26",
+            "2118",
+            "2117",
+            "3141"
+          ],
+          "cut": 4,
+          "prefixStates": 16,
+          "prefixPeak": 16,
+          "suffixBits": 8,
+          "work": 73057,
+          "suffixCalls": 16,
+          "cacheHits": 321,
+          "cacheMisses": 63
+        },
+        "frontier": "EXACT",
+        "reference": {
+          "status": "EXACT",
+          "count": "1870",
+          "witness": "0",
+          "work": 206360
+        }
+      },
+      {
+        "n": 16,
+        "hybrid": {
+          "status": "EXACT",
+          "hist": [
+            "6442",
+            "7297",
+            "12043",
+            "15342",
+            "14359",
+            "10053"
+          ],
+          "witness": [
+            "18432",
+            "16388",
+            "16384",
+            "0",
+            "16396",
+            "16"
+          ],
+          "cut": 7,
+          "prefixStates": 128,
+          "prefixPeak": 128,
+          "suffixBits": 9,
+          "work": 891576,
+          "suffixCalls": 128,
+          "cacheHits": 3959,
+          "cacheMisses": 137
+        },
+        "frontier": "UNKNOWN",
+        "reference": {
+          "status": "EXACT",
+          "count": "6442",
+          "witness": "112",
+          "work": 5500209
+        }
+      },
+      {
+        "n": 20,
+        "hybrid": {
+          "status": "EXACT",
+          "hist": [
+            "173716",
+            "184030",
+            "184779",
+            "176238",
+            "165577",
+            "164236"
+          ],
+          "witness": [
+            "524352",
+            "64",
+            "0",
+            "1",
+            "524288",
+            "65"
+          ],
+          "cut": 7,
+          "prefixStates": 128,
+          "prefixPeak": 128,
+          "suffixBits": 13,
+          "work": 16119779,
+          "suffixCalls": 128,
+          "cacheHits": 4958,
+          "cacheMisses": 162
+        },
+        "frontier": "UNKNOWN",
+        "reference": {
+          "status": "UNKNOWN",
+          "work": 99999428
+        }
+      },
+      {
+        "n": 24,
+        "hybrid": {
+          "status": "UNKNOWN",
+          "stage": "suffix",
+          "cut": 7,
+          "work": 99984796,
+          "suffixCalls": 25,
+          "cacheHits": 1089,
+          "cacheMisses": 159
+        },
+        "frontier": "UNKNOWN",
+        "reference": {
+          "status": "UNKNOWN",
+          "work": 99999850
+        }
+      }
+    ],
+    "refusals": 2
+  },
+  "scope": "exact bounded prefix + bit-parallel suffix, not Beigel–Tarui reduction or published asymptotic speedup; all modeled work"
+}
