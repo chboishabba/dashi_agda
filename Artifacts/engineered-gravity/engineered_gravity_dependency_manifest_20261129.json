@@ -615,6 +615,21 @@
       "physical_paid": false,
       "scope": "Exact spherical source-identical sigma-model Euler + Einstein radial mass/lapse/momentum constraints force compatibility of m_rt=m_tr; no assumption of independent density conservation, no finite-time Einstein evolution or GHY/corner. G3/G4 consumers require their own action and geometry transport.",
       "source_equation": "rho_t - 2/r^2*(r^2*d*f*Y_t*Y_r)_r=Y_t*Euler + d*(Y_t*Y_r*(2*f*nu_r-f_r)+f_t*(Y_r^2+Y_t^2/(f*N^2)))=0 on original Einstein constraints"
+    },
+    "bianchi_angular_dependency": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_angular_einstein_timejet.py",
+      "checker": "scripts/check_tov_bianchi_angular_dependency.py",
+      "source_git_blob_sha1": "4e4faf77145169fcee5b23c090acdf54dc1f878c",
+      "checker_git_blob_sha1": "867ebc628657440f1599101d779af0ac253a59ba",
+      "physical_paid": false,
+      "scope": "Independent exact four-dimensional spherical Bianchi radial identity for the original Einstein residual. Angular field equation follows if radial and momentum residuals vanish as smooth spacetime fields; on an initial slice the momentum time-derivative remains essential. Does not solve evolved constraints, original material PDE or full boundary.",
+      "source_equation": "2*Etheta/r=partial_t(E^t_r)+partial_r(E^r_r)+(Nt/N-ft/(2*f))*E^t_r+(Nr/N+2/r)*E^r_r-(Nr/N)*E^t_t"
     }
   }
 }
