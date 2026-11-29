@@ -1,5 +1,6 @@
 {
-  "sourceCommit": "6c2e6850cf5d22b1d7283ac13195e00e8d1adee0",
+  "sourceCommit": "069f2503547198d4041b1717177c88525c823813",
+  "sourceBlob": "bd5b92200e10920addeed64c4f50ccc57b9e0cda",
   "execution": "exact JS function body in tool runtime",
   "status": "PASS",
   "rows": [
@@ -48,12 +49,12 @@
       "target": "low",
       "period": 15,
       "exactRank": 4,
-      "gateCount": 10,
+      "gateCount": 3,
       "tap": 3,
       "primitiveSearchOps": 19,
       "sparseStatus": "EXACT",
       "partialRank": 4,
-      "work": 134
+      "work": 91
     },
     {
       "n": 4,
@@ -61,12 +62,12 @@
       "target": "high",
       "period": 15,
       "exactRank": 4,
-      "gateCount": 10,
+      "gateCount": 3,
       "tap": 3,
       "primitiveSearchOps": 19,
       "sparseStatus": "EXACT",
       "partialRank": 4,
-      "work": 182
+      "work": 139
     },
     {
       "n": 4,
@@ -74,12 +75,12 @@
       "target": "singleton",
       "period": 15,
       "exactRank": 15,
-      "gateCount": 10,
+      "gateCount": 3,
       "tap": 3,
       "primitiveSearchOps": 19,
       "sparseStatus": "EXACT",
       "partialRank": 15,
-      "work": 593
+      "work": 550
     },
     {
       "n": 4,
@@ -165,12 +166,12 @@
       "target": "low",
       "period": 63,
       "exactRank": 6,
-      "gateCount": 14,
+      "gateCount": 3,
       "tap": 3,
       "primitiveSearchOps": 69,
       "sparseStatus": "EXACT",
       "partialRank": 6,
-      "work": 228
+      "work": 119
     },
     {
       "n": 6,
@@ -178,12 +179,12 @@
       "target": "high",
       "period": 63,
       "exactRank": 6,
-      "gateCount": 14,
+      "gateCount": 3,
       "tap": 3,
       "primitiveSearchOps": 69,
       "sparseStatus": "EXACT",
       "partialRank": 6,
-      "work": 316
+      "work": 207
     },
     {
       "n": 6,
@@ -191,12 +192,12 @@
       "target": "singleton",
       "period": 63,
       "exactRank": 63,
-      "gateCount": 14,
+      "gateCount": 3,
       "tap": 3,
       "primitiveSearchOps": 69,
       "sparseStatus": "EXACT",
       "partialRank": 63,
-      "work": 12629
+      "work": 12520
     },
     {
       "n": 6,
@@ -284,12 +285,12 @@
       "target": "low",
       "period": 255,
       "exactRank": 8,
-      "gateCount": 20,
+      "gateCount": 5,
       "tap": 29,
       "primitiveSearchOps": 1398,
       "sparseStatus": "EXACT",
       "partialRank": 8,
-      "work": 521
+      "work": 202
     },
     {
       "n": 8,
@@ -297,12 +298,12 @@
       "target": "high",
       "period": 255,
       "exactRank": 8,
-      "gateCount": 20,
+      "gateCount": 5,
       "tap": 29,
       "primitiveSearchOps": 1398,
       "sparseStatus": "EXACT",
       "partialRank": 8,
-      "work": 681
+      "work": 362
     },
     {
       "n": 8,
@@ -310,13 +311,13 @@
       "target": "singleton",
       "period": 255,
       "exactRank": 255,
-      "gateCount": 20,
+      "gateCount": 5,
       "tap": 29,
       "primitiveSearchOps": 1398,
       "sparseStatus": "CENSORED",
       "reason": "rank",
       "partialRank": 128,
-      "work": 482204
+      "work": 481885
     },
     {
       "n": 8,
@@ -407,12 +408,12 @@
       "target": "low",
       "period": 1023,
       "exactRank": 10,
-      "gateCount": 22,
+      "gateCount": 3,
       "tap": 9,
       "primitiveSearchOps": 2429,
       "sparseStatus": "EXACT",
       "partialRank": 10,
-      "work": 1280
+      "work": 175
     },
     {
       "n": 10,
@@ -420,12 +421,12 @@
       "target": "high",
       "period": 1023,
       "exactRank": 10,
-      "gateCount": 22,
+      "gateCount": 3,
       "tap": 9,
       "primitiveSearchOps": 2429,
       "sparseStatus": "EXACT",
       "partialRank": 10,
-      "work": 1376
+      "work": 271
     },
     {
       "n": 10,
@@ -433,13 +434,13 @@
       "target": "singleton",
       "period": 1023,
       "exactRank": 1023,
-      "gateCount": 22,
+      "gateCount": 3,
       "tap": 9,
       "primitiveSearchOps": 2429,
       "sparseStatus": "CENSORED",
       "reason": "rank",
       "partialRank": 128,
-      "work": 1131789
+      "work": 1130684
     },
     {
       "n": 10,
@@ -530,12 +531,12 @@
       "target": "low",
       "period": 4095,
       "exactRank": 12,
-      "gateCount": 28,
+      "gateCount": 5,
       "tap": 83,
       "primitiveSearchOps": 45663,
       "sparseStatus": "EXACT",
       "partialRank": 12,
-      "work": 4453
+      "work": 258
     },
     {
       "n": 12,
@@ -543,12 +544,12 @@
       "target": "high",
       "period": 4095,
       "exactRank": 12,
-      "gateCount": 28,
+      "gateCount": 5,
       "tap": 83,
       "primitiveSearchOps": 45663,
       "sparseStatus": "EXACT",
       "partialRank": 12,
-      "work": 4845
+      "work": 650
     },
     {
       "n": 12,
@@ -556,13 +557,13 @@
       "target": "singleton",
       "period": 4095,
       "exactRank": 4095,
-      "gateCount": 28,
+      "gateCount": 5,
       "tap": 83,
       "primitiveSearchOps": 45663,
       "sparseStatus": "CENSORED",
       "reason": "rank",
       "partialRank": 128,
-      "work": 2712688
+      "work": 2708493
     },
     {
       "n": 12,
@@ -653,13 +654,12 @@
       "target": "low",
       "period": 16383,
       "exactRank": 14,
-      "gateCount": 32,
+      "gateCount": 5,
       "tap": 43,
       "primitiveSearchOps": 148662,
-      "sparseStatus": "CENSORED",
-      "reason": "terms",
-      "partialRank": 0,
-      "work": 6280
+      "sparseStatus": "EXACT",
+      "partialRank": 14,
+      "work": 286
     },
     {
       "n": 14,
@@ -667,13 +667,12 @@
       "target": "high",
       "period": 16383,
       "exactRank": 14,
-      "gateCount": 32,
+      "gateCount": 5,
       "tap": 43,
       "primitiveSearchOps": 148662,
-      "sparseStatus": "CENSORED",
-      "reason": "terms",
-      "partialRank": 0,
-      "work": 6280
+      "sparseStatus": "EXACT",
+      "partialRank": 14,
+      "work": 782
     },
     {
       "n": 14,
@@ -681,13 +680,13 @@
       "target": "singleton",
       "period": 16383,
       "exactRank": 16383,
-      "gateCount": 32,
+      "gateCount": 5,
       "tap": 43,
       "primitiveSearchOps": 148662,
       "sparseStatus": "CENSORED",
       "reason": "terms",
-      "partialRank": 0,
-      "work": 6280
+      "partialRank": 16,
+      "work": 139046
     },
     {
       "n": 14,
