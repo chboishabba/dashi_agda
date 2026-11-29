@@ -105,9 +105,10 @@ def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None):
     lo,hi=map(S.Rational,period_bounds())
     horizon=max(T,hi)
     assert min(T,lo)>2*delay
-    a,b,c,r,rp=(S.Rational(coefficient_bounds[k]) for k in ('a','b','c','r','rprime'))
-    assert min(a,b,c,r,rp)>=0
     if local is None:
+        if coefficient_bounds is None:raise ValueError('missing authenticated global coefficient bounds')
+        a,b,c,r,rp=(S.Rational(coefficient_bounds[k]) for k in ('a','b','c','r','rprime'))
+        assert min(a,b,c,r,rp)>=0
         G=S.Rational(exp_upper((a+(b+c)*max(1,r))*horizon))
         H=max(1,r)*G
         D=a*G+(b+c)*H
@@ -115,9 +116,10 @@ def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None):
     else:
         assert local['delay']==delay and local['trace_T']==T
         assert local['horizon']>=horizon and local['window_start']<=min(T,lo)-2*delay
-        H,D,Dh=map(S.Rational,(local['g'],local['dx'],local['dh']))
-        r=S.Rational(local['r'])
+        H,D,Dh,r=map(S.Rational,(local['g'],local['dx'],local['dh'],local['r']))
         assert min(H,D,Dh,r)>=0
+    if 'R_bound' in leaf_receipt:
+        assert r>=S.Rational(leaf_receipt['R_bound'])
     clock=clock_error(T,D,Dh)
     U,V,J=section(leaf_receipt['Q'],leaf_receipt['L'],leaf_receipt['R'].rows,knots,leaf_receipt['R'])
     M=S.Matrix([[q(v) for v in row] for row in aggregate['matrix']])
