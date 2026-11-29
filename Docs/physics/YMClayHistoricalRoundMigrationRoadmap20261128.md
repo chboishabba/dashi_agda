@@ -7,22 +7,22 @@
 The historical-file count is a filesystem/reachability count, not a count of missing proofs. The semantic queue is the live declaration and bundle count.
 
 - Historical files on disk: **674**
-- Live consumer modules: **241**
+- Live consumer modules: **246**
 - Historical modules with direct nonhistorical importers: **479**
-- Historical modules with concrete reverse consumers only: **195**
+- Historical modules with concrete reverse consumers only: **194**
 - Candidate live declaration uses: **12**
 - Of those, source-bearing: **6**; metadata/status: **6**
-- Mapping-incomplete import edges: **668**, covering **1006** unique declaration names
+- Mapping-incomplete import edges: **662**, covering **970** unique declaration names
 - Live module-context cases: **773**
-- Current source files with no live consumer: **0**
+- Current source files with no live consumer: **1**
 - Stale package no-live classifications retained for audit: **646**
 - Source bundles tracked: **4** (semantic recipient decisions complete)
 - Source-bearing declarations in those bundles: **6**
 - Bundles still needing recipient review: **3**
-- Reconciliation actions: **{'bookkeeping-context': 475, 'confirmed-bundle-migration': 6, 'context-probe-required': 391, 'metadata-status-use': 6, 'shared-bundle-migration': 154}**
-- Reconciliation declaration actions: **{'metadata-status-use': 100, 'shared-structural-bundle': 419, 'unresolved-semantic-mapping': 1352}**
-- Reconciliation unique declaration actions: **{'metadata-status-use': 85, 'shared-structural-bundle': 149, 'unresolved-semantic-mapping': 772}**
-- Migration queues: **{'bookkeeping-context': 475, 'mechanical-repair': 391, 'migration': 193, 'migration-ready': 0, 'proof-cone-external': 0}**
+- Reconciliation actions: **{'bookkeeping-context': 469, 'confirmed-bundle-migration': 6, 'context-probe-required': 486, 'metadata-status-use': 6, 'shared-bundle-migration': 154}**
+- Reconciliation declaration actions: **{'metadata-status-use': 102, 'shared-structural-bundle': 425, 'unresolved-semantic-mapping': 1303}**
+- Reconciliation unique declaration actions: **{'metadata-status-use': 86, 'shared-structural-bundle': 149, 'unresolved-semantic-mapping': 735}**
+- Migration queues: **{'bookkeeping-context': 469, 'mechanical-repair': 486, 'migration': 193, 'migration-ready': 0, 'proof-cone-external': 0}**
 - External proof-cone items (nonblocking): **4**
 - Deletion authorized: **false**
 

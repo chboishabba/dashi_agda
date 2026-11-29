@@ -1,5 +1,5 @@
 {
-  "consumer_count": 241,
+  "consumer_count": 246,
   "deletion_policy": "no deletion is authorized; only rewrite-ready rows may be mechanically patched after review",
   "dependency_order": [
     "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact",
@@ -153,6 +153,7 @@
     "DASHI.Physics.YangMills.BalabanUnifiedPolymerSchwingerNormExact",
     "DASHI.Physics.YangMills.BalabanUnifiedRecoveryC3TransportExact",
     "DASHI.Physics.YangMills.BalabanWilsonSourceFirstWEXTMaxCutExact",
+    "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutExact",
     "DASHI.Physics.YangMills.Everything",
     "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
     "DASHI.Physics.YangMills.YMClayAristotleGapParityValidation",
@@ -236,15 +237,19 @@
     "DASHI.Physics.YangMills.YangMillsDirectSourceOSReconstructedSpectrumH3Exact",
     "DASHI.Physics.YangMills.YangMillsDirectSourceOSSameHGapExact",
     "DASHI.Physics.YangMills.YangMillsDirectSourceOSSelectedWilsonH2Exact",
+    "DASHI.Physics.YangMills.YangMillsHodgeCoercivityFrontierExact",
     "DASHI.Physics.YangMills.YangMillsLiteralCMP119ExponentialMomentTheoremExact",
     "DASHI.Physics.YangMills.YangMillsLiteralFiniteOSSourceTheoremExact",
     "DASHI.Physics.YangMills.YangMillsLiteralProjectiveCylinderSourceExact",
     "DASHI.Physics.YangMills.YangMillsOSReconstructedTransferCoordinateTheoremExact",
     "DASHI.Physics.YangMills.YangMillsProjectiveMereologyBridgeExact",
     "DASHI.Physics.YangMills.YangMillsSameSystemGaussianWardKernelTheoremExact",
-    "DASHI.Physics.YangMills.YangMillsSubmissionExactCutset"
+    "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceExact",
+    "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceExact",
+    "DASHI.Physics.YangMills.YangMillsSubmissionExactCutset",
+    "DASHI.Physics.YangMills.YangMillsWilsonContinuumClusteringExact"
   ],
-  "direct_historical_import_edge_count": 1059,
+  "direct_historical_import_edge_count": 1112,
   "mapping_count": 0,
   "purpose": "mechanical import migration plan from reviewed declaration mappings",
   "rows": [
@@ -6076,7 +6081,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98MultiscaleAveragingDerivativeRound126Exact",
       "import_alias": "R126",
       "imported_names": null,
-      "line": 37,
+      "line": 39,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -6140,7 +6145,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact",
       "import_alias": "R146",
       "imported_names": null,
-      "line": 38,
+      "line": 40,
       "mapped_declarations": {},
       "open_import": false,
       "status": "unused-import-remove-or-recheck",
@@ -6200,7 +6205,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119RelativeContourYRound155Exact",
       "import_alias": "R155",
       "imported_names": null,
-      "line": 39,
+      "line": 41,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -6249,7 +6254,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119ExistingPrincipalLogRound156Exact",
       "import_alias": "R156",
       "imported_names": null,
-      "line": 40,
+      "line": 42,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -6306,7 +6311,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact",
       "import_alias": "R158",
       "imported_names": null,
-      "line": 41,
+      "line": 43,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -6366,7 +6371,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DifferentialDexpRound159Exact",
       "import_alias": "R159",
       "imported_names": null,
-      "line": 42,
+      "line": 44,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -6421,7 +6426,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119SelectedBackgroundBondWeldRound170Exact",
       "import_alias": "R170",
       "imported_names": null,
-      "line": 43,
+      "line": 45,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -6472,7 +6477,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushCalculusReuseRound177Exact",
       "import_alias": "R177",
       "imported_names": null,
-      "line": 44,
+      "line": 46,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -6510,7 +6515,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushSelectedCutProducerRound178Exact",
       "import_alias": "R178",
       "imported_names": null,
-      "line": 45,
+      "line": 47,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -6553,7 +6558,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveCoarseBondSourceRound182Exact",
       "import_alias": "R182",
       "imported_names": null,
-      "line": 46,
+      "line": 48,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8084,7 +8089,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DifferentialDexpRound159Exact",
       "import_alias": "R159",
       "imported_names": null,
-      "line": 24,
+      "line": 26,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8131,7 +8136,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushCalculusReuseRound177Exact",
       "import_alias": "R177",
       "imported_names": null,
-      "line": 25,
+      "line": 27,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8169,7 +8174,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushSelectedCutProducerRound178Exact",
       "import_alias": "R178",
       "imported_names": null,
-      "line": 26,
+      "line": 28,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8220,7 +8225,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact",
       "import_alias": "R146",
       "imported_names": null,
-      "line": 27,
+      "line": 29,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8303,7 +8308,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119LiteralPathRound147Exact",
       "import_alias": "R147",
       "imported_names": null,
-      "line": 28,
+      "line": 30,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8375,7 +8380,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Path13PhysicalPeriodicRealizationRound192Exact",
       "import_alias": "R192",
       "imported_names": null,
-      "line": 32,
+      "line": 34,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8433,7 +8438,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact",
       "import_alias": "R158",
       "imported_names": null,
-      "line": 33,
+      "line": 35,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8494,7 +8499,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveCoarseBondSourceRound182Exact",
       "import_alias": "R182",
       "imported_names": null,
-      "line": 34,
+      "line": 36,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8540,7 +8545,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98SelectedPhysicalUnitCarrierRound187Exact",
       "import_alias": "R187",
       "imported_names": null,
-      "line": 36,
+      "line": 38,
       "mapped_declarations": {},
       "open_import": false,
       "status": "unused-import-remove-or-recheck",
@@ -8580,7 +8585,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
       "import_alias": "R208",
       "imported_names": null,
-      "line": 37,
+      "line": 39,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8615,7 +8620,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanTranslatedCenteredEmbeddingRound163Exact",
       "import_alias": "R163",
       "imported_names": null,
-      "line": 46,
+      "line": 48,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -8645,7 +8650,7 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanPeriodicSegmentCommutationRound162Exact",
       "import_alias": "R162",
       "imported_names": null,
-      "line": 47,
+      "line": 49,
       "mapped_declarations": {},
       "open_import": false,
       "status": "mapping-incomplete",
@@ -16482,6 +16487,28 @@
       "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
       "historical_declared_names": [
+        "allSourceDirectionPairsNotRequired",
+        "literalTrajectorySourceIsDirectProducerABI",
+        "postHocSourceMagnitudeEqualityRemoved"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116LiteralTrajectorySourceRound342Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 97,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "allSourceDirectionPairsNotRequired",
+        "literalTrajectorySourceIsDirectProducerABI",
+        "postHocSourceMagnitudeEqualityRemoved"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "historical_declared_names": [
         "Boundary",
         "CMP116MinimalFixedPointDistanceData",
         "PublishedCMP116ToMinimalDistanceData",
@@ -17039,6 +17066,34 @@
         "selectedDifferentiatedTermBelowCanonicalMarkedProduct",
         "stageDifference",
         "transportDerivativeUnchanged"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "historical_declared_names": [
+        "changedStageChoiceCompilerOwned",
+        "fourStageProductCompilerOwned",
+        "outerThreeStagesStillPhysical",
+        "pathDerivativeAttachmentStillPhysical",
+        "selectedTermBoundCompilerOwned",
+        "selectedTermScalarizationStillPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 122,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "changedStageChoiceCompilerOwned",
+        "fourStageProductCompilerOwned",
+        "outerThreeStagesStillPhysical",
+        "pathDerivativeAttachmentStillPhysical",
+        "selectedTermBoundCompilerOwned",
+        "selectedTermScalarizationStillPhysical"
       ],
       "used_names": []
     },
@@ -20468,71 +20523,6 @@
         "stateAtScale",
         "volumeOf",
         "wilsonConnectedCovarianceBelowConnectingShell"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonCMP116ConnectingTailExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonCMP116ConnectingTailExact.agda",
-      "historical_declared_names": [
-        "ConnectingClusterMeetsBothSupports",
-        "WilsonTwoMarkWEXTSource",
-        "absoluteConnectingWeightSumBelowRootedShell",
-        "absoluteConnectingWeightTailStillPhysical",
-        "asWilsonTwoInsertionConnectedShell",
-        "clusterWeight",
-        "connectedCovariance",
-        "connectedCovarianceExpansionExact",
-        "connectingRoot",
-        "contributingClusters",
-        "finalWEXTInequalityStoredAsPrimitive",
-        "finiteTriangleForWilsonClusterSum",
-        "literalRound494WilsonConnectingWeightTailLevel",
-        "literalRound494WilsonTwoMarkExpansionLevel",
-        "physicalDistance",
-        "printedJEqualsWilsonObservableRequired",
-        "round494FiniteTriangleLevel",
-        "round494WEXTCompilerLevel",
-        "scaleOf",
-        "shellData",
-        "stateAtScale",
-        "twoMarkExpansionStillPhysical",
-        "volumeOf",
-        "wilsonConnectedCovarianceBelowRootedShell"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
-      "import_alias": "R494",
-      "imported_names": null,
-      "line": 39,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "absoluteConnectingWeightTailStillPhysical",
-        "finalWEXTInequalityStoredAsPrimitive",
-        "finiteTriangleForWilsonClusterSum",
-        "literalRound494WilsonConnectingWeightTailLevel",
-        "literalRound494WilsonTwoMarkExpansionLevel",
-        "printedJEqualsWilsonObservableRequired",
-        "round494FiniteTriangleLevel",
-        "round494WEXTCompilerLevel",
-        "twoMarkExpansionStillPhysical",
-        "wilsonConnectedCovarianceBelowRootedShell"
-      ],
-      "used_names": [
-        "ConnectingClusterMeetsBothSupports",
-        "WilsonTwoMarkWEXTSource",
-        "absoluteConnectingWeightSumBelowRootedShell",
-        "asWilsonTwoInsertionConnectedShell",
-        "clusterWeight",
-        "connectedCovariance",
-        "connectedCovarianceExpansionExact",
-        "connectingRoot",
-        "contributingClusters",
-        "physicalDistance",
-        "scaleOf",
-        "shellData",
-        "stateAtScale",
-        "volumeOf"
       ]
     },
     {
@@ -25461,120 +25451,6 @@
       ]
     },
     {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact.agda",
-      "historical_declared_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "r278MomentAlgebra",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel",
-        "sourceCalculus"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "import_alias": "R573",
-      "imported_names": null,
-      "line": 31,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel",
-        "sourceCalculus"
-      ],
-      "used_names": [
-        "r278MomentAlgebra"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact.agda",
-      "historical_declared_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "continuumCovariance",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "leftBounded",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "physicalDistance",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "scaleOfCutoff",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "import_alias": "R556",
-      "imported_names": null,
-      "line": 36,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "continuumCovariance",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "leftBounded",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed"
-      ],
-      "used_names": [
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "physicalDistance",
-        "scaleOfCutoff",
-        "shellData",
-        "volumeOfCutoff"
-      ]
-    },
-    {
       "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact.agda",
       "historical_declared_names": [
@@ -25614,57 +25490,6 @@
       ]
     },
     {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact.agda",
-      "historical_declared_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "r278MomentAlgebra",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel",
-        "sourceCalculus"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "import_alias": "R573",
-      "imported_names": null,
-      "line": 42,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel",
-        "sourceCalculus"
-      ],
-      "used_names": [
-        "r278MomentAlgebra"
-      ]
-    },
-    {
       "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedJetLocalizationSourceExact.agda",
       "historical_declared_names": [
@@ -25701,120 +25526,6 @@
       "used_names": [
         "RationalCovarianceContinuityLaws",
         "rationalAbsoluteCovarianceExtension"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedJetLocalizationSourceExact.agda",
-      "historical_declared_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "r278MomentAlgebra",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel",
-        "sourceCalculus"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "import_alias": "R573",
-      "imported_names": null,
-      "line": 32,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel"
-      ],
-      "used_names": [
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "r278MomentAlgebra",
-        "sourceCalculus"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedJetLocalizationSourceExact.agda",
-      "historical_declared_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "continuumCovariance",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "leftBounded",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "physicalDistance",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "scaleOfCutoff",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "import_alias": "R556",
-      "imported_names": null,
-      "line": 33,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "continuumCovariance",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired"
-      ],
-      "used_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "leftBounded",
-        "physicalDistance",
-        "scaleOfCutoff",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
       ]
     },
     {
@@ -25924,120 +25635,6 @@
       ]
     },
     {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedLocalizationSourceExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedLocalizationSourceExact.agda",
-      "historical_declared_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "r278MomentAlgebra",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel",
-        "sourceCalculus"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "import_alias": "R573",
-      "imported_names": null,
-      "line": 35,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel"
-      ],
-      "used_names": [
-        "r278MomentAlgebra",
-        "sourceCalculus"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedLocalizationSourceExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedLocalizationSourceExact.agda",
-      "historical_declared_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "continuumCovariance",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "leftBounded",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "physicalDistance",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "scaleOfCutoff",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "import_alias": "R556",
-      "imported_names": null,
-      "line": 36,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "continuumCovariance",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired"
-      ],
-      "used_names": [
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "leftBounded",
-        "physicalDistance",
-        "scaleOfCutoff",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ]
-    },
-    {
       "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonNativePhysicalMeasureExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonNativePhysicalMeasureExact.agda",
       "historical_declared_names": [
@@ -26121,57 +25718,6 @@
       "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonWEXTTheoremExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonWEXTTheoremExact.agda",
       "historical_declared_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "clusterWeight",
-        "contributingClusters",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "insertionMeaning",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "r278MomentAlgebra",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel",
-        "sourceCalculus"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "import_alias": "R573",
-      "imported_names": null,
-      "line": 25,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "SourceFirstWilsonMixedLogClusterData",
-        "asR551",
-        "genericAbsoluteCovarianceIsR278Magnitude",
-        "literalRound573MagnitudeIsRationalAbsoluteLevel",
-        "literalRound573WilsonMixedLogClusterExpansionLevel",
-        "magnitudeIsRationalAbsolute",
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "round573ConnectedCovarianceSameObjectLevel",
-        "round573MagnitudeBridgeCompilerLevel",
-        "round573PrintedJEqualsWilsonRequired",
-        "round573R278MomentAlgebraCompilerLevel"
-      ],
-      "used_names": [
-        "clusterWeight",
-        "contributingClusters",
-        "insertionMeaning",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "r278MomentAlgebra",
-        "sourceCalculus"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonWEXTTheoremExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonWEXTTheoremExact.agda",
-      "historical_declared_names": [
         "ConnectingClusterMeetsBothSupports",
         "PreferredWilsonMixedLogPhysicalSource",
         "PreferredWilsonWEXTSource",
@@ -26183,8 +25729,6 @@
         "contributingClusters",
         "insertionMeaning",
         "leftBounded",
-        "literalRound576ConnectingWeightTailLevel",
-        "literalRound576WilsonMixedLogClusterExpansionLevel",
         "literalWilsonMixedLogIsConnectedClusterSum",
         "mixedLog",
         "physicalDistance",
@@ -26199,7 +25743,9 @@
         "translatedProductBounded",
         "translatedRightBounded",
         "upperOrderClosed",
-        "volumeOfCutoff"
+        "volumeOfCutoff",
+        "wilsonConnectingWeightTailLevel",
+        "wilsonMixedLogClusterExpansionLevel"
       ],
       "historical_module": "DASHI.Physics.YangMills.YangMillsPreferredWilsonWEXTSourceRound576Exact",
       "import_alias": "R576",
@@ -26210,11 +25756,11 @@
       "status": "mapping-incomplete",
       "unused_historical_names": [
         "asR573",
-        "literalRound576ConnectingWeightTailLevel",
-        "literalRound576WilsonMixedLogClusterExpansionLevel",
         "round576MagnitudeCalibrationPhysicalInputRequired",
         "round576PreferredWEXTCompilerLevel",
-        "round576RationalMagnitudeContinuityLevel"
+        "round576RationalMagnitudeContinuityLevel",
+        "wilsonConnectingWeightTailLevel",
+        "wilsonMixedLogClusterExpansionLevel"
       ],
       "used_names": [
         "ConnectingClusterMeetsBothSupports",
@@ -26252,26 +25798,26 @@
         "asR552",
         "asR556",
         "connectingRoot",
+        "finalShellBoundStoredAsPhysicalInput",
+        "finalWilsonShellCompilerLevel",
         "finiteSelectedCovarianceBelowRootedShell",
         "leftBounded",
-        "literalRound574ConnectingWeightTailLevel",
-        "literalRound574MagnitudeCalibrationLevel",
-        "literalRound574SourceFirstWilsonWEXTCompletionLevel",
-        "literalRound574WilsonMixedLogClusterExpansionLevel",
         "mixedLog",
         "physicalDistance",
-        "round574FinalShellBoundStoredAsPhysicalInput",
-        "round574FinalWilsonShellCompilerLevel",
-        "round574R556AdapterLevel",
         "sameMagnitude",
         "scaleOfCutoff",
         "shellData",
+        "sourceFirstCovarianceAdapterLevel",
+        "sourceFirstWilsonWEXTCompletionLevel",
         "supportDistanceIsEuclideanTime",
         "timeTranslate",
         "translatedProductBounded",
         "translatedRightBounded",
         "upperOrderClosed",
-        "volumeOfCutoff"
+        "volumeOfCutoff",
+        "wilsonConnectingWeightTailLevel",
+        "wilsonMagnitudeCalibrationLevel",
+        "wilsonMixedLogClusterExpansionLevel"
       ],
       "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonWEXTCompletionRound574Exact",
       "import_alias": "R574",
@@ -26284,15 +25830,15 @@
         "SourceFirstWilsonWEXTCompletion",
         "absoluteBound",
         "asR552",
+        "finalShellBoundStoredAsPhysicalInput",
+        "finalWilsonShellCompilerLevel",
         "finiteSelectedCovarianceBelowRootedShell",
-        "literalRound574ConnectingWeightTailLevel",
-        "literalRound574MagnitudeCalibrationLevel",
-        "literalRound574SourceFirstWilsonWEXTCompletionLevel",
-        "literalRound574WilsonMixedLogClusterExpansionLevel",
-        "round574FinalShellBoundStoredAsPhysicalInput",
-        "round574FinalWilsonShellCompilerLevel",
-        "round574R556AdapterLevel",
-        "sameMagnitude"
+        "sameMagnitude",
+        "sourceFirstCovarianceAdapterLevel",
+        "sourceFirstWilsonWEXTCompletionLevel",
+        "wilsonConnectingWeightTailLevel",
+        "wilsonMagnitudeCalibrationLevel",
+        "wilsonMixedLogClusterExpansionLevel"
       ],
       "used_names": [
         "ConnectingClusterMeetsBothSupports",
@@ -26301,69 +25847,6 @@
         "connectingRoot",
         "leftBounded",
         "mixedLog",
-        "physicalDistance",
-        "scaleOfCutoff",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonWEXTTheoremExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonWEXTTheoremExact.agda",
-      "historical_declared_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "continuumCovariance",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "leftBounded",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "physicalDistance",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "scaleOfCutoff",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "import_alias": "R556",
-      "imported_names": null,
-      "line": 28,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "continuumCovariance",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired"
-      ],
-      "used_names": [
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "leftBounded",
         "physicalDistance",
         "scaleOfCutoff",
         "shellData",
@@ -28483,70 +27966,6 @@
       "consumer": "DASHI.Physics.YangMills.BalabanWilsonSourceFirstWEXTMaxCutExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanWilsonSourceFirstWEXTMaxCutExact.agda",
       "historical_declared_names": [
-        "ConnectingClusterMeetsBothSupports",
-        "WilsonTwoMarkWEXTSource",
-        "absoluteConnectingWeightSumBelowRootedShell",
-        "absoluteConnectingWeightTailStillPhysical",
-        "asWilsonTwoInsertionConnectedShell",
-        "clusterWeight",
-        "connectedCovariance",
-        "connectedCovarianceExpansionExact",
-        "connectingRoot",
-        "contributingClusters",
-        "finalWEXTInequalityStoredAsPrimitive",
-        "finiteTriangleForWilsonClusterSum",
-        "literalRound494WilsonConnectingWeightTailLevel",
-        "literalRound494WilsonTwoMarkExpansionLevel",
-        "physicalDistance",
-        "printedJEqualsWilsonObservableRequired",
-        "round494FiniteTriangleLevel",
-        "round494WEXTCompilerLevel",
-        "scaleOf",
-        "shellData",
-        "stateAtScale",
-        "twoMarkExpansionStillPhysical",
-        "volumeOf",
-        "wilsonConnectedCovarianceBelowRootedShell"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
-      "import_alias": "R494",
-      "imported_names": null,
-      "line": 41,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "unused-import-remove-or-recheck",
-      "unused_historical_names": [
-        "ConnectingClusterMeetsBothSupports",
-        "WilsonTwoMarkWEXTSource",
-        "absoluteConnectingWeightSumBelowRootedShell",
-        "absoluteConnectingWeightTailStillPhysical",
-        "asWilsonTwoInsertionConnectedShell",
-        "clusterWeight",
-        "connectedCovariance",
-        "connectedCovarianceExpansionExact",
-        "connectingRoot",
-        "contributingClusters",
-        "finalWEXTInequalityStoredAsPrimitive",
-        "finiteTriangleForWilsonClusterSum",
-        "literalRound494WilsonConnectingWeightTailLevel",
-        "literalRound494WilsonTwoMarkExpansionLevel",
-        "physicalDistance",
-        "printedJEqualsWilsonObservableRequired",
-        "round494FiniteTriangleLevel",
-        "round494WEXTCompilerLevel",
-        "scaleOf",
-        "shellData",
-        "stateAtScale",
-        "twoMarkExpansionStillPhysical",
-        "volumeOf",
-        "wilsonConnectedCovarianceBelowRootedShell"
-      ],
-      "used_names": []
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.BalabanWilsonSourceFirstWEXTMaxCutExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanWilsonSourceFirstWEXTMaxCutExact.agda",
-      "historical_declared_names": [
         "WilsonTwoInsertionConnectedShell",
         "asR274TwoSourceConnectedRootedShellData",
         "cmp119122LiterallyProveWilsonLoopExpectationLocalization",
@@ -28607,6 +28026,89 @@
       "used_names": [
         "round491R274CompilerReuseLevel"
       ]
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanWilsonWEXTMaxCutExact.agda",
+      "historical_declared_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "asR274TwoSourceConnectedRootedShellData",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalization",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalizationIsFalse",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWork",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWorkIsTrue",
+        "connectedCovarianceMagnitude",
+        "connectingClusterMeetsBothWilsonSupports",
+        "connectingRoot",
+        "freshDownstreamGeometricDecayCompilerRequired",
+        "freshDownstreamGeometricDecayCompilerRequiredIsFalse",
+        "observableEqualsPrintedBalabanJRequired",
+        "observableEqualsPrintedBalabanJRequiredIsFalse",
+        "physicalDistance",
+        "round491ConnectingClusterGeometryLevel",
+        "round491R274CompilerReuseLevel",
+        "round491SourceBoundaryLevel",
+        "round491WilsonTwoInsertionConnectedShellLevel",
+        "scaleOf",
+        "shellData",
+        "stateAtScale",
+        "volumeOf",
+        "wilsonConnectedCovarianceBelowConnectingShell",
+        "wilsonCorrelationDecayTrajectory"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonTwoInsertionConnectedShellRound491Exact",
+      "import_alias": "R491",
+      "imported_names": null,
+      "line": 31,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "mapping-incomplete",
+      "unused_historical_names": [
+        "asR274TwoSourceConnectedRootedShellData",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalization",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalizationIsFalse",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWork",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWorkIsTrue",
+        "freshDownstreamGeometricDecayCompilerRequired",
+        "freshDownstreamGeometricDecayCompilerRequiredIsFalse",
+        "observableEqualsPrintedBalabanJRequired",
+        "observableEqualsPrintedBalabanJRequiredIsFalse",
+        "round491ConnectingClusterGeometryLevel",
+        "round491R274CompilerReuseLevel",
+        "round491SourceBoundaryLevel",
+        "round491WilsonTwoInsertionConnectedShellLevel",
+        "wilsonCorrelationDecayTrajectory"
+      ],
+      "used_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "connectedCovarianceMagnitude",
+        "connectingClusterMeetsBothWilsonSupports",
+        "connectingRoot",
+        "physicalDistance",
+        "scaleOf",
+        "shellData",
+        "stateAtScale",
+        "volumeOf",
+        "wilsonConnectedCovarianceBelowConnectingShell"
+      ]
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "inventoryCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayTerminalContractSemanticMaxCutRound506Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 1,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "inventoryCompilerMachineChecked"
+      ],
+      "used_names": []
     },
     {
       "consumer": "DASHI.Physics.YangMills.Everything",
@@ -28678,6 +28180,28 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "assemblyCompilerMachineChecked",
+        "bosonicAuthorityStandard",
+        "euclideanAuthorityStandard"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSMaxCutRound505Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 3,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "assemblyCompilerMachineChecked",
+        "bosonicAuthorityStandard",
+        "euclideanAuthorityStandard"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "literalRound505BosonicSameObjectAttachmentLevel",
         "literalRound505EuclideanSameObjectAttachmentLevel",
         "literalRound505WilsonRPSameObjectAttachmentLevel",
@@ -28708,6 +28232,24 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "sameFamilyCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClaySourceNativeA3MaxCutRound504Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 5,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "sameFamilyCompilerMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "literalRound504FiniteFamilyContinuumLimitLevel",
         "literalRound504LiteralSchwingerBelongsLevel",
         "literalRound504SourceOSIsLiteralSchwingerLevel",
@@ -28727,6 +28269,24 @@
         "literalRound504SourceOSIsLiteralSchwingerLevel",
         "literalRound504StressDensityIsLiteralFiniteMeasureLevel",
         "round504SameFamilyRecoveryCompilerLevel"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "semanticCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayMassGapSemanticMaxCutRound503Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 7,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "semanticCompilerMachineChecked"
       ],
       "used_names": []
     },
@@ -28762,6 +28322,24 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "round77CompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayNontrivialitySemanticMaxCutRound502Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 9,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "round77CompilerMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "literalRound502WitnessIsLiteralNontrivialityLevel",
         "literalRound502WitnessPreservedInLiteralLimitLevel",
         "round502GaussianWardGapCompilerLevel"
@@ -28784,6 +28362,24 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "transportCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedOSExtensionalityMaxCutRound501Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 11,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "transportCompilerMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "literalRound501GrowthExtensionalityLevel",
         "literalRound501RegularityExtensionalityLevel",
         "round501RepresentedOSTransportCompilerLevel"
@@ -28799,6 +28395,24 @@
         "literalRound501GrowthExtensionalityLevel",
         "literalRound501RegularityExtensionalityLevel",
         "round501RepresentedOSTransportCompilerLevel"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "compilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayMomentOS05MaxCutRound500Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 13,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "compilerMachineChecked"
       ],
       "used_names": []
     },
@@ -28856,6 +28470,28 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "finitePremeasureAssemblyMachineChecked",
+        "physicalRepresentationCompilerMachineChecked",
+        "projectivePremeasureAssemblyMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsPhysicalCylinderRepresentationRound499Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 15,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "finitePremeasureAssemblyMachineChecked",
+        "physicalRepresentationCompilerMachineChecked",
+        "projectivePremeasureAssemblyMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "PhysicalCylinderRepresentationInputs",
         "asCylinderRepresentationInputs",
         "asSourceLimitRepresentation",
@@ -28897,6 +28533,26 @@
         "round499ProjectivePremeasureAssemblyLevel",
         "selectedIndex",
         "sourceExpectationIsExtendedIntegral"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "finitePremeasureCompilerMachineChecked",
+        "projectivePremeasureCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsCylinderPremeasureFromFiniteExpectationRound498Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 17,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "finitePremeasureCompilerMachineChecked",
+        "projectivePremeasureCompilerMachineChecked"
       ],
       "used_names": []
     },
@@ -28958,6 +28614,28 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "compilerMachineChecked",
+        "independentRepresentedSemanticWeldPruned",
+        "sourceNativeTargetsRepresentedConstruction"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedSourceNativeA3Round497Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 19,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "compilerMachineChecked",
+        "independentRepresentedSemanticWeldPruned",
+        "sourceNativeTargetsRepresentedConstruction"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "literalRound497RepresentedA3SourceLevel",
         "representedA3FromSourceNativeRecovery",
         "representedA3IndependentSemanticWeldRequired",
@@ -28977,6 +28655,40 @@
         "representedA3IndependentSemanticWeldRequired",
         "round497RepresentedSourceNativeA3CompilerLevel",
         "sourceNativeRecoveryCanTargetRepresentedConstructionDirectly"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "coercivityFallbackPruned",
+        "constructorEqualitiesPruned",
+        "noClayCompletionClaim",
+        "printedJWilsonEqualityPruned",
+        "projectiveFallbackPruned",
+        "residualBoardCompilerMachineChecked",
+        "residualLeafCountIsSixtyEight",
+        "su2GenericPremisePruned",
+        "wholeMeasureEqualityPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 21,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "coercivityFallbackPruned",
+        "constructorEqualitiesPruned",
+        "noClayCompletionClaim",
+        "printedJWilsonEqualityPruned",
+        "projectiveFallbackPruned",
+        "residualBoardCompilerMachineChecked",
+        "residualLeafCountIsSixtyEight",
+        "su2GenericPremisePruned",
+        "wholeMeasureEqualityPruned"
       ],
       "used_names": []
     },
@@ -29200,6 +28912,32 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "coerciveFallbackPruned",
+        "compilerMachineChecked",
+        "noClayCompletionClaim",
+        "positiveGapTokenPruned",
+        "projectiveFallbackPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayGoal1MaximumCutRound485Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 23,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "coerciveFallbackPruned",
+        "compilerMachineChecked",
+        "noClayCompletionClaim",
+        "positiveGapTokenPruned",
+        "projectiveFallbackPruned"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "a1CurrentStepBetaSourceLevel",
         "a2GeneratedHistoryShellIsCMP116BetaMarkLevel",
         "a3CaratheodoryExtensionLevel",
@@ -29324,6 +29062,34 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "caratheodoryStandard",
+        "compilerMachineChecked",
+        "continuityAtEmptyIsRealPayment",
+        "expectationIdentificationStillRequired",
+        "extensionIsNotYMPhysics",
+        "finiteConsistencyNotSigmaAdditivity"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsCylinderMeasureRepresentationMaxCutRound495Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 25,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "caratheodoryStandard",
+        "compilerMachineChecked",
+        "continuityAtEmptyIsRealPayment",
+        "expectationIdentificationStillRequired",
+        "extensionIsNotYMPhysics",
+        "finiteConsistencyNotSigmaAdditivity"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "ContinuityAtEmpty",
         "ConvergesMass",
         "CylinderProbabilityPremeasure",
@@ -29422,63 +29188,49 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
-        "ConnectingClusterMeetsBothSupports",
-        "WilsonTwoMarkWEXTSource",
-        "absoluteConnectingWeightSumBelowRootedShell",
-        "absoluteConnectingWeightTailStillPhysical",
-        "asWilsonTwoInsertionConnectedShell",
-        "clusterWeight",
-        "connectedCovariance",
-        "connectedCovarianceExpansionExact",
-        "connectingRoot",
-        "contributingClusters",
-        "finalWEXTInequalityStoredAsPrimitive",
-        "finiteTriangleForWilsonClusterSum",
-        "literalRound494WilsonConnectingWeightTailLevel",
-        "literalRound494WilsonTwoMarkExpansionLevel",
-        "physicalDistance",
-        "printedJEqualsWilsonObservableRequired",
-        "round494FiniteTriangleLevel",
-        "round494WEXTCompilerLevel",
-        "scaleOf",
-        "shellData",
-        "stateAtScale",
-        "twoMarkExpansionStillPhysical",
-        "volumeOf",
-        "wilsonConnectedCovarianceBelowRootedShell"
+        "compilerMachineChecked",
+        "finalWEXTNotPrimitive",
+        "noPrintedJWilsonEquality",
+        "triangleMachineChecked",
+        "twoMarkExpansionPhysical",
+        "weightTailPhysical"
       ],
-      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Validation",
       "import_alias": null,
       "imported_names": null,
-      "line": 28,
+      "line": 27,
       "mapped_declarations": {},
       "open_import": false,
       "status": "unused-import-remove-or-recheck",
       "unused_historical_names": [
-        "ConnectingClusterMeetsBothSupports",
-        "WilsonTwoMarkWEXTSource",
-        "absoluteConnectingWeightSumBelowRootedShell",
-        "absoluteConnectingWeightTailStillPhysical",
-        "asWilsonTwoInsertionConnectedShell",
-        "clusterWeight",
-        "connectedCovariance",
-        "connectedCovarianceExpansionExact",
-        "connectingRoot",
-        "contributingClusters",
-        "finalWEXTInequalityStoredAsPrimitive",
-        "finiteTriangleForWilsonClusterSum",
-        "literalRound494WilsonConnectingWeightTailLevel",
-        "literalRound494WilsonTwoMarkExpansionLevel",
-        "physicalDistance",
-        "printedJEqualsWilsonObservableRequired",
-        "round494FiniteTriangleLevel",
-        "round494WEXTCompilerLevel",
-        "scaleOf",
-        "shellData",
-        "stateAtScale",
-        "twoMarkExpansionStillPhysical",
-        "volumeOf",
-        "wilsonConnectedCovarianceBelowRootedShell"
+        "compilerMachineChecked",
+        "finalWEXTNotPrimitive",
+        "noPrintedJWilsonEquality",
+        "triangleMachineChecked",
+        "twoMarkExpansionPhysical",
+        "weightTailPhysical"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "bareFunctionalTerminalPruned",
+        "compilerMachineChecked",
+        "independentContinuumSchwingerPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedTerminalRound484Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 29,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "bareFunctionalTerminalPruned",
+        "compilerMachineChecked",
+        "independentContinuumSchwingerPruned"
       ],
       "used_names": []
     },
@@ -29509,6 +29261,28 @@
         "representedConstruction",
         "round484RepresentedTerminalCompilerLevel",
         "terminal"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "compilerMachineChecked",
+        "continuumNotIndependent",
+        "schwingerNotIndependent"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedLiteralConstructionRound483Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 31,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "compilerMachineChecked",
+        "continuumNotIndependent",
+        "schwingerNotIndependent"
       ],
       "used_names": []
     },
@@ -29574,6 +29348,28 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "compilerMachineChecked",
+        "noNewMomentEstimate",
+        "noWholeMeasureEquality"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedOS05Round481Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 33,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "compilerMachineChecked",
+        "noNewMomentEstimate",
+        "noWholeMeasureEquality"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "ExpectationFunctional",
         "ExtensionalPredicate",
         "RepresentedOS05",
@@ -29620,6 +29416,28 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "compilerMachineChecked",
+        "noFunctionalPromotion",
+        "noIndependentSchwingerChoice"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedA3Round480Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 35,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "compilerMachineChecked",
+        "noFunctionalPromotion",
+        "noIndependentSchwingerChoice"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "RepresentedA3At",
         "continuumExpectationIsRepresentedIntegral",
         "continuumMeasureAt",
@@ -29651,6 +29469,86 @@
         "represented",
         "round480RepresentedA3CompilerLevel",
         "schwingerAt"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "compilerMachineChecked",
+        "genericMayValidateAtSU2",
+        "singleGroupDoesNotPromote",
+        "su2NotGenericPremise"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClaySU2ValidationFirewallRound478Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 37,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "compilerMachineChecked",
+        "genericMayValidateAtSU2",
+        "singleGroupDoesNotPromote",
+        "su2NotGenericPremise"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "GenericPayment",
+        "ValidationAt",
+        "genericConstructionMayBeValidatedAtSU2",
+        "instantiateGeneric",
+        "round478ValidationFirewallCompilerLevel",
+        "singleGroupValidationPromotesToAllCompactSimpleGroups",
+        "su2ValidationRequiredForGenericConstruction"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClaySU2ValidationFirewallRound478Exact",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 38,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "GenericPayment",
+        "ValidationAt",
+        "genericConstructionMayBeValidatedAtSU2",
+        "instantiateGeneric",
+        "round478ValidationFirewallCompilerLevel",
+        "singleGroupValidationPromotesToAllCompactSimpleGroups",
+        "su2ValidationRequiredForGenericConstruction"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "externalQuantifier",
+        "fixedGroupCompilerMachineChecked",
+        "groupConstantsAllowed",
+        "noAcrossGroupConstant",
+        "postHocGroupWeldPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayFixedGroupMaxCutRound477Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 39,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "externalQuantifier",
+        "fixedGroupCompilerMachineChecked",
+        "groupConstantsAllowed",
+        "noAcrossGroupConstant",
+        "postHocGroupWeldPruned"
       ],
       "used_names": []
     },
@@ -29711,6 +29609,32 @@
         "schwinger",
         "specializeAt",
         "vacuum"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "expectationConstructionIsDefinitional",
+        "functionalAloneIsNotMeasure",
+        "postHocWeldPruned",
+        "representationFirstCompilerMachineChecked",
+        "schwingerConstructionIsDefinitional"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedContinuumRound476Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 41,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "expectationConstructionIsDefinitional",
+        "functionalAloneIsNotMeasure",
+        "postHocWeldPruned",
+        "representationFirstCompilerMachineChecked",
+        "schwingerConstructionIsDefinitional"
       ],
       "used_names": []
     },
@@ -33278,6 +33202,26 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "noSecondDecayInequality",
+        "r415ToBEnvCompilerIsMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116SelectedMarkedExpansionScaleCalibrationRound416Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 240,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "noSecondDecayInequality",
+        "r415ToBEnvCompilerIsMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "R406CanonicalR410Refinement",
         "R406ToR415GeometryAndCounting",
         "amplitudeSumBelowSourceAmplitude",
@@ -33334,6 +33278,26 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "duplicateLiteralExpansionFieldsPruned",
+        "r406ReuseCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116R406ToSelectedMarkedExpansionRound417Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 242,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "duplicateLiteralExpansionFieldsPruned",
+        "r406ReuseCompilerMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "R406SharedMarkedGeometricAttachment",
         "boundaryBelowShared",
         "embedQ",
@@ -33373,6 +33337,26 @@
         "selectedVolume",
         "shared",
         "transported"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "perDomainAmplitudeNotMandatory",
+        "r406SharedMarkedCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116R406SharedMarkedGeometricRound418Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 244,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "perDomainAmplitudeNotMandatory",
+        "r406SharedMarkedCompilerMachineChecked"
       ],
       "used_names": []
     },
@@ -33422,6 +33406,26 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "canonicalSharedShellCompilerMachineChecked",
+        "postHocBShellEqualityPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalSharedShellR406Round419Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 246,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "canonicalSharedShellCompilerMachineChecked",
+        "postHocBShellEqualityPruned"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "CanonicalR406MixedLogAttachment",
         "embeddedEquality",
         "finiteSelectedCovarianceMagnitudeBelowSharedMarkedGeometricHalf",
@@ -33447,6 +33451,26 @@
         "round420R406MixedLogCompilerLevel",
         "round420SelectedBoundaryMixedLogIdentificationLevel",
         "selectedBoundaryMagnitudeIsLiteralMixedLogMagnitude"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "noAdditionalCovarianceTheorem",
+        "r406MixedLogCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalR406MixedLogRound420Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 248,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "noAdditionalCovarianceTheorem",
+        "r406MixedLogCompilerMachineChecked"
       ],
       "used_names": []
     },
@@ -33554,6 +33578,38 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "independentPhysicalCoordinateWeldsPruned",
+        "literalChargeGeometryRemainsPhysical",
+        "noAdditionalDecayTheorem",
+        "outerFiniteSummationCompilerOwned",
+        "physicalCanonicalR406CompilerMachineChecked",
+        "pointwiseMarkedResidualFactorizationCompilerOwned",
+        "residualCMP116SummabilityCompilerOwned",
+        "selectedCMP116ResidualCarrierAttachmentRemainsPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116PhysicalCanonicalR406Round421Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 250,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "independentPhysicalCoordinateWeldsPruned",
+        "literalChargeGeometryRemainsPhysical",
+        "noAdditionalDecayTheorem",
+        "outerFiniteSummationCompilerOwned",
+        "physicalCanonicalR406CompilerMachineChecked",
+        "pointwiseMarkedResidualFactorizationCompilerOwned",
+        "residualCMP116SummabilityCompilerOwned",
+        "selectedCMP116ResidualCarrierAttachmentRemainsPhysical"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "R413TermwiseR406Attachment",
         "asR417Refinement",
         "round422IndependentR410ReplayRequired",
@@ -33585,6 +33641,26 @@
         "selectedR410Term",
         "selectedScalarization",
         "sourceReplay"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "independentR410ReplayPruned",
+        "r413ToR406RefinementMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116R413ToR406RefinementRound422Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 252,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "independentR410ReplayPruned",
+        "r413ToR406RefinementMachineChecked"
       ],
       "used_names": []
     },
@@ -33674,6 +33750,26 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "externalMarkResidualSummationMachineChecked",
+        "freshOuterFiniteSumTheoremPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116ExternalMarkResidualSummationRound423Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 254,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "externalMarkResidualSummationMachineChecked",
+        "freshOuterFiniteSumTheoremPruned"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "SelectedR406ChargedLocalisationAttachment",
         "background",
         "composedBound",
@@ -33729,6 +33825,28 @@
         "sourceWeight",
         "sumMapExact",
         "sumPointwiseExact"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "existingCMP116SummabilityImported",
+        "finiteCarrierTransportMachineChecked",
+        "freshResidualSummabilityTheoremPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116SelectedR406ChargedLocalisationRound424Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 256,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "existingCMP116SummabilityImported",
+        "finiteCarrierTransportMachineChecked",
+        "freshResidualSummabilityTheoremPruned"
       ],
       "used_names": []
     },
@@ -33818,6 +33936,28 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "independentOSFamilyForP3Pruned",
+        "sameFamilyContinuumRecoveryCompilerMachineChecked",
+        "separateP2ContinuumMeasurePruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SameFamilyContinuumRecoveryRound425Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 258,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "independentOSFamilyForP3Pruned",
+        "sameFamilyContinuumRecoveryCompilerMachineChecked",
+        "separateP2ContinuumMeasurePruned"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "SelectedReconstructionAuthority",
         "quantitativeSameFamilyRecovery",
         "reconstruct",
@@ -33847,6 +33987,28 @@
         "round426SeparateContinuumMeasureForP2AndOSRequired",
         "selectedContinuumClosure",
         "selectedSequentialConvergence"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "sameFamilyRecoveryCompilerMachineChecked",
+        "selectedClosureCompilerMachineChecked",
+        "separateP2AndOSMeasurePruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5QuantitativeSameFamilyRecoveryRound426Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 260,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "sameFamilyRecoveryCompilerMachineChecked",
+        "selectedClosureCompilerMachineChecked",
+        "separateP2AndOSMeasurePruned"
       ],
       "used_names": []
     },
@@ -33893,6 +34055,26 @@
         "round427EveryExtractedClusterPointIsContinuumLevel",
         "round427EveryLiteralSubsequenceTightLevel",
         "round427IndependentFullSequenceConvergenceInputRequired"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "diagonalCompactUniqueCompilerMachineChecked",
+        "fullSequenceConvergenceInputPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5DiagonalCompactUniqueRound427Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 262,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "diagonalCompactUniqueCompilerMachineChecked",
+        "fullSequenceConvergenceInputPruned"
       ],
       "used_names": []
     },
@@ -33986,6 +34168,38 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "clusteringNotRequiredForCoreRecovery",
+        "gramMeasureWeldCompilerMachineChecked",
+        "independentGramMeasurePaymentPruned",
+        "literalSubsequenceTightnessCompilerOwned",
+        "measureConvergenceCompilerMachineChecked",
+        "preferredSameFamilyMeasureCompilerMachineChecked",
+        "selectedDiagonalTightnessRemainsPhysical",
+        "uniqueClusterPointCompilerOwned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5PreferredSameFamilyMeasureRecoveryRound428Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 264,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "clusteringNotRequiredForCoreRecovery",
+        "gramMeasureWeldCompilerMachineChecked",
+        "independentGramMeasurePaymentPruned",
+        "literalSubsequenceTightnessCompilerOwned",
+        "measureConvergenceCompilerMachineChecked",
+        "preferredSameFamilyMeasureCompilerMachineChecked",
+        "selectedDiagonalTightnessRemainsPhysical",
+        "uniqueClusterPointCompilerOwned"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "Clustered",
         "CoreClusteringAttachment",
         "clusteringCutset",
@@ -34015,6 +34229,28 @@
         "round429IndependentH2ClusteringInputRequired",
         "selectedBoundMeansCoreClustered",
         "selectedContinuumClustering"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "clusteringAttachmentCompilerMachineChecked",
+        "coreConstructionDoesNotRequireClustering",
+        "independentH2ClusteringPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5CoreClusteringAttachmentRound429Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 266,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "clusteringAttachmentCompilerMachineChecked",
+        "coreConstructionDoesNotRequireClustering",
+        "independentH2ClusteringPruned"
       ],
       "used_names": []
     },
@@ -34094,6 +34330,28 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "clusterPointEqualityCompilerMachineChecked",
+        "clusterPointUniquenessCompilerMachineChecked",
+        "independentClusterPointEqualityPruned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5ClusterPointUniquenessRound430Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 268,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "clusterPointEqualityCompilerMachineChecked",
+        "clusterPointUniquenessCompilerMachineChecked",
+        "independentClusterPointEqualityPruned"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "SelectedDiagonalTightnessInputs",
         "TightMeasureSequence",
         "TightnessSubsequenceAuthority",
@@ -34136,6 +34394,26 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "everySubsequenceTightInputPruned",
+        "subsequenceTightnessCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SelectedDiagonalTightnessRound431Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 270,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "everySubsequenceTightInputPruned",
+        "subsequenceTightnessCompilerMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "momentContainmentToSelectedDiagonalTightness",
         "round432IndependentSelectedDiagonalTightnessTheoremRequired",
         "round432MomentToDiagonalTightnessCompilerLevel",
@@ -34155,6 +34433,26 @@
         "round432MomentToDiagonalTightnessCompilerLevel",
         "round432PhysicalMomentCompactContainmentLevel",
         "round432TypedMomentInequalityReuseLevel"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "independentDiagonalTightnessPruned",
+        "momentToDiagonalTightnessCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5MomentToSelectedDiagonalTightnessRound432Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 272,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "independentDiagonalTightnessPruned",
+        "momentToDiagonalTightnessCompilerMachineChecked"
       ],
       "used_names": []
     },
@@ -34189,6 +34487,28 @@
         "round433PointwiseCoercivityLevel",
         "round433PointwiseNonnegativityLevel",
         "round433SelectedExpectationMarkovSemanticsLevel"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "independentTightnessTheoremPruned",
+        "path4ToDiagonalTightnessCompilerMachineChecked",
+        "pointwiseCoercivityCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5Path4ToSelectedDiagonalTightnessRound433Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 274,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "independentTightnessTheoremPruned",
+        "path4ToDiagonalTightnessCompilerMachineChecked",
+        "pointwiseCoercivityCompilerMachineChecked"
       ],
       "used_names": []
     },
@@ -34240,6 +34560,28 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "globalContainmentCompactnessCompilerMachineChecked",
+        "independentTightnessTheoremPruned",
+        "selectedDiagonalTightnessCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5GlobalContainmentCompactnessRound434Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 276,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "globalContainmentCompactnessCompilerMachineChecked",
+        "independentTightnessTheoremPruned",
+        "selectedDiagonalTightnessCompilerMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "r415SelectedExpansionBuildsContinuumPhysicalClustering",
         "r415ToContinuumPhysicalClusteringCompilerLevel"
       ],
@@ -34253,6 +34595,24 @@
       "unused_historical_names": [
         "r415SelectedExpansionBuildsContinuumPhysicalClustering",
         "r415ToContinuumPhysicalClusteringCompilerLevel"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "r415ToContinuumCompilerIsMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealR415ClusteringValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 278,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "r415ToContinuumCompilerIsMachineChecked"
       ],
       "used_names": []
     },
@@ -37802,6 +38162,36 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "historical_declared_names": [
+        "historicalSelectedJMinCutIsNotMandatory",
+        "maxCutDoesNotManufactureClosure",
+        "parallelPhysicalCutIsPreserved",
+        "preferredPolicyIsMaxCut",
+        "printedJMisidentificationRemainsBlocked",
+        "sameHamiltonianPaymentCannotBeDropped",
+        "wilsonExtensionPaymentCannotBeDropped"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayCanonicalBMaxCutRound493Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 385,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "historicalSelectedJMinCutIsNotMandatory",
+        "maxCutDoesNotManufactureClosure",
+        "parallelPhysicalCutIsPreserved",
+        "preferredPolicyIsMaxCut",
+        "printedJMisidentificationRemainsBlocked",
+        "sameHamiltonianPaymentCannotBeDropped",
+        "wilsonExtensionPaymentCannotBeDropped"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
         "SelectedT5WeakTopologyMeaning",
         "asR430DeterminingExpectationAuthority",
         "boundedExpectationsDetermineMeasures",
@@ -37839,6 +38229,28 @@
         "scalarAuthority",
         "scalarConvergenceRestrictsToSubsequence",
         "selectedMeasureConvergence"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "determiningAuthorityCompilerMachineChecked",
+        "independentClusterAgreementPruned",
+        "selectedWeakTopologyCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SelectedWeakTopologyMeaningRound435Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 387,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "determiningAuthorityCompilerMachineChecked",
+        "independentClusterAgreementPruned",
+        "selectedWeakTopologyCompilerMachineChecked"
       ],
       "used_names": []
     },
@@ -37885,6 +38297,28 @@
         "selectedPhysicalTightness",
         "selectedTightness",
         "weakTopologyMeaning"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "clusterPointEqualityCompilerOwned",
+        "independentUniquenessPruned",
+        "preferredCompactnessCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5GlobalContainmentWeakTopologyRound436Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 389,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "clusterPointEqualityCompilerOwned",
+        "independentUniquenessPruned",
+        "preferredCompactnessCompilerMachineChecked"
       ],
       "used_names": []
     },
@@ -37963,6 +38397,32 @@
       "used_names": []
     },
     {
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "historical_declared_names": [
+        "clusteringNotRequiredForPreGapCore",
+        "fullMeasureConvergenceCompilerMachineChecked",
+        "independentMeasurePropertyClosuresPruned",
+        "preGapContinuumCoreCompilerMachineChecked",
+        "weakMeasurePropertyCompilerMachineChecked"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5WeakMeasureSemanticsRound437Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 391,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "clusteringNotRequiredForPreGapCore",
+        "fullMeasureConvergenceCompilerMachineChecked",
+        "independentMeasurePropertyClosuresPruned",
+        "preGapContinuumCoreCompilerMachineChecked",
+        "weakMeasurePropertyCompilerMachineChecked"
+      ],
+      "used_names": []
+    },
+    {
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "historical_declared_names": [
@@ -38003,6 +38463,30 @@
         "right",
         "selectedMarkedDecayRequiresIndependentF1Payment",
         "selectedMarkedDecayRequiresIndependentF1PaymentIsFalse"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
+        "noKernelReceiptMeansAdapterMetadataStaysConditional",
+        "r295AlreadyBuildsMarkedResponse",
+        "r295AlreadyBuildsSeparationDecayProducer",
+        "selectedMarkedDecayIsNotNewF1Leaf"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YMClayR295MarkedSourceAdapterValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 13,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "noKernelReceiptMeansAdapterMetadataStaysConditional",
+        "r295AlreadyBuildsMarkedResponse",
+        "r295AlreadyBuildsSeparationDecayProducer",
+        "selectedMarkedDecayIsNotNewF1Leaf"
       ],
       "used_names": []
     },
@@ -38058,6 +38542,32 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "historical_declared_names": [
+        "carrierEqualityNotIndependent",
+        "operationWeldCompilerOwned",
+        "physicalResidueIsR315Presentation",
+        "promotionFailClosed",
+        "r295R296CompilerOwned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YMClayF1WilsonR295SameObjectWeldValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 16,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "carrierEqualityNotIndependent",
+        "operationWeldCompilerOwned",
+        "physicalResidueIsR315Presentation",
+        "promotionFailClosed",
+        "r295R296CompilerOwned"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
         "PhysicalOperatorTrajectoryIsR129CompositeRG",
         "R129CompositeOperatorAttachment",
         "arbitraryCompositeOperatorTransportSufficesForLevel2D2",
@@ -38098,6 +38608,28 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "historical_declared_names": [
+        "arbitraryTransportDoesNotSuffice",
+        "promotionFailClosed",
+        "sameFamilyAttachmentStillPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YMClayLevel2R129CompositeOperatorAttachmentValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 51,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "arbitraryTransportDoesNotSuffice",
+        "promotionFailClosed",
+        "sameFamilyAttachmentStillPhysical"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
         "R129LiteralOPECoefficientWeld",
         "clayPromotion",
         "clayPromotionIsFalse",
@@ -38131,6 +38663,28 @@
         "r129SameFamilyOperatorAttachmentStillPhysical",
         "r129SameFamilyOperatorAttachmentStillPhysicalIsTrue",
         "sameFamilyOperator"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
+        "noParallelCompositeTheory",
+        "promotionFailClosed",
+        "sameFamilyAttachmentStillPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.YMClayLevel2R129LiteralOPECoefficientWeldValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 53,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "noParallelCompositeTheory",
+        "promotionFailClosed",
+        "sameFamilyAttachmentStillPhysical"
       ],
       "used_names": []
     },
@@ -38272,6 +38826,28 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "historical_declared_names": [
+        "literalRound214ActionEvaluationRemainsPhysical",
+        "round214ActionEvaluationCompilerOwned",
+        "selectedActionSameObjectCompilerOwned"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Round214ActionEvaluationValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 193,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "literalRound214ActionEvaluationRemainsPhysical",
+        "round214ActionEvaluationCompilerOwned",
+        "selectedActionSameObjectCompilerOwned"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
         "CMP119Round214BackedPhysicalEffectiveAction",
         "Traversal",
         "actionBackend",
@@ -38332,6 +38908,36 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "historical_declared_names": [
+        "operationActionRound214ExponentialRemainsPhysical",
+        "positiveSupportRemainsPhysical",
+        "realNegativeLogBackendRemainsPhysical",
+        "round214BackedActionEvaluationCompilerOwned",
+        "round214BackedGeneratedActionCompilerOwned",
+        "selectedRound214ActionGeneratedRemainsPhysical",
+        "slowFieldBackgroundAdapterRemainsPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP119Round214BackedPhysicalEffectiveActionValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 195,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "operationActionRound214ExponentialRemainsPhysical",
+        "positiveSupportRemainsPhysical",
+        "realNegativeLogBackendRemainsPhysical",
+        "round214BackedActionEvaluationCompilerOwned",
+        "round214BackedGeneratedActionCompilerOwned",
+        "selectedRound214ActionGeneratedRemainsPhysical",
+        "slowFieldBackgroundAdapterRemainsPhysical"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
         "BetaDrivenCMP119Round214GeneratedActionFiniteVolumeInputs",
         "asPreviousGeneratedActionFiniteVolumeInputs",
         "betaDrivenRound214GeneratedActionRound283CompilerLevel",
@@ -38364,6 +38970,28 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "historical_declared_names": [
+        "round283CompilerOwned",
+        "selectedProbabilityCompilerOwned",
+        "t5ExpectationSameObjectRemainsPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Round214GeneratedActionFiniteVolumeValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 197,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "round283CompilerOwned",
+        "selectedProbabilityCompilerOwned",
+        "t5ExpectationSameObjectRemainsPhysical"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
         "Path4BetaDrivenCMP119Round214GeneratedActionFiniteSemanticsInputs",
         "compilePath4BetaDrivenCMP119Round214GeneratedActionFiniteProbabilitySemantics",
         "observableValueIsApplication",
@@ -38387,6 +39015,28 @@
         "path4BetaDrivenCMP119Round214GeneratedActionFiniteSemanticsCompilerLevel",
         "path4BetaDrivenCMP119Round214GeneratedActionObservableEvaluationLevel",
         "selectedPath4ExpectationIsBetaDrivenCMP119Round214GeneratedActionIntegral"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
+        "path4ExpectationIntegralCompilerOwned",
+        "path4FiniteCompilerOwned",
+        "path4ObservableEvaluationRemainsPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5Path4BetaDrivenCMP119Round214GeneratedActionFiniteSemanticsValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 199,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "path4ExpectationIntegralCompilerOwned",
+        "path4FiniteCompilerOwned",
+        "path4ObservableEvaluationRemainsPhysical"
       ],
       "used_names": []
     },
@@ -38464,6 +39114,36 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "historical_declared_names": [
+        "backgroundAdapterRemainsPhysical",
+        "embeddingInjectivityRemainsFoundational",
+        "physicalTAssemblyCompilerOwned",
+        "physicalTCompilerOwned",
+        "positiveSupportRemainsPhysical",
+        "round214ExponentialPhysicalTRemainsPhysical",
+        "sourceExponentialMeaningRemainsPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP119Round214ExponentialPhysicalTBridgeValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 201,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "backgroundAdapterRemainsPhysical",
+        "embeddingInjectivityRemainsFoundational",
+        "physicalTAssemblyCompilerOwned",
+        "physicalTCompilerOwned",
+        "positiveSupportRemainsPhysical",
+        "round214ExponentialPhysicalTRemainsPhysical",
+        "sourceExponentialMeaningRemainsPhysical"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
         "BetaDrivenCMP119Round214ExponentialFiniteVolumeInputs",
         "asPreviousFiniteVolumeInputs",
         "betaDrivenRound214ExponentialRound283CompilerLevel",
@@ -38496,6 +39176,28 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "historical_declared_names": [
+        "round283CompilerOwned",
+        "selectedProbabilityCompilerOwned",
+        "t5ExpectationSameObjectRemainsPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Round214ExponentialFiniteVolumeValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 203,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "round283CompilerOwned",
+        "selectedProbabilityCompilerOwned",
+        "t5ExpectationSameObjectRemainsPhysical"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
         "Path4BetaDrivenCMP119Round214ExponentialFiniteSemanticsInputs",
         "compilePath4BetaDrivenCMP119Round214ExponentialFiniteProbabilitySemantics",
         "observableValueIsApplication",
@@ -38519,6 +39221,28 @@
         "path4BetaDrivenCMP119Round214ExponentialFiniteSemanticsCompilerLevel",
         "path4BetaDrivenCMP119Round214ExponentialObservableEvaluationLevel",
         "selectedPath4ExpectationIsBetaDrivenCMP119Round214ExponentialIntegral"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
+        "path4ExpectationIntegralCompilerOwned",
+        "path4FiniteCompilerOwned",
+        "path4ObservableEvaluationRemainsPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5Path4BetaDrivenCMP119Round214ExponentialFiniteSemanticsValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 205,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "path4ExpectationIntegralCompilerOwned",
+        "path4FiniteCompilerOwned",
+        "path4ObservableEvaluationRemainsPhysical"
       ],
       "used_names": []
     },
@@ -38573,6 +39297,34 @@
         "selectedDifferentiatedTermBelowCanonicalMarkedProduct",
         "stageDifference",
         "transportDerivativeUnchanged"
+      ],
+      "used_names": []
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "historical_declared_names": [
+        "changedStageChoiceCompilerOwned",
+        "fourStageProductCompilerOwned",
+        "outerThreeStagesStillPhysical",
+        "pathDerivativeAttachmentStillPhysical",
+        "selectedTermBoundCompilerOwned",
+        "selectedTermScalarizationStillPhysical"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Validation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 281,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [
+        "changedStageChoiceCompilerOwned",
+        "fourStageProductCompilerOwned",
+        "outerThreeStagesStillPhysical",
+        "pathDerivativeAttachmentStillPhysical",
+        "selectedTermBoundCompilerOwned",
+        "selectedTermScalarizationStillPhysical"
       ],
       "used_names": []
     },
@@ -50542,114 +51294,6 @@
       "consumer": "DASHI.Physics.YangMills.YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact",
       "consumer_path": "DASHI/Physics/YangMills/YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact.agda",
       "historical_declared_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "continuumCovariance",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "leftBounded",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "physicalDistance",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "scaleOfCutoff",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "import_alias": "R556",
-      "imported_names": null,
-      "line": 35,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "connectingRoot",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "indexedAsContinuumClustering",
-        "indexedAsWilsonWEXT",
-        "literalRound556SourceFirstWilsonCarrierLevel",
-        "pairTests",
-        "printedJPresentationRequired",
-        "round556SameFamilyCovarianceConvergenceCompilerLevel",
-        "round556WEXTCarrierIsExactSelectedCovarianceLevel",
-        "scaleOfCutoff",
-        "separateSameFamilyWilsonCovarianceConvergenceLeafRequired",
-        "shellData",
-        "volumeOfCutoff"
-      ],
-      "used_names": [
-        "IndexedSourceFirstWilsonCovarianceData",
-        "continuumCovariance",
-        "leftBounded",
-        "physicalDistance",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact",
-      "consumer_path": "DASHI/Physics/YangMills/YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact.agda",
-      "historical_declared_names": [
-        "Converges",
-        "WilsonContinuumClusteringInputs",
-        "continuumConnectedCovarianceMagnitude",
-        "continuumWilsonHalfRateBound",
-        "finiteWilsonHalfRateBound",
-        "literalRound551SameFamilyWilsonCorrelationConvergenceLevel",
-        "literalRound551WilsonTimeDistanceMeaningLevel",
-        "orderClosedUnderContinuumLimit",
-        "printedJPresentationRequired",
-        "round551ContinuumOrderClosureCompilerLevel",
-        "round551FiniteWEXTToHalfRateCompilerLevel",
-        "sameFamilyWilsonCorrelationConverges",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate"
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsWilsonContinuumClusteringRound551Exact",
-      "import_alias": "R551",
-      "imported_names": null,
-      "line": 36,
-      "mapped_declarations": {},
-      "open_import": false,
-      "status": "mapping-incomplete",
-      "unused_historical_names": [
-        "WilsonContinuumClusteringInputs",
-        "continuumConnectedCovarianceMagnitude",
-        "continuumWilsonHalfRateBound",
-        "finiteWilsonHalfRateBound",
-        "literalRound551SameFamilyWilsonCorrelationConvergenceLevel",
-        "literalRound551WilsonTimeDistanceMeaningLevel",
-        "orderClosedUnderContinuumLimit",
-        "printedJPresentationRequired",
-        "round551ContinuumOrderClosureCompilerLevel",
-        "round551FiniteWEXTToHalfRateCompilerLevel",
-        "sameFamilyWilsonCorrelationConverges"
-      ],
-      "used_names": [
-        "Converges",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate"
-      ]
-    },
-    {
-      "consumer": "DASHI.Physics.YangMills.YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact",
-      "consumer_path": "DASHI/Physics/YangMills/YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact.agda",
-      "historical_declared_names": [
         "PhysicalPairwiseTimePresentation",
         "Round304Boundary",
         "arbitraryPairContinuumClusteringNewYMAnalysis",
@@ -58457,6 +59101,20 @@
       ]
     },
     {
+      "consumer": "DASHI.Physics.YangMills.YangMillsHodgeCoercivityFrontierExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsHodgeCoercivityFrontierExact.agda",
+      "historical_declared_names": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation",
+      "import_alias": null,
+      "imported_names": null,
+      "line": 36,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "unused-import-remove-or-recheck",
+      "unused_historical_names": [],
+      "used_names": []
+    },
+    {
       "consumer": "DASHI.Physics.YangMills.YangMillsLiteralCMP119ExponentialMomentTheoremExact",
       "consumer_path": "DASHI/Physics/YangMills/YangMillsLiteralCMP119ExponentialMomentTheoremExact.agda",
       "historical_declared_names": [
@@ -59502,6 +60160,205 @@
       ]
     },
     {
+      "consumer": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonCovarianceExact.agda",
+      "historical_declared_names": [
+        "Index",
+        "Round278Boundary",
+        "ScalarCovarianceConvergenceExtension",
+        "SelectedConnectedCovarianceTests",
+        "canonicalRound278Boundary",
+        "connectedCovarianceMagnitude",
+        "connectedCovarianceValue",
+        "exactFiniteContinuumCovarianceEqualityRequired",
+        "exactFiniteContinuumCovarianceEqualityRequiredIsFalse",
+        "leftBounded",
+        "magnitudeConverges",
+        "multiplyConverges",
+        "negateConverges",
+        "productBounded",
+        "rightBounded",
+        "round278ConnectedCovarianceLimitCompilerLevel",
+        "round278ScalarRingAndMagnitudeContinuityLevel",
+        "round278SelectedCovarianceTestMeaningLevel",
+        "selectedConnectedCovarianceConverges",
+        "selectedConnectedCovarianceMagnitudeConverges",
+        "selectedExpectationConverges",
+        "selectedLeftRightProductMeaningRequired",
+        "selectedLeftRightProductMeaningRequiredIsTrue",
+        "separateCovarianceMeasureLimitRequired",
+        "separateCovarianceMeasureLimitRequiredIsFalse"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+      "import_alias": "R278",
+      "imported_names": null,
+      "line": 37,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "mapping-incomplete",
+      "unused_historical_names": [
+        "Round278Boundary",
+        "canonicalRound278Boundary",
+        "connectedCovarianceValue",
+        "exactFiniteContinuumCovarianceEqualityRequired",
+        "exactFiniteContinuumCovarianceEqualityRequiredIsFalse",
+        "magnitudeConverges",
+        "multiplyConverges",
+        "negateConverges",
+        "round278ScalarRingAndMagnitudeContinuityLevel",
+        "round278SelectedCovarianceTestMeaningLevel",
+        "selectedConnectedCovarianceConverges",
+        "selectedExpectationConverges",
+        "selectedLeftRightProductMeaningRequired",
+        "selectedLeftRightProductMeaningRequiredIsTrue",
+        "separateCovarianceMeasureLimitRequired",
+        "separateCovarianceMeasureLimitRequiredIsFalse"
+      ],
+      "used_names": [
+        "Index",
+        "ScalarCovarianceConvergenceExtension",
+        "SelectedConnectedCovarianceTests",
+        "connectedCovarianceMagnitude",
+        "leftBounded",
+        "productBounded",
+        "rightBounded",
+        "round278ConnectedCovarianceLimitCompilerLevel",
+        "selectedConnectedCovarianceMagnitudeConverges"
+      ]
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonCovarianceExact.agda",
+      "historical_declared_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "asR274TwoSourceConnectedRootedShellData",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalization",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalizationIsFalse",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWork",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWorkIsTrue",
+        "connectedCovarianceMagnitude",
+        "connectingClusterMeetsBothWilsonSupports",
+        "connectingRoot",
+        "freshDownstreamGeometricDecayCompilerRequired",
+        "freshDownstreamGeometricDecayCompilerRequiredIsFalse",
+        "observableEqualsPrintedBalabanJRequired",
+        "observableEqualsPrintedBalabanJRequiredIsFalse",
+        "physicalDistance",
+        "round491ConnectingClusterGeometryLevel",
+        "round491R274CompilerReuseLevel",
+        "round491SourceBoundaryLevel",
+        "round491WilsonTwoInsertionConnectedShellLevel",
+        "scaleOf",
+        "shellData",
+        "stateAtScale",
+        "volumeOf",
+        "wilsonConnectedCovarianceBelowConnectingShell",
+        "wilsonCorrelationDecayTrajectory"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonTwoInsertionConnectedShellRound491Exact",
+      "import_alias": "WEXT",
+      "imported_names": null,
+      "line": 39,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "mapping-incomplete",
+      "unused_historical_names": [
+        "asR274TwoSourceConnectedRootedShellData",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalization",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalizationIsFalse",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWork",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWorkIsTrue",
+        "freshDownstreamGeometricDecayCompilerRequired",
+        "freshDownstreamGeometricDecayCompilerRequiredIsFalse",
+        "observableEqualsPrintedBalabanJRequired",
+        "observableEqualsPrintedBalabanJRequiredIsFalse",
+        "round491ConnectingClusterGeometryLevel",
+        "round491R274CompilerReuseLevel",
+        "round491SourceBoundaryLevel",
+        "round491WilsonTwoInsertionConnectedShellLevel",
+        "wilsonCorrelationDecayTrajectory"
+      ],
+      "used_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "connectedCovarianceMagnitude",
+        "connectingClusterMeetsBothWilsonSupports",
+        "connectingRoot",
+        "physicalDistance",
+        "scaleOf",
+        "shellData",
+        "stateAtScale",
+        "volumeOf",
+        "wilsonConnectedCovarianceBelowConnectingShell"
+      ]
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonMixedLogCovarianceExact.agda",
+      "historical_declared_names": [
+        "Index",
+        "Round278Boundary",
+        "ScalarCovarianceConvergenceExtension",
+        "SelectedConnectedCovarianceTests",
+        "canonicalRound278Boundary",
+        "connectedCovarianceMagnitude",
+        "connectedCovarianceValue",
+        "exactFiniteContinuumCovarianceEqualityRequired",
+        "exactFiniteContinuumCovarianceEqualityRequiredIsFalse",
+        "leftBounded",
+        "magnitudeConverges",
+        "multiplyConverges",
+        "negateConverges",
+        "productBounded",
+        "rightBounded",
+        "round278ConnectedCovarianceLimitCompilerLevel",
+        "round278ScalarRingAndMagnitudeContinuityLevel",
+        "round278SelectedCovarianceTestMeaningLevel",
+        "selectedConnectedCovarianceConverges",
+        "selectedConnectedCovarianceMagnitudeConverges",
+        "selectedExpectationConverges",
+        "selectedLeftRightProductMeaningRequired",
+        "selectedLeftRightProductMeaningRequiredIsTrue",
+        "separateCovarianceMeasureLimitRequired",
+        "separateCovarianceMeasureLimitRequiredIsFalse"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+      "import_alias": "R278",
+      "imported_names": null,
+      "line": 30,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "mapping-incomplete",
+      "unused_historical_names": [
+        "Index",
+        "Round278Boundary",
+        "SelectedConnectedCovarianceTests",
+        "canonicalRound278Boundary",
+        "exactFiniteContinuumCovarianceEqualityRequired",
+        "exactFiniteContinuumCovarianceEqualityRequiredIsFalse",
+        "leftBounded",
+        "magnitudeConverges",
+        "multiplyConverges",
+        "negateConverges",
+        "productBounded",
+        "rightBounded",
+        "round278ConnectedCovarianceLimitCompilerLevel",
+        "round278ScalarRingAndMagnitudeContinuityLevel",
+        "round278SelectedCovarianceTestMeaningLevel",
+        "selectedConnectedCovarianceConverges",
+        "selectedConnectedCovarianceMagnitudeConverges",
+        "selectedExpectationConverges",
+        "selectedLeftRightProductMeaningRequired",
+        "selectedLeftRightProductMeaningRequiredIsTrue",
+        "separateCovarianceMeasureLimitRequired",
+        "separateCovarianceMeasureLimitRequiredIsFalse"
+      ],
+      "used_names": [
+        "ScalarCovarianceConvergenceExtension",
+        "connectedCovarianceMagnitude",
+        "connectedCovarianceValue"
+      ]
+    },
+    {
       "consumer": "DASHI.Physics.YangMills.YangMillsSubmissionExactCutset",
       "consumer_path": "DASHI/Physics/YangMills/YangMillsSubmissionExactCutset.agda",
       "historical_declared_names": [
@@ -59663,11 +60520,135 @@
       "used_names": [
         "PhysicalClosureRound6ExactCutset"
       ]
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YangMillsWilsonContinuumClusteringExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsWilsonContinuumClusteringExact.agda",
+      "historical_declared_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "asR274TwoSourceConnectedRootedShellData",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalization",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalizationIsFalse",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWork",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWorkIsTrue",
+        "connectedCovarianceMagnitude",
+        "connectingClusterMeetsBothWilsonSupports",
+        "connectingRoot",
+        "freshDownstreamGeometricDecayCompilerRequired",
+        "freshDownstreamGeometricDecayCompilerRequiredIsFalse",
+        "observableEqualsPrintedBalabanJRequired",
+        "observableEqualsPrintedBalabanJRequiredIsFalse",
+        "physicalDistance",
+        "round491ConnectingClusterGeometryLevel",
+        "round491R274CompilerReuseLevel",
+        "round491SourceBoundaryLevel",
+        "round491WilsonTwoInsertionConnectedShellLevel",
+        "scaleOf",
+        "shellData",
+        "stateAtScale",
+        "volumeOf",
+        "wilsonConnectedCovarianceBelowConnectingShell",
+        "wilsonCorrelationDecayTrajectory"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonTwoInsertionConnectedShellRound491Exact",
+      "import_alias": "WEXT",
+      "imported_names": null,
+      "line": 30,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "mapping-incomplete",
+      "unused_historical_names": [
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalization",
+        "cmp119122LiterallyProveWilsonLoopExpectationLocalizationIsFalse",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWork",
+        "cmp122LoopExpectationAnalysisRemainsExtensionWorkIsTrue",
+        "connectingClusterMeetsBothWilsonSupports",
+        "connectingRoot",
+        "freshDownstreamGeometricDecayCompilerRequired",
+        "freshDownstreamGeometricDecayCompilerRequiredIsFalse",
+        "observableEqualsPrintedBalabanJRequired",
+        "observableEqualsPrintedBalabanJRequiredIsFalse",
+        "round491ConnectingClusterGeometryLevel",
+        "round491SourceBoundaryLevel",
+        "round491WilsonTwoInsertionConnectedShellLevel",
+        "scaleOf",
+        "shellData",
+        "volumeOf",
+        "wilsonConnectedCovarianceBelowConnectingShell",
+        "wilsonCorrelationDecayTrajectory"
+      ],
+      "used_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "asR274TwoSourceConnectedRootedShellData",
+        "connectedCovarianceMagnitude",
+        "physicalDistance",
+        "round491R274CompilerReuseLevel",
+        "stateAtScale"
+      ]
+    },
+    {
+      "consumer": "DASHI.Physics.YangMills.YangMillsWilsonContinuumClusteringExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsWilsonContinuumClusteringExact.agda",
+      "historical_declared_names": [
+        "TwoSourceConnectedRootedShellData",
+        "asCorrelationDecayTrajectory",
+        "congQuarter",
+        "connectedCovarianceBelowConnectingShell",
+        "connectedCovarianceGeometricBound",
+        "connectedCovarianceMagnitude",
+        "connectingClusterMeetsBothSupports",
+        "connectingRoot",
+        "halfPowerIsRationalPower",
+        "halfStrictlyBelowOne",
+        "physicalDistance",
+        "quarterNonnegative",
+        "round274CMP116FiniteSourceDerivativeLocalizationLevel",
+        "round274ConnectingClusterDiameterDominatesSupportDistanceLevel",
+        "round274LiteralTwoPhysicalJInsertionsConnectedShellLevel",
+        "round274RootedShellToConnectedCorrelationCompilerLevel",
+        "round274SecondLogSourceDerivativeIsConnectedCovarianceLevel",
+        "scaleOf",
+        "shellData",
+        "stateAtScale",
+        "volumeOf"
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116TwoSourceConnectedClusteringRound274Exact",
+      "import_alias": "R274",
+      "imported_names": null,
+      "line": 31,
+      "mapped_declarations": {},
+      "open_import": false,
+      "status": "mapping-incomplete",
+      "unused_historical_names": [
+        "TwoSourceConnectedRootedShellData",
+        "asCorrelationDecayTrajectory",
+        "congQuarter",
+        "connectedCovarianceBelowConnectingShell",
+        "connectingClusterMeetsBothSupports",
+        "connectingRoot",
+        "halfPowerIsRationalPower",
+        "halfStrictlyBelowOne",
+        "quarterNonnegative",
+        "round274CMP116FiniteSourceDerivativeLocalizationLevel",
+        "round274ConnectingClusterDiameterDominatesSupportDistanceLevel",
+        "round274LiteralTwoPhysicalJInsertionsConnectedShellLevel",
+        "round274RootedShellToConnectedCorrelationCompilerLevel",
+        "round274SecondLogSourceDerivativeIsConnectedCovarianceLevel",
+        "scaleOf",
+        "shellData",
+        "volumeOf"
+      ],
+      "used_names": [
+        "connectedCovarianceGeometricBound",
+        "connectedCovarianceMagnitude",
+        "physicalDistance",
+        "stateAtScale"
+      ]
     }
   ],
   "schema_version": 1,
   "status_counts": {
-    "mapping-incomplete": 668,
-    "unused-import-remove-or-recheck": 391
+    "mapping-incomplete": 662,
+    "unused-import-remove-or-recheck": 450
   }
 }

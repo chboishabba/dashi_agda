@@ -24,7 +24,7 @@ open import DASHI.Physics.YangMills.CompactLieProofLevel
 
 import DASHI.Physics.YangMills.YangMillsClayLiteralTopDownConstructionExact as Top
 import DASHI.Physics.YangMills.YangMillsClayTopDownFiveTheoremClosureExact as Five
-import DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact as R78
+import DASHI.Physics.YangMills.YMClayLiteralTopDownRouteSClosureExact as RouteS
 import DASHI.Physics.YangMills.YangMillsDirectSourceOSSameSystemH6Exact as R77
 import DASHI.Physics.YangMills.BalabanOSMassGapClosure as OS
 import DASHI.Physics.YangMills.YangMillsContinuumOPEStressWardGaussianKernelExact as Local
@@ -124,7 +124,7 @@ asRound78StandardSameHConsequence :
   Goal1SameHNontrivialityBridge
     {C = C} {S = S} Y
     ContinuumFamily Observable Point Scalar →
-  R78.StandardSameHGaussianNontrivialityConsequence Y
+    RouteS.StandardSameHGaussianNontrivialityConsequence Y
 asRound78StandardSameHConsequence bridge = record
   { deriveInteracting =
       deriveInteracting bridge

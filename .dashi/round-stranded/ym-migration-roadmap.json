@@ -102,51 +102,51 @@
     }
   ],
   "current_snapshot": {
-    "bookkeeping_context_rows": 475,
+    "bookkeeping_context_rows": 469,
     "candidate_live_declaration_uses": 12,
     "candidate_metadata_live_declarations": 6,
     "candidate_source_bearing_live_declarations": 6,
     "current_source_plan_is_fresh": true,
     "deletion_authorized": false,
-    "direct_historical_import_edges": 1059,
+    "direct_historical_import_edges": 1112,
     "external_proof_cone_item_count": 4,
     "historical_files_on_disk": 674,
-    "historical_modules_with_concrete_reverse_consumers_only": 195,
+    "historical_modules_with_concrete_reverse_consumers_only": 194,
     "historical_modules_with_direct_nonhistorical_importers": 479,
-    "historical_modules_with_live_consumers": 674,
-    "ledger_context_repair_rows": 391,
-    "ledger_mapping_incomplete_rows": 668,
-    "live_consumers": 241,
+    "historical_modules_with_live_consumers": 673,
+    "ledger_context_repair_rows": 450,
+    "ledger_mapping_incomplete_rows": 662,
+    "live_consumers": 246,
     "live_declaration_uses": 12,
     "live_module_context_cases": 773,
-    "mapping_incomplete_import_edges": 668,
-    "mapping_incomplete_unique_declarations": 1006,
+    "mapping_incomplete_import_edges": 662,
+    "mapping_incomplete_unique_declarations": 970,
     "migration_queue_counts": {
-      "bookkeeping-context": 475,
-      "mechanical-repair": 391,
+      "bookkeeping-context": 469,
+      "mechanical-repair": 486,
       "migration": 193,
       "migration-ready": 0,
       "proof-cone-external": 0
     },
-    "no_live_consumer_cases": 0,
+    "no_live_consumer_cases": 1,
     "package_no_live_consumer_cases": 646,
     "recipient_review_bundles": 3,
     "reconciliation_action_counts": {
-      "bookkeeping-context": 475,
+      "bookkeeping-context": 469,
       "confirmed-bundle-migration": 6,
-      "context-probe-required": 391,
+      "context-probe-required": 486,
       "metadata-status-use": 6,
       "shared-bundle-migration": 154
     },
     "reconciliation_declaration_action_counts": {
-      "metadata-status-use": 100,
-      "shared-structural-bundle": 419,
-      "unresolved-semantic-mapping": 1352
+      "metadata-status-use": 102,
+      "shared-structural-bundle": 425,
+      "unresolved-semantic-mapping": 1303
     },
     "reconciliation_unique_declaration_action_counts": {
-      "metadata-status-use": 85,
+      "metadata-status-use": 86,
       "shared-structural-bundle": 149,
-      "unresolved-semantic-mapping": 772
+      "unresolved-semantic-mapping": 735
     },
     "shared_structural_bundles": 3,
     "shared_structural_declarations": 4,
@@ -228,7 +228,7 @@
       "action": "confirm zero current source importers, zero reverse consumers, and verified replacement before deletion",
       "evidence": ".dashi/round-stranded/ym-consolidation-ledger.json plus a fresh source scan; package classifications are audit evidence only",
       "id": "open-deletion-gates",
-      "scope": "0 current source zero-consumer files (646 stale package classifications retained for audit)",
+      "scope": "1 current source zero-consumer files (646 stale package classifications retained for audit)",
       "status": "automatable-after-rewiring"
     }
   ],

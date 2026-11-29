@@ -1,27 +1,27 @@
 {
   "action_counts": {
-    "bookkeeping-context": 475,
+    "bookkeeping-context": 469,
     "confirmed-bundle-migration": 6,
-    "context-probe-required": 391,
+    "context-probe-required": 486,
     "metadata-status-use": 6,
     "shared-bundle-migration": 154
   },
   "declaration_action_counts": {
-    "metadata-status-use": 100,
-    "shared-structural-bundle": 419,
-    "unresolved-semantic-mapping": 1352
+    "metadata-status-use": 102,
+    "shared-structural-bundle": 425,
+    "unresolved-semantic-mapping": 1303
   },
   "deletion_authorized": false,
   "edge_counts": {
     "context_audit_rows": 1059,
-    "context_repair_import_edges": 391,
-    "mapping_incomplete_import_edges": 668,
-    "migration_plan_rows": 1059
+    "context_repair_import_edges": 450,
+    "mapping_incomplete_import_edges": 662,
+    "migration_plan_rows": 1112
   },
   "known_semantic_action_counts": {
     "confirmed-bundle-migration": 6,
     "metadata-status-use": 6,
-    "shared-bundle-migration": 419
+    "shared-bundle-migration": 425
   },
   "policy": {
     "bundle_recipients_are_explicit": true,
@@ -35,8 +35,8 @@
   "proof_cone_external": [],
   "purpose": "reconciled YM historical Round repair actions",
   "queue_counts": {
-    "bookkeeping-context": 475,
-    "mechanical-repair": 391,
+    "bookkeeping-context": 469,
+    "mechanical-repair": 486,
     "migration": 193,
     "migration-ready": 0,
     "proof-cone-external": 0
@@ -3346,8 +3346,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98MultiscaleAveragingDerivativeRound126Exact",
-      "in_context_audit": true,
-      "line": 37,
+      "in_context_audit": false,
+      "line": 39,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -3366,8 +3366,8 @@
       "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
       "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact",
-      "in_context_audit": true,
-      "line": 38,
+      "in_context_audit": false,
+      "line": 40,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -3389,8 +3389,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119RelativeContourYRound155Exact",
-      "in_context_audit": true,
-      "line": 39,
+      "in_context_audit": false,
+      "line": 41,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -3439,8 +3439,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119ExistingPrincipalLogRound156Exact",
-      "in_context_audit": true,
-      "line": 40,
+      "in_context_audit": false,
+      "line": 42,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -3469,8 +3469,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact",
-      "in_context_audit": true,
-      "line": 41,
+      "in_context_audit": false,
+      "line": 43,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -3494,8 +3494,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DifferentialDexpRound159Exact",
-      "in_context_audit": true,
-      "line": 42,
+      "in_context_audit": false,
+      "line": 44,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -3524,8 +3524,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119SelectedBackgroundBondWeldRound170Exact",
-      "in_context_audit": true,
-      "line": 43,
+      "in_context_audit": false,
+      "line": 45,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -3555,8 +3555,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushCalculusReuseRound177Exact",
-      "in_context_audit": true,
-      "line": 44,
+      "in_context_audit": false,
+      "line": 46,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -3586,8 +3586,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushSelectedCutProducerRound178Exact",
-      "in_context_audit": true,
-      "line": 45,
+      "in_context_audit": false,
+      "line": 47,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -3617,8 +3617,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveCoarseBondSourceRound182Exact",
-      "in_context_audit": true,
-      "line": 46,
+      "in_context_audit": false,
+      "line": 48,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -4795,8 +4795,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DifferentialDexpRound159Exact",
-      "in_context_audit": true,
-      "line": 24,
+      "in_context_audit": false,
+      "line": 26,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -4828,8 +4828,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushCalculusReuseRound177Exact",
-      "in_context_audit": true,
-      "line": 25,
+      "in_context_audit": false,
+      "line": 27,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -4854,8 +4854,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushSelectedCutProducerRound178Exact",
-      "in_context_audit": true,
-      "line": 26,
+      "in_context_audit": false,
+      "line": 28,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -4884,8 +4884,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact",
-      "in_context_audit": true,
-      "line": 27,
+      "in_context_audit": false,
+      "line": 29,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -4960,8 +4960,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119LiteralPathRound147Exact",
-      "in_context_audit": true,
-      "line": 28,
+      "in_context_audit": false,
+      "line": 30,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -5005,8 +5005,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Path13PhysicalPeriodicRealizationRound192Exact",
-      "in_context_audit": true,
-      "line": 32,
+      "in_context_audit": false,
+      "line": 34,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -5052,8 +5052,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact",
-      "in_context_audit": true,
-      "line": 33,
+      "in_context_audit": false,
+      "line": 35,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -5101,8 +5101,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveCoarseBondSourceRound182Exact",
-      "in_context_audit": true,
-      "line": 34,
+      "in_context_audit": false,
+      "line": 36,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -5124,8 +5124,8 @@
       "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
       "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP98SelectedPhysicalUnitCarrierRound187Exact",
-      "in_context_audit": true,
-      "line": 36,
+      "in_context_audit": false,
+      "line": 38,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -5152,8 +5152,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
-      "in_context_audit": true,
-      "line": 37,
+      "in_context_audit": false,
+      "line": 39,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -5178,8 +5178,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanTranslatedCenteredEmbeddingRound163Exact",
-      "in_context_audit": true,
-      "line": 46,
+      "in_context_audit": false,
+      "line": 48,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -5203,8 +5203,8 @@
         }
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanPeriodicSegmentCommutationRound162Exact",
-      "in_context_audit": true,
-      "line": 47,
+      "in_context_audit": false,
+      "line": 49,
       "passing_probe_receipt_count": 0,
       "plan_status": "mapping-incomplete",
       "probe_receipt_count": 0,
@@ -8513,6 +8513,23 @@
       "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116LiteralTrajectorySourceRound342Validation",
+      "in_context_audit": false,
+      "line": 97,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "c9532be97f1a06a736a6552b18ffa5197ca3e6186ac73cd7b5b4da29667fe451",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP116MinimalFixedPointDistanceRound384Exact",
       "in_context_audit": true,
       "line": 102,
@@ -8618,6 +8635,23 @@
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Exact",
       "in_context_audit": true,
       "line": 121,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "c9532be97f1a06a736a6552b18ffa5197ca3e6186ac73cd7b5b4da29667fe451",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBCurrentExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Validation",
+      "in_context_audit": false,
+      "line": 122,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -10487,109 +10521,6 @@
         "stateAtScale",
         "volumeOf",
         "wilsonConnectedCovarianceBelowConnectingShell"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonCMP116ConnectingTailExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonCMP116ConnectingTailExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "ConnectingClusterMeetsBothSupports"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "WilsonTwoMarkWEXTSource"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "absoluteConnectingWeightSumBelowRootedShell"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "asWilsonTwoInsertionConnectedShell"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "clusterWeight"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "connectedCovariance"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "connectedCovarianceExpansionExact"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "connectingRoot"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "contributingClusters"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "physicalDistance"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "scaleOf"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "shellData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "stateAtScale"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "volumeOf"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
-      "in_context_audit": true,
-      "line": 39,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "953d3be87bbbaa35d6d6300a38f5b17955096ce526b5de6847d0d4978323d848",
-      "used_names": [
-        "ConnectingClusterMeetsBothSupports",
-        "WilsonTwoMarkWEXTSource",
-        "absoluteConnectingWeightSumBelowRootedShell",
-        "asWilsonTwoInsertionConnectedShell",
-        "clusterWeight",
-        "connectedCovariance",
-        "connectedCovarianceExpansionExact",
-        "connectingRoot",
-        "contributingClusters",
-        "physicalDistance",
-        "scaleOf",
-        "shellData",
-        "stateAtScale",
-        "volumeOf"
       ]
     },
     {
@@ -13602,86 +13533,6 @@
     {
       "action": "bookkeeping-context",
       "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "r278MomentAlgebra"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "in_context_audit": true,
-      "line": 31,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "eef68a5f6b62498de8ae1d99b3abb0ab399912eee82750e4a6352ab3cc203ebd",
-      "used_names": [
-        "r278MomentAlgebra"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "IndexedSourceFirstWilsonCovarianceData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "connectingRoot"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "physicalDistance"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "scaleOfCutoff"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "shellData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "volumeOfCutoff"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "in_context_audit": true,
-      "line": 36,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "eef68a5f6b62498de8ae1d99b3abb0ab399912eee82750e4a6352ab3cc203ebd",
-      "used_names": [
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "physicalDistance",
-        "scaleOfCutoff",
-        "shellData",
-        "volumeOfCutoff"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
       "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact.agda",
       "declaration_actions": [
@@ -13713,31 +13564,6 @@
     {
       "action": "bookkeeping-context",
       "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "r278MomentAlgebra"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "in_context_audit": true,
-      "line": 42,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "b9a51c695d2a57cb2380cb252584e49f632bf1b729ff6d1c477209c232c2cca5",
-      "used_names": [
-        "r278MomentAlgebra"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
       "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedJetLocalizationSourceExact.agda",
       "declaration_actions": [
@@ -13764,146 +13590,6 @@
       "used_names": [
         "RationalCovarianceContinuityLaws",
         "rationalAbsoluteCovarianceExtension"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedJetLocalizationSourceExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "r278ConnectedCovarianceIsGenericCumulant"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "r278MomentAlgebra"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "sourceCalculus"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "in_context_audit": true,
-      "line": 32,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "63e0eb302ce8e8eceefb05634c82d4c028bf7d937f6b42d76b4b579302aad63b",
-      "used_names": [
-        "r278ConnectedCovarianceIsGenericCumulant",
-        "r278MomentAlgebra",
-        "sourceCalculus"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedJetLocalizationSourceExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "ConnectingClusterMeetsBothWilsonSupports"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "IndexedSourceFirstWilsonCovarianceData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "connectingRoot"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "finiteWilsonCovarianceBelowConnectingShell"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "leftBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "physicalDistance"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "scaleOfCutoff"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "shellData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "supportDistanceIsEuclideanTime"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "timeTranslate"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "translatedProductBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "translatedRightBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "upperOrderClosed"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "volumeOfCutoff"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "in_context_audit": true,
-      "line": 33,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "63e0eb302ce8e8eceefb05634c82d4c028bf7d937f6b42d76b4b579302aad63b",
-      "used_names": [
-        "ConnectingClusterMeetsBothWilsonSupports",
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "finiteWilsonCovarianceBelowConnectingShell",
-        "leftBounded",
-        "physicalDistance",
-        "scaleOfCutoff",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
       ]
     },
     {
@@ -13977,128 +13663,6 @@
     {
       "action": "bookkeeping-context",
       "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedLocalizationSourceExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedLocalizationSourceExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "r278MomentAlgebra"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "sourceCalculus"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "in_context_audit": true,
-      "line": 35,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "347a7b55e43e1f709dafa968745f1939ad4fc3b22df33c8e294fa6e92222d3da",
-      "used_names": [
-        "r278MomentAlgebra",
-        "sourceCalculus"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedLocalizationSourceExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedLocalizationSourceExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "IndexedSourceFirstWilsonCovarianceData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "connectingRoot"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "leftBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "physicalDistance"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "scaleOfCutoff"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "shellData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "supportDistanceIsEuclideanTime"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "timeTranslate"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "translatedProductBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "translatedRightBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "upperOrderClosed"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "volumeOfCutoff"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "in_context_audit": true,
-      "line": 36,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "347a7b55e43e1f709dafa968745f1939ad4fc3b22df33c8e294fa6e92222d3da",
-      "used_names": [
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "leftBounded",
-        "physicalDistance",
-        "scaleOfCutoff",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
       "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonNativePhysicalMeasureExact",
       "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonNativePhysicalMeasureExact.agda",
       "declaration_actions": [
@@ -14162,61 +13726,6 @@
       "used_names": [
         "RationalCovarianceContinuityLaws",
         "rationalAbsoluteCovarianceExtension"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonWEXTTheoremExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonWEXTTheoremExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "clusterWeight"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "contributingClusters"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "insertionMeaning"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "literalWilsonMixedLogIsConnectedClusterSum"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "r278MomentAlgebra"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "sourceCalculus"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
-      "in_context_audit": true,
-      "line": 25,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "2eef5e2ce861f399d60baa1a2273403e269e90869b48f9b8bc612b3b00d8285d",
-      "used_names": [
-        "clusterWeight",
-        "contributingClusters",
-        "insertionMeaning",
-        "literalWilsonMixedLogIsConnectedClusterSum",
-        "r278MomentAlgebra",
-        "sourceCalculus"
       ]
     },
     {
@@ -14468,97 +13977,6 @@
         "connectingRoot",
         "leftBounded",
         "mixedLog",
-        "physicalDistance",
-        "scaleOfCutoff",
-        "shellData",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed",
-        "volumeOfCutoff"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonWEXTTheoremExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonWEXTTheoremExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "IndexedSourceFirstWilsonCovarianceData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "connectingRoot"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "leftBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "physicalDistance"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "scaleOfCutoff"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "shellData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "supportDistanceIsEuclideanTime"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "timeTranslate"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "translatedProductBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "translatedRightBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "upperOrderClosed"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "volumeOfCutoff"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "in_context_audit": true,
-      "line": 28,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "2eef5e2ce861f399d60baa1a2273403e269e90869b48f9b8bc612b3b00d8285d",
-      "used_names": [
-        "IndexedSourceFirstWilsonCovarianceData",
-        "connectingRoot",
-        "leftBounded",
         "physicalDistance",
         "scaleOfCutoff",
         "shellData",
@@ -15805,23 +15223,6 @@
       "used_names": []
     },
     {
-      "action": "context-probe-required",
-      "blocking_for_migration": true,
-      "consumer": "DASHI.Physics.YangMills.BalabanWilsonSourceFirstWEXTMaxCutExact",
-      "consumer_path": "DASHI/Physics/YangMills/BalabanWilsonSourceFirstWEXTMaxCutExact.agda",
-      "declaration_actions": [],
-      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
-      "in_context_audit": true,
-      "line": 41,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "unused-import-remove-or-recheck",
-      "probe_receipt_count": 0,
-      "queue": "mechanical-repair",
-      "scope": "historical-round-migration",
-      "source_sha256": "a476d61849f239d55634e0ae1fde48d50b782c11141f159c630a089ccd813541",
-      "used_names": []
-    },
-    {
       "action": "metadata-status-use",
       "blocking_for_migration": true,
       "consumer": "DASHI.Physics.YangMills.BalabanWilsonSourceFirstWEXTMaxCutExact",
@@ -15847,6 +15248,102 @@
       ]
     },
     {
+      "action": "bookkeeping-context",
+      "blocking_for_migration": false,
+      "consumer": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanWilsonWEXTMaxCutExact.agda",
+      "declaration_actions": [
+        {
+          "class": "shared-structural-bundle",
+          "migration_action": "extract-shared-record-bundle",
+          "name": "WilsonTwoInsertionConnectedShell"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectedCovarianceMagnitude"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectingClusterMeetsBothWilsonSupports"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectingRoot"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "physicalDistance"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "scaleOf"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "shellData"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "stateAtScale"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "volumeOf"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "wilsonConnectedCovarianceBelowConnectingShell"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonTwoInsertionConnectedShellRound491Exact",
+      "in_context_audit": false,
+      "line": 31,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "mapping-incomplete",
+      "probe_receipt_count": 0,
+      "queue": "bookkeeping-context",
+      "scope": "historical-round-migration",
+      "source_sha256": "030c9a4cc56495f795d90e621c7e049dfe268f6c7c0c0770b84085a47d06fc02",
+      "used_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "connectedCovarianceMagnitude",
+        "connectingClusterMeetsBothWilsonSupports",
+        "connectingRoot",
+        "physicalDistance",
+        "scaleOf",
+        "shellData",
+        "stateAtScale",
+        "volumeOf",
+        "wilsonConnectedCovarianceBelowConnectingShell"
+      ]
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayTerminalContractSemanticMaxCutRound506Validation",
+      "in_context_audit": false,
+      "line": 1,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
       "action": "context-probe-required",
       "blocking_for_migration": true,
       "consumer": "DASHI.Physics.YangMills.Everything",
@@ -15855,6 +15352,23 @@
       "historical_module": "DASHI.Physics.YangMills.YangMillsClayTerminalContractSemanticMaxCutRound506Exact",
       "in_context_audit": true,
       "line": 2,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSMaxCutRound505Validation",
+      "in_context_audit": false,
+      "line": 3,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -15886,9 +15400,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClaySourceNativeA3MaxCutRound504Validation",
+      "in_context_audit": false,
+      "line": 5,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsClaySourceNativeA3MaxCutRound504Exact",
       "in_context_audit": true,
       "line": 6,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayMassGapSemanticMaxCutRound503Validation",
+      "in_context_audit": false,
+      "line": 7,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -15920,9 +15468,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayNontrivialitySemanticMaxCutRound502Validation",
+      "in_context_audit": false,
+      "line": 9,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsClayNontrivialitySemanticMaxCutRound502Exact",
       "in_context_audit": true,
       "line": 10,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedOSExtensionalityMaxCutRound501Validation",
+      "in_context_audit": false,
+      "line": 11,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -15954,9 +15536,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayMomentOS05MaxCutRound500Validation",
+      "in_context_audit": false,
+      "line": 13,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsClayMomentOS05MaxCutRound500Exact",
       "in_context_audit": true,
       "line": 14,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsPhysicalCylinderRepresentationRound499Validation",
+      "in_context_audit": false,
+      "line": 15,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -15988,9 +15604,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsCylinderPremeasureFromFiniteExpectationRound498Validation",
+      "in_context_audit": false,
+      "line": 17,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsCylinderPremeasureFromFiniteExpectationRound498Exact",
       "in_context_audit": true,
       "line": 18,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedSourceNativeA3Round497Validation",
+      "in_context_audit": false,
+      "line": 19,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -16022,9 +15672,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Validation",
+      "in_context_audit": false,
+      "line": 21,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsClayGoal1ExactResidualMaxCutRound496Exact",
       "in_context_audit": true,
       "line": 22,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayGoal1MaximumCutRound485Validation",
+      "in_context_audit": false,
+      "line": 23,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -16056,6 +15740,23 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsCylinderMeasureRepresentationMaxCutRound495Validation",
+      "in_context_audit": false,
+      "line": 25,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsCylinderMeasureRepresentationMaxCutRound495Exact",
       "in_context_audit": true,
       "line": 26,
@@ -16073,9 +15774,26 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
-      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
-      "in_context_audit": true,
-      "line": 28,
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Validation",
+      "in_context_audit": false,
+      "line": 27,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedTerminalRound484Validation",
+      "in_context_audit": false,
+      "line": 29,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -16107,9 +15825,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedLiteralConstructionRound483Validation",
+      "in_context_audit": false,
+      "line": 31,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedLiteralConstructionRound483Exact",
       "in_context_audit": true,
       "line": 32,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedOS05Round481Validation",
+      "in_context_audit": false,
+      "line": 33,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -16141,6 +15893,23 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedA3Round480Validation",
+      "in_context_audit": false,
+      "line": 35,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedA3Round480Exact",
       "in_context_audit": true,
       "line": 36,
@@ -16158,9 +15927,77 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClaySU2ValidationFirewallRound478Validation",
+      "in_context_audit": false,
+      "line": 37,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClaySU2ValidationFirewallRound478Exact",
+      "in_context_audit": false,
+      "line": 38,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayFixedGroupMaxCutRound477Validation",
+      "in_context_audit": false,
+      "line": 39,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsClayFixedGroupMaxCutRound477Exact",
       "in_context_audit": true,
       "line": 40,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayRepresentedContinuumRound476Validation",
+      "in_context_audit": false,
+      "line": 41,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17212,9 +17049,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116SelectedMarkedExpansionScaleCalibrationRound416Validation",
+      "in_context_audit": false,
+      "line": 240,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP116R406ToSelectedMarkedExpansionRound417Exact",
       "in_context_audit": true,
       "line": 241,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116R406ToSelectedMarkedExpansionRound417Validation",
+      "in_context_audit": false,
+      "line": 242,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17246,9 +17117,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116R406SharedMarkedGeometricRound418Validation",
+      "in_context_audit": false,
+      "line": 244,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalSharedShellR406Round419Exact",
       "in_context_audit": true,
       "line": 245,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalSharedShellR406Round419Validation",
+      "in_context_audit": false,
+      "line": 246,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17280,9 +17185,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalR406MixedLogRound420Validation",
+      "in_context_audit": false,
+      "line": 248,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP116PhysicalCanonicalR406Round421Exact",
       "in_context_audit": true,
       "line": 249,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116PhysicalCanonicalR406Round421Validation",
+      "in_context_audit": false,
+      "line": 250,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17314,9 +17253,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116R413ToR406RefinementRound422Validation",
+      "in_context_audit": false,
+      "line": 252,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP116ExternalMarkResidualSummationRound423Exact",
       "in_context_audit": true,
       "line": 253,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116ExternalMarkResidualSummationRound423Validation",
+      "in_context_audit": false,
+      "line": 254,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17348,9 +17321,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116SelectedR406ChargedLocalisationRound424Validation",
+      "in_context_audit": false,
+      "line": 256,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SameFamilyContinuumRecoveryRound425Exact",
       "in_context_audit": true,
       "line": 257,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SameFamilyContinuumRecoveryRound425Validation",
+      "in_context_audit": false,
+      "line": 258,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17382,9 +17389,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5QuantitativeSameFamilyRecoveryRound426Validation",
+      "in_context_audit": false,
+      "line": 260,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayT5DiagonalCompactUniqueRound427Exact",
       "in_context_audit": true,
       "line": 261,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5DiagonalCompactUniqueRound427Validation",
+      "in_context_audit": false,
+      "line": 262,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17416,9 +17457,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5PreferredSameFamilyMeasureRecoveryRound428Validation",
+      "in_context_audit": false,
+      "line": 264,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayT5CoreClusteringAttachmentRound429Exact",
       "in_context_audit": true,
       "line": 265,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5CoreClusteringAttachmentRound429Validation",
+      "in_context_audit": false,
+      "line": 266,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17450,9 +17525,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5ClusterPointUniquenessRound430Validation",
+      "in_context_audit": false,
+      "line": 268,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SelectedDiagonalTightnessRound431Exact",
       "in_context_audit": true,
       "line": 269,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SelectedDiagonalTightnessRound431Validation",
+      "in_context_audit": false,
+      "line": 270,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17484,9 +17593,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5MomentToSelectedDiagonalTightnessRound432Validation",
+      "in_context_audit": false,
+      "line": 272,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayT5Path4ToSelectedDiagonalTightnessRound433Exact",
       "in_context_audit": true,
       "line": 273,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5Path4ToSelectedDiagonalTightnessRound433Validation",
+      "in_context_audit": false,
+      "line": 274,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -17518,9 +17661,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5GlobalContainmentCompactnessRound434Validation",
+      "in_context_audit": false,
+      "line": 276,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealR415ClusteringExact",
       "in_context_audit": true,
       "line": 277,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119RealR415ClusteringValidation",
+      "in_context_audit": false,
+      "line": 278,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -18844,9 +19021,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayCanonicalBMaxCutRound493Validation",
+      "in_context_audit": false,
+      "line": 385,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SelectedWeakTopologyMeaningRound435Exact",
       "in_context_audit": true,
       "line": 386,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5SelectedWeakTopologyMeaningRound435Validation",
+      "in_context_audit": false,
+      "line": 387,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -18878,9 +19089,43 @@
       "consumer": "DASHI.Physics.YangMills.Everything",
       "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5GlobalContainmentWeakTopologyRound436Validation",
+      "in_context_audit": false,
+      "line": 389,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayT5WeakMeasureSemanticsRound437Exact",
       "in_context_audit": true,
       "line": 390,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5WeakMeasureSemanticsRound437Validation",
+      "in_context_audit": false,
+      "line": 391,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -18912,9 +19157,43 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YMClayR295MarkedSourceAdapterValidation",
+      "in_context_audit": false,
+      "line": 13,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YMClayF1WilsonR295SameObjectWeldExact",
       "in_context_audit": true,
       "line": 15,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YMClayF1WilsonR295SameObjectWeldValidation",
+      "in_context_audit": false,
+      "line": 16,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -18946,9 +19225,43 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YMClayLevel2R129CompositeOperatorAttachmentValidation",
+      "in_context_audit": false,
+      "line": 51,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.YMClayLevel2R129LiteralOPECoefficientWeldExact",
       "in_context_audit": true,
       "line": 52,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YMClayLevel2R129LiteralOPECoefficientWeldValidation",
+      "in_context_audit": false,
+      "line": 53,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -19014,9 +19327,43 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Round214ActionEvaluationValidation",
+      "in_context_audit": false,
+      "line": 193,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP119Round214BackedPhysicalEffectiveActionExact",
       "in_context_audit": true,
       "line": 194,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP119Round214BackedPhysicalEffectiveActionValidation",
+      "in_context_audit": false,
+      "line": 195,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -19048,9 +19395,43 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Round214GeneratedActionFiniteVolumeValidation",
+      "in_context_audit": false,
+      "line": 197,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayT5Path4BetaDrivenCMP119Round214GeneratedActionFiniteSemanticsExact",
       "in_context_audit": true,
       "line": 198,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5Path4BetaDrivenCMP119Round214GeneratedActionFiniteSemanticsValidation",
+      "in_context_audit": false,
+      "line": 199,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -19082,9 +19463,43 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP119Round214ExponentialPhysicalTBridgeValidation",
+      "in_context_audit": false,
+      "line": 201,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Round214ExponentialFiniteVolumeExact",
       "in_context_audit": true,
       "line": 202,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Round214ExponentialFiniteVolumeValidation",
+      "in_context_audit": false,
+      "line": 203,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -19116,9 +19531,43 @@
       "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
       "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
       "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayT5Path4BetaDrivenCMP119Round214ExponentialFiniteSemanticsValidation",
+      "in_context_audit": false,
+      "line": 205,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Exact",
       "in_context_audit": true,
       "line": 280,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "0eb1d6871cf82212973ca6b6a045583681004e67b1fefb4bdfed9d3cf3a974c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayAristotleGapParityEverything",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayAristotleGapParityEverything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116CanonicalPathMarkedReplayRound410Validation",
+      "in_context_audit": false,
+      "line": 281,
       "passing_probe_receipt_count": 0,
       "plan_status": "unused-import-remove-or-recheck",
       "probe_receipt_count": 0,
@@ -25323,116 +25772,6 @@
         {
           "candidate_status": null,
           "class": "unresolved-semantic-mapping",
-          "name": "IndexedSourceFirstWilsonCovarianceData"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "continuumCovariance"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "leftBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "physicalDistance"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "supportDistanceIsEuclideanTime"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "timeTranslate"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "translatedProductBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "translatedRightBounded"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "upperOrderClosed"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
-      "in_context_audit": true,
-      "line": 35,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "68ade9fb374218e4fa3840052f4a6203a42063aa7ae86a09fc8b7918d062a0c4",
-      "used_names": [
-        "IndexedSourceFirstWilsonCovarianceData",
-        "continuumCovariance",
-        "leftBounded",
-        "physicalDistance",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate",
-        "translatedProductBounded",
-        "translatedRightBounded",
-        "upperOrderClosed"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact",
-      "consumer_path": "DASHI/Physics/YangMills/YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "Converges"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "supportDistanceIsEuclideanTime"
-        },
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
-          "name": "timeTranslate"
-        }
-      ],
-      "historical_module": "DASHI.Physics.YangMills.YangMillsWilsonContinuumClusteringRound551Exact",
-      "in_context_audit": true,
-      "line": 36,
-      "passing_probe_receipt_count": 0,
-      "plan_status": "mapping-incomplete",
-      "probe_receipt_count": 0,
-      "queue": "bookkeeping-context",
-      "scope": "historical-round-migration",
-      "source_sha256": "68ade9fb374218e4fa3840052f4a6203a42063aa7ae86a09fc8b7918d062a0c4",
-      "used_names": [
-        "Converges",
-        "supportDistanceIsEuclideanTime",
-        "timeTranslate"
-      ]
-    },
-    {
-      "action": "bookkeeping-context",
-      "blocking_for_migration": false,
-      "consumer": "DASHI.Physics.YangMills.YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact",
-      "consumer_path": "DASHI/Physics/YangMills/YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact.agda",
-      "declaration_actions": [
-        {
-          "candidate_status": null,
-          "class": "unresolved-semantic-mapping",
           "name": "decode"
         },
         {
@@ -29835,6 +30174,23 @@
       ]
     },
     {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YangMillsHodgeCoercivityFrontierExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsHodgeCoercivityFrontierExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation",
+      "in_context_audit": false,
+      "line": 36,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "unused-import-remove-or-recheck",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "d07abba393a18f45e3a2ea737b13a47afe87552dbe535087835dad012e6f4d10",
+      "used_names": []
+    },
+    {
       "action": "bookkeeping-context",
       "blocking_for_migration": false,
       "consumer": "DASHI.Physics.YangMills.YangMillsLiteralCMP119ExponentialMomentTheoremExact",
@@ -30583,6 +30939,195 @@
       ]
     },
     {
+      "action": "bookkeeping-context",
+      "blocking_for_migration": false,
+      "consumer": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonCovarianceExact.agda",
+      "declaration_actions": [
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "Index"
+        },
+        {
+          "class": "shared-structural-bundle",
+          "migration_action": "extract-shared-record-bundle",
+          "name": "ScalarCovarianceConvergenceExtension"
+        },
+        {
+          "class": "shared-structural-bundle",
+          "migration_action": "extract-shared-record-bundle",
+          "name": "SelectedConnectedCovarianceTests"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectedCovarianceMagnitude"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "leftBounded"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "productBounded"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "rightBounded"
+        },
+        {
+          "class": "metadata-status-use",
+          "migration_action": "preserve-status-surface",
+          "name": "round278ConnectedCovarianceLimitCompilerLevel"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "selectedConnectedCovarianceMagnitudeConverges"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+      "in_context_audit": false,
+      "line": 37,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "mapping-incomplete",
+      "probe_receipt_count": 0,
+      "queue": "bookkeeping-context",
+      "scope": "historical-round-migration",
+      "source_sha256": "1c8f594ebb70cccfa21b59707cf4d57207df20a7ce2101096a4e0bc47c701500",
+      "used_names": [
+        "Index",
+        "ScalarCovarianceConvergenceExtension",
+        "SelectedConnectedCovarianceTests",
+        "connectedCovarianceMagnitude",
+        "leftBounded",
+        "productBounded",
+        "rightBounded",
+        "round278ConnectedCovarianceLimitCompilerLevel",
+        "selectedConnectedCovarianceMagnitudeConverges"
+      ]
+    },
+    {
+      "action": "bookkeeping-context",
+      "blocking_for_migration": false,
+      "consumer": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonCovarianceExact.agda",
+      "declaration_actions": [
+        {
+          "class": "shared-structural-bundle",
+          "migration_action": "extract-shared-record-bundle",
+          "name": "WilsonTwoInsertionConnectedShell"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectedCovarianceMagnitude"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectingClusterMeetsBothWilsonSupports"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectingRoot"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "physicalDistance"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "scaleOf"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "shellData"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "stateAtScale"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "volumeOf"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "wilsonConnectedCovarianceBelowConnectingShell"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonTwoInsertionConnectedShellRound491Exact",
+      "in_context_audit": false,
+      "line": 39,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "mapping-incomplete",
+      "probe_receipt_count": 0,
+      "queue": "bookkeeping-context",
+      "scope": "historical-round-migration",
+      "source_sha256": "1c8f594ebb70cccfa21b59707cf4d57207df20a7ce2101096a4e0bc47c701500",
+      "used_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "connectedCovarianceMagnitude",
+        "connectingClusterMeetsBothWilsonSupports",
+        "connectingRoot",
+        "physicalDistance",
+        "scaleOf",
+        "shellData",
+        "stateAtScale",
+        "volumeOf",
+        "wilsonConnectedCovarianceBelowConnectingShell"
+      ]
+    },
+    {
+      "action": "bookkeeping-context",
+      "blocking_for_migration": false,
+      "consumer": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsSourceFirstWilsonMixedLogCovarianceExact.agda",
+      "declaration_actions": [
+        {
+          "class": "shared-structural-bundle",
+          "migration_action": "extract-shared-record-bundle",
+          "name": "ScalarCovarianceConvergenceExtension"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectedCovarianceMagnitude"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectedCovarianceValue"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+      "in_context_audit": false,
+      "line": 30,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "mapping-incomplete",
+      "probe_receipt_count": 0,
+      "queue": "bookkeeping-context",
+      "scope": "historical-round-migration",
+      "source_sha256": "431d6b3c26efbd72811725bf9593e44dca5bc7310ab7ef9c03c2d394a3d4b4b8",
+      "used_names": [
+        "ScalarCovarianceConvergenceExtension",
+        "connectedCovarianceMagnitude",
+        "connectedCovarianceValue"
+      ]
+    },
+    {
       "action": "shared-bundle-migration",
       "blocking_for_migration": true,
       "consumer": "DASHI.Physics.YangMills.YangMillsSubmissionExactCutset",
@@ -30606,6 +31151,716 @@
       "used_names": [
         "PhysicalClosureRound6ExactCutset"
       ]
+    },
+    {
+      "action": "bookkeeping-context",
+      "blocking_for_migration": false,
+      "consumer": "DASHI.Physics.YangMills.YangMillsWilsonContinuumClusteringExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsWilsonContinuumClusteringExact.agda",
+      "declaration_actions": [
+        {
+          "class": "shared-structural-bundle",
+          "migration_action": "extract-shared-record-bundle",
+          "name": "WilsonTwoInsertionConnectedShell"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "asR274TwoSourceConnectedRootedShellData"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectedCovarianceMagnitude"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "physicalDistance"
+        },
+        {
+          "class": "metadata-status-use",
+          "migration_action": "preserve-status-surface",
+          "name": "round491R274CompilerReuseLevel"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "stateAtScale"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonTwoInsertionConnectedShellRound491Exact",
+      "in_context_audit": false,
+      "line": 30,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "mapping-incomplete",
+      "probe_receipt_count": 0,
+      "queue": "bookkeeping-context",
+      "scope": "historical-round-migration",
+      "source_sha256": "cb9d4f6ea41e0b53c9dc5384241e3c767a199108d0dafb30a338008e49f7baff",
+      "used_names": [
+        "WilsonTwoInsertionConnectedShell",
+        "asR274TwoSourceConnectedRootedShellData",
+        "connectedCovarianceMagnitude",
+        "physicalDistance",
+        "round491R274CompilerReuseLevel",
+        "stateAtScale"
+      ]
+    },
+    {
+      "action": "bookkeeping-context",
+      "blocking_for_migration": false,
+      "consumer": "DASHI.Physics.YangMills.YangMillsWilsonContinuumClusteringExact",
+      "consumer_path": "DASHI/Physics/YangMills/YangMillsWilsonContinuumClusteringExact.agda",
+      "declaration_actions": [
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectedCovarianceGeometricBound"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "connectedCovarianceMagnitude"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "physicalDistance"
+        },
+        {
+          "candidate_status": null,
+          "class": "unresolved-semantic-mapping",
+          "name": "stateAtScale"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP116TwoSourceConnectedClusteringRound274Exact",
+      "in_context_audit": false,
+      "line": 31,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "mapping-incomplete",
+      "probe_receipt_count": 0,
+      "queue": "bookkeeping-context",
+      "scope": "historical-round-migration",
+      "source_sha256": "cb9d4f6ea41e0b53c9dc5384241e3c767a199108d0dafb30a338008e49f7baff",
+      "used_names": [
+        "connectedCovarianceGeometricBound",
+        "connectedCovarianceMagnitude",
+        "physicalDistance",
+        "stateAtScale"
+      ]
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98MultiscaleAveragingDerivativeRound126Exact",
+      "in_context_audit": true,
+      "line": 37,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact",
+      "in_context_audit": true,
+      "line": 38,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119RelativeContourYRound155Exact",
+      "in_context_audit": true,
+      "line": 39,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119ExistingPrincipalLogRound156Exact",
+      "in_context_audit": true,
+      "line": 40,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact",
+      "in_context_audit": true,
+      "line": 41,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DifferentialDexpRound159Exact",
+      "in_context_audit": true,
+      "line": 42,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119SelectedBackgroundBondWeldRound170Exact",
+      "in_context_audit": true,
+      "line": 43,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushCalculusReuseRound177Exact",
+      "in_context_audit": true,
+      "line": 44,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushSelectedCutProducerRound178Exact",
+      "in_context_audit": true,
+      "line": 45,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Equation119PointwiseSemanticSelectedCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSemanticSelectedCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveCoarseBondSourceRound182Exact",
+      "in_context_audit": true,
+      "line": 46,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "6f1a782566edb75e02d31571fcdec9f78ed9d7a5a1fd65b90742da105529aac6",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119DifferentialDexpRound159Exact",
+      "in_context_audit": true,
+      "line": 24,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushCalculusReuseRound177Exact",
+      "in_context_audit": true,
+      "line": 25,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119FederbushSelectedCutProducerRound178Exact",
+      "in_context_audit": true,
+      "line": 26,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119OneStepDerivativeRound146Exact",
+      "in_context_audit": true,
+      "line": 27,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119LiteralPathRound147Exact",
+      "in_context_audit": true,
+      "line": 28,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Path13PhysicalPeriodicRealizationRound192Exact",
+      "in_context_audit": true,
+      "line": 32,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact",
+      "in_context_audit": true,
+      "line": 33,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98Equation119PositiveCoarseBondSourceRound182Exact",
+      "in_context_audit": true,
+      "line": 34,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanCMP98SelectedPhysicalUnitCarrierRound187Exact",
+      "in_context_audit": true,
+      "line": 36,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanFederbushRationalMatrixRealImageRound208Exact",
+      "in_context_audit": true,
+      "line": 37,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanTranslatedCenteredEmbeddingRound163Exact",
+      "in_context_audit": true,
+      "line": 46,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanCMP98Path13DirectCalculusSourceFamilyExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanCMP98Path13DirectCalculusSourceFamilyExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanPeriodicSegmentCommutationRound162Exact",
+      "in_context_audit": true,
+      "line": 47,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "bd7155f5bbd2ca6139ab8d42af1430530527268d8d2bfb554f39c6886b4c68b3",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonCMP116ConnectingTailExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonCMP116ConnectingTailExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
+      "in_context_audit": true,
+      "line": 39,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "953d3be87bbbaa35d6d6300a38f5b17955096ce526b5de6847d0d4978323d848",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
+      "in_context_audit": true,
+      "line": 31,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "eef68a5f6b62498de8ae1d99b3abb0ab399912eee82750e4a6352ab3cc203ebd",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstJetLocalizationExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
+      "in_context_audit": true,
+      "line": 36,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "eef68a5f6b62498de8ae1d99b3abb0ab399912eee82750e4a6352ab3cc203ebd",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralTwoWilsonSourceFirstNormalizedJetExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
+      "in_context_audit": true,
+      "line": 42,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "b9a51c695d2a57cb2380cb252584e49f632bf1b729ff6d1c477209c232c2cca5",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedJetLocalizationSourceExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
+      "in_context_audit": true,
+      "line": 32,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "63e0eb302ce8e8eceefb05634c82d4c028bf7d937f6b42d76b4b579302aad63b",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedJetLocalizationSourceExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedJetLocalizationSourceExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
+      "in_context_audit": true,
+      "line": 33,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "63e0eb302ce8e8eceefb05634c82d4c028bf7d937f6b42d76b4b579302aad63b",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedLocalizationSourceExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedLocalizationSourceExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
+      "in_context_audit": true,
+      "line": 35,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "347a7b55e43e1f709dafa968745f1939ad4fc3b22df33c8e294fa6e92222d3da",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonMarkedLocalizationSourceExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonMarkedLocalizationSourceExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
+      "in_context_audit": true,
+      "line": 36,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "347a7b55e43e1f709dafa968745f1939ad4fc3b22df33c8e294fa6e92222d3da",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonWEXTTheoremExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonWEXTTheoremExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonMixedLogCovarianceRound573Exact",
+      "in_context_audit": true,
+      "line": 25,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "2eef5e2ce861f399d60baa1a2273403e269e90869b48f9b8bc612b3b00d8285d",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanLiteralWilsonWEXTTheoremExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanLiteralWilsonWEXTTheoremExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
+      "in_context_audit": true,
+      "line": 28,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "2eef5e2ce861f399d60baa1a2273403e269e90869b48f9b8bc612b3b00d8285d",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.BalabanWilsonSourceFirstWEXTMaxCutExact",
+      "consumer_path": "DASHI/Physics/YangMills/BalabanWilsonSourceFirstWEXTMaxCutExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
+      "in_context_audit": true,
+      "line": 41,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "a476d61849f239d55634e0ae1fde48d50b782c11141f159c630a089ccd813541",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.Everything",
+      "consumer_path": "DASHI/Physics/YangMills/Everything.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.BalabanWilsonWEXTMaxCutRound494Exact",
+      "in_context_audit": true,
+      "line": 28,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "97ab76d99c41da7cf07043a54b46581d2d723e4b9e40f8a18f66347d6cbb6c6c",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsSourceFirstWilsonCovarianceRound556Exact",
+      "in_context_audit": true,
+      "line": 35,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "68ade9fb374218e4fa3840052f4a6203a42063aa7ae86a09fc8b7918d062a0c4",
+      "used_names": []
+    },
+    {
+      "action": "context-probe-required",
+      "blocking_for_migration": true,
+      "consumer": "DASHI.Physics.YangMills.YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact",
+      "consumer_path": "DASHI/Physics/YangMills/YMClayOriginalWilsonMarkedOS1AllTimesProducerWeldExact.agda",
+      "declaration_actions": [],
+      "historical_module": "DASHI.Physics.YangMills.YangMillsWilsonContinuumClusteringRound551Exact",
+      "in_context_audit": true,
+      "line": 36,
+      "passing_probe_receipt_count": 0,
+      "plan_status": "context-audit-only",
+      "probe_receipt_count": 0,
+      "queue": "mechanical-repair",
+      "scope": "historical-round-migration",
+      "source_sha256": "68ade9fb374218e4fa3840052f4a6203a42063aa7ae86a09fc8b7918d062a0c4",
+      "used_names": []
     }
   ],
   "schema_version": 1,
@@ -30618,8 +31873,8 @@
     "probe": ".dashi/round-stranded/ym-context-probe.json"
   },
   "unique_declaration_action_counts": {
-    "metadata-status-use": 85,
+    "metadata-status-use": 86,
     "shared-structural-bundle": 149,
-    "unresolved-semantic-mapping": 772
+    "unresolved-semantic-mapping": 735
   }
 }
