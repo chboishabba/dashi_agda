@@ -33,6 +33,7 @@ return {status:"RESIDUAL",work:cap-B.left}
 }catch(e){if(e instanceof Refusal)return {status:"UNKNOWN",work:cap-B.left};throw e}}
 function checkEmpty(n,F,r,cap){try{return r.rule==="bit_label_capacity"&&verify(n,F,r.blocks,new Work(cap))&&r.blocks.length>2**r.blocks[0].length}catch{return false}}
 function gen(l,p){let h=2**l,F=[];for(let i=0;i<p;i++)for(let j=i+1;j<p;j++)for(let a=0;a<h;a++)F.push([...seq(l).map(k=>a>>k&1?-(i*l+k+1):i*l+k+1),...seq(l).map(k=>a>>k&1?-(j*l+k+1):j*l+k+1)]);return F}
+if(typeof module!=="undefined"&&require.main!==module)return {produce,checkEmpty};
 let seed=5402,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n},stats={cases:[],renamed:0,negative:0,extensionChecks:0};
 for(let l of [1,2,3,4,5])for(let extra of [0,1]){let h=2**l,p=h+extra,n=p*l,F=gen(l,p),q=produce(n,F,100000000);ck(q.status===(extra?"EMPTY":"WITNESS"),"original");
 if(extra){ck(checkEmpty(n,F,q.receipt,100000000));let G=F.slice(1);ck(!checkEmpty(n,G,q.receipt,100000000));let z=produce(n,G,100000000);ck(z.status!=="EMPTY","deleted edge");let x=0n;for(let i=2;i<p;i++)for(let k=0;k<l;k++)if((i-1)>>k&1)x|=1n<<BigInt(i*l+k);ck(valid(G,x)&&!valid(F,x),"omitted collision witness");stats.negative++}
@@ -42,4 +43,4 @@ for(let a=0;a<h;a++){let bits=seq(l).map(j=>a>>j&1),one=seq(h).map(b=>Number(seq
 stats.cases.push({l,h,p,n,m:F.length,status:q.status,work:q.work,receiptBytes:q.receipt?JSON.stringify(q.receipt).length:0})}
 ck(produce(3,gen(1,3),0).status==="UNKNOWN");return {status:"PASS",stats,scope:"new typed code-label capacity rule, not original Section53 nor Res-parity"}
 }
-console.log(JSON.stringify(bitCapacity(),null,2));
+if(typeof module!=="undefined") {if(require.main===module)console.log(JSON.stringify(bitCapacity(),null,2));else module.exports=bitCapacity();}
