@@ -533,3 +533,42 @@ general Lean/Agda proof verification; W5/W6 unchanged independent
 source lanes. Actual local donors/corpora/GPU unavailable; no new
 kernel or empirical acceptance. See Leech runbook; continue before
 operator handoff.
+
+
+### Proof-first composite route metric and history-patch closure
+
+User instruction: solve analytically until actual learned state or
+native execution becomes indispensable. Reopened original
+X369OriginalDirectedTriadC3PolynomialCandidate, X369DirectedRouterConditionalCodecExact,
+LeechWeightedHistoryMoEBidiExact and X369R4SourceReceiptAndHistoryFibreMaxCut20261117.
+Leech #5 1c3d8ea and new formal modules:
+- X369CompositeR4FeatureMetricExact c2a929b/b62e9f1: arbitrary
+  independent cyclic orientations preserve complete q vector, hence
+  deterministic q-gate; commute with internal phase; absolute
+  rotation energy and directed polynomial combine. Integer source
+  proof and unary numerator factorization, fixed real scalings
+  and float transport remain separate. Composite ideal feature
+  energy 2A (C2/C2) or A+D_e (C2/C3 and mixed), A=2 sum q(abs x),
+  D_e=2 sum q(x)q(h_e). Independent local SymPy 10/10.
+- Exact stored rational implementation and opposite top1 witness
+  despite same feature energy (6 each expert). Common unary terms
+  cancel only in ideal relative arithmetic. Existing strict interval
+  owner reused with external error enclosures.
+- LeechRoutePatchConsumerExact 6bbed61: BIDI history condition
+  for arbitrary indexed masks with same local update: next memory
+  equality iff changed membership experts have update=old.
+  Zero-extended weighted output residual exact sum of weight
+  differences times same local value. No future congruence follows
+  from current output alone. Existing signed-history collision
+  and ConsumerFibreRepairExact still own the global obstruction.
+- Leech native fixed-route/reroute diagnostic 7a20168/2ac21c6,
+  actual selected execution, inactive history retention, common
+  update/patch error, composite feature/q-gate diagnostics 726c839.
+  Two new regression modules written, unrun. Formal kernels unrun.
+No actual donor, native float interval bound, empirical effect or
+new W5/W6 source acceptance. Remaining: actual independently
+certified arithmetic/guard inputs and fitted consumer instantiation,
+C3^2/E8 architecture controls, novel-task transfer, general prover
+evaluation, empirical causal and quality/cost conclusions. Do not
+run to rediscover exact identities; local native evidence needed
+only for source/FP/learned outcomes after source construction.
