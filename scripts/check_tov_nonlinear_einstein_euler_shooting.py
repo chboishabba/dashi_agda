@@ -23,7 +23,7 @@ def coefficients(lam):
     return lambda y:fn(y*y,lam)
 
 
-def run(lam=.1,speed=.02,n=240):
+def run(lam=.1,speed=.02,n=240,return_snapshot=False):
     assert n>=80 and 0<lam<=.25 and abs(speed)<.15
     coeff=coefficients(lam);alpha=lam*(lam+2)
     f0wall=1-2*alpha/15
@@ -115,6 +115,11 @@ def run(lam=.1,speed=.02,n=240):
             acceleration_r90=float(acceleration[int(n*.9)]),
             acceleration_max_interior=float(np.max(np.abs(acceleration[4:-4])))),
           flush=True)
+    if return_snapshot:
+        return {"r":radii,"m":mm,"N":nn,"f":ff,"Y":Y,"Yr":Yr,
+                "U":U,"a":a,"d":d,"V":V,"ax":ax,"dx":dx,"Vx":Vx,
+                "fr":fr,"ft":ft,"nu":nu,"acceleration":acceleration,
+                "k":k,"mass":m,"angular_mismatch":angular_mismatch}
     return k,m,angular_mismatch
 
 
