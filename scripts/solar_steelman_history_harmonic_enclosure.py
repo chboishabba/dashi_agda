@@ -7,6 +7,25 @@ from functools import lru_cache
 from solar_steelman_history_polynomial_defect import bernstein_bound
 
 s=S.Symbol('s',real=True)
+SQRT2_LO=S.Rational(1414213562373095048801688724209,10**30)
+SQRT2_HI=SQRT2_LO+S.Rational(1,10**30)
+assert SQRT2_LO**2<2<SQRT2_HI**2
+
+def rational_quadratic(p):
+    # Enclose exact Q(sqrt(2))[s] coefficients by a rational polynomial
+    # and a uniform error on s in [0,1]. No floating conversion.
+    q=S.S.Zero;err=S.S.Zero
+    mid=(SQRT2_LO+SQRT2_HI)/2
+    for (k,),coeff in S.Poly(p,s,extension=S.sqrt(2)).terms():
+        v=S.expand(S.radsimp(coeff))
+        b=S.expand(v).coeff(S.sqrt(2))
+        a=S.simplify(v-b*S.sqrt(2))
+        if not (a.is_Rational and b.is_Rational):
+            raise TypeError('coefficient outside Q(sqrt(2))')
+        q+=(a+b*mid)*s**k
+        err+=abs(b)*(SQRT2_HI-SQRT2_LO)/2
+    return q,err
+
 def rat(v):
     if isinstance(v,(float,S.Float)):raise TypeError('exact rational required')
     return S.Rational(v)
@@ -17,8 +36,11 @@ class Ball:
     def __init__(self,p,e=0):
         p=S.sympify(p)
         if p.has(S.Float):raise TypeError('exact rational polynomial required')
+        if p.has(S.sqrt(2)):
+            p,extra=rational_quadratic(p)
+        else:extra=S.S.Zero
         self.p=S.Poly(p,s,domain=S.QQ).as_expr()
-        self.e=rat(e)
+        self.e=rat(e)+extra
         assert self.e>=0
     def __add__(self,o):
         if not isinstance(o,Ball):o=Ball(o)
@@ -93,5 +115,11 @@ def fixture():
     C,Z=trig(0,1,1,3)
     assert C.p==1-s*s/2 and Z.p==s-s**3/6 and C.e==S.Rational(1,24)
     assert (Ball(s,S.Rational(1,10))*Ball(2,S.Rational(1,10))).e==S.Rational(31,100)
-    print('PASS exact harmonic enclosure primitives')
+    q=Ball(S.sqrt(2)*s**2+S.Rational(3,2))
+    assert q.p==S.Rational(3,2)+(SQRT2_LO+SQRT2_HI)*s**2/2
+    assert q.e==(SQRT2_HI-SQRT2_LO)/2
+    try:Ball(S.sqrt(3))
+    except (TypeError,S.polys.polyerrors.CoercionFailed):pass
+    else:raise AssertionError('unadmitted algebraic coefficient')
+    print('PASS exact harmonic and Q(sqrt(2)) enclosure primitives')
 if __name__=='__main__':fixture()
