@@ -2,6 +2,18 @@
 
 Scope: the three lanes in the current audit. No PNP change; do not alter NS/Hodge ownership or scope. This supersedes stale missing-constructor descriptions, not independent mathematical obligations. Use source bodies, preserve original objects and signed residuals, discharge from the terminal backward, and do not substitute a new assumption record for an inhabitant.
 
+## 29 November — real residual telescope and central Mellin continuation
+
+YM #1557: commits c65e881dcc7198f3048cbc75c3d0b6570a3e400b and 3b1d8e3117779bbfcdfb385051466e79a106ac2f implement the positive-fibre conditional covariance identity, adjacent chart normalizer and marked moment identification, recursively transported conditional means, signed residual telescope and absolute envelope on the actual variable Wilson effective trajectory. Source-written, conditional on existing Haar, inverse and real authorities. Remaining: measurable integration class, truncated zero-mass sectors, literal CMP98 Q and historical measure/Equation171, uniform physical rate and continuum. No fresh native acceptance.
+
+BSD #124: commit 06ec0948a65035a6cff5e6b2b499da424983ea7b repairs the pinned Mathlib v4.28 StrongFEPair API and writes actual infinite eta q-product realness, positivity and central Mellin nonvanishing. Same-curve identification still requires EtaEllipticAllCoefficientAgreement, through the existing Jacobi/CM or Sturm producer. No universal rank or Sha conclusion, no kernel run.
+
+RH #121: commit 8d026b2e8623119d2ccc39d7e9fdaf9a005a6006 records byte-matched local Python tests, 66/66 normal and optimized. These are synthetic parser fixtures, not native proof acceptance. Lean/Lake/Agda absent in current runtime; use existing isolated source admission and retain separate Agda semantic ingress.
+
+Next: actual BSD coefficient agreement, literal YM historical source geometry and physical signed residual estimate, and native RH admission. Keep PNP unchanged.
+
+---
+
 ## 29 November — continuation: exact same-source trajectory, full Selmer short exactness, direct original RH audit
 
 - YM specialist #1557 advanced independently to 027a593993e261a4f3bf0a935a3f606d2f7a267e with light91/light92 two-step effective tower receipts. Reuse, not repeat. New commit [27d17d05](https://github.com/chboishabba/dashi_agda/commit/27d17d054bce28355b8c878686778b30915dc0d8) extends that owner with arbitrary-depth effective trajectory, bottom uniqueness, actual ordered Haar join/cast integral, one-step and all-depth preservation of marked mass, and normalized original Z/F/G/FG covariance recovery. Source-written, not kernel-checked. The physical conditional mean covariance plus signed fibre term is a different decomposition, NOT a zero residual from marked preservation. Existing BalabanFiniteRGMultiscaleCovarianceTelescopingExact is rational; remaining weld is actual conditional expectation on this real density with nonzero/zero fibre normalization, same-source law of total covariance and physical bound. Literal CMP98 Q and CMP119/122-II source domains/measure/Equation171 remain unpaid. Keep specialist implementation on #1557; no copy to rollup.
