@@ -1,14 +1,14 @@
 {
   "analyzer": "scripts/round_consolidation_ledger.py",
-  "blocked_module_count": 677,
+  "blocked_module_count": 676,
   "deletion_policy": "fail closed: no deletion is authorized by this report; safe_to_delete requires a later reviewed rewiring and Agda check",
   "endpoint_manifest": "/home/c/Documents/code/dashi_agda/Docs/physics/YMClayEndpointPhaseLemmaManifest20261108.json",
-  "historical_module_count": 677,
+  "historical_module_count": 676,
   "mapping_count": 0,
   "mapping_policy": "mapping keys identify historical declarations as module::name; mapping targets identify non-Round canonical declarations as module::name",
   "migration_action_counts": {
     "assign-canonical-recipient": 0,
-    "delete-historical-island-after-import-scan": 2,
+    "delete-historical-island-after-import-scan": 1,
     "delete-orphan-after-import-scan": 1,
     "extract-into-canonical-recipient": 0,
     "rewire-nonhistorical-consumers": 466,
@@ -48649,8 +48649,7 @@
       ],
       "historical_kind": "validation",
       "historical_only_consumers": [
-        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound46NormalFormAuthorityValidation",
-        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound47PhysicalProducerValidation"
+        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound46NormalFormAuthorityValidation"
       ],
       "importer_count": 1,
       "importers": [
@@ -48700,64 +48699,19 @@
         "DASHI.Physics.YangMills.BalabanYM4RGInvariantRegionPhysicalGapExact"
       ],
       "historical_kind": "validation",
-      "historical_only_consumers": [
-        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound47PhysicalProducerValidation"
-      ],
-      "importer_count": 1,
-      "importers": [
-        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound47PhysicalProducerValidation"
-      ],
-      "mapped_declarations": {},
-      "migration_action": "delete-historical-island-after-import-scan",
-      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound46NormalFormAuthorityValidation",
-      "nonhistorical_importers": [],
-      "orphan_deletion_candidate": false,
-      "package_ids": [],
-      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound46NormalFormAuthorityValidation.agda",
-      "preferred_canonical_targets": [],
-      "required_agda_verification_commands": [
-        "DASHI_NO_TMUX=1 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayHighestAlphaRound46NormalFormAuthorityValidation.agda"
-      ],
-      "reverse_cone_concrete_consumers": [],
-      "reverse_cone_nonhistorical_consumers": [],
-      "reverse_cone_umbrella_consumers": [],
-      "safe_to_delete": false,
-      "same_name_declaration_candidates": {},
-      "terminal_recipient_candidates": []
-    },
-    {
-      "canonical_consumer_modules": [],
-      "declaration_evidence": {
-        "exact_recipient_matches": [],
-        "historical_declaration_count": 0,
-        "signature_recipient_matches": [],
-        "unresolved_residuals": []
-      },
-      "deletion_blockers": [
-        "no-terminal-recipient-consumer",
-        "no-declaration-level-recipient-match",
-        "no-package-evidence"
-      ],
-      "direct_imports": [
-        "DASHI.Physics.YangMills.BalabanCMP109Equation012PrimitiveActionsAreL13Exact",
-        "DASHI.Physics.YangMills.BalabanCMP109PrincipalLogNonidentityFirstOrderExact",
-        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound46NormalFormAuthorityValidation",
-        "DASHI.Physics.YangMills.BalabanSelectedBackgroundLiteralPlaquetteFamilyProducerExact"
-      ],
-      "historical_kind": "validation",
       "historical_only_consumers": [],
       "importer_count": 0,
       "importers": [],
       "mapped_declarations": {},
       "migration_action": "delete-orphan-after-import-scan",
-      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound47PhysicalProducerValidation",
+      "module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound46NormalFormAuthorityValidation",
       "nonhistorical_importers": [],
       "orphan_deletion_candidate": true,
       "package_ids": [],
-      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound47PhysicalProducerValidation.agda",
+      "path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound46NormalFormAuthorityValidation.agda",
       "preferred_canonical_targets": [],
       "required_agda_verification_commands": [
-        "DASHI_NO_TMUX=1 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayHighestAlphaRound47PhysicalProducerValidation.agda"
+        "DASHI_NO_TMUX=1 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/BalabanClayHighestAlphaRound46NormalFormAuthorityValidation.agda"
       ],
       "reverse_cone_concrete_consumers": [],
       "reverse_cone_nonhistorical_consumers": [],

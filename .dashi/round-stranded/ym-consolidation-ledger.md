@@ -2,14 +2,14 @@
 
 Migration worklist: the goal is to remove every historical Round module after reviewed extraction and verification. This report does not yet rewrite or delete files.
 
-- Historical modules: **677**
+- Historical modules: **676**
 - Candidate terminal recipients: **14**
 - Currently safe to delete: **0**
-- Blocked: **677**
+- Blocked: **676**
 - Delete unreferenced historical leaves after final import scan: **1**
 - Rewire existing canonical consumers: **466**
 - Rewire umbrella consumers: **208**
-- Delete closed historical islands after import scan: **2**
+- Delete closed historical islands after import scan: **1**
 - Extract into an existing canonical recipient: **0**
 - Assign a canonical recipient first: **0**
 
@@ -353,8 +353,7 @@ A module is safe only after its consumers are rewired, its declarations are repr
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound29UnifiedGateValidation` | validation | rewire-nonhistorical-consumers | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation` | validation | rewire-nonhistorical-consumers | 1 | 0 | 0 | current-nonhistorical-importers, no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound42MasterReconciledValidation` | validation | delete-historical-island-after-import-scan | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
-| `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound46NormalFormAuthorityValidation` | validation | delete-historical-island-after-import-scan | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
-| `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound47PhysicalProducerValidation` | validation | delete-orphan-after-import-scan | 0 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
+| `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound46NormalFormAuthorityValidation` | validation | delete-orphan-after-import-scan | 0 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact` | exact-or-source | rewire-nonhistorical-consumers | 2 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, residual-package-evidence |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound79TopDownBudgetOptimizationExact` | exact-or-source | rewire-nonhistorical-consumers | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound80SevenAnalyticLeafAttackExact` | exact-or-source | rewire-nonhistorical-consumers | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match |
