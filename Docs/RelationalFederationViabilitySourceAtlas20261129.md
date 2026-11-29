@@ -55,3 +55,6 @@ See [network proof and component attribution crosswalk](RelationalFederationLESN
 
 ## Temporal reproduction source lineage
 See [temporal network and financial reproduction](RelationalFederationTemporalReproduction20261129.md). New DASHI temporal composition consumes original LES quantity/spatial formal owners, earlier network incidence, circular finance and scoped option-path owners. Synthetic delayed delivery and bounded financial cases are not original LES observations or financial/legal findings. Exact local execution separate from kernel and native acceptance. Original LES, ITIR, JMD and intergenerational source authorities retained.
+
+## Reality-first lineage
+See [realised history and signed residual crosswalk](RelationalFederationRealityFirst20261129.md). User-directed world/model separation, original LES and ITIR/StatiBaker source roles, existing DASHI acquisition/reopening and robust intervention owners, new downstream signed arithmetic and synthetic fixture are distinct. No occurrence, loss cause, wrongdoing or authority inferred from observation discrepancy. No external source claims.
