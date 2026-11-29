@@ -285,6 +285,21 @@ PARTS["terminal"] += [
 
 PARTS["terminal"] += [("BR311.maxwell7","check_hopf369_br311_maxwell_sbp_sat.py",("--n","7")),("BR311.maxwell9","check_hopf369_br311_maxwell_sbp_sat.py",("--n","9"))]
 
+PARTS["terminal"] += [
+ ("BR312.manufactured7","check_hopf369_br312_conformal_adm_sbp.py",("--n","7")),
+ ("BR312.manufactured9","check_hopf369_br312_conformal_adm_sbp.py",("--n","9")),
+ ("BR312.original7","check_hopf369_br312_conformal_adm_sbp.py",("--n","7","--mode","original")),
+ ("BR312.original9","check_hopf369_br312_conformal_adm_sbp.py",("--n","9","--mode","original")),
+ ("BR313.manufactured7","check_hopf369_br313_midpoint_conformal_sbp.py",("--n","7")),
+ ("BR313.manufactured9","check_hopf369_br313_midpoint_conformal_sbp.py",("--n","9")),
+ ("BR313.original7","check_hopf369_br313_midpoint_conformal_sbp.py",("--n","7","--mode","original")),
+ ("BR313.original9","check_hopf369_br313_midpoint_conformal_sbp.py",("--n","9","--mode","original")),
+ ("BR314.manufactured7","check_hopf369_br314_reflecting_divcurl.py",("--n","7")),
+ ("BR314.manufactured9","check_hopf369_br314_reflecting_divcurl.py",("--n","9")),
+ ("BR314.original7","check_hopf369_br314_reflecting_divcurl.py",("--n","7","--mode","original")),
+ ("BR314.original9","check_hopf369_br314_reflecting_divcurl.py",("--n","9","--mode","original"))
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
