@@ -14,7 +14,7 @@ def verify(m,a,lo=S.Integer(0),hi=S.Rational(1,100),degree=4):
     P=S.diag(M,N,2*H)
     residual=P*core+core.T*P
     if residual!=S.zeros(n):raise AssertionError('Maxwell/material core skew mismatch')
-    assert all(v.is_Rational for v in core.values())
+    assert all(v.is_Rational for v in core)
     return dict(dim=n,core_skew=True,poly_error=ea)
 
 def fixture():
