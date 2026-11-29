@@ -8,7 +8,8 @@ def zero(z):
     assert s.simplify(s.factor(z))==0,s.factor(z)
 
 def main():
-    N,f,Rdot,Yr=s.symbols('N f v Yr',positive=True)
+    N,f,Yr=s.symbols('N f Yr',positive=True)
+    Rdot=s.symbols('v',real=True)
     A=s.symbols('A',positive=True)
     c=N*s.sqrt(f)
     ut=-Rdot*Yr
