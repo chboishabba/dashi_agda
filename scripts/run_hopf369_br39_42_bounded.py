@@ -354,6 +354,12 @@ PARTS["terminal"] += [
  ("BR324.exact","check_hopf369_br324_reservoir_certificate.py",())
 ]
 
+PARTS["terminal"] += [
+ ("BR325.ADMstress","check_hopf369_br325_adm_port_stress.py",()),
+ ("BR326.portDemand","check_hopf369_br326_source_admission.py",()),
+ ("BR327.stressInverse","check_hopf369_br327_stress_inverse.py",())
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
