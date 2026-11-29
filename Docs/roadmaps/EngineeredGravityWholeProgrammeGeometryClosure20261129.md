@@ -1017,3 +1017,70 @@ Whole-programme reverse frontier JSON preserves every original owner and all 36 
 **Next implementation frontier:** (1) higher material compatibility hierarchy and actual fixed-label nonlinear evolution of the repaired action with independent constraint and wall residual checks; derive uniform time-dependent graph bounds from the above *static* proof and prove no derivative loss, then reconstruct source-specific moving exterior and corner action. (2) In parallel, use already existing F8 native and graph energy/source/clock consumer gates, original Hopf ADM/subsidiary donors and source-specific G3/G4 producers; solve actual physical incoming constraints and trace rather than imposing F8 geometry on TOV. (3) For A/C/E/F/H/I use actual conserved material/current/support action as reverse receiver input, solve sourced geometry or derive impossibility with independent null alternatives. (4) Full literal checkout, formal kernel where applicable, source/clock-matched native receiver and continuum/empirical acceptance. All 36 primary physical obligations remain unpaid; the spherical fixed-mass no-go and reduced radial graph theorem narrow what must be solved.
 
 All five W4 scripts locally executed with exact Git blob matches to committed bytes (90s max per checker; no CI). 52 negative controls now declared; full aggregate and formal kernel not run. Commit the roadmap, exact local execution receipt and all code with the PR. Never conflate source-algebra success, reduced-operator analytic proof, numerical compatible initial data, full Einstein free-boundary theorem, or measured device behaviour.
+
+
+## W5 — Fixed-label moving collar: singular cancellation, constraint-volume bound and all-order formal compatibility
+
+This cut consumes the W4 original-action reconciliation, not a substituted material. The two action variants retain distinct nonlinear coefficients. It removes a leading singular-energy obstruction and constructs the actual normal Taylor recurrence at the moving vacuum wall. It does not yet construct a uniform nonlinear graph domain or a centre-to-wall solution.
+
+### W5.1 Moving radial principal matrix and singular energy
+
+On the monotone material chart \(y=Y,\ z=1-y,\ J=r_y,\ Z=Y_t/N,\ f=1-2m/r\), let \(D=(1-y^2)K(y,r)\) with \(K>0\) in a sufficiently small wall collar of the selected background, and \(L=H_y/D_y\) using **explicit** label derivatives at fixed areal radius. Use \(X=f/J^2-Z^2,\ \mathcal C=X-L\). The second evolution equation from W4 has singular source \(N D_y\mathcal C/(2D)\), with \(D_y/D=-1/z+O(1)\). The first-order principal matrix and selector are
+\[
+ A=N\begin{pmatrix}Z&J\\f/J^3&Z\end{pmatrix},\qquad P=\operatorname{diag}(0,1).
+\]
+The signed characteristic speeds are \(NZ\pm N\sqrt f/J\); their product is \(-N^2 X\). In particular, the normal recurrence must not be inverted on the null-material-gradient locus \(X=0\).
+
+For a smooth compatible background use the perturbation shear
+\[
+ \widehat{\delta J}=\delta J-\frac{J^3}{2f}\left(\frac{\delta f}{J^2}-L_r\delta r\right),\quad u=(\widehat{\delta J},\delta Z)^\top.
+\]
+Then \(\delta\mathcal C=-2f\widehat{\delta J}/J^3-2Z\delta Z\). The leading linearized singular term is exactly \(-(D_y/D)PAu\); smooth coefficients, compatible \(\mathcal C=O(z)\), and constraint-reconstructed metric perturbations supply the remaining bounded lower-order coefficients. The shear does not introduce higher derivatives of the independent material perturbation: \(\delta r_y=\delta J\), \(\delta m_y\) is the differentiated mass constraint, and \(\delta r_t,\delta m_t\) are given by the W4 evolution identities. These substitutions must be retained, including the signed velocity terms.
+
+The required symmetric matrix is
+\[
+ S=\begin{pmatrix}f/J^4&Z/J\\ Z/J&1\end{pmatrix},\qquad
+ u^\top S u=(u_2+Zu_1/J)^2+Xu_1^2/J^2,\qquad
+ SA=A^\top S.
+\]
+The crucial exact identity is \(SA/2=\operatorname{sym}(SPA)\). In the weighted energy \(D u^\top S u/2\), the leading singular contribution cancels the spatial derivative of the weight in the symmetric principal flux. The diagonal static symmetrizer alone does not cancel it at nonzero velocity. At fixed label, \(D_t/D=K_t/K\) has no moving-zero singularity. This is conditional on uniform positive timelike/metric margins and smooth bounded background coefficients; it is not a uniform nonlinear estimate. Source-byte-tested checker: scripts/check_tov_fixed_label_singular_symmetrizer.py, blob 182f5a9ce382ce4c54d0bac70eaa50ec1c09575c.
+
+### W5.2 Constraint elimination in the energy and the remaining trace
+
+The mass constraint and *relative* lapse constraint in unscaled physical stress are
+\[
+ m_y=4\pi r^2J\rho,\qquad
+ q_y=8\pi rJD(f/J^2+Z^2)/f,\quad q=\log(N/\sqrt f).
+\]
+The vacuum term \(NJm/(r^2f)\) in \(N_y\) cannot be dropped. In relative lapse and mass variables the coefficients of the material perturbations carry a factor \(D\) or \(H\), both \(O(z)\) for the two actions. The radius equation \(r_y=J\) does not carry this factor.
+
+For a collar \(0<z\le\delta\), anchor the linearized constraint ODE at \(\delta\). With \(V=(\delta r,\delta m,\delta q)\), bounded background coefficients and the W5 shear give \(V_z=B V+C u\) for bounded matrices. If \(\|B\|,\|C\|\le M\), variation of constants and Cauchy–Schwarz give
+\[
+ |V(z)|\le e^{M\delta}(|V(\delta)|+M\sqrt{\log(\delta/z)}\,\|u\|_{L^2(z\,dz)}).
+\]
+Since \(\int_0^\delta\log(\delta/z)dz=\delta\), this yields the unweighted volume bound
+\[
+ \|V\|_{L^2(0,\delta)}^2\le 2e^{2M\delta}\delta(|V(\delta)|^2+M^2\|u\|_{L^2(z\,dz)}^2).
+\]
+For smooth compatible linearized fields the wall weighted principal flux vanishes. Combining W5.1 with this bound, ordinary Young inequalities, and bounded background derivatives gives a **conditional uncommuted moving-collar energy inequality** of the form \(dE/dt\le C(E+|V(\delta)|^2)+F_{\rm inner}\), where \(E=\frac12\int D u^\top S u\) and the signed inner-face flux must be supplied by the interior solution. This is not a closed global estimate. In particular \(u_\epsilon=1/[z\log(1/\epsilon)]\) on \((\epsilon,1)\) has primitive integral 1 while \(\int z|u_\epsilon|^2dz=1/\log(1/\epsilon)\to0\). Smooth approximations give the same obstruction: the natural first energy cannot pay the wall-position trace. Do not assert a graph-domain trace without the required additional commuted estimate. Source-byte-tested checker: scripts/check_tov_fixed_label_constraint_energy.py, blob 779f643e78a11f00a4cacb3fc3a55e9c16ecb455.
+
+### W5.3 All-order formal normal recurrence, both action variants
+
+For a prescribed smooth timelike wall germ \(r(t,0)=R(t)\), constant wall mass \(M\), local clock \(N(t,0)=1\), and \(L(1,R)>0\), the wall Euler trace and level-set velocity give
+\[
+ J_0=\sqrt{\frac{1-2M/R-\dot R^2}{L(1,R)}},\qquad Z_0=-\dot R/J_0 .
+\]
+This is a local gauge choice, not normalization at infinity. Expand \(U=(J,Z)=\sum_{k\ge0}U_k(t)z^k\). At normal order \(k\ge1\), first reconstruct \(r_k,m_k,N_k\) by integrating the three radial constraints at order \(k-1\). They depend only on \(U_0,\ldots,U_{k-1}\) and previously reconstructed coefficients. Multiply the two material equations by \(z\); the derivative term at order \(k\) contributes \(-k A_0 U_k\), and the singular trace defect contributes \(-P A_0 U_k\), with all metric/radius coefficients at order \(k\) already known. Every remaining term, including \(\partial_t U_{k-1}\), is determined by lower normal orders. Thus the triangular formal inverse is
+\[
+ U_k=((kI+P)A_0)^{-1}B_k,\qquad
+ \det((kI+P)A_0)=-k(k+1)N_0^2 X_0 .
+\]
+This proves unique **formal** normal coefficients for a given wall germ in the stated nondegenerate class, not convergence or selection of that wall by centre-regular initial data. Analytic convergence, smooth compatibility with an independently supplied Cauchy family, and admissible global boundary clock are separate gates.
+
+The implementation uses exact rational bivariate Taylor arithmetic, the W4 explicit bare and repaired \(D,H\) separately at \(\lambda=1/10\), \(R(t)=1\pm t/10+t^2/50\), and positive constant \(M\) chosen from \(L(1,1)\) so the leading \(J_0(0)=1\). The normal inverse is evaluated recursively through degree five. The final jets are independently substituted into both material equations, \(r_z=-J\), mass and lapse radial constraints, level-set time evolution, and the W4 mass time equation; every asserted truncated coefficient is exactly zero. Four signed action/trajectory cases pass. The chosen wall is a formal local germ, not the W4 shooting trajectory or an evolved physical source. Source-byte-tested checker: scripts/check_tov_fixed_label_wall_taylor.py, blob ac246659b1d14bd2ecd0352c80435e063a274143.
+
+### W5.4 Remaining integrated continuation cut
+
+Reuse W4 repaired static Friedrichs graph proof, W5 actual moving principal cancellation, constraint elimination and compatibility recurrence together. The next mathematical target is a uniform commuted graph/trace estimate for the *time-dependent* material operator, with the radius trace supplied by that domain and lapse fixed by a single common exterior clock. Then prove centre regularity and match the interior/collar flux, construct nonlinear iteration and constraint propagation with uniform estimates, and reconstruct the common moving Israel/GHY corner geometry. The formal wall inverse is not an analytic or Cauchy evolution existence theorem. The fixed-mass spherical exterior no-go remains unchanged. No nonspherical, F8, G3/G4 or other lane physical claim is paid by the present radial result.
+
+Local exact replay: all three W5 checkers passed with per-checker 90s cap and their literal Git blobs verified. Runner registers them and the proof DAG pins their exact W4 source owner, with three added malformed-claim controls (55 declared). Full aggregate, native receiver, formal kernel and physical certification not run. All 12 lanes and 36 physical obligations remain OPEN.
