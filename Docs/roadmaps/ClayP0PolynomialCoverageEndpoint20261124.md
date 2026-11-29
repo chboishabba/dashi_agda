@@ -1,4 +1,8 @@
 
+## Live controlling Clay endpoint priorities — Section 64 (2026-11-29)
+
+[Section64 priority order, published MCSP lower-bound reconstruction and exact support-trie barrier](PNPSection64ClayEndpointGeneratorBoundary20261129.md). User-approved P0.1 published MCSP proof reconstruction; P0.2 actual threshold transfer or alternative magnification; P0.3 direct uniform affordable nonlinear original-residual progress or verified bypass; P0.4 S1/R1 unavoidable actual computational event costs/full-code closure; P0.5 native acceptance and dependency audit. Section96/seven-route ledger retains all thirteen original universal contracts and alternatives; no compulsory PRG, solver representation or reference-algorithm expansion. At small threshold mu<0.505, the all-wide-ROBP intermediate PRG target cannot be fooled by a distribution supported on small circuits: exact prefix trie has width at most |F_s|+1, log width O(N^mu log N). Pursue actual same-run constrained family or alternative magnification instead; do not conflate this obstruction with a tape lower bound. All Clay endpoints OPEN. Section64 reference executed, source-written mathematics not kernel accepted.
+
 
 
 ## Live delta — signed affine activation conflicts (2026-11-26)
