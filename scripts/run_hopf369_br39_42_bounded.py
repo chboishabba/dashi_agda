@@ -360,6 +360,8 @@ PARTS["terminal"] += [
  ("BR327.stressInverse","check_hopf369_br327_stress_inverse.py",())
 ]
 
+PARTS["terminal"] += (("BR328.moving","check_hopf369_br328_moving_worldtube_exact.py",()),("BR329.manufactured4","check_hopf369_br329_full_face_packet.py",("--n","4")),("BR329.manufactured5","check_hopf369_br329_full_face_packet.py",("--n","5")),("BR329.manufactured7","check_hopf369_br329_full_face_packet.py",("--n","7")),("BR329.manufactured9","check_hopf369_br329_full_face_packet.py",("--n","9")),("BR329.original7","check_hopf369_br329_full_face_packet.py",("--n","7","--mode","original")),("BR329.original9","check_hopf369_br329_full_face_packet.py",("--n","9","--mode","original")),("BR330.parity3","check_hopf369_br330_parity_trace.py",("--n","3")),("BR330.parity4","check_hopf369_br330_parity_trace.py",("--n","4")),("BR330.parity5","check_hopf369_br330_parity_trace.py",("--n","5")),("BR330.parity6","check_hopf369_br330_parity_trace.py",("--n","6")),("BR330.parity7","check_hopf369_br330_parity_trace.py",("--n","7")),("BR330.parity8","check_hopf369_br330_parity_trace.py",("--n","8")),("BR330.parity9","check_hopf369_br330_parity_trace.py",("--n","9")),("BR331.dual4","check_hopf369_br331_full_trace_bidirectional.py",("--n","4")),("BR331.dual5","check_hopf369_br331_full_trace_bidirectional.py",("--n","5")),("BR331.dual7","check_hopf369_br331_full_trace_bidirectional.py",("--n","7")),("BR331.dual8","check_hopf369_br331_full_trace_bidirectional.py",("--n","8")),("BR331.dual9","check_hopf369_br331_full_trace_bidirectional.py",("--n","9")),("BR332.all-grid","check_hopf369_br332_universal_parity_proof.py",()))
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
