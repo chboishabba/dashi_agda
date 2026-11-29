@@ -1,0 +1,99 @@
+{
+  "date": "2026-11-29",
+  "owner": "PR #1537",
+  "classification": "WHOLE_ENDPOINT_RECONCILIATION_AND_IMPLEMENTATION_NOT_FULL_PROOF",
+  "controlling_roadmap": "Docs/roadmaps/FilsingerWholeEndpointGeometryWeldMaxCut20261129.md",
+  "audited_existing_owners": [
+    "master DASHI/Physics/Motors/SmithFilsingerFullVectorPoyntingPortWeldExact.agda",
+    "master DASHI/Physics/Motors/SmithFilsingerFiniteVolumeMaxwellBoundaryWeldExact.agda",
+    "master DASHI/Physics/Motors/SmithFilsingerReplenishedCycleCapExact.agda",
+    "master DASHI/Physics/Motors/SmithFilsingerTimeIndexedTransferExact.agda",
+    "master DASHI/Physics/Motors/SmithFilsingerSunEarthCoupledSourceExact.agda",
+    "PR #1537 SmithFilsingerRetardedFaceCycleWeldExact.agda",
+    "PR #1537 SmithFilsingerSourceEdgeAdmissionBidiExact.agda",
+    "PR #1537 48-cell normalized Whitney/material and 599D delayed tangent",
+    "PR #1555 smith_filsinger_solar_vortex_sympy.py"
+  ],
+  "model_checkpoint_evidence": {
+    "ambient": 599,
+    "leaf": 451,
+    "physical_core": 323,
+    "exact_core_skew": true,
+    "real_first_slab": "[0,1/100]",
+    "sampled_parity": "12/12",
+    "exact_endpoint_cells": 48,
+    "periodic_store_floor": "exactly 1 for all 48 cells",
+    "time_varying_rational_centre_fixed_clock_output_jet": {
+      "primes": [
+        65537,
+        104729
+      ],
+      "rank": 451,
+      "first_full_order": 44
+    },
+    "strongest_known_limit": "first-slab rational centre and source/rotor output ODE; no entire Fourier/retarded return certificate",
+    "source_provenance": [
+      "Artifacts/smith-filsinger/solar_history_actual_distributed_execution_20261129.json",
+      "Artifacts/smith-filsinger/solar_history_prescribed_clock_451_observability_20261129.json",
+      "Artifacts/smith-filsinger/solar_history_all48_positive_store_floor_20261129.json"
+    ]
+  },
+  "new_proof_owners": [
+    "scripts/solar_steelman_history_weighted_reverse_cut.py",
+    "scripts/solar_steelman_history_modular_observability.py",
+    "scripts/solar_steelman_history_fixed_clock_jet.py",
+    "scripts/solar_steelman_history_observation_gram_weld.py",
+    "scripts/solar_steelman_history_observation_energy_weld.py",
+    "scripts/solar_steelman_history_delay_observation_weld.py",
+    "scripts/solar_steelman_history_tangent_template_exact.py",
+    "scripts/solar_steelman_paid_material_damping_weld.py"
+  ],
+  "runners": [
+    "scripts/check_solar_steelman_history_weighted_observability.py",
+    "scripts/check_solar_steelman_history_fixed_clock_jet.py",
+    "scripts/check_solar_steelman_actual_store_floor.py",
+    "scripts/check_solar_steelman_paid_material_reverse.py",
+    "scripts/check_solar_steelman_history_whole_endpoint_fixtures.py"
+  ],
+  "executed_new_local_checks": [
+    "independent 323D core weighted-skew residual exact zero (2.325 seconds)",
+    "finite-field first-slab frozen 451D centre rank369 at two primes",
+    "mixed-time source/rotor word ranks369→417→451 at two primes",
+    "fixed-clock source/rotor Taylor rank451 at order44 at two primes",
+    "periodic Fourier store offset gives exact floor1 in all 48 cells (0.561s)",
+    "hypothetical extra damping K=H requires 59046.25528162709 normalized mean source work at unit gain (0.284s)",
+    "local mathematically matching synthetic SPD, Gram, reverse-delay, nonlinear-tube and symbolic tangent fixtures PASS"
+  ],
+  "still_open": [
+    {
+      "id": "L0",
+      "need": "fully indexed original nonlinear 599D RHS-to-tangent exact equality incl directed active branches"
+    },
+    {
+      "id": "L1",
+      "need": "complete 2pi coefficient interval and retarded trace or rigorous whole-period coarse comparison"
+    },
+    {
+      "id": "L2",
+      "need": "cross-term physical metric/finite-window signed energy and full delayed history weight; naive block SPD uniform negative mu impossible"
+    },
+    {
+      "id": "L3",
+      "need": "true Fourier 451D quantitative robust finite-window observation Gram lower; rational centre jet rank insufficient"
+    },
+    {
+      "id": "L4",
+      "need": "same-object input-to-output forcing gain, flight/source work and strict continuous-history return"
+    },
+    {
+      "id": "L5",
+      "need": "nonlinear return remainder and coordinate tube; unperturbed positive store floor already DONE"
+    },
+    {
+      "id": "L6-L10",
+      "need": "physical material constitutive, full-field-to-original-port/face, independent measured natural source, original pins and competing mechanism discriminator; do not fabricate"
+    }
+  ],
+  "acceptance": "NOT_FULL_STABILITY_NOT_ORIGINAL_PHYSICAL_ADMISSION",
+  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed."
+}
