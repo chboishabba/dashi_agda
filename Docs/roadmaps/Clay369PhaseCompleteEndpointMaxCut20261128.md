@@ -3699,3 +3699,29 @@ RH #121: Original Mathlib completed-xi reflection source exists on donor #108, b
 NATIVE CAMPAIGN: Section55 runner 60763635c190d7ece21841899255584edd26c96f and fail-closed tests 47577779ee095bf1cb935236abcdde29ed49a151. Inventory 59 unique selected owner roots (previous verified 58 + one newly committed NS acceptance) + RH = 60 mandatory checks. Schema Clay55NativeAcceptanceV1. The new NS file exists by its owner PR commit but full 59/59 owner-path audit after this new file and Python regression/native checks remain pending. No falsely asserted native PASS or universal solution.
 
 Coarse endpoint sequence: original native repair → original mathematical signed/schematic transport → physically/arithmetically/computationally correct endpoint constructor → independent model acceptance. After a native failure, repair the theorem body rather than weakening the endpoint contract, adding fields for missing math, inventing new sources or relying on finite fixtures as proofs.
+
+
+## Section 56 — original NS pressure stability from genuine energy budget
+
+Date: 2026-11-29. METHOD: Reuse owner constructor, same carrier, bidi, retain signed phases and zero mode. No speculative endpoint assertion; distinguish local algebra, integrated estimates, physical reconstruction, actual global theorem and native acceptance.
+
+SOURCE #123:
+- Synthesis/NavierStokesOriginalPressureWeightedDifferenceExact.lean (1f3791ab5c2226bb31689bbc7948810cfa4da945), exact original fixed-frequency scalar Cauchy bound ‖pressureCell k u v‖ ≤ amplitude u * amplitude v, derives from Section55 normSq square bound, using Complex.normSq_eq_norm_sq, including k=0.
+- Same module original_pressure_cell_difference_bound proves two-pair weighted Young difference with genuine phase masses, no additional |k| denominator or external pressure unknown. Reuses pressureCell_bilinear_difference and original weighted_young_amplitudes.
+- Synthesis/NavierStokesOriginalPressureEnergyEnvelopeExact.lean (2f4d3b8092cdd88444d8595d0cd413c588cf0505) builds absolute summability and ‖originalPressureSeries k U‖ ≤ B for every k, from the original finite-subset energy budget, consuming original_energy_product_summable. This is a pointwise-in-time Fourier-output envelope, NOT a space-time pressure estimate and NOT a regularity theorem.
+- Native roots ClayNSSection56PressureWeightedDifferenceAcceptanceExact.lean (5ae6c97c36e2f4f4cf7c56c7688866d6dcc6a475) and ClayNSSection56PressureEnergyEnvelopeAcceptanceExact.lean (2fb9f75650789716ee665197a0eacc2b654ebc43).
+
+NATIVE: central runner 367b7e638dcdcd5d44910170666602498a8e5707 selects 61 distinct native owner acceptance roots + 1 pinned RH source admission = 62 required gates. Tests 679adb48c9b8508d3a1fbc4a865e6514fa489eb1, schema Clay56NativeAcceptanceV1. Exact 61-path uniqueness audited statically. Native Lean/Agda unavailable in this assistant container (command -v lean/lake/agda all missing); no kernel PASS or complete Python campaign receipt claimed. Section55 owner path audit 58/58 exists; new roots committed on correct owner branch, but are NOT compiled.
+
+THE NEXT SINGLE PROOF CHAIN, NOT A NEW INTERFACE: import IntegratedConvolutionLimitExact plus original finite pressure time-exchange. Use pressure amplitude majorant to bound integrals of pressureCell at every original k by a sum of ∫ phaseMass inputs, use the original energy finite-subset bound and involution p↦k-p to obtain integrated absolute summability of pressure cells. Prove originalPressureSeries integral = tsum pressureCell integrals using integral_tsum_of_summable_integral_norm. Apply weighted difference on original U, V, commute both infinite summations with the time integral and derive
+‖∫(P_k(U)-P_k(V))‖ ≤ E(U,V)/ε + ε B T.
+If E→0 in the existing original selected strong modal limit and B,T are uniform, first take sequence limit at each ε>0 then ε↓0 (or optimised square-root rate). Next weld original raw/projected/pressure coefficient identity to distributional Fourier PDE, energy cancellation and admissible energy inequality. Separately prove real cutoff-independent critical regularity bound and global continuation; without this, the original NS millennium endpoint remains open.
+
+ALL-CLAY RECONCILIATION:
+YM #1536 original signed scalar G=0 and twelve acceptance roots already exist, native --safe compile required; wider OS mass gap not implied.
+BSD #124 original Selmer/Sha[2], source crossing integral, and strict support-positivity repaired Section55; selected complex L-jet, rank equality and full Sha still absent.
+Hodge #124 original graded homogeneous cone/h-saturation and h=1 localized chart cocycle exist; genuine degree-zero Proj chart maps including h=0, proper cycle multiplicity and primitive class pairing remain.
+RH #121 external admission is not global zero exclusion on the actual completed xi. Donor #108 reflection already exists.
+PNP #119 original exhaustive SAT and shared Toffoli countergeometry prove that input-only read charging cannot lower bound unrestricted shared computational work; true P-vs-NP endpoint requires standard uniform computation cost and an unrestricted separation or polynomial algorithm.
+
+NO NATIVE PASS, NO UNIVERSAL ENDPOINT SOLVED. Commit source+native acceptance+roadmap together. Return to real mathematical obligations rather than multiplying interface layers.
