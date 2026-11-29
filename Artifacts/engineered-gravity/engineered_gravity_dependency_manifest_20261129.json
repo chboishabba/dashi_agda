@@ -660,6 +660,21 @@
       "physical_paid": false,
       "scope": "Frozen principal symbol of residual-only Bianchi equations at B=S=0 has a nilpotent rank-one Jordan block, frequency-growing amplification and requires momentum derivative control; not physical Einstein-matter instability or continuum illposedness theorem.",
       "source_equation": "A_t=N²*f*C_r, C_t=0 => principal matrix [[0,N²*f],[0,0]], norm² mode=1+k²*N^4*f²*t²"
+    },
+    "original_stress_noether_4d": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_original_stress_noether_4d.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "884068727ddf0edc2dacf3bfc10e7ed9d34d1729",
+      "physical_paid": false,
+      "scope": "Original radial sigma-model a,d,V stress gives full temporal and radial 4D divergence exactly -Y_mu*Euler; when original Euler holds matter source is conserved. Separate actual PDE evolution, moving wall graph trace and full GHY are open. Other G3/G4 actions need independent transport.",
+      "source_equation": "nabla_mu T^mu_t=-Y_t*Euler; nabla_mu T^mu_r=-Y_r*Euler; actual original rho,pr,pt,C=-2*d*Y_t*Y_r/N²"
     }
   }
 }
