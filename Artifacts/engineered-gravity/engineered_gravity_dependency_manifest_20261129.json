@@ -675,6 +675,36 @@
       "physical_paid": false,
       "scope": "Original radial sigma-model a,d,V stress gives full temporal and radial 4D divergence exactly -Y_mu*Euler; when original Euler holds matter source is conserved. Separate actual PDE evolution, moving wall graph trace and full GHY are open. Other G3/G4 actions need independent transport.",
       "source_equation": "nabla_mu T^mu_t=-Y_t*Euler; nabla_mu T^mu_r=-Y_r*Euler; actual original rho,pr,pt,C=-2*d*Y_t*Y_r/N²"
+    },
+    "original_moving_scalar_energy": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_material_moving_energy_weld.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "03f53047aae370dabacec62dc729ca32f353a39d",
+      "physical_paid": false,
+      "scope": "Original TOV a,d,V coefficient yields positive interior scalar wave Hessians A,B and linearly degenerate material boundary, frozen principal moving-wall incoming/outgoing flux. Not the full coupled Einstein-matter symmetrizer or incoming wall boundary condition.",
+      "source_equation": "A=2*r²*d/(N*sqrt(f)); B=2*r²*N*sqrt(f)*d; c=N*sqrt(f); flux=(c+Rdot)*incoming²/4+(Rdot-c)*outgoing²/4"
+    },
+    "strengthened_material_graph_trace": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_graph_trace.py",
+      "checker": "scripts/check_tov_weighted_graph_trace_weld.py",
+      "source_git_blob_sha1": "1d54e83ff00073806822626e5c6ceb43f07d5b62",
+      "checker_git_blob_sha1": "5cdff59855f3b645183e832359ea757cb18a07bb",
+      "physical_paid": false,
+      "scope": "Conditional strengthened graph-domain wall trace requires extra UNWEIGHTED L2(u), weighted L2(w)(Lu), coefficient V bound and absolute continuity. Natural weighted form/graph norm alone NOT shown. The original material p,w vanish linearly at wall.",
+      "source_equation": "|u(0)| <= (sqrt(2/delta)+2*b*sqrt(delta)/a)||u||_L2 + sqrt(c/2)*delta/a||Lu||_L2(w), if J'=V*u-w*Lu, p>=a*t, |V|<=b, w<=c*t, J(0)=0"
     }
   }
 }
