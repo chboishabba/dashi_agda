@@ -148,3 +148,55 @@ mixedTotalEqualsCoherent (b ∷ bs) =
 -- Source unary invariants contribute zero under ideal cyclic turns;
 -- this module handles the nonzero absolute and directed summands.
 -- No equality of learned logits, top-k, softmax or histories follows.
+
+-- Exact commuting external and internal phase actions.
+turnCommutes : ∀ o p x → turn o (turn p x) ≡ turn p (turn o x)
+turnCommutes O.originalForward O.originalForward (triad a b c) = refl
+turnCommutes O.originalForward O.originalReverse (triad a b c) = refl
+turnCommutes O.originalReverse O.originalForward (triad a b c) = refl
+turnCommutes O.originalReverse O.originalReverse (triad a b c) = refl
+
+sumTriad productTriad : Triad → ℤ
+sumTriad (triad a b c) = a + b + c
+productTriad (triad a b c) = a * b * c
+
+sumPlus : ∀ a b c → b + c + a ≡ a + b + c
+sumPlus a b c = solve 3 (λ a b c → (b :+ c :+ a) := (a :+ b :+ c)) refl a b c
+
+productPlus : ∀ a b c → b * c * a ≡ a * b * c
+productPlus a b c = solve 3 (λ a b c → (b :* c :* a) := (a :* b :* c)) refl a b c
+
+sumTurn : ∀ o x → sumTriad (turn o x) ≡ sumTriad x
+sumTurn O.originalForward (triad a b c) = sumPlus a b c
+sumTurn O.originalReverse (triad a b c) = trans (sumPlus b c a) (sumPlus a b c)
+
+productTurn : ∀ o x → productTriad (turn o x) ≡ productTriad x
+productTurn O.originalForward (triad a b c) = productPlus a b c
+productTurn O.originalReverse (triad a b c) = trans (productPlus b c a) (productPlus a b c)
+
+-- Original wave3 uses re=(2a-b-c)/sqrt(6), im=(b-c)/sqrt(2).
+-- Thus 6(re²+im²)=4q; no square roots or division in the kernel lemma.
+waveEnergyNumerator : ℤ → ℤ → ℤ → ℤ
+waveEnergyNumerator a b c =
+  O.square (((+ 2) * a - b) - c) + (+ 3) * O.square (b - c)
+
+waveEnergyFactors : ∀ a b c → waveEnergyNumerator a b c ≡ (+ 4) * O.qTriad a b c
+waveEnergyFactors a b c =
+  solve 3
+    (λ a b c →
+      (((((con (+ 2) :* a) :- b) :- c) :* (((con (+ 2) :* a) :- b) :- c))
+       :+ (con (+ 3) :* ((b :- c) :* (b :- c))))
+      := (con (+ 4) :* ((((((a :* a) :+ (b :* b)) :+ (c :* c)) :- (a :* b)) :- (b :* c)) :- (c :* a))))
+    refl a b c
+
+-- The unary source coordinates factor through abs(sum), q and
+-- abs(product) after their fixed real scalings.
+record Unary : Set where
+  constructor unary
+  field sumAbs rotatingQ productAbs : ℤ
+
+unaryCode : Triad → Unary
+unaryCode x = unary (absZ (sumTriad x)) (q x) (absZ (productTriad x))
+
+unaryInvariant : ∀ o x → unaryCode (turn o x) ≡ unaryCode x
+unaryInvariant o x rewrite sumTurn o x | qTurn o x | productTurn o x = refl
