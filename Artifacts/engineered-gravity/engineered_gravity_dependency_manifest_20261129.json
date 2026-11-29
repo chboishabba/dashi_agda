@@ -998,6 +998,71 @@
       "physical_paid": false,
       "scope": "Mixed anchor linearized collar constraint contraction and arbitrary time commutator recurrence, orders 1..8 checked. Interior radius anchor, signed flux and uniform nonlinear bounds unpaid.",
       "source_equation": "V_z=B V+C w; ||T_B||<=M*delta; m,q wall anchors fixed; G*w^(j)=partial_t^j(A^-1*(w_t-F))"
+    },
+    "w7_nonlinear_flux_chart": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_fixed_label_singular_symmetrizer.py",
+      "checker": "scripts/check_tov_nonlinear_flux_chart.py",
+      "source_git_blob_sha1": "182f5a9ce382ce4c54d0bac70eaa50ec1c09575c",
+      "checker_git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "physical_paid": false,
+      "scope": "Exact nonlinear fixed-projector flux chart and inverse on positive timelike collar; principal perturbation flux invariant at fixed reconstructed geometry. Uniform nonlinear estimates not paid.",
+      "source_equation": "W=(JZ,(Z²-f/J²+L)/2); T=A/N; J²=(f-W1²)/(L-2W2); W_t=A*(W_z+P W/z)+regular"
+    },
+    "w7_global_radial_constraints": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_global_radial_constraints.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "14d2ba39c744247dda1b8bfbf24e7983f1e6e5da",
+      "physical_paid": false,
+      "scope": "Global centre-anchored mass integrating factor and wall-normalized relative lapse reconstruction for regular prescribed material state and positive metric.",
+      "source_equation": "m_y+alpha*m=beta; alpha=8*pi*r*D/J; beta=4*pi*r²*(D/J+J*(D*Z²+H)); q_y=8*pi*r*J*D*(f/J²+Z²)/f"
+    },
+    "w7_reconstructed_mass_propagation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_noether_receiver_closure.py",
+      "checker": "scripts/check_tov_reconstructed_mass_propagation.py",
+      "source_git_blob_sha1": "ed02ad454a29d83510686dca2332f44c19ffa7cf",
+      "checker_git_blob_sha1": "c414fb9871ab616928cf9de7db2ca924fad9845f",
+      "physical_paid": false,
+      "scope": "Actual reconstructed mass time derivative equals mixed Einstein target for smooth reduced material evolution by homogeneous centre-anchored ODE, both action variants; no existence claim.",
+      "source_equation": "K=m_t(actual)-m_t(target); K_r+8*pi*r*D*Y_r²*K=0; K(0)=0"
+    },
+    "w7_global_constraint_numeric": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_compatible_initial_data.py",
+      "checker": "scripts/check_tov_global_constraint_reconstruction_numeric.py",
+      "source_git_blob_sha1": "58400eb66a9620b3f9806688a1901d895fe40c57",
+      "checker_git_blob_sha1": "547549322ab25df1ed998e5e268fd15efc23e35e",
+      "physical_paid": false,
+      "scope": "Finite quadrature vs independently integrated original mass/lapse ODE on static and signed nonstatic prescribed profiles, both actions. Not all wall-compatible or time evolved.",
+      "source_equation": "global integrating factors vs independent ODE, n=128,256,512; exact static mass and even velocity parity"
+    },
+    "w7_patched_flux_constraint_defects": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_nonlinear_flux_chart.py",
+      "checker": "scripts/check_tov_patched_flux_constraint_defects.py",
+      "source_git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "checker_git_blob_sha1": "e68b388075530c82b7db4cc4c5710f6d7e99413f",
+      "physical_paid": false,
+      "scope": "Independent flux-chart time evolution with reconstructed geometry, conditional on smooth matching interior and positive collar; two homogeneous radial defects propagate from zero inner anchor. No smooth solution constructed.",
+      "source_equation": "E=(r_t-r_t*,m_t-m_t*); delta=E_m/(r J²)+(L_r/2-m/(r² J²))*E_r; U_t-U_t*=-T^-1 e2 delta; E_y=B E"
     }
   },
   "source_action_reconciliation": {
