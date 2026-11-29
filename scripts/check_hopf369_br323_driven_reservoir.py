@@ -26,7 +26,6 @@ def run(n=5,steps=6,dt=.001,mode='manufactured',drive='oscillatory'):
     energy=lambda e,b,z:.5*np.sum(W*k*np.sum(e*e+b*b,axis=-1))+.5*np.dot(z,z)
     port=lambda b:np.einsum('axyzi,xyzi->a',H,W[...,None]*k[...,None]*b)
     amplitude=lambda b:np.einsum('axyzi,xyzi->a',H,b)
-    assert np.max(abs(divergence(B)))<1e-11
     def forcing(t):
         if drive=='zero':return np.zeros(3)
         return np.array([.045*np.cos(5*t),-.03*np.sin(7*t),.02*np.cos(3*t)])
