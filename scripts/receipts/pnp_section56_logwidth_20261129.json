@@ -1,0 +1,346 @@
+{
+  "sourceCommit": "e4197eaf49cb796d7ed49933c1e6c7aeb211f719",
+  "execution": "exact JS functions in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "cases": [
+      {
+        "n": 8,
+        "w": 2,
+        "m": 11,
+        "planted": false,
+        "kind": "xor2",
+        "liftedN": 16,
+        "liftedM": 44,
+        "base": "WITNESS",
+        "old": "WITNESS",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 721,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 103,
+          "outputs": 1,
+          "work": 1046
+        }
+      },
+      {
+        "n": 8,
+        "w": 2,
+        "m": 11,
+        "planted": false,
+        "kind": "ip2",
+        "liftedN": 32,
+        "liftedM": 596,
+        "base": "WITNESS",
+        "old": "WITNESS",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 24401,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 1219,
+          "outputs": 1,
+          "work": 22310
+        }
+      },
+      {
+        "n": 8,
+        "w": 2,
+        "m": 11,
+        "planted": true,
+        "kind": "xor2",
+        "liftedN": 16,
+        "liftedM": 44,
+        "base": "WITNESS",
+        "old": "WITNESS",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 721,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 107,
+          "outputs": 1,
+          "work": 1078
+        }
+      },
+      {
+        "n": 8,
+        "w": 2,
+        "m": 11,
+        "planted": true,
+        "kind": "ip2",
+        "liftedN": 32,
+        "liftedM": 580,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "RESIDUAL",
+        "stage": "coverage",
+        "work": 18717,
+        "decoded": "NOT_RUN",
+        "proof": null
+      },
+      {
+        "n": 16,
+        "w": 2,
+        "m": 22,
+        "planted": false,
+        "kind": "xor2",
+        "liftedN": 32,
+        "liftedM": 88,
+        "base": "WITNESS",
+        "old": "WITNESS",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 1441,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 179,
+          "outputs": 1,
+          "work": 1742
+        }
+      },
+      {
+        "n": 16,
+        "w": 2,
+        "m": 22,
+        "planted": false,
+        "kind": "ip2",
+        "liftedN": 64,
+        "liftedM": 1504,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 52457,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 2255,
+          "outputs": 1,
+          "work": 40190
+        }
+      },
+      {
+        "n": 16,
+        "w": 2,
+        "m": 22,
+        "planted": true,
+        "kind": "xor2",
+        "liftedN": 32,
+        "liftedM": 88,
+        "base": "WITNESS",
+        "old": "WITNESS",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 1397,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 171,
+          "outputs": 1,
+          "work": 1690
+        }
+      },
+      {
+        "n": 16,
+        "w": 2,
+        "m": 22,
+        "planted": true,
+        "kind": "ip2",
+        "liftedN": 64,
+        "liftedM": 1528,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 53125,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 2227,
+          "outputs": 1,
+          "work": 40106
+        }
+      },
+      {
+        "n": 32,
+        "w": 3,
+        "m": 136,
+        "planted": false,
+        "kind": "xor2",
+        "liftedN": 64,
+        "liftedM": 1088,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 25089,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 1343,
+          "outputs": 1,
+          "work": 18556
+        }
+      },
+      {
+        "n": 32,
+        "w": 3,
+        "m": 136,
+        "planted": false,
+        "kind": "ip2",
+        "liftedN": 128,
+        "liftedM": 67232,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 2875201,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 75935,
+          "outputs": 1,
+          "work": 1999932
+        }
+      },
+      {
+        "n": 32,
+        "w": 3,
+        "m": 136,
+        "planted": true,
+        "kind": "xor2",
+        "liftedN": 64,
+        "liftedM": 1088,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 25089,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 1343,
+          "outputs": 1,
+          "work": 18556
+        }
+      },
+      {
+        "n": 32,
+        "w": 3,
+        "m": 136,
+        "planted": true,
+        "kind": "ip2",
+        "liftedN": 128,
+        "liftedM": 70528,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 3008417,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 79231,
+          "outputs": 1,
+          "work": 2085628
+        }
+      },
+      {
+        "n": 48,
+        "w": 3,
+        "m": 204,
+        "planted": false,
+        "kind": "xor2",
+        "liftedN": 96,
+        "liftedM": 1632,
+        "base": "UNKNOWN",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 37633,
+        "decoded": "UNKNOWN",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 1951,
+          "outputs": 1,
+          "work": 26684
+        }
+      },
+      {
+        "n": 48,
+        "w": 3,
+        "m": 204,
+        "planted": false,
+        "kind": "ip2",
+        "liftedN": 192,
+        "liftedM": 105120,
+        "base": "UNKNOWN",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 4538273,
+        "decoded": "UNKNOWN",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 114079,
+          "outputs": 1,
+          "work": 2988092
+        }
+      },
+      {
+        "n": 48,
+        "w": 3,
+        "m": 204,
+        "planted": true,
+        "kind": "xor2",
+        "liftedN": 96,
+        "liftedM": 1632,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 37633,
+        "decoded": "UNKNOWN",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 1951,
+          "outputs": 1,
+          "work": 26684
+        }
+      },
+      {
+        "n": 48,
+        "w": 3,
+        "m": 204,
+        "planted": true,
+        "kind": "ip2",
+        "liftedN": 192,
+        "liftedM": 106336,
+        "base": "WITNESS",
+        "old": "UNKNOWN",
+        "bit": "RESIDUAL",
+        "discovery": "DECODED",
+        "work": 4628929,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 115295,
+          "outputs": 1,
+          "work": 3019708
+        }
+      }
+    ],
+    "renamed": 0,
+    "exact": 15,
+    "negative": 15,
+    "composed": 15
+  },
+  "scope": "source-only within declared XOR/IP menu; no M55 root recognizer for random CNF; decoded search charged separately"
+}
