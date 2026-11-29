@@ -10,6 +10,14 @@ DEFAULT=Path(__file__).resolve().parents[1]/"Artifacts/engineered-gravity/engine
 def audit(m,repo=None):
     assert m["schema"]=="engineered-gravity-proof-dag-v1"
     assert tuple(m["stages"])==STAGES and tuple(m["lanes"])==LANES
+    action=m["source_action_reconciliation"]
+    assert action["schema"]=="tov-action-variant-v1"
+    assert action["bare_owner"]=="scripts/check_engineered_gravity_tov_material.py"
+    assert action["repaired_owner"]=="scripts/check_tov_causal_constitutive_repair.py"
+    assert action["bare_and_repaired_share_static_background"] is True
+    assert action["off_background_identical"] is False
+    assert action["physical_paid"] is False
+    assert action["previous_W2_W3_scope"]
     results={}
     for key,spec in m["lanes"].items():
         assert spec["owner"] and spec["unpaid"] and spec["unpaid_stages"] and spec["constructed"]
