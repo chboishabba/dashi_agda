@@ -28,7 +28,14 @@ function extend3(n,F,x){if(!validCNF(F,x))return null;let Q=oneInThree(n,F),y=x|
 function reopen(L,Q,n,C,R,y,reverse=false){let x=y|(reverse?bit(R.a):bit(R.b));if(reverse)x^=bit(n)-1n;
 for(let [i,c] of C.entries()){let j=c.findIndex(v=>y&bit(v));ck(j>=0&&c.filter(v=>y&bit(v)).length===1);for(let t=0;t<8;t++){let b=Boolean(t&(1<<j))!==reverse,v=R.gadgets[i][t];if(b)x|=bit(v)}}
 ck(evalF(L,R.F,x),"original target");return x}
-if(kernelOnly)return {make,verifyTemplate,oneInThree,reduce,extend3,reopen,evalF};
+function dispatch(n,L,F){
+let index=F.findIndex(c=>L[c.r].R.length===0);
+if(index>=0)return {status:"UNSAT",proof:{emptyConstraint:index}};
+let kept=L.map((r,i)=>r.R.length?i:-1).filter(i=>i>=0),J=new Map(kept.map((i,j)=>[i,j])),L1=kept.map(i=>L[i]),F1=F.map(c=>({...c,r:J.get(c.r)})),Q=make(L1);
+if(Q.status==="TRACTABLE"){let R=S.solve(n,L1,F1);ck(S.verify(n,L1,F1,R));if(R.status==="SAT")ck(evalF(L,F,BigInt(R.x)));return {...R,relationMap:kept}}
+return {status:"RESIDUAL",template:Q,relationMap:kept};
+}
+if(kernelOnly)return {make,verifyTemplate,oneInThree,reduce,extend3,reopen,evalF,dispatch};
 let stats={idempotentOperations:0,cloneReceipts:[],singleLanguages:0,hardSingles:0,mixedLanguages:0,hardMixed:0,templates:0,templatePoints:0,reductions:0,sourceAssignments:0,extensions:0,reverseExtensions:0,maxTemplateClauses:0,hardEmptyControl:0};
 for(let f=0;f<256;f++)if(!(f&1)&&(f&128)&&!P.includes(f)){let R=clone(f);ck(R&&checkClone(f,R),"idempotent clone "+f);stats.idempotentOperations++;stats.cloneReceipts.push({f,...R})}
 let relations=seq(255).map(i=>({k:3,R:seq(8).filter(x=>(i+1)>>x&1)})),hard=[];
@@ -37,7 +44,8 @@ let seed=6201,rnd=n=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>
 for(let i=0;i<128;i++){let L=seq(2+rnd(3)).map(()=>relations[rnd(relations.length)]),Q=make(L);stats.mixedLanguages++;if(Q.status==="HARD_TEMPLATE"){verifyTemplate(L,Q);hard.push([L,Q]);stats.hardMixed++;stats.templates++;stats.templatePoints+=256;stats.maxTemplateClauses=Math.max(stats.maxTemplateClauses,Q.F.length)}}
 for(let i=0;i<96;i++){let n=2+rnd(5),F=seq(1+rnd(8)).map(()=>seq(3).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),A=oneInThree(n,F),[L,Q]=hard[i%hard.length],R=reduce(L,Q,A.n,A.C);stats.reductions++;
 for(let x=0n;x<bit(n);x++){let y=extend3(n,F,x);ck((y!==null)===validCNF(F,x));stats.sourceAssignments++;if(y===null)continue;reopen(L,Q,A.n,A.C,R,y);stats.extensions++;if(!Q.oriented){reopen(L,Q,A.n,A.C,R,y,true);stats.reverseExtensions++}}}
-let L=[{k:1,R:[]},{k:3,R:[0,1,2,3,4,5,6]}];ck(make(L.filter(r=>r.R.length)).status==="TRACTABLE");stats.hardEmptyControl++;
+let r=relations.find(r=>S.classify(r.k,r.R).classes.join()==="zero");ck(r,"zero-only language");let L=[{k:1,R:[]},r],F=[{r:1,ids:[0,1,2]}];
+ck(S.solve(3,L,F).status==="RESIDUAL");let u=dispatch(3,L,F);ck(u.status==="SAT"&&u.x==="0"&&evalF(L,F,0n));let v=dispatch(3,L,[...F,{r:0,ids:[0]}]);ck(v.status==="UNSAT"&&v.proof.emptyConstraint===1);stats.hardEmptyControl=2;
 return {status:"PASS",stats,scope:"finite ternary idempotent clone certificates, canonical pp exact-one gadgets, shared pin orientation, 3CNF-to-positive-exact-one reduction; source witness extensions; no general SAT speedup"};
 }
 if(require.main===module)console.log(JSON.stringify(hardCampaign(require('./check_pnp_schaefer_reference_20261129.js')),null,2));
