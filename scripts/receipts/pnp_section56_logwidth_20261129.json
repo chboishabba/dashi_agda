@@ -1,5 +1,6 @@
 {
-  "sourceCommit": "e4197eaf49cb796d7ed49933c1e6c7aeb211f719",
+  "sourceCommit": "7efa60c7f0d59086d82fe3ddfcb38f849bbf79ca",
+  "sourceBlob": "18e34100813fe2a455977e935f88472150501ac9",
   "execution": "exact JS functions in tool runtime",
   "status": "PASS",
   "stats": {
@@ -16,7 +17,15 @@
         "old": "WITNESS",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 721,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "DECODED",
+            729
+          ]
+        ],
+        "work": 729,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -37,7 +46,20 @@
         "old": "WITNESS",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 24401,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "RESIDUAL",
+            5397
+          ],
+          [
+            "ip2",
+            "DECODED",
+            24409
+          ]
+        ],
+        "work": 29806,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -58,7 +80,15 @@
         "old": "WITNESS",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 721,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "DECODED",
+            730
+          ]
+        ],
+        "work": 730,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -78,11 +108,28 @@
         "base": "WITNESS",
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
-        "discovery": "RESIDUAL",
-        "stage": "coverage",
-        "work": 18717,
-        "decoded": "NOT_RUN",
-        "proof": null
+        "discovery": "DECODED",
+        "attempts": 3,
+        "tries": [
+          [
+            "xor2",
+            "RESIDUAL",
+            5253
+          ],
+          [
+            "ip2",
+            "DECODED",
+            25184
+          ]
+        ],
+        "work": 30437,
+        "decoded": "WITNESS",
+        "proof": {
+          "status": "VERIFIED",
+          "lines": 1219,
+          "outputs": 1,
+          "work": 22214
+        }
       },
       {
         "n": 16,
@@ -96,7 +143,15 @@
         "old": "WITNESS",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 1441,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "DECODED",
+            1457
+          ]
+        ],
+        "work": 1457,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -117,7 +172,20 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 52457,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "RESIDUAL",
+            13601
+          ],
+          [
+            "ip2",
+            "DECODED",
+            52473
+          ]
+        ],
+        "work": 66074,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -138,7 +206,15 @@
         "old": "WITNESS",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 1397,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "DECODED",
+            1412
+          ]
+        ],
+        "work": 1412,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -159,7 +235,20 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 53125,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "RESIDUAL",
+            13817
+          ],
+          [
+            "ip2",
+            "DECODED",
+            53140
+          ]
+        ],
+        "work": 66957,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -180,7 +269,15 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 25089,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "DECODED",
+            25122
+          ]
+        ],
+        "work": 25122,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -201,7 +298,20 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 2875201,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "RESIDUAL",
+            874145
+          ],
+          [
+            "ip2",
+            "DECODED",
+            2875234
+          ]
+        ],
+        "work": 3749379,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -222,7 +332,15 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 25089,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "DECODED",
+            25122
+          ]
+        ],
+        "work": 25122,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -243,7 +361,20 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 3008417,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "RESIDUAL",
+            916993
+          ],
+          [
+            "ip2",
+            "DECODED",
+            3008450
+          ]
+        ],
+        "work": 3925443,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -264,7 +395,15 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 37633,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "DECODED",
+            37682
+          ]
+        ],
+        "work": 37682,
         "decoded": "UNKNOWN",
         "proof": {
           "status": "VERIFIED",
@@ -285,7 +424,20 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 4538273,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "RESIDUAL",
+            1366753
+          ],
+          [
+            "ip2",
+            "DECODED",
+            4538322
+          ]
+        ],
+        "work": 5905075,
         "decoded": "UNKNOWN",
         "proof": {
           "status": "VERIFIED",
@@ -306,7 +458,15 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 37633,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "DECODED",
+            37682
+          ]
+        ],
+        "work": 37682,
         "decoded": "UNKNOWN",
         "proof": {
           "status": "VERIFIED",
@@ -327,7 +487,20 @@
         "old": "UNKNOWN",
         "bit": "RESIDUAL",
         "discovery": "DECODED",
-        "work": 4628929,
+        "attempts": 1,
+        "tries": [
+          [
+            "xor2",
+            "RESIDUAL",
+            1382561
+          ],
+          [
+            "ip2",
+            "DECODED",
+            4628978
+          ]
+        ],
+        "work": 6011539,
         "decoded": "WITNESS",
         "proof": {
           "status": "VERIFIED",
@@ -337,10 +510,36 @@
         }
       }
     ],
-    "renamed": 0,
-    "exact": 15,
-    "negative": 15,
-    "composed": 15
+    "renamed": 16,
+    "exact": 16,
+    "negative": 16,
+    "composed": 16,
+    "unsatComposition": [
+      {
+        "kind": "xor2",
+        "selection": 1,
+        "n": 16,
+        "m": 96,
+        "decodedClauses": 22,
+        "lines": 802,
+        "transportWork": 9580,
+        "replayWork": 5864,
+        "receiptBytes": 538,
+        "baseProofTag": "split"
+      },
+      {
+        "kind": "ip2",
+        "selection": 1,
+        "n": 32,
+        "m": 1640,
+        "decodedClauses": 22,
+        "lines": 12850,
+        "transportWork": 254852,
+        "replayWork": 128476,
+        "receiptBytes": 553,
+        "baseProofTag": "split"
+      }
+    ]
   },
   "scope": "source-only within declared XOR/IP menu; no M55 root recognizer for random CNF; decoded search charged separately"
 }
