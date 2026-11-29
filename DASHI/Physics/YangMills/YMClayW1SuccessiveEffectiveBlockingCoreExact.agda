@@ -15,7 +15,7 @@ module DASHI.Physics.YangMills.YMClayW1SuccessiveEffectiveBlockingCoreExact wher
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.Nat using (Nat; suc; _+_; _*_)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Data.Vec.Base using (Vec)
 open import Relation.Binary.PropositionalEquality using (cong; trans)
 
@@ -37,6 +37,10 @@ coarseSide m = suc m
 
 fineSide : Nat → Nat
 fineSide m = suc (m + suc m)
+
+iterateBlocking : Nat → Nat → Nat
+iterateBlocking zero q = q
+iterateBlocking (suc n) q = iterateBlocking n (blockingIndex q)
 
 record BlockingArities : Set₁ where
   field
@@ -120,3 +124,37 @@ module _ {Matrix Complex : Set} {N : Nat}
             (effectiveDensity (blockingIndex q) middleWeight)
 
   open SuccessiveEffectiveTower public
+
+  -- Arbitrary finite depth, indexed from the coarsest chart upwards.
+  -- The density at every lower chart is the actual effective density
+  -- of the next finer chart, never a new bare Wilson weight.
+  descendWeight : (n q : Nat) → Test (iterateBlocking n q) → Test q
+  descendWeight zero q weight = weight
+  descendWeight (suc n) q weight =
+    liftEffective q
+      (effectiveDensity (blockingIndex q)
+        (descendWeight n (blockingIndex q) weight))
+
+  data EffectiveTrajectory : (n q : Nat) →
+    Test (iterateBlocking n q) → Test q → Set where
+    stay : ∀ {q} (weight : Test q) →
+      EffectiveTrajectory zero q weight weight
+    descend : ∀ {n q} {top : Test (iterateBlocking n (blockingIndex q))}
+      {middle : Test (blockingIndex q)} →
+      EffectiveTrajectory n (blockingIndex q) top middle →
+      EffectiveTrajectory (suc n) q top
+        (liftEffective q (effectiveDensity (blockingIndex q) middle))
+
+  constructTrajectory : (n q : Nat) (weight : Test (iterateBlocking n q)) →
+    EffectiveTrajectory n q weight (descendWeight n q weight)
+  constructTrajectory zero q weight = stay weight
+  constructTrajectory (suc n) q weight =
+    descend (constructTrajectory n (blockingIndex q) weight)
+
+  trajectoryBottomUnique : ∀ {n q top bottom} →
+    EffectiveTrajectory n q top bottom →
+    bottom ≡ descendWeight n q top
+  trajectoryBottomUnique (stay weight) = refl
+  trajectoryBottomUnique (descend {q = q} path) =
+    cong (λ w → liftEffective q (effectiveDensity (blockingIndex q) w))
+      (trajectoryBottomUnique path)
