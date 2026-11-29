@@ -56,8 +56,8 @@ def main():
     RW=F*(L/r**2-6*mass/r**3)
     Zer=2*F*(n*n*(n+1)*r**3+3*n*n*mass*r*r+9*n*mass*mass*r+9*mass**3)/(r**3*(n*r+3*mass)**2)
     y,k=s.symbols('y k',positive=True)
-    assert RW.subs({r:2*mass+y,n:2+k}).is_positive
-    assert Zer.subs({r:2*mass+y,n:2+k}).is_positive
+    assert s.factor(RW.subs({r:2*mass+y,n:2+k})).is_positive
+    assert s.factor(Zer.subs({r:2*mass+y,n:2+k})).is_positive
     assert s.simplify((F*F-speed*speed).subs(speed,F/2))==3*F*F/4
     assert s.simplify((F*F-speed*speed).subs(speed,2*F))==-3*F*F
     print('PASS fixed-radius canonical vs moving-worldtube advective correction')
