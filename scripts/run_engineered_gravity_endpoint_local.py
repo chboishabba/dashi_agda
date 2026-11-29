@@ -84,6 +84,7 @@ CORE=(
     "check_tov_nonlinear_einstein_euler_shooting.py",
     "check_tov_differentiated_lapse_weld.py",
     "check_tov_differentiated_lapse_profile.py",
+    "check_tov_mass_constraint_noether_propagation.py",
     "check_tov_mass_flux_surface_closure.py",
     "check_tov_wall_frame_stress_inverse.py",
     "check_tov_constrained_mass_hessian.py",
