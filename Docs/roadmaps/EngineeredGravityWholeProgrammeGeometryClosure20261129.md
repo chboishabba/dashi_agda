@@ -575,3 +575,50 @@ Numerical comparison in the *same nonlinear radial shot*, with a second-order fi
 Errors decrease by approximately ×4 on each refinement, **consistent** with second-order spatial differentiation. This is numerical/conditional initial-jet compatibility, *not* a globally proved coupled evolution. Its wall and centre require dedicated weighted graph-domain/analytic treatment. A finite solver can have compatible first jets without possessing a complete solution.
 
 **Execution, custody and next exact weld:** Both new original action checkers are in the checkpointed \`scripts/run_engineered_gravity_endpoint_local.py\` (plus angular) and pinned with source/checker Git blobs in \`Artifacts/engineered-gravity/engineered_gravity_dependency_manifest_20261129.json\`; negative controls now reject 24 invalid physical-promotion/changed-source cases. **The entire aggregate and 24-case literal suite have not been run**. Open: prove/reconstruct the differentiated \(N_r/N\) equation's \(N_t\) with actual original \(p_{r,t}\) and \(Y_{tt}\), including moving boundary time clock; solve the coupled Einstein/material initial-value problem, appropriate Sobolev/graph weighted energy and moving Israel/GHY/corner; validate original F8/G3/G4 source and invariant receiver. No native F8, no physical GR shielding, no measurement and no completed 12-lane theorem.
+
+
+## W3.3 — Original-action differentiated lapse / material Euler compatibility (29 Nov)
+
+**Reconciliation:** #1547 W3.2 head \`e0c4979af223aa25d193d91455b64ae28e162316\`. Reused \`check_tov_nonlinear_einstein_euler_shooting.py\`, \`check_tov_bulk_euler_acceleration_inverse.py\`, \`check_tov_angular_einstein_timejet.py\`, and the exact original \`check_engineered_gravity_tov_material.py\`. No substitute material action or arbitrary radial pressure. The W3.2 solver was changed only to expose its *existing* source snapshot under optional \`return_snapshot=True\`; its default acceptance remains unchanged, and its Git blob pin was updated.
+
+**Exact source-level cancellation (new mathematical lemma).** In original polar-areal spherical Einstein variables let \(q:=N_t/N\), \(U:=Y_t\), \(D:=d(Y^2)\), \(F=f\), and use the same source
+\[
+p_r=D(FY_r^2+U^2/N^2)-2a(Y^2)Y^2/r^2-V(Y^2).
+\]
+The *actual original scalar Euler equation*, solved for interior acceleration \(Y_{tt}\), has the exact affine gauge-jet dependence
+\[
+\boxed{Y_{tt}=Y_{tt}^{(q=0)}+Uq.}
+\]
+In \(\partial_t p_r\), the acceleration contributes \(+2DU(Y_{tt}^{(q=0)}+Uq)/N^2\), whereas the explicit lapse derivative contributes \(-2DU^2 q/N^2\). The \(q\)-terms cancel identically:
+\[
+\boxed{\partial_t p_r\text{ evaluated on the original Euler equation is independent of }q.}
+\]
+This is **not** an assertion that \(N_t=0\) is the physical gauge; it pays the algebraic source-side underdetermination, allowing the lapse time jet to be solved rather than assumed.
+
+**Differentiated radial Einstein constraint:** With \(m_r=4\pi r^2\rho\), \(f=1-2m/r\), \(\nu_r=N_r/N=(m+4\pi r^3p_r)/(r^2f)\), the exact lapse-time constraint is
+\[
+\boxed{\partial_r q =
+ {m_t+4\pi r^3(\partial_t p_r)_{\rm Euler}\over r^2 f}
+ -\nu_r{f_t\over f}.}
+\]
+The same original material current gives \(j=-2d(Y^2)\sqrt f\,U Y_r/N\), \(f_t=8\pi rN\sqrt f\,j=-16\pi rd(Y^2)f UY_r\), \(m_t=-rf_t/2\). Thus the right side is an explicit source function of the already constructed W3.2 radial slice and original Euler acceleration at \(q=0\); no further unknown \(q\) appears. For a moving **vacuum Schwarzschild wall** with matched proper clock \(N_w^2=f_w\), \(f_t|_w=0\), \(f_r|_w=2M/r_w^2\), \(\nu_r|_w=M/(r_w^2f_w)\), the total derivative of \(N_w^2=f_w\) fixes
+\[
+q_w={f_t+f_rR_t\over 2f_w}-\nu_r R_t=0.
+\]
+Therefore \(\boxed{q(r)=-\int_r^{r_w}q_r(s)\,ds}\). A nonvacuum wall or unmatched clock would require a different boundary value; do not silently use \(q_w=0\) there.
+
+**Signed numerical source reconstruction:** Committed \`check_tov_differentiated_lapse_weld.py\` (exact symbolic Euler/pressure-gauge cancellation) and \`check_tov_differentiated_lapse_profile.py\` (W3.2 nonlinear snapshot + finite-volume trapezoidal integral). On source-equivalent local Python/SymPy/NumPy/SciPy with OPENBLAS_NUM_THREADS=1, under the 90s local cap, for \(\lambda=0.1\), material velocity amplitude \(s=0.02\):
+
+| intervals | \(q(0)\) | \(q(0.5)\) | max interior \(q_r\) differentiation residual |
+|---|---:|---:|---:|
+| 120 | -0.000228045009371 | -0.000184277244484 | 3.39812e-7 |
+| 240 | -0.000228062825862 | -0.000184300164804 | 8.75155e-8 |
+| 480 | -0.000228067280051 | -0.000184305894886 | 2.21898e-8 |
+
+All \(q(r_w)=0\); source-pressure cancellation difference under arbitrary injected \(q\) is \(2.71\cdot10^{-20}\). At \(s=-0.02,n=240\), \(q\) changes sign exactly within numerical tolerance; original nonlinear \(m,k\) are even under speed reversal. The differentiated momentum and angular \(f_{tt}\) contributions each gain \(f_t q\); their prior W3.2 mismatch is unaffected. **No exact global-in-radius continuum interval certificate** and no native compiled Einstein–matter solution is asserted. Local nonlinear shooting dependency was reconstructed source-equivalently in the working runtime; the **literal committed new checkers have not been replayed** in a whole repository checkout.
+
+**Implementation and source controls:** W3.2 shooting now offers \`return_snapshot\` without changing default \`run()\`. Two W3.3 scripts registered in checkpointed programme runner. Both entered \`Artifacts/engineered-gravity/engineered_gravity_dependency_manifest_20261129.json\` as \`physical_paid=false\`, with exact Git blob checker/owner pins; the W3.2 shooting pin was refreshed because of the snapshot edit. DAG negative controls now reject 26 malformed/false-payment cases, including false lapse completion and substituted lapse source. Full literal end-to-end DAG replay pending.
+
+**Next W3.4 / W4 whole-system closure:** Reconstruct the actual original Euler \(Y_{tt}=Y_{tt}^{(0)}+Uq\) using this spatial \(q\), differentiate \(m_r,m_t\) and the full angular Einstein equation on the same snapshot, and prove their constraint propagation under the original matter Noether identity. Then solve an actual finite-time local initial-boundary evolution with positive \(f,N\), compatible moving material wall, Schwarzschild exterior plus GHY/corner and correctly weighted graph domain; independent observer, source and continuum/native acceptance remain unpaid. The exact algebraic \(q\) closure is *not yet* a solution of those steps.
+
+All twelve physical programme lanes retain their unpaid terminal gates; no physical gravity-shielding claim, experimental receiver or 1g result follows from this mathematical construction.
