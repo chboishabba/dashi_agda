@@ -10,6 +10,7 @@ open import Data.Nat.Base using (_≤_; _≤′_; _<_; _^_; ≤′-refl; ≤′-
 import Data.Nat.Properties as NP
 open import Data.Product.Base using (_×_; _,_)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
+open import Relation.Nullary.Decidable.Core using (yes; no)
 import Data.Integer.Base as Z
 import Data.Rational.Unnormalised as Q
 import Data.Rational.Unnormalised.Properties as QP
@@ -192,3 +193,65 @@ module From (sameReal : R._≃_ Native.chudnovskyReal Machin.bishopMachinPi) whe
       RP.≤-<-trans (RP.*-monoˡ-≤-nonNeg upper nn)
         (RP.<-respˡ-≃ (RP.⋆-distrib-* decimalScale (CH.upper (receiptWindow sp r lo hi)))
           (RP.p<q⇒p⋆<q⋆ _ _ du))
+
+-- Compare actual adjacent backend prefixes in their own normalization.
+-- The two cross equalities preserve the signed source arithmetic's
+-- positive T/Q view; no assumption on the sorting branch is required.
+record SamePrefix (x y : CH.PositiveSum) : Set where
+  field
+    cross : CH.num x * CH.den y ≡ CH.num y * CH.den x
+
+forwardLe : ∀ {x y} → SamePrefix x y → W.ViewLe x y
+forwardLe h = NP.≤-reflexive (SamePrefix.cross h)
+
+backwardLe : ∀ {x y} → SamePrefix x y → W.ViewLe y x
+backwardLe h = NP.≤-reflexive (sym (SamePrefix.cross h))
+
+viewTrans : ∀ {x y z} → W.ViewLe x y → W.ViewLe y z → W.ViewLe x z
+viewTrans {x} {y} {z} a b =
+  W.orderToView x z (QP.≤-trans (W.viewToOrder x y a) (W.viewToOrder y z b))
+
+lowBackend highBackend : CH.PositiveSum → CH.PositiveSum → CH.PositiveSum
+lowBackend x y with (CH.num x * CH.den y) NP.≤? (CH.num y * CH.den x)
+... | yes _ = x
+... | no _ = y
+highBackend x y with (CH.num x * CH.den y) NP.≤? (CH.num y * CH.den x)
+... | yes _ = y
+... | no _ = x
+
+-- Closed, including equality/touching: only the actual cross
+-- ordering selects the corner. Even if the native and backend
+-- normalizations differ, the high/low comparisons follow.
+sortedBounds : ∀ n x y → SamePrefix x (W.v n) → SamePrefix y (W.v (suc n)) →
+  W.ViewLe (W.highV n) (highBackend x y) × W.ViewLe (lowBackend x y) (W.lowV n)
+sortedBounds n x y hx hy
+  with (CH.num (W.v n) * CH.den (W.v (suc n))) NP.≤?
+       (CH.num (W.v (suc n)) * CH.den (W.v n))
+     | (CH.num x * CH.den y) NP.≤? (CH.num y * CH.den x)
+... | yes a | yes b = backwardLe hy , forwardLe hx
+... | yes a | no b =
+  viewTrans (backwardLe hy) (NP.≰⇒≥ b) ,
+  viewTrans (NP.≰⇒≥ b) (forwardLe hx)
+... | no a | yes b =
+  viewTrans (backwardLe hx) b , viewTrans b (forwardLe hy)
+... | no a | no b = backwardLe hx , forwardLe hy
+
+module FromPrefixes (sameReal : R._≃_ Native.chudnovskyReal Machin.bishopMachinPi) where
+  module G = From sameReal
+
+  -- Full adaptive acceptance from actual adjacent prefix ratios.
+  -- Proof-producing backend must still supply these finite ratio
+  -- certificates (or stronger original merge-tree receipts).
+  bucket : ∀ n b sp r x y decimalScale digit →
+    scale b ≡ suc sp →
+    r * r ≤ target b → target b < suc r * suc r →
+    SamePrefix x (W.v n) → SamePrefix y (W.v (suc n)) →
+    Q._<_ Q.0ℚᵘ decimalScale →
+    Q._≤_ (digit Q./ 1) (decimalScale Q.* CH.lower (G.receiptWindow sp r (lowBackend x y) (highBackend x y))) →
+    Q._<_ (decimalScale Q.* CH.upper (G.receiptWindow sp r (lowBackend x y) (highBackend x y)))
+          (Z._+_ digit (Z.+_ 1) Q./ 1) →
+    G.Decimal.Bucket decimalScale digit
+  bucket n b sp r x y decimalScale digit se rl ru hx hy pos dl du
+    with sortedBounds n x y hx hy
+  ... | hb , lb = G.bucketFromReceipt n b sp r (lowBackend x y) (highBackend x y)
+    decimalScale digit se rl ru hb lb pos dl du
