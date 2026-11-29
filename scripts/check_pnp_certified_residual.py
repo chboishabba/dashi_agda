@@ -36,7 +36,7 @@ def valid(F,n,A,t,O,x):
     return len(x)==n and all(b in (0,1) for b in x) and accepts(F,x) and all(sum(a*b for a,b in zip(row,x))%3==v%3 for row,v in zip(A,t)) and all(sum(x[i] for i in c)==1 for c in O)
 
 
-def dispatch(F,n,A,t,O,cap):
+def dispatch(F,n,A,t,O,cap,mixed_budget=0):
     if n<0 or any(not 1<=abs(l)<=n for c in F for l in c) or len(A)!=len(t) or any(len(row)!=n for row in A) or any(len(set(c))!=len(c) or any(not 0<=i<n for i in c) for c in O):raise ValueError('source')
     root=ContinuationAllowance(cap);attempts=[];size=1+n+sum(1+len(c) for c in F)+len(A)*(n+1)+sum(1+len(c) for c in O)
     def result(q):
@@ -51,6 +51,18 @@ def dispatch(F,n,A,t,O,cap):
     attempts.append(('parity',q['status'],part,part-B.left))
     if q['status']=='EMPTY':return result(q)
     if witness(q):return result(dict(q,status='WITNESS',route='xor_original_audit'))
+    # Opt-in mixed original CNF proof producer. Its refusal pays its
+    # reservation. Explicit F3 and exact-one external constraints keep
+    # their existing typed route rather than being dropped.
+    if mixed_budget>0 and not (A or t or O) and mixed_budget<=root.left-2*part:
+        from check_pnp_mixed_source_adapter import mixed_original
+        assert root.reserve('mixed_source',mixed_budget)
+        proposed=q.get('rows') if q.get('status')=='RESIDUAL' else None
+        z=mixed_original(F,n,mixed_budget,proposed)
+        attempts.append(('mixed_source',z['status'],mixed_budget,z.get('used',mixed_budget)))
+        if z['status']=='WITNESS':
+            assert witness(z);return result(z)
+        if z['status']=='EMPTY':return result(z)
     assert root.reserve('modular',part)
     q=modular(F,n,O if O else None,part);attempts.append(('modular',q['status'],part,q['used']))
     if q['status']=='EMPTY':return result(dict(q,route='modular'))
