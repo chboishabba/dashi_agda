@@ -784,3 +784,39 @@ Implemented and locally executed source-byte-identical \`scripts/check_tov_movin
 
 ### Remaining joint W3.7 endpoint, not another isolated positivity fixture
 Construct an actual original Einstein–material harmonic/York block symmetrizer, including the gravitational constraint and the material radial principal system, with a moving-wall flux **closed by the physical two-face Israel/GHY/corner conditions**. Establish the missing unweighted \(L^2\)/weighted graph trace, actual potential/remainder domination and relative time-jet coefficient bounds, regular centre and matched Schwarzschild exterior, then prove local-in-time existence or a theorem-level obstruction. The W3.6 wave energy and transport identities supply precise ingredients, **not** those coupled existence/energy estimates. Source-to-receiver physical and native F8/G3/G4 admission remains independently open.
+
+
+## W3.7 — Canonical two-face EH+GHY versus positive energy: exact distinction and weighted transmission obstruction (29 Nov)
+
+**Owner reconciliation:** current PR #1547 began at \`983eee69a12a7de022a015a99402cffbdaf10015\`. Reopened original \`check_tov_harmonic_gauge_boundary.py\` (canonical momentum variation and exterior RW/Zerilli energy), \`check_tov_causal_tube_and_junction.py\` (moving linear Israel), \`check_tov_material_moving_energy_weld.py\` (original scalar weighted principal energy), \`check_tov_weighted_graph_trace_weld.py\` (strengthened conditional trace), and \`check_tov_moving_weight_transport.py\`. These source constructions are real, but a gravitational EH+GHY *symplectic* boundary form is not the same object as a positive hyperbolic energy flux, and the scalar incoming trace is not fixed by Israel matching alone.
+
+### W3.7a Canonical original geometric junction: closed conditional symplectic two-face map
+For a common nondegenerate induced Lorentzian 3-metric \(\gamma_{ab}\), \(K_{ab}\), and \(\pi^{ab}=\sqrt{|\det\gamma|}(K^{ab}-K\gamma^{ab})\), the exact dimension-three inverse is
+\[
+\boxed{K_{ab}=\frac{\gamma_{ac}\pi^{cd}\gamma_{db}-\tfrac12(\gamma_{cd}\pi^{cd})\gamma_{ab}}{\sqrt{|\det\gamma|}}.}
+\]
+The original canonical EH+GHY boundary first variation is proportional to \(\pi^{ab}\delta\gamma_{ab}\), with conventional overall factors/signs set by oriented normals. For a *shared* boundary metric, the two oriented boundary terms cancel for every symmetric variation **iff** the two oriented canonical momenta match; trace reversal makes this equivalent to extrinsic-curvature matching. The paired canonical symplectic variation \(\delta_1\pi^{ab}\delta_2\gamma_{ab}-\delta_2\pi^{ab}\delta_1\gamma_{ab}\) likewise cancels under matched perturbations on the two faces. This is an **exact algebraic junction form**, not the complete moving EH+GHY/corner Hessian nor a positive gravitational wave-energy estimate.
+
+The original material wall has \(d(Y^2)\to0\), and the gravitational Israel matrix has a distinct scalar incoming-characteristic kernel. A nonzero ordinary scalar boundary amplitude can carry zero *weighted* material characteristic flux at the wall: the scalar incoming trace is not paid by \([\gamma]=[\pi]=0\). Exact check \`scripts/check_tov_canonical_interface_energy_weld.py\`, committed \`06451c5fd698064239c6c39645c4d22a6cfc6b06\`, **literal source-byte verified local SymPy PASS**; blob \`73434ffa7038f2e0670650a36607d7a9822ee455\`. It rejects a mismatched Israel current and falsely inferring scalar trace from canonical matching.
+
+### W3.7b Weighted interface scattering: flux isometry does NOT pay uniform graph trace
+Consider a separate purely mathematical two-sector positive characteristic boundary comparator (gravitational \(g\), material \(m\)), with \(\epsilon=R-r\), flux weights
+\(W_{\rm in}=\operatorname{diag}(\gamma,\epsilon a)\),
+\(W_{\rm out}=\operatorname{diag}(\gamma,\epsilon b)\), where all nonzero coefficients are positive and \(\epsilon>0\). Every orthogonal normalized mixing matrix \(O\) produces a *weighted flux isometry*
+\[
+M=W_{\rm out}^{-1/2}O W_{\rm in}^{1/2},\qquad
+\boxed{M^\mathsf{T}W_{\rm out}M=W_{\rm in}}.
+\]
+But for a **fixed nonzero gravity→material mixing angle**, e.g. \(O_{21}=4/5\),
+\[
+\boxed{M_{21}=\frac{4}{5}\sqrt{\frac{\gamma}{\epsilon b}}
+\longrightarrow\infty\quad (\epsilon\downarrow0).}
+\]
+A weighted-flux conserving law can therefore have *unbounded unweighted scalar output*, despite perfect energy conservation at each positive \(\epsilon\). For bounded unweighted transmission the normalized off-diagonal coupling must instead scale at most \(O(\sqrt\epsilon)\). This is an exact **conditional source-admissibility obstruction**, **not** an assertion that the original coupled Einstein–material boundary conditions have this unbounded mixing: that actual matrix has not been derived. The algebraic Israel map remains rank deficient on the scalar incoming channel; a guessed constant scattering angle is not a physical boundary law.
+
+Exact \`scripts/check_tov_weighted_interface_scattering_guard.py\`, committed \`b22f2c3423a1b8d640e3a60e6ba70962b737a77c\`, **literal byte-identical local SymPy PASS**; blob \`d3bf93a630c777615e59b926c8c9845edcfc6d60\`. Checks exact weighted isometry, all characteristic modes, inverse bounded-coupling condition, non-isometric energy injection negative control and the independent gravitational/scalar boundary rank. This is a new **necessary weighted graph-trace compatibility criterion**, not a complete boundary symmetrizer or physical gravity-coupling theorem.
+
+### W3.7 actual acceptance and remaining grand weld
+Both new checkers are registered in \`scripts/run_engineered_gravity_endpoint_local.py\`, pinned to source owners \`check_tov_harmonic_gauge_boundary.py\` and \`check_tov_material_moving_energy_weld.py\` in \`Artifacts/engineered-gravity/engineered_gravity_dependency_manifest_20261129.json\`, and explicitly \`physical_paid=false\`. Negative controls increased to **40 declared** rejection fixtures including false energy promotion and forged weighted-scattering owner. No complete repository DAG/runner or original native kernel acceptance executed here. The existing 36 primary physical obligations remain unpaid.
+
+**W3.8 substantial joint construction:** derive the *actual* characteristic boundary matrix of original Einstein harmonic/York gauge variables plus the original \(a,d,V\) material and actual moving Israel + matter surface level set + EH/GHY/corners. Prove (or disprove) uniform bounded unweighted material output and the stronger graph trace from the complete operator, while retaining incoming exterior gravitational radiation and source-conserved work. Only after that may a finite-time Einstein–material IBVP or physical receiver be called admitted. The scalar flux isometry alone, and the canonical gravitational symplectic matching alone, are necessary but not sufficient.
