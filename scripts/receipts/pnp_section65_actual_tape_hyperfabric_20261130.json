@@ -15,6 +15,10 @@
   "zeroIntervals": 112,
   "nontrivialCrossings": 78,
   "canonicalCuts": 103488,
+  "spliceChecks": 617,
+  "acceptedOutsideSupport": 11,
+  "strictSpliceFibres": 6,
+  "capacityViolationFibres": 1,
   "accepted": 8535,
   "rejected": 5577,
   "rows": [
@@ -1278,5 +1282,6 @@
       "signedNumerator": 0,
       "triangleNumerator": 0
     }
-  ]
+  ],
+  "cancelled": 37
 }
