@@ -4,7 +4,7 @@ binary64 analytic tangent as a source of certified coefficients.
 """
 import sympy as S
 from functools import lru_cache
-from solar_steelman_history_harmonic_enclosure import Ball,trig,rat,norm,s,ratios
+from solar_steelman_history_harmonic_enclosure import Ball,trig,rat,norm,s,ratios,lower_bernstein
 from solar_steelman_boundary_weld import branch
 
 @lru_cache(maxsize=1)
@@ -33,6 +33,10 @@ def local_ratios(c,lo,hi,degree):
         store=store+2*(S.re(v)*co-S.im(v)*si)
         derivative=derivative+2*(S.re(w)*co-S.im(w)*si)
     store,derivative=store.rounded(),derivative.rounded()
+    # Local store positivity is far stronger than the global one-unit floor.
+    # Bernstein min of the centre minus its uniform error is certified.
+    lower=max(lower,lower_bernstein(store.p)-store.e)
+    assert lower>0
     inv=store.inverse(lower,4).truncate(degree).rounded()
     return inv,(derivative*inv).truncate(degree).rounded()
 
