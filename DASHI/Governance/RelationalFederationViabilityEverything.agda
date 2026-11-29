@@ -46,3 +46,5 @@ import DASHI.Governance.RelationalFederationLESNetworkExact
 import DASHI.Governance.RelationalFederationLESTemporalExact
 import DASHI.Governance.RelationalFederationTemporalReproductionExact
 import DASHI.Governance.RelationalFederationTemporalFixtureExact
+
+import DASHI.Governance.RelationalFederationRealizedResidualExact
