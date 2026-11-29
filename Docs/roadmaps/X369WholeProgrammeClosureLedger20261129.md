@@ -237,3 +237,13 @@ without changing owner hashes or selecting checkpoints on heldout.
 The new two module suites are additive to the historical 67-module
 registration, not a retroactive change of its accepted inventory.
 Run separately as documented in the new Leech runbook.
+
+C0 continuation: Leech #5 04f8801 adds immutable explicitly selected
+local Git blob acquisition 340fa32 and regression bfaa8ee. It pins a
+literal commit and independently supplied SHA256, reads the Git object
+rather than dirty worktree, emits private content-addressed source
+bytes and the common admission inventory. No checkout or network.
+Actual theorem/goal extraction, reviewed local dialogue branch export,
+cross-repo lineage and kernel replay remain. Third regression module
+is additive, not a change to the historical 67-module registration.
+See updated Leech runbook. All new tests and Agda kernel remain unrun.
