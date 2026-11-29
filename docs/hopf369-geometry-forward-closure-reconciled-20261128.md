@@ -6639,3 +6639,40 @@ Let `C : Bspace → Scalars` be the BR312 tensor-SBP discrete divergence (the bo
 
 All seven lane source owners remain in §86; no new progress asserted in periodic BN actual representative, atomic literal BR300, G3 kernel, hyperfabric native, Monster original MM, or actual material action/calibration in this cut. No source of those has been silently replaced by an illustrative finite projection.
 
+
+
+## 90. BR318–320 local geometric magnetic boundary and exact signed three-mode obstruction
+
+**Parent:** §89 `501806f3a5808df2c5572e56b957713cc8a600c9`. Full source controllers BR273, BR290, BR312, BR316 and BR317 remain owners; no new invented gauge, EOS or original magnetic packet. Continue weld-first and coarse whole/inverse then fine localization. The BR316 global weighted Helmholtz projection demonstrated finite joint dissipative energy and divergence but has a dense noncausal inverse. This section constructs and tests a genuinely local alternative under a stricter reflecting boundary, identifies its exact limitation relative to BR316 and exposes the three retained harmonic ports rather than forcing an incorrect curl exactness claim.
+
+### BR318: genuinely local curl-image dissipative boundary under strong reflection
+
+Source `scripts/check_hopf369_br318_local_curl_boundary.py`, committed `6bd4bdb47da741bd388cc7480312b84cd9a4838b` (blob `a98bee7ac40df8ef9b12e670dc77b475d2184b59`). Reuse the **same** positive quadratic BR273/312 conformal energy `H=1/2 Σ H³ k(|E|²+|B|²)`, same tensor SBP derivative and constitutive Hamiltonian curls. Apply **strong E=0 at every outermost grid node** and `E_t=0` there, so the Poynting boundary work from this reflecting condition vanishes. Define `G_B B=(H³ k) B`, `K=curl_SBP`, `M_∂` the nonnegative diagonal mask on boundary-supported vector-potential degrees, and `η=0.2>0`. Set
+`E_t=projection_interior K(kB)`,
+`B_t=-K(kE)-η K M_∂ K^T(G_B B)`.
+This **local finite-stencil** magnetic correction is in the curl image: `C B_t=0` since `C K=0` and original B is `curl_SBP A`. Its signed energy work is exactly
+`(G_B B)^T (-η K M_∂ K^T G_B B)=-η ||M_∂^(1/2) K^T G_B B||²≤0`.
+The negative sign and true transpose `K^T` (not an ungrounded continuum adjoint) are essential; independent randomized Euclidean adjoint checks and wrong-sign energy controls included. Every edge/corner boundary is counted and the finite implicit-midpoint quadratic energy ledger is separately checked.
+
+**Actual local manufactured executions** 5³/7³/9³, six midpoint steps dt=.001, all explicit exit 0. Max divergence 1.318e-16 /1.874e-16 /3.435e-16, dissipated energy .0001206298366 /.0001354166682 /.0001071447354, full ledger defects ≤2.22e-16, all energies strictly decrease. **This is nontrivial finite local dissipation and exact magnetic constraint without the BR316 dense projection**. Its magnetic damping is resistive and the electric condition reflecting; this is NOT the characteristic incoming/outgoing, nonzero-shift Einstein-RMHD physical exterior and cannot be silently called maximal dissipativity of the full original system. The `--mode original` BR290 potential/ADM source path is implemented through BR312 but remains unrun under the current exact checkout, as original donor modules were unavailable in scratch.
+
+### BR319: why curl-only localization cannot reconstruct BR316 exactly
+
+Source `scripts/check_hopf369_br319_harmonic_cokernel.py`, commit `18c15ff21f50c5325b61a56d1d8c2e859d8674bb`, blob `6e4cdd50e3123263d09d86fe19a5aca547cf91b1`. Build exact structural three-dimensional tensor-difference complex `C=[D_x,D_y,D_z]` and `K=curl(D_x,D_y,D_z)`, so `C K=0` from commuting Kronecker one-dimensional SBP operators. For the first-order end-closed SBP `D`, `dim ker D=dim ker D^T=1` (rank n-1). Let `r∈ker D`, `l∈ker D^T`. The three magnetic representatives in the appropriate vector slots are `H_x=r_x⊗l_y⊗l_z`, `H_y=l_x⊗r_y⊗l_z`, `H_z=l_x⊗l_y⊗r_z`. They satisfy `C H_i=0`, `K^T H_i=0` and are mutually independent. On the tested grids, `rank C=N-1`, `rank K=2N-2`, hence `dim(ker C/im K)=3`. n3 rank26/52, n4 rank63/126, n5 rank124/248; all three basis columns tested directly. The tensor-complex rank formula follows from two-term rank decomposition of each 1D D; the script verifies selected numerical ranks with tol1e-9, **not** an Agda proof universally quantifying all n.
+
+This three-dimensional discrete cohomology is not automatically three physical magnetic monopoles or continuum topology: it is specific to the equal-degree finite SBP tensor complex and boundary trace. A separate **no-go** is tested: any pointwise diagonal magnetic boundary penalty `S` that preserves `C S B=0` for *every* B must vanish, since each selected boundary column `C e_j` is nonzero. A nontrivial randomly weighted diagonal penalty violates the condition; preserving only a restricted gauge/constraint surface could admit different operators. This is precisely why the BR318 correction is a curl and BR316's arbitrary projected increment needs explicit harmonic-port accounting.
+
+### BR320: signed harmonic flux ports, bidirectional decomposition of original projected SAT
+
+Source `scripts/check_hopf369_br320_curl_harmonic_split.py`, commit `8c5928ac0a21c12cd1556012887e7202cc5503ce`, blob `bfbe2db69dccebb01db989882714de6b7b47b2b1`. From the BR316 **actual manufactured magnetic SAT** `s`, compute `v=P_B s`, `h=H^T v`, `v_curl=v-Hh`, with three oriented signed flux-port components `h_x,h_y,h_z`. Verify `Cv=0`, `Cv_curl=0`, `H^T v_curl=0`, solve `Ka=v_curl` by an independent dense rank-revealing least squares, and retain its error and nontrivial harmonic negative control. On full n3/n4/n5, curl remainder errors 3.05e-16/4.44e-16/1.05e-15, harmonic-mode-to-curl best-approximation residual exactly ~1. Signed port vectors:
+n3 `[-.0601869387553,-.0580580020848,-.0584416181016]`;
+n4 `[-.000767553577104,+.000618060094841,+.000694804799771]`;
+n5 `[-.0230292766908,-.0238112256053,-.0232349716571]`.
+**Do not delete these three values or claim `ker C=im K`**. The local curl correction preserves their initial values, but recovering arbitrary BR316 projected energy-minimal increments requires a separate governed harmonic/relative-boundary port and corresponding signed external work.
+
+### Actual execution boundaries, tests and next entire construction
+
+Receipt `Artifacts/hopf369/br318_320_local_harmonic_receipt_20261129.txt` committed. Nine local **equivalent** manufactured Python runs (BR318 n5/7/9, BR319 n3/4/5, BR320 n3/4/5) exit0 under ≤60s. As in §89, local filenames/imports differ from the GitHub-owned committed files, so **no byte-identical checkout PASS is claimed**. Source checkers and 11 bounded runner stages are committed; two BR318 original Hopf modes are registered but unrun. Existing runner 155→166; BR309 manifest 35→38 typed source nodes, all seven programme terminal endpoints **still held**. No full suite replay, native kernel, mmgroup, CI or continuum acceptance.
+
+**Next exact weld whole first:** choose a local Maxwell incoming boundary trace and its dual outgoing work; prove a *trace-complex* extension whose magnetic increment lies in `im K` while the three signed harmonic ports satisfy actual normal flux/period conditions. If the prescribed radiation trace cannot be imposed by a local curl potential alone, introduce explicit boundary edge multipliers/auxiliary cleaning with its *own* positive energy and normal matter exchange, rather than a hidden global projector. Attach the resulting local first-order Maxwell trace map to the **same** BR232 RMHD primitive, BR273 SPD general ADM metric/nonzero shift, gravito-gauge incoming variables, BR305 sourced subsidiary Bianchi equation, and BR287 independent full Ricci time histories. Independently vary space/time on common physical domain; prove nonlinear energy/exterior. BR318 is not that endpoint; G4 held gate explicitly names the locality/port/physical-source obligations. Six other lanes remain held exactly as before with their original constructors, calibration and golden kernels, not reset.
+
