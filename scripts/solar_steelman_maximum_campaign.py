@@ -127,8 +127,10 @@ def main():
         from solar_steelman_history_acceptance import complete
         prefix=f'H_{x.delay:.12g}_{x.knots}_{x.tol:.12g}'
         ag=load(work/f'{prefix}_cert{x.degree}_aggregate.pkl',up,src)
-        leaf=load(work/'history_exact_leaf.pkl',up,src)
-        bounds=load(work/'history_bounds.pkl',up,src)
+        endpoints={str(cell):sha(work/f'history_endpoint_{cell:03d}.pkl')
+                   for cell in range(len(a['models']))}
+        leaf=load(work/'history_exact_leaf.pkl',dict(up,endpoints=endpoints),src)
+        bounds=None if x.local_growth else load(work/'history_bounds.pkl',up,src)
         assert float(ag['clock'][1])==x.delay
         local=None
         if x.local_growth:
@@ -136,8 +138,10 @@ def main():
             local=load(work/f'{prefix}_cert{x.degree}_growth.pkl',dict(up,aggregate=sha(ap)),src)
         z=complete(ag,leaf,bounds,x.knots,x.power,local=local)
         suffix='_local' if x.local_growth else '_global'
-        deps=dict(up,aggregate=sha(work/f'{prefix}_cert{x.degree}_aggregate.pkl'),leaf=sha(work/'history_exact_leaf.pkl'),bounds=sha(work/'history_bounds.pkl'))
+        deps=dict(up,aggregate=sha(work/f'{prefix}_cert{x.degree}_aggregate.pkl'),
+                  leaf=sha(work/'history_exact_leaf.pkl'))
         if x.local_growth:deps['growth']=sha(work/f'{prefix}_cert{x.degree}_growth.pkl')
+        else:deps['bounds']=sha(work/'history_bounds.pkl')
         save(work/f'{prefix}_cert{x.degree}_power{x.power}{suffix}.pkl',z,deps,src)
         print(z['status'],flush=True)
     elif x.stage=='history-endpoint-piece':
