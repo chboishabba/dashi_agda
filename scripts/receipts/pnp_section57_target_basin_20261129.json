@@ -1,5 +1,6 @@
 {
-  "sourceCommit": "5a8e9bf42ee2ffcc57f23e04fc1e5939dd93d685",
+  "sourceCommit": "1bd99e042609aa8d8f8b83b373bc836480877341",
+  "sourceBlob": "487e4b40efd48f2e6f4bb0d188156803a46bd469",
   "donorCommit": "c698ec853564e8757d710a9597564544aaf316ba",
   "execution": "exact JS function bodies in tool runtime",
   "status": "PASS",
@@ -15,32 +16,32 @@
         "n": 32,
         "rank": 32,
         "firstHit": 31,
-        "work": 21791,
-        "queryWork": 2145,
+        "work": 24278,
+        "queryWork": 2489,
         "explicitStates": "2^32"
       },
       {
         "n": 64,
         "rank": 64,
         "firstHit": 63,
-        "work": 151103,
-        "queryWork": 8385,
+        "work": 160118,
+        "queryWork": 9017,
         "explicitStates": "2^64"
       },
       {
         "n": 128,
         "rank": 128,
         "firstHit": 127,
-        "work": 1125503,
-        "queryWork": 33153,
+        "work": 1159890,
+        "queryWork": 34389,
         "explicitStates": "2^128"
       },
       {
         "n": 256,
         "rank": 256,
         "firstHit": 255,
-        "work": 8689919,
-        "queryWork": 131841,
+        "work": 8824274,
+        "queryWork": 134357,
         "explicitStates": "2^256"
       }
     ],
