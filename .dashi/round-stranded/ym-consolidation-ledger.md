@@ -6,8 +6,8 @@ Migration worklist: the goal is to remove every historical Round module after re
 - Candidate terminal recipients: **14**
 - Currently safe to delete: **0**
 - Blocked: **674**
-- Delete unreferenced historical leaves after final import scan: **0**
-- Rewire existing canonical consumers: **466**
+- Delete unreferenced historical leaves after final import scan: **1**
+- Rewire existing canonical consumers: **465**
 - Rewire umbrella consumers: **208**
 - Delete closed historical islands after import scan: **0**
 - Extract into an existing canonical recipient: **0**
@@ -352,7 +352,7 @@ A module is safe only after its consumers are rewired, its declarations are repr
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound28UniformityRoutesValidation` | validation | rewire-nonhistorical-consumers | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound29UnifiedGateValidation` | validation | rewire-nonhistorical-consumers | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation` | validation | rewire-nonhistorical-consumers | 1 | 0 | 0 | current-nonhistorical-importers, no-terminal-recipient-consumer, no-declaration-level-recipient-match, no-package-evidence |
-| `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact` | exact-or-source | rewire-nonhistorical-consumers | 2 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, residual-package-evidence |
+| `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact` | exact-or-source | delete-orphan-after-import-scan | 0 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match, residual-package-evidence |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound79TopDownBudgetOptimizationExact` | exact-or-source | rewire-nonhistorical-consumers | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound80SevenAnalyticLeafAttackExact` | exact-or-source | rewire-nonhistorical-consumers | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match |
 | `DASHI.Physics.YangMills.BalabanClayHighestAlphaRound81SixAnalyticLeafExact` | exact-or-source | rewire-nonhistorical-consumers | 1 | 0 | 0 | no-terminal-recipient-consumer, no-declaration-level-recipient-match |
