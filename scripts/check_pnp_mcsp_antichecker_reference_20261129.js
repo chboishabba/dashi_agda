@@ -11,15 +11,17 @@ while(remaining.length){let best=-1,removed=0;for(let j=0;j<N;j++){let d=remaini
 return {status:"SEPARATED",points,ledger}}
 function minimal(f,functions,N){for(let k=0;k<=N;k++)for(let m=0;m<1<<N;m++)if(pc(m)===k&&functions.every(g=>((f^g)&m)!==0))return seq(N).filter(j=>m>>j&1);return null}
 function checkAnti(f,functions,N,points){return new Set(points).size===points.length&&points.every(j=>Number.isInteger(j)&&j>=0&&j<N)&&functions.every(g=>points.some(j=>(f^g)>>j&1))}
+// Independent raw gate-list enumeration (no semantic state quotient).
+function raw(n){let N=2**n,M=(1<<N)-1,D=new Map(),probes=0;let V=[0,M,...seq(n).map(i=>seq(N).reduce((s,x)=>s|(((x>>i)&1)<<x),0))];function go(v,d){for(let a of v)if(!D.has(a)||D.get(a)>d)D.set(a,d);if(d===2)return;for(let i=0;i<v.length;i++)for(let j=0;j<v.length;j++)for(let g=0;g<16;g++){let a=v[i],b=v[j],z=0;let terms=[(~a&~b)&M,(~a&b)&M,(a&~b)&M,a&b];for(let t=0;t<4;t++)if(g>>t&1)z|=terms[t];probes++;go([...v,z],d+1)}}go(V,0);return {D,probes}}
 if(kernelOnly)return {tables,replay,anti,minimal,checkAnti};
 let S={tables:[],witnesses:0,antiChecks:0,minimalChecks:0,tamper:0,greedySuboptimal:0};
-for(let n=1;n<=3;n++){let A=tables(n,2),D=A.D,small=[...D].filter(([f,p])=>p.cost<=1).map(([f])=>f),hist=[0,0,0,0],gaps={YES:0,GAP:0,NO:0},greedyHist={},minimumHist={};
+for(let n=1;n<=3;n++){let A=tables(n,2),D=A.D,R=raw(n);ck(R.D.size===D.size&&[...R.D].every(([f,c])=>D.get(f)?.cost===c),"unquotiented minimum");let small=[...D].filter(([f,p])=>p.cost<=1).map(([f])=>f),hist=[0,0,0,0],gaps={YES:0,GAP:0,NO:0},greedyHist={},minimumHist={};
 for(let f=0;f<=A.M;f++){let p=D.get(f),c=p?p.cost:3;hist[c]++;if(p){ck(replay(n,p)===f&&p.gates.length===p.cost);S.witnesses++}
 let result=c<=1?"YES":c>=3?"NO":"GAP";gaps[result]++;let Q=anti(f,small,A.N),m=minimal(f,small,A.N);
 if(c<=1){ck(Q.status==="MATCH"&&m===null);continue}ck(Q.status==="SEPARATED"&&checkAnti(f,small,A.N,Q.points)&&m&&checkAnti(f,small,A.N,m),"anti");ck(m.length<=Q.points.length);S.antiChecks++;S.minimalChecks++;if(m.length<Q.points.length)S.greedySuboptimal++;greedyHist[Q.points.length]=(greedyHist[Q.points.length]||0)+1;minimumHist[m.length]=(minimumHist[m.length]||0)+1;
 ck(!checkAnti(f,small,A.N,[]));S.tamper++;
 }
-S.tables.push({n,N:A.N,levels:A.levels,probes:A.probes,histogram:{0:hist[0],1:hist[1],2:hist[2],">=3":hist[3]},gaps,greedyHist,minimumHist})}
+S.tables.push({n,N:A.N,levels:A.levels,probes:A.probes,rawProbes:R.probes,histogram:{0:hist[0],1:hist[1],2:hist[2],">=3":hist[3]},gaps,greedyHist,minimumHist})}
 return {status:"PASS",stats:S,scope:"B2 fan-in-two DAG, free constants and inputs, explicit semantic state sets; exact bounded MCSP and finite anti-checker over distinct functions, not succinct circuit count nor asymptotic magnification"};
 }
 if(require.main===module)console.log(JSON.stringify(metaCampaign(),null,2));
