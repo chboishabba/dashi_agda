@@ -721,3 +721,66 @@ This pays the specific **matter-conservation antecedent** required by the Bianch
 Implemented \`scripts/check_tov_original_stress_noether_4d.py\` in commit \`e5216d7323ef435f25cff0c1cddc1259783464ee\`; source-equivalent local exact SymPy execution PASSED, including two deliberately missing-source controls, after repairing an ineffective first negative-control substitution. The literal committed-source blob \`884068727ddf0edc2dacf3bfc10e7ed9d34d1729\` is pinned against the existing original material owner \`a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec\`; checkpointed runner registered it at \`8220bc08daadc7eaf17f9e8dfd0f0ee3576e1a49\`, and manifest at \`7ccc7bfe436dc84127611aa0a2b76bea4905c7da\`. Two further false-payment/source-substitution controls were committed at \`fe8ef26f8945ddb9e22df4063a25c9c2aa5708ce\` bringing the declared suite to 34; the full suite remains unrun here.
 
 **Actual remaining W3 theorem surface:** The original action now pays the local matter Noether relation, Euler plus Einstein mass integrability, and both conditional Bianchi residual dependencies. The missing mathematical endpoint is **not another static source identity**. It is an evolution/energy estimate for the original coupled Einstein–material system, with a source-identical radial momentum derivative, proper finite-time norm, the degenerate moving free boundary, incoming exterior and source-consistent junction/GHY/corner. The frozen Bianchi Jordan block forbids claiming same-order residual energy from the identity alone; a full strongly-hyperbolic formulation or derivative-controlled graph norm must be proved. Existing physical receiver, original F8 and G3/G4 source-specific requirements remain independently open.
+
+
+## W3.6 — Source-identical material moving energy, strengthened graph trace, wall-weight transport (29 Nov)
+
+**Current reuse inventory:** original repaired TOV \`check_engineered_gravity_tov_material.py\` \`a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec\`; \`check_tov_graph_trace.py\` \`1d54e83ff00073806822626e5c6ceb43f07d5b62\`; \`check_tov_causal_tube_and_junction.py\` \`39cd1960063b8127ccfdcb17cd7f49de9cf03c75\`; \`check_tov_einstein_harmonic_jets.py\` \`674382671a795fe2ba7ee3c569080d3600efc1ae\`; \`check_tov_global_york_axial_shear.py\` \`3ca83d727bd05105ed993c55e00d7c27cbd5d759\`; \`check_tov_harmonic_gauge_boundary.py\` \`fc129b60d80d32eb32eab45e1c2b49d03e7b5db1\`. The latter gravitational donors offer exact jets and selected boundary identities, but **none is a proven common Einstein–matter moving-wall energy estimate**, so no false reuse payment.
+
+### W3.6a original action supplies the interior material principal symmetrizer
+The radial kinetic/spatial Hessian of the original reduced material action is, for static repaired TOV \(f_0\), lapse \(N_0\), and \(d_0(r^2)=(\rho_0+p_{r0})/(2f_0)\),
+\[
+\boxed{
+A(r)={2r^2d_0\over N_0\sqrt{f_0}},\qquad
+B(r)=2r^2N_0\sqrt{f_0}\,d_0,\qquad
+c(r)^2=B/A=N_0^2f_0.}
+\]
+The ORIGINAL \(\rho_0=(\lambda+2)\lambda(1-r^2)/(8\pi)\), \(p_{r0}=-\lambda(1-r^2)^2/(8\pi)\) yield
+\[
+d_0(r^2)=\frac{\lambda(1-r^2)(\lambda+1+r^2)}{16\pi f_0(r)},
+\qquad \lim_{r\uparrow1}\frac{d_0(r^2)}{1-r}
+=\frac{\lambda(\lambda+2)}{8\pi f_0(1)}.
+\]
+The exact radial polynomial satisfies \(r^2/3-r^4/5\le5/36\) on \([0,1]\), hence \(f_0\ge1-5\lambda(\lambda+2)/36>0\) for \(0<\lambda\le1/4\). The interior principal energy is positive on \(0<r<1\), and both \(A,B\) vanish **linearly** at the material wall (also vanish with the spherical area factor at \(r=0\)). For frozen principal wave \(A u_{tt}-(B u_r)_r=0\), \(E=(A u_t^2+B u_r^2)/2\), the upper moving boundary \(r=R(t)\) carries
+\[
+\boxed{\mathcal F_{\rm wall}=Bu_tu_r+\dot R E
+=\frac{c+\dot R}{4}w_+^2+\frac{\dot R-c}{4}w_-^2,\quad
+w_\pm=\sqrt A\,u_t\pm\sqrt B\,u_r.}
+\]
+For timelike \(|\dot R|<c\), the incoming \(w_+\) term is **positive** and the outgoing \(w_-\) term negative. This is a **required boundary/source condition**, not a stability proof. The original scalar action alone does not decide the incoming Einstein/Israel boundary data or their flux cancellation. The original form-domain trace counterexample persists.
+
+Implemented source-exact \`scripts/check_tov_material_moving_energy_weld.py\`, committed and locally replayed byte-identically (Git blob \`7c21ca4579a2c3c0a70d9ac9882a5d4977bf1972\`), including full positive metric margin and moving characteristic sign negative control. Not a full Einstein–material symmetrizer.
+
+### W3.6b conditional, strengthened graph trace — not the natural graph norm
+On the original wall collar \(t=1-r\), suppose \(J=p(t)u_t\), \(J'=V(t)u-w(t)Lu\), and
+\(p(t)\ge a t\), \(|V(t)|\le b\), \(w(t)\le c_0t\), with an absolutely continuous \(J\), finite \(\int J^2/p\), **unweighted** \(\|u\|_{L^2(0,\delta)}\) and **weighted** \(\|Lu\|_{L^2(w)}\). The finite form energy forces \(J(0)=0\) only under the stated continuity. Cauchy–Schwarz gives
+\[
+|J(t)|\le b\sqrt t\,\|u\|_{L^2}
++\sqrt{c_0/2}\,t\,\|Lu\|_{L^2(w)}.
+\]
+Integrating \(|u_t|=|J|/p\), and selecting some \(t\in[\delta/2,\delta]\), yields the explicit **conditional strengthened-domain** bound
+\[
+\boxed{|u(0)|\le
+\big(\sqrt{2/\delta}+2b\sqrt\delta/a\big)\|u\|_{L^2}
++\sqrt{c_0/2}\,\delta\,\|Lu\|_{L^2(w)}/a.}
+\]
+This calculation does **NOT** show trace continuity in the natural weighted \(L^2(w)\) graph norm: the additional unweighted \(\|u\|_{L^2}\) is a separate unpaid estimate. The radial action verifies \(p=B\sim B_1t\) and \(w=A\sim A_1t\); the **actual** potential/remainder bound \(|V|\le b\), identification of the correct coupled gauge-invariant graph operator, and uniform control of unweighted \(L^2\) are open. The logarithmic cutoff with unit trace and form energy \(-1/\log\epsilon\to0\) prohibits claiming trace from form energy alone.
+
+Implemented \`scripts/check_tov_weighted_graph_trace_weld.py\` with a deliberate stronger-norm correction and local byte-identical SymPy PASS, Git blob \`5cdff59855f3b645183e832359ea757cb18a07bb\`. The source and theorem are explicitly nonpromoting.
+
+### W3.6c moving material weight: exact logarithmic transport obstruction and repair
+The full time-dependent scalar energy identity, for variable \(A,B\), \((A u_t)_t-(B u_r)_r=F\), is
+\[
+\boxed{E_t-(Bu_tu_r)_r=F u_t-\frac12 A_tu_t^2+\frac12B_tu_r^2.}
+\]
+Without relative time-coefficient control \(A_t/A,B_t/B\), it does not provide Grönwall control. The ORIGINAL repaired material coefficient factors \(d(Y^2)=(1-Y^2)K(Y^2)\) with \(K(1)=\lambda(\lambda+2)/(16\pi f_0(1))>0\). For a transported material surface \(Y(t,R(t))=1\), write wall distance \(z=R(t)-r\) and \(Y=1-g(t)z+h(t)z^2\), \(g>0\). Then
+\[
+\boxed{d(Y^2)\sim\frac{\lambda(\lambda+2)}{8\pi f_0(1)}g(t)z,\qquad
+\lim_{z\downarrow0}\frac{D_t d}{d}=\frac{g_t}{g},}
+\]
+where \(D_t=\partial_t+\dot R\,\partial_r\) is the material-wall transport derivative. Thus the *material* weight has a bounded logarithmic transport derivative **if** \(g_t/g\) is bounded and the initial domain has regular jets; it is not legitimate to claim a global metric coefficient estimate from this alone. If the transported level-set condition fails by a finite nonzero label velocity, \(zD_t d/d\to-\mathrm{extra}/g\ne0\): the quotient acquires a \(1/z\) singularity. This is a genuine source-level moving-boundary necessary condition, retaining the nontransported negative control.
+
+Implemented and locally executed source-byte-identical \`scripts/check_tov_moving_weight_transport.py\`, Git blob \`e2d31771c606ec581dda062cedf80c28478ba7a4\`. All three W3.6 checkers registered in the existing local runner, pinned to original material/graph owner sources, and marked \`physical_paid=false\`. The dependency negative-control suite now declares 38 false-physical-payment or forged-source cases; no claim that its full literal aggregate was run.
+
+### Remaining joint W3.7 endpoint, not another isolated positivity fixture
+Construct an actual original Einstein–material harmonic/York block symmetrizer, including the gravitational constraint and the material radial principal system, with a moving-wall flux **closed by the physical two-face Israel/GHY/corner conditions**. Establish the missing unweighted \(L^2\)/weighted graph trace, actual potential/remainder domination and relative time-jet coefficient bounds, regular centre and matched Schwarzschild exterior, then prove local-in-time existence or a theorem-level obstruction. The W3.6 wave energy and transport identities supply precise ingredients, **not** those coupled existence/energy estimates. Source-to-receiver physical and native F8/G3/G4 admission remains independently open.
