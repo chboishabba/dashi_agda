@@ -5,9 +5,10 @@ The chosen integral chart is not an arithmetic identification with ternary secto
 """
 from functools import reduce
 from math import gcd, lcm
-from fractions import Fraction
 import json
 import sympy as S
+from sympy.matrices.normalforms import smith_normal_decomp
+from sympy.polys.matrices import DomainMatrix
 from check_paper9_monster_supersingular_atlas import OGG, supersingular
 
 
@@ -83,6 +84,48 @@ def build(p, js):
     return row
 
 
+def reverse_smith(D, U, V, y):
+    """Return integer particular solution and entire kernel, or exact refusal."""
+    z = U*y
+    v = S.zeros(D.cols,1)
+    free = []
+    for i,d in enumerate(D.diagonal()):
+        if d == 0:
+            if z[i] != 0: return None, ('zero-row',i,int(z[i]))
+            free.append(V[:,i])
+        elif z[i] % d:
+            return None, ('divisibility',i,int(z[i]),int(d))
+        else:
+            v[i] = z[i]//d
+    return V*v, free
+
+
+def smith_receipt(A):
+    D,U,V = smith_normal_decomp(A,domain=S.ZZ)
+    assert U*A*V == D and abs(U.det()) == abs(V.det()) == 1
+    assert D == S.diag(*D.diagonal())
+    ds = [abs(int(v)) for v in D.diagonal()]
+    assert ds == [1]*22+[2,2,2,18,0]
+    checks = 0
+    for j in range(A.cols):
+        for sign in (-1,1):
+            x = sign*S.eye(A.cols)[:,j]
+            y = A*x
+            x0,K = reverse_smith(D,U,V,y)
+            assert A*x0 == y and all(A*k == S.zeros(A.rows,1) for k in K)
+            assert (V.inv()*(x-x0))[:-1,0] == S.zeros(A.cols-1,1)
+            checks += 1
+    refuses = []
+    for i,d in enumerate(ds):
+        if d != 1:
+            y = U.inv()[:,i]
+            x,why = reverse_smith(D,U,V,y)
+            assert x is None and why[1] == i
+            refuses.append(why)
+    return dict(diagonal=ds, left=U.tolist(), right=V.tolist(),
+                roundtrip_checks=checks, refusal_witnesses=refuses)
+
+
 def main():
     atlas = []
     coords = []
@@ -106,11 +149,22 @@ def main():
     # Singular modulo 3 forbids conjugacy to any invertible ternary linear operator.
     singular = [r['p'] for r in atlas if r.get('det',1)%3 == 0]
     assert bool(singular) == (det%3 == 0)
+    rank3 = DomainMatrix.from_Matrix(A).convert_to(S.GF(3)).rank()
+    assert A.rank() == 26 and rank3 == 25
+    smith = smith_receipt(A)
+    # Existing phase-preserving inner-inversion quotient has 3 singleton
+    # and 12 double fibres; its prime rechart is bijective on 15 labels.
+    actual_fibres = sorted(r['cycle_rank'] for r in atlas)
+    phase_fibres = [1]*3+[2]*12
+    assert actual_fibres != phase_fibres and actual_fibres.count(0) == 5
     print(json.dumps(dict(strata=atlas, coordinates=coords, cycles=cycles,
-                          T2_cycle_det=det, singular_mod3_strata=singular),
+                          T2_cycle_det=det, singular_mod3_strata=singular,
+                          rank_Q=26, rank_F3=rank3, smith=smith,
+                          cycle_fibre_sizes=actual_fibres, phase_fibre_sizes=phase_fibres),
                      default=int,indent=2))
     print('PASS: 42 coordinate and 27 cycle roundtrips; weighted Hecke and residual laws')
     print('T2 residual determinant:',det,'singular modulo 3:',singular)
+    print('Smith:',smith['diagonal'],'reverse checks:',smith['roundtrip_checks'],'refusals:',len(smith['refusal_witnesses']))
     print('rational section denominators:',[(r['p'],r.get('section_denominator')) for r in atlas])
 
 
