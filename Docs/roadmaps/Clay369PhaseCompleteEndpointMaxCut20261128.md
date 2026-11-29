@@ -3897,3 +3897,50 @@ Hodge #124: complete original Proj degree-zero chart coordinate ring at h=0 and 
 RH #121/#108: actual off-critical-line zeros excluded in the *same completed ξ*, not just functional reflection, positive-radius finite certificates or an external admission receipt. No endpoint theorem written Section62.
 NS #123: next use new raw and pressure weighted Fourier distribution test pairings to justify Fourier transform of actual smooth periodic test functions and integrate the weak momentum equation over spacetime. Parseval/Tonelli and real-valued velocity, divergence and initial traces are separate welds. Independent all-time critical regularity/smooth continuation remains C.
 PNP #119: next make literal source bitstring encoding and standard uniform internal transition cost; compare full and early evaluations with sharing/short circuit on the same encoded formula and avoid any inference of universal P≠NP from read counts.
+
+
+## Section 63 — three original-owner construction cuts, geometry-forward and reverse ownership (2026-11-29)
+
+### Owner branches and source/kernel distinction
+
+Owner refs examined this cut: NS #123 research/ns-native-proof-weld-20261127, PNP #119 research/clay-p0-polynomial-coverage-endpoint-20261124, BSD/Hodge #124 research/clay-bsd-hodge-moment-orientation-20261127, aggregate #1551 research/clay-four-p0-rollup-20261124. No separate working Lean/Lake/Agda binary in this assistant execution container; no kernel compilation or claim of Clay acceptance. Exact source file and owner branch verification via GitHub connector, not default merge. Earlier Section62 paths and proofs remain unmodified except consumption via imports.
+
+### NS #123 — first-order complete raw+pressure Fourier distribution on original V
+
+Synthesis/NavierStokesOriginalFullMomentumFourierDistributionExact.lean committed 2f6e4ebacd4392cd95229d366af9fc66c8c683b9; acceptance Synthesis/ClayNSSection63FullMomentumDistributionAcceptanceExact.lean commit cbf6179aa880f5299b8ed018aa99aa43f724e905.
+
+The previous original raw coefficient Fourier distribution (Section62) and original pressure gradient Fourier distribution (Section61) have now been combined for the SAME original velocity U, output k, component i, original massSq(embedMode k) and energy B. For any test with both Σ_k ‖test_k‖ sqrt(massSq(embedMode k)) and Σ_k ‖test_k i k_i‖ summable, original_raw_momentum_fourier_test_summable proves the complete original raw momentum Fourier coefficient pairs absolutely. original_raw_momentum_fourier_test_split pays the infinite summation subtraction exactly; no illegitimate unproved nonlinear sum/test exchange. The original pressure is canonical originalPressureSeries, NOT an assumed new function. This is the source-written *spatial Fourier series distribution* test identity and is not yet the physical torus smooth-test pairing or spacetime distributional NS.
+
+Next source work at this same carrier: attach a real torus Fourier transform and rapid decay for smooth periodic functions; show finite tests dense in the correct Frechet topology, integrate full weak coefficients over time and identify initial trace via original mode continuity. Parseval/Tonelli for original velocity L² and dissipation H¹ should use the already proved joint modal budget. The ACTUAL Clay regularity gap is the cutoff-independent critical smoothness bound/continuation; the existence of a distributional weak velocity is not an unconditional Clay answer.
+
+### PNP #119 — literal signed CNF binary stream and charged source length
+
+Welds/PNPOriginalCNFUnaryBitEncodingExact.lean committed fc8cdd66d270f3e56315b59a62f32290a842f077 with simplification caefb92791b7b3de5238fa731f851e87b4eecf65 and normalized induction b3e156c5c1f4606426e24fc3eb410a6f3eda0579. Acceptance Welds/PNPSection63UnaryCNFEncodingAcceptanceExact.lean commit 1b4b196cde60f9cc87c57eb930702af829864ea6.
+
+The SAME original concrete CNF syntax from Sections60–62 is serialized into an actual List Bool input:
+  literal(index i, sign b) ↦ [1,b] ++ replicate(i+1,1) ++ [0];
+  clause ↦ concatenation of literal encodings ++ [0];
+  CNF ↦ concatenation of clause encodings ++ [0].
+The executable sourceBitBudget is 1 plus one clause terminator per clause plus i+4 bits for each literal index i, sign and unary delimiter; exact code length theorem and global bound length≤(n+3)*literal_count+clause_count+1. No variable-index oracle or unspecified cost. A faithful decoder with inverse theorem is STILL NOT in Lean, so do not yet claim a formal enc-dec equivalence. Machine step semantics, uniformity and arbitrary internal sharing remain open.
+
+Committed exact Python negative-control regression scripts/check_clay_section63_cnf_bit_roundtrip.py at d222ee3e16f71cb2701290eab7e08069970fcb62. Its identical local script exercised all bounded n=0..4 CNF formulas in the existing Section62 adversarial family, 103,592 assignment cases; every syntax roundtrip and truth evaluation matched, and exact length + upper bound passed, total concatenated encoded length 174,764 bits. This is not a Lean parser or verified machine, just finite fixtures. The next mathematical step is implement a true total decoder and prove decode(encode(phi))=phi with the exact original Fin n index, then charge any internal machine work, program size and parser steps, retaining shared state.
+
+### Hodge #124 — precise original projective boundary annihilator
+
+Synthesis/MillenniumHodgeDicksonOriginalBoundaryAnnihilatorExact.lean committed 38b7d949154b8651e1cef4187143360b4f8dd0fe; acceptance Synthesis/ClayHodgeSection63BoundaryAnnihilatorAcceptanceExact.lean commit eea2b705eb0dde8744d58250937a7a10f0ecb52a.
+
+Original projective cone owner already has actualConeMap : ProjectiveAmbientPoly→+*Polynomial ActualSourceOpen, actualConeIdeal=ker and exact homogeneous grading plus h-saturation. Section63 shows for any original homogeneous coordinate x_i and original p:
+  x_i*p ∈ actualConeIdeal ↔ Polynomial.C(originalOpenCoord i) * actualConeMap p = 0.
+Proof consumes actualConeMap_coord and actualCone_X_regular; it does **not** assume originalOpenCoord i is a non-zero-divisor. h is separately h-saturated, and conditional cancellation of x_i is proved only if originalOpenCoord i is *independently* shown regular. This identifies a concrete source-of-truth boundary obstruction for Proj D_+(x_i) that earlier h=1 unit chart cocycles cannot erase. The next honest projective geometry weld is to construct degree-zero localized quotient charts for each generator *without* cancelling x_i except when legitimate; prove restriction/gluing and carry nilpotent boundary and Chow multiplicities. This is not yet the full Proj scheme nor a universal Hodge class spanning proof.
+
+### Source-first endpoint integrity for remaining lanes
+
+BSD #124: selected complex modular L-jet and actual elliptic curve arithmetic rank/full all-prime Sha remain open; abstract strict signed Mellin measures are NOT central L-series. Existing original Kummer/Selmer[2] and measure positive source should be reused.
+YM #1536: original scalar CMP102 proof chain and 12 Agda acceptance entrypoints exist but --safe native acceptance unrun. True 4D continuum/OS/Wilson gap requires independent endpoint constructors.
+RH #108/#121: original completed xi reflection and source audit do not imply same-object zero exclusion off the critical line; external source payment and theorem actual mathematics must be separate.
+
+### Section63 acceptance
+
+Runner scripts/check_clay_section36_native_campaign.py commit fa14e9aea88d85232d00b7390f6cd3dc21c3011a, schema Clay63NativeAcceptanceV1: **75 unique original owner acceptance roots** (count checked by exact source parsing), plus **1 independent pinned RH source admission**, total **76 mandatory gates**. Fail-closed test scripts/test_clay_section37_native_campaign_fail_closed.py commit 2ef0c66cc580ff912107b57961c64cb9fbf5cc3e. No native Lean/Agda or full Python runner execution in this session. The new Section63 source files and actual import files are present on their respective PR branches, but source-written, not kernel-PASS.
+
+Priority next large coherent cut: (1) fix native owner proof bodies before claiming truth; (2) implement PNP actual decoder+bit length+sharing-aware machine semantics; (3) NS actual smooth torus test map + Parseval distribution and independent regularity; (4) Hodge degree-zero Proj boundary localisation; (5) BSD selected complex L-jet + rational points/Sha; (6) YM native scalar and full physical source; (7) RH analytic off-line exclusion. Never promote bounded negative controls or conditional local criteria into a Millennium endpoint.
