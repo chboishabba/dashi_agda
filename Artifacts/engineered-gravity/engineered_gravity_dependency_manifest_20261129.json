@@ -780,6 +780,21 @@
       "physical_paid": false,
       "scope": "Actual original a,d,V functions vanish at material Y=1, hence regular source rho,p_r,j traces vanish. This does not guarantee exterior mass equality or full Israel; an independent mass mismatch makes angular curvature jump. The combined canonical gravitational plus scalar transported-level-set partial map has rank three of five variables, leaving outgoing scalar and wall velocity unknown.",
       "source_equation": "Y=1 => a=d=V=0 and rho=p_r=j=0 for bounded field jets; angular Ktheta² difference=2*(m_out-m_in)/R³; rank3 of (delta gamma,delta pi,w+,w-,delta Rdot) partial boundary ABI"
+    },
+    "original_wall_mass_israel_propagation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_dynamic_flux_israel_abi.py",
+      "checker": "scripts/check_tov_original_moving_israel_propagation.py",
+      "source_git_blob_sha1": "5fd775dc25104bd79f0a670198e08c8278315f76",
+      "checker_git_blob_sha1": "044a6684790159af276fd45d41160626e59f9439",
+      "physical_paid": false,
+      "scope": "Original a,d,V vacuum material level set implies rho=p_r=j=0 for regular field jets; Einstein mass equations then preserve m along moving wall. Given initial exterior mass equality and common induced clock/embedding, both Israel principal curvatures match. Does not establish those initial/boundary data, actual moving PDE evolution, EH/GHY/corners, or nonspherical gauge modes.",
+      "source_equation": "D_tau m=m_t*U^t+m_r*v=4*pi*R²*(rho*v-N*sqrt(f)*j*U^t)=0 when rho=j=0; Delta Ktau=0 when rho=p_r=j=0; Delta(Ktheta²)=2*(M_out-M_in)/R³"
     }
   }
 }
