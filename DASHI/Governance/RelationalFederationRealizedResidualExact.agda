@@ -16,6 +16,7 @@ import DASHI.Governance.RelationalFederationLESTemporalExact as T
 import DASHI.Core.IntersectionalNonFactorability as NF
 import DASHI.Interop.ITIRFederatedTypedWorldProjectionExact as ITIR
 import DASHI.Core.EvidenceHyperfabricExact as Evidence
+import DASHI.Core.RobustInterventionAcrossHypothesesExact as Robust
 import DASHI.Core.EvidenceAcquisitionSelectiveReopeningExact as Acquire
 import DASHI.Governance.RelationalFederationOODALoopExact as OODA
 import DASHI.Governance.RelationalFederationSystemVOptionConeExact as Option
@@ -149,3 +150,61 @@ aggregateCannotRecoverLocalStock =
 -- Existing ITIR source and authority boundaries are retained verbatim.
 reportCannotCreateOccurrence : ITIR.ReportCreatesOccurrence → ⊥
 reportCannotCreateOccurrence = ITIR.reportIsNotOccurrence
+
+-- Existing dependency graph owns selective reopening. No inferred graph
+-- edge from a numerical mismatch or shared timestamp.
+reopenDependent :
+  ∀ {Artifact : Set} {graph : Acquire.AcquisitionDependencyGraph Artifact}
+    {changed target : Artifact} →
+  Acquire.Depends graph changed target →
+  Acquire.SelectiveAcquisitionReopening graph changed target
+reopenDependent = Acquire.oneEdgeAcquisitionReopening
+
+-- Robust comparison uses the original intervention system. Its baseline
+-- is an intervention in the model, NOT required to be an admitted path:
+-- ongoing ecological loss or default may make continuation nonviable.
+-- Universal comparison must not pass vacuously on an empty live fibre.
+record LiveRobustComparison {H A O : Set}
+  (system : Robust.HypothesisInterventionSystem H A O)
+  (live : H → Set) (action : A) : Set₁ where
+  field
+    liveWitness : H
+    witnessLive : live liveWitness
+    robust : Robust.RobustlyNoWorseThanBaseline system live action
+
+restrictRobust :
+  ∀ {H A O : Set} {system : Robust.HypothesisInterventionSystem H A O}
+    {stronger weaker : H → Set} {action : A} →
+  Robust.DeclaredRefines stronger weaker →
+  (h : H) → stronger h →
+  LiveRobustComparison system weaker action →
+  LiveRobustComparison system stronger action
+restrictRobust refines h live receipt = record
+  { liveWitness = h
+  ; witnessLive = live
+  ; robust = Robust.robustnessSurvivesHypothesisRefinement refines
+      (LiveRobustComparison.robust receipt) }
+
+-- These witnesses describe a synthetic world where a storm interrupts
+-- delivery and destroys stock. There is no authorised action requirement.
+data ShockState : Set where
+  waiting delivered lostInStorm : ShockState
+
+data ShockOccurs : ShockState → ShockState → Set where
+  storm : ShockOccurs waiting lostInStorm
+  arrival : ShockOccurs waiting delivered
+
+data PlannedOnly : ShockState → ShockState → Set where
+  plannedArrival : PlannedOnly waiting delivered
+
+stormNotPlanned : PlannedOnly waiting lostInStorm → ⊥
+stormNotPlanned ()
+
+stormTrace : WorldTrace ShockOccurs waiting lostInStorm
+stormTrace = next storm done
+
+shortDeliveryResidual : difference 3 0 ≡ deficit 2
+shortDeliveryResidual = refl
+
+surpriseGainResidual : difference 0 3 ≡ surplus 2
+surpriseGainResidual = refl
