@@ -300,6 +300,13 @@ PARTS["terminal"] += [
  ("BR314.original9","check_hopf369_br314_reflecting_divcurl.py",("--n","9","--mode","original"))
 ]
 
+PARTS["terminal"] += [
+ ("BR315.manufactured7","check_hopf369_br315_spd_adm_characteristic.py",("--n","7")),
+ ("BR315.manufactured9","check_hopf369_br315_spd_adm_characteristic.py",("--n","9")),
+ ("BR315.original7","check_hopf369_br315_spd_adm_characteristic.py",("--n","7","--mode","original")),
+ ("BR315.original9","check_hopf369_br315_spd_adm_characteristic.py",("--n","9","--mode","original"))
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
