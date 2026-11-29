@@ -622,3 +622,36 @@ All \(q(r_w)=0\); source-pressure cancellation difference under arbitrary inject
 **Next W3.4 / W4 whole-system closure:** Reconstruct the actual original Euler \(Y_{tt}=Y_{tt}^{(0)}+Uq\) using this spatial \(q\), differentiate \(m_r,m_t\) and the full angular Einstein equation on the same snapshot, and prove their constraint propagation under the original matter Noether identity. Then solve an actual finite-time local initial-boundary evolution with positive \(f,N\), compatible moving material wall, Schwarzschild exterior plus GHY/corner and correctly weighted graph domain; independent observer, source and continuum/native acceptance remain unpaid. The exact algebraic \(q\) closure is *not yet* a solution of those steps.
 
 All twelve physical programme lanes retain their unpaid terminal gates; no physical gravity-shielding claim, experimental receiver or 1g result follows from this mathematical construction.
+
+
+## W3.4 — Source-identical Noether/Euler to Einstein mass-propagation closure (29 Nov)
+
+**Coarse geometry-first deduction:** Reopened original \`check_engineered_gravity_tov_material.py\`, \`check_tov_differentiated_lapse_weld.py\`, \`check_tov_differentiated_lapse_profile.py\`, \`check_tov_nonlinear_einstein_euler_shooting.py\` and \`check_tov_angular_einstein_timejet.py\`. The potentially separate “mass evolution integrability” obligation is **already a consequence of the same original scalar Euler and three Einstein constraints**, with an exact algebraic identity; do not reintroduce an independent energy-conservation axiom.
+
+**Exact operator and sign:** On polar-areal metric \(-N^2dt^2+dr^2/f+r^2d\Omega^2\), use the ORIGINAL material density and radial current from its unique a,d,V action, \(D=d(Y^2)\), \(U=Y_t\):
+\[
+\rho=D(fY_r^2+U^2/N^2)+2a(Y^2)Y^2/r^2+V(Y^2),\quad
+j=-2D\sqrt f\,UY_r/N.
+\]
+The radial Misner–Sharp Einstein constraints and mixed evolution are
+\[
+m_r=4\pi r^2\rho,\quad m_t=-4\pi r^2N\sqrt f\,j=8\pi r^2DfUY_r,\quad
+\nu_r=\frac{m+4\pi r^3p_r}{r^2f},
+\quad f_r=\frac{1-f}{r}-8\pi r\rho,\quad
+f_t=-16\pi rDfUY_r.
+\]
+Differentiate the two definitions of \(m\) in opposite orders and use the exact scalar Euler operator \(\mathcal E_Y\) from W3.2. The unreduced **off-shell identity** is
+\[
+\boxed{\begin{aligned}
+\mathcal C&:=\rho_t-\frac2{r^2}\partial_r(r^2DfUY_r)\\
+&=U\mathcal E_Y+D\bigg[
+UY_r(2f\nu_r-f_r)+f_t\Big(Y_r^2+\frac{U^2}{fN^2}\Big)\bigg].
+\end{aligned}}
+\]
+All radial derivatives are total source-chain derivatives of \(Y,Y_r,U,f,N\); all time derivatives include \(Y_{tt},f_t,N_t\). Inserting the original \(f_r,\nu_r,f_t\) equations annihilates the second bracket identically (without specializing the functions \(a,d,V\) or taking a static limit). Thus **Euler=0 plus the Einstein radial mass, lapse and mixed-flux constraints implies \(\mathcal C=0\) at arbitrary compatible smooth jets**. No independent continuity source is needed and \(N_t/N\) cancels automatically. This is stronger than the finite-profile checks because it is exact and nonperturbative within the spherical sigma-model ansatz.
+
+Four deliberate independent negative controls remove the mixed flux, radial lapse, mass radial source or scalar Euler condition: the polynomial identity no longer cancels; no false conservation/constraint propagation is admitted. New \`scripts/check_tov_mass_constraint_noether_propagation.py\` committed at \`7533fd830032c9fabe995e553dc19d8706186025\`, full source-equivalent local SymPy 45s timeout exit=0, print \`PASS exact Noether mass propagation + 4 negative controls\`. Literal GitHub source-body full repository replay remains outstanding. Checked original-action provenance in \`Artifacts/engineered-gravity/engineered_gravity_dependency_manifest_20261129.json\` under \`w3_original_action_boundary.noether_mass_propagation\`, source and checker blob pins, \`physical_paid=false\`, and added to 90s checkpointed runner. Two more malformed-claim negative controls guard against treating this as physical closure or changing the checker, taking the suite to 28 **declared** controls; full literal regression not yet executed.
+
+**What is now paid mathematically:** the exact local mass/flux integrability weld for the original covariant material, conditional on the full Euler and radial Einstein system. This removes a duplicated separate source-conservation task. It does **not** independently solve the Einstein equations, construct a smooth finite-time solution, prove that degenerate surface traces preserve the boundary domain, prove global constraints for non-spherical modes, obtain the moving full GHY/corner action, or show any physical gravity-control receiver. In particular, the W3.2/3.3 \`f_{tt}\` angular compatibility and \(q\) profiles remain *initial-jet numerical evidence*, not a continuation theorem.
+
+**Next genuine geometric owner:** show that the still-unpaid **angular Einstein** equation and full scalar Euler admit a common time continuation through the zero-density moving wall, with uniform positive lapse/metric and compatible original-action graph trace. Transfer the resulting source-and-normal package to original F8/G3/G4 only after matching physical geometry; do not promote by analogy or by matching coefficients in independent systems. Existing 12-lane terminal source–receiver/physical acceptance remains open.
