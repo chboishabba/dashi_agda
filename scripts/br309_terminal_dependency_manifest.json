@@ -95,7 +95,8 @@
         "G4.anisotropicCharacteristic",
         "G4.exactProjectionWitness",
         "G4.exactReservoirExchange",
-        "T.source"
+        "T.source",
+        "G4.allGridTraceFormula"
       ],
       "lane": "g4",
       "owner": "BR305 sourced subsidiary and BR297 independent temporal jets",
@@ -229,7 +230,8 @@
       "deps": [
         "T.thermo",
         "T.sourcePortDemand",
-        "T.symmetricStressInverse"
+        "T.symmetricStressInverse",
+        "T.physicalTraceIntertwiner"
       ],
       "lane": "material",
       "owner": "original BR241 material action",
@@ -376,6 +378,59 @@
         "T.ADMStress"
       ],
       "owner": "scripts/check_hopf369_br327_stress_inverse.py"
+    },
+    "T.movingWorldtube": {
+      "lane": "material",
+      "status": "executed_finite",
+      "deps": [
+        "T.ADMStress",
+        "T.symmetricStressInverse"
+      ],
+      "owner": "scripts/check_hopf369_br328_moving_worldtube_exact.py"
+    },
+    "T.sixFacePacket": {
+      "lane": "material",
+      "status": "executed_finite",
+      "deps": [
+        "T.movingWorldtube"
+      ],
+      "owner": "scripts/check_hopf369_br329_full_face_packet.py"
+    },
+    "G4.parityTrace": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.signedHarmonicPorts"
+      ],
+      "owner": "scripts/check_hopf369_br330_parity_trace.py"
+    },
+    "G4.bidirectionalFaceTrace": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.parityTrace",
+        "T.sixFacePacket"
+      ],
+      "owner": "scripts/check_hopf369_br331_full_trace_bidirectional.py"
+    },
+    "G4.allGridTraceFormula": {
+      "lane": "g4",
+      "status": "executed_finite",
+      "deps": [
+        "G4.bidirectionalFaceTrace"
+      ],
+      "owner": "scripts/check_hopf369_br332_universal_parity_proof.py"
+    },
+    "T.physicalTraceIntertwiner": {
+      "lane": "material",
+      "status": "held",
+      "deps": [
+        "G4.allGridTraceFormula",
+        "T.sixFacePacket",
+        "T.sourcePortDemand"
+      ],
+      "owner": "BR283 physical normal source, BR232 RMHD material primitive, BR50 moving-wall conormal",
+      "unpaid": "Provide independently authenticated source-to-harmonic trace of actual physical face tensor; dual SBP test carrier alone does not admit physical bath, especially even-grid zero ordinary flux, curl residual and face momentum"
     }
   },
   "schema": "hopf369.proof-dependency.v1"
