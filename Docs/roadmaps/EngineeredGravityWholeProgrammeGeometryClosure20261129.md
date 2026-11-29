@@ -889,3 +889,48 @@ Implemented \`scripts/check_tov_original_moving_israel_propagation.py\` at \`25b
 All three W3.8 source files executed locally **byte-identically** to committed GitHub blobs, no CI; runner registered all three and removed two accidental duplicate entries for existing W2 mass/normal checkers, with a new uniqueness gate. Pinned source ownership and all three checkers in \`Artifacts/engineered-gravity/engineered_gravity_dependency_manifest_20261129.json\`, all \`physical_paid=false\`. Added four fail-closed false-physical/forged-source cases, bringing the full suite to **44 declared** malformed-claim controls. The full committed repository runner and the 44 negative controls are not executed in this environment.
 
 **Next genuine W3.9 / W4 task, no false algebraic endpoint:** transport this actual scalar wall characteristic law into the **existing harmonic/York gravitational incoming/outgoing and constraint/gauge characteristic modes** for the same material source. Determine whether the moving canonical Israel, exterior RW/Zerilli flux and original matter graph-domain estimate jointly provide the required closed incoming conditions, a uniform trace and symmetrizer. Then prove a finite-time coupled IBVP with centre, wall and corner regularity (or a real source-derived obstruction), and only thereafter certify any original F8/G3/G4 receiver. Current symbolic boundary ABI pays some necessary spherical compatibility/propagation identities, **not** an independent full gravitational characteristic map or physical effect.
+
+
+## W3.9 — Full owner reconciliation and three moving-worldtube welds (29 Nov)
+
+**Roadmap correction: do not list already written constructors as missing.** Audited the live #1547 source tree against precise original filenames and hashes, and selectively checked master for five key TOV owners (all returned NOT_FOUND on master: present in #1547, not a master donor). Full master history or unrelated PRs were not exhaustively scanned. The committed inventory \`Artifacts/engineered-gravity/w39_existing_owner_reconciliation_20261129.json\` now pins **13 existing constructor sources** and grades their actual scope.
+
+**Already constructed / can be reused without rewriting:**
+- \`check_tov_two_face_canonical_second.py\`: common metric, two-face K first/second canonical momentum jets; independent K jump negative control.
+- \`check_tov_second_israel_shape.py\`, \`check_tov_second_order_junction_inverse.py\`, \`check_tov_moving_second_shape.py\`: displaced-wall second shape and necessary inverse f/nu second Cauchy corrections, plus exact material shape and trace obstruction.
+- \`check_tov_master_trace_reconstruction.py\`: even/odd vacuum master algebraic reconstruction; \`check_tov_polar_master_flux.py\`, \`check_tov_axial_master_flux.py\`: canonical symplectic master current at FIXED radius, with harmonic normalizations.
+- \`check_tov_polar_york.py\`, \`check_tov_global_york_axial_shear.py\`: spatial York local symbolic bounds, harmonics, conformal/shear identities.
+- \`check_tov_harmonic_gauge_boundary.py\`, \`check_tov_einstein_harmonic_jets.py\`: harmonic gauge transport, EH boundary-current jets, exterior master potentials.
+- \`check_tov_graph_trace.py\`, \`check_tov_causal_tube_and_junction.py\`: conditional graph-trace and causal/Israel linear source bounds—not uniform coupled moving-domain theorems.
+
+**W3.9a common moving second canonical pullback (new):** For any source boundary quantity \(q(t,r)\), a worldtube \(R(t)\) with \(v=R_t\) and \(a=R_{tt}\) transports
+\[
+\boxed{D_tq=q_t+vq_r,\qquad D_t^2q=q_{tt}+2vq_{tr}+v^2q_{rr}+a q_r.}
+\]
+On a *common* induced three-metric \(\gamma\), \(\pi^{ab}=\sqrt{|\gamma|}(K^{ab}-K\gamma^{ab})\) is linear in K. If the first face difference vanishes and the second K mismatch is \(Z\), the second canonical jump is the metric trace reversal
+\[
+\boxed{\Delta\pi^{(2)}=\sqrt{|\gamma|}\big(\gamma^{-1}Z\gamma^{-1}-\operatorname{tr}(\gamma^{-1}Z)\gamma^{-1}\big).}
+\]
+This is a **nonzero second-order obstruction** if the evolved K2 difference is not paid; first-order Israel matching alone cannot suppress it. The original \(\rho=j=0\) material surface supplies the exact first mass transport and, conditional on smooth source solutions and continued level-set vacuum, its time derivative, but does **not** generate the missing bulk evolved normal K2 data by fiat. Implemented \`scripts/check_tov_moving_canonical_second_weld.py\` (new W3.9; common-induced-metric exact canonical second-jet factoring avoids unbounded symbolic simplification). Original second-variation and second inverse owners are referenced, not duplicated.
+
+**W3.9b moving Schwarzschild exterior master energy (new):** The existing positive axial RW and polar Zerilli exterior master energies are for \(x=r_\ast\), with \(dr_\ast/dr=1/F\) and \(F=1-2M/r\). For the moving **left endpoint** \(x=X(t)\), \(\dot X=\dot R/F(R)\), a vacuum master \(\psi\) with positive potential V has
+\[
+E=\tfrac12(\psi_t^2+\psi_x^2+V\psi^2),\qquad \mathcal J=\psi_t\psi_x,\qquad
+\boxed{\frac{d}{dt}\int_{X(t)}^\infty E\,dx=\mathcal J(\infty)-\mathcal J(X)-\dot X E(X)}
+\]
+for an on-shell master. The left-endpoint power is
+\[
+\boxed{\mathcal P_{\rm left}= -\tfrac14[(1+\dot X)(\psi_t+\psi_x)^2+(\dot X-1)(\psi_t-\psi_x)^2]
+-\tfrac12\dot X V\psi^2 .}
+\]
+The **potential transport work** is nonzero for a moving wall even if the kinetic/gradient master modes vanish; timelikeness is \(|\dot R|<F\). No input from the fixed-radius canonical current suffices to cancel this work without physical boundary/corner matching. Implemented \`scripts/check_tov_moving_exterior_master_energy.py\`; the RW/Zerilli positivity checks explicitly use positive factorization rather than undecidable raw SymPy assumptions.
+
+**W3.9c fixed-radius symplectic versus moving-worldtube canonical energy (new):** Existing axial/polar harmonic-normalized \(\omega=-\kappa(p q_t-p_tq)\) satisfies \(\omega+\kappa\partial_t(pq)=2\kappa p_tq\) at fixed radius. On a moving exterior boundary with \(\dot X\ne0\),
+\[
+\boxed{\omega+\kappa D_t(pq)=2\kappa p_tq+\kappa\dot X\,\partial_x(pq).}
+\]
+The new advective canonical term \(\kappa\dot X(pq)_x\) is not equal to, and cannot blindly cancel, the moving exterior master power \(-\psi_t\psi_x-\dot X E\). Additional source-consistent GHY/corner normalization, actual interior Israel/master-trace range and coupled energy identities are required. Implemented \`scripts/check_tov_moving_master_canonical_balance.py\`. Both axial and polar coefficient owners already exist and are distinct; no false equivalence is claimed.
+
+**Source/acceptance treatment:** Added a separate fail-closed executable \`scripts/check_tov_w39_existing_owners_audit.py\` that computes Git SHA-1 **blob hashes** for all 13 preexisting owners in a full repo checkout, requires all three moving welds, rejects owner duplication and physical promotion, and insists the genuinely open items stay explicit. New W3.9 scripts are in the 90s checkpointed local runner, and the existing 12-lane fail-closed manifest pins each to its original owner with \`physical_paid=false\`. Four additional negative controls refuse false second-order Israel payment, altered exterior owner pins, confused canonical energy physical promotion and altered owner ledger, making **48 declared** rejection cases; these are not claimed run in a full checkout. Compact local source-*equivalent* SymPy independently passed common pullback/second canonical factorization and moving exterior flux/potential identities. Literal committed-script execution remains unverified until a full source checkout is available; no kernel/full PDE success claimed.
+
+**Genuine W3.10 closure frontier after aggressive owner reuse:** The remaining gaps are *not* second-order kinematics, not algebraic master inverse, not fixed-radius canonical normalizations, and not local York/harmonic jets. They are (1) obtain the **actual evolved, source-matched common K2 and moving EH+GHY corner/canonical current**; (2) prove the original interior coupled Einstein/York/harmonic–material incoming/gauge/constraint master-trace range at the moving boundary and match both RW/Zerilli exterior modes; (3) supply a uniform material unweighted \(L^2\) and weighted graph-domain estimate plus a suitable coupled hyperbolic symmetrizer, preserving the material-wall degeneracy and regular centre; (4) establish local-in-time Einstein–material free-boundary continuation with nonzero original source and physical corner; (5) obtain independent source-to-receiver and native formal acceptance. An existing fixed-radius/wall symbolic checker never automatically certifies the transport/composition. Continue from the existing 13 owners instead of reimplementing them.
