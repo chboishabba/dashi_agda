@@ -331,6 +331,17 @@ PARTS["terminal"] += [
  ("BR320.ports5","check_hopf369_br320_curl_harmonic_split.py",("--n","5"))
 ]
 
+PARTS["terminal"] += [
+ ("BR321.ports3","check_hopf369_br321_harmonic_energy_ports.py",("--n","3")),
+ ("BR321.ports5","check_hopf369_br321_harmonic_energy_ports.py",("--n","5")),
+ ("BR321.ports7","check_hopf369_br321_harmonic_energy_ports.py",("--n","7")),
+ ("BR321.ports9","check_hopf369_br321_harmonic_energy_ports.py",("--n","9")),
+ ("BR321.refine7","check_hopf369_br321_harmonic_energy_ports.py",("--n","7","--steps","12","--dt",".0005")),
+ ("BR321.original7","check_hopf369_br321_harmonic_energy_ports.py",("--n","7","--mode","original")),
+ ("BR321.original9","check_hopf369_br321_harmonic_energy_ports.py",("--n","9","--mode","original")),
+ ("BR322.exact","check_hopf369_br322_exact_port_lemma.py",())
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
