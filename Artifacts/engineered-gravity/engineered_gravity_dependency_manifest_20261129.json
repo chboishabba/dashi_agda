@@ -630,6 +630,36 @@
       "physical_paid": false,
       "scope": "Independent exact four-dimensional spherical Bianchi radial identity for the original Einstein residual. Angular field equation follows if radial and momentum residuals vanish as smooth spacetime fields; on an initial slice the momentum time-derivative remains essential. Does not solve evolved constraints, original material PDE or full boundary.",
       "source_equation": "2*Etheta/r=partial_t(E^t_r)+partial_r(E^r_r)+(Nt/N-ft/(2*f))*E^t_r+(Nr/N+2/r)*E^r_r-(Nr/N)*E^t_t"
+    },
+    "bianchi_bidirectional": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_bianchi_angular_dependency.py",
+      "checker": "scripts/check_tov_bianchi_bidirectional_propagation.py",
+      "source_git_blob_sha1": "867ebc628657440f1599101d779af0ac253a59ba",
+      "checker_git_blob_sha1": "ff315fe194acd878f5fb1e8417243d9bd84d6417",
+      "physical_paid": false,
+      "scope": "Exact four-dimensional mixed Einstein residual temporal and radial Bianchi divergences, necessary original matter conservation, reverse A_t and Etheta and moving C boundary. Neither initial-slice-only nor independent source-current payments admitted.",
+      "source_equation": "A_t=N²*f*C_r+f_t*(A-B)/(2*f)+(3*N*N_r*f+N²*f_r/2+2*N²*f/r)*C; 2*S/r=C_t+B_r+(N_t/N-f_t/(2*f))*C+(N_r/N+2/r)*B-(N_r/N)*A"
+    },
+    "bianchi_principal_symbol_guard": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_bianchi_angular_dependency.py",
+      "checker": "scripts/check_tov_bianchi_principal_symbol_guard.py",
+      "source_git_blob_sha1": "867ebc628657440f1599101d779af0ac253a59ba",
+      "checker_git_blob_sha1": "998e4b9a108607f00d15e8a0f96b44e5afbffc62",
+      "physical_paid": false,
+      "scope": "Frozen principal symbol of residual-only Bianchi equations at B=S=0 has a nilpotent rank-one Jordan block, frequency-growing amplification and requires momentum derivative control; not physical Einstein-matter instability or continuum illposedness theorem.",
+      "source_equation": "A_t=N²*f*C_r, C_t=0 => principal matrix [[0,N²*f],[0,0]], norm² mode=1+k²*N^4*f²*t²"
     }
   }
 }
