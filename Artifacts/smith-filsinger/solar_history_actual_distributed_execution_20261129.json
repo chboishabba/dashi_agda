@@ -91,6 +91,16 @@
       "seconds": 7.4,
       "global_partition_rational_enclosure_error_approx": 1.7098843015854286e-9,
       "mode": "original normalized 48-cell checkpoint, real global-partition assembly, no synthetic substitute"
+    },
+    "computed_exact_coefficient_majorants": {
+      "method": "sparse cached exact Bernstein basis, signed infinity log norm",
+      "state_A_inf_upper_approx": 7852.649259215199,
+      "state_A_log_norm_upper_approx": 7852.649259215199,
+      "first_delay_B_inf_upper_approx": 203.17787270681677,
+      "second_delay_C_inf_upper_approx": 147.1041587478656,
+      "ratio_R_inf_upper_approx": 3.2744286029128267,
+      "elapsed_seconds": 2.66,
+      "interpretation": "Global ambient infinity logarithmic norm is strongly positive and too pessimistic for contraction; does NOT prove instability; signed/skew weighted geometry needed."
     }
   },
   "sampled_independent_tangent": {
