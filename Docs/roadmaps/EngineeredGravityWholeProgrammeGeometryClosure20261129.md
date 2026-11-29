@@ -820,3 +820,72 @@ Exact \`scripts/check_tov_weighted_interface_scattering_guard.py\`, committed \`
 Both new checkers are registered in \`scripts/run_engineered_gravity_endpoint_local.py\`, pinned to source owners \`check_tov_harmonic_gauge_boundary.py\` and \`check_tov_material_moving_energy_weld.py\` in \`Artifacts/engineered-gravity/engineered_gravity_dependency_manifest_20261129.json\`, and explicitly \`physical_paid=false\`. Negative controls increased to **40 declared** rejection fixtures including false energy promotion and forged weighted-scattering owner. No complete repository DAG/runner or original native kernel acceptance executed here. The existing 36 primary physical obligations remain unpaid.
 
 **W3.8 substantial joint construction:** derive the *actual* characteristic boundary matrix of original Einstein harmonic/York gauge variables plus the original \(a,d,V\) material and actual moving Israel + matter surface level set + EH/GHY/corners. Prove (or disprove) uniform bounded unweighted material output and the stronger graph trace from the complete operator, while retaining incoming exterior gravitational radiation and source-conserved work. Only after that may a finite-time Einstein–material IBVP or physical receiver be called admitted. The scalar flux isometry alone, and the canonical gravitational symplectic matching alone, are necessary but not sufficient.
+
+
+## W3.8 — Actual original material surface characteristics, canonical Israel rank and conditional mass/Israel evolution (29 Nov)
+
+**Coarse-source audit:** PR #1547 began this cut at \`11066421b2083af22aa1be0cd6aef67a1333d0cb\`. Reopened \`scripts/check_engineered_gravity_tov_material.py\` (exact original \(a,d,V\) action), \`check_tov_material_moving_energy_weld.py\` (actual radial wave coefficients), \`check_tov_dynamic_flux_israel_abi.py\` (Einstein flux and moving normal), \`check_tov_wall_frame_stress_inverse.py\` (reverse normal traction), \`check_tov_canonical_interface_energy_weld.py\` (common EH+GHY canonical metric/momentum), \`check_tov_weighted_interface_scattering_guard.py\` (earlier arbitrary flux-isometry comparator), and existing harmonic/York owners. The output below is **not** the full harmonic/York–material matrix: it is the exact source-derived *spherical scalar kinematic channel*, including its coupling to wall speed/metric cone, plus independently required canonical gravitational conditions.
+
+### W3.8a — The actual material wall selects its scalar characteristic relation
+For the original material level surface \(Y(t,R(t))=1\), the coordinate-wall speed \(v=\dot R\) satisfies \(\boxed{Y_t=-vY_r}\) (independently of any guessed scattering operator). The original action's positive interior scalar wave Hessians from W3.6 satisfy \(A=2r^2d/(N\sqrt f)\), \(B=2r^2N\sqrt f\,d\), \(c=\sqrt{B/A}=N\sqrt f\). Define \(w_\pm=\sqrt A\,Y_t\pm\sqrt B\,Y_r\). At any regular timelike material wall \(|v|<c\),
+\[
+\boxed{(c+v)w_+ +(c-v)w_-=0,\quad
+w_+=-\frac{c-v}{c+v}w_-.}
+\]
+Thus the **actual source level set** fixes one material characteristic combination, as opposed to arbitrary orthogonal mixing. For positive outward velocity, the weighted reflection modulus is less than one; for negative velocity it is greater than one. No universally maximally dissipative conclusion follows from the sign-neutral formula alone. The exact signed moving-domain material energy current is
+\[
+\boxed{\mathcal F_{\rm material}
+=B Y_tY_r+v(AY_t^2+BY_r^2)/2
+=-Av(c^2-v^2)Y_r^2/2.}
+\]
+It vanishes with the original linearly degenerate \(A\to0\) **for bounded material gradients** even at nonzero wall speed. It does NOT show that the unweighted trace is controlled for general finite-energy states. The exact unit-normal material gradient and (coordinate) action conormal obey \(n^\mu\partial_\mu Y=\sqrt{f-v^2/N^2}Y_r\) and \(\mathcal P_n=-2d(f-v^2/N^2)Y_r\), respectively.
+
+**Reverse linearization, identifying actual gravitational velocity coupling.** Vary the wall coordinate speed \(\delta v\), background characteristic speed \(\delta c\), and the material weighted characteristics. Holding the kinematic material source identity:
+\[
+\boxed{
+(c+v)\delta w_+ +(c-v)\delta w_-
++2\sqrt A\,Y_r(c\,\delta v-v\,\delta c)=0.
+}
+\]
+Consequently, in a regular wall collar \(A\sim A_1 z\), bounded \(\delta v,\delta c,Y_r\) make the *inhomogeneous forcing* in the **weighted** scalar channel \(O(\sqrt z)\), vanishing rather than diverging like \(z^{-1/2}\). This pays the W3.7 comparator's **specific material level-set kinematic cross-coupling** under regularity assumptions; it does not constrain other genuinely physical Einstein–material mixing (extrinsic curvature, gauge, characteristic constraints, corners), nor bound \(\delta Y_r\) or the unweighted graph trace. The earlier W3.7 fixed-angle \(z^{-1/2}\) comparator remains a valid warning for arbitrary coupled transmission but **must not be represented as the actual wall-kinematic coupling**.
+
+The original action has \(d(Y^2)=\lambda(1-Y^2)(\lambda+1+Y^2)/(16\pi f_0(Y^2))\), with simple vanishing factor. A nontransported \(Y_t=0\) at nonzero \(v,Y_r\) fails the characteristic relation; negative controls catch this.
+
+Implemented \`scripts/check_tov_material_levelset_characteristic_abi.py\`, committed at \`e7f9696862651d2037130221d9bb9aa510732286\`, source Git blob \`ee1886de250dd76352ca55a71f3849429788054d\`. Literal byte-identical local SymPy execution 45s cap PASSED, including inward/outward flux signs and coupling limit. Stronger than W3.7 but still not a common Einstein-wave boundary energy theorem.
+
+### W3.8b — Original vacuum surface stress and independent junction rank
+Recompute **from the original explicit \(a,d,V\)**: all three vanish at \(Y=1\). With bounded metric and material first derivatives, the *entire* radial source packet obeys
+\[
+\boxed{\rho|_w=p_r|_w=j|_w=0.}
+\]
+This alone neither fixes the exterior ADM mass \(M\) nor provides a common induced clock. For spherical proper-time wall speed \(v_\tau\), the exact angular Israel eigenvalue obeys \((K^\theta{}_\theta)^2=(f+v_\tau^2)/R^2\), so
+\[
+\boxed{
+(K^\theta{}_{\theta,-})^2-(K^\theta{}_{\theta,+})^2
+=\frac{2(M_+-M_-)}{R^3}.}
+\]
+Thus a nonzero enclosed-mass mismatch is detected even when \(\rho,p_r,j=0\). The independent canonical EH+GHY matching conditions \([\gamma]=[\pi]=0\) constrain gravitational metric/momentum, **not the scalar incoming amplitude**. Adding the actual transported material characteristic equation yields a minimal illustrative 3-equation/5-unknown partial interface Jacobian of rank three (metric mismatch, momentum mismatch, material incoming, outgoing and wall-speed variation). The scalar incoming is reconstructible from outgoing and wall speed, but neither of the latter is independently specified by canonical matching. This is an exact *partial source-boundary ABI*, not the characteristic rank or Lopatinski determinant of the full harmonic/York–material system.
+
+Implemented \`scripts/check_tov_source_boundary_rank_weld.py\` (commit \`7875940cbf8db26163e78fb64468e718b129a019\`, blob \`8fa5cab06ae1417830744eb370ddcb02759ee20c\`), local byte-identical SymPy PASS. It rejects treating material vacuum stress as automatic mass matching.
+
+### W3.8c — Original mass propagation pays conditional moving spherical Israel
+Original Einstein source evolution is \(m_r=4\pi r^2\rho\), \(m_t=-4\pi r^2N\sqrt f\,j\). Along the proper-time moving wall \(r=R(\tau)\) with \(U^t=\sqrt{f+v_\tau^2}/(N\sqrt f)\),
+\[
+\boxed{\frac{d}{d\tau}m(t(\tau),R(\tau))
+=m_t U^t +m_r v_\tau
+=4\pi R^2\bigl[\rho v_\tau-j\sqrt{f+v_\tau^2}\bigr].}
+\]
+For the **original regular \(Y=1\) vacuum surface**, \(\rho=j=0\), so \(d m_w/d\tau=0\): if the exterior mass and interior enclosed mass match at one time, their equality propagates **conditional on a smooth solution**. Additionally \(p_r=0\) implies radial lapse gradients match; \(j=0\) implies boundary \(f_t\) match. The exact source-derived moving Israel temporal jump
+\[
+[K^\tau{}_\tau]=\frac{4\pi R}{f\sqrt{f+v_\tau^2}}
+\big[(f+v_\tau^2)p_r+v_\tau^2\rho
+-2v_\tau\sqrt{f+v_\tau^2}\,j\big]
+\]
+vanishes. With the independently required **common wall embedding, induced clock and initial enclosed-mass equality**, angular and temporal Israel principal curvatures therefore remain matched. The \(Y=1\) source does not establish all those hypotheses, nor the complete moving EH+GHY/corner action, graph regularity or finite-time existence.
+
+Implemented \`scripts/check_tov_original_moving_israel_propagation.py\` at \`25b6d7ab817f1ab850f91a36f90a3d59c7625140\`, blob \`044a6684790159af276fd45d41160626e59f9439\`. Local exact SymPy PASS, signed proper wall velocity; independent nonzero-pressure/flux and unmatched-mass controls.
+
+### W3.8 cumulative acceptance, remaining actual completion
+All three W3.8 source files executed locally **byte-identically** to committed GitHub blobs, no CI; runner registered all three and removed two accidental duplicate entries for existing W2 mass/normal checkers, with a new uniqueness gate. Pinned source ownership and all three checkers in \`Artifacts/engineered-gravity/engineered_gravity_dependency_manifest_20261129.json\`, all \`physical_paid=false\`. Added four fail-closed false-physical/forged-source cases, bringing the full suite to **44 declared** malformed-claim controls. The full committed repository runner and the 44 negative controls are not executed in this environment.
+
+**Next genuine W3.9 / W4 task, no false algebraic endpoint:** transport this actual scalar wall characteristic law into the **existing harmonic/York gravitational incoming/outgoing and constraint/gauge characteristic modes** for the same material source. Determine whether the moving canonical Israel, exterior RW/Zerilli flux and original matter graph-domain estimate jointly provide the required closed incoming conditions, a uniform trace and symmetrizer. Then prove a finite-time coupled IBVP with centre, wall and corner regularity (or a real source-derived obstruction), and only thereafter certify any original F8/G3/G4 receiver. Current symbolic boundary ABI pays some necessary spherical compatibility/propagation identities, **not** an independent full gravitational characteristic map or physical effect.
