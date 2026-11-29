@@ -49,3 +49,6 @@ See [LES proof-search source and roadmap crosswalk](RelationalFederationLESProof
 
 ## Original Living Environment System and ITIR-suite
 See [source-attributed suite and LES reconciliation](RelationalFederationITIRSuiteLES20261129.md). Original LES implementation, DASHI latent-ecology formalization, ITIR suite-owned components and upstream third-party submodules, JMD and SLR golden/production lineages distinct. Root README, submodule manifest, component and handoff contracts inspected; uninspected components explicitly listed as such. No runtime or empirical promotion.
+
+## Remaining ITIR components and LES finite incidence construction
+See [network proof and component attribution crosswalk](RelationalFederationLESNetwork20261129.md). Original LES/Aquaponics, SeaMeInIt manufacturing, JesusCrust UI runtime, upstream acrion/zelph and fork, fuzzymodo, JMD Solfunmeme Dioxus and itir-dioxus adaptation remain distinct. README-level source audit only. Network proof is new DASHI composition of prior LES formal owners, not original LES runtime work or empirical data. Exact local Python script receipt retained separately from kernel acceptance.
