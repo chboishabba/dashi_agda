@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Section68 all-Clay native campaign, fail closed, exact owner checkouts.
+"""Section69 all-Clay native campaign, fail closed, exact owner checkouts.
 
 Every source and acceptance root is committed on its OWN PR branch.
 This runner checks original native Agda/Lean files in independently
@@ -24,7 +24,7 @@ Usage (replace placeholders with genuine original SHA pins):
     --require-head BSD_HODGE=<40-hex-commit>
     --require-head PNP=<40-hex-commit>
     --require-head RH=<40-hex-commit>
-    --report /checkout/dashi_agda_rollup/Docs/receipts/ClaySection68Native.json
+    --report /checkout/dashi_agda_rollup/Docs/receipts/ClaySection69Native.json
 
 The arguments are shown on separate lines for readability; pass them
 in ONE shell command (or put literal shell line-continuation characters
@@ -140,6 +140,7 @@ ROOTS = {
   "Welds/PNPSection67EncodedEvaluationWorkAcceptanceExact.lean",
   "Welds/PNPSection68BitstreamSoundnessAcceptanceExact.lean",
   "Welds/PNPSection68EncodedSATDecisionAcceptanceExact.lean",
+  "Welds/PNPSection69EncodedCountedExecutionAcceptanceExact.lean",
  ]),
 }
 
@@ -231,7 +232,7 @@ def main() -> int:
         help="Mandatory immutable Git HEAD pin, once per YM,NS,BSD_HODGE,PNP,RH")
     p.add_argument("--timeout", type=int, default=90)
     args = p.parse_args()
-    report = {"schema": "Clay68NativeAcceptanceV1",
+    report = {"schema": "Clay69NativeAcceptanceV1",
               "all_selected_roots_passed": False, "roots": {}, "checks": [],
               "meaning": "Selected finite theorem roots only; not universal Clay completion"}
     pins = {}
@@ -314,7 +315,7 @@ def main() -> int:
     out = args.report.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", encoding="utf8")
-    print("ALL-CLAY SECTION68 SELECTED ROOTS",
+    print("ALL-CLAY SECTION69 SELECTED ROOTS",
           "PASS" if report["all_selected_roots_passed"] else "FAIL",
           "checks", len(report["checks"]), "receipt", out)
     return 0 if report["all_selected_roots_passed"] else 2
