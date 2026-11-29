@@ -19,7 +19,7 @@ def main():
         assert len(accepted["owners"][owner])==64 and accepted["status"]=="OPEN"
         # A standalone mathematical fixture must NOT match the pinned original owner.
         assert owner in accepted.get("mismatched_w1_sources",[])
-    for which in ("fake_stage","fake_lane","no_owner","repeat_weld","w1_physical_promotion","w1_bad_lane","w1_bad_blob","w2_physical_promotion","w2_wrong_source_pin","w2_flux_promotion","w2_flux_bad_blob","w2_mass_flux_promotion","w2_wall_frame_bad_pin","w2_constraint_family_bad_lane","w2_material_flux_promotion","w2_material_flux_bad_pin","w2_euler_frozen_false_promotion","w2_euler_firstjet_bad_pin","w3_false_promotion","w3_bad_source_pin","w3_bulk_false_promotion","w3_nonlinear_bad_pin","w3_angular_false_payment","w3_angular_source_swap","w3_lapse_false_payment","w3_lapse_bad_pin","w3_noether_false_payment","w3_noether_bad_pin","w3_bianchi_false_payment","w3_bianchi_bad_pin","w35_false_bianchi_completion","w35_fake_principal_source","w35_original_noether_false_payment","w35_original_noether_bad_source","w36_scalar_false_payment","w36_graph_fake_natural_trace","w36_transport_fake_full_IBVP","w36_transport_bad_source","w37_canonical_false_energy","w37_weighted_scattering_bad_source","w38_levelset_false_completion","w38_rank_bad_original_source","w38_wall_israel_false_payment","w38_wall_israel_bad_source"):
+    for which in ("fake_stage","fake_lane","no_owner","repeat_weld","w1_physical_promotion","w1_bad_lane","w1_bad_blob","w2_physical_promotion","w2_wrong_source_pin","w2_flux_promotion","w2_flux_bad_blob","w2_mass_flux_promotion","w2_wall_frame_bad_pin","w2_constraint_family_bad_lane","w2_material_flux_promotion","w2_material_flux_bad_pin","w2_euler_frozen_false_promotion","w2_euler_firstjet_bad_pin","w3_false_promotion","w3_bad_source_pin","w3_bulk_false_promotion","w3_nonlinear_bad_pin","w3_angular_false_payment","w3_angular_source_swap","w3_lapse_false_payment","w3_lapse_bad_pin","w3_noether_false_payment","w3_noether_bad_pin","w3_bianchi_false_payment","w3_bianchi_bad_pin","w35_false_bianchi_completion","w35_fake_principal_source","w35_original_noether_false_payment","w35_original_noether_bad_source","w36_scalar_false_payment","w36_graph_fake_natural_trace","w36_transport_fake_full_IBVP","w36_transport_bad_source","w37_canonical_false_energy","w37_weighted_scattering_bad_source","w38_levelset_false_completion","w38_rank_bad_original_source","w38_wall_israel_false_payment","w38_wall_israel_bad_source","w39_fake_k2_physical","w39_bad_exterior_owner","w39_fake_master_energy","w39_bad_inventory_pin"):
         m=copy.deepcopy(original)
         if which=="fake_stage":m["lanes"]["A_shielding"]["unpaid_stages"].append("PROMOTED")
         elif which=="fake_lane":m["lanes"]["Fake_closure"]={}
@@ -64,10 +64,14 @@ def main():
         elif which=="w38_levelset_false_completion":m["w3_original_action_boundary"]["original_material_levelset_characteristic"]["physical_paid"]=True
         elif which=="w38_rank_bad_original_source":m["w3_original_action_boundary"]["original_source_israel_scalar_rank"]["source_git_blob_sha1"]="bad-pin"
         elif which=="w38_wall_israel_false_payment":m["w3_original_action_boundary"]["original_wall_mass_israel_propagation"]["physical_paid"]=True
-        else:m["w3_original_action_boundary"]["original_wall_mass_israel_propagation"]["checker_git_blob_sha1"]="bad-pin"
+        elif which=="w38_wall_israel_bad_source":m["w3_original_action_boundary"]["original_wall_mass_israel_propagation"]["checker_git_blob_sha1"]="bad-pin"
+        elif which=="w39_fake_k2_physical":m["w3_original_action_boundary"]["moving_canonical_second_weld"]["physical_paid"]=True
+        elif which=="w39_bad_exterior_owner":m["w3_original_action_boundary"]["moving_exterior_master_energy"]["source_git_blob_sha1"]="bad-pin"
+        elif which=="w39_fake_master_energy":m["w3_original_action_boundary"]["moving_master_canonical_balance"]["physical_paid"]=True
+        else:m["w3_original_action_boundary"]["existing_owner_gap_reconciliation"]["checker_git_blob_sha1"]="bad-pin"
         try:audit(m)
         except (AssertionError,KeyError):pass
         else:raise AssertionError("admitted "+which)
-    print("PASS 12 lanes, 36 unpaid results, source presence nonpromotion, 44 malformed-claim controls")
+    print("PASS 12 lanes, 36 unpaid results, source presence nonpromotion, 48 malformed-claim controls")
 
 if __name__=="__main__":main()
