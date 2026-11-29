@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Section72 all-Clay native campaign, fail closed, exact owner checkouts.
+"""Section73 all-Clay native campaign, fail closed, exact owner checkouts.
 
 Every source and acceptance root is committed on its OWN PR branch.
 This runner checks original native Agda/Lean files in independently
@@ -24,7 +24,7 @@ Usage (replace placeholders with genuine original SHA pins):
     --require-head BSD_HODGE=<40-hex-commit>
     --require-head PNP=<40-hex-commit>
     --require-head RH=<40-hex-commit>
-    --report /checkout/dashi_agda_rollup/Docs/receipts/ClaySection72Native.json
+    --report /checkout/dashi_agda_rollup/Docs/receipts/ClaySection73Native.json
 
 The arguments are shown on separate lines for readability; pass them
 in ONE shell command (or put literal shell line-continuation characters
@@ -112,6 +112,7 @@ ROOTS = {
   "Synthesis/ClayBSDSection49MomentIntegralAcceptanceExact.lean",
   "Synthesis/ClayBSDSection50StrictMomentIntegralAcceptanceExact.lean",
   "Synthesis/ClayBSDSection52OriginalNumberFieldSelmerAcceptanceExact.lean",
+  "Synthesis/ClayBSDSelectedCurveDiscriminantAcceptanceExact.lean",
   "Synthesis/ClayHodgeSection52GenericProjectionAcceptanceExact.lean",
   "Synthesis/ClayHodgeSection54ConePowerCancellationAcceptanceExact.lean",
   "Synthesis/ClayHodgeSection63BoundaryAnnihilatorAcceptanceExact.lean",
@@ -237,7 +238,7 @@ def main() -> int:
         help="Mandatory immutable Git HEAD pin, once per YM,NS,BSD_HODGE,PNP,RH")
     p.add_argument("--timeout", type=int, default=90)
     args = p.parse_args()
-    report = {"schema": "Clay72NativeAcceptanceV1",
+    report = {"schema": "Clay73NativeAcceptanceV1",
               "all_selected_roots_passed": False, "roots": {}, "checks": [],
               "meaning": "Selected finite theorem roots only; not universal Clay completion"}
     pins = {}
@@ -301,7 +302,27 @@ def main() -> int:
         report["checks"].append({"owner": "RH", "status": "NOT_RUN",
                                  "reason": "wrong branch, dirty or missing native runner"})
     else:
-        command = [sys.executable, str(script),
+        # The pinned original RH branch must first pass its own
+        # independent spoofing/missing-source negative controls.
+        neg_path = rhroot / "scripts/test_alpoge_rh_original_native_admission_fail_closed.py"
+        if not neg_path.is_file():
+            report["checks"].append({"owner": "RH", "status": "FAIL",
+                "reason": "missing pinned native admission negative controls"})
+            neg_ok = False
+        else:
+            neg = call([sys.executable, str(neg_path)], rhroot,
+                       max(args.timeout, 90))
+            neg_ok = neg["exit"] == 0
+            report["rh_negative_controls"] = {
+                "status": "PASS" if neg_ok else "FAIL",
+                "result": {k: v for k, v in neg.items()
+                           if not k.startswith("_")}}
+        if not neg_ok:
+            if neg_path.is_file():
+                report["checks"].append({"owner": "RH", "status": "FAIL",
+                    "reason": "RH native admission negative controls failed"})
+        else:
+            command = [sys.executable, str(script),
           "--external-root", str(args.rh_source_root.resolve()),
           "--tree-manifest", str(args.rh_manifest.resolve()),
           "--main-sha256", args.rh_main_sha256,
@@ -309,18 +330,18 @@ def main() -> int:
           "--lake", args.lake]
         # The RH checker itself runs two independent pinned native processes
         # (each internally bounded at 120s); avoid cutting it off at 90s.
-        r = call(command, rhroot, max(args.timeout, 300))
-        r.pop("_stdout_full", None)
-        r.pop("_stderr_full", None)
-        report["checks"].append({"owner": "RH",
-          "status": "PASS" if r["exit"] == 0 else "FAIL", "result": r})
+            r = call(command, rhroot, max(args.timeout, 300))
+            r.pop("_stdout_full", None)
+            r.pop("_stderr_full", None)
+            report["checks"].append({"owner": "RH",
+              "status": "PASS" if r["exit"] == 0 else "FAIL", "result": r})
     report["all_selected_roots_passed"] = (len(report["checks"]) == sum(len(owner_paths) for _, owner_paths in ROOTS.values()) + 1
         and all(v.get("ok", False) for v in report["roots"].values())
         and all(v.get("status") == "PASS" for v in report["checks"]))
     out = args.report.resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True)+"\n", encoding="utf8")
-    print("ALL-CLAY SECTION72 SELECTED ROOTS",
+    print("ALL-CLAY SECTION73 SELECTED ROOTS",
           "PASS" if report["all_selected_roots_passed"] else "FAIL",
           "checks", len(report["checks"]), "receipt", out)
     return 0 if report["all_selected_roots_passed"] else 2
