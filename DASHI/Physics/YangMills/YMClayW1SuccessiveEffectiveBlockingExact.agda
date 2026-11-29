@@ -1,0 +1,140 @@
+module DASHI.Physics.YangMills.YMClayW1SuccessiveEffectiveBlockingExact where
+
+------------------------------------------------------------------------
+-- SOURCE CALIBRATION / DASHI EXTENSION
+--
+-- Tadeusz Balaban, "Averaging Operations for Lattice Gauge Theories",
+-- Communications in Mathematical Physics 98 (1985), 17--51,
+-- DOI: 10.1007/BF01211042.  Tadeusz Balaban, "Renormalization Group
+-- Approach to Lattice Gauge Field Theories. I", Communications in
+-- Mathematical Physics 109 (1987), 249--301, DOI: 10.1007/BF01215223.
+-- The accepted DASHI actual variable Wilson source supplies the finite
+-- physical weight; the nested effective tower is a DASHI extension.  This
+-- module does not prove literal CMP98 Q, does not identify an effective
+-- density with a fresh bare Wilson action, and makes no Clay promotion claim.
+------------------------------------------------------------------------
+
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat; suc; _+_; _*_)
+open import Data.Vec.Base using (Vec)
+open import Relation.Binary.PropositionalEquality using (cong; trans)
+
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
+
+import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
+import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as Exp
+import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
+import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
+import DASHI.Physics.YangMills.YMClaySUNWeightedDisjointPairFibreReparamExact as Fibre
+import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
+import DASHI.Physics.YangMills.YMClayOriginalWilsonF19ConcreteWeightExact as Original
+import DASHI.Physics.YangMills.YMClayW1ActualVariableWilsonSourceExact as Actual
+import DASHI.Physics.YangMills.YMClayW1SuccessiveEffectiveBlockingCoreExact as Core
+
+actualPairCountAtBlockingIndex :
+  ∀ m → Actual.pairCount (Core.blockingIndex m) ≡ Actual.fineCount m
+actualPairCountAtBlockingIndex m = refl
+
+actualSpectatorCountAtBlockingIndex :
+  ∀ m →
+  Actual.spectatorCount (Core.blockingIndex m) ≡ 14 * Actual.fineCount m
+actualSpectatorCountAtBlockingIndex m =
+  cong (λ count → 14 * count) (actualPairCountAtBlockingIndex m)
+
+actualFineCountAtBlockingIndex :
+  ∀ m → Actual.fineCount (Core.blockingIndex m) ≡ 16 * Actual.fineCount m
+actualFineCountAtBlockingIndex m =
+  trans
+    (Actual.fineCountIsSixteenPairCount (Core.blockingIndex m))
+    (cong (λ count → 16 * count) (actualPairCountAtBlockingIndex m))
+
+actualCodecLengthAtBlockingIndex :
+  ∀ m →
+  Original.twice (Actual.pairCount (Core.blockingIndex m))
+    + Actual.spectatorCount (Core.blockingIndex m)
+    ≡ Actual.fineCount (Core.blockingIndex m)
+actualCodecLengthAtBlockingIndex m = Actual.codecLength (Core.blockingIndex m)
+
+actualFineSideAtBlockingIndexIsDouble :
+  ∀ m → Core.fineSide (Core.blockingIndex m) ≡ 2 * Core.fineSide m
+actualFineSideAtBlockingIndexIsDouble m =
+  Actual.fineSideDouble (Core.blockingIndex m)
+
+actualArities : Core.BlockingArities
+actualArities = record
+  { pairCount = Actual.pairCount
+  ; spectatorCount = Actual.spectatorCount
+  ; fineCount = Actual.fineCount
+  ; pairCountAtBlockingIndex = actualPairCountAtBlockingIndex
+  ; spectatorCountAtBlockingIndex = actualSpectatorCountAtBlockingIndex
+  ; fineCountAtBlockingIndex = actualFineCountAtBlockingIndex
+  ; codecLength = Actual.codecLength
+  }
+
+module _ {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (divide : ℝ → ℝ → ℝ)
+    where
+
+  Link : Set
+  Link = SUN.SUNMatrixElement theory
+
+  Pair : Set
+  Pair = Fibre.Pair theory oneLink bilateral
+
+  join :
+    (m : Nat) →
+    Vec Pair (Actual.pairCount m) →
+    Vec Link (Actual.spectatorCount m) →
+    Vec Link (Actual.pairCount (Core.blockingIndex m))
+  join m pairs spectators =
+    Actual.joinFineBonds
+      theory traceData exponential beta oneLink bilateral divide
+      m pairs spectators
+
+  Test : Nat → Set
+  Test m =
+    Core.Test theory oneLink bilateral actualArities join m
+
+  effectiveDensity :
+    (m : Nat) → Test m → Vec Link (Actual.pairCount m) → ℝ
+  effectiveDensity =
+    Core.effectiveDensity theory oneLink bilateral actualArities join
+
+  liftEffective :
+    (m : Nat) →
+    (Vec Link (Actual.pairCount (Core.blockingIndex m)) → ℝ) →
+    Test m
+  liftEffective =
+    Core.liftEffective theory oneLink bilateral actualArities join
+
+  actualTwoStepTower :
+    (q : Nat) →
+    Core.SuccessiveEffectiveTower theory oneLink bilateral actualArities join q
+  actualTwoStepTower q = record
+    { topWeight = top
+    ; middleWeight = middle
+    ; bottomWeight = bottom
+    ; middleIsEffective = refl
+    ; bottomIsEffective = refl
+    }
+    where
+      top : Test (Core.blockingIndex (Core.blockingIndex q))
+      top =
+        Actual.physicalWeight
+          theory traceData exponential beta oneLink bilateral divide
+          (Core.blockingIndex (Core.blockingIndex q))
+
+      middle : Test (Core.blockingIndex q)
+      middle =
+        liftEffective (Core.blockingIndex q)
+          (effectiveDensity (Core.blockingIndex (Core.blockingIndex q)) top)
+
+      bottom : Test q
+      bottom = liftEffective q (effectiveDensity (Core.blockingIndex q) middle)

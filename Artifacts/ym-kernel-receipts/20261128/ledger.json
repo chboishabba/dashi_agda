@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "pr": "https://github.com/chboishabba/dashi_agda/pull/1557",
   "branch_head_before_commit": "29cef2a4e988f663778507a583cc3dc8c9a169b4",
-  "scope": "accepted W1 normalization, integrated covariance, constructive Walsh, generic four-column source-family weld, variable-scale W1 producer, and actual finite-cutoff Wilson source producer tranche",
+  "scope": "accepted W1 normalization, integrated covariance, constructive Walsh, generic four-column source-family weld, variable-scale W1 producer, actual finite-cutoff Wilson source producer, and nested effective-blocking compatibility tranche",
   "clay_flags": {
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
@@ -116,6 +116,42 @@
         "actualVariableWilsonCovarianceAt"
       ],
       "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light91",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light91-successive-core.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingCoreExact.agda",
+      "declarations": [
+        "blockingIndex",
+        "coarseSide",
+        "fineSide",
+        "BlockingArities",
+        "coarseSideAtBlockingIndex",
+        "fourLinkComposition",
+        "Test",
+        "effectiveDensity",
+        "liftEffective",
+        "SuccessiveEffectiveTower"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light92",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light92-successive-actual-tower.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingExact.agda",
+      "declarations": [
+        "actualPairCountAtBlockingIndex",
+        "actualSpectatorCountAtBlockingIndex",
+        "actualFineCountAtBlockingIndex",
+        "actualCodecLengthAtBlockingIndex",
+        "actualFineSideAtBlockingIndexIsDouble",
+        "actualArities",
+        "join",
+        "effectiveDensity",
+        "liftEffective",
+        "actualTwoStepTower"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
     }
   ],
   "remaining_assumptions": [
@@ -126,7 +162,7 @@
     "w1F19NormalizationApplicationLevel remains conditional",
     "fixed side-four 64-pair and 896-spectator F19 geometry",
     "legacy RealAnalysisAxioms real carrier in W1 and integrated covariance",
-    "the actual variable Wilson producer is a finite-cutoff physical-density witness, not literal CMP98 Q or a successive-blocking compatibility theorem",
+    "the actual variable Wilson producer is a finite-cutoff physical-density witness; the accepted finite two-step tower transports its effective density under the actual join, but is not literal CMP98 Q, an exact coarse/fine covariance telescope, or an equality between an effective blocked density and a fresh bare Wilson action",
     "source-family positivity and normalization remain inherited from SUN/Haar/exponential and W1 normalization producers"
   ],
   "remaining_conditional_socket": "w1F19NormalizationApplicationLevel",
@@ -151,7 +187,13 @@
     "YMClayW1VariableScaleSourceFamilyExact": [
       "YMClayW1ActualVariableWilsonSourceExact"
     ],
-    "YMClayW1ActualVariableWilsonSourceExact": []
+    "YMClayW1ActualVariableWilsonSourceExact": [
+      "YMClayW1SuccessiveEffectiveBlockingCoreExact"
+    ],
+    "YMClayW1SuccessiveEffectiveBlockingCoreExact": [
+      "YMClayW1SuccessiveEffectiveBlockingExact"
+    ],
+    "YMClayW1SuccessiveEffectiveBlockingExact": []
   },
   "trust_boundary": {
     "local_kernel_acceptance": true,
@@ -159,5 +201,5 @@
     "reason": "W1 and the integrated covariance module import the legacy RealAnalysisAxioms real carrier through existing source families; Walsh is --safe and constructive but does not certify those real-analysis roots.",
     "strict_safe_boundary_audit": "python3 scripts/audit_ym_legacy_real_safe_boundary.py --strict --json remains failing"
   },
-  "next_cut": "prove successive-blocking compatibility for the accepted variable Wilson source, complete literal CMP98 Q / CMP119 / CMP122-II source correspondence and sourceStepIsEquation171Mass, build one source-preserving RG trajectory, and reverse-solve X/E1/N1/D2/G1 from that same trajectory."
+  "next_cut": "extend the accepted finite two-step effective tower to the full source-preserving RG trajectory and exact covariance telescope, complete literal CMP98 Q / CMP119 / CMP122-II source correspondence and sourceStepIsEquation171Mass, and reverse-solve X/E1/N1/D2/G1 from that same trajectory."
 }
