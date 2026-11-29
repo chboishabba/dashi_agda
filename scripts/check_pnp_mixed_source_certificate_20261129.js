@@ -65,6 +65,17 @@ for(let h of [4,8,16,24,40])for(let mode of ["plain","masked","enabled"]){let p=
 C.mixed.push({h,mode,n:z.n,clauses:z.F.length,status:q.status,stage:q.stage,stats:q.stats,work:q.work,bytes:q.bytes||0,replayWork:q.replayWork||0})}
 for(let [w,N] of [[3,15],[3,17],[3,21],[4,35],[4,37],[5,77],[5,83]]){let z=factor(w,N),q=solve(z.n,z.F,10000000);let truth=seq((1<<w)-2).some((_,i)=>N%(i+2)===0&&N/(i+2)>=2&&N/(i+2)<(1<<w));if(q.status!=="UNKNOWN")ck(q.status===(truth?"WITNESS":"EMPTY"),"factor");let factors=null;if(q.status==="WITNESS"){let x=BigInt(q.witness),m=(1n<<BigInt(w))-1n,a=Number(x&m),b=Number((x>>BigInt(w))&m);ck(a*b===N&&a>=2&&b>=2);factors=[a,b]}C.factoring.push({w,N,n:z.n,m:z.F.length,status:q.status,truth,factors,stats:q.stats,work:q.work})}
 let F=[[1,2],[-1,2],[1,-2],[-1,-2]],r={rows:[],rup:[[2],[-2],[]],tree:{tag:"clause",i:6,e:[]}};ck(verify(2,F,r,new Work(10000)));C.rup++;ck(!verify(2,[[1,2]],{rows:[],rup:[[]],tree:{tag:"clause",i:1,e:[]}},new Work(10000)));C.tamper++;let refused=solve(3,[[1,2,3]],0);ck(refused.status==="UNKNOWN"&&!refused.receipt);C.tamper++;
+// Distinct-literal threshold controls, unlike random clauses with empty terms.
+C.threshold={sat:0,unsat:0,unknown:0,splits:0};
+for(let n of [6,8,10])for(let k=0;k<24;k++){let F=seq(Math.round(4.26*n)).map(()=>{let V=new Set();while(V.size<3)V.add(1+rnd(n));return [...V].map(v=>rnd(2)?v:-v)});let truth=seq(1<<n).some(x=>valid(F,BigInt(x))),q=solve(n,F,10000000);if(q.status!=="UNKNOWN")ck(q.status===(truth?"WITNESS":"EMPTY"),"threshold");C.threshold[q.status==="UNKNOWN"?"unknown":truth?"sat":"unsat"]++;C.threshold.splits+=q.stats.splits}
+// Bit-PHP: no unary one-hot metadata. Pairwise forbid equal hole code.
+C.bitPHP=[];
+for(let l of [1,2,3,4])for(let extra of [0,1]){let h=1<<l,p=h+extra,n=p*l,F=[];for(let i=0;i<p;i++)for(let j=i+1;j<p;j++)for(let a=0;a<h;a++)F.push([...seq(l).map(k=>a>>k&1?-(i*l+k+1):i*l+k+1),...seq(l).map(k=>a>>k&1?-(j*l+k+1):j*l+k+1)]);
+let q=solve(n,F,10000000);if(q.status!=="UNKNOWN")ck(q.status===(extra?"EMPTY":"WITNESS"),"bit PHP");C.bitPHP.push({l,p,n,m:F.length,status:q.status,work:q.work,stats:q.stats})}
+// Small explicitly checked expansion controls (not an asymptotic family).
+C.expansion=[];
+for(let v of [8,12,16]){let E=seq(v).map(i=>[i,(i+1)%v]);for(let i=0;i<v/2;i++)E.push([i,i+v/2]);let minNum=v,minDen=1;for(let x=1;x<1<<v;x++){let k=0;for(let y=x;y;y&=y-1)k++;if(k>v/2)continue;let b=E.filter(([i,j])=>((x>>i)^(x>>j))&1).length;if(b*minDen<minNum*k){minNum=b;minDen=k}}
+for(let odd of [0,1]){let F=seq(v).flatMap(i=>clauses(E.flatMap((e,j)=>e.includes(i)?[j+1]:[]),Number(i===0&&odd)));let q=solve(E.length,F,10000000);ck(q.status===(odd?"EMPTY":"WITNESS"),"expansion");C.expansion.push({v,n:E.length,odd,edgeExpansion:[minNum,minDen],status:q.status,work:q.work})}}
 return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and deletion-free RUP; unknown retained"}
 }
 // JSON stdin: {"n":..., "F":[...], "cap":..., "rows": optional proposed rows}.
