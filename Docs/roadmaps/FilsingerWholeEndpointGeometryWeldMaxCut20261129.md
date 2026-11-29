@@ -123,3 +123,45 @@ Consequently **no strict negative uniform instantaneous logarithmic norm can be 
 **100% checkpoints:** (a) all original 48 cells and both signed delay channels = 100% coverage; (b) all 451 leaf coordinates and their history compatibility = 100% tangency; (c) entire period and every history knot/continuous sector = 100% return coverage; (d) positive-store and dissipative source ledger = 100% physical boundary work; (e) all same-original field/pin/temporal/evidence records = 100% physical admission. A PASS of (a,b) is not (c,d,e).
 
 **Next implementation route:** factorized observed dissipation on the 451D leaf and original 599D nonlinear Taylor remainder; there is no further need to rediscover the already merged Maxwell/cycle constructors. The weighted one-step uniform Halanay shortcut is for geometries with an actual strict signed metric—it will *correctly refuse* the uncoupled lossless core. The main route is finite-window/return hypocoercivity, not wishful instantaneous damping.
+
+## VII. Executed time-order geometry cut — 2026-11-29, superseding frozen-only screens
+
+The exact first-slab 451-leaf rationalized present generator has modular frozen rank 369/451 at time zero for **both** p=65537 and p=104729, with 82 frozen zero directions. This is **not** 82 common static modes: the stacked three sampled A(s) (s=0, 1/2, 1) has rank 451/451 at both primes. The source/load + 47 relative rotor differences + anchor observation rows, evaluated through each isolated frozen Krylov model, remain rank 369. Adding original material-coordinate readbacks gives rank 451 at frozen time, but those readbacks are *not* actual installed sensors or a dissipative physical law.
+
+Cross-time noncommutative algebraic word transport reuses **only original port/rotor observation rows** and yields exact rational-centre modular ranks 369 -> 417 -> 451 at normalized s=0,1/2,1, under both primes. This demonstrates a generated word-space mechanism but **arbitrary switching is not the actual clock**.
+
+The **correct prescribed-clock** Taylor construction `solar_steelman_history_fixed_clock_jet.py` now solves (on s in [0,1], h=1/100)
+
+[
+(k+1)U_{k+1}=h\sum_{j=0}^{\min(k,4)}A_jU_{k-j},\quad U_0=I,
+qquad J_k=O U_k.
+]
+
+`scripts/check_solar_steelman_history_fixed_clock_jet.py` reconstructs exact modular polynomial coefficients, projects with existing Q,L, and checks the **actual fixed-clock ordering**. The original 56 source/load/rotor observation rows reach ranks 56 at order 0, 144 at 5, 344 at 30, 424 at 40, 448 at 43 and **451 at order 44**, independently under primes 65537 and 104729. These are true algebraic full-column-rank witnesses for the **exact rational polynomial centre's analytic ODE**, not for the unrounded Fourier coefficient law, and not for the delayed system. Executed receipt: `Artifacts/smith-filsinger/solar_history_prescribed_clock_451_observability_20261129.json`. Previous mixed-time receipt: `Artifacts/smith-filsinger/solar_history_mixed_time_port_observability_20261129.json`.
+
+**New exact missing weld L3a:** rank of jet observation must be upgraded to a **quantitative finite-window Gram lower bound** robust to the certified uniform Fourier/polyball coefficient error. Do not compare 44 high derivatives using a mere uniform error bound: amplitude enclosure does not imply derivative enclosure. New owner `solar_steelman_history_observation_gram_weld.py` constructs a rational polynomial fundamental matrix U, bounds the exact differential residual via Bernstein, and compares the positive rational approximate Gram (G=\int_0^1(OU)^\top(OU)ds) against its perturbation. Its explicit sufficient robust condition is
+
+[
+G\succeq\alpha I,qquad
+\epsilon_U\le e^{h(\|A_0\|+\delta_A)}
+(\|U'_N-h A_0U_N\|+h\delta_A\|U_N\|),\qquad
+n m[2\|OU_N\|\|O\|\epsilon_U+(\|O\|\epsilon_U)^2]<\alpha.
+]
+
+This is proved for rational toy controls (positive/negative), **not yet for the 451D model**. The ambient bound A≈7852 is too large for naive `exp(h A)`; factor physical core's exact skew and derive a hypocoercive **signed growth** bound first. L3b then extends Gram from nondelayed ODE to the *full method-of-steps delayed history* and produces a genuinely signed loss/observability lower bound. This is the explicit proof route from rank to true continuum observability, with no inferred missing device sensors.
+
+**New exact missing weld L4a:** link the same-state finite-window observed dissipation to the existing signed source, retarded-flight and restored storage records. New owner `solar_steelman_history_observation_energy_weld.py` accepts the rigorously paid hypotheses (E(T)+D+L=E(0)+S,, D\ge\alpha E(0),,S\le\sigma E(0),,L\ge-\ell E(0)), then derives (E(T)\le(1-\alpha+\sigma+\ell)E(0)). Reverse-solve for a requested rational q<1 via (alpha\ge 1+\sigma+\ell-q^2). This is a valid algebraic *conditional* return theorem, **not an admitted signed source/flight identity on the 599D retarded system**. Pull source/flight witnesses from existing master `ReplenishedCycleCapExact`, `TimeIndexedTransferExact` and PR #1537 `RetardedFaceCycleWeldExact`, not a new arbitrary source.
+
+**New L6 reverse physical cost:** `solar_steelman_paid_material_damping_weld.py` and `check_solar_steelman_paid_material_reverse.py` compute exact (Q)-rational kinetic phasor work of a *hypothetical additional* passive term -gamma H z. To keep the existing two-band orbit, an **extra compensated source** +gamma H z_star(t) is mathematically mandatory. On the original normalized 48-cell checkpoints its mean source work is gamma times **59046.25528162709** (approximately; w1 59000.82256039561, w2 45.432721231483875), evaluated in 0.284 seconds at gamma=1. Therefore the reverse available gain is gamma <= independently_paid_extra_work / exact_kinetic_mean. With **zero** admitted *additional* source work, this particular orbit-preserving material damping shortcut admits gamma=0, not free stabilization. This is neither a measured watt figure nor proof that natural solar input pays the new loss. Receipt: `Artifacts/smith-filsinger/solar_history_paid_material_damping_reverse_20261129.json`. Preserve exact original high/low matched unit useful output separately.
+
+### Revised critical-path owners
+
+- **L0:** symbolic original RHS-to-tangent equality all 48 cells/time, plus compatible phase/ratio derivative. An analytic template proof can reuse the already verified source/edge tensors, not rerun unbounded finite differences.
+- **L1:** certify complete period efficiently via phase-indexed cached Fourier templates and outward rational piecewise coefficient errors. Existing first 0.01 slab does not cover 2pi.
+- **L2:** factorized SPD/hypocoercive coupled metric (lossless core no-go demands cross terms or finite-window comparison); 323D generic dense LDL timed out after 90s, so reuse existing 144+3 Schur owner.
+- **L3:** prescribed-clock full-column **rational-centre** rank is now obtained (jet order44); true Fourier robust finite-window Gram **OPEN**. The exact input gaps are positive lower Gram witness and observation-error budget, *not more modular rank experiments*.
+- **L4:** full delayed-history observability/energy/flight signed identity, exact restore, and strict return margin **OPEN**; source and flight accounting owners EXIST.
+- **L5:** nonlinear normed-history derivative and positive-store tube **OPEN**; exact arithmetic implication already written.
+- **L6–L10:** physical constitutive/source/pin/face/measurement admissions stay independent; extra damping cost demonstrates why no unsupported passive sink/source may be inserted.
+
+**Stop conditions at every 100% gate:** rank 451 on rational centre is not full clock-plus-delay continuum stability; local mathematically possible compensation is not a measured natural source; pointwise Maxwell conservation is not a calibrated same-original face/source receipt. All status promotion must cite a complete committed execution or kernel receipt.
