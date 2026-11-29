@@ -606,3 +606,37 @@ existing registration or F5/F6 changes, no native execution handoff.
 
 ### CURRENT controlling P0 — usable and trainable network
 User explicitly prioritizes native training curves, perplexity and usability. Leech #5 new docs/X369_P0_READY_TO_USE_20261129.md controls U0–U4 (corpus/checkpoint admission, native training, true resume, independent dev evaluation, prompt generation). Single-run learner dispatcher and generation source written, unrun. W0–W7 research endpoints remain but are not prerequisites to first network use; C3²/E8 multi-layer integration and general formal verification subsequent. No native acceptance or actual local assets yet. Prior registrations unchanged.
+
+## Controlling clarification — one LILA/DASHI geometric learner
+User correction: the original dense LILA and the DASHI geometric extensions
+are one continuing network programme, not a nongeometric baseline followed
+by an unrelated advanced learner. Original author Anatolii Kornienko owns
+Leech-LILA (DOI 10.5281/zenodo.18784424) and original geometric learning,
+resonance, compression and grokking claims. DASHI contributes typed source
+geometry, signed history, C2/C3/C3², E8/Leech correspondence, consumer
+residuals and reverse-engineering/learning controls. Reopened README,
+models/model.py, 11 Nov original-claim roadmap and
+Leech369TrialecticWaveLearningArchitectureBidiExact. Same LeechGPT owner
+already supports dense, guarded HistoryOrbitMoE and E8SharedOrbitHistoryMoE.
+Dense and guarded/active expert paths are different executable configurations
+of that family, not different research programmes. Dense is a source
+reproduction/control, not the sole intended P0 network. Original common
+orthogonal Q/K transform is an ideal attention gauge; QR placeholder is
+not certified lattice automorphism. Original resonance and learned route
+mechanisms are distinct; lambda_geo=0 is a control, not the intended default
+by implication. Preserve authentic checkpoint settings and report actual
+active branch, geometry, gate and objective. No silent dense fallback.
+P0 U0-U4 must support the existing integrated geometric language configuration
+as well as original dense control: strict source/config/tokenizer admission,
+active guarded/student/deployed mode, explicit trainable parameters and loss,
+checkpoint/optimizer/RNG resume, CE/perplexity and actual route/phase/resonance
+observations, prompt inference through the SAME trained configuration.
+Existing ordinary R4 delta owner and matched dense owner should be unified
+through explicit dispatch, not incompatible weight loading. Current P0
+CLI only dispatches dense owner: this is a real integration gap, not a
+reason to defer geometric network to U5. U5 is comparative experiments and
+additional effective-rank architecture controls, not first geometric use.
+Historical arithmetic checkpoints remain separate task-specific donors;
+no automatic transfer into language weights. Formal 24=3*(9-1), E8,
+punctured-plane, C3 and semantic actions retain typed non-identification.
+No new execution or kernel acceptance from this correction.
