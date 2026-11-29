@@ -36,12 +36,11 @@ def main():
     def momentum(G,K):
         inv=G.inv()
         return s.sqrt(G.det()/g.det())*(inv*K*inv-s.trace(inv*K)*inv)
-    inside=momentum(G,Km)
-    # An independently varying exterior second K jet creates an
-    # obstruction even with common induced metric through second order.
+    # Momentum is EXACTLY linear in K for every fixed induced gamma.
+    # Factor the common-gamma jump before differentiating, avoiding an
+    # unnecessary enormous symbolic subtraction of two inverse metrics.
     Z=s.Matrix([[1,0,2],[0,2,0],[2,0,3]])/23
-    exterior=momentum(G,Km+e*e*Z/2)
-    jump=s.simplify(exterior-inside)
+    jump=momentum(G,e*e*Z/2)
     assert jump.subs(e,0)==s.zeros(3)
     assert jump.diff(e).subs(e,0)==s.zeros(3)
     inv=g.inv()
@@ -52,8 +51,8 @@ def main():
     # and first K1 * first metric jets, hence cannot be admitted by
     # first-jet equality alone.
     diffK=s.Matrix([[1,1,0],[1,0,1],[0,1,-1]])/29
-    altered=momentum(G,Km+e*diffK)
-    assert (altered-inside).diff(e).subs(e,0)!=s.zeros(3)
+    altered_jump=momentum(G,e*diffK)
+    assert altered_jump.diff(e).subs(e,0)!=s.zeros(3)
     # Mass transport on original regular Y=1 surface:
     # m_r=4pi r² rho and m_t=-4pi r² N sqrt(f) j. Both source traces
     # vanish, so total wall mass derivative vanishes.
