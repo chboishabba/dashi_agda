@@ -3,23 +3,28 @@ Coefficients are rational approximants with independently certified uniform
 errors; no floating integrator tolerance is interpreted as an enclosure.
 """
 import sympy as S
+from functools import lru_cache
 from solar_steelman_history_residual import step
 
 def exact(M):
-    M=S.Matrix(M)
-    if any(x.has(S.Float) for x in M):raise TypeError("rational coefficients required")
+    M=S.MutableSparseMatrix(M) if isinstance(M,S.SparseMatrix) else S.Matrix(M)
+    vals=M.values() if isinstance(M,S.SparseMatrix) else M
+    if any(x.has(S.Float) for x in vals):raise TypeError("rational coefficients required")
     return M
 
+@lru_cache(maxsize=16384)
+def bernstein_extrema(p,s):
+    p=S.Poly(p,s,domain=S.QQ)
+    n=max(0,int(p.degree())) if not p.is_zero else 0
+    coeff=[sum(p.nth(j)*S.binomial(k,j)/S.binomial(n,j)
+               for j in range(k+1)) for k in range(n+1)]
+    return min(coeff),max(coeff)
+
 def bernstein_bound(M,s):
-    M=exact(M);rows=[]
-    for row in M.tolist():
-        total=0
-        for v in row:
-            p=S.Poly(v,s,domain=S.QQ)
-            n=max(0,int(p.degree())) if not p.is_zero else 0
-            coeff=[sum(p.nth(j)*S.binomial(k,j)/S.binomial(n,j) for j in range(k+1)) for k in range(n+1)]
-            total+=max(map(abs,coeff))
-        rows.append(total)
+    M=exact(M);rows=[S.S.Zero]*M.rows
+    for (i,j),v in M.todok().items():
+        low,high=bernstein_extrema(v,s)
+        rows[i]+=max(abs(low),abs(high))
     return max(rows,default=S.Integer(0))
 
 def defect(s,h,X,A,B,C,H1,H2,errors):
@@ -40,12 +45,12 @@ def defect(s,h,X,A,B,C,H1,H2,errors):
 
 def logarithmic_norm(A,s,error=0):
     A=exact(A);assert A.rows==A.cols
-    # Signed diagonal maximum, absolute off-diagonal Bernstein bounds.
-    def upper(v):
-        p=S.Poly(v,s,domain=S.QQ)
-        n=max(0,int(p.degree())) if not p.is_zero else 0
-        return max(sum(p.nth(j)*S.binomial(k,j)/S.binomial(n,j) for j in range(k+1)) for k in range(n+1))
-    return max(upper(A[i,i])+sum(bernstein_bound(S.Matrix([[A[i,j]]]),s) for j in range(A.cols) if j!=i) for i in range(A.rows))+S.Rational(error)
+    diag=[S.S.Zero]*A.rows;off=[S.S.Zero]*A.rows
+    for (i,j),v in A.todok().items():
+        low,high=bernstein_extrema(v,s)
+        if i==j:diag[i]=high
+        else:off[i]+=max(abs(low),abs(high))
+    return max((diag[i]+off[i] for i in range(A.rows)),default=S.Integer(0))+S.Rational(error)
 
 def fixture():
     s=S.symbols("s");X=S.Matrix([[1-s]]);A=S.Matrix([[-1]]);Z=S.zeros(1)
