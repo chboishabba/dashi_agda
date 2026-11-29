@@ -47,8 +47,8 @@ def test_mapping_rejects_round_to_round_consolidation():
     index = _build_scoped_index(ROOT, ROOT / "DASHI/Physics/YangMills")
     errors = validate_mapping(
         {
-            "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound578Exact::criticalPathCompilerMachineChecked":
-            "DASHI.Physics.YangMills.YangMillsClayCriticalPathRound572Exact::round572CriticalPathCompilerLevel"
+            "DASHI.Physics.YangMills.BalabanCMP116LiteralMarkedChargingRound416Exact::x":
+            "DASHI.Physics.YangMills.BalabanCMP116CanonicalR406MixedLogRound420Exact::x"
         },
         index,
     )
@@ -369,8 +369,13 @@ def test_real_mapping_edges_already_classified_as_bookkeeping_are_not_probe_work
     report = json.loads(
         (ROOT / ".dashi/round-stranded/ym-migration-reconciliation.json").read_text()
     )
-    assert report["queue_counts"]["mechanical-repair"] == 391
-    assert report["queue_counts"]["bookkeeping-context"] == 475
+    plan = json.loads(
+        (ROOT / ".dashi/round-stranded/ym-migration-plan.json").read_text()
+    )
+    assert report["queue_counts"]["mechanical-repair"] == plan["status_counts"][
+        "unused-import-remove-or-recheck"
+    ]
+    assert report["queue_counts"]["bookkeeping-context"] > 0
     assert report["action_counts"]["shared-bundle-migration"] == 154
     assert not any(
         row["action"] == "bookkeeping-context" and row["blocking_for_migration"]

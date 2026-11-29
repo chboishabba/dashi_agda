@@ -15,20 +15,16 @@
           "semantic_recipient": "DASHI.Physics.YangMills.BalabanClayCanonicalBUrsellDonorBidiExact",
           "signature_hash": "0bf87e36c4d5dc764d182acc9c3bdb86521da262f3833be626abc023c7766be3",
           "source": "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact.compileCanonicalBPaymentCore",
-          "source_line": 130
+          "source_line": null
         }
       ],
-      "historical_imports_to_rewire": [
-        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact",
-        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact",
-        "DASHI.Physics.YangMills.BalabanLangevinDirectInfluencePaymentRound271Exact"
-      ],
+      "historical_imports_to_rewire": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound275Exact",
       "implementation_statuses": [
         "implemented-in-canonical-ursell-donor; verification-blocked-by-pre-existing-unsafe-import"
       ],
       "live_consumers": [],
-      "migration_action": "delete-orphan-after-import-scan",
+      "migration_action": null,
       "policy": "plan-only; no declaration move, import rewrite, or deletion authorized",
       "preferred_canonical_targets": [],
       "proposed_recipient": "DASHI.Physics.YangMills.BalabanClayCanonicalBUrsellDonorBidiExact",
@@ -40,25 +36,7 @@
       "semantic_recipients": [
         "DASHI.Physics.YangMills.BalabanClayCanonicalBUrsellDonorBidiExact"
       ],
-      "source_imports": [
-        "Agda.Builtin.Bool",
-        "Agda.Builtin.Equality",
-        "DASHI.Interop.IntrospectiveProofLoopExact",
-        "DASHI.Physics.YangMills.BalabanClayCanonicalMassGapConsumerRound270Exact",
-        "DASHI.Physics.YangMills.BalabanClayDirectQuantitativeClusteringRound274Exact",
-        "DASHI.Physics.YangMills.BalabanClayDyadicPhysicalClusteringExponentExact",
-        "DASHI.Physics.YangMills.BalabanClayPhysicalScaleExponentExact",
-        "DASHI.Physics.YangMills.BalabanClayT5ClusteringToTransferGapExact",
-        "DASHI.Physics.YangMills.BalabanClayT5TwoMarkedConnectedClusterTailExact",
-        "DASHI.Physics.YangMills.BalabanClusteringRateSameGapCandidateWeldExact",
-        "DASHI.Physics.YangMills.BalabanLangevinDirectInfluencePaymentRound271Exact",
-        "DASHI.Physics.YangMills.BalabanLargeFieldStepV",
-        "DASHI.Physics.YangMills.BalabanMarkedLogPartitionConnectedCorrelationCompilerExact",
-        "DASHI.Physics.YangMills.BalabanMassGapSurvival",
-        "DASHI.Physics.YangMills.BalabanTerminalScalePhysicalClustering",
-        "DASHI.Physics.YangMills.BalabanUnifiedPolymerSchwingerNormExact",
-        "DASHI.Physics.YangMills.CompactLieProofLevel"
-      ],
+      "source_imports": [],
       "source_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound275Exact.agda",
       "terminal_recipient_candidates": []
     },
@@ -75,7 +53,7 @@
           "semantic_recipient": "DASHI.Physics.YangMills.YMClayDirectSourceOSMassGapFrontierExact",
           "signature_hash": "42bf9e809dafa8596f37aac3fbccbfa09fb731ff09c8cfb15e1b5de0525c881d",
           "source": "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound330Exact.canonicalRound330Boundary",
-          "source_line": 228
+          "source_line": null
         },
         {
           "body_hash": "e14743eedcb764934461ebca56e299c2ce9f2aa30b5dc5f8f4004ddd9c6b5236",
@@ -88,21 +66,14 @@
           "semantic_recipient": "DASHI.Physics.YangMills.YMClayRouteSSelectedLimitClosureExact",
           "signature_hash": "37809cf286bb0fa1991d3bf2e71dbf83e9918019ab3bc5dae18969665e60a35e",
           "source": "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound330Exact.toR310RationalUpperOrderClosure",
-          "source_line": 171
+          "source_line": null
         }
       ],
-      "historical_imports_to_rewire": [
-        "DASHI.Physics.Closure.NSTriadKNIntegratedDangerOccupationWeldRound92Exact",
-        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound329Exact",
-        "DASHI.Physics.YangMills.BalabanHalfRateTransferCoordinateMassGapRound316Exact",
-        "DASHI.Physics.YangMills.BalabanO4SpatialToTemporalClusteringRound276Exact",
-        "DASHI.Physics.YangMills.BalabanPairwiseEuclideanSemanticsRound310Exact",
-        "DASHI.Physics.YangMills.BalabanPairwiseWilsonBoundedTestsRound315Exact"
-      ],
+      "historical_imports_to_rewire": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound330Exact",
       "implementation_statuses": [],
       "live_consumers": [],
-      "migration_action": "delete-orphan-after-import-scan",
+      "migration_action": null,
       "policy": "plan-only; no declaration move, import rewrite, or deletion authorized",
       "preferred_canonical_targets": [],
       "proposed_recipient": null,
@@ -116,25 +87,7 @@
         "DASHI.Physics.YangMills.YMClayDirectSourceOSMassGapFrontierExact",
         "DASHI.Physics.YangMills.YMClayRouteSSelectedLimitClosureExact"
       ],
-      "source_imports": [
-        "Agda.Builtin.Bool",
-        "Agda.Builtin.Equality",
-        "Agda.Builtin.List",
-        "Agda.Builtin.String",
-        "DASHI.Core.AttributedSourceCore",
-        "DASHI.Physics.Closure.NSCompactGammaGalerkinLimitBridge",
-        "DASHI.Physics.Closure.NSTriadKNIntegratedDangerOccupationWeldRound92Exact",
-        "DASHI.Physics.YangMills.BalabanCMP116DifferentiatedLocalizationSourceExact",
-        "DASHI.Physics.YangMills.BalabanClayCanonicalBFrontierRound329Exact",
-        "DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact",
-        "DASHI.Physics.YangMills.BalabanHalfRateTransferCoordinateMassGapRound316Exact",
-        "DASHI.Physics.YangMills.BalabanO4SpatialToTemporalClusteringRound276Exact",
-        "DASHI.Physics.YangMills.BalabanPairwiseEuclideanSemanticsRound310Exact",
-        "DASHI.Physics.YangMills.BalabanPairwiseWilsonBoundedTestsRound315Exact",
-        "DASHI.Physics.YangMills.CompactLieProofLevel",
-        "Data.Rational.Base",
-        "Relation.Binary.PropositionalEquality"
-      ],
+      "source_imports": [],
       "source_path": "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound330Exact.agda",
       "terminal_recipient_candidates": []
     },
@@ -151,16 +104,14 @@
           "semantic_recipient": "DASHI.Physics.YangMills.YangMillsDirectSourceOSSameSystemH6Exact",
           "signature_hash": "a964655ed6f3647163dca98bbbb098ad98d8944aa3068deec2cb794d5c74efba",
           "source": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound77FiveAnalyticCutsetExact.round77InteractingWitnessFromLocalAndGap",
-          "source_line": 124
+          "source_line": null
         }
       ],
-      "historical_imports_to_rewire": [
-        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound76SixAnalyticCutsetExact"
-      ],
+      "historical_imports_to_rewire": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound77FiveAnalyticCutsetExact",
       "implementation_statuses": [],
       "live_consumers": [],
-      "migration_action": "rewire-umbrella-consumers",
+      "migration_action": null,
       "policy": "plan-only; no declaration move, import rewrite, or deletion authorized",
       "preferred_canonical_targets": [],
       "proposed_recipient": "DASHI.Physics.YangMills.YangMillsDirectSourceOSSameSystemH6Exact",
@@ -172,19 +123,7 @@
       "semantic_recipients": [
         "DASHI.Physics.YangMills.YangMillsDirectSourceOSSameSystemH6Exact"
       ],
-      "source_imports": [
-        "Agda.Builtin.Nat",
-        "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound76SixAnalyticCutsetExact",
-        "DASHI.Physics.YangMills.BalabanOSMassGapClosure",
-        "DASHI.Physics.YangMills.CompactLieProofLevel",
-        "DASHI.Physics.YangMills.SchattenTraceClassCompositePerturbationExact",
-        "DASHI.Physics.YangMills.YangMillsContinuumOPEStressWardGaussianKernelExact",
-        "DASHI.Physics.YangMills.YangMillsFreeGaussianMaxwellNoGapExact",
-        "DASHI.Physics.YangMills.YangMillsGaussianWardGapNontrivialityExact",
-        "DASHI.Physics.YangMills.YangMillsGaussianWardTwoDerivativeMaxwellClassificationExact",
-        "DASHI.Physics.YangMills.YangMillsMaxwellLinearDispersionNoGapExact",
-        "Data.Empty"
-      ],
+      "source_imports": [],
       "source_path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound77FiveAnalyticCutsetExact.agda",
       "terminal_recipient_candidates": []
     },
@@ -326,7 +265,7 @@
           "currently_imports_round_modules": [
             "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact"
           ],
-          "imports_historical_source": false,
+          "imports_historical_source": true,
           "module": "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact",
           "source_exists": true,
           "static_owner_status": "reject-direct-historical-import"
@@ -336,7 +275,7 @@
             "DASHI.Physics.Closure.NSTriadKNHighestAlphaFrontierRound285Exact",
             "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact"
           ],
-          "imports_historical_source": false,
+          "imports_historical_source": true,
           "module": "DASHI.Core.SourceExactFrontierBidiCrossPollination2026",
           "source_exists": true,
           "static_owner_status": "reject-direct-historical-import"
@@ -610,7 +549,7 @@
           "currently_imports_round_modules": [
             "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
           ],
-          "imports_historical_source": false,
+          "imports_historical_source": true,
           "module": "DASHI.Physics.YangMills.BalabanFiniteVolumeCanonicalGate4PresentationExact",
           "source_exists": true,
           "static_owner_status": "reject-direct-historical-import"

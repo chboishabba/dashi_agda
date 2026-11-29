@@ -181,7 +181,11 @@ def build_reconciliation(
             action = "probe-removable-batch"
         elif (
             source_row.get("status") == "mapping-incomplete"
-            and module in historical_modules
+            and (
+                module in historical_modules
+                or (repo_root / Path(*module.split(".")).with_suffix(".agda")).is_file()
+                or module.startswith("DASHI.Physics.YangMills.")
+            )
             and any(item["class"] == "unresolved-semantic-mapping" for item in declaration_actions)
             and all(candidate_index.get((module, name)) is None for name in used_names)
         ):

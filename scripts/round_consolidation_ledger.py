@@ -50,6 +50,12 @@ def is_historical_round_module(module: str, path: Path) -> bool:
 
 
 def _module_names(path: Path) -> set[str]:
+    # Package/manifest evidence can outlive a deliberately deleted orphan.
+    # Missing source is therefore an empty declaration surface, not a scanner
+    # failure; the importer/reverse-cone gates still decide whether deletion
+    # was allowed.
+    if not path.is_file():
+        return set()
     text = path.read_text(encoding="utf-8")
     return set(DECL_RE.findall(text))
 

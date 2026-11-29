@@ -141,6 +141,8 @@ SHARED_STRUCTURAL_BUNDLES: tuple[dict[str, Any], ...] = (
 
 def declaration_lines(path: Path, names: set[str]) -> dict[str, int]:
     result = {}
+    if not path.is_file():
+        return result
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         match = re.match(r"^[ \t]*([A-Za-z][A-Za-z0-9_']*)[ \t]*:", line)
         record_match = re.match(
@@ -156,6 +158,8 @@ def declaration_lines(path: Path, names: set[str]) -> dict[str, int]:
 
 def imports(path: Path) -> list[str]:
     result = []
+    if not path.is_file():
+        return result
     for line in path.read_text(encoding="utf-8").splitlines():
         match = IMPORT_START.match(line.strip())
         if match:
