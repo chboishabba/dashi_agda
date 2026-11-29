@@ -40,3 +40,5 @@ import DASHI.Governance.RelationalFederationOODALoopExact
 import DASHI.Governance.RelationalFederationLESProofSearchExact
 
 import DASHI.Governance.RelationalFederationITIRHandoffExact
+
+import DASHI.Governance.RelationalFederationLESNetworkExact
