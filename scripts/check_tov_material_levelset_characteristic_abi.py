@@ -18,6 +18,17 @@ def main():
     zero((c+Rdot)*wp+(c-Rdot)*wm)
     refl=s.factor(-(c-Rdot)/(c+Rdot))
     zero(wp-refl*wm)
+    # The transported level set has an exact moving-domain energy flux,
+    # with no assumption that a zero wall weight bounds unweighted traces.
+    B=A*c**2
+    moving_flux=B*ut*Yr+Rdot*(A*ut**2+B*Yr**2)/2
+    zero(moving_flux+A*Rdot*(c*c-Rdot**2)*Yr**2/2)
+    char_flux=((c+Rdot)*wp**2+(Rdot-c)*wm**2)/4
+    zero(char_flux-moving_flux)
+    zeta=s.symbols('zeta',positive=True)
+    zero(s.limit(moving_flux.subs(A,zeta),zeta,0,dir='+'))
+    assert s.simplify(moving_flux.subs({A:1,c:2,Rdot:s.Rational(1,2),Yr:1}))<0
+    assert s.simplify(moving_flux.subs({A:1,c:2,Rdot:-s.Rational(1,2),Yr:1}))>0
     # Exact material unit-normal gradient and action-sourced conormal.
     D=s.symbols('D',positive=True)
     q=f-Rdot**2/N**2
