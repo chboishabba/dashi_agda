@@ -19,7 +19,7 @@ def main():
         assert len(accepted["owners"][owner])==64 and accepted["status"]=="OPEN"
         # A standalone mathematical fixture must NOT match the pinned original owner.
         assert owner in accepted.get("mismatched_w1_sources",[])
-    for which in ("fake_stage","fake_lane","no_owner","repeat_weld","w1_physical_promotion","w1_bad_lane","w1_bad_blob","w2_physical_promotion","w2_wrong_source_pin","w2_flux_promotion","w2_flux_bad_blob","w2_mass_flux_promotion","w2_wall_frame_bad_pin","w2_constraint_family_bad_lane","w2_material_flux_promotion","w2_material_flux_bad_pin","w2_euler_frozen_false_promotion","w2_euler_firstjet_bad_pin","w3_false_promotion","w3_bad_source_pin","w3_bulk_false_promotion","w3_nonlinear_bad_pin","w3_angular_false_payment","w3_angular_source_swap","w3_lapse_false_payment","w3_lapse_bad_pin","w3_noether_false_payment","w3_noether_bad_pin"):
+    for which in ("fake_stage","fake_lane","no_owner","repeat_weld","w1_physical_promotion","w1_bad_lane","w1_bad_blob","w2_physical_promotion","w2_wrong_source_pin","w2_flux_promotion","w2_flux_bad_blob","w2_mass_flux_promotion","w2_wall_frame_bad_pin","w2_constraint_family_bad_lane","w2_material_flux_promotion","w2_material_flux_bad_pin","w2_euler_frozen_false_promotion","w2_euler_firstjet_bad_pin","w3_false_promotion","w3_bad_source_pin","w3_bulk_false_promotion","w3_nonlinear_bad_pin","w3_angular_false_payment","w3_angular_source_swap","w3_lapse_false_payment","w3_lapse_bad_pin","w3_noether_false_payment","w3_noether_bad_pin","w3_bianchi_false_payment","w3_bianchi_bad_pin"):
         m=copy.deepcopy(original)
         if which=="fake_stage":m["lanes"]["A_shielding"]["unpaid_stages"].append("PROMOTED")
         elif which=="fake_lane":m["lanes"]["Fake_closure"]={}
@@ -48,10 +48,12 @@ def main():
         elif which=="w3_lapse_false_payment":m["w3_original_action_boundary"]["differentiated_lapse_exact"]["physical_paid"]=True
         elif which=="w3_lapse_bad_pin":m["w3_original_action_boundary"]["differentiated_lapse_profile"]["checker_git_blob_sha1"]="bad-pin"
         elif which=="w3_noether_false_payment":m["w3_original_action_boundary"]["noether_mass_propagation"]["physical_paid"]=True
-        else:m["w3_original_action_boundary"]["noether_mass_propagation"]["checker_git_blob_sha1"]="bad-pin"
+        elif which=="w3_noether_bad_pin":m["w3_original_action_boundary"]["noether_mass_propagation"]["checker_git_blob_sha1"]="bad-pin"
+        elif which=="w3_bianchi_false_payment":m["w3_original_action_boundary"]["bianchi_angular_dependency"]["physical_paid"]=True
+        else:m["w3_original_action_boundary"]["bianchi_angular_dependency"]["checker_git_blob_sha1"]="bad-pin"
         try:audit(m)
         except (AssertionError,KeyError):pass
         else:raise AssertionError("admitted "+which)
-    print("PASS 12 lanes, 36 unpaid results, source presence nonpromotion, 28 malformed-claim controls")
+    print("PASS 12 lanes, 36 unpaid results, source presence nonpromotion, 30 malformed-claim controls")
 
 if __name__=="__main__":main()
