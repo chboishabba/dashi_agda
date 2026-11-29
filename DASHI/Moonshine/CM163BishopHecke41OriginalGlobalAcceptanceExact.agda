@@ -17,7 +17,7 @@ import DASHI.Analysis.BishopComplexAlgebraExact as A
 import DASHI.Moonshine.CM163BishopHecke41ActualOrbitCoverExact as Cover
 import DASHI.Moonshine.CM163BishopHecke41GlobalMatrixRigidityExact as Global
 import DASHI.Moonshine.CM163BishopHecke41NativeFiniteAcceptanceExact as Finite
-import DASHI.Moonshine.CM163BishopHecke41AllIntegerNodesAcceptanceExact as Nodes
+import DASHI.Moonshine.CM163BishopHecke41PrimaryIntegerNodesAcceptanceExact as Nodes
 import DASHI.Moonshine.CM163BishopHecke41OriginalRayClosureExact as Ray
 
 module O = Cover.At Concrete.concreteCutset
