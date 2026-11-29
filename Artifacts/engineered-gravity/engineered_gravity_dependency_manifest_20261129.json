@@ -705,6 +705,21 @@
       "physical_paid": false,
       "scope": "Conditional strengthened graph-domain wall trace requires extra UNWEIGHTED L2(u), weighted L2(w)(Lu), coefficient V bound and absolute continuity. Natural weighted form/graph norm alone NOT shown. The original material p,w vanish linearly at wall.",
       "source_equation": "|u(0)| <= (sqrt(2/delta)+2*b*sqrt(delta)/a)||u||_L2 + sqrt(c/2)*delta/a||Lu||_L2(w), if J'=V*u-w*Lu, p>=a*t, |V|<=b, w<=c*t, J(0)=0"
+    },
+    "moving_weight_transport": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_tov_material.py",
+      "checker": "scripts/check_tov_moving_weight_transport.py",
+      "source_git_blob_sha1": "a21cd32b78ce849fdbc5a2a9a70bad40e89e15ec",
+      "checker_git_blob_sha1": "e2d31771c606ec581dda062cedf80c28478ba7a4",
+      "physical_paid": false,
+      "scope": "Full variable-coefficient scalar principal energy identity, conditional wall flux and original material weight log-time transport in moving coordinates. Requires nonzero bounded material gradient, bounded metric/lapse jets and actual incoming boundary, not a full Einstein-matter graph estimate.",
+      "source_equation": "E_t-(B*u_t*u_r)_r=force*u_t-A_t*u_t²/2+B_t*u_r²/2; d(Y²)~(lambda*(lambda+2)/(8pi*f0_wall))*g*(R-r), D_t d/d -> g_t/g when D_t Y=0"
     }
   }
 }
