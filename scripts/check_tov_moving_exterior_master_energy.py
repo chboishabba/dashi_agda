@@ -48,8 +48,8 @@ def main():
     rw=ext*(L/r**2-6*M/r**3)
     zer=2*ext*(n*n*(n+1)*r**3+3*n*n*M*r*r+9*n*M*M*r+9*M**3)/(r**3*(n*r+3*M)**2)
     y,k=s.symbols("y k",positive=True)
-    assert rw.subs({r:2*M+y,n:2+k}).is_positive
-    assert zer.subs({r:2*M+y,n:2+k}).is_positive
+    assert s.factor(rw.subs({r:2*M+y,n:2+k})).is_positive
+    assert s.factor(zer.subs({r:2*M+y,n:2+k})).is_positive
     # Fixed-radius canonical master currents are symplectic, whereas
     # exterior energy is a *moving-domain* volume derivative. Their
     # identification needs additional normalization and the corner current.
