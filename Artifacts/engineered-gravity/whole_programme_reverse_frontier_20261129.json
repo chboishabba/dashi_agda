@@ -1,0 +1,428 @@
+{
+  "schema": "engineered-gravity-whole-programme-reverse-frontier-v1",
+  "reference_head": "c53a2b1db987f51c0456952e71e4c25f6dd686a2",
+  "scope": "Reconciled all twelve manifest lanes and all 36 original unpaid endpoints; targeted source review, not exhaustive master/all PR search or full execution",
+  "reviewed_donor_heads": [
+    {
+      "pr": 1554,
+      "head": "adb00c674590351169dc769501c8e2d34f19cc4b",
+      "inspected": [
+        [
+          "scripts/check_hopf369_br56_tame_graph_energy.py",
+          "c5897f13118f993e89f91cb0776bb03c680f0a09",
+          "Derivative-paid graph energy conditional on actual trace/tame bounds"
+        ],
+        [
+          "scripts/check_hopf369_br76_adm_moving_energy_flux.py",
+          "6d80e88d7e917e8803240a0674e38737a29db1ac",
+          "Physical ADM wave normal flux with nonzero tilt"
+        ],
+        [
+          "scripts/check_hopf369_br305_sourced_subsidiary.py",
+          "4dc8e4b3cab9c10107a6fe1c3840ef6467634715",
+          "4/5D FLRW sourced harmonic subsidiary; not full PDE"
+        ]
+      ]
+    },
+    {
+      "pr": 1241,
+      "head": "219f7962b36f30342bb27935cfeaa2ecd82dd97d",
+      "inspected": [
+        [
+          "scripts/check_kk_source_matching_gate.py",
+          "b53ce453f76d7c6a3426485a0a168419de26e37f",
+          "Matter-frame weak-field source match gate; no Earth match"
+        ]
+      ]
+    },
+    {
+      "pr": 1527,
+      "head": "d19a9525968ec2fee92a6e3f73027df05396d497",
+      "scope": "PR changed-file inventory only; original F8 actual pair and capture owners reopened on #1547"
+    },
+    {
+      "pr": 1555,
+      "head": "be212eec07c0475117c8985f08fdd7a21e4907e7",
+      "scope": "PR metadata solar RMHD donor; no same-source transport established"
+    }
+  ],
+  "master": {
+    "verified": [
+      [
+        "scripts/check_kk_same_action_stress.py",
+        "edeaa4fe11313ad0611cb741883366f0ffa902c3"
+      ]
+    ],
+    "not_found": [
+      "scripts/check_engineered_gravity_g3_harmonic.py",
+      "five TOV second-order/master owners in prior W3.9 audit"
+    ],
+    "limit": "Targeted search and owner reads; all branches not exhaustively enumerated; connector call cap encountered."
+  },
+  "lanes": [
+    {
+      "lane": "A_shielding",
+      "original_owners": [
+        "scripts/check_kk_same_action_stress.py",
+        "scripts/check_engineered_gravity_reciprocal_action_shell.py",
+        "scripts/check_engineered_gravity_nonlinear_shell.py"
+      ],
+      "existing": "Reciprocal G(X) shell inverse and controller/anchor Ward already exist; static effective transmission is not gravitational attenuation.",
+      "reverse_completion": "Construct the dynamical support Euler equation and complete conserved stress from the same action; solve original coupled scalar/material Einstein constraints and matched Earth exterior; compare neutral curvature/clock/free fall against unchanged-source and EM/support controls.",
+      "original_unpaid": [
+        "physical material susceptibility and conserved stress",
+        "Earth source scalar/tensor junction",
+        "neutral clock/tide versus support and EM pickup"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "B_bulk",
+      "original_owners": [
+        "scripts/check_engineered_gravity_hopf_axial_trajectory.py",
+        "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
+      ],
+      "existing": "Hopf KK axial trajectory and same-source observer jets exist; finite harmonic G3 evolution exists.",
+      "reverse_completion": "Transport source-specific constraint/normal data into the actual 5D harmonic evolution; prove subsidiary closure, causal domain and boundary energy; integrate null and timelike receivers on the same evolved metric with controlled backreaction.",
+      "original_unpaid": [
+        "original full spacetime same-event null path",
+        "constraint-compatible physical causal boundary",
+        "converged receiver with source backreaction"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "C_radion",
+      "original_owners": [
+        "scripts/check_kk_casimir_bidi_consumer.py",
+        "scripts/check_kk_radion_spherical_match.py",
+        "scripts/check_engineered_gravity_source_receiver_inverse.py"
+      ],
+      "existing": "Conditional Casimir stabilized scalar sector, massive sourced-sphere C1 match and KK matter-frame source gates exist.",
+      "reverse_completion": "Choose actual 5D spectrum/action and matter conformal coupling; solve radion and Einstein jointly with Earth stress and stabilization; bound physical fifth-force, PPN, tide and clock receiver using the identical source.",
+      "original_unpaid": [
+        "physical complete KK action and stabilized source",
+        "curved matched Earth/material configuration",
+        "fifth-force and clock/tide physical budgets"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "D_active_stress_TOV",
+      "original_owners": [
+        "scripts/check_engineered_gravity_tov_material.py",
+        "scripts/check_tov_covariant_matter_hessian.py",
+        "scripts/check_tov_polar_ritz_search.py",
+        "scripts/check_tov_second_israel_shape.py",
+        "scripts/check_tov_two_face_canonical_second.py"
+      ],
+      "existing": "Bare inverse and causally repaired actions distinguished; repaired static radial Friedrichs trace, fixed-label Euler and first compatible nonlinear initial data now supplied.",
+      "reverse_completion": "Prove higher compatibility and fixed-label radial existence with graph energy; recover same-source metric and moving Israel/GHY corner; all-parity constrained Hessian, true interior master trace, harmonic/York uniform boundary estimate. Spherical vacuum fixed-mass exterior effect is conditionally excluded; any different effect needs nonspherical or changed source data.",
+      "original_unpaid": [
+        "second-order bulk Einstein Cauchy source and solution",
+        "GHY/corner and moving graph-domain Hessian",
+        "full free-metric nonlinear branch and physical receiver"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "E_coherent_OCT369",
+      "original_owners": [
+        "scripts/check_oct369_p024_dynamic_controller_ward.py",
+        "scripts/check_engineered_gravity_shell_compliance.py"
+      ],
+      "existing": "Dynamic order/controller effective Ward and finite shell compliance exist, not actual material Hamiltonian.",
+      "reverse_completion": "Derive microscopic current, stress and controller response from the same measured material state; attach Maxwell/metric/support evolution and conserve total work; test neutral gravitational receiver independently of direct electromagnetic response.",
+      "original_unpaid": [
+        "same-state microscopic Hamiltonian/current/stress",
+        "Maxwell-metric-controller joint evolution",
+        "calibrated independent gravity discriminator"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "F_EM_GW",
+      "original_owners": [
+        "scripts/check_f8_quadratic_einstein.py",
+        "scripts/check_f8_full_pair_source.py"
+      ],
+      "existing": "Original full complex ordered quadratic Ricci pairs and scalar/vector/TT attachment exist, as does Maxwell work identity.",
+      "reverse_completion": "Derive actual emitter/current and support from selected action; solve retarded sourced Einstein constrained response with source-work and boundary closure; separate static source, radiation and neutral receiver, including zero modes.",
+      "original_unpaid": [
+        "original Maxwell/material source work and support",
+        "fully retarded sourced Einstein metric",
+        "static vs radiative neutral receiver"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "G_warp_junction",
+      "original_owners": [
+        "scripts/check_f8_gauss_israel_energy_weld.py",
+        "scripts/check_f8_two_level_israel_trace_closure.py",
+        "scripts/check_tov_two_face_canonical_second.py"
+      ],
+      "existing": "F8 Gauss/Israel reverse identity, two-level boundary trace correction and TOV canonical second jets exist.",
+      "reverse_completion": "Match the actual source and geometry (no transfer by coefficients alone); prove moving-worldtube curvature/normal and glancing trace estimate, corner work and physical incoming/outgoing boundary law; solve exterior causal and energy observer tests.",
+      "original_unpaid": [
+        "same-object physical moving source/geometry",
+        "uniform curved differentiated boundary/glancing estimate",
+        "global exterior observer and energy conditions"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "H_lift",
+      "original_owners": [
+        "scripts/check_engineered_gravity_source_receiver_inverse.py",
+        "scripts/check_engineered_gravity_l4_budget.py"
+      ],
+      "existing": "SI active-mass inverse, signed acceleration/tide and ten conditional budget comparators already exist.",
+      "reverse_completion": "Supply independently measured apparatus current/work/reaction and a same-event neutral free-fall/tide/clock receiver with uncertainty; reject cancellation of load alone and distinguish support/EM from metric change.",
+      "original_unpaid": [
+        "actual apparatus EM work/reaction",
+        "independent neutral free-fall/clock/tide",
+        "measured source/calibration uncertainty"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "I_hybrid",
+      "original_owners": [
+        "scripts/check_engineered_gravity_shell_ward_hessian.py",
+        "scripts/check_engineered_gravity_shell_compliance.py",
+        "scripts/check_kk_same_action_stress.py"
+      ],
+      "existing": "Joint reciprocal Hessian, support Ward and finite compliance solves exist; prescribed bias still has an Euler residual.",
+      "reverse_completion": "Provide dynamical bias/support stress, exact conserved source and uniform finite-drive Schur/coercivity certificate; construct source-identical nonlinear branch and Einstein evolution; close total work and independent receiver.",
+      "original_unpaid": [
+        "physical same-source orientation/support",
+        "a posteriori continuum branch bound",
+        "Einstein observer and total work ledger"
+      ],
+      "unpaid_stages": [
+        "S0_source",
+        "S1_constraints",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "J_F8",
+      "original_owners": [
+        "scripts/run_f8_p0_integrated_local.py",
+        "scripts/check_f8_p0_original_same_clock_state.py",
+        "scripts/check_f8_quadratic_einstein.py"
+      ],
+      "existing": "Original full-source/native preflight, signed same-clock capture consumer and full Ricci ordered pairs exist; source/clock receipts are not interchangeable.",
+      "reverse_completion": "Run original native capture with all producer pins, exact simultaneous U/P/M and Ut and 96 signed receiver comparisons; close full scalar/vector/TT constrained Israel response, independent zero mode and uniform causal/curvature/trace refinement before continuum promotion.",
+      "original_unpaid": [
+        "original source-hash-pinned native same-time capture",
+        "full scalar/vector/TT Israel constrained response",
+        "96 signed receiver and causal-null continuum"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "G3_vacuum",
+      "original_owners": [
+        "scripts/check_engineered_gravity_g3_harmonic.py",
+        "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
+      ],
+      "existing": "5D harmonic finite-box solver and same-event initial base/graph/horizontal/charged receivers exist.",
+      "reverse_completion": "Use the existing 5D source and gauge initial data; establish actual subsidiary zero-data/physical incoming boundary and uniform continuation with curvature estimates; evolve the same-event invariant receiver independently under refinement.",
+      "original_unpaid": [
+        "physical subsidiary constraints and boundary",
+        "same-event invariant matched observer",
+        "PDE continuation/convergence"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    },
+    {
+      "lane": "G4_Einstein_RMHD",
+      "original_owners": [
+        "scripts/check_engineered_gravity_g3_harmonic.py",
+        "scripts/check_f8_material_momentum_frame_weld.py"
+      ],
+      "existing": "FRW orthonormal momentum Ward, sharpened high-frequency material Schur and G3 harmonic blocks exist; solar-vortex RMHD is a separate donor.",
+      "reverse_completion": "Produce actual York physical matter initial data and same-source current/stress; control full coupled Einstein-RMHD energy/entropy and low-band/zero-mode trace in the actual geometry; match neutral receiver and independent convergence. Do not import Hopf/solar material by analogy.",
+      "original_unpaid": [
+        "York physical matter initial data",
+        "nonlinear coupled Einstein-RMHD energy/entropy",
+        "matched source-receiver convergence"
+      ],
+      "unpaid_stages": [
+        "S1_constraints",
+        "S2_interface",
+        "S3_evolution",
+        "S4_receiver",
+        "S5_certification"
+      ],
+      "physical_paid": false
+    }
+  ],
+  "shared_max_cut": [
+    {
+      "id": "P0_SOURCE_IDENTITY",
+      "owner": "original variational action plus explicit stress/current/support",
+      "necessary": "Same physical state and action produce stress, equations and boundary work; bare/repaired distinction is mandatory.",
+      "lanes": [
+        "A_shielding",
+        "C_radion",
+        "D_active_stress_TOV",
+        "E_coherent_OCT369",
+        "F_EM_GW",
+        "G_warp_junction",
+        "H_lift",
+        "I_hybrid",
+        "J_F8",
+        "G4_Einstein_RMHD"
+      ]
+    },
+    {
+      "id": "P0_CONSTRAINT_EVOLUTION",
+      "owner": "original harmonic/York, scalar/Euler, F8 and RMHD",
+      "necessary": "On-shell source divergence, reduced Einstein and subsidiary equations, gauge/constraint initial and incoming traces, actual continuation; no duplicate static algebra.",
+      "lanes": [
+        "B_bulk",
+        "D_active_stress_TOV",
+        "F_EM_GW",
+        "G_warp_junction",
+        "J_F8",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ]
+    },
+    {
+      "id": "P0_BOUNDARY_GRAPH",
+      "owner": "original Israel, ADM flux, moving material and master owners",
+      "necessary": "Same-event induced metric and K, corner work, full incoming/outgoing characteristic law, source-specific graph energy and derivative control; fixed-radius symplectic does not equal moving energy.",
+      "lanes": [
+        "B_bulk",
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "J_F8",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ]
+    },
+    {
+      "id": "P0_RECEIVER_INVERSE",
+      "owner": "original same-source receiver and signed native F8",
+      "necessary": "Same-clock metric and source hash, invariant neutral receiver plus independent null alternatives; exact obstruction is valid terminal result.",
+      "lanes": [
+        "A_shielding",
+        "B_bulk",
+        "C_radion",
+        "D_active_stress_TOV",
+        "E_coherent_OCT369",
+        "F_EM_GW",
+        "G_warp_junction",
+        "H_lift",
+        "I_hybrid",
+        "J_F8",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ]
+    },
+    {
+      "id": "P0_ACCEPTANCE",
+      "owner": "local checkpointed runners and formal kernels",
+      "necessary": "Literal source execution, mesh/continuum estimates, actual source and receiver identity, independent empirical calibration when relevant; symbolic check is not physical closure.",
+      "lanes": [
+        "A_shielding",
+        "B_bulk",
+        "C_radion",
+        "D_active_stress_TOV",
+        "E_coherent_OCT369",
+        "F_EM_GW",
+        "G_warp_junction",
+        "H_lift",
+        "I_hybrid",
+        "J_F8",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ]
+    }
+  ],
+  "w4_cut": {
+    "implemented": [
+      "check_tov_repaired_radial_action_weld.py",
+      "check_tov_material_coordinate_evolution.py",
+      "check_tov_repaired_static_graph_domain.py",
+      "check_tov_repaired_compatible_initial_data.py",
+      "check_tov_repaired_noether_receiver_closure.py"
+    ],
+    "next": "Construct higher-compatible fixed-label repaired radial evolution in the actual graph domain; parallel source/support and native F8 same-clock acceptance, G3/G4 source-specific subsidiary and exterior trace. No positive-effect requirement for a mathematically obstructed branch."
+  },
+  "unpaid_physical_count": 36
+}
