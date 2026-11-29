@@ -30,9 +30,21 @@
         "no equal-order frequency-uniform estimate from residual system alone",
         "zero evolved momentum remains admissible"
       ]
+    },
+    {
+      "file": "scripts/check_tov_original_stress_noether_4d.py",
+      "status": "PASS_SOURCE_EQUIVALENT",
+      "commit": "e5216d7323ef435f25cff0c1cddc1259783464ee",
+      "git_blob_sha1": "884068727ddf0edc2dacf3bfc10e7ed9d34d1729",
+      "verified": [
+        "exact original a,d,V radial covariant stress divergence equals -Y_r Euler",
+        "exact temporal stress divergence equals -Y_t Euler",
+        "removing tangential pressure or momentum source breaks conservation",
+        "source Noether antecedent not assumed"
+      ]
     }
   ],
-  "proof_scope": "Bianchi dependencies hold conditional on original matter Euler/Noether source conservation and smooth Einstein-matter fields. Frozen symbol alone not physical PDE illposedness or instability.",
+  "proof_scope": "Bianchi dependencies hold conditional on original matter Euler/Noether source conservation and smooth Einstein-matter fields. Frozen symbol alone not physical PDE illposedness or instability. The ORIGINAL radial sigma-model explicitly supplies both stress divergences as -Y_mu Euler, so its on-shell stress satisfies the Bianchi antecedent. Neither identity proves smooth evolution.",
   "acceptance": {
     "full_aggregate": false,
     "literal_committed_source_replay": false,
@@ -43,6 +55,6 @@
     "physical_source_to_receiver": false,
     "CI": false
   },
-  "declared_negative_controls": 32,
+  "declared_negative_controls": 34,
   "physical_obligations_open": 36
 }
