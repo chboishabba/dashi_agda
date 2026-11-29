@@ -36,7 +36,7 @@ class NativeCampaignFailClosed(unittest.TestCase):
             sorted(k for k in campaign.BRANCHES),
             ["BSD_HODGE", "NS", "PNP", "RH", "YM"])
         self.assertEqual(sum(len(paths) for _, paths in
-                             campaign.ROOTS.values()), 86)
+                             campaign.ROOTS.values()), 87)
 
     def run_campaign(self, extra_pins):
         with tempfile.TemporaryDirectory() as tmp:
@@ -99,9 +99,9 @@ class NativeCampaignFailClosed(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIsNone(data)
 
-    def test_exact_eighty_six_native_roots_plus_rh(self):
+    def test_exact_eighty_seven_native_roots_plus_rh(self):
         campaign = load_runner()
-        self.assertEqual(sum(len(v[1]) for v in campaign.ROOTS.values()), 86)
+        self.assertEqual(sum(len(v[1]) for v in campaign.ROOTS.values()), 87)
         self.assertIn("Clay68NativeAcceptanceV1",
                       inspect.getsource(campaign))
 
@@ -202,7 +202,7 @@ class NativeCampaignFailClosed(unittest.TestCase):
         runner = load_runner()
         self.assertEqual(
             sum(len(paths) for _, paths in runner.ROOTS.values()) + 1,
-            87)
+            88)
         source = SCRIPT.read_text(encoding="utf8")
         self.assertIn(
             'sum(len(owner_paths) for _, owner_paths in ROOTS.values()) + 1',
