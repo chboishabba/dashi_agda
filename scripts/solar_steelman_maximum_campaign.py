@@ -35,10 +35,11 @@ def load(path,upstream,src):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('stage',choices=['seven','metric','mediator','static','inverse','preflight','nonlinear','tangent','block','assemble','delay','delay-run','span','span-full','delay-tangent','delay-action','reciprocal','history-block','history-assemble','history-leaf','static-leaf','history-bounds','history-certify','history-cert-assemble','history-exact-leaf','history-contract','history-local-growth'])
+    p.add_argument('stage',choices=['seven','metric','mediator','static','inverse','preflight','nonlinear','tangent','block','assemble','delay','delay-run','span','span-full','delay-tangent','delay-action','reciprocal','history-block','history-assemble','history-leaf','static-leaf','history-bounds','history-certify','history-cert-assemble','history-exact-leaf','history-contract','history-local-growth','history-matrix-piece','history-matrix-assemble'])
     p.add_argument('--work',required=True);p.add_argument('--tol',type=float,default=1e-7)
     p.add_argument('--perturb',type=float,default=0.);p.add_argument('--periods',type=int,default=1)
     p.add_argument('--start',type=int);p.add_argument('--stop',type=int);p.add_argument('--delay',type=float,default=.01)
+    p.add_argument('--lo');p.add_argument('--hi');p.add_argument('--cell',type=int)
     p.add_argument('--slab-limit',type=int,default=1)
     p.add_argument('--local-growth',action='store_true')
     p.add_argument('--power',type=int,default=2)
@@ -82,6 +83,30 @@ def main():
         z=ambient_bounds(m,a)
         save(work/'history_bounds.pkl',z,up,src)
         print('conditional ambient coefficient bounds', {k:float(v) for k,v in z.items()},flush=True)
+    elif x.stage in ('history-matrix-piece','history-matrix-assemble'):
+        import sympy as S
+        from solar_steelman_history_coefficient_partition import piece,assemble
+        if x.lo is None or x.hi is None:raise ValueError('exact --lo and --hi rationals required')
+        lo,hi=map(S.Rational,(x.lo,x.hi))
+        if not 0<=lo<hi:raise ValueError('invalid exact slab')
+        tag=hashlib.sha256(f'{lo}|{hi}|{x.degree}'.encode()).hexdigest()[:20]
+        prefix=f'coeff_{tag}'
+        def filename(cell):return work/f'{prefix}_cell{cell:+03d}.pkl'
+        def deps(cell):return dict(up,lo=str(lo),hi=str(hi),degree=x.degree,cell=cell)
+        if x.stage=='history-matrix-piece':
+            cell=-1 if x.cell is None else x.cell
+            if cell < -1 or cell>=len(a['models']):raise ValueError('invalid cell index')
+            z=piece(m,a,lo,hi,x.degree,cell)
+            save(filename(cell),z,deps(cell),src)
+            print('PASS conditional rational coefficient cell',cell,'of',len(a['models']),flush=True)
+        else:
+            records={cell:load(filename(cell),deps(cell),src)
+                     for cell in range(-1,len(a['models']))}
+            z=assemble(records,len(a['models']))
+            manifests={str(cell):sha(filename(cell)) for cell in records}
+            save(work/f'{prefix}_aggregate.pkl',z,dict(up,lo=str(lo),hi=str(hi),
+                 degree=x.degree,parts=manifests),src)
+            print('PASS four-operator complete coefficient partition; conditional on input coefficient law',flush=True)
     elif x.stage=='history-local-growth':
         from solar_steelman_history_local_growth import construct
         prefix=f'H_{x.delay:.12g}_{x.knots}_{x.tol:.12g}'
