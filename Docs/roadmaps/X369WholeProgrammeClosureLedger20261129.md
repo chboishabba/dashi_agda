@@ -658,3 +658,6 @@ written, regression/native execution unrun; local assets and GPU acceptance
 remaining. Native uninterrupted parity, larger budget, resonator training
 and horizon extension remain distinct; no quality promotion. Original
 registered research campaigns unchanged; mathematical endpoints parallel.
+
+### CURRENT P0: recovered DASHI/LILA language network and sustained use
+User disposition: use our improved geometric learner first; efficiency working hypothesis, original LILA reference/control not a prerequisite run. Reopened historical language candidate/repair/R4 owners vs arithmetic grokking checkpoints. Leech #5 receipt-bound warm recovery (repaired C2 and optional actual fitted R4), step-zero baseline, bounded advance and aligned curve export. Historical weight-only recovery not exact optimizer resume; new P0 checkpoints support within-horizon continuation. No local checkpoint or native acceptance; source regression unrun. Fixed horizon extension and retention remain. Next native smoke on own actual recovered model, repair actual failures; W0-W7 research parallel. See P0 runbook.
