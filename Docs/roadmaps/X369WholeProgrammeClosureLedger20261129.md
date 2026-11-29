@@ -500,3 +500,36 @@ source-specific closure unchanged. Five new test modules source-written
 and unrun; actual local corpus/checkpoints/prover sandbox and GPU
 unavailable. No new formal kernel or native acceptance. See Leech
 runbook for interfaces. Existing original registration unchanged.
+
+
+### Ordinary corpus R4 architecture and route-causal continuation
+
+Leech #5 a7a0db5 reuses original zero-score C2/C3/q-gated mixed
+residual transplant, native R4 and F3 route probe owners, original
+HistoryOrbitMoE and matched displacement controls. New ordinary_r4
+runner 52bf6f6/8faf77f/cc078a1 uses real pinned guarded independent
+C2 source; exact same-device initial logits, hidden and histories,
+frozen inherited parameters, equal 2*d residual scores per layer,
+identical seeded ordinary token draws, immutable delta/optimizer
+checkpoint and recurrent resume witness. Nine trajectories under
+new scheduler b4d2fe8, <=90s child deadline, development only, no
+original R1/F3/F4/F5 or mod3 registration changes. Summary 929cf98
+reconciles fixed draws, token budgets, paired row CE and cost.
+This is genuine route-feature architecture comparison, not full
+C3^2 or E8/Leech architecture acceptance.
+
+New ordinary_r4_causal e0d8120 uses existing route-only probe hook:
+same baseline x,h local coherent shift versus mixed/random matched
+activation nuisance, actual route and weight comparison, then
+separate selected-layer full language rollout to measure CE and
+occupancy. Later histories may differ. Exact F3 feature metric is
+not assumed for composite R4 score; no semantic task action or
+causal grokking proof. Four regression modules written, unrun.
+Remaining exact welds: composite route metric or separating
+counterexample, same-history fixed route/weight versus reroute
+language execution, independent learned action, true C3^2/E8
+capacity and initial-function controls, cross-task transfer and
+general Lean/Agda proof verification; W5/W6 unchanged independent
+source lanes. Actual local donors/corpora/GPU unavailable; no new
+kernel or empirical acceptance. See Leech runbook; continue before
+operator handoff.
