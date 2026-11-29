@@ -2,6 +2,16 @@
 
 Scope: the three lanes in the current audit. No PNP change; do not alter NS/Hodge ownership or scope. This supersedes stale missing-constructor descriptions, not independent mathematical obligations. Use source bodies, preserve original objects and signed residuals, discharge from the terminal backward, and do not substitute a new assumption record for an inhabitant.
 
+## 29 November — source geometry correction and inert Euler factor
+
+YM #1557 863bbf4529ef6c8f5726ef7d02d53e6cd5278b2d: the variable W1 pair/spectator decoder previously concatenated into the canonical site-major axis-minor vector. This is a finite algebraic pairing, NOT yet literal R445 straight-path geometry: the first two canonical side-four bonds have distinct axes. The new YMClayR445VariableDyadicBondSlotExact.agda uses the actual M*2 block/unblock bijection, with an axial phase and three transverse bits, two selected slots and fourteen residual slots. Full label inverse, coverage, distinctness, cardinality and vector inverse proofs written. Slot zero is identified with the native block origin. Remaining: slot-one native successor, wrap endpoint, actual Haar permutation and sorted density/observable attachment at every stage of the existing real telescope. Do not label the preceding conditional covariance proof as a physical path RG result until this weld passes. Literal CMP98 Q and historical constrained measure, uniform bounds and continuum remain independent.
+
+BSD #124 9c910e9d1bb811cf109f077a74b8e4e5f8f21c4d: existing split-prime first coefficients and p=2 are reused. Inert norm descent divides BOTH original coordinates by p using nonsquare(-1) mod p; writes axis uniqueness at every even power, actual signed Jacobi coefficient (-p)^k there, odd-power vanishing, and inert Euler recurrence. Moved support lemma before its first consumer to fix a forward reference. Source-written pending kernel. Remaining J3 split-prime higher powers and coprime multiplicativity, and J0 formal triple product. Do not report all-prime recurrence as established or all-coefficient identification as complete.
+
+RH #121 unchanged at 8d026b2e8623119d2ccc39d7e9fdaf9a005a6006. No new native admission; no redundant adapter. No CI or new PNP work.
+
+---
+
 ## 29 November — real residual telescope and central Mellin continuation
 
 YM #1557: commits c65e881dcc7198f3048cbc75c3d0b6570a3e400b and 3b1d8e3117779bbfcdfb385051466e79a106ac2f implement the positive-fibre conditional covariance identity, adjacent chart normalizer and marked moment identification, recursively transported conditional means, signed residual telescope and absolute envelope on the actual variable Wilson effective trajectory. Source-written, conditional on existing Haar, inverse and real authorities. Remaining: measurable integration class, truncated zero-mass sectors, literal CMP98 Q and historical measure/Equation171, uniform physical rate and continuum. No fresh native acceptance.
