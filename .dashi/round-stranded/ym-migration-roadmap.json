@@ -111,6 +111,8 @@
     "direct_historical_import_edges": 1059,
     "external_proof_cone_item_count": 4,
     "historical_files_on_disk": 674,
+    "historical_modules_with_concrete_reverse_consumers_only": 195,
+    "historical_modules_with_direct_nonhistorical_importers": 479,
     "historical_modules_with_live_consumers": 674,
     "ledger_context_repair_rows": 391,
     "ledger_mapping_incomplete_rows": 668,

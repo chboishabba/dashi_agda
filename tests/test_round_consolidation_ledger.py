@@ -214,6 +214,8 @@ def test_migration_roadmap_separates_filesystem_count_from_semantic_queue():
         (base / "ym-consolidation-ledger.json").read_text()
     )["historical_module_count"]
     assert snapshot["historical_files_on_disk"] > snapshot["source_bundles"]
+    assert snapshot["historical_modules_with_direct_nonhistorical_importers"] == 479
+    assert snapshot["historical_modules_with_concrete_reverse_consumers_only"] == 195
     assert snapshot["live_declaration_uses"] == 12
     assert snapshot["source_bundles"] == 4
     assert snapshot["source_bearing_declarations"] == 6

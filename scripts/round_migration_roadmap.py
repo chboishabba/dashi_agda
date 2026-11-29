@@ -58,6 +58,15 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
         bool(row.get("reverse_cone_nonhistorical_consumers"))
         for row in ledger.get("modules", [])
     )
+    direct_nonhistorical_modules = sum(
+        bool(row.get("nonhistorical_importers"))
+        for row in ledger.get("modules", [])
+    )
+    concrete_reverse_only_modules = sum(
+        not row.get("nonhistorical_importers")
+        and bool(row.get("reverse_cone_nonhistorical_consumers"))
+        for row in ledger.get("modules", [])
+    )
     # The candidate report is package-derived and can retain historical
     # classifications after source files have been removed.  Deletion gates
     # must use the current ledger/source graph instead: a module is currently
@@ -101,6 +110,8 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
         "current_snapshot": {
             "historical_files_on_disk": ledger.get("historical_module_count", 0),
             "historical_modules_with_live_consumers": live_historical_modules,
+            "historical_modules_with_direct_nonhistorical_importers": direct_nonhistorical_modules,
+            "historical_modules_with_concrete_reverse_consumers_only": concrete_reverse_only_modules,
             "live_consumers": plan.get("consumer_count", 0),
             "direct_historical_import_edges": plan.get("direct_historical_import_edge_count", 0),
             "current_source_plan_is_fresh": True,
@@ -296,7 +307,9 @@ def markdown(report: dict) -> str:
         "The historical-file count is a filesystem/reachability count, not a count of missing proofs. The semantic queue is the live declaration and bundle count.",
         "",
         f"- Historical files on disk: **{snap['historical_files_on_disk']}**",
-        f"- Live consumers: **{snap['live_consumers']}**",
+        f"- Live consumer modules: **{snap['live_consumers']}**",
+        f"- Historical modules with direct nonhistorical importers: **{snap['historical_modules_with_direct_nonhistorical_importers']}**",
+        f"- Historical modules with concrete reverse consumers only: **{snap['historical_modules_with_concrete_reverse_consumers_only']}**",
         f"- Candidate live declaration uses: **{snap['candidate_live_declaration_uses']}**",
         f"- Of those, source-bearing: **{snap['candidate_source_bearing_live_declarations']}**; metadata/status: **{snap['candidate_metadata_live_declarations']}**",
         f"- Mapping-incomplete import edges: **{snap['mapping_incomplete_import_edges']}**, covering **{snap['mapping_incomplete_unique_declarations']}** unique declaration names",
