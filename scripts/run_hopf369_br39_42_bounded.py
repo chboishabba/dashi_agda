@@ -317,6 +317,20 @@ PARTS["terminal"] += [
  ("BR317.exact","check_hopf369_br317_exact_projection_lemma.py",())
 ]
 
+PARTS["terminal"] += [
+ ("BR318.local5","check_hopf369_br318_local_curl_boundary.py",("--n","5")),
+ ("BR318.local7","check_hopf369_br318_local_curl_boundary.py",("--n","7")),
+ ("BR318.local9","check_hopf369_br318_local_curl_boundary.py",("--n","9")),
+ ("BR318.original7","check_hopf369_br318_local_curl_boundary.py",("--n","7","--mode","original")),
+ ("BR318.original9","check_hopf369_br318_local_curl_boundary.py",("--n","9","--mode","original")),
+ ("BR319.harmonic3","check_hopf369_br319_harmonic_cokernel.py",("--n","3")),
+ ("BR319.harmonic4","check_hopf369_br319_harmonic_cokernel.py",("--n","4")),
+ ("BR319.harmonic5","check_hopf369_br319_harmonic_cokernel.py",("--n","5")),
+ ("BR320.ports3","check_hopf369_br320_curl_harmonic_split.py",("--n","3")),
+ ("BR320.ports4","check_hopf369_br320_curl_harmonic_split.py",("--n","4")),
+ ("BR320.ports5","check_hopf369_br320_curl_harmonic_split.py",("--n","5"))
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
