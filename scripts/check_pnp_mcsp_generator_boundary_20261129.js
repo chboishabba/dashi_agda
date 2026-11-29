@@ -22,7 +22,7 @@ for(let a=1;a<(1<<N);a++){let degree=31-Math.clz32(a),roots=0;for(let x=0;x<q;x+
 ck(roots<=degree&&signed(D,a)===q*roots,"root-count bias");out.fieldChecks++}}
 // Rational exponent ledger: a=101/100, support-count exponent mu < a/2.
 // Positive slack beats any fixed logarithmic overhead; padding has opposite resource effect.
-for(let mu=1;mu<=99;mu++){let fit=2*mu>101;ck(fit===(mu>=51),"sqrt threshold");let padPreserves=199*mu<=101*mu;ck(!padPreserves,"large lower bound not automatically transferred by equal-length padding");out.exponentChecks+=2}
+for(let mu=1;mu<=99;mu++){let fit=2*mu>101;ck(fit===(mu>=51),"sqrt threshold");let padPreserves=101*996<199*(mu*10);ck(padPreserves===(mu>=51),"padding exponent threshold (mu_L=0.996, mu_S=mu/100)");out.exponentChecks+=2}
 return {status:"PASS",scope:"finite B2 support-trie, exact signed multiset algebra and field root count; no asymptotic PRG or tape lower bound executed",...out}
 }
 if(require.main===module)console.log(JSON.stringify(campaign(),null,2));
