@@ -217,6 +217,8 @@ def test_migration_roadmap_separates_filesystem_count_from_semantic_queue():
     assert snapshot["live_declaration_uses"] == 12
     assert snapshot["source_bundles"] == 4
     assert snapshot["source_bearing_declarations"] == 6
+    assert snapshot["no_live_consumer_cases"] == 0
+    assert snapshot["package_no_live_consumer_cases"] == 646
     assert roadmap["deletion_gate"]["authorized"] is False
 
 

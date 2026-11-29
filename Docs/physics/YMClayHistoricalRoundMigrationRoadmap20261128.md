@@ -12,7 +12,8 @@ The historical-file count is a filesystem/reachability count, not a count of mis
 - Of those, source-bearing: **6**; metadata/status: **6**
 - Mapping-incomplete import edges: **668**, covering **1006** unique declaration names
 - Live module-context cases: **773**
-- No-live-consumer cases: **646**
+- Current source files with no live consumer: **0**
+- Stale package no-live classifications retained for audit: **646**
 - Source bundles tracked: **4** (semantic recipient decisions complete)
 - Source-bearing declarations in those bundles: **6**
 - Bundles still needing recipient review: **3**

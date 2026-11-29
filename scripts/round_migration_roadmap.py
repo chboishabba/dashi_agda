@@ -58,6 +58,18 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
         bool(row.get("reverse_cone_nonhistorical_consumers"))
         for row in ledger.get("modules", [])
     )
+    # The candidate report is package-derived and can retain historical
+    # classifications after source files have been removed.  Deletion gates
+    # must use the current ledger/source graph instead: a module is currently
+    # orphaned only when it has no direct nonhistorical importer and no
+    # nonhistorical reverse-cone consumer (including umbrella consumers).
+    current_source_zero_consumer_modules = sum(
+        not row.get("nonhistorical_importers")
+        and not row.get("reverse_cone_nonhistorical_consumers")
+        and not row.get("reverse_cone_umbrella_consumers")
+        for row in ledger.get("modules", [])
+    )
+    package_no_live_consumer_cases = relevance.get("no-live-consumer", 0)
     proof_item_ids = {
         "walsh-spectral-identity",
         "trace-p2-safe-boundary",
@@ -96,7 +108,8 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
             "ledger_context_repair_rows": plan.get("status_counts", {}).get("unused-import-remove-or-recheck", 0),
             "live_declaration_uses": live_declaration_count,
             "live_module_context_cases": relevance.get("live-module-context", 0),
-            "no_live_consumer_cases": relevance.get("no-live-consumer", 0),
+            "no_live_consumer_cases": current_source_zero_consumer_modules,
+            "package_no_live_consumer_cases": package_no_live_consumer_cases,
             "source_bundles": source_bundles,
             "source_bearing_declarations": source_declarations,
             "shared_structural_bundles": structural_bundles,
@@ -168,9 +181,9 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
             {
                 "id": "open-deletion-gates",
                 "status": "automatable-after-rewiring",
-                "scope": f"{relevance.get('no-live-consumer', 0)} no-live-consumer cases",
+                "scope": f"{current_source_zero_consumer_modules} current source zero-consumer files ({package_no_live_consumer_cases} stale package classifications retained for audit)",
                 "action": "confirm zero current source importers, zero reverse consumers, and verified replacement before deletion",
-                "evidence": ".dashi/round-stranded/ym-migration-plan.json plus a fresh source scan",
+                "evidence": ".dashi/round-stranded/ym-consolidation-ledger.json plus a fresh source scan; package classifications are audit evidence only",
             },
         ],
         "deletion_gate": {
@@ -288,7 +301,8 @@ def markdown(report: dict) -> str:
         f"- Of those, source-bearing: **{snap['candidate_source_bearing_live_declarations']}**; metadata/status: **{snap['candidate_metadata_live_declarations']}**",
         f"- Mapping-incomplete import edges: **{snap['mapping_incomplete_import_edges']}**, covering **{snap['mapping_incomplete_unique_declarations']}** unique declaration names",
         f"- Live module-context cases: **{snap['live_module_context_cases']}**",
-        f"- No-live-consumer cases: **{snap['no_live_consumer_cases']}**",
+        f"- Current source files with no live consumer: **{snap['no_live_consumer_cases']}**",
+        f"- Stale package no-live classifications retained for audit: **{snap['package_no_live_consumer_cases']}**",
         f"- Source bundles tracked: **{snap['source_bundles']}** (semantic recipient decisions complete)",
         f"- Source-bearing declarations in those bundles: **{snap['source_bearing_declarations']}**",
         f"- Bundles still needing recipient review: **{snap['recipient_review_bundles']}**",

@@ -126,7 +126,8 @@
       "migration-ready": 0,
       "proof-cone-external": 0
     },
-    "no_live_consumer_cases": 646,
+    "no_live_consumer_cases": 0,
+    "package_no_live_consumer_cases": 646,
     "recipient_review_bundles": 3,
     "reconciliation_action_counts": {
       "bookkeeping-context": 475,
@@ -223,9 +224,9 @@
     },
     {
       "action": "confirm zero current source importers, zero reverse consumers, and verified replacement before deletion",
-      "evidence": ".dashi/round-stranded/ym-migration-plan.json plus a fresh source scan",
+      "evidence": ".dashi/round-stranded/ym-consolidation-ledger.json plus a fresh source scan; package classifications are audit evidence only",
       "id": "open-deletion-gates",
-      "scope": "646 no-live-consumer cases",
+      "scope": "0 current source zero-consumer files (646 stale package classifications retained for audit)",
       "status": "automatable-after-rewiring"
     }
   ],
