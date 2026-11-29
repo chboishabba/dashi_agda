@@ -43,7 +43,7 @@
       "state": "deletion-ready"
     }
   ],
-  "historical_module_count": 676,
+  "historical_module_count": 674,
   "purpose": "fail-closed whole-lifecycle Round migration control surface",
   "reconciliation_action_counts": {
     "bookkeeping-context": 475,

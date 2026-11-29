@@ -6,7 +6,7 @@
 
 The historical-file count is a filesystem/reachability count, not a count of missing proofs. The semantic queue is the live declaration and bundle count.
 
-- Historical files on disk: **676**
+- Historical files on disk: **674**
 - Live consumers: **241**
 - Candidate live declaration uses: **12**
 - Of those, source-bearing: **6**; metadata/status: **6**
