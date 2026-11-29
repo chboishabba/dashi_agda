@@ -1,0 +1,16 @@
+{
+  "agda_invoked": true,
+  "checked_at": "2026-11-29T05:49:33.463671+00:00",
+  "classification": "external-proof-cone",
+  "deletion_authorized": false,
+  "failure_class": "unsafe-import-boundary",
+  "first_diagnostic": "/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/BalabanA2RationalSensitivityToRealContractionRound104Exact.agda:19.1-20.50: error: [CoInfectiveImport] Importing module DASHI.Foundations.RealAnalysisAxioms not using the",
+  "log": ".dashi/round-stranded/ym-migration-repair-sync-v2-20261129.log",
+  "log_sha256": "cc2eccbdb49f5a98e5cf2c782f1ac9cea490ad45c6e9efdea8508a950ff36761",
+  "migration_action": "retain-repair-and-adjudicate-boundary",
+  "purpose": "normalized sanctioned Agda migration receipt",
+  "schema_version": 1,
+  "source_sha256": "b4e1a709bb8d785c5103045123f9397e07af963ef04c7af99fa80187785133d9",
+  "target": "DASHI/Physics/YangMills/BalabanCMP122Equation171FiniteConstrainedRealizationExact.agda",
+  "worker": "dashi-agda-worker-2"
+}

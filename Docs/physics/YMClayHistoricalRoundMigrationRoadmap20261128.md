@@ -6,25 +6,46 @@
 
 The historical-file count is a filesystem/reachability count, not a count of missing proofs. The semantic queue is the live declaration and bundle count.
 
-- Historical files on disk: **674**
-- Live consumer modules: **246**
-- Historical modules with direct nonhistorical importers: **479**
-- Historical modules with concrete reverse consumers only: **194**
+- Historical files on disk: **332**
+- Live consumer modules: **227**
+- Historical modules with direct nonhistorical importers: **204**
+- Historical modules with concrete reverse consumers only: **128**
 - Candidate live declaration uses: **12**
 - Of those, source-bearing: **6**; metadata/status: **6**
-- Mapping-incomplete import edges: **662**, covering **970** unique declaration names
+- Mapping-incomplete import edges: **653**, covering **971** unique declaration names
 - Live module-context cases: **773**
-- Current source files with no live consumer: **1**
+- Current source files with no live consumer: **0**
 - Stale package no-live classifications retained for audit: **646**
 - Source bundles tracked: **4** (semantic recipient decisions complete)
 - Source-bearing declarations in those bundles: **6**
+- Exact terminal mappings promoted by evidence: **3**
 - Bundles still needing recipient review: **3**
-- Reconciliation actions: **{'bookkeeping-context': 469, 'confirmed-bundle-migration': 6, 'context-probe-required': 486, 'metadata-status-use': 6, 'shared-bundle-migration': 154}**
-- Reconciliation declaration actions: **{'metadata-status-use': 102, 'shared-structural-bundle': 425, 'unresolved-semantic-mapping': 1303}**
-- Reconciliation unique declaration actions: **{'metadata-status-use': 86, 'shared-structural-bundle': 149, 'unresolved-semantic-mapping': 735}**
-- Migration queues: **{'bookkeeping-context': 469, 'mechanical-repair': 486, 'migration': 193, 'migration-ready': 0, 'proof-cone-external': 0}**
-- External proof-cone items (nonblocking): **4**
-- Deletion authorized: **false**
+- Reconciliation actions: **{'bookkeeping-context': 455, 'confirmed-bundle-migration': 6, 'external-proof-cone': 7, 'metadata-status-use': 6, 'shared-bundle-migration': 154}**
+- Reconciliation declaration actions: **{'metadata-status-use': 101, 'shared-structural-bundle': 424, 'unresolved-semantic-mapping': 1294}**
+- Reconciliation unique declaration actions: **{'metadata-status-use': 86, 'shared-structural-bundle': 149, 'unresolved-semantic-mapping': 736}**
+- Migration queues: **{'bookkeeping-context': 455, 'mechanical-repair': 0, 'migration': 192, 'migration-ready': 0, 'proof-cone-external': 7}**
+- Import edges guarded against blind removal: **647**
+- Blind textual-removal candidates blocked by context guards: **1**
+- Last static context-safe removal batch: **0** imports across **0** files (checkpointed)
+- Context hazards after static filtering: **{'exported-instances': 17, 'module-alias-scope': 645, 'opened-namespace': 1}**
+- Symbol-owner discovery: **{'exact-ambiguous': 2, 'no-symbol-match': 992, 'same-name-ambiguous': 606, 'same-name-unique': 217, 'text-exact-unique': 2}**; unique owner candidates: **219**; text-exact: **2**; ambiguous: **606**
+- Mechanical owner-consensus actions: **{'mapping-required': 650, 'owner-consensus-review': 3}**; module-substitution candidates requiring post-rewrite LSP verification: **0**
+- Checkpointed consensus rewrites: **12** applied / **0** rolled back from **0** candidates
+- Shared-bundle owner scan: **{'no-current-owner': 4}**; no recipient assignment is authorized from this scan
+- Removal guard classes: **{'probe-required': 647, 'static-context-safe': 7}**
+- Static context hazards: **{'aggregation-or-validation-surface': 14, 'exported-instances': 17, 'module-alias-scope': 645, 'no-using-clause': 654, 'opened-namespace': 1, 'public-reexports': 2}**
+- Context-evidence cache: **.dashi/round-stranded/ym-context-evidence-cache.json** (reused: **False**)
+- Structural preflight: **{'clean': 63, 'fix-queued': 164}**; queued diagnostics: **164**; actionable after stale-index filtering: **0**; applied machine-safe fixes: **0**
+- Deduplicated repair queue: **10** groups / **0** semantic occurrences / **0** exact edits / **164** stale diagnostics discarded
+- Canonical rewrite plan: **0** ready / **0** review-only
+- Canonical rewrite rows deferred: **654** (**{'mapping-incomplete': 653, 'unused-import-remove-or-recheck': 1}**)
+- Context-probe task plan: **227** consumers / **654** import edges
+- Context-probe receipts: **6** total / **0** passing / **6** failing; failure classes: **{'parse-error': 1, 'unknown': 4, 'unsafe-import-boundary': 1}**
+- Ledger-approved deletion candidates: **342**; quarantined this run: **342**
+- Current-source orphan candidates (package evidence reported separately): **342**
+- Closed historical-only orphan islands: **342**; open orphan islands: **0**
+- External proof-cone items (nonblocking): **6**
+- Deletion authorized: **true**
 
 
 ## Completed or attempted
@@ -41,6 +62,8 @@ The historical-file count is a filesystem/reachability count, not a count of mis
 | `r77-historical-wrapper-rewire` | **rewired-verification-blocked** | bounded sanctioned local checks reached pre-existing boundaries: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-202856-DASHI__Physics__YangMills__YangMillsClayGoal1NontrivialityAttachmentRound468Exact.agda.log stops at BalabanOSMassGapClosure parser syntax, and /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261128-202915-DASHI__Physics__YangMills__YangMillsClayGoal1SameHNontrivialityRound439Exact.agda.log stops at the unsafe TopDownConstruction import |
 | `cmp98-pointwise-repair-cone-v20` | **constructively-verified** | sanctioned Colab Agda 2.9.0 check on worker dashi-agda-worker-2 passed; only the pre-existing PatternShadowsConstructor warning remains (receipt: .dashi/round-stranded/ym-repair-pointwise-worker2-v20-20261129.log) |
 | `cmp98-pointwise-repair-cone-v53` | **in-progress-colab-check** | worker-2 receipt /content/ym-repair-pointwise-worker2-v53-20261129.log is actively checking after the latest repairs; no clean result recorded yet |
+| `cmp122-repair-sync-v2` | **verification-blocked-external-boundary** | normalized worker-2 receipt `.dashi/round-stranded/ym-migration-repair-sync-v2-20261129.json` classifies the check as unsafe-import-boundary at the pre-existing BalabanA2RationalSensitivityToRealContractionRound104Exact → DASHI.Foundations.RealAnalysisAxioms boundary; no receiver-repair diagnostic remains |
+| `cmp122-gate4-repair-sync-v2` | **verification-blocked-external-boundary** | normalized worker-2 receipt `.dashi/round-stranded/ym-migration-repair-gate4-v2-20261129.json` classifies the check as unsafe-import-boundary at the pre-existing BalabanFederbushRationalMatrixRealImageRound208Exact → DASHI.Foundations.RealAnalysisAxioms boundary; no receiver-repair diagnostic remains |
 
 ## Remaining steps
 
@@ -51,7 +74,7 @@ The historical-file count is a filesystem/reachability count, not a count of mis
 | `resolve-shared-structural-bundles` | **recipient-review-required** | select an existing non-Round owner only after import-cycle and dependent-projection analysis; preserve status surfaces without theorem remapping |
 | `rewire-live-consumers` | **semantic-actions-complete-verification-blocked** | replace historical references and imports while preserving local type/import closure |
 | `verify-affected-cones` | **migration-gated-by-linked-cones** | run the sanctioned Agda entrypoint and retain receipts; classify unrelated canonical failures as external |
-| `reclassify-context-cases` | **automatable** | rescan implicit, instance, module, and operator dependencies; remove only verified unused imports |
+| `reclassify-context-cases` | **complete** | rescan implicit, instance, module, and operator dependencies; remove only verified unused imports |
 | `reconcile-generated-actions` | **complete** | consume the existing JSON reports and separate migration-ready, mechanical-repair, and external proof-cone queues |
 | `open-deletion-gates` | **automatable-after-rewiring** | confirm zero current source importers, zero reverse consumers, and verified replacement before deletion |
 

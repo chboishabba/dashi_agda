@@ -145,3 +145,40 @@ The classification is scope-based: a `Round###` or `R###` module present in the
 historical ledger remains migration scope even when its family is CMP98. The
 repair planner at `scripts/round_migration_repair.py` emits hash-bound dry-run
 patches and never authorizes proof search or deletion.
+
+## Automation contract
+
+The migration driver is the single mechanical lifecycle entrypoint:
+
+```text
+inventory → static context preflight → exact mapping promotion
+  → hash-bound repair/probe application → canonical rewrite plan
+  → fresh reverse-consumer scan → deletion verification manifest
+```
+
+`round_migration_driver.py --auto` runs the static and hash-bound stages without
+waiting on the LSP. The LSP preflight remains available as an explicit bounded
+stage with `--preflight --preflight-timeout-seconds N`; a slow or hung editor
+diagnostic is recorded and cannot stall the migration lifecycle.
+
+Static analysis automatically detects opened namespaces, public re-exports,
+operators, instances, aliases, nested modules, and transitive module context.
+Textual absence therefore never authorizes import removal. The driver may apply
+only source-hash-bound repairs, exact terminal mappings, and Agda receipts
+produced by the sanctioned checker. All other rows remain explicitly queued as
+`mechanical-repair`, `shared-bundle-migration`, or `proof-cone-external`.
+
+Historical files are not deleted merely because the ledger calls them orphaned.
+`round_migration_delete.py` additionally requires a fresh JSON verification
+manifest listing each module whose affected cone passed the sanctioned Agda
+check. `--apply` moves only those verified files to a recoverable quarantine;
+it never performs an irreversible purge. The absence of that manifest is a
+valid, expected fail-closed state and is recorded in
+`.dashi/round-stranded/ym-migration-deletion-plan.json`.
+
+The same report now separates `source_orphans` from ledger-approved deletion
+rows. A source orphan has no current nonhistorical importer, reverse consumer,
+or umbrella consumer; stale package evidence is reported beside it rather than
+being confused with a live dependency. These rows are still blocked until the
+verification manifest names them, but they are now an explicit automated
+quarantine queue rather than an unexplained zero-candidate result.

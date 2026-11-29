@@ -1,3 +1,43 @@
+# 2026-11-29 YM historical-R migration automation
+
+- Tightened static import analysis to follow only public transitive exports,
+  collect recursive public-exported names, recognize actual underscore-delimited
+  Agda operators, and classify pure import-only umbrellas without false hidden
+  context hazards.
+- Added checkpointed static-safe import removal, explicit current-source orphan
+  reporting, and a recoverable deletion verification gate. The graph now reports
+  654 historical import edges, one genuine unused-import context blocker, and
+  342 source-orphan candidates rather than conflating these with missing proofs.
+- Added per-target timeout handling to the virtual-environment LSP preflight;
+  broad LSP checks are explicit and cannot stall the default migration run.
+- Focused migration tests pass 52/52. No Agda kernel check was invoked in this
+  static automation tranche.
+- Added the cached repository-wide symbol-owner index. It separates 229 unique
+  same-name owner candidates from 606 ambiguous matches and 992 names with no
+  canonical same-name owner; generated/cache shadow trees are excluded. Two of
+  the unique candidates have identical normalized declaration blocks. It still
+  never writes mappings from name similarity alone.
+- Added the checkpointed consensus-rewrite loop. It baseline-checks complete
+  unique-owner substitutions, rewrites one import at a time, reruns the LSP,
+  and rolls back failures. Twelve substitutions passed, including three whose
+  unchanged external diagnostics were preserved; no candidate remains in the
+  current symbol index.
+- Ran a fresh bounded LSP sweep over 227 consumers: 63 clean and 164 queued
+  diagnostics. Source-location validation classified all 164 as stale-index
+  evidence, leaving zero actionable repair edits.
+- Fixed Python 3.13 timeout-byte handling in `round_context_probe.py`; worker 2
+  then ran both exact remaining probes with Agda 2.9. H3 reached a parse error
+  and Real-B reached an unsafe-import boundary. Both receipts were merged
+  without applying removals.
+- The lifecycle now consumes those failure classes as external proof-cone
+  states, so they remain verification blockers without being counted as
+  migration repair work.
+- Reconciliation now places all seven failed worker receipts in the external
+  proof-cone queue; mechanical-repair queue count is zero.
+- Added the shared-bundle owner scan; all four unresolved structural
+  declarations have `no-current-owner` evidence, so recipient assignment is
+  correctly left gated.
+
 # 2026-10-29 RH/Feynman TOE normalization
 
 # 2026-11-23 Semantic naming migration

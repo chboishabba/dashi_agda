@@ -22,9 +22,21 @@ def _hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _run(binary: Path, root: Path, target: str) -> dict:
+def _run(binary: Path, root: Path, target: str, timeout_seconds: float) -> dict:
     command = [str(binary), "next-error", target, "--root", str(root), "--require-fix", "--json"]
-    result = subprocess.run(command, cwd=root, capture_output=True, text=True, check=False)
+    try:
+        result = subprocess.run(
+            command, cwd=root, capture_output=True, text=True, check=False,
+            timeout=timeout_seconds,
+        )
+    except subprocess.TimeoutExpired as exc:
+        return {
+            "status": "preflight-timeout",
+            "timeout_seconds": timeout_seconds,
+            "stdout": exc.stdout or "",
+            "stderr": exc.stderr or "",
+            "returncode": None,
+        }
     try:
         payload = json.loads(result.stdout)
     except json.JSONDecodeError:
@@ -39,7 +51,7 @@ def _targets(root: Path, plan: dict) -> list[str]:
 
 def run(root: Path, plan: dict, binary: Path, checkpoint_dir: Path,
         apply_machine_safe: bool, max_targets: int = 0,
-        max_fixes_per_target: int = 8) -> dict:
+        max_fixes_per_target: int = 8, timeout_seconds: float = 30.0) -> dict:
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     targets = _targets(root, plan)
     if max_targets:
@@ -53,8 +65,11 @@ def run(root: Path, plan: dict, binary: Path, checkpoint_dir: Path,
             reports.append(target_report)
             continue
         for _ in range(max_fixes_per_target + 1):
-            payload = _run(binary, root, target)
+            payload = _run(binary, root, target, timeout_seconds)
             target_report["checks"].append(payload)
+            if payload.get("status") == "preflight-timeout":
+                target_report["status"] = "preflight-timeout"
+                break
             diagnostic = payload.get("diagnostic")
             if not diagnostic:
                 target_report["status"] = payload.get("status", "clean")
@@ -76,7 +91,20 @@ def run(root: Path, plan: dict, binary: Path, checkpoint_dir: Path,
                 str(binary), "apply-fix", target, diagnostic["diagnostic_id"],
                 "--fix", str(index), "--root", str(root), "--json",
             ]
-            applied = subprocess.run(command, cwd=root, capture_output=True, text=True, check=False)
+            try:
+                applied = subprocess.run(
+                    command, cwd=root, capture_output=True, text=True, check=False,
+                    timeout=timeout_seconds,
+                )
+            except subprocess.TimeoutExpired as exc:
+                target_report["status"] = "preflight-apply-timeout"
+                target_report["checks"].append({
+                    "status": "preflight-apply-timeout",
+                    "timeout_seconds": timeout_seconds,
+                    "stdout": exc.stdout or "",
+                    "stderr": exc.stderr or "",
+                })
+                break
             try:
                 applied_payload = json.loads(applied.stdout)
             except json.JSONDecodeError:
@@ -102,6 +130,7 @@ def run(root: Path, plan: dict, binary: Path, checkpoint_dir: Path,
         "purpose": "structural Agda preflight and checkpointed machine-safe migration repairs",
         "target_count": len(targets),
         "apply_machine_safe": apply_machine_safe,
+        "timeout_seconds": timeout_seconds,
         "agda_invoked": False,
         "deletion_authorized": False,
         "reports": reports,
@@ -120,6 +149,8 @@ def main() -> int:
     parser.add_argument("--apply-machine-safe", action="store_true")
     parser.add_argument("--max-targets", type=int, default=0)
     parser.add_argument("--max-fixes-per-target", type=int, default=8)
+    parser.add_argument("--timeout-seconds", type=float, default=30.0,
+                        help="bound each LSP preflight/checkpoint operation")
     args = parser.parse_args()
     root = args.repo_root.resolve()
     binary = args.binary if args.binary.is_absolute() else root / args.binary
@@ -133,6 +164,7 @@ def main() -> int:
         args.apply_machine_safe,
         args.max_targets,
         args.max_fixes_per_target,
+        args.timeout_seconds,
     )
     output = args.output if args.output.is_absolute() else root / args.output
     output.parent.mkdir(parents=True, exist_ok=True)

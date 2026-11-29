@@ -17,7 +17,7 @@ from pathlib import Path
 
 def _probe_summary(probe: dict | None) -> dict[str, str]:
     """Summarize receipts by consumer without treating batch passes as authority."""
-    summary: dict[str, list[str]] = defaultdict(list)
+    summary: dict[str, list[tuple[str, str]]] = defaultdict(list)
     if not probe:
         return {}
     receipts = probe.get("receipts", [])
@@ -26,14 +26,22 @@ def _probe_summary(probe: dict | None) -> dict[str, str]:
     for receipt in receipts:
         consumer = receipt.get("consumer")
         if consumer:
-            summary[consumer].append(receipt.get("status", "unknown"))
+            summary[consumer].append((receipt.get("status", "unknown"),
+                                      receipt.get("failure_class", "unknown")))
     result = {}
     for consumer, statuses in summary.items():
-        result[consumer] = (
-            "batch-probe-pass"
-            if statuses and all(status == "probe-pass" for status in statuses)
-            else "probe-failed-or-incomplete"
-        )
+        if statuses and all(status == "probe-pass" for status, _ in statuses):
+            result[consumer] = "batch-probe-pass"
+        elif statuses and all(
+            status == "probe-fail" and failure in {
+                "parse-error", "unsafe-import-boundary",
+                "checker-infrastructure-or-unclassified",
+            }
+            for status, failure in statuses
+        ):
+            result[consumer] = "external-proof-cone"
+        else:
+            result[consumer] = "probe-failed-or-incomplete"
     return result
 
 
@@ -83,19 +91,30 @@ def build_lifecycle(ledger: dict, plan: dict, probe: dict | None = None,
             {},
         )
         action = reconciliation_row.get("action")
+        context_status = probe_status.get(row["consumer"], "not-probed")
         if status == "unused-import-remove-or-recheck":
-            context_status = probe_status.get(row["consumer"], "not-probed")
-            lifecycle = "context-probed-batch-pass" if action == "probe-removable-batch" or context_status == "batch-probe-pass" else "repair-needed"
+            lifecycle = (
+                "context-probed-batch-pass"
+                if action == "probe-removable-batch" or context_status == "batch-probe-pass"
+                else "external-proof-cone" if context_status == "external-proof-cone"
+                else "repair-needed"
+            )
             repair = ("exact passing import batch is ready for explicit checkpointed application and post-edit verification"
                       if lifecycle == "context-probed-batch-pass" else
+                      "retain the import while the external proof-cone diagnostic is repaired"
+                      if lifecycle == "external-proof-cone" else
                       "run the generated context probe; audit Agda-level instance, module, operator, and implicit context before removing this import")
         elif status == "mapping-incomplete":
             if action == "bookkeeping-context":
                 lifecycle = "bookkeeping-context-classified"
                 repair = "already classified by the candidate/import reports; no declaration mapping or Agda probe is required"
             elif action == "context-probe-required":
-                lifecycle = "repair-needed"
-                repair = "run the generated exact import-batch probe before assigning a canonical declaration mapping"
+                if context_status == "external-proof-cone":
+                    lifecycle = "external-proof-cone"
+                    repair = "retain the historical import; repair the pre-existing external parse/unsafe proof-cone diagnostic before re-probing"
+                else:
+                    lifecycle = "repair-needed"
+                    repair = "run the generated exact import-batch probe before assigning a canonical declaration mapping"
             elif action == "probe-removable-batch":
                 lifecycle = "context-probed-batch-pass"
                 repair = "exact passing import batch is ready for explicit checkpointed application and post-edit verification"

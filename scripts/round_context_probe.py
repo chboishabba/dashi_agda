@@ -30,6 +30,16 @@ AGDA_FAILURE_PATTERNS = (
     ("unsolved-metas", "[UnsolvedMetaVariables]"),
     ("termination", "Termination checking failed"),
 )
+SPLITTABLE_FAILURE_CLASSES = {"unequal-terms", "unsolved-metas", "termination"}
+
+
+def _text(value: str | bytes | None) -> str:
+    """Normalize subprocess output across Python versions and timeout paths."""
+    if value is None:
+        return ""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return value
 
 
 def classify_agda_failure(output: str) -> tuple[str, str | None]:
@@ -56,7 +66,13 @@ def prepare_probe_root(repo_root: Path) -> tuple[tempfile.TemporaryDirectory, Pa
         subprocess.run(["git", "archive", "HEAD"], cwd=repo_root,
                        check=True, stdout=handle)
     with tarfile.open(archive) as handle:
-        handle.extractall(probe_root)
+        # Python 3.14 warns unless extraction is explicitly restricted.  The
+        # archive is produced from this repository, but keeping the safe
+        # extraction mode makes the disposable probe robust on Colab images.
+        try:
+            handle.extractall(probe_root, filter="data")
+        except TypeError:  # Python < 3.12 compatibility
+            handle.extractall(probe_root)
     subprocess.run([
         "rsync", "-a", "--include=*/", "--include=*.agda",
         "--include=*.lagda", "--exclude=*", f"{repo_root}/", f"{probe_root}/",
@@ -84,10 +100,12 @@ def prepare_probe_root(repo_root: Path) -> tuple[tempfile.TemporaryDirectory, Pa
 def run_probe(repo_root: Path, audit: dict, consumer: str, selected_rows: list[dict] | None = None,
               timeout: int = 900, rss_limit: int = 8192,
               prepared_root: Path | None = None) -> dict:
-    rows = selected_rows or [row for row in audit["rows"] if row["consumer"] == consumer]
-    if not rows:
+    audit_rows = [row for row in audit["rows"] if row["consumer"] == consumer]
+    rows = audit_rows if selected_rows is None else selected_rows
+    anchor_rows = rows or audit_rows
+    if not anchor_rows:
         raise ValueError(f"no context-audit rows for consumer: {consumer}")
-    consumer_path = repo_root / rows[0]["consumer_path"]
+    consumer_path = repo_root / anchor_rows[0]["consumer_path"]
     source_sha256 = hashlib.sha256(consumer_path.read_bytes()).hexdigest()
     remove_lines = {row["historical_module"]: row["line"] for row in rows}
 
@@ -97,7 +115,7 @@ def run_probe(repo_root: Path, audit: dict, consumer: str, selected_rows: list[d
     else:
         probe_root = prepared_root
     try:
-        target = probe_root / rows[0]["consumer_path"]
+        target = probe_root / anchor_rows[0]["consumer_path"]
         lines = target.read_text(encoding="utf-8").splitlines(keepends=True)
         removed = []
         for number, line in enumerate(lines, 1):
@@ -132,14 +150,24 @@ def run_probe(repo_root: Path, audit: dict, consumer: str, selected_rows: list[d
             status = "probe-pass" if returncode == 0 else "probe-fail"
         except subprocess.TimeoutExpired as exc:
             os.killpg(process.pid, signal.SIGTERM)
-            stdout, stderr = process.communicate(timeout=30)
+            try:
+                stdout, stderr = process.communicate(timeout=30)
+            except subprocess.TimeoutExpired as cleanup_exc:
+                os.killpg(process.pid, signal.SIGKILL)
+                stdout, stderr = process.communicate()
+                stdout = _text(stdout) + _text(cleanup_exc.stdout)
+                stderr = _text(stderr) + _text(cleanup_exc.stderr)
             returncode = 124
             status = "probe-timeout"
-            stdout = (stdout or "") + (exc.stdout or "")
-            stderr = (stderr or "") + (exc.stderr or "")
+            stdout = _text(stdout) + _text(exc.stdout)
+            stderr = _text(stderr) + _text(exc.stderr)
+        failure_class, first_diagnostic = classify_agda_failure(stdout + stderr)
+        if returncode != 0 and failure_class == "none":
+            failure_class = "checker-infrastructure-or-unclassified"
+            first_diagnostic = (stdout + stderr)[-1000:].strip() or "checker returned nonzero without a recognized diagnostic"
         result = {
             "consumer": consumer,
-            "consumer_path": rows[0]["consumer_path"],
+            "consumer_path": anchor_rows[0]["consumer_path"],
             "removed_historical_modules": [row["historical_module"] for row in rows],
             "removed_imports": [
                 {"historical_module": row["historical_module"], "line": row["line"]}
@@ -154,9 +182,10 @@ def run_probe(repo_root: Path, audit: dict, consumer: str, selected_rows: list[d
             "command": f"DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB={rss_limit} " + " ".join(command),
             "returncode": returncode,
             "status": status,
-            "failure_class": classify_agda_failure(stdout + stderr)[0],
-            "first_diagnostic": classify_agda_failure(stdout + stderr)[1],
+            "failure_class": failure_class,
+            "first_diagnostic": first_diagnostic,
             "authorization": "batch-evidence-only",
+            "probe_kind": "baseline" if not rows else "import-removal-batch",
             "output_tail": (stdout + stderr)[-6000:],
         }
         target.write_text(original_text, encoding="utf-8")
@@ -167,7 +196,8 @@ def run_probe(repo_root: Path, audit: dict, consumer: str, selected_rows: list[d
 
 
 def adaptive_probe(repo_root: Path, audit: dict, consumer: str, rows: list[dict],
-                   timeout: int, max_probes: int, rss_limit: int) -> list[dict]:
+                   timeout: int, max_probes: int, rss_limit: int,
+                   prepared_root: Path | None = None) -> list[dict]:
     """Probe a consumer in batches, splitting failed batches conservatively.
 
     A passing batch is evidence only for that exact edited variant.  A failed
@@ -177,7 +207,11 @@ def adaptive_probe(repo_root: Path, audit: dict, consumer: str, rows: list[dict]
     """
     queue = [rows]
     receipts: list[dict] = []
-    temporary, probe_root = prepare_probe_root(repo_root)
+    temporary = None
+    if prepared_root is None:
+        temporary, probe_root = prepare_probe_root(repo_root)
+    else:
+        probe_root = prepared_root
     try:
       while queue and len(receipts) < max_probes:
         batch = queue.pop(0)
@@ -185,6 +219,25 @@ def adaptive_probe(repo_root: Path, audit: dict, consumer: str, rows: list[dict]
         receipt["batch_index"] = len(receipts)
         receipts.append(receipt)
         if receipt["status"] == "probe-fail" and len(batch) > 1 and len(receipts) < max_probes:
+            failure_class = receipt.get("failure_class")
+            if failure_class not in SPLITTABLE_FAILURE_CLASSES:
+                baseline = run_probe(
+                    repo_root, audit, consumer, selected_rows=[], timeout=timeout,
+                    rss_limit=rss_limit, prepared_root=probe_root,
+                )
+                baseline["batch_index"] = len(receipts)
+                receipts.append(baseline)
+                if baseline["status"] == "probe-fail":
+                    receipts.append({
+                        "consumer": consumer,
+                        "status": "baseline-failure",
+                        "authorization": "none",
+                        "failure_class": baseline.get("failure_class"),
+                        "first_diagnostic": baseline.get("first_diagnostic"),
+                    })
+                    continue
+                # The untouched consumer passes, so this non-splittable
+                # failure was introduced by the batch removal. Isolate it.
             midpoint = len(batch) // 2
             queue.insert(0, batch[midpoint:])
             queue.insert(0, batch[:midpoint])
@@ -197,7 +250,44 @@ def adaptive_probe(repo_root: Path, audit: dict, consumer: str, rows: list[dict]
         })
       return receipts
     finally:
-      temporary.cleanup()
+      if temporary is not None:
+        temporary.cleanup()
+
+
+def build_probe_plan(audit: dict) -> dict:
+    """Emit deterministic context-probe tasks without invoking Agda."""
+    grouped: dict[str, list[dict]] = defaultdict(list)
+    for row in audit.get("rows", []):
+        grouped[row["consumer"]].append(row)
+    tasks = []
+    for consumer, rows in sorted(grouped.items()):
+        imports = [
+            {"historical_module": row["historical_module"], "line": row["line"]}
+            for row in sorted(rows, key=lambda item: (item.get("line", 0), item["historical_module"]))
+        ]
+        batch_key = hashlib.sha256(json.dumps(imports, sort_keys=True).encode("utf-8")).hexdigest()
+        tasks.append({
+            "task_id": batch_key[:16],
+            "consumer": consumer,
+            "consumer_path": rows[0]["consumer_path"],
+            "import_count": len(imports),
+            "imports": imports,
+            "command": (
+                "DASHI_NO_TMUX=1 AGDA_JOBS=1 "
+                f"DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh "
+                f"{rows[0]['consumer_path']}"
+            ),
+            "status": "queued",
+        })
+    return {
+        "schema_version": 1,
+        "purpose": "deterministic Agda context-probe task plan; no checks or edits performed",
+        "consumer_count": len(tasks),
+        "import_edge_count": sum(task["import_count"] for task in tasks),
+        "tasks": tasks,
+        "agda_invoked": False,
+        "deletion_authorized": False,
+    }
 
 
 def apply_probed_batches(repo_root: Path, probe: dict, checkpoint_root: Path) -> list[dict]:
@@ -212,7 +302,14 @@ def apply_probed_batches(repo_root: Path, probe: dict, checkpoint_root: Path) ->
         receipts = [probe["receipt"]]
     by_consumer: dict[str, list[dict]] = defaultdict(list)
     for receipt in receipts:
-        if receipt.get("status") == "probe-pass" and receipt.get("removed_imports") and receipt.get("consumer_path"):
+        if (
+            receipt.get("status") == "probe-pass"
+            and receipt.get("authorization") == "batch-evidence-only"
+            and receipt.get("source_sha256")
+            and receipt.get("removed_imports")
+            and receipt.get("consumer_path")
+            and "scripts/run_agda29_parallel_check.sh" in receipt.get("command", "")
+        ):
             by_consumer[receipt["consumer_path"]].append(receipt)
 
     checkpoint_root.mkdir(parents=True, exist_ok=True)
@@ -280,6 +377,8 @@ def main() -> int:
     parser.add_argument("--all", action="store_true", help="probe every audited consumer")
     parser.add_argument("--adaptive", action="store_true",
                         help="split failed consumer batches to isolate context dependencies")
+    parser.add_argument("--plan-only", action="store_true",
+                        help="emit deterministic consumer/import tasks without invoking Agda")
     parser.add_argument("--max-probes", type=int, default=32,
                         help="maximum Agda invocations per consumer in adaptive mode")
     parser.add_argument("--timeout", type=int, default=900)
@@ -303,6 +402,19 @@ def main() -> int:
         parser.error("pass either a consumer or --all, not both")
     if not args.all and not args.consumer:
         parser.error("a consumer or --all is required")
+    if args.plan_only:
+        if not args.all:
+            parser.error("--plan-only requires --all")
+        result = build_probe_plan(audit)
+        output = root / args.output
+        write_result(output, result)
+        print(json.dumps({
+            "consumer_count": result["consumer_count"],
+            "import_edge_count": result["import_edge_count"],
+            "output": str(output),
+            "agda_invoked": False,
+        }, indent=2))
+        return 0
     if args.all:
         grouped: dict[str, list[dict]] = defaultdict(list)
         for row in audit["rows"]:
@@ -318,31 +430,41 @@ def main() -> int:
                         prior.setdefault(consumer, []).append(receipt)
         receipts = [receipt for consumer in sorted(prior) for receipt in prior[consumer]]
         processed = 0
-        for consumer, rows in sorted(grouped.items()):
-            existing_receipts = prior.get(consumer, [])
-            if existing_receipts and not any(
-                receipt.get("status") == "probe-budget-exhausted"
-                for receipt in existing_receipts
-            ):
-                continue
-            if args.max_consumers and processed >= args.max_consumers:
-                break
-            if existing_receipts:
-                receipts = [receipt for receipt in receipts if receipt.get("consumer") != consumer]
-            if args.adaptive:
-                receipts.extend(adaptive_probe(root, audit, consumer, rows, args.timeout, args.max_probes, args.rss_limit))
-            else:
-                receipts.append(run_probe(root, audit, consumer, rows, args.timeout, args.rss_limit))
-            processed += 1
-            write_result(output, {
-                "schema_version": 2,
-                "purpose": "Agda context probe receipts; batch evidence never authorizes deletion",
-                "consumer_count": len(grouped),
-                "processed_consumer_count": len({receipt.get("consumer") for receipt in receipts if receipt.get("consumer")}),
-                "receipt_count": len(receipts),
-                "receipts": receipts,
-                "deletion_authorized": False,
-            })
+        shared_temporary, shared_root = prepare_probe_root(root)
+        try:
+            for consumer, rows in sorted(grouped.items()):
+                existing_receipts = prior.get(consumer, [])
+                if existing_receipts and not any(
+                    receipt.get("status") == "probe-budget-exhausted"
+                    for receipt in existing_receipts
+                ):
+                    continue
+                if args.max_consumers and processed >= args.max_consumers:
+                    break
+                if existing_receipts:
+                    receipts = [receipt for receipt in receipts if receipt.get("consumer") != consumer]
+                if args.adaptive:
+                    receipts.extend(adaptive_probe(
+                        root, audit, consumer, rows, args.timeout, args.max_probes,
+                        args.rss_limit, prepared_root=shared_root,
+                    ))
+                else:
+                    receipts.append(run_probe(
+                        root, audit, consumer, rows, args.timeout, args.rss_limit,
+                        prepared_root=shared_root,
+                    ))
+                processed += 1
+                write_result(output, {
+                    "schema_version": 2,
+                    "purpose": "Agda context probe receipts; batch evidence never authorizes deletion",
+                    "consumer_count": len(grouped),
+                    "processed_consumer_count": len({receipt.get("consumer") for receipt in receipts if receipt.get("consumer")}),
+                    "receipt_count": len(receipts),
+                    "receipts": receipts,
+                    "deletion_authorized": False,
+                })
+        finally:
+            shared_temporary.cleanup()
         result = {
             "schema_version": 2,
             "purpose": "Agda context probe receipts; batch evidence never authorizes deletion",

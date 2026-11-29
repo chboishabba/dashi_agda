@@ -102,7 +102,13 @@ def validate_mapping(
         target_module, target_name = target_parts
         target_record = index.module_to_record.get(target_module)
         if target_record is None:
-            errors.append(f"{source}: target module does not exist: {target_module}")
+            # Preserve the safety diagnostic even when the historical target
+            # has already been quarantined from the live source tree.
+            target_path = Path(*target_module.split(".")).with_suffix(".agda")
+            if is_historical_round_module(target_module, target_path):
+                errors.append(f"{source}: target must be non-Round canonical module: {target}")
+            else:
+                errors.append(f"{source}: target module does not exist: {target_module}")
         elif is_historical_round_module(target_module, target_record.path):
             errors.append(f"{source}: target must be non-Round canonical module: {target}")
         elif recipients is not None and target_module not in recipients:

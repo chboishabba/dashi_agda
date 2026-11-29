@@ -102,6 +102,8 @@ def _queue_for_action(action: str) -> tuple[str, bool]:
     """
     if action == "probe-removable-batch":
         return "migration-ready", True
+    if action == "external-proof-cone":
+        return "proof-cone-external", False
     if action in {"confirmed-bundle-migration", "metadata-status-use", "semantic-action-confirmed"}:
         return "migration", True
     if action == "context-probe-required":
@@ -113,6 +115,18 @@ def _queue_for_action(action: str) -> tuple[str, bool]:
         # migration.
         return "bookkeeping-context", False
     return "migration", True
+
+
+def _external_probe_failure(receipts: list[dict[str, Any]]) -> bool:
+    """Recognize a completed probe blocked by an unrelated proof-cone error."""
+    return bool(receipts) and all(
+        receipt.get("status") == "probe-fail"
+        and receipt.get("failure_class") in {
+            "parse-error", "unsafe-import-boundary",
+            "checker-infrastructure-or-unclassified",
+        }
+        for receipt in receipts
+    )
 
 
 def build_reconciliation(
@@ -177,7 +191,9 @@ def build_reconciliation(
         key = (consumer, module, source_row.get("line", -1))
         receipts = probe_index.get(key, [])
         passing = [receipt for receipt in receipts if receipt.get("status") == "probe-pass"]
-        if passing:
+        if _external_probe_failure(receipts):
+            action = "external-proof-cone"
+        elif passing:
             action = "probe-removable-batch"
         elif (
             source_row.get("status") == "mapping-incomplete"
@@ -259,7 +275,11 @@ def build_reconciliation(
         if key in known:
             continue
         receipts = probe_index.get(key, [])
-        action = "probe-removable-batch" if any(r.get("status") == "probe-pass" for r in receipts) else "context-probe-required"
+        action = (
+            "external-proof-cone" if _external_probe_failure(receipts)
+            else "probe-removable-batch" if any(r.get("status") == "probe-pass" for r in receipts)
+            else "context-probe-required"
+        )
         queue, blocking = _queue_for_action(action)
         rows.append({
             "consumer": audit_row.get("consumer"),
