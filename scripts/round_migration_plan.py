@@ -185,7 +185,14 @@ def build_plan(repo_root: Path, ledger: dict, mapping: dict[str, str]) -> dict:
 
 
 def apply_unused_import_removals(repo_root: Path, plan: dict) -> int:
-    """Remove only plan rows proven to use no historical declaration names."""
+    """Apply the legacy textual-only removal mode.
+
+    This is intentionally kept as an explicit escape hatch for historical
+    experiments.  A textual absence is not an Agda context proof: umbrella,
+    instance, module, and operator dependencies can remain invisible to this
+    plan.  Normal automation must use ``round_context_probe.py`` and apply only
+    exact matching ``probe-pass`` receipts.
+    """
     by_path: dict[Path, list[dict]] = defaultdict(list)
     for row in plan["rows"]:
         if row["status"] == "unused-import-remove-or-recheck":
@@ -216,7 +223,12 @@ def main() -> int:
     parser.add_argument(
         "--apply-unused-import-removals",
         action="store_true",
-        help="remove only exact rows classified as unused-import-remove-or-recheck",
+        help="legacy textual-only removal mode; requires --unsafe-textual-removals",
+    )
+    parser.add_argument(
+        "--unsafe-textual-removals",
+        action="store_true",
+        help="explicitly allow mutation from textual absence without an Agda probe receipt",
     )
     args = parser.parse_args()
     root = args.repo_root.resolve()
@@ -226,6 +238,12 @@ def main() -> int:
     plan = build_plan(root, ledger, mapping)
     applied = 0
     if args.apply_unused_import_removals:
+        if not args.unsafe_textual_removals:
+            parser.error(
+                "--apply-unused-import-removals is textual-only and unsafe; "
+                "use round_context_probe.py --apply-probed-batches, or pass "
+                "--unsafe-textual-removals explicitly"
+            )
         applied = apply_unused_import_removals(root, plan)
     output = root / args.json_output
     output.parent.mkdir(parents=True, exist_ok=True)
