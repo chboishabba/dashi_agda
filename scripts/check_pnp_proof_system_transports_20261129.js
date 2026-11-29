@@ -24,6 +24,31 @@ if(p.tag==="unit"){let l=lit(p.l),i=reduce(p.i,F[p.i].filter(x=>x!==p.l),p.e),g=
 if(p.tag==="split"){let e=eq(BigInt(p.a),0),g=[...G,not(e)],h=[...G,e],i=go(p.zero,[...H,[e,emit([...g,e])]],g),j=go(p.one,[...H,[not(e),emit([...h,not(e)])]],h);return infer(i,j,G)}
 throw Error("Hall excluded")}
 let z=go(P.tree,roots,[]);if(z!==L.length-1)L.push({c:[],from:[z]});ck(replayRes(n,input,L),"Res replay");return {lines:L,combos}}
+
+function syntactic(n,F,P){
+ let L=[],C=[],map=[];
+ function put(c,r){c=can(c);let j=L.length;L.push({c:c.map(String),...r});C.push(c);return j}
+ function weak(i,d){ck(implies([C[i]],d));return put(d,{weak:i})}
+ for(let p of P){let D=p.c.map(BigInt),j;
+ if(p.src!==undefined)j=put(D,{src:p.src});
+ else if(!p.from.length){ck(C.length&&inconsistent(D.map(not)));j=weak(0,D)}
+ else if(p.from.length===1)j=weak(map[p.from[0]],D);
+ else{
+ let i=map[p.from[0]],k=map[p.from[1]];
+ if(implies([C[i]],D))j=weak(i,D);
+ else if(implies([C[k]],D))j=weak(k,D);
+ else{let a=C[i].find(a=>implies([C[i]],[...D,a])&&implies([C[k]],[...D,not(a)]));ck(a!==undefined,"binary affine separator");let u=weak(i,[...D,a]),v=weak(k,[...D,not(a)]);j=put(can([...C[u].filter(e=>e!==a),...C[v].filter(e=>e!==not(a))]),{resolve:[u,v,String(a)]});if(key(C[j])!==key(D))j=weak(j,D)}
+ }
+ map.push(j)
+ }
+ ck(replaySyntax(n,F,L),"syntactic replay");return L;
+}
+function replaySyntax(n,F,L){try{let C=[];for(let p of L){let D=p.c.map(BigInt);if(D.some(a=>a<0n||a>>BigInt(n+1))||key(D)!==D.join(","))return false;
+ if(p.src!==undefined){if(!F[p.src]||key(F[p.src].map(lit))!==key(D))return false}
+ else if(p.weak!==undefined){if(!C[p.weak]||!implies([C[p.weak]],D))return false}
+ else if(p.resolve){let [i,j,s]=p.resolve,a=BigInt(s);if(!C[i]||!C[j]||!C[i].includes(a)||!C[j].includes(not(a))||key([...C[i].filter(e=>e!==a),...C[j].filter(e=>e!==not(a))])!==key(D))return false}
+ else return false;C.push(D)}return C.length>0&&!C.at(-1).length}catch{return false}}
+
 function CP(n,F){let L=[],A=[],D=new Map(F.map((c,i)=>[norm(c).join(","),i]));
 function canon(a){let M=new Map();for(let [i,v] of a)M.set(i,(M.get(i)||0n)+BigInt(v));return [...M].filter(x=>x[1]).sort((a,b)=>a[0]-b[0])}
 function put(a,b,rule){a=canon(a);let i=L.length;L.push({a:a.map(([i,v])=>[i,String(v)]),b:String(b),...rule});A.push([a,BigInt(b)]);return i}
@@ -46,12 +71,12 @@ else if(p.div){let [i,s]=p.div,k=BigInt(s);if(k<=0n||A[i][0].some(([v,x])=>x%k))
 else return false;if(sig(a)!==sig(p.a)||String(b)!==p.b)return false;A.push([a,b])}let [a,b]=A.at(-1);return !a.length&&b<0n}catch{return false}}
 let stats={resCases:0,resLines:0,combos:0,skippedHall:0,tamper:0,cp:[],maskedRestriction:0},seed=54;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
 function hasHall(p){return p.tag==="hall"||p.tag==="unit"&&hasHall(p.child)||p.tag==="split"&&(hasHall(p.zero)||hasHall(p.one))}
-for(let n of [3,5,7])for(let k=0;k<40;k++){let F=seq(5*n).map(()=>{let V=new Set();while(V.size<3)V.add(1+rnd(n));return [...V].map(v=>rnd(2)?v:-v)}),q=K.solve(n,F,10000000);if(q.status!=="EMPTY")continue;if(hasHall(q.receipt.tree)){stats.skippedHall++;continue}let p=compile(n,F,q.receipt);stats.resCases++;stats.resLines+=p.lines.length;stats.combos+=p.combos;let bad=JSON.parse(JSON.stringify(p.lines));bad.at(-1).c=["2"];ck(!replayRes(n,F,bad));stats.tamper++}
-let F=[[1,2],[-1,2],[1,-2],[-1,-2]],q={rows:[],rup:[[2],[-2],[]],tree:{tag:"clause",i:6,e:[]}};stats.rupLines=compile(2,F,q).lines.length;
-F=[...K.clauses([1,2],0),...K.clauses([2,3],0),...K.clauses([1,3],1)];q=K.solve(3,F,10000000);stats.xorLines=compile(3,F,q.receipt).lines.length;
+for(let n of [3,5,7])for(let k=0;k<40;k++){let F=seq(5*n).map(()=>{let V=new Set();while(V.size<3)V.add(1+rnd(n));return [...V].map(v=>rnd(2)?v:-v)}),q=K.solve(n,F,10000000);if(q.status!=="EMPTY")continue;if(hasHall(q.receipt.tree)){stats.skippedHall++;continue}let p=compile(n,F,q.receipt);stats.resCases++;stats.resLines+=p.lines.length;stats.syntaxLines=(stats.syntaxLines||0)+syntactic(n,F,p.lines).length;stats.combos+=p.combos;let bad=JSON.parse(JSON.stringify(p.lines));bad.at(-1).c=["2"];ck(!replayRes(n,F,bad));stats.tamper++}
+let F=[[1,2],[-1,2],[1,-2],[-1,-2]],q={rows:[],rup:[[2],[-2],[]],tree:{tag:"clause",i:6,e:[]}};{let P=compile(2,F,q);stats.rupLines=P.lines.length;stats.rupSyntax=syntactic(2,F,P.lines).length;}
+F=[...K.clauses([1,2],0),...K.clauses([2,3],0),...K.clauses([1,3],1)];q=K.solve(3,F,10000000);{let P=compile(3,F,q.receipt);stats.xorLines=P.lines.length;stats.xorSyntax=syntactic(3,F,P.lines).length;}
 F=[[1,2],[-1,2],[1,-2],[-1,-2]];
 let leaf=i=>({tag:"clause",i,e:norm(F[i]).map(l=>Math.abs(l)===1?"2":"3")});
-let custom={rows:[],rup:[],tree:{tag:"split",a:"3",zero:{tag:"split",a:"1",zero:leaf(0),one:leaf(3)},one:{tag:"split",a:"1",zero:leaf(2),one:leaf(1)}}};stats.nonCoordinateLines=compile(2,F,custom).lines.length;
+let custom={rows:[],rup:[],tree:{tag:"split",a:"3",zero:{tag:"split",a:"1",zero:leaf(0),one:leaf(3)},one:{tag:"split",a:"1",zero:leaf(2),one:leaf(1)}}};{let P=compile(2,F,custom);stats.nonCoordinateLines=P.lines.length;stats.nonCoordinateSyntax=syntactic(2,F,P.lines).length;}
 for(let h of [4,8,16,24,40]){let p=h+1,{n,F}=K.php(h,p,true),Q=CP(n,F),pins=new Map();for(let i=0;i<p;i++){let z=p*h+3*i+1;pins.set(z,Q.pin(z,z+1,z+2))}Q.hall(F.slice(0,p),seq(h).map(j=>seq(p).map(i=>i*h+j+1)),pins);ck(replayCP(n,F,Q.L),"CP replay");let bad=Q.L.map(x=>({...x}));bad.at(-1).b="0";ck(!replayCP(n,F,bad));stats.tamper++;
 let a=new Map();for(let i=0;i<p;i++){let z=p*h+3*i+1;a.set(z,0);a.set(z+1,0);a.set(z+2,1)}
 let R=F.filter(c=>!c.some(l=>a.has(Math.abs(l))&&Boolean(a.get(Math.abs(l)))===(l>0))).map(c=>c.filter(l=>!a.has(Math.abs(l))));ck(JSON.stringify(R)===JSON.stringify(K.php(h,p,false).F),"restriction");stats.maskedRestriction++;
