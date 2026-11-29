@@ -920,6 +920,45 @@
       "physical_paid": false,
       "scope": "Both radial actions full correct angular stress and covariant Noether, mass and lapse compatibility. Conditional fixed-mass spherical vacuum exterior no-go, not other geometries.",
       "source_equation": "p_t=-W-r*partial_r_explicit(W)/2; div T=-grad Y*Euler; spherical vacuum m_r=m_t=0, same exterior mass and clock imply unchanged exterior curvature"
+    },
+    "w5_fixed_label_singular_symmetrizer": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_fixed_label_singular_symmetrizer.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "182f5a9ce382ce4c54d0bac70eaa50ec1c09575c",
+      "physical_paid": false,
+      "scope": "Exact moving-collar principal matrix and weighted cancellation for both original actions; conditional background bounds, no nonlinear graph theorem.",
+      "source_equation": "A=N[[Z,J],[f/J^3,Z]], S=[[f/J^4,Z/J],[Z/J,1]], SA/2=sym(SPA), det S=(f/J^2-Z^2)/J^2"
+    },
+    "w5_fixed_label_constraint_energy": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_fixed_label_constraint_energy.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "779f643e78a11f00a4cacb3fc3a55e9c16ecb455",
+      "physical_paid": false,
+      "scope": "Mass and relative lapse constraint forcing, anchored weighted Hardy volume control and wall position trace obstruction; conditional linearized collar only.",
+      "source_equation": "(log(N/sqrt(f)))_y=8*pi*r*J*D*(f/J^2+Z^2)/f; integral log(delta/z) dz=delta; no natural first energy wall trace"
+    },
+    "w5_fixed_label_wall_taylor": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_material_coordinate_evolution.py",
+      "checker": "scripts/check_tov_fixed_label_wall_taylor.py",
+      "source_git_blob_sha1": "63a8d4b7ae81e45eed02bd180fcc51e5e5b31eb4",
+      "checker_git_blob_sha1": "ac246659b1d14bd2ecd0352c80435e063a274143",
+      "physical_paid": false,
+      "scope": "Formal normal recurrence on prescribed timelike analytic wall, exact rational fifth-order residual replay both actions and signed velocities; not analytic convergence, global initial data or nonlinear existence.",
+      "source_equation": "det((kI+P)A)=-k(k+1)N^2(f/J^2-Z^2), k>=1; independent r,m,N constraints and mass evolution replay"
     }
   },
   "source_action_reconciliation": {
