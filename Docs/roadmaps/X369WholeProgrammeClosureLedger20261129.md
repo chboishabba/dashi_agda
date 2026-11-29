@@ -247,3 +247,46 @@ Actual theorem/goal extraction, reviewed local dialogue branch export,
 cross-repo lineage and kernel replay remain. Third regression module
 is additive, not a change to the historical 67-module registration.
 See updated Leech runbook. All new tests and Agda kernel remain unrun.
+
+
+### C0–C4 continuation: joined source acquisition and formal replay
+
+Rechecked #1550 d57e5e8, Leech #5 04f8801 and Lean #125 1a96f69.
+Default-branch search recovered the existing ProofSearchLeastPrivilegeAdmissionExact
+owner; no alternative proof authority introduced. Search for existing
+general dialogue/proof-state adapters was inconclusive (not proof of
+absence). The previous joint consumer and OODA proof bodies remain the
+formal owners, not duplicated.
+
+Leech #5 b3b831b adds four native-local CPU adapters and tests:
+- Reviewed text-only ChatGPT export branch projection 6bdb252/56c8cec;
+  preserves actual parent links and role, requires explicit hashes,
+  retained private map for structural/approved excluded non-user ancestors.
+  No automatic redaction, unsupported formats fail; no dialogue truth.
+- Corpus union dd3ae88 reopens constituent manifests then checks declared
+  leakage components over the entire joined corpus, not each batch alone.
+  Unknown theorem-family relations and near duplicates remain open.
+- Formal source span binder 92d90d2 retains exact prefix/span/suffix
+  coordinates and same-split evidence bytes. Theorem/goal references are
+  declared; no cross-prover proof by matching names.
+- Local prover process replay 2559ce4 pins clean worktree revision,
+  actual source and compiler bytes, records command/output/timeout and
+  reopens them. Not a theorem proof or import-closure certification;
+  actual toolchain/axioms/sorry/proof-state validation remains.
+
+C0 selected Git and dialogue acquisition written. C1 byte-addressed
+source/process observation written; actual proof-state trace, trusted
+environment/import closure, formal equivalence witnesses and independent
+kernel checks open. C2 actual dialogue-to-source/action alignment and
+independent outcomes open. C3 global known-component split check written;
+unknown near-duplicate discovery and blind heldout lockbox open. C4
+actual token-span/transition/consumer mapping open; reuse existing
+joint closure proof. C5–C6 training comparisons and native acceptance
+remain contingent on source and independent evaluation readiness.
+
+See docs/X369_MULTI_CORPUS_RESEARCH_TRAJECTORY_20261129.md on Leech.
+Four new test modules, in addition to the previous three and historic
+67-module registration. All new modules are source-written, not executed.
+No private data accessed, no F5 access, no training/model/scheduler change.
+W5/W6 independent remaining source welds remain as above; no new
+Monster/physical acceptance claimed in this corpus-focused tranche.
