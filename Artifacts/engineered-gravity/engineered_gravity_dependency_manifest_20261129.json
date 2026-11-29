@@ -795,6 +795,66 @@
       "physical_paid": false,
       "scope": "Original a,d,V vacuum material level set implies rho=p_r=j=0 for regular field jets; Einstein mass equations then preserve m along moving wall. Given initial exterior mass equality and common induced clock/embedding, both Israel principal curvatures match. Does not establish those initial/boundary data, actual moving PDE evolution, EH/GHY/corners, or nonspherical gauge modes.",
       "source_equation": "D_tau m=m_t*U^t+m_r*v=4*pi*R²*(rho*v-N*sqrt(f)*j*U^t)=0 when rho=j=0; Delta Ktau=0 when rho=p_r=j=0; Delta(Ktheta²)=2*(M_out-M_in)/R³"
+    },
+    "moving_canonical_second_weld": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_two_face_canonical_second.py",
+      "checker": "scripts/check_tov_moving_canonical_second_weld.py",
+      "source_git_blob_sha1": "932df2da6bbdd9ec4d0bf3acf7008a659f89dda8",
+      "checker_git_blob_sha1": "231da1b1e658ceddaf5db086a7007719bbd54246",
+      "physical_paid": false,
+      "scope": "Exact common moving worldtube first/second pullback and second canonical gamma/K mismatch; original material vacuum mass transport conditional on smooth solution. Already existing 2-face second variation and moving-shape inverse reused; evolved K2 and moving EH/GHY corners not paid.",
+      "source_equation": "D_t q=q_t+v*q_r; D_t²q=q_tt+2*v*q_tr+v²*q_rr+a*q_r; Delta pi2=rev(Delta K2) if first jets match"
+    },
+    "moving_exterior_master_energy": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_master_trace_reconstruction.py",
+      "checker": "scripts/check_tov_moving_exterior_master_energy.py",
+      "source_git_blob_sha1": "3fede8804af524ea5b2907b061994776ebe2f661",
+      "checker_git_blob_sha1": "bbc6b68ce218044869ebec0fd3d9ad50b52a1e65",
+      "physical_paid": false,
+      "scope": "Exact Schwarzschild moving tortoise left-boundary exterior RW/Zerilli master energy flux, including moving potential energy. Existing fixed-radius master reconstruction reused but actual interior gauge-invariant trace range and GHY corner absent.",
+      "source_equation": "d/dt int_X^infty E=flux(infty)-flux(X)-Xdot E(X); Xdot=Rdot/F; E=(psi_t²+psi_x²+V psi²)/2"
+    },
+    "moving_master_canonical_balance": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_axial_master_flux.py",
+      "checker": "scripts/check_tov_moving_master_canonical_balance.py",
+      "source_git_blob_sha1": "78f37c178cd464092e217c3cdbbb8651c8e3235b",
+      "checker_git_blob_sha1": "7ea2951914447ed29470d26e49e631e19ec9a89e",
+      "physical_paid": false,
+      "scope": "Exact transported axial/polar fixed-radius canonical-current identity with nonzero worldtube advective correction; distinct from moving exterior energy boundary work. Existing master canonical sources reused, physical corner normalization and interior physical trace open.",
+      "source_equation": "omega+kappa D_t(pq)=2*kappa*p_t*q+kappa*Xdot*(pq)_x; moving exterior boundary power=-(psi_t psi_x+Xdot E)"
+    },
+    "existing_owner_gap_reconciliation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_tov_two_face_canonical_second.py",
+      "checker": "scripts/check_tov_w39_existing_owners_audit.py",
+      "source_git_blob_sha1": "932df2da6bbdd9ec4d0bf3acf7008a659f89dda8",
+      "checker_git_blob_sha1": "5604c6907c253d9fb5d4511de411f16997995048",
+      "physical_paid": false,
+      "scope": "Fail-closed blob pin inventory of 13 EXISTING previously marked outstanding canonical/harmonic/York/master/graph constructors. Explicitly separates reusable identities from true moving physical weld; full master/other-PR exhaustive search not claimed.",
+      "source_equation": "13 owner SHA1 blobs identical in full checkout; 3 necessary moving welds and 6 continuum obligations explicitly unpaid"
     }
   }
 }
