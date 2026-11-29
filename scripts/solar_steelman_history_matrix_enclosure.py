@@ -36,11 +36,11 @@ def local_ratios(c,lo,hi,degree):
     inv=store.inverse(lower,4).truncate(degree).rounded()
     return inv,(derivative*inv).truncate(degree).rounded()
 
-def wave(pair,lo,hi,degree,derivative=0):
+def wave(pair,lo,hi,degree,derivative=0,indices=None):
     C1,Z1=local_trig(lo,hi,1,degree);C2,Z2=local_trig(lo,hi,2,degree)
     a,b=pair[1];c,d=pair[2]
     out=[]
-    for i in range(len(a)):
+    for i in (range(len(a)) if indices is None else indices):
         v=S.expand((1+S.I)*(a[i]+S.I*b[i])*S.I**derivative)
         u=S.expand((c[i]+S.I*d[i])*(2*S.I)**derivative)
         out.append((S.re(v)*C1-S.im(v)*Z1+sqrt2()*(S.re(u)*C2-S.im(u)*Z2)).truncate(degree).rounded())
@@ -68,34 +68,43 @@ class Sparse:
         for (i,j),v in self.data.items():err[i]+=v.e
         return P,max(err,default=S.Integer(0))
 
-def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False):
+def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False,material_cells=None,edge_cells=None,include_global=True):
     lo,hi,gain,Wstar=map(rat,(lo,hi,gain,Wstar));assert hi>lo and Wstar>0
     d=m['d'];M,N,C,B,H=d['M'],d['N'],d['C'],m['B'],m['H']
     T=d['T'];ts=T[:1,:];tr=T[8:15,:];high,low=a['rows']
     Ls,Ks=branch(S.Integer(2),S.Integer(1),-high['X'][:1,:1])
     Lr,Kr=branch(S.Integer(1),S.Integer(2),-low['X'][8:15,8:15])
     Mi=M.inv();Hi=H.inv()/2;Li=Ls.inv();Lri=Lr.inv()
-    n=len(a['models']);E=0;b=M.rows;z=b+N.rows;i=z+H.rows
+    n=len(a['models'])
+    material_cells=set(range(n)) if material_cells is None else set(material_cells)
+    edge_cells=set(a['order'][1:]) if edge_cells is None else set(edge_cells)
+    assert all(0<=k<n for k in material_cells)
+    assert all(k in a['order'][1:] for k in edge_cells)
+    E=0;b=M.rows;z=b+N.rows;i=z+H.rows
     q,x,v=i+1,i+2,i+3;j=i+4;Q,X,V=j+7,j+14,j+21
     nc=j+28;size=nc+5*n+4
     e0,e1,h0,h1,p=[nc+k*n for k in range(5)]
     phi,mom,W,heat=range(size-4,size)
     A=Sparse(size,size,degree,structural);D1=Sparse(size,n,degree,structural);D2=Sparse(size,n,degree,structural);R=Sparse(n,size,degree,structural)
-    for row,col,mat in [(E,b,Mi*C.T*N),(E,z,-Mi*B),(E,i,Mi*ts.T),(E,j,-Mi*tr.T),(b,E,-C),(z,E,Hi*B.T),
+    if include_global:
+      for row,col,mat in [(E,b,Mi*C.T*N),(E,z,-Mi*B),(E,i,Mi*ts.T),(E,j,-Mi*tr.T),(b,E,-C),(z,E,Hi*B.T),
                         (i,E,-Li*ts),(i,i,-Li),(i,q,-Li*Ks),(i,x,-Li),(j,E,Lri*tr),(j,j,-low['load']*Lri),(j,Q,-Lri*Kr),(j,X,-Lri)]:
         A.block(row,col,mat)
-    for row,col,dim,scale in [(q,i,1,1),(x,i,1,1),(x,v,1,-1),(v,x,1,1),(Q,j,7,1),(X,j,7,1),(X,V,7,-4),(V,X,7,1)]:
+    if include_global:
+      for row,col,dim,scale in [(q,i,1,1),(x,i,1,1),(x,v,1,-1),(v,x,1,1),(Q,j,7,1),(X,j,7,1),(X,V,7,-4),(V,X,7,1)]:
         A.block(row,col,S.eye(dim),scale)
-    Z=list(S.symbols('material0:'+str(H.rows),real=True)) if structural else wave({w:a['data'][w][0] for w in (1,2)},lo,hi,degree)
-    rr=[]
+    material_ids=sorted({idx for k in material_cells for idx in a['models'][k][0]})
+    Z={idx:S.symbols('material'+str(idx),real=True) for idx in material_ids} if structural else dict(zip(material_ids,wave({w:a['data'][w][0] for w in (1,2)},lo,hi,degree,indices=material_ids)))
+    rr={}
     for k,(ids,r,c) in enumerate(a['models']):
+        if k not in material_cells:continue
         if structural:
             inv,sp=S.symbols(f'inv{k} slope{k}',real=True)
         else:
             inv,sp=local_ratios(c,lo,hi,degree)
             inv,sp=inv.truncate(degree),sp.truncate(degree)
-        rr.append([(e0+k,inv),(e1+k,inv),(h0+k,sp),(h1+k,-sp)])
-        for col,val in rr[-1]:R.add(k,col,val)
+        rr[k]=[(e0+k,inv),(e1+k,inv),(h0+k,sp),(h1+k,-sp)]
+        for col,val in rr[k]:R.add(k,col,val)
         if structural:
             f=S.symbols(f'force{k}_0:'+str(len(ids)),real=True)
             fp=S.symbols(f'forceprime{k}_0:'+str(len(ids)),real=True)
@@ -106,14 +115,14 @@ def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False):
             for row in range(H.rows):
                 scale=Hi[row,idx]
                 if not scale:continue
-                for col,val in rr[-1]:A.add(z+row,col,scale*f[l]*val)
+                for col,val in rr[k]:A.add(z+row,col,scale*f[l]*val)
                 A.add(z+row,h1+k,scale*fp[l]);A.add(z+row,h0+k,-scale*fp[l])
         zero=S.S.Zero if structural else Ball(0)
         power=sum((Z[idx]*f[l] for l,idx in enumerate(ids)),zero)
         pd=sum((Z[idx]*fp[l] for l,idx in enumerate(ids)),zero)
         for row in (e0+k,e1+k):
             for l,idx in enumerate(ids):A.add(row,z+idx,-f[l]*S.Rational(1,2))
-            for col,val in rr[-1]:A.add(row,col,-power*val*S.Rational(1,2))
+            for col,val in rr[k]:A.add(row,col,-power*val*S.Rational(1,2))
             A.add(row,h1+k,-pd*S.Rational(1,2));A.add(row,h0+k,pd*S.Rational(1,2))
         for row,sgn in ((e0+k,1),(e1+k,-1)):
             A.add(row,e0+k,sp*sgn*S.Rational(1,2));A.add(row,e1+k,-sp*sgn*S.Rational(1,2))
@@ -121,9 +130,12 @@ def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False):
     # Instantaneous store exchange cancels exactly against delay replacement.
     # Retain only active directed current launch plus two delayed channels.
     for l in a['order'][1:]:
+        if l not in edge_cells:continue
         k=a['parent'][l];f=a['flows'][l]
         if f==0:raise ValueError("zero-flow kink")
         src,dst,F=(k,l,f) if f>0 else (l,k,-f)
+        if src not in rr:
+            raise ValueError('directed-edge source must be present in material_cells')
         for row in (e0+src,e1+src):
             for col,val in rr[src]:A.add(row,col,-(F+gain)*val*S.Rational(1,2))
             D1.add(row,dst,-(F-gain)/2)
@@ -134,15 +146,17 @@ def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False):
             A.add(row,h1+k,-sign);A.add(row,h0+k,sign)
             A.add(row,p+l,S.Rational(sign,2));A.add(row,p+k,-S.Rational(sign,2))
     tau=[(h1,2),(h0,-2),(phi,-1),(p,1),(mom,-S.Rational(1,2))]
-    for col,val in tau:A.add(p,col,-2*val);A.add(mom,col,val)
-    A.add(phi,mom,1)
-    if structural:
+    if include_global:
+        for col,val in tau:A.add(p,col,-2*val);A.add(mom,col,val)
+        A.add(phi,mom,1)
+    if include_global and structural:
         drive,phase=S.symbols('drive phase',real=True)
-    else:
+    elif include_global:
         co,si=local_trig(lo,hi,2,degree)
         drive=sqrt2()*co;phase=-sqrt2()*si
-    A.add(i,phi,2*Li[0,0]*phase);A.add(i,W,Li[0,0]*drive*(1/Wstar))
-    A.add(W,phi,-2*drive*phase);A.add(W,W,-drive*drive*(1/Wstar))
+    if include_global:
+        A.add(i,phi,2*Li[0,0]*phase);A.add(i,W,Li[0,0]*drive*(1/Wstar))
+        A.add(W,phi,-2*drive*phase);A.add(W,W,-drive*drive*(1/Wstar))
     return tuple(Y.export() for Y in (A,D1,D2,R))
 
 def parity(m,a,delay,lo,hi,degree=8):
