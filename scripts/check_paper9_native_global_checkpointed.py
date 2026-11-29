@@ -31,10 +31,12 @@ STAGES = tuple(MOON + PREFIX + name + ".agda" for name in (
     "GlobalMatrixRigidityExact",
     "OriginalRayClosureExact",
     "NativeFiniteAcceptanceExact",
-    "AllIntegerNodesAcceptanceExact",
+    "PrimaryIntegerNodesAcceptanceExact",
     "OriginalGlobalAcceptanceExact",
 ))
 TERMINAL = STAGES[-1]
+# Independent stronger matrix check, not a premise of the same-real endpoint.
+STRENGTHENING = MOON + PREFIX + "AllIntegerNodesAcceptanceExact.agda"
 
 
 def git(*args):
@@ -145,6 +147,8 @@ def main():
                     help="repository-approved Agda entrypoint")
     ap.add_argument("--include", action="append", default=[])
     ap.add_argument("--audit-only", action="store_true")
+    ap.add_argument("--matrix-strengthening", action="store_true",
+                    help="also run independent Newton/column/packet checks after the terminal")
     ap.add_argument("--diagnostic-unsafe", action="store_true",
                     help="ordinary typecheck only, never strict acceptance")
     args = ap.parse_args()
@@ -224,15 +228,17 @@ def main():
               "flags": flags, "source_audit": audit,
               "lane": "diagnostic" if args.diagnostic_unsafe else "strict-safe",
               "entrypoint": "scripts/run_agda29_parallel_check.sh"}
+    stages = STAGES + ((STRENGTHENING,) if args.matrix_strengthening else ())
+    header["stages"] = list(stages)
     state = json.loads(args.checkpoint.read_text()) if args.checkpoint.exists() else {
         "header": header, "passed": {}, "attempts": []}
     if state.get("header") != header:
         raise RuntimeError("checkpoint source/environment mismatch; choose a new checkpoint")
-    if set(state["passed"]) - set(STAGES):
+    if set(state["passed"]) - set(stages):
         raise RuntimeError("unknown checkpoint stage")
     logs = args.checkpoint.with_suffix(".logs")
     logs.mkdir(parents=True, exist_ok=True)
-    for i, stage in enumerate(STAGES):
+    for i, stage in enumerate(stages):
         if stage in state["passed"]:
             receipt = state["passed"][stage]
             log = logs/receipt["log"]
@@ -261,14 +267,14 @@ def main():
         print(status, stage, "log", log, flush=True)
         if status != "PASS":
             return 124 if status == "TIMEOUT" else 1
-    complete = set(state["passed"]) == set(STAGES)
+    complete = set(state["passed"]) == set(stages)
     # A receipt is execution evidence, never an Agda proof term.
     if complete and not args.diagnostic_unsafe:
         print("STRICT_KERNEL_REPLAY_COMPLETE: review actual source/authority and GMP attachment")
     elif complete:
         print("DIAGNOSTIC_COMPLETE: not strict acceptance")
     else:
-        print("CHECKPOINT", len(state["passed"]), "/", len(STAGES))
+        print("CHECKPOINT", len(state["passed"]), "/", len(stages))
     return 0 if complete else 3
 
 
