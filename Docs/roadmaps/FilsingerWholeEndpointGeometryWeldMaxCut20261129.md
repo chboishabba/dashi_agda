@@ -165,3 +165,42 @@ This is proved for rational toy controls (positive/negative), **not yet for the 
 - **L6–L10:** physical constitutive/source/pin/face/measurement admissions stay independent; extra damping cost demonstrates why no unsupported passive sink/source may be inserted.
 
 **Stop conditions at every 100% gate:** rank 451 on rational centre is not full clock-plus-delay continuum stability; local mathematically possible compensation is not a measured natural source; pointwise Maxwell conservation is not a calibrated same-original face/source receipt. All status promotion must cite a complete committed execution or kernel receipt.
+
+## VIII. Reuse-first source-to-tangent and full delayed observation weld — executed local identities
+
+The original exact RHS owners were re-read at PR #1537 HEAD: `solar_steelman_full_rhs.py`, `solar_steelman_reservoir_return.py`, `solar_steelman_retarded_face_return.py`, `solar_steelman_source_backreaction.py`. Their actual formula layout is consistent with the matrix enclosure's mechanism groups. **New owner** `scripts/solar_steelman_history_tangent_template_exact.py` now checks a single symbolic Jacobian template for every exact occupied cell and directed face, including:
+
+- Ratio (\lambda=(e_0+e_1)/S(h_1-h_0)), with (\delta\lambda=(\delta e_0+\delta e_1)/S +(S'/S)(\delta h_0-\delta h_1)). The material force derivative is (f\delta\lambda+f'(\delta h_1-\delta h_0)). Source material power (-z\cdot f\lambda) follows the same common differential.
+- Store halves (\dot e_a=\dot e\,e_a/(e_0+e_1)): at occupied equal halves the two split rows receive (\delta\dot e/2) plus **signed** (\pm(S'/2S)(\delta e_0-\delta e_1)); this is already in the existing 599D matrix.
+- Directed positive launch (L=(F+g)\lambda_{src}(t)+(F-g)\lambda_{dst}(t-\tau)) to first order, and delayed arrival (L(t-\tau)) containing (\lambda_{src}(t-\tau)) and (\lambda_{dst}(t-2\tau)). Negative original flow swaps the source/destination labels first. The two flight coordinates remain energy-ledger dependent, not deleted.
+- Rotor relative phase/velocity and anchor derivative (\delta\tau=2\delta h_{1,0}-2\delta h_{0,0}-\delta\phi+\delta p_0-\delta q/2) at anchor gain (1/2). The source current and reservoir derivatives include the same (\sqrt{W/W_*}) backreaction, so no independent source work is invented.
+
+The symbolic local templates execute with PASS; **the next exact L0 theorem must map these templates to every index of the original 599D global RHS and the composed delayed pair, retaining the signed face active-branch conditions and every coordinate**. A template PASS alone is not the entire-indexed equality.
+
+**Fixed-clock robust observation owner** `scripts/solar_steelman_history_observation_gram_weld.py` implements a true finite-window Gramian from exact polynomial fundamental-solution approximant (U_N(s)), its exact Bernstein defect and a **uniform coefficient-error** (\delta_A). It checks the Gram floor (G_N\succeq\alpha I) and the perturbation margin via an actual rational matrix PSD test. This is a mathematical alternative to attempting 44th derivative error bounds from a uniform coefficient ball. Local 2-state exact positive/negative controls PASS; the actual 451D quantitative floor remains OPEN.
+
+**Complete delay-charge owner** `scripts/solar_steelman_history_delay_observation_weld.py` proves the conditional forcing adjustment
+
+[
+\int\|Ox\|^2/E_0\;\ge\;
+\max\bigl(0,\alpha/2-\kappa^2\beta\bigr),
+]
+
+provided the same ODE observation Gram has lower bound (\alpha), the true full-system input/output operator has gain (\kappa) and the two **charged** delayed-history source inputs satisfy (\|f\|^2\le\beta E_0). Combining with the same-object flight/source energy owner gives the strict return sufficient inequality
+
+[
+q^2\ge 1-\max(0,\alpha/2-\kappa^2\beta)+\sigma+\ell,qquad q<1.
+]
+
+The reverse-solve slack explicitly states how much **additional** delayed forcing, source work and flight-boundary loss may be admitted. Synthetic exact positive/negative controls PASS. **No original 48-cell (\kappa,\beta,\alpha,\sigma,\ell) are currently admitted**. Check original source/flight ledger for *same history fibre* before any assertion of strict normalized-model return.
+
+**Go/no-go criteria for completing L0–L5 (not new ad hoc research):**
+
+1. Source-template-to-599D equality and active-directed-face branch sign verified on **all** cells/edges, all time.
+2. Original complete 2pi Fourier coefficient/error and dense history trace constructed with checked provenance, or a rigorous whole-period coarse Lyapunov/observability comparison proven instead.
+3. Full original 451D, not merely rational-centre, prescribed-clock observation Gram lower bound paid against original Fourier coefficient error.
+4. Extended delayed input-to-output/flight energy inequality with all past-history uncertainty and restored storage accounted.
+5. Requested rational return bound q<1 and quadratic nonlinear positive-store tube radius admitted by strict inequalities; then kernel checks of formal same-original claims.
+6. Independently validated physical source/Maxwell/material/pin/time evidence for L6–L10; no invention of data, physical damping or source amplitude.
+
+The proof direction has advanced from **frozen rank369 and cheap global infinity growth** to a **full 451D prescribed-clock rational-centre observation geometry** and exact quantified continuum/delay/source targets. The final quantitative witnesses, whole retarded return, nonlinear tube and original-world physical data remain OPEN.
