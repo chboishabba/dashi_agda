@@ -1,5 +1,5 @@
 // Section57 target-conditioned reachability receiver; reuse Section48 compiler.
-function basinCampaign(K){
+function basinCampaign(K,kernelOnly){
 "use strict";
 const ck=(x,m="check")=>{if(!x)throw Error(m)},seq=n=>Array.from({length:n},(_,i)=>i),bit=i=>1n<<BigInt(i),I=i=>["i",i],G=i=>["g",i],p=K.parity;
 class Refused extends Error{}
@@ -26,22 +26,31 @@ function compile(n,A,O,limits){
  for(let i=0;i<words.length;i++)for(let a=0;a<A.length;a++)add(rowTimes(words[i].r,R.coords[a],B),[a,...words[i].w]);
  let V=reducer(B),last=-1;for(let {r,w} of words){ck(w.length>=last,"layer");last=w.length;let z=R.obsCoords[0];for(let a of w.slice().reverse())z=rowTimes(z,R.coords[a],B);ck(z===r&&V.add(r),"basis word")}
  ck(V.reduce(R.obsCoords[0])===0n,"target in span");for(let {r} of words)for(let M of R.coords)ck(V.reduce(rowTimes(r,M,B))===0n,"closed span");
- return {status:"EXACT",R,words,rank:words.length,work:limits.work-B.left};
+ // Prefix spans certify the shortest-word assertion, not just final closure.
+ let layer=reducer(B),j=0,prior=[];
+ while(j<words.length){let d=words[j].w.length,next=[];while(j<words.length&&words[j].w.length===d){let z=words[j++];ck(layer.add(z.r));next.push(z)}
+ if(d===0)ck(layer.reduce(R.obsCoords[0])===0n);
+ for(let z of prior)for(let M of R.coords)ck(layer.reduce(rowTimes(z.r,M,B))===0n,"prefix span");
+ prior=next;
+ }
+ let identity=JSON.stringify([A,O]);B.pay(identity.length);
+ return {status:"EXACT",R,words,rank:words.length,identity,work:limits.work-B.left};
  }catch(e){if(e instanceof Refused)return {status:"UNKNOWN",stage:"basin_replay",work:limits.work-B.left};throw e}
 }
 function query(C,A,O,x,horizon,allowance,authorized,cap=1000000){
  if(C.status!=="EXACT")return {status:"UNKNOWN",stage:C.stage};
  let B=new Budget(cap);try{
- let R=C.R;B.pay(1+R.rows.reduce((s,r)=>s+r.size,0));let q=K.pack(R.rows,x),hit=null;
+ let identity=JSON.stringify([A,O]);B.pay(identity.length);ck(identity===C.identity,"changed source");let R=C.R;B.pay(1+R.rows.reduce((s,r)=>s+r.size,0));let q=K.pack(R.rows,x),hit=null;
  for(let z of C.words){B.pay(1+C.rank);if(p(z.r&q)){hit=z;break}}
  if(!hit)return {status:"UNREACHABLE",rank:C.rank,discoveryWork:cap-B.left};
  let t=hit.w.length,y=x;for(let a of hit.w){B.pay(1+A[a].gates.length+A[a].out.length);y=K.actual(A[a],y)}B.pay(1+O.gates.length+O.out.length);ck(K.actual(O,y)===1n,"original endpoint");
- return {status:"REACHABLE",time:t,word:hit.w,endpoint:String(y),withinHorizon:horizon===null||t<=horizon,admission:t>allowance?"OVER_BUDGET":authorized?"ADMITTED":"AWAIT_AUTHORIZATION",discoveryWork:cap-B.left};
+ return {status:"REACHABLE",time:t,word:hit.w,endpoint:String(y),withinHorizon:horizon===null||t<=horizon,admission:t>allowance?"OVER_BUDGET":horizon!==null&&t>horizon?"OUTSIDE_HORIZON":authorized?"ADMITTED":"AWAIT_AUTHORIZATION",discoveryWork:cap-B.left};
  }catch(e){if(e instanceof Refused)return {status:"UNKNOWN",stage:"query",discoveryWork:cap-B.left};throw e}
 }
 function affine(n,rows){let gates=[],emit=(op,args)=>{let i=gates.length;gates.push([op,args]);return G(i)},out=rows.map(([r,b])=>{let w=emit("const",[b]);for(let i=0;i<n;i++)if(r&bit(i))w=emit("xor",[w,I(i)]);return w});return {gates,out}}
 function obs(n,terms){let gates=[],emit=(op,args)=>{let i=gates.length;gates.push([op,args]);return G(i)},w=emit("const",[0]);for(let m of terms){let v=emit("const",[1]);for(let i=0;i<n;i++)if(m&bit(i))v=emit("and",[v,I(i)]);w=emit("xor",[w,v])}return {gates,out:[w]}}
 function brute(A,O,x){let seen=new Set([x]),Q=[[x,0]];for(let i=0;i<Q.length;i++){let [y,d]=Q[i];if(K.actual(O,y))return d;for(let a of A){let z=K.actual(a,y);if(!seen.has(z)){seen.add(z);Q.push([z,d+1])}}}return null}
+if(kernelOnly)return {compile,query};
 let seed=5701,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n},S={systems:0,states:0,reachable:0,unreachable:0,horizons:0,governance:0,large:[],refusals:0};
 const lim={rank:512,terms:4096,work:30000000};
 for(let i=0;i<96;i++){let n=2+rnd(6),A=seq(1+rnd(3)).map(()=>affine(n,seq(n).map(()=>[BigInt(rnd(1<<n)),rnd(2)]))),O=obs(n,seq(1+rnd(5)).map(()=>bit(rnd(n))|bit(rnd(n))));let C=compile(n,A,O,lim);ck(C.status==="EXACT");S.systems++;
@@ -55,4 +64,4 @@ for(let n of [32,64,128,256]){
  return {status:"PASS",stats:S,scope:"total deterministic actions, existential action words, scalar Boolean target, exact source replay; modeled work only"}
 }
 if(require.main===module)console.log(JSON.stringify(basinCampaign(require('./check_pnp_sparse_future_pullback_20261129.js')),null,2));
-module.exports=basinCampaign;
+module.exports=basinCampaign(require("./check_pnp_sparse_future_pullback_20261129.js"),true);
