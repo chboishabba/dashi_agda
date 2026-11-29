@@ -63,7 +63,13 @@ class Sparse:
     def block(self,i,j,M,scale=1):
         for r in range(M.rows):
             for c in range(M.cols):
-                if M[r,c]!=0:self.add(i+r,j+c,scale*M[r,c])
+                if M[r,c]==0:continue
+                if self.structural:self.add(i+r,j+c,scale*M[r,c])
+                else:
+                    # Preserve independently exact rational reciprocal blocks.
+                    # Rounding these destroys Maxwell/material skew symmetry.
+                    key=(i+r,j+c)
+                    self.data[key]=self.data.get(key,Ball(0))+Ball(scale*M[r,c])
     def export(self):
         if self.structural:
             return S.MutableSparseMatrix(self.rows,self.cols,{k:S.expand(v) for k,v in self.data.items()}),S.S.Zero
