@@ -1174,3 +1174,95 @@ For the spherical vacuum-matched timelike tube with common f, proper radial velo
 Three literal local SymPy scripts: check_tov_fixed_label_commuted_graph.py (6471ebd824d6f8863c7057c020b0785386d9f830), check_tov_fixed_label_center_corner.py (dd3dab4dc5c19568a150fbd4bc8f000e4e8fcf89), check_tov_fixed_label_mixed_constraint_graph.py (5cdb4328482dc8c2a11ba45800e69a54be71fdef). All three passed; source pin and runner integration recorded; 58 malformed-claim controls declared. Written analytic estimates above use the verified identities and explicit integral inequalities, not an independently formalized kernel theorem. Do not claim actual nonlinear evolution or full domain acceptance.
 
 Remaining radial max-cut: (i) derive a uniform nonlinear coefficient/graph-domain tame bound in the actual W4 action, including the shear and time derivatives at highest order; (ii) construct centre-to-collar common energy with no artificial flux/anchor deficit, using actual smooth parity and source constraint reconstruction; (iii) prove existence via compatible nonlinear iteration or a convergent analytic wall germ followed by genuine centre-compatible Cauchy matching, not merely a formal wall series; (iv) reconstruct a smooth Einstein solution with uniform constraint propagation, timelike monotone labels, matched mass/clock and full action variation. W5 formal recurrence, W6 linearized trace and conditional spherical corners are now written, so do not list them as wholly missing. The fixed-mass exterior no-go still holds. All-parity interior master trace, F8 original same-clock native/continuum, G3/G4 coupled physical source and empirical receivers remain independent. All twelve lanes and all 36 physical obligations stay open; full aggregate and native/kernel replay not run.
+
+
+## W7 — Nonlinear flux chart and global radial Einstein reconstruction (29 Nov)
+
+Head before cut 334ef65a70ce9d1de22b117f73abe6b0de8e67c4. W5/W6 already contain singular principal cancellation, formal normal inverse, arbitrary-order linearized time commutation and two-level collar traces. Do not duplicate those. The new cut integrates the **nonlinear** principal flux Jacobian, removes independent mass/lapse anchors via global reconstruction, and proves that the reduced equations do not silently assume the Einstein momentum equation they are supposed to generate. The original bare and repaired action variants remain distinct. All results below are within the spherical radial reduction.
+
+### W7.1 Exact nonlinear flux chart, reverse solve and common energy
+
+Write \(U=(J,Z)\), \(z=1-y\), \(D=(1-y^2)K(y,r)\), \(L=H_y/D_y\) with explicit partial derivatives. Work in a sufficiently small collar about the selected timelike background, with \(K>0,D_y\ne0,J>0,N>0,f>0,X=f/J^2-Z^2>0\). Away from this collar L need not be regular: do not use this chart at the centre or a zero of \(D_y\). W4's actual equations give
+\[
+ U_t=A U_z+\frac{N}{z}e_2 W_2+R,\quad
+ A=N\begin{pmatrix}Z&J\\ f/J^3&Z\end{pmatrix},\quad
+ W_1=JZ,\quad W_2=(Z^2-f/J^2+L)/2=-\mathcal C/2 .
+\]
+Here R is regular: its first component is \(-N\nu ZJ^2\); the second contains \(-N(1/(1+y)+K_y/K)W_2+Nf K_r/(JK)+N f_r/(2J)+N f(2/r+\nu)/J+Z f_t|_r/(2f)\). The actual f and r time jets are the W4 target mass and radius velocities, not independent variables.
+
+For fixed reconstructed geometry the exact Jacobian of W is
+\[
+ T=\partial_U W=\begin{pmatrix}Z&J\\ f/J^3&Z\end{pmatrix}=A/N,\qquad \det T=-X.
+\]
+Unlike a frozen linear transformation this integrates to an explicit nonlinear inverse:
+\[
+ J=\sqrt{\frac{f-W_1^2}{L-2W_2}},\qquad Z=W_1/J.
+\]
+Select the positive J branch and retain both positive margins; this does not divide by Z and includes zero velocity. At the wall W2=0 is the original Euler trace, not an added reflection law.
+
+When varying t,z, write \(W_t=T U_t+E_t\), \(W_z=T U_z+E_z\), where \(E_t=(0,(-f_t|_y/J^2+L_r r_t)/2)\), \(E_z=(0,(f_r/J-L_y-L_r J)/2)\); the latter uses r_z=-J, f_z=-J f_r. Since T commutes with A, \(N T e_2=A e_2\), the fully nonlinear chart has **the same fixed singular graph**
+\[
+ \boxed{W_t=A(\partial_z+P/z)W+\mathcal R,\quad P=e_2 e_2^T,\quad
+ \mathcal R=T R+E_t-A E_z.}
+\]
+All coefficients of the regular source are smooth functions of y,r,m,q,J,Z on the stated collar margins (q=log(N/sqrt(f))); no independent lapse-time coefficient enters. In the independently evolved chart use *target* time jets in E_t, then verify their equality to actual reconstructed jets via W7.4 below.
+
+The W5 symmetrizer S pulls to \(Q=T^{-\mathsf T} S T^{-1}\). Exactly \(QA=A^\mathsf TQ,\ \mathrm{sym}(QAP)=QA/2\). Hence for smooth states the principal energy cancellation with D=z*k persists at nonzero amplitude. For a material principal perturbation at fixed geometry, \(\xi=T u\) satisfies \(\xi^T Q\xi=u^T S u,\ \xi^T QA\xi=u^T SAu\). This is the exact common principal-energy and signed-flux identity on chart overlaps. Full perturbations additionally include the regular reconstructed geometry variations in the second component of W. Those contributions, centre parity energy and highest commuted coefficient work must be estimated; this identity alone does not close the global nonlinear energy. One may use smooth partition-of-unity energies on overlaps, with regular derivative-of-cutoff terms, not discard a signed artificial face flux. Source-tested scripts/check_tov_nonlinear_flux_chart.py.
+
+### W7.2 Global nonlinear constraint map and its ordinary uniform stability
+
+For supplied positive regular J, Z with centre parity, reconstruct \(r(y)=\int_0^y J(s)ds\). Use exact W4 D,H and \(f=1-2m/r\). The mass equation is linear in m:
+\[
+ m_y+\alpha m=\beta,\quad
+ \alpha=8\pi rD/J,\quad
+ \beta=4\pi r^2[D/J+J(D Z^2+H)].
+\]
+Thus \(I(y)=\int_0^y\alpha,\ m=e^{-I(y)}\int_0^y e^{I(s)}\beta(s)ds\). The centre anchor m(0)=0 excludes the homogeneous solution. With positive f, the relative lapse equation has direct inverse
+\[
+ q(y)=-\int_y^1 8\pi rJ D(f/J^2+Z^2)/f\,ds,\quad N=\sqrt f\,e^q .
+\]
+This supplies the common normalized Schwarzschild wall clock q(1)=0. The exterior mass M=m(1) is an **output** of centre reconstruction on initial data; it is not an independently prescribed second mass anchor. W7.3/4 prove that it stays fixed for smooth on-shell evolution.
+
+Written uniform reconstruction lemma: fix a small ordinary uniform neighbourhood of the original static J=1,Z=0, with smooth regular parity (J even, Z odd). If \(\epsilon=\|J-\bar J\|_\infty+\|Z-\bar Z\|_\infty\) for two such inputs, then \(|r-\bar r|\le y\epsilon\), and \(r/y\) stays in a compact positive interval. The explicit original D,H are smooth functions of y² and r/y on that compact set (the apparent y²/r² factor is regular in r/y). Thus \(|\Delta D|+|\Delta H|\le C\epsilon,\ |\alpha|\le C y,\ |\beta|\le C y^2,\ |\Delta\alpha|\le C y\epsilon,\ |\Delta\beta|\le C y^2\epsilon\). Subtracting the linear mass ODEs gives \((\Delta m)_y+\alpha\Delta m=\Delta\beta-\Delta\alpha\,\bar m\), with \(\bar m=O(y^3)\) and zero centre data. The integrating factor gives \(|\Delta m|\le C y^3\epsilon\); the f formula gives \(|\Delta f|\le C y^2\epsilon\), including at the centre. This ensures f>0 in a sufficiently small neighbourhood of the positive repaired background. The integrand of q is smooth and O(y); its difference is bounded by C y epsilon under the positive margins, yielding \(\|\Delta q\|_\infty+\|\Delta N\|_\infty\le C\epsilon\). Regular parity is preserved by the integrals: r odd, m odd with cubic zero, f,q,N even. This is a global ordinary uniform Lipschitz constraint map, not yet the required weighted high-order graph-Lipschitz/tame bound.
+
+For a patched independent material state (J,Z on a centre interval and W on a collar), perform the same integrating-factor reconstruction up to a fixed interior matching point. Thereafter reconstruct r,m by the regular two-dimensional ODE \(r_y=J,\ m_y=4\pi r^2J\rho\), using the explicit W inverse to supply J,Z. The collar excludes r=0 and all inverse denominators have uniform positive margins near the original background. Standard local ODE existence and continuous dependence, with Gronwall on the finite collar and sufficiently small uniform neighbourhood, give unique reconstruction across it with Lipschitz dependence on the inner r,m data and W. q is integrated from the wall as above; N needs no extra initial gauge parameter. On the overlap require the exact chart transition, not two independent material values. This writes a nonlinear nonlocal reconstruction map for both action variants. It does not assert its boundedness in a merely first-energy norm or solve the time-dependent PDE.
+
+Exact algebra scripts/check_tov_global_radial_constraints.py; finite independent numerical quadrature/ODE comparison scripts/check_tov_global_constraint_reconstruction_numeric.py imports the literal W4 coefficient owner (blob 58400eb66a9620b3f9806688a1901d895fe40c57). For each action, static profile and regular nonstatic \(r=y(1+0.005(1-y^2)),Z=0.02y(1+0.3(1-y^2))\) on n=128,256,512; reversed speed n=512. These prescribed nonstatic profiles are NOT claimed to satisfy all wall-compatibility conditions. At n=512 the bare mass 0.014001413673525595, max quadrature/ODE mass and lapse differences 1.302034868810864e-12,1.2251311076738602e-12; repaired mass 0.01400153023855387, differences 1.3029490680827038e-12,1.2289058659575858e-12. Static mass agrees with original exact polynomial and signed speed reversal preserves mass. No time integration performed.
+
+### W7.3 Reverse the reconstructed mass time-defect: no independent momentum assumption
+
+On the smooth centre interval, supply J,Z evolving by W4 reduced equations, reconstruct r from centre. The exact J equation \(J_t=-(NZJ)_y\), parity and r(0)=0 imply r_t=-NZJ by integrating from zero. Now *do not assume* that the actual time derivative of reconstructed m equals the mixed Einstein target. In areal variables let \(g=Y_r,U=Y_t\), \(F=f\), \(K_m=m_t|_r-8\pi r^2 D f U g\); the prescribed target f_t is \(-16\pi rD f U g\), actual-target \(\Delta=-2K_m/r\). The solved material Euler residual \(\mathcal E_*=0\) uses the target f_t. Direct full action differentiation gives
+\[
+ \mathcal E_{\rm actual}-\mathcal E_*=-D U\Delta/(fN^2),\quad
+ \rho_t-2r^{-2}\partial_r(r^2D f U g)=U\mathcal E_*+Dg^2\Delta.
+\]
+The actual rho_t includes actual metric time derivatives. Differentiation of the reconstructed mass equation therefore yields
+\[
+ K_{m,r}+8\pi r Dg^2 K_m=0 .
+\]
+At the smooth regular centre \(K_m(0)=0\). The integrating factor forces K_m=0; the material equation becomes the actual Euler equation, and the W4 full stress Noether conservation holds. The discrepancy is identical in the fixed-label chart since both mass derivatives receive the same advection r_t m_r. This is an exact conditional constraint-propagation theorem for the reconstructed system, not circular substitution of the mixed Einstein equation. Source-tested scripts/check_tov_reconstructed_mass_propagation.py.
+
+### W7.4 Independent nonlinear chart patch: carry both radius and mass time defects
+
+If W evolves independently using the target E_t in W7.1, reconstructed radius and mass time derivatives need not initially be identified with the targets. Let \(E_r=r_t-r_t^*, E_m=m_t-m_t^*\) at fixed y. The actual-minus-target geometric part of W_t has second component
+\[
+ \delta=E_m/(rJ^2)+(L_r/2-m/(r^2J^2))E_r.
+\]
+Then the independently evolved chart gives \(U_t-U_t^*=-T^{-1}e_2\delta\). The inverse T is uniformly regular on the timelike collar. To prove propagation without presupposing actual equality, define \(M(y,r,m,J,Z)=4\pi r^2J\rho\). The actual W4 target vector field satisfies the independently checked full identity
+\[
+ (m_t^*)_y=M_r r_t^*+M_m m_t^*+M_J J_t^*+M_Z Z_t^* ,
+\]
+with exact source derivatives and N_y constraint, and \(J_t^*=(r_t^*)_y\). Subtract these target identities from actual differentiated reconstructed r_y=J,m_y=M. Thus
+\[
+ (E_r)_y=(U_t-U_t^*)_1,\quad
+ (E_m)_y=M_r E_r+M_m E_m+M_J(U_t-U_t^*)_1+M_Z(U_t-U_t^*)_2.
+\]
+The right side is a homogeneous linear system in E_r,E_m with regular bounded coefficients on a smooth positive-margin collar, even at y=1. At the inner interface a smooth matched interior supplies E_r=E_m=0 by W7.3. ODE uniqueness propagates the zero pair. This proves equivalence of the independent flux-chart PDE and original reduced material PDE **conditional on a smooth compatible patched solution**, not just formal coordinate substitution. Source-tested scripts/check_tov_patched_flux_constraint_defects.py.
+
+Consequently, a smooth global solution of this reduced system would pay the spherical mass, mixed momentum and radial lapse Einstein equations. The actual matter Euler/Noether and W3.4 Bianchi angular identity then pay the angular Einstein equation for r>0 (regular centre limit), since the momentum residual is identically zero through time. W3.8 mass constancy and conditional moving Israel and W6 matched corner integrand apply; the fixed-mass spherical exterior receiver obstruction still holds. These implications do not establish existence of the needed global solution, nor complete moving off-shell action, all-parity or physical certification.
+
+### W7.5 Acceptance and next actual nonlinear theorem
+
+Five new literal local source checks passed. Runner and proof manifest pin each, with 63 declared malformed-claim controls. Full aggregate, native F8, and kernel runs are not performed. Two initial source-hash mismatches were an extra newline in transferred scripts; actual committed bytes replayed and passed.
+
+Next: uniform nonlinear graph tame estimates in the nonlinear W chart, using the exact fixed singular projector, W6 graph-to-trace, the global constraint map and its weighted derivatives. Highest-order coefficient derivatives must be paid without assuming independent sup bounds of the unknown time jets. Combine with actual centre higher-energy estimates and common overlap flux, propagate domain compatibility and prove nonlinear iteration on a common time interval; or construct a convergent analytic solution with independently matched centre and wall data. W5 formal jets, W6 linearized energy, W7 explicit nonlinear reduction and conditional constraint propagation are now written: do not relist them as missing. They are not a substitute for the remaining existence theorem. All 12 lanes/36 original physical obligations remain open; no transfer to unrelated F8/G3/G4 geometry by resemblance.
