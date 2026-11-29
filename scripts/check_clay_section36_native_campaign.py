@@ -120,6 +120,7 @@ ROOTS = {
   "Welds/PNPSection45DisjointRivalPackingAcceptanceExact.lean",
   "Welds/PNPSection52SharedInternalCountercontrolAcceptanceExact.lean",
   "Welds/PNPSection54UniformSATBoundaryAcceptanceExact.lean",
+  "Welds/PNPSection60ConcreteCNFAcceptanceExact.lean",
  ]),
 }
 
