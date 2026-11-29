@@ -640,3 +640,21 @@ Historical arithmetic checkpoints remain separate task-specific donors;
 no automatic transfer into language weights. Formal 24=3*(9-1), E8,
 punctured-plane, C3 and semantic actions retain typed non-identification.
 No new execution or kernel acceptance from this correction.
+
+
+### CURRENT P0 active integrated learner
+Leech #5 active source configuration now dispatches through original P0
+CLI for preflight/train/resume/eval/generate/status and two-chunk smoke.
+Reuses existing LeechGPT, HistoryOrbitMoE/E8SharedOrbitHistoryMoE,
+original resonance loss, optimizer/RNG and checkpoint owner. Explicit
+student or deployed active path (no zero-gate fallback), preserved
+frozen gate/teacher/source parameters, sparse gradient coverage and
+actual active MoE update verification, strict source config and corpus
+identity, CE/PPL, route/history/phase/resonance observations, same-branch
+generation. Original dense remains control, not sole P0 model. See
+Leech docs/X369_P0_READY_TO_USE_20261129.md CURRENT section for actual
+private active spec and smoke command. Source-level U0-U4 integration
+written, regression/native execution unrun; local assets and GPU acceptance
+remaining. Native uninterrupted parity, larger budget, resonator training
+and horizon extension remain distinct; no quality promotion. Original
+registered research campaigns unchanged; mathematical endpoints parallel.
