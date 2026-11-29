@@ -572,3 +572,34 @@ C3^2/E8 architecture controls, novel-task transfer, general prover
 evaluation, empirical causal and quality/cost conclusions. Do not
 run to rediscover exact identities; local native evidence needed
 only for source/FP/learned outcomes after source construction.
+
+
+### Exact guard and effective routing capacity continuation
+
+Leech #5 8247515 extends the prior proof-first composite and route patch
+cut. Reopened original shared score, conditional interval, history
+fibre, F6 and punctured/E8 source feature owners. Conditional exact
+q gate (n-1)q_j-sum(other q), strict pairwise fused score/order,
+orientation zero fallback and squared cap comparison now implemented;
+independent native error intervals remain required. No false precision
+certificate from observed tolerance or exact ideal arithmetic.
+At width d, ideal relative active column bounds C2/C3 d, compact C3² d,
+matched F6 C3² 4d/3, E8 5d/8. At 384: 384/384/384/512/240.
+X369PuncturedPairRouteConsumerExact 5cfd0f2 reuses shared unary gauge,
+adds denominator-free dot/wedge inverse and zero residual relative
+score law. Existing punctured Fourier chart gives independent compact
+history directions for nonzero activation pairs; nonlinear F6 tail
+independence witness log(3/4) != 0. E8 only upper bound, no
+Leech identification. Native finite design rank is distinct.
+New exact finite rational D=B*C basis and weight transport, equal
+rank restricted design selection, scoped C2 zero-score residual
+adapter for C2/C3/C3²/E8 selected columns; native byte-level parity
+gate written. Multi-layer pilot and actual source design still open.
+New bounded native point replay retains exact x,h, masks, scores and
+observed native discrepancies; same-site route reopening is not an
+independent FP error enclosure. Four regression modules unrun; local
+independent SymPy 14/14 exact identities, Agda kernel unrun.
+Remaining actual source bounds, recurrent observation/successor
+closure, multi-layer capacity pilot, transfer, general proof verifier,
+and original quality/cost; W5/W6 unchanged independent lanes. No
+existing registration or F5/F6 changes, no native execution handoff.
