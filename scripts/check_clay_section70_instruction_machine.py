@@ -2,7 +2,7 @@
 """Section70 bounded model of the original CNF compiled instruction machine.
 
 Tests semantics, literal reads, clause dispatches, halt, canonical input
-and distinct full/early costs. This is NOT native Lean elaboration or TM time.
+and malformed-input rejection. This is NOT native Lean elaboration or TM time.
 """
 from itertools import product
 import json
@@ -94,15 +94,6 @@ def run(program, x):
         else:
             raise AssertionError(op)
     return state
-
-
-def early_visits(formula, x):
-    visits = 0
-    for c in formula:
-        visits += 1
-        if not any(eval_literal(l, x) for l in c):
-            return visits + sum(1 for l in c)  # unused for exact comparison
-    return visits
 
 
 def main():
