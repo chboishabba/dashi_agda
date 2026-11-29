@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "scope": "finite exact arithmetic diagnostic, not native kernel or curve-moduli admission",
+  "sympy": "1.14.0",
+  "blobs": {
+    "check_paper9_monster_supersingular_atlas.py": "8a937fd983c3859af8feedfa0debe9b01d34a792",
+    "check_paper9_monster_cycle_action.py": "bdad54d4c7ab8afa3e601c4c4a8c833e47423968",
+    "check_paper9_monster_joint_observation.py": "4a71caf4db136c31bb885fd934bc2f05c9ac02a6",
+    "check_paper9_monster_typed_joint_codec.py": "023dee03f85fac5532a656b87773a719621d45f4"
+  },
+  "levels": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "operator_count": 40,
+  "commutator_pairs": 60,
+  "subsets_tested": 15,
+  "primitive_minimum_uniform_families": [
+    [
+      2,
+      3,
+      5
+    ],
+    [
+      2,
+      5,
+      7
+    ]
+  ],
+  "rank_Q": 27,
+  "rank_F3": 27,
+  "unit_smith_invariants": 27,
+  "joint_signed_basis": 54,
+  "joint_refusals": 54,
+  "global_primitive_retention_min": 5,
+  "prime_local_primitive_retention_min": 6,
+  "full_codec_signed_basis": 84,
+  "full_codec_random_roundtrips": 2500,
+  "full_codec_refusals": 65,
+  "minimal_families": {
+    "2": [],
+    "3": [],
+    "5": [],
+    "7": [],
+    "11": [
+      3
+    ],
+    "13": [],
+    "17": [
+      2
+    ],
+    "19": [
+      7
+    ],
+    "23": [
+      2
+    ],
+    "29": [
+      2
+    ],
+    "31": [
+      2
+    ],
+    "41": [
+      2
+    ],
+    "47": [
+      2
+    ],
+    "59": [
+      3
+    ],
+    "71": [
+      2,
+      5
+    ]
+  },
+  "lean_literal_left_inverse_entries_checked": 170,
+  "lean_commit": "c4dd4f702f8208f3ad7a551d5c9fa87c97f980e8",
+  "kernel_status": "not run"
+}
