@@ -3,7 +3,7 @@ module DASHI.Cognition.PNF.X369Source384ChartMetricExact where
 -- Original Leech-LILA: Anatolii Kornienko. DASHI extension.
 -- Existing E8/puncture/B4 owners have different action types.
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.Nat using (Nat; _*_; _+_)
+open import Agda.Builtin.Nat using (Nat) renaming (_*_ to _*N_; _+_ to _+N_)
 open import Data.Fin using (Fin)
 open import Data.Product using (_×_; _,_)
 open import Data.Integer using (ℤ; _+_; _-_; _*_; +_)
@@ -33,10 +33,10 @@ nativeRoundtrip (b , (s , c)) = refl
 laneRoundtrip : ∀ x → toLanes (fromLanes x) ≡ x
 laneRoundtrip (b , (c , s)) = refl
 
-sourceWidth : 384 ≡ 16 * 3 * P.puncturedNineCount
+sourceWidth : 384 ≡ 16 *N 3 *N P.puncturedNineCount
 sourceWidth = P.fullLearner
 
-sourceSectorCount : 384 ≡ 128 + 256
+sourceSectorCount : 384 ≡ 128 +N 256
 sourceSectorCount = refl
 
 -- Three real directed correlation channels. Their DC is product of
@@ -86,3 +86,17 @@ triadReopenB = C.reopenB
 triadReopenC = C.reopenC
 pairReopenFirst = Pair.recoverFirstScaled
 pairReopenSecond = Pair.recoverSecondScaled
+
+
+-- Metric correction on the one-dimensional constant site axis.
+-- For J^2=8J, (4I+J)^2(9I-J)=144I, denominator-cleared.
+-- Coefficient multiplication in the algebra I,J is the following
+-- two identities; the actual 8x8 matrix lift is a separate finite
+-- realization (executed independently in SymPy).
+constantMetricI : (+ 16) * (+ 9) ≡ (+ 144)
+constantMetricI = refl
+
+constantMetricJ : (+ 16) * ((+ 0) - (+ 1)) +
+                  (+ 16) * (+ 9) -
+                  (+ 16) * (+ 8) ≡ (+ 0)
+constantMetricJ = refl
