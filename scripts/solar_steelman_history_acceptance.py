@@ -139,7 +139,7 @@ def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None,power_
     U,V,J=section(leaf_receipt['Q'],leaf_receipt['L'],leaf_receipt['R'].rows,knots,leaf_receipt['R'])
     M=S.Matrix([[q(v) for v in row] for row in aggregate['matrix']])
     if power_profile:
-        from solar_steelman_history_power_profile import finite_power_profile,contraction_profile
+        from solar_steelman_history_power_profile import finite_power_profile,contraction_profile,reverse_return
         builder=finite_power_profile if power_builder is None else power_builder
         f=builder(M,U,V,J,p,endpoint_majorant=r0)
     else:
@@ -151,6 +151,7 @@ def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None,power_
     if power_profile:
         result=contraction_profile(f['profile'],H,e,u)
         result.update(bounds=bounds,clock=clock,derivatives=(D,Dh),endpoint_ratio_bound=r0,
+                      reverse_return=reverse_return(f['profile'],e,u),
                       power_arithmetic={k:f[k] for k in ('arithmetic_error','base_error','precision_bits','row_partition') if k in f},
                       status='CONDITIONAL_CONTRACTION' if result['contracting'] else 'SUFFICIENT_BOUND_NOT_MET')
         return result

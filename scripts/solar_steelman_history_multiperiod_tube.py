@@ -71,6 +71,26 @@ def budget(q,rho,G0,I,D,r0,r,Hratio,Hrhs,bc):
                 return_margin=1-q-lip,
                 status='CONDITIONAL_MULTIPERIOD_TUBE_BUDGET')
 
+def choose_radius(q,G0,I,D,r0,r,Hratio,Hrhs,bc,ambient_cap):
+    """Construct a positive rational radius from the same-horizon budget.
+    Uses only already authenticated bounds. No trial numerical trajectory.
+    """
+    q,G0,I,D,r0,r,Hratio,Hrhs,bc,C=map(rational,
+        (q,G0,I,D,r0,r,Hratio,Hrhs,bc,ambient_cap))
+    if not 0<=q<1 or G0<1 or r<r0 or min(I,D,r0,Hratio,Hrhs,bc)<0 or C<=0:
+        raise ValueError('invalid reverse radius inputs')
+    G=4*G0
+    H=Hrhs*max(1,r)**2+bc*Hratio
+    L=max(1,r0)*(I*Hratio+D*H*G*G)+2*Hratio*G*G
+    caps=[C/(2*G),Q(1)]
+    if Hratio:caps.append(1/(max(1,I)*Hratio))
+    if D*H:caps.append(1/(4*D*H*G))
+    if L:caps.append((1-q)/(2*L))
+    rho=min(caps)
+    z=budget(q,rho,G0,I,D,r0,r,Hratio,Hrhs,bc)
+    if not z['admitted'] or z['ambient_radius']>C:raise AssertionError('reverse radius not admitted')
+    return dict(z,radius=rho,reverse_gain_bound=G,reverse_remainder_bound=L)
+
 def fixture():
     h=lambda s:2+s
     h2=chart_history(h,Q(3),Q(2));assert h2(0)==3
@@ -81,5 +101,7 @@ def fixture():
     assert a['admitted']
     assert not budget(Q(1,2),Q(1,10),1,1,1,1,2,1,1,1)['admitted']
     assert not budget(Q(99,100),Q(1,1000),1,1,1,1,2,1,1,1)['admitted']
+    z=choose_radius(Q(1,2),1,1,1,1,2,1,1,1,Q(1,10))
+    assert z['admitted'] and z['radius']>0 and z['ambient_radius']<Q(1,10)
     print('PASS history chart inverse, same-horizon replay and reverse radius controls')
 if __name__=='__main__':fixture()

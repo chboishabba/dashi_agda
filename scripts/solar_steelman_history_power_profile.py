@@ -55,7 +55,29 @@ def contraction_profile(profile,return_norm,output_error,step_error):
                 max_output_error=(1-base-k*u)/(g**p+k) if g**p+k>0 else None,
                 power_profile=c)
 
+def reverse_return(profile,output_error,step_error,steps=32):
+    """Bracket the strict return-norm threshold with errors held fixed.
+    The cap is monotone in g; this is a budget, not evidence of a norm.
+    """
+    c=list(map(rational,profile));e,u=map(rational,(output_error,step_error))
+    if len(c)<2 or c[0]!=1 or min(c+[e,u])<0 or steps<1:
+        raise ValueError('invalid reverse budget')
+    if c[-1]==0 and e==u==0:
+        return dict(unbounded=True,admitted_lower=None,refused_upper=None)
+    v=max(c[-1],e+u)
+    lo=S.S.Zero;hi=max(S.S.One,1/v)
+    cap=lambda g:contraction_profile(c,g,e,u)['bound']
+    if cap(hi)<1:raise AssertionError('missing reverse upper bracket')
+    for _ in range(steps):
+        mid=(lo+hi)/2
+        if cap(mid)<1:lo=mid
+        else:hi=mid
+    return dict(unbounded=False,admitted_lower=lo,refused_upper=hi)
+
 def fixture():
+    z=reverse_return([1,S.Rational(1,2)],0,0)
+    assert z['admitted_lower']<2<=z['refused_upper']
+    assert reverse_return([1,0],0,0)['unbounded']
     # Nilpotent shear: large one-step norm, exact two-step cancellation.
     M=S.Matrix([[0,10],[0,0]]);I=S.eye(2)
     f=finite_power_profile(M,I,I,I,2)

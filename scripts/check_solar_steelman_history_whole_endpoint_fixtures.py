@@ -27,6 +27,7 @@ OWNERS=(
     'solar_steelman_history_trace_producer.py',
     'solar_steelman_history_phase_bank.py',
     'solar_steelman_history_trace_certificate.py',
+    'solar_steelman_history_acceptance.py',
     'solar_steelman_history_dense_decode.py',
     'solar_steelman_history_local_growth.py',
     'check_solar_steelman_history_real_core_energy.py',

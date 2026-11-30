@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "owner": "PR #1537",
-  "classification": "PARTITIONED_ORIGINAL_IDENTITIES_SOURCE_WRITTEN",
+  "classification": "PARTITIONED_IDENTITIES_AND_REVERSE_RADIUS_SOURCE_WRITTEN",
   "controlling_roadmap": "Docs/roadmaps/FilsingerWholeEndpointGeometryWeldMaxCut20261129.md",
   "audited_existing_owners": [
     "master DASHI/Physics/Motors/SmithFilsingerFullVectorPoyntingPortWeldExact.agda",
@@ -99,7 +99,7 @@
     },
     {
       "id": "L4",
-      "need": "original authenticated section + exact embedded power profile with strict full-history return bound; heat and flight ledgers reconstructed, not contracted"
+      "need": "Same-horizon Hessian and constructive positive-radius search authored; conditional on strict original return and actual bound execution"
     },
     {
       "id": "L5",
@@ -111,5 +111,5 @@
     }
   ],
   "acceptance": "NOT_FULL_STABILITY_NOT_ORIGINAL_PHYSICAL_ADMISSION",
-  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts. Actual-model Hessian and uncertain-period envelope construction source-written, not executed. Exact nominal harmonic and original campaign sources written, not executed; checkpoint cache is trusted local only, no external proof authority. Phase-local ratio operator and causal replay added; uniform clock/chart bound retained, no original run. Extended Foster energy-core weighted replay and ambient norm transfer source-written only. Checkpointed power arithmetic and endpoint-only readback authored; trace production and individual expensive operations still need bounded partitioning if necessary. Trace production and lazy decode authored, not executed; individual slabs and final publication may exceed time cap. Shared canonical coefficient bank and direct fallback authored; no original execution. Original identity partition and explicit leaf inverse authored, unexecuted."
+  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts. Actual-model Hessian and uncertain-period envelope construction source-written, not executed. Exact nominal harmonic and original campaign sources written, not executed; checkpoint cache is trusted local only, no external proof authority. Phase-local ratio operator and causal replay added; uniform clock/chart bound retained, no original run. Extended Foster energy-core weighted replay and ambient norm transfer source-written only. Checkpointed power arithmetic and endpoint-only readback authored; trace production and individual expensive operations still need bounded partitioning if necessary. Trace production and lazy decode authored, not executed; individual slabs and final publication may exceed time cap. Shared canonical coefficient bank and direct fallback authored; no original execution. Original identity partition and explicit leaf inverse authored, unexecuted. Reverse return budget and automatic nonlinear radius authored, unexecuted."
 }

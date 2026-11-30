@@ -6,7 +6,7 @@ No measured physical admission, checkpoint execution or kernel claim.
 import sympy as S
 from bisect import bisect_left,bisect_right
 from solar_steelman_history_exact_bounds import abs_upper,outward
-from solar_steelman_history_multiperiod_tube import gains,budget
+from solar_steelman_history_multiperiod_tube import gains,budget,choose_radius
 from solar_steelman_nonlinear_history_quotient import branch_budget
 
 def q(x):
@@ -48,7 +48,8 @@ def model_bounds(m,a,R,gain=100,Wstar=100,r0=0):
     R,g,W,r0=map(q,(R,gain,Wstar,r0))
     if R<=0 or g<0 or r0<0 or W<=0 or R>=W/2:
         raise ValueError('positive interior reservoir tube required')
-    H=m['H'];Hi=H.inv()/2; n=len(a['models'])
+    from solar_steelman_history_matrix_enclosure import metric_inverse
+    H=m['H'];Hi=metric_inverse(H)/2; n=len(a['models'])
     i=m['d']['M'].rows+m['d']['N'].rows+H.rows
     nc=i+32;d=nc+5*n+4
     e0,e1,h0,h1,p=[nc+k*n for k in range(5)]
@@ -132,7 +133,26 @@ def periodic_slabs(slabs,delay,period_lo,period_hi,periods):
         t=hi
     return out,T
 
-def same_horizon_tube(m,a,linear_certificate,local,rho,ambient_cap):
+def branch_safe_cap(a,r0,gain=100,Wstar=100):
+    """Explicit cap from the global positive store floor and occupied faces."""
+    r0,g,W=map(q,(r0,gain,Wstar))
+    rows=[]
+    for _,_,c in a['models']:
+        floor=outward(c[0],'lower')-2*sum(mag(c[k]) for k in range(1,5))
+        if floor<=0:raise ValueError('no positive store floor')
+        s1=2*sum(k*mag(c[k]) for k in range(1,5))
+        s2=2*sum(k*k*mag(c[k]) for k in range(1,5))
+        rows.append((floor,s1,s2))
+    base=min(W/4,min(v[0] for v in rows)/4,S.S.One)
+    r=max([S.S.One,r0]+[ratio_jet(*v,base)[1] for v in rows])
+    flows=[abs(q(a['flows'][j])) for j in a['order'][1:]]
+    if not flows or min(flows)<=0:raise ValueError('missing occupied face branch')
+    delta=min(F/(8*max(F,g)) for F in flows)
+    cap=min(base,delta/r)
+    if not branch_budget(flows,g,r*cap)['admitted']:raise AssertionError('cap branch refusal')
+    return cap
+
+def same_horizon_tube(m,a,linear_certificate,local,rho=None,ambient_cap=None):
     """Consume the existing power-profile result and authenticated phase gains.
     No new authority: caller must supply independently checked original
     same-model coefficient/trace and exact orbit. Do not accept a synthetic
@@ -152,10 +172,14 @@ def same_horizon_tube(m,a,linear_certificate,local,rho,ambient_cap):
         up,down=map(q,(local['metric_up'],local['metric_down']))
         g=gains(weighted,delay,T,r0*down,initial_scale=up,forcing_scale=up,output_scale=down)
     else:g=gains(lifted,delay,T,r0)
+    if ambient_cap is None:ambient_cap=branch_safe_cap(a,r0)
     h=model_bounds(m,a,ambient_cap,r0=r0)
     bc=max(v[4]+v[5] for v in lifted)
-    z=budget(linear_certificate['bound'],rho,g['linear'],g['initial_history'],
-             g['forcing'],r0,h['r'],h['Hratio'],h['Hrhs'],bc)
+    params=(g['linear'],g['initial_history'],g['forcing'],r0,h['r'],h['Hratio'],h['Hrhs'],bc)
+    if rho is None:
+        z=choose_radius(linear_certificate['bound'],*params,ambient_cap)
+    else:
+        z=budget(linear_certificate['bound'],rho,*params);z['radius']=q(rho)
     z.update(periods=len(profile),horizon=T,ambient_cap=q(ambient_cap),
              branch_margin=min(h['branch']['margins']))
     z['admitted']=bool(z['admitted'] and h['admitted_branches'] and

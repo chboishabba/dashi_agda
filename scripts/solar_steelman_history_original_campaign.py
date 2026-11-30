@@ -133,6 +133,8 @@ def run(args):
         z=identity_cache('endpoint-'+str(k),lambda k=k:encode(row(m,a,k)))
         rows[k]={name:(v if name=='cell' else S.sympify(v)) for name,v in z.items()}
     R,r=assemble(m,a,rows)
+    from solar_steelman_nonlinear_history_quotient import structural_identities
+    identity_cache('nonlinear-quotient',lambda:bool(structural_identities()))
     print('nominal, indexed, leaf and endpoint identities complete',flush=True)
     if args.stage=='identities':return
     if args.produce:
@@ -227,10 +229,21 @@ def run(args):
                     local=local,power_profile=True,power_builder=builder)
     result=dict(status='NORMALIZED_MODEL_LINEAR_COMPARISON',linear=linear,
                 model_key=common,nominal=nominal_result,indexed=indexed_result,physical_admission=False)
-    if linear['contracting'] and args.radius is not None:
-        result['tube']=same_horizon_tube(m,a,linear,local,S.Rational(args.radius),S.Rational(args.ambient_cap))
-    save(work/'endpoint.json',result);progress('power and optional tube')
+    # Persist the complete linear budget before attempting the nonlinear
+    # stage, so a nonlinear timeout cannot erase the paid return witness.
+    save(work/'linear-endpoint.json',result)
+    if linear['contracting'] and not args.linear_only:
+        result['tube']=same_horizon_tube(m,a,linear,local,
+            None if args.radius is None else S.Rational(args.radius),
+            None if args.ambient_cap is None else S.Rational(args.ambient_cap))
+        if result['tube']['admitted']:
+            result['status']='CONDITIONAL_NORMALIZED_MODEL_NONLINEAR_CONTRACTION'
+        else:result['status']='NORMALIZED_MODEL_NONLINEAR_SUFFICIENT_BOUND_NOT_MET'
+    elif not linear['contracting']:result['status']='NORMALIZED_MODEL_LINEAR_SUFFICIENT_BOUND_NOT_MET'
+    save(work/'endpoint.json',result);progress('power and tube')
     print('RESULT',result['status'],'strict',linear['contracting'],flush=True)
+    if not linear['contracting'] or ('tube' in result and not result['tube']['admitted']):
+        raise SystemExit(2)
 
 def fixture():
     M=np.eye(2)
@@ -260,14 +273,14 @@ def main():
     p.add_argument('--power-mode',choices=('dyadic','exact'),default='dyadic')
     p.add_argument('--power-bits',type=int,default=48);p.add_argument('--power-rows',type=int,default=8)
     p.add_argument('--slabs',type=int,default=1);p.add_argument('--seconds',type=int,default=90)
-    p.add_argument('--radius');p.add_argument('--ambient-cap')
+    p.add_argument('--radius');p.add_argument('--ambient-cap');p.add_argument('--linear-only',action='store_true')
     a=p.parse_args()
     if not any((a.metric,a.mediator,a.work)):fixture();return
     if not all((a.metric,a.mediator,a.work)) or not 1<=a.seconds<=90 or min(a.slabs,a.degree,a.power)<1:
         p.error('checkpoint arguments and positive limits required')
     if sum(bool(v) for v in (a.pair,a.pairs_file,a.produce))>1:p.error('choose one trace source')
     if not 8<=a.power_bits<=256 or a.power_rows<1:p.error('invalid power partition')
-    if (a.radius is None)!=(a.ambient_cap is None):p.error('radius and cap must be paired')
+    if a.radius is not None and a.ambient_cap is None:p.error('explicit radius requires explicit cap')
     def stop(*_):raise TimeoutError('bounded local slice; committed checkpoints retained')
     signal.signal(signal.SIGALRM,stop);signal.alarm(a.seconds)
     try:run(a)
