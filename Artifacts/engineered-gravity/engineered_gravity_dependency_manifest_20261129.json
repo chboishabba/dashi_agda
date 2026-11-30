@@ -1089,6 +1089,33 @@
       "physical_paid": false,
       "scope": "Written prepared-family smooth local radial solution proof by W8 analytic endpoint germs, scalar mass IFT and regular annulus anchored-lapse uniqueness; independent repaired spectral compactness proof. Literal-source checker PASS; analytic/PDE proof not independently accepted; general weighted IBVP and physical endpoints open.",
       "source_equation": "delta m=(-4 pi y^2 p_r0)h; partial_M F=-1; partial_t E_r=0; partial_t E_m=(partial_r m_t)E_r+(partial_m m_t)E_m"
+    },
+    "w10_common_nonlinear_graph_energy": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_nonlinear_flux_chart.py",
+      "checker": "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "source_git_blob_sha1": "3677798d7d265d59cb19d3c2549501279f3dde63",
+      "checker_git_blob_sha1": "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "physical_paid": false,
+      "scope": "Exact central paired fixed graph and wall cancellation; written weighted constraint reconstruction and no highest time jet loss a priori estimate conditional on lower continuation norm. General graph embedding/iteration open.",
+      "source_equation": "G_c=diag(d_y+3/y,d_y-1/y); G_w=d_z+P/z; E_s'<=C_s(B,margin,clock)(1+E_s)"
+    },
+    "w11_analytic_vacuum_trace_range": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_two_face_canonical_second.py",
+      "checker": "scripts/check_tov_analytic_vacuum_trace_range.py",
+      "source_git_blob_sha1": "932df2da6bbdd9ec4d0bf3acf7008a659f89dda8",
+      "checker_git_blob_sha1": "e5a0a865e1b104b70af3e5749f1b0de4ccf00ed2",
+      "physical_paid": false,
+      "scope": "Analytic all-parity local vacuum trace inverse by Gauss/Codazzi and Bianchi, conditional source/geometry matching; flat linear sideways Sobolev obstruction and causal trace range. Smooth curved causal IBVP and interior trace open.",
+      "source_equation": "C=(tau^2-trK^2-R(h))/2; C_a=div K-d tau; Ric_ab=0; normal Bianchi C_n+div C+2tau C=0; (C_a)_n-d_a C+tau C_a=0"
     }
   },
   "source_action_reconciliation": {

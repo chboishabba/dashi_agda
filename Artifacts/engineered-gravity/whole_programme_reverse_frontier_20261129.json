@@ -440,5 +440,36 @@
       "W12 F8/G3/G4 causal full-source evolution and physical source/receiver welds",
       "W13 literal/native/formal/physical acceptance"
     ]
+  },
+  "w10_w11_recut": {
+    "reference_head": "16fb059066da455f76be77f1ae06b5c2d5c94fd8",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "scripts/check_tov_analytic_vacuum_trace_range.py"
+    ],
+    "checker_git_blob_sha1": [
+      "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "e5a0a865e1b104b70af3e5749f1b0de4ccf00ed2"
+    ],
+    "donor_1554": {
+      "head": "cc9c73dd99a898637e9abeb4e71be833f881d3f4",
+      "path": "scripts/check_hopf369_br336_339_action_boundary.py",
+      "blob": "8e12bda0c3ca0b182d006684b96badcda293652f",
+      "scope": "Maxwell metric variation and source split, light characteristic and Ward, not full RMHD"
+    },
+    "written": [
+      "conditional all-order nonlinear weighted graph a priori estimate with low norm criterion and no top lapse trace",
+      "analytic local all-parity vacuum trace range and normal subsidiary proof",
+      "conditional common nonspherical corner cancellation",
+      "flat linear smooth sideways refusal and causal trace symbol"
+    ],
+    "remaining": [
+      "low continuation norm closure and nonlinear compatible iteration",
+      "source-identical all-parity interior attainment and curved causal/glancing trace",
+      "W12 original full-band and physical sources",
+      "W13 independent acceptance"
+    ],
+    "physical_paid": false
   }
 }
