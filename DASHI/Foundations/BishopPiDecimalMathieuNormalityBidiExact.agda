@@ -153,7 +153,9 @@ backward p normal m w valid q
     e = maxGap (λ v → N.discrepancy p m v (suc n)) (M.orbitWords m w valid)
     h = reverseBound (10 ^ m) (suc n) (λ v → N.count p m v (suc n))
       (w , valid) (M.orbitTail m w) e NP.≤-refl
-    scaled = NP.*-mono-≤ {m = suc q} NP.≤-refl h
+    scaled : suc q * O.orbitError p m w (suc n) (M.sizePred m w) (M.mass p m w (suc n)) ≤
+      suc q * ((3 * k) * e)
+    scaled = NP.*-mono-≤ NP.≤-refl h
     assoc : suc q * ((3 * k) * e) ≡ t * e
     assoc = solve 3 (λ q k e → q :* (con 3 :* k :* e) := (q :* (con 3 :* k)) :* e)
       refl (suc q) k e

@@ -885,3 +885,37 @@ from the actual Machin real, or import a proven same-real irrationality
 theorem with an explicit constructive apartness translation.
 No claim of exhaustive cross-branch absence. Source normality
 remains an open joint orbit estimate; BIDI does not pay that estimate.
+
+
+### Canonical receipt producer and existing classical irrationality donor
+
+Found original Lean main Integration/BishopVendoredMachinPiSemantics.lean
+(blob 6fcdd7e964c96ee74fb2f2e2f5623df0c81b1ded),
+eval_machinPi_eq_real_pi. Agda provenance owner
+BishopMachinPiLeanSemanticReceiptExact records no serialized
+cross-prover witness or observed kernel receipt. Mathlib v4.28.0
+Mathlib/Analysis/Real/Pi/Irrational.lean (blob
+3ce4808cca74a208bf88ae3f66e0dfb78e243db4) supplies actual
+irrational_pi, Bhavik Mehta's formalization of Cartwright's proof.
+https://github.com/leanprover-community/mathlib4/blob/v4.28.0/Mathlib/Analysis/Real/Pi/Irrational.lean
+New proofs/paper9/BishopMachinPiIrrationality.lean companion consumes
+the existing mirror, proves irrationality and positive rational
+boundary separation/gap in Lean. Kept in this PR rather than altering
+closed Lean PRs #104/#112/#24 or unrelated open Clay branches.
+Needs matching Lean Integration environment and local kernel acceptance;
+not wired into an independent Lake project, no cross-prover receipt.
+Classical positive gap existence is not yet an Agda computable
+apartness witness.
+
+New BishopPiDecimalCanonicalReceiptProducerExact constructs literal
+reference candidate from original W.v adjacent sums, adaptive root
+and original positive scale witness, decidable natural cross check,
+tryStage and fail-closed finite diagonal search. totalFromTermination
+constructs the actual DeepReceipt family from successful-stage
+witnesses; no unbounded search termination asserted. Next: attach
+quantitative separation (with actual source evaluation/provenance)
+to original cofinal shrinking windows and construct CanonicalTermination.
+This removes need to invent new irrationality argument in Lean,
+not the remaining constructive cross-prover bridge.
+Native count and orbit error BIDI already source-written; actual
+pi-specific joint asymptotic estimate remains open.

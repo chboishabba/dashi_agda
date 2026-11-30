@@ -116,7 +116,8 @@ select f (x ∷ xs) with f (proj₁ x)
 
 orbitTail : ∀ m → Nat → List (Bounded (10 ^ m))
 orbitTail m w =
-  select (λ v → not (v == w) ∧ member v (images m w)) (allBelow (10 ^ m))
+  let candidates = images m w
+  in select (λ v → not (v == w) ∧ member v candidates) (allBelow (10 ^ m))
 
 sizePred : Nat → Nat → Nat
 sizePred m w = length (orbitTail m w)
