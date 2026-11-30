@@ -1,5 +1,5 @@
 // Section65: actual tape-block hyperfabric, canonical Viola transcript and BIDI replay.
-function campaign(){
+function campaign(kernelOnly){
 "use strict";
 const ck=(b,m)=>{if(!b)throw Error(m)},seq=n=>Array.from({length:n},(_,i)=>i),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const A=-1,R=-2,blank=2;
@@ -77,6 +77,7 @@ function fixtures(N){
  return F;
 }
 function small(N){let f=new Set([0,(1<<N)-1]);for(let i=0;(1<<i)<N;i++)f.add(seq(N).reduce((v,x)=>v|((x>>i&1)<<x),0));return f}
+if(kernelOnly)return {run,encode,verify,prepare,local};
 let S={machines:0,originalRuns:0,actualEvents:0,alphaCandidates:0,componentComparisons:0,positiveReplays:0,ownedEvents:0,ownedInputBits:0,productChecks:0,signedPartitionChecks:0,negativeControls:0,zeroIntervals:0,nontrivialCrossings:0,canonicalCuts:0,spliceChecks:0,acceptedOutsideSupport:0,strictSpliceFibres:0,capacityViolationFibres:0,accepted:0,rejected:0,rows:[]};
 for(const N of [4,6,8]){let T=36,U=2**N,L=small(N);for(const M of fixtures(N)){let runs=seq(U).map(x=>run(M,x,N,T));S.machines++;S.originalRuns+=U;S.actualEvents+=runs.reduce((v,r)=>v+r.rows.length-1,0);
  for(const b of [3,6,9]){let map=new Map();for(const r of runs){let a=encode(r,T,b);map.set(JSON.stringify(a),a);ck(a.cross.length*b<=T,"average crossing capacity");S.canonicalCuts+=a.cuts.length}
