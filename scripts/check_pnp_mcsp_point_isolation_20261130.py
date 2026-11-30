@@ -3,7 +3,7 @@ from itertools import product
 from collections import Counter
 from bisect import bisect_left
 import json
-from check_pnp_mcsp_prefix_cegis_20261130 import evaluate, prefix_counterexample, family
+from check_pnp_mcsp_prefix_cegis_20261130 import evaluate, prefix_counterexample, family, merge as cegis_merge
 
 
 def needle(n, x):
@@ -40,6 +40,8 @@ def dyadic_cover(n, points):
 
 def patch(n,old,k,bits,s):
     """Sparse/cube update, returning None on budget refusal, never NO to MCSP."""
+    assert n>=1 and 0<=k<=k+len(bits)<=1<<n and len(old[0])<=s
+    assert all(bit in (0,1) for bit in bits)
     gates=list(old[0]); out=old[1]; base=n+2
     D={k+j for j,bit in enumerate(bits) if evaluate(n,old,k+j)!=bit}
     cubes=dyadic_cover(n,D)
@@ -47,15 +49,30 @@ def patch(n,old,k,bits,s):
         gates.append((a,b,op));return base+len(gates)-1
     for lo,span in cubes:
         r=n-(span.bit_length()-1); js=list(range(n-r,n))
-        if r==0:out=emit(out,out,3);continue
+        if r==0:
+            out=1-out if out in (0,1) else emit(out,out,3)
+            continue
         if r==1:
-            j=js[0];out=emit(out,j+2,6 if lo>>j&1 else 9);continue
+            j=js[0]; positive=bool(lo>>j&1)
+            if out in (0,1):
+                out=j+2 if positive != bool(out) else emit(j+2,j+2,3)
+            else:out=emit(out,j+2,6 if positive else 9)
+            continue
         a,b=js[:2]; v=emit(a+2,b+2,1<<(2*(lo>>a&1)+(lo>>b&1)))
         for j in js[2:]:v=emit(v,j+2,8 if lo>>j&1 else 4)
         out=v if out==0 else emit(out,v,6)
     assert len(gates)<=len(old[0])+sum(max(1,n-(span.bit_length()-1)) for lo,span in cubes)
     if len(gates)>s:return None,cubes
     return (tuple(gates),out),cubes
+
+
+def merge_with_patch(n,s,old,k,bits,stats):
+    code,_=patch(n,old,k,bits,s)
+    if code is not None:
+        stats['fast_path']+=1
+        return code,[]
+    stats['fallback']+=1
+    return cegis_merge(n,s,old,k,bits,stats)
 
 
 def campaign():
@@ -98,6 +115,24 @@ def campaign():
         code,cubes=patch(n,((),0),(1<<n)-1,(1,),n-1)
         assert code is not None and len(code[0])==n-1
         C['needle_bypasses']+=1
+    baseline=Counter(); hybrid=Counter()
+    for n,s in ((1,0),(1,1),(2,0),(2,1),(3,1),(3,2)):
+        F=family(n,s); N=1<<n
+        for j,(y,old) in enumerate(F.items()):
+            if j>=min(6,len(F)):break
+            for k in (0,N//2,N-1,N):
+                bits=() if k==N else ((y>>k&1)^1,)
+                a,_=cegis_merge(n,s,old,k,bits,baseline)
+                b,_=merge_with_patch(n,s,old,k,bits,hybrid)
+                assert (a is None)==(b is None)
+                if b is not None:
+                    assert len(b[0])<=s
+                    assert all(evaluate(n,b,x)==evaluate(n,old,x) for x in range(k))
+                    assert all(evaluate(n,b,k+j)==bit for j,bit in enumerate(bits))
+                C['hybrid_checks']+=1
+    assert hybrid['sat_calls']<=baseline['sat_calls'] and hybrid['fast_path']>0
+    C['baseline_sat_calls']=baseline['sat_calls'];C['hybrid_sat_calls']=hybrid['sat_calls']
+    C['fast_path']=hybrid['fast_path'];C['fallback']=hybrid['fallback']
     return dict(status='PASS',stats=dict(C),rows=rows,
                 scope='Explicit B2 rivals, adversarial legal point-only refinement, exact dyadic patch with budget refusal; no universal solver or lower bound')
 
