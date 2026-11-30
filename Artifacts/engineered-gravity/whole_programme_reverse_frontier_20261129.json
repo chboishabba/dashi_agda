@@ -427,7 +427,7 @@
   "unpaid_physical_count": 36,
   "w9_recut": {
     "reference_head": "0c2f7efb0b164a83126c456dd055c523b45aab3b",
-    "scope": "Written proof candidate; not execution or physical acceptance; 36 original unpaid physical obligations preserved",
+    "scope": "Written proof candidate; literal-source symbolic checker PASS, not analytic/kernel/native/physical acceptance; 36 original unpaid physical obligations preserved",
     "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
     "checker": "scripts/check_tov_prepared_global_radial_weld.py",
     "checker_git_blob_sha1": "bb2dc8698ba6ef18f27a24ed3e555e6be432f658",
