@@ -177,3 +177,61 @@ indexedOuterRow : ∀ {K : Set} m (x : K × Address) →
   retainIndex row (retainIndex (outer m) x) ≡
   retainIndex (outer m) (retainIndex row x)
 indexedOuterRow m (k , x) = cong (λ u → k , u) (outerRow m x)
+
+
+-- Actual four-bit group law through the original Subset4 map.
+xorBits : Bits4 → Bits4 → Bits4
+xorBits (bits4 a b c d) (bits4 e f g h) =
+  bits4 (W._xor_ a e) (W._xor_ b f) (W._xor_ c g) (W._xor_ d h)
+
+decodeDifference : ∀ m n →
+  decode (W.symmetricDifference m n) ≡ xorBits (decode m) (decode n)
+decodeDifference m n = decodeEncode (xorBits (decode m) (decode n))
+
+decodeInjective : ∀ {m n} → decode m ≡ decode n → m ≡ n
+decodeInjective {m} {n} p =
+  trans (sym (encodeDecode m)) (trans (cong encode p) (encodeDecode n))
+
+bitAssoc : ∀ a b c →
+  W._xor_ (W._xor_ a b) c ≡ W._xor_ a (W._xor_ b c)
+bitAssoc false false false = refl
+bitAssoc true false false = refl
+bitAssoc false true false = refl
+bitAssoc true true false = refl
+bitAssoc false false true = refl
+bitAssoc true false true = refl
+bitAssoc false true true = refl
+bitAssoc true true true = refl
+
+bitsAssoc : ∀ a b c → xorBits (xorBits a b) c ≡ xorBits a (xorBits b c)
+bitsAssoc (bits4 a b c d) (bits4 e f g h) (bits4 i j k l)
+  rewrite bitAssoc a e i | bitAssoc b f j | bitAssoc c g k | bitAssoc d h l = refl
+
+differenceAssoc : ∀ a b c →
+  W.symmetricDifference (W.symmetricDifference a b) c
+  ≡ W.symmetricDifference a (W.symmetricDifference b c)
+differenceAssoc a b c = decodeInjective (proof a b c)
+  where
+  proof : ∀ a b c →
+    decode (W.symmetricDifference (W.symmetricDifference a b) c)
+    ≡ decode (W.symmetricDifference a (W.symmetricDifference b c))
+  proof a b c
+    rewrite decodeDifference (W.symmetricDifference a b) c
+          | decodeDifference a b
+          | decodeDifference a (W.symmetricDifference b c)
+          | decodeDifference b c = bitsAssoc (decode a) (decode b) (decode c)
+
+outerCompose : ∀ a b x →
+  outer a (outer b x) ≡ outer (W.symmetricDifference a b) x
+outerCompose a b (s , t) = cong (λ u → u , t) (sym (differenceAssoc a b s))
+
+outerTwice : ∀ a x → outer a (outer a x) ≡ x
+outerTwice a (s , t)
+  rewrite sym (differenceAssoc a a s)
+        | W.symmetricDifferenceSelf a | W.symmetricDifferenceEmptyLeft s = refl
+
+outerCommute : ∀ a b x → outer a (outer b x) ≡ outer b (outer a x)
+outerCommute a b x =
+  trans (outerCompose a b x)
+    (trans (cong (λ m → outer m x) (W.symmetricDifferenceCommutative a b))
+           (sym (outerCompose b a x)))
