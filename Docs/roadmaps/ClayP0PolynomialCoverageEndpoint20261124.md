@@ -1,4 +1,8 @@
 
+## Live Section73 one-sided local hitting and exact finite-state consumer — 2026-11-30
+
+[Seed/circuit separation, nonlocal sampling and prefix-trie lower control, CHMY local hitting target, exact periodic finite-state witness and signed transition ledger](PNPSection73LocalHittingConsumerGeometry20261130.md). One-sided local hitting suffices; no compulsory full PRG. Fixed finite-state positive control O_K(log N) output circuit size proof-written, 640 terminal laws, 1801 reopened reps, 39366 signed triad checks locally PASS; NOT work-tape bound or full native optimizer. Agda/Lean tools absent, no CI. Section65/68 actual tape/rejection splice reused; all thirteen universal contracts remain OPEN.
+
 ## Live Section72 signed mixture geometry and source-indexed prefix seam — 2026-11-30
 
 [Native carrier correction, common-dual/parity and sparse repair barriers, exact signed prefix discrepancy, exhaustive restricted tensor-storage comparator](PNPSection72SignedMixtureGeometry20261130.md). Section64–69 reused; CHMY Theorem21 square-root sufficient scale and arbitrary-small-mu quantifier retained. Linear mixtures cannot cancel common duals, low-degree polynomial-evaluation permutations preserve global parity; affine coset signs can cancel individual modes. Local Python all 256/65,536 functions and 12,634 controls passed; comparator is NOT native full optimizer or gate cost. Pi finite readback inspiration only. Actual machine-specific discrepancy and direct uniform verified discovery remain open; Section71 frozen proof systems retained. All thirteen universal contracts OPEN, no native acceptance or CI.
