@@ -32,6 +32,8 @@ The historical-file count is a filesystem/reachability count, not a count of mis
 - Mechanical owner-consensus actions: **{'mapping-required': 650, 'owner-consensus-review': 3}**; module-substitution candidates requiring post-rewrite LSP verification: **0**
 - Checkpointed consensus rewrites: **12** applied / **0** rolled back from **0** candidates
 - Shared-bundle owner scan: **{'no-current-owner': 4}**; no recipient assignment is authorized from this scan
+- Live declaration graph frontier: **{'aggregate_edges': 22, 'connected_bundles': 168, 'declaration_edges': 623, 'deletion_authorized': False, 'exact_owner_bundles': 0, 'facade_edges': 0, 'false_recipient_pairs': 22, 'historical_modules_scanned': 332, 'inline_bundles': 7, 'live_historical_modules': 204, 'live_import_edges': 654, 'modules_scanned': 3285, 'recipient_review_rows': 110, 'review_bundles': 161, 'terminal_edges': 632, 'terminal_recipients': 115}**; mapping file used: **false**
+- Graph-frontier deletion authorization: **false**
 - Removal guard classes: **{'probe-required': 647, 'static-context-safe': 7}**
 - Static context hazards: **{'aggregation-or-validation-surface': 14, 'exported-instances': 17, 'module-alias-scope': 645, 'no-using-clause': 654, 'opened-namespace': 1, 'public-reexports': 2}**
 - Context-evidence cache: **.dashi/round-stranded/ym-context-evidence-cache.json** (reused: **False**)
@@ -45,7 +47,7 @@ The historical-file count is a filesystem/reachability count, not a count of mis
 - Current-source orphan candidates (package evidence reported separately): **342**
 - Closed historical-only orphan islands: **342**; open orphan islands: **0**
 - External proof-cone items (nonblocking): **6**
-- Deletion authorized: **true**
+- Deletion authorized: **false**
 
 
 ## Completed or attempted

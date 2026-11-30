@@ -27,7 +27,9 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
                   static_removal_receipt: dict | None = None,
                   symbol_index: dict | None = None,
                   consensus_rewrites: dict | None = None,
-                  bundle_owner_scan: dict | None = None) -> dict:
+                   bundle_owner_scan: dict | None = None,
+                   graph_discovery: dict | None = None) -> dict:
+
     relevance = candidates.get("migration_relevance_counts", {})
     live_declaration_count = relevance.get("live-declaration-use", 0)
     source_bundles = bundles.get("bundle_count", 0)
@@ -126,6 +128,10 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
         for receipt in probe_receipts
         if receipt.get("status") not in {"probe-pass", "clean"}
     )
+    graph_blocks_deletion = bool(
+        (graph_discovery or {}).get("policy", {}).get("no_deletion_authorization", False)
+    )
+    deletion_authorized = bool((deletion_plan or {}).get("deletion_authorized", False)) and not graph_blocks_deletion
     return {
         "schema_version": 1,
         "purpose": "YM historical Round to canonical Clay migration roadmap",
@@ -148,6 +154,7 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
             "symbol_index": ".dashi/round-stranded/ym-migration-symbol-index.json",
             "consensus_rewrites": ".dashi/round-stranded/ym-consensus-rewrites.json",
             "bundle_owner_scan": ".dashi/round-stranded/ym-shared-bundle-owner-scan.json",
+            "graph_discovery": ".dashi/round-stranded/ym-graph-discovery.json",
         },
         "interpretation": {
             "historical_files_on_disk_are_not_outstanding_proofs": True,
@@ -224,6 +231,9 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
             "consensus_rewrite_applied_count": (consensus_rewrites or {}).get("cumulative_applied_count", (consensus_rewrites or {}).get("applied_count", 0)),
             "consensus_rewrite_rolled_back_count": (consensus_rewrites or {}).get("rolled_back_count", 0),
             "shared_bundle_owner_scan_evidence_counts": (bundle_owner_scan or {}).get("evidence_counts", {}),
+            "graph_discovery_summary": (graph_discovery or {}).get("summary", {}),
+            "graph_discovery_mapping_file_used": (graph_discovery or {}).get("sources", {}).get("mapping_file_used"),
+            "graph_discovery_deletion_authorized": (graph_discovery or {}).get("policy", {}).get("no_deletion_authorization") is False,
             "preflight_status_counts": preflight_status_counts,
             "preflight_applied_fix_count": preflight_fix_count,
             "preflight_queued_fix_count": preflight_queued_count,
@@ -241,7 +251,7 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
             "probe_plan_consumer_count": (probe_plan or {}).get("consumer_count", 0),
             "probe_plan_import_edge_count": (probe_plan or {}).get("import_edge_count", 0),
             "external_proof_cone_item_count": external_count,
-            "deletion_authorized": bool((deletion_plan or {}).get("deletion_authorized", False)),
+            "deletion_authorized": deletion_authorized,
         },
         "completed_or_attempted": completed,
         "remaining_steps": [
@@ -302,7 +312,7 @@ def build_roadmap(ledger: dict, plan: dict, candidates: dict, bundles: dict,
             },
         ],
         "deletion_gate": {
-            "authorized": bool((deletion_plan or {}).get("deletion_authorized", False)),
+            "authorized": deletion_authorized,
             "requirements": [
                 "all direct and reverse-cone consumers rewired",
                 "sanctioned Agda verification passes after rewrites",
@@ -452,6 +462,8 @@ def markdown(report: dict) -> str:
         f"- Mechanical owner-consensus actions: **{snap['symbol_index_mechanical_action_counts']}**; module-substitution candidates requiring post-rewrite LSP verification: **{snap['symbol_index_mechanical_module_substitution_candidate_count']}**",
         f"- Checkpointed consensus rewrites: **{snap['consensus_rewrite_applied_count']}** applied / **{snap['consensus_rewrite_rolled_back_count']}** rolled back from **{snap['consensus_rewrite_candidate_count']}** candidates",
         f"- Shared-bundle owner scan: **{snap['shared_bundle_owner_scan_evidence_counts']}**; no recipient assignment is authorized from this scan",
+        f"- Live declaration graph frontier: **{snap['graph_discovery_summary']}**; mapping file used: **{'true' if snap['graph_discovery_mapping_file_used'] else 'false'}**",
+        f"- Graph-frontier deletion authorization: **{'true' if snap['graph_discovery_deletion_authorized'] else 'false'}**",
         f"- Removal guard classes: **{snap['removal_guard_counts']}**",
         f"- Static context hazards: **{snap['static_context_reason_counts']}**",
         f"- Context-evidence cache: **{snap['context_evidence_cache']}** (reused: **{snap['context_evidence_cache_hit']}**)",
@@ -517,6 +529,7 @@ def main() -> int:
     parser.add_argument("--symbol-index", type=Path, default=Path(".dashi/round-stranded/ym-migration-symbol-index.json"))
     parser.add_argument("--consensus-rewrites", type=Path, default=Path(".dashi/round-stranded/ym-consensus-rewrites.json"))
     parser.add_argument("--bundle-owner-scan", type=Path, default=Path(".dashi/round-stranded/ym-shared-bundle-owner-scan.json"))
+    parser.add_argument("--graph-discovery", type=Path, default=Path(".dashi/round-stranded/ym-graph-discovery.json"))
     args = parser.parse_args()
     root = args.repo_root.resolve()
     base = root / ".dashi/round-stranded"
@@ -544,6 +557,7 @@ def main() -> int:
         json.loads((root / args.symbol_index).read_text()) if (root / args.symbol_index).is_file() else None,
         json.loads((root / args.consensus_rewrites).read_text()) if (root / args.consensus_rewrites).is_file() else None,
         json.loads((root / args.bundle_owner_scan).read_text()) if (root / args.bundle_owner_scan).is_file() else None,
+        json.loads((root / args.graph_discovery).read_text()) if (root / args.graph_discovery).is_file() else None,
     )
     output = root / args.output
     output.parent.mkdir(parents=True, exist_ok=True)

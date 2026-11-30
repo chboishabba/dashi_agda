@@ -76,6 +76,20 @@ def refresh(root: Path, regenerate_bundles: bool = False,
         "--output", str(base / "ym-shared-bundle-owner-scan.json"),
     ])
     _run(root, [
+        "scripts/round_migration_graph_discovery.py",
+        "--repo-root", ".",
+        "--prefix", "DASHI.Physics.YangMills",
+        "--focus",
+        "DASHI.Physics.YangMills.YMClayOriginalE1A3NativeF19WeightedBIDIExact",
+        "DASHI.Physics.YangMills.YMClayE1D1CrossNumeratorCenteringExact",
+        "DASHI.Physics.YangMills.YMClayE1D1OriginalCrossNumeratorNormalizedMomentFactorExact",
+        "DASHI.Physics.YangMills.YMClayOriginalWilsonNativeMarkedPushforwardExact",
+        "DASHI.Physics.YangMills.YMClayOriginalWilsonSpatialC3TimeMirrorBIDIExact",
+        "DASHI.Physics.YangMills.YMClayY369OriginalSingerWilsonFourMarkSourceWeldExact",
+        "--output", str(base / "ym-graph-discovery.json"),
+        "--markdown-output", "Docs/physics/YMClayLiveDeclarationGraphFrontier20261130.md",
+    ])
+    _run(root, [
         "scripts/round_migration_rewrite.py",
         "--repo-root", ".",
         "--plan", str(base / "ym-migration-plan.json"),
