@@ -11,6 +11,8 @@ import sympy as S
 import solar_earth_coarse_source_access as plane
 import solar_earth_coarse_finite_access as finite
 import solar_earth_planetary_motion_work as motion
+import solar_earth_source_history_budget as history
+from functools import lru_cache
 
 def save(path,obj):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,indent=2));tmp.replace(path)
@@ -21,14 +23,14 @@ def main():
     if not 0<a.seconds<=90 or a.cases<1:p.error('bounded execution')
     def timeout(*_):raise SystemExit(75)
     signal.signal(signal.SIGALRM,timeout);signal.alarm(a.seconds)
-    plane.fixture();finite.fixture();motion.fixture()
-    ns=finite.original();root=Path(a.work);root.mkdir(parents=True,exist_ok=True)
+    plane.fixture();finite.fixture();motion.fixture();history.fixture()
+    ns=finite.original();ns['shell']=lru_cache(maxsize=4)(ns['shell']);root=Path(a.work);root.mkdir(parents=True,exist_ok=True)
     # Same planar 108 cases, then finite SI shell in declared separate
     # domain; don't multiply these different carrier efficiencies.
     grid=[('plane',list(x)) for x in product((.005,.05),(100,1000,10000),(3,5,20),(0,5),(.001,.01,.1))]
     grid += [('finite',list(x)) for x in product((.005,.05,3.915,7.83),(1.,1e6),(1.,1.5,2.),(0.,np.pi/2),(.00001,.01),(0.001,1.))]
     names=('check_solar_earth_coarse_whole_endpoint.py','solar_earth_coarse_source_access.py',
-           'solar_earth_coarse_finite_access.py','solar_earth_planetary_motion_work.py',
+           'solar_earth_coarse_finite_access.py','solar_earth_planetary_motion_work.py','solar_earth_source_history_budget.py',
            'check_smith_filsinger_solar_ground_p1.py','check_smith_filsinger_solar_si_covariance.py',
            'solar_multiport_access_geometry.py')
     identity=dict(grid=grid,source_hashes={n:hashlib.sha256(Path(__file__).with_name(n).read_bytes()).hexdigest() for n in names},

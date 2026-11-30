@@ -136,7 +136,64 @@ def finite_case(ns,f,area,aspect,angle,volume,limit,incident=1.):
         all_polarization_outer_fraction=float(ev[-1]),covariance_outer_fraction=unrestricted['dual']/incident,
         current_rms_A=np.sqrt(unrestricted['current_sq']),termination_reciprocal=unrestricted['reciprocal'],
         resistive_load_ohm=candidate['resistance'],dual_gap_W=unrestricted['dual']-unrestricted['power'],
-        upper_ledger=upper,lower_ledger=lower,physical_admission=False)
+        upper_ledger=upper,lower_ledger=lower,
+        reverse_targets=[inverse_current_limited(Ztot,vp,cov/incident,limit,y) for y in (.001,1.,1000.,1e6)],
+        physical_admission=False)
+
+def inverse_current_limited(Z,V,Cunit,limit,target,cost=0.):
+    """Minimum incident W for specified net W on one fixed covariance ray.
+
+    Returns a dual necessary bound and a feasible point-frequency passive
+    matrix-load witness, plus a simple real resistor witness. All float,
+    fixed linear impedance (no saturation except ensemble current cap).
+    No claimed global environmental or hardware feasibility.
+    """
+    Z,V,Cunit=map(lambda x:np.asarray(x,complex),(Z,V,Cunit))
+    R=herm(Z);I=np.eye(len(R));Y=float(target+cost)
+    if target<0 or cost<0 or limit<=0 or not np.isfinite([Y,limit]).all():
+        raise ValueError('target domain')
+    if not psd(Cunit) or abs(np.trace(Cunit).real-1)>1e-10 or np.linalg.eigvalsh(R)[0]<=0:
+        raise ValueError('unit covariance or impedance')
+    if Y==0:return dict(target_W=target,cost_W=cost,dual_min_incident_W=0.,
+                        matrix_incident_W=0.,resistive_incident_W=0.)
+    def at(lam):
+        J=np.linalg.solve(R+lam*I,V)/2
+        n=float(np.trace(J@Cunit@J.conj().T).real)
+        p=float(np.trace((J.conj().T@(R+2*lam*I)@J)@Cunit).real)
+        h=float(np.trace(V.conj().T@J@Cunit).real/2)
+        return J,n,p,h
+    J,n,p,h=at(0.);lam=0.
+    if p<=0 or n<=0:return dict(target_W=target,cost_W=cost,status='DARK_COVARIANCE_RAY')
+    if Y*n>limit**2*p:
+        lo=0.;hi=max(Y/(2*limit**2),np.linalg.norm(R,2))
+        # p/n is weighted mean eig(R)+2 lambda, monotone increasing.
+        for _ in range(100):
+            mid=(lo+hi)/2;_,nm,pm,_=at(mid)
+            if Y*nm>limit**2*pm:lo=mid
+            else:hi=mid
+        lam=hi;J,n,p,h=at(lam)
+    P=Y/p
+    dual=max(0.,(Y-lam*limit**2)/h)
+    if P*n>limit**2*(1+1e-9) or abs(P-dual)>1e-8*P:
+        raise ValueError('inverse KKT gap')
+    # L=Z^H+2lambda I simultaneously realizes J at all source states.
+    L=Z.conj().T+2*lam*I
+    if not psd(L) or np.linalg.norm((Z+L)@J-V)>1e-9*max(np.linalg.norm(V),1e-30):
+        raise ValueError('inverse termination')
+    # With real load rI, power=r*current_sq; r>=Y/I² is sufficient.
+    floor=Y/limit**2;scale=max(np.linalg.norm(Z,2),floor)
+    best=None
+    for r in sorted(set([floor]+[max(floor,scale*10**(j/2)) for j in range(-12,13)])):
+        K=np.linalg.solve(Z+r*I,V);n0=float(np.trace(K@Cunit@K.conj().T).real)
+        if n0<=0:continue
+        req=Y/(r*n0)
+        if req*n0>limit**2*(1+1e-10):raise ValueError('resistor current')
+        if best is None or req<best[0]:best=(req,r)
+    if best is None or best[0]<dual*(1-1e-8):raise ValueError('inverse bracket')
+    return dict(target_W=target,cost_W=cost,dual_min_incident_W=dual,matrix_incident_W=P,
+                resistive_incident_W=best[0],resistive_load_ohm=best[1],
+                matrix_current_rms_A=float(np.sqrt(P*n)),matrix_lambda_ohm=lam,
+                physical_admission=False)
 
 def reverse_required_source(fraction,target,cost=0):
     """Only fixed linear fraction, no active current ceiling scaling.
@@ -163,6 +220,10 @@ def fixture():
     a=solve_access(Z,V,C,.1);b=real_resistive_candidate(Z,V,C,.1)
     assert a['lam']>0 and b['power']<=a['dual']+1e-12
     a=solve_access(Z,V,C,10.);assert a['lam']==0
+    z=inverse_current_limited(np.array([[1.]]),np.array([[1.]]),np.array([[1.]]),.1,1.)
+    assert abs(z['matrix_incident_W']-102.01)<1e-8 and abs(z['dual_min_incident_W']-102.01)<1e-8
+    z=inverse_current_limited(np.array([[1.]]),np.array([[1.]]),np.array([[1.]]),10.,1.)
+    assert abs(z['matrix_incident_W']-4)<1e-10
     assert reverse_required_source(S.Rational(1,100),1)==100
     assert reverse_required_source(0,1) is None
     assert covariance_dual(S.diag(2,1),S.Matrix([[1,0]]),S.Matrix([[S.Rational(1,2)]]),S.Matrix([[1]]),1,1,0)==S.Rational(3,2)
