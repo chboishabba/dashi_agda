@@ -514,3 +514,33 @@ fixed-depth pointwise convergence. It is not the native aggregate
 L1 proof or the Vec/Fin actual-count attachment. Kernel pending.
 The already-executed exact L1 controls remain independent checks.
 No new asymptotic premise discharged.
+
+
+Independent exact diagnostic updated and executed: 8880
+actual empirical word cells satisfy the new pointwise inverse bound;
+24 horizon/depth pairs also satisfy the recursive budget closed form
+and homogeneity. Prior exact carry/cylinder/inverse/negative controls
+rerun in the same committed script. No kernel execution.
+
+### Current gate register (supersedes earlier outstanding labels)
+
+- Source-written: raw signed root/factorial increment; actual carry
+  cross; finite shallow bucket reflection and uniqueness; receipt
+  family-to-source normality BIDI; finite signed inverse and
+  homogeneous pointwise inverse error transport.
+- Remaining finite proof wiring: numeric/Fin/Vec count attachment,
+  actual incoming/outgoing pointwise partitions, native aggregate
+  L1 (optional if pointwise route is used); kernel verification of
+  all newly written bodies. Not an additional asymptotic theorem.
+- Total receipt family: use actual irrationality/apartness of the
+  Bishop Machin real and shrinking original windows, not a bounded
+  successful search or a supplied unproved infinite oracle.
+- Sole substantive normality estimate: prove o(N) discrepancy (or
+  fixed-depth uniform append defect) for actual source shadows,
+  with normalized signed increments and independent digit time.
+  No audited CM/Hecke or source contraction result pays this.
+- Classical references: Chudnovsky series; standard Euclidean/ring
+  algebra; classical finite de Bruijn operator; Bailey--Crandall
+  base-2/16 perturbative equidistribution reduction (not base 10).
+  Existing DASHI owners retain attribution. No proof of normality
+  or independent new classical result is claimed.

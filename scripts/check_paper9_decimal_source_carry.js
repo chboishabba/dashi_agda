@@ -28,7 +28,7 @@ function run() {
      n+=Math.max(1,n>>4);bits+=Math.max(32,bits>>4);
    }
  }
- let carries=0, coarsen=0, cross=0, windows=0, dyadic=0, cylinderChecks=0, signedCells=0, zeroControls=0, rows=[];
+ let carries=0, coarsen=0, cross=0, windows=0, dyadic=0, cylinderChecks=0, signedCells=0, pointwiseCells=0, zeroControls=0, rows=[];
  for(const L of [32,64,128,256,512,1024,2048,4096]){
    let z=bracket(L,true),raw=bracket(L,false);
    assert(z.P===raw.P&&z.a*raw.d===raw.a*z.d&&z.u*raw.v===raw.u*z.v,"same rational endpoint");cross++;
@@ -74,6 +74,10 @@ function run() {
      for(let w=0;w<S;w++){assert(Ip[w]+total===BigInt(S)*bc[w]+Im[w],"signed inverse on actual counts");signedCells++}
      const D=bc.reduce((s,x)=>s+abs(BigInt(S)*x-total),0n);
      assert(D<=BigInt(m)*10n**BigInt(m-1)*BigInt(R),"L1 source bound");
+     const E=bc.reduce((e,x,i)=>{let v=abs(10n*x-BigInt(M[i]));return v>e?v:e},0n);
+     const budget=(n,e)=>n===0?0n:10n**BigInt(n-1)*e+budget(n-1,10n*e);
+     assert(budget(m,E)===BigInt(m)*10n**BigInt(m-1)*E&&budget(m,E)===budget(m,1n)*E,"homogeneous budget");
+     for(const x of bc){assert(abs(BigInt(S)*x-total)<=budget(m,E),"pointwise inverse");pointwiseCells++}
      defect.push({m,N,l1:R});
    }
    // Negative control: an equally deep dyadic bracket, odd numerator,
@@ -89,6 +93,6 @@ function run() {
  // x=1/11 repeats 09, despite gcd(10,11)=1 and exact carry/zero retention.
  let r=1n,orbit=[];for(let j=0;j<12;j++){orbit.push(Number(10n*r/11n));r=10n*r%11n}
  assert(orbit.join("")==="090909090909","periodic control");
- return {carries,coarsen,cross,windows,dyadic,cylinderChecks,signedCells,zeroControls,rows,normalityProved:false};
+ return {carries,coarsen,cross,windows,dyadic,cylinderChecks,signedCells,pointwiseCells,zeroControls,rows,normalityProved:false};
 }
 if(typeof console!=="undefined")console.log(JSON.stringify(run()));
