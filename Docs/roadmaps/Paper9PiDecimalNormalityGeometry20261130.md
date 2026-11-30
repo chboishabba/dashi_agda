@@ -1128,3 +1128,31 @@ If proof replay fails, repair the earliest real dependency rather
 than declaring receipt acceptance. No extra normality theorem or
 new analytic premise used here. P0 and normality gates unchanged
 beyond completing this concrete proof-input weld.
+
+
+### 1 December — literal-cross P0 proof lane (division-free coarsening)
+
+The computed-carry native batch fixture imports the normality-side
+carry and cylinder cone and asks the kernel to recompute large decimal
+quotients. This is unnecessary for P0. New
+BishopChudnovskyLiteralBatchCrossExact consumes the literal original
+GMP quotient and the two natural cross inequalities. For big =
+tail + p*10^k, tail<10^k, lowerCross/upperCross multiply and cancel
+the positive scale, preserving the strict upper boundary. coarsen
+uses the existing stdlib exponent product identity. bucket reflects
+these comparisons through the original adaptive sameReal acceptance;
+no new analytic premise and no digit division in this coarsening
+route. Original computed-carry proof remains an independent route.
+The new concrete BishopPiDecimalNativeLiteralBatchAcceptanceExact
+uses exactly the previous committed 16-digit receipt coordinates
+and gives four original Bishop bucket bodies, with literal
+quotient/remainder witnesses for depths 0,1,8,16. Native source
+written, not kernel-checked. This removes an avoidable dependency
+of P0 on normality infrastructure, not the original analytic cone
+or its acceptance. Local independent exact arithmetic diagnostic:
+8,133 admitted scaled rational intervals checked; 105,243 deep
+non-admissions retained; actual native 16-digit receipt independently
+replayed (literal prefix ratio, adjacent source, square-root sandwich,
+corners, digest and all 17 shallower depths). No Agda execution or
+measured kernel speedup. No CI. Candidate campaign still unexecuted;
+do not promote a performance result from source construction.
