@@ -13,7 +13,7 @@ open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
 open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
 open import Data.Product using (Σ; _,_; proj₁; proj₂)
 open import Relation.Nullary using (yes; no)
-open import Data.Empty using (⊥-elim)
+open open import Data.Empty using (⊥-elim)
 import Data.Integer.Base as Z
 import Data.Rational.Unnormalised as Q
 import DASHI.Foundations.BishopMachinArctanConstructionExact as Machin
@@ -53,7 +53,7 @@ cylinderBound a d m = NP.*-cancelʳ-< (suc d) (cylinder a d m) (10 ^ m)
   (NP.≤-<-trans (m/n*n≤m (C.scaleNumerator (C.rem a d) m) (suc d))
     (subst (λ x → x < (10 ^ m) * suc d)
       (sym (C.scaleNumeratorPower (C.rem a d) m))
-      (NP.*-monoʳ-< (10 ^ m) (m%n<n a (suc d)))))
+      (NP.*-monoʳ-< (10 ^ m) {{NP.m^n≢0 10 m}} (m%n<n a (suc d)))))
 
 scaleQuotient : ∀ a d m →
   C.quot (C.scaleNumerator a m) d ≡ cylinder a d m + C.quot a d * (10 ^ m)
@@ -88,9 +88,7 @@ windowReadback a d j m =
 -- Reflect the computed natural cross inequalities into the literal
 -- unnormalised rational endpoint. No second floor calculation.
 scalePositive : ∀ j → Q._<_ Q.0ℚᵘ (N.decimalScale j)
-scalePositive j with 10 ^ j in eq
-... | zero = ⊥-elim (≢-nonZero⁻¹ _ {{NP.m^n≢0 10 j}} eq)
-... | suc b = Q.*<* (Z.+<+ (s≤s z≤n))
+scalePositive j = Q.*<* (Z.+<+ (NP.m^n>0 10 j))
 
 -- Explicit endpoint reflection. Right/left multiplication by 1 is
 -- normalized using the standard library rather than an equality of
@@ -153,3 +151,56 @@ bucketUnique j p q (pl , pu) (ql , qu) with p NP.≟ q
         Machin.bishopMachinPi)
         (R._⋆ (Z.+_ v Q./ 1)))
         (NP.+-comm q 1) qu)))
+
+
+-- A receipt at one finite horizon, containing the actual backend data
+-- and its cross certificates. No additional normality field.
+record DeepReceipt (L : Nat) : Set where
+  field
+    n b sp r : Nat
+    x y : CH.PositiveSum
+    scaleEq : A.scale b ≡ suc sp
+    rootLo : r * r ≤ A.target b
+    rootHi : A.target b < suc r * suc r
+    leftRatio : A.SamePrefix x (W.v n)
+    rightRatio : A.SamePrefix y (W.v (suc n))
+    upper : C.receiptUpperCross sp r x y L
+
+shadow : ∀ {L} → DeepReceipt L → Nat → Nat
+shadow t = C.receiptPrefix (DeepReceipt.sp t) (DeepReceipt.r t)
+  (DeepReceipt.x t) (DeepReceipt.y t)
+
+certifyShadow : ∀ j k (t : DeepReceipt (j + k)) →
+  N.Floor.Bucket (N.decimalScale j) (Z.+_ (shadow t j))
+certifyShadow j k t = shallowBucket (DeepReceipt.n t) (DeepReceipt.b t)
+  (DeepReceipt.sp t) (DeepReceipt.r t) (DeepReceipt.x t) (DeepReceipt.y t)
+  j k (DeepReceipt.scaleEq t) (DeepReceipt.rootLo t) (DeepReceipt.rootHi t)
+  (DeepReceipt.leftRatio t) (DeepReceipt.rightRatio t) (DeepReceipt.upper t)
+
+-- The proof-producing receipt family is still an explicit input.
+-- No axiom claiming it exists and no search termination inferred.
+certifiedFromReceipts : (∀ L → DeepReceipt L) → N.CertifiedPrefixes
+certifiedFromReceipts family = record
+  { prefix = λ j → shadow (family j) j
+  ; certified = λ j → atHorizon j (family j)
+  }
+  where
+  atHorizon : ∀ j (t : DeepReceipt j) →
+    N.Floor.Bucket (N.decimalScale j) (Z.+_ (shadow t j))
+  atHorizon j t = shallowBucket
+    (DeepReceipt.n t) (DeepReceipt.b t) (DeepReceipt.sp t) (DeepReceipt.r t)
+    (DeepReceipt.x t) (DeepReceipt.y t) j zero
+    (DeepReceipt.scaleEq t) (DeepReceipt.rootLo t) (DeepReceipt.rootHi t)
+    (DeepReceipt.leftRatio t) (DeepReceipt.rightRatio t)
+    (subst (C.receiptUpperCross (DeepReceipt.sp t) (DeepReceipt.r t)
+      (DeepReceipt.x t) (DeepReceipt.y t))
+      (sym (NP.+-identityʳ j)) (DeepReceipt.upper t))
+
+-- Same-real uniqueness binds independent finite shadows to the one
+-- original certified family, at any common certified depth.
+shadowAgreement : ∀ (p : N.CertifiedPrefixes) j k
+  (t : DeepReceipt (j + k)) →
+  shadow t j ≡ N.CertifiedPrefixes.prefix p j
+shadowAgreement p j k t =
+  bucketUnique j (shadow t j) (N.CertifiedPrefixes.prefix p j)
+    (certifyShadow j k t) (N.CertifiedPrefixes.certified p j)

@@ -382,3 +382,21 @@ strict upper cross. bucketUnique uses the existing Bishop natural
 embedding and real strict order; all-depth existence remains open.
 Native kernel acceptance pending, including elaboration of stdlib
 order/implicit proofs. Do not treat source-written as accepted.
+
+
+### Signed inverse and finite source receipt composition
+
+Extended the actual existing BishopPiDecimalDeBruijnResetExact, not a
+duplicate adjacency: sumFinScale, stepScale, inverseSum, inverseCong,
+inverseBalance and inverseAtDepth. The last identity is literal
+group-completion equality I_m(10c)+total(c)=10^m c+I_m(Mc),
+where I_m is the weighted finite sum of iterates of the existing step.
+This pays the algebraic signed inverse source term, not the L1 norm
+estimate or the actual empirical cancellation premise. Kernel pending.
+
+DeepReceipt in BishopPiDecimalSourceCylinderExact packages the actual
+adaptive backend ratio/root/cross witnesses, certifies shallow
+observations and constructs CertifiedPrefixes from a total receipt
+family (still an open producer). shadowAgreement binds any accepted
+finite shadow to the same certified real via bucket uniqueness.
+No source-independent assumption of digits or normality.
