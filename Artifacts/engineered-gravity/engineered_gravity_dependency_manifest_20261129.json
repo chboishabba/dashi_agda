@@ -1130,6 +1130,20 @@
       "physical_paid": false,
       "scope": "Written paired harmonic closed-domain embeddings with actual wall jet correction; actual fixed-wall curved RW/Zerilli Lax–Milgram and prescribed moving-wall master Dirichlet-to-conormal energy construction. Mixed time/graph and coupled interior trace open. Literal symbolic checker PASS.",
       "source_equation": "B^2=diag(Delta_l,Delta_l+1); (jI+P)W_j=[A^-1(W_t-R)]_(j-1); -Re(conj(s)Q conj(P))=sigma||u||_s^2; J_v+v E_v=(T+vQ)(Q+vT)"
+    },
+    "w10_5_mixed_volterra_continuation": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "source_git_blob_sha1": "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "checker": "scripts/check_tov_mixed_volterra_continuation.py",
+      "checker_git_blob_sha1": "895b05dc5c1e56b3915b2fabc9b2f2f67c33a2e8",
+      "physical_paid": false,
+      "scope": "Written scaled-centre regular source and mixed Lp time-normal bootstrap, bounded finite wall trace packet and weighted smooth difference energy conditional on actual smooth compatible solutions. Approximation and coupled physical trace open. Literal symbolic checker twice PASS.",
+      "source_equation": "G_c(Q,Z)=y G_5(a,b); G_5=diag(d_y+4/y,d_y); Lp2->Lp3->Lp6->Linf with one time order per step; D_0'<=C D_0; moving port p*c=((p+c)^2-(p-c)^2)/4"
     }
   },
   "source_action_reconciliation": {

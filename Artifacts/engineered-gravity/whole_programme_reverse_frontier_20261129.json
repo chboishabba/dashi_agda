@@ -492,5 +492,25 @@
       "formal/native/physical acceptance"
     ],
     "physical_paid": false
+  },
+  "w10_5_recut": {
+    "reference_head": "b6d15581d743c05a95ac372d4e2ac0fb0e663674",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_mixed_volterra_continuation.py",
+    "checker_git_blob_sha1": "895b05dc5c1e56b3915b2fabc9b2f2f67c33a2e8",
+    "written": [
+      "scaled centre regular nonlinear source and isometric energy",
+      "weighted Volterra Lp mixed time-normal bootstrap for smooth admitted solutions",
+      "finite actual wall trace and jet packet",
+      "same-equation smooth weighted L2 difference estimate",
+      "conditional signed causal port residual and scattering graph"
+    ],
+    "remaining": [
+      "construct compatible approximants or direct common-domain existence, bound approximate defects and pass to limit",
+      "actual source-relative all-parity interior trace and causal coupling",
+      "original F8/G3/G4 and physical sources/receivers",
+      "formal/native/continuum/physical acceptance"
+    ],
+    "physical_paid": false
   }
 }
