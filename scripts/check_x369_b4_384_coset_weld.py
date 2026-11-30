@@ -83,4 +83,46 @@ def audit():
         order3_moved_site_labels=384-fixed_sites,C3_squared_subgroup=False,
         old_coset_native_lane_action_identified=False)
 
-if __name__=="__main__":print(audit())
+
+
+
+def binary_t27_native_codec():
+    """Actual B4 = diagonal C2^4 semidirect permutation S4.
+    State bit1 is + sign (binary balanced-trit embedding); actor bit1
+    toggles sign. LEFT diagonal multiplication commutes with RIGHT
+    multiplication by the selected order-three permutation.
+    Inner labels 8x3 are right-C3 orbits in S4; not spatial T9 sites.
+    """
+    from itertools import permutations
+    P={tuple(tuple(int(p[i]==j) for j in range(4)) for i in range(4))
+       for p in permutations(range(4))}
+    R=((0,1,0,0),(0,0,1,0),(1,0,0,0),(0,0,0,1))
+    unseen=set(P);inner={}
+    for i in range(8):
+        g=min(unseen)
+        for c in range(3):
+            inner[i,c]=g;unseen.remove(g);g=mul(g,R)
+    assert not unseen
+    inverse_inner={g:i for i,g in inner.items()}
+    def diag(mask,actor=False):
+        signs=[(-1 if mask&(1<<k) else 1) if actor else
+               (1 if mask&(1<<k) else -1) for k in range(4)]
+        return tuple(tuple(signs[i]*int(i==j) for j in range(4)) for i in range(4))
+    def encode(b,i,c):return mul(diag(b),inner[i,c])
+    def decode(g):
+        mask=sum((1<<i) for i,row in enumerate(g) if sum(row)==1)
+        p=tuple(tuple(abs(x) for x in row) for row in g)
+        return (mask,)+inverse_inner[p]
+    labels=list(product(range(16),range(8),range(3)))
+    assert {encode(*x) for x in labels}==B4
+    for x in labels:
+        g=encode(*x);assert decode(g)==x and encode(*decode(g))==g
+        for mask in range(16):
+            assert decode(mul(diag(mask,actor=True),g))==(x[0]^mask,x[1],x[2])
+            assert mul(mul(diag(mask,actor=True),g),R)==mul(diag(mask,actor=True),mul(g,R))
+        assert decode(mul(g,R))==(x[0],x[1],(x[2]+1)%3)
+    return dict(labels=384,inverse_checks=768,outer_sign_squares=6144,
+                right_cycle_squares=384,left_right_commutations=6144,
+                actual_sign_subgroup=True,old_nonabelian_D4h_identified=False)
+
+if __name__=="__main__":print(audit());print(binary_t27_native_codec())
