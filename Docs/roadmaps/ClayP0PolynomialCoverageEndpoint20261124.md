@@ -1,4 +1,8 @@
 
+## Live Section70 ESOP / reverse CA calibration — 2026-11-30
+
+[Exact ESOP reference and reverse CA frontier](PNPSection70ESOPReverseCA20261130.md): all 256 and 65536 exact ESOP distances, 512 SOP/dyadic/greedy comparisons, strict local minimum despite complete split-relation basis; 80 CA frontier/SAT/brute-force agreements including Life. Existing trellis reused conceptually, scope finite and fixed-zero. No external ESOR minimizer installed, no universal endpoint promotion. All thirteen contracts unchanged; keep pi-normality separate.
+
 ## Live Section69 introspective actual-prefix cut — 2026-11-30
 
 [Visual proof, succinct SAT checker, point-isolation obstruction and exact dyadic patch](PNPSection69IntrospectivePrefixPatch20261130.md). Python/SymPy actual merge CEGIS and patch-first hybrid implemented, 116 matched queries, 47 fast path, 69 fallback, 566→348 SAT calls in matched run; complete PASS receipt, combined timing caveat. Exact visual rendered/viewed, native Agda/Lean proof bodies source-written; native compiler unavailable. At s>=2n-1 singleton rivals force N-1 point samples for isolation yet n-1 gate direct needle bypasses; this refutes point-only universality, not all solvers. Keep ordinary MCSP-specific universal cost/alternative magnification, direct nonlinear progress and S1/R1 independent OPEN; no RH/pi analogy promotion. Parent links, source hashes, acceptance and basis distinctions in Section69.
