@@ -46,7 +46,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates."
+      "constructed": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds"
     },
     "C_radion": {
       "owner": [
@@ -87,7 +87,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained."
+      "constructed": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written"
     },
     "E_coherent_OCT369": {
       "owner": [
@@ -146,7 +146,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Israel/geometric trace and W11 moved source tests owned; general warp distinct."
+      "constructed": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written"
     },
     "H_lift": {
       "owner": [
@@ -222,7 +222,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver."
+      "constructed": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds"
     },
     "G4_Einstein_RMHD": {
       "owner": [
@@ -241,7 +241,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route."
+      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds"
     }
   },
   "donor_prs": {
@@ -1282,6 +1282,33 @@
       "physical_paid": false,
       "scope": "Literal G3 global positive conformal seed and BR280 full-space York/Newton/primitive proof candidates; RMHD stiff-fluid principal cone; initial gauge subsidiary and local Cauchy route; invariant receiver causal projection. No PDE or physical acceptance.",
       "source_equation": "G3 int r V=1/18; G4 Q=1/375000; contraction<=7Q; H-w c_s^2 nn^T-DD^T positive; 2 E(n,.)=normal C derivative; G(V,V)=g_H(v,v)+p_y^2/b^2"
+    },
+    "w12_2_global_seed_enclosure": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_global_g3_g4.py",
+      "source_git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
+      "checker": "scripts/check_engineered_gravity_global_seed_enclosure.py",
+      "checker_git_blob_sha1": "0a72cf0a940540c94b09623f17fece1092e17e8b",
+      "physical_paid": false,
+      "scope": "Executable initial seed packets with exact analytic truncation bounds; numerical quadrature/rounding and native integration separate.",
+      "source_equation": "G3 u''+(1+cos(t)^4/3)u=0; G4 ||psi-psi1||<=7Q^2, ||grad error||<=7Q(88eps^2+Q)"
+    },
+    "w12_2_curved_adm_tt_hessian": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_reduced_phase_causal_repair.py",
+      "source_git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+      "checker": "scripts/check_tov_curved_adm_tt_hessian.py",
+      "checker_git_blob_sha1": "661570107881102c7674b7f70f9a0f93fc9400c9",
+      "physical_paid": false,
+      "scope": "Written general curved TT and mixed conformal ADM integrated Hessian; exact warped geometry and mixed algebra checks; domain, gauge and actual coupled eigenmode unpaid.",
+      "source_equation": "I''_TT=int N(|grad h|^2/2-Ric:h^2-Riem(h,h)+R|h|^2/2)-Delta N |h|^2+Hess N:h^2"
     }
   },
   "source_action_reconciliation": {

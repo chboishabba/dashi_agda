@@ -88,8 +88,8 @@
         "scripts/check_engineered_gravity_hopf_axial_trajectory.py",
         "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
       ],
-      "existing": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.",
-      "reverse_completion": "Verify global seed and Cauchy argument; native contained slab, same-event receiver convergence; same-horizontal shortcut refused.",
+      "existing": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds",
+      "reverse_completion": "Verify global seed and Cauchy argument; native contained slab, same-event receiver convergence; same-horizontal shortcut refused.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification",
       "original_unpaid": [
         "original full spacetime same-event null path",
         "constraint-compatible physical causal boundary",
@@ -135,8 +135,8 @@
         "scripts/check_tov_second_israel_shape.py",
         "scripts/check_tov_two_face_canonical_second.py"
       ],
-      "existing": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.",
-      "reverse_completion": "Curved ADM lower/boundary Hessian, gauge, coupled eigenmode regular trace; radial independent, new action separate.",
+      "existing": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written",
+      "reverse_completion": "Verify full ADM domain/AF boundary, gauge multiplier and weak-to-smooth coupled spectrum/trace; original radial and new action separate.",
       "original_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
         "GHY/corner and moving graph-domain Hessian",
@@ -202,8 +202,8 @@
         "scripts/check_f8_two_level_israel_trace_closure.py",
         "scripts/check_tov_two_face_canonical_second.py"
       ],
-      "existing": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.",
-      "reverse_completion": "Actual moving physical source, uniform curved/glancing boundary and exterior observer.",
+      "existing": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written",
+      "reverse_completion": "Actual moving physical source, uniform curved/glancing boundary and exterior observer; TOV curved bulk Hessian donor only.",
       "original_unpaid": [
         "same-object physical moving source/geometry",
         "uniform curved differentiated boundary/glancing estimate",
@@ -291,8 +291,8 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
       ],
-      "existing": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.",
-      "reverse_completion": "Independent analytic review; native validated causal slab, same-event curvature observer convergence.",
+      "existing": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds",
+      "reverse_completion": "Independent analytic review; native validated causal slab, same-event curvature observer convergence.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification",
       "original_unpaid": [
         "physical subsidiary constraints and boundary",
         "same-event invariant matched observer",
@@ -313,8 +313,8 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_f8_material_momentum_frame_weld.py"
       ],
-      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.",
-      "reverse_completion": "Verify covariant extension, global seed residual/derivatives, nonlinear evolution/receiver convergence; shock entropy separate.",
+      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds",
+      "reverse_completion": "Verify covariant extension, global seed residual/derivatives, nonlinear evolution/receiver convergence; shock entropy separate.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification",
       "original_unpaid": [
         "York physical matter initial data",
         "nonlinear coupled Einstein-RMHD energy/entropy",
@@ -710,6 +710,33 @@
       "independent analytic review and actual global seed enclosure/native evolution",
       "causal receiver and continuation/convergence",
       "parallel D/G and non-isometric completion, F8 native same clock, actual measured source lanes"
+    ],
+    "physical_paid": false
+  },
+  "w12_2_seed_curved_hessian_recut": {
+    "reference_head": "423304d785246b7cb9f5644bd7c36324b0aa556b",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      {
+        "path": "scripts/check_engineered_gravity_global_seed_enclosure.py",
+        "blob": "0a72cf0a940540c94b09623f17fece1092e17e8b"
+      },
+      {
+        "path": "scripts/check_tov_curved_adm_tt_hessian.py",
+        "blob": "661570107881102c7674b7f70f9a0f93fc9400c9"
+      }
+    ],
+    "written": [
+      "compactified rational G3 global polynomial residual bound",
+      "G4 exact first Newton sup/gradient error and numerical full-space multipole evaluator",
+      "original storage and analytical harmonic initial gauge packets with grid export",
+      "general curved TT and conformal mixed bulk ADM Hessian",
+      "F8 existing quadratic source and hierarchy reused, uniform actual source trace remains"
+    ],
+    "remaining": [
+      "certify numerical evaluation, wire native initial seed consumer, actual PDE/curvature receiver",
+      "original ADM boundary/domain/gauge and smooth coupled eigenmode",
+      "F8 original source trace and same-clock native acceptance, genuine extra sector and measured lanes"
     ],
     "physical_paid": false
   }
