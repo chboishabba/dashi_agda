@@ -617,3 +617,59 @@ residuals; no claimed cancellation without source theorem. The source
 receipt producer, finite native count attachment and actual asymptotic
 bound remain unchanged. No CI or kernel acceptance. Script is
 independent exact arithmetic, not a new proof of normality.
+
+
+### 30 November — 720/729 and 355/356 original geometry re-audit
+
+Recovered actual prior owners from Paper 9 parent 5b94450ccf7dcce73cd345c7fa64a23343dd2257:
+Base369PointedAppraisalFibreExact, Base369Pointed729NestedNinetyBidiExact,
+Base369Pointed729CornerCubeBidiExact, Monster3BPointed720729AffineProjectorCutExact,
+MathieuPresentationAction, MathieuStabilizerChain, MathieuJTransportIntegrationExact,
+MathieuDivisorPathInterferenceExact, and IITJFineD4S3MixedCharacterExact.
+Prior #1250 / #1098 D4 source quotient and mixed eight-sheet twist remain
+distinct (see Monster3B720729MixedD4EightTenBMW24MaxCut20261027.md).
+No new generic carrier. Original attributions: John Leech 1969,
+doi:10.4153/CMB-1969-005-8; Barraclough/Wilson 2007,
+doi:10.1112/S1461157000001352; Meta-Introspector 8080 as previous entry.
+
+New MathieuDecimalPointed729BidiExact source-writes explicit two-sided
+ordered distinct decimal triple <-> existing NoncentralFineAddress
+using Fin punchIn/punchOut twice. First digit is original Fine10,
+relative second original SecondarySheet9, relative third original
+Noncentral8. Decode/encode proof bodies written, kernel pending.
+The original central nine-sheet is retained and not equated with the
+280 repeated decimal triples. Existing corner codec can be consumed
+unchanged. This is set-level, no equivariance inferred.
+
+Actual transported Mathieu generator closure yields 95040 -> 720 -> 72 -> 8.
+The final stabilizer has order census 1 identity, 1 involution, 6
+order-four elements: Q8, NOT D4 (which has five involutions).
+In the 72 group fixing three of the 12 points, the identity and eight
+order-three elements form a normal abelian regular translation subgroup
+V of order 9. Using two actual independent translation generators,
+the nine remaining points form an explicit F3^2 chart; all 72 actions
+are affine in this chart (648 checked incidences). This gives a genuine
+Mathieu nine-sheet and eight stabilizer, but not an unchanged natural
+D4 corner action or a full Monster/Heisenberg intertwiner.
+Transported stabilizer action can be lifted to a chosen set codec;
+matching an existing action requires a separate intertwiner.
+
+355/356 owner recovered literally: IITJFineD4S3MixedCharacterExact
+fineMultiplicity A1 trivial=355, sign=356, standard=711. Independent
+cycle-character computation on its actual 3x3 sheet gives A1 identity
+trace 2133, C3 trace 0 (centre fixed, no global value-cycle fixed
+sheet), reflection trace -1. Character inner products give
+(2133-3)/6=355, (2133+3)/6=356, 2*2133/6=711.
+Hence 711=720-9, 729=720+9, 711+729=2*720,
+355+356=711 and 356-355=1. These are structural multiplicities
+of the specified finite model, not yet a shared representation with
+Mathieu. Native arithmetic consumes original table; original
+character-to-kernel authority remains unpromoted. No derivation
+of 113 or pi proximity from these facts. Keep 355/113 as exact
+rational negative control. New diagnostic scripts/check_paper9_mathieu729_355_geometry.js:
+{"closure":95040,"stabilizers":[720,72,8],"KOrders":{"1":1,"2":1,"4":6},"V":9,"chart":[3,11,7,9,8,4,5,6,10],"normal":true,"affineChecks":648,"codec":720,"distinctAddresses":720,"A1IdentityTrace":2133,"A1ReflectionTrace":-1,"multiplicities":[355,356,711],"rows":[{"k":0,"t":0,"cycles":[1,1,1,1,1,1,1,1,1],"ci":19683,"ct":1},{"k":1,"t":0,"cycles":[4,4,1],"ci":27,"ct":9},{"k":2,"t":0,"cycles":[2,2,2,2,1],"ci":243,"ct":81},{"k":3,"t":0,"cycles":[4,4,1],"ci":27,"ct":9},{"k":0,"t":1,"cycles":[2,1,2,1,2,1],"ci":-729,"ct":-27},{"k":1,"t":1,"cycles":[1,2,2,1,2,1],"ci":-729,"ct":-27},{"k":2,"t":1,"cycles":[2,2,2,1,1,1],"ci":-729,"ct":-27},{"k":3,"t":1,"cycles":[2,2,1,2,1,1],"ci":-729,"ct":-27}],"normalityProved":false}.
+No CI or kernel execution. Next: actual affine Q8 stabilizer witnesses
+as native source words; typed orbit-mass disintegration and joint
+empirical discrepancy transport; distinguish Q8 from D4 and preserve
+all zero/repeat residuals. Total receipt family and source-specific
+asymptotic cancellation remain unpaid.
