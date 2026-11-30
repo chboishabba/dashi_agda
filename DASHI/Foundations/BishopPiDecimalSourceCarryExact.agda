@@ -4,7 +4,7 @@ module DASHI.Foundations.BishopPiDecimalSourceCarryExact where
 -- the existing adaptive Chudnovsky certificate, not a new pi real.
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Data.Nat.Base using (_<_; _≤_)
+open import Data.Nat.Base using (_<_; _≤_; _^_)
 open import Data.Nat.DivMod using (_/_; _%_; m≡m%n+[m/n]*n;
   m%n<n; m/n*n≤m; [m+kn]%n≡m%n; m<n⇒m%n≡m;
   m<n⇒m/n≡0; m*n/n≡m; +-distrib-/-∣ʳ)
@@ -149,3 +149,87 @@ receiptBucket : ∀ n b sp r x y j →
 receiptBucket n b sp r x y j se rl ru hx hy positive lo hi =
   Receipt.bucket n b sp r x y (Normal.decimalScale j)
     (Z.+_ (receiptPrefix sp r x y j)) se rl ru hx hy positive lo hi
+
+
+-- Every shallower prefix is the quotient of the same certified deeper
+-- integer. Work with the actual lower endpoint (no independent digit stream).
+dropDecimal : Nat → Nat → Nat
+dropDecimal zero p = p
+dropDecimal (suc k) p = dropDecimal k (p / 10)
+
+dropPrefix : ∀ a d j k →
+  dropDecimal k (prefix a d (j + k)) ≡ prefix a d j
+dropPrefix a d j zero rewrite NP.+-identityʳ j = refl
+dropPrefix a d j (suc k) rewrite NP.+-suc j k =
+  trans (cong (dropDecimal k) (prefixParent a d (j + k)))
+    (dropPrefix a d j k)
+
+scaleNumeratorPower : ∀ a j → scaleNumerator a j ≡ (10 ^ j) * a
+scaleNumeratorPower a zero = sym (NP.*-identityˡ a)
+scaleNumeratorPower a (suc j) =
+  trans (cong (10 *_) (scaleNumeratorPower a j))
+    (sym (NP.*-assoc 10 (10 ^ j) a))
+
+-- Exact strict-upper coarsening. Given U * 10 < (p+1)*V, the
+-- shallower bucket is U < (floor(p/10)+1)*V. This includes the
+-- boundary case p mod 10 = 9 and never weakens strict upper to <=.
+nextBucketBound : ∀ p → suc p ≤ suc (quot p 9) * 10
+nextBucketBound p = subst
+  (λ x → suc x ≤ suc (quot p 9) * 10)
+  (sym (decompose p 9))
+  (NP.+-mono-≤ (m%n<n p 10) NP.≤-refl)
+
+upperCoarsen : ∀ p u v →
+  10 * u < suc p * v → u < suc (quot p 9) * v
+upperCoarsen p u v hi =
+  NP.*-cancelˡ-< 10 u (suc (quot p 9) * v)
+    (NP.<-≤-trans hi
+      (subst (suc p * v ≤_)
+        (solve 2 (λ q D →
+          ((con 1 :+ q) :* con 10) :* D
+          := con 10 :* ((con 1 :+ q) :* D)) refl (quot p 9) v)
+        (NP.*-mono-≤ (nextBucketBound p) NP.≤-refl)))
+
+-- Lower inequality is automatic for the actual computed quotient.
+lowerCross : ∀ a d j → prefix a d j * suc d ≤ scaleNumerator a j
+lowerCross a d j = m/n*n≤m (scaleNumerator a j) (suc d)
+
+UpperCross : Nat → Nat → Nat → Nat → Nat → Set
+UpperCross a d u v j =
+  scaleNumerator u j < suc (prefix a d j) * suc v
+
+upperOne : ∀ a d u v j → UpperCross a d u v (suc j) → UpperCross a d u v j
+upperOne a d u v j hi =
+  subst (λ p → scaleNumerator u j < suc p * suc v)
+    (prefixParent a d j)
+    (upperCoarsen (prefix a d (suc j)) (scaleNumerator u j) (suc v) hi)
+
+upperAllShallow : ∀ a d u v j k →
+  UpperCross a d u v (j + k) → UpperCross a d u v j
+upperAllShallow a d u v j zero hi rewrite NP.+-identityʳ j = hi
+upperAllShallow a d u v j (suc k) hi rewrite NP.+-suc j k =
+  upperAllShallow a d u v j k (upperOne a d u v (j + k) hi)
+
+-- The upper corner is the SAME existing adaptive window, with the
+-- successor root and low series sum; both are independent of j.
+receiptUpperCross : Nat → Nat → CH.PositiveSum → CH.PositiveSum → Nat → Set
+receiptUpperCross sp r x y j =
+  UpperCross (lowerA r (Adaptive.highBackend x y))
+    (lowerDPred sp (Adaptive.highBackend x y))
+    (lowerA (suc r) (Adaptive.lowBackend x y))
+    (lowerDPred sp (Adaptive.lowBackend x y)) j
+
+receiptUpperAllShallow : ∀ sp r x y j k →
+  receiptUpperCross sp r x y (j + k) → receiptUpperCross sp r x y j
+receiptUpperAllShallow sp r x y j k =
+  upperAllShallow
+    (lowerA r (Adaptive.highBackend x y))
+    (lowerDPred sp (Adaptive.highBackend x y))
+    (lowerA (suc r) (Adaptive.lowBackend x y))
+    (lowerDPred sp (Adaptive.lowBackend x y)) j k
+
+receiptDropPrefix : ∀ sp r x y j k →
+  dropDecimal k (receiptPrefix sp r x y (j + k)) ≡ receiptPrefix sp r x y j
+receiptDropPrefix sp r x y j k =
+  dropPrefix (lowerA r (Adaptive.highBackend x y))
+    (lowerDPred sp (Adaptive.highBackend x y)) j k

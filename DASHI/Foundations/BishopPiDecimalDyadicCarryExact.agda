@@ -17,7 +17,7 @@ import DASHI.Foundations.BishopChudnovskyAdaptiveDyadicWindowExact as A
 
 -- Denominator predecessor of 2*(d+1).
 doubleDen : Nat → Nat
-doubleDen d = d + suc d
+doubleDen d = d + 1 * suc d
 
 doubleDecompose : ∀ a d →
   2 * a ≡ 2 * C.rem a d + C.quot a d * suc (doubleDen d)

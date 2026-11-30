@@ -349,3 +349,21 @@ Updated independent exact JS diagnostic: 8160 dyadic
 quotient + residual pairs verified, alongside 8160 carry,
 8160 shallow strict buckets, 8 raw/cross endpoint
 pairs and 24456 windows. No Agda kernel or CI execution.
+
+
+### Native finite-window coarsening continuation
+
+Extended BishopPiDecimalSourceCarryExact in place (no new carrier):
+dropPrefix/receiptDropPrefix show arbitrary-depth quotient coarsening;
+scaleNumeratorPower identifies the recursive carry scale with the actual
+10^j scale; nextBucketBound/upperCoarsen preserve strict upper bounds
+under a decimal quotient; lowerCross is automatic; upperAllShallow
+and receiptUpperAllShallow transfer a single deep cross certificate
+to every shallower literal paired-corner source. All source-written,
+kernel pending. Corrected doubleDen's predecessor spelling in the
+dyadic module so that the built-in multiplication's successor shape
+is definitional even before right-identity simplification.
+Remaining native glue is the rational-order cross reflection into
+receiptBucket, the all-depth real bucket existence/uniqueness witness,
+and the actual signed asymptotic estimate. The finite upper cross
+coarsening is no longer a separate unimplemented algorithm.
