@@ -11,7 +11,7 @@
     "oracleCross": 340,
     "oracleMissingCorners": 310,
     "finiteMachineRuns": 828,
-    "finiteMachineLabels": 18,
+    "finiteMachineLabels": 14,
     "variablePartitionChecks": 340
   },
   "rows": [
