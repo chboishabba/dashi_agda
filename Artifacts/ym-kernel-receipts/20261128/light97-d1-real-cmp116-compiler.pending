@@ -1,11 +1,13 @@
 Non-kernel receipt: endpoint-directed source compiler only.
 
 Target: DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda
-Source SHA-256: 59e97084e167bf35b6bdfad60040a3a1c5129443cf78cc07124a887299e4324c
+Source SHA-256: c335ca83dbdd4fcf632aa60c5fd6fca0e9f4eca0de377d7519caac88b4cdb971
 
-New declaration: realCMP116SelectionProvidesOriginalSmallLargeSource
+New declarations:
+- realCMP116SelectionProvidesOriginalSmallLargeSource
+- realCMP116SelectionProvidesOriginalFullWilsonUniformGeometricClustering
 
-Construction: converts an existing YMClayD1OriginalRealCMP116VariableCutoffExact.OriginalRealCMP116PhysicalSelection into the originalFull Wilson small/large source record by taking the large-field remainder and upper envelope to be zero. The equality sourceMagnitudeIsOriginalRealCovariance discharges the full-covariance-versus-small-response field; geometric rate fields are transported across the locally proved pow/realGeometricPower equality. No new postulate, hole, weakened statement, Clay promotion, or receiver-only assumption record is introduced.
+Construction: converts an existing YMClayD1OriginalRealCMP116VariableCutoffExact.OriginalRealCMP116PhysicalSelection into the originalFull Wilson small/large source record by taking the large-field remainder and upper envelope to be zero. The equality sourceMagnitudeIsOriginalRealCovariance discharges the full-covariance-versus-small-response field; geometric rate fields are transported across the locally proved pow/realGeometricPower equality. A second declaration composes this source record with originalFullWilsonUniformGeometricClustering, reducing the combined amplitude to the real CMP116 amplitude. No new postulate, hole, weakened statement, Clay promotion, or receiver-only assumption record is introduced.
 
 Status: CONSTRUCTED_PENDING_KERNEL
 Result: no sanctioned Agda run was available because worker 1 is absent. Static parse output matches the pre-existing tree-sitter import/record limitations and is not a kernel result.

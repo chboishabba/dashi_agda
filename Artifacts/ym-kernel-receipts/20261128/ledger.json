@@ -229,7 +229,8 @@
       "path": "Artifacts/ym-kernel-receipts/20261128/light97-d1-real-cmp116-compiler.pending",
       "target": "DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda",
       "declarations": [
-        "realCMP116SelectionProvidesOriginalSmallLargeSource"
+        "realCMP116SelectionProvidesOriginalSmallLargeSource",
+        "realCMP116SelectionProvidesOriginalFullWilsonUniformGeometricClustering"
       ],
       "status": "CONSTRUCTED_PENDING_KERNEL"
     }
@@ -315,7 +316,7 @@
     {
       "order": 4,
       "target": "DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda",
-      "sha256": "59e97084e167bf35b6bdfad60040a3a1c5129443cf78cc07124a887299e4324c",
+      "sha256": "c335ca83dbdd4fcf632aa60c5fd6fca0e9f4eca0de377d7519caac88b4cdb971",
       "status": "CONSTRUCTED_PENDING_KERNEL"
     }
   ],

@@ -284,3 +284,43 @@ module _
         (largeAmplitude physical)
         rate))
       combined
+
+  realCMP116SelectionProvidesOriginalFullWilsonUniformGeometricClustering :
+    ∀ {PhysicalTest Scale Volume SourceDirection}
+      {source : CMP116.PublishedCMP116DifferentiatedLocalization
+        Scale Volume SourceDirection SourceDirection ℝ}
+      (selected : RealCMP116.OriginalRealCMP116PhysicalSelection
+        PhysicalTest Scale Volume SourceDirection SourceDirection source) →
+    ∀ n left right →
+    absℝ
+      (Wilson.originalWilsonConnectedCovariance
+        theory traceData exponential beta oneLink bilateral divide
+        n (RealCMP116.originalTest selected n left)
+          (RealCMP116.originalTest selected n right))
+    ≤ℝ
+    RealCMP116.amplitude selected *ℝ
+      pow (RealCMP116.commonContraction selected)
+        (RealCMP116.physicalBlockDistance selected left right)
+  realCMP116SelectionProvidesOriginalFullWilsonUniformGeometricClustering
+      selected n left right =
+    let
+      physical =
+        realCMP116SelectionProvidesOriginalSmallLargeSource selected
+      rate =
+        pow (RealCMP116.commonContraction selected)
+          (RealCMP116.physicalBlockDistance selected left right)
+      bound =
+        originalFullWilsonUniformGeometricClustering
+          physical n left right
+    in
+    subst
+      (λ upper →
+        absℝ
+          (Wilson.originalWilsonConnectedCovariance
+            theory traceData exponential beta oneLink bilateral divide
+            n (RealCMP116.originalTest selected n left)
+              (RealCMP116.originalTest selected n right))
+        ≤ℝ upper)
+      (cong (λ a → a *ℝ rate)
+        (+-identityʳ (RealCMP116.amplitude selected)))
+      bound
