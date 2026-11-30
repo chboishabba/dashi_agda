@@ -1,4 +1,8 @@
 
+## Live Section71 frozen proof-system separation and PNP-only focus — 2026-11-30
+
+[Full M53 bit-PHP lower bound via learned-exclusion restriction](PNPSection71FrozenM53BitPHPLowerBound20261130.md). Conditional on Braun Res(parity) bound and Section54 Hall-free translation: no negative binary exclusions -> Hall collapses to clause leaf; RUP-derived exclusion -> exact restriction to BPHP_(l-2) refutes smaller source. Hence M53 exp(Omega(h/log² h)) certificate lower bound, M54 polynomial; no C56 or universal Clay inference. Python 408 restrictions /740320 clause scans PASS, textual readback but hash mismatch retained. Native acceptance pending. Freeze systems, focus proof-complexity manuscript and ordinary MCSP separation, preserve thirteen contracts; pi/CA/ESOP not PNP P0.
+
 ## Live Section70 ESOP / reverse CA calibration — 2026-11-30
 
 [Exact ESOP reference and reverse CA frontier](PNPSection70ESOPReverseCA20261130.md): all 256 and 65536 exact ESOP distances, 512 SOP/dyadic/greedy comparisons, strict local minimum despite complete split-relation basis; 80 CA frontier/SAT/brute-force agreements including Life. Existing trellis reused conceptually, scope finite and fixed-zero. No external ESOR minimizer installed, no universal endpoint promotion. All thirteen contracts unchanged; keep pi-normality separate.
