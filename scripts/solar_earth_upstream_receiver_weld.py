@@ -49,7 +49,7 @@ def upstream_exact(T,m,YI,YB,u):
     """Outer forcing u fixed, internal incidence a solved jointly with
     atmospheric reflection b. Same exterior forcing does NOT imply same a.
     YI/YB are normalized to unit wave admittance at internal port."""
-    U,V,W,R=split(T,m);YI,YB,u=map(S.Matrix,(YI,YB,u));n=R.rows;I=S.eye(n)
+    T=S.Matrix(T);U,V,W,R=split(T,m);YI,YB,u=map(S.Matrix,(YI,YB,u));n=R.rows;I=S.eye(n)
     if YI.shape!=(n,n) or YB.shape!=(n,n) or u.rows!=m or not passive(h(YI)) or not passive(h(YB)):
         raise ValueError('receiver chart')
     P=2*(I+YI+YB).inv();Gamma=P-I
