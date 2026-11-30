@@ -1,0 +1,179 @@
+module DASHI.Cognition.PNF.X369BinaryOuterT27HyperfabricExact where
+
+-- Existing Base369 mixed-depth, Boolean Subset4, Walsh inversion,
+-- original first-Tits and indexed six-face owners. Classical finite
+-- Boolean Fourier (O'Donnell), original Leech-LILA Kornienko.
+-- No physical Wilson identification; this is a neural address weld.
+open import Agda.Builtin.Bool using (Bool; false; true)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Unit using (⊤)
+open import Agda.Builtin.Nat using (Nat)
+open import Data.Product using (_×_; _,_)
+open import Data.Rational using (ℚ)
+open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
+import DASHI.Foundations.Base369BinaryTernaryRefinement as R
+import DASHI.Physics.YangMills.BalabanWilsonBooleanFourCubeExact as B
+import DASHI.Physics.YangMills.BalabanBooleanFourCubeWalshCharacterExact as W
+import DASHI.Physics.YangMills.BalabanBooleanFourCubeWalshInversionExact as Inv
+import DASHI.Mathematics.Algebra.Ternary27FirstTitsAlbertExact as T
+import DASHI.Biology.IITCubeFirstTitsSL3TranslationIntersectionExact as C
+import DASHI.Cognition.PNF.X369CompletedTorusZeroZetaWeldExact as Z
+import DASHI.Core.GovernedIndexedResidualCubeExact as Q
+import DASHI.Core.GovernedDiagramCore as D
+import DASHI.ComputerScience.BinaryBalancedTernarySubcarrierExact as Sign
+
+outerCount : R.sectorCount (R.resolution23 4 0) ≡ 16
+outerCount = refl
+
+completedCount : R.sectorCount (R.resolution23 4 3) ≡ 432
+completedCount = refl
+
+record Bits4 : Set where
+  constructor bits4
+  field
+    b0 b1 b2 b3 : Bool
+open Bits4 public
+
+encode : Bits4 → B.Subset4
+encode (bits4 a b c d) = W.subsetFromBits a b c d
+
+decode : B.Subset4 → Bits4
+decode s = bits4 (B.contains B.slot0 s) (B.contains B.slot1 s)
+                 (B.contains B.slot2 s) (B.contains B.slot3 s)
+
+encodeDecode : ∀ s → encode (decode s) ≡ s
+encodeDecode B.empty = refl
+encodeDecode B.s0 = refl
+encodeDecode B.s1 = refl
+encodeDecode B.s01 = refl
+encodeDecode B.s2 = refl
+encodeDecode B.s02 = refl
+encodeDecode B.s12 = refl
+encodeDecode B.s012 = refl
+encodeDecode B.s3 = refl
+encodeDecode B.s03 = refl
+encodeDecode B.s13 = refl
+encodeDecode B.s013 = refl
+encodeDecode B.s23 = refl
+encodeDecode B.s023 = refl
+encodeDecode B.s123 = refl
+encodeDecode B.s0123 = refl
+
+decodeEncode : ∀ bs → decode (encode bs) ≡ bs
+decodeEncode (bits4 false false false false) = refl
+decodeEncode (bits4 true false false false) = refl
+decodeEncode (bits4 false true false false) = refl
+decodeEncode (bits4 true true false false) = refl
+decodeEncode (bits4 false false true false) = refl
+decodeEncode (bits4 true false true false) = refl
+decodeEncode (bits4 false true true false) = refl
+decodeEncode (bits4 true true true false) = refl
+decodeEncode (bits4 false false false true) = refl
+decodeEncode (bits4 true false false true) = refl
+decodeEncode (bits4 false true false true) = refl
+decodeEncode (bits4 true true false true) = refl
+decodeEncode (bits4 false false true true) = refl
+decodeEncode (bits4 true false true true) = refl
+decodeEncode (bits4 false true true true) = refl
+decodeEncode (bits4 true true true true) = refl
+
+-- The four binary sign endpoints use the original nonzero-trit
+-- embedding. Face wildcard zero is a separate incidence type,
+-- not an observed zero value or a missing expert.
+data FaceAxis : Set where
+  fixed : Bool → FaceAxis
+  free : FaceAxis
+
+faceAccepts : FaceAxis → Bool → Bool
+faceAccepts free x = true
+faceAccepts (fixed false) false = true
+faceAccepts (fixed false) true = false
+faceAccepts (fixed true) false = false
+faceAccepts (fixed true) true = true
+
+faceFreeBoth : ∀ b → faceAccepts free b ≡ true
+faceFreeBoth b = refl
+
+-- Actual mixed label carrier, not an arithmetic equality alone.
+Address : Set
+Address = B.Subset4 × T.TitsBasisSlot
+
+outer : B.Subset4 → Address → Address
+outer m (s , t) = W.symmetricDifference m s , t
+
+row col sector : Address → Address
+row (s , t) = s , C.rowCycleSlot t
+col (s , t) = s , C.columnCycleSlot t
+sector (s , t) = s , Z.sectorCycleSlot t
+
+outerRow : ∀ m x → row (outer m x) ≡ outer m (row x)
+outerRow m (s , t) = refl
+
+outerCol : ∀ m x → col (outer m x) ≡ outer m (col x)
+outerCol m (s , t) = refl
+
+outerSector : ∀ m x → sector (outer m x) ≡ outer m (sector x)
+outerSector m (s , t) = refl
+
+rowSector : ∀ x → sector (row x) ≡ row (sector x)
+rowSector (s , t) = cong (λ u → s , u) (Z.sectorRowCommute t)
+
+rowCol : ∀ x → col (row x) ≡ row (col x)
+rowCol (s , t) = cong (λ u → s , u) (sym (C.rowColumnSlotCommute t))
+
+colSector : ∀ x → sector (col x) ≡ col (sector x)
+colSector (s , t) = cong (λ u → s , u) (Z.sectorColumnCommute t)
+
+-- Instantiate the ORIGINAL generic six-face theorem on an actual
+-- binary translation and two ternary actions. All eight vertices keep
+-- the complete address; arbitrary consumer applied AFTER transport.
+mixedCube : B.Subset4 → Q.Cube
+mixedCube m = record
+  { A = Address ; B = Address ; C = Address ; D = Address
+  ; E = Address ; F = Address ; H = Address ; I = Address
+  ; x00 = outer m ; x10 = outer m ; x01 = outer m ; x11 = outer m
+  ; y00 = row ; y10 = row ; y01 = row ; y11 = row
+  ; z00 = sector ; z10 = sector ; z01 = sector ; z11 = sector
+  }
+
+mixedFaces : ∀ m → Q.Faces (mixedCube m)
+mixedFaces m = record
+  { Rxy0 = λ _ → ⊤ ; Rxz0 = λ _ → ⊤ ; Ryz0 = λ _ → ⊤
+  ; Rxy1 = λ _ → ⊤ ; Rxz1 = λ _ → ⊤ ; Ryz1 = λ _ → ⊤ }
+
+mixedExact : ∀ m → Q.ExactFaces (mixedCube m) (mixedFaces m)
+mixedExact m = record
+  { pxy0 = D.commutingSquareWitness (outerRow m)
+  ; pxz0 = D.commutingSquareWitness (outerSector m)
+  ; pyz0 = D.commutingSquareWitness rowSector
+  ; pxy1 = D.commutingSquareWitness (outerRow m)
+  ; pxz1 = D.commutingSquareWitness (outerSector m)
+  ; pyz1 = D.commutingSquareWitness rowSector }
+
+mixedConsumer : ∀ {Y : Set} m (consume : Address → Y) x →
+  consume (Q.xyz (mixedCube m) x) ≡ consume (Q.zyx (mixedCube m) x)
+mixedConsumer m consume x = cong consume (Q.xyz-zyx (mixedExact m) x)
+
+-- Actual Walsh inverse independently at EACH inner first-Tits slot.
+-- No loss of outer DC, cross-degree couplings or nonconstant modes.
+Field : Set
+Field = Address → ℚ
+
+coeff : Field → T.TitsBasisSlot → B.Subset4 → ℚ
+coeff f t = W.walshCoefficient (λ s → f (s , t))
+
+reopen : Field → Address → ℚ
+reopen f (s , t) = Inv.walshReconstruct (λ u → f (u , t)) s
+
+outerWalshBidiAt : ∀ f x → reopen f x ≡ f x
+outerWalshBidiAt f (s , t) = Inv.walshReconstructionExact (λ u → f (u , t)) s
+
+-- Time/history/authority remain explicit payloads; we do not
+-- infer a time evolution from a static binary address change.
+retainIndex : ∀ {K : Set} → (Address → Address) → K × Address → K × Address
+retainIndex act (k , x) = k , act x
+
+indexedOuterRow : ∀ {K : Set} m (x : K × Address) →
+  retainIndex row (retainIndex (outer m) x) ≡
+  retainIndex (outer m) (retainIndex row x)
+indexedOuterRow m (k , x) = cong (λ u → k , u) (outerRow m x)
