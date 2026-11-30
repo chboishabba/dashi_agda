@@ -11,3 +11,5 @@ import DASHI.ComputerScience.RSA260BidiKrylovReachableRankExact
 import DASHI.ComputerScience.RSA260BidiKrylovFiniteHorizonSaturationExact
 import DASHI.Crypto.ShorProgram
 import DASHI.Moonshine.JInvariantRiemannObserverResidualSufficiencyBidiExact
+
+import DASHI.Crypto.ModularSignedBlockResidualExact
