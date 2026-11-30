@@ -28,7 +28,7 @@ function run() {
      n+=Math.max(1,n>>4);bits+=Math.max(32,bits>>4);
    }
  }
- let carries=0, coarsen=0, cross=0, windows=0, dyadic=0, rows=[];
+ let carries=0, coarsen=0, cross=0, windows=0, dyadic=0, cylinderChecks=0, signedCells=0, zeroControls=0, rows=[];
  for(const L of [32,64,128,256,512,1024,2048,4096]){
    let z=bracket(L,true),raw=bracket(L,false);
    assert(z.P===raw.P&&z.a*raw.d===raw.a*z.d&&z.u*raw.v===raw.u*z.v,"same rational endpoint");cross++;
@@ -55,18 +55,40 @@ function run() {
    let defect=[];
    for(let m=1;m<=3;m++){
      let S=10**m,tail=S/10,c=Array(S).fill(0);
-     for(let j=0;j+m<=digits.length;j++){let w=Number(digits.slice(j,j+m));c[w]++;windows++}
+     let rawR=z.a%z.d, twoJ=1n, fiveJ=1n, reducedR=a%d, W=BigInt(S);
+     for(let j=0;j+m<=digits.length;j++){
+       let w=Number(digits.slice(j,j+m));
+       let movingD=z.d/twoJ, movingR=(z.a*fiveJ)%movingD;
+       assert(rawR===twoJ*movingR,"moving residue same source");
+       assert(BigInt(w)===W*rawR/z.d&&BigInt(w)===W*movingR/movingD&&BigInt(w)===W*reducedR/d,"source cylinder");
+       c[w]++;windows++;cylinderChecks++;
+       rawR=10n*rawR%z.d;reducedR=10n*reducedR%d;twoJ*=2n;fiveJ*=5n;
+     }
      let M=Array(S).fill(0);
      for(let w=0;w<S;w++)for(let e=0;e<10;e++)M[(w%tail)*10+e]+=c[w];
      let N=digits.length-m+1,R=sum(c.map((v,i)=>Math.abs(10*v-M[i])));
+     const step=v=>{let u=Array(S).fill(0n);for(let w=0;w<S;w++)for(let e=0;e<10;e++)u[(w%tail)*10+e]+=v[w];return u};
+     const bc=c.map(BigInt), total=BigInt(N);
+     let rplus=bc.map(x=>10n*x),rminus=step(bc),Ip=Array(S).fill(0n),Im=Array(S).fill(0n);
+     for(let j=0;j<m;j++){let weight=10n**BigInt(m-j-1);for(let w=0;w<S;w++){Ip[w]+=weight*rplus[w];Im[w]+=weight*rminus[w]}rplus=step(rplus);rminus=step(rminus)}
+     for(let w=0;w<S;w++){assert(Ip[w]+total===BigInt(S)*bc[w]+Im[w],"signed inverse on actual counts");signedCells++}
+     const D=bc.reduce((s,x)=>s+abs(BigInt(S)*x-total),0n);
+     assert(D<=BigInt(m)*10n**BigInt(m-1)*BigInt(R),"L1 source bound");
      defect.push({m,N,l1:R});
    }
+   // Negative control: an equally deep dyadic bracket, odd numerator,
+   // strict same-bucket endpoints, all-zero digits. Valuation depth alone
+   // does not imply even single-digit uniformity. Not a pi bracket.
+   const badD=1n<<BigInt(4*L+32),badA=3n*badD+1n;
+   assert(gcd(badA,badD)===1n&&badD>2n*ten,"deep reduced denominator");
+   assert(badA*ten/badD===3n*ten&&(badA+1n)*ten< (3n*ten+1n)*badD,"strict bad bucket");
+   zeroControls++;
    rows.push({L,n:z.n,bits:z.bits,v2,v5,unitBits:unit.toString(2).length,defect});
  }
  // A uniformly sampled residue set and one multiplicative orbit differ.
  // x=1/11 repeats 09, despite gcd(10,11)=1 and exact carry/zero retention.
  let r=1n,orbit=[];for(let j=0;j<12;j++){orbit.push(Number(10n*r/11n));r=10n*r%11n}
  assert(orbit.join("")==="090909090909","periodic control");
- return {carries,coarsen,cross,windows,dyadic,rows,normalityProved:false};
+ return {carries,coarsen,cross,windows,dyadic,cylinderChecks,signedCells,zeroControls,rows,normalityProved:false};
 }
 if(typeof console!=="undefined")console.log(JSON.stringify(run()));

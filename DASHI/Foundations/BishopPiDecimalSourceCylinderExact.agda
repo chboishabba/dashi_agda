@@ -10,7 +10,7 @@ open import Data.Nat.DivMod using (_%_; m%n<n; m/n*n≤m;
 import Data.Nat.Properties as NP
 open import Data.Nat.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
-open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym; subst)
 open import Data.Product using (Σ; _,_; proj₁; proj₂)
 open import Relation.Nullary using (yes; no)
 open open import Data.Empty using (⊥-elim)
@@ -25,6 +25,7 @@ import DASHI.Foundations.BishopChudnovskyAdaptiveDyadicWindowExact as A
 import DASHI.Foundations.BishopChudnovskyWindowNestingExact as W
 import DASHI.Foundations.BishopPiDecimalSourceCarryExact as C
 import DASHI.Foundations.BishopPiDecimalNormalityGeometryExact as N
+import DASHI.Core.FiniteProjectedKernelDiscrepancyExact as Gap
 
 scaleShift : ∀ a j m →
   C.scaleNumerator a (j + m) ≡ C.scaleNumerator (C.scaleNumerator a j) m
@@ -204,3 +205,67 @@ shadowAgreement : ∀ (p : N.CertifiedPrefixes) j k
 shadowAgreement p j k t =
   bucketUnique j (shadow t j) (N.CertifiedPrefixes.prefix p j)
     (certifyShadow j k t) (N.CertifiedPrefixes.certified p j)
+
+
+shadowAtBound : ∀ (p : N.CertifiedPrefixes) j L
+  (t : DeepReceipt L) → j ≤ L →
+  shadow t j ≡ N.CertifiedPrefixes.prefix p j
+shadowAtBound p j L t le with NP.m≤n⇒∃[o]m+o≡n le
+... | k , eq = bucketUnique j (shadow t j) (N.CertifiedPrefixes.prefix p j)
+  (shallowBucket (DeepReceipt.n t) (DeepReceipt.b t) (DeepReceipt.sp t)
+    (DeepReceipt.r t) (DeepReceipt.x t) (DeepReceipt.y t) j k
+    (DeepReceipt.scaleEq t) (DeepReceipt.rootLo t) (DeepReceipt.rootHi t)
+    (DeepReceipt.leftRatio t) (DeepReceipt.rightRatio t)
+    (subst (C.receiptUpperCross (DeepReceipt.sp t) (DeepReceipt.r t)
+      (DeepReceipt.x t) (DeepReceipt.y t)) (sym eq) (DeepReceipt.upper t)))
+  (N.CertifiedPrefixes.certified p j)
+
+-- A total proof of equality on a finite range; no assumption on the
+-- unrelated infinite tail of the rational shadow.
+sumBoundedCong : ∀ n (f g : Nat → Nat) →
+  (∀ i → i < n → f i ≡ g i) → N.sum n f ≡ N.sum n g
+sumBoundedCong zero f g eq = refl
+sumBoundedCong (suc n) f g eq =
+  cong₂ _+_ (eq zero (s≤s z≤n))
+    (sumBoundedCong n (λ i → f (suc i)) (λ i → g (suc i))
+      (λ i lt → eq (suc i) (s≤s lt)))
+
+shadowCount : ∀ (p : N.CertifiedPrefixes) n m w (t : DeepReceipt (n + m)) →
+  N.count (shadow t) m w n ≡ N.count (N.CertifiedPrefixes.prefix p) m w n
+shadowCount p n m w t =
+  sumBoundedCong n
+    (λ i → N.indicator (N.window (shadow t) m i) w)
+    (λ i → N.indicator (N.window (N.CertifiedPrefixes.prefix p) m i) w)
+    (λ i lt → cong (λ x → N.indicator (N.remainder (10 ^ m) x) w)
+      (shadowAtBound p (i + m) (n + m) t
+        (NP.+-mono-≤ (NP.<⇒≤ lt) NP.≤-refl)))
+
+shadowDiscrepancy : ∀ (p : N.CertifiedPrefixes) n m w (t : DeepReceipt (n + m)) →
+  N.discrepancy (shadow t) m w n ≡
+  N.discrepancy (N.CertifiedPrefixes.prefix p) m w n
+shadowDiscrepancy p n m w t =
+  cong (λ x → Gap.natAbsDiff ((10 ^ m) * x) n) (shadowCount p n m w t)
+
+-- Literal all-horizon source endpoint, no new probabilistic semantics.
+-- The only remaining asymptotic obligation is a bound for the actual
+-- finite shadows (one backend receipt per sufficiently deep horizon).
+SourceNormal : (∀ L → DeepReceipt L) → Set
+SourceNormal family = ∀ m w → w < 10 ^ m → ∀ k →
+  Σ Nat (λ cutoff → ∀ n → cutoff ≤ n →
+    suc k * N.discrepancy (shadow (family (suc n + m))) m w (suc n) ≤ suc n)
+
+sourceNormalForward : ∀ family → SourceNormal family →
+  N.PiDecimalNormal (certifiedFromReceipts family)
+sourceNormalForward family pay m w bound k with pay m w bound k
+... | cutoff , estimate = cutoff , λ n le →
+  subst (λ x → suc k * x ≤ suc n)
+    (shadowDiscrepancy (certifiedFromReceipts family) (suc n) m w (family (suc n + m)))
+    (estimate n le)
+
+sourceNormalBackward : ∀ family → N.PiDecimalNormal (certifiedFromReceipts family) →
+  SourceNormal family
+sourceNormalBackward family pay m w bound k with pay m w bound k
+... | cutoff , estimate = cutoff , λ n le →
+  subst (λ x → suc k * x ≤ suc n)
+    (sym (shadowDiscrepancy (certifiedFromReceipts family) (suc n) m w (family (suc n + m))))
+    (estimate n le)

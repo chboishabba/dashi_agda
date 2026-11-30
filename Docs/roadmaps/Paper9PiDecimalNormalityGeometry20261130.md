@@ -400,3 +400,36 @@ observations and constructs CertifiedPrefixes from a total receipt
 family (still an open producer). shadowAgreement binds any accepted
 finite shadow to the same certified real via bucket uniqueness.
 No source-independent assumption of digits or normality.
+
+
+### Single-horizon normality BIDI and actual-count inverse acceptance
+
+Source-written shadowAtBound, sumBoundedCong, shadowCount and
+shadowDiscrepancy identify all actual finite cylinder counts from
+one sufficiently deep receipt with the original CertifiedPrefixes,
+without comparing arbitrary rational tails. SourceNormal is an
+explicit all-horizon arithmetic bound on the actual backend shadows.
+sourceNormalForward/sourceNormalBackward transport it in BOTH
+directions to PiDecimalNormal (conditional on a total DeepReceipt
+family). Thus no generic probabilistic/circle equivalence is
+necessary for this route. No inhabitant of SourceNormal is claimed.
+Kernel pending.
+
+Independent exact diagnostic updated: 24456 actual source
+cylinder checks compare raw and reduced rational remainders, moving
+dyadic denominator and literal digit windows; 8880 actual
+count-vector cells verify the group-completion inverse; L1 bounds
+tested at all 24 source horizon/depth pairs. 8 deep dyadic
+strict-bucket negative controls: a=3*D+1, D=2^(4L+32) and upper
+(a+1)/D give identical all-zero decimal words through L despite
+odd numerator, high reduced valuation, strict bracket and retained
+carry. This is NOT a pi receipt; it refutes any inference of
+uniformity from these generic arithmetic properties alone.
+The remaining estimate must use the literal Chudnovsky numerator
+(and denominator), not just its size, root depth or valuation.
+For the fixed-frequency Weyl lane, on the same shadow,
+exp(2*pi*i*h*(x_(j+r)-x_j)) =
+exp(2*pi*i*h*(10^r-1)*x_j), so a van der Corput rewrite is not
+an independent cancellation theorem. Seek actual incomplete
+exponential-sum bounds on the moving residuals, or a direct
+cylinder count estimate; do not add a new generic geometry API.
