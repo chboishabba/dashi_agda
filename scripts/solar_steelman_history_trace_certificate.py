@@ -5,7 +5,8 @@ on coefficient assembly correctness. Exact 2*pi clock bridge remains separate.
 import numpy as np
 import sympy as S
 from solar_steelman_history_dense_decode import read,q
-from solar_steelman_history_matrix_enclosure import construct
+from solar_steelman_history_matrix_enclosure import construct,ratio_operator
+from functools import lru_cache
 from solar_steelman_history_polynomial_defect import bernstein_bound,defect,logarithmic_norm
 from solar_steelman_history_defect_replay import replay
 
@@ -51,16 +52,20 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
         P=S.Matrix(n,k,[q(v) for v in past[j].ravel()])
         Q=S.Matrix(n,k,[q(v) for v in past[j+1].ravel()])
         initial.append((grid[j],grid[j+1],P+(Q-P)*s))
+    @lru_cache(maxsize=8)
     def coeff(lo,hi):return construct(m,a,lo,hi,degree)
+    @lru_cache(maxsize=64)
+    def ratio(lo,hi):return ratio_operator(m,a,lo,hi,degree)
     def hist(lo,hi):
-        if hi<=0:return find(initial,lo,hi),S.Integer(0)
+        # The prehistory already is ratio history, so its error has gain 1.
+        if hi<=0:return find(initial,lo,hi),S.Integer(0),S.Integer(1)
         assert lo>=0
         X=find(pieces,lo,hi)
-        R,er=coeff(lo,hi)[3]
-        return R*X,er*bernstein_bound(X,s)
+        R,er=ratio(lo,hi)
+        return R*X,er*bernstein_bound(X,s),bernstein_bound(R,s)+er
     # Charge exact initial endpoint ratio mismatch rather than trusting
     # the binary64 R(0) used by the integrator.
-    R0,er0=coeff(0,pieces[0][1])[3]
+    R0,er0=ratio(0,pieces[0][1])
     X0=find(pieces,0,pieces[0][1]).subs(s,0)
     H0=initial[-1][2].subs(s,1)
     basis=S.eye(d+len(initial)*n)[:,start:stop]
@@ -75,17 +80,16 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
     for row,pair in zip(slabs,pairs):
         assert len(row)==7 and tuple(row[:2])==pair and min(row[3:])>=0
     if slabs:prev=find(pieces,*pairs[len(slabs)-1]).subs(s,1)
-    from solar_steelman_history_exact_bounds import ratio_bounds
-    r=max(1,max(ratio_bounds(c)[1] for _,_,c in a['models']))
     count=0
     for lo,hi in pairs[len(slabs):]:
         X=find(pieces,lo,hi)
         (A,ea),(B,eb),(C,ec),(R,er)=coeff(lo,hi)
-        H1,eh1=hist(lo-delay,hi-delay);H2,eh2=hist(lo-2*delay,hi-2*delay)
+        H1,eh1,r1=hist(lo-delay,hi-delay);H2,eh2,r2=hist(lo-2*delay,hi-2*delay)
         rho=defect(s,hi-lo,X,A,B,C,H1,H2,(ea,eb,ec,eh1,eh2))
         mu=logarithmic_norm(A,s,ea)
-        # Bound propagated state error through ratio readback globally.
-        b=(bernstein_bound(B,s)+eb)*r;c=(bernstein_bound(C,s)+ec)*r
+        # Preserve the actual two delayed phase fibres, not a global ratio
+        # maximum on every slab. Prehistory gain is exactly one.
+        b=(bernstein_bound(B,s)+eb)*r1;c=(bernstein_bound(C,s)+ec)*r2
         jump=0 if prev is None else bernstein_bound(X.subs(s,0)-prev,s)
         slabs.append((lo,hi,mu,b,c,rho,jump));prev=X.subs(s,1)
         count+=1
@@ -99,16 +103,17 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
             stored=S.Matrix([[q(v) for v in row] for row in f['M']])
         assert stored.shape==(d+n*len(initial),k)
         state_read=bernstein_bound(prev-stored[:d,:],s)
-        history_read=S.Integer(0)
+        history_read=S.Integer(0);readback=S.Integer(0)
         for j,t in enumerate(grid[:-1]):
             t=T+t
             piece=next(p for p in reversed(pieces) if p[0]<=t<=p[1])
             X=restrict(piece,piece[0],piece[1]).subs(s,(t-piece[0])/(piece[1]-piece[0]))
-            R,er=coeff(t,t+delay)[3]
-            H=R.subs(s,0)*X
+            R,er=ratio(t,t+delay)
+            Rpoint=R.subs(s,0);H=Rpoint*X
+            readback=max(readback,bernstein_bound(Rpoint,s)+er)
             history_read=max(history_read,bernstein_bound(H-stored[d+j*n:d+(j+1)*n,:],s)+er*bernstein_bound(X,s))
         result['state_matrix_error']=S.Rational(result['endpoint'])+state_read
-        result['history_matrix_error']=r*S.Rational(result['last_window'])+history_read
+        result['history_matrix_error']=readback*S.Rational(result['last_window'])+history_read
     result['spacing']=max(v-u for u,v in zip(grid,grid[1:]))
     result['start']=start;result['stop']=stop;result['T']=T;result['delay']=delay
     return result

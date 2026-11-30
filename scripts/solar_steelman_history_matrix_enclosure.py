@@ -169,6 +169,19 @@ def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False,material_ce
         A.add(W,phi,-2*drive*phase);A.add(W,W,-drive*drive*(1/Wstar))
     return tuple(Y.export() for Y in (A,D1,D2,R))
 
+def ratio_operator(m,a,lo,hi,degree=8):
+    """Same ratio rows as construct, without assembling unrelated operators."""
+    lo,hi=map(rat,(lo,hi))
+    if hi<=lo:raise ValueError('positive ratio slab required')
+    n=len(a['models'])
+    nc=m['d']['M'].rows+m['d']['N'].rows+m['H'].rows+32
+    R=Sparse(n,nc+5*n+4,degree)
+    for k,(_,_,c) in enumerate(a['models']):
+        inv,sp=local_ratios(c,lo,hi,degree)
+        for j,v in ((nc+k,inv),(nc+n+k,inv),(nc+2*n+k,sp),(nc+3*n+k,-sp)):
+            R.add(k,j,v.truncate(degree))
+    return R.export()
+
 def parity(m,a,delay,lo,hi,degree=8,certificate=None):
     """Numerical cross-owner diagnostic, not an exact derivative proof."""
     import numpy as np
