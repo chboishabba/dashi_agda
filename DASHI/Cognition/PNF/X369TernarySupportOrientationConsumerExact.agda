@@ -5,6 +5,8 @@ module DASHI.Cognition.PNF.X369TernarySupportOrientationConsumerExact where
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Agda.Builtin.Unit using (⊤; tt)
 open import Data.Product using (_×_; _,_)
 open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
 import DASHI.Foundations.SSPTritCarrier as S
@@ -14,15 +16,20 @@ import DASHI.Analysis.ZetaIrrationalFibreCommutingSquareBidiExact as Z
 import DASHI.Core.ConsumerDescentMinimalObserverExact as C
 import DASHI.Core.ObserverFactorizedRefinementExact as F
 import DASHI.Moonshine.C3CyclotomicAmplitudeAlgebraExact as Cy
+import DASHI.Cognition.PNF.X369InputIndexedFutureConsumerExact as Future
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; -_)
 
 support : S.SSPTrit → Bool
 support t = B.supportBit (D.binaryPresentation t)
 
 -- Actual source BIDI; no fabricated sign at zero.
+reopen : B.TritFibre → S.SSPTrit
 reopen = D.binaryDecode
+encode : S.SSPTrit → B.TritFibre
 encode = D.binaryPresentation
+reopenEncode : ∀ t → reopen (encode t) ≡ t
 reopenEncode = D.binaryDecodeEncode
+encodeReopen : ∀ f → encode (reopen f) ≡ f
 encodeReopen = D.binaryEncodeDecode
 
 supportSquare : Z.StageCommutingSquare S.SSPTrit Bool B.TritFibre Bool
@@ -124,3 +131,54 @@ phaseConjugation : ∀ t → phaseLabel (D.antipode t) ≡ Cy.conjugate (phaseLa
 phaseConjugation S.sspNegOne = sym Cy.conjugateZetaSquaredIsZeta
 phaseConjugation S.sspZero = refl
 phaseConjugation S.sspPosOne = sym Cy.conjugateZetaIsZetaSquared
+
+
+-- Instantiate the existing ALL-FUTURE-WORD theorem on the actual
+-- two original actions, rather than stop at a static roundtrip.
+data Action : Set where reflect advance : Action
+
+step : Action → S.SSPTrit → S.SSPTrit
+step reflect = D.antipode
+step advance = D.cycle
+
+readSupport : Action → S.SSPTrit → Bool
+readSupport _ = support
+
+encodeInjective : ∀ x y → encode x ≡ encode y → x ≡ y
+encodeInjective x y same =
+  trans (sym (reopenEncode x)) (trans (cong reopen same) (reopenEncode y))
+
+fullFuture : ∀ word x y → encode x ≡ encode y →
+  Future.trace step readSupport word x ≡ Future.trace step readSupport word y
+fullFuture = Future.inputIndexedTraceDescent step readSupport encode
+  (λ u x y same → cong (readSupport u) (encodeInjective x y same))
+  (λ u x y same → cong (λ t → encode (step u t)) (encodeInjective x y same))
+
+-- Observe before step: first support agrees; after one advance it differs.
+twoReadSeparator :
+  Future.trace step readSupport (advance ∷ advance ∷ []) S.sspNegOne ≡
+  Future.trace step readSupport (advance ∷ advance ∷ []) S.sspPosOne → ⊥
+twoReadSeparator ()
+
+noSupportFuture :
+  ((x y : S.SSPTrit) → support x ≡ support y →
+    Future.TraceEquivalent step readSupport x y) → ⊥
+noSupportFuture = Future.futureSeparationRefutesCodec step readSupport support
+  S.sspNegOne S.sspPosOne refl (advance ∷ advance ∷ []) twoReadSeparator
+
+-- Arbitrary depth word codec, composed from the original local fibre.
+encodeWord : List S.SSPTrit → List B.TritFibre
+encodeWord [] = []
+encodeWord (t ∷ ts) = encode t ∷ encodeWord ts
+
+reopenWord : List B.TritFibre → List S.SSPTrit
+reopenWord [] = []
+reopenWord (f ∷ fs) = reopen f ∷ reopenWord fs
+
+wordRoundtrip : ∀ ts → reopenWord (encodeWord ts) ≡ ts
+wordRoundtrip [] = refl
+wordRoundtrip (t ∷ ts) rewrite reopenEncode t | wordRoundtrip ts = refl
+
+wordInverse : ∀ fs → encodeWord (reopenWord fs) ≡ fs
+wordInverse [] = refl
+wordInverse (f ∷ fs) rewrite encodeReopen f | wordInverse fs = refl
