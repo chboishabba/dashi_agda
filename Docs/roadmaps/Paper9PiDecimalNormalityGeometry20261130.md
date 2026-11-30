@@ -254,3 +254,59 @@ sufficient construction, not asserted necessary without a precise
 definition of admissible blocks. Main next step is the actual
 Chudnovsky/Machin denominator/carry trajectory estimate, not another
 reference mass or finite phase geometry. No CI, no kernel claim.
+
+
+### 30 November — actual Chudnovsky numerator / denominator carry
+
+Re-audit of the exact branch (parent 01cf45426641bd6a0ddd0ced0e909d52ec8b593d):
+- BishopChudnovskyIndexedEdgeAlgebraExact.prefixPStep/QStep/TStep,
+  sourceAdjacentCrossIdentity and sourceDeltaStep already identify literal
+  signed P,Q,T edges. BishopChudnovskyPrefixSemanticsExact.rawSumStep and
+  prefixSemantics attach actual rational source. No replacement series.
+- BishopChudnovskyFactorialSourceExact.qFactorial, pFactorial,
+  productFactorial and sumFactorial already identify actual factorial
+  products, signs and denominator. BishopChudnovskyPositiveGapExact has
+  weightedContraction (2^41) and positive denominator proofs.
+- BishopChudnovskyAdaptiveDyadicWindowExact.FromPrefixes.bucket consumes
+  sameReal, exact root sandwich and same-prefix cross ratios; upper strict.
+  Existing GMP quotient residual and selective valuation scripts own
+  cross-cancellation and exact floor production. Do not duplicate P0.
+
+New BishopPiDecimalSourceCarryExact: native Euclidean decomposition,
+quotient/remainder readback, digit bound, actual numerator-step identity,
+decimal prefix recurrence, residual recurrence, adjacent parent and
+digit recovery; instantiate directly on lower rational endpoint
+426880*r*den(high)/(2^b*num(high)). receiptBucket invokes existing
+FromPrefixes.bucket with the computed quotient, still consuming actual
+finite cross/strict-upper receipts. It is not a new asserted digit source.
+Native proofs written, no kernel receipt. Need native coarsening of
+strict endpoint inequalities and uniqueness of all-depth real floor;
+the finite same-window carry is now explicit. The all-depth family
+still requires a proof of total certified bucket production (classical
+irrationality plus cofinal windows, or constructive apartness witness).
+
+For a single exact bracket at L, actual prefix P_L certifies every earlier
+floor by P_j=floor(P_L/10^(L-j)); upper strict is essential. For a reduced
+lower endpoint a/d, the entire finite shadow is the literal modular
+orbit r_j=10^j a mod d, d_j=floor(10*r_(j-1)/d). The signed defect is now
+a source-indexed finite sum on this orbit, not an assumed stochastic
+process. Write d=2^u 5^v q, gcd(q,10)=1; after max(u,v) steps residues
+are divisible by 2^u5^v, and the remaining phase evolves on q by
+multiplication by 10. A coprime denominator does not imply orbit
+coverage (1/11 is the exact periodic 09 control); a full residue
+enumeration is not the actual time sampling. As L changes, q changes.
+Need uniform-in-L incomplete orbit/character discrepancy bounds or
+direct signed carry cancellation on the actual source; no such estimate
+is inferred from the 2^41 approximation convergence or valuation
+factorization. This separates denominator precision convergence from
+empirical occupancy convergence.
+
+Committed independent finite exact JS check
+scripts/check_paper9_decimal_source_carry.js (BigInt, no CI).
+Receipt: {"carries":8160,"coarsen":8160,"cross":8,"windows":24456,"rows":[{"L":32,"n":4,"bits":160,"v2":84,"v5":0,"unitBits":235,"defect":[{"m":1,"N":32,"l1":104},{"m":2,"N":31,"l1":422},{"m":3,"N":30,"l1":526}]},{"L":64,"n":6,"bits":288,"v2":179,"v5":0,"unitBits":347,"defect":[{"m":1,"N":64,"l1":180},{"m":2,"N":63,"l1":612},{"m":3,"N":62,"l1":1060}]},{"L":128,"n":11,"bits":544,"v2":363,"v5":0,"unitBits":576,"defect":[{"m":1,"N":128,"l1":224},{"m":2,"N":127,"l1":854},{"m":3,"N":126,"l1":2002}]},{"L":256,"n":20,"bits":1056,"v2":694,"v5":0,"unitBits":1138,"defect":[{"m":1,"N":256,"l1":328},{"m":2,"N":255,"l1":1294},{"m":3,"N":254,"l1":3514}]},{"L":512,"n":38,"bits":2080,"v2":1393,"v5":0,"unitBits":2177,"defect":[{"m":1,"N":512,"l1":456},{"m":2,"N":511,"l1":1830},{"m":3,"N":510,"l1":5432}]},{"L":1024,"n":75,"bits":4128,"v2":2790,"v5":0,"unitBits":4237,"defect":[{"m":1,"N":1024,"l1":560},{"m":2,"N":1023,"l1":2512},{"m":3,"N":1022,"l1":7508}]},{"L":2048,"n":148,"bits":8224,"v2":5562,"v5":0,"unitBits":8536,"defect":[{"m":1,"N":2048,"l1":864},{"m":2,"N":2047,"l1":3308},{"m":3,"N":2046,"l1":10628}]},{"L":4096,"n":294,"bits":16416,"v2":11129,"v5":0,"unitBits":16971,"defect":[{"m":1,"N":4096,"l1":1928},{"m":2,"N":4095,"l1":4754},{"m":3,"N":4094,"l1":14820}]}],"normalityProved":false}.
+All shallow bucket checks use the actual paired Chudnovsky rational
+corners with root sandwich, and compare raw versus cross-cancelled
+endpoint fractions; no independent analytical identity is proved by
+the script. Source attribution: Chudnovsky brothers, classical Euclidean
+division / long division / CRT; DASHI original exact source attachments
+and residual representation. No normality promotion.
