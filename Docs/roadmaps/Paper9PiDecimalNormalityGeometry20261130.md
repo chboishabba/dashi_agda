@@ -1004,3 +1004,20 @@ whole moving-quotient digit chart to original digits and all
 888880 actual count cells on the same source horizons.
 Previous 888880 forward and 888880 reverse cells
 rerun. No normality inference. No CI or native kernel execution.
+
+
+### 1 December — single-boundary constructive totality (P0 shared)
+
+New BishopPiDecimalSingleBoundaryTotalityExact supersedes exponential
+allAvoid as actualFamily producer, retaining the older proof as a
+reference. At original stage k=4L+L, 2^k>=10^L so width<=one decimal
+cell. With p=floor(10^L lower), the upper is STRICTLY below (p+2)/10^L.
+Direct exact upper comparison admits p if possible. Otherwise only
+boundary (p+1)/10^L can be ambiguous. Query constructive apartness
+at that ONE actual rational, transport to a common nested stage,
+and admit p or p+1 via exact rational cell uniqueness. No enumeration
+of 4*10^L boundaries. Original stage/root padding is preserved.
+Source-written, kernel pending. This is a bound on number of
+apartness queries, not a bound on the cost of constructing the
+one witness or an assertion of an efficient irrationality measure.
+Actual pi normality still needs the original moving-orbit estimate.

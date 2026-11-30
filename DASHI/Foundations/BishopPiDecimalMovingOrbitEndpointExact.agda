@@ -17,6 +17,7 @@ import DASHI.Foundations.BishopPiDecimalSourceCarryExact as C
 import DASHI.Foundations.BishopPiDecimalDyadicCarryExact as D
 import DASHI.Foundations.BishopPiDecimalSourceCylinderExact as S
 import DASHI.Foundations.BishopPiDecimalReceiptApartnessTotalityExact as Total
+import DASHI.Foundations.BishopPiDecimalSingleBoundaryTotalityExact as Single
 import DASHI.Foundations.BishopPiDecimalNormalityGeometryExact as N
 import DASHI.Foundations.BishopPiDecimalOrbitResidualExact as O
 import DASHI.Foundations.BishopPiDecimalMathieuNormalityBidiExact as B
@@ -131,7 +132,7 @@ backward f normal m w valid q
     (estimate n le)
 
 actualFamily : Total.DecimalApartness → Family
-actualFamily = Total.paddedFromApartness
+actualFamily = Single.paddedSingleBoundary
 
 -- Original pi normality, conditional on the two genuinely remaining
 -- inputs. Neither is inhabited in this module.

@@ -3172,3 +3172,23 @@ Next P1: use actual saturated marked source map as an indexed consumer with reta
 ## 30 November — independent base-10 normality lane
 
 See [Paper9PiDecimalNormalityGeometry20261130.md](Paper9PiDecimalNormalityGeometry20261130.md). Reuse strict native decimal buckets; separate finite flow/discrepancy and the pi-specific asymptotic endpoint. No P0/P1 promotion.
+
+
+## 1 December — normality donor: one ambiguous boundary, not a new pi algorithm
+
+Audit recovered COMP5i/j power5/dyadic shift, COMP5t suffix-only retry,
+COMP5v shared radical, COMP5w lazy lower, COMP5x/y/z streaming, COMP6a
+prefix observer and COMP6b-e signed slack/quotient correction.
+Do NOT duplicate these. Original plain one-floor remains the measured
+default pending matched replay of candidates. Native single-boundary
+totality (BishopPiDecimalSingleBoundaryTotalityExact) gives a constructive
+reference with at most one apartness call once width<=10^-L; the two
+possible floor candidates are p and p+1. This removes exponential
+boundary enumeration from the reference, not from the production
+GMP fast path which never did it. Production adaptive root/series
+schedule remains independent. One deepest receipt certifies every
+shallower floor via integer coarsening and same-real uniqueness;
+for repeated precision consumers reuse deepest output prefix rather
+than rerunning P/Q/T. No speedup from Mathieu orbit counting;
+keep normality off the hot path. Kernel and actual constructive
+apartness still pending. No fastest-record claim.
