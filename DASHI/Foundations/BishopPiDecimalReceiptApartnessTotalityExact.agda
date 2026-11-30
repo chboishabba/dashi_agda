@@ -5,7 +5,7 @@ module DASHI.Foundations.BishopPiDecimalReceiptApartnessTotalityExact where
 -- is the signed rational-boundary apartness of the actual native real.
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Data.Nat.Base using (_≤_; _<_; _^_; z≤n; s≤s; NonZero)
+open import Data.Nat.Base using (_≤_; _<_; _^_; _⊔_; z≤n; s≤s; NonZero)
 open import Data.Nat.DivMod using (m%n<n)
 open import Data.Product using (Σ; _×_; _,_; proj₁; proj₂)
 open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
@@ -81,7 +81,7 @@ boundary L p = Q._/_ (Z.+_ p) (10 ^ L) {{NP.m^n≢0 10 L}}
 DecimalApartness : Set
 DecimalApartness = ∀ L p → R._≄_ (R._⋆ (boundary L p)) Native.chudnovskyReal
 
--- Finite uniform cutoff by addition, not excluded-middle choice over
+-- Finite uniform cutoff by maximum, not excluded-middle choice over
 -- an infinite sequence. Includes zero and the last boundary.
 allAvoid : DecimalApartness → ∀ L B →
   Σ Nat (λ k → ∀ p → p ≤ B → Avoid (boundary L p) k)
@@ -89,13 +89,13 @@ allAvoid apart L zero with avoidFromApartness (boundary L zero) (apart L zero)
 ... | k , h = k , λ { zero _ → h ; (suc p) () }
 allAvoid apart L (suc B)
   with allAvoid apart L B | avoidFromApartness (boundary L (suc B)) (apart L (suc B))
-... | i , lo | j , hi = i + j , pay
+... | i , lo | j , hi = i ⊔ j , pay
   where
-  pay : ∀ p → p ≤ suc B → Avoid (boundary L p) (i + j)
+  pay : ∀ p → p ≤ suc B → Avoid (boundary L p) (i ⊔ j)
   pay p bound with p NP.≤? B
-  ... | yes h = avoidLater (boundary L p) i (i + j) (NP.m≤m+n i j) (lo p h)
+  ... | yes h = avoidLater (boundary L p) i (i ⊔ j) (NP.m≤m⊔n i j) (lo p h)
   ... | no h with NP.≤-antisym bound (NP.≰⇒> h)
-  ... | refl = avoidLater (boundary L (suc B)) j (i + j) (NP.m≤n+m j i) hi
+  ... | refl = avoidLater (boundary L (suc B)) j (i ⊔ j) (NP.m≤n⊔m j i) hi
 
 -- Original native stage is itself an admitted adaptive rectangle.
 nAt bAt : Nat → Nat

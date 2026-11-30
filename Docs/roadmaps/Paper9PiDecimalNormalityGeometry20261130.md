@@ -983,3 +983,24 @@ analytic target source-specific (not abstract orbit statistics).
 Only the constructive apartness witness and actual moving-orbit
 sublinear estimate remain as mathematical inputs to this endpoint,
 in addition to proof validation. Neither supplied here.
+
+
+### Executed actual source witness / moving orbit acceptance
+
+Replaced finite cutoff addition with maximum in allAvoid; same
+nesting proof, avoids artificially summing witness indices.
+The reference still enumerates 4*10^L+1 boundaries (not production).
+Refactored existing carry diagnostic to expose its literal
+sourceWindow(n,bits,cancel) internally; original stage callback
+uses n=1+floor((k+4)/41), b=k+2. No duplicated source formula.
+New check_paper9_constructive_receipt_totality.js consumes that
+callback. For L=0..3 exact common midpoint pos* gaps at n (stage
+2*n) are verified for EVERY candidate p/10^L, then strict window
+avoidance and padded later avoidance independently checked.
+The bounded diagnostic doubles n until a finite common gap succeeds;
+does not claim all-depth termination. Receipt: {"boundaryWitnesses":4448,"avoidances":4448,"paddedAvoidances":4448,"windows":38,"rows":[{"L":0,"n":8,"stage":16,"late":16,"failed":3,"prefix":"3","rootBits":18},{"L":1,"n":32,"stage":64,"late":65,"failed":5,"prefix":"31","rootBits":67},{"L":2,"n":1024,"stage":2048,"late":2050,"failed":10,"prefix":"314","rootBits":2052},{"L":3,"n":4096,"stage":8192,"late":8195,"failed":12,"prefix":"3141","rootBits":8197}],"sourceCarry":8160,"normalityProved":false,"allDepthApartnessProved":false}.
+The actual signed-reflection orbit diagnostic now compares the
+whole moving-quotient digit chart to original digits and all
+888880 actual count cells on the same source horizons.
+Previous 888880 forward and 888880 reverse cells
+rerun. No normality inference. No CI or native kernel execution.

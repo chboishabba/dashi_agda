@@ -1,6 +1,6 @@
 // Actual original Chudnovsky P,Q,T source; finite exact integer audit only.
 // Independent Machin bracket checks are in check_paper9_decimal_normality_geometry.py.
-function run(observe = null) {
+function run(observe = null, inspectNative = null) {
  const A=13591409n,B=545140134n,C=640320n**3n,K=426880n;
  const abs=x=>x<0n?-x:x;
  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b]}return a};
@@ -14,20 +14,26 @@ function run(observe = null) {
    const m=(a+b)>>1;let [p,q,t]=split(a,m,cancel),[P,Q,T]=split(m,b,cancel);
    const g=cancel?gcd(p,Q):1n;p/=g;Q/=g;return [p*P,q*Q,t*Q+p*T];
  }
- function bracket(L,cancel){
-   let n=Math.floor(L/14)+2,bits=4*L+32;
-   while(true){
+ function sourceWindow(n,bits,cancel){
      const [p,q,t]=split(0,n,cancel),i=BigInt(n),pn=-24n*(2n*i-1n)*(6n*i-5n)*(6n*i-1n),qn=C*i**3n;
      let x=[t,q],y=[t*qn+p*pn*(A+B*i),q*qn];
      if(x[0]*y[1]>y[0]*x[1])[x,y]=[y,x];
      let s=1n<<BigInt(bits),z=sqrt(10005n*s*s);
      assert(z*z<=10005n*s*s&&(z+1n)**2n>10005n*s*s,"root");
-     let a=K*z*y[1],d=s*y[0],u=K*(z+1n)*x[1],v=s*x[0],ten=10n**BigInt(L);
-     let P=a*ten/d;
-     if(u*ten<(P+1n)*v){assert(a*v<=u*d,"order");return {a,d,u,v,P,n,bits}}
+     let a=K*z*y[1],d=s*y[0],u=K*(z+1n)*x[1],v=s*x[0];
+
+     assert(a*v<=u*d,"ordered window");
+     return {a,d,u,v,n,bits};
+ }
+ function bracket(L,cancel){
+   let n=Math.floor(L/14)+2,bits=4*L+32,ten=10n**BigInt(L);
+   while(true){
+     let z=sourceWindow(n,bits,cancel),P=z.a*ten/z.d;
+     if(z.u*ten<(P+1n)*z.v)return {...z,P};
      n+=Math.max(1,n>>4);bits+=Math.max(32,bits>>4);
    }
  }
+ if(inspectNative)inspectNative(k=>sourceWindow(1+Math.floor((k+4)/41),k+2,true));
  let carries=0, coarsen=0, cross=0, windows=0, dyadic=0, cylinderChecks=0, signedCells=0, pointwiseCells=0, zeroControls=0, rows=[];
  for(const L of [32,64,128,256,512,1024,2048,4096]){
    let z=bracket(L,true),raw=bracket(L,false);
@@ -51,7 +57,18 @@ function run(observe = null) {
       digits+=String(c);carries++;coarsen++;
    }
    assert(p===z.P,"final prefix");
-   if(observe)observe(L,digits);
+   if(observe){
+     // The exact moving quotient chart for every prefix, including
+     // j=0. Source endpoints are unchanged; no independent digit oracle.
+     let mp=z.a/z.d,md="",five=1n,den=z.d;
+     for(let j=1;j<=L;j++){
+       five*=5n;den/=2n;let q=z.a*five/den;
+       let e=q-10n*mp;assert(e>=0n&&e<10n,"moving digit");
+       md+=String(e);mp=q;
+     }
+     assert(md===digits,"moving prefix whole readback");
+     observe(L,digits,md);
+   }
    let [v2,t]=valuation(d,2n),[v5,unit]=valuation(t,5n);
    let defect=[];
    for(let m=1;m<=3;m++){
