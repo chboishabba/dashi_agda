@@ -3239,3 +3239,25 @@ a termination guarantee target, not a useful production precision
 choice or a native accepted theorem. Existing adaptive GMP fast
 path unchanged. See normality roadmap for exact quantitative
 gap boundary and independent asymptotic obligation.
+
+### COMP6g — deepest certified prefix batch, executed
+
+Reuse original native certificate adapter (not a second P/Q/T
+algorithm). --batch receipt-path|- depth... retains request order
+and repeated/zero depths, computes maximum depth once, converts
+admitted integer once, and hashes views without copying strings.
+Optional deepest receipt still uses original full schema;
+standalone legacy trace path unchanged. The hashes are regression
+consumers, not substitutes for proof. Unit test: 33,153 exact
+GMP quotient/readback comparisons plus 3 refusals PASS.
+Actual 5-precision workload (0,10k,100k,500k,1M), three rotated
+pairs of separate process runs: all 30 hashes equal historical
+expected, every batch one attempt. Median process wall time
+1479.480 ms individual vs 992.877 ms batch (32.89% reduction),
+batch hash consumer 2.05–3.69 ms. No receipt file in timing;
+separate 100-digit optional receipt is byte-identical between
+legacy and batch, legacy trace still emitted. No peak RSS,
+no claim of single-precision acceleration or external record.
+Locally compiled exact-source hashes and raw run rows:
+Docs/support/reference/Paper9CertifiedPrefixBatch20261201.json. Compiler warning in unused renamed original
+main retained, not executed. No CI or native kernel check.

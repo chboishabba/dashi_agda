@@ -7,6 +7,7 @@
 #undef main
 #include <fstream>
 #include <limits>
+#include "pi_p0_certified_prefix_batch.hpp"
 
 static void require(bool b, const char* msg) {
  if (!b) throw std::runtime_error(msg);
@@ -56,7 +57,7 @@ static Window window(const Triple& a,const Triple& b,const Z& r,const Z& scale) 
 
 static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bits,
                          const Triple& a,const Triple& b,const Z& r,const Z& scale,
-                         const Window& w,const Z& x) {
+                         const Window& w,const std::string& x) {
  o<<"schema paper9-gmp-native-coordinate-v1\n";
  o<<"formal_status source_written_unaccepted\n";
  o<<"digits "<<digits<<"\ncutoff "<<n<<"\nroot_bits "<<bits<<"\n";
@@ -65,21 +66,32 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
  o<<"sqrt "<<r<<" "<<scale<<"\n";
  o<<"low "<<w.lowN<<" "<<w.lowD<<"\n";
  o<<"high "<<w.highN<<" "<<w.highD<<"\n";
- o<<"floor "<<x<<"\nsha "<<sha(x.get_str())<<"\n";
+ o<<"floor "<<x<<"\nsha "<<paper9_prefix_batch::digest(x)<<"\n";
 }
 
 int main(int argc,char** argv) {
  try {
-  if(argc<2||argc>4){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path]\n";
+  const bool batch=argc>=2&&std::string(argv[1])=="--batch";
+  if((batch&&argc<4)||(!batch&&(argc<2||argc>4))){
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path] or --batch receipt-path|- depth...\n";
    return 2;
   }
-  auto d=std::stoull(argv[1]);
-  require(d<=std::numeric_limits<unsigned>::max()/16,"digits overflow");
-  unsigned digits=static_cast<unsigned>(d),n=digits/14+2;
+  auto parseDepth=[](const char* arg){
+   std::string s(arg);size_t end=0;
+   require(!s.empty()&&s.find_first_not_of("0123456789")==std::string::npos,"invalid depth");
+   auto d=std::stoull(s,&end);
+   require(end==s.size()&&d<=std::numeric_limits<unsigned>::max()/16,"digits overflow");
+   return static_cast<unsigned>(d);
+  };
+  std::vector<unsigned> requested;
+  if(batch){for(int i=3;i<argc;++i)requested.push_back(parseDepth(argv[i]));}
+  else requested.push_back(parseDepth(argv[1]));
+  unsigned digits=*std::max_element(requested.begin(),requested.end()),n=digits/14+2;
+  auto started=Clock::now();unsigned attempts=0;
   unsigned bits=static_cast<unsigned>(std::ceil(digits*std::log2(10.0)))+64;
   Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
   for(;;) {
+   ++attempts;
    require(n<std::numeric_limits<unsigned>::max()/6,"prefix index overflow");
    auto a=split(0,n,2);
    // Original production recurrence for the adjacent prefix: retain
@@ -95,12 +107,15 @@ int main(int argc,char** argv) {
    require(x*w.lowD<=w.lowN*decimal&&w.lowN*decimal<(x+1)*w.lowD,
            "invalid lower floor");
    if(w.highN*decimal<(x+1)*w.highD){
-    if(argc>=3){
+    const double computeMs=elapsed(started);
+    const std::string output=x.get_str();
+    const auto receiptStarted=Clock::now();
+    if(argc>=3&&(!batch||std::string(argv[2])!="-")){
      std::ofstream out(argv[2]);require(bool(out),"cannot open receipt");
-     writeReceipt(out,digits,n,bits,a,b,r,scale,w,x);
+     writeReceipt(out,digits,n,bits,a,b,r,scale,w,output);
      require(bool(out),"receipt write failed");
     }
-    if(argc==4){
+    if(!batch&&argc==4){
      std::ofstream trace(argv[3]);require(bool(trace),"cannot open trace");
      trace<<"paper9-postorder-v1 "<<n<<"\n";
      auto t=traceSplit(0,n,2,trace);
@@ -109,9 +124,22 @@ int main(int argc,char** argv) {
      trace<<"append "<<n<<" "<<b.p<<" "<<b.q<<" "<<b.t<<"\n";
      require(bool(trace),"trace write failed");
     }
+    const double receiptMs=elapsed(receiptStarted);
+    const auto consumerStarted=Clock::now();
+    if(batch){
+     for(unsigned depth:requested){
+      auto view=paper9_prefix_batch::prefix(output,digits,depth);
+      std::cout<<"BATCH digits="<<depth<<" source_digits="<<digits
+               <<" sha="<<paper9_prefix_batch::digest(view)<<"\n";
+     }
+     std::cout<<"BATCH_SUMMARY source_digits="<<digits<<" requests="<<requested.size()
+              <<" attempts="<<attempts<<" compute_ms="<<computeMs
+              <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
+              <<" total_ms="<<elapsed(started)<<"\n";
+    }
     // No proof receipt is asserted here. Kernel acceptance is separate.
     std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits
-             <<" sha="<<sha(x.get_str())<<"\n";
+             <<" sha="<<paper9_prefix_batch::digest(output)<<"\n";
     return 0;
    }
    unsigned dn=std::max(1u,n/16),db=std::max(32u,bits/16);

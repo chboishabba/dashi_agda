@@ -1057,3 +1057,13 @@ The remaining analytical transport is the actual quantitative signed
 gap from the classical theorem to this precise carrier, or native
 proof of it. Native kernel not run. Production uses adaptive stages,
 not this deliberately oversized cap. No normality or speed claim.
+
+Deepest-receipt coarsening now has a literal production consumer:
+paper9_gmp_native_certificate --batch receipt-path|- depth...
+uses one deepest original admitted window, one decimal conversion
+and non-owning string views for shallower floor hashes. Optional
+deepest receipt preserves the existing schema and is byte-identical
+to a single-depth receipt at 100 digits; no trace in batch mode.
+33,153 exact quotient/readback controls and three refusals passed.
+Native proof coarsening remains uncompiled. See P0 receipt
+Docs/support/reference/Paper9CertifiedPrefixBatch20261201.json for matched actual GMP timings.
