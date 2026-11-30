@@ -3,13 +3,14 @@ module DASHI.Foundations.BishopPiDecimalDeBruijnResetExact where
 -- Source-written; kernel pending. Finite reset, not actual pi mixing.
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Data.Nat.Base using (_^_; _∸_)
+open import Data.Nat.Base using (_^_; _∸_; _≤_; z≤n; s≤s)
 import Data.Nat.Properties as NP
 open import Data.Nat.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
 open import Data.Fin.Base as F using (Fin)
 open import Data.Vec.Base using (Vec; []; _∷_)
-open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
+import DASHI.Core.FiniteProjectedKernelDiscrepancyExact as Gap
 import DASHI.Foundations.BishopPiDecimalNormalityGeometryExact as Normal
 import DASHI.Foundations.BishopPiDecimalValuationDeBruijnExact as Geometry
 
@@ -174,3 +175,93 @@ inverseAtDepth : ∀ m (c : Mass m) w →
 inverseAtDepth m c w =
   trans (cong (inverseSum m (scaleMass 10 c) w +_) (sym (reset m c w)))
     (inverseBalance m c w)
+
+
+-- Directed error transport; a two-sided pair retains sign. No
+-- triangle inequality for a truncated Nat subtraction is assumed.
+sumFinError : ∀ n e (f g : Fin n → Nat) →
+  (∀ i → f i ≤ g i + e) →
+  sumFin n f ≤ sumFin n g + n * e
+sumFinError zero e f g h = z≤n
+sumFinError (suc n) e f g h =
+  subst (sumFin (suc n) f ≤_)
+    (solve 4 (λ a b e n →
+      (a :+ e) :+ (b :+ n :* e) := (a :+ b) :+ ((con 1 :+ n) :* e))
+      refl (g F.zero) (sumFin n (λ i → g (F.suc i))) e n)
+    (NP.+-mono-≤ (h F.zero)
+      (sumFinError n e (λ i → f (F.suc i)) (λ i → g (F.suc i))
+        (λ i → h (F.suc i))))
+
+stepError : ∀ {m} e (c d : Mass m) →
+  (∀ w → c w ≤ d w + e) →
+  ∀ w → step c w ≤ step d w + 10 * e
+stepError {zero} e c d h [] = sumFinError 10 e _ _ (λ _ → h [])
+stepError {suc m} e c d h w =
+  sumFinError 10 e _ _ (λ i → h (i ∷ dropLast w))
+
+-- Recurrence for the sup norm inverse bound. For n>0 this is
+-- n*10^(n-1)*e. The recurrence avoids subtraction in the proof.
+errorBudget : Nat → Nat → Nat
+errorBudget zero e = zero
+errorBudget (suc n) e = (10 ^ n) * e + errorBudget n (10 * e)
+
+inverseError : ∀ {m} n e (c d : Mass m) →
+  (∀ w → c w ≤ d w + e) →
+  ∀ w → inverseSum n c w ≤ inverseSum n d w + errorBudget n e
+inverseError zero e c d h w = z≤n
+inverseError (suc n) e c d h w =
+  subst (inverseSum (suc n) c w ≤_)
+    (solve 5 (λ b x e y z →
+      b :* (x :+ e) :+ (y :+ z)
+      := (b :* x :+ y) :+ (b :* e :+ z))
+      refl (10 ^ n) (d w) e (inverseSum n (step d) w) (errorBudget n (10 * e)))
+    (NP.+-mono-≤ (NP.*-mono-≤ NP.≤-refl (h w))
+      (inverseError n (10 * e) (step c) (step d) (stepError e c d h) w))
+
+-- If x+b=a+y and x <= y+e, cancel y to bound a by b+e.
+balanceDirected : ∀ a b x y e → x + b ≡ a + y →
+  x ≤ y + e → a ≤ b + e
+balanceDirected a b x y e eq h =
+  NP.+-cancelʳ-≤ y a (b + e)
+    (subst (λ z → z ≤ (b + e) + y) eq
+      (subst (x + b ≤_)
+        (solve 3 (λ y e b → (y :+ e) :+ b := (b :+ e) :+ y)
+          refl y e b)
+        (NP.+-mono-≤ h NP.≤-refl)))
+
+balanceReverse : ∀ a b x y e → x + b ≡ a + y →
+  y ≤ x + e → b ≤ a + e
+balanceReverse a b x y e eq h =
+  balanceDirected b a y x e
+    (trans (NP.+-comm y a) (trans (sym eq) (NP.+-comm x b))) h
+
+absDiffBound : ∀ a b e → a ≤ b + e → b ≤ a + e →
+  Gap.natAbsDiff a b ≤ e
+absDiffBound zero b e ab ba = ba
+absDiffBound (suc a) zero e ab ba = ab
+absDiffBound (suc a) (suc b) e (s≤s ab) (s≤s ba) =
+  absDiffBound a b e ab ba
+
+-- Native fixed-depth inverse error bound. Uniform (pointwise) error
+-- suffices because the word set at each fixed depth is finite.
+inversePointwiseBound : ∀ m e (c : Mass m) →
+  (∀ w → 10 * c w ≤ step c w + e) →
+  (∀ w → step c w ≤ 10 * c w + e) →
+  ∀ w → Gap.natAbsDiff ((10 ^ m) * c w) (total m c) ≤ errorBudget m e
+inversePointwiseBound m e c ab ba w =
+  absDiffBound ((10 ^ m) * c w) (total m c) (errorBudget m e)
+    (balanceDirected _ _ _ _ _ (inverseAtDepth m c w)
+      (inverseError m e (scaleMass 10 c) (step c) ab w))
+    (balanceReverse _ _ _ _ _ (inverseAtDepth m c w)
+      (inverseError m e (step c) (scaleMass 10 c) ba w))
+
+-- Explicit homogeneous constant, paying the epsilon rescaling without
+-- introducing any dependence on N or the source trajectory.
+budgetHomogeneous : ∀ n e → errorBudget n e ≡ errorBudget n 1 * e
+budgetHomogeneous zero e = refl
+budgetHomogeneous (suc n) e
+  rewrite budgetHomogeneous n (10 * e) | budgetHomogeneous n (10 * 1) =
+  solve 3 (λ b c e →
+    b :* e :+ c :* (con 10 :* e)
+    := (b :* con 1 :+ c :* (con 10 :* con 1)) :* e)
+    refl (10 ^ n) (errorBudget n 1) e

@@ -496,3 +496,21 @@ The 61,920 independent signed carry checks do not establish such a
 bound. Candidate analytical cut: compare admissible source schedules
 using actual carry increments and control joint empirical residual,
 not simply the approximation-error magnitude.
+
+
+### Native finite inverse error transport
+
+Extended BishopPiDecimalDeBruijnResetExact in place. New sumFinError
+and stepError preserve a directed uniform error, inverseError
+propagates it through the existing weighted inverse, balanceDirected/
+balanceReverse cancel the common retained mass, absDiffBound consumes
+the original natAbsDiff, inversePointwiseBound gives the fixed-depth
+sup-norm discrepancy bound, and budgetHomogeneous makes the constant
+independent of sample horizon. Recurrence E_0(e)=0,
+E_(n+1)(e)=10^n e+E_n(10e); hence E_m(e)=m*10^(m-1)e for m>0.
+The closed form follows algebraically; only recurrence/homogeneity
+are source-written here. This is a sufficient norm transport for
+fixed-depth pointwise convergence. It is not the native aggregate
+L1 proof or the Vec/Fin actual-count attachment. Kernel pending.
+The already-executed exact L1 controls remain independent checks.
+No new asymptotic premise discharged.
