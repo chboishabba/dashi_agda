@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "pr": "https://github.com/chboishabba/dashi_agda/pull/1557",
   "branch_head_before_commit": "29cef2a4e988f663778507a583cc3dc8c9a169b4",
-  "scope": "accepted W1 normalization, integrated covariance, constructive Walsh, generic four-column source-family weld, variable-scale W1 producer, actual finite-cutoff Wilson source producer, nested effective-blocking compatibility, generic finite real covariance telescope core, and source-derived one-step covariance bridge tranche; plus separate pending receipts for the non-weakening arbitrary-depth covariance repair and its previously failing upstream tower dependency",
+  "scope": "accepted W1 normalization, integrated covariance, constructive Walsh, generic four-column source-family weld, variable-scale W1 producer, actual finite-cutoff Wilson source producer, nested effective-blocking compatibility, generic finite real covariance telescope core, and source-derived one-step covariance bridge tranche; plus separate pending receipts for the non-weakening arbitrary-depth covariance repair, its previously failing upstream tower dependency, and an endpoint-directed real CMP116-to-D1 compiler",
   "clay_flags": {
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
@@ -223,6 +223,15 @@
         "markedCovariancePreserved"
       ],
       "status": "PREVIOUS_KERNEL_FAILURE_PENDING_REPAIR"
+    },
+    {
+      "id": "light97",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light97-d1-real-cmp116-compiler.pending",
+      "target": "DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda",
+      "declarations": [
+        "realCMP116SelectionProvidesOriginalSmallLargeSource"
+      ],
+      "status": "CONSTRUCTED_PENDING_KERNEL"
     }
   ],
   "remaining_assumptions": [
@@ -237,7 +246,10 @@
     "the accepted source-derived covariance bridge is one finite step from actual fine pairs to their effective coarse links; no multi-step or whole-telescope C0 = CN + sum residual identity is claimed",
     "source-family positivity and normalization remain inherited from SUN/Haar/exponential and W1 normalization producers",
     "the arbitrary-depth conditional-covariance telescope repair a7ab6ee76f43d9c67b5732712c0758a80360a865350a27603ca7a711d3fa05da is CONSTRUCTED_PENDING_KERNEL; no current worker-1 endpoint was available and no kernel acceptance is claimed",
-    "the current arbitrary-depth tower b2bc8f2b55edf99869ec210b237c306a44936267ce21511f671accb11a525bc1 and core 414a035f8a5d5f3f16afac3de2435373a7b1a3d9bafb2538adf42e7a9d63a000 bytes are post-light91/92 modifications; light92 acceptance applies only to 027a593993 hashes and does not transfer"
+    "the current arbitrary-depth tower b2bc8f2b55edf99869ec210b237c306a44936267ce21511f671accb11a525bc1 and core 414a035f8a5d5f3f16afac3de2435373a7b1a3d9bafb2538adf42e7a9d63a000 bytes are post-light91/92 modifications; light92 acceptance applies only to 027a593993 hashes and does not transfer",
+    "no inhabitant of OriginalSmallLargePhysicalSource or OriginalRealCMP116PhysicalSelection was found; the new D1 compiler is conditional on those hard source payments",
+    "no inhabitant or bridge for PhysicalRealSequentialConvergenceLaws and no plaquette/product convergence witness was found; interacting E1 remains source-blocked",
+    "finite OS, same-H spectrum, compact-simple continuation, Ward/H6 and literal endpoint compilers remain machineChecked adapters over conditional physical source leaves"
   ],
   "remaining_conditional_socket": "w1F19NormalizationApplicationLevel",
   "downstream_consumers": {
@@ -298,6 +310,12 @@
       "order": 3,
       "target": "DASHI/Physics/YangMills/YMClayW1ActualConditionalCovarianceExact.agda",
       "sha256": "a7ab6ee76f43d9c67b5732712c0758a80360a865350a27603ca7a711d3fa05da",
+      "status": "CONSTRUCTED_PENDING_KERNEL"
+    },
+    {
+      "order": 4,
+      "target": "DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda",
+      "sha256": "59e97084e167bf35b6bdfad60040a3a1c5129443cf78cc07124a887299e4324c",
       "status": "CONSTRUCTED_PENDING_KERNEL"
     }
   ],

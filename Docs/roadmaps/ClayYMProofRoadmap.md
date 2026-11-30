@@ -26,6 +26,22 @@ Source attribution in this section is to repository modules above; the external 
 
 ---
 
+## 30 November 2026 — endpoint reverse solve and conditional D1 source compiler
+
+Endpoint-directed read-only reverse solve inspected the selected physical D1, E1, same-H, compact-simple, H6 and RG nontriviality theorem bodies and their transitive source leaves, without treating proof-level metadata or receiver records as physical authority.
+
+D1: no inhabitant of `OriginalSmallLargePhysicalSource` or `OriginalRealCMP116PhysicalSelection` is present. The hard source payments are the same-physical-family CMP116 magnitude identification, uniform envelope, geometric rate and the small/large physical split. No standalone saturated finite-Wilson proof of the target `|Cov_{μ_{a,L}}(F_X,G_Y)| ≤ C exp(−mR)` was found.
+
+E1: finite SU(N) Wilson/Haar algebra and the selected native finite-integration package are largely closed, but no inhabitant of `PhysicalRealSequentialConvergenceLaws`, no `originalWilsonCylinderConverges` witness for nonconstant original Wilson observables, and no real-analysis bridge from proof-level topology to the selected physical continuum law is present. The existing `DASHI.Foundations.RealAnalysisAxioms` surface is an authority module with algebraic/order/division-sign laws; it is not a constructive Archimedean ε-topology development, and no new postulates or weakened convergence statements are permitted to manufacture one.
+
+Gap/nontriviality: endpoint compilers exist and are machine-checkable adapters, but their physical instantiation levels remain `conditional`. `YangMillsClayCMP119DirectPhysicalEndpointExact.cmp119DirectPhysicalEndpointInstantiationLevel = conditional`, and `CompactLieProofLevel.agda` explicitly refuses promotion from `conditional` to machine-checked physical authority.
+
+New source compiler: `YMClayD1OriginalFullWilsonSmallLargeFieldExact.realCMP116SelectionProvidesOriginalSmallLargeSource` converts an already inhabited real CMP116 physical selection into the D1 full-source record by taking the large-field remainder and upper envelope to be zero. The full-covariance-versus-small-response field is discharged by the existing `sourceMagnitudeIsOriginalRealCovariance` equality, and the geometric rate fields are transported across a local `pow`/`realGeometricPower` equality. This does not prove the hard CMP116 identification, the uniform envelope, a physical continuum limit, a spectral gap, nontriviality, or any Clay endpoint. It is `CONSTRUCTED_PENDING_KERNEL`, recorded as light97, with no sanctioned Agda run while worker 1 is absent. Static tree-sitter output for the module matches its pre-existing import/record limitations and is not a kernel result.
+
+`YangMillsClaySolved=false` and `clayYangMillsPromoted=false`.
+
+---
+
 ## 29 November — source geometry correction: variable straight-pair order
 
 The earlier W1 variable source decodes a flat pair/spectator vector in CANONICAL site-major, axis-minor bond order. Even side 4 has first two labels on different axes. Consequently the previous arbitrary-depth real Haar/covariance algebra is valid as an algebraic reindexing of the Wilson density conditional on its authorities, but does NOT identify those pairs with actual geometric R445 straight paths. Do not promote it to physical R445 or CMP98 Q. Side-four original R445 already owns the physically sorted weight; reuse it.
