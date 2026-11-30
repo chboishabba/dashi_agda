@@ -544,3 +544,76 @@ rerun in the same committed script. No kernel execution.
   base-2/16 perturbative equidistribution reduction (not base 10).
   Existing DASHI owners retain attribution. No proof of normality
   or independent new classical result is claimed.
+
+
+### 30 November — Meta-Introspector 8080 / CRT / Mathieu donor audit
+
+Source attribution and exact boundaries:
+- Meta-Introspector Research Group, monster b82b09439139155dd031b5b8e0f8fa777b917a52:
+  experiments/bott_periodicity/monster_walk.tex, simple.md,
+  MonsterLean/MonsterWalk.lean, LogarithmicAnalysis.lean, MonsterSong.lean.
+  https://github.com/meta-introspector/monster/tree/b82b09439139155dd031b5b8e0f8fa777b917a52
+- Existing MONSTER10WALK_INTAKE.md and FRACDASH/MONSTER10WALK_CANONICAL.md
+  distinguish original source from FRACDASH transition-derived path lock.
+  No new upstream theorem attributed to DASHI. The extracted Lean
+  MonsterWalk file contains axioms for maximality, not proved maxima;
+  group1_max_is_4 as stated even includes the empty removal list.
+  Existing outputs/lean_aristotle_intake/lean_aristotle_intake.md covers
+  a separate archived 19-module project; build and no-sorry rerun not
+  established. The supplied 12-module report is not independently verified.
+- Existing CRTPeriod.agda owns the arithmetic period; existing
+  MathieuStabilizerTowerExact owns order arithmetic, while
+  TernaryGolay/MathieuPresentationAction and check_explicit_ternary_golay.py
+  own the actual transported S,T, design and signed lifts.
+  John Leech, DOI 10.4153/CMB-1969-005-8; Conway, Elkies, Martin,
+  DOI 10.1080/10586458.2006.10128958. No replacement action.
+- OEIS A394826 (Keith J. Bauer, 2026-05-29) is the tetrahemihexahedral
+  number sequence a(n)=(n+2)(4n^2-5n+3)/6, not the 8080 sequence.
+  https://oeis.org/A394826. No proven arithmetic connection.
+
+Exact independently executed script
+scripts/check_paper9_monster8080_mathieu_residual.js:
+{"counts":[2,11,32,27,7,2,3,20,7,2],"total":113,"properTotal":112,"identityMasks":[0,11992],"extensions":[[],[],[],[28255,31581],[],[],[],[30703],[],[]],"targets":["80801","17424","4794","4512","28758","88645","59904","4961","17107","75700"],"base71":[1,42,57],"strictPathVertices":4,"subsequenceVertices":5,"arbitraryStrictVertices":7,"crtPeriod":196883,"freq":[19688,19688,19688,19688,19688,19688,19689,19689,19689,19688],"pairSupport":60,"pairSteps":[2,3,4,5,6,7],"m12":95040,"fiveTupleImages":95040,"orderedTwoStabilizer":720,"distinctTripleImages":720,"patterns":{"aaa":10,"aab":90,"aba":90,"abb":90,"abc":720},"rational355Over113Period":112,"normalityProved":false}
+
+The 113 count is sum of occupancies over the supplied ten prefix
+cylinders under whole-prime-power mask selection, including identity.
+All ten occupancies independently reproduced. Proper nonempty removals
+give 112. Also 8080=71*113+57, with normalized base-71 digits (1,42,57),
+and 355=5*71. Thus 355/113=5*71^2/(8080-57). These exact equalities
+do not explain closeness to pi; the rational has a finite period and
+cannot establish normality. A literal greedy-maximal-prefix interpretation
+of the supplied labels fails at 4512 and 4961, under the audited mask
+policy, so keep the original ten-label intake frozen and do not promote
+its claimed maximality. The canonical sequence-only strict descent has
+4 vertices (479,451,2875,8864); skipping indices allows 5, arbitrary
+reordering allows 7 distinct stability levels. The cited 479,451,496,1742
+chain is not a path in that canonical directed graph. No inference of
+topological nontriviality without the actual geometric carrier/edge law.
+
+New finite donor result: ordered two-point stabilizer H of actual M12
+action on remaining ten coordinates is sharply 3-transitive; exact
+closure 95040, all fixed-five-tuple images distinct, H order 720, all
+distinct ordered triple images covered. This yields exact uniform
+reference mass on distinct triples, NOT all 1000 words. Equality
+strata aaa,aab,aba,abb,abc have sizes 10,90,90,90,720; the residual
+between their empirical masses and those ratios must be retained.
+Simultaneous relabelling preserves equality strata even at depths
+above 3; actual orbit sampling is not uniform by group existence.
+Potential useful fixed-depth donor: compare source empirical counts to
+H orbit average, retain orbit-mass discrepancy AND within-orbit defect.
+This is an exact finite disintegration; to promote normality must
+construct actual time-indexed lifts/coverage with o(N) residual for
+all fixed depths, not a uniform reference action on synthetic data.
+CRTPeriod exact diagnostic is the decisive negative control: all
+196883 time indices give nearly uniform digit marginal but only
+60 of 100 ordered pairs occur (40 forbidden). Additive CRT walk,
+multiplicative decimal time orbit and prime-mask logarithmic chart
+are distinct source actions. Preserve their joint residuals.
+
+Next weld: implement finite orbit residual disintegration using
+existing FiniteUniformBijectionTransportExact and indexed zero-aware
+carrier, then test actual certified pi word masses and equality-stratum
+residuals; no claimed cancellation without source theorem. The source
+receipt producer, finite native count attachment and actual asymptotic
+bound remain unchanged. No CI or kernel acceptance. Script is
+independent exact arithmetic, not a new proof of normality.
