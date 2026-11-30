@@ -6,7 +6,7 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
 open import Agda.Builtin.List using (List; []; _∷_)
-open import Agda.Builtin.Unit using (⊤; tt)
+open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 open import Data.Product using (_×_; _,_)
 open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
 import DASHI.Foundations.SSPTritCarrier as S
@@ -124,12 +124,12 @@ phaseTraceSquare = record
   where
   proof : ∀ t → traceReadout (support t) ≡ Cy.trace (phaseLabel t)
   proof S.sspNegOne = sym Cy.traceZetaSquaredIsMinusOne
-  proof S.sspZero = refl
+  proof S.sspZero = sym (trans (Cy.traceEmbeddedRational 0ℚ) refl)
   proof S.sspPosOne = sym Cy.traceZetaIsMinusOne
 
 phaseConjugation : ∀ t → phaseLabel (D.antipode t) ≡ Cy.conjugate (phaseLabel t)
 phaseConjugation S.sspNegOne = sym Cy.conjugateZetaSquaredIsZeta
-phaseConjugation S.sspZero = refl
+phaseConjugation S.sspZero = sym (Cy.conjugateEmbeddedRational 0ℚ)
 phaseConjugation S.sspPosOne = sym Cy.conjugateZetaIsZetaSquared
 
 
@@ -182,3 +182,55 @@ wordRoundtrip (t ∷ ts) rewrite reopenEncode t | wordRoundtrip ts = refl
 wordInverse : ∀ fs → encodeWord (reopenWord fs) ≡ fs
 wordInverse [] = refl
 wordInverse (f ∷ fs) rewrite encodeReopen f | wordInverse fs = refl
+
+
+-- Reverse solve: under the ORIGINAL C3 transition, one additional
+-- binary observation separates the two orientations. The 00 pair is
+-- impossible; no guessed ternary state is assigned to it.
+twoReads : S.SSPTrit → Bool × Bool
+twoReads t = support t , support (D.cycle t)
+
+decodeReads : Bool × Bool → Maybe S.SSPTrit
+decodeReads (false , false) = nothing
+decodeReads (false , true) = just S.sspZero
+decodeReads (true , false) = just S.sspNegOne
+decodeReads (true , true) = just S.sspPosOne
+
+twoReadReopen : ∀ t → decodeReads (twoReads t) ≡ just t
+twoReadReopen S.sspNegOne = refl
+twoReadReopen S.sspZero = refl
+twoReadReopen S.sspPosOne = refl
+
+justInjective : ∀ {x y : S.SSPTrit} → just x ≡ just y → x ≡ y
+justInjective refl = refl
+
+twoReadsSufficient : ∀ x y → twoReads x ≡ twoReads y → x ≡ y
+twoReadsSufficient x y same = justInjective
+  (trans (sym (twoReadReopen x)) (trans (cong decodeReads same) (twoReadReopen y)))
+
+-- Sign endpoint chart vs binary support chart: ALL corner words
+-- have the same support at a fixed depth. The 2^depth support
+-- masks and 2^depth corner orientations are NOT the same chart.
+cornerTrit : B.Sign → S.SSPTrit
+cornerTrit B.negativeSign = S.sspNegOne
+cornerTrit B.positiveSign = S.sspPosOne
+
+cornerSupport : ∀ s → support (cornerTrit s) ≡ true
+cornerSupport B.negativeSign = refl
+cornerSupport B.positiveSign = refl
+
+cornerWord : List B.Sign → List S.SSPTrit
+cornerWord [] = []
+cornerWord (s ∷ ss) = cornerTrit s ∷ cornerWord ss
+
+wordSupport : List S.SSPTrit → List Bool
+wordSupport [] = []
+wordSupport (t ∷ ts) = support t ∷ wordSupport ts
+
+allOccupied : List B.Sign → List Bool
+allOccupied [] = []
+allOccupied (_ ∷ ss) = true ∷ allOccupied ss
+
+cornerWordSupport : ∀ ss → wordSupport (cornerWord ss) ≡ allOccupied ss
+cornerWordSupport [] = refl
+cornerWordSupport (s ∷ ss) rewrite cornerSupport s | cornerWordSupport ss = refl
