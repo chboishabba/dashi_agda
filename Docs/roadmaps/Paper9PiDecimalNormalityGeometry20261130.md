@@ -748,3 +748,22 @@ orbit asymptotic estimate. 355/113 remains a research lead, not
 derived from common C2 action. Full Monster source family selection
 and same-action Heisenberg intertwiner remain their own #1250/#1098
 gates, not prerequisites for finite decimal normality route.
+
+
+### Native orbit-discrepancy endpoint transport
+
+Extended BishopPiDecimalOrbitResidualExact with gapDirected, scaleLe,
+addLe, unscaleLe, orbitPointwiseBound and orbitNormalForward. The
+native source derives the weaker (division-free) inequality
+|Bc-N| <= B|kc-C|+|BC-kN| for k>=1 using the existing signed inverse
+balance and natAbsDiff owners, sufficient at every FIXED m. The
+stronger scaled k|Bc-N| bound remains in the exact diagnostics.
+orbitNormalForward consumes a size and mass function and its
+all-horizon scaled error proof, then inhabits the existing DecimalNormal
+endpoint. The mass function is intended to be the actual finite orbit
+total; the implication is sound even for arbitrary mass because the
+pointwise inequality is algebraic. No mass producer or analytic
+estimate is smuggled into the construction. This removes a separate
+native norm transport obligation for the orbit route, conditional
+on kernel acceptance; full native Mathieu orbit enumeration and
+reverse finite-uniform-cutoff argument still outstanding.
