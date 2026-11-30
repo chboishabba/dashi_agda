@@ -1,4 +1,8 @@
 
+## Live Section74 all-balanced Boolean price obstruction and affine rejection patch — 2026-11-30
+
+[Source presentation audit, complete-network Boolean evaluation countercontrol, affine residual patch bypass and contracting diagonal boundary](PNPSection74BooleanPriceAffineFibre20261130.md). Exact rank 2^(ell*|S|*(k-|S|)) across every balanced node cut yet O(k^2 ell) full-Boolean evaluation circuit (different input presentation from Anthropic coefficient polynomial). For certified affine factors on actual disjoint original coordinates, base circuit + O(n sum codim) point repairs bypass all interval routing. 96 rank checks, 320 compiled circuits, 431 actual ED rejection labels reopened, 94040 candidate replays PASS. No generic affine-density guarantee, no Boolean transfer of weighted diagonal, no native acceptance or CI. Existing Section44/45/65/68/73 and #1549 reused. All thirteen universal contracts OPEN.
+
 ## Live Section73 one-sided local hitting and exact finite-state consumer — 2026-11-30
 
 [Seed/circuit separation, nonlocal sampling and prefix-trie lower control, CHMY local hitting target, exact periodic finite-state witness and signed transition ledger](PNPSection73LocalHittingConsumerGeometry20261130.md). One-sided local hitting suffices; no compulsory full PRG. Fixed finite-state positive control O_K(log N) output circuit size proof-written, 640 terminal laws, 1801 reopened reps, 39366 signed triad checks locally PASS; NOT work-tape bound or full native optimizer. Agda/Lean tools absent, no CI. Section65/68 actual tape/rejection splice reused; all thirteen universal contracts remain OPEN.
