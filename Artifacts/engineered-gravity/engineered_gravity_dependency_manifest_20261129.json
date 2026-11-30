@@ -1240,6 +1240,20 @@
       "physical_paid": false,
       "scope": "Written nonlinear time-symmetric original constraint IFT and ADM mass second variation candidate; maximal York time-odd constraint/kinetic graph; frozen isolated negative eigenvalue proof candidate; explicit separate winding-compensated 5D action with isometric inherited branch and vertical stress identity. No coupled physical spectrum or stability acceptance.",
       "source_equation": "G_v(0,0)=0; (phi^5 rho)''=20V+96c; Q_odd>=0; H_tail(n)>= (min(R,T)-C)(1+n^2)I; W5=beta W4(Y,B/beta)/(2pi b0), p5=tr4(T)/2"
+    },
+    "w11_12_reduced_phase_causal_repair": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_constraint_kk_surface_completion.py",
+      "source_git_blob_sha1": "9040f5673d05a041bcc1eeceb1368852f8e5ebcd",
+      "checker": "scripts/check_tov_reduced_phase_causal_repair.py",
+      "checker_git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+      "physical_paid": false,
+      "scope": "Written original reduced ADM/York phase pairing with TT sector and fixed-mode coupled weak variational spectrum candidate; exact universal rational profile and planar same-static-stress/same-kinetic causal strain-only obstruction; necessary kinetic allowance and simple clock square refusal. No physical coupled growing mode or positive non-isometric completion.",
+      "source_equation": "L u=2pi F_xi+(Ric-16pi Ktilde):h_TT/8; Q_C=-1358599/64800000-193 C/40000; correction<=d(4D-E0)/2<=0; eta>=2717198/374643967"
     }
   },
   "source_action_reconciliation": {

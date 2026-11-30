@@ -638,5 +638,25 @@
       "W12/13 source realization and independent acceptance"
     ],
     "physical_paid": false
+  },
+  "w11_12_reduced_phase_causal_repair_recut": {
+    "reference_head": "89ac7bd2a69a8547b9bddb49e8c2ad1d7397ebf7",
+    "checker": "scripts/check_tov_reduced_phase_causal_repair.py",
+    "checker_git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "full TT plus original even/odd constraint graphs and ADM symplectic pairing candidate",
+      "positive bounded reduced kinetic operator and fixed-ell coupled weak form/spectral candidate",
+      "exact universal rational profile negative throughout causal scalar repair interval",
+      "arbitrary local same-kinetic causal strain-only planar envelope",
+      "necessary kinetic allowance and simple clock sign discriminator"
+    ],
+    "remaining": [
+      "independent full ADM TT/lapse/boundary Hessian and gauge-domain verification",
+      "actual weak-to-smooth coupled eigenmode and causal exterior/physical quotient",
+      "genuine non-isometric source-derived physical lift or new inertia/stiffness action with all-field causality and source receivers",
+      "W12/13 source realization and independent acceptance"
+    ],
+    "physical_paid": false
   }
 }
