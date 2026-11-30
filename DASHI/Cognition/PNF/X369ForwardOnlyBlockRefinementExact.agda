@@ -88,3 +88,46 @@ terminates (suc n) xs eq = terminates n (clearOne xs) (oneLess xs n eq)
 
 -- Existing Stream admission and Dust covariance are imported owners;
 -- finite mask termination is NOT a WAN/revision/learned-quality proof.
+
+
+-- A revision-indexed candidate consumer can reuse the same committed
+-- prefix observer for arbitrary refinement rounds. The source weld
+-- must show that the prefix cannot see the candidate suffix and its
+-- history is immutable. This theorem does not manufacture that weld.
+candidatePrefixTransport : ∀ {Input Boundary Candidate Output : Set}
+  (prefix : Input → Boundary) (run : Boundary → Candidate → Output) →
+  ∀ x y → prefix x ≡ prefix y → ∀ c →
+  run (prefix x) c ≡ run (prefix y) c
+candidatePrefixTransport prefix run x y same c =
+  cong (λ boundary → run boundary c) same
+
+-- Rank-one affine coordinate change: the two axes are sufficient for
+-- the difference in a single contraction; all untouched residual terms
+-- are retained. This is distributivity, not a general nonlinear JVP.
+affinePerturbation : ∀ w u alpha x →
+  (w + alpha * u) * x - w * x ≡ alpha * (u * x)
+affinePerturbation w u alpha x =
+  solve 4 (λ w u alpha x →
+    ((((w :+ (alpha :* u)) :* x) :- (w :* x))
+      := (alpha :* (u :* x)))) refl w u alpha x
+
+-- Exact operation-count identities on integer counts (nonnegative
+-- interpretation separately guarded by prefix/suffix lengths).
+fourProbeSaving : ∀ p s →
+  (+ 4) * (p + s) - (p + (+ 4) * s) ≡ (+ 3) * p
+fourProbeSaving p s =
+  solve 2 (λ p s →
+    (((con (+ 4) :* (p :+ s)) :- (p :+ (con (+ 4) :* s)))
+      := (con (+ 3) :* p))) refl p s
+
+roundPrefixSaving : ∀ r p b →
+  r * (p + b) - (p + r * b) ≡ (r - (+ 1)) * p
+roundPrefixSaving r p b =
+  solve 3 (λ r p b →
+    (((r :* (p :+ b)) :- (p :+ (r :* b)))
+      := ((r :- con (+ 1)) :* p))) refl r p b
+
+-- Final affine CE credit has local LayerNorm differential, then
+-- outerAdd on each observed coordinate. Analytic differentiation,
+-- epsilon/positive scale, rounding and source replay remain explicit
+-- external conditions; no hidden gradient or native speed claim.
