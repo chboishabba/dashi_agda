@@ -3,13 +3,37 @@ Uses rational metric inverses and rational enclosures of sqrt(2), not the
 binary64 analytic tangent as a source of certified coefficients.
 """
 import sympy as S
+import hashlib
 from functools import lru_cache
 from solar_steelman_history_harmonic_enclosure import Ball,trig,rat,norm,s,ratios,lower_bernstein
 from solar_steelman_boundary_weld import branch
 
+_inverse_cache=None
+
+def configure_inverse_cache(cache):
+    global _inverse_cache
+    _inverse_cache=cache
+    inverse.cache_clear()
+
 @lru_cache(maxsize=16)
 def inverse(M):
-    return M.inv(method='DM')
+    from solar_steelman_whitney_lift import solve
+    if _inverse_cache is None:return M.inv(method='DM')
+    # Bind the persistent solve to the exact input matrix, not its label.
+    raw=repr((M.shape,sorted((i,j,str(v)) for (i,j),v in M.todok().items())))
+    key=hashlib.sha256(raw.encode()).hexdigest()
+    chunks=[]
+    for lo in range(0,M.rows,8):
+        hi=min(M.rows,lo+8)
+        def build():
+            B=S.eye(M.rows)[:,lo:hi];X=solve(M,B)
+            if M*X!=B:raise ValueError('exact inverse column residual')
+            return [[str(v) for v in row] for row in X.tolist()]
+        obj=_inverse_cache(f'inverse-{key}-{lo}-{hi}',build)
+        X=S.Matrix([[S.Rational(v) for v in row] for row in obj])
+        if X.shape!=(M.rows,hi-lo):raise ValueError('inverse partition shape')
+        chunks.append(X)
+    return S.Matrix.hstack(*chunks).as_immutable()
 
 def metric_inverse(M):return inverse(S.ImmutableMatrix(M))
 
@@ -84,16 +108,18 @@ class Sparse:
         for (i,j),v in self.data.items():err[i]+=v.e
         return P,max(err,default=S.Integer(0))
 
-def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False,material_cells=None,edge_cells=None,include_global=True):
+def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False,material_cells=None,edge_cells=None,include_global=True,static_global=True,drive_global=True):
     lo,hi,gain,Wstar=map(rat,(lo,hi,gain,Wstar));assert hi>lo and Wstar>0
     d=m['d'];M,N,C,B,H=d['M'],d['N'],d['C'],m['B'],m['H']
     T=d['T'];ts=T[:1,:];tr=T[8:15,:];high,low=a['rows']
     Ls,Ks=branch(S.Integer(2),S.Integer(1),-high['X'][:1,:1])
     Lr,Kr=branch(S.Integer(1),S.Integer(2),-low['X'][8:15,8:15])
-    Mi=metric_inverse(M) if include_global else None
-    Hi=metric_inverse(H)/2 if include_global or material_cells is None or material_cells else None
-    Li=metric_inverse(Ls) if include_global else None
-    Lri=metric_inverse(Lr) if include_global else None
+    static_global=include_global and static_global
+    drive_global=include_global and drive_global
+    Mi=metric_inverse(M) if static_global else None
+    Hi=metric_inverse(H)/2 if static_global or material_cells is None or material_cells else None
+    Li=metric_inverse(Ls) if static_global or drive_global else None
+    Lri=metric_inverse(Lr) if static_global else None
     n=len(a['models'])
     material_cells=set(range(n)) if material_cells is None else set(material_cells)
     edge_cells=set(a['order'][1:]) if edge_cells is None else set(edge_cells)
@@ -105,15 +131,15 @@ def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False,material_ce
     e0,e1,h0,h1,p=[nc+k*n for k in range(5)]
     phi,mom,W,heat=range(size-4,size)
     A=Sparse(size,size,degree,structural);D1=Sparse(size,n,degree,structural);D2=Sparse(size,n,degree,structural);R=Sparse(n,size,degree,structural)
-    if include_global:
+    if static_global:
       for row,col,mat in [(E,b,Mi*C.T*N),(E,z,-Mi*B),(E,i,Mi*ts.T),(E,j,-Mi*tr.T),(b,E,-C),(z,E,Hi*B.T),
                         (i,E,-Li*ts),(i,i,-Li),(i,q,-Li*Ks),(i,x,-Li),(j,E,Lri*tr),(j,j,-low['load']*Lri),(j,Q,-Lri*Kr),(j,X,-Lri)]:
         A.block(row,col,mat)
-    if include_global:
+    if static_global:
       for row,col,dim,scale in [(q,i,1,1),(x,i,1,1),(x,v,1,-1),(v,x,1,1),(Q,j,7,1),(X,j,7,1),(X,V,7,-4),(V,X,7,1)]:
         A.block(row,col,S.eye(dim),scale)
     material_ids=sorted({idx for k in material_cells for idx in a['models'][k][0]})
-    Z={idx:S.symbols('material'+str(idx),real=True) for idx in material_ids} if structural else dict(zip(material_ids,wave({w:a['data'][w][0] for w in (1,2)},lo,hi,degree,indices=material_ids)))
+    Z={} if not material_ids else {idx:S.symbols('material'+str(idx),real=True) for idx in material_ids} if structural else dict(zip(material_ids,wave({w:a['data'][w][0] for w in (1,2)},lo,hi,degree,indices=material_ids)))
     rr={}
     for k,(ids,r,c) in enumerate(a['models']):
         if k not in material_cells:continue
@@ -165,15 +191,15 @@ def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False,material_ce
             A.add(row,h1+k,-sign);A.add(row,h0+k,sign)
             A.add(row,p+l,S.Rational(sign,2));A.add(row,p+k,-S.Rational(sign,2))
     tau=[(h1,2),(h0,-2),(phi,-1),(p,1),(mom,-S.Rational(1,2))]
-    if include_global:
+    if static_global:
         for col,val in tau:A.add(p,col,-2*val);A.add(mom,col,val)
         A.add(phi,mom,1)
-    if include_global and structural:
+    if drive_global and structural:
         drive,phase=S.symbols('drive phase',real=True)
-    elif include_global:
+    elif drive_global:
         co,si=local_trig(lo,hi,2,degree)
         drive=sqrt2()*co;phase=-sqrt2()*si
-    if include_global:
+    if drive_global:
         A.add(i,phi,2*Li[0,0]*phase);A.add(i,W,Li[0,0]*drive*(1/Wstar))
         A.add(W,phi,-2*drive*phase);A.add(W,W,-drive*drive*(1/Wstar))
     return tuple(Y.export() for Y in (A,D1,D2,R))

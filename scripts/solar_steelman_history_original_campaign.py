@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import sympy as S
 from solar_steelman_history_dense_decode import q
+from solar_steelman_history_local_digest import digest
 from solar_steelman_history_clock import aggregate as add_errors
 from solar_steelman_history_nominal_exact import nominal
 from solar_steelman_history_indexed_derivative import partitioned
@@ -114,6 +115,8 @@ def run(args):
         path=identities/(name+'.json');z=read(path,key)
         if z is None:z=fn();record(path,key,z)
         return z
+    from solar_steelman_history_matrix_enclosure import configure_inverse_cache
+    configure_inverse_cache(identity_cache)
     def ip(label):
         t=time.monotonic()
         def report(done,total):
@@ -151,7 +154,7 @@ def run(args):
     spacing=max(v-u for u,v in zip(grid,grid[1:]))
     common=dict(key,delay=str(delay),T=str(T),grid=list(map(str,grid)))
     total=len(blocks)+3
-    trace_manifest=[dict(start=lo,stop=hi,block=sha(b),trace=sha(t)) for lo,hi,b,t,_ in blocks]
+    trace_manifest=[dict(start=lo,stop=hi,block=digest(b,work/'digests'),trace=digest(t,work/'digests')) for lo,hi,b,t,_ in blocks]
     metric=None
     if args.norm=='energy':
         from solar_steelman_history_energy_bridge import original

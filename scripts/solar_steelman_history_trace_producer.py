@@ -10,6 +10,7 @@ from bisect import bisect_right
 from fractions import Fraction
 import numpy as np
 import scipy
+from solar_steelman_history_local_digest import digest
 from scipy.integrate import solve_ivp
 
 def sha(path):
@@ -72,6 +73,12 @@ def produce(mat,R,d,n,delay,knots,start,stop,tol,work,key,T=2*np.pi,fraction=0.5
     if manifest.exists():
         if json.loads(manifest.read_text())!=identity:raise ValueError('producer identity mismatch')
     else:atomic_json(manifest,identity)
+    block=work/'block.npz';trace=work/'block_trace.npz';receipt=work/'complete.json'
+    if receipt.exists():
+        z=json.loads(receipt.read_text())
+        if z!=dict(block=digest(block,work/'digests'),trace=digest(trace,work/'digests')):
+            raise ValueError('published trace digest mismatch')
+        return block,trace
     files=[work/f'slab-{i:06d}.npz' for i in range(count)]
     cursor=0
     while cursor<count and files[cursor].exists():cursor+=1
@@ -117,18 +124,13 @@ def produce(mat,R,d,n,delay,knots,start,stop,tol,work,key,T=2*np.pi,fraction=0.5
         if limit is not None and made>=limit and j+1<count:return None
     # Even after a crash during final assembly, the complete causal prefix
     # is retained. Existing verifier sees exactly its original NPZ contract.
-    block=work/'block.npz';trace=work/'block_trace.npz';receipt=work/'complete.json'
-    if receipt.exists():
-        z=json.loads(receipt.read_text())
-        if z!=dict(block=sha(block),trace=sha(trace)):raise ValueError('published trace digest mismatch')
-        return block,trace
     M=np.vstack((Y.reshape(d,k),*[hist(T+s) for s in grid[:-1]]))
     chunks=[load_slab(p,bounds[j],bounds[j+1],d*k) for j,p in enumerate(files)]
     atomic_npz(block,M=M,start=start,stop=stop,delay=delay,knots=knots,tol=tol)
     atomic_npz(trace,times=np.concatenate([z[0] for z in chunks]),
                y0=np.concatenate([z[1] for z in chunks]),F=np.concatenate([z[2] for z in chunks]),
                grid=grid,past=past,start=start,stop=stop,d=d,n=n,delay=delay,knots=knots,tol=tol)
-    atomic_json(receipt,dict(block=sha(block),trace=sha(trace)))
+    atomic_json(receipt,dict(block=digest(block,work/'digests'),trace=digest(trace,work/'digests')))
     return block,trace
 
 def original(m,a,metric_path,mediator_path,work,delay,knots,columns,tol,fraction,limit=None):

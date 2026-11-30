@@ -6,6 +6,7 @@ restriction to subintervals preserves the uniform error. No new law.
 import sympy as S
 from functools import lru_cache
 from solar_steelman_history_coefficient_partition import piece,assemble
+from solar_steelman_history_matrix_enclosure import construct
 from solar_steelman_history_harmonic_enclosure import s
 from solar_steelman_history_clock import period_bounds
 
@@ -43,19 +44,33 @@ class PhaseBank:
         self.cache,self.progress=cache,progress
     def get(self,name,fn):
         return fn() if self.cache is None else self.cache(name,fn)
+    @lru_cache(maxsize=1)
+    def static(self):
+        def build():
+            return packet(construct(self.m,self.a,0,1,self.degree,
+                material_cells=[],edge_cells=[],drive_global=False))
+        return unpack(self.get('static-reciprocal',build))
     @lru_cache(maxsize=4)
-    def slab(self,j):
+    def varying(self,j):
         if not 0<=j<self.count:raise ValueError('phase index')
         lo,hi=self.boundaries[j:j+2]
         def build():
             parts={}
             for k in range(-1,len(self.a['models'])):
                 name=f'phase-{j}-cell-{k}'
-                z=self.get(name,lambda k=k:packet(piece(self.m,self.a,lo,hi,self.degree,k)))
+                def build_piece(k=k):
+                    if k==-1:
+                        return packet(construct(self.m,self.a,lo,hi,self.degree,
+                            material_cells=[],edge_cells=[],static_global=False))
+                    return packet(piece(self.m,self.a,lo,hi,self.degree,k))
+                z=self.get(name,build_piece)
                 parts[k]=unpack(z)
                 if self.progress:self.progress(j,k)
             return packet(assemble(parts,len(self.a['models'])))
         return unpack(self.get(f'phase-{j}-assembled',build))
+    @lru_cache(maxsize=4)
+    def slab(self,j):
+        return combine_static(self.static(),self.varying(j))
     def index(self,t):
         t=S.Rational(t)
         if not 0<=t<=self.T:raise ValueError('phase outside coverage')
@@ -71,9 +86,20 @@ class PhaseBank:
     def ratio_at(self,t):
         return self.ratio(t,t)
 
+def combine_static(static,varying):
+    if len(static)!=4 or len(varying)!=4:raise ValueError('four operators')
+    out=[]
+    for (P,e),(Q,f) in zip(static,varying):
+        if P.shape!=Q.shape or min(e,f)<0 or any(v.free_symbols for v in P.values()):
+            raise ValueError('nonconstant or invalid static operator')
+        out.append((P+Q,e+f))
+    return tuple(out)
+
 def fixture():
     P=S.Matrix([[1+2*s,s*s]]);ops=tuple((P,S.Rational(1,10)) for _ in range(4))
     assert unpack(packet(ops))==ops
+    const=tuple((S.Matrix([[1,0]]),0) for _ in range(4))
+    assert combine_static(const,ops)[0]==(P+S.Matrix([[1,0]]),S.Rational(1,10))
     sub=restrict(ops,0,2,S.Rational(1,2),1)
     assert sub[0]==(S.Matrix([[S.Rational(3,2)+s/2,(1+s)**2/16]]).applyfunc(S.expand),S.Rational(1,10))
     assert restrict(ops,0,2,1,1)[0]==(S.Matrix([[2,S.Rational(1,4)]]),S.Rational(1,10))
