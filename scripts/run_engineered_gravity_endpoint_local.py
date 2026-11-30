@@ -124,6 +124,7 @@ CORE=(
     "check_tov_common_domain_picard.py",
     "check_tov_all_parity_principal_transmission.py",
     "check_tov_triadic_trace_6plus4.py",
+    "check_tov_moved_material_surface_symbol.py",
     "check_tov_repaired_static_graph_domain.py",
     "check_tov_repaired_compatible_initial_data.py",
     "check_tov_repaired_noether_receiver_closure.py",

@@ -580,5 +580,23 @@
     "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
     "scope": "Exact algebraic coordinate weld only; previous W11.8/9 PDE obligations remain",
     "physical_paid": false
+  },
+  "w11_8_moved_surface_recut": {
+    "reference_head": "c95e6de403362e08112cb8c4f4fc6c544b243d4f",
+    "checker": "scripts/check_tov_moved_material_surface_symbol.py",
+    "checker_git_blob_sha1": "90c93bf2615e161d865e28de362edec3f25a7e01",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "fixed-label moved material Hessian including deformation determinant",
+      "actual linear fixed-metric normal residue variational chart",
+      "negative high-tangential-frequency surface-layer form candidate both actions"
+    ],
+    "remaining": [
+      "actual constrained Einstein correction and canonical energy of adverse layer",
+      "coupled regular boundary dispersion/trace attainment",
+      "if required distinct new action repair and all-mode verification",
+      "W12/13 source realization and independent acceptance"
+    ],
+    "physical_paid": false
   }
 }
