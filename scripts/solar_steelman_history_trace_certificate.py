@@ -39,10 +39,11 @@ def cuts(pieces,initial,delay,T):
         pts.add(j*delay);j+=1
     return sorted(pts)
 
-def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=None):
+def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=None,metric=None):
     with np.load(path,allow_pickle=False) as f:
         d,n,start,stop=map(lambda k:int(f[k]),('d','n','start','stop'))
         delay=q(f['delay']);grid=list(map(q,f['grid']));past=f['past']
+    up,down=(1,1) if metric is None else (metric.up,metric.down)
     k=stop-start
     raw=list(read(path));pieces=[(lo,hi,X) for lo,hi,X,_ in raw]
     T=pieces[-1][1]
@@ -62,7 +63,7 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
         assert lo>=0
         X=find(pieces,lo,hi)
         R,er=ratio(lo,hi)
-        return R*X,er*bernstein_bound(X,s),bernstein_bound(R,s)+er
+        return R*X,er*bernstein_bound(X,s),down*(bernstein_bound(R,s)+er)
     # Charge exact initial endpoint ratio mismatch rather than trusting
     # the binary64 R(0) used by the integrator.
     R0,er0=ratio(0,pieces[0][1])
@@ -73,7 +74,7 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
     initial_error=bernstein_bound(R0.subs(s,0)*expected-H0,s)+er0*bernstein_bound(expected,s)
     for j,p in enumerate(initial):
         initial_error=max(initial_error,bernstein_bound(p[2].subs(s,0)-basis[d+j*n:d+(j+1)*n,:],s))
-    initial_state_error=bernstein_bound(X0-expected,s)
+    initial_state_error=up*bernstein_bound(X0-expected,s)
     pts=cuts(pieces,initial,delay,T);pairs=list(zip(pts,pts[1:]))
     slabs=list(prior);prev=None
     assert len(slabs)<=len(pairs)
@@ -86,12 +87,11 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
         (A,ea),(B,eb),(C,ec),(R,er)=coeff(lo,hi)
         H1,eh1,r1=hist(lo-delay,hi-delay);H2,eh2,r2=hist(lo-2*delay,hi-2*delay)
         rho=defect(s,hi-lo,X,A,B,C,H1,H2,(ea,eb,ec,eh1,eh2))
-        mu=logarithmic_norm(A,s,ea)
-        # Preserve the actual two delayed phase fibres, not a global ratio
-        # maximum on every slab. Prehistory gain is exactly one.
-        b=(bernstein_bound(B,s)+eb)*r1;c=(bernstein_bound(C,s)+ec)*r2
-        jump=0 if prev is None else bernstein_bound(X.subs(s,0)-prev,s)
-        slabs.append((lo,hi,mu,b,c,rho,jump));prev=X.subs(s,1)
+        mu=logarithmic_norm(A,s,ea) if metric is None else metric.mu(A,ea)
+        gain=lambda M,e:bernstein_bound(M,s)+e if metric is None else metric.input_gain(M,e)
+        b=gain(B,eb)*r1;c=gain(C,ec)*r2
+        jump=0 if prev is None else up*bernstein_bound(X.subs(s,0)-prev,s)
+        slabs.append((lo,hi,mu,b,c,up*rho,jump));prev=X.subs(s,1)
         count+=1
         if checkpoint is not None:checkpoint(slabs)
         if limit is not None and count>=limit and hi<T:return None
@@ -112,8 +112,8 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
             Rpoint=R.subs(s,0);H=Rpoint*X
             readback=max(readback,bernstein_bound(Rpoint,s)+er)
             history_read=max(history_read,bernstein_bound(H-stored[d+j*n:d+(j+1)*n,:],s)+er*bernstein_bound(X,s))
-        result['state_matrix_error']=S.Rational(result['endpoint'])+state_read
-        result['history_matrix_error']=readback*S.Rational(result['last_window'])+history_read
+        result['state_matrix_error']=down*S.Rational(result['endpoint'])+state_read
+        result['history_matrix_error']=readback*down*S.Rational(result['last_window'])+history_read
     result['spacing']=max(v-u for u,v in zip(grid,grid[1:]))
     result['start']=start;result['stop']=stop;result['T']=T;result['delay']=delay
     return result

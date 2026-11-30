@@ -22,6 +22,9 @@ OWNERS=(
     'solar_steelman_history_model_tube.py',
     'solar_steelman_history_nominal_exact.py',
     'solar_steelman_history_original_campaign.py',
+    'solar_steelman_history_energy_bridge.py',
+    'solar_steelman_history_local_growth.py',
+    'check_solar_steelman_history_real_core_energy.py',
 )
 ROOT=Path(__file__).resolve().parent
 

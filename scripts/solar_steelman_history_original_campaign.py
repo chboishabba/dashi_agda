@@ -5,7 +5,7 @@ authority. Recompute defects and accumulate disjoint column errors. Cache
 only locally generated progress tied to checkpoint, trace and source hashes.
 No CI; no physical promotion.
 """
-import argparse,hashlib,json,pickle,signal,time
+import argparse,hashlib,json,pickle,signal,time,sys
 from pathlib import Path
 import numpy as np
 import sympy as S
@@ -88,7 +88,8 @@ def combine(blocks,certificates,clock,spacing):
 def run(args):
     work=Path(args.work);work.mkdir(parents=True,exist_ok=True)
     sources={p.name:sha(p) for p in sorted(Path(__file__).resolve().parent.glob('solar_*.py'))}
-    key=dict(metric=sha(args.metric),mediator=sha(args.mediator),sources=sources,degree=args.degree)
+    key=dict(metric=sha(args.metric),mediator=sha(args.mediator),sources=sources,degree=args.degree,
+             norm=args.norm,energy_scale=args.energy_scale)
     with open(args.metric,'rb') as f:m=pickle.load(f)
     with open(args.mediator,'rb') as f:a=pickle.load(f)
     n=len(a['models']);d=m['d']['M'].rows+m['d']['N'].rows+m['H'].rows+32+5*n+4
@@ -111,17 +112,26 @@ def run(args):
     spacing=max(v-u for u,v in zip(grid,grid[1:]))
     common=dict(key,delay=str(delay),T=str(T),grid=list(map(str,grid)))
     total=len(blocks)+3
+    metric=None
+    if args.norm=='energy':
+        from solar_steelman_history_energy_bridge import original
+        def cached(name,fn):
+            path=work/('metric-'+name+'.json');z=read(path,key)
+            if z is None:z=fn();record(path,key,z)
+            return z
+        metric=original(m,a,S.Rational(args.energy_scale),cached=cached)
+        print('energy block',metric.n,'norm transfers',metric.up,metric.down,flush=True)
     path=work/'local-growth.json';priorpath=work/'local-growth-progress.json'
     local=read(path,common)
     if local is None:
         prior=read(priorpath,common) or []
         local=growth(m,a,delay,T,args.degree,
                      prior=[tuple(map(S.Rational,r)) for r in prior],
-                     checkpoint=lambda z:record(priorpath,common,z),limit=args.slabs)
+                     checkpoint=lambda z:record(priorpath,common,z),limit=args.slabs,metric=metric)
         if local is None:
             print('growth checkpointed; continue',flush=True);return
         record(path,common,local)
-    local={k:([tuple(map(S.Rational,r)) for r in v] if k=='slabs' else S.Rational(v)) for k,v in local.items()}
+    local={k:([tuple(map(S.Rational,r)) for r in v] if k in ('slabs','weighted_slabs') else S.Rational(v)) for k,v in local.items()}
     progress('whole-period growth')
     certs=[]
     for lo,hi,block,trace,_ in blocks:
@@ -132,7 +142,7 @@ def run(args):
             prior=read(pp,bkey) or []
             z=certify(m,a,trace,args.degree,block_path=block,
                       prior=[tuple(map(S.Rational,r)) for r in prior],
-                      checkpoint=lambda rows:record(pp,bkey,rows),limit=args.slabs)
+                      checkpoint=lambda rows:record(pp,bkey,rows),limit=args.slabs,metric=metric)
             if z is None:
                 print('trace checkpointed',lo,hi,flush=True);return
             record(p,bkey,z)
@@ -163,7 +173,10 @@ def fixture():
     print('PASS exact block coverage/error composition controls')
 
 def main():
+    if hasattr(sys,'set_int_max_str_digits'):sys.set_int_max_str_digits(0)
     p=argparse.ArgumentParser()
+    p.add_argument('--norm',choices=('energy','ambient'),default='energy')
+    p.add_argument('--energy-scale',default='1')
     p.add_argument('--metric');p.add_argument('--mediator');p.add_argument('--work')
     p.add_argument('--stage',choices=('identities','endpoint'),default='endpoint')
     p.add_argument('--pair',nargs=2,action='append',metavar=('BLOCK','TRACE'))

@@ -15,13 +15,14 @@ def chart_history(history,nonlinear_endpoint,linear_endpoint):
 def chart_inverse(history,nonlinear_endpoint,linear_endpoint):
     return chart_history(history,linear_endpoint,nonlinear_endpoint)
 
-def gains(slabs,delay,T,r):
+def gains(slabs,delay,T,r,initial_scale=1,forcing_scale=1,output_scale=1):
     """Ambient linear response gains to initial state/history and uniform forcing.
     Slabs have (lo,hi,mu,a,b,c) from authenticated local_growth, already
     extended to the SAME multi-period horizon (including exact clock coverage).
     r bounds the nominal ratio readback; delay inputs are initial ratio histories.
     """
-    delay,T,r=map(rational,(delay,T,r))
+    delay,T,r,initial_scale,forcing_scale,output_scale=map(rational,(delay,T,r,initial_scale,forcing_scale,output_scale))
+    if min(initial_scale,forcing_scale,output_scale)<1:raise ValueError('invalid norm transfers')
     if r<0:raise ValueError('negative readback')
     rows=[]
     for lo,hi,mu,a,b,c in slabs:
@@ -32,8 +33,9 @@ def gains(slabs,delay,T,r):
     def response(initial,history,forcing):
         obj=replay(delay,T,[(*v,forcing,0) for v in rows],initial,history)
         return max([Q(initial),*map(Q,history)]+[v[3] for v in obj['slabs']])
-    return dict(linear=response(1,(1,1),0),initial_history=response(0,(1,1),0),
-                forcing=response(0,(0,0),1),r=r,horizon=T,delay=delay)
+    return dict(linear=output_scale*response(initial_scale,(1,1),0),
+                initial_history=output_scale*response(0,(1,1),0),
+                forcing=output_scale*response(0,(0,0),forcing_scale),r=r,horizon=T,delay=delay)
 
 def budget(q,rho,G0,I,D,r0,r,Hratio,Hrhs,bc):
     """Sufficient chart contraction on a radius rho ball, at an exact locked orbit.

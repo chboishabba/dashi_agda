@@ -7,7 +7,7 @@ from solar_steelman_history_defect_replay import replay
 from solar_steelman_history_polynomial_defect import bernstein_bound,logarithmic_norm
 from solar_steelman_history_harmonic_enclosure import s
 
-def envelope(slabs,delay,T,window_start,r,rprime,phase_ratios=None):
+def envelope(slabs,delay,T,window_start,r,rprime,phase_ratios=None,weighted=None,up=1,down=1):
     delay,T,window_start,r,rprime=map(S.Rational,(delay,T,window_start,r,rprime))
     assert 0<delay and 2*delay<window_start<T and min(r,rprime)>=0
     # slabs contain exact raw coefficient norm bounds, with signed mu.
@@ -21,19 +21,39 @@ def envelope(slabs,delay,T,window_start,r,rprime,phase_ratios=None):
         if lo<0:values.append(S.Integer(1))
         if not values:raise ValueError('uncovered delayed phase')
         return max(values)
-    for lo,hi,mu,a,b,c in slabs:
+    up,down=map(S.Rational,(up,down))
+    if min(up,down)<1:raise ValueError('invalid norm transfer')
+    if weighted is not None and len(weighted)!=len(slabs):raise ValueError('weighted coverage')
+    def weighted_delayed(lo,hi):
+        # Prehistory is not a core state. Charge its own gain exactly one.
+        if hi<=0:return S.S.One
+        return max(1 if lo<0 else 0,down*delayed(max(lo,0),hi))
+    for j,(lo,hi,mu,a,b,c) in enumerate(slabs):
         assert min(a,b,c)>=0
-        rows.append((lo,hi,mu,b*delayed(lo-delay,hi-delay),
-                     c*delayed(lo-2*delay,hi-2*delay),0,0))
-    z=replay(delay,T,rows,1,(1,1))
-    G=max([S.Integer(1)]+[S.Rational(v[3]) for v in z['slabs']])
-    # For derivative and clock bounds use full-horizon G (safe fallback).
-    D=max(a*G+(b+c)*max(1,r)*G for _,_,_,a,b,c in slabs)
-    H=rprime*G+r*D
-    W=max(S.Rational(v[3]) for v in z['slabs'] if v[1]>window_start)
-    return dict(g=max(1,r)*W,dx=D,dh=H,horizon=T,window_start=window_start,global_growth=G)
+        if weighted is not None:
+            wl,wh,mu,_,b,c=weighted[j]
+            if (wl,wh)!=(lo,hi):raise ValueError('weighted phase mismatch')
+        rows.append((lo,hi,mu,b*weighted_delayed(lo-delay,hi-delay),
+                     c*weighted_delayed(lo-2*delay,hi-2*delay),0,0))
+    z=replay(delay,T,rows,up,(1,1))
+    states=[(lo,hi,down*S.Rational(v)) for lo,hi,_,v in z['slabs']]
+    G=max([S.Integer(1)]+[v for _,_,v in states])
+    def history_bound(lo,hi):
+        values=[S.Integer(1)] if lo<0 else []
+        for j,(a,b,v) in enumerate(states):
+            if a<hi and b>lo:values.append(v*(r if phase_ratios is None else phase_ratios[j]))
+        if not values:raise ValueError('history coverage gap')
+        return max(values)
+    D=H=W=S.S.Zero
+    # Clock/return window only: all preceding states still charged causally.
+    for j,(lo,hi,_,a,b,c) in enumerate(slabs):
+        if hi<=window_start:continue
+        x=states[j][2];rr=r if phase_ratios is None else phase_ratios[j]
+        dx=a*x+b*history_bound(lo-delay,hi-delay)+c*history_bound(lo-2*delay,hi-2*delay)
+        D=max(D,dx);H=max(H,rprime*x+rr*dx);W=max(W,x,rr*x)
+    return dict(g=W,dx=D,dh=H,horizon=T,window_start=window_start,global_growth=G)
 
-def construct(m,a,delay,trace_T,degree=8,prior=(),checkpoint=None,limit=None):
+def construct(m,a,delay,trace_T,degree=8,prior=(),checkpoint=None,limit=None,metric=None):
     from solar_steelman_history_matrix_enclosure import construct as matrix
     from solar_steelman_history_exact_bounds import ratio_bounds
     delay,trace_T=map(S.Rational,(delay,trace_T))
@@ -43,14 +63,16 @@ def construct(m,a,delay,trace_T,degree=8,prior=(),checkpoint=None,limit=None):
     r=max(v[1] for v in rr);rp=max(v[2] for v in rr)
     slabs=list(prior);lo=S.Integer(0)
     for row in slabs:
-        assert len(row)==7 and row[0]==lo and row[1]==min(lo+delay,T) and 0<=row[6]<=r
+        assert len(row)==(7 if metric is None else 10) and row[0]==lo and row[1]==min(lo+delay,T) and 0<=row[6]<=r
         lo=row[1]
     count=0
     while lo<T:
         hi=min(lo+delay,T)
         (A,ea),(B,eb),(C,ec),(R,er)=matrix(m,a,lo,hi,degree)
         norm=lambda M,e:bernstein_bound(M,s)+e
-        slabs.append((lo,hi,logarithmic_norm(A,s,ea),norm(A,ea),norm(B,eb),norm(C,ec),min(r,norm(R,er))))
+        row=(lo,hi,logarithmic_norm(A,s,ea),norm(A,ea),norm(B,eb),norm(C,ec),min(r,norm(R,er)))
+        if metric is not None:row+= (metric.mu(A,ea),metric.input_gain(B,eb),metric.input_gain(C,ec))
+        slabs.append(row)
         lo=hi;count+=1
         if checkpoint is not None:checkpoint(slabs)
         if limit is not None and count>=limit and lo<T:return None
@@ -59,8 +81,11 @@ def construct(m,a,delay,trace_T,degree=8,prior=(),checkpoint=None,limit=None):
     # slab carrier consumed by existing nonlinear periodic lift.
     phase=[v[6] for v in slabs]
     raw=[v[:6] for v in slabs]
-    z=envelope(raw,delay,T,window,r,rp,phase_ratios=phase)
+    weighted=None if metric is None else [(v[0],v[1],v[7],v[3],v[8],v[9]) for v in slabs]
+    up,down=(1,1) if metric is None else (metric.up,metric.down)
+    z=envelope(raw,delay,T,window,r,rp,phase_ratios=phase,weighted=weighted,up=up,down=down)
     z.update(slabs=raw,r=r,rprime=rp,delay=delay,trace_T=trace_T)
+    if weighted is not None:z.update(weighted_slabs=weighted,metric_up=up,metric_down=down)
     return z
 
 def fixture():

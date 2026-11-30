@@ -146,7 +146,12 @@ def same_horizon_tube(m,a,linear_certificate,local,rho,ambient_cap):
     r0=q(local['r']);delay=q(local['delay'])
     lo,hi=map(q,period_bounds())
     lifted,T=periodic_slabs(local['slabs'],delay,lo,hi,len(profile))
-    g=gains(lifted,delay,T,r0)
+    if 'weighted_slabs' in local:
+        weighted,Tw=periodic_slabs(local['weighted_slabs'],delay,lo,hi,len(profile))
+        if Tw!=T:raise ValueError('weighted horizon mismatch')
+        up,down=map(q,(local['metric_up'],local['metric_down']))
+        g=gains(weighted,delay,T,r0*down,initial_scale=up,forcing_scale=up,output_scale=down)
+    else:g=gains(lifted,delay,T,r0)
     h=model_bounds(m,a,ambient_cap,r0=r0)
     bc=max(v[4]+v[5] for v in lifted)
     z=budget(linear_certificate['bound'],rho,g['linear'],g['initial_history'],
