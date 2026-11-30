@@ -70,3 +70,26 @@ Machin identity/alternating series, Bailey-Crandall conditional BBP
 dynamics (https://mathworld.wolfram.com/NormalNumber.html);
 DASHI original native prefix and discrepancy owners, existing JMD/DASHI
 coarse/fine and phase donors. No novelty claim for classical identities.
+
+
+## Executed finite acceptance and native marginal continuation
+
+At 8a3c1d2575e424cb7d004a6eddd52bf9a557fddd, fetched diagnostic
+Git blob 2b332f926d124ae2f6a9692dd05897fff712014d was reconstructed locally,
+verified with git hash-object, and executed under timeout 90 seconds.
+7741 finite cases PASS (exhaustive binary-alphabet strings of lengths
+2..8 embedded in decimal, exact 120-digit Machin interval, three
+decimal de Bruijn periodic controls of depths 1..3).
+No external decimal oracle, no floating-point arithmetic, no CI.
+Agda and Lean executables absent.
+
+Native follow-on: sumZero/sumCong/sumPlus/sumSwap; general finite marginal
+exchange; outgoing/incoming cylinder marginals from explicit pointwise
+partition witnesses; signed edgeFlow; group-completion refinementBalance
+and its actual decimal-count instantiation. Source-written, kernel
+pending. Remaining N1 algebra weld is precisely OutPartition and
+InPartition from strict adjacent floor consistency, plus the all-depth
+asymptotic induction in a native limit owner. Neither partition witness
+is an assumption about pi's digit frequencies. Native signed refinement
+identity is unconditional for counts. The diagnostic is not the native
+proof or proof of N3. PR #1546 still mergeable on refreshed metadata.
