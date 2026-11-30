@@ -126,7 +126,6 @@ deepMatch = from-yes (Cylinder.shadow deep {d} NP.≟ deepLiteral)
         seen.add(j)
         k = d-j
         out += f"""
-
 -- Coarsen the SAME authenticated deepest source, including zero depth.
 match{j} : Cylinder.shadow deep {j} ≡ {y}
 match{j} = trans (sym (Carry.receiptDropPrefix sp r left right {j} {k}))
