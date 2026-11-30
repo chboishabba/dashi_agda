@@ -8,6 +8,7 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Unit using (⊤)
 open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.List using (List; []; _∷_)
 open import Data.Product using (_×_; _,_)
 open import Data.Rational using (ℚ)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
@@ -21,6 +22,9 @@ import DASHI.Cognition.PNF.X369CompletedTorusZeroZetaWeldExact as Z
 import DASHI.Core.GovernedIndexedResidualCubeExact as Q
 import DASHI.Core.GovernedDiagramCore as D
 import DASHI.ComputerScience.BinaryBalancedTernarySubcarrierExact as Sign
+import DASHI.Cognition.PNF.X369TernarySupportOrientationConsumerExact as Signed
+import DASHI.Codec.BalancedTritBitFibre as Fibre
+import DASHI.Foundations.SSPTritCarrier as SSP
 
 outerCount : R.sectorCount (R.resolution23 4 0) ≡ 16
 outerCount = refl
@@ -235,3 +239,29 @@ outerCommute a b x =
   trans (outerCompose a b x)
     (trans (cong (λ m → outer m x) (W.symmetricDifferenceCommutative a b))
            (sym (outerCompose b a x)))
+
+
+-- Interpret the ACTUAL Subset4 index as a signed endpoint chart.
+-- This is the full-support fibre of the ternary address projection,
+-- not the sixteen-element support-mask base of that projection.
+bitSign : Bool → Fibre.Sign
+bitSign false = Fibre.negativeSign
+bitSign true = Fibre.positiveSign
+
+cornerSigns : Bits4 → List Fibre.Sign
+cornerSigns (bits4 a b c d) =
+  bitSign a ∷ bitSign b ∷ bitSign c ∷ bitSign d ∷ []
+
+nativeCornerWord : B.Subset4 → List SSP.SSPTrit
+nativeCornerWord s = Signed.cornerWord (cornerSigns (decode s))
+
+nativeCornerAllOccupied : ∀ s →
+  Signed.wordSupport (nativeCornerWord s) ≡ true ∷ true ∷ true ∷ true ∷ []
+nativeCornerAllOccupied s with decode s
+... | bits4 a b c d = Signed.cornerWordSupport (cornerSigns (bits4 a b c d))
+
+nativeCornerSupportCannotDistinguish : ∀ s t →
+  Signed.wordSupport (nativeCornerWord s) ≡
+  Signed.wordSupport (nativeCornerWord t)
+nativeCornerSupportCannotDistinguish s t =
+  trans (nativeCornerAllOccupied s) (sym (nativeCornerAllOccupied t))
