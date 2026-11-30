@@ -46,6 +46,10 @@ function audit(sourceRun){
  for(let p of Q){let u=chart.indexOf(p[chart[3]]),v=chart.indexOf(p[chart[1]]);
  for(let a=0;a<3;a++)for(let b=0;b<3;b++){let expected=at((a*Math.floor(u/3)+b*Math.floor(v/3))%3,(a*(u%3)+b*(v%3))%3);
  A(p[at(a,b)]===expected,"native affine matrix");quaternionChartChecks++}}
+ const cosets=["","sstsssssstssstsssst","stsssstsstsssss","tsssstssts","tssstsstssts","sstsstsssstssst","stsstsstssssstss","ssstsssstsst","sstssstsstsstsss","tstsssssstssssst"].map(evalWord);
+ const products=cosets.flatMap(p=>[0,1,2].flatMap(a=>[0,1,2].flatMap(b=>Q.map(q=>comp(p,comp(pow(V[0],a),comp(pow(V[1],b),q)))))));
+ const hkeys=new Set(H.map(key)),prodkeys=new Set(products.map(key));
+ A(products.length===720&&prodkeys.size===720&&products.every(p=>hkeys.has(key(p))),"actual transversal");
  const targetPairs=[],visited=new Set();for(let p of H){let k=key(p),q=key(comp(z,p));if(!visited.has(k)){A(k!==q,"free left action");visited.add(k);visited.add(q);targetPairs.push([k,q])}}
  A(targetPairs.length===360,"target pairs");
  // F: source basis -> target; B: twice inverse. Use integer sparse vectors.
@@ -67,11 +71,11 @@ function audit(sourceRun){
  const c3=H.find(p=>key(p)!==key(id(12))&&key(comp(p,comp(p,p)))===key(id(12)));A(c3&&711>2*720/3,"C3 obstruction");
  // Full H orbit partitions on decimal words (joint residual retained).
  // All fixed depths through five; m>=4 splits distinct equality patterns.
- let partitions=[];for(let m=1;m<=5;m++){let B=10**m,mark=new Int32Array(B).fill(-1),os=[];for(let w=0;w<B;w++){if(mark[w]>=0)continue;let d=String(w).padStart(m,"0").split("").map(Number),orb=[...new Set(H.map(p=>d.reduce((a,x)=>10*a+p[x+2]-2,0)))];for(let x of orb){A(mark[x]===-1,"partition");mark[x]=os.length}os.push(orb)}A(os.reduce((s,o)=>s+o.length,0)===B,"coverage");partitions.push(os)}
- let counts=0,orbitRows=[],controls=0;
+ let partitions=[];for(let m=1;m<=5;m++){let B=10**m,mark=new Int32Array(B).fill(-1),os=[];for(let w=0;w<B;w++){if(mark[w]>=0)continue;let d=String(w).padStart(m,"0").split("").map(Number),orb=[...new Set(products.map(p=>d.reduce((a,x)=>10*a+p[x+2]-2,0)))];for(let x of orb){A(mark[x]===-1,"partition");mark[x]=os.length}os.push(orb)}A(os.reduce((s,o)=>s+o.length,0)===B,"coverage");partitions.push(os)}
+ let counts=0,reverseCells=0,orbitRows=[],controls=0;
  function observed(L,digits){for(let m=1;m<=5;m++){let B=10**m,N=L-m+1,c=new Int32Array(B);for(let j=0;j<N;j++)c[Number(digits.slice(j,j+m))]++;
  let maxWithin=0,maxBetween=0,maxD=0;
- for(let o of partitions[m-1]){let k=o.length,C=o.reduce((s,w)=>s+c[w],0),between=B*C-k*N;maxBetween=Math.max(maxBetween,Math.abs(between));for(let w of o){let within=k*c[w]-C,D=B*c[w]-N;A(k*D===B*within+between,"retained orbit identity");A(k*Math.abs(D)<=B*Math.abs(within)+Math.abs(between),"bound");maxWithin=Math.max(maxWithin,Math.abs(within));maxD=Math.max(maxD,Math.abs(D));counts++}}
+ for(let o of partitions[m-1]){let k=o.length,C=o.reduce((s,w)=>s+c[w],0),between=B*C-k*N,e=o.reduce((a,w)=>Math.max(a,Math.abs(B*c[w]-N)),0);A(Math.abs(between)<=k*e,"reverse between");maxBetween=Math.max(maxBetween,Math.abs(between));for(let w of o){let within=k*c[w]-C,D=B*c[w]-N;A(k*D===B*within+between,"retained orbit identity");A(k*Math.abs(D)<=B*Math.abs(within)+Math.abs(between),"bound");A(B*Math.abs(within)<=2*k*e&&B*Math.abs(within)+Math.abs(between)<=3*k*e,"reverse orbit bound");reverseCells++;maxWithin=Math.max(maxWithin,Math.abs(within));maxD=Math.max(maxD,Math.abs(D));counts++}}
  orbitRows.push({L,m,N,maxWithin,maxBetween,maxD})}}
  // uniform within orbit alone fails: all mass on aaa orbit; correct
  // orbit totals alone fail: concentrate each total at one representative.
@@ -79,7 +83,7 @@ function audit(sourceRun){
  A(os.every(o=>o.every(w=>o.length*c[w]===o.reduce((s,x)=>s+c[x],0)))&&c.some(v=>B*v!==N),"within-only counterexample");controls++;
  c.fill(0);for(let o of os)c[o[0]]=o.length;A(os.every(o=>o.reduce((s,w)=>s+c[w],0)===o.length)&&c.some(v=>v!==1),"between-only counterexample");controls++}
  const receipt=sourceRun(observed);
- return {wordProductChecks,translationChecks,quaternionChartChecks,basis:basis.length,discardedOrbits:bad,finePairs,finePlus,fineMinus,orbitChecks,planePairs,outerPairs,pairedFixed:plus.length,inverseChecks,intertwineChecks,c3FixedSourceLower:711,c3FixedTarget:480,orbitCounts:partitions.map(o=>o.length),orbitCells:counts,controls,sourceCarry:receipt.carries,orbitRows,normalityProved:false};
+ return {transversalProducts:products.length,reverseCells,wordProductChecks,translationChecks,quaternionChartChecks,basis:basis.length,discardedOrbits:bad,finePairs,finePlus,fineMinus,orbitChecks,planePairs,outerPairs,pairedFixed:plus.length,inverseChecks,intertwineChecks,c3FixedSourceLower:711,c3FixedTarget:480,orbitCounts:partitions.map(o=>o.length),orbitCells:counts,controls,sourceCarry:receipt.carries,orbitRows,normalityProved:false};
 }
 if(typeof module!=="undefined"&&module.exports)module.exports=audit;
 if(typeof console!=="undefined"&&typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(audit(require("./check_paper9_decimal_source_carry.js"))));

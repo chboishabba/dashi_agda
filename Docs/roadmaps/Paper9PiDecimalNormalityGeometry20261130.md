@@ -857,3 +857,31 @@ uniform-depth claim; no estimate supplied. Group enumeration native
 coverage still separate; even a bounded list containing the word
 is enough for this quantitative equivalence, while exact H orbit
 meaning requires the original action checks.
+
+
+### Exact executed reverse-transport acceptance
+
+The committed signed-reflection diagnostic now checks the literal
+ten transversal words against the original full H closure, then
+uses their 720 products (rather than the closure list) to form all
+word orbit partitions. All 720 products are
+distinct and exactly equal to the original stabilizer. On actual
+Chudnovsky source prefixes, 888880 reverse bound checks
+passed (both separate directed residual magnitudes and combined
+3k max bound). All previous 888880 forward cells and eight
+negative controls rerun. No CI or kernel execution.
+
+Receipt-producer re-audit: master indexed searches for piIrrational,
+Niven, irrationality pi and Bishop apartness floor locate the
+BaseTwelveCircleRepresentationBoundaryExact explicitly negative
+irrationality status, Pickover rational sine decision diagnostic
+and classical termination commentary, and the original
+BishopChudnovskyNativeRealExact nativeConverges/lowerMember/upperMember
+with literalWidthBound. None of these inspected owners supplies a
+native pi apartness proof. Do not confuse rational enclosure
+convergence with strict separation from every decimal boundary.
+Next finite receipt cut: constructive decimal-boundary separation
+from the actual Machin real, or import a proven same-real irrationality
+theorem with an explicit constructive apartness translation.
+No claim of exhaustive cross-branch absence. Source normality
+remains an open joint orbit estimate; BIDI does not pay that estimate.
