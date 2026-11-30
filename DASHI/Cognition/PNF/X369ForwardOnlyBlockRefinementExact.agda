@@ -144,8 +144,7 @@ topTwoRelativeCredit : ∀ w a b x y →
   ≡ w * ((+ 1) - w) * (a - b) * (x - y)
 topTwoRelativeCredit w a b x y =
   solve 5 (λ w a b x y →
-    (((w :* (a :- ((w :* a) :+ ((con (+ 1) :- w) :* b)))) :* x) :+
-     ((((con (+ 1) :- w) :* (b :- ((w :* a) :+ ((con (+ 1) :- w) :* b)))) :* y))
+    (((w :* (a :- ((w :* a) :+ ((con (+ 1) :- w) :* b)))) :* x) :+ (((con (+ 1) :- w) :* (b :- ((w :* a) :+ ((con (+ 1) :- w) :* b)))) :* y))
     := (((w :* (con (+ 1) :- w)) :* (a :- b)) :* (x :- y)))
     refl w a b x y
 
