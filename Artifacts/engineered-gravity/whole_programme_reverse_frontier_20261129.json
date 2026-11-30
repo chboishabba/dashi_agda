@@ -658,5 +658,25 @@
       "W12/13 source realization and independent acceptance"
     ],
     "physical_paid": false
+  },
+  "w11_13_boost_gradient_recut": {
+    "reference_head": "8fc12675d0f966b06cc742892d3414e512dcf450",
+    "checker": "scripts/check_tov_boost_strain_gradient_completion.py",
+    "checker_git_blob_sha1": "b1deb35c60c7cb3f50ac973c89d03432365fada5",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "general local Gram boost identity and stress-preserving symmetric-strain difference",
+      "same-stress healthy scalar admitted-slice obstruction",
+      "separate derivative-strain action and KK horizontal lift candidate",
+      "weighted planar high-k positive fixed-metric form and frozen dispersion",
+      "strict finite-propagation counterexample in repaired transverse frozen branch",
+      "planar TT ADM principal coefficient"
+    ],
+    "remaining": [
+      "actual curved ADM reduced Hessian/gauge and coupled eigenmode trace lift",
+      "genuine non-isometric causal physical constraint or propagating additional sector, not instantaneous derivative kinetic inversion",
+      "W12/13 original source realization and independent acceptance"
+    ],
+    "physical_paid": false
   }
 }

@@ -1254,6 +1254,20 @@
       "physical_paid": false,
       "scope": "Written original reduced ADM/York phase pairing with TT sector and fixed-mode coupled weak variational spectrum candidate; exact universal rational profile and planar same-static-stress/same-kinetic causal strain-only obstruction; necessary kinetic allowance and simple clock square refusal. No physical coupled growing mode or positive non-isometric completion.",
       "source_equation": "L u=2pi F_xi+(Ric-16pi Ktilde):h_TT/8; Q_C=-1358599/64800000-193 C/40000; correction<=d(4D-E0)/2<=0; eta>=2717198/374643967"
+    },
+    "w11_13_boost_strain_gradient_completion": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_reduced_phase_causal_repair.py",
+      "source_git_blob_sha1": "cad20ff9e434cb7ebb29bfc167b9d0e98be37dc0",
+      "checker": "scripts/check_tov_boost_strain_gradient_completion.py",
+      "checker_git_blob_sha1": "b1deb35c60c7cb3f50ac973c89d03432365fada5",
+      "physical_paid": false,
+      "scope": "Exact Lorentz scalar boost inertia budget and same-static-stress strain correction; separate covariant derivative-strain action frozen high-k positive form candidate and exact repaired transverse frozen finite-propagation refusal; planar TT ADM principal Hessian. No admitted stable causal completion or coupled eigenmode.",
+      "source_equation": "b^T M b+a^T G(n)a=rho+p_n; Q_new >= (d k^2-7K0)||sym F||_w^2; u_tt=u_xx+(c^2-1)/l^2*(K_l*u-u)"
     }
   },
   "source_action_reconciliation": {
