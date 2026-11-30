@@ -93,3 +93,91 @@ asymptotic induction in a native limit owner. Neither partition witness
 is an assumption about pi's digit frequencies. Native signed refinement
 identity is unconditional for counts. The diagnostic is not the native
 proof or proof of N3. PR #1546 still mergeable on refreshed metadata.
+
+
+## 30 November — positional valuation / de Bruijn max-cut re-audit
+
+Actual existing donors at parent 2ce7fdaad59ca60f60d53222e4296546a951f76f:
+- DecimalResidueTowerExact: actual low-first address/residue inverse and
+  reduction compatibility; TenAdicInverseLimitBridge: tower transport.
+- DecimalCRTResolutionExact: tenPowerFactor, canonicalCRTForward,
+  CRTStage and CoherentCRTSystem. No canonical coherent arithmetic
+  CRT inhabitant found by exact symbol search; do not confuse cardinal codec.
+- NatRadialTreeCodecExact / RadixValuationStageBridge; GodelArithmeticBase12StreamStepExact
+  uses the actual stdlib quotient/remainder recovery; adapted to decimal.
+- TekumPadicOrientationBoundaryExact: opposing projections, not equality.
+- TriadicPAdicCylinderExact / CantorCylinderMassExact: compatible
+  cylinder and reference mass, not empirical orbit mass.
+- DNAProductionDeBruijn / DNADeBruijnWalks / DNADeBruijnCapacity:
+  constraint-specific walks/concatenation; the capacity receipts are sockets.
+- CollatzSyracuseAlignedBlockUniformityExact / FiniteUniformBijectionTransportExact:
+  actual aligned residue uniformity, not a pi time-orbit sampling theorem.
+- BishopRadixCellQuantisationExact: strict real cell certificate -> existing
+  radial address. VpTrue still contains a postulated fuel adequacy; avoid
+  importing it into this proof cone.
+
+New BishopPiDecimalValuationDeBruijnExact: decimal quotient and remainder
+recovery; actual Fin outSplit/inSplit and both inverse laws using existing
+Decimal.Residue10 and stdlib remQuot/combine/cast; source/target readback;
+transport reference unit mass through both charts; canonical arithmetic
+2/5 residue readout and inverse consumer of the existing CRTStage;
+joint signed mass identity and concrete counterexample with exact
+2- and 5-marginals but biased joint distribution. Source-written only.
+The same edge has outgoing chart (floor(e/10), e mod 10) and incoming
+chart (floor(e/10^m), e mod 10^m). These are different projections.
+Remaining native attachment: reflect actual adjacent certified floors
+into bounded Fin edge and prove the numeric-to-Fin readback and pointwise
+OutPartition/InPartition; instantiate all-depth arithmetic CRT inverse
+with proof-bearing coprimality, inverse and projection coherence if useful.
+No new p-adic valuation axioms or stochastic independence.
+
+### Exact fixed-depth inverse of the uniform append defect
+
+Let c be the empirical count vector on m-digit words, sum(c)=N. Let M
+be the transpose of the ten-regular de Bruijn adjacency matrix: each
+word contributes one to each of its ten possible successor words.
+For every c, M^m c=N*1, because appending m digits forgets the initial word
+and every terminal word has exactly one length-m append sequence.
+Define r=10c-Mc, D=10^m c-N*1. Exact telescoping gives
+D = sum_{j=0}^{m-1} 10^(m-1-j) M^j r.
+Hence ||D||_1 <= m*10^(m-1)||r||_1 and conversely
+||r||_1 <= (20/10^m)||D||_1 (M*1=10*1).
+No mixing assumption: this is an exact finite nilpotence/reset identity.
+It replaces an arbitrary spectral gap estimate by an explicit inverse on
+the zero-mass subspace. For each fixed m, normality iff ||r||_1=o(N).
+The defect is actual time-occupancy imbalance against the uniform append
+operator, NOT the assertion that the actual pi walk takes uniform edges.
+A native proof of M^m reset and telescoping remains to be attached.
+The CRT joint defect has exact split
+AB C(a,b)-N=(A C(a)-N)+A(B C(a,b)-C(a)).
+Both separate prime marginal laws are insufficient (2x2 signed rectangle).
+
+### Strongest arithmetic source route (not yet solved)
+
+For fixed N,m, one certified prefix P_L=floor(10^L*pi) with L>=N+m-1
+determines every earlier prefix by quotient by 10^(L-j); thus all
+windows can be obtained from the same source integer and its positional
+valuations. A rational lower/upper enclosure with matching final
+floor gives exact finite shadow orbit; alternatively rational a/q gives
+x_n=(a*10^n mod q)/q. Exact CRT and aligned-block uniformity transport
+only applies if the ACTUAL orbit residues cover an adequate sample,
+not all a priori residues. A fixed q with gcd(q,10)=1 gives a periodic
+multiplicative orbit, not necessarily all residues. Taking q=q(N)
+requires estimates uniform in q and N, not fixed-q limiting averages.
+Next reverse-solve using Chudnovsky/Machin prefix denominator and signed
+carry remainders; seek sublinear actual append defect, or a disjoint
+near-complete residue-block decomposition with o(N) uncovered samples.
+Both are pi-specific. No known theorem of that strength was recovered.
+Modular symmetry, irrationality and p-adic expansion alone cannot imply
+normality; any finite prefix extends to an irrational non-normal real
+by appending a sparse nonperiodic tail. In particular, the real prefix
+P_j is not a coherent 10-adic sequence under remainder reductions;
+a digit reversal or separate positional quotient chart is required.
+
+Diagnostic scripts/check_paper9_decimal_valuation_debruijn.js executed
+as exact ECMAScript source in the connector runtime (BigInt, no CI):
+{"crt":11110,"splits":11100,"coupling":4,"inverseChecks":48,"normalityProved":false}.
+No Agda/Lean kernel execution claimed. N0/N1/N2/N3 boundaries preserved.
+Classical attribution: positional arithmetic, CRT, de Bruijn graph,
+finite Markov averaging/telescoping; reuse original DASHI and JMD
+geometry as identified above. No claimed new classical theorem.
