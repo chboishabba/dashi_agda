@@ -838,3 +838,22 @@ coverage and uniqueness theorems pending. Current enumeration scans
 images directly for later performance, not a semantic change.
 Coset words (c2 image c2..c11): empty, sstsssssstssstsssst, stsssstsstsssss, tsssstssts, tssstsstssts, sstsstsssstssst, stsstsstssssstss, ssstsssstsst, sstssstsstsstsss, tstsssssstssssst.
 No normality or total receipt claim.
+
+
+### Native orbit normality BIDI and finite cutoff
+
+BishopPiDecimalMathieuNormalityBidiExact uses the actual bounded
+orbit producer. Reverse proof: take e=max of the original cell
+discrepancies over the finite orbit. Sum directed count inequalities
+to obtain |BC-kN|<=k e, and compare Bkc and BC through kN to obtain
+B|kc-C|<=2k e. Thus combined orbit error <=3k e. finiteCutoff
+constructs a single cutoff by summing individual cutoffs on the
+bounded list, using the scaled maximum lemma. backward chooses
+the original normality precision sufficiently fine for the fixed
+factor 3k, then transports to the actual orbit endpoint; forward
+uses the previous native orbitNormalForward. Source-written, not
+kernel-accepted. This is a pointwise-in-depth equivalence, not a
+uniform-depth claim; no estimate supplied. Group enumeration native
+coverage still separate; even a bounded list containing the word
+is enough for this quantitative equivalence, while exact H orbit
+meaning requires the original action checks.
