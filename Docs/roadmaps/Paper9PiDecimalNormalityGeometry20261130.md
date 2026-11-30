@@ -1021,3 +1021,9 @@ Source-written, kernel pending. This is a bound on number of
 apartness queries, not a bound on the cost of constructing the
 one witness or an assertion of an efficient irrationality measure.
 Actual pi normality still needs the original moving-orbit estimate.
+
+Single-boundary exact diagnostic {"direct":65,"widthChecks":65,"forced":42,"lower":22,"upper":20,"allDepthApartnessProved":false,"normalityProved":false}; forced narrow
+source windows resolve on both sides, using the original exact
+arithmetic source callback. No proof of universal apartness.
+P0 retry-only comparator consumes the same cell geometry; see P0
+roadmap and Docs/support/reference/Paper9RetainedCellRetry20261201.json for executed GMP acceptance.

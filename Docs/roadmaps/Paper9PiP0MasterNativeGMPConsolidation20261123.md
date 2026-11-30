@@ -3192,3 +3192,35 @@ for repeated precision consumers reuse deepest output prefix rather
 than rerunning P/Q/T. No speedup from Mathieu orbit counting;
 keep normality off the hot path. Kernel and actual constructive
 apartness still pending. No fastest-record claim.
+
+
+### COMP6f — retained retry cell, exact native acceptance (1 December)
+
+Original COMP5c source byte-verified locally (28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e).
+New pi_p0_retained_cell.hpp probes p or p+1 on a newly authenticated
+ordered interval, independently rechecks both cell bounds, and
+returns Miss without touching output if neither admits. Equality
+at the upper boundary is rejected. Original division fallback.
+Only retain p on a failed stage when U_scaled < p+2, by adding
+the existing upper denominator to the already computed (p+1)*D
+threshold; skip wide enclosures. No probe in first-attempt success.
+Independent native C++ unit passed 1,100,892 rational-interval/candidate
+cases: 8409 same, 6820 successor, 1085663 misses. Actual source JS
+65 one-cell widths, 42 forced narrow crossing windows (22/20 sides).
+Matched original source driver (not COMP6e or suffix-only tree)
+compiled locally, rotated modes, 3 reps each, timeout 90s.
+100k and 1M hashes match historical exact strings in all 24 final
+runs. At 1M forced guard -5: 2->1 divisions, cell median
+152.051->148.599ms, total 1314.915->1307.251ms. At 100k guard -5
+cell 12.214->11.966ms but total 82.039->84.511ms; no robust overall
+speed dominance. Wider guard -6 previously missed; new bound skips
+probe, 2 divisions both. Guard64 one attempt, no probe. Negative
+guard is a stress case, NOT a production precision recommendation.
+No RSS measurement, native formal kernel or external comparator.
+Compiler warns unused renamed original main lacks explicit return,
+not called. Full raw per-run values and locally executed blob hashes
+in Docs/support/reference/Paper9RetainedCellRetry20261201.json. Keep default unchanged. Next integrate gated
+probe with actual existing suffix-only candidate only if matched
+cost fibre evidence supports; prioritise first-attempt costs (PQT,
+projective split, truncated/high products, receipt output) rather
+than optimizing a rare failure path. P0 normality-independent.
