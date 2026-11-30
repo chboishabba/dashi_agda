@@ -23,6 +23,7 @@ import DASHI.Physics.Motors.SmithFilsingerSunEarthCoupledSourceExact as Source
 import DASHI.Physics.Motors.SmithFilsingerHistoryReturnBudgetExact as History
 import DASHI.Physics.Motors.SmithFilsingerHistorySmoothingSemanticsExact as Smoothing
 import DASHI.Physics.Motors.SmithFilsingerCoarseSourceNetTargetExact as CoarseSource
+import DASHI.Physics.Motors.SmithFilsingerMovingFluxWorkExact as MovingFlux
 import DASHI.Physics.Motors.Circuit36927RecoveryEnergyBoundExact as Upper
 import DASHI.Physics.ExoticGravity.AntigravityClaimScopedExperimentalCutExact as Anti
 

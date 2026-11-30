@@ -1,5 +1,5 @@
 {
-  "status": "WHOLE_SYSTEM_ATLAS_SOURCE_WRITTEN",
+  "status": "WHOLE_FORWARD_MOVING_ACTIVE_RETURN_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -10,26 +10,26 @@
     {
       "id": "W0",
       "system": "GIC closed ground return",
-      "owner": "ground_return",
+      "owner": "ground_return; modal_return",
       "gap": "signed field integrals, finite current return"
     },
     {
       "id": "W1",
       "system": "planetary moving induction",
-      "owner": "coupled_exciter; mutual_work",
+      "owner": "coupled_exciter; mutual_work; solar_earth_moving_planetary_system",
       "gap": "geometry-derived M(r,theta), orbit and torque"
     },
     {
       "id": "W2",
       "system": "passive modal capture",
-      "owner": "modal_loaded; solar_earth_coarse_finite_access",
+      "owner": "modal_loaded; solar_earth_coarse_finite_access; modal_return",
       "gap": "same finite trace, exterior covariance, loaded field"
     },
     {
       "id": "W3",
       "system": "active excitation/conduit",
-      "owner": "solar_earth_spatial_transport; solar_earth_incident_port",
-      "gap": "population/thermal actuator and spatial source coupling"
+      "owner": "solar_earth_spatial_transport; solar_earth_incident_port; solar_earth_active_population_system",
+      "gap": "physical excitation deposition law, 3D support, advection, calibrated kinetics, causal return"
     },
     {
       "id": "W4",
@@ -60,5 +60,5 @@
     "load and driver work",
     "duration and storage return"
   ],
-  "verification": "source only; no local execution or kernel; no CI"
+  "verification": "source-written; no local execution/kernel/CI"
 }

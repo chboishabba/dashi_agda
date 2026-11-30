@@ -95,6 +95,27 @@ def modal_loaded(V,Z,T,Rc,L,a):
     assert zero((i.H*T*e)[0]-(j.H*e)[0])
     return dict(r,field=e,exterior_current=j,open_field=v,port_impedance=Zp)
 
+def modal_return(V,Z,T,Rc,L,a,D):
+    """W0/W2 same exterior field AND closed current graph. D is physical
+    incidence including Earth return; T traces the SAME branch efforts.
+    No electrostatic gradient can drive a closed cycle on its own."""
+    V,Z,T,Rc,L,a,D=map(S.Matrix,(V,Z,T,Rc,L,a,D))
+    if D.cols!=T.rows:raise ValueError('return chart')
+    if any(sum(D[:,j])!=0 or list(D[:,j]).count(1)!=1 or list(D[:,j]).count(-1)!=1
+           or any(x not in (-1,0,1) for x in D[:,j]) for j in range(D.cols)):
+        raise ValueError('oriented incidence')
+    basis=D.nullspace()
+    if not basis:raise ValueError('no closed return')
+    K=S.Matrix.hstack(*basis)
+    v=V*a;Zp=T*Z*T.H+Rc;Q=(L+L.H)/2
+    if Rc!=Rc.H or Rc.is_positive_semidefinite is not True or ((Z+Z.H)/2).is_positive_semidefinite is not True:
+        raise ValueError('unpaid source or conductor loss')
+    r=closed_ports(Zp+L,T*v,K,Q);i=r['current'];j=T.H*i;e=v-Z*j
+    assert zero(D*i) and zero(K.H*(T*e-(Rc+L)*i))
+    assert zero((i.H*T*e)[0]-(j.H*e)[0])
+    return dict(r,field=e,exterior_current=j,allowed_currents=K,
+                loop_reaction=T*e-(Rc+L)*i)
+
 def constrained_energy(Hmm,Hmf,Hff,L,x):
     """Gravity-worker donor: forced physical lift versus free stationary
     elimination. Same Hessian and observation, no arbitrary positive repair.
@@ -127,6 +148,11 @@ def fixture():
     mutual_work()
     a=modal_loaded([[1,0],[0,1]],[[2,1],[1,2]],[[1,1]],[[1]],[[2]],[[1],[1]])
     assert a['useful']==S.Rational(8,81)
+    # Loaded field, all three physical branch efforts on same current loop.
+    a=modal_return(S.eye(3),S.eye(3),S.eye(3),S.eye(3),S.eye(3),[3,0,0],D)
+    assert a['current']==S.Matrix([S.Rational(1,3)]*3) and a['useful']==S.Rational(1,3)
+    a=modal_return(S.eye(3),S.eye(3),S.eye(3),S.eye(3),S.eye(3),D.T*S.Matrix([1,2,3]),D)
+    assert a['useful']==0
     # Same original forced lift and free minimum may have opposite sign.
     a=constrained_energy([[-1]],[[1]],[[2]],[[1]],[[1]])
     assert a['free']==S.Matrix([[-S.Rational(3,2)]]) and a['forced']==S.Matrix([[3]])
