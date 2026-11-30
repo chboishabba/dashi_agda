@@ -1,4 +1,8 @@
 
+## Live Section72 signed mixture geometry and source-indexed prefix seam — 2026-11-30
+
+[Native carrier correction, common-dual/parity and sparse repair barriers, exact signed prefix discrepancy, exhaustive restricted tensor-storage comparator](PNPSection72SignedMixtureGeometry20261130.md). Section64–69 reused; CHMY Theorem21 square-root sufficient scale and arbitrary-small-mu quantifier retained. Linear mixtures cannot cancel common duals, low-degree polynomial-evaluation permutations preserve global parity; affine coset signs can cancel individual modes. Local Python all 256/65,536 functions and 12,634 controls passed; comparator is NOT native full optimizer or gate cost. Pi finite readback inspiration only. Actual machine-specific discrepancy and direct uniform verified discovery remain open; Section71 frozen proof systems retained. All thirteen universal contracts OPEN, no native acceptance or CI.
+
 ## Live Section71 frozen proof-system separation and PNP-only focus — 2026-11-30
 
 [Full M53 bit-PHP lower bound via learned-exclusion restriction](PNPSection71FrozenM53BitPHPLowerBound20261130.md). Conditional on Braun Res(parity) bound and Section54 Hall-free translation: no negative binary exclusions -> Hall collapses to clause leaf; RUP-derived exclusion -> exact restriction to BPHP_(l-2) refutes smaller source. Hence M53 exp(Omega(h/log² h)) certificate lower bound, M54 polynomial; no C56 or universal Clay inference. Python 408 restrictions /740320 clause scans PASS, textual readback but hash mismatch retained. Native acceptance pending. Freeze systems, focus proof-complexity manuscript and ordinary MCSP separation, preserve thirteen contracts; pi/CA/ESOP not PNP P0.
