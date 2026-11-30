@@ -819,3 +819,22 @@ apartness and total deep receipt, (v) actual normalized joint π orbit
 error o(N) at each fixed depth. The C2 common-action proof is executed
 at full dimension; unchanged C3 extension is refuted. Do not
 reopen generic 729, Mathieu or CRT representation architecture.
+
+
+### Actual native orbit mass producer (next cut)
+
+MathieuDecimalOrbitMassExact: factor the existing H action into
+ten literal S,T coset words, nine actual translation chart elements,
+and eight quaternion words. Exact independent closure comparison:
+720 distinct products, identical as permutations to the original
+ordered two-point stabilizer. Fixed-width decimal image uses
+simultaneous relabeling (not independent digits). Orbit enumerator
+selects each bounded numeric word once; explicitly retains the head
+and excludes it from the tail. Actual mass sums Normal.count, with
+the bound for every selected word carried by its Sigma type.
+Native actionCount and definitions written; full native closure/
+coverage and uniqueness theorems pending. Current enumeration scans
+10^m words, intentionally simple proof reference; deduplicate 720
+images directly for later performance, not a semantic change.
+Coset words (c2 image c2..c11): empty, sstsssssstssstsssst, stsssstsstsssss, tsssstssts, tssstsstssts, sstsstsssstssst, stsstsstssssstss, ssstsssstsst, sstssstsstsstsss, tstsssssstssssst.
+No normality or total receipt claim.
