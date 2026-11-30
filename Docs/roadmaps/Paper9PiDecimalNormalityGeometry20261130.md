@@ -767,3 +767,29 @@ estimate is smuggled into the construction. This removes a separate
 native norm transport obligation for the orbit route, conditional
 on kernel acceptance; full native Mathieu orbit enumeration and
 reverse finite-uniform-cutoff argument still outstanding.
+
+
+### Native original-action enumeration continuation
+
+New MathieuQuaternionAffineNineExact consumes actual S,T words from
+MathieuPresentationAction and the existing FiniteQuaternionDoubleCover
+Q8 multiplication; 64 product proof cases on all 12 coordinates,
+explicit four fixed points, inverse from the free eight-point orbit,
+two commuting order-three translation words, actual F3^2 readback
+and quaternion matrix covariances, and central-sign negation.
+Source-generated literal proof terms, not kernel accepted.
+Words for Q8 (1,-1,i,-i,j,-j,k,-k): empty, tstsssstsssssstsstssssssstsss, sssssstsssstsstss, tstsssstsstsstssssss, tsssstsstsssstsssstsst, ssssstsstsssstsssstsstst, sstsstsstsssstsstssssstssst, ssstsstsssssstssstsstssstsstss.
+Translation words: stssstssssstssstss, ssssstsssstsssssstsstssssss;
+nine chart: 3,11,7,9,8,4,5,6,10. Independent JS source word arithmetic
+checked all 64 products and 72 affine covariances before commit.
+
+New IITJFineA1SignedOrbitBasisExact consumes original Fine.TritDigits
+codec and Gauge quarter/mirror/value-reflection on the actual
+6561 centre-fixed sheets; computational proof bodies for admitted
+711, rejected 243, positive fixed7, negative fixed8, paired348,
+and character eigencounts. Original source enumeration rather than
+a second hardcoded multiplicity table. No Agda run; expensive
+definitional reductions may require chunking for 90s local budget.
+The signed orbit spanning/linear independence proof and complete
+native sparse-map assembly remain separate from these computational
+checks. Preserve source-derived vs chosen chart vs full Monster action.
