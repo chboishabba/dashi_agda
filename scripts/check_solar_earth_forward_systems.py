@@ -1,0 +1,45 @@
+"""Forward-system checks only; no inverse sweep or CI.
+
+Run one family at a time, 90s maximum, durable source-bound checkpoint.
+Local user executes after all forward-system sources are ready.
+"""
+import argparse,hashlib,json,signal,time
+from pathlib import Path
+import solar_earth_whole_system_atlas as atlas
+import solar_earth_moving_planetary_system as moving
+import solar_earth_active_population_system as active
+import solar_earth_native_closed_shell as shell
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--work',required=True);p.add_argument('--seconds',type=int,default=85)
+    a=p.parse_args()
+    if not 0<a.seconds<=90:p.error('bounded seconds')
+    def stop(*_):raise SystemExit(75)
+    signal.signal(signal.SIGALRM,stop);signal.alarm(a.seconds)
+    root=Path(a.work);root.mkdir(parents=True,exist_ok=True)
+    names=['solar_earth_whole_system_atlas.py','solar_earth_moving_planetary_system.py',
+           'solar_earth_active_population_system.py','solar_earth_native_closed_shell.py',
+           'solar_earth_planetary_motion_work.py','solar_coarse_joint_budget.py',
+           'solar_earth_coarse_finite_access.py','check_smith_filsinger_solar_si_covariance.py',
+           'solar_earth_population_transport.py','solar_earth_incident_port.py',
+           'solar_earth_spatial_transport.py','solar_earth_coupled_cell.py','solar_earth_retarded_current.py',
+           'check_solar_earth_forward_systems.py']
+    identity={n:hashlib.sha256(Path(__file__).with_name(n).read_bytes()).hexdigest() for n in names}
+    def save(path,z):
+        tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(z,indent=2));tmp.replace(path)
+    ip=root/'identity.json'
+    if ip.exists():
+        if json.loads(ip.read_text())!=identity:raise ValueError('changed source identity')
+    else:save(ip,identity)
+    start=time.monotonic();new=0
+    for j,(name,fn) in enumerate([('atlas',atlas.fixture),('moving',moving.fixture),('active',active.fixture),('shell',shell.fixture)]):
+        path=root/(name+'.json')
+        if path.exists():
+            if json.loads(path.read_text())!={'family':name,'status':'PASS_CONDITIONAL_FIXTURE'}:raise ValueError('checkpoint')
+            continue
+        fn();save(path,{'family':name,'status':'PASS_CONDITIONAL_FIXTURE'});new+=1
+        rate=new/max(time.monotonic()-start,1e-9)
+        print(f'{j+1}/4 family={name} rate={rate:.3f}/s ETA={(3-j)/rate:.1f}s',flush=True)
+    signal.alarm(0)
+    save(root/'summary.json',{'status':'PASS_CONDITIONAL_FORWARD_FIXTURES','physical_admission':False,'families':4})
+if __name__=='__main__':main()

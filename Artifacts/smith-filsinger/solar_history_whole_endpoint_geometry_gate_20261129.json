@@ -71,7 +71,11 @@
     "scripts/solar_earth_planetary_motion_work.py",
     "DASHI/Physics/Motors/SmithFilsingerCoarseSourceNetTargetExact.agda",
     "scripts/solar_earth_source_history_budget.py",
-    "scripts/solar_earth_whole_system_atlas.py"
+    "scripts/solar_earth_whole_system_atlas.py",
+    "scripts/solar_earth_moving_planetary_system.py",
+    "scripts/solar_earth_active_population_system.py",
+    "scripts/solar_earth_native_closed_shell.py",
+    "DASHI/Physics/Motors/SmithFilsingerMovingFluxWorkExact.agda"
   ],
   "runners": [
     "scripts/check_solar_steelman_history_weighted_observability.py",
@@ -81,7 +85,8 @@
     "scripts/check_solar_steelman_history_whole_endpoint_fixtures.py",
     "scripts/solar_steelman_history_original_campaign.py",
     "scripts/solar_steelman_history_trace_producer.py",
-    "scripts/check_solar_earth_coarse_whole_endpoint.py"
+    "scripts/check_solar_earth_coarse_whole_endpoint.py",
+    "scripts/check_solar_earth_forward_systems.py"
   ],
   "executed_new_local_checks": [
     "independent 323D core weighted-skew residual exact zero (2.325 seconds)",
@@ -127,16 +132,16 @@
     }
   ],
   "acceptance": "NOT_FULL_STABILITY_NOT_ORIGINAL_PHYSICAL_ADMISSION",
-  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts. Actual-model Hessian and uncertain-period envelope construction source-written, not executed. Exact nominal harmonic and original campaign sources written, not executed; checkpoint cache is trusted local only, no external proof authority. Phase-local ratio operator and causal replay added; uniform clock/chart bound retained, no original run. Extended Foster energy-core weighted replay and ambient norm transfer source-written only. Checkpointed power arithmetic and endpoint-only readback authored; trace production and individual expensive operations still need bounded partitioning if necessary. Trace production and lazy decode authored, not executed; individual slabs and final publication may exceed time cap. Shared canonical coefficient bank and direct fallback authored; no original execution. Original identity partition and explicit leaf inverse authored, unexecuted. Reverse return budget and automatic nonlinear radius authored, unexecuted. Optional fixed-scale coarse screen authored; no original quantitative run or formal kernel acceptance. Formal arithmetic consumer and exporter source-written only; no kernel acceptance or continuous semantic theorem. Same-map semantic induction source-written, not kernel checked. Static phase factorization, exact inverse column checkpointing and trusted-local digest memo source-written; unexecuted, no bounded-liveness guarantee. Upstream coarse source-access roadmap and complex multiport numerical envelope source-written, not executed. Whole coarse finite resource and planetary mechanical ledger sources unexecuted; physical data/realizable loads and outward numerical certification remain unpaid. Reverse current-limited targets, exact history arithmetic and quantized net funding theorem source-written; no execution, kernel or actual source admission. Whole-system atlas and finite equation fixtures source-written, no execution; gravity donor methodological only.",
+  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts. Actual-model Hessian and uncertain-period envelope construction source-written, not executed. Exact nominal harmonic and original campaign sources written, not executed; checkpoint cache is trusted local only, no external proof authority. Phase-local ratio operator and causal replay added; uniform clock/chart bound retained, no original run. Extended Foster energy-core weighted replay and ambient norm transfer source-written only. Checkpointed power arithmetic and endpoint-only readback authored; trace production and individual expensive operations still need bounded partitioning if necessary. Trace production and lazy decode authored, not executed; individual slabs and final publication may exceed time cap. Shared canonical coefficient bank and direct fallback authored; no original execution. Original identity partition and explicit leaf inverse authored, unexecuted. Reverse return budget and automatic nonlinear radius authored, unexecuted. Optional fixed-scale coarse screen authored; no original quantitative run or formal kernel acceptance. Formal arithmetic consumer and exporter source-written only; no kernel acceptance or continuous semantic theorem. Same-map semantic induction source-written, not kernel checked. Static phase factorization, exact inverse column checkpointing and trusted-local digest memo source-written; unexecuted, no bounded-liveness guarantee. Upstream coarse source-access roadmap and complex multiport numerical envelope source-written, not executed. Whole coarse finite resource and planetary mechanical ledger sources unexecuted; physical data/realizable loads and outward numerical certification remain unpaid. Reverse current-limited targets, exact history arithmetic and quantized net funding theorem source-written; no execution, kernel or actual source admission. Whole-system atlas and finite equation fixtures source-written, no execution; gravity donor methodological only. Native whole-system forward equations and checkpointed fixtures written only; no execution/kernel/physical admission.",
   "upstream_priority": {
     "roadmap": "Docs/roadmaps/SolarEarthCoarseSourceAccessMaxCut20261201.md",
-    "status": "WHOLE_SYSTEM_ATLAS_SOURCE_WRITTEN",
+    "status": "NATIVE_CLOSED_RETURN_AND_PAID_FEEDBACK_FORWARD_SOURCE_WRITTEN",
     "hypotheses": [
       "solar wind/ionosphere/GIC",
       "orbital distance and orientation EM induction",
       "spin and relative plasma motion"
     ],
-    "next": "Complete parametric whole-system forward models and same-object source/control/receiver constraints before inverse target or frequency optimization",
+    "next": "Complete W3 actual spatial excitation and W4/W5 forward interfaces; no inverse frequency search before whole-system closure",
     "downstream": "599D converter retained, not controlling",
     "atlas": "Docs/roadmaps/SolarEarthWholeSystemAtlas20261201.md"
   }

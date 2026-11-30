@@ -1,5 +1,5 @@
 {
-  "status": "WHOLE_FORWARD_MOVING_ACTIVE_RETURN_SOURCE_WRITTEN",
+  "status": "NATIVE_CLOSED_RETURN_AND_PAID_FEEDBACK_FORWARD_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -10,26 +10,26 @@
     {
       "id": "W0",
       "system": "GIC closed ground return",
-      "owner": "ground_return; modal_return",
+      "owner": "ground_return; modal_return; solar_earth_native_closed_shell",
       "gap": "signed field integrals, finite current return"
     },
     {
       "id": "W1",
       "system": "planetary moving induction",
       "owner": "coupled_exciter; mutual_work; solar_earth_moving_planetary_system",
-      "gap": "geometry-derived M(r,theta), orbit and torque"
+      "gap": "actual solar/plasma geometry, inertia metric, source calibration and solver validation"
     },
     {
       "id": "W2",
       "system": "passive modal capture",
-      "owner": "modal_loaded; solar_earth_coarse_finite_access; modal_return",
+      "owner": "modal_loaded; solar_earth_coarse_finite_access; modal_return; solar_earth_native_closed_shell",
       "gap": "same finite trace, exterior covariance, loaded field"
     },
     {
       "id": "W3",
       "system": "active excitation/conduit",
       "owner": "solar_earth_spatial_transport; solar_earth_incident_port; solar_earth_active_population_system",
-      "gap": "physical excitation deposition law, 3D support, advection, calibrated kinetics, causal return"
+      "gap": "actual deposition/kinetics law, transverse 3D support, advection, causal load coupling"
     },
     {
       "id": "W4",
@@ -60,5 +60,6 @@
     "load and driver work",
     "duration and storage return"
   ],
-  "verification": "source-written; no local execution/kernel/CI"
+  "verification": "source-written; no local execution/kernel/CI",
+  "runner": "scripts/check_solar_earth_forward_systems.py"
 }

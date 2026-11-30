@@ -31,7 +31,7 @@ class ActiveColumn:
     def stored(self):
         return float(self.z@self.z/2+self.heat.sum()+self.p.grid.dx*self.ion*self.p.n[:,0].sum())
     def step(self,h,incident,field_drive,natural_deposition,control_deposition,ion_fraction,
-             eta_drive=1.,eta_recover=0.,eta_deposition=1.):
+             eta_drive=1.,eta_recover=0.,eta_deposition=1.,absorption_ion_fraction=None):
         """One coupled stage with explicit controller electricity and recovery.
         Depositions are energy per cell over this step, not power density.
         ion_fraction is fraction of supplied deposit available to create pairs.
@@ -44,6 +44,8 @@ class ActiveColumn:
             raise ValueError('deposition')
         if not np.isfinite(h) or h<=0 or not 0<eta_drive<=1 or not 0<=eta_recover<=1 or not 0<eta_deposition<=1:
             raise ValueError('time/efficiency')
+        af=np.zeros(n) if absorption_ion_fraction is None else np.asarray(absorption_ion_fraction,float)
+        if af.shape!=(n,) or not np.isfinite(af).all() or np.any(af<0) or np.any(af>1):raise ValueError('absorbed ionization fraction')
         before=self.stored()
         # Current state thermal response determines the transport operator;
         # new thermal/population state feeds back into the next step.
@@ -71,7 +73,7 @@ class ActiveColumn:
         # Finite population event; no division by zero; neutral reservoir finite.
         old=p.n[:,0];removed=np.minimum(old,h*self.alpha*old*old)
         available=self.total-old+removed
-        supplied=nat+ctrl;created=np.minimum(available,f*supplied/(dx*self.ion))
+        supplied=nat+ctrl;created=np.minimum(available,(f*supplied+af*heat_by)/(dx*self.ion))
         p,z,event=p.event(z,np.repeat(removed[:,None],2,axis=1),np.repeat(created[:,None],2,axis=1),np.zeros((*p.n.shape,3)))
         event_heat=event['removed'].sum(axis=1)+event['mixing'].sum(axis=1)
         self.heat+=heat_by+event_heat+supplied-dx*self.ion*(created-removed)
@@ -92,6 +94,7 @@ class ActiveColumn:
                     controller_input=float(controller_input),recovered=float(recovered),
                     useful=load,cooling=float(cooling.sum()),driver_loss=float(driver_loss),
                     storage_delta=delta,residual=float(residual),net_export=float(load+recovered-controller_input),
+                    absorbed_material_Ws=heat_by.tolist(),created_pair_density=created.tolist(),
                     pair_density=p.n[:,0].tolist(),temperature=(self.T0+self.heat/self.C).tolist(),
                     physical_admission=False)
     def state(self):
@@ -120,5 +123,7 @@ def fixture():
     assert a['net_export']<=0 and a['pair_density'][0]>1.
     x=make();a=x.step(.1,np.array([[1.,0.],[0.,0.]]),np.zeros((2,3)),[0.,0.],[0.,0.],[.5,.5])
     assert abs(a['residual'])<1e-9 and a['controller_input']==0
+    x=make();b=x.step(.1,np.array([[1.,0.],[0.,0.]]),np.zeros((2,3)),[0.,0.],[0.,0.],[0.,0.],absorption_ion_fraction=[1.,1.])
+    assert sum(b['created_pair_density'])>0 and b['natural_deposition']==0 and b['controller_input']==0
     print('PASS whole active column charge/chemical/thermal/field/driver ledger and source-off controls',flush=True)
 if __name__=='__main__':fixture()
