@@ -99,12 +99,14 @@
         "G4.allGridTraceFormula",
         "G4.originalInductionSource",
         "G4.generalSubsidiary",
-        "G4.conditionalCauchy"
+        "G4.conditionalCauchy",
+        "G4.transparentTrace",
+        "G4.originalTraceCompiler"
       ],
       "lane": "g4",
       "owner": "BR305 sourced subsidiary and BR297 independent temporal jets",
       "status": "held",
-      "unpaid": "Original continuum constraint-compatible data and actual incoming boundary/exterior, gauge/transport compatibility, nonlinear estimates and convergent history; BR340–343 constrained positive pencil and conditional Cauchy proof written."
+      "unpaid": "Original continuum Cauchy injection and transparent interior trace argument written §98; native/analytic review, actual convergent source history and quantitative causal domain, independent physical exterior/constitutive source for stronger endpoint remain."
     },
     "G4.sbp": {
       "deps": [
@@ -532,6 +534,41 @@
       ],
       "owner": "roadmap §97 BR343",
       "unpaid": "Exact compatible original continuum data, actual local domain/exterior and boundary/corner estimates; native proof and continuation"
+    },
+    "G4.continuumInitial": {
+      "lane": "g4",
+      "deps": [
+        "G4.data"
+      ],
+      "owner": "scripts/check_hopf369_br344_347_continuum_trace.py --part initial; roadmap §98",
+      "status": "written_unrun"
+    },
+    "G4.transparentTrace": {
+      "lane": "g4",
+      "deps": [
+        "G4.continuumInitial",
+        "G4.conditionalCauchy"
+      ],
+      "owner": "roadmap §98; scripts/check_hopf369_br344_347_continuum_trace.py --part controls",
+      "status": "conditional",
+      "unpaid": "Original local Cauchy proof acceptance, actual evolved source trace and quantitative causal domain"
+    },
+    "G4.tangentialInduction": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalInductionSource"
+      ],
+      "owner": "scripts/check_hopf369_br344_347_continuum_trace.py --part gauss",
+      "status": "written_unrun"
+    },
+    "G4.originalTraceCompiler": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalPencil",
+        "G4.tangentialInduction"
+      ],
+      "owner": "scripts/check_hopf369_br344_347_continuum_trace.py --part source",
+      "status": "written_unrun"
     }
   },
   "schema": "hopf369.proof-dependency.v1"

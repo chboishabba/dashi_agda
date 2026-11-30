@@ -382,6 +382,13 @@ PARTS["terminal"] += [
     *[(f"BR342.original{n}","check_hopf369_br340_343_stiff_pencil.py",("--part","original","--n",str(n))) for n in (7,9)],
 ]
 
+PARTS["terminal"] += [
+    ("BR344.initial","check_hopf369_br344_347_continuum_trace.py",("--part","initial")),
+    ("BR345.controls","check_hopf369_br344_347_continuum_trace.py",("--part","controls")),
+    ("BR346.gauss","check_hopf369_br344_347_continuum_trace.py",("--part","gauss")),
+    *[(f"BR347.source{n}","check_hopf369_br344_347_continuum_trace.py",("--part","source","--n",str(n))) for n in (7,9)],
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
