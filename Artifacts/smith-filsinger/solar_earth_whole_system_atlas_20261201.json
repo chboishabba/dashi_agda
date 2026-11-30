@@ -1,0 +1,64 @@
+{
+  "status": "WHOLE_SYSTEM_ATLAS_SOURCE_WRITTEN",
+  "physical_admission": false,
+  "gravity_donor": {
+    "pr": 1547,
+    "head": "e8482596ae795f6a442254577e4bde41a172e455",
+    "scope": "constrained lift versus free Schur; no gravity energy transfer claimed"
+  },
+  "families": [
+    {
+      "id": "W0",
+      "system": "GIC closed ground return",
+      "owner": "ground_return",
+      "gap": "signed field integrals, finite current return"
+    },
+    {
+      "id": "W1",
+      "system": "planetary moving induction",
+      "owner": "coupled_exciter; mutual_work",
+      "gap": "geometry-derived M(r,theta), orbit and torque"
+    },
+    {
+      "id": "W2",
+      "system": "passive modal capture",
+      "owner": "modal_loaded; solar_earth_coarse_finite_access",
+      "gap": "same finite trace, exterior covariance, loaded field"
+    },
+    {
+      "id": "W3",
+      "system": "active excitation/conduit",
+      "owner": "solar_earth_spatial_transport; solar_earth_incident_port",
+      "gap": "population/thermal actuator and spatial source coupling"
+    },
+    {
+      "id": "W4",
+      "system": "frequency conversion/lensing",
+      "owner": "solar_steelman_history_original_campaign",
+      "gap": "optional downstream same-source converter"
+    },
+    {
+      "id": "W5",
+      "system": "global electric circuit comparator",
+      "owner": "solar_coarse_joint_budget.source_cycle",
+      "gap": "actual voltage, channel and independent funding"
+    },
+    {
+      "id": "W6",
+      "system": "gravity/KK optional",
+      "owner": "constrained_energy; #1547",
+      "gap": "original extended action, constraint and observable"
+    }
+  ],
+  "unknowns": [
+    "source spectrum and field amplitude",
+    "excited region support and covariance",
+    "collector aperture and return geometry",
+    "frequency/wavelength",
+    "material and population state",
+    "coupling operator and backreaction",
+    "load and driver work",
+    "duration and storage return"
+  ],
+  "verification": "source only; no local execution or kernel; no CI"
+}
