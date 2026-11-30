@@ -10,7 +10,7 @@ from pathlib import Path
 KERNEL = Path(__file__).with_name("check_pnp_mixed_source_certificate_20261129.js")
 
 
-def mixed_original(F, n, cap, proposed=None, seconds=5):
+def mixed_original(F, n, cap, proposed=None, seconds=5, compact=False):
     if not isinstance(n, int) or n < 0 or any(
         not isinstance(l, int) or not 1 <= abs(l) <= n for c in F for l in c
     ):
@@ -28,10 +28,10 @@ def mixed_original(F, n, cap, proposed=None, seconds=5):
         return json.loads(p.stdout)
     a = 2*cap//3
     obj = dict(n=n, F=F, cap=a)
-    if proposed is not None:
+    if proposed is not None and not compact:
         obj["rows"] = [dict(ids=[i+1 for i in ids], b=b) for ids,b in proposed]
     try:
-        q = call("--solve", obj)
+        q = call("--solve-compact" if compact else "--solve", obj)
         used = q.get("work")
         if not isinstance(used, int) or not 0 <= used <= a:
             return unknown("invalid producer accounting")
@@ -43,14 +43,14 @@ def mixed_original(F, n, cap, proposed=None, seconds=5):
             if not all(any(w[abs(l)-1] == int(l > 0) for l in c) for c in F):
                 return unknown("original witness rejected")
             return dict(status="WITNESS", route="mixed_source", witness=w,
-                        used=used, stats=q["stats"])
+                        used=used, stats=q["stats"], compression=q.get("compression"))
         if q["status"] != "EMPTY":
             return unknown("producer refusal")
         r = call("--verify", dict(n=n,F=F,cap=cap-a,receipt=q["receipt"]))
         if r["status"] != "VERIFIED" or not isinstance(r["work"],int) or not 0 <= r["work"] <= cap-a:
             return unknown("replay refused")
         return dict(status="EMPTY", route="mixed_source", receipt=q["receipt"],
-                    used=used+r["work"], stats=q["stats"], replay=r)
+                    used=used+r["work"], stats=q["stats"], replay=r, compression=q.get("compression"))
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
         return unknown("process or receipt failure")
 

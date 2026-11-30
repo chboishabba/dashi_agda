@@ -9,9 +9,9 @@ function clauses(ids,b){return seq(1<<ids.length).filter(x=>par(BigInt(x))!==b).
 function row(r){return [r.ids.reduce((a,i)=>a|bit(i),0n),r.b]}
 function extract(F,B){let D=new Set(F.map(key)),S=new Map(),R=[];for(let c of F){let ids=[...new Set(c.map(Math.abs))].sort((a,b)=>a-b);if(ids.length===c.length&&ids.length&&ids.length<=4)S.set(ids.join(","),ids)}for(let ids of S.values())for(let b of [0,1]){B.pay(1+(1<<ids.length)*(ids.length+1));if(clauses(ids,b).every(c=>D.has(key(c))))R.push({ids,b})}return R}
 function checkRows(n,F,R,B){let D=new Set(F.map(key));return Array.isArray(R)&&R.every(r=>{if(!r||!Array.isArray(r.ids)||r.ids.length<1||r.ids.length>4||r.ids.some((i,j)=>!Number.isSafeInteger(i)||i<1||i>n||j>0&&i<=r.ids[j-1])||![0,1].includes(r.b))return false;B.pay(1+(1<<r.ids.length)*(1+r.ids.length));return clauses(r.ids,r.b).every(c=>D.has(key(c)))})}
-function basis(n,R,B){let M=new Map(),bad=null;for(let j=0;j<R.length;j++){let [a,b]=R[j],p=1n<<BigInt(j);while(a){B.pay(n+R.length+1);let k=a.toString(2).length;if(!M.has(k)){M.set(k,[a,b,p]);break}let [u,v,w]=M.get(k);a^=u;b^=v;p^=w}if(!a&&b){bad=p;break}}
+function basis(n,R,B,record=false){let M=new Map(),bad=null,chosen=[];for(let j=0;j<R.length;j++){let [a,b]=R[j],p=1n<<BigInt(j);while(a){B.pay(n+R.length+1);let k=a.toString(2).length;if(!M.has(k)){M.set(k,[a,b,p]);if(record){B.pay();chosen.push(j)}break}let [u,v,w]=M.get(k);a^=u;b^=v;p^=w}if(!a&&b){bad=p;if(record){B.pay();chosen.push(j)}break}}
 function query(a){let b=0,p=0n;while(a){B.pay(1);let k=a.toString(2).length;if(!M.has(k))return null;B.pay(n+R.length+1);let [u,v,w]=M.get(k);a^=u;b^=v;p^=w}return [b,p]}
-function model(){let x=0n;for(let [k,[a,b]] of [...M].sort((a,b)=>a[0]-b[0])){B.pay(n+1);if(par(a&x)!==b)x|=bit(k)}return x}return {bad,query,model}}
+function model(){let x=0n;for(let [k,[a,b]] of [...M].sort((a,b)=>a[0]-b[0])){B.pay(n+1);if(par(a&x)!==b)x|=bit(k)}return x}return {bad,query,model,chosen}}
 function rup(F,c,B){let M=new Map();function set(l){let i=Math.abs(l),b=l>0;if(M.has(i))return M.get(i)===b;M.set(i,b);return true}for(let l of c)if(!set(-l))return true;while(true){let changed=false;for(let d of F){B.pay(1+d.length);if(d.some(l=>M.get(Math.abs(l))===(l>0)))continue;let U=d.filter(l=>!M.has(Math.abs(l)));if(!U.length)return true;if(U.length===1){if(!set(U[0]))return true;changed=true}}if(!changed)return false}}
 function verify(n,input,P,B){
 try{let F=source(n,input,B);if(!P||!Array.isArray(P.rup)||!Array.isArray(P.rows))return false;
@@ -51,10 +51,30 @@ ck(branch!==null,"missing residual");let a=bit(Math.abs(branch[0]));stats.splits
 let z=go(R0.map(row),0);if(z.witness!==undefined){ck(audit(BigInt(z.witness)));return {status:"WITNESS",witness:z.witness,stats,work:cap-B.left}}
 let receipt={rows:R0,rup:[],tree:z.proof};stage="replay";let bytes=JSON.stringify(receipt).length;B.pay(bytes);let before=B.left;ck(verify(n,input,receipt,B),"proof replay");return {status:"EMPTY",receipt,stats,work:cap-B.left,replayWork:before-B.left,bytes}
 }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",stage,reason:e.message,stats,work:cap-B.left};throw e}}
+
+// Keep a source-indexed independent set of extracted parity rows. The
+// complete original CNF is still passed to solve and verify. For an
+// inconsistent system retain the first contradictory row as well.
+function compactSolve(n,input,cap){
+  const B=new Work(cap);let extracted=0,retained=0;
+  try{
+    const F=source(n,input,B),R=extract(F,B);extracted=R.length;
+    const M=basis(n,R.map(row),B,true);
+    const P=M.chosen.map(j=>R[j]);retained=P.length;
+    B.pay(1+retained);
+    const discovery=cap-B.left,q=solve(n,input,B.left,P);
+    return {...q,work:discovery+q.work,compression:{extracted,retained,discovery}};
+  }catch(e){
+    if(e instanceof Refusal||e instanceof RangeError)
+      return {status:"UNKNOWN",stage:"compact_discovery",reason:e.message,work:cap-B.left,compression:{extracted,retained,discovery:cap-B.left}};
+    throw e;
+  }
+}
+
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([N>>i&1?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {solve,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {solve,compactSolve,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -83,10 +103,11 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--solve"||process.argv[2]==="--verify"){
+  if(process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--verify"){
    const q=JSON.parse(require("fs").readFileSync(0,"utf8")),K=module.exports;
    if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
    if(process.argv[2]==="--solve")console.log(JSON.stringify(K.solve(q.n,q.F,q.cap,q.rows===undefined?null:q.rows)));
+   else if(process.argv[2]==="--solve-compact"){if(q.rows!==undefined)throw Error("compact path extracts its own source rows");console.log(JSON.stringify(K.compactSolve(q.n,q.F,q.cap)))}
    else {let B=new K.Work(q.cap);try{console.log(JSON.stringify({status:K.verify(q.n,q.F,q.receipt,B)?"VERIFIED":"REJECTED",work:q.cap-B.left}))}catch(e){if(!(e instanceof K.Refusal))throw e;console.log(JSON.stringify({status:"UNKNOWN",work:q.cap-B.left}))}}
   }else console.log(JSON.stringify(mixedCampaign(),null,2));
  }

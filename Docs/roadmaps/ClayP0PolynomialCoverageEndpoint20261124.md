@@ -1,4 +1,8 @@
 
+## Live Section79 intrinsic rank versus coordinate treewidth — 2026-12-01
+
+[Exact random coordinate-separator admission obstruction, high-width nonlinear original-CNF bypass, compressed row provenance and bounded-state MCSP milestone](PNPSection79IntrinsicWidthSourceRank20261201.md). Original primal clique width >=n-3 but exact 3-coordinate quotient. Actual existing mixed kernel 35/36 -> compact 36/36, 160 additional small truth comparisons, 18+18 replays; original CNF retained. At n67 2016->64 consistent rows, prior cap refusal now verified witness. Opt-in dispatcher source-written, JS campaign executed in connector runtime, no native/CI. No universal coverage or MCSP exponent advance. All thirteen contracts OPEN.
+
 ## Live Section78 global census vs conditional collective contraction — 2026-12-01
 
 [Exact raw forest census, source-derived disjoint-interior batch, conditional signed marginal and native gluing](PNPSection78ConditionalBlockContraction20261201.md). Raw 4.26n original cohort 0/96 positive; independent density grid 72/240 positive; raw/rank comparison100 PASS. Actual adaptive signed local reopening with common retained boundary works on connected nonlinear negative-root family through 257 variables, 255 block receipts, 16 reopens, five source-discovered batches; 0/96 random sources admit this bounded separator. No global certificate guarantee, no MCSP exponent advance. Lean #119 ac47e084a3f4d73223313333c679127ccab5ccfd extends existing conditional-autarky gluing, native pending. No CI, all thirteen contracts OPEN.
