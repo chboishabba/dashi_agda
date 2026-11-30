@@ -112,7 +112,8 @@ localLedger a b with Block.wrapWitness a b
 ... | Block.noWrap eq = ledger 0 2
   (trans (+-identityʳ (Block.code a + Block.code b)) eq)
 ... | Block.positiveWrap eq = ledger 0 7
-  (trans (+-identityʳ (Block.code a + Block.code b)) eq)
+  (trans (+-identityʳ (Block.code a + Block.code b))
+    (trans eq (+-assoc (Block.code (Lab.add5 a b)) 2 5)))
 
 massAt debitAt creditAt : Edge → Nat
 massAt (leafEdge p a) = Block.code a
@@ -156,8 +157,7 @@ combineBalance ml mr dl dr cl cr a b z d c l r e =
 treeBalance : ∀ p t →
   sumEdges massAt (edges p t) + sumEdges debitAt (edges p t) ≡
   Block.code (root t) + sumEdges creditAt (edges p t)
-treeBalance p (leaf a)
-  rewrite +-identityʳ (Block.code a) = +-identityʳ (Block.code a)
+treeBalance p (leaf a) = +-identityʳ (Block.code a + 0)
 treeBalance p (join l r)
   rewrite sumAppend massAt (edges (left ∷ p) l) (edges (right ∷ p) r)
         | sumAppend debitAt (edges (left ∷ p) l) (edges (right ∷ p) r)
