@@ -13,3 +13,4 @@ import DASHI.Crypto.ShorProgram
 import DASHI.Moonshine.JInvariantRiemannObserverResidualSufficiencyBidiExact
 
 import DASHI.Crypto.ModularSignedBlockResidualExact
+import DASHI.Crypto.ModularWrapHyperfabricExact
