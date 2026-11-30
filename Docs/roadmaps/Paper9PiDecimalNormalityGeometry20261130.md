@@ -1109,3 +1109,22 @@ No kernel acceptance; direct source checkout from this execution
 container unavailable (DNS failure). The 414-run matched campaign
 is not executed here. Remaining primary gate is actual native
 proof replay, not another receipt schema or arithmetic algorithm.
+
+
+### Concrete original-carrier batch acceptance target
+
+Committed literal GMP native 16-digit receipt
+Docs/support/reference/Paper9NativeBatch16.receipt (blob
+6a34d216c058dc39a4ffa7fd9ab898c3642fcc74) and the actual generated
+DASHI/Foundations/BishopPiDecimalNativeBatchAcceptanceExact.agda
+(blob afa16349b1b768eabe79baed296a2e242bd9a398). This is a real
+finite original receipt, not an abstract family argument. The
+locally compiled adapter admitted on its first attempt (cutoff 3,
+root bits 118). Independent replay checked floors at 0,1,8,16
+and generated proof bodies; kernel not run. The native module is
+the next finite entry point after the existing OriginalGlobal
+acceptance cone, sharing all original analytic identity imports.
+If proof replay fails, repair the earliest real dependency rather
+than declaring receipt acceptance. No extra normality theorem or
+new analytic premise used here. P0 and normality gates unchanged
+beyond completing this concrete proof-input weld.
