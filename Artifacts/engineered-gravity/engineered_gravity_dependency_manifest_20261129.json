@@ -1185,6 +1185,20 @@
       "physical_paid": false,
       "scope": "Static original all-parity block principal symbol and normalized stiffness; weighted derivative-only gradient Garding candidate; rank-three material levelset normal chart; rank-ten common-gauge metric derivative transmission; conditional distributional Ward/subsidiary. Full lower terms, coupled evolution and trace attainment open.",
       "source_equation": "A(n)=2[Ktilde-c(I-nn^T)]; E_A=w(div P_hat_A-W_hat_,A)+B_A; B_A=w_B A^B_mu P_hat_A^mu-w_A W_hat; [C_a]=[gamma_na,n]; [C_n]=([gamma_nn,n]-tr_h[gamma_ab,n])/2"
+    },
+    "w11_7_triadic_trace_6plus4": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_all_parity_principal_transmission.py",
+      "source_git_blob_sha1": "ac6125f9874d685518f3b75070e853affcb6b229",
+      "checker": "scripts/check_tov_triadic_trace_6plus4.py",
+      "checker_git_blob_sha1": "318861e8983df3e9815d5fd81e15cd5d16ae8dd0",
+      "physical_paid": false,
+      "scope": "Exact rational three-dimensional canonical inverse / Q3 finite residual; four-dimensional harmonic trace reversal same-normal 6+4 chart; projective face/corner basis with twisted corner actor and inversion refusal. No analytic or physical promotion.",
+      "source_equation": "J_h^2=3 J_h; S_n-T_3^-1=3^n J_h/2; (R_4 H)_ab=B-h C_n; det chart=-1; |det face|=|det corner|=16"
     }
   },
   "source_action_reconciliation": {

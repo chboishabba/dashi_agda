@@ -572,5 +572,13 @@
       "original F8/G3/G4 and physical source/receiver realization; formal/native/continuum/physical acceptance"
     ],
     "physical_paid": false
+  },
+  "w11_7_triadic_crosswalk": {
+    "reference_head": "437ca20e8a0bc1ec492b1b35870d1894af184363",
+    "checker": "scripts/check_tov_triadic_trace_6plus4.py",
+    "checker_git_blob_sha1": "318861e8983df3e9815d5fd81e15cd5d16ae8dd0",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "scope": "Exact algebraic coordinate weld only; previous W11.8/9 PDE obligations remain",
+    "physical_paid": false
   }
 }
