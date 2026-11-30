@@ -956,3 +956,30 @@ Also corrected a duplicated open import in SourceCylinder and
 qualified original PositiveSum.numeratorPred projection.
 Native proof bodies uncompiled; no CI. Main normality estimate
 remains open, not implied by constructive receipt totality.
+
+
+### Literal moving-denominator orbit endpoint, full source BIDI
+
+PaddedReceipt and paddedFromApartness ensure root depth b>=L by
+monotonically moving the original clearing stage to k+L. This is
+independent of observation time, not a new precision assumption.
+Qualified PositiveSum projection in original dyadic source owner.
+
+BishopPiDecimalMovingOrbitEndpointExact now directly consumes
+receiptPeelQuotient: movingPrefix(t,j)=floor(5^j*a/(2^(b-j)*T))
+with actual raw lower numerator a and actual positive source sum
+numerator T. movingReadback holds for j<=b. movingCountReadback
+uses the original bounded sum congruence; countSameReal and
+massSameReal attach each count and entire actual Mathieu orbit
+mass to the certified Bishop real through the existing shadowCount.
+errorSameReal then identifies the full signed orbit residual,
+including zero and repeated words. MovingOrbitNormal is precisely
+the all-fixed-depth arithmetic estimate on these source receipts,
+and forward/backward transport in both directions. actualEndpoint
+composes constructive decimal apartness -> padded total source
+receipt -> actual moving orbit estimate -> PiDecimalNormal.
+Source-written, no kernel acceptance. This makes the remaining
+analytic target source-specific (not abstract orbit statistics).
+Only the constructive apartness witness and actual moving-orbit
+sublinear estimate remain as mathematical inputs to this endpoint,
+in addition to proof validation. Neither supplied here.

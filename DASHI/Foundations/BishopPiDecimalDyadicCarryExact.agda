@@ -101,31 +101,31 @@ peelRemainder (suc j) k a d =
 -- Actual raw Chudnovsky lower denominator is 2^b*num(high).
 -- No assumption about the valuation of the reduced numerator.
 sourceDyadicDepth : ∀ b sp hi → A.scale b ≡ suc sp →
-  C.lowerDPred sp hi ≡ dyadicDen b (CH.numeratorPred hi)
+  C.lowerDPred sp hi ≡ dyadicDen b (CH.PositiveSum.numeratorPred hi)
 sourceDyadicDepth b sp hi se = NP.suc-injective
   (trans (C.lowerDIsActual sp hi)
     (trans (cong (λ x → x * CH.num hi) (sym se))
-      (sym (dyadicDenValue b (CH.numeratorPred hi)))))
+      (sym (dyadicDenValue b (CH.PositiveSum.numeratorPred hi)))))
 
 receiptPeelQuotient : ∀ j k sp r x y →
   A.scale (j + k) ≡ suc sp →
   C.receiptPrefix sp r x y j ≡
   C.quot (fiveScale j (C.lowerA r (A.highBackend x y)))
-    (dyadicDen k (CH.numeratorPred (A.highBackend x y)))
+    (dyadicDen k (CH.PositiveSum.numeratorPred (A.highBackend x y)))
 receiptPeelQuotient j k sp r x y se =
   trans (cong (C.quot (C.scaleNumerator (C.lowerA r (A.highBackend x y)) j))
     (sourceDyadicDepth (j + k) sp (A.highBackend x y) se))
     (peelQuotient j k (C.lowerA r (A.highBackend x y))
-      (CH.numeratorPred (A.highBackend x y)))
+      (CH.PositiveSum.numeratorPred (A.highBackend x y)))
 
 receiptPeelRemainder : ∀ j k sp r x y →
   A.scale (j + k) ≡ suc sp →
   C.residual (C.lowerA r (A.highBackend x y))
     (C.lowerDPred sp (A.highBackend x y)) j ≡
   twoScale j (C.rem (fiveScale j (C.lowerA r (A.highBackend x y)))
-    (dyadicDen k (CH.numeratorPred (A.highBackend x y))))
+    (dyadicDen k (CH.PositiveSum.numeratorPred (A.highBackend x y))))
 receiptPeelRemainder j k sp r x y se =
   trans (cong (C.rem (C.scaleNumerator (C.lowerA r (A.highBackend x y)) j))
     (sourceDyadicDepth (j + k) sp (A.highBackend x y) se))
     (peelRemainder j k (C.lowerA r (A.highBackend x y))
-      (CH.numeratorPred (A.highBackend x y)))
+      (CH.PositiveSum.numeratorPred (A.highBackend x y)))

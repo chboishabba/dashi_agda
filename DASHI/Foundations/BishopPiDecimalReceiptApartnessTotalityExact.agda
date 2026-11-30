@@ -201,3 +201,20 @@ terminationFromApartness apart L with allAvoid apart L (4 * (10 ^ L))
 
 receiptsFromApartness : DecimalApartness → ∀ L → S.DeepReceipt L
 receiptsFromApartness apart = P.totalFromTermination (terminationFromApartness apart)
+
+
+-- Observation horizon and root precision remain independent. Increase
+-- the original stage to at least L before reading any boundary.
+PaddedReceipt : Nat → Set
+PaddedReceipt L = Σ (S.DeepReceipt L) (λ t → L ≤ S.DeepReceipt.b t)
+
+paddedFromApartness : DecimalApartness → ∀ L → PaddedReceipt L
+paddedFromApartness apart L with allAvoid apart L (4 * (10 ^ L))
+... | k , clear with avoidLater (boundary L (suc (prefixAt L (k + L))))
+  k (k + L) (NP.m≤m+n k L)
+  (clear (suc (prefixAt L (k + L))) (candidateBound L (k + L)))
+... | inj₁ lo = ⊥-elim
+  (QP.<-irrefl QP.≃-refl (QP.<-trans lo (floorUpper L (k + L))))
+... | inj₂ hi =
+  P.receipt L (nAt (k + L)) (bAt (k + L)) (upperToGood L (k + L) hi) ,
+  NP.≤-trans (NP.m≤n+m L k) (NP.m≤m+n (k + L) 2)
