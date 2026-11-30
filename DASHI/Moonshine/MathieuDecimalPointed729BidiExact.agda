@@ -7,7 +7,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Fin.Base using (Fin; punchIn; punchOut)
 import Data.Fin.Properties as FP
 open import Data.Product using (_×_; _,_)
-open import Relation.Binary.PropositionalEquality using (_≢_; cong; sym; trans)
+open import Relation.Binary.PropositionalEquality using (_≢_; cong; cong₂; sym; trans)
 import DASHI.Foundations.Base369PointedAppraisalFibreExact as P
 import DASHI.Moonshine.MathieuStabilizerTowerExact as M
 import DASHI.Biology.IITJFineD4S3MixedCharacterExact as C
@@ -68,10 +68,22 @@ decodeThird a b c ab ac bc =
 encodeDecode : ∀ x →
   encode (first x) (second x) (third x)
     (firstSecond x) (firstThird x) (secondThird x) ≡ x
-encodeDecode (P.noncentralFineAddress k a b)
-  rewrite FP.punchOut-punchIn a {j = b}
-        | FP.punchOut-punchIn a {j = punchIn b k}
-        | FP.punchOut-punchIn b {j = k} = refl
+encodeDecode x@(P.noncentralFineAddress k a b) =
+  let
+    y = encode (first x) (second x) (third x)
+      (firstSecond x) (firstThird x) (secondThird x)
+    beq : P.secondaryPosition y ≡ b
+    beq = FP.punchIn-injective a (P.secondaryPosition y) b
+      (decodeSecond (first x) (second x) (third x)
+        (firstSecond x) (firstThird x) (secondThird x))
+    ceq : punchIn (P.secondaryPosition y) (P.noncentralPosition y) ≡ punchIn b k
+    ceq = FP.punchIn-injective a _ _
+      (decodeThird (first x) (second x) (third x)
+        (firstSecond x) (firstThird x) (secondThird x))
+    keq : P.noncentralPosition y ≡ k
+    keq = FP.punchIn-injective b _ k
+      (trans (cong (λ z → punchIn z (P.noncentralPosition y)) (sym beq)) ceq)
+  in cong₂ (λ i j → P.noncentralFineAddress i a j) keq beq
 
 -- The shared centre is NOT identified with the 280 repeated words.
 -- Retain it as the original separate nine-sheet.

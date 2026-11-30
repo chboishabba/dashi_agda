@@ -673,3 +673,5 @@ as native source words; typed orbit-mass disintegration and joint
 empirical discrepancy transport; distinguish Q8 from D4 and preserve
 all zero/repeat residuals. Total receipt family and source-specific
 asymptotic cancellation remain unpaid.
+
+Codec proof hardening: encodeDecode now reconstructs the two relative indices by punchIn-injectivity from decodeSecond/decodeThird, avoiding dependence on the particular inequality proof used by punchOut. Still source-written, kernel pending.
