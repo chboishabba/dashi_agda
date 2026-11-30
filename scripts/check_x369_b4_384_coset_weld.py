@@ -15,6 +15,30 @@ def coset_representatives(group,key):
     for g in sorted(group):result.setdefault(key(g),g)
     return result
 
+def cyclic_native_codec():
+    """Re-index the *same* B4 regular action by 128 free R orbits.
+    The old coset site projection is NOT retained by this new codec.
+    Native rotate3 is pullback from phase c+1; choose R^{-c}g0 for
+    a left-regular action by R (pullback through R^{-1}).
+    """
+    R=((0,1,0,0),(0,0,1,0),(1,0,0,0),(0,0,0,1))
+    Ri=mul(R,R)
+    unseen=set(B4);encode={}
+    for orbit in range(128):
+        g=min(unseen)
+        for c in range(3):
+            encode[(orbit//8,orbit%8,c)]=g
+            unseen.remove(g);g=mul(Ri,g)
+    assert not unseen
+    decode={g:i for i,g in encode.items()}
+    assert len(decode)==384
+    for i,g in encode.items():
+        assert decode[g]==i and encode[decode[g]]==g
+        assert decode[mul(Ri,g)]==(i[0],i[1],(i[2]+1)%3)
+    # The entire left-regular B4 action transports to the neural labels,
+    # but only this selected C3 generator is identified with rotate3.
+    return encode,decode,R
+
 def audit():
     # W(B3) fixes e4; D4h inside W(B3) preserves the unoriented e3 axis.
     site=coset_representatives(B4,lambda g:image(g,3))
@@ -51,9 +75,12 @@ def audit():
         for i,x in encode.items():
             assert decode[mul(g,mul(h,x))]==decode[mul(mul(g,h),x)]
             checks+=1
+    orbit_encode,orbit_decode,R=cyclic_native_codec()
     return dict(labels=len(encode),both_inverse_checks=2*len(encode),
+        native_cyclic_codec_roundtrips=2*len(orbit_encode),native_cyclic_intertwiner_checks=len(orbit_decode),
+        selected_order3_native_lane_action_identified=True,old_coset_site_projection_retained=False,
         composition_checks=checks,order3_fixed_site_labels=fixed_sites,
         order3_moved_site_labels=384-fixed_sites,C3_squared_subgroup=False,
-        native_lane_action_identified=False)
+        old_coset_native_lane_action_identified=False)
 
 if __name__=="__main__":print(audit())
