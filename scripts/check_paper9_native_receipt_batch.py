@@ -58,9 +58,13 @@ def main():
                 prefix_checks += 1
             if d <= 100:
                 source = bridge.agda_batch(doc, rows, "Paper9LocalBatch")
+                literal = bridge.agda_literal_batch(doc, rows, "Paper9LocalLiteral")
+                assert literal.count("deep : Literal.Cross") == 1
+                assert "SourceCarryExact" not in literal and "NormalityGeometryExact" not in literal
                 assert source.count("deep : Cylinder.DeepReceipt") == 1
                 for j in set(requested):
                     assert source.count(f"floor{j} :") == 1
+                    assert literal.count(f"floor{j} :") == 1
                     emitted += 1
             details.append(dict(depth=d, prefix_checks=len(rows)))
             if d == 100:

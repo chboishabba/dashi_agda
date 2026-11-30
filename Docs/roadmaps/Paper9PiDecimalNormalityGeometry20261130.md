@@ -1156,3 +1156,12 @@ replayed (literal prefix ratio, adjacent source, square-root sandwich,
 corners, digest and all 17 shallower depths). No Agda execution or
 measured kernel speedup. No CI. Candidate campaign still unexecuted;
 do not promote a performance result from source construction.
+
+The offline native receipt emitter now supports --literal-cross with
+--emit-agda: shared scale/root/prefix proofs and one deepest literal
+cross, explicit quotient tails for every distinct requested depth.
+Existing computed-carry mode remains unchanged. Acceptance test now
+also checks the direct generated source shape. These emitter changes
+are source-written; the older recorded bridge/test byte receipts
+remain tied to their original blobs. No new executable test or
+kernel result claimed for the modified emitter in this entry.

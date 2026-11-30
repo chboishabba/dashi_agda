@@ -139,16 +139,74 @@ floor{j} = subst (λ v → Normal.Floor.Bucket (Normal.decimalScale {j}) (Z.+_ v
     return out
 
 
+def agda_literal_batch(doc, rows, module):
+    """Generate the direct literal-cross P0 proof lane.
+
+    The deepest pair of integer cross witnesses is shared. Each
+    shallower proof supplies its Euclidean tail as a literal; no
+    native quotient reduction or normality imports are necessary.
+    """
+    declarations = original.agda_source(doc, module).split("receiptFloor :", 1)[0]
+    declarations = declarations.replace("using (Nat; suc; _*_)", "using (Nat; suc; _+_; _*_)")
+    declarations = declarations.replace("open import Data.Nat.Base using (_^_)",
+        "open import Data.Nat.Base using (_^_; _≤_; _<_)")
+    declarations = declarations.replace("import Data.Nat.Properties as NP",
+        "open import Agda.Builtin.Equality using (_≡_)\nimport Data.Nat.Properties as NP")
+    declarations = declarations.replace("-- Original backend prefix coordinates",
+        "import DASHI.Foundations.BishopChudnovskyLiteralBatchCrossExact as Literal\n\n-- Original backend prefix coordinates")
+    d = doc["digits"]
+    x = int(doc["floor"], 16)
+    out = declarations + f"""scaleEq : Adapt.scale bits ≡ suc sp
+scaleEq = from-yes (Adapt.scale bits NP.≟ suc sp)
+
+rootLo : r * r ≤ Adapt.target bits
+rootLo = from-yes ((r * r) NP.≤? Adapt.target bits)
+
+rootHi : Adapt.target bits < suc r * suc r
+rootHi = from-yes (suc (Adapt.target bits) NP.≤? (suc r * suc r))
+
+-- Original deepest literal; check the two raw cross inequalities.
+-- The existing positive source and root witnesses are shared.
+deep : Literal.Cross sp r left right (10 ^ {d}) {x}
+deep = Literal.cross
+  (from-yes ({x} * Literal.denominator sp (Adapt.highBackend left right)
+    NP.≤? (10 ^ {d}) * Literal.numerator r (Adapt.highBackend left right)))
+  (from-yes ((10 ^ {d}) * Literal.numerator (suc r) (Adapt.lowBackend left right)
+    NP.<? {x+1} * Literal.denominator sp (Adapt.lowBackend left right)))
+
+"""
+    seen = set()
+    for row in rows:
+        j = row["depth"]
+        if j in seen:
+            continue
+        seen.add(j)
+        k, p = d-j, int(row["floor"])
+        tail = x-p*10**k
+        original.require(0 <= tail < 10**k, "literal quotient tail")
+        out += f"""floor{j} : Accept.G.Decimal.Bucket (Literal.scale (10 ^ {j})) (Z.+_ {p})
+floor{j} = Literal.bucket index bits sp r left right {j} {p}
+  scaleEq rootLo rootHi prefixLeft prefixRight
+  (Literal.coarsen sp r left right {j} {k} {x} {p} {tail}
+    (from-yes ({x} NP.≟ {tail} + {p} * (10 ^ {k})))
+    (from-yes ({tail} NP.<? (10 ^ {k}))) deep)
+
+"""
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("receipt", type=Path)
     ap.add_argument("--depths", type=int, nargs="+")
     ap.add_argument("--emit-agda", type=Path)
+    ap.add_argument("--literal-cross", action="store_true", help="emit direct literal-cross P0 proof lane")
     a = ap.parse_args()
     doc = parse_native(a.receipt.read_text())
     rows = prefixes(doc, a.depths if a.depths is not None else [doc["digits"]])
     if a.emit_agda:
-        a.emit_agda.write_text(agda_batch(doc, rows, a.emit_agda.stem), encoding="utf-8")
+        emit = agda_literal_batch if a.literal_cross else agda_batch
+        a.emit_agda.write_text(emit(doc, rows, a.emit_agda.stem), encoding="utf-8")
     print(json.dumps(dict(schema="paper9-native-batch-replay-v1", source_depth=doc["digits"],
                           prefixes=rows, integer_replay=True, kernel_checked=False)))
 
