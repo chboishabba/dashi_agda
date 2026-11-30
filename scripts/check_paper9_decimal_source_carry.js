@@ -1,6 +1,6 @@
 // Actual original Chudnovsky P,Q,T source; finite exact integer audit only.
 // Independent Machin bracket checks are in check_paper9_decimal_normality_geometry.py.
-function run() {
+function run(observe = null) {
  const A=13591409n,B=545140134n,C=640320n**3n,K=426880n;
  const abs=x=>x<0n?-x:x;
  const gcd=(a,b)=>{a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b]}return a};
@@ -51,6 +51,7 @@ function run() {
       digits+=String(c);carries++;coarsen++;
    }
    assert(p===z.P,"final prefix");
+   if(observe)observe(L,digits);
    let [v2,t]=valuation(d,2n),[v5,unit]=valuation(t,5n);
    let defect=[];
    for(let m=1;m<=3;m++){
@@ -95,4 +96,5 @@ function run() {
  assert(orbit.join("")==="090909090909","periodic control");
  return {carries,coarsen,cross,windows,dyadic,cylinderChecks,signedCells,pointwiseCells,zeroControls,rows,normalityProved:false};
 }
-if(typeof console!=="undefined")console.log(JSON.stringify(run()));
+if(typeof module!=="undefined" && module.exports)module.exports=run;
+if(typeof console!=="undefined" && (typeof require==="undefined" || require.main===module))console.log(JSON.stringify(run()));

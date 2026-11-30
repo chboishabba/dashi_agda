@@ -675,3 +675,76 @@ all zero/repeat residuals. Total receipt family and source-specific
 asymptotic cancellation remain unpaid.
 
 Codec proof hardening: encodeDecode now reconstructs the two relative indices by punchIn-injectivity from decodeSecond/decodeThird, avoiding dependence on the particular inequality proof used by punchOut. Still source-written, kernel pending.
+
+
+### 30 November — common-action max-cut, signed reflection and actual orbit residual
+
+Audited master and original active donors: #1250 ea91ece642f7970ca6ae1430091213219e9e71c1
+(actual signed 90/729, source character boundaries); #1098
+5ba7d10adcc03a3368a5eca8e07f729975732823 (ATLAS D4 E⊕E and mixed
+eight twist); #1148 c432cff923d9e7f38cb437d551ecac348f04cb66 (actual
+centre gauge and D4×valueS3 character); #1291
+c68b44f37c89b54d9ba0b5ef18ab4753c7dd5f04 (indexed retained sign/zero).
+#1217 head 09166d57a3cb13b6e298d53bc56b55bbb4601402 recorded, not
+exhaustively audited. Existing FiniteQuaternionDoubleCover, actual
+HeisenbergCentralExtension.negX6 and chosenNinePlane reused.
+No duplicate ambient character or carrier. Classical signed orbit
+projection and elementary C2 linear algebra; original authorship
+and Leech/Barraclough-Wilson sources as previous entries.
+
+Constructive common C2-action: take the ORIGINAL A1 isotypic,
+value-C3 invariant sector, i.e. 355 trivial plus 356 sign, not the
+711 copies of the two-dimensional standard representation. Gauge
+centre to zero using original relativeGauge. On F3^8, project
+spatial D4 by rotations +1, mirrors -1. Admit an orbit iff its
+stabilizer lies in the character kernel. Signed orbit vectors
+give a basis, since different supports are disjoint and omitted
+orbits force zero. The exact census is 711 admitted, 243 rejected;
+negation acts as 348 signed pairs, 7 positive fixed, 8 negative
+fixed. Original X6 additive negation fixes precisely zero; its
+original central nine-plane has 4 pairs + 1 fixed positive,
+outer720 has 360 free pairs. Thus (711+central9) has 352 paired
+orbits plus 8 positive and 8 negative fixed basis vectors. Pair
+these fixed signs via (a,b)->(a+b,a-b), twice inverse same; invert
+over Q. This gives 360 regular C2 blocks, and outer720 another
+360. Actual Mathieu left action of the unique Q8 central
+involution on H (order720) is free, so match the 360 target pairs
+in each copy. Explicit sparse integer F,B with BF=FB=2I and
+both equivariances checked on every 1440 basis vector. This is
+a genuine chosen C2 linear intertwiner, not a signed set bijection
+on fixed points, not the full original D4, S3 or Monster module.
+Native block inverse and plane preservation source-written in
+MathieuSignedReflectionNineDefectExact. Native full basis census
+and indexed matching still need proof-producing enumeration.
+A strict stronger-action obstruction: any extension preserving
+the literal 711 C3-fixed sector has >=711 fixed dimensions,
+but two regular H modules restricted to a nonidentity order-3
+subgroup have 480 fixed dimensions. Thus no such C3-equivariant
+extension, even before D4/Q8 compatibility. A changed phase
+carrier would need explicit new action; do not erase this obstruction.
+
+Actual decimal orbit residual: full H simultaneous relabeling
+partitions depths 1..5 into 1,2,5,21,153 orbits.
+At each orbit size k and total C, k(Bc-N)=B(kc-C)+(BC-kN).
+Native group-completion identity in BishopPiDecimalOrbitResidualExact;
+independent diagnostic consumes actual Chudnovsky carry producer via
+optional observation callback, no duplicated pi arithmetic.
+Both within-orbit and between-orbit error need o(N); either alone
+fails (explicit controls). All fixed depths, not merely distinct
+triples, remain required. For m>=4 equality pattern alone is
+insufficient; full action orbit retained. Actual source horizon
+diagnostics are finite, not quantitative convergence.
+Executed receipt: {"basis":711,"discardedOrbits":243,"finePairs":348,"finePlus":7,"fineMinus":8,"orbitChecks":50868,"planePairs":4,"outerPairs":360,"pairedFixed":8,"inverseChecks":2880,"intertwineChecks":2880,"c3FixedSourceLower":711,"c3FixedTarget":480,"orbitCounts":[1,2,5,21,153],"orbitCells":888880,"controls":8,"sourceCarry":8160,"orbitRows":[{"L":4096,"m":1,"N":4096,"maxWithin":376,"maxBetween":0,"maxD":376},{"L":4096,"m":2,"N":4095,"maxWithin":1589,"maxBetween":3550,"maxD":1805},{"L":4096,"m":3,"N":4094,"maxWithin":5630,"maxBetween":62320,"maxD":7906},{"L":4096,"m":4,"N":4093,"maxWithin":2608,"maxBetween":363040,"maxD":35907},{"L":4096,"m":5,"N":4092,"maxWithin":2134,"maxBetween":1653760,"maxD":295908}],"normalityProved":false}.
+Full per-horizon output reproduced by committed script scripts/check_paper9_mathieu_signed_reflection_weld.js.
+No CI or Agda kernel execution.
+
+Gate register: paid finite C2 linear weld (executed exact sparse
+map; native block source); stronger unchanged C3 extension refuted.
+Open native proof of source signed orbit basis and enumerator
+matching, native full H orbit partition/count transport, native
+norm estimate if needed, total original Bishop receipt producer
+(irrationality/apartness), and the substantive pi-specific joint
+orbit asymptotic estimate. 355/113 remains a research lead, not
+derived from common C2 action. Full Monster source family selection
+and same-action Heisenberg intertwiner remain their own #1250/#1098
+gates, not prerequisites for finite decimal normality route.
