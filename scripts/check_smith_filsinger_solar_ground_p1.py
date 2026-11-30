@@ -38,22 +38,26 @@ def world(op,theta,G,source):
     assert abs(air)<1e-9 and abs(err)<1e-9 and min(ion,soil,load,ref)>=-1e-12
     assert np.linalg.norm(2*ya*ei-(ya*np.eye(2)+sheet)@es-hs)<1e-7
     return dict(incident=inc,reflected=ref,natural_net=inc-ref,ionosphere_heat=ion,soil_heat=soil,load=load,energy_residual=err,air_residual=air,ground_E=[abs(t) for t in eg],port_Z=[z.real,z.imag])
-rows=[]
-for f in (.005,.05):
- for lam in (100,1000,10000):
-  for sp in (3,5,20):
-   for sh in (0,5):
-    for sigma in (.001,.01,.1):
-     op=operator(f,lam,sp,sh,sigma);ya,*_=op;Z=op[-1];M=op[-2]
-     # Optimize real load direction on fixed resource rank-one homogenized surface port.
-     # Signed complex voltage and impedance retained. 181 angles, no global proof.
-     best=None
-     for theta in np.linspace(0,np.pi,181):
-      u=np.array([np.cos(theta),np.sin(theta)]);z=u@Z@u;G=1/abs(z);eg0=np.linalg.solve(M,[2*ya,0]);cap=abs(u@eg0)**2/(2*(abs(z)+z.real))
-      if best is None or cap>best[0]:best=(cap,theta,G,z,abs(u@eg0)**2/(4*z.real))
-     cap,theta,G,z,conjugate=best
-     worlds={label:world(op,theta,G*(1 if ctrl else .1),src) for label,ctrl,src in [('A',0,0),('B',1,0),('C',0,1),('D',1,1)]}
-     C=worlds['C'];D=worlds['D'];assert abs(D['load']-cap)<1e-10;assert worlds['A']['load']==worlds['B']['load']==0
-     rows.append(dict(f_Hz=f,lambda_km=lam,Pedersen_S=sp,Hall_S=sh,soil_S_m=sigma,theta_deg=theta*180/np.pi,G_opt_S=G,worlds=worlds,load_fraction=D['load']/D['incident'],delta_natural_fraction=(D['natural_net']-C['natural_net'])/D['incident'],incremental_control_budget_fraction=(D['load']-C['load'])/D['incident'],conjugate_match_fraction=conjugate/D['incident']))
-sel=[r for r in rows if r['f_Hz']==.005 and r['Pedersen_S']==5 and r['Hall_S']==5 and r['soil_S_m']==.01]
-print(json.dumps(dict(status='CONDITIONAL_LOADED_PLANAR_TRANSFER',cases=len(rows),worlds=4*len(rows),max_energy_residual=max(abs(w['energy_residual']) for r in rows for w in r['worlds'].values()),max_air_residual=max(abs(w['air_residual']) for r in rows for w in r['worlds'].values()),selected=sel,maximum=max(rows,key=lambda r:r['load_fraction']),minimum=min(rows,key=lambda r:r['load_fraction']),all_rows=rows,scope='Declared planar fixtures, not fitted to Lin et al.; infinite uniform sheet per-area normalization; ideal scalar upper admittance, homogeneous soil, no actual HF material mechanism or discrete antenna. A/B zero by construction. No physical extraction.'),indent=2))
+
+def main():
+    rows=[]
+    for f in (.005,.05):
+     for lam in (100,1000,10000):
+      for sp in (3,5,20):
+       for sh in (0,5):
+        for sigma in (.001,.01,.1):
+         op=operator(f,lam,sp,sh,sigma);ya,*_=op;Z=op[-1];M=op[-2]
+         # Optimize real load direction on fixed resource rank-one homogenized surface port.
+         # Signed complex voltage and impedance retained. 181 angles, no global proof.
+         best=None
+         for theta in np.linspace(0,np.pi,181):
+          u=np.array([np.cos(theta),np.sin(theta)]);z=u@Z@u;G=1/abs(z);eg0=np.linalg.solve(M,[2*ya,0]);cap=abs(u@eg0)**2/(2*(abs(z)+z.real))
+          if best is None or cap>best[0]:best=(cap,theta,G,z,abs(u@eg0)**2/(4*z.real))
+         cap,theta,G,z,conjugate=best
+         worlds={label:world(op,theta,G*(1 if ctrl else .1),src) for label,ctrl,src in [('A',0,0),('B',1,0),('C',0,1),('D',1,1)]}
+         C=worlds['C'];D=worlds['D'];assert abs(D['load']-cap)<1e-10;assert worlds['A']['load']==worlds['B']['load']==0
+         rows.append(dict(f_Hz=f,lambda_km=lam,Pedersen_S=sp,Hall_S=sh,soil_S_m=sigma,theta_deg=theta*180/np.pi,G_opt_S=G,worlds=worlds,load_fraction=D['load']/D['incident'],delta_natural_fraction=(D['natural_net']-C['natural_net'])/D['incident'],incremental_control_budget_fraction=(D['load']-C['load'])/D['incident'],conjugate_match_fraction=conjugate/D['incident']))
+    sel=[r for r in rows if r['f_Hz']==.005 and r['Pedersen_S']==5 and r['Hall_S']==5 and r['soil_S_m']==.01]
+    print(json.dumps(dict(status='CONDITIONAL_LOADED_PLANAR_TRANSFER',cases=len(rows),worlds=4*len(rows),max_energy_residual=max(abs(w['energy_residual']) for r in rows for w in r['worlds'].values()),max_air_residual=max(abs(w['air_residual']) for r in rows for w in r['worlds'].values()),selected=sel,maximum=max(rows,key=lambda r:r['load_fraction']),minimum=min(rows,key=lambda r:r['load_fraction']),all_rows=rows,scope='Declared planar fixtures, not fitted to Lin et al.; infinite uniform sheet per-area normalization; ideal scalar upper admittance, homogeneous soil, no actual HF material mechanism or discrete antenna. A/B zero by construction. No physical extraction.'),indent=2))
+
+if __name__=='__main__':main()
