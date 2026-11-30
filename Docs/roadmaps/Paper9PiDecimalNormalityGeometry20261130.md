@@ -367,3 +367,18 @@ Remaining native glue is the rational-order cross reflection into
 receiptBucket, the all-depth real bucket existence/uniqueness witness,
 and the actual signed asymptotic estimate. The finite upper cross
 coarsening is no longer a separate unimplemented algorithm.
+
+
+### Actual rational endpoint cylinder and bucket attachment
+
+Source-written BishopPiDecimalSourceCylinderExact: scaleShift,
+scaleDecompose, cylinderBound, scaleQuotient and windowReadback prove
+the numeric cylinder identity for the existing Normal.window on
+the actual source prefix (all a, positive D, j and m). No leading zero
+loss. lowerOrder/upperOrder reflect natural cross inequalities into
+the literal CH.endpoint; shallowBucket consumes the existing
+sameReal and adjacent backend ratio certificate plus a single deep
+strict upper cross. bucketUnique uses the existing Bishop natural
+embedding and real strict order; all-depth existence remains open.
+Native kernel acceptance pending, including elaboration of stdlib
+order/implicit proofs. Do not treat source-written as accepted.

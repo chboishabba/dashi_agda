@@ -1,0 +1,155 @@
+module DASHI.Foundations.BishopPiDecimalSourceCylinderExact where
+
+-- Source-written, kernel pending. Finite source cylinders on the actual
+-- rational endpoint; reuse the Paper 9 carry and Bishop floor owners.
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Data.Nat.Base using (_^_; _≤_; _<_; NonZero; z≤n; s≤s; ≢-nonZero⁻¹)
+open import Data.Nat.DivMod using (_%_; m%n<n; m/n*n≤m;
+  [m+kn]%n≡m%n; m<n⇒m%n≡m)
+import Data.Nat.Properties as NP
+open import Data.Nat.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
+open import Data.Product using (Σ; _,_; proj₁; proj₂)
+open import Relation.Nullary using (yes; no)
+open import Data.Empty using (⊥-elim)
+import Data.Integer.Base as Z
+import Data.Rational.Unnormalised as Q
+import DASHI.Foundations.BishopMachinArctanConstructionExact as Machin
+import Real as R
+import RealProperties as RP
+import DASHI.Foundations.BishopNatEmbeddingMonotoneExact as Embed
+import DASHI.Foundations.BishopChudnovskyRationalMidpointExact as CH
+import DASHI.Foundations.BishopChudnovskyAdaptiveDyadicWindowExact as A
+import DASHI.Foundations.BishopChudnovskyWindowNestingExact as W
+import DASHI.Foundations.BishopPiDecimalSourceCarryExact as C
+import DASHI.Foundations.BishopPiDecimalNormalityGeometryExact as N
+
+scaleShift : ∀ a j m →
+  C.scaleNumerator a (j + m) ≡ C.scaleNumerator (C.scaleNumerator a j) m
+scaleShift a j zero rewrite NP.+-identityʳ j = refl
+scaleShift a j (suc m) rewrite NP.+-suc j m =
+  cong (10 *_) (scaleShift a j m)
+
+scaleDecompose : ∀ a d m →
+  C.scaleNumerator a m ≡
+  C.scaleNumerator (C.rem a d) m + (C.quot a d * (10 ^ m)) * suc d
+scaleDecompose a d m =
+  trans (C.scaleNumeratorPower a m)
+    (trans (cong ((10 ^ m) *_) (C.decompose a d))
+      (trans
+        (solve 4 (λ b r q D → b :* (r :+ q :* D)
+          := b :* r :+ (q :* b) :* D) refl
+          (10 ^ m) (C.rem a d) (C.quot a d) (suc d))
+        (cong (λ v → v + (C.quot a d * (10 ^ m)) * suc d)
+          (sym (C.scaleNumeratorPower (C.rem a d) m)))))
+
+cylinder : Nat → Nat → Nat → Nat
+cylinder a d m = C.quot (C.scaleNumerator (C.rem a d) m) d
+
+cylinderBound : ∀ a d m → cylinder a d m < 10 ^ m
+cylinderBound a d m = NP.*-cancelʳ-< (suc d) (cylinder a d m) (10 ^ m)
+  (NP.≤-<-trans (m/n*n≤m (C.scaleNumerator (C.rem a d) m) (suc d))
+    (subst (λ x → x < (10 ^ m) * suc d)
+      (sym (C.scaleNumeratorPower (C.rem a d) m))
+      (NP.*-monoʳ-< (10 ^ m) (m%n<n a (suc d)))))
+
+scaleQuotient : ∀ a d m →
+  C.quot (C.scaleNumerator a m) d ≡ cylinder a d m + C.quot a d * (10 ^ m)
+scaleQuotient a d m =
+  trans (cong (λ x → C.quot x d) (scaleDecompose a d m))
+    (+-quot (C.scaleNumerator (C.rem a d) m) (C.quot a d * (10 ^ m)) d)
+  where
+  +-quot : ∀ x q d → C.quot (x + q * suc d) d ≡ C.quot x d + q
+  +-quot x q d =
+    trans (cong (λ v → C.quot (v + q * suc d) d) (C.decompose x d))
+      (trans
+        (cong (λ v → C.quot v d)
+          (solve 4 (λ r p q D → (r :+ p :* D) :+ q :* D
+            := r :+ (p :+ q) :* D) refl (C.rem x d) (C.quot x d) q (suc d)))
+        (C.readQuot (C.quot x d + q) (C.rem x d) d (m%n<n x (suc d))))
+
+modRead : ∀ x b → .{{_ : NonZero b}} → N.remainder b x ≡ x % b
+modRead x (suc b) = refl
+
+windowReadback : ∀ a d j m →
+  N.window (C.prefix a d) m j ≡ cylinder (C.scaleNumerator a j) d m
+windowReadback a d j m =
+  let instance nz = NP.m^n≢0 10 m
+      z = C.scaleNumerator a j
+      B = 10 ^ m
+  in trans (modRead (C.prefix a d (j + m)) B)
+    (trans (cong (λ x → C.quot x d % B) (scaleShift a j m))
+      (trans (cong (_% B) (scaleQuotient z d m))
+        (trans ([m+kn]%n≡m%n (cylinder z d m) (C.quot z d) B)
+          (m<n⇒m%n≡m (cylinderBound z d m)))))
+
+-- Reflect the computed natural cross inequalities into the literal
+-- unnormalised rational endpoint. No second floor calculation.
+scalePositive : ∀ j → Q._<_ Q.0ℚᵘ (N.decimalScale j)
+scalePositive j with 10 ^ j in eq
+... | zero = ⊥-elim (≢-nonZero⁻¹ _ {{NP.m^n≢0 10 j}} eq)
+... | suc b = Q.*<* (Z.+<+ (s≤s z≤n))
+
+-- Explicit endpoint reflection. Right/left multiplication by 1 is
+-- normalized using the standard library rather than an equality of
+-- independently reduced rational representations.
+lowerOrder : ∀ sp r hi j →
+  Q._≤_ (Z.+_ (C.prefix (C.lowerA r hi) (C.lowerDPred sp hi) j) Q./ 1)
+    (N.decimalScale j Q.* CH.endpoint sp r hi)
+lowerOrder sp r hi j
+  rewrite sym (C.lowerDIsActual sp hi)
+        | NP.*-identityˡ (suc (C.lowerDPred sp hi))
+        | NP.*-identityʳ ((10 ^ j) * C.lowerA r hi)
+        | sym (C.scaleNumeratorPower (C.lowerA r hi) j) =
+  Q.*≤* (Z.+≤+ (C.lowerCross (C.lowerA r hi) (C.lowerDPred sp hi) j))
+
+upperOrder : ∀ sp r x y j → C.receiptUpperCross sp r x y j →
+  Q._<_ (N.decimalScale j Q.* CH.endpoint sp (suc r) (A.lowBackend x y))
+    (Z._+_ (Z.+_ (C.receiptPrefix sp r x y j)) (Z.+_ 1) Q./ 1)
+upperOrder sp r x y j hi
+  rewrite sym (C.lowerDIsActual sp (A.lowBackend x y))
+        | NP.*-identityˡ (suc (C.lowerDPred sp (A.lowBackend x y)))
+        | NP.*-identityʳ ((10 ^ j) * C.lowerA (suc r) (A.lowBackend x y))
+        | NP.+-comm (C.receiptPrefix sp r x y j) 1
+        | sym (C.scaleNumeratorPower (C.lowerA (suc r) (A.lowBackend x y)) j) =
+  Q.*<* (Z.+<+ hi)
+
+-- One original backend receipt at depth j+k certifies the actual
+-- Bishop real bucket at every shallower j, including zero.
+shallowBucket : ∀ n b sp r x y j k →
+  A.scale b ≡ suc sp →
+  r * r ≤ A.target b → A.target b < suc r * suc r →
+  A.SamePrefix x (W.v n) → A.SamePrefix y (W.v (suc n)) →
+  C.receiptUpperCross sp r x y (j + k) →
+  N.Floor.Bucket (N.decimalScale j) (Z.+_ (C.receiptPrefix sp r x y j))
+shallowBucket n b sp r x y j k se rl ru hx hy hi =
+  C.receiptBucket n b sp r x y j se rl ru hx hy
+    (scalePositive j) (lowerOrder sp r (A.highBackend x y) j)
+    (upperOrder sp r x y j (C.receiptUpperAllShallow sp r x y j k hi))
+
+-- Independent of the analytic existence problem: uniqueness of any
+-- two admitted buckets follows from integer discreteness and strict upper.
+bucketUnique : ∀ j p q →
+  N.Floor.Bucket (N.decimalScale j) (Z.+_ p) →
+  N.Floor.Bucket (N.decimalScale j) (Z.+_ q) → p ≡ q
+bucketUnique j p q (pl , pu) (ql , qu) with p NP.≟ q
+... | yes eq = eq
+... | no neq with p NP.≤? q
+... | yes le = ⊥-elim
+  (RP.<-irrefl RP.≃-refl
+    (RP.≤-<-trans
+      (RP.≤-trans (Embed.natRealMonotone (NP.≤∧≢⇒< le neq)) ql)
+      (subst (λ v → R._<_ (R._*_ (R._⋆ (N.decimalScale j))
+        Machin.bishopMachinPi)
+        (R._⋆ (Z.+_ v Q./ 1)))
+        (NP.+-comm p 1) pu)))
+... | no nle = ⊥-elim
+  (RP.<-irrefl RP.≃-refl
+    (RP.≤-<-trans
+      (RP.≤-trans (Embed.natRealMonotone (NP.≰⇒> nle)) pl)
+      (subst (λ v → R._<_ (R._*_ (R._⋆ (N.decimalScale j))
+        Machin.bishopMachinPi)
+        (R._⋆ (Z.+_ v Q./ 1)))
+        (NP.+-comm q 1) qu)))
