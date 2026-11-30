@@ -17,6 +17,8 @@ OWNERS=(
     'solar_steelman_paid_material_damping_weld.py',
     'solar_steelman_nonlinear_history_quotient.py',
     'solar_steelman_history_power_profile.py',
+    'solar_steelman_history_indexed_derivative.py',
+    'solar_steelman_history_multiperiod_tube.py',
 )
 ROOT=Path(__file__).resolve().parent
 
@@ -51,9 +53,9 @@ def run(max_seconds=90):
                 per_owner_timeout_seconds=max_seconds,
                 results=results,
                 outstanding=['Full 599D original derivative identity','full 2pi coefficient and trace',
-                             'full 451D robust true Fourier observable Gram',
+                             'optional full-history signed-loss Gram if energy route',
                              'delayed history signed work and strict return',
-                             'nonlinear tube','same-original empirical source/field/pin admission'])
+                             'same-horizon nonlinear chart and actual Hessian/tube witnesses','same-original empirical source/field/pin admission'])
 
 def main():
     p=argparse.ArgumentParser()

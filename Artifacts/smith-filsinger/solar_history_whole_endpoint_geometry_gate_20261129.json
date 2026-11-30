@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "owner": "PR #1537",
-  "classification": "NONLINEAR_LEDGER_QUOTIENT_AND_SMOOTHING_POWER_PROFILE_SOURCE_WRITTEN",
+  "classification": "INDEXED_STRUCTURAL_COMPARISON_AND_MULTIPERIOD_CHART_SOURCE_WRITTEN",
   "controlling_roadmap": "Docs/roadmaps/FilsingerWholeEndpointGeometryWeldMaxCut20261129.md",
   "audited_existing_owners": [
     "master DASHI/Physics/Motors/SmithFilsingerFullVectorPoyntingPortWeldExact.agda",
@@ -51,7 +51,9 @@
     "scripts/solar_steelman_history_tangent_template_exact.py",
     "scripts/solar_steelman_paid_material_damping_weld.py",
     "scripts/solar_steelman_nonlinear_history_quotient.py",
-    "scripts/solar_steelman_history_power_profile.py"
+    "scripts/solar_steelman_history_power_profile.py",
+    "scripts/solar_steelman_history_indexed_derivative.py",
+    "scripts/solar_steelman_history_multiperiod_tube.py"
   ],
   "runners": [
     "scripts/check_solar_steelman_history_weighted_observability.py",
@@ -72,7 +74,7 @@
   "still_open": [
     {
       "id": "L0",
-      "need": "shared original ratio RHS adapter written; exact indexed source derivative equality and nonlinear affine leaf proof on original coefficients remain"
+      "need": "independent indexed four-operator comparison authored; execute original checkpoint, pay exact nominal orbit and Fourier specialization/branch guards"
     },
     {
       "id": "L1",
@@ -92,7 +94,7 @@
     },
     {
       "id": "L5",
-      "need": "all-time trajectory gain and remainder, original branch/positivity margins and compatible history; tube guard source-written"
+      "need": "same-horizon chart/replay and reverse radius consumer authored; actual Hessian, full-horizon gains, branch margins and exact nominal orbit still required"
     },
     {
       "id": "L6-L10",
@@ -100,5 +102,5 @@
     }
   ],
   "acceptance": "NOT_FULL_STABILITY_NOT_ORIGINAL_PHYSICAL_ADMISSION",
-  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here."
+  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts."
 }
