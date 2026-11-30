@@ -14,14 +14,16 @@ module DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact where
 -- The real arithmetic is the repository's explicit non-safe axiom socket.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Nat using (Nat; zero)
+open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.List.Base using (List)
 open import Agda.Builtin.Sigma using (Σ; _,_)
 open import Data.Nat.Base using (_≤_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
 open import DASHI.Foundations.RealAnalysisAxioms
-  using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_; _<ℝ_; *-comm)
+  using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_; _<ℝ_; *-comm;
+         absZero; subSelf; strictToNonnegative; ≤ℝ-refl; ≤ℝ-trans;
+         absAddSubadditive; subAddCancelMiddle; +-mono-≤)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -201,6 +203,63 @@ module _
       Σ Nat (λ threshold →
         ∀ n → threshold ≤ n →
           absℝ (sequence n -ℝ target) ≤ℝ epsilon)
+
+  -- DASHI finite telescoping on the actual real carrier.  This is the
+  -- real-valued counterpart of the rational summable RG increment
+  -- owner; no assertion of a rational-valued Wilson expectation.
+  realCutoffAdvance : Nat → Nat → Nat
+  realCutoffAdvance start zero = start
+  realCutoffAdvance start (suc count) =
+    realCutoffAdvance (suc start) count
+
+  realCutoffTail : (Nat → ℝ) → Nat → Nat → ℝ
+  realCutoffTail increment start zero = 0ℝ
+  realCutoffTail increment start (suc count) =
+    realCutoffTail increment (suc start) count +ℝ increment start
+
+  realCutoffDifferenceBelowTail :
+    (sequence increment : Nat → ℝ) →
+    (∀ n → absℝ (sequence (suc n) -ℝ sequence n) ≤ℝ increment n) →
+    ∀ start count →
+    absℝ (sequence (realCutoffAdvance start count) -ℝ sequence start)
+      ≤ℝ realCutoffTail increment start count
+  realCutoffDifferenceBelowTail sequence increment step start zero =
+    subst (λ x → x ≤ℝ 0ℝ)
+      (sym (trans (cong absℝ (subSelf (sequence start))) absZero))
+      ≤ℝ-refl
+  realCutoffDifferenceBelowTail sequence increment step start (suc count) =
+    let
+      a = sequence (realCutoffAdvance (suc start) count)
+      b = sequence (suc start)
+      d = sequence start
+    in
+    ≤ℝ-trans
+      (subst (λ x → absℝ x ≤ℝ absℝ (a -ℝ b) +ℝ absℝ (b -ℝ d))
+        (subAddCancelMiddle a b d)
+        (absAddSubadditive (a -ℝ b) (b -ℝ d)))
+      (+-mono-≤
+        (realCutoffDifferenceBelowTail sequence increment step (suc start) count)
+        (step start))
+
+  physicalConstantConverges :
+    ∀ value → PhysicalRealConverges (λ _ → value) value
+  physicalConstantConverges value epsilon positive =
+    zero , λ n _ →
+      subst (λ x → x ≤ℝ epsilon)
+        (sym (trans (cong absℝ (subSelf value)) absZero))
+        (strictToNonnegative positive)
+
+  physicalConvergenceCongruent :
+    ∀ first second target →
+    (∀ n → first n ≡ second n) →
+    PhysicalRealConverges second target →
+    PhysicalRealConverges first target
+  physicalConvergenceCongruent first second target same converges epsilon positive
+    with converges epsilon positive
+  ... | threshold , bound =
+    threshold , λ n beyond →
+      subst (λ x → absℝ (x -ℝ target) ≤ℝ epsilon)
+        (sym (same n)) (bound n beyond)
 
   -- These are STANDARD physical-real topology theorems, not Yang--Mills
   -- convergence evidence. They must be instantiated by an actual real
