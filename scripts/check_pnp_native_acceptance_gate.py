@@ -8,6 +8,7 @@ from pathlib import Path
 AGDA=[
     "DASHI/Mathematics/Complexity/PNPSection32GeometryAcceptance.agda",
     "DASHI/Mathematics/Complexity/PNPSection33BarrierAcceptance.agda",
+    "DASHI/Mathematics/Complexity/PNPIndexedResidualMacroTraceExact.agda",
 ]
 LEAN=[
     "Welds.PNPSection32GeometryAcceptanceExact",
@@ -17,6 +18,7 @@ LEAN=[
     "Welds.PNPSection36CompressedBoundaryAcceptanceExact",
     "Welds.PNPSection36SameObligationInputVsWorkAcceptanceExact",
     "Welds.PNPSection38ObservationAcceptanceExact",
+    "Welds.PNPFixedSourceGainExact",
 ]
 
 def main():

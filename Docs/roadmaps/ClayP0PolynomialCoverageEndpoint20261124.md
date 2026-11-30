@@ -1,4 +1,8 @@
 
+## Live Section77 reviewer correction and existing nonlinear contraction audit — 2026-12-01
+
+[Exact existing collective forest reopening, MCSP ceiling correction and benchmark reuse](PNPSection77ContractionOwnerReview20261201.md). Section76 conditional triangular kernel already supplied by actual #1549/#1548 signed lower mass reopening on admitted fibres: L(P)=L(P0)+L(P1), positive child selected by rank counts, not SAT oracle. Universal certificate coverage and discovery remain OPEN. Section74 affine patch retained as conditional witness bound, not exponent improvement; last-gate and finite contraction are equivalent constructive endpoints, not independent evidence. Reuse Section51 scaling and existing full dispatch; extend native acceptance gate to current owners. No new run/kernel/CI; all thirteen contracts remain OPEN.
+
 ## Live Section76 finite source-preserving ultrametric contraction — 2026-12-01
 
 [Existing 369/Q3 geometry reuse, triangular prefix equivalence, n-step fixed point, actual 2-CNF/affine producers and source collision controls](PNPSection76SourcePreservingUltrametric20261201.md). Strict finite contraction iff each digit depends only on earlier digits; uniform efficient SAT-admitted contraction equivalent to P=NP, no analytic completion needed. 623 sources, 12681 prefix checks, 35636 contraction checks, 1022 residual codecs PASS. Exact residual not future-action sufficient; clause-local possible prefix may be globally dead. Lean #119 dfb7999c8660b5643869bfec3abfb5dbe696f475 source-written finite receiver, native pending; all thirteen universal contracts OPEN, no CI.
