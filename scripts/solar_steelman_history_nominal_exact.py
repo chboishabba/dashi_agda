@@ -28,7 +28,7 @@ def power_coeff(z,f):
             out[w+j]+=v.dot(b)
     return {k:S.expand(v) for k,v in out.items()}
 
-def nominal(m,a):
+def nominal(m,a,cache=None,progress=None):
     from solar_steelman_boundary_weld import branch
     from solar_steelman_history_exact_bounds import ratio_bounds
     d=m['d'];M,N,C,T=d['M'],d['N'],d['C'],d['T']
@@ -52,16 +52,23 @@ def nominal(m,a):
         if len(set(ids))!=len(ids) or any(not 0<=j<H.rows for j in ids):
             raise ValueError(('bad material indices',k))
         if set(c)!=set(range(-4,5)):raise ValueError(('store harmonics',k))
-        for w in range(5):zero(('store conjugacy',k,w),c[-w]-S.conjugate(c[w]))
-        floors.append(ratio_bounds(c)[0])
-        z={};f={}
+        def check_cell():
+            for w in range(5):zero(('store conjugacy',k,w),c[-w]-S.conjugate(c[w]))
+            floor=ratio_bounds(c)[0];z={};f={}
+            for w in (1,2):
+                v=phasor(r,w)
+                z.update(laurent(ZZ[w][ids,:],w));f.update(laurent(v,w))
+            p=power_coeff(z,f)
+            for j in range(-4,5):
+                zero(('store rate',k,j),I*j*c[j]+p[j]-(div[k] if j==0 else 0))
+            return dict(cell=k,floor=str(floor))
+        rec=check_cell() if cache is None else cache('nominal-cell-'+str(k),check_cell)
+        if rec['cell']!=k:raise ValueError('nominal cell identity')
+        floors.append(S.Rational(rec['floor']))
         for w in (1,2):
             v=phasor(r,w)
             for l,j in enumerate(ids):forces[w][j]+=v[l]
-            z.update(laurent(ZZ[w][ids,:],w));f.update(laurent(v,w))
-        p=power_coeff(z,f)
-        for j in range(-4,5):
-            zero(('store rate',k,j),I*j*c[j]+p[j]-(div[k] if j==0 else 0))
+        if progress:progress(k+1,n+2)
     # The off-band blocked oscillator is a homogeneous state, not a
     # current source. Match each frequency separately before real lifting.
     for w,row in ((1,lo),(2,hi)):
@@ -82,7 +89,12 @@ def nominal(m,a):
             'source_charge':D*q-i,'receiver_charge':D*Q-j,
             'source_oscillator':D*x-i+v,'source_velocity':D*v-x,
             'receiver_oscillator':D*X-j+4*V,'receiver_velocity':D*V-X}
-        for label,value in checks.items():zero((w,label),value)
+        def check_frequency():
+            for label,value in checks.items():zero((w,label),value)
+            return dict(frequency=w)
+        rec=check_frequency() if cache is None else cache('nominal-frequency-'+str(w),check_frequency)
+        if rec['frequency']!=w:raise ValueError('nominal frequency identity')
+        if progress:progress(n+w,n+2)
     # On the rotating lock, ratios are identically one, both rotor/anchor
     # arguments and speeds vanish, and each directed launch is constant.
     # Independent prescribed feed is s^2, i=s, W=Wstar, hence debit=feed.

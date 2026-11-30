@@ -12,8 +12,8 @@ import sympy as S
 from solar_steelman_history_dense_decode import q
 from solar_steelman_history_clock import aggregate as add_errors
 from solar_steelman_history_nominal_exact import nominal
-from solar_steelman_history_indexed_derivative import indexed
-from solar_steelman_history_acceptance import leaf,exact_tangency,complete
+from solar_steelman_history_indexed_derivative import partitioned
+from solar_steelman_history_acceptance import leaf,complete
 from solar_steelman_history_endpoint_partition import row,assemble
 from solar_steelman_history_local_growth import construct as growth
 from solar_steelman_history_trace_certificate import certify
@@ -108,10 +108,32 @@ def run(args):
               'ETA_s',elapsed/done*max(0,total-done),flush=True)
     # Each stage is independently resumable. Never use an unsigned external
     # certificate or treat a timeout as a negative theorem.
-    for label,fn in [('nominal',lambda:nominal(m,a)),('indexed',lambda:indexed(m,a))]:
-        path=work/(label+'.json');z=read(path,key)
-        if z is None:record(path,key,fn())
-        print(label,'complete',flush=True)
+    identities=work/'identities';identities.mkdir(exist_ok=True)
+    def identity_cache(name,fn):
+        path=identities/(name+'.json');z=read(path,key)
+        if z is None:z=fn();record(path,key,z)
+        return z
+    def ip(label):
+        t=time.monotonic()
+        def report(done,total):
+            elapsed=time.monotonic()-t
+            print(label,f'{done}/{total}','pieces/s',done/max(elapsed,1e-9),
+                  'ETA_s',elapsed/done*(total-done),flush=True)
+        return report
+    nominal_result=identity_cache('nominal-complete',lambda:nominal(m,a,identity_cache,ip('nominal')))
+    def build_leaf():
+        Q,L=leaf(m,a)
+        return [sparse_packet(Q),sparse_packet(L)]
+    Q,L=map(sparse_unpack,identity_cache('leaf',build_leaf))
+    if Q.cols!=451 or L*Q!=S.eye(Q.cols):raise ValueError('original leaf mismatch')
+    indexed_result=identity_cache('indexed-complete',lambda:partitioned(m,a,Q,L,identity_cache,ip('indexed')))
+    if indexed_result['parts']!=n+1 or indexed_result['faces']!=n-1:raise ValueError('original indexed coverage')
+    rows={}
+    for k in range(n):
+        z=identity_cache('endpoint-'+str(k),lambda k=k:encode(row(m,a,k)))
+        rows[k]={name:(v if name=='cell' else S.sympify(v)) for name,v in z.items()}
+    R,r=assemble(m,a,rows)
+    print('nominal, indexed, leaf and endpoint identities complete',flush=True)
     if args.stage=='identities':return
     if args.produce:
         from solar_steelman_history_trace_producer import original
@@ -179,17 +201,7 @@ def run(args):
             record(p,bkey,z)
         certs.append(z);progress(f'trace {lo}:{hi}')
     agg=combine(blocks,certs,(T,delay),spacing)
-    lp=work/'exact-leaf.json';lpdata=read(lp,key)
-    if lpdata is None:
-        Q,L=leaf(m,a)
-        record(lp,key,[sparse_packet(Q),sparse_packet(L)])
-    else:Q,L=map(sparse_unpack,lpdata)
-    if Q.cols!=451:raise ValueError('original leaf mismatch')
-    tp=work/'exact-tangency.json'
-    if read(tp,key) is None:
-        if not exact_tangency(m,a,Q,L):raise ValueError('original leaf tangency')
-        record(tp,key,True)
-    R,r=assemble(m,a,{k:row(m,a,k) for k in range(n)})
+    # Exact leaf and endpoint were paid before numerical proposal.
     progress('exact leaf and endpoint')
     builder=None
     if args.power_mode=='dyadic':
@@ -214,7 +226,7 @@ def run(args):
     linear=complete(agg,dict(Q=Q,L=L,R=R,R_bound=r),None,knots,args.power,
                     local=local,power_profile=True,power_builder=builder)
     result=dict(status='NORMALIZED_MODEL_LINEAR_COMPARISON',linear=linear,
-                model_key=common,physical_admission=False)
+                model_key=common,nominal=nominal_result,indexed=indexed_result,physical_admission=False)
     if linear['contracting'] and args.radius is not None:
         result['tube']=same_horizon_tube(m,a,linear,local,S.Rational(args.radius),S.Rational(args.ambient_cap))
     save(work/'endpoint.json',result);progress('power and optional tube')

@@ -20,21 +20,30 @@ def leaf(m,a):
         for j in range(n):cols.append(2*I[:,nc+k*n+j]-I[:,tail])
     cols.append(I[:,d-2])
     Q=S.Matrix.hstack(*cols)
-    # Rational left inverse from independent rows, not a numerical SVD.
-    rows=list(Q.T.rref()[1]);L=S.zeros(Q.cols,d)
-    inv=Q[rows,:].inv()
-    for j,r in enumerate(rows):L[:,r]=inv[:,j]
+    # Direct sum: only the magnetic image needs a nontrivial solve.
+    prefix=nc-(b1-b0);L=S.zeros(Q.cols,d)
+    for j,r in enumerate(list(range(b0))+list(range(b1,nc))):L[j,r]=1
+    rows=list(U.T.rref()[1]);Ui=U[rows,:].inv(method='DM')
+    for j,r in enumerate(rows):L[prefix:prefix+U.cols,b0+r]=Ui[:,j]
+    off=prefix+U.cols
+    for j in range(n):L[off+j,nc+j]=1
+    for j in range(n):L[off+n+j,nc+3*n+j]=S.Rational(1,2)
+    for j in range(n):L[off+2*n+j,nc+4*n+j]=S.Rational(1,2)
+    L[off+3*n,d-2]=1
+    Q,L=S.MutableSparseMatrix(Q),S.MutableSparseMatrix(L)
     assert L*Q==S.eye(Q.cols)
     return Q,L
+
+def tangent_piece(Q,L,A,B,C):
+    K=S.MutableSparseMatrix(S.eye(Q.rows))-Q*L
+    for label,F in (('present',(K*A)*Q),('delay1',K*B),('delay2',K*C)):
+        if any(S.expand(v)!=0 for v in F.values()):raise ValueError('invariant leaf not preserved: '+label)
+    return True
 
 def exact_tangency(m,a,Q,L):
     from solar_steelman_history_matrix_enclosure import construct
     (A,_),(B,_),(C,_),_=construct(m,a,0,1,structural=True)
-    for label,F in (('present',A*Q),('delay1',B),('delay2',C)):
-        D=F-Q*(L*F)
-        if any(S.expand(v)!=0 for v in D):
-            raise ValueError('invariant leaf not preserved: '+label)
-    return True
+    return tangent_piece(Q,L,A,B,C)
 
 def endpoint_ratio(m,a):
     n=len(a['models']);nc=m['d']['M'].rows+m['d']['N'].rows+m['H'].rows+32
