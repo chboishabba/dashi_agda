@@ -391,6 +391,12 @@ PARTS["terminal"] += [
 
 PARTS["terminal"] += [(f"BR348351.{p}","check_hopf369_br348_351_refinement.py",("--part",p)) for p in ("space","time","collar","elliptic","energy")]
 
+PARTS["terminal"] += [
+    ("BR352355.constant","check_hopf369_br352_355_symmetric_sbp.py",("--part","constant")),
+    ("BR355.convergence","check_hopf369_br352_355_symmetric_sbp.py",("--part","convergence")),
+    *[(f"BR352354.original{n}","check_hopf369_br352_355_symmetric_sbp.py",("--part","original","--n",str(n))) for n in (5,7)],
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
