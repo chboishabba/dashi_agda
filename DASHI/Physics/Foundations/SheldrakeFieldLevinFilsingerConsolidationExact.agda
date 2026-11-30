@@ -20,6 +20,7 @@ import DASHI.Biology.Levin.TravelingFieldControl as Traveling
 import DASHI.Physics.Foundations.SameObjectConservationLedgerExact as Ledger
 import DASHI.Physics.Motors.SmithFilsingerTimeIndexedTransferExact as Retarded
 import DASHI.Physics.Motors.SmithFilsingerSunEarthCoupledSourceExact as Source
+import DASHI.Physics.Motors.SmithFilsingerHistoryReturnBudgetExact as History
 import DASHI.Physics.Motors.Circuit36927RecoveryEnergyBoundExact as Upper
 import DASHI.Physics.ExoticGravity.AntigravityClaimScopedExperimentalCutExact as Anti
 
@@ -192,3 +193,11 @@ data EmpiricallyAdmittedMorphicMechanism : Set where
 noAutomaticMorphicPromotion :
   EmpiricallyAdmittedMorphicMechanism → Impossible
 noAutomaticMorphicPromotion ()
+
+-- Re-export only the checked arithmetic gate, NOT a continuous-history
+-- inhabitant or original physical source admission.
+normalizedHistoryArithmeticGate :
+  (manifest : String) (b : History.ReturnBudget) →
+  History.StrictReturn manifest b →
+  History.less (History.linearCap b) History.oneR ≡ true
+normalizedHistoryArithmeticGate manifest b w = History.StrictReturn.linearStrict w

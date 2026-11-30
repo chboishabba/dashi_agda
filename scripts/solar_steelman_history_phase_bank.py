@@ -65,9 +65,11 @@ class PhaseBank:
         a,b=self.boundaries[j:j+2]
         return restrict(self.slab(j),a,b,lo,hi)
     def ratio(self,lo,hi):
-        return self.coeff(lo,hi)[3]
+        lo,hi=map(S.Rational,(lo,hi));j=self.index(lo)
+        a,b=self.boundaries[j:j+2]
+        return restrict((self.slab(j)[3],),a,b,lo,hi)[0]
     def ratio_at(self,t):
-        return self.coeff(t,t)[3]
+        return self.ratio(t,t)
 
 def fixture():
     P=S.Matrix([[1+2*s,s*s]]);ops=tuple((P,S.Rational(1,10)) for _ in range(4))

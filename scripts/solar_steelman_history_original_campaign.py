@@ -151,6 +151,7 @@ def run(args):
     spacing=max(v-u for u,v in zip(grid,grid[1:]))
     common=dict(key,delay=str(delay),T=str(T),grid=list(map(str,grid)))
     total=len(blocks)+3
+    trace_manifest=[dict(start=lo,stop=hi,block=sha(b),trace=sha(t)) for lo,hi,b,t,_ in blocks]
     metric=None
     if args.norm=='energy':
         from solar_steelman_history_energy_bridge import original
@@ -200,7 +201,7 @@ def run(args):
     progress('whole-period growth')
     certs=[]
     for lo,hi,block,trace,_ in blocks:
-        bkey=dict(common,block=sha(block),trace=sha(trace))
+        bkey=dict(common,block=trace_manifest[len(certs)]['block'],trace=trace_manifest[len(certs)]['trace'])
         p=work/f'trace-{lo}-{hi}.json';pp=work/f'trace-{lo}-{hi}-progress.json'
         z=read(p,bkey)
         if z is None:
@@ -219,7 +220,7 @@ def run(args):
     if args.power_mode=='dyadic':
         from solar_steelman_history_checkpointed_power import checkpointed_profile
         pk=dict(common,bits=args.power_bits,rows=args.power_rows,
-                blocks=[(lo,hi,sha(b),sha(t)) for lo,hi,b,t,_ in blocks])
+                blocks=trace_manifest)
         # JSON-normalized identity avoids tuple/list mismatch on resume.
         pk=encode(pk)
         powerdir=work/'powers';powerdir.mkdir(exist_ok=True)
@@ -239,7 +240,7 @@ def run(args):
                     local=local,power_profile=True,power_builder=builder)
     result=dict(status='NORMALIZED_MODEL_LINEAR_COMPARISON',linear=linear,
                 model_key=common,nominal=nominal_result,indexed=indexed_result,
-                scale_screen=scale_result,physical_admission=False)
+                scale_screen=scale_result,trace_manifest=trace_manifest,physical_admission=False)
     # Persist the complete linear budget before attempting the nonlinear
     # stage, so a nonlinear timeout cannot erase the paid return witness.
     save(work/'linear-endpoint.json',result)
@@ -251,7 +252,12 @@ def run(args):
             result['status']='CONDITIONAL_NORMALIZED_MODEL_NONLINEAR_CONTRACTION'
         else:result['status']='NORMALIZED_MODEL_NONLINEAR_SUFFICIENT_BOUND_NOT_MET'
     elif not linear['contracting']:result['status']='NORMALIZED_MODEL_LINEAR_SUFFICIENT_BOUND_NOT_MET'
-    save(work/'endpoint.json',result);progress('power and tube')
+    save(work/'endpoint.json',result)
+    if linear['contracting'] and ('tube' not in result or result['tube']['admitted']) and args.formal_export:
+        from solar_steelman_history_formal_export import export
+        receipt=export(work/'endpoint.json',args.formal_export,args.formal_bits)
+        save(work/'formal-export.json',receipt)
+    progress('power and tube')
     print('RESULT',result['status'],'strict',linear['contracting'],flush=True)
     if not linear['contracting'] or ('tube' in result and not result['tube']['admitted']):
         raise SystemExit(2)
@@ -286,6 +292,7 @@ def main():
     p.add_argument('--power-bits',type=int,default=48);p.add_argument('--power-rows',type=int,default=8)
     p.add_argument('--slabs',type=int,default=1);p.add_argument('--seconds',type=int,default=90)
     p.add_argument('--radius');p.add_argument('--ambient-cap');p.add_argument('--linear-only',action='store_true')
+    p.add_argument('--formal-export');p.add_argument('--formal-bits',type=int,default=48)
     a=p.parse_args()
     if not any((a.metric,a.mediator,a.work)):fixture();return
     if not all((a.metric,a.mediator,a.work)) or not 1<=a.seconds<=90 or min(a.slabs,a.degree,a.power)<1:

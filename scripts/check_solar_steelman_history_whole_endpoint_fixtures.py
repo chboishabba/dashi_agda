@@ -24,6 +24,7 @@ OWNERS=(
     'solar_steelman_history_original_campaign.py',
     'solar_steelman_history_energy_bridge.py',
     'solar_steelman_history_scale_screen.py',
+    'solar_steelman_history_formal_export.py',
     'solar_steelman_history_checkpointed_power.py',
     'solar_steelman_history_trace_producer.py',
     'solar_steelman_history_phase_bank.py',

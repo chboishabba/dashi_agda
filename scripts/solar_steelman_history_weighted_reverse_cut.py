@@ -31,7 +31,7 @@ def weighted_inequalities(P,H,A,B,C,R,mu,b,c,r):
     P,H,A,B,C,R=map(S.Matrix,(P,H,A,B,C,R))
     mu,b,c,r=map(q,(mu,b,c,r))
     if not psd(P,True) or not psd(H,True):raise ValueError('metrics not SPD')
-    if A.shape!=P.shape or B.shape!=C.shape!=(P.rows,H.rows) or R.shape!=(H.rows,P.rows):
+    if A.shape!=P.shape or B.shape!=(P.rows,H.rows) or C.shape!=(P.rows,H.rows) or R.shape!=(H.rows,P.rows):
         raise ValueError('operator shapes')
     if min(b,c,r)<0:raise ValueError('nonnegative norms required')
     return {

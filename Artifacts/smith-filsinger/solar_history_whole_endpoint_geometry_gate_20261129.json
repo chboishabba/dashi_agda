@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "owner": "PR #1537",
-  "classification": "PARTITIONED_IDENTITIES_REVERSE_RADIUS_AND_FIXED_SCALE_SCREEN_SOURCE_WRITTEN",
+  "classification": "FORMAL_ARITHMETIC_ENDPOINT_SOURCE_WRITTEN",
   "controlling_roadmap": "Docs/roadmaps/FilsingerWholeEndpointGeometryWeldMaxCut20261129.md",
   "audited_existing_owners": [
     "master DASHI/Physics/Motors/SmithFilsingerFullVectorPoyntingPortWeldExact.agda",
@@ -61,7 +61,9 @@
     "scripts/solar_steelman_history_checkpointed_power.py",
     "scripts/solar_steelman_history_trace_producer.py",
     "scripts/solar_steelman_history_phase_bank.py",
-    "scripts/solar_steelman_history_scale_screen.py"
+    "scripts/solar_steelman_history_scale_screen.py",
+    "DASHI/Physics/Motors/SmithFilsingerHistoryReturnBudgetExact.agda",
+    "scripts/solar_steelman_history_formal_export.py"
   ],
   "runners": [
     "scripts/check_solar_steelman_history_weighted_observability.py",
@@ -92,25 +94,29 @@
     },
     {
       "id": "L2",
-      "need": "Energy core comparison implemented; complete signed-loss Gram only if alternative route used"
+      "need": "355D weighted core and fixed-scale screen source-written; execute and obtain useful bound"
     },
     {
       "id": "L3",
-      "need": "Original authenticated strict return witness; exact and row-partitioned outward dyadic embedded profiles implemented"
+      "need": "Alternative signed-loss Gram only if needed; no obligation if independent smoothing route succeeds"
     },
     {
       "id": "L4",
-      "need": "Same-horizon Hessian and constructive positive-radius search authored; conditional on strict original return and actual bound execution"
+      "need": "Strict original continuous return witness via authenticated trace and exact arithmetic"
     },
     {
       "id": "L5",
-      "need": "actual-model rational Hessian, periodic phase lift and chart bootstrap source-written; execute on authenticated phase/trace and exact orbit, obtain positive simultaneous radius and all branch margins"
+      "need": "Constructive same-horizon positive nonlinear radius and all branch margins; execute after strict return"
     },
     {
-      "id": "L6-L10",
-      "need": "physical material constitutive, full-field-to-original-port/face, independent measured natural source, original pins and competing mechanism discriminator; do not fabricate"
+      "id": "L6-L9",
+      "need": "Independent physical material, actual Maxwell field/port/face, measured natural source and apparatus/competing mechanism evidence"
+    },
+    {
+      "id": "L10",
+      "need": "Arithmetic gate and local Agda exporter authored; actual continuous history semantic interpretation and kernel acceptance unpaid"
     }
   ],
   "acceptance": "NOT_FULL_STABILITY_NOT_ORIGINAL_PHYSICAL_ADMISSION",
-  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts. Actual-model Hessian and uncertain-period envelope construction source-written, not executed. Exact nominal harmonic and original campaign sources written, not executed; checkpoint cache is trusted local only, no external proof authority. Phase-local ratio operator and causal replay added; uniform clock/chart bound retained, no original run. Extended Foster energy-core weighted replay and ambient norm transfer source-written only. Checkpointed power arithmetic and endpoint-only readback authored; trace production and individual expensive operations still need bounded partitioning if necessary. Trace production and lazy decode authored, not executed; individual slabs and final publication may exceed time cap. Shared canonical coefficient bank and direct fallback authored; no original execution. Original identity partition and explicit leaf inverse authored, unexecuted. Reverse return budget and automatic nonlinear radius authored, unexecuted. Optional fixed-scale coarse screen authored; no original quantitative run or formal kernel acceptance."
+  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts. Actual-model Hessian and uncertain-period envelope construction source-written, not executed. Exact nominal harmonic and original campaign sources written, not executed; checkpoint cache is trusted local only, no external proof authority. Phase-local ratio operator and causal replay added; uniform clock/chart bound retained, no original run. Extended Foster energy-core weighted replay and ambient norm transfer source-written only. Checkpointed power arithmetic and endpoint-only readback authored; trace production and individual expensive operations still need bounded partitioning if necessary. Trace production and lazy decode authored, not executed; individual slabs and final publication may exceed time cap. Shared canonical coefficient bank and direct fallback authored; no original execution. Original identity partition and explicit leaf inverse authored, unexecuted. Reverse return budget and automatic nonlinear radius authored, unexecuted. Optional fixed-scale coarse screen authored; no original quantitative run or formal kernel acceptance. Formal arithmetic consumer and exporter source-written only; no kernel acceptance or continuous semantic theorem."
 }
