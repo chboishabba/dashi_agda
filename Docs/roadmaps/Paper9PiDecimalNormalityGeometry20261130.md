@@ -181,3 +181,22 @@ No Agda/Lean kernel execution claimed. N0/N1/N2/N3 boundaries preserved.
 Classical attribution: positional arithmetic, CRT, de Bruijn graph,
 finite Markov averaging/telescoping; reuse original DASHI and JMD
 geometry as identified above. No claimed new classical theorem.
+
+
+### Native de Bruijn reset continuation
+
+BishopPiDecimalDeBruijnResetExact gives actual nested digit-vector
+enumeration, incoming prepend sum, positional dropLast, append adjacency
+transpose, pointwise step congruence, step/lift commutation, iteration
+transport and the universal reset proof:
+  iterate m c w = total m c
+for every depth, word and Nat-valued mass. Proof is by depth induction,
+not a bounded matrix fixture. Also source-written: scaled telescope
+using existing Normal.flowBalance and reset (no subtraction of Nat mass).
+Remaining native analytic/algebraic weld: establish linearity and
+rewrite scaled telescope as the signed inverse applied to 10c-Mc;
+transport Vec digit enumeration to existing Fin decimal edge codes
+and actual certified-prefix counts; L1 estimate and fixed-depth
+asymptotic equivalence. The independent exact JS inverse verifies
+the formula but is not a kernel proof. N3 actual pi defect bound
+is still open. No CI or kernel execution.
