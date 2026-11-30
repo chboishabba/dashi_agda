@@ -1,4 +1,8 @@
 
+## Live Section76 finite source-preserving ultrametric contraction — 2026-12-01
+
+[Existing 369/Q3 geometry reuse, triangular prefix equivalence, n-step fixed point, actual 2-CNF/affine producers and source collision controls](PNPSection76SourcePreservingUltrametric20261201.md). Strict finite contraction iff each digit depends only on earlier digits; uniform efficient SAT-admitted contraction equivalent to P=NP, no analytic completion needed. 623 sources, 12681 prefix checks, 35636 contraction checks, 1022 residual codecs PASS. Exact residual not future-action sufficient; clause-local possible prefix may be globally dead. Lean #119 dfb7999c8660b5643869bfec3abfb5dbe696f475 source-written finite receiver, native pending; all thirteen universal contracts OPEN, no CI.
+
 ## Live Section75 PEqualNP last-gate weld and exact ternary defect — 2026-12-01
 
 [Actual pinned L204/L444/L687 source chain, three-state exact cover contraction, odd-thread endpoint energy, last-gate whole-endpoint crosswalk](PNPSection75PEqualNPLastGateGeometry20261201.md). D=#both+#uncovered clauses, original zero iff SAT; one-gate improvement can need all variables changed from fixed base (not general lower bound). 469 source promises, 13761 lifts, 411 witness reopens, 1407 thread reopens, 11256 circuit samples PASS; Lean #119 d7ed42105a21969b67bcdab0d84712a598181dfa existing zero-defect receiver source-written only. External gate theorem conditional on independent acceptance, no exact model transfer assumed. Existing MCSP, direct, S1/R1 independent; all thirteen universal contracts OPEN. No CI.
