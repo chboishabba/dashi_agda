@@ -131,3 +131,29 @@ roundPrefixSaving r p b =
 -- outerAdd on each observed coordinate. Analytic differentiation,
 -- epsilon/positive scale, rounding and source replay remain explicit
 -- external conditions; no hidden gradient or native speed claim.
+
+
+-- For the native top-2 route cell, the scalar contracted softmax
+-- credit has one relative feature direction. Here a,b are selected
+-- output credits; x,y are selected feature coordinates; w and 1-w
+-- are the selected weights. This is exact integer polynomial algebra,
+-- hence a denominator-free identity, not an analytic softmax theorem.
+topTwoRelativeCredit : ∀ w a b x y →
+  w * (a - (w * a + ((+ 1) - w) * b)) * x +
+  ((+ 1) - w) * (b - (w * a + ((+ 1) - w) * b)) * y
+  ≡ w * ((+ 1) - w) * (a - b) * (x - y)
+topTwoRelativeCredit w a b x y =
+  solve 5 (λ w a b x y →
+    (((w :* (a :- ((w :* a) :+ ((con (+ 1) :- w) :* b)))) :* x) :+
+     ((((con (+ 1) :- w) :* (b :- ((w :* a) :+ ((con (+ 1) :- w) :* b)))) :* y))
+    := (((w :* (con (+ 1) :- w)) :* (a :- b)) :* (x :- y)))
+    refl w a b x y
+
+-- When route IDs agree, the actual selected executor's history
+-- transition has no mixture-weight argument. The theorem records
+-- the necessary local contract, not a certificate that top-k stays
+-- fixed under arbitrary parameter changes.
+historyCellTransport : ∀ {H I : Set}
+  (next : H → I → H) (h h′ : H) (i i′ : I) →
+  h ≡ h′ → i ≡ i′ → next h i ≡ next h′ i′
+historyCellTransport next h .h i .i refl refl = refl
