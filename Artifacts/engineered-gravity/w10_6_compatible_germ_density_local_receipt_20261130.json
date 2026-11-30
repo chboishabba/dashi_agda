@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-30",
+  "reference_head": "1b72fa50d5c9144fd00d96b9550d2f38d3f04309",
+  "cut": "W10.6/W11.6 compatible germ density and moved geometric trace",
+  "checks": [
+    {
+      "path": "scripts/check_tov_compatible_germ_density.py",
+      "git_blob_sha1": "6670978b0ca290a983b3fee76cfdc159ba478ac6",
+      "sha256": "95d3d477d96b9aa0ba97b6aba02d35f52ded69d5a29620d1d1aeae35defc8d2a",
+      "stdout_sha256": "4c600982442d016865397843a229bb906671dff9260f43455de5027362185833",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Two exact algebra groups including a linear normal recurrence fixture. Written density, scalar mass correction and trace proofs not independently verified or numerically evolved. Uniform lifetime and general existence remain open; no formal, native, full aggregate or physical acceptance.",
+  "physical_paid": false
+}

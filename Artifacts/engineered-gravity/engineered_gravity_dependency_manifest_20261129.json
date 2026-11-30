@@ -1144,6 +1144,20 @@
       "physical_paid": false,
       "scope": "Written scaled-centre regular source and mixed Lp time-normal bootstrap, bounded finite wall trace packet and weighted smooth difference energy conditional on actual smooth compatible solutions. Approximation and coupled physical trace open. Literal symbolic checker twice PASS.",
       "source_equation": "G_c(Q,Z)=y G_5(a,b); G_5=diag(d_y+4/y,d_y); Lp2->Lp3->Lp6->Linf with one time order per step; D_0'<=C D_0; moving port p*c=((p+c)^2-(p-c)^2)/4"
+    },
+    "w10_6_compatible_germ_density": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_analytic_endpoint_normal_form.py",
+      "source_git_blob_sha1": "43a6807661bae274f7b80de18bbe8c8052d0fc25",
+      "checker": "scripts/check_tov_compatible_germ_density.py",
+      "checker_git_blob_sha1": "6670978b0ca290a983b3fee76cfdc159ba478ac6",
+      "physical_paid": false,
+      "scope": "Written finite compatible initial-data density by original analytic endpoint germs and exact scalar mass match, local prepared solutions each but no common lifetime; all-parity moved geometric first trace inverse and linearized vacuum constraints. Exact algebra checker only.",
+      "source_equation": "F_e(M)=m_e(1;M)-M; F_e'= -1+O(e^2); H=gamma_tan+2phi K+Lie_xi h; X=(gamma_tan,n-D gamma_n-gamma_nn K)/2+phi K_n-Hess phi+Lie_xi K"
     }
   },
   "source_action_reconciliation": {

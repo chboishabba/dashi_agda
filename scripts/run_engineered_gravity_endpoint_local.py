@@ -120,6 +120,7 @@ CORE=(
     "check_tov_analytic_vacuum_trace_range.py",
     "check_tov_rh_harmonic_causal_weld.py",
     "check_tov_mixed_volterra_continuation.py",
+    "check_tov_compatible_germ_density.py",
     "check_tov_repaired_static_graph_domain.py",
     "check_tov_repaired_compatible_initial_data.py",
     "check_tov_repaired_noether_receiver_closure.py",

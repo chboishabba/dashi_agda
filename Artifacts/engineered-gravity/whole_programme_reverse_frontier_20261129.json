@@ -512,5 +512,26 @@
       "formal/native/continuum/physical acceptance"
     ],
     "physical_paid": false
+  },
+  "w10_6_recut": {
+    "reference_head": "1b72fa50d5c9144fd00d96b9550d2f38d3f04309",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_compatible_germ_density.py",
+    "checker_git_blob_sha1": "6670978b0ca290a983b3fee76cfdc159ba478ac6",
+    "written": [
+      "finite endpoint time/normal jet matching using W8",
+      "smooth constrained initial-data density with exact scalar wall mass correction",
+      "local prepared gluing for each approximant",
+      "all-parity moved induced/extrinsic trace and first-jet reverse",
+      "material moved vacuum stress and linearized Gauss/Codazzi"
+    ],
+    "remaining": [
+      "uniform positive lifetime via direct compatible regularized evolution or finite-norm continuation theorem",
+      "approximate defects and common-domain limit",
+      "actual material/gauge trace attainment and causal exterior coupling",
+      "original F8/G3/G4 and physical source/receiver realization",
+      "formal/native/continuum/physical acceptance"
+    ],
+    "physical_paid": false
   }
 }
