@@ -113,6 +113,14 @@ def run(args):
         if z is None:record(path,key,fn())
         print(label,'complete',flush=True)
     if args.stage=='identities':return
+    if args.produce:
+        from solar_steelman_history_trace_producer import original
+        args.pair=original(m,a,args.metric,args.mediator,Path(args.produce),args.delay,args.knots,
+                           args.columns,args.tol,args.fraction,args.slabs)
+        if args.pair is None:raise SystemExit(75)
+    if args.pairs_file:
+        if args.pair:raise ValueError('choose one trace source')
+        args.pair=json.loads(Path(args.pairs_file).read_text())
     if not args.pair:raise ValueError('supply all return block/trace pairs')
     (delay,knots,grid,T,tol),blocks=layout(args.pair,d,n)
     spacing=max(v-u for u,v in zip(grid,grid[1:]))
@@ -135,7 +143,7 @@ def run(args):
                      prior=[tuple(map(S.Rational,r)) for r in prior],
                      checkpoint=lambda z:record(priorpath,common,z),limit=args.slabs,metric=metric)
         if local is None:
-            print('growth checkpointed; continue',flush=True);return
+            print('growth checkpointed; continue',flush=True);raise SystemExit(75)
         record(path,common,local)
     local={k:([tuple(map(S.Rational,r)) for r in v] if k in ('slabs','weighted_slabs') else S.Rational(v)) for k,v in local.items()}
     progress('whole-period growth')
@@ -150,7 +158,7 @@ def run(args):
                       prior=[tuple(map(S.Rational,r)) for r in prior],
                       checkpoint=lambda rows:record(pp,bkey,rows),limit=args.slabs,metric=metric)
             if z is None:
-                print('trace checkpointed',lo,hi,flush=True);return
+                print('trace checkpointed',lo,hi,flush=True);raise SystemExit(75)
             record(p,bkey,z)
         certs.append(z);progress(f'trace {lo}:{hi}')
     agg=combine(blocks,certs,(T,delay),spacing)
@@ -214,6 +222,10 @@ def main():
     p.add_argument('--metric');p.add_argument('--mediator');p.add_argument('--work')
     p.add_argument('--stage',choices=('identities','endpoint'),default='endpoint')
     p.add_argument('--pair',nargs=2,action='append',metavar=('BLOCK','TRACE'))
+    p.add_argument('--pairs-file');p.add_argument('--produce')
+    p.add_argument('--delay',type=float,default=.01);p.add_argument('--knots',type=int,default=4)
+    p.add_argument('--columns',type=int,default=1);p.add_argument('--tol',type=float,default=1e-8)
+    p.add_argument('--fraction',type=float,default=.5)
     p.add_argument('--degree',type=int,default=8);p.add_argument('--power',type=int,default=2)
     p.add_argument('--power-mode',choices=('dyadic','exact'),default='dyadic')
     p.add_argument('--power-bits',type=int,default=48);p.add_argument('--power-rows',type=int,default=8)
@@ -223,6 +235,7 @@ def main():
     if not any((a.metric,a.mediator,a.work)):fixture();return
     if not all((a.metric,a.mediator,a.work)) or not 1<=a.seconds<=90 or min(a.slabs,a.degree,a.power)<1:
         p.error('checkpoint arguments and positive limits required')
+    if sum(bool(v) for v in (a.pair,a.pairs_file,a.produce))>1:p.error('choose one trace source')
     if not 8<=a.power_bits<=256 or a.power_rows<1:p.error('invalid power partition')
     if (a.radius is None)!=(a.ambient_cap is None):p.error('radius and cap must be paired')
     def stop(*_):raise TimeoutError('bounded local slice; committed checkpoints retained')
