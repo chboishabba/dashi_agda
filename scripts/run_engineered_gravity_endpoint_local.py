@@ -129,6 +129,7 @@ CORE=(
     "check_tov_constraint_kk_surface_completion.py",
     "check_tov_reduced_phase_causal_repair.py",
     "check_tov_boost_strain_gradient_completion.py",
+    "check_engineered_gravity_global_g3_g4.py",
     "check_tov_repaired_static_graph_domain.py",
     "check_tov_repaired_compatible_initial_data.py",
     "check_tov_repaired_noether_receiver_closure.py",

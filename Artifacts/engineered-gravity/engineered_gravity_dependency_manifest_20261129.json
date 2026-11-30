@@ -27,7 +27,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "Reciprocal shell and signed inverse owned; actual dynamical material/support action and physical source/receiver unpaid."
     },
     "B_bulk": {
       "owner": [
@@ -46,7 +46,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates."
     },
     "C_radion": {
       "owner": [
@@ -65,7 +65,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "Radion/Casimir matter-frame owners; W11.11–13 separate completion controls."
     },
     "D_active_stress_TOV": {
       "owner": [
@@ -87,7 +87,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained."
     },
     "E_coherent_OCT369": {
       "owner": [
@@ -106,7 +106,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "Effective controller Ward and compliance owned; microscopic same-state stress absent."
     },
     "F_EM_GW": {
       "owner": [
@@ -125,7 +125,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct."
     },
     "G_warp_junction": {
       "owner": [
@@ -146,7 +146,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "Israel/geometric trace and W11 moved source tests owned; general warp distinct."
     },
     "H_lift": {
       "owner": [
@@ -163,7 +163,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "Signed inverse and source budgets exist."
     },
     "I_hybrid": {
       "owner": [
@@ -183,7 +183,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "Reciprocal Hessian, support Ward, compliance owned."
     },
     "J_F8": {
       "owner": [
@@ -203,7 +203,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned."
     },
     "G3_vacuum": {
       "owner": [
@@ -222,7 +222,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver."
     },
     "G4_Einstein_RMHD": {
       "owner": [
@@ -241,7 +241,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Existing selected finite/source geometry; details in controlling roadmap"
+      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route."
     }
   },
   "donor_prs": {
@@ -1268,6 +1268,20 @@
       "physical_paid": false,
       "scope": "Exact Lorentz scalar boost inertia budget and same-static-stress strain correction; separate covariant derivative-strain action frozen high-k positive form candidate and exact repaired transverse frozen finite-propagation refusal; planar TT ADM principal Hessian. No admitted stable causal completion or coupled eigenmode.",
       "source_equation": "b^T M b+a^T G(n)a=rho+p_n; Q_new >= (d k^2-7K0)||sym F||_w^2; u_tt=u_xx+(c^2-1)/l^2*(K_l*u-u)"
+    },
+    "w12_1_global_g3_g4": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_g3_harmonic.py",
+      "source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6",
+      "checker": "scripts/check_engineered_gravity_global_g3_g4.py",
+      "checker_git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
+      "physical_paid": false,
+      "scope": "Literal G3 global positive conformal seed and BR280 full-space York/Newton/primitive proof candidates; RMHD stiff-fluid principal cone; initial gauge subsidiary and local Cauchy route; invariant receiver causal projection. No PDE or physical acceptance.",
+      "source_equation": "G3 int r V=1/18; G4 Q=1/375000; contraction<=7Q; H-w c_s^2 nn^T-DD^T positive; 2 E(n,.)=normal C derivative; G(V,V)=g_H(v,v)+p_y^2/b^2"
     }
   },
   "source_action_reconciliation": {

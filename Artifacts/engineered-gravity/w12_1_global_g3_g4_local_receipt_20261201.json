@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "743613dff2f555f1f30f067d77c4827d085cc0a2",
+  "checks": [
+    {
+      "path": "scripts/check_engineered_gravity_global_g3_g4.py",
+      "git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
+      "sha256": "3d6f546978d4735f865bdc67d24452b2184109b6ca2765247be2c820cfce6db9",
+      "stdout_sha256": "ef6ff384fc120adde77be5eb25954e02d778bb8188fdfd2037e909519d1ce35a",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Six exact local symbolic groups. Literal source executed twice, identical stdout and Git hash-object. Global constraint/Cauchy/receiver analytic arguments not independently verified; no numerical global seed, PDE, formal kernel, aggregate or physical acceptance.",
+  "physical_paid": false
+}

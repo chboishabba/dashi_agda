@@ -67,8 +67,8 @@
         "scripts/check_engineered_gravity_reciprocal_action_shell.py",
         "scripts/check_engineered_gravity_nonlinear_shell.py"
       ],
-      "existing": "Reciprocal G(X) shell inverse and controller/anchor Ward already exist; static effective transmission is not gravitational attenuation.",
-      "reverse_completion": "Construct the dynamical support Euler equation and complete conserved stress from the same action; solve original coupled scalar/material Einstein constraints and matched Earth exterior; compare neutral curvature/clock/free fall against unchanged-source and EM/support controls.",
+      "existing": "Reciprocal shell and signed inverse owned; actual dynamical material/support action and physical source/receiver unpaid.",
+      "reverse_completion": "Same-source physical susceptibility, stress, controller and Earth scalar/tensor interface; independent neutral receiver.",
       "original_unpaid": [
         "physical material susceptibility and conserved stress",
         "Earth source scalar/tensor junction",
@@ -88,8 +88,8 @@
         "scripts/check_engineered_gravity_hopf_axial_trajectory.py",
         "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
       ],
-      "existing": "Hopf KK axial trajectory and same-source observer jets exist; finite harmonic G3 evolution exists.",
-      "reverse_completion": "Transport source-specific constraint/normal data into the actual 5D harmonic evolution; prove subsidiary closure, causal domain and boundary energy; integrate null and timelike receivers on the same evolved metric with controlled backreaction.",
+      "existing": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.",
+      "reverse_completion": "Verify global seed and Cauchy argument; native contained slab, same-event receiver convergence; same-horizontal shortcut refused.",
       "original_unpaid": [
         "original full spacetime same-event null path",
         "constraint-compatible physical causal boundary",
@@ -111,8 +111,8 @@
         "scripts/check_kk_radion_spherical_match.py",
         "scripts/check_engineered_gravity_source_receiver_inverse.py"
       ],
-      "existing": "Conditional Casimir stabilized scalar sector, massive sourced-sphere C1 match and KK matter-frame source gates exist.",
-      "reverse_completion": "Choose actual 5D spectrum/action and matter conformal coupling; solve radion and Einstein jointly with Earth stress and stabilization; bound physical fifth-force, PPN, tide and clock receiver using the identical source.",
+      "existing": "Radion/Casimir matter-frame owners; W11.11–13 separate completion controls.",
+      "reverse_completion": "Actual spectrum and source coupling, matched Earth, PPN/EM/clock/tide; no isometric lift compensation.",
       "original_unpaid": [
         "physical complete KK action and stabilized source",
         "curved matched Earth/material configuration",
@@ -135,8 +135,8 @@
         "scripts/check_tov_second_israel_shape.py",
         "scripts/check_tov_two_face_canonical_second.py"
       ],
-      "existing": "Bare inverse and causally repaired actions distinguished; repaired static radial Friedrichs trace, fixed-label Euler and first compatible nonlinear initial data now supplied.",
-      "reverse_completion": "Prove higher compatibility and fixed-label radial existence with graph energy; recover same-source metric and moving Israel/GHY corner; all-parity constrained Hessian, true interior master trace, harmonic/York uniform boundary estimate. Spherical vacuum fixed-mass exterior effect is conditionally excluded; any different effect needs nonspherical or changed source data.",
+      "existing": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.",
+      "reverse_completion": "Curved ADM lower/boundary Hessian, gauge, coupled eigenmode regular trace; radial independent, new action separate.",
       "original_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
         "GHY/corner and moving graph-domain Hessian",
@@ -157,8 +157,8 @@
         "scripts/check_oct369_p024_dynamic_controller_ward.py",
         "scripts/check_engineered_gravity_shell_compliance.py"
       ],
-      "existing": "Dynamic order/controller effective Ward and finite shell compliance exist, not actual material Hamiltonian.",
-      "reverse_completion": "Derive microscopic current, stress and controller response from the same measured material state; attach Maxwell/metric/support evolution and conserve total work; test neutral gravitational receiver independently of direct electromagnetic response.",
+      "existing": "Effective controller Ward and compliance owned; microscopic same-state stress absent.",
+      "reverse_completion": "Actual microscopic Hamiltonian/current/stress, controller work, calibrated neutral receiver.",
       "original_unpaid": [
         "same-state microscopic Hamiltonian/current/stress",
         "Maxwell-metric-controller joint evolution",
@@ -179,8 +179,8 @@
         "scripts/check_f8_quadratic_einstein.py",
         "scripts/check_f8_full_pair_source.py"
       ],
-      "existing": "Original full complex ordered quadratic Ricci pairs and scalar/vector/TT attachment exist, as does Maxwell work identity.",
-      "reverse_completion": "Derive actual emitter/current and support from selected action; solve retarded sourced Einstein constrained response with source-work and boundary closure; separate static source, radiation and neutral receiver, including zero modes.",
+      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.",
+      "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.",
       "original_unpaid": [
         "original Maxwell/material source work and support",
         "fully retarded sourced Einstein metric",
@@ -202,8 +202,8 @@
         "scripts/check_f8_two_level_israel_trace_closure.py",
         "scripts/check_tov_two_face_canonical_second.py"
       ],
-      "existing": "F8 Gauss/Israel reverse identity, two-level boundary trace correction and TOV canonical second jets exist.",
-      "reverse_completion": "Match the actual source and geometry (no transfer by coefficients alone); prove moving-worldtube curvature/normal and glancing trace estimate, corner work and physical incoming/outgoing boundary law; solve exterior causal and energy observer tests.",
+      "existing": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.",
+      "reverse_completion": "Actual moving physical source, uniform curved/glancing boundary and exterior observer.",
       "original_unpaid": [
         "same-object physical moving source/geometry",
         "uniform curved differentiated boundary/glancing estimate",
@@ -225,8 +225,8 @@
         "scripts/check_engineered_gravity_source_receiver_inverse.py",
         "scripts/check_engineered_gravity_l4_budget.py"
       ],
-      "existing": "SI active-mass inverse, signed acceleration/tide and ten conditional budget comparators already exist.",
-      "reverse_completion": "Supply independently measured apparatus current/work/reaction and a same-event neutral free-fall/tide/clock receiver with uncertainty; reject cancellation of load alone and distinguish support/EM from metric change.",
+      "existing": "Signed inverse and source budgets exist.",
+      "reverse_completion": "Actual apparatus current/work/reaction, independent same-event neutral measurement and uncertainty.",
       "original_unpaid": [
         "actual apparatus EM work/reaction",
         "independent neutral free-fall/clock/tide",
@@ -246,8 +246,8 @@
         "scripts/check_engineered_gravity_shell_compliance.py",
         "scripts/check_kk_same_action_stress.py"
       ],
-      "existing": "Joint reciprocal Hessian, support Ward and finite compliance solves exist; prescribed bias still has an Euler residual.",
-      "reverse_completion": "Provide dynamical bias/support stress, exact conserved source and uniform finite-drive Schur/coercivity certificate; construct source-identical nonlinear branch and Einstein evolution; close total work and independent receiver.",
+      "existing": "Reciprocal Hessian, support Ward, compliance owned.",
+      "reverse_completion": "Dynamical orientation/support, uniform source branch, same-source Einstein response/work.",
       "original_unpaid": [
         "physical same-source orientation/support",
         "a posteriori continuum branch bound",
@@ -269,8 +269,8 @@
         "scripts/check_f8_p0_original_same_clock_state.py",
         "scripts/check_f8_quadratic_einstein.py"
       ],
-      "existing": "Original full-source/native preflight, signed same-clock capture consumer and full Ricci ordered pairs exist; source/clock receipts are not interchangeable.",
-      "reverse_completion": "Run original native capture with all producer pins, exact simultaneous U/P/M and Ut and 96 signed receiver comparisons; close full scalar/vector/TT constrained Israel response, independent zero mode and uniform causal/curvature/trace refinement before continuum promotion.",
+      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.",
+      "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.",
       "original_unpaid": [
         "original source-hash-pinned native same-time capture",
         "full scalar/vector/TT Israel constrained response",
@@ -291,8 +291,8 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
       ],
-      "existing": "5D harmonic finite-box solver and same-event initial base/graph/horizontal/charged receivers exist.",
-      "reverse_completion": "Use the existing 5D source and gauge initial data; establish actual subsidiary zero-data/physical incoming boundary and uniform continuation with curvature estimates; evolve the same-event invariant receiver independently under refinement.",
+      "existing": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.",
+      "reverse_completion": "Independent analytic review; native validated causal slab, same-event curvature observer convergence.",
       "original_unpaid": [
         "physical subsidiary constraints and boundary",
         "same-event invariant matched observer",
@@ -313,8 +313,8 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_f8_material_momentum_frame_weld.py"
       ],
-      "existing": "FRW orthonormal momentum Ward, sharpened high-frequency material Schur and G3 harmonic blocks exist; solar-vortex RMHD is a separate donor.",
-      "reverse_completion": "Produce actual York physical matter initial data and same-source current/stress; control full coupled Einstein-RMHD energy/entropy and low-band/zero-mode trace in the actual geometry; match neutral receiver and independent convergence. Do not import Hopf/solar material by analogy.",
+      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.",
+      "reverse_completion": "Verify covariant extension, global seed residual/derivatives, nonlinear evolution/receiver convergence; shock entropy separate.",
       "original_unpaid": [
         "York physical matter initial data",
         "nonlinear coupled Einstein-RMHD energy/entropy",
@@ -676,6 +676,40 @@
       "actual curved ADM reduced Hessian/gauge and coupled eigenmode trace lift",
       "genuine non-isometric causal physical constraint or propagating additional sector, not instantaneous derivative kinetic inversion",
       "W12/13 original source realization and independent acceptance"
+    ],
+    "physical_paid": false
+  },
+  "w12_1_global_g3_g4_recut": {
+    "reference_head": "743613dff2f555f1f30f067d77c4827d085cc0a2",
+    "checker": "scripts/check_engineered_gravity_global_g3_g4.py",
+    "checker_git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "external_sources": [
+      {
+        "pr": 1554,
+        "head": "65222a9482532575578af355d48fc207149e87c5",
+        "path": "scripts/check_hopf369_br280_g4_york.py",
+        "blob": "337567e5b8857423f2a09a2ae55e03aca9c986e3"
+      },
+      {
+        "pr": 1554,
+        "head": "65222a9482532575578af355d48fc207149e87c5",
+        "path": "scripts/check_hopf369_br283_284_g4_coupled.py",
+        "blob": "a694b4895b40839b69ca1cc6a28e8b23ad73ff16"
+      }
+    ],
+    "written": [
+      "G3 global Volterra conformal seed",
+      "BR280 global York/Newton and primitive margins",
+      "barotropic ideal RMHD causal symmetrization including stiff limit",
+      "initial subsidiary and local Cauchy route",
+      "same-event Routh inverse and conditional convergence",
+      "all 12 lanes recut"
+    ],
+    "remaining": [
+      "independent analytic review and actual global seed enclosure/native evolution",
+      "causal receiver and continuation/convergence",
+      "parallel D/G and non-isometric completion, F8 native same clock, actual measured source lanes"
     ],
     "physical_paid": false
   }
