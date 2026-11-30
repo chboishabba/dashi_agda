@@ -12,9 +12,10 @@ open import Data.Integer.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:-_; _:*_; con; _:=_)
 open import Relation.Binary.PropositionalEquality using (cong)
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
-import DASHI.Core.ConsumerFibreRepairExact as Repair
-import DASHI.Reasoning.DustFinitePopulationCovarianceExact as Dust
-import DASHI.Reasoning.FederatedStreamingBlockRefinementFiniteExact as Stream
+-- Related independent owners (not proof dependencies of these bodies):
+-- DASHI.Core.ConsumerFibreRepairExact
+-- DASHI.Reasoning.DustFinitePopulationCovarianceExact
+-- DASHI.Reasoning.FederatedStreamingBlockRefinementFiniteExact
 
 -- For a fixed suffix (including its parameter revision, complete input
 -- field, attention mask and fresh history contract), the prefix is a
@@ -86,7 +87,7 @@ terminates : ∀ n xs → count xs ≡ n → count (clearN n xs) ≡ zero
 terminates zero xs eq = eq
 terminates (suc n) xs eq = terminates n (clearOne xs) (oneLess xs n eq)
 
--- Existing Stream admission and Dust covariance are imported owners;
+-- Stream admission and Dust covariance remain independent obligations;
 -- finite mask termination is NOT a WAN/revision/learned-quality proof.
 
 
