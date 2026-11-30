@@ -310,3 +310,42 @@ endpoint fractions; no independent analytical identity is proved by
 the script. Source attribution: Chudnovsky brothers, classical Euclidean
 division / long division / CRT; DASHI original exact source attachments
 and residual representation. No normality promotion.
+
+
+### Dyadic valuation tightening: preserve the moving denominator
+
+Exact source re-audit: SyracuseParityCylinderEvenBranchExact.doubleModuloPow2
+already proves the doubling residue law on pure binary cylinders. Extend
+the same decomposition and strict remainder bound to arbitrary positive
+retained denominator; consume original Paper 9 endpoint, not a generic
+new phase model.
+
+For raw lower endpoint a/(2^b t), for 0<=j<=b:
+  floor(10^j a/(2^b t)) = floor(5^j a/(2^(b-j) t)),
+  (10^j a) mod (2^b t) = 2^j [(5^j a) mod (2^(b-j) t)].
+Both readouts are source-written at arbitrary depth in
+BishopPiDecimalDyadicCarryExact: doubleQuotient, doubleRemainder,
+peelQuotient, peelRemainder, sourceDyadicDepth, receiptPeelQuotient and
+receiptPeelRemainder. sourceDyadicDepth consumes the actual root
+scale equality and the literal lower endpoint denominator. No need
+to assume reduced numerator odd or coprime t. The integer quotient
+and remainder are retained, including exact zeros. No new C3 phase
+identification.
+
+All eight tested lower endpoints after gcd reduction had v2(d)>L:
+at L=32, v2=84; L=4096, v2=11129. Hence the sampled source windows
+in these tests lie entirely BEFORE the coprime periodic regime.
+This refutes using eventual coprime periodicity as a justification
+for uniformity on these actual finite horizons. It is not a universal
+bound on v2 for every certified endpoint or a lower bound on
+discrepancy. The new exact moving-denominator formulation is the
+source-specific target: for 0<=j<L, use 5^j a mod (2^(b-j)t)
+with the full joint residual (the odd factor t may itself contain
+5). Prove a uniform-in-L discrepancy estimate for these actual
+nested residues, or an equivalent signed append bound. Approximation
+convergence alone gives no such cancellation.
+
+Updated independent exact JS diagnostic: 8160 dyadic
+quotient + residual pairs verified, alongside 8160 carry,
+8160 shallow strict buckets, 8 raw/cross endpoint
+pairs and 24456 windows. No Agda kernel or CI execution.

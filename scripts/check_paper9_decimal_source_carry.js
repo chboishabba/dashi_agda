@@ -28,12 +28,12 @@ function run() {
      n+=Math.max(1,n>>4);bits+=Math.max(32,bits>>4);
    }
  }
- let carries=0, coarsen=0, cross=0, windows=0, rows=[];
+ let carries=0, coarsen=0, cross=0, windows=0, dyadic=0, rows=[];
  for(const L of [32,64,128,256,512,1024,2048,4096]){
    let z=bracket(L,true),raw=bracket(L,false);
    assert(z.P===raw.P&&z.a*raw.d===raw.a*z.d&&z.u*raw.v===raw.u*z.v,"same rational endpoint");cross++;
    let g=gcd(z.a,z.d),a=z.a/g,d=z.d/g,p=a/d,r=a%d, digits="";
-   let scale=1n,ten=10n**BigInt(L);
+   let scale=1n,two=1n,five=1n,ten=10n**BigInt(L);
    for(let j=0;j<L;j++){
       let c=10n*r/d,R=10n*r%d;
       assert(c<10n,"digit bound");p=10n*p+c;r=R;scale*=10n;
@@ -41,6 +41,13 @@ function run() {
       assert(r>=0n&&r<d,"remainder bound");
       assert(p===z.P/(ten/scale),"prefix quotient");
       assert(z.u*scale<(p+1n)*z.v&&p*z.d<=z.a*scale,"strict shallow bucket");
+      two*=2n;five*=5n;
+      assert(z.d%two===0n,"raw dyadic factor");
+      let den=z.d/two, rr=z.a*five%den;
+      assert(p===z.a*five/den,"dyadic quotient peel");
+      assert((z.a*scale)%z.d===two*rr,"dyadic residual peel");
+      assert(2n*five===2n*scale/two,"5^j recurrence");
+      dyadic++;
       digits+=String(c);carries++;coarsen++;
    }
    assert(p===z.P,"final prefix");
@@ -60,6 +67,6 @@ function run() {
  // x=1/11 repeats 09, despite gcd(10,11)=1 and exact carry/zero retention.
  let r=1n,orbit=[];for(let j=0;j<12;j++){orbit.push(Number(10n*r/11n));r=10n*r%11n}
  assert(orbit.join("")==="090909090909","periodic control");
- return {carries,coarsen,cross,windows,rows,normalityProved:false};
+ return {carries,coarsen,cross,windows,dyadic,rows,normalityProved:false};
 }
 if(typeof console!=="undefined")console.log(JSON.stringify(run()));
