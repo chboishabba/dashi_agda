@@ -95,7 +95,8 @@ def run(args):
     work=Path(args.work);work.mkdir(parents=True,exist_ok=True)
     sources={p.name:sha(p) for p in sorted(Path(__file__).resolve().parent.glob('solar_*.py'))}
     key=dict(metric=sha(args.metric),mediator=sha(args.mediator),sources=sources,degree=args.degree,
-             norm=args.norm,energy_scale=args.energy_scale,direct_coefficients=args.direct_coefficients)
+             norm=args.norm,energy_scale=args.energy_scale,scale_candidates=args.scale_candidates,
+             direct_coefficients=args.direct_coefficients)
     with open(args.metric,'rb') as f:m=pickle.load(f)
     with open(args.mediator,'rb') as f:a=pickle.load(f)
     n=len(a['models']);d=m['d']['M'].rows+m['d']['N'].rows+m['H'].rows+32+5*n+4
@@ -157,7 +158,7 @@ def run(args):
             path=work/('metric-'+name+'.json');z=read(path,key)
             if z is None:z=fn();record(path,key,z)
             return z
-        metric=original(m,a,S.Rational(args.energy_scale),cached=cached)
+        metric=original(m,a,1 if args.energy_scale=='auto' else S.Rational(args.energy_scale),cached=cached)
         print('energy block',metric.n,'norm transfers',metric.up,metric.down,flush=True)
     bank=None
     if not args.direct_coefficients:
@@ -176,6 +177,15 @@ def run(args):
                   'phase_progress',f'{j+1}/{bank.count}','cell_progress',f'{k+2}/{n+1}',
                   'phase_cell_ETA_s',elapsed/phase_done*(n-1-k),flush=True)
         bank=PhaseBank(m,a,delay,T,args.degree,phase_cache,phase_progress)
+    scale_result=None
+    if args.energy_scale=='auto':
+        from solar_steelman_history_scale_screen import screen
+        scale_path=work/'scale-screen.json';scale_result=read(scale_path,common)
+        if scale_result is None:
+            scale_result=screen(bank,metric,args.scale_candidates,phase_cache,ip('scale-screen'))
+            record(scale_path,common,scale_result)
+        metric=metric.rescaled(S.Rational(scale_result['selected']))
+        print('selected fixed energy scale',metric.scale,flush=True)
     path=work/'local-growth.json';priorpath=work/'local-growth-progress.json'
     local=read(path,common)
     if local is None:
@@ -228,7 +238,8 @@ def run(args):
     linear=complete(agg,dict(Q=Q,L=L,R=R,R_bound=r),None,knots,args.power,
                     local=local,power_profile=True,power_builder=builder)
     result=dict(status='NORMALIZED_MODEL_LINEAR_COMPARISON',linear=linear,
-                model_key=common,nominal=nominal_result,indexed=indexed_result,physical_admission=False)
+                model_key=common,nominal=nominal_result,indexed=indexed_result,
+                scale_screen=scale_result,physical_admission=False)
     # Persist the complete linear budget before attempting the nonlinear
     # stage, so a nonlinear timeout cannot erase the paid return witness.
     save(work/'linear-endpoint.json',result)
@@ -261,6 +272,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--norm',choices=('energy','ambient'),default='energy')
     p.add_argument('--energy-scale',default='1')
+    p.add_argument('--scale-candidates',nargs='+',default=['1/64','1/16','1/4','1','4','16','64'])
     p.add_argument('--direct-coefficients',action='store_true')
     p.add_argument('--metric');p.add_argument('--mediator');p.add_argument('--work')
     p.add_argument('--stage',choices=('identities','endpoint'),default='endpoint')
@@ -279,6 +291,7 @@ def main():
     if not all((a.metric,a.mediator,a.work)) or not 1<=a.seconds<=90 or min(a.slabs,a.degree,a.power)<1:
         p.error('checkpoint arguments and positive limits required')
     if sum(bool(v) for v in (a.pair,a.pairs_file,a.produce))>1:p.error('choose one trace source')
+    if a.energy_scale=='auto' and (a.norm!='energy' or a.direct_coefficients):p.error('auto scale needs energy norm and phase bank')
     if not 8<=a.power_bits<=256 or a.power_rows<1:p.error('invalid power partition')
     if a.radius is not None and a.ambient_cap is None:p.error('explicit radius requires explicit cap')
     def stop(*_):raise TimeoutError('bounded local slice; committed checkpoints retained')

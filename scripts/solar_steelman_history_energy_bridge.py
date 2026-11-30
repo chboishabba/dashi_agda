@@ -63,7 +63,8 @@ class EnergyBridge:
         if self.scale<=0 or len(invdiag)!=self.n or any(rational(v)<=0 for v in invdiag):
             raise ValueError('invalid metric comparison')
         # invdiag must come from the checked SPD block inverse above.
-        self.dual=[sqrt_up(v)/self.scale for v in invdiag]
+        self.invdiag=list(map(rational,invdiag))
+        self.dual=[sqrt_up(v)/self.scale for v in self.invdiag]
         self.entries=[(i,j,abs(v)) for (i,j),v in self.P.todok().items()]
         self.up=max(S.S.One,self.core_gain([S.S.One]*self.n))
         self.down=max([S.S.One]+self.dual)
@@ -71,17 +72,21 @@ class EnergyBridge:
     def core_gain(self,rows):
         if len(rows)!=self.n or min(rows,default=0)<0:raise ValueError('bad core majorants')
         return self.scale*sqrt_up(sum(v*rows[i]*rows[j] for i,j,v in self.entries))
-    def input_gain(self,M,error):
+    def rescaled(self,scale):
+        return EnergyBridge(self.P,self.invdiag,scale)
+    def input_components(self,M):
         # Infinity input -> weighted state output.
         if M.rows<self.n:raise ValueError('state shape')
         rows=abs_rows(M)
-        return max(self.core_gain(rows[:self.n]),max(rows[self.n:],default=0))+self.up*rational(error)
+        return self.core_gain(rows[:self.n]),max(rows[self.n:],default=0)
+    def input_gain(self,M,error):
+        return max(self.input_components(M))+self.up*rational(error)
     def tail_from_core(self,M):
         rows=[S.S.Zero]*M.rows
         for (i,j),v in M.todok().items():
             a,b=bernstein_extrema(v,s);rows[i]+=max(abs(a),abs(b))*self.dual[j]
         return max(rows,default=S.S.Zero)
-    def mu(self,A,error):
+    def couplings(self,A):
         n=self.n;core=A[:n,:n]
         if core!=self._checked_core:
             # Verify centre is constant and dissipative. The original Foster
@@ -93,10 +98,13 @@ class EnergyBridge:
                 raise ValueError('core dissipation identity not established')
             self._checked_core=core.copy()
         c=self.core_gain(abs_rows(A[:n,n:]))
-        t=logarithmic_norm(A[n:,n:],s)+self.tail_from_core(A[n:,:n])
+        t=logarithmic_norm(A[n:,n:],s)
+        return c,t,self.tail_from_core(A[n:,:n])
+    def mu(self,A,error):
+        c,t,k=self.couplings(A)
         # Full ambient coefficient error converted as a state operator.
         # Do not discard uncertainty even when centre cancellation is exact.
-        return max(c,t)+self.up*self.down*rational(error)
+        return max(c,t+k)+self.up*self.down*rational(error)
 
 def original(m,a,scale=1,cached=None):
     from solar_steelman_boundary_weld import branch
