@@ -475,3 +475,24 @@ attachment, norm-bound transport, total receipt producer via actual
 irrationality/apartness plus cofinality, and quantitative joint
 cancellation of the actual source-indexed trajectory; no replacement
 generic phase carrier, no normality promotion.
+
+
+### Signed carry cross continuation
+
+Extended the same SourceSignedIncrement owner: carryMassRead uses
+actual Euclidean decomposition and scaleNumeratorPower; scaledCross
+and carryCross transport the root/series flux equality through the
+same decimal scaling; Actual.sourceCross and Actual.actualCarryCross
+consume original sourceView and two literal dyadic scale equalities.
+The full signed quotient/remainder cross is now source-written, not
+merely an independently tested arithmetic identity. The proof works
+on unsorted consecutive source corners; use the existing sorting and
+strict bucket receipt for digit admission. Native typecheck pending.
+
+For asymptotics, the pointwise change identity cannot be summed as
+if the approximation indices n,b were the digit time j. A valid
+estimate must retain all three indices and the normalization D*D′.
+The 61,920 independent signed carry checks do not establish such a
+bound. Candidate analytical cut: compare admissible source schedules
+using actual carry increments and control joint empirical residual,
+not simply the approximation-error magnitude.
