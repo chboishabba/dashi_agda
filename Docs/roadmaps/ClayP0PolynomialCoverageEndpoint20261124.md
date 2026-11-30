@@ -1,4 +1,8 @@
 
+## Live Section78 global census vs conditional collective contraction — 2026-12-01
+
+[Exact raw forest census, source-derived disjoint-interior batch, conditional signed marginal and native gluing](PNPSection78ConditionalBlockContraction20261201.md). Raw 4.26n original cohort 0/96 positive; independent density grid 72/240 positive; raw/rank comparison100 PASS. Actual adaptive signed local reopening with common retained boundary works on connected nonlinear negative-root family through 257 variables, 255 block receipts, 16 reopens, five source-discovered batches; 0/96 random sources admit this bounded separator. No global certificate guarantee, no MCSP exponent advance. Lean #119 ac47e084a3f4d73223313333c679127ccab5ccfd extends existing conditional-autarky gluing, native pending. No CI, all thirteen contracts OPEN.
+
 ## Live Section77 reviewer correction and existing nonlinear contraction audit — 2026-12-01
 
 [Exact existing collective forest reopening, MCSP ceiling correction and benchmark reuse](PNPSection77ContractionOwnerReview20261201.md). Section76 conditional triangular kernel already supplied by actual #1549/#1548 signed lower mass reopening on admitted fibres: L(P)=L(P0)+L(P1), positive child selected by rank counts, not SAT oracle. Universal certificate coverage and discovery remain OPEN. Section74 affine patch retained as conditional witness bound, not exponent improvement; last-gate and finite contraction are equivalent constructive endpoints, not independent evidence. Reuse Section51 scaling and existing full dispatch; extend native acceptance gate to current owners. No new run/kernel/CI; all thirteen contracts remain OPEN.
