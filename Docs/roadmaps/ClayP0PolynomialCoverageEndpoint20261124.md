@@ -1,4 +1,8 @@
 
+## Live Section80 residual chart census and bounded-window machine realization — 2026-12-01
+
+[Actual rank diagnostic, 118 source census, exact quadratic finite-state representative and original bounded-tape replay](PNPSection80ResidualCensusBoundedMachine20261201.md). Random 3SAT extracted active n, paired hidden triangular XOR n/2, Section79 active3, Tseitin retained gadget active3, factoring censored, independent triples active192 zero splits. No universal residual rank requirement. 64 graphs, 22 machines, 1389 compressed representatives, 40543 address evaluations, 76 original rejection reopens. Lean #119 d484e907b32fa36ed84915dbcb3ebda76a61a3de periodic path receiver source-written only. Connector JS runs, no native/CI; bounded model not unrestricted magnification. All thirteen contracts OPEN.
+
 ## Live Section79 intrinsic rank versus coordinate treewidth — 2026-12-01
 
 [Exact random coordinate-separator admission obstruction, high-width nonlinear original-CNF bypass, compressed row provenance and bounded-state MCSP milestone](PNPSection79IntrinsicWidthSourceRank20261201.md). Original primal clique width >=n-3 but exact 3-coordinate quotient. Actual existing mixed kernel 35/36 -> compact 36/36, 160 additional small truth comparisons, 18+18 replays; original CNF retained. At n67 2016->64 consistent rows, prior cap refusal now verified witness. Opt-in dispatcher source-written, JS campaign executed in connector runtime, no native/CI. No universal coverage or MCSP exponent advance. All thirteen contracts OPEN.

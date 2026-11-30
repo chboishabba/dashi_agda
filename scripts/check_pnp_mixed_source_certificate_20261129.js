@@ -11,7 +11,8 @@ function extract(F,B){let D=new Set(F.map(key)),S=new Map(),R=[];for(let c of F)
 function checkRows(n,F,R,B){let D=new Set(F.map(key));return Array.isArray(R)&&R.every(r=>{if(!r||!Array.isArray(r.ids)||r.ids.length<1||r.ids.length>4||r.ids.some((i,j)=>!Number.isSafeInteger(i)||i<1||i>n||j>0&&i<=r.ids[j-1])||![0,1].includes(r.b))return false;B.pay(1+(1<<r.ids.length)*(1+r.ids.length));return clauses(r.ids,r.b).every(c=>D.has(key(c)))})}
 function basis(n,R,B,record=false){let M=new Map(),bad=null,chosen=[];for(let j=0;j<R.length;j++){let [a,b]=R[j],p=1n<<BigInt(j);while(a){B.pay(n+R.length+1);let k=a.toString(2).length;if(!M.has(k)){M.set(k,[a,b,p]);if(record){B.pay();chosen.push(j)}break}let [u,v,w]=M.get(k);a^=u;b^=v;p^=w}if(!a&&b){bad=p;if(record){B.pay();chosen.push(j)}break}}
 function query(a){let b=0,p=0n;while(a){B.pay(1);let k=a.toString(2).length;if(!M.has(k))return null;B.pay(n+R.length+1);let [u,v,w]=M.get(k);a^=u;b^=v;p^=w}return [b,p]}
-function model(){let x=0n;for(let [k,[a,b]] of [...M].sort((a,b)=>a[0]-b[0])){B.pay(n+1);if(par(a&x)!==b)x|=bit(k)}return x}return {bad,query,model,chosen}}
+function model(){let x=0n;for(let [k,[a,b]] of [...M].sort((a,b)=>a[0]-b[0])){B.pay(n+1);if(par(a&x)!==b)x|=bit(k)}return x}function reduce(a,b){let free=0n;while(a){B.pay(1);let k=a.toString(2).length;if(M.has(k)){B.pay(n+1);let [u,v]=M.get(k);a^=u;b^=v}else{let t=bit(k);free|=t;a^=t}}return [free,b]}
+ return {bad,query,model,chosen,reduce,rank:M.size}}
 function rup(F,c,B){let M=new Map();function set(l){let i=Math.abs(l),b=l>0;if(M.has(i))return M.get(i)===b;M.set(i,b);return true}for(let l of c)if(!set(-l))return true;while(true){let changed=false;for(let d of F){B.pay(1+d.length);if(d.some(l=>M.get(Math.abs(l))===(l>0)))continue;let U=d.filter(l=>!M.has(Math.abs(l)));if(!U.length)return true;if(U.length===1){if(!set(U[0]))return true;changed=true}}if(!changed)return false}}
 function verify(n,input,P,B){
 try{let F=source(n,input,B);if(!P||!Array.isArray(P.rup)||!Array.isArray(P.rows))return false;
@@ -43,11 +44,11 @@ function solve(n,input,cap,proposed=null){
 let B=new Work(cap),stage="produce",stats={nodes:0,units:0,hall:0,splits:0,extracted:0};
 try{let F=source(n,input,B),R0=proposed===null?extract(F,B):proposed;ck(checkRows(n,F,R0,B),"source rows");stats.extracted=R0.length;
 function audit(x){B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));return valid(F,x)}
-function go(R,d){B.pay();stats.nodes++;ck(d<=n+1,"rank progress");let M=basis(n,R,B);if(M.bad!==null)return {proof:{tag:"xor",mask:String(M.bad)}};let branch=null;
+function go(R,d){B.pay();stats.nodes++;ck(d<=n+1,"rank progress");let M=basis(n,R,B);if(d===0)stats.rootRank=M.rank;if(stats.splits===0)stats.preSplitRank=M.rank;stats.maxBranchRank=Math.max(stats.maxBranchRank??0,M.rank);if(M.bad!==null)return {proof:{tag:"xor",mask:String(M.bad)}};let branch=null;
 for(let i=0;i<F.length;i++){let c=F[i],E=[],U=[],yes=false;B.pay(1+c.length);for(let l of c){let q=M.query(bit(Math.abs(l)));if(!q){U.push(l);continue}if(q[0]===Number(l>0)){yes=true;break}E.push(String(q[1]))}if(yes)continue;if(!U.length)return {proof:{tag:"clause",i,e:E}};if(U.length===1){stats.units++;let l=U[0],z=go([...R,[bit(Math.abs(l)),Number(l>0)]],d+1);return z.proof?{proof:{tag:"unit",i,l,e:E,child:z.proof}}:z}if(!branch||U.length<branch.length)branch=U}
 let x=M.model();if(audit(x))return {witness:String(x)};let H=hall(n,F,M,B);if(H.proof){stats.hall++;return H}
 if(H.pins.length){let Q=basis(n,[...R,...H.pins],B);if(Q.bad===null){let y=Q.model();if(audit(y))return {witness:String(y)}}}
-ck(branch!==null,"missing residual");let a=bit(Math.abs(branch[0]));stats.splits++;let l=go([...R,[a,0]],d+1);if(!l.proof)return l;let r=go([...R,[a,1]],d+1);if(!r.proof)return r;return {proof:{tag:"split",a:String(a),zero:l.proof,one:r.proof}}}
+ck(branch!==null,"missing residual");let a=bit(Math.abs(branch[0]));if(stats.splits===0)stats.firstSplitFree=n-M.rank;stats.splits++;let l=go([...R,[a,0]],d+1);if(!l.proof)return l;let r=go([...R,[a,1]],d+1);if(!r.proof)return r;return {proof:{tag:"split",a:String(a),zero:l.proof,one:r.proof}}}
 let z=go(R0.map(row),0);if(z.witness!==undefined){ck(audit(BigInt(z.witness)));return {status:"WITNESS",witness:z.witness,stats,work:cap-B.left}}
 let receipt={rows:R0,rup:[],tree:z.proof};stage="replay";let bytes=JSON.stringify(receipt).length;B.pay(bytes);let before=B.left;ck(verify(n,input,receipt,B),"proof replay");return {status:"EMPTY",receipt,stats,work:cap-B.left,replayWork:before-B.left,bytes}
 }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",stage,reason:e.message,stats,work:cap-B.left};throw e}}
@@ -71,10 +72,32 @@ function compactSolve(n,input,cap){
   }
 }
 
+// Exact residual normal span of the original CNF on its extracted affine chart.
+// This is a chart diagnostic, not a minimal nonlinear dimension or a solver.
+function residualChart(n,input,cap){
+ const B=new Work(cap);let partial={};
+ try{
+  const F=source(n,input,B),R=extract(F,B),A=basis(n,R.map(row),B,true);
+  partial={extracted:R.length,affineRank:A.rank};
+  if(A.bad!==null)return {...partial,status:"EMPTY_AFFINE",free:null,active:null,work:cap-B.left};
+  const P=A.chosen.map(j=>R[j]),M=basis(n,P.map(row),B);
+  const flats=[];let vanished=0;
+  for(const c of F){
+   B.pay(1+c.length);
+   const H=c.map(l=>M.reduce(bit(Math.abs(l)),Number(l<0))),G=basis(n,H,B,true);
+   if(G.bad!==null){vanished++;continue}
+   // Reconstruct independent reduced equations, not original-coordinate masks.
+   if(G.rank===0)return {...partial,status:"EMPTY_FLAT",free:n-A.rank,active:null,work:cap-B.left};
+   flats.push(G.chosen.map(j=>H[j]));
+  }
+  const span=basis(n,flats.flat().map(([a])=>[a,0]),B);
+  return {...partial,status:"CHART",free:n-A.rank,active:span.rank,flats:flats.length,vanished,work:cap-B.left};
+ }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {...partial,status:"UNKNOWN",work:cap-B.left};throw e}
+}
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([N>>i&1?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {solve,compactSolve,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {solve,compactSolve,residualChart,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();

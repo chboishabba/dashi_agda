@@ -1,0 +1,4165 @@
+{
+  "scope": "Exact full JS kernel and campaign executed in connector runtime; not Python full portfolio or native kernel. Logical work caps, not matched wall clock.",
+  "kernel": "f587af48438b1f3f0219ea4e06254fbe4fc08621",
+  "script": "dc31b41847ff50b7560ae89e87b64f594d9f56ca",
+  "status": "PASS",
+  "seed": 800369,
+  "chartCap": 40000000,
+  "solveCap": 2000000,
+  "rows": [
+    {
+      "family": "random3",
+      "n": 12,
+      "m": 51,
+      "planted": false,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 51,
+        "vanished": 0,
+        "work": 31675
+      },
+      "status": "WITNESS",
+      "solveWork": 13776,
+      "stats": {
+        "nodes": 8,
+        "units": 3,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 7,
+        "firstSplitFree": 12
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 3320
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 12,
+      "m": 75,
+      "planted": false,
+      "trial": 0,
+      "addedRank": 6,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 6,
+        "status": "CHART",
+        "free": 6,
+        "active": 6,
+        "flats": 46,
+        "vanished": 29,
+        "work": 40328
+      },
+      "status": "EMPTY",
+      "solveWork": 58171,
+      "stats": {
+        "nodes": 23,
+        "units": 14,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 6,
+        "rootRank": 6,
+        "preSplitRank": 6,
+        "maxBranchRank": 12,
+        "firstSplitFree": 6
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 6,
+        "discovery": 3740
+      }
+    },
+    {
+      "family": "random3",
+      "n": 12,
+      "m": 51,
+      "planted": false,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 51,
+        "vanished": 0,
+        "work": 31675
+      },
+      "status": "WITNESS",
+      "solveWork": 21780,
+      "stats": {
+        "nodes": 13,
+        "units": 8,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 12,
+        "firstSplitFree": 12
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 3320
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 12,
+      "m": 75,
+      "planted": false,
+      "trial": 1,
+      "addedRank": 6,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 6,
+        "status": "CHART",
+        "free": 6,
+        "active": 6,
+        "flats": 50,
+        "vanished": 25,
+        "work": 46868
+      },
+      "status": "EMPTY",
+      "solveWork": 54746,
+      "stats": {
+        "nodes": 22,
+        "units": 13,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 6,
+        "rootRank": 6,
+        "preSplitRank": 6,
+        "maxBranchRank": 12,
+        "firstSplitFree": 6
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 6,
+        "discovery": 3872
+      }
+    },
+    {
+      "family": "random3",
+      "n": 12,
+      "m": 51,
+      "planted": false,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 51,
+        "vanished": 0,
+        "work": 31675
+      },
+      "status": "WITNESS",
+      "solveWork": 57411,
+      "stats": {
+        "nodes": 52,
+        "units": 41,
+        "hall": 0,
+        "splits": 6,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 12,
+        "firstSplitFree": 12
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 3320
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 12,
+      "m": 75,
+      "planted": false,
+      "trial": 2,
+      "addedRank": 6,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 6,
+        "status": "CHART",
+        "free": 6,
+        "active": 6,
+        "flats": 46,
+        "vanished": 29,
+        "work": 47943
+      },
+      "status": "EMPTY",
+      "solveWork": 86293,
+      "stats": {
+        "nodes": 27,
+        "units": 18,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 6,
+        "rootRank": 6,
+        "preSplitRank": 6,
+        "maxBranchRank": 12,
+        "firstSplitFree": 6
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 6,
+        "discovery": 3740
+      }
+    },
+    {
+      "family": "random3",
+      "n": 12,
+      "m": 51,
+      "planted": false,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 51,
+        "vanished": 0,
+        "work": 31477
+      },
+      "status": "WITNESS",
+      "solveWork": 4649,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 0
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 3122
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 12,
+      "m": 75,
+      "planted": false,
+      "trial": 3,
+      "addedRank": 6,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 6,
+        "status": "CHART",
+        "free": 6,
+        "active": 6,
+        "flats": 50,
+        "vanished": 25,
+        "work": 46159
+      },
+      "status": "EMPTY",
+      "solveWork": 67437,
+      "stats": {
+        "nodes": 25,
+        "units": 16,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 6,
+        "rootRank": 6,
+        "preSplitRank": 6,
+        "maxBranchRank": 12,
+        "firstSplitFree": 6
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 6,
+        "discovery": 3608
+      }
+    },
+    {
+      "family": "random3",
+      "n": 12,
+      "m": 51,
+      "planted": true,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 51,
+        "vanished": 0,
+        "work": 31543
+      },
+      "status": "WITNESS",
+      "solveWork": 62915,
+      "stats": {
+        "nodes": 59,
+        "units": 48,
+        "hall": 0,
+        "splits": 5,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 12,
+        "firstSplitFree": 12
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 3188
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 12,
+      "m": 75,
+      "planted": true,
+      "trial": 0,
+      "addedRank": 6,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 6,
+        "status": "CHART",
+        "free": 6,
+        "active": 6,
+        "flats": 48,
+        "vanished": 27,
+        "work": 42250
+      },
+      "status": "WITNESS",
+      "solveWork": 48389,
+      "stats": {
+        "nodes": 21,
+        "units": 14,
+        "hall": 0,
+        "splits": 3,
+        "extracted": 6,
+        "rootRank": 6,
+        "preSplitRank": 6,
+        "maxBranchRank": 12,
+        "firstSplitFree": 6
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 6,
+        "discovery": 3740
+      }
+    },
+    {
+      "family": "random3",
+      "n": 12,
+      "m": 51,
+      "planted": true,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 51,
+        "vanished": 0,
+        "work": 31477
+      },
+      "status": "WITNESS",
+      "solveWork": 20499,
+      "stats": {
+        "nodes": 13,
+        "units": 10,
+        "hall": 0,
+        "splits": 2,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 12,
+        "firstSplitFree": 12
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 3122
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 12,
+      "m": 75,
+      "planted": true,
+      "trial": 1,
+      "addedRank": 6,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 6,
+        "status": "CHART",
+        "free": 6,
+        "active": 6,
+        "flats": 50,
+        "vanished": 25,
+        "work": 46527
+      },
+      "status": "WITNESS",
+      "solveWork": 32929,
+      "stats": {
+        "nodes": 7,
+        "units": 4,
+        "hall": 0,
+        "splits": 2,
+        "extracted": 6,
+        "rootRank": 6,
+        "preSplitRank": 6,
+        "maxBranchRank": 12,
+        "firstSplitFree": 6
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 6,
+        "discovery": 3740
+      }
+    },
+    {
+      "family": "random3",
+      "n": 12,
+      "m": 51,
+      "planted": true,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 51,
+        "vanished": 0,
+        "work": 31741
+      },
+      "status": "WITNESS",
+      "solveWork": 74454,
+      "stats": {
+        "nodes": 75,
+        "units": 56,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 12,
+        "firstSplitFree": 12
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 3386
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 12,
+      "m": 75,
+      "planted": true,
+      "trial": 2,
+      "addedRank": 6,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 6,
+        "status": "CHART",
+        "free": 6,
+        "active": 6,
+        "flats": 49,
+        "vanished": 26,
+        "work": 49550
+      },
+      "status": "WITNESS",
+      "solveWork": 83540,
+      "stats": {
+        "nodes": 33,
+        "units": 19,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 6,
+        "rootRank": 6,
+        "preSplitRank": 6,
+        "maxBranchRank": 12,
+        "firstSplitFree": 6
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 6,
+        "discovery": 3872
+      }
+    },
+    {
+      "family": "random3",
+      "n": 12,
+      "m": 51,
+      "planted": true,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 51,
+        "vanished": 0,
+        "work": 31477
+      },
+      "status": "WITNESS",
+      "solveWork": 53516,
+      "stats": {
+        "nodes": 54,
+        "units": 43,
+        "hall": 0,
+        "splits": 5,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 12,
+        "firstSplitFree": 12
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 3122
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 12,
+      "m": 75,
+      "planted": true,
+      "trial": 3,
+      "addedRank": 6,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 6,
+        "status": "CHART",
+        "free": 6,
+        "active": 6,
+        "flats": 49,
+        "vanished": 26,
+        "work": 44665
+      },
+      "status": "WITNESS",
+      "solveWork": 61301,
+      "stats": {
+        "nodes": 26,
+        "units": 17,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 6,
+        "rootRank": 6,
+        "preSplitRank": 6,
+        "maxBranchRank": 12,
+        "firstSplitFree": 6
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 6,
+        "discovery": 3740
+      }
+    },
+    {
+      "family": "random3",
+      "n": 20,
+      "m": 85,
+      "planted": false,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 20,
+        "active": 20,
+        "flats": 85,
+        "vanished": 0,
+        "work": 83123
+      },
+      "status": "WITNESS",
+      "solveWork": 96955,
+      "stats": {
+        "nodes": 31,
+        "units": 19,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 19,
+        "firstSplitFree": 20
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 5774
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 20,
+      "m": 125,
+      "planted": false,
+      "trial": 0,
+      "addedRank": 10,
+      "chart": {
+        "extracted": 10,
+        "affineRank": 10,
+        "status": "CHART",
+        "free": 10,
+        "active": 10,
+        "flats": 85,
+        "vanished": 40,
+        "work": 146191
+      },
+      "status": "EMPTY",
+      "solveWork": 414445,
+      "stats": {
+        "nodes": 71,
+        "units": 50,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 10,
+        "rootRank": 10,
+        "preSplitRank": 10,
+        "maxBranchRank": 20,
+        "firstSplitFree": 10
+      },
+      "compression": {
+        "extracted": 10,
+        "retained": 10,
+        "discovery": 6924
+      }
+    },
+    {
+      "family": "random3",
+      "n": 20,
+      "m": 85,
+      "planted": false,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 20,
+        "active": 20,
+        "flats": 85,
+        "vanished": 0,
+        "work": 83321
+      },
+      "status": "WITNESS",
+      "solveWork": 203044,
+      "stats": {
+        "nodes": 74,
+        "units": 58,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 19,
+        "firstSplitFree": 20
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 5972
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 20,
+      "m": 125,
+      "planted": false,
+      "trial": 1,
+      "addedRank": 10,
+      "chart": {
+        "extracted": 10,
+        "affineRank": 10,
+        "status": "CHART",
+        "free": 10,
+        "active": 10,
+        "flats": 85,
+        "vanished": 40,
+        "work": 129288
+      },
+      "status": "EMPTY",
+      "solveWork": 339273,
+      "stats": {
+        "nodes": 60,
+        "units": 41,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 10,
+        "rootRank": 10,
+        "preSplitRank": 10,
+        "maxBranchRank": 20,
+        "firstSplitFree": 10
+      },
+      "compression": {
+        "extracted": 10,
+        "retained": 10,
+        "discovery": 7122
+      }
+    },
+    {
+      "family": "random3",
+      "n": 20,
+      "m": 85,
+      "planted": false,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 20,
+        "active": 20,
+        "flats": 85,
+        "vanished": 0,
+        "work": 82991
+      },
+      "status": "WITNESS",
+      "solveWork": 453812,
+      "stats": {
+        "nodes": 157,
+        "units": 135,
+        "hall": 0,
+        "splits": 11,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 20,
+        "firstSplitFree": 20
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 5642
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 20,
+      "m": 125,
+      "planted": false,
+      "trial": 2,
+      "addedRank": 10,
+      "chart": {
+        "extracted": 10,
+        "affineRank": 10,
+        "status": "CHART",
+        "free": 10,
+        "active": 10,
+        "flats": 83,
+        "vanished": 42,
+        "work": 150310
+      },
+      "status": "EMPTY",
+      "solveWork": 177418,
+      "stats": {
+        "nodes": 32,
+        "units": 23,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 10,
+        "rootRank": 10,
+        "preSplitRank": 10,
+        "maxBranchRank": 19,
+        "firstSplitFree": 10
+      },
+      "compression": {
+        "extracted": 10,
+        "retained": 10,
+        "discovery": 6726
+      }
+    },
+    {
+      "family": "random3",
+      "n": 20,
+      "m": 85,
+      "planted": false,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 20,
+        "active": 20,
+        "flats": 85,
+        "vanished": 0,
+        "work": 83123
+      },
+      "status": "WITNESS",
+      "solveWork": 80290,
+      "stats": {
+        "nodes": 21,
+        "units": 13,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 20,
+        "firstSplitFree": 20
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 5774
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 20,
+      "m": 125,
+      "planted": false,
+      "trial": 3,
+      "addedRank": 10,
+      "chart": {
+        "extracted": 10,
+        "affineRank": 10,
+        "status": "CHART",
+        "free": 10,
+        "active": 10,
+        "flats": 85,
+        "vanished": 40,
+        "work": 151857
+      },
+      "status": "EMPTY",
+      "solveWork": 374819,
+      "stats": {
+        "nodes": 68,
+        "units": 53,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 10,
+        "rootRank": 10,
+        "preSplitRank": 10,
+        "maxBranchRank": 20,
+        "firstSplitFree": 10
+      },
+      "compression": {
+        "extracted": 10,
+        "retained": 10,
+        "discovery": 6924
+      }
+    },
+    {
+      "family": "random3",
+      "n": 20,
+      "m": 85,
+      "planted": true,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 20,
+        "active": 20,
+        "flats": 85,
+        "vanished": 0,
+        "work": 83255
+      },
+      "status": "WITNESS",
+      "solveWork": 170672,
+      "stats": {
+        "nodes": 66,
+        "units": 52,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 20,
+        "firstSplitFree": 20
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 5906
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 20,
+      "m": 125,
+      "planted": true,
+      "trial": 0,
+      "addedRank": 10,
+      "chart": {
+        "extracted": 10,
+        "affineRank": 10,
+        "status": "CHART",
+        "free": 10,
+        "active": 10,
+        "flats": 80,
+        "vanished": 45,
+        "work": 105578
+      },
+      "status": "WITNESS",
+      "solveWork": 129809,
+      "stats": {
+        "nodes": 15,
+        "units": 10,
+        "hall": 0,
+        "splits": 3,
+        "extracted": 10,
+        "rootRank": 10,
+        "preSplitRank": 10,
+        "maxBranchRank": 19,
+        "firstSplitFree": 10
+      },
+      "compression": {
+        "extracted": 10,
+        "retained": 10,
+        "discovery": 6990
+      }
+    },
+    {
+      "family": "random3",
+      "n": 20,
+      "m": 85,
+      "planted": true,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 20,
+        "active": 20,
+        "flats": 85,
+        "vanished": 0,
+        "work": 83123
+      },
+      "status": "WITNESS",
+      "solveWork": 284790,
+      "stats": {
+        "nodes": 118,
+        "units": 97,
+        "hall": 0,
+        "splits": 13,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 20,
+        "firstSplitFree": 20
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 5774
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 20,
+      "m": 125,
+      "planted": true,
+      "trial": 1,
+      "addedRank": 10,
+      "chart": {
+        "extracted": 10,
+        "affineRank": 10,
+        "status": "CHART",
+        "free": 10,
+        "active": 10,
+        "flats": 84,
+        "vanished": 41,
+        "work": 143049
+      },
+      "status": "WITNESS",
+      "solveWork": 188132,
+      "stats": {
+        "nodes": 31,
+        "units": 23,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 10,
+        "rootRank": 10,
+        "preSplitRank": 10,
+        "maxBranchRank": 20,
+        "firstSplitFree": 10
+      },
+      "compression": {
+        "extracted": 10,
+        "retained": 10,
+        "discovery": 6924
+      }
+    },
+    {
+      "family": "random3",
+      "n": 20,
+      "m": 85,
+      "planted": true,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 20,
+        "active": 20,
+        "flats": 85,
+        "vanished": 0,
+        "work": 83255
+      },
+      "status": "WITNESS",
+      "solveWork": 92533,
+      "stats": {
+        "nodes": 36,
+        "units": 28,
+        "hall": 0,
+        "splits": 6,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 20,
+        "firstSplitFree": 20
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 5906
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 20,
+      "m": 125,
+      "planted": true,
+      "trial": 2,
+      "addedRank": 10,
+      "chart": {
+        "extracted": 10,
+        "affineRank": 10,
+        "status": "CHART",
+        "free": 10,
+        "active": 10,
+        "flats": 85,
+        "vanished": 40,
+        "work": 135255
+      },
+      "status": "WITNESS",
+      "solveWork": 304730,
+      "stats": {
+        "nodes": 48,
+        "units": 32,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 10,
+        "rootRank": 10,
+        "preSplitRank": 10,
+        "maxBranchRank": 20,
+        "firstSplitFree": 10
+      },
+      "compression": {
+        "extracted": 10,
+        "retained": 10,
+        "discovery": 7056
+      }
+    },
+    {
+      "family": "random3",
+      "n": 20,
+      "m": 85,
+      "planted": true,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 20,
+        "active": 20,
+        "flats": 85,
+        "vanished": 0,
+        "work": 83123
+      },
+      "status": "WITNESS",
+      "solveWork": 83428,
+      "stats": {
+        "nodes": 22,
+        "units": 10,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 19,
+        "firstSplitFree": 20
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 5774
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 20,
+      "m": 125,
+      "planted": true,
+      "trial": 3,
+      "addedRank": 10,
+      "chart": {
+        "extracted": 10,
+        "affineRank": 10,
+        "status": "CHART",
+        "free": 10,
+        "active": 10,
+        "flats": 85,
+        "vanished": 40,
+        "work": 131025
+      },
+      "status": "WITNESS",
+      "solveWork": 81199,
+      "stats": {
+        "nodes": 10,
+        "units": 6,
+        "hall": 0,
+        "splits": 3,
+        "extracted": 10,
+        "rootRank": 10,
+        "preSplitRank": 10,
+        "maxBranchRank": 19,
+        "firstSplitFree": 10
+      },
+      "compression": {
+        "extracted": 10,
+        "retained": 10,
+        "discovery": 6858
+      }
+    },
+    {
+      "family": "random3",
+      "n": 32,
+      "m": 136,
+      "planted": false,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 32,
+        "active": 32,
+        "flats": 136,
+        "vanished": 0,
+        "work": 205463
+      },
+      "status": "WITNESS",
+      "solveWork": 852917,
+      "stats": {
+        "nodes": 131,
+        "units": 110,
+        "hall": 0,
+        "splits": 13,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 29,
+        "firstSplitFree": 32
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 9488
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 32,
+      "m": 200,
+      "planted": false,
+      "trial": 0,
+      "addedRank": 16,
+      "chart": {
+        "extracted": 16,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 16,
+        "active": 16,
+        "flats": 134,
+        "vanished": 66,
+        "work": 321847
+      },
+      "status": "EMPTY",
+      "solveWork": 918911,
+      "stats": {
+        "nodes": 77,
+        "units": 64,
+        "hall": 0,
+        "splits": 6,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 32,
+        "firstSplitFree": 16
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 11550
+      }
+    },
+    {
+      "family": "random3",
+      "n": 32,
+      "m": 136,
+      "planted": false,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 32,
+        "active": 32,
+        "flats": 136,
+        "vanished": 0,
+        "work": 205397
+      },
+      "status": "EMPTY",
+      "solveWork": 1865666,
+      "stats": {
+        "nodes": 321,
+        "units": 288,
+        "hall": 0,
+        "splits": 16,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 31,
+        "firstSplitFree": 32
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 9422
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 32,
+      "m": 200,
+      "planted": false,
+      "trial": 1,
+      "addedRank": 16,
+      "chart": {
+        "extracted": 16,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 16,
+        "active": 16,
+        "flats": 135,
+        "vanished": 65,
+        "work": 333554
+      },
+      "status": "EMPTY",
+      "solveWork": 778953,
+      "stats": {
+        "nodes": 70,
+        "units": 59,
+        "hall": 0,
+        "splits": 5,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 31,
+        "firstSplitFree": 16
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 11418
+      }
+    },
+    {
+      "family": "random3",
+      "n": 32,
+      "m": 136,
+      "planted": false,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 32,
+        "active": 32,
+        "flats": 136,
+        "vanished": 0,
+        "work": 205397
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999999,
+      "stats": {
+        "nodes": 428,
+        "units": 379,
+        "hall": 0,
+        "splits": 28,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 30,
+        "firstSplitFree": 32
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 9422
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 32,
+      "m": 200,
+      "planted": false,
+      "trial": 2,
+      "addedRank": 16,
+      "chart": {
+        "extracted": 16,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 16,
+        "active": 16,
+        "flats": 135,
+        "vanished": 65,
+        "work": 378246
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999973,
+      "stats": {
+        "nodes": 152,
+        "units": 121,
+        "hall": 0,
+        "splits": 15,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 32,
+        "firstSplitFree": 16
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 11484
+      }
+    },
+    {
+      "family": "random3",
+      "n": 32,
+      "m": 136,
+      "planted": false,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 32,
+        "active": 32,
+        "flats": 136,
+        "vanished": 0,
+        "work": 205463
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999990,
+      "stats": {
+        "nodes": 429,
+        "units": 378,
+        "hall": 0,
+        "splits": 25,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 31,
+        "firstSplitFree": 32
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 9488
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 32,
+      "m": 200,
+      "planted": false,
+      "trial": 3,
+      "addedRank": 16,
+      "chart": {
+        "extracted": 16,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 16,
+        "active": 16,
+        "flats": 136,
+        "vanished": 64,
+        "work": 361028
+      },
+      "status": "EMPTY",
+      "solveWork": 1638130,
+      "stats": {
+        "nodes": 134,
+        "units": 111,
+        "hall": 0,
+        "splits": 11,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 32,
+        "firstSplitFree": 16
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 11616
+      }
+    },
+    {
+      "family": "random3",
+      "n": 32,
+      "m": 136,
+      "planted": true,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 32,
+        "active": 32,
+        "flats": 136,
+        "vanished": 0,
+        "work": 205397
+      },
+      "status": "WITNESS",
+      "solveWork": 1399268,
+      "stats": {
+        "nodes": 266,
+        "units": 234,
+        "hall": 0,
+        "splits": 18,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 31,
+        "firstSplitFree": 32
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 9422
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 32,
+      "m": 200,
+      "planted": true,
+      "trial": 0,
+      "addedRank": 16,
+      "chart": {
+        "extracted": 16,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 16,
+        "active": 16,
+        "flats": 136,
+        "vanished": 64,
+        "work": 338145
+      },
+      "status": "WITNESS",
+      "solveWork": 1162650,
+      "stats": {
+        "nodes": 101,
+        "units": 80,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 32,
+        "firstSplitFree": 16
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 11550
+      }
+    },
+    {
+      "family": "random3",
+      "n": 32,
+      "m": 136,
+      "planted": true,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 32,
+        "active": 32,
+        "flats": 136,
+        "vanished": 0,
+        "work": 205463
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999962,
+      "stats": {
+        "nodes": 416,
+        "units": 364,
+        "hall": 0,
+        "splits": 27,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 32,
+        "firstSplitFree": 32
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 9488
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 32,
+      "m": 200,
+      "planted": true,
+      "trial": 1,
+      "addedRank": 16,
+      "chart": {
+        "extracted": 16,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 16,
+        "active": 16,
+        "flats": 135,
+        "vanished": 65,
+        "work": 350398
+      },
+      "status": "WITNESS",
+      "solveWork": 1054537,
+      "stats": {
+        "nodes": 101,
+        "units": 82,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 31,
+        "firstSplitFree": 16
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 11616
+      }
+    },
+    {
+      "family": "random3",
+      "n": 32,
+      "m": 136,
+      "planted": true,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 32,
+        "active": 32,
+        "flats": 136,
+        "vanished": 0,
+        "work": 205463
+      },
+      "status": "WITNESS",
+      "solveWork": 220942,
+      "stats": {
+        "nodes": 34,
+        "units": 23,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 29,
+        "firstSplitFree": 32
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 9488
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 32,
+      "m": 200,
+      "planted": true,
+      "trial": 2,
+      "addedRank": 16,
+      "chart": {
+        "extracted": 16,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 16,
+        "active": 16,
+        "flats": 133,
+        "vanished": 67,
+        "work": 320358
+      },
+      "status": "WITNESS",
+      "solveWork": 1470116,
+      "stats": {
+        "nodes": 126,
+        "units": 101,
+        "hall": 0,
+        "splits": 12,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 32,
+        "firstSplitFree": 16
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 11616
+      }
+    },
+    {
+      "family": "random3",
+      "n": 32,
+      "m": 136,
+      "planted": true,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 32,
+        "active": 32,
+        "flats": 136,
+        "vanished": 0,
+        "work": 205463
+      },
+      "status": "WITNESS",
+      "solveWork": 163358,
+      "stats": {
+        "nodes": 29,
+        "units": 23,
+        "hall": 0,
+        "splits": 5,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 28,
+        "firstSplitFree": 32
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 9488
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 32,
+      "m": 200,
+      "planted": true,
+      "trial": 3,
+      "addedRank": 16,
+      "chart": {
+        "extracted": 16,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 16,
+        "active": 16,
+        "flats": 136,
+        "vanished": 64,
+        "work": 373786
+      },
+      "status": "WITNESS",
+      "solveWork": 530724,
+      "stats": {
+        "nodes": 28,
+        "units": 20,
+        "hall": 0,
+        "splits": 6,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 32,
+        "firstSplitFree": 16
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 11616
+      }
+    },
+    {
+      "family": "random3",
+      "n": 48,
+      "m": 204,
+      "planted": false,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 204,
+        "vanished": 0,
+        "work": 452659
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999947,
+      "stats": {
+        "nodes": 191,
+        "units": 169,
+        "hall": 0,
+        "splits": 15,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 45,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 14264
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 48,
+      "m": 300,
+      "planted": false,
+      "trial": 0,
+      "addedRank": 24,
+      "chart": {
+        "extracted": 24,
+        "affineRank": 24,
+        "status": "CHART",
+        "free": 24,
+        "active": 24,
+        "flats": 204,
+        "vanished": 96,
+        "work": 787736
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999938,
+      "stats": {
+        "nodes": 79,
+        "units": 58,
+        "hall": 0,
+        "splits": 12,
+        "extracted": 24,
+        "rootRank": 24,
+        "preSplitRank": 24,
+        "maxBranchRank": 48,
+        "firstSplitFree": 24
+      },
+      "compression": {
+        "extracted": 24,
+        "retained": 24,
+        "discovery": 18032
+      }
+    },
+    {
+      "family": "random3",
+      "n": 48,
+      "m": 204,
+      "planted": false,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 204,
+        "vanished": 0,
+        "work": 452725
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999974,
+      "stats": {
+        "nodes": 207,
+        "units": 182,
+        "hall": 0,
+        "splits": 17,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 45,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 14330
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 48,
+      "m": 300,
+      "planted": false,
+      "trial": 1,
+      "addedRank": 24,
+      "chart": {
+        "extracted": 24,
+        "affineRank": 24,
+        "status": "CHART",
+        "free": 24,
+        "active": 24,
+        "flats": 204,
+        "vanished": 96,
+        "work": 787840
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999960,
+      "stats": {
+        "nodes": 98,
+        "units": 85,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 24,
+        "rootRank": 24,
+        "preSplitRank": 24,
+        "maxBranchRank": 46,
+        "firstSplitFree": 24
+      },
+      "compression": {
+        "extracted": 24,
+        "retained": 24,
+        "discovery": 18032
+      }
+    },
+    {
+      "family": "random3",
+      "n": 48,
+      "m": 204,
+      "planted": false,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 204,
+        "vanished": 0,
+        "work": 452659
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999931,
+      "stats": {
+        "nodes": 252,
+        "units": 223,
+        "hall": 0,
+        "splits": 17,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 46,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 14264
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 48,
+      "m": 300,
+      "planted": false,
+      "trial": 2,
+      "addedRank": 24,
+      "chart": {
+        "extracted": 24,
+        "affineRank": 24,
+        "status": "CHART",
+        "free": 24,
+        "active": 24,
+        "flats": 204,
+        "vanished": 96,
+        "work": 812618
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999983,
+      "stats": {
+        "nodes": 94,
+        "units": 77,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 24,
+        "rootRank": 24,
+        "preSplitRank": 24,
+        "maxBranchRank": 45,
+        "firstSplitFree": 24
+      },
+      "compression": {
+        "extracted": 24,
+        "retained": 24,
+        "discovery": 18032
+      }
+    },
+    {
+      "family": "random3",
+      "n": 48,
+      "m": 204,
+      "planted": false,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 204,
+        "vanished": 0,
+        "work": 452593
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999990,
+      "stats": {
+        "nodes": 226,
+        "units": 204,
+        "hall": 0,
+        "splits": 14,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 44,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 14198
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 48,
+      "m": 300,
+      "planted": false,
+      "trial": 3,
+      "addedRank": 24,
+      "chart": {
+        "extracted": 24,
+        "affineRank": 24,
+        "status": "CHART",
+        "free": 24,
+        "active": 24,
+        "flats": 204,
+        "vanished": 96,
+        "work": 872255
+      },
+      "status": "UNKNOWN",
+      "solveWork": 2000000,
+      "stats": {
+        "nodes": 82,
+        "units": 66,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 24,
+        "rootRank": 24,
+        "preSplitRank": 24,
+        "maxBranchRank": 45,
+        "firstSplitFree": 24
+      },
+      "compression": {
+        "extracted": 24,
+        "retained": 24,
+        "discovery": 17966
+      }
+    },
+    {
+      "family": "random3",
+      "n": 48,
+      "m": 204,
+      "planted": true,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 204,
+        "vanished": 0,
+        "work": 452725
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999939,
+      "stats": {
+        "nodes": 213,
+        "units": 191,
+        "hall": 0,
+        "splits": 14,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 44,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 14330
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 48,
+      "m": 300,
+      "planted": true,
+      "trial": 0,
+      "addedRank": 24,
+      "chart": {
+        "extracted": 24,
+        "affineRank": 24,
+        "status": "CHART",
+        "free": 24,
+        "active": 24,
+        "flats": 203,
+        "vanished": 97,
+        "work": 869137
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999974,
+      "stats": {
+        "nodes": 87,
+        "units": 75,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 24,
+        "rootRank": 24,
+        "preSplitRank": 24,
+        "maxBranchRank": 47,
+        "firstSplitFree": 24
+      },
+      "compression": {
+        "extracted": 24,
+        "retained": 24,
+        "discovery": 18098
+      }
+    },
+    {
+      "family": "random3",
+      "n": 48,
+      "m": 204,
+      "planted": true,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 204,
+        "vanished": 0,
+        "work": 452527
+      },
+      "status": "UNKNOWN",
+      "solveWork": 2000000,
+      "stats": {
+        "nodes": 177,
+        "units": 157,
+        "hall": 0,
+        "splits": 13,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 40,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 14132
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 48,
+      "m": 300,
+      "planted": true,
+      "trial": 1,
+      "addedRank": 24,
+      "chart": {
+        "extracted": 24,
+        "affineRank": 24,
+        "status": "CHART",
+        "free": 24,
+        "active": 24,
+        "flats": 204,
+        "vanished": 96,
+        "work": 859003
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999932,
+      "stats": {
+        "nodes": 68,
+        "units": 55,
+        "hall": 0,
+        "splits": 8,
+        "extracted": 24,
+        "rootRank": 24,
+        "preSplitRank": 24,
+        "maxBranchRank": 48,
+        "firstSplitFree": 24
+      },
+      "compression": {
+        "extracted": 24,
+        "retained": 24,
+        "discovery": 17834
+      }
+    },
+    {
+      "family": "random3",
+      "n": 48,
+      "m": 204,
+      "planted": true,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 204,
+        "vanished": 0,
+        "work": 452527
+      },
+      "status": "UNKNOWN",
+      "solveWork": 2000000,
+      "stats": {
+        "nodes": 202,
+        "units": 176,
+        "hall": 0,
+        "splits": 17,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 47,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 14132
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 48,
+      "m": 300,
+      "planted": true,
+      "trial": 2,
+      "addedRank": 24,
+      "chart": {
+        "extracted": 24,
+        "affineRank": 24,
+        "status": "CHART",
+        "free": 24,
+        "active": 24,
+        "flats": 204,
+        "vanished": 96,
+        "work": 892416
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999946,
+      "stats": {
+        "nodes": 86,
+        "units": 68,
+        "hall": 0,
+        "splits": 11,
+        "extracted": 24,
+        "rootRank": 24,
+        "preSplitRank": 24,
+        "maxBranchRank": 45,
+        "firstSplitFree": 24
+      },
+      "compression": {
+        "extracted": 24,
+        "retained": 24,
+        "discovery": 17900
+      }
+    },
+    {
+      "family": "random3",
+      "n": 48,
+      "m": 204,
+      "planted": true,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 204,
+        "vanished": 0,
+        "work": 452659
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999941,
+      "stats": {
+        "nodes": 180,
+        "units": 159,
+        "hall": 0,
+        "splits": 13,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 46,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 14264
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 48,
+      "m": 300,
+      "planted": true,
+      "trial": 3,
+      "addedRank": 24,
+      "chart": {
+        "extracted": 24,
+        "affineRank": 24,
+        "status": "CHART",
+        "free": 24,
+        "active": 24,
+        "flats": 204,
+        "vanished": 96,
+        "work": 894679
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999938,
+      "stats": {
+        "nodes": 77,
+        "units": 60,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 24,
+        "rootRank": 24,
+        "preSplitRank": 24,
+        "maxBranchRank": 48,
+        "firstSplitFree": 24
+      },
+      "compression": {
+        "extracted": 24,
+        "retained": 24,
+        "discovery": 17966
+      }
+    },
+    {
+      "family": "random3",
+      "n": 72,
+      "m": 307,
+      "planted": false,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 72,
+        "active": 72,
+        "flats": 307,
+        "vanished": 0,
+        "work": 1010037
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999918,
+      "stats": {
+        "nodes": 92,
+        "units": 80,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 61,
+        "firstSplitFree": 72
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 21498
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 72,
+      "m": 451,
+      "planted": false,
+      "trial": 0,
+      "addedRank": 36,
+      "chart": {
+        "extracted": 36,
+        "affineRank": 36,
+        "status": "CHART",
+        "free": 36,
+        "active": 36,
+        "flats": 307,
+        "vanished": 144,
+        "work": 1878163
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999951,
+      "stats": {
+        "nodes": 27,
+        "units": 14,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 36,
+        "rootRank": 36,
+        "preSplitRank": 36,
+        "maxBranchRank": 52,
+        "firstSplitFree": 36
+      },
+      "compression": {
+        "extracted": 36,
+        "retained": 36,
+        "discovery": 28446
+      }
+    },
+    {
+      "family": "random3",
+      "n": 72,
+      "m": 307,
+      "planted": false,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 72,
+        "active": 72,
+        "flats": 307,
+        "vanished": 0,
+        "work": 1010037
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999974,
+      "stats": {
+        "nodes": 89,
+        "units": 75,
+        "hall": 0,
+        "splits": 12,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 63,
+        "firstSplitFree": 72
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 21498
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 72,
+      "m": 451,
+      "planted": false,
+      "trial": 1,
+      "addedRank": 36,
+      "chart": {
+        "extracted": 36,
+        "affineRank": 36,
+        "status": "CHART",
+        "free": 36,
+        "active": 36,
+        "flats": 307,
+        "vanished": 144,
+        "work": 2112664
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999921,
+      "stats": {
+        "nodes": 35,
+        "units": 25,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 36,
+        "rootRank": 36,
+        "preSplitRank": 36,
+        "maxBranchRank": 55,
+        "firstSplitFree": 36
+      },
+      "compression": {
+        "extracted": 36,
+        "retained": 36,
+        "discovery": 28446
+      }
+    },
+    {
+      "family": "random3",
+      "n": 72,
+      "m": 307,
+      "planted": false,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 72,
+        "active": 72,
+        "flats": 307,
+        "vanished": 0,
+        "work": 1010103
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999979,
+      "stats": {
+        "nodes": 76,
+        "units": 60,
+        "hall": 0,
+        "splits": 14,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 61,
+        "firstSplitFree": 72
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 21564
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 72,
+      "m": 451,
+      "planted": false,
+      "trial": 2,
+      "addedRank": 36,
+      "chart": {
+        "extracted": 36,
+        "affineRank": 36,
+        "status": "CHART",
+        "free": 36,
+        "active": 36,
+        "flats": 307,
+        "vanished": 144,
+        "work": 2126970
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999909,
+      "stats": {
+        "nodes": 41,
+        "units": 33,
+        "hall": 0,
+        "splits": 6,
+        "extracted": 36,
+        "rootRank": 36,
+        "preSplitRank": 36,
+        "maxBranchRank": 60,
+        "firstSplitFree": 36
+      },
+      "compression": {
+        "extracted": 36,
+        "retained": 36,
+        "discovery": 28446
+      }
+    },
+    {
+      "family": "random3",
+      "n": 72,
+      "m": 307,
+      "planted": false,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 72,
+        "active": 72,
+        "flats": 307,
+        "vanished": 0,
+        "work": 1010037
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999926,
+      "stats": {
+        "nodes": 111,
+        "units": 91,
+        "hall": 0,
+        "splits": 15,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 57,
+        "firstSplitFree": 72
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 21498
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 72,
+      "m": 451,
+      "planted": false,
+      "trial": 3,
+      "addedRank": 36,
+      "chart": {
+        "extracted": 36,
+        "affineRank": 36,
+        "status": "CHART",
+        "free": 36,
+        "active": 36,
+        "flats": 307,
+        "vanished": 144,
+        "work": 1990666
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999954,
+      "stats": {
+        "nodes": 25,
+        "units": 15,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 36,
+        "rootRank": 36,
+        "preSplitRank": 36,
+        "maxBranchRank": 60,
+        "firstSplitFree": 36
+      },
+      "compression": {
+        "extracted": 36,
+        "retained": 36,
+        "discovery": 28446
+      }
+    },
+    {
+      "family": "random3",
+      "n": 72,
+      "m": 307,
+      "planted": true,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 72,
+        "active": 72,
+        "flats": 307,
+        "vanished": 0,
+        "work": 1010037
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999997,
+      "stats": {
+        "nodes": 92,
+        "units": 77,
+        "hall": 0,
+        "splits": 12,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 63,
+        "firstSplitFree": 72
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 21498
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 72,
+      "m": 451,
+      "planted": true,
+      "trial": 0,
+      "addedRank": 36,
+      "chart": {
+        "extracted": 36,
+        "affineRank": 36,
+        "status": "CHART",
+        "free": 36,
+        "active": 36,
+        "flats": 307,
+        "vanished": 144,
+        "work": 2066435
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999961,
+      "stats": {
+        "nodes": 26,
+        "units": 16,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 36,
+        "rootRank": 36,
+        "preSplitRank": 36,
+        "maxBranchRank": 61,
+        "firstSplitFree": 36
+      },
+      "compression": {
+        "extracted": 36,
+        "retained": 36,
+        "discovery": 28446
+      }
+    },
+    {
+      "family": "random3",
+      "n": 72,
+      "m": 307,
+      "planted": true,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 72,
+        "active": 72,
+        "flats": 307,
+        "vanished": 0,
+        "work": 1010103
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999887,
+      "stats": {
+        "nodes": 86,
+        "units": 68,
+        "hall": 0,
+        "splits": 16,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 62,
+        "firstSplitFree": 72
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 21564
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 72,
+      "m": 451,
+      "planted": true,
+      "trial": 1,
+      "addedRank": 36,
+      "chart": {
+        "extracted": 36,
+        "affineRank": 36,
+        "status": "CHART",
+        "free": 36,
+        "active": 36,
+        "flats": 307,
+        "vanished": 144,
+        "work": 2205033
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999982,
+      "stats": {
+        "nodes": 19,
+        "units": 8,
+        "hall": 0,
+        "splits": 10,
+        "extracted": 36,
+        "rootRank": 36,
+        "preSplitRank": 36,
+        "maxBranchRank": 53,
+        "firstSplitFree": 36
+      },
+      "compression": {
+        "extracted": 36,
+        "retained": 36,
+        "discovery": 28512
+      }
+    },
+    {
+      "family": "random3",
+      "n": 72,
+      "m": 307,
+      "planted": true,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 72,
+        "active": 72,
+        "flats": 307,
+        "vanished": 0,
+        "work": 1010037
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999997,
+      "stats": {
+        "nodes": 128,
+        "units": 111,
+        "hall": 0,
+        "splits": 12,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 47,
+        "firstSplitFree": 72
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 21498
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 72,
+      "m": 451,
+      "planted": true,
+      "trial": 2,
+      "addedRank": 36,
+      "chart": {
+        "extracted": 36,
+        "affineRank": 36,
+        "status": "CHART",
+        "free": 36,
+        "active": 36,
+        "flats": 307,
+        "vanished": 144,
+        "work": 1684802
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999894,
+      "stats": {
+        "nodes": 31,
+        "units": 20,
+        "hall": 0,
+        "splits": 8,
+        "extracted": 36,
+        "rootRank": 36,
+        "preSplitRank": 36,
+        "maxBranchRank": 52,
+        "firstSplitFree": 36
+      },
+      "compression": {
+        "extracted": 36,
+        "retained": 36,
+        "discovery": 28446
+      }
+    },
+    {
+      "family": "random3",
+      "n": 72,
+      "m": 307,
+      "planted": true,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 72,
+        "active": 72,
+        "flats": 307,
+        "vanished": 0,
+        "work": 1010103
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999914,
+      "stats": {
+        "nodes": 98,
+        "units": 87,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 65,
+        "firstSplitFree": 72
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 21564
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 72,
+      "m": 451,
+      "planted": true,
+      "trial": 3,
+      "addedRank": 36,
+      "chart": {
+        "extracted": 36,
+        "affineRank": 36,
+        "status": "CHART",
+        "free": 36,
+        "active": 36,
+        "flats": 307,
+        "vanished": 144,
+        "work": 2037532
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999896,
+      "stats": {
+        "nodes": 34,
+        "units": 25,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 36,
+        "rootRank": 36,
+        "preSplitRank": 36,
+        "maxBranchRank": 62,
+        "firstSplitFree": 36
+      },
+      "compression": {
+        "extracted": 36,
+        "retained": 36,
+        "discovery": 28512
+      }
+    },
+    {
+      "family": "random3",
+      "n": 96,
+      "m": 409,
+      "planted": false,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 409,
+        "vanished": 0,
+        "work": 1780065
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999943,
+      "stats": {
+        "nodes": 84,
+        "units": 75,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 62,
+        "firstSplitFree": 96
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 28728
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 96,
+      "m": 601,
+      "planted": false,
+      "trial": 0,
+      "addedRank": 48,
+      "chart": {
+        "extracted": 48,
+        "affineRank": 48,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 409,
+        "vanished": 192,
+        "work": 3224263
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999954,
+      "stats": {
+        "nodes": 12,
+        "units": 3,
+        "hall": 0,
+        "splits": 8,
+        "extracted": 48,
+        "rootRank": 48,
+        "preSplitRank": 48,
+        "maxBranchRank": 59,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 48,
+        "retained": 48,
+        "discovery": 39720
+      }
+    },
+    {
+      "family": "random3",
+      "n": 96,
+      "m": 409,
+      "planted": false,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 409,
+        "vanished": 0,
+        "work": 1780065
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999999,
+      "stats": {
+        "nodes": 60,
+        "units": 44,
+        "hall": 0,
+        "splits": 15,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 59,
+        "firstSplitFree": 96
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 28728
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 96,
+      "m": 601,
+      "planted": false,
+      "trial": 1,
+      "addedRank": 48,
+      "chart": {
+        "extracted": 48,
+        "affineRank": 48,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 409,
+        "vanished": 192,
+        "work": 3293142
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999926,
+      "stats": {
+        "nodes": 13,
+        "units": 5,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 48,
+        "rootRank": 48,
+        "preSplitRank": 48,
+        "maxBranchRank": 60,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 48,
+        "retained": 48,
+        "discovery": 39720
+      }
+    },
+    {
+      "family": "random3",
+      "n": 96,
+      "m": 409,
+      "planted": false,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 409,
+        "vanished": 0,
+        "work": 1780065
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999892,
+      "stats": {
+        "nodes": 72,
+        "units": 63,
+        "hall": 0,
+        "splits": 8,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 70,
+        "firstSplitFree": 96
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 28728
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 96,
+      "m": 601,
+      "planted": false,
+      "trial": 2,
+      "addedRank": 48,
+      "chart": {
+        "extracted": 48,
+        "affineRank": 48,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 409,
+        "vanished": 192,
+        "work": 3374138
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999860,
+      "stats": {
+        "nodes": 25,
+        "units": 20,
+        "hall": 0,
+        "splits": 4,
+        "extracted": 48,
+        "rootRank": 48,
+        "preSplitRank": 48,
+        "maxBranchRank": 72,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 48,
+        "retained": 48,
+        "discovery": 39720
+      }
+    },
+    {
+      "family": "random3",
+      "n": 96,
+      "m": 409,
+      "planted": false,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 409,
+        "vanished": 0,
+        "work": 1780065
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999895,
+      "stats": {
+        "nodes": 79,
+        "units": 64,
+        "hall": 0,
+        "splits": 11,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 47,
+        "firstSplitFree": 96
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 28728
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 96,
+      "m": 601,
+      "planted": false,
+      "trial": 3,
+      "addedRank": 48,
+      "chart": {
+        "extracted": 48,
+        "affineRank": 48,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 409,
+        "vanished": 192,
+        "work": 3089251
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999902,
+      "stats": {
+        "nodes": 17,
+        "units": 10,
+        "hall": 0,
+        "splits": 6,
+        "extracted": 48,
+        "rootRank": 48,
+        "preSplitRank": 48,
+        "maxBranchRank": 64,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 48,
+        "retained": 48,
+        "discovery": 39720
+      }
+    },
+    {
+      "family": "random3",
+      "n": 96,
+      "m": 409,
+      "planted": true,
+      "trial": 0,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 409,
+        "vanished": 0,
+        "work": 1780065
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999993,
+      "stats": {
+        "nodes": 86,
+        "units": 75,
+        "hall": 0,
+        "splits": 9,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 65,
+        "firstSplitFree": 96
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 28728
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 96,
+      "m": 601,
+      "planted": true,
+      "trial": 0,
+      "addedRank": 48,
+      "chart": {
+        "extracted": 48,
+        "affineRank": 48,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 409,
+        "vanished": 192,
+        "work": 3223297
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999858,
+      "stats": {
+        "nodes": 13,
+        "units": 5,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 48,
+        "rootRank": 48,
+        "preSplitRank": 48,
+        "maxBranchRank": 60,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 48,
+        "retained": 48,
+        "discovery": 39720
+      }
+    },
+    {
+      "family": "random3",
+      "n": 96,
+      "m": 409,
+      "planted": true,
+      "trial": 1,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 409,
+        "vanished": 0,
+        "work": 1780065
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999939,
+      "stats": {
+        "nodes": 68,
+        "units": 50,
+        "hall": 0,
+        "splits": 16,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 56,
+        "firstSplitFree": 96
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 28728
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 96,
+      "m": 601,
+      "planted": true,
+      "trial": 1,
+      "addedRank": 48,
+      "chart": {
+        "extracted": 48,
+        "affineRank": 48,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 409,
+        "vanished": 192,
+        "work": 3464797
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999898,
+      "stats": {
+        "nodes": 12,
+        "units": 3,
+        "hall": 0,
+        "splits": 8,
+        "extracted": 48,
+        "rootRank": 48,
+        "preSplitRank": 48,
+        "maxBranchRank": 59,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 48,
+        "retained": 48,
+        "discovery": 39720
+      }
+    },
+    {
+      "family": "random3",
+      "n": 96,
+      "m": 409,
+      "planted": true,
+      "trial": 2,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 409,
+        "vanished": 0,
+        "work": 1779999
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999959,
+      "stats": {
+        "nodes": 83,
+        "units": 68,
+        "hall": 0,
+        "splits": 13,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 63,
+        "firstSplitFree": 96
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 28662
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 96,
+      "m": 601,
+      "planted": true,
+      "trial": 2,
+      "addedRank": 48,
+      "chart": {
+        "extracted": 48,
+        "affineRank": 48,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 408,
+        "vanished": 193,
+        "work": 3279028
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999921,
+      "stats": {
+        "nodes": 21,
+        "units": 13,
+        "hall": 0,
+        "splits": 6,
+        "extracted": 48,
+        "rootRank": 48,
+        "preSplitRank": 48,
+        "maxBranchRank": 67,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 48,
+        "retained": 48,
+        "discovery": 39654
+      }
+    },
+    {
+      "family": "random3",
+      "n": 96,
+      "m": 409,
+      "planted": true,
+      "trial": 3,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 409,
+        "vanished": 0,
+        "work": 1779933
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999847,
+      "stats": {
+        "nodes": 65,
+        "units": 50,
+        "hall": 0,
+        "splits": 14,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 64,
+        "firstSplitFree": 96
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 28596
+      }
+    },
+    {
+      "family": "random3_plus_hidden_xor",
+      "n": 96,
+      "m": 601,
+      "planted": true,
+      "trial": 3,
+      "addedRank": 48,
+      "chart": {
+        "extracted": 48,
+        "affineRank": 48,
+        "status": "CHART",
+        "free": 48,
+        "active": 48,
+        "flats": 409,
+        "vanished": 192,
+        "work": 3060385
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999944,
+      "stats": {
+        "nodes": 14,
+        "units": 6,
+        "hall": 0,
+        "splits": 7,
+        "extracted": 48,
+        "rootRank": 48,
+        "preSplitRank": 48,
+        "maxBranchRank": 61,
+        "firstSplitFree": 48
+      },
+      "compression": {
+        "extracted": 48,
+        "retained": 48,
+        "discovery": 39588
+      }
+    },
+    {
+      "family": "section79",
+      "n": 7,
+      "m": 25,
+      "k": 4,
+      "chart": {
+        "extracted": 6,
+        "affineRank": 4,
+        "status": "CHART",
+        "free": 3,
+        "active": 3,
+        "flats": 1,
+        "vanished": 24,
+        "work": 2340
+      },
+      "status": "WITNESS",
+      "solveWork": 2769,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 4,
+        "rootRank": 4,
+        "preSplitRank": 4,
+        "maxBranchRank": 4
+      },
+      "compression": {
+        "extracted": 6,
+        "retained": 4,
+        "discovery": 747
+      }
+    },
+    {
+      "family": "section79",
+      "n": 11,
+      "m": 113,
+      "k": 8,
+      "chart": {
+        "extracted": 28,
+        "affineRank": 8,
+        "status": "CHART",
+        "free": 3,
+        "active": 3,
+        "flats": 1,
+        "vanished": 112,
+        "work": 15442
+      },
+      "status": "WITNESS",
+      "solveWork": 16149,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 8,
+        "rootRank": 8,
+        "preSplitRank": 8,
+        "maxBranchRank": 8
+      },
+      "compression": {
+        "extracted": 28,
+        "retained": 8,
+        "discovery": 5195
+      }
+    },
+    {
+      "family": "section79",
+      "n": 19,
+      "m": 481,
+      "k": 16,
+      "chart": {
+        "extracted": 120,
+        "affineRank": 16,
+        "status": "CHART",
+        "free": 3,
+        "active": 3,
+        "flats": 1,
+        "vanished": 480,
+        "work": 125166
+      },
+      "status": "WITNESS",
+      "solveWork": 123597,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 16,
+        "rootRank": 16,
+        "preSplitRank": 16,
+        "maxBranchRank": 16
+      },
+      "compression": {
+        "extracted": 120,
+        "retained": 16,
+        "discovery": 56163
+      }
+    },
+    {
+      "family": "section79",
+      "n": 35,
+      "m": 1985,
+      "k": 32,
+      "chart": {
+        "extracted": 496,
+        "affineRank": 32,
+        "status": "CHART",
+        "free": 3,
+        "active": 3,
+        "flats": 1,
+        "vanished": 1984,
+        "work": 1291558
+      },
+      "status": "WITNESS",
+      "solveWork": 1257981,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 32,
+        "rootRank": 32,
+        "preSplitRank": 32,
+        "maxBranchRank": 32
+      },
+      "compression": {
+        "extracted": 496,
+        "retained": 32,
+        "discovery": 799475
+      }
+    },
+    {
+      "family": "section79",
+      "n": 67,
+      "m": 8065,
+      "k": 64,
+      "chart": {
+        "extracted": 2016,
+        "affineRank": 64,
+        "status": "CHART",
+        "free": 3,
+        "active": 3,
+        "flats": 1,
+        "vanished": 8064,
+        "work": 16185750
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999434,
+      "stats": null,
+      "compression": {
+        "extracted": 2016,
+        "retained": 0,
+        "discovery": 1999434
+      }
+    },
+    {
+      "family": "tseitin_gadget",
+      "n": 15,
+      "m": 33,
+      "v": 8,
+      "odd": false,
+      "expansion": [
+        4,
+        4
+      ],
+      "chart": {
+        "extracted": 8,
+        "affineRank": 7,
+        "status": "CHART",
+        "free": 8,
+        "active": 3,
+        "flats": 1,
+        "vanished": 32,
+        "work": 5495
+      },
+      "status": "WITNESS",
+      "solveWork": 4858,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 7,
+        "rootRank": 7,
+        "preSplitRank": 7,
+        "maxBranchRank": 7
+      },
+      "compression": {
+        "extracted": 8,
+        "retained": 7,
+        "discovery": 1093
+      }
+    },
+    {
+      "family": "tseitin_gadget",
+      "n": 15,
+      "m": 33,
+      "v": 8,
+      "odd": true,
+      "expansion": [
+        4,
+        4
+      ],
+      "chart": {
+        "extracted": 8,
+        "affineRank": 7,
+        "status": "EMPTY_AFFINE",
+        "free": null,
+        "active": null,
+        "work": 1086
+      },
+      "status": "EMPTY",
+      "solveWork": 2624,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 8,
+        "rootRank": 7,
+        "preSplitRank": 7,
+        "maxBranchRank": 7
+      },
+      "compression": {
+        "extracted": 8,
+        "retained": 8,
+        "discovery": 1095
+      }
+    },
+    {
+      "family": "tseitin_gadget",
+      "n": 21,
+      "m": 49,
+      "v": 12,
+      "odd": false,
+      "expansion": [
+        4,
+        6
+      ],
+      "chart": {
+        "extracted": 12,
+        "affineRank": 11,
+        "status": "CHART",
+        "free": 10,
+        "active": 3,
+        "flats": 1,
+        "vanished": 48,
+        "work": 11243
+      },
+      "status": "WITNESS",
+      "solveWork": 10290,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 11,
+        "rootRank": 11,
+        "preSplitRank": 11,
+        "maxBranchRank": 11
+      },
+      "compression": {
+        "extracted": 12,
+        "retained": 11,
+        "discovery": 1847
+      }
+    },
+    {
+      "family": "tseitin_gadget",
+      "n": 21,
+      "m": 49,
+      "v": 12,
+      "odd": true,
+      "expansion": [
+        4,
+        6
+      ],
+      "chart": {
+        "extracted": 12,
+        "affineRank": 11,
+        "status": "EMPTY_AFFINE",
+        "free": null,
+        "active": null,
+        "work": 1836
+      },
+      "status": "EMPTY",
+      "solveWork": 4432,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 12,
+        "rootRank": 11,
+        "preSplitRank": 11,
+        "maxBranchRank": 11
+      },
+      "compression": {
+        "extracted": 12,
+        "retained": 12,
+        "discovery": 1849
+      }
+    },
+    {
+      "family": "tseitin_gadget",
+      "n": 27,
+      "m": 65,
+      "v": 16,
+      "odd": false,
+      "expansion": [
+        4,
+        8
+      ],
+      "chart": {
+        "extracted": 16,
+        "affineRank": 15,
+        "status": "CHART",
+        "free": 12,
+        "active": 3,
+        "flats": 1,
+        "vanished": 64,
+        "work": 19831
+      },
+      "status": "WITNESS",
+      "solveWork": 19066,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 15,
+        "rootRank": 15,
+        "preSplitRank": 15,
+        "maxBranchRank": 15
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 15,
+        "discovery": 2761
+      }
+    },
+    {
+      "family": "tseitin_gadget",
+      "n": 27,
+      "m": 65,
+      "v": 16,
+      "odd": true,
+      "expansion": [
+        4,
+        8
+      ],
+      "chart": {
+        "extracted": 16,
+        "affineRank": 15,
+        "status": "EMPTY_AFFINE",
+        "free": null,
+        "active": null,
+        "work": 2746
+      },
+      "status": "EMPTY",
+      "solveWork": 6608,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 16,
+        "rootRank": 15,
+        "preSplitRank": 15,
+        "maxBranchRank": 15
+      },
+      "compression": {
+        "extracted": 16,
+        "retained": 16,
+        "discovery": 2763
+      }
+    },
+    {
+      "family": "factoring",
+      "n": 106,
+      "m": 408,
+      "w": 3,
+      "N": 15,
+      "chart": {
+        "extracted": 46,
+        "affineRank": 46,
+        "status": "CHART",
+        "free": 60,
+        "active": 60,
+        "flats": 195,
+        "vanished": 213,
+        "work": 777193
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999871,
+      "stats": {
+        "nodes": 23,
+        "units": 20,
+        "hall": 0,
+        "splits": 1,
+        "extracted": 46,
+        "rootRank": 46,
+        "preSplitRank": 64,
+        "maxBranchRank": 66,
+        "firstSplitFree": 42
+      },
+      "compression": {
+        "extracted": 46,
+        "retained": 46,
+        "discovery": 17742
+      }
+    },
+    {
+      "family": "factoring",
+      "n": 106,
+      "m": 408,
+      "w": 3,
+      "N": 17,
+      "chart": {
+        "extracted": 46,
+        "affineRank": 46,
+        "status": "CHART",
+        "free": 60,
+        "active": 60,
+        "flats": 195,
+        "vanished": 213,
+        "work": 776531
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999960,
+      "stats": {
+        "nodes": 25,
+        "units": 21,
+        "hall": 0,
+        "splits": 2,
+        "extracted": 46,
+        "rootRank": 46,
+        "preSplitRank": 64,
+        "maxBranchRank": 68,
+        "firstSplitFree": 42
+      },
+      "compression": {
+        "extracted": 46,
+        "retained": 46,
+        "discovery": 17742
+      }
+    },
+    {
+      "family": "factoring",
+      "n": 106,
+      "m": 408,
+      "w": 3,
+      "N": 21,
+      "chart": {
+        "extracted": 46,
+        "affineRank": 46,
+        "status": "CHART",
+        "free": 60,
+        "active": 60,
+        "flats": 195,
+        "vanished": 213,
+        "work": 776862
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999885,
+      "stats": {
+        "nodes": 25,
+        "units": 21,
+        "hall": 0,
+        "splits": 2,
+        "extracted": 46,
+        "rootRank": 46,
+        "preSplitRank": 64,
+        "maxBranchRank": 67,
+        "firstSplitFree": 42
+      },
+      "compression": {
+        "extracted": 46,
+        "retained": 46,
+        "discovery": 17742
+      }
+    },
+    {
+      "family": "factoring",
+      "n": 185,
+      "m": 719,
+      "w": 4,
+      "N": 35,
+      "chart": {
+        "extracted": 77,
+        "affineRank": 77,
+        "status": "CHART",
+        "free": 108,
+        "active": 108,
+        "flats": 363,
+        "vanished": 356,
+        "work": 2927683
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999827,
+      "stats": {
+        "nodes": 15,
+        "units": 14,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 77,
+        "rootRank": 77,
+        "preSplitRank": 91,
+        "maxBranchRank": 91
+      },
+      "compression": {
+        "extracted": 77,
+        "retained": 77,
+        "discovery": 40786
+      }
+    },
+    {
+      "family": "factoring",
+      "n": 185,
+      "m": 719,
+      "w": 4,
+      "N": 37,
+      "chart": {
+        "extracted": 77,
+        "affineRank": 77,
+        "status": "CHART",
+        "free": 108,
+        "active": 108,
+        "flats": 363,
+        "vanished": 356,
+        "work": 2927683
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999827,
+      "stats": {
+        "nodes": 15,
+        "units": 14,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 77,
+        "rootRank": 77,
+        "preSplitRank": 91,
+        "maxBranchRank": 91
+      },
+      "compression": {
+        "extracted": 77,
+        "retained": 77,
+        "discovery": 40786
+      }
+    },
+    {
+      "family": "factoring",
+      "n": 286,
+      "m": 1118,
+      "w": 5,
+      "N": 77,
+      "chart": {
+        "extracted": 116,
+        "affineRank": 116,
+        "status": "CHART",
+        "free": 170,
+        "active": 170,
+        "flats": 583,
+        "vanished": 535,
+        "work": 8221189
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999761,
+      "stats": {
+        "nodes": 12,
+        "units": 11,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 116,
+        "rootRank": 116,
+        "preSplitRank": 127,
+        "maxBranchRank": 127
+      },
+      "compression": {
+        "extracted": 116,
+        "retained": 116,
+        "discovery": 81228
+      }
+    },
+    {
+      "family": "factoring",
+      "n": 286,
+      "m": 1118,
+      "w": 5,
+      "N": 83,
+      "chart": {
+        "extracted": 116,
+        "affineRank": 116,
+        "status": "CHART",
+        "free": 170,
+        "active": 170,
+        "flats": 583,
+        "vanished": 535,
+        "work": 8221189
+      },
+      "status": "UNKNOWN",
+      "solveWork": 1999761,
+      "stats": {
+        "nodes": 12,
+        "units": 11,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 116,
+        "rootRank": 116,
+        "preSplitRank": 127,
+        "maxBranchRank": 127
+      },
+      "compression": {
+        "extracted": 116,
+        "retained": 116,
+        "discovery": 81228
+      }
+    },
+    {
+      "family": "independent_triples",
+      "n": 12,
+      "m": 4,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 12,
+        "active": 12,
+        "flats": 4,
+        "vanished": 0,
+        "work": 825
+      },
+      "status": "WITNESS",
+      "solveWork": 1059,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 0
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 294
+      }
+    },
+    {
+      "family": "independent_triples",
+      "n": 30,
+      "m": 10,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 30,
+        "active": 30,
+        "flats": 10,
+        "vanished": 0,
+        "work": 3681
+      },
+      "status": "WITNESS",
+      "solveWork": 4797,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 0
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 732
+      }
+    },
+    {
+      "family": "independent_triples",
+      "n": 96,
+      "m": 32,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 96,
+        "active": 96,
+        "flats": 32,
+        "vanished": 0,
+        "work": 30785
+      },
+      "status": "WITNESS",
+      "solveWork": 40679,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 0
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 2338
+      }
+    },
+    {
+      "family": "independent_triples",
+      "n": 192,
+      "m": 64,
+      "chart": {
+        "extracted": 0,
+        "affineRank": 0,
+        "status": "CHART",
+        "free": 192,
+        "active": 192,
+        "flats": 64,
+        "vanished": 0,
+        "work": 116865
+      },
+      "status": "WITNESS",
+      "solveWork": 155079,
+      "stats": {
+        "nodes": 1,
+        "units": 0,
+        "hall": 0,
+        "splits": 0,
+        "extracted": 0,
+        "rootRank": 0,
+        "preSplitRank": 0,
+        "maxBranchRank": 0
+      },
+      "compression": {
+        "extracted": 0,
+        "retained": 0,
+        "discovery": 4674
+      }
+    }
+  ]
+}

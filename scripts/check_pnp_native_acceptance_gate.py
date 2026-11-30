@@ -19,6 +19,7 @@ LEAN=[
     "Welds.PNPSection36SameObligationInputVsWorkAcceptanceExact",
     "Welds.PNPSection38ObservationAcceptanceExact",
     "Welds.PNPFixedSourceGainExact",
+    "Welds.PNPTapeBlockSignedSpliceExact",
     "Welds.PNPConditionalAutarkyExact",
 ]
 
