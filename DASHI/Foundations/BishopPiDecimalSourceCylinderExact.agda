@@ -13,7 +13,7 @@ open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym; subst)
 open import Data.Product using (Σ; _,_; proj₁; proj₂)
 open import Relation.Nullary using (yes; no)
-open open import Data.Empty using (⊥-elim)
+open import Data.Empty using (⊥-elim)
 import Data.Integer.Base as Z
 import Data.Rational.Unnormalised as Q
 import DASHI.Foundations.BishopMachinArctanConstructionExact as Machin

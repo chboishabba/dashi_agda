@@ -919,3 +919,40 @@ This removes need to invent new irrationality argument in Lean,
 not the remaining constructive cross-prover bridge.
 Native count and orbit error BIDI already source-written; actual
 pi-specific joint asymptotic estimate remains open.
+
+
+### Constructive totality max-cut: signed Bishop witness → actual receipt
+
+Re-audited literal native real, original root/window nesting, width
+reflection, adaptive source and vendored Bishop pinned provenance
+240e38c7f6938f20f865b1f956c5f084da48bd54. Real.Positive.pos* exposes
+the actual rational gap at n=suc i; original subtraction samples
+at 2*n. BishopPiDecimalReceiptApartnessTotalityExact consumes that
+witness: widthSmall uses the existing original width <= 2^-k and
+Native.dyadicBelowInv; lowerEscape/upperEscape reject a boundary
+inside the wrong side by comparison of the signed midpoint gap
+with the entire literal width. No new convergence theorem.
+avoidLater consumes original native nesting. allAvoid constructs a
+common stage by finite addition of the signed boundary cutoffs.
+The native original stage k is exactly the adaptive rectangle at
+n=idx k, b=rootBits k. Euclidean lower/strict upper bracket selects
+the actual quotient. Coarse upper bound 4 comes from first original
+rational window (closed decidable proof body, kernel pending).
+All candidate boundaries p<=4*10^L are cleared; the actual
+successor quotient cannot be below the lower corner, hence lies
+strictly above upper. upperToGood reflects back into actual
+stageGood. terminationFromApartness and receiptsFromApartness
+provide the whole conditional total receipt family. No unbounded
+search, no classical choice in Agda.
+
+Remaining input is only signed constructive apartness of the
+actual native real from p/10^L; no need for a new all-depth floor
+existence or termination premise. Existing Lean irrationality
+mirror must still supply that signed constructive witness via
+actual same-object provenance or a native quantitative proof.
+The finite cutoff is a reference proof, exponentially large in
+L, not the production GMP schedule. No claimed runtime.
+Also corrected a duplicated open import in SourceCylinder and
+qualified original PositiveSum.numeratorPred projection.
+Native proof bodies uncompiled; no CI. Main normality estimate
+remains open, not implied by constructive receipt totality.

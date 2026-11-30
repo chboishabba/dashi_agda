@@ -114,7 +114,7 @@ lowerA : Nat → CH.PositiveSum → Nat
 lowerA r hi = 426880 * r * CH.den hi
 
 lowerDPred : Nat → CH.PositiveSum → Nat
-lowerDPred sp hi = CH.numeratorPred hi + sp * CH.num hi
+lowerDPred sp hi = CH.PositiveSum.numeratorPred hi + sp * CH.num hi
 
 lowerDIsActual : ∀ sp hi → suc (lowerDPred sp hi) ≡ suc sp * CH.num hi
 lowerDIsActual sp hi = refl
