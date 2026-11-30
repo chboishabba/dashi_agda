@@ -95,7 +95,7 @@ def accept(bounds,p):
     if set(bounds)!=required:raise ValueError('incomplete or unexpected bound fields')
     return contraction(p=p,**bounds)
 
-def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None):
+def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None,power_profile=False):
     """Conditional sufficient bound; coefficient bounds must cover [0,2*pi]
     and the rational trace clock. No empirical or nonlinear promotion."""
     from solar_steelman_history_clock import period_bounds,clock_error
@@ -123,11 +123,20 @@ def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None):
     clock=clock_error(T,D,Dh)
     U,V,J=section(leaf_receipt['Q'],leaf_receipt['L'],leaf_receipt['R'].rows,knots,leaf_receipt['R'])
     M=S.Matrix([[q(v) for v in row] for row in aggregate['matrix']])
-    f=finite_bound(M,U,V,J,p=p,endpoint_majorant=r)
+    if power_profile:
+        from solar_steelman_history_power_profile import finite_power_profile,contraction_profile
+        f=finite_power_profile(M,U,V,J,p,endpoint_majorant=r)
+    else:
+        f=finite_bound(M,U,V,J,p=p,endpoint_majorant=r)
     errors=aggregate['errors']
     u=projected_error(U,V,r,errors['state'],errors['history'],clock['state'],clock['history'])
     e=Dh*S.Rational(aggregate['spacing'])/2
     bounds=dict(section_power=f['power'],section_norm=f['norm'],return_norm=H,output_error=e,step_error=u)
+    if power_profile:
+        result=contraction_profile(f['profile'],H,e,u)
+        result.update(bounds=bounds,clock=clock,derivatives=(D,Dh),
+                      status='CONDITIONAL_CONTRACTION' if result['contracting'] else 'SUFFICIENT_BOUND_NOT_MET')
+        return result
     result=accept(bounds,p)
     # Reverse solve strict margin for admissible combined local errors,
     # holding section norm, power and return norm fixed.

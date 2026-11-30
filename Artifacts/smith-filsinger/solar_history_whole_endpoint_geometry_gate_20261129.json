@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "owner": "PR #1537",
-  "classification": "WHOLE_ENDPOINT_RECONCILIATION_AND_IMPLEMENTATION_NOT_FULL_PROOF",
+  "classification": "NONLINEAR_LEDGER_QUOTIENT_AND_SMOOTHING_POWER_PROFILE_SOURCE_WRITTEN",
   "controlling_roadmap": "Docs/roadmaps/FilsingerWholeEndpointGeometryWeldMaxCut20261129.md",
   "audited_existing_owners": [
     "master DASHI/Physics/Motors/SmithFilsingerFullVectorPoyntingPortWeldExact.agda",
@@ -36,7 +36,10 @@
       "Artifacts/smith-filsinger/solar_history_actual_distributed_execution_20261129.json",
       "Artifacts/smith-filsinger/solar_history_prescribed_clock_451_observability_20261129.json",
       "Artifacts/smith-filsinger/solar_history_all48_positive_store_floor_20261129.json"
-    ]
+    ],
+    "unreduced": 693,
+    "feedback_coordinates": 598,
+    "ledger_coordinates": 95
   },
   "new_proof_owners": [
     "scripts/solar_steelman_history_weighted_reverse_cut.py",
@@ -46,7 +49,9 @@
     "scripts/solar_steelman_history_observation_energy_weld.py",
     "scripts/solar_steelman_history_delay_observation_weld.py",
     "scripts/solar_steelman_history_tangent_template_exact.py",
-    "scripts/solar_steelman_paid_material_damping_weld.py"
+    "scripts/solar_steelman_paid_material_damping_weld.py",
+    "scripts/solar_steelman_nonlinear_history_quotient.py",
+    "scripts/solar_steelman_history_power_profile.py"
   ],
   "runners": [
     "scripts/check_solar_steelman_history_weighted_observability.py",
@@ -67,27 +72,27 @@
   "still_open": [
     {
       "id": "L0",
-      "need": "fully indexed original nonlinear 599D RHS-to-tangent exact equality incl directed active branches"
+      "need": "shared original ratio RHS adapter written; exact indexed source derivative equality and nonlinear affine leaf proof on original coefficients remain"
     },
     {
       "id": "L1",
-      "need": "complete 2pi coefficient interval and retarded trace or rigorous whole-period coarse comparison"
+      "need": "complete 2pi authenticated coefficient/retarded trace or alternative whole-period bound"
     },
     {
       "id": "L2",
-      "need": "cross-term physical metric/finite-window signed energy and full delayed history weight; naive block SPD uniform negative mu impossible"
+      "need": "signed full-history metric only if energy route; primary smoothing/section-power alternative already exists"
     },
     {
       "id": "L3",
-      "need": "true Fourier 451D quantitative robust finite-window observation Gram lower; rational centre jet rank insufficient"
+      "need": "optional energy route: true-Fourier signed loss Gram, full-history forcing; no further rank discovery"
     },
     {
       "id": "L4",
-      "need": "same-object input-to-output forcing gain, flight/source work and strict continuous-history return"
+      "need": "original authenticated section + exact embedded power profile with strict full-history return bound; heat and flight ledgers reconstructed, not contracted"
     },
     {
       "id": "L5",
-      "need": "nonlinear return remainder and coordinate tube; unperturbed positive store floor already DONE"
+      "need": "all-time trajectory gain and remainder, original branch/positivity margins and compatible history; tube guard source-written"
     },
     {
       "id": "L6-L10",
@@ -95,5 +100,5 @@
     }
   ],
   "acceptance": "NOT_FULL_STABILITY_NOT_ORIGINAL_PHYSICAL_ADMISSION",
-  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed."
+  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here."
 }

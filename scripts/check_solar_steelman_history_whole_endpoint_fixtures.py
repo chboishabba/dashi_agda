@@ -15,6 +15,8 @@ OWNERS=(
     'solar_steelman_history_delay_observation_weld.py',
     'solar_steelman_history_tangent_template_exact.py',
     'solar_steelman_paid_material_damping_weld.py',
+    'solar_steelman_nonlinear_history_quotient.py',
+    'solar_steelman_history_power_profile.py',
 )
 ROOT=Path(__file__).resolve().parent
 
@@ -38,7 +40,11 @@ def run(max_seconds=90):
                         elapsed_seconds=round(time.monotonic()-start,3),
                         status='TIMEOUT')
         results.append(result)
-        print(result['status'],name,'seconds',result['elapsed_seconds'],flush=True)
+        elapsed=sum(r['elapsed_seconds'] for r in results)
+        done=len(results);remaining=len(OWNERS)-done
+        print(result['status'],name,'seconds',result['elapsed_seconds'],
+              'progress',f'{done}/{len(OWNERS)}','owners/s',round(done/max(elapsed,1e-9),3),
+              'ETA_s',round(elapsed/done*remaining,2),flush=True)
     return dict(status='FIXTURE_PASS_ONLY' if all(r['status']=='PASS' for r in results)
                 else 'INCOMPLETE_OR_FAILED_FIXTURE',
                 generated='local runtime, not an external proof service',

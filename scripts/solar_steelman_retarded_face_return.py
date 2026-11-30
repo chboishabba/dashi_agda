@@ -6,9 +6,9 @@ from scipy.integrate import solve_ivp
 from solar_steelman_reservoir_return import construct as base
 from solar_steelman_carrier_mediator import OMEGA
 
-def build(m,a,delay=.01,gain=100.):
+def build_components(m,a,delay=.01,gain=100.):
     if delay<=0:raise ValueError("positive flight duration required")
-    rhs,target,_,ledger=base(m,a,gain=gain)
+    rhs,target,target_derivative,ledger=base(m,a,gain=gain)
     n=len(a['models']);d=len(target(0));nc=d-5*n-4
     e0=slice(nc,nc+n);e1=slice(nc+n,nc+2*n)
     h0=slice(nc+2*n,nc+3*n);h1=slice(nc+3*n,nc+4*n)
@@ -18,30 +18,37 @@ def build(m,a,delay=.01,gain=100.):
         u=np.exp(1j*(t+X[h1]-X[h0]))
         S=np.array([sum(v*u[k]**j for j,v in c.items()).real for k,c in enumerate(coeff)])
         return (X[e0]+X[e1])/S
-    def launches(t,X,Xpast):
-        r=ratios(t,X);p=ratios(t-delay,Xpast)
-        # Each directed launch reads local current and remote delayed state.
-        # At zero delay, net launch recovers original signed flow exactly.
+    def launches(r,p):
+        # Shared directed launch kernel; the history carrier is ratios only.
         return np.array([[max(0.,f*r[k]*p[l]+gain*(r[k]-p[l])),
                           max(0.,-f*r[l]*p[k]+gain*(r[l]-p[k]))]
                          for k,l,f in edges])
     flight0=delay*np.array([[max(f,0.),max(-f,0.)] for _,_,f in edges])
     def full_target(t):return np.r_[target(t),flight0.ravel()]
-    def full_rhs(t,Y,history):
-        X=Y[:d];xp=history(t-delay)[:d];xpp=history(t-2*delay)[:d]
-        launch=launches(t,X,xp);arrive=launches(t-delay,xp,xpp)
-        dy=rhs(t,X);r=ratios(t,X);de=np.zeros(n)
+    def present_rhs(t,X,ratio_history):
+        r=ratios(t,X);p=ratio_history(t-delay);pp=ratio_history(t-2*delay)
+        launch=launches(r,p);arrive=launches(p,pp)
+        dy=rhs(t,X);de=np.zeros(n)
         for edge,(k,l,f) in enumerate(edges):
             old=f*r[k]*r[l]+gain*(r[k]-r[l])
             de[k]+=old-launch[edge,0]+arrive[edge,1]
             de[l]+=-old-launch[edge,1]+arrive[edge,0]
         e=X[e0]+X[e1]
         dy[e0]+=de*X[e0]/e;dy[e1]+=de*X[e1]/e
+        return dy,launch,arrive
+    def full_rhs(t,Y,history):
+        dy,launch,arrive=present_rhs(t,Y[:d],lambda s:ratios(s,history(s)[:d]))
         return np.r_[dy,(launch-arrive).ravel()]
     def check(t,Y,history):
         dy=full_rhs(t,Y,history)
         return ledger(t,Y[:d],dy[:d])+sum(dy[d:])
-    return full_rhs,full_target,check
+    return dict(full_rhs=full_rhs,full_target=full_target,check=check,
+                present_rhs=present_rhs,target=target,target_derivative=target_derivative,
+                ratios=ratios,launches=launches,edges=edges,delay=delay)
+
+def build(m,a,delay=.01,gain=100.):
+    z=build_components(m,a,delay,gain)
+    return z['full_rhs'],z['full_target'],z['check']
 
 def run(m,a,delay=.01,tol=1e-7,periods=1,perturb=0.,integrate=False):
     rhs,target,ledger=build(m,a,delay)
