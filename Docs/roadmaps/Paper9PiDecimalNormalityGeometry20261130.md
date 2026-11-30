@@ -200,3 +200,57 @@ and actual certified-prefix counts; L1 estimate and fixed-depth
 asymptotic equivalence. The independent exact JS inverse verifies
 the formula but is not a kernel proof. N3 actual pi defect bound
 is still open. No CI or kernel execution.
+
+
+### 30 November — zero-retaining hyperfabric re-audit (supersedes any implied architecture defect)
+
+No evidence that DASHI conflates quotient and remainder or discards zero.
+Both are different projections of the same retained object. The earlier
+warning is a consumer typing requirement, not a defect in the original
+architecture. Master and parent 8f44adcfe4406a56008473f377e6327bee71b601
+contain RHGRHIndexedZeroZetaPhaseResidualWeldExact,
+RHGRHIndexedZeroZetaTransitionSquareExact, and
+CoarseFineRelativeFibreExact (actual bodies inspected); master also owns
+RHGRHIndexedZeroZetaResidualFluxExact and
+Monster3BZeroZetaSquaredC3SeparationExact, ZeroValueFibreNontrivialityExact.
+The original mode tag separates scalar zero, phase exponent zero=unity,
+zeta and zetaSquared; observedZero, signed residual and index are independent.
+PR #1291 head c68b44f37c89b54d9ba0b5ef18ab4753c7dd5f04 roadmap reports
+H07FrameCarryingCubeExact all 12 arrows and 6 exact product-lift faces,
+H07IntegerWindingExact signed reconstruction, and literal boundary nerve.
+Use those owners, not a replacement hyperfabric. #1217/#1548/#1260/#1533
+heads inspected; code search covers default branch only, PR file lists
+and selected roadmaps are not exhaustive branch theorem scans.
+Pickover base10/factorial prior art explicitly refutes descent of real
+sine sign through a zero 10-adic quotient; its retained phase/fibre is
+a donor, not the actual phase e^(2*pi*i*10^n*pi) or its Weyl cancellation.
+TwinPrimeSignedFourierHistoryConsumerBidiExact transports any specified
+shell readout through a lossless historical period code, but does not
+establish signed analytic cancellation.
+
+New BishopPiDecimalRetainedEdgeFrameExact instantiates existing
+CoarseFineReopening on BOTH de Bruijn endpoint charts; lifts each with
+the existing IndexedZeroPhaseFrame, reopens the actual same edge,
+transports the entire frame through chart change, and consumes existing
+SourceIndexedPhaseStep for the reflection square. No phase is assigned
+to arbitrary decimal words; no inferred physical or analytic equivariance.
+Exact independent JS product-chart checks: 44440 cases (depth 0..3,
+all edge labels and four scalar/phase tags), reflection and nonzero flux
+commute and retain frame. This is a finite independent check of the
+product formulas, not execution of the Agda source or of the pi orbit.
+
+Revised frontier: no new generic residual, zero, positional or graph
+ontology; actual decimal floor family/adjacent floor coherence and
+numeric-to-Fin/Vec equality still need native source attachment.
+Existing reset proof is source-written; linear signed inverse and
+L1 transport are mathematical identities with finite diagnostics,
+not yet kernel accepted. Existing CRTStage can be consumed as-is;
+coherent all-depth CRT inverse is OPTIONAL for the main de Bruijn route.
+The actual asymptotic source defect remains unpaid: neither finite
+C3 cancellation, retained history, nor a commuting chart proves that
+the empirical decimal frequencies of pi satisfy sublinear deviation.
+A disjoint near-uniform-block decomposition with o(N) leftover is a
+sufficient construction, not asserted necessary without a precise
+definition of admissible blocks. Main next step is the actual
+Chudnovsky/Machin denominator/carry trajectory estimate, not another
+reference mass or finite phase geometry. No CI, no kernel claim.
