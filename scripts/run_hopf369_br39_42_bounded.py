@@ -376,6 +376,12 @@ PARTS["terminal"] += [
     *[(f"BR337338.history{n}","check_hopf369_br336_339_action_boundary.py",("--part","source","--n",str(n),"--steps","2")) for n in (7,9)],
 ]
 
+PARTS["terminal"] += [
+    ("BR340.exact","check_hopf369_br340_343_stiff_pencil.py",("--part","exact")),
+    ("BR341.controls","check_hopf369_br340_343_stiff_pencil.py",("--part","controls")),
+    *[(f"BR342.original{n}","check_hopf369_br340_343_stiff_pencil.py",("--part","original","--n",str(n))) for n in (7,9)],
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
