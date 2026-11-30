@@ -389,6 +389,8 @@ PARTS["terminal"] += [
     *[(f"BR347.source{n}","check_hopf369_br344_347_continuum_trace.py",("--part","source","--n",str(n))) for n in (7,9)],
 ]
 
+PARTS["terminal"] += [(f"BR348351.{p}","check_hopf369_br348_351_refinement.py",("--part",p)) for p in ("space","time","collar","elliptic","energy")]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 

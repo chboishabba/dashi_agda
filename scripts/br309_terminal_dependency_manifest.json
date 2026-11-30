@@ -101,7 +101,8 @@
         "G4.generalSubsidiary",
         "G4.conditionalCauchy",
         "G4.transparentTrace",
-        "G4.originalTraceCompiler"
+        "G4.originalTraceCompiler",
+        "G4.quantitativeContinuation"
       ],
       "lane": "g4",
       "owner": "BR305 sourced subsidiary and BR297 independent temporal jets",
@@ -569,6 +570,33 @@
       ],
       "owner": "scripts/check_hopf369_br344_347_continuum_trace.py --part source",
       "status": "written_unrun"
+    },
+    "G4.originalEvolutionCampaign": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalTraceCompiler",
+        "G4.continuumInitial"
+      ],
+      "owner": "scripts/check_hopf369_br348_351_refinement.py --part space",
+      "status": "written_unrun"
+    },
+    "G4.independentRefinement": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalEvolutionCampaign"
+      ],
+      "owner": "scripts/check_hopf369_br348_351_refinement.py --part time/collar/elliptic",
+      "status": "written_unrun"
+    },
+    "G4.quantitativeContinuation": {
+      "lane": "g4",
+      "deps": [
+        "G4.transparentTrace",
+        "G4.independentRefinement"
+      ],
+      "owner": "roadmap §99 BR351",
+      "status": "conditional",
+      "unpaid": "Actual Sobolev/coefficient bounds and stable discretization convergence, original numerical receipt"
     }
   },
   "schema": "hopf369.proof-dependency.v1"
