@@ -552,5 +552,25 @@
       "formal/native/continuum/physical acceptance"
     ],
     "physical_paid": false
+  },
+  "w11_7_recut": {
+    "reference_head": "f139a963b9fc3ace8ca485643f700d4c2f882ee6",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_all_parity_principal_transmission.py",
+    "checker_git_blob_sha1": "ac6125f9874d685518f3b75070e853affcb6b229",
+    "written": [
+      "static original all-parity block principal symbol and uniform normalized speeds",
+      "actual wall full-gradient coercivity and regular interior null-minor weighted Garding argument",
+      "rank-three material source residue and local normal slope chart",
+      "rank-ten common-gauge Israel/harmonic normal jet transmission",
+      "conditional no-delta Ward and global subsidiary"
+    ],
+    "remaining": [
+      "full moved material Hessian lower terms and three-residue evolution with uniform tangential/normal energy",
+      "actual common-gauge reduced coupled evolution, compatible initial constraints and trace attainment",
+      "master/gauge reconstruction, canonical moving coupling and nonlinear iteration",
+      "original F8/G3/G4 and physical source/receiver realization; formal/native/continuum/physical acceptance"
+    ],
+    "physical_paid": false
   }
 }

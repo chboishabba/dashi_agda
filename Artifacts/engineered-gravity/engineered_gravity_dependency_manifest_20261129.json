@@ -1170,6 +1170,21 @@
       "physical_paid": false,
       "scope": "Written general fully-compatible smooth near-background radial local-existence proof candidate via common-domain frozen linear groups, averaged anchor, mixed Volterra uniform Picard and exact constraint recovery. Functional analysis independently unverified; no evolved solution or physical claim.",
       "source_equation": "U_t=C(U,c)G U+R(U,c); c_t=avg(-NZJ); d_n'<=C(d_n+d_(n-1)); delta U_phys=-Phi_(J,Z)^-1(Phi_r E_r+Phi_m E_m)"
+    },
+    "w11_7_all_parity_principal_transmission": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum",
+        "G4_einstein_rmhd"
+      ],
+      "source_owner": "scripts/check_tov_covariant_matter_hessian.py",
+      "source_git_blob_sha1": "e656806a97569cd3601132712f7e77b3e25cfaa5",
+      "checker": "scripts/check_tov_all_parity_principal_transmission.py",
+      "checker_git_blob_sha1": "ac6125f9874d685518f3b75070e853affcb6b229",
+      "physical_paid": false,
+      "scope": "Static original all-parity block principal symbol and normalized stiffness; weighted derivative-only gradient Garding candidate; rank-three material levelset normal chart; rank-ten common-gauge metric derivative transmission; conditional distributional Ward/subsidiary. Full lower terms, coupled evolution and trace attainment open.",
+      "source_equation": "A(n)=2[Ktilde-c(I-nn^T)]; E_A=w(div P_hat_A-W_hat_,A)+B_A; B_A=w_B A^B_mu P_hat_A^mu-w_A W_hat; [C_a]=[gamma_na,n]; [C_n]=([gamma_nn,n]-tr_h[gamma_ab,n])/2"
     }
   },
   "source_action_reconciliation": {
