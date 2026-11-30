@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "git_blob": "61937edf468e5a2b63afac0560d4b0c913bdd4e4",
+  "sha256": "aafc3dc1bf5bad67323555a1534686b79f7048f2cb67e75b2fa5cfa11bd6d8da",
+  "stats": {
+    "circuit_replays": 11256,
+    "collective_plateaux": 8,
+    "compiled_promises": 469,
+    "independent_cover_optima": 469,
+    "promise_checks": 469,
+    "source_reopens": 411,
+    "ternary_lifts": 13761,
+    "thread_endpoints": 24,
+    "thread_reopens": 1407
+  },
+  "scope": "Local Python standalone timeout90s normal exit. Exhaustive bounded source SAT/cover and local thread checks; sampled actual circuit evaluations. No native kernel or upstream proof run."
+}

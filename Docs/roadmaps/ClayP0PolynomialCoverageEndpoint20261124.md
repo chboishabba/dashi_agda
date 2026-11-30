@@ -1,4 +1,8 @@
 
+## Live Section75 PEqualNP last-gate weld and exact ternary defect — 2026-12-01
+
+[Actual pinned L204/L444/L687 source chain, three-state exact cover contraction, odd-thread endpoint energy, last-gate whole-endpoint crosswalk](PNPSection75PEqualNPLastGateGeometry20261201.md). D=#both+#uncovered clauses, original zero iff SAT; one-gate improvement can need all variables changed from fixed base (not general lower bound). 469 source promises, 13761 lifts, 411 witness reopens, 1407 thread reopens, 11256 circuit samples PASS; Lean #119 d7ed42105a21969b67bcdab0d84712a598181dfa existing zero-defect receiver source-written only. External gate theorem conditional on independent acceptance, no exact model transfer assumed. Existing MCSP, direct, S1/R1 independent; all thirteen universal contracts OPEN. No CI.
+
 ## Live Section74 all-balanced Boolean price obstruction and affine rejection patch — 2026-11-30
 
 [Source presentation audit, complete-network Boolean evaluation countercontrol, affine residual patch bypass and contracting diagonal boundary](PNPSection74BooleanPriceAffineFibre20261130.md). Exact rank 2^(ell*|S|*(k-|S|)) across every balanced node cut yet O(k^2 ell) full-Boolean evaluation circuit (different input presentation from Anthropic coefficient polynomial). For certified affine factors on actual disjoint original coordinates, base circuit + O(n sum codim) point repairs bypass all interval routing. 96 rank checks, 320 compiled circuits, 431 actual ED rejection labels reopened, 94040 candidate replays PASS. No generic affine-density guarantee, no Boolean transfer of weighted diagonal, no native acceptance or CI. Existing Section44/45/65/68/73 and #1549 reused. All thirteen universal contracts OPEN.
