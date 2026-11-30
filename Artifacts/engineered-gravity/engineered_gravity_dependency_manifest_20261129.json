@@ -1176,7 +1176,7 @@
         "D_active_stress_TOV",
         "G_warp_junction",
         "G3_vacuum",
-        "G4_einstein_rmhd"
+        "G4_Einstein_RMHD"
       ],
       "source_owner": "scripts/check_tov_covariant_matter_hessian.py",
       "source_git_blob_sha1": "e656806a97569cd3601132712f7e77b3e25cfaa5",
