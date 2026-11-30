@@ -3224,3 +3224,18 @@ probe with actual existing suffix-only candidate only if matched
 cost fibre evidence supports; prioritise first-attempt costs (PQT,
 projective split, truncated/high products, receipt output) rather
 than optimizing a rare failure path. P0 normality-independent.
+
+
+### Effective precision cap / certificate multi-consumer weld
+
+The normality donor adds native DeepReceipt coarsening and literal
+dropDecimal readback (BishopPiDecimalEffectiveReceiptExact). A single
+deepest source receipt can serve every requested lower precision,
+without a second source tree or floor computation. Native source
+proof, kernel pending. Mahler's published explicit irrationality
+bound (1953, https://ems.press/books/dms/252/4986) supports a
+conditional conservative original schedule cap k=210*d; this is
+a termination guarantee target, not a useful production precision
+choice or a native accepted theorem. Existing adaptive GMP fast
+path unchanged. See normality roadmap for exact quantitative
+gap boundary and independent asymptotic obligation.

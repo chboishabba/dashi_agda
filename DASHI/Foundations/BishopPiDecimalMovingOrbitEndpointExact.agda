@@ -18,6 +18,7 @@ import DASHI.Foundations.BishopPiDecimalDyadicCarryExact as D
 import DASHI.Foundations.BishopPiDecimalSourceCylinderExact as S
 import DASHI.Foundations.BishopPiDecimalReceiptApartnessTotalityExact as Total
 import DASHI.Foundations.BishopPiDecimalSingleBoundaryTotalityExact as Single
+import DASHI.Foundations.BishopPiDecimalEffectiveReceiptExact as Effective
 import DASHI.Foundations.BishopPiDecimalNormalityGeometryExact as N
 import DASHI.Foundations.BishopPiDecimalOrbitResidualExact as O
 import DASHI.Foundations.BishopPiDecimalMathieuNormalityBidiExact as B
@@ -139,3 +140,9 @@ actualFamily = Single.paddedSingleBoundary
 actualEndpoint : ∀ apart → MovingOrbitNormal (actualFamily apart) →
   N.PiDecimalNormal (certified (actualFamily apart))
 actualEndpoint apart = forward (actualFamily apart)
+
+-- Effective bound alternative. The quantitative gap and actual
+-- cancellation remain explicit inputs; no promotion to normality.
+effectiveEndpoint : ∀ gap → MovingOrbitNormal (Effective.boundedFamily gap) →
+  N.PiDecimalNormal (certified (Effective.boundedFamily gap))
+effectiveEndpoint gap = forward (Effective.boundedFamily gap)

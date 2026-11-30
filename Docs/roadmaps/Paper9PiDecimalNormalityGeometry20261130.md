@@ -1027,3 +1027,33 @@ source windows resolve on both sides, using the original exact
 arithmetic source callback. No proof of universal apartness.
 P0 retry-only comparator consumes the same cell geometry; see P0
 roadmap and Docs/support/reference/Paper9RetainedCellRetry20261201.json for executed GMP acceptance.
+
+
+## 1 December — quantitative totality and deepest-receipt reuse
+
+Re-audited master indexed owners, #1529 d8956bb9ba274e40734bb5ff136c014dd9b38dda
+and #1291 c68b44f37c89b54d9ba0b5ef18ab4753c7dd5f04 as relevant
+donor heads; no exhaustive claim about all PR branches. Original global
+acceptance already provides sameReal, allRaw and allExpanded at source
+level; do not construct another pi. The exact external quantitative
+donor is Kurt Mahler, On the approximation of pi (1953),
+https://ems.press/books/dms/252/4986 : |pi-p/q|>q^(-42) for positive
+integers p,q>=2. At decimal d>=1 the gap is >10^(-42*d);
+p=0,1 are trivial using pi>3. Not a claim about digit frequencies.
+
+BishopPiDecimalEffectiveReceiptExact: coarsen retains all original
+DeepReceipt fields, uses existing strict upper coarsening and exact
+dropDecimal readback. QuantitativeGap explicitly asks for the signed
+Mahler gap on the original native real (including p=0,1). excludes
+uses original lowerMember/upperMember and vendored Bishop additive
+order/embedding to rule out any boundary in a window of width<=gap.
+Choose original stage cap(d)=baseStage(42*d)=210*d, reuse cellWidth
+without a new real convergence proof. The lower quotient's successor
+cannot lie in the interval, so direct rational strict comparison
+admits at that stage. Depth zero reuses depth one. boundedFamily and
+effectiveEndpoint attach to the existing normality BIDI. This is
+a conditional explicit stage bound, not a proof of Mahler in Agda.
+The remaining analytical transport is the actual quantitative signed
+gap from the classical theorem to this precise carrier, or native
+proof of it. Native kernel not run. Production uses adaptive stages,
+not this deliberately oversized cap. No normality or speed claim.
