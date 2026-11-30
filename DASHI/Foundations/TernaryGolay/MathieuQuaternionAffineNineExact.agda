@@ -5,6 +5,8 @@ module DASHI.Foundations.TernaryGolay.MathieuQuaternionAffineNineExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
+open import Data.Empty using (⊥-elim)
+open import Relation.Binary.PropositionalEquality using (_≢_)
 open import DASHI.Algebra.Trit using (Trit; zer; pos; neg)
 import DASHI.Algebra.FiniteQuaternionDoubleCover as Q
 import DASHI.Moonshine.Monster3BFiniteHeisenbergGeneratorsExact as G
@@ -329,3 +331,123 @@ centralSignOnNine pos neg = refl
 centralSignOnNine neg zer = refl
 centralSignOnNine neg pos = refl
 centralSignOnNine neg neg = refl
+
+
+-- Genuine reverse direction on the admitted complements.
+qActionAfterRead : ∀ x → x ≢ c0 → x ≢ c1 → x ≢ c2 → x ≢ c3 →
+  qAction (qRead x) c4 ≡ x
+qActionAfterRead c0 p _ _ _ = ⊥-elim (p refl)
+qActionAfterRead c1 _ p _ _ = ⊥-elim (p refl)
+qActionAfterRead c2 _ _ p _ = ⊥-elim (p refl)
+qActionAfterRead c3 _ _ _ p = ⊥-elim (p refl)
+qActionAfterRead c4 _ _ _ _ = refl
+qActionAfterRead c5 _ _ _ _ = refl
+qActionAfterRead c6 _ _ _ _ = refl
+qActionAfterRead c7 _ _ _ _ = refl
+qActionAfterRead c8 _ _ _ _ = refl
+qActionAfterRead c9 _ _ _ _ = refl
+qActionAfterRead c10 _ _ _ _ = refl
+qActionAfterRead c11 _ _ _ _ = refl
+
+nineAtAfterRead : ∀ x → x ≢ c0 → x ≢ c1 → x ≢ c2 →
+  nineAt (proj₁ (nineRead x)) (proj₂ (nineRead x)) ≡ x
+nineAtAfterRead c0 p _ _ = ⊥-elim (p refl)
+nineAtAfterRead c1 _ p _ = ⊥-elim (p refl)
+nineAtAfterRead c2 _ _ p = ⊥-elim (p refl)
+nineAtAfterRead c3 _ _ _ = refl
+nineAtAfterRead c4 _ _ _ = refl
+nineAtAfterRead c5 _ _ _ = refl
+nineAtAfterRead c6 _ _ _ = refl
+nineAtAfterRead c7 _ _ _ = refl
+nineAtAfterRead c8 _ _ _ = refl
+nineAtAfterRead c9 _ _ _ = refl
+nineAtAfterRead c10 _ _ _ = refl
+nineAtAfterRead c11 _ _ _ = refl
+
+-- All nine source translations act by actual F3^2 addition.
+translateNine : Trit → Trit → Coordinate12 → Coordinate12
+translateNine a b x = power translationI a (power translationJ b x)
+
+translationReadback : ∀ a b c d →
+  nineRead (translateNine a b (nineAt c d)) ≡ (a +3 c , b +3 d)
+translationReadback zer zer zer zer = refl
+translationReadback zer zer zer pos = refl
+translationReadback zer zer zer neg = refl
+translationReadback zer zer pos zer = refl
+translationReadback zer zer pos pos = refl
+translationReadback zer zer pos neg = refl
+translationReadback zer zer neg zer = refl
+translationReadback zer zer neg pos = refl
+translationReadback zer zer neg neg = refl
+translationReadback zer pos zer zer = refl
+translationReadback zer pos zer pos = refl
+translationReadback zer pos zer neg = refl
+translationReadback zer pos pos zer = refl
+translationReadback zer pos pos pos = refl
+translationReadback zer pos pos neg = refl
+translationReadback zer pos neg zer = refl
+translationReadback zer pos neg pos = refl
+translationReadback zer pos neg neg = refl
+translationReadback zer neg zer zer = refl
+translationReadback zer neg zer pos = refl
+translationReadback zer neg zer neg = refl
+translationReadback zer neg pos zer = refl
+translationReadback zer neg pos pos = refl
+translationReadback zer neg pos neg = refl
+translationReadback zer neg neg zer = refl
+translationReadback zer neg neg pos = refl
+translationReadback zer neg neg neg = refl
+translationReadback pos zer zer zer = refl
+translationReadback pos zer zer pos = refl
+translationReadback pos zer zer neg = refl
+translationReadback pos zer pos zer = refl
+translationReadback pos zer pos pos = refl
+translationReadback pos zer pos neg = refl
+translationReadback pos zer neg zer = refl
+translationReadback pos zer neg pos = refl
+translationReadback pos zer neg neg = refl
+translationReadback pos pos zer zer = refl
+translationReadback pos pos zer pos = refl
+translationReadback pos pos zer neg = refl
+translationReadback pos pos pos zer = refl
+translationReadback pos pos pos pos = refl
+translationReadback pos pos pos neg = refl
+translationReadback pos pos neg zer = refl
+translationReadback pos pos neg pos = refl
+translationReadback pos pos neg neg = refl
+translationReadback pos neg zer zer = refl
+translationReadback pos neg zer pos = refl
+translationReadback pos neg zer neg = refl
+translationReadback pos neg pos zer = refl
+translationReadback pos neg pos pos = refl
+translationReadback pos neg pos neg = refl
+translationReadback pos neg neg zer = refl
+translationReadback pos neg neg pos = refl
+translationReadback pos neg neg neg = refl
+translationReadback neg zer zer zer = refl
+translationReadback neg zer zer pos = refl
+translationReadback neg zer zer neg = refl
+translationReadback neg zer pos zer = refl
+translationReadback neg zer pos pos = refl
+translationReadback neg zer pos neg = refl
+translationReadback neg zer neg zer = refl
+translationReadback neg zer neg pos = refl
+translationReadback neg zer neg neg = refl
+translationReadback neg pos zer zer = refl
+translationReadback neg pos zer pos = refl
+translationReadback neg pos zer neg = refl
+translationReadback neg pos pos zer = refl
+translationReadback neg pos pos pos = refl
+translationReadback neg pos pos neg = refl
+translationReadback neg pos neg zer = refl
+translationReadback neg pos neg pos = refl
+translationReadback neg pos neg neg = refl
+translationReadback neg neg zer zer = refl
+translationReadback neg neg zer pos = refl
+translationReadback neg neg zer neg = refl
+translationReadback neg neg pos zer = refl
+translationReadback neg neg pos pos = refl
+translationReadback neg neg pos neg = refl
+translationReadback neg neg neg zer = refl
+translationReadback neg neg neg pos = refl
+translationReadback neg neg neg neg = refl

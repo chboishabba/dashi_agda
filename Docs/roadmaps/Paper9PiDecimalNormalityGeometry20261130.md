@@ -793,3 +793,29 @@ definitional reductions may require chunking for 90s local budget.
 The signed orbit spanning/linear independence proof and complete
 native sparse-map assembly remain separate from these computational
 checks. Preserve source-derived vs chosen chart vs full Monster action.
+
+
+### Source-word BIDI / execution hardening
+
+Native actual Q8 and nine-sheet reverse readbacks restricted to the
+admitted complements, and all 81 F3^2 translation addition cases now
+written. The existing executed signed-reflection consumer independently
+checks the literal native generator words (not just group order):
+768 products on actual coordinates,
+81 translation readbacks and
+72 quaternion matrix incidences.
+The signed fine-sheet enumerator now traverses the existing recursive
+TritDigits carrier directly and ranks by a short native Nat radix fold,
+with proof rankMatchesOriginal using stdlib toℕ-combine. This avoids
+rebuilding the unary Fin6561 carrier at every orbit comparison;
+kernel reduction performance remains unmeasured. No CI.
+
+Consolidated next gates: (i) kernel-check all current native sources
+including expensive census; (ii) connect admitted signed orbit basis
+spanning/independence and chosen block assembly to native linear
+space, (iii) full native H word-orbit enumeration and mass producer
+with reverse uniform-cutoff transport, (iv) constructive irrationality/
+apartness and total deep receipt, (v) actual normalized joint π orbit
+error o(N) at each fixed depth. The C2 common-action proof is executed
+at full dimension; unchanged C3 extension is refuted. Do not
+reopen generic 729, Mathieu or CRT representation architecture.

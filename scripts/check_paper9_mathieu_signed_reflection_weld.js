@@ -30,6 +30,22 @@ function audit(sourceRun){
  const H=G.filter(p=>p[0]===0&&p[1]===1),K=H.filter(p=>p[2]===2&&p[3]===3);
  let z=K.find(p=>key(p)!==key(id(12))&&key(comp(p,p))===key(id(12)));
  A(H.length===720&&K.length===8&&z,"actual involution");
+ // Literal native word table from MathieuQuaternionAffineNineExact.
+ const qwords=["","tstsssstsssssstsstssssssstsss","sssssstsssstsstss","tstsssstsstsstssssss","tsssstsstsssstsssstsst","ssssstsstsssstsssstsstst","sstsstsstsssstsstssssstssst","ssstsstsssssstssstsstssstsstss"],tw=["stssstssssstssstss","ssssstsssstsssssstsstssssss"];
+ const evalWord=w=>[...w].reduce((p,g)=>comp(g==="s"?S:T,p),id(12));
+ const Q=qwords.map(evalWord),V=tw.map(evalWord);
+ const mul=[[0,2,4,6],[2,1,6,5],[4,7,1,2],[6,4,3,1]];
+ let wordProductChecks=0,translationChecks=0,quaternionChartChecks=0;
+ for(let a=0;a<8;a++){A(K.some(p=>key(p)===key(Q[a])),"literal Q8 word");for(let b=0;b<8;b++){let c=mul[a>>1][b>>1]^(a&1)^(b&1);for(let i=0;i<12;i++){A(Q[c][i]===Q[a][Q[b][i]],"native Q8 multiplication");wordProductChecks++}}}
+ A(new Set(Q.map(p=>p[4])).size===8&&key(Q[1])===key(z),"actual free eight orbit");
+ const pow=(p,n)=>n===0?id(12):comp(p,pow(p,n-1));
+ const at=(a,b)=>comp(pow(V[0],a),pow(V[1],b))[3],chart=id(9).map(x=>at(Math.floor(x/3),x%3));
+ A(new Set(chart).size===9&&chart.every(x=>x>=3),"native nine BIDI");
+ for(let a=0;a<3;a++)for(let b=0;b<3;b++)for(let c=0;c<3;c++)for(let d=0;d<3;d++){
+   A(comp(pow(V[0],a),pow(V[1],b))[at(c,d)]===at((a+c)%3,(b+d)%3),"translation readback");translationChecks++}
+ for(let p of Q){let u=chart.indexOf(p[chart[3]]),v=chart.indexOf(p[chart[1]]);
+ for(let a=0;a<3;a++)for(let b=0;b<3;b++){let expected=at((a*Math.floor(u/3)+b*Math.floor(v/3))%3,(a*(u%3)+b*(v%3))%3);
+ A(p[at(a,b)]===expected,"native affine matrix");quaternionChartChecks++}}
  const targetPairs=[],visited=new Set();for(let p of H){let k=key(p),q=key(comp(z,p));if(!visited.has(k)){A(k!==q,"free left action");visited.add(k);visited.add(q);targetPairs.push([k,q])}}
  A(targetPairs.length===360,"target pairs");
  // F: source basis -> target; B: twice inverse. Use integer sparse vectors.
@@ -63,7 +79,7 @@ function audit(sourceRun){
  A(os.every(o=>o.every(w=>o.length*c[w]===o.reduce((s,x)=>s+c[x],0)))&&c.some(v=>B*v!==N),"within-only counterexample");controls++;
  c.fill(0);for(let o of os)c[o[0]]=o.length;A(os.every(o=>o.reduce((s,w)=>s+c[w],0)===o.length)&&c.some(v=>v!==1),"between-only counterexample");controls++}
  const receipt=sourceRun(observed);
- return {basis:basis.length,discardedOrbits:bad,finePairs,finePlus,fineMinus,orbitChecks,planePairs,outerPairs,pairedFixed:plus.length,inverseChecks,intertwineChecks,c3FixedSourceLower:711,c3FixedTarget:480,orbitCounts:partitions.map(o=>o.length),orbitCells:counts,controls,sourceCarry:receipt.carries,orbitRows,normalityProved:false};
+ return {wordProductChecks,translationChecks,quaternionChartChecks,basis:basis.length,discardedOrbits:bad,finePairs,finePlus,fineMinus,orbitChecks,planePairs,outerPairs,pairedFixed:plus.length,inverseChecks,intertwineChecks,c3FixedSourceLower:711,c3FixedTarget:480,orbitCounts:partitions.map(o=>o.length),orbitCells:counts,controls,sourceCarry:receipt.carries,orbitRows,normalityProved:false};
 }
 if(typeof module!=="undefined"&&module.exports)module.exports=audit;
 if(typeof console!=="undefined"&&typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(audit(require("./check_paper9_decimal_source_carry.js"))));
