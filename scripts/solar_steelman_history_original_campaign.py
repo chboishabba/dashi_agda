@@ -1,0 +1,183 @@
+"""Local original-history composition, reusing existing certificate owners.
+
+Trusted local pickle checkpoints ONLY. Raw traces are approximants, not
+authority. Recompute defects and accumulate disjoint column errors. Cache
+only locally generated progress tied to checkpoint, trace and source hashes.
+No CI; no physical promotion.
+"""
+import argparse,hashlib,json,pickle,signal,time
+from pathlib import Path
+import numpy as np
+import sympy as S
+from solar_steelman_history_dense_decode import q
+from solar_steelman_history_clock import aggregate as add_errors
+from solar_steelman_history_nominal_exact import nominal
+from solar_steelman_history_indexed_derivative import indexed
+from solar_steelman_history_acceptance import leaf,exact_tangency,complete
+from solar_steelman_history_endpoint_partition import row,assemble
+from solar_steelman_history_local_growth import construct as growth
+from solar_steelman_history_trace_certificate import certify
+from solar_steelman_history_model_tube import same_horizon_tube
+
+def sha(p):
+    h=hashlib.sha256()
+    with open(p,'rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+def encode(x):
+    if isinstance(x,dict):return {k:encode(v) for k,v in x.items()}
+    if isinstance(x,(list,tuple)):return [encode(v) for v in x]
+    if isinstance(x,(str,bool,int)) or x is None:return x
+    return str(x)
+
+def save(path,obj):
+    tmp=path.with_suffix('.tmp')
+    tmp.write_text(json.dumps(encode(obj),sort_keys=True,indent=2)+'\n')
+    tmp.replace(path)
+
+def read(path,key):
+    if not path.exists():return None
+    obj=json.loads(path.read_text())
+    if obj['key']!=key:raise ValueError(('checkpoint identity mismatch',str(path)))
+    return obj['value']
+
+def record(path,key,value):save(path,dict(key=key,value=value))
+
+def layout(pairs,d,n):
+    """Read immutable binary64 artifacts, refuse missing or duplicate columns."""
+    blocks=[];common=None
+    for block,trace in pairs:
+        with np.load(block,allow_pickle=False) as f,np.load(trace,allow_pickle=False) as t:
+            lo,hi=int(f['start']),int(f['stop'])
+            delay=q(f['delay']);knots=int(f['knots'])
+            grid=tuple(q(v) for v in t['grid'])
+            clock=q(t['times'][-1,1]);tol=q(f['tol'])
+            size=d+n*knots
+            sig=(delay,knots,grid,clock,tol)
+            if common is None:common=sig
+            if sig!=common or not (0<=lo<hi<=size and knots>=2 and delay>0):
+                raise ValueError('inconsistent trace carrier')
+            if (int(t['start']),int(t['stop']),int(t['d']),int(t['n']),int(t['knots']),q(t['delay']),q(t['tol']))!=(lo,hi,d,n,knots,delay,tol):
+                raise ValueError('trace/block identity mismatch')
+            if len(grid)!=knots+1 or grid[0]!=-2*delay or grid[-1]!=0 or any(v<=u for u,v in zip(grid,grid[1:])):
+                raise ValueError('invalid history grid')
+            M=f['M'].copy()
+            if M.shape!=(size,hi-lo) or not np.isfinite(M).all():raise ValueError('invalid block')
+            if t['past'].shape!=(knots+1,n,hi-lo) or not np.isfinite(t['past']).all():
+                raise ValueError('invalid initial history')
+            blocks.append((lo,hi,block,trace,M))
+    if not blocks:raise ValueError('no original trace blocks')
+    blocks.sort(key=lambda b:b[0]);cursor=0
+    for lo,hi,*_ in blocks:
+        if lo!=cursor:raise ValueError('column coverage gap/overlap')
+        cursor=hi
+    if cursor!=size:raise ValueError('incomplete column coverage')
+    return common,blocks
+
+def combine(blocks,certificates,clock,spacing):
+    if len(blocks)!=len(certificates):raise ValueError('missing defect certificate')
+    rows=[]
+    for (lo,hi,*_),z in zip(blocks,certificates):
+        if (z['start'],z['stop'])!=(lo,hi) or (S.Rational(z['T']),S.Rational(z['delay']))!=clock or S.Rational(z['spacing'])!=spacing:
+            raise ValueError('defect receipt carrier mismatch')
+        rows.append((lo,hi,S.Rational(z['state_matrix_error']),S.Rational(z['history_matrix_error'])))
+    M=np.column_stack([b[-1] for b in blocks])
+    return dict(clock=clock,spacing=spacing,matrix=M.tolist(),errors=add_errors(rows,M.shape[0]))
+
+def run(args):
+    work=Path(args.work);work.mkdir(parents=True,exist_ok=True)
+    sources={p.name:sha(p) for p in sorted(Path(__file__).resolve().parent.glob('solar_*.py'))}
+    key=dict(metric=sha(args.metric),mediator=sha(args.mediator),sources=sources,degree=args.degree)
+    with open(args.metric,'rb') as f:m=pickle.load(f)
+    with open(args.mediator,'rb') as f:a=pickle.load(f)
+    n=len(a['models']);d=m['d']['M'].rows+m['d']['N'].rows+m['H'].rows+32+5*n+4
+    if (n,d)!=(48,599):raise ValueError('not original dimension')
+    start=time.monotonic();done=0;total=0
+    def progress(label):
+        nonlocal done
+        done+=1;elapsed=time.monotonic()-start
+        print(label,'progress',f'{done}/{total}','tasks/s',done/max(elapsed,1e-9),
+              'ETA_s',elapsed/done*max(0,total-done),flush=True)
+    # Each stage is independently resumable. Never use an unsigned external
+    # certificate or treat a timeout as a negative theorem.
+    for label,fn in [('nominal',lambda:nominal(m,a)),('indexed',lambda:indexed(m,a))]:
+        path=work/(label+'.json');z=read(path,key)
+        if z is None:record(path,key,fn())
+        print(label,'complete',flush=True)
+    if args.stage=='identities':return
+    if not args.pair:raise ValueError('supply all return block/trace pairs')
+    (delay,knots,grid,T,tol),blocks=layout(args.pair,d,n)
+    spacing=max(v-u for u,v in zip(grid,grid[1:]))
+    common=dict(key,delay=str(delay),T=str(T),grid=list(map(str,grid)))
+    total=len(blocks)+3
+    path=work/'local-growth.json';priorpath=work/'local-growth-progress.json'
+    local=read(path,common)
+    if local is None:
+        prior=read(priorpath,common) or []
+        local=growth(m,a,delay,T,args.degree,
+                     prior=[tuple(map(S.Rational,r)) for r in prior],
+                     checkpoint=lambda z:record(priorpath,common,z),limit=args.slabs)
+        if local is None:
+            print('growth checkpointed; continue',flush=True);return
+        record(path,common,local)
+    local={k:([tuple(map(S.Rational,r)) for r in v] if k=='slabs' else S.Rational(v)) for k,v in local.items()}
+    progress('whole-period growth')
+    certs=[]
+    for lo,hi,block,trace,_ in blocks:
+        bkey=dict(common,block=sha(block),trace=sha(trace))
+        p=work/f'trace-{lo}-{hi}.json';pp=work/f'trace-{lo}-{hi}-progress.json'
+        z=read(p,bkey)
+        if z is None:
+            prior=read(pp,bkey) or []
+            z=certify(m,a,trace,args.degree,block_path=block,
+                      prior=[tuple(map(S.Rational,r)) for r in prior],
+                      checkpoint=lambda rows:record(pp,bkey,rows),limit=args.slabs)
+            if z is None:
+                print('trace checkpointed',lo,hi,flush=True);return
+            record(p,bkey,z)
+        certs.append(z);progress(f'trace {lo}:{hi}')
+    agg=combine(blocks,certs,(T,delay),spacing)
+    Q,L=leaf(m,a)
+    if Q.cols!=451 or not exact_tangency(m,a,Q,L):raise ValueError('original leaf mismatch')
+    R,r=assemble(m,a,{k:row(m,a,k) for k in range(n)})
+    progress('exact leaf and endpoint')
+    linear=complete(agg,dict(Q=Q,L=L,R=R,R_bound=r),None,knots,args.power,
+                    local=local,power_profile=True)
+    result=dict(status='NORMALIZED_MODEL_LINEAR_COMPARISON',linear=linear,
+                model_key=common,physical_admission=False)
+    if linear['contracting'] and args.radius is not None:
+        result['tube']=same_horizon_tube(m,a,linear,local,S.Rational(args.radius),S.Rational(args.ambient_cap))
+    save(work/'endpoint.json',result);progress('power and optional tube')
+    print('RESULT',result['status'],'strict',linear['contracting'],flush=True)
+
+def fixture():
+    M=np.eye(2)
+    blocks=[(0,1,None,None,M[:,:1]),(1,2,None,None,M[:,1:])]
+    def z(i):return dict(start=i,stop=i+1,T=3,delay=1,spacing=1,state_matrix_error='1/10',history_matrix_error='1/20')
+    a=combine(blocks,[z(0),z(1)],(3,1),1)
+    assert a['errors']['state']==S.Rational(1,5) and a['errors']['history']==S.Rational(1,10)
+    try:combine(blocks,[z(1),z(0)],(3,1),1)
+    except ValueError:pass
+    else:raise AssertionError('wrong column receipt admitted')
+    print('PASS exact block coverage/error composition controls')
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--metric');p.add_argument('--mediator');p.add_argument('--work')
+    p.add_argument('--stage',choices=('identities','endpoint'),default='endpoint')
+    p.add_argument('--pair',nargs=2,action='append',metavar=('BLOCK','TRACE'))
+    p.add_argument('--degree',type=int,default=8);p.add_argument('--power',type=int,default=2)
+    p.add_argument('--slabs',type=int,default=1);p.add_argument('--seconds',type=int,default=90)
+    p.add_argument('--radius');p.add_argument('--ambient-cap')
+    a=p.parse_args()
+    if not any((a.metric,a.mediator,a.work)):fixture();return
+    if not all((a.metric,a.mediator,a.work)) or not 1<=a.seconds<=90 or min(a.slabs,a.degree,a.power)<1:
+        p.error('checkpoint arguments and positive limits required')
+    if (a.radius is None)!=(a.ambient_cap is None):p.error('radius and cap must be paired')
+    def stop(*_):raise TimeoutError('bounded local slice; committed checkpoints retained')
+    signal.signal(signal.SIGALRM,stop);signal.alarm(a.seconds)
+    try:run(a)
+    except TimeoutError as e:print(str(e),flush=True);raise SystemExit(75)
+    finally:signal.alarm(0)
+if __name__=='__main__':main()

@@ -20,6 +20,8 @@ OWNERS=(
     'solar_steelman_history_indexed_derivative.py',
     'solar_steelman_history_multiperiod_tube.py',
     'solar_steelman_history_model_tube.py',
+    'solar_steelman_history_nominal_exact.py',
+    'solar_steelman_history_original_campaign.py',
 )
 ROOT=Path(__file__).resolve().parent
 

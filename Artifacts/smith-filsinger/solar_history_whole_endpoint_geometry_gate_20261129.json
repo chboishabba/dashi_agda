@@ -1,7 +1,7 @@
 {
   "date": "2026-11-30",
   "owner": "PR #1537",
-  "classification": "INDEXED_MULTIPERIOD_MODEL_HESSIAN_WELD_SOURCE_WRITTEN",
+  "classification": "NOMINAL_HARMONIC_AND_ORIGINAL_TRACE_CAMPAIGN_SOURCE_WRITTEN",
   "controlling_roadmap": "Docs/roadmaps/FilsingerWholeEndpointGeometryWeldMaxCut20261129.md",
   "audited_existing_owners": [
     "master DASHI/Physics/Motors/SmithFilsingerFullVectorPoyntingPortWeldExact.agda",
@@ -54,14 +54,17 @@
     "scripts/solar_steelman_history_power_profile.py",
     "scripts/solar_steelman_history_indexed_derivative.py",
     "scripts/solar_steelman_history_multiperiod_tube.py",
-    "scripts/solar_steelman_history_model_tube.py"
+    "scripts/solar_steelman_history_model_tube.py",
+    "scripts/solar_steelman_history_nominal_exact.py",
+    "scripts/solar_steelman_history_original_campaign.py"
   ],
   "runners": [
     "scripts/check_solar_steelman_history_weighted_observability.py",
     "scripts/check_solar_steelman_history_fixed_clock_jet.py",
     "scripts/check_solar_steelman_actual_store_floor.py",
     "scripts/check_solar_steelman_paid_material_reverse.py",
-    "scripts/check_solar_steelman_history_whole_endpoint_fixtures.py"
+    "scripts/check_solar_steelman_history_whole_endpoint_fixtures.py",
+    "scripts/solar_steelman_history_original_campaign.py"
   ],
   "executed_new_local_checks": [
     "independent 323D core weighted-skew residual exact zero (2.325 seconds)",
@@ -75,11 +78,11 @@
   "still_open": [
     {
       "id": "L0",
-      "need": "independent indexed four-operator comparison authored; execute original checkpoint, pay exact nominal orbit and Fourier specialization/branch guards"
+      "need": "Exact harmonic residual and indexed derivative source-written; execute original checkpoint and verify same-law Fourier specialization"
     },
     {
       "id": "L1",
-      "need": "complete 2pi authenticated coefficient/retarded trace or alternative whole-period bound"
+      "need": "Original campaign composes complete trace and local growth with hash-bound resume; actual all-slab execution and tight bounds unpaid"
     },
     {
       "id": "L2",
@@ -103,5 +106,5 @@
     }
   ],
   "acceptance": "NOT_FULL_STABILITY_NOT_ORIGINAL_PHYSICAL_ADMISSION",
-  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts. Actual-model Hessian and uncertain-period envelope construction source-written, not executed."
+  "limitations": "Some new on-branch fixture modules were committed after equivalent local tests and still need byte-identical native runner execution; Agda/Lean kernel acceptance and full period acceptance not claimed. 2026-11-30 quotient and power-profile changes source-written, not locally executed; original data and kernel still unavailable here. Indexed comparison and multi-period chart fixture sources added; no new executed receipts. Actual-model Hessian and uncertain-period envelope construction source-written, not executed. Exact nominal harmonic and original campaign sources written, not executed; checkpoint cache is trusted local only, no external proof authority."
 }
