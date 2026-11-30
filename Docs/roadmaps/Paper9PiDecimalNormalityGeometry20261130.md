@@ -1083,3 +1083,29 @@ irrationality measure, finite group transitivity, nor exact finite
 digit readback implies that asymptotic cancellation. Do not promise
 a proof of it from existing finite geometry. Fastest certified pi
 and full Monster action identification remain independent goals.
+
+
+### Native-coordinate proof-input weld (1 December)
+
+The original production batch adapter emits native-coordinate-v1,
+whereas existing check_paper9_gmp_certificate_receipt.py consumes
+window-v1. New paper9_native_receipt_to_agda.py strictly parses the
+native schema, preserves the exact adjacent P check, converts the
+literal fields to the existing replay owner, checks coarsened strict
+lower/upper inequalities and every requested quotient, then emits
+one original DeepReceipt and per-depth floor proof bodies using
+receiptDropPrefix and certifyShadow. No new pi source or hash-based
+proof admission. This offline adapter is not in the computation
+hot path. The deepest literal is shared; duplicate depth requests
+do not duplicate generated proofs.
+
+Executed locally with the existing compiled GMP adapter and
+byte-verified original Python replay owner: 7 native receipts at
+depths 0,1,16,100,1024,4096,10000; 35 direct standalone/batch/hash
+and coarsened exact floor checks; 9 generated floor bodies (bounded
+small receipts); 24 malformed/tampered coordinate/status/digest/
+out-of-range controls refused. Receipt Docs/support/reference/Paper9NativeReceiptBatchReplay20261201.json.
+No kernel acceptance; direct source checkout from this execution
+container unavailable (DNS failure). The 414-run matched campaign
+is not executed here. Remaining primary gate is actual native
+proof replay, not another receipt schema or arithmetic algorithm.
