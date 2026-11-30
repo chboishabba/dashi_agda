@@ -1,5 +1,5 @@
 {
-  "status": "JOINT_RECEIVER_MATERIAL_HISTORY_FIBRE_SOURCE_WRITTEN",
+  "status": "NATIVE_MATERIAL_ABSORPTION_AND_REACTION_HISTORY_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,11 +68,12 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "exact finite passive target outer and bounded material inverse; conservative material-history interface, not calibrated causal full MHD",
+    "scope": "native quasi-steady same-field layer absorption and original reaction target replay plus exact finite outer/material fibres; actual causal spatial/kinetic and MHD calibration open",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
     "joint_target": "scripts/solar_earth_joint_receiver_fibre.py",
-    "history_fibre": "scripts/solar_earth_atmospheric_history_fibre.py"
+    "history_fibre": "scripts/solar_earth_atmospheric_history_fibre.py",
+    "native_material": "scripts/solar_earth_native_material_receiver.py"
   }
 }

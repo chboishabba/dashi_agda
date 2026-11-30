@@ -25,6 +25,7 @@ import DASHI.Physics.Motors.SmithFilsingerHistorySmoothingSemanticsExact as Smoo
 import DASHI.Physics.Motors.SmithFilsingerCoarseSourceNetTargetExact as CoarseSource
 import DASHI.Physics.Motors.SmithFilsingerMovingFluxWorkExact as MovingFlux
 import DASHI.Physics.Motors.SmithFilsingerPlanetaryInternalFaceWorkExact as PlanetaryFace
+import DASHI.Physics.Motors.SmithFilsingerPlanetaryTargetCompletionExact as PlanetaryTarget
 import DASHI.Physics.Motors.Circuit36927RecoveryEnergyBoundExact as Upper
 import DASHI.Physics.ExoticGravity.AntigravityClaimScopedExperimentalCutExact as Anti
 
