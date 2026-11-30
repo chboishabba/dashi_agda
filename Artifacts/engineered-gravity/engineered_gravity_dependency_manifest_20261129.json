@@ -1158,6 +1158,18 @@
       "physical_paid": false,
       "scope": "Written finite compatible initial-data density by original analytic endpoint germs and exact scalar mass match, local prepared solutions each but no common lifetime; all-parity moved geometric first trace inverse and linearized vacuum constraints. Exact algebra checker only.",
       "source_equation": "F_e(M)=m_e(1;M)-M; F_e'= -1+O(e^2); H=gamma_tan+2phi K+Lie_xi h; X=(gamma_tan,n-D gamma_n-gamma_nn K)/2+phi K_n-Hess phi+Lie_xi K"
+    },
+    "w10_7_common_domain_picard": {
+      "lanes": [
+        "D_active_stress_TOV"
+      ],
+      "source_owner": "scripts/check_tov_mixed_volterra_continuation.py",
+      "source_git_blob_sha1": "895b05dc5c1e56b3915b2fabc9b2f2f67c33a2e8",
+      "checker": "scripts/check_tov_common_domain_picard.py",
+      "checker_git_blob_sha1": "d121fca87cbc84975460b66675cbdaa6821dd632",
+      "physical_paid": false,
+      "scope": "Written general fully-compatible smooth near-background radial local-existence proof candidate via common-domain frozen linear groups, averaged anchor, mixed Volterra uniform Picard and exact constraint recovery. Functional analysis independently unverified; no evolved solution or physical claim.",
+      "source_equation": "U_t=C(U,c)G U+R(U,c); c_t=avg(-NZJ); d_n'<=C(d_n+d_(n-1)); delta U_phys=-Phi_(J,Z)^-1(Phi_r E_r+Phi_m E_m)"
     }
   },
   "source_action_reconciliation": {

@@ -533,5 +533,24 @@
       "formal/native/continuum/physical acceptance"
     ],
     "physical_paid": false
+  },
+  "w10_7_recut": {
+    "reference_head": "3ce1bf8be1ef4fe5ef5fac21fc7866df36584d86",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_common_domain_picard.py",
+    "checker_git_blob_sha1": "d121fca87cbc84975460b66675cbdaa6821dd632",
+    "written": [
+      "global fixed material chart and averaged radius reconstruction",
+      "closed first graph and frozen linear common-domain group candidate",
+      "uniform compatible smooth Picard lifespan, defect contraction and smooth limit candidate",
+      "exact original on-shell radius/mass defect recovery"
+    ],
+    "remaining": [
+      "independent verification of common-domain theorem and all-order regularity proof, formal/native execution",
+      "actual all-parity interior material/gauge trace and coupled causal exterior",
+      "original F8/G3/G4 and physical source/receiver realization",
+      "formal/native/continuum/physical acceptance"
+    ],
+    "physical_paid": false
   }
 }
