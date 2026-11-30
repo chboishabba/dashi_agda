@@ -1226,6 +1226,20 @@
       "physical_paid": false,
       "scope": "Written same-action time-symmetric linearized conformal constraint inverse and constrained static ADM surface-layer negative-form candidate; exact frozen variational pencil and negative Rayleigh bounds; separate KK/string physical completion conditions. No coupled spectrum or physical acceptance.",
       "source_equation": "(-Delta+8pi(S-rho))u=2pi F_xi; Q_constraint=Q_material+O(k^-3); frozen Rayleigh upper bounds -13058/20137 and -259361825762/1890669609433"
+    },
+    "w11_11_constraint_kk_surface_completion": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_conformal_surface_reduction.py",
+      "source_git_blob_sha1": "2f854c726281a1021dfb561a3d16e13235a74c5d",
+      "checker": "scripts/check_tov_constraint_kk_surface_completion.py",
+      "checker_git_blob_sha1": "9040f5673d05a041bcc1eeceb1368852f8e5ebcd",
+      "physical_paid": false,
+      "scope": "Written nonlinear time-symmetric original constraint IFT and ADM mass second variation candidate; maximal York time-odd constraint/kinetic graph; frozen isolated negative eigenvalue proof candidate; explicit separate winding-compensated 5D action with isometric inherited branch and vertical stress identity. No coupled physical spectrum or stability acceptance.",
+      "source_equation": "G_v(0,0)=0; (phi^5 rho)''=20V+96c; Q_odd>=0; H_tail(n)>= (min(R,T)-C)(1+n^2)I; W5=beta W4(Y,B/beta)/(2pi b0), p5=tr4(T)/2"
     }
   },
   "source_action_reconciliation": {

@@ -618,5 +618,25 @@
       "W12/13 source realization and independent acceptance"
     ],
     "physical_paid": false
+  },
+  "w11_11_constraint_kk_surface_recut": {
+    "reference_head": "e8482596ae795f6a442254577e4bde41a172e455",
+    "checker": "scripts/check_tov_constraint_kk_surface_completion.py",
+    "checker_git_blob_sha1": "9040f5673d05a041bcc1eeceb1368852f8e5ebcd",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "nonlinear original time-symmetric constraint branch via global ground-state inverse and moving-support C1 map",
+      "stationary ADM mass second variation on the exact constraint branch candidate",
+      "global maximal York time-odd constraint lift and positive restricted kinetic energy",
+      "frozen surface negative isolated spectrum and regular residue candidate",
+      "explicit separate 5D compensated winding action and consistent inherited-sector negative control"
+    ],
+    "remaining": [
+      "independent analytic review and original all-order compatibility, reduced symplectic/kinetic operator",
+      "actual coupled curved angular spectrum, causal trace and physical phase-space evolution",
+      "non-isometric source-derived higher-dimensional completion or justified physical constraint, all original consumers",
+      "W12/13 source realization and independent acceptance"
+    ],
+    "physical_paid": false
   }
 }
