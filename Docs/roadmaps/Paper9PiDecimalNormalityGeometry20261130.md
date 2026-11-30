@@ -433,3 +433,45 @@ exp(2*pi*i*h*(10^r-1)*x_j), so a van der Corput rewrite is not
 an independent cancellation theorem. Seek actual incomplete
 exponential-sum bounds on the moving residuals, or a direct
 cylinder count estimate; do not add a new generic geometry API.
+
+
+### 30 November — literal numerator / signed factorial increment max-cut
+
+Re-audit parent 1a67b067f36a8fdfe4d2805d25c7430ee3d76a01: CM163BishopHecke41ActualSeriesEvaluationExact
+owns the 41 normalized analytic factors; OriginalGlobalAcceptanceExact
+owns sameReal via the actual period, diagonal/slice zeros and
+two-point symmetry. BishopChudnovskyNativePeriodProductExact
+owns cornerCancels and lowerError; NativeFactorialLimitExact
+owns edgeDifference and edgeBound. WidthReflectionExact.crossSigned
+already proves the signed adjacent series cross. None of these inspected
+bodies bounds the decimal time-average of the actual real. Default
+branch indexed searches for lacunary, Weyl, exponential sum and
+factorial residue did not recover such a theorem (not exhaustive
+across branches). Keep the classical distinction from Bailey--Crandall
+BBP equidistribution in base 2/16; that is not decimal normality.
+Reference: https://www.davidhbailey.com/dhbpapers/normality-digits-pi.pdf
+
+New BishopPiDecimalSourceSignedIncrementExact: rootBit/rootRead consume
+the actual binary floor-root step, rawN/rawD consume original signed
+P,Q,T, rawCrossIncrement derives a native ring equality for the
+simultaneous root/prefix increment:
+  a=K*r*Q, D=s*T, a'=K*(2r+bit)*Q*q, D'=2s*(T*q+delta),
+  a'D-aD'=K*s*Q*(bit*q*T-2*r*delta).
+Both fluxes and the zero root bit retained; no modulus projection
+erases the signed delta. rawNumView/rawDenView attach to the
+original nonempty positive view prior to the existing sorting.
+These are unordered source corners, not necessarily lower brackets.
+For each decimal scale 10^j, exact quotient/remainder reconstruction
+gives (p'-p)*D*D'+R'*D-R*D'=10^j*(a'D-aD').
+The latter identity is independently checked here, native carry
+cross bridge next. Source-specific increments can be very small
+after normalization, but small approximation changes do not alone
+imply temporal equidistribution.
+
+Committed scripts/check_paper9_decimal_source_signed_increment.js
+exact independent BigInt diagnostics: {"crosses":12384,"bits0":52,"bits1":77,"positive":9863,"negative":2521,"zeros":0,"carry":61920,"normalityProved":false}.
+No CI or kernel acceptance. Next cut: signed carry cross native
+attachment, norm-bound transport, total receipt producer via actual
+irrationality/apartness plus cofinality, and quantitative joint
+cancellation of the actual source-indexed trajectory; no replacement
+generic phase carrier, no normality promotion.
