@@ -471,5 +471,26 @@
       "W13 independent acceptance"
     ],
     "physical_paid": false
+  },
+  "w10_w11_rh_recut": {
+    "reference_head": "f0e1283455f76df6644bdd44506995a2e65c6012",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_tov_rh_harmonic_causal_weld.py",
+    "checker_git_blob_sha1": "b0605c4a0cb7e12725c5bc30cbbdf8d252fe9cac",
+    "rh_head": "f2398bfa5266191c81c7a90b44d30b2c6d68bc6c",
+    "written": [
+      "paired harmonic closed-domain spatial embedding",
+      "wall incompatible parity jet packet and W8 recurrence",
+      "actual curved fixed-wall passive resolvent",
+      "prescribed moving-wall master causal energy and conormal construction"
+    ],
+    "remaining": [
+      "mixed time-to-space graph estimates and wall trace packet closure",
+      "compatible nonlinear iteration and differences",
+      "actual interior physical/gauge/constraint trace and controlled causal master coupling",
+      "original F8/G3/G4 and physical source/receiver convergence",
+      "formal/native/physical acceptance"
+    ],
+    "physical_paid": false
   }
 }

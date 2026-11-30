@@ -1116,6 +1116,20 @@
       "physical_paid": false,
       "scope": "Analytic all-parity local vacuum trace inverse by Gauss/Codazzi and Bianchi, conditional source/geometry matching; flat linear sideways Sobolev obstruction and causal trace range. Smooth curved causal IBVP and interior trace open.",
       "source_equation": "C=(tau^2-trK^2-R(h))/2; C_a=div K-d tau; Ric_ab=0; normal Bianchi C_n+div C+2tau C=0; (C_a)_n-d_a C+tau C_a=0"
+    },
+    "w10_w11_rh_harmonic_causal_weld": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_common_nonlinear_graph_energy.py",
+      "source_git_blob_sha1": "a842b1f00c8cfea008abebfd02655bf5d57f5c5c",
+      "checker": "scripts/check_tov_rh_harmonic_causal_weld.py",
+      "checker_git_blob_sha1": "b0605c4a0cb7e12725c5bc30cbbdf8d252fe9cac",
+      "physical_paid": false,
+      "scope": "Written paired harmonic closed-domain embeddings with actual wall jet correction; actual fixed-wall curved RW/Zerilli Lax–Milgram and prescribed moving-wall master Dirichlet-to-conormal energy construction. Mixed time/graph and coupled interior trace open. Literal symbolic checker PASS.",
+      "source_equation": "B^2=diag(Delta_l,Delta_l+1); (jI+P)W_j=[A^-1(W_t-R)]_(j-1); -Re(conj(s)Q conj(P))=sigma||u||_s^2; J_v+v E_v=(T+vQ)(Q+vT)"
     }
   },
   "source_action_reconciliation": {
