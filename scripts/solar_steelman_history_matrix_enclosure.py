@@ -7,6 +7,12 @@ from functools import lru_cache
 from solar_steelman_history_harmonic_enclosure import Ball,trig,rat,norm,s,ratios,lower_bernstein
 from solar_steelman_boundary_weld import branch
 
+@lru_cache(maxsize=16)
+def inverse(M):
+    return M.inv(method='DM')
+
+def metric_inverse(M):return inverse(S.ImmutableMatrix(M))
+
 @lru_cache(maxsize=1)
 def sqrt2():
     # Consecutive decimal rational bounds checked by squaring.
@@ -84,7 +90,10 @@ def construct(m,a,lo,hi,degree=8,gain=100,Wstar=100,structural=False,material_ce
     T=d['T'];ts=T[:1,:];tr=T[8:15,:];high,low=a['rows']
     Ls,Ks=branch(S.Integer(2),S.Integer(1),-high['X'][:1,:1])
     Lr,Kr=branch(S.Integer(1),S.Integer(2),-low['X'][8:15,8:15])
-    Mi=M.inv();Hi=H.inv()/2;Li=Ls.inv();Lri=Lr.inv()
+    Mi=metric_inverse(M) if include_global else None
+    Hi=metric_inverse(H)/2 if include_global or material_cells is None or material_cells else None
+    Li=metric_inverse(Ls) if include_global else None
+    Lri=metric_inverse(Lr) if include_global else None
     n=len(a['models'])
     material_cells=set(range(n)) if material_cells is None else set(material_cells)
     edge_cells=set(a['order'][1:]) if edge_cells is None else set(edge_cells)

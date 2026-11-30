@@ -53,7 +53,7 @@ def envelope(slabs,delay,T,window_start,r,rprime,phase_ratios=None,weighted=None
         D=max(D,dx);H=max(H,rprime*x+rr*dx);W=max(W,x,rr*x)
     return dict(g=W,dx=D,dh=H,horizon=T,window_start=window_start,global_growth=G)
 
-def construct(m,a,delay,trace_T,degree=8,prior=(),checkpoint=None,limit=None,metric=None):
+def construct(m,a,delay,trace_T,degree=8,prior=(),checkpoint=None,limit=None,metric=None,bank=None):
     from solar_steelman_history_matrix_enclosure import construct as matrix
     from solar_steelman_history_exact_bounds import ratio_bounds
     delay,trace_T=map(S.Rational,(delay,trace_T))
@@ -68,7 +68,7 @@ def construct(m,a,delay,trace_T,degree=8,prior=(),checkpoint=None,limit=None,met
     count=0
     while lo<T:
         hi=min(lo+delay,T)
-        (A,ea),(B,eb),(C,ec),(R,er)=matrix(m,a,lo,hi,degree)
+        (A,ea),(B,eb),(C,ec),(R,er)=matrix(m,a,lo,hi,degree) if bank is None else bank.coeff(lo,hi)
         norm=lambda M,e:bernstein_bound(M,s)+e
         row=(lo,hi,logarithmic_norm(A,s,ea),norm(A,ea),norm(B,eb),norm(C,ec),min(r,norm(R,er)))
         if metric is not None:row+= (metric.mu(A,ea),metric.input_gain(B,eb),metric.input_gain(C,ec))

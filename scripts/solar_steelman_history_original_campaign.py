@@ -95,7 +95,7 @@ def run(args):
     work=Path(args.work);work.mkdir(parents=True,exist_ok=True)
     sources={p.name:sha(p) for p in sorted(Path(__file__).resolve().parent.glob('solar_*.py'))}
     key=dict(metric=sha(args.metric),mediator=sha(args.mediator),sources=sources,degree=args.degree,
-             norm=args.norm,energy_scale=args.energy_scale)
+             norm=args.norm,energy_scale=args.energy_scale,direct_coefficients=args.direct_coefficients)
     with open(args.metric,'rb') as f:m=pickle.load(f)
     with open(args.mediator,'rb') as f:a=pickle.load(f)
     n=len(a['models']);d=m['d']['M'].rows+m['d']['N'].rows+m['H'].rows+32+5*n+4
@@ -135,13 +135,30 @@ def run(args):
             return z
         metric=original(m,a,S.Rational(args.energy_scale),cached=cached)
         print('energy block',metric.n,'norm transfers',metric.up,metric.down,flush=True)
+    bank=None
+    if not args.direct_coefficients:
+        from solar_steelman_history_phase_bank import PhaseBank
+        phase_dir=work/'phase-bank';phase_dir.mkdir(exist_ok=True)
+        bank_key=dict(key,delay=str(delay),T=str(T))
+        def phase_cache(name,fn):
+            path=phase_dir/(name+'.json');z=read(path,bank_key)
+            if z is None:z=fn();record(path,bank_key,z)
+            return z
+        phase_start=time.monotonic();phase_done=0
+        def phase_progress(j,k):
+            nonlocal phase_done
+            phase_done+=1;elapsed=time.monotonic()-phase_start
+            print('phase',j,'cell',k,'cells/s',phase_done/max(elapsed,1e-9),
+                  'phase_progress',f'{j+1}/{bank.count}','cell_progress',f'{k+2}/{n+1}',
+                  'phase_cell_ETA_s',elapsed/phase_done*(n-1-k),flush=True)
+        bank=PhaseBank(m,a,delay,T,args.degree,phase_cache,phase_progress)
     path=work/'local-growth.json';priorpath=work/'local-growth-progress.json'
     local=read(path,common)
     if local is None:
         prior=read(priorpath,common) or []
         local=growth(m,a,delay,T,args.degree,
                      prior=[tuple(map(S.Rational,r)) for r in prior],
-                     checkpoint=lambda z:record(priorpath,common,z),limit=args.slabs,metric=metric)
+                     checkpoint=lambda z:record(priorpath,common,z),limit=args.slabs,metric=metric,bank=bank)
         if local is None:
             print('growth checkpointed; continue',flush=True);raise SystemExit(75)
         record(path,common,local)
@@ -156,7 +173,7 @@ def run(args):
             prior=read(pp,bkey) or []
             z=certify(m,a,trace,args.degree,block_path=block,
                       prior=[tuple(map(S.Rational,r)) for r in prior],
-                      checkpoint=lambda rows:record(pp,bkey,rows),limit=args.slabs,metric=metric)
+                      checkpoint=lambda rows:record(pp,bkey,rows),limit=args.slabs,metric=metric,bank=bank)
             if z is None:
                 print('trace checkpointed',lo,hi,flush=True);raise SystemExit(75)
             record(p,bkey,z)
@@ -219,6 +236,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--norm',choices=('energy','ambient'),default='energy')
     p.add_argument('--energy-scale',default='1')
+    p.add_argument('--direct-coefficients',action='store_true')
     p.add_argument('--metric');p.add_argument('--mediator');p.add_argument('--work')
     p.add_argument('--stage',choices=('identities','endpoint'),default='endpoint')
     p.add_argument('--pair',nargs=2,action='append',metavar=('BLOCK','TRACE'))

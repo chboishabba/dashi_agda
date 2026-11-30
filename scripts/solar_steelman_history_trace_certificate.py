@@ -45,7 +45,7 @@ def find(pieces,lo,hi):
         if p[0]<=lo and hi<=p[1]:return restrict(p,lo,hi)
     raise ValueError('uncovered polynomial interval')
 
-def cuts(pieces,initial,delay,T):
+def cuts(pieces,initial,delay,T,phase=()):
     pts={S.Integer(0),T}
     intervals=pieces.times if isinstance(pieces,Trace) else [(a,b) for a,b,_ in pieces]
     for a,b in intervals:
@@ -58,12 +58,16 @@ def cuts(pieces,initial,delay,T):
             for k in (1,2):
                 z=t+k*delay
                 if 0<z<T:pts.add(z)
+    for t in phase:
+        for k in range(3):
+            z=t+k*delay
+            if 0<z<T:pts.add(z)
     j=1
     while j*delay<T:
         pts.add(j*delay);j+=1
     return sorted(pts)
 
-def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=None,metric=None):
+def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=None,metric=None,bank=None):
     with np.load(path,allow_pickle=False) as f:
         d,n,start,stop=map(lambda k:int(f[k]),('d','n','start','stop'))
         delay=q(f['delay']);grid=list(map(q,f['grid']));past=f['past']
@@ -79,9 +83,9 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
         Q=S.Matrix(n,k,[q(v) for v in past[j+1].ravel()])
         initial.append((grid[j],grid[j+1],P+(Q-P)*s))
     @lru_cache(maxsize=8)
-    def coeff(lo,hi):return construct(m,a,lo,hi,degree)
+    def coeff(lo,hi):return construct(m,a,lo,hi,degree) if bank is None else bank.coeff(lo,hi)
     @lru_cache(maxsize=64)
-    def ratio(lo,hi):return ratio_operator(m,a,lo,hi,degree)
+    def ratio(lo,hi):return ratio_operator(m,a,lo,hi,degree) if bank is None else bank.ratio(lo,hi)
     def hist(lo,hi):
         # The prehistory already is ratio history, so its error has gain 1.
         if hi<=0:return find(initial,lo,hi),S.Integer(0),S.Integer(1)
@@ -91,7 +95,7 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
         return R*X,er*bernstein_bound(X,s),down*(bernstein_bound(R,s)+er)
     # Charge exact initial endpoint ratio mismatch rather than trusting
     # the binary64 R(0) used by the integrator.
-    R0,er0=ratio(0,first_hi)
+    R0,er0=ratio(0,first_hi) if bank is None else bank.ratio_at(0)
     X0=pieces.at(0)
     H0=initial[-1][2].subs(s,1)
     basis=S.eye(d+len(initial)*n)[:,start:stop]
@@ -100,7 +104,7 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
     for j,p in enumerate(initial):
         initial_error=max(initial_error,bernstein_bound(p[2].subs(s,0)-basis[d+j*n:d+(j+1)*n,:],s))
     initial_state_error=up*bernstein_bound(X0-expected,s)
-    pts=cuts(pieces,initial,delay,T);pairs=list(zip(pts,pts[1:]))
+    pts=cuts(pieces,initial,delay,T,() if bank is None else bank.boundaries);pairs=list(zip(pts,pts[1:]))
     slabs=list(prior);prev=None
     assert len(slabs)<=len(pairs)
     for row,pair in zip(slabs,pairs):
@@ -132,7 +136,7 @@ def certify(m,a,path,degree=8,block_path=None,prior=(),checkpoint=None,limit=Non
         for j,t in enumerate(grid[:-1]):
             t=T+t
             X=pieces.at(t)
-            R,er=ratio(t,t+delay)
+            R,er=ratio(t,t+delay) if bank is None else bank.ratio_at(t)
             Rpoint=R.subs(s,0);H=Rpoint*X
             readback=max(readback,bernstein_bound(Rpoint,s)+er)
             history_read=max(history_read,bernstein_bound(H-stored[d+j*n:d+(j+1)*n,:],s)+er*bernstein_bound(X,s))
