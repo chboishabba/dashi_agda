@@ -1067,3 +1067,19 @@ to a single-depth receipt at 100 digits; no trace in batch mode.
 33,153 exact quotient/readback controls and three refusals passed.
 Native proof coarsening remains uncompiled. See P0 receipt
 Docs/support/reference/Paper9CertifiedPrefixBatch20261201.json for matched actual GMP timings.
+
+
+## Remaining mathematical min-cut (1 December)
+
+Do not reopen finite carrier, moving carry, or orbit-discrepancy
+BIDI unless kernel replay exposes an actual defect. Original global
+sameReal is source-written. Two totality routes now exist:
+single-boundary signed apartness, or explicit effective Mahler gap
+transport (with conservative 210*d stage). Pay either, not both.
+Native validation, including actual orbit group closure, remains
+separate. The pi-specific normalized joint residual remains the
+genuine open normality problem. Neither irrationality, a finite
+irrationality measure, finite group transitivity, nor exact finite
+digit readback implies that asymptotic cancellation. Do not promise
+a proof of it from existing finite geometry. Fastest certified pi
+and full Monster action identification remain independent goals.

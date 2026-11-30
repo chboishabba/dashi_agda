@@ -3261,3 +3261,41 @@ no claim of single-precision acceleration or external record.
 Locally compiled exact-source hashes and raw run rows:
 Docs/support/reference/Paper9CertifiedPrefixBatch20261201.json. Compiler warning in unused renamed original
 main retained, not executed. No CI or native kernel check.
+
+
+## 1 December — consolidated remaining P0 max-cut
+
+Existing 23 candidates mapped into a single source-pinned,
+checkpointed 90s-bounded campaign:
+scripts/check_pi_p0_existing_candidate_campaign.py. Reuses the prior
+expected hash ledger and atomic checkpoint writer. Transitive quoted
+headers and harness bytes checked against committed HEAD; compiler,
+GMP/OpenSSL versions and host configuration retained. Each sample is
+an independent process, rotation across all selected implementations,
+full fibre counters and compiler diagnostics retained. Compile or
+acceptance failures are explicit (not skipped/promoted); incomplete
+runs have resumable atomic receipts, rate and approximate ETA.
+Default 6 precisions x 23 x 3 independent runs, not a promise of
+completion in a single invocation. Source-written runner, full
+campaign NOT executed here. Requires local checked-out branch,
+g++, GMP/OpenSSL development packages and pkg-config.
+No candidate is promoted from construction alone.
+
+Reverse-solved final P0 gates:
+A. Kernel check OriginalGlobalAcceptance -> original sameReal /
+allRaw / allExpanded -> AdaptiveGMPAcceptance, then actual generated
+receipt replay (existing owner, not another proof endpoint).
+B. Existing exact-source finite arithmetic acceptance:
+adversarial quotient-sector test and native certificate source replay;
+then the 23-candidate independent-process cost campaign above.
+C. Compare end-to-end time, GMP allocator heap, process VmHWM,
+construction and independent proof replay separately. Keep historical
+plain/inplace baselines. Multi-consumer batch is accepted for its
+measured workload only. Single precision production default unchanged.
+D. Only after those measurements, select bottleneck-specific
+source-preserving improvements; direct truncated products require
+certified outward bounds and an exact fallback, not approximate
+admission. External same-hardware competitor comparison is the
+remaining record-claim gate, deferred until requested.
+E. Normality lane and Monster full-action lane are not P0 blockers.
+No CI. Native kernel remains pending.
