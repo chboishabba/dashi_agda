@@ -163,3 +163,69 @@ torusActAdd k t u x =
     P.multiplyPhase (O.combinedCharacter k t) (O.combinedCharacter k u)
       ≡ O.combinedCharacter k (G.originalTorusAdd t u)
   symChar k t u rewrite F.originalCombinedCharacterAdd k t u = refl
+
+
+-- The sector cycle on the actual first-Tits basis completes the
+-- independent third C3. Each of the sixteen native 24D blocks is
+-- the nonconstant row/column part of one full 27-slot carrier.
+cycleSector : Tits.MatrixSector3 → Tits.MatrixSector3
+cycleSector s = Tits.sectorOfTrit (Cube.cycleSSP (Tits.tritOfSector s))
+
+sectorCycleSlot : Tits.TitsBasisSlot → Tits.TitsBasisSlot
+sectorCycleSlot (Tits.titsBasisSlot s x y) =
+  Tits.titsBasisSlot (cycleSector s) x y
+
+sectorSquare : ∀ s x → toTits (cycleSector s) x ≡ sectorCycleSlot (toTits s x)
+sectorSquare s (T.torusPoint x y) = refl
+
+sectorCube : ∀ x → sectorCycleSlot (sectorCycleSlot (sectorCycleSlot x)) ≡ x
+sectorCube (Tits.titsBasisSlot Tits.sector0 x y) = refl
+sectorCube (Tits.titsBasisSlot Tits.sector1 x y) = refl
+sectorCube (Tits.titsBasisSlot Tits.sector2 x y) = refl
+
+sectorRowCommute : ∀ x →
+  sectorCycleSlot (Cube.rowCycleSlot x) ≡ Cube.rowCycleSlot (sectorCycleSlot x)
+sectorRowCommute (Tits.titsBasisSlot s x y) = refl
+
+sectorColumnCommute : ∀ x →
+  sectorCycleSlot (Cube.columnCycleSlot x) ≡ Cube.columnCycleSlot (sectorCycleSlot x)
+sectorColumnCommute (Tits.titsBasisSlot s x y) = refl
+
+-- In the same A2 coordinates, q is the half squared root-space norm.
+-- Its polarized bilinear and oriented area consumers are preserved.
+pairDot : A2 → A2 → ℤ
+pairDot (u , v) (x , y) = (+ 2) * u * x + (+ 2) * v * y - u * y - v * x
+
+pairArea : A2 → A2 → ℤ
+pairArea (u , v) (x , y) = u * y - v * x
+
+turnArea : ∀ a b → pairArea (turn a) (turn b) ≡ pairArea a b
+turnArea (u , v) (x , y) = solve 4 (λ u v x y →
+  (((con (+ 0) :- v) :* (x :- y)) :- ((u :- v) :* (con (+ 0) :- y)))
+  := ((u :* y) :- (v :* x))) refl u v x y
+
+turnDot : ∀ a b → pairDot (turn a) (turn b) ≡ pairDot a b
+turnDot (u , v) (x , y) = solve 4 (λ u v x y →
+  (((((con (+ 2) :* (con (+ 0) :- v)) :* (con (+ 0) :- y)) :+
+     ((con (+ 2) :* (u :- v)) :* (x :- y))) :-
+     ((con (+ 0) :- v) :* (x :- y))) :- ((u :- v) :* (con (+ 0) :- y)))
+  := (((((con (+ 2) :* u) :* x) :+ ((con (+ 2) :* v) :* y)) :- (u :* y)) :- (v :* x)))
+  refl u v x y
+
+actDot : ∀ p a b → pairDot (act p a) (act p b) ≡ pairDot a b
+actDot P.phase0 a b = refl
+actDot P.phase1 a b = turnDot a b
+actDot P.phase2 a b = trans (turnDot (turn a) (turn b)) (turnDot a b)
+
+actArea : ∀ p a b → pairArea (act p a) (act p b) ≡ pairArea a b
+actArea P.phase0 a b = refl
+actArea P.phase1 a b = turnArea a b
+actArea P.phase2 a b = trans (turnArea (turn a) (turn b)) (turnArea a b)
+
+torusDotConsumer : ∀ k t a b →
+  pairDot (torusAct k t a) (torusAct k t b) ≡ pairDot a b
+torusDotConsumer k t = actDot (O.combinedCharacter k t)
+
+torusAreaConsumer : ∀ k t a b →
+  pairArea (torusAct k t a) (torusAct k t b) ≡ pairArea a b
+torusAreaConsumer k t = actArea (O.combinedCharacter k t)
