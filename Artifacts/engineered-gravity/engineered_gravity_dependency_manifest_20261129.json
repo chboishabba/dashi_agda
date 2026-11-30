@@ -1212,6 +1212,20 @@
       "physical_paid": false,
       "scope": "Original fixed-metric moved material Hessian, rank-one-null correction, written three-residue variational evolution and adverse localized high-tangential-frequency energy test for both actions. Coupled constraints, actual spectrum and physical stability open.",
       "source_equation": "Q_move-Q_e=4[tr(K F^2)-tr F tr(K F)]+W0[(tr F)^2-tr(F^2)]; M_C=[[2R-C,2T-3C],[2T-3C,2T-C]]; det M_1=-11071537/2624400"
+    },
+    "w11_10_conformal_surface_reduction": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction",
+        "G3_vacuum"
+      ],
+      "source_owner": "scripts/check_tov_conformal_monopole_inverse.py",
+      "source_git_blob_sha1": "6fdf344ce3b3d8adcdbc22e67eeb2ff4383abc47",
+      "checker": "scripts/check_tov_conformal_surface_reduction.py",
+      "checker_git_blob_sha1": "2f854c726281a1021dfb561a3d16e13235a74c5d",
+      "physical_paid": false,
+      "scope": "Written same-action time-symmetric linearized conformal constraint inverse and constrained static ADM surface-layer negative-form candidate; exact frozen variational pencil and negative Rayleigh bounds; separate KK/string physical completion conditions. No coupled spectrum or physical acceptance.",
+      "source_equation": "(-Delta+8pi(S-rho))u=2pi F_xi; Q_constraint=Q_material+O(k^-3); frozen Rayleigh upper bounds -13058/20137 and -259361825762/1890669609433"
     }
   },
   "source_action_reconciliation": {

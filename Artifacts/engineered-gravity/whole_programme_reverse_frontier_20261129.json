@@ -598,5 +598,25 @@
       "W12/13 source realization and independent acceptance"
     ],
     "physical_paid": false
+  },
+  "w11_10_conformal_surface_recut": {
+    "reference_head": "533515cc6d60249167e689da7f358092b17b7e02",
+    "checker": "scripts/check_tov_conformal_surface_reduction.py",
+    "checker_git_blob_sha1": "2f854c726281a1021dfb561a3d16e13235a74c5d",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "written": [
+      "actual conformal linearized constraints and high-l inverse bound",
+      "single spherical harmonic adverse trial and static ADM mixed-energy correction candidate",
+      "non-pure-gauge strain and first residue compatibility candidate",
+      "frozen variational pencil and exact negative Rayleigh witnesses",
+      "same-action extended physical lift and correction-scale acceptance conditions"
+    ],
+    "remaining": [
+      "independent analytic review and nonlinear constraint family/all-order compatibility",
+      "actual coupled physical kinetic/symplectic operator and spectrum with causal exterior",
+      "original same-action KK/string physical lift or separately justified new source",
+      "W12/13 source realization and independent acceptance"
+    ],
+    "physical_paid": false
   }
 }
