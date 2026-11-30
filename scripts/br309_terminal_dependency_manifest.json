@@ -97,12 +97,13 @@
         "G4.exactReservoirExchange",
         "T.source",
         "G4.allGridTraceFormula",
-        "G4.originalInductionSource"
+        "G4.originalInductionSource",
+        "G4.generalSubsidiary"
       ],
       "lane": "g4",
       "owner": "BR305 sourced subsidiary and BR297 independent temporal jets",
       "status": "held",
-      "unpaid": "BR323–324 independent finite reservoir source and work model executed; genuine BR241 or RMHD constitutive stress and authenticated external source, radiative Maxwell + Einstein incoming gauge constraints, physical causal exterior and continuum sourced propagation remain held"
+      "unpaid": "Full collision-safe original RMHD principal symmetrizer, actual characteristic/constraint boundary and causal exterior, conserved same-action source and full curved subsidiary estimate, convergent history."
     },
     "G4.sbp": {
       "deps": [
@@ -232,7 +233,9 @@
         "T.thermo",
         "T.sourcePortDemand",
         "T.symmetricStressInverse",
-        "T.physicalTraceIntertwiner"
+        "T.physicalTraceIntertwiner",
+        "T.fullMaxwellAction",
+        "G4.originalStressSplit"
       ],
       "lane": "material",
       "owner": "original BR241 material action",
@@ -459,6 +462,40 @@
         "G4.history"
       ],
       "owner": "scripts/check_hopf369_br333_335_source_hodge.py --part original"
+    },
+    "T.fullMaxwellAction": {
+      "lane": "material",
+      "status": "written_unrun",
+      "deps": [
+        "T.ADMStress"
+      ],
+      "owner": "scripts/check_hopf369_br336_339_action_boundary.py --part action"
+    },
+    "G4.originalStressSplit": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.originalInductionSource",
+        "T.fullMaxwellAction"
+      ],
+      "owner": "scripts/check_hopf369_br336_339_action_boundary.py --part source"
+    },
+    "G4.movingLightCone": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.originalStressSplit",
+        "G4.anisotropicCharacteristic"
+      ],
+      "owner": "scripts/check_hopf369_br336_339_action_boundary.py --part source"
+    },
+    "G4.generalSubsidiary": {
+      "lane": "g4",
+      "status": "written_unrun",
+      "deps": [
+        "G4.movingLightCone"
+      ],
+      "owner": "scripts/check_hopf369_br336_339_action_boundary.py --part ward"
     }
   },
   "schema": "hopf369.proof-dependency.v1"
