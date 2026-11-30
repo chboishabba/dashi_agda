@@ -115,6 +115,7 @@ CORE=(
     "check_tov_global_constraint_reconstruction_numeric.py",
     "check_tov_patched_flux_constraint_defects.py",
     "check_tov_analytic_endpoint_normal_form.py",
+    "check_tov_prepared_global_radial_weld.py",
     "check_tov_repaired_static_graph_domain.py",
     "check_tov_repaired_compatible_initial_data.py",
     "check_tov_repaired_noether_receiver_closure.py",

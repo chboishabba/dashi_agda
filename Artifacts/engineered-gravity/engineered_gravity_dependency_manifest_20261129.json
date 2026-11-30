@@ -1076,6 +1076,19 @@
       "physical_paid": false,
       "scope": "Exact endpoint residue and coefficient-majorant regression; written CK-based analytic convergence proof of separate local centre and moving wall germs under positive margins; W4 fixed-label and W7 constraint defect owners retained. No nonstatic global matching, nonlinear smooth Cauchy wellposedness, or physical receiver proof.",
       "source_equation": "det(nI-K_center)=n^3(n+3)^2; det(nI-K_wall)=n^4(n+1); normal majorant U_s=C0(B+ U_t+F+)/(1-C0 U R+); wall zero radius/mass defect anchors"
+    },
+    "w9_prepared_global_radial_weld": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_patched_flux_constraint_defects.py",
+      "checker": "scripts/check_tov_prepared_global_radial_weld.py",
+      "source_git_blob_sha1": "e68b388075530c82b7db4cc4c5710f6d7e99413f",
+      "checker_git_blob_sha1": "bb2dc8698ba6ef18f27a24ed3e555e6be432f658",
+      "physical_paid": false,
+      "scope": "Written prepared-family smooth local radial solution proof by W8 analytic endpoint germs, scalar mass IFT and regular annulus anchored-lapse uniqueness; independent repaired spectral compactness proof. Checker unexecuted; general weighted IBVP and physical endpoints open.",
+      "source_equation": "delta m=(-4 pi y^2 p_r0)h; partial_M F=-1; partial_t E_r=0; partial_t E_m=(partial_r m_t)E_r+(partial_m m_t)E_m"
     }
   },
   "source_action_reconciliation": {
