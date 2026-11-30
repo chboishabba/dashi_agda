@@ -70,3 +70,7 @@ Execution: unified runner and fixtures source-written; preserve prior pinned don
 ## Controlling forward-system atlas
 
 User direction: systematise whole systems before numerical inverse refinement. See [SolarEarthWholeSystemAtlas20261201.md](SolarEarthWholeSystemAtlas20261201.md). The seven system families share one signed physical carrier; existing absolute-target sweeps are subordinate. Cross-pollinate #1547 W11.10 forced-lift versus free-Schur geometry without importing a gravity claim. Exact finite source/return, paired exciter, loaded modal and constrained lift compositions source-written, not executed.
+
+## Controlling architecture correction — planetary receiver first
+
+User clarification supersedes earlier collector-first interpretation. See [SolarEarthPlanetaryReceiverFirst20261201.md](SolarEarthPlanetaryReceiverFirst20261201.md). Earth/ionosphere/magnetosphere is the receiving system; HAARP-style or Duga-inspired antenna is candidate exciter, seven-edge network merely downstream extraction comparator. First derive target planetary state and independent natural coupling/accessible-field observables, then reverse the atmospheric state and excitation, then derive hardware, with final loaded feedback. New native receiver-first exact/finite equations and inverse sheet/profile fixtures source-written only.

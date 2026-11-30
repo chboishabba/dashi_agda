@@ -1,5 +1,5 @@
 {
-  "status": "NATIVE_CLOSED_RETURN_AND_PAID_FEEDBACK_FORWARD_SOURCE_WRITTEN",
+  "status": "PLANETARY_RECEIVER_FIRST_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -61,5 +61,13 @@
     "duration and storage return"
   ],
   "verification": "source-written; no local execution/kernel/CI",
-  "runner": "scripts/check_solar_earth_forward_systems.py"
+  "runner": "scripts/check_solar_earth_forward_systems.py",
+  "primary_receiver": {
+    "system": "Earth–ionosphere–magnetosphere",
+    "owner": "scripts/solar_earth_planetary_receiver.py",
+    "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
+    "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
+    "extractor": "unspecified until target planetary state; seven-edge comparator only",
+    "scope": "upper ionospheric boundary conditional; not upstream solar-wind feedback"
+  }
 }
