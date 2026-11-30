@@ -95,7 +95,7 @@ def accept(bounds,p):
     if set(bounds)!=required:raise ValueError('incomplete or unexpected bound fields')
     return contraction(p=p,**bounds)
 
-def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None,power_profile=False):
+def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None,power_profile=False,power_builder=None):
     """Conditional sufficient bound; coefficient bounds must cover [0,2*pi]
     and the rational trace clock. No empirical or nonlinear promotion."""
     from solar_steelman_history_clock import period_bounds,clock_error
@@ -120,21 +120,29 @@ def complete(aggregate,leaf_receipt,coefficient_bounds,knots,p,local=None,power_
         assert min(H,D,Dh,r)>=0
     if 'R_bound' in leaf_receipt:
         assert r>=S.Rational(leaf_receipt['R_bound'])
+    # The compatible endpoint uses R(0), not the global Fourier ratio
+    # maximum. Independently bound its exact algebraic row entries.
+    from solar_steelman_history_exact_bounds import abs_upper,outward
+    R0=leaf_receipt['R'];rs=[S.S.Zero]*R0.rows
+    for (i,j),v in R0.todok().items():rs[i]+=outward(abs_upper(v),'upper')
+    r0=min(r,max(rs,default=S.S.Zero))
     clock=clock_error(T,D,Dh)
     U,V,J=section(leaf_receipt['Q'],leaf_receipt['L'],leaf_receipt['R'].rows,knots,leaf_receipt['R'])
     M=S.Matrix([[q(v) for v in row] for row in aggregate['matrix']])
     if power_profile:
         from solar_steelman_history_power_profile import finite_power_profile,contraction_profile
-        f=finite_power_profile(M,U,V,J,p,endpoint_majorant=r)
+        builder=finite_power_profile if power_builder is None else power_builder
+        f=builder(M,U,V,J,p,endpoint_majorant=r0)
     else:
-        f=finite_bound(M,U,V,J,p=p,endpoint_majorant=r)
+        f=finite_bound(M,U,V,J,p=p,endpoint_majorant=r0)
     errors=aggregate['errors']
-    u=projected_error(U,V,r,errors['state'],errors['history'],clock['state'],clock['history'])
+    u=projected_error(U,V,r0,errors['state'],errors['history'],clock['state'],clock['history'])
     e=Dh*S.Rational(aggregate['spacing'])/2
     bounds=dict(section_power=f['power'],section_norm=f['norm'],return_norm=H,output_error=e,step_error=u)
     if power_profile:
         result=contraction_profile(f['profile'],H,e,u)
-        result.update(bounds=bounds,clock=clock,derivatives=(D,Dh),
+        result.update(bounds=bounds,clock=clock,derivatives=(D,Dh),endpoint_ratio_bound=r0,
+                      power_arithmetic={k:f[k] for k in ('arithmetic_error','base_error','precision_bits','row_partition') if k in f},
                       status='CONDITIONAL_CONTRACTION' if result['contracting'] else 'SUFFICIENT_BOUND_NOT_MET')
         return result
     result=accept(bounds,p)

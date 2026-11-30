@@ -85,6 +85,12 @@ def combine(blocks,certificates,clock,spacing):
     M=np.column_stack([b[-1] for b in blocks])
     return dict(clock=clock,spacing=spacing,matrix=M.tolist(),errors=add_errors(rows,M.shape[0]))
 
+def sparse_packet(M):
+    return dict(rows=M.rows,cols=M.cols,entries=[[i,j,str(v)] for (i,j),v in M.todok().items()])
+
+def sparse_unpack(obj):
+    return S.MutableSparseMatrix(obj['rows'],obj['cols'],{(i,j):S.Rational(v) for i,j,v in obj['entries']})
+
 def run(args):
     work=Path(args.work);work.mkdir(parents=True,exist_ok=True)
     sources={p.name:sha(p) for p in sorted(Path(__file__).resolve().parent.glob('solar_*.py'))}
@@ -148,12 +154,40 @@ def run(args):
             record(p,bkey,z)
         certs.append(z);progress(f'trace {lo}:{hi}')
     agg=combine(blocks,certs,(T,delay),spacing)
-    Q,L=leaf(m,a)
-    if Q.cols!=451 or not exact_tangency(m,a,Q,L):raise ValueError('original leaf mismatch')
+    lp=work/'exact-leaf.json';lpdata=read(lp,key)
+    if lpdata is None:
+        Q,L=leaf(m,a)
+        record(lp,key,[sparse_packet(Q),sparse_packet(L)])
+    else:Q,L=map(sparse_unpack,lpdata)
+    if Q.cols!=451:raise ValueError('original leaf mismatch')
+    tp=work/'exact-tangency.json'
+    if read(tp,key) is None:
+        if not exact_tangency(m,a,Q,L):raise ValueError('original leaf tangency')
+        record(tp,key,True)
     R,r=assemble(m,a,{k:row(m,a,k) for k in range(n)})
     progress('exact leaf and endpoint')
+    builder=None
+    if args.power_mode=='dyadic':
+        from solar_steelman_history_checkpointed_power import checkpointed_profile
+        pk=dict(common,bits=args.power_bits,rows=args.power_rows,
+                blocks=[(lo,hi,sha(b),sha(t)) for lo,hi,b,t,_ in blocks])
+        # JSON-normalized identity avoids tuple/list mismatch on resume.
+        pk=encode(pk)
+        powerdir=work/'powers';powerdir.mkdir(exist_ok=True)
+        def cache(name,fn):
+            path=powerdir/(name+'.json');z=read(path,pk)
+            if z is None:z=fn();record(path,pk,z)
+            return z
+        pstart=time.monotonic()
+        def power_progress(done,total,name):
+            elapsed=time.monotonic()-pstart
+            print('power',name,f'{done}/{total}','rowslices/s',done/max(elapsed,1e-9),
+                  'ETA_s',elapsed/done*(total-done),flush=True)
+        def builder(M,U,V,J,p,endpoint_majorant):
+            return checkpointed_profile(M,U,V,J,p,endpoint_majorant,cache,
+                                        args.power_rows,args.power_bits,power_progress)
     linear=complete(agg,dict(Q=Q,L=L,R=R,R_bound=r),None,knots,args.power,
-                    local=local,power_profile=True)
+                    local=local,power_profile=True,power_builder=builder)
     result=dict(status='NORMALIZED_MODEL_LINEAR_COMPARISON',linear=linear,
                 model_key=common,physical_admission=False)
     if linear['contracting'] and args.radius is not None:
@@ -181,12 +215,15 @@ def main():
     p.add_argument('--stage',choices=('identities','endpoint'),default='endpoint')
     p.add_argument('--pair',nargs=2,action='append',metavar=('BLOCK','TRACE'))
     p.add_argument('--degree',type=int,default=8);p.add_argument('--power',type=int,default=2)
+    p.add_argument('--power-mode',choices=('dyadic','exact'),default='dyadic')
+    p.add_argument('--power-bits',type=int,default=48);p.add_argument('--power-rows',type=int,default=8)
     p.add_argument('--slabs',type=int,default=1);p.add_argument('--seconds',type=int,default=90)
     p.add_argument('--radius');p.add_argument('--ambient-cap')
     a=p.parse_args()
     if not any((a.metric,a.mediator,a.work)):fixture();return
     if not all((a.metric,a.mediator,a.work)) or not 1<=a.seconds<=90 or min(a.slabs,a.degree,a.power)<1:
         p.error('checkpoint arguments and positive limits required')
+    if not 8<=a.power_bits<=256 or a.power_rows<1:p.error('invalid power partition')
     if (a.radius is None)!=(a.ambient_cap is None):p.error('radius and cap must be paired')
     def stop(*_):raise TimeoutError('bounded local slice; committed checkpoints retained')
     signal.signal(signal.SIGALRM,stop);signal.alarm(a.seconds)

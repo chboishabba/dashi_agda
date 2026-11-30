@@ -18,7 +18,7 @@ def phasor(r,w):
 
 def laurent(v,w):
     # sqrt(2)*Re(h_w*v*u**w), h_1=(1+i)/sqrt(2), h_2=1.
-    positive=v*((1+I)/2 if w==1 else S.sqrt(2)/2)
+    positive=(v*((1+I)/2 if w==1 else S.sqrt(2)/2)).applyfunc(S.expand)
     return {w:positive,-w:positive.conjugate()}
 
 def power_coeff(z,f):

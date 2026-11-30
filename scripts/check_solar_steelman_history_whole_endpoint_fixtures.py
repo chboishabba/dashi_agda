@@ -23,6 +23,7 @@ OWNERS=(
     'solar_steelman_history_nominal_exact.py',
     'solar_steelman_history_original_campaign.py',
     'solar_steelman_history_energy_bridge.py',
+    'solar_steelman_history_checkpointed_power.py',
     'solar_steelman_history_local_growth.py',
     'check_solar_steelman_history_real_core_energy.py',
 )
