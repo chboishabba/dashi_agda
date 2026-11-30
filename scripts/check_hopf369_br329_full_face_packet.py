@@ -38,7 +38,7 @@ def original(n):
     T,up,F,den,margin=d.matter(g,U)
     assert margin>0
     packet=np.concatenate([U[...,:4][...,None,:],F[...,:,:4]],axis=-2)
-    X=np.stack(np.meshgrid(np.linspace(-1.5,1.5,n),repeat=3,indexing='ij'),axis=-1)
+    X=np.stack(np.meshgrid(*([np.linspace(-1.5,1.5,n)]*3),indexing='ij'),axis=-1)
     return g,packet,den,None,X
 
 def run(n,mode):

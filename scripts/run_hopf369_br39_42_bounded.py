@@ -362,6 +362,13 @@ PARTS["terminal"] += [
 
 PARTS["terminal"] += (("BR328.moving","check_hopf369_br328_moving_worldtube_exact.py",()),("BR329.manufactured4","check_hopf369_br329_full_face_packet.py",("--n","4")),("BR329.manufactured5","check_hopf369_br329_full_face_packet.py",("--n","5")),("BR329.manufactured7","check_hopf369_br329_full_face_packet.py",("--n","7")),("BR329.manufactured9","check_hopf369_br329_full_face_packet.py",("--n","9")),("BR329.original7","check_hopf369_br329_full_face_packet.py",("--n","7","--mode","original")),("BR329.original9","check_hopf369_br329_full_face_packet.py",("--n","9","--mode","original")),("BR330.parity3","check_hopf369_br330_parity_trace.py",("--n","3")),("BR330.parity4","check_hopf369_br330_parity_trace.py",("--n","4")),("BR330.parity5","check_hopf369_br330_parity_trace.py",("--n","5")),("BR330.parity6","check_hopf369_br330_parity_trace.py",("--n","6")),("BR330.parity7","check_hopf369_br330_parity_trace.py",("--n","7")),("BR330.parity8","check_hopf369_br330_parity_trace.py",("--n","8")),("BR330.parity9","check_hopf369_br330_parity_trace.py",("--n","9")),("BR331.dual4","check_hopf369_br331_full_trace_bidirectional.py",("--n","4")),("BR331.dual5","check_hopf369_br331_full_trace_bidirectional.py",("--n","5")),("BR331.dual7","check_hopf369_br331_full_trace_bidirectional.py",("--n","7")),("BR331.dual8","check_hopf369_br331_full_trace_bidirectional.py",("--n","8")),("BR331.dual9","check_hopf369_br331_full_trace_bidirectional.py",("--n","9")),("BR332.all-grid","check_hopf369_br332_universal_parity_proof.py",()))
 
+PARTS["terminal"] += [
+    ("BR333.continuum","check_hopf369_br333_335_source_hodge.py",("--part","continuum")),
+    *[(f"BR334.finite{n}","check_hopf369_br333_335_source_hodge.py",("--part","finite","--n",str(n))) for n in (4,5,8,9)],
+    *[(f"BR335.original{n}","check_hopf369_br333_335_source_hodge.py",("--part","original","--n",str(n))) for n in (7,9)],
+    *[(f"BR335.history{n}","check_hopf369_br333_335_source_hodge.py",("--part","original","--n",str(n),"--steps","2")) for n in (7,9)],
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -446,9 +453,12 @@ def main():
         plans=PARTS[args.part]
     if args.part in ("closure","frontier"): plans += PARTS["terminal"]
     outcome={}
-    for label,script,opts in plans:
+    campaign_start=time.monotonic()
+    for index,(label,script,opts) in enumerate(plans,1):
         outcome[label]=stage(label,script,opts,args.output,ident,args.seconds)
-        print(label,outcome[label],flush=True)
+        elapsed=max(time.monotonic()-campaign_start,1e-9)
+        rate=index/elapsed
+        print(label,outcome[label],f"{index}/{len(plans)} rate={rate:.3f} stages/s ETA={(len(plans)-index)/rate:.1f}s",flush=True)
     atomic_json(args.output/"summary.json",dict(source_identity=ident,part=args.part,
           outcomes=outcome,all_accepted=all(v in ("PASS","CACHED_PASS") for v in outcome.values()),
           native_kernel_accepted=False,physical_pde_theorem_accepted=False))
