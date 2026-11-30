@@ -397,6 +397,12 @@ PARTS["terminal"] += [
     *[(f"BR352354.original{n}","check_hopf369_br352_355_symmetric_sbp.py",("--part","original","--n",str(n))) for n in (5,7)],
 ]
 
+PARTS["terminal"] += [
+    *[(f"BR356357.source{n}","check_hopf369_br356_359_coordinate_tangent.py",("--part","source","--n",str(n))) for n in (5,7)],
+    ("BR358.metric","check_hopf369_br356_359_coordinate_tangent.py",("--part","metric")),
+    ("BR359.wave","check_hopf369_br356_359_coordinate_tangent.py",("--part","wave")),
+]
+
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 

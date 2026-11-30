@@ -630,11 +630,48 @@
       "lane": "g4",
       "deps": [
         "G4.principalMidpoint",
-        "G4.originalInductionSource"
+        "G4.originalInductionSource",
+        "G4.coordinateCurlDamping",
+        "G4.metricTangentIdentities",
+        "G4.metricWavePrincipal"
       ],
       "owner": "roadmap §100",
       "status": "held",
-      "unpaid": "Full coordinate Gauss map, constraint-compatible SAT, metric block/lower-order coupling and nonlinear energy/consistency"
+      "unpaid": "Fixed-metric coordinate tangent and additive curl damping written; actual metric Q_g, chart time connection, full lower-order coupled tangent, physical constraint-compatible bulk and boundary, nonlinear energy/consistency still required."
+    },
+    "G4.coordinateTangent": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalPencil",
+        "G4.originalInductionSource"
+      ],
+      "owner": "scripts/check_hopf369_br356_359_coordinate_tangent.py --part source",
+      "status": "written_unrun"
+    },
+    "G4.coordinateCurlDamping": {
+      "lane": "g4",
+      "deps": [
+        "G4.coordinateTangent",
+        "G4.localCurlDamping"
+      ],
+      "owner": "scripts/check_hopf369_br356_359_coordinate_tangent.py --part source",
+      "status": "written_unrun"
+    },
+    "G4.metricTangentIdentities": {
+      "lane": "g4",
+      "deps": [
+        "G4.originalStressSplit"
+      ],
+      "owner": "scripts/check_hopf369_br356_359_coordinate_tangent.py --part metric",
+      "status": "written_unrun"
+    },
+    "G4.metricWavePrincipal": {
+      "lane": "g4",
+      "deps": [
+        "G4.generalSubsidiary"
+      ],
+      "owner": "scripts/check_hopf369_br356_359_coordinate_tangent.py --part wave",
+      "status": "written_unrun"
     }
   },
   "schema": "hopf369.proof-dependency.v1"
