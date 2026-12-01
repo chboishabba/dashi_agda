@@ -124,3 +124,26 @@ pnfFractranCM2Boundary :
       (Fractran.Simulation.double p n))
   ≡ Fractran.Simulation.Source.at p s n
 pnfFractranCM2Boundary = Fractran.Simulation.decodedBoundary
+
+
+------------------------------------------------------------------------
+-- Concrete integer FRACTRAN universality, not an assumed arithmetic seam.
+------------------------------------------------------------------------
+import Agda.Builtin.Maybe as Maybe
+import DASHI.ComputerScience.HyperfabricFreshPrimeAtlasExact as PrimeAtlas
+import DASHI.ComputerScience.HyperfabricFractranPrimeArithmeticExact as PrimeArithmetic
+import DASHI.ComputerScience.HyperfabricFractranTraceExact as FractranTrace
+
+pnfCertifiedControlPrimeAtlas : PrimeAtlas.CertifiedControlAtlas
+pnfCertifiedControlPrimeAtlas = PrimeAtlas.canonicalControlAtlas
+
+module PNFIntegerFractran (p : CM2.CM2Program) where
+  module Exact = PrimeArithmetic.CM2 p
+  boundary :
+    (s : Computation.Config) (n : Nat) →
+    Exact.W.Integer.at (Exact.rawEncode s) (Fractran.Simulation.double p n)
+    ≡ BalancedExec.mapMaybe Exact.rawEncode (Fractran.Simulation.Source.at p s n)
+  boundary = Exact.boundary
+
+module PNFFractranTrace (p : Computation.Program) where
+  open FractranTrace.MicroHistory p public
