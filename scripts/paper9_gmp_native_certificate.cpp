@@ -260,6 +260,7 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
     valuationTraceDAG=session;
     session->hits=session->reusedMerges=session->computedMerges=session->retainedNodes=session->reopenedBytes=session->evictedEntries=0;
     session->peakEntries=session->old.size();session->peakRetainedPayload=session->retainedPayload;
+    session->atlasNewSlots=0;session->atlasMs=0;
    }else{ownedValuationDAG.emplace(writeFactor,PrefixDAG::canonical);valuationTraceDAG=&*ownedValuationDAG;}
   }
   require(!session||valuationDAG,"session requires valuation DAG");
@@ -406,7 +407,10 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
       <<" scheduled_merges="<<scheduledMerges<<" retained_nodes="<<valuationTraceDAG->retainedNodes
       <<" peak_entries="<<valuationTraceDAG->peakEntries<<" reopened_bytes="<<valuationTraceDAG->reopenedBytes
       <<" retained_payload="<<valuationTraceDAG->retainedPayload<<" peak_retained_payload="<<valuationTraceDAG->peakRetainedPayload
-      <<" evicted_entries="<<valuationTraceDAG->evictedEntries<<" payload_budget="<<valuationTraceDAG->payloadBudget<<"\n";
+      <<" evicted_entries="<<valuationTraceDAG->evictedEntries<<" payload_budget="<<valuationTraceDAG->payloadBudget
+      <<" atlas_new_slots="<<valuationTraceDAG->atlasNewSlots
+      <<" atlas_microseconds="<<static_cast<uint64_t>(valuationTraceDAG->atlasMs*1000)
+      <<" atlas_resident_bytes="<<valuationTraceDAG->residentAtlas.spf.capacity()*sizeof(unsigned)<<"\n";
     if(peeled)std::cout<<"PEELED_SUMMARY builds="<<peeledBuilds<<" reuses="<<peeledReuses<<"\n";
     if(adaptive)std::cout<<"REPAIR_SUMMARY root_repairs="<<rootRepairs
       <<" series_repairs="<<seriesRepairs<<" square_slack_repairs="<<squareSlackRepairs
