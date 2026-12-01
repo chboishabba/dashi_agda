@@ -101,12 +101,11 @@ struct History {
 // Only the physical repetition clock is read as a bounded size_t. All
 // value transport uses the native affine signed digit addition donor.
 inline std::size_t u8Clock(const Counter& c){
-    auto remaining=c;std::size_t n=0;
-    while(!remaining.empty()){
-        if(n==255)throw std::logic_error("not an admitted u8 copy count");
-        remaining.decrement();++n;
-    }
-    return n;
+    if(c.digits().size()>6)throw std::logic_error("not an admitted u8 copy count");
+    int n=0;
+    for(auto i=c.digits().rbegin();i!=c.digits().rend();++i)n=3*n+*i;
+    if(n<0||n>255)throw std::logic_error("not an admitted u8 copy count");
+    return static_cast<std::size_t>(n);
 }
 inline History run(const Compiled& c,const std::vector<unsigned>& input){
     History h(seed(c,input));
