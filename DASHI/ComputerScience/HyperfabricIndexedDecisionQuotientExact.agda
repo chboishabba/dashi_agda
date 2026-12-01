@@ -11,6 +11,8 @@ open import DASHI.Core.Prelude
 import DASHI.Algebra.Trit as T
 import DASHI.Core.CoarseFineRelativeFibreExact as F
 import DASHI.Core.ConsumerRelativeReductionKernelExact as R
+import DASHI.Core.GenericFuturePartitionRefinementExact as Future
+import DASHI.Core.FiniteRankedRefinementStabilizationExact as Rank
 import DASHI.Core.GovernedIndexedResidualCubeExact as Cube
 import DASHI.Reasoning.HistoryTimeIndexedConsumerFibreExact as HT
 import DASHI.ComputerScience.HyperfabricNetworkDecidabilityExact as D
@@ -123,6 +125,19 @@ module Quotient (S : Set) (step : S → S) (target : S → Bool)
       (trans (cong (λ k → read (Coarse.at k n)) same)
         (sym (readCommutes right n)))
 
+  -- Existing depth-refinement owner: equal keys imply every finite
+  -- future refinement relation, not merely equal terminal observations.
+  sameKeyDepth : (depth : Nat) (left right : S) → key left ≡ key right →
+    Future.RefinesToDepth depth target (λ (_ : ⊤) → step) left right
+  sameKeyDepth zero left right same =
+    trans (F.observationFactors consumer left)
+      (trans (cong read same) (sym (F.observationFactors consumer right)))
+  sameKeyDepth (suc depth) left right same =
+    sameKeyDepth zero left right same ,
+    λ _ → sameKeyDepth depth (step left) (step right)
+      (trans (F.stepCommutes dynamics tt left)
+        (trans (cong next same) (sym (F.stepCommutes dynamics tt right))))
+
   -- Signed trit is a READOUT of proof status; the evidence is retained.
   trit : ∀ {s} → Fine.Observation FineTarget s → T.Trit
   trit (Fine.reached _) = T.pos
@@ -154,3 +169,11 @@ module Quotient (S : Set) (step : S → S) (target : S → Bool)
 
     excludesForever : Marking → Coarse.Avoids CoarseTarget seed
     excludesForever m = Coarse.regionExcludesTarget (asRegion m)
+
+-- Reuse the finite ranked refinement theorem: the remaining domain-specific
+-- proof is the actual finite partition code, strict split and rank bound.
+-- Do not treat this conditional alias as a rank inhabitant for infinite S.
+partitionStabilization :
+  (process : Rank.RankedRefinementProcess) →
+  (start : Rank.Code process) → Rank.StabilizationWitness process start
+partitionStabilization = Rank.rankedRefinementStabilizes
