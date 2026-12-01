@@ -1,4 +1,8 @@
 
+## Live Section87 optimal discrete moment dual and sparse terminal hitting — 2026-12-01
+
+[Optimal moment readout and anchor-relative sparse spectral hitting](PNPSection87OptimalMomentSparseSpectralEndpoint20261201.md). Exact optimal polynomial bounds from existing factorial moments; 180 histogram/4007 all-root controls, 79 support classifications; degree3 target cohort 88 vs14 verified witnesses (74 new), 24 dense threshold cases both refuse. Exact C2b guarded controls, parity indistinguishable truncated moment negative control. Sparse Walsh log-support patch theorem and propagated signed error with strict margin; 32 actual tape anchor reopens,5510 pointwise approx checks,62 bounded observer hits. Small-threshold MCSP necessary spectral support and sufficient projection/approx hit; unrestricted acquisition open. All thirteen principal contracts OPEN. JS executed, no native/CI.
+
 ## Live Section86 actual Cook binary-source S1/R1 attack — 2026-12-01
 
 [Quadratic one-tape source lower bound and explicit subquadratic candidate deadline](PNPSection86ActualCookQuadraticCrossingEndpoint20261201.md). Shannon truth table with unary variable codec still linear size; antichain diagonal UNSAT/cross SAT, fixed band and injective actual crossing histories, one-run charge; explicit failure for subquadratic finite-table clocks including timeout-safe splice. 238 original runs,1700 evaluations,212222 crossing events,6512 source splices,160 arbitrary clocked candidates failed. Scoped theorem, not superpoly or full gain totality. No native/CI. All thirteen contracts OPEN.
