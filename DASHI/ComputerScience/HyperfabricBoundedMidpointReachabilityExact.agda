@@ -37,9 +37,9 @@ right {suc n} (fsuc i) with right i
 ... | just j = just (fsuc j)
 
 move : ∀ {n} → L.Direction → Fin (suc n) → Maybe (Fin (suc n))
-move L.moveLeft = left
+move L.moveLeft i = left i
 move L.stayPut i = just i
-move L.moveRight = right
+move L.moveRight i = right i
 
 write : ∀ {A : Set} {n} → V.Vec A n → Fin n → A → V.Vec A n
 write V.[] () b

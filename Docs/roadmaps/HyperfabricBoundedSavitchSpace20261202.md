@@ -11,9 +11,9 @@ Scope: PR #1560, not a new carrier. Classical Savitch 1970, Kuroda 1964, subset 
 ## First coherent cut
 HyperfabricBoundedMidpointReachabilityExact: fixed positive tape length, literal standard transition payload, reject boundary crossing, branching rules with membership. Reuse ReachIn; exact concatenation/split, reflexive padding and erasure, midpoint decision with supplied complete enumeration and decidable edges. These are source-written, not kernel checked. The complete Fin/Vec configuration enumerator, literal machine edge decision and global simple-path/cycle removal bound remain to be instantiated formally; solve returns proof terms, not a space-costed erased machine.
 
-Runtime diagnostic (scripts/check_hyperfabric_bounded_midpoint_20261202.js): finite directed graphs and implicit binary bounded tape machine, independent layered reachability reference, recursive memo, explicit full stack and parent-endpoint reopening stack, exact raw/sparse XOR frame code, cap refusal, finite quotient with checked target and all successor-class equality. Recompute endpoints by scanning ancestor midpoint+phase; no hidden endpoint array. Delta positions are chosen only if shorter than raw. Full mode also scans ancestry as a differential check, not a timing baseline. Source uses BigInt for packed frame tokens. Logical model charges payload, length tags, root endpoints, scratch allowance and counters; array/BigInt runtime allocation, garbage collector, JS number limits, graph/quotient construction, edge evaluator workspace and host memory are NOT covered. Peak results are not physical RSS, nor universal asymptotics. Counters for experimental operations are diagnostic, not part of an asymptotic machine; arbitrary-size counters must be streamed/saturated or separately charged. Test input sizes intentionally tiny.
+Runtime diagnostic (scripts/check_hyperfabric_bounded_midpoint_20261202.js): finite directed graphs and implicit binary bounded tape machine, independent layered reachability reference, recursive memo, explicit full stack and parent-endpoint reopening stack, exact raw/sparse XOR frame code, cap refusal, finite quotient with checked target and all successor-class equality. Recompute endpoints by scanning ancestor midpoint+phase; no hidden endpoint array. Delta positions are chosen only if shorter than raw. Full mode now reads its immediate parent endpoints without ancestor scans; packed modes reconstruct by scanning the active stack. This distinguishes the explicit time-space tradeoff, but diagnostic operation counts are not a physical time benchmark. Source uses BigInt for packed frame tokens. Logical model charges payload, length tags, root endpoints, scratch allowance and counters; array/BigInt runtime allocation, garbage collector, JS number limits, graph/quotient construction, edge evaluator workspace and host memory are NOT covered. Peak results are not physical RSS, nor universal asymptotics. Counters for experimental operations are diagnostic, not part of an asymptotic machine; arbitrary-size counters must be streamed/saturated or separately charged. Test input sizes intentionally tiny.
 
-Executed exact JS V8 campaign:
+Executed exact JS V8 campaign (updated high-bit RNG, full baseline, structured controls):
 ```json
 {
   "checks": 56328,
@@ -34,7 +34,101 @@ Executed exact JS V8 campaign:
   },
   "midPeakReducedQueries": 30,
   "deltaPeakReducedQueries": 0,
-  "denseFallbackBits": 26
+  "denseFallbackBits": 26,
+  "structured": [
+    {
+      "name": "implicit short chain",
+      "N": 256,
+      "k": 4,
+      "full": {
+        "peak": 184,
+        "payload": 100,
+        "steps": 66,
+        "scans": 0
+      },
+      "mid": {
+        "peak": 140,
+        "payload": 40,
+        "steps": 246,
+        "scans": 180
+      },
+      "delta": {
+        "peak": 127,
+        "payload": 27,
+        "steps": 246,
+        "scans": 180
+      }
+    },
+    {
+      "name": "implicit short chain",
+      "N": 4096,
+      "k": 4,
+      "full": {
+        "peak": 264,
+        "payload": 148,
+        "steps": 66,
+        "scans": 0
+      },
+      "mid": {
+        "peak": 188,
+        "payload": 56,
+        "steps": 246,
+        "scans": 180
+      },
+      "delta": {
+        "peak": 160,
+        "payload": 28,
+        "steps": 246,
+        "scans": 180
+      }
+    },
+    {
+      "name": "implicit short chain",
+      "N": 65536,
+      "k": 4,
+      "full": {
+        "peak": 344,
+        "payload": 196,
+        "steps": 66,
+        "scans": 0
+      },
+      "mid": {
+        "peak": 240,
+        "payload": 72,
+        "steps": 246,
+        "scans": 180
+      },
+      "delta": {
+        "peak": 200,
+        "payload": 32,
+        "steps": 246,
+        "scans": 180
+      }
+    },
+    {
+      "name": "8-cell bounded binary tape",
+      "N": 4096,
+      "k": 4,
+      "full": {
+        "peak": 264,
+        "payload": 148,
+        "steps": 62,
+        "scans": 0
+      },
+      "mid": {
+        "peak": 188,
+        "payload": 56,
+        "steps": 228,
+        "scans": 166
+      },
+      "delta": {
+        "peak": 156,
+        "payload": 24,
+        "steps": 228,
+        "scans": 166
+      }
+    }
+  ]
 }
 ```
 Independent reference covers finite depth, not unbounded reachability unless depth suffices for finite graph. No CI, Agda or Lean kernel run. Tests are not a proof of space complexity.
@@ -48,3 +142,6 @@ P4: universal endpoint: deterministic ordinary-workspace decision within O(n), u
 P5: transfer only established resource bounds back into PNP, Paper9 and native LILA memory scheduling. Do not multiply unrelated performance improvements.
 
 Acceptance: source-written and finite differential execution separated; user/local kernel check, then native bit-level measured implementation with checkpointed 90s bounded campaigns and explicit UNKNOWN, then original-machine endpoint proofs. No new Python semantics or CI. 
+
+## Structured control update
+The additional controls admit sparse frame encoding on larger finite index spaces, including an actual eight-cell binary tape. These are shallow positive paths, not representative worst-case search. The full baseline no longer performs ancestry rescans; packed modes pay reconstruction scans. Keep sparse delta as an adaptive mode, not a default universal compression claim. The dense 24-bit residual requires raw fallback. Complete configuration width and actual branch search depth must vary independently in the next scaling campaign.

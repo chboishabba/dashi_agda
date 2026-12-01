@@ -192,3 +192,8 @@ import DASHI.Arithmetic.GoldbachAdaptiveSignedDebtExact as GoldbachAdaptiveDebt
 
 module PNFGoldbachAdaptiveDebt where
   open GoldbachAdaptiveDebt public
+
+-- Bounded branching reachability uses the existing relational path owner;
+-- no ordinary linear-space claim or external theorem admission.
+import DASHI.ComputerScience.HyperfabricBoundedMidpointReachabilityExact as BoundedMidpoint
+module PNFBoundedMidpointReachability = BoundedMidpoint

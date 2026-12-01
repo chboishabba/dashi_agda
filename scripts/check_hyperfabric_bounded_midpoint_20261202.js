@@ -42,6 +42,11 @@ function solve(N,edge,A,B,K,mode,cap=2000000){
   peakAux=Math.max(peakAux,aux);peakFrames=Math.max(peakFrames,stack.length);
  }
  function reopen(depth){
+  if(mode==="full"){
+   if(!depth)return [A,B];
+   const f=stack[depth-1];
+   return f.p===0?[f.a,f.m]:[f.m,f.b];
+  }
   let a=A,b=B;
   for(let i=0;i<depth;i++){
    tick();scans++;const f=stack[i];const [m,p]=mode==="full"?[f.m,f.p]:decode(w,a,f);
@@ -101,7 +106,7 @@ function trial(N,edge,a,b,k){
  if(s.mid.peak<s.full.peak)reduced++;if(s.delta.peak<s.mid.peak)deltaReduced++;
 }
 for(let N=1;N<=3;N++)for(let mask=0;mask<2**(N*N);mask++){const edge=(a,b)=>Boolean(mask&(1<<(a*N+b)));for(let a=0;a<N;a++)for(let b=0;b<N;b++)for(let k=0;k<=2;k++){trial(N,edge,a,b,k);graphQueries++;}}
-let seed=369;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n;}
+let seed=369;function rnd(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n);}
 for(let j=0;j<12;j++){
  const Q=2,L=1+j%2,rules=Array.from({length:Q},()=>Array.from({length:2},()=>Array.from({length:1+rnd(2)},()=>[rnd(Q),rnd(2),rnd(3)-1])));
  const m=machine(Q,L,rules);for(let t=0;t<5;t++){trial(m.N,m.edge,rnd(m.N),rnd(m.N),Math.min(3,bits(m.N)));machineQueries++;}
@@ -117,6 +122,24 @@ assert(solve(8,()=>false,0,7,5,"delta",2).result===null,"cap refusal");capRefusa
 // Dense midpoint residuals are not guaranteed small. This is a codec
 // counterexample, not a lower bound on all possible decision procedures.
 const dense=codec(24,0,2**24-1,0,true);assert(dense.width===26,"dense fallback");
-return {checks,codecChecks,graphQueries,machineQueries,quotientChecks,capRefusals,peaks,payloads,midPeakReducedQueries:reduced,deltaPeakReducedQueries:deltaReduced,denseFallbackBits:dense.width};
+const structured=[];
+function structuredTrial(name,N,edge,a,b,k){
+ const want=oracle(N,edge,a,b,k);assert(want,"structured positive fixture");
+ const row={name,N,k};
+ for(const mode of ["full","mid","delta"]){
+  const r=solve(N,edge,a,b,k,mode);
+  assert(r.result===want,"structured "+mode);
+  row[mode]={peak:r.peak,payload:r.peakPayload,steps:r.steps,scans:r.scans};
+ }
+ assert(memo(N,edge,a,b,k).result===want,"structured memo");
+ assert(row.delta.peak<row.mid.peak&&row.mid.peak<row.full.peak,"structured compression");
+ structured.push(row);
+}
+for(const w of [8,12,16])structuredTrial("implicit short chain",2**w,(a,b)=>a<2&&b===a+1,0,2,4);
+// Genuine bounded tape with two nondeterministic local write choices.
+const wide=machine(2,8,[[[[0,1,0],[0,0,1]],[[0,1,0],[1,0,0]]],[[[1,0,0]],[[1,1,0]]]]);
+structuredTrial("8-cell bounded binary tape",wide.N,wide.edge,wide.id(0,0,0),wide.id(0,0,1),4);
+
+return {checks,codecChecks,graphQueries,machineQueries,quotientChecks,capRefusals,peaks,payloads,midPeakReducedQueries:reduced,deltaPeakReducedQueries:deltaReduced,denseFallbackBits:dense.width,structured};
 }
 console.log(JSON.stringify(campaign(), null, 2));
