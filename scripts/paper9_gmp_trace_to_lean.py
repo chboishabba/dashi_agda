@@ -42,30 +42,35 @@ def receipt(path):
     need(rows["formal_status"]==["source_written_unaccepted"],"unexpected proof status")
     return rows
 
-def read_trace(path,n):
+def read_trace(path,n,emit=True):
+    """Exact signed projective replay; omit Lean tree strings for arithmetic-only use."""
     stack=[]
     with path.open() as f:
         need(f.readline().split()==["paper9-postorder-v1",str(n)],"wrong trace header")
         for line in f:
-            tag,*vals=line.split()
+            parts=line.split()
+            need(bool(parts),"empty trace row")
+            tag,*vals=parts
             vs=list(map(int,vals))
             if tag=="empty":
                 (a,)=vs
-                stack.append((a,a,(1,1,0),".empty"))
+                need(0<=a<=n+1,"empty index")
+                stack.append((a,a,(1,1,0),".empty" if emit else None))
             elif tag=="leaf":
                 i,p,q,t=vs
-                need((p,q,t)==leaf(i),"leaf mismatch")
-                stack.append((i,i+1,(p,q,t),f"(.leaf {i})"))
+                need(0<=i<=n and (p,q,t)==leaf(i),"leaf mismatch")
+                stack.append((i,i+1,(p,q,t),f"(.leaf {i})" if emit else None))
             elif tag=="join":
                 a,m,b,g,lp,rq,p,q,t=vs
+                need(len(stack)>=2,"join stack underflow")
                 mr,br,r,rt=stack.pop()
                 al,ml,l,lt=stack.pop()
-                need((al,ml,mr,br)==(a,m,m,b),"noncontiguous join")
+                need(0<=a<m<b<=n and (al,ml,mr,br)==(a,m,m,b),"noncontiguous join")
                 need(g>0 and rq>0 and l[0]==g*lp and r[1]==g*rq,"invalid exact division")
                 rr=join((lp,l[1],l[2]),(r[0],rq,r[2]))
                 need(rr==(p,q,t) and q>0,"joined coordinate mismatch")
                 need(tuple(g*x for x in rr)==join(l,r),"common factor mismatch")
-                stack.append((a,b,rr,f"(.merge {lt} {rt} {g} {rq} {zlit(lp)})"))
+                stack.append((a,b,rr,f"(.merge {lt} {rt} {g} {rq} {zlit(lp)})" if emit else None))
             elif tag=="append":
                 i,p,q,t=vs
                 need(i==n and len(stack)==2,"bad final append")
@@ -73,7 +78,7 @@ def read_trace(path,n):
                 ar,br,r,_=stack[1]
                 need((al,ml,ar,br)==(0,n,n,n+1),"wrong prefix bounds")
                 need(join(l,r)==(p,q,t),"append mismatch")
-                need(not f.read().strip(),"trailing trace data")
+                need(not any(line.strip() for line in f),"trailing trace data")
                 return l,(p,q,t),lt
             else:
                 raise ValueError(f"unknown tag {tag}")

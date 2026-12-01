@@ -17,7 +17,7 @@ FIELDS = {"schema": 1, "formal_status": 1, "digits": 1, "cutoff": 1,
           "low": 2, "high": 2, "floor": 1, "sha": 1}
 
 
-def parse_native(text):
+def parse_native(text, trace=None):
     rows = {}
     for line in text.splitlines():
         parts = line.split()
@@ -55,7 +55,10 @@ def parse_native(text):
                   floor=x, lower_residual=ten*ln-x*ld,
                   upper_residual=(x+1)*ud-ten*un)
     doc.update({key: format(value, "x") for key, value in fields.items()})
-    original.replay(doc)
+    if trace is None:
+        original.replay(doc)
+    else:
+        original.replay_trace(doc, trace)
     return doc
 
 
@@ -80,9 +83,17 @@ def prefixes(doc, depths):
     return result
 
 
+def checked_declarations(doc, module):
+    # Rendering is not source authentication. CLI and tests call parse_native
+    # first; the native proof independently checks the literal coordinates.
+    values = (doc["n"], int(doc["root"], 16), int(doc["scale"], 16),
+              doc["digits"], int(doc["floor"], 16))
+    return original.agda_source_from_coordinates(doc, module, values).split("receiptFloor :", 1)[0]
+
+
 def agda_batch(doc, rows, module):
     # Reuse the existing source emitter's original prefix-ratio declarations.
-    declarations = original.agda_source(doc, module).split("receiptFloor :", 1)[0]
+    declarations = checked_declarations(doc, module)
     declarations = declarations.replace("-- Original backend prefix coordinates", """open import Agda.Builtin.Equality using (_≡_)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
 import DASHI.Foundations.BishopPiDecimalSourceCarryExact as Carry
@@ -146,7 +157,7 @@ def agda_literal_batch(doc, rows, module):
     shallower proof supplies its Euclidean tail as a literal; no
     native quotient reduction or normality imports are necessary.
     """
-    declarations = original.agda_source(doc, module).split("receiptFloor :", 1)[0]
+    declarations = checked_declarations(doc, module)
     declarations = declarations.replace("using (Nat; suc; _*_)", "using (Nat; suc; _+_; _*_)")
     declarations = declarations.replace("open import Data.Nat.Base using (_^_)",
         "open import Data.Nat.Base using (_^_; _≤_; _<_)")
@@ -199,16 +210,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("receipt", type=Path)
     ap.add_argument("--depths", type=int, nargs="+")
+    ap.add_argument("--trace", type=Path, help="authenticate with original postorder trace instead of full split")
     ap.add_argument("--emit-agda", type=Path)
     ap.add_argument("--literal-cross", action="store_true", help="emit direct literal-cross P0 proof lane")
     a = ap.parse_args()
-    doc = parse_native(a.receipt.read_text())
+    doc = parse_native(a.receipt.read_text(), a.trace)
     rows = prefixes(doc, a.depths if a.depths is not None else [doc["digits"]])
     if a.emit_agda:
         emit = agda_literal_batch if a.literal_cross else agda_batch
         a.emit_agda.write_text(emit(doc, rows, a.emit_agda.stem), encoding="utf-8")
     print(json.dumps(dict(schema="paper9-native-batch-replay-v1", source_depth=doc["digits"],
-                          prefixes=rows, integer_replay=True, kernel_checked=False)))
+                          prefixes=rows, source_replay="postorder" if a.trace else "full_split",
+                          integer_replay=True, kernel_checked=False)))
 
 
 if __name__ == "__main__":

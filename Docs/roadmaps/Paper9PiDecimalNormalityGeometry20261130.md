@@ -1165,3 +1165,28 @@ also checks the direct generated source shape. These emitter changes
 are source-written; the older recorded bridge/test byte receipts
 remain tied to their original blobs. No new executable test or
 kernel result claimed for the modified emitter in this entry.
+
+
+### 1 December — original projective trace replay / verification max-cut
+
+Reused existing paper9_gmp_trace_to_lean.py postorder owner, not a
+new source series or trace schema. Arithmetic-only read_trace
+(emit=False) retains the exact leaf/contiguous join/positive gcd/
+signed common-factor checks and final append, but avoids assembling
+Lean expression strings. Bounds and malformed-stack rejection are
+explicit. check_paper9_gmp_certificate_receipt.py now dispatches
+between independently reconstructed full split and authenticated
+postorder source coordinates; both consume identical strict root,
+window, residual and digest checks. paper9_native_receipt_to_agda.py
+--trace accepts the original optional GMP postorder file, avoids
+unreduced source recomputation and repeated Python replay during
+proof-input rendering. Rendered native decisions still carry the
+proof obligation; external replay is not kernel authority.
+New check_paper9_native_trace_replay.py compares both lanes and
+both emitted proof bodies, verifies no full split call on trace
+lane, and tests coordinate tampering on the committed 16-digit
+receipt with a reference-generated exact trace. Optional actual
+GMP binary path exercises its own native trace. Source-written;
+execution receipt separate. Trace serialization and checking costs
+must be measured separately from fastest digit computation; do
+not assume this beats full-split replay for all precisions.

@@ -36,14 +36,31 @@ def split(a,b):
     return p*P,q*Q,t*Q+p*T
 
 def replay(doc):
+    """Authenticate the original literal series by independent full split."""
+    return _replay_window(doc, None)
+
+
+def replay_trace(doc, path):
+    """Authenticate the original literal series by exact postorder witnesses."""
+    return _replay_window(doc, path)
+
+
+def _replay_window(doc, trace_path):
     require(doc["schema"]=="paper9-gmp-window-v1","schema")
     require(doc["mode"] in ("plain","cross"),"mode")
     d,n,bits=map(doc.__getitem__,("digits","n","bits"))
     require(all(type(v) is int for v in (d,n,bits)) and d>=0 and n>=1 and bits>=1,"indices")
     get=lambda k:int(doc[k],16)
     p,q,t=(get(k) for k in ("p","q","t"))
-    P,Q,T=split(0,n)
-    require(q>0 and Q>0 and p*Q==P*q and t*Q==T*q,"literal prefix ratio")
+    if trace_path is None:
+        P,Q,T=split(0,n)
+        require(q>0 and Q>0 and p*Q==P*q and t*Q==T*q,"literal prefix ratio")
+    else:
+        from paper9_gmp_trace_to_lean import read_trace
+        root, adjacent, _ = read_trace(trace_path, n, emit=False)
+        require(root == (p,q,t), "trace prefix coordinates")
+        require(adjacent == (p*atom(n)[0], get("next_q"), get("next_t")), "trace adjacent coordinates")
+        require(q>0,"positive trace denominator")
     a,b,c=atom(n)
     nt,nq=t*b+p*c,q*b
     require(nt==get("next_t") and nq==get("next_q"),"adjacent step")
@@ -91,7 +108,18 @@ def agda_source(doc, module="Paper9LocalAdaptiveReceipt"):
     """
     import re
     require(re.fullmatch(r"[A-Z][A-Za-z0-9_]*", module) is not None, "Agda module name")
-    n,r,s,d,x=replay(doc)
+    return agda_source_from_coordinates(doc, module, replay(doc))
+
+
+def agda_source_from_coordinates(doc, module, values):
+    """Render proof inputs only. The emitted native decisions must check them.
+
+    Callers authenticate the source separately before invoking this renderer.
+    It is not an admission API; the returned text carries no proof status.
+    """
+    import re
+    require(re.fullmatch(r"[A-Z][A-Za-z0-9_]*", module) is not None, "Agda module name")
+    n,r,s,d,x=values
     get=lambda k:int(doc[k],16)
     t,q,nt,nq=(get(k) for k in ("t","q","next_t","next_q"))
     bits=doc["bits"]
