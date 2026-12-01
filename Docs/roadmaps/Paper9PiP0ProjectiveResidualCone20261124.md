@@ -2281,3 +2281,24 @@ cutoff root-only repair (whole-root reuse) and batch proof trace
 publication; external arbitrary suffix reuse needs a new topology
 codec and independent proof replay, not assumed here. No CI or
 kernel promotion. Existing 414-run arithmetic campaign pending.
+
+
+### COMP6l — network-directed whole-root repair (SOURCE ONLY)
+
+Donor PR #1560 8ef965c8227dd6b425661d61c258e3b5a981756b,
+HyperfabricNetworkDecidabilityExact: proof-bearing finite target
+reachability and closed-region exclusion. JMD source architecture,
+DASHI typed reconstruction and classical prior art remain distinct.
+New --compact-trace-fused-adaptive uses the existing affine square
+classifier only AFTER strict admission fails. IncreaseRootGuard or
+AdmitBySquareSlack retains the exact root, adjacent triple, trace and
+DAG frontier; only radical bits change. Square slack never publishes:
+ordinary strict dyadic admission still required. ExtendSeries uses
+existing canonical DAG and original simultaneous growth. Counters
+separate root-only repairs, series repairs, square-slack subset and
+whole-root avoided merges. Different cutoffs mean adaptive receipts
+need not be byte-identical: independent full/compact replay then same
+certified floor/hash comparison. Old four-mode matched schedule
+continues literal byte comparisons. Stress and refusal controls
+extended; no new physical acceptance or speed claim. No CI/kernel.
+No assumption of universal network decidability or normality.

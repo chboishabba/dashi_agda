@@ -12,6 +12,7 @@
 #include <map>
 #include <array>
 #include "pi_p0_certified_prefix_batch.hpp"
+#include "pi_p0_affine_edge_retry.hpp"
 
 static void require(bool b, const char* msg) {
  if (!b) throw std::runtime_error(msg);
@@ -205,12 +206,13 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
 int main(int argc,char** argv) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
-  const bool dag=!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-dag";
+  const bool adaptive=!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-adaptive";
+  const bool dag=adaptive||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-dag");
   const bool reduced=dag||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced");
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -235,7 +237,10 @@ int main(int argc,char** argv) {
   unsigned traceTraversals=0,discardedTraces=0;
   std::optional<PrefixDAG> prefixDAG;
   if(dag)prefixDAG.emplace();
-  uint64_t scheduledMerges=0;
+  uint64_t scheduledMerges=0,rootReuseMerges=0;
+  unsigned rootRepairs=0,seriesRepairs=0,squareSlackRepairs=0;
+  std::optional<Triple> savedRoot,savedAdjacent;
+  std::optional<std::stringstream> savedTrace;
   Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
   for(;;) {
    ++attempts;
@@ -244,8 +249,15 @@ int main(int argc,char** argv) {
    // stage, and never allocate a trace stream on the ordinary path.
    std::optional<std::ostringstream> staged;
    std::optional<std::stringstream> reducedStage;
-   Triple a;
-   if(reduced){
+   Triple a,b;
+   const bool reuseRoot=savedRoot.has_value();
+   if(reuseRoot){
+    require(adaptive&&savedAdjacent.has_value()&&savedTrace.has_value(),"invalid retained root");
+    a=std::move(*savedRoot);b=std::move(*savedAdjacent);
+    reducedStage.emplace(std::move(*savedTrace));
+    savedRoot.reset();savedAdjacent.reset();savedTrace.reset();
+    rootReuseMerges+=n-1;
+   }else if(reduced){
     reducedStage.emplace(std::ios::in|std::ios::out|std::ios::binary);
     reducedStage->write("P9GCD1\n",7);writeU32(*reducedStage,n);
     if(dag){
@@ -265,8 +277,11 @@ int main(int argc,char** argv) {
    }else a=split(0,n,2);
    // Original production recurrence for the adjacent prefix: retain
    // the same compressed a, signed leaf P, and exact positive Q.
-   auto leaf=split(n,n+1,2);
-   Triple b{a.p*leaf.p,a.q*leaf.q,a.t*leaf.q+a.p*leaf.t};
+   Triple leaf;
+   if(!reuseRoot){
+    leaf=split(n,n+1,2);
+    b=Triple{a.p*leaf.p,a.q*leaf.q,a.t*leaf.q+a.p*leaf.t};
+   }
    Z scale=Z(1)<<bits,r,radicand=10005*scale*scale;
    mpz_sqrt(r.get_mpz_t(),radicand.get_mpz_t());
    require(r*r<=radicand&&radicand<(r+1)*(r+1),"invalid strict floor sqrt");
@@ -323,26 +338,45 @@ int main(int argc,char** argv) {
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
-    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission")))
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission"))))
       <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
-      <<" source_traversals="<<(fused?attempts:attempts+traceTraversals)
+      <<" source_traversals="<<(fused?traceTraversals:attempts+traceTraversals)
       <<" discarded_traces="<<discardedTraces<<"\n";
     if(dag)std::cout<<"DAG_SUMMARY hits="<<prefixDAG->hits
       <<" reused_merges="<<prefixDAG->reusedMerges<<" computed_merges="<<prefixDAG->computedMerges
       <<" scheduled_merges="<<scheduledMerges<<" retained_nodes="<<prefixDAG->retainedNodes
       <<" peak_entries="<<prefixDAG->peakEntries<<" reopened_bytes="<<prefixDAG->reopenedBytes<<"\n";
+    if(adaptive)std::cout<<"REPAIR_SUMMARY root_repairs="<<rootRepairs
+      <<" series_repairs="<<seriesRepairs<<" square_slack_repairs="<<squareSlackRepairs
+      <<" root_reused_merges="<<rootReuseMerges<<"\n";
     // No proof receipt is asserted here. Kernel acceptance is separate.
     std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits
              <<" sha="<<paper9_prefix_batch::digest(output)<<"\n";
     return 0;
    }
-   if(fused)++discardedTraces;
+   if(fused&&!adaptive)++discardedTraces;
 #ifdef PAPER9_TEST_MAX_ATTEMPTS
    require(attempts<PAPER9_TEST_MAX_ATTEMPTS,"test attempt cap before admission");
 #endif
    unsigned dn=std::max(1u,n/16),db=std::max(32u,bits/16);
    require(n<=std::numeric_limits<unsigned>::max()-dn&&
            bits<=std::numeric_limits<unsigned>::max()-db,"retry overflow");
+   if(adaptive){
+    const Triple* lo=&a;const Triple* hi=&b;
+    if(a.t*b.q>b.t*a.q)std::swap(lo,hi);
+    using paper9_affine_retry::Repair;
+    auto repair=paper9_affine_retry::selectRepair(x,Z(426880)*decimal,
+                                                 lo->t,lo->q,hi->t,hi->q);
+    if(repair!=Repair::ExtendSeries){
+     // Square slack selects repair; never bypass literal admission.
+     ++rootRepairs;
+     if(repair==Repair::AdmitBySquareSlack)++squareSlackRepairs;
+     savedRoot.emplace(std::move(a));savedAdjacent.emplace(std::move(b));
+     savedTrace.emplace(std::move(*reducedStage));
+     bits+=db;continue;
+    }
+    ++seriesRepairs;++discardedTraces;
+   }
    if(dag)prefixDAG->retry(std::move(*reducedStage));
    n+=dn;bits+=db;
   }
