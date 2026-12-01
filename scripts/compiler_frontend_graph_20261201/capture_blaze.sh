@@ -67,7 +67,50 @@ if command -v rustc >/dev/null; then
         probe rustc-run "$out/ref"
         # Some Blaze versions print extra status to stdout: preserve raw logs.
         grep -E '^[0-9]+,[0-9]+:[0-9]+:[0-9]+:[0-9]+:[0-9]+$' "$out/logs/run.stdout" > "$out/blaze-values.txt" || true
-        if cmp -s "$out/blaze-values.txt" "$out/logs/rustc-run.stdout"; then
+        if [[ $(wc -l < "$out/blaze-values.txt") -eq 6 ]] &&
+           grep -qx 
+            echo 'reference_match=1' > "$out/comparison.txt"
+        else
+            echo 'reference_match=0_or_missing' > "$out/comparison.txt"
+        fi
+        probe rustc-mir rustc --edition=2021 --emit=mir src/main.rs -o "$out/rustc-reference.mir"
+    fi
+fi
+# Optional compiled/JIT artifact, no broad cache collection.
+probe build blaze build --output "$out/blaze-probe"
+if [[ -x "$out/blaze-probe" ]]; then
+    probe built-run "$out/blaze-probe"
+    if command -v objdump >/dev/null; then
+        probe symbols objdump -t "$out/blaze-probe"
+    fi
+fi
+printf 'machine=%s\n' "$(uname -m)" > "$out/platform.txt"
+# Hash only curated probe files, not the host cache or environment.
+(cd "$out"; sha256sum fixture/Cargo.toml fixture/src/main.rs status.tsv platform.txt logs/* > SHA256SUMS)
+printf 'Capture directory: %s\nReview logs for local paths before sharing. No data uploaded.\n' "$out"
+run\t0' "$out/status.tsv" &&
+           grep -qx 
+            echo 'reference_match=1' > "$out/comparison.txt"
+        else
+            echo 'reference_match=0_or_missing' > "$out/comparison.txt"
+        fi
+        probe rustc-mir rustc --edition=2021 --emit=mir src/main.rs -o "$out/rustc-reference.mir"
+    fi
+fi
+# Optional compiled/JIT artifact, no broad cache collection.
+probe build blaze build --output "$out/blaze-probe"
+if [[ -x "$out/blaze-probe" ]]; then
+    probe built-run "$out/blaze-probe"
+    if command -v objdump >/dev/null; then
+        probe symbols objdump -t "$out/blaze-probe"
+    fi
+fi
+printf 'machine=%s\n' "$(uname -m)" > "$out/platform.txt"
+# Hash only curated probe files, not the host cache or environment.
+(cd "$out"; sha256sum fixture/Cargo.toml fixture/src/main.rs status.tsv platform.txt logs/* > SHA256SUMS)
+printf 'Capture directory: %s\nReview logs for local paths before sharing. No data uploaded.\n' "$out"
+rustc-run\t0' "$out/status.tsv" &&
+           cmp -s "$out/blaze-values.txt" "$out/logs/rustc-run.stdout"; then
             echo 'reference_match=1' > "$out/comparison.txt"
         else
             echo 'reference_match=0_or_missing' > "$out/comparison.txt"
