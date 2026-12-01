@@ -187,7 +187,7 @@ sevenEqualsDense (block a b c d) (block e f g h) =
     f a b c d ≡ f a' b' c' d'
   cong₄ f refl refl refl refl = refl
   eq11 : ∀ i j →
-    entry (Blocks.a (sevenBlocks (block a b c d) (block e f g h))) i j ≡
+    entry (R.Blocks.a (sevenBlocks (block a b c d) (block e f g h))) i j ≡
     entry (add (mul a e) (mul b g)) i j
   eq11 i j
     rewrite addEntry (sub (add (mul (add a d) (add e h)) (mul d (sub g e))) (mul (add a b) h)) (mul (sub b d) (add g h)) i j
@@ -202,21 +202,21 @@ sevenEqualsDense (block a b c d) (block e f g h) =
     r11 (entry (mul a e) i j) (entry (mul a h) i j) (entry (mul d e) i j)
       (entry (mul d h) i j) (entry (mul d g) i j) (entry (mul b h) i j) (entry (mul b g) i j)
   eq12 : ∀ i j →
-    entry (Blocks.b (sevenBlocks (block a b c d) (block e f g h))) i j ≡
+    entry (R.Blocks.b (sevenBlocks (block a b c d) (block e f g h))) i j ≡
     entry (add (mul a f) (mul b h)) i j
   eq12 i j rewrite addEntry (mul a (sub f h)) (mul (add a b) h) i j
                   | mulSubRightEntry a f h i j | mulAddLeftEntry a b h i j
                   | addEntry (mul a f) (mul b h) i j =
     r12 (entry (mul a f) i j) (entry (mul a h) i j) (entry (mul b h) i j)
   eq21 : ∀ i j →
-    entry (Blocks.c (sevenBlocks (block a b c d) (block e f g h))) i j ≡
+    entry (R.Blocks.c (sevenBlocks (block a b c d) (block e f g h))) i j ≡
     entry (add (mul c e) (mul d g)) i j
   eq21 i j rewrite addEntry (mul (add c d) e) (mul d (sub g e)) i j
                   | mulAddLeftEntry c d e i j | mulSubRightEntry d g e i j
                   | addEntry (mul c e) (mul d g) i j =
     r21 (entry (mul c e) i j) (entry (mul d e) i j) (entry (mul d g) i j)
   eq22 : ∀ i j →
-    entry (Blocks.d (sevenBlocks (block a b c d) (block e f g h))) i j ≡
+    entry (R.Blocks.d (sevenBlocks (block a b c d) (block e f g h))) i j ≡
     entry (add (mul c f) (mul d h)) i j
   eq22 i j
     rewrite addEntry (add (sub (mul (add a d) (add e h)) (mul (add c d) e)) (mul a (sub f h))) (mul (sub c a) (add e f)) i j
@@ -230,3 +230,167 @@ sevenEqualsDense (block a b c d) (block e f g h) =
           | addEntry (mul c f) (mul d h) i j =
     r22 (entry (mul a e) i j) (entry (mul a h) i j) (entry (mul d e) i j)
       (entry (mul d h) i j) (entry (mul c e) i j) (entry (mul a f) i j) (entry (mul c f) i j)
+
+
+-- No generic block multiplication axiom: recover it from the actual
+-- entry/dot consumer on the canonical coordinate carrier.
+leftIndex : ∀ {m} n → F.Fin m → F.Fin (m + n)
+leftIndex n F.fzero = F.fzero
+leftIndex n (F.fsuc i) = F.fsuc (leftIndex n i)
+
+rightIndex : ∀ {n} m → F.Fin n → F.Fin (m + n)
+rightIndex zero i = i
+rightIndex (suc m) i = F.fsuc (rightIndex m i)
+
+indexCases : ∀ m n (P : F.Fin (m + n) → Set) →
+  (∀ i → P (leftIndex n i)) → (∀ j → P (rightIndex m j)) →
+  ∀ i → P i
+indexCases zero n P l r i = r i
+indexCases (suc m) n P l r F.fzero = l F.fzero
+indexCases (suc m) n P l r (F.fsuc i) =
+  indexCases m n (λ k → P (F.fsuc k)) (λ j → l (F.fsuc j)) r i
+
+lookupAppendL : ∀ {A m n} (xs : F.Vec A m) (ys : F.Vec A n) i →
+  F.lookupVec (append xs ys) (leftIndex n i) ≡ F.lookupVec xs i
+lookupAppendL (x F.v∷ xs) ys F.fzero = refl
+lookupAppendL (x F.v∷ xs) ys (F.fsuc i) = lookupAppendL xs ys i
+
+lookupAppendR : ∀ {A m n} (xs : F.Vec A m) (ys : F.Vec A n) i →
+  F.lookupVec (append xs ys) (rightIndex m i) ≡ F.lookupVec ys i
+lookupAppendR F.vnil ys i = refl
+lookupAppendR (x F.v∷ xs) ys i = lookupAppendR xs ys i
+
+mapAppend : ∀ {A B m n} (f : A → B) (xs : F.Vec A m) (ys : F.Vec A n) →
+  mapV f (append xs ys) ≡ append (mapV f xs) (mapV f ys)
+mapAppend f F.vnil ys = refl
+mapAppend f (x F.v∷ xs) ys = cong (f x F.v∷_) (mapAppend f xs ys)
+
+rowJoinL : ∀ {n} (a b c d : Mat n) i →
+  F.lookupVec (joinBlocks (block a b c d)) (leftIndex n i) ≡
+  append (F.lookupVec a i) (F.lookupVec b i)
+rowJoinL a b c d i =
+  trans (lookupAppendL (zipV append a b) (zipV append c d) i)
+    (lookupZip append a b i)
+
+rowJoinR : ∀ {n} (a b c d : Mat n) i →
+  F.lookupVec (joinBlocks (block a b c d)) (rightIndex n i) ≡
+  append (F.lookupVec c i) (F.lookupVec d i)
+rowJoinR a b c d i =
+  trans (lookupAppendR (zipV append a b) (zipV append c d) i)
+    (lookupZip append c d i)
+
+columnZipL : ∀ {n rows} (a b : F.Vec (F.Vec ℚ n) rows) j →
+  mapV (λ r → F.lookupVec r (leftIndex n j)) (zipV append a b) ≡
+  mapV (λ r → F.lookupVec r j) a
+columnZipL F.vnil F.vnil j = refl
+columnZipL (a F.v∷ as) (b F.v∷ bs) j =
+  cong₂ F._v∷_ (lookupAppendL a b j) (columnZipL as bs j)
+
+columnZipR : ∀ {n rows} (a b : F.Vec (F.Vec ℚ n) rows) j →
+  mapV (λ r → F.lookupVec r (rightIndex n j)) (zipV append a b) ≡
+  mapV (λ r → F.lookupVec r j) b
+columnZipR F.vnil F.vnil j = refl
+columnZipR (a F.v∷ as) (b F.v∷ bs) j =
+  cong₂ F._v∷_ (lookupAppendR a b j) (columnZipR as bs j)
+
+columnJoinL : ∀ {n} (a b c d : Mat n) j →
+  column (joinBlocks (block a b c d)) (leftIndex n j) ≡
+  append (column a j) (column c j)
+columnJoinL {n} a b c d j =
+  trans (mapAppend (λ r → F.lookupVec r (leftIndex n j))
+    (zipV append a b) (zipV append c d))
+    (cong₂ append (columnZipL a b j) (columnZipL c d j))
+
+columnJoinR : ∀ {n} (a b c d : Mat n) j →
+  column (joinBlocks (block a b c d)) (rightIndex n j) ≡
+  append (column b j) (column d j)
+columnJoinR {n} a b c d j =
+  trans (mapAppend (λ r → F.lookupVec r (rightIndex n j))
+    (zipV append a b) (zipV append c d))
+    (cong₂ append (columnZipR a b j) (columnZipR c d j))
+
+dotAppend : ∀ {m n} (a c : F.Vec ℚ m) (b d : F.Vec ℚ n) →
+  Q.dot (append a b) (append c d) ≡ Q.dot a c +q Q.dot b d
+dotAppend F.vnil F.vnil b d = sym (Q.addZeroL (Q.dot b d))
+dotAppend (a F.v∷ as) (c F.v∷ cs) b d =
+  trans (cong (a * c +q_) (dotAppend as cs b d))
+    (sym (Q.addAssoc (a * c) (Q.dot as cs) (Q.dot b d)))
+
+blockProduct : ∀ {n} (A B : Blocks n) →
+  mul (joinBlocks A) (joinBlocks B) ≡ joinBlocks (denseBlocks A B)
+blockProduct {n} (block a b c d) (block e f g h) =
+  matrixExt (indexCases n n (λ i → ∀ j → entry (mul L Rm) i j ≡ entry D i j)
+    (λ i → indexCases n n (λ j → entry (mul L Rm) (leftIndex n i) j ≡ entry D (leftIndex n i) j)
+      (corner11 i) (corner12 i))
+    (λ i → indexCases n n (λ j → entry (mul L Rm) (rightIndex n i) j ≡ entry D (rightIndex n i) j)
+      (corner21 i) (corner22 i)))
+  where
+  L = joinBlocks (block a b c d)
+  Rm = joinBlocks (block e f g h)
+  X = add (mul a e) (mul b g)
+  Y = add (mul a f) (mul b h)
+  Z = add (mul c e) (mul d g)
+  W = add (mul c f) (mul d h)
+  D = joinBlocks (block X Y Z W)
+
+  corner11 : ∀ i j →
+    entry (mul L Rm) (leftIndex n i) (leftIndex n j) ≡ entry D (leftIndex n i) (leftIndex n j)
+  corner11 i j =
+    trans (mulEntry L Rm (leftIndex n i) (leftIndex n j))
+      (trans (cong₂ Q.dot (rowJoinL a b c d i) (columnJoinL e f g h j))
+        (trans (dotAppend (F.lookupVec a i) (column e j) (F.lookupVec b i) (column g j))
+          (trans (cong₂ _+q_ (sym (mulEntry a e i j)) (sym (mulEntry b g i j)))
+            (trans (sym (addEntry (mul a e) (mul b g) i j))
+              (sym (trans (cong (λ r → F.lookupVec r (leftIndex n j)) (rowJoinL X Y Z W i))
+                (lookupAppendL (F.lookupVec X i) (F.lookupVec Y i) j)))))))
+  corner12 : ∀ i j →
+    entry (mul L Rm) (leftIndex n i) (rightIndex n j) ≡ entry D (leftIndex n i) (rightIndex n j)
+  corner12 i j =
+    trans (mulEntry L Rm (leftIndex n i) (rightIndex n j))
+      (trans (cong₂ Q.dot (rowJoinL a b c d i) (columnJoinR e f g h j))
+        (trans (dotAppend (F.lookupVec a i) (column f j) (F.lookupVec b i) (column h j))
+          (trans (cong₂ _+q_ (sym (mulEntry a f i j)) (sym (mulEntry b h i j)))
+            (trans (sym (addEntry (mul a f) (mul b h) i j))
+              (sym (trans (cong (λ r → F.lookupVec r (rightIndex n j)) (rowJoinL X Y Z W i))
+                (lookupAppendR (F.lookupVec X i) (F.lookupVec Y i) j)))))))
+  corner21 : ∀ i j →
+    entry (mul L Rm) (rightIndex n i) (leftIndex n j) ≡ entry D (rightIndex n i) (leftIndex n j)
+  corner21 i j =
+    trans (mulEntry L Rm (rightIndex n i) (leftIndex n j))
+      (trans (cong₂ Q.dot (rowJoinR a b c d i) (columnJoinL e f g h j))
+        (trans (dotAppend (F.lookupVec c i) (column e j) (F.lookupVec d i) (column g j))
+          (trans (cong₂ _+q_ (sym (mulEntry c e i j)) (sym (mulEntry d g i j)))
+            (trans (sym (addEntry (mul c e) (mul d g) i j))
+              (sym (trans (cong (λ r → F.lookupVec r (leftIndex n j)) (rowJoinR X Y Z W i))
+                (lookupAppendL (F.lookupVec Z i) (F.lookupVec W i) j)))))))
+  corner22 : ∀ i j →
+    entry (mul L Rm) (rightIndex n i) (rightIndex n j) ≡ entry D (rightIndex n i) (rightIndex n j)
+  corner22 i j =
+    trans (mulEntry L Rm (rightIndex n i) (rightIndex n j))
+      (trans (cong₂ Q.dot (rowJoinR a b c d i) (columnJoinR e f g h j))
+        (trans (dotAppend (F.lookupVec c i) (column f j) (F.lookupVec d i) (column h j))
+          (trans (cong₂ _+q_ (sym (mulEntry c f i j)) (sym (mulEntry d h i j)))
+            (trans (sym (addEntry (mul c f) (mul d h) i j))
+              (sym (trans (cong (λ r → F.lookupVec r (rightIndex n j)) (rowJoinR X Y Z W i))
+                (lookupAppendR (F.lookupVec Z i) (F.lookupVec W i) j)))))))
+
+-- Endpoint induction uses the actual recursive implementation, not a
+-- different rank-seven evaluator. Reverse through the seven child calls.
+rankSevenCorrect : R.RankSevenCorrect
+rankSevenCorrect zero ((a F.v∷ F.vnil) F.v∷ F.vnil)
+  ((b F.v∷ F.vnil) F.v∷ F.vnil) =
+  cong (λ x → (x F.v∷ F.vnil) F.v∷ F.vnil) (sym (Q.addZeroR (a * b)))
+rankSevenCorrect (suc k) A B
+  with R.splitBlocks (R.size k) A | R.splitBlocks (R.size k) B
+     | R.joinBlocksSplit (R.size k) A | R.joinBlocksSplit (R.size k) B
+... | block a b c d | block e f g h | eqA | eqB
+  rewrite rankSevenCorrect k (add a d) (add e h)
+        | rankSevenCorrect k (add c d) e
+        | rankSevenCorrect k a (sub f h)
+        | rankSevenCorrect k d (sub g e)
+        | rankSevenCorrect k (add a b) h
+        | rankSevenCorrect k (sub c a) (add e f)
+        | rankSevenCorrect k (sub b d) (add g h) =
+  trans (cong joinBlocks (sevenEqualsDense (block a b c d) (block e f g h)))
+    (trans (sym (blockProduct (block a b c d) (block e f g h)))
+      (cong₂ mul eqA eqB))
