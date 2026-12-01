@@ -3471,3 +3471,23 @@ candidate when explicit projective provenance is requested.
 Raw measured values and local source hashes in Docs/support/reference/Paper9CompactTrace20261201.json.
 No CI or native kernel. Existing 414-run candidate campaign still
 pending; this cut is proof-witness throughput, not fastest claim.
+
+
+### Candidate campaign source-contract re-audit (1 December)
+
+All 22 distinct existing C++ source owners used by the 23 modes of
+check_pi_p0_existing_candidate_campaign.py were inspected at
+3c0107b0ee8052b4785daa0d93ea3a4e79f624b9. Each contains the
+decimal_digits baseline|inplace [repetitions] CLI and the expected
+FIBRE schema, SUMMARY mode, gmp_peak_live_bytes, proc_vmhwm_kib,
+output_hash, measured_GMP_total_live_heap=true, median_ms markers.
+No missing static marker across 22/22. This is a lexical source
+contract check, not a compilation or execution acceptance, and
+does not assert runtime parser compatibility or performance.
+No need to rewrite the campaign's mode interface on this evidence.
+The 414-run execution still remains pending. Next compact trace
+optimization if required: emit only the retained factor during the
+first original split, keeping partial/unadmitted trace private and
+publishing only the admitted source; compare against existing
+post-admission second traversal and charge I/O. Do not burden the
+no-trace production hot path. Kernel validation is still independent.
