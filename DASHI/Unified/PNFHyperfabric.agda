@@ -208,3 +208,6 @@ module PNFContinuationDecision = ContinuationDecision
 
 import DASHI.ComputerScience.HyperfabricRepeatingMacroCertificateExact as RepeatingMacro
 module PNFRepeatingMacroCertificate = RepeatingMacro
+
+import DASHI.ComputerScience.HyperfabricObservationPeelingExact as ObservationPeeling
+module PNFObservationPeeling = ObservationPeeling
