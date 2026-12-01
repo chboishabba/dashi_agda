@@ -55,3 +55,18 @@ pnfContextualSemanticFractranZKPFrame :
   ParetoSnowballTOE.TOEZKPFrame
 pnfContextualSemanticFractranZKPFrame =
   ContextualTOE.canonicalContextualSemanticFractranTOEZKPFrame
+
+------------------------------------------------------------------------
+-- Executable time-indexed section / inverse-limit history.
+------------------------------------------------------------------------
+
+import DASHI.ComputerScience.HyperfabricUniversalHistoryExact as Computation
+import DASHI.Foundations.StratifiedResolutionTowerExact as HistoryTower
+
+pnfInfiniteGrowthHistory :
+  HistoryTower.InverseLimitPoint Computation.Growth.H.prefixTower
+pnfInfiniteGrowthHistory = Computation.Growth.whole (Computation.cfg 0 0 0)
+
+pnfInfiniteGrowthHistoryLive :
+  Computation.Growth.LiveEnclosure (Computation.cfg 0 0 0)
+pnfInfiniteGrowthHistoryLive = Computation.growthWholeLive
