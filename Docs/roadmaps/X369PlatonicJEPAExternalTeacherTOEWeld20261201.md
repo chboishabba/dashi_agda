@@ -209,3 +209,38 @@ future consumer bounds and actual latency/cost/quality measurements.
 90–95% pretraining savings remains user's research target; no kernel or
 native runtime execution, not proven physical TOE or universal neural
 compressibility. Preserve original Leech-LILA and source attribution.
+
+
+## 2 December — endpoint-first consumer join; optional ontology prior
+Controlling user clarification: not a search classifier/controller.
+Reverse solve from useful correct answer, mathematical proof, general
+reasoning, tool composition, authorized observation/action and feedback.
+Join their required distinguishing observations before minimizing the
+carrier; do not use factual swap accuracy alone. Minimize actual learned
+operators, residuals and runtime/storage per successful endpoint, preserve
+authority and uncertainty. Ordinary tool-use ability should generate
+appropriate retrieval as a byproduct. Optional corpus availability is
+a tiny advisory feature, not a new P0 blocker or new agent.
+
+Reopened master HistoryIndexedProofExperimentActionLoopExact,
+DeliberativeCyberneticLoopBidiExact, SequentialRelationalExperimentPlannerExact,
+ResidualSalienceSchedulerBidiExact, PredicateNormalWorldModelCore,
+ActionRolloutPullbackCore, CoarseFineBranchAccessibilityExact.
+X369EndpointAvailabilityPriorExact (161d18e0) source-written weld to
+existing candidate and certified plan; forgettable prior, same-prior
+different-physical-world counterexample, unchanged proposal boundary.
+A current physical observation may be obtained through an authorized
+sensor, direct view or permitted action; public text availability is
+neither a necessary nor sufficient condition for that endpoint.
+Distinguish possible observation, admitted capability, successful
+observation and endpoint closure.
+
+Leech PR #5 c9a281ef/0500695b adds optional low-rank latent with supplied
+ontology features and censored eligible trial loss. Local CPU tests
+3/3 PASS in 1.41s including all 64 censor masks; Git blobs verified.
+No corpus trained, no active learner wiring, no kernel/native GPU test.
+Public absence, private/institutional access and failed eligible
+retrieval are distinct; do not penalize unobserved private outcomes.
+Endpoint gains and unnecessary cost are primary evaluation; conditional
+findability calibration is supplemental. See Leech roadmap 990cb908
+for full source and ablation contract. Original source credits remain.
