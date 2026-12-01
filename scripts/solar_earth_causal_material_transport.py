@@ -67,6 +67,8 @@ def fixture():
     xyz=np.array([[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,0.,1.],[0.,-1.,1.]])
     P,r=face_flux_map(t,[1.,1.,1.],xyz,{(0,1):1.,(1,2):1.,(0,2):-1.},.1)
     assert np.allclose(P.sum(axis=0),1) and np.allclose(P@np.ones(3),1)
+    primal,d=transport_jvp([[.5,.5],[.5,.5]],tets,[1.,1.],p,np.ones((2,2)),[0.,0.],x,np.zeros_like(p),np.zeros((2,2)),np.zeros(2),x)
+    assert np.allclose(d[3],0.) and abs(d[2].sum()-2.)<1e-12
     print('PASS conservative adjacent population, momentum and mixing heat controls',flush=True)
 
 def face_flux_map(tets,volume,xyz,flux,dt):
@@ -93,5 +95,35 @@ def face_flux_map(tets,volume,xyz,flux,dt):
     if np.any(P<0) or not np.allclose(P.sum(axis=0),1,rtol=0,atol=1e-12):raise ValueError('advective Courant bound')
     if not np.allclose(P@V,V,rtol=1e-12,atol=0):raise ValueError('volume preservation')
     return P,receipts
+
+
+
+def transport_jvp(P,tets,volume,pop,pool,heat,current,dpop,dpool,dheat,dcurrent):
+    """Fixed P, strictly positive old/new density branch of original
+    transport. Geometry and mass fixed; no differentiation through a
+    change of upwind sign, support or volume.
+    """
+    P,V,n,N,H,x,dn,dN,dH,dx=map(lambda a:np.asarray(a,float),(P,volume,pop,pool,heat,current,dpop,dpool,dheat,dcurrent))
+    primal=transport(P,tets,V,n,N,H,x)
+    if np.any(n<=0) or np.any(primal[0]<=0):raise ValueError('transport positive support required')
+    k=len(V);weight=V[:,None]*n*MASS;dw=V[:,None]*dn*MASS
+    z=x.reshape(k,3,3);dz=dx.reshape(k,3,3);sign=np.sign(CHARGE)[None,:,None]
+    v=sign*z/np.sqrt(weight)[:,:,None]
+    dv=sign*dz/np.sqrt(weight)[:,:,None]-.5*v*(dw/weight)[:,:,None]
+    mass=P@weight;dmass=P@dw
+    momentum=np.einsum('ij,jsk->isk',P,weight[:,:,None]*v)
+    dmomentum=np.einsum('ij,jsk->isk',P,dw[:,:,None]*v+weight[:,:,None]*dv)
+    vnew=momentum/mass[:,:,None];dvnew=(dmomentum-dmass[:,:,None]*vnew)/mass[:,:,None]
+    dout=sign*(np.sqrt(mass)[:,:,None]*dvnew+.5*(dmass/np.sqrt(mass))[:,:,None]*vnew)
+    dmix=np.zeros(k)
+    for i,j in zip(*np.nonzero(P)):
+        delta=v[j]-vnew[i];ddelta=dv[j]-dvnew[i]
+        dmix[i]+=P[i,j]*(np.sum(dw[j,:,None]*delta**2)/2+np.sum(weight[j,:,None]*delta*ddelta))
+    result=(P@(V[:,None]*dn)/V[:,None],P@(V[:,None]*dN)/V[:,None],P@dH+dmix,dout.reshape(k,9))
+    # Differential kinetic/thermal identity on the same signed momentum map.
+    defect=np.sum(primal[3]*result[3])-np.sum(x*dx)+result[2].sum()-dH.sum()
+    scale=max(np.sum(abs(primal[3]*result[3])),np.sum(abs(x*dx)),np.sum(abs(result[2])),np.sum(abs(dH)),1e-300)
+    if abs(defect)>1e-9*scale:raise ValueError('transport tangent work')
+    return primal,result
 
 if __name__=='__main__':fixture()

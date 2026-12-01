@@ -1,5 +1,5 @@
 {
-  "status": "HISTORY_OUTER_JVP_AND_MHD_BOUNDARY_SOURCE_WRITTEN",
+  "status": "HISTORY_OUTER_MHD_AND_FIXED_TRANSPORT_JVP_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "exact conditional energy/reaction outer, positive-support trajectory derivative and signed total MHD face ledger; physical closure and full support/global certification open",
+    "scope": "conditional exact energy/reaction outer, positive-support whole trajectory JVP including fixed transport, signed MHD face ledger; physical and support/global certification open",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
