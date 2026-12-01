@@ -3877,3 +3877,23 @@ histories, choose an atlas/schedule by measured physical costs, compose
 existing dyadic floor readout with explicit receipt emission without
 materializing unused endpoint products. GPU requires actual exact
 bigint backend and device acceptance. No generalized speed claim.
+
+
+### Whole-system cut: valuation-aware DAG + exact peeled power-five receipt consumer
+
+Re-audited current head dcc988f13bee993991fecc2504e72b0ac2d15cee:
+6 commits after 549e4016 already supply TraceDAG and corresponding
+valuation4_dag / adaptive modes. Reuse, do not replace. New
+valuation4_dag_peeled uses original adjacent P/Q/T, exact v2(Q)-v2(T)
+=18(n-1)-3 popcount(n-1), and original COMP5j power-five dyadic floor.
+Strip both 2-adic powers from each positive corner; shift by
+bits-digits-e (negative shift exact left shift); floor the result by
+odd T. Strict upper admission iff upper floor equals lower floor;
+original literal window emitted on success and independently replayed.
+Original schedule, source, receipt schema and trace unchanged. Parity
+sort derived from signed source cone, not arbitrary fractions. Whole
+root repair and valuation DAG reuse unchanged. Two extra stress jobs,
+12 modes x4 x3 +12 stress =156 default jobs. Matched peeled and
+ordinary valuation DAG adaptive receipt/trace bytes required even
+under stress; trace summary literal mode checked. New native code
+source-written only, no performance assertion, no CI/kernel run.

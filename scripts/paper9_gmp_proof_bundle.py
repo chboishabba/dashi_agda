@@ -25,7 +25,8 @@ MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
          "valuation1":"--compact-trace-valuation1","valuation4":"--compact-trace-valuation4",
          "valuation4_adaptive":"--compact-trace-valuation4-adaptive","gcd4":"--compact-trace-gcd4",
          "valuation4_dag":"--compact-trace-valuation4-dag",
-         "valuation4_dag_adaptive":"--compact-trace-valuation4-dag-adaptive"}
+         "valuation4_dag_adaptive":"--compact-trace-valuation4-dag-adaptive",
+         "valuation4_dag_peeled":"--compact-trace-valuation4-dag-peeled"}
 
 def digest(path):
     h=hashlib.sha256()

@@ -14,6 +14,7 @@
 #include "pi_p0_certified_prefix_batch.hpp"
 #include "pi_p0_affine_edge_retry.hpp"
 #include "pi_p0_valuation_trace_dag.hpp"
+#include "pi_p0_peeled_corner.hpp"
 
 static void require(bool b, const char* msg) {
  if (!b) throw std::runtime_error(msg);
@@ -213,7 +214,8 @@ int main(int argc,char** argv) {
   const bool valuation4=mode=="--compact-trace-valuation4";
   const bool valuationAdaptive=mode=="--compact-trace-valuation4-adaptive";
   const bool gcd4=mode=="--compact-trace-gcd4";
-  const bool valuationDAGAdaptive=mode=="--compact-trace-valuation4-dag-adaptive";
+  const bool peeled=mode=="--compact-trace-valuation4-dag-peeled";
+  const bool valuationDAGAdaptive=peeled||mode=="--compact-trace-valuation4-dag-adaptive";
   const bool valuationDAG=valuationDAGAdaptive||mode=="--compact-trace-valuation4-dag";
   const bool parallelMode=valuation1||valuation4||valuationAdaptive||valuationDAG||gcd4;
   const bool adaptive=valuationDAGAdaptive||valuationAdaptive||mode=="--compact-trace-fused-adaptive";
@@ -222,7 +224,7 @@ int main(int argc,char** argv) {
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive|--compact-trace-valuation4-dag-peeled]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -256,7 +258,9 @@ int main(int argc,char** argv) {
   unsigned rootRepairs=0,seriesRepairs=0,squareSlackRepairs=0;
   std::optional<Triple> savedRoot,savedAdjacent;
   std::optional<std::stringstream> savedTrace;
-  Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
+  Z decimal,five;
+  if(peeled)mpz_ui_pow_ui(five.get_mpz_t(),5,digits);
+  else mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
   for(;;) {
    ++attempts;
    require(n<std::numeric_limits<unsigned>::max()/6,"prefix index overflow");
@@ -312,12 +316,25 @@ int main(int argc,char** argv) {
    Z scale=Z(1)<<bits,r,radicand=10005*scale*scale;
    mpz_sqrt(r.get_mpz_t(),radicand.get_mpz_t());
    require(r*r<=radicand&&radicand<(r+1)*(r+1),"invalid strict floor sqrt");
-   auto w=window(a,b,r,scale);
-   require(w.lowN*w.highD<=w.highN*w.lowD,"inverted interval");
-   Z x=floor_div(w.lowN*decimal,w.lowD);
-   require(x*w.lowD<=w.lowN*decimal&&w.lowN*decimal<(x+1)*w.lowD,
-           "invalid lower floor");
-   if(w.highN*decimal<(x+1)*w.highD){
+   Window w;Z x;bool admitted=false;
+   if(peeled){
+    paper9_peeled::Pair pair(a,b,n);
+    x=pair.high().bucket(r,five,bits,digits);
+    // Upper floor equal to lower floor iff original strict upper cross
+    // holds; using <= also covers a degenerate identical bound.
+    auto upper=pair.low().bucket(r+1,five,bits,digits);
+    require(x<=upper,"inverted peeled interval");
+    admitted=upper==x;
+    if(admitted)w=window(a,b,r,scale); // literal unchanged receipt
+   }else{
+    w=window(a,b,r,scale);
+    require(w.lowN*w.highD<=w.highN*w.lowD,"inverted interval");
+    x=floor_div(w.lowN*decimal,w.lowD);
+    require(x*w.lowD<=w.lowN*decimal&&w.lowN*decimal<(x+1)*w.lowD,
+            "invalid lower floor");
+    admitted=w.highN*decimal<(x+1)*w.highD;
+   }
+   if(admitted){
     const double computeMs=elapsed(started);
     const std::string output=x.get_str();
     const auto receiptStarted=Clock::now();
@@ -365,7 +382,7 @@ int main(int argc,char** argv) {
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
-    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(valuationDAG?(valuationDAGAdaptive?"valuation4_dag_adaptive":"valuation4_dag"):(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission"))))))
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(peeled?"valuation4_dag_peeled":(valuationDAG?(valuationDAGAdaptive?"valuation4_dag_adaptive":"valuation4_dag"):(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission")))))))
       <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
       <<" source_traversals="<<(fused?traceTraversals:attempts+traceTraversals)
       <<" discarded_traces="<<discardedTraces<<"\n";
@@ -396,6 +413,7 @@ int main(int argc,char** argv) {
     const Triple* lo=&a;const Triple* hi=&b;
     if(a.t*b.q>b.t*a.q)std::swap(lo,hi);
     using paper9_affine_retry::Repair;
+    if(peeled&&decimal==0)mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
     auto repair=paper9_affine_retry::selectRepair(x,Z(426880)*decimal,
                                                  lo->t,lo->q,hi->t,hi->q);
     if(repair!=Repair::ExtendSeries){
