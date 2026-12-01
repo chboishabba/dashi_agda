@@ -1,0 +1,83 @@
+# Indexed modal catuskoti — geometry-forward weld (2026-12-02)
+
+## Attribution and source boundary
+
+Chance Chapman, The Modal Catuṣkoṭi: Formalizing Emptiness in Classical Modal Logic,
+Comparative Philosophy 17(2) (2026), DOI 10.31979/2151-6014(2026).170205.
+Upstream Lean specification: https://github.com/rollofthedice/modal-catuskoti-lean/tree/b1b6e8a451ffbbaf2717f492cd532841c59e53bb
+(Main.lean blob 4476e2333b0ed40fe079b6a950fb4fc8d415d0cb). Repository metadata
+declares no licence and root contains Main.lean and README.md only; no source copied.
+Chapman owns the modal specification and upstream satisfiability/obstruction results.
+DASHI owns this independent typed evidence weld, finite mask contraction, pooling
+non-factorability, and S4 semantic stabilization derivation. No identity with historic
+Madhyamaka, physical TOE, or semantic truth is asserted.
+
+## Existing donors recovered
+
+Master 70b0f54974aafd7b8b6764e3391cccbf251d0fbe: TetralemmaBridge, DisagreementFourViewBoundary,
+ClaimIndexedEvidencePolarityExact (Belnap/Dunn attribution and typed opposition),
+DialecticCubieTetralemmaExact, SixfoldLogic, TernarySynthesisLogicQualificationExact,
+TrialecticLocalLogicQualificationExact, StageTetralemmaArrestBridge,
+PossibilityAccessibilitySupport, PathDependentAccessibilityExact,
+IntersectionalNonFactorability, DeliberativeCyberneticLoopBidiExact,
+CostedMixedConsumerClosingObservationSearchBidiExact.
+PR searches: tetralemma, modal, reflection, dialectic, accessibility; inspected
+changed-file lists of #1558, #1559, #1301, #1506, #984 and first returned 100
+paths of #1291 (not exhaustive). No competing Kripke owner found in this bounded
+audit. Reuse existing opposition and provenance; no new truth enum.
+
+## P0 formal cut
+
+- IndexedModalCatuskotiExact: arbitrary declared relation, explicit reachable
+  diversity witnesses, two-way classical bridge (DNE explicit, not postulated),
+  Boolean-tier mixedness bridge, predecessor closure, S4 T^3 iff T^2 for witness
+  semantics, S5 second-stage obstruction; actual counterexample refutes necessity.
+- ModalCatuskotiMaskExact: four membership bits, exact recursive lookup,
+  literal finite modal expression equals mask expression equals pair-existence
+  test; inherited non-factorability witness for pooled conflict vs variation.
+- Finite proof is over a COMPLETE list. Empty fibre makes all boxes vacuous;
+  a partial singleton never establishes universal invariance. A positive pair
+  is sufficient without full coverage, but absence of a pair is not.
+
+For S4, mixedness of a predecessor-closed predicate is idempotent: reflexivity
+lets the current world witness the positive arm, and a negative successor
+cannot have a positive successor by predecessor closure. Transitivity makes
+diversity predecessor-closed. T1 may differ from T2 (S5 mixed valuation class);
+T2 stabilizes. This does not negate Chapman's arbitrary-depth satisfiability.
+
+## P1 endpoint weld and remaining acceptance
+
+1. Kernel-check both Agda modules locally, then add them to the appropriate
+   aggregate owner. No Agda/Lean binary in current execution environment.
+2. Establish typed coverage of actual hyperfabric context enumeration and
+   explicit distinct accessible source witnesses; preserve claim identity,
+   scope, logical-negation qualification, provenance and admission.
+3. Route pair-witness residuals through CostedMixedConsumerClosingObservationSearchBidiExact
+   and its actual separating-coordinate producer. Do not turn a missing observation
+   into a refutation or an ask/listen label into a proof. Keep action authority separate.
+4. Bind SLR/ITIR native Rust interface and unified learner to the consumer only
+   after parity against source-indexed fixtures; no parallel Python semantics.
+   Measure calibration, abstention, useful counterexample recall and ordinary
+   generation/reasoning benchmarks; no performance claim yet.
+5. Reaudit active branch trees beyond the bounded search; only then declare
+   global integration complete. No upstream code import unless licence confirmed.
+
+## Executed finite semantic oracle
+
+`node scripts/check_indexed_modal_catuskoti.js`
+
+Result from executing the identical regression function before committing:
+```json
+{
+  "maskCases": 16,
+  "maskPairs": 256,
+  "modelCount": 123912,
+  "modelWorlds": 462344,
+  "s4Worlds": 369220,
+  "s5Worlds": 16388,
+  "nonS4Drift": 5040,
+  "negativeControls": 4
+}
+```
+
+Not an Agda kernel run, source-world verification, or trained-model result.
