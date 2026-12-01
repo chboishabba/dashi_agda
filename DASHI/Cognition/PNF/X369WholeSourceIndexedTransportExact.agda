@@ -10,6 +10,12 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
 import DASHI.Cognition.PNF.X369InputIndexedFutureConsumerExact as Future
+import DASHI.Reasoning.TypedHyperfabricCore as HF
+import DASHI.Core.CoarseFineRelativeFibreExact as CF
+import DASHI.Reasoning.TrialecticAttachedTwoCellExact as Cell
+import DASHI.Core.ConsumerDescentMinimalObserverExact as Descent
+open import Data.Empty using (⊥)
+open import Agda.Builtin.String using (String)
 
 module ExactTransport
   (H C S U O : Set)
@@ -101,3 +107,163 @@ module ExactTransport
 -- not inhabit the actual SLR semantic readers or the concrete Python
 -- codec's Agda retraction. Reduced K+orientation still needs both
 -- source squares of X369InputIndexedFutureConsumerExact.
+
+
+-- Heterogeneous operational stalks, following the guarded transport
+-- construction in PR1560; instantiated on the SAME original local
+-- neural operator, not an independent machine or semantic observer.
+-- Source activation + history are a coupled input, because either
+-- can affect orientation, emitted value and next history.
+module LocalTransport (A H O S : Set)
+  (local : A → H → O × (H × S)) where
+
+  data Port : Set where
+    outputPort historyPort orientationPort : Port
+
+  PortValue : Port → Set
+  PortValue outputPort = O
+  PortValue historyPort = H
+  PortValue orientationPort = S
+
+  data Endpoint : Set where
+    input : Endpoint
+    output : Port → Endpoint
+
+  Stalk : Endpoint → Set
+  Stalk input = A × H
+  Stalk (output p) = PortValue p
+
+  data Touch : Endpoint → Port → Set where
+    sourceTouch : (p : Port) → Touch input p
+    targetTouch : (p : Port) → Touch (output p) p
+
+  read : (p : Port) → O × (H × S) → PortValue p
+  read outputPort q = proj₁ q
+  read historyPort q = proj₁ (proj₂ q)
+  read orientationPort q = proj₂ (proj₂ q)
+
+  restrict : ∀ {v p} → Touch v p → Stalk v → PortValue p
+  restrict (sourceTouch p) (a , h) = read p (local a h)
+  restrict (targetTouch p) x = x
+
+  fabric : HF.TypedHyperfabric Endpoint Port
+  fabric = record
+    { vertexStalk = Stalk
+    ; edgeStalk = PortValue
+    ; incidence = Touch
+    ; restrict = restrict
+    ; edgeProvenance = λ _ → "original local activation/history transport" ∷ []
+    ; edgeSalience = λ _ → 1
+    ; fabricLabel = "heterogeneous neural local port"
+    }
+
+  section : A → H → HF.GlobalSection fabric
+  section a h = record
+    { vertexValue = λ { input → a , h ; (output p) → read p (local a h) }
+    ; edgeValue = λ p → read p (local a h)
+    ; compatible = λ { (sourceTouch p) → refl ; (targetTouch p) → refl }
+    ; sectionReceipt = "same source local transport, no sign erasure"
+    }
+
+  reopenInput : HF.GlobalSection fabric → A × H
+  reopenInput q = HF.vertexValue q input
+
+  reopenOutput : HF.GlobalSection fabric → O × (H × S)
+  reopenOutput q =
+    HF.vertexValue q (output outputPort) ,
+    (HF.vertexValue q (output historyPort) ,
+     HF.vertexValue q (output orientationPort))
+
+  sectionInputBidi : (a : A) (h : H) → reopenInput (section a h) ≡ (a , h)
+  sectionInputBidi a h = refl
+
+  sectionOutputBidi : (a : A) (h : H) → reopenOutput (section a h) ≡ local a h
+  sectionOutputBidi a h with local a h
+  ... | o , (h' , s) = refl
+
+  sym : ∀ {X : Set} {x y : X} → x ≡ y → y ≡ x
+  sym refl = refl
+
+  trans : ∀ {X : Set} {x y z : X} → x ≡ y → y ≡ z → x ≡ z
+  trans refl q = q
+
+  portLaw : (q : HF.GlobalSection fabric) (p : Port) →
+    read p (local (proj₁ (reopenInput q)) (proj₂ (reopenInput q))) ≡
+    HF.vertexValue q (output p)
+  portLaw q p = trans (HF.compatible q (sourceTouch p))
+    (sym (HF.compatible q (targetTouch p)))
+
+  -- Every compatible section has the actual original local outputs.
+  -- Pointwise, not proof/section identity.
+  sectionSound : (q : HF.GlobalSection fabric) →
+    local (proj₁ (reopenInput q)) (proj₂ (reopenInput q)) ≡ reopenOutput q
+  sectionSound q with local (proj₁ (reopenInput q)) (proj₂ (reopenInput q))
+    | portLaw q outputPort | portLaw q historyPort | portLaw q orientationPort
+  ... | o , (h , s) | refl | refl | refl = refl
+
+  -- Cache reuse is legitimate with a frozen operator and exact input
+  -- equality; equality of chart/sign/shape alone does not pay this.
+  reuseExact : (a b : A) (h k : H) →
+    a ≡ b → h ≡ k → local a h ≡ local b k
+  reuseExact a b h k refl refl = refl
+
+  transition : A → H → H
+  transition a h = proj₁ (proj₂ (local a h))
+
+  observe : A → H → O × S
+  observe a h = proj₁ (local a h) , proj₂ (proj₂ (local a h))
+
+  -- Reuse the exact future-word owner for an alternative local
+  -- implementation that pays the complete port equation.
+  module Alternate (candidate : A → H → O × (H × S))
+    (agrees : (a : A) (h : H) → candidate a h ≡ local a h) where
+
+    next : A → H → H
+    next a h = proj₁ (proj₂ (candidate a h))
+
+    readout : A → H → O × S
+    readout a h = proj₁ (candidate a h) , proj₂ (proj₂ (candidate a h))
+
+    traceCorrect : (us : List A) (h : H) →
+      Future.trace next readout us h ≡ Future.trace transition observe us h
+    traceCorrect [] h = refl
+    traceCorrect (u ∷ us) h =
+      Future.cong₂ _∷_
+        (Future.cong (λ q → proj₁ q , proj₂ (proj₂ q)) (agrees u h))
+        (trans (Future.cong (Future.trace next readout us)
+          (Future.cong (λ q → proj₁ (proj₂ q)) (agrees u h)))
+          (traceCorrect us (transition u h)))
+
+-- Segmented attention and retained recurrent memory are distinct
+-- coordinates. A rollover changes the former, not the latter or
+-- logical history. This is a policy, not unlimited-attention parity.
+module SegmentedMemory (KV H Clock : Set) (emptyKV : KV) where
+  State : Set
+  State = KV × (H × Clock)
+
+  roll : State → State
+  roll (kv , (h , t)) = emptyKV , (h , t)
+
+  recurrent : State → H
+  recurrent q = proj₁ (proj₂ q)
+
+  clock : State → Clock
+  clock q = proj₂ (proj₂ q)
+
+  rollKeepsHistory : (s : State) → recurrent (roll s) ≡ recurrent s
+  rollKeepsHistory (kv , (h , t)) = refl
+
+  rollKeepsClock : (s : State) → clock (roll s) ≡ clock s
+  rollKeepsClock (kv , (h , t)) = refl
+
+  -- Exact coarse/fine reopening requires retained old attention, not
+  -- silently claiming the rollover itself has a two-sided inverse.
+  packet : CF.CoarseFineReopening State
+  packet = CF.coarseFineReopening (H × Clock) KV proj₂ proj₁
+    (λ ht kv → kv , ht) (λ { (kv , ht) → refl })
+
+-- Existing independent interaction consumer veto; a third training
+-- target cannot be manufactured by a decoder of dyadic boundaries.
+interactionCannotBeDerivedFromBoundary :
+  Descent.FactorsThrough Cell.attachedBoundaryObserver Cell.attachedFaceConsumer → ⊥
+interactionCannotBeDerivedFromBoundary = Cell.attachedFaceDoesNotFactorThroughBoundary

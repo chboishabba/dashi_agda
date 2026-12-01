@@ -1050,3 +1050,65 @@ matched AR/block fit/dev CE/perplexity and generation, bounded chunks,
 memory/time/token; optimize actual learner from those receipts.
 Further geometric proofs serve this network, not a separate decision
 architecture. Original attribution and accepted registrations retained.
+
+
+### CURRENT Dec 1 — operational local stalks, actual paired learning, segmented memory
+Reverse endpoint: one trainable recurrent signed DASHI/LILA; #1560
+guarded hetero stalks, native carry/tape/history donor, not a new
+machine dependency. Live branch metadata: Leech #5 1d5cd92, #4
+7a94a79; DASHI #1550 36b350d8, #1560 7390f743, #1094 f883fdb,
+#1095 4498b98, #1265 b765776, #1291 c68b44f. Re-read master
+CoarseFineRelativeFibreExact e5e7a1f, TrialecticAttachedTwoCellExact
+419d959, ConsumerDescentMinimalObserverExact d096107, existing
+TypedHyperfabricCore and original input-indexed future owner.
+Leech 8d3853f: extracted actual HistoryOrbitMoE.local_transport,
+shared by source/selected execution. Original activation/history
+coupled input, distinct output/next-history/orientation ports;
+source retains route, weights and inactive histories, original
+expert-ID reduction and tensor operation order. No extra params.
+Formal LocalTransport in existing X369WholeSourceIndexedTransportExact:
+heterogeneous TypedHyperfabric, actual restrictions, constructed
+global section, input/output BIDI, section soundness, exact cache
+reuse under equal inputs and frozen operator, arbitrary-word trace
+transport under actual local equality. This is parametric, not
+kernel interpretation of native FP32 arithmetic.
+Leech ae38ad7: adaptive_paired on SAME model and existing signed
+optimizer; explicit reviewed manifest, two independent token targets,
+independent optional interaction target and licensed action only.
+Language+paired CE/resonance joint objective; full source replay
+and rollback. No action or truth authority inferred by labels,
+evidence refs, geometric antipodes or boundary. Separate dev metrics.
+Leech 664963f: adaptive_cached optional matched arm retains actual
+local port results at modified route layer, bounded 32MiB, exact
+input bytes and layout/shape/device; frozen local parameters,
+alias fallback, original uncached winning full replay. Counts
+reused/recomputed ports; no speed claim. Paired case coverage
+cycles all parameter families and declared train cases; campaign
+matched paired dev only when explicit manifest supplied.
+Leech f781e62: stream/stream_reset/stream_probe on existing actual
+KV and expert-history model interface. No truncation of prompt,
+bounded attention window, position reset with recurrent state
+retention (vs reset control), logical time/chunk path independent.
+Formal SegmentedMemory proves rollover preserves recurrent and
+clock coordinates and original BIDI with retained old KV. Runtime
+archives token path, NOT old KV; exact old-state reopening would
+require original policy replay or archive. No unlimited attention
+or fixed-width model universality claim. Existing independent
+interaction veto reused directly.
+Whole remaining closure:
+P0 native warm/campaign quality, ordinary AR/block, generation and
+matched resource acceptance (not blocked by optional paired data);
+P1 actual frozen-port cache parity and cost on gfx803, local
+transition equality over source bytes, conditional sparse
+coordinate propagation only with actual structural guards;
+P2 paired/interaction actual reviewed data (no fabricated labels),
+heldout action composition, learned E8/Leech alignment where
+warranted; P3 streaming teacher-forced retention vs reset and
+training across segment boundaries, exact reopening and smaller
+active-state quotient with actual nonlinear source squares;
+P4 persistent process/WAN durability and resource economics;
+P5 kernel acceptance and full independent semantic port evidence.
+Formal proof and source regressions written; no kernel/native/CI
+execution. Attribution: Kornienko original Leech-LILA, Brown
+discussion direction, DASHI integration, Sophontic paired methods,
+JMD and classical computational/sheaf/geometric owners distinct.
