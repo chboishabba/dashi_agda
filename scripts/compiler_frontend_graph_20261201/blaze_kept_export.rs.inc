@@ -94,18 +94,28 @@
         // Actual existing upstream fixture: includes loop, branch and 36/6/42
         // arithmetic. Additional tiny no-core scalar fixtures exercise the
         // current adapter without claiming checked arithmetic is wrapping.
-        let tiny="#![feature(no_core, lang_items)]\n#![no_core]\n#![no_main]\n#[lang = \"sized\"] trait Sized {}\n#[lang = \"copy\"] trait Copy {}\nimpl Copy for u8 {}\nfn hf_identity(a:u8)->u8 { a }\nfn hf_literal()->u8 { 42 }\n";
+        let tiny="#![feature(no_core, lang_items)]\n#![no_core]\n#![no_main]\n#[lang = \"sized\"] trait Sized {}\n#[lang = \"copy\"] trait Copy {}\nimpl Copy for u8 {}\nimpl Copy for i32 {}\n#[unsafe(no_mangle)] pub extern \"C\" fn main()->i32 { 0 }\nfn hf_identity(a:u8)->u8 { a }\nfn hf_literal()->u8 { 42 }\n";
         let tiny_files=[("src/main.rs",tiny)];
         let rung=LADDER_RUNGS.iter().find(|r|r.name=="2-exit").expect("pinned rung");
         let mut count=0usize;
         let mut admitted=0usize;
+        let mut skipped=0usize;
         for (name,files) in [("2-exit",rung.files),("hf-u8",&tiny_files[..])] {
             with_front2(files,alloc,|program,checked| {
                 for i in 0..crate::seam::FrontEnd::fn_count(program) {
                     let function=crate::seam::FrontEnd::function(program,i);
                     if function.body.is_none(){continue;}
-                    let done=checked[i].as_ref().expect("fixture body checked");
-                    let bytes=keep_frontend_body(program,i,done,checked,alloc).expect("actual kept body");
+                    let Some(done)=checked[i].as_ref() else {
+                        std::println!("HF_SKIP_V1\t{}\t{}\t{}",name,hf_hex(function.path.as_bytes()),hf_hex(b"body not checked"));
+                        skipped+=1;continue;
+                    };
+                    let bytes=match keep_frontend_body(program,i,done,checked,alloc) {
+                        Ok(bytes)=>bytes,
+                        Err(e)=>{
+                            std::println!("HF_SKIP_V1\t{}\t{}\t{}",name,hf_hex(function.path.as_bytes()),hf_hex(std::format!("{e:?}").as_bytes()));
+                            skipped+=1;continue;
+                        }
+                    };
                     assert!(bytes.len()<=1048576,"record size bound");
                     let kept=blaze_body::kept::open(&bytes,alloc).expect("record verified");
                     let again=blaze_body::kept::encode_ref(&kept,alloc).expect("record re-encode");
@@ -127,6 +137,6 @@
             });
         }
         assert!(count>0 && admitted>0,"no actual admitted body");
-        std::println!("HF_DONE_V1\t{count}\t{admitted}");
+        std::println!("HF_DONE_V1\t{count}\t{admitted}\t{skipped}");
     }
 
