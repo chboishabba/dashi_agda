@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Local explicit upstream-source capture. Never modifies the supplied checkout.
+# Resume uses the same disposable worktree and records a new attempt.
+set -euo pipefail
+if [[ $# != 2 ]]; then
+    echo "usage: bash $0 BLAZE_SOURCE_CHECKOUT CAPTURE_DIRECTORY" >&2; exit 2
+fi
+for c in git node blaze timeout realpath sha256sum; do
+    command -v "$c" >/dev/null || { echo "missing $c" >&2; exit 2; }
+done
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+upstream=$(realpath -- "$1")
+out=$(realpath -m -- "$2")
+rev=$(git -C "$upstream" rev-parse HEAD)
+rel=crates/blaze-ladder/src/front2/tables/task.rs
+pin=a14f976814a6226ccea6475b91c1468d6374d732
+actual=$(git -C "$upstream" rev-parse "$rev:$rel")
+[[ $actual == "$pin" ]] || {
+    echo "Unsupported Blaze source revision: $rev (body oracle blob $actual, expected $pin)" >&2
+    exit 2
+}
+if [[ ! -e "$out" ]]; then
+    mkdir -- "$out"
+    git -C "$upstream" worktree add --detach "$out/upstream" "$rev"
+    printf '%s\n' "$rev" > "$out/upstream-revision"
+else
+    [[ -d "$out/upstream" && -f "$out/upstream-revision" && $(cat "$out/upstream-revision") == "$rev" ]] || {
+        echo "Not a matching capture directory" >&2; exit 2;
+    }
+fi
+scratch="$out/upstream"
+[[ $(git -C "$scratch" rev-parse HEAD) == "$rev" ]] || { echo "scratch revision changed" >&2; exit 2; }
+# Reject other tracked edits. The single known instrumentation file is the
+# only source mutation, verified by the exact-source patcher.
+while IFS= read -r changed; do
+    [[ -z "$changed" || "$changed" == "$rel" ]] || { echo "unexpected scratch edit: $changed" >&2; exit 2; }
+done < <(git -C "$scratch" diff --name-only HEAD)
+node "$here/blaze_kept_capture.js" patch "$scratch/$rel"
+mkdir -p "$out/attempts"
+attempt=$(mktemp -d "$out/attempts/run.XXXXXX")
+printf '%s\n' "$rev" > "$attempt/upstream-revision"
+printf '%s\n' "$pin" > "$attempt/oracle-blob"
+printf 'Capture attempt: %s\n' "$attempt" >&2
+timeout --kill-after=5s 90s blaze version > "$attempt/blaze-version.txt" 2>&1 || true
+timeout --kill-after=5s 90s blaze toolchain > "$attempt/blaze-toolchain.txt" 2>&1 || true
+rc=0
+# Existing upstream CLI accepts a single test filter and --nocapture.
+# First build may be larger than the bounded attempt. Preserve the cache
+# and the worktree; rerun the same command for another bounded attempt.
+(
+    cd "$scratch"
+    timeout --kill-after=5s 90s blaze test -p blaze-ladder --status-every 5 -- hf_dashi_export_kept_v1 --nocapture
+) > "$attempt/test.log" 2>&1 || rc=$?
+printf '%s\n' "$rc" > "$attempt/exit-status"
+if [[ $rc != 0 ]]; then
+    echo "Blaze export not accepted (exit $rc); log: $attempt/test.log" >&2
+    tail -n 20 "$attempt/test.log" >&2
+    exit "$rc"
+fi
+# Extraction is admitted only when both the upstream test and the
+# completion/count/shape checks succeed.
+node "$here/blaze_kept_capture.js" extract "$attempt/test.log" "$attempt/records"
+(cd "$attempt"; sha256sum upstream-revision oracle-blob blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json > SHA256SUMS)
+printf 'Verified capture: %s/records/manifest.json\n' "$attempt"
+printf 'Only review/share attempt results; do not commit the upstream worktree or cache.\n'
