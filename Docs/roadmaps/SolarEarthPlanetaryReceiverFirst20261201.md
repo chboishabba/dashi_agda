@@ -156,3 +156,7 @@ See quantitative atlas §10, Artifacts/smith-filsinger/solar_earth_observational
 ### 3:2 signed phase hypothesis (parallel P0 discriminator)
 
 See quantitative atlas §11. Exact normalized phase selection, equal C3 cancellation, signed-wave null and ideal action conservation; prior executed Floquet negative control retained. Distinguish phase recurrence from physical directional flux. Existing Floquet and phase geometry are donors, not evidence of 3:2 planetary conversion. No operating parameters inferred. 25th fixture registered, no execution.
+
+### 3:2 actual-donor selection and Hamiltonian discriminator
+
+See quantitative atlas §12 and scripts/solar_earth_three_two_interaction_exact.py. Existing 2:1 fifth-order catalyst is not 3:2; single-carrier-shift linear Floquet classes exclude direct conversion of the other 3:2 carrier. Exact abstract resonant Hamiltonian, mirror/conjugation signed exchange, forced loss ledger and passive witness exclusion written. No physical interaction coefficient, directional flux, restored positive net result or operating design inferred. Source-written only.

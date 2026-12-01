@@ -90,6 +90,8 @@
     "quantitative_consumer": "scripts/solar_earth_quantitative_feasibility_atlas.py",
     "common_source_comparison": "scripts/solar_earth_common_source_comparison.py",
     "observation_certificate": "scripts/solar_earth_observation_certificate.py",
-    "evidence": "Artifacts/smith-filsinger/solar_earth_observational_evidence_20261201.json"
+    "evidence": "Artifacts/smith-filsinger/solar_earth_observational_evidence_20261201.json",
+    "three_two_interaction": "scripts/solar_earth_three_two_interaction_exact.py",
+    "three_two_status": "EXACT_ABSTRACT_INTERACTION_AND_FLOQUET_SELECTION_SOURCE_WRITTEN"
   }
 }
