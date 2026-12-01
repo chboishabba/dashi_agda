@@ -69,5 +69,23 @@ function gramChartProgram(runTests=true){
   for(let k=0;k<6561;k++){let a=k,c=[];for(let j=0;j<8;j++){c.push(BigInt(a%3-1));a=Math.floor(a/3)}let y=e8Target(c);ck(targetMember(y));let z=targetRead(y);ck(z.every((v,j)=>v===c.reduce((s,x,i)=>s+x*Z[i][j],0n)));let q=0n;for(let i=0;i<8;i++)for(let j=0;j<8;j++)q+=c[i]*BigInt(C[i][j])*c[j];ck(y.reduce((s,v)=>s+v*v,0n)===4n*q)}
   return {checks,fixtures,refusals,e8Vectors:6561,scope:"signed-permuted direct sums of Z, A, D, E Cartan blocks",detSimpleRoots:det(R).toString(),detTargetChart:det(Z).toString()}
 }
-if(require.main===module) console.log(JSON.stringify(gramChartProgram()));
-module.exports=()=>gramChartProgram(false);
+function unitDirections(G,bs,verify){
+  if(!verify(G,bs))return null;
+  return bs.filter(b=>b.kind==="Z").map(b=>({index:b.order[0],sign:b.signs[0]}));
+}
+function checkUnitEndpoint(){
+  // Independent exact referee for small, positive Cartan block controls.
+  // Verifier here checks a literal partition against the actual block entries.
+  let checks=0, vectors=0; const ck=x=>{if(!x)throw Error("unit endpoint");checks++};
+  const cases=[
+    {G:[[1]],bs:[{kind:"Z",order:[0],signs:[1]}]},
+    {G:[[2,-1],[-1,2]],bs:[{kind:"A",order:[0,1],signs:[1,1]}]},
+    {G:[[2,0,1,0],[0,1,0,0],[1,0,2,0],[0,0,0,1]],bs:[{kind:"A",order:[0,2],signs:[1,-1]},{kind:"Z",order:[1],signs:[1]},{kind:"Z",order:[3],signs:[1]}]},
+    {G:[[1,0,0],[0,1,0],[0,0,2]],bs:[{kind:"Z",order:[0],signs:[1]},{kind:"Z",order:[1],signs:[1]},{kind:"A",order:[2],signs:[1]}]}
+  ];
+  function verifier(G,bs){const n=G.length;let seen=new Set();for(let b of bs){for(let i of b.order){if(seen.has(i)||i<0||i>=n)return false;seen.add(i)}}if(seen.size!==n)return false;for(let b of bs)for(let i=0;i<b.order.length;i++)for(let j=0;j<b.order.length;j++){const e=i===j?(b.kind==="Z"?1:2):Math.abs(i-j)===1?-1:0;if(b.signs[i]*b.signs[j]*G[b.order[i]][b.order[j]]!==e)return false}for(let a of bs)for(let b of bs)if(a!==b)for(let i of a.order)for(let j of b.order)if(G[i][j])return false;return true}
+  for(let {G,bs} of cases){const out=unitDirections(G,bs,verifier);ck(out!==null);const expected=new Set(out.map(d=>d.index));for(let k=0;k<7**G.length;k++){let a=k,x=[];for(let i=0;i<G.length;i++){x.push(a%7-3);a=Math.floor(a/7)}let q=0;for(let i=0;i<x.length;i++)for(let j=0;j<x.length;j++)q+=x[i]*G[i][j]*x[j];let nonzero=x.map((v,i)=>v?i:-1).filter(i=>i>=0);ck((q===1)===(nonzero.length===1&&Math.abs(x[nonzero[0]])===1&&expected.has(nonzero[0])));vectors++}ck(unitDirections(G,[],verifier)===null)}
+  return {checks,vectors};
+}
+if(require.main===module) console.log(JSON.stringify({...gramChartProgram(),unitEndpoint:checkUnitEndpoint()}));
+module.exports=()=>{const p=gramChartProgram(false);return {...p,unitDirections:(G,bs)=>unitDirections(G,bs,p.verify)}};
