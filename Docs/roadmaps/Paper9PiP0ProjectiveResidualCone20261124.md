@@ -2344,3 +2344,25 @@ kills remaining compiler/time/producer workers on timeout or exit;
 standalone producer has its own group. Hard kill can leave private
 stages; no adversarial concurrent filesystem or power-loss guarantee.
 Native binary and these controls not executed. No CI or speed claim.
+
+
+### COMP6o — shared valuation/parallel proof-producing source (SOURCE ONLY)
+
+Recovered donor check_pi_hyperfabric_split.cpp at 84a569041bb4097612a19a42b5aa08a0a001655a,
+blob af4d571b34b3dcdf3718f51e09fb089fae97acec. Extracted its literal
+Atlas, prime intersection, signed in-place merge and ordered parallel
+midpoint walker into pi_p0_valuation_midpoint.hpp; benchmark and
+certificate adapter consume SAME owner. New optional trace sink emits
+actual cancellation factor at each join; asynchronous child streams
+private, concatenate left/right then parent, identical canonical
+postorder. No parallel matrix multiplication reordering. Added
+valuation1, valuation4, gcd4 and valuation4_adaptive modes. Adaptive
+retains whole root on guard-only retries, rebuilds on series extension;
+no claim of partial DAG reuse for valuation mode. Private parallel
+trace copies and atlas cost charged in measured throughput. Default
+9 modes x 4 precisions x 3 reps + 6 stress jobs = 114 jobs. Fingerprint
+includes shared header and -pthread. Matched nonadaptive mode
+manifest member hashes must agree; adaptive independent replay/hash
+only. Original pinned GMP unchanged. Prior donor performance belongs
+to its prior blob; new shared header/trace modes uncompiled/unrun.
+No CI/kernel or speed claim. Retain donor attribution.

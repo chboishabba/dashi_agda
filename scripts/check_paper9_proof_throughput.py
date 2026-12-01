@@ -23,20 +23,21 @@ def main():
         p.error("unsupported campaign configuration")
     start=monotonic(); scripts=ROOT/"scripts"
     names=list(MODES)
+    flags=[*FLAGS,"-pthread"]
     deps=["paper9_gmp_native_certificate.cpp","paper9_gmp_proof_bundle.py",
         "paper9_native_receipt_to_agda.py","check_paper9_gmp_certificate_receipt.py",
         "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
         "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",
         "check_pi_p0_consolidated_acceptance.py",Path(__file__).name]
-    header=dict(schema="paper9-proof-throughput-v1",manifest=fingerprint([scripts/n for n in deps]),
+    header=dict(schema="paper9-proof-throughput-v2",manifest=fingerprint([scripts/n for n in deps]),
         host=dict(system=platform.platform(),machine=platform.machine(),compiler=capture(["g++","--version"]),
                   cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),"unknown"),
                   gmp=capture(["pkg-config","--modversion","gmp"]),openssl=capture(["pkg-config","--modversion","openssl"])),
-        digits=a.digits,reps=a.reps,modes=names,bundles=str(a.bundles.resolve()),flags=FLAGS,link=LINK,kernel_checked=False)
+        digits=a.digits,reps=a.reps,modes=names,bundles=str(a.bundles.resolve()),flags=flags,link=LINK,kernel_checked=False)
     state=json.loads(a.checkpoint.read_text()) if a.checkpoint.exists() else dict(header=header,jobs={})
     if state["header"]!=header: raise ValueError("checkpoint mismatch")
     jobs=[("normal",d,i,m) for d in a.digits for i in range(a.reps) for m in names[i%len(names):]+names[:i%len(names)]]
-    jobs += [(case,10000,0,m) for case in ("guard","series") for m in ("dag","adaptive")]
+    jobs += [(case,10000,0,m) for case in ("guard","series") for m in ("dag","adaptive","valuation4_adaptive")]
     def key(j): return ":".join(map(str,j))
     if set(state["jobs"])-{key(j) for j in jobs}: raise ValueError("unknown checkpoint job")
     def run(args):
@@ -64,7 +65,7 @@ def main():
         if len(rows)!=1: raise ValueError("trace counters")
         counter=dict(t.split("=",1) for t in rows[0].split()[1:])
         if case!="normal" and int(counter["attempts"])<2: raise ValueError("stress did not retry")
-        if m=="adaptive":
+        if m in ("adaptive","valuation4_adaptive"):
             repair=[l for l in r["stdout"].splitlines() if l.startswith("REPAIR_SUMMARY ")]
             if len(repair)!=1: raise ValueError("repair counters")
             rr={k:int(v) for k,v in (t.split("=",1) for t in repair[0].split()[1:])}
@@ -72,9 +73,21 @@ def main():
             if case=="guard" and rr["root_repairs"]<1: raise ValueError("guard-only control")
             if case=="series" and rr["series_repairs"]<1: raise ValueError("series extension control")
         if verify(a.bundles/r["bundle"],replay=False)!=manifest: raise ValueError("persisted bundle mismatch")
+    # Matched schedules must have literal identical source factors,
+    # not just the same certified decimal output. Adaptive schedules
+    # are allowed different cutoff/bit coordinates.
+    def matched(j,r):
+        case,d,i,m=j
+        if case!="normal" or m in ("adaptive","valuation4_adaptive"): return
+        for other in names:
+            if other in ("adaptive","valuation4_adaptive"): continue
+            prior=state["jobs"].get(key((case,d,i,other)))
+            if prior and prior["status"]=="pass" and prior["row"]["manifest"]["files"]!=r["manifest"]["files"]:
+                raise ValueError("matched source trace mismatch "+other)
     for j in jobs:
         row=state["jobs"].get(key(j))
-        if row and row["status"]=="pass": validate(j,row["row"])
+        if row and row["status"]=="pass":
+            validate(j,row["row"]);matched(j,row["row"])
     done=0
     with tempfile.TemporaryDirectory(prefix="paper9-proof-campaign-") as td:
         binaries={}
@@ -85,12 +98,12 @@ def main():
                 if case not in binaries:
                     exe=Path(td)/case
                     extra={"normal":[],"guard":["-DPAPER9_TEST_GUARD_BITS=-32"],"series":["-DPAPER9_TEST_SERIES_SHORT=64"]}[case]
-                    run(["g++",*FLAGS,*extra,str(scripts/deps[0]),*LINK,"-o",str(exe)])
+                    run(["g++",*flags,*extra,str(scripts/deps[0]),*LINK,"-o",str(exe)])
                     binaries[case]=exe
                 remaining=a.budget-(monotonic()-start)
                 result=run(["python3",str(scripts/deps[1]),"--binary",str(binaries[case]),"--root",str(a.bundles.resolve()),
                             "--depths","0","16",str(d),"--mode",m,"--timeout",str(max(0.01,remaining))])
-                row=json.loads(result.stdout);validate(j,row)
+                row=json.loads(result.stdout);validate(j,row);matched(j,row)
                 state["jobs"][k]=dict(status="pass",row=row)
             except subprocess.TimeoutExpired:
                 print("TIMEOUT",k,"earlier receipts preserved",flush=True);break

@@ -13,6 +13,7 @@
 #include <array>
 #include "pi_p0_certified_prefix_batch.hpp"
 #include "pi_p0_affine_edge_retry.hpp"
+#include "pi_p0_valuation_midpoint.hpp"
 
 static void require(bool b, const char* msg) {
  if (!b) throw std::runtime_error(msg);
@@ -207,13 +208,19 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
 int main(int argc,char** argv) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
-  const bool adaptive=!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-adaptive";
-  const bool dag=adaptive||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-dag");
-  const bool reduced=dag||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced");
+  const std::string mode=(!batch&&argc==5)?argv[4]:"";
+  const bool valuation1=mode=="--compact-trace-valuation1";
+  const bool valuation4=mode=="--compact-trace-valuation4";
+  const bool valuationAdaptive=mode=="--compact-trace-valuation4-adaptive";
+  const bool gcd4=mode=="--compact-trace-gcd4";
+  const bool parallelMode=valuation1||valuation4||valuationAdaptive||gcd4;
+  const bool adaptive=valuationAdaptive||mode=="--compact-trace-fused-adaptive";
+  const bool dag=mode=="--compact-trace-fused-adaptive"||mode=="--compact-trace-fused-dag";
+  const bool reduced=parallelMode||dag||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced");
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -269,6 +276,13 @@ int main(int argc,char** argv) {
      scheduledMerges+=n-1;
      a=prefixDAG->walk(0,n,nextRoot,*reducedStage);
      require(prefixDAG->computedMerges+prefixDAG->reusedMerges==scheduledMerges,"DAG merge accounting");
+    }else if(parallelMode){
+     // The donor atlas is immutable across concurrent subtree evaluation.
+     // Same literal midpoint tree and positive projective factors.
+     std::optional<paper9_valuation::Atlas> atlas;
+     if(!gcd4)atlas.emplace(6*n);
+     a=paper9_valuation::walk(0,n,atlas?&*atlas:nullptr,
+       valuation1?1:4,true,&*reducedStage,writeFactor).x;
     }else a=traceSplit(0,n,2,*reducedStage,true,true);
     require(bool(*reducedStage),"staged reduced trace write failed");
     ++traceTraversals;
@@ -342,7 +356,7 @@ int main(int argc,char** argv) {
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
-    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission"))))
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission")))))
       <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
       <<" source_traversals="<<(fused?traceTraversals:attempts+traceTraversals)
       <<" discarded_traces="<<discardedTraces<<"\n";

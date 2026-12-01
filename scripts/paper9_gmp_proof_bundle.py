@@ -21,7 +21,9 @@ import paper9_native_receipt_to_agda as bridge
 
 MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
          "reduced":"--compact-trace-fused-reduced", "dag":"--compact-trace-fused-dag",
-         "adaptive":"--compact-trace-fused-adaptive"}
+         "adaptive":"--compact-trace-fused-adaptive",
+         "valuation1":"--compact-trace-valuation1","valuation4":"--compact-trace-valuation4",
+         "valuation4_adaptive":"--compact-trace-valuation4-adaptive","gcd4":"--compact-trace-gcd4"}
 
 def digest(path):
     h=hashlib.sha256()
