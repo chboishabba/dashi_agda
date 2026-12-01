@@ -85,6 +85,8 @@ carryTransport B lo mid hi pl ph lo' mid0 mid' c0 c1 c2 e0 e1 e2 =
       refl B lo' mid' c2 hi c1)))))
 
 -- Ordered merge itself remains the original owner.
+orderedAssociative : (l r c : Split.SplitNode) →
+  Split.merge (Split.merge l r) c ≡ Split.merge l (Split.merge r c)
 orderedAssociative = Split.mergeAssociative
 
 -- Remaining backend welds: actual SPIR-V instruction interpretation,
