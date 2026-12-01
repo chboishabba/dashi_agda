@@ -182,3 +182,8 @@ import DASHI.ComputerScience.HyperfabricCryptidsAggregateAuthorityExact as Crypt
 
 module PNFCryptidsAggregate where
   open CryptidsAggregate public
+
+import DASHI.Arithmetic.GoldbachSignedCRTMomentDebtExact as GoldbachMomentDebt
+
+module PNFGoldbachMomentDebt where
+  open GoldbachMomentDebt public

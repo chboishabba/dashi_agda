@@ -1,0 +1,65 @@
+{
+  "status": "finite_JS_mirror",
+  "kernelAccepted": false,
+  "universalConjectureProved": false,
+  "rows": [
+    {
+      "wheelAxes": 0,
+      "stages": 2047,
+      "lower1": 38,
+      "lower3": 581,
+      "new1": 8,
+      "new3": 17,
+      "exact3": 103,
+      "unresolved": 1466,
+      "zeroLower": 1466,
+      "visits": 3771911,
+      "totalDebt": 252697
+    },
+    {
+      "wheelAxes": 1,
+      "stages": 2047,
+      "lower1": 183,
+      "lower3": 2020,
+      "new1": 14,
+      "new3": 47,
+      "exact3": 292,
+      "unresolved": 27,
+      "zeroLower": 27,
+      "visits": 2060000,
+      "totalDebt": 36293
+    },
+    {
+      "wheelAxes": 2,
+      "stages": 2047,
+      "lower1": 668,
+      "lower3": 2047,
+      "new1": 28,
+      "new3": 47,
+      "exact3": 716,
+      "unresolved": 0,
+      "zeroLower": 0,
+      "visits": 1501046,
+      "totalDebt": 7280
+    },
+    {
+      "wheelAxes": 3,
+      "stages": 2047,
+      "lower1": 1830,
+      "lower3": 2047,
+      "new1": 46,
+      "new3": 47,
+      "exact3": 1281,
+      "unresolved": 0,
+      "zeroLower": 0,
+      "visits": 806373,
+      "totalDebt": 1342
+    }
+  ],
+  "pointChecks": 65,
+  "marginalControl": {
+    "sameSize": 2,
+    "disjoint": 0,
+    "paired": 2
+  }
+}
