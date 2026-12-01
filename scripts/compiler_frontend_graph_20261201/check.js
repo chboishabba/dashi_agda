@@ -11,6 +11,15 @@ try{
   assert.equal(a.evaluate(h,[x,y]).value,ref[n++]);
  }
  assert.equal(n,ref.length);
+ const place=i=>({base:i,proj:[]}),copy=i=>({tag:"copy",place:place(i)});
+ const assign=(i,l,r)=>({tag:"assign",place:place(i),rv:{tag:"binary",op:"add",left:copy(l),right:copy(r)}});
+ const body={name:"double_sum",args:2,locals:["u8","u8","u8","u8"],blocks:[{stmts:[assign(3,1,2),assign(0,3,3)],terminator:{tag:"ret"}}]};
+ const bg=a.blaze(body);let blazeChecks=0;
+ for(let x=0;x<256;x++)for(let y=0;y<256;y++){assert.equal(a.evaluate(bg,[x,y]).value,(2*(x+y))&255);++blazeChecks}
+ assert.throws(()=>a.llvm(ir.replace("add i8","add nsw i8"),"shared"));
+ assert.throws(()=>a.blaze({...body,blocks:[{stmts:[],terminator:{tag:"ret"}}]}));
+ // The committed frontend's expected wire for the Clang 17 fixture.
+ assert.deepEqual(Array.from(a.wire(g)),[0,0,0,90,170,42,142,169,246,229,211,169,83,162,83,128]);
  fs.writeFileSync(tmp+"/graph.bin",a.wire(g));
  const native=path.resolve(__dirname,"../../fracdash-impl/native");
  run("g++",["-std=c++20","-O2","-Wall","-Wextra","-Werror",native+"/hf_run.cpp","-o",tmp+"/hf"]);
@@ -26,5 +35,5 @@ try{
  assert.equal(exec("point","graph",ck,String(end.microclock)).microclock,end.microclock);
  fs.appendFileSync(ck," junk");
  assert.throws(()=>exec("verify","graph",ck));
- console.log(JSON.stringify({individual_native_comparisons:n,checkpoint:end,negative:"appended junk refused"}));
+ console.log(JSON.stringify({individual_native_comparisons:n,blaze_ast_comparisons:blazeChecks,checkpoint:end,negative:"appended junk refused"}));
 }finally{fs.rmSync(tmp,{recursive:true,force:true});}
