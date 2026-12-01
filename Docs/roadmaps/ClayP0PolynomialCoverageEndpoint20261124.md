@@ -1,4 +1,8 @@
 
+## Live Section85 R1 periodic ordered-clock gain endpoint attempt — 2026-12-01
+
+[Exact guard interval acceleration, first-gain ray discovery, global/local obstruction](PNPSection85PeriodicClockGainEndpoint20261201.md). #1560 0be5abab donor; 600 literal source controls,7344 micro reopens,1651 independent breakpoint checks; horizon-free 532 halts/64 certified infinite/4 UNKNOWN. First gain at 3^1024+1 discovered with four trace records, compact source recipe only. Unconditional restricted-ray halting reduction and conditional P=NP global localization, no universal deadline or same-object closure. All thirteen principal contracts OPEN. JS executed; no native/CI.
+
 ## Live Section84 native clock and ordered FRACTRAN transport — 2026-12-01
 
 [Native same-source tape bridge and staged CM2/FRACTRAN micro/macro clock](PNPSection84NativeClockFractranTransport20261201.md). #1560 8c8e9b7c donor, 2400 original inputs/10318 guarded and native edges, N4096 8195 source steps/139444 logical native work. 18432 CM2 boundary comparisons, 13824 macros/27648 numeric first-match micros, self-jump and zero guards, huge balanced exponent and pending dispatch receipts. Exact two-micro clock theorem on reachable source states, no physical bit-clock or universal resource promotion. JS executed, no native or CI. All thirteen contracts OPEN.
