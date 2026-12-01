@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+// Independent BigInt reference/edge mirror, not an Agda kernel run.
+function check(){
+  const assert=(v,m)=>{if(!v)throw Error(m)};
+  const same=(a,b)=>a===null||b===null?a===b:a.every((x,i)=>x===b[i]);
+  const fetch=(p,q)=>p[q]??["stop"];
+  function ref(p,s){if(s===null)return null;let [pc,a,b]=s,[op,y,z]=fetch(p,pc);switch(op){case"incA":return[y,a+1n,b];case"incB":return[y,a,b+1n];case"jump":return[y,a,b];case"decA":return a===0n?[z,a,b]:[y,a-1n,b];case"decB":return b===0n?[z,a,b]:[y,a,b-1n];case"stop":return null;default:throw Error(op)}}
+  function compile([op,y,z]){switch(op){case"incA":return[["growA",y]];case"incB":return[["growB",y]];case"jump":return[["move",y]];case"decA":return[["takeA",y],["emptyA",z]];case"decB":return[["takeB",y],["emptyB",z]];case"stop":return[];default:throw Error(op)}}
+  function edge([op,q],[pc,a,b]){switch(op){case"growA":return[q,a+1n,b];case"growB":return[q,a,b+1n];case"move":return[q,a,b];case"takeA":return a===0n?null:[q,a-1n,b];case"takeB":return b===0n?null:[q,a,b-1n];case"emptyA":return a===0n?[q,a,b]:null;case"emptyB":return b===0n?[q,a,b]:null;default:throw Error(op)}}
+  function native(p,s){if(s===null)return null;for(const e of compile(fetch(p,s[0]))){const t=edge(e,s);if(t!==null)return t}return null}
+  const inst=[["stop"]];for(let i=0;i<3;i++){for(const op of ["incA","incB","jump"])inst.push([op,i]);for(let j=0;j<3;j++)for(const op of ["decA","decB"])inst.push([op,i,j])}
+  let configurations=0,halted=0,programs=0;
+  for(const i of inst)for(const j of inst){const p=[i,j];programs++;for(let q=0;q<3;q++)for(let a=0n;a<8n;a++)for(let b=0n;b<8n;b++){const s=[q,a,b],r=ref(p,s),t=native(p,s);assert(same(r,t),"step mismatch");configurations++;if(t===null)halted++}}
+  const cases=[{name:"growth",p:[["incA",0]],s:[0,0n,0n],n:10000,expect:[0,10000n,0n]},{name:"loop",p:[["jump",0]],s:[0,0n,0n],n:10000,expect:[0,0n,0n]},{name:"transfer",p:[["decA",1,2],["incB",0],["stop"]],s:[0,64n,0n],n:130,expect:null},{name:"stop",p:[["stop"]],s:[0,0n,0n],n:32,expect:null}];
+  let historySteps=0,prefixChecks=0;const histories=[];
+  for(const c of cases){let a=c.s,b=c.s,previous=[a],history=[a];for(let t=1;t<=c.n;t++){a=ref(c.p,a);b=native(c.p,b);assert(same(a,b),"history mismatch");history.push(b);historySteps++;if(t<=64||t===c.n){assert(history.slice(0,-1).length===t,"projection length");assert(same(history[t-1],previous[previous.length-1]),"prefix endpoint");prefixChecks++}previous=history.slice();}assert(same(a,c.expect),"terminal mismatch");histories.push({name:c.name,steps:c.n,endpoint:a===null?null:a.map(String)})}
+  const wide=3n**256n;assert(same(native([["decA",1,2]],[0,wide,0n]),[1,wide-1n,0n]),"large counter");assert(same(native([["decA",1,2]],[0,0n,0n]),[2,0n,0n]),"zero guard");
+  return {programs,configurations,halted,historySteps,prefixChecks,largeCounterChecks:2,histories}
+}
+console.log(JSON.stringify(check(), null, 2));
