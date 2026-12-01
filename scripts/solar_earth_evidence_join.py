@@ -80,8 +80,46 @@ def steelmen():
                    'selected frequency','load class','current and resource constraints'),
         physical_useful_bound=b['bound'],physical_admission=False)
 
+RESIDUAL_PIN={
+    "solar_finite_aperture_receipt_20261125.json": "8359d496e77c79bf057126a4c5518809039b174b",
+    "solar_aperture_current_budget_receipt_20261125.json": "0e209aa0603f46bec1a627b9702af1a23b5b7672",
+    "solar_finite_return_refinement_receipt_20261125.json": "c6135d949d21911ca668d59f64f1df705b902cd8",
+    "solar_si_covariance_receipt_20261126.json": "44d7508f74010144217aa82077d1cf5df48b7e88",
+    "solar_si_material_receipt_20261126.json": "b862d14ea5c6a2ff9ee961f6e794900e9f3d4116",
+    "solar_earth_whole_system_steelmen_20261201.json": "a288de24283045ca6449581bc4acb7b7c0832a6e"
+}
+
+def residuals():
+    """Reconcile prior matched normalized outputs. Ceiling gap is not
+    dissipated heat; no physical efficiency, source scaling or design."""
+    vals=[]
+    for name,sha in RESIDUAL_PIN.items():
+        raw=(ROOT/name).read_bytes()
+        if hashlib.sha1(('blob %d\0'%len(raw)).encode()+raw).hexdigest()!=sha:
+            raise ValueError('residual receipt identity mismatch')
+        vals.append(json.loads(raw,parse_float=F))
+    f,a,r,s,m,st=vals
+    def partition(x):
+        full,restricted,load,useful=(x[k] for k in ('full','restricted_ideal','load','useful'))
+        if not full>=restricted>=load>=useful>=0:
+            raise ValueError('non-nested receipt values')
+        gaps=(full-restricted,restricted-load,load-useful)
+        assert sum(gaps)+useful==full
+        return dict(full=full,restricted=restricted,load=load,useful=useful,
+                    subspace_gap=gaps[0],termination_gap=gaps[1],internal_nonuseful=gaps[2],
+                    restricted_over_full=restricted/full if full else None,
+                    load_over_restricted=load/restricted if restricted else None,
+                    useful_over_load=useful/load if load else None)
+    selected=partition(f['selected_1m2_TE_x_5mHz'])
+    return dict(selected=selected,other=[partition(x) for x in f['selected_square_TE_x_7_83']],
+                combined_feasible=a['combined_budget']['feasible'],
+                combined_cases=a['combined_budget']['budget_cases'],
+                physical_useful_upper=None,physical_admission=False)
+
 def fixture():
-    r=reconcile();s=steelmen()
+    r=reconcile();s=steelmen();d=residuals()
+    assert d['selected']['load_over_restricted']<F(1,10**12)
+    assert d['combined_feasible']==250 and d['combined_cases']==576
     assert s['reported_ratio']>10**4 and s['comparison']=='NOT_LIKE_FOR_LIKE'
     assert s['physical_useful_bound']['useful_upper_J'] is None
     assert r['rows']==3087 and r['records']==208
@@ -90,4 +128,4 @@ def fixture():
     print('PASS digest-bound receipt joins and conditional reported-cost comparison',flush=True)
 
 if __name__=='__main__':
-    print(json.dumps(dict(evidence=reconcile(),steelmen=steelmen()),default=str,indent=2))
+    print(json.dumps(dict(evidence=reconcile(),steelmen=steelmen(),residuals=residuals()),default=str,indent=2))

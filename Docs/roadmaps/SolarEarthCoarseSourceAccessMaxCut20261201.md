@@ -78,3 +78,7 @@ User clarification supersedes earlier collector-first interpretation. See [Solar
 ### Coarse steelman decision supersedes independent inverse sweeps
 
 See SolarEarthQuantitativeFeasibilityAtlas20261201.md §23. Planar and SI outputs cannot be attributed by their reported ratio: shared reference admittance but different source support/covariance, constitutive operators, load and resource classes. Existing source_geometry exact projection residual applies only on same metric and source. Before any fine refinement, use historical passive field observations and common boundary evidence; no operational parameters or physical net inferred.
+
+### Recovered same-model discrepancy
+
+Atlas §24: use existing finite-aperture receipt instead of comparing unmatched planar/spherical output ratios. Exact decimal decomposition of reported full, restricted, circuit input and useful values; dominant multiplicative gap is restricted ideal to native circuit input, not a proven causal attribution. Prior current-budget feasibility and normalization limitations retained. No hardware design or physical output inferred.

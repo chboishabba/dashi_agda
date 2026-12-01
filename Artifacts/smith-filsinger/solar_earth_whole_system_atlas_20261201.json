@@ -1,5 +1,5 @@
 {
-  "status": "FOUR_COARSE_STEELMEN_AND_MODEL_NORMALIZATION_AUDIT",
+  "status": "COARSE_STEELMAN_MATCHED_MODEL_RESIDUALS_RECOVERED",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "four coarse steelmen; shared reference admittance but distinct model source and load contracts; physical terminal bound unidentified",
+    "scope": "prior matched normalized work ceilings and native circuit work separated; no physical output or complete planar/spherical attribution",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
@@ -104,6 +104,7 @@
     "evidence_join_consumer": "scripts/solar_earth_evidence_join.py",
     "event_observation_join": "scripts/solar_earth_event_observation_join.py",
     "physical_boundary_decision": "Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json",
-    "steelmen": "Artifacts/smith-filsinger/solar_earth_whole_system_steelmen_20261201.json"
+    "steelmen": "Artifacts/smith-filsinger/solar_earth_whole_system_steelmen_20261201.json",
+    "steelman_residuals": "Artifacts/smith-filsinger/solar_earth_steelman_residuals_20261201.json"
   }
 }
