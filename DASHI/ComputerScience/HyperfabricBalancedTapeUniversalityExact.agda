@@ -235,6 +235,14 @@ module Simulation (p : SourceProgram) where
   haltsBackward : ∀ {seed} → N.Halts (encode {p} seed) → S.Halts seed
   haltsBackward {seed} (n , eq) = n , trans (sym (allDecoded seed n)) (cong (E.mapMaybe (decode p)) eq)
 
+  divergesForward : ∀ {seed} → S.Diverges seed → N.Diverges (encode {p} seed)
+  divergesForward {seed} live n with live n
+  ... | s , eq = encode {p} s , trans (allTime seed n) (cong (E.mapMaybe (encode {p})) eq)
+
+  divergesBackward : ∀ {seed} → N.Diverges (encode {p} seed) → S.Diverges seed
+  divergesBackward {seed} live n with live n
+  ... | s , eq = decode p s , trans (sym (allDecoded seed n)) (cong (E.mapMaybe (decode p)) eq)
+
   -- Preserve the last active configuration, hence output, rather than
   -- confuse the subsequent nothing marker with the terminal tape.
   SourceReturns : Source p → Source p → Set
@@ -268,3 +276,31 @@ input p (a ∷ as) = TM.standard-configuration [] zero a as
 
 nativeInput : (p : SourceProgram) → List T.Trit → Config
 nativeInput p word = encode {p} (input p word)
+
+-- Explicit universal simulator interface. The quantification is over every
+-- literal finite transition table, every finite input and every observation
+-- clock, not an assumed universal source theorem or total halt decider.
+record FiniteTableSimulation : Set₁ where
+  field
+    compiler : SourceProgram → NativeProgram
+    seed : (p : SourceProgram) → List T.Trit → Config
+    compilerExact : (p : SourceProgram) → compiler p ≡ compile p
+    seedExact : (p : SourceProgram) (word : List T.Trit) →
+      seed p word ≡ encode {p} (input p word)
+    pointwise : (p : SourceProgram) (word : List T.Trit) (n : Nat) →
+      E.mapMaybe (decode p)
+        (Simulation.N.at p (seed p word) n) ≡ Simulation.S.at p (input p word) n
+    outputForward : (p : SourceProgram) (word : List T.Trit) (final : Source p) →
+      Simulation.SourceReturns p (input p word) final →
+      Simulation.NativeReturns p (seed p word) (encode {p} final)
+    outputBackward : (p : SourceProgram) (word : List T.Trit) (final : Source p) →
+      Simulation.NativeReturns p (seed p word) (encode {p} final) →
+      Simulation.SourceReturns p (input p word) final
+
+canonicalFiniteTableSimulation : FiniteTableSimulation
+canonicalFiniteTableSimulation = record
+  { compiler = compile ; seed = nativeInput
+  ; compilerExact = λ p → refl ; seedExact = λ p w → refl
+  ; pointwise = λ p w n → Simulation.allDecoded p (input p w) n
+  ; outputForward = λ p w final → Simulation.returnsForward p (input p w) final
+  ; outputBackward = λ p w final → Simulation.returnsBackward p (input p w) final }
