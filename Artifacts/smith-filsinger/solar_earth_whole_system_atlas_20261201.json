@@ -1,5 +1,5 @@
 {
-  "status": "OBSERVATIONAL_EVENT_AND_PARTIAL_COVARIANCE_CERTIFICATE_SOURCE_WRITTEN",
+  "status": "WHOLE_SYSTEM_EVIDENCE_RECONCILED_AND_JOINT_DECISION_GATE_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "abstract exact same-exterior work forms, covariance and passive dominance; source-grounded atlas sensitivity only; physical joint state, cost and return not identified",
+    "scope": "prior radar replay recovered; exact conditional comparison with missing bounds and coverage retained; physical same-source loaded net unresolved",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
@@ -97,6 +97,8 @@
     "resonance_reaction_projection": "scripts/solar_earth_resonance_reaction_projection.py",
     "resonance_moment_fibre": "scripts/solar_earth_resonance_moment_fibre.py",
     "resonance_history_audit": "scripts/solar_earth_resonance_history_audit.py",
-    "material_work_commutator": "scripts/solar_earth_material_work_commutator.py"
+    "material_work_commutator": "scripts/solar_earth_material_work_commutator.py",
+    "joint_feasibility_gate": "scripts/solar_earth_joint_feasibility_gate.py",
+    "joint_feasibility_receipt": "Artifacts/smith-filsinger/solar_earth_joint_feasibility_gate_20261201.json"
   }
 }

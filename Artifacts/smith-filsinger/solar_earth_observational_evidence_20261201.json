@@ -1,5 +1,5 @@
 {
-  "status": "PUBLISHED_EVENT_AND_ARCHIVE_METADATA_ONLY",
+  "status": "PRIOR_RADAR_REPLAY_RECOVERED_OTHER_EVENT_OBSERVATIONS_UNJOINED",
   "source_head": "19da25f093d9dc178242e7e8ee42bd7d97f1c0d6",
   "event": {
     "id": "van-hazendonk-2017-12-18-ULF",
@@ -21,7 +21,7 @@
       "url": "https://madrigal.eiscat.se/",
       "role": "Analyzed radar density, electron/ion temperatures, line-of-sight velocity; not full signed tensor or direct vector Poynting flux",
       "publication_cadence_s": 60,
-      "status": "archive cited by authors; raw event bytes not retrieved"
+      "status": "prior local original HDF5 products acquired and replayed, digest-bound receipt recovered; no raw bytes re-acquired in this cut"
     },
     {
       "id": "image",
@@ -64,7 +64,7 @@
     }
   ],
   "unpaid": [
-    "authenticated raw event records with timing and calibration",
+    "remaining co-indexed upstream and ground observations, exact event subset and uncertainty/calibration; prior radar raw-product replay already exists",
     "joint geometry/propagation map",
     "vector electromagnetic flux and covariance observation operators",
     "signed material tensor and its uncertainty",
@@ -72,5 +72,41 @@
     "independently measured control cost",
     "complete restored work ledger"
   ],
-  "physical_admission": false
+  "physical_admission": false,
+  "prior_radar_replay": {
+    "receipt": "Artifacts/smith-filsinger/solar_population_energy_radar_replay_receipt_20261126.json",
+    "blob": "7008e9ffde457f3148e351d12564ecec0fa7301c",
+    "products": {
+      "6300": {
+        "sha256": "a6a52500c3937f9beed9aa5ce941c45d08fae652fbef3174cf964a1c45b95b25",
+        "total": 275508,
+        "context": 39936
+      },
+      "6301": {
+        "sha256": "eed18b6fd8f54b780446a370a6373fbbb250db5278b43cb67e7f1fab90090eb8",
+        "total": 301844,
+        "context": 44096
+      },
+      "6302": {
+        "sha256": "344c31d5db5d661d59ec2deb4a0d6867773c1dc064bb3dc236aaf3e2f50ae5ad",
+        "total": 2341,
+        "context": 0
+      },
+      "6400": {
+        "sha256": "d62180251bf74884910831c522ada43d9bec084d3f9ca6323f67c575ee05708d",
+        "total": 55931,
+        "context": 8112
+      }
+    },
+    "quality_accepted": 7452,
+    "region_rows": 3087,
+    "records": 208,
+    "pointwise_rank": 1,
+    "pointwise_nullity": 2,
+    "context": "02:30–06:00 UTC context, not all rows restricted to publication's 03:15–05:30 event",
+    "retarded_receipt": "Artifacts/smith-filsinger/solar_retarded_current_replay_20261126.json",
+    "retarded_blob": "a7c387e4526e6b6f38ca5ae14fe667a4489a3034",
+    "retarded_tensor_checks": 24696,
+    "scope": "prior executed observation/conditional prescribed-field replay; not a full source/loaded field witness"
+  }
 }

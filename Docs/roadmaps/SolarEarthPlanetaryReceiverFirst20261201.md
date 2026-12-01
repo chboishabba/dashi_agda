@@ -180,3 +180,7 @@ See quantitative atlas §16 and scripts/solar_earth_resonance_history_audit.py. 
 ### Material/work commutation discriminator
 
 See quantitative atlas §17 and scripts/solar_earth_material_work_commutator.py. Exact abstract equal-endpoint unequal-work counterexample; full return explicitly refused. Native field/material storage face, paired history residual and source-off null. No physical terminal access or operational excitation inference. 35 families registered, source-written.
+
+### Whole-system evidence and joint comparison (P0, supersedes resonance-only sequencing)
+
+See atlas §18, scripts/solar_earth_joint_feasibility_gate.py, Artifacts/smith-filsinger/solar_earth_joint_feasibility_gate_20261201.json. Prior original EISCAT radar replay recovered (3087 region rows, 208 records); conditional retarded replay already exists, with stiff midpoint diagnostic warning. Reuse rather than restart acquisition. W5 existing matched static passive attains all-schedule ceiling under declared constant-source chart; W0/W1 conditional exclusions retained. Explicit unknown/coverage gates on common source comparison; no promotion of separate physical receipts. Physical source, material reachability, loaded return and cost still unjoined. 36 source-written families, no new execution.
