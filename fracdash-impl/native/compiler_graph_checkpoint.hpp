@@ -51,7 +51,8 @@ inline void writeState(std::ostream& o,const G::State& s){
 inline G::State readState(Reader& r,std::size_t lanes,std::size_t controls){
     G::State s;s.pc=r.number();require(s.pc<controls,"checkpoint control");
     auto n=r.size();require(n==lanes,"checkpoint lanes");
-    while(n--)s.lanes.push_back(r.counter());return s;
+    while(n--)s.lanes.push_back(r.counter());
+    return s;
 }
 class Session {
     W::Bytes bytes_;
