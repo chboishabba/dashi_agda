@@ -135,8 +135,8 @@
         "scripts/check_tov_second_israel_shape.py",
         "scripts/check_tov_two_face_canonical_second.py"
       ],
-      "existing": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written",
-      "reverse_completion": "Verify full ADM domain/AF boundary, gauge multiplier and weak-to-smooth coupled spectrum/trace; original radial and new action separate.",
+      "existing": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations",
+      "reverse_completion": "Verify full ADM domain/AF boundary, gauge multiplier and weak-to-smooth coupled spectrum/trace; original radial and new action separate.; global ADM gauge/trace reconstruction to apply local lemma (general warp distinct).",
       "original_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
         "GHY/corner and moving graph-domain Hessian",
@@ -179,8 +179,8 @@
         "scripts/check_f8_quadratic_einstein.py",
         "scripts/check_f8_full_pair_source.py"
       ],
-      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written",
-      "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.",
+      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability",
+      "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.; separate CFL-safe original-source refinement identity, actual producer parity, homogeneous consistency and strong Weyl/causal-null.",
       "original_unpaid": [
         "original Maxwell/material source work and support",
         "fully retarded sourced Einstein metric",
@@ -202,8 +202,8 @@
         "scripts/check_f8_two_level_israel_trace_closure.py",
         "scripts/check_tov_two_face_canonical_second.py"
       ],
-      "existing": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written",
-      "reverse_completion": "Actual moving physical source, uniform curved/glancing boundary and exterior observer; TOV curved bulk Hessian donor only.",
+      "existing": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations",
+      "reverse_completion": "Actual moving physical source, uniform curved/glancing boundary and exterior observer; TOV curved bulk Hessian donor only.; global ADM gauge/trace reconstruction to apply local lemma (general warp distinct).",
       "original_unpaid": [
         "same-object physical moving source/geometry",
         "uniform curved differentiated boundary/glancing estimate",
@@ -269,8 +269,8 @@
         "scripts/check_f8_p0_original_same_clock_state.py",
         "scripts/check_f8_quadratic_einstein.py"
       ],
-      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written",
-      "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.",
+      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability",
+      "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.; separate CFL-safe original-source refinement identity, actual producer parity, homogeneous consistency and strong Weyl/causal-null.",
       "original_unpaid": [
         "original source-hash-pinned native same-time capture",
         "full scalar/vector/TT Israel constrained response",
@@ -793,6 +793,32 @@
       "actual pinned stage parity, 96 production dual and original native sidecars",
       "uniform full SSPRK3 stability and strong receiver/causal-null continuum",
       "G3/G4 integration execution/curvature; original TOV physical mode/domain; genuine causal completion and measured sources"
+    ],
+    "physical_paid": false
+  },
+  "w12_5_coupled_cfl_wall_recut": {
+    "reference_head": "54d9079bed0185c241a1fcaa55e7ffca49447ced",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      {
+        "path": "scripts/check_f8_mode3_coupled_cfl.py",
+        "blob": "ef4fe5ee98f89f26649d1cab988896c67bdc2822"
+      },
+      {
+        "path": "scripts/check_tov_wall_fuchsian_weld.py",
+        "blob": "fdf08220913f4c4e7a0eea4b3639052aa30419f0"
+      }
+    ],
+    "written": [
+      "unweighted equivalent energy and conservative coupled norm/CFL",
+      "nonautonomous RK3 product stability and exact discrete affine lift defects",
+      "fully discrete weak source-projection estimate under CFL",
+      "local three-flux regular singular branch selection"
+    ],
+    "remaining": [
+      "actual original stage parity and separate CFL-safe native refinement; homogeneous consistency and strong Weyl/causal null",
+      "TOV global ADM multiplier/domain and actual physical mode/Israel/exterior",
+      "G3/G4 adapter execution, genuine completion and measured lanes"
     ],
     "physical_paid": false
   }

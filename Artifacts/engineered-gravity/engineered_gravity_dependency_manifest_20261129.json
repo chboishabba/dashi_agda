@@ -87,7 +87,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written"
+      "constructed": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations"
     },
     "E_coherent_OCT369": {
       "owner": [
@@ -125,7 +125,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written"
+      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability"
     },
     "G_warp_junction": {
       "owner": [
@@ -146,7 +146,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written"
+      "constructed": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations"
     },
     "H_lift": {
       "owner": [
@@ -203,7 +203,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written"
+      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability"
     },
     "G3_vacuum": {
       "owner": [
@@ -1364,6 +1364,32 @@
       "physical_paid": false,
       "scope": "Source-written small actual-stage FV/weak source dual parity, not yet executed.",
       "source_equation": "J=sum_n r_n X_n=<g,s> for zero initial state"
+    },
+    "w12_5_mode3_coupled_cfl": {
+      "lanes": [
+        "F_EM_GW",
+        "J_F8"
+      ],
+      "source_owner": "scripts/ksw668_f8_tt_multipole.py",
+      "source_git_blob_sha1": "28f114fa2fd364a8569f04a7e2ace15e45ffe980",
+      "checker": "scripts/check_f8_mode3_coupled_cfl.py",
+      "checker_git_blob_sha1": "ef4fe5ee98f89f26649d1cab988896c67bdc2822",
+      "physical_paid": false,
+      "scope": "Written nonautonomous fully discrete stability and source-lift projection estimate under stricter coupled CFL; exact algebra and finite matrix diagnostics, historical timestep not certified.",
+      "source_equation": "dt*(sqrt(44)/dr+8/dy+2gamma_*)<=1; gamma_*=(3/2)tmax sqrt(8)"
+    },
+    "w12_5_tov_wall_fuchsian": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_moved_material_surface_symbol.py",
+      "source_git_blob_sha1": "90c93bf2615e161d865e28de362edec3f25a7e01",
+      "checker": "scripts/check_tov_wall_fuchsian_weld.py",
+      "checker_git_blob_sha1": "fdf08220913f4c4e7a0eea4b3639052aa30419f0",
+      "physical_paid": false,
+      "scope": "Local fixed-angular analytic harmonic/material normal form and finite energy selection conditional on actual reconstructed equations; generic exact recurrence checks, no physical mode.",
+      "source_equation": "z X'=diag(0,-I_3,0,0)X+z M(z)X; P~c/z implies xi~A(0)^-1 c log z"
     }
   },
   "source_action_reconciliation": {
