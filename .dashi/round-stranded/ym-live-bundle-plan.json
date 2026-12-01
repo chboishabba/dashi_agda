@@ -140,7 +140,7 @@
           "semantic_recipient": "DASHI.Physics.YangMills.YMClayLiteralTopDownRouteSClosureExact",
           "signature_hash": "1c6803e539863dde3d5ffcffb376b93b5d0b23d41e01f2df610543b30d0ede21",
           "source": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact.continuumYM",
-          "source_line": 68
+          "source_line": null
         },
         {
           "body_hash": "dbedef8c78a4ac1cc8cc5c2cbd3d9ff2691f79c6aacde85ae4c1e96383c1a880",
@@ -153,36 +153,16 @@
           "semantic_recipient": "DASHI.Physics.YangMills.YMClayLiteralTopDownRouteSClosureExact",
           "signature_hash": "a667040d81d2461e7ff7989d1512da9b99d7f5f6ad5e82b770327c630e8202ca",
           "source": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact.literalClaySolutionFromTopDownThree",
-          "source_line": 126
+          "source_line": null
         }
       ],
       "historical_imports_to_rewire": [],
       "historical_module": "DASHI.Physics.YangMills.BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact",
       "implementation_statuses": [],
       "live_consumers": [],
-      "migration_action": "rewire-nonhistorical-consumers",
+      "migration_action": null,
       "policy": "plan-only; no declaration move, import rewrite, or deletion authorized",
-      "preferred_canonical_targets": [
-        "DASHI.Physics.YangMills.BalabanA1HistoryUniformRemainderAntiDoubleCountExact",
-        "DASHI.Physics.YangMills.BalabanCMP109A1CrossPollinatedDebtProducersExact",
-        "DASHI.Physics.YangMills.BalabanCMP109CorrectedPatchMarginCrossProverExact",
-        "DASHI.Physics.YangMills.BalabanCMP109DirectBetaSourceCutsetExact",
-        "DASHI.Physics.YangMills.BalabanCMP109DirectBetaSourceRegression",
-        "DASHI.Physics.YangMills.BalabanCMP109ReducedMarginSourceCutsetExact",
-        "DASHI.Physics.YangMills.BalabanCMP109SeagullHistorySourceRefinementExact",
-        "DASHI.Physics.YangMills.BalabanCMP109TangentialGaussianCancellationRecutExact",
-        "DASHI.Physics.YangMills.BalabanCMP109TangentialGaussianCancellationRecutValidation",
-        "DASHI.Physics.YangMills.BalabanCMP109UniformFloorSummableHistoryRefinementExact",
-        "DASHI.Physics.YangMills.BalabanYM4FiveChannelTaylorCauchyClosureValidation",
-        "DASHI.Physics.YangMills.YMClayFullPhysicalFormalismExact",
-        "DASHI.Physics.YangMills.YMClayFullPhysicalFormalismValidation",
-        "DASHI.Physics.YangMills.YMClayLevel2StressOPEMinCutExact",
-        "DASHI.Physics.YangMills.YMClayLevel2StressOPEMinCutValidation",
-        "DASHI.Physics.YangMills.YMClayOSLiteralStressRouteParetoExact",
-        "DASHI.Physics.YangMills.YMClayOSLiteralStressRouteParetoValidation",
-        "DASHI.Physics.YangMills.YangMillsPlaquetteTOEBridgeExact",
-        "DASHI.Physics.YangMills.YangMillsPlaquetteTOEBridgeValidation"
-      ],
+      "preferred_canonical_targets": [],
       "proposed_recipient": "DASHI.Physics.YangMills.YMClayLiteralTopDownRouteSClosureExact",
       "recipient_status": "semantic-recipient-confirmed",
       "semantic_actions_complete": true,
@@ -193,13 +173,7 @@
       "semantic_recipients": [
         "DASHI.Physics.YangMills.YMClayLiteralTopDownRouteSClosureExact"
       ],
-      "source_imports": [
-        "Agda.Builtin.Nat",
-        "DASHI.Physics.YangMills.CompactLieProofLevel",
-        "DASHI.Physics.YangMills.YangMillsClayLiteralTopDownConstructionExact",
-        "DASHI.Physics.YangMills.YangMillsClayProblemContractExact",
-        "DASHI.Physics.YangMills.YangMillsClayTopDownFiveTheoremClosureExact"
-      ],
+      "source_imports": [],
       "source_path": "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact.agda",
       "terminal_recipient_candidates": []
     }
@@ -234,8 +208,7 @@
         }
       ],
       "direct_importers": [
-        "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact",
-        "DASHI.Physics.YangMills.BalabanUnifiedRecoveryC3TransportExact"
+        "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact"
       ],
       "historical_imports_to_rewire": [
         "DASHI.Physics.YangMills.BalabanA2PresentCutFallbackRound120Exact",
@@ -254,10 +227,9 @@
         "DASHI.Physics.YangMills.BalabanUnifiedGeneratedActionStressScaleRound135Exact"
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact",
-      "importer_count": 2,
+      "importer_count": 1,
       "live_consumers": [
-        "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact",
-        "DASHI.Physics.YangMills.BalabanUnifiedRecoveryC3TransportExact"
+        "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact"
       ],
       "migration_action": "preserve-status-surface",
       "owner_candidate_evidence": [
@@ -514,7 +486,7 @@
         "DASHI.Physics.YangMills.BalabanFiniteRGExpectationCovarianceSameObjectRound280Exact"
       ],
       "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
-      "importer_count": 19,
+      "importer_count": 18,
       "live_consumers": [
         "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171FiniteVolumeExact",
         "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119Equation171StructuredFiniteVolumeExact",
@@ -525,7 +497,6 @@
         "DASHI.Physics.YangMills.BalabanCMP119Gate4ConstrainedMassFiniteVolumePresentationExact",
         "DASHI.Physics.YangMills.BalabanCMP119PhysicalTOperationFiniteVolumePresentationExact",
         "DASHI.Physics.YangMills.BalabanCMP119SplitPhysicalTOperationFiniteVolumePresentationExact",
-        "DASHI.Physics.YangMills.BalabanClayCanonicalBCurrentExact",
         "DASHI.Physics.YangMills.BalabanClayGate4PreferredSelectedProbabilityExact",
         "DASHI.Physics.YangMills.BalabanClayGate4ReferenceToFiniteRGProbabilityExact",
         "DASHI.Physics.YangMills.BalabanClayT5Path4FiniteProbabilitySemanticsExact",

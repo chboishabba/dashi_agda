@@ -31,10 +31,50 @@ from scripts.round_migration_consensus import apply_candidates
 from scripts.round_migration_merge_probe_receipts import merge
 from scripts.round_migration_reconcile import _external_probe_failure
 from scripts.round_migration_bundle_owner_scan import build_report as build_bundle_owner_report
+from scripts.round_migration_bundle_discovery import build_discovery
 from scripts.round_migration_lifecycle import _probe_summary
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_bundle_discovery_keeps_live_source_chain_out_of_bookkeeping(tmp_path):
+    source = tmp_path / "DASHI" / "Physics" / "YangMills"
+    source.mkdir(parents=True)
+    (source / "Round1Exact.agda").write_text(
+        "module DASHI.Physics.YangMills.Round1Exact where\n"
+        "import DASHI.Physics.YangMills.Round2Exact\n"
+        "thing : Set\nthing = Set\n",
+        encoding="utf-8",
+    )
+    (source / "Round2Exact.agda").write_text(
+        "module DASHI.Physics.YangMills.Round2Exact where\n"
+        "thing2 : Set\nthing2 = Set\n",
+        encoding="utf-8",
+    )
+    (source / "Canonical.agda").write_text(
+        "module DASHI.Physics.YangMills.Canonical where\n"
+        "import DASHI.Physics.YangMills.Round1Exact using (thing)\n",
+        encoding="utf-8",
+    )
+    ledger = {
+        "terminal_recipients": [
+            "DASHI.Physics.YangMills.Canonical"
+        ],
+        "modules": [
+            {"module": "DASHI.Physics.YangMills.Round1Exact"},
+            {"module": "DASHI.Physics.YangMills.Round2Exact"},
+        ],
+    }
+    report = build_discovery(tmp_path, ledger)
+    assert report["bundle_count"] == 1
+    bundle = report["bundles"][0]
+    assert bundle["kind"] == "live-source-bundle"
+    assert bundle["recipient_status"] == "single-terminal-route"
+    assert bundle["terminal_route_candidates"] == [
+        "DASHI.Physics.YangMills.Canonical"
+    ]
+    assert bundle["historical_module_count"] == 2
 
 
 def test_context_probe_splits_only_elaboration_failures():
@@ -998,7 +1038,7 @@ def test_real_shared_round_interfaces_are_not_unresolved_theorem_mappings():
     assert any(row["action"] == "shared-bundle-migration" for row in rows.values())
 
 
-def test_real_mapping_edges_already_classified_as_bookkeeping_are_not_probe_work():
+def test_live_source_edges_are_not_classified_as_bookkeeping():
     report = json.loads(
         (ROOT / ".dashi/round-stranded/ym-migration-reconciliation.json").read_text()
     )
@@ -1010,12 +1050,10 @@ def test_real_mapping_edges_already_classified_as_bookkeeping_are_not_probe_work
         + report["queue_counts"]["proof-cone-external"]
         >= plan["status_counts"]["unused-import-remove-or-recheck"]
     )
-    assert report["queue_counts"]["bookkeeping-context"] > 0
+    assert report["queue_counts"].get("bookkeeping-context", 0) == 0
+    assert report["action_counts"]["source-bundle-migration"] > 0
     assert report["action_counts"]["shared-bundle-migration"] == 154
-    assert not any(
-        row["action"] == "bookkeeping-context" and row["blocking_for_migration"]
-        for row in report["rows"]
-    )
+    assert not any(row["action"] == "bookkeeping-context" for row in report["rows"])
 
 
 def test_lifecycle_keeps_shared_bundle_review_distinct_from_mapping_gap():

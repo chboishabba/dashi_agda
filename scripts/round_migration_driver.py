@@ -34,6 +34,12 @@ def refresh(root: Path, regenerate_bundles: bool = False,
         "--markdown-output", str(base / "ym-consolidation-ledger.md"),
     ])
     _run(root, [
+        "scripts/round_migration_bundle_discovery.py",
+        "--repo-root", ".",
+        "--ledger", str(base / "ym-consolidation-ledger.json"),
+        "--output", str(base / "ym-historical-bundle-discovery.json"),
+    ])
+    _run(root, [
         "scripts/round_migration_delete.py",
         "--repo-root", ".",
         "--ledger", str(base / "ym-consolidation-ledger.json"),
@@ -126,6 +132,7 @@ def refresh(root: Path, regenerate_bundles: bool = False,
         "--plan", str(base / "ym-migration-plan.json"),
         "--candidates", str(base / "ym-migration-candidates.json"),
         "--bundles", str(base / "ym-live-bundle-plan.json"),
+        "--discovery", str(base / "ym-historical-bundle-discovery.json"),
         "--output", str(base / "ym-migration-reconciliation.json"),
     ])
     _run(root, [

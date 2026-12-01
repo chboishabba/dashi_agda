@@ -45,6 +45,26 @@ def _candidate_index(candidates: dict[str, Any]) -> dict[tuple[str, str], dict[s
     }
 
 
+def _discovery_index(discovery: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Index graph-discovered bundles by every historical module they contain."""
+    result: dict[str, dict[str, Any]] = {}
+    for bundle in discovery.get("bundles", []):
+        for module in bundle.get("historical_modules", []):
+            result[module] = {
+                "bundle_id": bundle.get("bundle_id"),
+                "kind": bundle.get("kind"),
+                "recipient_status": bundle.get("recipient_status"),
+                "terminal_route_candidates": bundle.get("terminal_route_candidates", []),
+                "recipient_anchor_candidates": bundle.get(
+                    "recipient_anchor_candidates", []
+                ),
+                "direct_nonhistorical_consumers": bundle.get(
+                    "direct_nonhistorical_consumers", []
+                ),
+            }
+    return result
+
+
 def _source_kind_index(repo_root: Path, ledger: dict[str, Any]) -> dict[tuple[str, str], str]:
     """Detect status surfaces and shared record interfaces from source text.
 
@@ -137,10 +157,12 @@ def build_reconciliation(
     bundles: dict[str, Any],
     audit: dict[str, Any],
     probe: dict[str, Any] | None = None,
+    discovery: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     bundle_index = _bundle_index(bundles)
     candidate_index = _candidate_index(candidates)
     source_kind_index = _source_kind_index(repo_root, ledger)
+    discovery_index = _discovery_index(discovery or {})
     historical_modules = {
         module.get("module", "") for module in ledger.get("modules", [])
     }
@@ -172,6 +194,32 @@ def build_reconciliation(
                     ),
                 })
                 continue
+            discovered = discovery_index.get(module)
+            if discovered and discovered.get("kind") == "live-source-bundle":
+                declaration_actions.append({
+                    "name": name,
+                    "class": "live-source-bundle",
+                    "bundle": discovered.get("bundle_id"),
+                    "recipient_status": discovered.get("recipient_status"),
+                    "terminal_route_candidates": discovered.get(
+                        "terminal_route_candidates", []
+                    ),
+                    "recipient_anchor_candidates": discovered.get(
+                        "recipient_anchor_candidates", []
+                    ),
+                    "migration_action": "extract-and-rewire-bundle",
+                })
+                continue
+            if discovered and discovered.get("kind") in {
+                "live-context-bundle", "live-import-bundle"
+            }:
+                declaration_actions.append({
+                    "name": name,
+                    "class": "live-context-bundle",
+                    "bundle": discovered.get("bundle_id"),
+                    "migration_action": "context-probe-before-removal",
+                })
+                continue
             candidate = candidate_index.get(key)
             if candidate and candidate.get("migration_relevance") == "live-declaration-use":
                 # The six non-bundle live uses are routing/status surfaces in
@@ -195,6 +243,14 @@ def build_reconciliation(
             action = "external-proof-cone"
         elif passing:
             action = "probe-removable-batch"
+        elif declaration_actions and any(
+            item["class"] == "live-source-bundle" for item in declaration_actions
+        ):
+            action = "source-bundle-migration"
+        elif declaration_actions and any(
+            item["class"] == "live-context-bundle" for item in declaration_actions
+        ):
+            action = "context-probe-required"
         elif (
             source_row.get("status") == "mapping-incomplete"
             and (
@@ -344,6 +400,8 @@ def build_reconciliation(
             "migration_plan": ".dashi/round-stranded/ym-migration-plan.json",
             "candidates": ".dashi/round-stranded/ym-migration-candidates.json",
             "bundles": ".dashi/round-stranded/ym-live-bundle-plan.json",
+            "discovery": ".dashi/round-stranded/ym-historical-bundle-discovery.json"
+            if discovery else None,
             "context_audit": ".dashi/round-stranded/ym-context-audit.json",
             "probe": ".dashi/round-stranded/ym-context-probe.json" if probe else None,
         },
@@ -359,6 +417,13 @@ def build_reconciliation(
             "confirmed-bundle-migration": known_bundle_count,
             "metadata-status-use": known_metadata_count,
             "shared-bundle-migration": shared_bundle_count,
+        },
+        "discovered_bundle_counts": {
+            "bundle_count": len(discovery.get("bundles", [])) if discovery else 0,
+            "kind_counts": (discovery or {}).get("kind_counts", {}),
+            "recipient_status_counts": (discovery or {}).get(
+                "recipient_status_counts", {}
+            ),
         },
         "action_counts": dict(sorted(known_action_counts.items())),
         "queue_counts": dict(sorted(queue_counts.items())),
@@ -384,6 +449,7 @@ def main() -> int:
     parser.add_argument("--plan", type=Path, default=Path(".dashi/round-stranded/ym-migration-plan.json"))
     parser.add_argument("--candidates", type=Path, default=Path(".dashi/round-stranded/ym-migration-candidates.json"))
     parser.add_argument("--bundles", type=Path, default=Path(".dashi/round-stranded/ym-live-bundle-plan.json"))
+    parser.add_argument("--discovery", type=Path, default=Path(".dashi/round-stranded/ym-historical-bundle-discovery.json"))
     parser.add_argument("--audit", type=Path, default=Path(".dashi/round-stranded/ym-context-audit.json"))
     parser.add_argument("--probe", type=Path, default=Path(".dashi/round-stranded/ym-context-probe.json"))
     parser.add_argument("--output", type=Path, default=Path(".dashi/round-stranded/ym-migration-reconciliation.json"))
@@ -397,6 +463,7 @@ def main() -> int:
         _read(root / args.bundles),
         _read(root / args.audit),
         _read(root / args.probe) if (root / args.probe).is_file() else None,
+        _read(root / args.discovery) if (root / args.discovery).is_file() else None,
     )
     output = root / args.output
     output.parent.mkdir(parents=True, exist_ok=True)

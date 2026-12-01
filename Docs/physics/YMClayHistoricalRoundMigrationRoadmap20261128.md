@@ -18,12 +18,15 @@ The historical-file count is a filesystem/reachability count, not a count of mis
 - Stale package no-live classifications retained for audit: **646**
 - Source bundles tracked: **4** (semantic recipient decisions complete)
 - Source-bearing declarations in those bundles: **6**
+- Graph-discovered historical bundles: **23**; live: **23**; source-bearing: **23**
+- Discovered bundle kinds: **{'live-source-bundle': 23}**
+- Discovered recipient routes: **{'ambiguous-terminal-route': 1, 'anchor-route-review-required': 20, 'single-terminal-route': 2}**
 - Exact terminal mappings promoted by evidence: **3**
 - Bundles still needing recipient review: **3**
-- Reconciliation actions: **{'bookkeeping-context': 455, 'confirmed-bundle-migration': 6, 'external-proof-cone': 7, 'metadata-status-use': 6, 'shared-bundle-migration': 154}**
-- Reconciliation declaration actions: **{'metadata-status-use': 101, 'shared-structural-bundle': 424, 'unresolved-semantic-mapping': 1294}**
-- Reconciliation unique declaration actions: **{'metadata-status-use': 86, 'shared-structural-bundle': 149, 'unresolved-semantic-mapping': 736}**
-- Migration queues: **{'bookkeeping-context': 455, 'mechanical-repair': 0, 'migration': 192, 'migration-ready': 0, 'proof-cone-external': 7}**
+- Reconciliation actions: **{'confirmed-bundle-migration': 6, 'external-proof-cone': 7, 'metadata-status-use': 6, 'shared-bundle-migration': 154, 'source-bundle-migration': 456}**
+- Reconciliation declaration actions: **{'live-source-bundle': 1295, 'metadata-status-use': 100, 'shared-structural-bundle': 424}**
+- Reconciliation unique declaration actions: **{'live-source-bundle': 737, 'metadata-status-use': 85, 'shared-structural-bundle': 149}**
+- Migration queues: **{'mechanical-repair': 0, 'migration': 647, 'migration-ready': 0, 'proof-cone-external': 7}**
 - Import edges guarded against blind removal: **647**
 - Blind textual-removal candidates blocked by context guards: **1**
 - Last static context-safe removal batch: **0** imports across **0** files (checkpointed)
@@ -36,16 +39,16 @@ The historical-file count is a filesystem/reachability count, not a count of mis
 - Graph-frontier deletion authorization: **false**
 - Removal guard classes: **{'probe-required': 647, 'static-context-safe': 7}**
 - Static context hazards: **{'aggregation-or-validation-surface': 14, 'exported-instances': 17, 'module-alias-scope': 645, 'no-using-clause': 654, 'opened-namespace': 1, 'public-reexports': 2}**
-- Context-evidence cache: **.dashi/round-stranded/ym-context-evidence-cache.json** (reused: **False**)
+- Context-evidence cache: **.dashi/round-stranded/ym-context-evidence-cache.json** (reused: **True**)
 - Structural preflight: **{'clean': 63, 'fix-queued': 164}**; queued diagnostics: **164**; actionable after stale-index filtering: **0**; applied machine-safe fixes: **0**
 - Deduplicated repair queue: **10** groups / **0** semantic occurrences / **0** exact edits / **164** stale diagnostics discarded
 - Canonical rewrite plan: **0** ready / **0** review-only
 - Canonical rewrite rows deferred: **654** (**{'mapping-incomplete': 653, 'unused-import-remove-or-recheck': 1}**)
 - Context-probe task plan: **227** consumers / **654** import edges
 - Context-probe receipts: **6** total / **0** passing / **6** failing; failure classes: **{'parse-error': 1, 'unknown': 4, 'unsafe-import-boundary': 1}**
-- Ledger-approved deletion candidates: **342**; quarantined this run: **342**
-- Current-source orphan candidates (package evidence reported separately): **342**
-- Closed historical-only orphan islands: **342**; open orphan islands: **0**
+- Ledger-approved deletion candidates: **0**; quarantined this run: **0**
+- Current-source orphan candidates (package evidence reported separately): **0**
+- Closed historical-only orphan islands: **0**; open orphan islands: **0**
 - External proof-cone items (nonblocking): **6**
 - Deletion authorized: **false**
 

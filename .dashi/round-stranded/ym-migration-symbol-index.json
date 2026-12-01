@@ -27761,6 +27761,8 @@
       "declarations": [
         {
           "candidate_targets": [
+            ".mcp-upload.YMClayE1OriginalSUNFiniteCylinderLawsExact",
+            ".mcp-upload.e1.DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact",
             "DASHI.Algebra.Quantum.DASHIStructuredStateCompression",
             "DASHI.Biology.BoltzmannConformationalEnsemble",
             "DASHI.Biology.Core.ContextIndexedSystem",

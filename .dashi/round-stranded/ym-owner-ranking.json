@@ -33,7 +33,7 @@
           "static_status": "reject-direct-historical-import"
         }
       ],
-      "consumer_count": 2,
+      "consumer_count": 1,
       "historical_module": "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact",
       "policy": "static ranking only; no recipient assignment or rewrite authorized",
       "recommendation": "semantic-record-compatibility-review",
@@ -108,7 +108,7 @@
           "static_status": "reject-direct-historical-import"
         }
       ],
-      "consumer_count": 19,
+      "consumer_count": 18,
       "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
       "policy": "static ranking only; no recipient assignment or rewrite authorized",
       "recommendation": "semantic-record-compatibility-review",

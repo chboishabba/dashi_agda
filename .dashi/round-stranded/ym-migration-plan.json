@@ -2,7 +2,7 @@
   "bulk_textual_removal_blocked_count": 1,
   "consumer_count": 227,
   "context_evidence_cache": ".dashi/round-stranded/ym-context-evidence-cache.json",
-  "context_evidence_cache_hit": false,
+  "context_evidence_cache_hit": true,
   "context_hazard_reason_counts": {
     "exported-instances": 17,
     "module-alias-scope": 645,

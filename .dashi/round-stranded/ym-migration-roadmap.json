@@ -122,17 +122,17 @@
     }
   ],
   "current_snapshot": {
-    "bookkeeping_context_rows": 455,
+    "bookkeeping_context_rows": 0,
     "bulk_textual_removal_blocked_count": 1,
     "candidate_live_declaration_uses": 12,
     "candidate_metadata_live_declarations": 6,
     "candidate_source_bearing_live_declarations": 6,
-    "closed_source_orphan_count": 342,
+    "closed_source_orphan_count": 0,
     "consensus_rewrite_applied_count": 12,
     "consensus_rewrite_candidate_count": 0,
     "consensus_rewrite_rolled_back_count": 0,
     "context_evidence_cache": ".dashi/round-stranded/ym-context-evidence-cache.json",
-    "context_evidence_cache_hit": false,
+    "context_evidence_cache_hit": true,
     "context_hazard_reason_counts": {
       "exported-instances": 17,
       "module-alias-scope": 645,
@@ -140,30 +140,21 @@
     },
     "current_source_plan_is_fresh": true,
     "deletion_authorized": false,
-    "deletion_candidate_count": 342,
-    "deletion_quarantined_count": 342,
+    "deletion_candidate_count": 0,
+    "deletion_quarantined_count": 0,
     "direct_historical_import_edges": 654,
-    "external_proof_cone_item_count": 6,
-    "graph_discovery_deletion_authorized": false,
-    "graph_discovery_mapping_file_used": false,
-    "graph_discovery_summary": {
-      "aggregate_edges": 22,
-      "connected_bundles": 168,
-      "declaration_edges": 623,
-      "deletion_authorized": false,
-      "exact_owner_bundles": 0,
-      "facade_edges": 0,
-      "false_recipient_pairs": 22,
-      "historical_modules_scanned": 332,
-      "inline_bundles": 7,
-      "live_historical_modules": 204,
-      "live_import_edges": 654,
-      "modules_scanned": 3285,
-      "recipient_review_rows": 110,
-      "review_bundles": 161,
-      "terminal_edges": 632,
-      "terminal_recipients": 115
+    "discovered_bundle_kind_counts": {
+      "live-source-bundle": 23
     },
+    "discovered_historical_bundles": 23,
+    "discovered_live_bundles": 23,
+    "discovered_recipient_status_counts": {
+      "ambiguous-terminal-route": 1,
+      "anchor-route-review-required": 20,
+      "single-terminal-route": 2
+    },
+    "discovered_source_bundles": 23,
+    "external_proof_cone_item_count": 6,
     "historical_files_on_disk": 332,
     "historical_modules_with_concrete_reverse_consumers_only": 128,
     "historical_modules_with_direct_nonhistorical_importers": 204,
@@ -175,7 +166,7 @@
       "applied_probe_receipts": [],
       "applied_rewrites": [],
       "applied_static_safe_removals": [],
-      "completed_at": "2026-11-29T09:02:17.107309+00:00",
+      "completed_at": "2026-12-01T05:42:42.125781+00:00",
       "deletion_authorized": false,
       "deletion_candidate_count": 0,
       "mapping_count": 3,
@@ -206,9 +197,8 @@
     "mapping_incomplete_import_edges": 653,
     "mapping_incomplete_unique_declarations": 971,
     "migration_queue_counts": {
-      "bookkeeping-context": 455,
       "mechanical-repair": 0,
-      "migration": 192,
+      "migration": 647,
       "migration-ready": 0,
       "proof-cone-external": 7
     },
@@ -236,21 +226,21 @@
     "promoted_exact_terminal_mappings": 3,
     "recipient_review_bundles": 3,
     "reconciliation_action_counts": {
-      "bookkeeping-context": 455,
       "confirmed-bundle-migration": 6,
       "external-proof-cone": 7,
       "metadata-status-use": 6,
-      "shared-bundle-migration": 154
+      "shared-bundle-migration": 154,
+      "source-bundle-migration": 456
     },
     "reconciliation_declaration_action_counts": {
-      "metadata-status-use": 101,
-      "shared-structural-bundle": 424,
-      "unresolved-semantic-mapping": 1294
+      "live-source-bundle": 1295,
+      "metadata-status-use": 100,
+      "shared-structural-bundle": 424
     },
     "reconciliation_unique_declaration_action_counts": {
-      "metadata-status-use": 86,
-      "shared-structural-bundle": 149,
-      "unresolved-semantic-mapping": 736
+      "live-source-bundle": 737,
+      "metadata-status-use": 85,
+      "shared-structural-bundle": 149
     },
     "removal_guard_counts": {
       "probe-required": 647,
@@ -274,7 +264,7 @@
     "shared_structural_declarations": 4,
     "source_bearing_declarations": 6,
     "source_bundles": 4,
-    "source_orphan_count": 342,
+    "source_orphan_count": 0,
     "static_context_reason_counts": {
       "aggregation-or-validation-surface": 14,
       "exported-instances": 17,
@@ -313,12 +303,12 @@
   },
   "generated_from": {
     "auto_receipt": ".dashi/round-stranded/ym-migration-auto-run.json",
+    "bundle_discovery": ".dashi/round-stranded/ym-historical-bundle-discovery.json",
     "bundle_owner_scan": ".dashi/round-stranded/ym-shared-bundle-owner-scan.json",
     "candidates": ".dashi/round-stranded/ym-migration-candidates.json",
     "consensus_rewrites": ".dashi/round-stranded/ym-consensus-rewrites.json",
     "deletion_plan": ".dashi/round-stranded/ym-migration-deletion-plan.json",
     "deletion_receipt": ".dashi/round-stranded/ym-migration-deletion-receipt.json",
-    "graph_discovery": ".dashi/round-stranded/ym-graph-discovery.json",
     "ledger": ".dashi/round-stranded/ym-consolidation-ledger.json",
     "live_bundle_plan": ".dashi/round-stranded/ym-live-bundle-plan.json",
     "mapping": "config/ym-round-consolidation-mapping.json",

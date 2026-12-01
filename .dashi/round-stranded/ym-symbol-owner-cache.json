@@ -348,6 +348,8 @@
       "DASHI.Physics.YangMills.YangMillsClayPinnedCMP119WilsonSquareOS2Exact"
     ],
     "Observable": [
+      ".mcp-upload.YMClayE1OriginalSUNFiniteCylinderLawsExact",
+      ".mcp-upload.e1.DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact",
       "DASHI.Algebra.Quantum.DASHIStructuredStateCompression",
       "DASHI.Biology.BoltzmannConformationalEnsemble",
       "DASHI.Biology.Core.ContextIndexedSystem",
@@ -4905,6 +4907,70 @@
   },
   "schema_version": 2,
   "source_stat_manifest": {
+    ".mcp-upload/TestParse.agda": [
+      364,
+      1796075507722207469
+    ],
+    ".mcp-upload/TestParse2.agda": [
+      359,
+      1796075547109822068
+    ],
+    ".mcp-upload/TestParse3.agda": [
+      349,
+      1796075583680463983
+    ],
+    ".mcp-upload/TestParse4.agda": [
+      326,
+      1796075660483711253
+    ],
+    ".mcp-upload/TestParse5.agda": [
+      322,
+      1796075688747434029
+    ],
+    ".mcp-upload/TestRecord.agda": [
+      96,
+      1796075615610151158
+    ],
+    ".mcp-upload/YMClayE1OriginalSUNDependentCylinderExact.agda": [
+      6740,
+      1796077255731311752
+    ],
+    ".mcp-upload/YMClayE1OriginalSUNFiniteCylinderLawsExact.agda": [
+      40981,
+      1796084912936944557
+    ],
+    ".mcp-upload/YMClayOriginalVariableWilsonCovarianceSourceExact.agda": [
+      18149,
+      1796077408666242040
+    ],
+    ".mcp-upload/YMClayOriginalWilsonFiniteTwoSourceJetExact.agda": [
+      12683,
+      1796077135920170097
+    ],
+    ".mcp-upload/YangMillsFinitePhysicalMeasureLimitExact.agda": [
+      10896,
+      1796076730847169433
+    ],
+    ".mcp-upload/e1/DASHI/Physics/YangMills/YMClayE1OriginalSUNDependentCylinderExact.agda": [
+      6740,
+      1796101795705627657
+    ],
+    ".mcp-upload/e1/DASHI/Physics/YangMills/YMClayE1OriginalSUNFiniteCylinderLawsExact.agda": [
+      40981,
+      1796101795711627598
+    ],
+    ".mcp-upload/e1/DASHI/Physics/YangMills/YMClayOriginalVariableWilsonCovarianceSourceExact.agda": [
+      18149,
+      1796101795712627588
+    ],
+    ".mcp-upload/e1/DASHI/Physics/YangMills/YMClayOriginalWilsonFiniteTwoSourceJetExact.agda": [
+      12683,
+      1796101795715627559
+    ],
+    ".mcp-upload/e1/DASHI/Physics/YangMills/YangMillsFinitePhysicalMeasureLimitExact.agda": [
+      10896,
+      1796101795717627540
+    ],
     "ActionMonotonicity.agda": [
       683,
       1774579036385826157
@@ -93637,10 +93703,6 @@
       4060,
       1788157724631736848
     ],
-    "DASHI/Physics/YangMills/BalabanA1HistoryUniformRemainderAntiDoubleCountRound101Exact.agda": [
-      3937,
-      1788016011382349790
-    ],
     "DASHI/Physics/YangMills/BalabanA1HistoryUniformTwoSidedBetaRound102Exact.agda": [
       7816,
       1794740046880707181
@@ -93653,10 +93715,6 @@
       6928,
       1792299582490040627
     ],
-    "DASHI/Physics/YangMills/BalabanA2DirectHistoryShellSumRound108Exact.agda": [
-      3346,
-      1788157724403739149
-    ],
     "DASHI/Physics/YangMills/BalabanA2LiteralSameHistoryPrefixSensitivityRound103Exact.agda": [
       6288,
       1788016011382349790
@@ -93668,10 +93726,6 @@
     "DASHI/Physics/YangMills/BalabanA2RationalSensitivityToRealContractionRound104Exact.agda": [
       7726,
       1788016011382349790
-    ],
-    "DASHI/Physics/YangMills/BalabanA2RationalShellBudgetToRealRound108Exact.agda": [
-      3684,
-      1788157724403739149
     ],
     "DASHI/Physics/YangMills/BalabanA2SharedMarkedHistoryDerivativeRound116Exact.agda": [
       6870,
@@ -93733,14 +93787,6 @@
       5405,
       1788059872820436200
     ],
-    "DASHI/Physics/YangMills/BalabanBC1PhysicalCompositeD1ReductionRound152Exact.agda": [
-      6909,
-      1788413201211332782
-    ],
-    "DASHI/Physics/YangMills/BalabanBC1PhysicalCompositeFirstVariationRound145Exact.agda": [
-      7381,
-      1788154563881543066
-    ],
     "DASHI/Physics/YangMills/BalabanBC2CompactGroupSameDensityRound119Exact.agda": [
       6084,
       1794732413918311626
@@ -93752,10 +93798,6 @@
     "DASHI/Physics/YangMills/BalabanBackgroundFieldClosure.agda": [
       13672,
       1787205475739813590
-    ],
-    "DASHI/Physics/YangMills/BalabanBackgroundHessianMetricVariationBoundaryRound105Exact.agda": [
-      3904,
-      1788016011383349779
     ],
     "DASHI/Physics/YangMills/BalabanBackgroundMinimizerSymmetryNaturalityExact.agda": [
       7818,
@@ -93840,26 +93882,6 @@
     "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Round214ActionEvaluationExact.agda": [
       4819,
       1792299582846037157
-    ],
-    "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Round214ActionEvaluationValidation.agda": [
-      781,
-      1792299582846037157
-    ],
-    "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Round214ExponentialFiniteVolumeExact.agda": [
-      7371,
-      1792299582846037157
-    ],
-    "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Round214ExponentialFiniteVolumeValidation.agda": [
-      767,
-      1792299582876036865
-    ],
-    "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Round214GeneratedActionFiniteVolumeExact.agda": [
-      7806,
-      1792299582876036865
-    ],
-    "DASHI/Physics/YangMills/BalabanBetaDrivenCMP119Round214GeneratedActionFiniteVolumeValidation.agda": [
-      787,
-      1792299582876036865
     ],
     "DASHI/Physics/YangMills/BalabanBetaDrivenDensityToCMP109116CarrierRound108Exact.agda": [
       3613,
@@ -94080,10 +94102,6 @@
     "DASHI/Physics/YangMills/BalabanCMP109116ConstructiveScalarCoreExact.agda": [
       3617,
       1794732413918311626
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP109116ConventionTransportRound103Exact.agda": [
-      4080,
-      1788016011383349779
     ],
     "DASHI/Physics/YangMills/BalabanCMP109116FiniteEffectiveActionFirstVariationRound142Exact.agda": [
       5617,
@@ -94453,10 +94471,6 @@
       3628,
       1786533714710369779
     ],
-    "DASHI/Physics/YangMills/BalabanCMP109LangevinTypedSecondVariationRound267Exact.agda": [
-      4997,
-      1789282238584691451
-    ],
     "DASHI/Physics/YangMills/BalabanCMP109LeftRightInverseDexpCancellationExact.agda": [
       3716,
       1786865533763527262
@@ -94677,10 +94691,6 @@
       3029,
       1789959961663071121
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116AnchoredHessianMajorantRound260Exact.agda": [
-      3761,
-      1789282176552331752
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116CanonicalB12Round446Exact.agda": [
       2763,
       1792299583113034554
@@ -94705,10 +94715,6 @@
       16220,
       1792299583175033950
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116CanonicalLiteralRateSourceRound438Exact.agda": [
-      9397,
-      1792299583176033940
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116CanonicalMetricSourceDomainRound106Exact.agda": [
       3620,
       1788016011383349779
@@ -94717,16 +94723,8 @@
       4230,
       1788016011383349779
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116CanonicalModeSelectedApplicationRound340Exact.agda": [
-      9609,
-      1789282238586691430
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116CanonicalPathMarkedReplayRound410Exact.agda": [
       8148,
-      1792299583176033940
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116CanonicalPathMarkedReplayRound410Validation.agda": [
-      1160,
       1792299583176033940
     ],
     "DASHI/Physics/YangMills/BalabanCMP116CanonicalPhysicalDecayRound451Exact.agda": [
@@ -94736,14 +94734,6 @@
     "DASHI/Physics/YangMills/BalabanCMP116CanonicalPhysicalSeparationRound450Exact.agda": [
       5067,
       1792299583267033053
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116CanonicalR406MixedLogRound420Exact.agda": [
-      7453,
-      1792299583267033053
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116CanonicalR406MixedLogRound420Validation.agda": [
-      628,
-      1792299583268033043
     ],
     "DASHI/Physics/YangMills/BalabanCMP116CanonicalRadiusToCommonDomainRound114Exact.agda": [
       4886,
@@ -94761,14 +94751,6 @@
       2427,
       1792299583300032731
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116CanonicalSharedShellR406Round419Exact.agda": [
-      10458,
-      1792299583300032731
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116CanonicalSharedShellR406Round419Validation.agda": [
-      652,
-      1792299583330032439
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116CanonicalTraceEntropyBudgetExact.agda": [
       2209,
       1792299583361032137
@@ -94781,17 +94763,9 @@
       4441,
       1792299583392031834
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116CauchyWeightedDerivativeRound412Exact.agda": [
-      4709,
-      1792299583392031834
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116CommonAnalyticRadiusRound103Exact.agda": [
       2597,
       1788016011383349779
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116ComparisonVsAbsoluteLocalizationRound386Exact.agda": [
-      5612,
-      1789523626711011047
     ],
     "DASHI/Physics/YangMills/BalabanCMP116ConnectedCorePathRound453Exact.agda": [
       6900,
@@ -94805,14 +94779,6 @@
       9514,
       1792299583423031532
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116DirectHessianSensitivityRound372Exact.agda": [
-      9246,
-      1789523626711011047
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116DirectParametricSensitivityRound370Exact.agda": [
-      13546,
-      1789523626712011037
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116DirectSelectedDecayToR274Round387Exact.agda": [
       6935,
       1789959961664071111
@@ -94825,52 +94791,16 @@
       14084,
       1789282238587691419
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116DistanceUpperHessianBidiRound379Exact.agda": [
-      5862,
-      1789523626712011037
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116DomainSpecificSharedHessianRound449Exact.agda": [
-      4682,
-      1792299583453031240
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116DomainSpecificSupportGeometryRound447Exact.agda": [
       5136,
       1792299583486030918
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116DyadicEnvelopeCalibrationRound343Exact.agda": [
-      14234,
-      1789523626712011037
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116DyadicEnvelopeCalibrationRound343Validation.agda": [
-      1116,
-      1789523626712011037
     ],
     "DASHI/Physics/YangMills/BalabanCMP116Equation126129ToRound406Round422Exact.agda": [
       10669,
       1792299583486030918
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116ExternalMarkResidualSummationRound423Exact.agda": [
-      9304,
-      1792299583517030616
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116ExternalMarkResidualSummationRound423Validation.agda": [
-      684,
-      1792299583517030616
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116FirstGradientCovarianceInstantiationRound102Exact.agda": [
-      6916,
-      1788016011383349779
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116FirstGradientLocalizationRound255Exact.agda": [
-      2496,
-      1789282176552331752
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116FirstGradientSharedMarkedExact.agda": [
       4220,
-      1788016011383349779
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116FirstVariationStressPairingRound105Exact.agda": [
-      5400,
       1788016011383349779
     ],
     "DASHI/Physics/YangMills/BalabanCMP116GradientCovarianceToHeatDoobDebtExact.agda": [
@@ -94881,57 +94811,17 @@
       5306,
       1788016011384349769
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116HessianBidiBridgeRound375Exact.agda": [
-      6803,
-      1789523626713011027
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116JointParametricSensitivityRound373Exact.agda": [
-      7447,
-      1789523626713011027
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116LiteralBCompletionRound425Exact.agda": [
       4224,
       1792299583517030616
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116LiteralMarkedChargingRound416Exact.agda": [
-      9127,
-      1792299583517030616
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116LiteralMarkedChargingToR415Exact.agda": [
-      2551,
-      1792299583517030616
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116LiteralSelectedExpansionRound418Exact.agda": [
-      7900,
-      1792299583518030606
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116LiteralSourceNativeUpperRound389Exact.agda": [
-      5784,
-      1789959961664071111
     ],
     "DASHI/Physics/YangMills/BalabanCMP116LiteralTrajectorySourceRound342Exact.agda": [
       16630,
       1789530154009374689
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116LiteralTrajectorySourceRound342Validation.agda": [
-      1452,
-      1789530154010374679
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116LiteralTrajectoryToPublishedLiteralR467Exact.agda": [
       3543,
       1792299583518030606
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116LiteralTrajectoryToSourceNativeRound394Exact.agda": [
-      9259,
-      1789959961665071102
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116MinimalDistanceLiteralHessianRound385Exact.agda": [
-      16128,
-      1789523626714011017
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116MinimalFixedPointDistanceRound384Exact.agda": [
-      14452,
-      1789523626714011017
     ],
     "DASHI/Physics/YangMills/BalabanCMP116ModeSelectedSubgapClusteringBidiExact.agda": [
       10251,
@@ -94939,22 +94829,6 @@
     ],
     "DASHI/Physics/YangMills/BalabanCMP116NestedSourceSummationRound405Exact.agda": [
       3612,
-      1789959961665071102
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116PhysicalCanonicalR406Round421Exact.agda": [
-      22036,
-      1792299583518030606
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116PhysicalCanonicalR406Round421Validation.agda": [
-      1628,
-      1792299583518030606
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116PhysicalCompositeHessianMarkedShellRound103Exact.agda": [
-      3325,
-      1788016011384349769
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116PhysicalDecoupledComparisonRound261Exact.agda": [
-      9666,
       1789959961665071102
     ],
     "DASHI/Physics/YangMills/BalabanCMP116PhysicalDistanceLowerRound390Exact.agda": [
@@ -94968,10 +94842,6 @@
     "DASHI/Physics/YangMills/BalabanCMP116PublishedAuthoritySelectedT5ApplicationExact.agda": [
       7963,
       1789282238587691419
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116PublishedDomainSelectedLocalizationRound463Exact.agda": [
-      10181,
-      1792299583518030606
     ],
     "DASHI/Physics/YangMills/BalabanCMP116PublishedLiteralRateToGapRound482Exact.agda": [
       3510,
@@ -94988,10 +94858,6 @@
     "DASHI/Physics/YangMills/BalabanCMP116PublishedLiteralToGapRound479Exact.agda": [
       3253,
       1792299583549030304
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116PublishedParametricFixedPointRound371Exact.agda": [
-      12580,
-      1789523626715011006
     ],
     "DASHI/Physics/YangMills/BalabanCMP116PublishedSelectedGapProducerExact.agda": [
       9193,
@@ -95013,53 +94879,9 @@
       12370,
       1789523626715011006
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116R406SharedMarkedGeometricRound418Exact.agda": [
-      7603,
-      1792299583550030294
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R406SharedMarkedGeometricRound418Validation.agda": [
-      664,
-      1792299583550030294
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R406ToSelectedMarkedExpansionRound417Exact.agda": [
-      10503,
-      1792299583550030294
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R406ToSelectedMarkedExpansionRound417Validation.agda": [
-      664,
-      1792299583550030294
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R413ToR406RefinementRound422Exact.agda": [
-      6058,
-      1792299583611029699
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R413ToR406RefinementRound422Validation.agda": [
-      624,
-      1792299583611029699
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R429ConnectedDomainCountingRound440Exact.agda": [
-      5508,
-      1792299583611029699
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R429FixedYSharedHessianRound441Exact.agda": [
-      4997,
-      1792299583641029407
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116R429MixedLogResponseRound445Exact.agda": [
       5697,
       1792299583674029085
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R429PhysicalSeparationRound443Exact.agda": [
-      4015,
-      1792299583705028783
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R429RootedTraceCountingRound441Exact.agda": [
-      10028,
-      1792299583706028773
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116R429TraceEntropyBudgetRound442Exact.agda": [
-      13340,
-      1792299583706028773
     ],
     "DASHI/Physics/YangMills/BalabanCMP116ResidualContractionReceiptExact.agda": [
       2135,
@@ -95097,14 +94919,6 @@
       8044,
       1792299583768028169
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116SelectedCoefficientAttachmentRound348Exact.agda": [
-      5800,
-      1789523626715011006
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116SelectedJApplicabilityMinCutRound326Exact.agda": [
-      5316,
-      1789282238588691409
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116SelectedJApplicabilityRound309Exact.agda": [
       10492,
       1789282238588691409
@@ -95125,29 +94939,9 @@
       9927,
       1789282238589691399
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116SelectedJSourceMinCutRound324Exact.agda": [
-      6552,
-      1789282238589691399
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116SelectedMarkedExpansionRound415Exact.agda": [
       8824,
       1792299583769028159
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116SelectedMarkedExpansionScaleCalibrationRound416Exact.agda": [
-      9283,
-      1792299583769028159
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116SelectedMarkedExpansionScaleCalibrationRound416Validation.agda": [
-      648,
-      1792299583769028159
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116SelectedR406ChargedLocalisationRound424Exact.agda": [
-      11032,
-      1792299583769028159
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116SelectedR406ChargedLocalisationRound424Validation.agda": [
-      818,
-      1792299583770028150
     ],
     "DASHI/Physics/YangMills/BalabanCMP116SelectedSupportConnectionRound411Exact.agda": [
       5453,
@@ -95169,10 +94963,6 @@
       17948,
       1792299583770028150
     ],
-    "DASHI/Physics/YangMills/BalabanCMP116SharedFirstVariationCoordinateRound256Exact.agda": [
-      4233,
-      1789282176552331752
-    ],
     "DASHI/Physics/YangMills/BalabanCMP116SharedMarkedAmplitudeDirectRound346Exact.agda": [
       16651,
       1789523626716010996
@@ -95180,14 +94970,6 @@
     "DASHI/Physics/YangMills/BalabanCMP116SharedMarkedDirectCalibrationRound344Exact.agda": [
       21248,
       1795406556159117694
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116SharedMarkedDirectCalibrationRound344Validation.agda": [
-      960,
-      1789523626716010996
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116SourceNativeToDirectUpperRound465Exact.agda": [
-      6006,
-      1792299583771028140
     ],
     "DASHI/Physics/YangMills/BalabanCMP116StateFamilyTwoJNormalizationRound293Exact.agda": [
       5370,
@@ -95220,10 +95002,6 @@
     "DASHI/Physics/YangMills/BalabanCMP116TwoSourceTrajectoryRound280Exact.agda": [
       9111,
       1789282238590691388
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP116VariableDomainPreferredR415Round440Exact.agda": [
-      20556,
-      1792299583772028130
     ],
     "DASHI/Physics/YangMills/BalabanCMP119AnchoredNormalizedExpectationSourceExact.agda": [
       4880,
@@ -95505,28 +95283,8 @@
       13347,
       1789282197121119523
     ],
-    "DASHI/Physics/YangMills/BalabanCMP119RegularSectorBC1Round215Exact.agda": [
-      4010,
-      1789282176552331752
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP119RegularSectorCMP109116Round215Exact.agda": [
-      5209,
-      1789282176552331752
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP119Round214BackedPhysicalEffectiveActionExact.agda": [
-      8336,
-      1792299583893026950
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP119Round214BackedPhysicalEffectiveActionValidation.agda": [
-      1438,
-      1792299583894026941
-    ],
     "DASHI/Physics/YangMills/BalabanCMP119Round214ExponentialPhysicalTBridgeExact.agda": [
       9458,
-      1792299583894026941
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP119Round214ExponentialPhysicalTBridgeValidation.agda": [
-      1309,
       1792299583894026941
     ],
     "DASHI/Physics/YangMills/BalabanCMP119SameFamilyInsertionReductionExact.agda": [
@@ -95685,20 +95443,12 @@
       4103,
       1788413201211332782
     ],
-    "DASHI/Physics/YangMills/BalabanCMP98ClayBoundarySupersessionRound190Exact.agda": [
-      6685,
-      1788787449060656386
-    ],
     "DASHI/Physics/YangMills/BalabanCMP98Equation119CanonicalCoarseSegmentRound158Exact.agda": [
       7474,
       1795883841925479257
     ],
     "DASHI/Physics/YangMills/BalabanCMP98Equation119CanonicalP4CutRadiusFirewallExact.agda": [
       4377,
-      1788787449060656386
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP98Equation119ClayTerminalBidiRound186Exact.agda": [
-      8516,
       1788787449060656386
     ],
     "DASHI/Physics/YangMills/BalabanCMP98Equation119ClosedPathSameObjectRound165Exact.agda": [
@@ -95775,10 +95525,6 @@
     ],
     "DASHI/Physics/YangMills/BalabanCMP98Equation119PhysicalPrincipalImageRound157Exact.agda": [
       9886,
-      1788413201213332762
-    ],
-    "DASHI/Physics/YangMills/BalabanCMP98Equation119PhysicalSelectedBackgroundRound185Exact.agda": [
-      7767,
       1788413201213332762
     ],
     "DASHI/Physics/YangMills/BalabanCMP98Equation119PointwiseSelectedCutExact.agda": [
@@ -96037,10 +95783,6 @@
       4179,
       1786630972101126693
     ],
-    "DASHI/Physics/YangMills/BalabanCMP98TerminalHamiltonianBidiRound188Exact.agda": [
-      7308,
-      1788787449065656335
-    ],
     "DASHI/Physics/YangMills/BalabanCMP98TerminalStatusVsClayTheoremBoundaryExact.agda": [
       3081,
       1788413201214332751
@@ -96149,10 +95891,6 @@
       4961,
       1787205543340165649
     ],
-    "DASHI/Physics/YangMills/BalabanChargeExponentToMajorantRound361Exact.agda": [
-      4726,
-      1789523626717010985
-    ],
     "DASHI/Physics/YangMills/BalabanChargeRelativeCanonicalSchurNormG2ClosureExact.agda": [
       21665,
       1787205543340165649
@@ -96181,10 +95919,6 @@
       5011,
       1787205543341165640
     ],
-    "DASHI/Physics/YangMills/BalabanChargedCMP116SummabilityAttachmentRound362Exact.agda": [
-      5393,
-      1789523626717010985
-    ],
     "DASHI/Physics/YangMills/BalabanClayAnalyticConcreteDefinitions.agda": [
       2031,
       1785747266591083873
@@ -96205,93 +95939,13 @@
       2132,
       1795938330421998097
     ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound282Exact.agda": [
-      5593,
-      1795864884251122528
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound289Exact.agda": [
-      5699,
-      1789282238591691378
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound292Exact.agda": [
-      5131,
-      1789282238592691368
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound294Exact.agda": [
-      6214,
-      1789282238592691368
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound298Exact.agda": [
-      6792,
-      1789282238592691368
-    ],
     "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound306Exact.agda": [
       7336,
       1789282238592691368
     ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound312Exact.agda": [
-      3537,
-      1789282238592691368
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound314Exact.agda": [
-      5891,
-      1789282238592691368
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound317Exact.agda": [
-      5960,
-      1789282238593691358
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound319Exact.agda": [
-      4958,
-      1789282238593691358
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound320Exact.agda": [
-      4311,
-      1789282238593691358
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound323Exact.agda": [
-      6084,
-      1789282238593691358
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound325Exact.agda": [
-      6557,
-      1789282238594691347
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound328Exact.agda": [
-      5446,
-      1789282238594691347
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound329Exact.agda": [
-      5854,
-      1789282238594691347
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound336Exact.agda": [
-      6011,
-      1789282238594691347
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBFrontierRound337Exact.agda": [
-      3413,
-      1789282238595691337
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBMaxCutRound493Exact.agda": [
-      7189,
-      1792299583924026648
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBMaxCutRound493Validation.agda": [
-      1626,
-      1792299583924026648
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalBSourceCorrectRound492Exact.agda": [
-      6306,
-      1792299583924026648
-    ],
     "DASHI/Physics/YangMills/BalabanClayCanonicalBUrsellDonorBidiExact.agda": [
       3824,
       1795864884252122514
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCanonicalMassGapConsumerRound270Exact.agda": [
-      5826,
-      1795883841933479184
     ],
     "DASHI/Physics/YangMills/BalabanClayCategoricityLpReuseCompletionLedger.agda": [
       4662,
@@ -96349,57 +96003,9 @@
       265,
       1785818393382720684
     ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerPhysicalClosureRound1Advance.agda": [
-      269,
-      1785818393382720684
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerPhysicalClosureRound2Advance.agda": [
-      268,
-      1785818393382720684
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerPhysicalClosureRound3Advance.agda": [
-      268,
-      1785818393382720684
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerPhysicalClosureRound4Advance.agda": [
-      268,
-      1785818393382720684
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerPhysicalClosureRound5Advance.agda": [
-      503,
-      1785818393382720684
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerPhysicalClosureRound5CutsetAdvance.agda": [
-      448,
-      1785818393382720684
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerPhysicalClosureRound5FinalAdvance.agda": [
-      360,
-      1785818393383720673
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerPhysicalClosureRound6Advance.agda": [
-      504,
-      1785818393383720673
-    ],
     "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSevenGroupAdvance.agda": [
       315,
       1795936369854473852
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSubmissionRound10Advance.agda": [
-      1313,
-      1785842232264522324
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSubmissionRound7Advance.agda": [
-      854,
-      1785818393383720673
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSubmissionRound8Advance.agda": [
-      1267,
-      1785818393383720673
-    ],
-    "DASHI/Physics/YangMills/BalabanClayConstructiveProducerSubmissionRound9Advance.agda": [
-      545,
-      1785818393383720673
     ],
     "DASHI/Physics/YangMills/BalabanClayCoupledPolymerFlowRemainderExact.agda": [
       14919,
@@ -96413,97 +96019,9 @@
       3094,
       1786013531219767924
     ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound191Exact.agda": [
-      9216,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound192Exact.agda": [
-      3653,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound193Exact.agda": [
-      3048,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound194Exact.agda": [
-      3001,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound195Exact.agda": [
-      3872,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound196Exact.agda": [
-      3436,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound197Exact.agda": [
-      3354,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound198Exact.agda": [
-      3685,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound199Exact.agda": [
-      4341,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound200Exact.agda": [
-      3943,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound201Exact.agda": [
-      4093,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound202Exact.agda": [
-      4209,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound203Exact.agda": [
-      4241,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound204Exact.agda": [
-      5552,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound205Exact.agda": [
-      4869,
-      1789282176553331742
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound206Exact.agda": [
-      5869,
-      1789282176554331732
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound207Exact.agda": [
-      5887,
-      1789282176554331732
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound208Exact.agda": [
-      5604,
-      1789282176554331732
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound209Exact.agda": [
-      5041,
-      1789790303423012718
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound210Exact.agda": [
-      6668,
-      1789790303423012718
-    ],
-    "DASHI/Physics/YangMills/BalabanClayCurrentTerminalCutsetRound211Exact.agda": [
-      6184,
-      1789790303423012718
-    ],
     "DASHI/Physics/YangMills/BalabanClayDenseCoreSpectralGapExact.agda": [
       4178,
       1786013530769773482
-    ],
-    "DASHI/Physics/YangMills/BalabanClayDirectQuantitativeClusteringRound274Exact.agda": [
-      3627,
-      1789282238595691337
     ],
     "DASHI/Physics/YangMills/BalabanClayDirectTerminalConsumerCutRound308Exact.agda": [
       6119,
@@ -97393,18 +96911,6 @@
       5690,
       1785818393393720563
     ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound1Ledger.agda": [
-      10929,
-      1785818393393720563
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound1Receipt.agda": [
-      2798,
-      1785818393393720563
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound1Validation.agda": [
-      317,
-      1785818393393720563
-    ],
     "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound2AnalyticReductionLedger.agda": [
       7953,
       1785818393394720552
@@ -97417,58 +96923,6 @@
       8772,
       1785818393394720552
     ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound2Receipt.agda": [
-      3884,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound2Validation.agda": [
-      1515,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound3IntegratedExact.agda": [
-      11983,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound3Ledger.agda": [
-      9402,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound3Receipt.agda": [
-      3241,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound3Validation.agda": [
-      1653,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound4IntegratedExact.agda": [
-      17509,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound4Ledger.agda": [
-      9654,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound4Receipt.agda": [
-      2622,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound4Validation.agda": [
-      1787,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound5CutsetValidation.agda": [
-      425,
-      1785818393394720552
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound5ExactCutset.agda": [
-      3459,
-      1785818393395720541
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound5FinalValidation.agda": [
-      426,
-      1785818393395720541
-    ],
     "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound5IntegratedExact.agda": [
       11063,
       1785818393395720541
@@ -97477,32 +96931,8 @@
       12363,
       1785818393395720541
     ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound5Receipt.agda": [
-      3094,
-      1785818393395720541
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound5SourceTheoremLedger.agda": [
-      3185,
-      1785818393395720541
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound5Validation.agda": [
-      3061,
-      1785818393395720541
-    ],
     "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6ExactCutset.agda": [
       4101,
-      1785818393395720541
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6Ledger.agda": [
-      9497,
-      1785818393395720541
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6Receipt.agda": [
-      3062,
-      1785818393395720541
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4PhysicalClosureRound6Validation.agda": [
-      1935,
       1785818393395720541
     ],
     "DASHI/Physics/YangMills/BalabanClayGate4PhysicalFunctionalSecondVariationExact.agda": [
@@ -97797,14 +97227,6 @@
       5587,
       1785818393400720487
     ],
-    "DASHI/Physics/YangMills/BalabanClayGate4SevenGroupRound6AdvanceLedger.agda": [
-      2668,
-      1785818393400720487
-    ],
-    "DASHI/Physics/YangMills/BalabanClayGate4SevenGroupRound6AdvanceReceipt.agda": [
-      1697,
-      1785818393400720487
-    ],
     "DASHI/Physics/YangMills/BalabanClayGate4SevenGroupValidation.agda": [
       291,
       1795936672989170277
@@ -97929,86 +97351,6 @@
       8052,
       1786013530535776373
     ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound101BidiCompletionCutExact.agda": [
-      9452,
-      1788016011384349769
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound102PhysicalCutExact.agda": [
-      8336,
-      1792299583927026619
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound103SourceCoordinateWeldExact.agda": [
-      6972,
-      1788157736374618322
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound14Validation.agda": [
-      1099,
-      1786013530535776373
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound15Validation.agda": [
-      1686,
-      1786013530769773482
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound16Validation.agda": [
-      1183,
-      1786013530992770727
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound17Validation.agda": [
-      999,
-      1786013531219767924
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound18Validation.agda": [
-      2636,
-      1786013531430765318
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound19Validation.agda": [
-      1587,
-      1786013531755761304
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound20Validation.agda": [
-      1552,
-      1786013532022758007
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound22Validation.agda": [
-      2639,
-      1786013717380517105
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound23Validation.agda": [
-      1327,
-      1786013916373195269
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound24Validation.agda": [
-      3982,
-      1786013928685053802
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound25CrossPollinationValidation.agda": [
-      2544,
-      1786013928947050794
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound26Validation.agda": [
-      2882,
-      1786013930172036731
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound27Validation.agda": [
-      1510,
-      1786015095953176272
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound28UniformityRoutesValidation.agda": [
-      1406,
-      1786014127240799307
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound29UnifiedGateValidation.agda": [
-      1638,
-      1786449700960874309
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound30StrongCouplingFunctionalValidation.agda": [
-      1719,
-      1786449700960874309
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound78TopDownThreeAnalyticFrontierExact.agda": [
-      7363,
-      1787205543343165620
-    ],
     "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound79TopDownBudgetOptimizationExact.agda": [
       5185,
       1795923678061291043
@@ -98040,10 +97382,6 @@
     "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound87FourAnalyticLemmaExact.agda": [
       8808,
       1795883841934479174
-    ],
-    "DASHI/Physics/YangMills/BalabanClayHighestAlphaRound95MasterSyncExact.agda": [
-      14542,
-      1788016011384349769
     ],
     "DASHI/Physics/YangMills/BalabanClayLargeFieldVerifiedLiteratureExact.agda": [
       5141,
@@ -98181,10 +97519,6 @@
       7668,
       1788059872821436190
     ],
-    "DASHI/Physics/YangMills/BalabanClayPresentCutRound121Exact.agda": [
-      6768,
-      1788059872821436190
-    ],
     "DASHI/Physics/YangMills/BalabanClayProjectiveCompactnessMaxCut20261003Exact.agda": [
       7561,
       1792299583927026619
@@ -98205,16 +97539,8 @@
       9783,
       1795883841935479165
     ],
-    "DASHI/Physics/YangMills/BalabanClayT1IntrospectiveBindingRound211Exact.agda": [
-      2922,
-      1789282176554331732
-    ],
     "DASHI/Physics/YangMills/BalabanClayT1PhysicalMeaningRound211Exact.agda": [
       4112,
-      1789282176554331732
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT1ResidualIntrospectionRound210Exact.agda": [
-      3824,
       1789282176554331732
     ],
     "DASHI/Physics/YangMills/BalabanClayT1SelectedCoerciveContainmentRound212Exact.agda": [
@@ -98709,10 +98035,6 @@
       10911,
       1792299583928026609
     ],
-    "DASHI/Physics/YangMills/BalabanClayT5ClusterPointUniquenessRound430Validation.agda": [
-      855,
-      1792299583928026609
-    ],
     "DASHI/Physics/YangMills/BalabanClayT5ClusteringToTransferGapExact.agda": [
       10258,
       1789959961668071074
@@ -98749,14 +98071,6 @@
       13436,
       1785818393405720432
     ],
-    "DASHI/Physics/YangMills/BalabanClayT5CoreClusteringAttachmentRound429Exact.agda": [
-      3369,
-      1792299583954026356
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5CoreClusteringAttachmentRound429Validation.agda": [
-      815,
-      1792299583954026356
-    ],
     "DASHI/Physics/YangMills/BalabanClayT5CumulantLowerBoundNontrivialityExact.agda": [
       5356,
       1786013530536776360
@@ -98767,10 +98081,6 @@
     ],
     "DASHI/Physics/YangMills/BalabanClayT5DiagonalCompactUniqueRound427Exact.agda": [
       5882,
-      1792299583954026356
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5DiagonalCompactUniqueRound427Validation.agda": [
-      677,
       1792299583954026356
     ],
     "DASHI/Physics/YangMills/BalabanClayT5DiagonalFiniteVolumeSameObjectExact.agda": [
@@ -98793,16 +98103,8 @@
       4511,
       1792299583984026063
     ],
-    "DASHI/Physics/YangMills/BalabanClayT5GlobalContainmentCompactnessRound434Validation.agda": [
-      869,
-      1792299583985026053
-    ],
     "DASHI/Physics/YangMills/BalabanClayT5GlobalContainmentWeakTopologyRound436Exact.agda": [
       4622,
-      1792299583985026053
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5GlobalContainmentWeakTopologyRound436Validation.agda": [
-      803,
       1792299583985026053
     ],
     "DASHI/Physics/YangMills/BalabanClayT5KoteckyPreissTwoWeightPrimaryExact.agda": [
@@ -98853,10 +98155,6 @@
       3267,
       1792299583985026053
     ],
-    "DASHI/Physics/YangMills/BalabanClayT5MomentToSelectedDiagonalTightnessRound432Validation.agda": [
-      717,
-      1792299583985026053
-    ],
     "DASHI/Physics/YangMills/BalabanClayT5OS1RotationRestorationExact.agda": [
       7503,
       1785747266570084127
@@ -98904,22 +98202,6 @@
     "DASHI/Physics/YangMills/BalabanClayT5Path4BetaDrivenCMP119PhysicalTOperationFiniteSemanticsValidation.agda": [
       787,
       1792299583985026053
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5Path4BetaDrivenCMP119Round214ExponentialFiniteSemanticsExact.agda": [
-      6870,
-      1792299583985026053
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5Path4BetaDrivenCMP119Round214ExponentialFiniteSemanticsValidation.agda": [
-      850,
-      1792299583986026044
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5Path4BetaDrivenCMP119Round214GeneratedActionFiniteSemanticsExact.agda": [
-      7058,
-      1792299583986026044
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5Path4BetaDrivenCMP119Round214GeneratedActionFiniteSemanticsValidation.agda": [
-      870,
-      1792299583986026044
     ],
     "DASHI/Physics/YangMills/BalabanClayT5Path4CMP119AssembledFiniteSemanticsExact.agda": [
       6776,
@@ -99009,14 +98291,6 @@
       788,
       1792299583986026044
     ],
-    "DASHI/Physics/YangMills/BalabanClayT5Path4ToSelectedDiagonalTightnessRound433Exact.agda": [
-      5241,
-      1792299583987026034
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5Path4ToSelectedDiagonalTightnessRound433Validation.agda": [
-      847,
-      1792299583987026034
-    ],
     "DASHI/Physics/YangMills/BalabanClayT5PerScaleDecouplingClosureExact.agda": [
       7809,
       1785818393406720421
@@ -99065,14 +98339,6 @@
       5240,
       1789282176555331721
     ],
-    "DASHI/Physics/YangMills/BalabanClayT5PreferredSameFamilyMeasureRecoveryRound428Exact.agda": [
-      13917,
-      1792299583987026034
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5PreferredSameFamilyMeasureRecoveryRound428Validation.agda": [
-      1632,
-      1792299583987026034
-    ],
     "DASHI/Physics/YangMills/BalabanClayT5PublishedTerminalCriterionReuseExact.agda": [
       6972,
       1785747266571084115
@@ -99089,14 +98355,6 @@
       9029,
       1789282176555331721
     ],
-    "DASHI/Physics/YangMills/BalabanClayT5QuantitativeSameFamilyRecoveryRound426Exact.agda": [
-      8236,
-      1792299583987026034
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5QuantitativeSameFamilyRecoveryRound426Validation.agda": [
-      818,
-      1792299583987026034
-    ],
     "DASHI/Physics/YangMills/BalabanClayT5QuantitativeTailMomentCompactnessExact.agda": [
       8478,
       1785747266571084115
@@ -99104,14 +98362,6 @@
     "DASHI/Physics/YangMills/BalabanClayT5RootedShellBoundaryTailExact.agda": [
       7572,
       1785818393406720421
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5SameFamilyContinuumRecoveryRound425Exact.agda": [
-      13952,
-      1792299583987026034
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5SameFamilyContinuumRecoveryRound425Validation.agda": [
-      820,
-      1792299583987026034
     ],
     "DASHI/Physics/YangMills/BalabanClayT5SelectedCompactUniqueFullSequenceExact.agda": [
       2542,
@@ -99127,10 +98377,6 @@
     ],
     "DASHI/Physics/YangMills/BalabanClayT5SelectedDiagonalTightnessRound431Exact.agda": [
       4116,
-      1792299583987026034
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5SelectedDiagonalTightnessRound431Validation.agda": [
-      676,
       1792299583987026034
     ],
     "DASHI/Physics/YangMills/BalabanClayT5SelectedMomentCompactContainmentExact.agda": [
@@ -99160,10 +98406,6 @@
     "DASHI/Physics/YangMills/BalabanClayT5SelectedWeakTopologyMeaningRound435Exact.agda": [
       8170,
       1792299583987026034
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5SelectedWeakTopologyMeaningRound435Validation.agda": [
-      845,
-      1792299583988026024
     ],
     "DASHI/Physics/YangMills/BalabanClayT5StagedDiagonalTailExact.agda": [
       8625,
@@ -99205,14 +98447,6 @@
       8035,
       1789282176556331711
     ],
-    "DASHI/Physics/YangMills/BalabanClayT5WeakMeasureSemanticsRound437Exact.agda": [
-      8400,
-      1792299583988026024
-    ],
-    "DASHI/Physics/YangMills/BalabanClayT5WeakMeasureSemanticsRound437Validation.agda": [
-      1144,
-      1792299583988026024
-    ],
     "DASHI/Physics/YangMills/BalabanClayT5WeakTopologyClusterCylinderAgreementExact.agda": [
       5642,
       1789282176556331711
@@ -99236,14 +98470,6 @@
     "DASHI/Physics/YangMills/BalabanClusteringRateSameGapCandidateWeldExact.agda": [
       7133,
       1789282238596691327
-    ],
-    "DASHI/Physics/YangMills/BalabanCoefficientCollarChargeRound355Exact.agda": [
-      7450,
-      1789523626719010965
-    ],
-    "DASHI/Physics/YangMills/BalabanCoefficientCollarWeightRound357Exact.agda": [
-      9013,
-      1789523626719010965
     ],
     "DASHI/Physics/YangMills/BalabanCollarPatchResidualBudgetExact.agda": [
       5267,
@@ -99549,10 +98775,6 @@
       4230,
       1787205543347165582
     ],
-    "DASHI/Physics/YangMills/BalabanCyclicContinuumCovarianceSpectrumRound287Exact.agda": [
-      10998,
-      1789282238597691316
-    ],
     "DASHI/Physics/YangMills/BalabanCyclicSubgapNonzeroByConstructionRound297Exact.agda": [
       4915,
       1789282238597691316
@@ -99580,10 +98802,6 @@
     "DASHI/Physics/YangMills/BalabanDecoupledActivityAbsoluteCauchyExact.agda": [
       3185,
       1789959961670071055
-    ],
-    "DASHI/Physics/YangMills/BalabanDecoupledActivityDirectStabilityRound364Exact.agda": [
-      8748,
-      1789523626719010965
     ],
     "DASHI/Physics/YangMills/BalabanDecoupledActivityHessian.agda": [
       14486,
@@ -99620,10 +98838,6 @@
     "DASHI/Physics/YangMills/BalabanDifferentiatedMarkedFactorProductExact.agda": [
       6753,
       1787205543347165582
-    ],
-    "DASHI/Physics/YangMills/BalabanDirectCanonicalBCompletionRound286Exact.agda": [
-      4721,
-      1795864884253122501
     ],
     "DASHI/Physics/YangMills/BalabanDirectPositiveSubgapExclusionRound303Exact.agda": [
       5871,
@@ -99716,10 +98930,6 @@
     "DASHI/Physics/YangMills/BalabanExceptional240SameActionBoundaryExact.agda": [
       12816,
       1794732332119060465
-    ],
-    "DASHI/Physics/YangMills/BalabanExpectationCovarianceSpectrumWeldRound279Exact.agda": [
-      8728,
-      1789282238598691306
     ],
     "DASHI/Physics/YangMills/BalabanExplicitAllScaleInvariant.agda": [
       7876,
@@ -99937,10 +99147,6 @@
       3690,
       1792299583989026015
     ],
-    "DASHI/Physics/YangMills/BalabanFiniteRGToSpectrumCorrelationRound277Exact.agda": [
-      7727,
-      1789282238598691306
-    ],
     "DASHI/Physics/YangMills/BalabanFiniteRGTotalCovarianceExact.agda": [
       9890,
       1795864812578123440
@@ -100081,10 +99287,6 @@
       13751,
       1788016011384349769
     ],
-    "DASHI/Physics/YangMills/BalabanFirstVariationStressContinuumRound107Exact.agda": [
-      5984,
-      1788157736374618322
-    ],
     "DASHI/Physics/YangMills/BalabanFiveShellLargeBranchContractionExact.agda": [
       4280,
       1787205543349165562
@@ -100141,10 +99343,6 @@
       6073,
       1789282238599691296
     ],
-    "DASHI/Physics/YangMills/BalabanHeatDoobExpectationContractionRound254Exact.agda": [
-      3207,
-      1789282176556331711
-    ],
     "DASHI/Physics/YangMills/BalabanHeatDoobFiniteGradientCovarianceInstantiationExact.agda": [
       5348,
       1792299583990026005
@@ -100160,22 +99358,6 @@
     "DASHI/Physics/YangMills/BalabanHeatDoobHessianCovarianceDebtExact.agda": [
       8021,
       1788016011385349758
-    ],
-    "DASHI/Physics/YangMills/BalabanHeatDoobJointGradientCovarianceRound251Exact.agda": [
-      6994,
-      1789282176556331711
-    ],
-    "DASHI/Physics/YangMills/BalabanHeatDoobJointRowCCompilerRound252Exact.agda": [
-      7027,
-      1789282176556331711
-    ],
-    "DASHI/Physics/YangMills/BalabanHeatDoobMarkedTemporalMajorizationRound257Exact.agda": [
-      12155,
-      1789282176556331711
-    ],
-    "DASHI/Physics/YangMills/BalabanHeatDoobRationalCurvatureMajorantRound253Exact.agda": [
-      2932,
-      1789282176556331711
     ],
     "DASHI/Physics/YangMills/BalabanHeatDoobSameDensityLogHessianRound103Exact.agda": [
       4597,
@@ -100264,26 +99446,6 @@
     "DASHI/Physics/YangMills/BalabanKKTPseudoinverseSchurEnergyBoundExact.agda": [
       7958,
       1787207348688640939
-    ],
-    "DASHI/Physics/YangMills/BalabanLangevinAnchoredInfluenceRound268Exact.agda": [
-      7108,
-      1789282238599691296
-    ],
-    "DASHI/Physics/YangMills/BalabanLangevinDirectInfluencePaymentRound271Exact.agda": [
-      9044,
-      1789282238599691296
-    ],
-    "DASHI/Physics/YangMills/BalabanLangevinHessianBidirectionalWeldRound262Exact.agda": [
-      8108,
-      1789530214324780194
-    ],
-    "DASHI/Physics/YangMills/BalabanLangevinMarkedRowInfluenceAdapterRound273Exact.agda": [
-      5591,
-      1789282238599691296
-    ],
-    "DASHI/Physics/YangMills/BalabanLangevinPhysicalHessianSourceRecutRound263Exact.agda": [
-      3450,
-      1789282238600691285
     ],
     "DASHI/Physics/YangMills/BalabanLargeFieldStepV.agda": [
       12583,
@@ -100632,10 +99794,6 @@
     "DASHI/Physics/YangMills/BalabanModeIndexedPositiveGapCoreRound306Exact.agda": [
       4638,
       1789282238600691285
-    ],
-    "DASHI/Physics/YangMills/BalabanModeIndexedSpectralContradictionRound302Exact.agda": [
-      10952,
-      1789282238601691275
     ],
     "DASHI/Physics/YangMills/BalabanModeSelectedDirectT5ContinuumUpperRound304Exact.agda": [
       8101,
@@ -102433,38 +101591,6 @@
       8993,
       1789282238603691254
     ],
-    "DASHI/Physics/YangMills/BalabanPreferredCommonRadiusFrontierRound232Exact.agda": [
-      2775,
-      1795406556194117359
-    ],
-    "DASHI/Physics/YangMills/BalabanPreferredRawSourceFrontierRound216Exact.agda": [
-      6507,
-      1795406556197117331
-    ],
-    "DASHI/Physics/YangMills/BalabanPreferredRawSourceFrontierRound217Exact.agda": [
-      5005,
-      1795406556198117321
-    ],
-    "DASHI/Physics/YangMills/BalabanPreferredRowCFrontierRound259Exact.agda": [
-      5395,
-      1795406556201117292
-    ],
-    "DASHI/Physics/YangMills/BalabanPreferredRowCFrontierRound262Exact.agda": [
-      6366,
-      1795406556202117282
-    ],
-    "DASHI/Physics/YangMills/BalabanPreferredRowCSpatialFrontierRound261Exact.agda": [
-      3408,
-      1795406556203117273
-    ],
-    "DASHI/Physics/YangMills/BalabanPreferredRowCSpatialFrontierRound272Exact.agda": [
-      4013,
-      1794719533811722019
-    ],
-    "DASHI/Physics/YangMills/BalabanPreferredSourceRealizationFrontierRound212Exact.agda": [
-      6273,
-      1795406556204117263
-    ],
     "DASHI/Physics/YangMills/BalabanPresentCutCanonicalMetricDomainRound134Exact.agda": [
       6729,
       1788154563882543055
@@ -102548,26 +101674,6 @@
     "DASHI/Physics/YangMills/BalabanQuaternionPolynomialIdentities.agda": [
       9826,
       1790225319453665710
-    ],
-    "DASHI/Physics/YangMills/BalabanR108BackedPresentCutActionExact.agda": [
-      7691,
-      1789282176558331691
-    ],
-    "DASHI/Physics/YangMills/BalabanR144CanonicalMetricDomainRound433Exact.agda": [
-      5998,
-      1792299584018025732
-    ],
-    "DASHI/Physics/YangMills/BalabanR144CanonicalMetricTangentAttachmentExact.agda": [
-      10992,
-      1792299584018025732
-    ],
-    "DASHI/Physics/YangMills/BalabanR144CanonicalMetricTangentRound428Exact.agda": [
-      11469,
-      1792299584018025732
-    ],
-    "DASHI/Physics/YangMills/BalabanR144ToCMP119StressInsertionExact.agda": [
-      7153,
-      1792299584018025732
     ],
     "DASHI/Physics/YangMills/BalabanR171OperatorKernelGroupDefectAdapterExact.agda": [
       2549,
@@ -102825,14 +101931,6 @@
       6489,
       1785747266588083910
     ],
-    "DASHI/Physics/YangMills/BalabanRound108DirectUnifiedActionRound151Exact.agda": [
-      5141,
-      1788413201216332730
-    ],
-    "DASHI/Physics/YangMills/BalabanRowAClosedTubeBanachAssemblyRound102Exact.agda": [
-      4868,
-      1788016011385349758
-    ],
     "DASHI/Physics/YangMills/BalabanRowADirectQFromTubeExact.agda": [
       5571,
       1788157724633736828
@@ -102860,14 +101958,6 @@
     "DASHI/Physics/YangMills/BalabanRowARecentLeanCrossProverProgressExact.agda": [
       7294,
       1788157724633736828
-    ],
-    "DASHI/Physics/YangMills/BalabanRowAShootingFixedPointTerminalExactRound102.agda": [
-      4349,
-      1788016011385349758
-    ],
-    "DASHI/Physics/YangMills/BalabanRowAShootingTubeFromBetaBoundsRound102Exact.agda": [
-      3009,
-      1788016011385349758
     ],
     "DASHI/Physics/YangMills/BalabanRowASixthSensitivityFromCubicTelescopeExact.agda": [
       5106,
@@ -103709,14 +102799,6 @@
       5425,
       1787207348693640887
     ],
-    "DASHI/Physics/YangMills/BalabanSelectedHessianStabilitySourceRound352Exact.agda": [
-      8269,
-      1789523626720010954
-    ],
-    "DASHI/Physics/YangMills/BalabanSelectedHessianWalkResummationCutRound353Exact.agda": [
-      9119,
-      1789523626721010944
-    ],
     "DASHI/Physics/YangMills/BalabanSelectedKKTMultiplierLocalityExact.agda": [
       9221,
       1786449778253050584
@@ -103857,10 +102939,6 @@
       8348,
       1787205543360165456
     ],
-    "DASHI/Physics/YangMills/BalabanSelectedSubstitutionHessianCutRound350Exact.agda": [
-      6139,
-      1789523626721010944
-    ],
     "DASHI/Physics/YangMills/BalabanSelectedVariationKKTMultiplierExact.agda": [
       10342,
       1786595919370204631
@@ -103993,10 +103071,6 @@
       4892,
       1787205543360165456
     ],
-    "DASHI/Physics/YangMills/BalabanSourceDecayRateSplitRound359Exact.agda": [
-      7387,
-      1789523626721010944
-    ],
     "DASHI/Physics/YangMills/BalabanSourceExponentialToWeightedHessianExact.agda": [
       7304,
       1787205543360165456
@@ -104088,10 +103162,6 @@
     "DASHI/Physics/YangMills/BalabanStochasticFiniteSpeedSpatialClusteringExact.agda": [
       6148,
       1787205543361165446
-    ],
-    "DASHI/Physics/YangMills/BalabanStochasticSpatialEnvelopeToConnectedClusteringRound258Exact.agda": [
-      4623,
-      1789282176559331680
     ],
     "DASHI/Physics/YangMills/BalabanStressSameObjectProvenanceRound110Exact.agda": [
       4678,
@@ -104539,10 +103609,6 @@
     ],
     "DASHI/Physics/YangMills/BalabanWilsonWEXTMaxCutExact.agda": [
       6968,
-      1795864812595123197
-    ],
-    "DASHI/Physics/YangMills/BalabanWilsonWEXTMaxCutRound494Validation.agda": [
-      971,
       1795864812595123197
     ],
     "DASHI/Physics/YangMills/BalabanYM4BetaResponseKernelSummationExact.agda": [
@@ -105481,10 +104547,6 @@
       7384,
       1794732413922311590
     ],
-    "DASHI/Physics/YangMills/YMClayE1D1OriginalR445BoundedMomentMajorantsExact.agda": [
-      17829,
-      1794732413922311590
-    ],
     "DASHI/Physics/YangMills/YMClayE1D1OriginalR445QuantitativeThreeMomentRGCutExact.agda": [
       13841,
       1794732413922311590
@@ -105576,10 +104638,6 @@
     "DASHI/Physics/YangMills/YMClayF1WilsonR295SameObjectWeldExact.agda": [
       6647,
       1792299584193024026
-    ],
-    "DASHI/Physics/YangMills/YMClayF1WilsonR295SameObjectWeldValidation.agda": [
-      820,
-      1792299584194024016
     ],
     "DASHI/Physics/YangMills/YMClayF3SprintConstructionFrontierExact.agda": [
       3827,
@@ -105725,20 +104783,12 @@
       5248,
       1792299584197023987
     ],
-    "DASHI/Physics/YangMills/YMClayLevel2R129CompositeOperatorAttachmentValidation.agda": [
-      628,
-      1792299584197023987
-    ],
     "DASHI/Physics/YangMills/YMClayLevel2R129CompositeTailAttachmentExact.agda": [
       10697,
       1792299584197023987
     ],
     "DASHI/Physics/YangMills/YMClayLevel2R129LiteralOPECoefficientWeldExact.agda": [
       8118,
-      1792299584197023987
-    ],
-    "DASHI/Physics/YangMills/YMClayLevel2R129LiteralOPECoefficientWeldValidation.agda": [
-      589,
       1792299584197023987
     ],
     "DASHI/Physics/YangMills/YMClayLevel2SameFamilyStressRecoveryExact.agda": [
@@ -106245,10 +105295,6 @@
       7385,
       1792299584202023938
     ],
-    "DASHI/Physics/YangMills/YMClayR295MarkedSourceAdapterValidation.agda": [
-      1028,
-      1792299584202023938
-    ],
     "DASHI/Physics/YangMills/YMClayR387PhysicalMassGapCertificateExact.agda": [
       5803,
       1792299584202023938
@@ -106265,16 +105311,8 @@
       13180,
       1794732413928311535
     ],
-    "DASHI/Physics/YangMills/YMClayR445LocalizedTVInferenceNoGoExact.agda": [
-      5761,
-      1794732413928311535
-    ],
     "DASHI/Physics/YangMills/YMClayR445NativePairHolonomyIdentityExact.agda": [
       3341,
-      1794732413928311535
-    ],
-    "DASHI/Physics/YangMills/YMClayR445OneLocalTVThreeMomentsSourceWeldExact.agda": [
-      7140,
       1794732413928311535
     ],
     "DASHI/Physics/YangMills/YMClayR445OriginalAxialBondParityInjectiveExact.agda": [
@@ -106689,14 +105727,6 @@
       9241,
       1794732413932311498
     ],
-    "DASHI/Physics/YangMills/YangMillsCMP119PeterWeylWilsonSquareRound444Exact.agda": [
-      7229,
-      1792299584206023899
-    ],
-    "DASHI/Physics/YangMills/YangMillsCMP119WilsonGibbsHaarActionRound443Exact.agda": [
-      4939,
-      1792299584207023889
-    ],
     "DASHI/Physics/YangMills/YangMillsCanonicalClayResidualExact.agda": [
       5692,
       1792299584251023460
@@ -106785,14 +105815,6 @@
       12783,
       1792299584257023402
     ],
-    "DASHI/Physics/YangMills/YangMillsClayFixedGroupMaxCutRound477Exact.agda": [
-      4152,
-      1792299584258023392
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayFixedGroupMaxCutRound477Validation.agda": [
-      900,
-      1792299584258023392
-    ],
     "DASHI/Physics/YangMills/YangMillsClayFourPackageBackwardsCompilerExact.agda": [
       5368,
       1787205543367165389
@@ -106809,93 +105831,9 @@
       6372,
       1792299584258023392
     ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1CurrentFrontierRound474Exact.agda": [
-      7391,
-      1792299584258023392
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1ExactMinCutRound456Exact.agda": [
-      12840,
-      1792299584259023383
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1ExactResidualMaxCutRound496Exact.agda": [
-      20514,
-      1795864812620122839
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1ExactResidualMaxCutRound496Validation.agda": [
-      1517,
-      1792299584282023158
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1GlobalMinCutRound460Exact.agda": [
-      2815,
-      1792299584282023158
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1LocalQFTMinCutRound459Exact.agda": [
-      4055,
-      1792299584282023158
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1MassGapSemanticAttachmentRound458Exact.agda": [
-      3818,
-      1792299584343022564
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1MaximumCutRound485Exact.agda": [
-      11683,
-      1795864812620122839
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1MaximumCutRound485Validation.agda": [
-      879,
-      1792299584344022554
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1NontrivialityAttachmentRound468Exact.agda": [
-      4697,
-      1795883841946479064
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1PresentCutRound472Exact.agda": [
-      4360,
-      1792299584344022554
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1ReducedTerminalCompilerRound469Exact.agda": [
-      4162,
-      1792299584344022554
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1SameHNontrivialityRound439Exact.agda": [
-      5632,
-      1795923713969912641
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1SourceNativeContinuumRound457Exact.agda": [
-      5027,
-      1792299584345022544
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayGoal1StressSourceRound466Exact.agda": [
-      3994,
-      1792299584345022544
-    ],
     "DASHI/Physics/YangMills/YangMillsClayLiteralTopDownConstructionExact.agda": [
       13607,
       1795883841948479046
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayMassGapSemanticMaxCutRound503Exact.agda": [
-      1554,
-      1792299584346022534
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayMassGapSemanticMaxCutRound503Validation.agda": [
-      442,
-      1792299584346022534
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayMomentOS05MaxCutRound500Exact.agda": [
-      5922,
-      1792299584347022525
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayMomentOS05MaxCutRound500Validation.agda": [
-      411,
-      1792299584348022515
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayNontrivialitySemanticMaxCutRound502Exact.agda": [
-      1161,
-      1792299584348022515
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayNontrivialitySemanticMaxCutRound502Validation.agda": [
-      457,
-      1792299584348022515
     ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119ABSameMeasureExact.agda": [
       3696,
@@ -106903,10 +105841,6 @@
     ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119BosonicOS3SourceExact.agda": [
       5034,
-      1792299584350022495
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119CanonicalASourceRound436Exact.agda": [
-      12291,
       1792299584350022495
     ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119ConcreteAExact.agda": [
@@ -106945,10 +105879,6 @@
       10777,
       1792299584352022476
     ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119ContinuumFromOSRound432Exact.agda": [
-      9241,
-      1792299584352022476
-    ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119CovarianceCarrierExact.agda": [
       7611,
       1792299584353022466
@@ -106969,20 +105899,12 @@
       548,
       1792299584354022456
     ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralACompletionRound424Exact.agda": [
-      5596,
-      1792299584354022456
-    ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralAExact.agda": [
       12998,
       1792299584355022447
     ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralAFCoefficientExact.agda": [
       3960,
-      1792299584355022447
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralBRealCompletionRound426Exact.agda": [
-      8874,
       1792299584355022447
     ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119LiteralStressAttachmentExact.agda": [
@@ -107024,34 +105946,6 @@
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119PointwiseStressCoreExact.agda": [
       7089,
       1792299584358022417
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119PreferredR415ClusteringExact.agda": [
-      8187,
-      1792299584358022417
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119PreferredR415OrderedRealExact.agda": [
-      6494,
-      1792299584358022417
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119PreferredR415ToRealExact.agda": [
-      7350,
-      1792299584358022417
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119R109NuclearStressExact.agda": [
-      3443,
-      1792299584359022408
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119R129CompositeHubExact.agda": [
-      3305,
-      1792299584359022408
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119R129NuclearCompositeExact.agda": [
-      3764,
-      1792299584359022408
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119R129PaysContinuumSemanticsRound430Exact.agda": [
-      3135,
-      1792299584359022408
     ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealBMinCutExact.agda": [
       5186,
@@ -107101,28 +105995,8 @@
       10895,
       1792299584361022388
     ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealR415ClusteringExact.agda": [
-      4109,
-      1792299584361022388
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealR415ClusteringValidation.agda": [
-      477,
-      1792299584362022379
-    ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119RealTwoJSourceExact.agda": [
       6835,
-      1792299584362022379
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119Round109ConcreteLocalCExact.agda": [
-      6978,
-      1792299584362022379
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119Round109StressSameObjectExact.agda": [
-      2370,
-      1792299584362022379
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119Round109ToCommonCoreExact.agda": [
-      6952,
       1792299584362022379
     ],
     "DASHI/Physics/YangMills/YangMillsClayPinnedCMP119SameCompletedCompositeStressRound427Exact.agda": [
@@ -107205,14 +106079,6 @@
       12835,
       1792299584368022320
     ],
-    "DASHI/Physics/YangMills/YangMillsClayPublishedFiniteOSMaxCutRound505Exact.agda": [
-      2208,
-      1792299584368022320
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayPublishedFiniteOSMaxCutRound505Validation.agda": [
-      706,
-      1792299584368022320
-    ],
     "DASHI/Physics/YangMills/YangMillsClayPublishedFiniteOSMomentSourceRound581Exact.agda": [
       6918,
       1792299584368022320
@@ -107225,69 +106091,9 @@
       5591,
       1795406556241116909
     ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedA3Round480Exact.agda": [
-      4609,
-      1792299584369022310
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedA3Round480Validation.agda": [
-      709,
-      1792299584369022310
-    ],
     "DASHI/Physics/YangMills/YangMillsClayRepresentedContinuumRound476Exact.agda": [
       4503,
       1792299584369022310
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedContinuumRound476Validation.agda": [
-      1058,
-      1792299584369022310
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedLiteralConstructionRound483Exact.agda": [
-      6979,
-      1792299584369022310
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedLiteralConstructionRound483Validation.agda": [
-      766,
-      1792299584369022310
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedOS05Round481Exact.agda": [
-      5894,
-      1792299584369022310
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedOS05Round481Validation.agda": [
-      665,
-      1792299584369022310
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedOSExtensionalityMaxCutRound501Exact.agda": [
-      1097,
-      1792299584370022300
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedOSExtensionalityMaxCutRound501Validation.agda": [
-      480,
-      1792299584370022300
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedSourceNativeA3Round497Exact.agda": [
-      5180,
-      1792299584370022300
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedSourceNativeA3Round497Validation.agda": [
-      827,
-      1792299584370022300
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedTerminalRound484Exact.agda": [
-      3030,
-      1792299584370022300
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayRepresentedTerminalRound484Validation.agda": [
-      750,
-      1792299584370022300
-    ],
-    "DASHI/Physics/YangMills/YangMillsClaySU2ValidationFirewallRound478Exact.agda": [
-      1324,
-      1792299584370022300
-    ],
-    "DASHI/Physics/YangMills/YangMillsClaySU2ValidationFirewallRound478Validation.agda": [
-      844,
-      1792299584370022300
     ],
     "DASHI/Physics/YangMills/YangMillsClaySevenProgrammeBackwardsCompilerExact.agda": [
       6539,
@@ -107301,33 +106107,13 @@
       6425,
       1787205543368165379
     ],
-    "DASHI/Physics/YangMills/YangMillsClaySourceNativeA3MaxCutRound504Exact.agda": [
-      2072,
-      1792299584370022300
-    ],
-    "DASHI/Physics/YangMills/YangMillsClaySourceNativeA3MaxCutRound504Validation.agda": [
-      452,
-      1792299584371022291
-    ],
     "DASHI/Physics/YangMills/YangMillsClayStressOPERequirementBoundaryExact.agda": [
       3588,
       1787835711643241378
     ],
-    "DASHI/Physics/YangMills/YangMillsClayT5MomentToOS05Round464Exact.agda": [
-      7418,
-      1792299584371022291
-    ],
     "DASHI/Physics/YangMills/YangMillsClayTenMasterBackwardsCompilerExact.agda": [
       10643,
       1787205543368165379
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayTerminalContractSemanticMaxCutRound506Exact.agda": [
-      4852,
-      1792299584371022291
-    ],
-    "DASHI/Physics/YangMills/YangMillsClayTerminalContractSemanticMaxCutRound506Validation.agda": [
-      477,
-      1792299584371022291
     ],
     "DASHI/Physics/YangMills/YangMillsClayTopDownFiveTheoremClosureExact.agda": [
       15904,
@@ -107397,17 +106183,9 @@
       7231,
       1792299584374022261
     ],
-    "DASHI/Physics/YangMills/YangMillsCylinderMeasureRepresentationMaxCutRound495Validation.agda": [
-      1179,
-      1792299584374022261
-    ],
     "DASHI/Physics/YangMills/YangMillsCylinderPremeasureFromFiniteExpectationRound498Exact.agda": [
       6977,
       1795406556241116909
-    ],
-    "DASHI/Physics/YangMills/YangMillsCylinderPremeasureFromFiniteExpectationRound498Validation.agda": [
-      657,
-      1792299584375022252
     ],
     "DASHI/Physics/YangMills/YangMillsDirectSourceOSCompactSimpleH5Exact.agda": [
       10937,
@@ -107452,10 +106230,6 @@
     "DASHI/Physics/YangMills/YangMillsFiniteConstructiveLadderExact.agda": [
       4682,
       1788787425304899439
-    ],
-    "DASHI/Physics/YangMills/YangMillsFiniteHaarActionNumeratorInvariantRound431Exact.agda": [
-      6484,
-      1792299584376022242
     ],
     "DASHI/Physics/YangMills/YangMillsFiniteNormalizedExpectationSymmetryExact.agda": [
       3239,
@@ -107596,14 +106370,6 @@
     "DASHI/Physics/YangMills/YangMillsPaperClaimAuditCarrierExact.agda": [
       6171,
       1795406556262116708
-    ],
-    "DASHI/Physics/YangMills/YangMillsPhysicalCylinderRepresentationRound499Exact.agda": [
-      5852,
-      1792299584378022222
-    ],
-    "DASHI/Physics/YangMills/YangMillsPhysicalCylinderRepresentationRound499Validation.agda": [
-      809,
-      1792299584378022222
     ],
     "DASHI/Physics/YangMills/YangMillsPhysicalFiniteMeasureCylinderAlgebraExact.agda": [
       9890,
@@ -107751,74 +106517,6 @@
     ],
     "DASHI/Physics/YangMills/YangMillsSubmissionPrimarySourceLedger.agda": [
       3460,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound10ExactCutset.agda": [
-      9963,
-      1785842232267522295
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound10Ledger.agda": [
-      4217,
-      1785842232267522295
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound10LightValidation.agda": [
-      1479,
-      1785842232267522295
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound10Receipt.agda": [
-      2991,
-      1785842232267522295
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound10SourceAudit.agda": [
-      2453,
-      1785842232267522295
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound7Ledger.agda": [
-      2862,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound7Receipt.agda": [
-      2374,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound7Validation.agda": [
-      2306,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound8Ledger.agda": [
-      3780,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound8Receipt.agda": [
-      1997,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound8SourceAudit.agda": [
-      3957,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound8Validation.agda": [
-      6033,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound9ExactCutset.agda": [
-      4651,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound9Ledger.agda": [
-      3309,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound9Receipt.agda": [
-      1843,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound9SourceAudit.agda": [
-      6778,
-      1785818393412720355
-    ],
-    "DASHI/Physics/YangMills/YangMillsSubmissionRound9Validation.agda": [
-      1693,
       1785818393412720355
     ],
     "DASHI/Physics/YangMills/YangMillsSubmissionTypedLimitEndpointExact.agda": [
