@@ -1385,3 +1385,41 @@ Mathieu and de Bruijn inverses may transport such a bound but cannot
 supply it from finite group symmetry. Next investigate source-specific
 matched carry blocks rather than another generic observer. No CI,
 GMP timing or normality promotion. Prior donor attribution retained.
+
+
+### Ranked uniform-pack matching and actual unmatched mass (1 December)
+
+Parent 25e4ba2a052cdaf17274eb54152f3ee8b2e8c3c0. Recovered
+FiniteUniformBijectionTransportExact and Collatz aligned-block donors;
+these transport uniform reference mass, not temporal pi occupancy.
+Use actual moving quotient callback of unchanged source carry owner
+(blob 7f2ca06b52dd6ee1719a9d4e988cb6f2e049b2a4). At fixed width
+B=10^m, k=min_w C_w, U=N-B*k. Each rank r<k has one actual start
+per word; remaining ranks are residual. Every start reopens exactly
+once by (word, occurrence rank) and its position. D_w=B*excess_w-U.
+A bottleneck word proves optimal complete-pack count, not an optimal
+short-span pairing. For B>=2: U<=max|D|<=(B-1)U and
+2U<=sum|D|<=2(B-1)U, since the negative gaps sum to half L1,
+one gap is -U, all gaps sum to zero. Thus U=o(N) iff normality
+at fixed width; no claim that rearrangement creates cancellation.
+Actual finite JS execution: 1504748 counted checks, 24 rows at
+32..4096, exact original source 8 crosses/8160 carry/24456 windows.
+Deepest width 1 k=372,U=376; width 2 k=27,U=1395; width 3
+k=0,U=4094 (absent word 304). Global vs width-1024 independent
+block unmatched 376 vs 596, 1395 vs 2795. Periodic order-2 control
+U=0 at width 2, U=4000 at width 3. Interleaved and clustered
+identical single-digit mass both U=0, rank pack max span 10 vs 901:
+matching coverage alone does not imply bounded path cost. Full
+receipt Paper9RankedSourceMatching20261201.json. New native
+BishopPiDecimalRankedMatchingExact constructs actual count total,
+finite minimum, excess mass and bottleneck; intended forward/reverse
+transport through existing moving endpoint. Uses conservative B+1
+factor in native bound including width zero. Source-written only;
+no kernel/GMP/CI execution. Remaining genuine analytic payment:
+for every fixed m, actual source minimum count = N/B - o(N), or
+an explicit constructive lower bound on uniform matched packs.
+No inference from finite uniformity or from relabeling time indices.
+Next search actual carry dynamics for quantitative lower occupancy
+(e.g. return-time discrepancy or uniform block coverage with
+sublinear aggregate unmatched mass); no more equivalent endpoints
+without a new bound or falsifiable source-specific hypothesis.

@@ -1,0 +1,967 @@
+{
+  "schema": "paper9-ranked-source-matching-v1",
+  "checks": 1504748,
+  "source": {
+    "cross": 8,
+    "carries": 8160,
+    "windows": 24456
+  },
+  "rows": [
+    {
+      "L": 32,
+      "m": 1,
+      "N": 32,
+      "offset": 0,
+      "k": 1,
+      "unmatched": 22,
+      "bottleneck": 0,
+      "l1": 104,
+      "maxGap": 28,
+      "checks": 77,
+      "spanMax": 32,
+      "spanMedian": 32,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 32,
+          "packs": 0,
+          "crossBlockRecovered": 10
+        }
+      ]
+    },
+    {
+      "L": 32,
+      "m": 2,
+      "N": 31,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 31,
+      "bottleneck": 0,
+      "l1": 4526,
+      "maxGap": 169,
+      "checks": 165,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 31,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 32,
+      "m": 3,
+      "N": 30,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 30,
+      "bottleneck": 0,
+      "l1": 58200,
+      "maxGap": 970,
+      "checks": 1063,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 30,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "m": 1,
+      "N": 64,
+      "offset": 0,
+      "k": 3,
+      "unmatched": 34,
+      "bottleneck": 0,
+      "l1": 180,
+      "maxGap": 46,
+      "checks": 141,
+      "spanMax": 48,
+      "spanMedian": 45,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 64,
+          "packs": 0,
+          "crossBlockRecovered": 30
+        },
+        {
+          "width": 64,
+          "unmatched": 34,
+          "packs": 3,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "m": 2,
+      "N": 63,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 63,
+      "bottleneck": 0,
+      "l1": 6426,
+      "maxGap": 237,
+      "checks": 229,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 63,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "m": 3,
+      "N": 62,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 62,
+      "bottleneck": 0,
+      "l1": 116436,
+      "maxGap": 1938,
+      "checks": 1127,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 62,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "m": 1,
+      "N": 128,
+      "offset": 0,
+      "k": 9,
+      "unmatched": 38,
+      "bottleneck": 5,
+      "l1": 224,
+      "maxGap": 42,
+      "checks": 269,
+      "spanMax": 66,
+      "spanMedian": 48,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 118,
+          "packs": 1,
+          "crossBlockRecovered": 80
+        },
+        {
+          "width": 64,
+          "unmatched": 78,
+          "packs": 5,
+          "crossBlockRecovered": 40
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "m": 2,
+      "N": 127,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 127,
+      "bottleneck": 0,
+      "l1": 8802,
+      "maxGap": 273,
+      "checks": 357,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 127,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 127,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "m": 3,
+      "N": 126,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 126,
+      "bottleneck": 0,
+      "l1": 221508,
+      "maxGap": 1874,
+      "checks": 1255,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 126,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 126,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "m": 1,
+      "N": 256,
+      "offset": 0,
+      "k": 17,
+      "unmatched": 86,
+      "bottleneck": 7,
+      "l1": 328,
+      "maxGap": 86,
+      "checks": 525,
+      "spanMax": 130,
+      "spanMedian": 66,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 246,
+          "packs": 1,
+          "crossBlockRecovered": 160
+        },
+        {
+          "width": 64,
+          "unmatched": 146,
+          "packs": 11,
+          "crossBlockRecovered": 60
+        },
+        {
+          "width": 256,
+          "unmatched": 86,
+          "packs": 17,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "m": 2,
+      "N": 255,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 255,
+      "bottleneck": 0,
+      "l1": 13010,
+      "maxGap": 545,
+      "checks": 613,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 255,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 255,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "m": 3,
+      "N": 254,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 254,
+      "bottleneck": 0,
+      "l1": 395224,
+      "maxGap": 2746,
+      "checks": 1511,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 254,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 254,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "m": 1,
+      "N": 512,
+      "offset": 0,
+      "k": 37,
+      "unmatched": 142,
+      "bottleneck": 7,
+      "l1": 456,
+      "maxGap": 142,
+      "checks": 1037,
+      "spanMax": 223,
+      "spanMedian": 153,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 492,
+          "packs": 2,
+          "crossBlockRecovered": 350
+        },
+        {
+          "width": 64,
+          "unmatched": 302,
+          "packs": 21,
+          "crossBlockRecovered": 160
+        },
+        {
+          "width": 256,
+          "unmatched": 142,
+          "packs": 37,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "m": 2,
+      "N": 511,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 511,
+      "bottleneck": 68,
+      "l1": 18342,
+      "maxGap": 689,
+      "checks": 1125,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 511,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 511,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 256,
+          "unmatched": 511,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "m": 3,
+      "N": 510,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 510,
+      "bottleneck": 0,
+      "l1": 609960,
+      "maxGap": 3490,
+      "checks": 2023,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 510,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 510,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 256,
+          "unmatched": 510,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "m": 1,
+      "N": 1024,
+      "offset": 0,
+      "k": 94,
+      "unmatched": 84,
+      "bottleneck": 4,
+      "l1": 560,
+      "maxGap": 146,
+      "checks": 2061,
+      "spanMax": 236,
+      "spanMedian": 157,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 974,
+          "packs": 5,
+          "crossBlockRecovered": 890
+        },
+        {
+          "width": 64,
+          "unmatched": 584,
+          "packs": 44,
+          "crossBlockRecovered": 500
+        },
+        {
+          "width": 256,
+          "unmatched": 314,
+          "packs": 71,
+          "crossBlockRecovered": 230
+        },
+        {
+          "width": 1024,
+          "unmatched": 84,
+          "packs": 94,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "m": 2,
+      "N": 1023,
+      "offset": 0,
+      "k": 4,
+      "unmatched": 623,
+      "bottleneck": 4,
+      "l1": 25560,
+      "maxGap": 777,
+      "checks": 2149,
+      "spanMax": 828,
+      "spanMedian": 633,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 1023,
+          "packs": 0,
+          "crossBlockRecovered": 400
+        },
+        {
+          "width": 64,
+          "unmatched": 1023,
+          "packs": 0,
+          "crossBlockRecovered": 400
+        },
+        {
+          "width": 256,
+          "unmatched": 1023,
+          "packs": 0,
+          "crossBlockRecovered": 400
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "m": 3,
+      "N": 1022,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 1022,
+      "bottleneck": 2,
+      "l1": 743900,
+      "maxGap": 3978,
+      "checks": 3047,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 1022,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 1022,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 256,
+          "unmatched": 1022,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "m": 1,
+      "N": 2048,
+      "offset": 0,
+      "k": 186,
+      "unmatched": 188,
+      "bottleneck": 0,
+      "l1": 864,
+      "maxGap": 188,
+      "checks": 4109,
+      "spanMax": 384,
+      "spanMedian": 220,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 1988,
+          "packs": 6,
+          "crossBlockRecovered": 1800
+        },
+        {
+          "width": 64,
+          "unmatched": 1158,
+          "packs": 89,
+          "crossBlockRecovered": 970
+        },
+        {
+          "width": 256,
+          "unmatched": 608,
+          "packs": 144,
+          "crossBlockRecovered": 420
+        },
+        {
+          "width": 1024,
+          "unmatched": 248,
+          "packs": 180,
+          "crossBlockRecovered": 60
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "m": 2,
+      "N": 2047,
+      "offset": 0,
+      "k": 12,
+      "unmatched": 847,
+      "bottleneck": 7,
+      "l1": 33852,
+      "maxGap": 1053,
+      "checks": 4197,
+      "spanMax": 1529,
+      "spanMedian": 1061,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 2047,
+          "packs": 0,
+          "crossBlockRecovered": 1200
+        },
+        {
+          "width": 64,
+          "unmatched": 2047,
+          "packs": 0,
+          "crossBlockRecovered": 1200
+        },
+        {
+          "width": 256,
+          "unmatched": 2047,
+          "packs": 0,
+          "crossBlockRecovered": 1200
+        },
+        {
+          "width": 1024,
+          "unmatched": 1247,
+          "packs": 8,
+          "crossBlockRecovered": 400
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "m": 3,
+      "N": 2046,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 2046,
+      "bottleneck": 2,
+      "l1": 1090996,
+      "maxGap": 5954,
+      "checks": 5095,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 2046,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 2046,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 256,
+          "unmatched": 2046,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 1024,
+          "unmatched": 2046,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "m": 1,
+      "N": 4096,
+      "offset": 0,
+      "k": 372,
+      "unmatched": 376,
+      "bottleneck": 0,
+      "l1": 1928,
+      "maxGap": 376,
+      "checks": 8205,
+      "spanMax": 733,
+      "spanMedian": 354,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 3946,
+          "packs": 15,
+          "crossBlockRecovered": 3570
+        },
+        {
+          "width": 64,
+          "unmatched": 2286,
+          "packs": 181,
+          "crossBlockRecovered": 1910
+        },
+        {
+          "width": 256,
+          "unmatched": 1246,
+          "packs": 285,
+          "crossBlockRecovered": 870
+        },
+        {
+          "width": 1024,
+          "unmatched": 596,
+          "packs": 350,
+          "crossBlockRecovered": 220
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "m": 2,
+      "N": 4095,
+      "offset": 0,
+      "k": 27,
+      "unmatched": 1395,
+      "bottleneck": 40,
+      "l1": 51110,
+      "maxGap": 1805,
+      "checks": 8293,
+      "spanMax": 2360,
+      "spanMedian": 1577,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 4095,
+          "packs": 0,
+          "crossBlockRecovered": 2700
+        },
+        {
+          "width": 64,
+          "unmatched": 4095,
+          "packs": 0,
+          "crossBlockRecovered": 2700
+        },
+        {
+          "width": 256,
+          "unmatched": 4095,
+          "packs": 0,
+          "crossBlockRecovered": 2700
+        },
+        {
+          "width": 1024,
+          "unmatched": 2795,
+          "packs": 13,
+          "crossBlockRecovered": 1400
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "m": 3,
+      "N": 4094,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 4094,
+      "bottleneck": 304,
+      "l1": 1566680,
+      "maxGap": 7906,
+      "checks": 9191,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 4094,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 4094,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 256,
+          "unmatched": 4094,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 1024,
+          "unmatched": 4094,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "kind": "periodic-order2",
+      "m": 2,
+      "N": 4000,
+      "offset": 0,
+      "k": 40,
+      "unmatched": 0,
+      "bottleneck": 0,
+      "l1": 0,
+      "maxGap": 0,
+      "checks": 8103,
+      "spanMax": 100,
+      "spanMedian": 100,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 4000
+        },
+        {
+          "width": 64,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 4000
+        },
+        {
+          "width": 256,
+          "unmatched": 900,
+          "packs": 31,
+          "crossBlockRecovered": 900
+        },
+        {
+          "width": 1024,
+          "unmatched": 100,
+          "packs": 39,
+          "crossBlockRecovered": 100
+        }
+      ]
+    },
+    {
+      "kind": "periodic-order2",
+      "m": 3,
+      "N": 4000,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 4000,
+      "bottleneck": 0,
+      "l1": 7200000,
+      "maxGap": 36000,
+      "checks": 9003,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 256,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 1024,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "kind": "zero",
+      "m": 1,
+      "N": 4000,
+      "offset": 0,
+      "k": 0,
+      "unmatched": 4000,
+      "bottleneck": 1,
+      "l1": 72000,
+      "maxGap": 36000,
+      "checks": 8013,
+      "spanMax": null,
+      "spanMedian": null,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 64,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 256,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        },
+        {
+          "width": 1024,
+          "unmatched": 4000,
+          "packs": 0,
+          "crossBlockRecovered": 0
+        }
+      ]
+    },
+    {
+      "kind": "interleaved",
+      "m": 1,
+      "N": 1000,
+      "offset": 0,
+      "k": 100,
+      "unmatched": 0,
+      "bottleneck": 0,
+      "l1": 0,
+      "maxGap": 0,
+      "checks": 2013,
+      "spanMax": 10,
+      "spanMedian": 10,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 380,
+          "packs": 62,
+          "crossBlockRecovered": 380
+        },
+        {
+          "width": 64,
+          "unmatched": 60,
+          "packs": 94,
+          "crossBlockRecovered": 60
+        },
+        {
+          "width": 256,
+          "unmatched": 20,
+          "packs": 98,
+          "crossBlockRecovered": 20
+        }
+      ]
+    },
+    {
+      "kind": "clustered",
+      "m": 1,
+      "N": 1000,
+      "offset": 0,
+      "k": 100,
+      "unmatched": 0,
+      "bottleneck": 0,
+      "l1": 0,
+      "maxGap": 0,
+      "checks": 2013,
+      "spanMax": 901,
+      "spanMedian": 901,
+      "blocks": [
+        {
+          "width": 16,
+          "unmatched": 1000,
+          "packs": 0,
+          "crossBlockRecovered": 1000
+        },
+        {
+          "width": 64,
+          "unmatched": 1000,
+          "packs": 0,
+          "crossBlockRecovered": 1000
+        },
+        {
+          "width": 256,
+          "unmatched": 1000,
+          "packs": 0,
+          "crossBlockRecovered": 1000
+        }
+      ]
+    }
+  ],
+  "normalityProved": false,
+  "kernelChecked": false,
+  "ownerBlob": "7f2ca06b52dd6ee1719a9d4e988cb6f2e049b2a4",
+  "execution": "Exact fetched owner and diagnostic executed in JS tool runtime; no native kernel or GMP timing."
+}
