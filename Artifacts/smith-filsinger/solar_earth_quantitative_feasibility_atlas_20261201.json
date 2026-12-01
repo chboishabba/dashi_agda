@@ -186,5 +186,81 @@
       "gross_headroom": "2/35",
       "scope": "dimensionless conditional algebra, not a fit to Lin"
     }
+  },
+  "same_incident_planar_state_comparison": {
+    "status": "CONDITIONAL_NUMERICAL_REEVALUATION",
+    "execution": "Independent JavaScript translation of donor 2x2 operator, 5 S candidate agrees with committed prior result; not Python execution, not certified rounded outer.",
+    "source_blob": "eda42de59671800c5601c8ade4a534feaf1fe6e7",
+    "conditions": {
+      "natural_drive_Hz": 0.005,
+      "hall_S": 5,
+      "soil_S_m": 0.01,
+      "altitude_m": 110000,
+      "alfven_speed_m_s": 1000000,
+      "source": "same fixed upper incident TM mode, 1 kW normalization only"
+    },
+    "rows": [
+      {
+        "wavelength_km": 100,
+        "passive": {
+          "pedersen_S": 5,
+          "rank_one_candidate_W_per_kW": 0.0000014400136460999704,
+          "full_pointwise_outer_W_per_kW": 0.000029583073459889106,
+          "ledger_relative_residual": -5.063805863351619e-14
+        },
+        "active": {
+          "pedersen_S": 3,
+          "rank_one_candidate_W_per_kW": 0.0000033572817053501237,
+          "full_pointwise_outer_W_per_kW": 0.00006897067278835655,
+          "ledger_relative_residual": -2.756169667932054e-15
+        },
+        "gross_advantage_interval_W_per_kW": [
+          -0.000026225791754538983,
+          0.00006753065914225658
+        ],
+        "ideal_full_matching_gain_W_per_kW": 0.000039387599328467437
+      },
+      {
+        "wavelength_km": 1000,
+        "passive": {
+          "pedersen_S": 5,
+          "rank_one_candidate_W_per_kW": 0.8178690516654992,
+          "full_pointwise_outer_W_per_kW": 1.0996223168854729,
+          "ledger_relative_residual": 5.2999251786146785e-17
+        },
+        "active": {
+          "pedersen_S": 3,
+          "rank_one_candidate_W_per_kW": 1.906060614620273,
+          "full_pointwise_outer_W_per_kW": 2.5621947412854396,
+          "ledger_relative_residual": -1.411496782787868e-16
+        },
+        "gross_advantage_interval_W_per_kW": [
+          0.8064382977348001,
+          1.7443256896199404
+        ],
+        "ideal_full_matching_gain_W_per_kW": 1.4625724243999667
+      },
+      {
+        "wavelength_km": 10000,
+        "passive": {
+          "pedersen_S": 5,
+          "rank_one_candidate_W_per_kW": 1.3412297344961803,
+          "full_pointwise_outer_W_per_kW": 1.6085035272592143,
+          "ledger_relative_residual": 5.0410599385281e-17
+        },
+        "active": {
+          "pedersen_S": 3,
+          "rank_one_candidate_W_per_kW": 3.124944670209505,
+          "full_pointwise_outer_W_per_kW": 3.7469529301596554,
+          "ledger_relative_residual": -2.528704661056258e-16
+        },
+        "gross_advantage_interval_W_per_kW": [
+          1.5164411429502906,
+          2.405723195663475
+        ],
+        "ideal_full_matching_gain_W_per_kW": 2.138449402900441
+      }
+    ],
+    "scope": "Rank-one resistive candidate lower, unrestricted pointwise matching relaxed upper; not broadband hardware. Difference intervals conditional on numerical surrogate, no atmospheric cost and no upstream load feedback. Same boundary fixed incident, NOT same exterior solar forcing."
   }
 }

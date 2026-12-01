@@ -78,6 +78,17 @@ def material_fibre_ratio(initial,target):
     if s<=0 or t<0:raise ValueError('conductance chart')
     return t/s
 
+def same_incident_planar():
+    from solar_earth_coarse_source_access import plane_case
+    rows=[]
+    for wavelength in (100,1000,10000):
+        p=plane_case(.005,wavelength,5,5,.01)
+        a=plane_case(.005,wavelength,3,5,.01)
+        lo=1000*(a['resistive_candidate']-p['fixed_source_outer'])
+        hi=1000*(a['fixed_source_outer']-p['resistive_candidate'])
+        rows.append(dict(wavelength_km=wavelength,passive=p,active=a,gross_interval_W_per_kW=[lo,hi]))
+    return rows
+
 def fixture():
     z=summarize();assert z['alfven_delta_GW']>0 and z['dc_delta_GW']<0
     assert material_fibre_ratio(5,3)==Q(3,5)
@@ -87,6 +98,7 @@ def fixture():
     assert scalar_reverse(2,1,1,5,S.Rational(2,35),0)['sheet_upper']==3
     assert compare_intervals(['1/5','1/5'],['1/7','1/7'],['2/35','2/35'],True)['upper']==0
     assert compare_intervals([0,1],[0,1],[0,1],True)['classification']=='UNRESOLVED'
+    for r in same_incident_planar():assert r['gross_interval_W_per_kW'][0]<=r['gross_interval_W_per_kW'][1]
     print('PASS pinned receipt arithmetic, ideal scalar load optimum, reverse threshold and net interval',flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--fixture',action='store_true');a=p.parse_args()

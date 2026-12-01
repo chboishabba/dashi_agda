@@ -31,3 +31,15 @@ W0 solar wind and W2 waves: source evidence exists, loaded natural covariance an
 ## 7. Closure and acceptance
 
 A source: authenticated same-event directional E/H and MHD boundary covariance, geometry and absolute normalization, outward response under load; original Lin figure diagnostics not enough. B atmospheric: same-event n,T,neutral and B profiles, collision and neutral reservoir model -> feasible sheet/field trajectories; no ad hoc selecting 3 S. C excitation: measured independent source-separated material response and input work; required frequency/area cannot be inferred from source frequency or map peak. D extraction: matched common-source loaded port and return across candidates, conductor/contact/load limits and strongest passive lower/upper. E net: complete restoration and same history interval; no positive claim without positive lower. F formal: existing support jets, interval and MHD/Maxwell owners, user-run fixtures, kernel, continuum and physical acceptance in parallel. No local Python/CI/kernel performed; new consumer prints pinned receipt arithmetic and exact conditional scalar fixtures with --fixture. 
+
+## 8. Same-incident planar material-state comparison
+
+Independent JavaScript numerical evaluation of the existing 2x2 planar donor (blob eda42de5); 5 S rank-one candidate matches earlier receipt. Same 5 mHz fixed upper incident TM mode, Hall 5 S, soil 0.01 S/m, altitude 110 km, vA 1e6 m/s. Reoptimized both material cases over the same load chart: 181-direction resistive candidate lower, full complex two-port matching relaxation upper. The difference [active candidate-passive outer, active outer-passive candidate] brackets conditional optimum advantage before cost, subject to numerical accuracy (not certified outward). This fixes the earlier weak passive comparator; no upstream source feedback, no actual actuator, no global simulation power scaling.
+
+| Wavelength km | Passive candidate W/kW | Passive outer W/kW | Active candidate W/kW | Active outer W/kW | Gross advantage interval W/kW |
+|---|---:|---:|---:|---:|---:|
+| 100 | 0.000001440014 | 0.00002958307 | 0.000003357282 | 0.00006897067 | [-0.00002622579, 0.00006753066] |
+| 1000 | 0.8178691 | 1.099622 | 1.906061 | 2.562195 | [0.8064383, 1.744326] |
+| 10000 | 1.341230 | 1.608504 | 3.124945 | 3.746953 | [1.516441, 2.405723] |
+
+Cost ceiling refers to model upper-boundary incident watts only, not real transmitter input. Any positive candidate requires independent material maintenance cost and same-exterior source loaded replay. Do not infer that a physical conductance change at these wavelengths is reachable.
