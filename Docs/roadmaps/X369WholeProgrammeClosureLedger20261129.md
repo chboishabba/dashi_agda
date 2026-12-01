@@ -1112,3 +1112,35 @@ Formal proof and source regressions written; no kernel/native/CI
 execution. Attribution: Kornienko original Leech-LILA, Brown
 discussion direction, DASHI integration, Sophontic paired methods,
 JMD and classical computational/sheaf/geometric owners distinct.
+
+
+### CURRENT — whole integrated learning path and matched memory training
+Leech 6975c41 adds teacher-forced segmented AR target coverage,
+actual retained vs reset histories on same dev tokens, one row per
+bounded invocation, matched aggregate CE/perplexity; optional
+ar_adaptive_stream actual signed joint-source proposals. Leech
+adeb5be unifies local reuse and optional paired/segmented training
+on one adaptive_unified checkpoint chain; ordinary family traversal
+always present, each auxiliary mode owns independent absolute
+cursor, final Fisher, endpoint and layer geometry retained. Block
+keeps block objective; segmented auxiliary only on AR. Shared
+storage alias refuses prefix/cache reuse. Separate arms are matched
+ablations, not new models. No optional data requirement for P0.
+Independent finite checks executed: 6240 layer visits, 1024
+objective cursor cases, 278784 parameter-family/case pairs
+(families/cases 1..32), 16384 segment target-cover cases (length
+and window 1..128), all passed. Not committed tests, GPU or kernel.
+Formal local section soundness written via product eta and existing
+congruence. Current complete source path for declared scope:
+local execution -> recurrent source -> ordinary and optional
+supervision -> source-replayed update -> immutable checkpoint ->
+matched AR/block/paired/stream eval -> native generation.
+Next non-blocking research: improve actual sparse locality beyond
+selected expert group reuse, use actual affine/cap observer squares
+for reduced active history; retain old KV or exact original-policy
+replay for full archive reopening; learned E8/Leech action and
+interaction semantics on real independently labelled data; fault
+injection and persistent federation. No proof that arbitrary
+nonlinear learned source admits compact global quotient. Existing
+production lane needs actual native acceptance and quality curves.
+No CI or kernel execution. Formal module is source-written only.

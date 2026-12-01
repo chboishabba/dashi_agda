@@ -143,7 +143,7 @@ module LocalTransport (A H O S : Set)
   read orientationPort q = proj₂ (proj₂ q)
 
   restrict : ∀ {v p} → Touch v p → Stalk v → PortValue p
-  restrict (sourceTouch p) (a , h) = read p (local a h)
+  restrict (sourceTouch p) ah = read p (local (proj₁ ah) (proj₂ ah))
   restrict (targetTouch p) x = x
 
   fabric : HF.TypedHyperfabric Endpoint Port
@@ -197,9 +197,14 @@ module LocalTransport (A H O S : Set)
   -- Pointwise, not proof/section identity.
   sectionSound : (q : HF.GlobalSection fabric) →
     local (proj₁ (reopenInput q)) (proj₂ (reopenInput q)) ≡ reopenOutput q
-  sectionSound q with local (proj₁ (reopenInput q)) (proj₂ (reopenInput q))
-    | portLaw q outputPort | portLaw q historyPort | portLaw q orientationPort
-  ... | o , (h , s) | refl | refl | refl = refl
+  productEta : (r : O × (H × S)) →
+    r ≡ (proj₁ r , (proj₁ (proj₂ r) , proj₂ (proj₂ r)))
+  productEta (o , (h , s)) = refl
+
+  sectionSound q = trans
+    (productEta (local (proj₁ (reopenInput q)) (proj₂ (reopenInput q))))
+    (Future.cong₂ _,_ (portLaw q outputPort)
+      (Future.cong₂ _,_ (portLaw q historyPort) (portLaw q orientationPort)))
 
   -- Cache reuse is legitimate with a frozen operator and exact input
   -- equality; equality of chart/sign/shape alone does not pay this.
