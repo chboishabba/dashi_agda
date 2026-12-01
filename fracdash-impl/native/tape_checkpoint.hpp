@@ -11,6 +11,10 @@
 #include <filesystem>
 #include <fstream>
 #include <type_traits>
+#include <sstream>
+#include <cerrno>
+#include <fcntl.h>
+#include <unistd.h>
 
 namespace dashi::native {
 using fractran::Counter;
@@ -98,7 +102,7 @@ struct Reader {
     Digits digits(){Digits v;auto n=size();v.reserve(n);while(n--)v.push_back(trit());return v;}
     Counter counter(){return Counter(digits());}
     bool flag(){auto n=number();require(n<=1,"invalid flag");return n==1;}
-    void end(){in.clear();in>>std::ws;require(in.peek()==std::char_traits<char>::eof(),"trailing checkpoint content");}
+    void end(){require(!in.bad(),"checkpoint read failed");in.clear();in>>std::ws;require(in.peek()==std::char_traits<char>::eof()&&!in.bad(),"trailing checkpoint content or read failure");}
 };
 inline void put(std::ostream& o,std::size_t n){o<<n<<' ';}
 inline void putTrit(std::ostream& o,Trit t){require(valid(t),"invalid trit");put(o,static_cast<std::size_t>(t+1));}
@@ -122,11 +126,30 @@ template<class Policy> Snapshot<Policy> read(std::istream& in){
     auto state=[&](){if constexpr(std::is_same_v<Policy,TapePolicy>)return readTape(r);else return readFraction(r);};
     Snapshot<Policy> h(std::move(p),state());auto n=r.size();h.path.reserve(n);while(n--)h.path.push_back(r.number());h.current=state();h.stopped=r.flag();r.end();require(h.verify(),"checkpoint replay mismatch");return h;
 }
-// Caller supplies an exclusive temporary path on the same filesystem.
-// Rename provides atomic publication, not power-loss fsync durability.
+// Linux durable publication: exclusive temp, file sync, rename, directory sync.
+// Use a private checkpoint directory and a temp path in the same directory.
+// On directory-sync failure the new file may already be visible; report error.
 template<class Policy> void publish(const std::filesystem::path& path,const std::filesystem::path& temp,const Snapshot<Policy>& h){
-    require(path!=temp,"temporary path aliases destination");
-    {std::ofstream o(temp,std::ios::trunc);require(bool(o),"open failed");write(o,h);o.close();require(bool(o),"close failed");}
-    std::filesystem::rename(temp,path);
+    require(path!=temp&&path.parent_path()==temp.parent_path(),"temp must be distinct and in destination directory");
+    std::ostringstream o;write(o,h);const auto bytes=o.str();
+    int fd=::open(temp.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
+    require(fd>=0,"exclusive checkpoint temp open failed");
+    bool renamed=false;
+    try {
+        std::size_t done=0;
+        while(done<bytes.size()){
+            auto n=::write(fd,bytes.data()+done,bytes.size()-done);
+            if(n<0&&errno==EINTR)continue;
+            require(n>0,"checkpoint write failed");done+=static_cast<std::size_t>(n);
+        }
+        require(::fsync(fd)==0,"checkpoint file sync failed");
+        int closeResult=::close(fd);fd=-1;require(closeResult==0,"checkpoint close failed");
+        std::filesystem::rename(temp,path);renamed=true;
+        auto dir=path.parent_path();if(dir.empty())dir=".";
+        fd=::open(dir.c_str(),O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+        require(fd>=0,"checkpoint directory open failed");
+        require(::fsync(fd)==0,"checkpoint directory sync failed");
+        closeResult=::close(fd);fd=-1;require(closeResult==0,"checkpoint directory close failed");
+    }catch(...){if(fd>=0)::close(fd);if(!renamed)::unlink(temp.c_str());throw;}
 }
 } // namespace dashi::native
