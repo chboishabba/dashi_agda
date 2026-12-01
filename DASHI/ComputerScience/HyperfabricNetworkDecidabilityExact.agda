@@ -75,12 +75,36 @@ module Network (S : Set) (step : S → S) where
   regionExcludesTarget : ∀ {P seed} → ClosedRegion P seed → Avoids P seed
   regionExcludesTarget cert n = ClosedRegion.excludes cert _ (regionAt cert n)
 
+  -- Finite negative evidence is cumulative and never a divergence proof.
+  NoHitThrough : (P : S → Set) → S → Nat → Set
+  NoHitThrough P seed zero = P (at seed zero) → ⊥
+  NoHitThrough P seed (suc n) =
+    NoHitThrough P seed n × (P (at seed (suc n)) → ⊥)
+
+  prefixCheck : (P : S → Set) →
+    ((s : S) → P s ⊎ (P s → ⊥)) →
+    (seed : S) (n : Nat) → Reaches P seed ⊎ NoHitThrough P seed n
+  prefixCheck P decide seed zero with decide (at seed zero)
+  ... | inj₁ hit = inj₁ (zero , hit)
+  ... | inj₂ miss = inj₂ miss
+  prefixCheck P decide seed (suc n) with prefixCheck P decide seed n
+  ... | inj₁ hit = inj₁ hit
+  ... | inj₂ prior with decide (at seed (suc n))
+  ...   | inj₁ hit = inj₁ (suc n , hit)
+  ...   | inj₂ miss = inj₂ (prior , miss)
+
   -- A proof-bearing three-way readout, NOT a total decision algorithm.
-  -- Unknown retains the source and the actual checked observation horizon.
   data Observation (P : S → Set) (seed : S) : Set where
     reached : Reaches P seed → Observation P seed
     excluded : Avoids P seed → Observation P seed
-    unresolved : Nat → Observation P seed
+    unresolved : (n : Nat) → NoHitThrough P seed n → Observation P seed
+
+  observeThrough : (P : S → Set) →
+    ((s : S) → P s ⊎ (P s → ⊥)) →
+    (seed : S) (n : Nat) → Observation P seed
+  observeThrough P decide seed n with prefixCheck P decide seed n
+  ... | inj₁ hit = reached hit
+  ... | inj₂ miss = unresolved n miss
 
 ------------------------------------------------------------------------
 -- Literal same-start Syracuse orbit. Reuse the existing map, stopping
@@ -160,11 +184,13 @@ programSize (i ∷ is) = suc (programSize is)
 
 sourceHalts : CM.CM2Program → C.Config → Set
 sourceHalts p seed = W.Source.Halts seed
-  where module W = CM.WholeSimulation p
+  where
+    module W = CM.WholeSimulation p
 
 networkHalts : CM.CM2Program → C.Config → Set
 networkHalts p seed = Σ Nat (λ n → W.Target.H.pointAt (W.Target.whole seed) n ≡ nothing)
-  where module W = CM.WholeSimulation p
+  where
+    module W = CM.WholeSimulation p
 
 sourceModel : U.UniversalComputationSource
 sourceModel = record
@@ -179,12 +205,14 @@ networkModel = record
 sourceToNetwork : (p : CM.CM2Program) (seed : C.Config) →
   sourceHalts p seed → networkHalts p seed
 sourceToNetwork p seed (n , eq) = n , trans (W.wholeAt seed n) eq
-  where module W = CM.WholeSimulation p
+  where
+    module W = CM.WholeSimulation p
 
 networkToSource : (p : CM.CM2Program) (seed : C.Config) →
   networkHalts p seed → sourceHalts p seed
 networkToSource p seed (n , eq) = n , trans (sym (W.wholeAt seed n)) eq
-  where module W = CM.WholeSimulation p
+  where
+    module W = CM.WholeSimulation p
 
 pullbackDecider : U.ExactHaltingDecider networkModel → U.ExactHaltingDecider sourceModel
 pullbackDecider decider = record
