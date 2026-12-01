@@ -5,13 +5,17 @@ set -euo pipefail
 if [[ $# != 2 ]]; then
     echo "usage: bash $0 BLAZE_SOURCE_CHECKOUT CAPTURE_DIRECTORY" >&2; exit 2
 fi
-for c in git node blaze timeout realpath sha256sum; do
+for c in git node blaze timeout realpath sha256sum tee; do
     command -v "$c" >/dev/null || { echo "missing $c" >&2; exit 2; }
 done
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 upstream=$(realpath -- "$1")
 out=$(realpath -m -- "$2")
-rev=$(git -C "$upstream" rev-parse HEAD)
+rev=6ccd12aa99b0c70890c699aa4feb8dc712295ff3
+git -C "$upstream" cat-file -e "$rev^{commit}" || {
+    echo "Fetch the pinned upstream commit $rev into the supplied clone first." >&2; exit 2;
+}
+case "$out/" in "$upstream/"*) echo "Capture directory must be outside the upstream checkout" >&2; exit 2;; esac
 rel=crates/blaze-ladder/src/front2/tables/task.rs
 pin=a14f976814a6226ccea6475b91c1468d6374d732
 actual=$(git -C "$upstream" rev-parse "$rev:$rel")
@@ -50,7 +54,7 @@ rc=0
 (
     cd "$scratch"
     timeout --kill-after=5s 90s blaze test -p blaze-ladder --status-every 5 -- hf_dashi_export_kept_v1 --nocapture
-) > "$attempt/test.log" 2>&1 || rc=$?
+) 2>&1 | tee "$attempt/test.log" || rc=$?
 printf '%s\n' "$rc" > "$attempt/exit-status"
 if [[ $rc != 0 ]]; then
     echo "Blaze export not accepted (exit $rc); log: $attempt/test.log" >&2
