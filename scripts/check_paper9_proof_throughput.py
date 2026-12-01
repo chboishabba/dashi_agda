@@ -37,7 +37,7 @@ def main():
     state=json.loads(a.checkpoint.read_text()) if a.checkpoint.exists() else dict(header=header,jobs={})
     if state["header"]!=header: raise ValueError("checkpoint mismatch")
     jobs=[("normal",d,i,m) for d in a.digits for i in range(a.reps) for m in names[i%len(names):]+names[:i%len(names)]]
-    jobs += [(case,10000,0,m) for case in ("guard","series") for m in ("dag","adaptive","valuation4_adaptive")]
+    jobs += [(case,10000,0,m) for case in ("guard","series") for m in ("dag","adaptive","valuation4_adaptive","valuation4_dag","valuation4_dag_adaptive")]
     def key(j): return ":".join(map(str,j))
     if set(state["jobs"])-{key(j) for j in jobs}: raise ValueError("unknown checkpoint job")
     def run(args):
@@ -65,22 +65,32 @@ def main():
         if len(rows)!=1: raise ValueError("trace counters")
         counter=dict(t.split("=",1) for t in rows[0].split()[1:])
         if case!="normal" and int(counter["attempts"])<2: raise ValueError("stress did not retry")
-        if m in ("adaptive","valuation4_adaptive"):
+        if m in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive"):
             repair=[l for l in r["stdout"].splitlines() if l.startswith("REPAIR_SUMMARY ")]
             if len(repair)!=1: raise ValueError("repair counters")
             rr={k:int(v) for k,v in (t.split("=",1) for t in repair[0].split()[1:])}
             if rr["root_repairs"]+rr["series_repairs"]!=int(counter["attempts"])-1 or int(counter["source_traversals"])!=1+rr["series_repairs"]: raise ValueError("repair accounting")
             if case=="guard" and rr["root_repairs"]<1: raise ValueError("guard-only control")
             if case=="series" and rr["series_repairs"]<1: raise ValueError("series extension control")
+        if m in ("dag","adaptive","valuation4_dag","valuation4_dag_adaptive"):
+            dag=[l for l in r["stdout"].splitlines() if l.startswith("DAG_SUMMARY ")]
+            if len(dag)!=1: raise ValueError("DAG counters")
+            dr={k:int(v) for k,v in (t.split("=",1) for t in dag[0].split()[1:])}
+            if dr["computed_merges"]+dr["reused_merges"]!=dr["scheduled_merges"] or dr["peak_entries"]>8192:
+                raise ValueError("DAG accounting")
+            if int(counter["attempts"])==1 and (dr["hits"] or dr["reused_merges"] or dr["reopened_bytes"]):
+                raise ValueError("unexpected first-attempt reuse")
+            if case=="series" and m in ("valuation4_dag","valuation4_dag_adaptive") and not (dr["hits"] and dr["reused_merges"] and dr["reopened_bytes"]):
+                raise ValueError("series retry did not reopen a valuation subtree")
         if verify(a.bundles/r["bundle"],replay=False)!=manifest: raise ValueError("persisted bundle mismatch")
     # Matched schedules must have literal identical source factors,
     # not just the same certified decimal output. Adaptive schedules
     # are allowed different cutoff/bit coordinates.
     def matched(j,r):
         case,d,i,m=j
-        if case!="normal" or m in ("adaptive","valuation4_adaptive"): return
+        if case!="normal" or m in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive"): return
         for other in names:
-            if other in ("adaptive","valuation4_adaptive"): continue
+            if other in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive"): continue
             prior=state["jobs"].get(key((case,d,i,other)))
             if prior and prior["status"]=="pass" and prior["row"]["manifest"]["files"]!=r["manifest"]["files"]:
                 raise ValueError("matched source trace mismatch "+other)
