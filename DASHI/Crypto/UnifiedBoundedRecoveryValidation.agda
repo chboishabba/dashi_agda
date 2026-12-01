@@ -18,3 +18,4 @@ import DASHI.Crypto.ModularHyperfabricTemporalWeldExact
 import DASHI.Crypto.ModularHyperfabricSharedReplayExact
 import DASHI.Crypto.ModularHyperfabricBranchingDAGExact
 import DASHI.Crypto.ModularHyperfabricMemoizedConsumerExact
+import DASHI.Crypto.ModularHyperfabricWireAdmissionExact
