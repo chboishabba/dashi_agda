@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Single local compiler acceptance entry point; no CI or uploads.
+set -euo pipefail
+if [[ $# != 2 ]]; then echo "usage: bash $0 BLAZE_SOURCE_CHECKOUT CAPTURE_DIRECTORY" >&2; exit 2; fi
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+root=$(cd -- "$here/../.." && pwd)
+out=$(realpath -m -- "$2")
+mkdir -p -- "$out/acceptance"
+attempt=$(mktemp -d "$out/acceptance/run.XXXXXX")
+echo "Acceptance logs: $attempt"
+for c in node g++ timeout blaze git; do command -v "$c" >/dev/null || { echo "missing $c"; exit 2; }; done
+# Keep logs, including failures. No assumption that upstream compilation can
+# complete cold in one 90 second window.
+node "$here/check_blaze_kept_capture.js" | tee "$attempt/transport.log"
+node "$here/check_kept_cfg.js" | tee "$attempt/lowering.log"
+timeout --kill-after=5s 90s g++ -std=c++20 -O2 -Wall -Wextra -Werror "$root/fracdash-impl/native/hf_run.cpp" -o "$attempt/hf_run" 2>&1 | tee "$attempt/build.log"
+node "$here/check_native_cfg_cli.js" "$attempt/hf_run" "$attempt/native" | tee "$attempt/native.log"
+bash "$here/capture_blaze_kept.sh" "$1" "$out/capture" | tee "$attempt/capture.log"
+capture=$(cat "$out/capture/latest-success")
+case "$capture/" in "$out/capture/attempts/"*) ;; *) echo "unexpected capture path"; exit 2;; esac
+node "$here/check_blaze_integration.js" "$attempt/hf_run" "$capture/records" "$attempt/integration" | tee "$attempt/integration.log"
+printf 'PASS\n' > "$attempt/status"
+printf 'Acceptance receipt: %s/integration/receipt.json\n' "$attempt"
