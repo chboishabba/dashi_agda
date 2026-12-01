@@ -375,7 +375,7 @@ module _ {Matrix Complex : Set} {N : Nat}
       (descendObservable n q w positive g)
 
   adjacentTelescope : (n q : Nat) (w : Test (Core.iterateBlocking (suc n) q)) →
-    PositiveWeight (Core.iterateBlocking (suc n) q) w →
+    (positive : PositiveWeight (Core.iterateBlocking (suc n) q) w) →
     ∀ f g →
       bottomCovariance n (Core.blockingIndex q) w positive f g
         ≡ bottomCovariance (suc n) q w positive f g
@@ -388,17 +388,10 @@ module _ {Matrix Complex : Set} {N : Nat}
       left = descendObservable n m w positive f
       right = descendObservable n m w positive g
     in
-    change
-      Step.fineCovariance m middle midPositive left right
-        ≡ Step.fineCovariance q (Adjacent.lowerWeight q middle midPositive)
-            (Adjacent.lowerPositive q middle midPositive)
-            (Adjacent.transport q middle midPositive left)
-            (Adjacent.transport q middle midPositive right)
-          +ℝ Adjacent.signedResidual q middle midPositive left right
     Adjacent.adjacentExact q middle midPositive left right
 
   adjacentAbsoluteBound : (n q : Nat) (w : Test (Core.iterateBlocking (suc n) q)) →
-    PositiveWeight (Core.iterateBlocking (suc n) q) w →
+    (positive : PositiveWeight (Core.iterateBlocking (suc n) q) w) →
     ∀ f g →
       absℝ (bottomCovariance n (Core.blockingIndex q) w positive f g)
         ≤ℝ absℝ (bottomCovariance (suc n) q w positive f g)
