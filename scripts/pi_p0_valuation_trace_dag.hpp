@@ -22,8 +22,29 @@ struct TraceDAG {
  static constexpr size_t cap=4096;
  uint64_t hits=0,reusedMerges=0,computedMerges=0,retainedNodes=0,reopenedBytes=0;
  size_t peakEntries=0;
+ // Stable retained payload, not a process RSS or transient allocation cap.
+ size_t payloadBudget=64u*1024u*1024u, retainedPayload=0, peakRetainedPayload=0;
+ uint64_t evictedEntries=0;
  Writer writer;Canonical canonical;
- explicit TraceDAG(Writer w,Canonical c):writer(w),canonical(c){}
+ explicit TraceDAG(Writer w,Canonical c,size_t budget=64u*1024u*1024u):payloadBudget(budget),writer(w),canonical(c){}
+ static size_t payload(const Entry& e){
+  // Logical used magnitude limbs, capacity of native sparse vectors and
+  // trace string. Map allocator overhead/GMP spare capacity are not known.
+  return sizeof(Key)+sizeof(Entry)+
+   sizeof(mp_limb_t)*(mpz_size(e.value.x.p.get_mpz_t())+mpz_size(e.value.x.q.get_mpz_t())+mpz_size(e.value.x.t.get_mpz_t()))+
+   sizeof(Factor)*(e.value.p.capacity()+e.value.q.capacity())+e.trace.capacity();
+ }
+ static size_t payload(const Frontier& f){size_t n=0;for(const auto& e:f)n+=payload(e.second);return n;}
+ void trim(Frontier& f,size_t limit){
+  // Prefer large source subtrees, stable tie order by exact interval.
+  std::vector<Key> keys;for(const auto& e:f)keys.push_back(e.first);
+  std::sort(keys.begin(),keys.end(),[](Key a,Key b){auto wa=a.second-a.first,wb=b.second-b.first;return wa!=wb?wa>wb:a<b;});
+  size_t used=0;for(const auto& k:keys){auto it=f.find(k);auto n=payload(it->second);if(n>limit-used){f.erase(it);++evictedEntries;}else used+=n;}
+ }
+ void boundFrontiers(){
+  trim(next,payloadBudget);auto n=payload(next);trim(old,payloadBudget-n);
+  retainedPayload=n+payload(old);peakRetainedPayload=std::max(peakRetainedPayload,retainedPayload);
+ }
  void select(unsigned a,unsigned b,unsigned root,std::set<Key>& selected)const{
   if(b-a<4||selected.size()>=cap)return;
   if(canonical(root,a,b)){selected.emplace(a,b);return;}
@@ -53,8 +74,8 @@ struct TraceDAG {
   std::set<Key> selected;if(nextRoot)select(0,n,nextRoot,selected);
   Atlas atlas(6*n);Work w;auto result=walk(0,n,atlas,threads,selected,out,w);
   if(w.reused+w.computed!=n-1||w.next.size()>cap)throw std::logic_error("valuation trace accounting");
-  hits+=w.hits;reusedMerges+=w.reused;computedMerges+=w.computed;reopenedBytes+=w.reopened;retainedNodes+=w.next.size();peakEntries=std::max(peakEntries,old.size()+w.next.size());next=std::move(w.next);return std::move(result.x);
+  hits+=w.hits;reusedMerges+=w.reused;computedMerges+=w.computed;reopenedBytes+=w.reopened;retainedNodes+=w.next.size();peakEntries=std::max(peakEntries,old.size()+w.next.size());next=std::move(w.next);boundFrontiers();return std::move(result.x);
  }
- void retry(){old=std::move(next);next.clear();}
+ void retry(){old=std::move(next);next.clear();retainedPayload=payload(old);}
 };
 } // namespace paper9_valuation
