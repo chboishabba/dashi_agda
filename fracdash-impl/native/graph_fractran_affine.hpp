@@ -107,20 +107,25 @@ inline std::size_t u8Clock(const Counter& c){
     if(n<0||n>255)throw std::logic_error("not an admitted u8 copy count");
     return static_cast<std::size_t>(n);
 }
+// One complete source add, with all original fraction clocks retained.
+// The caller owns the previously verified graph prefix.
+inline void advanceOne(const Compiled& c,History& h,std::size_t k){
+    if(k>=c.addNodes.size()||h.stopped||h.endpoint.pc!=5*k)
+        throw std::logic_error("wrong graph boundary");
+    for(std::size_t j=0;j<4;++j){
+        auto q=5*k+j,i=20*k+4*j;
+        if(h.endpoint.pc!=q)throw std::logic_error("wrong loop boundary");
+        auto n=u8Clock(h.endpoint.lanes.at(c.rules.at(i).delta.at(0).lane));
+        if(n)h.append(c,{{i,i+1},n});
+        h.append(c,{{i+2,i+3},1});
+    }
+    auto e=indexed(c,h.endpoint);
+    if(!e.second||e.first+1>=c.rules.size())throw std::logic_error("wrap selection");
+    h.append(c,{{e.first,e.first+1},1});
+}
 inline History run(const Compiled& c,const std::vector<unsigned>& input){
     History h(seed(c,input));
-    for(std::size_t k=0;k<c.addNodes.size();++k){
-        for(std::size_t j=0;j<4;++j){
-            auto q=5*k+j,i=20*k+4*j;
-            if(h.endpoint.pc!=q)throw std::logic_error("wrong loop boundary");
-            auto n=u8Clock(h.endpoint.lanes.at(c.rules.at(i).delta.at(0).lane));
-            if(n)h.append(c,{{i,i+1},n});
-            h.append(c,{{i+2,i+3},1});
-        }
-        auto e=indexed(c,h.endpoint);
-        if(!e.second||e.first+1>=c.rules.size())throw std::logic_error("wrap selection");
-        h.append(c,{{e.first,e.first+1},1});
-    }
+    for(std::size_t k=0;k<c.addNodes.size();++k)advanceOne(c,h,k);
     if(h.endpoint.pc!=c.halt||scan(c,h.endpoint).second)throw std::logic_error("graph halt");
     h.stopped=true;return h;
 }
