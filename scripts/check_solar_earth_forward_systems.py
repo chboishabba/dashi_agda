@@ -25,6 +25,7 @@ import solar_earth_mhd_boundary_work as mhd
 import solar_earth_planetary_empty_support_jet as right
 import solar_earth_planetary_field_residual as residual
 import solar_earth_mhd_characteristic_weld as characteristic
+import solar_earth_mhd_conservative_cells as mhd_cells
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--work',required=True);p.add_argument('--seconds',type=int,default=85)
@@ -39,7 +40,7 @@ def main():
            'solar_earth_coarse_finite_access.py','check_smith_filsinger_solar_si_covariance.py',
            'solar_earth_population_transport.py','solar_earth_incident_port.py',
            'solar_earth_spatial_transport.py','solar_earth_coupled_cell.py','solar_earth_retarded_current.py',
-           'solar_earth_planetary_receiver.py','solar_earth_upstream_receiver_weld.py','solar_earth_atmospheric_state_fibre.py','solar_earth_alfven_flux_tube_geometry.py','solar_earth_joint_receiver_fibre.py','solar_earth_atmospheric_history_fibre.py','solar_endpoint_inverse_fibre.py','solar_earth_native_material_receiver.py','solar_original_thermal_replay.py','solar_population_event.py','solar_earth_causal_planetary_mesh.py','solar_earth_causal_material_transport.py','solar_earth_planetary_history_inverse.py','solar_earth_planetary_history_bounds.py','solar_earth_planetary_history_jvp.py','solar_earth_mhd_boundary_work.py','solar_earth_planetary_empty_support_jet.py','solar_earth_planetary_field_residual.py','solar_earth_mhd_characteristic_weld.py','solar_population_amplitude_event.py','solar_material_interval.py','solar_event_rounding.py','solar_material_generator_jvp.py','solar_thermal_population_tangent.py','solar_spherical_material_weld.py','solar_spherical_geometry.py','solar_spherical_whitney.py','solar_metric_cochain_weld.py','solar_physical_cone.py','solar_matrix_storage.py','check_solar_earth_forward_systems.py']
+           'solar_earth_planetary_receiver.py','solar_earth_upstream_receiver_weld.py','solar_earth_atmospheric_state_fibre.py','solar_earth_alfven_flux_tube_geometry.py','solar_earth_joint_receiver_fibre.py','solar_earth_atmospheric_history_fibre.py','solar_endpoint_inverse_fibre.py','solar_earth_native_material_receiver.py','solar_original_thermal_replay.py','solar_population_event.py','solar_earth_causal_planetary_mesh.py','solar_earth_causal_material_transport.py','solar_earth_planetary_history_inverse.py','solar_earth_planetary_history_bounds.py','solar_earth_planetary_history_jvp.py','solar_earth_mhd_boundary_work.py','solar_earth_planetary_empty_support_jet.py','solar_earth_planetary_field_residual.py','solar_earth_mhd_characteristic_weld.py','solar_earth_mhd_conservative_cells.py','solar_population_amplitude_event.py','solar_material_interval.py','solar_event_rounding.py','solar_material_generator_jvp.py','solar_thermal_population_tangent.py','solar_spherical_material_weld.py','solar_spherical_geometry.py','solar_spherical_whitney.py','solar_metric_cochain_weld.py','solar_physical_cone.py','solar_matrix_storage.py','check_solar_earth_forward_systems.py']
     identity={n:hashlib.sha256(Path(__file__).with_name(n).read_bytes()).hexdigest() for n in names}
     def save(path,z):
         tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(z,indent=2));tmp.replace(path)
@@ -48,14 +49,14 @@ def main():
         if json.loads(ip.read_text())!=identity:raise ValueError('changed source identity')
     else:save(ip,identity)
     start=time.monotonic();new=0
-    for j,(name,fn) in enumerate([('empty-support',right.fixture),('field-residual',residual.fixture),('characteristic',characteristic.fixture),('history-bounds',bounds.fixture),('history-jvp',jvp.fixture),('mhd-work',mhd.fixture),('whole-history',inverse.fixture),('causal-transport',transport.fixture),('causal-mesh',causal.fixture),('native-material',native_material.fixture),('joint',joint.fixture),('history',history.fixture),('tube',tube.fixture),('upstream',upstream.fixture),('material',material.fixture),('receiver',receiver.fixture),('atlas',atlas.fixture),('moving',moving.fixture),('active',active.fixture),('shell',shell.fixture)]):
+    for j,(name,fn) in enumerate([('queue-residual',residual.queue_fixture),('mhd-cells',mhd_cells.fixture),('empty-support',right.fixture),('field-residual',residual.fixture),('characteristic',characteristic.fixture),('history-bounds',bounds.fixture),('history-jvp',jvp.fixture),('mhd-work',mhd.fixture),('whole-history',inverse.fixture),('causal-transport',transport.fixture),('causal-mesh',causal.fixture),('native-material',native_material.fixture),('joint',joint.fixture),('history',history.fixture),('tube',tube.fixture),('upstream',upstream.fixture),('material',material.fixture),('receiver',receiver.fixture),('atlas',atlas.fixture),('moving',moving.fixture),('active',active.fixture),('shell',shell.fixture)]):
         path=root/(name+'.json')
         if path.exists():
             if json.loads(path.read_text())!={'family':name,'status':'PASS_CONDITIONAL_FIXTURE'}:raise ValueError('checkpoint')
             continue
         fn();save(path,{'family':name,'status':'PASS_CONDITIONAL_FIXTURE'});new+=1
         rate=new/max(time.monotonic()-start,1e-9)
-        print(f'{j+1}/20 family={name} rate={rate:.3f}/s ETA={(19-j)/rate:.1f}s',flush=True)
+        print(f'{j+1}/22 family={name} rate={rate:.3f}/s ETA={(21-j)/rate:.1f}s',flush=True)
     signal.alarm(0)
-    save(root/'summary.json',{'status':'PASS_CONDITIONAL_FORWARD_FIXTURES','physical_admission':False,'families':20})
+    save(root/'summary.json',{'status':'PASS_CONDITIONAL_FORWARD_FIXTURES','physical_admission':False,'families':22})
 if __name__=='__main__':main()

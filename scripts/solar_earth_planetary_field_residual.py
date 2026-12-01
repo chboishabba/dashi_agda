@@ -69,4 +69,70 @@ def fixture():
     r=fixed_history([dict(A=z,force=[0],x=[3],y=[1],h=1)])
     assert r['endpoint_radius']==0
     print('PASS exact structural dissipativity and outward midpoint residual controls',flush=True)
-if __name__=='__main__':fixture()
+
+
+def wave_stage(A,C,a,aerr,x,y,h,e):
+    """Declared fixed passive generator including port loss; actual
+    wave uncertainty enters the force and returned wave enclosure.
+    Nominal a is a vector, aerr is a componentwise absolute radius."""
+    C=np.asarray(C,object);a=list(map(q,a));aerr=list(map(q,aerr));h=q(h)
+    if C.shape!=(len(x),len(a)) or len(aerr)!=len(a) or any(v<0 for v in aerr):raise ValueError('wave chart')
+    ai=[I(v-r,v+r) for v,r in zip(a,aerr)]
+    force=[2*sum((q(C[i,j])*ai[j] for j in range(len(a))),iv(0)) for i in range(len(x))]
+    r=residual_step(A,force,x,y,h,e);m=[(q(u)+q(v))/2 for u,v in zip(x,y)]
+    b=[sum((q(C[i,j])*m[i] for i in range(len(x))),F(0))-a[j] for j in range(len(a))]
+    berr=[norm_upper(C[:,j])*r['midpoint_radius']+aerr[j] for j in range(len(a))]
+    return dict(r,outgoing=b,outgoing_radius=berr)
+
+def delayed_history(stages,down,up,field_radius=0,tube_radii=None):
+    """Compose field and tube residuals through the actual directed delay
+    queues. Initial queues are exact supplied binary samples. Each stage
+    has nominal endpoints, A, C for mesh and each tube, actual fixed
+    external incident sample, and optional independently bounded affine
+    event residual. Generator boxes must enclose actual generators and
+    be dissipative; no physical material history certificate asserted.
+    """
+    D=np.asarray(down,object);U=np.asarray(up,object)
+    if D.ndim!=2 or U.shape!=D.shape or min(D.shape)<=0:raise ValueError('queue chart')
+    D=np.vectorize(q,otypes=[object])(D);U=np.vectorize(q,otypes=[object])(U)
+    dr=np.full(D.shape,F(0),object);ur=dr.copy()
+    e=q(field_radius);z=[F(0)]*D.shape[1] if tube_radii is None else list(map(q,tube_radii))
+    if len(z)!=D.shape[1] or min([e,*z])<0:raise ValueError('initial radii')
+    rows=[];prev=None
+    for s in stages:
+        h=q(s['h']);outer=list(map(q,s['outer']));mesh=s['mesh'];tubes=s['tubes']
+        if len(outer)!=len(z) or len(tubes)!=len(z):raise ValueError('tube history')
+        if prev is not None:
+            if list(map(q,mesh['x']))!=prev[0] or any(list(map(q,t['x']))!=v for t,v in zip(tubes,prev[1])):raise ValueError('disconnected nominal endpoints')
+        fm=wave_stage(mesh['A'],mesh['C'],D[0],dr[0],mesh['x'],mesh['y'],h,e)
+        tm=[wave_stage(t['A'],t['C'],[outer[j],U[0,j]],[0,ur[0,j]],t['x'],t['y'],h,z[j]) for j,t in enumerate(tubes)]
+        if len(fm['outgoing'])!=len(z):raise ValueError('mesh ports')
+        ev=q(mesh.get('event_radius',0))
+        if ev<0:raise ValueError('event radius')
+        # event_radius bounds exact affine event of nominal pre-event
+        # endpoint minus recorded post-event endpoint. Homogeneous map
+        # contractivity and event parameters are separate supplied premises.
+        post=list(map(q,mesh.get('post_event',mesh['y'])))
+        if len(post)!=len(mesh['y']):raise ValueError('event chart')
+        if 'post_event' not in mesh and ev!=0:raise ValueError('missing event endpoint')
+        e=fm['endpoint_radius']+ev;z=[t['endpoint_radius'] for t in tm]
+        D=np.vstack((D[1:],[t['outgoing'][1] for t in tm]));dr=np.vstack((dr[1:],[t['outgoing_radius'][1] for t in tm]))
+        U=np.vstack((U[1:],fm['outgoing']));ur=np.vstack((ur[1:],fm['outgoing_radius']))
+        rows.append(dict(field_radius=e,tube_radii=z.copy(),down_radius=dr.copy(),up_radius=ur.copy()))
+        prev=(post,[list(map(q,t['y'])) for t in tubes])
+    return dict(rows=rows,field_radius=e,tube_radii=z,down=D,up=U,down_radius=dr,up_radius=ur,
+                fixed_material_premise=True,nonlinear_history_enclosed=False,physical_admission=False)
+
+def queue_fixture():
+    C=np.array([[1]],object);Ct=np.array([[1,1]],object)
+    A=structural_generator([[0]],[0],C);B=structural_generator([[0]],[0],Ct)
+    def row(x,y,tx,ty,outer):
+        return dict(h=1,outer=[outer],mesh=dict(A=A,C=C,x=[x],y=[y]),tubes=[dict(A=B,C=Ct,x=[tx],y=[ty])])
+    # Exact rest, then an imperfect tube solve, then arrival at the
+    # receiver one clock later. Error is retained, not reset.
+    z=delayed_history([row(0,0,0,0,0),row(0,0,0,0,1),row(0,0,0,0,0)],[[0]],[[0]])
+    assert z['rows'][0]['field_radius']==0
+    assert z['rows'][1]['tube_radii'][0]>0 and z['rows'][1]['field_radius']==0
+    assert z['rows'][2]['field_radius']>0
+    print('PASS outward field residual through two directed flight queues',flush=True)
+if __name__=='__main__':fixture();queue_fixture()
