@@ -172,3 +172,7 @@ See quantitative atlas §14 and scripts/solar_earth_resonance_reaction_projectio
 ### Nonlinear source observation lift
 
 See quantitative atlas §15 and scripts/solar_earth_resonance_moment_fibre.py. Ordinary source covariance (even moments through degree nine) cannot identify the permitted degree-ten reaction phase term. Exact higher-moment Gram/adjoint readout and signed Loewner certificate, two abstract representing ensembles, no physical moment or output inference. 31 fixture families registered, source-written only.
+
+### History-level resonance and signed work faces
+
+See quantitative atlas §16 and scripts/solar_earth_resonance_history_audit.py. Original restricted cumulative saturation identity retains different intermediate births but equal endpoints for equal integrated energy, and nonzero births without removal obstruct restoration. Native readout preserves directed flight history and material/tube loss, not a useful load. Exact abstract work difference retains storage and paid work; no physical terminal result. 33 families registered, source-written only.

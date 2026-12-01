@@ -192,10 +192,10 @@ class Planet:
         if outer.shape!=(len(self.tubes),) or deposition.shape!=(self.n,) or cooling.shape!=deposition.shape or min(deposition.min(),cooling.min())<0 or not 0<eta<=1:
             raise ValueError('input domain')
         before=self.energy();dt=self.dt
-        z=[];down=[];out=[];tube_loss=0.
+        z=[];down=[];out=[];tube_loss=0.;tube_loss_by=[]
         for i,(J,R,C) in enumerate(self.tubes):
             y,_,b,w=midpoint(self.z[i],J,R,C,[outer[i],self.up[0,i]],dt)
-            z.append(y);out.append(b[0]);down.append(b[1]);tube_loss+=w
+            z.append(y);out.append(b[0]);down.append(b[1]);tube_loss+=w;tube_loss_by.append(w)
         model=self.build();R=model['loss'];J=model['exchange']
         x,mid,up,loss=midpoint(self.x,J,R+self.ground,self.C,self.down[0],dt)
         # Independent integrated nodal charge increment from the noncurl
@@ -222,8 +222,10 @@ class Planet:
             for i in range(self.n):
                 sl=slice(self.ne+self.nf+9*i,self.ne+self.nf+9*i+9)
                 deposition[i]=inverse_event(pop[i],pool[i],heat[i],x[sl],self.vol[i],self.chem,self.birth[i],self.base[i]+heat[i]/self.cap[i],dt,self.mat['kinetics'],local[i],cooling[i],target_population[i],target_heat[i])
+        removed_by=[];created_by=[]
         for i in range(self.n):
             r,b,pool[i]=reaction(pop[i],pool[i],self.base[i]+heat[i]/self.cap[i],(local[i]+deposition[i])/dt,dt,self.mat['kinetics'])
+            removed_by.append(r.copy());created_by.append(b.copy())
             sl=slice(self.ne+self.nf+9*i,self.ne+self.nf+9*i+9)
             x[sl],new,w=event(x[sl],pop[i],r,b,self.birth[i],self.vol[i])
             chem=self.vol[i]*((new-pop[i])@self.chem)
@@ -240,9 +242,17 @@ class Planet:
         incoming=dt*(outer@outer);outgoing=dt*np.dot(out,out);paid=float(deposition.sum()/eta);driver_loss=paid-deposition.sum()
         defect=after-before-incoming-paid+outgoing+tube_loss+ground+cooling.sum()+driver_loss
         if abs(defect)>1e-8*max(abs(after),abs(before),incoming,paid,1e-30):raise ValueError('complete energy ledger')
+        # Independent readout of the actual directed wave history BEFORE
+        # replacing the queues. No port is classified as useful load.
+        waves=dict(exterior_in=outer.copy(),exterior_out=np.asarray(out),
+                   downward_launch=np.asarray(down),downward_arrival=self.down[0].copy(),
+                   upward_launch=up.copy(),upward_arrival=self.up[0].copy())
         self.x,self.z,self.down,self.up,self.pop,self.pool,self.heat=x,z,D,U,pop,pool,heat
         self.charge=charge
-        return dict(deposition_J=deposition.copy(),incident_J=float(incoming),outgoing_J=float(outgoing),tube_loss_J=tube_loss,
+        return dict(waves=waves,tube_loss_by_J=np.asarray(tube_loss_by),
+                    collision_by_cell_J=local.copy(),removed_density=np.asarray(removed_by),
+                    created_density=np.asarray(created_by),
+                    deposition_J=deposition.copy(),incident_J=float(incoming),outgoing_J=float(outgoing),tube_loss_J=tube_loss,
                     ground_loss_J=ground,collision_internal_J=float(local.sum()),transport_mixing_J=mixing,controller_input_J=paid,
                     driver_loss_J=float(driver_loss),cooling_J=float(cooling.sum()),storage_delta_J=float(after-before),
                     defect_J=float(defect),electric_continuity_residual=float(np.linalg.norm(qe)),
