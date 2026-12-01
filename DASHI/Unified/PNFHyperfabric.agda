@@ -70,3 +70,14 @@ pnfInfiniteGrowthHistory = Computation.Growth.whole (Computation.cfg 0 0 0)
 pnfInfiniteGrowthHistoryLive :
   Computation.Growth.LiveEnclosure (Computation.cfg 0 0 0)
 pnfInfiniteGrowthHistoryLive = Computation.growthWholeLive
+
+import DASHI.ComputerScience.HyperfabricGuardedStalkComputationExact as GuardedComputation
+
+pnfSpatialGrowthHistory :
+  HistoryTower.InverseLimitPoint GuardedComputation.Growth.S.H.prefixTower
+pnfSpatialGrowthHistory =
+  GuardedComputation.Growth.S.whole (Computation.cfg 0 0 0)
+
+pnfSpatialGrowthHistoryLive :
+  GuardedComputation.Growth.S.LiveEnclosure (Computation.cfg 0 0 0)
+pnfSpatialGrowthHistoryLive = GuardedComputation.growthLive
