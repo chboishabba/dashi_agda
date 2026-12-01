@@ -56,9 +56,9 @@ predP (minusDigit p) = positive (appendPlus (predP p))
 predP (zeroDigit p) = positive (minusDigit p)
 predP (plusDigit p) = positive (zeroDigit p)
 
-pred : Counter → Counter
-pred empty = empty
-pred (positive p) = predP p
+borrow : Counter → Counter
+borrow empty = empty
+borrow (positive p) = predP p
 
 incAppendPlus : (c : Counter) →
   incP (appendPlus c) ≡ minusDigit (incAsPositive c)
@@ -132,15 +132,15 @@ predInc : (c : Counter) → predP (incAsPositive c) ≡ c
 predInc c = decodeInjective _ c
   (trans (decodePredP (incAsPositive c)) (suc-injective (decodeInc c)))
 
-zero? : Counter → Bool
-zero? empty = true
-zero? (positive p) = false
+isEmpty : Counter → Bool
+isEmpty empty = true
+isEmpty (positive p) = false
 
-zeroSound : (c : Counter) → zero? c ≡ true → decode c ≡ zero
+zeroSound : (c : Counter) → isEmpty c ≡ true → decode c ≡ zero
 zeroSound empty eq = refl
 zeroSound (positive p) ()
 
-zeroComplete : (c : Counter) → decode c ≡ zero → zero? c ≡ true
+zeroComplete : (c : Counter) → decode c ≡ zero → isEmpty c ≡ true
 zeroComplete empty eq = refl
 zeroComplete (positive p) ()
 
@@ -157,5 +157,18 @@ fourDigits = refl
 fiveDigits : digits (encode 5) ≡ T.neg ∷ T.neg ∷ T.pos ∷ []
 fiveDigits = refl
 
-borrowFive : pred (encode 5) ≡ encode 4
+borrowFive : borrow (encode 5) ≡ encode 4
 borrowFive = refl
+
+-- Exact positional valuation of the actual signed digit constructors.
+minusValue : (p : Positive) →
+  suc (decode (positive (minusDigit p))) ≡ triple (decode (positive p))
+minusValue p = refl
+
+zeroValue : (p : Positive) →
+  decode (positive (zeroDigit p)) ≡ triple (decode (positive p))
+zeroValue p = refl
+
+plusValue : (p : Positive) →
+  decode (positive (plusDigit p)) ≡ suc (triple (decode (positive p)))
+plusValue p = refl
