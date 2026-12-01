@@ -183,3 +183,62 @@ Existing face and XY nonfactorability theorems are aliased as quotient vetoes. E
 4. Sophontic paired controls: compare actual load-bearing intervention with nuisance/label-invariant and structural interventions, verify decoder and composition, retain counterexample residual when pair fit fails elsewhere. Build reusable typed actions from verified correspondence, not sign or reflection.
 5. Collatz: challenge coefficient contraction separately from affine correction, literal start, horizon and reachability consumer. Reverse solve an actual finite barrier witness; rejection of one certificate or an empty residue-level meet does not establish an infinite literal survivor. No universal stopping proof added.
 6. No arbitrary total halting decision; general proof/certificate discovery and native balanced-ternary transition realization remain open. New Agda source not kernel-accepted, no runtime test or CI invocation in this cut.
+
+## 2026-12-01 — P0 refocus: native balanced-trit Turing completeness
+
+User explicitly requested staying on Turing completeness, not expanding the decision/dialectic research programme. Two independent simulation routes now source-written. Classical balanced-ternary arithmetic, Turing-machine universality and Minsky counter-machine results retain their prior-art attribution; Andrej Dudenhefner FSCD 2022 DOI 10.4230/LIPIcs.FSCD.2022.16 owns the specific CM2 instruction presentation and cited results (Definition 2, Theorem 6, p.16:3–4 checked against paper). Theorem 6 itself is undecidability, not a standalone arbitrary input/output compiler. Its surrounding discussion says Minsky's universality carries over. Johl Brown owns discussion direction; DASHI owns the typed integration, agent-assisted source; existing JMD/meta-introspector source atlas attribution remains unchanged. No Sophontic, Peirce, JMD or other cross-pollination source is credited with classical universality or this specific proof. No ESD or other programme edits.
+
+### Donors rechecked at entry f29f7fb4ba1eb247e026bc8fea8155cd7f2ade66
+
+- Algebra.Trit (native neg/zer/pos), BalancedTritBitFibre 9fa72fc85938f78aa64cc53443a06ada3824280a exact support/sign and per-trit roundtrip.
+- CarryMemorySubvoxelReceipt 347f7145f9bacf097f10ab5efd4f94d12f4870ee and JPlusOne369FibreCarryHyperformalismExact 91d4d43343d7dfc9a83cd78050318d9028dc3247 retain lower residue and next-depth carry. Receipt explicitly leaves runtime persistence open; new counter proof pays an actual arithmetic specialization, not the whole other domain.
+- HyperfabricUniversalHistoryExact and HyperfabricGuardedStalkComputationExact: original local guards, lane/endpoint/touch geometry, inverse-limit prefix reopening. HyperfabricCM2UniversalityAdapterExact 2b0d2d7a50384689022556eda59798cfa5b68a36: actual CM2 compiler and all-time reference.
+- StandardSingleTapeMachineExact 91b5f6c59665823277964eded243bf88178137eb: existing conventional split-tape step and blank extension, direct standard-source donor. PNotEqualsNPConcreteTapeRuleTableInterpreterExact 67b32efe944ec60126a00eb7e3f2ce3e308a1ea7 actual finite rule-table lookup. VirtualTapeSparseOverlayExact 5a1cb07ccb8b811c18ff68a5aebb421c53c3dd47: sparse write retention, not required for this simple zipper. The new table owner uses a finite row-list specialization of the existing standard source, not a new general machine language, not an arbitrary extensional transition oracle.
+- Targeted master-based source audit; no exhaustive historical PR search, no external proof imported into Agda.
+
+### U5 — native carrier
+
+HyperfabricBalancedCounterExact:
+* Canonical nonnegative balanced word: empty zero, leading positive digit, recursive outer least-significant signed digits. Native carry/borrow, structural zero test, exact positional value laws, both encode/decode round trips. Nat rank is a separate reference, not used in local inc/borrow.
+* Source-written induction for decodeInc, decodePredP, incPredP, predInc, encodeDecode. Full support/sign word observer roundtrip directly reuses BalancedTritBitFibre.
+* Nat encoder currently iterates successor; it is effective but not optimized bit-complexity wise. No claim that current Agda Nat representation or list lookup is fast. Native production Rust/GPU runtime not implemented here.
+
+HyperfabricBalancedExecutionExact:
+* Compile all control destinations to signed Counter before execution. Program lookup traverses finite list by native borrow, not decode. Control, A and B stalks are all native signed counters. Guards use structural zero/positive. Separate local lane transport and assembly implement actual step.
+* Reuse existing Lane/Endpoint/Touch incidence, with signed vertex and Maybe signed edge stalks, compatible section construction, soundness and source/target reopening. Failed guard not an accepted transition.
+* For every CM2 p and source config s: native step(compile p, encode s) = mapMaybe encode(source step(p,s)). All times, exact decoded pointwise history, halting/divergence BIDI and final active configuration/output BIDI. The stopped marker follows the final active configuration; it is not output.
+* Existing external CM2 theorem remains separate, including the exponential input/output coding in the classical proof. Source-to-native input/output correspondence now explicit for all source configurations. No in-kernel import of general TM->CM2 compiler.
+
+### Direct ordinary Turing-machine route (P0; bypass external CM2 coding dependency)
+
+HyperfabricBalancedTapeUniversalityExact:
+* StandardSingleTapeMachineExact specialized to Nat control addresses with literal finite table rows, alphabet Algebra.Trit, blank zer, binary data neg/pos. Missing transition halts, out-of-range address halts; acceptingState field unused under this halt/output convention. Any finite conventional deterministic single-tape table over two symbols plus blank can be numbered and expressed by these rows, including left/right/stay, arbitrary finite input and unbounded extension in either direction.
+* Compiler maps all row destination addresses to balanced signed control. Native row lookup via structural borrow, tape uses unbounded lists of actual native trits; independent moveTape push/pop/blank extension. Actual heterogeneous control/tape local section for a selected instruction. The section is about selected-rule transport, not authorization of an arbitrary rule. Finite row lookup selects the instruction; reference standardNext used only in proof.
+* Proofs: fetchCorrect, applyCorrect (all five cases of existing standard move), stepCorrect; both configuration roundtrips; allTime/allDecoded/wholeAt; halts/diverges BIDI; SourceReturns/NativeReturns with exact terminal active configuration, both directions. Arbitrary finite input constructor starts head at first cell.
+* canonicalFiniteTableSimulation is an actual source-written inhabitant quantifying over all literal finite source tables and finite inputs, with compiler/seed exactness and all-time decoded correspondence, exact terminal outputs BIDI. This is the direct universality simulator needed by the ordinary definition of Turing completeness; the conventional universality of binary-plus-blank single-tape TMs is classical model calibration, not newly proved here. No need to wait on CM2's external input/output encoding. A single fixed universal interpreter treating a program as input data is an optional stronger deployment goal, not a missing requirement for model Turing completeness.
+* Unified.PNFHyperfabric exposes pnfBalancedFiniteTableSimulator and pnfBalancedCM2History.
+
+### Independent executed JS acceptance
+
+scripts/check_hyperfabric_balanced_universality_20261201.js and scripts/receipts/hyperfabric_balanced_universality_20261201.json. Independent runtime mirror; uses actual signed-digit array arithmetic, independent BigInt reference and sparse integer-addressed tape reference, not extracted Agda code.
+
+- 65,537 counter roundtrips and carry/borrow comparisons (0..65,536); 1,280 boundary tests through 3^256.
+- 1,000 CM2 three-instruction programmes; 100,000 one-step comparisons; 24,328 history steps; 2,437 terminal active output comparisons.
+- 512 deterministic generated direct tape programmes (1..5 rows), 27 length-three input words each; plus two explicit specimens. 139,206 step comparisons; 10,262 terminal output comparisons; 22,631,252 tape-cell comparisons against independent sparse address map; 58,323 blank extensions. Classical two-state busy-beaver specimen: six transitions, four marked cells. Rightward growing tape: 1,024 steps/marks; bounded experiment is not an all-horizon proof.
+- All independent checks passed in connector runtime; physical cost and native production performance not measured. No kernel run or CI requested.
+
+### P0 gate reconciliation
+
+| Obligation | Status at this cut |
+|---|---|
+| Native signed carrier, carry/borrow, zero, unbounded recursion | Actual proof bodies written; independent JS tested; kernel pending |
+| Native signed control, local guards and spatial stalks | Actual proof bodies written; independent CM2 differential tested; kernel pending |
+| Arbitrary CM2 input/output and entire history | Source written; external arbitrary TM->CM2 code remains an independent theorem admission, not a blocker to direct route |
+| Direct finite standard TM table simulation | Actual inhabited simulator source written; independent sparse tape comparison executed; kernel pending |
+| Arbitrary finite input, terminal output, halting/divergence correspondence | Source written for both routes |
+| Ordinary model Turing completeness | Direct conventional-TM simulation theorem candidate constructed, kernel acceptance pending; no oracle used |
+| Native production runtime | Still U7: integrate actual trit local transition execution and reproducible resource costs, not assumed from source-written proofs |
+| Explicit selected-rule/blocked-guard provenance on all prefixes | Existing state history reopens; full edge/blocked-rule trace receipt still U1/U2; not a universality blocker |
+| P1 FRACTRAN/FRACDASH independent universality | Remaining separate cut; reuse existing exponent-vector and first-applicable owners, not necessary for direct completeness |
+
+Do not let Collatz, general decision/certificate search, P vs NP, Sophontic or dialectic acquisition block the P0 universal executor. No theorem here eliminates undecidability, provides a super-Turing oracle, implies a complexity bound, or establishes native deployment performance. All Agda proof bodies remain unverified until the user runs their local pinned kernel. No new production Python semantics, no direct checkout dependency.
