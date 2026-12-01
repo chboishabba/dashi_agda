@@ -11,7 +11,7 @@ module DASHI.Physics.YangMills.YMClayR445VariableDyadicBondSlotExact where
 -- Attribution: Balaban block geometry and original DASHI R445 owners.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Nat using (Nat; suc; _+_; _*_)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Data.Empty using (⊥)
@@ -19,6 +19,9 @@ open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
 open import Data.Nat.Properties using (*-comm; *-distribˡ-+)
 import Data.Fin.Base as Fin
+import DASHI.Physics.YangMills.YMClayNativeCyclicFinIsoSafeExact as Iso
+import DASHI.Physics.YangMills.BalabanClayT2PeriodicAdjacencyBFSExact as Adj
+import DASHI.Physics.YangMills.BalabanClayGate4PeriodicCoordinateClosureExact as Closure
 import Data.Vec.Base as Vec
 
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as T
@@ -313,8 +316,7 @@ module Geometry (M : Nat) where
   targetVector = subst (Vec.Vec FineBond) targetCount (Codec.encodeField targetFinite (λ b → b))
 
 -- General native straight-path selector agreement, first phase.
--- The second-phase/endpoint successor arithmetic remains a separate
--- physical weld (do not identify it just from the slot count).
+-- The second-phase and dyadic endpoint proofs are below.
 firstSlotIsNativeOrigin : ∀ {m Value} (group : Bond.ExactLinkGroup Value)
   (site : T.periodicTorus4Definition (suc m)) (axis : T.Axis4) →
   Geometry.firstFineBond (suc m) (T.pair site axis)
@@ -342,3 +344,149 @@ canonicalSideFourPairNotAxial :
     ≡ T.second (Codec.listAt (T.elements (Codec.originalPositiveBondFinite 4)) (Fin.suc Fin.zero))
     → ⊥
 canonicalSideFourPairNotAxial ()
+
+------------------------------------------------------------------------
+-- Native dyadic cyclic carry, including wrap. Retain both offset phases.
+------------------------------------------------------------------------
+
+evenPhase : ∀ {n} → T.CyclicIndex n → T.CyclicIndex (n * 2)
+evenPhase T.zeroᵢ = T.zeroᵢ
+evenPhase (T.sucᵢ i) = T.sucᵢ (T.sucᵢ (evenPhase i))
+
+oddPhase : ∀ {n} → T.CyclicIndex n → T.CyclicIndex (n * 2)
+oddPhase T.zeroᵢ = T.sucᵢ T.zeroᵢ
+oddPhase (T.sucᵢ i) = T.sucᵢ (T.sucᵢ (oddPhase i))
+
+evenCombine : ∀ {n} (i : T.CyclicIndex n) →
+  Iso.finToCyclic (Fin.combine (Iso.cyclicToFin i) (Fin.zero {n = 1}))
+  ≡ evenPhase i
+evenCombine T.zeroᵢ = refl
+evenCombine (T.sucᵢ i) = cong (λ x → T.sucᵢ (T.sucᵢ x)) (evenCombine i)
+
+oddCombine : ∀ {n} (i : T.CyclicIndex n) →
+  Iso.finToCyclic (Fin.combine (Iso.cyclicToFin i) (Fin.suc (Fin.zero {n = 0})))
+  ≡ oddPhase i
+oddCombine T.zeroᵢ = refl
+oddCombine (T.sucᵢ i) = cong (λ x → T.sucᵢ (T.sucᵢ x)) (oddCombine i)
+
+nativeEmptyElim : ∀ {A : Set} → T.Empty → A
+nativeEmptyElim ()
+
+evenNotLast : ∀ {n} (i : T.CyclicIndex (suc n)) →
+  evenPhase i ≡ Adj.lastCyclic → T.Empty
+evenNotLast T.zeroᵢ ()
+evenNotLast {suc n} (T.sucᵢ i) eq =
+  evenNotLast i (T.sucInjective (T.sucInjective eq))
+
+oddLast : ∀ n → oddPhase (Adj.lastCyclic {n}) ≡ Adj.lastCyclic
+oddLast zero = refl
+oddLast (suc n) = cong (λ x → T.sucᵢ (T.sucᵢ x)) (oddLast n)
+
+oddReflectLast : ∀ {n} (i : T.CyclicIndex (suc n)) →
+  oddPhase i ≡ Adj.lastCyclic → i ≡ Adj.lastCyclic
+oddReflectLast {zero} T.zeroᵢ eq = refl
+oddReflectLast {suc n} T.zeroᵢ ()
+oddReflectLast {suc n} (T.sucᵢ i) eq =
+  cong T.sucᵢ (oddReflectLast i (T.sucInjective (T.sucInjective eq)))
+
+successorLift : ∀ {n} (i : T.CyclicIndex (suc n)) →
+  (i ≡ Adj.lastCyclic → T.Empty) →
+  Adj.cyclicSuccessor (T.sucᵢ i) ≡ T.sucᵢ (Adj.cyclicSuccessor i)
+successorLift i notLast with T.cyclicIndexDecidableEquality i Adj.lastCyclic
+... | T.yes eq = nativeEmptyElim (notLast eq)
+... | T.no _ = refl
+
+successorEven : ∀ {n} (i : T.CyclicIndex (suc n)) →
+  Adj.cyclicSuccessor (evenPhase i) ≡ oddPhase i
+successorEven T.zeroᵢ = refl
+successorEven {suc n} (T.sucᵢ i) =
+  trans (successorLift (T.sucᵢ (evenPhase i))
+    (λ eq → evenNotLast i (T.sucInjective eq)))
+    (cong T.sucᵢ
+      (trans (successorLift (evenPhase i) (evenNotLast i))
+        (cong T.sucᵢ (successorEven i))))
+
+successorOdd : ∀ {n} (i : T.CyclicIndex (suc n)) →
+  Adj.cyclicSuccessor (oddPhase i) ≡ evenPhase (Adj.cyclicSuccessor i)
+successorOdd {zero} T.zeroᵢ = refl
+successorOdd {suc n} T.zeroᵢ = refl
+successorOdd {suc n} (T.sucᵢ i)
+  with T.cyclicIndexDecidableEquality i Adj.lastCyclic
+... | T.yes eq =
+  trans (cong Adj.cyclicSuccessor
+    (cong (λ x → T.sucᵢ (T.sucᵢ x))
+      (trans (cong oddPhase eq) (oddLast n))))
+    Closure.successorLastIsZero
+... | T.no notLast =
+  trans (successorLift (T.sucᵢ (oddPhase i))
+    (λ eq → notLast (oddReflectLast i (T.sucInjective eq))))
+    (cong T.sucᵢ
+      (trans (successorLift (oddPhase i)
+        (λ eq → notLast (oddReflectLast i eq)))
+        (cong T.sucᵢ (successorOdd i))))
+
+-- The pair-selector is exactly the original positive-link walk.
+secondSlotIsNativeStep : ∀ {m Value} (group : Bond.ExactLinkGroup Value)
+  (site : T.periodicTorus4Definition (suc m)) (axis : T.Axis4) →
+  Geometry.secondFineBond (suc m) (T.pair site axis)
+    ≡ T.pair (Bond.positiveStep (Native.fineBlockOrigin {m = m} {l = 1} group site) axis) axis
+secondSlotIsNativeStep group (T.pair (T.pair a b) (T.pair c d)) T.zeroᵢ
+  rewrite oddCombine a | evenCombine a
+        | evenCombine b
+        | evenCombine c
+        | evenCombine d
+        | successorEven a = refl
+secondSlotIsNativeStep group (T.pair (T.pair a b) (T.pair c d)) (T.sucᵢ T.zeroᵢ)
+  rewrite evenCombine a
+        | oddCombine b | evenCombine b
+        | evenCombine c
+        | evenCombine d
+        | successorEven b = refl
+secondSlotIsNativeStep group (T.pair (T.pair a b) (T.pair c d)) (T.sucᵢ (T.sucᵢ T.zeroᵢ))
+  rewrite evenCombine a
+        | evenCombine b
+        | oddCombine c | evenCombine c
+        | evenCombine d
+        | successorEven c = refl
+secondSlotIsNativeStep group (T.pair (T.pair a b) (T.pair c d)) (T.sucᵢ (T.sucᵢ (T.sucᵢ T.zeroᵢ)))
+  rewrite evenCombine a
+        | evenCombine b
+        | evenCombine c
+        | oddCombine d | evenCombine d
+        | successorEven d = refl
+
+-- Two positive steps commute with the actual coarse step, including wrap.
+nativeDyadicEndpoint : ∀ {m Value} (group : Bond.ExactLinkGroup Value) →
+  Native.BlockEndpointCompatibility {m = m} {l = 1} group
+nativeDyadicEndpoint group (T.pair (T.pair a b) (T.pair c d)) T.zeroᵢ
+  rewrite evenCombine a
+        | evenCombine b
+        | evenCombine c
+        | evenCombine d
+        | evenCombine (Adj.cyclicSuccessor a)
+        | successorEven a
+        | successorOdd a = refl
+nativeDyadicEndpoint group (T.pair (T.pair a b) (T.pair c d)) (T.sucᵢ T.zeroᵢ)
+  rewrite evenCombine a
+        | evenCombine b
+        | evenCombine c
+        | evenCombine d
+        | evenCombine (Adj.cyclicSuccessor b)
+        | successorEven b
+        | successorOdd b = refl
+nativeDyadicEndpoint group (T.pair (T.pair a b) (T.pair c d)) (T.sucᵢ (T.sucᵢ T.zeroᵢ))
+  rewrite evenCombine a
+        | evenCombine b
+        | evenCombine c
+        | evenCombine d
+        | evenCombine (Adj.cyclicSuccessor c)
+        | successorEven c
+        | successorOdd c = refl
+nativeDyadicEndpoint group (T.pair (T.pair a b) (T.pair c d)) (T.sucᵢ (T.sucᵢ (T.sucᵢ T.zeroᵢ)))
+  rewrite evenCombine a
+        | evenCombine b
+        | evenCombine c
+        | evenCombine d
+        | evenCombine (Adj.cyclicSuccessor d)
+        | successorEven d
+        | successorOdd d = refl
