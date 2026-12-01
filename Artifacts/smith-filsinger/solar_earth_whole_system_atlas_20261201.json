@@ -1,5 +1,5 @@
 {
-  "status": "PRIOR_EXECUTED_MATERIAL_AND_LOADED_COST_EVIDENCE_JOINED_CONDITIONALLY",
+  "status": "EVENT_OBSERVATION_INGRESS_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -101,6 +101,7 @@
     "joint_feasibility_gate": "scripts/solar_earth_joint_feasibility_gate.py",
     "joint_feasibility_receipt": "Artifacts/smith-filsinger/solar_earth_joint_feasibility_gate_20261201.json",
     "evidence_join": "Artifacts/smith-filsinger/solar_earth_evidence_join_20261201.json",
-    "evidence_join_consumer": "scripts/solar_earth_evidence_join.py"
+    "evidence_join_consumer": "scripts/solar_earth_evidence_join.py",
+    "event_observation_join": "scripts/solar_earth_event_observation_join.py"
   }
 }

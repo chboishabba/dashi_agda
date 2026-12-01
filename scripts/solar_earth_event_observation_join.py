@@ -1,0 +1,153 @@
+"""Natural-event observation ingress for the existing 2017 radar replay.
+No interpolation, physical flux inversion, source fitting or intervention.
+Original archive bytes stay local. Common clock is NOT common boundary.
+"""
+import argparse,hashlib,json,math,time,os
+from pathlib import Path
+from datetime import datetime,timedelta,timezone
+from urllib.request import urlopen
+from bisect import bisect_left
+from fractions import Fraction as F
+
+UTC=timezone.utc
+START=datetime(2017,12,18,3,15,tzinfo=UTC)
+STOP=datetime(2017,12,18,5,30,tzinfo=UTC)
+CONTEXT=(datetime(2017,12,18,2,30,tzinfo=UTC),datetime(2017,12,18,6,tzinfo=UTC))
+OMNI='https://cdaweb.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201712.asc'
+IMAGE='https://space.fmi.fi/image/www/data_download.php?starttime=2017121802&length=240&format=text&sample_rate=10&stations=LYR_HOR_BJN_SOR'
+RADAR_SHA='d62180251bf74884910831c522ada43d9bec084d3f9ca6323f67c575ee05708d'
+# NASA HRO section 4b, unmodified 46-word 1-minute format.
+WIDTH=[4]*2+[3]*4+[4]*3+[7]*2+[6,7]+[8]*8+[8]*4+[7,9,6,7,7,6]+[8]*6+[6]*7+[7,5]
+FIELDS={5:('imf_spacecraft','99'),6:('plasma_spacecraft','99'),7:('imf_points','999'),8:('plasma_points','999'),9:('percent_interpolated','999'),10:('timeshift_s','999999'),11:('rms_timeshift_s','999999'),12:('rms_phase_front_normal','99.99'),13:('dbot1_s','999999'),14:('Bmag_nT','9999.99'),15:('Bx_GSE_nT','9999.99'),16:('By_GSE_nT','9999.99'),17:('Bz_GSE_nT','9999.99'),18:('By_GSM_nT','9999.99'),19:('Bz_GSM_nT','9999.99'),20:('rms_Bmag_nT','9999.99'),21:('rms_Bvector_nT','9999.99'),22:('speed_km_s','99999.9'),23:('Vx_GSE_km_s','99999.9'),24:('Vy_GSE_km_s','99999.9'),25:('Vz_GSE_km_s','99999.9'),26:('proton_density_cm3','999.99'),27:('temperature_K','9999999'),28:('pressure_nPa','99.99')}
+def digest(p):
+    h=hashlib.sha256()
+    with Path(p).open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+def acquire(root):
+    """Optional local archive acquisition, separate from offline fixture.
+    Preserve already acquired files. Atomic completed-byte checkpoint.
+    Network timeout per operation; use external 90s invocation budget."""
+    root=Path(root);root.mkdir(parents=True,exist_ok=True)
+    for name,url in [('omni_min201712.asc',OMNI),('image_20171218.txt',IMAGE)]:
+        p=root/name
+        if p.exists():
+            print('archive exists',name,digest(p),flush=True);continue
+        tmp=p.with_suffix(p.suffix+'.partial')
+        with urlopen(url,timeout=15) as r,tmp.open('wb') as f:
+            if 'text/html' in r.headers.get('Content-Type','').lower():raise ValueError('HTML instead of archive')
+            total=int(r.headers.get('Content-Length') or 0);n=0;t=time.monotonic()
+            for chunk in iter(lambda:r.read(65536),b''):
+                f.write(chunk);n+=len(chunk);rate=n/max(time.monotonic()-t,.001)
+                print(name,n,total or 'unknown',round(rate),'B/s ETA',round((total-n)/rate,1) if total and n<=total else 'unknown',flush=True)
+            if total and n!=total:raise ValueError('short archive')
+        if not n:raise ValueError('empty archive')
+        # Validate source format before publishing the completed file.
+        (parse_omni if name.startswith('omni') else parse_image)(tmp)
+        os.replace(tmp,p);print('acquired',name,digest(p),flush=True)
+def parse_omni(path):
+    assert len(WIDTH)==46
+    out={}
+    with Path(path).open() as f:
+        for lineno,line in enumerate(f,1):
+            if not line.strip():continue
+            line=line.rstrip('\r\n')
+            if len(line)!=sum(WIDTH):raise ValueError('OMNI width at '+str(lineno))
+            col=[];i=0
+            for w in WIDTH:col.append(line[i:i+w].strip());i+=w
+            y,d,h,m=map(int,col[:4])
+            if not 1<=d<=366 or not 0<=h<24 or not 0<=m<60:raise ValueError('OMNI date')
+            t=datetime(y,1,1,tzinfo=UTC)+timedelta(days=d-1,hours=h,minutes=m)
+            if t.year!=y:raise ValueError('OMNI year rollover')
+            if not CONTEXT[0]<=t<CONTEXT[1]:continue
+            if t in out:raise ValueError('duplicate OMNI minute')
+            rec={}
+            for k,(name,fill) in FIELDS.items():
+                x=F(col[k-1]);rec[name]=None if x==F(fill) else str(x)
+            out[t]=rec
+    if not out:raise ValueError('no context OMNI records')
+    return out
+def parse_image(path):
+    out={}
+    with Path(path).open() as f:
+        header=f.readline().split()
+        if header[:6]!=['YYYY','MM','DD','HH','MM','SS'] or len(header[6:])%6:raise ValueError('IMAGE header')
+        fields=list(zip(header[6::2],header[7::2]))
+        stations=[fields[i][0] for i in range(0,len(fields),3)]
+        if not stations or len(set(stations))!=len(stations) or fields!=[(s,k) for s in stations for k in 'XYZ']:raise ValueError('IMAGE component order')
+        if set(stations)!={'LYR','HOR','BJN','SOR'}:raise ValueError('IMAGE station set')
+        if set(f.readline().strip())!={'-'}:raise ValueError('IMAGE separator')
+        for line in f:
+            if not line.strip():continue
+            v=line.split()
+            if len(v)!=6+len(fields):raise ValueError('IMAGE width')
+            t=datetime(*map(int,v[:6]),tzinfo=UTC)
+            if not CONTEXT[0]<=t<CONTEXT[1]:continue
+            if t.second%10 or t in out:raise ValueError('IMAGE cadence or duplicate')
+            vals=[F(x) for x in v[6:]]
+            out[t]={s:{k:None if x==F('99999.9') else str(x) for (ss,k),x in zip(fields,vals) if ss==s} for s in stations}
+    if not out:raise ValueError('no context IMAGE records')
+    return out
+def grid(a,b,step):
+    return [a+timedelta(seconds=i) for i in range(0,int((b-a).total_seconds()),step)]
+def coverage(records,step,fields):
+    times=grid(START,STOP,step)
+    return dict(expected=len(times),present=sum(t in records for t in times),
+                complete=sum(t in records and fields(records[t]) for t in times),
+                missing=[t.isoformat() for t in times if t not in records])
+def radar_intervals(path):
+    import h5py,numpy as np
+    if digest(path)!=RADAR_SHA:raise ValueError('original radar digest')
+    with h5py.File(path) as f:a=f['Data/Table Layout'][:]
+    k=(a['ut1_unix']<CONTEXT[1].timestamp())&(a['ut2_unix']>CONTEXT[0].timestamp())&(a['gfit']==0)&(a['ne']>0)&(a['dne']/a['ne']<.5)&(a['chisq']<10)&(a['ti']>50)&((a['gdalt']>=95)|(a['ne']<1e12))&(a['gdalt']>=80)&(a['gdalt']<200)
+    a=a[k];assert len(a)==3087 and len(np.unique(a['recno']))==208
+    out=[]
+    for i in np.unique(a['recno']):
+        z=a[a['recno']==i]
+        assert np.all(z['ut1_unix']==z['ut1_unix'][0]) and np.all(z['ut2_unix']==z['ut2_unix'][0])
+        t,u=[datetime.fromtimestamp(float(z[k][0]),UTC) for k in ('ut1_unix','ut2_unix')]
+        if t<u and t<STOP and u>START:out.append((int(i),t,u,len(z)))
+    return out
+def overlap(a,b,t,h):
+    return max(0.,(min(b,t+timedelta(seconds=h))-max(a,t)).total_seconds())
+def links(a,b,records,step):
+    # OMNI start-of-average bins only; no second bow-shock shift.
+    # Ground timestamps are point samples, handled separately below.
+    return [{'utc':t.isoformat(),'overlap_s':overlap(a,b,t,step)} for t in sorted(records) if overlap(a,b,t,step)>0]
+def join(root,radar):
+    root=Path(root);op=root/'omni_min201712.asc';ip=root/'image_20171218.txt'
+    o,g=parse_omni(op),parse_image(ip);r=radar_intervals(radar)
+    rows=[]
+    for k,a,b,n in r:
+        a,b=max(a,START),min(b,STOP)
+        rows.append(dict(record=k,radar_rows=n,overlap_start=a.isoformat(),overlap_stop=b.isoformat(),
+            omni=links(a,b,o,60),image_points=[t.isoformat() for t in sorted(g) if a<=t<b]))
+    return dict(status='CLOCK_OVERLAP_ONLY',sha256={'omni':digest(op),'image':digest(ip),'radar':RADAR_SHA},
+        omni_coverage=coverage(o,60,lambda r:all(r[k] is not None for k in ('Bx_GSE_nT','By_GSE_nT','Bz_GSE_nT','Vx_GSE_km_s','Vy_GSE_km_s','Vz_GSE_km_s','proton_density_cm3'))),
+        image_coverage={s:coverage(g,10,lambda r:all(v is not None for v in r[s].values())) for s in ('LYR','HOR','BJN','SOR')},
+        radar_links=rows,omni=[dict(utc=t.isoformat(),**v) for t,v in sorted(o.items())],
+        image=[dict(utc=t.isoformat(),stations=v) for t,v in sorted(g.items())],
+        source_boundary_identified=False,physical_admission=False)
+def fixture():
+    import tempfile
+    assert len(grid(START,STOP,60))==135 and len(grid(START,STOP,10))==810
+    with tempfile.TemporaryDirectory() as tmp:
+        p=Path(tmp)/'omni';vals=['0']*46;vals[:4]=['2017','352','3','15'];vals[14]='9999.99';vals[22]='-400.0'
+        p.write_text(''.join(v.rjust(w) for v,w in zip(vals,WIDTH))+'\n')
+        o=parse_omni(p);assert o[START]['Bx_GSE_nT'] is None and o[START]['Vx_GSE_km_s']=='-400'
+        p=Path(tmp)/'image';p.write_text('YYYY MM DD HH MM SS '+' '.join(s+' '+k for s in ('LYR','HOR','BJN','SOR') for k in 'XYZ')+'\n---\n2017 12 18 03 15 00 99999.9 '+' '.join(['1']*11)+'\n')
+        g=parse_image(p);assert g[START]['LYR']['X'] is None and g[START]['SOR']['Z']=='1'
+        assert links(START+timedelta(seconds=30),START+timedelta(seconds=90),o,60)[0]['overlap_s']==30
+        assert coverage(o,60,lambda r:False)['complete']==0
+    print('PASS archive format, signed fill, event support and overlap controls',flush=True)
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--fixture',action='store_true');p.add_argument('--acquire',action='store_true');p.add_argument('--root',type=Path);p.add_argument('--radar',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
+    if a.fixture:fixture()
+    else:
+        if a.root is None:p.error('--root required')
+        if a.acquire:acquire(a.root)
+        if a.radar is not None:
+            if a.output is None:p.error('--output required')
+            result=join(a.root,a.radar);tmp=a.output.with_suffix(a.output.suffix+'.partial');tmp.write_text(json.dumps(result,indent=2)+'\n');os.replace(tmp,a.output)
+            print('join complete',len(result['radar_links']),digest(a.output),flush=True)
+        elif not a.acquire:p.error('--radar or --acquire required')

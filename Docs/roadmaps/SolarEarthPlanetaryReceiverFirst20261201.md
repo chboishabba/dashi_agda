@@ -188,3 +188,7 @@ See atlas §18, scripts/solar_earth_joint_feasibility_gate.py, Artifacts/smith-f
 ### Executed-evidence join and prior loaded material-cost control
 
 See atlas §19 and Artifacts/smith-filsinger/solar_earth_evidence_join_20261201.json. Original local radar geometry, IGRF/MSIS/IRI conditional model and retarded material packet already join by recorded hashes. Original Lin and ground archive receipts join only within their own source families. Existing synthetic loaded/material comparison has conditional heating cost far above its reported gross relaxation; not a physical or general exclusion. Reuse these results; remaining P0 is co-indexed signed exterior/ground observations and actual load/cost, not another independent synthetic sweep. Source-written receipt consumer registered; no new local/CI/kernel.
+
+### Actual event ingress and clock correspondence
+
+See atlas §20 and scripts/solar_earth_event_observation_join.py. Official OMNI/IMAGE archive formats verified; local acquisition and hash-bound radar overlap consumer written, not run. No missing values filled or time-shift treated as known propagation. Latitudinal IMAGE subset only; original DSCOVR and longitudinal SuperMAG not replayed. P0 common boundary/load/cost remains unestablished. 38 fixture families.
