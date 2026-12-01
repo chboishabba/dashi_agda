@@ -81,3 +81,10 @@ pnfSpatialGrowthHistory =
 pnfSpatialGrowthHistoryLive :
   GuardedComputation.Growth.S.LiveEnclosure (Computation.cfg 0 0 0)
 pnfSpatialGrowthHistoryLive = GuardedComputation.growthLive
+
+import DASHI.ComputerScience.HyperfabricCM2UniversalityAdapterExact as CM2
+
+pnfCM2SpatialSimulation :
+  (p : CM2.CM2Program) (s : Computation.Config) →
+  GuardedComputation.spatialStep (CM2.compile p) s ≡ CM2.cm2Step p s
+pnfCM2SpatialSimulation = CM2.geometryCorrect
