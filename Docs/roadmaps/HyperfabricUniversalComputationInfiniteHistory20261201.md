@@ -105,3 +105,46 @@ New owner DASHI/ComputerScience/HyperfabricNetworkDecidabilityExact.agda:
 - Section82 style compression: preserve positive and negative channels, zero modes, path multiplicities and replay recipes; separate finite observer compression from global proof acquisition and resource bounds. An unresolved observation is not a zero coefficient or a divergent run.
 - Kernel-check the new owner and earlier U0-U8 modules; source-written only here, no new runtime or kernel receipt. No CI invocation, ESD changes or Clay promotion.
 
+## 2026-12-01 — N6/N7 indexed quotient and finite certificate acquisition
+
+Research direction: Johl Brown, whole-history network decidability and balanced-ternary residual-preserving contraction. Existing DASHI theorem owners and classical finite-state reachability, deterministic future-equivalence and inductive invariants retain their attribution. JMD/meta-introspector source architecture retains the exact attribution in DistributedEpistemicFabricSourceAtlasExact; no source authority transfer. Section82 donor geometry is a readout, not the underlying fabric. No ESD or unrelated branch edits.
+
+### Re-audit (actual source at #1560 entry 8ef965c8227d)
+
+- CoarseFineRelativeFibreExact e5e7a1fe3e7375fbbd86ff4520ea2b34d4dd53d9: coarse/relative-fine exact reopening, one-step dynamic closure, target factorization, actual existing reduction constructor.
+- ConsumerRelativeReductionKernelExact: existing consumerFuturePreserved and ExactResidualReopening; reused directly rather than new quotient type.
+- CoarseDynamicsTraceCongruenceExact f76d42c9d94753c42fbcf6ae4a58cd0cb27595bf: existing dependent action trace safety; current deterministic one-action network specializes the same pattern.
+- ConsumerIndexedUntanglingTowerExact d0a74c8dad9816b6171497e1e22f1e378c82703a: lossless heterogeneous residual tower, consumer terminal != exact terminal.
+- GenericFuturePartitionRefinementExact cd2ff30ee1949d31fdba0c2f9543d9065d57e70c: finite-depth observation equivalence, stability propagation.
+- FiniteRankedRefinementStabilizationExact 397577356a430d3f355301d4039c8e8c83e98cd4: bounded strict rank produces a stable code; requires actual rank inhabitant.
+- HistoryTimeIndexedConsumerFibreExact a0c588a4f110e4fc973a6010c52a04fbfb5340d1 and GovernedIndexedResidualCubeExact: actual indexed closure and independent coordinate axes.
+- CollatzSyracuseConstructiveSurvivorExtractionExact e28177cd6b6b30d83d6c55f6fd57c6af28c586c6: finite barrier extraction, inverse-survivor absence gives double negation only, explicit Nat-search Markov socket. CollatzSyracuseTerminalParityMaxCutExact 5d0205561cb8fa546f77e20cd16c5dc8bd06ac9d: all-start barrier producer and unbounded residual remain explicitly open. CollatzSyracuseUniformHittingBlockExact ec5279d6102cc6bbff4e8771355f2678fd3a6482: finite residue-level hitting is not literal integer hitting.
+- Algebra.Trit cc9e3829cff97d43c4750db6027a8f9671b4ec6f: native neg/zer/pos readout, not a replacement for proof-bearing observation.
+
+Targeted donor audit, not exhaustive branch audit. Section82 exact ref and owner inventory recorded in preceding cut.
+
+### Constructed
+
+- HyperfabricIndexedDecisionQuotientExact: instantiate actual CoarseFineReopening, CoarseDynamicsClosure, CoarseConsumerFactorisation, ConsumerRelativeReduction and ExactResidualReopening. atCommutes/readCommutes on enclosed original histories; reach/avoid BIDI at the original clock; real HT.ConsumerClosedAt under Cube.Index; sameKeyFuture and sameKeyDepth. Consumer version fixed; independent depth/iteration are not conflated with time. No assertion that every cube face is instantiated. Trit readout retains proof-bearing input. Coarse certificate lifts to original all-horizon avoidance.
+- HyperfabricFiniteNetworkCertificateExact: decidable finite list membership, all-member check, independently verified initial/closed/disjoint certificate, sound all-horizon exclusion. Candidate acquisition bounded by supplied budget; check finite target hit first, then certify closed region, otherwise preserve cumulative no-hit residual. Repeated state alone never authorizes exclusion. Finite barrier extraction and double-negation boundary are explicit.
+- HyperfabricNetworkCertificateExamplesExact: infinite Nat growth contracts to one key for constant false target with full Nat residual; nontrivial four-key phase/enable quotient retains unbounded Nat; enabled reaches target, disabled excludes it by a closed region. Phase-only key fails future separation even when current target agrees. Actual Collatz barrier source reused; no duplicate stopping theorem.
+- Unified.PNFHyperfabric imports example owner and exposes infinite growth exclusion theorem.
+- Existing finite ranked stabilization theorem exposed; concrete finite partition rank proofs not yet instantiated in Agda. Independent executable mirror does instantiate finite-state stable partition construction and checks each successor/target class explicitly.
+
+### Executed independent JS differential campaign
+
+scripts/check_hyperfabric_network_decidability_20261201.js and scripts/receipts/hyperfabric_network_decidability_20261201.json.
+
+All 4330 labelled deterministic graphs with 1..4 vertices and all Boolean target masks (17066 seeds); 84612 budgeted observations at horizons 0..n: 57458 positive, 19022 negative, 8132 unresolved, no false verdict. All 17066 full finite budgets resolved and matched direct reference. 17066 quotient comparisons; 129471 original path replay checks; 7282 refinement rounds, 143076 logical partition comparison/work units (not physical clock). Nontrivial infinite-growth phase fixture: 16384 checked transitions/readouts starting with residual 3^256. Literal Syracuse: every start 2..16384, 16383 starts, 56811 actual edge/affine identity checks, max first-descent horizon 105, exact finite barrier inequality for every fixture. No general Collatz theorem. JS campaign executed in connector runtime; no Agda kernel, native runtime or CI acceptance.
+
+### Exact remaining gates
+
+| Gate | Current cut | Remaining exact obligation |
+|---|---|---|
+| N6 | Whole-history BIDI quotient and actual indexed target closure source written | Kernel acceptance; instantiate all required governed cube faces, path-sensitive consumers and versioned producer refinement; no loss of original edge receipts |
+| N7 | Finite candidate acquisition/checker and concrete infinite-fine inhabitants source written; exhaustive small graph campaign executed | Instantiate existing ranked refinement process with concrete finite partition canonical code/rank proof; verified completeness under finite enumeration; symbolic invariant acquisition beyond finite regions |
+| N8 | Trit proof-status readout and retained exact residual source written | Signed positive/negative cancellation and zero-mode semiring on actual decision paths, boundary-conditioned join, separately charged discovery/reopening; native signed-radix state computation still U5 |
+| N9 | Actual finite barrier adapter reused, literal finite campaign executed | All-start finite barrier source or same-start counterexample; extract exact literal survivor restrictions from existing sharp affine threshold/cocycle/frontier, not finite residue density alone |
+| N10 | Focused owner files and unified import committed | Agda kernel acceptance (user local run), native runtime integration and resource accounting; external CM2 undecidability theorem still explicit premise |
+
+No universal total Boolean observer claimed. A finite exact quotient supplied for an infinite source is useful, but universal effective acquisition of a halting-preserving finite quotient would contradict the existing model-relative undecidability transport. No P vs NP claim.
