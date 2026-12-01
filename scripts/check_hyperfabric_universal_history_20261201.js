@@ -21,4 +21,13 @@ function check(){
   const wide=3n**256n;assert(same(native([["decA",1,2]],[0,wide,0n]),[1,wide-1n,0n]),"large counter");assert(same(native([["decA",1,2]],[0,0n,0n]),[2,0n,0n]),"zero guard");
   return {programs,configurations,halted,historySteps,prefixChecks,spatialChecks,largeCounterChecks:2,histories}
 }
-console.log(JSON.stringify(check(), null, 2));
+function checkCM2(){
+  const ops=[["inc0"],["inc1"]];for(let q=0;q<4;q++)ops.push(["dec0",q],["dec1",q]);
+  const same=(a,b)=>a===null||b===null?a===b:a.every((x,i)=>x===b[i]);
+  const translate=(i,pc)=>i[0]==="inc0"?["growA",pc+1]:i[0]==="inc1"?["growB",pc+1]:i[0]==="dec0"?["takeA",i[1],"emptyA",pc+1]:["takeB",i[1],"emptyB",pc+1];
+  function source(p,[pc,a,b]){const i=p[pc];if(!i)return null;switch(i[0]){case"inc0":return[pc+1,a+1n,b];case"inc1":return[pc+1,a,b+1n];case"dec0":return a===0n?[pc+1,a,b]:[i[1],a-1n,b];case"dec1":return b===0n?[pc+1,a,b]:[i[1],a,b-1n]}}
+  function target(p,[pc,a,b]){const i=p[pc];if(!i)return null;for(let j=0;j<i.length;j+=2){const op=i[j],q=i[j+1];let x=a,y=b;switch(op){case"growA":x++;break;case"growB":y++;break;case"takeA":if(x===0n)continue;x--;break;case"takeB":if(y===0n)continue;y--;break;case"emptyA":if(x!==0n)continue;break;case"emptyB":if(y!==0n)continue;break}return[q,x,y]}return null}
+  let programs=0,comparisons=0,halted=0;for(const a of ops)for(const b of ops)for(const c of ops){const p=[a,b,c],compiled=p.map(translate);programs++;for(let pc=0;pc<4;pc++)for(let x=0n;x<5n;x++)for(let y=0n;y<5n;y++){const s=[pc,x,y],r=source(p,s),t=target(compiled,s);if(!same(r,t))throw Error("CM2 mismatch");comparisons++;if(t===null)halted++}}
+  return {programs,comparisons,halted}
+}
+console.log(JSON.stringify({history:check(),cm2:checkCM2()}, null, 2));
