@@ -25,8 +25,12 @@ struct TraceDAG {
  // Stable retained payload, not a process RSS or transient allocation cap.
  size_t payloadBudget=64u*1024u*1024u, retainedPayload=0, peakRetainedPayload=0;
  uint64_t evictedEntries=0;
+ Atlas residentAtlas{0};
+ bool retainAtlas=true;
+ uint64_t atlasNewSlots=0;
+ double atlasMs=0;
  Writer writer;Canonical canonical;
- explicit TraceDAG(Writer w,Canonical c,size_t budget=64u*1024u*1024u):payloadBudget(budget),writer(w),canonical(c){}
+ explicit TraceDAG(Writer w,Canonical c,size_t budget=64u*1024u*1024u,bool keepAtlas=true):payloadBudget(budget),retainAtlas(keepAtlas),writer(w),canonical(c){}
  static size_t payload(const Entry& e){
   // Logical used magnitude limbs, capacity of native sparse vectors and
   // trace string. Map allocator overhead/GMP spare capacity are not known.
@@ -72,7 +76,9 @@ struct TraceDAG {
  Triple run(unsigned n,unsigned nextRoot,std::ostream& out,unsigned threads=4){
   if(!n||n>10000000u||!threads||threads>4)throw std::invalid_argument("valuation trace bounds");
   std::set<Key> selected;if(nextRoot)select(0,n,nextRoot,selected);
-  Atlas atlas(6*n);Work w;auto result=walk(0,n,atlas,threads,selected,out,w);
+  Atlas scratch(0);auto& atlas=retainAtlas?residentAtlas:scratch;
+  const auto before=atlas.spf.size();auto atlasStart=Clock::now();atlas.extend(6*n);atlasMs+=elapsed(atlasStart);atlasNewSlots+=atlas.spf.size()-before;
+  Work w;auto result=walk(0,n,atlas,threads,selected,out,w);
   if(w.reused+w.computed!=n-1||w.next.size()>cap)throw std::logic_error("valuation trace accounting");
   hits+=w.hits;reusedMerges+=w.reused;computedMerges+=w.computed;reopenedBytes+=w.reopened;retainedNodes+=w.next.size();peakEntries=std::max(peakEntries,old.size()+w.next.size());next=std::move(w.next);boundFrontiers();return std::move(result.x);
  }
