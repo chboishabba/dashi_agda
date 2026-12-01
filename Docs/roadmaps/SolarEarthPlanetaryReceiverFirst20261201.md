@@ -152,3 +152,7 @@ See Docs/roadmaps/SolarEarthQuantitativeFeasibilityAtlas20261201.md §9 and scri
 ### Evidence and objective-specific source identification
 
 See quantitative atlas §10, Artifacts/smith-filsinger/solar_earth_observational_evidence_20261201.json and scripts/solar_earth_observation_certificate.py. Published natural event and archives identified, raw event not acquired. Exact partial covariance dual certificates and signed null residual across arbitrary Hermitian observation forms including trace. P0 accepts only shared calibrated observations and certified uncertainty, not source total substituted for directional modal covariance. The actual source-to-terminal and paid material comparison remains unidentified. 24th fixture registered, source-written.
+
+### 3:2 signed phase hypothesis (parallel P0 discriminator)
+
+See quantitative atlas §11. Exact normalized phase selection, equal C3 cancellation, signed-wave null and ideal action conservation; prior executed Floquet negative control retained. Distinguish phase recurrence from physical directional flux. Existing Floquet and phase geometry are donors, not evidence of 3:2 planetary conversion. No operating parameters inferred. 25th fixture registered, no execution.
