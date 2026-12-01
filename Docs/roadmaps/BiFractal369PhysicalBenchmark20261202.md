@@ -1,5 +1,5 @@
 # Bi/InSb fractal benchmark — DASHI 369
-Source: Canyellas et al., Nature Physics 20, 1421–1428 (2024), DOI 10.1038/s41567-024-02551-8. Methods and Extended Data Table 1 supply the six fitted energy parameters and onsite SOC; authors' numerical code is available on request. This is an independent implementation, not a copy.
+Source: Canyellas et al., Nature Physics 20, 1421–1428 (2024), DOI 10.1038/s41567-024-02551-8. Methods and Extended Data Table 1 supply the fitted hopping, onsite and spin–orbit parameters and onsite SOC; authors' numerical code is available on request. This is an independent implementation, not a copy.
 ## Donors audited at #1291 c68b44f37c89b54d9ba0b5ef18ab4753c7dd5f04
 - LocalFibreHyperfabricExact: typed incidence, compatible section, selected consumer reduction; triadic refinement versus fibre dimension.
 - TypedHyperfabricPantsGluingBridgeExact: typed seam with explicit interface match, not automatic rewriting.
@@ -17,3 +17,6 @@ P2 prove Schur gluing/reopening and determinant accounting over complex field; r
 P3 physical source comparison: recover Fig 3 coordinates and data, reproduce LDOS maps with source broadening and orbital basis; compare 0, .138, .220 eV theoretical windows against experimental .016, .097, .238 V, not equal-energy assumption.
 P4 negative controls: SOC=0 (implemented), symmetry breaking, disorder; continuum intrinsic/Rashba comparison separate. Verify local topology invariant and transport, not LDOS-only promotion.
 P5 native sparse/GPU timing and memory vs dense, then transfer to TOE/π/YM/LILA only after same-object gates. No zero-loss hardware or TOE validation claim.
+
+## C3 cut
+Reused ThreeChannelC3EquivarianceGateExact.OrderThreeAction. BiFractal369BarycentricC3Exact provides source-written arbitrary-depth address action and rotation-equivariant dyadic embedding, plus a concrete shared junction. Agda kernel not run. Independent c3 audit checks Slater–Koster bond covariance, spin-block onsite covariance, orbital R^3 and ideal site-set invariance: 3655 checks, max 2.220446049250313e-16. This is not yet the typed global-section or Schur equivariance proof. The ideal SOC=0 control also exhibits corner enhancement; do not infer protected topology from LDOS enhancement alone.
