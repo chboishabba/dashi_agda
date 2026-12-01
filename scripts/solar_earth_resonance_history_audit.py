@@ -85,8 +85,24 @@ def audit_history(planet,replay):
         # Incoming/return at the mesh are signed boundary WORK, not
         # independently produced or extracted electricity.
         mesh_net=dt*(da**2-ul**2)
+        def mesh_energy(s):
+            # state tail: population, neutral pool, heat, charge, div B.
+            return sq(s[0])/2+float(np.sum(s[-3]))+float(np.einsum('is,i,s->',s[-5],planet.vol,planet.chem))
+        mesh_delta=mesh_energy(y)-mesh_energy(x)
+        mesh_rhs=float(mesh_net.sum())+r['controller_input_J']-r['driver_loss_J']-r['ground_loss_J']-r['cooling_J']
+        mesh_def=mesh_delta-mesh_rhs
+        # Include stored scale: subtraction of large material reservoirs
+        # is a floating diagnostic, not an outward error certificate.
+        scale=max(abs(mesh_energy(x))+abs(mesh_energy(y)),abs(mesh_rhs),
+                  wt(da)+wt(ul),r['controller_input_J'],1e-30)
+        if abs(mesh_def)>1e-8*scale:raise ValueError('field/material work face')
+        exterior_def=mesh_delta+float(tube_delta.sum())+queue_delta-r['storage_delta_J']
+        if abs(exterior_def)>1e-8*max(scale,abs(tube_delta).sum(),abs(queue_delta),1e-30):
+            raise ValueError('storage partition')
         checked.append(dict(index=k,mesh_signed_by_port_J=mesh_net,
                             queue_delta_J=queue_delta,tube_defect_J=tube_def,
+                            mesh_storage_delta_J=mesh_delta,mesh_defect_J=mesh_def,
+                            storage_partition_defect_J=exterior_def,
                             useful_load_J=None))
     # For zero removal and no transport, creation monotonicity alone
     # obstructs return of a nontrivially changed population.

@@ -176,3 +176,7 @@ See quantitative atlas §15 and scripts/solar_earth_resonance_moment_fibre.py. O
 ### History-level resonance and signed work faces
 
 See quantitative atlas §16 and scripts/solar_earth_resonance_history_audit.py. Original restricted cumulative saturation identity retains different intermediate births but equal endpoints for equal integrated energy, and nonzero births without removal obstruct restoration. Native readout preserves directed flight history and material/tube loss, not a useful load. Exact abstract work difference retains storage and paid work; no physical terminal result. 33 families registered, source-written only.
+
+### Material/work commutation discriminator
+
+See quantitative atlas §17 and scripts/solar_earth_material_work_commutator.py. Exact abstract equal-endpoint unequal-work counterexample; full return explicitly refused. Native field/material storage face, paired history residual and source-off null. No physical terminal access or operational excitation inference. 35 families registered, source-written.
