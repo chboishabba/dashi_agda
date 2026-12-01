@@ -362,3 +362,132 @@ in deferred arm. Counts, not latency or GPU throughput. No formal kernel.
    gap/weights preserved; for ETH, use actual PaidStep cost including
    failed discovery and lifts, no lower bound from restricted DAG width.
 6. No claim on unresolved ETH/VP-VNP/UGC/Smale9 universal endpoints.
+
+
+## 2026-12-02 — sixth cut: all five Paper9 endpoint optimizers
+
+This is a coherent executable-reference cut, not a native/GPU release.
+Reopened actual #1561 endpoint modules, #1548 RecursiveHyperfabricQuotientExact
+(blob 0b8cd110d5c64cb1c47a7d9c8f20e2d1bc89834c), PNPGuardedDecisionQuotientExact
+(7984b9d06b936c2e500507ea3b239ff5cc3fb34c), PNPIndexedResidualMacroTraceExact
+(4cbde8904bcf3cef4ef7c3e02d91b43f7ba42f55), and actual Cook/matrix master
+owners. Paper9 source fingerprints retained in fifth cut. No unmerged
+branch imports or replacement of actual #1548 PaidStep physical owner.
+This cut counts declared work, not its Physical witness.
+
+### Delivered
+
+- afd86618 / 5cb701bf: existing matching kernels extracted into
+  scripts/math_tier_matching_kernels.js; original 1092 consumer cases
+  and 5 controls replayed successfully, no semantic replacement.
+- 360ef7f4 / 22f72254: reusable scripts/math_tier_endpoint_optimisation.js:
+  * VP/VNP: original support block and common factor pipeline; exact
+    identical-column multiplicity contraction; independent determinant
+    duplicate-column zero; modular decoder folds factors modulo m;
+    explicit absolute reopening retained. General group count product
+    bound, no arbitrary permanent polynomial-time claim.
+  * Matrix: ordered rectangular matrix chain DP with known query count;
+    compares classical dense parenthesization against matrix-free actions.
+    Supplied U,V factor checked entrywise against actual source before
+    use; validation is paid (currently materializes UV), no factor discovery
+    oracle. Plan selected by scalar products, not total measured runtime;
+    no partial chain materialization search or Strassen/GPU runtime yet.
+  * Unique Games: connected components on actual graph, spanning forest
+    gauge, signed upper bounds, branch-and-bound max witness, lift and
+    exact certificate coverage replay. Bound for undecided signed edge
+    is max(0,w), even for self-loops. Chart transport is exact but does
+    not alone prove a complexity reduction. Negative weights allowed;
+    no normalized UGC hardness theorem. Worst case remains exponential.
+  * LP: exact integer source/candidates, retained primal and dual slack
+    vectors and objective bounds; coordinate delta updates, local feasible
+    integer refinement, independent full ledger recheck; gap tolerance
+    admits valid objective bracket for original rational/real LP via
+    weak duality. Stalled/refused is not infeasibility/unboundedness proof.
+    No general strongly polynomial LP producer; integer unit moves can
+    stall or scale with magnitudes.
+  * ETH/PvNP: exact canonical signed-literal CNF residuals (unit
+    propagation, duplicate/tautological clause reduction, component split,
+    DPLL branching); exact string keys, witness lift and source evaluation;
+    bounded key/witness logical character payload and entry cap. Cache
+    shared across different original formulas only after canonical
+    residual equality. No general UNSAT proof exporter yet: UNSAT
+    decisions depend on the algorithm, independently checked on fixtures.
+    No ETH/PvNP inference or actual machine-clock bound.
+- 8ed85e2e: EndpointResidualConsumerWeldExact source-written original
+  Cook substitution/project/lift/decision congruence, weighted score
+  append/upper fold/component maximum, rational LP row/column slack
+  and objective update identities, using existing owners. Not a formal
+  extraction or kernel proof of JS. Matching grouped/support/modular
+  proof, canonical CNF normalization and costed implementation refinement
+  remain separate. Existing matrix action theorem reused, not re-proved.
+
+### Executed receipts
+
+scripts/check_math_tier_endpoint_optimisation.js at 1bc334e7 executed in
+local V8 against fetched exact library source before test commit; 4448
+counted comparisons/controls. Matching 433 (including structured 24x24),
+modular 1296, rectangular chain 720, game maxima and certificate 96,
+LP delta updates 1024, LP bounds/refinement 129, SAT 616, controls 134.
+Source-bound matching tests against reachablePair, game against exhaustive
+assignments, LP updates against fresh computation, SAT against exhaustive
+truth assignments. Deterministic xorshift fixtures, not arbitrary inputs.
+24 equal-column matrix: 24 nonterminal states, 48 counted recurrence
+multiplications, absolute permanent 104 bits, determinant zero. Note
+the all-2 matrix has extracted row factors; cost includes setup and
+reopening not covered by 48 recurrence multiplications.
+Factored matrix 16x2 x 2x16: action 64 scalar products vs dense action
+256, plan's full materialization candidate 768; validation/planning/
+first action declared work 1025. Do not hide validation.
+Game selected q=4 n=6 fixture: 4096 possible assignments, 34 branch
+nodes across two components, 533 declared work including replay.
+LP one-variable fixture max 2x, 0<=x<=9, y=2: gap 18 -> 0 after 9
+refinement rounds (266 declared work); not strongly polynomial.
+
+scripts/check_math_tier_endpoint_amortization.js e820551b: executed
+128 queries per arm, alternating fixed satisfiable/unsatisfiable
+residuals with changing forced source observations, and 2 graph
+certificate controls (valid replay and missing branch rejection).
+Same solver and canonicalization in all arms. All decisions match.
+
+| cache entry cap | Declared work | residual states | hits | retained entries | key chars | witness chars |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 34880 | 256 | 0 | 0 | 0 | 0 |
+| 1 | 31540 | 193 | 63 | 1 | 13 | 4 |
+| 16 | 15535 | 4 | 126 | 4 | 72 | 17 |
+| 4096 | 15535 | 4 | 126 | 4 | 72 | 17 |
+
+Declared ledger fields discovery/apply/lift/audit/failed correspond to
+#1548 PaidStep names, but units are mixed instrumented counters, not
+measured instructions, time, bytes or bit cost. Sorting, allocations,
+map overhead, repeated scans, BigInt operations, verification and
+transient peak residency require calibrated native measurement. Key
+and witness character caps are not process RSS bounds. This structured
+amortization fixture does not imply general SAT speedup.
+
+### Acceptance and next reverse endpoint gates
+
+1. Run Agda kernel against actual source import roots; fix source errors.
+   No CI or native/GPU execution in this cut. JS is exact integer reference
+   implementation; no new Python semantics. Retain previous failures.
+2. Weld grouped column multiplicity, column factors and support partitions
+   to original Leibniz permutation family; exact modular consumer bound
+   only where original endpoint requires reconstruction. Benchmark against
+   classical Ryser/Glynn, fraction-free and sparse reference methods.
+3. Use actual dashiCORE native GPU operator/graph primitives where
+   appropriate; separate transfer, setup, allocation, selected arithmetic,
+   trace retention and full output reconstruction. Retain correct ordered
+   source; compare optimized native baselines, not only naive full layer.
+4. For Unique Games, formal per-edge partial bounds, component witness
+   assembly and branch certificate replay; normalized nonnegative gap
+   reduction remains unpaid. For LP, exact rational candidate/ray/
+   infeasibility certificate producers, more than integer coordinate
+   refinement; strongly polynomial complexity remains unpaid.
+5. SAT: actual canonicalization and residual cache correctness transport
+   to Cook, explicit UNSAT proof DAG and version-bound cache keys if
+   extending beyond immutable pure CNF, actual paid machine-clock and
+   discovery/apply/lift/audit/failed receipts, native memory bounds.
+   Keep #1548/#1560 original endpoints. No universal obstruction follows.
+6. Attribution: classical identical-column permanent recurrence, matrix
+   chain DP, low-rank actions, weighted branch-and-bound, LP weak duality,
+   DPLL/component caching are prior art; DASHI/JMD distinction preserved,
+   Paper9 provides endpoint selection, factor/reopen and cost discipline.
