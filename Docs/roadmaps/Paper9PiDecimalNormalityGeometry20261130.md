@@ -1190,3 +1190,28 @@ GMP binary path exercises its own native trace. Source-written;
 execution receipt separate. Trace serialization and checking costs
 must be measured separately from fastest digit computation; do
 not assume this beats full-split replay for all precisions.
+
+
+### Executed original trace / full-split agreement
+
+All four Python scripts, original GMP C++ source, native adapter,
+header and committed small receipt were reconstructed locally and
+git hash-object matched the pinned remote blobs. The original
+adapter compiled with g++ -O3 -std=c++17 -lgmpxx -lgmp -lcrypto;
+warning only in unused renamed main. Executed the committed test
+under 90s timeout, first fixture alone and then with actual native
+binary depths 100,1000,10000,100000. All 5 cases / 29 requested
+depths agree between full split and postorder, both proof emission
+routes produce identical source text regardless of replay path.
+Explicit monkeypatch refuses any full split invocation on trace
+lane; passed. 42 coordinate and malformed trace mutations refused.
+At 100k the trace is 7,214,876 bytes, full split 0.7003s vs trace
+replay 0.8256s, one observation, excludes trace emission and receipt
+serialization. At 100,1k,10k also slower in single measurements.
+Keep full split default; trace provenance optional. No production
+speed or kernel replay claim. 16-digit trace reference-generated
+against actual committed GMP receipt; four larger traces emitted
+by original binary. Receipt Docs/support/reference/Paper9NativeTraceReplayBidi20261201.json.
+No CI. Direct GitHub DNS unavailable in container; Agda/Lean absent.
+Full 414-run candidate campaign remains unexecuted; candidate
+contract audit attempted but tool-call limit prevented completion.
