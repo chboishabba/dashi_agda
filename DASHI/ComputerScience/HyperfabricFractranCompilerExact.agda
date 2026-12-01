@@ -492,9 +492,99 @@ module Simulation (p : CM.CM2Program) where
         (extendNothing (encode s) n n eq)))
 
   sourceDivergesToMicro : ∀ {s} → Source.Diverges s → Micro.Diverges (encode s)
-  sourceDivergesToMicro live =
-    Micro.noHaltImpliesDivergence (λ halted → Source.divergenceExcludesHalt live (microHaltToSource halted))
+  sourceDivergesToMicro {s} live =
+    Micro.noHaltImpliesDivergence {seed = encode s}
+      (λ halted → Source.divergenceExcludesHalt {seed = s} live (microHaltToSource {s} halted))
 
   microDivergesToSource : ∀ {s} → Micro.Diverges (encode s) → Source.Diverges s
-  microDivergesToSource live =
-    Source.noHaltImpliesDivergence (λ halted → Micro.divergenceExcludesHalt live (sourceHaltToMicro halted))
+  microDivergesToSource {s} live =
+    Source.noHaltImpliesDivergence {seed = s}
+      (λ halted → Micro.divergenceExcludesHalt {seed = encode s} live (sourceHaltToMicro {s} halted))
+
+
+  -- Terminal output is the last active boundary state, not the absorbed
+  -- nothing marker. The compiler cannot halt halfway through a macro.
+  refNoStep : (i : C.Instruction) (s : C.Config) →
+    C.reference i s ≡ nothing → i ≡ C.stop
+  refNoStep (C.incA q) (C.cfg pc a b) ()
+  refNoStep (C.incB q) (C.cfg pc a b) ()
+  refNoStep (C.jump q) (C.cfg pc a b) ()
+  refNoStep (C.decA yes no) (C.cfg pc zero b) ()
+  refNoStep (C.decA yes no) (C.cfg pc (suc a) b) ()
+  refNoStep (C.decB yes no) (C.cfg pc a zero) ()
+  refNoStep (C.decB yes no) (C.cfg pc a (suc b)) ()
+  refNoStep C.stop s eq = refl
+
+  haltAtBoundary : (s : C.Config) → CM.cm2Step p s ≡ nothing →
+    step (CM.compile p) (encode s) ≡ nothing
+  haltAtBoundary s@(C.cfg q x y) stopped
+    rewrite stepAt (CM.compile p) q boundary (B.encode x) (B.encode y)
+          | refNoStep (C.fetch (CM.compile p) q) s
+              (trans (CM.referenceCorrect p s) stopped) = refl
+
+  sourceOutput : C.Config → C.Config → Set
+  sourceOutput seed final = Σ Nat (λ n →
+    Source.at seed n ≡ just final × CM.cm2Step p final ≡ nothing)
+
+  microOutput : C.Config → C.Config → Set
+  microOutput seed final = Σ Nat (λ n →
+    Micro.at (encode seed) (double n) ≡ just (encode final) ×
+    step (CM.compile p) (encode final) ≡ nothing)
+
+  outputForward : (seed final : C.Config) → sourceOutput seed final → microOutput seed final
+  outputForward seed final (n , atFinal , halted) =
+    n , trans (microBoundary seed n) (cong (E.mapMaybe encode) atFinal) ,
+        haltAtBoundary final halted
+
+  twoNoStep : (s : State) → step (CM.compile p) s ≡ nothing →
+    two (CM.compile p) s ≡ nothing
+  twoNoStep s eq rewrite eq = refl
+
+  outputBackward : (seed final : C.Config) → microOutput seed final → sourceOutput seed final
+  outputBackward seed final (n , atFinal , halted) =
+    n , trans (sym (decodedBoundary seed n))
+          (trans (cong decodeMaybe atFinal) (decodeEncode final)) ,
+        trans (sym (decodeMap (CM.cm2Step p final)))
+          (trans (cong decodeMaybe (sym (cm2MacroCorrect p final)))
+                 (cong decodeMaybe (twoNoStep (encode final) halted)))
+
+------------------------------------------------------------------------
+-- Every emitted rule changes its control phase. In particular a self
+-- jump of the source cannot collapse a numeric control denominator.
+------------------------------------------------------------------------
+
+DifferentPhase : Rule → Set
+DifferentPhase r = sourcePhase r ≡ targetPhase r → ⊥
+
+AllDifferent : List Rule → Set
+AllDifferent [] = ⊤
+AllDifferent (r ∷ rs) = DifferentPhase r × AllDifferent rs
+
+appendDifferent : (xs ys : List Rule) →
+  AllDifferent xs → AllDifferent ys → AllDifferent (F.append xs ys)
+appendDifferent [] ys x y = y
+appendDifferent (r ∷ rs) ys (x , xs) y = x , appendDifferent rs ys xs y
+
+firstPairDifferent : (q dest : Nat) (e : Effect) → AllDifferent (pair q first dest e)
+firstPairDifferent q dest e = (λ ()) , ((λ ()) , tt)
+
+secondPairDifferent : (q dest : Nat) (e : Effect) → AllDifferent (pair q second dest e)
+secondPairDifferent q dest e = (λ ()) , ((λ ()) , tt)
+
+blockDifferent : (i : C.Instruction) (q : Nat) → AllDifferent (block i q)
+blockDifferent (C.incA d) q = firstPairDifferent q d growA
+blockDifferent (C.incB d) q = firstPairDifferent q d growB
+blockDifferent (C.jump d) q = firstPairDifferent q d keep
+blockDifferent (C.decA y n) q =
+  appendDifferent (pair q first y takeA) (pair q second n keep)
+    (firstPairDifferent q y takeA) (secondPairDifferent q n keep)
+blockDifferent (C.decB y n) q =
+  appendDifferent (pair q first y takeB) (pair q second n keep)
+    (firstPairDifferent q y takeB) (secondPairDifferent q n keep)
+blockDifferent C.stop q = tt
+
+allCompiledDifferent : (q : Nat) (p : C.Program) → AllDifferent (compileFrom q p)
+allCompiledDifferent q [] = tt
+allCompiledDifferent q (i ∷ is) =
+  appendDifferent (block i q) (compileFrom (suc q) is)
+    (blockDifferent i q) (allCompiledDifferent (suc q) is)
