@@ -112,7 +112,71 @@ def trace_budget_bound(D,lower,upper):
         raise ValueError('uncertified spectral enclosure')
     return l,u
 
+def observed_affine_port(effort,current,common_source=False):
+    """Retrospective identifiability audit on a declared abstract affine
+    port law e_j=v-Z*i_j. No experiment generation, source fit, load
+    selection or extrapolation to an atmospheric receiver.
+    common_source is an independently required premise, not inferred
+    from clock overlap, similar fields, or a common archive name.
+    """
+    E,I=map(S.Matrix,(effort,current))
+    if E.shape!=I.shape or min(E.shape)<1:
+        raise ValueError('observation shape')
+    for a in list(E)+list(I):
+        if not (S.re(a).is_Rational and S.im(a).is_Rational):
+            raise ValueError('exact rational complex observations required')
+    n,m=E.shape
+    if common_source is not True:
+        return dict(status='SOURCE_DRIFT_UNIDENTIFIED',physical_admission=False)
+    # Remove the unknown common intercept. Reuse the affine observation
+    # fibre pattern of upstream_receiver_weld.target_sheet_fibre.
+    D=I[:,1:]-I[:,0]*S.ones(1,m-1)
+    Q=E[:,0]*S.ones(1,m-1)-E[:,1:]
+    if any(not zero(Q*k) for k in D.nullspace()):
+        return dict(status='INCONSISTENT_COMMON_SOURCE_CHART',physical_admission=False)
+    P=clean(D*D.pinv()) if m>1 else S.zeros(n)
+    Z0=clean(Q*D.pinv()) if m>1 else S.zeros(n)
+    N=clean(S.eye(n)-P)
+    assert zero(Z0*D-Q) and zero(N*D)
+    assert zero(N*N-N) and N==N.H and psd(N)
+    # All algebraic candidates are Z0+A*N. Passivity/causality are
+    # additional premises, not supplied by this fit.
+    return dict(status='FULL_LINEAR_IDENTIFICATION' if D.rank()==n else 'PARTIAL_LINEAR_IDENTIFICATION',
+                particular=Z0,observed_projector=P,hidden_projector=N,
+                rank=D.rank(),port_dimension=n,
+                unconstrained_complex_null_dimension=n*(n-D.rank()),
+                passive_candidate_required=True,physical_admission=False)
+
+def check_affine_port_witness(effort,current,Z):
+    """Check one supplied passive affine candidate, never synthesize a
+    physical source or termination. Strict positivity of the Hermitian
+    part is only pointwise passivity in this declared abstract chart."""
+    E,I,Z=map(S.Matrix,(effort,current,Z))
+    a=observed_affine_port(E,I,True)
+    if a['status']=='INCONSISTENT_COMMON_SOURCE_CHART':raise ValueError('inconsistent data')
+    if Z.shape!=(E.rows,E.rows) or Z.has(S.Float) or h(Z).is_positive_definite is not True:
+        raise ValueError('strict passive candidate required')
+    V=clean(E+Z*I)
+    if not zero(V-V[:,0]*S.ones(1,V.cols)):
+        raise ValueError('common intercept residual')
+    return dict(intercept=V[:,0],hidden_projector=a['hidden_projector'],
+                physical_admission=False)
+
 def fixture():
+    # Abstract observed voltage/current histories: a full hidden passive
+    # family can remain even with a common intercept.
+    Ie=S.Matrix([[0,1],[0,0]]);Ee=S.Matrix([[2,1],[2,2]])
+    obs=observed_affine_port(Ee,Ie,True)
+    assert obs['rank']==1 and obs['hidden_projector']==S.diag(0,1)
+    assert obs['status']=='PARTIAL_LINEAR_IDENTIFICATION'
+    assert observed_affine_port(Ee,Ie)['status']=='SOURCE_DRIFT_UNIDENTIFIED'
+    z1=S.diag(1,2);z2=S.diag(1,3)
+    assert check_affine_port_witness(Ee,Ie,z1)['intercept']==check_affine_port_witness(Ee,Ie,z2)['intercept']
+    I2=S.Matrix([[0,1,0],[0,0,1]])
+    E2=S.Matrix([[2,1,2],[2,2,0]])
+    assert observed_affine_port(E2,I2,True)['particular']==z1
+    assert observed_affine_port(E2,I2,True)['status']=='FULL_LINEAR_IDENTIFICATION'
+    assert observed_affine_port(S.Matrix([[1,2]]),S.Matrix([[0,0]]),True)['status']=='INCONSISTENT_COMMON_SOURCE_CHART'
     # Purely dimensionless reciprocal two-mode network. No Earth parameter.
     R=S.Rational;I=S.eye(2);T=(I/3).row_join(2*I/3).col_join((2*I/3).row_join(I/3))
     YB=I/4;B=I

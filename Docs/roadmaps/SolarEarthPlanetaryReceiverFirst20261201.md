@@ -220,3 +220,7 @@ Atlas §26: actual independent 27-variable algebraic replay for two existing his
 ### Historical recurrence and observation missingness
 
 Atlas §27: independent long-term GOES detection study and long-duration event recovered, neither supplies ground useful-output persistence. Existing event ingress now reports common-support signed increment covariance and exact missingness bounds for sampled sign transitions; no physical wave coherence/flux or receiver-state inference. Source-written, no new raw replay, 38 families unchanged.
+
+### Passive impedance and backreaction identification
+
+Atlas §28 and Artifacts/smith-filsinger/solar_earth_passive_impedance_identification_20261201.json: recovered prior EDI conditional transfer checks, existing upstream feedback and source ledger. Exact retrospective affine-port observation fibre distinguishes source drift from impedance and retains hidden action outside observed current span. No physical source fit or terminal work bound, no new family or execution.
