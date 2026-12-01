@@ -13,7 +13,7 @@
 #include <array>
 #include "pi_p0_certified_prefix_batch.hpp"
 #include "pi_p0_affine_edge_retry.hpp"
-#include "pi_p0_valuation_midpoint.hpp"
+#include "pi_p0_valuation_trace_dag.hpp"
 
 static void require(bool b, const char* msg) {
  if (!b) throw std::runtime_error(msg);
@@ -213,14 +213,16 @@ int main(int argc,char** argv) {
   const bool valuation4=mode=="--compact-trace-valuation4";
   const bool valuationAdaptive=mode=="--compact-trace-valuation4-adaptive";
   const bool gcd4=mode=="--compact-trace-gcd4";
-  const bool parallelMode=valuation1||valuation4||valuationAdaptive||gcd4;
-  const bool adaptive=valuationAdaptive||mode=="--compact-trace-fused-adaptive";
+  const bool valuationDAGAdaptive=mode=="--compact-trace-valuation4-dag-adaptive";
+  const bool valuationDAG=valuationDAGAdaptive||mode=="--compact-trace-valuation4-dag";
+  const bool parallelMode=valuation1||valuation4||valuationAdaptive||valuationDAG||gcd4;
+  const bool adaptive=valuationDAGAdaptive||valuationAdaptive||mode=="--compact-trace-fused-adaptive";
   const bool dag=mode=="--compact-trace-fused-adaptive"||mode=="--compact-trace-fused-dag";
   const bool reduced=parallelMode||dag||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced");
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -248,6 +250,8 @@ int main(int argc,char** argv) {
   unsigned traceTraversals=0,discardedTraces=0;
   std::optional<PrefixDAG> prefixDAG;
   if(dag)prefixDAG.emplace();
+  std::optional<paper9_valuation::TraceDAG> valuationTraceDAG;
+  if(valuationDAG)valuationTraceDAG.emplace(writeFactor,PrefixDAG::canonical);
   uint64_t scheduledMerges=0,rootReuseMerges=0;
   unsigned rootRepairs=0,seriesRepairs=0,squareSlackRepairs=0;
   std::optional<Triple> savedRoot,savedAdjacent;
@@ -271,7 +275,12 @@ int main(int argc,char** argv) {
    }else if(reduced){
     reducedStage.emplace(std::ios::in|std::ios::out|std::ios::binary);
     reducedStage->write("P9GCD1\n",7);writeU32(*reducedStage,n);
-    if(dag){
+    if(valuationDAG){
+     const unsigned nextRoot=n+std::max(1u,n/16);
+     scheduledMerges+=n-1;
+     a=valuationTraceDAG->run(n,nextRoot,*reducedStage);
+     require(valuationTraceDAG->computedMerges+valuationTraceDAG->reusedMerges==scheduledMerges,"valuation DAG merge accounting");
+    }else if(dag){
      const unsigned nextRoot=n+std::max(1u,n/16);
      scheduledMerges+=n-1;
      a=prefixDAG->walk(0,n,nextRoot,*reducedStage);
@@ -356,7 +365,7 @@ int main(int argc,char** argv) {
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
-    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission")))))
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(valuationDAG?(valuationDAGAdaptive?"valuation4_dag_adaptive":"valuation4_dag"):(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission"))))))
       <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
       <<" source_traversals="<<(fused?traceTraversals:attempts+traceTraversals)
       <<" discarded_traces="<<discardedTraces<<"\n";
@@ -364,6 +373,10 @@ int main(int argc,char** argv) {
       <<" reused_merges="<<prefixDAG->reusedMerges<<" computed_merges="<<prefixDAG->computedMerges
       <<" scheduled_merges="<<scheduledMerges<<" retained_nodes="<<prefixDAG->retainedNodes
       <<" peak_entries="<<prefixDAG->peakEntries<<" reopened_bytes="<<prefixDAG->reopenedBytes<<"\n";
+    if(valuationDAG)std::cout<<"DAG_SUMMARY hits="<<valuationTraceDAG->hits
+      <<" reused_merges="<<valuationTraceDAG->reusedMerges<<" computed_merges="<<valuationTraceDAG->computedMerges
+      <<" scheduled_merges="<<scheduledMerges<<" retained_nodes="<<valuationTraceDAG->retainedNodes
+      <<" peak_entries="<<valuationTraceDAG->peakEntries<<" reopened_bytes="<<valuationTraceDAG->reopenedBytes<<"\n";
     if(adaptive)std::cout<<"REPAIR_SUMMARY root_repairs="<<rootRepairs
       <<" series_repairs="<<seriesRepairs<<" square_slack_repairs="<<squareSlackRepairs
       <<" root_reused_merges="<<rootReuseMerges<<"\n";
@@ -396,6 +409,7 @@ int main(int argc,char** argv) {
     ++seriesRepairs;++discardedTraces;
    }
    if(dag)prefixDAG->retry(std::move(*reducedStage));
+   if(valuationDAG)valuationTraceDAG->retry();
    n+=dn;bits+=db;
   }
  } catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
