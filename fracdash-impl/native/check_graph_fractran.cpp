@@ -1,11 +1,12 @@
 // Native graph, typed interpreter, and literal integer FRACTRAN referee.
 #include "graph_fractran_literal.hpp"
+#include "graph_fractran_affine.hpp"
 #include <iostream>
 #include <random>
 namespace G=dashi::fractran::graph;
 namespace T=dashi::fractran::typed;
 static void need(bool x){if(!x)throw std::runtime_error("graph FRACTRAN mismatch");}
-struct Counts {std::size_t graphs=0,nodes=0,adds=0,steps=0,literal=0,wraps=0,reopens=0,tamper=0;};
+struct Counts {std::size_t graphs=0,nodes=0,adds=0,steps=0,literal=0,wraps=0,reopens=0,tamper=0,segments=0,points=0;};
 static void check(const G::Graph& g,const std::vector<unsigned>& input,Counts& stats,bool literal){
     auto c=G::compile(g,input.size());auto seed=G::seed(c,input);auto s=seed;
     T::History typed(G::typedProgram(c),G::typedSeed(c,input));
@@ -53,6 +54,21 @@ static void check(const G::Graph& g,const std::vector<unsigned>& input,Counts& s
         return t==s&&!G::scan(c,t).second;
     };
     need(replay(path));++stats.reopens;
+    auto fast=G::affine_graph::run(c,input);
+    need(fast.verify(c)&&fast.endpoint==s&&fast.clock==path.size());
+    stats.segments+=fast.segments.size();
+    for(auto k:std::vector<std::size_t>{0,path.size()/2,path.size()}){
+        auto t=seed;
+        for(std::size_t j=0;j<k;++j)t=*G::scan(c,t).second;
+        auto u=fast.point(c,k);need(u&&*u==t);++stats.points;
+    }
+    if(!fast.segments.empty()){
+        auto broken=fast;++broken.segments.front().repeats;
+        need(!broken.verify(c));
+    }
+    std::vector<bool> typedWraps;
+    for(auto i:c.addNodes)typedWraps.push_back(wraps[i]!=0);
+    need(typed.current.wraps==typedWraps);
     if(!path.empty()){path[0]=c.rules.size();need(!replay(path));++stats.tamper;}
     ++stats.graphs;stats.nodes+=g.size();stats.adds+=c.addNodes.size();
 }
@@ -78,5 +94,6 @@ int main(){
     need(refused==4&&stats.wraps&&stats.literal&&stats.reopens==32);
     std::cout<<"graphs="<<stats.graphs<<" nodes="<<stats.nodes<<" adds="<<stats.adds
       <<" steps="<<stats.steps<<" literal="<<stats.literal<<" wraps="<<stats.wraps
-      <<" reopens="<<stats.reopens<<" tamper="<<stats.tamper<<" refused="<<refused<<"\n";
+      <<" reopens="<<stats.reopens<<" tamper="<<stats.tamper<<" refused="<<refused
+      <<" segments="<<stats.segments<<" points="<<stats.points<<"\n";
 }
