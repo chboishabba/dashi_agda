@@ -23,3 +23,4 @@ import DASHI.Crypto.ModularHyperfabricFlatPrefixExact
 import DASHI.Crypto.ModularHyperfabricCoordinateArithmeticExact
 import DASHI.Crypto.ModularHyperfabricOperationIncidenceExact
 import DASHI.Crypto.ModularHyperfabricOperationReceiptExact
+import DASHI.Crypto.ModularHyperfabricCertifiedConsumerCutExact
