@@ -33,6 +33,11 @@ import DASHI.Physics.Closure.MoonshinePrimeLaneReceiptSurface as P
 import DASHI.Moonshine.Monster196884FibreInterferenceExact as Monster
 import DASHI.Foundations.RadixValuationStageBridge as Radix
 import DASHI.Interop.SourceAttributionShapePolicyExact as Attribution
+import DASHI.Wikimedia.IbrahimMonsterTernary27PhasePreservingFiveOrbitReductionExact as R
+import DASHI.Wikimedia.IbrahimMonster42dFifteenFourteenPhaseCarrierExact as F42
+import DASHI.Biology.TriadicKernelLiftQuotientExact as K
+import DASHI.Moonshine.JInvariant369SSP15SignedFRACTRANBranchExact as Signed
+import DASHI.Moonshine.OggSSP15PhaseOrbitBidiExact as Bidi
 
 -- No primitive decimal carrier: retain the original distinct incidence types.
 NativeIncidence : Set
@@ -330,3 +335,84 @@ unitFour : 4 % 3 ≡ 1
 unitFour = refl
 unitFourteen : 14 % 3 ≡ 2
 unitFourteen = refl
+
+-- The original Ibrahim-sourced/DASHI formal five-orbit quotient has one
+-- distinguished centre and four noncentral orbits. A chosen two-bit chart
+-- on the four noncentral orbits gives the two native segment coordinates.
+-- The two nonzero centre phases give the two exterior-face seeds.
+-- This is an explicit reversible INDEX chart, not a claim about prime,
+-- D4, or geometric supersingular-curve actions.
+seedToOrbit : Seed → R.PhaseOrbit15
+seedToOrbit (inj₁ (I.lower , (I.lower , t))) = t , K.firstAxisOrbit
+seedToOrbit (inj₁ (I.lower , (I.upper , t))) = t , K.secondAxisOrbit
+seedToOrbit (inj₁ (I.upper , (I.lower , t))) = t , K.equalSignOrbit
+seedToOrbit (inj₁ (I.upper , (I.upper , t))) = t , K.oppositeSignOrbit
+seedToOrbit (inj₂ I.lower) = T.sspNegOne , K.zeroOrbit
+seedToOrbit (inj₂ I.upper) = T.sspPosOne , K.zeroOrbit
+
+orbitToSeed : R.PhaseOrbit15 → Maybe Seed
+orbitToSeed (t , K.firstAxisOrbit) = just (inj₁ (I.lower , (I.lower , t)))
+orbitToSeed (t , K.secondAxisOrbit) = just (inj₁ (I.lower , (I.upper , t)))
+orbitToSeed (t , K.equalSignOrbit) = just (inj₁ (I.upper , (I.lower , t)))
+orbitToSeed (t , K.oppositeSignOrbit) = just (inj₁ (I.upper , (I.upper , t)))
+orbitToSeed (T.sspNegOne , K.zeroOrbit) = just (inj₂ I.lower)
+orbitToSeed (T.sspPosOne , K.zeroOrbit) = just (inj₂ I.upper)
+orbitToSeed (T.sspZero , K.zeroOrbit) = nothing
+
+seedRoundTrip : (s : Seed) → orbitToSeed (seedToOrbit s) ≡ just s
+seedRoundTrip (inj₁ (I.lower , (I.lower , t))) = refl
+seedRoundTrip (inj₁ (I.lower , (I.upper , t))) = refl
+seedRoundTrip (inj₁ (I.upper , (I.lower , t))) = refl
+seedRoundTrip (inj₁ (I.upper , (I.upper , t))) = refl
+seedRoundTrip (inj₂ I.lower) = refl
+seedRoundTrip (inj₂ I.upper) = refl
+
+-- The one refused point is exactly the distinguished neutral in the
+-- earlier 15 -> 14 -> 42 owner, not all zero-valued pointed states.
+refusedNeutral : R.phaseOrbitToSSP15 (T.sspZero , K.zeroOrbit)
+  ≡ F42.distinguishedNeutralLane
+refusedNeutral = refl
+
+seedReopen : R.PhaseOrbit15 → Maybe R.PhaseOrbit15
+seedReopen p with orbitToSeed p
+... | nothing = nothing
+... | just s = just (seedToOrbit s)
+
+seedReopenNonNeutral : (p : R.PhaseOrbit15) →
+  (p ≡ (T.sspZero , K.zeroOrbit) → ⊥) →
+  seedReopen p ≡ just p
+seedReopenNonNeutral (t , K.firstAxisOrbit) neq = refl
+seedReopenNonNeutral (t , K.secondAxisOrbit) neq = refl
+seedReopenNonNeutral (t , K.equalSignOrbit) neq = refl
+seedReopenNonNeutral (t , K.oppositeSignOrbit) neq = refl
+seedReopenNonNeutral (T.sspNegOne , K.zeroOrbit) neq = refl
+seedReopenNonNeutral (T.sspPosOne , K.zeroOrbit) neq = refl
+seedReopenNonNeutral (T.sspZero , K.zeroOrbit) neq with neq refl
+... | ()
+
+-- Source-owned pointed signed FRACTRAN input, preserving selected prime
+-- even at zero multiplicity; outer incidence phase remains independent.
+seedToPointed : Seed → Signed.PointedSignedSSPLane
+seedToPointed s = Signed.internalLaneToPointedSigned (R.phaseOrbitToSSP15 (seedToOrbit s))
+
+pointedToSeed : Signed.PointedSignedSSPLane → Maybe Seed
+pointedToSeed p = orbitToSeed (R.ssp15ToPhaseOrbit (Signed.pointedSignedToCoarseInternal p))
+
+pointedSeedRoundTrip : (s : Seed) → pointedToSeed (seedToPointed s) ≡ just s
+pointedSeedRoundTrip s
+  rewrite Signed.internalPointedCoarseRoundTrip (R.phaseOrbitToSSP15 (seedToOrbit s))
+        | R.phaseOrbitSSP15RoundTrip (seedToOrbit s)
+  = seedRoundTrip s
+
+seedPrime : Seed → P.MonsterPrimeLane
+seedPrime s = Signed.selectedPrime (seedToPointed s)
+
+-- The seed chart omits p3 only in the CHOSEN internal indexing.
+-- It is not an arithmetic statement that p3 is absent from SSP15.
+seedPrimeAgreesWithBidi : (s : Seed) → seedPrime s ≡ Bidi.phaseOrbit15ToOgg (seedToOrbit s)
+seedPrimeAgreesWithBidi (inj₁ (I.lower , (I.lower , t))) = refl
+seedPrimeAgreesWithBidi (inj₁ (I.lower , (I.upper , t))) = refl
+seedPrimeAgreesWithBidi (inj₁ (I.upper , (I.lower , t))) = refl
+seedPrimeAgreesWithBidi (inj₁ (I.upper , (I.upper , t))) = refl
+seedPrimeAgreesWithBidi (inj₂ I.lower) = refl
+seedPrimeAgreesWithBidi (inj₂ I.upper) = refl
