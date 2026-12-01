@@ -111,7 +111,7 @@ sumChoices : ∀ {A} → (Choice A → ℚ) → List (Choice A) → ℚ
 sumChoices f [] = 0ℚ
 sumChoices f (c ∷ cs) = f c + sumChoices f cs
 
-open import Relation.Binary.PropositionalEquality using (cong₂; trans)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans)
 
 unsignedFold : ∀ {A} (f : Choice A → Mass) cs →
   unsigned (foldChoices f cs) ≡ sumChoices (λ c → unsigned (f c)) cs
@@ -130,6 +130,10 @@ sumCong : ∀ {A} (f g : Choice A → ℚ) cs →
 sumCong f g [] eq = refl
 sumCong f g (c ∷ cs) eq = cong₂ _+_ (eq c) (sumCong f g cs eq)
 
+applySign : Bool → Bool → ℚ → ℚ
+applySign false p x = x
+applySign true p x = orient p x
+
 scalarMatching : ∀ {n rows} → Bool → F.Vec (F.Vec ℚ n) rows →
   List (F.Fin n) → ℚ
 scalarMatching signedMode F.vnil [] = 1ℚ
@@ -138,11 +142,38 @@ scalarMatching signedMode (row F.v∷ rows) columns =
   sumChoices (λ c → applySign signedMode (oddPosition c)
     (F.lookupVec row (chosen c) * scalarMatching signedMode rows (rest c)))
     (choices columns)
-  where
-  applySign : Bool → Bool → ℚ → ℚ
-  applySign false p x = x
-  applySign true p x = orient p x
 
 -- The scalar/permutation enumeration bijection and cached subset
 -- evaluator are separate acceptance gates. These exact homomorphism
 -- lemmas are the consumer interface, not an arithmetic circuit lower bound.
+
+unsignedCorrect : ∀ {n rows} (a : F.Vec (F.Vec ℚ n) rows) columns →
+  unsigned (matching a columns) ≡ scalarMatching false a columns
+unsignedCorrect F.vnil [] = refl
+unsignedCorrect F.vnil (_ ∷ _) = refl
+unsignedCorrect (row F.v∷ rows) columns =
+  trans (unsignedFold _ (choices columns))
+    (sumCong _ _ (choices columns) (λ c →
+      trans (unsignedScale (F.lookupVec row (chosen c)) (oddPosition c)
+        (matching rows (rest c)))
+        (cong (F.lookupVec row (chosen c) *_) (unsignedCorrect rows (rest c)))))
+
+signedCorrect : ∀ {n rows} (a : F.Vec (F.Vec ℚ n) rows) columns →
+  signed (matching a columns) ≡ scalarMatching true a columns
+signedCorrect F.vnil [] = refl
+signedCorrect F.vnil (_ ∷ _) = refl
+signedCorrect (row F.v∷ rows) columns =
+  trans (signedFold _ (choices columns))
+    (sumCong _ _ (choices columns) (λ c →
+      trans (signedScale (F.lookupVec row (chosen c)) (oddPosition c)
+        (matching rows (rest c)))
+        (cong (λ x → orient (oddPosition c) (F.lookupVec row (chosen c) * x))
+          (signedCorrect rows (rest c)))))
+
+permanentScalar : ∀ {n} (a : M.FiniteMatrix ℚ n) →
+  permanent a ≡ scalarMatching false a (F.allFin n)
+permanentScalar a = unsignedCorrect a _
+
+determinantScalar : ∀ {n} (a : M.FiniteMatrix ℚ n) →
+  determinant a ≡ scalarMatching true a (F.allFin n)
+determinantScalar a = signedCorrect a _
