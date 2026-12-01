@@ -177,3 +177,8 @@ import DASHI.ComputerScience.HyperfabricCryptidsRangeCertificateExact as Cryptid
 
 module PNFCryptidsRange where
   open CryptidsRange public
+
+import DASHI.ComputerScience.HyperfabricCryptidsAggregateAuthorityExact as CryptidsAggregate
+
+module PNFCryptidsAggregate where
+  open CryptidsAggregate public
