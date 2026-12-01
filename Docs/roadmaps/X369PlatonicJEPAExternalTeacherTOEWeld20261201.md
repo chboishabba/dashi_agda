@@ -1,0 +1,145 @@
+# Platonic representation, JEPA, and multi-teacher LILA/TOE weld
+2026-12-01. Companion Leech PR #5 and TOE #1291, X369 #1550, SLR #80.
+
+## Attribution and source contracts
+- Huh, Cheung, Wang, Isola, ICML 2024, PMLR 235:20617–20642,
+  https://arxiv.org/html/2405.07987 : sections 2, 4.1–4.2, 6, Appendix F.
+  Kernel K(x,y)=<f(x),f(y)>; mutual kNN measures neighbourhood overlap.
+  Under discrete bijective observation maps, cooccurrence joint/marginal
+  probabilities are preserved. Binary NCE Bayes logit = PMI + prior odds;
+  InfoNCE permits row offset and temperature scaling. Symmetric dot-product
+  exact realisation also requires PSD of the shifted PMI kernel (Prop F.1
+  supplies sufficient smoothness). Not all kernels/observations qualify.
+- Balestriero and LeCun, arXiv:2610.39302, 29 Oct 2026,
+  https://arxiv.org/abs/2610.39302 : sections 2.1–2.4, Appendix A.
+  Finite Z, p>0, injective rendering g_m, symmetric positive joint Pi_m
+  with both marginals p. Identity predictor, rotation-invariant objective,
+  population minimisers, adequate function class. Pullback h=f_m∘g_m makes
+  identical positive laws the same optimisation. For centered whitened MSE,
+  K=D^-1/2 Pi D^-1/2; on sqrt(p)^perp maximize tr(V^T K V), V^TV=I.
+  Eigenvalue gap mu_k>mu_(k+1) gives unique subspace and rotation-only basis
+  freedom, optimal loss 2 sum_{i=1}^k(1-mu_i). Full SIGReg uniqueness is
+  an assumption, not established by second moments. Different widths not
+  covered by the rotation theorem. Appendix A.3 Davis–Kahan: RMS optimal
+  alignment <= 2 sqrt(2) min(sqrt(k)||K1-K2||op, ||K1-K2||F)/gap,
+  using reference K2 nonconstant spectral gap. A.4 independent nuisances,
+  conditional projection E[f|z], state/nuisance spectral blocks and cross
+  coupling; distinguish nuisance for alignment from task-relevant residual.
+  A.5 next-token CE=-<h,w_y>+logsumexp_v<h,w_v>; full-support optimum
+  log p(y|c)+context offset if attainable; GL(k) gauge, not a corollary
+  of the whitened spectral theorem. Reported 42x sample savings for
+  alignment only, not generative capability or pretraining replacement.
+- Cheng, Liu, Yau, Ré, Stanford Hazy Research, Plato's Key, 25 Nov 2026,
+  https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key .
+  Last subject-token hidden-state intervention; donor/recipient frozen;
+  center, thin SVD of recipient/donor cross-covariance, norm-ratio scale,
+  recipient mean restored. Rectangular semi-orthogonal maps allowed.
+  8800 facts, 16 relations, 20 pairs/12 base models; subject-disjoint fit,
+  validation layer selection by actual swap, eligible heldout both know.
+  Median cross swap 41%, self swap 55%, median pairwise relative 73%.
+  47 chains, median retained functional score 99%; PCA256 median 74%.
+  Dark memory definition independently screened by few-shot, paraphrase
+  or relation-restricted ranking; 267/1463 recovered. Not a raw KV tensor
+  swap or proof of new parametric knowledge, numeric triangle closure,
+  model-weight transplant, multi-hop reasoning or physical TOE.
+- Koepke, Zverev, Ginosar, Efros, arXiv:2604.18572,
+  https://arxiv.org/html/2604.18572v1 : sections 4.1–4.4.
+  Dense galleries and many-to-many correspondence weaken mKNN evidence;
+  fine-grained information can differ. Preserve partial/many-to-many
+  observations, test increasing gallery density, not just sparse matches.
+- QK/OV circuit analysis: Elhage et al. 2021, A Mathematical Framework for
+  Transformer Circuits, https://transformer-circuits.pub/2021/framework/index.html .
+  Orthogonal Procrustes (Schönemann 1966), Ky Fan and Davis–Kahan are prior
+  mathematics; no DASHI authorship claimed. Original Leech-LILA: Anatolii
+  Kornienko DOI 10.5281/zenodo.18784424. DASHI extensions separate from
+  original JMD/Lean and ESD owners. No changes to those sources.
+
+## Existing TOE owners (actual source reread)
+#1291 c68b44f: IndexedResidualCube369NineDOFMaxCut20261120 source-forward
+six-face/12-edge/8-corner gluing; not numerological axis identification.
+#1550 32d8bd94: X369JointIndexedConsumerClosureExact (all-word joint
+observation/transition), X369WholeSourceIndexedTransportExact (typed ports,
+exact reopening), X369ResearchCorpusConsumerWeldExact (independent sources),
+X369Source384ChartMetricExact (16x24, triad directed channels/DC),
+X369FullNativeE8LeechPriorWeldExact (eight wave coordinates plus independent
+centre; actual lattice action nonclosure test). Master
+SectionedProjectionProvenanceBridgeExact and PredicatePullbackLatticeExact;
+TernaryThirteenOriginalPullbackPushforwardWeldExact explicitly proves
+selected representative pushforward after pullback, and reverse only for
+fibre-constant observables, exact reopening with central residual.
+YMClayFiniteRGExistingPushPullReopeningWeldExact has measure/observable
+duality on original finite disintegration: reuse concept, not physical
+authority or claim every projection has inverse. TOE aggregate master
+EverythingTOESymmetryResolved369 imports SLRPNFToAgdaPreflightProofJoinPipeline
+and SymmetryResolvedFibre; keep mathematical carrier and physical source
+theorems separately indexed.
+
+New X369PlatonicTeacherCarrierExact uses original SectionedProjection,
+predicate join pullback and joint future consumer; proves chart triangle
+given sections, separating collision obstruction, conflict impossibility,
+and shared-positive optima agreement conditional on optimum pullbacks and
+uniqueness. Covered is per-demand witness, not automatic coverage. These
+are source-written proofs; full spectral/Ky Fan/Davis–Kahan formalisation,
+probability/log/PSD original source proofs remain unpaid. No kernel run.
+
+## SLR/PNF use: positive-pair source and Q/K/V interface, not tensor semantics
+SLR #80 d4a5b288 native Rust persisted_relational_observation reconstructs
+durable parser-owned source spans, not caller-authored roles; relational_family
+retains all nine ordered support/unknown pairs with guarded revision/reopening.
+Existing Leech x369_slr_signed_support_stage distinguishes missing, neither,
+both and +/-; x369_gwb_three_view_boundary preserves independent year/day
+consumer queries and candidate vs authenticated native values.
+x369_native_independent_semantic_appraisal consumes actual native licences;
+no Python semantic implementation. X369_MULTI_CORPUS_RESEARCH_TRAJECTORY
+already provides source/lineage/split preflight. No mandatory SLR before
+plain language training; use it as optional strong-view donor. For each
+demand, build a source-qualified positive graph from independently reviewed
+equivalent observations (Agda/Lean checked equivalence, multilingual, book,
+Wiki, teacher paraphrase) and retain ambiguous/negative/partial edges rather
+than fabricate positives. Q: requested consumer/predicate/role/context;
+K: learned retrieval of matching indexed source observation; V: actual
+retained evidence/readout/residual. This is a proposed neural port binding,
+not PNF parser = attention, not semantics computed in Torch. Native Rust
+source export, no new semantic engine. Prefix alignment via exact causal
+byte boundaries and actual span/position maps; no token index equality.
+
+## Coarse completion of learned-operator transfer and multi-teacher union
+For teacher m chart lift L_m and project P_m, pullback position-dependent
+bilinear score G_m(i,j) to L_m^T G_m(i,j)L_m. In ordinary bias-free RoPE,
+G_m(i,j)=Wq^T R_i^T R_j Wk / sqrt(d_h); QK norm makes input-dependent
+operators, so bind actual post-normalization observations or adapter.
+OV=P_out W_o W_v L_in with actual shared GQA KV-head mapping, biases
+and affine offsets explicit. Keep per-layer/topology and mask. Learned
+operators, not only response logits, are primary donors. SLR tags help
+choose matching demand, not replace the actual source forward. Validate
+each candidate against actual intervention consumer; use existing LILA
+fibre/moment attention and signed recurrent quotient as consumers.
+Do not average raw incompatible weights or independently average QK and OV
+and call it equivalent: softmax and layer composition are nonlinear.
+Fuse aligned functional readouts or compatible operator families; initialise
+student factors; retain each source residual and independently validated
+specialist for rare demands. Use existing top-k/history MoE, no new network.
+Per demand choose mandatory unique-capability donors then calibrated top-k;
+if no donor or budget infeasible report gap. Never treat absence as negative
+or popularity as truth. Coverage over declared evaluated demand set, not
+all possible abilities. Preserve source IDs and conflict, measure union
+oracle vs fused student; zero-step and equal-total-cost learning curves.
+Leech #5 added spectral fixture oracle, exact-source scaled Procrustes
+baseline and bounded admitted fusion, not real teacher extraction yet.
+
+## Remaining source work / no CI
+1. Source-specific original theorem proofs with probability/finite spectral
+   owners and kernel check. Exact PMI NCE, whitened minimizer/Ky Fan,
+   perturbation bound and nuisance decomposition; study reproduction is
+   independent of formal proof.
+2. Extract revision/license-bound real Qwen/Llama/GLM weight/state shards
+   sequentially, source topology, aligned layer/head/position charts,
+   actual Plato intervention and heldout subject controls. Native memory
+   bound, 90s resumable children, progress/rate/ETA. No automatic upload.
+3. Extend operator adapter for actual RoPE/QK normalization/GQA and GLM
+   variants; install new warm checkpoint, zero-step compare; retain residuals.
+4. Joint multi-teacher student objective, actual registered P0/forward-only
+   updates, coverage tests and holdout; SLR is optional paired-view source
+   not blocker. Measure source+fit+train cost, memory and teacher-free quality.
+No external teacher weights fetched, no real teacher run or native GPU
+acceptance, no kernel/CI claim. No assertion that TOE or universal PRH proven.
