@@ -57,7 +57,7 @@ struct Job {
   need(localX<=h.props.limits.maxComputeWorkGroupSize[0]&&localX<=h.props.limits.maxComputeWorkGroupInvocations&&push.size()*4<=h.props.limits.maxPushConstantsSize);
   need(outputWords&&outputWords<=h.props.limits.maxStorageBufferRange/4);
   for(const auto& in:input)buffer(in);buffer(Words(outputWords,0xdeadbeefu));
-  std::ifstream f(spv,std::ios::binary|std::ios::ate);need(bool(f));auto length=f.tellg();need(length>0&&length%4==0&&length<=16*1024*1024);Words code(static_cast<size_t>(length)/4);f.seekg(0);f.read(reinterpret_cast<char*>(code.data()),length);need(bool(f)&&code[0]==0x07230203u);
+  std::ifstream f(spv,std::ios::binary|std::ios::ate);need(bool(f));auto length=static_cast<std::streamoff>(f.tellg());need(length>0&&length%4==0&&length<=16*1024*1024);Words code(static_cast<size_t>(length)/4);f.seekg(0);f.read(reinterpret_cast<char*>(code.data()),length);need(bool(f)&&code[0]==0x07230203u);
   VkShaderModuleCreateInfo sm{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};sm.codeSize=code.size()*4;sm.pCode=code.data();vkcheck(vkCreateShaderModule(d,&sm,nullptr,&shader),"shader");
   uint32_t n=static_cast<uint32_t>(buffers.size());std::vector<VkDescriptorSetLayoutBinding> bindings(n);
   for(uint32_t i=0;i<n;++i){bindings[i].binding=i;bindings[i].descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;bindings[i].descriptorCount=1;bindings[i].stageFlags=VK_SHADER_STAGE_COMPUTE_BIT;}
