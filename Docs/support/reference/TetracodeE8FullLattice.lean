@@ -159,6 +159,50 @@ def latticeEquiv : {x : Z8 // sourceMember x} ≃ {y : Z8 // targetMember y} whe
   left_inv x := Subtype.ext (source_roundtrip x.val x.property)
   right_inv y := Subtype.ext (target_roundtrip y.val y.property)
 
+-- Integral pairings, with doubled coordinates and explicit scale.
+def sourcePair (x w : Z8) : ℤ :=
+  2*x 0*w 0-x 0*w 1-x 1*w 0+2*x 1*w 1+
+  (2*x 2*w 2-x 2*w 3-x 3*w 2+2*x 3*w 3)+
+  (2*x 4*w 4-x 4*w 5-x 5*w 4+2*x 5*w 5)+
+  (2*x 6*w 6-x 6*w 7-x 7*w 6+2*x 7*w 7)
+
+def targetPair4 (y v : Z8) : ℤ :=
+  y 0*v 0+y 1*v 1+y 2*v 2+y 3*v 3+
+  y 4*v 4+y 5*v 5+y 6*v 6+y 7*v 7
+
+theorem pairing_identity (c d : Z8) :
+    3 * targetPair4 (targetChart (forward c)) (targetChart (forward d)) =
+      4 * sourcePair (sourceChart c) (sourceChart d) := by
+  simp [targetPair4,sourcePair,targetChart,forward,sourceChart]
+  <;> ring
+
+theorem full_lattice_pairing (x w : Z8) (hx : sourceMember x) (hw : sourceMember w) :
+    3 * targetPair4 (toTarget x) (toTarget w) = 4 * sourcePair x w := by
+  simpa only [toTarget,source_chart_read x hx,source_chart_read w hw] using
+    pairing_identity (sourceRead x) (sourceRead w)
+
+theorem source_add_member (x w : Z8) (hx : sourceMember x) (hw : sourceMember w) :
+    sourceMember (fun i => x i + w i) := by
+  rcases hx with ⟨hx1,hx2⟩
+  rcases hw with ⟨hw1,hw2⟩
+  simp [sourceMember]
+  <;> omega
+
+theorem original_add (x w : Z8) (i : Fin 8) :
+    originalM (fun j => x j + w j) i = originalM x i + originalM w i := by
+  fin_cases i <;> simp [originalM] <;> ring
+
+theorem full_lattice_add (x w : Z8) (hx : sourceMember x) (hw : sourceMember w) :
+    toTarget (fun i => x i + w i) = fun i => toTarget x i + toTarget w i := by
+  funext i
+  have h := original_add x w i
+  rw [full_lattice_map _ (source_add_member x w hx hw) i,
+    full_lattice_map x hx i, full_lattice_map w hw i] at h
+  omega
+
+#print axioms full_lattice_pairing
+#print axioms full_lattice_add
+
 #print axioms latticeEquiv
 #print axioms full_lattice_norm
 #print axioms full_lattice_map
