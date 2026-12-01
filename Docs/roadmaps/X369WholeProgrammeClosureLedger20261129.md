@@ -1144,3 +1144,55 @@ injection and persistent federation. No proof that arbitrary
 nonlinear learned source admits compact global quotient. Existing
 production lane needs actual native acceptance and quality curves.
 No CI or kernel execution. Formal module is source-written only.
+
+
+### CURRENT Dec 1 — KV predictive reference and native attention append
+User asks delta against baseline/learned reference. Leech #5
+adeb5be, #4 7a94a79, formal 191d71e rechecked. Existing JQ1
+signed predictive residual, native KV/history continuation and
+immutable publication are donors. No new neural architecture.
+Leech eeb3966: KV1 archives actual K/V, full recurrent histories,
+last logits, source/time/token index at rollover/final. Complete
+framed raw/byteplane/temporal lag/previous segment/negated or C3
+previous/centroid candidates with exact IEEE XOR corrections;
+bounded periodic anchor (default 4); exact byte readback.
+Leech e741938: kv_fit on 1..8 explicit training rows, <=32 complete
+segments, native position-aligned mean of actual frozen K/V.
+Pinned source/registration/step/window/train assets; no dev fit,
+no language parameters changed. Reusable snapshot stored once and
+charged against incremental packet savings; raw fallback, fit and
+archive cost reported. No learned global action claim.
+Leech 92d0ac5: active native append slab in original LeechAttention
+use_cache, copies only new K/V, exact prefix view, reserves window,
+resets at rollover; no old-prefix concatenation. Logical copy
+count not wall-time or net VRAM savings. New strides mean source
+FP parity not inferred; explicit stream_slab_probe hashes actual
+visited logits/hidden/KV/H and chooses reference on mismatch.
+Leech 2e5bbcc: retain exact within-segment chunk path, pinned
+kv_replay bounded reference replay (<=512 original tokens), compare
+actual archived port bytes and reopened next-step original source
+consumer incl rollover. Reference fallback on mismatch. Not
+required for codec reopening. Existing defaults untouched.
+Formal KVSegmentResidual extends original whole-source transport:
+chronological lag XOR cancellation, paired K/V BIDI with independent
+history/clock/logits/index, deterministic consumer and arbitrary
+word transport. Existing PredictiveResidual covers shared fitted
+reference. No source-native interpretation or kernel acceptance.
+Independent local NumPy/zlib 450 predictive/lag roundtrips over
+255750 binary16/32 logical words, 512 prefix-copy identities PASS.
+New committed source tests/GPU/kernel unrun; no CI.
+Remaining highest-value active weld: query-relative attention
+contraction (common key translation cancels in exact softmax,
+value baseline factors through normalized weights); reuse master
+X369R4TopKSourceKinkWitnessExact, check_x369_r4_alltriad_pairwise_sympy
+(source pairwise score envelope/gauge invariance), and
+LeechWeightedHistoryMoEBidiExact (aggregation). These are recovered
+donors, not an existing full attention proof. Need actual signed
+K/V residual score envelope and weighted value error, native
+rounding, source consumer/transition checks; dense XOR storage
+alone gives no sparse attention or long-context quality claim.
+Predictor quality measured by total bytes and fit/decode time;
+active contraction measured separately on same native source.
+Archived segments not automatically reintroduced into attention;
+future selective retrieval is a policy with matched quality/cost.
+P0 ordinary integrated training remains independent.

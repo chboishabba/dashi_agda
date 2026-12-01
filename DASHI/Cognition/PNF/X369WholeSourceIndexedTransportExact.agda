@@ -272,3 +272,74 @@ module SegmentedMemory (KV H Clock : Set) (emptyKV : KV) where
 interactionCannotBeDerivedFromBoundary :
   Descent.FactorsThrough Cell.attachedBoundaryObserver Cell.attachedFaceConsumer → ⊥
 interactionCannotBeDerivedFromBoundary = Cell.attachedFaceDoesNotFactorThroughBoundary
+
+
+-- Temporal KV prediction is a *representation* of the original
+-- indexed source, not an identification of unequal keys or values.
+-- Reuse the existing PredictiveResidual cancellation premise on
+-- each actual storage word, then compose chronologically.
+module KVSegmentResidual
+  (Bytes Index H Clock Logits : Set)
+  (_xor_ : Bytes → Bytes → Bytes)
+  (cancel : (actual predicted : Bytes) →
+    (actual xor predicted) xor predicted ≡ actual)
+  (keyAnchor valueAnchor : Index → Bytes) where
+
+  lagEncode : Bytes → List Bytes → List Bytes
+  lagEncode prior [] = []
+  lagEncode prior (x ∷ xs) = (x xor prior) ∷ lagEncode x xs
+
+  lagReopen : Bytes → List Bytes → List Bytes
+  lagReopen prior [] = []
+  lagReopen prior (r ∷ rs) =
+    (r xor prior) ∷ lagReopen (r xor prior) rs
+
+  lagBidi : (prior : Bytes) (xs : List Bytes) →
+    lagReopen prior (lagEncode prior xs) ≡ xs
+  lagBidi prior [] = refl
+  lagBidi prior (x ∷ xs) rewrite cancel x prior =
+    Future.cong (λ tail → x ∷ tail) (lagBidi x xs)
+
+  -- Index includes source revision, anchor recipe, segment and
+  -- original ordered chunk path. No implicit positional reset of
+  -- the fine source. Independent history, clock, logits retained.
+  State : Set
+  State = Index × ((List Bytes × List Bytes) × (H × (Clock × Logits)))
+
+  pack : State → State
+  pack (i , ((ks , vs) , tail)) =
+    i , ((lagEncode (keyAnchor i) ks , lagEncode (valueAnchor i) vs) , tail)
+
+  reopen : State → State
+  reopen (i , ((ks , vs) , tail)) =
+    i , ((lagReopen (keyAnchor i) ks , lagReopen (valueAnchor i) vs) , tail)
+
+  archiveBidi : (s : State) → reopen (pack s) ≡ s
+  archiveBidi (i , ((ks , vs) , tail))
+    rewrite lagBidi (keyAnchor i) ks | lagBidi (valueAnchor i) vs = refl
+
+  -- Every original deterministic consumer descends through exact
+  -- reopen, including next-token readout. Native strides and the
+  -- actual FP execution contract must be part of the interpretation.
+  consumerBidi : {O : Set} (consumer : State → O) (s : State) →
+    consumer (reopen (pack s)) ≡ consumer s
+  consumerBidi consumer s = Future.cong consumer (archiveBidi s)
+
+  module Source (U O : Set) (step : U → State → State) (observe : U → State → O) where
+    packetStep : U → State → State
+    packetStep u p = pack (step u (reopen p))
+
+    packetObserve : U → State → O
+    packetObserve u p = observe u (reopen p)
+
+    everyWord : (us : List U) (s : State) →
+      Future.trace packetStep packetObserve us (pack s) ≡
+      Future.trace step observe us s
+    everyWord [] s = refl
+    everyWord (u ∷ us) s rewrite archiveBidi s =
+      Future.cong (λ tail → observe u s ∷ tail) (everyWord us (step u s))
+
+-- No compression ratio, GPU stride equivalence or learned action
+-- inferred from BIDI. A shared trained predictor is simply a new
+-- revision-bound reference with retained exact defect, already
+-- covered by PredictiveResidual in the original arbitrary-word owner.
