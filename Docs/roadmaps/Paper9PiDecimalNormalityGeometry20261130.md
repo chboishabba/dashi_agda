@@ -1215,3 +1215,43 @@ by original binary. Receipt Docs/support/reference/Paper9NativeTraceReplayBidi20
 No CI. Direct GitHub DNS unavailable in container; Agda/Lean absent.
 Full 414-run candidate campaign remains unexecuted; candidate
 contract audit attempted but tool-call limit prevented completion.
+
+
+### COMP6h — deterministic midpoint / retained-factor proof witness
+
+Original GMP adapter now optionally accepts digits receipt trace
+--compact-trace. Existing midpoint source tree and original leaf
+formula determine topology, signs and all unreduced coordinates.
+Retain only positive cancellation factors, in deterministic
+postorder: P9GCD1 magic, big-endian u32 cutoff, per merge u32 byte
+count (zero denotes unit, not zero factor), canonical unsigned
+big-endian factor. No separate proof authority, no stochastic check.
+Existing read_trace auto-detects; exact divmod of signed left P
+and positive right Q, positivity, bounded factor lengths, no
+trailing data, original final adjacent step and exact coordinate
+binding through existing receipt checker. The local common-factor
+identity follows algebraically from the divisions; no duplicate
+raw products required in this replay lane. Same Lean tree text
+and both Agda emitters. Legacy textual trace and ordinary no-trace
+computation remain unchanged semantically. Compact trace still
+requires a second source traversal to emit; no single-precision
+hot-path speed claim. Native proof replay remains unexecuted.
+
+Executed original GMP adapter locally (g++ -O3 -std=c++17 -Wall
+-Wextra, GMP/OpenSSL), three rotated independent-process samples
+per mode at 16,1000,10000,100000 digits. 36 emission runs, 36
+source replays; all receipt bytes equal within precision; 26
+distinct requested depth slots agree across all three routes;
+both Agda generators and Lean trace expressions identical. 27
+truncation, malformed factor and coordinate-binding controls
+refused; guard against full-split calls passes in compact mode.
+At 100k trace size 7,214,876 -> 62,461 bytes (99.13% reduction);
+replay medians full/text/compact 753.674/886.902/631.897 ms.
+Emission medians 130.809/244.828/162.132 ms. Sum of separate
+medians 884.483/1131.730/794.029 ms (not median combined runs).
+No promotion to default based on four depths / three samples.
+Keep full split for no-trace workflow; compact is preferred
+candidate when explicit projective provenance is requested.
+Raw measured values and local source hashes in Docs/support/reference/Paper9CompactTrace20261201.json.
+No CI or native kernel. Existing 414-run candidate campaign still
+pending; this cut is proof-witness throughput, not fastest claim.

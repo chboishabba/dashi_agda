@@ -7,6 +7,7 @@
 #undef main
 #include <fstream>
 #include <limits>
+#include <cstdint>
 #include "pi_p0_certified_prefix_batch.hpp"
 
 static void require(bool b, const char* msg) {
@@ -16,15 +17,34 @@ static void require(bool b, const char* msg) {
 // Proof-replay mode: same midpoint split and threshold branch as split().
 // Emit postorder nodes with the literal exact cross-GCD division equations.
 // The normal fast path calls original split without allocating a trace.
-static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& out) {
- if(a==b){out<<"empty "<<a<<"\n";return {1,1,0};}
+// Compact trace: deterministic midpoint topology and leaves; retain only
+// positive projective cancellation factors in postorder. Zero byte count
+// denotes g=1, not a zero factor. All integers are big-endian.
+static void writeU32(std::ostream& out,uint32_t x) {
+ unsigned char bytes[4]={static_cast<unsigned char>(x>>24),static_cast<unsigned char>(x>>16),
+                         static_cast<unsigned char>(x>>8),static_cast<unsigned char>(x)};
+ out.write(reinterpret_cast<const char*>(bytes),4);
+}
+static void writeFactor(std::ostream& out,const Z& g) {
+ require(g>0,"nonpositive compact factor");
+ if(g==1){writeU32(out,0);return;}
+ size_t bytes=(mpz_sizeinbase(g.get_mpz_t(),2)+7)/8,count=0;
+ require(bytes<=std::numeric_limits<uint32_t>::max(),"compact factor too large");
+ std::vector<unsigned char> buf(bytes);
+ mpz_export(buf.data(),&count,1,1,1,0,g.get_mpz_t());
+ require(count==bytes,"compact factor length mismatch");
+ writeU32(out,static_cast<uint32_t>(count));
+ out.write(reinterpret_cast<const char*>(buf.data()),count);
+}
+static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& out,bool compact=false) {
+ if(a==b){if(!compact)out<<"empty "<<a<<"\n";return {1,1,0};}
  if(b-a==1){
   auto v=split(a,b,threshold);
-  out<<"leaf "<<a<<" "<<v.p<<" "<<v.q<<" "<<v.t<<"\n";
+  if(!compact)out<<"leaf "<<a<<" "<<v.p<<" "<<v.q<<" "<<v.t<<"\n";
   return v;
  }
  unsigned m=a+(b-a)/2;
- auto l=traceSplit(a,m,threshold,out),r=traceSplit(m,b,threshold,out);
+ auto l=traceSplit(a,m,threshold,out,compact),r=traceSplit(m,b,threshold,out,compact);
  require(l.q>0&&r.q>0,"nonpositive child denominator");
  Z g=1,lp=l.p,rq=r.q;
  if(b-a>=threshold){
@@ -39,7 +59,8 @@ static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& 
  // The proof's reducedCoordinates: common factor on every coordinate.
  require(g*v.p==l.p*r.p&&g*v.q==l.q*r.q&&
          g*v.t==l.t*r.q+l.p*r.t,"signed reduction mismatch");
- out<<"join "<<a<<" "<<m<<" "<<b<<" "<<g<<" "<<lp<<" "<<rq
+ if(compact)writeFactor(out,g);
+ else out<<"join "<<a<<" "<<m<<" "<<b<<" "<<g<<" "<<lp<<" "<<rq
     <<" "<<v.p<<" "<<v.q<<" "<<v.t<<"\n";
  return v;
 }
@@ -72,8 +93,9 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
 int main(int argc,char** argv) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
-  if((batch&&argc<4)||(!batch&&(argc<2||argc>4))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path] or --batch receipt-path|- depth...\n";
+  const bool compact=!batch&&argc==5&&std::string(argv[4])=="--compact-trace";
+  if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -115,13 +137,17 @@ int main(int argc,char** argv) {
      writeReceipt(out,digits,n,bits,a,b,r,scale,w,output);
      require(bool(out),"receipt write failed");
     }
-    if(!batch&&argc==4){
-     std::ofstream trace(argv[3]);require(bool(trace),"cannot open trace");
-     trace<<"paper9-postorder-v1 "<<n<<"\n";
-     auto t=traceSplit(0,n,2,trace);
+    if(!batch&&(argc==4||compact)){
+     std::ofstream trace(argv[3],std::ios::binary);require(bool(trace),"cannot open trace");
+     if(compact){trace.write("P9GCD1\n",7);writeU32(trace,n);}
+     else trace<<"paper9-postorder-v1 "<<n<<"\n";
+     auto t=traceSplit(0,n,2,trace,compact);
      require(t.p==a.p&&t.q==a.q&&t.t==a.t,"trace not original source split");
-     trace<<"leaf "<<n<<" "<<leaf.p<<" "<<leaf.q<<" "<<leaf.t<<"\n";
-     trace<<"append "<<n<<" "<<b.p<<" "<<b.q<<" "<<b.t<<"\n";
+     if(!compact){
+      trace<<"leaf "<<n<<" "<<leaf.p<<" "<<leaf.q<<" "<<leaf.t<<"\n";
+      trace<<"append "<<n<<" "<<b.p<<" "<<b.q<<" "<<b.t<<"\n";
+     }
+     trace.close();
      require(bool(trace),"trace write failed");
     }
     const double receiptMs=elapsed(receiptStarted);

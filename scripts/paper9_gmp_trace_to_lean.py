@@ -42,8 +42,62 @@ def receipt(path):
     need(rows["formal_status"]==["source_written_unaccepted"],"unexpected proof status")
     return rows
 
+COMPACT_MAGIC = b"P9GCD1\n"
+
+
+def read_compact(path,n,emit=True):
+    """Reopen the deterministic midpoint tree from positive factor witnesses.
+
+    Exact division and positivity suffice at every merge. No greatest-GCD
+    claim is needed for source semantics. The receipt consumer must still
+    bind both returned triples to its literal coordinates.
+    """
+    need(type(n) is int and 1<=n<=0xffffffff,"compact cutoff")
+    with path.open("rb") as f:
+        def read(size):
+            data=f.read(size)
+            need(len(data)==size,"truncated compact trace")
+            return data
+        def u32():
+            return int.from_bytes(read(4),"big")
+        need(read(len(COMPACT_MAGIC))==COMPACT_MAGIC and u32()==n,"compact header")
+        # Each internal node must carry at least a four-byte length.
+        need(path.stat().st_size>=len(COMPACT_MAGIC)+4+4*(n-1),"compact trace too short")
+        def walk(a,b):
+            if b-a==1:
+                return leaf(a),f"(.leaf {a})" if emit else None
+            m=(a+b)//2
+            l,lt=walk(a,m)
+            r,rt=walk(m,b)
+            count=u32()
+            if count==0:
+                g=1
+            else:
+                limit=(min(abs(l[0]).bit_length(),r[1].bit_length())+7)//8
+                need(count<=limit,"oversized compact factor")
+                raw=read(count)
+                need(raw[0]!=0,"noncanonical compact factor")
+                g=int.from_bytes(raw,"big")
+                need(g>1,"noncanonical unit factor")
+            lp,pr=divmod(l[0],g)
+            rq,qr=divmod(r[1],g)
+            need(pr==0 and qr==0 and rq>0,"inexact compact factor")
+            v=join((lp,l[1],l[2]),(r[0],rq,r[2]))
+            need(v[1]>0,"nonpositive compact denominator")
+            # The common-factor identity follows from the two exact
+            # divisions by distributivity; no duplicate raw products.
+            term=f"(.merge {lt} {rt} {g} {rq} {zlit(lp)})" if emit else None
+            return v,term
+        root,term=walk(0,n)
+        need(not f.read(1),"trailing compact trace data")
+        return root,join(root,leaf(n)),term
+
+
 def read_trace(path,n,emit=True):
     """Exact signed projective replay; omit Lean tree strings for arithmetic-only use."""
+    with path.open("rb") as probe:
+        if probe.read(len(COMPACT_MAGIC))==COMPACT_MAGIC:
+            return read_compact(path,n,emit)
     stack=[]
     with path.open() as f:
         need(f.readline().split()==["paper9-postorder-v1",str(n)],"wrong trace header")
