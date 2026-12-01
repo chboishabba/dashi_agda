@@ -46,7 +46,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds"
+      "constructed": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted"
     },
     "C_radion": {
       "owner": [
@@ -125,7 +125,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct."
+      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction"
     },
     "G_warp_junction": {
       "owner": [
@@ -203,7 +203,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned."
+      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction"
     },
     "G3_vacuum": {
       "owner": [
@@ -222,7 +222,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds"
+      "constructed": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted"
     },
     "G4_Einstein_RMHD": {
       "owner": [
@@ -241,7 +241,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds"
+      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted"
     }
   },
   "donor_prs": {
@@ -351,8 +351,9 @@
       "scope": "harmonic reduced Einstein comparator, not physical constraint propagation/causal domain",
       "source_equation": "reduced Ricci=0 plus independent subsidiary constraints",
       "physical_paid": false,
-      "source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6",
-      "checker_git_blob_sha1": "e634f687e0e6adb9785ba3318e10ac4a1b52effd"
+      "source_git_blob_sha1": "fec8607393777aec1b39339660ea07a31a3cf703",
+      "checker_git_blob_sha1": "e634f687e0e6adb9785ba3318e10ac4a1b52effd",
+      "historical_source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6"
     },
     "g4_curved_frame": {
       "lanes": [
@@ -1276,12 +1277,13 @@
         "G4_Einstein_RMHD"
       ],
       "source_owner": "scripts/check_engineered_gravity_g3_harmonic.py",
-      "source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6",
+      "source_git_blob_sha1": "fec8607393777aec1b39339660ea07a31a3cf703",
       "checker": "scripts/check_engineered_gravity_global_g3_g4.py",
       "checker_git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
       "physical_paid": false,
       "scope": "Literal G3 global positive conformal seed and BR280 full-space York/Newton/primitive proof candidates; RMHD stiff-fluid principal cone; initial gauge subsidiary and local Cauchy route; invariant receiver causal projection. No PDE or physical acceptance.",
-      "source_equation": "G3 int r V=1/18; G4 Q=1/375000; contraction<=7Q; H-w c_s^2 nn^T-DD^T positive; 2 E(n,.)=normal C derivative; G(V,V)=g_H(v,v)+p_y^2/b^2"
+      "source_equation": "G3 int r V=1/18; G4 Q=1/375000; contraction<=7Q; H-w c_s^2 nn^T-DD^T positive; 2 E(n,.)=normal C derivative; G(V,V)=g_H(v,v)+p_y^2/b^2",
+      "historical_source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6"
     },
     "w12_2_global_seed_enclosure": {
       "lanes": [
@@ -1309,6 +1311,33 @@
       "physical_paid": false,
       "scope": "Written general curved TT and mixed conformal ADM integrated Hessian; exact warped geometry and mixed algebra checks; domain, gauge and actual coupled eigenmode unpaid.",
       "source_equation": "I''_TT=int N(|grad h|^2/2-Ric:h^2-Riem(h,h)+R|h|^2/2)-Delta N |h|^2+Hess N:h^2"
+    },
+    "w12_3_f8_centre_graph": {
+      "lanes": [
+        "F_EM_GW",
+        "J_F8"
+      ],
+      "source_owner": "scripts/ksw668_f8_fv_source_flux.py",
+      "source_git_blob_sha1": "dec4e79e3a4899952a5deceb786324bc0745982c",
+      "checker": "scripts/check_f8_original_radial_graph_projection.py",
+      "checker_git_blob_sha1": "cab227c05aa8987fc661a41cbfc441cd7f179db9",
+      "physical_paid": false,
+      "scope": "Exact original continuum source chart and FV centre high-graph obstruction; graph-compatible comparison with retained signed residual; numerical trials poorly resolved, no receiver bound.",
+      "source_equation": "A_d=-4x d_x^2-2d d_x; (L_h^m C_h G)_0=g2 h^(2-2m) residue+O(h^(4-2m)); weighted norm >= const h^-1/2"
+    },
+    "w12_3_global_seed_evolution_adapter": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_hopf369_br283_284_g4_coupled.py",
+      "source_git_blob_sha1": "76d1c763bb6e16f424e651286176f50fa1786bcf",
+      "checker": "scripts/run_engineered_gravity_global_seed_evolution.py",
+      "checker_git_blob_sha1": "87e92d4e30a80b200a9650427433744563b781ed",
+      "physical_paid": false,
+      "scope": "Source-written opt-in original G3 and BR283 finite-box seed adapter; not locally executed; historical defaults retained.",
+      "source_equation": "original g,v,U layout; discrete initial harmonic projection; unchanged original RHS"
     }
   },
   "source_action_reconciliation": {

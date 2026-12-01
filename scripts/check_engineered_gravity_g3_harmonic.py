@@ -6,19 +6,30 @@ from math import comb
 from scipy.integrate import solve_ivp
 
 
-def run(n,R=.25,end=.02,div=8):
+def run(n,R=.25,end=.02,div=8,initial_data=None):
     e=.25; dx=2*R/(n-1); x=np.linspace(-R,R,n)
     X=np.stack(np.meshgrid(x,x,x,indexing='ij'),axis=-1); a,b,c=np.moveaxis(X,-1,0); r2=np.sum(X*X,axis=-1)
-    sol=solve_ivp(lambda r,y:[y[1],-16*e*e*y[0]/(3*(1+r*r)**4)],(0,64),(0.,1.),rtol=2e-12,atol=2e-14)
-    assert sol.success
-    coeff=[1.]
-    for j in range(20):
-        coeff.append(-16*e*e/3*sum((-1)**k*comb(k+3,3)*coeff[j-k] for k in range(j+1))/((2*j+2)*(2*j+3)))
-    q=(np.polynomial.polynomial.polyval(r2,coeff)/sol.y[1,-1])**2
-    A=2*e*np.stack([2*a*c-2*b,2*a+2*b*c,1-a*a-b*b+c*c],axis=-1)/(1+r2)[...,None]**2
-    g=np.zeros(X.shape[:-1]+(5,5)); g[...,0,0]=-1
-    g[...,1:4,1:4]=q[...,None,None]*(np.eye(3)+A[..., :,None]*A[...,None,:]); g[...,4,1:4]=g[...,1:4,4]=q[...,None]*A; g[...,4,4]=q
-    v=np.zeros_like(g); interior=(slice(2,-2),)*3
+    if initial_data is None:
+        sol=solve_ivp(lambda r,y:[y[1],-16*e*e*y[0]/(3*(1+r*r)**4)],(0,64),(0.,1.),rtol=2e-12,atol=2e-14)
+        assert sol.success
+        coeff=[1.]
+        for j in range(20):
+            coeff.append(-16*e*e/3*sum((-1)**k*comb(k+3,3)*coeff[j-k] for k in range(j+1))/((2*j+2)*(2*j+3)))
+        q=(np.polynomial.polynomial.polyval(r2,coeff)/sol.y[1,-1])**2
+        A=2*e*np.stack([2*a*c-2*b,2*a+2*b*c,1-a*a-b*b+c*c],axis=-1)/(1+r2)[...,None]**2
+        g=np.zeros(X.shape[:-1]+(5,5)); g[...,0,0]=-1
+        g[...,1:4,1:4]=q[...,None,None]*(np.eye(3)+A[..., :,None]*A[...,None,:]); g[...,4,1:4]=g[...,1:4,4]=q[...,None]*A; g[...,4,4]=q
+        v=np.zeros_like(g)
+    else:
+        g,v=initial_data(x)
+        g=np.array(g,dtype=float,copy=True);v=np.array(v,dtype=float,copy=True)
+        if g.shape!=X.shape[:-1]+(5,5) or v.shape!=g.shape or not (np.isfinite(g).all() and np.isfinite(v).all()):
+            raise ValueError('invalid original G3 seed packet')
+        if not np.all(v[...,1:,1:]==0) or not np.all(v[...,0,0]==0):
+            raise ValueError('expected time-symmetric G3 initial geometry')
+        analytic=v[...,0,1:].copy()
+        v[...,0,1:]=v[...,1:,0]=0
+    interior=(slice(2,-2),)*3
     def diff(f,i):
         return (np.roll(f,-1,axis=i-1)-np.roll(f,1,axis=i-1))/(2*dx) if 1<=i<=3 else np.zeros_like(f)
     def first(g,v):
@@ -32,6 +43,8 @@ def run(n,R=.25,end=.02,div=8):
     lower=np.einsum('...ij,...aij->...a',inv,L)
     # C_i initially equals spatial contracted connection minus v_0i.
     v[...,0,1:]=v[...,1:,0]=lower[...,1:]
+    if initial_data is not None:
+        print('G3 analytic vs discrete gauge max',np.max(abs(analytic-v[...,0,1:])),flush=True)
     def rhs(g,v):
         dg=first(g,v); inv,L,C=conn(g,dg)
         dd=np.stack([first(v,np.zeros_like(v))]+[diff(dg,i) for i in range(1,5)],axis=-4)

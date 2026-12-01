@@ -132,6 +132,7 @@ CORE=(
     "check_engineered_gravity_global_g3_g4.py",
     "check_engineered_gravity_global_seed_enclosure.py",
     "check_tov_curved_adm_tt_hessian.py",
+    "check_f8_original_radial_graph_projection.py",
     "check_tov_repaired_static_graph_domain.py",
     "check_tov_repaired_compatible_initial_data.py",
     "check_tov_repaired_noether_receiver_closure.py",

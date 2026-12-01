@@ -88,8 +88,8 @@
         "scripts/check_engineered_gravity_hopf_axial_trajectory.py",
         "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
       ],
-      "existing": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds",
-      "reverse_completion": "Verify global seed and Cauchy argument; native contained slab, same-event receiver convergence; same-horizontal shortcut refused.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification",
+      "existing": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted",
+      "reverse_completion": "Verify global seed and Cauchy argument; native contained slab, same-event receiver convergence; same-horizontal shortcut refused.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
       "original_unpaid": [
         "original full spacetime same-event null path",
         "constraint-compatible physical causal boundary",
@@ -179,8 +179,8 @@
         "scripts/check_f8_quadratic_einstein.py",
         "scripts/check_f8_full_pair_source.py"
       ],
-      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.",
-      "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.",
+      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction",
+      "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.",
       "original_unpaid": [
         "original Maxwell/material source work and support",
         "fully retarded sourced Einstein metric",
@@ -269,8 +269,8 @@
         "scripts/check_f8_p0_original_same_clock_state.py",
         "scripts/check_f8_quadratic_einstein.py"
       ],
-      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.",
-      "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.",
+      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction",
+      "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.",
       "original_unpaid": [
         "original source-hash-pinned native same-time capture",
         "full scalar/vector/TT Israel constrained response",
@@ -291,8 +291,8 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
       ],
-      "existing": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds",
-      "reverse_completion": "Independent analytic review; native validated causal slab, same-event curvature observer convergence.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification",
+      "existing": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted",
+      "reverse_completion": "Independent analytic review; native validated causal slab, same-event curvature observer convergence.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
       "original_unpaid": [
         "physical subsidiary constraints and boundary",
         "same-event invariant matched observer",
@@ -313,8 +313,8 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_f8_material_momentum_frame_weld.py"
       ],
-      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds",
-      "reverse_completion": "Verify covariant extension, global seed residual/derivatives, nonlinear evolution/receiver convergence; shock entropy separate.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification",
+      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted",
+      "reverse_completion": "Verify covariant extension, global seed residual/derivatives, nonlinear evolution/receiver convergence; shock entropy separate.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
       "original_unpaid": [
         "York physical matter initial data",
         "nonlinear coupled Einstein-RMHD energy/entropy",
@@ -737,6 +737,28 @@
       "certify numerical evaluation, wire native initial seed consumer, actual PDE/curvature receiver",
       "original ADM boundary/domain/gauge and smooth coupled eigenmode",
       "F8 original source trace and same-clock native acceptance, genuine extra sector and measured lanes"
+    ],
+    "physical_paid": false
+  },
+  "w12_3_f8_graph_seed_bridge": {
+    "reference_head": "f1ed665d031ec7dd2642711eeadeef561c7df49c",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_f8_original_radial_graph_projection.py",
+    "checker_git_blob_sha1": "cab227c05aa8987fc661a41cbfc441cd7f179db9",
+    "adapter": "scripts/run_engineered_gravity_global_seed_evolution.py",
+    "adapter_git_blob_sha1": "87e92d4e30a80b200a9650427433744563b781ed",
+    "donor_pr": 1554,
+    "donor_head": "65222a9482532575578af355d48fc207149e87c5",
+    "written": [
+      "exact original source smoothness all continuum orders",
+      "literal FV high-graph centre norm lower bound",
+      "graph-compatible comparison and signed residual",
+      "original G3/G4 opt-in finite comparator seed interfaces"
+    ],
+    "remaining": [
+      "original residual response and both-Weyl trace, same-clock native",
+      "execute seed adapters, certify actual numerical curvature and continuum/receiver",
+      "global ADM mode closure and higher-dimensional/physical lanes"
     ],
     "physical_paid": false
   }
