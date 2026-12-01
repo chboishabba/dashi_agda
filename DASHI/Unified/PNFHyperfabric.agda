@@ -1,6 +1,7 @@
 module DASHI.Unified.PNFHyperfabric where
 
 open import Agda.Builtin.Bool using (false)
+open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
 open import Data.List.Base using (List; _∷_; [])
@@ -88,3 +89,10 @@ pnfCM2SpatialSimulation :
   (p : CM2.CM2Program) (s : Computation.Config) →
   GuardedComputation.spatialStep (CM2.compile p) s ≡ CM2.cm2Step p s
 pnfCM2SpatialSimulation = CM2.geometryCorrect
+
+import DASHI.ComputerScience.HyperfabricNetworkCertificateExamplesExact as DecisionExamples
+
+pnfInfiniteGrowthTargetExcluded :
+  (n : Nat) → DecisionExamples.Growth.Fine.Avoids
+    DecisionExamples.Growth.FineTarget n
+pnfInfiniteGrowthTargetExcluded = DecisionExamples.growthExcluded
