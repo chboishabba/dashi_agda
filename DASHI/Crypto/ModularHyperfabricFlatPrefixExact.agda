@@ -157,3 +157,99 @@ bitCostExact [] = refl
 bitCostExact (T.zer ∷ ts) rewrite bitCostExact ts = refl
 bitCostExact (T.pos ∷ ts) rewrite bitCostExact ts = refl
 bitCostExact (T.neg ∷ ts) rewrite bitCostExact ts = refl
+
+-- Whole logical frame, same schema as the native runtime. RawGraph is
+-- flattened oldest-first; the accumulator lemma is the reverse weld.
+flattenInto : W.RawGraph → List W.RawCell → List W.RawCell
+flattenInto W.rawEmpty rest = rest
+flattenInto (W.rawExtend g c) rest = flattenInto g (c ∷ rest)
+
+admitFlatten : ∀ g rest →
+  admitCells W.rawEmpty (flattenInto g rest) ≡ admitCells g rest
+admitFlatten W.rawEmpty rest = refl
+admitFlatten (W.rawExtend g c) rest = admitFlatten g (c ∷ rest)
+
+record Context : Set where
+  constructor context
+  field source law consumer : B.Counter
+
+writeNatInto : Nat → List T.Trit → List T.Trit
+writeNatInto n rest = writeWordInto (B.digits (B.encode n)) rest
+
+writeFrame : Context → W.RawGraph → List T.Trit
+writeFrame (context s l c) g =
+  T.pos ∷ T.zer ∷
+  writeWordInto (B.digits s)
+    (writeWordInto (B.digits l)
+      (writeWordInto (B.digits c)
+        (writeNatInto (len (flattenInto g []))
+          (writeCellsInto (flattenInto g []) []))))
+
+Payload : Set
+Payload = Context × Σ Nat G.Graph
+
+finish : Context → B.Counter → List T.Trit → Maybe Payload
+finish ctx count rest with readCells (B.decode count) rest
+... | bad = nothing
+... | ok cs [] with admitCells W.rawEmpty cs
+...   | nothing = nothing
+...   | just g = just (ctx , g)
+finish ctx count rest | ok cs (_ ∷ _) = nothing
+
+readConsumer : B.Counter → B.Counter → List T.Trit → Maybe Payload
+readConsumer s l xs with readCounter xs
+... | bad = nothing
+... | ok c rest with readCounter rest
+...   | bad = nothing
+...   | ok count tail = finish (context s l c) count tail
+
+readLaw : B.Counter → List T.Trit → Maybe Payload
+readLaw s xs with readCounter xs
+... | bad = nothing
+... | ok l rest = readConsumer s l rest
+
+readFrame : List T.Trit → Maybe Payload
+readFrame (T.pos ∷ T.zer ∷ xs) with readCounter xs
+... | bad = nothing
+... | ok s rest = readLaw s rest
+readFrame _ = nothing
+
+attach : Context → Maybe (Σ Nat G.Graph) → Maybe Payload
+attach ctx nothing = nothing
+attach ctx (just g) = just (ctx , g)
+
+finishExact : ∀ ctx g →
+  finish ctx (B.encode (len (flattenInto g [])))
+    (writeCellsInto (flattenInto g []) []) ≡ attach ctx (W.readGraph g)
+finishExact ctx g rewrite B.decodeEncode (len (flattenInto g []))
+  | cellsExact (flattenInto g []) []
+  | admitFlatten g [] with W.readGraph g
+... | nothing = refl
+... | just x = refl
+
+frameExact : ∀ ctx g → readFrame (writeFrame ctx g) ≡ attach ctx (W.readGraph g)
+frameExact (context s l c) g
+  rewrite counterPrefixExact s
+    (writeWordInto (B.digits l) (writeWordInto (B.digits c)
+      (writeNatInto (len (flattenInto g [])) (writeCellsInto (flattenInto g []) []))))
+  | counterPrefixExact l (writeWordInto (B.digits c)
+      (writeNatInto (len (flattenInto g [])) (writeCellsInto (flattenInto g []) [])))
+  | counterPrefixExact c
+      (writeNatInto (len (flattenInto g [])) (writeCellsInto (flattenInto g []) []))
+  | counterPrefixExact (B.encode (len (flattenInto g [])))
+      (writeCellsInto (flattenInto g []) []) =
+  finishExact (context s l c) g
+
+graphFrameExact : ∀ {n} ctx (g : G.Graph n) →
+  readFrame (writeFrame ctx (W.writeGraph g)) ≡ just (ctx , (n , g))
+graphFrameExact ctx g rewrite frameExact ctx (W.writeGraph g) | W.graphExact g = refl
+
+readBitFrame : List Bool → Maybe Payload
+readBitFrame bs with readBits bs
+... | nothing = nothing
+... | just ts = readFrame ts
+
+graphBitFrameExact : ∀ {n} ctx (g : G.Graph n) →
+  readBitFrame (bitsInto (writeFrame ctx (W.writeGraph g)) []) ≡ just (ctx , (n , g))
+graphBitFrameExact ctx g rewrite bitsExact (writeFrame ctx (W.writeGraph g)) =
+  graphFrameExact ctx g
