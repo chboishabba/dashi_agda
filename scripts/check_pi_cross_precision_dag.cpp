@@ -1,8 +1,8 @@
 // Cross-precision session: use the existing canonical valuation DAG.
 // Independent GCD and trace oracle from the executed COMP6p referee.
-#define main paper9_trace_dag_referee_main
+#define PAPER9_TRACE_DAG_NO_MAIN
 #include "check_pi_valuation_trace_dag.cpp"
-#undef main
+#undef PAPER9_TRACE_DAG_NO_MAIN
 struct Session {
  TraceDAG dag;
  explicit Session(size_t bytes):dag(factorBytes,canonical,bytes){}
