@@ -2,7 +2,7 @@
 """Resumable proof-throughput campaign, separate from digit-only Pareto.
 Each producer + replay runs in a bounded subprocess; no CI, no kernel claim.
 """
-import argparse, json, platform, statistics, subprocess, tempfile
+import argparse, json, os, platform, signal, statistics, subprocess, tempfile
 from pathlib import Path
 from time import monotonic
 from check_pi_p0_existing_candidate_campaign import fingerprint, capture, FLAGS, LINK, ROOT
@@ -42,7 +42,19 @@ def main():
     def run(args):
         remaining=a.budget-(monotonic()-start)
         if remaining<=0: raise subprocess.TimeoutExpired(args,0)
-        return subprocess.run(args,cwd=ROOT,check=True,capture_output=True,text=True,timeout=remaining)
+        env=dict(os.environ,PAPER9_CAMPAIGN_GROUP="1")
+        proc=subprocess.Popen(args,cwd=ROOT,env=env,start_new_session=True,
+                              stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            out,err=proc.communicate(timeout=remaining)
+            if proc.returncode: raise subprocess.CalledProcessError(proc.returncode,args,out,err)
+            return subprocess.CompletedProcess(args,proc.returncode,out,err)
+        finally:
+            # Even when the direct worker has exited, reap any remaining
+            # compiler/time/producer descendants in its private group.
+            try: os.killpg(proc.pid,signal.SIGKILL)
+            except ProcessLookupError: pass
+            proc.wait()
     def validate(j,r):
         case,d,i,m=j
         manifest=r["manifest"]
@@ -77,7 +89,7 @@ def main():
                     binaries[case]=exe
                 remaining=a.budget-(monotonic()-start)
                 result=run(["python3",str(scripts/deps[1]),"--binary",str(binaries[case]),"--root",str(a.bundles.resolve()),
-                            "--depths","0","16",str(d),"--mode",m,"--timeout",str(max(0.01,remaining-1))])
+                            "--depths","0","16",str(d),"--mode",m,"--timeout",str(max(0.01,remaining))])
                 row=json.loads(result.stdout);validate(j,row)
                 state["jobs"][k]=dict(status="pass",row=row)
             except subprocess.TimeoutExpired:

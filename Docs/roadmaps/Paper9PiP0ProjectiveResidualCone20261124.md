@@ -2325,3 +2325,22 @@ separate from verifier, production/replay/publication/total time
 separate, no comparison with digit-only wall. Add literal child
 positivity to reducedMerge and compile-time series-short stress knob
 (default schedule unchanged). No CI/native/GMP execution performed.
+
+
+### COMP6n — proof bundle failure semantics and worker cleanup (SOURCE ONLY)
+
+Verify canonical content address, strict manifest schema/depths/mode,
+regular nonsymlink members and literal producer CERT coordinates.
+Linux renameat2 RENAME_NOREPLACE replaces previous ordinary rename:
+never replace even an empty conflicting directory; fail if unsupported.
+Concurrent identical publication is rechecked by canonical manifest
+and digests. Full independent replay remains separate from digest-only
+resume validation. Added local failure-control harness covering corrupt
+members, wrong address, symlink, self-consistent forged trace, empty
+collision, injected pre-rename and post-rename fsync failures. Parent
+fsync failure can leave a visible complete bundle; success/durability
+not asserted, subsequent verification required. Process-group supervisor
+kills remaining compiler/time/producer workers on timeout or exit;
+standalone producer has its own group. Hard kill can leave private
+stages; no adversarial concurrent filesystem or power-loss guarantee.
+Native binary and these controls not executed. No CI or speed claim.

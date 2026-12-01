@@ -4,6 +4,11 @@ Local filesystem transaction: publish a complete directory, never two separate
 receipt/trace renames. No kernel acceptance or external fastest claim.
 """
 import argparse
+import ctypes
+import errno
+import re
+import signal
+import stat
 import hashlib
 import json
 import os
@@ -36,8 +41,25 @@ def fsync_file(path):
 def canonical(data):
     return (json.dumps(data,sort_keys=True,separators=(",",":"))+"\n").encode()
 
+def regular(path):
+    if not stat.S_ISREG(path.lstat().st_mode):
+        raise ValueError("nonregular bundle member")
+
 def verify(folder, replay=True):
-    manifest=json.loads((folder/"manifest.json").read_text())
+    if not stat.S_ISDIR(folder.lstat().st_mode):
+        raise ValueError("non-directory bundle")
+    regular(folder/"manifest.json")
+    raw=(folder/"manifest.json").read_bytes()
+    manifest=json.loads(raw)
+    if set(manifest)!={"schema","mode","depths","output_sha","kernel_checked","files"}:
+        raise ValueError("manifest fields")
+    if canonical(manifest)!=raw or folder.name!=hashlib.sha256(raw).hexdigest():
+        raise ValueError("bundle content address")
+    ds=manifest["depths"]
+    if not isinstance(ds,list) or not ds or any(type(d) is not int or d<0 for d in ds) or ds!=sorted(set(ds)):
+        raise ValueError("manifest depths")
+    if manifest["mode"] not in MODES or not isinstance(manifest["output_sha"],str) or re.fullmatch(r"[0-9a-f]{64}",manifest["output_sha"]) is None:
+        raise ValueError("manifest mode/hash")
     if manifest["schema"]!="paper9-proof-bundle-v1" or manifest["kernel_checked"] is not False:
         raise ValueError("bundle schema/status")
     if set(manifest["files"])!={"receipt","trace","prefixes.json"}:
@@ -45,6 +67,7 @@ def verify(folder, replay=True):
     if set(p.name for p in folder.iterdir())!=set(manifest["files"])|{"manifest.json"}:
         raise ValueError("unexpected bundle member")
     for name,sha in manifest["files"].items():
+        regular(folder/name)
         if digest(folder/name)!=sha: raise ValueError("bundle member digest")
     if replay:
         doc=bridge.parse_native((folder/"receipt").read_text(),folder/"trace")
@@ -55,6 +78,35 @@ def verify(folder, replay=True):
             raise ValueError("batch prefix readback")
     return manifest
 
+def publish_noreplace(stage, final):
+    # Linux local-filesystem contract. Do not silently fall back to a
+    # rename that can replace a preexisting EMPTY destination directory.
+    libc=ctypes.CDLL(None,use_errno=True)
+    rename=getattr(libc,"renameat2",None)
+    if rename is None: raise OSError(errno.ENOSYS,"renameat2 unavailable")
+    rename.argtypes=[ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint]
+    rename.restype=ctypes.c_int
+    if rename(-100,os.fsencode(stage),-100,os.fsencode(final),1)!=0:
+        e=ctypes.get_errno()
+        raise OSError(e,os.strerror(e),str(final))
+
+def run_producer(args, timeout):
+    inherited=os.environ.get("PAPER9_CAMPAIGN_GROUP")=="1"
+    p=subprocess.Popen(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,
+                       start_new_session=not inherited)
+    try:
+        out,err=p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        if inherited:
+            p.kill()  # outer supervisor kills the entire worker group
+        else:
+            try: os.killpg(p.pid,signal.SIGKILL)
+            except ProcessLookupError: pass
+        p.communicate()
+        raise
+    if p.returncode: raise subprocess.CalledProcessError(p.returncode,args,out,err)
+    return subprocess.CompletedProcess(args,p.returncode,out,err)
+
 def produce(binary,root,depths,mode,timeout=60):
     depths=sorted(set(depths))
     if not depths or min(depths)<0: raise ValueError("depths")
@@ -64,9 +116,8 @@ def produce(binary,root,depths,mode,timeout=60):
     try:
         rss=stage/"rss"
         t=monotonic()
-        proc=subprocess.run(["/usr/bin/time","-f","%M","-o",str(rss),str(binary.resolve()),
-          str(max(depths)),str(stage/"receipt"),str(stage/"trace"),MODES[mode]],
-          check=True,capture_output=True,text=True,timeout=timeout)
+        proc=run_producer(["/usr/bin/time","-f","%M","-o",str(rss),str(binary.resolve()),
+          str(max(depths)),str(stage/"receipt"),str(stage/"trace"),MODES[mode]],timeout)
         produce_seconds=monotonic()-t
         peak=int(rss.read_text());rss.unlink()
         if peak<=0: raise ValueError("RSS")
@@ -74,8 +125,9 @@ def produce(binary,root,depths,mode,timeout=60):
         doc=bridge.parse_native((stage/"receipt").read_text(),stage/"trace")
         rows=bridge.prefixes(doc,depths)
         if doc["digits"]!=max(depths): raise ValueError("wrong deepest precision")
-        if not any(line.startswith("CERT ") and "sha="+doc["sha256"] in line for line in proc.stdout.splitlines()):
-            raise ValueError("producer digest mismatch")
+        cert=[dict(x.split("=",1) for x in line.split()[1:]) for line in proc.stdout.splitlines() if line.startswith("CERT ")]
+        if len(cert)!=1 or cert[0].get("sha")!=doc["sha256"] or int(cert[0]["digits"])!=doc["digits"] or int(cert[0]["cutoff"])!=doc["n"] or int(cert[0]["bits"])!=doc["bits"]:
+            raise ValueError("producer certificate identity")
         (stage/"prefixes.json").write_bytes(canonical(rows))
         replay_seconds=monotonic()-t
         manifest=dict(schema="paper9-proof-bundle-v1",mode=mode,depths=depths,
@@ -88,11 +140,11 @@ def produce(binary,root,depths,mode,timeout=60):
         t=monotonic()
         for p in stage.iterdir(): fsync_file(p)
         sync_dir(stage)
-        # A valid already-published directory is nonempty. POSIX rename
-        # cannot replace it. Concurrent identical publishers converge.
-        try: os.rename(stage,final)
-        except OSError:
-            if not final.is_dir() or verify(final,replay=False)!=manifest: raise
+        # Never overwrite even an empty or invalid destination.
+        try: publish_noreplace(stage,final)
+        except OSError as exc:
+            if exc.errno!=errno.EEXIST: raise
+            if verify(final,replay=False)!=manifest: raise ValueError("publication collision")
             shutil.rmtree(stage)
         sync_dir(root)
         publication_seconds=monotonic()-t
