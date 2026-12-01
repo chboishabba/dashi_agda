@@ -16,6 +16,8 @@ open import Data.Empty using (⊥)
 import DASHI.Cognition.PNF.X369InputIndexedFutureConsumerExact as F
 import DASHI.Cognition.PNF.X369JointIndexedConsumerClosureExact as Joint
 import DASHI.Core.PredicatePullbackLatticeExact as Pred
+import DASHI.Core.SectionedProjectionProvenanceBridgeExact as Sectioned
+open import Agda.Builtin.Sigma using (Σ)
 
 sym : ∀ {A : Set} {x y : A} → x ≡ y → y ≡ x
 sym refl = refl
@@ -25,28 +27,25 @@ trans refl q = q
 
 -- Indexed charts are not assumed to be full teacher equivalences.
 -- A section guarantees common-carrier recovery, not teacher recovery.
-record Chart (H Z : Set) : Set where
-  field
-    project : H → Z
-    lift : Z → H
-    section : (z : Z) → project (lift z) ≡ z
+Chart : Set → Set → Set₁
+Chart = Sectioned.SectionedProjection
 
 transport : ∀ {A B Z : Set} → Chart A Z → Chart B Z → A → B
-transport a b x = Chart.lift b (Chart.project a x)
+transport a b x = Sectioned.representative b (Sectioned.project a x)
 
 triangle : ∀ {A B C Z : Set} (a : Chart A Z) (b : Chart B Z)
   (c : Chart C Z) (x : A) →
   transport b c (transport a b x) ≡ transport a c x
 triangle a b c x =
-  F.cong (Chart.lift c) (Chart.section b (Chart.project a x))
+  F.cong (Sectioned.representative c) (Sectioned.section b (Sectioned.project a x))
 
 -- If a source consumer distinguishes a collapsed fibre, no single
 -- shared-carrier consumer can reconstruct both values.
 collisionRefutes : ∀ {H Z O : Set} (c : Chart H Z)
   (observe : H → O) (x y : H) →
-  Chart.project c x ≡ Chart.project c y →
+  Sectioned.project c x ≡ Sectioned.project c y →
   (observe x ≡ observe y → ⊥) →
-  (read : Z → O) → ((h : H) → read (Chart.project c h) ≡ observe h) → ⊥
+  (read : Z → O) → ((h : H) → read (Sectioned.project c h) ≡ observe h) → ⊥
 collisionRefutes c observe x y same different read faithful =
   different (trans (sym (faithful x))
     (trans (F.cong read same) (faithful y)))
@@ -96,3 +95,24 @@ record Covered (Demand Teacher : Set) (supports : Teacher → Demand → Set) : 
   field
     choose : Demand → Teacher
     witness : (d : Demand) → supports (choose d) d
+
+-- Balestriero/LeCun section 2.1: logical pullback of population optima.
+-- The spectral uniqueness premise comes from the source whitened MSE/
+-- Ky Fan argument; no claim to have proved that premise here.
+module SharedPositiveOptima
+  (Embedding Rotation : Set)
+  (act : Rotation → Embedding → Embedding)
+  (worldOptimal : Embedding → Set)
+  (uniqueUpToRotation : (a b : Embedding) →
+    worldOptimal a → worldOptimal b →
+    Σ Rotation (λ r → act r a ≡ b)) where
+
+  agreeAfterPullback :
+    ∀ {A B : Set} (pullA : A → Embedding) (pullB : B → Embedding)
+    (optimalA : A → Set) (optimalB : B → Set) →
+    ((a : A) → optimalA a → worldOptimal (pullA a)) →
+    ((b : B) → optimalB b → worldOptimal (pullB b)) →
+    (a : A) (b : B) → optimalA a → optimalB b →
+    Σ Rotation (λ r → act r (pullA a) ≡ pullB b)
+  agreeAfterPullback pullA pullB optimalA optimalB preserveA preserveB a b pa pb =
+    uniqueUpToRotation (pullA a) (pullB b) (preserveA a pa) (preserveB b pb)
