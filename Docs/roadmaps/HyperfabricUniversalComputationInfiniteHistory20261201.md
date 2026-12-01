@@ -148,3 +148,38 @@ All 4330 labelled deterministic graphs with 1..4 vertices and all Boolean target
 | N10 | Focused owner files and unified import committed | Agda kernel acceptance (user local run), native runtime integration and resource accounting; external CM2 undecidability theorem still explicit premise |
 
 No universal total Boolean observer claimed. A finite exact quotient supplied for an infinite source is useful, but universal effective acquisition of a halting-preserving finite quotient would contradict the existing model-relative undecidability transport. No P vs NP claim.
+
+## 2026-12-01 — Sophontic / non-geometric opposition / dialectic × decision network
+
+Research direction: Johl Brown explicitly requested reusing the existing sophontic/geometric reasoning and "geometric opposite is not opposite argument" dialectic/trialectic machinery. Preserve the distinction between Sophontic / Julian D. Michels' paired load-bearing perturbation and flip-rate evaluation, DASHI's existing formal semantic-action and non-antipode owners, the existing dialectic XY/Z construction and Brown's discussion direction. Classical logical negation, graph reachability and equivariance are prior art; Peircean mediation is source motivation, not the author of DASHI's finite nonfactorability theorem. JMD/meta-introspector attribution remains exactly with the source atlas. No vendor empirical claim, external priority claim or ESD edit.
+
+### Recovered exact owners
+
+At entry bf856a024fd6e927f728e22fd8e6463263666d63:
+- ArgumentResponseNonGeometricOppositeBidiExact 62ca15ce8e7e8fac20f13fe5b32190addfd44f78: structured response, typed reopening coordinate, original argument and provenance; response is not definitionally negation or antipode.
+- ExperimentalOutcomeOrientationBackpropagationBidiExact bc36b08b664bbab4de4adcaf100005c5b186442c: same adverse/indeterminate orientation can reopen different coordinates.
+- ArgumentObstructionCore 754e5874f283c7d76fd047d2b035ea39b0da5947: obstruction to transport does not refute conclusion.
+- SemanticInterventionEquivarianceExact 451015a305efed5e22705857dde346bde73a3b74: paired correctness, representation commutation, decoder and model factorization, global composition. Do not infer global action from a paired label flip.
+- TrialecticBoundaryFaceNonfactorabilityExact 4b0bd114f6e085f4072aa7e6bf94dc576938e2d9 and TrialecticAttachedTwoCellExact 419d959a8f0747fc93a990811ca7d15e8fda21a8: same dyadic boundary, distinct attached face; no Cech triple-overlap promotion.
+- DialecticXYInteractionZTransportExact d522ae253c20a26213d42accc35c8b672d28c2f3: original two dialectics X,Y with independently witnessed interaction Z. Dialectical role is not evidence sign.
+- TrialecticObserverMatrix369Exact 87f505194d6b7ef8fe02b1009791485eaaeb600d: nine directed self/other observations, not a voting rule.
+- ConsumerDescentMinimalObserverExact d0961074290dd887af3c96add0957a0fa14140be: use existing factorization veto.
+- Docs/formal/NonEpsteinGeometricReasoningLILAHandoff20261012.md a6a9388daad808bd0e71105ff3a0ac2d5fe76d91 and Docs/LeechSophonticGeometricNonAntipodeNetworkPareto20261031.md a430eba5ad31b8adb6acdeca94696fc5a6c9161a: existing attribution and evidential distinctions.
+- PR metadata checked #1094 f883fdb015a7d2bb1fb6524e7eda50f47c66473e, #1095 4498b988146d289e9e1a57e1210835efd716a453, #1265 b7657768705ddaed331248b5a1728e77ee1ded6f. Actual listed donor bodies read at #1560 entry; no exhaustive audit of those PR trees.
+
+### Coarse solve / source written
+
+HyperfabricDialecticDecisionExact is an application weld, not a new general opposition theorem. Fixed network, consumer and seed define the query; signed trit is only its proof-status readout. Challenge attaches existing StructuredResponse and horizon while retaining the proof-bearing original; no automatic verdict inversion. Mediate accepts an actually supplied proof-bearing reach or exclusion; two unresolved arguments remain unresolved. If both certificates were sound and referred to the SAME query they would contradict by existing avoidsExcludesReach. An unsupported challenge does not itself invalidate a sound certificate. This is not an algorithm for adjudicating arbitrary purported proofs or revising an invalid model.
+
+Encounter retains both observations, response path, actual seed-linked Cube.Index, independently supplied XY/Z chart and attached trialectic two-cell. It does not infer Z or face from the pair, does not turn the interaction into truth authority, and does not yet use the face to acquire a new proof. Both unresolved receipts are retained even if the selected coarse readout returns the first. Seed is a deterministic history generator here; full indexed rule/argument provenance and multiple model alternatives remain the next weld.
+
+Existing face and XY nonfactorability theorems are aliased as quotient vetoes. Existing representation-to-model equivariance reused. Exact literal examples: target reached at t=2 despite unresolved t=1 and evidence challenge; distinct blocked seed has all-horizon exclusion; on same original orbit pointwise complement is reached at t=0 AND target at t=2. Therefore Reach(not P) is not not Reach(P). Semantic seed perturbation initial<->blocked correctly flips paired verdict; held-out pending state refutes global label-inversion equivariance. Synthetic fixture, not Sophontic benchmark or learned action.
+
+### Next exact geometric welds
+
+1. N6/N7: use reopening coordinate to propose actual producer/refinement action on an indexed argument/proof fibre. Separate challenge of evidence, premise, rule, model, frame, consumer and authority. On any revised problem, record original query and version, explicit compatibility or newly checked certificate. A change of model is not a proof of the original model's opposite result.
+2. N8: retain distinct signed evidence channels with origin/weight, plus explicit interaction residual; never infer contradiction from cancellation or agreement from equal signs. Actual reach/avoid proof opposition remains exclusive on the same fixed query; conflicting alleged claims may coexist in evidence graph pending audit.
+3. Trialectic decision: X = first argument-development dialectic, Y = independently developed rival dialectic, Z = interaction dialectic. Use existing role chart rather than interpreting X=reach/Y=avoid/Z=unknown. Actual attached 2-cell and observer matrix require proof/certificate-bearing compatibility and refinement transitions; record no automatic synthesis from edges. The current mediator only selects supplied certificates, not acquisition of a third constructive proof.
+4. Sophontic paired controls: compare actual load-bearing intervention with nuisance/label-invariant and structural interventions, verify decoder and composition, retain counterexample residual when pair fit fails elsewhere. Build reusable typed actions from verified correspondence, not sign or reflection.
+5. Collatz: challenge coefficient contraction separately from affine correction, literal start, horizon and reachability consumer. Reverse solve an actual finite barrier witness; rejection of one certificate or an empty residue-level meet does not establish an infinite literal survivor. No universal stopping proof added.
+6. No arbitrary total halting decision; general proof/certificate discovery and native balanced-ternary transition realization remain open. New Agda source not kernel-accepted, no runtime test or CI invocation in this cut.
