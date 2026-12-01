@@ -265,9 +265,9 @@ module ForAtlas (atlas : A.CertifiedControlAtlas) where
         (trans (productBalance s r (dividesGuard s r different div))
           (*-comm (N.raw (F.apply s r)) (I.den (N.emit r)))))
 
-  memberDifferent : ∀ {r rs} → F.AllDifferent rs → N.In r rs → F.DifferentPhase r
-  memberDifferent (head , tail) N.here = head
-  memberDifferent (head , tail) (N.there ix) = memberDifferent tail ix
+  memberDifferent : ∀ {r rs} → N.In r rs → F.AllDifferent rs → F.DifferentPhase r
+  memberDifferent N.here (head , tail) = head
+  memberDifferent (N.there ix) (head , tail) = memberDifferent ix tail
 
   -- The actual prior arithmetic interface, populated for every compiler
   -- output. The dependency on different phase is paid by allCompiledDifferent.
@@ -278,9 +278,9 @@ module ForAtlas (atlas : A.CertifiedControlAtlas) where
     ; rawInjective = stateInjective
     ; guardToDivides = λ s r ix yes → guardDivides s r yes
     ; dividesToGuard = λ s r ix div → dividesGuard s r
-        (memberDifferent (F.allCompiledDifferent zero p) ix) div
+        (memberDifferent ix (F.allCompiledDifferent zero p)) div
     ; quotientExact = λ s r ix div → quotientCorrect s r
-        (memberDifferent (F.allCompiledDifferent zero p) ix) div
+        (memberDifferent ix (F.allCompiledDifferent zero p)) div
     }
 
   module Whole (p : C.Program) = N.Whole p (canonicalPrimeArithmetic p)
