@@ -1,0 +1,32 @@
+// Bounded observations and durable continuation; never a total halt decider.
+#include "indexed_checkpoint.hpp"
+#include <chrono>
+#include <iostream>
+namespace N=dashi::native;
+namespace F=dashi::fractran;
+using Clock=std::chrono::steady_clock;
+std::size_t parse(const char* s){std::size_t n=0;std::string_view v(s);auto r=std::from_chars(v.data(),v.data()+v.size(),n);N::require(!v.empty()&&r.ec==std::errc{}&&r.ptr==v.data()+v.size(),"invalid step budget");return n;}
+std::filesystem::path tempFor(const std::filesystem::path& path){return path.string()+".tmp."+std::to_string(::getpid());}
+void report(std::size_t clock,bool stopped,std::size_t added,Clock::time_point start){
+    double sec=std::chrono::duration<double>(Clock::now()-start).count();
+    std::cout<<"{\"observation_clock\":"<<clock<<",\"status\":\""<<(stopped?"halted":"live_prefix")<<"\",\"added\":"<<added<<",\"elapsed_s\":"<<sec<<",\"observations_per_s\":"<<(sec>0?added/sec:0)<<"}\n";
+}
+int main(int argc,char** argv){try{
+    N::require(argc>=4,"usage: hf_run init|resume|verify tape|frac checkpoint [seed-file|budget]");
+    std::string_view command(argv[1]),kind(argv[2]);std::filesystem::path path(argv[3]);auto tmp=tempFor(path);auto start=Clock::now();
+    N::require(kind=="tape"||kind=="frac","invalid machine kind");
+    if(command=="init"){
+        N::require(argc==5,"init requires seed-file");N::require(!std::filesystem::exists(path),"checkpoint already exists");std::ifstream in(argv[4]);N::require(bool(in),"seed file open failed");N::Reader r{in};
+        if(kind=="tape"){auto p=N::readTapeProgram(r);auto s=N::readTape(r);r.end();N::publish(path,tmp,N::Snapshot<N::TapePolicy>(std::move(p),std::move(s)));}
+        else {auto p=N::readFractionProgram(r);auto s=N::readFraction(r);r.end();N::publishIndexed(path,tmp,F::cfg::CompactHistory(std::move(p),std::move(s)));}
+        report(0,false,0,start);return 0;
+    }
+    N::require(command=="resume"||command=="verify","invalid operation");N::require(argc==(command=="resume"?5:4),"wrong argument count");std::ifstream in(path);N::require(bool(in),"checkpoint open failed");
+    auto budget=command=="resume"?parse(argv[4]):0;
+    if(kind=="tape"){
+        auto h=N::read<N::TapePolicy>(in);auto old=h.path.size();h.observe(budget);if(command=="resume")N::publish(path,tmp,h);report(h.path.size(),h.stopped,h.path.size()-old,start);
+    }else{
+        auto h=N::readIndexed(in);auto old=h.ordinals().size();h.observe(budget);if(command=="resume")N::publishIndexed(path,tmp,h);report(h.ordinals().size(),h.stopped(),h.ordinals().size()-old,start);
+    }
+    return 0;
+}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
