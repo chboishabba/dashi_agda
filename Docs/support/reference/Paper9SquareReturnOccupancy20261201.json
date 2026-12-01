@@ -1,0 +1,4831 @@
+{
+  "schema": "paper9-square-fixed-lag-occupancy-v1",
+  "checks": 1084894,
+  "source": {
+    "cross": 8,
+    "carries": 8160,
+    "windows": 24456
+  },
+  "rows": [
+    {
+      "L": 32,
+      "n": 1,
+      "sourceCutoff": 4,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 31,
+          "forced": 0,
+          "actual": 1,
+          "possible": 19,
+          "unresolved": 19,
+          "exact": 12
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 30,
+          "forced": 2,
+          "actual": 6,
+          "possible": 21,
+          "unresolved": 19,
+          "exact": 11
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 27,
+          "forced": 0,
+          "actual": 1,
+          "possible": 19,
+          "unresolved": 19,
+          "exact": 8
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 16,
+          "forced": 0,
+          "actual": 3,
+          "possible": 16,
+          "unresolved": 16,
+          "exact": 0
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 30,
+          "forced": 0,
+          "actual": 0,
+          "possible": 18,
+          "unresolved": 18,
+          "exact": 11
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 29,
+          "forced": 0,
+          "actual": 0,
+          "possible": 17,
+          "unresolved": 17,
+          "exact": 10
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 26,
+          "forced": 0,
+          "actual": 0,
+          "possible": 18,
+          "unresolved": 18,
+          "exact": 7
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 15,
+          "forced": 0,
+          "actual": 1,
+          "possible": 15,
+          "unresolved": 15,
+          "exact": 0
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 29,
+          "forced": 0,
+          "actual": 0,
+          "possible": 17,
+          "unresolved": 17,
+          "exact": 10
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 28,
+          "forced": 0,
+          "actual": 0,
+          "possible": 16,
+          "unresolved": 16,
+          "exact": 9
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 25,
+          "forced": 0,
+          "actual": 0,
+          "possible": 17,
+          "unresolved": 17,
+          "exact": 6
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 14,
+          "forced": 0,
+          "actual": 0,
+          "possible": 14,
+          "unresolved": 14,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "L": 32,
+      "n": 2,
+      "sourceCutoff": 4,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 31,
+          "forced": 1,
+          "actual": 1,
+          "possible": 6,
+          "unresolved": 5,
+          "exact": 26
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 30,
+          "forced": 6,
+          "actual": 6,
+          "possible": 10,
+          "unresolved": 4,
+          "exact": 25
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 27,
+          "forced": 1,
+          "actual": 1,
+          "possible": 6,
+          "unresolved": 5,
+          "exact": 22
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 16,
+          "forced": 1,
+          "actual": 3,
+          "possible": 5,
+          "unresolved": 4,
+          "exact": 11
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 30,
+          "forced": 0,
+          "actual": 0,
+          "possible": 4,
+          "unresolved": 4,
+          "exact": 25
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 29,
+          "forced": 0,
+          "actual": 0,
+          "possible": 3,
+          "unresolved": 3,
+          "exact": 24
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 26,
+          "forced": 0,
+          "actual": 0,
+          "possible": 4,
+          "unresolved": 4,
+          "exact": 21
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 15,
+          "forced": 0,
+          "actual": 1,
+          "possible": 3,
+          "unresolved": 3,
+          "exact": 10
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 29,
+          "forced": 0,
+          "actual": 0,
+          "possible": 3,
+          "unresolved": 3,
+          "exact": 24
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 28,
+          "forced": 0,
+          "actual": 0,
+          "possible": 2,
+          "unresolved": 2,
+          "exact": 23
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 25,
+          "forced": 0,
+          "actual": 0,
+          "possible": 3,
+          "unresolved": 3,
+          "exact": 20
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 14,
+          "forced": 0,
+          "actual": 0,
+          "possible": 2,
+          "unresolved": 2,
+          "exact": 9
+        }
+      ]
+    },
+    {
+      "L": 32,
+      "n": 3,
+      "sourceCutoff": 4,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 31,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 31
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 30,
+          "forced": 6,
+          "actual": 6,
+          "possible": 6,
+          "unresolved": 0,
+          "exact": 30
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 27,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 27
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 16,
+          "forced": 3,
+          "actual": 3,
+          "possible": 3,
+          "unresolved": 0,
+          "exact": 16
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 30,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 30
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 29,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 29
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 26,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 26
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 15,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 15
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 29,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 29
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 28,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 28
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 25,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 25
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 14,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 14
+        }
+      ]
+    },
+    {
+      "L": 32,
+      "n": 4,
+      "sourceCutoff": 4,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 31,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 31
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 30,
+          "forced": 6,
+          "actual": 6,
+          "possible": 6,
+          "unresolved": 0,
+          "exact": 30
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 27,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 27
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 16,
+          "forced": 3,
+          "actual": 3,
+          "possible": 3,
+          "unresolved": 0,
+          "exact": 16
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 30,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 30
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 29,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 29
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 26,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 26
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 15,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 15
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 29,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 29
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 28,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 28
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 25,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 25
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 14,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 14
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "n": 1,
+      "sourceCutoff": 6,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 63,
+          "forced": 0,
+          "actual": 4,
+          "possible": 51,
+          "unresolved": 51,
+          "exact": 12
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 62,
+          "forced": 2,
+          "actual": 8,
+          "possible": 53,
+          "unresolved": 51,
+          "exact": 11
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 59,
+          "forced": 0,
+          "actual": 2,
+          "possible": 51,
+          "unresolved": 51,
+          "exact": 8
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 48,
+          "forced": 0,
+          "actual": 6,
+          "possible": 48,
+          "unresolved": 48,
+          "exact": 0
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 62,
+          "forced": 0,
+          "actual": 0,
+          "possible": 50,
+          "unresolved": 50,
+          "exact": 11
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 61,
+          "forced": 0,
+          "actual": 0,
+          "possible": 49,
+          "unresolved": 49,
+          "exact": 10
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 58,
+          "forced": 0,
+          "actual": 0,
+          "possible": 50,
+          "unresolved": 50,
+          "exact": 7
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 47,
+          "forced": 0,
+          "actual": 1,
+          "possible": 47,
+          "unresolved": 47,
+          "exact": 0
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 61,
+          "forced": 0,
+          "actual": 0,
+          "possible": 49,
+          "unresolved": 49,
+          "exact": 10
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 60,
+          "forced": 0,
+          "actual": 0,
+          "possible": 48,
+          "unresolved": 48,
+          "exact": 9
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 57,
+          "forced": 0,
+          "actual": 0,
+          "possible": 49,
+          "unresolved": 49,
+          "exact": 6
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 46,
+          "forced": 0,
+          "actual": 0,
+          "possible": 46,
+          "unresolved": 46,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "n": 3,
+      "sourceCutoff": 6,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 63,
+          "forced": 2,
+          "actual": 4,
+          "possible": 24,
+          "unresolved": 22,
+          "exact": 40
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 62,
+          "forced": 6,
+          "actual": 8,
+          "possible": 28,
+          "unresolved": 22,
+          "exact": 39
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 59,
+          "forced": 2,
+          "actual": 2,
+          "possible": 24,
+          "unresolved": 22,
+          "exact": 36
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 48,
+          "forced": 4,
+          "actual": 6,
+          "possible": 27,
+          "unresolved": 23,
+          "exact": 25
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 62,
+          "forced": 0,
+          "actual": 0,
+          "possible": 21,
+          "unresolved": 21,
+          "exact": 39
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 61,
+          "forced": 0,
+          "actual": 0,
+          "possible": 21,
+          "unresolved": 21,
+          "exact": 38
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 58,
+          "forced": 0,
+          "actual": 0,
+          "possible": 21,
+          "unresolved": 21,
+          "exact": 35
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 47,
+          "forced": 1,
+          "actual": 1,
+          "possible": 23,
+          "unresolved": 22,
+          "exact": 24
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 61,
+          "forced": 0,
+          "actual": 0,
+          "possible": 20,
+          "unresolved": 20,
+          "exact": 38
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 60,
+          "forced": 0,
+          "actual": 0,
+          "possible": 20,
+          "unresolved": 20,
+          "exact": 37
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 57,
+          "forced": 0,
+          "actual": 0,
+          "possible": 20,
+          "unresolved": 20,
+          "exact": 34
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 46,
+          "forced": 0,
+          "actual": 0,
+          "possible": 21,
+          "unresolved": 21,
+          "exact": 23
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "n": 4,
+      "sourceCutoff": 6,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 63,
+          "forced": 3,
+          "actual": 4,
+          "possible": 11,
+          "unresolved": 8,
+          "exact": 54
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 62,
+          "forced": 7,
+          "actual": 8,
+          "possible": 15,
+          "unresolved": 8,
+          "exact": 53
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 59,
+          "forced": 2,
+          "actual": 2,
+          "possible": 10,
+          "unresolved": 8,
+          "exact": 50
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 48,
+          "forced": 5,
+          "actual": 6,
+          "possible": 13,
+          "unresolved": 8,
+          "exact": 39
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 62,
+          "forced": 0,
+          "actual": 0,
+          "possible": 7,
+          "unresolved": 7,
+          "exact": 53
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 61,
+          "forced": 0,
+          "actual": 0,
+          "possible": 7,
+          "unresolved": 7,
+          "exact": 52
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 58,
+          "forced": 0,
+          "actual": 0,
+          "possible": 7,
+          "unresolved": 7,
+          "exact": 49
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 47,
+          "forced": 1,
+          "actual": 1,
+          "possible": 8,
+          "unresolved": 7,
+          "exact": 38
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 61,
+          "forced": 0,
+          "actual": 0,
+          "possible": 6,
+          "unresolved": 6,
+          "exact": 52
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 60,
+          "forced": 0,
+          "actual": 0,
+          "possible": 6,
+          "unresolved": 6,
+          "exact": 51
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 57,
+          "forced": 0,
+          "actual": 0,
+          "possible": 6,
+          "unresolved": 6,
+          "exact": 48
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 46,
+          "forced": 0,
+          "actual": 0,
+          "possible": 6,
+          "unresolved": 6,
+          "exact": 37
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "n": 6,
+      "sourceCutoff": 6,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 63,
+          "forced": 4,
+          "actual": 4,
+          "possible": 4,
+          "unresolved": 0,
+          "exact": 63
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 62,
+          "forced": 8,
+          "actual": 8,
+          "possible": 8,
+          "unresolved": 0,
+          "exact": 62
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 59,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2,
+          "unresolved": 0,
+          "exact": 59
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 48,
+          "forced": 6,
+          "actual": 6,
+          "possible": 6,
+          "unresolved": 0,
+          "exact": 48
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 62,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 62
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 61,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 61
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 58,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 58
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 47,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 47
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 61,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 61
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 60,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 60
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 57,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 57
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 46,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 46
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "n": 2,
+      "sourceCutoff": 11,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 127,
+          "forced": 1,
+          "actual": 8,
+          "possible": 102,
+          "unresolved": 101,
+          "exact": 26
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 126,
+          "forced": 6,
+          "actual": 10,
+          "possible": 106,
+          "unresolved": 100,
+          "exact": 25
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 123,
+          "forced": 1,
+          "actual": 5,
+          "possible": 102,
+          "unresolved": 101,
+          "exact": 22
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 112,
+          "forced": 1,
+          "actual": 9,
+          "possible": 101,
+          "unresolved": 100,
+          "exact": 11
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 64,
+          "forced": 0,
+          "actual": 4,
+          "possible": 64,
+          "unresolved": 64,
+          "exact": 0
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 126,
+          "forced": 0,
+          "actual": 0,
+          "possible": 100,
+          "unresolved": 100,
+          "exact": 25
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 125,
+          "forced": 0,
+          "actual": 0,
+          "possible": 99,
+          "unresolved": 99,
+          "exact": 24
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 122,
+          "forced": 0,
+          "actual": 1,
+          "possible": 100,
+          "unresolved": 100,
+          "exact": 21
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 111,
+          "forced": 0,
+          "actual": 1,
+          "possible": 99,
+          "unresolved": 99,
+          "exact": 10
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 63,
+          "forced": 0,
+          "actual": 0,
+          "possible": 63,
+          "unresolved": 63,
+          "exact": 0
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 125,
+          "forced": 0,
+          "actual": 0,
+          "possible": 99,
+          "unresolved": 99,
+          "exact": 24
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 124,
+          "forced": 0,
+          "actual": 0,
+          "possible": 98,
+          "unresolved": 98,
+          "exact": 23
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 121,
+          "forced": 0,
+          "actual": 0,
+          "possible": 99,
+          "unresolved": 99,
+          "exact": 20
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 110,
+          "forced": 0,
+          "actual": 0,
+          "possible": 98,
+          "unresolved": 98,
+          "exact": 9
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 62,
+          "forced": 0,
+          "actual": 0,
+          "possible": 62,
+          "unresolved": 62,
+          "exact": 0
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "n": 5,
+      "sourceCutoff": 11,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 127,
+          "forced": 4,
+          "actual": 8,
+          "possible": 61,
+          "unresolved": 57,
+          "exact": 68
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 126,
+          "forced": 8,
+          "actual": 10,
+          "possible": 66,
+          "unresolved": 58,
+          "exact": 67
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 123,
+          "forced": 2,
+          "actual": 5,
+          "possible": 60,
+          "unresolved": 58,
+          "exact": 64
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 112,
+          "forced": 6,
+          "actual": 9,
+          "possible": 64,
+          "unresolved": 58,
+          "exact": 53
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 64,
+          "forced": 0,
+          "actual": 4,
+          "possible": 58,
+          "unresolved": 58,
+          "exact": 5
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 126,
+          "forced": 0,
+          "actual": 0,
+          "possible": 56,
+          "unresolved": 56,
+          "exact": 67
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 125,
+          "forced": 0,
+          "actual": 0,
+          "possible": 57,
+          "unresolved": 57,
+          "exact": 66
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 122,
+          "forced": 0,
+          "actual": 1,
+          "possible": 57,
+          "unresolved": 57,
+          "exact": 63
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 111,
+          "forced": 1,
+          "actual": 1,
+          "possible": 58,
+          "unresolved": 57,
+          "exact": 52
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 63,
+          "forced": 0,
+          "actual": 0,
+          "possible": 57,
+          "unresolved": 57,
+          "exact": 4
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 125,
+          "forced": 0,
+          "actual": 0,
+          "possible": 55,
+          "unresolved": 55,
+          "exact": 66
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 124,
+          "forced": 0,
+          "actual": 0,
+          "possible": 56,
+          "unresolved": 56,
+          "exact": 65
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 121,
+          "forced": 0,
+          "actual": 0,
+          "possible": 56,
+          "unresolved": 56,
+          "exact": 62
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 110,
+          "forced": 0,
+          "actual": 0,
+          "possible": 56,
+          "unresolved": 56,
+          "exact": 51
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 62,
+          "forced": 0,
+          "actual": 0,
+          "possible": 56,
+          "unresolved": 56,
+          "exact": 3
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "n": 8,
+      "sourceCutoff": 11,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 127,
+          "forced": 6,
+          "actual": 8,
+          "possible": 21,
+          "unresolved": 15,
+          "exact": 111
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 126,
+          "forced": 9,
+          "actual": 10,
+          "possible": 24,
+          "unresolved": 15,
+          "exact": 110
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 123,
+          "forced": 4,
+          "actual": 5,
+          "possible": 19,
+          "unresolved": 15,
+          "exact": 107
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 112,
+          "forced": 9,
+          "actual": 9,
+          "possible": 24,
+          "unresolved": 15,
+          "exact": 96
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 64,
+          "forced": 2,
+          "actual": 4,
+          "possible": 17,
+          "unresolved": 15,
+          "exact": 48
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 126,
+          "forced": 0,
+          "actual": 0,
+          "possible": 14,
+          "unresolved": 14,
+          "exact": 110
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 125,
+          "forced": 0,
+          "actual": 0,
+          "possible": 14,
+          "unresolved": 14,
+          "exact": 109
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 122,
+          "forced": 1,
+          "actual": 1,
+          "possible": 15,
+          "unresolved": 14,
+          "exact": 106
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 111,
+          "forced": 1,
+          "actual": 1,
+          "possible": 15,
+          "unresolved": 14,
+          "exact": 95
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 63,
+          "forced": 0,
+          "actual": 0,
+          "possible": 14,
+          "unresolved": 14,
+          "exact": 47
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 125,
+          "forced": 0,
+          "actual": 0,
+          "possible": 13,
+          "unresolved": 13,
+          "exact": 109
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 124,
+          "forced": 0,
+          "actual": 0,
+          "possible": 13,
+          "unresolved": 13,
+          "exact": 108
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 121,
+          "forced": 0,
+          "actual": 0,
+          "possible": 13,
+          "unresolved": 13,
+          "exact": 105
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 110,
+          "forced": 0,
+          "actual": 0,
+          "possible": 13,
+          "unresolved": 13,
+          "exact": 94
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 62,
+          "forced": 0,
+          "actual": 0,
+          "possible": 13,
+          "unresolved": 13,
+          "exact": 46
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "n": 11,
+      "sourceCutoff": 11,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 127,
+          "forced": 8,
+          "actual": 8,
+          "possible": 8,
+          "unresolved": 0,
+          "exact": 127
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 126,
+          "forced": 10,
+          "actual": 10,
+          "possible": 10,
+          "unresolved": 0,
+          "exact": 126
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 123,
+          "forced": 5,
+          "actual": 5,
+          "possible": 5,
+          "unresolved": 0,
+          "exact": 123
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 112,
+          "forced": 9,
+          "actual": 9,
+          "possible": 9,
+          "unresolved": 0,
+          "exact": 112
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 64,
+          "forced": 4,
+          "actual": 4,
+          "possible": 4,
+          "unresolved": 0,
+          "exact": 64
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 126,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 126
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 125,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 125
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 122,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 122
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 111,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 111
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 63,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 63
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 125,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 125
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 124,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 124
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 121,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 121
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 110,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 110
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 62,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 62
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "n": 5,
+      "sourceCutoff": 20,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 255,
+          "forced": 4,
+          "actual": 23,
+          "possible": 189,
+          "unresolved": 185,
+          "exact": 68
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 254,
+          "forced": 8,
+          "actual": 17,
+          "possible": 194,
+          "unresolved": 186,
+          "exact": 67
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 251,
+          "forced": 2,
+          "actual": 19,
+          "possible": 188,
+          "unresolved": 186,
+          "exact": 64
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 240,
+          "forced": 6,
+          "actual": 19,
+          "possible": 192,
+          "unresolved": 186,
+          "exact": 53
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 192,
+          "forced": 0,
+          "actual": 16,
+          "possible": 186,
+          "unresolved": 186,
+          "exact": 5
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 254,
+          "forced": 0,
+          "actual": 2,
+          "possible": 184,
+          "unresolved": 184,
+          "exact": 67
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 253,
+          "forced": 0,
+          "actual": 0,
+          "possible": 185,
+          "unresolved": 185,
+          "exact": 66
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 250,
+          "forced": 0,
+          "actual": 3,
+          "possible": 185,
+          "unresolved": 185,
+          "exact": 63
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 239,
+          "forced": 1,
+          "actual": 2,
+          "possible": 186,
+          "unresolved": 185,
+          "exact": 52
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 191,
+          "forced": 0,
+          "actual": 1,
+          "possible": 185,
+          "unresolved": 185,
+          "exact": 4
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 253,
+          "forced": 0,
+          "actual": 0,
+          "possible": 183,
+          "unresolved": 183,
+          "exact": 66
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 252,
+          "forced": 0,
+          "actual": 0,
+          "possible": 184,
+          "unresolved": 184,
+          "exact": 65
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 249,
+          "forced": 0,
+          "actual": 0,
+          "possible": 184,
+          "unresolved": 184,
+          "exact": 62
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 238,
+          "forced": 0,
+          "actual": 0,
+          "possible": 184,
+          "unresolved": 184,
+          "exact": 51
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 190,
+          "forced": 0,
+          "actual": 0,
+          "possible": 184,
+          "unresolved": 184,
+          "exact": 3
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "n": 10,
+      "sourceCutoff": 20,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 255,
+          "forced": 10,
+          "actual": 23,
+          "possible": 125,
+          "unresolved": 115,
+          "exact": 140
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 254,
+          "forced": 11,
+          "actual": 17,
+          "possible": 125,
+          "unresolved": 114,
+          "exact": 139
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 251,
+          "forced": 6,
+          "actual": 19,
+          "possible": 121,
+          "unresolved": 115,
+          "exact": 136
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 240,
+          "forced": 10,
+          "actual": 19,
+          "possible": 125,
+          "unresolved": 115,
+          "exact": 125
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 192,
+          "forced": 5,
+          "actual": 16,
+          "possible": 120,
+          "unresolved": 115,
+          "exact": 77
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 254,
+          "forced": 0,
+          "actual": 2,
+          "possible": 114,
+          "unresolved": 114,
+          "exact": 139
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 253,
+          "forced": 0,
+          "actual": 0,
+          "possible": 113,
+          "unresolved": 113,
+          "exact": 138
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 250,
+          "forced": 1,
+          "actual": 3,
+          "possible": 114,
+          "unresolved": 113,
+          "exact": 135
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 239,
+          "forced": 1,
+          "actual": 2,
+          "possible": 115,
+          "unresolved": 114,
+          "exact": 124
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 191,
+          "forced": 0,
+          "actual": 1,
+          "possible": 114,
+          "unresolved": 114,
+          "exact": 76
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 253,
+          "forced": 0,
+          "actual": 0,
+          "possible": 113,
+          "unresolved": 113,
+          "exact": 138
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 252,
+          "forced": 0,
+          "actual": 0,
+          "possible": 112,
+          "unresolved": 112,
+          "exact": 137
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 249,
+          "forced": 0,
+          "actual": 0,
+          "possible": 112,
+          "unresolved": 112,
+          "exact": 134
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 238,
+          "forced": 0,
+          "actual": 0,
+          "possible": 113,
+          "unresolved": 113,
+          "exact": 123
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 190,
+          "forced": 0,
+          "actual": 0,
+          "possible": 112,
+          "unresolved": 112,
+          "exact": 75
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "n": 15,
+      "sourceCutoff": 20,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 255,
+          "forced": 20,
+          "actual": 23,
+          "possible": 63,
+          "unresolved": 43,
+          "exact": 211
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 254,
+          "forced": 16,
+          "actual": 17,
+          "possible": 59,
+          "unresolved": 43,
+          "exact": 210
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 251,
+          "forced": 15,
+          "actual": 19,
+          "possible": 58,
+          "unresolved": 43,
+          "exact": 207
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 240,
+          "forced": 15,
+          "actual": 19,
+          "possible": 58,
+          "unresolved": 43,
+          "exact": 196
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 192,
+          "forced": 14,
+          "actual": 16,
+          "possible": 58,
+          "unresolved": 44,
+          "exact": 148
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 254,
+          "forced": 2,
+          "actual": 2,
+          "possible": 44,
+          "unresolved": 42,
+          "exact": 210
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 253,
+          "forced": 0,
+          "actual": 0,
+          "possible": 42,
+          "unresolved": 42,
+          "exact": 209
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 250,
+          "forced": 3,
+          "actual": 3,
+          "possible": 45,
+          "unresolved": 42,
+          "exact": 206
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 239,
+          "forced": 1,
+          "actual": 2,
+          "possible": 43,
+          "unresolved": 42,
+          "exact": 195
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 191,
+          "forced": 1,
+          "actual": 1,
+          "possible": 44,
+          "unresolved": 43,
+          "exact": 147
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 253,
+          "forced": 0,
+          "actual": 0,
+          "possible": 41,
+          "unresolved": 41,
+          "exact": 209
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 252,
+          "forced": 0,
+          "actual": 0,
+          "possible": 41,
+          "unresolved": 41,
+          "exact": 208
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 249,
+          "forced": 0,
+          "actual": 0,
+          "possible": 41,
+          "unresolved": 41,
+          "exact": 205
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 238,
+          "forced": 0,
+          "actual": 0,
+          "possible": 41,
+          "unresolved": 41,
+          "exact": 194
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 190,
+          "forced": 0,
+          "actual": 0,
+          "possible": 42,
+          "unresolved": 42,
+          "exact": 146
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "n": 20,
+      "sourceCutoff": 20,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 255,
+          "forced": 23,
+          "actual": 23,
+          "possible": 23,
+          "unresolved": 0,
+          "exact": 255
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 254,
+          "forced": 17,
+          "actual": 17,
+          "possible": 17,
+          "unresolved": 0,
+          "exact": 254
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 251,
+          "forced": 19,
+          "actual": 19,
+          "possible": 19,
+          "unresolved": 0,
+          "exact": 251
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 240,
+          "forced": 19,
+          "actual": 19,
+          "possible": 19,
+          "unresolved": 0,
+          "exact": 240
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 192,
+          "forced": 16,
+          "actual": 16,
+          "possible": 16,
+          "unresolved": 0,
+          "exact": 192
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 254,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2,
+          "unresolved": 0,
+          "exact": 254
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 253,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 253
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 250,
+          "forced": 3,
+          "actual": 3,
+          "possible": 3,
+          "unresolved": 0,
+          "exact": 250
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 239,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2,
+          "unresolved": 0,
+          "exact": 239
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 191,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 191
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 253,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 253
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 252,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 252
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 249,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 249
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 238,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 238
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 190,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 190
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "n": 9,
+      "sourceCutoff": 38,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 511,
+          "forced": 8,
+          "actual": 49,
+          "possible": 393,
+          "unresolved": 385,
+          "exact": 125
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 510,
+          "forced": 10,
+          "actual": 36,
+          "possible": 395,
+          "unresolved": 385,
+          "exact": 124
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 507,
+          "forced": 5,
+          "actual": 53,
+          "possible": 390,
+          "unresolved": 385,
+          "exact": 121
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 496,
+          "forced": 9,
+          "actual": 41,
+          "possible": 394,
+          "unresolved": 385,
+          "exact": 110
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 448,
+          "forced": 4,
+          "actual": 43,
+          "possible": 389,
+          "unresolved": 385,
+          "exact": 62
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 510,
+          "forced": 0,
+          "actual": 2,
+          "possible": 384,
+          "unresolved": 384,
+          "exact": 124
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 509,
+          "forced": 0,
+          "actual": 1,
+          "possible": 384,
+          "unresolved": 384,
+          "exact": 123
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 506,
+          "forced": 1,
+          "actual": 6,
+          "possible": 385,
+          "unresolved": 384,
+          "exact": 120
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 495,
+          "forced": 1,
+          "actual": 4,
+          "possible": 385,
+          "unresolved": 384,
+          "exact": 109
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 447,
+          "forced": 0,
+          "actual": 2,
+          "possible": 384,
+          "unresolved": 384,
+          "exact": 61
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 509,
+          "forced": 0,
+          "actual": 0,
+          "possible": 383,
+          "unresolved": 383,
+          "exact": 123
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 508,
+          "forced": 0,
+          "actual": 0,
+          "possible": 383,
+          "unresolved": 383,
+          "exact": 122
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 505,
+          "forced": 0,
+          "actual": 1,
+          "possible": 383,
+          "unresolved": 383,
+          "exact": 119
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 494,
+          "forced": 0,
+          "actual": 1,
+          "possible": 383,
+          "unresolved": 383,
+          "exact": 108
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 446,
+          "forced": 0,
+          "actual": 0,
+          "possible": 383,
+          "unresolved": 383,
+          "exact": 60
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "n": 19,
+      "sourceCutoff": 38,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 511,
+          "forced": 24,
+          "actual": 49,
+          "possible": 266,
+          "unresolved": 242,
+          "exact": 267
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 510,
+          "forced": 17,
+          "actual": 36,
+          "possible": 260,
+          "unresolved": 243,
+          "exact": 266
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 507,
+          "forced": 22,
+          "actual": 53,
+          "possible": 266,
+          "unresolved": 244,
+          "exact": 263
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 496,
+          "forced": 21,
+          "actual": 41,
+          "possible": 264,
+          "unresolved": 243,
+          "exact": 252
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 448,
+          "forced": 17,
+          "actual": 43,
+          "possible": 260,
+          "unresolved": 243,
+          "exact": 204
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 510,
+          "forced": 2,
+          "actual": 2,
+          "possible": 243,
+          "unresolved": 241,
+          "exact": 266
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 509,
+          "forced": 0,
+          "actual": 1,
+          "possible": 242,
+          "unresolved": 242,
+          "exact": 265
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 506,
+          "forced": 3,
+          "actual": 6,
+          "possible": 247,
+          "unresolved": 244,
+          "exact": 262
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 495,
+          "forced": 2,
+          "actual": 4,
+          "possible": 244,
+          "unresolved": 242,
+          "exact": 251
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 447,
+          "forced": 1,
+          "actual": 2,
+          "possible": 242,
+          "unresolved": 241,
+          "exact": 203
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 509,
+          "forced": 0,
+          "actual": 0,
+          "possible": 240,
+          "unresolved": 240,
+          "exact": 265
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 508,
+          "forced": 0,
+          "actual": 0,
+          "possible": 241,
+          "unresolved": 241,
+          "exact": 264
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 505,
+          "forced": 0,
+          "actual": 1,
+          "possible": 243,
+          "unresolved": 243,
+          "exact": 261
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 494,
+          "forced": 0,
+          "actual": 1,
+          "possible": 241,
+          "unresolved": 241,
+          "exact": 250
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 446,
+          "forced": 0,
+          "actual": 0,
+          "possible": 240,
+          "unresolved": 240,
+          "exact": 202
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "n": 28,
+      "sourceCutoff": 38,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 511,
+          "forced": 37,
+          "actual": 49,
+          "possible": 152,
+          "unresolved": 115,
+          "exact": 395
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 510,
+          "forced": 27,
+          "actual": 36,
+          "possible": 142,
+          "unresolved": 115,
+          "exact": 394
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 507,
+          "forced": 37,
+          "actual": 53,
+          "possible": 152,
+          "unresolved": 115,
+          "exact": 391
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 496,
+          "forced": 29,
+          "actual": 41,
+          "possible": 144,
+          "unresolved": 115,
+          "exact": 380
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 448,
+          "forced": 33,
+          "actual": 43,
+          "possible": 148,
+          "unresolved": 115,
+          "exact": 332
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 510,
+          "forced": 2,
+          "actual": 2,
+          "possible": 116,
+          "unresolved": 114,
+          "exact": 394
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 509,
+          "forced": 0,
+          "actual": 1,
+          "possible": 114,
+          "unresolved": 114,
+          "exact": 393
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 506,
+          "forced": 6,
+          "actual": 6,
+          "possible": 120,
+          "unresolved": 114,
+          "exact": 390
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 495,
+          "forced": 2,
+          "actual": 4,
+          "possible": 116,
+          "unresolved": 114,
+          "exact": 379
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 447,
+          "forced": 2,
+          "actual": 2,
+          "possible": 116,
+          "unresolved": 114,
+          "exact": 331
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 509,
+          "forced": 0,
+          "actual": 0,
+          "possible": 113,
+          "unresolved": 113,
+          "exact": 393
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 508,
+          "forced": 0,
+          "actual": 0,
+          "possible": 113,
+          "unresolved": 113,
+          "exact": 392
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 505,
+          "forced": 1,
+          "actual": 1,
+          "possible": 114,
+          "unresolved": 113,
+          "exact": 389
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 494,
+          "forced": 0,
+          "actual": 1,
+          "possible": 113,
+          "unresolved": 113,
+          "exact": 378
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 446,
+          "forced": 0,
+          "actual": 0,
+          "possible": 113,
+          "unresolved": 113,
+          "exact": 330
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "n": 38,
+      "sourceCutoff": 38,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 511,
+          "forced": 49,
+          "actual": 49,
+          "possible": 49,
+          "unresolved": 0,
+          "exact": 511
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 510,
+          "forced": 36,
+          "actual": 36,
+          "possible": 36,
+          "unresolved": 0,
+          "exact": 510
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 507,
+          "forced": 53,
+          "actual": 53,
+          "possible": 53,
+          "unresolved": 0,
+          "exact": 507
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 496,
+          "forced": 41,
+          "actual": 41,
+          "possible": 41,
+          "unresolved": 0,
+          "exact": 496
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 448,
+          "forced": 43,
+          "actual": 43,
+          "possible": 43,
+          "unresolved": 0,
+          "exact": 448
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 510,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2,
+          "unresolved": 0,
+          "exact": 510
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 509,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 509
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 506,
+          "forced": 6,
+          "actual": 6,
+          "possible": 6,
+          "unresolved": 0,
+          "exact": 506
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 495,
+          "forced": 4,
+          "actual": 4,
+          "possible": 4,
+          "unresolved": 0,
+          "exact": 495
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 447,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2,
+          "unresolved": 0,
+          "exact": 447
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 509,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 509
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 508,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 508
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 505,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 505
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 494,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 494
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 446,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 446
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "n": 18,
+      "sourceCutoff": 75,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 1023,
+          "forced": 23,
+          "actual": 99,
+          "possible": 792,
+          "unresolved": 769,
+          "exact": 253
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 1022,
+          "forced": 17,
+          "actual": 89,
+          "possible": 786,
+          "unresolved": 769,
+          "exact": 252
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 1019,
+          "forced": 19,
+          "actual": 96,
+          "possible": 788,
+          "unresolved": 769,
+          "exact": 249
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 1008,
+          "forced": 18,
+          "actual": 100,
+          "possible": 787,
+          "unresolved": 769,
+          "exact": 238
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 960,
+          "forced": 16,
+          "actual": 103,
+          "possible": 785,
+          "unresolved": 769,
+          "exact": 190
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 1022,
+          "forced": 2,
+          "actual": 9,
+          "possible": 770,
+          "unresolved": 768,
+          "exact": 252
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 1021,
+          "forced": 0,
+          "actual": 9,
+          "possible": 768,
+          "unresolved": 768,
+          "exact": 251
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 1018,
+          "forced": 3,
+          "actual": 7,
+          "possible": 771,
+          "unresolved": 768,
+          "exact": 248
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 1007,
+          "forced": 2,
+          "actual": 10,
+          "possible": 770,
+          "unresolved": 768,
+          "exact": 237
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 959,
+          "forced": 1,
+          "actual": 8,
+          "possible": 769,
+          "unresolved": 768,
+          "exact": 189
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 1021,
+          "forced": 0,
+          "actual": 3,
+          "possible": 767,
+          "unresolved": 767,
+          "exact": 251
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 1020,
+          "forced": 0,
+          "actual": 2,
+          "possible": 767,
+          "unresolved": 767,
+          "exact": 250
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 1017,
+          "forced": 0,
+          "actual": 1,
+          "possible": 767,
+          "unresolved": 767,
+          "exact": 247
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 1006,
+          "forced": 0,
+          "actual": 1,
+          "possible": 767,
+          "unresolved": 767,
+          "exact": 236
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 958,
+          "forced": 0,
+          "actual": 0,
+          "possible": 767,
+          "unresolved": 767,
+          "exact": 188
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "n": 37,
+      "sourceCutoff": 75,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 1023,
+          "forced": 50,
+          "actual": 99,
+          "possible": 549,
+          "unresolved": 499,
+          "exact": 522
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 1022,
+          "forced": 37,
+          "actual": 89,
+          "possible": 537,
+          "unresolved": 500,
+          "exact": 521
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 1019,
+          "forced": 55,
+          "actual": 96,
+          "possible": 555,
+          "unresolved": 500,
+          "exact": 518
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 1008,
+          "forced": 42,
+          "actual": 100,
+          "possible": 541,
+          "unresolved": 499,
+          "exact": 507
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 960,
+          "forced": 44,
+          "actual": 103,
+          "possible": 543,
+          "unresolved": 499,
+          "exact": 459
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 1022,
+          "forced": 2,
+          "actual": 9,
+          "possible": 500,
+          "unresolved": 498,
+          "exact": 521
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 1021,
+          "forced": 1,
+          "actual": 9,
+          "possible": 500,
+          "unresolved": 499,
+          "exact": 520
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 1018,
+          "forced": 6,
+          "actual": 7,
+          "possible": 505,
+          "unresolved": 499,
+          "exact": 517
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 1007,
+          "forced": 4,
+          "actual": 10,
+          "possible": 502,
+          "unresolved": 498,
+          "exact": 506
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 959,
+          "forced": 2,
+          "actual": 8,
+          "possible": 500,
+          "unresolved": 498,
+          "exact": 458
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 1021,
+          "forced": 0,
+          "actual": 3,
+          "possible": 497,
+          "unresolved": 497,
+          "exact": 520
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 1020,
+          "forced": 0,
+          "actual": 2,
+          "possible": 498,
+          "unresolved": 498,
+          "exact": 519
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 1017,
+          "forced": 1,
+          "actual": 1,
+          "possible": 499,
+          "unresolved": 498,
+          "exact": 516
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 1006,
+          "forced": 1,
+          "actual": 1,
+          "possible": 498,
+          "unresolved": 497,
+          "exact": 505
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 958,
+          "forced": 0,
+          "actual": 0,
+          "possible": 497,
+          "unresolved": 497,
+          "exact": 457
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "n": 56,
+      "sourceCutoff": 75,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 1023,
+          "forced": 74,
+          "actual": 99,
+          "possible": 304,
+          "unresolved": 230,
+          "exact": 791
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 1022,
+          "forced": 64,
+          "actual": 89,
+          "possible": 295,
+          "unresolved": 231,
+          "exact": 790
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 1019,
+          "forced": 76,
+          "actual": 96,
+          "possible": 306,
+          "unresolved": 230,
+          "exact": 787
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 1008,
+          "forced": 77,
+          "actual": 100,
+          "possible": 308,
+          "unresolved": 231,
+          "exact": 776
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 960,
+          "forced": 72,
+          "actual": 103,
+          "possible": 302,
+          "unresolved": 230,
+          "exact": 728
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 1022,
+          "forced": 7,
+          "actual": 9,
+          "possible": 236,
+          "unresolved": 229,
+          "exact": 790
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 1021,
+          "forced": 7,
+          "actual": 9,
+          "possible": 236,
+          "unresolved": 229,
+          "exact": 789
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 1018,
+          "forced": 7,
+          "actual": 7,
+          "possible": 236,
+          "unresolved": 229,
+          "exact": 786
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 1007,
+          "forced": 8,
+          "actual": 10,
+          "possible": 237,
+          "unresolved": 229,
+          "exact": 775
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 959,
+          "forced": 3,
+          "actual": 8,
+          "possible": 232,
+          "unresolved": 229,
+          "exact": 727
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 1021,
+          "forced": 3,
+          "actual": 3,
+          "possible": 231,
+          "unresolved": 228,
+          "exact": 789
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 1020,
+          "forced": 2,
+          "actual": 2,
+          "possible": 230,
+          "unresolved": 228,
+          "exact": 788
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 1017,
+          "forced": 1,
+          "actual": 1,
+          "possible": 229,
+          "unresolved": 228,
+          "exact": 785
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 1006,
+          "forced": 1,
+          "actual": 1,
+          "possible": 229,
+          "unresolved": 228,
+          "exact": 774
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 958,
+          "forced": 0,
+          "actual": 0,
+          "possible": 228,
+          "unresolved": 228,
+          "exact": 726
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "n": 75,
+      "sourceCutoff": 75,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 1023,
+          "forced": 99,
+          "actual": 99,
+          "possible": 99,
+          "unresolved": 0,
+          "exact": 1023
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 1022,
+          "forced": 89,
+          "actual": 89,
+          "possible": 89,
+          "unresolved": 0,
+          "exact": 1022
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 1019,
+          "forced": 96,
+          "actual": 96,
+          "possible": 96,
+          "unresolved": 0,
+          "exact": 1019
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 1008,
+          "forced": 100,
+          "actual": 100,
+          "possible": 100,
+          "unresolved": 0,
+          "exact": 1008
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 960,
+          "forced": 103,
+          "actual": 103,
+          "possible": 103,
+          "unresolved": 0,
+          "exact": 960
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 1022,
+          "forced": 9,
+          "actual": 9,
+          "possible": 9,
+          "unresolved": 0,
+          "exact": 1022
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 1021,
+          "forced": 9,
+          "actual": 9,
+          "possible": 9,
+          "unresolved": 0,
+          "exact": 1021
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 1018,
+          "forced": 7,
+          "actual": 7,
+          "possible": 7,
+          "unresolved": 0,
+          "exact": 1018
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 1007,
+          "forced": 10,
+          "actual": 10,
+          "possible": 10,
+          "unresolved": 0,
+          "exact": 1007
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 959,
+          "forced": 8,
+          "actual": 8,
+          "possible": 8,
+          "unresolved": 0,
+          "exact": 959
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 1021,
+          "forced": 3,
+          "actual": 3,
+          "possible": 3,
+          "unresolved": 0,
+          "exact": 1021
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 1020,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2,
+          "unresolved": 0,
+          "exact": 1020
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 1017,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 1017
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 1006,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 1006
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 958,
+          "forced": 0,
+          "actual": 0,
+          "possible": 0,
+          "unresolved": 0,
+          "exact": 958
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "n": 37,
+      "sourceCutoff": 148,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 2047,
+          "forced": 50,
+          "actual": 194,
+          "possible": 1573,
+          "unresolved": 1523,
+          "exact": 522
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 2046,
+          "forced": 37,
+          "actual": 207,
+          "possible": 1561,
+          "unresolved": 1524,
+          "exact": 521
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 2043,
+          "forced": 55,
+          "actual": 198,
+          "possible": 1579,
+          "unresolved": 1524,
+          "exact": 518
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 2032,
+          "forced": 42,
+          "actual": 204,
+          "possible": 1565,
+          "unresolved": 1523,
+          "exact": 507
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 1984,
+          "forced": 44,
+          "actual": 197,
+          "possible": 1567,
+          "unresolved": 1523,
+          "exact": 459
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 2046,
+          "forced": 2,
+          "actual": 17,
+          "possible": 1524,
+          "unresolved": 1522,
+          "exact": 521
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 2045,
+          "forced": 1,
+          "actual": 24,
+          "possible": 1524,
+          "unresolved": 1523,
+          "exact": 520
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 2042,
+          "forced": 6,
+          "actual": 16,
+          "possible": 1529,
+          "unresolved": 1523,
+          "exact": 517
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 2031,
+          "forced": 4,
+          "actual": 27,
+          "possible": 1526,
+          "unresolved": 1522,
+          "exact": 506
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 1983,
+          "forced": 2,
+          "actual": 20,
+          "possible": 1524,
+          "unresolved": 1522,
+          "exact": 458
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 2045,
+          "forced": 0,
+          "actual": 4,
+          "possible": 1521,
+          "unresolved": 1521,
+          "exact": 520
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 2044,
+          "forced": 0,
+          "actual": 2,
+          "possible": 1522,
+          "unresolved": 1522,
+          "exact": 519
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 2041,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1523,
+          "unresolved": 1522,
+          "exact": 516
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 2030,
+          "forced": 1,
+          "actual": 3,
+          "possible": 1522,
+          "unresolved": 1521,
+          "exact": 505
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 1982,
+          "forced": 0,
+          "actual": 1,
+          "possible": 1521,
+          "unresolved": 1521,
+          "exact": 457
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "n": 74,
+      "sourceCutoff": 148,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 2047,
+          "forced": 100,
+          "actual": 194,
+          "possible": 1099,
+          "unresolved": 999,
+          "exact": 1048
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 2046,
+          "forced": 92,
+          "actual": 207,
+          "possible": 1090,
+          "unresolved": 998,
+          "exact": 1047
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 2043,
+          "forced": 101,
+          "actual": 198,
+          "possible": 1100,
+          "unresolved": 999,
+          "exact": 1044
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 2032,
+          "forced": 104,
+          "actual": 204,
+          "possible": 1102,
+          "unresolved": 998,
+          "exact": 1033
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 1984,
+          "forced": 105,
+          "actual": 197,
+          "possible": 1103,
+          "unresolved": 998,
+          "exact": 985
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 2046,
+          "forced": 9,
+          "actual": 17,
+          "possible": 1007,
+          "unresolved": 998,
+          "exact": 1047
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 2045,
+          "forced": 10,
+          "actual": 24,
+          "possible": 1007,
+          "unresolved": 997,
+          "exact": 1046
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 2042,
+          "forced": 8,
+          "actual": 16,
+          "possible": 1006,
+          "unresolved": 998,
+          "exact": 1043
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 2031,
+          "forced": 11,
+          "actual": 27,
+          "possible": 1008,
+          "unresolved": 997,
+          "exact": 1032
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 1983,
+          "forced": 8,
+          "actual": 20,
+          "possible": 1005,
+          "unresolved": 997,
+          "exact": 984
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 2045,
+          "forced": 3,
+          "actual": 4,
+          "possible": 1000,
+          "unresolved": 997,
+          "exact": 1046
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 2044,
+          "forced": 2,
+          "actual": 2,
+          "possible": 998,
+          "unresolved": 996,
+          "exact": 1045
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 2041,
+          "forced": 1,
+          "actual": 1,
+          "possible": 998,
+          "unresolved": 997,
+          "exact": 1042
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 2030,
+          "forced": 1,
+          "actual": 3,
+          "possible": 997,
+          "unresolved": 996,
+          "exact": 1031
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 1982,
+          "forced": 0,
+          "actual": 1,
+          "possible": 996,
+          "unresolved": 996,
+          "exact": 983
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "n": 111,
+      "sourceCutoff": 148,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 2047,
+          "forced": 151,
+          "actual": 194,
+          "possible": 625,
+          "unresolved": 474,
+          "exact": 1573
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 2046,
+          "forced": 154,
+          "actual": 207,
+          "possible": 628,
+          "unresolved": 474,
+          "exact": 1572
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 2043,
+          "forced": 152,
+          "actual": 198,
+          "possible": 626,
+          "unresolved": 474,
+          "exact": 1569
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 2032,
+          "forced": 162,
+          "actual": 204,
+          "possible": 636,
+          "unresolved": 474,
+          "exact": 1558
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 1984,
+          "forced": 148,
+          "actual": 197,
+          "possible": 622,
+          "unresolved": 474,
+          "exact": 1510
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 2046,
+          "forced": 11,
+          "actual": 17,
+          "possible": 484,
+          "unresolved": 473,
+          "exact": 1572
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 2045,
+          "forced": 18,
+          "actual": 24,
+          "possible": 492,
+          "unresolved": 474,
+          "exact": 1571
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 2042,
+          "forced": 12,
+          "actual": 16,
+          "possible": 485,
+          "unresolved": 473,
+          "exact": 1568
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 2031,
+          "forced": 17,
+          "actual": 27,
+          "possible": 490,
+          "unresolved": 473,
+          "exact": 1557
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 1983,
+          "forced": 11,
+          "actual": 20,
+          "possible": 483,
+          "unresolved": 472,
+          "exact": 1509
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 2045,
+          "forced": 3,
+          "actual": 4,
+          "possible": 475,
+          "unresolved": 472,
+          "exact": 1571
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 2044,
+          "forced": 2,
+          "actual": 2,
+          "possible": 475,
+          "unresolved": 473,
+          "exact": 1570
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 2041,
+          "forced": 1,
+          "actual": 1,
+          "possible": 473,
+          "unresolved": 472,
+          "exact": 1567
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 2030,
+          "forced": 1,
+          "actual": 3,
+          "possible": 473,
+          "unresolved": 472,
+          "exact": 1556
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 1982,
+          "forced": 0,
+          "actual": 1,
+          "possible": 471,
+          "unresolved": 471,
+          "exact": 1508
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "n": 148,
+      "sourceCutoff": 148,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 2047,
+          "forced": 194,
+          "actual": 194,
+          "possible": 194,
+          "unresolved": 0,
+          "exact": 2047
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 2046,
+          "forced": 207,
+          "actual": 207,
+          "possible": 207,
+          "unresolved": 0,
+          "exact": 2046
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 2043,
+          "forced": 198,
+          "actual": 198,
+          "possible": 198,
+          "unresolved": 0,
+          "exact": 2043
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 2032,
+          "forced": 204,
+          "actual": 204,
+          "possible": 204,
+          "unresolved": 0,
+          "exact": 2032
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 1984,
+          "forced": 197,
+          "actual": 197,
+          "possible": 197,
+          "unresolved": 0,
+          "exact": 1984
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 2046,
+          "forced": 17,
+          "actual": 17,
+          "possible": 17,
+          "unresolved": 0,
+          "exact": 2046
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 2045,
+          "forced": 24,
+          "actual": 24,
+          "possible": 24,
+          "unresolved": 0,
+          "exact": 2045
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 2042,
+          "forced": 16,
+          "actual": 16,
+          "possible": 16,
+          "unresolved": 0,
+          "exact": 2042
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 2031,
+          "forced": 27,
+          "actual": 27,
+          "possible": 27,
+          "unresolved": 0,
+          "exact": 2031
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 1983,
+          "forced": 20,
+          "actual": 20,
+          "possible": 20,
+          "unresolved": 0,
+          "exact": 1983
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 2045,
+          "forced": 4,
+          "actual": 4,
+          "possible": 4,
+          "unresolved": 0,
+          "exact": 2045
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 2044,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2,
+          "unresolved": 0,
+          "exact": 2044
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 2041,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 2041
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 2030,
+          "forced": 3,
+          "actual": 3,
+          "possible": 3,
+          "unresolved": 0,
+          "exact": 2030
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 1982,
+          "forced": 1,
+          "actual": 1,
+          "possible": 1,
+          "unresolved": 0,
+          "exact": 1982
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "n": 73,
+      "sourceCutoff": 294,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 4095,
+          "forced": 100,
+          "actual": 374,
+          "possible": 3161,
+          "unresolved": 3061,
+          "exact": 1034
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 4094,
+          "forced": 89,
+          "actual": 402,
+          "possible": 3150,
+          "unresolved": 3061,
+          "exact": 1033
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 4091,
+          "forced": 99,
+          "actual": 392,
+          "possible": 3160,
+          "unresolved": 3061,
+          "exact": 1030
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 4080,
+          "forced": 102,
+          "actual": 411,
+          "possible": 3163,
+          "unresolved": 3061,
+          "exact": 1019
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 4032,
+          "forced": 104,
+          "actual": 428,
+          "possible": 3165,
+          "unresolved": 3061,
+          "exact": 971
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 4094,
+          "forced": 9,
+          "actual": 33,
+          "possible": 3069,
+          "unresolved": 3060,
+          "exact": 1033
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 4093,
+          "forced": 9,
+          "actual": 42,
+          "possible": 3069,
+          "unresolved": 3060,
+          "exact": 1032
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 4090,
+          "forced": 7,
+          "actual": 40,
+          "possible": 3068,
+          "unresolved": 3061,
+          "exact": 1029
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 4079,
+          "forced": 10,
+          "actual": 46,
+          "possible": 3070,
+          "unresolved": 3060,
+          "exact": 1018
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 4031,
+          "forced": 8,
+          "actual": 49,
+          "possible": 3069,
+          "unresolved": 3061,
+          "exact": 970
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 4093,
+          "forced": 3,
+          "actual": 4,
+          "possible": 3062,
+          "unresolved": 3059,
+          "exact": 1032
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 4092,
+          "forced": 2,
+          "actual": 2,
+          "possible": 3061,
+          "unresolved": 3059,
+          "exact": 1031
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 4089,
+          "forced": 1,
+          "actual": 3,
+          "possible": 3061,
+          "unresolved": 3060,
+          "exact": 1028
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 4078,
+          "forced": 1,
+          "actual": 4,
+          "possible": 3060,
+          "unresolved": 3059,
+          "exact": 1017
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 4030,
+          "forced": 0,
+          "actual": 3,
+          "possible": 3060,
+          "unresolved": 3060,
+          "exact": 969
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "n": 147,
+      "sourceCutoff": 294,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 4095,
+          "forced": 196,
+          "actual": 374,
+          "possible": 2207,
+          "unresolved": 2011,
+          "exact": 2083
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 4094,
+          "forced": 211,
+          "actual": 402,
+          "possible": 2223,
+          "unresolved": 2012,
+          "exact": 2082
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 4091,
+          "forced": 203,
+          "actual": 392,
+          "possible": 2214,
+          "unresolved": 2011,
+          "exact": 2079
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 4080,
+          "forced": 209,
+          "actual": 411,
+          "possible": 2220,
+          "unresolved": 2011,
+          "exact": 2068
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 4032,
+          "forced": 200,
+          "actual": 428,
+          "possible": 2211,
+          "unresolved": 2011,
+          "exact": 2020
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 4094,
+          "forced": 17,
+          "actual": 33,
+          "possible": 2027,
+          "unresolved": 2010,
+          "exact": 2082
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 4093,
+          "forced": 25,
+          "actual": 42,
+          "possible": 2036,
+          "unresolved": 2011,
+          "exact": 2081
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 4090,
+          "forced": 18,
+          "actual": 40,
+          "possible": 2028,
+          "unresolved": 2010,
+          "exact": 2078
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 4079,
+          "forced": 27,
+          "actual": 46,
+          "possible": 2037,
+          "unresolved": 2010,
+          "exact": 2067
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 4031,
+          "forced": 21,
+          "actual": 49,
+          "possible": 2031,
+          "unresolved": 2010,
+          "exact": 2019
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 4093,
+          "forced": 4,
+          "actual": 4,
+          "possible": 2013,
+          "unresolved": 2009,
+          "exact": 2081
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 4092,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2012,
+          "unresolved": 2010,
+          "exact": 2080
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 4089,
+          "forced": 2,
+          "actual": 3,
+          "possible": 2011,
+          "unresolved": 2009,
+          "exact": 2077
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 4078,
+          "forced": 3,
+          "actual": 4,
+          "possible": 2012,
+          "unresolved": 2009,
+          "exact": 2066
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 4030,
+          "forced": 1,
+          "actual": 3,
+          "possible": 2010,
+          "unresolved": 2009,
+          "exact": 2018
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "n": 220,
+      "sourceCutoff": 294,
+      "deepSquareAdmitted": false,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 4095,
+          "forced": 281,
+          "actual": 374,
+          "possible": 1257,
+          "unresolved": 976,
+          "exact": 3118
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 4094,
+          "forced": 315,
+          "actual": 402,
+          "possible": 1292,
+          "unresolved": 977,
+          "exact": 3117
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 4091,
+          "forced": 312,
+          "actual": 392,
+          "possible": 1288,
+          "unresolved": 976,
+          "exact": 3114
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 4080,
+          "forced": 298,
+          "actual": 411,
+          "possible": 1274,
+          "unresolved": 976,
+          "exact": 3103
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 4032,
+          "forced": 319,
+          "actual": 428,
+          "possible": 1296,
+          "unresolved": 977,
+          "exact": 3055
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 4094,
+          "forced": 25,
+          "actual": 33,
+          "possible": 1000,
+          "unresolved": 975,
+          "exact": 3117
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 4093,
+          "forced": 34,
+          "actual": 42,
+          "possible": 1009,
+          "unresolved": 975,
+          "exact": 3116
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 4090,
+          "forced": 33,
+          "actual": 40,
+          "possible": 1007,
+          "unresolved": 974,
+          "exact": 3113
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 4079,
+          "forced": 35,
+          "actual": 46,
+          "possible": 1010,
+          "unresolved": 975,
+          "exact": 3102
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 4031,
+          "forced": 34,
+          "actual": 49,
+          "possible": 1009,
+          "unresolved": 975,
+          "exact": 3054
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 4093,
+          "forced": 4,
+          "actual": 4,
+          "possible": 978,
+          "unresolved": 974,
+          "exact": 3116
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 4092,
+          "forced": 2,
+          "actual": 2,
+          "possible": 976,
+          "unresolved": 974,
+          "exact": 3115
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 4089,
+          "forced": 3,
+          "actual": 3,
+          "possible": 976,
+          "unresolved": 973,
+          "exact": 3112
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 4078,
+          "forced": 3,
+          "actual": 4,
+          "possible": 977,
+          "unresolved": 974,
+          "exact": 3101
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 4030,
+          "forced": 2,
+          "actual": 3,
+          "possible": 976,
+          "unresolved": 974,
+          "exact": 3053
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "n": 294,
+      "sourceCutoff": 294,
+      "deepSquareAdmitted": true,
+      "stats": [
+        {
+          "m": 1,
+          "h": 1,
+          "N": 4095,
+          "forced": 374,
+          "actual": 374,
+          "possible": 374,
+          "unresolved": 0,
+          "exact": 4095
+        },
+        {
+          "m": 1,
+          "h": 2,
+          "N": 4094,
+          "forced": 402,
+          "actual": 402,
+          "possible": 402,
+          "unresolved": 0,
+          "exact": 4094
+        },
+        {
+          "m": 1,
+          "h": 5,
+          "N": 4091,
+          "forced": 392,
+          "actual": 392,
+          "possible": 392,
+          "unresolved": 0,
+          "exact": 4091
+        },
+        {
+          "m": 1,
+          "h": 16,
+          "N": 4080,
+          "forced": 411,
+          "actual": 411,
+          "possible": 411,
+          "unresolved": 0,
+          "exact": 4080
+        },
+        {
+          "m": 1,
+          "h": 64,
+          "N": 4032,
+          "forced": 428,
+          "actual": 428,
+          "possible": 428,
+          "unresolved": 0,
+          "exact": 4032
+        },
+        {
+          "m": 2,
+          "h": 1,
+          "N": 4094,
+          "forced": 33,
+          "actual": 33,
+          "possible": 33,
+          "unresolved": 0,
+          "exact": 4094
+        },
+        {
+          "m": 2,
+          "h": 2,
+          "N": 4093,
+          "forced": 42,
+          "actual": 42,
+          "possible": 42,
+          "unresolved": 0,
+          "exact": 4093
+        },
+        {
+          "m": 2,
+          "h": 5,
+          "N": 4090,
+          "forced": 40,
+          "actual": 40,
+          "possible": 40,
+          "unresolved": 0,
+          "exact": 4090
+        },
+        {
+          "m": 2,
+          "h": 16,
+          "N": 4079,
+          "forced": 46,
+          "actual": 46,
+          "possible": 46,
+          "unresolved": 0,
+          "exact": 4079
+        },
+        {
+          "m": 2,
+          "h": 64,
+          "N": 4031,
+          "forced": 49,
+          "actual": 49,
+          "possible": 49,
+          "unresolved": 0,
+          "exact": 4031
+        },
+        {
+          "m": 3,
+          "h": 1,
+          "N": 4093,
+          "forced": 4,
+          "actual": 4,
+          "possible": 4,
+          "unresolved": 0,
+          "exact": 4093
+        },
+        {
+          "m": 3,
+          "h": 2,
+          "N": 4092,
+          "forced": 2,
+          "actual": 2,
+          "possible": 2,
+          "unresolved": 0,
+          "exact": 4092
+        },
+        {
+          "m": 3,
+          "h": 5,
+          "N": 4089,
+          "forced": 3,
+          "actual": 3,
+          "possible": 3,
+          "unresolved": 0,
+          "exact": 4089
+        },
+        {
+          "m": 3,
+          "h": 16,
+          "N": 4078,
+          "forced": 4,
+          "actual": 4,
+          "possible": 4,
+          "unresolved": 0,
+          "exact": 4078
+        },
+        {
+          "m": 3,
+          "h": 64,
+          "N": 4030,
+          "forced": 3,
+          "actual": 3,
+          "possible": 3,
+          "unresolved": 0,
+          "exact": 4030
+        }
+      ]
+    }
+  ],
+  "normalityProved": false,
+  "kernelChecked": false,
+  "priorOwnerBlob": "fb680848ea29464304cfdc7d54a6b020a50eaaba",
+  "execution": "Fetched original source plus additive series endpoint callback; exact BigInt JS audit. No native kernel or GMP timing."
+}

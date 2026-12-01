@@ -1480,3 +1480,32 @@ Retain both orbit components and cross covariance; no assumption
 of group/time equivariance. Next attack fixed-lag source interval
 upper occupancy itself, not further generic endpoints. No CI,
 GMP timing or kernel execution. All attribution boundaries retained.
+
+
+### COMP6m — quantitative rational separation and square-only source return observer
+
+Independent of P0 bundle/throughput cut 61529f112857. New proof
+Docs/proofs/Paper9QuantitativeSeparationAndSquareReturn20261201.md
+adapts Niven's classical polynomial-integral argument quantitatively:
+for r=a/b in [3,4], even n=2(8b)^2, explicit polynomial F,
+0<1/(2n!)<=I<1/2 and |I-2F(0)|<=M|pi-r|, integer F(0).
+Hence |pi-r|>1/(4n!M), M=(n+1)(2n)!(a+b)^n4^(2n).
+This is a constructive rational separation budget mathematically,
+not a kernel-accepted Bishop term. Use exact width and rational
+comparison to produce signed Avoid witness, reuse single-boundary
+admission; native trig/integral semantics and inequality weld
+remain unpaid. Horribly loose cap; adaptive production unchanged.
+Retain sharper conditional Mahler owner and existing Lean route.
+No fabricated proof inhabitant. Also new square-only fixed-lag
+source observer: exact sqrt of integer quotient for ordered
+adjacent series corners, coarsen inclusive integer prefix ranges,
+count periodic return predicate by block/congruence arithmetic.
+No dyadic root approximation needed in this diagnostic. Exact
+JS execution 1084894 checks, 32 cutoff rows; original 8 cross,
+8160 carries, 24456 windows reproduced. 4096 digits n=73,147,
+220,294: width1 lag1 forced/possible 100/3161,196/2207,
+281/1257,374/374. Explicit unresolved tail, no assumed return.
+Full square admission exact finite return counts; partial upper
+bounds remain weak. Actual fixed-lag limsup upper estimate is
+still open; no normality promotion or further generic endpoint.
+No CI/kernel/GMP benchmark. Attribution Niven prior art separate.
