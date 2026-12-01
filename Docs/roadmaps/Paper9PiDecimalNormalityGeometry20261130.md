@@ -1325,3 +1325,26 @@ Neither cache hits nor signed source identity establish cancellation.
 The existing actualEndpoint/effectiveEndpoint premises remain
 unchanged. Retain actual signed word refinement residual and zero
 modes; P0 and normality remain separate acceptance lanes.
+
+
+### Network decision weld — COMP6l (SOURCE ONLY)
+
+Donor PR #1560 8ef965c8227dd6b425661d61c258e3b5a981756b.
+BishopPiDecimalNetworkBoundaryExact exposes proof-bearing signs,
+retains both unresolved negative tests, proves mutual exclusion,
+absorbing sign and eventual resolution from existing apartness.
+Single-boundary receipt producer reused. No new real or oracle.
+BishopPiDecimalNetworkNormalityExact reuses actual countEnd,
+gapDirected, absDiffBound, and moving-orbit BIDI. Conservative
+B+1 one-step bound covers depth zero. Block bound and two-half-
+budget checkpoint cover give intended native transport to normality.
+The cover supplies each sufficiently late N=M+t, with
+2(q+1)|D(M)|<=M and 2(q+1)(B+1)t<=M. No checkpoint estimate
+for pi asserted. TailRegion is an invariant proof on the literal
+horizon successor; fromRegions transports its all-horizon safety
+to original DecimalNormal. Both routes use Moving.backward on the
+original certified family. No cross-branch imports, no kernel run.
+Remaining: actual constructive apartness and pi-specific invariant
+acquisition or checkpoint cancellation. Native source only.
+COMP6l adaptive GMP repair now shares the network-directed
+principle, retaining complete root for radical-only repair.
