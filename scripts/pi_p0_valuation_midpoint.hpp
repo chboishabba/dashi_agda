@@ -3,6 +3,7 @@
 // donor blob af4d571b34b3dcdf3718f51e09fb089fae97acec.
 // Requires original GMP quotient/residual owner already included.
 #include <future>
+#include <cstdint>
 #include <sstream>
 namespace paper9_valuation {
 struct Factor {unsigned p,e;};
@@ -10,7 +11,29 @@ using Factors=vector<Factor>;
 struct Node {Triple x;Factors p,q;};
 static void addFactor(Factors& f,unsigned p,unsigned e){if(e)f.push_back({p,e});}
 static void normalize(Factors& f){sort(f.begin(),f.end(),[](auto a,auto b){return a.p<b.p;});size_t k=0;for(auto v:f){if(k&&f[k-1].p==v.p)f[k-1].e+=v.e;else f[k++]=v;}f.resize(k);}
-struct Atlas {vector<unsigned> spf;explicit Atlas(unsigned n):spf(n+1){for(unsigned i=2;i<=n;++i)if(!spf[i]){spf[i]=i;if(i<=n/i)for(unsigned j=i*i;j<=n;j+=i)if(!spf[j])spf[j]=i;}}void factor(Factors& f,unsigned n,unsigned mul=1)const{while(n>1){unsigned p=spf[n],e=0;do{n/=p;++e;}while(n>1&&spf[n]==p);addFactor(f,p,e*mul);}}};
+// Incremental SPF atlas. Existing entries never change; only new suffix
+// slots are initialized/marked. Extend before launching any child worker.
+struct Atlas {
+ vector<unsigned> spf{0};
+ explicit Atlas(unsigned n){extend(n);}
+ void extend(unsigned n){
+  const auto old=static_cast<unsigned>(spf.size()-1);
+  if(n<=old)return;
+  spf.resize(static_cast<size_t>(n)+1,0);
+  const uint64_t first=uint64_t(old)+1;
+  for(unsigned p=2;p<=old&&p<=n/p;++p)if(spf[p]==p){
+   uint64_t start=std::max(uint64_t(p)*p,((first+p-1)/p)*p);
+   for(uint64_t j=start;j<=n;j+=p)if(!spf[j])spf[j]=p;
+  }
+  // Old primes were visited in increasing order. New primes can only
+  // mark multiples that have no smaller prime factor.
+  for(uint64_t i=std::max(uint64_t(2),first);i<=n;++i)if(!spf[i]){
+   spf[i]=static_cast<unsigned>(i);
+   if(i<=n/i)for(uint64_t j=i*i;j<=n;j+=i)if(!spf[j])spf[j]=static_cast<unsigned>(i);
+  }
+ }
+ void factor(Factors& f,unsigned n,unsigned mul=1)const{while(n>1){unsigned p=spf[n],e=0;do{n/=p;++e;}while(n>1&&spf[n]==p);addFactor(f,p,e*mul);}}
+};
 static Factors sumFactors(const Factors&a,const Factors&b){Factors out;out.reserve(a.size()+b.size());size_t i=0,j=0;while(i<a.size()||j<b.size()){if(j==b.size()||(i<a.size()&&a[i].p<b[j].p))out.push_back(a[i++]);else if(i==a.size()||b[j].p<a[i].p)out.push_back(b[j++]);else{out.push_back({a[i].p,a[i].e+b[j].e});++i;++j;}}return out;}
 static Factors intersectRemove(Factors&a,Factors&b){Factors g;size_t i=0,j=0;while(i<a.size()&&j<b.size()){if(a[i].p<b[j].p)++i;else if(b[j].p<a[i].p)++j;else{auto e=min(a[i].e,b[j].e);g.push_back({a[i].p,e});a[i++].e-=e;b[j++].e-=e;}}auto zero=[](Factor x){return x.e==0;};a.erase(remove_if(a.begin(),a.end(),zero),a.end());b.erase(remove_if(b.begin(),b.end(),zero),b.end());return g;}
 static Z product(const Factors& f,size_t a,size_t b){if(a==b)return 1;if(b-a==1){Z v;mpz_ui_pow_ui(v.get_mpz_t(),f[a].p,f[a].e);return v;}auto m=a+(b-a)/2;return product(f,a,m)*product(f,m,b);}
