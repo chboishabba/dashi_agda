@@ -3620,3 +3620,26 @@ certified floor/hash comparison. Old four-mode matched schedule
 continues literal byte comparisons. Stress and refusal controls
 extended; no new physical acceptance or speed claim. No CI/kernel.
 No assumption of universal network decidability or normality.
+
+
+### COMP6m — immutable multi-depth proof bundles / resumable throughput (SOURCE ONLY)
+
+Reuse existing adapter, independent compact reader and deepest-prefix
+coarsening. New paper9_gmp_proof_bundle.py stages producer receipt/trace
+and verified shallow prefixes privately; manifest binds all bytes,
+output hash, mode and depths, explicitly kernel_checked=false. Fsync
+files and stage directory, publish as one content-addressed directory
+rename then fsync parent. Existing valid nonempty bundles cannot be
+replaced by POSIX rename; identical concurrent result is verified by
+manifest/digests. Private abandoned stages may need cleanup after
+process kill; no guarantee on non-POSIX/network FS. Legacy direct
+receipt/trace paths remain unchanged. Verification is not native
+kernel acceptance. No speed claim. Added source-only companion
+check_paper9_proof_throughput.py: 5 modes, 4 default depths, 3 reps
++ 4 guard/series stress jobs; exact source/environment fingerprint,
+known output hashes, shared shallow 0/16/deep, per-job atomic
+checkpoint, bounded subprocess and progress/rate/ETA. Producer RSS
+separate from verifier, production/replay/publication/total time
+separate, no comparison with digit-only wall. Add literal child
+positivity to reducedMerge and compile-time series-short stress knob
+(default schedule unchanged). No CI/native/GMP execution performed.

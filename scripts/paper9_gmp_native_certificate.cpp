@@ -41,6 +41,7 @@ static void writeFactor(std::ostream& out,const Z& g) {
  out.write(reinterpret_cast<const char*>(buf.data()),count);
 }
 static Triple reducedMerge(Triple l,Triple r,unsigned width,unsigned threshold,std::ostream& out) {
+  require(l.q>0&&r.q>0,"nonpositive child denominator");
   Z g=1;
   if(width>=threshold){
    mpz_gcd(g.get_mpz_t(),l.p.get_mpz_t(),r.q.get_mpz_t());
@@ -227,6 +228,9 @@ int main(int argc,char** argv) {
   else requested.push_back(parseDepth(argv[1]));
   unsigned digits=*std::max_element(requested.begin(),requested.end()),n=digits/14+2;
   auto started=Clock::now();unsigned attempts=0;
+#ifdef PAPER9_TEST_SERIES_SHORT
+  n=n>static_cast<unsigned>(PAPER9_TEST_SERIES_SHORT)+2?n-PAPER9_TEST_SERIES_SHORT:2;
+#endif
   // Compile-time stress knobs are used only by the local acceptance test.
   // The ordinary production precision schedule is unchanged.
 #ifdef PAPER9_TEST_GUARD_BITS

@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Resumable proof-throughput campaign, separate from digit-only Pareto.
+Each producer + replay runs in a bounded subprocess; no CI, no kernel claim.
+"""
+import argparse, json, platform, statistics, subprocess, tempfile
+from pathlib import Path
+from time import monotonic
+from check_pi_p0_existing_candidate_campaign import fingerprint, capture, FLAGS, LINK, ROOT
+from check_pi_p0_checkpointed import save
+from check_pi_p0_cost_fibre_pareto import EXPECTED
+from paper9_gmp_proof_bundle import MODES, verify
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--checkpoint",type=Path,required=True)
+    p.add_argument("--bundles",type=Path,required=True)
+    p.add_argument("--digits",type=int,nargs="+",default=[10000,100000,500000,1000000])
+    p.add_argument("--reps",type=int,default=3)
+    p.add_argument("--budget",type=float,default=82)
+    p.add_argument("--retry-failed",action="store_true")
+    a=p.parse_args()
+    if not(0<a.budget<=85 and a.reps in (1,3,5)) or len(set(a.digits))!=len(a.digits) or any(d not in EXPECTED for d in a.digits):
+        p.error("unsupported campaign configuration")
+    start=monotonic(); scripts=ROOT/"scripts"
+    names=list(MODES)
+    deps=["paper9_gmp_native_certificate.cpp","paper9_gmp_proof_bundle.py",
+        "paper9_native_receipt_to_agda.py","check_paper9_gmp_certificate_receipt.py",
+        "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
+        "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",
+        "check_pi_p0_consolidated_acceptance.py",Path(__file__).name]
+    header=dict(schema="paper9-proof-throughput-v1",manifest=fingerprint([scripts/n for n in deps]),
+        host=dict(system=platform.platform(),machine=platform.machine(),compiler=capture(["g++","--version"]),
+                  cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),"unknown"),
+                  gmp=capture(["pkg-config","--modversion","gmp"]),openssl=capture(["pkg-config","--modversion","openssl"])),
+        digits=a.digits,reps=a.reps,modes=names,bundles=str(a.bundles.resolve()),flags=FLAGS,link=LINK,kernel_checked=False)
+    state=json.loads(a.checkpoint.read_text()) if a.checkpoint.exists() else dict(header=header,jobs={})
+    if state["header"]!=header: raise ValueError("checkpoint mismatch")
+    jobs=[("normal",d,i,m) for d in a.digits for i in range(a.reps) for m in names[i%len(names):]+names[:i%len(names)]]
+    jobs += [(case,10000,0,m) for case in ("guard","series") for m in ("dag","adaptive")]
+    def key(j): return ":".join(map(str,j))
+    if set(state["jobs"])-{key(j) for j in jobs}: raise ValueError("unknown checkpoint job")
+    def run(args):
+        remaining=a.budget-(monotonic()-start)
+        if remaining<=0: raise subprocess.TimeoutExpired(args,0)
+        return subprocess.run(args,cwd=ROOT,check=True,capture_output=True,text=True,timeout=remaining)
+    def validate(j,r):
+        case,d,i,m=j
+        manifest=r["manifest"]
+        if manifest["output_sha"]!=EXPECTED[d] or manifest["mode"]!=m or max(manifest["depths"])!=d:
+            raise ValueError("wrong output/mode")
+        rows=[l for l in r["stdout"].splitlines() if l.startswith("TRACE_SUMMARY ")]
+        if len(rows)!=1: raise ValueError("trace counters")
+        counter=dict(t.split("=",1) for t in rows[0].split()[1:])
+        if case!="normal" and int(counter["attempts"])<2: raise ValueError("stress did not retry")
+        if m=="adaptive":
+            repair=[l for l in r["stdout"].splitlines() if l.startswith("REPAIR_SUMMARY ")]
+            if len(repair)!=1: raise ValueError("repair counters")
+            rr={k:int(v) for k,v in (t.split("=",1) for t in repair[0].split()[1:])}
+            if rr["root_repairs"]+rr["series_repairs"]!=int(counter["attempts"])-1 or int(counter["source_traversals"])!=1+rr["series_repairs"]: raise ValueError("repair accounting")
+            if case=="guard" and rr["root_repairs"]<1: raise ValueError("guard-only control")
+            if case=="series" and rr["series_repairs"]<1: raise ValueError("series extension control")
+        if verify(a.bundles/r["bundle"],replay=False)!=manifest: raise ValueError("persisted bundle mismatch")
+    for j in jobs:
+        row=state["jobs"].get(key(j))
+        if row and row["status"]=="pass": validate(j,row["row"])
+    done=0
+    with tempfile.TemporaryDirectory(prefix="paper9-proof-campaign-") as td:
+        binaries={}
+        for j in jobs:
+            k=key(j); case,d,i,m=j;old=state["jobs"].get(k)
+            if old and (old["status"]=="pass" or not a.retry_failed): continue
+            try:
+                if case not in binaries:
+                    exe=Path(td)/case
+                    extra={"normal":[],"guard":["-DPAPER9_TEST_GUARD_BITS=-32"],"series":["-DPAPER9_TEST_SERIES_SHORT=64"]}[case]
+                    run(["g++",*FLAGS,*extra,str(scripts/deps[0]),*LINK,"-o",str(exe)])
+                    binaries[case]=exe
+                remaining=a.budget-(monotonic()-start)
+                result=run(["python3",str(scripts/deps[1]),"--binary",str(binaries[case]),"--root",str(a.bundles.resolve()),
+                            "--depths","0","16",str(d),"--mode",m,"--timeout",str(max(0.01,remaining-1))])
+                row=json.loads(result.stdout);validate(j,row)
+                state["jobs"][k]=dict(status="pass",row=row)
+            except subprocess.TimeoutExpired:
+                print("TIMEOUT",k,"earlier receipts preserved",flush=True);break
+            except (subprocess.CalledProcessError,ValueError,KeyError,OSError) as e:
+                state["jobs"][k]=dict(status="fail",error=str(e),stderr=getattr(e,"stderr",None))
+            save(a.checkpoint,state);done+=1
+            left=len(jobs)-len(state["jobs"]);rate=done/max(monotonic()-start,1e-9)
+            print(state["jobs"][k]["status"].upper(),k,f"done={len(state['jobs'])}/{len(jobs)} rate={rate:.3f} jobs/s eta={left/rate:.1f}s",flush=True)
+    metrics=("produce_seconds","replay_seconds","publication_seconds","total_seconds","producer_peak_rss_kib","trace_bytes","receipt_bytes")
+    state["medians"]={}
+    for d in a.digits:
+        vals={}
+        for m in names:
+            rows=[state["jobs"].get(key(("normal",d,i,m))) for i in range(a.reps)]
+            if all(r and r["status"]=="pass" for r in rows):
+                vals[m]={f:statistics.median(r["row"][f] for r in rows) for f in metrics}
+        state["medians"][str(d)]=vals
+    save(a.checkpoint,state)
+    passed=sum(r["status"]=="pass" for r in state["jobs"].values())
+    print("COMPLETE" if passed==len(jobs) else "CHECKPOINT",f"pass={passed}/{len(jobs)}",flush=True)
+if __name__=="__main__":main()
