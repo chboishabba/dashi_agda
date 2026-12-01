@@ -119,6 +119,39 @@ def explicit_standard_root(z):
     return tuple(q // 3 for q in mv)
 
 
+
+def full_lattice_transport():
+    """Extend the original known-source E8 map from shell to full lattice."""
+    from sympy import Matrix, eye, diag, ZZ
+    from sympy.matrices.normalforms import hermite_normal_form
+    from sympy.polys.matrices import DomainMatrix
+    E = eye(8)
+    generators = []
+    # Kernel of the four residue maps (a,b) -> a+b mod 3.
+    for i in range(4):
+        generators.extend([E[:,2*i]-E[:,2*i+1], 3*E[:,2*i]])
+    # Lift the actual two tetracode generators.
+    for code in (G1,G2):
+        generators.append(Matrix([v for x in code for v in (x,0)]))
+    H = hermite_normal_form(Matrix.hstack(*generators))
+    assert H.det() == 9
+    W = Matrix(M)*H/3  # doubled standard coordinates
+    assert all(x.is_Integer for x in W)
+    W = DomainMatrix.from_Matrix(W).convert_to(ZZ).to_Matrix()
+    # Twice D8 plus the all-ones doubled half-shift.
+    target = Matrix.hstack(*[2*(E[:,i]-E[:,7]) for i in range(7)],
+                           4*E[:,7], Matrix([1]*8))
+    K = hermite_normal_form(target)
+    assert abs(W.det()) == 256 and hermite_normal_form(W) == K
+    U, V = K.inv()*W, W.inv()*K
+    assert all(x.is_Integer for x in U) and all(x.is_Integer for x in V)
+    assert U*V == E and V*U == E
+    assert Matrix(M).T*Matrix(M) == 12*diag(*[Matrix([[2,-1],[-1,2]])]*4)
+    assert U.T*(K.T*K/4)*U == W.T*W/4
+    assert (W.T*W/4).det() == 1
+    print("full E8 lattice transport = HNF equality, integer inverse maps, Gram congruence")
+    print("source index = 9, doubled covolume = 256, actual Gram determinant = 1")
+
 def main():
     code = tetracode()
     assert len(code) == 9
@@ -151,6 +184,7 @@ def main():
     print("standard E8 roots        = 240 = 112 + 128")
     print("explicit M/6 map         = bijection onto standard E8")
     print("Eisenstein Gram spectrum = {+6:1,+3:56,0:126,-3:56,-6:1}")
+    full_lattice_transport()
     print("RUN_TERMINAL COMPLETE")
 
 
