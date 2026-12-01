@@ -2386,3 +2386,23 @@ root repair and valuation DAG reuse unchanged. Two extra stress jobs,
 ordinary valuation DAG adaptive receipt/trace bytes required even
 under stress; trace summary literal mode checked. New native code
 source-written only, no performance assertion, no CI/kernel run.
+
+
+### Whole-system re-audit closure cut (1 December)
+
+See Paper9WholeSystemClosure20261201.md for endpoint-backward dependency
+ledger and source-vs-acceptance gates. Correct stale phase gap: actual
+BishopOriginalMachinCayleyEndpointExact.originalFive/original239/
+originalQuarterEquality/originalFirstZero already source-written.
+New BishopPiNivenOriginalPhaseExact instantiates concrete source
+phase and quantitative sine lower x/3. New BishopPiNivenFiniteCoefficientExact
+constructs scaled Niven coefficients and finite-support recurrence
+for F''+F=f; remaining native finite evaluation/mesh/inequality
+and explicit signed gap transport not claimed solved. New factorial
+HornerSourceWeldExact reuses original sign, binomial factorial
+identity and fracAddEdge to write original-prefix equality.
+New modular factorial/peeled diagnostic 4557 exact checks, 2415
+modular checks, 414 corrupt odd units rejected, 50 corner pairs.
+Real-order quadratic residual is distinct from low-radix residue;
+normality requires an actual asymptotic source estimate. No CI,
+kernel or physical benchmark this cut. Preserve prior donor receipts.

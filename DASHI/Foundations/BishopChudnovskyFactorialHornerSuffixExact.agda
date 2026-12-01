@@ -9,6 +9,7 @@ open import Agda.Builtin.Nat using (Nat; zero; suc)
 import Data.Nat.Base as N
 import Data.Nat.Properties as NP
 import Data.Nat.Combinatorics as Comb
+import DASHI.Foundations.BishopChudnovskyFactorialSourceExact as F
 open import Data.Integer.Base using (ℤ; +_; _+_; _*_; -_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
@@ -28,8 +29,7 @@ multinomial i =
   (((3 N.* i) Comb.C i) N.* ((2 N.* i) Comb.C i))
 
 sign : Nat → ℤ
-sign zero = + 1
-sign (suc i) = - sign i
+sign = F.sign
 
 term : Nat → ℤ
 term i = sign i * (+ multinomial i) *
