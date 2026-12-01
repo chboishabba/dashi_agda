@@ -23,259 +23,266 @@ import DASHI.ComputerScience.HyperfabricBalancedCounterExact as B
 import DASHI.ComputerScience.HyperfabricUniversalHistoryExact as C
 import DASHI.Foundations.PrimorialFactorAddressConcrete as Pow
 
-module N = I.Numeric A.controlPrime
+module ForAtlas (atlas : A.CertifiedControlAtlas) where
+  open A.CertifiedControlAtlas atlas
 
-prime3 : P.Prime 3
-prime3 = from-yes (P.prime? 3)
+  module N = I.Numeric controlPrime
 
-record Code : Set where
-  constructor code
-  field
-    address : Nat
-    ph : F.Phase
-    ea eb : Nat
-open Code public
+  prime3 : P.Prime 3
+  prime3 = from-yes (P.prime? 3)
 
-tag : Code → Nat
-tag c = A.controlPrime (address c) (ph c)
+  record Code : Set where
+    constructor code
+    field
+      address : Nat
+      ph : F.Phase
+      ea eb : Nat
+  open Code public
 
-rawCode : F.State → Code
-rawCode s = code (F.pc s) (F.phase s) (B.decode (F.a s)) (B.decode (F.b s))
+  tag : Code → Nat
+  tag c = controlPrime (address c) (ph c)
 
-numCode : F.Rule → Code
-numCode r = code (F.targetPC r) (F.targetPhase r)
-  (F.growACount (F.effect r)) (F.growBCount (F.effect r))
+  rawCode : F.State → Code
+  rawCode s = code (F.pc s) (F.phase s) (B.decode (F.a s)) (B.decode (F.b s))
 
-denCode : F.Rule → Code
-denCode r = code (F.sourcePC r) (F.sourcePhase r)
-  (F.takeACount (F.effect r)) (F.takeBCount (F.effect r))
+  numCode : F.Rule → Code
+  numCode r = code (F.targetPC r) (F.targetPhase r)
+    (F.growACount (F.effect r)) (F.growBCount (F.effect r))
 
-value : Code → Nat
-value c = tag c * (Pow.pow 2 (ea c) * Pow.pow 3 (eb c))
+  denCode : F.Rule → Code
+  denCode r = code (F.sourcePC r) (F.sourcePhase r)
+    (F.takeACount (F.effect r)) (F.takeBCount (F.effect r))
 
-factors : Code → List Nat
-factors c = tag c ∷ V.append (V.repeat 2 (ea c)) (V.repeat 3 (eb c))
+  value : Code → Nat
+  value c = tag c * (Pow.pow 2 (ea c) * Pow.pow 3 (eb c))
 
-certified : (c : Code) → All.All P.Prime (factors c)
-certified c = All._∷_ (A.controlIsPrime (address c) (ph c))
-  (V.allAppend (V.allRepeat 2 (ea c) P.prime[2]) (V.allRepeat 3 (eb c) prime3))
+  factors : Code → List Nat
+  factors c = tag c ∷ V.append (V.repeat 2 (ea c)) (V.repeat 3 (eb c))
 
-repeatProduct : (p n : Nat) → Prod.product (V.repeat p n) ≡ Pow.pow p n
-repeatProduct p zero = refl
-repeatProduct p (suc n) rewrite repeatProduct p n = refl
+  certified : (c : Code) → All.All P.Prime (factors c)
+  certified c = All._∷_ (controlIsPrime (address c) (ph c))
+    (V.allAppend (V.allRepeat 2 (ea c) P.prime[2]) (V.allRepeat 3 (eb c) prime3))
 
-valueExact : (c : Code) → Prod.product (factors c) ≡ value c
-valueExact c = cong (tag c *_)
-  (trans (V.productAppend (V.repeat 2 (ea c)) (V.repeat 3 (eb c)))
-    (cong₂ _*_ (repeatProduct 2 (ea c)) (repeatProduct 3 (eb c))))
+  repeatProduct : (p n : Nat) → Prod.product (V.repeat p n) ≡ Pow.pow p n
+  repeatProduct p zero = refl
+  repeatProduct p (suc n) rewrite repeatProduct p n = refl
 
-valueNonzero : (c : Code) → value c ≡ zero → ⊥
-valueNonzero c eq = V.productNonzero (factors c) (certified c) (trans (valueExact c) eq)
+  valueExact : (c : Code) → Prod.product (factors c) ≡ value c
+  valueExact c = cong (tag c *_)
+    (trans (V.productAppend (V.repeat 2 (ea c)) (V.repeat 3 (eb c)))
+      (cong₂ _*_ (repeatProduct 2 (ea c)) (repeatProduct 3 (eb c))))
 
-valuePositive : (c : Code) → 0 < value c
-valuePositive c = >-nonZero⁻¹ (value c) {{≢-nonZero (valueNonzero c)}}
+  valueNonzero : (c : Code) → value c ≡ zero → ⊥
+  valueNonzero c eq = V.productNonzero (factors c) (certified c) (trans (valueExact c) eq)
 
-notTwo : (c : Code) → 2 ≡ tag c → ⊥
-notTwo c = <⇒≢ (<-trans (n<1+n 2) (A.controlAboveThree (address c) (ph c)))
+  valuePositive : (c : Code) → 0 < value c
+  valuePositive c = >-nonZero⁻¹ (value c) {{≢-nonZero (valueNonzero c)}}
 
-notThree : (c : Code) → 3 ≡ tag c → ⊥
-notThree c = <⇒≢ (A.controlAboveThree (address c) (ph c))
+  notTwo : (c : Code) → 2 ≡ tag c → ⊥
+  notTwo c = <⇒≢ (<-trans (n<1+n 2) (controlAboveThree (address c) (ph c)))
 
-countA : (c : Code) → V.count 2 (factors c) ≡ ea c
-countA c rewrite V.markApart 2 (tag c) (notTwo c)
-  | V.countAppend 2 (V.repeat 2 (ea c)) (V.repeat 3 (eb c))
-  | V.countRepeatSelf 2 (ea c) | V.countRepeatApart 2 3 (eb c) (λ ())
-  | +-identityʳ (ea c) = refl
+  notThree : (c : Code) → 3 ≡ tag c → ⊥
+  notThree c = <⇒≢ (controlAboveThree (address c) (ph c))
 
-countB : (c : Code) → V.count 3 (factors c) ≡ eb c
-countB c rewrite V.markApart 3 (tag c) (notThree c)
-  | V.countAppend 3 (V.repeat 2 (ea c)) (V.repeat 3 (eb c))
-  | V.countRepeatApart 3 2 (ea c) (λ ()) | V.countRepeatSelf 3 (eb c) = refl
+  countA : (c : Code) → V.count 2 (factors c) ≡ ea c
+  countA c rewrite V.markApart 2 (tag c) (notTwo c)
+    | V.countAppend 2 (V.repeat 2 (ea c)) (V.repeat 3 (eb c))
+    | V.countRepeatSelf 2 (ea c) | V.countRepeatApart 2 3 (eb c) (λ ())
+    | +-identityʳ (ea c) = refl
 
-countTag : (p c : Code) → V.count (tag p) (factors c) ≡ V.mark (tag p) (tag c)
-countTag p c rewrite V.countAppend (tag p) (V.repeat 2 (ea c)) (V.repeat 3 (eb c))
-  | V.countRepeatApart (tag p) 2 (ea c) (λ eq → notTwo p (sym eq))
-  | V.countRepeatApart (tag p) 3 (eb c) (λ eq → notThree p (sym eq))
-  | +-identityʳ (V.mark (tag p) (tag c)) = refl
+  countB : (c : Code) → V.count 3 (factors c) ≡ eb c
+  countB c rewrite V.markApart 3 (tag c) (notThree c)
+    | V.countAppend 3 (V.repeat 2 (ea c)) (V.repeat 3 (eb c))
+    | V.countRepeatApart 3 2 (ea c) (λ ()) | V.countRepeatSelf 3 (eb c) = refl
 
-equalCount : (p : Nat) (x y : Code) → value x ≡ value y →
-  V.count p (factors x) ≡ V.count p (factors y)
-equalCount p x y eq = V.sameProductCount p (factors x) (factors y)
-  (certified x) (certified y)
-  (trans (valueExact x) (trans eq (sym (valueExact y))))
+  countTag : (p c : Code) → V.count (tag p) (factors c) ≡ V.mark (tag p) (tag c)
+  countTag p c rewrite V.countAppend (tag p) (V.repeat 2 (ea c)) (V.repeat 3 (eb c))
+    | V.countRepeatApart (tag p) 2 (ea c) (λ eq → notTwo p (sym eq))
+    | V.countRepeatApart (tag p) 3 (eb c) (λ eq → notThree p (sym eq))
+    | +-identityʳ (V.mark (tag p) (tag c)) = refl
 
-equalA : (x y : Code) → value x ≡ value y → ea x ≡ ea y
-equalA x y eq = trans (sym (countA x)) (trans (equalCount 2 x y eq) (countA y))
+  equalCount : (p : Nat) (x y : Code) → value x ≡ value y →
+    V.count p (factors x) ≡ V.count p (factors y)
+  equalCount p x y eq = V.sameProductCount p (factors x) (factors y)
+    (certified x) (certified y)
+    (trans (valueExact x) (trans eq (sym (valueExact y))))
 
-equalB : (x y : Code) → value x ≡ value y → eb x ≡ eb y
-equalB x y eq = trans (sym (countB x)) (trans (equalCount 3 x y eq) (countB y))
+  equalA : (x y : Code) → value x ≡ value y → ea x ≡ ea y
+  equalA x y eq = trans (sym (countA x)) (trans (equalCount 2 x y eq) (countA y))
 
-equalTag : (x y : Code) → value x ≡ value y → tag x ≡ tag y
-equalTag x y eq = V.markPositive (tag x) (tag y)
-  (subst (1 ≤_) markOne ≤-refl)
-  where
-  markOne : 1 ≡ V.mark (tag x) (tag y)
-  markOne = trans (sym (V.markSelf (tag x)))
-    (trans (sym (countTag x x)) (trans (equalCount (tag x) x y eq) (countTag x y)))
+  equalB : (x y : Code) → value x ≡ value y → eb x ≡ eb y
+  equalB x y eq = trans (sym (countB x)) (trans (equalCount 3 x y eq) (countB y))
 
-stateInjective : (s t : F.State) → N.raw s ≡ N.raw t → s ≡ t
-stateInjective s@(F.state q ph a b) t@(F.state k kh x y) eq
-  with A.controlInjective q k ph kh (equalTag (rawCode s) (rawCode t) eq)
-... | refl , refl
-  rewrite B.decodeInjective a x (equalA (rawCode s) (rawCode t) eq)
-        | B.decodeInjective b y (equalB (rawCode s) (rawCode t) eq) = refl
+  equalTag : (x y : Code) → value x ≡ value y → tag x ≡ tag y
+  equalTag x y eq = V.markPositive (tag x) (tag y)
+    (subst (1 ≤_) markOne ≤-refl)
+    where
+    markOne : 1 ≡ V.mark (tag x) (tag y)
+    markOne = trans (sym (V.markSelf (tag x)))
+      (trans (sym (countTag x x)) (trans (equalCount (tag x) x y eq) (countTag x y)))
 
--- One denominator's prime multiplicities cannot exceed those of the
--- literal numerator product. The quotient factors are the residual.
-dividesCounts : (p : Nat) (d x y : Code) → value d ∣ (value x * value y) →
-  V.count p (factors d) ≤ V.count p (factors x) + V.count p (factors y)
-dividesCounts p d x y div =
-  subst (V.count p (factors d) ≤_) (V.countAppend p (factors x) (factors y))
-    (V.dividesCount p (factors d) (V.append (factors x) (factors y))
-      (certified d) (V.allAppend (certified x) (certified y)) listDiv)
-  where
-  targetProduct : Prod.product (V.append (factors x) (factors y)) ≡ value x * value y
-  targetProduct = trans (V.productAppend (factors x) (factors y))
-    (cong₂ _*_ (valueExact x) (valueExact y))
+  stateInjective : (s t : F.State) → N.raw s ≡ N.raw t → s ≡ t
+  stateInjective s@(F.state q ph a b) t@(F.state k kh x y) eq
+    with controlInjective q k ph kh (equalTag (rawCode s) (rawCode t) eq)
+  ... | refl , refl
+    rewrite B.decodeInjective a x (equalA (rawCode s) (rawCode t) eq)
+          | B.decodeInjective b y (equalB (rawCode s) (rawCode t) eq) = refl
 
-  listDiv : Prod.product (factors d) ∣ Prod.product (V.append (factors x) (factors y))
-  listDiv = subst (Prod.product (factors d) ∣_) (sym targetProduct)
-    (subst (_∣ (value x * value y)) (sym (valueExact d)) div)
+  -- One denominator's prime multiplicities cannot exceed those of the
+  -- literal numerator product. The quotient factors are the residual.
+  dividesCounts : (p : Nat) (d x y : Code) → value d ∣ (value x * value y) →
+    V.count p (factors d) ≤ V.count p (factors x) + V.count p (factors y)
+  dividesCounts p d x y div =
+    subst (V.count p (factors d) ≤_) (V.countAppend p (factors x) (factors y))
+      (V.dividesCount p (factors d) (V.append (factors x) (factors y))
+        (certified d) (V.allAppend (certified x) (certified y)) listDiv)
+    where
+    targetProduct : Prod.product (V.append (factors x) (factors y)) ≡ value x * value y
+    targetProduct = trans (V.productAppend (factors x) (factors y))
+      (cong₂ _*_ (valueExact x) (valueExact y))
 
-boundsA : (d x y : Code) → value d ∣ (value x * value y) → ea d ≤ ea x + ea y
-boundsA d x y div = subst (ea d ≤_) (cong₂ _+_ (countA x) (countA y))
-  (subst (_≤ (V.count 2 (factors x) + V.count 2 (factors y))) (countA d)
-    (dividesCounts 2 d x y div))
+    listDiv : Prod.product (factors d) ∣ Prod.product (V.append (factors x) (factors y))
+    listDiv = subst (Prod.product (factors d) ∣_) (sym targetProduct)
+      (subst (_∣ (value x * value y)) (sym (valueExact d)) div)
 
-boundsB : (d x y : Code) → value d ∣ (value x * value y) → eb d ≤ eb x + eb y
-boundsB d x y div = subst (eb d ≤_) (cong₂ _+_ (countB x) (countB y))
-  (subst (_≤ (V.count 3 (factors x) + V.count 3 (factors y))) (countB d)
-    (dividesCounts 3 d x y div))
+  boundsA : (d x y : Code) → value d ∣ (value x * value y) → ea d ≤ ea x + ea y
+  boundsA d x y div = subst (ea d ≤_) (cong₂ _+_ (countA x) (countA y))
+    (subst (_≤ (V.count 2 (factors x) + V.count 2 (factors y))) (countA d)
+      (dividesCounts 2 d x y div))
 
-noTagCancellation : (r : F.Rule) → F.DifferentPhase r → tag (denCode r) ≡ tag (numCode r) → ⊥
-noTagCancellation r different eq = different
-  (proj₂ (A.controlInjective (F.sourcePC r) (F.targetPC r) (F.sourcePhase r) (F.targetPhase r) eq))
+  boundsB : (d x y : Code) → value d ∣ (value x * value y) → eb d ≤ eb x + eb y
+  boundsB d x y div = subst (eb d ≤_) (cong₂ _+_ (countB x) (countB y))
+    (subst (_≤ (V.count 3 (factors x) + V.count 3 (factors y))) (countB d)
+      (dividesCounts 3 d x y div))
 
-activeTag : (s : F.State) (r : F.Rule) → F.DifferentPhase r →
-  I.den (N.emit r) ∣ (N.raw s * I.num (N.emit r)) →
-  tag (denCode r) ≡ tag (rawCode s)
-activeTag s r different div = V.markPositive (tag d) (tag x) bound
-  where
-  d = denCode r
-  x = rawCode s
-  y = numCode r
-  p = tag d
+  noTagCancellation : (r : F.Rule) → F.DifferentPhase r → tag (denCode r) ≡ tag (numCode r) → ⊥
+  noTagCancellation r different eq = different
+    (proj₂ (controlInjective (F.sourcePC r) (F.targetPC r) (F.sourcePhase r) (F.targetPhase r) eq))
 
-  lhs : V.count p (factors d) ≡ 1
-  lhs = trans (countTag d d) (V.markSelf p)
+  activeTag : (s : F.State) (r : F.Rule) → F.DifferentPhase r →
+    I.den (N.emit r) ∣ (N.raw s * I.num (N.emit r)) →
+    tag (denCode r) ≡ tag (rawCode s)
+  activeTag s r different div = V.markPositive (tag d) (tag x) bound
+    where
+    d = denCode r
+    x = rawCode s
+    y = numCode r
+    p = tag d
 
-  rhs : V.count p (factors x) + V.count p (factors y) ≡ V.mark p (tag x)
-  rhs = trans (cong₂ _+_ (countTag d x)
-    (trans (countTag d y) (V.markApart p (tag y) (noTagCancellation r different))))
-    (+-identityʳ (V.mark p (tag x)))
+    lhs : V.count p (factors d) ≡ 1
+    lhs = trans (countTag d d) (V.markSelf p)
 
-  bound : 1 ≤ V.mark p (tag x)
-  bound = subst (1 ≤_) rhs
-    (subst (_≤ (V.count p (factors x) + V.count p (factors y))) lhs
-      (dividesCounts p d x y div))
+    rhs : V.count p (factors x) + V.count p (factors y) ≡ V.mark p (tag x)
+    rhs = trans (cong₂ _+_ (countTag d x)
+      (trans (countTag d y) (V.markApart p (tag y) (noTagCancellation r different))))
+      (+-identityʳ (V.mark p (tag x)))
 
-guardFromBounds : (e : F.Effect) (s : F.State) →
-  F.takeACount e ≤ B.decode (F.a s) + F.growACount e →
-  F.takeBCount e ≤ B.decode (F.b s) + F.growBCount e →
-  F.guard e s ≡ true
-guardFromBounds F.keep s a b = refl
-guardFromBounds F.growA s a b = refl
-guardFromBounds F.growB s a b = refl
-guardFromBounds F.takeA (F.state q ph B.empty y) () b
-guardFromBounds F.takeA (F.state q ph (B.positive x) y) a b = refl
-guardFromBounds F.takeB (F.state q ph x B.empty) a ()
-guardFromBounds F.takeB (F.state q ph x (B.positive y)) a b = refl
+    bound : 1 ≤ V.mark p (tag x)
+    bound = subst (1 ≤_) rhs
+      (subst (_≤ (V.count p (factors x) + V.count p (factors y))) lhs
+        (dividesCounts p d x y div))
 
-phaseRefl : (ph : F.Phase) → F.phaseEq ph ph ≡ true
-phaseRefl F.boundary = refl
-phaseRefl F.first = refl
-phaseRefl F.second = refl
+  guardFromBounds : (e : F.Effect) (s : F.State) →
+    F.takeACount e ≤ B.decode (F.a s) + F.growACount e →
+    F.takeBCount e ≤ B.decode (F.b s) + F.growBCount e →
+    F.guard e s ≡ true
+  guardFromBounds F.keep s a b = refl
+  guardFromBounds F.growA s a b = refl
+  guardFromBounds F.growB s a b = refl
+  guardFromBounds F.takeA (F.state q ph B.empty y) () b
+  guardFromBounds F.takeA (F.state q ph (B.positive x) y) a b = refl
+  guardFromBounds F.takeB (F.state q ph x B.empty) a ()
+  guardFromBounds F.takeB (F.state q ph x (B.positive y)) a b = refl
 
-enableFromParts : (s : F.State) (r : F.Rule) →
-  F.pc s ≡ F.sourcePC r → F.phase s ≡ F.sourcePhase r →
-  F.guard (F.effect r) s ≡ true → F.Applies s r
-enableFromParts s r pcEq phEq g
-  rewrite pcEq | phEq | F.natRefl (F.sourcePC r) | phaseRefl (F.sourcePhase r) | g = refl
+  phaseRefl : (ph : F.Phase) → F.phaseEq ph ph ≡ true
+  phaseRefl F.boundary = refl
+  phaseRefl F.first = refl
+  phaseRefl F.second = refl
 
-dividesGuard : (s : F.State) (r : F.Rule) → F.DifferentPhase r →
-  I.den (N.emit r) ∣ (N.raw s * I.num (N.emit r)) → F.Applies s r
-dividesGuard s r different div =
-  enableFromParts s r (proj₁ pairEq) (proj₂ pairEq)
-    (guardFromBounds (F.effect r) s
-      (boundsA (denCode r) (rawCode s) (numCode r) div)
-      (boundsB (denCode r) (rawCode s) (numCode r) div))
-  where
-  pairEq = A.controlInjective (F.pc s) (F.sourcePC r) (F.phase s) (F.sourcePhase r)
-    (sym (activeTag s r different div))
+  enableFromParts : (s : F.State) (r : F.Rule) →
+    F.pc s ≡ F.sourcePC r → F.phase s ≡ F.sourcePhase r →
+    F.guard (F.effect r) s ≡ true → F.Applies s r
+  enableFromParts s r pcEq phEq g
+    rewrite pcEq | phEq | F.natRefl (F.sourcePC r) | phaseRefl (F.sourcePhase r) | g = refl
 
--- Group multiplication by control, 2-adic and 3-adic lanes; this is
--- ordinary commutative semiring rearrangement, not an oracle.
-groupProduct : (q r a b c d : Nat) →
-  (q * (a * b)) * (r * (c * d)) ≡ (q * r) * ((a * c) * (b * d))
-groupProduct = solve 6 (λ q r a b c d →
-  (q :* (a :* b)) :* (r :* (c :* d)) := (q :* r) :* ((a :* c) :* (b :* d))) refl
+  dividesGuard : (s : F.State) (r : F.Rule) → F.DifferentPhase r →
+    I.den (N.emit r) ∣ (N.raw s * I.num (N.emit r)) → F.Applies s r
+  dividesGuard s r different div =
+    enableFromParts s r (proj₁ pairEq) (proj₂ pairEq)
+      (guardFromBounds (F.effect r) s
+        (boundsA (denCode r) (rawCode s) (numCode r) div)
+        (boundsB (denCode r) (rawCode s) (numCode r) div))
+    where
+    pairEq = controlInjective (F.pc s) (F.sourcePC r) (F.phase s) (F.sourcePhase r)
+      (sym (activeTag s r different div))
 
-powAdd : (p a b : Nat) → Pow.pow p (a + b) ≡ Pow.pow p a * Pow.pow p b
-powAdd p zero b = sym (*-identityˡ (Pow.pow p b))
-powAdd p (suc a) b rewrite powAdd p a b | *-assoc p (Pow.pow p a) (Pow.pow p b) = refl
+  -- Group multiplication by control, 2-adic and 3-adic lanes; this is
+  -- ordinary commutative semiring rearrangement, not an oracle.
+  groupProduct : (q r a b c d : Nat) →
+    (q * (a * b)) * (r * (c * d)) ≡ (q * r) * ((a * c) * (b * d))
+  groupProduct = solve 6 (λ q r a b c d →
+    (q :* (a :* b)) :* (r :* (c :* d)) := (q :* r) :* ((a :* c) :* (b :* d))) refl
 
-combineValue : (x y : Code) → value x * value y ≡
-  (tag x * tag y) * (Pow.pow 2 (ea x + ea y) * Pow.pow 3 (eb x + eb y))
-combineValue x y = trans
-  (groupProduct (tag x) (tag y) (Pow.pow 2 (ea x)) (Pow.pow 3 (eb x))
-    (Pow.pow 2 (ea y)) (Pow.pow 3 (eb y)))
-  (cong ((tag x * tag y) *_) (cong₂ _*_ (sym (powAdd 2 (ea x) (ea y)))
-    (sym (powAdd 3 (eb x) (eb y)))))
+  powAdd : (p a b : Nat) → Pow.pow p (a + b) ≡ Pow.pow p a * Pow.pow p b
+  powAdd p zero b = sym (*-identityˡ (Pow.pow p b))
+  powAdd p (suc a) b rewrite powAdd p a b | *-assoc p (Pow.pow p a) (Pow.pow p b) = refl
 
-tagBalance : (s : F.State) (r : F.Rule) → F.Applies s r →
-  tag (rawCode s) * tag (numCode r) ≡ tag (rawCode (F.apply s r)) * tag (denCode r)
-tagBalance s r yes rewrite F.sourcePCExact s r yes | F.sourcePhaseExact s r yes =
-  *-comm (tag (denCode r)) (tag (numCode r))
+  combineValue : (x y : Code) → value x * value y ≡
+    (tag x * tag y) * (Pow.pow 2 (ea x + ea y) * Pow.pow 3 (eb x + eb y))
+  combineValue x y = trans
+    (groupProduct (tag x) (tag y) (Pow.pow 2 (ea x)) (Pow.pow 3 (eb x))
+      (Pow.pow 2 (ea y)) (Pow.pow 3 (eb y)))
+    (cong ((tag x * tag y) *_) (cong₂ _*_ (sym (powAdd 2 (ea x) (ea y)))
+      (sym (powAdd 3 (eb x) (eb y)))))
 
-productBalance : (s : F.State) (r : F.Rule) → F.Applies s r →
-  N.raw s * I.num (N.emit r) ≡ N.raw (F.apply s r) * I.den (N.emit r)
-productBalance s r yes =
-  trans (combineValue (rawCode s) (numCode r))
-    (trans (cong₂ _*_ (tagBalance s r yes)
-      (cong₂ _*_ (cong (Pow.pow 2) (sym (F.balanceA (F.effect r) s (F.guardExact s r yes))))
-        (cong (Pow.pow 3) (sym (F.balanceB (F.effect r) s (F.guardExact s r yes))))))
-      (sym (combineValue (rawCode (F.apply s r)) (denCode r))))
+  tagBalance : (s : F.State) (r : F.Rule) → F.Applies s r →
+    tag (rawCode s) * tag (numCode r) ≡ tag (rawCode (F.apply s r)) * tag (denCode r)
+  tagBalance s r yes rewrite F.sourcePCExact s r yes | F.sourcePhaseExact s r yes =
+    *-comm (tag (denCode r)) (tag (numCode r))
 
-guardDivides : (s : F.State) (r : F.Rule) → F.Applies s r →
-  I.den (N.emit r) ∣ (N.raw s * I.num (N.emit r))
-guardDivides s r yes = divides (N.raw (F.apply s r)) (productBalance s r yes)
+  productBalance : (s : F.State) (r : F.Rule) → F.Applies s r →
+    N.raw s * I.num (N.emit r) ≡ N.raw (F.apply s r) * I.den (N.emit r)
+  productBalance s r yes =
+    trans (combineValue (rawCode s) (numCode r))
+      (trans (cong₂ _*_ (tagBalance s r yes)
+        (cong₂ _*_ (cong (Pow.pow 2) (sym (F.balanceA (F.effect r) s (F.guardExact s r yes))))
+          (cong (Pow.pow 3) (sym (F.balanceB (F.effect r) s (F.guardExact s r yes))))))
+        (sym (combineValue (rawCode (F.apply s r)) (denCode r))))
 
-quotientCorrect : (s : F.State) (r : F.Rule) → F.DifferentPhase r →
-  (div : I.den (N.emit r) ∣ (N.raw s * I.num (N.emit r))) →
-  _∣_.quotient div ≡ N.raw (F.apply s r)
-quotientCorrect s r different div =
-  *-cancelˡ-≡ (_∣_.quotient div) (N.raw (F.apply s r)) (I.den (N.emit r))
-    {{≢-nonZero (valueNonzero (denCode r))}}
-    (trans (sym (m∣n⇒n≡m*quotient div))
-      (trans (productBalance s r (dividesGuard s r different div))
-        (*-comm (N.raw (F.apply s r)) (I.den (N.emit r)))))
+  guardDivides : (s : F.State) (r : F.Rule) → F.Applies s r →
+    I.den (N.emit r) ∣ (N.raw s * I.num (N.emit r))
+  guardDivides s r yes = divides (N.raw (F.apply s r)) (productBalance s r yes)
 
-memberDifferent : ∀ {r rs} → F.AllDifferent rs → N.In r rs → F.DifferentPhase r
-memberDifferent (head , tail) N.here = head
-memberDifferent (head , tail) (N.there ix) = memberDifferent tail ix
+  quotientCorrect : (s : F.State) (r : F.Rule) → F.DifferentPhase r →
+    (div : I.den (N.emit r) ∣ (N.raw s * I.num (N.emit r))) →
+    _∣_.quotient div ≡ N.raw (F.apply s r)
+  quotientCorrect s r different div =
+    *-cancelˡ-≡ (_∣_.quotient div) (N.raw (F.apply s r)) (I.den (N.emit r))
+      {{≢-nonZero (valueNonzero (denCode r))}}
+      (trans (sym (m∣n⇒n≡m*quotient div))
+        (trans (productBalance s r (dividesGuard s r different div))
+          (*-comm (N.raw (F.apply s r)) (I.den (N.emit r)))))
 
--- The actual prior arithmetic interface, populated for every compiler
--- output. The dependency on different phase is paid by allCompiledDifferent.
-canonicalPrimeArithmetic : (p : C.Program) → N.PrimeArithmetic (F.compile p)
-canonicalPrimeArithmetic p = record
-  { positiveRaw = λ s → valuePositive (rawCode s)
-  ; distinctControl = A.controlInjective
-  ; rawInjective = stateInjective
-  ; guardToDivides = λ s r ix yes → guardDivides s r yes
-  ; dividesToGuard = λ s r ix div → dividesGuard s r
-      (memberDifferent (F.allCompiledDifferent zero p) ix) div
-  ; quotientExact = λ s r ix div → quotientCorrect s r
-      (memberDifferent (F.allCompiledDifferent zero p) ix) div
-  }
+  memberDifferent : ∀ {r rs} → F.AllDifferent rs → N.In r rs → F.DifferentPhase r
+  memberDifferent (head , tail) N.here = head
+  memberDifferent (head , tail) (N.there ix) = memberDifferent tail ix
 
-module Whole (p : C.Program) = N.Whole p (canonicalPrimeArithmetic p)
+  -- The actual prior arithmetic interface, populated for every compiler
+  -- output. The dependency on different phase is paid by allCompiledDifferent.
+  canonicalPrimeArithmetic : (p : C.Program) → N.PrimeArithmetic (F.compile p)
+  canonicalPrimeArithmetic p = record
+    { positiveRaw = λ s → valuePositive (rawCode s)
+    ; distinctControl = controlInjective
+    ; rawInjective = stateInjective
+    ; guardToDivides = λ s r ix yes → guardDivides s r yes
+    ; dividesToGuard = λ s r ix div → dividesGuard s r
+        (memberDifferent (F.allCompiledDifferent zero p) ix) div
+    ; quotientExact = λ s r ix div → quotientCorrect s r
+        (memberDifferent (F.allCompiledDifferent zero p) ix) div
+    }
+
+  module Whole (p : C.Program) = N.Whole p (canonicalPrimeArithmetic p)
+
+
+module Canonical = ForAtlas A.canonicalControlAtlas
+open Canonical public
