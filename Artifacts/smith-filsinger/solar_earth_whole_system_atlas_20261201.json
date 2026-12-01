@@ -1,5 +1,5 @@
 {
-  "status": "CAUSAL_MESH_REVERSE_MATERIAL_AND_TRANSPORT_SOURCE_WRITTEN",
+  "status": "WHOLE_HISTORY_INVERSE_DRIVEN_CHARGE_FLOW_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "finite time-domain Whitney/tube, actual collision-funded inverse event and kinematic adjacent material transport; physical MHD, Gauss closure, indexed cone and actuator unverified",
+    "scope": "conditional time-domain whole-state target/return search, independent driven charge and supplied oriented flow; no physical bulk flow, species Gauss lift, global MHD or hardware admission",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
@@ -76,6 +76,7 @@
     "history_fibre": "scripts/solar_earth_atmospheric_history_fibre.py",
     "native_material": "scripts/solar_earth_native_material_receiver.py",
     "causal_mesh": "scripts/solar_earth_causal_planetary_mesh.py",
-    "causal_transport": "scripts/solar_earth_causal_material_transport.py"
+    "causal_transport": "scripts/solar_earth_causal_material_transport.py",
+    "history_inverse": "scripts/solar_earth_planetary_history_inverse.py"
   }
 }

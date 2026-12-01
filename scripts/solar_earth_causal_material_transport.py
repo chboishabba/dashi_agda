@@ -62,5 +62,36 @@ def fixture():
     try:transport([[0.,1.],[1.,0.]],[(0,1,2,3),(4,5,6,7)],[1.,1.],p,np.ones((2,2)),[0.,0.],x)
     except ValueError:pass
     else:raise AssertionError('nonlocal transport')
+    # Three cells with pairwise shared faces, a closed circulation.
+    t=[(0,1,2,3),(0,1,2,4),(0,1,3,4)]
+    xyz=np.array([[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,0.,1.],[0.,-1.,1.]])
+    P,r=face_flux_map(t,[1.,1.,1.],xyz,{(0,1):1.,(1,2):1.,(0,2):-1.},.1)
+    assert np.allclose(P.sum(axis=0),1) and np.allclose(P@np.ones(3),1)
     print('PASS conservative adjacent population, momentum and mixing heat controls',flush=True)
+
+def face_flux_map(tets,volume,xyz,flux,dt):
+    """First-order upwind count chart from signed volumetric flux (m³/s).
+    Each key is (lower cell ID,higher cell ID), positive lower -> higher.
+    Closed fixed-volume mesh: divergence-free supplied flux required.
+    Does not derive flow velocity, pressure, electromagnetic force or work.
+    """
+    V=np.asarray(volume,float);xyz=np.asarray(xyz,float);n=len(V)
+    if len(tets)!=n or np.any(V<=0) or not np.isfinite(V).all() or not np.isfinite(xyz).all() or not np.isfinite(dt) or dt<=0:raise ValueError('face flux chart')
+    adj=transfer_pairs(tets);P=np.eye(n);div=np.zeros(n);receipts=[]
+    for (i,j),rate in flux.items():
+        if (i,j) not in adj or not np.isfinite(rate):raise ValueError('invalid oriented face')
+        face=sorted(set(tets[i])&set(tets[j]))
+        if len(face)!=3:raise ValueError('face incidence')
+        a,b,c=xyz[face];area=np.linalg.norm(np.cross(b-a,c-a))/2
+        if area<=0:raise ValueError('face metric')
+        div[i]+=rate;div[j]-=rate
+        src,dst=(i,j) if rate>=0 else (j,i)
+        part=dt*abs(rate)/V[src];P[dst,src]+=part;P[src,src]-=part
+        receipts.append(dict(face=face,source=src,target=dst,area_m2=float(area),normal_speed_m_s=float(abs(rate)/area),fraction=float(part)))
+    scale=max(sum(abs(v) for v in flux.values()),1e-300)
+    if np.linalg.norm(div,np.inf)>1e-12*scale:raise ValueError('fixed-volume divergence-free chart')
+    if np.any(P<0) or not np.allclose(P.sum(axis=0),1,rtol=0,atol=1e-12):raise ValueError('advective Courant bound')
+    if not np.allclose(P@V,V,rtol=1e-12,atol=0):raise ValueError('volume preservation')
+    return P,receipts
+
 if __name__=='__main__':fixture()

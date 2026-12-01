@@ -165,13 +165,16 @@ class Planet:
             self.tubes.append(tube_state(seg,spec['mu'],spec['upper_ref'],ref))
         self.x=np.zeros(self.C.shape[0]);self.z=[np.zeros(len(t[0])) for t in self.tubes]
         self.down=np.zeros((delay_steps,len(tubes)));self.up=self.down.copy()
+        d0,d1,d2=self.model['incidence'];me,mb=self.model['energy_masses']
+        self.Qe=d0.T*np.sqrt(me)[None,:];self.Qb=d2/np.sqrt(mb)[None,:]
+        self.charge=np.zeros(d0.shape[1]);self.magnetic_divergence=np.zeros(d2.shape[0])
     def build(self):
         mag=np.linalg.norm(self.B,axis=1);axis=np.divide(self.B,mag[:,None],out=np.tile([0.,0.,1.],(self.n,1)),where=mag[:,None]>0)
         nu=finite(self.collision_law(self.base+self.heat/self.cap,self.pop))
         if nu.shape!=self.pop.shape or np.any(nu<0):raise ValueError('collision law')
         return construct(self.radii,self.level,np.arange(self.n),self.vol,self.pop*CHARGE**2/MASS,nu,mag[:,None]*CHARGE/MASS,axis)
     def state(self):
-        return [self.x.copy(),*map(np.copy,self.z),self.down.copy(),self.up.copy(),self.pop.copy(),self.pool.copy(),self.heat.copy()]
+        return [self.x.copy(),*map(np.copy,self.z),self.down.copy(),self.up.copy(),self.pop.copy(),self.pool.copy(),self.heat.copy(),self.charge.copy(),self.magnetic_divergence.copy()]
     def energy(self):
         return (self.x@self.x+sum(z@z for z in self.z))/2+self.dt*(np.sum(self.down**2)+np.sum(self.up**2))+self.heat.sum()+np.einsum('is,i,s->',self.pop,self.vol,self.chem)
     def step(self,outer,deposition,cooling,eta=1.,target_population=None,target_heat=None,transport_map=None):
@@ -195,6 +198,20 @@ class Planet:
             z.append(y);out.append(b[0]);down.append(b[1]);tube_loss+=w
         model=self.build();R=model['loss'];J=model['exchange']
         x,mid,up,loss=midpoint(self.x,J,R+self.ground,self.C,self.down[0],dt)
+        # Independent integrated nodal charge increment from the noncurl
+        # electric equation, not a reset to divergence of the new field.
+        # q=d0^T M_e e uses donor sign convention; no identified external
+        # electrode charge or physical species-to-nodal lift is implied.
+        ne,nf=self.ne,self.nf
+        material_rhs=J[:ne,ne+nf:]@mid[ne+nf:]
+        ground_rhs=-(self.ground@mid)[:ne]
+        boundary_rhs=(self.C@(2*self.down[0]-self.C.T@mid))[:ne]
+        dq=dt*self.Qe@(material_rhs+ground_rhs+boundary_rhs)
+        charge=self.charge+dq
+        qe=self.Qe@x[:ne]-charge;qb=self.Qb@x[ne:ne+nf]-self.magnetic_divergence
+        escale=max(np.linalg.norm(self.Qe)*max(np.linalg.norm(x[:ne]),np.linalg.norm(self.x[:ne])),np.linalg.norm(charge),1e-30)
+        bscale=max(np.linalg.norm(self.Qb)*max(np.linalg.norm(x[ne:ne+nf]),np.linalg.norm(self.x[ne:ne+nf])),np.linalg.norm(self.magnetic_divergence),1e-30)
+        if np.linalg.norm(qe)>1e-8*escale or np.linalg.norm(qb)>1e-8*bscale:raise ValueError('driven cochain Gauss residual')
         ground=float(dt*mid@self.ground@mid)
         local=(dt*np.diag(R)*mid**2)[self.ne+self.nf:].reshape(self.n,9).sum(axis=1)
         if abs(loss-ground-local.sum())>1e-8*max(abs(loss),ground,local.sum(),1e-30):raise ValueError('collision partition')
@@ -224,10 +241,15 @@ class Planet:
         defect=after-before-incoming-paid+outgoing+tube_loss+ground+cooling.sum()+driver_loss
         if abs(defect)>1e-8*max(abs(after),abs(before),incoming,paid,1e-30):raise ValueError('complete energy ledger')
         self.x,self.z,self.down,self.up,self.pop,self.pool,self.heat=x,z,D,U,pop,pool,heat
-        return dict(incident_J=float(incoming),outgoing_J=float(outgoing),tube_loss_J=tube_loss,
+        self.charge=charge
+        return dict(deposition_J=deposition.copy(),incident_J=float(incoming),outgoing_J=float(outgoing),tube_loss_J=tube_loss,
                     ground_loss_J=ground,collision_internal_J=float(local.sum()),transport_mixing_J=mixing,controller_input_J=paid,
                     driver_loss_J=float(driver_loss),cooling_J=float(cooling.sum()),storage_delta_J=float(after-before),
-                    defect_J=float(defect),physical_admission=False)
+                    defect_J=float(defect),electric_continuity_residual=float(np.linalg.norm(qe)),
+                    magnetic_gauss_residual=float(np.linalg.norm(qb)),
+                    boundary_charge_increment=(dt*self.Qe@boundary_rhs).tolist(),
+                    material_charge_increment=(dt*self.Qe@material_rhs).tolist(),
+                    ground_charge_increment=(dt*self.Qe@ground_rhs).tolist(),physical_admission=False)
     def run(self,steps,rtol=1e-9,atol=0.):
         initial=self.state();rows=[self.step(**s) for s in steps];end=self.state()
         residual=[float(np.linalg.norm(a-b)) for a,b in zip(initial,end)]
@@ -236,19 +258,18 @@ class Planet:
                     storage_delta_J=sum(r['storage_delta_J'] for r in rows),
                     physical_admission=False,continuum_cone_admitted=False)
 
-def fixture():
+def fixture_planet(density):
     radii=(1.,1.2);v,mesh,ne,nf=geometry(radii,0);n=len(v)
-    # Synthetic zero-population chart, then nonzero population with frozen
-    # chemistry. Boundary geometry comes from actual tetrahedral mesh.
-    def make(density):
-        material=dict(population=np.tile([2*density,density,density],(n,1)),neutral=np.ones((n,2)),
-                      heat_J=np.zeros(n),formation_J_per_particle=[0.,1.,1.],heat_capacity_J_K=np.ones(n),
-                      base_T_K=np.ones(n),B_T=np.zeros((n,3)),birth_velocity_m_s=np.zeros((n,3,3)),
-                      kinetics=dict(recombination_m3_s=[0.,0.],ionization_s_inv=[0.,0.],heater_ionization_per_J=[0.,0.]))
-        model=construct(radii,0,np.arange(n),v,np.zeros((n,3)),np.ones((n,3)),np.zeros((n,3)),np.tile([0.,0.,1.],(n,1)))
-        L,faces=boundary_trace(radii,0,model)
-        tubes=[dict(face=j,mu=1.,upper_ref=f['area'],segments=[dict(length=1.,area=f['area'],B=1.,rho=1.)]) for j,f in enumerate(faces) for _ in range(2)]
-        return Planet(radii,0,material,tubes,1.,1.,.01,2,lambda T,p:np.ones_like(p))
+    material=dict(population=np.tile([2*density,density,density],(n,1)),neutral=np.ones((n,2)),
+                  heat_J=np.zeros(n),formation_J_per_particle=[0.,1.,1.],heat_capacity_J_K=np.ones(n),
+                  base_T_K=np.ones(n),B_T=np.zeros((n,3)),birth_velocity_m_s=np.zeros((n,3,3)),
+                  kinetics=dict(recombination_m3_s=[0.,0.],ionization_s_inv=[0.,0.],heater_ionization_per_J=[0.,0.]))
+    model=construct(radii,0,np.arange(n),v,np.zeros((n,3)),np.ones((n,3)),np.zeros((n,3)),np.tile([0.,0.,1.],(n,1)))
+    L,faces=boundary_trace(radii,0,model)
+    tubes=[dict(face=j,mu=1.,upper_ref=f['area'],segments=[dict(length=1.,area=f['area'],B=1.,rho=1.)]) for j,f in enumerate(faces) for _ in range(2)]
+    return Planet(radii,0,material,tubes,1.,1.,.01,2,lambda T,p:np.ones_like(p))
+def fixture():
+    make=fixture_planet;n=make(0.).n
     p=make(0.);z=np.zeros(len(p.tubes));s=dict(outer=z,deposition=np.zeros(n),cooling=np.zeros(n))
     assert p.run([s])['restored']
     p=make(1.);a=z.copy();a[0]=1.
