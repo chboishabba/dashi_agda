@@ -84,5 +84,25 @@
   "integrated_adapter_executed": false,
   "proof_bundle_campaign_executed": false,
   "formal_kernel_checked": false,
-  "external_sota_compared": false
+  "external_sota_compared": false,
+  "sanitizer": {
+    "status": "pass",
+    "flags": "-O1 -g -std=c++17 -Wall -Wextra -pthread -fsanitize=address,undefined -fno-omit-frame-pointer",
+    "scope": "27-stage exact coordinate/trace/reuse campaign, no timed samples",
+    "counts_identical": true
+  },
+  "shared_kernel_regression": {
+    "benchmark_blob": "42fd9b8b674d95d0acdfe42775809903b783e6d8",
+    "coordinate_checks": 448,
+    "status": "pass",
+    "digits": 1000000,
+    "mode": "valuation4-power5",
+    "attempts": 1,
+    "sha": "130203eb055a962b8441af76c22b75627ec18c672a485904e567f59251e8ee18",
+    "total_ms": 392.1554,
+    "split_ms": 179.5157,
+    "process_vmhwm_kib": 16860,
+    "carrier_bits": 9034322,
+    "single_observation": true
+  }
 }
