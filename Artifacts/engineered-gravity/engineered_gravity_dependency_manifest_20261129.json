@@ -27,7 +27,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Reciprocal shell and signed inverse owned; actual dynamical material/support action and physical source/receiver unpaid."
+      "constructed": "Reciprocal shell and signed inverse owned; actual dynamical material/support action and physical source/receiver unpaid.; W12.4 #1537 exact multiport access inverse conditional work-budget donor"
     },
     "B_bulk": {
       "owner": [
@@ -106,7 +106,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Effective controller Ward and compliance owned; microscopic same-state stress absent."
+      "constructed": "Effective controller Ward and compliance owned; microscopic same-state stress absent.; W12.4 #1537 exact multiport access inverse conditional work-budget donor"
     },
     "F_EM_GW": {
       "owner": [
@@ -125,7 +125,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction"
+      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written"
     },
     "G_warp_junction": {
       "owner": [
@@ -163,7 +163,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Signed inverse and source budgets exist."
+      "constructed": "Signed inverse and source budgets exist.; W12.4 #1537 exact multiport access inverse conditional work-budget donor"
     },
     "I_hybrid": {
       "owner": [
@@ -183,7 +183,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Reciprocal Hessian, support Ward, compliance owned."
+      "constructed": "Reciprocal Hessian, support Ward, compliance owned.; W12.4 #1537 exact multiport access inverse conditional work-budget donor"
     },
     "J_F8": {
       "owner": [
@@ -203,7 +203,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction"
+      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written"
     },
     "G3_vacuum": {
       "owner": [
@@ -226,8 +226,9 @@
     },
     "G4_Einstein_RMHD": {
       "owner": [
-        "scripts/check_engineered_gravity_g3_harmonic.py",
-        "scripts/check_f8_material_momentum_frame_weld.py"
+        "scripts/check_hopf369_br280_g4_york.py",
+        "scripts/check_hopf369_br283_284_g4_coupled.py",
+        "scripts/run_engineered_gravity_global_seed_evolution.py"
       ],
       "unpaid": [
         "York physical matter initial data",
@@ -241,7 +242,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted"
+      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; G4 original owners corrected, previous G3/F8 cross-lane donors retained in roadmap"
     }
   },
   "donor_prs": {
@@ -1338,6 +1339,31 @@
       "physical_paid": false,
       "scope": "Source-written opt-in original G3 and BR283 finite-box seed adapter; not locally executed; historical defaults retained.",
       "source_equation": "original g,v,U layout; discrete initial harmonic projection; unchanged original RHS"
+    },
+    "w12_4_original_mode3_receiver_dual": {
+      "lanes": [
+        "F_EM_GW",
+        "J_F8"
+      ],
+      "source_owner": "scripts/ksw668_f8_tt_multipole.py",
+      "source_git_blob_sha1": "28f114fa2fd364a8569f04a7e2ace15e45ffe980",
+      "checker": "scripts/check_f8_mode3_receiver_dual.py",
+      "checker_git_blob_sha1": "8064462c1af446ef9ae848acf9452d416f813c34",
+      "physical_paid": false,
+      "scope": "Original direct mode3 finite source adjoint and receiver rows; default finite algebra tested, production source-pinned replay not executed; written uniform weak semidiscrete projection response.",
+      "source_equation": "delta J=<g,e>; ||U_wall||² <= 4/(dy(m+1)) sum H||U||²+8dy*m sum H||N||²"
+    },
+    "w12_4_original_mode3_stage_dual_parity": {
+      "lanes": [
+        "J_F8"
+      ],
+      "source_owner": "scripts/warp_stage_adjoint.py",
+      "source_git_blob_sha1": "9b9adec4987e28f564c053fcca511616510ae224",
+      "checker": "scripts/check_f8_mode3_actual_receiver_dual.py",
+      "checker_git_blob_sha1": "3d3bdb3656c3a33cc9ec2b90f58e50f126a79639",
+      "physical_paid": false,
+      "scope": "Source-written small actual-stage FV/weak source dual parity, not yet executed.",
+      "source_equation": "J=sum_n r_n X_n=<g,s> for zero initial state"
     }
   },
   "source_action_reconciliation": {

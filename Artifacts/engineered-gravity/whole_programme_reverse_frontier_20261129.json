@@ -67,8 +67,8 @@
         "scripts/check_engineered_gravity_reciprocal_action_shell.py",
         "scripts/check_engineered_gravity_nonlinear_shell.py"
       ],
-      "existing": "Reciprocal shell and signed inverse owned; actual dynamical material/support action and physical source/receiver unpaid.",
-      "reverse_completion": "Same-source physical susceptibility, stress, controller and Earth scalar/tensor interface; independent neutral receiver.",
+      "existing": "Reciprocal shell and signed inverse owned; actual dynamical material/support action and physical source/receiver unpaid.; W12.4 #1537 exact multiport access inverse conditional work-budget donor",
+      "reverse_completion": "Same-source physical susceptibility, stress, controller and Earth scalar/tensor interface; independent neutral receiver.; actual R,v,K and source/receiver calibration, no promotion from finite access cap.",
       "original_unpaid": [
         "physical material susceptibility and conserved stress",
         "Earth source scalar/tensor junction",
@@ -157,8 +157,8 @@
         "scripts/check_oct369_p024_dynamic_controller_ward.py",
         "scripts/check_engineered_gravity_shell_compliance.py"
       ],
-      "existing": "Effective controller Ward and compliance owned; microscopic same-state stress absent.",
-      "reverse_completion": "Actual microscopic Hamiltonian/current/stress, controller work, calibrated neutral receiver.",
+      "existing": "Effective controller Ward and compliance owned; microscopic same-state stress absent.; W12.4 #1537 exact multiport access inverse conditional work-budget donor",
+      "reverse_completion": "Actual microscopic Hamiltonian/current/stress, controller work, calibrated neutral receiver.; actual R,v,K and source/receiver calibration, no promotion from finite access cap.",
       "original_unpaid": [
         "same-state microscopic Hamiltonian/current/stress",
         "Maxwell-metric-controller joint evolution",
@@ -179,8 +179,8 @@
         "scripts/check_f8_quadratic_einstein.py",
         "scripts/check_f8_full_pair_source.py"
       ],
-      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction",
-      "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.",
+      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written",
+      "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.",
       "original_unpaid": [
         "original Maxwell/material source work and support",
         "fully retarded sourced Einstein metric",
@@ -225,8 +225,8 @@
         "scripts/check_engineered_gravity_source_receiver_inverse.py",
         "scripts/check_engineered_gravity_l4_budget.py"
       ],
-      "existing": "Signed inverse and source budgets exist.",
-      "reverse_completion": "Actual apparatus current/work/reaction, independent same-event neutral measurement and uncertainty.",
+      "existing": "Signed inverse and source budgets exist.; W12.4 #1537 exact multiport access inverse conditional work-budget donor",
+      "reverse_completion": "Actual apparatus current/work/reaction, independent same-event neutral measurement and uncertainty.; actual R,v,K and source/receiver calibration, no promotion from finite access cap.",
       "original_unpaid": [
         "actual apparatus EM work/reaction",
         "independent neutral free-fall/clock/tide",
@@ -246,8 +246,8 @@
         "scripts/check_engineered_gravity_shell_compliance.py",
         "scripts/check_kk_same_action_stress.py"
       ],
-      "existing": "Reciprocal Hessian, support Ward, compliance owned.",
-      "reverse_completion": "Dynamical orientation/support, uniform source branch, same-source Einstein response/work.",
+      "existing": "Reciprocal Hessian, support Ward, compliance owned.; W12.4 #1537 exact multiport access inverse conditional work-budget donor",
+      "reverse_completion": "Dynamical orientation/support, uniform source branch, same-source Einstein response/work.; actual R,v,K and source/receiver calibration, no promotion from finite access cap.",
       "original_unpaid": [
         "physical same-source orientation/support",
         "a posteriori continuum branch bound",
@@ -269,8 +269,8 @@
         "scripts/check_f8_p0_original_same_clock_state.py",
         "scripts/check_f8_quadratic_einstein.py"
       ],
-      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction",
-      "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.",
+      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written",
+      "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.",
       "original_unpaid": [
         "original source-hash-pinned native same-time capture",
         "full scalar/vector/TT Israel constrained response",
@@ -313,7 +313,7 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_f8_material_momentum_frame_weld.py"
       ],
-      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted",
+      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; G4 original owners corrected, previous G3/F8 cross-lane donors retained in roadmap",
       "reverse_completion": "Verify covariant extension, global seed residual/derivatives, nonlinear evolution/receiver convergence; shock entropy separate.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
       "original_unpaid": [
         "York physical matter initial data",
@@ -759,6 +759,40 @@
       "original residual response and both-Weyl trace, same-clock native",
       "execute seed adapters, certify actual numerical curvature and continuum/receiver",
       "global ADM mode closure and higher-dimensional/physical lanes"
+    ],
+    "physical_paid": false
+  },
+  "w12_4_whole_receiver_reverse_recut": {
+    "reference_head": "4332b8df005f270cc17a2d1e111e42f21d7325c7",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      {
+        "path": "scripts/check_f8_mode3_receiver_dual.py",
+        "blob": "8064462c1af446ef9ae848acf9452d416f813c34",
+        "status": "LOCAL_ALGEBRA_PASS"
+      },
+      {
+        "path": "scripts/check_f8_mode3_actual_receiver_dual.py",
+        "blob": "3d3bdb3656c3a33cc9ec2b90f58e50f126a79639",
+        "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+      }
+    ],
+    "donor": {
+      "pr": 1537,
+      "head": "23bb67e876135cf761d674fa3caf9d835b9b916a",
+      "path": "scripts/solar_multiport_access_geometry.py",
+      "blob": "730106fe3ff49d784f0e0073fde60c1e6f541c57"
+    },
+    "written": [
+      "exact finite original mode3 three-stage source adjoint and original 96-row clock map",
+      "resumable pointwise residual sensitivity consumer",
+      "uniform weak wall trace and weak semidiscrete source projection response candidate",
+      "multiport work inverse donor attachment and all 36 proof gates recut"
+    ],
+    "remaining": [
+      "actual pinned stage parity, 96 production dual and original native sidecars",
+      "uniform full SSPRK3 stability and strong receiver/causal-null continuum",
+      "G3/G4 integration execution/curvature; original TOV physical mode/domain; genuine causal completion and measured sources"
     ],
     "physical_paid": false
   }
