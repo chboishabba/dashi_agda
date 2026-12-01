@@ -1032,3 +1032,21 @@ Use counterexamples to refine only the distinguishing residual;
 never infer a global quotient from an isolated closed pair. Preserve
 full source state until the quotient is paid. P0 usable training
 remains separate and unblocked; no CI or kernel execution.
+
+
+### CURRENT P0 — unified learner first, decision work donor only
+User correction: do not overindex on decidability/other programmes.
+Primary object is original unified recurrent signed ternary DASHI/LILA
+network, trainability, quality and intrinsic computation. Pair decision
+diagnostics optional, never new P0 gate. Leech 1d5cd92 captures actual
+block boundary and signed relative rows from one full baseline forward,
+removing repeated baseline prefix/suffix passes; independent winning
+full source replay still required. Shared tensor alias falls back to
+full source. Adaptive-only constant 8-step slots3/5/7, all L layers
+visited within 8L steps; old methods unchanged. Independent 6240
+schedule visits checked for L=1..64, three cycles. No native measurement
+or kernel execution. Next P0: reuse existing native warm registration,
+matched AR/block fit/dev CE/perplexity and generation, bounded chunks,
+memory/time/token; optimize actual learner from those receipts.
+Further geometric proofs serve this network, not a separate decision
+architecture. Original attribution and accepted registrations retained.
