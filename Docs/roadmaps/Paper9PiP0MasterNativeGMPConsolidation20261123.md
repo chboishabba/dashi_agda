@@ -3662,3 +3662,104 @@ kills remaining compiler/time/producer workers on timeout or exit;
 standalone producer has its own group. Hard kill can leave private
 stages; no adversarial concurrent filesystem or power-loss guarantee.
 Native binary and these controls not executed. No CI or speed claim.
+
+### COMP6o — hyperfabric ordered valuation product tree and dyadic consumer (EXECUTED, optional candidate)
+
+User-directed P0 cross-pollination from universal computation PR #1560,
+4bfd9f56afda062fee27b7bfcc901142f877e623: contract on the exact indexed
+coordinates and preserve source reopening, rather than applying its
+constant-displacement FRACTRAN cycle shortcut to the index-dependent
+Chudnovsky recurrence. The existing π owner already has canonical
+midpoint prefix DAG, root-only adaptive repair and fused trace paths
+(COMP6i-n); do not reinvent or claim these as new. Reuse classical
+Chudnovsky binary splitting and prime valuation cancellation (historical
+PR1529 and original check_pi_gmp_predictive.cpp, blob
+f3218e6003877aace21a98cf9f6b4e4128ccccac), original quotient/residual
+split (28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e), COMP5r/s leaf content,
+and COMP5j dyadic consumer (be8e746a5c73ed2ec212664b68e5eceacc4420e7).
+Classical prior art and original owners remain attributed; JMD/SFM
+source direction and DASHI typed application/implementation under
+Johl Brown's direction are distinct. No new mathematical discovery
+claim for factorization or parallel binary splitting.
+
+New optional scripts/check_pi_hyperfabric_split.cpp:
+- exact existing source leaves and fixed midpoint topology; sorted
+  contiguous prime exponent vectors, shared immutable smallest-prime-factor
+  atlas, componentwise intersection min(v_p(left.P),v_p(right.Q)),
+  balanced prime-power product and exact divisibility checks before
+  division. Residual exponent maps add on merge. Signed P and positive Q
+  retained; ordered T transport unchanged. For original cross threshold 2,
+  the valuation map predicts precisely the same positive common factor,
+  not merely an equal rational endpoint. No independent factor-product
+  order change of the Chudnovsky matrices: independent child evaluations
+  may commute in schedule but the join is always left then right.
+- bounded four CPU workers for independent subtrees, immutable shared
+  sieve; in-place GMP mul/addmul. No parallel GMP allocator-hook
+  instrumentation or GPU claim. All completed tests include atlas
+  construction, source split, strict floor admission and digit hash.
+- v1 blob e873e69d0978d897b744748cc55c34fbea88b2bf, exact source committed
+  4376343a0d287b48bc8d39b8c267a015c443cabd, matched original plain/cross
+  producer and original strict decimal window consumer. 448 interval
+  exact P/Q/T and prime-power readbacks PASS. 49 retained measured arms,
+  all first attempt and historical SHA; 6 preliminary samples excluded.
+  At 100k/1M, 6 modes x 3 rotated repetitions; at 5M the wider sweep
+  timed out after 7 completed arms, then two additional plain/valuation4
+  pairs completed; at 10M one pair. Medians original plain vs valuation4:
+  42.5181 vs 31.9851 ms at 100k, 659.1941 vs 469.4202 ms at 1M,
+  4694.8213 vs 3223.6091 ms at 5M; 10760.6075 vs 7003.6193 ms single
+  pair at 10M. At 10M carrier bits 206083400 -> 90346409, process VmHWM
+  254380 -> 191296 KiB. Four-way parallel plain/cross and sequential
+  valuation arms retained as controls; not all modes faster at all depths.
+- v2 blob af4d571b34b3dcdf3718f51e09fb089fae97acec, source committed
+  1aec6ab52c8127c7941e3d339e2a3174ec6c0d93. Compose already-owned
+  power-of-five denominator contraction, signed parity endpoint orientation,
+  in-place transport, and dead-coordinate release. Strict floor
+  admission unchanged: floor(N/(2^k D))=floor((N>>k)/D) for N>=0,
+  D>0; strict upper inequality uses the exact shifted quotient. Matched
+  plain-power5 uses same consumer and uninstrumented plain in-place
+  producer; not a byte-identical run of original instrumented COMP5j.
+  Additional 448 coordinate/valuation checks, 22 timed arms, all
+  first attempt and historical SHA. Three rotated reps at 100k/1M,
+  single matched pairs at 5M and 10M. Plain-power5 -> valuation4-power5:
+  28.4121 -> 24.4346 ms (100k medians), 503.422 -> 371.0853 ms
+  (1M medians), 3868.271 -> 2428.2082 ms (5M single), 8696.2464 ->
+  6086.1738 ms (10M single). At 10M VmHWM 165128 -> 114464 KiB.
+  Separate stages are not directly comparable to v1: dyadic division
+  timer includes materialization of endpoint products.
+- supplementary exact-source original predictive executable compiled
+  and checked at 100k,1M,5M, matching hashes. At 5M internal 6742.19 ms,
+  /usr/bin/time wall 7.29s, RSS 122200 KiB. Its internal timer excludes
+  initial decimal power and includes extra root/lower-floor checks,
+  so do not treat comparison with v2 as a matched speed ratio.
+- GCC 14.2.0 C++17 -O3 -Wall -Wextra -pthread; GMP 6.3.0/OpenSSL 3.5.7;
+  4-CPU quota. Exact source blob readback. Receipt
+  Docs/support/reference/Paper9HyperfabricValuationComposition20261201.json
+  records all 71 retained timed arms, raw total/split/VmHWM, reference
+  source hashes and incomplete runs; 3 supplementary original predictive
+  samples separate. Reproduce with
+  g++ -O3 -std=c++17 -Wall -Wextra -pthread scripts/check_pi_hyperfabric_split.cpp -lgmpxx -lgmp -lcrypto -o /tmp/pi_hf
+  then timeout 90s /tmp/pi_hf check and timeout 90s /tmp/pi_hf 1000000 valuation4-power5
+  (other modes/depths from receipt). Individual job timeout 90s,
+  bounded campaign wall; no CI or kernel invocation.
+- Exact final carrier and finite interval readbacks, not an emitted proof
+  trace. The benchmark drops child valuation maps after joins and has
+  not yet integrated the original fused P9GCD1 factor trace/DAG. Original
+  deterministic interval source can be replayed, but retained provenance
+  bytes / independent proof-consumer replay / crash-safe publication not
+  measured in these modes. No claim of retained whole trace from a root
+  triple alone. Analytic Chudnovsky identity and alternating tail remain
+  external premises; Bishop same-real and formal kernel acceptance
+  separate. Full 414-run existing candidate campaign, exact COMP5j
+  matched comparison, high-depth repeated acceptance, independent
+  external SOTA comparison and GPU-native execution remain open.
+
+P0 efficiency next: promote only after high-depth rotated exact-source
+comparison against all current Pareto candidates, with physical resource
+accounting. Reuse the already-owned reducedMerge/fused trace/DAG to
+emit ordered compact factor spans from independent child subtrees
+without changing canonical gauge or publication protocol. Then test
+compositional retained-prefix products across retries/precision batches
+and exact consumer-relative residuals, measuring discovery, cache
+residency, reopen and proof output costs. GPU-native parallel geometry
+needs actual device validation and a suitable exact bigint backend;
+no blanket speedup or world-record claim from these CPU receipts.
