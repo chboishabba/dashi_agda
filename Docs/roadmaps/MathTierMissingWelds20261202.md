@@ -66,3 +66,62 @@ ownership of these classical constructions.
 Note: searches covered indexed default branch and PR title/body results, not
 every file on every divergent open branch. Absence from search is not proof
 of absence. Reaudit before extending overlapping modules.
+
+
+## 2026-12-02 — second source-body audit (supersedes broad P0 items)
+
+Inspected master source bodies and direct PR head files (#1548, #1549,
+#1559, #1291), plus changed-file inventories for #1560, #1541, #1551.
+The latter are inventories, not a proof of absence or kernel acceptance.
+No divergent branch merge or CI.
+
+### Recovered actual constructors; do not rebuild
+
+| Existing owner | Exact reusable construction | Narrow remaining weld |
+|---|---|---|
+| master: BalabanClayGate4FiniteCoordinateMatrixCompositionExact | rectangularProductAction, matrixProductActsAsComposition, identityMatrixActsIdentically, coordinateOperatorCompositionExact | block rank-seven schedule over actual coordinate carrier; recurrence and cost including additions and memory |
+| master: BalabanClayGate4PrimaryQkAdjointColumnExact | transpose/adjoint entry transport and finite column sums | LP signed slack fold over actual finite matrix entries; order and nonnegative products |
+| master: Karp21FiniteWeightedMaxCutVerifierExact | Fin-indexed signed edges, edgeContribution, edgeListCutValue, threshold verifier iff | unique constraint label/phase transport to same edge list and score offset for equality constraints |
+| master: Karp21SignedLaplacianCutExact | fourCutEqualsSpinQuadratic, edgeCutEqualsSpinQuadratic, signedLaplacianQuadratic | no new quadratic graph compiler; general label permutation constraints do not reduce to binary MaxCut automatically |
+| master: Karp21SignedGraphScaleAndAppendExact | edgeListCutAppend, scaleEdgeListFourCut, scaledSignedGraphCutEqualsSpinQuadratic | actual weighted unique-game score bridge; hardness gap independent |
+| master: PNotEqualsNPCookIndexedFormulaBridgeExact | canonicalVariablesBelow, cookToIndexed, indexedAfterCook, finiteAssignmentFromCook | no new support-bound construction |
+| master: Karp21CookFiniteOccurrenceWitnessExact | formulaVariables, projectObservations, recoverAssignment, reconstructedEvaluationEqualsOriginal, cookCompactSatisfiabilityIff, compactCookWitnessAtMostCanonicalFormulaWord | source-written sparseSATSound/Complete now use actual owner; distinct variable count (not max Nat ID or occurrence count) remains required for ETH |
+| master: CodedStandardHaltingPolynomialDeciderExact and CodedStandardHaltingPolynomialCostModelExact | actualSteps, execution, finishQuiescent, actualStepsOperationallyUnique, haltingStandardPolynomialCostModel | use actual halting clock without polynomial restriction to state subexponential hypothesis; identify original k-CNF and uniform exponent / variable-count metric |
+| #1548 PNPDAGJointCostCutExact | CircuitAtCost, JointCut, toJoint/fromJoint, noJointGivesNoCircuit/noCircuitGivesNoJoint | no new circuit cut framework; universal exclusion of relevant budgets remains independent |
+| #1548 PNPHyperfabricConsumerExact | preservesToClosure, closureToPreserves, obstruction, indexedClosure | instantiate actual consumer; no new history/time carrier |
+| #1559 ModularHyperfabricCertifiedConsumerCutExact | signed Mass/Bounds, massOpSound, netLower/netUpper, consumer-relative Cut | matching polynomial signed channels on actual graph with valid cuts; no claim of cheap universal cuts |
+| master: SignedMultiplicityObstructionExact | delta, orientationOfInteger, deltaSwap, twistedAntiSymmetry | matching weights (possibly negative/rational) and parity partition, not merely representation-label multiplicity |
+| #1549 ClayP0RamifiedLanglandsGCT20261124 roadmap | existing direct Clay source and explicit barrier/negative control ledger | VP/VNP arithmetic-circuit family on its own source; Boolean circuit bounds cannot silently promote to algebraic bounds |
+| #1291 IndexedResidualCube369NineDOFMaxCut20261120 roadmap | indexed source/faces/overlap and gauge transport donor | actual edge/object map and paid overlap; not a UGC approximation proof |
+
+### Implemented in second pass
+FiniteUniqueGamesSATExact now uses Karp21CookFiniteOccurrenceWitnessExact
+to enumerate occurrence-labelled observations and recover a genuine Cook
+assignment. sparseSATSound and sparseSATComplete are source-written.
+This avoids allocating by max variable ID. Repeated IDs use first-label
+semantics, and projection completeness follows from the existing evaluation
+identity. It is exhaustive in occurrences, not a fast SAT algorithm.
+Simplified dependent witness recursion to avoid fragile nested with clauses.
+
+### Independent local checks actually executed in second pass
+7/7 polynomial identities, 32/32 binary gauge cases, 4/4 MaxCut cases,
+278/278 truth tables, 4 public hash digests reproduced; 1944/1944 ternary
+permutation transport cases and 7320/7320 sparse formula cases including
+repeated and 10^30 variable IDs. Equivalent standalone Python/SymPy checks
+executed, not the exact committed script. Agda executable absent; native
+kernel acceptance remains open. No claim of original standardized crypto
+implementation or breakthrough.
+
+### Revised endpoint priorities
+1. Same-carrier adapters: matrix block reconstruction; weighted edge
+   identity/cut with offset; occurrence-to-distinct-variable metric.
+2. General signed matching polynomial: partition permutations by parity,
+   preserve full products/weights, evaluate on existing signed consumer.
+   Existing multiplicity defects are not by themselves permanent/determinant.
+3. General finite LP slack identity and weak-duality order argument over
+   existing matrix algebra; strongly polynomial algorithm is independent.
+4. Original asymptotic endpoints: matrix multiplication exponent, ETH,
+   Unique Games gap hardness, VP/VNP. Do not equate finite correctness with
+   asymptotic upper/lower bounds. Preserve existing #1548/#1549 programme.
+5. Cryptography: scheme-specific standard conformance, defensive semantics
+   only; no new security conclusion from correctness.
