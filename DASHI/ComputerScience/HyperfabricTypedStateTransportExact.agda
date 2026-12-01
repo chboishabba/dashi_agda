@@ -12,6 +12,7 @@ import DASHI.ComputerScience.HyperfabricBalancedExecutionExact as E
 import DASHI.ComputerScience.HyperfabricBalancedCounterExact as B
 import DASHI.ComputerScience.HyperfabricBalancedTapeUniversalityExact as Tape
 import DASHI.Algebra.Trit as T
+import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as L
 
 -- Coupled restrictions read the whole source, not independent lanes
 -- when a guard or operation depends on more than one stalk.
@@ -151,3 +152,33 @@ callReturn entry resume args (state q rs mem stack log) = refl
 
 module Transport (advance : State → Maybe State) =
   Coupled State Lane Stalk read advance
+
+-- Reuse the actual tape movement owner. Control, register, continuation
+-- and effect lanes are untouched by this particular memory transport.
+memoryStep : L.Direction → T.Trit → State → State
+memoryStep dir symbol (state q rs mem stack log) =
+  state q rs (Tape.moveTape dir symbol mem) stack log
+
+memoryStepExact : (dir : L.Direction) (symbol : T.Trit) (s : State) →
+  memory (memoryStep dir symbol s) ≡ Tape.moveTape dir symbol (memory s)
+memoryStepExact dir symbol (state q rs mem stack log) = refl
+
+memoryPreservesRegisters : (dir : L.Direction) (symbol : T.Trit) (s : State) →
+  registers (memoryStep dir symbol s) ≡ registers s
+memoryPreservesRegisters dir symbol (state q rs mem stack log) = refl
+
+emit : T.Trit → State → State
+emit symbol (state q rs mem stack log) = state q rs mem stack (symbol ∷ log)
+
+emitPreservesMemory : (symbol : T.Trit) (s : State) →
+  memory (emit symbol s) ≡ memory s
+emitPreservesMemory symbol (state q rs mem stack log) = refl
+
+-- These operations commute because they touch disjoint owned fibres.
+-- This is an actual concrete square, not a blanket optimizer theorem.
+memoryEffectSquare : (dir : L.Direction) (written event : T.Trit) (s : State) →
+  memoryStep dir written (emit event s) ≡ emit event (memoryStep dir written s)
+memoryEffectSquare dir written event (state q rs mem stack log) = refl
+
+module TapeTransport (dir : L.Direction) (symbol : T.Trit) =
+  Transport (λ s → just (memoryStep dir symbol s))
