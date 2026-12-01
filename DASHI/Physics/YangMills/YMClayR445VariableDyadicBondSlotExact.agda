@@ -24,6 +24,7 @@ import DASHI.Physics.YangMills.BalabanClayT2PeriodicAdjacencyBFSExact as Adj
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicCoordinateClosureExact as Closure
 import Data.Vec.Base as Vec
 import DASHI.Physics.YangMills.YMClayNativeC3AdjacentSortProgramExact as Sort
+import DASHI.Physics.YangMills.YMClayNativeAllScaleBlockedCoarseGaugeLiftExact as Gauge
 
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as T
 import DASHI.Physics.YangMills.P06FaceCubeTorusGeometry as Cube
@@ -605,3 +606,58 @@ module PhysicalPermutation (M : Nat) where
         (λ v → physicallySortedWeight weight (Haar.permuteLinks physicalProgram v))
         (λ v → sym (sortedWeightRecovers weight v)))
       (Haar.productHaarPermutationInvariant source physicalProgram (physicallySortedWeight weight))
+
+------------------------------------------------------------------------
+-- Original group-valued consumer and BIDI label readout.
+-- No new gauge field or coarse gauge law: instantiate the existing
+-- native all-scale conditional receiver at the proved dyadic endpoint.
+------------------------------------------------------------------------
+
+module DyadicPath {m : Nat} {Value : Set} (group : Bond.ExactLinkGroup Value) where
+  FineField : Set
+  FineField = Bond.PeriodicBondField (1 + m * 2) Value
+
+  CoarseField : Set
+  CoarseField = Bond.PeriodicBondField m Value
+
+  selectedPairProduct : FineField → CoarseField
+  selectedPairProduct fine b =
+    Bond.multiply group
+      (fine (Geometry.firstFineBond (suc m) b))
+      (fine (Geometry.secondFineBond (suc m) b))
+
+  selectedPairIsNativePath : ∀ fine b →
+    selectedPairProduct fine b ≡ Native.nativeBlockedPositiveLinks {m = m} {l = 1} group fine b
+  selectedPairIsNativePath fine (T.pair site axis)
+    rewrite firstSlotIsNativeOrigin group site axis
+          | secondSlotIsNativeStep group site axis =
+    cong (Bond.multiply group (fine (T.pair (Native.fineBlockOrigin {m = m} {l = 1} group site) axis)))
+      (sym (Bond.identityRight group
+        (fine (T.pair (Bond.positiveStep (Native.fineBlockOrigin {m = m} {l = 1} group site) axis) axis))))
+
+  dyadicGaugeEquivariance :
+    (fine : FineField) (gamma : Bond.PeriodicSiteGauge m Value) →
+    ∀ b →
+    Native.nativeBlockedPositiveLinks {m = m} {l = 1} group
+      (Bond.transformedBondBase group fine (Gauge.liftCoarseSiteGauge {m = m} {l = 1} gamma)) b
+    ≡ Bond.transformedBondBase group
+      (Native.nativeBlockedPositiveLinks {m = m} {l = 1} group fine) gamma b
+  dyadicGaugeEquivariance fine gamma =
+    Gauge.allCoarseGaugeEquivarianceFromEndpoint {m = m} {l = 1}
+      group (nativeDyadicEndpoint {m = m} group) fine gamma
+
+  -- The sorted target's decoder gives back the literal original link,
+  -- hence its selected pair product is the very same physical path.
+  sortedLabelReadout : (v : Vec.Vec Value (PhysicalPermutation.Count (suc m))) →
+    ∀ b →
+    Codec.decodeField (Geometry.targetFinite (suc m))
+      (subst (Vec.Vec Value) (sym (Geometry.targetCount (suc m)))
+        (PhysicalPermutation.sortedVector (suc m) v)) b
+      ≡ Codec.decodeOriginalBonds (suc m * 2) v b
+  sortedLabelReadout v b =
+    trans
+      (cong (λ xs → Codec.decodeField (Geometry.targetFinite (suc m)) xs b)
+        (Actual.unsubstThenSubst (Geometry.targetCount (suc m))
+          (Geometry.toPairSpectator (suc m) v)))
+      (Codec.decodeEncodeAt (Geometry.targetFinite (suc m))
+        (Codec.decodeOriginalBonds (suc m * 2) v) b)
