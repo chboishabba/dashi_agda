@@ -205,3 +205,6 @@ module PNFGoldbachCapacity where
 
 import DASHI.ComputerScience.HyperfabricContinuationDecisionExact as ContinuationDecision
 module PNFContinuationDecision = ContinuationDecision
+
+import DASHI.ComputerScience.HyperfabricRepeatingMacroCertificateExact as RepeatingMacro
+module PNFRepeatingMacroCertificate = RepeatingMacro
