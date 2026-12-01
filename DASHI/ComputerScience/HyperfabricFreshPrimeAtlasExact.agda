@@ -184,3 +184,20 @@ controlInjective : (q k : Nat) (ph kh : F.Phase) →
   controlPrime q ph ≡ controlPrime k kh → (q ≡ k) × (ph ≡ kh)
 controlInjective q k ph kh eq =
   indexInjective q k ph kh (primeAtInjective (index q ph) (index k kh) eq)
+
+
+-- Runtime implementations may use ANY certified distinct-prime atlas.
+-- The slow Euclid/factorial algorithm is the constructive existence
+-- inhabitant, not a compulsory numerical choice for production.
+record CertifiedControlAtlas : Set₁ where
+  field
+    controlPrime : Nat → F.Phase → Nat
+    controlIsPrime : (q : Nat) (ph : F.Phase) → P.Prime (controlPrime q ph)
+    controlAboveThree : (q : Nat) (ph : F.Phase) → 3 < controlPrime q ph
+    controlInjective : (q k : Nat) (ph kh : F.Phase) →
+      controlPrime q ph ≡ controlPrime k kh → (q ≡ k) × (ph ≡ kh)
+
+canonicalControlAtlas : CertifiedControlAtlas
+canonicalControlAtlas = record
+  { controlPrime = controlPrime ; controlIsPrime = controlIsPrime
+  ; controlAboveThree = controlAboveThree ; controlInjective = controlInjective }
