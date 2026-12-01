@@ -1,0 +1,76 @@
+{
+  "status": "PUBLISHED_EVENT_AND_ARCHIVE_METADATA_ONLY",
+  "source_head": "19da25f093d9dc178242e7e8ee42bd7d97f1c0d6",
+  "event": {
+    "id": "van-hazendonk-2017-12-18-ULF",
+    "doi": "10.1029/2024JA032633",
+    "start_utc": "2017-12-18T03:15:00Z",
+    "end_utc": "2017-12-18T05:30:00Z",
+    "duration_s": 8100,
+    "observed_frequency_mHz": [
+      3.3,
+      4.4
+    ],
+    "radar_dominant_mHz": 4.4,
+    "magnetometer_dominant_mHz": 3.9,
+    "scope": "Natural event, not intervention, no loaded comparison. Published reconstructed quantities only."
+  },
+  "archives": [
+    {
+      "id": "eiscat",
+      "url": "https://madrigal.eiscat.se/",
+      "role": "Analyzed radar density, electron/ion temperatures, line-of-sight velocity; not full signed tensor or direct vector Poynting flux",
+      "publication_cadence_s": 60,
+      "status": "archive cited by authors; raw event bytes not retrieved"
+    },
+    {
+      "id": "image",
+      "url": "https://space.fmi.fi/image/",
+      "role": "Ground magnetic variations",
+      "publication_cadence_s": 10,
+      "status": "archive cited; event bytes not retrieved"
+    },
+    {
+      "id": "supermag",
+      "url": "https://supermag.jhuapl.edu/",
+      "role": "Ground magnetic variations, spatial support",
+      "publication_cadence_s": 60,
+      "status": "archive cited; event bytes not retrieved"
+    },
+    {
+      "id": "dscovr",
+      "url": "https://omniweb.gsfc.nasa.gov/ftpbrowser/dscovr_merged.html",
+      "role": "Upstream solar wind; separate propagation and boundary map needed",
+      "status": "archive cited; event bytes not retrieved"
+    },
+    {
+      "id": "omni",
+      "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html",
+      "role": "Bow-shock-shifted solar-wind plasma and field; not actual incoming tube wave",
+      "publication_cadence_s": 60,
+      "status": "catalog verified; event bytes not retrieved"
+    }
+  ],
+  "existing_receipts": [
+    {
+      "id": "lin",
+      "blob": "59da4f2401858e3a08057a47d8a33fd6b4bdee14",
+      "role": "Simulated integrated diagnostics and component-product keogram; not observed event"
+    },
+    {
+      "id": "auslamp",
+      "blob": "9dd2a7c4375ed689fffa8a857b1df6b8f52d6c02",
+      "role": "Separate Queensland MT transfer, 41 sites, not colocated with polar event; unloaded impedance not loaded boundary"
+    }
+  ],
+  "unpaid": [
+    "authenticated raw event records with timing and calibration",
+    "joint geometry/propagation map",
+    "vector electromagnetic flux and covariance observation operators",
+    "signed material tensor and its uncertainty",
+    "physical terminal loaded comparison",
+    "independently measured control cost",
+    "complete restored work ledger"
+  ],
+  "physical_admission": false
+}

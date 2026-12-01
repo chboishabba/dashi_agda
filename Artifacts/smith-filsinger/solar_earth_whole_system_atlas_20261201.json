@@ -1,5 +1,5 @@
 {
-  "status": "COMMON_EXTERIOR_ABSTRACT_COMPARISON_AND_IDENTIFIABILITY_SOURCE_WRITTEN",
+  "status": "OBSERVATIONAL_EVENT_AND_PARTIAL_COVARIANCE_CERTIFICATE_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -88,6 +88,8 @@
     "quantitative_atlas": "Docs/roadmaps/SolarEarthQuantitativeFeasibilityAtlas20261201.md",
     "quantitative_receipt": "Artifacts/smith-filsinger/solar_earth_quantitative_feasibility_atlas_20261201.json",
     "quantitative_consumer": "scripts/solar_earth_quantitative_feasibility_atlas.py",
-    "common_source_comparison": "scripts/solar_earth_common_source_comparison.py"
+    "common_source_comparison": "scripts/solar_earth_common_source_comparison.py",
+    "observation_certificate": "scripts/solar_earth_observation_certificate.py",
+    "evidence": "Artifacts/smith-filsinger/solar_earth_observational_evidence_20261201.json"
   }
 }
