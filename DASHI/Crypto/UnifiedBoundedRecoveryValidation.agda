@@ -15,3 +15,4 @@ import DASHI.Moonshine.JInvariantRiemannObserverResidualSufficiencyBidiExact
 import DASHI.Crypto.ModularSignedBlockResidualExact
 import DASHI.Crypto.ModularWrapHyperfabricExact
 import DASHI.Crypto.ModularHyperfabricTemporalWeldExact
+import DASHI.Crypto.ModularHyperfabricSharedReplayExact
