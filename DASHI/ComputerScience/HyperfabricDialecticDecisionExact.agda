@@ -82,12 +82,16 @@ module Decision (S : Set) (step : S → S) (P : S → Set) (seed : S) where
     N.unresolved h miss
 
   -- Retain both arguments, even when the chosen consumer is closed.
+  -- When both are unresolved the readout chooses the first receipt only;
+  -- the complete encounter retains the second and does not claim maximal
+  -- horizon, automatic synthesis, or sufficiency for future consumers.
   -- The original roles and the interaction position are independent
   -- coordinates supplied by the existing 27-chart, not derived from signs.
   record Encounter : Set where
     constructor encounter
     field
       index : Cube.Index S Nat Nat Nat Nat
+      historyMatchesSeed : Cube.Index.history index ≡ seed
       chart : XY.DialecticEncounter27
       first second : Observation
       responsePath : List Challenge
