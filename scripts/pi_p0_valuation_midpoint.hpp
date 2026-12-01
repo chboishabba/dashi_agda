@@ -16,13 +16,19 @@ static Factors intersectRemove(Factors&a,Factors&b){Factors g;size_t i=0,j=0;whi
 static Z product(const Factors& f,size_t a,size_t b){if(a==b)return 1;if(b-a==1){Z v;mpz_ui_pow_ui(v.get_mpz_t(),f[a].p,f[a].e);return v;}auto m=a+(b-a)/2;return product(f,a,m)*product(f,m,b);}
 static void divide(Z& x,const Z& g){if(g!=1){if(!mpz_divisible_p(x.get_mpz_t(),g.get_mpz_t()))throw runtime_error("nonexact factor");mpz_divexact(x.get_mpz_t(),x.get_mpz_t(),g.get_mpz_t());}}
 static Triple merge(Triple l,Triple r){mpz_mul(l.t.get_mpz_t(),l.t.get_mpz_t(),r.q.get_mpz_t());mpz_addmul(l.t.get_mpz_t(),l.p.get_mpz_t(),r.t.get_mpz_t());mpz_mul(l.p.get_mpz_t(),l.p.get_mpz_t(),r.p.get_mpz_t());mpz_mul(l.q.get_mpz_t(),l.q.get_mpz_t(),r.q.get_mpz_t());return l;}
+static Node leaf(unsigned a,const Atlas* atlas){
+Node n{split(a,a+1,2),{}, {}};if(a&&atlas){atlas->factor(n.p,2*a-1);atlas->factor(n.p,6*a-5);atlas->factor(n.p,6*a-1);addFactor(n.p,2,3);addFactor(n.p,3,1);atlas->factor(n.q,a,3);for(auto f:Factors{{2,18},{3,3},{5,3},{23,3},{29,3}})n.q.push_back(f);normalize(n.p);normalize(n.q);}return n;
+}
+static Node valuationJoin(Node l,Node r,Z* retained){
+auto g=intersectRemove(l.p,r.q);auto v=product(g,0,g.size());divide(l.x.p,v);divide(r.x.q,v);if(retained)*retained=v;auto pp=sumFactors(l.p,r.p),qq=sumFactors(l.q,r.q);return {merge(std::move(l.x),std::move(r.x)),std::move(pp),std::move(qq)};
+}
 // Same midpoint tree. Distinct interval subtrees commute in evaluation
 // order, NOT in multiplication order. Fixed child order at every join.
 using FactorWriter=void(*)(std::ostream&,const Z&);
 static Node walk(unsigned a,unsigned b,const Atlas* atlas,unsigned threads,bool reduced,std::ostream* trace=nullptr,FactorWriter emit=nullptr){
  if(trace&&!emit)throw runtime_error("missing factor writer");
  if(a==b)return {{1,1,0},{},{}};
- if(b-a==1){Node n{split(a,b,2),{}, {}};if(a&&atlas){atlas->factor(n.p,2*a-1);atlas->factor(n.p,6*a-5);atlas->factor(n.p,6*a-1);addFactor(n.p,2,3);addFactor(n.p,3,1);atlas->factor(n.q,a,3);for(auto f:Factors{{2,18},{3,3},{5,3},{23,3},{29,3}})n.q.push_back(f);normalize(n.p);normalize(n.q);}return n;}
+ if(b-a==1)return leaf(a,atlas);
  unsigned m=a+(b-a)/2;Node l,r;
  if(threads>1&&b-a>=1024){
   // Each asynchronous child owns its private postorder stream. No shared writes.
@@ -31,7 +37,7 @@ static Node walk(unsigned a,unsigned b,const Atlas* atlas,unsigned threads,bool 
   r=walk(m,b,atlas,threads-threads/2,reduced,trace?&rt:nullptr,emit);l=task.get();
   if(trace){auto lbytes=lt.str(),rbytes=rt.str();trace->write(lbytes.data(),lbytes.size());trace->write(rbytes.data(),rbytes.size());}
  }else{l=walk(a,m,atlas,1,reduced,trace,emit);r=walk(m,b,atlas,1,reduced,trace,emit);}
- if(atlas){auto g=intersectRemove(l.p,r.q);auto v=product(g,0,g.size());divide(l.x.p,v);divide(r.x.q,v);auto pp=sumFactors(l.p,r.p),qq=sumFactors(l.q,r.q);if(trace)emit(*trace,v);return {merge(std::move(l.x),std::move(r.x)),std::move(pp),std::move(qq)};}
+ if(atlas){Z g;auto n=valuationJoin(std::move(l),std::move(r),trace?&g:nullptr);if(trace)emit(*trace,g);return n;}
  Z g=1;if(reduced){mpz_gcd(g.get_mpz_t(),l.x.p.get_mpz_t(),r.x.q.get_mpz_t());divide(l.x.p,g);divide(r.x.q,g);}
  if(trace)emit(*trace,g);
  return {merge(std::move(l.x),std::move(r.x)),{}, {}};
