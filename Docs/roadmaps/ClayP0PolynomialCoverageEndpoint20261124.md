@@ -1,4 +1,8 @@
 
+## Live Section83 guarded whole-history consumer and intrinsic boundary moment join — 2026-12-01
+
+[Guarded exact tape paths, anchor-relative low-circuit repair, challenge/reopening, intrinsic common-normal moment composition](PNPSection83GuardedHistoryBoundaryMoment20261201.md). #1560 f29f7fb4 donor; no new native owner. 22 structured guarded reopens (N128 degree128, one signed edit,14 gates,515 steps), 1600 random original inputs, 40 partial horizons, three ANF schedule challenges reopened; 1932 boundary moment comparisons, 149 nonzero overlaps, rank1 dense-normal order9 controls, exact enclosure negative-Hunter but slower ordered-half join. JS executed, no native/CI, no universal coverage or complete data_clock. All thirteen contracts OPEN.
+
 ## Live Section82 indexed moment and ANF trace — 2026-12-01
 
 [Time-indexed intersection lattice, signed dual zero modes, trace replay, exact ANF terminal recovery](PNPSection82IndexedMomentANFTrace20261201.md). Actual five moment modes give identical original-source enclosure; 1760 moment comparisons, 39849 subset paths, repeated8192 events four occupied states. 28 quadratic/cubic rejecting reopens, 43828 original time edges, N4096 cubic37 gates. Corrected m1664256,k4 rho near1; no universal FFT/support or rank cutoff. Compact trace recipes and opt-in materialized traces, explicit residual refusal. JS executed; no native runs per user, no CI. ContinuationAllowance/data_clock integration and universal coverage remain open. All thirteen contracts OPEN.

@@ -180,6 +180,48 @@ function spectralMoments(flats,pins,d,deg,B,trace=false){
  return {moments,peak,ledger,scale:String(scale)};
 }
 
+
+// Section83: two-way intrinsic boundary-conditioned factorial moment join.
+// Occurrence identity and both original normal frames retained. No independence
+// assumption until their actual common normal space has been computed.
+function boundaryMoments(left,right,pins,d,deg,B,limit=8){
+ const P=basis(d,pins,B);
+ if(P.bad!==null)return {moments:Array(deg+1).fill(0n),boundary:[],rows:[],emptyPins:true};
+ const F=[left,right].map(F=>F.map(G=>G.map(([a,b])=>P.reduce(a,b))));
+ function frame(F){
+  let R=F.flat().map(([a])=>[a,0]),A=basis(d,R,B,true);
+  return A.chosen.map(j=>R[j]);
+ }
+ let U=frame(F[0]),V=frame(F[1]),W=U.slice(),D=[];
+ for(let [a] of V){
+  let A=basis(d,W,B),q=A.query(a);
+  if(!q){W.push([a,0]);continue}
+  let z=a;
+  for(let j=U.length;j<W.length;j++){B.pay(1+d);if(q[1]&bit(j+1))z^=W[j][0]}
+  D.push([z,0]);
+ }
+ ck(D.length===U.length+V.length-W.length&&basis(d,D,B).rank===D.length,"boundary rank");
+ if(D.length>limit)throw new Refusal("boundary width");
+ function local(F,U){
+  const A=basis(d,U,B),coord=a=>{let q=A.query(a);ck(q&&q[0]===0,"normal coordinate");return q[1]};
+  return {F:F.map(G=>G.map(([a,b])=>[coord(a),b])),D:D.map(([a])=>coord(a)),r:U.length};
+ }
+ let L=local(F[0],U),R=local(F[1],V),lift=1n<<BigInt(d-P.rank-W.length);
+ let M=Array(deg+1).fill(0n),rows=[],peak=0,edges=0,merges=0,zeroEdges=0;
+ for(let b=0;b<2**D.length;b++){
+  let make=C=>C.D.map((a,i)=>[a,b>>i&1]),lp=make(L),rp=make(R);
+  let A=indexedMoments(L.F,lp,L.r,deg,B),C=indexedMoments(R.F,rp,R.r,deg,B),J=Array(deg+1).fill(0n);
+  for(let j=0;j<=deg;j++)for(let i=0;i<=j;i++){B.pay(1+A.moments[i].toString(2).length+C.moments[j-i].toString(2).length);J[j]+=A.moments[i]*C.moments[j-i]}
+  for(let j=0;j<=deg;j++){B.pay(1);M[j]+=lift*J[j]}
+  peak=Math.max(peak,A.peak,C.peak);edges+=A.edges+C.edges;merges+=A.merges+C.merges;zeroEdges+=A.zeroEdges+C.zeroEdges;
+  const pack=x=>x.map(String);
+  B.pay(1+deg+D.length);
+  rows.push({boundary:b,left:pack(A.moments),right:pack(C.moments),join:pack(J),leftZero:pack(A.zero),rightZero:pack(C.zero),leftPaths:pack(A.paths),rightPaths:pack(C.paths)});
+ }
+ const dump=F=>F.map(G=>G.map(([a,b])=>[String(a),b]));
+ return {moments:M,boundary:D.map(([a])=>String(a)),rows,lift:String(lift),frames:[U,V].map(A=>A.map(([a])=>String(a))),local:[L,R].map(C=>({F:dump(C.F),D:C.D.map(String),r:C.r})),peak,edges,merges,zeroEdges};
+}
+
 function enclosureSolve(n,input,cap,maxDegree=2,mode='raw'){
  const B=new Work(cap),stats={components:0,maxComponent:0,active:0,degree:[],moments:0,queries:0,repairs:0,failedDegrees:0,rootBounds:[],momentMode:mode,indexedPeak:0,indexedEdges:0,indexedMerges:0,indexedZeroEdges:0,momentQueries:[]};
  try{
@@ -225,6 +267,13 @@ function enclosureSolve(n,input,cap,maxDegree=2,mode='raw'){
   }
   function sums(g,p,k){
     const m=g.F.length,deg=Math.min(m,2*k+1),T=Array(deg+1).fill(0n);
+    if(mode==='boundary'){
+      let cut=Math.floor(m/2),z=boundaryMoments(g.F.slice(0,cut),g.F.slice(cut),p,g.I.length,deg,B);
+      stats.indexedPeak=Math.max(stats.indexedPeak,z.peak??0);stats.indexedEdges+=z.edges??0;stats.indexedMerges+=z.merges??0;stats.indexedZeroEdges+=z.zeroEdges??0;
+      B.pay(1+g.ids.length+p.length+z.moments.length);
+      stats.momentQueries.push({time:stats.queries,degree:k,component:g.I[0],sourceIds:g.ids,pins:p.map(([a,b])=>[String(a),b]),cut,moments:z.moments.map(String),boundary:z.boundary,rows:z.rows,lift:z.lift,frames:z.frames,local:z.local});
+      return z.moments;
+    }
     if(['indexed','spectral','indexed-trace','spectral-trace'].includes(mode)){
       const z=mode.startsWith('indexed')?indexedMoments(g.F,p,g.I.length,deg,B,mode.endsWith('-trace')):spectralMoments(g.F,p,g.I.length,deg,B,mode.endsWith('-trace'));
       stats.indexedPeak=Math.max(stats.indexedPeak,z.peak);
@@ -288,7 +337,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([N>>i&1?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {solve,compactSolve,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {solve,compactSolve,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
