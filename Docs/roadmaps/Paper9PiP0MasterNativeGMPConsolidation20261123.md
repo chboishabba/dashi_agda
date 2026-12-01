@@ -3917,3 +3917,18 @@ modular checks, 414 corrupt odd units rejected, 50 corner pairs.
 Real-order quadratic residual is distinct from low-radix residue;
 normality requires an actual asymptotic source estimate. No CI,
 kernel or physical benchmark this cut. Preserve prior donor receipts.
+
+
+### P0 closure — one-division peeled readout and retained root budget
+
+Reconcile 2bb71d1982dea6b99d25058f3e00ee177df00312: concurrent
+valuation TraceDAG now bounds stable retained payload, not transient
+RSS; Vulkan integer fibre groundwork also present, no GPU performance
+promotion. Reuse the same peeled odd Q/T across radical-only retries.
+Upper strict floor test uses shifted numerator < (x+1)*odd T, without
+second division: floor(A/2^s)<integer B iff A<2^s B. Negative shift
+is exact. Source signed parity orders the adjacent corners. Literal
+window/trace still emitted, independent replay and paired mode hashes
+required. Campaign v4 checks peeled builds=1+series repairs,
+reuses=root repairs, retained payload <= peak <= budget. No change
+in 156-job matrix. Native source only, no execution/performance claim.

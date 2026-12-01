@@ -20,12 +20,20 @@ struct Corner {
   mpz_fdiv_q_2exp(q.get_mpz_t(),x.q.get_mpz_t(),vq);
   mpz_fdiv_q_2exp(t.get_mpz_t(),x.t.get_mpz_t(),vt);
  }
- Z bucket(const Z& root,const Z& five,unsigned bits,unsigned digits)const{
+ Z numerator(const Z& root,const Z& five,unsigned bits,unsigned digits)const{
   Z z=Z(426880)*root*five*q;
   const int64_t shift=int64_t(bits)-int64_t(digits)-int64_t(e);
   if(shift>=0)mpz_fdiv_q_2exp(z.get_mpz_t(),z.get_mpz_t(),static_cast<mp_bitcnt_t>(shift));
   else mpz_mul_2exp(z.get_mpz_t(),z.get_mpz_t(),static_cast<mp_bitcnt_t>(-shift));
-  return floor_div(z,t);
+  return z;
+ }
+ Z bucket(const Z& root,const Z& five,unsigned bits,unsigned digits)const{
+  return floor_div(numerator(root,five,bits,digits),t);
+ }
+ bool belowSuccessor(const Z& root,const Z& five,unsigned bits,unsigned digits,const Z& x)const{
+  // floor(positive real numerator / 2^shift) < integer bound iff
+  // the original unrounded numerator is strictly below that bound.
+  return numerator(root,five,bits,digits)<(x+1)*t;
  }
 };
 struct Pair {

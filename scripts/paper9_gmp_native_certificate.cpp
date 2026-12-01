@@ -257,6 +257,8 @@ int main(int argc,char** argv) {
   uint64_t scheduledMerges=0,rootReuseMerges=0;
   unsigned rootRepairs=0,seriesRepairs=0,squareSlackRepairs=0;
   std::optional<Triple> savedRoot,savedAdjacent;
+  std::optional<paper9_peeled::Pair> peeledPair;
+  uint64_t peeledBuilds=0,peeledReuses=0;
   std::optional<std::stringstream> savedTrace;
   Z decimal,five;
   if(peeled)mpz_ui_pow_ui(five.get_mpz_t(),5,digits);
@@ -318,13 +320,13 @@ int main(int argc,char** argv) {
    require(r*r<=radicand&&radicand<(r+1)*(r+1),"invalid strict floor sqrt");
    Window w;Z x;bool admitted=false;
    if(peeled){
-    paper9_peeled::Pair pair(a,b,n);
+    if(!reuseRoot){peeledPair.emplace(a,b,n);++peeledBuilds;}
+    else {require(peeledPair.has_value(),"missing peeled root");++peeledReuses;}
+    const auto& pair=*peeledPair;
     x=pair.high().bucket(r,five,bits,digits);
-    // Upper floor equal to lower floor iff original strict upper cross
-    // holds; using <= also covers a degenerate identical bound.
-    auto upper=pair.low().bucket(r+1,five,bits,digits);
-    require(x<=upper,"inverted peeled interval");
-    admitted=upper==x;
+    // The literal source parity orders positive adjacent sums. Compare
+    // the upper shifted numerator directly; no second large division.
+    admitted=pair.low().belowSuccessor(r+1,five,bits,digits,x);
     if(admitted)w=window(a,b,r,scale); // literal unchanged receipt
    }else{
     w=window(a,b,r,scale);
@@ -393,7 +395,10 @@ int main(int argc,char** argv) {
     if(valuationDAG)std::cout<<"DAG_SUMMARY hits="<<valuationTraceDAG->hits
       <<" reused_merges="<<valuationTraceDAG->reusedMerges<<" computed_merges="<<valuationTraceDAG->computedMerges
       <<" scheduled_merges="<<scheduledMerges<<" retained_nodes="<<valuationTraceDAG->retainedNodes
-      <<" peak_entries="<<valuationTraceDAG->peakEntries<<" reopened_bytes="<<valuationTraceDAG->reopenedBytes<<"\n";
+      <<" peak_entries="<<valuationTraceDAG->peakEntries<<" reopened_bytes="<<valuationTraceDAG->reopenedBytes
+      <<" retained_payload="<<valuationTraceDAG->retainedPayload<<" peak_retained_payload="<<valuationTraceDAG->peakRetainedPayload
+      <<" evicted_entries="<<valuationTraceDAG->evictedEntries<<" payload_budget="<<valuationTraceDAG->payloadBudget<<"\n";
+    if(peeled)std::cout<<"PEELED_SUMMARY builds="<<peeledBuilds<<" reuses="<<peeledReuses<<"\n";
     if(adaptive)std::cout<<"REPAIR_SUMMARY root_repairs="<<rootRepairs
       <<" series_repairs="<<seriesRepairs<<" square_slack_repairs="<<squareSlackRepairs
       <<" root_reused_merges="<<rootReuseMerges<<"\n";

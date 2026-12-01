@@ -29,7 +29,7 @@ def main():
         "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
         "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",
         "check_pi_p0_consolidated_acceptance.py",Path(__file__).name]
-    header=dict(schema="paper9-proof-throughput-v3",manifest=fingerprint([scripts/n for n in deps]),
+    header=dict(schema="paper9-proof-throughput-v4",manifest=fingerprint([scripts/n for n in deps]),
         host=dict(system=platform.platform(),machine=platform.machine(),compiler=capture(["g++","--version"]),
                   cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),"unknown"),
                   gmp=capture(["pkg-config","--modversion","gmp"]),openssl=capture(["pkg-config","--modversion","openssl"])),
@@ -74,12 +74,21 @@ def main():
             if rr["root_repairs"]+rr["series_repairs"]!=int(counter["attempts"])-1 or int(counter["source_traversals"])!=1+rr["series_repairs"]: raise ValueError("repair accounting")
             if case=="guard" and rr["root_repairs"]<1: raise ValueError("guard-only control")
             if case=="series" and rr["series_repairs"]<1: raise ValueError("series extension control")
+        if m=="valuation4_dag_peeled":
+            lines=[l for l in r["stdout"].splitlines() if l.startswith("PEELED_SUMMARY ")]
+            if len(lines)!=1: raise ValueError("peeled counters")
+            pr={k:int(v) for k,v in (s.split("=",1) for s in lines[0].split()[1:])}
+            if pr["builds"]!=1+rr["series_repairs"] or pr["reuses"]!=rr["root_repairs"]:
+                raise ValueError("peeled root accounting")
         if m in ("dag","adaptive","valuation4_dag","valuation4_dag_adaptive","valuation4_dag_peeled"):
             dag=[l for l in r["stdout"].splitlines() if l.startswith("DAG_SUMMARY ")]
             if len(dag)!=1: raise ValueError("DAG counters")
             dr={k:int(v) for k,v in (t.split("=",1) for t in dag[0].split()[1:])}
             if dr["computed_merges"]+dr["reused_merges"]!=dr["scheduled_merges"] or dr["peak_entries"]>8192:
                 raise ValueError("DAG accounting")
+            if m in ("valuation4_dag","valuation4_dag_adaptive","valuation4_dag_peeled"):
+                if not 0<=dr["retained_payload"]<=dr["peak_retained_payload"]<=dr["payload_budget"] or dr["evicted_entries"]<0:
+                    raise ValueError("retained payload budget")
             if int(counter["attempts"])==1 and (dr["hits"] or dr["reused_merges"] or dr["reopened_bytes"]):
                 raise ValueError("unexpected first-attempt reuse")
             if case=="series" and m in ("valuation4_dag","valuation4_dag_adaptive","valuation4_dag_peeled") and not (dr["hits"] and dr["reused_merges"] and dr["reopened_bytes"]):
