@@ -192,3 +192,7 @@ See atlas §19 and Artifacts/smith-filsinger/solar_earth_evidence_join_20261201.
 ### Actual event ingress and clock correspondence
 
 See atlas §20 and scripts/solar_earth_event_observation_join.py. Official OMNI/IMAGE archive formats verified; local acquisition and hash-bound radar overlap consumer written, not run. No missing values filled or time-shift treated as known propagation. Latitudinal IMAGE subset only; original DSCOVR and longitudinal SuperMAG not replayed. P0 common boundary/load/cost remains unestablished. 38 fixture families.
+
+### Physical boundary decision and unresolved observational upper
+
+See quantitative atlas §21 and Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json. Actual archive attempts blocked. Original published 7.7 GJ local reconstructed heating versus 12.4 TJ regional extrapolation retained. Existing joint feasibility gate adds exact conditional energy-only upper and reverse source requirement, explicitly refuses missing uppers and inconsistent premises. No physically identified numerical useful-work upper or positive witness, no new fixture family, no new execution. Passive terminal observation and signed spatial boundary remain the controlling P0 gaps.

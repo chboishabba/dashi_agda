@@ -76,6 +76,40 @@ def disjoint_boundary(ports):
         if p['scope'] not in ('external','internal'):raise ValueError('boundary scope')
     return sum((q(p['work']) for p in ports if p['scope']=='external'),F(0))
 
+def boundary_outer(exterior_upper, other_input_upper, storage_release_upper,
+                   mandatory_loss_lower, target=0):
+    """Energy-only necessary bound for ONE declared physical boundary.
+    Each input is nonnegative exact work or None for unavailable upper.
+    No mandatory loss lower may be transferred from another candidate
+    or spatial support. No raw measured deposition promoted to a bound.
+    A zero storage-release upper is justified by full restoration, not
+    assumed for an observed finite event. All unlisted losses must be
+    nonnegative; signed influx at side/basal boundaries is other input.
+    A passive terminal is a subset of all useful output, never heating.
+    """
+    xs=[None if x is None else q(x) for x in
+        (exterior_upper,other_input_upper,storage_release_upper)]
+    loss,need=q(mandatory_loss_lower),q(target)
+    if any(x is not None and x<0 for x in xs) or min(loss,need)<0:
+        raise ValueError('nonnegative energy envelope')
+    required=loss+need
+    # Reverse necessary bound on exterior work, only when every other
+    # contribution has a finite upper. No efficiency or design inferred.
+    reverse=None if any(x is None for x in xs[1:]) else max(F(0),required-xs[1]-xs[2])
+    if any(x is None for x in xs):
+        return dict(useful_lower=F(0),useful_upper=None,
+                    exterior_required_lower=reverse,status='UNIDENTIFIED_UPPER',
+                    physical_admission=False)
+    cap=sum(xs)-loss
+    if cap<0:
+        return dict(useful_lower=None,useful_upper=None,
+                    exterior_required_lower=reverse,status='INCONSISTENT_PREMISES',
+                    physical_admission=False)
+    return dict(useful_lower=F(0),useful_upper=cap,
+                exterior_required_lower=reverse,
+                status='TARGET_EXCLUDED' if need>cap else 'TARGET_NOT_EXCLUDED',
+                physical_admission=False)
+
 def dc_passive_attainment():
     """Recover original W5 donor. Constant external voltage, fixed
     feed/outer losses, common admissible channel resistance floor and
@@ -98,6 +132,12 @@ def dc_passive_attainment():
                 physical_admission=False)
 
 def fixture():
+    # Extend existing whole-system gate checks; no new fixture family.
+    assert boundary_outer(None,0,0,0)['useful_upper'] is None
+    assert boundary_outer(20,0,0,12,9)['status']=='TARGET_EXCLUDED'
+    assert boundary_outer(20,0,0,12,9)['exterior_required_lower']==21
+    assert boundary_outer(10,0,0,12)['status']=='INCONSISTENT_PREMISES'
+    assert boundary_outer(20,None,0,12)['useful_upper'] is None
     R=F; cap=dc_passive_attainment()['cap']
     contract=dict(source='abstract-common-source',boundary='abstract-boundary',
                   clock='one normalized cycle',resources='same declared resources',unit='normalized work')

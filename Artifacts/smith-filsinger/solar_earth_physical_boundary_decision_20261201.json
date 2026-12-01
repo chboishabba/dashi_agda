@@ -1,0 +1,63 @@
+{
+  "status": "PUBLISHED_ENERGY_SCALE_AND_BOUNDARY_IDENTIFIABILITY_REAUDITED",
+  "head_before": "0bd1b090a8f8f2c4a09e4ca8d45493c32d5e37ec",
+  "source": {
+    "doi": "10.1029/2024JA032633",
+    "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2024JA032633",
+    "duration_s": 8100,
+    "local_cube_J": 7700000000,
+    "regional_joule_J": 12400000000000,
+    "regional_friction_J": 7300000000000,
+    "regional_ionization_J": 8700000000000,
+    "local_mean_W": 950617.2839506173,
+    "regional_joule_mean_W": 1530864197.5308642,
+    "regional_friction_mean_W": 901234567.9012346,
+    "extrapolation_ratio": 1610.3896103896104,
+    "scope": "published modeled/reconstructed heating, not terminal work; EM proxies alternatives; kinetic deposition not independently additive at a wider upstream boundary"
+  },
+  "retrieval_attempts": [
+    {
+      "archive": "NASA monthly HRO 1min",
+      "url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201712.asc",
+      "result": "web fetch rejected size 13392000 bytes; direct download failed"
+    },
+    {
+      "archive": "NASA HAPI info and 5min subset",
+      "result": "web inaccessible"
+    },
+    {
+      "archive": "OMNIWeb CGI subset",
+      "result": "web inaccessible"
+    },
+    {
+      "archive": "IMAGE",
+      "result": "web inaccessible"
+    }
+  ],
+  "bound": {
+    "exterior_upper_J": null,
+    "other_input_upper_J": null,
+    "storage_release_upper_J": null,
+    "mandatory_loss_lower_J": 0,
+    "useful_lower_J": 0,
+    "useful_upper_J": null,
+    "status": "UNIDENTIFIED_UPPER",
+    "interpretation": "0 is a trivial nonnegative useful-work bound, not a measured zero. No finite upper identified from current observations; not physically infinite energy."
+  },
+  "simulated_boundary": {
+    "receipt": "solar_lower_boundary_receipt_20261126.json",
+    "blob": "0ad3aebca08e36ff2155835b59cebe7594c7acac",
+    "reported_200s_net_upstream_GW": 13.721687047053322,
+    "conditional_nonnegative_lower_exit_interval_GW": [
+      0,
+      13.721687047053322
+    ],
+    "scope": "prior Lin diagnostic, only if same restored boundary with no other input and nonnegative remaining net exits/loss; not fixed-source upper across changed loading, not EISCAT observation"
+  },
+  "independent_passive_evidence": {
+    "url": "https://space.fmi.fi/gic/man_ascii/",
+    "scope": "public annual measured GIC archive includes 2017; exact event samples not retrieved, missing/quality cautions from provider, current alone not terminal work; separate location and boundary; no infrastructure design or operation inferred"
+  },
+  "physical_admission": false,
+  "execution": "publication and archive access checked; arithmetic on rounded source values; no new raw replay or local solver/kernel/CI; existing fixture family extended only"
+}

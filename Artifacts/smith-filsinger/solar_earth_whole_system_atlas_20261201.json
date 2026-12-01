@@ -1,5 +1,5 @@
 {
-  "status": "EVENT_OBSERVATION_INGRESS_SOURCE_WRITTEN",
+  "status": "PHYSICAL_BOUNDARY_UPPER_UNIDENTIFIED_ARCHIVE_ACCESS_BLOCKED",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "prior radar replay recovered; exact conditional comparison with missing bounds and coverage retained; physical same-source loaded net unresolved",
+    "scope": "actual publication energy-scale separation and conditional boundary work envelope; no new raw replay or physical loaded useful-work bound",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
@@ -102,6 +102,7 @@
     "joint_feasibility_receipt": "Artifacts/smith-filsinger/solar_earth_joint_feasibility_gate_20261201.json",
     "evidence_join": "Artifacts/smith-filsinger/solar_earth_evidence_join_20261201.json",
     "evidence_join_consumer": "scripts/solar_earth_evidence_join.py",
-    "event_observation_join": "scripts/solar_earth_event_observation_join.py"
+    "event_observation_join": "scripts/solar_earth_event_observation_join.py",
+    "physical_boundary_decision": "Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json"
   }
 }

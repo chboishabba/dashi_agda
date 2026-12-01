@@ -126,9 +126,10 @@
     "owner": "scripts/solar_earth_event_observation_join.py",
     "omni_url": "https://cdaweb.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201712.asc",
     "image_url": "https://space.fmi.fi/image/www/data_download.php?starttime=2017121802&length=240&format=text&sample_rate=10&stations=LYR_HOR_BJN_SOR",
-    "status": "source-written; web IMAGE download inaccessible, no raw records newly retrieved",
+    "status": "monthly OMNI exceeds web fetch size; direct download failed; HAPI/CGI and IMAGE inaccessible; existing local ingress unrun",
     "expected_event_minutes": 135,
     "expected_image_timestamps_per_station": 810,
     "scope": "clock overlap only, not physical source or directional inference"
-  }
+  },
+  "physical_boundary_decision": "Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json"
 }
