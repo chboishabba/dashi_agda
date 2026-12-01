@@ -16,10 +16,10 @@ import Data.Nat.Properties as ℕP
 open import Relation.Binary.PropositionalEquality using
   (cong; cong₂; sym; trans; subst)
 open import DASHI.Foundations.RealAnalysisAxioms
-  using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; absℝ; _≤ℝ_; _<ℝ_;
+  using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_; _<ℝ_;
          ≤ℝ-refl; ≤ℝ-trans; absZero; subSelf; strictToNonnegative;
          absAddSubadditive; subAddCancelMiddle; +-mono-≤;
-         +-identityʳ)
+         +-identityʳ; *-comm; *-assoc; mulOneʳ; subMulDistributes)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -34,6 +34,8 @@ import DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact as E1
 import DASHI.Physics.YangMills.YMClayE1OriginalNormalizedRefinementCauchyExact as Ref
 import DASHI.Physics.YangMills.YMClaySUNNativeBlockedPositiveHolonomyExact as Block
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
+import DASHI.Physics.YangMills.YangMillsPhysicalFiniteMeasureCylinderAlgebraExact as Finite
+import DASHI.Physics.YangMills.YMClayE1OriginalSUNDependentCylinderExact as Native
 import DASHI.Physics.YangMills.YMClayOriginalVariableWilsonCovarianceSourceExact as Wilson
 
 -- Use the literal native Block.FineTail at l=1, not a fresh carrier.
@@ -208,6 +210,112 @@ module _
           (observableTransportResidual selection observable m)
           (normalizedMeasureResidual selection observable m)))
       (+-mono-≤ transportBound measureBound)
+
+  -- The old side-four cross-numerator theorem requested positive
+  -- division cancellation as a separate input. On the accepted E1
+  -- source it follows from the already-selected quotient scale and
+  -- self laws. No inverse authority or fresh scalar field axiom.
+  partitionCancellationFromExistingDivision :
+    ∀ numerator z →
+    Quotient.Nonzero quotient z →
+    Quotient.divide quotient numerator z *ℝ z ≡ numerator
+  partitionCancellationFromExistingDivision numerator z nonzero =
+    trans (*-comm (Quotient.divide quotient numerator z) z)
+      (trans
+        (sym (Division.divideScaleNumerator division z numerator z nonzero))
+        (trans
+          (cong (λ value → Quotient.divide quotient value z)
+            (*-comm z numerator))
+          (trans
+            (Division.divideScaleNumerator division numerator z z nonzero)
+            (trans
+              (cong (λ value → numerator *ℝ value)
+                (Division.divideSelf division z nonzero))
+              (mulOneʳ numerator)))))
+
+  ActualNativeFiniteIntegrationHere =
+    Ref.ActualNativeFiniteIntegrationHere
+      theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+
+  LinksAt : Nat → Set
+  LinksAt =
+    Native.ActualLinks theory traceData exponential beta oneLink bilateral
+      (Quotient.divide quotient)
+
+  sourcePartition : Nat → ℝ
+  sourcePartition n = Physical.partitionFunction (nativeMeasureHere n)
+
+  sourceNumerator : (n : Nat) → (LinksAt n → ℝ) → ℝ
+  sourceNumerator n = Finite.unnormalizedNumerator (nativeMeasureHere n)
+
+  sourceMoment : (n : Nat) → (LinksAt n → ℝ) → ℝ
+  sourceMoment n = Physical.normalizedExpectation (nativeMeasureHere n)
+
+  sourceMomentTimesPartition :
+    (finite : ActualNativeFiniteIntegrationHere) →
+    ∀ n (test : LinksAt n → ℝ) →
+    sourceMoment n test *ℝ sourcePartition n ≡ sourceNumerator n test
+  sourceMomentTimesPartition finite n test =
+    partitionCancellationFromExistingDivision
+      (sourceNumerator n test) (sourcePartition n)
+      (E1.nonzero finite n)
+
+  actualCoarsePullbackNumerator :
+    (selection : SelectedNativeCylinderAlgebraHere) →
+    E1.Observable selection → Nat → ℝ
+  actualCoarsePullbackNumerator selection observable m =
+    sourceNumerator (nextCutoff m)
+      (λ fine → E1.selectedSection selection observable m
+        (Block.nativeSUNBlockLinks {m = m} {l = 1} theory fine))
+
+  actualCoarseBareNumerator :
+    (selection : SelectedNativeCylinderAlgebraHere) →
+    E1.Observable selection → Nat → ℝ
+  actualCoarseBareNumerator selection observable m =
+    sourceNumerator m (E1.selectedSection selection observable m)
+
+  actualDyadicCrossNumerator :
+    (selection : SelectedNativeCylinderAlgebraHere) →
+    E1.Observable selection → Nat → ℝ
+  actualDyadicCrossNumerator selection observable m =
+    actualCoarsePullbackNumerator selection observable m
+      *ℝ sourcePartition m
+      -ℝ actualCoarseBareNumerator selection observable m
+      *ℝ sourcePartition (nextCutoff m)
+
+  -- Lift the existing fixed-side normalized cross-numerator
+  -- factorization to every literal native dyadic refinement.
+  -- Both partitions are the original Wilson partitions; no equality
+  -- of bare coarse and fine pushed-forward laws is asserted.
+  actualDyadicCrossNumeratorFactor :
+    (finite : ActualNativeFiniteIntegrationHere) →
+    (selection : SelectedNativeCylinderAlgebraHere) →
+    (observable : E1.Observable selection) → ∀ m →
+    actualDyadicCrossNumerator selection observable m
+      ≡ normalizedMeasureResidual selection observable m
+        *ℝ (sourcePartition (nextCutoff m) *ℝ sourcePartition m)
+  actualDyadicCrossNumeratorFactor finite selection observable m =
+    let
+      f = coarsePullbackMoment selection observable m
+      b = actualSelectedSequenceHere selection observable m
+      zf = sourcePartition (nextCutoff m)
+      zb = sourcePartition m
+      fineReconstruction = sourceMomentTimesPartition finite (nextCutoff m)
+        (λ fine → E1.selectedSection selection observable m
+          (Block.nativeSUNBlockLinks {m = m} {l = 1} theory fine))
+      bareReconstruction = sourceMomentTimesPartition finite m
+        (E1.selectedSection selection observable m)
+    in
+    trans
+      (cong₂ _-ℝ_
+        (cong (λ numerator → numerator *ℝ zb) (sym fineReconstruction))
+        (cong (λ numerator → numerator *ℝ zf) (sym bareReconstruction)))
+      (trans
+        (cong₂ _-ℝ_ (*-assoc f zf zb)
+          (trans (*-assoc b zb zf)
+            (cong (λ value → b *ℝ value) (*-comm zb zf))))
+        (sym (subMulDistributes f b (zf *ℝ zb))))
 
   -- Reindex only the actual physical sequence. No claim of convergence
   -- on intermediate lattice sizes is inferred from this subsequence.
