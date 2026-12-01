@@ -1,0 +1,28 @@
+{
+  "scope": "exact committed JS source body-text lowering and signed CFG wire header/seed; synthetic body, not actual Blaze execution",
+  "blobs": {
+    "cfg_wire.js": "bf85b00c3a53fca750acb1594ddce725340c4e5c",
+    "lower_kept_cfg.js": "76d3f7350060ff679836b02b97e1337f199ce99e",
+    "check_kept_cfg.js": "b26a3c365e2a2fd710213627b33442a5db7bfc86"
+  },
+  "executed": {
+    "cyclic_inputs": 1024,
+    "positive_assertions": 2048,
+    "negative_refusals": 7,
+    "wire_header_seed_roundtrips": 256
+  },
+  "environment": "isolated V8; exact fetched modules, assert and Buffer shims for deterministic JS computation; not native process execution",
+  "source_written_not_executed": {
+    "fracdash-impl/native/typed_cfg_checkpoint.hpp": "d35753f3c2ade7223262f2ef62766191691e6dd9",
+    "fracdash-impl/native/hf_run.cpp": "50f57d339ec6e853a5dbb9aa79534220d2ba33d1",
+    "scripts/compiler_frontend_graph_20261201/run_blaze_campaign.sh": "bdb686dffaf0bf0ded2c3e462f209f64f8f06c08",
+    "scripts/compiler_frontend_graph_20261201/check_native_cfg_cli.js": "c3067e3474fe1420a2f8fb452f71690592f352b6",
+    "scripts/compiler_frontend_graph_20261201/check_blaze_integration.js": "722dee3965b3ea05aad8f2b6eab397c9f1ba9655",
+    "scripts/compiler_frontend_graph_20261201/blaze_kept_export.rs.inc": "676eb48efb2daabd7966fb5f8307b9802730cd47"
+  },
+  "limits": [
+    "No Blaze/Rust execution, no C++ compilation of new checkpoint owner, no CI or Agda kernel execution.",
+    "Native prior CFG receipt remains separate; no performance claim.",
+    "No complete arbitrary compiler, memory/borrow/checked arithmetic frontend, unbounded calls or self-hosting."
+  ]
+}
