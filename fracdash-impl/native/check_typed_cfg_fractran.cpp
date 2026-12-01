@@ -92,13 +92,13 @@ int main(){
             if(gen()%3==0)no.phi={{1,0}};
             auto k=gen()%8;
             switch(k){
-                case 0:code.push_back(row(O::constant,gen()%2,0,0,static_cast<unsigned>(gen()%8),yes));break;
-                case 1:code.push_back(row(O::add,gen()%2,gen()%2,gen()%2,0,yes));break;
-                case 2:code.push_back(row(O::load,gen()%2,0,0,0,yes));break;
-                case 3:code.push_back(row(O::store,0,gen()%2,0,0,yes));break;
-                case 4:code.push_back(row(O::jump,0,0,0,0,yes));break;
-                case 5:code.push_back(row(O::branchZero,0,gen()%2,0,0,yes,no));break;
-                case 6:code.push_back(row(O::emit,0,gen()%2,0,0,yes));break;
+                case 0:code.push_back(row(O::constant,gen()%2,0,0,static_cast<unsigned>(gen()%8),std::move(yes)));break;
+                case 1:code.push_back(row(O::add,gen()%2,gen()%2,gen()%2,0,std::move(yes)));break;
+                case 2:code.push_back(row(O::load,gen()%2,0,0,0,std::move(yes)));break;
+                case 3:code.push_back(row(O::store,0,gen()%2,0,0,std::move(yes)));break;
+                case 4:code.push_back(row(O::jump,0,0,0,0,std::move(yes)));break;
+                case 5:code.push_back(row(O::branchZero,0,gen()%2,0,0,std::move(yes),std::move(no)));break;
+                case 6:code.push_back(row(O::emit,0,gen()%2,0,0,std::move(yes)));break;
                 default:code.push_back(row(O::halt));break;
             }
         }
