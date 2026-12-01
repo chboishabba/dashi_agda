@@ -46,7 +46,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted"
+      "constructed": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; W13.1 original owner history capture and same-metric observer source-written"
     },
     "C_radion": {
       "owner": [
@@ -222,7 +222,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted"
+      "constructed": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; W13.1 original owner history capture and same-metric observer source-written"
     },
     "G4_Einstein_RMHD": {
       "owner": [
@@ -242,7 +242,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; G4 original owners corrected, previous G3/F8 cross-lane donors retained in roadmap"
+      "constructed": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; G4 original owners corrected, previous G3/F8 cross-lane donors retained in roadmap; W13.1 original owner history capture and same-metric observer source-written"
     }
   },
   "donor_prs": {
@@ -352,9 +352,10 @@
       "scope": "harmonic reduced Einstein comparator, not physical constraint propagation/causal domain",
       "source_equation": "reduced Ricci=0 plus independent subsidiary constraints",
       "physical_paid": false,
-      "source_git_blob_sha1": "fec8607393777aec1b39339660ea07a31a3cf703",
+      "source_git_blob_sha1": "bf65d5c68b27dce4f132f396dc86fc3122f7f489",
       "checker_git_blob_sha1": "e634f687e0e6adb9785ba3318e10ac4a1b52effd",
-      "historical_source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6"
+      "historical_source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6",
+      "previous_source_git_blob_sha1": "fec8607393777aec1b39339660ea07a31a3cf703"
     },
     "g4_curved_frame": {
       "lanes": [
@@ -1278,13 +1279,14 @@
         "G4_Einstein_RMHD"
       ],
       "source_owner": "scripts/check_engineered_gravity_g3_harmonic.py",
-      "source_git_blob_sha1": "fec8607393777aec1b39339660ea07a31a3cf703",
+      "source_git_blob_sha1": "bf65d5c68b27dce4f132f396dc86fc3122f7f489",
       "checker": "scripts/check_engineered_gravity_global_g3_g4.py",
       "checker_git_blob_sha1": "41a7704dfffb1537a094dbee3a3e8446c439facf",
       "physical_paid": false,
       "scope": "Literal G3 global positive conformal seed and BR280 full-space York/Newton/primitive proof candidates; RMHD stiff-fluid principal cone; initial gauge subsidiary and local Cauchy route; invariant receiver causal projection. No PDE or physical acceptance.",
       "source_equation": "G3 int r V=1/18; G4 Q=1/375000; contraction<=7Q; H-w c_s^2 nn^T-DD^T positive; 2 E(n,.)=normal C derivative; G(V,V)=g_H(v,v)+p_y^2/b^2",
-      "historical_source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6"
+      "historical_source_git_blob_sha1": "6c6ab7ee9ecdd6a723f6caf0797dfa8c090744a6",
+      "previous_source_git_blob_sha1": "fec8607393777aec1b39339660ea07a31a3cf703"
     },
     "w12_2_global_seed_enclosure": {
       "lanes": [
@@ -1333,12 +1335,13 @@
         "G4_Einstein_RMHD"
       ],
       "source_owner": "scripts/check_hopf369_br283_284_g4_coupled.py",
-      "source_git_blob_sha1": "76d1c763bb6e16f424e651286176f50fa1786bcf",
+      "source_git_blob_sha1": "85199c26d74a2a6b280ff72c4b56de7eacf4149f",
       "checker": "scripts/run_engineered_gravity_global_seed_evolution.py",
       "checker_git_blob_sha1": "87e92d4e30a80b200a9650427433744563b781ed",
       "physical_paid": false,
       "scope": "Source-written opt-in original G3 and BR283 finite-box seed adapter; not locally executed; historical defaults retained.",
-      "source_equation": "original g,v,U layout; discrete initial harmonic projection; unchanged original RHS"
+      "source_equation": "original g,v,U layout; discrete initial harmonic projection; unchanged original RHS",
+      "previous_source_git_blob_sha1": "76d1c763bb6e16f424e651286176f50fa1786bcf"
     },
     "w12_4_original_mode3_receiver_dual": {
       "lanes": [
@@ -1406,6 +1409,20 @@
       "physical_paid": false,
       "scope": "Separate closed homogeneous effective action and same-event stress inverse; not original apparatus/EM source identity. Coarse family contract covers all 12 lanes.",
       "source_equation": "C_H'= -2 theta C_H; rho=K+V+e; e'= -4J e-e X'; Q sign non-descent"
+    },
+    "w13_1_original_history_receiver": {
+      "lanes": [
+        "B_bulk",
+        "G3_vacuum",
+        "G4_Einstein_RMHD"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_g3_harmonic.py",
+      "source_git_blob_sha1": "bf65d5c68b27dce4f132f396dc86fc3122f7f489",
+      "checker": "scripts/check_engineered_gravity_original_history_receiver.py",
+      "checker_git_blob_sha1": "0ddcf0ba76ab9d4c6c58a1e5ab8c83011400004e",
+      "physical_paid": false,
+      "scope": "Original owner opt-in capture plus common metric geodesic/parallel-frame receiver and signed central defects. Standalone fixture tests only; original paths unexecuted.",
+      "source_equation": "dV/dt=-Gamma(V,V)/V^0; dF/dt=-Gamma(V,F)/V^0; g_H(V_H,V_H)=G(V,V)-p_y²/q"
     }
   },
   "source_action_reconciliation": {

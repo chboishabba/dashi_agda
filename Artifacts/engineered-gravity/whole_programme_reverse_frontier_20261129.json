@@ -91,7 +91,7 @@
         "scripts/check_engineered_gravity_hopf_axial_trajectory.py",
         "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
       ],
-      "existing": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted",
+      "existing": "W12.1 global G3 seed, local Cauchy and causal horizontal/fibre receiver candidates.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; W13.1 original owner history capture and same-metric observer source-written",
       "reverse_completion": "Verify global seed and Cauchy argument; native contained slab, same-event receiver convergence; same-horizontal shortcut refused.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
       "original_unpaid": [
         "original full spacetime same-event null path",
@@ -106,7 +106,7 @@
         "S5_certification"
       ],
       "physical_paid": false,
-      "coarse_first": "execute source-identical full metric and causal observer",
+      "coarse_first": "Execute source-pinned original owner and shared receiver; inspect signed constraint residual and retained path. No new source model.",
       "coarse_receiver": "same-event null and backreaction",
       "coarse_branch": "G3_vacuum"
     },
@@ -321,7 +321,7 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_engineered_gravity_g3_harmonic_receiver.py"
       ],
-      "existing": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted",
+      "existing": "W12.1 literal global Hopf seed, initial gauge/constraint and local physical Cauchy candidate, invariant receiver.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; W13.1 original owner history capture and same-metric observer source-written",
       "reverse_completion": "Independent analytic review; native validated causal slab, same-event curvature observer convergence.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
       "original_unpaid": [
         "physical subsidiary constraints and boundary",
@@ -336,7 +336,7 @@
         "S5_certification"
       ],
       "physical_paid": false,
-      "coarse_first": "execute original forward/observer bridge",
+      "coarse_first": "Execute source-pinned original owner and shared receiver; inspect signed constraint residual and retained path. No new source model.",
       "coarse_receiver": "same-event curvature and continuum",
       "coarse_branch": "G3_vacuum"
     },
@@ -346,7 +346,7 @@
         "scripts/check_engineered_gravity_g3_harmonic.py",
         "scripts/check_f8_material_momentum_frame_weld.py"
       ],
-      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; G4 original owners corrected, previous G3/F8 cross-lane donors retained in roadmap",
+      "existing": "W12.1 original BR280 global York/Newton/primitive, stiff RMHD principal and local Cauchy route.; W12.2 executable approximate original seed and analytic truncation bounds; W12.3 opt-in original finite-box seed integration written, unexecuted; G4 original owners corrected, previous G3/F8 cross-lane donors retained in roadmap; W13.1 original owner history capture and same-metric observer source-written",
       "reverse_completion": "Verify covariant extension, global seed residual/derivatives, nonlinear evolution/receiver convergence; shock entropy separate.; wire seed packet into literal evolution owner with discrete gauge and numerical/curvature residual verification; execute opt-in integration and actual numerical/curvature convergence.",
       "original_unpaid": [
         "York physical matter initial data",
@@ -361,7 +361,7 @@
         "S5_certification"
       ],
       "physical_paid": false,
-      "coarse_first": "execute original full evolution and neutral observer",
+      "coarse_first": "Execute source-pinned original owner and shared receiver; inspect signed constraint residual and retained path. No new source model.",
       "coarse_receiver": "matched source/receiver and convergence",
       "coarse_branch": "BR280_BR283_original"
     }
@@ -874,6 +874,24 @@
       "original branch-specific action/constraint/evolution/receiver inhabitation; no replacement with homogeneous example",
       "actual calibrated apparatus and genuine higher-dimensional physical source",
       "independent verification and original execution"
+    ],
+    "physical_paid": false
+  },
+  "w13_1_original_history_receiver": {
+    "reference_head": "879191be3320edc17ecbbb6ad838b481031720f3",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checker": "scripts/check_engineered_gravity_original_history_receiver.py",
+    "checker_git_blob_sha1": "0ddcf0ba76ab9d4c6c58a1e5ab8c83011400004e",
+    "written": [
+      "original G3/G4 optional capture",
+      "same metric interpolated geodesic and transported frame",
+      "signed grid-centre constraint and full observer phase history",
+      "source hash gate"
+    ],
+    "remaining": [
+      "execute actual original paths and inspect residuals",
+      "common physical tube, continuum and physical acceptance",
+      "remaining W13.0 original coarse source fibres"
     ],
     "physical_paid": false
   }

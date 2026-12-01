@@ -138,6 +138,7 @@ CORE=(
     "check_f8_mode3_coupled_cfl.py",
     "check_tov_wall_fuchsian_weld.py",
     "check_engineered_gravity_coarse_action.py",
+    "check_engineered_gravity_original_history_receiver.py",
     "check_tov_repaired_static_graph_domain.py",
     "check_tov_repaired_compatible_initial_data.py",
     "check_tov_repaired_noether_receiver_closure.py",

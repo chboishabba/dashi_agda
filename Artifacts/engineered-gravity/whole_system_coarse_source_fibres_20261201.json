@@ -77,15 +77,16 @@
     {
       "lane": "B_bulk",
       "branch": "G3_vacuum",
-      "existing": "global Hopf seed + invariant Routh",
-      "missing_coarse_weld": "execute source-identical full metric and causal observer",
+      "existing": "global Hopf seed + invariant Routh; W13.1 original history/observer adapter written",
+      "missing_coarse_weld": "Execute source-pinned original path, inspect actual residual and metric/receiver history; continuum and physical acceptance separate.",
       "receiver": "same-event null and backreaction",
       "terminal_unpaid": [
         "original full spacetime same-event null path",
         "constraint-compatible physical causal boundary",
         "converged receiver with source backreaction"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "SOURCE_WRITTEN_ORIGINAL_PATH_NOT_EXECUTED"
     },
     {
       "lane": "C_radion",
@@ -194,30 +195,48 @@
     {
       "lane": "G3_vacuum",
       "branch": "G3_vacuum",
-      "existing": "global vacuum seed + harmonic + Routh",
-      "missing_coarse_weld": "execute original forward/observer bridge",
+      "existing": "global vacuum seed + harmonic + Routh; W13.1 original history/observer adapter written",
+      "missing_coarse_weld": "Execute source-pinned original path, inspect actual residual and metric/receiver history; continuum and physical acceptance separate.",
       "receiver": "same-event curvature and continuum",
       "terminal_unpaid": [
         "physical subsidiary constraints and boundary",
         "same-event invariant matched observer",
         "PDE continuation/convergence"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "SOURCE_WRITTEN_ORIGINAL_PATH_NOT_EXECUTED"
     },
     {
       "lane": "G4_Einstein_RMHD",
       "branch": "BR280_BR283_original",
-      "existing": "global York + stiff RMHD + adapter",
-      "missing_coarse_weld": "execute original full evolution and neutral observer",
+      "existing": "global York + stiff RMHD + adapter; W13.1 original history/observer adapter written",
+      "missing_coarse_weld": "Execute source-pinned original path, inspect actual residual and metric/receiver history; continuum and physical acceptance separate.",
       "receiver": "matched source/receiver and convergence",
       "terminal_unpaid": [
         "York physical matter initial data",
         "nonlinear coupled Einstein-RMHD energy/entropy",
         "matched source-receiver convergence"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "SOURCE_WRITTEN_ORIGINAL_PATH_NOT_EXECUTED"
     }
   ],
   "priority": "assemble original coarse forward/reverse paths before unrelated fine refinements",
-  "physical_paid": false
+  "physical_paid": false,
+  "original_history_receiver": {
+    "checker": "scripts/check_engineered_gravity_original_history_receiver.py",
+    "blob": "0ddcf0ba76ab9d4c6c58a1e5ab8c83011400004e",
+    "owners": [
+      {
+        "path": "scripts/check_engineered_gravity_g3_harmonic.py",
+        "blob": "bf65d5c68b27dce4f132f396dc86fc3122f7f489"
+      },
+      {
+        "path": "scripts/check_hopf369_br283_284_g4_coupled.py",
+        "blob": "85199c26d74a2a6b280ff72c4b56de7eacf4149f"
+      }
+    ],
+    "scope": "Original numerical source-to-receiver entry points, standalone receiver fixtures locally tested; no actual original integration execution",
+    "physical_paid": false
+  }
 }

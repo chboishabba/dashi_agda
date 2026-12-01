@@ -6,7 +6,7 @@ from math import comb
 from scipy.integrate import solve_ivp
 
 
-def run(n,R=.25,end=.02,div=8,initial_data=None):
+def run(n,R=.25,end=.02,div=8,initial_data=None,observer=None):
     e=.25; dx=2*R/(n-1); x=np.linspace(-R,R,n)
     X=np.stack(np.meshgrid(x,x,x,indexing='ij'),axis=-1); a,b,c=np.moveaxis(X,-1,0); r2=np.sum(X*X,axis=-1)
     if initial_data is None:
@@ -67,10 +67,12 @@ def run(n,R=.25,end=.02,div=8,initial_data=None):
         return np.sqrt(np.mean(np.sum(cl[mask]**2,axis=-1))),np.max(abs(cl[mask]))
     initial=diagnostic(g,v); assert initial[1]<1e-12
     steps=int(np.ceil(end/(dx/div)));dt=end/steps; mid=(n//2,)*3
-    for _ in range(steps):
+    if observer is not None:observer(0.,g,v,rhs(g,v)[1])
+    for step in range(steps):
         a,b=rhs(g,v); c,d=rhs(g+dt*a/2,v+dt*b/2); f,h=rhs(g+dt*c/2,v+dt*d/2); j,l=rhs(g+dt*f,v+dt*h)
         g+=dt*(a+2*c+2*f+j)/6;v+=dt*(b+2*d+2*h+l)/6
         assert np.min(np.linalg.eigvalsh(g[...,1:,1:]))>0 and np.max(np.linalg.inv(g)[...,0,0])<0
+        if observer is not None:observer((step+1)*dt,g,v,rhs(g,v)[1])
     final=diagnostic(g,v); H=g[mid]; q=H[4,4]; receiver=(H[3,4]/q,np.sqrt(q),H[3,3]-H[3,4]**2/q)
     print('n,R,steps',n,R,steps,'harmonic C initial',initial,'final',final,'central KK spatial',receiver,flush=True)
     return final,receiver
