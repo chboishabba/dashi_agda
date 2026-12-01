@@ -1348,3 +1348,40 @@ Remaining: actual constructive apartness and pi-specific invariant
 acquisition or checkpoint cancellation. Native source only.
 COMP6l adaptive GMP repair now shares the network-directed
 principle, retaining complete root for radical-only repair.
+
+
+### Actual signed source-block coface and cancellation audit (1 December)
+
+Reused exact fetched check_paper9_decimal_source_carry.js blob
+7f2ca06b52dd6ee1719a9d4e988cb6f2e049b2a4 and its existing moving
+quotient callback. No new digit source. New block audit composes
+adjacent disjoint intervals of word STARTS (words may cross a block
+boundary), retains exact counts and both signed channels B*C, N.
+D(I+J)=D(I)+D(J); kappa=(|D(I)|+|D(J)|-|D(I+J)|)/2 is nonnegative
+integer cancellation. Absent words retained via their negative mass.
+Exact JS tool execution: 324492 counted diagnostic checks, original
+8 cross, 8160 carry, 24456 source-window observations; 24 actual
+rows at depths 32..4096 and three negative controls. At deepest
+prefix widths 1,2,3 root L1 respectively 1928,51110,1566680 and
+max word gap 376,1805,7906; paired canceled units 35900,379850,3306566.
+Receipt records each scale and total. Periodic decimal de Bruijn
+order 2 control at N=4000 has root L1=0 at m=2 but 7200000 at m=3;
+all-zero control m=1 root L1=72000. Thus exact finite cancellation
+or lower-depth full saturation is not all-depth asymptotic cancellation.
+This is a pathwise mass balance, not a probabilistic fit.
+
+New BishopPiDecimalSignedBlockExact source bodies use original
+countEnd, Network.gapAdd and existing checkpoint cover; contiguous
+block count, append, merge, partition budget and transport through
+original Moving.backward. No kernel execution. The exact remaining
+analytic obligation: for each fixed m,w,q, produce cofinal disjoint
+source block covers with 2(q+1)*sum |D(I)| <= total length at the
+checkpoint and the existing short-gap half-budget. Or show actual
+paired cancellation saturation: L1=2(B-1)N-2*sum kappa, hence
+L1/N -> 0 iff sum kappa/N -> B-1. The saturation statement is an
+exact reformulation, not proof; a certificate requires a source-specific
+lower bound on matched mass beyond finite observations. Existing
+Mathieu and de Bruijn inverses may transport such a bound but cannot
+supply it from finite group symmetry. Next investigate source-specific
+matched carry blocks rather than another generic observer. No CI,
+GMP timing or normality promotion. Prior donor attribution retained.
