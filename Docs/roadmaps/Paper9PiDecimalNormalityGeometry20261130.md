@@ -1568,3 +1568,34 @@ modular checks, 414 corrupt odd units rejected, 50 corner pairs.
 Real-order quadratic residual is distinct from low-radix residue;
 normality requires an actual asymptotic source estimate. No CI,
 kernel or physical benchmark this cut. Preserve prior donor receipts.
+
+
+### Closure continuation — finite signed polynomial mesh and real-order cross
+
+Reconcile latest concurrent cache-budget, cross-precision and SPV source
+work; retain 7c4294d8fcee one-division peeled cut, no device claim.
+BishopPiNivenFiniteMeshExact reuses actual powerDifferenceFactorisation,
+originalPowerQuotientSecondOrder and sourcePowerSecondQuotientMonotone.
+Writes finite coefficient evaluation, exact signed increment and
+second remainder, absolute compact-radius bound and summed finite mesh
+endpoint error; actual scaled Niven coefficient/adjoint lists instantiated.
+Correct orientation of cubicSineLowerFactors in phase weld. Still need
+actual coefficient derivative/product/primitive identification, endpoint
+integer/reflection, compact factorial tails and positivity sum limits;
+no inhabited apartness term. Source-written/uncompiled.
+BishopPiRealOrderSquareResidualExact writes signed ring identities for
+square carry, arbitrary radix threshold and adjacent reciprocal cross.
+For F=10005*(426880*10^j)^2, R=F Q²-T² x², R'=F Q'²-T'² y²,
+R'T²-RT'²=F(Q'T-QT')(Q'T+QT')+T²T'²(x²-y²). On common cylinder
+x=y only the signed original series edge remains. At radix B, next
+word w iff B²R >= T²(2xBw+w²) and strict successor threshold.
+No fresh sqrt needed for each word, but per-digit cost may be worse
+than block split. Executed exact JS audit 85891 checks, 14 original
+cutoff/horizon rows (32..2048), all admitted deep prefixes match;
+partial n=74 at L=2048 shares 1050 depths, 1048 forced two-digit
+words, 999 unresolved. Full n=148 2047 forced. This is direct actual
+source coupling, not new statistical evidence of normality. For
+fractional part f of positive square quotient, R/(T²(2x+1))
+= f-f(1-f)/(2x+1), error <=1/(4(2x+1)); no asymptotic frequency
+bound follows. Need uniform source-specific cancellation beyond
+finite cylinder enclosure. No CI, new physical benchmark or kernel.

@@ -49,7 +49,7 @@ sineLower x xNN inside = RP.≤-trans
   (RP.*-mono-≤ xNN
     (RP.0≤x⇒nonNegx (RP.<⇒≤ Cubic.positiveOneThird))
     RP.≤-refl (Cubic.oneThirdBelowSineFactor x xNN inside))
-  (RP.≤-respˡ-≃ (Cubic.cubicSineLowerFactors x)
+  (RP.≤-respˡ-≃ (RP.≃-symm (Cubic.cubicSineLowerFactors x))
     (Two.sineCubicLowerTwoBall (record
       { Two.ConcreteTwoBallSineInputs.termIdentification = Round11.concreteTermIdentification inputs
       ; Two.ConcreteTwoBallSineInputs.valueNonnegative = xNN
