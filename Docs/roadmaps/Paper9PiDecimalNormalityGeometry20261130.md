@@ -1533,3 +1533,18 @@ Decompose inclusive interval into <=18L+2 prefix cylinders. Executed
 sharp, unresolved tail not paid by joint constraints; actual source
 information beyond enclosure required. Do not add another equivalent
 normality endpoint. No CI/kernel/GMP timing, no normality claim.
+
+
+### COMP6o — actual factorial Horner suffix and scaled separation arithmetic
+
+Literal M_i factorial multinomial, H_n=C^(n-1) S_n; H_(n+1)=C H_n+(-1)^n M_n(A+Bn). Exact suffix because 10^3 divides C, binary exponent 18, quinary 3. Legendre v2(M_i)=3 s2(i), strict term valuation difference -15-3v2(i); exact reduced denominator v2=18(n-1)-3s2(n-1).
+Native BishopChudnovskyFactorialHornerSuffixExact source-written affine
+splice and factorization; original cross ratio finite tested, native
+bridge pending. Exact 4194 checks at 69 cutoffs, original source
+8 cross/8160 carry/24456 windows. Low-residue controls distinguish
+real-order cylinder. No asymptotic occupancy estimate inferred.
+Scaled Niven finite coefficients and primitives 22712 exact checks,
+42 cases including n=128,512, Taylor through J=32. Native
+mesh/positivity/tail and phase weld remain. Proof doc
+Paper9FactorialHornerSuffixAndFiniteSeparation20261201.md. No CI,
+native kernel, new GMP timing or normality promotion.
