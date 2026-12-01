@@ -17,9 +17,10 @@ open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Maybe using (Maybe; nothing; just)
 open import Data.Empty using (⊥)
-open import Data.Product using (_×_; _,_; Σ)
+open import Data.Product using (_×_; _,_; Σ; proj₁; proj₂)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Fin using (Fin)
+import Data.Fin as F
 open import Data.Nat using (_%_)
 import DASHI.Physics.Closure.SupersingularPrimeLaneBridge as P2
 import DASHI.Foundations.SSPTritCarrier as T
@@ -416,3 +417,236 @@ seedPrimeAgreesWithBidi (inj₁ (I.upper , (I.lower , t))) = refl
 seedPrimeAgreesWithBidi (inj₁ (I.upper , (I.upper , t))) = refl
 seedPrimeAgreesWithBidi (inj₂ I.lower) = refl
 seedPrimeAgreesWithBidi (inj₂ I.upper) = refl
+
+-- Chosen source-slot rechart: match the native square cycles to common
+-- rank layers of the five existing prime-phase triples, in source order.
+-- The original face cycles carry the leftover arithmetic slots with their
+-- prime/rank retained. No equivariance is claimed on those residual faces.
+-- This is distinct from the seedPrime readout above: two observer maps.
+chartToArithmetic : Chart → ArithmeticSlot
+chartToArithmetic (T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspNegOne))) = P.p2 , F.zero
+chartToArithmetic (T.sspZero , inj₁ (I.lower , (I.lower , T.sspNegOne))) = P.p3 , F.zero
+chartToArithmetic (T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspNegOne))) = P.p5 , F.zero
+chartToArithmetic (T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspZero))) = P.p7 , F.zero
+chartToArithmetic (T.sspZero , inj₁ (I.lower , (I.lower , T.sspZero))) = P.p11 , F.zero
+chartToArithmetic (T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspZero))) = P.p13 , F.zero
+chartToArithmetic (T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspPosOne))) = P.p17 , F.zero
+chartToArithmetic (T.sspZero , inj₁ (I.lower , (I.lower , T.sspPosOne))) = P.p19 , F.zero
+chartToArithmetic (T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspPosOne))) = P.p23 , F.zero
+chartToArithmetic (T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspNegOne))) = P.p17 , F.suc (F.zero)
+chartToArithmetic (T.sspZero , inj₁ (I.lower , (I.upper , T.sspNegOne))) = P.p19 , F.suc (F.zero)
+chartToArithmetic (T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspNegOne))) = P.p23 , F.suc (F.zero)
+chartToArithmetic (T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspZero))) = P.p29 , F.zero
+chartToArithmetic (T.sspZero , inj₁ (I.lower , (I.upper , T.sspZero))) = P.p31 , F.zero
+chartToArithmetic (T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspZero))) = P.p41 , F.zero
+chartToArithmetic (T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspPosOne))) = P.p29 , F.suc (F.zero)
+chartToArithmetic (T.sspZero , inj₁ (I.lower , (I.upper , T.sspPosOne))) = P.p31 , F.suc (F.zero)
+chartToArithmetic (T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspPosOne))) = P.p41 , F.suc (F.zero)
+chartToArithmetic (T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspNegOne))) = P.p29 , F.suc (F.suc (F.zero))
+chartToArithmetic (T.sspZero , inj₁ (I.upper , (I.lower , T.sspNegOne))) = P.p31 , F.suc (F.suc (F.zero))
+chartToArithmetic (T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspNegOne))) = P.p41 , F.suc (F.suc (F.zero))
+chartToArithmetic (T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspZero))) = P.p47 , F.zero
+chartToArithmetic (T.sspZero , inj₁ (I.upper , (I.lower , T.sspZero))) = P.p59 , F.zero
+chartToArithmetic (T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspZero))) = P.p71 , F.zero
+chartToArithmetic (T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspPosOne))) = P.p47 , F.suc (F.zero)
+chartToArithmetic (T.sspZero , inj₁ (I.upper , (I.lower , T.sspPosOne))) = P.p59 , F.suc (F.zero)
+chartToArithmetic (T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspPosOne))) = P.p71 , F.suc (F.zero)
+chartToArithmetic (T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspNegOne))) = P.p47 , F.suc (F.suc (F.zero))
+chartToArithmetic (T.sspZero , inj₁ (I.upper , (I.upper , T.sspNegOne))) = P.p59 , F.suc (F.suc (F.zero))
+chartToArithmetic (T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspNegOne))) = P.p71 , F.suc (F.suc (F.zero))
+chartToArithmetic (T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspZero))) = P.p47 , F.suc (F.suc (F.suc (F.zero)))
+chartToArithmetic (T.sspZero , inj₁ (I.upper , (I.upper , T.sspZero))) = P.p59 , F.suc (F.suc (F.suc (F.zero)))
+chartToArithmetic (T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspZero))) = P.p71 , F.suc (F.suc (F.suc (F.zero)))
+chartToArithmetic (T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspPosOne))) = P.p47 , F.suc (F.suc (F.suc (F.suc (F.zero))))
+chartToArithmetic (T.sspZero , inj₁ (I.upper , (I.upper , T.sspPosOne))) = P.p59 , F.suc (F.suc (F.suc (F.suc (F.zero))))
+chartToArithmetic (T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspPosOne))) = P.p71 , F.suc (F.suc (F.suc (F.suc (F.zero))))
+chartToArithmetic (T.sspNegOne , inj₂ I.lower) = P.p11 , F.suc (F.zero)
+chartToArithmetic (T.sspZero , inj₂ I.lower) = P.p23 , F.suc (F.suc (F.zero))
+chartToArithmetic (T.sspPosOne , inj₂ I.lower) = P.p41 , F.suc (F.suc (F.suc (F.zero)))
+chartToArithmetic (T.sspNegOne , inj₂ I.upper) = P.p59 , F.suc (F.suc (F.suc (F.suc (F.suc (F.zero)))))
+chartToArithmetic (T.sspZero , inj₂ I.upper) = P.p71 , F.suc (F.suc (F.suc (F.suc (F.suc (F.zero)))))
+chartToArithmetic (T.sspPosOne , inj₂ I.upper) = P.p71 , F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.zero))))))
+
+arithmeticToChart : ArithmeticSlot → Chart
+arithmeticToChart (P.p2 , F.zero) = T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspNegOne))
+arithmeticToChart (P.p3 , F.zero) = T.sspZero , inj₁ (I.lower , (I.lower , T.sspNegOne))
+arithmeticToChart (P.p5 , F.zero) = T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspNegOne))
+arithmeticToChart (P.p7 , F.zero) = T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspZero))
+arithmeticToChart (P.p11 , F.zero) = T.sspZero , inj₁ (I.lower , (I.lower , T.sspZero))
+arithmeticToChart (P.p13 , F.zero) = T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspZero))
+arithmeticToChart (P.p17 , F.zero) = T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspPosOne))
+arithmeticToChart (P.p19 , F.zero) = T.sspZero , inj₁ (I.lower , (I.lower , T.sspPosOne))
+arithmeticToChart (P.p23 , F.zero) = T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspPosOne))
+arithmeticToChart (P.p17 , F.suc (F.zero)) = T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspNegOne))
+arithmeticToChart (P.p19 , F.suc (F.zero)) = T.sspZero , inj₁ (I.lower , (I.upper , T.sspNegOne))
+arithmeticToChart (P.p23 , F.suc (F.zero)) = T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspNegOne))
+arithmeticToChart (P.p29 , F.zero) = T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspZero))
+arithmeticToChart (P.p31 , F.zero) = T.sspZero , inj₁ (I.lower , (I.upper , T.sspZero))
+arithmeticToChart (P.p41 , F.zero) = T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspZero))
+arithmeticToChart (P.p29 , F.suc (F.zero)) = T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspPosOne))
+arithmeticToChart (P.p31 , F.suc (F.zero)) = T.sspZero , inj₁ (I.lower , (I.upper , T.sspPosOne))
+arithmeticToChart (P.p41 , F.suc (F.zero)) = T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspPosOne))
+arithmeticToChart (P.p29 , F.suc (F.suc (F.zero))) = T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspNegOne))
+arithmeticToChart (P.p31 , F.suc (F.suc (F.zero))) = T.sspZero , inj₁ (I.upper , (I.lower , T.sspNegOne))
+arithmeticToChart (P.p41 , F.suc (F.suc (F.zero))) = T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspNegOne))
+arithmeticToChart (P.p47 , F.zero) = T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspZero))
+arithmeticToChart (P.p59 , F.zero) = T.sspZero , inj₁ (I.upper , (I.lower , T.sspZero))
+arithmeticToChart (P.p71 , F.zero) = T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspZero))
+arithmeticToChart (P.p47 , F.suc (F.zero)) = T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspPosOne))
+arithmeticToChart (P.p59 , F.suc (F.zero)) = T.sspZero , inj₁ (I.upper , (I.lower , T.sspPosOne))
+arithmeticToChart (P.p71 , F.suc (F.zero)) = T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspPosOne))
+arithmeticToChart (P.p47 , F.suc (F.suc (F.zero))) = T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspNegOne))
+arithmeticToChart (P.p59 , F.suc (F.suc (F.zero))) = T.sspZero , inj₁ (I.upper , (I.upper , T.sspNegOne))
+arithmeticToChart (P.p71 , F.suc (F.suc (F.zero))) = T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspNegOne))
+arithmeticToChart (P.p47 , F.suc (F.suc (F.suc (F.zero)))) = T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspZero))
+arithmeticToChart (P.p59 , F.suc (F.suc (F.suc (F.zero)))) = T.sspZero , inj₁ (I.upper , (I.upper , T.sspZero))
+arithmeticToChart (P.p71 , F.suc (F.suc (F.suc (F.zero)))) = T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspZero))
+arithmeticToChart (P.p47 , F.suc (F.suc (F.suc (F.suc (F.zero))))) = T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspPosOne))
+arithmeticToChart (P.p59 , F.suc (F.suc (F.suc (F.suc (F.zero))))) = T.sspZero , inj₁ (I.upper , (I.upper , T.sspPosOne))
+arithmeticToChart (P.p71 , F.suc (F.suc (F.suc (F.suc (F.zero))))) = T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspPosOne))
+arithmeticToChart (P.p11 , F.suc (F.zero)) = T.sspNegOne , inj₂ I.lower
+arithmeticToChart (P.p23 , F.suc (F.suc (F.zero))) = T.sspZero , inj₂ I.lower
+arithmeticToChart (P.p41 , F.suc (F.suc (F.suc (F.zero)))) = T.sspPosOne , inj₂ I.lower
+arithmeticToChart (P.p59 , F.suc (F.suc (F.suc (F.suc (F.suc (F.zero)))))) = T.sspNegOne , inj₂ I.upper
+arithmeticToChart (P.p71 , F.suc (F.suc (F.suc (F.suc (F.suc (F.zero)))))) = T.sspZero , inj₂ I.upper
+arithmeticToChart (P.p71 , F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.zero))))))) = T.sspPosOne , inj₂ I.upper
+
+chartArithmeticRoundTrip : (x : Chart) → arithmeticToChart (chartToArithmetic x) ≡ x
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.lower , (I.lower , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.lower , (I.lower , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.lower , (I.lower , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.lower , (I.lower , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.lower , (I.lower , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.lower , (I.upper , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.lower , (I.upper , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.lower , (I.upper , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.lower , (I.upper , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.lower , (I.upper , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.upper , (I.lower , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.upper , (I.lower , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.upper , (I.lower , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.upper , (I.lower , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.upper , (I.lower , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.upper , (I.upper , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspNegOne))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.upper , (I.upper , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspZero))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₁ (I.upper , (I.upper , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₁ (I.upper , (I.upper , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₁ (I.upper , (I.upper , T.sspPosOne))) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₂ I.lower) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₂ I.lower) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₂ I.lower) = refl
+chartArithmeticRoundTrip (T.sspNegOne , inj₂ I.upper) = refl
+chartArithmeticRoundTrip (T.sspZero , inj₂ I.upper) = refl
+chartArithmeticRoundTrip (T.sspPosOne , inj₂ I.upper) = refl
+
+arithmeticChartRoundTrip : (x : ArithmeticSlot) → chartToArithmetic (arithmeticToChart x) ≡ x
+arithmeticChartRoundTrip (P.p2 , F.zero) = refl
+arithmeticChartRoundTrip (P.p3 , F.zero) = refl
+arithmeticChartRoundTrip (P.p5 , F.zero) = refl
+arithmeticChartRoundTrip (P.p7 , F.zero) = refl
+arithmeticChartRoundTrip (P.p11 , F.zero) = refl
+arithmeticChartRoundTrip (P.p13 , F.zero) = refl
+arithmeticChartRoundTrip (P.p17 , F.zero) = refl
+arithmeticChartRoundTrip (P.p19 , F.zero) = refl
+arithmeticChartRoundTrip (P.p23 , F.zero) = refl
+arithmeticChartRoundTrip (P.p17 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p19 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p23 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p29 , F.zero) = refl
+arithmeticChartRoundTrip (P.p31 , F.zero) = refl
+arithmeticChartRoundTrip (P.p41 , F.zero) = refl
+arithmeticChartRoundTrip (P.p29 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p31 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p41 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p29 , F.suc (F.suc (F.zero))) = refl
+arithmeticChartRoundTrip (P.p31 , F.suc (F.suc (F.zero))) = refl
+arithmeticChartRoundTrip (P.p41 , F.suc (F.suc (F.zero))) = refl
+arithmeticChartRoundTrip (P.p47 , F.zero) = refl
+arithmeticChartRoundTrip (P.p59 , F.zero) = refl
+arithmeticChartRoundTrip (P.p71 , F.zero) = refl
+arithmeticChartRoundTrip (P.p47 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p59 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p71 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p47 , F.suc (F.suc (F.zero))) = refl
+arithmeticChartRoundTrip (P.p59 , F.suc (F.suc (F.zero))) = refl
+arithmeticChartRoundTrip (P.p71 , F.suc (F.suc (F.zero))) = refl
+arithmeticChartRoundTrip (P.p47 , F.suc (F.suc (F.suc (F.zero)))) = refl
+arithmeticChartRoundTrip (P.p59 , F.suc (F.suc (F.suc (F.zero)))) = refl
+arithmeticChartRoundTrip (P.p71 , F.suc (F.suc (F.suc (F.zero)))) = refl
+arithmeticChartRoundTrip (P.p47 , F.suc (F.suc (F.suc (F.suc (F.zero))))) = refl
+arithmeticChartRoundTrip (P.p59 , F.suc (F.suc (F.suc (F.suc (F.zero))))) = refl
+arithmeticChartRoundTrip (P.p71 , F.suc (F.suc (F.suc (F.suc (F.zero))))) = refl
+arithmeticChartRoundTrip (P.p11 , F.suc (F.zero)) = refl
+arithmeticChartRoundTrip (P.p23 , F.suc (F.suc (F.zero))) = refl
+arithmeticChartRoundTrip (P.p41 , F.suc (F.suc (F.suc (F.zero)))) = refl
+arithmeticChartRoundTrip (P.p59 , F.suc (F.suc (F.suc (F.suc (F.suc (F.zero)))))) = refl
+arithmeticChartRoundTrip (P.p71 , F.suc (F.suc (F.suc (F.suc (F.suc (F.zero)))))) = refl
+arithmeticChartRoundTrip (P.p71 , F.suc (F.suc (F.suc (F.suc (F.suc (F.suc (F.zero))))))) = refl
+
+squarePrimeCommutes : (t : T.SSPTrit) (a b : I.Segment2) (z : T.SSPTrit) →
+  proj₁ (chartToArithmetic (advance (t , inj₁ (a , (b , z))))) ≡
+  Phase.advanceChosenOggPresentation (proj₁ (chartToArithmetic (t , inj₁ (a , (b , z)))))
+squarePrimeCommutes T.sspNegOne I.lower I.lower T.sspNegOne = refl
+squarePrimeCommutes T.sspZero I.lower I.lower T.sspNegOne = refl
+squarePrimeCommutes T.sspPosOne I.lower I.lower T.sspNegOne = refl
+squarePrimeCommutes T.sspNegOne I.lower I.lower T.sspZero = refl
+squarePrimeCommutes T.sspZero I.lower I.lower T.sspZero = refl
+squarePrimeCommutes T.sspPosOne I.lower I.lower T.sspZero = refl
+squarePrimeCommutes T.sspNegOne I.lower I.lower T.sspPosOne = refl
+squarePrimeCommutes T.sspZero I.lower I.lower T.sspPosOne = refl
+squarePrimeCommutes T.sspPosOne I.lower I.lower T.sspPosOne = refl
+squarePrimeCommutes T.sspNegOne I.lower I.upper T.sspNegOne = refl
+squarePrimeCommutes T.sspZero I.lower I.upper T.sspNegOne = refl
+squarePrimeCommutes T.sspPosOne I.lower I.upper T.sspNegOne = refl
+squarePrimeCommutes T.sspNegOne I.lower I.upper T.sspZero = refl
+squarePrimeCommutes T.sspZero I.lower I.upper T.sspZero = refl
+squarePrimeCommutes T.sspPosOne I.lower I.upper T.sspZero = refl
+squarePrimeCommutes T.sspNegOne I.lower I.upper T.sspPosOne = refl
+squarePrimeCommutes T.sspZero I.lower I.upper T.sspPosOne = refl
+squarePrimeCommutes T.sspPosOne I.lower I.upper T.sspPosOne = refl
+squarePrimeCommutes T.sspNegOne I.upper I.lower T.sspNegOne = refl
+squarePrimeCommutes T.sspZero I.upper I.lower T.sspNegOne = refl
+squarePrimeCommutes T.sspPosOne I.upper I.lower T.sspNegOne = refl
+squarePrimeCommutes T.sspNegOne I.upper I.lower T.sspZero = refl
+squarePrimeCommutes T.sspZero I.upper I.lower T.sspZero = refl
+squarePrimeCommutes T.sspPosOne I.upper I.lower T.sspZero = refl
+squarePrimeCommutes T.sspNegOne I.upper I.lower T.sspPosOne = refl
+squarePrimeCommutes T.sspZero I.upper I.lower T.sspPosOne = refl
+squarePrimeCommutes T.sspPosOne I.upper I.lower T.sspPosOne = refl
+squarePrimeCommutes T.sspNegOne I.upper I.upper T.sspNegOne = refl
+squarePrimeCommutes T.sspZero I.upper I.upper T.sspNegOne = refl
+squarePrimeCommutes T.sspPosOne I.upper I.upper T.sspNegOne = refl
+squarePrimeCommutes T.sspNegOne I.upper I.upper T.sspZero = refl
+squarePrimeCommutes T.sspZero I.upper I.upper T.sspZero = refl
+squarePrimeCommutes T.sspPosOne I.upper I.upper T.sspZero = refl
+squarePrimeCommutes T.sspNegOne I.upper I.upper T.sspPosOne = refl
+squarePrimeCommutes T.sspZero I.upper I.upper T.sspPosOne = refl
+squarePrimeCommutes T.sspPosOne I.upper I.upper T.sspPosOne = refl
+
+-- Explicit residual failure on an original exterior-face cycle.
+facePrimeDoesNotCommute :
+  proj₁ (chartToArithmetic (advance (T.sspNegOne , inj₂ I.lower))) ≡
+  Phase.advanceChosenOggPresentation (proj₁ (chartToArithmetic (T.sspNegOne , inj₂ I.lower))) → ⊥
+facePrimeDoesNotCommute ()
+
+-- Distinct observers: the seed prime is constant through outer incidence
+-- rotation; the arithmetic slot prime generally is not.
+seedPrimeRotationInvariant : (t : T.SSPTrit) (s : Seed) →
+  seedPrime (proj₂ (advance (t , s))) ≡ seedPrime s
+seedPrimeRotationInvariant t s = refl
