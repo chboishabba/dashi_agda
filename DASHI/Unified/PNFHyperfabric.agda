@@ -156,3 +156,8 @@ module PNFCFGNetwork (p : Computation.Program) where
 
 module PNFTypedTransport (advance : TypedTransport.State → Maybe.Maybe TypedTransport.State) where
   open TypedTransport.Transport advance public
+
+import DASHI.ComputerScience.HyperfabricGraphCopyWrapExact as GraphCopyWrap
+
+module PNFGraphCopyWrap where
+  open GraphCopyWrap public
