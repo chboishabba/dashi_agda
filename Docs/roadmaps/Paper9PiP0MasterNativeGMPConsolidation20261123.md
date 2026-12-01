@@ -3944,3 +3944,77 @@ User-directed donor re-audit at dashiCORE ef186990e61d8c60cf85017467fcf7a3027bc2
 - TraceDAG stable retained payload budget 0/64KiB/64MiB tested. Actual midpoint and DAG exact blobs 4c436f100a304b3ef1f14aa95b481b1ba6f86855 / 030c7e5c66d37b54597eab835150d86b4e47a5d8 compiled with locally reconstructed GCD oracle and session test body. 48 stages across doubling, irregular increase, repeated and decreasing cutoffs; exact root coordinates and canonical factor bytes equal. 16 stages per budget, 209501 scheduled merges each. Zero budget: 0 reused, 209501 computed, 1046 evicted, 0 stable payload; session/fresh 390.489/363.110ms. 64KiB: 2609 reused, 206892 computed, 776 evicted, 65492 peak payload; 365.426/355.687ms. 64MiB: 81724 reused, 127777 computed, 0 evicted, 1262228 peak payload; 318.004/340.650ms. Single aggregate timings, no general speed claim; allocation overhead, temporary copies, atlas and process RSS not bounded by retained payload. Existing cache retains exact nodes only at canonical compatible intervals. No disk cache; session lives across requests in one process. Cross-precision referee nested-main guard fixed after local reconstructed harness run; full exact committed test translation unit not compiled in this cut.
 - Adapter now provides --session NEW_DIRECTORY RETAINED_BYTES depth...; uses existing peeled certificate loop and shared TraceDAG, per-request counters and known next cutoff. Candidate receipt/trace output must still pass independent replay before immutable proof-bundle publication. Existing --batch (maximum certified depth plus prefix readout) remains preferred if only decimal prefixes needed. Session mode useful for separate literal certificates and incremental source requests; no changed default. Source-written adapter; raw GitHub DNS blocked complete local reconstruction. No cold process restore yet.
 - Receipt Docs/support/reference/Paper9SPVIntegerFibreCrossPrecision20261201.json. No CI, Agda/Lean kernel or actual GPU execution in this cut. Next P0: execute existing full bundle/cross-precision campaign and GPU referee on user hardware (RX580 RADV, select real device). Then connect exact integer fibres to the canonical midpoint producer using resident buffers, batched independent joins, exact sign/carry, fail-closed checked factor reconstruction and trace parity. Compare dense alignment vs sparse merge and schoolbook vs NTT/CRT or bounded FFT; charge transfers, alignment, product reassembly, division and certificate output. Do not assume GPU faster than GMP. Durable cross-process cache requires replay-validated authority boundary (cache not proof), byte/resource budgets and measured cold/warm cost; reuse existing immutable bundle publisher rather than silently trusting cached coordinates. No world-record claim.
+
+
+### COMP6r — incremental atlas and matched cross-precision amortization (native core EXECUTED)
+
+Entry 3d38856be6f36e2591ef8a267b651e572e812fba. Reuse COMP6q's
+exact canonical midpoint and byte-accounted retained frontier, not a
+new sieve/trace producer. Classical SPF sieve and binary splitting
+prior art; existing Paper 9/DASHI authorship, JMD/SFM lineage and
+dashiCORE/Vulkan ownership remain separate.
+
+- Atlas::extend grows the existing SPF vector only on demand: mark
+  the new suffix using existing primes in ascending order, then
+  discover/mark new primes in increasing order. Old SPF entries remain
+  unchanged, use widened marking indices; immutable to worker threads
+  after extension. TraceDAG retains this atlas across requests and
+  exposes fresh-atlas comparison mode. Atlas capacity is reported
+  separately from the retained DAG payload cap; no RSS or total
+  resource-cap claim. Certificate adapter reports integer per-request
+  atlas_new_slots, atlas_microseconds and atlas_resident_bytes;
+  reset counters, not the resident atlas. Default DAG keeps the atlas.
+- Exact core headers compiled locally (85f5729fc43e40463fdc5c51646e8edc26019cf8
+  midpoint; b86386e896a3f0dc52ab063e695d52cedc304503 DAG). 333384 SPF
+  comparisons against independent fresh original sieve, irregular
+  growth and smaller requests, passed. 22 completed timed samples
+  (66 root/complete canonical factor stream checks vs independent GCD
+  recurrence) passed. Local reference helpers reconstructed as in
+  COMP6q; benchmark source body reused in check_pi_atlas_amortization.cpp
+  with additional bounded base/rotation CLI, not a compiled exact
+  full repository translation unit. No CI, GPU, kernel or full adapter
+  execution. Receipt Paper9AtlasAmortization20261201.json.
+- Matched base,2*base,4*base schedules, four workers, modes fresh,
+  retained subtree with fresh atlas, retained subtree with incremental
+  atlas. At base 7144 (roughly 100k->400k decimal places) median
+  total ms 87.2787/76.8245/80.8116; base 71430 (1M->4M) 1389.66/
+  1291.71/1387.52. Three rotations per mode. At base 357144
+  (5M->20M) first complete rotation 8401.06/8212.61/8391.76 ms,
+  plus second rotation mode1 8183.03ms; overall 90-second campaign
+  timed out, no largest median. Producer/root/trace only, oracle
+  outside timer; no final floor, proof replay, durable publication,
+  GPU or external comparison. Largest 2500005 scheduled merges,
+  1071430 reused (42.86%), 15000048 -> 8571456 new atlas slots,
+  32358234 retained DAG payload, 34285832 atlas capacity bytes.
+  Atlas extension reduced new slot count but not reliably wall time;
+  allocator growth, repeated marking and timing noise remain.
+- Amortization boundary: initializing fixed context, keeping buffers/
+  atlas and reusing immutable subtrees can amortize; writing the full
+  certificate, reading/copying retained payload and new high-level
+  multiplications are recurring costs. Node-count reuse is not paid
+  bit-work, elapsed time or physical cost. With known doubling
+  n,2n,4n, compatible old roots avoid 3n-2 of 7n-3 merge nodes,
+  but the largest joins still occur. If fresh work scales roughly
+  W(n)=n^alpha and all old work embeds exactly in final tree, ideal
+  same-tree work ratio is (1+2^-alpha+4^-alpha), not arbitrary
+  acceleration. Actual timings do not establish increasing speedup
+  at these sizes. Smaller repeated/incremental requests and durable
+  cache can have different reuse economics.
+- P0 next: instrument width/operand limb-volume and exclusive timing
+  by merge depth, cache copy/serialization bytes and time, atlas
+  extension, cancellation, factor reconstruction, P/Q/T multiplication,
+  and floor/replay/publication; keep instrumentation off in matched
+  performance runs. Run independent large base/rotation jobs with
+  90s timeouts and retained logs. Replace copied retained entries
+  with immutable shared ownership where gauge permits; avoid repeated
+  trace materialization via ordered spans. Investigate fixed-address
+  prefix forest: ordered merge associativity/projective equivalence
+  can admit a different product tree for a digit-only consumer, but
+  exact canonical P9GCD1 trace is a stronger contract and must be
+  separately transported/replayed, never relabeled. Existing --batch
+  is preferred for known maximum depth and prefix-only output.
+  Preserve explicit same-object source and trace, no generalized
+  speedup or world-record claim. Existing GPU exact-integer shader
+  and hardware-only referee remain source-only; device acceptance
+  then resident batch joins and exact multiplication/reassembly
+  remain separate from this CPU cut.
