@@ -9,7 +9,7 @@ const sum=a=>a.reduce((s,v)=>s+v,Z);
 const dot=(a,b)=>sum(a.map((x,i)=>x*b[i]));
 const zeros=n=>Array(n).fill(Z);
 const all=(n,q,fn,a=[])=>{if(a.length===n){fn(a);return}for(let i=0;i<q;i++)all(n,q,fn,a.concat(i))};
-function ledger(){return {discovery:0,applyCost:0,liftCost:0,auditCost:0,failedCost:0,hits:0,states:0,peakEntries:0,retainedKeyChars:0,peakKeyChars:0}}
+function ledger(){return {discovery:0,applyCost:0,liftCost:0,auditCost:0,failedCost:0,hits:0,states:0,peakEntries:0,retainedKeyChars:0,peakKeyChars:0,retainedWitnessChars:0,peakWitnessChars:0}}
 function paid(s){return s.discovery+s.applyCost+s.liftCost+s.auditCost+s.failedCost}
 function totalKeys(s,key){s.retainedKeyChars+=key.length;s.peakKeyChars=Math.max(s.peakKeyChars,s.retainedKeyChars)}
 // Group exactly identical columns: selecting any of m remaining columns
@@ -39,11 +39,16 @@ function matching(a,mode,s,{normalize=true}={}){
 }
 function matchingMod(c,m,s){assert(m>O,"positive modulus >1");let mod=x=>(x%m+m)%m,g=O;for(const v of c.f){g=mod(g*mod(v));s.scaleMults++}return [c.p===null?null:mod(g*mod(c.p)),c.d===null?null:mod(g*mod(c.d))]}
 
-// Ordered rectangular factors. Each provided factor is either dense or
-// a supplied exact low-rank decomposition U,V; no rank discovery oracle.
+// Ordered rectangular factors, including explicitly supplied U,V factors.
+// No rank discovery oracle.
 function shape(f){assert(f.length&&f[0].length&&f.every(r=>r.length===f[0].length&&r.every(x=>typeof x==="bigint")),"nonempty rectangular integer factor");return [f.length,f[0].length]}
 function action(a,v,s){let [m,n]=shape(a);assert(v.length===n,"action shape");s.applyCost+=m*n;s.auditCost+=m*n;return a.map(r=>dot(r,v))}
 function matmul(a,b,s){let [m,k]=shape(a),[l,n]=shape(b);assert(k===l,"product shape");s.applyCost+=m*k*n;s.auditCost+=m*k+l*n;return a.map(r=>Array.from({length:n},(_,j)=>sum(r.map((x,i)=>x*b[i][j]))))}
+function factoredSource(A,U,V,s){
+ let p=matmul(U,V,s),[m,n]=shape(A);assert(p.length===m&&p[0].length===n,"factor source shape");
+ for(let i=0;i<m;i++)for(let j=0;j<n;j++){s.auditCost++;assert(p[i][j]===A[i][j],"invalid factor source")}
+ return [U,V]
+}
 function chainPlan(factors,queries,s){
  assert(factors.length&&Number.isSafeInteger(queries)&&queries>=0,"query count");
  let dims=factors.map(shape);s.discovery+=dims.reduce((v,[m,n])=>v+m*n,0);
@@ -143,9 +148,9 @@ function splitCNF(cs,s){
  let by=new Map();cs.forEach((c,i)=>{for(let l of c){let v=variable(l);if(!by.has(v))by.set(v,[]);by.get(v).push(i);s.discovery++}});
  let seen=new Set(),out=[];for(let i=0;i<cs.length;i++){if(seen.has(i))continue;let stack=[i],part=[];seen.add(i);while(stack.length){let j=stack.pop();part.push(cs[j]);for(let l of cs[j])for(let k of by.get(variable(l))){s.discovery++;if(!seen.has(k)){seen.add(k);stack.push(k)}}}out.push(part)}return out
 }
-function satEngine(s,{maxEntries=4096,maxKeyChars=1000000}={}){
+function satEngine(s,{maxEntries=4096,maxKeyChars=1000000,maxWitnessChars=1000000}={}){
  const memo=new Map();
- function store(key,value){if(memo.size>=maxEntries||s.retainedKeyChars+key.length>maxKeyChars){s.failedCost++;return}memo.set(key,value);totalKeys(s,key);s.peakEntries=Math.max(s.peakEntries,memo.size)}
+ function store(key,value){let payload=value===null?1:value.reduce((z,v)=>z+v.toString().length+1,0);s.discovery+=payload;if(memo.size>=maxEntries||s.retainedKeyChars+key.length>maxKeyChars||s.retainedWitnessChars+payload>maxWitnessChars){s.failedCost++;return}memo.set(key,value);totalKeys(s,key);s.retainedWitnessChars+=payload;s.peakWitnessChars=Math.max(s.peakWitnessChars,s.retainedWitnessChars);s.peakEntries=Math.max(s.peakEntries,memo.size)}
  function rec(cs){let forced=[];while(true){if(!cs.length)return forced;if(cs.some(c=>!c.length))return null;let unit=cs.find(c=>c.length===1);s.discovery+=cs.length;if(!unit)break;forced.push(unit[0]);cs=simplify(cs,unit[0],s)}
  let key=cs.map(c=>c.join(",")).join(";");s.discovery+=key.length;if(memo.has(key)){s.hits++;let r=memo.get(key);s.liftCost+=r?.length??0;return r===null?null:forced.concat(r)}
  s.states++;let parts=splitCNF(cs,s),answer=null;if(parts.length>1){answer=[];for(let p of parts){let r=rec(canon(p,s));if(r===null){answer=null;break}answer.push(...r)}}
@@ -153,4 +158,4 @@ function satEngine(s,{maxEntries=4096,maxKeyChars=1000000}={}){
  store(key,answer);return answer===null?null:forced.concat(answer)}
  return {solve(source){let w=rec(canon(source,s));if(w===null)return null;let a=new Map();for(let l of w){let v=variable(l),b=l>Z;assert(!a.has(v)||a.get(v)===b,"inconsistent lift");a.set(v,b);s.liftCost++}for(let c of source){let hit=false;for(let l of c){s.auditCost++;if((a.get(variable(l))??false)===(l>Z))hit=true}assert(hit,"source witness failed")}return a},cacheSize:()=>memo.size}
 }
-module.exports={K,ledger,paid,groupedPermanent,matching,matchingMod,action,matmul,chainPlan,uniqueGame,verifyGame,lpStart,lpUpdate,lpCheck,lpRefine,satEngine,all};
+module.exports={K,ledger,paid,groupedPermanent,matching,matchingMod,action,matmul,factoredSource,chainPlan,uniqueGame,verifyGame,lpStart,lpUpdate,lpCheck,lpRefine,satEngine,all};
