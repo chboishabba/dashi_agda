@@ -706,3 +706,31 @@ User outer16 uses Base369BinaryTernaryRefinement, original Subset4 Walsh/inversi
 User correction: binary forgets ternary sign. Reopened original master BalancedTritBitFibre, TriadicMaskSignFactorization, BalancedTernaryC2C3DihedralCodecBridgeExact.binarySupportForgetsOnlyOrientation, BalancedTernaryQutritBasisBridgeExact, C3CyclotomicAmplitudeAlgebraExact, ZetaIrrationalFibreCommutingSquareBidiExact, OrientedZeroWaveTransitionExact, ConsumerDescentMinimalObserverExact and PR1550 actual input-indexed future/recurrent/minimal residual/pants/full E8 owners. #1291 c68b44f original indexed roadmap retains sign, zero, index and apartness; #1217 09166d57 metadata inspected. q=abs(t), dependent residual sign iff nonzero; scalar zero distinct from unity and zero-amplitude phase. Chosen finite labels (-,0,+)=(zeta^2,0,zeta), trace=-q, antipode conjugation. Same q at -/+ but C3 successor gives different q; binary-only future descent refuted. Two actual consecutive support observations reconstruct sign under declared original successor (01=0,10=-,11=+,00 impossible), not arbitrary learned history. X369TernarySupportOrientationConsumerExact 1f884e3/3003bb4/e467ca7/3231587 source-written: actual zeta squares, arbitrary future-word theorem instantiated on exact retained fibre, recursive word BIDI and two-read inverse. 97be797 attaches actual Subset4 corner chart: all native sign corners share occupied support. 16 corner labels vs 16 support masks are DIFFERENT observations; full outer ternary atlas 81, native 16 corner payloads and other 65 unavailable. Inner T27 completion on those corners remains 432; 2187 possible outer/inner signed addresses are not learned width or observed field. No invented midpoint value. H16/4 is endpoint metric readout not forgetful binary projection.
 Leech PR5 fef3022/a664d4d signed fibre atlas and declared two-read inverse; 60e5ae9/5dfd4da actual signed face/corner field adapter, pair dot/wedge even/odd decomposition with original features preserved, conjugation diagnostic; f4f5d6f/2aff63b native observed-row dual Fisher for actual pair score retains both orientations and source gradient/ridge, full signed primal fallback and full source replay. Classical push-through identity, no full Hessian or general speed claim. Tests 3398769/bf2a1cb. Independent local exact Python/SymPy 2186 inverse/18045 action/1093 temporal inverse/127 corner+127 support fibre/6 cyclotomic/2 pair/24 rational dual-primal checks PASS; committed suite and native/kernel unrun. Keep existing pinned campaigns; new solver requires separate explicit warm registration. Original Kornienko, classical Washington cyclotomic/Gram linear algebra and DASHI/JMD owners retained. See controlling Leech roadmap 1f72c80.
 Remaining: P1 kernel and actual dependent stalk incidence, P2 real neural source/precision action and E8-specific orientation observation (not same as dot/wedge), P3 earlier nonlinear suffix/history credit, P4 actual all-input source transition/readout squares or witness and independent-process owner/revision protocol, P5 native retained/mixed corpus learning, parity/cost versus matched original and AdamW, kernel acceptance. Existing abstraction owners recovered; no new generic proof engine, no universal compression or learned equivariance. No ESD changes, no CI.
+
+
+### CURRENT — earlier-layer signed source replay (Dec 1)
+Re-audited current master ConsumerDescentMinimalObserverExact,
+ConsumerFibreRepairExact and FederatedStreamingBlockRefinementFiniteExact,
+plus PR1550 X369ForwardOnlyBlockRefinementExact.prefixSufficient /
+candidatePrefixTransport and X369InputIndexedFutureConsumerExact.
+These already own the boundary and future-word conditions; no new
+generic proof engine. Leech PR5 ef43ee60 now instantiates the
+retained complete prefix with actual signed relative score rows
+at each earlier selected source layer, alternating observed rows
+and native coefficient directions. Both signs re-execute the full
+affected suffix, permitting changed route/history; original full
+forward objective/CE/count equality on baseline and winning proposal,
+strict fit improvement or rollback. Final layer keeps original
+signed Fisher. New absolute-step late-to-early schedule; independent
+6240 scheduled visits checked for 1..64 layers, three cycles, not
+repository execution. Source regression AR/block and isolation
+written, unrun. No full-state bitwise replay or full gradient
+claimed; actual source/precision interpretation still empirical.
+P3 now has a bounded forward-only candidate path through earlier
+nonlinear suffixes, but no exact general derivative or efficiency
+claim. Remaining P3 embedding/position and richer source direction
+coverage; P2 E8 root orientation and learned action, P4 actual
+future descent and independent process owner/revision protocol,
+P5 matched sustained native acceptance. P1 kernel and stalk
+incidence remain separate. Existing pinned learning source unchanged;
+new warm registration required. No CI or ESD changes.
