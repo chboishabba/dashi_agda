@@ -108,5 +108,18 @@
     "retarded_blob": "a7c387e4526e6b6f38ca5ae14fe667a4489a3034",
     "retarded_tensor_checks": 24696,
     "scope": "prior executed observation/conditional prescribed-field replay; not a full source/loaded field witness"
+  },
+  "prior_material_model": {
+    "receipt": "Artifacts/smith-filsinger/solar_physical_model_replay_20261126.json",
+    "blob": "910aad4c61f10db2d56fd6462822576aef363d61",
+    "packet": "d771b81b3498e4cf9424325afe9e27f1c3f8125d0ba6c608c175cb62bd955fb6",
+    "rows": 3087,
+    "records": 208,
+    "scope": "IGRF/MSIS/IRI conditional model evaluated; not measured vector field or event-band response"
+  },
+  "prior_loaded_material_comparison": {
+    "receipt": "Artifacts/smith-filsinger/solar_material_exterior_weld_receipt_20261128.json",
+    "blob": "31a1b4fcc3fd80a40ba9c8be168763896395ca66",
+    "scope": "synthetic finite model, separate from radar packet; no physical source/cost join"
   }
 }

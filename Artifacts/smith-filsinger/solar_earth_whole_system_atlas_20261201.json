@@ -1,5 +1,5 @@
 {
-  "status": "WHOLE_SYSTEM_EVIDENCE_RECONCILED_AND_JOINT_DECISION_GATE_SOURCE_WRITTEN",
+  "status": "PRIOR_EXECUTED_MATERIAL_AND_LOADED_COST_EVIDENCE_JOINED_CONDITIONALLY",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -99,6 +99,8 @@
     "resonance_history_audit": "scripts/solar_earth_resonance_history_audit.py",
     "material_work_commutator": "scripts/solar_earth_material_work_commutator.py",
     "joint_feasibility_gate": "scripts/solar_earth_joint_feasibility_gate.py",
-    "joint_feasibility_receipt": "Artifacts/smith-filsinger/solar_earth_joint_feasibility_gate_20261201.json"
+    "joint_feasibility_receipt": "Artifacts/smith-filsinger/solar_earth_joint_feasibility_gate_20261201.json",
+    "evidence_join": "Artifacts/smith-filsinger/solar_earth_evidence_join_20261201.json",
+    "evidence_join_consumer": "scripts/solar_earth_evidence_join.py"
   }
 }
