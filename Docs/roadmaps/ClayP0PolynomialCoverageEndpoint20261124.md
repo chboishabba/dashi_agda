@@ -1,4 +1,8 @@
 
+## Live Section86 actual Cook binary-source S1/R1 attack — 2026-12-01
+
+[Quadratic one-tape source lower bound and explicit subquadratic candidate deadline](PNPSection86ActualCookQuadraticCrossingEndpoint20261201.md). Shannon truth table with unary variable codec still linear size; antichain diagonal UNSAT/cross SAT, fixed band and injective actual crossing histories, one-run charge; explicit failure for subquadratic finite-table clocks including timeout-safe splice. 238 original runs,1700 evaluations,212222 crossing events,6512 source splices,160 arbitrary clocked candidates failed. Scoped theorem, not superpoly or full gain totality. No native/CI. All thirteen contracts OPEN.
+
 ## Live Section85 R1 periodic ordered-clock gain endpoint attempt — 2026-12-01
 
 [Exact guard interval acceleration, first-gain ray discovery, global/local obstruction](PNPSection85PeriodicClockGainEndpoint20261201.md). #1560 0be5abab donor; 600 literal source controls,7344 micro reopens,1651 independent breakpoint checks; horizon-free 532 halts/64 certified infinite/4 UNKNOWN. First gain at 3^1024+1 discovered with four trace records, compact source recipe only. Unconditional restricted-ray halting reduction and conditional P=NP global localization, no universal deadline or same-object closure. All thirteen principal contracts OPEN. JS executed; no native/CI.
