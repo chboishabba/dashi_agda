@@ -67,7 +67,7 @@ function run(observe = null, inspectNative = null) {
        md+=String(e);mp=q;
      }
      assert(md===digits,"moving prefix whole readback");
-     observe(L,digits,md);
+     observe(L,digits,md,Object.freeze({...z}));
    }
    let [v2,t]=valuation(d,2n),[v5,unit]=valuation(t,5n);
    let defect=[];

@@ -1423,3 +1423,24 @@ Next search actual carry dynamics for quantitative lower occupancy
 (e.g. return-time discrepancy or uniform block coverage with
 sublinear aggregate unmatched mass); no more equivalent endpoints
 without a new bound or falsifiable source-specific hypothesis.
+
+
+### Literal signed carry returns and zero-padded lag energy (1 December)
+
+Reused original source callback, additive fourth argument exposes the
+immutable exact admitted raw window (no original arithmetic change).
+Actual joint residue event: delta=(10^h-1)r_j mod d, t=B*r_j mod d;
+word equality iff B*delta+t<d OR B*(d-delta)<=t, disjoint signs.
+Necessary near-return is not sufficient. Derive noncyclic padded
+centered-vector V_H = B[NH(B-1)+2 sum_{h<H}(H-h)(B K_h-(N-h))].
+With W=N+H-1, H^2||D||^2<=W V_H and B U^2<=(B-1)||D||^2.
+Therefore B H^2 U^2<=(B-1)W V_H: a genuine finite occupancy bound
+using lag events, not the global minimum. See Docs/proofs/Paper9DecimalCarryReturnEnergy20261201.md for mathematical proof and exact analytic obligation.
+Cyclic wrap cap comparator was vacuous; zero-padded CENTERED vectors
+remove that artificial cost, not padding digits with zeros. Preserve
+all signed bias including negative and exact zero. Finite diagnostic
+246415 counted checks, 24 actual rows, 4 controls; full
+integer receipt committed. No kernel, CI or GMP timing; no normality
+promotion. Need actual source-specific weighted joint return estimate
+V_H/(N H^2)->0 for growing H<=N at each fixed width. This is the
+next analytic payment, not another endpoint or near-return heuristic.
