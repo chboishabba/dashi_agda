@@ -936,3 +936,36 @@ All source fixtures unrun; no CI or Agda kernel execution.
 Attribution unchanged: Kornienko original Leech-LILA, DASHI/JMD
 extensions; existing Conway/Sloane, Wilson, Seysen, Dust and Fourier
 donors retained. New warm registration required for changed code.
+
+
+### CURRENT — same-index face cover and actual developed-history probes
+Leech 42fa3ac corrects adaptive slot7 to common max(8,2L) period,
+ensuring dedicated slots3/5 are not skipped. First nonzero developed
+history per layer, actual frozen source, single-row word [zero,
+observed activation]: compares antipodal histories with exact numeric
+E8 zero-activation feature chart; repeat each learned edge, retain
+full input/initial history bytes and consumer/transition field hashes.
+Only exact equal chart and observed separation qualify as a negative
+witness; missing histories and nonseparating words explicit. No
+claimed learned positive universal quotient.
+Leech fbcc540 adds actual native face-cover glue: all sixteen signed
+corner addresses supplied by incident payloads alone, overlapping
+payloads exact bytes, same source index, no averaging or fabricated
+interior. geometry_replay checks the three-face cover on actual
+activation/full recurrent histories at first visited site per layer.
+Formal NativeFaceCover in X369BinaryOuterT27HyperfabricExact reuses
+nativeStalkFabric and nativeStalkSection; dependent local section,
+coverage, same-address overlap compatibility, restriction of glue
+and choice-of-cover independence. Arbitrary nonproduct semantic
+ports still require actual source restrictions/compatibility.
+Independent local checks: 3 exact symbolic secant/cost identities,
+6240 common-period visits, 65536 single-byte XOR cancellation pairs
+PASS. These are independent math checks, NOT committed suite,
+GPU or Agda kernel acceptance. Current Leech head fbcc540.
+P0 remains separate usable-training priority; all new source-written
+arms require fresh warm registration and matched quality/resource
+evidence. No CI, no old registration mutation. Remaining:
+native/kernel acceptance, actual learned lattice alignment and
+equivariance where warranted, source-specific smaller noninjective
+observer (or negative witnesses), persistent multi-host economics
+and crash/restart evidence, nonproduct semantic port restrictions.

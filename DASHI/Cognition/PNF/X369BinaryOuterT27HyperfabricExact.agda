@@ -9,7 +9,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Unit using (⊤)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.List using (List; []; _∷_)
-open import Data.Product using (_×_; _,_; proj₁)
+open import Data.Product using (Σ; _×_; _,_; proj₁)
 open import Data.Rational using (ℚ)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 import DASHI.Reasoning.TypedHyperfabricCore as Stalk
@@ -321,3 +321,47 @@ nativeStalkSection Payload valueAt = record
 allFreePort : ∀ x → portIncidence x (face4 free free free free , x)
 allFreePort (s , t) with decode s
 ... | bits4 a b c d = refl , (refl , (refl , refl))
+
+
+-- Actual native-face cover: local sections retain the payload TYPE at
+-- each signed address. A coverage witness picks an incident face for
+-- every address. Overlap equality concerns that SAME address, not
+-- equality of distinct corners or a fabricated interior sample.
+module NativeFaceCover (Payload : Address → Set) where
+
+  LocalSection : Set
+  LocalSection = (f : Face4) (x : Address) →
+    faceMatches f (decode (proj₁ x)) → Payload x
+
+  Compatible : LocalSection → Set
+  Compatible local = (f g : Face4) (x : Address) →
+    (i : faceMatches f (decode (proj₁ x))) →
+    (j : faceMatches g (decode (proj₁ x))) →
+    local f x i ≡ local g x j
+
+  Coverage : Set
+  Coverage = (x : Address) →
+    Σ Face4 (λ f → faceMatches f (decode (proj₁ x)))
+
+  glue : Coverage → LocalSection → (x : Address) → Payload x
+  glue cover local x with cover x
+  ... | f , i = local f x i
+
+  restrictGlue : (cover : Coverage) (local : LocalSection) →
+    Compatible local → (f : Face4) (x : Address) →
+    (i : faceMatches f (decode (proj₁ x))) →
+    glue cover local x ≡ local f x i
+  restrictGlue cover local compatible f x i with cover x
+  ... | g , j = compatible g f x j i
+
+  gluedSection : Coverage → LocalSection →
+    Stalk.GlobalSection (nativeStalkFabric Payload)
+  gluedSection cover local = nativeStalkSection Payload (glue cover local)
+
+  -- A second choice of covering face yields the same address value,
+  -- provided the original overlap condition is paid.
+  coverIndependent : (c d : Coverage) (local : LocalSection) →
+    Compatible local → (x : Address) →
+    glue c local x ≡ glue d local x
+  coverIndependent c d local compatible x with c x | d x
+  ... | f , i | g , j = compatible f g x i j
