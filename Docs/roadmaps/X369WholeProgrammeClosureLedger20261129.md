@@ -1006,3 +1006,29 @@ No native, committed regression or kernel execution; new source
 registration required. Attribution: Brown discussion direction,
 DASHI typed integration, original Leech-LILA Kornienko, classical
 reachability/invariant reasoning and JMD separately as donor ledger.
+
+
+### CURRENT — resumable decision residual and bounded independent checks
+Leech af4b69c: future_decision continuation accepts explicit prior
+receipt path and SHA, same registration/step, source revision and
+captured layer/site/row, activation and signed history bytes. Old
+edges replayed before extension. Ordered BFS pair/control cursor
+reconstructed from verified edge count, additional edge budget
+applies to new edges only. Time-deferred old receipt retained, not
+advertised as newly verified. Independent exact finite-model check:
+3072 same-chart ordered seeds across all two-state, two-control
+transition/output tables and binary charts, eight edge budgets =
+24576 checks; 5888 separators, 12256 closed relations, 6432 unresolved;
+no false decision against exhaustive words through four-pair bound,
+no unresolved at complete edge budget. These are independent finite
+model checks, not the committed runtime suite, GPU or Agda kernel.
+Next geometry: reuse coarse/fine indexed reduction and affine future
+pullback to discover a smaller closed relation with exact original
+observation and transition squares, even if the fine residual keeps
+growing. Finite paired raw-state search is an acquisition fallback,
+not a required global finite carrier. General noninjective quotient
+requires all candidate fibres under its declared input domain.
+Use counterexamples to refine only the distinguishing residual;
+never infer a global quotient from an isolated closed pair. Preserve
+full source state until the quotient is paid. P0 usable training
+remains separate and unblocked; no CI or kernel execution.
