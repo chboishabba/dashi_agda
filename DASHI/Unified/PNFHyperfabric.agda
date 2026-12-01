@@ -96,3 +96,20 @@ pnfInfiniteGrowthTargetExcluded :
   (n : Nat) → DecisionExamples.Growth.Fine.Avoids
     DecisionExamples.Growth.FineTarget n
 pnfInfiniteGrowthTargetExcluded = DecisionExamples.growthExcluded
+
+
+------------------------------------------------------------------------
+-- Native balanced signed-radix computational universality routes.
+------------------------------------------------------------------------
+import DASHI.ComputerScience.HyperfabricBalancedExecutionExact as BalancedExec
+import DASHI.ComputerScience.HyperfabricBalancedTapeUniversalityExact as BalancedTM
+
+pnfBalancedFiniteTableSimulator : BalancedTM.FiniteTableSimulation
+pnfBalancedFiniteTableSimulator = BalancedTM.canonicalFiniteTableSimulation
+
+pnfBalancedCM2History :
+  (p : CM2.CM2Program) (s : Computation.Config) (n : Nat) →
+  BalancedExec.mapMaybe BalancedExec.decode
+    (BalancedExec.Simulation.Native.at p (BalancedExec.encode s) n)
+  ≡ BalancedExec.Simulation.Source.at p s n
+pnfBalancedCM2History = BalancedExec.Simulation.allTimeDecoded
