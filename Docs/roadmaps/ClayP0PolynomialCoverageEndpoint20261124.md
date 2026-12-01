@@ -1,4 +1,8 @@
 
+## Live Section88 graph-native weighted residual and direct terminal consumers — 2026-12-01
+
+[Exact defect cofactor fold, signed tape-sector marginal and #1559 wire weld](PNPSection88GraphNativeSignedConsumerEndpoints20261201.md). Shared graph evaluates multiplicity/zero support directly, source activation suffix not copied; n256 connected chain exact count/witness in 765 nodes and9250 state-key bytes, old degree5 arm refused from n32; nonlinear clique n20 exact211 models/210 nodes. 137 graph replays/4858 edges,20 tamper refusals; 360 actual signed tape folds and1720 original transition reopens; full N64 parity 2^64 paths/131 states. Dense random6/6 refuse. Fix Section87 residualChart undefined anchor regression. Exact packed keys only, not full graph wire or physical clock. All thirteen principal contracts OPEN. JS bodies executed, no native/CI.
+
 ## Live Section87 optimal discrete moment dual and sparse terminal hitting — 2026-12-01
 
 [Optimal moment readout and anchor-relative sparse spectral hitting](PNPSection87OptimalMomentSparseSpectralEndpoint20261201.md). Exact optimal polynomial bounds from existing factorial moments; 180 histogram/4007 all-root controls, 79 support classifications; degree3 target cohort 88 vs14 verified witnesses (74 new), 24 dense threshold cases both refuse. Exact C2b guarded controls, parity indistinguishable truncated moment negative control. Sparse Walsh log-support patch theorem and propagated signed error with strict margin; 32 actual tape anchor reopens,5510 pointwise approx checks,62 bounded observer hits. Small-threshold MCSP necessary spectral support and sufficient projection/approx hit; unrestricted acquisition open. All thirteen principal contracts OPEN. JS executed, no native/CI.

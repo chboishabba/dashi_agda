@@ -78,7 +78,6 @@ function residualChart(n,input,cap){
  const B=new Work(cap);let partial={};
  try{
   const F=source(n,input,B),R=extract(F,B),A=basis(n,R.map(row),B,true);
-  if(known!==null){B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));ck(typeof known==='bigint'&&known>=0n&&known<(1n<<BigInt(n))&&valid(F,known),'known original anchor')}
   partial={extracted:R.length,affineRank:A.rank};
   if(A.bad!==null)return {...partial,status:"EMPTY_AFFINE",free:null,active:null,work:cap-B.left};
   const P=A.chosen.map(j=>R[j]),M=basis(n,P.map(row),B);
@@ -365,8 +364,19 @@ function enclosureSolve(n,input,cap,maxDegree=2,mode='raw',countOnly=false,known
     ck(L<=U&&den>0n);return [L,U,den]
   }
   let lift=1n<<BigInt(n-M.rank-d),globalLo=lift,globalHi=lift;
+  if(mode==='frontier')stats.frontierGraphs=[];
   for(const g of groups.values()){
     let k=0,root;
+    if(mode==='frontier'){
+      const G=require("./check_pnp_section88_graph_consumers_20261201.js")(require("./modular_hyperfabric_wire.js"),Work,Refusal);
+      let d=Math.min(g.F.length,2*maxDegree+1),z=G.normalMoments(g.F,[],g.I,d,B);
+      stats.queries++;stats.indexedPeak=Math.max(stats.indexedPeak,z.peak);stats.indexedEdges+=z.edges;stats.indexedMerges+=z.merges;stats.indexedZeroEdges+=z.zeroEdges;
+      stats.frontierGraphs.push({component:g.I[0],sourceIds:g.ids,moments:z.moments.map(String),count:String(z.zeroCount),graph:z.graph,keyBytes:z.keyBytes,storedKeyBytes:z.storedKeyBytes,foldUpdates:z.foldUpdates,foldReads:z.foldReads});
+      stats.rootBounds.push({L:String(z.zeroCount),U:String(z.zeroCount),den:"1",dimension:g.I.length,events:g.F.length});
+      if(countOnly){globalLo*=z.zeroCount;globalHi*=z.zeroCount;continue}
+      if(!z.zeroCount)return {status:"UNKNOWN",reason:"zero graph support; use count/other proof producer",stats,work:cap-B.left};
+      for(let i of g.I){B.pay(1+n);pins.push([V[i][0],Number((z.witness>>BigInt(i))&1n)]);stats.repairs++}continue
+    }
     if(countOnly){
       k=maxDegree;root=bounds(g,[],k);
       let lo=root[0]<=0n?0n:(root[0]+root[2]-1n)/root[2],hi=root[1]/root[2];ck(lo<=hi,"integer mass");
