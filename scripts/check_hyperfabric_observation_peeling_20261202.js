@@ -60,6 +60,7 @@ function tape(L,kind){
   if(kind==="suffix-or")return b?id(2,h,t):(h+1<L?id(q,h+1,t):id(3,h,t));
   if(kind==="suffix-parity"){const p=q^b;return h+1<L?id(p,h+1,t):id(p?2:3,h,t);}
   if(kind==="left-bit")return h>0?id(q,h-1,t):id(b?2:3,h,t);
+  if(kind==="left-pair")return h>1?id(q,h-1,t):h===1?id(q^b,0,t):id((q^b)?2:3,h,t);
   throw Error("unknown machine");
  }};
  return {L,Q,g,id,decode};
@@ -124,6 +125,43 @@ const low=acquire(tape(4,"suffix-or"),1);assert(low.status==="UNKNOWN"&&low.reas
 // goal node and its non-goal predecessor share a class, which blocks entry.
 const all={N:2,B:1,goal:x=>x===1,next:()=>1};
 const a=peel(all,1,()=>0);assert(a.status==="UNKNOWN"&&ref(all,0)&&ref(all,1),"rank-level collision");negativeControls++;
-return {identityCases,admittedCoarse,refusedCoarse,graphChecks,tapeChecks,negativeControls,cases,familyRefusal:bad,budgetRefusal:low};
+// Sparse GF(2) normal support, as in the PNP observation geometry.
+// A single extra observation is evaluated by XOR on the actual tape;
+// acquisition enumerates support one/two without a candidate list.
+function refineKey(model,x,mask,head,row){
+ const t=model.decode(x).t;
+ return 2*obs(model,x,mask,head)+parity(t&row);
+}
+function discoverNormal(model,cap=1e8,maxK=16*model.Q*model.L){
+ let work=0,trials=0,maxRegisters=0;
+ const descriptorBits=2*bits(model.L+1)+8+bits(maxK+1);
+ // Prioritize head stratification: failed same-verdict fibres may need it.
+ // Search all optional base features and sparse rows in this restricted family.
+ for(let width=0;width<=4;width++)for(let weight=1;weight<=2;weight++)
+  for(let i=0;i<model.L;i++)for(let j=weight===1?i:i+1;j<(weight===1?i+1:model.L);j++)
+   for(let mask=0;mask<16;mask++){
+    if(parityCount(mask)!==width)continue;
+    const K=2*model.Q*model.L*2**width;if(K>maxK)continue;
+    if(work>=cap)return {status:"UNKNOWN",reason:"budget",work,trials,maxRegisters};
+    const row=(1<<i)|(1<<j),r=peel(model.g,K,x=>refineKey(model,x,mask,1,row),cap-work);
+    work+=r.work;trials++;maxRegisters=Math.max(maxRegisters,r.registerBits+descriptorBits);
+    if(r.status==="CERTIFIED")return {...r,work,trials,maxRegisters,descriptorBits,mask,row,support:weight};
+    if(r.reason==="budget")return {status:"UNKNOWN",reason:"budget",work,trials,maxRegisters};
+   }
+ return {status:"UNKNOWN",reason:"family-exhausted",work,trials,maxRegisters};
+}
+const refinements=[];let refinementChecks=0;
+for(const L of [4,6,8])for(const kind of ["left-bit","left-pair"]){
+ const m=tape(L,kind),base=acquire(m,1e8,16*m.Q*L);
+ assert(base.status==="UNKNOWN"&&base.reason==="family-exhausted","base family expected failure "+kind);
+ const r=discoverNormal(m);
+ assert(r.status==="CERTIFIED","normal refinement "+kind+" "+JSON.stringify(r,(k,v)=>typeof v==="bigint"?v.toString():v));
+ const {positive,...receipt}=r;
+ const sample=L<=4?Array.from({length:m.g.N},(_,x)=>x):[m.id(0,L-1,0),m.id(0,L-1,1),m.id(0,L-1,2),m.id(0,L-1,3),m.id(1,L-1,0),m.id(0,0,1),m.id(2,0,0),m.id(3,0,0)];
+ for(const x of sample){const key=refineKey(m,x,r.mask,1,r.row);assert(!!(positive&(1n<<BigInt(key)))===ref(m.g,x),"refined exact");refinementChecks++;}
+ refinements.push({L,kind,N:m.g.N,baseTrials:base.trials,baseWork:base.work,combinedWork:base.work+r.work,...receipt});
+}
+const short=discoverNormal(tape(4,"left-pair"),1);assert(short.status==="UNKNOWN"&&short.reason==="budget","normal cap");negativeControls++;
+return {identityCases,admittedCoarse,refusedCoarse,graphChecks,tapeChecks,negativeControls,cases,familyRefusal:bad,budgetRefusal:low,refinementChecks,refinements,refinementBudgetRefusal:short};
 }
 console.log(JSON.stringify(campaign(),null,2));

@@ -96,3 +96,27 @@ module Peel (S K : Set) (E : S → S → Set)
 -- No claim that every useful key has a small robust layer, or that a
 -- supplied class count gives an executable finite enumeration for free.
 -- Runtime bitset iteration and admission are separately exercised.
+
+-- Refining the observation cannot invalidate an existing positive layer.
+-- The projection is explicit, not a guessed equality of future languages.
+module Refinement (S J K : Set) (E : S → S → Set)
+  (Goal : S → Set) (fineKey : S → J) (forget : J → K) where
+  module Fine = Peel S J E Goal fineKey
+  module Coarse = Peel S K E Goal (λ x → forget (fineKey x))
+
+  liftLayer : (n : Nat) (j : J) →
+    Coarse.Layer n (forget j) → Fine.Layer n j
+  liftLayer zero j ()
+  liftLayer (suc n) j (inj₁ p) = inj₁ (liftLayer n j p)
+  liftLayer (suc n) j (inj₂ p) = inj₂ progress
+    where
+      progress : Fine.Progress (Fine.Layer n) j
+      progress x eq with p x (cong forget eq)
+      ... | inj₁ g = inj₁ g
+      ... | inj₂ (y , (e , l)) =
+        inj₂ (y , (e , liftLayer n (fineKey y) l))
+
+  -- Exact original source certificate remains valid for its consumer.
+  liftSound : (n : Nat) (x : S) →
+    Coarse.Layer n (forget (fineKey x)) → Fine.T.Reaches x
+  liftSound n x p = Fine.layerSound n x (liftLayer n (fineKey x) p)

@@ -20,7 +20,7 @@ Finite graph identity and all binary observation maps; compare every admitted de
   "refusedCoarse": 16960,
   "graphChecks": 60428,
   "tapeChecks": 927,
-  "negativeControls": 4,
+  "negativeControls": 5,
   "cases": [
     {
       "L": 2,
@@ -308,6 +308,142 @@ Finite graph identity and all binary observation maps; compare every admitted de
     "trials": 1,
     "refusedKeys": 0,
     "largestRegisters": 107
+  },
+  "refinementChecks": 544,
+  "refinements": [
+    {
+      "L": 4,
+      "kind": "left-bit",
+      "N": 256,
+      "baseTrials": 32,
+      "baseWork": 47376,
+      "combinedWork": 51344,
+      "status": "CERTIFIED",
+      "reason": "closed-complement",
+      "work": 3968,
+      "rounds": 6,
+      "adds": 5,
+      "K": 32,
+      "registerBits": 186,
+      "trials": 1,
+      "maxRegisters": 209,
+      "descriptorBits": 23,
+      "mask": 0,
+      "row": 1,
+      "support": 1
+    },
+    {
+      "L": 4,
+      "kind": "left-pair",
+      "N": 256,
+      "baseTrials": 32,
+      "baseWork": 52221,
+      "combinedWork": 97222,
+      "status": "CERTIFIED",
+      "reason": "closed-complement",
+      "work": 45001,
+      "rounds": 6,
+      "adds": 5,
+      "K": 64,
+      "registerBits": 285,
+      "trials": 27,
+      "maxRegisters": 308,
+      "descriptorBits": 23,
+      "mask": 1,
+      "row": 3,
+      "support": 2
+    },
+    {
+      "L": 6,
+      "kind": "left-bit",
+      "N": 1536,
+      "baseTrials": 32,
+      "baseWork": 285024,
+      "combinedWork": 315744,
+      "status": "CERTIFIED",
+      "reason": "closed-complement",
+      "work": 30720,
+      "rounds": 8,
+      "adds": 7,
+      "K": 48,
+      "registerBits": 246,
+      "trials": 1,
+      "maxRegisters": 269,
+      "descriptorBits": 23,
+      "mask": 0,
+      "row": 1,
+      "support": 1
+    },
+    {
+      "L": 6,
+      "kind": "left-pair",
+      "N": 1536,
+      "baseTrials": 32,
+      "baseWork": 314701,
+      "combinedWork": 752289,
+      "status": "CERTIFIED",
+      "reason": "closed-complement",
+      "work": 437588,
+      "rounds": 8,
+      "adds": 7,
+      "K": 96,
+      "registerBits": 393,
+      "trials": 46,
+      "maxRegisters": 416,
+      "descriptorBits": 23,
+      "mask": 1,
+      "row": 3,
+      "support": 2
+    },
+    {
+      "L": 8,
+      "kind": "left-bit",
+      "N": 8192,
+      "baseTrials": 32,
+      "baseWork": 1523616,
+      "combinedWork": 1724320,
+      "status": "CERTIFIED",
+      "reason": "closed-complement",
+      "work": 200704,
+      "rounds": 10,
+      "adds": 9,
+      "K": 64,
+      "registerBits": 315,
+      "trials": 1,
+      "maxRegisters": 341,
+      "descriptorBits": 26,
+      "mask": 0,
+      "row": 1,
+      "support": 1
+    },
+    {
+      "L": 8,
+      "kind": "left-pair",
+      "N": 8192,
+      "baseTrials": 32,
+      "baseWork": 1683341,
+      "combinedWork": 5075920,
+      "status": "CERTIFIED",
+      "reason": "closed-complement",
+      "work": 3392579,
+      "rounds": 10,
+      "adds": 9,
+      "K": 128,
+      "registerBits": 510,
+      "trials": 69,
+      "maxRegisters": 536,
+      "descriptorBits": 26,
+      "mask": 1,
+      "row": 3,
+      "support": 2
+    }
+  ],
+  "refinementBudgetRefusal": {
+    "status": "UNKNOWN",
+    "reason": "budget",
+    "work": 1,
+    "trials": 1,
+    "maxRegisters": 209
   }
 }
 ```
@@ -317,3 +453,6 @@ Finite graph identity and all binary observation maps; compare every admitted de
 2. Formal Fin-indexed bitset iteration, occupied class proof and finite strict-growth bound (<=K productive rounds), literal edge scan soundness/completeness. Realize native bit-machine model with reusable buffers and count candidate/discovery/decoder memory. Do not claim a space bound from JS object counts.
 3. Close uniform family theorem for literal local, suffix OR, parity (explicit O(n) class keys and local proof). Adaptive feature refinement: when closure fails, preserve concrete obstruction; derive original reachable/missing distinctions with independently checked path/region or known controls. Extend sparse normal/ANF or signed coordinate basis from #1548 without materializing exponential feature support. Maximal feature collision demonstrates necessity of a new observation, not a class separation. A same-verdict class may require rank stratification rather than an extra acceptance bit.
 4. Universal target: either compact observation classes with uniform acquisition and O(n) workspace, compact rank evaluator from previous cut, or alternative direct deterministic evaluator. No assumption every LBA admits K=O(n) classes; no inference from finite tests. Keep exact Savitch fallback, UNKNOWN on bounded search, distinct witness/readout costs. Deterministic complement/inductive counting is a separate prior-art comparison. Transfer only established results to PNP/Paper9/LILA.
+
+## Sparse-normal refinement follow-through
+Reused the #1548 sparse normal support pattern: add one GF(2) row to the existing observation, evaluated as parity of the selected tape cells. The candidate generator enumerates one- and two-coordinate supports and optional existing feature masks with head stratification, explicitly charging every failed candidate. No oracle-derived rank or mark and no stored search list. Base feature family refuses the left-bit and left-pair controls; refined family succeeds at L=4,6,8. Left-pair uses actual local left moves, at head1 XOR the scanned bit into finite control, at head0 accept iff control XOR scanned bit is one. Dead branch remains enabled. Refinement tests independent forward reference on original configurations. The first-stage failure remains a receipt, not an undecidability claim. Formal Refinement.liftLayer proves monotonic positive-layer transport under a genuine key factorization; negative closure must still be independently checked. This is a bounded support search, not the full PNP ANF compiler; arbitrary nonlinear or dense observation discovery is not established. The extra support descriptor and reusable register allowance are charged; feature bit evaluation, transient vectors and native allocation remain separate, so reported logical model is not physical memory. Formula families have a uniform O(L) declared class bound; no general LBA completeness theorem. Preserve exact Savitch fallback and explicit refusal.
