@@ -125,3 +125,61 @@ implementation or breakthrough.
    asymptotic upper/lower bounds. Preserve existing #1548/#1549 programme.
 5. Cryptography: scheme-specific standard conformance, defensive semantics
    only; no new security conclusion from correctness.
+
+
+## 2026-12-02 — consolidated original-object implementation (third cut)
+
+This supersedes the previous *implementation* priorities, not the universal
+endpoints. The following source modules are committed on #1561:
+
+| Lane | Owner | Implemented | Remaining exact gates |
+|---|---|---|---|
+| Unique Games | WeightedUniqueGameKarpWeldExact | same original Fin-indexed signed Karp edges; signed weight/constant offset; edgeWeld and scoreWeld | kernel; threshold offset without assuming positivity; arbitrary alphabet weighted score; gap-hardness / UGC |
+| Permanent/determinant | ParityMatchingCoordinateExact | original finite coordinate matrix; column-removal choices and parity; two rational channels; unsignedCorrect/signedCorrect vs scalar recursion | kernel; enumeration bijection to Leibniz permutations; same-subset memoization proof / native integration; arithmetic circuit lower bound independent |
+| SAT | DistinctVariableSATExact | duplicate-free exact occurrence support (both membership directions), original evaluator projection, decideSound/Complete | kernel; bit-cost of dedup and search; no lower bound follows |
+| ETH | ETHActualHaltingBoundaryExact | original coded machine canonical-input actual execution with polynomial cap removed; 3-CNF family; integer quantified subexponential predicate; polynomial-cap forgetful adapter | kernel; model-identification and encoding-size robustness; prove original asymptotic lower bound (stronger positive infimum separately) |
+| LP | FiniteCoordinateLPDualGapExact | rational instance of existing coordinate algebra; arbitrary rectangular row action and row-times-matrix adjoint; gap identity; conditional nonnegative gap | kernel; discharge ordered-field laws from stdlib; feasibility-to-slack transport; strongly polynomial algorithm independent |
+| Matrix multiplication | RecursiveStrassenCoordinateExact | actual finite matrix split/join and recursive seven-channel schedule; product/addition recurrences; reference is original multiplyMatrix | kernel; noncommutative block product proof and RankSevenCorrect inhabitant; arbitrary sizes, memory and GPU costs |
+
+### Executed regression receipt (this cut)
+The exact JavaScript main function subsequently serialized into
+scripts/check_math_tier_original_object_welds.js was executed in the tool's
+local V8 runtime before the GitHub write, no CI. Counts:
+- 72 recursive Strassen/dense comparisons, dimensions 1,2,4,8,16,32;
+  actual scalar multiplication and addition counters checked on each.
+- 144 signed matching channel pairs, sizes 0..8, subset-memoized integer
+  recurrence versus independent permutation/inversion enumeration.
+- 8,192 graph label assignments, signed weights and equality/cut offsets.
+- 768 rectangular LP cases (including zero dimensions), feasible slacks.
+- 1,024 distinct-support SAT versus occurrence search comparisons, including
+  repeated and large integer labels; 4 explicit negative/edge controls.
+Total 10,204 cases. These are exact BigInt comparisons, not floating point
+and not Agda elaboration. The deterministic LCG generator is a bounded
+fixture generator (not independent random sampling; low-bit correlations
+limit diversity). No claim of exhaustive arbitrary graphs, matrices or CNFs.
+The new test execution is independently evidenced; earlier receipt numbers
+are inherited historical ledger entries, not rerun in this cut.
+
+### Cost and authority boundaries
+For n=2^k the schedule counts 7^k scalar products and
+18(7^k-4^k)/3 scalar additions/subtractions (addition recurrence checked).
+No measured GPU, memory, asymptotic improvement over Strassen, or arbitrary
+dimension theorem. Matching subset evaluator uses O(n 2^n) arithmetic
+transitions and O(2^n) cached pairs, not polynomial-time permanent.
+The native Agda matching producer currently enumerates removals, whereas the
+tested executable caches by subset; their equivalence needs a native proof.
+The LP nonnegative gap theorem explicitly takes ordered-field closure laws;
+it is not a strongly polynomial algorithm. ETH predicate uses distinct
+variable count and a single actual-halting machine across all exponents,
+not occurrence count and not a leaf count.
+No scheme-specific crypto work in this cut; retain existing defensive
+contracts and standard conformance boundary. No crypto break claim.
+
+### Next coherent gate
+1. Kernel-check the new files against actual dependencies, repair errors.
+2. Finish source-level matrix block product and noncommutative distributive
+   identities; prove subset DAG evaluation equals native matching recursion.
+3. Discharge ordered rational laws and threshold shift on existing graph
+   verifiers; generalize weighted permutation constraints with score transport.
+4. Original asymptotic endpoints remain separate; do not promote finite
+   witnesses to UGC/ETH/VP-VNP or Smale #9 solutions.
