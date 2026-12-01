@@ -185,3 +185,27 @@ its original analytic sine/cosine/branch claims separate.
 Further finite positive-graph and spectral proofs should consume
 the original owners before adding generic theory. Do not block
 Stanford direct frozen transfer on finishing JEPA or physical TOE.
+
+
+## 2 December: exact bounded Stanford ceiling and neuron/compute frontier
+Reaudited original Stanford Hazy Research report: 55% self swap is a
+reference with remaining original subject signals, not a theorem ceiling.
+Rank compression must preserve joined output/transition observers, not
+just key geometry. Reuse master ConsumerDescentMinimalObserverExact,
+ConsumerObserverJoinResidualExact, and original R4 circulant rank
+classification in X369R4HistoryObservabilityRankMaxCut20261117.
+New X369PlatonicFiniteKeyCeilingExact (76040b37, ce80ccf7) proves upper
+bound for each finite choice and existence of maximizing choice, then
+sum bound across independent groups. It uses canonical descent.
+Finite bank is a restricted class: no universal continuous ceiling.
+Leech #5 8cab9374/4637846d/53c0c30b/93a8bc0f/5ab402ae/37f58951:
+finite bank actual recipient evaluation; reduced-rank regression
+(Eckart–Young–Mirsky, not original Stanford) and minimum train residual
+on observed column space, functional margin gate, persistent export.
+See Leech roadmap 8a53b9e9 for full minimum-network target.
+Remaining: original Kimi source/weight/license binding, exact source
+operator projection, smaller model checkpoint realization, joined
+future consumer bounds and actual latency/cost/quality measurements.
+90–95% pretraining savings remains user's research target; no kernel or
+native runtime execution, not proven physical TOE or universal neural
+compressibility. Preserve original Leech-LILA and source attribution.
