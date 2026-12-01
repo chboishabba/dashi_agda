@@ -9,6 +9,12 @@ function oracle(g){ // reference ONLY: dense distance array, never used by geome
  const d=Array.from({length:g.N},(_,x)=>g.goal(x)?0:-1);
  for(let r=1;r<g.N;r++){let change=false;for(let x=0;x<g.N;x++)if(d[x]<0){for(let i=0;i<g.B;i++){let y=edge(g,x,i);if(y>=0&&d[y]===r-1){d[x]=r;change=true;break;}}}if(!change)break;}return d;
 }
+function forwardReference(g,start){
+ const seen=new Set([start]),queue=[start];
+ for(let i=0;i<queue.length;i++){const x=queue[i];if(g.goal(x))return true;
+  for(let j=0;j<g.B;j++){const y=edge(g,x,j);if(y>=0&&!seen.has(y)){seen.add(y);queue.push(y);}}
+ }return false;
+}
 function verifyRank(g,c,cap=1e8){
  let work=0;function tick(){if(++work>cap)throw "CAP";}
  // c is a fixed evaluator, not a cached table in the structured arms.
@@ -57,7 +63,7 @@ for(let N=1;N<=3;N++)for(let mask=0;mask<2**(N*N);mask++)for(let target=0;target
  const g={N,B:N,next:(x,i)=>mask&(1<<(x*N+i))?i:-1,goal:x=>!!(target&(1<<x))};
  const d=oracle(g),c={mark:x=>d[x]>=0,rank:x=>Math.max(0,d[x])}; // dense oracle candidate, expressly not a space result
  assert(verifyRank(g,c).ok===true,"rank theorem diagnostic");rankChecks++;
- for(let x=0;x<N;x++){assert(c.mark(x)===(d[x]>=0),"rank decision");graphChecks++;}
+ for(let x=0;x<N;x++){assert(c.mark(x)===forwardReference(g,x),"independent forward reachability");graphChecks++;}
 }
 // Exhaustive 2-state binary NFA, all start subsets, all final subsets,
 // every word through length four. Independent explicit path frontier.
@@ -83,7 +89,7 @@ function tape(L,variant){
  }};
  const c={mark:x=>state(x).q!==2,rank:x=>{const {q,h,t}=state(x);return q===0?(variant==="quotient"?1:2-((t>>h)&1)):0;}};
  const q={N:3,B:2,key:x=>state(x).q,goal:k=>k===1,next:(k,i)=>k===0?(i===0?1:0):(i===0?k:-1)};
- return {g,c,q,id};
+ return {g,c,q,id,state,L};
 }
 const structured=[];
 for(const L of [1,2,4,6,8,10])for(const variant of ["quotient","rank-only"]){
@@ -116,6 +122,46 @@ const d=oracle(a);assert(a.goal(0)===a.goal(1)&&d[0]!==d[1],"current observation
 // Same eventual verdict is weaker than stepwise quotient or bounded horizon.
 const b={N:4,B:1,goal:x=>x===3,next:x=>x===3?3:x+1};
 const bd=oracle(b);assert(bd[0]===3&&bd[2]===1,"different horizons both accept");negativeControls++;
-return {graphChecks,rankChecks,subsetChecks,quotientChecks,negativeControls,capRefusals,structured};
+// Actual finite candidate acquisition: only a fixed-size descriptor and
+// reusable verifier registers. No oracle or per-state truth table.
+function discover(model,cap=1e8){
+ const {g,state,L}=model;let work=0,trials=0;
+ for(let mask=0;mask<8;mask++)for(let a=0;a<=3;a++)
+  for(let b=-1;b<=1;b++)for(let h=0;h<=2;h++){
+   if(work>=cap)return {status:"UNKNOWN",reason:"budget",work,trials};
+   trials++;
+   const c={mark:x=>!!(mask&(1<<state(x).q)),
+    rank:x=>{const z=state(x);return z.q===0&&!!(mask&1)?a+b*((z.t>>z.h)&1)+h*(L-1-z.h):0;}};
+   const v=verifyRank(g,c,cap-work);work+=v.work;
+   if(v.ok===null)return {status:"UNKNOWN",reason:"budget",work,trials};
+   if(v.ok)return {status:"CERTIFIED",work,trials,descriptor:{mask,a,b,h},candidate:c,
+    registerBits:v.registerBits+9}; // mask 3, a/b/h two bits each
+  }
+ return {status:"UNKNOWN",reason:"family-exhausted",work,trials};
+}
+function sweep(L,blocked){
+ const base=tape(L,"rank-only"),{id,state,g}=base;
+ g.next=(x,i)=>{const {q,h,t}=state(x),b=(t>>h)&1;
+  if(q!==0)return i===0?x:-1;
+  if(blocked)return i===0?(b?id(1,h,t):x):-1;
+  if(b===0)return i===0?id(0,h,t|(1<<h)):id(2,h,t);
+  return i===0?(h+1<L?id(0,h+1,t):id(1,h,t)):id(2,h,t);
+ };
+ return base;
+}
+let acquisitionChecks=0;const acquisitions=[];
+for(const L of [2,4,8,10])for(const [name,model] of [["quotient",tape(L,"quotient")],["rank-only",tape(L,"rank-only")],["head-sweep",sweep(L,false)]]){
+ const r=discover(model);assert(r.status==="CERTIFIED","discovery "+name);
+ const {candidate,...receipt}=r;
+ assert(verifyRank(model.g,candidate).ok===true,"discovery independent recheck");
+ for(const x of [model.id(0,0,0),model.id(0,L-1,2**L-1),model.id(1,0,0),model.id(2,0,0)]){
+  assert(candidate.mark(x)===forwardReference(model.g,x),"discovery reference");acquisitionChecks++;
+ }
+ acquisitions.push({L,name,N:model.g.N,...receipt});
+}
+const miss=discover(sweep(4,true));
+assert(miss.status==="UNKNOWN"&&miss.reason==="family-exhausted","family refusal");negativeControls++;
+const low=discover(sweep(4,false),1);assert(low.status==="UNKNOWN"&&low.reason==="budget","acquisition cap");capRefusals++;
+return {graphChecks,rankChecks,subsetChecks,quotientChecks,negativeControls,capRefusals,structured,acquisitionChecks,acquisitions,familyRefusal:miss,budgetRefusal:low};
 }
 console.log(JSON.stringify(campaign(),null,2));

@@ -22,8 +22,8 @@ Origin: the Chomsky hierarchy reel, NFA subset determinisation L(N)=L(D), pushdo
   "rankChecks": 4176,
   "subsetChecks": 126976,
   "quotientChecks": 36,
-  "negativeControls": 6,
-  "capRefusals": 3,
+  "negativeControls": 7,
+  "capRefusals": 4,
   "structured": [
     {
       "L": 1,
@@ -133,7 +133,202 @@ Origin: the Chomsky hierarchy reel, NFA subset determinisation L(N)=L(D), pushdo
       "quotient": false,
       "quotientWork": 10
     }
-  ]
+  ],
+  "acquisitionChecks": 48,
+  "acquisitions": [
+    {
+      "L": 2,
+      "name": "quotient",
+      "N": 24,
+      "status": "CERTIFIED",
+      "work": 1329,
+      "trials": 121,
+      "descriptor": {
+        "mask": 3,
+        "a": 1,
+        "b": 0,
+        "h": 0
+      },
+      "registerBits": 39
+    },
+    {
+      "L": 2,
+      "name": "rank-only",
+      "N": 24,
+      "status": "CERTIFIED",
+      "work": 1539,
+      "trials": 127,
+      "descriptor": {
+        "mask": 3,
+        "a": 2,
+        "b": -1,
+        "h": 0
+      },
+      "registerBits": 39
+    },
+    {
+      "L": 2,
+      "name": "head-sweep",
+      "N": 24,
+      "status": "CERTIFIED",
+      "work": 2002,
+      "trials": 129,
+      "descriptor": {
+        "mask": 3,
+        "a": 2,
+        "b": -1,
+        "h": 2
+      },
+      "registerBits": 39
+    },
+    {
+      "L": 4,
+      "name": "quotient",
+      "N": 192,
+      "status": "CERTIFIED",
+      "work": 8964,
+      "trials": 121,
+      "descriptor": {
+        "mask": 3,
+        "a": 1,
+        "b": 0,
+        "h": 0
+      },
+      "registerBits": 51
+    },
+    {
+      "L": 4,
+      "name": "rank-only",
+      "N": 192,
+      "status": "CERTIFIED",
+      "work": 9438,
+      "trials": 127,
+      "descriptor": {
+        "mask": 3,
+        "a": 2,
+        "b": -1,
+        "h": 0
+      },
+      "registerBits": 51
+    },
+    {
+      "L": 4,
+      "name": "head-sweep",
+      "N": 192,
+      "status": "CERTIFIED",
+      "work": 14854,
+      "trials": 129,
+      "descriptor": {
+        "mask": 3,
+        "a": 2,
+        "b": -1,
+        "h": 2
+      },
+      "registerBits": 51
+    },
+    {
+      "L": 8,
+      "name": "quotient",
+      "N": 6144,
+      "status": "CERTIFIED",
+      "work": 283488,
+      "trials": 121,
+      "descriptor": {
+        "mask": 3,
+        "a": 1,
+        "b": 0,
+        "h": 0
+      },
+      "registerBits": 71
+    },
+    {
+      "L": 8,
+      "name": "rank-only",
+      "N": 6144,
+      "status": "CERTIFIED",
+      "work": 294426,
+      "trials": 127,
+      "descriptor": {
+        "mask": 3,
+        "a": 2,
+        "b": -1,
+        "h": 0
+      },
+      "registerBits": 71
+    },
+    {
+      "L": 8,
+      "name": "head-sweep",
+      "N": 6144,
+      "status": "CERTIFIED",
+      "work": 481846,
+      "trials": 129,
+      "descriptor": {
+        "mask": 3,
+        "a": 2,
+        "b": -1,
+        "h": 2
+      },
+      "registerBits": 71
+    },
+    {
+      "L": 10,
+      "name": "quotient",
+      "N": 30720,
+      "status": "CERTIFIED",
+      "work": 1421856,
+      "trials": 121,
+      "descriptor": {
+        "mask": 3,
+        "a": 1,
+        "b": 0,
+        "h": 0
+      },
+      "registerBits": 79
+    },
+    {
+      "L": 10,
+      "name": "rank-only",
+      "N": 30720,
+      "status": "CERTIFIED",
+      "work": 1477338,
+      "trials": 127,
+      "descriptor": {
+        "mask": 3,
+        "a": 2,
+        "b": -1,
+        "h": 0
+      },
+      "registerBits": 79
+    },
+    {
+      "L": 10,
+      "name": "head-sweep",
+      "N": 30720,
+      "status": "CERTIFIED",
+      "work": 2424118,
+      "trials": 129,
+      "descriptor": {
+        "mask": 3,
+        "a": 2,
+        "b": -1,
+        "h": 2
+      },
+      "registerBits": 79
+    }
+  ],
+  "familyRefusal": {
+    "status": "UNKNOWN",
+    "reason": "family-exhausted",
+    "work": 14688,
+    "trials": 288
+  },
+  "budgetRefusal": {
+    "status": "UNKNOWN",
+    "reason": "budget",
+    "work": 2,
+    "trials": 1
+  }
 }
 ```
 Exhaustive binary 2-state NFAs, directed graphs up to three vertices and all targets; independent dense reference for small tape controls; larger tape controls validate all local obligations and use known control verdicts. Strong quotient fails in rank-only family while rank decision succeeds; false accepting loop, false rejecting goal, nonclosed negative, out-of-range rank, observation/horizon collisions and cap refusals retained. No kernel or CI run; no native physical space claim.
@@ -145,3 +340,6 @@ C. If a supplied quotient has r-bit key, coarse adjacency/goal computed in reusa
 D. A rank/mark evaluator of O(n) workspace and O(n)-bit rank gives target-only admission by streaming all configurations/edges in O(n) reusable workspace for fixed machine. For a finite graph such certificates exist semantically (mark actual reachability, rank shortest distance), but acquiring/evaluating them at the stated cost is the hard part. Enumerating arbitrary truth tables needs exponential storage; storing a certificate on an uncharged external tape is invalid. Searching a uniform bounded-description family with bounded workspace is sound but may refuse. Do not assert a universal family or circular reachability oracle. Deterministic verification of a supplied candidate is not deterministic discovery.
 E. Next: use existing PNP invariant span and signed residual generators to enumerate actual compact candidate formulas within charged workspace, prove a uniform family-specific completeness theorem, test hard branching/large-width cases and independent reference. Separate constructive source, local execution, bit-machine proof and universal statement. Native packed loop and original machine simulation still needed, 90s checkpointed campaigns, explicit UNKNOWN. No new Python semantics or CI.
 F. Universal endpoint: O(n) ordinary deterministic workspace for arbitrary fixed nondeterministic LBA, including acquisition or a different direct evaluator. Neither rank verifier nor compact quotient proves this. Keep rejecting controls and alternative approaches (recomputation/inductive counting with actual deterministic bounds). No transfer promotion into PNP or Paper9 without original resource proof.
+
+## Compact candidate acquisition (executed follow-through)
+Enumerate 288 fixed descriptors: control mark mask (8), rank constant (4), scanned-bit coefficient (-1,0,1), head-distance coefficient (0,1,2). Rank is zero on non-active control states; for positive active control it is a+b*scanned+h*(L-1-head). The descriptor itself needs nine bits; verifier reuses local registers; cap charged across all rejected candidates, no hidden candidate table. This is actual search in a specific bounded formula family, not supplied-certificate verification alone. All 12 combinations of four widths and three machines (quotient, rank-only, head-sweep) admitted and independently rechecked; reference is forward BFS at selected seeds. General directed graph mark comparisons now use a separate forward reachability oracle instead of comparing a distance-derived mark to the same distance array. The head-sweep uses literal unit right moves with endmarker acceptance, positive progress can require O(L) steps; both nondeterministic dead branches and write/stay steps preserved. A machine whose same control has accepting and rejecting states depending on scanned data cannot be represented by the control-only mark family: exhaustive descriptor search correctly returns UNKNOWN, as does the cap. Do not call family exhaustion rejection or infer Kuroda. Fixed-size formula evaluator plus enumeration over all configurations gives O(L) logical workspace for these specific families, subject to native bit-machine realization. Candidate family completeness for arbitrary L is still a formal obligation, though displayed explicit formulas can be proved by local case splits. Next generalize candidate mark to observed coordinate/normal support using #1548 and prove cost and family-specific completeness; preserve the original LBA endpoint and avoid unbounded heuristic enumeration.
