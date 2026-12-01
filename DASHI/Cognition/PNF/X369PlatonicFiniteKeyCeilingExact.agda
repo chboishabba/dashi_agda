@@ -7,7 +7,7 @@ open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Nat.Base using (_≤_; _⊔_; z≤n)
 import Data.Nat.Properties as N
-open import Data.Fin.Base using (Fin; zero; suc) renaming (zero to fzero; suc to fsuc)
+open import Data.Fin.Base using (Fin) renaming (zero to fzero; suc to fsuc)
 open import Data.Vec.Base using (Vec; []; _∷_; lookup)
 open import Data.Product using (Σ; _,_)
 open import Data.Sum.Base using (inj₁; inj₂)
@@ -37,3 +37,23 @@ attains {suc n} (x ∷ y ∷ ys) with attains (y ∷ ys) | N.≤-total x (maximu
 consumerBound : ∀ {H Z O : Set} (chart : H → Z) (consume : H → O) →
   D.FactorsThrough chart consume → D.FibreConstantFor chart consume
 consumerBound chart consume = D.factorsThroughImpliesFibreConstant
+
+-- Sum of independent finite group ceilings; each group's counts already
+-- incorporate the demand/context collisions of the chosen chart.
+sum : ∀ {n} → Vec Nat n → Nat
+sum [] = zero
+sum (x ∷ xs) = x + sum xs
+
+maxima : ∀ {n k} → Vec (Vec Nat k) n → Vec Nat n
+maxima [] = []
+maxima (xs ∷ xss) = maximum xs ∷ maxima xss
+
+chosen : ∀ {n k} → Vec (Vec Nat k) n → Vec (Fin k) n → Vec Nat n
+chosen [] [] = []
+chosen (xs ∷ xss) (i ∷ is) = lookup xs i ∷ chosen xss is
+
+jointBound : ∀ {n k} (xs : Vec (Vec Nat k) n) (is : Vec (Fin k) n) →
+  sum (chosen xs is) ≤ sum (maxima xs)
+jointBound [] [] = z≤n
+jointBound (xs ∷ xss) (i ∷ is) =
+  N.+-mono-≤ (choiceBound xs i) (jointBound xss is)
