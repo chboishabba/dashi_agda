@@ -17,6 +17,11 @@ module DASHI.Physics.YangMills.YMClayW1SuccessiveEffectiveBlockingExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Data.Vec.Base using (Vec; []; _∷_)
+open import Data.Nat.Properties using (*-comm)
+import DASHI.Physics.YangMills.YMClayR445VariableDyadicBondSlotExact as Geo
+import DASHI.Physics.YangMills.YMClayNative1024WeightedWilsonReindexExact as Reindex
+import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
+import DASHI.Physics.YangMills.YMClaySUNVariablePhysicalCutoffFamilyExact as Phys
 open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
 
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _*ℝ_; _-ℝ_)
@@ -75,6 +80,15 @@ actualArities = record
   ; codecLength = Actual.codecLength
   }
 
+-- Existing dyadic source uses M*2; existing tower uses suc(m+suc m).
+-- Preserve the exact dependent arity transport, not definitional guessing.
+geometrySideExact : ∀ m → (suc m * 2) ≡ Core.fineSide m
+geometrySideExact m = trans (*-comm (suc m) 2) (sym (Actual.fineSideDouble m))
+
+geometryCountExact : ∀ m →
+  Codec.originalPositiveBondCount (suc m * 2) ≡ Actual.fineCount m
+geometryCountExact m = cong Codec.originalPositiveBondCount (geometrySideExact m)
+
 module _ {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
     (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
@@ -91,15 +105,35 @@ module _ {Matrix Complex : Set} {N : Nat}
   Pair : Set
   Pair = Fibre.Pair theory oneLink bilateral
 
+  physicalUnsort : (m : Nat) → Vec Link (Actual.fineCount m) →
+    Vec Link (Actual.fineCount m)
+  physicalUnsort m v =
+    subst (Vec Link) (geometryCountExact m)
+      (Geo.PhysicalPermutation.unsortedVector (suc m)
+        (subst (Vec Link) (sym (geometryCountExact m)) v))
+
   join :
     (m : Nat) →
     Vec Pair (Actual.pairCount m) →
     Vec Link (Actual.spectatorCount m) →
     Vec Link (Actual.pairCount (Core.blockingIndex m))
   join m pairs spectators =
-    Actual.joinFineBonds
-      theory traceData exponential beta oneLink bilateral divide
-      m pairs spectators
+    physicalUnsort m
+      (Actual.joinFineBonds
+        theory traceData exponential beta oneLink bilateral divide
+        m pairs spectators)
+
+  -- Reconstruct the actual original Wilson field AFTER the geometric
+  -- pair/spectator inverse. The previous canonical concatenation was
+  -- only an algebraic chart; do not reuse its old physical top weight.
+  physicalTopWeight : (m : Nat) →
+    Vec Pair (Actual.pairCount m) → Vec Link (Actual.spectatorCount m) → ℝ
+  physicalTopWeight m pairs spectators =
+    Physical.density
+      (Phys.physicalFiniteCutoffMeasure
+        theory traceData exponential beta oneLink bilateral divide
+        (m + suc m))
+      (Codec.decodeOriginalBonds (Core.fineSide m) (join m pairs spectators))
 
   Test : Nat → Set
   Test m =
@@ -129,10 +163,7 @@ module _ {Matrix Complex : Set} {N : Nat}
     }
     where
       top : Test (Core.blockingIndex (Core.blockingIndex q))
-      top =
-        Actual.physicalWeight
-          theory traceData exponential beta oneLink bilateral divide
-          (Core.blockingIndex (Core.blockingIndex q))
+      top = physicalTopWeight (Core.blockingIndex (Core.blockingIndex q))
 
       middle : Test (Core.blockingIndex q)
       middle =
@@ -172,6 +203,28 @@ module _ {Matrix Complex : Set} {N : Nat}
     ≡ Product.productIntegral oneLink f
   castIntegral refl f = refl
 
+  -- Physical unsorting leaves the entire ordered product-Haar integral
+  -- unchanged. This is applied at EVERY recursive chart, not merely top.
+  physicalUnsortIntegral : (m : Nat) (density : Vec Link (Actual.fineCount m) → ℝ) →
+    Product.productIntegral oneLink (λ v → density (physicalUnsort m v))
+      ≡ Product.productIntegral oneLink density
+  physicalUnsortIntegral m density =
+    let
+      eq = geometryCountExact m
+      geometricDensity = λ v → density (subst (Vec Link) eq v)
+      sortedDensity = λ v → density (physicalUnsort m v)
+    in
+    trans (sym (castIntegral eq sortedDensity))
+      (trans
+        (Reindex.productIntegralCongruent oneLink _ _
+          (λ v → cong
+            (λ x → geometricDensity (Geo.PhysicalPermutation.unsortedVector (suc m) x))
+            (Actual.unsubstThenSubst eq v)))
+        (trans
+          (sym (Geo.PhysicalPermutation.physicalWeightedHaarReindex
+            (suc m) oneLink geometricDensity))
+          (castIntegral eq density)))
+
   liftedMassEqualsDensityMass : (q : Nat) →
     (density : Vec Link (Actual.pairCount (Core.blockingIndex q)) → ℝ) →
     V.fineCoefficient q (liftEffective q density)
@@ -179,8 +232,10 @@ module _ {Matrix Complex : Set} {N : Nat}
   liftedMassEqualsDensityMass q density =
     trans
       (flattenIntegral {Actual.pairCount q} {Actual.spectatorCount q}
-        (λ xs → density (subst (Vec Link) (Actual.codecLength q) xs)))
-      (castIntegral (Actual.codecLength q) density)
+        (λ xs → density (physicalUnsort q (subst (Vec Link) (Actual.codecLength q) xs))))
+      (trans
+        (castIntegral (Actual.codecLength q) (λ v → density (physicalUnsort q v)))
+        (physicalUnsortIntegral q density))
 
   -- The effective density is the same arbitrary marked source weight;
   -- coefficientEqual is the already accepted W1 Haar change of variables.
@@ -204,8 +259,7 @@ module _ {Matrix Complex : Set} {N : Nat}
 
   actualTopWeight : (n q : Nat) → Test (iterateBlocking n q)
   actualTopWeight n q =
-    Actual.physicalWeight theory traceData exponential beta oneLink bilateral divide
-      (iterateBlocking n q)
+    physicalTopWeight (iterateBlocking n q)
 
   actualTrajectory : (n q : Nat) →
     EffectiveTrajectory n q (actualTopWeight n q)
