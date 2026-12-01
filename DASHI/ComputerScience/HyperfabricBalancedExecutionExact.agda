@@ -158,7 +158,7 @@ step p s = dispatch (fetch p (control s)) s
 
 stepCorrect : (p : C.Program) (s : C.Config) →
   step (compile p) (encode s) ≡ mapMaybe encode (C.nativeStep p s)
-stepCorrect p s rewrite fetchCorrect p (C.control s) =
+stepCorrect p s@(C.cfg q a b) rewrite fetchCorrect p q =
   dispatchCorrect (C.compileEdges (C.fetch p (C.control s))) s
 
 cm2Compile : CM.CM2Program → Program
