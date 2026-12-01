@@ -86,3 +86,7 @@ Atlas §24: use existing finite-aperture receipt instead of comparing unmatched 
 ### Receiver-gap audit
 
 Atlas §25: prior paired modal/finite-return results and separate inner-boundary exact pulse receipts recovered. Distinguish numerical work residual, foregone ideal work and actual dissipation; absolute campaign ledger tolerance is not a relative small-output certificate. No physical parameter inference or optimization.
+
+### Independent algebraic receiver replay
+
+Atlas §26: reuse actual pinned original finite aperture and native circuit, preserve 27 unknowns in joint system and verify terminal readout locally using exact rational residual arithmetic. Frozen ingress only, no radial or physical admission, no new design. Source-written pending local execution.

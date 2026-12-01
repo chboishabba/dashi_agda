@@ -212,3 +212,7 @@ Atlas §24 and Artifacts/smith-filsinger/solar_earth_steelman_residuals_20261201
 ### Prior receiver-gap evidence discriminated
 
 Atlas §25 and Artifacts/smith-filsinger/solar_earth_receiver_gap_audit_20261201.json: existing angular refinement and finite-return receipts constrain the selected model residual; return heat accounts for additional accepted work but selected useful work hardly changes. Global ledger maximum is not a relative small-output certificate. Separate restored inner pulse models cannot be spliced into exterior access. No physical terminal bound, no new fixture or execution.
+
+### Frozen-coefficient numerical credibility bite
+
+Atlas §26: actual independent 27-variable algebraic replay for two existing historical normalized receiver cases, exact rational inverse-residual and terminal readout certificate, refusal on failed inverse bound. No new parameter search. Source-written only; radial/trace and physical calibration not certified. Other observation lanes remain explicit; 38 families unchanged.

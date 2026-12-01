@@ -157,6 +157,8 @@ def receiver_gap_audit():
 
 def fixture():
     r=reconcile();s=steelmen();d=residuals()
+    from solar_earth_frozen_receiver_accuracy import fixture as frozen_accuracy_fixture
+    frozen_accuracy_fixture()
     g=receiver_gap_audit()
     assert F(1,10)<g['modal_ideal_ratio']<F(1,2)
     assert F(4,5)<g['modal_useful_ratio']<1
