@@ -92,8 +92,9 @@
     "observation_certificate": "scripts/solar_earth_observation_certificate.py",
     "evidence": "Artifacts/smith-filsinger/solar_earth_observational_evidence_20261201.json",
     "three_two_interaction": "scripts/solar_earth_three_two_interaction_exact.py",
-    "three_two_status": "CONDITIONAL_LOCAL_REACTION_COEFFICIENT_AND_ALIAS_RESIDUAL_SOURCE_WRITTEN",
+    "three_two_status": "CONDITIONAL_REACTION_COEFFICIENT_AND_NONLINEAR_MOMENT_OBSTRUCTION_SOURCE_WRITTEN",
     "resonance_hyperfabric": "scripts/solar_earth_resonance_hyperfabric.py",
-    "resonance_reaction_projection": "scripts/solar_earth_resonance_reaction_projection.py"
+    "resonance_reaction_projection": "scripts/solar_earth_resonance_reaction_projection.py",
+    "resonance_moment_fibre": "scripts/solar_earth_resonance_moment_fibre.py"
   }
 }

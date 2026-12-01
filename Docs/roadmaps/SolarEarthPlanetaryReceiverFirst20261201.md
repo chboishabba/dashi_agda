@@ -168,3 +168,7 @@ See quantitative atlas §13 and scripts/solar_earth_resonance_hyperfabric.py. Re
 ### Reaction projection and alias residual (P0 resonance discriminator)
 
 See quantitative atlas §14 and scripts/solar_earth_resonance_reaction_projection.py. The original fixed-pre-event exponential reaction gives a conditional nonzero degree-ten birth coefficient, rather than merely a parity-allowed monomial. Retain spatial nulls and time-sampling aliases; exact local polynomial remainder, not a whole-history enclosure. Actual material rates, modes, physical directions, loaded work and nonlinear moment identification remain unresolved. No physical gain or operating design. 30 fixture families registered, source-written only.
+
+### Nonlinear source observation lift
+
+See quantitative atlas §15 and scripts/solar_earth_resonance_moment_fibre.py. Ordinary source covariance (even moments through degree nine) cannot identify the permitted degree-ten reaction phase term. Exact higher-moment Gram/adjoint readout and signed Loewner certificate, two abstract representing ensembles, no physical moment or output inference. 31 fixture families registered, source-written only.
