@@ -83,7 +83,10 @@ class Builder {
         pair(q,e.target);
     }
     void lower(std::size_t pc,const T::Row& r){
-        auto q=pc;
+        // Never return to a source boundary during a copy/clear cycle.
+        // Halt is the only source PC without an initial admission pair.
+        if(r.op==T::Op::halt)return;
+        auto q=fresh();pair(pc,q);
         switch(r.op){
         case T::Op::constant:{
             auto d=reg(r.dst);
