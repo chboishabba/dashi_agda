@@ -161,3 +161,9 @@ import DASHI.ComputerScience.HyperfabricGraphCopyWrapExact as GraphCopyWrap
 
 module PNFGraphCopyWrap where
   open GraphCopyWrap public
+
+
+import DASHI.ComputerScience.HyperfabricCryptidsMachineWeldExact as Cryptids
+
+module PNFGoldbach21 = Cryptids.Goldbach
+module PNFRiemann95 = Cryptids.Riemann
