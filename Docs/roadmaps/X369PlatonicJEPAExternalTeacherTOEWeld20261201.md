@@ -244,3 +244,25 @@ retrieval are distinct; do not penalize unobserved private outcomes.
 Endpoint gains and unnecessary cost are primary evaluation; conditional
 findability calibration is supplemental. See Leech roadmap 990cb908
 for full source and ablation contract. Original source credits remain.
+
+
+## 2 December — core benchmark constraints, auxiliary indicators separate
+Controlling clarification: LILA's core must compete on normal standalone
+closed-book benchmarks, not substitute tool-enabled performance for
+lost neural capability. Preserve per-consumer benchmark floors alongside
+ordinary CE/PPL, use independently pinned task versions/samples and matched
+memory and active-compute peers; compare original teacher separately.
+Availability and other parallel indicators are optional observations,
+not new learner layers or mandatory architecture dependencies. Existing
+advisory/forgetful formal weld sufficient; no new formal subsystem needed.
+Leech #5 4d0956fc records standard EleutherAI harness request adapter,
+actual original-model logits and generation, plus strict student-only
+guarded FFN storage erasure export. Reuse original guarded/unguarded
+branch equivalence, require native bitwise output/hidden/history fixture
+parity before publishing, do not identify guarded blend with student.
+Four local synthetic CPU tests passed (1.15s), blobs verified; full
+harness, actual smaller checkpoint export, benchmark wins and GPU/kernel
+acceptance unrun. Source theorem/benchmark authors and original
+Kornienko/JMD/DASHI attribution unchanged. Main frontier is actual
+pretrained operator inheritance and minimum hardware-sized network,
+not parallel indicator development.
