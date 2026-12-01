@@ -12,9 +12,10 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥-elim)
 open import Data.List.Base using (List; []; _∷_)
 open import Data.Vec using (Vec; []; _∷_)
-open import Data.Product using (Σ; _,_)
+open import Data.Product using (Σ; _,_; _×_)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 import DASHI.Mathematics.Complexity.CookLevinCircuitGCTBoundary as CL
+import DASHI.Mathematics.Complexity.Karp21CookFiniteOccurrenceWitnessExact as Occ
 
 -- Binary unique constraints: identity or transposition of the label fibre.
 xor : Bool → Bool → Bool
@@ -136,15 +137,18 @@ complete (suc n) f (false ∷ xs) p =
 complete (suc n) f (true ∷ xs) p =
   orRight _ _ (complete n (λ ys → f (true ∷ ys)) xs p)
 
+prependWitness : ∀ {n} (b : Bool) (f : Vec Bool (suc n) → Bool) →
+  Σ (Vec Bool n) (λ xs → f (b ∷ xs) ≡ true) →
+  Σ (Vec Bool (suc n)) (λ xs → f xs ≡ true)
+prependWitness b f (xs , r) = (b ∷ xs) , r
+
 sound : ∀ n (f : Vec Bool n → Bool) →
   search n f ≡ true → Σ (Vec Bool n) (λ xs → f xs ≡ true)
 sound zero f p = [] , p
 sound (suc n) f p with orSound (search n (λ xs → f (false ∷ xs)))
                                 (search n (λ xs → f (true ∷ xs))) p
-... | inj₁ q with sound n (λ xs → f (false ∷ xs)) q
-...   | xs , r = (false ∷ xs) , r
-sound (suc n) f p | inj₂ q with sound n (λ xs → f (true ∷ xs)) q
-...   | xs , r = (true ∷ xs) , r
+... | inj₁ q = prependWitness false f (sound n (λ xs → f (false ∷ xs)) q)
+... | inj₂ q = prependWitness true f (sound n (λ xs → f (true ∷ xs)) q)
 
 assignment : ∀ {n} → Vec Bool n → CL.Assignment
 assignment [] i = false
@@ -224,3 +228,59 @@ transportPermutation gu gv e = perm
   rightLaw x rewrite leftInverse gu (backward e (backward gv x))
                    | rightInverse e (backward gv x)
                    = rightInverse gv x
+
+
+-- Actual Cook formula search: reuse the compact occurrence observation
+-- owner rather than enumerate every Nat address up to the largest index.
+-- Repeated indices reconstruct one assignment via existing first-label
+-- semantics. Occurrence count is an upper bound, not distinct-variable ETH.
+Observations : Set
+Observations = List (Nat × Bool)
+
+searchOccurrences : List Nat → (Observations → Bool) → Bool
+searchOccurrences [] f = f []
+searchOccurrences (i ∷ is) f =
+  CL.orBool (searchOccurrences is (λ xs → f ((i , false) ∷ xs)))
+            (searchOccurrences is (λ xs → f ((i , true) ∷ xs)))
+
+projectedComplete : ∀ is (f : Observations → Bool) (a : CL.Assignment) →
+  f (Occ.projectObservations is a) ≡ true →
+  searchOccurrences is f ≡ true
+projectedComplete [] f a p = p
+projectedComplete (i ∷ is) f a p with a i
+... | false = orLeft _ _
+  (projectedComplete is (λ xs → f ((i , false) ∷ xs)) a p)
+... | true = orRight _ _
+  (projectedComplete is (λ xs → f ((i , true) ∷ xs)) a p)
+
+prependObservation : ∀ i b (f : Observations → Bool) →
+  Σ Observations (λ xs → f ((i , b) ∷ xs) ≡ true) →
+  Σ Observations (λ xs → f xs ≡ true)
+prependObservation i b f (xs , p) = ((i , b) ∷ xs) , p
+
+occurrenceSound : ∀ is (f : Observations → Bool) →
+  searchOccurrences is f ≡ true →
+  Σ Observations (λ xs → f xs ≡ true)
+occurrenceSound [] f p = [] , p
+occurrenceSound (i ∷ is) f p with
+  orSound (searchOccurrences is (λ xs → f ((i , false) ∷ xs)))
+          (searchOccurrences is (λ xs → f ((i , true) ∷ xs))) p
+... | inj₁ q = prependObservation i false f
+  (occurrenceSound is (λ xs → f ((i , false) ∷ xs)) q)
+... | inj₂ q = prependObservation i true f
+  (occurrenceSound is (λ xs → f ((i , true) ∷ xs)) q)
+
+sparseSAT : CL.BooleanFormula → Bool
+sparseSAT f = searchOccurrences (Occ.formulaVariables f)
+  (λ xs → CL.evaluate f (Occ.recoverAssignment xs))
+
+sparseSATSound : ∀ f → sparseSAT f ≡ true → CL.Satisfiable f
+sparseSATSound f p with occurrenceSound (Occ.formulaVariables f)
+  (λ xs → CL.evaluate f (Occ.recoverAssignment xs)) p
+... | xs , q = CL.satisfyingAssignment (Occ.recoverAssignment xs) q
+
+sparseSATComplete : ∀ f → CL.Satisfiable f → sparseSAT f ≡ true
+sparseSATComplete f (CL.satisfyingAssignment a p) =
+  projectedComplete (Occ.formulaVariables f)
+    (λ xs → CL.evaluate f (Occ.recoverAssignment xs)) a
+    (trans (Occ.reconstructedEvaluationEqualsOriginal f a) p)
