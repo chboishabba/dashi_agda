@@ -8,6 +8,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Data.List.Base using (List; []; _∷_; length)
 open import Data.Product using (Σ; _,_)
+open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Relation.Nullary.Decidable.Core using (Dec; yes; no)
 open import Relation.Binary.PropositionalEquality using (trans)
 import Data.Nat.Properties as N
@@ -95,3 +96,18 @@ decideComplete f (C.satisfyingAssignment a p) =
 
 -- This is an exact distinct-label support and a finite search, not ETH.
 -- In particular the full tree leaf count is not an actual machine clock.
+
+
+-- Converse support membership: contraction never invents an address.
+insertOrigin : ∀ x y xs → y ∈ insert x xs → (y ≡ x) ⊎ (y ∈ xs)
+insertOrigin x y xs p with member x xs
+... | yes q = inj₂ p
+... | no q with p
+...   | here = inj₁ refl
+...   | there r = inj₂ r
+
+origin : ∀ xs x → x ∈ distinct xs → x ∈ xs
+origin [] x ()
+origin (y ∷ ys) x p with insertOrigin y x (distinct ys) p
+... | inj₁ refl = here
+... | inj₂ q = there (origin ys x q)
