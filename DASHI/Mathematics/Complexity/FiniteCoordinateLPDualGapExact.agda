@@ -125,3 +125,82 @@ gapNonnegative order A x c y b px py ps pt =
     (NonnegativeLaws.addOK order _ _
       (dotNonnegative order y _ py ps)
       (dotNonnegative order _ x pt px))
+
+
+-- Existing YM ordered-rational product donor, not a new order premise.
+import Data.Rational.Properties as RP
+import DASHI.Physics.YangMills.BalabanYM4CubicCouplingDriftTelescopeExact as Cubic
+
+rationalOrder : NonnegativeLaws
+rationalOrder = record
+  { zeroOK = RP.≤-refl
+  ; addOK = λ a b pa pb →
+      subst (_≤ (a + b)) (addZeroL 0ℚ) (RP.+-mono-≤ pa pb)
+  ; mulOK = Cubic.productNonnegative
+  }
+
+
+open import Data.Rational.Base using (-_)
+open import Data.Product using (_×_; _,_)
+
+minusSelf : ∀ a → a + (- a) ≡ 0ℚ
+minusSelf = Ring.solve-∀
+plusNegative : ∀ a b → b + (- a) ≡ b - a
+plusNegative = Ring.solve-∀
+
+subNonnegative : ∀ a b → a ≤ b → 0ℚ ≤ b - a
+subNonnegative a b p =
+  subst (0ℚ ≤_) (plusNegative a b)
+    (subst (_≤ (b + (- a))) (minusSelf a)
+      (RP.+-mono-≤ p RP.≤-refl))
+
+data PointwiseLE : ∀ {n} → F.Vec ℚ n → F.Vec ℚ n → Set where
+  nilLE : PointwiseLE F.vnil F.vnil
+  consLE : ∀ {n a b} {as bs : F.Vec ℚ n} →
+    a ≤ b → PointwiseLE as bs → PointwiseLE (a F.v∷ as) (b F.v∷ bs)
+
+slackNonnegative : ∀ {n} (a b : F.Vec ℚ n) →
+  PointwiseLE a b → Nonnegative (sub b a)
+slackNonnegative F.vnil F.vnil nilLE = empty
+slackNonnegative (a F.v∷ as) (b F.v∷ bs) (consLE p ps) =
+  cons (subNonnegative a b p) (slackNonnegative as bs ps)
+
+PrimalFeasible : ∀ {m n} → F.Vec (F.Vec ℚ n) m → F.Vec ℚ m → F.Vec ℚ n → Set
+PrimalFeasible A b x = Nonnegative x × PointwiseLE (C.rectangularAction algebra A x) b
+
+DualFeasible : ∀ {m n} → F.Vec (F.Vec ℚ n) m → F.Vec ℚ n → F.Vec ℚ m → Set
+DualFeasible A c y = Nonnegative y × PointwiseLE c (C.rowTimesMatrix laws y A)
+
+gapCancel : ∀ a b → a + (b - a) ≡ b
+gapCancel = Ring.solve-∀
+
+gapToOrder : ∀ a b → 0ℚ ≤ b - a → a ≤ b
+gapToOrder a b p =
+  subst (a ≤_) (gapCancel a b)
+    (subst (_≤ (a + (b - a))) (addZeroR a)
+      (RP.+-mono-≤ RP.≤-refl p))
+
+weakDuality : ∀ {m n} (A : F.Vec (F.Vec ℚ n) m)
+  (x c : F.Vec ℚ n) (y b : F.Vec ℚ m) →
+  PrimalFeasible A b x → DualFeasible A c y → dot c x ≤ dot y b
+weakDuality A x c y b (px , ps) (py , pt) =
+  gapToOrder (dot c x) (dot y b)
+    (gapNonnegative rationalOrder A x c y b px py
+      (slackNonnegative (C.rectangularAction algebra A x) b ps)
+      (slackNonnegative c (C.rowTimesMatrix laws y A) pt))
+
+-- Endpoint: a feasible pair with matching objectives certifies both
+-- optima against EVERY competing feasible point, without a search oracle.
+primalOptimal : ∀ {m n} (A : F.Vec (F.Vec ℚ n) m)
+  (x c : F.Vec ℚ n) (y b : F.Vec ℚ m) →
+  PrimalFeasible A b x → DualFeasible A c y → dot c x ≡ dot y b →
+  ∀ z → PrimalFeasible A b z → dot c z ≤ dot c x
+primalOptimal A x c y b px py eq z pz =
+  subst (dot c z ≤_) (sym eq) (weakDuality A z c y b pz py)
+
+dualOptimal : ∀ {m n} (A : F.Vec (F.Vec ℚ n) m)
+  (x c : F.Vec ℚ n) (y b : F.Vec ℚ m) →
+  PrimalFeasible A b x → DualFeasible A c y → dot c x ≡ dot y b →
+  ∀ z → DualFeasible A c z → dot y b ≤ dot z b
+dualOptimal A x c y b px py eq z pz =
+  subst (_≤ dot z b) eq (weakDuality A x c z b px pz)
