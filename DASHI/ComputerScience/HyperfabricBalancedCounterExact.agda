@@ -172,3 +172,20 @@ zeroValue p = refl
 plusValue : (p : Positive) →
   decode (positive (plusDigit p)) ≡ suc (triple (decode (positive p)))
 plusValue p = refl
+
+-- Reuse existing binary observation chart without making binary primitive.
+encodeBits : List T.Trit → List Bit.TritFibre
+encodeBits [] = []
+encodeBits (t ∷ ts) = Bit.encodeFibre t ∷ encodeBits ts
+
+decodeBits : List Bit.TritFibre → List T.Trit
+decodeBits [] = []
+decodeBits (t ∷ ts) = Bit.decodeFibre t ∷ decodeBits ts
+
+bitsRoundTrip : (ts : List T.Trit) → decodeBits (encodeBits ts) ≡ ts
+bitsRoundTrip [] = refl
+bitsRoundTrip (t ∷ ts) rewrite Bit.decode-encode t | bitsRoundTrip ts = refl
+
+counterBitObservationExact : (c : Counter) →
+  decodeBits (encodeBits (digits c)) ≡ digits c
+counterBitObservationExact c = bitsRoundTrip (digits c)
