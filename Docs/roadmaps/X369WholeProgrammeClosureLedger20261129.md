@@ -1305,3 +1305,34 @@ residual transplant; retain pair if donor pair). User runs native
 gfx803; no GPU/CI/kernel or committed regressions executed here.
 Do not treat theoretical completion or optional hybrid/rank/
 federation refinements as a prerequisite for this P0 measurement.
+
+
+### CURRENT — measured native tranche and corrective implementation
+User-supplied Dec1 b301927 report, not independent raw-file access:
+73/77 regressions after standalone federation rerun; remaining
+three torus-sign failures and tied fixture. Native fibre pull
+variance removed by deterministic-algorithms setting in diagnostic.
+Two-arm KV/moment369 step8 AR PPL 139.9967/158.9467 (both slightly
+worse than start); 16.92/17.36 training tok/s; zero backward.
+Frozen 63-target signed2 assay improved CE and throughput vs
+369, fibre retained 63/63 top1 vs KV with half logical history.
+Joint projection participation ratio 10.01..83.11 is not exact
+rank. Cached moment369 generation slower than KV. CG declines
+at steps1/3, full source endpoint proposals major wall-time cost;
+no coarse tree sites at tested tolerance. Full-dev phase audit
+does not establish net beneficial phase learning yet.
+Leech 13faeb9: active gather x-shift agrees with original Fourier
++phase convention; true tied alias in test (not checkpoint
+mutation); batched matmul fibre contractions and deterministic
+runtime bound across newly registered matched arms; original
+exact replay gate retained. Native Fisher default128 iterations,
+true residual refresh/restart, same ridge/threshold and source
+replay. Leech 41740e84: frozen actual joint K/V row-space fit,
+rank-specific direct consumer on native device, same teacher
+forced tokens, residual/fit cost/extra parameter bytes measured.
+Approximation, not exact quotient; no fine residual reopening
+or trainable rank parameterization yet. Next actual measurement
+signed2 warm matched campaign, deterministic fibre preflight,
+solver acceptance and rank 24/48/96 assay. Old source runs may
+continue only at b301927; changed rule fresh spec. No GPU, full
+regression suite, kernel or CI executed in corrective turn.
