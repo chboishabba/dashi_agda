@@ -37,7 +37,14 @@ satisfied s u v = equal (xor s u) v
 
 gaugeInvariant : ∀ gu gv s u v →
   satisfied (gauge gu s gv) (xor gu u) (xor gv v) ≡ satisfied s u v
-gaugeInvariant false false s u v = refl
+gaugeInvariant false false false false false = refl
+gaugeInvariant false false false false true = refl
+gaugeInvariant false false false true false = refl
+gaugeInvariant false false false true true = refl
+gaugeInvariant false false true false false = refl
+gaugeInvariant false false true false true = refl
+gaugeInvariant false false true true false = refl
+gaugeInvariant false false true true true = refl
 gaugeInvariant false true false false false = refl
 gaugeInvariant false true false false true = refl
 gaugeInvariant false true false true false = refl
