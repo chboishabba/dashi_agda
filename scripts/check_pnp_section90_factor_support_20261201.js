@@ -1,5 +1,5 @@
 // Section90: reuse existing Section89 consumer; normal-space factor producer from the existing affine-normal donor.
-function factorSupport(selective,n,flats,pins=[],cap=1000){
+function factorSupport(selective,n,flats,pins=[],cap=1000,adaptive=false){
  const ck=(v,m)=>{if(!v)throw Error(m||"factor check")},bit=i=>1n<<BigInt(i),all=bit(n)-1n,par=x=>{let p=0;while(x){x&=x-1n;p^=1}return p},idx=x=>x.toString(2).length-1;
  ck(Number.isSafeInteger(n)&&n>=0&&n<=512&&Number.isSafeInteger(cap)&&cap>=0);
  const stats={rankCalls:0,rowOps:0,normalReads:0,cofaceScans:0,cofaceMerges:0,components:0,rank:0,cacheHits:0,expanded:0,unique:0,frontier:0,localRankCalls:0,localRowOps:0,localForestPairs:0,localReopens:0};
@@ -36,6 +36,15 @@ function factorSupport(selective,n,flats,pins=[],cap=1000){
  for(let R of Q){let I=inds(R.reduce((a,[b])=>a|b,0n));for(let j of I.slice(1))parent[root(j)]=root(I[0])}
  let groups=new Map();for(let i=0;i<k;i++){let r=root(i);if(!groups.has(r))groups.set(r,{I:[],F:[]});groups.get(r).I.push(i)}
  for(let R of Q){let I=inds(R.reduce((a,[b])=>a|b,0n));groups.get(root(I[0])).F.push(R)}
+ // A full-rank connected rechart need not help. Preserve original search
+ // when there is no substantial detected coface contraction. Gate is a
+ // performance heuristic, never a semantic admission criterion.
+ if(adaptive&&groups.size===1&&k===n&&stats.cofaceMerges*4<Math.max(1,flats.length+pins.length)){
+  let z=selective(n,flats,pins,cap);stats.components=1;
+  stats.expanded=z.stats.expanded;stats.unique=z.stats.unique;stats.frontier=z.stats.frontier;
+  stats.localRankCalls=z.stats.rankCalls;stats.localRowOps=z.stats.rowOps;stats.localForestPairs=z.stats.forestPairs;stats.localReopens=z.stats.reopens;
+  return {...z,route:"original",stats,cofaces,basis:basis.map(String),parts:[]}
+ }
  let cache=new Map(),lo=1n<<BigInt(n-k),hi=lo,y=0n,hasWitness=true,parts=[];
  for(let {I,F} of groups.values()){let local=distinct(F.map(R=>canon(R.map(([a,b])=>[I.reduce((s,i,j)=>s|((a&bit(i))?bit(j):0n),0n),b]))));
   let cacheKey=JSON.stringify([I.length,local.map(key)]),z=cache.get(cacheKey),hit=!!z;
@@ -45,7 +54,7 @@ function factorSupport(selective,n,flats,pins=[],cap=1000){
  }
  stats.components=parts.length;
  let witness=null;if(hasWitness){let rows=canon(basis.map((a,i)=>[a,Number((y>>BigInt(i))&1n)]));ck(rows!==null&&rows.length===k);witness=rows.reduce((x,[a,b])=>x|(b?bit(idx(a)):0n),0n);ck(satisfies(witness,pins,flats),"original source witness")}
- return {status:witness!==null?"WITNESS":hi===0n?"EMPTY":"UNKNOWN",lo,hi,witness,stats,cofaces,parts,basis:basis.map(String)}
+ return {status:witness!==null?"WITNESS":hi===0n?"EMPTY":"UNKNOWN",route:"factor",lo,hi,witness,stats,cofaces,parts,basis:basis.map(String)}
 }
 function campaign(selective,factorSupport){
  let seed=3699001;const rng=k=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*k)},bit=i=>1n<<BigInt(i),par=a=>{let b=0;while(a){a&=a-1n;b^=1}return b},ck=(x,m)=>{if(!x)throw Error(m||"campaign")},factor=(n,E,P,c)=>factorSupport(selective,n,E,P,c);
