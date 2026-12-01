@@ -1,0 +1,339 @@
+{
+  "status": "PASS",
+  "fixtures": 70,
+  "checks": 13288,
+  "pruned": 53152,
+  "rankChecks": 420,
+  "controls": [
+    {
+      "name": "write-revisit parity",
+      "N": 4,
+      "physicalPeak": 8,
+      "semanticPeak": 2,
+      "graphNodes": 102,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "1",
+          "reject": "0",
+          "tail": "32"
+        },
+        {
+          "W": 2,
+          "survive": "16",
+          "reject": "8",
+          "tail": "0"
+        },
+        {
+          "W": 4,
+          "survive": "16",
+          "reject": "8",
+          "tail": "0"
+        },
+        {
+          "W": 16,
+          "survive": "16",
+          "reject": "8",
+          "tail": "0"
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 4,
+      "physicalPeak": 4,
+      "semanticPeak": 4,
+      "graphNodes": 12,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "2",
+          "reject": "2",
+          "tail": "32"
+        },
+        {
+          "W": 2,
+          "survive": "8",
+          "reject": "6",
+          "tail": "12"
+        },
+        {
+          "W": 4,
+          "survive": "16",
+          "reject": "12",
+          "tail": "0"
+        },
+        {
+          "W": 16,
+          "survive": "16",
+          "reject": "12",
+          "tail": "0"
+        }
+      ]
+    },
+    {
+      "name": "write-revisit parity",
+      "N": 6,
+      "physicalPeak": 32,
+      "semanticPeak": 2,
+      "graphNodes": 470,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "1",
+          "reject": "0",
+          "tail": "192"
+        },
+        {
+          "W": 2,
+          "survive": "64",
+          "reject": "32",
+          "tail": "0"
+        },
+        {
+          "W": 4,
+          "survive": "64",
+          "reject": "32",
+          "tail": "0"
+        },
+        {
+          "W": 16,
+          "survive": "64",
+          "reject": "32",
+          "tail": "0"
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 6,
+      "physicalPeak": 8,
+      "semanticPeak": 8,
+      "graphNodes": 29,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "4",
+          "reject": "4",
+          "tail": "192"
+        },
+        {
+          "W": 2,
+          "survive": "16",
+          "reject": "14",
+          "tail": "112"
+        },
+        {
+          "W": 4,
+          "survive": "32",
+          "reject": "28",
+          "tail": "40"
+        },
+        {
+          "W": 16,
+          "survive": "64",
+          "reject": "56",
+          "tail": "0"
+        }
+      ]
+    },
+    {
+      "name": "write-revisit parity",
+      "N": 8,
+      "physicalPeak": 128,
+      "semanticPeak": 2,
+      "graphNodes": 2134,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "1",
+          "reject": "0",
+          "tail": "1024"
+        },
+        {
+          "W": 2,
+          "survive": "256",
+          "reject": "128",
+          "tail": "0"
+        },
+        {
+          "W": 4,
+          "survive": "256",
+          "reject": "128",
+          "tail": "0"
+        },
+        {
+          "W": 16,
+          "survive": "256",
+          "reject": "128",
+          "tail": "0"
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 8,
+      "physicalPeak": 16,
+      "semanticPeak": 16,
+      "graphNodes": 62,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "8",
+          "reject": "8",
+          "tail": "1024"
+        },
+        {
+          "W": 2,
+          "survive": "32",
+          "reject": "30",
+          "tail": "720"
+        },
+        {
+          "W": 4,
+          "survive": "64",
+          "reject": "60",
+          "tail": "416"
+        },
+        {
+          "W": 16,
+          "survive": "256",
+          "reject": "240",
+          "tail": "0"
+        }
+      ]
+    },
+    {
+      "name": "write-revisit parity",
+      "N": 10,
+      "physicalPeak": 512,
+      "semanticPeak": 2,
+      "graphNodes": 9558,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "1",
+          "reject": "0",
+          "tail": "5120"
+        },
+        {
+          "W": 2,
+          "survive": "1024",
+          "reject": "512",
+          "tail": "0"
+        },
+        {
+          "W": 4,
+          "survive": "1024",
+          "reject": "512",
+          "tail": "0"
+        },
+        {
+          "W": 16,
+          "survive": "1024",
+          "reject": "512",
+          "tail": "0"
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 10,
+      "physicalPeak": 32,
+      "semanticPeak": 32,
+      "graphNodes": 143,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "16",
+          "reject": "16",
+          "tail": "5120"
+        },
+        {
+          "W": 2,
+          "survive": "64",
+          "reject": "62",
+          "tail": "3968"
+        },
+        {
+          "W": 4,
+          "survive": "128",
+          "reject": "124",
+          "tail": "2784"
+        },
+        {
+          "W": 16,
+          "survive": "512",
+          "reject": "496",
+          "tail": "544"
+        }
+      ]
+    },
+    {
+      "name": "write-revisit parity",
+      "N": 12,
+      "physicalPeak": 2048,
+      "semanticPeak": 2,
+      "graphNodes": 42326,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "1",
+          "reject": "0",
+          "tail": "24576"
+        },
+        {
+          "W": 2,
+          "survive": "4096",
+          "reject": "2048",
+          "tail": "0"
+        },
+        {
+          "W": 4,
+          "survive": "4096",
+          "reject": "2048",
+          "tail": "0"
+        },
+        {
+          "W": 16,
+          "survive": "4096",
+          "reject": "2048",
+          "tail": "0"
+        }
+      ]
+    },
+    {
+      "name": "reverse equality",
+      "N": 12,
+      "physicalPeak": 64,
+      "semanticPeak": 64,
+      "graphNodes": 304,
+      "widths": [
+        {
+          "W": 1,
+          "survive": "32",
+          "reject": "32",
+          "tail": "24576"
+        },
+        {
+          "W": 2,
+          "survive": "128",
+          "reject": "126",
+          "tail": "20160"
+        },
+        {
+          "W": 4,
+          "survive": "256",
+          "reject": "252",
+          "tail": "15616"
+        },
+        {
+          "W": 16,
+          "survive": "1024",
+          "reject": "1008",
+          "tail": "6272"
+        }
+      ]
+    }
+  ]
+}
