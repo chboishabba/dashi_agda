@@ -3785,3 +3785,95 @@ manifest member hashes must agree; adaptive independent replay/hash
 only. Original pinned GMP unchanged. Prior donor performance belongs
 to its prior blob; new shared header/trace modes uncompiled/unrun.
 No CI/kernel or speed claim. Retain donor attribution.
+
+
+### COMP6p — parallel valuation trace DAG, exact partial subtree reopening (native core EXECUTED; adapter/bundle SOURCE ONLY)
+
+Entry 84a569041bb4097612a19a42b5aa08a0a001655a; concurrent
+ac038e7c3fca7890629d66fb17574bb9ec924cf7 already extracted the shared
+valuation midpoint kernel and added parallel trace emission, including
+whole-root adaptive retry. Do not overwrite or duplicate that owner.
+Reused pi_p0_valuation_midpoint.hpp (previous ad3634f40eb16e7fdfd9af8ebc4b852472da0e95)
+and original PrefixDAG::canonical, original writeFactor, signed leaf
+and original GCD oracle. New leaf/valuationJoin helper bodies are
+shared by ordinary midpoint walk and new TraceDAG. Existing COMP6o
+valuation proof modes remain comparators. Classical Chudnovsky,
+binary splitting, prime valuation, and prior FRACDASH/DASHI donors
+retain attribution; DASHI composition under Johl Brown's direction,
+agent-assisted. No new external mathematical or world-record claim.
+
+- pi_p0_valuation_trace_dag.hpp: an immutable old disjoint frontier,
+  each entry stores literal interval, exact reduced P/Q/T, residual
+  P/Q prime ledgers and canonical postorder factor bytes. Retain only
+  intervals canonical in next scheduled midpoint tree, at most 4096
+  entries per frontier; selected ancestors suppress nested entries.
+  If a previously retained node is reused, no descendants need
+  recomputation; inability to retain a newly requested descendant is
+  a cache miss later, not a semantic change. Every actual join uses
+  the shared valuationJoin, exact divisibility check and existing
+  writer. Independent parallel child work owns private streams and
+  maps; merge map only after join and concatenate left, right, then
+  parent. Never reorder ordered matrix multiplication. Atlas rebuilt
+  per series stage and shared read-only; worker cap four. Count
+  computed+reused=n-1 per new source stage. Bound n<=10M terms in
+  new DAG mode, separate from mathematical recurrence.
+- Actual exact-source native referee check_pi_valuation_trace_dag.cpp:
+  9 seed cutoffs, 3 successive stages each, 27 stages. Independent
+  original GCD/leaf ordered recurrence vs fresh one-worker and
+  retained four-worker modes: exact signed P/Q/T and every canonical
+  factor byte equal. 866626 total reference factor bytes, 7336 reused
+  and 90155 computed merges. ASan/UBSan 27-stage run passed identical
+  counts (timed part excluded). At cutoffs 7144, 71430, 357144,
+  three rotated pairs each, root and factor-stream construction
+  medians GCD 18.7418,440.909,3614.7 ms vs valuation4
+  10.0969,186.764,1254.5 ms. All coordinate and full factor stream
+  comparisons equal; at largest 3877510 factor bytes (excludes 11
+  byte framing). No retained cache requested in timed arms; this
+  measures parallel valuation producer versus sequential GCD, NOT
+  a measured cache speedup or full certificate throughput. Earlier
+  90s timing sweep timed out because of repeated extra reference
+  split per sample; excluded. Final bounded native run completed.
+- Shared refactor exact benchmark blob 42fd9b8b674d95d0acdfe42775809903b783e6d8
+  compiled with new midpoint header. 448 interval/valuation checks
+  PASS; 1M valuation4-power5 first-attempt SHA
+  130203eb055a962b8441af76c22b75627ec18c672a485904e567f59251e8ee18;
+  single observation 392.1554ms, 16860 KiB VmHWM; not new median.
+  All three tested new source blobs match local git hash-object.
+  Compiler warning only in unused renamed original main. Receipt
+  Docs/support/reference/Paper9ValuationTraceDAG20261201.json.
+- Existing paper9_gmp_native_certificate.cpp now has optional
+  --compact-trace-valuation4-dag and --compact-trace-valuation4-dag-adaptive.
+  The latter uses existing whole-root/trace reuse on root-only repair,
+  and moves the disjoint valuation frontier on a series retry. Existing
+  strict floor/receipt and canonical codec unchanged. DAG_SUMMARY
+  tracks actual hits, scheduled/computed/reused merges, retained nodes,
+  peak entries and reopened bytes. Existing proof bundle and throughput
+  campaign accept both modes, stress guard and series separately,
+  require reuse in valuation-DAG series controls and compare literal
+  matched receipt/trace hashes for nonadaptive modes. Default campaign
+  11 modes x 4 depths x 3 reps + 10 stress jobs = 142 jobs. Source only:
+  exact full adapter/bundle not locally compiled/executed in this cut
+  (raw GitHub DNS unavailable; core source recovered via connector and
+  local exact byte reconstruction). No promotion to production default.
+- Resource limits: retained Node copies + factor strings in two disjoint
+  frontiers and private parallel streams are real memory costs. Entry
+  count not a byte cap; old and next frontier coexist. No measured
+  cache latency, RSS, disk publication or proof replay in new modes.
+  No GPU, CI or Agda/Lean kernel execution. Classical analytic source
+  premises and Bishop same-real acceptance remain separate.
+
+Reproduce native referee locally, from repo:
+    g++ -O3 -std=c++17 -Wall -Wextra -pthread scripts/check_pi_valuation_trace_dag.cpp -lgmpxx -lgmp -lcrypto -o /tmp/pi_val_trace
+    timeout 90s /tmp/pi_val_trace
+Use argument quick to run just 27-stage exact acceptance. Existing
+check_paper9_proof_throughput.py uses bounded checkpointed subprocesses,
+fingerprints all quoted local includes, and reports progress/rate/ETA.
+Next pay exact adapter and bundle acceptance (including refusal),
+then high-depth matched resource/performance against gcd4 and existing
+valuation4/valuation4_adaptive as well as old DAG; avoid selecting
+cache default solely from avoided merge counts. Further optimization:
+retain a budgeted byte frontier and index across certified precision
+histories, choose an atlas/schedule by measured physical costs, compose
+existing dyadic floor readout with explicit receipt emission without
+materializing unused endpoint products. GPU requires actual exact
+bigint backend and device acceptance. No generalized speed claim.
