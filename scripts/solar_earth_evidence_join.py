@@ -47,12 +47,47 @@ def reconcile():
         proxy_min_common_error_TJ=(J-H)/2,
         physical_net=None,physical_admission=False)
 
+STEELMAN_PIN={
+    "solar_ground_p1_receipt_20261125.json": "d37b38d7bbb5baf1d328e9d5f78bd1b4a13df6e0",
+    "solar_si_covariance_receipt_20261126.json": "44d7508f74010144217aa82077d1cf5df48b7e88",
+    "solar_finite_return_refinement_receipt_20261125.json": "c6135d949d21911ca668d59f64f1df705b902cd8",
+    "solar_earth_physical_boundary_decision_20261201.json": "f62e3918d2ac0fe22ad4a94c6f17119ac0759a11",
+    "solar_earth_joint_feasibility_gate_20261201.json": "b89b168fb5592f958be9cb811c3d0b480421f415",
+    "solar_material_exterior_weld_receipt_20261128.json": "31a1b4fcc3fd80a40ba9c8be168763896395ca66"
+}
+
+def steelmen():
+    """Read-only comparison of prior receipt values. Ratios do not
+    decompose a physical difference. Both source and load contracts
+    must agree before an efficiency comparison is meaningful."""
+    vals=[]
+    for name,sha in STEELMAN_PIN.items():
+        raw=(ROOT/name).read_bytes()
+        if hashlib.sha1(('blob %d\0'%len(raw)).encode()+raw).hexdigest()!=sha:
+            raise ValueError('steelman receipt identity mismatch')
+        vals.append(json.loads(raw,parse_float=F))
+    p,s,f,b,g,w=vals
+    a=p['selected'];z=s['best_grid'];u=s['best_1m2']
+    assert s['source']['incident_global_modal_W']==1
+    return dict(reported_ratio=a[-1]['load_fraction']/z['full_W'],
+        planar_within_chart_spread=a[-1]['load_fraction']/a[0]['load_fraction'],
+        spherical_reported_case_ratio=z['full_W']/u['full_W'],
+        reference_admittance_S=s['SI']['reference_admittance_S'],
+        common_frequencies_Hz=sorted(set(p['fixtures']['f_Hz'])&set(s['grid']['frequencies_Hz'])),
+        refinement=f['refinement_relative_useful_changes'],
+        comparison='NOT_LIKE_FOR_LIKE',
+        unmatched=('source support and covariance','material operator',
+                   'selected frequency','load class','current and resource constraints'),
+        physical_useful_bound=b['bound'],physical_admission=False)
+
 def fixture():
-    r=reconcile()
+    r=reconcile();s=steelmen()
+    assert s['reported_ratio']>10**4 and s['comparison']=='NOT_LIKE_FOR_LIKE'
+    assert s['physical_useful_bound']['useful_upper_J'] is None
     assert r['rows']==3087 and r['records']==208
     assert r['proxy_min_common_error_TJ']==F(51,20)
     assert r['cost_to_gross']>10**10
     print('PASS digest-bound receipt joins and conditional reported-cost comparison',flush=True)
 
 if __name__=='__main__':
-    print(json.dumps(reconcile(),default=str,indent=2))
+    print(json.dumps(dict(evidence=reconcile(),steelmen=steelmen()),default=str,indent=2))

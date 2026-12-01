@@ -200,3 +200,7 @@ See quantitative atlas §21 and Artifacts/smith-filsinger/solar_earth_physical_b
 ### Passive field validation independent of December event
 
 Atlas §22 records published simultaneous electric/magnetic measurements (Hartinger et al. 2020) and independent BGS five-component storm dataset (Simpson/Bahr). Natural ground response is directly observed, but signed boundary work and independently measured useful terminal work remain unidentified. No raw retrieval or new fixture; preserve separate events and original source attribution.
+
+### Whole-system steelmen first (four coordinated lanes)
+
+See quantitative atlas §23 and Artifacts/smith-filsinger/solar_earth_whole_system_steelmen_20261201.json. A same-admittance normalization audit identifies distinct global modal vs per-area source support, nonidentical operators/load constraints; reported ratio is not physical efficiency comparison. B directly observed passive field response; C naturally available passive comparator and persistence; D disjoint W0-W6 funding and prior conditional exclusions. All retain strongest defensible assumptions and falsifiers; missing physical terminal and boundary evidence unresolved. Existing evidence consumer extended, 38 families unchanged, no local/CI/kernel.

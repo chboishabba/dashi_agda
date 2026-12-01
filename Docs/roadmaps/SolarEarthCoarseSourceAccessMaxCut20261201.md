@@ -74,3 +74,7 @@ User direction: systematise whole systems before numerical inverse refinement. S
 ## Controlling architecture correction — planetary receiver first
 
 User clarification supersedes earlier collector-first interpretation. See [SolarEarthPlanetaryReceiverFirst20261201.md](SolarEarthPlanetaryReceiverFirst20261201.md). Earth/ionosphere/magnetosphere is the receiving system; HAARP-style or Duga-inspired antenna is candidate exciter, seven-edge network merely downstream extraction comparator. First derive target planetary state and independent natural coupling/accessible-field observables, then reverse the atmospheric state and excitation, then derive hardware, with final loaded feedback. New native receiver-first exact/finite equations and inverse sheet/profile fixtures source-written only.
+
+### Coarse steelman decision supersedes independent inverse sweeps
+
+See SolarEarthQuantitativeFeasibilityAtlas20261201.md §23. Planar and SI outputs cannot be attributed by their reported ratio: shared reference admittance but different source support/covariance, constitutive operators, load and resource classes. Existing source_geometry exact projection residual applies only on same metric and source. Before any fine refinement, use historical passive field observations and common boundary evidence; no operational parameters or physical net inferred.

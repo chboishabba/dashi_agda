@@ -1,5 +1,5 @@
 {
-  "status": "PASSIVE_NATURAL_GROUND_FIELD_RESPONSE_OBSERVED_TERMINAL_BOUND_UNIDENTIFIED",
+  "status": "FOUR_COARSE_STEELMEN_AND_MODEL_NORMALIZATION_AUDIT",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "Independent published simultaneous natural E/B observations recovered; no signed boundary integral or terminal work identified; physical source and material correspondence remains unjoined",
+    "scope": "four coarse steelmen; shared reference admittance but distinct model source and load contracts; physical terminal bound unidentified",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
@@ -103,6 +103,7 @@
     "evidence_join": "Artifacts/smith-filsinger/solar_earth_evidence_join_20261201.json",
     "evidence_join_consumer": "scripts/solar_earth_evidence_join.py",
     "event_observation_join": "scripts/solar_earth_event_observation_join.py",
-    "physical_boundary_decision": "Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json"
+    "physical_boundary_decision": "Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json",
+    "steelmen": "Artifacts/smith-filsinger/solar_earth_whole_system_steelmen_20261201.json"
   }
 }
