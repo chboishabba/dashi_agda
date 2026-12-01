@@ -491,3 +491,87 @@ amortization fixture does not imply general SAT speedup.
    chain DP, low-rank actions, weighted branch-and-bound, LP weak duality,
    DPLL/component caching are prior art; DASHI/JMD distinction preserved,
    Paper9 provides endpoint selection, factor/reopen and cost discipline.
+
+
+## Seventh cut — native CPU weld and return to the original screenshot
+
+The original user request was to implement missing subjects from the 25-item
+math/cryptography tier-list image, not to keep optimizing pi or replace all
+existing research programmes. Reinspected the actual image and current PR
+heads. Pi is a donor, not a 26th screenshot topic. Its source costs and
+consumer semantics are kept separate from the open mathematical endpoints.
+
+### Native implementation and acceptance
+Place domain kernels under fracdash-impl/native, following the existing
+#1560 native README/continuation boundary. dashiCORE master README explicitly
+keeps domain-specific algorithms outside its foundational substrate. No
+unmerged header dependency or replacement of FRACDASH machine semantics.
+
+- math_tier_endpoint.hpp: GMP exact integers, row/column factor extraction,
+  identical-column multiplicity permanent, deferred absolute/modular reopening,
+  guarded Bareiss determinant, ordered rectangular matrix-free action,
+  connected weighted game branch-and-bound, retained LP slacks and exact
+  objective audit, exact canonical CNF DPLL cache with bounded logical
+  key/witness payload and source assignment lift. Reusable namespaced header.
+- math_tier_native.cpp and check_math_tier_endpoint.cpp: independent bounded
+  smoke/differential referees. Compile from fracdash-impl/native:
+  g++ -std=c++20 -O2 -Wall -Wextra -Werror math_tier_native.cpp -lgmpxx -lgmp -o /tmp/math-tier-smoke
+  timeout 90s /tmp/math-tier-smoke
+  g++ -std=c++20 -O2 -Wall -Wextra -Werror check_math_tier_endpoint.cpp -lgmpxx -lgmp -o /tmp/math-tier-diff
+  timeout 90s /tmp/math-tier-diff
+- Executed exact blob-matched local source; 165 smoke and 1667 differential
+  checks (1832 total), current header differential ASan/UBSan PASS.
+  Receipt scripts/receipts/math_tier_native_endpoint_20261202.json.
+- Same 128 repeated residual queries: cold 13440 vs cached 6760 declared
+  work, 128 vs 2 residual states, 126 hits, 47 retained logical characters.
+  Different fixture and instrumented units from JS campaign: do not combine
+  percentages or interpret as native timing or actual physical clock.
+- Native first cut is narrower than JS reference. No native matching
+  support partition, Ryser selector, matrix chain planner, validated factor
+  discovery, weighted-game gauge/certificate exporter, LP general optimizer,
+  SAT component contraction or UNSAT proof exporter yet. Native recursive
+  calls and unbounded matching memo have no production resource guarantee.
+  SAT logical payload caps are not process memory limits. No actual
+  dashiCORE/Vulkan integration, no GPU performance, no Agda kernel or CI.
+  No formal equivalence of C++ code to Agda yet. No general result inferred.
+
+### Return to 25 original subjects: ownership not duplication
+
+Six mathematics topics advanced here: P vs NP, ETH, matrix multiplication,
+Smale #9, Unique Games, VP/VNP. These now have finite proof sources and
+executable exact CPU reference paths; original asymptotic endpoints still
+unpaid. Do not treat permanent vs determinant as mere inequality of
+functions or rank-seven correctness as a new exponent result.
+
+Eight other mathematical subjects retain original owners:
+RH #1533 current f2398bfa (open); NS/Hodge/BSD #1551 127b135c
+(open, #1541 is closed 37b21837, not assumed merged); YM #1536 133c2e98 and
+#1444 06cf3007 (open); Collatz Syracuse owner, Goldbach formal objects and
+machine reduction, twin-prime six-wheel owner. This is a PR metadata and
+earlier-source ownership crosswalk, not a fresh kernel audit of all eight.
+Global termination, prime infinitude and original Clay analytic/cycle/
+arithmetic endpoints remain open in this ledger.
+
+Eleven cryptography subjects: factoring, ECC, SHA-256, AES, lattices,
+code-based, SHA-3, ChaCha20, pairings, isogenies, HAWK.
+Existing RSA/Shor/lattice programme #1559 current 05108bb9; original
+profiles and arithmetic owners in first table. Standard-specific public
+conformance still not established by generic contracts. Narrow P0 audit:
+SHA-256/SHA-3 standard digest validation beyond two fixtures; AES/ChaCha20
+existing implementation/verification status; code-based KEM and HAWK
+standard/public specification correctness; pairing and isogeny mathematical
+morphisms and defensive protocol validation. No cryptanalytic implementation,
+security break, or inference from faster finite arithmetic. Screenshot's
+severity ranks are not mathematical implications or a verified threat model.
+
+### Stop expanding generic infrastructure
+
+P0 next: audit actual original endpoint/standard sources and reconcile
+remaining gaps by topic; reuse #1548 (72d8342f) and #1549 (8c1091c4)
+for universal costs/obstructions, #1560 (d3eb8db7) for actual computation
+and continuation, and #1559 for bounded recovery. New native cut is a
+usable reference, not a reason to keep building standalone optimizers.
+Prioritize actual source-written original theorem/certificate obligations
+and proof acceptance; native/GPU integration only where it serves an
+original endpoint. Original screenshot coverage is not solved-problem
+count. Classical algorithm attribution and DASHI/JMD distinction preserved.
