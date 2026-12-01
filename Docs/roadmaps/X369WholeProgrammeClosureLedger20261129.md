@@ -1286,3 +1286,22 @@ catalog, long-horizon FP stability, fused native execution,
 memory quality and measured end-to-end resource economics.
 Attribution Kornienko original, MLA/recurrent feature attention
 prior art, DASHI signed/fine and temporal integration.
+
+
+### CURRENT — native launch, no additional theory prerequisite
+Leech PR5 b301927: campaign --preflight bounded forward/cache/
+disposable update and AR moment memory fixture, verified receipts;
+per-child start/completion progress, existing chunk rate/ETA;
+all model checkpoints/receipts use existing no-overwrite fsync
+publication, per-step allocated/reserved and incremental peak
+metrics, read-only verified chain/curve report. Launch instructions
+committed in neural roadmap. First matched AR and block arms:
+adaptive_unified (KV), adaptive_fibre, adaptive_moment, same
+explicit warm assets and fixed sampler. Proposed horizon 96
+steps for 12-layer dedicated route sweep; first one-step smoke,
+then 8-step milestones and sustained runs. Use source-compatible
+residual choice (e8 only if donor already e8 or admitted zero
+residual transplant; retain pair if donor pair). User runs native
+gfx803; no GPU/CI/kernel or committed regressions executed here.
+Do not treat theoretical completion or optional hybrid/rank/
+federation refinements as a prerequisite for this P0 measurement.
