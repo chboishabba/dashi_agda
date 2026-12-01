@@ -56,6 +56,85 @@ let receipt={rows:R0,rup:[],tree:z.proof};stage="replay";let bytes=JSON.stringif
 // Keep a source-indexed independent set of extracted parity rows. The
 // complete original CNF is still passed to solve and verify. For an
 // inconsistent system retain the first contradictory row as well.
+// Section92: exact source-level unit contraction before affine acquisition.
+// Retain original clause indices and assignments; no inferred parity or oracle.
+function unitIngress(n,input,B){
+ const F=source(n,input,B),occ=new Map(),val=new Int8Array(n+1),alive=F.map(()=>true),left=F.map(c=>c.length),queue=[],trace=[];
+ for(let i=0;i<F.length;i++){
+  const c=F[i];B.pay(1+c.length);
+  if(c.some(l=>c.includes(-l))){alive[i]=false;continue}
+  if(!c.length)return {empty:i,trace};
+  if(c.length===1)queue.push(i);
+  for(let l of c){B.pay();let a=occ.get(l);if(!a)occ.set(l,a=[]);a.push(i)}
+ }
+ for(let k=0;k<queue.length;k++){
+  const j=queue[k];B.pay();if(!alive[j])continue;
+  const U=F[j].filter(l=>!val[Math.abs(l)]);B.pay(1+F[j].length);
+  if(!U.length)return {empty:j,trace};
+  ck(U.length===1&&left[j]===1,"unit ingress");
+  const l=U[0],v=Math.abs(l);val[v]=l>0?1:-1;trace.push([j,l]);
+  for(let i of occ.get(l)??[]){B.pay();alive[i]=false}
+  for(let i of occ.get(-l)??[]){B.pay();if(!alive[i])continue;if(--left[i]===0)return {empty:i,trace};if(left[i]===1)queue.push(i)}
+ }
+ const old=[],map=new Int32Array(n+1);
+ // All unassigned original coordinates, even unused, retained for reopening.
+ for(let i=1;i<=n;i++){B.pay();if(!val[i]){old.push(i);map[i]=old.length}}
+ const reduced=[];for(let i=0;i<F.length;i++){B.pay();if(!alive[i])continue;let c=F[i].filter(l=>!val[Math.abs(l)]).map(l=>Math.sign(l)*map[Math.abs(l)]);B.pay(1+F[i].length);ck(c.length===left[i]);reduced.push(c)}
+ return {n:old.length,F:reduced,trace,old};
+}
+function replayIngress(n,input,z,B){
+ // Independent full-source semantics, not the mutable occurrence counts.
+ const F=source(n,input,B),v=new Map();
+ for(let [i,l] of z.trace){
+  B.pay();if(!Number.isSafeInteger(i)||i<0||i>=F.length||!F[i].includes(l)||v.has(Math.abs(l)))return null;
+  let U=[];for(let a of F[i]){B.pay();if(!v.has(Math.abs(a)))U.push(a);else if(v.get(Math.abs(a))===(a>0))return null}
+  if(U.length!==1||U[0]!==l)return null;v.set(Math.abs(l),l>0)
+ }
+ if(z.empty!==undefined){let c=F[z.empty];if(!c)return null;for(let l of c){B.pay();if(v.get(Math.abs(l))!== (l<0))return null}return {empty:true}}
+ let old=[];for(let i=1;i<=n;i++){B.pay();if(!v.has(i))old.push(i)}
+ if(JSON.stringify(old)!==JSON.stringify(z.old)||z.n!==old.length)return null;
+ let map=new Map(old.map((x,i)=>[x,i+1])),R=[];
+ for(let c of F){B.pay(1+c.length);if(c.some(l=>c.includes(-l)||v.get(Math.abs(l))===(l>0)))continue;
+  R.push(c.filter(l=>!v.has(Math.abs(l))).map(l=>Math.sign(l)*map.get(Math.abs(l))))}
+ if(JSON.stringify(R)!==JSON.stringify(z.F))return null;
+ return {v,old};
+}
+function unitGeometrySolve(n,input,cap,mode="compact"){
+ const B=new Work(cap);let stage="unit_acquisition",stats={};
+ try{
+  const z=unitIngress(n,input,B);stats={units:z.trace.length,n:z.n??null,m:z.F?.length??null};
+  stage="unit_replay";let r=replayIngress(n,input,z,B);ck(r!==null,"ingress replay");
+  if(r.empty)return {status:"EMPTY",receipt:{kind:"unit-ingress",trace:z.trace,empty:z.empty},work:cap-B.left,stats};
+  stage="reduced_solver";const reserved=B.left;
+  // Preserve allowance for final original witness verification. Refused work
+  // and reduced proof replay remain charged. No claim of full physical clock.
+  const final=1+n+input.reduce((s,c)=>s+1+c.length,0)+n;
+  if(reserved<final)throw new Refusal("original reopen");
+  let q=mode==="geometry"?geometricSolve(z.n,z.F,reserved-final):compactSolve(z.n,z.F,reserved-final);
+  B.pay(q.work);stats.inner=q.status;stats.innerStage=q.stage??null;stats.innerStats=q.stats??null;
+  if(q.status==="WITNESS"){let y=BigInt(q.witness),x=0n;for(let [i,b] of r.v){B.pay();if(b)x|=bit(i)}for(let j=0;j<r.old.length;j++){B.pay();if(y&(1n<<BigInt(j)))x|=bit(r.old[j])}
+   B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),"original unit reopen");
+   return {status:"WITNESS",witness:String(x),work:cap-B.left,stats}}
+  // Reduced EMPTY has its own verified proof, but publish only when the
+  // independent ingress and inner replay have both completed.
+  if(q.status==="EMPTY")return {status:"EMPTY",receipt:{kind:"unit-then-mixed",ingress:z,inner:q.receipt},work:cap-B.left,stats};
+  return {status:"UNKNOWN",stage,work:cap-B.left,stats};
+ }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",stage,work:cap-B.left,stats};throw e}
+}
+function unitChart(n,input,cap){
+ const B=new Work(cap);let stats={};
+ try{let z=unitIngress(n,input,B);stats={units:z.trace.length,n:z.n??null,m:z.F?.length??null};let r=replayIngress(n,input,z,B);ck(r!==null);
+ if(r.empty)return {status:"EMPTY",work:cap-B.left,stats};
+ let q=residualChart(z.n,z.F,B.left);B.pay(q.work);return {...q,work:cap-B.left,stats};
+ }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",work:cap-B.left,stats};throw e}
+}
+function verifyUnit(n,input,P,B){
+ if(!P)return false;
+ if(P.kind==="unit-ingress")return replayIngress(n,input,P,B)?.empty===true;
+ if(P.kind!=="unit-then-mixed")return false;
+ let r=replayIngress(n,input,P.ingress,B);return !!r&&!r.empty&&verify(P.ingress.n,P.ingress.F,P.inner,B)
+}
+
 function compactSolve(n,input,cap){
   const B=new Work(cap);let extracted=0,retained=0;
   try{
@@ -414,7 +493,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {solve,compactSolve,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {solve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
