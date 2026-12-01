@@ -1,0 +1,268 @@
+{
+  "schema": "paper9-fused-trace-v1",
+  "source_blobs": {
+    "scripts/paper9_gmp_native_certificate.cpp": "7b5fa582199f278fc4e1fc25592d556355c95d4d",
+    "scripts/check_paper9_fused_trace.py": "e3e76c44f37eb223c1b2408d19228c059d8a3e09",
+    "scripts/check_pi_gmp_quotient_residual.cpp": "28f4657e5bdbfc27ebb7cc3690f6144590ba2d5e",
+    "scripts/pi_p0_certified_prefix_batch.hpp": "34163f4d3f0adc34aef1ae27bab808e24f23c609",
+    "scripts/paper9_gmp_trace_to_lean.py": "e714ab4b8388592d4f73d3f0c0d1a07abcb9f13e",
+    "scripts/check_paper9_gmp_certificate_receipt.py": "c0080c97e4c1ee999ac7f923c9192ce1188493b3",
+    "scripts/paper9_native_receipt_to_agda.py": "ed5b2d3d3464c1fb9f16458c1aad311290606fa4"
+  },
+  "compiler_flags": "g++ -O3 -std=c++17 -Wall -Wextra for normal binary; stress binaries -O3 -std=c++17 -DPAPER9_TEST_GUARD_BITS=-32, refusal also -DPAPER9_TEST_MAX_ATTEMPTS=1; all -lgmpxx -lgmp -lcrypto",
+  "cases": [
+    {
+      "digits": 1000,
+      "stress_retry": false,
+      "sha": "8a84d58d47f78c42a200ebfbbe7346426d4cdf4f2803d45c3590162865fcc0d2",
+      "trace_bytes": 464,
+      "timings_seconds": {
+        "post_admission": [
+          0.007046594000030382,
+          0.004503334999981234,
+          0.004188771000144698
+        ],
+        "fused": [
+          0.005254012000023067,
+          0.0053140919999350444,
+          0.004075322000062442
+        ]
+      },
+      "median_seconds": {
+        "post_admission": 0.004503334999981234,
+        "fused": 0.005254012000023067
+      },
+      "counts": {
+        "post_admission": [
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          }
+        ],
+        "fused": [
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          }
+        ]
+      }
+    },
+    {
+      "digits": 10000,
+      "stress_retry": false,
+      "sha": "ab03bf7037718e1525340a0c43f0049ddbe99c6067ad3e08a4de5c591fedc524",
+      "trace_bytes": 5382,
+      "timings_seconds": {
+        "post_admission": [
+          0.01029828799983079,
+          0.010003790999917328,
+          0.009959249000075943
+        ],
+        "fused": [
+          0.009982213000057527,
+          0.009752832999993188,
+          0.012531812000133868
+        ]
+      },
+      "median_seconds": {
+        "post_admission": 0.010003790999917328,
+        "fused": 0.009982213000057527
+      },
+      "counts": {
+        "post_admission": [
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          }
+        ],
+        "fused": [
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          }
+        ]
+      }
+    },
+    {
+      "digits": 100000,
+      "stress_retry": false,
+      "sha": "79b862cc31ceb97bb3c39d05ae74664c99f0ff7670b3e08a4b21a31ef84d7711",
+      "trace_bytes": 62461,
+      "timings_seconds": {
+        "post_admission": [
+          0.1511891539998942,
+          0.15539416999990863,
+          0.15707059800001844
+        ],
+        "fused": [
+          0.1386695910000526,
+          0.13486924199992245,
+          0.13260521200004405
+        ]
+      },
+      "median_seconds": {
+        "post_admission": 0.15539416999990863,
+        "fused": 0.13486924199992245
+      },
+      "counts": {
+        "post_admission": [
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "post_admission",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 2,
+            "discarded_traces": 0
+          }
+        ],
+        "fused": [
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          },
+          {
+            "mode": "fused",
+            "attempts": 1,
+            "trace_traversals": 1,
+            "source_traversals": 1,
+            "discarded_traces": 0
+          }
+        ]
+      }
+    },
+    {
+      "digits": 10000,
+      "stress_retry": true,
+      "sha": "ab03bf7037718e1525340a0c43f0049ddbe99c6067ad3e08a4de5c591fedc524",
+      "trace_bytes": 5736,
+      "timings_seconds": {
+        "post_admission": [
+          0.015747071999840045
+        ],
+        "fused": [
+          0.013064692999932959
+        ]
+      },
+      "median_seconds": {
+        "post_admission": 0.015747071999840045,
+        "fused": 0.013064692999932959
+      },
+      "counts": {
+        "post_admission": [
+          {
+            "mode": "post_admission",
+            "attempts": 2,
+            "trace_traversals": 1,
+            "source_traversals": 3,
+            "discarded_traces": 0
+          }
+        ],
+        "fused": [
+          {
+            "mode": "fused",
+            "attempts": 2,
+            "trace_traversals": 2,
+            "source_traversals": 2,
+            "discarded_traces": 1
+          }
+        ]
+      }
+    }
+  ],
+  "failed_stage_publication_refused": true,
+  "legacy_no_trace_receipts_and_stdout_equal": 3,
+  "legacy_batch_requested_hashes_equal": 3,
+  "kernel_checked": false,
+  "timing_scope": "independent process wall time including source computation and receipt and compact trace emission; replay not timed, no RSS measurement; stress timings single observation"
+}

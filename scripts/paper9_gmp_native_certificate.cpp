@@ -8,6 +8,7 @@
 #include <fstream>
 #include <limits>
 #include <cstdint>
+#include <optional>
 #include "pi_p0_certified_prefix_batch.hpp"
 
 static void require(bool b, const char* msg) {
@@ -93,9 +94,10 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
 int main(int argc,char** argv) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
-  const bool compact=!batch&&argc==5&&std::string(argv[4])=="--compact-trace";
+  const bool fused=!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused";
+  const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -110,12 +112,29 @@ int main(int argc,char** argv) {
   else requested.push_back(parseDepth(argv[1]));
   unsigned digits=*std::max_element(requested.begin(),requested.end()),n=digits/14+2;
   auto started=Clock::now();unsigned attempts=0;
+  // Compile-time stress knobs are used only by the local acceptance test.
+  // The ordinary production precision schedule is unchanged.
+#ifdef PAPER9_TEST_GUARD_BITS
+  unsigned bits=static_cast<unsigned>(std::max(1LL,static_cast<long long>(std::ceil(digits*std::log2(10.0)))+PAPER9_TEST_GUARD_BITS));
+#else
   unsigned bits=static_cast<unsigned>(std::ceil(digits*std::log2(10.0)))+64;
+#endif
+  unsigned traceTraversals=0,discardedTraces=0;
   Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
   for(;;) {
    ++attempts;
    require(n<std::numeric_limits<unsigned>::max()/6,"prefix index overflow");
-   auto a=split(0,n,2);
+   // One private buffer per attempted stage. Never publish a failed
+   // stage, and never allocate a trace stream on the ordinary path.
+   std::optional<std::ostringstream> staged;
+   Triple a;
+   if(fused){
+    staged.emplace(std::ios::out|std::ios::binary);
+    staged->write("P9GCD1\n",7);writeU32(*staged,n);
+    a=traceSplit(0,n,2,*staged,true);
+    require(bool(*staged),"staged trace write failed");
+    ++traceTraversals;
+   }else a=split(0,n,2);
    // Original production recurrence for the adjacent prefix: retain
    // the same compressed a, signed leaf P, and exact positive Q.
    auto leaf=split(n,n+1,2);
@@ -139,13 +158,20 @@ int main(int argc,char** argv) {
     }
     if(!batch&&(argc==4||compact)){
      std::ofstream trace(argv[3],std::ios::binary);require(bool(trace),"cannot open trace");
+     if(fused){
+      // Same admitted source, same factor bytes, no second traversal.
+      const std::string bytes=staged->str();
+      trace.write(bytes.data(),static_cast<std::streamsize>(bytes.size()));
+     }else{
      if(compact){trace.write("P9GCD1\n",7);writeU32(trace,n);}
      else trace<<"paper9-postorder-v1 "<<n<<"\n";
      auto t=traceSplit(0,n,2,trace,compact);
+     ++traceTraversals;
      require(t.p==a.p&&t.q==a.q&&t.t==a.t,"trace not original source split");
      if(!compact){
       trace<<"leaf "<<n<<" "<<leaf.p<<" "<<leaf.q<<" "<<leaf.t<<"\n";
       trace<<"append "<<n<<" "<<b.p<<" "<<b.q<<" "<<b.t<<"\n";
+     }
      }
      trace.close();
      require(bool(trace),"trace write failed");
@@ -163,11 +189,19 @@ int main(int argc,char** argv) {
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(fused?"fused":"post_admission")
+      <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
+      <<" source_traversals="<<(fused?attempts:attempts+traceTraversals)
+      <<" discarded_traces="<<discardedTraces<<"\n";
     // No proof receipt is asserted here. Kernel acceptance is separate.
     std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits
              <<" sha="<<paper9_prefix_batch::digest(output)<<"\n";
     return 0;
    }
+   if(fused)++discardedTraces;
+#ifdef PAPER9_TEST_MAX_ATTEMPTS
+   require(attempts<PAPER9_TEST_MAX_ATTEMPTS,"test attempt cap before admission");
+#endif
    unsigned dn=std::max(1u,n/16),db=std::max(32u,bits/16);
    require(n<=std::numeric_limits<unsigned>::max()-dn&&
            bits<=std::numeric_limits<unsigned>::max()-db,"retry overflow");

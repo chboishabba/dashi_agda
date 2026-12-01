@@ -3491,3 +3491,43 @@ first original split, keeping partial/unadmitted trace private and
 publishing only the admitted source; compare against existing
 post-admission second traversal and charge I/O. Do not burden the
 no-trace production hot path. Kernel validation is still independent.
+
+
+### COMP6i — fused admitted compact trace, executed
+
+The existing compact P9GCD1 codec now has an optional
+--compact-trace-fused producer in paper9_gmp_native_certificate.cpp.
+One private optional stream per attempt, same existing traceSplit
+midpoint and signed exact merge, original adjacent step and original
+strict root/window/floor checks unchanged. On admission publish
+that exact buffer; no second source tree. On refusal discard the
+buffer before retry, no destination file touched. No trace stream
+constructed on the ordinary path; the old post-admission compact
+mode remains a matched comparator. Buffer and publication copy
+are extra memory, not yet RSS-measured. This is not atomic two-file
+publication on I/O failure; the invariant tested is no publication
+before arithmetic admission. Test-only compile guard/cap do not
+change ordinary production schedule. Traversal counters exclude
+the constant adjacent leaf.
+
+Compiled local GMP and checked 10 matched pairs (3 each at
+1k/10k/100k, 1 forced retry at 10k); receipts and compact traces
+byte-identical within every pair, independent full split and
+compact replay agree at all four cases. One-attempt traversal
+counts 2 -> 1. Forced guard -32 produced two attempts, counts
+3 -> 2 with one rejected buffer discarded. One-attempt-capped
+binary returned failure without changing either preexisting
+destination. Legacy no-trace stdout/receipt exact equality at
+0,16,10000 and batch hashes/receipt equal for 0,16,1000 against
+prior compact binary. At 100k median independent process wall
+155.394 -> 134.869 ms; 10k 10.004 -> 9.982 ms, 1k 4.503 ->
+5.254 ms. Not universal dominance; keep both modes. No single
+precision no-trace speed or kernel speed claim. All raw samples
+and executed blob fingerprints: Docs/support/reference/Paper9FusedTrace20261201.json. Local compiler
+warns only about unused renamed original benchmark main.
+No CI; native kernel and full 414-run candidate campaign pending.
+Next first-attempt geometry: use the same original split algebra
+for a compact producer with no redundant common-factor products
+(checked by independent replay), and compare end-to-end time,
+memory, and explicit publication safety; do not promote without
+matched physical receipts.
