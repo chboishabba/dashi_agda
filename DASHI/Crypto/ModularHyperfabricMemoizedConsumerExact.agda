@@ -9,6 +9,8 @@ module DASHI.Crypto.ModularHyperfabricMemoizedConsumerExact where
 open import DASHI.Core.Prelude
 open import Data.Fin.Base using (Fin) renaming (zero to fzero; suc to fsuc)
 import Data.Vec.Base as V
+open import Data.List using (_++_; map)
+import DASHI.Crypto.ModularHyperfabricSharedReplayExact as S
 import DASHI.Crypto.ModularHyperfabricBranchingDAGExact as G
 import DASHI.Crypto.ModularWrapHyperfabricExact as W
 import DASHI.Crypto.ModularSignedBlockResidualExact as Block
@@ -206,3 +208,79 @@ summaryCannotErasePath = R.coarseCollisionBlocksSufficiency summaryCollision
 -- A shared child contributes twice; no set-style deduplication of incidence.
 sharedExact : M.read G.shared fzero ≡ summary Lab.z4 8 0 7 2 3 8
 sharedExact = refl
+
+-- Direct occurrence-count and squared-norm correspondence on the same tree.
+leafCount : W.Tree → Nat
+leafCount (W.leaf a) = 1
+leafCount (W.join l r) = leafCount l + leafCount r
+
+squaredNorm : W.Tree → Nat
+squaredNorm (W.leaf a) = magnitude a * magnitude a
+squaredNorm (W.join l r) = squaredNorm l + squaredNorm r
+
+treeCounts : ∀ t → (leaves (M.treeFold t) ≡ leafCount t) ×
+  (nodes (M.treeFold t) ≡ S.nodes t)
+treeCounts (W.leaf a) = refl , refl
+treeCounts (W.join l r) with treeCounts l | treeCounts r
+... | ll , nl | lr , nr =
+  cong₂ _+_ ll lr , cong suc (cong₂ _+_ nl nr)
+
+treeEnergy : ∀ t → energy (M.treeFold t) ≡ squaredNorm t
+treeEnergy (W.leaf a) = refl
+treeEnergy (W.join l r) = cong₂ _+_ (treeEnergy l) (treeEnergy r)
+
+memoEnergy : ∀ {n} (g : G.Graph n) i →
+  energy (M.read g i) ≡ squaredNorm (G.eval g i)
+memoEnergy g i = trans (cong energy (M.exact g i)) (treeEnergy (G.eval g i))
+
+memoCounts : ∀ {n} (g : G.Graph n) i →
+  (leaves (M.read g i) ≡ leafCount (G.eval g i)) ×
+  (nodes (M.read g i) ≡ S.nodes (G.eval g i))
+memoCounts g i with treeCounts (G.eval g i)
+... | l , n = trans (cong leaves (M.exact g i)) l ,
+  trans (cong nodes (M.exact g i)) n
+
+-- Decode a single scoped occurrence. The join operands come from the
+-- materialized summary of its earlier graph prefix, not expanded subtrees.
+-- For a full physical trace exporter the materialized table must be retained
+-- and passed to lookups; this logical readout is not a runtime cost proof.
+readOccurrence : ∀ {n} → G.Graph n → G.Occurrence n → W.Edge
+readOccurrence G.empty (p , ())
+readOccurrence (G.extend g (G.atom a)) (p , fzero) = W.leafEdge p a
+readOccurrence (G.extend g (G.fork a b)) (p , fzero) =
+  W.joinEdge p (residue (M.read g a)) (residue (M.read g b))
+readOccurrence (G.extend g c) (p , fsuc i) = readOccurrence g (p , i)
+
+mapRaised : ∀ {n} (g : G.Graph n) (c : G.Cell n)
+  (xs : List (G.Occurrence n)) →
+  map (readOccurrence (G.extend g c)) (map G.raise xs) ≡
+  map (readOccurrence g) xs
+mapRaised g c [] = refl
+mapRaised g c ((p , i) ∷ xs) =
+  cong (readOccurrence g (p , i) ∷_) (mapRaised g c xs)
+
+mapAppend : ∀ {A B : Set} (f : A → B) xs ys →
+  map f (xs ++ ys) ≡ map f xs ++ map f ys
+mapAppend f [] ys = refl
+mapAppend f (x ∷ xs) ys = cong (f x ∷_) (mapAppend f xs ys)
+
+occurrenceEdgeExact : ∀ {n} (g : G.Graph n) p i →
+  map (readOccurrence g) (G.occurrences g p i) ≡ W.edges p (G.eval g i)
+occurrenceEdgeExact G.empty p ()
+occurrenceEdgeExact (G.extend g (G.atom a)) p fzero = refl
+occurrenceEdgeExact (G.extend g (G.fork a b)) p fzero
+  rewrite memoRoot g a | memoRoot g b
+        | mapAppend (readOccurrence (G.extend g (G.fork a b)))
+            (map G.raise (G.occurrences g (W.left ∷ p) a))
+            (map G.raise (G.occurrences g (W.right ∷ p) b))
+        | mapRaised g (G.fork a b) (G.occurrences g (W.left ∷ p) a)
+        | mapRaised g (G.fork a b) (G.occurrences g (W.right ∷ p) b)
+        | occurrenceEdgeExact g (W.left ∷ p) a
+        | occurrenceEdgeExact g (W.right ∷ p) b = refl
+occurrenceEdgeExact (G.extend g c) p (fsuc i) =
+  trans (mapRaised g c (G.occurrences g p i)) (occurrenceEdgeExact g p i)
+
+occurrenceTraceExact : ∀ {n} (g : G.Graph n) i →
+  map (readOccurrence g) (G.occurrences g [] i) ≡
+  HF.visitedEdges (G.trace g i)
+occurrenceTraceExact g i = occurrenceEdgeExact g [] i
