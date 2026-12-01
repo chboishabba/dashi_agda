@@ -121,12 +121,15 @@ scan (r ∷ rs) s with enabled s r
 falseNotTrue : false ≡ true → ⊥
 falseNotTrue ()
 
+justInjective : ∀ {X : Set} {x y : X} → just x ≡ just y → x ≡ y
+justInjective refl = refl
+
 scanSound : (rs : List Rule) (s t : State) →
   scan rs s ≡ just t → F.FirstApplicableStep Applies apply rs s t
 scanSound [] s t ()
 scanSound (r ∷ rs) s t eq with enabled s r in guardEq
-... | true with eq
-...   | refl = F.choose-head guardEq
+... | true = subst (λ u → F.FirstApplicableStep Applies apply (r ∷ rs) s u)
+               (justInjective eq) (F.choose-head guardEq)
 ... | false = F.skip-head (λ yes → falseNotTrue (trans (sym guardEq) yes))
                 (scanSound rs s t eq)
 
@@ -249,34 +252,40 @@ localCorrect (C.decB yes no) q x zero rewrite natRefl q = refl
 localCorrect (C.decB yes no) q x (suc y) rewrite natRefl q | B.predInc (B.encode y) = refl
 localCorrect C.stop q x y = refl
 
--- Global two-step correspondence, reducing both scans to the original
--- row. Explicit cases avoid assuming an arbitrary intermediate is valid.
+-- The first and second real global scans both select the same original
+-- instruction row; its intermediate control prime is not the boundary.
+macroAt : (p : C.Program) (i : C.Instruction) (q x y : Nat) →
+  C.fetch p q ≡ i →
+  two p (encode (C.cfg q x y)) ≡ E.mapMaybe encode (C.reference i (C.cfg q x y))
+macroAt p (C.incA dest) q x y eq
+  rewrite stepAt p q boundary (B.encode x) (B.encode y) | eq | natRefl q
+        | stepAt p q first (B.inc (B.encode x)) (B.encode y) | eq | natRefl q = refl
+macroAt p (C.incB dest) q x y eq
+  rewrite stepAt p q boundary (B.encode x) (B.encode y) | eq | natRefl q
+        | stepAt p q first (B.encode x) (B.inc (B.encode y)) | eq | natRefl q = refl
+macroAt p (C.jump dest) q x y eq
+  rewrite stepAt p q boundary (B.encode x) (B.encode y) | eq | natRefl q
+        | stepAt p q first (B.encode x) (B.encode y) | eq | natRefl q = refl
+macroAt p (C.decA yes no) q zero y eq
+  rewrite stepAt p q boundary B.empty (B.encode y) | eq | natRefl q
+        | stepAt p q second B.empty (B.encode y) | eq | natRefl q = refl
+macroAt p (C.decA yes no) q (suc x) y eq
+  rewrite stepAt p q boundary (B.encode (suc x)) (B.encode y) | eq | natRefl q | B.predInc (B.encode x)
+        | stepAt p q first (B.encode x) (B.encode y) | eq | natRefl q = refl
+macroAt p (C.decB yes no) q x zero eq
+  rewrite stepAt p q boundary (B.encode x) B.empty | eq | natRefl q
+        | stepAt p q second (B.encode x) B.empty | eq | natRefl q = refl
+macroAt p (C.decB yes no) q x (suc y) eq
+  rewrite stepAt p q boundary (B.encode x) (B.encode (suc y)) | eq | natRefl q | B.predInc (B.encode y)
+        | stepAt p q first (B.encode x) (B.encode y) | eq | natRefl q = refl
+macroAt p C.stop q x y eq
+  rewrite stepAt p q boundary (B.encode x) (B.encode y) | eq = refl
+
 macroCorrect : (p : C.Program) (s : C.Config) →
   two p (encode s) ≡ E.mapMaybe encode (C.referenceStep p s)
-macroCorrect p (C.cfg q x y)
-  rewrite stepAt p q boundary (B.encode x) (B.encode y)
-  with C.fetch p q in fetched
-... | C.incA dest rewrite natRefl q
-    | stepAt p q first (B.inc (B.encode x)) (B.encode y)
-    | fetched | natRefl q = refl
-... | C.incB dest rewrite natRefl q
-    | stepAt p q first (B.encode x) (B.inc (B.encode y))
-    | fetched | natRefl q = refl
-... | C.jump dest rewrite natRefl q
-    | stepAt p q first (B.encode x) (B.encode y)
-    | fetched | natRefl q = refl
-... | C.decA yes no with x
-...   | zero rewrite natRefl q
-    | stepAt p q second B.empty (B.encode y)
-    | fetched | natRefl q = refl
-...   | suc k rewrite natRefl q | B.predInc (B.encode k)
-    | stepAt p q first (B.encode k) (B.encode y)
-    | fetched | natRefl q = refl
-macroCorrect p (C.cfg q x y) | C.decB yes no | fetched with y
-... | zero rewrite natRefl q
-    | stepAt p q second (B.encode x) B.empty
-    | fetched | natRefl q = refl
-... | suc k rewrite natRefl q | B.predInc (B.encode k)
-    | stepAt p q first (B.encode x) (B.encode k)
-    | fetched | natRefl q = refl
-macroCorrect p (C.cfg q x y) | C.stop | fetched = refl
+macroCorrect p (C.cfg q x y) = macroAt p (C.fetch p q) q x y refl
+
+cm2MacroCorrect : (p : CM.CM2Program) (s : C.Config) →
+  two (CM.compile p) (encode s) ≡ E.mapMaybe encode (CM.cm2Step p s)
+cm2MacroCorrect p s = trans (macroCorrect (CM.compile p) s)
+  (cong (E.mapMaybe encode) (CM.referenceCorrect p s))
