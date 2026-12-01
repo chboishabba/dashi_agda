@@ -263,6 +263,40 @@ module _
       (sourceNumerator n test) (sourcePartition n)
       (E1.nonzero finite n)
 
+  -- One source-level cross numerator for any two genuine native
+  -- cutoff tests. Specialize it below to the native dyadic block map;
+  -- the finite scalar proof is shared by all actual selected words.
+  nativeMomentCrossNumerator :
+    ∀ fine coarse → (LinksAt fine → ℝ) → (LinksAt coarse → ℝ) → ℝ
+  nativeMomentCrossNumerator fine coarse f b =
+    sourceNumerator fine f *ℝ sourcePartition coarse
+      -ℝ sourceNumerator coarse b *ℝ sourcePartition fine
+
+  nativeMomentCrossFactor :
+    (finite : ActualNativeFiniteIntegrationHere) →
+    ∀ fine coarse (f : LinksAt fine → ℝ) (b : LinksAt coarse → ℝ) →
+    nativeMomentCrossNumerator fine coarse f b
+      ≡ (sourceMoment fine f -ℝ sourceMoment coarse b)
+        *ℝ (sourcePartition fine *ℝ sourcePartition coarse)
+  nativeMomentCrossFactor finite fine coarse f b =
+    let
+      ef = sourceMoment fine f
+      eb = sourceMoment coarse b
+      zf = sourcePartition fine
+      zb = sourcePartition coarse
+    in
+    trans
+      (cong₂ _-ℝ_
+        (cong (λ numerator → numerator *ℝ zb)
+          (sym (sourceMomentTimesPartition finite fine f)))
+        (cong (λ numerator → numerator *ℝ zf)
+          (sym (sourceMomentTimesPartition finite coarse b))))
+      (trans
+        (cong₂ _-ℝ_ (*-assoc ef zf zb)
+          (trans (*-assoc eb zb zf)
+            (cong (λ value → eb *ℝ value) (*-comm zb zf))))
+        (sym (subMulDistributes ef eb (zf *ℝ zb))))
+
   actualCoarsePullbackNumerator :
     (selection : SelectedNativeCylinderAlgebraHere) →
     E1.Observable selection → Nat → ℝ
@@ -298,26 +332,10 @@ module _
       ≡ normalizedMeasureResidual selection observable m
         *ℝ (sourcePartition (nextCutoff m) *ℝ sourcePartition m)
   actualDyadicCrossNumeratorFactor finite selection observable m =
-    let
-      f = coarsePullbackMoment selection observable m
-      b = actualSelectedSequenceHere selection observable m
-      zf = sourcePartition (nextCutoff m)
-      zb = sourcePartition m
-      fineReconstruction = sourceMomentTimesPartition finite (nextCutoff m)
-        (λ fine → E1.selectedSection selection observable m
-          (Block.nativeSUNBlockLinks {m = m} {l = 1} theory fine))
-      bareReconstruction = sourceMomentTimesPartition finite m
-        (E1.selectedSection selection observable m)
-    in
-    trans
-      (cong₂ _-ℝ_
-        (cong (λ numerator → numerator *ℝ zb) (sym fineReconstruction))
-        (cong (λ numerator → numerator *ℝ zf) (sym bareReconstruction)))
-      (trans
-        (cong₂ _-ℝ_ (*-assoc f zf zb)
-          (trans (*-assoc b zb zf)
-            (cong (λ value → b *ℝ value) (*-comm zb zf))))
-        (sym (subMulDistributes f b (zf *ℝ zb))))
+    nativeMomentCrossFactor finite (nextCutoff m) m
+      (λ fine → E1.selectedSection selection observable m
+        (Block.nativeSUNBlockLinks {m = m} {l = 1} theory fine))
+      (E1.selectedSection selection observable m)
 
   -- Order reflection of multiplication by the actual partition follows
   -- from positive linear division, not a new uniform partition lower
@@ -370,31 +388,28 @@ module _
         (Physical.density (nativeMeasureHere n))
         (Finite.densityNonnegative (E1.integrals finite n)))
 
-  -- A relative cross-numerator estimate yields the normalized source
-  -- bound without requiring inf_n Z_n > 0. The scale/volume dependence
-  -- remains in the actual partition factors and in the physical budget.
-  actualRelativeCrossBudgetBoundsMeasureResidual :
+  -- A relative cross-numerator estimate yields a normalized source
+  -- bound without requiring inf_n Z_n > 0, for any two actual native
+  -- cutoffs. No estimate on the cross numerator itself is assumed true.
+  nativeRelativeCrossBudgetBoundsMomentDefect :
     (finite : ActualNativeFiniteIntegrationHere) →
-    (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
-    ∀ m budget →
-    absℝ (actualDyadicCrossNumerator selection observable m)
-      ≤ℝ budget *ℝ
-        (sourcePartition (nextCutoff m) *ℝ sourcePartition m) →
-    absℝ (normalizedMeasureResidual selection observable m) ≤ℝ budget
-  actualRelativeCrossBudgetBoundsMeasureResidual
-      finite selection observable m budget crossBound =
+    ∀ fine coarse (f : LinksAt fine → ℝ) (b : LinksAt coarse → ℝ)
+      budget →
+    absℝ (nativeMomentCrossNumerator fine coarse f b)
+      ≤ℝ budget *ℝ (sourcePartition fine *ℝ sourcePartition coarse) →
+    absℝ (sourceMoment fine f -ℝ sourceMoment coarse b) ≤ℝ budget
+  nativeRelativeCrossBudgetBoundsMomentDefect
+      finite fine coarse f b budget crossBound =
     let
-      d = normalizedMeasureResidual selection observable m
-      zf = sourcePartition (nextCutoff m)
-      zb = sourcePartition m
+      d = sourceMoment fine f -ℝ sourceMoment coarse b
+      zf = sourcePartition fine
+      zb = sourcePartition coarse
       product = zf *ℝ zb
       productNonnegative = mulNonnegative
-        (sourcePartitionNonnegative finite (nextCutoff m))
-        (sourcePartitionNonnegative finite m)
+        (sourcePartitionNonnegative finite fine)
+        (sourcePartitionNonnegative finite coarse)
       absFactor = trans
-        (cong absℝ (actualDyadicCrossNumeratorFactor
-          finite selection observable m))
+        (cong absℝ (nativeMomentCrossFactor finite fine coarse f b))
         (trans (absMul d product)
           (cong (λ value → absℝ d *ℝ value)
             (absOfNonnegative productNonnegative)))
@@ -406,10 +421,92 @@ module _
         (subst (λ value → value ≤ℝ budget *ℝ product)
           (sym (*-assoc (absℝ d) zf zb)) factored)
       cancelBare = cancelPartitionOrder (absℝ d *ℝ zf)
-        (budget *ℝ zf) zb (E1.nonzero finite m) reassociated
+        (budget *ℝ zf) zb (E1.nonzero finite coarse) reassociated
     in
     cancelPartitionOrder (absℝ d) budget zf
-      (E1.nonzero finite (nextCutoff m)) cancelBare
+      (E1.nonzero finite fine) cancelBare
+
+  actualRelativeCrossBudgetBoundsMeasureResidual :
+    (finite : ActualNativeFiniteIntegrationHere) →
+    (selection : SelectedNativeCylinderAlgebraHere) →
+    (observable : E1.Observable selection) →
+    ∀ m budget →
+    absℝ (actualDyadicCrossNumerator selection observable m)
+      ≤ℝ budget *ℝ
+        (sourcePartition (nextCutoff m) *ℝ sourcePartition m) →
+    absℝ (normalizedMeasureResidual selection observable m) ≤ℝ budget
+  actualRelativeCrossBudgetBoundsMeasureResidual
+      finite selection observable m budget =
+    nativeRelativeCrossBudgetBoundsMomentDefect finite (nextCutoff m) m
+      (λ fine → E1.selectedSection selection observable m
+        (Block.nativeSUNBlockLinks {m = m} {l = 1} theory fine))
+      (E1.selectedSection selection observable m) budget
+
+  -- Construct the entire compatible observable family from ONE root
+  -- test, using the native holonomy at every refinement. This is not
+  -- a chosen independent sequence of test functions. The root test
+  -- can be a genuine original gauge-invariant Wilson word. Physical
+  -- spacing/support calibration and pointwise gauge/continuity proofs
+  -- must still be attached for a continuum local-field application.
+  iteratedNativeTest :
+    (root : Nat) → (LinksAt root → ℝ) →
+    (stage : Nat) → LinksAt (dyadicCutoff root stage) → ℝ
+  iteratedNativeTest root test zero links = test links
+  iteratedNativeTest root test (suc stage) fine =
+    iteratedNativeTest root test stage
+      (Block.nativeSUNBlockLinks
+        {m = dyadicCutoff root stage} {l = 1} theory fine)
+
+  iteratedNativeTestTransport :
+    ∀ root (test : LinksAt root → ℝ) stage
+      (fine : LinksAt (dyadicCutoff root (suc stage))) →
+    iteratedNativeTest root test (suc stage) fine
+      ≡ iteratedNativeTest root test stage
+        (Block.nativeSUNBlockLinks
+          {m = dyadicCutoff root stage} {l = 1} theory fine)
+  iteratedNativeTestTransport root test stage fine = refl
+
+  iteratedNativeMoment :
+    (root : Nat) → (LinksAt root → ℝ) → Nat → ℝ
+  iteratedNativeMoment root test stage =
+    sourceMoment (dyadicCutoff root stage)
+      (iteratedNativeTest root test stage)
+
+  iteratedNativeCrossNumerator :
+    (root : Nat) → (LinksAt root → ℝ) → Nat → ℝ
+  iteratedNativeCrossNumerator root test stage =
+    nativeMomentCrossNumerator
+      (dyadicCutoff root (suc stage)) (dyadicCutoff root stage)
+      (iteratedNativeTest root test (suc stage))
+      (iteratedNativeTest root test stage)
+
+  -- Direct physical-source target for a compatible holonomy word:
+  -- only the normalized-law cross defect remains. No separate
+  -- observable-transport estimate is needed on this exact family.
+  iteratedNativeCauchyFromRelativeCrossTail :
+    (finite : ActualNativeFiniteIntegrationHere) →
+    (root : Nat) → (test : LinksAt root → ℝ) →
+    (budget : Nat → ℝ) →
+    (∀ stage →
+      absℝ (iteratedNativeCrossNumerator root test stage)
+        ≤ℝ budget stage *ℝ
+          (sourcePartition (dyadicCutoff root (suc stage))
+            *ℝ sourcePartition (dyadicCutoff root stage))) →
+    (∀ epsilon → 0ℝ <ℝ epsilon →
+      Σ Nat (λ threshold →
+        ∀ start count → threshold ≤ start →
+          realCutoffTailHere budget start count ≤ℝ epsilon)) →
+    PhysicalRealCauchyHere (iteratedNativeMoment root test)
+  iteratedNativeCauchyFromRelativeCrossTail finite root test budget
+      crossBound tail =
+    physicalCauchyFromVanishingCutoffTailHere
+      (iteratedNativeMoment root test) budget
+      (λ stage → nativeRelativeCrossBudgetBoundsMomentDefect finite
+        (dyadicCutoff root (suc stage)) (dyadicCutoff root stage)
+        (iteratedNativeTest root test (suc stage))
+        (iteratedNativeTest root test stage)
+        (budget stage) (crossBound stage))
+      tail
 
   -- Reindex only the actual physical sequence. No claim of convergence
   -- on intermediate lattice sizes is inferred from this subsequence.
