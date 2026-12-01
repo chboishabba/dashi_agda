@@ -19,7 +19,9 @@ open import DASHI.Foundations.RealAnalysisAxioms
   using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_; _<ℝ_;
          ≤ℝ-refl; ≤ℝ-trans; absZero; subSelf; strictToNonnegative;
          absAddSubadditive; subAddCancelMiddle; +-mono-≤;
-         +-identityʳ; *-comm; *-assoc; mulOneʳ; subMulDistributes)
+         +-identityʳ; *-comm; *-assoc; mulOneʳ; subMulDistributes;
+         +-comm; subNonnegative; subAddCancel; absMul;
+         mulNonnegative; absOfNonnegative)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -316,6 +318,98 @@ module _
           (trans (*-assoc b zb zf)
             (cong (λ value → b *ℝ value) (*-comm zb zf))))
         (sym (subMulDistributes f b (zf *ℝ zb))))
+
+  -- Order reflection of multiplication by the actual partition follows
+  -- from positive linear division, not a new uniform partition lower
+  -- bound. This is valid at each cutoff independently.
+  divideMonotoneNumerator :
+    ∀ a b z → Quotient.Nonzero quotient z → a ≤ℝ b →
+    Quotient.divide quotient a z ≤ℝ Quotient.divide quotient b z
+  divideMonotoneNumerator a b z nonzero order =
+    let
+      d = b -ℝ a
+      qa = Quotient.divide quotient a z
+      qd = Quotient.divide quotient d z
+      dNonnegative = subNonnegative {a = b} {b = a} order
+      qdNonnegative = Division.dividePreservesNonnegative division
+        d z dNonnegative nonzero
+      sumIsB = trans (+-comm a d) (subAddCancel b a)
+      quotientSum = trans
+        (sym (Division.divideAddNumerator division a d z nonzero))
+        (cong (λ value → Quotient.divide quotient value z) sumIsB)
+    in
+    subst (λ value → qa ≤ℝ value) quotientSum
+      (subst (λ value → value ≤ℝ qa +ℝ qd) (+-identityʳ qa)
+        (+-mono-≤ (≤ℝ-refl {a = qa}) qdNonnegative))
+
+  divideScaledPartition :
+    ∀ a z → Quotient.Nonzero quotient z →
+    Quotient.divide quotient (a *ℝ z) z ≡ a
+  divideScaledPartition a z nonzero =
+    trans (Division.divideScaleNumerator division a z z nonzero)
+      (trans (cong (λ value → a *ℝ value)
+        (Division.divideSelf division z nonzero)) (mulOneʳ a))
+
+  cancelPartitionOrder :
+    ∀ a b z → Quotient.Nonzero quotient z →
+    a *ℝ z ≤ℝ b *ℝ z → a ≤ℝ b
+  cancelPartitionOrder a b z nonzero order =
+    subst (λ value → value ≤ℝ b) (divideScaledPartition a z nonzero)
+      (subst (λ value →
+        Quotient.divide quotient (a *ℝ z) z ≤ℝ value)
+        (divideScaledPartition b z nonzero)
+        (divideMonotoneNumerator (a *ℝ z) (b *ℝ z) z nonzero order))
+
+  sourcePartitionNonnegative :
+    (finite : ActualNativeFiniteIntegrationHere) →
+    ∀ n → 0ℝ ≤ℝ sourcePartition n
+  sourcePartitionNonnegative finite n =
+    subst (λ value → 0ℝ ≤ℝ value)
+      (sym (Finite.partitionFunctionIsDensityIntegral (E1.integrals finite n)))
+      (Finite.haarIntegralPositive (E1.integrals finite n)
+        (Physical.density (nativeMeasureHere n))
+        (Finite.densityNonnegative (E1.integrals finite n)))
+
+  -- A relative cross-numerator estimate yields the normalized source
+  -- bound without requiring inf_n Z_n > 0. The scale/volume dependence
+  -- remains in the actual partition factors and in the physical budget.
+  actualRelativeCrossBudgetBoundsMeasureResidual :
+    (finite : ActualNativeFiniteIntegrationHere) →
+    (selection : SelectedNativeCylinderAlgebraHere) →
+    (observable : E1.Observable selection) →
+    ∀ m budget →
+    absℝ (actualDyadicCrossNumerator selection observable m)
+      ≤ℝ budget *ℝ
+        (sourcePartition (nextCutoff m) *ℝ sourcePartition m) →
+    absℝ (normalizedMeasureResidual selection observable m) ≤ℝ budget
+  actualRelativeCrossBudgetBoundsMeasureResidual
+      finite selection observable m budget crossBound =
+    let
+      d = normalizedMeasureResidual selection observable m
+      zf = sourcePartition (nextCutoff m)
+      zb = sourcePartition m
+      product = zf *ℝ zb
+      productNonnegative = mulNonnegative
+        (sourcePartitionNonnegative finite (nextCutoff m))
+        (sourcePartitionNonnegative finite m)
+      absFactor = trans
+        (cong absℝ (actualDyadicCrossNumeratorFactor
+          finite selection observable m))
+        (trans (absMul d product)
+          (cong (λ value → absℝ d *ℝ value)
+            (absOfNonnegative productNonnegative)))
+      factored = subst (λ value → value ≤ℝ budget *ℝ product)
+        absFactor crossBound
+      reassociated = subst
+        (λ value → (absℝ d *ℝ zf) *ℝ zb ≤ℝ value)
+        (sym (*-assoc budget zf zb))
+        (subst (λ value → value ≤ℝ budget *ℝ product)
+          (sym (*-assoc (absℝ d) zf zb)) factored)
+      cancelBare = cancelPartitionOrder (absℝ d *ℝ zf)
+        (budget *ℝ zf) zb (E1.nonzero finite m) reassociated
+    in
+    cancelPartitionOrder (absℝ d) budget zf
+      (E1.nonzero finite (nextCutoff m)) cancelBare
 
   -- Reindex only the actual physical sequence. No claim of convergence
   -- on intermediate lattice sizes is inferred from this subsequence.
