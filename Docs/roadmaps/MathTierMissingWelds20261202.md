@@ -183,3 +183,72 @@ contracts and standard conformance boundary. No crypto break claim.
    verifiers; generalize weighted permutation constraints with score transport.
 4. Original asymptotic endpoints remain separate; do not promote finite
    witnesses to UGC/ETH/VP-VNP or Smale #9 solutions.
+
+
+## 2026-12-02 — fourth cut: reverse from original endpoint consumers
+
+This supersedes the third-cut *finite implementation* frontier. No new
+carrier framework, branch merge, CI run, or asymptotic promotion.
+
+| Endpoint | Source-written reverse cut | Exact remaining obligation |
+|---|---|---|
+| Original coordinate multiplyMatrix | StrassenEndpointBlockExact: ordered bilinear entry expansion, blockProduct, sevenEqualsDense, rankSevenCorrect (30617aca) | kernel acceptance; actual general-size/padding, memory and GPU costs; no new matrix exponent claim |
+| Original parity matching consumers | ParityMatchingSubsetConsumerExact: ordered keep/drop key, stepsExact, materialized rowTable, rowCorrect, channelsCorrect, permanentCorrect/determinantCorrect (2ad65726) | kernel; independent Leibniz enumeration bijection; costed reachable-state implementation |
+| Weighted arbitrary-alphabet game | WeightedUniqueGameEndpointExact: same original incidence/weights, permutation chart scorePreserved/Recovered, thresholdForward/Backward, maximumForward/Backward; binary threshold with offset (78564ea5) | kernel; original nonnegative normalized gap promise/reduction and UGC hardness, not merely gauge transport |
+| Primal/dual LP optimum | FiniteCoordinateLPDualGapExact: rationalOrder uses original YM productNonnegative; slackNonnegative, weakDuality, primalOptimal/dualOptimal (9c696210) | kernel; produce certificates or infeasibility/unboundedness outcomes algorithmically; strong polynomiality (arithmetic steps independent of bit size and polynomial bit-length growth) |
+| ETH original actual-halting 3-CNF consumer | ETHActualHaltingBoundaryExact: Correct3SAT iff Agrees3SAT (pointwise equality to existing D.decide), equivalent obstruction formulation, WitnessedClockObstruction sufficient for NoUniformSubexponential3SAT (af67db08) | actual universal obstruction inhabitant, canonical encoding/model identification and stronger positive-rate formulation; no reverse implication from constructive negation to witnessed failure claimed |
+| VP/VNP original permanent polynomial | shared matching channels are exact finite arithmetic endpoints; determinant and permanent jointly determine both channels over Q | no polynomial-size circuit follows from shared table; actual symbolic polynomial family/Leibniz bijection and universal arithmetic-circuit lower bound; Boolean lower bounds are not interchangeable |
+
+### Executed independent reverse-endpoint regressions
+
+The exact JS main function subsequently serialized into
+scripts/check_math_tier_reverse_endpoints.js (12a8bb02) was executed in
+local V8 before GitHub write. All arithmetic is exact BigInt, including
+noncommutative formal-word coefficients, with deterministic xorshift
+fixtures. No Agda kernel, no CI, no GPU runtime, no ETH/VP-VNP/UGC lower
+bound experiment.
+
+| Check | Passed |
+|---|---:|
+| Ordered block polynomial identities | 4 |
+| Recursive dense products, sizes 1..16 | 100 |
+| All subset states for row suffixes, including mismatched cardinality | 21,516 |
+| Matching endpoints vs independent inversion/permutation enumeration | 96 |
+| Weighted arbitrary-label gauge assignments, alphabets 2..5 | 31,296 |
+| Threshold comparisons (four per gauge assignment) | 125,184 |
+| Finite weighted maximum comparisons | 128 |
+| Feasible LP competitor objective comparisons | 4,338 |
+| Explicit controls | 4 |
+| Total | 182,666 |
+
+The counts are comparisons, not independent theorem proofs. LP competitor
+sets are bounded integer grids with constructed complementary slack
+instances. The native subset table materializes 2^n entries in each of
+n+1 layers, not only cardinality-compatible subsets; its naive arithmetic
+transition count is O(n^2 2^n) and lookup depth n may add bookkeeping
+cost. The previous reachable subset memoizer uses O(n 2^n) transitions.
+Do not transfer that latter bound to the new native table without pruning
+and a cost proof. Retaining both parity channels suffices for the original
+consumers, but neither an exponential table nor a parity decomposition
+establishes VP=VNP or VP≠VNP.
+
+### Highest-alpha remaining reverse cut
+
+1. Kernel-check all source-written endpoint modules against actual imports;
+   repair failures, do not represent source text as accepted proof.
+2. Match original Leibniz polynomial family with a cardinality-compatible
+   subset recurrence; then distinguish restricted schedule bounds from
+   arbitrary arithmetic-circuit bounds.
+3. Reverse from the actual ETH witness quantifiers, not merely leaf counts.
+   For each correct actual-halting machine, a sufficient witnessed target
+   is one positive reciprocal exponent q+1 and a failing 3-CNF for every
+   proposed polynomial coefficient/degree. This target is not inhabited.
+4. Reverse UGC from nonnegative normalized completeness/soundness gap and
+   polynomial reduction, not maximum-score transport. Signed weights are
+   useful exact geometry but not a substitute for the original promise.
+5. Reverse Smale #9 from a strongly polynomial primal/dual certificate
+   producer covering feasible/infeasible/unbounded inputs; optimum
+   verification is now source-written, not an optimization algorithm.
+6. Matrix consumer equality is source-written; do not spend further
+   source work rebuilding the finite rank-seven identity before kernel
+   feedback. Resource/native integration is a separate gate.
