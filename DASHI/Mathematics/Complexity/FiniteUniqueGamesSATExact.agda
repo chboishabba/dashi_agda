@@ -169,3 +169,58 @@ fullLeaves (suc n) = fullLeaves n + fullLeaves n
 
 eightLeaves : fullLeaves 3 ≡ 8
 eightLeaves = refl
+
+
+-- General alphabet: a unique edge is an actual permutation, not only a
+-- binary sign. The two endpoint charts can differ. Satisfaction transports
+-- in both directions without any assumption about the alphabet size.
+record Permutation (A : Set) : Set where
+  constructor perm
+  field
+    forward backward : A → A
+    leftInverse : ∀ x → backward (forward x) ≡ x
+    rightInverse : ∀ x → forward (backward x) ≡ x
+
+open Permutation
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
+
+transportLabel : ∀ {A} → Permutation A → Permutation A →
+  Permutation A → A → A
+transportLabel gu gv edgePerm x =
+  forward gv (forward edgePerm (backward gu x))
+
+transportForward : ∀ {A} (gu gv e : Permutation A) (u v : A) →
+  forward e u ≡ v →
+  transportLabel gu gv e (forward gu u) ≡ forward gv v
+transportForward gu gv e u v p
+  rewrite leftInverse gu u = cong (forward gv) p
+
+transportBackward : ∀ {A} (gu gv e : Permutation A) (u v : A) →
+  transportLabel gu gv e (forward gu u) ≡ forward gv v →
+  forward e u ≡ v
+transportBackward gu gv e u v p
+  rewrite leftInverse gu u =
+    trans (sym (leftInverse gv (forward e u)))
+      (trans (cong (backward gv) p) (leftInverse gv v))
+
+transportPermutation : ∀ {A} → Permutation A → Permutation A →
+  Permutation A → Permutation A
+transportPermutation gu gv e = perm
+  (transportLabel gu gv e)
+  (transportLabel gv gu (perm (backward e) (forward e)
+    (rightInverse e) (leftInverse e)))
+  (λ x → leftLaw x)
+  (λ x → rightLaw x)
+  where
+  leftLaw : ∀ x →
+    forward gu (backward e (backward gv (forward gv
+      (forward e (backward gu x))))) ≡ x
+  leftLaw x rewrite leftInverse gv (forward e (backward gu x))
+                  | leftInverse e (backward gu x)
+                  = rightInverse gu x
+  rightLaw : ∀ x →
+    forward gv (forward e (backward gu (forward gu
+      (backward e (backward gv x))))) ≡ x
+  rightLaw x rewrite leftInverse gu (backward e (backward gv x))
+                   | rightInverse e (backward gv x)
+                   = rightInverse gv x
