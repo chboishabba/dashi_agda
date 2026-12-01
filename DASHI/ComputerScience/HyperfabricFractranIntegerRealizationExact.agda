@@ -66,6 +66,7 @@ module Numeric (controlPrime : Nat → F.Phase → Nat) where
       positiveRaw : (s : F.State) → 0 < raw s
       distinctControl : (q k : Nat) (ph kh : F.Phase) →
         controlPrime q ph ≡ controlPrime k kh → (q ≡ k) × (ph ≡ kh)
+      rawInjective : (s t : F.State) → raw s ≡ raw t → s ≡ t
       guardToDivides : (s : F.State) (r : F.Rule) → In r rs → F.Applies s r →
         den (emit r) ∣ (raw s * num (emit r))
       dividesToGuard : (s : F.State) (r : F.Rule) → In r rs →
@@ -92,3 +93,59 @@ module Numeric (controlPrime : Nat → F.Phase → Nat) where
   stepCorrect : (p : C.Program) → PrimeArithmetic (F.compile p) → (s : F.State) →
     numericStep (program p) (raw s) ≡ E.mapMaybe raw (F.step p s)
   stepCorrect p proof s = scanCorrect proof (F.compile p) s (λ r ix → ix)
+
+
+  module Whole (p : C.Program) (proof : PrimeArithmetic (F.compile p)) where
+    module Native = C.Partial F.State (F.step p)
+    module Integer = C.Partial Nat (numericStep (program p))
+
+    liftCorrect : (s : Maybe F.State) →
+      Integer.liftStep (E.mapMaybe raw s) ≡ E.mapMaybe raw (Native.liftStep s)
+    liftCorrect nothing = refl
+    liftCorrect (just s) = stepCorrect p proof s
+
+    allTime : (s : F.State) (n : Nat) →
+      Integer.at (raw s) n ≡ E.mapMaybe raw (Native.at s n)
+    allTime s zero = refl
+    allTime s (suc n) =
+      trans (cong Integer.liftStep (allTime s n)) (liftCorrect (Native.at s n))
+
+    wholeAt : (s : F.State) (n : Nat) →
+      Integer.H.pointAt (Integer.whole (raw s)) n ≡ E.mapMaybe raw (Native.at s n)
+    wholeAt s n = trans (Integer.encloseAt (raw s) n) (allTime s n)
+
+    mapNothingReflects : (m : Maybe F.State) → E.mapMaybe raw m ≡ nothing → m ≡ nothing
+    mapNothingReflects nothing eq = refl
+    mapNothingReflects (just s) ()
+
+    haltForward : ∀ {s} → Native.Halts s → Integer.Halts (raw s)
+    haltForward {s} (n , eq) = n , trans (allTime s n) (cong (E.mapMaybe raw) eq)
+
+    haltBackward : ∀ {s} → Integer.Halts (raw s) → Native.Halts s
+    haltBackward {s} (n , eq) =
+      n , mapNothingReflects (Native.at s n) (trans (sym (allTime s n)) eq)
+
+    divergesForward : ∀ {s} → Native.Diverges s → Integer.Diverges (raw s)
+    divergesForward {s} live =
+      Integer.noHaltImpliesDivergence {seed = raw s}
+        (λ halted → Native.divergenceExcludesHalt {seed = s} live (haltBackward {s} halted))
+
+    divergesBackward : ∀ {s} → Integer.Diverges (raw s) → Native.Diverges s
+    divergesBackward {s} live =
+      Native.noHaltImpliesDivergence {seed = s}
+        (λ halted → Integer.divergenceExcludesHalt {seed = raw s} live (haltForward {s} halted))
+
+    mapJustReflects : (m : Maybe F.State) (t : F.State) →
+      E.mapMaybe raw m ≡ just (raw t) → m ≡ just t
+    mapJustReflects nothing t ()
+    mapJustReflects (just s) t eq =
+      cong just (PrimeArithmetic.rawInjective proof s t (F.justInjective eq))
+
+    outputAtForward : (s t : F.State) (n : Nat) →
+      Native.at s n ≡ just t → Integer.at (raw s) n ≡ just (raw t)
+    outputAtForward s t n eq = trans (allTime s n) (cong (E.mapMaybe raw) eq)
+
+    outputAtBackward : (s t : F.State) (n : Nat) →
+      Integer.at (raw s) n ≡ just (raw t) → Native.at s n ≡ just t
+    outputAtBackward s t n eq = mapJustReflects (Native.at s n) t
+      (trans (sym (allTime s n)) eq)
