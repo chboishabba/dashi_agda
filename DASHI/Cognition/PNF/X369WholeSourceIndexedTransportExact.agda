@@ -470,3 +470,105 @@ module RecurrentMomentAttention
 -- nonlinear downstream propagation are separate interpretations.
 -- A coarse mean/radius bound is not a noninjective universal source
 -- quotient. Fine fibres must remain available for the original query.
+
+
+-- Compact sign-separated feature bank. Simultaneous C2 swaps both
+-- positive and negative banks, preserving their paired contraction.
+-- The actual squared positive-part normalization is a separate
+-- real/FP interpretation. C3 is a simultaneous coordinate permutation.
+module SignedBankKernel
+  (A : Set)
+  (_+_ _*_ : A → A → A)
+  (zero : A)
+  (comm : (a b : A) → (a + b) ≡ (b + a)) where
+
+  Bank : Set
+  Bank = A × A
+
+  swap : Bank → Bank
+  swap (a , b) = b , a
+
+  swapInvolution : (b : Bank) → swap (swap b) ≡ b
+  swapInvolution (a , b) = refl
+
+  local : Bank → Bank → A
+  local (a , b) (c , d) = (a * c) + (b * d)
+
+  localSwap : (a b : Bank) → local (swap a) (swap b) ≡ local a b
+  localSwap (a , b) (c , d) = comm (b * d) (a * c)
+
+  Coupled : Set
+  Coupled = List (Bank × Bank)
+
+  swapBoth : Coupled → Coupled
+  swapBoth [] = []
+  swapBoth ((a , b) ∷ xs) = (swap a , swap b) ∷ swapBoth xs
+
+  contract : Coupled → A
+  contract [] = zero
+  contract ((a , b) ∷ xs) = local a b + contract xs
+
+  simultaneousSwap : (xs : Coupled) → contract (swapBoth xs) ≡ contract xs
+  simultaneousSwap [] = refl
+  simultaneousSwap ((a , b) ∷ xs) =
+    Future.cong₂ _+_ (localSwap a b) (simultaneousSwap xs)
+
+  withDC : A → Coupled → A
+  withDC dc xs = dc + contract xs
+
+  dcSwap : (dc : A) (xs : Coupled) → withDC dc (swapBoth xs) ≡ withDC dc xs
+  dcSwap dc xs = Future.cong (λ y → dc + y) (simultaneousSwap xs)
+
+-- Selective fine reopening is not equality of the hybrid with
+-- the unrestricted original softmax or base moment kernel.
+-- A declared hybrid readout is invariant under exact PACKET
+-- representation of its selected fine argument, while global
+-- moment state, index and summary are carried independently.
+module HybridFineRead
+  (Index Moment Fine Packet Summary Q O : Set)
+  (encode : Fine → Packet) (decode : Packet → Fine)
+  (decodeEncode : (x : Fine) → decode (encode x) ≡ x)
+  (summary : Fine → Summary)
+  (hybrid : Q → Moment → Fine → O) where
+
+  Original : Set
+  Original = Index × (Moment × Fine)
+
+  Stored : Set
+  Stored = Index × (Moment × (Summary × Packet))
+
+  pack : Original → Stored
+  pack (i , (m , x)) = i , (m , (summary x , encode x))
+
+  reopen : Stored → Original
+  reopen (i , (m , (s , p))) = i , (m , decode p)
+
+  fineBidi : (x : Original) → reopen (pack x) ≡ x
+  fineBidi (i , (m , x)) =
+    Future.cong (λ y → i , (m , y)) (decodeEncode x)
+
+  storedSummary : Stored → Summary
+  storedSummary x = proj₁ (proj₂ (proj₂ x))
+
+  read : Q → Original → O
+  read q (i , (m , x)) = hybrid q m x
+
+  readStored : Q → Stored → O
+  readStored q p = read q (reopen p)
+
+  readSquare : (q : Q) (x : Original) → readStored q (pack x) ≡ read q x
+  readSquare q x = Future.cong (read q) (fineBidi x)
+
+  summarySquare : (x : Original) →
+    storedSummary (pack x) ≡ summary (proj₂ (proj₂ x))
+  summarySquare (i , (m , x)) = refl
+
+  summaryReopen : (x : Original) →
+    summary (proj₂ (proj₂ (reopen (pack x)))) ≡ storedSummary (pack x)
+  summaryReopen (i , (m , x)) = Future.cong summary (decodeEncode x)
+
+-- Exact stored-fine reopening pays the representation square
+-- only for an actually selected index. No assertion that bounded
+-- catalog search sees every relevant historical fibre, that the
+-- convex hybrid equals the unrestricted softmax, or that C2/C3
+-- action on projected features equals semantic action.

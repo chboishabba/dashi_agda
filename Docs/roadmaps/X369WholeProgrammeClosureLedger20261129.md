@@ -1245,3 +1245,44 @@ quality (bounded positive kernel may be too flat), native parity
 and performance, retained moment fine archive with selective
 reopening, variable positional/context policy and long horizon
 training. P0 unchanged, matched controls retained.
+
+
+### CURRENT Dec 1 — integrated moment / fine memory, pre-run closure
+Rechecked Leech PR5 a4741c1, PR4 7a94a79, formal 57d18ef,
+#1560 347b677. Leech 0cb1228: optional registered
+moment_retrieval with bounded recent centroid catalog, independent
+exact fine source activation packets at completed segments,
+original direct softmax over per-query selected fine segments,
+convex blend with global moments. Same hybrid in segmented AR
+training (in-memory), matched dev CE, disk-backed generation
+archive uses existing predictive byte codec and immutable receipt.
+Old archive segments remain reopenable, automatic lookup only
+bounded recent catalog. Not unrestricted softmax or base moment
+equivalence. Leech 6bd0d4b: compact signed2 feature kernel
+2d+1 vs 3d+1; nonnegative sign-separated squared coordinates
+normalized to unit ball, positive DC 1/32 in dot, exact-real
+range [1/32,33/32]. No learned semantic action or quality claim.
+Feature and total count pinned to recurrent state. Hot one-fibre
+native reuse bound per layer, original byte reopen first.
+Leech 774b3a7: tied readout-only differential becomes proposal
+with full source acceptance; recapture stale prefix after accepted
+tied input/output update. Optional preflight forward/cache/memory/
+update cases (one <=9-token fit row, no checkpoint writes);
+prepare flags for policy. Native regressions not run.
+Formal SignedBankKernel simultaneous C2 bank swap involution/
+contraction and DC preservation; HybridFineRead exact packet
+BIDI, selected consumer and summary reopening. Explicit
+premises; not formal proof of concrete floating kernel or
+selection adequacy. Independent exact integer enumeration
+15625 signed squared-triad pairs: nonnegative dot,
+Cauchy square bound, simultaneous C2/C3 preservation, PASS.
+This is a local algebraic fixture, not native or kernel execution.
+Before first native run prefer preflight and matched KV/fibre/
+moment ordinary curves, then hybrid and signed2 ablations;
+preserve P0 without new proof gates. Remaining non-blocking:
+actual lower-rank learned projection only if measured spectrum/
+performance justifies it, learned retrieval beyond bounded
+catalog, long-horizon FP stability, fused native execution,
+memory quality and measured end-to-end resource economics.
+Attribution Kornienko original, MLA/recurrent feature attention
+prior art, DASHI signed/fine and temporal integration.
