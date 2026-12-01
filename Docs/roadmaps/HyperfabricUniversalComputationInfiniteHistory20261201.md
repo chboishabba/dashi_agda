@@ -242,3 +242,56 @@ scripts/check_hyperfabric_balanced_universality_20261201.js and scripts/receipts
 | P1 FRACTRAN/FRACDASH independent universality | Remaining separate cut; reuse existing exponent-vector and first-applicable owners, not necessary for direct completeness |
 
 Do not let Collatz, general decision/certificate search, P vs NP, Sophontic or dialectic acquisition block the P0 universal executor. No theorem here eliminates undecidability, provides a super-Turing oracle, implies a complexity bound, or establishes native deployment performance. All Agda proof bodies remain unverified until the user runs their local pinned kernel. No new production Python semantics, no direct checkout dependency.
+
+## 2026-12-01 — P1 independent FRACTRAN / FRACDASH realization
+
+Scope remains computational universality. No Collatz, P vs NP, general decision or dialectic acquisition work is required here.
+
+Attribution: John H. Conway owns FRACTRAN and its standard ordered integral-product semantics; classical prime-exponent encoding and counter-machine universality are prior mathematics, not DASHI inventions. Andrej Dudenhefner FSCD 2022 owns the cited CM2 presentation. Existing FRACDASH satellite authorship and JMD/meta-introspector source architecture remain separately attributed through their existing ledgers; this is a DASHI application weld under Johl Brown's 2026-12-01 direction, agent-assisted source. No claim of independently reproducing other projects' runtime or editing ESD.
+
+### Rechecked actual donor owners (entry 8c8e9b7c7ad8fdf926816589fbb846a9e2cf7b77)
+
+- VerifiedFractranCrankPipeline 368f6b196fb833a2ca596bf7cc64f43c03c952fe: actual FractionVector lane exponent contract and guarded-update equation. Generic full FractranMachine record not instantiated for arbitrary fractions in this cut.
+- FRACDASHNumericInterpreterTargetExact ce5be069743d681e440c764019b5a003fffde60a: actual ordered first-applicable relation, blocked prefix and receipt.
+- FRACDASHPairedPrimeActivityExact 31071557c42d0b55e821f1e29d273a761d226d9d: exact activity/applicability interface; concrete Nat prime arithmetic remains input.
+- FractranComputationEquivalence e9f8156806f04efe9bde510acbf9b7b46d310348: fixed terminating EV5 machine and conditional representation only; do not make its old finite carrier universal by flag.
+- SignedSSPWeaveInstructionTraceExact 58b1e7fb8d28240b674ffac08f58d8cd0be0ae5b: original weave trace retains prime identity; separate ISA.
+- SignedSSPProofCarryingExponentExact 49369cca6da3db88370080342e6ec3a081beda40: existing certified power-of-two exponent residual and fixed offset macro.
+- PrimorialFactorAddressConcrete b3e1a906df1fa9bba3367e2acd7a8c5341304d5f: actual pow and finite factor chart.
+- CoprimeLayer 2dc83e891b0ad6910b42a6b8330980b56c4874be: tracked-only coprime powers and generic coprimeProductDivides; no proof of arbitrary fresh-prime atlas by finite SSP.
+- Karp21FRACDASHMachineMaxCut20261109.md 94a6c3fda664d3f78a7fa71731fbf400a1c1dc0d: separate finite verifier compilation and cost. Native signed counter owner and direct tape P0 source reused.
+- Targeted source re-audit, not exhaustive branch review.
+
+### New actual construction
+
+HyperfabricFractranCompilerExact:
+* A state stores one active control prime identity (pc, phase) and two native balanced counters as exponents of 2,3. Boundary/first/second phases are distinct. For each instruction, compile two fractions per branch, positive decrement before fallback. No negative zero-test in fraction guard. Every compiled rule changes phase (allCompiledDifferent); a self jump cannot cancel its own control denominator with an injective prime atlas.
+* Global flat ordered fraction scan, actual F.FirstApplicableStep soundness/completeness; scanAt proves agreement with active row, not an alternate scheduler. Two-step macro correctness for every original instruction, arbitrary p and s; CM2 source-step correspondence.
+* Actual Pipeline.FractionVector of each rule; guardedUpdate on all counter/control lanes using native counter arithmetic. One-hot control representation is sparse, finite support; control prime addresses are finite-program labels, not counter values.
+* Actual micro and macro histories on existing inverse-limit substrate; Micro.at at 2n maps exactly to source at n (decodedBoundary, wholeBoundary). BIDI halting and divergence, including micro halt implies source halt without assuming even clock. BIDI terminal boundary output, haltAtBoundary. This does not claim a half-completed macro is a source configuration.
+* Unified.PNFHyperfabric exports pnfFractranCM2Boundary.
+
+HyperfabricFractranIntegerRealizationExact:
+* Actual fraction numerator/denominator emission using prime power product and supplied control-prime atlas; actual Nat divisibility scan using stdlib _∣?_ and quotient. It is literal FRACTRAN, not a float or a custom zero-branch operation.
+* Remaining arithmetic interface PrimeArithmetic is explicitly indexed by compiled rule list: positivity, distinct control, raw injectivity, guard/divisibility BIDI and exact quotient. These must be instantiated from actual pairwise distinct primes and prime-power coprimality, not assumed on arbitrary rules where numerator and denominator may cancel. The general effective prime atlas and arithmetic inhabitant remain source-open.
+* Conditional actual ordered integer scan correctness, all-time history and BIDI halting/divergence and output at a clock, given that interface. Independent JS uses actual generated primes and exact BigInt arithmetic; not an Agda inhabitant of PrimeArithmetic.
+
+### Independent executed differential acceptance
+
+scripts/check_hyperfabric_fractran_universality_20261201.js and scripts/receipts/hyperfabric_fractran_universality_20261201.json.
+
+1000 three-instruction CM2 programmes (inc0/inc1 and dec0/dec1 with four destinations); 126852 macro checks including 26756 bounded history macros and 96 large-counter fixtures. 226376 micro comparisons, 27328 halt checks, 65092 positive decrement branches, 15684 zero fallbacks, 21540 self-jumps, 199048 selected-rule parity checks and exact integer decodes, 832916 prior blocked-fraction checks. Maximum materialized integer bit width 4508. Literal control primes generated by trial division, reducedness checked by gcd. Independent signed-digit arrays and BigInt direct integer FRACTRAN scan compared with source CM2. All executed in connector runtime; no extracted Agda, physical runtime or CI.
+
+### Exact remaining gates
+
+| Gate | Status |
+|---|---|
+| Direct native finite-table Turing simulation (P0) | Source-written, independent acceptance executed in previous cut; kernel pending |
+| Native CM2 (P0) | Source-written, independent acceptance executed; kernel pending |
+| FRACTRAN exponent compiler | Global ordered scan, phase noncancellation, guarded exponent law and BIDI whole microhistory/output source-written; independent numeric tests executed; kernel pending |
+| Literal numeric FRACTRAN universal compiler | Actual emitter/interpreter and conditional history simulation source-written; construct effective fresh prime assignment and instantiate PrimeArithmetic via general coprime prime-power cancellation and uniqueness; no unconditional kernel theorem yet |
+| FRACTRAN full native execution | Implement in production native runtime, explicit rule-selection/blocked prefix trace retention, resource accounting; no performance claim from exact exponent chart |
+| Kernel acceptance | User local pinned Agda, no CI |
+| Unified deployment | Fixed universal program-as-input interpreter optional stronger goal; no dependency on undecidable oracle |
+
+Turing completeness at the model level uses the already-written direct finite conventional tape simulation, not this optional third route's unfinished numeric arithmetic inhabitant. Preserve separation between source-written, independently executed and kernel-accepted results. No new production Python semantics, no direct checkout dependency.
