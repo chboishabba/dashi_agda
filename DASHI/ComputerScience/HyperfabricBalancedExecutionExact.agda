@@ -304,3 +304,26 @@ module Simulation (p : CM.CM2Program) where
   divergeBackward : ∀ {seed} → Native.Diverges (encode seed) → Source.Diverges seed
   divergeBackward {seed} live n with live n
   ... | s , eq = decode s , trans (sym (allTimeDecoded seed n)) (cong (mapMaybe decode) eq)
+
+  SourceReturns : C.Config → C.Config → Set
+  SourceReturns seed final = Σ Nat (λ n →
+    Source.at seed n ≡ just final × CM.cm2Step p final ≡ nothing)
+
+  NativeReturns : Config → Config → Set
+  NativeReturns seed final = Σ Nat (λ n →
+    Native.at seed n ≡ just final × step (cm2Compile p) final ≡ nothing)
+
+  returnsForward : (seed final : C.Config) → SourceReturns seed final →
+    NativeReturns (encode seed) (encode final)
+  returnsForward seed final (n , atFinal , stopped) =
+    n , trans (allTime seed n) (cong (mapMaybe encode) atFinal) ,
+        trans (cm2Correct p final) (cong (mapMaybe encode) stopped)
+
+  returnsBackward : (seed final : C.Config) →
+    NativeReturns (encode seed) (encode final) → SourceReturns seed final
+  returnsBackward seed final (n , atFinal , stopped) =
+    n , trans (sym (allTimeDecoded seed n))
+          (trans (cong (mapMaybe decode) atFinal) (cong just (decodeEncode final))) ,
+        trans (sym (decodeMap (CM.cm2Step p final)))
+          (trans (cong (mapMaybe decode) (sym (cm2Correct p final)))
+                 (cong (mapMaybe decode) stopped))
