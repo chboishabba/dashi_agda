@@ -92,6 +92,7 @@
     "observation_certificate": "scripts/solar_earth_observation_certificate.py",
     "evidence": "Artifacts/smith-filsinger/solar_earth_observational_evidence_20261201.json",
     "three_two_interaction": "scripts/solar_earth_three_two_interaction_exact.py",
-    "three_two_status": "EXACT_ABSTRACT_INTERACTION_AND_FLOQUET_SELECTION_SOURCE_WRITTEN"
+    "three_two_status": "UNBIASED_CONSTITUTIVE_PARITY_OBSTRUCTION_SOURCE_WRITTEN",
+    "resonance_hyperfabric": "scripts/solar_earth_resonance_hyperfabric.py"
   }
 }

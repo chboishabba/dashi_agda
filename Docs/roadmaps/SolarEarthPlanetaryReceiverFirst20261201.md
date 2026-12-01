@@ -160,3 +160,7 @@ See quantitative atlas §11. Exact normalized phase selection, equal C3 cancella
 ### 3:2 actual-donor selection and Hamiltonian discriminator
 
 See quantitative atlas §12 and scripts/solar_earth_three_two_interaction_exact.py. Existing 2:1 fifth-order catalyst is not 3:2; single-carrier-shift linear Floquet classes exclude direct conversion of the other 3:2 carrier. Exact abstract resonant Hamiltonian, mirror/conjugation signed exchange, forced loss ledger and passive witness exclusion written. No physical interaction coefficient, directional flux, restored positive net result or operating design inferred. Source-written only.
+
+### Indexed frequency/phase cube and unbiased constitutive obstruction
+
+See quantitative atlas §13 and scripts/solar_earth_resonance_hyperfabric.py. Reuse #1291 signed source/face residual discipline, not cardinality identification. Actual unbiased native transition parity gives odd fields/even scalar work; primitive 3:2 degree-five work term excluded on analytic zero-field chart. Eight coefficient sectors reconstruct with signed noncommutation residual; actual physical clock and material correspondence separate. Native two-route replay and rational parity identities source-written, no execution/kernel. No physical conversion or intervention parameter inference.
