@@ -65,3 +65,31 @@ R3 Agda semantic ingress: actual analytic substrate and Located attachment, Bish
 
 ## Execution and acceptance
 New code source-written only; run native focused modules plus their complete dependencies locally, no CI requested. For Lean use existing #124 acceptance module with pinned build; for Agda check both changed modules and dependent closure aggregates using repository-sanctioned local wrapper. Keep external RH kernel audit separate. Reconcile any downstream flag assumption rather than change proof status to satisfy it. No new postulates or theorem promotion. Next implementation cuts are B2/B3, Y1/Y2, R1/R2 concurrently; B4/Y3/Y4/R3 remain true mathematical or source-attachment work. No claim that all endpoints are solved.
+
+
+## 1 December — dyadic carry and signed Gaussian normalization
+
+Live heads before cut: YM #1557 3c43be513a5f87a4c1b0e87894c905992ca6f024 (specialist roadmap plus existing E1 real cutoff-tail source; not physical R445 endpoint), BSD #124 9c910e9d1bb811cf109f077a74b8e4e5f8f21c4d, RH #121 8d026b2e8623119d2ccc39d7e9fdaf9a005a6006; rollup f1357983ccbd15383a91babdf24b6e3d09934fff.
+
+- YM #1557 [2d46c86a](https://github.com/chboishabba/dashi_agda/commit/2d46c86a2af6506d5cb7005bdf62601ace34e615) extends the original dyadic bond-slot owner using the native cyclic successor and last-index closure: two phases, Fin.combine agreement, successorEven, successorOdd, secondSlotIsNativeStep, nativeDyadicEndpoint (L=2). Specialist roadmap [17958274](https://github.com/chboishabba/dashi_agda/commit/17958274389e8e33e52e6851b60a1b9a0db1b71b). Source-written pending kernel, not general L, not the historical Q. Next geometric permutation with original product-Haar invariance and recursively transported original marks; historical Q/Jacobian/Equation171, rate and continuum unchanged.
+- BSD #124 [4b0047ea](https://github.com/chboishabba/dashi_lean4/commit/4b0047eae8574a4855f542b3ceb369c067121bbf) extends actual Jacobi arithmetic reconstruction: primary Gaussian sign x+y=1 mod 4 with even y, multiplicative closure, conjugation, negative-sign exclusion, norm multiplicativity, signed Jacobi representative and actual conjugate-pair/singleton weights. New split-only recurrence compiler consumes existing inert theorem. Next prove Gaussian prime-factor fibre bijection for coprime norms and split powers (including units, conjugates, axis singleton and multiplicities); identify total Jacobi sum, not merely individual weights; Jacobi triple product and same-curve analytic attachment remain. Universal arithmetic–analytic rank comparison unchanged.
+- RH #121 unchanged; existing exact isolated native acceptance route and Agda semantic ingress still required. No CI, no new postulates, no PNP changes.
+
+Executed independent finite arithmetic controls locally (Python, not native proof acceptance): 65,792 dyadic phase assertions for sides 1..256, 144 primary signed coordinates r,s in 0..11 and 20,736 ordered product checks for primary closure and norm multiplicativity. All passed. Reproduction:
+```python
+from itertools import product
+for m in range(1,257):
+    for i in range(m):
+        assert (2*i+1)%(2*m)==2*i+1
+        assert (2*i+2)%(2*m)==2*((i+1)%m)
+pts=[]
+for r,s in product(range(12),repeat=2):
+    sign=(-1)**(r+s); x=sign*(2*r+1); y=sign*2*s
+    assert y%2==0 and (x+y)%4==1 and (x-y)%4==1 and (-x-y)%4!=1
+    pts.append((x,y))
+for (x,y),(u,v) in product(pts,repeat=2):
+    a,b=x*u-y*v,x*v+y*u
+    assert b%2==0 and (a+b)%4==1
+    assert a*a+b*b==(x*x+y*y)*(u*u+v*v)
+```
+Agda/Lean/Lake not present locally. The finite controls do not validate Agda dependent elaboration or Lean tactics. Existing original authorities not promoted. No exhaustive all-PR audit in this cut.
