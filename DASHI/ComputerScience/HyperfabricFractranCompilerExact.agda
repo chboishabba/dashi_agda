@@ -289,3 +289,212 @@ cm2MacroCorrect : (p : CM.CM2Program) (s : C.Config) →
   two (CM.compile p) (encode s) ≡ E.mapMaybe encode (CM.cm2Step p s)
 cm2MacroCorrect p s = trans (macroCorrect (CM.compile p) s)
   (cong (E.mapMaybe encode) (CM.referenceCorrect p s))
+
+
+------------------------------------------------------------------------
+-- Explicit exponent-vector view of the very same fractions.
+------------------------------------------------------------------------
+
+data Lane : Set where
+  primeA primeB : Lane
+  controlPrime : Nat → Phase → Lane
+
+bit : Bool → Nat
+bit false = zero
+bit true = 1
+
+controlExponent : Nat → Phase → Nat → Phase → Nat
+controlExponent q ph k kh = bit (and (natEq q k) (phaseEq ph kh))
+
+exponent : State → Lane → Nat
+exponent s primeA = B.decode (a s)
+exponent s primeB = B.decode (b s)
+exponent s (controlPrime q ph) = controlExponent (pc s) (phase s) q ph
+
+growACount : Effect → Nat
+growACount growA = 1
+growACount _ = zero
+
+growBCount : Effect → Nat
+growBCount growB = 1
+growBCount _ = zero
+
+takeACount : Effect → Nat
+takeACount takeA = 1
+takeACount _ = zero
+
+takeBCount : Effect → Nat
+takeBCount takeB = 1
+takeBCount _ = zero
+
+numerator : Rule → Lane → Nat
+numerator r primeA = growACount (effect r)
+numerator r primeB = growBCount (effect r)
+numerator r (controlPrime q ph) =
+  controlExponent (targetPC r) (targetPhase r) q ph
+
+denominator : Rule → Lane → Nat
+denominator r primeA = takeACount (effect r)
+denominator r primeB = takeBCount (effect r)
+denominator r (controlPrime q ph) =
+  controlExponent (sourcePC r) (sourcePhase r) q ph
+
+fractionVector : Rule → Pipeline.FractionVector Lane
+fractionVector r = record { numerator = numerator r ; denominator = denominator r }
+
+andLeft : ∀ {x y} → and x y ≡ true → x ≡ true
+andLeft {false} ()
+andLeft {true} eq = refl
+
+andRight : ∀ {x y} → and x y ≡ true → y ≡ true
+andRight {false} ()
+andRight {true} eq = eq
+
+natSound : ∀ {x y} → natEq x y ≡ true → x ≡ y
+natSound {zero} {zero} eq = refl
+natSound {zero} {suc y} ()
+natSound {suc x} {zero} ()
+natSound {suc x} {suc y} eq = cong suc (natSound eq)
+
+phaseSound : ∀ {x y} → phaseEq x y ≡ true → x ≡ y
+phaseSound {boundary} {boundary} eq = refl
+phaseSound {boundary} {first} ()
+phaseSound {boundary} {second} ()
+phaseSound {first} {boundary} ()
+phaseSound {first} {first} eq = refl
+phaseSound {first} {second} ()
+phaseSound {second} {boundary} ()
+phaseSound {second} {first} ()
+phaseSound {second} {second} eq = refl
+
+sourcePCExact : (s : State) (r : Rule) → Applies s r → pc s ≡ sourcePC r
+sourcePCExact s r yes = natSound (andLeft {natEq (pc s) (sourcePC r)} {and (phaseEq (phase s) (sourcePhase r)) (guard (effect r) s)} yes)
+
+sourcePhaseExact : (s : State) (r : Rule) → Applies s r → phase s ≡ sourcePhase r
+sourcePhaseExact s r yes = phaseSound
+  (andLeft {phaseEq (phase s) (sourcePhase r)} {guard (effect r) s}
+    (andRight {natEq (pc s) (sourcePC r)} {and (phaseEq (phase s) (sourcePhase r)) (guard (effect r) s)} yes))
+
+guardExact : (s : State) (r : Rule) → Applies s r → guard (effect r) s ≡ true
+guardExact s r yes =
+  andRight {phaseEq (phase s) (sourcePhase r)} {guard (effect r) s}
+    (andRight {natEq (pc s) (sourcePC r)} {and (phaseEq (phase s) (sourcePhase r)) (guard (effect r) s)} yes)
+
+-- Counter exponent conservation is exactly the donor guarded-update law.
+balanceA : (e : Effect) (s : State) → guard e s ≡ true →
+  B.decode (updateA e (a s)) + takeACount e ≡ B.decode (a s) + growACount e
+balanceA keep s yes = refl
+balanceA growA s yes rewrite B.decodeInc (a s) | +-identityʳ (suc (B.decode (a s))) | +-suc (B.decode (a s)) zero | +-identityʳ (B.decode (a s)) = refl
+balanceA growB s yes = refl
+balanceA takeA (state q ph B.empty y) ()
+balanceA takeA (state q ph (B.positive x) y) yes
+  rewrite B.decodePredP x | +-suc (B.rankP x) zero | +-identityʳ (B.rankP x) = refl
+balanceA takeB s yes = refl
+
+balanceB : (e : Effect) (s : State) → guard e s ≡ true →
+  B.decode (updateB e (b s)) + takeBCount e ≡ B.decode (b s) + growBCount e
+balanceB keep s yes = refl
+balanceB growA s yes = refl
+balanceB growB s yes rewrite B.decodeInc (b s) | +-identityʳ (suc (B.decode (b s))) | +-suc (B.decode (b s)) zero | +-identityʳ (B.decode (b s)) = refl
+balanceB takeA s yes = refl
+balanceB takeB (state q ph x B.empty) ()
+balanceB takeB (state q ph x (B.positive y)) yes
+  rewrite B.decodePredP y | +-suc (B.rankP y) zero | +-identityʳ (B.rankP y) = refl
+
+guardedUpdate : (s : State) (r : Rule) → Applies s r → (l : Lane) →
+  exponent (apply s r) l + denominator r l ≡ exponent s l + numerator r l
+guardedUpdate s r yes primeA = balanceA (effect r) s (guardExact s r yes)
+guardedUpdate s r yes primeB = balanceB (effect r) s (guardExact s r yes)
+guardedUpdate s r yes (controlPrime q ph)
+  rewrite sourcePCExact s r yes | sourcePhaseExact s r yes =
+  +-comm (numerator r (controlPrime q ph)) (denominator r (controlPrime q ph))
+
+------------------------------------------------------------------------
+-- Whole microhistory and exact macro-boundary decoding.
+------------------------------------------------------------------------
+
+module Simulation (p : CM.CM2Program) where
+  module Source = C.Partial C.Config (CM.cm2Step p)
+  module Micro = C.Partial State (step (CM.compile p))
+  module Macro = C.Partial State (two (CM.compile p))
+
+  liftCorrect : (s : Maybe C.Config) →
+    Macro.liftStep (E.mapMaybe encode s) ≡ E.mapMaybe encode (Source.liftStep s)
+  liftCorrect nothing = refl
+  liftCorrect (just s) = cm2MacroCorrect p s
+
+  allTime : (s : C.Config) (n : Nat) →
+    Macro.at (encode s) n ≡ E.mapMaybe encode (Source.at s n)
+  allTime s zero = refl
+  allTime s (suc n) =
+    trans (cong Macro.liftStep (allTime s n)) (liftCorrect (Source.at s n))
+
+  double : Nat → Nat
+  double zero = zero
+  double (suc n) = suc (suc (double n))
+
+  doubleLift : (s : Maybe State) →
+    Micro.liftStep (Micro.liftStep s) ≡ Macro.liftStep s
+  doubleLift nothing = refl
+  doubleLift (just s) with step (CM.compile p) s
+  ... | nothing = refl
+  ... | just t = refl
+
+  atEven : (s : State) (n : Nat) → Micro.at s (double n) ≡ Macro.at s n
+  atEven s zero = refl
+  atEven s (suc n) =
+    trans (cong (λ v → Micro.liftStep (Micro.liftStep v)) (atEven s n))
+          (doubleLift (Macro.at s n))
+
+  microBoundary : (s : C.Config) (n : Nat) →
+    Micro.at (encode s) (double n) ≡ E.mapMaybe encode (Source.at s n)
+  microBoundary s n = trans (atEven (encode s) n) (allTime s n)
+
+  wholeBoundary : (s : C.Config) (n : Nat) →
+    Micro.H.pointAt (Micro.whole (encode s)) (double n) ≡ E.mapMaybe encode (Source.at s n)
+  wholeBoundary s n = trans (Micro.encloseAt (encode s) (double n)) (microBoundary s n)
+
+  decodeMaybe : Maybe State → Maybe C.Config
+  decodeMaybe nothing = nothing
+  decodeMaybe (just s) = decode s
+
+  decodeMap : (s : Maybe C.Config) → decodeMaybe (E.mapMaybe encode s) ≡ s
+  decodeMap nothing = refl
+  decodeMap (just s) = decodeEncode s
+
+  decodedBoundary : (s : C.Config) (n : Nat) →
+    decodeMaybe (Micro.at (encode s) (double n)) ≡ Source.at s n
+  decodedBoundary s n = trans (cong decodeMaybe (microBoundary s n)) (decodeMap (Source.at s n))
+
+  sourceHaltToMicro : ∀ {s} → Source.Halts s → Micro.Halts (encode s)
+  sourceHaltToMicro {s} (n , eq) =
+    double n , trans (microBoundary s n) (cong (E.mapMaybe encode) eq)
+
+  -- If a microhistory is halted it stays halted at every later step.
+  nextNothing : (s : State) (n : Nat) →
+    Micro.at s n ≡ nothing → Micro.at s (suc n) ≡ nothing
+  nextNothing s n eq = cong Micro.liftStep eq
+
+  extendNothing : (s : State) (k extra : Nat) →
+    Micro.at s k ≡ nothing → Micro.at s (k + extra) ≡ nothing
+  extendNothing s k zero halted rewrite +-identityʳ k = halted
+  extendNothing s k (suc extra) halted rewrite +-suc k extra =
+    nextNothing s (k + extra) (extendNothing s k extra halted)
+
+  doubleIsSum : (n : Nat) → double n ≡ n + n
+  doubleIsSum zero = refl
+  doubleIsSum (suc n) rewrite +-suc n n | doubleIsSum n = refl
+
+  microHaltToSource : ∀ {s} → Micro.Halts (encode s) → Source.Halts s
+  microHaltToSource {s} (n , eq) =
+    n , trans (sym (decodedBoundary s n))
+      (cong decodeMaybe (trans (cong (Micro.at (encode s)) (doubleIsSum n))
+        (extendNothing (encode s) n n eq)))
+
+  sourceDivergesToMicro : ∀ {s} → Source.Diverges s → Micro.Diverges (encode s)
+  sourceDivergesToMicro live =
+    Micro.noHaltImpliesDivergence (λ halted → Source.divergenceExcludesHalt live (microHaltToSource halted))
+
+  microDivergesToSource : ∀ {s} → Micro.Diverges (encode s) → Source.Diverges s
+  microDivergesToSource live =
+    Source.noHaltImpliesDivergence (λ halted → Micro.divergenceExcludesHalt live (sourceHaltToMicro halted))
