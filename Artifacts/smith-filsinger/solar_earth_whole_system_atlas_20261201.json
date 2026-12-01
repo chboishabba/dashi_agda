@@ -1,5 +1,5 @@
 {
-  "status": "QUANTITATIVE_FEASIBILITY_ATLAS_RECEIPT_ARITHMETIC",
+  "status": "COMMON_EXTERIOR_ABSTRACT_COMPARISON_AND_IDENTIFIABILITY_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "source-grounded quantitative diagnostics and conditional loaded inverse; physical same-source actuator and extraction comparison not identified",
+    "scope": "abstract exact same-exterior work forms, covariance and passive dominance; source-grounded atlas sensitivity only; physical joint state, cost and return not identified",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
@@ -87,6 +87,7 @@
     "mhd_cells": "scripts/solar_earth_mhd_conservative_cells.py",
     "quantitative_atlas": "Docs/roadmaps/SolarEarthQuantitativeFeasibilityAtlas20261201.md",
     "quantitative_receipt": "Artifacts/smith-filsinger/solar_earth_quantitative_feasibility_atlas_20261201.json",
-    "quantitative_consumer": "scripts/solar_earth_quantitative_feasibility_atlas.py"
+    "quantitative_consumer": "scripts/solar_earth_quantitative_feasibility_atlas.py",
+    "common_source_comparison": "scripts/solar_earth_common_source_comparison.py"
   }
 }
