@@ -145,3 +145,7 @@ Acceptance: source-written and finite differential execution separated; user/loc
 
 ## Structured control update
 The additional controls admit sparse frame encoding on larger finite index spaces, including an actual eight-cell binary tape. These are shallow positive paths, not representative worst-case search. The full baseline no longer performs ancestry rescans; packed modes pay reconstruction scans. Keep sparse delta as an adaptive mode, not a default universal compression claim. The dense 24-bit residual requires raw fallback. Complete configuration width and actual branch search depth must vary independently in the next scaling campaign.
+
+
+## Second cut: continuation rather than stack compression
+See [HyperfabricContinuationDeterminisation20261202.md](HyperfabricContinuationDeterminisation20261202.md). Original Chomsky/NFA/LBA/Kuroda endpoint retained. Branching quotient and weaker target-only ranked decision source implemented, streaming finite verification exercised. Acquisition and physical bit-space proof remain open.

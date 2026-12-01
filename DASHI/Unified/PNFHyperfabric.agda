@@ -202,3 +202,6 @@ import DASHI.Arithmetic.GoldbachPrimeSupportCapacityExact as GoldbachCapacity
 
 module PNFGoldbachCapacity where
   open GoldbachCapacity public
+
+import DASHI.ComputerScience.HyperfabricContinuationDecisionExact as ContinuationDecision
+module PNFContinuationDecision = ContinuationDecision
