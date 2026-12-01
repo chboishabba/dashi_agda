@@ -196,3 +196,7 @@ See atlas §20 and scripts/solar_earth_event_observation_join.py. Official OMNI/
 ### Physical boundary decision and unresolved observational upper
 
 See quantitative atlas §21 and Artifacts/smith-filsinger/solar_earth_physical_boundary_decision_20261201.json. Actual archive attempts blocked. Original published 7.7 GJ local reconstructed heating versus 12.4 TJ regional extrapolation retained. Existing joint feasibility gate adds exact conditional energy-only upper and reverse source requirement, explicitly refuses missing uppers and inconsistent premises. No physically identified numerical useful-work upper or positive witness, no new fixture family, no new execution. Passive terminal observation and signed spatial boundary remain the controlling P0 gaps.
+
+### Passive field validation independent of December event
+
+Atlas §22 records published simultaneous electric/magnetic measurements (Hartinger et al. 2020) and independent BGS five-component storm dataset (Simpson/Bahr). Natural ground response is directly observed, but signed boundary work and independently measured useful terminal work remain unidentified. No raw retrieval or new fixture; preserve separate events and original source attribution.

@@ -1,5 +1,5 @@
 {
-  "status": "PHYSICAL_BOUNDARY_UPPER_UNIDENTIFIED_ARCHIVE_ACCESS_BLOCKED",
+  "status": "PASSIVE_NATURAL_GROUND_FIELD_RESPONSE_OBSERVED_TERMINAL_BOUND_UNIDENTIFIED",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "actual publication energy-scale separation and conditional boundary work envelope; no new raw replay or physical loaded useful-work bound",
+    "scope": "Independent published simultaneous natural E/B observations recovered; no signed boundary integral or terminal work identified; physical source and material correspondence remains unjoined",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",

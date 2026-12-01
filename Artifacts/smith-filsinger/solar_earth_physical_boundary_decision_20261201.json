@@ -59,5 +59,67 @@
     "scope": "public annual measured GIC archive includes 2017; exact event samples not retrieved, missing/quality cautions from provider, current alone not terminal work; separate location and boundary; no infrastructure design or operation inferred"
   },
   "physical_admission": false,
-  "execution": "publication and archive access checked; arithmetic on rounded source values; no new raw replay or local solver/kernel/CI; existing fixture family extended only"
+  "execution": "publication and archive access checked; arithmetic on rounded source values; no new raw replay or local solver/kernel/CI; existing fixture family extended only; Hartinger and Simpson/Bahr publications and catalogue inspected in later cut, no new raw bytes",
+  "independent_passive_field_observations": {
+    "status": "PUBLISHED_SIMULTANEOUS_PASSIVE_FIELD_OBSERVATIONS",
+    "source": {
+      "authors": "Hartinger, Shih, Lucas, Murphy, Kelbert, Baker, Rigler, Bedrosian (2020)",
+      "doi": "10.1029/2020GL089441",
+      "url": "https://pubs.usgs.gov/publication/70215191",
+      "sections": "2 and 3, Figures 3 and 4",
+      "scope": "Reported direct measured ULF perturbation amplitudes, not reprocessed original arrays or statistical confidence bounds"
+    },
+    "cases": [
+      {
+        "date": "2011-10-24",
+        "reported_period_s_approx": 120,
+        "electric_amplitude_V_per_km": [
+          0.3,
+          0.4
+        ],
+        "electric_component": "north-south",
+        "magnetic_amplitude_nT": [
+          10,
+          15
+        ]
+      },
+      {
+        "date": "2012-07-15",
+        "reported_period_s_approx": 300,
+        "electric_amplitude_V_per_km": [
+          0.5,
+          1
+        ],
+        "magnetic_amplitude_nT_approx": 100
+      }
+    ],
+    "coordinated_case": {
+      "date": "2014-09-25",
+      "wave": "plasmaspheric virtual resonance",
+      "observations": "satellite, radar and ground; ten EMScope stations with direct simultaneous horizontal E and B; 1 s cadence; measured/modelled E kept separate",
+      "scope": "independent observational transport evidence, not December 2017 or loaded test"
+    },
+    "independent_data": {
+      "authors": "Simpson and Bahr",
+      "paper_doi": "10.1029/2019SW002432",
+      "dataset_doi": "10.5285/59d3c54d-8179-4904-8ee7-1a81564ed893",
+      "event": "2017-09-08",
+      "channels": [
+        "Hx",
+        "Hy",
+        "Hz",
+        "Ex",
+        "Ey"
+      ],
+      "site_count": 7,
+      "archive_status": "catalogue verified; DOI target inaccessible via web; catalogue Data link resolves to search interface, not bytes; no raw retrieval"
+    },
+    "followup": {
+      "doi": "10.1029/2024SW004046",
+      "scope": "Independent 2011-10-25 coordinated natural event, simultaneous multi-scale E/B perturbations; not the 2011-10-24 Hartinger event"
+    },
+    "measurement_limit": "Perturbation amplitudes alone do not identify signed normal E cross H, time-average work, background terms, aperture integral or terminal power. No physical source upper inferred. Existing joint gate unchanged; no operation, site selection or hardware prescription.",
+    "raw_replay": false,
+    "physical_admission": false
+  }
 }
