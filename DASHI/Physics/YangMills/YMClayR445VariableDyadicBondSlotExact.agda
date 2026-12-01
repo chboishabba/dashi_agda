@@ -23,6 +23,7 @@ import DASHI.Physics.YangMills.YMClayNativeCyclicFinIsoSafeExact as Iso
 import DASHI.Physics.YangMills.BalabanClayT2PeriodicAdjacencyBFSExact as Adj
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicCoordinateClosureExact as Closure
 import Data.Vec.Base as Vec
+import DASHI.Physics.YangMills.YMClayNativeC3AdjacentSortProgramExact as Sort
 
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as T
 import DASHI.Physics.YangMills.P06FaceCubeTorusGeometry as Cube
@@ -490,3 +491,117 @@ nativeDyadicEndpoint group (T.pair (T.pair a b) (T.pair c d)) (T.sucᵢ (T.suc�
         | evenCombine (Adj.cyclicSuccessor d)
         | successorEven d
         | successorOdd d = refl
+
+------------------------------------------------------------------------
+-- Full arbitrary-size physical reindex. The generic membership-certified
+-- native adjacent program, existing universal map law and existing
+-- weighted integral congruence are the only ingredients.
+------------------------------------------------------------------------
+
+mapCast : ∀ {A B : Set} {n m} (eq : n ≡ m) (f : A → B)
+    (v : Vec.Vec A n) →
+  Vec.map f (subst (Vec.Vec A) eq v) ≡
+  subst (Vec.Vec B) eq (Vec.map f v)
+mapCast refl f v = refl
+
+module PhysicalPermutation (M : Nat) where
+  open Geometry M
+
+  Count : Nat
+  Count = Codec.originalPositiveBondCount (M * 2)
+
+  canonicalLabels : Vec.Vec FineBond Count
+  canonicalLabels = Codec.encodeOriginalBonds (M * 2) (λ b → b)
+
+  canonicalListExact :
+    Sort.labelsOf canonicalLabels ≡ T.elements (Codec.originalPositiveBondFinite (M * 2))
+  canonicalListExact =
+    Sort.labelsOfListValues (T.elements (Codec.originalPositiveBondFinite (M * 2)))
+
+  targetListExact : Sort.labelsOf targetVector ≡ targetLabels
+  targetListExact = trans
+    (Sort.labelsOfCast targetCount (Codec.encodeField targetFinite (λ b → b)))
+    (Sort.labelsOfListValues targetLabels)
+
+  targetVectorDistinct : Unique.DuplicateFree (Sort.labelsOf targetVector)
+  targetVectorDistinct = subst Unique.DuplicateFree (sym targetListExact) targetDistinct
+
+  targetInCanonical : ∀ {b} → b T.∈ Sort.labelsOf targetVector →
+    b T.∈ Sort.labelsOf canonicalLabels
+  targetInCanonical {b} member =
+    subst (λ labels → b T.∈ labels) (sym canonicalListExact)
+      (T.complete (Codec.originalPositiveBondFinite (M * 2)) b)
+
+  certificate : Sort.CertifiedReordering canonicalLabels targetVector
+  certificate = Sort.certifiedReorder targetVector canonicalLabels
+    targetVectorDistinct targetInCanonical
+
+  physicalProgram : Haar.LinkPermutation Count
+  physicalProgram = Sort.reorderProgram certificate
+
+  sortedVector : ∀ {A : Set} → Vec.Vec A Count → Vec.Vec A Count
+  sortedVector {A} v = subst (Vec.Vec A) targetCount (toPairSpectator v)
+
+  unsortedVector : ∀ {A : Set} → Vec.Vec A Count → Vec.Vec A Count
+  unsortedVector {A} v = toCanonical (subst (Vec.Vec A) (sym targetCount) v)
+
+  sortedRoundTrip : ∀ {A : Set} (v : Vec.Vec A Count) →
+    unsortedVector (sortedVector v) ≡ v
+  sortedRoundTrip v =
+    trans (cong toCanonical (Actual.unsubstThenSubst targetCount (toPairSpectator v)))
+      (canonicalRoundTrip v)
+
+  unsortedRoundTrip : ∀ {A : Set} (v : Vec.Vec A Count) →
+    sortedVector (unsortedVector v) ≡ v
+  unsortedRoundTrip {A} v =
+    trans (cong (subst (Vec.Vec A) targetCount)
+      (pairSpectatorRoundTrip (subst (Vec.Vec A) (sym targetCount) v)))
+      (Actual.substThenUnsubst targetCount v)
+
+  reconstructCanonical : ∀ {A : Set} (v : Vec.Vec A Count) →
+    Vec.map (Codec.decodeOriginalBonds (M * 2) v) canonicalLabels ≡ v
+  reconstructCanonical v = trans
+    (Single.mapListValues (T.elements (Codec.originalPositiveBondFinite (M * 2)))
+      (Codec.decodeOriginalBonds (M * 2) v) (λ b → b))
+    (Codec.originalBondsEncodeDecodeExactly (M * 2) v)
+
+  reconstructSorted : ∀ {A : Set} (v : Vec.Vec A Count) →
+    Vec.map (Codec.decodeOriginalBonds (M * 2) v) targetVector ≡ sortedVector v
+  reconstructSorted {A} v = trans
+    (mapCast targetCount (Codec.decodeOriginalBonds (M * 2) v)
+      (Codec.encodeField targetFinite (λ b → b)))
+    (cong (subst (Vec.Vec A) targetCount)
+      (Single.mapListValues targetLabels (Codec.decodeOriginalBonds (M * 2) v) (λ b → b)))
+
+  physicalProgramActs : ∀ {A : Set} (v : Vec.Vec A Count) →
+    Haar.permuteLinks physicalProgram v ≡ sortedVector v
+  physicalProgramActs v = trans
+    (cong (Haar.permuteLinks physicalProgram) (sym (reconstructCanonical v)))
+    (trans
+      (sym (Single.permuteLinksMap (Codec.decodeOriginalBonds (M * 2) v)
+        physicalProgram canonicalLabels))
+      (trans
+        (cong (Vec.map (Codec.decodeOriginalBonds (M * 2) v)) (Sort.reorderExact certificate))
+        (reconstructSorted v)))
+
+  -- Arbitrary original interacting or marked integrand: no independence
+  -- of Gibbs links, no cancellation of a spectator, no new Haar law.
+  physicallySortedWeight : ∀ {A : Set} →
+    (Vec.Vec A Count → ℝ) → Vec.Vec A Count → ℝ
+  physicallySortedWeight weight sorted = weight (unsortedVector sorted)
+
+  sortedWeightRecovers : ∀ {A : Set} (weight : Vec.Vec A Count → ℝ) v →
+    physicallySortedWeight weight (Haar.permuteLinks physicalProgram v) ≡ weight v
+  sortedWeightRecovers weight v =
+    cong weight (trans (cong unsortedVector (physicalProgramActs v)) (sortedRoundTrip v))
+
+  physicalWeightedHaarReindex : ∀ {A : Set}
+    (source : Haar.OneLinkProductHaar A) (weight : Vec.Vec A Count → ℝ) →
+    Haar.productIntegral source weight ≡
+    Haar.productIntegral source (physicallySortedWeight weight)
+  physicalWeightedHaarReindex source weight =
+    trans
+      (Reindex.productIntegralCongruent source weight
+        (λ v → physicallySortedWeight weight (Haar.permuteLinks physicalProgram v))
+        (λ v → sym (sortedWeightRecovers weight v)))
+      (Haar.productHaarPermutationInvariant source physicalProgram (physicallySortedWeight weight))
