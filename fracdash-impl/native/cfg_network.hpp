@@ -118,5 +118,14 @@ public:
         return seed==endpoint && ended==stopped;
     }
     bool verify() const {return reopen(engine_.program(),seed_,ordinals_,current_,stopped_);}
+    const Program& program() const {return engine_.program();}
+    const State& seed() const {return seed_;}
+    static CompactHistory restore(Program p,State seed,std::vector<std::size_t> ordinals,
+                                  State endpoint,bool stopped) {
+        if(!reopen(p,seed,ordinals,endpoint,stopped)) throw std::invalid_argument("invalid compact history");
+        CompactHistory h(std::move(p),std::move(seed));
+        h.ordinals_=std::move(ordinals);h.current_=std::move(endpoint);h.stopped_=stopped;
+        return h;
+    }
 };
 } // namespace dashi::fractran::cfg
