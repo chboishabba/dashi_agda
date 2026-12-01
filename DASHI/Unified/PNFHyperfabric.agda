@@ -172,3 +172,8 @@ import DASHI.ComputerScience.HyperfabricCryptidsArithmeticExact as CryptidsArith
 
 module PNFCryptidsArithmetic where
   open CryptidsArithmetic public
+
+import DASHI.ComputerScience.HyperfabricCryptidsRangeCertificateExact as CryptidsRange
+
+module PNFCryptidsRange where
+  open CryptidsRange public

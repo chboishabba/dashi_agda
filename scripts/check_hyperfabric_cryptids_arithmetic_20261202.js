@@ -82,5 +82,5 @@ function verify(){
  const large=[21845,65536,1000000].map(n=>{const v=rh(n,s);return {n,verdict:v.verdict,precision:v.precision,axes:v.axes,stats:v.stats};});
  return {gold,reflection,rhChecks,guards,intervals,axes,capChecks,unresolved,signControls:controls.length,overlap,intervalChecks,overlapChecks,large};
 }
-if(typeof module!=="undefined")module.exports={sieve,goldbach,quarter,exponent,factors,signedFactors,compareSigned,rh,reference,verify};
+if(typeof module!=="undefined")module.exports={sieve,goldbach,quarter,exponent,factors,signedFactors,compareSigned,rh,reference,verify,bits,trim,mul,power,cmp};
 if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(verify(),null,2));
