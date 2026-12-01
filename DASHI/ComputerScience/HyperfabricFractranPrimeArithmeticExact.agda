@@ -21,6 +21,8 @@ import DASHI.ComputerScience.HyperfabricFractranCompilerExact as F
 import DASHI.ComputerScience.HyperfabricFractranIntegerRealizationExact as I
 import DASHI.ComputerScience.HyperfabricBalancedCounterExact as B
 import DASHI.ComputerScience.HyperfabricUniversalHistoryExact as C
+import DASHI.ComputerScience.HyperfabricCM2UniversalityAdapterExact as CM
+import DASHI.ComputerScience.HyperfabricBalancedExecutionExact as E
 import DASHI.Foundations.PrimorialFactorAddressConcrete as Pow
 
 module ForAtlas (atlas : A.CertifiedControlAtlas) where
@@ -283,6 +285,71 @@ module ForAtlas (atlas : A.CertifiedControlAtlas) where
 
   module Whole (p : C.Program) = N.Whole p (canonicalPrimeArithmetic p)
 
+
+
+  -- Compose the concrete integer interpreter with the actual CM2
+  -- compiler at the microclock 2n. No additional arithmetic premise.
+  module CM2 (p : CM.CM2Program) where
+    module S = F.Simulation p
+    module W = Whole (CM.compile p)
+
+    rawEncode : C.Config → Nat
+    rawEncode s = N.raw (F.encode s)
+
+    mapCompose : (s : Maybe C.Config) →
+      E.mapMaybe N.raw (E.mapMaybe F.encode s) ≡ E.mapMaybe rawEncode s
+    mapCompose nothing = refl
+    mapCompose (just s) = refl
+
+    boundary : (s : C.Config) (n : Nat) →
+      W.Integer.at (rawEncode s) (S.double n) ≡ E.mapMaybe rawEncode (S.Source.at s n)
+    boundary s n =
+      trans (W.allTime (F.encode s) (S.double n))
+        (trans (cong (E.mapMaybe N.raw) (S.microBoundary s n))
+               (mapCompose (S.Source.at s n)))
+
+    wholeBoundary : (s : C.Config) (n : Nat) →
+      W.Integer.H.pointAt (W.Integer.whole (rawEncode s)) (S.double n) ≡
+      E.mapMaybe rawEncode (S.Source.at s n)
+    wholeBoundary s n =
+      trans (W.Integer.encloseAt (rawEncode s) (S.double n)) (boundary s n)
+
+    haltsForward : ∀ {s} → S.Source.Halts s → W.Integer.Halts (rawEncode s)
+    haltsForward {s} h = W.haltForward {s = F.encode s} (S.sourceHaltToMicro {s} h)
+
+    haltsBackward : ∀ {s} → W.Integer.Halts (rawEncode s) → S.Source.Halts s
+    haltsBackward {s} h = S.microHaltToSource {s} (W.haltBackward {s = F.encode s} h)
+
+    divergesForward : ∀ {s} → S.Source.Diverges s → W.Integer.Diverges (rawEncode s)
+    divergesForward {s} h =
+      W.divergesForward {s = F.encode s} (S.sourceDivergesToMicro {s} h)
+
+    divergesBackward : ∀ {s} → W.Integer.Diverges (rawEncode s) → S.Source.Diverges s
+    divergesBackward {s} h =
+      S.microDivergesToSource {s} (W.divergesBackward {s = F.encode s} h)
+
+    outputAtForward : (s t : C.Config) (n : Nat) →
+      S.Source.at s n ≡ just t →
+      W.Integer.at (rawEncode s) (S.double n) ≡ just (rawEncode t)
+    outputAtForward s t n eq = trans (boundary s n) (cong (E.mapMaybe rawEncode) eq)
+
+    rawEncodeInjective : (s t : C.Config) → rawEncode s ≡ rawEncode t → s ≡ t
+    rawEncodeInjective s t eq =
+      F.justInjective
+        (trans (sym (F.decodeEncode s))
+          (trans (cong F.decode (stateInjective (F.encode s) (F.encode t) eq))
+                 (F.decodeEncode t)))
+
+    mapReflect : (m : Maybe C.Config) (t : C.Config) →
+      E.mapMaybe rawEncode m ≡ just (rawEncode t) → m ≡ just t
+    mapReflect nothing t ()
+    mapReflect (just s) t eq = cong just (rawEncodeInjective s t (F.justInjective eq))
+
+    outputAtBackward : (s t : C.Config) (n : Nat) →
+      W.Integer.at (rawEncode s) (S.double n) ≡ just (rawEncode t) →
+      S.Source.at s n ≡ just t
+    outputAtBackward s t n eq = mapReflect (S.Source.at s n) t
+      (trans (sym (boundary s n)) eq)
 
 module Canonical = ForAtlas A.canonicalControlAtlas
 open Canonical public
