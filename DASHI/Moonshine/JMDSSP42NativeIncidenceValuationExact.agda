@@ -20,6 +20,8 @@ open import Data.Empty using (⊥)
 open import Data.Product using (_×_; _,_; Σ)
 open import Data.Sum using (_⊎_; inj₁; inj₂)
 open import Data.Fin using (Fin)
+open import Data.Nat using (_%_)
+import DASHI.Physics.Closure.SupersingularPrimeLaneBridge as P2
 import DASHI.Foundations.SSPTritCarrier as T
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as G
 import DASHI.Biology.Physical.BiologicalFullCubeIncidenceExact as I
@@ -75,7 +77,7 @@ decodeEncode (inj₂ G.xPositiveFace) = refl
 decodeEncode (inj₂ G.yNegativeFace) = refl
 decodeEncode (inj₂ G.yPositiveFace) = refl
 decodeEncode (inj₂ G.zNegativeFace) = refl
-decodeEncode (inj₂ G.zNegativeFace) = refl
+decodeEncode (inj₂ G.zPositiveFace) = refl
 
 encodeDecode : (x : Chart) → encode (decode x) ≡ x
 encodeDecode (T.sspNegOne , inj₁ (a , (b , z))) = refl
@@ -252,3 +254,79 @@ monsterCount = Monster.fibreInterferenceTotalIs196884
 
 attributionShape : Attribution.RequiredAttributionShape
 attributionShape = Attribution.requiredAttributionShape Attribution.internalDerivedTheorem
+
+-- A direct native geometric action, not merely a permutation of labels.
+rotatePoint : G.Ternary27Point → G.Ternary27Point
+rotatePoint (G.ternary27Point x y z) = G.ternary27Point z x y
+
+rotateBond : I.PositiveBond → I.PositiveBond
+rotateBond (I.xBond s y z) = I.yBond z s y
+rotateBond (I.yBond x s z) = I.zBond z x s
+rotateBond (I.zBond x y s) = I.xBond s x y
+
+bondStartCommutes : (e : I.PositiveBond) →
+  I.bondStart (rotateBond e) ≡ rotatePoint (I.bondStart e)
+bondStartCommutes (I.xBond s y z) = refl
+bondStartCommutes (I.yBond x s z) = refl
+bondStartCommutes (I.zBond x y s) = refl
+
+bondEndCommutes : (e : I.PositiveBond) →
+  I.bondEnd (rotateBond e) ≡ rotatePoint (I.bondEnd e)
+bondEndCommutes (I.xBond s y z) = refl
+bondEndCommutes (I.yBond x s z) = refl
+bondEndCommutes (I.zBond x y s) = refl
+
+rotateSquare : I.ElementarySquare → I.ElementarySquare
+rotateSquare (I.xySquare a b z) = I.yzSquare z a b
+rotateSquare (I.yzSquare x a b) = I.xzSquare b x a
+rotateSquare (I.xzSquare b y a) = I.xySquare a b y
+
+-- XY -> YZ preserves the first/second path order; the other two
+-- plane transitions swap it. Keep the swap, do not erase orientation.
+squareXYFirst : (a b : I.Segment2) (z : T.SSPTrit) →
+  rotateBond (I.lowerFirst (I.xySquare a b z)) ≡
+  I.lowerFirst (rotateSquare (I.xySquare a b z))
+squareXYFirst a b z = refl
+
+squareYZFirst : (x : T.SSPTrit) (a b : I.Segment2) →
+  rotateBond (I.lowerFirst (I.yzSquare x a b)) ≡
+  I.lowerSecond (rotateSquare (I.yzSquare x a b))
+squareYZFirst x a b = refl
+
+squareXZFirst : (a : I.Segment2) (y : T.SSPTrit) (b : I.Segment2) →
+  rotateBond (I.lowerFirst (I.xzSquare a y b)) ≡
+  I.lowerSecond (rotateSquare (I.xzSquare a y b))
+squareXZFirst a y b = refl
+
+rotateFree : (x : NativeIncidence) → rotate x ≡ x → ⊥
+rotateFree (inj₁ (I.xySquare a b z)) ()
+rotateFree (inj₁ (I.yzSquare x a b)) ()
+rotateFree (inj₁ (I.xzSquare a y b)) ()
+rotateFree (inj₂ G.xNegativeFace) ()
+rotateFree (inj₂ G.xPositiveFace) ()
+rotateFree (inj₂ G.yNegativeFace) ()
+rotateFree (inj₂ G.yPositiveFace) ()
+rotateFree (inj₂ G.zNegativeFace) ()
+rotateFree (inj₂ G.zPositiveFace) ()
+
+-- Explicit p=2 owner, as opposed to an inferred odd-prime formula.
+p2Source : P2.Depth1SupersingularFieldCompletion P.p2
+p2Source = P2.p2Depth1SupersingularFieldCompletion
+
+-- Exact power-of-three factor and unit residue certificates.
+-- firstNonzero above is a digit-origin observation, not a redefinition
+-- of the analytic p-adic valuation (zero has no finite depth).
+faceValuationFactor : G.outerFaceCount ≡ Radix.radixPower 3 1 * 2
+faceValuationFactor = refl
+squareValuationFactor : I.countList I.allElementarySquares ≡ Radix.radixPower 3 2 * 4
+squareValuationFactor = refl
+incidenceValuationFactor : nativeCount ≡ Radix.radixPower 3 1 * 14
+incidenceValuationFactor = refl
+boundaryValuationFactor : Monster.coarseSectorDimension ≡ Radix.radixPower 3 3 * 2
+boundaryValuationFactor = refl
+unitTwo : 2 % 3 ≡ 2
+unitTwo = refl
+unitFour : 4 % 3 ≡ 1
+unitFour = refl
+unitFourteen : 14 % 3 ≡ 2
+unitFourteen = refl
