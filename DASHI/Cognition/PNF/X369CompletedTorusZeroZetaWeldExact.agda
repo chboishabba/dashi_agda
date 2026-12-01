@@ -6,6 +6,9 @@ module DASHI.Cognition.PNF.X369CompletedTorusZeroZetaWeldExact where
 -- Source-written; exact real radical/root-matrix realization separately
 -- executed, no Agda kernel receipt or learned network symmetry implied.
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Bool using (Bool; false; true)
+open import Agda.Builtin.List using ([]; _∷_)
+import DASHI.Cognition.PNF.X369InputIndexedFutureConsumerExact as Future
 open import Agda.Builtin.Nat using (Nat) renaming (_*_ to _*N_; _+_ to _+N_)
 open import Data.Integer using (ℤ; _+_; _-_; _*_; +_)
 open import Data.Integer.Solver using (module +-*-Solver)
@@ -229,3 +232,71 @@ torusDotConsumer k t = actDot (O.combinedCharacter k t)
 torusAreaConsumer : ∀ k t a b →
   pairArea (torusAct k t a) (torusAct k t b) ≡ pairArea a b
 torusAreaConsumer k t = actArea (O.combinedCharacter k t)
+
+
+-- In the existing A2 root-pair chart, conjugation fixes a and
+-- sends b to -a-b, hence (u,v) -> (u-v,-v). Four orthogonal
+-- planes realize the actual runtime reflection -I times four
+-- root reflections; exact 240-root enumeration is a separate receipt.
+conjugateA2 : A2 → A2
+conjugateA2 (u , v) = (u - v) , ((+ 0) - v)
+
+conjugateA2Twice : ∀ a → conjugateA2 (conjugateA2 a) ≡ a
+conjugateA2Twice (u , v) = cong₂ _,_
+  (solve 2 (λ u v → ((u :- v) :- (con (+ 0) :- v)) := u) refl u v)
+  (solve 1 (λ v → (con (+ 0) :- (con (+ 0) :- v)) := v) refl v)
+
+conjugateA2Norm : ∀ a → q (conjugateA2 a) ≡ q a
+conjugateA2Norm (u , v) = solve 2 (λ u v →
+  ((((u :- v) :* (u :- v)) :- ((u :- v) :* (con (+ 0) :- v)))
+    :+ ((con (+ 0) :- v) :* (con (+ 0) :- v)))
+  := (((u :* u) :- (u :* v)) :+ (v :* v))) refl u v
+
+conjugateA2Dot : ∀ a b → pairDot (conjugateA2 a) (conjugateA2 b) ≡ pairDot a b
+conjugateA2Dot (u , v) (x , y) = solve 4 (λ u v x y →
+  (((((con (+ 2) :* (u :- v)) :* (x :- y)) :+
+     ((con (+ 2) :* (con (+ 0) :- v)) :* (con (+ 0) :- y))) :-
+     ((u :- v) :* (con (+ 0) :- y))) :- ((con (+ 0) :- v) :* (x :- y)))
+  := (((((con (+ 2) :* u) :* x) :+ ((con (+ 2) :* v) :* y)) :- (u :* y)) :- (v :* x)))
+  refl u v x y
+
+-- Concrete signed opposite-root witness for the actual relative-dot
+-- component. With zero activation the current dot and radial norm
+-- are equal; with fixed root activation the dots are +2 and -2.
+-- The normalized real source consumer has the same separating sign.
+-- Identity history is explicitly declared for this two-read witness,
+-- NOT asserted for fitted recurrent Torch transitions.
+orientedRoot : Bool → A2
+orientedRoot true = (+ 1) , (+ 0)
+orientedRoot false = ((+ 0) - (+ 1)) , (+ 0)
+
+probeRoot : Bool → A2
+probeRoot false = (+ 0) , (+ 0)
+probeRoot true = orientedRoot true
+
+rootRead : Bool → Bool → ℤ
+rootRead u h = pairDot (probeRoot u) (orientedRoot h)
+
+frozenRootStep : Bool → Bool → Bool
+frozenRootStep _ h = h
+
+sameInitialRootDot : rootRead false true ≡ rootRead false false
+sameInitialRootDot = refl
+
+sameOppositeRootNorm : q (orientedRoot true) ≡ q (orientedRoot false)
+sameOppositeRootNorm = refl
+
+rootFixedInputSeparates : rootRead true true ≡ rootRead true false → ⊥
+rootFixedInputSeparates ()
+
+rootFutureSeparates :
+  Future.trace frozenRootStep rootRead (false ∷ true ∷ []) true ≡
+  Future.trace frozenRootStep rootRead (false ∷ true ∷ []) false → ⊥
+rootFutureSeparates ()
+
+rootCurrentDotCannotLicenseFuture :
+  ((x y : Bool) → rootRead false x ≡ rootRead false y →
+    Future.TraceEquivalent frozenRootStep rootRead x y) → ⊥
+rootCurrentDotCannotLicenseFuture =
+  Future.futureSeparationRefutesCodec frozenRootStep rootRead (rootRead false)
+    true false sameInitialRootDot (false ∷ true ∷ []) rootFutureSeparates

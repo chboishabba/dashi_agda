@@ -9,9 +9,10 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Unit using (⊤)
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.List using (List; []; _∷_)
-open import Data.Product using (_×_; _,_)
+open import Data.Product using (_×_; _,_; proj₁)
 open import Data.Rational using (ℚ)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
+import DASHI.Reasoning.TypedHyperfabricCore as Stalk
 import DASHI.Foundations.Base369BinaryTernaryRefinement as R
 import DASHI.Physics.YangMills.BalabanWilsonBooleanFourCubeExact as B
 import DASHI.Physics.YangMills.BalabanBooleanFourCubeWalshCharacterExact as W
@@ -265,3 +266,58 @@ nativeCornerSupportCannotDistinguish : ∀ s t →
   Signed.wordSupport (nativeCornerWord t)
 nativeCornerSupportCannotDistinguish s t =
   trans (nativeCornerAllOccupied s) (sym (nativeCornerAllOccupied t))
+
+
+-- Actual dependent face incidence over the signed endpoint chart.
+-- Edge is an incidence port (face, address), not a claim that
+-- different corner values agree on a single scalar stalk.
+record Face4 : Set where
+  constructor face4
+  field a0 a1 a2 a3 : FaceAxis
+open Face4 public
+
+faceMatches : Face4 → Bits4 → Set
+faceMatches (face4 a b c d) (bits4 u v w z) =
+  (faceAccepts a u ≡ true) × ((faceAccepts b v ≡ true) ×
+  ((faceAccepts c w ≡ true) × (faceAccepts d z ≡ true)))
+
+FacePort : Set
+FacePort = Face4 × Address
+
+portIncidence : Address → FacePort → Set
+portIncidence x (f , y) = (x ≡ y) × faceMatches f (decode (proj₁ y))
+
+-- Instantiate the existing typed sheaf-like fabric owner with
+-- dependent payloads. Unknown interior samples are not vertices of
+-- this native chart. Optional DC / source history / model revision
+-- may be retained in the dependent Payload, never invented.
+nativeStalkFabric : (Payload : Address → Set) → Stalk.TypedHyperfabric Address FacePort
+nativeStalkFabric Payload = record
+  { vertexStalk = Payload
+  ; edgeStalk = λ e → Payload (portAddress e)
+  ; incidence = portIncidence
+  ; restrict = restrictPort
+  ; edgeProvenance = λ _ → "X369 actual signed corner incidence" ∷ []
+  ; edgeSalience = λ _ → 1
+  ; fabricLabel = "indexed native outer / T27 incidence ports"
+  }
+  where
+  portAddress : FacePort → Address
+  portAddress (_ , y) = y
+
+  restrictPort : ∀ {x e} → portIncidence x e → Payload x → Payload (portAddress e)
+  restrictPort {e = (_ , y)} (refl , _) value = value
+
+nativeStalkSection :
+  (Payload : Address → Set) → ((x : Address) → Payload x) →
+  Stalk.GlobalSection (nativeStalkFabric Payload)
+nativeStalkSection Payload valueAt = record
+  { vertexValue = valueAt
+  ; edgeValue = λ { (_ , y) → valueAt y }
+  ; compatible = λ { {edge = (_ , y)} (refl , _) → refl }
+  ; sectionReceipt = "same-address incidence restriction; no cross-corner equality"
+  }
+
+allFreePort : ∀ x → portIncidence x (face4 free free free free , x)
+allFreePort (s , t) with decode s
+... | bits4 a b c d = refl , (refl , (refl , refl))

@@ -734,3 +734,60 @@ future descent and independent process owner/revision protocol,
 P5 matched sustained native acceptance. P1 kernel and stalk
 incidence remain separate. Existing pinned learning source unchanged;
 new warm registration required. No CI or ESD changes.
+
+
+### CURRENT — whole endpoint weld: E8, stalks, input credit and process replay (Dec 1)
+Reopened PR4 7a94a79 exact FAS1/JQ1/FXW1 selected executor,
+multiworker coordinator and session; PR5 ef43ee6; PR1550 c9ee147;
+#1291 c68b44f, #1217 09166d57 metadata and original index owners.
+Master TypedHyperfabricCore, E8RootEnumeration,
+ExceptionalE8Order3ZetaPhaseExact, ExceptionalE8PhaseH3FibreOrientationExact,
+OrientedZeroWaveTransitionExact, ConsumerFibreRepairExact and
+FederatedStreamingBlockRefinementFiniteExact recovered.
+H3 fibre donor explicitly does not choose a canonical C3 orientation
+from the unoriented S3 fibre; do not replace with cardinality.
+P1 native actual signed corners: X369BinaryOuterT27HyperfabricExact
+now constructs TypedHyperfabric dependent vertex and face incidence
+ports and compatible section on same-address restriction. No
+cross-corner scalar equality or missing midpoint/DC promotion.
+Runtime f4363cb restrict/reopen indexed face and complement using
+actual native corner payload; typed face free axis distinct from zero.
+P2 actual E8 root feature orientation: X369CompletedTorusZeroZetaWeldExact
+extends actual A2 conjugation (u-v,-v), involution/norm/dot and
+frozen opposite-root fixed-input future separation using original
+arbitrary-word theorem. Runtime 3a20e52 actual -I times four root
+reflections in A2 chart, all-expert first-site diagnostic and
+zero-input antipodal/fixed-activation witness. Identity transition
+declared, no learned transition claim. Independent local exact 240
+root images + 240 involutions, 2 symbolic norm/dot identities PASS.
+P3 3a20e52 endpoint signed replay covers unmasked embedding,
+position and final norm weight on actual total fit objective;
+f4363cb common max(8,2L) period avoids slot collisions; 6240
+schedule visits across 1..64 layers and three cycles independently
+checked. Earlier-layer suffix and final-layer Fisher retained.
+This provides a bounded no-AD proposal path, not a complete
+derivative, convergence or complexity proof. Need actual cost,
+coverage of inactive/dynamic inputs and richer source directions.
+P4 c1ab28e independent OS process per expert owner across all
+layers, reuse PR4 original JQ1 full exact selected batch and FAS1
+authenticated frames; model/owner/sequence/layer/expert/history
+digest receipt, original source owns all inactive histories and
+mixture. Per visited source step exact byte replay of output, full
+history, ordered IDs, signs, weights, and full model logits/hidden,
+cached diffusion revision traces. No returned partial history on
+failure; fail session and reopen source checkpoint. Workers stateless
+with respect to history, in-memory session advances on reply,
+no durable RPC, WAN encryption or remote optimizer claimed.
+Actual process fixture and GPU acceptance unrun. All-input
+nontrivial compression still needs source-specific universal
+transition/readout or separating witness; keep full raw history.
+P5 existing native accepted runs remain pinned. New separate warm
+registration for new optimizer; train/eval/generate/federation_process.
+No CI. New Agda bodies, source regressions and native execution
+unrun. Preserve original Leech-LILA Kornienko, DASHI/JMD, Terras
+and sheaf-hypergraph Duta/Cassarà/Silvestri/Liò attribution.
+Remaining closure: actual learned E8/Leech action/glue (not ambient
+root geometry), complete adaptive forward credit or measured
+coordinate coverage, durable independent-process parameter revision
+commit, source-specific compressed observer and matched quality/cost.
+No extra generic theorem framework required.
