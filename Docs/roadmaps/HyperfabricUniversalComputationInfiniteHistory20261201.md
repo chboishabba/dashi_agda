@@ -72,3 +72,36 @@ Run the focused kernel targets individually with the repository-pinned Agda and 
 Run: node scripts/check_hyperfabric_universal_history_20261201.js
 
 Record exact HEAD, toolchain versions, elapsed time and explicit kernel acceptance separately from executed JS mirror. No GitHub CI requested. No finite machine or finite observation promoted to a universal halting decider. A whole computably presented history does not require infinitely many physical records and does not promise that an arbitrary predicate on the whole history is decidable.
+
+## 2026-12-01 — network decidability / Collatz / Section 82 cross-pollination
+
+Research direction (Johl Brown, discussion 2026-12-01): decidability as a consumer of the entire indexed hyperfabric, not as sequential simulation alone. Classical reachability, induction, semidecision and undecidability are prior art (Turing 1936; Minsky 1967; Dudenhefner 2022 for the specific CM2 model); DASHI owns the typed integration, not those classical results. JMD/meta-introspector attribution remains exactly as in DistributedEpistemicFabricSourceAtlasExact.attributionRule, including Brown's discussion-origin proposals, observed JMD implementation architecture and separate DASHI reconstruction. No licence or proof authority inferred from attribution.
+
+### Recovered actual owners
+
+- Master CollatzSyracuseResidualInverseLimitObstructionExact blob 4f8a75cafb9533819ed47b3b7adb3bae31ff6013: same-start all-horizon survival and inverse point, strict-descent incompatibility.
+- Master CollatzSyracuseUniversalStoppingCompilerExact blob cc56ed087a9a3855b846362a9d0ebcc124aefb39: literal strict-descent producer iff universal stopping.
+- Master CollatzSyracuseTOEMaxCutExact blob 6b8bb7796df10de9fd7dfa5e9cf19454d1194708: C13d all-start producer, finite barrier and unbounded residual remain open in the inspected owner. Source-written status only; no blanket claim about other branches.
+- HistoryTimeIndexedConsumerFibreExact blob a0c588a4f110e4fc973a6010c52a04fbfb5340d1: freeze consumer/version during producer refinement; reaudit consumer revision.
+- #1548 Section82 d57582fb348714afda693d4401c1855df6715d3b roadmap blob 64d6bf2149ca605d7ddba5477c9d477e7b455456: actual source-indexed moment lattice, empty intersection with retained multiplicity, signed spectral cancellation, ANF terminal observer; no universal resource or support bound. GovernedIndexedResidualCubeExact blob 42b70ebb7376813076934f2245ce6011b76f10c8 and RecursiveHyperfabricQuotientExact blob 0b8cd110d5c64cb1c47a7d9c8f20e2d1bc89834c read back at that ref. Consumer closure is not a free computable quotient or uncharged clock.
+- UniversalComputabilityExternalResultExact: exact model-relative halting decider/undecidability contract, reused directly.
+- DistributedEpistemicFabricSourceAtlasExact blob 81015b036fd93dfd3018eb3b3a2aa38f72a4d59f: attribution alias reused.
+
+### Constructed network observer cut
+
+New owner DASHI/ComputerScience/HyperfabricNetworkDecidabilityExact.agda:
+
+1. Network.Reaches / Avoids are predicates on the actual inverse point produced by History.enclose. They are existential finite target hit vs all-horizon exclusion. avoidsExcludesReach and noReachToAvoids are constructive.
+2. ClosedRegion supplies initial membership, transition closure and disjointness from target; regionExcludesTarget constructs all-horizon exclusion, so nonhalting can be certified without traversing an infinite trajectory.
+3. NoHitThrough and prefixCheck retain cumulative checked finite negative evidence. observeThrough produces reached or unresolved; excluded requires an independent all-horizon witness. This three-way readout is an epistemic result, not an assertion of balanced-ternary digit implementation or total Boolean decision.
+4. Collatz.networkLiteral proves pointwise agreement with the already-owned literal Syracuse iterate. Reach-one, strict-descent and survivor inverse-point adapters operate BIDI on exactly that source; allNetworkDescentToStopping reuses the existing well-founded compiler. The raw map continues after reaching one, cycling 1 -> 2 -> 1, so the declared target observer must not confuse recurrence with halting.
+5. sourceModel and networkModel use the actual CM2 source and compiled infinite-history target. sourceToNetwork / networkToSource preserve the finite halt witness at the same time. pullbackDecider and networkUndecidability transport the existing model-relative undecidability contract; the external source theorem remains an explicit premise, not a postulate in this module.
+
+### Next whole weld
+
+- Embed proof-bearing readouts at the existing history/time/depth/iteration/version index, keeping history identity and rule paths even when endpoints merge. Reuse exact existing consumer closure/quotient owners; a Boolean terminal readout is not given for arbitrary histories.
+- Generalize closed regions to certified rank/barrier and recurrent components, including signed residual cancellation and zero/nonzero distinction. Finite quotient reachability requires target preservation and complete sound successor semantics on the reachable quotient, not merely repeated keys or finite observed SCCs. A quotient that decides arbitrary halting cannot itself be uniformly effectively acquired.
+- For Collatz: project actual parity cylinder/affine and strict-descent certificates onto the same original start; prove a finite target-hit producer for every x>1 to close C13d, or exhibit a same-start all-horizon survivor. An abstract residue survivor may fail to reopen to an integer trajectory; density and empty finite searches do not suffice. Use existing finite survivor barrier extraction rather than reconstruct it.
+- Section82 style compression: preserve positive and negative channels, zero modes, path multiplicities and replay recipes; separate finite observer compression from global proof acquisition and resource bounds. An unresolved observation is not a zero coefficient or a divergent run.
+- Kernel-check the new owner and earlier U0-U8 modules; source-written only here, no new runtime or kernel receipt. No CI invocation, ESD changes or Clay promotion.
+
