@@ -1509,3 +1509,27 @@ Full square admission exact finite return counts; partial upper
 bounds remain weak. Actual fixed-lag limsup upper estimate is
 still open; no normality promotion or further generic endpoint.
 No CI/kernel/GMP benchmark. Attribution Niven prior art separate.
+
+
+### COMP6n — finite polynomial separation route and sharp return-range obstruction
+
+Parent 5428cce2ce3cb8368adf1bfa9f1599a76ccf9e8f. Recovered concrete
+Round11 trig, native product/modulus, global sine-sign compiler,
+quantitative cubic and finite mesh owners. New mathematical proof
+Docs/proofs/Paper9FinitePolynomialSeparationAndSharpReturnRange20261201.md
+avoids general derivative/series interchange, integration/FTC/MVT:
+finite G_J=F' S_J-F C_J, exact G'_J=f S_J-F e_J; coefficientwise
+primitive and binomial finite mesh comparison, first M->infty for
+fixed J then J->infty. Lower bound 1/(3n!) sufficient for previous
+1/(4n!M) separation. Original atan-Cayley phase values and actual
+native polynomial/mesh and tail proof bodies still outstanding; no
+kernel inhabitant. Exact source interval-return extrema: lag digit
+comparison bits after a fixed prefix independently selectable;
+return is m-run of true bits. Both extrema constructed and reopened.
+Decompose inclusive interval into <=18L+2 prefix cylinders. Executed
+1,615,283 checks; 270 brute force fixtures; 456 original cases, only
+11 improve prior independent bounds. Deepest lag1 width1 unchanged
+[100,3161],[196,2207],[281,1257],[374,374]. Interval-only bound is
+sharp, unresolved tail not paid by joint constraints; actual source
+information beyond enclosure required. Do not add another equivalent
+normality endpoint. No CI/kernel/GMP timing, no normality claim.

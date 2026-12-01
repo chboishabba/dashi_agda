@@ -64,5 +64,5 @@ function audit(run){
  },null,fn=>getSeries=fn);
  return {schema:"paper9-square-fixed-lag-occupancy-v1",checks,source:{cross:source.cross,carries:source.carries,windows:source.windows},rows,normalityProved:false,kernelChecked:false};
 }
-if(typeof module!=="undefined"&&module.exports)module.exports=audit;
+if(typeof module!=="undefined"&&module.exports){module.exports=audit;module.exports.squareBucket=squareBucket;}
 if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(audit(require('./check_paper9_decimal_source_carry.js'))));
