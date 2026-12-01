@@ -1390,6 +1390,22 @@
       "physical_paid": false,
       "scope": "Local fixed-angular analytic harmonic/material normal form and finite energy selection conditional on actual reconstructed equations; generic exact recurrence checks, no physical mode.",
       "source_equation": "z X'=diag(0,-I_3,0,0)X+z M(z)X; P~c/z implies xi~A(0)^-1 c log z"
+    },
+    "w13_0_coarse_effective_action": {
+      "lanes": [
+        "A_shielding",
+        "E_coherent_OCT369",
+        "H_lift",
+        "I_hybrid",
+        "F_EM_GW"
+      ],
+      "source_owner": "scripts/check_engineered_gravity_reciprocal_action_shell.py",
+      "source_git_blob_sha1": "e0faa5cf1cd543c5c49a9845a0a8bee09c7ba67d",
+      "checker": "scripts/check_engineered_gravity_coarse_action.py",
+      "checker_git_blob_sha1": "ae067612aef16871a2aebf4c5986e298f3bfed67",
+      "physical_paid": false,
+      "scope": "Separate closed homogeneous effective action and same-event stress inverse; not original apparatus/EM source identity. Coarse family contract covers all 12 lanes.",
+      "source_equation": "C_H'= -2 theta C_H; rho=K+V+e; e'= -4J e-e X'; Q sign non-descent"
     }
   },
   "source_action_reconciliation": {
@@ -1401,5 +1417,11 @@
     "previous_W2_W3_scope": "Earlier nonlinear W2/W3 a,d,V shooting, pressure jets, Euler inverse and numerical lapse/angle receipts refer to the bare inverse action. They are not repaired-action stability or nonlinear receipts. Junction geometry and source-neutral identities transport only through exact assumptions. Earlier constant wall-gradient formula applies at R=1; general wall X=H_Y(1,R)/D_Y(1,R).",
     "static_repaired_radial_graph": "proved for selected reduced Friedrichs operator only",
     "physical_paid": false
+  },
+  "coarse_source_fibres": {
+    "path": "Artifacts/engineered-gravity/whole_system_coarse_source_fibres_20261201.json",
+    "reference_head": "224bab185252c333221e60deb04f8cd472b99d88",
+    "physical_paid": false,
+    "priority": "whole original source-to-receiver paths first; no original source promotion"
   }
 }

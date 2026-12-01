@@ -80,7 +80,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "actual common material/EM/support action and Earth match",
+      "coarse_receiver": "neutral clock/tide inverse",
+      "coarse_branch": "apparatus_same_action"
     },
     {
       "lane": "B_bulk",
@@ -102,7 +105,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "execute source-identical full metric and causal observer",
+      "coarse_receiver": "same-event null and backreaction",
+      "coarse_branch": "G3_vacuum"
     },
     {
       "lane": "C_radion",
@@ -124,7 +130,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "vertical/transverse physical equations and genuine causal non-isometric sector; actual spectrum",
+      "coarse_receiver": "matched Earth and fifth force",
+      "coarse_branch": "KK_physical_alternative"
     },
     {
       "lane": "D_active_stress_TOV",
@@ -149,7 +158,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "global reduced mode/gauge or nonlinear radial path, literal action",
+      "coarse_receiver": "exterior mass/tide/clock",
+      "coarse_branch": "TOV_bare_or_repaired_distinct"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -171,7 +183,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "actual microscopic Hamiltonian/current/stress and support action",
+      "coarse_receiver": "independent neutral discriminator",
+      "coarse_branch": "apparatus_same_action"
     },
     {
       "lane": "F_EM_GW",
@@ -193,7 +208,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "actual emitter/support + full retarded scalar/vector/TT including zero",
+      "coarse_receiver": "same-clock curvature",
+      "coarse_branch": "original_em_source_to_F8_conditional"
     },
     {
       "lane": "G_warp_junction",
@@ -217,7 +235,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "actual conserved moving source and global matched geometry",
+      "coarse_receiver": "exterior causal observer",
+      "coarse_branch": "declared_moving_worldtube"
     },
     {
       "lane": "H_lift",
@@ -237,7 +258,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "actual apparatus work/reaction and source identity",
+      "coarse_receiver": "independent neutral free fall",
+      "coarse_branch": "apparatus_same_action"
     },
     {
       "lane": "I_hybrid",
@@ -260,7 +284,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "same action orientation/support and actual coupled branch",
+      "coarse_receiver": "work ledger and neutral curvature",
+      "coarse_branch": "apparatus_same_action"
     },
     {
       "lane": "J_F8",
@@ -283,7 +310,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "full constrained response incl zero and original native same-clock capture",
+      "coarse_receiver": "96 signed original readouts and causal null",
+      "coarse_branch": "original_F8_effective"
     },
     {
       "lane": "G3_vacuum",
@@ -305,7 +335,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "execute original forward/observer bridge",
+      "coarse_receiver": "same-event curvature and continuum",
+      "coarse_branch": "G3_vacuum"
     },
     {
       "lane": "G4_Einstein_RMHD",
@@ -327,7 +360,10 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_first": "execute original full evolution and neutral observer",
+      "coarse_receiver": "matched source/receiver and convergence",
+      "coarse_branch": "BR280_BR283_original"
     }
   ],
   "shared_max_cut": [
@@ -819,6 +855,25 @@
       "actual original stage parity and separate CFL-safe native refinement; homogeneous consistency and strong Weyl/causal null",
       "TOV global ADM multiplier/domain and actual physical mode/Israel/exterior",
       "G3/G4 adapter execution, genuine completion and measured lanes"
+    ],
+    "physical_paid": false
+  },
+  "w13_0_coarse_whole_system": {
+    "reference_head": "224bab185252c333221e60deb04f8cd472b99d88",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "contract": "Artifacts/engineered-gravity/whole_system_coarse_source_fibres_20261201.json",
+    "checker": "scripts/check_engineered_gravity_coarse_action.py",
+    "checker_git_blob_sha1": "ae067612aef16871a2aebf4c5986e298f3bfed67",
+    "written": [
+      "same-action variation and transverse reverse lift criterion",
+      "typed source-indexed family with signed residuals and weakest authority",
+      "explicit integrated effective action, exact homogeneous constraints and evolution, physical stress receiver inverse",
+      "all twelve original coarse branch targets and priority reset"
+    ],
+    "remaining": [
+      "original branch-specific action/constraint/evolution/receiver inhabitation; no replacement with homogeneous example",
+      "actual calibrated apparatus and genuine higher-dimensional physical source",
+      "independent verification and original execution"
     ],
     "physical_paid": false
   }
