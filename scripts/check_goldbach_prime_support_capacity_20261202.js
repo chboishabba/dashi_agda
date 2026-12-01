@@ -18,13 +18,13 @@ class Support {
 // Product capacity is checked on the *original reflected endpoints*.
 // Exact integer domain: N <= 100000, m before extension <= interval width
 // except at a singleton, where CRT is not extended.
-function moments(s,wheel,d,support,a=s.lo,b=s.hi,limit=1000000,useCapacity=true,wantGains=true){
+function moments(s,wheel,d,support,a=s.lo,b=s.hi,limit=1000000,useCapacity=true,wantGains=true,hooks=null){
  if(s.N>100000||d<1||d>5||d%2!==1||wheel.length>5)throw Error("domain");
  const N=s.N,rest=s.ps.filter(p=>!wheel.includes(p)),index=new Map(rest.map((p,i)=>[p,i])),mom=Array(d+1).fill(0),gains=new Map(rest.map(p=>[p,0])),c=stats(),cap=b>=a?b*(N-b):0;
  function charge(){if(c.visits>=limit)throw Error("budget");c.visits++;}
- function extend(r,m,z,p){for(let k=0;k<p;k++){c.crtTrials++;if((r+m*k)%p===z)return [r+m*k,m*p];}throw Error("CRT");}
+ function extend(r,m,z,p){if(hooks?.join)return hooks.join(r,m,z,p);for(let k=0;k<p;k++){c.crtTrials++;if((r+m*k)%p===z)return [r+m*k,m*p];}throw Error("CRT");}
  function singleton(x,start,k,chosen){
-  const full=support.get(x,c),tail=[];
+  const full=support.get(x,c),tail=[];if(hooks?.observe)hooks.observe(x,full);
   for(const p of full){const i=index.get(p);if(i!==undefined&&i>=start)tail.push(p);}
   for(let j=1;j<=d-k;j++)mom[k+j]+=C(tail.length,j);
   if(wantGains){const j=d+1-k;for(const p of chosen)gains.set(p,gains.get(p)+C(tail.length,j));for(const p of tail)gains.set(p,gains.get(p)+C(tail.length-1,j-1));}
@@ -32,7 +32,7 @@ function moments(s,wheel,d,support,a=s.lo,b=s.hi,limit=1000000,useCapacity=true,
  function tree(r,m,start,k,chosen,P,Q,lo,hi){
   const n=count(r,m,lo,hi);if(!n)return;
   if(k<=d)mom[k]+=n;
-  if(k===d+1){for(const p of chosen)gains.set(p,gains.get(p)+n);return;}
+  if(k===d+1){for(const p of chosen)gains.set(p,gains.get(p)+n);if(hooks?.observe)for(let x=r+m*Math.ceil((lo-r)/m);x<=hi;x+=m)hooks.observe(x,support.get(x,c));return;}
   if(k===d&&!wantGains)return;
   if(n===1){singleton(r+m*Math.ceil((lo-r)/m),start,k,chosen);return;}
   for(let i=start;i<rest.length;i++){
