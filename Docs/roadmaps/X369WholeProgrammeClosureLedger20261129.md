@@ -853,3 +853,27 @@ last actual site and records nonzero-history flag.
    Keep all accepted previous registrations unchanged; no CI.
 All implementations above are on Leech PR5, source tests unrun.
 No kernel, physical performance or model-quality promotion.
+
+
+### CURRENT — P4 stateless process owner proposal and source commit weld
+Supersedes the previous "actual remote owner-proposal path unpaid"
+item for the scoped trusted local process mode. Leech b343977:
+explicit process_federated training arm, actual active expert selection,
+authenticated exact parent owned tensor, independent process computes
+both signed directions, source verifies candidate bytes and actual
+suffix/full-source strict improvement or rollback. Worker owns
+proposal computation only; no persistent model/optimizer/history.
+308de87: one-step source publication using same-directory fsynced
+no-overwrite checkpoint/receipt, verified reopen of complete model
+config/tensor/core contract, exact before/after source revision chain
+linked to accepted owner candidate. Existing registration lock and
+orphan refusal reused. Worker never publishes new model revision;
+new process loads the source's current committed candidate input.
+Separate frozen federation_process checks actual entire recurrent
+execution under committed snapshot. All new source/kernel/native
+tests unrun; crash fault injection, persistent multi-host worker
+economics and durable physical filesystem evidence remain open.
+No distributed optimizer, exactly-once WAN or learned compression
+promotion. Native acceptance uses explicit new warm registration
+with method process_federated and chunk_steps=1; preserve all old
+accepted registrations. Current Leech head 308de87.
