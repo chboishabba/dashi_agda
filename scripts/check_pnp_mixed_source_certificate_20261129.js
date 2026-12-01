@@ -94,10 +94,99 @@ function residualChart(n,input,cap){
   return {...partial,status:"CHART",free:n-A.rank,active:span.rank,flats:flats.length,vanished,work:cap-B.left};
  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {...partial,status:"UNKNOWN",work:cap-B.left};throw e}
 }
+
+// Section81: original-CNF forbidden-count polynomial enclosure on intrinsic normal components.
+// BigInt exact arithmetic; Work is logical accounting, not a physical bit clock.
+function enclosureSolve(n,input,cap,maxDegree=2){
+ const B=new Work(cap),stats={components:0,maxComponent:0,active:0,degree:[],moments:0,queries:0,repairs:0,failedDegrees:0,rootBounds:[]};
+ try{
+  ck(Number.isSafeInteger(maxDegree)&&maxDegree>=0&&maxDegree<=8,"degree cap");
+  const F=source(n,input,B),R=extract(F,B),A=basis(n,R.map(row),B,true);
+  if(A.bad!==null)return {status:"UNKNOWN",reason:"affine contradiction; use existing proof producer",stats,work:cap-B.left};
+  const P=A.chosen.map(j=>R[j]),M=basis(n,P.map(row),B);
+  const flats=[];
+  for(const c of F){
+   B.pay(1+c.length);
+   const H=c.map(l=>M.reduce(bit(Math.abs(l)),Number(l<0))),G=basis(n,H,B,true);
+   if(G.bad!==null)continue;
+   if(!G.rank)return {status:"UNKNOWN",reason:"empty chart; use existing proof producer",stats,work:cap-B.left};
+   flats.push(G.chosen.map(j=>H[j]));
+  }
+  // Independent normals chosen from actual factor rows. Each factor expressed
+  // in those coordinates; union only coordinates simultaneously observed.
+  const normals=flats.flat().map(([a])=>[a,0]),S=basis(n,normals,B,true);
+  const V=S.chosen.map(j=>normals[j]),d=V.length,C=basis(n,V,B);
+  stats.active=d;
+  const parent=seq(d),find=i=>{while(parent[i]!==i){B.pay();i=parent[i]}return i};
+  function indices(x){let I=[];while(x){B.pay();let b=x&-x;I.push(b.toString(2).length-1);x^=b}return I}
+  const H=flats.map(G=>G.map(([a,b])=>{let q=C.query(a);ck(q&&q[0]===0);return [q[1],b]}));
+  for(const G of H){let I=indices(G.reduce((a,[v])=>a|v,0n));for(let i of I.slice(1)){B.pay();parent[find(i)]=find(I[0])}}
+  const groups=new Map();
+  for(let i=0;i<d;i++){let j=find(i);if(!groups.has(j))groups.set(j,{I:[],F:[]});groups.get(j).I.push(i)}
+  for(let G of H){let I=indices(G.reduce((a,[v])=>a|v,0n)),g=groups.get(find(I[0]));ck(g);g.F.push(G)}
+  stats.components=groups.size;stats.maxComponent=Math.max(0,...[...groups.values()].map(g=>g.I.length));
+  const pins=[];
+  function poly(m,t,k){
+    // A scaled Chebyshev polynomial: exact integer values, no floats.
+    if(k===0||m<=1)return 1n;
+    let x=BigInt(m+1-2*t),h=BigInt(m-1),a=1n,b=x;
+    for(let i=1;i<k;i++){B.pay(1+2*k*Math.ceil(Math.log2(m+2)));[a,b]=[b,2n*x*b-h*h*a]}
+    return b
+  }
+  function coeff(m,k,lower){
+    let l=2*k+Number(lower);if(m<=1)l=Number(lower);
+    // Newton coefficients for integer-valued polynomials.
+    let v=seq(l+1).map(t=>{let p=poly(m,t,k);return p*p*BigInt(lower?1-t:1)}),a=[];
+    while(v.length){B.pay(v.length);a.push(v[0]);v=v.slice(1).map((x,i)=>x-v[i])}return a
+  }
+  function sums(g,p,k){
+    const m=g.F.length,deg=Math.min(m,2*k+1),T=Array(deg+1).fill(0n);
+    function go(start,j,rows){
+      B.pay(1+rows.length);const M=basis(d,rows,B);
+      if(M.bad!==null)return;
+      T[j]+=1n<<BigInt(g.I.length-M.rank);stats.moments++;
+      if(j===deg)return;
+      for(let i=start;i<m;i++){B.pay(1+g.F[i].length);go(i+1,j+1,rows.concat(g.F[i]))}
+    }
+    go(0,0,p);return T
+  }
+  function bounds(g,p,k){
+    stats.queries++;
+    const m=g.F.length,T=sums(g,p,k),l=coeff(m,k,true),u=coeff(m,k,false),a=poly(m,0,k),den=a*a;
+    let L=0n,U=0n;for(let j=0;j<T.length;j++){B.pay(1+T[j].toString(2).length);L+=(l[j]??0n)*T[j];U+=(u[j]??0n)*T[j]}
+    ck(L<=U&&den>0n);return [L,U,den]
+  }
+  for(const g of groups.values()){
+    let k=0,root;
+    for(;k<=maxDegree;k++){root=bounds(g,[],k);if(root[0]>0n)break;stats.failedDegrees++}
+    if(k>maxDegree)return {status:"UNKNOWN",reason:"no positive local enclosure",stats,work:cap-B.left};
+    stats.degree.push(k);stats.rootBounds.push({L:String(root[0]),U:String(root[1]),den:String(root[2]),dimension:g.I.length,events:g.F.length});
+    let p=[],L=root[0];
+    for(let i of g.I){
+      const a=[1n<<BigInt(i),0],b=[1n<<BigInt(i),1],lo=bounds(g,p.concat([a]),k)[0],hi=bounds(g,p.concat([b]),k)[0];
+      ck(lo+hi===L,"signed additive mass");
+      let t=lo>=hi?a:b;L=lo>=hi?lo:hi;ck(L>0n,"positive child");p.push(t);pins.push([V[i][0],t[1]]);stats.repairs++;
+    }
+  }
+  const Z=basis(n,P.map(row).concat(pins),B);ck(Z.bad===null,"normal lift");
+  const x=Z.model();B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));ck(valid(F,x),"original source");
+  return {status:"WITNESS",witness:String(x),stats,work:cap-B.left};
+ }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",reason:e.message,stats,work:cap-B.left};throw e}
+}
+
+
+// Optional shared-budget portfolio: no false empty from an enclosure refusal.
+function geometricSolve(n,input,cap,maxDegree=2){
+ const first=enclosureSolve(n,input,Math.floor(cap/2),maxDegree);
+ if(first.status==="WITNESS")return {...first,geometry:{status:first.status,work:first.work}};
+ const q=compactSolve(n,input,cap-first.work);
+ return {...q,work:first.work+q.work,geometry:{status:first.status,reason:first.reason,work:first.work,stats:first.stats}};
+}
+
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([N>>i&1?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {solve,compactSolve,residualChart,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {solve,compactSolve,residualChart,enclosureSolve,geometricSolve,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -126,11 +215,12 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--verify"){
+  if(process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"){
    const q=JSON.parse(require("fs").readFileSync(0,"utf8")),K=module.exports;
    if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
    if(process.argv[2]==="--solve")console.log(JSON.stringify(K.solve(q.n,q.F,q.cap,q.rows===undefined?null:q.rows)));
    else if(process.argv[2]==="--solve-compact"){if(q.rows!==undefined)throw Error("compact path extracts its own source rows");console.log(JSON.stringify(K.compactSolve(q.n,q.F,q.cap)))}
+   else if(process.argv[2]==="--solve-geometry"){if(q.rows!==undefined)throw Error("geometry extracts original rows");console.log(JSON.stringify(K.geometricSolve(q.n,q.F,q.cap,q.maxDegree??2)))}
    else {let B=new K.Work(q.cap);try{console.log(JSON.stringify({status:K.verify(q.n,q.F,q.receipt,B)?"VERIFIED":"REJECTED",work:q.cap-B.left}))}catch(e){if(!(e instanceof K.Refusal))throw e;console.log(JSON.stringify({status:"UNKNOWN",work:q.cap-B.left}))}}
   }else console.log(JSON.stringify(mixedCampaign(),null,2));
  }

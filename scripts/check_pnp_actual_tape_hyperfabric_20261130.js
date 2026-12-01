@@ -6,7 +6,7 @@ const A=-1,R=-2,blank=2;
 const groups=(T,b)=>seq(Math.floor(T/b)).map(i=>seq(b).map(j=>i*b+j));
 const canonical=(counts,T,b)=>groups(T,b).map(g=>g.reduce((a,c)=>counts[c]<counts[a]?c:a));
 const block=(cuts,h)=>cuts.filter(c=>h>c).length;
-function transition(M,q,v,x,p,N){let reads=M.read(q),symbol=reads?(p<N?(x>>p&1):2):2;let [r,w,d]=M.step(q,v,symbol);ck(Number.isInteger(r)&&[0,1,2].includes(w)&&[-1,0,1].includes(d),"invalid transition");return [r,w,d,p+ +(reads&&p<N)]}
+function transition(M,q,v,x,p,N){let reads=M.read(q),symbol=reads?(p<N?(typeof x==="function"?x(p):x>>p&1):2):2;ck([0,1,2].includes(symbol),"input symbol");let [r,w,d]=M.step(q,v,symbol);ck(Number.isInteger(r)&&[0,1,2].includes(w)&&[-1,0,1].includes(d),"invalid transition");return [r,w,d,p+ +(reads&&p<N)]}
 function run(M,x,N,T){
  let v=Array(T+1).fill(blank),counts=Array(T).fill(0),rows=[[0,0,0,0]],q=0,h=0,p=0,t=0;
  while(t<T&&q>=0){let [r,w,d,p1]=transition(M,q,v[h],x,p,N);v[h]=w;let j=Math.max(0,h+d);ck(j<=T,"space");if(j!==h)counts[Math.min(h,j)]++;h=j;q=r;p=p1;rows.push([++t,h,p,q])}

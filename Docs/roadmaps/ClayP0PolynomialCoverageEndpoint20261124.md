@@ -1,4 +1,8 @@
 
+## Live Section81 certified coarse enclosure and affine terminal observation — 2026-12-01
+
+[Exact Chebyshev/Newton forbidden-count error, intrinsic normal-component gluing, shared-budget producer, actual large-workspace terminal bypass and classical PRG region](PNPSection81CertifiedCoarseEnclosureTerminalAffine20261201.md). 106/160 verified witnesses despite nonpositive raw Hunter; 54 UNKNOWN; 19296 polynomial checks; 16 local blocks reopened n80; 12 shared-budget tests. Actual affine terminal replay 22/22 through N4096/work4096, 23 gates, exact clock. Native Lean #119 7a032213abae49c61902522d4d600c912a933fc8 arithmetic receiver source-written. Exact JS sources run in connector runtime, not CI/native; no universal coverage or unrestricted magnification. All thirteen contracts OPEN.
+
 ## Live Section80 residual chart census and bounded-window machine realization — 2026-12-01
 
 [Actual rank diagnostic, 118 source census, exact quadratic finite-state representative and original bounded-tape replay](PNPSection80ResidualCensusBoundedMachine20261201.md). Random 3SAT extracted active n, paired hidden triangular XOR n/2, Section79 active3, Tseitin retained gadget active3, factoring censored, independent triples active192 zero splits. No universal residual rank requirement. 64 graphs, 22 machines, 1389 compressed representatives, 40543 address evaluations, 76 original rejection reopens. Lean #119 d484e907b32fa36ed84915dbcb3ebda76a61a3de periodic path receiver source-written only. Connector JS runs, no native/CI; bounded model not unrestricted magnification. All thirteen contracts OPEN.
