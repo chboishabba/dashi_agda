@@ -11,6 +11,7 @@
 #include <optional>
 #include <map>
 #include <array>
+#include <filesystem>
 #include "pi_p0_certified_prefix_batch.hpp"
 #include "pi_p0_affine_edge_retry.hpp"
 #include "pi_p0_valuation_trace_dag.hpp"
@@ -206,7 +207,7 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
  o<<"floor "<<x<<"\nsha "<<paper9_prefix_batch::digest(x)<<"\n";
 }
 
-int main(int argc,char** argv) {
+static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* session=nullptr,unsigned requestedNext=0) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
   const std::string mode=(!batch&&argc==5)?argv[4]:"";
@@ -252,8 +253,16 @@ int main(int argc,char** argv) {
   unsigned traceTraversals=0,discardedTraces=0;
   std::optional<PrefixDAG> prefixDAG;
   if(dag)prefixDAG.emplace();
-  std::optional<paper9_valuation::TraceDAG> valuationTraceDAG;
-  if(valuationDAG)valuationTraceDAG.emplace(writeFactor,PrefixDAG::canonical);
+  std::optional<paper9_valuation::TraceDAG> ownedValuationDAG;
+  paper9_valuation::TraceDAG* valuationTraceDAG=nullptr;
+  if(valuationDAG){
+   if(session){
+    valuationTraceDAG=session;
+    session->hits=session->reusedMerges=session->computedMerges=session->retainedNodes=session->reopenedBytes=session->evictedEntries=0;
+    session->peakEntries=session->old.size();session->peakRetainedPayload=session->retainedPayload;
+   }else{ownedValuationDAG.emplace(writeFactor,PrefixDAG::canonical);valuationTraceDAG=&*ownedValuationDAG;}
+  }
+  require(!session||valuationDAG,"session requires valuation DAG");
   uint64_t scheduledMerges=0,rootReuseMerges=0;
   unsigned rootRepairs=0,seriesRepairs=0,squareSlackRepairs=0;
   std::optional<Triple> savedRoot,savedAdjacent;
@@ -282,7 +291,7 @@ int main(int argc,char** argv) {
     reducedStage.emplace(std::ios::in|std::ios::out|std::ios::binary);
     reducedStage->write("P9GCD1\n",7);writeU32(*reducedStage,n);
     if(valuationDAG){
-     const unsigned nextRoot=n+std::max(1u,n/16);
+     const unsigned nextRoot=session?requestedNext:n+std::max(1u,n/16);
      scheduledMerges+=n-1;
      a=valuationTraceDAG->run(n,nextRoot,*reducedStage);
      require(valuationTraceDAG->computedMerges+valuationTraceDAG->reusedMerges==scheduledMerges,"valuation DAG merge accounting");
@@ -402,6 +411,7 @@ int main(int argc,char** argv) {
     if(adaptive)std::cout<<"REPAIR_SUMMARY root_repairs="<<rootRepairs
       <<" series_repairs="<<seriesRepairs<<" square_slack_repairs="<<squareSlackRepairs
       <<" root_reused_merges="<<rootReuseMerges<<"\n";
+    if(session)session->retry();
     // No proof receipt is asserted here. Kernel acceptance is separate.
     std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits
              <<" sha="<<paper9_prefix_batch::digest(output)<<"\n";
@@ -436,4 +446,34 @@ int main(int argc,char** argv) {
    n+=dn;bits+=db;
   }
  } catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
+}
+
+// Known batch consumers should still use --batch (one maximum-depth floor).
+// A session produces separate literal certificates for a sequence of requests,
+// retaining only canonical subtrees. Raw receipts are candidate files, not
+// independently replayed immutable proof bundles.
+int main(int argc,char** argv){
+ if(argc<2||std::string(argv[1])!="--session")return runCertificate(argc,argv);
+ try{
+  require(argc>=5,"usage: --session NEW_DIRECTORY RETAINED_BYTES depth...");
+  auto number=[](const std::string& s){
+   require(!s.empty()&&s.find_first_not_of("0123456789")==std::string::npos,"invalid unsigned session argument");
+   size_t end=0;auto n=std::stoull(s,&end);require(end==s.size(),"invalid session number");return n;
+  };
+  auto budget=number(argv[3]);require(budget<=std::numeric_limits<size_t>::max(),"budget overflow");
+  std::vector<unsigned> depths;
+  for(int i=4;i<argc;++i){auto n=number(argv[i]);require(n<=139999972u,"session cutoff bound");depths.push_back(static_cast<unsigned>(n));}
+  auto folder=std::filesystem::path(argv[2]);require(std::filesystem::create_directory(folder),"session needs a new private directory");
+  paper9_valuation::TraceDAG session(writeFactor,PrefixDAG::canonical,static_cast<size_t>(budget));
+  for(size_t i=0;i<depths.size();++i){
+   auto stem=folder/("candidate-"+std::to_string(i));
+   std::array<std::string,5> a{argv[0],std::to_string(depths[i]),stem.string()+".receipt",stem.string()+".trace","--compact-trace-valuation4-dag-peeled"};
+   std::array<char*,5> v;for(size_t j=0;j<a.size();++j)v[j]=a[j].data();
+   unsigned next=i+1<depths.size()?depths[i+1]/14+2:0;
+   if(runCertificate(5,v.data(),&session,next))return 1;
+   std::cout<<"SESSION_CANDIDATE index="<<i<<" digits="<<depths[i]<<" next_cutoff="<<next
+    <<" retained_payload="<<session.retainedPayload<<" independent_replay=pending\n"<<std::flush;
+  }
+  return 0;
+ }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
 }
