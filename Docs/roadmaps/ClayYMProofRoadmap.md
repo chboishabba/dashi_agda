@@ -1,3 +1,7 @@
+## 1 December — native dyadic cyclic carry and endpoint weld
+
+Source commit [2d46c86a](https://github.com/chboishabba/dashi_agda/commit/2d46c86a2af6506d5cb7005bdf62601ace34e615) extends the existing YMClayR445VariableDyadicBondSlotExact owner: evenPhase/oddPhase, Fin.combine agreement, last-coordinate reflection, native successor of both phases including wrap, secondSlotIsNativeStep and nativeDyadicEndpoint. Reuses native periodic-coordinate closure and original positive-step carrier, no new scalar/group assumptions. Dyadic L=2 only, not generic L. SOURCE_WRITTEN_PENDING_KERNEL: check stdlib combine definitional reductions, with-abstraction and full dependency closure; no native acceptance inferred. Next attach existing physical pair permutation/Haar and all marked densities at each chart; literal CMP98 Q, CMP119/122-II Eq.171 and uniform physical residual bounds remain unpaid. No CI.
+
 ## 1 December 2026 — whole physical ABC cut, reverse/forward source weld
 
 Audited heads: #1557 d8df07db4753cc32a8ac5526fd109e4002e86e68; #1556 6058f3a1a3b3e94b883e6d5f9b6dfa4aaa14b3bb; #1536 bab85b029b89cf233ecfb4a86db4ceaf48cb0b5d; #1444 9bd4bb0a0a579ab67e22ace8e97623b166a3b040; #1544 c87b36b2a818da39f238acb180bada9b1d4bada1; #1551 f1357983ccbd15383a91babdf24b6e3d09934fff; #1492 0c2077f14e61899ec8c53c439fd66630498c4c5f. Heads checked; not an exhaustive transitive source audit of each branch. No CI or new worker.
