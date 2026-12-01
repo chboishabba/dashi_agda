@@ -969,3 +969,40 @@ native/kernel acceptance, actual learned lattice alignment and
 equivariance where warranted, source-specific smaller noninjective
 observer (or negative witnesses), persistent multi-host economics
 and crash/restart evidence, nonproduct semantic port restrictions.
+
+
+### Dec 1 — network decision donor / controlled pair closure
+Attachments motivate target reachability rather than blind sequence
+enumeration. Re-audited PR1560 live 2ca8030 (beyond supplied 8ef965c):
+HyperfabricNetworkDecidabilityExact, HyperfabricFiniteNetworkCertificateExact,
+HyperfabricIndexedDecisionQuotientExact and certificate examples.
+Recovered finite closed-region checker, exact consumer quotient with
+unbounded retained fine residual, actual T.pos/T.neg/T.zer readout.
+PR1548 d57582f and #1291 c68b44f head metadata rechecked.
+The controlled pair network target is distinct declared output trace
+OR retained successor chart. +1 means separator (refutation of
+candidate identification), -1 means certified exclusion of separation
+for this pair and declared alphabet, 0 checked words/edges plus
+unresolved residual. Different from halting target; no universal total
+decision claim. Existing X369RetainedChartFutureSeparationExact
+extended with PairedDecision: original Future.trace, ordered pair
+transition, proof-bearing closed region, arbitrary word safeFrom,
+separation exclusion, checked-word residual and signed trit, stable
+code to region constructor. No dependency on unmerged #1560 branch;
+reuse its conceptual contract and existing common Trit/Future owners.
+Leech 8dcb429 source-written future_decision action captures actual
+developed history at each layer/site/row of exact unchanged rollout,
+then uses original recurrent transition on pair h/-h for fixed
+zero/observed/negative single-row activation alphabet. Exact raw
+paired states, ordered path incidence and open frontier retained.
+Independent original callback replay checks every visited edge;
+negative only with all reachable pair/control edges and no difference;
+positive reopens separating word; budget result not promoted. A
+noncollision is not a same-chart question. Pair-local negative is
+not a global code fibre certificate; general neural activations,
+source nondeterminism and actual batch extension separate.
+Existing signed history codec and adaptive learning remain intact.
+No native, committed regression or kernel execution; new source
+registration required. Attribution: Brown discussion direction,
+DASHI typed integration, original Leech-LILA Kornienko, classical
+reachability/invariant reasoning and JMD separately as donor ledger.
