@@ -1,4 +1,8 @@
 
+## Live Section84 native clock and ordered FRACTRAN transport — 2026-12-01
+
+[Native same-source tape bridge and staged CM2/FRACTRAN micro/macro clock](PNPSection84NativeClockFractranTransport20261201.md). #1560 8c8e9b7c donor, 2400 original inputs/10318 guarded and native edges, N4096 8195 source steps/139444 logical native work. 18432 CM2 boundary comparisons, 13824 macros/27648 numeric first-match micros, self-jump and zero guards, huge balanced exponent and pending dispatch receipts. Exact two-micro clock theorem on reachable source states, no physical bit-clock or universal resource promotion. JS executed, no native or CI. All thirteen contracts OPEN.
+
 ## Live Section83 guarded whole-history consumer and intrinsic boundary moment join — 2026-12-01
 
 [Guarded exact tape paths, anchor-relative low-circuit repair, challenge/reopening, intrinsic common-normal moment composition](PNPSection83GuardedHistoryBoundaryMoment20261201.md). #1560 f29f7fb4 donor; no new native owner. 22 structured guarded reopens (N128 degree128, one signed edit,14 gates,515 steps), 1600 random original inputs, 40 partial horizons, three ANF schedule challenges reopened; 1932 boundary moment comparisons, 149 nonzero overlaps, rank1 dense-normal order9 controls, exact enclosure negative-Hunter but slower ordered-half join. JS executed, no native/CI, no universal coverage or complete data_clock. All thirteen contracts OPEN.
