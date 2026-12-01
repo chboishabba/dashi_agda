@@ -11,6 +11,7 @@ from scipy.linalg import block_diag, solve
 from solar_spherical_material_weld import construct, assembly_mesh
 from solar_spherical_geometry import geometry
 from solar_population_event import MASS, CHARGE, reaction, event
+from solar_earth_causal_material_transport import transport
 
 def finite(a):
     a=np.asarray(a,float)
@@ -90,6 +91,36 @@ def midpoint(x,J,R,C,a,dt):
     if abs(defect)>1e-8*scale:raise ValueError('midpoint ledger')
     return y,mid,b,float(loss)
 
+def inverse_event(pop,pool,heat,current,volume,formation,birth_velocity,T,dt,kinetics,
+                  absorbed,cooling,target_pop,target_heat):
+    """Reverse same original split reaction and kinetic event on a fixed cell.
+    Removal is already determined by initial density and duration. Target
+    birth counts specify the event, hence formation and kinetic work.
+    Thermal endpoint gives the unique required total deposition on this
+    slice; original reaction must reproduce the requested populations.
+    No HF propagation or independent heat actuator assumed.
+    """
+    pop,pool,current,formation,birth_velocity,target_pop=map(finite,(pop,pool,current,formation,birth_velocity,target_pop))
+    if target_pop.shape!=(3,) or np.any(target_pop<0) or not np.isclose(target_pop[0],target_pop[1:].sum(),rtol=1e-10,atol=0) or target_heat<0:
+        raise ValueError('target population/heat')
+    # Original removal is independent of deposited power.
+    removed,_,_=reaction(pop,pool,T,0.,dt,kinetics)
+    created=target_pop-pop+removed
+    if np.any(created<0) or np.any(created[1:]>pool+removed[1:]):
+        raise ValueError('selected target outside reaction support')
+    predicted,_,kin=event(current,pop,removed,created,birth_velocity,volume)
+    chemical=volume*((target_pop-pop)@formation)
+    D=target_heat-heat+chemical+kin[0]-kin[1]-kin[2]+cooling
+    paid=D-absorbed
+    scale=max(abs(D),abs(absorbed),abs(chemical),abs(heat),target_heat,cooling,sum(kin),1e-30)
+    if paid<-1e-9*scale:raise ValueError('selected target requires additional cooling')
+    paid=max(0.,paid)
+    r,b,new_pool=reaction(pop,pool,T,(absorbed+paid)/dt,dt,kinetics)
+    actual=pop-r+b
+    if not np.allclose(actual,target_pop,rtol=1e-9,atol=1e-9*max(np.max(pop),np.max(target_pop),1e-30)):
+        raise ValueError('selected target incompatible with original kinetic law')
+    return float(paid)
+
 class Planet:
     def __init__(self,radii,level,material,tubes,ya,ground_y,dt,delay_steps,collision_law):
         """Each original tetra owns a material cell. Each exterior face has
@@ -143,11 +174,17 @@ class Planet:
         return [self.x.copy(),*map(np.copy,self.z),self.down.copy(),self.up.copy(),self.pop.copy(),self.pool.copy(),self.heat.copy()]
     def energy(self):
         return (self.x@self.x+sum(z@z for z in self.z))/2+self.dt*(np.sum(self.down**2)+np.sum(self.up**2))+self.heat.sum()+np.einsum('is,i,s->',self.pop,self.vol,self.chem)
-    def step(self,outer,deposition,cooling,eta=1.):
+    def step(self,outer,deposition,cooling,eta=1.,target_population=None,target_heat=None,transport_map=None):
         """Advance entire finite system. External deposit in J, not antenna
         watts. Source waves, field memory, transit queues and populations
         retained. Refuse unpaid birth/thermal events transactionally.
         """
+        reverse=target_population is not None or target_heat is not None
+        if reverse:
+            if deposition is not None or target_population is None or target_heat is None:raise ValueError('declare either deposition or complete target')
+            target_population,target_heat=map(finite,(target_population,target_heat))
+            if target_population.shape!=(self.n,3) or target_heat.shape!=(self.n,):raise ValueError('target chart')
+            deposition=np.zeros(self.n)
         outer,deposition,cooling=map(finite,(outer,deposition,cooling))
         if outer.shape!=(len(self.tubes),) or deposition.shape!=(self.n,) or cooling.shape!=deposition.shape or min(deposition.min(),cooling.min())<0 or not 0<eta<=1:
             raise ValueError('input domain')
@@ -162,6 +199,12 @@ class Planet:
         local=(dt*np.diag(R)*mid**2)[self.ne+self.nf:].reshape(self.n,9).sum(axis=1)
         if abs(loss-ground-local.sum())>1e-8*max(abs(loss),ground,local.sum(),1e-30):raise ValueError('collision partition')
         pop=self.pop.copy();pool=self.pool.copy();heat=self.heat.copy()
+        # Reverse target describes the pre-transport material endpoint. Do
+        # not alias it with an after-transport target.
+        if reverse:
+            for i in range(self.n):
+                sl=slice(self.ne+self.nf+9*i,self.ne+self.nf+9*i+9)
+                deposition[i]=inverse_event(pop[i],pool[i],heat[i],x[sl],self.vol[i],self.chem,self.birth[i],self.base[i]+heat[i]/self.cap[i],dt,self.mat['kinetics'],local[i],cooling[i],target_population[i],target_heat[i])
         for i in range(self.n):
             r,b,pool[i]=reaction(pop[i],pool[i],self.base[i]+heat[i]/self.cap[i],(local[i]+deposition[i])/dt,dt,self.mat['kinetics'])
             sl=slice(self.ne+self.nf+9*i,self.ne+self.nf+9*i+9)
@@ -169,6 +212,11 @@ class Planet:
             chem=self.vol[i]*((new-pop[i])@self.chem)
             heat[i]+=local[i]+deposition[i]-cooling[i]-chem-w[0]+w[1]+w[2];pop[i]=new
             if heat[i]<0:raise ValueError('unpaid selected material event')
+        if reverse and (not np.allclose(pop,target_population,rtol=1e-9,atol=1e-9*max(np.max(pop),1e-30)) or not np.allclose(heat,target_heat,rtol=1e-9,atol=1e-9*max(np.max(heat),np.max(target_heat),1e-30))):raise ValueError('target forward replay')
+        mixing=0.
+        if transport_map is not None:
+            pop,pool,heat,current,w=transport(transport_map,model['simplices'][3],self.vol,pop,pool,heat,x[self.ne+self.nf:].reshape(self.n,9))
+            x[self.ne+self.nf:]=current.ravel();mixing=w['mixing_J']
         # Actual in-flight samples retain memory; arrival cannot precede launch.
         D=np.vstack((self.down[1:],down));U=np.vstack((self.up[1:],up))
         after=(x@x+sum(y@y for y in z))/2+dt*(np.sum(D**2)+np.sum(U**2))+heat.sum()+np.einsum('is,i,s->',pop,self.vol,self.chem)
@@ -177,7 +225,7 @@ class Planet:
         if abs(defect)>1e-8*max(abs(after),abs(before),incoming,paid,1e-30):raise ValueError('complete energy ledger')
         self.x,self.z,self.down,self.up,self.pop,self.pool,self.heat=x,z,D,U,pop,pool,heat
         return dict(incident_J=float(incoming),outgoing_J=float(outgoing),tube_loss_J=tube_loss,
-                    ground_loss_J=ground,collision_internal_J=float(local.sum()),controller_input_J=paid,
+                    ground_loss_J=ground,collision_internal_J=float(local.sum()),transport_mixing_J=mixing,controller_input_J=paid,
                     driver_loss_J=float(driver_loss),cooling_J=float(cooling.sum()),storage_delta_J=float(after-before),
                     defect_J=float(defect),physical_admission=False)
     def run(self,steps,rtol=1e-9,atol=0.):
@@ -208,5 +256,9 @@ def fixture():
     p.step(**s);assert np.linalg.norm(p.x)==0
     p.step(**s);assert np.linalg.norm(p.x)>0
     assert p.energy()>0
+    # Same original frozen kinetics, a paid heat target at zero field;
+    # all other state and source conditions identical.
+    p=make(1.);r=p.step(z,None,np.zeros(n),target_population=p.pop.copy(),target_heat=np.ones(n),transport_map=np.eye(n))
+    assert abs(r['controller_input_J']-n)<1e-8 and np.array_equal(p.heat,np.ones(n))
     print('PASS actual Whitney boundary, delayed wave coupling and full finite energy/return controls',flush=True)
 if __name__=='__main__':fixture()
