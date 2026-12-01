@@ -2244,3 +2244,40 @@ this companion measures proof-producing modes separately. Native
 kernel pending; no CI. Next measured cut: compose only admitted
 Pareto candidates, then explicit publication protocol and retry
 prefix DAG reuse if charged cost warrants it. No normality dependency.
+
+
+### COMP6k — canonical indexed prefix DAG for proof-producing retries (SOURCE ONLY)
+
+Parent df3c69e24902f41468f5faa8b575ee89fdf1ae35. The original
+suffix-only affine edge donor and retained-cell classifier serve
+projective/rational consumers; the P9GCD1 codec additionally fixes
+the exact midpoint tree and reduced gauge. Appending an old whole
+root to a suffix generally changes this tree. Do not silently use
+an associative rational equivalence as literal trace equality.
+New --compact-trace-fused-dag retains a bounded disjoint frontier
+of exact [a,b) nodes that are also canonical nodes in the next
+scheduled cutoff. Cache key is the literal interval, fixed source,
+threshold 2 and midpoint rule. Coordinates and postorder factor
+spans are retained; selected ancestors suppress nested cache
+entries. At retry only matching interval nodes can reopen; other
+nodes use the same reducedMerge helper. Reopened bytes are streamed
+from the previous private buffer in bounded chunks. No rejected
+floor, root or stage is published; retry drops unmatched frontier
+and replaces the previous private stream. Max 4096 entries per
+frontier, at most 8192 across two maps; byte residency is not
+constant and includes two streams and copied GMP coordinates.
+The ordinary and original fused reduced paths remain comparators.
+Counts: scheduled merges = computed merges + reused merges;
+source_traversals counts root requests, not physically visited nodes.
+Exact topology diagnostic (not physical benchmark): for 10k digits,
+cutoff 716 -> 760, min width 4 gives 17 common maximal intervals,
+105 potential reused merges; 100k cutoff 7144 -> 7590 gives 205
+intervals, 1044 potential reused merges. This is not a speed claim.
+Four-mode harness measures wall/RSS/replay, exact literal bytes,
+forced retry and cap refusal, plus reuse counters. Source only,
+no compilation or execution receipt. First-attempt cache overhead
+may outweigh rare retries; keep optional. Next evaluate a fixed
+cutoff root-only repair (whole-root reuse) and batch proof trace
+publication; external arbitrary suffix reuse needs a new topology
+codec and independent proof replay, not assumed here. No CI or
+kernel promotion. Existing 414-run arithmetic campaign pending.

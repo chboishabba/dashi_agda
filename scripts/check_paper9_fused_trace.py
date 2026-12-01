@@ -16,7 +16,8 @@ def execute(binary, digits, receipt, trace, mode):
     start = monotonic()
     flags = {'post_admission':'--compact-trace',
              'fused':'--compact-trace-fused',
-             'fused_reduced':'--compact-trace-fused-reduced'}
+             'fused_reduced':'--compact-trace-fused-reduced',
+             'fused_dag':'--compact-trace-fused-dag'}
     # Independent process RSS, not cumulative RUSAGE_CHILDREN. GNU time
     # reports KiB on Linux. Time includes publication and process startup.
     rss_path = trace.with_suffix('.rss')
@@ -29,11 +30,21 @@ def execute(binary, digits, receipt, trace, mode):
     assert rss > 0
     line, = [l for l in proc.stdout.splitlines() if l.startswith('TRACE_SUMMARY ')]
     row = dict(x.split('=', 1) for x in line.split()[1:])
-    return elapsed, rss, {k:int(v) if k!='mode' else v for k,v in row.items()}
+    row = {k:int(v) if k!='mode' else v for k,v in row.items()}
+    if mode=='fused_dag':
+        dag, = [l for l in proc.stdout.splitlines() if l.startswith('DAG_SUMMARY ')]
+        row.update({k:int(v) for k,v in (x.split('=',1) for x in dag.split()[1:])})
+        assert row['computed_merges']+row['reused_merges']==row['scheduled_merges']
+        assert row['peak_entries']<=8192
+        if row['attempts']==1:
+            assert row['hits']==row['reused_merges']==row['reopened_bytes']==0
+        else:
+            assert row['hits']>0 and row['reused_merges']>0 and row['reopened_bytes']>0
+    return elapsed, rss, row
 
 
 def matched(binary, digits, reps, folder, retry=False):
-    modes = ('post_admission', 'fused', 'fused_reduced')
+    modes = ('post_admission', 'fused', 'fused_reduced', 'fused_dag')
     paths = {m:(folder/(m+'.receipt'), folder/(m+'.trace')) for m in modes}
     timings = {m:[] for m in modes}
     counts = {m:[] for m in modes}
@@ -91,12 +102,12 @@ def main():
         rec,trace=folder/'refused.receipt',folder/'refused.trace'
         # Existing destination files must not be touched by a failed stage.
         for p in (rec,trace): p.write_bytes(b'preexisting\n')
-        for mode in ('--compact-trace-fused','--compact-trace-fused-reduced'):
+        for mode in ('--compact-trace-fused','--compact-trace-fused-reduced','--compact-trace-fused-dag'):
             proc=subprocess.run([str(a.refusal_binary.resolve()),'10000',str(rec),str(trace),mode],
                                 capture_output=True,text=True,timeout=15)
             assert proc.returncode!=0 and 'test attempt cap before admission' in proc.stderr
             assert all(p.read_bytes()==b'preexisting\n' for p in (rec,trace))
-        print(json.dumps(dict(schema='paper9-fused-trace-v2',cases=rows,failed_stage_publication_refused=True,kernel_checked=False)),flush=True)
+        print(json.dumps(dict(schema='paper9-fused-trace-v3',cases=rows,failed_stage_publication_refused=True,kernel_checked=False)),flush=True)
 
 
 if __name__=='__main__': main()

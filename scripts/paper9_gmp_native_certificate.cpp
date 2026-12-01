@@ -9,6 +9,8 @@
 #include <limits>
 #include <cstdint>
 #include <optional>
+#include <map>
+#include <array>
 #include "pi_p0_certified_prefix_batch.hpp"
 
 static void require(bool b, const char* msg) {
@@ -37,23 +39,9 @@ static void writeFactor(std::ostream& out,const Z& g) {
  writeU32(out,static_cast<uint32_t>(count));
  out.write(reinterpret_cast<const char*>(buf.data()),count);
 }
-static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& out,bool compact=false,bool reduced=false) {
- if(a==b){if(!compact)out<<"empty "<<a<<"\n";return {1,1,0};}
- if(b-a==1){
-  auto v=split(a,b,threshold);
-  if(!compact)out<<"leaf "<<a<<" "<<v.p<<" "<<v.q<<" "<<v.t<<"\n";
-  return v;
- }
- unsigned m=a+(b-a)/2;
- auto l=traceSplit(a,m,threshold,out,compact,reduced),r=traceSplit(m,b,threshold,out,compact,reduced);
- require(l.q>0&&r.q>0,"nonpositive child denominator");
- // Same original signed projective merge; gcd divides both coordinates
- // by construction. Keep the factor, not copies of unreduced products.
- // The independent compact reader rechecks both exact divisions.
- if(reduced){
-  require(compact,"reduced merge requires compact trace");
+static Triple reducedMerge(Triple l,Triple r,unsigned width,unsigned threshold,std::ostream& out) {
   Z g=1;
-  if(b-a>=threshold){
+  if(width>=threshold){
    mpz_gcd(g.get_mpz_t(),l.p.get_mpz_t(),r.q.get_mpz_t());
    require(g>0,"invalid cross gcd");
    if(g!=1){
@@ -71,6 +59,23 @@ static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& 
   require(l.q>0,"nonpositive joined denominator");
   writeFactor(out,g);
   return l;
+}
+static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& out,bool compact=false,bool reduced=false) {
+ if(a==b){if(!compact)out<<"empty "<<a<<"\n";return {1,1,0};}
+ if(b-a==1){
+  auto v=split(a,b,threshold);
+  if(!compact)out<<"leaf "<<a<<" "<<v.p<<" "<<v.q<<" "<<v.t<<"\n";
+  return v;
+ }
+ unsigned m=a+(b-a)/2;
+ auto l=traceSplit(a,m,threshold,out,compact,reduced),r=traceSplit(m,b,threshold,out,compact,reduced);
+ require(l.q>0&&r.q>0,"nonpositive child denominator");
+ // Same original signed projective merge; gcd divides both coordinates
+ // by construction. Keep the factor, not copies of unreduced products.
+ // The independent compact reader rechecks both exact divisions.
+ if(reduced){
+  require(compact,"reduced merge requires compact trace");
+  return reducedMerge(std::move(l),std::move(r),b-a,threshold,out);
  }
  Z g=1,lp=l.p,rq=r.q;
  if(b-a>=threshold){
@@ -91,6 +96,87 @@ static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& 
  return v;
 }
 
+// The canonical midpoint tree is a path-indexed DAG. Only a literal
+// [a,b) subtree shared by the next tree can retain its reduced gauge.
+// Cache entries are a disjoint frontier, not all overlapping ancestors.
+// Trace spans reference one private stage stream; no per-node trace copy.
+struct PrefixDAG {
+ using Key=std::pair<unsigned,unsigned>;
+ struct Entry {Triple value;std::streamoff begin,length;};
+ using Frontier=std::map<Key,Entry>;
+ static constexpr size_t cap=4096;
+ static constexpr unsigned minWidth=4;
+ Frontier old,next;
+ std::optional<std::stringstream> previous;
+ uint64_t hits=0,reusedMerges=0,computedMerges=0,retainedNodes=0,reopenedBytes=0;
+ size_t peakEntries=0;
+ static bool canonical(unsigned root,unsigned a,unsigned b){
+  unsigned l=0,r=root;
+  if(a>=b||b>root)return false;
+  while(l!=a||r!=b){
+   unsigned m=l+(r-l)/2;
+   if(r-l<=1)return false;
+   if(b<=m)r=m;
+   else if(a>=m)l=m;
+   else return false;
+  }
+  return true;
+ }
+ static std::streamoff pos(std::stringstream& out){
+  auto p=out.tellp();require(p!=std::streampos(-1),"trace offset failed");
+  return static_cast<std::streamoff>(p);
+ }
+ void reopen(const Entry& e,std::stringstream& out){
+  require(previous.has_value()&&e.begin>=11&&e.length>0,"invalid retained span");
+  previous->clear();previous->seekg(e.begin);
+  require(bool(*previous),"retained seek failed");
+  std::array<char,16384> buf;
+  auto left=e.length;
+  while(left>0){
+   auto take=static_cast<std::streamsize>(std::min<std::streamoff>(left,buf.size()));
+   previous->read(buf.data(),take);
+   require(previous->gcount()==take,"retained span truncated");
+   out.write(buf.data(),take);require(bool(out),"retained span write failed");
+   left-=take;
+  }
+  reopenedBytes+=static_cast<uint64_t>(e.length);
+ }
+ Triple walk(unsigned a,unsigned b,unsigned nextRoot,std::stringstream& out,bool retain=true){
+  if(b-a==1)return split(a,b,2);
+  // Do not retain nested coordinates: at most one frontier owner per leaf.
+  const bool keep=retain&&next.size()<cap&&b-a>=minWidth&&canonical(nextRoot,a,b);
+  const auto begin=keep?pos(out):0;
+  auto it=old.find({a,b});
+  Triple value;
+  if(it!=old.end()){
+   reopen(it->second,out);
+   value=std::move(it->second.value);
+   old.erase(it);
+   ++hits;reusedMerges+=b-a-1;
+  }else{
+   unsigned m=a+(b-a)/2;
+   // A selected ancestor owns the entire span; descendants cannot also
+   // be retained. If the next root changes again, a missed cache entry
+   // is reconstructed rather than relying on a stale gauge.
+   auto l=walk(a,m,nextRoot,out,retain&&!keep);
+   auto r=walk(m,b,nextRoot,out,retain&&!keep);
+   value=reducedMerge(std::move(l),std::move(r),b-a,2,out);
+   ++computedMerges;
+  }
+  if(keep){
+   next.emplace(Key{a,b},Entry{value,begin,pos(out)-begin});
+   ++retainedNodes;
+   peakEntries=std::max(peakEntries,old.size()+next.size());
+  }
+  return value;
+ }
+ void retry(std::stringstream&& stage){
+  // The rejected admission is never published. Only deterministic
+  // source subtrees (not its floor or root witness) may be reopened.
+  old=std::move(next);next.clear();
+  previous.emplace(std::move(stage));
+ }
+};
 struct Window {
  Z lowN,lowD,highN,highD;
 };
@@ -119,11 +205,12 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
 int main(int argc,char** argv) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
-  const bool reduced=!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced";
+  const bool dag=!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-dag";
+  const bool reduced=dag||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced");
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -146,6 +233,9 @@ int main(int argc,char** argv) {
   unsigned bits=static_cast<unsigned>(std::ceil(digits*std::log2(10.0)))+64;
 #endif
   unsigned traceTraversals=0,discardedTraces=0;
+  std::optional<PrefixDAG> prefixDAG;
+  if(dag)prefixDAG.emplace();
+  uint64_t scheduledMerges=0;
   Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
   for(;;) {
    ++attempts;
@@ -158,7 +248,12 @@ int main(int argc,char** argv) {
    if(reduced){
     reducedStage.emplace(std::ios::in|std::ios::out|std::ios::binary);
     reducedStage->write("P9GCD1\n",7);writeU32(*reducedStage,n);
-    a=traceSplit(0,n,2,*reducedStage,true,true);
+    if(dag){
+     const unsigned nextRoot=n+std::max(1u,n/16);
+     scheduledMerges+=n-1;
+     a=prefixDAG->walk(0,n,nextRoot,*reducedStage);
+     require(prefixDAG->computedMerges+prefixDAG->reusedMerges==scheduledMerges,"DAG merge accounting");
+    }else a=traceSplit(0,n,2,*reducedStage,true,true);
     require(bool(*reducedStage),"staged reduced trace write failed");
     ++traceTraversals;
    }else if(fused){
@@ -228,10 +323,14 @@ int main(int argc,char** argv) {
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
-    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(reduced?"fused_reduced":(fused?"fused":"post_admission"))
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission")))
       <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
       <<" source_traversals="<<(fused?attempts:attempts+traceTraversals)
       <<" discarded_traces="<<discardedTraces<<"\n";
+    if(dag)std::cout<<"DAG_SUMMARY hits="<<prefixDAG->hits
+      <<" reused_merges="<<prefixDAG->reusedMerges<<" computed_merges="<<prefixDAG->computedMerges
+      <<" scheduled_merges="<<scheduledMerges<<" retained_nodes="<<prefixDAG->retainedNodes
+      <<" peak_entries="<<prefixDAG->peakEntries<<" reopened_bytes="<<prefixDAG->reopenedBytes<<"\n";
     // No proof receipt is asserted here. Kernel acceptance is separate.
     std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits
              <<" sha="<<paper9_prefix_batch::digest(output)<<"\n";
@@ -244,6 +343,7 @@ int main(int argc,char** argv) {
    unsigned dn=std::max(1u,n/16),db=std::max(32u,bits/16);
    require(n<=std::numeric_limits<unsigned>::max()-dn&&
            bits<=std::numeric_limits<unsigned>::max()-db,"retry overflow");
+   if(dag)prefixDAG->retry(std::move(*reducedStage));
    n+=dn;bits+=db;
   }
  } catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}

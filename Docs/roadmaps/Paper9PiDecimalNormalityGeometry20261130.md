@@ -1314,3 +1314,14 @@ zero, sign, repeated observations and path in any reduction. Do not
 infer cancellation from finite de Bruijn or Mathieu cardinality.
 Fastest certified pi independent; COMP6j optimizes the exact source
 producer for both consumers. No normality proof or new execution.
+
+
+### COMP6k — shared exact source path for normality observations
+
+The new optional midpoint DAG reuses only canonical indexed source
+subtrees across cutoff repair. This is a cost/path reuse donor for
+original moving source observations, not an asymptotic estimator.
+Neither cache hits nor signed source identity establish cancellation.
+The existing actualEndpoint/effectiveEndpoint premises remain
+unchanged. Retain actual signed word refinement residual and zero
+modes; P0 and normality remain separate acceptance lanes.
