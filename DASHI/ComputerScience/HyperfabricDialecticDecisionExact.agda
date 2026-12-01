@@ -192,3 +192,53 @@ blockedRegion = record
 
 blockedAvoids : N.Avoids Target blocked
 blockedAvoids = N.regionExcludesTarget blockedRegion
+
+-- Reaching the pointwise complement is not the complement of eventual
+-- reachability. Both can be witnessed on the very same original orbit.
+complementAlsoReached : N.Reaches (λ s → Target s → ⊥) initial
+complementAlsoReached = zero , initialMiss
+
+bothTargetsReached :
+  N.Reaches Target initial × N.Reaches (λ s → Target s → ⊥) initial
+bothTargetsReached = (2 , refl) , complementAlsoReached
+
+------------------------------------------------------------------------
+-- Sophontic-style paired control: an exact label-changing pair does not
+-- establish a global geometric action. Here both labels have proof
+-- witnesses on their original histories, not guessed training labels.
+------------------------------------------------------------------------
+
+certifiedInitial : N.Reaches Target initial
+certifiedInitial = 2 , refl
+
+certifiedPending : N.Reaches Target pending
+certifiedPending = 1 , refl
+
+certifiedHit : N.Reaches Target hit
+certifiedHit = zero , refl
+
+model : State → T.Trit
+model initial = T.pos
+model pending = T.pos
+model hit = T.pos
+model blocked = T.neg
+
+changeSeed : State → State
+changeSeed initial = blocked
+changeSeed pending = pending
+changeSeed hit = hit
+changeSeed blocked = initial
+
+pairedIntervention : SI.SemanticIntervention State T.Trit
+pairedIntervention = SI.semantic-intervention changeSeed T.inv SI.labelChanging
+  "synthetic source-seed perturbation, not Sophontic model data"
+
+pairedInitialCorrect : SI.PairCorrect model pairedIntervention initial
+pairedInitialCorrect = SI.pair-correct refl
+
+posNotNeg : T.pos ≡ T.neg → ⊥
+posNotNeg ()
+
+heldOutPendingRefutesGlobalFit :
+  SI.ModelEquivariance model pairedIntervention → ⊥
+heldOutPendingRefutesGlobalFit law = posNotNeg (SI.commutes law pending)
