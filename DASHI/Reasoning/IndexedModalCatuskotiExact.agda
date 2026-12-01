@@ -138,6 +138,67 @@ module Frame (W : Set) (R : W → W → Set) where
   s5SecondImpossible tr sy v w ((u , ru , yes) , (z , rz , no)) =
     no (diverseBackward tr v z u (tr z w u (sy w z rz) ru) yes)
 
+  -- Explicitly transport the classical syntax through the constructive witness
+  -- layer. No unqualified classical principle is asserted by this module.
+  mapMixed : (P Q : W → Set) →
+    ((u : W) → P u → Q u) → ((u : W) → Q u → P u) →
+    (w : W) → Mixed P w → Mixed Q w
+  mapMixed P Q forward backward w ((a , ra , pa) , (b , rb , notPb)) =
+    (a , ra , forward a pa) , (b , rb , λ qb → notPb (backward b qb))
+
+  classicalSecond : (W → T.TetralemmaPosition) → W → Set
+  classicalSecond v = WeakContingency (NoFixed v)
+
+  classicalThird : (W → T.TetralemmaPosition) → W → Set
+  classicalThird v = WeakContingency (classicalSecond v)
+
+  classicalSecondToWitness : DNE →
+    (v : W → T.TetralemmaPosition) (w : W) → classicalSecond v w → second v w
+  classicalSecondToWitness dne v w h =
+    mapMixed (NoFixed v) (first v)
+      (noFixedToDiverse dne v) (diverseToNoFixed v) w
+      (weakToMixed dne (NoFixed v) w h)
+
+  witnessToClassicalSecond : DNE →
+    (v : W → T.TetralemmaPosition) (w : W) → second v w → classicalSecond v w
+  witnessToClassicalSecond dne v w h =
+    mixedToWeak (NoFixed v) w
+      (mapMixed (first v) (NoFixed v)
+        (diverseToNoFixed v) (noFixedToDiverse dne v) w h)
+
+  classicalThirdToWitness : DNE →
+    (v : W → T.TetralemmaPosition) (w : W) → classicalThird v w → third v w
+  classicalThirdToWitness dne v w h =
+    mapMixed (classicalSecond v) (second v)
+      (classicalSecondToWitness dne v) (witnessToClassicalSecond dne v) w
+      (weakToMixed dne (classicalSecond v) w h)
+
+  witnessToClassicalThird : DNE →
+    (v : W → T.TetralemmaPosition) (w : W) → third v w → classicalThird v w
+  witnessToClassicalThird dne v w h =
+    mixedToWeak (classicalSecond v) w
+      (mapMixed (second v) (classicalSecond v)
+        (witnessToClassicalSecond dne v) (classicalSecondToWitness dne v) w h)
+
+  classicalS4ThirdToSecond : DNE → Transitive →
+    (v : W → T.TetralemmaPosition) (w : W) →
+    classicalThird v w → classicalSecond v w
+  classicalS4ThirdToSecond dne tr v w h =
+    witnessToClassicalSecond dne v w
+      (s4ThirdToSecond tr v w (classicalThirdToWitness dne v w h))
+
+  classicalS4SecondToThird : DNE → Reflexive → Transitive →
+    (v : W → T.TetralemmaPosition) (w : W) →
+    classicalSecond v w → classicalThird v w
+  classicalS4SecondToThird dne rr tr v w h =
+    witnessToClassicalThird dne v w
+      (s4SecondToThird rr tr v w (classicalSecondToWitness dne v w h))
+
+  classicalS5SecondImpossible : DNE → Transitive → Symmetric →
+    (v : W → T.TetralemmaPosition) (w : W) → classicalSecond v w → ⊥
+  classicalS5SecondImpossible dne tr sy v w h =
+    s5SecondImpossible tr sy v w (classicalSecondToWitness dne v w h)
+
   -- Modal values are qualified at the same proposition, opposition and scope.
   -- No computational accessibility or physical possibility is inferred.
   module ClaimValuation {Claim : Set}

@@ -81,3 +81,23 @@ Result from executing the identical regression function before committing:
 ```
 
 Not an Agda kernel run, source-world verification, or trained-model result.
+
+## Second cut — classical transport, coverage and OODA calibration
+
+- Classical second/third formulas now transport explicitly in both directions
+  through the witness semantics under DNE; S4 stabilization and S5 obstruction
+  have direct classical-tier endpoints (serial/reflexive interpretation of
+  complex b/n conjuncts remains the specification boundary).
+- ModalObservationCoverageBidiExact: sound sample vs complete coverage,
+  positive pair and invariant counterexample receipts, coverage-gated universal
+  claim, explicit singleton countermodel and complete sample.
+- ModalConsumerOODABidiExact: actual Bidi.MeasuredFibre, strict refinement,
+  ConsumerClosingCandidate, MixedClosingCandidate and OODA close/continue
+  constructors on the two pooled-collision fixtures. Both observation outcomes
+  close this consumer; the observable is a context valuation, not a circular
+  direct measurement of the desired answer. Synthetic calibration only.
+
+P1 items 2–3 have typed finite exemplars now, not deployed interfaces.
+Remaining: kernel and aggregate admission; live hyperfabric enumeration
+and source admission; general candidate discovery/cost; actual dialogic and
+native SLR/ITIR/learner runtime integration.
