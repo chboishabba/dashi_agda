@@ -135,3 +135,76 @@ module SourceWordResidual
 -- source-owned semantic valuations, and typed pants five-field
 -- signatures. Do NOT claim neural group equivariance or Leech
 -- lattice membership from these XOR reconstruction identities.
+
+
+-- A compact *representation* need not identify two unequal histories.
+-- Predict from the retained chart, revision and acknowledged baseline
+-- (all included in Q), then retain the exact signed byte defect. Unlike
+-- SourceWordPacket, this packet need not store the raw history twice.
+-- Reuse XOR cancellation and the original input-indexed future theorem.
+module PredictiveResidual
+  (Bytes Q Input Output : Set)
+  (_xor_ : Bytes → Bytes → Bytes)
+  (cancel : (actual predicted : Bytes) →
+    (actual xor predicted) xor predicted ≡ actual)
+  (chart : Bytes → Q)
+  (predict : Q → Bytes)
+  (step : Input → Bytes → Bytes)
+  (observe : Input → Bytes → Output) where
+
+  Packet : Set
+  Packet = Q × Bytes
+
+  encode : Bytes → Packet
+  encode x = chart x , (x xor predict (chart x))
+
+  decode : Packet → Bytes
+  decode (q , defect) = defect xor predict q
+
+  roundtrip : (x : Bytes) → decode (encode x) ≡ x
+  roundtrip x = cancel x (predict (chart x))
+
+  sym : ∀ {A : Set} {x y : A} → x ≡ y → y ≡ x
+  sym refl = refl
+
+  trans : ∀ {A : Set} {x y z : A} → x ≡ y → y ≡ z → x ≡ z
+  trans refl q = q
+
+  injective : (x y : Bytes) → encode x ≡ encode y → x ≡ y
+  injective x y same =
+    trans (sym (roundtrip x)) (trans (Future.cong decode same) (roundtrip y))
+
+  encodedStep : Input → Packet → Packet
+  encodedStep u p = encode (step u (decode p))
+
+  encodedObserve : Input → Packet → Output
+  encodedObserve u p = observe u (decode p)
+
+  transitionSquare : (u : Input) (x : Bytes) →
+    encodedStep u (encode x) ≡ encode (step u x)
+  transitionSquare u x = Future.cong (λ h → encode (step u h)) (roundtrip x)
+
+  observationSquare : (u : Input) (x : Bytes) →
+    encodedObserve u (encode x) ≡ observe u x
+  observationSquare u x = Future.cong (observe u) (roundtrip x)
+
+  allWordsReopen : (us : List Input) (x : Bytes) →
+    Future.trace encodedStep encodedObserve us (encode x) ≡
+    Future.trace step observe us x
+  allWordsReopen [] x = refl
+  allWordsReopen (u ∷ us) x =
+    Future.cong₂ _∷_ (observationSquare u x)
+      (trans (Future.cong (Future.trace encodedStep encodedObserve us)
+        (transitionSquare u x)) (allWordsReopen us (step u x)))
+
+  allFibreWords : (us : List Input) (x y : Bytes) →
+    encode x ≡ encode y → Future.trace step observe us x ≡
+    Future.trace step observe us y
+  allFibreWords = Future.inputIndexedTraceDescent step observe encode
+    (λ u x y same → Future.cong (observe u) (injective x y same))
+    (λ u x y same → Future.cong (λ h → encode (step u h)) (injective x y same))
+
+-- This covers exact predictor/defect semantics once actual byte
+-- cancellation and the declared revision-indexed predictor are supplied.
+-- It does not prove the concrete JQ1 parser, native determinism, a smaller
+-- noninjective quotient, or compression ratio.

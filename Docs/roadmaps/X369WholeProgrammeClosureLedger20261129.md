@@ -877,3 +877,62 @@ No distributed optimizer, exactly-once WAN or learned compression
 promotion. Native acceptance uses explicit new warm registration
 with method process_federated and chunk_steps=1; preserve all old
 accepted registrations. Current Leech head 308de87.
+
+
+### CURRENT — adaptive learning / exact predictive history / same-source action (Dec 1)
+Targeted donor audit: Leech #4 7a94a79, #5 308de87; DASHI #1550
+adf3030, #1291 c68b44f, #1217 09166d57. Default-branch code search
+did not recover the branch-only full E8/Leech owner; PR file listing
+and explicit branch fetch did. No blanket absence assertion.
+Recovered PR5 audit_x369_actual_leech_neural_action.py (pinned
+original Conway matrix and XOR exact rechart); PR1550
+X369FullNativeE8LeechPriorWeldExact, X369OriginalSourceArbitraryWordResidualExact,
+X369RetainedChartFutureSeparationExact, X369ForwardOnlyBlockRefinementExact,
+concrete Golay glue membership/basis script and original pants roadmap.
+Also PR5 x369_affine_future_profile and x369_source_future_acceptance.
+No reason to reconstruct E8/Leech or future equivalence from cardinality.
+P3 runtime 280617a explicit adaptive arm: actual signed relative
+rows plus native complement, small orthogonalized plane, antithetic
+finite secants, curvature-scaled joint proposal and two bounded radii,
+all trials actual full affected suffix; exact full objective/CE/count
+replay and strict improvement or rollback. Separate absolute slot7
+covers every active parameter family incl rank>2 and endpoints.
+Existing final Fisher and original coordinate owner reused. Native
+coordinates remain accessible; no global derivative, convergence,
+rank or efficiency proof. New matched campaign optional arms.
+Formal forward owner adds exact scaled odd/even probe inversion
+and arbitrary finite prefix operation-count identity; no analytic
+derivative inference across changed routing cells.
+P2/P4 runtime db2fad5: geometry_replay visits actual unified
+AR/block source step, all expert histories, exact JQ1 raw/zlib/signed
+predictive packets with optional previous decoded local archive
+baseline and raw fallback. Byte-exact reopen and original output/
+history/ID/sign/weight replay; full rollout and cached block trace
+comparison. Actual E8 A2 chart reflection retained by byte correction;
+optional pinned original Conway lift uses existing validator.
+Raw diagonal and fixed-input intervention defects are distinct from
+exact reopened-source transport. No learned lattice membership
+or equivariance asserted. Exact Golay membership/basis inverse
+exists for integer coordinates /sqrt8; no implicit learned alignment.
+New federation_process_codec exact authenticated selected-batch
+JQ1 mode uses trusted local pipe; raw/packed counts and encoder
+cost. Inactive histories at source, no mutable remote ACK baseline.
+JQ1 decoder size checked before allocation.
+Formal PredictiveResidual in original arbitrary-word owner gives
+exact predictor/defect BIDI, induced observation and transition
+squares and all-word equality using existing XOR cancel law and
+future owner. Declared revision/baseline part of predictor chart;
+this is lossless representation, not a noninjective fitted quotient.
+Remaining full endpoint: actual native/kernel acceptance; benchmark
+adaptive vs original Fisher/coordinate/AdamW on matched work and
+quality (not assumed faster), genuine learned action equivariance
+only where actual intervention passes and lattice membership only
+under explicit aligned source, smaller noninjective history chart
+requires source-specific universal square or separating words;
+persistent multi-host worker and fault-injection/durability evidence;
+actual nonproduct stalk compatibility needs source port restrictions.
+P0 usable network and old accepted registrations remain independent.
+All source fixtures unrun; no CI or Agda kernel execution.
+Attribution unchanged: Kornienko original Leech-LILA, DASHI/JMD
+extensions; existing Conway/Sloane, Wilson, Seysen, Dust and Fourier
+donors retained. New warm registration required for changed code.

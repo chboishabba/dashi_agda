@@ -157,3 +157,36 @@ historyCellTransport : ∀ {H I : Set}
   (next : H → I → H) (h h′ : H) (i i′ : I) →
   h ≡ h′ → i ≡ i′ → next h i ≡ next h′ i′
 historyCellTransport next h .h i .i refl refl = refl
+
+
+-- Exact symmetric finite-probe algebra on the actual scalar objective
+-- values, without any differentiability or fixed route-cell hypothesis.
+-- These are scaled secants; no division or floating-point equality.
+secantOdd : ℤ → ℤ → ℤ
+secantOdd lo hi = hi - lo
+
+secantEven : ℤ → ℤ → ℤ → ℤ
+secantEven base lo hi = hi + lo - (+ 2) * base
+
+reopenProbeHi : ∀ base lo hi →
+  (+ 2) * base + secantEven base lo hi + secantOdd lo hi ≡ (+ 2) * hi
+reopenProbeHi b l h = solve 3 (λ b l h →
+  ((((con (+ 2) :* b) :+ ((h :+ l) :- (con (+ 2) :* b))) :+ (h :- l))
+    := (con (+ 2) :* h))) refl b l h
+
+reopenProbeLo : ∀ base lo hi →
+  (+ 2) * base + secantEven base lo hi - secantOdd lo hi ≡ (+ 2) * lo
+reopenProbeLo b l h = solve 3 (λ b l h →
+  ((((con (+ 2) :* b) :+ ((h :+ l) :- (con (+ 2) :* b))) :- (h :- l))
+    := (con (+ 2) :* l))) refl b l h
+
+-- Arbitrary finite candidate budget: retained prefix cost is separate
+-- from replay, including the original full-source acceptance forward.
+-- Exact operation-count algebra, not a wall-clock speed prediction.
+candidatePrefixCost : ∀ r p s →
+  (r + (+ 2)) * (p + s) - ((+ 2) * (p + s) + p + r * s)
+    ≡ (r - (+ 1)) * p
+candidatePrefixCost r p s = solve 3 (λ r p s →
+  ((((r :+ con (+ 2)) :* (p :+ s)) :-
+      (((con (+ 2) :* (p :+ s)) :+ p) :+ (r :* s)))
+    := ((r :- con (+ 1)) :* p))) refl r p s
