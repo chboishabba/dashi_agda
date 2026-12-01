@@ -1,4 +1,8 @@
 
+## Live Section82 indexed moment and ANF trace — 2026-12-01
+
+[Time-indexed intersection lattice, signed dual zero modes, trace replay, exact ANF terminal recovery](PNPSection82IndexedMomentANFTrace20261201.md). Actual five moment modes give identical original-source enclosure; 1760 moment comparisons, 39849 subset paths, repeated8192 events four occupied states. 28 quadratic/cubic rejecting reopens, 43828 original time edges, N4096 cubic37 gates. Corrected m1664256,k4 rho near1; no universal FFT/support or rank cutoff. Compact trace recipes and opt-in materialized traces, explicit residual refusal. JS executed; no native runs per user, no CI. ContinuationAllowance/data_clock integration and universal coverage remain open. All thirteen contracts OPEN.
+
 ## Live Section81 certified coarse enclosure and affine terminal observation — 2026-12-01
 
 [Exact Chebyshev/Newton forbidden-count error, intrinsic normal-component gluing, shared-budget producer, actual large-workspace terminal bypass and classical PRG region](PNPSection81CertifiedCoarseEnclosureTerminalAffine20261201.md). 106/160 verified witnesses despite nonpositive raw Hunter; 54 UNKNOWN; 19296 polynomial checks; 16 local blocks reopened n80; 12 shared-budget tests. Actual affine terminal replay 22/22 through N4096/work4096, 23 gates, exact clock. Native Lean #119 7a032213abae49c61902522d4d600c912a933fc8 arithmetic receiver source-written. Exact JS sources run in connector runtime, not CI/native; no universal coverage or unrestricted magnification. All thirteen contracts OPEN.

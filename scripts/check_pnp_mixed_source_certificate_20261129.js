@@ -97,20 +97,103 @@ function residualChart(n,input,cap){
 
 // Section81: original-CNF forbidden-count polynomial enclosure on intrinsic normal components.
 // BigInt exact arithmetic; Work is logical accounting, not a physical bit clock.
-function enclosureSolve(n,input,cap,maxDegree=2){
- const B=new Work(cap),stats={components:0,maxComponent:0,active:0,degree:[],moments:0,queries:0,repairs:0,failedDegrees:0,rootBounds:[]};
+
+// Section82: time-indexed exact intersection lattice. Every occurrence is
+// a separate include/exclude edge; canonical affine state is only a readout.
+// Null denotes inconsistent intersection, not an omitted path.
+function indexedMoments(flats,pins,d,deg,B,trace=false){
+ const canon=R=>{
+  const M=new Map();
+  for(let [a,b] of R){
+   for(const [k,[v,w]] of [...M].sort((a,b)=>b[0]-a[0])){
+    B.pay(1+d);if(a&bit(k)){a^=v;b^=w}
+   }
+   if(!a){if(b)return null;continue}
+   const k=a.toString(2).length;
+   for(const [j,[v,w]] of M){B.pay(1+d);if(v&bit(k))M.set(j,[v^a,w^b])}
+   M.set(k,[a,b]);
+  }
+  return [...M].sort((a,b)=>b[0]-a[0]).map(z=>z[1]);
+ };
+ const key=R=>R===null?"EMPTY":R.map(([a,b])=>a+":"+b).join(",");
+ const initial=canon(pins),root=key(initial);
+ let states=new Map([[root,{R:initial,v:[1n,...Array(deg).fill(0n)]}]]),layers=[],peak=1,edges=0,merges=0,zeroEdges=0;
+ for(let time=0;time<flats.length;time++){
+  const next=new Map(),links=[];
+  function push(id,R,v,shift,from){
+   B.pay(1+deg+id.length);let z=next.get(id);
+   if(!z){z={R,v:Array(deg+1).fill(0n)};next.set(id,z)}else merges++;
+   for(let j=shift;j<=deg;j++){B.pay(1);z.v[j]+=v[j-shift]}
+   edges++;if(id==="EMPTY")zeroEdges++;
+   if(trace){B.pay(1+from.length+id.length);links.push({from,to:id,include:shift})}
+  }
+  for(const [id,z] of states){
+   push(id,z.R,z.v,0,id);
+   if(z.v.slice(0,deg).some(v=>v!==0n)){
+    const R=z.R===null?null:canon(z.R.concat(flats[time]));
+    push(key(R),R,z.v,1,id);
+   }
+  }
+  states=next;peak=Math.max(peak,states.size);
+  if(trace)layers.push({time:time+1,event:time,edges:links});
+ }
+ const moments=Array(deg+1).fill(0n),zero=Array(deg+1).fill(0n),paths=Array(deg+1).fill(0n);
+ for(const z of states.values()){
+  const size=z.R===null?0n:1n<<BigInt(d-z.R.length);
+  for(let j=0;j<=deg;j++){B.pay(1);moments[j]+=size*z.v[j];paths[j]+=z.v[j];if(z.R===null)zero[j]+=z.v[j]}
+ }
+ let choose=1n;for(let j=0;j<=deg;j++){ck(paths[j]===choose,"path multiplicity");choose=choose*BigInt(flats.length-j)/BigInt(j+1)}
+ return {moments,zero,paths,peak,edges,merges,zeroEdges,trace:trace?{root,layers}:null};
+}
+
+// Sparse Walsh powers on the actual GF(2) chart. Integer scaling by
+// 2^maxRank; signed contributions and cancellation counts remain separate.
+function spectralMoments(flats,pins,d,deg,B,trace=false){
+ const M=basis(d,pins,B),moments=[];
+ if(M.bad!==null)return {moments:Array(deg+1).fill(0n),peak:0,ledger:[],scale:"1"};
+ const free=d-M.rank,events=[];
+ for(const G of flats){
+  const H=G.map(([a,b])=>M.reduce(a,b)),A=basis(d,H,B,true);
+  if(A.bad!==null)continue;
+  events.push(A.chosen.map(j=>H[j]));
+ }
+ const r=Math.max(0,...events.map(G=>G.length)),scale=1n<<BigInt(r),C=new Map();
+ const add=(S,a,b)=>{B.pay(1+d);let v=S.get(a)??[0n,0n];v[b<0n?1:0]+=b<0n?-b:b;S.set(a,v)};
+ for(const G of events){
+  let P=[[0n,0]];for(const [a,b] of G){B.pay(P.length);P=P.concat(P.map(([v,w])=>[v^a,w^b]))}
+  for(const [a,b] of P)add(C,a,(b?-1n:1n)*(scale>>BigInt(G.length)));
+ }
+ let S=new Map([[0n,[1n,0n]]]),den=1n,peak=S.size,ledger=[];
+ for(let j=0;j<=deg;j++){
+  const z=S.get(0n)??[0n,0n],num=(z[0]-z[1])*(1n<<BigInt(free));
+  ck(num%den===0n,"exact zero mode");moments.push(num/den);
+  let cancelled=0;for(const [p,n] of S.values()){B.pay();if(p===n)cancelled++}
+  const layer={order:j,zeroPositive:String(z[0]),zeroNegative:String(z[1]),support:S.size,cancelled};
+  if(trace){layer.coefficients=[];for(const [a,[p,n]] of S){B.pay(1+d+p.toString(2).length+n.toString(2).length);layer.coefficients.push([String(a),String(p),String(n)])}}
+  ledger.push(layer);
+  if(j===deg)break;
+  const T=new Map();for(const [a,[p,n]] of S)for(const [b,[u,v]] of C){
+   B.pay(1+d);add(T,a^b,p*u+n*v);add(T,a^b,-(p*v+n*u));
+  }
+  S=T;den*=scale;peak=Math.max(peak,S.size);
+ }
+ return {moments,peak,ledger,scale:String(scale)};
+}
+
+function enclosureSolve(n,input,cap,maxDegree=2,mode='raw'){
+ const B=new Work(cap),stats={components:0,maxComponent:0,active:0,degree:[],moments:0,queries:0,repairs:0,failedDegrees:0,rootBounds:[],momentMode:mode,indexedPeak:0,indexedEdges:0,indexedMerges:0,indexedZeroEdges:0,momentQueries:[]};
  try{
   ck(Number.isSafeInteger(maxDegree)&&maxDegree>=0&&maxDegree<=8,"degree cap");
   const F=source(n,input,B),R=extract(F,B),A=basis(n,R.map(row),B,true);
   if(A.bad!==null)return {status:"UNKNOWN",reason:"affine contradiction; use existing proof producer",stats,work:cap-B.left};
   const P=A.chosen.map(j=>R[j]),M=basis(n,P.map(row),B);
-  const flats=[];
-  for(const c of F){
+  const flats=[],sourceIds=[];
+  for(const [sourceId,c] of F.entries()){
    B.pay(1+c.length);
    const H=c.map(l=>M.reduce(bit(Math.abs(l)),Number(l<0))),G=basis(n,H,B,true);
    if(G.bad!==null)continue;
    if(!G.rank)return {status:"UNKNOWN",reason:"empty chart; use existing proof producer",stats,work:cap-B.left};
-   flats.push(G.chosen.map(j=>H[j]));
+   flats.push(G.chosen.map(j=>H[j]));sourceIds.push(sourceId);
   }
   // Independent normals chosen from actual factor rows. Each factor expressed
   // in those coordinates; union only coordinates simultaneously observed.
@@ -122,10 +205,11 @@ function enclosureSolve(n,input,cap,maxDegree=2){
   const H=flats.map(G=>G.map(([a,b])=>{let q=C.query(a);ck(q&&q[0]===0);return [q[1],b]}));
   for(const G of H){let I=indices(G.reduce((a,[v])=>a|v,0n));for(let i of I.slice(1)){B.pay();parent[find(i)]=find(I[0])}}
   const groups=new Map();
-  for(let i=0;i<d;i++){let j=find(i);if(!groups.has(j))groups.set(j,{I:[],F:[]});groups.get(j).I.push(i)}
-  for(let G of H){let I=indices(G.reduce((a,[v])=>a|v,0n)),g=groups.get(find(I[0]));ck(g);g.F.push(G)}
+  for(let i=0;i<d;i++){let j=find(i);if(!groups.has(j))groups.set(j,{I:[],F:[],ids:[]});groups.get(j).I.push(i)}
+  for(const [j,G] of H.entries()){let I=indices(G.reduce((a,[v])=>a|v,0n)),g=groups.get(find(I[0]));ck(g);g.F.push(G);g.ids.push(sourceIds[j])}
   stats.components=groups.size;stats.maxComponent=Math.max(0,...[...groups.values()].map(g=>g.I.length));
   const pins=[];
+  if(mode!=='raw'){B.pay(1+F.reduce((a,c)=>a+1+c.length,0)+V.length);stats.source=F;stats.affineRows=P;stats.normalBasis=V.map(([a,b])=>[String(a),b]);stats.groups=[...groups.values()].map(g=>({I:g.I,ids:g.ids,flats:g.F.map(G=>G.map(([a,b])=>[String(a),b]))}));}
   function poly(m,t,k){
     // A scaled Chebyshev polynomial: exact integer values, no floats.
     if(k===0||m<=1)return 1n;
@@ -141,6 +225,24 @@ function enclosureSolve(n,input,cap,maxDegree=2){
   }
   function sums(g,p,k){
     const m=g.F.length,deg=Math.min(m,2*k+1),T=Array(deg+1).fill(0n);
+    if(['indexed','spectral','indexed-trace','spectral-trace'].includes(mode)){
+      const z=mode.startsWith('indexed')?indexedMoments(g.F,p,g.I.length,deg,B,mode.endsWith('-trace')):spectralMoments(g.F,p,g.I.length,deg,B,mode.endsWith('-trace'));
+      stats.indexedPeak=Math.max(stats.indexedPeak,z.peak);
+      stats.indexedEdges+=z.edges??0;stats.indexedMerges+=z.merges??0;stats.indexedZeroEdges+=z.zeroEdges??0;
+      let moments=z.moments;
+      if(mode.startsWith('spectral')){
+        let coeff=[1n],fact=1n;moments=[];
+        for(let j=0;j<=deg;j++){
+          let v=0n;for(let i=0;i<coeff.length;i++){B.pay();v+=coeff[i]*z.moments[i]}
+          ck(v%fact===0n);moments.push(v/fact);
+          const c=Array(coeff.length+1).fill(0n);
+          for(let i=0;i<coeff.length;i++){B.pay();c[i]-=BigInt(j)*coeff[i];c[i+1]+=coeff[i]}coeff=c;fact*=BigInt(j+1);
+        }
+      }
+      B.pay(1+g.ids.length+p.length+moments.length);
+      stats.momentQueries.push({time:stats.queries,degree:k,component:g.I[0],sourceIds:g.ids,pins:p.map(([a,b])=>[String(a),b]),moments:moments.map(String),zeroPaths:z.zero?.map(String),pathCounts:z.paths?.map(String),spectral:z.ledger??null,trace:z.trace??null});
+      return moments;
+    }
     function go(start,j,rows){
       B.pay(1+rows.length);const M=basis(d,rows,B);
       if(M.bad!==null)return;
@@ -176,8 +278,8 @@ function enclosureSolve(n,input,cap,maxDegree=2){
 
 
 // Optional shared-budget portfolio: no false empty from an enclosure refusal.
-function geometricSolve(n,input,cap,maxDegree=2){
- const first=enclosureSolve(n,input,Math.floor(cap/2),maxDegree);
+function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
+ const first=enclosureSolve(n,input,Math.floor(cap/2),maxDegree,mode);
  if(first.status==="WITNESS")return {...first,geometry:{status:first.status,work:first.work}};
  const q=compactSolve(n,input,cap-first.work);
  return {...q,work:first.work+q.work,geometry:{status:first.status,reason:first.reason,work:first.work,stats:first.stats}};
@@ -186,7 +288,7 @@ function geometricSolve(n,input,cap,maxDegree=2){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([N>>i&1?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {solve,compactSolve,residualChart,enclosureSolve,geometricSolve,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {solve,compactSolve,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -220,7 +322,7 @@ if(typeof module!=="undefined"){
    if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
    if(process.argv[2]==="--solve")console.log(JSON.stringify(K.solve(q.n,q.F,q.cap,q.rows===undefined?null:q.rows)));
    else if(process.argv[2]==="--solve-compact"){if(q.rows!==undefined)throw Error("compact path extracts its own source rows");console.log(JSON.stringify(K.compactSolve(q.n,q.F,q.cap)))}
-   else if(process.argv[2]==="--solve-geometry"){if(q.rows!==undefined)throw Error("geometry extracts original rows");console.log(JSON.stringify(K.geometricSolve(q.n,q.F,q.cap,q.maxDegree??2)))}
+   else if(process.argv[2]==="--solve-geometry"){if(q.rows!==undefined)throw Error("geometry extracts original rows");console.log(JSON.stringify(K.geometricSolve(q.n,q.F,q.cap,q.maxDegree??2,q.momentMode??'raw')))}
    else {let B=new K.Work(q.cap);try{console.log(JSON.stringify({status:K.verify(q.n,q.F,q.receipt,B)?"VERIFIED":"REJECTED",work:q.cap-B.left}))}catch(e){if(!(e instanceof K.Refusal))throw e;console.log(JSON.stringify({status:"UNKNOWN",work:q.cap-B.left}))}}
   }else console.log(JSON.stringify(mixedCampaign(),null,2));
  }

@@ -62,4 +62,51 @@ function campaign(tape){
  ck(observe(machine(0),8,1).reason==="clock");
  return {status:"PASS",exhaustive,large,rejectReopens,addresses,rows};
 }
-if(typeof module!=="undefined"){module.exports=campaign;if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_actual_tape_hyperfabric_20261130.js")(true)),null,2));}
+
+// Indexed Boolean ANF observer. Exact substitution in original address masks;
+// [] is the zero polynomial, null is blank. Time edges retain pre/post values.
+function observeANF(M,N,T,degree=3,cap=1000000){
+ let work=0,cancel=0,trace=[],mem=new Map(),h=0,p=0,phase=0,q=new Set(),peak=0;
+ const pay=n=>{if(work+n>cap)throw Error("cap");work+=n};
+ const dump=a=>a===null?null:[...a].sort((x,y)=>x<y?-1:x>y?1:0).map(String);
+ const wt=a=>{let k=0;while(a){pay(1);a&=a-1n;k++}return k};
+ const toggle=(S,a)=>{pay(1);if(S.has(a)){S.delete(a);cancel++}else S.add(a)};
+ const product=(A,B)=>{const S=new Set();for(let a of A)for(let b of B)toggle(S,a|b);return S};
+ const out=(status,reason,extra={})=>({status,reason,work,cancel,peak,trace,...extra});
+ try{
+ for(let t=0;t<T;t++){
+  pay(1);let reads=M.read(2*phase);if(reads!==M.read(2*phase+1))return out("UNKNOWN","read");
+  const cell=mem.get(h)??null,input=reads&&p<N?new Set([1n<<BigInt(p)]):null,vars=[q];
+  if(cell!==null)vars.push(cell);if(input!==null)vars.push(input);
+  const R=[];
+  for(let i=0;i<1<<vars.length;i++){
+   pay(1);let j=1,v=cell===null?2:i>>j++&1,x=input===null?2:i>>j++&1;
+   let [r,w,d]=M.step(2*phase+(i&1),v,x);
+   if(!Number.isSafeInteger(r)||r< -2||![0,1,2].includes(w)||![-1,0,1].includes(d))return out("UNKNOWN","transition");
+   R.push({phase:r<0?-1:r>>1,b:r<0?Number(r===-2):r&1,w,d});
+  }
+  const z=R[0];if(R.some(a=>a.phase!==z.phase||a.d!==z.d||(a.w===2)!==(z.w===2)))return out("UNKNOWN","schedule");
+  function lift(key){
+   let a=R.map(z=>z[key]),S=new Set();
+   for(let i=0;i<vars.length;i++)for(let j=0;j<a.length;j++)if(j>>i&1){pay(1);a[j]^=a[j^(1<<i)]}
+   for(let j=0;j<a.length;j++)if(a[j]){
+    let P=new Set([0n]);for(let i=0;i<vars.length;i++)if(j>>i&1)P=product(P,vars[i]);
+    for(let v of P)toggle(S,v);
+   }
+   return {value:S,coeff:a};
+  }
+  let next=lift("b"),w=z.w===2?null:lift("w");
+  let residual=[...next.value,...(w?.value??[])].filter(a=>wt(a)>degree);
+  let h1=Math.max(0,h+z.d),p1=p+Number(input!==null);
+  pay(1+q.size+(cell?.size??0)+next.value.size+(w?.value.size??0)+residual.length);
+  trace.push({time:t,degree,phase,head:h,position:p,control:dump(q),cell:dump(cell),input:dump(input),nextPhase:z.phase,nextHead:h1,nextPosition:p1,nextControl:dump(next.value),write:dump(w?.value??null),controlANF:next.coeff,writeANF:w?.coeff??null,residual:residual.map(String),cancel});
+  if(residual.length)return out("UNKNOWN","degree");
+  if(w===null)mem.delete(h);else mem.set(h,w.value);peak=Math.max(peak,mem.size);h=h1;p=p1;
+  if(z.phase<0)return out("EXACT",null,{reject:dump(next.value),steps:t+1});
+  q=next.value;phase=z.phase;
+ }
+ return out("UNKNOWN","clock");
+ }catch(e){if(e.message==="cap")return out("UNKNOWN","cap");throw e}
+}
+
+if(typeof module!=="undefined"){campaign.observeANF=observeANF;module.exports=campaign;if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_actual_tape_hyperfabric_20261130.js")(true)),null,2));}
