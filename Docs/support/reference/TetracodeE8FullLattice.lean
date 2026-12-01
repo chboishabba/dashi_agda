@@ -1,0 +1,166 @@
+/-!
+Full-lattice weld of DASHI's existing tetracode/Eisenstein E8 map.
+Source: scripts/check_tetracode_e8_explicit_map.py, including direct chart.
+Classical tetracode Construction A, E8 coset description, and elementary
+integer basis transport are prior mathematics. This is an explicit weld
+on the existing known-source map, not a Gram-only isometry finder.
+Source-written; Lean kernel acceptance remains separate.
+-/
+import Mathlib
+
+namespace DASHI.TetracodeE8FullLattice
+
+abbrev Z8 := Fin 8 → ℤ
+
+-- The original tetracode has r2=r0+r1 and r3=2r0+r1 in F3.
+-- Source coordinates are four pairs of Eisenstein coefficients.
+def sourceMember (x : Z8) : Prop :=
+  (x 4 + x 5 - x 0 - x 1 - x 2 - x 3) % 3 = 0 ∧
+  (x 6 + x 7 - 2*(x 0+x 1) - x 2 - x 3) % 3 = 0
+
+def sourceChart (c : Z8) : Z8 :=
+  ![c 0,c 1,c 2,c 3,c 0+c 1+c 2+c 3-c 4+3*c 6,c 4,
+    2*(c 0+c 1)+c 2+c 3-c 5+3*c 7,c 5]
+
+def sourceRead (x : Z8) : Z8 :=
+  ![x 0,x 1,x 2,x 3,x 5,x 7,
+    (x 4+x 5-x 0-x 1-x 2-x 3)/3,
+    (x 6+x 7-2*(x 0+x 1)-x 2-x 3)/3]
+
+theorem source_chart_member (c : Z8) : sourceMember (sourceChart c) := by
+  simp [sourceMember, sourceChart]
+  <;> omega
+
+theorem source_read_chart (c : Z8) : sourceRead (sourceChart c) = c := by
+  funext i
+  fin_cases i <;> simp [sourceRead, sourceChart] <;> omega
+
+theorem source_chart_read (x : Z8) (hx : sourceMember x) :
+    sourceChart (sourceRead x) = x := by
+  rcases hx with ⟨h₁,h₂⟩
+  funext i
+  fin_cases i <;> simp [sourceRead, sourceChart] <;> omega
+
+-- Doubled E8 coordinates: common parity, coordinate sum divisible by 4.
+-- For even coordinates this is 2D8; odd coordinates are its all-ones coset.
+def total (y : Z8) : ℤ :=
+  y 0+y 1+y 2+y 3+y 4+y 5+y 6+y 7
+
+def targetMember (y : Z8) : Prop :=
+  (y 0-y 7)%2=0 ∧ (y 1-y 7)%2=0 ∧ (y 2-y 7)%2=0 ∧
+  (y 3-y 7)%2=0 ∧ (y 4-y 7)%2=0 ∧ (y 5-y 7)%2=0 ∧
+  (y 6-y 7)%2=0 ∧ total y%4=0
+
+def targetChart (z : Z8) : Z8 :=
+  ![4*z 0+2*(z 1+z 2+z 3+z 4+z 5+z 6)+z 7,
+    2*z 1+z 7,2*z 2+z 7,2*z 3+z 7,2*z 4+z 7,2*z 5+z 7,
+    2*z 6+z 7,z 7]
+
+def targetRead (y : Z8) : Z8 :=
+  ![(y 0-y 1-y 2-y 3-y 4-y 5-y 6+5*y 7)/4,
+    (y 1-y 7)/2,(y 2-y 7)/2,(y 3-y 7)/2,(y 4-y 7)/2,
+    (y 5-y 7)/2,(y 6-y 7)/2,y 7]
+
+theorem target_chart_member (z : Z8) : targetMember (targetChart z) := by
+  simp [targetMember, targetChart, total]
+  <;> omega
+
+theorem target_read_chart (z : Z8) : targetRead (targetChart z) = z := by
+  funext i
+  fin_cases i <;> simp [targetRead,targetChart] <;> omega
+
+theorem target_chart_read (y : Z8) (hy : targetMember y) :
+    targetChart (targetRead y) = y := by
+  rcases hy with ⟨h0,h1,h2,h3,h4,h5,h6,hs⟩
+  unfold total at hs
+  funext i
+  fin_cases i <;> simp [targetChart,targetRead] <;> omega
+
+-- Integral coefficient changes U and V, obtained from the original
+-- explicit M/6 and the source/target systematic bases.
+def forward (c : Z8) : Z8 :=
+  ![2*c 0-c 1+c 5,c 1-c 5+c 7,c 1+c 3-c 5+c 7,
+    c 1+c 2-c 5+c 7,-c 0+c 6-c 7,-c 0,-c 0+c 1,
+    c 0-c 1-c 4+c 5+c 6-c 7]
+
+def backward (z : Z8) : Z8 :=
+  ![-z 5,-z 5+z 6,-z 1+z 3,-z 1+z 2,z 0+z 4-z 7,
+    z 0+z 5+z 6,z 0+z 1+z 4+z 5,z 0+z 1+2*z 5]
+
+theorem backward_forward (c : Z8) : backward (forward c) = c := by
+  funext i
+  fin_cases i <;> simp [backward,forward] <;> ring
+
+theorem forward_backward (z : Z8) : forward (backward z) = z := by
+  funext i
+  fin_cases i <;> simp [backward,forward] <;> ring
+
+-- Literal integer numerator of the original M/6 map (doubled output M/3).
+def originalM (x : Z8) : Z8 :=
+  ![3*x 4+3*x 6,
+    -2*x 2-2*x 3+x 4-2*x 5+x 6-2*x 7,
+    -2*x 2+4*x 3+x 4-2*x 5+x 6-2*x 7,
+    4*x 2-2*x 3+x 4-2*x 5+x 6-2*x 7,
+    3*x 4-3*x 6,
+    -2*x 0-2*x 1+x 4-2*x 5-x 6+2*x 7,
+    -2*x 0+4*x 1+x 4-2*x 5-x 6+2*x 7,
+    4*x 0-2*x 1+x 4-2*x 5-x 6+2*x 7]
+
+theorem original_map (c : Z8) (i : Fin 8) :
+    originalM (sourceChart c) i = 3 * targetChart (forward c) i := by
+  fin_cases i <;> simp [originalM,sourceChart,targetChart,forward] <;> ring
+
+def eisenstein (a b : ℤ) : ℤ := a*a-a*b+b*b
+
+def sourceNorm (x : Z8) : ℤ :=
+  eisenstein (x 0) (x 1)+eisenstein (x 2) (x 3)+
+  eisenstein (x 4) (x 5)+eisenstein (x 6) (x 7)
+
+def targetNorm4 (y : Z8) : ℤ :=
+  y 0*y 0+y 1*y 1+y 2*y 2+y 3*y 3+
+  y 4*y 4+y 5*y 5+y 6*y 6+y 7*y 7
+
+-- Real norm squared is targetNorm4 / 4 = 2 * sourceNorm / 3.
+theorem norm_identity (c : Z8) :
+    3 * targetNorm4 (targetChart (forward c)) =
+      8 * sourceNorm (sourceChart c) := by
+  simp [targetNorm4,sourceNorm,eisenstein,targetChart,forward,sourceChart]
+  <;> ring
+
+def toTarget (x : Z8) : Z8 := targetChart (forward (sourceRead x))
+def toSource (y : Z8) : Z8 := sourceChart (backward (targetRead y))
+
+theorem target_admitted (x : Z8) : targetMember (toTarget x) :=
+  target_chart_member _
+
+theorem source_admitted (y : Z8) : sourceMember (toSource y) :=
+  source_chart_member _
+
+theorem source_roundtrip (x : Z8) (hx : sourceMember x) :
+    toSource (toTarget x) = x := by
+  simp only [toSource,toTarget,target_read_chart,backward_forward,source_chart_read x hx]
+
+theorem target_roundtrip (y : Z8) (hy : targetMember y) :
+    toTarget (toSource y) = y := by
+  simp only [toSource,toTarget,source_read_chart,forward_backward,target_chart_read y hy]
+
+theorem full_lattice_norm (x : Z8) (hx : sourceMember x) :
+    3 * targetNorm4 (toTarget x) = 8 * sourceNorm x := by
+  simpa only [toTarget,source_chart_read x hx] using norm_identity (sourceRead x)
+
+theorem full_lattice_map (x : Z8) (hx : sourceMember x) (i : Fin 8) :
+    originalM x i = 3 * toTarget x i := by
+  simpa only [toTarget,source_chart_read x hx] using original_map (sourceRead x) i
+
+-- Bijection on the actual membership subtypes, not merely on root lists.
+def latticeEquiv : {x : Z8 // sourceMember x} ≃ {y : Z8 // targetMember y} where
+  toFun x := ⟨toTarget x.val, target_admitted x.val⟩
+  invFun y := ⟨toSource y.val, source_admitted y.val⟩
+  left_inv x := Subtype.ext (source_roundtrip x.val x.property)
+  right_inv y := Subtype.ext (target_roundtrip y.val y.property)
+
+#print axioms latticeEquiv
+#print axioms full_lattice_norm
+#print axioms full_lattice_map
+
+end DASHI.TetracodeE8FullLattice
