@@ -252,3 +252,113 @@ establishes VP=VNP or VP≠VNP.
 6. Matrix consumer equality is source-written; do not spend further
    source work rebuilding the finite rank-seven identity before kernel
    feedback. Resource/native integration is a separate gate.
+
+
+## 2026-12-02 — fifth cut: Paper9 cost-aware endpoint optimization
+
+Source audit (actual file bodies, no inferred benchmark): PR #1546
+scripts/pi_p0_valuation_midpoint.hpp blob 85f5729fc43e40463fdc5c51646e8edc26019cf8,
+scripts/pi_p0_valuation_trace_dag.hpp b86386e896a3f0dc52ab063e695d52cedc304503,
+Paper9HyperfabricValuationComposition20261201.json 93b915b2dd0fcf780ef8ee3e4038c862ced8fce3,
+Paper9ValuationTraceDAG20261201.json 8adc69c2d2016360078d7355fcb4c6ad4ac7486a,
+Paper9WholeSystemClosure20261201.md 954f36602cb1add38748e42f1f5a968882ff6e71.
+PR #1559 HyperfabricDeferredProjectiveScaleExact af19dd0646eb5e5cce023504e6304737bd165309,
+ModularHyperfabricCertifiedConsumerCutExact 8d00ac16b2e0e1c6dc99cba3a7ff62113c8386cf.
+Cross-branch donor attribution, not imports from unmerged heads. Preserve
+classical Chudnovsky/GMP, Ryser permanent inclusion-exclusion, Bareiss
+fraction-free elimination, classical matrix action and support factorization
+attribution; DASHI implements consumer-specific scope/receipts, not claims
+of originality for those algorithms.
+
+### Matching endpoint, not an enlarged parity table
+
+The original absolute permanent/determinant endpoints are not projective:
+if A=diag(r) B diag(c), both values scale by product(r) product(c).
+The factors must be recovered for exact absolute output; if both values
+are zero the scale need not be materialized. For threshold or modular
+consumers use a separate paid exact guard, not an unconditional scale drop.
+
+New MatchingDeferredFactorEndpointExact (4b802321): exact source-written
+row scaling of the original matching recurrence, cachedScale, compact
+permanent/determinant decoder, parity convolution and both scalar
+homomorphisms. Formal column scaling, support enumeration bijection, and
+selection/cost/native integration remain unproved in this module.
+
+New scripts/check_math_tier_pi_endpoint_optimisation.js (389d456a):
+support graph scan, connected bipartite components, unbalanced-component
+zero result, exact row/column gcd extraction with deferred factor list,
+orientation of both permutations for determinant, balanced product tree,
+zero-aware sparse permanent or Gray-code Ryser, fraction-free Bareiss
+determinant. The requested mode controls which consumer is evaluated.
+For both endpoints the parity pair can be recovered by (p+d)/2,(p-d)/2;
+do not compute determinant by an exponential permanent-style table alone.
+This is an executable bounded integer prototype, not native Agda/GPU.
+No prime factorization necessary for common row/column gcds; prime exponent
+atlas is a candidate only where repeated factors justify the discovery cost.
+
+Matched exact JS campaign: 1,092 consumer comparisons plus 5 explicit
+controls; reachable-pair reference also compared to full-layer reference
+on every n=0..8 fixture. Script executed after fetch/update preparation;
+no kernel. n=8,10,12 campaign uses dense, sparse, permuted 3x3 blocks,
+and large dyadic/triadic scaled inputs, deterministic xorshift fixtures.
+Selected n=12 results, both endpoints:
+
+| Family | Full-layer mults | Reachable-pair mults | Specialized mults | Reachable accumulated bits | Specialized internal tracked bits | Specialized final tracked bits |
+|---|---:|---:|---:|---:|---:|---:|
+| dense | 589824 | 40720 | 40325 | 37 | 66 | 66 |
+| sparse | 589824 | 1998 | 2011 | 24 | 17 | 24 |
+| disconnected | 589824 | 242 | 118 | 24 | 16 | 24 |
+| scaled | 589824 | 43646 | 44477 | 570 | 93 | 571 |
+
+Counters count the specified algorithmic multiplication events, not sign
+operations, gcd internal work or total instructions. Widths track explicitly
+instrumented accumulators/intermediates, not every transient limb or RSS;
+Bareiss numerator and Ryser products are tracked, whereas pair DP tracks
+accumulators. Specialized n=12 scaled also pays 270 gcd calls, 770 divisions,
+144 support scans, 21 scale-tree multiplications, plus output reopen.
+Dense/sparse specialized route not universally preferable. No measured
+timing improvement, device or asymptotic lower-bound conclusion.
+The full-layer baseline is intentionally inefficient; compare primarily
+against reachable-pair, and next against optimized Ryser/Glynn, Bareiss,
+sparse permanent algorithms and native implementation. For disconnected
+components exponential work depends on sum of per-component costs, not
+the full n, but arbitrary dense matrices remain exponential for permanent.
+Do not infer VP/VNP from this structure.
+
+### Matrix endpoint
+
+MatrixActionDeferredProductExact (709e5ac1): directly reuses the existing
+matrixProductActsAsComposition; deferredCorrect and strassenActionCorrect
+source-written. If only v -> (AB)v is required, evaluate A(Bv), no dense
+AB construction. Preserve order. If all entries or many repeated queries
+are required, materialization may win. For square n and q dense vectors,
+direct cost 2 q n^2 vs classical materialized n^3+q n^2 scalar products;
+Strassen materialized 7^k+q n^2 for n=2^k, ignoring its additions/movement.
+The arithmetic-only crossover is q=n (classical) or q=7^k/n^2 (Strassen).
+This is classical matrix-free composition, not an improvement of omega.
+
+Executed scripts/check_math_tier_deferred_matrix_action.js (93124d20):
+525 exact integer action comparisons, 1 noncommutation control. At n=64
+one vector: 8192 vs 266240 dense scalar products, no allocation of AB
+in deferred arm. Counts, not latency or GPU throughput. No formal kernel.
+
+### Remaining P0, endpoint driven
+
+1. Kernel check both new modules and previous endpoint sources; no CI.
+2. Preserve actual endpoint modes, compare native reachable pair,
+   factorized sparse and specialized dense algorithms with setup, factor
+   discovery, arithmetic bit complexity, retained payload and RSS, replay
+   cost, and output materialization charged separately. Factorization is
+   admitted only when paid; add a fail-closed independent exact receipt.
+3. Prove column-scaling and balanced support-block enumeration/row-column
+   parity weld. Keep row factors compact until an absolute endpoint.
+   Consider certified modular reconstruction only with an independently
+   justified bound and paid acquisition; do not claim general factor oracle.
+4. For matrix action use existing operator composition before rank-seven
+   materialization; implement native/GPU schedule only on actual consumer
+   with matched output, no extra dense reconstruction unless requested.
+5. For LP, retain slacks/objective bounds, producer still required; for
+   UGC, exploit exact component decomposition only with normalized
+   gap/weights preserved; for ETH, use actual PaidStep cost including
+   failed discovery and lifts, no lower bound from restricted DAG width.
+6. No claim on unresolved ETH/VP-VNP/UGC/Smale9 universal endpoints.
