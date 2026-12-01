@@ -1444,3 +1444,39 @@ integer receipt committed. No kernel, CI or GMP timing; no normality
 promotion. Need actual source-specific weighted joint return estimate
 V_H/(N H^2)->0 for growing H<=N at each fixed width. This is the
 next analytic payment, not another endpoint or near-return heuristic.
+
+
+### Conditioned signed return energy, actual Mathieu covariance and fixed-lag route (1 December)
+
+Parent 54180e8f6931d58004b213e52c659d276ebb7687. Reuse exact
+moving source owner fb680848ea29464304cfdc7d54a6b020a50eaaba and
+literal Mathieu action owner (additive partition callback only).
+Actual first three orbit size partitions [10], [10,90],
+[10,90,90,90,720]. New exact diagnostic 452188 counted checks,
+24 original rows, five controls, reference interval count checks
+6669. Reconciles previous Vlin at every shared scale. For each
+word retain scalar lag energy E_w, two truncated endpoint masses,
+negative part T_w, and actual orbit within/between cross term.
+H*U<=max T_w and T_w^2<=W*E_w. For H=256 at 4096 digits:
+width1 old aggregate 60.05%, scalar 24.87%, one-sided 12.70%,
+actual 9.18%; width2 aggregate vacuous 647.86%, scalar 96.24%,
+one-sided 42.86%, actual 34.07%. H=1024 one-sided 9.69%/34.43%.
+Width3 absent word: all unmatched, bounds cannot improve.
+One-sided bound uses local counts; no claim of independent
+arithmetic estimate. Pair-only quadratic upper counts plus
+complement lower bound separately verified, generally loose.
+New native BishopPiDecimalOneSidedWindowExact writes finite
+convolution total and directed bottleneck bound, kernel pending.
+Proof doc Paper9DecimalConditionedReturnEnergy20261201.md includes
+exact scalar and orbit covariance formulas, pair-only quadratic,
+reference half-open interval counts and short-lag overlap condition.
+New substantive weakening: for fixed width, enough to show actual
+limsup_N K_h/N<=1/B at each FIXED h>=m, then take H->infinity
+AFTER N (short lags cost O_m(1/H)); no uniform growing-H estimate
+required. Word-specific analogous pair-only route. These are
+explicit upper occupancy bounds for literal fixed rational interval
+unions, not the whole modular orbit. No pi-specific bound established.
+Retain both orbit components and cross covariance; no assumption
+of group/time equivariance. Next attack fixed-lag source interval
+upper occupancy itself, not further generic endpoints. No CI,
+GMP timing or kernel execution. All attribution boundaries retained.

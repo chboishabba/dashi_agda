@@ -4,7 +4,7 @@
 // Mathieu S,T from MathieuPresentationAction (Leech 1969).
 // Constructive C2 linear weld over Q, not a set isomorphism of signed fixed
 // points, not a full S3/Monster intertwiner, not a normality proof.
-function audit(sourceRun){
+function audit(sourceRun,inspectPartitions=null){
  const A=(p,m)=>{if(!p)throw Error(m)};
  const id=n=>Array.from({length:n},(_,i)=>i),comp=(p,q)=>q.map(x=>p[x]),key=p=>String.fromCharCode(...p);
  const I=id(9),R=[6,3,0,7,4,1,8,5,2],F=[2,1,0,5,4,3,8,7,6];
@@ -72,6 +72,7 @@ function audit(sourceRun){
  // Full H orbit partitions on decimal words (joint residual retained).
  // All fixed depths through five; m>=4 splits distinct equality patterns.
  let partitions=[];for(let m=1;m<=5;m++){let B=10**m,mark=new Int32Array(B).fill(-1),os=[];for(let w=0;w<B;w++){if(mark[w]>=0)continue;let d=String(w).padStart(m,"0").split("").map(Number),orb=[...new Set(products.map(p=>d.reduce((a,x)=>10*a+p[x+2]-2,0)))];for(let x of orb){A(mark[x]===-1,"partition");mark[x]=os.length}os.push(orb)}A(os.reduce((s,o)=>s+o.length,0)===B,"coverage");partitions.push(os)}
+ if(inspectPartitions)inspectPartitions(partitions);
  let counts=0,reverseCells=0,movingOrbitCells=0,orbitRows=[],controls=0;
  function observed(L,digits,moving){for(let m=1;m<=5;m++){let B=10**m,N=L-m+1,c=new Int32Array(B);const mc=new Int32Array(B);for(let j=0;j<N;j++){c[Number(digits.slice(j,j+m))]++;mc[Number(moving.slice(j,j+m))]++;}
  let maxWithin=0,maxBetween=0,maxD=0;
