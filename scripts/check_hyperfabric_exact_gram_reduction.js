@@ -97,5 +97,46 @@ function exactGramReduction(){
   }
   return {reduce,verify,reduced,diagonalEndpoint,verifyDiagonalEndpoint,test};
 }
-if(require.main===module) console.log(JSON.stringify(exactGramReduction().test()));
-module.exports=exactGramReduction;
+
+function composeEndpoint(G,reduce,chart,limit=10000){
+  const r=reduce.reduce(G,limit);if(r.status!=="reduced")return r;
+  const diag=reduce.diagonalEndpoint(G,r);
+  if(diag)return {status:"diagonal",reduction:r,endpoint:diag};
+  if(r.H.some(row=>row.some(x=>x< -2n||x>2n)))return {status:"unclassified",reduction:r};
+  const H=r.H.map(row=>row.map(Number)),b=chart.recognize(H);
+  if(!b||!chart.verify(H,b))return {status:"unclassified",reduction:r};
+  // columns of U composed with signed chart, rows of V composed with its inverse.
+  const entries=b.flatMap(block=>block.order.map((i,j)=>({i,s:BigInt(block.signs[j])})));
+  const U=r.U.map(row=>entries.map(({i,s})=>row[i]*s));
+  const V=entries.map(({i,s})=>r.V[i].map(x=>x*s));
+  const C=entries.map(({i,s})=>entries.map(({i:j,s:t})=>r.H[i][j]*s*t));
+  if(!reduce.verify(G,{U,V,H:C}))throw Error("composite certificate");
+  const units=[];let offset=0;
+  for(const block of b){if(block.kind==="Z")units.push(U.map(row=>row[offset]));offset+=block.order.length}
+  return {status:"structured",reduction:r,chart:b,U,V,H:C,unitDirections:units};
+}
+function integratedTest(reduce,chart,compose){
+  let checks=0,fixtures=0;const ck=x=>{if(!x)throw Error("assertion "+checks);checks++};
+  const id=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?1n:0n));
+  const tr=A=>A[0].map((_,i)=>A.map(r=>r[i]));
+  const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,x,k)=>s+x*B[k][j],0n)));
+  let seed=712369;const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+  const types=[["A",2],["A",3],["A",5],["D",4],["D",6],["E",6],["E",7],["E",8]];
+  const status={structured:0,unclassified:0,diagonal:0};
+  const byType={};
+  for(let t=0;t<112;t++){
+    const [kind,m]=types[t%types.length],extra=t%3,n=m+extra,B=id(n);
+    const D=id(n);const C=chart.canonical(kind,m);
+    for(let i=0;i<m;i++)for(let j=0;j<m;j++)D[i][j]=BigInt(C[i][j]);
+    for(let h=0;h<4+rand(7);h++){let i=rand(n),j=rand(n-1);if(j>=i)j++;let q=BigInt(rand(9)-4);for(let k=0;k<n;k++)B[k][j]+=q*B[k][i]}
+    const G=mm(mm(tr(B),D),B),result=compose(G,reduce,chart);
+    fixtures++;ck(result.reduction.status==="reduced");ck(reduce.verify(G,result.reduction));ck(result.status==="structured"||result.status==="unclassified");status[result.status]++;
+    const tag=kind+m;byType[tag]??={structured:0,unclassified:0};byType[tag][result.status]++;
+    if(result.status==="structured"){ck(reduce.verify(G,result));ck(result.unitDirections.length===extra);ck(result.chart.some(b=>b.kind===kind&&b.order.length===m))}
+  }
+  const diag=compose([[1,1],[1,2]],reduce,chart);ck(diag.status==="diagonal");ck(diag.endpoint.unitDirections.length===2);
+  const bad=compose([[1,2],[2,1]],reduce,chart);ck(bad.status==="nonpositive");
+  return {checks,fixtures,status,byType};
+}
+if(require.main===module){const r=exactGramReduction(),c=require('./check_hyperfabric_structured_gram_charts.js')();console.log(JSON.stringify({...r.test(),integrated:integratedTest(r,c,composeEndpoint)}))}
+module.exports=()=>{const r=exactGramReduction();return {...r,compose:(G,chart,limit)=>composeEndpoint(G,r,chart,limit)}};
