@@ -70,7 +70,7 @@ module Numeric (controlPrime : Nat → F.Phase → Nat) where
         den (emit r) ∣ (raw s * num (emit r))
       dividesToGuard : (s : F.State) (r : F.Rule) → In r rs →
         den (emit r) ∣ (raw s * num (emit r)) → F.Applies s r
-      quotientExact : (s : F.State) (r : F.Rule)
+      quotientExact : (s : F.State) (r : F.Rule) →
         In r rs → (d : den (emit r) ∣ (raw s * num (emit r))) →
         _∣_.quotient d ≡ raw (F.apply s r)
 
