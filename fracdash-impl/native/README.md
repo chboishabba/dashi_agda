@@ -36,10 +36,10 @@ fresh intermediate phase. Receipt stores literal before/after state
 and the original program's blocked-prefix length; replay checks all
 earlier guards and the actual selected rule or all-blocked halt.
 History owns its program and retains full receipts and live continuation.
-Pause/resume here is in memory. Budget exhaustion never asserts halt or
-divergence; no persistent checkpoint format, GPU lane, or production
-allocation optimization has yet been implemented. Full receipt copies
-have nontrivial resource cost.
+The original History pause/resume is in memory. The compact checkpoint
+adapter below supplies persistent continuation without changing that owner.
+Budget exhaustion never asserts halt or divergence. GPU and production
+allocation optimization remain separate. Full receipt copies have cost.
 
 ## Local referee (no CI)
 
@@ -58,3 +58,63 @@ The integer referee materializes only bounded test exponents, while
 large native counter arithmetic is tested separately through 3^256.
 No speed comparison, Agda kernel acceptance, or GPU validation is
 claimed by this campaign.
+
+
+## Unified native continuation (2026-12-01)
+
+The direct tape executor (`tape_checkpoint.hpp`) follows
+`HyperfabricBalancedTapeUniversalityExact` / classical single-tape TM
+semantics. The indexed fraction executor remains
+`cfg_network.hpp::CompactHistory`. `indexed_checkpoint.hpp` only converts
+its original programme, seed, selected ordinals, endpoint and stopped
+marker into a replay-validated transport representation; restoring uses
+the original reference scan and indexed owner. The two direct execution
+paths use the same signed Counter. No additional computational semantics
+are introduced by the checkpoint layer.
+
+Run the complete local referee and separate-process CLI campaign:
+```sh
+bash fracdash-impl/native/check_native_continuation.sh
+```
+
+The native CLI (`hf_run.cpp`, C++20, Linux) accepts
+`init tape|frac checkpoint seed-file`, `resume tape|frac checkpoint budget`,
+and `verify tape|frac checkpoint`. It reports observation clock, actual
+halt or live prefix, observations added and observed rate. One resume
+invocation publishes one checkpoint; bound the budget to the desired
+checkpoint interval. The observation clock includes the no-rule halt
+attempt, and is not a source CM2 macro clock. The acceptance runner
+contains literal seed file examples.
+
+Checkpoint v36901 is decimal unsigned tokens separated by whitespace:
+kind (1 tape, 2 fractions), programme, seed, path length and original
+ordinals, endpoint, stopped flag. Seed files omit version/kind and
+everything after seed. A trit vector is its length followed by trits
+encoded as 0/1/2 for -1/0/+1; a Counter is such a vector with canonical
+leading +1 or empty zero. Tape rows have 3 slots in -1/0/+1 order, each a
+presence flag followed, if present, by target Counter, written trit and
+direction (0 left, 1 stay, 2 right). Tape state is control Counter, left
+vector, scanned trit, right vector (left/right vectors store nearest at
+back). Fraction rules are source and target size_t addresses, source and
+target phase (0 boundary, 1 first, 2 second), effect (0 keep, 1 grow A,
+2 grow B, 3 take A, 4 take B). Fraction state is pc, phase, Counter A,
+Counter B. Literal fraction equivalence only applies to certified
+compiled rule lists; arbitrary raw rule inputs are not automatically such
+a compiler certificate.
+
+Reads replay from seed, compare ordinals, endpoint and stop status;
+malformed tokens, wrong versions/types, impossible paths and invalid
+counter encodings are refused. This is consistency validation, not a
+signature or authentication of programme provenance. For Linux disk
+publication use a private directory and one writer: exclusive same-dir
+temp, file fsync, rename, directory fsync. The implementation has not been
+tested against actual power loss. A directory-sync failure is reported
+even if the rename already succeeded. No stale temp is silently replaced.
+
+Current costs: full prefix replay on load/save, full tape transport
+copies, text serialization and a bounded reader (10M aggregate declared
+elements); physical memory/address limits apply. No general performance
+or asymptotic improvement claim. Native typed-state, LLVM/Blaze, GPU and
+external FRACDASH satellite integration remain separate. No Agda kernel
+check was performed. Receipt:
+`scripts/receipts/hyperfabric_native_continuation_20261201.json`.
