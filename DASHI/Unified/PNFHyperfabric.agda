@@ -197,3 +197,8 @@ module PNFGoldbachAdaptiveDebt where
 -- no ordinary linear-space claim or external theorem admission.
 import DASHI.ComputerScience.HyperfabricBoundedMidpointReachabilityExact as BoundedMidpoint
 module PNFBoundedMidpointReachability = BoundedMidpoint
+
+import DASHI.Arithmetic.GoldbachPrimeSupportCapacityExact as GoldbachCapacity
+
+module PNFGoldbachCapacity where
+  open GoldbachCapacity public
