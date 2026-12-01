@@ -121,11 +121,38 @@ function unitGeometrySolve(n,input,cap,mode="compact"){
   return {status:"UNKNOWN",stage,work:cap-B.left,stats};
  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",stage,work:cap-B.left,stats};throw e}
 }
-function unitChart(n,input,cap){
+// Section92: sparse original-coordinate affine acquisition. Work counts
+// sorted support reads, XOR merges, row insertions; not dense bit-width
+// charges or a physical clock. No affine provenance is discarded from
+// the source: extraction and witness/proof verification remain separate.
+function sparseResidualChart(n,input,cap){
+ const B=new Work(cap);let partial={},ops={rowAdds:0,xor:0,entries:0,peak:0};
+ try{
+  const F=source(n,input,B),R=extract(F,B);
+  function xor(a,b){B.pay(1+a.length+b.length);ops.xor++;ops.entries+=a.length+b.length;let i=0,j=0,c=[];while(i<a.length||j<b.length){if(j===b.length||i<a.length&&a[i]<b[j])c.push(a[i++]);else if(i===a.length||b[j]<a[i])c.push(b[j++]);else{i++;j++}}return c}
+  function table(){
+   const M=new Map();let bad=false;
+   function add(a,b){B.pay(1+a.length);ops.rowAdds++;while(a.length){B.pay();let k=a.at(-1),r=M.get(k);if(!r){M.set(k,[a,b]);ops.peak=Math.max(ops.peak,a.length);return}a=xor(a,r[0]);b^=r[1]}if(b)bad=true}
+   function reduce(a,b){let free=[];while(a.length){B.pay();let k=a.at(-1),r=M.get(k);if(!r){free.push(k);a=a.slice(0,-1);B.pay(1+a.length)}else{a=xor(a,r[0]);b^=r[1]}}return [free.reverse(),b]}
+   return {M,add,reduce,bad:()=>bad}
+  }
+  let A=table();for(let r of R){A.add(r.ids,r.b);if(A.bad())return {status:"EMPTY_AFFINE",active:null,free:null,work:cap-B.left,ops}}
+  partial={extracted:R.length,affineRank:A.M.size,free:n-A.M.size};
+  let span=table(),vanished=0,flats=0;
+  for(let c of F){B.pay(1+c.length);let G=table();for(let l of c){let [ids,b]=A.reduce([Math.abs(l)],Number(l<0));G.add(ids,b);if(G.bad())break}
+   if(G.bad()){vanished++;continue}
+   if(!G.M.size)return {...partial,status:"EMPTY_FLAT",active:null,work:cap-B.left,ops};
+   for(let [ids] of G.M.values())span.add(ids,0);flats++;
+  }
+  return {...partial,status:"CHART",active:span.M.size,flats,vanished,work:cap-B.left,ops};
+ }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {...partial,status:"UNKNOWN",work:cap-B.left,ops};throw e}
+}
+
+function unitChart(n,input,cap,sparse=false){
  const B=new Work(cap);let stats={};
  try{let z=unitIngress(n,input,B);stats={units:z.trace.length,n:z.n??null,m:z.F?.length??null};let r=replayIngress(n,input,z,B);ck(r!==null);
  if(r.empty)return {status:"EMPTY",work:cap-B.left,stats};
- let q=residualChart(z.n,z.F,B.left);B.pay(q.work);return {...q,work:cap-B.left,stats};
+ let q=(sparse?sparseResidualChart:residualChart)(z.n,z.F,B.left);B.pay(q.work);return {...q,work:cap-B.left,stats};
  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",work:cap-B.left,stats};throw e}
 }
 function verifyUnit(n,input,P,B){
@@ -493,7 +520,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {solve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {solve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
