@@ -37,7 +37,7 @@ static void writeFactor(std::ostream& out,const Z& g) {
  writeU32(out,static_cast<uint32_t>(count));
  out.write(reinterpret_cast<const char*>(buf.data()),count);
 }
-static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& out,bool compact=false) {
+static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& out,bool compact=false,bool reduced=false) {
  if(a==b){if(!compact)out<<"empty "<<a<<"\n";return {1,1,0};}
  if(b-a==1){
   auto v=split(a,b,threshold);
@@ -45,8 +45,33 @@ static Triple traceSplit(unsigned a,unsigned b,unsigned threshold,std::ostream& 
   return v;
  }
  unsigned m=a+(b-a)/2;
- auto l=traceSplit(a,m,threshold,out,compact),r=traceSplit(m,b,threshold,out,compact);
+ auto l=traceSplit(a,m,threshold,out,compact,reduced),r=traceSplit(m,b,threshold,out,compact,reduced);
  require(l.q>0&&r.q>0,"nonpositive child denominator");
+ // Same original signed projective merge; gcd divides both coordinates
+ // by construction. Keep the factor, not copies of unreduced products.
+ // The independent compact reader rechecks both exact divisions.
+ if(reduced){
+  require(compact,"reduced merge requires compact trace");
+  Z g=1;
+  if(b-a>=threshold){
+   mpz_gcd(g.get_mpz_t(),l.p.get_mpz_t(),r.q.get_mpz_t());
+   require(g>0,"invalid cross gcd");
+   if(g!=1){
+    mpz_divexact(l.p.get_mpz_t(),l.p.get_mpz_t(),g.get_mpz_t());
+    mpz_divexact(r.q.get_mpz_t(),r.q.get_mpz_t(),g.get_mpz_t());
+   }
+  }
+  require(r.q>0,"nonpositive reduced denominator");
+  // g * merged = original left * original right, by distributivity.
+  // Use original split arithmetic with in-place products and fused addmul.
+  mpz_mul(l.t.get_mpz_t(),l.t.get_mpz_t(),r.q.get_mpz_t());
+  mpz_addmul(l.t.get_mpz_t(),l.p.get_mpz_t(),r.t.get_mpz_t());
+  mpz_mul(l.p.get_mpz_t(),l.p.get_mpz_t(),r.p.get_mpz_t());
+  mpz_mul(l.q.get_mpz_t(),l.q.get_mpz_t(),r.q.get_mpz_t());
+  require(l.q>0,"nonpositive joined denominator");
+  writeFactor(out,g);
+  return l;
+ }
  Z g=1,lp=l.p,rq=r.q;
  if(b-a>=threshold){
   mpz_gcd(g.get_mpz_t(),l.p.get_mpz_t(),r.q.get_mpz_t());
@@ -94,10 +119,11 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
 int main(int argc,char** argv) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
-  const bool fused=!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused";
+  const bool reduced=!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced";
+  const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -127,8 +153,15 @@ int main(int argc,char** argv) {
    // One private buffer per attempted stage. Never publish a failed
    // stage, and never allocate a trace stream on the ordinary path.
    std::optional<std::ostringstream> staged;
+   std::optional<std::stringstream> reducedStage;
    Triple a;
-   if(fused){
+   if(reduced){
+    reducedStage.emplace(std::ios::in|std::ios::out|std::ios::binary);
+    reducedStage->write("P9GCD1\n",7);writeU32(*reducedStage,n);
+    a=traceSplit(0,n,2,*reducedStage,true,true);
+    require(bool(*reducedStage),"staged reduced trace write failed");
+    ++traceTraversals;
+   }else if(fused){
     staged.emplace(std::ios::out|std::ios::binary);
     staged->write("P9GCD1\n",7);writeU32(*staged,n);
     a=traceSplit(0,n,2,*staged,true);
@@ -154,11 +187,17 @@ int main(int argc,char** argv) {
     if(argc>=3&&(!batch||std::string(argv[2])!="-")){
      std::ofstream out(argv[2]);require(bool(out),"cannot open receipt");
      writeReceipt(out,digits,n,bits,a,b,r,scale,w,output);
+     out.close();
      require(bool(out),"receipt write failed");
     }
     if(!batch&&(argc==4||compact)){
      std::ofstream trace(argv[3],std::ios::binary);require(bool(trace),"cannot open trace");
-     if(fused){
+     if(reduced){
+      // Stream the admitted buffer directly; no str() publication copy.
+      reducedStage->seekg(0);
+      require(bool(*reducedStage),"cannot rewind admitted trace");
+      trace<<reducedStage->rdbuf();
+     }else if(fused){
       // Same admitted source, same factor bytes, no second traversal.
       const std::string bytes=staged->str();
       trace.write(bytes.data(),static_cast<std::streamsize>(bytes.size()));
@@ -189,7 +228,7 @@ int main(int argc,char** argv) {
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
-    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(fused?"fused":"post_admission")
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(reduced?"fused_reduced":(fused?"fused":"post_admission"))
       <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
       <<" source_traversals="<<(fused?attempts:attempts+traceTraversals)
       <<" discarded_traces="<<discardedTraces<<"\n";

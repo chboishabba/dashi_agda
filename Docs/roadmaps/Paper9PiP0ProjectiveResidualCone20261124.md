@@ -2213,3 +2213,34 @@ See `Docs/proofs/Paper9HypermetricCuspOrderFactorial20261125.md`. Actual RG two-
 ## 25 November — actual factorial-series ODE and local hypergeometric identity (SOURCE, UNVERIFIED)
 
 See `Docs/proofs/Paper9OrderedCuspActualSeriesODE20261125.md`. Latest #1552 ordered ultrametric and #1545 single residual actual donors read; #1549/#1553 reviewed at metadata level. Lean companion `094b4f6cc9c9a653783d7ff42621dc91e06c4d89` writes all-order normalized germ uniqueness, actual sqrt ODE, literal factorial-series radius and Euler jets via pinned derivativeSeries diagonal, actual composed H(z) ODE, intended unconditional `actualHyperIdentityGerm` and connected-disk consumer `actualHyperIdentityBall`, plus signed period algebra. A6 intended local analytic identity now source-written; selected actual E4/E6 small-disk norm bounds and CM q membership, real-positive branch, CM certificates, native F1/F5 reflection and all elaboration/kernel replay remain open. All new source uncompiled; no executable arithmetic, CI, kernel or benchmark. No donor branch modified.
+
+
+### COMP6j — reduced first-traversal producer and cost fibre (SOURCE ONLY)
+
+Parent 1d779711fab1397e0c573fe88a3515601d53124e. Reuse original
+GMP split, retained P9GCD1 factor codec, and independent exact
+compact reader. New optional --compact-trace-fused-reduced uses
+positive gcd and in-place exact division of left P and right Q;
+updates T by multiply/addmul before mutating P, Q. The two exact
+divisions give g*M'=M_L*M_R by distributivity, so the compact
+producer does not repeat the raw product or division-witness
+multiplications. Independent reader still checks divisibility,
+positive Q, original leaf/tree, final adjacent coordinates and
+strict floor/root bounds. No change to pinned original split or
+other modes. Private read/write stream retains factors until
+admission; streambuf publication avoids the str() copy. Receipt
+close now checked explicitly. Two independent destinations are
+still NOT atomic on I/O failure; do not claim crash-safe commit.
+
+Extended existing fused test to rotate three modes, check literal
+receipt and factor bytes, full and compact source replay, Lean
+expressions, forced retry and capped refusal for both fused modes.
+GNU time per-process peak RSS and wall time retained; independent
+replay timed separately. Requires Linux /usr/bin/time, original
+GMP/OpenSSL build, stress binaries as before. No new measured
+speed, memory or acceptance claim until executed. The existing
+414-run campaign concerns 23 historical arithmetic candidates;
+this companion measures proof-producing modes separately. Native
+kernel pending; no CI. Next measured cut: compose only admitted
+Pareto candidates, then explicit publication protocol and retry
+prefix DAG reuse if charged cost warrants it. No normality dependency.

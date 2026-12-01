@@ -1295,3 +1295,22 @@ for a compact producer with no redundant common-factor products
 (checked by independent replay), and compare end-to-end time,
 memory, and explicit publication safety; do not promote without
 matched physical receipts.
+
+
+### 1 December — normality completion boundary re-audit (COMP6j)
+
+Recovered existing finite acceptance, signed source carry, de Bruijn
+marginals, Mathieu orbit count/mass BIDI, moving-prefix readback,
+single-boundary totality and conditional effective 210*d cap. The
+original normality diagnostic receipts explicitly set normalityProved
+false. MovingOrbitNormal remains a premise of actualEndpoint and
+effectiveEndpoint; finite orbit transitivity and exact source
+retention do not supply an asymptotic bound. No missing replacement
+carrier. Original sameReal is source-written; native kernel pending.
+Next mathematical cut: prove signed boundary gap transport on the
+original real, then a pi-specific joint signed residual estimate for
+all fixed m,w (or an equivalent Haar selector). Preserve k/time,
+zero, sign, repeated observations and path in any reduction. Do not
+infer cancellation from finite de Bruijn or Mathieu cardinality.
+Fastest certified pi independent; COMP6j optimizes the exact source
+producer for both consumers. No normality proof or new execution.

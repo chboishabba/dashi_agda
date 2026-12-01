@@ -3531,3 +3531,34 @@ for a compact producer with no redundant common-factor products
 (checked by independent replay), and compare end-to-end time,
 memory, and explicit publication safety; do not promote without
 matched physical receipts.
+
+
+### COMP6j — reduced first-traversal producer and cost fibre (SOURCE ONLY)
+
+Parent 1d779711fab1397e0c573fe88a3515601d53124e. Reuse original
+GMP split, retained P9GCD1 factor codec, and independent exact
+compact reader. New optional --compact-trace-fused-reduced uses
+positive gcd and in-place exact division of left P and right Q;
+updates T by multiply/addmul before mutating P, Q. The two exact
+divisions give g*M'=M_L*M_R by distributivity, so the compact
+producer does not repeat the raw product or division-witness
+multiplications. Independent reader still checks divisibility,
+positive Q, original leaf/tree, final adjacent coordinates and
+strict floor/root bounds. No change to pinned original split or
+other modes. Private read/write stream retains factors until
+admission; streambuf publication avoids the str() copy. Receipt
+close now checked explicitly. Two independent destinations are
+still NOT atomic on I/O failure; do not claim crash-safe commit.
+
+Extended existing fused test to rotate three modes, check literal
+receipt and factor bytes, full and compact source replay, Lean
+expressions, forced retry and capped refusal for both fused modes.
+GNU time per-process peak RSS and wall time retained; independent
+replay timed separately. Requires Linux /usr/bin/time, original
+GMP/OpenSSL build, stress binaries as before. No new measured
+speed, memory or acceptance claim until executed. The existing
+414-run campaign concerns 23 historical arithmetic candidates;
+this companion measures proof-producing modes separately. Native
+kernel pending; no CI. Next measured cut: compose only admitted
+Pareto candidates, then explicit publication protocol and retry
+prefix DAG reuse if charged cost warrants it. No normality dependency.
