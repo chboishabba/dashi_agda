@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "20a38dd78b9ffd7393d49afd795a5d009adeed7c",
+  "checks": [
+    {
+      "path": "scripts/check_tov_original_radial_history.py",
+      "git_blob_sha1": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b",
+      "sha256": "4fe1a33f4794c32f4c63165d343f89058c4104327b0aa6fdfe25df4849f7bbf9",
+      "stdout_sha256": "9086f827db8065c216fcee2d70956783f2f5568f015d4579de5723640df4f0c8",
+      "status": "PASS",
+      "local_replays": 2,
+      "timeout_seconds": 90,
+      "exit_code": 0,
+      "refined_stdout_sha256": "7e1b27dbca4b10ddf6a7198ed70f8dff7a23b4a7aba782aea0ead4e43bf33677",
+      "refinement": {
+        "n": 256,
+        "steps": 4,
+        "dt": 0.00005
+      },
+      "coarse": {
+        "n": 128,
+        "steps": 2,
+        "dt": 0.0001
+      },
+      "cases": 6,
+      "maxima": {
+        "mass_drift": [
+          1.940180655024548e-12,
+          4.835749856102467e-13
+        ],
+        "wall_trace": [
+          2.3129088644324725e-9,
+          6.855020995288896e-10
+        ],
+        "label_defect": [
+          1.297068763506104e-8,
+          3.2426727969436797e-9
+        ]
+      }
+    },
+    {
+      "path": "scripts/check_f8_original_all_sector_packet.py",
+      "git_blob_sha1": "8968f911e060f6ba5551bb82f7d253be38e670c9",
+      "sha256": "0533983738120e42fadf9c8e7a84a0ff03cb255220a613bb0f16b816fae1a99c",
+      "stdout_sha256": "47bbab779fa77c9da4dea0f0924f1bf2ed9f0391b243f298a02533798c813fe8",
+      "status": "PASS",
+      "local_replays": 2,
+      "timeout_seconds": 90,
+      "exit_code": 0,
+      "refined_stdout_sha256": "662b15ae560eba8592b002cb1856db91fd225ad32dae0727b7cdf86015438851",
+      "coarse": {
+        "nodes": 4,
+        "histories": 12,
+        "cells": 256,
+        "cutoff": 80,
+        "kout": 30
+      },
+      "refinement": {
+        "nodes": 6,
+        "histories": 16,
+        "cells": 512,
+        "cutoff": 80,
+        "kout": 30
+      },
+      "packets": 6,
+      "maxima": {
+        "inverse_error": [
+          6.938893903907228e-18,
+          3.469446951953614e-18
+        ],
+        "relative_nonzero_exchange": [
+          0.02081951291671944,
+          0.002381519022468684
+        ]
+      }
+    }
+  ],
+  "donor_git_blobs": {
+    "check_tov_repaired_compatible_initial_data.py": "58400eb66a9620b3f9806688a1901d895fe40c57",
+    "check_f8_characteristic_history.py": "f559bc7906e3e70156f45aec4dd7e15c9cdd3595",
+    "check_f8_actual_pair_sample.py": "5bb7677bd208281153418c64441cddcd7b04fa66",
+    "check_f8_full_pair_source.py": "647269cb54d332f8e021eedeb2f5965088e64198"
+  },
+  "scope": "Short original radial finite comparator, conditional exterior matching; original F8 finite-band bulk packet samples, not full retarded metric. No native, continuum, formal kernel, aggregate or physical acceptance.",
+  "physical_paid": false
+}

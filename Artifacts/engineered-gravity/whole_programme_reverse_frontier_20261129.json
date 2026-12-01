@@ -144,7 +144,7 @@
         "scripts/check_tov_second_israel_shape.py",
         "scripts/check_tov_two_face_canonical_second.py"
       ],
-      "existing": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations",
+      "existing": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator",
       "reverse_completion": "Verify full ADM domain/AF boundary, gauge multiplier and weak-to-smooth coupled spectrum/trace; original radial and new action separate.; global ADM gauge/trace reconstruction to apply local lemma (general warp distinct).",
       "original_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -159,7 +159,7 @@
         "S5_certification"
       ],
       "physical_paid": false,
-      "coarse_first": "global reduced mode/gauge or nonlinear radial path, literal action",
+      "coarse_first": "Verify global exact Cauchy/domain, time-time Israel and full physical matching; nonspherical physical mode independent.",
       "coarse_receiver": "exterior mass/tide/clock",
       "coarse_branch": "TOV_bare_or_repaired_distinct"
     },
@@ -194,7 +194,7 @@
         "scripts/check_f8_quadratic_einstein.py",
         "scripts/check_f8_full_pair_source.py"
       ],
-      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability",
+      "existing": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability; W13.2 original all-sector short-slab bulk packet samples",
       "reverse_completion": "Actual emitter/support action, retarded full scalar/vector/TT and neutral receiver convergence.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.; separate CFL-safe original-source refinement identity, actual producer parity, homogeneous consistency and strong Weyl/causal-null.",
       "original_unpaid": [
         "original Maxwell/material source work and support",
@@ -209,7 +209,7 @@
         "S5_certification"
       ],
       "physical_paid": false,
-      "coarse_first": "actual emitter/support + full retarded scalar/vector/TT including zero",
+      "coarse_first": "Actual Maxwell/material emitter/support, full retarded compatible scalar/vector/TT and zero, same-clock receiver.",
       "coarse_receiver": "same-clock curvature",
       "coarse_branch": "original_em_source_to_F8_conditional"
     },
@@ -220,7 +220,7 @@
         "scripts/check_f8_two_level_israel_trace_closure.py",
         "scripts/check_tov_two_face_canonical_second.py"
       ],
-      "existing": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations",
+      "existing": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations; W13.2 TOV moving two-face trace comparator donor",
       "reverse_completion": "Actual moving physical source, uniform curved/glancing boundary and exterior observer; TOV curved bulk Hessian donor only.; global ADM gauge/trace reconstruction to apply local lemma (general warp distinct).",
       "original_unpaid": [
         "same-object physical moving source/geometry",
@@ -236,7 +236,7 @@
         "S5_certification"
       ],
       "physical_paid": false,
-      "coarse_first": "actual conserved moving source and global matched geometry",
+      "coarse_first": "Actual distinct moving conserved source, full Israel/GHY and causal receiver; TOV is not general warp.",
       "coarse_receiver": "exterior causal observer",
       "coarse_branch": "declared_moving_worldtube"
     },
@@ -296,7 +296,7 @@
         "scripts/check_f8_p0_original_same_clock_state.py",
         "scripts/check_f8_quadratic_einstein.py"
       ],
-      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability",
+      "existing": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability; W13.2 executed original all-sector short-slab bulk packet samples",
       "reverse_completion": "Run pinned preflight/native/compare 96 signed; full constrained response incl zero; uniform bulk trace/curvature and causal-null.; actual weaker/local receiver norm for signed FV-vs-graph residual, not uniform high source graph norm.; execute pinned stage/96 production dual, prove actual pointwise receiver refinement and full stability; weak window is distinct.; separate CFL-safe original-source refinement identity, actual producer parity, homogeneous consistency and strong Weyl/causal-null.",
       "original_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -311,7 +311,7 @@
         "S5_certification"
       ],
       "physical_paid": false,
-      "coarse_first": "full constrained response incl zero and original native same-clock capture",
+      "coarse_first": "Connect full bulk and wall/controller source histories to existing retarded sectors, Bianchi/Israel and native same-clock receiver.",
       "coarse_receiver": "96 signed original readouts and causal null",
       "coarse_branch": "original_F8_effective"
     },
@@ -892,6 +892,30 @@
       "execute actual original paths and inspect residuals",
       "common physical tube, continuum and physical acceptance",
       "remaining W13.0 original coarse source fibres"
+    ],
+    "physical_paid": false
+  },
+  "w13_2_original_radial_all_sector": {
+    "reference_head": "20a38dd78b9ffd7393d49afd795a5d009adeed7c",
+    "roadmap": "Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+    "checkers": [
+      {
+        "path": "scripts/check_tov_original_radial_history.py",
+        "blob": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b"
+      },
+      {
+        "path": "scripts/check_f8_original_all_sector_packet.py",
+        "blob": "8968f911e060f6ba5551bb82f7d253be38e670c9"
+      }
+    ],
+    "executed": [
+      "six radial original bare/repaired static and signed moving finite paths at two matched resolutions",
+      "six actual zero/nonzero all-sector bulk source packets at two resolutions"
+    ],
+    "remaining": [
+      "actual global radial constraints/Israel and physical observer; nonspherical mode",
+      "full F8 compatible bulk+wall retarded response and same clock",
+      "G3/G4 original integrated execution; C and apparatus original source attachments; G distinct moving source"
     ],
     "physical_paid": false
   }

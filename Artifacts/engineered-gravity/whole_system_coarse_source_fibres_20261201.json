@@ -104,15 +104,16 @@
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
-      "existing": "nonlinear constraints + ADM + moving trace",
-      "missing_coarse_weld": "global reduced mode/gauge or nonlinear radial path, literal action",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator",
+      "missing_coarse_weld": "Verify global exact Cauchy/domain, time-time Israel and full physical matching; nonspherical physical mode independent.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
         "GHY/corner and moving graph-domain Hessian",
         "full free-metric nonlinear branch and physical receiver"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "LOCAL_ORIGINAL_RADIAL_COMPARATOR_PASS"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -130,28 +131,30 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci",
-      "missing_coarse_weld": "actual emitter/support + full retarded scalar/vector/TT including zero",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples",
+      "missing_coarse_weld": "Actual Maxwell/material emitter/support, full retarded compatible scalar/vector/TT and zero, same-clock receiver.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
         "fully retarded sourced Einstein metric",
         "static vs radiative neutral receiver"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "LOCAL_ORIGINAL_BULK_PACKET_PASS"
     },
     {
       "lane": "G_warp_junction",
       "branch": "declared_moving_worldtube",
-      "existing": "Israel + harmonic two-face",
-      "missing_coarse_weld": "actual conserved moving source and global matched geometry",
+      "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor",
+      "missing_coarse_weld": "Actual distinct moving conserved source, full Israel/GHY and causal receiver; TOV is not general warp.",
       "receiver": "exterior causal observer",
       "terminal_unpaid": [
         "same-object physical moving source/geometry",
         "uniform curved differentiated boundary/glancing estimate",
         "global exterior observer and energy conditions"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "DONOR_COMPARATOR_ONLY"
     },
     {
       "lane": "H_lift",
@@ -182,15 +185,16 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver",
-      "missing_coarse_weld": "full constrained response incl zero and original native same-clock capture",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples",
+      "missing_coarse_weld": "Connect full bulk and wall/controller source histories to existing retarded sectors, Bianchi/Israel and native same-clock receiver.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
         "full scalar/vector/TT Israel constrained response",
         "96 signed receiver and causal-null continuum"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "LOCAL_ORIGINAL_BULK_PACKET_PASS"
     },
     {
       "lane": "G3_vacuum",
@@ -237,6 +241,21 @@
       }
     ],
     "scope": "Original numerical source-to-receiver entry points, standalone receiver fixtures locally tested; no actual original integration execution",
+    "physical_paid": false
+  },
+  "original_radial_and_all_sector": {
+    "checkers": [
+      {
+        "path": "scripts/check_tov_original_radial_history.py",
+        "blob": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b"
+      },
+      {
+        "path": "scripts/check_f8_original_all_sector_packet.py",
+        "blob": "8968f911e060f6ba5551bb82f7d253be38e670c9"
+      }
+    ],
+    "status": "LOCAL_ORIGINAL_SHORT_COMPARATORS_PASS",
+    "scope": "radial finite source-to-exterior comparator; F8 bulk source samples only",
     "physical_paid": false
   }
 }

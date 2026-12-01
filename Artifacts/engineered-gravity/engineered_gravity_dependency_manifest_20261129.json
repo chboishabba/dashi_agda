@@ -87,7 +87,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations"
+      "constructed": "W10.7 radial, W11.8–13 moved material, constraints and reduced phase candidates; adverse witness retained.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator"
     },
     "E_coherent_OCT369": {
       "owner": [
@@ -125,7 +125,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability"
+      "constructed": "Original F8 quadratic source and Maxwell work; G4 source distinct.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability; W13.2 original all-sector short-slab bulk packet samples"
     },
     "G_warp_junction": {
       "owner": [
@@ -146,7 +146,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations"
+      "constructed": "Israel/geometric trace and W11 moved source tests owned; general warp distinct.; W12.2 curved TT/conformal bulk ADM coefficient written; W12.5 local TOV regular singular wall selection conditional on reconstructed equations; W13.2 TOV moving two-face trace comparator donor"
     },
     "H_lift": {
       "owner": [
@@ -203,7 +203,7 @@
         "S4_receiver",
         "S5_certification"
       ],
-      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability"
+      "constructed": "Original full ordered source, graph and native same-clock runner/consumer owned.; W12.3 continuum smoothness and exact FV centre high-graph obstruction; W12.4 original mode3 reverse source receiver implemented and uniform weak semidiscrete projection stability proof written; W12.5 written coupled CFL fully discrete homogeneous/forced source-projection stability; W13.2 executed original all-sector short-slab bulk packet samples"
     },
     "G3_vacuum": {
       "owner": [
@@ -1423,6 +1423,32 @@
       "physical_paid": false,
       "scope": "Original owner opt-in capture plus common metric geodesic/parallel-frame receiver and signed central defects. Standalone fixture tests only; original paths unexecuted.",
       "source_equation": "dV/dt=-Gamma(V,V)/V^0; dF/dt=-Gamma(V,F)/V^0; g_H(V_H,V_H)=G(V,V)-p_y²/q"
+    },
+    "w13_2_original_radial_history": {
+      "lanes": [
+        "D_active_stress_TOV",
+        "G_warp_junction"
+      ],
+      "source_owner": "scripts/check_tov_repaired_compatible_initial_data.py",
+      "source_git_blob_sha1": "58400eb66a9620b3f9806688a1901d895fe40c57",
+      "checker": "scripts/check_tov_original_radial_history.py",
+      "checker_git_blob_sha1": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b",
+      "physical_paid": false,
+      "scope": "Executed original two-action short finite midpoint path with radial reconstruction, moving wall trace and fixed-mass exterior comparator; not exact matching, PDE or physical acceptance.",
+      "source_equation": "r_t=-NZJ; J_t=partial_y r_t; Z_t=-NZ Z_y-N S/(2D); retain m_wall-M0, induced clock and angular K defects"
+    },
+    "w13_2_original_all_sector_packet": {
+      "lanes": [
+        "F_EM_GW",
+        "J_F8"
+      ],
+      "source_owner": "scripts/check_f8_full_pair_source.py",
+      "source_git_blob_sha1": "647269cb54d332f8e021eedeb2f5965088e64198",
+      "checker": "scripts/check_f8_original_all_sector_packet.py",
+      "checker_git_blob_sha1": "8968f911e060f6ba5551bb82f7d253be38e670c9",
+      "physical_paid": false,
+      "scope": "Executed actual original short-slab finite-band full bulk Ricci samples at zero/nonzero output, reversible scalar/vector/TT charts with retained exchange/skew; no retarded metric or wall/receiver acceptance.",
+      "source_equation": "Qdirect=(A+B)/2+(A-B)/2; zero 3+1+6+5; nonzero 6+1+6+2"
     }
   },
   "source_action_reconciliation": {
