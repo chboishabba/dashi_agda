@@ -143,8 +143,8 @@ step p s = execute (nativeFetch p (control s) (scanned (memory s))) s
 -- undecidability by itself implies universality.
 stepCorrect : (p : SourceProgram) (s : Source p) →
   step (compile p) (encode {p} s) ≡ E.mapMaybe (encode {p}) (TM.standardNext (machine p) s)
-stepCorrect p s rewrite fetchCorrect p (TM.state s) (TM.scanned s)
-  with sourceFetch p (TM.state s) (TM.scanned s)
+stepCorrect p s@(TM.standard-configuration l q a r) rewrite fetchCorrect p q a
+  with sourceFetch p q a
 ... | nothing = refl
 ... | just t = cong just (applyCorrect p s t)
 
