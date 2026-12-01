@@ -164,3 +164,7 @@ See quantitative atlas §12 and scripts/solar_earth_three_two_interaction_exact.
 ### Indexed frequency/phase cube and unbiased constitutive obstruction
 
 See quantitative atlas §13 and scripts/solar_earth_resonance_hyperfabric.py. Reuse #1291 signed source/face residual discipline, not cardinality identification. Actual unbiased native transition parity gives odd fields/even scalar work; primitive 3:2 degree-five work term excluded on analytic zero-field chart. Eight coefficient sectors reconstruct with signed noncommutation residual; actual physical clock and material correspondence separate. Native two-route replay and rational parity identities source-written, no execution/kernel. No physical conversion or intervention parameter inference.
+
+### Reaction projection and alias residual (P0 resonance discriminator)
+
+See quantitative atlas §14 and scripts/solar_earth_resonance_reaction_projection.py. The original fixed-pre-event exponential reaction gives a conditional nonzero degree-ten birth coefficient, rather than merely a parity-allowed monomial. Retain spatial nulls and time-sampling aliases; exact local polynomial remainder, not a whole-history enclosure. Actual material rates, modes, physical directions, loaded work and nonlinear moment identification remain unresolved. No physical gain or operating design. 30 fixture families registered, source-written only.
