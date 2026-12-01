@@ -1196,3 +1196,52 @@ active contraction measured separately on same native source.
 Archived segments not automatically reintroduced into attention;
 future selective retrieval is a policy with matched quality/cost.
 P0 ordinary integrated training remains independent.
+
+
+### CURRENT Dec 1 — remove historical KV from actual attention
+User direction: KV as derived readout, not primary memory. Rechecked
+Leech PR5 2e5bbcc, PR4 7a94a79, formal 4f35bfc and #1560
+672e226d. Existing shared-head contraction, affine observer,
+triad/369 generated chart and predictive residual owners reused.
+Leech 5a1ea5d: direct fibre original real softmax via actual
+numerical Leech R R^T and key pullback, post-contracted value
+projection, common key bias gauge, value bias weighted sum;
+one full normalized activation instead of two KV projections.
+No source FP equivalence inferred; full source dimension may
+increase per-head compute. New moment369 finite positive kernel,
+DC + normalized signed first-order + local symmetric quadratic
+triad features, kappa>=3/4 in exact real arithmetic. Different
+trained attention consumer, not exponential softmax. Active
+mass/mixed state independent of historical token count. Actual
+model dispatch, typed cached length, cached AR/block and stream,
+same adaptive optimizer, optional adaptive_fibre/adaptive_moment
+AR/block campaign arms, fresh warm registration. No new weights.
+Leech ad6ad65: independent segment position/logical moment
+count, normalized averages, recurrent attention across explicit
+positional rollovers, matched four-policy teacher-forced
+evaluation and actual segmented moment training. Finite precision
+long-horizon loss remains empirical. No arbitrary subset query.
+Leech a4741c1: direct fibre tree retaining fine source blocks,
+mean/radius, query-specific score spread envelope; centroid
+score+log(multiplicity), mean value; refine nonadmitted blocks,
+prefill and masks fully refined. Explicit experimental native
+execution with estimated real error envelope, NOT certified FP
+error. Actual fixed teacher-forced KV/fibre/tree/moment assay
+reports state bytes, CE, top1, logit error, time/peak and joint
+projection Gram participation ratio (not exact algebraic rank).
+No lower-rank model claimed yet. Formal DirectFibreAttention
+score pullback and weighted linear map commute; affine bias
+and softmax gauge separate premises. RecurrentMomentAttention
+fold, numerator/denominator/readout/update squares and positional
+rollover with independent count, not softmax approximation proof.
+Independent local SymPy: 128 exact rational direct projection/
+bias equalities, 1964 exact rational moment contraction/normalized
+update equalities, 128 positive-kernel fixtures. Not committed
+neural tests or GPU/kernel acceptance. Prior art Kornienko
+original, DeepSeek MLA absorption, Katharopoulos recurrent
+kernel attention, DASHI signed/369 and residual hierarchy.
+Remaining: actual fitted/sparse joint lower rank, learned kernel
+quality (bounded positive kernel may be too flat), native parity
+and performance, retained moment fine archive with selective
+reopening, variable positional/context policy and long horizon
+training. P0 unchanged, matched controls retained.

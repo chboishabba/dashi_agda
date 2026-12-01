@@ -343,3 +343,130 @@ module KVSegmentResidual
 -- inferred from BIDI. A shared trained predictor is simply a new
 -- revision-bound reference with retained exact defect, already
 -- covered by PredictiveResidual in the original arbitrary-word owner.
+
+
+-- Direct attention: historical keys/values are derived from a shared
+-- generating fibre. Parameterize the actual linear maps and the
+-- pullback/affine homomorphism laws; do not assume FP reassociation.
+module DirectFibreAttention
+  (X Q K V W : Set)
+  (key : X → K) (value : X → V)
+  (score : Q → K → W) (pulled : Q → X → W)
+  (pullLaw : (q : Q) (x : X) → score q (key x) ≡ pulled q x)
+  (zeroX : X) (zeroV : V)
+  (_+X_ : X → X → X) (_+V_ : V → V → V)
+  (scaleX : W → X → X) (scaleV : W → V → V)
+  (zeroLaw : value zeroX ≡ zeroV)
+  (addLaw : (a b : X) → value (a +X b) ≡ (value a +V value b))
+  (scaleLaw : (w : W) (x : X) → value (scaleX w x) ≡ scaleV w (value x)) where
+
+  keyScores : Q → List X → List W
+  keyScores q [] = []
+  keyScores q (x ∷ xs) = score q (key x) ∷ keyScores q xs
+
+  fibreScores : Q → List X → List W
+  fibreScores q [] = []
+  fibreScores q (x ∷ xs) = pulled q x ∷ fibreScores q xs
+
+  scoreSquare : (q : Q) (xs : List X) → keyScores q xs ≡ fibreScores q xs
+  scoreSquare q [] = refl
+  scoreSquare q (x ∷ xs) =
+    Future.cong₂ _∷_ (pullLaw q x) (scoreSquare q xs)
+
+  weightedFibre : List (W × X) → X
+  weightedFibre [] = zeroX
+  weightedFibre ((w , x) ∷ xs) = scaleX w x +X weightedFibre xs
+
+  weightedValues : List (W × X) → V
+  weightedValues [] = zeroV
+  weightedValues ((w , x) ∷ xs) = scaleV w (value x) +V weightedValues xs
+
+  valueSquare : (xs : List (W × X)) → value (weightedFibre xs) ≡ weightedValues xs
+  valueSquare [] = zeroLaw
+  valueSquare ((w , x) ∷ xs)
+    rewrite addLaw (scaleX w x) (weightedFibre xs)
+          | scaleLaw w x
+          | valueSquare xs = refl
+
+  -- Affine biases are accounted for separately through the scalar
+  -- sum of weights; the present linear value law is not an affine
+  -- linearity assertion. Common score bias requires softmax gauge.
+
+-- A finite feature kernel factors through a pair of additive
+-- moments. This is an exact fold for the DECLARED feature kernel,
+-- not an identification with unrestricted exponential softmax.
+module RecurrentMomentAttention
+  (U Q M Z N D O : Set)
+  (zeroM : M) (zeroZ : Z) (zeroN : N) (zeroD : D)
+  (_+M_ : M → M → M) (_+Z_ : Z → Z → Z)
+  (_+N_ : N → N → N) (_+D_ : D → D → D)
+  (mix : U → M) (mass : U → Z)
+  (num : Q → M → N) (den : Q → Z → D)
+  (readout : N → D → O)
+  (numZero : (q : Q) → num q zeroM ≡ zeroN)
+  (denZero : (q : Q) → den q zeroZ ≡ zeroD)
+  (numAdd : (q : Q) (a b : M) → num q (a +M b) ≡ (num q a +N num q b))
+  (denAdd : (q : Q) (a b : Z) → den q (a +Z b) ≡ (den q a +D den q b)) where
+
+  State : Set
+  State = M × Z
+
+  initial : State
+  initial = zeroM , zeroZ
+
+  update : U → State → State
+  update u (m , z) = (mix u +M m) , (mass u +Z z)
+
+  -- Newest first; ordered source history remains an independent
+  -- fine coordinate when kept. No commutativity premise needed.
+  fold : List U → State
+  fold [] = initial
+  fold (u ∷ us) = update u (fold us)
+
+  directNum : Q → List U → N
+  directNum q [] = zeroN
+  directNum q (u ∷ us) = num q (mix u) +N directNum q us
+
+  directDen : Q → List U → D
+  directDen q [] = zeroD
+  directDen q (u ∷ us) = den q (mass u) +D directDen q us
+
+  numeratorSquare : (q : Q) (us : List U) →
+    num q (proj₁ (fold us)) ≡ directNum q us
+  numeratorSquare q [] = numZero q
+  numeratorSquare q (u ∷ us)
+    rewrite numAdd q (mix u) (proj₁ (fold us)) | numeratorSquare q us = refl
+
+  denominatorSquare : (q : Q) (us : List U) →
+    den q (proj₂ (fold us)) ≡ directDen q us
+  denominatorSquare q [] = denZero q
+  denominatorSquare q (u ∷ us)
+    rewrite denAdd q (mass u) (proj₂ (fold us)) | denominatorSquare q us = refl
+
+  observe : Q → State → O
+  observe q (m , z) = readout (num q m) (den q z)
+
+  readSquare : (q : Q) (us : List U) →
+    observe q (fold us) ≡ readout (directNum q us) (directDen q us)
+  readSquare q us =
+    Future.cong₂ readout (numeratorSquare q us) (denominatorSquare q us)
+
+  nextSquare : (u : U) (us : List U) → update u (fold us) ≡ fold (u ∷ us)
+  nextSquare u us = refl
+
+  -- Position is a local chart, not historical count or active mass.
+  module Position (P Clock : Set) (zeroP : P) where
+    Indexed : Set
+    Indexed = P × (Clock × State)
+
+    roll : Indexed → Indexed
+    roll (p , rest) = zeroP , rest
+
+    rollRetains : (s : Indexed) → proj₂ (roll s) ≡ proj₂ s
+    rollRetains (p , rest) = refl
+
+-- Concrete normalized averaging uses common scaling in the quotient.
+-- Positivity and the actual 369 kernel law, floating execution and
+-- nonlinear downstream propagation are separate interpretations.
+-- A coarse mean/radius bound is not a noninjective universal source
+-- quotient. Fine fibres must remain available for the original query.
