@@ -24,3 +24,4 @@ import DASHI.Crypto.ModularHyperfabricCoordinateArithmeticExact
 import DASHI.Crypto.ModularHyperfabricOperationIncidenceExact
 import DASHI.Crypto.ModularHyperfabricOperationReceiptExact
 import DASHI.Crypto.ModularHyperfabricCertifiedConsumerCutExact
+import DASHI.ComputerScience.HyperfabricOrderedProjectiveProductExact
