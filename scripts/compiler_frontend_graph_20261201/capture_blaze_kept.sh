@@ -65,5 +65,8 @@ fi
 # completion/count/shape checks succeed.
 node "$here/blaze_kept_capture.js" extract "$attempt/test.log" "$attempt/records"
 (cd "$attempt"; sha256sum upstream-revision oracle-blob blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json > SHA256SUMS)
+printf '%s\n' "$attempt" > "$attempt/success-path"
+cp -- "$attempt/success-path" "$out/latest-success.tmp.$"
+mv -- "$out/latest-success.tmp.$" "$out/latest-success"
 printf 'Verified capture: %s/records/manifest.json\n' "$attempt"
 printf 'Only review/share attempt results; do not commit the upstream worktree or cache.\n'
