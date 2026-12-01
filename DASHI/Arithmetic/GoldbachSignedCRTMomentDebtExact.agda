@@ -55,10 +55,8 @@ pointDebt : (v : Nat) →
   positive v + debt v ≡ negative v + survivor v
 pointDebt zero = refl
 pointDebt (suc v) = cong suc
-  (trans (swapTail (pairs v) v (triples v))
-    (trans (+-comm (triples v + pairs v) v)
-      (trans (+-assoc v (triples v) (pairs v))
-        (sym (+-identityʳ (v + (triples v + pairs v)))))))
+  (trans (swapOuter (pairs v) v (triples v))
+    (sym (+-identityʳ (v + (triples v + pairs v)))))
 
 total : (Nat → Nat) → List Nat → Nat
 total f [] = 0
@@ -80,10 +78,22 @@ totalDebt (v ∷ vs) =
     (trans (cong₂ _+_ (pointDebt v) (totalDebt vs))
       (sym (shuffle (negative v) (total negative vs) (survivor v) (total survivor vs))))
 
--- Extract an actual zero-violation candidate from a nonzero count.
--- Primality is a SEPARATE full-sqrt-axis completeness obligation.
-zeroFromCount : (vs : List Nat) → 1 ≤ total survivor vs →
-  Σ Nat (λ v → v ≡ zero)
+data Member (v : Nat) : List Nat → Set where
+  here : ∀ {vs} → Member v (v ∷ vs)
+  there : ∀ {w vs} → Member v vs → Member v (w ∷ vs)
+
+zeroFromCount : (vs : List Nat) → 1 ≤ total survivor vs → Member zero vs
 zeroFromCount [] ()
-zeroFromCount (zero ∷ vs) h = zero , refl
-zeroFromCount (suc v ∷ vs) h = zeroFromCount vs h
+zeroFromCount (zero ∷ vs) h = here
+zeroFromCount (suc v ∷ vs) h = there (zeroFromCount vs h)
+
+lowerPositive : (vs : List Nat) →
+  total negative vs < total positive vs → Member zero vs
+lowerPositive vs lt = zeroFromCount vs (nonzero (total survivor vs) refl)
+  where
+  nonzero : (n : Nat) → total survivor vs ≡ n → 1 ≤ n
+  nonzero (suc n) eq = s≤s z≤n
+  nonzero zero eq = ⊥-elim (<⇒≱ lt
+    (subst (total positive vs ≤_)
+      (trans (totalDebt vs) (trans (cong (total negative vs +_) eq) (+-identityʳ (total negative vs))))
+      (m≤m+n (total positive vs) (total debt vs))))

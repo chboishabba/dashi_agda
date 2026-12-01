@@ -187,3 +187,8 @@ import DASHI.Arithmetic.GoldbachSignedCRTMomentDebtExact as GoldbachMomentDebt
 
 module PNFGoldbachMomentDebt where
   open GoldbachMomentDebt public
+
+import DASHI.Arithmetic.GoldbachAdaptiveSignedDebtExact as GoldbachAdaptiveDebt
+
+module PNFGoldbachAdaptiveDebt where
+  open GoldbachAdaptiveDebt public
