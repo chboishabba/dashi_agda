@@ -143,3 +143,45 @@ baseline and bounded admitted fusion, not real teacher extraction yet.
    not blocker. Measure source+fit+train cost, memory and teacher-free quality.
 No external teacher weights fetched, no real teacher run or native GPU
 acceptance, no kernel/CI claim. No assertion that TOE or universal PRH proven.
+
+
+## Controlling 1 December clarification: Stanford geometry, not model routing
+Primary experiment is frozen last-subject-token cross-model transfer with
+one rotation/scale, directly on original active LeechGPT blocks. Multiple
+donor maps into the SAME recipient layer can be averaged there; test each
+donor, common barycentre, self swap, shuffled swap and unpatched model.
+This does not need task-based MoE routing. Geometry-first persistent
+transfer follows: train unpatched recipient at SAME subject/prefix to
+emit transported key, alongside original loss; distinguish this extension
+from Stanford's counterfactual swap. Zero-step donor-assisted inference is
+not a teacher-free checkpoint. Leech PR #5 source 991ad144/3a711b41/
+6a34bcf7/b217684f implements hook, bounded local capture/fit/evaluate,
+multi-donor key barycentre and differentiable persistent-key objective.
+Actual teacher assets, registered optimizer integration, native tests
+and full Stanford original cohort are not present/accepted.
+
+Spectral re-audit: master NSTriadKNDavisKahanClusterGapRound80Exact
+already owns division-free scalar gap*distance <= perturbation and
+zero-gap vacuity; NSTriadKNSpectralProjectorDegeneracyBoundaryRound80Exact
+owns distinct invariant rank-one projectors at zero operator. Reuse
+these exact scalar/boundary lemmas, not claim they prove full matrix
+Davis–Kahan. FiniteSpectralGap toolkit is a specific Bool two-level
+model, not JEPA's spectral theorem. C3 circulant Gram reference
+check_x369_r4_circulant_history_sufficiency_sympy is existing DC/rotating
+sector donor. For JEPA use source graph, centered marginal, actual
+self-adjoint operator and cluster gap; exact counts on finite graph
+normalize by rational total (partition Z); do not equate world Z,
+positive-pair law Pi, partition Z or mathematical pi.
+
+Paper9 #1546 a5dcd5a4 actual
+JInvariantBishopCenteredDyadicAddressExact: complete signed finite
+index codec over Z with both bit roundtrips; and
+JInvariantBishopEvenZetaNormalizationExact: Bishop real reciprocal
+sum normalization and parity with actual Machin pi. These supply
+exact index/normalization tools, not proof that JEPA world is the
+integer lattice or that positive-pair distribution equals pi.
+BishopMachinConfiguredTrigPiExact master uses actual Machin real;
+its original analytic sine/cosine/branch claims separate.
+Further finite positive-graph and spectral proofs should consume
+the original owners before adding generic theory. Do not block
+Stanford direct frozen transfer on finishing JEPA or physical TOE.
