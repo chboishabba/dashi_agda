@@ -1,5 +1,5 @@
 {
-  "status": "NATIVE_MATERIAL_ABSORPTION_AND_REACTION_HISTORY_SOURCE_WRITTEN",
+  "status": "CAUSAL_PLANETARY_WHITNEY_TUBE_HISTORY_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,12 +68,13 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "native quasi-steady same-field layer absorption and original reaction target replay plus exact finite outer/material fibres; actual causal spatial/kinetic and MHD calibration open",
+    "scope": "finite time-domain Whitney material and shear tube state with explicit wave queues; dense midpoint diagnostic; physical global MHD and indexed cone not admitted",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
     "joint_target": "scripts/solar_earth_joint_receiver_fibre.py",
     "history_fibre": "scripts/solar_earth_atmospheric_history_fibre.py",
-    "native_material": "scripts/solar_earth_native_material_receiver.py"
+    "native_material": "scripts/solar_earth_native_material_receiver.py",
+    "causal_mesh": "scripts/solar_earth_causal_planetary_mesh.py"
   }
 }
