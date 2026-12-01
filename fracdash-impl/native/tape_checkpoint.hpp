@@ -129,9 +129,8 @@ template<class Policy> Snapshot<Policy> read(std::istream& in){
 // Linux durable publication: exclusive temp, file sync, rename, directory sync.
 // Use a private checkpoint directory and a temp path in the same directory.
 // On directory-sync failure the new file may already be visible; report error.
-template<class Policy> void publish(const std::filesystem::path& path,const std::filesystem::path& temp,const Snapshot<Policy>& h){
+inline void publishBytes(const std::filesystem::path& path,const std::filesystem::path& temp,const std::string& bytes){
     require(path!=temp&&path.parent_path()==temp.parent_path(),"temp must be distinct and in destination directory");
-    std::ostringstream o;write(o,h);const auto bytes=o.str();
     int fd=::open(temp.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
     require(fd>=0,"exclusive checkpoint temp open failed");
     bool renamed=false;
@@ -151,5 +150,8 @@ template<class Policy> void publish(const std::filesystem::path& path,const std:
         require(::fsync(fd)==0,"checkpoint directory sync failed");
         closeResult=::close(fd);fd=-1;require(closeResult==0,"checkpoint directory close failed");
     }catch(...){if(fd>=0)::close(fd);if(!renamed)::unlink(temp.c_str());throw;}
+}
+template<class Policy> void publish(const std::filesystem::path& path,const std::filesystem::path& temp,const Snapshot<Policy>& h){
+    std::ostringstream o;write(o,h);publishBytes(path,temp,o.str());
 }
 } // namespace dashi::native
