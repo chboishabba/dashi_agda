@@ -113,3 +113,14 @@ pnfBalancedCM2History :
     (BalancedExec.Simulation.Native.at p (BalancedExec.encode s) n)
   ≡ BalancedExec.Simulation.Source.at p s n
 pnfBalancedCM2History = BalancedExec.Simulation.allTimeDecoded
+
+
+import DASHI.ComputerScience.HyperfabricFractranCompilerExact as Fractran
+
+pnfFractranCM2Boundary :
+  (p : CM2.CM2Program) (s : Computation.Config) (n : Nat) →
+  Fractran.Simulation.decodeMaybe
+    (Fractran.Simulation.Micro.at p (Fractran.encode s)
+      (Fractran.Simulation.double p n))
+  ≡ Fractran.Simulation.Source.at p s n
+pnfFractranCM2Boundary = Fractran.Simulation.decodedBoundary
