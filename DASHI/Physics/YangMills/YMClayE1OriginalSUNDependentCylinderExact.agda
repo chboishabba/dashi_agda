@@ -66,12 +66,12 @@ module _
   originalDependentCylinderRealization :
     E1.CylinderRealization ActualLinks Cylinder ℝ
   originalDependentCylinderRealization = record
-    { E1.CylinderRealization.realization =
+    { realization =
         λ n cylinder → cylinder n
-    ; E1.CylinderRealization.zeroObservable = zeroCylinder
-    ; E1.CylinderRealization.oneObservable = oneCylinder
-    ; E1.CylinderRealization.addObservable = addCylinder
-    ; E1.CylinderRealization.scalarObservable = scaleCylinder
+    ; zeroObservable = zeroCylinder
+    ; oneObservable = oneCylinder
+    ; addObservable = addCylinder
+    ; scalarObservable = scaleCylinder
     }
 
   actualOriginalWilsonMeasureAt :

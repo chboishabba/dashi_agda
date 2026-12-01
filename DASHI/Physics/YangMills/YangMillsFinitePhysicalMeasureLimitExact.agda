@@ -59,7 +59,7 @@ open FinitePhysicalNormalizedFamily public
 finiteExpectation :
   ∀ {Configuration sequenceLimit limitLaws quotient division} →
   FinitePhysicalNormalizedFamily
-    Configuration limitLaws quotient division →
+    Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division →
   Nat → (Configuration → ℝ) → ℝ
 finiteExpectation {quotient = quotient} family cutoff observable =
   Quotient.divide quotient
@@ -72,7 +72,7 @@ finiteExpectationZero :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff →
   finiteExpectation family cutoff Finite.zeroObservable ≡ 0ℝ
 finiteExpectationZero
@@ -94,7 +94,7 @@ finiteExpectationOne :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff →
   finiteExpectation family cutoff Finite.oneObservable ≡ 1ℝ
 finiteExpectationOne
@@ -117,7 +117,7 @@ finiteExpectationAdd :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff left right →
   finiteExpectation family cutoff
     (Finite.addObservable left right)
@@ -150,7 +150,7 @@ finiteExpectationScale :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff scalar observable →
   finiteExpectation family cutoff
     (Finite.scaleObservable scalar observable)
@@ -180,7 +180,7 @@ finiteExpectationPositive :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     cutoff observable →
   Finite.PointwiseNonnegative observable →
   0ℝ ≤ℝ finiteExpectation family cutoff observable
@@ -199,7 +199,7 @@ finiteExpectationPositive
 limitExpectation :
   ∀ {Configuration sequenceLimit limitLaws quotient division} →
   FinitePhysicalNormalizedFamily
-    Configuration limitLaws quotient division →
+    Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division →
   (Configuration → ℝ) → ℝ
 limitExpectation
     {sequenceLimit = sequenceLimit} family observable =
@@ -210,7 +210,7 @@ asCylinderLimitData :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division) →
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division) →
   Cylinder.ScalarCylinderExpectationLimitData
     (Configuration → ℝ) ℝ
     (RealLimit.canonicalCylinderAlgebra limitLaws)
@@ -248,7 +248,7 @@ asCylinderLimitData
 continuumMeasure :
   ∀ {Configuration sequenceLimit limitLaws quotient division} →
   FinitePhysicalNormalizedFamily
-    Configuration limitLaws quotient division →
+    Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division →
   Physical.PhysicalContinuumYMMeasure (Configuration → ℝ) ℝ
 continuumMeasure family =
   Physical.physicalContinuumMeasure
@@ -258,7 +258,7 @@ continuumMeasureNormalized :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division) →
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division) →
   Physical.expectation
     (continuumMeasure family)
     Finite.oneObservable
@@ -270,7 +270,7 @@ continuumMeasurePositive :
   ∀ {Configuration sequenceLimit limitLaws quotient division}
     (family :
       FinitePhysicalNormalizedFamily
-        Configuration limitLaws quotient division)
+        Configuration {sequenceLimit = sequenceLimit} limitLaws quotient division)
     observable →
   Finite.PointwiseNonnegative observable →
   0ℝ ≤ℝ

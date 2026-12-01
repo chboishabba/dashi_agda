@@ -17,13 +17,15 @@ module DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact where
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.List.Base using (List)
 open import Agda.Builtin.Sigma using (Σ; _,_)
-open import Data.Nat.Base using (_≤_)
+open import Data.Nat.Base using (_≤_; _+_; _∸_)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
+import Data.Nat.Properties as ℕP using (+-suc; +-comm; +-identityʳ; m∸n+n≡m; ≤-refl)
 open import DASHI.Foundations.RealAnalysisAxioms
   using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_; _<ℝ_; *-comm;
          absZero; subSelf; strictToNonnegative; ≤ℝ-refl; ≤ℝ-trans;
-         absAddSubadditive; subAddCancelMiddle; +-mono-≤)
+         absAddSubadditive; absSubadditive; absNeg; negℝ-sub;
+         subAddCancelMiddle; +-mono-≤; *-distribʳ-+; mulOneʳ)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -32,6 +34,7 @@ import DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact as Ord
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
 import DASHI.Physics.YangMills.YMClayOriginalWilsonFiniteTwoSourceJetExact as Original
 import DASHI.Physics.YangMills.YMClaySUNVariablePhysicalCutoffFamilyExact as Family
+import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as CoreExp
 import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
 import DASHI.Physics.YangMills.YMClayE1OriginalSUNDependentCylinderExact as Native
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
@@ -64,6 +67,12 @@ module _
       Division.RealDivisionAlgebra
         (RealLimit.canonicalCylinderAlgebra limitLaws) quotient)
   where
+
+  coreExponential : CoreExp.StrictPositiveRealExponential
+  coreExponential = record
+    { expReal = Exp.expReal exponential
+    ; expPositive = Exp.expPositive exponential
+    }
 
   nativeMeasure :
     (n : Nat) →
@@ -110,7 +119,7 @@ module _
           strictToNonzero
             (Physical.partitionFunction (nativeMeasure n))
             (Family.physicalFinitePartitionPositive
-              theory traceData exponential beta oneLink bilateral
+              theory traceData coreExponential beta oneLink bilateral
               (Quotient.divide quotient) strict n)
       }
 
@@ -123,7 +132,7 @@ module _
     Limit.FinitePhysicalNormalizedFamily
       (Native.ActualLinks theory traceData exponential beta
         oneLink bilateral (Quotient.divide quotient) n)
-      limitLaws quotient division
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
   fixedCutoffFiniteLaws source n = record
     { finiteMeasure = λ _ → nativeMeasure n
     ; integrationLaws = λ _ → integrals source n
@@ -204,6 +213,17 @@ module _
         ∀ n → threshold ≤ n →
           absℝ (sequence n -ℝ target) ≤ℝ epsilon)
 
+  -- Constructive sequential Cauchy law with the harmless factor two kept
+  -- explicit.  This is the exact conclusion supplied by a uniform vanishing
+  -- telescoping tail; it still does not manufacture a limit.
+  PhysicalRealCauchy : (Nat → ℝ) → Set
+  PhysicalRealCauchy sequence =
+    ∀ epsilon → 0ℝ <ℝ epsilon →
+      Σ Nat (λ threshold →
+        ∀ left right → threshold ≤ left → threshold ≤ right →
+          absℝ (sequence left -ℝ sequence right)
+            ≤ℝ (1ℝ +ℝ 1ℝ) *ℝ epsilon)
+
   -- DASHI finite telescoping on the actual real carrier.  This is the
   -- real-valued counterpart of the rational summable RG increment
   -- owner; no assertion of a rational-valued Wilson expectation.
@@ -240,6 +260,102 @@ module _
       (+-mono-≤
         (realCutoffDifferenceBelowTail sequence increment step (suc start) count)
         (step start))
+
+  realCutoffAdvanceIsAdd :
+    ∀ start count → realCutoffAdvance start count ≡ start + count
+  realCutoffAdvanceIsAdd start zero = sym (ℕP.+-identityʳ start)
+  realCutoffAdvanceIsAdd start (suc count) =
+    trans (realCutoffAdvanceIsAdd (suc start) count)
+      (sym (ℕP.+-suc start count))
+
+  realCutoffAdvanceWitness :
+    ∀ start finish → start ≤ finish →
+    realCutoffAdvance start (finish ∸ start) ≡ finish
+  realCutoffAdvanceWitness start finish start≤finish =
+    trans (realCutoffAdvanceIsAdd start (finish ∸ start))
+      (trans (ℕP.+-comm start (finish ∸ start))
+        (ℕP.m∸n+n≡m start≤finish))
+
+  absDifferenceCommute :
+    ∀ a b → absℝ (b -ℝ a) ≡ absℝ (a -ℝ b)
+  absDifferenceCommute a b =
+    trans (sym (cong absℝ (negℝ-sub a b))) (absNeg (a -ℝ b))
+
+  twoTimes :
+    ∀ a → (1ℝ +ℝ 1ℝ) *ℝ a ≡ a +ℝ a
+  twoTimes a =
+    trans (*-distribʳ-+ 1ℝ 1ℝ a)
+      (cong₂ _+ℝ_
+        (trans (*-comm 1ℝ a) (mulOneʳ a))
+        (trans (*-comm 1ℝ a) (mulOneʳ a)))
+
+  -- The E1 telescope yields a genuine constructive Cauchy sequence as soon
+  -- as the adjacent real increments have a uniform vanishing cutoff tail.
+  -- This is deliberately only the Cauchy half: no limit or completeness
+  -- theorem is assumed here.
+  physicalCauchyFromVanishingCutoffTail :
+    (sequence increment : Nat → ℝ) →
+    (∀ n → absℝ (sequence (suc n) -ℝ sequence n) ≤ℝ increment n) →
+    (∀ epsilon → 0ℝ <ℝ epsilon →
+      Σ Nat (λ threshold →
+        ∀ start count → threshold ≤ start →
+          realCutoffTail increment start count ≤ℝ epsilon)) →
+    PhysicalRealCauchy sequence
+  physicalCauchyFromVanishingCutoffTail sequence increment step tailVanishes
+      epsilon positive
+    with tailVanishes epsilon positive
+  ... | threshold , tailBound =
+    threshold , λ left right leftBeyond rightBeyond →
+      let
+        leftCount = left ∸ threshold
+        rightCount = right ∸ threshold
+        leftWitness =
+          realCutoffAdvanceWitness threshold left leftBeyond
+        rightWitness =
+          realCutoffAdvanceWitness threshold right rightBeyond
+        leftTail =
+          subst
+            (λ x → absℝ (sequence x -ℝ sequence threshold)
+              ≤ℝ realCutoffTail increment threshold leftCount)
+            leftWitness
+            (realCutoffDifferenceBelowTail
+              sequence increment step threshold leftCount)
+        rightTail' =
+          subst
+            (λ x → absℝ (sequence x -ℝ sequence threshold)
+              ≤ℝ realCutoffTail increment threshold rightCount)
+            rightWitness
+            (realCutoffDifferenceBelowTail
+              sequence increment step threshold rightCount)
+        rightTail =
+          subst
+            (λ x → x ≤ℝ realCutoffTail increment threshold rightCount)
+            (absDifferenceCommute (sequence threshold) (sequence right))
+            rightTail'
+        triangle =
+          ≤ℝ-trans
+            (subst
+              (λ x → absℝ x
+                ≤ℝ absℝ (sequence left -ℝ sequence threshold)
+                  +ℝ absℝ (sequence threshold -ℝ sequence right))
+              (subAddCancelMiddle
+                (sequence left) (sequence threshold) (sequence right))
+              (absAddSubadditive
+                (sequence left -ℝ sequence threshold)
+                (sequence threshold -ℝ sequence right)))
+            (+-mono-≤ leftTail rightTail)
+        tailsBounded =
+          +-mono-≤
+            (tailBound threshold leftCount ℕP.≤-refl)
+            (tailBound threshold rightCount ℕP.≤-refl)
+        factorTwo =
+          subst
+            (λ x → realCutoffTail increment threshold leftCount
+              +ℝ realCutoffTail increment threshold rightCount ≤ℝ x)
+            (sym (twoTimes epsilon))
+            tailsBounded
+      in
+      ≤ℝ-trans triangle factorTwo
 
   physicalConstantConverges :
     ∀ value → PhysicalRealConverges (λ _ → value) value

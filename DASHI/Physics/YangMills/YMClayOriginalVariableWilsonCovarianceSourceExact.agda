@@ -34,6 +34,7 @@ import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.BalabanClayT2PeriodicBlockPolymerCarrierExact as Blocks
 import DASHI.Physics.YangMills.BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact as Plaquette
 import DASHI.Physics.YangMills.YMClaySUNVariablePhysicalCutoffFamilyExact as Family
+import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as CoreExp
 import DASHI.Physics.YangMills.YMClayE1OriginalSUNDependentCylinderExact as E1
 import DASHI.Physics.YangMills.YMClayOriginalWilsonFiniteTwoSourceJetExact as Original
 import DASHI.Physics.YangMills.NormalizedTwoSourceConnectedCumulantExact as Cumulant
@@ -55,16 +56,22 @@ module _
     (divide : ℝ → ℝ → ℝ)
   where
 
+  coreExponential : CoreExp.StrictPositiveRealExponential
+  coreExponential = record
+    { expReal = Exp.expReal exponential
+    ; expPositive = Exp.expPositive exponential
+    }
+
   Links : Nat → Set
   Links n = Family.linksAt
-    theory traceData exponential beta oneLink bilateral divide n
+    theory traceData coreExponential beta oneLink bilateral divide n
 
   Test : Nat → Set
   Test n = Links n → ℝ
 
   measure : (n : Nat) → Physical.PhysicalFiniteYMMeasure (Links n) ℝ
   measure = Family.physicalFiniteCutoffMeasure
-    theory traceData exponential beta oneLink bilateral divide
+    theory traceData coreExponential beta oneLink bilateral divide
 
   expectation : (n : Nat) → Test n → ℝ
   expectation n = Physical.normalizedExpectation (measure n)
@@ -145,7 +152,7 @@ module _
 
   originalGauge : (n : Nat) → Set
   originalGauge n = Family.gaugeAt
-    theory traceData exponential beta oneLink bilateral divide n
+    theory traceData coreExponential beta oneLink bilateral divide n
 
   gaugeShift :
     (n : Nat) → originalGauge n → Test n → Test n

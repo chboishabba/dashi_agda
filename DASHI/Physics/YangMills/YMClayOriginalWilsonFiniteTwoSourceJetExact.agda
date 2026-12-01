@@ -27,7 +27,7 @@ open import Agda.Builtin.Nat using (Nat; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong; trans)
 open import DASHI.Foundations.RealAnalysisAxioms
-  using (ℝ; 0ℝ; _+ℝ_; _*ℝ_; _-ℝ_; _<ℝ_; _≤ℝ_)
+  using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _-ℝ_; _<ℝ_; _≤ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -40,8 +40,10 @@ import DASHI.Physics.YangMills.YangMillsPhysicalFiniteMeasureCylinderAlgebraExac
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
 import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
+import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as CoreExp
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
 import DASHI.Physics.YangMills.NormalizedTwoSourceConnectedCumulantExact as Cumulant
+open Cumulant
 
 module _
     {Matrix Complex : Set} {N : Nat}
@@ -54,6 +56,12 @@ module _
     (divide : ℝ → ℝ → ℝ)
   where
 
+  coreExponential : CoreExp.StrictPositiveRealExponential
+  coreExponential = record
+    { expReal = Exp.expReal exponential
+    ; expPositive = Exp.expPositive exponential
+    }
+
   OriginalLinks : Nat → Set
   OriginalLinks n = Wilson.SUNPeriodicLinks theory n
 
@@ -64,7 +72,7 @@ module _
     (n : Nat) → Physical.PhysicalFiniteYMMeasure (OriginalLinks n) ℝ
   originalWilsonMeasure =
     Family.physicalFiniteCutoffMeasure
-      theory traceData exponential beta oneLink bilateral divide
+      theory traceData coreExponential beta oneLink bilateral divide
 
   -- Y.01 source anchoring: the measure used by BOTH marked directions
   -- is the literal six-plane Wilson Gibbs density at each physical cutoff.
@@ -72,10 +80,10 @@ module _
     ∀ n links →
     Physical.density (originalWilsonMeasure n) links
     ≡ Wilson.periodicSUNGibbsDensity
-        theory traceData exponential n (beta n) links
+        theory traceData coreExponential n (beta n) links
   originalWilsonDensityIsSelectedWilson =
     Family.physicalFiniteDensitySameWilson
-      theory traceData exponential beta oneLink bilateral divide
+      theory traceData coreExponential beta oneLink bilateral divide
 
   -- This proof is the actual partition identity already derived from one
   -- selected product-Haar source, not a fresh normalization axiom.
@@ -85,7 +93,7 @@ module _
     ≡
     (Physical.haarIntegral (originalWilsonMeasure n))
       (Wilson.periodicSUNGibbsDensity
-        theory traceData exponential n (beta n))
+        theory traceData coreExponential n (beta n))
   originalWilsonPartitionIsSelectedProductHaar n = refl
 
   -- All per-cutoff numerator integration laws come from the ORIGINAL
@@ -97,7 +105,7 @@ module _
     Finite.PhysicalFiniteMeasureIntegrationLaws (originalWilsonMeasure n)
   originalWilsonFiniteIntegrationLaws ordered strictToWeak n =
     ProductHaar.periodicProductIntegrationLaws
-      theory traceData exponential n (beta n)
+      theory traceData coreExponential n (beta n)
       oneLink (Codec.decodeOriginalBonds (suc n)) divide
       ordered strictToWeak
 
@@ -154,7 +162,7 @@ module _
       (divideSelf
         (Physical.partitionFunction (originalWilsonMeasure n))
         (Family.physicalFinitePartitionPositive
-          theory traceData exponential beta oneLink bilateral divide
+          theory traceData coreExponential beta oneLink bilateral divide
           strict n))
 
   originalWilsonExpectation :
@@ -173,11 +181,12 @@ module _
     (n : Nat) →
     Cumulant.TwoSourceMomentAlgebra (OriginalObservable n) ℝ
   originalWilsonMomentAlgebra n = record
-    { Cumulant.TwoSourceMomentAlgebra.subtract = _-ℝ_
-    ; Cumulant.TwoSourceMomentAlgebra.multiply = _*ℝ_
-    ; Cumulant.TwoSourceMomentAlgebra.productObservable =
+    { subtract =
+        λ left right → left -ℝ right
+    ; multiply = _*ℝ_
+    ; productObservable =
         originalWilsonPair n
-    ; Cumulant.TwoSourceMomentAlgebra.expectation =
+    ; expectation =
         originalWilsonExpectation n
     }
 
@@ -187,22 +196,22 @@ module _
     (n : Nat) →
     Cumulant.NormalizedLogSourceCalculus (originalWilsonMomentAlgebra n)
   originalWilsonNormalizedJet n = record
-    { Cumulant.NormalizedLogSourceCalculus.firstSourceDerivative =
+    { firstSourceDerivative =
         originalWilsonExpectation n
-    ; Cumulant.NormalizedLogSourceCalculus.mixedSecondSourceDerivative =
+    ; mixedSecondSourceDerivative =
         λ left right →
           originalWilsonExpectation n (originalWilsonPair n left right)
-    ; Cumulant.NormalizedLogSourceCalculus.mixedSecondLogDerivative =
+    ; mixedSecondLogDerivative =
         λ left right →
           originalWilsonExpectation n (originalWilsonPair n left right)
           -ℝ
           (originalWilsonExpectation n left
             *ℝ originalWilsonExpectation n right)
-    ; Cumulant.NormalizedLogSourceCalculus.normalizedFirstDerivativeMeaning =
+    ; normalizedFirstDerivativeMeaning =
         λ observable → refl
-    ; Cumulant.NormalizedLogSourceCalculus.normalizedMixedSecondDerivativeMeaning =
+    ; normalizedMixedSecondDerivativeMeaning =
         λ left right → refl
-    ; Cumulant.NormalizedLogSourceCalculus.normalizedLogHessianRule =
+    ; normalizedLogHessianRule =
         λ left right → refl
     }
 
@@ -213,24 +222,24 @@ module _
     Cumulant.LiteralTwoSourceInsertionMeaning
       (originalWilsonNormalizedJet n) (OriginalObservable n)
   originalWilsonLiteralJetDirections n = record
-    { Cumulant.LiteralTwoSourceInsertionMeaning.sourceDirectionOf =
+    { sourceDirectionOf =
         λ observable → observable
-    ; Cumulant.LiteralTwoSourceInsertionMeaning.literalFirstDerivative =
+    ; literalFirstDerivative =
         originalWilsonExpectation n
-    ; Cumulant.LiteralTwoSourceInsertionMeaning.literalMixedSecondDerivative =
+    ; literalMixedSecondDerivative =
         λ left right →
           originalWilsonExpectation n (originalWilsonPair n left right)
-    ; Cumulant.LiteralTwoSourceInsertionMeaning.literalMixedSecondLogDerivative =
+    ; literalMixedSecondLogDerivative =
         λ left right →
           originalWilsonExpectation n (originalWilsonPair n left right)
           -ℝ
           (originalWilsonExpectation n left
             *ℝ originalWilsonExpectation n right)
-    ; Cumulant.LiteralTwoSourceInsertionMeaning.firstDirectionAgrees =
+    ; firstDirectionAgrees =
         λ observable → refl
-    ; Cumulant.LiteralTwoSourceInsertionMeaning.secondDirectionAgrees =
+    ; secondDirectionAgrees =
         λ left right → refl
-    ; Cumulant.LiteralTwoSourceInsertionMeaning.logSecondDirectionAgrees =
+    ; logSecondDirectionAgrees =
         λ left right → refl
     }
 
