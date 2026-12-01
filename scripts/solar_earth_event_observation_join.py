@@ -114,6 +114,53 @@ def links(a,b,records,step):
     # OMNI start-of-average bins only; no second bow-shock shift.
     # Ground timestamps are point samples, handled separately below.
     return [{'utc':t.isoformat(),'overlap_s':overlap(a,b,t,step)} for t in sorted(records) if overlap(a,b,t,step)>0]
+def descriptive_history(records, start, stop, step, keys, read):
+    """Descriptive synchronous historical observations only.
+    Retain signed sample increments, complete-case covariance and
+    lag-one sign transitions. No interpolation, extrapolation, wave
+    detection, transport direction, source power or receiver policy.
+    Increment signs are NOT favourable material states. Missing
+    intervals may contain arbitrary behaviour; bounds are on counts
+    of sampled transitions, not continuous time or future probability.
+    """
+    keys=tuple(keys)
+    if not keys or len(set(keys))!=len(keys) or step<=0 or stop<=start:
+        raise ValueError('observation chart')
+    times=grid(start,stop,step)
+    if len(times)<3:raise ValueError('short observation chart')
+    vals=[]
+    for t in times:
+        v=None if t not in records else [read(records[t],k) for k in keys]
+        vals.append(None if v is None or any(x is None for x in v) else tuple(F(x) for x in v))
+    increments=[None if a is None or b is None else tuple(y-x for x,y in zip(a,b))
+                for a,b in zip(vals,vals[1:])]
+    complete=[v for v in increments if v is not None]
+    n=len(complete);d=len(keys)
+    mean=[sum((v[i] for v in complete),F(0))/n for i in range(d)] if n else None
+    C=[[sum(((v[i]-mean[i])*(v[j]-mean[j]) for v in complete),F(0))/n
+        for j in range(d)] for i in range(d)] if n else None
+    # No pairwise deletion: every entry uses the same sample support.
+    sign=lambda x:(x>0)-(x<0)
+    N=len(increments)-1;known=0;tables=[[[0]*3 for _ in range(3)] for k in keys]
+    for a,b in zip(increments,increments[1:]):
+        if a is None or b is None:continue
+        known+=1
+        for i in range(d):tables[i][sign(a[i])+1][sign(b[i])+1]+=1
+    rows=[]
+    for k,T in zip(keys,tables):
+        same=sum(T[i][i] for i in range(3))
+        rows.append(dict(channel=k,sign_order=[-1,0,1],counts=T,
+                         complete_pair_same_sign=None if known==0 else str(F(same,known)),
+                         all_sample_pairs_same_sign_bounds=[str(F(same,N)),str(F(same+N-known,N))]))
+    return dict(channels=list(keys),sample_count=len(times),complete_samples=sum(v is not None for v in vals),
+                increment_count=n,expected_increments=len(increments),
+                adjacent_complete_pairs=known,expected_adjacent_pairs=N,
+                mean_increment=None if mean is None else list(map(str,mean)),
+                signed_increment_covariance=None if C is None else [list(map(str,r)) for r in C],
+                sign_transition_tables=rows,
+                scope='complete-case increment covariance, not wave spectral coherence or power; sign persistence is not receiver availability',
+                physical_admission=False)
+
 def join(root,radar):
     root=Path(root);op=root/'omni_min201712.asc';ip=root/'image_20171218.txt'
     o,g=parse_omni(op),parse_image(ip);r=radar_intervals(radar)
@@ -125,6 +172,9 @@ def join(root,radar):
     return dict(status='CLOCK_OVERLAP_ONLY',sha256={'omni':digest(op),'image':digest(ip),'radar':RADAR_SHA},
         omni_coverage=coverage(o,60,lambda r:all(r[k] is not None for k in ('Bx_GSE_nT','By_GSE_nT','Bz_GSE_nT','Vx_GSE_km_s','Vy_GSE_km_s','Vz_GSE_km_s','proton_density_cm3'))),
         image_coverage={s:coverage(g,10,lambda r:all(v is not None for v in r[s].values())) for s in ('LYR','HOR','BJN','SOR')},
+        passive_observation_summary=descriptive_history(g,START,STOP,10,
+            [(s,k) for s in ('LYR','HOR','BJN','SOR') for k in 'XYZ'],
+            lambda row,key:row[key[0]][key[1]]),
         radar_links=rows,omni=[dict(utc=t.isoformat(),**v) for t,v in sorted(o.items())],
         image=[dict(utc=t.isoformat(),stations=v) for t,v in sorted(g.items())],
         source_boundary_identified=False,physical_admission=False)
@@ -139,6 +189,16 @@ def fixture():
         g=parse_image(p);assert g[START]['LYR']['X'] is None and g[START]['SOR']['Z']=='1'
         assert links(START+timedelta(seconds=30),START+timedelta(seconds=90),o,60)[0]['overlap_s']==30
         assert coverage(o,60,lambda r:False)['complete']==0
+    tt=grid(START,START+timedelta(seconds=60),10)
+    zz={t:(i,-i) for i,t in enumerate(tt) if i!=3}
+    a=descriptive_history(zz,tt[0],tt[-1]+timedelta(seconds=10),10,[0,1],lambda r,k:r[k])
+    assert a['increment_count']==3 and a['adjacent_complete_pairs']==1
+    assert a['sign_transition_tables'][0]['all_sample_pairs_same_sign_bounds']==['1/4','1']
+    assert a['signed_increment_covariance']==[['0','0'],['0','0']]
+    zz={t:(i*i,-i*i) for i,t in enumerate(tt)}
+    a=descriptive_history(zz,tt[0],tt[-1]+timedelta(seconds=10),10,[0,1],lambda r,k:r[k])
+    assert a['signed_increment_covariance']==[['8','-8'],['-8','8']]
+    assert a['sign_transition_tables'][0]['all_sample_pairs_same_sign_bounds']==['1','1']
     print('PASS archive format, signed fill, event support and overlap controls',flush=True)
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--fixture',action='store_true');p.add_argument('--acquire',action='store_true');p.add_argument('--root',type=Path);p.add_argument('--radar',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()

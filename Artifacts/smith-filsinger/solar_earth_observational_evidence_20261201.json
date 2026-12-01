@@ -193,5 +193,32 @@
     "measurement_limit": "Perturbation amplitudes alone do not identify signed normal E cross H, time-average work, background terms, aperture integral or terminal power. No physical source upper inferred. Existing joint gate unchanged; no operation, site selection or hardware prescription.",
     "raw_replay": false,
     "physical_admission": false
+  },
+  "long_duration_passive_evidence": {
+    "source": {
+      "doi": "10.1038/s41598-025-20474-z",
+      "authors": "Inceoglu and Loto’aniu",
+      "span": "1995-07-01 to 2025-05-10",
+      "detections": {
+        "radial": 27279,
+        "azimuthal": 26145,
+        "parallel": 31259
+      },
+      "window": "one hour with 30 minute overlap; persistent peaks may be counted repeatedly",
+      "scope": "reported GOES detection counts, not ground duty or independent events"
+    },
+    "independent_long_event": {
+      "doi": "10.1029/2007JA012660",
+      "scope": "published five consecutive days of narrowband Pc5 observations at geosynchronous orbit across successive spacecraft passages; not uninterrupted ground or terminal availability"
+    },
+    "ground_space": {
+      "doi": "10.1007/s11038-025-09562-2",
+      "scope": "reported event coherence in selected example; paper prose gives conflicting direction of occurrence contrast; no adoption of 92/74 percentages as duty or persistence"
+    },
+    "readout": {
+      "owner": "scripts/solar_earth_event_observation_join.py",
+      "scope": "complete-case signed increment covariance and sampled sign transition missingness bounds; not wave coherence, favorable state, flux, physical work or operational prescription",
+      "status": "SOURCE_WRITTEN_NO_RAW_REPLAY"
+    }
   }
 }

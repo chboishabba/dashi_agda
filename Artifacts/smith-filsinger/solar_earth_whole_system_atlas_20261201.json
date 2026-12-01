@@ -1,5 +1,5 @@
 {
-  "status": "FROZEN_RECEIVER_NUMERICAL_REPLAY_SOURCE_WRITTEN",
+  "status": "NATURAL_RECURRENCE_EVIDENCE_AND_PASSIVE_OBSERVATION_READOUT_SOURCE_WRITTEN",
   "physical_admission": false,
   "gravity_donor": {
     "pr": 1547,
@@ -68,7 +68,7 @@
     "roadmap": "Docs/roadmaps/SolarEarthPlanetaryReceiverFirst20261201.md",
     "exciter": "HAARP-style HF heating / Duga-inspired antenna geometry / other",
     "extractor": "unspecified until target planetary state; seven-edge comparator only",
-    "scope": "independent frozen coefficient numerical replay written; physical observation and source-to-terminal bound remain unidentified",
+    "scope": "published recurrence plus source-written descriptive historical readout; physical persistence, signed energy access and terminal bound unestablished",
     "upstream": "scripts/solar_earth_upstream_receiver_weld.py",
     "material_fibre": "scripts/solar_earth_atmospheric_state_fibre.py",
     "flux_tube": "scripts/solar_earth_alfven_flux_tube_geometry.py",
@@ -108,6 +108,7 @@
     "steelman_residuals": "Artifacts/smith-filsinger/solar_earth_steelman_residuals_20261201.json",
     "receiver_gap_audit": "Artifacts/smith-filsinger/solar_earth_receiver_gap_audit_20261201.json",
     "receiver_accuracy": "scripts/solar_earth_frozen_receiver_accuracy.py",
-    "receiver_accuracy_receipt": "Artifacts/smith-filsinger/solar_earth_receiver_accuracy_20261201.json"
+    "receiver_accuracy_receipt": "Artifacts/smith-filsinger/solar_earth_receiver_accuracy_20261201.json",
+    "passive_observation_summary": "scripts/solar_earth_event_observation_join.py"
   }
 }

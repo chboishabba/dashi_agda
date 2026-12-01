@@ -216,3 +216,7 @@ Atlas §25 and Artifacts/smith-filsinger/solar_earth_receiver_gap_audit_20261201
 ### Frozen-coefficient numerical credibility bite
 
 Atlas §26: actual independent 27-variable algebraic replay for two existing historical normalized receiver cases, exact rational inverse-residual and terminal readout certificate, refusal on failed inverse bound. No new parameter search. Source-written only; radial/trace and physical calibration not certified. Other observation lanes remain explicit; 38 families unchanged.
+
+### Historical recurrence and observation missingness
+
+Atlas §27: independent long-term GOES detection study and long-duration event recovered, neither supplies ground useful-output persistence. Existing event ingress now reports common-support signed increment covariance and exact missingness bounds for sampled sign transitions; no physical wave coherence/flux or receiver-state inference. Source-written, no new raw replay, 38 families unchanged.
