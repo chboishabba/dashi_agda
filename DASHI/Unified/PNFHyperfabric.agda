@@ -167,3 +167,8 @@ import DASHI.ComputerScience.HyperfabricCryptidsMachineWeldExact as Cryptids
 
 module PNFGoldbach21 = Cryptids.Goldbach
 module PNFRiemann95 = Cryptids.Riemann
+
+import DASHI.ComputerScience.HyperfabricCryptidsArithmeticExact as CryptidsArithmetic
+
+module PNFCryptidsArithmetic where
+  open CryptidsArithmetic public
