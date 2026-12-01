@@ -147,3 +147,12 @@ module PNFIntegerFractran (p : CM2.CM2Program) where
 
 module PNFFractranTrace (p : Computation.Program) where
   open FractranTrace.MicroHistory p public
+
+import DASHI.ComputerScience.HyperfabricCFGNetworkWeldExact as CFGNetwork
+import DASHI.ComputerScience.HyperfabricTypedStateTransportExact as TypedTransport
+
+module PNFCFGNetwork (p : Computation.Program) where
+  open CFGNetwork.CFG p public
+
+module PNFTypedTransport (advance : TypedTransport.State → Maybe.Maybe TypedTransport.State) where
+  open TypedTransport.Transport advance public
