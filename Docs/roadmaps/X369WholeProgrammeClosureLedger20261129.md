@@ -791,3 +791,65 @@ root geometry), complete adaptive forward credit or measured
 coordinate coverage, durable independent-process parameter revision
 commit, source-specific compressed observer and matched quality/cost.
 No extra generic theorem framework required.
+
+
+### Exact remaining same-object closure order (runtime head fd27fe40)
+This is a targeted source audit, not a global assertion of theorem
+absence. Reuse before construction. The latest process revision
+75271e4 binds tensor SHA, actual model config, nonpersistent
+history cap/selection/temperature, owner snapshot contract, site
+ordinal and ordered row/slot digest. fd27fe40 adds final norm bias
+and explicit all-masked embedding no-op; E8 diagnostic observes
+last actual site and records nonzero-history flag.
+1. Kernel acceptance: check the two changed Agda owners and their
+   dependencies on the actual local Agda setup. Do not promote
+   source-written bodies or finite checks to kernel acceptance.
+2. Stalk/runtime acceptance: full signed endpoint split/reopen
+   across all 81 typed faces with exact same index, missing
+   payload refusal and preserved complement. T27 full completion
+   requires supplied independent means; unobserved outer nodes
+   remain unavailable. Nonproduct stalk gluing needs actual
+   restriction compatibility, not common support.
+3. E8 learned action: same frozen source checkpoint, chart,
+   oriented activation and ALL expert histories; compare actual
+   source score/IDs/signs/weights/output/history under conjugacy
+   and fixed-input interventions. Root-set closure does not imply
+   learned operator equivariance or lattice glue. Original
+   FullNativeE8LeechPriorWeldExact/PantsFullFabricSourceWeldExact
+   remain the gluing owner; require actual learned lattice-image
+   membership and reconstruction, otherwise report ambient only.
+4. Forward credit: existing final signed Fisher, earlier source
+   relative + retained native probes, endpoint and owned parameter
+   updates now supply runnable proposal families. Remaining exact
+   adaptive contraction is a source-specific suffix directional
+   derivative/bound across nonlinear cells and route changes, not
+   a missing generic chain rule. Need measured direction coverage,
+   independent matched optimizer cost/CE, no universal convergence.
+5. History: full native state/revision is the exact uncompressed
+   reference. For each proposed compression, original
+   IndexedSource.FutureWeld observationSquare and transitionSquare
+   on all declared inputs, or one actual separating word. The
+   process action supplies visited-state byte checks, not all-input
+   compressed sufficiency. Preserve unknown/oriented-zero distinction.
+6. Federation: current owner-local update and frozen-process
+   replay are separate implementations. Weld remote proposal to
+   existing checkpoint/receipt chain: exact parent source/owner
+   contract, actual changed owned tensor only, complete original
+   candidate suffix, strict objective admission; persist a single
+   authoritative candidate checkpoint and receipt before advertising
+   a new revision. Workers have no mutable authoritative history;
+   abandon old sessions, reload from committed revision, require
+   new snapshot digest before work. Retry must resolve to same
+   committed source revision or explicit refusal; crash between
+   checkpoint and receipt is an unadmitted orphan, never fabricate
+   ACK. Actual remote owner-proposal path and crash/restart tests
+   still unpaid; no durable distributed transaction claim.
+7. Native evidence: separately register new warm source from actual
+   chosen checkpoint, do bounded CPU contracts then native GPU
+   smoke, step3 pair/E8 Fisher receipt, step5 endpoint receipt,
+   earlier-layer visits, full dev CE and AR/block completion,
+   frozen federation_process exact source checks, compare same
+   work/quality/cost with existing native AdamW/geometric owners.
+   Keep all accepted previous registrations unchanged; no CI.
+All implementations above are on Leech PR5, source tests unrun.
+No kernel, physical performance or model-quality promotion.
