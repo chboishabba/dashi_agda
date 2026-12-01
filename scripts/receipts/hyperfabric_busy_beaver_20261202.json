@@ -9,13 +9,15 @@
       "kinds": {
         "halt": 5,
         "cycle": 0,
-        "ray": 10,
+        "ray": 2,
+        "total-table": 8,
         "unresolved": 0
       },
       "raw": {
         "halt": 5,
         "cycle": 0,
-        "ray": 20,
+        "ray": 4,
+        "total-table": 16,
         "unresolved": 0
       },
       "maxSteps": 1,
@@ -51,19 +53,21 @@
       "reps": 3645,
       "kinds": {
         "halt": 947,
-        "cycle": 137,
-        "ray": 2555,
-        "unresolved": 6
+        "cycle": 22,
+        "ray": 628,
+        "total-table": 2048,
+        "unresolved": 0
       },
       "raw": {
         "halt": 1165,
-        "cycle": 274,
-        "ray": 5110,
-        "unresolved": 12
+        "cycle": 44,
+        "ray": 1256,
+        "total-table": 4096,
+        "unresolved": 0
       },
       "maxSteps": 6,
       "maxOnes": 4,
-      "maxProof": 13,
+      "maxProof": 5,
       "stepChampion": {
         "table": [
           7,
@@ -90,10 +94,10 @@
           "ones": 4
         }
       },
-      "certified": false
+      "certified": true
     }
   ],
   "reflectionChecks": 2926,
-  "mutations": 3,
+  "mutations": 5,
   "capControl": "unresolved"
 }

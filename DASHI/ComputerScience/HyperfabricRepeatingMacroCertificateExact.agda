@@ -52,3 +52,13 @@ module Repeating (S : Set) (advance : S → Maybe S) where
 
   live : ∀ {seed last} → Macro seed last → P.Diverges seed
   live m = P.noHaltImpliesDivergence (excludes m)
+
+
+  -- A source table with an enabled nonhalting instruction for every
+  -- actual configuration supplies this constructor without tape history.
+  totalLive : ((x : S) → Σ S (λ y → advance x ≡ just y)) →
+    (seed : S) → P.Diverges seed
+  totalLive total seed zero = seed , refl
+  totalLive total seed (suc n) with totalLive total seed n
+  ... | x , atX with total x
+  ...   | y , atY = y , trans (cong P.liftStep atX) atY

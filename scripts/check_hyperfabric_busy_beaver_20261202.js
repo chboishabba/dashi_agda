@@ -15,6 +15,7 @@ function period(hist,i,j){
  return same(ray(a,cut,d),ray(b,cut+d,d))?{kind:"ray",i,j,d,cut}:null;
 }
 function classify(table,n,cap){
+ if(table.every(v=>v<4*n))return {kind:"total-table"};
  let q=0,h=0,l=[],r=[],scan=0,hist=[],ones=new Set();
  for(let t=0;t<=cap;t++){
   const a=snap(q,h,ones);hist.push(a);
@@ -30,6 +31,7 @@ function classify(table,n,cap){
 // Independent sparse absolute-position checker. No zipper, classifier
 // search, or repeated-state key is trusted. Replays receipt endpoints.
 function replay(table,n,c){
+ if(c.kind==="total-table")return table.length===2*n&&table.every(v=>Number.isInteger(v)&&v>=0&&v<4*n);
  const last=c.kind==="halt"?c.steps:c.kind==="unresolved"?c.through:c.j;
  if(!Number.isSafeInteger(last)||last<0)return false;
  let q=0,h=0,tape=new Set(),start=null,cut=0;
@@ -56,7 +58,7 @@ function reflect(table,n){return table.map(v=>v===4*n?v:v^2);}
 function verify(){
  const rows=[];let reflectionChecks=0,mutations=0;
  for(const n of [1,2]){
-  const radix=4*n+1,total=radix**(2*n),kinds={halt:0,cycle:0,ray:0,unresolved:0},raw={halt:0,cycle:0,ray:0,unresolved:0};
+  const radix=4*n+1,total=radix**(2*n),kinds={halt:0,cycle:0,ray:0,"total-table":0,unresolved:0},raw={halt:0,cycle:0,ray:0,"total-table":0,unresolved:0};
   let reps=0,maxSteps=0,maxOnes=0,maxProof=0,stepChampion=null,onesChampion=null;
   // All labelled tables covered, no state-renaming or unused-state
   // assumption needed. Reflection is a bijection on nonhalt first moves.
@@ -69,21 +71,23 @@ function verify(){
    if(c.kind==="halt"){
     if(c.steps>maxSteps){maxSteps=c.steps;stepChampion={table,c};}
     if(c.ones>maxOnes){maxOnes=c.ones;onesChampion={table,c};}
-   }else if(c.kind!=="unresolved")maxProof=Math.max(maxProof,c.j);
+   }else if(c.kind==="cycle"||c.kind==="ray")maxProof=Math.max(maxProof,c.j);
   }
   if(Object.values(raw).reduce((a,b)=>a+b,0)!==total)throw Error("coverage");
   rows.push({n,total,reps,kinds,raw,maxSteps,maxOnes,maxProof,stepChampion,onesChampion,certified:raw.unresolved===0});
  }
  const controls=[
+  {n:1,t:[3,4]}, // translated ray with unreachable halt
+  {n:2,t:[6,8,0,8]}, // exact cycle with unreachable halt
   {n:1,t:[3,3]}, // write1 moveR forever, growing wake
   {n:1,t:[4,0]}, // immediate halt
   {n:2,t:[7,7,1,1]} // two states, move right then left
  ];
  for(const {n,t} of controls){const c=classify(t,n,32);if(!replay(t,n,c))throw Error("control");
   const bad=c.kind==="halt"?{...c,ones:c.ones+1}:{...c,d:c.d+1};
-  if(replay(t,n,bad))throw Error("mutation accepted");mutations++;
+  if(c.kind==="total-table"?replay([4*n,...t.slice(1)],n,c):replay(t,n,bad))throw Error("mutation accepted");mutations++;
  }
- const capped=classify([3,3],1,0);if(capped.kind!=="unresolved"||!replay([3,3],1,capped))throw Error("cap");
+ const capped=classify([3,4],1,0);if(capped.kind!=="unresolved"||!replay([3,4],1,capped))throw Error("cap");
  return {rows,reflectionChecks,mutations,capControl:capped.kind};
 }
 if(typeof module!=="undefined")module.exports={classify,replay,verify};
