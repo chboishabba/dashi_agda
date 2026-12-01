@@ -25,5 +25,10 @@
   "kernel_accepted": false,
   "external_FRACDASH_runtime_integrated": false,
   "gpu_executed": false,
-  "persistent_checkpoint": false
+  "persistent_checkpoint": false,
+  "sanitizer": {
+    "flags": "-std=c++20 -O1 -g -Wall -Wextra -fsanitize=address,undefined -fno-omit-frame-pointer",
+    "status": "pass",
+    "identical_counts": true
+  }
 }
