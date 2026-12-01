@@ -116,8 +116,53 @@ def residuals():
                 combined_cases=a['combined_budget']['budget_cases'],
                 physical_useful_upper=None,physical_admission=False)
 
+GAP_PIN={
+    "solar_finite_aperture_receipt_20261125.json": "8359d496e77c79bf057126a4c5518809039b174b",
+    "solar_aperture_current_budget_receipt_20261125.json": "0e209aa0603f46bec1a627b9702af1a23b5b7672",
+    "solar_finite_return_refinement_receipt_20261125.json": "c6135d949d21911ca668d59f64f1df705b902cd8",
+    "solar_metric_charge_weld_receipt_20261125.json": "6da6e105a421c79b740228f23fd625ee36559abc",
+    "solar_s2_distributed_port_receipt_20261125.json": "a30f55346d45126e93423af6dacb6b517dd2f735",
+    "xciv_loaded_admittance_receipt_20261125.json": "8dfc5eca58dda36c89f97db50de23213f9019a27",
+    "xcii_passive_fixed_source_receipt_20261125.json": "ce91e97529be5cdd25906a66508921cc5bd5c2fe"
+}
+
+def receiver_gap_audit():
+    """Prior normalized diagnostic comparisons only. Different source
+    boundaries cannot be spliced into a physical efficiency chain."""
+    vals=[]
+    for name,sha in GAP_PIN.items():
+        raw=(ROOT/name).read_bytes()
+        if hashlib.sha1(('blob %d\0'%len(raw)).encode()+raw).hexdigest()!=sha:
+            raise ValueError('gap receipt identity mismatch')
+        vals.append(json.loads(raw,parse_float=F))
+    f,a,r,m,d,x,p=vals
+    u=f['selected_square_TE_x_7_83'][0]
+    z=a['selected_square_1m2_7_83_TE_x']
+    lo,hi=z['unclamped_l1'],z['unclamped_l1_l2']
+    rows=r['selected_square_1m2_7_83_TE_x_g1'];first,last=rows[0],rows[-1]
+    return dict(
+        modal_ideal_ratio=hi['ideal']/lo['ideal'],
+        modal_useful_ratio=hi['useful']/lo['useful'],
+        finite_return_load_increment=first['load']-u['load'],
+        finite_return_reported_heat=first['return_heat'],
+        finite_return_useful_relative_change=(first['useful']-u['useful'])/u['useful'],
+        finite_return_last_over_first=last['useful']/first['useful'],
+        global_ledger_to_selected_output=f['execution']['max_energy_residual']/f['selected_1m2_TE_x_5mHz']['useful'],
+        global_ledger_scope='campaign maximum, not error bound on selected row',
+        distributed_port_rank=d['port_rank'],
+        distributed_dc_cycle_nullity=d['dc_cycle_nullity'],
+        inner_boundary_fractions=[p['exact'][k]['eta'] for k in ('series_rc','magnetic_loss')],
+        inner_boundary_scope='different normalized imposed source; no product with exterior cap',
+        physical_useful_upper=None,physical_admission=False)
+
 def fixture():
     r=reconcile();s=steelmen();d=residuals()
+    g=receiver_gap_audit()
+    assert F(1,10)<g['modal_ideal_ratio']<F(1,2)
+    assert F(4,5)<g['modal_useful_ratio']<1
+    assert abs(g['finite_return_useful_relative_change'])<F(1,10**9)
+    assert g['global_ledger_to_selected_output']>100
+    assert g['physical_useful_upper'] is None
     assert d['selected']['load_over_restricted']<F(1,10**12)
     assert d['combined_feasible']==250 and d['combined_cases']==576
     assert s['reported_ratio']>10**4 and s['comparison']=='NOT_LIKE_FOR_LIKE'
@@ -128,4 +173,4 @@ def fixture():
     print('PASS digest-bound receipt joins and conditional reported-cost comparison',flush=True)
 
 if __name__=='__main__':
-    print(json.dumps(dict(evidence=reconcile(),steelmen=steelmen(),residuals=residuals()),default=str,indent=2))
+    print(json.dumps(dict(evidence=reconcile(),steelmen=steelmen(),residuals=residuals(),receiver_gap=receiver_gap_audit()),default=str,indent=2))

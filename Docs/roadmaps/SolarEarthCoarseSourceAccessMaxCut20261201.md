@@ -82,3 +82,7 @@ See SolarEarthQuantitativeFeasibilityAtlas20261201.md §23. Planar and SI output
 ### Recovered same-model discrepancy
 
 Atlas §24: use existing finite-aperture receipt instead of comparing unmatched planar/spherical output ratios. Exact decimal decomposition of reported full, restricted, circuit input and useful values; dominant multiplicative gap is restricted ideal to native circuit input, not a proven causal attribution. Prior current-budget feasibility and normalization limitations retained. No hardware design or physical output inferred.
+
+### Receiver-gap audit
+
+Atlas §25: prior paired modal/finite-return results and separate inner-boundary exact pulse receipts recovered. Distinguish numerical work residual, foregone ideal work and actual dissipation; absolute campaign ledger tolerance is not a relative small-output certificate. No physical parameter inference or optimization.
