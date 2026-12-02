@@ -1,6 +1,6 @@
 module DASHI.Biology.EmbodiedProofSideStreamExact where
 
-open import DASHI.Core.Prelude using (Σ; _,_; _×_; proj₁; proj₂; _≡_; refl; sym; trans; ⊥)
+open import DASHI.Core.Prelude using (Σ; _,_; _×_; proj₁; proj₂; _≡_; refl; sym; trans; cong; ⊥)
 import DASHI.Core.ConsumerFamilyRefinementKernelExact as Family
 import DASHI.Core.IntersectionalNonFactorability as NF
 import DASHI.WorldModel.ActionRolloutPullbackCore as Rollout
@@ -54,7 +54,7 @@ refinedSafety : {W O A R : Set} {m : SituatedAction W O A} {o : O} {a : A} →
   CheckedAction m o a → (r : W → R) → (v : R) → (w : W) →
   refineObservation (SituatedAction.observe m) r w ≡ (o , v) →
   SituatedAction.safe m w a
-refinedSafety c r v w refl = executeSound c w refl
+refinedSafety c r v w eq = executeSound c w (cong proj₁ eq)
 
 -- No citation, inference or model confidence can construct the permission
 -- or robust proof automatically; source and proof promotion remain distinct.
