@@ -31,3 +31,5 @@ import DASHI.Crypto.ShorFiniteVectorEventMassExact
 import DASHI.Crypto.ShorCertifiedInputCostBoundaryExact
 import DASHI.Crypto.BoundedRecoveryActionTransportExact
 import DASHI.Crypto.NoisyResidualChartTransportExact
+
+import DASHI.Crypto.NoisyJointLawTransportExact

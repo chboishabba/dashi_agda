@@ -18,7 +18,7 @@ record Chart (A B : K.NoisyLinearKeyState) : Set where
       error (K.candidateResidual A p s)
     smallForth : ∀ e → K.Small A e → K.Small B (error e)
     smallBack : ∀ e → K.Small B (error e) → K.Small A e
-open Chart pubMap
+open Chart public
 
 candidateForth : ∀ {A B} (c : Chart A B) p s →
   K.CandidatePlausible A p s → K.CandidatePlausible B (pubMap c p) (secret c s)

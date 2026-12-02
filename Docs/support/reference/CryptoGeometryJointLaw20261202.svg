@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690" role="img" aria-labelledby="title desc">
+<title id="title">What the lattice chart preserves, and what it does not</title>
+<desc id="desc">Actual rank-36 structured receipt: a reversible basis change yields four orthogonal blocks, with equal-weight E8 and Leech grouped into a single stage. Below, two positive joint weight tables have identical support and marginals, but different diagonal event mass.</desc>
+<rect width="1000" height="690" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#172b3a">
+<text x="34" y="41" font-size="25" font-weight="bold">Geometry preserves certificates, not automatically probability</text>
+<text x="34" y="70" font-size="15">1. Actual rank-36 receipt: change coordinates without changing the physical lattice.</text>
+<rect x="34" y="90" width="235" height="79" rx="8" fill="#eef2f5" stroke="#496373"/>
+<text x="51" y="117" font-size="17" font-weight="bold">Original input basis</text><text x="51" y="140" font-size="14">Original Gram and action pair</text><text x="51" y="157" font-size="13">All 36 coordinates retained</text>
+<path d="M280 130 H359 l-9 -6 m9 6 -9 6" fill="none" stroke="#334155" stroke-width="2"/><text x="284" y="113" font-size="13">U, V inverse</text>
+<rect x="372" y="90" width="594" height="79" rx="8" fill="#f4f7f9" stroke="#496373"/>
+<text x="390" y="113" font-size="15" font-weight="bold">Orthogonal groups in increasing weight order</text>
+<rect x="391" y="125" width="46" height="29" fill="#b7c8d9"/><rect x="439" y="125" width="116" height="29" fill="#a4d7c9"/><rect x="557" y="125" width="349" height="29" fill="#a4d7c9"/><rect x="908" y="125" width="40" height="29" fill="#f0cc95"/>
+<text x="414" y="145" font-size="11" text-anchor="middle">2</text><text x="497" y="145" font-size="13" text-anchor="middle">E8 · 3</text><text x="731" y="145" font-size="13" text-anchor="middle">Leech · 3</text><text x="928" y="145" font-size="11" text-anchor="middle">7</text>
+<text x="34" y="198" font-size="15">Equal weights enter together; the canonical chain records sublattices, not the full input law.</text>
+<g font-size="15" font-weight="bold"><text x="34" y="234">Rank 0</text><text x="257" y="234">Rank 2</text><text x="488" y="234">Rank 34</text><text x="735" y="234">Rank 36</text></g>
+<g stroke="#334155" stroke-width="2" fill="none"><path d="M111 228 H243 l-8 -5 m8 5 -8 5"/><path d="M336 228 H474 l-8 -5 m8 5 -8 5"/><path d="M575 228 H721 l-8 -5 m8 5 -8 5"/></g>
+<text x="166" y="216" font-size="13">√2</text><text x="393" y="216" font-size="13">√3</text><text x="638" y="216" font-size="13">√7</text>
+<path d="M34 264 H966" stroke="#cbd5e1"/>
+<text x="34" y="297" font-size="19" font-weight="bold">2. A separate obstruction: identical allowed states can have different weights.</text>
+<text x="34" y="323" font-size="14">Illustrative finite joint laws for two Boolean coordinates; not an LWE instance or sampler.</text>
+<text x="34" y="348" font-size="14">Each cell is a weight out of 8. Both rows and columns total 4 in both tables.</text>
+<g font-size="14" text-anchor="middle"><text x="250" y="382" font-weight="bold">Law A</text><text x="750" y="382" font-weight="bold">Law B</text><text x="215" y="405">error 0</text><text x="285" y="405">error 1</text><text x="715" y="405">error 0</text><text x="785" y="405">error 1</text></g>
+<g font-size="13" text-anchor="end"><text x="169" y="446">state 0</text><text x="169" y="499">state 1</text><text x="669" y="446">state 0</text><text x="669" y="499">state 1</text></g>
+<g stroke="#334155" stroke-width="1.2"><rect x="180" y="416" width="70" height="53" fill="#a4d7c9"/><rect x="250" y="416" width="70" height="53" fill="#f4f7f9"/><rect x="180" y="469" width="70" height="53" fill="#f4f7f9"/><rect x="250" y="469" width="70" height="53" fill="#a4d7c9"/><rect x="680" y="416" width="70" height="53" fill="#a4d7c9"/><rect x="750" y="416" width="70" height="53" fill="#f4f7f9"/><rect x="680" y="469" width="70" height="53" fill="#f4f7f9"/><rect x="750" y="469" width="70" height="53" fill="#a4d7c9"/></g>
+<g font-size="23" text-anchor="middle" font-weight="bold"><text x="215" y="451">3</text><text x="285" y="451">1</text><text x="215" y="504">1</text><text x="285" y="504">3</text><text x="715" y="451">1</text><text x="785" y="451">3</text><text x="715" y="504">3</text><text x="785" y="504">1</text></g>
+<text x="500" y="442" font-size="15" text-anchor="middle" font-weight="bold">Same support</text><text x="500" y="465" font-size="15" text-anchor="middle">Same marginals</text><text x="500" y="488" font-size="15" text-anchor="middle">Different joint law</text>
+<text x="250" y="553" font-size="17" text-anchor="middle" font-weight="bold">Matching-coordinate event: 6/8</text><text x="750" y="553" font-size="17" text-anchor="middle" font-weight="bold">Matching-coordinate event: 2/8</text>
+<rect x="34" y="579" width="932" height="85" rx="8" fill="#eef2f5" stroke="#496373"/>
+<text x="51" y="606" font-size="16" font-weight="bold">Proof obligation: preserve the weight of each joint state under reindexing.</text>
+<text x="51" y="630" font-size="14">Then the mass of every corresponding event, and the total mass, agree by finite reindexing.</text>
+<text x="51" y="650" font-size="14">A norm isometry or a support bijection alone cannot establish that equality.</text>
+</g></svg>
