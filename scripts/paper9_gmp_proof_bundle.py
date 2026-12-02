@@ -30,7 +30,8 @@ MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
          "uncached_forest_peeled":"--compact-trace-uncached-forest-peeled",
          "stable_forest_peeled":"--compact-trace-stable-forest-peeled"}
 
-GPU_MODES = {"gpu_ntt":"--compact-trace-gpu-ntt","gpu_schoolbook":"--compact-trace-gpu-schoolbook"}
+GPU_FOREST_MODES = {"gpu_ntt_forest":"--compact-trace-gpu-ntt-forest","gpu_schoolbook_forest":"--compact-trace-gpu-schoolbook-forest"}
+GPU_MODES = {"gpu_ntt":"--compact-trace-gpu-ntt","gpu_schoolbook":"--compact-trace-gpu-schoolbook",**GPU_FOREST_MODES}
 ALL_MODES = {**MODES, **GPU_MODES}
 
 def digest(path):
@@ -163,11 +164,57 @@ def publish_prepared(stage,root,prepared):
 def seal(stage,root,depths,mode,cert):
     return publish_prepared(stage,root,prepare(stage,depths,mode,cert))
 
+def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout):
+    """Reuse one device/forest process; original independent replay and sealing."""
+    if mode not in GPU_FOREST_MODES or not depths or min(depths)<0 or not 0<=budget<=2**32-1:
+        raise ValueError("GPU forest session configuration")
+    root.mkdir(parents=True,exist_ok=True)
+    start=monotonic()
+    with tempfile.TemporaryDirectory(prefix=".gpu-forest-session-",dir=root) as tmp:
+        work=Path(tmp); raw=work/"candidates"; rss=work/"rss"
+        flag="--session-"+mode.replace("_","-")
+        proc=run_producer(["/usr/bin/time","-f","%M","-o",str(rss),str(binary.resolve()),
+            flag,str(raw),str(budget),*map(str,depths)],timeout)
+        produce_seconds=monotonic()-start
+        peak=int(rss.read_text())
+        if peak<=0: raise ValueError("GPU forest RSS")
+        certs=parse_records(proc.stdout,"CERT")
+        summaries=parse_records(proc.stdout,"GPU_FOREST_SUMMARY")
+        expected={f"candidate-{i}.{ext}" for i in range(len(depths)) for ext in ("receipt","trace")}
+        if len(certs)!=len(depths) or len(summaries)!=len(depths) or {p.name for p in raw.iterdir()}!=expected:
+            raise ValueError("GPU forest candidate occurrence set")
+        prepared=[]
+        for i,(d,cert,row) in enumerate(zip(depths,certs,summaries)):
+            n=int(cert["cutoff"])
+            if int(row["index"])!=i or int(row["digits"])!=d or int(row["cutoff"])!=n or int(row["budget"])!=budget:
+                raise ValueError("GPU forest occurrence identity")
+            keys=("root_requests","upper_joins","reused_merges","valuation_submissions","final_computed",
+                "final_reused","trace_computed","trace_reused","retained")
+            counters={k:int(row[k]) for k in keys}
+            if min(counters.values())<0 or n<=0 or counters["root_requests"]<=0 or counters["retained"]>budget:
+                raise ValueError("GPU forest counters")
+            if counters["final_computed"]+counters["final_reused"]!=n-1 or counters["trace_computed"]+counters["trace_reused"]!=n-1:
+                raise ValueError("GPU forest occurrence accounting")
+            stage=work/f"stage-{i}";stage.mkdir()
+            for ext in ("receipt","trace"):
+                source=raw/f"candidate-{i}.{ext}";regular(source);os.rename(source,stage/ext)
+            prepared.append((stage,prepare(stage,[d],mode,cert),row))
+        # No publication before all candidate members independently replay.
+        occurrences=[]
+        for stage,checked,row in prepared:
+            occurrences.append(dict(**publish_prepared(stage,root,checked),cache=row))
+        return dict(schema="paper9-gpu-forest-session-v1",mode=mode,depths=depths,budget=budget,
+            occurrences=occurrences,produce_seconds=produce_seconds,total_seconds=monotonic()-start,
+            producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr)
+
 def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None,checkpoint_out=None):
     """Run ordered separate requests, retaining native state only in process.
     Each candidate is independently reopened and published by seal().
     Repeated depths remain separate occurrences; no invented cache receipt.
     """
+    if mode in GPU_FOREST_MODES:
+        if checkpoint_in is not None or checkpoint_out is not None: raise ValueError("GPU forest snapshots not supported in this adapter")
+        return produce_gpu_forest_session(binary,root,depths,mode,budget,timeout)
     if mode not in ("valuation4_dag_peeled","uncached_forest_peeled","stable_forest_peeled") or not depths or min(depths)<0 or budget<0:
         raise ValueError("session configuration")
     resume=checkpoint_out is not None
