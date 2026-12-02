@@ -4018,3 +4018,135 @@ dashiCORE/Vulkan ownership remain separate.
   and hardware-only referee remain source-only; device acceptance
   then resident batch joins and exact multiplication/reassembly
   remain separate from this CPU cut.
+
+
+### COMP6s — stable-address prefix forest, exact gauge and deferred trace (native core EXECUTED; adapter/formal SOURCE ONLY)
+
+Entry a5dcd5a4921a2eb540db68019ba4e9fac42802bb. Targeted latest PR re-audit:
+#1559 05108bb99ec9fc4f8c9fe82072f80fe942fb6c8c,
+HyperfabricOrderedProjectiveProductExact 67e47957e94645eeabce70ecb376bcd476db4e82
+and HyperfabricDeferredProjectiveScaleExact af19dd0646eb5e5cce023504e6304737bd165309
+retain local factors, ordered occurrences and deferred exponent coordinates;
+#1561 e707b9d369521aee9852ac142df8f14ef1acc3c6
+MatrixActionDeferredProductExact 330001a4026cb19d1cdb8860a177b9796fd366b5
+separates action consumers from full products; #1560 eeb23596f2b914b89fa991155c3c5225d0600426
+graph_fractran_affine.hpp 1facb8e1706b1f4bb51f1e6c71fb111c23044a46
+retains ordered source and clock under admitted contractions; #1548
+72d8342f97edb0dc5dc8327f948c349b68a1f018 factoring scaling source
+3605ed54b5efe0551f62e3bd2e40d23d415fa48b keeps refusal distinct
+from success and counts work. No import of unrelated branch proofs or
+general complexity assertion. Classical binary splitting, bicyclic monoid
+normal form, prime factorization, ordered cross-GCD prior art; DASHI
+application under Johl Brown's direction, agent-assisted. Original
+Paper9, JMD/SFM source lineage and GPU owners remain distinct.
+
+Exact gauge insight: for each prime, let (q,p)=(v(Q),v(abs(P))).
+A join cancels min(p,r) between the left P and right Q:
+(q,p) * (r,s) = (q+max(r-p,0), max(p-r,0)+s).
+This is the classical associative normal form Q^q P^p, with P Q
+cancelling. Consequently each root residual valuation is independent
+of association for an ordered leaf list with this particular exact
+cross cancellation at EVERY join. Cumulative local cancellation
+multiplicity equals sum of original P multiplicities minus final
+P multiplicity, so the cumulative scale is likewise invariant.
+Using the existing ordered integer merge associativity and positive
+cross-factor reopening identity, raw triple = positive cumulative
+factor times reduced triple; equality of cumulative factors implies
+exact signed P/Q/T equality. This is not a result for arbitrary gcd
+heuristics, thresholds, or normalization. Local factor sequences can
+differ between different association trees; do not relabel a forest
+trace as canonical. Paper9StablePrefixGaugeExact.agda writes scalar
+association via demand/supply normal-word action and cumulative
+factor equality using supply conservation, safe flag; kernel pending.
+The finite prime-support / prime-power decoding / signed triple lift
+remains to be explicitly composed in formal source. No new axiom.
+
+Native implementation:
+- pi_p0_valuation_midpoint.hpp c3b4b90bf351e3916cac6f0994c556d3e06d2acb
+  extracts shared ledgerJoin. Original by-value join retains same
+  arithmetic. valuationJoinShared operates on const child Nodes,
+  copying only the divided integer P_left and Q_right and two
+  residual ledgers, forming fresh output coordinates. No full
+  cumulative scale or unnecessary full Node copy at cache lookup.
+- pi_p0_stable_prefix_forest.hpp f4af28f350536a6b355499aff75a198c9d5f047c:
+  immutable shared entries keyed by aligned power-of-two intervals;
+  canonical 256-term base tiles (or smaller boundary), fixed dyadic
+  decomposition, optional append from retained latest root for
+  increasing precision, exact repeated-root reuse. Lower requests
+  reopen fixed-address intervals. Thread-local candidate sets and
+  counters; cache read-only during worker evaluation, deterministic
+  ordered joins, four-worker limit. Explicit association-plan nodes
+  retain interval and child incidence, leaf tile reopens exact
+  original midpoint arithmetic. Not a log of wall-clock scheduler
+  events. No disk restoration. Stable budget accounts used GMP limbs,
+  vector capacity, conservative plan and entry payload; transient
+  candidates, allocation overhead, atlas and external live root
+  references are not capped by this accounting. Largest-width
+  stable entries preferred; no guarantee every historical node
+  stays resident. Bounds n<=10M terms. Logical joins+reused=n-1.
+  Operand bit counter covers upper-level forest joins only.
+- canonicalLedger: original midpoint recursion on exact prime
+  multiplicity arrays; materializes local gcd factors only for
+  original writeFactor codec. No non-leaf P/Q/T multiplication.
+  Exact comparison of residual ledgers at root; logical forest
+  plan and original canonical P9GCD1 consumer are separate objects.
+- Optional --compact-trace-stable-forest-peeled / --session-forest
+  added to existing certificate owner (a469598ab7880c3a0ddb98f8f02267e58a53c51e).
+  Uses existing peeled floor admission and adaptive repair; canonical
+  trace emitted only for admitted stage, no discarded-stage factor
+  stream; root requests and trace traversals reported separately.
+  Copies immutable root into existing literal consumer boundary.
+  No schema/default changes. Adapter source only, not compiled or
+  accepted full proof bundle; independent replay remains authority.
+  No Python production semantics. Existing --batch remains best
+  default for known maximum precision and prefix-only readouts.
+
+Executed native core (GCC 14.2, GMP 6.3, C++17 -O3 -Wall -Wextra
+-pthread): exact core headers and committed referee body hash checked;
+local reconstruction of original split/reference helpers (not full
+exact repository translation unit). 262144 unique scalar association
+fixtures, 128 rotated source intervals, exact triple and canonical
+trace 52135 bytes. 36 completed timed samples, 216 root comparisons,
+108 full trace comparisons, 54 logical plan reopens at smaller
+base. Zero-byte retention exact fallback confirmed in explicit
+successful rerun. Earlier multi-job wrapper timed out despite all 36
+sample lines present; no separate exit record for each larger job.
+Additional base 357144 (5M) timed out before completed sample,
+excluded. No GPU/kernel/CI. Receipt
+Docs/support/reference/Paper9StablePrefixForest20261202.json.
+
+Six-request schedule base, base+base/16, base+base/8, repeat,
+base+base/32, 2*base; three rotations at each of base 7144 and
+71430. Medians in ms (fresh root / fresh root+trace / stable root /
+append root / append+separate trace / prior canonical DAG+trace):
+7144: 73.2297 / 74.0111 / 45.3934 / 46.9782 / 74.5204 / 65.531.
+71430: 1220.03 / 1218.42 / 894.506 / 941.611 / 1210.547 / 1061.26.
+Larger completed schedule 524556 scheduled joins, fixed forest
+143418 executed, 381138 reused (72.66%), prior canonical DAG
+102933 reused (19.62%). Fixed stable payload 53056512 bytes
+vs prior canonical 3528032; append 46855544. Full exact canonical
+trace 5305329 bytes across requests. Timing includes atlas and
+producer/retention; excludes final digits, independent proof
+replay, publication; reference comparisons outside timer.
+Root-only speedup 1.36x at 1M base (1.61x at 100k); no increasing
+speedup or general full-trace win established. Separate trace
+cost outweighs improvement against prior canonical DAG here.
+Do not promote forest for every consumer. The proof-producing
+defer-until-admission optimization is source-written and not
+measured by these arms.
+
+Next P0:
+(1) formally lift scalar normal-form theorem through finite prime
+support and actual existing cross-factor merge and signed channels;
+(2) retain trace-only ledger frontiers/rope spans independently
+from root cache, reuse canonical interval bytes and avoid repeated
+serialization until publication; measure same combined memory budget
+including atlas and RSS, no count-only promotion;
+(3) adaptive consumer-selective policy between prior DAG, stable
+forest and max-depth batch, full exact adapter compile, immutable
+bundle replay, normal/guard/series stress and all existing Pareto
+baselines, bounded separate large samples with receipts;
+(4) durable cache authority and actual source/version/gauge binding;
+(5) GPU resident independent valuation fibres after real hardware
+referee and exact multiplication/reassembly acceptance. No new
+universality obligation, no world-record claim.
