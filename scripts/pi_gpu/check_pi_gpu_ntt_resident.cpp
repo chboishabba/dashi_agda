@@ -36,6 +36,6 @@ int main(int argc,char** argv){try{
  }
  std::cout<<"NTT_DEVICE_PASS products="<<count<<" words="<<words<<" joins="<<joins<<" submissions="<<gpu.gpu.submissions
  <<" transforms="<<gpu.transforms<<" dispatches="<<gpu.dispatches<<" allocated_payload="<<gpu.storageBytes
- <<" table_ms="<<gpu.tableMs<<" transfer_submit_ms="<<gpu.transferSubmitMs<<" crt_ms="<<gpu.crtMs<<" refusal=1 recovery=1\n";
+ <<" atlas_setup_ms="<<gpu.atlasSetupMs<<" encode_ms="<<gpu.encodeMs<<" transfer_submit_ms="<<gpu.transferSubmitMs<<" crt_ms="<<gpu.crtMs<<" refusal=1 recovery=1\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
