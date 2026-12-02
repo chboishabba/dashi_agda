@@ -64,6 +64,92 @@ function kernel(){
   let h=[0n,0n,0n],rep=[null,null,null];for(let z of T.values()){ck(!z.F.length&&z.t.every((x,i)=>x===s.t[i]));h[z.o]+=z.m;rep[z.o]=z.x}
   return {h,lost,stats,rep}
  }
+ // Section95: adaptive refinement of actual signed debt. Existing Section60
+// Python refine is the mathematical donor; this is a shared-budget JS arm.
+// Partition cells preserve original assignment incidences. Exact local
+// histograms and label capacities stay separate from unknown frontier mass.
+function adaptiveObserve(F,n,k,p,b,limit,B){
+ let r=roots(F,n,k,p,b),S=coalesce(r.out,B),front=[],lo=[0n,0n,0n],hi=lo.slice(),stats={cells:0,splits:0,units:0,exact:0,rankBuilds:0,rankHits:0,peak:0,components:0,componentPoints:0},L=BigInt(n+2*k-1);
+ function sums(h,w){let t=h.reduce((a,b)=>a+b,0n);return h.map(v=>w*(3n*v-t))}
+ function account(c,sgn){for(let d=0;d<3;d++){lo[d]+=sgn*c.lo[d];hi[d]+=sgn*c.hi[d]}}
+ function prepare(s){let cols=seq(s.n).map(i=>s.R.map(row=>row[i])),ext=cols.map((c,i)=>c.concat([s.obs[i]])),tables=new Map();
+  return {...s,cols,ext,tables}}
+ function rankTable(s,R,ext){
+  let key=JSON.stringify([R,ext]);B.pay(1+key.length);
+  if(s.tables.has(key)){stats.rankHits++;return s.tables.get(key)}
+  stats.rankBuilds++;let C=ext?s.ext:s.cols,M=new Map(),free=new Set(),dim=s.t.length+Number(ext);
+  function reduce(x){x=x.slice();for(let [i,v] of M){B.pay(1+x.length);if(x[i])x=add(x,v,-x[i])}return x}
+  // Insert in discovery order; new pivot rows are zero at every older
+  // pivot, so reduction in that same order is exact.
+  for(let i of R){B.pay(1+dim);let v=reduce(C[i]),j=v.findIndex(a=>a);if(j<0)free.add(i);else M.set(j,v.map(a=>mod(a*v[j])))}
+  let T={reduce,free};s.tables.set(key,T);return T
+ }
+ function capacity(s,F,R,t,ext=false){
+  let T=rankTable(s,R,ext);if(T.reduce(t).some(x=>x))return 0n;
+  let used=new Set(),v=1n;for(let c of F){B.pay(1+c.length);let I=c.map(l=>Math.abs(l)-1);if(I.every(i=>T.free.has(i)&&!used.has(i))){I.forEach(i=>used.add(i));v*=pow(2,I.length)-1n}}
+  return v*pow(2,T.free.size-used.size)
+ }
+ function convolution(a,b){B.pay(9);return seq(3).map(i=>a.reduce((v,x,j)=>v+x*b[mod(i-j)],0n))}
+ function exactComponents(s,F,R,t,o){
+  // Separate on the original row and clause supports; no split on the
+  // observable, whose histogram combines by convolution.
+  let parent=new Map(R.map(i=>[i,i]));
+  function root(i){while(parent.get(i)!==i){B.pay();i=parent.get(i)}return i}
+  function join(I){if(!I.length)return;let a=root(I[0]);for(let i of I.slice(1)){B.pay();parent.set(root(i),a)}}
+  let rows=s.R.map((row,j)=>{B.pay(1+R.length);let I=R.filter(i=>row[i]);join(I);return {I,j}});
+  for(let q of rows)if(!q.I.length&&t[q.j])return [0n,0n,0n];
+  for(let c of F){B.pay(1+c.length);join(c.map(l=>Math.abs(l)-1))}
+  let G=new Map();for(let i of R){B.pay();let a=root(i);if(!G.has(a))G.set(a,{I:[],F:[],rows:[]});G.get(a).I.push(i)}
+  for(let c of F)G.get(root(Math.abs(c[0])-1)).F.push(c);
+  for(let q of rows)if(q.I.length)G.get(root(q.I[0])).rows.push(q.j);
+  // Large independent unconstrained components are exact at any width;
+  // other components are deliberately limited to 5 original coordinates.
+  if([...G.values()].some(g=>g.I.length>5&&(g.F.length||g.rows.length)))return null;
+  let H=[0n,0n,0n];H[o]=1n;
+  for(let g of G.values()){stats.components++;let h=[1n,0n,0n];
+   if(!g.F.length&&!g.rows.length){for(let i of g.I){B.pay();let v=[1n,0n,0n];v[s.obs[i]]+=1n;h=convolution(h,v)}}
+   else {h=[0n,0n,0n];for(let x=0;x<2**g.I.length;x++){stats.componentPoints++;B.pay(1+g.I.length*(1+g.rows.length)+g.F.reduce((a,c)=>a+1+c.length,0));let v=new Map(g.I.map((i,j)=>[i,x>>j&1]));if(g.F.every(c=>c.some(l=>v.get(Math.abs(l)-1)===Number(l>0)))&&g.rows.every(j=>mod(g.I.reduce((a,i)=>a+s.R[j][i]*v.get(i),0))===t[j]))h[mod(g.I.reduce((a,i)=>a+s.obs[i]*v.get(i),0))]++}}
+   H=convolution(H,h)
+  }return H
+ }
+ function cell(s,F,R,t,o){
+  stats.cells++;B.pay(1+R.length+F.reduce((a,c)=>a+1+c.length,0));
+  while(true){if(F.some(c=>!c.length))return null;let c=F.find(c=>c.length===1);if(!c)break;let i=Math.abs(c[0])-1,v=Number(c[0]>0);ck(R.includes(i));B.pay(1+R.length+F.reduce((a,c)=>a+1+c.length,0));F=restrict(F,i,v);R=R.filter(j=>j!==i);t=add(t,s.cols[i],-v);o=mod(o+v*s.obs[i]);stats.units++}
+  let H=exactComponents(s,F,R,t,o);
+  if(H!==null){stats.exact++;let v=sums(H,s.w);return {lo:v,hi:v.slice(),done:true}}
+  let C=capacity(s,F,R,t);if(!C)return null;
+  let E=seq(3).map(d=>{let q=capacity(s,F,R,t.concat([mod(d-o)]),true);return q<C?q:C});
+  let a=[],b=[];
+  for(let d=0;d<3;d++){let neg=E.reduce((a,b,j)=>a+(j===d?0n:b),0n);if(neg>C)neg=C;let u=2n*s.w*E[d],v=-s.w*neg;a.push((u<0n?u:0n)+(v<0n?v:0n));b.push((u>0n?u:0n)+(v>0n?v:0n))}
+  return {s,F,R,t,o,lo:a,hi:b,done:a.every((v,i)=>v===b[i])}
+ }
+ function push(c){if(!c)return;account(c,1n);if(!c.done)front.push(c)}
+ for(let s0 of S){if(s0.w===0n)continue;let s=prepare(s0);push(cell(s,s.F,seq(s.n),s.t,s.offset))}
+ let low=lo.slice(),high=hi.slice();
+ for(;;){
+  stats.peak=Math.max(stats.peak,front.length);
+  let a=lo.map((v,d)=>v>low[d]?v:low[d]),b=hi.map((v,d)=>v<high[d]?v:high[d]);
+  low=a.map((v,d)=>{let t=-b.reduce((x,y,j)=>x+(d===j?0n:y),0n);return v>t?v:t});
+  high=b.map((v,d)=>{let t=-a.reduce((x,y,j)=>x+(d===j?0n:y),0n);return v<t?v:t});
+  ck(low.every((v,d)=>v<=high[d]),"intersection");
+  let choose=seq(3).filter(d=>8n*L*low[d]>=-r.den);
+  if(choose.length||stats.splits>=limit||!front.length)return {kind:r.kind,den:r.den,lower:low,upper:high,choose,stats};
+  // Refine the actual debt blocking the strongest current child. If
+  // that child is intrinsically below threshold, rotate to another
+  // feasible child using the upper bound. No assumption gain >0.
+  let possible=seq(3).filter(d=>8n*L*high[d]>=-r.den);ck(possible.length);
+  let d=possible.reduce((a,j)=>low[j]>low[a]?j:a),best=-1,width=-1n;
+  B.pay(front.length);
+  for(let i=0;i<front.length;i++){let c=front[i],w=c.hi[d]-c.lo[d];if(w>width){width=w;best=i}}
+  if(width===0n){best=front.reduce((i,c,j)=>c.hi.reduce((a,b,d)=>a+b-c.lo[d],0n)>front[i].hi.reduce((a,b,d)=>a+b-front[i].lo[d],0n)?j:i,0)}
+  let c=front[best];front[best]=front.at(-1);front.pop();account(c,-1n);
+  let freq=new Map(c.R.map(i=>[i,0]));for(let cl of c.F)for(let l of cl){B.pay();let i=Math.abs(l)-1;freq.set(i,freq.get(i)+1)}
+  let i=c.R.reduce((a,j)=>freq.get(j)>freq.get(a)?j:a),R=c.R.filter(j=>j!==i);
+  for(let v of [0,1])push(cell(c.s,restrict(c.F,i,v),R,add(c.t,c.s.cols[i],-v),mod(c.o+v*c.s.obs[i])));
+  stats.splits++;
+ }
+}
+
  function observe(F,n,k,p,b,K,B){
   let r=roots(F,n,k,p,b),S=coalesce(r.out,B),lo=[0n,0n,0n],hi=lo.slice(),naive=lo.slice(),rows=[];
   for(let s of S){if(!s.w){rows.push({w:"0",occ:s.occ});continue}let H=histogram(s,K,B),h=H.h,e=H.lost,m=h.reduce((a,b)=>a+b,0n);
@@ -87,14 +173,14 @@ function kernel(){
  }
  // Uniform finite k portfolio: no true model count, no correct k supplied.
 // A failed sector or terminal recovery is refusal, not original UNSAT.
-function portfolio(F,n,K,B){
+function portfolio(F,n,K,B,adaptive=false){
  ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(K)&&K>=1);
  F=norm(F);let trials=[],steps=0;
  try{
   for(let k=1;k<=n+1;k++){
    let p=[],b=[],L=n+2*k-1,stage="contrast",reason=null;
    for(let i=0;i<L;i++){
-    let q=observe(F,n,k,p,b,K,B);
+    let q=(adaptive?adaptiveObserve:observe)(F,n,k,p,b,K,B);
     if(!q.choose.length){reason="weighted frontier";break}
     let d=q.choose.reduce((a,j)=>q.lower[j]>q.lower[a]?j:a);
     if(p.length<n+k-1)p.push(d);else b.push(d);steps++
@@ -114,7 +200,7 @@ function portfolio(F,n,K,B){
  }catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"shared work",trials,steps,work:B.cap-B.left};throw e}
 }
 
- return {roots,observe,values,histogram,coalesce,portfolio}
+ return {roots,observe,adaptiveObserve,values,histogram,coalesce,portfolio}
 }
 function campaign(K,Work,Refusal){
  let seed=940369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},ck=(x,m)=>{if(!x)throw Error(m||"check")},checks=0,exact=0,promises=0,admit={},naive={},strict=0,dropped=0,descents=0,steps=0,refused=0;
