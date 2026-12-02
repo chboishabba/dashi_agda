@@ -90,3 +90,20 @@ cellWorkPullback v p s x = R.solve-∀ v p s x
 hallWorkCancellation : (h x y : ℚ) →
   x * (h * y) - y * (h * x) ≡ 0ℚ
 hallWorkCancellation h x y = R.solve-∀ h x y
+
+-- Oriented triangle boundary applied to a vertex gradient.
+triangleCurlGradient : (a b c : ℚ) →
+  (c - b) - (c - a) + (b - a) ≡ 0ℚ
+triangleCurlGradient a b c = R.solve-∀ a b c
+
+-- Oriented tetrahedron boundary applied to edge circulation.
+tetrahedronDivCurl : (ab ac ad bc bd cd : ℚ) →
+  ((cd - bd + bc) - (cd - ad + ac)
+    + (bd - ad + ab)) - (bc - ac + ab) ≡ 0ℚ
+tetrahedronDivCurl ab ac ad bc bd cd =
+  R.solve-∀ ab ac ad bc bd cd
+
+-- Gauss continuity from identical signed current on both updates.
+gaussResidualTransport : (d q i : ℚ) →
+  (d - i) - (q - i) ≡ d - q
+gaussResidualTransport d q i = R.solve-∀ d q i
