@@ -17,6 +17,7 @@
 #include <string>
 #include <vector>
 #include "paper9_native_replay_residual.hpp"
+#include "paper9_native_replay_cut.hpp"
 namespace {
 using Z=mpz_class;
 struct Triple { Z p,q,t; };
@@ -41,8 +42,11 @@ bool equal(const Triple& l,const Triple& r){return l.p==r.p&&l.q==r.q&&l.t==r.t;
 #include "paper9_native_replay_cache.hpp"
 struct Trace {
  std::ifstream in;uint64_t remaining;uint64_t factors=0;
- ReplayCache* cache;std::string snapshot;size_t pos=0;
+ ReplayCache* cache;std::string snapshot;size_t pos=0;bool cutAudit=false;uint64_t auditedCuts=0;
  explicit Trace(const char* path,ReplayCache* c=nullptr):in(path,std::ios::binary|std::ios::ate),remaining(0),cache(c){
+  if(const char* flag=std::getenv("PAPER9_REPLAY_AUDIT_CUTS")){
+   require(std::string(flag)=="0"||std::string(flag)=="1","cut audit flag");cutAudit=std::string(flag)=="1";
+  }
   require(bool(in),"trace open");auto len=in.tellg();require(len>=0,"trace length");remaining=static_cast<uint64_t>(len);in.seekg(0);
   if(cache&&cache->budget){
    require(remaining<=512ull*1024*1024,"session trace snapshot bound");
@@ -77,9 +81,9 @@ struct Trace {
    require(count<=limit&&count<=remaining,"oversized compact factor");std::vector<unsigned char> bytes(count);
    read(reinterpret_cast<char*>(bytes.data()),count);require(bytes[0]!=0,"noncanonical factor");
    mpz_import(g.get_mpz_t(),count,1,1,1,0,bytes.data());require(g>1,"noncanonical unit factor");
-  }
-  require(mpz_divisible_p(l.p.get_mpz_t(),g.get_mpz_t())&&mpz_divisible_p(r.q.get_mpz_t(),g.get_mpz_t()),"inexact compact factor");
-  mpz_divexact(l.p.get_mpz_t(),l.p.get_mpz_t(),g.get_mpz_t());mpz_divexact(r.q.get_mpz_t(),r.q.get_mpz_t(),g.get_mpz_t());
+   if(cutAudit)paper9_replay_cut::auditFactor(bytes.data(),count,g);
+  }else if(cutAudit)paper9_replay_cut::auditFactor(nullptr,0,g);
+  paper9_replay_cut::divide(l.p,r.q,g,cutAudit);if(cutAudit)++auditedCuts;
   require(r.q>0,"nonpositive quotient");auto v=join(l,r);require(v.q>0,"nonpositive denominator");
   if(cache&&cache->budget&&b-a>=256&&pos-start<=cache->budget)
    cache->retain(key,snapshot.substr(start,pos-start),v);
@@ -129,6 +133,7 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
  require(depths.back()==d,"deepest depth required");tick(parseSeconds);
  Trace tr(tp,cache);tr.header(n);auto a=tr.walk(0,n);require(!tr.remaining&&tr.factors==n-1,"trace occurrence count or trailing data");
  if(cache)require(cache->computed+cache->reused==n-1,"cache occurrence count");
+ if(tr.cutAudit)require(tr.auditedCuts+(cache?cache->reused:0)==n-1,"cut audit occurrence count");
  tick(traceSeconds);
  bool audit=false;
  if(const char* flag=std::getenv("PAPER9_REPLAY_AUDIT_COARSENING")){
@@ -192,6 +197,7 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
  if(profile)std::cerr<<"P9_REPLAY_PHASE digits="<<d<<" endpoint="<<(shared?"shared":"direct")<<" audit="<<audit<<" receipt="<<(factorized?"factorized":"expanded")
   <<" parse_s="<<parseSeconds<<" trace_s="<<traceSeconds<<" coordinate_s="<<coordinateSeconds<<" sqrt_s="<<sqrtSeconds
   <<" corner_s="<<cornerSeconds<<" residual_s="<<residualSeconds<<" prefix_s="<<prefixSeconds<<"\n";
+ if(tr.cutAudit)std::cerr<<"P9_CUT_AUDIT computed="<<tr.auditedCuts<<" reused="<<(cache?cache->reused:0)<<"\n";
  return out.str();
 }
 int main(int argc,char** argv){try{

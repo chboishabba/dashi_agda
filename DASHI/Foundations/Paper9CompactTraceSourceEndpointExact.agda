@@ -150,14 +150,14 @@ nextValue : ∀ {n} → Prefix n → S.SplitNode
 nextValue {n} p = S.merge (value p) (CH.sourceLeaf n)
 
 nextReopen : ∀ n (p : Prefix n) →
-  CH.sourcePrefix (suc n) ≡ L.scale (I.+ factor (plan p)) (nextValue p)
+  CH.sourcePrefix (suc n) ≡ L.scale (I.+ (factor (plan p))) (nextValue p)
 nextReopen n p =
   trans (cong (λ x → S.merge x (CH.sourceLeaf n))
       (prefixReopen n (checked p) (ordered p)))
-    (trans (cong (S.merge (L.scale (I.+ factor (plan p)) (value p)))
+    (trans (cong (S.merge (L.scale (I.+ (factor (plan p))) (value p)))
         (sym (scaleOne (CH.sourceLeaf n))))
-      (trans (L.mergeScaled (I.+ factor (plan p)) I.1ℤ (value p) (CH.sourceLeaf n))
-        (cong (λ k → L.scale k (nextValue p)) (IP.*-identityʳ (I.+ factor (plan p))))))
+      (trans (L.mergeScaled (I.+ (factor (plan p))) I.1ℤ (value p) (CH.sourceLeaf n))
+        (cong (λ k → L.scale k (nextValue p)) (IP.*-identityʳ (I.+ (factor (plan p)))))))
 
 sameNext : ∀ n (p : Prefix (suc n)) v → Coordinates (nextValue p) v → A.SamePrefix v (N.v (suc n))
 sameNext n p v coords = scaledView (suc n) (factor (plan p)) (nextValue p) v

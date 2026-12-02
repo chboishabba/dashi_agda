@@ -419,3 +419,7 @@ COMP6ah adds a literal block/stride stage induction and Montgomery-domain transp
 ### P0 — selected coefficients and literal CRT
 
 COMP6ai adds finite selected-pair enumeration and coefficient bounds, weighted multiplication and grouped carry composition, prime-lane readout, and literal two-prime reconstruction. Source written; actual shader words and fixed-width high carry still need binding and acceptance.
+
+### P0 — native signed cut audit
+
+COMP6aj checks actual native factor bytes and signed division reopening in an opt-in audit, preserving independent literal cache authority and default fast path. Reduced GMP fixture executed; full integration/kernel/hardware gates pending.

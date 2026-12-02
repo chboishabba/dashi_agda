@@ -54,3 +54,7 @@ print("P9_FACTORIZED_WRITER_PASS depths=7 literal_expansion=byte_identical",flus
 PY
 
 timeout 90s python3 ../check_paper9_factorized_publication.py "$work/replay"
+
+timeout 90s "${CXX:-g++}" -O3 -std=c++17 -Wall -Wextra -Werror ../check_paper9_native_replay_cut.cpp -lgmpxx -lgmp -o "$work/cut"
+timeout 90s "$work/cut"
+timeout 90s python3 ../check_paper9_native_replay_cut.py "$work/replay"

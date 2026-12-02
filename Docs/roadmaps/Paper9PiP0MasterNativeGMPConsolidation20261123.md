@@ -5116,3 +5116,21 @@ checked. Executed independent JS model: 360 products, 35587
 selected coefficients, 71174 modular readouts, 17880 grouped
 columns and 17880 carry steps, exact complete integer equality.
 No physical GPU/throughput claim. No CI.
+
+### COMP6aj — native literal-cut audit and acceptance binding
+
+PAPER9_REPLAY_AUDIT_CUTS=1 independently checks each newly replayed
+factor with base-256 Horner readout against mpz_import, compares
+signed tdiv quotient/remainder with divexact, and reopens each signed
+cut by multiplication. Warm cache reuse still requires the same
+literal source bytes and prior checked cut; counts must conserve
+n-1. Audit does not alter output schema or supply an Agda proof
+object. Default fast path retains original divisible/divexact logic
+with explicit positive factor. CPU/GPU benchmark fingerprints bind
+audit flag and source header. Full expanded/factorized/cold/warm
+integration/refusal test source written.
+Executed local C++17 GMP reduced fixture: 12,000 signed cut and byte
+parity cases, 7 refusals, -O3 -Wall -Wextra -Werror. Exact source
+blobs 9b185f7f7334f69dbcb8a180e04cfce0390e47a7 and
+d60e11b5bf8dff23031cf335e519698efcbd5e75. No full native verifier,
+GPU, kernel, or performance claim in this cut. No CI.
