@@ -1,8 +1,12 @@
 module DASHI.Mathematics.Complexity.PNPFullCircuitGainPatchExact where
 
+-- Sources: Tseitin's definitional CNF extension; G122 original-source
+-- gain localization and the master partial Kleene no-go owner.
+-- Section103 adds the bounded self-patch argument, not a Clay proof.
 open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Data.Empty using (⊥)
+open import Data.Empty using (⊥; ⊥-elim)
+open import Relation.Binary.PropositionalEquality using (sym; trans)
 open import Data.Maybe.Base using (Maybe; nothing; just)
 open import Relation.Nullary using (Dec; yes; no; ¬_)
 open import Data.Product using (_×_; _,_)
@@ -54,14 +58,14 @@ patchParent : ∀ {S X : Set} (eq : (a b : S) → Dec (a ≡ b))
   patch eq fallback parent child parent ≡ fallback child
 patchParent eq fallback parent child with eq parent parent
 ... | yes refl = refl
-... | no ne = Data.Empty.⊥-elim (ne refl)
+... | no ne = ⊥-elim (ne refl)
 
 patchChild : ∀ {S X : Set} (eq : (a b : S) → Dec (a ≡ b))
   (fallback : S → Maybe X) (parent child : S) →
   ¬ (child ≡ parent) →
   patch eq fallback parent child child ≡ fallback child
 patchChild eq fallback parent child ne with eq child parent
-... | yes e = Data.Empty.⊥-elim (ne e)
+... | yes e = ⊥-elim (ne e)
 ... | no _ = refl
 
 -- A successful patch cannot be a gain at the reported parent.
@@ -71,16 +75,17 @@ noGainAtPatch : ∀ {S X : Set} (eq : (a b : S) → Dec (a ≡ b))
   ¬ (child ≡ parent) →
   patch eq fallback parent child parent ≡ nothing →
   patch eq fallback parent child child ≡ just x → ⊥
-noGainAtPatch eq fallback parent child x ne miss hit
-  rewrite patchParent eq fallback parent child
-        | patchChild eq fallback parent child ne
-        | miss with hit
-... | ()
+noGainAtPatch eq fallback parent child x ne miss hit = impossible
+  (trans (sym miss) (trans (patchParent eq fallback parent child)
+    (trans (sym (patchChild eq fallback parent child ne)) hit)))
+  where
+  impossible : nothing ≡ just x → ⊥
+  impossible ()
 
 outsidePatch : ∀ {S X : Set} (eq : (a b : S) → Dec (a ≡ b))
   (fallback : S → Maybe X) (parent child source : S) →
   ¬ (source ≡ parent) →
   patch eq fallback parent child source ≡ fallback source
 outsidePatch eq fallback parent child source ne with eq source parent
-... | yes e = Data.Empty.⊥-elim (ne e)
+... | yes e = ⊥-elim (ne e)
 ... | no _ = refl
