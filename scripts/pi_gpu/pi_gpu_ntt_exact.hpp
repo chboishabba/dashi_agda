@@ -55,20 +55,35 @@ static W residue(const W& a,const W& b,U n,U p){
  for(U i=0;i<n;++i)x[i]=m.product(x[i],y[i]);
  transform(x,p,true);for(auto& v:x)v=m.decode(v);return x;
 }
-static W product(const W& a,const W& b){
+struct Shape {size_t words,coeff;U n;uint64_t bound;};
+static Shape shape(const W& a,const W& b){
  need(!a.empty()&&!b.empty()&&a.size()<=maxN/2&&b.size()<=maxN/2);
  size_t coeff=2*(a.size()+b.size())-1;need(coeff<=maxN);
  U n=1;while(n<coeff)n*=2;
  uint64_t bound=2*std::min(a.size(),b.size())*uint64_t(65535)*65535;
  constexpr uint64_t modulus=uint64_t(p0)*p1;need(bound<modulus);
- auto x=residue(a,b,n,p0),y=residue(a,b,n,p1);
+ return {a.size()+b.size(),coeff,n,bound};
+}
+// Shared admission/reconstruction boundary for CPU and actual device lanes.
+// Bounded coefficients are uniquely determined by the two residues if
+// the residues are correct. Full independent GMP parity remains mandatory
+// in the hardware referee; the range check alone is NOT proof of residues.
+static W reconstruct(const Shape& s,const W& x,const W& y){
+ need(x.size()==s.n&&y.size()==s.n);
+ for(size_t k=0;k<s.n;++k){
+  need(x[k]<p0&&y[k]<p1);
+  if(k>=s.coeff)need(x[k]==0&&y[k]==0);
+ }
  U inv=powmod(p0,p1-2,p1);need(mul(p0,inv,p1)==1);
- W out(a.size()+b.size(),0);uint64_t carry=0;
+ W out(s.words,0);uint64_t carry=0;
  for(size_t k=0;k<2*out.size();++k){
   uint64_t c=0;
-  if(k<coeff){U diff=y[k]>=x[k]?y[k]-x[k]:y[k]+p1-x[k];c=x[k]+uint64_t(p0)*mul(diff,inv,p1);need(c<=bound);}
+  if(k<s.coeff){U diff=y[k]>=x[k]?y[k]-x[k]:y[k]+p1-x[k];c=x[k]+uint64_t(p0)*mul(diff,inv,p1);need(c<=s.bound);}
   uint64_t v=c+carry;out[k/2]|=U(v&65535u)<<(16*(k%2));carry=v>>16;
  }
  need(carry==0);return out;
+}
+static W product(const W& a,const W& b){
+ auto s=shape(a,b);return reconstruct(s,residue(a,b,s.n,p0),residue(a,b,s.n,p1));
 }
 }
