@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.Crypto.BoundedRecoveryNormChartExact where
 
 -- Reuse literal BoundedFibre/ShortKernel, not a new security predicate.
