@@ -43,13 +43,13 @@ struct PrefixCheckpoint {
   integer(out,f.last.value->x.p);integer(out,f.last.value->x.q);integer(out,f.last.value->x.t);
   require(bool(out),"checkpoint write");
  }
- static void restore(std::istream& in,StableForest& dest,size_t encodedBytes){
+ static void restore(std::istream& in,StableForest& dest,size_t encodedBytes,unsigned replayLimit=1000000){
   require(!dest.last.value&&dest.cache.empty(),"restore into nonempty forest");
   // Encoded hex may use two bytes per GMP byte; allowance is deliberately
   // conservative and independent of process RSS. No oversized allocations.
   require(dest.budget>0&&dest.budget<=SIZE_MAX/4&&encodedBytes<=4*dest.budget,"checkpoint byte allowance");
   require(blob(in,256)==schema,"checkpoint source/version/codec");
-  unsigned n=u32(in);require(n&&n<=maxCutoff,"checkpoint cutoff");
+  unsigned n=u32(in);require(n&&n<=maxCutoff&&n<=replayLimit,"checkpoint cutoff/replay allowance");
   size_t nodes=0;auto p=plan(in,0,n,nodes,dest.budget/sizeof(StableForest::Plan));
   Triple supplied{integer(in,encodedBytes),integer(in,encodedBytes),integer(in,encodedBytes)};
   require(in.peek()==EOF&&!in.bad(),"checkpoint trailing bytes");
