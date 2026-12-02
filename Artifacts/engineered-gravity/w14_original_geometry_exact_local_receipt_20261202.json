@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_EQUIVALENT_LOCAL_SYMBOLIC_EXECUTION",
+  "command": "timeout 90 python /tmp/gravity_w14/check.py",
+  "exit_code": 0,
+  "local_git_blob": "8ecfdd2412b00f5a1bb0d7be6f8d96e0ace2ae3a",
+  "local_sha256": "3c594f0167d1a33204e781c6a857e91ce4735fb7ac400334185156cd3f7f6119",
+  "repository_blob": "986f12bd2243af2bd2ba0f5f3aafd87af7cc68d7",
+  "byte_identity_verified": false,
+  "scope": "Local symbolic script ran, repository readback visually matches but Git hash mismatch; exact committed replay required. No native or kernel acceptance.",
+  "results": {
+    "nambu_curvature": "-25/18",
+    "moving_199_over_100_speed_squared": "355558508443/5081095011240000",
+    "moving_201_over_100_speed_squared": "364486611643/5288460195240000",
+    "receiver_lapse_squared": "62441/302400",
+    "tov_time_jet_identity": true,
+    "kk_non_killing_momentum_and_trace": true,
+    "ward_four_components": true
+  },
+  "physical_paid": false
+}

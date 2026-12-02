@@ -65,20 +65,21 @@
       "lane": "A_shielding",
       "branch": "apparatus_same_action",
       "existing": "reciprocal shell + compliant support + multiport",
-      "missing_coarse_weld": "actual common material/EM/support action and Earth match",
+      "missing_coarse_weld": "Actual common microscopic action, Earth scalar/tensor boundary and calibrated receiver.",
       "receiver": "neutral clock/tide inverse",
       "terminal_unpaid": [
         "physical material susceptibility and conserved stress",
         "Earth source scalar/tensor junction",
         "neutral clock/tide versus support and EM pickup"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "CONDITIONAL_JOINT_WARD"
     },
     {
       "lane": "B_bulk",
       "branch": "G3_vacuum",
       "existing": "global Hopf seed + invariant Routh; W13.1 original history/observer adapter written",
-      "missing_coarse_weld": "Execute source-pinned original path, inspect actual residual and metric/receiver history; continuum and physical acceptance separate.",
+      "missing_coarse_weld": "Original G3 execution; compatible physical incoming subsidiary boundary, distinct-metric causal comparison.",
       "receiver": "same-event null and backreaction",
       "terminal_unpaid": [
         "original full spacetime same-event null path",
@@ -86,26 +87,27 @@
         "converged receiver with source backreaction"
       ],
       "physical_paid": false,
-      "coarse_status": "SOURCE_WRITTEN_ORIGINAL_PATH_NOT_EXECUTED"
+      "coarse_status": "GENERAL_CAUSAL_FIBRE_INVERSE"
     },
     {
       "lane": "C_radion",
       "branch": "KK_physical_alternative",
       "existing": "Casimir + same metric + winding",
-      "missing_coarse_weld": "vertical/transverse physical equations and genuine causal non-isometric sector; actual spectrum",
+      "missing_coarse_weld": "Actual nonisometric action, spectrum/vertical PDE, Earth match and fifth-force budget.",
       "receiver": "matched Earth and fifth force",
       "terminal_unpaid": [
         "physical complete KK action and stabilized source",
         "curved matched Earth/material configuration",
         "fifth-force and clock/tide physical budgets"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "NON_KILLING_INVERSE_VERTICAL_STRESS_CONSTRAINT"
     },
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
       "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator",
-      "missing_coarse_weld": "Execute W13.3 full moving trace at both resolutions; prior execution claim unverified; global exact Cauchy and physical matching remain.",
+      "missing_coarse_weld": "Original smooth compatible Cauchy evolution, discrete mass-flux consistency, nonspherical graph/spectrum/receiver; W13.3 replay.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -113,26 +115,27 @@
         "full free-metric nonlinear branch and physical receiver"
       ],
       "physical_paid": false,
-      "coarse_status": "FULL_MOVING_TRACE_SOURCE_WRITTEN_PRIOR_RECEIPT_REPLAY_REQUIRED"
+      "coarse_status": "CONDITIONAL_EXACT_MOVING_SPHERICAL_JUNCTION"
     },
     {
       "lane": "E_coherent_OCT369",
       "branch": "apparatus_same_action",
       "existing": "OCT effective Ward + support",
-      "missing_coarse_weld": "actual microscopic Hamiltonian/current/stress and support action",
+      "missing_coarse_weld": "Microscopic spinor/SC orientation and EM/support action, calibrated independent receiver.",
       "receiver": "independent neutral discriminator",
       "terminal_unpaid": [
         "same-state microscopic Hamiltonian/current/stress",
         "Maxwell-metric-controller joint evolution",
         "calibrated independent gravity discriminator"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "EXISTING_DYNAMIC_CONTROLLER_JOINT_WARD"
     },
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
       "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written",
-      "missing_coarse_weld": "Execute W13.4 source/zero/solve; verify all constraints, same-clock full receiver, actual emitter/support and continuum/native causal boundary separately.",
+      "missing_coarse_weld": "Actual emitter/support source identity, W13.4 execution, constraints and complete receiver.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
@@ -140,13 +143,13 @@
         "static vs radiative neutral receiver"
       ],
       "physical_paid": false,
-      "coarse_status": "ORIGINAL_REDUCED_RETARDED_SOURCE_WRITTEN_NOT_EXECUTED"
+      "coarse_status": "RETARDED_SOURCE_WRITTEN_MAXWELL_ACTION_DONOR"
     },
     {
       "lane": "G_warp_junction",
       "branch": "declared_moving_worldtube",
       "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor; W13.3 full spherical moving extrinsic trace donor source written, replay required",
-      "missing_coarse_weld": "Actual distinct moving conserved source, full Israel/GHY and causal receiver; TOV is not general warp.",
+      "missing_coarse_weld": "Actual source-native material/finite thickness, stability adverse; general moving source/exterior and physical viability.",
       "receiver": "exterior causal observer",
       "terminal_unpaid": [
         "same-object physical moving source/geometry",
@@ -154,39 +157,41 @@
         "global exterior observer and energy conditions"
       ],
       "physical_paid": false,
-      "coarse_status": "DONOR_COMPARATOR_ONLY"
+      "coarse_status": "DISTINCT_FIXED_ACTION_NAMBU_LOCAL_ANALYTIC_MOVING_BRANCH"
     },
     {
       "lane": "H_lift",
       "branch": "apparatus_same_action",
       "existing": "signed inverse + multiport",
-      "missing_coarse_weld": "actual apparatus work/reaction and source identity",
+      "missing_coarse_weld": "Actual apparatus work/reaction/support and independent neutral receiver, uncertainty.",
       "receiver": "independent neutral free fall",
       "terminal_unpaid": [
         "actual apparatus EM work/reaction",
         "independent neutral free-fall/clock/tide",
         "measured source/calibration uncertainty"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "CONDITIONAL_FOUR_CHANNEL_WARD"
     },
     {
       "lane": "I_hybrid",
       "branch": "apparatus_same_action",
       "existing": "reciprocal Hessian + support Ward",
-      "missing_coarse_weld": "same action orientation/support and actual coupled branch",
+      "missing_coarse_weld": "Actual common source/support, quantitative branch error and Einstein response.",
       "receiver": "work ledger and neutral curvature",
       "terminal_unpaid": [
         "physical same-source orientation/support",
         "a posteriori continuum branch bound",
         "Einstein observer and total work ledger"
       ],
-      "physical_paid": false
+      "physical_paid": false,
+      "coarse_status": "JOINT_WARD_RECIPROCAL_SCHUR_DONORS"
     },
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
       "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written",
-      "missing_coarse_weld": "Execute W13.4 source/zero/solve; verify all constraints, same-clock full receiver, actual emitter/support and continuum/native causal boundary separately.",
+      "missing_coarse_weld": "Original source/zero/response and native t12 replay; quadratic gauge/Israel, full receiver and causal-null.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -194,13 +199,13 @@
         "96 signed receiver and causal-null continuum"
       ],
       "physical_paid": false,
-      "coarse_status": "ORIGINAL_REDUCED_RETARDED_SOURCE_WRITTEN_NOT_EXECUTED"
+      "coarse_status": "ALL_SECTOR_SOURCE_WRITTEN_SUBSIDIARY_IDENTITY"
     },
     {
       "lane": "G3_vacuum",
       "branch": "G3_vacuum",
       "existing": "global vacuum seed + harmonic + Routh; W13.1 original history/observer adapter written",
-      "missing_coarse_weld": "Execute source-pinned original path, inspect actual residual and metric/receiver history; continuum and physical acceptance separate.",
+      "missing_coarse_weld": "Execute path; compatible physical incoming boundary, constraints and convergence.",
       "receiver": "same-event curvature and continuum",
       "terminal_unpaid": [
         "physical subsidiary constraints and boundary",
@@ -208,13 +213,13 @@
         "PDE continuation/convergence"
       ],
       "physical_paid": false,
-      "coarse_status": "SOURCE_WRITTEN_ORIGINAL_PATH_NOT_EXECUTED"
+      "coarse_status": "ORIGINAL_HISTORY_WRITTEN_SUBSIDIARY_IDENTITY"
     },
     {
       "lane": "G4_Einstein_RMHD",
       "branch": "BR280_BR283_original",
       "existing": "global York + stiff RMHD + adapter; W13.1 original history/observer adapter written",
-      "missing_coarse_weld": "Execute source-pinned original path, inspect actual residual and metric/receiver history; continuum and physical acceptance separate.",
+      "missing_coarse_weld": "Execute path; full RMHD symmetrizer/entropy, physical boundary, subsidiary and receiver convergence.",
       "receiver": "matched source/receiver and convergence",
       "terminal_unpaid": [
         "York physical matter initial data",
@@ -222,7 +227,7 @@
         "matched source-receiver convergence"
       ],
       "physical_paid": false,
-      "coarse_status": "SOURCE_WRITTEN_ORIGINAL_PATH_NOT_EXECUTED"
+      "coarse_status": "ORIGINAL_HISTORY_WRITTEN_MAXWELL_ACTION_DONOR"
     }
   ],
   "priority": "assemble original coarse forward/reverse paths before unrelated fine refinements",
@@ -279,5 +284,16 @@
     "blob": "da6d9061af8368bc560ac78ceb59d71f121b7a12",
     "status": "SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "90s local bounded per-job campaign; source/receipt fingerprints; no physical acceptance"
+  },
+  "w14": {
+    "proof": "Docs/proofs/EngineeredGravityOriginalGeometryClosure20261202.md",
+    "script": "scripts/check_engineered_gravity_original_geometry_closure.py",
+    "script_blob": "986f12bd2243af2bd2ba0f5f3aafd87af7cc68d7",
+    "formal": "DASHI/Physics/Foundations/GRQFTNambuGotoMovingKottlerExact.agda",
+    "formal_blob": "9f3748217ed55791acb60b8573880740c1722d9b",
+    "receipt": "Artifacts/engineered-gravity/w14_original_geometry_exact_local_receipt_20261202.json",
+    "reference_master": "d272802ce9a4f991e4ecf0d54501bb13981c091e",
+    "scope": "Local fixed-action moving Nambu thin-shell theorem; conditional TOV moving trace, nonisometric KK inverse, joint Ward and subsidiary proof; no physical acceptance",
+    "physical_paid": false
   }
 }
