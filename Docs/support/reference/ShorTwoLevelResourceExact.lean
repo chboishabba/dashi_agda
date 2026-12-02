@@ -213,5 +213,77 @@ theorem trace_observation {Outcome : Type*} (observe : Table Q W → Outcome)
 #print axioms all_rows_change_bound
 #print axioms trace_observation
 
+
+
+-- Cut48: bidirectional exact replay at the actual declared local trace
+-- granularity. This does not embed arbitrary classical irreversible maps
+-- into a unitary model or synthesize a source-specific Fourier circuit.
+theorem run_append (as bs : List (Gate Q)) (T : Table Q W) :
+    run (as ++ bs) T = run bs (run as T) := by
+  induction as generalizing T with
+  | nil => rfl
+  | cons g gs ih => exact ih (act g T)
+
+def reverseTrace (gs : List (Gate Q)) : List (Gate Q) :=
+  gs.reverse.map adjoint
+
+theorem reverse_length (gs : List (Gate Q)) :
+    (reverseTrace gs).length = gs.length := by simp [reverseTrace]
+
+theorem reverse_cons (g : Gate Q) (gs : List (Gate Q)) :
+    reverseTrace (g :: gs) = reverseTrace gs ++ [adjoint g] := by
+  simp [reverseTrace, List.reverse_cons]
+
+theorem reverse_exact (gs : List (Gate Q)) (T : Table Q W) :
+    run (reverseTrace gs) (run gs T) = T := by
+  induction gs generalizing T with
+  | nil => rfl
+  | cons g gs ih =>
+    rw [reverse_cons, run_append]
+    change act (adjoint g) (run (reverseTrace gs) (run gs (act g T))) = T
+    rw [ih, inverse]
+
+theorem run_injective (gs : List (Gate Q)) :
+    Function.Injective (run gs : Table Q W → Table Q W) := by
+  intro T U h
+  have hh := congrArg (run (reverseTrace gs)) h
+  simpa only [reverse_exact] using hh
+
+theorem classical_reverse_exact (gs : List (Gate Q)) (T : Table Q W) :
+    (classicalRun (reverseTrace gs) (classicalRun gs T).1).1 = T := by
+  simp only [trace_exact, reverse_exact]
+
+theorem classical_reverse_cost (gs : List (Gate Q)) (T : Table Q W) :
+    (classicalRun (reverseTrace gs) (classicalRun gs T).1).2.1 =
+      gs.length * (W * 2) ∧
+    (classicalRun (reverseTrace gs) (classicalRun gs T).1).2.2 =
+      gs.length * (W * 4) := by
+  rw [trace_adds, trace_muls, reverse_length]
+  exact ⟨rfl, rfl⟩
+
+-- A genuinely lossy observation cannot equal a reversible trace on the
+-- same state space. A reverse compiler must retain a discriminating
+-- residual, restrict its domain, or explicitly admit measurement/loss.
+theorem collision_not_reversible (f : Table Q W → Table Q W)
+    (T U : Table Q W) (hne : T ≠ U) (hcollision : f T = f U)
+    (gs : List (Gate Q)) (h : ∀ X, run gs X = f X) : False := by
+  apply hne
+  apply run_injective gs
+  rw [h T, h U, hcollision]
+
+-- Retaining an additional record can restore reversibility only if it
+-- separates every collision of the observed coordinate.
+theorem residual_separates {X Y R : Type*} (observe : X → Y) (residual : X → R)
+    (h : Function.Injective (fun x => (observe x, residual x)))
+    {x y : X} (hne : x ≠ y) (ho : observe x = observe y) :
+    residual x ≠ residual y := by
+  intro hr
+  exact hne (h (Prod.ext ho hr))
+
+#print axioms reverse_exact
+#print axioms classical_reverse_cost
+#print axioms collision_not_reversible
+#print axioms residual_separates
+
 end
 end DASHI.ShorTwoLevelResourceExact
