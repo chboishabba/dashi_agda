@@ -159,4 +159,160 @@ theorem total_boundary_budget (B : ℕ) (width : ℝ)
 #print axioms total_boundary_budget
 end RealInterval
 
+
+
+/-! Cut 48: construct the cumulative partition, rather than assuming
+its fibres. This is a mathematical real-valued observation. Finite
+enclosures/entropy are an independent executable boundary. -/
+section CumulativePartition
+open MeasureTheory Set
+noncomputable section
+
+def cut : List ℝ → ℕ → ℝ
+  | [], _ => 0
+  | _ :: _, 0 => 0
+  | w :: ws, n+1 => w + cut ws n
+
+def chooseReal : List ℝ → ℝ → Option ℕ
+  | [], _ => none
+  | w :: ws, u =>
+    if u < 0 then none
+    else if u < w then some 0
+    else (chooseReal ws (u-w)).map Nat.succ
+
+theorem cut_nonnegative (ws : List ℝ) (h : ∀ w ∈ ws, 0 ≤ w) (i : ℕ) :
+    0 ≤ cut ws i := by
+  induction ws generalizing i with
+  | nil => simp [cut]
+  | cons w ws ih =>
+    have hw : 0 ≤ w := h w (by simp)
+    have ht : ∀ a ∈ ws, 0 ≤ a := fun a ha => h a (by simp [ha])
+    cases i with
+    | zero => simp [cut]
+    | succ i => exact add_nonneg hw (ih ht i)
+
+theorem cut_le_sum (ws : List ℝ) (h : ∀ w ∈ ws, 0 ≤ w) (i : ℕ) :
+    cut ws i ≤ ws.sum := by
+  induction ws generalizing i with
+  | nil => simp [cut]
+  | cons w ws ih =>
+    have hw : 0 ≤ w := h w (by simp)
+    have ht : ∀ a ∈ ws, 0 ≤ a := fun a ha => h a (by simp [ha])
+    cases i with
+    | zero =>
+      simp only [cut, List.sum_cons]
+      have hs : 0 ≤ ws.sum := List.sum_nonneg ht
+      linarith
+    | succ i =>
+      simpa only [cut, List.sum_cons] using add_le_add_left (ih ht i) w
+
+theorem cut_width (ws : List ℝ) (i : ℕ) (hi : i < ws.length) :
+    cut ws (i+1) - cut ws i = ws[i] := by
+  induction ws generalizing i with
+  | nil => simp at hi
+  | cons w ws ih =>
+    cases i with
+    | zero => simp [cut]
+    | succ i =>
+      have hi' : i < ws.length := by simpa using hi
+      simp only [cut, List.getElem_cons_succ]
+      linarith [ih i hi']
+
+theorem chooseReal_fibre (ws : List ℝ) (h : ∀ w ∈ ws, 0 ≤ w)
+    (i : ℕ) (u : ℝ) :
+    chooseReal ws u = some i ↔
+      i < ws.length ∧ cut ws i ≤ u ∧ u < cut ws (i+1) := by
+  induction ws generalizing i u with
+  | nil => simp [chooseReal]
+  | cons w ws ih =>
+    have hw : 0 ≤ w := h w (by simp)
+    have ht : ∀ a ∈ ws, 0 ≤ a := fun a ha => h a (by simp [ha])
+    cases i with
+    | zero =>
+      by_cases hn : u < 0
+      · simp [chooseReal, cut, hn, not_le.mpr hn]
+      · by_cases hl : u < w
+        · simp [chooseReal, cut, hn, hl, le_of_not_gt hn]
+        · simp [chooseReal, cut, hn, hl]
+          cases he : chooseReal ws (u-w) <;> simp [he]
+    | succ i =>
+      have hlo := cut_nonnegative ws ht i
+      by_cases hn : u < 0
+      · simp only [chooseReal, if_pos hn, reduceCtorEq, List.length_cons, cut]
+        constructor
+        · intro hf; contradiction
+        · rintro ⟨_, hl, _⟩; linarith
+      · by_cases hl : u < w
+        · simp only [chooseReal, if_neg hn, if_pos hl, reduceCtorEq,
+            List.length_cons, cut]
+          constructor
+          · intro hf; contradiction
+          · rintro ⟨_, hlow, _⟩; linarith
+        · simp only [chooseReal, if_neg hn, if_neg hl, List.length_cons, cut]
+          have hm : (chooseReal ws (u-w)).map Nat.succ = some (i+1) ↔
+              chooseReal ws (u-w) = some i := by
+            cases he : chooseReal ws (u-w) <;> simp [he]
+          rw [hm, ih ht]
+          constructor
+          · rintro ⟨hlen, hlow, hhigh⟩
+            exact ⟨by omega, by linarith, by linarith⟩
+          · rintro ⟨hlen, hlow, hhigh⟩
+            exact ⟨by omega, by linarith, by linarith⟩
+
+theorem chooseReal_refusal (ws : List ℝ) (h : ∀ w ∈ ws, 0 ≤ w) (u : ℝ) :
+    chooseReal ws u = none ↔ u < 0 ∨ ws.sum ≤ u := by
+  induction ws generalizing u with
+  | nil => simp [chooseReal]; linarith
+  | cons w ws ih =>
+    have hw : 0 ≤ w := h w (by simp)
+    have ht : ∀ a ∈ ws, 0 ≤ a := fun a ha => h a (by simp [ha])
+    have hs : 0 ≤ ws.sum := List.sum_nonneg ht
+    by_cases hn : u < 0
+    · simp [chooseReal, hn]
+    · by_cases hl : u < w
+      · simp [chooseReal, hn, hl, List.sum_cons]
+        linarith
+      · simp only [chooseReal, if_neg hn, if_neg hl, List.sum_cons]
+        have hm : (chooseReal ws (u-w)).map Nat.succ = none ↔
+            chooseReal ws (u-w) = none := by
+          cases he : chooseReal ws (u-w) <;> simp [he]
+        rw [hm, ih ht]
+        constructor
+        · rintro (hneg | hsum)
+          · exfalso; linarith
+          · exact Or.inr (by linarith)
+        · rintro (hneg | hsum)
+          · contradiction
+          · exact Or.inr (by linarith)
+
+theorem chooseReal_event_set (ws : List ℝ) (h : ∀ w ∈ ws, 0 ≤ w)
+    (i : ℕ) (hi : i < ws.length) :
+    {u | chooseReal ws u = some i} = Ico (cut ws i) (cut ws (i+1)) := by
+  ext u
+  simp only [Set.mem_setOf_eq, Set.mem_Ico, chooseReal_fibre ws h, hi, true_and]
+
+theorem chooseReal_exact_mass (ws : List ℝ) (h : ∀ w ∈ ws, 0 ≤ w)
+    (hnorm : ws.sum = 1) (i : ℕ) (hi : i < ws.length) :
+    uniformUnit {u | chooseReal ws u = some i} = ENNReal.ofReal ws[i] := by
+  rw [chooseReal_event_set ws h i hi,
+    uniformUnit_interval _ _ (cut_nonnegative ws h i)
+      ((cut_le_sum ws h (i+1)).trans_eq hnorm), cut_width ws i hi]
+
+theorem normalized_no_refusal (ws : List ℝ) (h : ∀ w ∈ ws, 0 ≤ w)
+    (hnorm : ws.sum = 1) {u : ℝ} (hu : u ∈ Ico (0:ℝ) 1) :
+    ∃ i, chooseReal ws u = some i := by
+  cases he : chooseReal ws u with
+  | none =>
+    rcases (chooseReal_refusal ws h u).mp he with hneg | hlarge
+    · exact (not_lt_of_ge hu.1 hneg).elim
+    · rw [hnorm] at hlarge
+      exact (not_le_of_gt hu.2 hlarge).elim
+  | some i => exact ⟨i, rfl⟩
+
+#print axioms chooseReal_fibre
+#print axioms chooseReal_exact_mass
+#print axioms normalized_no_refusal
+end
+end CumulativePartition
+
 end DASHI.ShorFiniteTicketMeasurementExact
