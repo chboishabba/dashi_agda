@@ -27,6 +27,7 @@ MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
          "valuation4_dag":"--compact-trace-valuation4-dag",
          "valuation4_dag_adaptive":"--compact-trace-valuation4-dag-adaptive",
          "valuation4_dag_peeled":"--compact-trace-valuation4-dag-peeled",
+         "uncached_forest_peeled":"--compact-trace-uncached-forest-peeled",
          "stable_forest_peeled":"--compact-trace-stable-forest-peeled"}
 
 def digest(path):
@@ -150,13 +151,14 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
     Each candidate is independently reopened and published by seal().
     Repeated depths remain separate occurrences; no invented cache receipt.
     """
-    if mode not in ("valuation4_dag_peeled","stable_forest_peeled") or not depths or min(depths)<0 or budget<0:
+    if mode not in ("valuation4_dag_peeled","uncached_forest_peeled","stable_forest_peeled") or not depths or min(depths)<0 or budget<0:
         raise ValueError("session configuration")
     root.mkdir(parents=True,exist_ok=True)
     start=monotonic()
     with tempfile.TemporaryDirectory(prefix=".session-",dir=root) as tmp:
         work=Path(tmp); raw=work/"candidates"; rss=work/"rss"
-        flag="--session-forest" if mode=="stable_forest_peeled" else "--session"
+        forest=mode in ("uncached_forest_peeled","stable_forest_peeled")
+        flag={"uncached_forest_peeled":"--session-uncached","stable_forest_peeled":"--session-forest"}.get(mode,"--session")
         proc=run_producer(["/usr/bin/time","-f","%M","-o",str(rss),str(binary.resolve()),
             flag,str(raw),str(budget),*map(str,depths)],timeout)
         produce_seconds=monotonic()-start
@@ -166,7 +168,9 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
         candidates=parse_records(proc.stdout,"SESSION_CANDIDATE")
         traces=parse_records(proc.stdout,"TRACE_SUMMARY")
         repairs=parse_records(proc.stdout,"REPAIR_SUMMARY")
-        caches=parse_records(proc.stdout,"FOREST_SUMMARY" if mode=="stable_forest_peeled" else "DAG_SUMMARY")
+        caches=parse_records(proc.stdout,"FOREST_SUMMARY" if forest else "DAG_SUMMARY")
+        canonical_caches=parse_records(proc.stdout,"CANONICAL_CACHE_SUMMARY")
+        if len(canonical_caches)!=(len(depths) if mode=="stable_forest_peeled" else 0): raise ValueError("canonical cache occurrence count")
         peeled=parse_records(proc.stdout,"PEELED_SUMMARY")
         if any(len(x)!=len(depths) for x in (certs,candidates,traces,repairs,caches,peeled)):
             raise ValueError("session occurrence count")
@@ -184,13 +188,17 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
                 raise ValueError("session retry accounting")
             if not 0<=int(c["retained_payload"])<=budget or not 0<=int(ca["retained_payload"])<=int(ca["peak_retained_payload"])<=budget or int(ca["payload_budget"])!=budget:
                 raise ValueError("session budget")
-            if mode=="stable_forest_peeled":
+            if forest:
                 if int(ca["requests"])!=1+sr or int(tr["trace_traversals"])!=1 or int(tr["discarded_traces"])!=0:
                     raise ValueError("forest deferred trace")
                 if sr==0 and int(ca["computed_merges"])+int(ca["reused_merges"])!=n-1:
                     raise ValueError("forest occurrence accounting")
             elif int(ca["computed_merges"])+int(ca["reused_merges"])!=int(ca["scheduled_merges"]):
                 raise ValueError("DAG occurrence accounting")
+            if mode=="stable_forest_peeled":
+                cc={k:int(v) for k,v in canonical_caches[i].items()}
+                if cc["computed_merges"]+cc["reused_merges"]!=n-1 or not 0<=cc["retained_payload"]<=cc["peak_retained_payload"]<=cc["payload_budget"] or cc["payload_budget"]!=budget//4:
+                    raise ValueError("canonical cache accounting")
             receipt=raw/f"candidate-{i}.receipt"; trace=raw/f"candidate-{i}.trace"
             regular(receipt);regular(trace)
             doc=bridge.parse_native(receipt.read_text(),trace)
@@ -203,7 +211,7 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
             try:
                 for ext in ("receipt","trace"): os.rename(raw/f"candidate-{i}.{ext}",stage/ext)
                 result=seal(stage,root,sorted(set([0,min(16,d),d])),mode,certs[i])
-                results.append(dict(index=i,digits=d,**result,cache=caches[i],repair=repairs[i]))
+                results.append(dict(index=i,digits=d,**result,cache=caches[i],repair=repairs[i],canonical_cache=canonical_caches[i] if canonical_caches else None))
             finally:
                 if stage.exists(): shutil.rmtree(stage)
         return dict(schema="paper9-session-bundles-v1",mode=mode,depths=depths,

@@ -4090,7 +4090,7 @@ Native implementation:
   original writeFactor codec. No non-leaf P/Q/T multiplication.
   Exact comparison of residual ledgers at root; logical forest
   plan and original canonical P9GCD1 consumer are separate objects.
-- Optional --compact-trace-stable-forest-peeled / --session-forest
+- Optional --compact-trace-uncached-forest-peeled / --session-uncached
   added to existing certificate owner (a469598ab7880c3a0ddb98f8f02267e58a53c51e).
   Uses existing peeled floor admission and adaptive repair; canonical
   trace emitted only for admitted stage, no discarded-stage factor
@@ -4158,7 +4158,7 @@ Re-audit e589b468661e9bd25460da85e3c28a587c15b516 (21 commits since
 47a57f85). COMP6s already implements stable forest and canonical ledger,
 SPV integer-fibre source and CPU receipts; no full adapter or device
 acceptance. Root-only forest benefit not a full trace win. Do not repeat
-these owners. Now bundle mode list includes stable_forest_peeled; shared
+these owners. Now bundle mode list includes uncached_forest_peeled; shared
 seal() authenticates exact original receipt and trace, canonical manifest
 and no-replace publication. New produce_session() connects both native
 session modes to that same authority, preserving order, repeated and
@@ -4173,3 +4173,30 @@ session benchmark (fresh independent vs DAG vs forest, same ordered requests,
 budgets and output proof scope); choose actual consumer frontier. GPU path
 requires actual device referee then resident batches, no software fallback.
 No CI, new native execution or measured speedup in this cut.
+
+
+### P0 — unified shared-prefix backend, source-level signed gauge recovered
+
+Re-audit 2b068af5f1e19ba63e60920c44298d12d81c3761: concurrent
+Paper9StablePrefixGaugeLiftExact supplies finite atlas factorRotation,
+positive decode, exact crossReopen/mergeScaled and exactRotation on
+actual signed SplitNode given literal division witnesses. Do not
+reimplement. Still need actual leaf ledger/prime factorization binding,
+tree plan rotation induction and kernel execution. Existing canonical
+trace cache already retains immutable ropes; no duplicate cache.
+New stable_forest_peeled and --session-forest use SharedPrefixSession
+in existing original native adapter. Admission retains peeled root,
+trace only after strict admission, canonical rope writes actual factor
+bytes, root ledgers independently matched; original full replay unchanged.
+Combined budget split 3/4 arithmetic, 1/4 trace (design choice, not tuned),
+peak sum is conservative stable payload, not process RSS. All original
+modes retained. Bundle/session consumer recognizes shared mode and
+validates trace counters. Campaign v6: 14*4*3+16=184 jobs; matched four
+adaptive modes must have identical member bytes. Source-written only;
+no physical speed/device/kernel claim. Native producer remains C++.
+
+Concurrent 65b02dcd6adedc67276b5df01779420906fce868 already mapped
+stable_forest_peeled / --session-forest to SharedPrefixSession. Preserve
+that mapping; explicit uncached_forest_peeled / --session-uncached is
+the older direct canonical ledger comparator, not a new cache. Preserve
+concurrent peak upper and trace counters alongside acceptance aliases.

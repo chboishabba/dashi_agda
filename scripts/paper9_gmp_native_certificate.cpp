@@ -15,6 +15,7 @@
 #include "pi_p0_certified_prefix_batch.hpp"
 #include "pi_p0_affine_edge_retry.hpp"
 #include "pi_p0_valuation_trace_dag.hpp"
+#include "pi_p0_stable_prefix_forest.hpp"
 #include "pi_p0_canonical_trace_cache.hpp"
 #include "pi_p0_peeled_corner.hpp"
 
@@ -208,7 +209,7 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
  o<<"floor "<<x<<"\nsha "<<paper9_prefix_batch::digest(x)<<"\n";
 }
 
-static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* session=nullptr,unsigned requestedNext=0,paper9_valuation::SharedPrefixSession* forestSession=nullptr) {
+static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* session=nullptr,unsigned requestedNext=0,paper9_valuation::StableForest* forestSession=nullptr,paper9_valuation::SharedPrefixSession* sharedSession=nullptr) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
   const std::string mode=(!batch&&argc==5)?argv[4]:"";
@@ -216,7 +217,8 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
   const bool valuation4=mode=="--compact-trace-valuation4";
   const bool valuationAdaptive=mode=="--compact-trace-valuation4-adaptive";
   const bool gcd4=mode=="--compact-trace-gcd4";
-  const bool forestMode=mode=="--compact-trace-stable-forest-peeled";
+  const bool sharedMode=mode=="--compact-trace-stable-forest-peeled";
+  const bool forestMode=sharedMode||mode=="--compact-trace-uncached-forest-peeled";
   const bool peeled=forestMode||mode=="--compact-trace-valuation4-dag-peeled";
   const bool valuationDAGAdaptive=(!forestMode&&peeled)||mode=="--compact-trace-valuation4-dag-adaptive";
   const bool valuationDAG=valuationDAGAdaptive||mode=="--compact-trace-valuation4-dag";
@@ -227,7 +229,7 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive|--compact-trace-valuation4-dag-peeled|--compact-trace-stable-forest-peeled]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive|--compact-trace-valuation4-dag-peeled|--compact-trace-uncached-forest-peeled|--compact-trace-stable-forest-peeled]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -266,11 +268,14 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
    }else{ownedValuationDAG.emplace(writeFactor,PrefixDAG::canonical);valuationTraceDAG=&*ownedValuationDAG;}
   }
   require(!session||valuationDAG,"session requires valuation DAG");
-  require(!forestSession||forestMode,"forest session requires forest mode");
-  std::optional<paper9_valuation::SharedPrefixSession> ownedForest;
-  if(forestMode&&!forestSession)ownedForest.emplace(64u*1024u*1024u);
-  auto* shared=forestMode?(forestSession?forestSession:&*ownedForest):nullptr;
-  auto* forest=shared?&shared->arithmetic:nullptr;
+  require(!forestSession||(forestMode&&!sharedMode),"forest session requires unshared forest mode");
+  require(!sharedSession||sharedMode,"shared session requires shared mode");
+  std::optional<paper9_valuation::SharedPrefixSession> ownedShared;
+  if(sharedMode&&!sharedSession)ownedShared.emplace(64u*1024u*1024u);
+  auto* shared=sharedMode?(sharedSession?sharedSession:&*ownedShared):nullptr;
+  std::optional<paper9_valuation::StableForest> ownedForest;
+  if(forestMode&&!sharedMode&&!forestSession)ownedForest.emplace(64u*1024u*1024u);
+  auto* forest=shared?&shared->arithmetic:(forestMode?(forestSession?forestSession:&*ownedForest):nullptr);
   std::optional<paper9_valuation::StableForest::Entry> forestRoot;
   uint64_t forestRequests=0,forestComputed=0,forestReused=0;
   double forestTraceMs=0;
@@ -364,7 +369,11 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
    if(admitted){
     if(forestMode){
      auto t0=Clock::now();require(forestRoot.has_value(),"missing forest root");
-     shared->canonical(n,*forestRoot,*reducedStage,writeFactor);
+     if(shared)shared->canonical(n,*forestRoot,*reducedStage,writeFactor);
+     else{
+      auto ledger=paper9_valuation::canonicalLedger(0,n,forest->atlas,4,*reducedStage,writeFactor);
+      require(paper9_valuation::SharedPrefixSession::sameLedger(ledger.p,forestRoot->value->p)&&paper9_valuation::SharedPrefixSession::sameLedger(ledger.q,forestRoot->value->q),"canonical ledger mismatch");
+     }
      ++traceTraversals;forestTraceMs+=elapsed(t0);
     }
     const double computeMs=elapsed(started);
@@ -414,7 +423,7 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
-    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(forestMode?"stable_forest_peeled":(peeled?"valuation4_dag_peeled":(valuationDAG?(valuationDAGAdaptive?"valuation4_dag_adaptive":"valuation4_dag"):(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission"))))))))
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(forestMode?(sharedMode?"stable_forest_peeled":"uncached_forest_peeled"):(peeled?"valuation4_dag_peeled":(valuationDAG?(valuationDAGAdaptive?"valuation4_dag_adaptive":"valuation4_dag"):(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission"))))))))
       <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
       <<" source_traversals="<<(forestMode?forestRequests:(fused?traceTraversals:attempts+traceTraversals))
       <<" discarded_traces="<<discardedTraces<<"\n";
@@ -432,9 +441,17 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
       <<" atlas_microseconds="<<static_cast<uint64_t>(valuationTraceDAG->atlasMs*1000)
       <<" atlas_resident_bytes="<<valuationTraceDAG->residentAtlas.spf.capacity()*sizeof(unsigned)<<"\n";
     if(forestMode)std::cout<<"FOREST_SUMMARY requests="<<forestRequests<<" computed_merges="<<forestComputed
-      <<" reused_merges="<<forestReused<<" retained_payload="<<shared->retained()
-      <<" peak_retained_payload_upper="<<forest->peakStableBytes+shared->trace.peak<<" payload_budget="<<shared->budget
-      <<" trace_computed_merges="<<shared->trace.computed<<" trace_reused_merges="<<shared->trace.reused<<" trace_retained_payload="<<shared->trace.retained<<" trace_microseconds="<<static_cast<uint64_t>(forestTraceMs*1000)<<"\n";
+      <<" reused_merges="<<forestReused<<" retained_payload="<<(shared?shared->retained():forest->stableBytes+(forest->last.value?paper9_valuation::StableForest::payload(forest->last):0))
+      <<" peak_retained_payload_upper="<<forest->peakStableBytes+(shared?shared->trace.peak:0)
+      <<" peak_retained_payload="<<forest->peakStableBytes+(shared?shared->trace.peak:0)
+      <<" payload_budget="<<(shared?shared->budget:forest->budget)
+      <<" trace_computed_merges="<<(shared?shared->trace.computed:static_cast<uint64_t>(n-1))
+      <<" trace_reused_merges="<<(shared?shared->trace.reused:0)
+      <<" trace_retained_payload="<<(shared?shared->trace.retained:0)<<" trace_microseconds="<<static_cast<uint64_t>(forestTraceMs*1000)<<"\n";
+    if(shared)std::cout<<"CANONICAL_CACHE_SUMMARY computed_merges="<<shared->trace.computed
+      <<" reused_merges="<<shared->trace.reused<<" hits="<<shared->trace.hits
+      <<" retained_payload="<<shared->trace.retained<<" peak_retained_payload="<<shared->trace.peak
+      <<" payload_budget="<<shared->trace.budget<<" evicted_entries="<<shared->trace.evicted<<"\n";
     if(peeled)std::cout<<"PEELED_SUMMARY builds="<<peeledBuilds<<" reuses="<<peeledReuses<<"\n";
     if(adaptive)std::cout<<"REPAIR_SUMMARY root_repairs="<<rootRepairs
       <<" series_repairs="<<seriesRepairs<<" square_slack_repairs="<<squareSlackRepairs
@@ -481,10 +498,11 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
 // retaining only canonical subtrees. Raw receipts are candidate files, not
 // independently replayed immutable proof bundles.
 int main(int argc,char** argv){
- const bool forestMode=argc>=2&&std::string(argv[1])=="--session-forest";
- if(argc<2||(!forestMode&&std::string(argv[1])!="--session"))return runCertificate(argc,argv);
+ const bool sharedMode=argc>=2&&std::string(argv[1])=="--session-forest";
+ const bool forestMode=argc>=2&&std::string(argv[1])=="--session-uncached";
+ if(argc<2||(!sharedMode&&!forestMode&&std::string(argv[1])!="--session"))return runCertificate(argc,argv);
  try{
-  require(argc>=5,"usage: --session|--session-forest NEW_DIRECTORY RETAINED_BYTES depth...");
+  require(argc>=5,"usage: --session|--session-uncached|--session-forest NEW_DIRECTORY RETAINED_BYTES depth...");
   auto number=[](const std::string& s){
    require(!s.empty()&&s.find_first_not_of("0123456789")==std::string::npos,"invalid unsigned session argument");
    size_t end=0;auto n=std::stoull(s,&end);require(end==s.size(),"invalid session number");return n;
@@ -494,15 +512,16 @@ int main(int argc,char** argv){
   for(int i=4;i<argc;++i){auto n=number(argv[i]);require(n<=139999972u,"session cutoff bound");depths.push_back(static_cast<unsigned>(n));}
   auto folder=std::filesystem::path(argv[2]);require(std::filesystem::create_directory(folder),"session needs a new private directory");
   paper9_valuation::TraceDAG session(writeFactor,PrefixDAG::canonical,static_cast<size_t>(budget));
-  paper9_valuation::SharedPrefixSession forest(static_cast<size_t>(budget));
+  paper9_valuation::StableForest forest(static_cast<size_t>(budget));
+  paper9_valuation::SharedPrefixSession shared(static_cast<size_t>(budget));
   for(size_t i=0;i<depths.size();++i){
    auto stem=folder/("candidate-"+std::to_string(i));
-   std::array<std::string,5> a{argv[0],std::to_string(depths[i]),stem.string()+".receipt",stem.string()+".trace",forestMode?"--compact-trace-stable-forest-peeled":"--compact-trace-valuation4-dag-peeled"};
+   std::array<std::string,5> a{argv[0],std::to_string(depths[i]),stem.string()+".receipt",stem.string()+".trace",sharedMode?"--compact-trace-stable-forest-peeled":(forestMode?"--compact-trace-uncached-forest-peeled":"--compact-trace-valuation4-dag-peeled")};
    std::array<char*,5> v;for(size_t j=0;j<a.size();++j)v[j]=a[j].data();
    unsigned next=i+1<depths.size()?depths[i+1]/14+2:0;
-   if(runCertificate(5,v.data(),forestMode?nullptr:&session,next,forestMode?&forest:nullptr))return 1;
+   if(runCertificate(5,v.data(),(forestMode||sharedMode)?nullptr:&session,next,forestMode?&forest:nullptr,sharedMode?&shared:nullptr))return 1;
    std::cout<<"SESSION_CANDIDATE index="<<i<<" digits="<<depths[i]<<" next_cutoff="<<next
-    <<" retained_payload="<<(forestMode?forest.retained():session.retainedPayload)<<" independent_replay=pending\n"<<std::flush;
+    <<" retained_payload="<<(sharedMode?shared.retained():(forestMode?forest.stableBytes+(forest.last.value?paper9_valuation::StableForest::payload(forest.last):0):session.retainedPayload))<<" independent_replay=pending\n"<<std::flush;
   }
   return 0;
  }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
