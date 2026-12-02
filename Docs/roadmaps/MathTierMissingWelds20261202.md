@@ -575,3 +575,99 @@ Prioritize actual source-written original theorem/certificate obligations
 and proof acceptance; native/GPU integration only where it serves an
 original endpoint. Original screenshot coverage is not solved-problem
 count. Classical algorithm attribution and DASHI/JMD distinction preserved.
+
+
+## Eighth cut — return to original mathematical endpoints and public correctness
+
+Reopened #1561 head e707b9d369521aee9852ac142df8f14ef1acc3c6 and actual
+existing owners: FiniteCoordinateLPDualGapExact blob 8ecbfad6,
+WeightedUniqueGameEndpointExact 24847692, TopTenCryptoBlueTeamProfilesExact
+3da280db, MathTierPrimitiveContractsExact 24d94623, master NS
+NSTriadKNOutputRelocationAffineFarkasDecision e4cf1dca. The latter is a
+specific affine ansatz receipt, not a general LP solver. Master searches
+for FourierMotzkin, HAWK, McEliece, Keccak did not identify actual named
+scheme producers; search absence is not proof of absence across all branches.
+
+### Smale #9: original outcome producer, not another slack optimizer
+
+Native exact rational GMP Fourier–Motzkin certificate producer:
+fracdash-impl/native/lp_certificate_exact.hpp d4ee3b4d, tested blob
+694fc2d8574e8ed4e8d18ff02bcc8752a8ba45b9.
+Referee check_lp_certificate.cpp cbc6bcff, tested blob
+19cd384200eb2b83e02c9649f427693315b5d1c3.
+Both blob hashes verified by local git hash-object and connector fetch.
+Canonical GMP rational inputs assumed. Original max c^T x, Ax<=b,x>=0:
+produce primal infeasibility via nonnegative row multipliers (including
+nonnegativity constraints); project multiplier to original source rows
+and check A^T y>=0, b^T y<0. For feasible primal, solve simultaneous
+primal/dual feasibility and equal objectives; if this fails search
+recession direction with c^T d>=1. Every non-unresolved result is
+independently checked against original A,b,c, not just reduced rows.
+Budget exhaustion is unresolved. The row cap is not an RSS or bit-time
+bound; coefficient growth, provenance width and recursive depth can be
+large; no strongly polynomial complexity or formal completeness claim.
+
+Executed local:
+g++ -std=c++20 -O2 -Wall -Wextra -Werror check_lp_certificate.cpp -lgmpxx -lgmp
+and -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer; both
+timeout 90s runs PASS 521 optimal (including exact fractional, 2D and
+zero-dimensional cases), 82 infeasible, 82 unbounded, 2 controls = 687.
+Initial compile failed two misleading-indentation warnings; fixed before
+tested commit. No CI or Agda kernel execution.
+FiniteLPCertificateAlternativesExact b03154de uses original weak duality
+with zero objective/RHS to refute feasible points given Farkas multipliers,
+and refute dual feasible points given improving rays. Source-written only;
+explicit ray path, FME total correctness and strongly polynomial producer
+remain separate gates. Prior art Fourier (1827), Motzkin (1936), Farkas
+(1902), classical LP duality; not DASHI originals.
+
+### Unique Games: original normalized gap, not signed score alone
+
+UniqueGameNormalizedGapExact a7993875/840d92e3 retains nonnegative weights,
+positive total weight, low<high fraction with positive denominator, and
+cross-multiplied completeness/soundness. Source-written gauge transport
+preserves weight and threshold witnesses; original gap-hardness reduction
+not provided. Independent finite binary two-edge tests 9600 score/gap
+comparisons, 16 zero-total fixtures excluded, executed local V8 before
+serialization in scripts/check_unique_game_normalized_gap.js 15e55377.
+Khot (2002) attribution retained. No arbitrary alphabet hardness inference
+from this binary regression or previous signed score transport.
+
+### Public cryptographic correctness — actual provider and scope
+
+Public test runner scripts/check_math_tier_public_crypto.js a53375e5;
+tested blob 1f1a641b48cd99671843a2157d695b154347356d verified after commit.
+Executed Node v22.16.0 / OpenSSL 3.0.16: 60 checks, including 42 SHA-256/
+SHA3-256 known-answer and chunked comparisons (empty, abc, million a),
+6 AES block encrypt/decrypt checks (128/192/256), 6 AES-GCM and 6
+ChaCha20-Poly1305 checks (expected ciphertext/tag, round trip, tampered
+tag/ciphertext/AAD rejection). Uses public fixed keys only. This validates
+selected fixtures of the installed provider, NOT DASHI primitive
+implementations, formal security, full CAVP/CMVP validation, side-channel
+resistance or cryptanalysis. ECB only used as a public single-block test,
+not recommended as application encryption.
+References: https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/example-values
+https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/secure-hashing
+https://di-mgt.com.au/sha_testvectors.html (digest transcription)
+https://csrc.nist.gov/pubs/fips/197/final
+https://boringssl.googlesource.com/boringssl/+/e8c862cf1421/crypto/cipher/test/aes_128_gcm_tests.txt
+https://datatracker.ietf.org/doc/html/rfc8439#section-2.8.2
+FIPS 197 original Appendix C public AES vectors; updated FIPS 197 standard
+(2023) retained as authority. Do not silently call SHA3 Keccak-256.
+
+### Remaining original endpoints, not optimizer proliferation
+
+P0: VP/VNP actual symbolic polynomial family and arithmetic circuit
+obstruction (existing #1549 roadmap, not interchangeable with #1548
+Boolean budgets); ETH actual uniform halting-clock obstruction; UGC
+normalized promise reduction; Smale #9 strongly polynomial certificate
+production. Exact LP producer is a baseline, not the required bound.
+Matrix multiplication: improved general exponent remains separate from
+existing rank-seven proof and matrix-free consumers. Other open Clay
+and prime/Collatz subjects retain own PRs; no new audit of all those
+proofs in this cut. Crypto: original scheme-specific code-based KEM,
+HAWK, pairing, isogeny and existing RSA/ECC/lattice conformance still
+require actual source adapters; four public library families tested, not
+general DASHI implementation. No cryptographic security-break claim.
+No GPU, CI or Agda kernel run; all proof sources require kernel acceptance.
+No generic framework added. Attribution and DASHI/JMD distinction retained.
