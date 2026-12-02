@@ -19,6 +19,8 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Data.Nat.Properties using (*-assoc; *-comm; *-distribˡ-+; +-suc; +-identityʳ)
 open import Data.Vec.Base using (Vec)
+import Data.Vec.Base as V
+open import Agda.Builtin.List using (List; []; _∷_)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; subst; trans)
 
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
@@ -83,6 +85,134 @@ physicalSortUnsort {A} m v =
       (trans
         (cong (subst (Vec A) eq) (Geo.PhysicalPermutation.unsortedRoundTrip (suc m) x))
         (substThenUnsubst eq v))
+
+
+------------------------------------------------------------------------
+-- Positional comparison with the ORIGINAL bond-label enumeration.
+-- Erase dependent lengths only during equality proof; injectivity brings
+-- the equality back to the exact source vector. This avoids comparing
+-- different arithmetic equality proofs or introducing function extensionality.
+------------------------------------------------------------------------
+
+vectorList : ∀ {A : Set} {n : Nat} → Vec A n → List A
+vectorList V.[] = []
+vectorList (x V.∷ xs) = x ∷ vectorList xs
+
+listHeadEqual : ∀ {A : Set} {a b : A} {as bs : List A} →
+  (a ∷ as) ≡ (b ∷ bs) → a ≡ b
+listHeadEqual refl = refl
+
+listTailEqual : ∀ {A : Set} {a b : A} {as bs : List A} →
+  (a ∷ as) ≡ (b ∷ bs) → as ≡ bs
+listTailEqual refl = refl
+
+vectorListInjective : ∀ {A : Set} {n : Nat} {xs ys : Vec A n} →
+  vectorList xs ≡ vectorList ys → xs ≡ ys
+vectorListInjective {xs = V.[]} {ys = V.[]} refl = refl
+vectorListInjective {xs = x V.∷ xs} {ys = y V.∷ ys} eq =
+  cong₂ V._∷_ (listHeadEqual eq) (vectorListInjective (listTailEqual eq))
+
+vectorListCast : ∀ {A : Set} {n k : Nat} (eq : n ≡ k) (xs : Vec A n) →
+  vectorList (subst (Vec A) eq xs) ≡ vectorList xs
+vectorListCast refl xs = refl
+
+vectorListValues : ∀ {A B : Set} (xs : List A) (f : A → B) →
+  vectorList (Codec.listValues xs f) ≡ Torus.map f xs
+vectorListValues [] f = refl
+vectorListValues (x ∷ xs) f = cong (λ ys → f x ∷ ys) (vectorListValues xs f)
+
+vectorListAppend : ∀ {A : Set} {n k : Nat} (xs : Vec A n) (ys : Vec A k) →
+  vectorList (Original.appendVec xs ys) ≡ Torus._++_ (vectorList xs) (vectorList ys)
+vectorListAppend V.[] ys = refl
+vectorListAppend (x V.∷ xs) ys = cong (λ rest → x ∷ rest) (vectorListAppend xs ys)
+
+listMapAppend : ∀ {A B : Set} (f : A → B) (xs ys : List A) →
+  Torus.map f (Torus._++_ xs ys) ≡ Torus._++_ (Torus.map f xs) (Torus.map f ys)
+listMapAppend f [] ys = refl
+listMapAppend f (x ∷ xs) ys = cong (λ rest → f x ∷ rest) (listMapAppend f xs ys)
+
+listMapCompose : ∀ {A B C : Set} (f : B → C) (g : A → B) (xs : List A) →
+  Torus.map f (Torus.map g xs) ≡ Torus.map (λ x → f (g x)) xs
+listMapCompose f g [] = refl
+listMapCompose f g (x ∷ xs) = cong (λ rest → f (g x) ∷ rest) (listMapCompose f g xs)
+
+-- Pair flattening in the exact same coarse-major, phase-minor order as
+-- the cartesian labels: each first link, then second link.
+selectedPairList : ∀ {A S B : Set} (xs : List A) (s t : S)
+    (read : Torus.Product A S → B) →
+  vectorList (Original.flattenPairs
+    (Codec.listValues xs (λ x → Torus.pair (read (Torus.pair x s)) (read (Torus.pair x t)))))
+  ≡ Torus.map read (Torus.cartesian xs (s ∷ t ∷ []))
+selectedPairList [] s t read = refl
+selectedPairList (x ∷ xs) s t read =
+  cong (λ rest → read (Torus.pair x s) ∷ read (Torus.pair x t) ∷ rest)
+    (selectedPairList xs s t read)
+
+module Positional (m : Nat) {A : Set} where
+  module G = Geo.Geometry (suc m)
+  module P = Geo.PhysicalPermutation (suc m)
+
+  selectedPairs : (G.FineBond → A) → Vec (Torus.Product A A) (pairCount m)
+  selectedPairs f = Codec.listValues G.coarseLabels
+    (λ b → Torus.pair (f (G.firstFineBond b)) (f (G.secondFineBond b)))
+
+  spectatorArity : Codec.listLength G.spectatorLabels ≡ spectatorCount m
+  spectatorArity = trans G.spectatorLabelCount (*-comm (pairCount m) 14)
+
+  spectators : (G.FineBond → A) → Vec A (spectatorCount m)
+  spectators f = subst (Vec A) spectatorArity
+    (Codec.listValues G.spectatorLabels (λ label → f (G.encode label)))
+
+  -- The source vectors contain exactly the declared original fine links,
+  -- in the same order as targetLabels, including all spectator offsets.
+  flatIsTarget : (f : G.FineBond → A) →
+    vectorList (Original.appendVec (Original.flattenPairs (selectedPairs f)) (spectators f))
+    ≡ Torus.map f G.targetLabels
+  flatIsTarget f =
+    trans (vectorListAppend (Original.flattenPairs (selectedPairs f)) (spectators f))
+      (trans
+        (cong₂ Torus._++_
+          (selectedPairList G.coarseLabels Torus.zeroᵢ (Torus.sucᵢ Torus.zeroᵢ)
+            (λ label → f (G.encode label)))
+          (trans (vectorListCast spectatorArity
+            (Codec.listValues G.spectatorLabels (λ label → f (G.encode label))))
+            (vectorListValues G.spectatorLabels (λ label → f (G.encode label)))))
+        (trans
+          (sym (listMapAppend (λ label → f (G.encode label)) G.pairLabels G.spectatorLabels))
+          (sym (listMapCompose f G.encode (Torus._++_ G.pairLabels G.spectatorLabels)))))
+
+  canonicalVector : (G.FineBond → A) → Vec A (fineCount m)
+  canonicalVector f = subst (Vec A) (geometryCountExact m)
+    (Codec.encodeOriginalBonds (suc m * 2) f)
+
+  sortedIsTarget : (f : G.FineBond → A) →
+    vectorList (physicalSort m (canonicalVector f)) ≡ Torus.map f G.targetLabels
+  sortedIsTarget f =
+    trans
+      (cong (λ v → vectorList (subst (Vec A) (geometryCountExact m) (P.sortedVector v)))
+        (unsubstThenSubst (geometryCountExact m) (Codec.encodeOriginalBonds (suc m * 2) f)))
+      (trans
+        (vectorListCast (geometryCountExact m)
+          (P.sortedVector (Codec.encodeOriginalBonds (suc m * 2) f)))
+        (trans
+          (vectorListCast G.targetCount (G.toPairSpectator (Codec.encodeOriginalBonds (suc m * 2) f)))
+          (trans
+            (cong vectorList (Codec.encodeFieldPointwise G.targetFinite
+              (Codec.decodeOriginalBonds (suc m * 2) (Codec.encodeOriginalBonds (suc m * 2) f))
+              f (Codec.originalBondsDecodeEncodeAt (suc m * 2) f)))
+            (vectorListValues G.targetLabels f))))
+
+  -- Literal positional equality at every dyadic side. No extra premises.
+  sortedEqualsChart : (f : G.FineBond → A) →
+    physicalSort m (canonicalVector f) ≡
+      subst (Vec A) (codecLength m)
+        (Original.appendVec (Original.flattenPairs (selectedPairs f)) (spectators f))
+  sortedEqualsChart f = vectorListInjective
+    (trans (sortedIsTarget f)
+      (sym (trans
+        (vectorListCast (codecLength m)
+          (Original.appendVec (Original.flattenPairs (selectedPairs f)) (spectators f)))
+        (flatIsTarget f))))
 
 module _ {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
@@ -176,6 +306,24 @@ module _ {Matrix Complex : Set} {N : Nat}
     trans
       (cong (physicalUnsort m) (joinSplitChartBonds m (physicalSort m links)))
       (physicalUnsortSort m links)
+
+  -- Both directions attach the positional proof to the actual source,
+  -- not merely to a separate list model.
+  splitOriginalFieldAtPhysicalPositions :
+    (m : Nat) (f : Geo.Geometry.FineBond (suc m) → Link) →
+    splitFineBonds m (Positional.canonicalVector m f) ≡
+      Torus.pair (Positional.selectedPairs m f) (Positional.spectators m f)
+  splitOriginalFieldAtPhysicalPositions m f =
+    trans (cong (splitChartBonds m) (Positional.sortedEqualsChart m f))
+      (splitJoinChartBonds m (Positional.selectedPairs m f) (Positional.spectators m f))
+
+  joinOriginalFieldAtPhysicalPositions :
+    (m : Nat) (f : Geo.Geometry.FineBond (suc m) → Link) →
+    joinFineBonds m (Positional.selectedPairs m f) (Positional.spectators m f) ≡
+      Positional.canonicalVector m f
+  joinOriginalFieldAtPhysicalPositions m f =
+    trans (cong (physicalUnsort m) (sym (Positional.sortedEqualsChart m f)))
+      (physicalUnsortSort m (Positional.canonicalVector m f))
 
   physicalWeight :
     (m : Nat) →
