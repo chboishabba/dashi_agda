@@ -101,5 +101,6 @@ record ConsumerFactor {H O C : Set} (observe : H → O) (consumer : H → C) : S
 factorImpliesConstant : {H O C : Set} {observe : H → O} {consumer : H → C} →
   ConsumerFactor observe consumer → (h k : H) →
   observe h ≡ observe k → consumer h ≡ consumer k
-factorImpliesConstant f h k refl =
-  trans (sym (ConsumerFactor.sound f h)) (ConsumerFactor.sound f k)
+factorImpliesConstant f h k eq =
+  trans (sym (ConsumerFactor.sound f h))
+    (trans (cong (ConsumerFactor.read f) eq) (ConsumerFactor.sound f k))
