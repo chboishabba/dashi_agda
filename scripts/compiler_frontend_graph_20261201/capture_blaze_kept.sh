@@ -14,7 +14,7 @@ case "$runner" in
     cargo-host) tools=(rustup cargo uname) ;;
     *) echo "invalid HF_BLAZE_CAPTURE_RUNNER: $runner" >&2; exit 2 ;;
 esac
-for c in git node timeout realpath sha256sum tee "${tools[@]}"; do
+for c in git node timeout realpath sha256sum tee sed "${tools[@]}"; do
     command -v "$c" >/dev/null || { echo "missing $c" >&2; exit 2; }
 done
 here=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -56,7 +56,7 @@ printf '%s\n' "$pin" > "$attempt/oracle-blob"
 printf 'Capture attempt: %s\n' "$attempt" >&2
 printf '%s\n' "$runner" > "$attempt/runner"
 if [[ $runner == cargo-host ]]; then
-    [[ $(uname -m) == x86_64 ]] || { echo "cargo-host mode currently expects x86_64 Linux" >&2; exit 2; }
+    [[ $(uname -s) == Linux && $(uname -m) == x86_64 ]] || { echo "cargo-host mode currently expects x86_64 Linux" >&2; exit 2; }
     nightly=$(cat "$scratch/pins/toolchain")
     [[ $nightly == nightly-2026-10-27 ]] || { echo "unexpected Rust pin" >&2; exit 2; }
     timeout --kill-after=5s 90s rustup run "$nightly" rustc -vV > "$attempt/blaze-version.txt" 2>&1 || {
@@ -78,7 +78,30 @@ rc=0
         # Only library test harness; do not run upstream's AArch64 JIT tests.
         # Keep target cache per capture. Locked dependency resolution, no
         # automatic changes to source checkout or toolchain installation.
-        CARGO_TARGET_DIR="$out/cargo-target" timeout --kill-after=5s 90s rustup run "$nightly" cargo test --locked --target x86_64-unknown-linux-gnu -p blaze-ladder --lib hf_dashi_export_kept_v1 -- --nocapture --test-threads=1
+        export CARGO_TARGET_DIR="$out/cargo-target"
+        mkdir -p "$CARGO_TARGET_DIR"
+        echo "Host Cargo manifest preflight" >&2
+        timeout --kill-after=5s 90s rustup run "$nightly" cargo metadata --locked --no-deps --format-version 1 > "$attempt/cargo-metadata.json" || exit $?
+        echo "Building the exporter without running any tests" >&2
+        # JSON compiler-artifact messages identify the actual built executable.
+        # Keep stderr separate so warnings cannot corrupt the artifact stream.
+        build_rc=0
+        timeout --kill-after=5s 90s rustup run "$nightly" cargo test --locked --target x86_64-unknown-linux-gnu -p blaze-ladder --lib --no-run --message-format=json-render-diagnostics > "$attempt/cargo-build.jsonl" 2> >(tee "$attempt/cargo-build.stderr" >&2) || build_rc=$?
+        printf '%s\n' "$build_rc" > "$attempt/build-exit-status"
+        if [[ $build_rc != 0 ]]; then
+            echo "Host build not accepted; Cargo JSON diagnostics: $attempt/cargo-build.jsonl" >&2
+            exit "$build_rc"
+        fi
+        test_bin=$(node "$here/select_host_test.js" "$attempt/cargo-build.jsonl" "$scratch" "$CARGO_TARGET_DIR") || exit $?
+        printf '%s\n' "$test_bin" > "$attempt/host-test-path"
+        sha256sum "$test_bin" > "$attempt/host-test.sha256"
+        # Require the fully qualified test name; never accept a zero-test run.
+        timeout --kill-after=5s 90s "$test_bin" hf_dashi_export_kept_v1 --list > "$attempt/host-test-list.txt" || exit $?
+        mapfile -t names < <(sed -n 's/^\(.*::hf_dashi_export_kept_v1\): test$/\1/p' "$attempt/host-test-list.txt")
+        [[ ${#names[@]} == 1 ]] || { echo "expected exactly one exporter test" >&2; exit 2; }
+        printf '%s\n' "${names[0]}" > "$attempt/host-test-name"
+        echo "Executing native x86-64 exporter test: ${names[0]}" >&2
+        timeout --kill-after=5s 90s "$test_bin" "${names[0]}" --exact --nocapture --test-threads=1
     else
         timeout --kill-after=5s 90s blaze test -p blaze-ladder --status-every 5 -- hf_dashi_export_kept_v1 --nocapture
     fi
@@ -92,7 +115,14 @@ fi
 # Extraction is admitted only when both the upstream test and the
 # completion/count/shape checks succeed.
 node "$here/blaze_kept_capture.js" extract "$attempt/test.log" "$attempt/records"
-(cd "$attempt"; sha256sum upstream-revision oracle-blob runner blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json > SHA256SUMS)
+(
+    cd "$attempt"
+    files=(upstream-revision oracle-blob runner blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json)
+    if [[ $runner == cargo-host ]]; then
+        files+=(cargo-metadata.json cargo-build.jsonl cargo-build.stderr build-exit-status host-test-path host-test.sha256 host-test-list.txt host-test-name)
+    fi
+    sha256sum "${files[@]}" > SHA256SUMS
+)
 printf '%s\n' "$attempt" > "$attempt/success-path"
 cp -- "$attempt/success-path" "$out/latest-success.tmp.$"
 mv -- "$out/latest-success.tmp.$" "$out/latest-success"
