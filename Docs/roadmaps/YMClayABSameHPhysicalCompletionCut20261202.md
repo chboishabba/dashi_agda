@@ -1,0 +1,95 @@
+# Clay Yang–Mills P0 A/B/OS same-system completion cut — 2026-12-02
+
+**Status:** exact native source algebra extended; actual physical source estimates and literal Clay solution **not established**. This is a reverse-solved implementation roadmap, NOT a formal Clay proof or an assertion that the mass-gap problem is solved. Prior live head at beginning of this cut: `01d1db0ef7019cd9cfc70f22b00207f243f1c260`; current master `57e509d29202b85cbea10964911bd100fa818d81`. Native Agda changes in this cut are source-written pending kernel. No CI.
+
+## 0. Audited exact terminals and recovered producers
+
+Audit directly compared native #1557 with default-branch search, original source PR #1536, analytic #1444 and cross-domain rollup #1551. Current master advance since `ea52a05c` adds only atmospheric/solar-earth inputs, not a YM construction. The accepted local light102 reflection tranche previously reported as `0032cdb21cf4ce30f088c8d5c8659ef1ea828fec` is still not retrievable as a GitHub commit (422); preserve it as reported local acceptance, not a verified remote owner. Reconcile those exact bytes and the native physical branch before the Agda verification cone.
+
+The literal terminal compiler is `YangMillsDirectSourceOSLiteralClayMaxCutExact.literalClaySolution`. Its input `DirectSourceOSLiteralClayInputs Y` has three fields: `H5.LiteralCompactSimpleDirectSourceContinuation Y`, `Local.Goal1CanonicalCSource Y`, and `H6.LiteralDirectSourceSameSystemNontriviality Y source`. **They are not constructed automatically**. Further real same-H donor `YangMillsClayCMP119RealSameOSH3Exact` identifies the selected spectrum with the *same* H2 OS-reconstructed Hamiltonian but still needs literal R281 selected source, positive gap and a faithful spectrum interpretation. Do not replace the real source with the rational `ℚ` application without a scalar correspondence proof.
+
+### Existing literal source owners
+
+| Goal | Reusable exact construction | Actual unfilled evidence |
+|---|---|---|
+| A physical one-step | `YMClayW1NativePhysicalIntegralWeldExact`, `YMClayNativeEffectiveRefinementCenteredSourceExact`, `YMClayE1NativeCenteredRefinementApplicationExact` | Local signed effective-vs-bare normalized residual majorant and summable physical tail, compatible running coupling/mark subtraction |
+| A selected limit | `YMClayE1OriginalDyadicRefinementSourceExact`, `YMClayE1OriginalSUNFiniteCylinderLawsExact`, `YMClayE1D1NativeSelectedCovarianceLimitExact` | Actual continuum limits in physically calibrated scale/volume, projective compatible joint moments and physical nonconstant test family |
+| B finite connected | `YMClayNativeEffectiveRefinementCenteredSourceExact.Joint` | All-sector physical exponential connecting estimate on every required centered dense observable, uniformly in volume/cutoff |
+| B continuum | `YMClayE1D1NativeSelectedCovarianceLimitExact.nativeWordContinuumCovarianceBelowEnvelope`, real CMP116/119 selected gap source | Same physical time/space calibration, positive rate and complete dense core, actual source envelope and transfer/spectral correspondence |
+| H2 OS | `YangMillsClayCMP119DirectPhysicalH2Exact`, `YangMillsClayPinnedCMP119OSReconstructionExact` | Literal `continuumLimit`, `schwingerBelongsToContinuumMeasure`, `acceptedWightmanOrOSAxioms`, locality/covariance/OS4 for the constructed continuum law, Hilbert/semigroup objects |
+| H3 same H | `YangMillsClayCMP119RealSameOSH3Exact` | Actual same selected R281 spectrum for *H2's reconstructed Hamiltonian*, strictly positive vacuum-orthogonal spectral separation |
+| C | `YangMillsClayGoal1CanonicalCSourceRound437Exact` | Actual renormalized curvature/composites, Ward/stress/OPE, controlled physical OPE remainder on same continuum field family |
+| H6 | `YangMillsDirectSourceOSSameSystemH6Exact` | Actual same-family non-Gaussian/interaction witness retained after limits; mass gap alone is not nontriviality |
+| H5 all G | `YangMillsDirectSourceOSCompactSimpleH5Exact` | Actual parameterized physical construction for every compact simple gauge group; SU2 test cases are not general |
+| Quantum coupling | `BalabanYM4SourceNormalizedCouplingRecurrenceExact` and native one-loop Bloch | Strict infinite-volume low-p momentum coefficient and full interacting history-dependent remainder |
+
+Do not create another `Set` closure or witness-as-placeholder. Reuse these consumers and attach the actual source proof.
+
+## 1. P0 A: reverse from a real native Cauchy proof
+
+Let `K_m` be the literal fine Wilson measure integrated over all native spectator fibres; `W_m` the actual bare coarse Wilson measure with the calibrated running coupling, `Z_f,Z_b>0). On an actual original selected support `S_m`, the signed density is
+
+[
+R_m(v)=Z_bK_m(v)-Z_fW_m(v),quad
+R_{m,S_m}(s)=int_{E_m}R_m(s,e)de,quad
+int R_m=0.
+]
+
+For a centered actual transported word `F_m`, `X_m(F)=int R_{m,S_m}(F_m-c_m)`. Existing Agda `iteratedCauchyFromLocalMarginalTail` consumes
+
+[
+int_{S_m}|R_{m,S_m}|,|F_m-c_m|
+le b_m(F) Z_fZ_b,quad
+sup_{nge N}sum_{m=n}^{n+k}b_m(F)	o0.
+]
+
+This is a sufficient quantitative target, not proved by exact Haar reindexing. A signed estimate `|X_m(F)|<=b_m Z_fZ_b` is weaker and would also suffice. Avoid global total variation if local exterior cancellation works. The full remaining source proof is a renormalized effective-action subtraction `-log K_m=eta'_m P_m+V_m+R_m^{RG}` with exact normalized marked source and certified local bounds on `R_m^{RG}`, including exceptional collars, moving observable terms and physical scale. The classical Schur coefficient 1 is NOT the quantum step. The native M=2 finite high-momentum exact quantum sign cannot be substituted for `-log K_m`'s complete interacting history. Use the actual physical support ordering and source provenance, not an abstract bound function chosen after the fact.
+
+The physical UV/IR limit must specify `a_m	o0`, appropriate volume `L_m a_m	oinfty`, actual `\beta_m\), field normalization and simultaneous consistency of all finite marked moments. The dyadic algebraic sides `2,4,8,...` alone do not imply that trajectory.
+
+## 2. P0 B: reverse from a positive physical full-spectrum gap
+
+For two disjoint selected original Wilson supports `X,Y`, the **actual interacting** original bare Wilson joint marginal is `J(x,y)`, with `A(x)=\int J(x,y)dy`, `B(y)=\int J(x,y)dx` and `Z=\int J`. Define
+
+[
+C(x,y)=Z J(x,y)-A(x)B(y),quad
+int_X C(x,y)dx=int_Y C(x,y)dy=0.
+]
+
+The new source-written `Joint.connectedTwoSideCentered` and `Joint.nativeCovarianceCenteredBound` prove the algebraic identity
+
+[
+Z^2\operatorname{Cov}(F,G)
+ =\int C(x,y)(F(x)-c)(G(y)-d)dxdy
+]
+
+and its **weighted absolute bound with both independently chosen centres**. This is strictly more useful than charging `|F||G|`, e.g. for bounded observables take midpoint centres to reduce the cost to one quarter of their oscillation product. This bound remains on the actual source density, not a fictitious independent joint law. Independent centering does not imply exponential decay. For B prove, for the actual time/metric and all required dense Wilson tests, a uniform `A_{FG}e^{-m_{phys}d_{phys}(X,Y)}Z^2` upper bound on that integral (or the weaker signed covariance sufficient for spectral proof), with `m_phys>0` independent of cutoff/volume. The good constrained fibre decays, but the law of total covariance leaves surviving coarse modes; full same-source effective-law clustering must be shown. Existing sparse exceptional-contour suppression bounds only the designated spanning bad events, not every good-field connected cumulant or local exceptional contact term.
+
+Attach the resulting real covariance estimate to `YangMillsClayCMP119RealSelectedGapExact` only after proving `PhysicalSpectrumInterpretation` and the dense-core support, and then use `YangMillsClayCMP119RealSameOSH3Exact` to identify the *same* H2 Hamiltonian. Avoid the rational-to-real implicit promotion and the total-limit carrier which declares all scalar sequences convergent. Actual physical energy translation is not automatically integer lattice time.
+
+## 3. P0 H2 continuum OS and literal local QFT
+
+Finite Wilson reflection-positive Gram tests and their selected limits are necessary but do not alone furnish all Wightman/OS axioms. Pay the actual construction in one family:
+
+1. A calibrated compatible family of original normalized finite lattice gauge-invariant Schwinger functions, with joint mixed moments and support-local spectral/regularity estimates. If reports of light102 reflection positivity are reconciled, reuse its native even-torus OS2 computation. Bond reflection, strict positive transfer and all-domain test closure require separate source checks.
+2. A genuine `\epsilon\)-`N` convergence and nontrivial family limit (not the legacy `BalabanClayT5PhysicalMeasureGramContinuityExact` total sequence-limit), including UV/IR distributional regularity, Euclidean covariance, reflection positivity and locality; construct nonzero field normalization along the same trajectory.
+3. Construct the OS Hilbert quotient by the reflection kernel, establish translations as a positive strongly continuous semigroup, H as its self-adjoint generator, and the full recognized OS/Wightman domain conditions. The existing CMP119 pinned OS constructors consume actual OS proofs and exact source identity, not synthetic positivity sockets. Preserve `C` renormalized local field/OPE and `H6` same-system nontriviality through this quotient.
+4. Confirm all compact-simple `G` rather than silently extrapolating SU(2).
+
+Source registration and actual rigorous estimates are the hard part. A finite gauge theory with positive transfer does NOT automatically have a cutoff- and volume-uniform positive physical mass gap.
+
+## 4. Two useful counterchecks for false terminal promotion
+
+**Finite RP/OS2 is not a uniform mass gap.** Consider two-state reversible transfer matrices `T_n = [[(1+r_n)/2,(1-r_n)/2],[(1-r_n)/2,(1+r_n)/2]]`, `r_n\in(0,1)`, `r_n\to1`. All matrices are symmetric positive semidefinite, stochastic and RP-compatible; their eigenvalues are 1 and `r_n`. The discrete transfer gap is `-\log r_n\to0`. If lattice spacing also shrinks, the physical gap is `(-\log r_n)/a_n`; choosing `r_n=e^{-a_n^2}` makes it `a_n\to0`. Thus neither strict finite RP nor finite positivity supplies a positive uniform physical spectral gap.
+
+**Per-stage gauge/Haar reindexing is not summable refinement.** A sequence of normalized positive measures alternating between two different Gibbs weights satisfies each finite normalization and every reindexing identity, yet its selected local expectation need not converge. The actual `R_{m,S}` estimate and summable tail cannot be replaced with exact change of variables or fixed-volume Laplace.
+
+These are counterexamples to mistaken compiler promotion, not no-go results for YM.
+
+## 5. Current cut source implementation and verification
+
+Updated `YMClayNativeEffectiveRefinementCenteredSourceExact.agda` in the existing `Joint` module: independent marginal zero proof, `leftConnectedWeightedZero`, `rightConnectedWeightedZero`, left/right center removal, `connectedTwoSideCentered`, `nativeCovarianceCenteredBound`. These depend on exactly the previously established original source `joint`, `connectedLeftZero`, `connectedRightZero`, finite Haar Fubini, and ordered scalar ring laws. No new postulates or arbitrary physical rate premises. Both support centers are arbitrary genuine scalars; physical localized estimate still open. Source-written awaiting Agda, not a kernel receipt.
+
+`scripts/check_ym_native_double_centering_20261202.py` independent exact Fraction regression executed locally: 64 seeded positive 3×4 joint measures; 2,048 / 2,048 assertions PASS, including both marginal zero directions, covariance identity, arbitrary independent centers, and centered absolute upper bound. Synthetic finite algebra, not SU(N), OS, or a physical rate.
+
+The missing proof obligations should stay one coarse P0 completion cut, not hundreds of extra terminal records. Any claimed solved status needs literal `ClayYangMillsSolution` actually instantiated and kernel-accepted on a real physical construction, with its nontriviality/compact-simple group scope and no hidden total-limit or postulate sources. No such result is presently established.
