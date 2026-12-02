@@ -156,6 +156,37 @@ def regional(cells):
     return dict(lower_J=lo,upper_J=hi,volume_time_m3_s=volume_time,
                 complete_region_certified=False,published_J=[1.24e13,7.3e12])
 
+def paper_heating(cells):
+    # Separate paper Eq. 2 and Eq. 4 reproduction inputs.
+    # Mapped field and neutral/ion thermal model are independent of W4.
+    # Thermal pair rows: n_i [m^-3], m_i [kg], nu_in [s^-1],
+    # T_i [K], m_n [kg], T_n [K]. Sum specified neutral-pair terms.
+    kb=1.380649e-23
+    totals={"joule_J":0., "friction_J":0.}; seen={}
+    for c in cells:
+        if not c.get("field_mapping_receipt") or not c.get("thermal_model_receipt") or not c.get("support_receipt"):
+            raise ValueError("paper reproduction provenance")
+        a,b,V=finite([c["start"],c["end"],c["volume_m3"]])
+        z=seen.setdefault(c["cell_id"],[])
+        if b<=a or V<=0 or any(a<d and e<b for e,d in z): raise ValueError("paper support")
+        z.append((a,b))
+        B=finite(c["B_T"]); E=finite(c["mapped_neutral_E_V_m"])
+        if B.shape!=(3,) or E.shape!=(3,) or np.linalg.norm(B)==0: raise ValueError("paper field")
+        bhat=B/np.linalg.norm(B); perp=E-bhat*(bhat@E)
+        _,_,ped,_,_,_=material(B,c["species"])
+        pairs=finite(c["thermal_pairs"])
+        if pairs.ndim!=2 or pairs.shape[1]!=6 or not len(pairs) or np.any(pairs[:,0]<0) or np.any(pairs[:,1:]<=0):
+            raise ValueError("thermal pair inputs")
+        n,m,nu,ti,mn,tn=pairs.T
+        joule=ped*(perp@perp)
+        friction=3*kb*np.sum(n*m*nu*(ti-tn)/mn)
+        totals["joule_J"]+=float(V*(b-a)*joule)
+        totals["friction_J"]+=float(V*(b-a)*friction)
+    if not seen: raise ValueError("empty paper support")
+    totals.update(published_joule_J=1.24e13,published_friction_J=7.3e12,
+                  full_region_certified=False,physical_admission=False)
+    return totals
+
 # W6. Exact overlap averages of explicitly supported vector samples;
 # no scalar OMNI proxy, gaps, interpolated phase or hidden independent samples.
 def aligned(windows,samples,trace):
@@ -263,6 +294,7 @@ def compare(case):
     return dict(baseline=base,candidate=candidate,
                 incremental_diagnostic_J=candidate["net_diagnostic_J"]-base["net_diagnostic_J"],
                 calibrated_rows=cal,regional_heating=region,
+                paper_reproduction=paper_heating(case["paper_cells"]) if "paper_cells" in case else None,
                 source_covariance=source["covariance"],source_ids=source["sources"],
                 decision="INDETERMINATE",physical_admission=False)
 
@@ -324,6 +356,12 @@ def selftest():
              B=np.array([[1.],[0.],[0.]]),T=np.zeros((1,1)),L=np.eye(1),K=np.eye(1),
              e=np.zeros(3),b=np.zeros(1),z=np.zeros(1),useful_fraction=.8,
              external_cost_J=dict(pump=0,maintenance=0,restoration=0,other=0))
+    paper=paper_heating([dict(cell_id="a",start=0,end=1,volume_m3=1,
+            field_mapping_receipt="synthetic",thermal_model_receipt="synthetic",support_receipt="synthetic",
+            B_T=[0,0,5e-5],mapped_neutral_E_V_m=[1,0,0],species=species,
+            thermal_pairs=[[1e11,16*1.66053906660e-27,20,1000,16*1.66053906660e-27,900]])])
+    assert np.isclose(paper["friction_J"],3*1.380649e-23*1e11*20*100,rtol=1e-12,atol=0); checks+=1
+    assert paper["joule_J"]>0 and not paper["full_region_certified"]; checks+=1
     t=cycle(arm,np.array([[1.,0,0],[1.,0,0]]),np.array([.1,.1]))
     assert abs(t["residual"])<1e-9 and t["receiver"]>0; checks+=1
     assert np.isclose(t["net_diagnostic_J"],.8*t["receiver"]); checks+=1
