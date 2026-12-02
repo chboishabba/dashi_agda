@@ -79,7 +79,7 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
   for(const auto& e:plan.nodes)if(e.level)paper9_receipt::writeFactor(*canonical,e.factor);
   need(bool(*canonical));
  }
- std::cout<<"RESIDENT_TREE interval="<<a<<":"<<b<<" levels="<<plan.levels.size()<<" valuation_submissions="<<valuationSubmissions<<" released_children="<<releasedChildren<<" trace_sha="<<sha(got.str())<<" policy="<<(admission==GPUAdmission::exhaustive?"exhaustive":"independent_replay_pending")<<"\n"<<std::flush;
+ std::cout<<"RESIDENT_TREE interval="<<a<<":"<<b<<" levels="<<plan.levels.size()<<" valuation_submissions="<<valuationSubmissions<<" released_children="<<releasedChildren<<" trace_sha="<<sha(got.str())<<(admission==GPUAdmission::exhaustive?" exact=1 policy=exhaustive":" policy=independent_replay_pending")<<"\n"<<std::flush;
  return node;
 }
 // Same literal native receipt and one-floor endpoint as original GMP.

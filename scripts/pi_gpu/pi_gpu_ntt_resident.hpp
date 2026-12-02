@@ -13,6 +13,8 @@ struct ResidentNTT {
  Pool gpu;
  U cap;
  GPUAdmission admission=GPUAdmission::exhaustive;
+ bool deviceCRT=false;
+ size_t deviceCRTProducts=0;
  size_t products=0,transforms=0,dispatches=0,storageBytes=0,chunks=0;
  double atlasSetupMs=0,encodeMs=0,transferSubmitMs=0,crtMs=0;
  explicit ResidentNTT(Host& h,U capacity,const std::array<const char*,3>& spv):gpu(h),cap(capacity){
@@ -27,8 +29,8 @@ struct ResidentNTT {
   gpu.buffer(Pool::Upload,size_t(4)*cap,true);gpu.buffer(Pool::Download,size_t(2)*cap,true);
   for(auto& b:gpu.b)storageBytes+=b.bytes;
   auto d=h.device;
-  VkDescriptorPoolSize ps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,8};
-  VkDescriptorPoolCreateInfo dp{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};dp.maxSets=5;dp.poolSizeCount=1;dp.pPoolSizes=&ps;
+  VkDescriptorPoolSize ps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,32};
+  VkDescriptorPoolCreateInfo dp{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};dp.maxSets=12;dp.poolSizeCount=1;dp.pPoolSizes=&ps;
   vkcheck(vkCreateDescriptorPool(d,&dp,nullptr,&gpu.pool),"NTT descriptor pool");
   gpu.pipeline(0,spv[0],{Pool::A},2);
   gpu.pipeline(1,spv[0],{Pool::Boperand},2);
@@ -40,6 +42,41 @@ struct ResidentNTT {
   VkCommandBufferAllocateInfo ca{VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO};ca.commandPool=gpu.commands;ca.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY;ca.commandBufferCount=1;
   vkcheck(vkAllocateCommandBuffers(d,&ca,&gpu.cb),"NTT command buffer");
   VkFenceCreateInfo fi{VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};vkcheck(vkCreateFence(d,&fi,nullptr,&gpu.fence),"NTT fence");installAtlas();
+ }
+ // Optional device-side CRT reuses the existing three-state carry chain.
+ // No extra buffers or pipelines for the original residue referee.
+ void enableDeviceCRT(const std::array<const char*,5>& spv){
+  need(!deviceCRT);const auto& lim=gpu.h.props.limits;
+  need(lim.maxPushConstantsSize>=24&&lim.maxPerStageDescriptorStorageBuffers>=3&&lim.maxDescriptorSetStorageBuffers>=3&&lim.maxComputeWorkGroupCount[0]>=(cap/2+65)/64);
+  gpu.buffer(Pool::Spare,cap);gpu.buffer(Pool::Coeff,size_t(4)*(cap/2));
+  gpu.buffer(Pool::Init,size_t(4)*(cap/2+2));gpu.buffer(Pool::Local,size_t(4)*(cap/2+2));
+  gpu.buffer(Pool::Result,cap/2+3);gpu.buffer(Pool::Status,1);
+  gpu.pipeline(5,spv[0],{Pool::Spare,Pool::A,Pool::Coeff},6);
+  gpu.pipeline(6,spv[1],{Pool::Coeff,Pool::Status},1);
+  gpu.pipeline(7,spv[2],{Pool::Coeff,Pool::Init},1);
+  gpu.pipeline(8,spv[3],{Pool::Init,Pool::Local},2);
+  gpu.pipeline(9,spv[3],{Pool::Local,Pool::Init},2);
+  gpu.pipeline(10,spv[4],{Pool::Init,Pool::Result},1);
+  gpu.pipeline(11,spv[4],{Pool::Local,Pool::Result},1);
+  storageBytes=0;for(auto& b:gpu.b)storageBytes+=b.bytes;
+  deviceCRT=true;
+ }
+ void recordCRT(const paper9_ntt::Shape& s,size_t base){
+  using namespace paper9_ntt;
+  U words=static_cast<U>(s.words),cols=words+2;
+  need(words<=s.n/2&&size_t(words)+4<=size_t(2)*s.n);
+  Montgomery m(p1);U inv=powmod(p0,p1-2,p1);need(mul(p0,inv,p1)==1);
+  vkCmdFillBuffer(gpu.cb,gpu.b[Pool::Status].b,0,4,0);gpu.between();
+  gpu.dispatch(5,{s.n,static_cast<U>(s.coeff),U(s.bound),U(s.bound>>32),m.negativeInverse,m.encode(inv)},(s.n/2+63)/64);++dispatches;
+  gpu.dispatch(6,{s.n/2},(s.n/2+63)/64);++dispatches;
+  gpu.dispatch(7,{words},(cols+63)/64);++dispatches;
+  bool local=false;
+  for(U stride=1;stride<cols;stride*=2){
+   gpu.dispatch(local?9:8,{cols,stride},(cols+63)/64);++dispatches;local=!local;
+  }
+  gpu.dispatch(local?11:10,{cols},(cols+63)/64);++dispatches;
+  gpu.copy(Pool::Result,Pool::Download,0,base,words+3);
+  gpu.copy(Pool::Status,Pool::Download,0,base+words+3,1);gpu.between();
  }
  // Immutable atlas is initialized once, before any product request.
  void installAtlas(){
@@ -78,7 +115,8 @@ struct ResidentNTT {
   }
   // Ordinary inverse length both normalizes and decodes Montgomery words.
   dispatch(4,{n,p,m.negativeInverse,1,powmod(n,p-2,p)},(n+63)/64);
-  gpu.copy(Pool::A,Pool::Download,0,downloadBase,n);gpu.between();
+  if(deviceCRT){if(p==p0){gpu.copy(Pool::A,Pool::Spare,0,0,n);gpu.between();}}
+  else{gpu.copy(Pool::A,Pool::Download,0,downloadBase,n);gpu.between();}
   transforms+=3;
  }
  std::vector<Words> run(const std::vector<Operand>& in){
@@ -115,8 +153,10 @@ struct ResidentNTT {
    VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};bi.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
    vkcheck(vkBeginCommandBuffer(gpu.cb,&bi),"NTT chunk begin");
    gpu.barrier(VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT);
-   for(const auto& slot:chunk)for(U lane=0;lane<2;++lane)
-    recordLane(slot.n,lane?p1:p0,4*slot.offset+2*lane*slot.n,2*slot.offset+lane*slot.n);
+   for(const auto& slot:chunk){
+    for(U lane=0;lane<2;++lane)recordLane(slot.n,lane?p1:p0,4*slot.offset+2*lane*slot.n,2*slot.offset+lane*slot.n);
+    if(deviceCRT)recordCRT(shapes[slot.index],2*slot.offset);
+   }
    gpu.barrier(VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT);
    vkcheck(vkEndCommandBuffer(gpu.cb),"NTT chunk end");
    VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};si.commandBufferCount=1;si.pCommandBuffers=&gpu.cb;
@@ -127,6 +167,15 @@ struct ResidentNTT {
    transferSubmitMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
    for(const auto& slot:chunk){
     const auto& x=in[slot.index];const auto& sh=shapes[slot.index];size_t base=2*slot.offset;
+    if(deviceCRT){
+     need(download[base+sh.words]==0&&download[base+sh.words+1]==0&&download[base+sh.words+2]==0&&download[base+sh.words+3]==0);
+     Words w(download.begin()+base,download.begin()+base+sh.words);
+     if(admission==GPUAdmission::exhaustive){
+      need(w==paper9_ntt::product(x.first,x.second));
+      need(readWords(w.data(),w.size())==readWords(x.first.data(),x.first.size())*readWords(x.second.data(),x.second.size()));
+     }
+     out.push_back(std::move(w));++products;++deviceCRTProducts;continue;
+    }
     Words a(download.begin()+base,download.begin()+base+slot.n);
     Words b(download.begin()+base+slot.n,download.begin()+base+2*slot.n);
     start=std::chrono::steady_clock::now();auto w=reconstruct(sh,a,b);

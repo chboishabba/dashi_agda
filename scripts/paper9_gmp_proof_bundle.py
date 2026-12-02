@@ -31,8 +31,8 @@ MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
          "stable_forest_peeled":"--compact-trace-stable-forest-peeled"}
 
 GPU_FOREST_MODES = {"gpu_ntt_forest":"--compact-trace-gpu-ntt-forest","gpu_schoolbook_forest":"--compact-trace-gpu-schoolbook-forest"}
-GPU_MODES = {"gpu_ntt":"--compact-trace-gpu-ntt","gpu_schoolbook":"--compact-trace-gpu-schoolbook",**GPU_FOREST_MODES}
-GPU_REPLAY_MODES = {"gpu_ntt_replay":"--compact-trace-gpu-ntt-replay", "gpu_schoolbook_replay":"--compact-trace-gpu-schoolbook-replay"}
+GPU_MODES = {"gpu_ntt_device":"--compact-trace-gpu-ntt-device","gpu_ntt":"--compact-trace-gpu-ntt","gpu_schoolbook":"--compact-trace-gpu-schoolbook",**GPU_FOREST_MODES}
+GPU_REPLAY_MODES = {"gpu_ntt_device_replay":"--compact-trace-gpu-ntt-device-replay","gpu_ntt_replay":"--compact-trace-gpu-ntt-replay", "gpu_schoolbook_replay":"--compact-trace-gpu-schoolbook-replay"}
 ALL_MODES = {**MODES, **GPU_MODES, **GPU_REPLAY_MODES}
 
 def digest(path):
