@@ -119,7 +119,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "EXACT_FORCED_CONSTRAINTS_AND_FINITE_ORIGINAL_REPLAY",
-      "w32_geometry_first_next": "Invert static exterior and interior geometry, impose DEC, wall traction, actual material and stability."
+      "w32_geometry_first_next": "Invert static exterior and interior geometry, impose DEC, wall traction, actual material and stability.",
+      "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -164,7 +165,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "DISTINCT_FIXED_ACTION_NAMBU_LOCAL_ANALYTIC_MOVING_BRANCH",
-      "w32_geometry_first_next": "Kottler inverse plus complete localized finite-thickness moving source, exterior and stability."
+      "w32_geometry_first_next": "Kottler inverse plus complete localized finite-thickness moving source, exterior and stability.",
+      "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid"
     },
     {
       "lane": "H_lift",
@@ -224,7 +226,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "ORIGINAL_HISTORY_WRITTEN_SUBSIDIARY_IDENTITY",
-      "w32_geometry_first_next": "Original initial-tide inverse; normalize physical 5D energy, causal and finite-time receiver."
+      "w32_geometry_first_next": "Original initial-tide inverse; normalize physical 5D energy, causal and finite-time receiver.",
+      "w33": "Conditional original KK ADM normalization established; physical creation, finite duration, action/stabilization and calibration unpaid"
     },
     {
       "lane": "G4_Einstein_RMHD",
@@ -239,7 +242,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "ORIGINAL_HISTORY_WRITTEN_MAXWELL_ACTION_DONOR",
-      "w32_geometry_first_next": "Actual constrained RMHD source and dynamic mean-metric, boundary, work and receiver."
+      "w32_geometry_first_next": "Actual constrained RMHD source and dynamic mean-metric, boundary, work and receiver.",
+      "w33": "Actual initial positive active increment and physical CMC scale, ensemble-sensitive mean source; actual pumped metric unpaid"
     }
   ],
   "priority": "P0 geometry-first cross-family reverse and physical energy/source compatibility; fine F8 P1 unless coarse decision requires",
@@ -852,6 +856,53 @@
       "transverse_s_2": 9.80665,
       "axial_s_2": -3.77178846153846,
       "physical_energy_known": false
+    },
+    "physical_paid": false
+  },
+  "w33": {
+    "proof": "Docs/proofs/EngineeredGravityCrossFamilyEnergyNormalization20261202.md",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_cross_family_energy.py",
+      "blob": "73813474dbed7966534ef506ed7c2b10a4d41471",
+      "sha256": "6b5b7f8b05716c89850ee2137a4ce20e8f06065055bede3817945442f8c24ab3",
+      "exit_code": 0
+    },
+    "G3": {
+      "scope": "CIRCLE_INVARIANT_EH_INITIAL_ADM_NOT_WORK_OR_DURATION",
+      "target_transverse_s_2": 9.80665,
+      "length_m": [
+        1,
+        10,
+        100
+      ],
+      "ADM_J_leading": [
+        4.487716499436003e+26,
+        4.487716499436003e+29,
+        4.487716499436003e+32
+      ]
+    },
+    "junction": {
+      "scope": "AF_STANDARD_ORIENTATION_DE_SITTER_INTERIOR_DEC_RADIAL",
+      "stable_grid_rows": 26,
+      "example": {
+        "m": 0.3,
+        "k": 0.2,
+        "eta": 1,
+        "Vpp": 8.01040764008566
+      },
+      "negative_exterior_mass_requires_negative_sigma": true
+    },
+    "G4": {
+      "scope": "ORIGINAL_INITIAL_SOURCE_AND_CONDITIONAL_LOCAL_MEAN_NOT_PUMPED_METRIC",
+      "central_scale_m": [
+        270770.1129768808,
+        270778.7776551561
+      ],
+      "background_Rnn_s_2": [
+        919334.2124166981,
+        919393.050983058
+      ],
+      "pumped_mean_metric_executed": false
     },
     "physical_paid": false
   }
