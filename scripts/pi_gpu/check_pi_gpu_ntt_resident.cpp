@@ -5,11 +5,13 @@
 #include "pi_gpu_ntt_resident.hpp"
 #include "pi_gpu_source_tree.hpp"
 int main(int argc,char** argv){try{
- if(argc!=7){std::cerr<<"usage: ntt valuation reverse butterfly product device maxWords\n";return 2;}
+ if(argc!=7&&argc!=12){std::cerr<<"usage: ntt valuation reverse butterfly product device maxWords [crt refusal init scan emit]\n";return 2;}
  Host h(std::stoul(argv[5]));auto maxWords=std::stoul(argv[6]);need(maxWords>=1&&maxWords<=paper9_ntt::maxN/4);
  U cap=4;while(cap<4*maxWords)cap*=2;
  std::array<const char*,3> spv{argv[2],argv[3],argv[4]};
- ResidentNTT gpu(h,cap,spv);std::mt19937 rng(369);
+ ResidentNTT gpu(h,cap,spv);
+ if(argc==12)gpu.enableDeviceCRT({argv[7],argv[8],argv[9],argv[10],argv[11]});
+ std::mt19937 rng(369);
  size_t count=0,words=0,joins=0;
  for(size_t n:{size_t(1),size_t(31),size_t(256),size_t(257),size_t(4096),size_t(maxWords)}){
   if(n>maxWords)continue;
@@ -34,12 +36,24 @@ int main(int argc,char** argv){try{
  auto before=gpu.gpu.submissions;bool refused=false;
  try{(void)gpu.run({{{7},{9}},{{},{1}}});}catch(const std::runtime_error&){refused=true;}
  need(refused&&gpu.gpu.submissions==before);auto r=gpu.run({{{7},{9}}});need(r[0][0]==63);
+ if(gpu.deviceCRT){
+  bool bad=false;try{(void)gpu.run({{{7},{9}},{{2},{3}}},true);}catch(const std::runtime_error& e){if(std::string(e.what())!="resident CRT coefficient refusal")throw;bad=true;}
+  need(bad&&gpu.run({{{7},{9}}})[0][0]==63);
+ }
+ // Persistent valuation: compare with the original independent device Job.
+ ResidentValuation v(h,argv[1]);
+ for(U rows:{1u,257u,17u,257u}){
+  Words input(size_t(rows)*4);for(auto& x:input)x=rng()%1024;
+  auto out=v.run(input);auto oracle=Job(h).run(argv[1],{input},input.size(),{rows},(rows+255)/256,1,256);
+  need(out==oracle);
+ }
+ need(v.allocations==2&&v.submissions==4);
  if(maxWords>=256){
   (void)paper9_gpu_tree::run(h,gpu,argv[1],3,19,joins);
   for(unsigned d:{32u,128u,512u})paper9_gpu_tree::certifyDigits(h,gpu,argv[1],d,joins);
  }
  std::cout<<"NTT_DEVICE_PASS products="<<count<<" words="<<words<<" joins="<<joins<<" submissions="<<gpu.gpu.submissions
- <<" chunks="<<gpu.chunks<<" transforms="<<gpu.transforms<<" dispatches="<<gpu.dispatches<<" allocated_payload="<<gpu.storageBytes
+ <<" device_crt="<<gpu.deviceCRT<<" device_crt_products="<<gpu.deviceCRTProducts<<" valuation_pool_allocations="<<v.allocations<<" chunks="<<gpu.chunks<<" transforms="<<gpu.transforms<<" dispatches="<<gpu.dispatches<<" allocated_payload="<<gpu.storageBytes
  <<" atlas_setup_ms="<<gpu.atlasSetupMs<<" encode_ms="<<gpu.encodeMs<<" transfer_submit_ms="<<gpu.transferSubmitMs<<" crt_ms="<<gpu.crtMs<<" refusal=1 recovery=1\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

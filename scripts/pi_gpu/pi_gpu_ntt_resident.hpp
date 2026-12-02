@@ -61,13 +61,14 @@ struct ResidentNTT {
   storageBytes=0;for(auto& b:gpu.b)storageBytes+=b.bytes;
   deviceCRT=true;
  }
- void recordCRT(const paper9_ntt::Shape& s,size_t base){
+ void recordCRT(const paper9_ntt::Shape& s,size_t base,bool injectRefusal=false){
   using namespace paper9_ntt;
   U words=static_cast<U>(s.words),cols=words+2;
   need(words<=s.n/2&&size_t(words)+4<=size_t(2)*s.n);
   Montgomery m(p1);U inv=powmod(p0,p1-2,p1);need(mul(p0,inv,p1)==1);
   vkCmdFillBuffer(gpu.cb,gpu.b[Pool::Status].b,0,4,0);gpu.between();
   gpu.dispatch(5,{s.n,static_cast<U>(s.coeff),U(s.bound),U(s.bound>>32),m.negativeInverse,m.encode(inv)},(s.n/2+63)/64);++dispatches;
+  if(injectRefusal){vkCmdFillBuffer(gpu.cb,gpu.b[Pool::Coeff].b,12,4,8);gpu.between();}
   gpu.dispatch(6,{s.n/2},(s.n/2+63)/64);++dispatches;
   gpu.dispatch(7,{words},(cols+63)/64);++dispatches;
   bool local=false;
@@ -119,9 +120,9 @@ struct ResidentNTT {
   else{gpu.copy(Pool::A,Pool::Download,0,downloadBase,n);gpu.between();}
   transforms+=3;
  }
- std::vector<Words> run(const std::vector<Operand>& in){
+ std::vector<Words> run(const std::vector<Operand>& in,bool injectRefusal=false){
   using namespace paper9_ntt;
-  need(!in.empty()&&in.size()<=batchCap);
+  need(!in.empty()&&in.size()<=batchCap&&(!injectRefusal||deviceCRT));
   std::vector<Shape> shapes;for(const auto& x:in)shapes.push_back(shape(x.first,x.second));
   auto schedule=packShapes(shapes,cap);
   std::vector<Words> out;out.reserve(in.size());
@@ -155,7 +156,7 @@ struct ResidentNTT {
    gpu.barrier(VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT);
    for(const auto& slot:chunk){
     for(U lane=0;lane<2;++lane)recordLane(slot.n,lane?p1:p0,4*slot.offset+2*lane*slot.n,2*slot.offset+lane*slot.n);
-    if(deviceCRT)recordCRT(shapes[slot.index],2*slot.offset);
+    if(deviceCRT)recordCRT(shapes[slot.index],2*slot.offset,injectRefusal&&slot.index+1==in.size());
    }
    gpu.barrier(VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT);
    vkcheck(vkEndCommandBuffer(gpu.cb),"NTT chunk end");
@@ -168,7 +169,8 @@ struct ResidentNTT {
    for(const auto& slot:chunk){
     const auto& x=in[slot.index];const auto& sh=shapes[slot.index];size_t base=2*slot.offset;
     if(deviceCRT){
-     need(download[base+sh.words]==0&&download[base+sh.words+1]==0&&download[base+sh.words+2]==0&&download[base+sh.words+3]==0);
+     if(download[base+sh.words+3])throw std::runtime_error("resident CRT coefficient refusal");
+     need(download[base+sh.words]==0&&download[base+sh.words+1]==0&&download[base+sh.words+2]==0);
      Words w(download.begin()+base,download.begin()+base+sh.words);
      if(admission==GPUAdmission::exhaustive){
       need(w==paper9_ntt::product(x.first,x.second));

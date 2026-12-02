@@ -36,7 +36,7 @@ static void produceForest(Host& h,Backend& gpu,const char* valuation,unsigned cu
 }
 int main(int argc,char** argv){try{
  const bool session=argc>=5&&(std::string(argv[1])=="--session-gpu-ntt-forest"||std::string(argv[1])=="--session-gpu-schoolbook-forest");
- if(!session&&argc!=5){std::cerr<<"usage: gpu_candidate digits receipt trace --compact-trace-gpu-ntt|--compact-trace-gpu-schoolbook|--compact-trace-gpu-ntt-forest|--compact-trace-gpu-schoolbook-forest; --session-gpu-{ntt,schoolbook}-forest NEW_DIRECTORY RETAINED_BYTES digits...\n";return 2;}
+ if(!session&&argc!=5){std::cerr<<"usage: gpu_candidate digits receipt trace --compact-trace-gpu-ntt|--compact-trace-gpu-schoolbook|--compact-trace-gpu-ntt-forest|--compact-trace-gpu-schoolbook-forest|--compact-trace-gpu-ntt-device|--compact-trace-gpu-ntt-replay|--compact-trace-gpu-schoolbook-replay|--compact-trace-gpu-ntt-device-replay; --session-gpu-{ntt,schoolbook}-forest NEW_DIRECTORY RETAINED_BYTES digits...\n";return 2;}
  const char* cutoff=std::getenv("PAPER9_GPU_MAX_CUTOFF");
  unsigned cutoffCap=cutoff?gpuNumber(cutoff,1u<<20):256;
  need(cutoffCap>=2);
