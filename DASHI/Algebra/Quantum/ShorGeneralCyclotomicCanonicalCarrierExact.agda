@@ -100,3 +100,31 @@ module ReducedMonic (ps : Poly) where
   mulExact : ∀ a b → Arithmetic.mulP p (coefficients a) (coefficients b)
     ≡ just (coefficients (mulR a b))
   mulExact a b = reduceExact (mul (coefficients a) (coefficients b))
+
+
+  -- A canonical small representative is a fixed point of the literal
+  -- original reduction, not just an abstract remainder class.
+  loopSmall : ∀ fuel r → length r < length p →
+    divideLoop fuel p [] r ≡ just (division [] r)
+  loopSmall fuel [] small = refl
+  loopSmall fuel r@(a ∷ as) small with length r <? length p
+  ... | yes _ = refl
+  ... | no neq = ⊥-elim (neq small)
+
+  remainderFixed : ∀ v →
+    remainder p (coefficients v) ≡ just (coefficients v)
+  remainderFixed v rewrite D.trimMonic with RP._≟_ 1ℚ 1ℚ
+  ... | no neq = ⊥-elim (neq refl)
+  ... | yes _ rewrite canonical v |
+      loopSmall (suc (length (coefficients v))) (coefficients v) (bounded v) = refl
+
+  justInjective : ∀ {x y : Poly} → just x ≡ just y → x ≡ y
+  justInjective refl = refl
+
+  reduceFixed : ∀ v → reduce (coefficients v) ≈ v
+  reduceFixed v = justInjective
+    (trans (sym (reduceExact (coefficients v))) (remainderFixed v))
+
+  reduceIdempotent : ∀ xs →
+    reduce (coefficients (reduce xs)) ≈ reduce xs
+  reduceIdempotent xs = reduceFixed (reduce xs)
