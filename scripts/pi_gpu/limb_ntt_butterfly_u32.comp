@@ -1,0 +1,22 @@
+#version 450
+// Classical radix-2 DIT butterfly, one exclusive pair per invocation.
+// Host validates prime/root, power-of-two N, half-stage h, Montgomery
+// inverse and twiddle table; initial bit reversal and inverse scaling
+// remain explicit separate stages. No shaderInt64.
+layout(local_size_x=64) in;
+layout(std430,set=0,binding=0) buffer Data { uint a[]; };
+layout(std430,set=0,binding=1) readonly buffer Twiddle { uint w[]; };
+layout(push_constant) uniform PC { uint n; uint halfStage; uint p; uint negativeInverse; } pc;
+uint mont(uint x,uint y){
+ uint hi,lo,qhi,qlo,c;
+ umulExtended(x,y,hi,lo);uint q=lo*pc.negativeInverse;
+ umulExtended(q,pc.p,qhi,qlo);uint zero=uaddCarry(lo,qlo,c);
+ uint t=hi+qhi+c;return t>=pc.p?t-pc.p:t;
+}
+void main(){
+ uint i=gl_GlobalInvocationID.x;if(i>=pc.n/2u)return;
+ uint j=i%pc.halfStage,k=(i/pc.halfStage)*(2u*pc.halfStage)+j;
+ uint x=a[k],y=mont(a[k+pc.halfStage],w[j]),s=x+y;
+ a[k]=s>=pc.p?s-pc.p:s;
+ a[k+pc.halfStage]=x>=y?x-y:x+pc.p-y;
+}
