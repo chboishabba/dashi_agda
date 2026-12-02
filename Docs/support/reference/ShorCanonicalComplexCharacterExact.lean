@@ -2,6 +2,7 @@ import MathlibUpstream.Analysis.DFT
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Data.Complex.BigOperators
 import Mathlib.NumberTheory.Cyclotomic.Basic
+import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.Probability.ProbabilityMassFunction.Constructions
 import Mathlib.Data.ENNReal.BigOperators
 
@@ -306,6 +307,80 @@ theorem physicalNormZero (N : ℕ+) (x : normalizedField N) :
 #print axioms fieldNormalization
 #print axioms physicalNormZero
 end ArbitraryOrder
+
+
+
+-- Canonical polynomial representatives of the arbitrary-order base,
+-- before adjoining the actual positive normalization. Reuse the
+-- pinned Mathlib irreducibility and monic remainder implementation.
+section QuotientBase
+open Polynomial
+noncomputable abbrev cyclo (N : ℕ+) : ℚ[X] := cyclotomic (N : ℕ) ℚ
+abbrev CycloBase (N : ℕ+) := AdjoinRoot (cyclo N)
+
+local instance cycloIrreducible (N : ℕ+) : Fact (Irreducible (cyclo N)) :=
+  ⟨Polynomial.cyclotomic.irreducible_rat (Nat.pos_of_ne_zero N.ne_zero)⟩
+
+theorem cycloRootEval (N : ℕ+) :
+    (cyclo N).eval₂ (algebraMap ℚ ℂ) (root N) = 0 := by
+  rw [← Polynomial.eval_map, cyclo, Polynomial.map_cyclotomic]
+  exact (rootPrimitive N).isRoot_cyclotomic (Nat.pos_of_ne_zero N.ne_zero)
+
+noncomputable def evalBase (N : ℕ+) : CycloBase N →+* ℂ :=
+  AdjoinRoot.lift (algebraMap ℚ ℂ) (root N) (cycloRootEval N)
+
+theorem evalBase_injective (N : ℕ+) : Function.Injective (evalBase N) :=
+  (evalBase N).injective
+
+theorem evalBase_root (N : ℕ+) :
+    evalBase N (AdjoinRoot.root (cyclo N)) = root N :=
+  AdjoinRoot.lift_root _
+
+theorem basePrimitive (N : ℕ+) :
+    IsPrimitiveRoot (AdjoinRoot.root (cyclo N)) (N : ℕ) := by
+  apply IsPrimitiveRoot.of_map_of_injective (f := evalBase N) _ (evalBase_injective N)
+  rw [evalBase_root]
+  exact rootPrimitive N
+
+noncomputable def representative (N : ℕ+) (x : CycloBase N) : ℚ[X] :=
+  AdjoinRoot.modByMonicHom (Polynomial.cyclotomic.monic (N : ℕ) ℚ) x
+
+theorem representative_roundtrip (N : ℕ+) (x : CycloBase N) :
+    AdjoinRoot.mk (cyclo N) (representative N x) = x :=
+  AdjoinRoot.mk_leftInverse (Polynomial.cyclotomic.monic (N : ℕ) ℚ) x
+
+theorem representative_eq_iff (N : ℕ+) (x y : CycloBase N) :
+    representative N x = representative N y ↔ x = y := by
+  constructor
+  · intro h
+    simpa only [representative_roundtrip] using congrArg (AdjoinRoot.mk (cyclo N)) h
+  · exact congrArg (representative N)
+
+theorem representative_mul (N : ℕ+) (x y : CycloBase N) :
+    representative N (x * y) =
+      (representative N x * representative N y) %ₘ cyclo N := by
+  have h : x * y = AdjoinRoot.mk (cyclo N) (representative N x * representative N y) := by
+    rw [map_mul, representative_roundtrip, representative_roundtrip]
+  rw [h]
+  exact AdjoinRoot.modByMonicHom_mk (Polynomial.cyclotomic.monic (N : ℕ) ℚ) _
+
+theorem representative_add (N : ℕ+) (x y : CycloBase N) :
+    representative N (x + y) =
+      (representative N x + representative N y) %ₘ cyclo N := by
+  have h : x + y = AdjoinRoot.mk (cyclo N) (representative N x + representative N y) := by
+    rw [map_add, representative_roundtrip, representative_roundtrip]
+  rw [h]
+  exact AdjoinRoot.modByMonicHom_mk (Polynomial.cyclotomic.monic (N : ℕ) ℚ) _
+
+theorem evalRepresentative (N : ℕ+) (x : CycloBase N) :
+    (representative N x).eval₂ (algebraMap ℚ ℂ) (root N) = evalBase N x := by
+  rw [← AdjoinRoot.lift_mk (cycloRootEval N), representative_roundtrip]
+  rfl
+
+#print axioms evalBase_injective
+#print axioms representative_mul
+#print axioms basePrimitive
+end QuotientBase
 
 section StochasticLaw
 variable {Target : Type*} [Fintype Target]
