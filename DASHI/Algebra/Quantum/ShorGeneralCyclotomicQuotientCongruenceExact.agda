@@ -131,3 +131,132 @@ module Quotient (ps : Poly) where
       C._≈_ (C.reduce a) (C.reduce b)
     reduceCongruent {a} {b} h = unique (C.reduce a) (C.reduce b)
       (trans~ (sym~ (reduction a)) (trans~ h (reduction b)))
+
+
+  -- A single expression interpreter pays all finite ring equations
+  -- at the witnessed relation level, including nested reductions.
+  -- Atoms retain their original canonical representatives.
+  data Expr : Set where
+    atom : C.Reduced → Expr
+    zeroE oneE : Expr
+    addE mulE : Expr → Expr → Expr
+    negE : Expr → Expr
+
+  raw : Expr → Poly
+  raw (atom a) = C.coefficients a
+  raw zeroE = []
+  raw oneE = 1ℚ ∷ []
+  raw (addE a b) = add (raw a) (raw b)
+  raw (mulE a b) = mul (raw a) (raw b)
+  raw (negE a) = neg (raw a)
+
+  run : Expr → C.Reduced
+  run (atom a) = a
+  run zeroE = C.zeroR
+  run oneE = C.oneR
+  run (addE a b) = C.addR (run a) (run b)
+  run (mulE a b) = C.mulR (run a) (run b)
+  run (negE a) = C.reduce (neg (C.coefficients (run a)))
+
+  negRing : ∀ b p q → negR 1ℚ ⊗ (b ⊕ p ⊗ q) ≡
+    negR 1ℚ ⊗ b ⊕ p ⊗ (negR 1ℚ ⊗ q)
+  negRing b p q = solve (b ∷ p ∷ q ∷ [])
+
+  neg~ : ∀ {a b} → a ~ b → neg a ~ neg b
+  neg~ {a} {b} (q , h) = neg q , λ x →
+    trans (evalScale x (negR 1ℚ) a)
+      (trans (cong (negR 1ℚ ⊗_) (h x))
+        (trans (negRing (eval x b) (eval x p) (eval x q))
+          (cong₂ _⊕_ (sym (evalScale x (negR 1ℚ) b))
+            (cong (eval x p ⊗_) (sym (evalScale x (negR 1ℚ) q))))))
+
+  rawRun : ∀ e → raw e ~ C.coefficients (run e)
+  rawRun (atom a) = refl~ (C.coefficients a)
+  rawRun zeroE = reduction []
+  rawRun oneE = reduction (1ℚ ∷ [])
+  rawRun (addE a b) = trans~ (add~ (rawRun a) (rawRun b))
+    (reduction (add (C.coefficients (run a)) (C.coefficients (run b))))
+  rawRun (mulE a b) = trans~ (mul~ (rawRun a) (rawRun b))
+    (reduction (mul (C.coefficients (run a)) (C.coefficients (run b))))
+  rawRun (negE a) = trans~ (neg~ (rawRun a))
+    (reduction (neg (C.coefficients (run a))))
+
+  equationalTransfer : ∀ a b →
+    (∀ x → eval x (raw a) ≡ eval x (raw b)) → run a ≋ run b
+  equationalTransfer a b h = trans~ (sym~ (rawRun a))
+    (trans~ (fromEvaluation (raw a) (raw b) h) (rawRun b))
+
+  addAssoc : ∀ a b c →
+    C.addR (C.addR a b) c ≋ C.addR a (C.addR b c)
+  addAssoc a b c = equationalTransfer
+    (addE (addE (atom a) (atom b)) (atom c))
+    (addE (atom a) (addE (atom b) (atom c))) proof
+    where
+      proof : ∀ x → eval x (add (add (C.coefficients a) (C.coefficients b)) (C.coefficients c))
+        ≡ eval x (add (C.coefficients a) (add (C.coefficients b) (C.coefficients c)))
+      proof x rewrite evalAdd x (add (C.coefficients a) (C.coefficients b)) (C.coefficients c)
+                    | evalAdd x (C.coefficients a) (C.coefficients b)
+                    | evalAdd x (C.coefficients a) (add (C.coefficients b) (C.coefficients c))
+                    | evalAdd x (C.coefficients b) (C.coefficients c) =
+        RP.+-assoc (eval x (C.coefficients a)) (eval x (C.coefficients b)) (eval x (C.coefficients c))
+
+  mulAssoc : ∀ a b c →
+    C.mulR (C.mulR a b) c ≋ C.mulR a (C.mulR b c)
+  mulAssoc a b c = equationalTransfer
+    (mulE (mulE (atom a) (atom b)) (atom c))
+    (mulE (atom a) (mulE (atom b) (atom c))) proof
+    where
+      proof : ∀ x → eval x (mul (mul (C.coefficients a) (C.coefficients b)) (C.coefficients c))
+        ≡ eval x (mul (C.coefficients a) (mul (C.coefficients b) (C.coefficients c)))
+      proof x rewrite evalMul x (mul (C.coefficients a) (C.coefficients b)) (C.coefficients c)
+                    | evalMul x (C.coefficients a) (C.coefficients b)
+                    | evalMul x (C.coefficients a) (mul (C.coefficients b) (C.coefficients c))
+                    | evalMul x (C.coefficients b) (C.coefficients c) =
+        RP.*-assoc (eval x (C.coefficients a)) (eval x (C.coefficients b)) (eval x (C.coefficients c))
+
+  addComm : ∀ a b → C.addR a b ≋ C.addR b a
+  addComm a b = equationalTransfer (addE (atom a) (atom b)) (addE (atom b) (atom a))
+    (λ x → trans (evalAdd x (C.coefficients a) (C.coefficients b))
+      (trans (RP.+-comm (eval x (C.coefficients a)) (eval x (C.coefficients b)))
+        (sym (evalAdd x (C.coefficients b) (C.coefficients a)))))
+
+  mulComm : ∀ a b → C.mulR a b ≋ C.mulR b a
+  mulComm a b = equationalTransfer (mulE (atom a) (atom b)) (mulE (atom b) (atom a))
+    (λ x → trans (evalMul x (C.coefficients a) (C.coefficients b))
+      (trans (RP.*-comm (eval x (C.coefficients a)) (eval x (C.coefficients b)))
+        (sym (evalMul x (C.coefficients b) (C.coefficients a)))))
+
+  distrib : ∀ a b c →
+    C.mulR a (C.addR b c) ≋ C.addR (C.mulR a b) (C.mulR a c)
+  distrib a b c = equationalTransfer
+    (mulE (atom a) (addE (atom b) (atom c)))
+    (addE (mulE (atom a) (atom b)) (mulE (atom a) (atom c))) proof
+    where
+      proof : ∀ x → eval x (mul (C.coefficients a) (add (C.coefficients b) (C.coefficients c)))
+        ≡ eval x (add (mul (C.coefficients a) (C.coefficients b)) (mul (C.coefficients a) (C.coefficients c)))
+      proof x rewrite evalMul x (C.coefficients a) (add (C.coefficients b) (C.coefficients c))
+                    | evalAdd x (C.coefficients b) (C.coefficients c)
+                    | evalAdd x (mul (C.coefficients a) (C.coefficients b)) (mul (C.coefficients a) (C.coefficients c))
+                    | evalMul x (C.coefficients a) (C.coefficients b)
+                    | evalMul x (C.coefficients a) (C.coefficients c) =
+        RP.*-distribˡ-+ (eval x (C.coefficients a)) (eval x (C.coefficients b)) (eval x (C.coefficients c))
+
+  addZero : ∀ a → C.addR a C.zeroR ≋ a
+  addZero a = equationalTransfer (addE (atom a) zeroE) (atom a)
+    (λ x → trans (evalAdd x (C.coefficients a) []) (RP.+-identityʳ (eval x (C.coefficients a))))
+
+  mulOne : ∀ a → C.mulR a C.oneR ≋ a
+  mulOne a = equationalTransfer (mulE (atom a) oneE) (atom a)
+    (λ x → trans (evalMul x (C.coefficients a) (1ℚ ∷ []))
+      (trans (cong (eval x (C.coefficients a) ⊗_)
+        (trans (cong (_⊕ 0ℚ) (RP.*-identityʳ 1ℚ)) (RP.+-identityʳ 1ℚ)))
+        (RP.*-identityʳ (eval x (C.coefficients a)))))
+
+  inverseAddRing : ∀ a → a ⊕ negR 1ℚ ⊗ a ≡ 0ℚ
+  inverseAddRing a = solve (a ∷ [])
+
+  addInverse : ∀ a → C.addR a (C.reduce (neg (C.coefficients a))) ≋ C.zeroR
+  addInverse a = equationalTransfer (addE (atom a) (negE (atom a))) zeroE
+    (λ x → trans (evalAdd x (C.coefficients a) (neg (C.coefficients a)))
+      (trans (cong (eval x (C.coefficients a) ⊕_) (evalScale x (negR 1ℚ) (C.coefficients a)))
+        (inverseAddRing (eval x (C.coefficients a)))))
