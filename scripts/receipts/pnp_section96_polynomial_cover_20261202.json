@@ -1,10 +1,10 @@
 {
-  "fixtures": 49,
-  "original": 1896,
-  "rankChecks": 196,
-  "zeroChecks": 942,
-  "replays": 82,
-  "refusals": 114,
+  "fixtures": 52,
+  "original": 2232,
+  "rankChecks": 208,
+  "zeroChecks": 1437,
+  "replays": 91,
+  "refusals": 117,
   "controls": [
     {
       "name": "quadratic full affine hull",
@@ -419,8 +419,391 @@
         }
       ],
       "graph": 7
+    },
+    {
+      "name": "high-degree rejection with linear one-sided certificate",
+      "N": 4,
+      "T": 4,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "WITNESS",
+          "rank": 4,
+          "dimension": 5,
+          "word": "1",
+          "degree": 1,
+          "terms": [
+            "1"
+          ]
+        },
+        {
+          "d": 2,
+          "status": "WITNESS",
+          "rank": 7,
+          "dimension": 11,
+          "word": "1",
+          "degree": 1,
+          "terms": [
+            "1"
+          ]
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 7,
+          "dimension": 15,
+          "word": "0",
+          "degree": 0,
+          "terms": [
+            "0",
+            "2",
+            "4",
+            "8",
+            "6",
+            "10",
+            "12",
+            "14"
+          ]
+        }
+      ],
+      "graph": 9
+    },
+    {
+      "name": "high-degree rejection with linear one-sided certificate",
+      "N": 6,
+      "T": 6,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "WITNESS",
+          "rank": 6,
+          "dimension": 7,
+          "word": "1",
+          "degree": 1,
+          "terms": [
+            "1"
+          ]
+        },
+        {
+          "d": 2,
+          "status": "WITNESS",
+          "rank": 16,
+          "dimension": 22,
+          "word": "1",
+          "degree": 1,
+          "terms": [
+            "1"
+          ]
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 26,
+          "dimension": 42,
+          "word": "1",
+          "degree": 1,
+          "terms": [
+            "1"
+          ]
+        }
+      ],
+      "graph": 13
+    },
+    {
+      "name": "high-degree rejection with linear one-sided certificate",
+      "N": 8,
+      "T": 8,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "WITNESS",
+          "rank": 8,
+          "dimension": 9,
+          "word": "1",
+          "degree": 1,
+          "terms": [
+            "1"
+          ]
+        },
+        {
+          "d": 2,
+          "status": "WITNESS",
+          "rank": 29,
+          "dimension": 37,
+          "word": "1",
+          "degree": 1,
+          "terms": [
+            "1"
+          ]
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 64,
+          "dimension": 93,
+          "word": "1",
+          "degree": 1,
+          "terms": [
+            "1"
+          ]
+        }
+      ],
+      "graph": 17
     }
   ],
+  "reachablePlateau": {
+    "F": [
+      [
+        -2,
+        -7,
+        5
+      ],
+      [
+        4,
+        3,
+        -2
+      ],
+      [
+        4,
+        3,
+        -5
+      ],
+      [
+        3,
+        -4,
+        -5
+      ],
+      [
+        -6,
+        3,
+        -7
+      ],
+      [
+        -1,
+        5,
+        4
+      ],
+      [
+        -1,
+        4,
+        -6
+      ],
+      [
+        -8,
+        6,
+        1
+      ],
+      [
+        8,
+        -6,
+        -7
+      ],
+      [
+        -8,
+        5,
+        -4
+      ],
+      [
+        -7,
+        2,
+        -3
+      ],
+      [
+        8,
+        3,
+        -4
+      ],
+      [
+        3,
+        4,
+        -1
+      ],
+      [
+        7,
+        -4,
+        6
+      ],
+      [
+        6,
+        -4,
+        -5
+      ],
+      [
+        4,
+        -1,
+        -5
+      ],
+      [
+        3,
+        -7,
+        1
+      ],
+      [
+        7,
+        -8,
+        -3
+      ],
+      [
+        7,
+        -8,
+        -1
+      ],
+      [
+        1,
+        -3,
+        -7
+      ]
+    ],
+    "n": 8,
+    "k": 4,
+    "p": [
+      1,
+      0,
+      1,
+      2,
+      1,
+      1
+    ],
+    "b": [],
+    "models": 20,
+    "history": [
+      {
+        "d": 1,
+        "v": "6",
+        "den": "6561"
+      },
+      {
+        "d": 0,
+        "v": "6",
+        "den": "6561"
+      },
+      {
+        "d": 1,
+        "v": "36",
+        "den": "6561"
+      },
+      {
+        "d": 2,
+        "v": "24",
+        "den": "6561"
+      },
+      {
+        "d": 1,
+        "v": "-30",
+        "den": "6561"
+      },
+      {
+        "d": 1,
+        "v": "180",
+        "den": "6561"
+      }
+    ],
+    "potentialNumerator": 3942,
+    "potentialDenominator": 19683,
+    "contrast": [
+      "-18",
+      "72",
+      "-54"
+    ],
+    "contrastDenominator": "6561",
+    "profile": [
+      {
+        "cap": 0,
+        "width": "445032",
+        "choose": [],
+        "splits": 0,
+        "work": 7762
+      },
+      {
+        "cap": 1,
+        "width": "445032",
+        "choose": [],
+        "splits": 1,
+        "work": 9893
+      },
+      {
+        "cap": 2,
+        "width": "368640",
+        "choose": [],
+        "splits": 2,
+        "work": 11063
+      },
+      {
+        "cap": 4,
+        "width": "251712",
+        "choose": [],
+        "splits": 4,
+        "work": 13624
+      },
+      {
+        "cap": 8,
+        "width": "45216",
+        "choose": [],
+        "splits": 8,
+        "work": 19485
+      },
+      {
+        "cap": 16,
+        "width": "0",
+        "choose": [
+          0,
+          1,
+          2
+        ],
+        "splits": 11,
+        "work": 23585
+      },
+      {
+        "cap": 32,
+        "width": "0",
+        "choose": [
+          0,
+          1,
+          2
+        ],
+        "splits": 11,
+        "work": 23585
+      },
+      {
+        "cap": 64,
+        "width": "0",
+        "choose": [
+          0,
+          1,
+          2
+        ],
+        "splits": 11,
+        "work": 23585
+      }
+    ]
+  },
   "plateau": {
     "F": [
       [

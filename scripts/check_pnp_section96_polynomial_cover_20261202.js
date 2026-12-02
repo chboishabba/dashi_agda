@@ -52,13 +52,25 @@ function campaign(K,G,tape,S,poly){
  for(let N of [4,6,8])test(N,N,table(N,()=>true,(q,v,x)=>[x?-1:q===N-1?-2:q+1,2,0]),"low-complexity reject without degree-three annihilator");
  // Nonuniform early termination, cubic necessary to exclude a word with first three 1.
  for(let N of [4,6,8])test(N,3,table(3,()=>true,(q,v,x)=>[!x?-1:q===2?-2:q+1,2,0]),"early-stop cubic");
+ for(let N of [4,6,8])test(N,N,table(N,()=>true,(q,v,x)=>[q===0&&x?-2:q>0&&x?-1:q===N-1?-2:q+1,2,0]),"high-degree rejection with linear one-sided certificate");
  for(let t=0;t<40;t++){let q=2+rnd(5),N=2+rnd(5),T=2*N+4,R=seq(q).map(()=>!!rnd(2));test(N,T,table(q,i=>R[i],()=>[rnd(q+2)-2,rnd(3),rnd(3)-1]),"random")}
  const F=[[1,5,-7],[-3,-6,2],[2,-7,5],[6,2,5],[7,-1,6],[3,-6,-4],[-2,-3,5],[2,-4,3],[5,4,3],[7,-4,6],[-6,4,-1],[5,-6,-7],[3,5,-4],[5,-3,2],[4,-3,1],[-5,1,-3],[-1,7,3],[4,7,-6]],n=7,k=4,p=[2,1,1,0,1,2,2,0,2,0],b=[];
  let H=new Map(),models=0;for(let x=0;x<128;x++)if(K.valid(F,BigInt(x))){models++;let h=seq(k).map(i=>seq(n).reduce((a,j)=>a+p[n-1+i-j]*(x>>j&1),0)%3).join("");H.set(h,(H.get(h)||0)+1)}
  let potentialNumerator=[...H.values()].reduce((a,h)=>a+h*(2-h),0),profile=[],exact=S.values(F,n,k,p,b);ck(potentialNumerator>0&&2*models<=3**k&&3**k<6*models);
  for(let cap of [0,1,2,4,8,16]){let B=new K.Work(20000000),q=S.adaptiveObserve(F,n,k,p,b,cap,B);ck(q.lower.every((x,i)=>x<=exact.v[i]&&exact.v[i]<=q.upper[i]));profile.push({cap,width:String(q.upper.reduce((a,x,i)=>a+x-q.lower[i],0n)),choose:q.choose,splits:q.stats.splits,work:B.cap-B.left})}
  ck(profile[0].width===profile[1].width&&profile[1].splits===1&&!profile[1].choose.length&&profile.at(-1).choose.length);
- return {fixtures,original,rankChecks,zeroChecks,replays,refusals,controls,plateau:{F,n,k,p,b,models,potentialNumerator,potentialDenominator:81,contrast:exact.v.map(String),contrastDenominator:String(exact.den),profile}}
+ const F2=[[-2,-7,5],[4,3,-2],[4,3,-5],[3,-4,-5],[-6,3,-7],[-1,5,4],[-1,4,-6],[-8,6,1],[8,-6,-7],[-8,5,-4],[-7,2,-3],[8,3,-4],[3,4,-1],[7,-4,6],[6,-4,-5],[4,-1,-5],[3,-7,1],[7,-8,-3],[7,-8,-1],[1,-3,-7]],n2=8,k2=4,p2=[1,0,1,2,1,1],b2=[],L=BigInt(n2+2*k2-1);
+ const points=seq(2**n2).filter(x=>K.valid(F2,BigInt(x))),history=p2.map((d,i)=>{let q=S.values(F2,n2,k2,p2.slice(0,i),[]);ck(8n*L*q.v[d]>=-q.den,"admitted root path");return {d,v:String(q.v[d]),den:String(q.den)}});
+ let V=0,count=0;
+ for(let a=0;a<3**(n2+k2-1-p2.length);a++){let c=a,seed=p2.slice();while(seed.length<n2+k2-1){seed.push(c%3);c=Math.floor(c/3)}
+  let H=new Map();for(let x of points){let t=seq(k2).map(i=>seq(n2).reduce((s,j)=>s+seed[n2-1+i-j]*(x>>j&1),0)%3).join("");H.set(t,(H.get(t)||0)+1)}
+  V+=[...H.values()].reduce((s,h)=>s+h*(2-h),0);count++}
+ ck(V>0&&2*points.length<=3**k2&&3**k2<6*points.length);
+ let ref=S.values(F2,n2,k2,p2,b2),profile2=[];
+ for(let cap of [0,1,2,4,8,16,32,64]){let B=new K.Work(20000000),q=S.adaptiveObserve(F2,n2,k2,p2,b2,cap,B);ck(q.lower.every((x,i)=>x<=ref.v[i]&&ref.v[i]<=q.upper[i]));profile2.push({cap,width:String(q.upper.reduce((a,x,i)=>a+x-q.lower[i],0n)),choose:q.choose,splits:q.stats.splits,work:B.cap-B.left})}
+ ck(profile2[0].width===profile2[1].width&&profile2[1].splits===1&&!profile2[1].choose.length);
+ let reachablePlateau={F:F2,n:n2,k:k2,p:p2,b:b2,models:points.length,history,potentialNumerator:V,potentialDenominator:count*3**k2,contrast:ref.v.map(String),contrastDenominator:String(ref.den),profile:profile2};
+ return {fixtures,original,rankChecks,zeroChecks,replays,refusals,controls,reachablePlateau,plateau:{F,n,k,p,b,models,potentialNumerator,potentialDenominator:81,contrast:exact.v.map(String),contrastDenominator:String(exact.den),profile}}
 }
 module.exports={polynomialCover,campaign};
 if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js'),G=require('./check_pnp_section88_graph_consumers_20261201.js')(require('./modular_hyperfabric_wire.js'),K.Work,K.Refusal);console.log(JSON.stringify(campaign(K,G,require('./check_pnp_actual_tape_hyperfabric_20261130.js')(true),require('./check_pnp_section94_weighted_sector_20261202.js'),polynomialCover),null,2))}
