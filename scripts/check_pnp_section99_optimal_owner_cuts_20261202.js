@@ -62,7 +62,7 @@ function campaign(K,tape,moving,sweep){
  test(N,N+1,{read:()=>true,step:(s,v,x)=>x===2?[s?-2:-1,v,0]:[s^x,x,0]},2,"stationary written parity");
  for(let k of [1,2,3]){let q=2,rules=seq(k).map(()=>seq(N).map(()=>seq(q).map(s=>seq(2).map(v=>[s,v])))),C=sweep.compile(N,q,rules,[true,true]);test(N,N*(k+1),C.machine(),N+N*k*q,"reject-all sweep")}
  }
- let grids=[];for(let N of [8,16,32,64])for(let k of [1,2,4,8].filter(k=>2*k<=N)){let g=K.grid(N,k),O=K.optimal(g);for(let c=k;c<=N-k;c++){ck(O.loads[c-1]>=k,"grid lower");gridChecks++}grids.push({N,k,center:O.loads[N/2-1],minCentral:Math.min(...O.loads.slice(k-1,N-k+1)),max:Math.max(...O.loads)})}
+ let grids=[];for(let N of [8,16,32,64])for(let k of [1,2,4,8].filter(k=>2*k<=N)){let g=K.grid(N,k),O=K.optimal(g);for(let c=k;c<=N-k;c++){ck(O.loads[c-1]>=k,"grid lower");gridChecks++}grids.push({N,k,center:O.loads[N/2-1],minCentral:Math.min(...O.loads.slice(k-1,N-k)),max:Math.max(...O.loads)})}
  return {generic,brute,words,cutChecks,compressed,ownership,gridChecks,maxEdges,controls,grids}
 }
 module.exports=kernel();

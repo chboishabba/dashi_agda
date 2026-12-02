@@ -111,14 +111,14 @@
       "N": 8,
       "k": 2,
       "center": 3,
-      "minCentral": 1,
+      "minCentral": 2,
       "max": 3
     },
     {
       "N": 8,
       "k": 4,
       "center": 4,
-      "minCentral": 3,
+      "minCentral": 4,
       "max": 4
     },
     {
@@ -132,21 +132,21 @@
       "N": 16,
       "k": 2,
       "center": 3,
-      "minCentral": 1,
+      "minCentral": 2,
       "max": 3
     },
     {
       "N": 16,
       "k": 4,
       "center": 5,
-      "minCentral": 3,
+      "minCentral": 4,
       "max": 5
     },
     {
       "N": 16,
       "k": 8,
       "center": 8,
-      "minCentral": 7,
+      "minCentral": 8,
       "max": 8
     },
     {
@@ -160,21 +160,21 @@
       "N": 32,
       "k": 2,
       "center": 3,
-      "minCentral": 1,
+      "minCentral": 2,
       "max": 3
     },
     {
       "N": 32,
       "k": 4,
       "center": 5,
-      "minCentral": 3,
+      "minCentral": 4,
       "max": 5
     },
     {
       "N": 32,
       "k": 8,
       "center": 9,
-      "minCentral": 7,
+      "minCentral": 8,
       "max": 9
     },
     {
@@ -188,21 +188,21 @@
       "N": 64,
       "k": 2,
       "center": 3,
-      "minCentral": 1,
+      "minCentral": 2,
       "max": 3
     },
     {
       "N": 64,
       "k": 4,
       "center": 5,
-      "minCentral": 3,
+      "minCentral": 4,
       "max": 5
     },
     {
       "N": 64,
       "k": 8,
       "center": 9,
-      "minCentral": 7,
+      "minCentral": 8,
       "max": 9
     }
   ]
