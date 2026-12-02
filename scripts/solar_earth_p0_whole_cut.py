@@ -110,6 +110,7 @@ def calibrate(row,site,model):
 
 def heating_bounds(A,y,S,radius,rtol=1e-10):
     A,y,S=map(finite,(A,y,S))
+    if not 0<rtol<1: raise ValueError("rank tolerance")
     if A.ndim!=2 or not len(A) or y.shape!=(len(A),) or S.shape!=(A.shape[1],)*2 or not np.allclose(S,S.T) or not np.isfinite(radius) or radius<0:
         raise ValueError("heating geometry")
     d,V=np.linalg.eigh(S)
@@ -120,7 +121,7 @@ def heating_bounds(A,y,S,radius,rtol=1e-10):
     # dual certificate: each lambda >=0 gives lower bound even if rank uncertain.
     # inf_x ||x||² + lambda (||Cx-y||²-radius²).
     p=U[:,:len(s)].T@y
-    orth=max(0.,float(y@y-p@p))
+    orth=float(np.linalg.norm(y-U[:,:len(s)]@p)**2)
     def dual(lam):
         return float(lam*(orth-radius**2)+np.sum(lam*p*p/(1+lam*s*s)))
     scale=float(np.max(s*s))
@@ -248,6 +249,10 @@ def compare(case):
         cells.append(dict(c,B_T=g["B_T"],neutral_m_s=g["wind_ecef_m_s"],species=g["species"]))
     baseline["cells"]=cells
     if not case["candidate"].get("counterfactual_receipt"): raise ValueError("unpaid candidate model")
+    # Shared physical coordinate support, not merely equal array lengths.
+    for k in ("W","C","D","G"):
+        if not np.array_equal(finite(baseline[k]),finite(case["candidate"][k])):
+            raise ValueError("unpaid common cochain basis "+k)
     windows=finite(case["windows"])
     if len(windows)>1 and not np.array_equal(windows[1:,0],windows[:-1,1]):
         raise ValueError("dynamic window gap")
@@ -268,11 +273,14 @@ def family(scenarios):
     names=set(scenarios[0]["candidates"])
     if not names: raise ValueError("empty candidate family")
     by_name={k:[] for k in sorted(names)}
+    designs={k:[finite(scenarios[0]["candidates"][k][p]) for p in ("B","T","L","K")] for k in names}
     for scene in scenarios:
         if set(scene["candidates"])!=names: raise ValueError("incomplete candidate cross product")
         if not scene.get("scenario_id"): raise ValueError("missing scenario identity")
         common=scene["common"]
         for k in by_name:
+            if not all(np.array_equal(x,finite(scene["candidates"][k][p])) for x,p in zip(designs[k],("B","T","L","K"))):
+                raise ValueError("scenario-dependent receiver choice "+k)
             result=compare(dict(common,candidate=scene["candidates"][k]))
             by_name[k].append(dict(scenario_id=scene["scenario_id"],result=result))
     if len(set(s["scenario_id"] for s in scenarios))!=len(scenarios):
