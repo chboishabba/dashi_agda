@@ -73,7 +73,8 @@
         "neutral clock/tide versus support and EM pickup"
       ],
       "physical_paid": false,
-      "coarse_status": "CONDITIONAL_JOINT_WARD"
+      "coarse_status": "CONDITIONAL_JOINT_WARD",
+      "w32_geometry_first_next": "Reverse uniform cavity acceleration/clock and exterior multipoles; compare actual scalar material source with ordinary two-layer baseline."
     },
     {
       "lane": "B_bulk",
@@ -87,7 +88,8 @@
         "converged receiver with source backreaction"
       ],
       "physical_paid": false,
-      "coarse_status": "GENERAL_CAUSAL_FIBRE_INVERSE"
+      "coarse_status": "GENERAL_CAUSAL_FIBRE_INVERSE",
+      "w32_geometry_first_next": "Same-endpoint causal target: compare positive fibre projection with genuine nonisometric physical reference geometry."
     },
     {
       "lane": "C_radion",
@@ -101,7 +103,8 @@
         "fifth-force and clock/tide physical budgets"
       ],
       "physical_paid": false,
-      "coarse_status": "NON_KILLING_INVERSE_VERTICAL_STRESS_CONSTRAINT"
+      "coarse_status": "NON_KILLING_INVERSE_VERTICAL_STRESS_CONSTRAINT",
+      "w32_geometry_first_next": "Normalize physical Jordan/Einstein action and KK energy; source match and tests; nonminimal coupling/gradient bounds."
     },
     {
       "lane": "D_active_stress_TOV",
@@ -115,7 +118,8 @@
         "full free-metric nonlinear branch and physical receiver"
       ],
       "physical_paid": false,
-      "coarse_status": "EXACT_FORCED_CONSTRAINTS_AND_FINITE_ORIGINAL_REPLAY"
+      "coarse_status": "EXACT_FORCED_CONSTRAINTS_AND_FINITE_ORIGINAL_REPLAY",
+      "w32_geometry_first_next": "Invert static exterior and interior geometry, impose DEC, wall traction, actual material and stability."
     },
     {
       "lane": "E_coherent_OCT369",
@@ -129,7 +133,8 @@
         "calibrated independent gravity discriminator"
       ],
       "physical_paid": false,
-      "coarse_status": "EXISTING_DYNAMIC_CONTROLLER_JOINT_WARD"
+      "coarse_status": "EXISTING_DYNAMIC_CONTROLLER_JOINT_WARD",
+      "w32_geometry_first_next": "Actual microscopic scalar and metric vertices and full support; independent neutral receiver."
     },
     {
       "lane": "F_EM_GW",
@@ -143,7 +148,8 @@
         "static vs radiative neutral receiver"
       ],
       "physical_paid": false,
-      "coarse_status": "RETARDED_SOURCE_WRITTEN_MAXWELL_ACTION_DONOR"
+      "coarse_status": "RETARDED_SOURCE_WRITTEN_MAXWELL_ACTION_DONOR",
+      "w32_geometry_first_next": "Reverse DC vs radiative tidal target from actual EM/RMHD source and pump/work ledger."
     },
     {
       "lane": "G_warp_junction",
@@ -157,7 +163,8 @@
         "global exterior observer and energy conditions"
       ],
       "physical_paid": false,
-      "coarse_status": "DISTINCT_FIXED_ACTION_NAMBU_LOCAL_ANALYTIC_MOVING_BRANCH"
+      "coarse_status": "DISTINCT_FIXED_ACTION_NAMBU_LOCAL_ANALYTIC_MOVING_BRANCH",
+      "w32_geometry_first_next": "Kottler inverse plus complete localized finite-thickness moving source, exterior and stability."
     },
     {
       "lane": "H_lift",
@@ -171,7 +178,8 @@
         "measured source/calibration uncertainty"
       ],
       "physical_paid": false,
-      "coarse_status": "CONDITIONAL_FOUR_CHANNEL_WARD"
+      "coarse_status": "CONDITIONAL_FOUR_CHANNEL_WARD",
+      "w32_geometry_first_next": "Compare support with neutral free-fall and clock, cavity source cost and independent EM controls."
     },
     {
       "lane": "I_hybrid",
@@ -185,7 +193,8 @@
         "Einstein observer and total work ledger"
       ],
       "physical_paid": false,
-      "coarse_status": "JOINT_WARD_RECIPROCAL_SCHUR_DONORS"
+      "coarse_status": "JOINT_WARD_RECIPROCAL_SCHUR_DONORS",
+      "w32_geometry_first_next": "Same-action static/dynamic mean-metric Pareto frontier with complete support and geometry cost."
     },
     {
       "lane": "J_F8",
@@ -199,7 +208,8 @@
         "96 signed receiver and causal-null continuum"
       ],
       "physical_paid": false,
-      "coarse_status": "ALL_SECTOR_SOURCE_WRITTEN_SUBSIDIARY_IDENTITY"
+      "coarse_status": "ALL_SECTOR_SOURCE_WRITTEN_SUBSIDIARY_IDENTITY",
+      "w32_geometry_first_next": "Coarse brane/bulk receiver and physical Israel source; fine acceptance only for specific feasibility decision."
     },
     {
       "lane": "G3_vacuum",
@@ -213,7 +223,8 @@
         "PDE continuation/convergence"
       ],
       "physical_paid": false,
-      "coarse_status": "ORIGINAL_HISTORY_WRITTEN_SUBSIDIARY_IDENTITY"
+      "coarse_status": "ORIGINAL_HISTORY_WRITTEN_SUBSIDIARY_IDENTITY",
+      "w32_geometry_first_next": "Original initial-tide inverse; normalize physical 5D energy, causal and finite-time receiver."
     },
     {
       "lane": "G4_Einstein_RMHD",
@@ -227,10 +238,11 @@
         "matched source-receiver convergence"
       ],
       "physical_paid": false,
-      "coarse_status": "ORIGINAL_HISTORY_WRITTEN_MAXWELL_ACTION_DONOR"
+      "coarse_status": "ORIGINAL_HISTORY_WRITTEN_MAXWELL_ACTION_DONOR",
+      "w32_geometry_first_next": "Actual constrained RMHD source and dynamic mean-metric, boundary, work and receiver."
     }
   ],
-  "priority": "P0 joint admissible source-image and quantitative whole-system feasibility frontier before P1 fine F8/native acceptance",
+  "priority": "P0 geometry-first cross-family reverse and physical energy/source compatibility; fine F8 P1 unless coarse decision requires",
   "physical_paid": false,
   "original_history_receiver": {
     "checker": "scripts/check_engineered_gravity_original_history_receiver.py",
@@ -795,6 +807,51 @@
         3.9128945119587367e+30,
         3.912894511958737e+22
       ]
+    },
+    "physical_paid": false
+  },
+  "w32": {
+    "proof": "Docs/proofs/EngineeredGravityGeometryFirstReverse20261202.md",
+    "formal": {
+      "path": "DASHI/Physics/Gravity/EngineeredGravityGeometryFirstReverseExact.agda",
+      "status": "WRITTEN_NOT_KERNEL_CHECKED"
+    },
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_geometry_first.py",
+      "blob": "b42405c440be867876545fc26b57310bcbb6364b",
+      "sha256": "d290ab98c9a2545dbeabb6f96b7a409c739c1898351ec819bb888e05be9c6dea",
+      "exit_code": 0
+    },
+    "scope": "GEOMETRY_FIRST_CONDITIONAL_REVERSE_NO_PHYSICAL_ADMISSION",
+    "cavity": {
+      "inner_m": 1,
+      "outer_m": 2,
+      "target_g": 0.1,
+      "single_mass_kg": 44079454025.14121,
+      "dual_mass_kg": 75564778328.8135,
+      "dual_rest_J": 6.791423585312079e+27
+    },
+    "nonminimal": {
+      "scope": "POSITIVE_JORDAN_KINETIC_UNIVERSAL_CONFORMAL",
+      "tensor_coefficient_reduction": 0.1,
+      "width_m": 1,
+      "gradient_J_m2": 4.0091681057600865e+40
+    },
+    "G3": {
+      "scope": "INITIAL_TIDAL_ONLY",
+      "length_m": [
+        1,
+        10,
+        100
+      ],
+      "epsilon": [
+        2.172847376956619e-9,
+        2.17284737695663e-8,
+        2.1728473769567316e-7
+      ],
+      "transverse_s_2": 9.80665,
+      "axial_s_2": -3.77178846153846,
+      "physical_energy_known": false
     },
     "physical_paid": false
   }
