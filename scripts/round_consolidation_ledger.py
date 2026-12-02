@@ -30,8 +30,10 @@ except ModuleNotFoundError:  # direct execution: python scripts/round_consolidat
     from agda_import_cone import DependencyIndex, ModuleRecord, parse_agda_file, reverse_cone
 
 
+# Explicit historical units only: do not classify a canonical mathematical
+# module merely because it embeds a source label such as YMClayOriginalR445.
 ROUND_MODULE_RE = re.compile(r"(?:^|\.)(?:R\d+|Round\d+)(?:[^.]|$)")
-ROUND_FILE_RE = re.compile(r"(?:R\d+|Round\d+)")
+ROUND_FILE_RE = re.compile(r"(?:^|_)Round\d+|^R\d+")
 DECL_RE = re.compile(r"^[ \t]*([A-Za-z][A-Za-z0-9_']*)[ \t]*:", re.MULTILINE)
 # These are useful reachability aggregators, but are not declaration-level
 # migration recipients by themselves.
@@ -46,7 +48,7 @@ def _load_json(path: Path) -> Any:
 
 
 def is_historical_round_module(module: str, path: Path) -> bool:
-    return bool(ROUND_MODULE_RE.search(module) or ROUND_FILE_RE.search(path.name))
+    return bool(ROUND_MODULE_RE.search(module) or ROUND_FILE_RE.search(path.stem))
 
 
 def _module_names(path: Path) -> set[str]:

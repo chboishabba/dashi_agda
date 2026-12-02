@@ -14,6 +14,8 @@ import argparse
 import hashlib
 import json
 import shutil
+import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -90,31 +92,99 @@ def build_inventory(root: Path, index=None) -> dict:
     }
 
 
-def apply_quarantine(root: Path, inventory: dict, quarantine: Path) -> list[dict]:
-    quarantine.mkdir(parents=True, exist_ok=True)
-    applied = []
-    for row in inventory["modules"]:
-        if not row["closed_historical_island"]:
-            continue
+def _fresh_closed_candidates(root: Path, candidates: list[dict]) -> tuple[set[str], dict]:
+    """Recompute the reverse-import gate immediately before any move."""
+    index = build_dependency_index(root)
+    candidate_modules = {row["module"] for row in candidates}
+    eligible: set[str] = set()
+    blocked: dict[str, str] = {}
+    for row in candidates:
+        module = row["module"]
         source = root / row["path"]
-        if not source.is_file() or source_hash(source) != row["sha256"]:
-            applied.append({"module": row["module"], "status": "stale-source-skipped"})
+        if not source.is_file():
+            blocked[module] = "missing-source"
             continue
-        destination = quarantine / row["path"]
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        if destination.exists():
-            applied.append({"module": row["module"], "status": "quarantine-collision-skipped"})
+        if source_hash(source) != row.get("sha256"):
+            blocked[module] = "stale-source"
             continue
-        shutil.move(str(source), str(destination))
-        applied.append({
-            "module": row["module"],
-            "status": "quarantined",
-            "source": row["path"],
-            "quarantine": str(destination.relative_to(root)),
-            "sha256": row["sha256"],
-            "rollback": f"move {destination} {source}",
-        })
-    return applied
+        importers = set(index.reverse_imports.get(module, ()))
+        outside = sorted(importer for importer in importers if importer not in candidate_modules)
+        if outside:
+            blocked[module] = "fresh-live-importers:" + ",".join(outside[:8])
+            continue
+        eligible.add(module)
+    return eligible, {"checked_modules": len(candidates), "eligible_modules": len(eligible), "blocked": blocked}
+
+
+def apply_quarantine(root: Path, inventory: dict, quarantine: Path) -> tuple[list[dict], dict]:
+    candidates = [row for row in inventory["modules"] if row["closed_historical_island"]]
+    eligible, gate = _fresh_closed_candidates(root, candidates)
+    quarantine.mkdir(parents=True, exist_ok=True)
+    results: list[dict] = []
+    moved: list[tuple[Path, Path]] = []
+    try:
+        for row in candidates:
+            module = row["module"]
+            if module not in eligible:
+                results.append({"module": module, "status": "fresh-graph-or-source-gate-skipped"})
+                continue
+            source = root / row["path"]
+            destination = quarantine / row["path"]
+            if destination.exists():
+                results.append({"module": module, "status": "quarantine-collision-skipped"})
+                continue
+            if not source.is_file() or source_hash(source) != row["sha256"]:
+                results.append({"module": module, "status": "stale-source-skipped"})
+                continue
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.move(str(source), str(destination))
+            moved.append((source, destination))
+            results.append({
+                "module": module,
+                "status": "quarantined",
+                "source": row["path"],
+                "quarantine": str(destination.relative_to(root)),
+                "sha256": row["sha256"],
+                "rollback": f"move {destination} {source}",
+            })
+    except BaseException:
+        for source, destination in reversed(moved):
+            if destination.exists() and not source.exists():
+                source.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(destination), str(source))
+        raise
+    return results, gate
+
+
+def restore_quarantine(root: Path, results: list[dict]) -> list[dict]:
+    restored = []
+    for row in reversed(results):
+        if row.get("status") != "quarantined":
+            continue
+        source = root / row["source"]
+        quarantine = root / row["quarantine"]
+        if source.exists() or not quarantine.exists():
+            restored.append({"module": row["module"], "status": "restore-skipped"})
+            continue
+        source.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(quarantine), str(source))
+        restored.append({"module": row["module"], "status": "restored"})
+    return restored
+
+
+def run_existing_safe_stages(root: Path) -> dict:
+    """Run the already-reviewed YM mechanical stages when their reports exist."""
+    required = root / ".dashi/round-stranded/ym-migration-plan.json"
+    if not required.is_file():
+        return {"status": "skipped", "reason": "no-reviewed-YM-plan"}
+    command = [sys.executable, "scripts/round_migration_driver.py", "--auto"]
+    completed = subprocess.run(command, cwd=root, capture_output=True, text=True)
+    return {
+        "status": "completed" if completed.returncode == 0 else "failed",
+        "returncode": completed.returncode,
+        "stdout_tail": completed.stdout[-2000:],
+        "stderr_tail": completed.stderr[-2000:],
+    }
 
 
 def main() -> int:
@@ -124,6 +194,7 @@ def main() -> int:
     parser.add_argument("--filter-output", type=Path, default=Path(".dashi/round-stranded/round-search-filter.json"))
     parser.add_argument("--quarantine", type=Path, default=Path(".dashi/round-stranded/repository-cleanup-quarantine"))
     parser.add_argument("--apply", action="store_true", help="update .rgignore and quarantine closed historical islands")
+    parser.add_argument("--run-existing-stages", action="store_true", help="run existing reviewed mechanical import/rewrite stages before quarantine")
     args = parser.parse_args()
     root = args.repo_root.resolve()
     shared_index = build_dependency_index(root)
@@ -135,10 +206,16 @@ def main() -> int:
     filter_output = args.filter_output if args.filter_output.is_absolute() else root / args.filter_output
     filter_output.parent.mkdir(parents=True, exist_ok=True)
     filter_output.write_text(json.dumps(filter_report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    stage_receipt = {"status": "not-requested"}
     if args.apply:
         update_rgignore(root, filter_report, Path(".rgignore"))
+        if args.run_existing_stages:
+            stage_receipt = run_existing_safe_stages(root)
     quarantine_path = args.quarantine if args.quarantine.is_absolute() else root / args.quarantine
-    applied = apply_quarantine(root, inventory, quarantine_path) if args.apply else []
+    if args.apply and stage_receipt.get("status") != "failed":
+        applied, fresh_gate = apply_quarantine(root, inventory, quarantine_path)
+    else:
+        applied, fresh_gate = [], {"status": "skipped", "reason": "existing-stage-failure"}
     receipt = {
         "schema_version": 1,
         "purpose": "checkpointed repository-wide mechanical cleanup receipt",
@@ -149,10 +226,12 @@ def main() -> int:
             "eligible_patterns": len(filter_report["eligible_patterns"]),
             "updated": args.apply,
         },
+        "existing_safe_stages": stage_receipt,
         "quarantine": {
             "attempted": inventory["inventory"]["closed_historical_modules"] if args.apply else 0,
             "applied": sum(item["status"] == "quarantined" for item in applied),
             "results": applied,
+            "fresh_reverse_import_gate": fresh_gate,
             "path": str(quarantine_path.relative_to(root)) if quarantine_path.is_relative_to(root) else str(quarantine_path),
         },
         "agda_invoked": False,
