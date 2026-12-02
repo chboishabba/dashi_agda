@@ -144,4 +144,43 @@ end Kernel
 #print axioms envelope_demands
 #print axioms decoder_iff_sufficient
 #print axioms joint_minimum
+
+
+section Overlap
+variable {X C : Type*} [Fintype X] [Fintype C]
+
+-- Exact unnormalized envelope bound. Scaling by total envelope mass
+-- is not an arbitrary mixture penalty: it uses the least dominating
+-- measure. No sum of distinct input costs is charged to one execution.
+theorem envelope_mass_bound (nu : C → X → ℝ) (alpha demand : C → ℝ)
+    (e : X → ℝ) (J : C → X → ℝ) (clock : X → ℝ) (B : ℝ)
+    (he : Envelope nu alpha e)
+    (ha : ∀ c, 0 ≤ alpha c) (hj : ∀ c x, 0 ≤ J c x)
+    (localDemand : ∀ c, demand c ≤ expected (nu c) (J c))
+    (budget : ∀ x, (∑ c, J c x) ≤ clock x)
+    (bound : ∀ x, clock x ≤ B) :
+    (∑ c, alpha c * demand c) ≤ (∑ x, e x) * B := by
+  calc
+    (∑ c, alpha c * demand c) ≤ expected e clock :=
+      dominated_demands e nu alpha demand J clock he.nonneg ha hj he.upper localDemand budget
+    _ ≤ ∑ x, e x * B :=
+      Finset.sum_le_sum fun x _ => mul_le_mul_of_nonneg_left (bound x) (he.nonneg x)
+    _ = (∑ x, e x) * B := by rw [Finset.sum_mul]
+
+theorem overlap_lower_bound (nu : C → X → ℝ) (alpha demand : C → ℝ)
+    (e : X → ℝ) (J : C → X → ℝ) (clock : X → ℝ) (B : ℝ)
+    (he : Envelope nu alpha e) (hp : 0 < ∑ x, e x)
+    (ha : ∀ c, 0 ≤ alpha c) (hj : ∀ c x, 0 ≤ J c x)
+    (localDemand : ∀ c, demand c ≤ expected (nu c) (J c))
+    (budget : ∀ x, (∑ c, J c x) ≤ clock x)
+    (bound : ∀ x, clock x ≤ B) :
+    (∑ c, alpha c * demand c) / (∑ x, e x) ≤ B := by
+  apply (div_le_iff₀ hp).2
+  simpa only [mul_comm B (∑ x, e x)] using
+    envelope_mass_bound nu alpha demand e J clock B he ha hj localDemand budget bound
+end Overlap
+
+#print axioms envelope_mass_bound
+#print axioms overlap_lower_bound
+
 end DASHI.JointDemandEnvelopeExact
