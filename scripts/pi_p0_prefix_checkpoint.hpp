@@ -3,12 +3,12 @@
 // No trust in hashes or stored arithmetic: replay actual plan and compare
 // independent original GCD root before installing. Does not persist trace
 // cache or promise faster cold restore. Source and codec schema explicit.
-#include "pi_p0_canonical_trace_cache.hpp"
+#include "pi_p0_stable_prefix_forest.hpp"
 #include <fstream>
 namespace paper9_valuation {
 struct PrefixCheckpoint {
  static constexpr const char* schema="P9FOREST1 Chudnovsky-A13591409-B545140134-C640320cube cross-gcd-all tile256 P9GCD1";
- static constexpr unsigned maxDepth=128, maxCutoff=10000000;
+ static constexpr unsigned maxDepth=128, maxCutoff=10000000, defaultReplayLimit=1000000;
  static void require(bool ok,const char* msg){if(!ok)throw std::runtime_error(msg);}
  static void u32(std::ostream& o,uint32_t v){for(int i=3;i>=0;--i)o.put(char((v>>(8*i))&255));}
  static uint32_t u32(std::istream& in){uint32_t v=0;for(unsigned i=0;i<4;++i){int c=in.get();require(c!=EOF,"truncated checkpoint");v=(v<<8)|unsigned(c);}return v;}
@@ -43,7 +43,7 @@ struct PrefixCheckpoint {
   integer(out,f.last.value->x.p);integer(out,f.last.value->x.q);integer(out,f.last.value->x.t);
   require(bool(out),"checkpoint write");
  }
- static void restore(std::istream& in,StableForest& dest,size_t encodedBytes,unsigned replayLimit=1000000){
+ static void restore(std::istream& in,StableForest& dest,size_t encodedBytes,unsigned replayLimit=defaultReplayLimit){
   require(!dest.last.value&&dest.cache.empty(),"restore into nonempty forest");
   // Encoded hex may use two bytes per GMP byte; allowance is deliberately
   // conservative and independent of process RSS. No oversized allocations.
