@@ -4484,3 +4484,97 @@ proof and infinite-history owners retained. Durable recovery now
 implemented for latest prefix, but all-frontier persistence and
 cheap verified restore not claimed. Separate finite runtime
 acceptance from original Bishop/normality and external record claim.
+
+
+### COMP6v — resident exact NTT/CRT, immutable twiddle atlas and bounded source consumer (2 December)
+
+Entry 00d00cee27d3bd247e911b0b736c22799b44f421. Re-audited
+#1559 d80cf0671b0d7553e11031077fe4772532abc57d, #1560
+a675ac4f18ef1bff4583ea6f5d1783719f679033, #1561
+245f1c580717af7a6a2122aef5a270926832af57, #1548
+24b8f2abb42d3ca9909f3e646ed30ea53da86434. Actual entry pi branch
+already contains the exact native NTT reference, Montgomery butterfly,
+device-local pooled schoolbook backend, block carry, and bounded
+literal signed source tree. Reuse these, not a second bigint/series
+runtime. TransformLocalFibreGeometryExact and RSACRTChamberCore retain
+representation-vs-arithmetic distinction; CoprimeLayer owns reusable
+coprimeProductDivides. Classical radix-2 NTT, CRT, Montgomery reduction,
+integer convolution, Vulkan/SPIR-V, dashiCORE original execution
+architecture, Paper9 and DASHI/FRACDASH and JMD/SFM attribution remain
+distinct.
+
+Native exact NTT header f58c7d04f2b14de5ed8c941cbd4d35eaf44900c9:
+radix 2^16 input digits; p0=998244353, p1=1004535809, root=3.
+Transform length power of two <=2^21, zero padding >= linear
+convolution extent. For operand word lengths a,b, coefficient bound
+2*min(a,b)*65535^2 < p0*p1. Prime and maximal transform root checks
+in native referee. Shared reconstruct() checks exact array lengths,
+residue ranges, zero padded tail, coefficient bound, terminal carry.
+This is conditional on correct residues, not a proof of correct device
+execution. All GPU outputs still independently compared to the exact
+CPU transform and GMP. Montgomery arithmetic uses extended 32-bit
+products; shaderInt64 not required. Explicit reverse and pointwise/
+inverse-scale shaders complement existing butterfly. Formal source
+Paper9SPVNTTCRTExact writes concrete-lane coprimality, bounded
+coefficient count and CRT uniqueness using CoprimeLayer. The full
+transform-to-convolution and instruction-level correspondence
+remain separate formal welds; no kernel run.
+
+Stable twiddle atlas: four blocks (two primes, two directions),
+stage starts at half-1 in each fixed-capacity block. All smaller
+compatible transforms reuse the prefix of each block. Upload once
+to device-local storage. Reuse existing ResidentProducts buffer,
+pipeline and synchronization owner in ResidentNTT. No intermediate
+host readback between stages. Intervening branch work (read back at
+2ea0c1072a3fb1da288745b0abcce035fa82e3d8) further packs both prime
+lanes and ordered products into bounded staging chunks, one
+submission per chunk, scratch reused serially. Not simultaneous
+execution of all independent products. packShapes keeps ordered
+slots and disjoint upload/download coordinates; source proof
+Paper9SPVNTTBatchExact. Existing templated source tree invokes
+either backend without changing ordered recurrence. Intervening
+pi_gpu_bundle_candidate and run_gpu_bundle_referee connect original
+literal receipt and P9GCD1 bytes to existing independent bundle
+publisher (digits<=3000, nine matched 32/128/512 jobs). Hardware and
+publication source-only; not the production arbitrary-depth path.
+
+Executed native acceptance with exact copied Git blobs (GCC14.2,
+GMP6.3): 200000 Montgomery comparisons, 27 complete products
+181377 result words; atlas referee 524284 twiddles, 946176 residue
+words, 27 products, 6 refusals; original extended batch test
+43520 slots/15783 chunks, 1 refusal; independent batch geometry
+5000 schedules/42229 slots/3 refusals. Atlas campaign ASan/UBSan
+complete exit zero. Native timings, three alternating reps median,
+input and output word conversion included: 256 equal operand words
+NTT .198929ms/GMP .008633ms; 4096 words 4.477497/.309035ms;
+32768 words 43.912572/3.459065ms. No GPU timings and no automatic
+NTT promotion. Native reference is materially slower than GMP.
+Receipt Docs/support/reference/Paper9NTTResidentAtlas20261202.json.
+All tested exact source blobs verified locally, ordinary GitHub DNS
+unavailable. No Vulkan headers, glslangValidator, spirv-val, real
+device or Agda in local runtime; no shader build, GPU run, complete
+certificate bundle campaign, formal kernel or CI. Referee
+run_ntt_resident_referee.sh now includes native arithmetic, atlas,
+batch and actual hardware controls with 90s invocation bounds.
+
+Remaining P0, not new mathematical projects:
+1. Execute actual Vulkan NTT/resident and nine GPU bundle comparisons
+   on user hardware; fail closed on any residue, carry, source or
+   canonical byte disagreement. Full CPU certificate/bundle/checkpoint
+   publication acceptance remains unpaid.
+2. Pay full formal NTT convolution identity for actual radix-2 stage
+   schedule (primitive root/orthogonality, padding/no cyclic alias,
+   Montgomery representation and exact inverse), coefficient
+   reconstruction and original signed consumer; kernel-check all.
+3. Costed production backend: choose exact size-dependent crossover
+   only after matched device measurements including setup, transfer,
+   CRT/carry, signed joins, independent replay, full output/publication.
+   Current packed device batches serialize scratch use; genuinely
+   parallel independent product groups and full device-resident tree
+   are still unimplemented. Transform length bound, larger blocked
+   products, signed division and exact carry remain explicit.
+4. Cheap durable restoration and weighted retention remain open from
+   COMP6u; do not weaken authority by trusting a checksum or probabilistic
+   fingerprint. Separate digit-only and full certificate cost.
+5. No fastest-pi, universal acceleration, analytic/normality or
+   universality promotion based on these finite tests.
