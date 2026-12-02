@@ -5,7 +5,7 @@ const ck=(x,m)=>{if(!x)throw Error(m)},seq=n=>Array.from({length:n},(_,i)=>i);
 function kernel(M,Two,Gauge,Signed){
  function solve(n,F,cap,options={}){
   ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(cap)&&cap>=0&&F.every(c=>c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n)),"source");
-  let B=new M.Work(cap),front=[[]],stats={nodes:0,splits:0,empty:0,attempts:0,refusals:0,peak:1,exits:{},charges:{}},width=1+n+F.reduce((s,c)=>s+1+c.length,0);
+  let B=new M.Work(cap),front=[[]],active=null,stats={nodes:0,splits:0,empty:0,attempts:0,refusals:0,peak:1,exits:{},charges:{}},width=1+n+F.reduce((s,c)=>s+1+c.length,0);
   function pay(k,v=1){B.pay(v);stats.charges[k]=(stats.charges[k]||0)+v}
   function meter(k,budget){
    let a=new M.Work(Math.min(B.left,budget));
@@ -15,11 +15,11 @@ function kernel(M,Two,Gauge,Signed){
   try{
    pay("source",width);
    while(front.length){
-    pay("frontier",1);let pins=front.pop(),G=[...F,...pins.map(l=>[l])],cost=width+2*pins.length;
+    pay("frontier",1);let pins=front.pop();active=pins;let G=[...F,...pins.map(l=>[l])],cost=width+2*pins.length;
     pay("source",cost);stats.nodes++;
     let assignment=new Map(pins.map(l=>[Math.abs(l),l>0]));
     let impossible=F.some(c=>c.every(l=>assignment.has(Math.abs(l))&&assignment.get(Math.abs(l))!==(l>0)));
-    if(impossible){stats.empty++;continue}
+    if(impossible){stats.empty++;active=null;continue}
     let guess=0n;for(let c of G)if(c.length===1&&c[0]>0)guess|=1n<<BigInt(c[0]-1);
     function verify(x){pay("verify",2*cost);return M.valid(G,x)&&M.valid(F,x)}
     if(verify(guess)){stats.exits.guess=(stats.exits.guess||0)+1;return result("WITNESS",{witness:String(guess)})}
@@ -36,29 +36,50 @@ function kernel(M,Two,Gauge,Signed){
      if(z.status!=="WITNESS"){stats.refusals+=+(z.status==="UNKNOWN");continue}
      let x=BigInt(z.witness);ck(verify(x),"donor original witness");stats.exits[name]=(stats.exits[name]||0)+1;return result("WITNESS",{witness:String(x)})
     }
-    if(pins.length===n)continue;
+    if(pins.length===n){active=null;continue;}
     let j=seq(n).map(i=>i+1).find(i=>!assignment.has(i));
-    pay("split",2+2*pins.length);front.push([...pins,j],[...pins,-j]);stats.splits++;stats.peak=Math.max(stats.peak,front.length);
+    pay("split",2+2*pins.length);front.push([...pins,j],[...pins,-j]);stats.splits++;active=null;stats.peak=Math.max(stats.peak,front.length);
    }
    return result("NO_VERIFIED_EXIT");
-  }catch(e){if(!(e instanceof M.Refusal))throw e;return result("UNKNOWN")}
+  }catch(e){if(!(e instanceof M.Refusal))throw e;if(active!==null)front.push(active);return result("UNKNOWN",{frontier:front})}
  }
- return {solve};
+ // Restart race: geometrically increasing caps, independently charge
+ // each invocation. The bound is in successful tested cap, not the
+ // smallest arbitrary cap or the internal work of a successful call.
+ function race(n,F,cap,quota=4096){
+  let spent=0,rounds=0,attempts=[];
+  for(let limit=1;spent<cap;limit*=2){
+   rounds++;
+   for(let skip of [true,false]){
+    let allocation=Math.min(limit,cap-spent);if(allocation<=0)break;
+    let z=solve(n,F,allocation,{skip,quota});spent+=z.work;
+    attempts.push({skip,limit:allocation,status:z.status,work:z.work});
+    if(z.status==="WITNESS"){ck(M.valid(F,BigInt(z.witness)),"race witness");
+     ck(spent<=4*limit,"doubling reservation bound");
+     return {status:"WITNESS",witness:z.witness,work:spent,rounds,attempts}}
+    if(skip&&z.status==="NO_VERIFIED_EXIT")return {status:"NO_VERIFIED_EXIT",work:spent,rounds,attempts};
+   }
+   if(limit>=cap)break;
+  }
+  return {status:"UNKNOWN",work:spent,rounds,attempts};
+ }
+ return {solve,race};
 }
 function campaign(K,M){
- let seed=107369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},fixtures=0,inhabited=0,witnesses=0,noExit=0,zero=0,lowRefusal=0,logical=0,splitNodes=0,donorExits={},pureWork=0,hybridWork=0;
+ let seed=107369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},fixtures=0,inhabited=0,witnesses=0,noExit=0,zero=0,lowRefusal=0,logical=0,splitNodes=0,donorExits={},pureWork=0,hybridWork=0,raceWork=0,raceChecks=0,maxRaceRatio=0;
  for(let n=1;n<=6;n++)for(let t=0;t<30;t++){
   let F=seq(rnd(4*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
   let sat=seq(2**n).some(x=>M.valid(F,BigInt(x)));
   let z=K.solve(n,F,2000000,{quota:4096}),p=K.solve(n,F,2000000,{skip:true});
   ck((z.status==="WITNESS")===sat&&(p.status==="WITNESS")===sat&&z.status!=="UNKNOWN"&&p.status!=="UNKNOWN","complete finite cohort");
   if(sat){inhabited++;witnesses++;ck(M.valid(F,BigInt(z.witness))&&M.valid(F,BigInt(p.witness)),"independent truth")}else noExit++;
+  let race=K.race(n,F,2000000);ck((race.status==="WITNESS")===sat&&race.status!=="UNKNOWN","race complete finite");if(sat)ck(M.valid(F,BigInt(race.witness)),"race original");raceWork+=race.work;raceChecks++;maxRaceRatio=Math.max(maxRaceRatio,race.work/Math.max(1,p.work));
   let q=K.solve(n,F,0);ck(q.status==="UNKNOWN","zero cap");zero++;
   let a=K.solve(n,F,8);ck(a.work<=8);if(a.status==="WITNESS")ck(M.valid(F,BigInt(a.witness)));else lowRefusal+=+(a.status==="UNKNOWN");
   for(let [k,v] of Object.entries(z.stats.exits))donorExits[k]=(donorExits[k]||0)+v;
   fixtures++;logical+=z.work;splitNodes+=z.stats.splits;pureWork+=p.work;hybridWork+=z.work;
  }
- return {fixtures,inhabited,witnesses,noExit,zero,lowRefusal,logical,splitNodes,donorExits,pureWork,hybridWork};
+ return {fixtures,inhabited,witnesses,noExit,zero,lowRefusal,logical,splitNodes,donorExits,pureWork,hybridWork,raceWork,raceChecks,maxRaceRatio};
 }
 module.exports=kernel;module.exports.campaign=campaign;
 if(require.main===module){let M=require("./check_pnp_mixed_source_certificate_20261129.js"),Two=require("./check_pnp_section101_weak_backdoor_20261202.js")(M),G=require("./check_pnp_section103_gauge_autarky_20261202.js")(M,Two),S=require("./check_pnp_section94_weighted_sector_20261202.js");console.log(JSON.stringify(campaign(kernel(M,Two,G,S),M),null,2))}
