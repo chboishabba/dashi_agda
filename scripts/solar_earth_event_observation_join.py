@@ -24,27 +24,63 @@ def digest(p):
     with Path(p).open('rb') as f:
         for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
     return h.hexdigest()
-def acquire(root):
-    """Optional local archive acquisition, separate from offline fixture.
-    Preserve already acquired files. Atomic completed-byte checkpoint.
-    Network timeout per operation; use external 90s invocation budget."""
+# NASA SPASE metadata lists the same HRO v1 monthly product at SPDF.
+# Alternate delivery path, not independent observational evidence.
+OMNI_SPDF='https://spdf.gsfc.nasa.gov/pub/data/omni/high_res_omni/monthly_1min/omni_min201712.asc'
+ARCHIVES={'omni':('omni_min201712.asc',(OMNI,OMNI_SPDF)),
+          'image':('image_20171218.txt',(IMAGE,))}
+
+def acquire(root, archive=None):
+    """Acquire each original archive independently. Keep completed
+    bytes and selected URL provenance; no inferred identical content
+    across different mirrors or revisions. Per-operation 15s timeout;
+    invoke each archive under the existing external 90s stage budget.
+    """
     root=Path(root);root.mkdir(parents=True,exist_ok=True)
-    for name,url in [('omni_min201712.asc',OMNI),('image_20171218.txt',IMAGE)]:
-        p=root/name
+    if archive is not None and archive not in ARCHIVES:raise ValueError('archive name')
+    for key,(name,urls) in ARCHIVES.items():
+        if archive is not None and archive!=key:continue
+        p=root/name;meta=root/(name+'.source.json')
+        parse=parse_omni if key=='omni' else parse_image
         if p.exists():
-            print('archive exists',name,digest(p),flush=True);continue
+            parse(p);h=digest(p)
+            if meta.exists() and json.loads(meta.read_text())['sha256']!=h:
+                raise ValueError('existing archive provenance mismatch')
+            print('archive exists',name,h,flush=True);continue
         tmp=p.with_suffix(p.suffix+'.partial')
-        with urlopen(url,timeout=15) as r,tmp.open('wb') as f:
-            if 'text/html' in r.headers.get('Content-Type','').lower():raise ValueError('HTML instead of archive')
-            total=int(r.headers.get('Content-Length') or 0);n=0;t=time.monotonic()
-            for chunk in iter(lambda:r.read(65536),b''):
-                f.write(chunk);n+=len(chunk);rate=n/max(time.monotonic()-t,.001)
-                print(name,n,total or 'unknown',round(rate),'B/s ETA',round((total-n)/rate,1) if total and n<=total else 'unknown',flush=True)
-            if total and n!=total:raise ValueError('short archive')
-        if not n:raise ValueError('empty archive')
-        # Validate source format before publishing the completed file.
-        (parse_omni if name.startswith('omni') else parse_image)(tmp)
-        os.replace(tmp,p);print('acquired',name,digest(p),flush=True)
+        errors=[]
+        for url in urls:
+            try:
+                with urlopen(url,timeout=15) as r,tmp.open('wb') as f:
+                    if 'text/html' in r.headers.get('Content-Type','').lower():
+                        raise ValueError('HTML instead of archive')
+                    total=int(r.headers.get('Content-Length') or 0);n=0;t=time.monotonic()
+                    for chunk in iter(lambda:r.read(65536),b''):
+                        f.write(chunk);n+=len(chunk);rate=n/max(time.monotonic()-t,.001)
+                        print(name,n,total or 'unknown',round(rate),'B/s ETA',
+                              round((total-n)/rate,1) if total and n<=total else 'unknown',flush=True)
+                    if total and n!=total:raise ValueError('short archive')
+                if not n:raise ValueError('empty archive')
+                parse(tmp);h=digest(tmp)
+                mt=meta.with_suffix('.json.partial')
+                mt.write_text(json.dumps(dict(product=key,url=url,sha256=h,bytes=n),
+                                         indent=2)+'\\n')
+                os.replace(tmp,p);os.replace(mt,meta)
+                print('acquired',name,h,flush=True);break
+            except (OSError,ValueError) as exc:
+                errors.append(dict(url=url,error=str(exc)))
+                print('archive refused',name,url,str(exc),flush=True)
+        else:raise RuntimeError('archive acquisition failed '+json.dumps(errors))
+
+def archive_source(root,name):
+    """Old locally acquired files can be parsed but not retrospectively
+    assigned an acquisition URL. Byte identity is always retained."""
+    p=Path(root)/name;h=digest(p);meta=p.with_name(p.name+'.source.json')
+    if not meta.exists():return dict(sha256=h,url=None,scope='local provenance unknown')
+    z=json.loads(meta.read_text())
+    if z['sha256']!=h or z['bytes']!=p.stat().st_size:raise ValueError('archive provenance mismatch')
+    return z
+
 def parse_omni(path):
     assert len(WIDTH)==46
     out={}
@@ -170,6 +206,7 @@ def join(root,radar):
         rows.append(dict(record=k,radar_rows=n,overlap_start=a.isoformat(),overlap_stop=b.isoformat(),
             omni=links(a,b,o,60),image_points=[t.isoformat() for t in sorted(g) if a<=t<b]))
     return dict(status='CLOCK_OVERLAP_ONLY',sha256={'omni':digest(op),'image':digest(ip),'radar':RADAR_SHA},
+        archive_sources={'omni':archive_source(root,op.name),'image':archive_source(root,ip.name)},
         omni_coverage=coverage(o,60,lambda r:all(r[k] is not None for k in ('Bx_GSE_nT','By_GSE_nT','Bz_GSE_nT','Vx_GSE_km_s','Vy_GSE_km_s','Vz_GSE_km_s','proton_density_cm3'))),
         image_coverage={s:coverage(g,10,lambda r:all(v is not None for v in r[s].values())) for s in ('LYR','HOR','BJN','SOR')},
         passive_observation_summary=descriptive_history(g,START,STOP,10,
@@ -201,11 +238,12 @@ def fixture():
     assert a['sign_transition_tables'][0]['all_sample_pairs_same_sign_bounds']==['1','1']
     print('PASS archive format, signed fill, event support and overlap controls',flush=True)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--fixture',action='store_true');p.add_argument('--acquire',action='store_true');p.add_argument('--root',type=Path);p.add_argument('--radar',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--fixture',action='store_true');p.add_argument('--acquire',action='store_true');p.add_argument('--archive',choices=tuple(ARCHIVES));p.add_argument('--root',type=Path);p.add_argument('--radar',type=Path);p.add_argument('--output',type=Path);a=p.parse_args()
     if a.fixture:fixture()
     else:
         if a.root is None:p.error('--root required')
-        if a.acquire:acquire(a.root)
+        if a.archive and not a.acquire:p.error('--archive requires --acquire')
+        if a.acquire:acquire(a.root,a.archive)
         if a.radar is not None:
             if a.output is None:p.error('--output required')
             result=join(a.root,a.radar);tmp=a.output.with_suffix(a.output.suffix+'.partial');tmp.write_text(json.dumps(result,indent=2)+'\n');os.replace(tmp,a.output)

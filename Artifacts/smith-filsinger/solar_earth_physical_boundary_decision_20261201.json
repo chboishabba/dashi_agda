@@ -286,5 +286,35 @@
     "physical_admission": false,
     "raw_replay": false,
     "scope": "Public retrospective scientific evidence review, not grid modeling, operating guidance, or receiver design. No class-wide upper inferred. Historical loaded atmospheric DC comparator retained separately."
+  },
+  "event_acquisition_acceptance_20261202": {
+    "status": "SOURCE_WRITTEN_LOCAL_ACCEPTANCE_READY_RAW_BLOCKED_HERE",
+    "event": "2017-12-18T03:15:00Z/2017-12-18T05:30:00Z",
+    "duration_s": 8100,
+    "primary_publication": "10.1029/2024JA032633",
+    "omni_product": "OMNI_HRO_1MIN",
+    "omni_doi": "10.48322/45bb-8792",
+    "product_metadata": "https://spase-metadata.org/NASA/NumericalData/OMNI/HighResolutionObservations/Version1/PT1M",
+    "format_documentation": "https://omniweb.gsfc.nasa.gov/html/HROdocum.html",
+    "alternative_catalogues": [
+      "https://api.heliocloud.org/cloudcatalog?id=OMNI_HRO_1MIN",
+      "https://amda.irap.omp.eu/service/hapi"
+    ],
+    "retrieval_this_cut": "CDAWeb HAPI metadata and subset, AMDA HAPI metadata, HelioCloud catalogue and SPDF directory inaccessible through web. NASA documentation and product catalogues accessible. No bytes acquired.",
+    "expected_minutes": 135,
+    "expected_ground_timestamps_per_station": 810,
+    "source_owner": "scripts/solar_earth_event_observation_join.py",
+    "acceptance_runner": "scripts/run_solar_maxcut_local.sh",
+    "acceptance_state": "NOT_RUN",
+    "event_equivalent_target_work_J": {
+      "1": "8100",
+      "1000": "8100000",
+      "1000000": "8100000000",
+      "1/1000": "81/10"
+    },
+    "target_scope": "Arithmetic work equivalents for the event duration only; not sustained targets or demonstrated harvestable energy. Bow-shock time-shifted single-point averages are not a surface integral or a pointwise physical envelope; nonlinear work cannot be recovered from products of means without joint residual bounds.",
+    "actual_physical_useful_upper_J": null,
+    "actual_physical_net_lower_J": null,
+    "physical_admission": false
   }
 }
