@@ -54,3 +54,41 @@ from the source. No CI. The 90-second timeout per invocation and
 an accepted GPU backend before actual hardware readback passes.
 Keep native GMP as comparator, measure upload/alignment, kernel,
 download, carry/reassembly, exact division, trace and floor costs.
+
+
+## Complete coefficient-to-word acceptance chain (source written)
+
+The original 96-bit partials now have an exact integer-only consumer:
+limb_reduce_u32 sums partials per coefficient with overflow/status
+checks; limb_carry_init_u32 aligns the three shifted word streams
+and builds the three-state carry transition; limb_carry_scan_u32
+composes the ordered transitions at doubling strides; limb_carry_emit_u32
+emits words and final carry. At each column, three words plus incoming
+carry 0..2 sum to at most 3*(2^32-1)+2 < 3*2^32, so the outgoing
+carry stays in 0..2. Original signs stay at the signed GMP boundary.
+DASHI.Foundations.Paper9SPVCarryPrefixExact proves bounded quotient,
+ordered carry composition and weighted radix normalization using the
+existing decimal-source carry and partial-word arithmetic. Source only,
+kernel pending. Classical carry-lookahead/prefix prior art and dashiCORE
+original integer dispatch/prefix-scan architecture retain attribution.
+
+The exact CPU semantic referee check_pi_gpu_carry_prefix.cpp has run:
+105 complete products, 56,190 partials, 31,779 coefficient reductions,
+192 arbitrary 96-bit coefficient streams, 67,125 columns, two refusal
+controls. Independent GMP equality; exact source blobs verified. Existing
+unused renamed original main warning only. The hardware-only script
+now compiles and validates six shader modules, and the existing Vulkan
+runner checks every reduction, init, scan round and final word readback
+against the CPU model and independent GMP. It currently makes a new
+buffer/pipeline submission and host readback per stage; this is a device
+correctness referee, not device-resident production or a performance
+claim. No shader compiler, Vulkan headers or GPU in the current runtime,
+so real GPU acceptance is still unpaid. No fallback, no CI.
+
+After hardware acceptance, weld the same shaders into reusable resident
+buffers, pipeline objects, command-buffer batching and explicit
+compute-to-compute barriers, then test exact signed midpoint joins
+with common-factor reconstruction and exact division. Schoolbook
+partials remain a correctness baseline; compare NTT/CRT or bounded FFT
+with full coefficient bounds, exact signed reconstruction and measured
+cost before promoting a production multiplication algorithm.
