@@ -69,6 +69,28 @@ module Calc (F : Frame) where
   powTwice : ∀ r n → pow r (twice n) ≡ pow r n ⊗ pow r n
   powTwice r n = trans (cong (pow r) (twiceAdd n)) (powAdd r n n)
 
+  powOfPow : ∀ r n m → pow (pow r n) m ≡ pow r (m * n)
+  powOfPow r n zero = refl
+  powOfPow r n (suc m) =
+    trans (cong (pow r n ⊗_) (powOfPow r n m))
+      (sym (powAdd r n (m * n)))
+
+  powCommute : ∀ r n m → pow (pow r n) m ≡ pow (pow r m) n
+  powCommute r n m =
+    trans (powOfPow r n m)
+      (trans (cong (pow r) (*-comm m n)) (sym (powOfPow r m n)))
+
+  evenMinusOne : ∀ n → pow minusOne (twice n) ≡ u
+  evenMinusOne zero = refl
+  evenMinusOne (suc n) =
+    trans (sym (B.FiniteSumAlgebra.sumMulAssociative laws minusOne minusOne
+      (pow minusOne (twice n))))
+      (trans (cong₂ _⊗_ minusOneSquare (evenMinusOne n)) (oneLeft u))
+
+  oddMinusOne : ∀ n → pow minusOne (suc (twice n)) ≡ minusOne
+  oddMinusOne n = trans (cong (minusOne ⊗_) (evenMinusOne n)) (oneRight minusOne)
+
+
 rationalAuthority : P.CyclicPhaseCoefficientAuthority ℚ 1
 rationalAuthority = P.cyclicPhaseCoefficientAuthority
   0ℚ 1ℚ Rat._+_ Rat._*_ 1ℚ (λ _ _ → 1ℚ) (λ _ _ → 1ℚ)
@@ -192,3 +214,54 @@ dyadicHalfPower n = halfPower (stage n)
 dyadicFullPower : ∀ n → Calc.pow (frame (stage n)) (dyadicRoot n) (order n)
   ≡ P.oneCoefficient (Frame.A (frame (stage n)))
 dyadicFullPower n = fullPower (stage n)
+
+
+-- Every positive exponent strictly below the full order reaches -1
+-- at some positive power. This pays the dyadic primitive-difference
+-- witness without invoking irreducibility or a general field inverse.
+parity : (d : Nat) → (Σ Nat (λ k → d ≡ twice k)) ⊎
+  (Σ Nat (λ k → d ≡ suc (twice k)))
+parity zero = inj₁ (zero , refl)
+parity (suc zero) = inj₂ (zero , refl)
+parity (suc (suc d)) with parity d
+... | inj₁ (k , eq) = inj₁ (suc k , cong suc (cong suc eq))
+... | inj₂ (k , eq) = inj₂ (suc k , cong suc (cong suc eq))
+
+twiceReflect : ∀ a b → twice a < twice b → a < b
+twiceReflect zero zero ()
+twiceReflect zero (suc b) _ = s≤s z≤n
+twiceReflect (suc a) zero ()
+twiceReflect (suc a) (suc b) (s≤s (s≤s h)) =
+  s≤s (twiceReflect a b h)
+
+HalfHit : ∀ {n} (s : Stage n) → Nat → Set
+HalfHit s d = Σ Nat λ h → Calc.pow (frame s)
+  (Calc.pow (frame s) (root s) d) (suc h) ≡ Frame.minusOne (frame s)
+
+halfOrderPositive : ∀ n → Σ Nat (λ k → halfOrder n ≡ suc k)
+halfOrderPositive zero = zero , refl
+halfOrderPositive (suc n) with halfOrderPositive n
+... | k , eq = suc (twice k) , cong twice eq
+
+oddHit : ∀ {n} (s : Stage n) k → HalfHit s (suc (twice k))
+oddHit {n} s k with halfOrderPositive n
+... | h , eq = h ,
+  trans (cong (C.pow (C.pow (root s) (suc (twice k)))) (sym eq))
+    (trans (C.powCommute (root s) (suc (twice k)) (halfOrder n))
+      (trans (cong (λ x → C.pow x (suc (twice k))) (halfPower s))
+        (C.oddMinusOne k)))
+  where module C = Calc (frame s)
+
+halfHit : ∀ n d → (d ≡ zero → ⊥) → d < order n → HalfHit (stage n) d
+halfHit zero zero nz bound = ⊥-elim (nz refl)
+halfHit zero (suc zero) nz bound = oddHit initial zero
+halfHit zero (suc (suc d)) nz (s≤s (s≤s ()))
+halfHit (suc n) d nz bound with parity d
+... | inj₂ (k , refl) = oddHit (stage (suc n)) k
+... | inj₁ (k , refl) with halfHit n k
+  (λ eq → nz (cong twice eq)) (twiceReflect k (order n) bound)
+...   | h , proof = h ,
+  trans (cong (λ x → S.New.pow x (suc h)) (S.rootPowerDouble k))
+    (trans (S.E.powerEmbed (S.Old.pow (root (stage n)) k) (suc h))
+      (cong S.E.embed proof))
+  where module S = Step (frame (stage n)) (root (stage n))
