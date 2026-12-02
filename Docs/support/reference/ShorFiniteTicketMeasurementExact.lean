@@ -1,5 +1,7 @@
 import Mathlib.Probability.Distributions.Uniform
 import Mathlib.Tactic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Mathlib.MeasureTheory.Measure.Map
 
 /-!
 Executable ticket selection for nonnegative integer weights. The explicit
@@ -99,4 +101,62 @@ theorem conditional_accepted_mass (p r : ℝ) (n : ℕ)
 #print axioms attempt_fiber
 #print axioms replay_refusal
 #print axioms conditional_accepted_mass
+
+
+-- Exact half-open intervals for arbitrary real-valued cumulative cuts.
+-- This uses the genuine uniform measure on [0,1), not finite rational
+-- tickets masquerading as a sampler for irrational probabilities.
+section RealInterval
+open MeasureTheory Set
+open scoped ENNReal
+
+noncomputable def uniformUnit : Measure ℝ :=
+  volume.restrict (Ico 0 1)
+
+theorem uniformUnit_total : uniformUnit Set.univ = 1 := by
+  rw [uniformUnit, Measure.restrict_apply MeasurableSet.univ]
+  simp [Real.volume_Ico]
+
+theorem uniformUnit_interval (a b : ℝ) (ha : 0 ≤ a) (hb : b ≤ 1) :
+    uniformUnit (Ico a b) = ENNReal.ofReal (b-a) := by
+  rw [uniformUnit, Measure.restrict_apply measurableSet_Ico]
+  have hsub : Ico a b ⊆ Ico (0:ℝ) 1 := by
+    intro x hx
+    exact ⟨ha.trans hx.1, hx.2.trans_le hb⟩
+  rw [Set.inter_eq_left.mpr hsub, Real.volume_Ico]
+
+-- An independently supplied cumulative partition, with its actual
+-- interval fibres, realizes the given finite probability law.
+theorem interval_observation (I : Type*) [MeasurableSpace I]
+    (observe : ℝ → I) (hm : Measurable observe)
+    (lo hi : I → ℝ)
+    (hlo : ∀ i, 0 ≤ lo i) (hhi : ∀ i, hi i ≤ 1)
+    (hs : ∀ i, MeasurableSet ({i} : Set I))
+    (fibres : ∀ i, (observe ⁻¹' {i}) ∩ Ico (0:ℝ) 1 = Ico (lo i) (hi i))
+    (i : I) :
+    uniformUnit.map observe {i} = ENNReal.ofReal (hi i-lo i) := by
+  rw [Measure.map_apply hm (hs i), uniformUnit,
+    Measure.restrict_apply (hm (hs i)), fibres i, Real.volume_Ico]
+
+-- Each length-2^-b dyadic cell can be admitted only if wholly
+-- contained in a single outcome interval. A straddling cell refuses.
+-- The ambiguous mass at any one boundary is bounded by one cell.
+theorem crossing_cell_width (a b c : ℝ) (h : 0 ≤ c)
+    (ha : a ≤ b) (hb : b ≤ a+c) :
+    b-a ≤ c := by linarith
+
+theorem total_boundary_budget (B : ℕ) (width : ℝ)
+    (h : 0 ≤ width) (mass : Fin B → ℝ)
+    (bound : ∀ i, mass i ≤ width) :
+    (∑ i, mass i) ≤ B * width := by
+  calc
+    (∑ i, mass i) ≤ ∑ _ : Fin B, width :=
+      Finset.sum_le_sum (fun i _ => bound i)
+    _ = B * width := by simp
+
+#print axioms uniformUnit_interval
+#print axioms interval_observation
+#print axioms total_boundary_budget
+end RealInterval
+
 end DASHI.ShorFiniteTicketMeasurementExact
