@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+timeout 90s "${CXX:-g++}" -O2 -std=c++17 check_pi_gpu_receipt_format.cpp -lgmpxx -lgmp -lcrypto -o "$work/test"
+timeout 90s "$work/test" "$work"
+cmp "$work/16.receipt" ../../Docs/support/reference/Paper9NativeBatch16.receipt
+timeout 90s python3 - "$work" <<'PY'
+import pathlib,sys
+sys.path.insert(0,"..")
+import paper9_native_receipt_to_agda as owner
+root=pathlib.Path(sys.argv[1])
+for d in (0,16,32,128,512,1024,3000):
+    doc=owner.parse_native((root/f"{d}.receipt").read_text(),root/f"{d}.trace")
+    owner.prefixes(doc,sorted(set((0,min(16,d),d))))
+    if doc["digits"]!=d: raise ValueError("fixture depth")
+print("GPU_RECEIPT_FORMAT_PASS depths=7 fixture16=byte-identical",flush=True)
+PY

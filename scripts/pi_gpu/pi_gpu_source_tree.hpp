@@ -17,8 +17,9 @@ struct Plan {
 };
 static void factorText(std::ostream& os,const Z& z){os<<z.get_str()<<'\n';}
 template<class Backend>
-static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins,std::ostream* canonical=nullptr){
- need(a<b&&b<=256);
+static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins,std::ostream* canonical=nullptr,unsigned cutoffCap=256){
+ need(a<b&&b<=cutoffCap&&cutoffCap<=(1u<<20));
+ size_t valuationSubmissions=0,releasedChildren=0;
  P9::Atlas atlas(6*b);Plan plan;size_t root=plan.build(a,b,atlas);
  for(size_t level=1;level<plan.levels.size();++level){
   auto& row=plan.levels[level];
@@ -26,9 +27,16 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
    size_t last=std::min(row.size(),first+Backend::batchCap/4);
    struct Pending {size_t idx;P9::LedgerCut cut;std::array<std::pair<Z,Z>,4> ops;};
    std::vector<Pending> pending;std::vector<typename Backend::Operand> inputs;
+   std::vector<std::pair<const P9::Node*,const P9::Node*>> children;
+   for(size_t j=first;j<last;++j){
+    const auto& e=plan.nodes[row[j]];
+    children.emplace_back(&plan.nodes[e.l].node,&plan.nodes[e.r].node);
+   }
+   auto cuts=batchDeviceCuts(h,valuationSpv,children,valuationSubmissions);
+   need(cuts.size()==last-first);
    for(size_t j=first;j<last;++j){
     size_t idx=row[j];auto& e=plan.nodes[idx];const auto& l=plan.nodes[e.l].node;const auto& r=plan.nodes[e.r].node;
-    auto cut=deviceCut(h,valuationSpv,l,r);Z g=P9::product(cut.g,0,cut.g.size()),lp=l.x.p,rq=r.x.q;
+    auto cut=std::move(cuts[j-first]);Z g=P9::product(cut.g,0,cut.g.size()),lp=l.x.p,rq=r.x.q;
     Z independent;mpz_gcd(independent.get_mpz_t(),lp.get_mpz_t(),rq.get_mpz_t());need(g==independent);
     e.factor=g;P9::divide(lp,g);P9::divide(rq,g);
     Pending task{idx,std::move(cut),{{{lp,r.x.p},{l.x.q,rq},{l.x.t,rq},{lp,r.x.t}}}};
@@ -43,9 +51,13 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
     Triple t{z[0],z[1],z[2]+z[3]};auto& e=plan.nodes[task.idx];
     need(abs(t.p)==P9::product(task.cut.p,0,task.cut.p.size())&&t.q==P9::product(task.cut.q,0,task.cut.q.size()));
     e.node={std::move(t),std::move(task.cut.p),std::move(task.cut.q)};++joins;
+    // Literal midpoint topology is a tree: each child has exactly one
+    // consumer. Keep its address and factor, release its arithmetic fibre.
+    plan.nodes[e.l].node=P9::Node{};plan.nodes[e.r].node=P9::Node{};releasedChildren+=2;
    }
   }
  }
+ need(releasedChildren==2*size_t(b-a-1));
  // Original canonical factor stream, independent walk, and original GMP root.
  std::ostringstream got,refTrace;for(auto& e:plan.nodes)if(e.level)factorText(got,e.factor);
  auto cpu=P9::walk(a,b,&atlas,1,true,&refTrace,factorText);auto ref=split(a,b,2);
@@ -59,19 +71,19 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
   for(const auto& e:plan.nodes)if(e.level)paper9_receipt::writeFactor(*canonical,e.factor);
   need(bool(*canonical));
  }
- std::cout<<"RESIDENT_TREE interval="<<a<<":"<<b<<" levels="<<plan.levels.size()<<" trace_sha="<<sha(got.str())<<" exact=1\n"<<std::flush;
+ std::cout<<"RESIDENT_TREE interval="<<a<<":"<<b<<" levels="<<plan.levels.size()<<" valuation_submissions="<<valuationSubmissions<<" released_children="<<releasedChildren<<" trace_sha="<<sha(got.str())<<" exact=1\n"<<std::flush;
  return node;
 }
 // Same literal native receipt and one-floor endpoint as original GMP.
 template<class Backend>
 static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned digits,size_t& joins,
- const char* receiptPath=nullptr,const char* tracePath=nullptr){
- need((receiptPath==nullptr)==(tracePath==nullptr)&&digits<=3000);
+ const char* receiptPath=nullptr,const char* tracePath=nullptr,unsigned cutoffCap=256){
+ need((receiptPath==nullptr)==(tracePath==nullptr)&&cutoffCap>=2&&cutoffCap<=(1u<<20)&&digits/14+2<=cutoffCap);
  unsigned n=digits/14+2,bits=static_cast<unsigned>(ceil(digits*log2(10.0)))+64;
  Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
  for(unsigned attempt=1;attempt<=4;++attempt){
   std::ostringstream trace(std::ios::out|std::ios::binary);
-  auto s=run(h,gpu,valuationSpv,0,n,joins,tracePath?&trace:nullptr).x;
+  auto s=run(h,gpu,valuationSpv,0,n,joins,tracePath?&trace:nullptr,cutoffCap).x;
   auto leaf=split(n,n+1,2);
   Triple adjacent{s.p*leaf.p,s.q*leaf.q,s.t*leaf.q+s.p*leaf.t};
   Z scale=Z(1)<<bits,z,radicand=10005*scale*scale;mpz_sqrt(z.get_mpz_t(),radicand.get_mpz_t());

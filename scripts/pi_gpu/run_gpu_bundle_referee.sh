@@ -20,7 +20,7 @@ timeout 90s "$cxx" -O2 -std=c++17 -pthread pi_gpu_bundle_candidate.cpp -lvulkan 
 timeout 90s "$cxx" -O2 -std=c++17 -pthread ../paper9_gmp_native_certificate.cpp -lgmpxx -lgmp -lcrypto -o "$work/gmp"
 # The checkpoint is outside the immutable bundle directory. A changed
 # compiled binary or shader set gets its own campaign, not stale reuse.
-fingerprint=$( (sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv; sha256sum ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py) | awk '{print $1}' | sha256sum | cut -d' ' -f1)
+fingerprint=$( (printf '%s\n' "$PAPER9_GPU_DEVICE" "${PAPER9_GPU_MAX_WORDS:-4096}" "${PAPER9_GPU_MAX_CUTOFF:-256}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}"; cat /proc/sys/kernel/random/boot_id; sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv; sha256sum ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py) | awk '{print $1}' | sha256sum | cut -d' ' -f1)
 checkpoint="${root}.campaign/$fingerprint"
 mkdir -p -- "$checkpoint"
 i=0; started=$SECONDS
@@ -38,9 +38,9 @@ import paper9_gmp_proof_bundle as owner
 f,root,mode,d=sys.argv[1:]
 row=json.loads(pathlib.Path(f).read_text())
 key=row["bundle"]
-assert len(key)==64 and all(c in "0123456789abcdef" for c in key)
+if not (len(key)==64 and all(c in "0123456789abcdef" for c in key)): raise ValueError("checkpoint bundle key")
 manifest=owner.verify(pathlib.Path(root)/key)
-assert manifest==row["manifest"] and manifest["mode"]==mode and manifest["depths"]==[0,16,int(d)]
+if not (manifest==row["manifest"] and manifest["mode"]==mode and manifest["depths"]==[0,16,int(d)]): raise ValueError("checkpoint identity")
 PY
   else
    python3 ../paper9_gmp_proof_bundle.py --binary "$binary" --root "$root" --depths 0 16 "$d" --mode "$mode" --timeout 90 > "$result.tmp"
@@ -54,8 +54,8 @@ PY
 import json, pathlib, sys
 p=pathlib.Path(sys.argv[1]); d=sys.argv[2]
 rows=[json.loads((p/f"{d}-{m}.json").read_text()) for m in ("reduced","gpu_schoolbook","gpu_ntt")]
-assert all(x["manifest"]["files"]==rows[0]["manifest"]["files"] for x in rows), "literal receipt/trace/prefix mismatch"
-assert all(x["manifest"]["kernel_checked"] is False for x in rows)
+if not all(x["manifest"]["files"]==rows[0]["manifest"]["files"] for x in rows): raise ValueError("literal receipt/trace/prefix mismatch")
+if not all(x["manifest"]["kernel_checked"] is False for x in rows): raise ValueError("unexpected kernel status")
 print("GPU_BUNDLE_MATCH digits="+d+" bundles="+",".join(x["bundle"] for x in rows),flush=True)
 PY
 done

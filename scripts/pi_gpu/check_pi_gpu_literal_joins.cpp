@@ -41,6 +41,49 @@ static P9::LedgerCut deviceCut(Host& h,const char* shader,const P9::Node& l,cons
  auto same=[](const P9::Factors& a,const P9::Factors& b){return a.size()==b.size()&&std::equal(a.begin(),a.end(),b.begin(),[](auto x,auto y){return x.p==y.p&&x.e==y.e;});};
  need(same(cut.g,ref.g)&&same(cut.p,ref.p)&&same(cut.q,ref.q));return cut;
 }
+// Each join keeps its own prime-key chart, even where adjacent joins
+// share a prime. Concatenate rows for one hardware dispatch and recover
+// cuts by the ordered per-join boundaries. The original deviceCut above
+// remains the independent single-join device referee.
+static std::vector<P9::LedgerCut> batchDeviceCuts(Host& h,const char* shader,
+ const std::vector<std::pair<const P9::Node*,const P9::Node*>>& joins,size_t& submissions){
+ need(!joins.empty());
+ struct KeyRow {U prime;V exponents;};
+ std::vector<KeyRow> rows;std::vector<size_t> ends;Words input;
+ for(const auto& lr:joins){
+  need(lr.first&&lr.second);
+  std::map<U,V> support;
+  auto fill=[&](const P9::Factors& f,unsigned j){
+   for(auto v:f){need(v.p>1&&v.e>0&&support[v.p][j]==0);support[v.p][j]=v.e;}
+  };
+  fill(lr.first->p,0);fill(lr.first->q,1);fill(lr.second->p,2);fill(lr.second->q,3);
+  for(const auto& e:support){rows.push_back({e.first,e.second});input.insert(input.end(),e.second.begin(),e.second.end());}
+  ends.push_back(rows.size());
+ }
+ std::vector<P9::LedgerCut> cuts(joins.size());Words output;
+ if(!rows.empty()){
+  need(rows.size()<=UINT32_MAX/4);
+  U n=static_cast<U>(rows.size());
+  output=Job(h).run(shader,{input},input.size(),{n},(n+255)/256,1,256);++submissions;
+  need(output.size()==input.size());
+ }
+ size_t first=0;
+ auto same=[](const P9::Factors& a,const P9::Factors& b){return a.size()==b.size()&&std::equal(a.begin(),a.end(),b.begin(),[](auto x,auto y){return x.p==y.p&&x.e==y.e;});};
+ for(size_t j=0;j<joins.size();++j){
+  auto& cut=cuts[j];
+  for(size_t i=first;i<ends[j];++i){
+   auto expect=valuation(rows[i].exponents);
+   need(expect[3]==0&&std::equal(expect.begin(),expect.end(),output.begin()+4*i));
+   P9::addFactor(cut.g,rows[i].prime,output[4*i]);
+   P9::addFactor(cut.p,rows[i].prime,output[4*i+1]);
+   P9::addFactor(cut.q,rows[i].prime,output[4*i+2]);
+  }
+  const auto& l=*joins[j].first;const auto& r=*joins[j].second;
+  auto ref=P9::ledgerJoin(l.p,l.q,r.p,r.q);
+  need(same(cut.g,ref.g)&&same(cut.p,ref.p)&&same(cut.q,ref.q));first=ends[j];
+ }
+ need(first==rows.size());return cuts;
+}
 #ifndef PAPER9_LITERAL_NO_MAIN
 int main(int argc,char** argv){try{
  if(argc!=8){std::cerr<<"usage: literal_join valuation.spv limb.spv reduce.spv init.spv scan.spv emit.spv device_index\n";return 2;}
