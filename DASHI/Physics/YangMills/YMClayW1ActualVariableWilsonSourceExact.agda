@@ -23,7 +23,7 @@ import Data.Vec.Base as V
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; subst; trans)
 
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _*ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -42,6 +42,8 @@ import DASHI.Physics.YangMills.YMClayW1VariableScaleSourceFamilyExact as Var
 
 open import DASHI.Physics.YangMills.YMClayW1VariableDyadicArityExact public
 import DASHI.Physics.YangMills.YMClayR445VariableDyadicBondSlotExact as Geo
+import DASHI.Physics.YangMills.BalabanClayGate4CMP109PrintedPathFormulaExact as Printed
+import DASHI.Physics.YangMills.CompactLieGroupCore as Group
 
 geometrySideExact : ∀ m → (suc m * 2) ≡ suc (m + suc m)
 geometrySideExact m = trans (*-comm (suc m) 2) (sym (fineSideDouble m))
@@ -360,3 +362,134 @@ module _ {Matrix Complex : Set} {N : Nat}
             normalization left right
   actualVariableWilsonCovarianceAt =
     Source.covarianceAt physicalWeight
+
+  ----------------------------------------------------------------------
+  -- W0/Y2: retain the nonlinear printed averaging output on the SAME
+  -- original native field, with the existing W chart as integration
+  -- coordinates.  Bałaban CMP109 (0.12) owns Q; DASHI owns this exact
+  -- pullback and relative-output bookkeeping.  The supplied printedData
+  -- must still be realized by the physical contour/log/normalization
+  -- source, and the literal L13 versus dyadic domain correspondence is
+  -- NOT assumed here. This does not change variables W -> Q.
+  ----------------------------------------------------------------------
+
+  module PrintedPhysical (m : Nat) {FineSite Lie Scalar : Set}
+    (printed : Printed.PrintedCMP109Equation012Data
+      (Geo.Geometry.FineBond (suc m) → Link)
+      (Geo.Geometry.CoarseBond (suc m)) FineSite Link Lie Scalar) where
+
+    module G = Geo.Geometry (suc m)
+
+    NativeField : Set
+    NativeField = G.FineBond → Link
+
+    CoarseField : Set
+    CoarseField = G.CoarseBond → Link
+
+    -- Read the exact ORIGINAL native link field, not chart-order indices.
+    nativeField : Vec Pair (pairCount m) → Vec Link (spectatorCount m) → NativeField
+    nativeField pairs spectators =
+      Codec.decodeOriginalBonds (suc m * 2)
+        (subst (Vec Link) (sym (geometryCountExact m))
+          (joinFineBonds m pairs spectators))
+
+    nativeFieldAtOriginalPositions :
+      (f : NativeField) (bond : G.FineBond) →
+      nativeField (Positional.selectedPairs m f) (Positional.spectators m f) bond ≡ f bond
+    nativeFieldAtOriginalPositions f bond =
+      trans
+        (cong (λ v → Codec.decodeOriginalBonds (suc m * 2)
+          (subst (Vec Link) (sym (geometryCountExact m)) v) bond)
+          (joinOriginalFieldAtPhysicalPositions m f))
+        (trans
+          (cong (λ v → Codec.decodeOriginalBonds (suc m * 2) v bond)
+            (unsubstThenSubst (geometryCountExact m)
+              (Codec.encodeOriginalBonds (suc m * 2) f)))
+          (Codec.originalBondsDecodeEncodeAt (suc m * 2) f bond))
+
+    group : Group.Group Link
+    group = SUN.sunMatrixGroup theory
+
+    W : NativeField → CoarseField
+    W f b = Group.multiply group (f (G.firstFineBond b)) (f (G.secondFineBond b))
+
+    Q : NativeField → CoarseField
+    Q = Printed.printedEquation012Map printed
+
+    -- Relative defect, not a replacement of Q by a straight holonomy.
+    D : NativeField → CoarseField
+    D f b = Group.multiply group (Q f b) (Group.inverse group (W f b))
+
+    defectReconstructsPrinted : (f : NativeField) (b : G.CoarseBond) →
+      Group.multiply group (D f b) (W f b) ≡ Q f b
+    defectReconstructsPrinted f b =
+      trans
+        (Group.multiplyAssociative group (Q f b) (Group.inverse group (W f b)) (W f b))
+        (trans
+          (cong (Group.multiply group (Q f b)) (Group.inverseLeft group (W f b)))
+          (Group.identityRight group (Q f b)))
+
+    printedEqualsStraightIffDefectIdentityForward :
+      (f : NativeField) (b : G.CoarseBond) → Q f b ≡ W f b →
+      D f b ≡ Group.identity group
+    printedEqualsStraightIffDefectIdentityForward f b eq =
+      trans (cong (λ q → Group.multiply group q (Group.inverse group (W f b))) eq)
+        (Group.inverseRight group (W f b))
+
+    printedEqualsStraightIffDefectIdentityBackward :
+      (f : NativeField) (b : G.CoarseBond) → D f b ≡ Group.identity group →
+      Q f b ≡ W f b
+    printedEqualsStraightIffDefectIdentityBackward f b eq =
+      trans (sym (defectReconstructsPrinted f b))
+        (trans (cong (λ d → Group.multiply group d (W f b)) eq)
+          (Group.identityLeft group (W f b)))
+
+    QAt : Vec Pair (pairCount m) → Vec Link (spectatorCount m) → CoarseField
+    QAt pairs spectators = Q (nativeField pairs spectators)
+
+    WAt : Vec Pair (pairCount m) → Vec Link (spectatorCount m) → CoarseField
+    WAt pairs spectators = W (nativeField pairs spectators)
+
+    DAt : Vec Pair (pairCount m) → Vec Link (spectatorCount m) → CoarseField
+    DAt pairs spectators = D (nativeField pairs spectators)
+
+    -- The mark is evaluated on Q with its FULL dependence on pair and
+    -- spectator links; it never becomes a function of W alone.
+    QMarkedWeight : (CoarseField → ℝ) →
+      Vec Pair (pairCount m) → Vec Link (spectatorCount m) → ℝ
+    QMarkedWeight mark pairs spectators =
+      physicalWeight m pairs spectators *ℝ mark (QAt pairs spectators)
+
+    QMarkedIntegralExact : (mark : CoarseField → ℝ) →
+      Source.fineCoefficient m (QMarkedWeight mark)
+      ≡ Source.coarseCoefficient m (QMarkedWeight mark)
+    QMarkedIntegralExact mark = Source.coefficientEqual m (QMarkedWeight mark)
+
+    -- Source restriction/FP factors, if supplied, remain within the
+    -- original coupled integral.  This is an equality for arbitrary
+    -- ordinary density factors, not the assertion that they represent
+    -- the actual source delta constraints or a coarea measure.
+    QRestrictedMarkedWeight :
+      (NativeField → ℝ) → (CoarseField → ℝ) → (CoarseField → ℝ) →
+      Vec Pair (pairCount m) → Vec Link (spectatorCount m) → ℝ
+    QRestrictedMarkedWeight density left right pairs spectators =
+      ((physicalWeight m pairs spectators *ℝ density (nativeField pairs spectators))
+        *ℝ left (QAt pairs spectators)) *ℝ right (QAt pairs spectators)
+
+    QRestrictedTwoMarkIntegralExact :
+      (density : NativeField → ℝ) (left right : CoarseField → ℝ) →
+      Source.fineCoefficient m (QRestrictedMarkedWeight density left right)
+      ≡ Source.coarseCoefficient m (QRestrictedMarkedWeight density left right)
+    QRestrictedTwoMarkIntegralExact density left right =
+      Source.coefficientEqual m (QRestrictedMarkedWeight density left right)
+
+    -- The exact nonlinear readout may equivalently be reconstructed from
+    -- (D,W) under that same integral. Retain the function-valued Q mark;
+    -- do not assert function extensionality on arbitrary ℝ observables.
+    QReconstructedAtBond :
+      (pairs : Vec Pair (pairCount m)) (spectators : Vec Link (spectatorCount m))
+      (bond : G.CoarseBond) →
+      Group.multiply group (DAt pairs spectators bond) (WAt pairs spectators bond)
+      ≡ QAt pairs spectators bond
+    QReconstructedAtBond pairs spectators bond =
+      defectReconstructsPrinted (nativeField pairs spectators) bond
