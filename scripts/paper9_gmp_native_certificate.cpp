@@ -15,6 +15,7 @@
 #include "pi_p0_certified_prefix_batch.hpp"
 #include "pi_p0_affine_edge_retry.hpp"
 #include "pi_p0_valuation_trace_dag.hpp"
+#include "pi_p0_stable_prefix_forest.hpp"
 #include "pi_p0_peeled_corner.hpp"
 
 static void require(bool b, const char* msg) {
@@ -207,7 +208,7 @@ static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bit
  o<<"floor "<<x<<"\nsha "<<paper9_prefix_batch::digest(x)<<"\n";
 }
 
-static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* session=nullptr,unsigned requestedNext=0) {
+static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* session=nullptr,unsigned requestedNext=0,paper9_valuation::StableForest* forestSession=nullptr) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";
   const std::string mode=(!batch&&argc==5)?argv[4]:"";
@@ -215,17 +216,18 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
   const bool valuation4=mode=="--compact-trace-valuation4";
   const bool valuationAdaptive=mode=="--compact-trace-valuation4-adaptive";
   const bool gcd4=mode=="--compact-trace-gcd4";
-  const bool peeled=mode=="--compact-trace-valuation4-dag-peeled";
-  const bool valuationDAGAdaptive=peeled||mode=="--compact-trace-valuation4-dag-adaptive";
+  const bool forestMode=mode=="--compact-trace-stable-forest-peeled";
+  const bool peeled=forestMode||mode=="--compact-trace-valuation4-dag-peeled";
+  const bool valuationDAGAdaptive=(!forestMode&&peeled)||mode=="--compact-trace-valuation4-dag-adaptive";
   const bool valuationDAG=valuationDAGAdaptive||mode=="--compact-trace-valuation4-dag";
-  const bool parallelMode=valuation1||valuation4||valuationAdaptive||valuationDAG||gcd4;
-  const bool adaptive=valuationDAGAdaptive||valuationAdaptive||mode=="--compact-trace-fused-adaptive";
+  const bool parallelMode=valuation1||valuation4||valuationAdaptive||valuationDAG||gcd4||forestMode;
+  const bool adaptive=forestMode||valuationDAGAdaptive||valuationAdaptive||mode=="--compact-trace-fused-adaptive";
   const bool dag=mode=="--compact-trace-fused-adaptive"||mode=="--compact-trace-fused-dag";
   const bool reduced=parallelMode||dag||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced");
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
-   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive|--compact-trace-valuation4-dag-peeled]] or --batch receipt-path|- depth...\n";
+   std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive|--compact-trace-valuation4-dag-peeled|--compact-trace-stable-forest-peeled]] or --batch receipt-path|- depth...\n";
    return 2;
   }
   auto parseDepth=[](const char* arg){
@@ -264,6 +266,13 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
    }else{ownedValuationDAG.emplace(writeFactor,PrefixDAG::canonical);valuationTraceDAG=&*ownedValuationDAG;}
   }
   require(!session||valuationDAG,"session requires valuation DAG");
+  require(!forestSession||forestMode,"forest session requires forest mode");
+  std::optional<paper9_valuation::StableForest> ownedForest;
+  if(forestMode&&!forestSession)ownedForest.emplace(64u*1024u*1024u);
+  auto* forest=forestMode?(forestSession?forestSession:&*ownedForest):nullptr;
+  std::optional<paper9_valuation::StableForest::Entry> forestRoot;
+  uint64_t forestRequests=0,forestComputed=0,forestReused=0;
+  double forestTraceMs=0;
   uint64_t scheduledMerges=0,rootReuseMerges=0;
   unsigned rootRepairs=0,seriesRepairs=0,squareSlackRepairs=0;
   std::optional<Triple> savedRoot,savedAdjacent;
@@ -291,7 +300,12 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
    }else if(reduced){
     reducedStage.emplace(std::ios::in|std::ios::out|std::ios::binary);
     reducedStage->write("P9GCD1\n",7);writeU32(*reducedStage,n);
-    if(valuationDAG){
+    if(forestMode){
+     forestRoot=forest->request(n,true,4);a=forestRoot->value->x;
+     ++forestRequests;forestComputed+=forest->stats.joins;forestReused+=forest->stats.reused;
+     // Only header is staged; the original canonical trace is generated
+     // AFTER strict admission, never on a discarded series/root attempt.
+    }else if(valuationDAG){
      const unsigned nextRoot=session?requestedNext:n+std::max(1u,n/16);
      scheduledMerges+=n-1;
      a=valuationTraceDAG->run(n,nextRoot,*reducedStage);
@@ -310,7 +324,7 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
        valuation1?1:4,true,&*reducedStage,writeFactor).x;
     }else a=traceSplit(0,n,2,*reducedStage,true,true);
     require(bool(*reducedStage),"staged reduced trace write failed");
-    ++traceTraversals;
+    if(!forestMode)++traceTraversals;
    }else if(fused){
     staged.emplace(std::ios::out|std::ios::binary);
     staged->write("P9GCD1\n",7);writeU32(*staged,n);
@@ -347,6 +361,13 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
     admitted=w.highN*decimal<(x+1)*w.highD;
    }
    if(admitted){
+    if(forestMode){
+     auto t0=Clock::now();require(forestRoot.has_value(),"missing forest root");
+     auto ledger=paper9_valuation::canonicalLedger(0,n,forest->atlas,4,*reducedStage,writeFactor);
+     auto same=[](const auto& x,const auto& y){return x.size()==y.size()&&std::equal(x.begin(),x.end(),y.begin(),[](auto a,auto b){return a.p==b.p&&a.e==b.e;});};
+     require(same(ledger.p,forestRoot->value->p)&&same(ledger.q,forestRoot->value->q),"canonical ledger mismatch");
+     ++traceTraversals;forestTraceMs+=elapsed(t0);
+    }
     const double computeMs=elapsed(started);
     const std::string output=x.get_str();
     const auto receiptStarted=Clock::now();
@@ -394,9 +415,9 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
               <<" receipt_ms="<<receiptMs<<" consumer_ms="<<elapsed(consumerStarted)
               <<" total_ms="<<elapsed(started)<<"\n";
     }
-    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(peeled?"valuation4_dag_peeled":(valuationDAG?(valuationDAGAdaptive?"valuation4_dag_adaptive":"valuation4_dag"):(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission")))))))
+    if(compact)std::cout<<"TRACE_SUMMARY mode="<<(forestMode?"stable_forest_peeled":(peeled?"valuation4_dag_peeled":(valuationDAG?(valuationDAGAdaptive?"valuation4_dag_adaptive":"valuation4_dag"):(parallelMode?(valuation1?"valuation1":(valuation4?"valuation4":(gcd4?"gcd4":"valuation4_adaptive"))):(adaptive?"fused_adaptive":(dag?"fused_dag":(reduced?"fused_reduced":(fused?"fused":"post_admission"))))))))
       <<" attempts="<<attempts<<" trace_traversals="<<traceTraversals
-      <<" source_traversals="<<(fused?traceTraversals:attempts+traceTraversals)
+      <<" source_traversals="<<(forestMode?forestRequests:(fused?traceTraversals:attempts+traceTraversals))
       <<" discarded_traces="<<discardedTraces<<"\n";
     if(dag)std::cout<<"DAG_SUMMARY hits="<<prefixDAG->hits
       <<" reused_merges="<<prefixDAG->reusedMerges<<" computed_merges="<<prefixDAG->computedMerges
@@ -411,6 +432,9 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
       <<" atlas_new_slots="<<valuationTraceDAG->atlasNewSlots
       <<" atlas_microseconds="<<static_cast<uint64_t>(valuationTraceDAG->atlasMs*1000)
       <<" atlas_resident_bytes="<<valuationTraceDAG->residentAtlas.spf.capacity()*sizeof(unsigned)<<"\n";
+    if(forestMode)std::cout<<"FOREST_SUMMARY requests="<<forestRequests<<" computed_merges="<<forestComputed
+      <<" reused_merges="<<forestReused<<" retained_payload="<<forest->stableBytes+(forest->last.value?paper9_valuation::StableForest::payload(forest->last):0)
+      <<" peak_retained_payload="<<forest->peakStableBytes<<" payload_budget="<<forest->budget<<" trace_microseconds="<<static_cast<uint64_t>(forestTraceMs*1000)<<"\n";
     if(peeled)std::cout<<"PEELED_SUMMARY builds="<<peeledBuilds<<" reuses="<<peeledReuses<<"\n";
     if(adaptive)std::cout<<"REPAIR_SUMMARY root_repairs="<<rootRepairs
       <<" series_repairs="<<seriesRepairs<<" square_slack_repairs="<<squareSlackRepairs
@@ -443,7 +467,7 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
      savedTrace.emplace(std::move(*reducedStage));
      bits+=db;continue;
     }
-    ++seriesRepairs;++discardedTraces;
+    ++seriesRepairs;if(!forestMode)++discardedTraces;
    }
    if(dag)prefixDAG->retry(std::move(*reducedStage));
    if(valuationDAG)valuationTraceDAG->retry();
@@ -457,9 +481,10 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
 // retaining only canonical subtrees. Raw receipts are candidate files, not
 // independently replayed immutable proof bundles.
 int main(int argc,char** argv){
- if(argc<2||std::string(argv[1])!="--session")return runCertificate(argc,argv);
+ const bool forestMode=argc>=2&&std::string(argv[1])=="--session-forest";
+ if(argc<2||(!forestMode&&std::string(argv[1])!="--session"))return runCertificate(argc,argv);
  try{
-  require(argc>=5,"usage: --session NEW_DIRECTORY RETAINED_BYTES depth...");
+  require(argc>=5,"usage: --session|--session-forest NEW_DIRECTORY RETAINED_BYTES depth...");
   auto number=[](const std::string& s){
    require(!s.empty()&&s.find_first_not_of("0123456789")==std::string::npos,"invalid unsigned session argument");
    size_t end=0;auto n=std::stoull(s,&end);require(end==s.size(),"invalid session number");return n;
@@ -469,14 +494,15 @@ int main(int argc,char** argv){
   for(int i=4;i<argc;++i){auto n=number(argv[i]);require(n<=139999972u,"session cutoff bound");depths.push_back(static_cast<unsigned>(n));}
   auto folder=std::filesystem::path(argv[2]);require(std::filesystem::create_directory(folder),"session needs a new private directory");
   paper9_valuation::TraceDAG session(writeFactor,PrefixDAG::canonical,static_cast<size_t>(budget));
+  paper9_valuation::StableForest forest(static_cast<size_t>(budget));
   for(size_t i=0;i<depths.size();++i){
    auto stem=folder/("candidate-"+std::to_string(i));
-   std::array<std::string,5> a{argv[0],std::to_string(depths[i]),stem.string()+".receipt",stem.string()+".trace","--compact-trace-valuation4-dag-peeled"};
+   std::array<std::string,5> a{argv[0],std::to_string(depths[i]),stem.string()+".receipt",stem.string()+".trace",forestMode?"--compact-trace-stable-forest-peeled":"--compact-trace-valuation4-dag-peeled"};
    std::array<char*,5> v;for(size_t j=0;j<a.size();++j)v[j]=a[j].data();
    unsigned next=i+1<depths.size()?depths[i+1]/14+2:0;
-   if(runCertificate(5,v.data(),&session,next))return 1;
+   if(runCertificate(5,v.data(),forestMode?nullptr:&session,next,forestMode?&forest:nullptr))return 1;
    std::cout<<"SESSION_CANDIDATE index="<<i<<" digits="<<depths[i]<<" next_cutoff="<<next
-    <<" retained_payload="<<session.retainedPayload<<" independent_replay=pending\n"<<std::flush;
+    <<" retained_payload="<<(forestMode?forest.stableBytes+(forest.last.value?paper9_valuation::StableForest::payload(forest.last):0):session.retainedPayload)<<" independent_replay=pending\n"<<std::flush;
   }
   return 0;
  }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
