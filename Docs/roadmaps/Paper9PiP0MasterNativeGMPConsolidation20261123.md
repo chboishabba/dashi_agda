@@ -4917,3 +4917,38 @@ Remaining P0 reverse chain:
    external comparison. No trustless free verification, fastest-pi,
    analytic same-real or universal claim from these finite proofs.
 No CI.
+
+### COMP6ac — finite spectral algebra and inverse product weld (2 December)
+
+Paper9SPVNTTSpectralExact supplies ordinary equality-based commutative
+field algebra, finite sum linearity, exchange and product expansion,
+power addition/multiplication/iteration, division-free geometric
+cancellation from the nontrivial fixed-point field law, diagonal and
+off-diagonal kernel evaluation, complete spectral inverse-product
+expansion and convolution given the concrete indicator, plus even/odd
+polynomial evaluation and same-square butterfly relation. Classical
+Fourier/NTT and polynomial multiplication prior art. No use of a
+complex normalized Fourier receipt as modular field proof. No
+assumed Fourier inversion or convolution law. Concrete p0/p1 field
+law instantiation, primitive root separation for every admissible
+index, finite support/zero padding, bit-reversed stage refinement,
+Montgomery word lowering and literal byte decoder remain explicit.
+All Agda source written, unexecuted kernel.
+
+Executed independent JS exact integer model: 63287 trial divisors
+across both primes, 42 dyadic stage root/inverse-length checks,
+144 full modular products and inverse round trips,
+16352 coefficient comparisons, 524416 exclusive butterfly slot
+visits, 10000 strict decimal bucket projection controls.
+The JS model uses actual bit reversal, stage slot formula and root
+convention but ordinary modular arithmetic, not device execution.
+Reproducible Python model added to native local referee; not claimed
+executed as committed here. Native replay coarsening and new formal
+sources have not been compiled or kernel checked in this cut.
+
+Next closure: instantiate concrete modular field, prove dyadic root
+separation and indicator/no-alias, inductively bind stage chart to
+evenOdd/sameSquare; compose actual Montgomery/CRT/carry decoder
+and signed tree. Bind P9GCD1 decoder to Paper9IndependentReplayReuseExact.
+Complete matched acceptance and costed certified performance selection.
+No CI, physical or record claim.

@@ -363,3 +363,7 @@ Exact timed native verifier blob 23eafbbe84bdbcdbaa53522348e52ec6f4ff6b8b locall
 ### P0 — deepest certificate projection and word weld
 
 COMP6ab keeps the intervening independent shared verifier publisher and adds coarsened native readout, matched CPU cache campaign option, and Montgomery algebraic welds; reuse the intervening Paper9IndependentReplayReuseExact literal-byte owner. Concrete field, decoder and SPIR-V proof obligations remain explicit. Source-only integration and kernels.
+
+### P0 — exact finite spectral algebra
+
+COMP6ac supplies finite-sum exchange/product expansion, geometric orthogonality, spectral inverse-product expansion and even/odd factorization. Concrete prime-field, dyadic indicator, literal stage and word refinement still require proof; finite modular model passes separately. No kernel claim.
