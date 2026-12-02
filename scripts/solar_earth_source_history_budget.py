@@ -80,3 +80,125 @@ def fixture():
     else:raise AssertionError('cross-carrier history')
     print('PASS exact covariance and net history arithmetic controls',flush=True)
 if __name__=='__main__':fixture()
+
+# Common indexed history chart. Do not average a source history before
+# applying time-varying receiving-state work forms.
+from solar_earth_observation_certificate import certificate, witness
+from solar_earth_common_source_comparison import psd, clean
+
+def indexed_chart(contract,windows):
+    """A stacked source amplitude chart with one block per clock bin.
+    Covariance blocks have units W in the declared normalized modes.
+    All cross-bin moments are retained if observed. Time weights enter
+    work forms exactly once. This is not a phasor approximation theorem.
+    """
+    keys=('source','boundary','clock','resources','unit','frame','basis','calibration')
+    if set(contract)!=set(keys) or any(not isinstance(contract[k],str) or not contract[k] for k in keys):
+        raise ValueError('complete history identity required')
+    if contract['unit'] not in ('J','normalized work'):
+        raise ValueError('work unit')
+    if not windows or len({w['id'] for w in windows})!=len(windows):
+        raise ValueError('unique time bins required')
+    durations=[];dimensions=[];end=None
+    for w in windows:
+        a,b=q(w['start_s']),q(w['end_s'])
+        n=w['modes']
+        if not isinstance(w['id'],str) or not w['id'] or type(n)!=int or n<1 or b<=a or (end is not None and a!=end):
+            raise ValueError('incomplete or overlapping clock')
+        durations.append(b-a);dimensions.append(n);end=b
+    return dict(contract=dict(contract),windows=tuple(w['id'] for w in windows),
+                durations=tuple(durations),dimensions=tuple(dimensions),
+                duration=sum(durations),dimension=sum(dimensions),
+                physical_admission=False)
+
+def indexed_form(chart,forms,nonnegative=False,incident_limited=False):
+    """One exact form per indexed window, in declared time-local basis.
+    Matrices may also be a signed contrast. Incident limit applies only
+    to a passive gross terminal form independently admitted in that
+    model, not to a controller-powered gross load.
+    """
+    if set(forms)!=set(chart['windows']):raise ValueError('missing history form')
+    blocks=[]
+    for k,n,dt in zip(chart['windows'],chart['dimensions'],chart['durations']):
+        D=S.Matrix(forms[k])
+        if D.shape!=(n,n) or D!=D.H or D.has(S.Float) or any(
+                not (S.re(v).is_Rational is True and S.im(v).is_Rational is True) for v in D):
+            raise ValueError('exact Hermitian work form required')
+        if nonnegative and not psd(D):raise ValueError('negative gross work form')
+        if incident_limited and (not psd(D) or not psd(S.eye(n)-D)):
+            raise ValueError('passive incident envelope')
+        blocks.append(dt*D)
+    return S.diag(*blocks)
+
+def indexed_covariance(chart,amplitudes):
+    """Exact deterministic stacked history witness; not an assertion
+    that an ensemble of arbitrary PSD moments is physically attainable."""
+    if set(amplitudes)!=set(chart['windows']):raise ValueError('missing source bins')
+    a=[]
+    for k,n in zip(chart['windows'],chart['dimensions']):
+        v=list(map(complex_q,amplitudes[k]))
+        if len(v)!=n:raise ValueError('source block shape')
+        a.extend(v)
+    a=S.Matrix(a)
+    return a*a.H
+
+def objective_bracket(Dlo,Dhi,observations,duals,*,gross=False):
+    """Check both Loewner envelopes and signed observation duals.
+    Enclosure validity for the actual state/history remains an
+    independent premise. Missing dual means unknown, not zero (except
+    the trivial lower bound for a nonnegative gross objective).
+    """
+    Dlo,Dhi=map(S.Matrix,(Dlo,Dhi))
+    if Dlo.shape!=Dhi.shape or Dlo!=Dlo.H or Dhi!=Dhi.H or not psd(Dhi-Dlo):
+        raise ValueError('unordered work forms')
+    if gross and not psd(Dlo):raise ValueError('gross lower not PSD')
+    if set(duals)-{'lower','upper'}:raise ValueError('dual sides')
+    lo=certificate(Dlo,observations,duals['lower'],'lower')['bound'] if 'lower' in duals else None
+    hi=certificate(Dhi,observations,duals['upper'],'upper')['bound'] if 'upper' in duals else None
+    if gross:lo=max(S.S.Zero,lo) if lo is not None else S.S.Zero
+    if lo is not None and hi is not None and lo>hi:raise ValueError('inconsistent observation bounds')
+    return lo,hi
+
+def paired_history_bracket(a,b,observations,duals):
+    """Same source/clock/basis and same covariance fibre. Subtract
+    Hermitian forms BEFORE applying the observation dual. Costs are
+    marginal interval envelopes, unless a separate common cost
+    contrast is independently justified. No independence assumption.
+    """
+    if a['chart']!=b['chart']:raise ValueError('cross-carrier comparison')
+    lo,hi=objective_bracket(a['lower']-b['upper'],a['upper']-b['lower'],
+                            observations,duals)
+    al,au=a['cost'];bl,bu=b['cost']
+    lo=None if lo is None or au is None else lo-au+bl
+    hi=None if hi is None or bu is None else hi-al+bu
+    if lo is not None and hi is not None and lo>hi:raise ValueError('inconsistent contrast')
+    return lo,hi
+
+def indexed_history_fixture():
+    R=S.Rational
+    ct=dict(source='fixture',boundary='fixture',clock='same',resources='same',
+            unit='normalized work',frame='same',basis='same',calibration='fixture')
+    w=[dict(id='a',start_s=0,end_s=1,modes=1),dict(id='b',start_s=1,end_s=3,modes=1)]
+    z=indexed_chart(ct,w);I=S.eye(2)
+    A=indexed_form(z,{'a':[[1]],'b':[[0]]},True,True)
+    B=indexed_form(z,{'a':[[0]],'b':[[R(1,2)]]},True,True)
+    C=indexed_covariance(z,{'a':[[1,0]],'b':[[0,0]]})
+    assert A==S.diag(1,0) and B==S.diag(0,1)
+    assert witness(A,[(I,1,1)],C)==1 and witness(B,[(I,1,1)],C)==0
+    # Same total incident moment; time-local source changes reverse
+    # the outcome. Averaging before applying a changing form is invalid.
+    C2=indexed_covariance(z,{'a':[[0,0]],'b':[[1,0]]})
+    assert witness(A-B,[(I,1,1)],C)==1 and witness(A-B,[(I,1,1)],C2)==-1
+    # Marginal bounds each [0,1], but paired contrast exactly zero.
+    a=dict(chart=z,lower=A,upper=A,cost=(0,0))
+    b=dict(chart=z,lower=A,upper=A,cost=(0,0))
+    obs=[(I,1,1)]
+    assert objective_bracket(A,A,obs,{'upper':[1]},gross=True)==(0,1)
+    assert paired_history_bracket(a,b,obs,{'lower':[0],'upper':[0]})==(0,0)
+    assert paired_history_bracket(a,b,obs,{})==(None,None)
+    try:indexed_form(z,{'a':[[1]]})
+    except ValueError:pass
+    else:raise AssertionError('missing time bin accepted')
+    print('PASS indexed source/material work, paired covariance and missing-clock controls',flush=True)
+
+if __name__=='__main__':indexed_history_fixture()
