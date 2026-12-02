@@ -14,7 +14,7 @@ case "$runner" in
     cargo-host) tools=(rustup cargo uname) ;;
     *) echo "invalid HF_BLAZE_CAPTURE_RUNNER: $runner" >&2; exit 2 ;;
 esac
-for c in git node timeout realpath sha256sum tee sed "${tools[@]}"; do
+for c in git node timeout realpath sha256sum tee sed mktemp "${tools[@]}"; do
     command -v "$c" >/dev/null || { echo "missing $c" >&2; exit 2; }
 done
 here=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -94,7 +94,7 @@ rc=0
         fi
         test_bin=$(node "$here/select_host_test.js" "$attempt/cargo-build.jsonl" "$scratch" "$CARGO_TARGET_DIR") || exit $?
         printf '%s\n' "$test_bin" > "$attempt/host-test-path"
-        sha256sum "$test_bin" > "$attempt/host-test.sha256"
+        sha256sum "$test_bin" > "$attempt/host-test.sha256" || exit $?
         # Require the fully qualified test name; never accept a zero-test run.
         timeout --kill-after=5s 90s "$test_bin" hf_dashi_export_kept_v1 --list > "$attempt/host-test-list.txt" || exit $?
         mapfile -t names < <(sed -n 's/^\(.*::hf_dashi_export_kept_v1\): test$/\1/p' "$attempt/host-test-list.txt")
@@ -124,7 +124,8 @@ node "$here/blaze_kept_capture.js" extract "$attempt/test.log" "$attempt/records
     sha256sum "${files[@]}" > SHA256SUMS
 )
 printf '%s\n' "$attempt" > "$attempt/success-path"
-cp -- "$attempt/success-path" "$out/latest-success.tmp.$"
-mv -- "$out/latest-success.tmp.$" "$out/latest-success"
+pointer=$(mktemp "$out/latest-success.tmp.XXXXXX")
+cp -- "$attempt/success-path" "$pointer"
+mv -- "$pointer" "$out/latest-success"
 printf 'Verified capture: %s/records/manifest.json\n' "$attempt"
 printf 'Only review/share attempt results; do not commit the upstream worktree or cache.\n'
