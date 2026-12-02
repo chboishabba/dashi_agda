@@ -16,7 +16,7 @@ function parse(log,source){
  const summaries=lines.filter(s=>s.startsWith("test result: "));
  need(summaries.length===1&&/^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; \d+ filtered out;/.test(summaries[0]),"successful single test required");
  const parsed=C.extract(log,{allowNoGraph:true});
- need(parsed.records.length>0,"no body records");
+ need(parsed.records.some(x=>x.rung==="hf-u8"),"no runtime fixture body records");
  return parsed;
 }
 function extract(logfile,fixture,out){
