@@ -15,15 +15,16 @@ struct Plan {
  }
 };
 static void factorText(std::ostream& os,const Z& z){os<<z.get_str()<<'\n';}
-static P9::Node run(Host& h,ResidentProducts& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins){
+template<class Backend>
+static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins){
  need(a<b&&b<=256);
  P9::Atlas atlas(6*b);Plan plan;size_t root=plan.build(a,b,atlas);
  for(size_t level=1;level<plan.levels.size();++level){
   auto& row=plan.levels[level];
-  for(size_t first=0;first<row.size();first+=ResidentProducts::batchCap/4){
-   size_t last=std::min(row.size(),first+ResidentProducts::batchCap/4);
+  for(size_t first=0;first<row.size();first+=Backend::batchCap/4){
+   size_t last=std::min(row.size(),first+Backend::batchCap/4);
    struct Pending {size_t idx;P9::LedgerCut cut;std::array<std::pair<Z,Z>,4> ops;};
-   std::vector<Pending> pending;std::vector<ResidentProducts::Operand> inputs;
+   std::vector<Pending> pending;std::vector<typename Backend::Operand> inputs;
    for(size_t j=first;j<last;++j){
     size_t idx=row[j];auto& e=plan.nodes[idx];const auto& l=plan.nodes[e.l].node;const auto& r=plan.nodes[e.r].node;
     auto cut=deviceCut(h,valuationSpv,l,r);Z g=P9::product(cut.g,0,cut.g.size()),lp=l.x.p,rq=r.x.q;
@@ -55,7 +56,8 @@ static P9::Node run(Host& h,ResidentProducts& gpu,const char* valuationSpv,unsig
 }
 // Same strict one-floor endpoint consumer as pinned original GMP source;
 // independent original certify() comparison; not immutable bundle publication.
-static void certifyDigits(Host& h,ResidentProducts& gpu,const char* valuationSpv,unsigned digits,size_t& joins){
+template<class Backend>
+static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned digits,size_t& joins){
  unsigned n=digits/14+2,bits=static_cast<unsigned>(ceil(digits*log2(10.0)))+64;
  Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
  for(unsigned attempt=1;attempt<=4;++attempt){
