@@ -91,3 +91,80 @@ def fixture():
     assert certificate(D,obs2,[1,-1],'upper')['bound']==R(5,2)
     print('PASS signed partial covariance certificate, trace and hidden residual controls',flush=True)
 if __name__=='__main__':fixture()
+
+# Direct signed energy objective on a co-indexed field carrier. Reuse the
+# existing observation dual; no inference of modal power from amplitudes.
+def normal_flux_form(normal, mu, e_scale=1, b_scale=1):
+    """Real instantaneous x=(Ex,Ey,Ez,Bx,By,Bz), in declared scaled
+    coordinates. Physical E=e_scale*x[:3], B=b_scale*x[3:].
+    n is outward unit normal. Returns x^T D x=(E cross B).n/mu.
+    For a perturbation carrier this is ONLY the perturbation product.
+    For an RMS complex spectral carrier take Re(E cross conj(B)).n/mu
+    with the appropriate RMS convention; not peak-amplitude phasors.
+    """
+    n=S.Matrix(normal)
+    if n.shape!=(3,1) or any(v.is_real is not True or v.has(S.Float) for v in n) or S.simplify(n.dot(n)-1)!=0:
+        raise ValueError('exact unit normal required')
+    mu,e_scale,b_scale=map(rational,(mu,e_scale,b_scale))
+    if min(mu,e_scale,b_scale)<=0:raise ValueError('positive SI scale required')
+    K=S.Matrix([[0,n[2],-n[1]],[-n[2],0,n[0]],[n[1],-n[0],0]])*e_scale*b_scale/mu
+    D=S.zeros(3).row_join(K/2).col_join((K.T/2).row_join(S.zeros(3)))
+    assert D==D.T
+    return D
+
+def flux_observation_bounds(normal,mu,observations,lower_coeffs=None,upper_coeffs=None,
+                            e_scale=1,b_scale=1):
+    """Bound inward mean signed flux directly using certified joint
+    field second moments, not reconstruction of all field coordinates.
+    Coefficients have the units dictated by the observation chart.
+    Unknown certificate remains unknown, never silently zero.
+    """
+    D=-normal_flux_form(normal,mu,e_scale,b_scale)
+    lo=None if lower_coeffs is None else certificate(D,observations,lower_coeffs,'lower')['bound']
+    hi=None if upper_coeffs is None else certificate(D,observations,upper_coeffs,'upper')['bound']
+    if lo is not None and hi is not None and lo>hi:raise ValueError('inconsistent flux certificates')
+    return dict(inward_lower=lo,inward_upper=hi,physical_admission=False)
+
+def unresolved_scale_flux(normal,mu,e2_upper,b2_upper,scale_ratio=1):
+    """Exact Young/Loewner residual certificate. Inputs bound omitted
+    mean squared norms in common SI E,B units. Fixed normal, common
+    weighted orthogonal projection and same time/area measure required
+    to add this to the coarse signed product; arbitrary smoothing or
+    satellite sampling does NOT imply these premises.
+    For any positive scale_ratio, |mean residual E cross B / mu|
+    <= (scale_ratio*E2 + B2/scale_ratio)/(2*mu).
+    """
+    mu,rho=map(rational,(mu,scale_ratio))
+    if min(mu,rho)<=0:raise ValueError('positive residual scales')
+    E,B=map(rational,(e2_upper,b2_upper))
+    if min(E,B)<0:raise ValueError('nonnegative residual moments')
+    M=S.diag(1,1,1,0,0,0);N=S.eye(6)-M
+    c=[rho/(2*mu),1/(2*mu*rho)]
+    return flux_observation_bounds(normal,mu,[(M,0,E),(N,0,B)],[-v for v in c],c)
+
+def signed_flux_fixture():
+    n=[0,0,1];D=normal_flux_form(n,1)
+    x=S.Matrix([2,3,0,5,7,0])
+    assert (x.T*D*x)[0]==-1
+    assert normal_flux_form([0,0,-1],1)==-D
+    # A signed flux observation pays the objective without all 21
+    # independent real symmetric second-moment coordinates.
+    assert flux_observation_bounds(n,1,[(D,-3,-2)],[-1],[-1])['inward_lower']==2
+    assert flux_observation_bounds(n,1,[(D,-3,-2)],[-1],[-1])['inward_upper']==3
+    # Identical marginal norms, opposite flux or zero flux.
+    M=S.diag(1,1,1,0,0,0);N=S.eye(6)-M
+    obs=[(M,1,1),(N,1,1)]
+    a=S.Matrix([1,0,0,0,1,0]);b=S.Matrix([1,0,0,0,-1,0])
+    assert witness(D,obs,a*a.T)==1 and witness(D,obs,b*b.T)==-1
+    z=unresolved_scale_flux(n,1,1,1)
+    assert z['inward_lower']==-1 and z['inward_upper']==1
+    assert unresolved_scale_flux(n,1,4,1,S.Rational(1,2))['inward_upper']==2
+    assert flux_observation_bounds(n,1,obs)['inward_upper'] is None
+    # Exact weighted coarse/fine split, sign not monotonically improved.
+    for y in (a,b):
+        coarse=(a+y)/2
+        residuals=[a-coarse,y-coarse]
+        full=(a.T*D*a+y.T*D*y)[0]/2
+        assert full==(coarse.T*D*coarse)[0]+sum((v.T*D*v)[0] for v in residuals)/2
+    print('PASS signed flux objective, missing phase, scale residual and direct observation controls',flush=True)
+if __name__=='__main__':signed_flux_fixture()

@@ -220,5 +220,62 @@
       "scope": "complete-case signed increment covariance and sampled sign transition missingness bounds; not wave coherence, favorable state, flux, physical work or operational prescription",
       "status": "SOURCE_WRITTEN_NO_RAW_REPLAY"
     }
+  },
+  "satellite_poynting_evidence": {
+    "status": "PUBLISHED_DERIVED_OBSERVATIONS_CATALOG_PINNED_RAW_NOT_REPLAYED",
+    "dmsp": {
+      "authors": "Kilcommons, Knipp, Hairston, Coley",
+      "doi": "10.1029/2022JA030299",
+      "table": 2,
+      "statistical_northern_integrated_bin_mean_GW": {
+        "full": "31.9",
+        "single": "22.8",
+        "difference": "9.1",
+        "relative_single_deficit": "91/319",
+        "full_day": "11.3",
+        "single_day": "6.8"
+      },
+      "scope": "Nine spacecraft-years, binned magnetic-coordinate statistics mapped to approximately 110 km; not a contiguous time history, whole closed boundary, same-loaded receiver or physical upper cap. Rounded published table entries.",
+      "dataset_doi": "10.5281/zenodo.5829535",
+      "catalog": "https://zenodo.org/records/5829535",
+      "catalog_total": "46.5 GB",
+      "files": [
+        {
+          "name": "f15_2011_2013_pass_Sb_m_2021poynting.h5",
+          "md5": "eb877d34d4d6962f24c7a6d12f9c6ccd"
+        },
+        {
+          "name": "f16_2012_2014_pass_Sb_m_2021poynting.h5",
+          "md5": "1a43afa7ab1952ee4d8f6eba89f18877"
+        },
+        {
+          "name": "f18_2012_2014_pass_qweight_Sb_m_2021poynting.h5",
+          "md5": "1a2c97d06535fc5f844df6424cb45bb0"
+        }
+      ],
+      "upstream_software_doi": "10.5281/zenodo.5842038",
+      "upstream_software": "https://github.com/lkilcommons/esabin",
+      "scope_ingress": "Use upstream bin definition and quality weighting; crossing timestamps are approximate Julian dates, OMNI hourly context; do not join component arrays merely by row index or interpret bin counts as time duty. Catalogue MD5 only, raw bytes not retrieved."
+    },
+    "swarm": {
+      "authors": "Billett, McWilliams, Pakhotin, Burchill, Knudsen, Martin",
+      "doi": "10.1029/2022JA030573",
+      "resolution_comparison_Hz": [
+        16,
+        2
+      ],
+      "approx_years": 7,
+      "reported_underestimate_max_percent": 15,
+      "scope": "Published selected scale comparisons of derived perturbation flux; not universal error bar, not applied as correction to DMSP or other archive."
+    },
+    "boundary_theorem": {
+      "author": "A. D. Richmond",
+      "doi": "10.1029/2010JA015768",
+      "scope": "Quasistatic perturbation Poynting flux, side equipotential, bottom base of ionosphere; area-integrated equality to EM energy dissipation in specified volume, not pointwise nor arbitrary flux tube, and not available terminal work."
+    },
+    "new_owner": "scripts/solar_earth_observation_certificate.py",
+    "physical_terminal_upper": null,
+    "physical_admission": false,
+    "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
   }
 }
