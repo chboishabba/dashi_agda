@@ -43,8 +43,9 @@ let chosen=new Set([...match].map(([j,i])=>E[i].get(j)));return {pins:[...used].
 // Section93: incremental sparse normal rows and source-combination receipts.
 // Rows use sorted original coordinate supports. A branch pushes one original
 // equation and restores its exact ancestor table; no copying whole basis.
-function sparseStack(n,R,B,stats){
- const M=new Map(),history=[];let bad=null;
+function sparseStack(n,R,B,stats,cached=false){
+ const M=new Map(),history=[],cache=new Map(),waiting=new Map();let bad=null,invalidated=[];
+ function invalidate(k){invalidated=[];if(!cached||k===null)return;for(let x of waiting.get(k)??[]){B.pay();cache.delete(x);invalidated.push(x)}waiting.delete(k)}
  function ids(a){let out=[];while(a){B.pay();let t=a&-a;out.push(t.toString(2).length);a^=t}return out}
  function xor(a,b){B.pay(1+a.length+b.length);stats.sparseXors++;stats.supportReads+=a.length+b.length;let i=0,j=0,c=[];while(i<a.length||j<b.length){if(j===b.length||i<a.length&&a[i]<b[j])c.push(a[i++]);else if(i===a.length||b[j]<a[i])c.push(b[j++]);else{i++;j++}}return c}
  function mask(S){let p=0n;for(let i of S){B.pay();p|=1n<<BigInt(i-1)}return p}
@@ -52,14 +53,60 @@ function sparseStack(n,R,B,stats){
   B.pay();stats.pushes++;let a=ids(x),p=[history.length+1],old=bad,k=null;
   if(bad===null){while(a.length){B.pay();let j=a.at(-1),v=M.get(j);if(!v){M.set(j,[a,b,p]);k=j;stats.maxSupport=Math.max(stats.maxSupport,a.length);stats.maxProvenance=Math.max(stats.maxProvenance,p.length);break}a=xor(a,v[0]);p=xor(p,v[2]);b^=v[1]}
    if(!a.length&&b)bad=mask(p)}
-  history.push({k,old});return k!==null||old===null&&bad!==null
+  invalidate(k);history.push({k,old});return k!==null||old===null&&bad!==null
  }
- function pop(){B.pay();let z=history.pop();ck(z);if(z.k!==null)M.delete(z.k);bad=z.old;stats.pops++}
+ function pop(){B.pay();let z=history.pop();ck(z);if(z.k!==null)M.delete(z.k);bad=z.old;stats.pops++;if(cached){B.pay(1+cache.size+waiting.size);cache.clear();waiting.clear();invalidated=[]}}
  // Do not materialize a coefficient mask when the normal is not implied.
- function query(x){let a=ids(x),b=0,steps=[];stats.sparseQueries++;while(a.length){B.pay();let v=M.get(a.at(-1));if(!v)return null;a=xor(a,v[0]);b^=v[1];steps.push(v[2])}let p=[];for(let q of steps)p=xor(p,q);return [b,mask(p)]}
+ function query(x){B.pay();if(cached&&cache.has(x)){stats.queryHits++;return cache.get(x)}let a=ids(x),b=0,steps=[];stats.sparseQueries++;while(a.length){B.pay();let k=a.at(-1),v=M.get(k);if(!v){if(cached){cache.set(x,null);let S=waiting.get(k);if(!S)waiting.set(k,S=new Set());S.add(x)}return null}a=xor(a,v[0]);b^=v[1];steps.push(v[2])}let p=[];for(let q of steps)p=xor(p,q);let ans=[b,mask(p)];if(cached)cache.set(x,ans);return ans}
  function model(){let x=0n;for(let [k,[a,b]] of [...M].sort((a,b)=>a[0]-b[0])){B.pay(1+a.length);let v=0;for(let i of a)v^=Number((x>>BigInt(i-1))&1n);if(v!==b)x|=bit(k)}return x}
  let chosen=[];for(let j=0;j<R.length;j++){if(push(R[j]))chosen.push(j);if(bad!==null)break}
- return {push,pop,query,model,chosen,get bad(){return bad},get rank(){return M.size}};
+ return {push,pop,query,model,chosen,get invalidated(){return invalidated},get bad(){return bad},get rank(){return M.size}};
+}
+
+// Section93: source-ordered event propagation on the actual affine stack.
+// In a consistent extension, a determined normal stays determined. An
+// unresolved normal remains unresolved until its first missing pivot is
+// inserted. Invalidate just that wait list; rescan its original clauses.
+function watchedSolve(n,input,cap){
+ let B=new Work(cap),stage="produce",stats={nodes:0,units:0,hall:0,splits:0,extracted:0,pushes:0,pops:0,sparseXors:0,supportReads:0,sparseQueries:0,maxSupport:0,maxProvenance:0,queryHits:0,clauseVisits:0,dirtyEvents:0};
+ try{
+  let F=source(n,input,B),R0=extract(F,B);ck(checkRows(n,F,R0,B));stats.extracted=R0.length;
+  let M=sparseStack(n,R0.map(row),B,stats,true),occ=new Map();
+  for(let i=0;i<F.length;i++)for(let l of F[i]){B.pay();let x=bit(Math.abs(l)),I=occ.get(x);if(!I)occ.set(x,I=[]);I.push(i)}
+  function audit(x){B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));return valid(F,x)}
+  function go(d){B.pay();stats.nodes++;ck(d<=n+1);if(d===0)stats.rootRank=M.rank;
+   let pending=[],queue=seq(F.length),head=0,inQueue=new Set(queue),forced=[];
+   B.pay(1+F.length);
+   function enq(i){B.pay();if(!inQueue.has(i)){inQueue.add(i);queue.push(i);stats.dirtyEvents++}}
+   function info(i){let c=F[i],E=[],U=[];stats.clauseVisits++;B.pay(1+c.length);for(let l of c){let q=M.query(bit(Math.abs(l)));if(!q)U.push(l);else if(q[0]===Number(l>0))return null;else E.push(String(q[1]))}return {E,U}}
+   function wrap(z){if(!z.proof)return z;for(let i=forced.length-1;i>=0;i--){B.pay();z={proof:{...forced[i],child:z.proof}}}return z}
+   try{
+    if(M.bad!==null)return wrap({proof:{tag:"xor",mask:String(M.bad)}});
+    while(head<queue.length){
+     B.pay();let i=queue[head++];inQueue.delete(i);let z=info(i);if(!z)continue;
+     if(!z.U.length)return wrap({proof:{tag:"clause",i,e:z.E}});
+     if(z.U.length===1){let l=z.U[0];M.push([bit(Math.abs(l)),Number(l>0)]);forced.push({tag:"unit",i,l,e:z.E});stats.units++;
+      if(M.bad!==null)return wrap({proof:{tag:"xor",mask:String(M.bad)}});
+      for(let x of M.invalidated)for(let j of occ.get(x)??[])enq(j);
+     }
+    }
+    // One paid final scan certifies propagation and chooses a residual
+    // branch; a missed unit is an implementation error, not a heuristic.
+    let branch=null;for(let i=0;i<F.length;i++){let z=info(i);if(!z)continue;ck(z.U.length>=2,"missed dirty clause");if(!branch||z.U.length<branch.length)branch=z.U}
+    let x=M.model();if(audit(x))return {witness:String(x)};
+    let H=hall(n,F,M,B);if(H.proof){stats.hall++;return wrap(H)}
+    let pushed=0;
+    try{for(let e of H.pins){M.push(e);pushed++;if(M.bad!==null)break}if(pushed&&M.bad===null){let y=M.model();if(audit(y))return {witness:String(y)}}}
+    finally{while(pushed-->0)M.pop()}
+    ck(branch!==null,"residual");let v=bit(Math.abs(branch[0]));if(stats.splits===0)stats.firstSplitFree=n-M.rank;stats.splits++;
+    function child(b){M.push([v,b]);try{return go(d+forced.length+1)}finally{M.pop()}}
+    let l=child(0);if(!l.proof)return l;let r=child(1);if(!r.proof)return r;
+    return wrap({proof:{tag:"split",a:String(v),zero:l.proof,one:r.proof}})
+   }finally{for(let i=forced.length-1;i>=0;i--)M.pop()}
+  }
+  let z=go(0);if(z.witness!==undefined){ck(audit(BigInt(z.witness)));return {status:"WITNESS",witness:z.witness,stats,work:cap-B.left}}
+  let receipt={rows:R0,rup:[],tree:z.proof};stage="replay";let bytes=JSON.stringify(receipt).length;B.pay(bytes);ck(verify(n,input,receipt,B),"original proof replay");return {status:"EMPTY",receipt,stats,work:cap-B.left,bytes}
+ }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",stage,reason:e.message,stats,work:cap-B.left};throw e}
 }
 
 function solve(n,input,cap,proposed=null,sparse=false){
@@ -134,7 +181,7 @@ function unitGeometrySolve(n,input,cap,mode="compact"){
   // and reduced proof replay remain charged. No claim of full physical clock.
   const final=1+n+input.reduce((s,c)=>s+1+c.length,0)+n;
   if(reserved<final)throw new Refusal("original reopen");
-  let q=mode==="sparse"?solve(z.n,z.F,reserved-final,null,true):mode==="geometry"?geometricSolve(z.n,z.F,reserved-final):compactSolve(z.n,z.F,reserved-final);
+  let q=mode==="watched"?watchedSolve(z.n,z.F,reserved-final):mode==="sparse"?solve(z.n,z.F,reserved-final,null,true):mode==="geometry"?geometricSolve(z.n,z.F,reserved-final):compactSolve(z.n,z.F,reserved-final);
   B.pay(q.work);stats.inner=q.status;stats.innerStage=q.stage??null;stats.innerStats=q.stats??null;
   if(q.status==="WITNESS"){let y=BigInt(q.witness),x=0n;for(let [i,b] of r.v){B.pay();if(b)x|=bit(i)}for(let j=0;j<r.old.length;j++){B.pay();if(y&(1n<<BigInt(j)))x|=bit(r.old[j])}
    B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),"original unit reopen");
@@ -544,7 +591,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {solve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -573,10 +620,11 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--solve-unit-sparse"||process.argv[2]==="--verify-unit"||process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
+  if(process.argv[2]==="--solve-unit-watched"||process.argv[2]==="--solve-unit-sparse"||process.argv[2]==="--verify-unit"||process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
    const q=JSON.parse(require("fs").readFileSync(0,"utf8")),K=module.exports;
    if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
-   if(process.argv[2]==="--solve-unit-sparse")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"sparse")));
+   if(process.argv[2]==="--solve-unit-watched")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"watched")));
+   else if(process.argv[2]==="--solve-unit-sparse")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"sparse")));
    else if(process.argv[2]==="--verify-unit"){let B=new K.Work(q.cap);try{console.log(JSON.stringify({status:K.verifyUnit(q.n,q.F,q.receipt,B)?"VERIFIED":"REJECTED",work:q.cap-B.left}))}catch(e){if(!(e instanceof K.Refusal))throw e;console.log(JSON.stringify({status:"UNKNOWN",work:q.cap-B.left}))}}
    else if(process.argv[2]==="--solve")console.log(JSON.stringify(K.solve(q.n,q.F,q.cap,q.rows===undefined?null:q.rows)));
    else if(process.argv[2]==="--solve-compact"){if(q.rows!==undefined)throw Error("compact path extracts its own source rows");console.log(JSON.stringify(K.compactSolve(q.n,q.F,q.cap)))}
