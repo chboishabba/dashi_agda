@@ -86,3 +86,7 @@ Default search should usually ignore:
 - working folders
 
 The repo-local `.rgignore` now encodes that default search policy.
+
+## Embodied reasoning research
+
+- [OODA consumer learning weld](roadmaps/OODAConsumerLearningWeld20261202.md): proof-first finite specimen and native learner integration obligations.
