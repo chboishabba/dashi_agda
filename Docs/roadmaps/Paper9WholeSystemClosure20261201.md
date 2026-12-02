@@ -455,3 +455,7 @@ Local exact schedule referee check_pi_p0_factorized_retry.cpp blob 7485b228dab63
 ### P0 — concrete spectral readback and proof gate
 
 COMP6ao binds both actual spectral inverse-product readouts into the composed residue receipt and adds the ordered local 16-root kernel gate. The physical readout equations and actual kernel/native/device acceptance remain outstanding.
+
+### P0 — complete native independent verifier acceptance
+
+COMP6ap compiles and executes the actual native replay translation unit, repairs negative-zero grammar, and accepts literal/cut/factorized/session campaigns with exact source hashes. Full producer and bundle, kernel and GPU acceptance remain unpaid.

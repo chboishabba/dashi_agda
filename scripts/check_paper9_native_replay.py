@@ -107,7 +107,17 @@ def main():
         for i,(r,t,ds) in enumerate(bad):
             rp.write_text(r);tp.write_bytes(t);proc=run(ds)
             if proc.returncode==0 or proc.stdout: raise ValueError("admitted malformed input "+str(i))
-        print("NATIVE_REPLAY_REFUSAL_PASS controls="+str(len(bad)),flush=True)
+        # Canonical integer grammar also covers expanded zero-depth receipts
+        # and command-line index/session budget tokens. Negative zero is
+        # numerically harmless but is not a canonical literal coordinate.
+        r,t,_,_,_=fixture(0);tp.write_bytes(t);rp.write_text(r)
+        for args in (["-0"], ["--session","-0",str(rp),str(tp),"1","0"]):
+            argv=[str(binary),*args] if args[0]=="--session" else [str(binary),str(rp),str(tp),*args]
+            proc=subprocess.run(argv,capture_output=True,text=True,timeout=80)
+            if proc.returncode==0 or proc.stdout: raise ValueError("admitted negative-zero index")
+        rp.write_text(r.replace("digits 0\n","digits -0\n"));proc=run([0])
+        if proc.returncode==0 or proc.stdout: raise ValueError("admitted negative-zero receipt")
+        print("NATIVE_REPLAY_REFUSAL_PASS controls="+str(len(bad)+3),flush=True)
 
 if __name__=="__main__":
     main()

@@ -29,6 +29,7 @@ std::string digest(const std::string& s){
 Z integer(const std::string& s){
  size_t i=!s.empty()&&s.front()=='-'?1:0;
  require(i<s.size()&&(s[i]!='0'||i+1==s.size()),"integer syntax");
+ require(!(i==1&&s[i]=='0'),"negative zero syntax");
  for(size_t j=i;j<s.size();++j)require(s[j]>='0'&&s[j]<='9',"integer syntax");
  Z z;require(mpz_set_str(z.get_mpz_t(),s.c_str(),10)==0,"integer parse");return z;
 }

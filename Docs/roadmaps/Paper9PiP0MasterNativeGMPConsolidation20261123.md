@@ -5221,3 +5221,22 @@ skip, no CI. Agda absent in current environment; runner source written,
 not executed with a kernel. Full native integration and physical proof
 still unpaid. Prioritize actual acceptance and correction of source
 failures over new abstract constructors.
+
+### COMP6ap — executed complete native replay, canonical grammar repair
+
+Compiled actual independent replay translation unit and three headers
+with -O3 -std=c++17 -Wall -Wextra -Werror, source blobs verified. Found
+expanded digits=-0, CLI depth=-0 and session budget=-0 admitted by the
+integer parser; reject negative zero at common canonical grammar boundary.
+Recompiled and reran the original test suite with three new controls.
+11 literal fixtures through 100000 digits, 30 refusals; 10 matched cut
+audit pairs, 27 refusals, two repeat sessions; 96 matched factorized
+mode cases and 66 refusals; 8 requests each cold/16MiB/128KiB session,
+24107 reused vs 15182 computed cut occurrences on 16MiB, four warm
+refusals. At 100000 digits receipt bytes 1741894 -> 200231, trace 62461
+unchanged; expanded shared median 0.058019126s vs factorized shared
+0.027479236s (3 reps, includes process startup). Not full producer or
+bundle integration, no --reference/producer fixture campaign, no device
+or kernel acceptance. Receipt Docs/support/reference/Paper9NativeReplayIntegration20261202.json.
+No CI. Next: complete producer/receipt format integration and actual
+kernel check; do not promote the backend receipt on the basis of this run.
