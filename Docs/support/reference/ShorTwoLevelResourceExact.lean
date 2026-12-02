@@ -1,0 +1,166 @@
+import Mathlib
+
+/-!
+Cut 46: independent finite-dimensional two-coordinate amplitude model.
+A gate is an exact complex 2x2 unitary on a selected pair of rows, not a
+whole DFT or oracle treated as an elementary instruction. Classical
+source evaluation retains the same input/output table, with separate
+coefficient multiplication, addition and logical gate counts.
+No physical layout, bit-cost or Shor circuit synthesis claimed.
+-/
+namespace DASHI.ShorTwoLevelResourceExact
+open Matrix
+
+structure Gate (Q : ℕ) where
+  i j : Fin Q
+  apart : i ≠ j
+  u : Matrix (Fin 2) (Fin 2) ℂ
+  unitaryLeft : uᴴ * u = 1
+  unitaryRight : u * uᴴ = 1
+
+variable {Q W : ℕ}
+abbrev Table (Q W : ℕ) := Matrix (Fin Q) (Fin W) ℂ
+
+def pairInput (g : Gate Q) (T : Table Q W) (k : Fin W) : Fin 2 → ℂ :=
+  fun b => if b = 0 then T g.i k else T g.j k
+
+def outputPair (g : Gate Q) (T : Table Q W) (k : Fin W) : Fin 2 → ℂ :=
+  g.u.mulVec (pairInput g T k)
+
+def act (g : Gate Q) (T : Table Q W) : Table Q W :=
+  fun i k => if i = g.i then outputPair g T k 0
+    else if i = g.j then outputPair g T k 1 else T i k
+
+def adjoint (g : Gate Q) : Gate Q where
+  i := g.i
+  j := g.j
+  apart := g.apart
+  u := g.uᴴ
+  unitaryLeft := by simpa using g.unitaryRight
+  unitaryRight := by simpa using g.unitaryLeft
+
+theorem pair_act (g : Gate Q) (T : Table Q W) (k : Fin W) :
+    pairInput g (act g T) k = outputPair g T k := by
+  funext b
+  fin_cases b <;> simp [pairInput, act, g.apart, Ne.symm g.apart]
+
+theorem adjoint_pair (g : Gate Q) (T : Table Q W) (k : Fin W) :
+    pairInput g (act (adjoint g) (act g T)) k = pairInput g T k := by
+  change pairInput (adjoint g) (act (adjoint g) (act g T)) k = _
+  rw [pair_act]
+  change g.uᴴ.mulVec (pairInput g (act g T) k) = _
+  rw [pair_act]
+  change g.uᴴ.mulVec (g.u.mulVec (pairInput g T k)) = _
+  rw [Matrix.mulVec_mulVec, g.unitaryLeft, Matrix.one_mulVec]
+
+theorem inverse (g : Gate Q) (T : Table Q W) :
+    act (adjoint g) (act g T) = T := by
+  ext i k
+  by_cases hi : i = g.i
+  · subst i
+    have h := congrFun (adjoint_pair g T k) 0
+    simpa [pairInput] using h
+  · by_cases hj : i = g.j
+    · subst i
+      have h := congrFun (adjoint_pair g T k) 1
+      simpa [pairInput] using h
+    · simp [act, adjoint, hi, hj]
+
+-- Independent arithmetic syntax used by the classical coefficient model.
+inductive Expr where
+  | value : ℂ → Expr
+  | add : Expr → Expr → Expr
+  | mul : Expr → Expr → Expr
+
+def Expr.eval : Expr → ℂ
+  | .value x => x
+  | .add x y => x.eval + y.eval
+  | .mul x y => x.eval * y.eval
+
+def Expr.adds : Expr → ℕ
+  | .value _ => 0
+  | .add x y => 1 + x.adds + y.adds
+  | .mul x y => x.adds + y.adds
+
+def Expr.muls : Expr → ℕ
+  | .value _ => 0
+  | .add x y => x.muls + y.muls
+  | .mul x y => 1 + x.muls + y.muls
+
+def rowExpr (g : Gate Q) (T : Table Q W) (k : Fin W) (b : Fin 2) : Expr :=
+  .add (.mul (.value (g.u b 0)) (.value (T g.i k)))
+       (.mul (.value (g.u b 1)) (.value (T g.j k)))
+
+theorem rowExpr_exact (g : Gate Q) (T : Table Q W) (k : Fin W) (b : Fin 2) :
+    (rowExpr g T k b).eval = outputPair g T k b := by
+  simp [rowExpr, Expr.eval, outputPair, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_two, pairInput]
+
+def classicalAct (g : Gate Q) (T : Table Q W) : Table Q W :=
+  fun i k => if i = g.i then (rowExpr g T k 0).eval
+    else if i = g.j then (rowExpr g T k 1).eval else T i k
+
+theorem classicalAct_exact (g : Gate Q) (T : Table Q W) :
+    classicalAct g T = act g T := by
+  ext i k
+  simp only [classicalAct, act, rowExpr_exact]
+
+def gateAdds (g : Gate Q) (T : Table Q W) : ℕ :=
+  ∑ k : Fin W, ∑ b : Fin 2, (rowExpr g T k b).adds
+
+def gateMuls (g : Gate Q) (T : Table Q W) : ℕ :=
+  ∑ k : Fin W, ∑ b : Fin 2, (rowExpr g T k b).muls
+
+theorem gateAdds_exact (g : Gate Q) (T : Table Q W) :
+    gateAdds g T = W * 2 := by simp [gateAdds, rowExpr, Expr.adds, Fin.sum_univ_two]
+
+theorem gateMuls_exact (g : Gate Q) (T : Table Q W) :
+    gateMuls g T = W * 4 := by simp [gateMuls, rowExpr, Expr.muls, Fin.sum_univ_two]
+
+def run : List (Gate Q) → Table Q W → Table Q W
+  | [], T => T
+  | g :: gs, T => run gs (act g T)
+
+def classicalRun : List (Gate Q) → Table Q W → Table Q W × ℕ × ℕ
+  | [], T => (T, 0, 0)
+  | g :: gs, T =>
+    let r := classicalRun gs (classicalAct g T)
+    (r.1, gateAdds g T + r.2.1, gateMuls g T + r.2.2)
+
+theorem trace_exact (gs : List (Gate Q)) (T : Table Q W) :
+    (classicalRun gs T).1 = run gs T := by
+  induction gs generalizing T with
+  | nil => rfl
+  | cons g gs ih =>
+    simp only [classicalRun, run, classicalAct_exact]
+    exact ih _
+
+theorem trace_adds (gs : List (Gate Q)) (T : Table Q W) :
+    (classicalRun gs T).2.1 = gs.length * (W * 2) := by
+  induction gs generalizing T with
+  | nil => simp [classicalRun]
+  | cons g gs ih =>
+    simp only [classicalRun, gateAdds_exact, ih, List.length_cons]
+    omega
+
+theorem trace_muls (gs : List (Gate Q)) (T : Table Q W) :
+    (classicalRun gs T).2.2 = gs.length * (W * 4) := by
+  induction gs generalizing T with
+  | nil => simp [classicalRun]
+  | cons g gs ih =>
+    simp only [classicalRun, gateMuls_exact, ih, List.length_cons]
+    omega
+
+-- Any independently proved realization of a specified map can now be
+-- consumed without identifying gate counts with scalar operation counts.
+theorem realized_map (gs : List (Gate Q)) (f : Table Q W → Table Q W)
+    (h : ∀ T, run gs T = f T) (T : Table Q W) :
+    (classicalRun gs T).1 = f T ∧
+    (classicalRun gs T).2.1 = gs.length * (W * 2) ∧
+    (classicalRun gs T).2.2 = gs.length * (W * 4) :=
+  ⟨(trace_exact gs T).trans (h T), trace_adds gs T, trace_muls gs T⟩
+
+#print axioms inverse
+#print axioms trace_exact
+#print axioms realized_map
+end DASHI.ShorTwoLevelResourceExact
