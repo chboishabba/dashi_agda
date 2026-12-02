@@ -195,3 +195,59 @@ Correctness-first per-stage submission/readback; not resident execution,
 not full prefix/floor/certificate or performance acceptance. No GPU or
 compiler executed in this cut. Next device seam: reusable resident pipeline
 and buffer pool, ordered layer batches, full original receipt replay.
+
+### P0 — dashiCORE resident ordered source execution (2 December)
+
+Pinned donor dashiCORE ef186990e61d8c60cf85017467fcf7a3027bc2be:
+gpu_vulkan_dispatcher.py device-local staging/batched dispatch,
+vkfft_vulkan_py.cpp persistent plan lifetime and timing,
+spv/comp/prefix_scan_blocks.comp shared memory geometry, and PR #3
+b638829d3b4fe688b3cb9787b3f2ebee288d8644 BIDI parity/non-promotion.
+Classical carry-prefix arithmetic and Vulkan/SPIR-V semantics separately
+attributed; do not claim dashiCORE float FFT is exact integer arithmetic.
+40339bd5bfa2 adds ordered block/offset shaders and refusal accumulation;
+5ba4c7b0412c adds persistent native buffers, pipeline/descriptors,
+reusable command/fence and bounded product batches; 46fa6020e751
+connects original ordered midpoint tree and strict one-floor consumer.
+Paper9SPVBlockCarryExact reuses runAppend for arbitrary block summary
+and offset proof, source written, kernel pending.
+
+Bound: <=4096 32-bit words per operand; <=8193 columns, <=33 summaries,
+one summary workgroup. Eight dispatches per product (three prefix
+dispatches replacing up to 14 global doubling dispatches).
+Up to 16 products (four original midpoint joins) recorded serially in
+one resident command buffer. Scratch reused; device local intermediate
+buffers; host staging only inputs/output/status. All dependencies use
+explicit conservative barriers. Coefficient status is reduced separately
+and all outputs refused on any nonzero flag; injected bad final member
+and recovery controls are source-written. Fence failure terminates,
+no software fallback. The original stage-by-stage referee is retained.
+Valuation deviceCut still uses separate submissions; exact division,
+sign, sum and endpoint arithmetic remain host. This is bounded
+acceptance, not a production speed claim or fully GPU-resident tree.
+Full tree uses actual source leaf, height schedule, canonical postorder
+factor sequence checked against independent walk, gcd check at every
+join and original GMP root. Strict one-floor candidate at 32/128/512
+digits compared with original certify digest; not production immutable
+receipt sealing. Trace text here is an exact diagnostic, not the canonical
+binary publication receipt.
+
+Executed exact-source CPU test: BLOCK_SCAN_CPU_PASS cases=110
+columns=163612. Source blob check_pi_gpu_block_scan.cpp
+919b542cd244f5cb311243151740cfd45376ce63; original CPU fibre
+fb800197225cc06059649c4f2a4be8288939b842; carry model
+85f568fd63e0cef6e2f3a680a2ca767eb9cc96b0. Local g++ C++17/GMP,
+only unused original helper and renamed main warnings. Independent JS
+model 104 cases / 150544 ordered-map columns. No shader compilation,
+hardware execution or Agda kernel check available in this runtime.
+Run script scripts/pi_gpu/run_resident_referee.sh (90s bounds) after
+original hardware referee; no CI.
+
+Remaining P0: actual shader compilation and real device stage/readback
+acceptance; fix any typing/compiler defects; batch valuation and
+amortize transfers across dependent layers, retain native immutable
+receipt consumer; build scalable exact NTT/CRT or rigorously bounded
+VkFFT coefficient reconstruction (schoolbook remains quadratic).
+Measure original GMP vs resident and scalable candidate with identical
+certification scope, matched wall/submit/fence/RSS/VRAM, then choose
+consumer-specific frontier. No dependence on P1/P2 totality/normality.
