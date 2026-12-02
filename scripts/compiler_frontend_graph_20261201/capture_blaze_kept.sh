@@ -9,14 +9,16 @@ fi
 # calls Blaze's actual frontend, type checker and kept-record lowering.
 # This avoids executing Blaze-generated AArch64 code on x86-64.
 profile=${HF_BLAZE_FIXTURE_PROFILE:-baseline}
-case "$profile" in baseline|control) ;; *) echo "invalid fixture profile" >&2; exit 2;; esac
+case "$profile" in baseline|control|runtime) ;; *) echo "invalid fixture profile" >&2; exit 2;; esac
 runner=${HF_BLAZE_CAPTURE_RUNNER:-blaze}
+build_seconds=${HF_BLAZE_BUILD_SECONDS:-90}
+[[ $build_seconds =~ ^[1-9][0-9]{0,3}$ ]] && (( build_seconds <= 7200 )) || { echo "invalid build seconds (1..7200)" >&2; exit 2; }
 case "$runner" in
     blaze) tools=(blaze) ;;
     cargo-host) tools=(rustup cargo uname) ;;
     *) echo "invalid HF_BLAZE_CAPTURE_RUNNER: $runner" >&2; exit 2 ;;
 esac
-for c in git node timeout realpath sha256sum tee sed mktemp "${tools[@]}"; do
+for c in git node timeout realpath sha256sum tee sed mktemp cmp "${tools[@]}"; do
     command -v "$c" >/dev/null || { echo "missing $c" >&2; exit 2; }
 done
 here=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -34,7 +36,9 @@ actual=$(git -C "$upstream" rev-parse "$rev:$rel")
     echo "Unsupported Blaze source revision: $rev (body oracle blob $actual, expected $pin)" >&2
     exit 2
 }
+fresh=0
 if [[ ! -e "$out" ]]; then
+    fresh=1
     mkdir -- "$out"
     git -C "$upstream" worktree add --detach "$out/upstream" "$rev"
     printf '%s\n' "$rev" > "$out/upstream-revision"
@@ -49,11 +53,30 @@ if [[ -f "$out/fixture-profile" ]]; then previous=$(cat "$out/fixture-profile");
 [[ $previous == "$profile" ]] || { echo "use a fresh capture directory for a different fixture profile" >&2; exit 2; }
 scratch="$out/upstream"
 [[ $(git -C "$scratch" rev-parse HEAD) == "$rev" ]] || { echo "scratch revision changed" >&2; exit 2; }
-# Reject other tracked edits. The single known instrumentation file is the
-# only source mutation, verified by the exact-source patcher.
-while IFS= read -r changed; do
-    [[ -z "$changed" || "$changed" == "$rel" ]] || { echo "unexpected scratch edit: $changed" >&2; exit 2; }
-done < <(git -C "$scratch" diff --name-only HEAD)
+# Only reviewed tracked host patches are admitted, excluding the pinned oracle.
+# Compare the entire remaining tracked diff, including on retry.
+host_diff() {
+    git -C "$scratch" diff --no-ext-diff --no-textconv --binary --full-index --no-color --no-renames --src-prefix=a/ --dst-prefix=b/ HEAD -- . ":(exclude)$rel"
+}
+if [[ $fresh == 1 && -n ${HF_BLAZE_HOST_PATCH:-} ]]; then
+    [[ $runner == cargo-host ]] || { echo "host patch requires cargo-host" >&2; exit 2; }
+    cp -- "$HF_BLAZE_HOST_PATCH" "$out/host.patch"
+    if [[ -s "$out/host.patch" ]]; then
+        git -C "$scratch" apply --check "$out/host.patch"
+        git -C "$scratch" apply "$out/host.patch"
+    fi
+    [[ $(git hash-object "$scratch/$rel") == "$pin" ]] || { echo "host patch modified pinned oracle" >&2; exit 2; }
+elif [[ $fresh == 1 ]]; then
+    : > "$out/host.patch"
+fi
+if [[ -n ${HF_BLAZE_HOST_PATCH:-} ]]; then
+    cmp -s "$HF_BLAZE_HOST_PATCH" "$out/host.patch" || { echo "host patch differs from capture owner" >&2; exit 2; }
+fi
+if [[ -f "$out/host.patch" ]]; then
+    host_diff | cmp -s - "$out/host.patch" || { echo "unreviewed tracked host changes" >&2; exit 2; }
+else
+    [[ -z $(host_diff) ]] || { echo "unexpected scratch edit" >&2; exit 2; }
+fi
 node "$here/blaze_kept_capture.js" patch "$scratch/$rel" "$profile"
 mkdir -p "$out/attempts"
 attempt=$(mktemp -d "$out/attempts/run.XXXXXX")
@@ -62,6 +85,15 @@ printf '%s\n' "$pin" > "$attempt/oracle-blob"
 printf 'Capture attempt: %s\n' "$attempt" >&2
 printf '%s\n' "$runner" > "$attempt/runner"
 printf '%s\n' "$profile" > "$attempt/fixture-profile"
+printf '%s\n' "$build_seconds" > "$attempt/build-seconds"
+if [[ -f "$out/host.patch" ]]; then cp -- "$out/host.patch" "$attempt/host.patch"; else : > "$attempt/host.patch"; fi
+if [[ $profile == runtime ]]; then
+    fixture=${HF_BLAZE_RUNTIME_FIXTURE:-"$here/fixtures/control.rs"}
+    [[ -f "$fixture" && -s "$fixture" && $(wc -c < "$fixture") -le 1048576 ]] || { echo "invalid runtime fixture" >&2; exit 2; }
+    cp -- "$fixture" "$attempt/fixture.rs"
+    export HF_BLAZE_FIXTURE_FILE="$attempt/fixture.rs"
+    [[ $runner == cargo-host ]] || { echo "runtime profile requires cargo-host" >&2; exit 2; }
+fi
 if [[ $runner == cargo-host ]]; then
     [[ $(uname -s) == Linux && $(uname -m) == x86_64 ]] || { echo "cargo-host mode currently expects x86_64 Linux" >&2; exit 2; }
     nightly=$(cat "$scratch/pins/toolchain")
@@ -93,7 +125,7 @@ rc=0
         # JSON compiler-artifact messages identify the actual built executable.
         # Keep stderr separate so warnings cannot corrupt the artifact stream.
         build_rc=0
-        timeout --kill-after=5s 90s rustup run "$nightly" cargo test --locked --target x86_64-unknown-linux-gnu -p blaze-ladder --lib --no-run --message-format=json-render-diagnostics > "$attempt/cargo-build.jsonl" 2> >(tee "$attempt/cargo-build.stderr" >&2) || build_rc=$?
+        timeout --kill-after=5s "${build_seconds}s" rustup run "$nightly" cargo test --locked --target x86_64-unknown-linux-gnu -p blaze-ladder --lib --no-run --message-format=json-render-diagnostics > "$attempt/cargo-build.jsonl" 2> >(tee "$attempt/cargo-build.stderr" >&2) || build_rc=$?
         printf '%s\n' "$build_rc" > "$attempt/build-exit-status"
         if [[ $build_rc != 0 ]]; then
             echo "Host build not accepted; Cargo JSON diagnostics: $attempt/cargo-build.jsonl" >&2
@@ -107,6 +139,11 @@ rc=0
         mapfile -t names < <(sed -n 's/^\(.*::hf_dashi_export_kept_v1\): test$/\1/p' "$attempt/host-test-list.txt")
         [[ ${#names[@]} == 1 ]] || { echo "expected exactly one exporter test" >&2; exit 2; }
         printf '%s\n' "${names[0]}" > "$attempt/host-test-name"
+        if [[ ${HF_BLAZE_BUILD_ONLY:-0} == 1 ]]; then
+            [[ $profile == runtime ]] || { echo "build-only requires runtime profile" >&2; exit 2; }
+            echo "Host exporter built; no subject execution requested" >&2
+            exit 0
+        fi
         echo "Executing native x86-64 exporter test: ${names[0]}" >&2
         timeout --kill-after=5s 90s "$test_bin" "${names[0]}" --exact --nocapture --test-threads=1
     else
@@ -121,13 +158,24 @@ if [[ $rc != 0 ]]; then
 fi
 # Extraction is admitted only when both the upstream test and the
 # completion/count/shape checks succeed.
-node "$here/blaze_kept_capture.js" extract "$attempt/test.log" "$attempt/records"
+if [[ ${HF_BLAZE_BUILD_ONLY:-0} == 1 ]]; then
+    [[ $runner == cargo-host && $profile == runtime && -f "$attempt/host-test-name" ]] || exit 2
+    (cd "$attempt"; sha256sum upstream-revision oracle-blob runner fixture-profile build-seconds host.patch blaze-version.txt blaze-toolchain.txt exit-status cargo-metadata.json cargo-build.jsonl cargo-build.stderr build-exit-status host-test-path host-test.sha256 host-test-list.txt host-test-name > BUILD_SHA256SUMS)
+    printf 'Runtime exporter build receipt: %s\n' "$attempt"
+    exit 0
+fi
+if [[ $profile == runtime ]]; then
+    node "$here/extract_runtime_blaze.js" "$attempt/test.log" "$attempt/fixture.rs" "$attempt/records"
+else
+    node "$here/blaze_kept_capture.js" extract "$attempt/test.log" "$attempt/records"
+fi
 (
     cd "$attempt"
-    files=(upstream-revision oracle-blob runner fixture-profile blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json)
+    files=(upstream-revision oracle-blob runner fixture-profile build-seconds host.patch blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json)
     if [[ $runner == cargo-host ]]; then
         files+=(cargo-metadata.json cargo-build.jsonl cargo-build.stderr build-exit-status host-test-path host-test.sha256 host-test-list.txt host-test-name)
     fi
+    if [[ $profile == runtime ]]; then files+=(fixture.rs records/runtime-receipt.json); fi
     sha256sum "${files[@]}" > SHA256SUMS
 )
 printf '%s\n' "$attempt" > "$attempt/success-path"
