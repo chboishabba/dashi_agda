@@ -106,24 +106,26 @@ def parse_omni(path):
     if not out:raise ValueError('no context OMNI records')
     return out
 def parse_image(path):
-    out={}
-    with Path(path).open() as f:
-        header=f.readline().split()
-        if header[:6]!=['YYYY','MM','DD','HH','MM','SS'] or len(header[6:])%6:raise ValueError('IMAGE header')
-        fields=list(zip(header[6::2],header[7::2]))
-        stations=[fields[i][0] for i in range(0,len(fields),3)]
-        if not stations or len(set(stations))!=len(stations) or fields!=[(s,k) for s in stations for k in 'XYZ']:raise ValueError('IMAGE component order')
-        if set(stations)!={'LYR','HOR','BJN','SOR'}:raise ValueError('IMAGE station set')
-        if set(f.readline().strip())!={'-'}:raise ValueError('IMAGE separator')
-        for line in f:
-            if not line.strip():continue
-            v=line.split()
-            if len(v)!=6+len(fields):raise ValueError('IMAGE width')
-            t=datetime(*map(int,v[:6]),tzinfo=UTC)
-            if not CONTEXT[0]<=t<CONTEXT[1]:continue
-            if t.second%10 or t in out:raise ValueError('IMAGE cadence or duplicate')
-            vals=[F(x) for x in v[6:]]
-            out[t]={s:{k:None if x==F('99999.9') else str(x) for (ss,k),x in zip(fields,vals) if ss==s} for s in stations}
+    # The archive may be delivered as a line table or as flattened text.
+    # The separator and fixed record width, not line wrapping, delimit it.
+    tokens=Path(path).read_text().split()
+    separators=[i for i,x in enumerate(tokens) if set(x)=={'-'}]
+    if len(separators)!=1:raise ValueError('IMAGE separator')
+    cut=separators[0];header=tokens[:cut];data=tokens[cut+1:]
+    if header[:6]!=['YYYY','MM','DD','HH','MM','SS'] or len(header[6:])%6:raise ValueError('IMAGE header')
+    fields=list(zip(header[6::2],header[7::2]))
+    stations=[fields[i][0] for i in range(0,len(fields),3)]
+    if not stations or len(set(stations))!=len(stations) or fields!=[(s,k) for s in stations for k in 'XYZ']:raise ValueError('IMAGE component order')
+    if set(stations)!={'LYR','HOR','BJN','SOR'}:raise ValueError('IMAGE station set')
+    width=6+len(fields)
+    if len(data)%width:raise ValueError('IMAGE width')
+    out={};seen=set()
+    for i in range(0,len(data),width):
+        v=data[i:i+width];t=datetime(*map(int,v[:6]),tzinfo=UTC)
+        if t.second%10 or t in seen:raise ValueError('IMAGE cadence or duplicate')
+        seen.add(t);vals=[F(x) for x in v[6:]]
+        if not CONTEXT[0]<=t<CONTEXT[1]:continue
+        out[t]={s:{k:None if x==F('99999.9') else str(x) for (ss,k),x in zip(fields,vals) if ss==s} for s in stations}
     if not out:raise ValueError('no context IMAGE records')
     return out
 def grid(a,b,step):
@@ -199,6 +201,38 @@ def descriptive_history(records, start, stop, step, keys, read):
                 scope='complete-case increment covariance, not wave spectral coherence or power; sign persistence is not receiver availability',
                 physical_admission=False)
 
+def coarse_observation_summary(omni_path,image_path):
+    """Historical descriptive scales only; no surface integration or useful-work claim.
+    Products of shifted minute means are point proxies, not measured MHD flux.
+    """
+    import numpy as np
+    o=parse_omni(omni_path);g=parse_image(image_path)
+    keys=('Bmag_nT','Bx_GSE_nT','By_GSE_nT','Bz_GSE_nT','Bz_GSM_nT',
+          'speed_km_s','Vx_GSE_km_s','Vy_GSE_km_s','Vz_GSE_km_s',
+          'proton_density_cm3','pressure_nPa')
+    def val(row,k):
+        x=row.get(k);return float(F(x)) if x is not None else float('nan')
+    def stats(x):
+        x=x[np.isfinite(x)]
+        return dict(n=len(x),min=float(x.min()),median=float(np.median(x)),
+                    mean=float(x.mean()),max=float(x.max())) if len(x) else dict(n=0)
+    a=np.array([[val(o.get(t,{}),k) for k in keys] for t in grid(START,STOP,60)])
+    b=np.array([[val(g.get(t,{}).get(s,{}),k) for s in ('LYR','HOR','BJN','SOR')
+                 for k in 'XYZ'] for t in grid(START,STOP,10)])
+    B=a[:,1:4]*1e-9;V=a[:,6:9]*1e3;n=a[:,9]*1e6
+    mu=4*np.pi*1e-7;mp=1.67262192369e-27
+    S=np.cross(-np.cross(V,B),B)/mu
+    kin=.5*mp*n*np.sum(V*V,axis=1)*(-V[:,0]);em=-S[:,0]
+    return dict(status='OBSERVATION_POINT_SCALES_ONLY',duration_s=int((STOP-START).total_seconds()),
+        sha256=dict(omni=digest(omni_path),image=digest(image_path)),
+        omni={k:stats(a[:,i]) for i,k in enumerate(keys)},
+        omni_joint_complete=int(np.isfinite(a[:,[1,2,3,6,7,8,9]]).all(axis=1).sum()),
+        ground_joint_complete=int(np.isfinite(b).all(axis=1).sum()),
+        ground_expected=len(b),omni_expected=len(a),
+        upstream_point_proxy_W_m2=dict(proton_bulk_kinetic=stats(kin),ideal_mhd_em=stats(em)),
+        scope='Observed complete-case minute-mean products, signed inward along negative GSE X; not a surface integral, calibrated mode source or continuous-time bound.',
+        physical_admission=False,useful_terminal_work_J=None)
+
 def join(root,radar):
     root=Path(root);op=root/'omni_min201712.asc';ip=root/'image_20171218.txt'
     o,g=parse_omni(op),parse_image(ip);r=radar_intervals(radar)
@@ -237,6 +271,12 @@ def fixture():
 
         p=Path(tmp)/'image';p.write_text('YYYY MM DD HH MM SS '+' '.join(s+' '+k for s in ('LYR','HOR','BJN','SOR') for k in 'XYZ')+'\n---\n2017 12 18 03 15 00 99999.9 '+' '.join(['1']*11)+'\n')
         g=parse_image(p);assert g[START]['LYR']['X'] is None and g[START]['SOR']['Z']=='1'
+        original=p.read_text();p.write_text(' '.join(original.split()));assert parse_image(p)==g
+        for invalid in (original+' 1',original+' '+original.splitlines()[-1]):
+            p.write_text(invalid)
+            try:parse_image(p)
+            except ValueError:pass
+            else:raise AssertionError('malformed IMAGE record admitted')
         assert links(START+timedelta(seconds=30),START+timedelta(seconds=90),o,60)[0]['overlap_s']==30
         assert coverage(o,60,lambda r:False)['complete']==0
     tt=grid(START,START+timedelta(seconds=60),10)
