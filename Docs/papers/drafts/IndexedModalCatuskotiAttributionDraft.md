@@ -88,3 +88,14 @@ claimed. All positive final-paper claims must point to exact owners and
 acceptance receipts. Chronology, intellectual exposure, derivation,
 scientific support and authorship remain independent. Cite custodians
 as custodians, not original authors. No automatic co-authorship.
+
+### Subsequent native implementation status
+
+SLR PR #81 head 65e0540a892334dca6e6fad2f9df6f815b278576: new persisted-source receiver,
+human-review admission, proof-frontier projection and native CLI. These are
+DASHI/SLR implementation contributions, not new authorship of Belnap–Dunn,
+Chapman's semantics, JMD's conceptual work or the existing review infrastructure.
+Source-written Rust tests have not been run; no empirical, semantic-truth or
+learner-performance result is asserted. A closed candidate consumer is not
+a complete world reconstruction. The earlier implementation commit remains
+in provenance; this supersedes its runtime status only.

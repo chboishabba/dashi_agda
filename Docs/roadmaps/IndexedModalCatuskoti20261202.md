@@ -122,3 +122,29 @@ native SLR/ITIR/learner runtime integration.
   producer for qualified complete valuations and domain receipt verification;
   native residual planner/ITIR invocation and unified learner auxiliary
   consumer. No live data or training run claimed.
+
+## Fourth cut — persisted source review and native operational endpoint
+
+SLR PR #81 head 65e0540a892334dca6e6fad2f9df6f815b278576, verified remotely.
+- Existing canonical source statement/span/PNF observation links reopened in a
+  read-only repeatable-read transaction; immutable original links not overwritten.
+- A content-bound modal context qualification names an existing review-workstation
+  ClaimContestation item. Pending item preparation and explicit operator Qualify
+  remain separate. No hash or parser result alone admits the valuation.
+- Existing ProofFrontier/ProofResidual/ResidualRouting and expansion selector
+  consume the missing qualified context. Unknown acquisition targets remain
+  underidentified, not invented. Modal closure never pays unrelated obligations.
+- Native CLI indexed-modal prepare/read emits candidate receipt, witness IDs,
+  review refs, residuals, and auxiliary mask/coverage; no Python semantics.
+- Source-written fixture demonstrates two context witnesses can close one consumer
+  while a third remains unobserved. Names in fixture are synthetic, not historical
+  claims. No Rust/DB execution in this environment. No aggregate/kernel receipt.
+- Active learner owner located: LeechTransformer PR #5 head c7deb588d76c
+  (scripts/x369_p0_active.py, scripts/x369_p0_learner.py). Auxiliary native
+  receipt is available as a contract, not yet consumed by active training.
+  Do not create a separate learner; bind exact training-example/claim/context
+  provenance before adding any optional supervision. Native ITIR caller also open.
+- Whole-system remaining gaps: actual source-backed qualification/acquisition
+  replay, verified domain completeness for negative closure, automatic discovery
+  across related objects, native client binding, active training and independent
+  execution receipts. Existing external/JMD/DASHI attribution unchanged.
