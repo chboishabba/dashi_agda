@@ -52,3 +52,5 @@ for d in (0,16,32,128,512,1024,3000):
     assert A.parse_native(compact.read_text(),ct)==A.parse_native(original.read_text(),trace)
 print("P9_FACTORIZED_WRITER_PASS depths=7 literal_expansion=byte_identical",flush=True)
 PY
+
+timeout 90s python3 ../check_paper9_factorized_publication.py "$work/replay"

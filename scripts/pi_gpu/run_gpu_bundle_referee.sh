@@ -15,6 +15,9 @@ read -r -a modes <<< "${PAPER9_GPU_BUNDLE_MODES:-reduced gpu_schoolbook gpu_ntt 
 reps=${PAPER9_GPU_BUNDLE_REPS:-1}
 engine=${PAPER9_GPU_REPLAY_ENGINE:-python}
 [[ "$engine" == python || "$engine" == native ]] || exit 2
+format=${PAPER9_RECEIPT_FORMAT:-expanded}
+[[ "$format" == expanded || "$format" == factorized ]] || exit 2
+export PAPER9_RECEIPT_FORMAT="$format"
 replay_args=()
 [[ "$reps" =~ ^(1|3|5)$ && ${#depths[@]} -gt 0 && ${#modes[@]} -ge 2 ]] || exit 2
 declare -A seen_depths=() seen_modes=()
@@ -43,7 +46,7 @@ fi
 # Bind the schedule, binary/shader bytes, verifier (including trace reader),
 # selected device, driver configuration and boot. No stale timing reuse.
 fingerprint=$( (
- printf '%s\n' "$PAPER9_GPU_DEVICE" "${PAPER9_GPU_MAX_WORDS:-4096}" "${PAPER9_GPU_MAX_CUTOFF:-256}" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${PAPER9_REPLAY_AUDIT_COARSENING:-0}" "${PAPER9_REPLAY_ENDPOINT_MODE:-direct}" "${PAPER9_REPLAY_PROFILE:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}" "$reps" "${depths[*]}" "${modes[*]}" "$engine"
+ printf '%s\n' "$PAPER9_GPU_DEVICE" "${PAPER9_GPU_MAX_WORDS:-4096}" "${PAPER9_GPU_MAX_CUTOFF:-256}" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${PAPER9_REPLAY_AUDIT_COARSENING:-0}" "${PAPER9_REPLAY_ENDPOINT_MODE:-direct}" "$format" "${PAPER9_REPLAY_PROFILE:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}" "$reps" "${depths[*]}" "${modes[*]}" "$engine"
  cat /proc/sys/kernel/random/boot_id
  sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py ../paper9_native_replay.cpp ../paper9_native_replay_residual.hpp run_gpu_bundle_referee.sh | awk '{print $1}'
  if [[ "$engine" == native ]]; then sha256sum "$work/replay" | awk '{print $1}'; fi

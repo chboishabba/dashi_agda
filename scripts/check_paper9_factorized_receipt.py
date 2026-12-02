@@ -63,6 +63,7 @@ def main():
              (mutate('root_bits',str(bits+1)),t),(mutate('sqrt',str(int(next(l.split()[1] for l in f.splitlines() if l.startswith('sqrt ')))+1)),t),
              (mutate('floor',str(int(x)+1)),t),(mutate('sha','0'*64),t),(mutate('sqrt','1 2'),t),
              (''.join(l+'\n' for l in f.splitlines() if not l.startswith('sqrt ')),t)]
+        bad.extend((mutate(key,'-0'),t) for key in ('digits','cutoff','root_bits','sqrt','floor'))
         for body,trace in bad:
             rp.write_text(body);tp.write_bytes(trace)
             for mode,audit in [('shared','0'),('direct','0'),('shared','1')]:

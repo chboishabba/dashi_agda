@@ -48,7 +48,7 @@ def main():
         host=dict(system=platform.platform(),machine=platform.machine(),compiler=capture(["g++","--version"]),
                   cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),"unknown"),
                   gmp=capture(["pkg-config","--modversion","gmp"]),openssl=capture(["pkg-config","--modversion","openssl"])),
-        depths=depths,reps=a.reps,caps=a.retained_bytes,arms=list(ARMS),flags=flags,link=LINK,bundles=str(a.bundles.resolve()),replay_engine=a.replay_engine,replay_cache_bytes=a.native_replay_cache_bytes,coarsening_audit=os.environ.get("PAPER9_REPLAY_AUDIT_COARSENING","0"),endpoint_mode=os.environ.get("PAPER9_REPLAY_ENDPOINT_MODE","direct"),replay_profile=os.environ.get("PAPER9_REPLAY_PROFILE","0"),kernel_checked=False)
+        depths=depths,reps=a.reps,caps=a.retained_bytes,arms=list(ARMS),flags=flags,link=LINK,bundles=str(a.bundles.resolve()),replay_engine=a.replay_engine,replay_cache_bytes=a.native_replay_cache_bytes,coarsening_audit=os.environ.get("PAPER9_REPLAY_AUDIT_COARSENING","0"),endpoint_mode=os.environ.get("PAPER9_REPLAY_ENDPOINT_MODE","direct"),receipt_format=os.environ.get("PAPER9_RECEIPT_FORMAT","expanded"),replay_profile=os.environ.get("PAPER9_REPLAY_PROFILE","0"),kernel_checked=False)
     state=json.loads(a.checkpoint.read_text()) if a.checkpoint.exists() else dict(header=header,jobs={})
     if state["header"]!=header or set(state["jobs"])-{key(j) for j in jobs}: raise ValueError("checkpoint mismatch")
     def run(args):

@@ -102,6 +102,8 @@ Rows receipt(const char* path){
  require(rows.size()==fields.size(),"receipt field set");
  for(const auto& f:fields)require(rows.count(f.first)&&rows.at(f.first).size()==f.second,"receipt field arity");
  require(rows.at("formal_status")[0]=="source_written_unaccepted","receipt status");
+ if(schema=="paper9-gmp-factorized-coordinate-v1")for(const char* k:{"digits","cutoff","root_bits","sqrt","floor"})
+  require(rows.at(k)[0].front()!='-',"factorized unsigned integer");
  return rows;
 }
 Z pow10(unsigned d){Z z;mpz_ui_pow_ui(z.get_mpz_t(),10,d);return z;}
