@@ -367,3 +367,7 @@ COMP6ab keeps the intervening independent shared verifier publisher and adds coa
 ### P0 — exact finite spectral algebra
 
 COMP6ac supplies finite-sum exchange/product expansion, geometric orthogonality, spectral inverse-product expansion and even/odd factorization. Concrete prime-field, dyadic indicator, literal stage and word refinement still require proof; finite modular model passes separately. No kernel claim.
+
+### P0 — dyadic character separation and padded convolution
+
+The spectral owner now derives primitive-root separation from full/half powers and the actual finite support indicator, rather than requiring a character-resolution authority. Concrete modular field/shape and machine refinement pending kernel and execution.

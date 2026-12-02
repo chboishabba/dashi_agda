@@ -6,6 +6,8 @@ module DASHI.Foundations.Paper9SPVNTTSpectralExact where
 -- NOT its assumed complex-field inversion authority. Equality laws below
 -- are ordinary commutative field laws. No Fourier identity is a premise.
 open import DASHI.Core.Prelude
+open import Data.Nat.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
 
 module Algebra (A : Set) (z e : A) (add mul : A → A → A)
   (aa : ∀ a b c → add (add a b) c ≡ add a (add b c))
@@ -37,6 +39,13 @@ module Algebra (A : Set) (z e : A) (add mul : A → A → A)
   sumCong : ∀ n (f g : Nat → A) → (∀ i → f i ≡ g i) → sum n f ≡ sum n g
   sumCong zero f g h = refl
   sumCong (suc n) f g h = cong₂ add (sumCong n f g h) (h n)
+
+  sumCongBounded : ∀ n (f g : Nat → A) →
+    (∀ i → i < n → f i ≡ g i) → sum n f ≡ sum n g
+  sumCongBounded zero f g h = refl
+  sumCongBounded (suc n) f g h =
+    cong₂ add (sumCongBounded n f g (λ i lt → h i (≤-trans lt (n≤1+n n))))
+      (h n ≤-refl)
 
   sumZero : ∀ n → sum n (λ _ → z) ≡ z
   sumZero zero = refl
@@ -206,13 +215,202 @@ module Algebra (A : Set) (z e : A) (add mul : A → A → A)
   -- Once the concrete pair-root diagonal/off-diagonal witness is paid,
   -- this is the exact coefficient (linear if padding prevents aliasing).
   convolutionFromKernel : ∀ n m l norm w v f g t (indicator : Nat → Nat → A) →
-    (∀ i j → kernel n norm w v t i j ≡ indicator i j) →
+    (∀ i j → i < m → j < l → kernel n norm w v t i j ≡ indicator i j) →
     inverseProduct n m l norm w v f g t ≡
     sum m (λ i → sum l (λ j → mul (indicator i j) (mul (f i) (g j))))
   convolutionFromKernel n m l norm w v f g t indicator exact =
     trans (spectralExpansion n m l norm w v f g t)
-      (sumCong m _ _ (λ i → sumCong l _ _ (λ j →
-        cong (λ k → mul k (mul (f i) (g j))) (exact i j))))
+      (sumCongBounded m _ _ (λ i ib → sumCongBounded l _ _ (λ j jb →
+        cong (λ k → mul k (mul (f i) (g j))) (exact i j ib jb))))
+
+
+  -- A dyadic primitive root needs only its full/half-power witness.
+  -- The following proof excludes every intermediate exponent, rather
+  -- than assuming the full character resolution.
+  D : Nat → Nat
+  D zero = 1
+  D (suc b) = 2 * D b
+
+  data Order : Nat → A → Set where
+    singleton : ∀ {w} → pow w 1 ≡ e → Order zero w
+    double : ∀ {b w} → pow w (D (suc b)) ≡ e →
+      (pow w (D b) ≡ e → ⊥) → Order (suc b) w
+
+  orderFull : ∀ {b w} → Order b w → pow w (D b) ≡ e
+  orderFull (singleton h) = h
+  orderFull (double h _) = h
+
+  rightOne : ∀ a → mul a e ≡ a
+  rightOne a = trans (mc a e) (me a)
+
+  powTwo : ∀ w → pow w 2 ≡ mul w w
+  powTwo w = cong (mul w) (rightOne w)
+
+  powSquare : ∀ w k → pow (mul w w) k ≡ pow w (2 * k)
+  powSquare w k = trans (cong (λ a → pow a k) (sym (powTwo w))) (powIter w 2 k)
+
+  powerExchange : ∀ w i j → pow (pow w i) j ≡ pow (pow w j) i
+  powerExchange w i j =
+    trans (powIter w i j) (trans (cong (pow w) (*-comm i j)) (sym (powIter w j i)))
+
+  orderSquare : ∀ b w → Order (suc b) w → Order b (mul w w)
+  orderSquare zero w (double full half) = singleton (trans (powSquare w 1) full)
+  orderSquare (suc b) w (double full half) =
+    double (trans (powSquare w (D (suc b))) full)
+      (λ eq → half (trans (sym (powSquare w (D b))) eq))
+
+  twice : ∀ h → h + h ≡ 2 * h
+  twice h = solve 1 (λ h → h :+ h := con 2 :* h) refl h
+
+  halfSquared : ∀ b w → Order (suc b) w →
+    mul (pow w (D b)) (pow w (D b)) ≡ e
+  halfSquared b w order =
+    trans (sym (powAdd w (D b) (D b)))
+      (trans (cong (pow w) (twice (D b))) (orderFull order))
+
+  oddPower : ∀ a j → mul a a ≡ e → pow a (suc (2 * j)) ≡ a
+  oddPower a j square =
+    trans (cong (mul a) (trans (sym (powSquare a j))
+      (trans (cong (λ v → pow v j) square) (powOne j))))
+      (rightOne a)
+
+  data Parity (k : Nat) : Set where
+    even : (j : Nat) → k ≡ 2 * j → Parity k
+    odd : (j : Nat) → k ≡ suc (2 * j) → Parity k
+
+  twoSucc : ∀ j → 2 * suc j ≡ suc (suc (2 * j))
+  twoSucc j = solve 1 (λ j → con 2 :* (con 1 :+ j) := con 2 :+ con 2 :* j) refl j
+
+  parity : ∀ k → Parity k
+  parity zero = even zero refl
+  parity (suc k) with parity k
+  ... | even j eq = odd j (cong suc eq)
+  ... | odd j eq = even (suc j) (trans (cong suc eq) (sym (twoSucc j)))
+
+  separate : ∀ b w → Order b w → (k : Nat) →
+    (k ≡ zero → ⊥) → k < D b → pow w k ≡ e → ⊥
+  separate zero w order zero nonzero bound eq = nonzero refl
+  separate zero w order (suc k) nonzero (s≤s ()) eq
+  separate (suc b) w order@(double full half) k nonzero bound eq with parity k
+  ... | even j kj =
+    separate b (mul w w) (orderSquare b w order) j
+      (λ jz → nonzero (trans kj (cong (2 *_) jz)))
+      (*-cancelˡ-< 2 j (D b) (subst (_< D (suc b)) kj bound))
+      (trans (powSquare w j) (trans (cong (pow w) (sym kj)) eq))
+  ... | odd j kj =
+    half (trans (sym (oddPower (pow w (D b)) j (halfSquared b w order)))
+      (trans (cong (pow (pow w (D b))) (sym kj))
+        (trans (powerExchange w (D b) k)
+          (trans (cong (λ v → pow v (D b)) eq) (powOne (D b))))))
+
+  inversePowers : ∀ w v n → mul w v ≡ e → mul (pow w n) (pow v n) ≡ e
+  inversePowers w v n inverse =
+    trans (sym (powMul w v n)) (trans (cong (λ a → pow a n) inverse) (powOne n))
+
+  inverseFull : ∀ w v n → mul w v ≡ e → pow w n ≡ e → pow v n ≡ e
+  inverseFull w v n inverse full =
+    trans (sym (me (pow v n)))
+      (trans (cong (λ a → mul a (pow v n)) (sym full)) (inversePowers w v n inverse))
+
+  inverseOrder : ∀ b w v → mul w v ≡ e → Order b w → Order b v
+  inverseOrder zero w v inv (singleton full) = singleton (inverseFull w v 1 inv full)
+  inverseOrder (suc b) w v inv (double full half) =
+    double (inverseFull w v (D (suc b)) inv full)
+      (λ ve → half (inverseFull v w (D b) (trans (mc v w) inv) ve))
+
+  pairDiagonal : ∀ w v t i j → mul w v ≡ e → i + j ≡ t → pairRoot w v t i j ≡ e
+  pairDiagonal w v t i j inv eq =
+    trans (cong (mul (pow v t)) (sym (powAdd w i j)))
+      (trans (cong (λ x → mul (pow v t) (pow w x)) eq)
+        (trans (mc (pow v t) (pow w t)) (inversePowers w v t inv)))
+
+  pairAbove : ∀ w v t i j gap → mul w v ≡ e → i + j ≡ t + gap →
+    pairRoot w v t i j ≡ pow w gap
+  pairAbove w v t i j gap inv eq =
+    trans (cong (mul (pow v t)) (sym (powAdd w i j)))
+      (trans (cong (λ x → mul (pow v t) (pow w x)) eq)
+        (trans (cong (mul (pow v t)) (powAdd w t gap))
+          (trans (sym (ma (pow v t) (pow w t) (pow w gap)))
+            (trans (cong (λ a → mul a (pow w gap))
+              (trans (mc (pow v t) (pow w t)) (inversePowers w v t inv)))
+              (me (pow w gap))))))
+
+  pairBelow : ∀ w v t i j gap → mul w v ≡ e → t ≡ (i + j) + gap →
+    pairRoot w v t i j ≡ pow v gap
+  pairBelow w v t i j gap inv eq =
+    trans (cong (mul (pow v t)) (sym (powAdd w i j)))
+      (trans (cong (λ x → mul (pow v x) (pow w (i + j))) eq)
+        (trans (cong (λ a → mul a (pow w (i + j))) (powAdd v (i + j) gap))
+          (trans (cong (λ a → mul a (pow w (i + j))) (mc (pow v (i + j)) (pow v gap)))
+            (trans (ma (pow v gap) (pow v (i + j)) (pow w (i + j)))
+              (trans (cong (mul (pow v gap))
+                (trans (mc (pow v (i + j)) (pow w (i + j))) (inversePowers w v (i + j) inv)))
+                (rightOne (pow v gap)))))))
+
+  data Gap (a b : Nat) : Set where
+    equal : a ≡ b → Gap a b
+    below : (k : Nat) → b ≡ a + suc k → Gap a b
+    above : (k : Nat) → a ≡ b + suc k → Gap a b
+
+  compareGap : ∀ a b → Gap a b
+  compareGap zero zero = equal refl
+  compareGap zero (suc b) = below b refl
+  compareGap (suc a) zero = above a refl
+  compareGap (suc a) (suc b) with compareGap a b
+  ... | equal eq = equal (cong suc eq)
+  ... | below k eq = below k (cong suc eq)
+  ... | above k eq = above k (cong suc eq)
+
+  indicator : Nat → Nat → A
+  indicator a b with compareGap a b
+  ... | equal _ = e
+  ... | below _ _ = z
+  ... | above _ _ = z
+
+  gapLess : ∀ a b k n → b ≡ a + suc k → b < n → suc k < n
+  gapLess a b k n eq bound =
+    ≤-<-trans (subst (suc k ≤_) (sym eq) (m≤n+m (suc k) a)) bound
+
+  powerRoot : ∀ n w k → pow w n ≡ e → pow (pow w k) n ≡ e
+  powerRoot n w k root =
+    trans (powerExchange w k n) (trans (cong (λ a → pow a k) root) (powOne k))
+
+  nonzeroSuc : ∀ k → suc k ≡ zero → ⊥
+  nonzeroSuc k ()
+
+  dyadicKernel : ∀ b norm w v t i j →
+    Order b w → mul w v ≡ e →
+    mul norm (sum (D b) (λ _ → e)) ≡ e →
+    t < D b → i + j < D b →
+    kernel (D b) norm w v t i j ≡ indicator (i + j) t
+  dyadicKernel b norm w v t i j order inv normal tb sb with compareGap (i + j) t
+  ... | equal eq = kernelOne (D b) norm w v t i j (pairDiagonal w v t i j inv eq) normal
+  ... | below k eq =
+    kernelZero (D b) norm w v t i j
+      (trans (cong (λ a → pow a (D b)) (pairBelow w v t i j (suc k) inv eq))
+        (powerRoot (D b) v (suc k) (orderFull (inverseOrder b w v inv))))
+      (λ equalRoot → separate b v (inverseOrder b w v inv) (suc k) (nonzeroSuc k)
+        (gapLess (i + j) t k (D b) eq tb)
+        (trans (sym (pairBelow w v t i j (suc k) inv eq)) equalRoot))
+  ... | above k eq =
+    kernelZero (D b) norm w v t i j
+      (trans (cong (λ a → pow a (D b)) (pairAbove w v t i j (suc k) inv eq))
+        (powerRoot (D b) w (suc k) (orderFull order)))
+      (λ equalRoot → separate b w order (suc k) (nonzeroSuc k)
+        (gapLess t (i + j) k (D b) eq sb)
+        (trans (sym (pairAbove w v t i j (suc k) inv eq)) equalRoot))
+
+  -- Padding bound supplied by the exact operand shape; no wrap or
+  -- arbitrary unbounded index is allowed in the coefficient theorem.
+  linearConvolution : ∀ b m l norm w v f g t →
+    Order b w → mul w v ≡ e →
+    mul norm (sum (D b) (λ _ → e)) ≡ e →
+    t < D b → (∀ i j → i < m → j < l → i + j < D b) →
+    inverseProduct (D b) m l norm w v f g t ≡
+    sum m (λ i → sum l (λ j → mul (indicator (i + j) t) (mul (f i) (g j))))
+  linearConvolution b m l norm w v f g t order inv normal tb padded =
+    convolutionFromKernel (D b) m l norm w v f g t (λ i j → indicator (i + j) t)
+      (λ i j ib jb → dyadicKernel b norm w v t i j order inv normal tb (padded i j ib jb))
 
   -- Radix-2 even/odd polynomial split. This is the mathematical owner
   -- behind each DIT layer after bit reversal, independent of memory.
@@ -261,6 +459,6 @@ module Algebra (A : Set) (z e : A) (add mul : A → A → A)
         (cong (λ v → mul u (eval v (odds xs))) sq))
 
 -- Still pay concrete p0/p1 field laws, primitive roots/inverse lengths,
--- dyadic root separation, no cyclic alias, and the actual address/stage
+-- actual finite operand shape witness, and the actual address/stage
 -- refinement. Neither this file nor Shor's complex DFT receipt is an
 -- instruction-level proof of SPIR-V.

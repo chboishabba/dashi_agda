@@ -4952,3 +4952,15 @@ evenOdd/sameSquare; compose actual Montgomery/CRT/carry decoder
 and signed tree. Bind P9GCD1 decoder to Paper9IndependentReplayReuseExact.
 Complete matched acceptance and costed certified performance selection.
 No CI, physical or record claim.
+
+**COMP6ac dyadic root closure.** Finite sum congruence now restricted to
+actual i<m,j<l support. Paper9SPVNTTSpectralExact.Order needs only full
+power=1 and half-power!=1; separate proves all intermediate powers
+nontrivial by parity induction (even index squares the root, odd index
+uses its half-power). inverseOrder, pairDiagonal/pairAbove/pairBelow,
+compareGap, dyadicKernel derive the actual linear coefficient indicator
+from that root order and explicit padding; linearConvolution composes
+with spectralExpansion. No assumed character-resolution identity. The
+concrete p0/p1 coefficient laws and checked finite root/normalization
+witnesses, actual operand support and stage/word/byte refinement still
+need proof and execution. Agda source only, no new executed result.
