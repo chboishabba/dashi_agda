@@ -106,8 +106,8 @@
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
-      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay",
-      "missing_coarse_weld": "Whole-state nonlinear compatible graph/time-space estimate and approximation; nonspherical/physical receiver. Spherical constraint propagation written and exact algebra executed.",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof",
+      "missing_coarse_weld": "Uniform higher mixed graph/endpoint bounds and compatible approximating existence, nonspherical Cauchy and receiver.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -134,8 +134,8 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness",
-      "missing_coarse_weld": "Actual full quadratic gauge and wall/initial/physical incoming data; original response and complete receiver execution; independent physical emitter for F.",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written",
+      "missing_coarse_weld": "Execute original corrected source/response; actual complete quadratic Codazzi/initial/physical incoming constraints and full Weyl/96 receiver; F actual apparatus emitter.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
@@ -190,8 +190,8 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness",
-      "missing_coarse_weld": "Actual full quadratic gauge and wall/initial/physical incoming data; original response and complete receiver execution; independent physical emitter for F.",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written",
+      "missing_coarse_weld": "Execute original corrected source/response; actual complete quadratic Codazzi/initial/physical incoming constraints and full Weyl/96 receiver; F actual apparatus emitter.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -274,14 +274,14 @@
   },
   "original_retarded_all_sector": {
     "checker": "scripts/check_f8_original_retarded_all_sector.py",
-    "blob": "4269c53e92663409754e4c558ffcde4a9ab361a0",
-    "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+    "blob": "2ba0a61725993cac8817ef8c51cd3e8d7e1b558d",
+    "status": "QUADRATIC_RELATIVE_GAUGE_SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "Original common-clock bulk/wall/control histories and finite 15-component reduced retarded collar, independent residual and partial tidal readout; full IBVP and physical receiver unpaid",
     "physical_paid": false
   },
   "original_coarse_campaign": {
     "runner": "scripts/run_engineered_gravity_original_coarse_campaign.py",
-    "blob": "da6d9061af8368bc560ac78ceb59d71f121b7a12",
+    "blob": "3b966b7a2d5be6b6590596c9d2a2f678c48ba354",
     "status": "SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "90s local bounded per-job campaign; source/receipt fingerprints; no physical acceptance"
   },
@@ -333,6 +333,29 @@
     "receipt": "Artifacts/engineered-gravity/w16_original_constraint_local_receipt_20261202.json",
     "status": "EXACT_LOCAL_AND_ORIGINAL_FINITE_REPLAY",
     "scope": "Forced radial constraint propagation plus conditional F8 finite-collar subsidiary uniqueness; independent original mass evolution executed; no whole-state continuum or physical acceptance",
+    "physical_paid": false
+  },
+  "w17": {
+    "proof": "Docs/proofs/EngineeredGravityQuadraticGaugeAndWholeStateDifference20261202.md",
+    "kernel": {
+      "path": "scripts/check_f8_quadratic_relative_harmonic.py",
+      "blob": "0b9717f24631600f0b30f857ac80eb2268b68990",
+      "local_git_blob": "0b9717f24631600f0b30f857ac80eb2268b68990",
+      "local_sha256": "c54b6c44b298d7ba6e26656e60e92ca107ce43a910947a92fcc97a677a96c6f8",
+      "exit_code": 0,
+      "byte_identity_verified": true,
+      "scope": "Local independent connection cross-coefficient, finite-difference gradient and nonzero gauge control, not source execution"
+    },
+    "solver": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "2ba0a61725993cac8817ef8c51cd3e8d7e1b558d",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "campaign": {
+      "path": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+      "blob": "3b966b7a2d5be6b6590596c9d2a2f678c48ba354",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
     "physical_paid": false
   }
 }

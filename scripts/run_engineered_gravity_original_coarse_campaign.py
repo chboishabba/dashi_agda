@@ -42,6 +42,10 @@ def jobs(work):
     for tag,n,steps,dt in [('tov128','128','2','.0001'),('tov256','256','4','.00005')]:
         out=work/(tag+'.json')
         rows.append((tag,[tov,'--n',n,'--steps',steps,'--dt',dt,'--output',str(out)],[out],[]))
+    for tag,n,steps,dt in [('mass128','128','2','.0001'),('mass256','256','4','.00005')]:
+        out=work/(tag+'.json')
+        rows.append((tag,['check_tov_original_mass_flux_evolution.py','--n',n,'--steps',steps,'--dt',dt,'--output',str(out)],[out],[]))
+    rows.append(('G4_exchange',['check_engineered_gravity_g4_history_exchange.py',str(work/'G4.json'),'--output',str(work/'G4_exchange.npz')],[work/'G4_exchange.npz'],['G4']))
     for tag,opts in [('f8_coarse',[]),('f8_fine',['--cells','256','--histories','8','--nodes','3',
                                                   '--normal-cells','16','--source-times','9','--dt','.0005'])]:
         fwork=work/tag
@@ -61,6 +65,15 @@ def validate(name,outputs):
         steps=2 if n==128 else 4
         if any(len(x['history'])!=steps+1 or x['n']!=n for x in d['rows']):
             raise ValueError('incomplete TOV clocks')
+    elif name.startswith('mass'):
+        d=json.loads(outputs[0].read_text());n=128 if name=='mass128' else 256
+        steps=2 if n==128 else 4
+        if len(d['rows'])!=6 or d['config']['n']!=n or any(len(x['history'])!=steps+1 for x in d['rows']):
+            raise ValueError('incomplete independent mass histories')
+    elif name=='G4_exchange':
+        with np.load(outputs[0],allow_pickle=False) as f:
+            if len(f['t'])<3 or not all(np.isfinite(f[key]).all() for key in ('total_ward','em_equation_defect','fluid_exchange_defect','homogeneous_maxwell')):
+                raise ValueError('incomplete G4 exchange')
     elif name in ('G3','G4'):
         d=json.loads(outputs[0].read_text())
         if d['lane']!=name or d['history_sha256']!=sha(outputs[1]):raise ValueError('G3/G4 history mismatch')
@@ -70,10 +83,11 @@ def validate(name,outputs):
             with np.load(p,allow_pickle=False) as f:
                 if name.endswith('_source'):
                     if len(f['Q'])!=len(f['t']):raise ValueError('partial source')
-                    if not np.isfinite(f['Q']).all():raise ValueError('nonfinite source')
+                    if not all(len(f[key])==len(f['t']) and np.isfinite(f[key]).all() for key in ('Q','Q_reduced','gauge_quadratic','gauge_gradient')):raise ValueError('nonfinite/incomplete quadratic source')
                 else:
                     if len(f['state'])!=len(f['t']):raise ValueError('partial response')
-                    if not np.isfinite(f['state']).all():raise ValueError('nonfinite response')
+                    if not all(len(f[key])==len(f['t']) and np.isfinite(f[key]).all() for key in ('state','harmonic','harmonic_linear','harmonic_quadratic','boundary')):raise ValueError('nonfinite/incomplete quadratic response')
+                    np.testing.assert_allclose(f['harmonic'],f['harmonic_linear']+f['harmonic_quadratic'],rtol=1e-12,atol=1e-12)
                     if name.endswith('zero-control') and np.max(abs(f['state']))!=0:
                         raise ValueError('zero response nonzero')
     return {str(p):sha(p) for p in outputs}

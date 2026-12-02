@@ -1,6 +1,6 @@
 """Original F8 shared-clock finite all-15-component retarded comparison.
 
-Linear second-order harmonic gauge, actual known bulk and material sources,
+Background-relative quadratic harmonic gauge, actual known bulk and material sources,
 finite artificial outer collar. No coupled continuum or physical acceptance.
 """
 import argparse
@@ -15,6 +15,7 @@ import sympy as s
 from scipy.interpolate import CubicSpline
 
 PINS = {
+    "check_f8_quadratic_relative_harmonic.py": "0b9717f24631600f0b30f857ac80eb2268b68990",
     "check_f8_characteristic_history.py": "f559bc7906e3e70156f45aec4dd7e15c9cdd3595",
     "check_f8_full_band_wall_controller.py": "6a03d87d4ddd13455105377fbe20b97ff7d7a102",
     "check_f8_full_band_ward_attachment.py": "526ecadf585401bb89ab8baa2292f3261a75aa3a",
@@ -83,7 +84,9 @@ def capture_history(K,cells,nh,nodes,end):
         H=wall.History(K=K,cells=cells,nh=nh,nodes=nodes,end=end)
     finally: wall.evolve=original
     clocks=np.array(clocks);states=np.array(states)
-    if not np.array_equal(clocks,H.h.x): raise ValueError('wall clock mismatch')
+    if not np.allclose(clocks,H.h.x,rtol=0,atol=8*np.finfo(float).eps): raise ValueError('wall clock mismatch')
+    # Original obs clocks can differ by roundoff from the returned grid.
+    clocks=H.h.x.copy()
     if not np.array_equal(states[:,0,:,0],H.h(clocks)): # spline endpoint rounding allowed
         if not np.allclose(states[:,0,:,0],H.h(clocks),rtol=1e-13,atol=1e-15):
             raise ValueError('wall state mismatch')
@@ -133,7 +136,9 @@ def kernel_tables(K,k,nodes,Q):
 def source_at(t,n,interp,table):
     from check_f8_actual_pair_sample import transform
     from check_f8_full_pair_source import jets,ordered
+    from check_f8_quadratic_relative_harmonic import ordered_gauge
     raw=np.zeros((5,5),complex);swap=raw.copy();negative=raw.copy()
+    gauge=np.zeros(5,complex);ggrad=np.zeros((5,5),complex)
     a,_,_,_,_=geo(t,n);z=1/a;B=np.sqrt(1+z*z)
     # Deferred reconstruction: one transformed jet per distinct radius, not
     # once per azimuthal pair. Preserve quadrature summation order.
@@ -146,13 +151,16 @@ def source_at(t,n,interp,table):
         P,Q=jets(p,A,*gp),jets(q,G,*gq)
         raw+=w*ordered(P,Q,z);swap+=w*ordered(Q,P,z)
         negative+=w*ordered(jets(-p,A,*gp),jets(-q,G,*gq),z)
+        v,s=ordered_gauge(P,Q,z);u,h=ordered_gauge(Q,P,z)
+        gauge+=w*(v+u)/2;ggrad+=w*(s+h)/2
     # Same normal-parallel GN orthonormal frame as the bulk operator.
     L=np.eye(5)*z
     L[0,0]=L[4,4]=z*B;L[0,4]=L[4,0]=-z*z
     if not np.allclose(L.T@(E/z**2)@L,E,rtol=1e-12,atol=1e-12):
         raise ValueError('frame conversion')
     sym=(raw+swap+raw.T+swap.T)/4
-    return L.T@sym@L,raw,swap,negative
+    Ric=L.T@sym@L;V=L.T@gauge;S=L.T@ggrad@L
+    return Ric,raw,swap,negative,V,S
 
 def _source_phase(args):
     from check_f8_material_clock_controller import source_shear_bound
@@ -173,20 +181,21 @@ def _source_phase(args):
     print('original history captured; constructing signed convolution tables',flush=True)
     history=CubicSpline(clock,states,axis=0)
     tables=[kernel_tables(K,k,args.nodes,Q) for k in ks]
-    names=['Q','raw','swap','negative','jet_defect','T','C','R','controller']
+    names=['Q','raw','swap','negative','gauge_quadratic','gauge_gradient','Q_reduced','jet_defect','T','C','R','controller']
     rows={key:list(old[key]) if old is not None else [] for key in names}
     start=time.monotonic();first=len(rows['Q'])
     for i in range(first,len(ts)):
-        t=ts[i];bulk=[];raw=[];swap=[];negative=[];defects=[]
+        t=ts[i];bulk=[];raw=[];swap=[];negative=[];gauges=[];grads=[];defects=[]
         for x in n:
             interp,defect=bulk_jets(H,history,t,x)
             v=[source_at(t,x,interp,tab) for tab in tables]
-            b,a,c,d=map(np.array,zip(*v))
-            bulk.append(b);raw.append(a);swap.append(c);negative.append(d);defects.append(defect)
+            b,a,c,d,g,h=map(np.array,zip(*v))
+            bulk.append(b);raw.append(a);swap.append(c);negative.append(d);gauges.append(g);grads.append(h);defects.append(defect)
         T,C,R=map(np.array,zip(*(H.known_ward(t,k,Qrot=Q,muS=muS) for k in ks)))
         vals=[np.array(bulk).swapaxes(0,1),np.array(raw).swapaxes(0,1),
               np.array(swap).swapaxes(0,1),np.array(negative).swapaxes(0,1),
-              np.array(defects),T,C,R,H.ctrl(t)]
+              np.array(gauges).swapaxes(0,1),np.array(grads).swapaxes(0,1),
+              (np.array(bulk)-np.array(grads)).swapaxes(0,1),np.array(defects),T,C,R,H.ctrl(t)]
         for key,val in zip(names,vals):
             if not np.isfinite(val).all():raise ValueError(('nonfinite source',key))
             rows[key].append(val)
@@ -294,8 +303,8 @@ def solve_mode(data,j,work,dt_requested,zero=False):
     ts=data['t'];n=data['n'];dn=n[1]-n[0];k=float(data['k'][j])
     if len(data['Q'])!=len(ts):raise ValueError('incomplete source')
     if not np.allclose(np.diff(n),dn):raise ValueError('nonuniform collar')
-    Q,C,R=[CubicSpline(ts,np.zeros_like(data[key][:,j]) if zero else data[key][:,j],axis=0)
-           for key in ('Q','C','R')]
+    Q,C,R,G,Qraw=[CubicSpline(ts,np.zeros_like(data[key][:,j]) if zero else data[key][:,j],axis=0)
+           for key in ('Q_reduced','C','R','gauge_quadratic','Q')]
     fun=coefficients()
     steps=int(np.ceil((ts[-1]-ts[0])/min(dt_requested,.15*dn,.15/(1+k))))
     dt=(ts[-1]-ts[0])/steps;clocks=np.linspace(ts[0],ts[-1],steps+1)
@@ -317,6 +326,8 @@ def solve_mode(data,j,work,dt_requested,zero=False):
     def rhs(t,y,diagnostic=False):
         p,v,m,mv=split(fixed(y));C0=C(t);R0=R(t)
         want,macc,T,skew=boundary(t,k,p[0],v[0],m,mv,C0,R0)
+        # C_n^(2)=C_n^lin+C_n^quad; coefficient of dn p_nn is 1/2.
+        want[4,4]-=2*G(t)[0,4]
         # Interior centred derivatives, ghost normal values at the wall.
         pn=np.zeros_like(p);pnn=np.zeros_like(p)
         pn[1:-1]=(p[2:]-p[:-2])/(2*dn)
@@ -335,11 +346,14 @@ def solve_mode(data,j,work,dt_requested,zero=False):
         # derivative used to impose the boundary.
         actual=np.gradient(p,n,axis=0,edge_order=2)
         cg=np.array([divtrace(t,k,x,p[i],v[i],actual[i]) for i,x in enumerate(n)])
-        qb=np.gradient(q,n,axis=0,edge_order=2);qt=Q(t,1)
-        bianchi=np.array([divtrace(t,k,x,q[i],qt[i],qb[i]) for i,x in enumerate(n)])
+        full=cg+G(t)
+        raw=Qraw(t);qb=np.gradient(raw,n,axis=0,edge_order=2);qt=Qraw(t,1)
+        bianchi=np.array([divtrace(t,k,x,raw[i],qt[i],qb[i]) for i,x in enumerate(n)])
+        rb=np.gradient(q,n,axis=0,edge_order=2);rt=Q(t,1)
+        reduced_bianchi=np.array([divtrace(t,k,x,q[i],rt[i],rb[i]) for i,x in enumerate(n)])
         res=actual[0]-want;res[:4,4]=res[4,:4]=p[0,:4,4] # Dirichlet, not Neumann
-        return result,(cg,bianchi,res,skew,T,tidal(t,k,p[0],v[0],acc[0]))
-    names=['state','harmonic','source_bianchi','boundary','boundary_skew','linear_stress','linear_tidal']
+        return result,(full,cg,G(t),bianchi,reduced_bianchi,res,skew,T,tidal(t,k,p[0],v[0],acc[0]))
+    names=['state','harmonic','harmonic_linear','harmonic_quadratic','source_bianchi','reduced_source_bianchi','boundary','boundary_skew','linear_stress','linear_tidal']
     rows={name:list(old[name]) if old is not None else [] for name in names}
     if old is not None and len(rows['state'])==len(clocks):
         print('response complete',k,flush=True);return
