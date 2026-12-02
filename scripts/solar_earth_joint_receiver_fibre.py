@@ -229,3 +229,109 @@ def joint_target_fixture():
     print('PASS joint action, trace-negative control and exact outer-certificate fixtures',flush=True)
 
 if __name__=='__main__':joint_target_fixture()
+
+# Retrospective passive material-history producer on the existing
+# exact finite model. No physical receiver, actuation or load design.
+def passive_history_candidate(chart,observations,material,ports,absorption_duals,
+                              terminal_duals,auxiliary_cost,receipts,policy_id,
+                              *,field_return_verified=False):
+    """One declared held-state finite model, no optimization. Each bin
+    uses its START material density; original count/thermal history
+    then updates at the end of the bin. Supplied constitutive atoms and
+    frame/metric must be valid on that slice; this is not a physical
+    quasi-static/causal transient proof. Full field/flight return and
+    application validity are independent premises.
+    For a lower on an observation fibre the SAME specified absorbed
+    energy must be supported throughout that fibre. No independently
+    supplied sheet heat is counted as external natural funding.
+    """
+    from solar_earth_common_source_comparison import exact_port,replay,psd
+    from solar_earth_source_history_budget import indexed_form,objective_bracket
+    keys=chart['windows'];n=len(material['pairs'])
+    if (set(ports)!=set(keys) or set(absorption_duals)!=set(keys) or
+        len(material['steps'])!=len(keys) or n<1):
+        raise ValueError('material/port history clock')
+    if any(not isinstance(receipts.get(k),str) or not receipts[k]
+            for k in ('material','response','cost','policy')):
+        raise ValueError('material history provenance')
+    if type(field_return_verified) is not bool:raise ValueError('explicit field return')
+    # No additional external material input or paid controller in this
+    # passive-only producer. The original history law derives paid work.
+    if any(any(q(x)!=0 for x in step['natural']) for step in material['steps']):
+        return dict(status='OTHER_NATURAL_FUNDING_UNJOINED',physical_admission=False)
+    hist=history(material['pairs'],material['heat'],material['total'],
+                 material['volume'],material['ion_energy'],material['steps'])
+    if hist['status']!='CONDITIONAL_HISTORY':
+        return dict(status=hist['status'],material=hist,physical_admission=False)
+    if hist['controller_input']!=0:
+        return dict(status='NOT_PASSIVE_HISTORY',material=hist,physical_admission=False)
+    density=S.Matrix([q(x)/q(v) for x,v in zip(material['pairs'],material['volume'])])
+    forms={};audit=[]
+    for j,(k,m,dt) in enumerate(zip(keys,chart['dimensions'],chart['durations'])):
+        row=ports[k]
+        base=S.Matrix(row['base']);atoms=list(map(S.Matrix,row['atoms']))
+        if len(atoms)!=n or any(A.shape!=base.shape or not psd(h(A)) or A.has(S.Float)
+                                for A in atoms+[base]):
+            raise ValueError('declared material operator')
+        Y=base+sum((x*A for x,A in zip(density,atoms)),S.zeros(base.rows))
+        port=exact_port(row['T'],m,Y,row['Ybelow'],row['B'])
+        out=replay(port,row['load'])
+        # Embed this sheet-loss form on the SAME complete source chart.
+        # The dt conversion happens exactly once in indexed_form.
+        zero_forms={name:S.zeros(dim) for name,dim in zip(keys,chart['dimensions'])}
+        zero_forms[k]=out['sheet_loss']
+        D=indexed_form(chart,zero_forms,True,True)
+        lo,hi=objective_bracket(D,D,observations,absorption_duals[k],gross=True)
+        expected=hist['rows'][j]['absorbed']
+        if lo!=expected or hi!=expected:
+            return dict(status='ABSORPTION_FIBRE_UNPAID',bin=k,
+                        observed_interval=(lo,hi),required=expected,
+                        physical_admission=False)
+        forms[k]=out['load']
+        audit.append(dict(bin=k,density=density,sheet=Y,absorbed_work=expected,
+                          terminal_form=out['load'],matching_gap=out['matching_gap']))
+        density=hist['rows'][j]['density']
+    restored=hist['restored'] and field_return_verified
+    if restored and any(not isinstance(receipts.get(k),str) or not receipts[k]
+                        for k in ('restoration','admissibility')):
+        raise ValueError('return/admissibility provenance')
+    # Costs still include any nonnegative passive parasitic/maintenance
+    # cost, even with zero material controller input.
+    candidate=dict(id=policy_id,chart=chart,forms_lower=forms,forms_upper=forms,
+                   cost=auxiliary_cost,duals=terminal_duals,receipts=receipts,
+                   **{'return':'verified' if restored else 'unknown'})
+    return dict(status='CONDITIONAL_PASSIVE_HISTORY' if restored else
+                'CONDITIONAL_HISTORY_RETURN_UNPAID',candidate=candidate,
+                material=hist,rows=audit,physical_admission=False)
+
+def passive_history_fixture():
+    from solar_earth_source_history_budget import indexed_chart
+    from solar_earth_joint_feasibility_gate import certified_candidate,net_row
+    R=S.Rational
+    ct=dict(source='fixture',boundary='fixture',clock='fixture',resources='fixture',
+            unit='normalized work',frame='fixture',basis='fixture',calibration='fixture')
+    z=indexed_chart(ct,[dict(id='one',start_s=0,end_s=1,modes=1)])
+    # Exact abstract port fixture (not Earth parameters). No sheet heat,
+    # no population/thermal change, no controller. Full scalar covariance.
+    step=dict(transport=[[1]],thermal_transport=[[1]],removed=[0],target_pairs=[0],
+              target_heat=[0],cooling=[0],natural=[0],absorbed=[0],deposition_cap=[0])
+    material=dict(pairs=[0],heat=[0],total=[1],volume=[1],ion_energy=[1],steps=[step])
+    row=dict(T=[[R(1,3),R(2,3)],[R(2,3),R(1,3)]],Ybelow=[[R(1,4)]],
+             B=[[1]],load=[[1]],base=[[0]],atoms=[[[0]]])
+    obs=[(S.eye(1),1,1)]
+    receipts={k:'fixture:'+k for k in ('material','response','cost','policy','restoration','admissibility')}
+    args=(z,obs,material,{'one':row},{'one':{'lower':[0],'upper':[0]}},
+          {'upper':[1]},[0,0],receipts,'p')
+    x=passive_history_candidate(*args,field_return_verified=True)
+    assert x['status']=='CONDITIONAL_PASSIVE_HISTORY'
+    D=x['candidate']['forms_lower']['one'][0]
+    x['candidate']['duals']={'lower':[D],'upper':[D]}
+    assert net_row(certified_candidate(z,x['candidate'],obs)['row'])==(D,D)
+    y=passive_history_candidate(*args)
+    assert y['status']=='CONDITIONAL_HISTORY_RETURN_UNPAID'
+    assert net_row(certified_candidate(z,y['candidate'],obs)['row'])[0] is None
+    args2=list(args);args2[4]={'one':{}}
+    assert passive_history_candidate(*args2,field_return_verified=True)['status']=='ABSORPTION_FIBRE_UNPAID'
+    print('PASS original passive material/port replay, common absorbed-work and return controls',flush=True)
+
+if __name__=='__main__':passive_history_fixture()

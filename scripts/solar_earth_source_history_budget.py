@@ -185,9 +185,16 @@ def indexed_history_fixture():
     C=indexed_covariance(z,{'a':[[1,0]],'b':[[0,0]]})
     assert A==S.diag(1,0) and B==S.diag(0,1)
     assert witness(A,[(I,1,1)],C)==1 and witness(B,[(I,1,1)],C)==0
-    # Same total incident moment; time-local source changes reverse
+    # Same unweighted trace; time-local source changes reverse
     # the outcome. Averaging before applying a changing form is invalid.
     C2=indexed_covariance(z,{'a':[[0,0]],'b':[[1,0]]})
+    assert witness(A-B,[(I,1,1)],C)==1 and witness(A-B,[(I,1,1)],C2)==-1
+    # Equal-duration variant: the time-averaged covariance is the same,
+    # while the time-local objective and its signed contrast reverse.
+    zz=indexed_chart(ct,[dict(id='a',start_s=0,end_s=1,modes=1),
+                         dict(id='b',start_s=1,end_s=2,modes=1)])
+    assert indexed_form(zz,{'a':[[1]],'b':[[1]]})==I
+    assert witness(I,[(I,1,1)],C)==witness(I,[(I,1,1)],C2)==1
     assert witness(A-B,[(I,1,1)],C)==1 and witness(A-B,[(I,1,1)],C2)==-1
     # Marginal bounds each [0,1], but paired contrast exactly zero.
     a=dict(chart=z,lower=A,upper=A,cost=(0,0))
