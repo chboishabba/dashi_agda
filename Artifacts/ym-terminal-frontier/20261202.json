@@ -138,10 +138,11 @@
   "specific_obstruction": {
     "kind": "physical analysis theorem, not an algebraic identity",
     "summary": "Actual A, B, C, H6 and all-group physical inputs remain unproved in inspected dependency cone; compilePinnedFinite and compilePinnedContinuum are conditional on PinnedCMP119LiteralAInputs and OS reconstruction. Legacy Gram total convergence is incompatible with genuine epsilon convergence; the existing CMP119 covariance carrier uses definitional limits and trivial admissibility predicates. A same-object equality alone cannot fix it.",
-    "next_real_work": "Use selected native word limits, physical reflection, and actual relative cross and uniform physical decay estimates. Bypass the total-limit cone; prefer real same-H donors over rational expectation identification. Construct actual continuum and spectrum, then same-system nontriviality and local fields as required by chosen valid endpoint."
+    "next_real_work": "Use selected native word limits and the newly kernel-verified physical site-reflection positivity (YMClayNativeEvenWilsonReflectionPositivityExact) together with actual nonconstant relative cross-numerator and uniform physical decay estimates. Bypass the total-limit cone; prefer real same-H donors over rational expectation identification. Construct actual continuum and spectrum, then same-system nontriviality and local fields as required by chosen valid endpoint."
   },
   "new_source_cut": {
-    "status": "CONSTRUCTED_PENDING_KERNEL",
+    "status": "KERNEL_ACCEPTED_COLAB",
+    "receipt": "Artifacts/ym-kernel-receipts/20261202/light102-native-even-wilson-reflection-positivity-20261202.log",
     "commits": [
       "d72d1ef5f1e2cf68c778d810dac35b8d366f25c0",
       "086c1c1a4d9988e39d44e0c7c63501cb8511446a",
@@ -149,6 +150,9 @@
     ],
     "native_word_source": "YMClayE1D1NativeDyadicWilsonWordPhysicalSourceExact",
     "total_limit_obstruction": "YMClayPhysicalRealTotalLimitNoGoExact",
+    "even_site_reflection_geometry": "YMClayNativeEvenSiteReflectionGeometryExact",
+    "native_even_wilson_reflection_positivity": "YMClayNativeEvenWilsonReflectionPositivityExact",
+    "finite_site_reflection_positivity_and_dyadic_os2_attachment_proved": true,
     "actual_estimates_proved": false,
     "actual_continuum_proved": false
   }

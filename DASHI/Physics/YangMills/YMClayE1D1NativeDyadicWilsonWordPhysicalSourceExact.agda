@@ -42,7 +42,7 @@ import DASHI.Physics.YangMills.YMClayE1OriginalDyadicRefinementSourceExact as DR
 import DASHI.Physics.YangMills.YMClayE1D1OriginalVariablePlaquetteWordsExact as Words
 import DASHI.Physics.YangMills.YMClayD1OriginalWilsonPathSupportExtensionalExact as Path
 import DASHI.Physics.YangMills.YMClayNativeBlockedPositiveHolonomyGaugeExact as NativeBlock
-import DASHI.Physics.YangMills.YMClayR445VariableDyadicBondSlotExact as Slots
+import DASHI.Physics.YangMills.YMClayNativeEvenSiteReflectionGeometryExact as Slots
 import DASHI.Physics.YangMills.YMClaySUNPeriodicWilsonDensityCoreExact as Density
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond

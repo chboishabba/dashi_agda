@@ -59,6 +59,45 @@
         "DASHI/Physics/YangMills/YMClayE1OriginalDyadicRefinementSourceExact.agda": "bfd9d2394acfd69ad1a53a646be0eb351e74a59da3e5d90568a12247a6aabfad"
       },
       "command": "LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayE1OriginalDyadicRefinementSourceExact.agda"
+    },
+    {
+      "id": "light102",
+      "path": "Artifacts/ym-kernel-receipts/20261202/light102-native-even-wilson-reflection-positivity-20261202.log",
+      "target": "DASHI/Physics/YangMills/YMClayNativeEvenWilsonReflectionPositivityExact.agda",
+      "additional_targets": [
+        "DASHI/Physics/YangMills/YMClayPhysicalRealTotalLimitNoGoExact.agda",
+        "DASHI/Physics/YangMills/YMClayD1OriginalPlaquetteSupportDecisionExact.agda",
+        "DASHI/Physics/YangMills/YMClayNativeEvenSiteReflectionGeometryExact.agda",
+        "DASHI/Physics/YangMills/YMClayE1D1NativeDyadicWilsonWordPhysicalSourceExact.agda"
+      ],
+      "base_accepted_head": "95181b400a273fec3d31f183d769692196662ee1",
+      "environment": "Colab dashi-ym (m-hm-use4b0-nnw6e6h8zhna)",
+      "declarations": [
+        "oscillationHasNoEpsilonLimit / legacyGramCannotBeGenuineEpsilon",
+        "complement / reflectTime / evenPhase / oddPhase / reflectSite / reflectBond / reflectPlaquette",
+        "bonds0 / bondsPlus / bondsMinus / bondsAllSplit / bondsAllSplitDuplicateFree / bondsAllSplitComplete / bondsAllSplitLength",
+        "plaquettes0 / plaquettesPlus / plaquettesMinus / plaquettesAllSplit / plaquettesAllSplitDuplicateFree / plaquettesAllSplitComplete",
+        "nativeDyadicEndpoint / reflectSiteFineBlockOrigin / reflectTemporalFineBond1 / reflectTemporalFineBond2",
+        "wordLocal / iteratedWordLocal / iteratedWordGaugeInvariant / iteratedWordProduct / nativeWordCovarianceIsThreeMoments / nativeWordLimitGramNonnegative",
+        "SiteReflectionOneLinkLaws / reflectLinks / traceCycleInv4 / plaquetteTraceReflected / sixDeficitSplits / gibbsDensityFactorizes",
+        "productIntegralReindexSplit3 / productIntegralMaskInverse / reflectDecodeSplit3OnNonNeg",
+        "siteReflectionPositivityNumerator / siteReflectionPositivity",
+        "blockReflectIntertwine / reflectWord / iteratedWordReflect / PositiveTimeWord / refineBondSupportNonNeg / gramBilinear",
+        "dyadicPositiveWordFiniteReflectionPositivity / dyadicPositiveWordContinuumOS2FromConvergence"
+      ],
+      "status": "KERNEL_ACCEPTED_COLAB",
+      "exit_code": 0,
+      "warnings": [
+        "pre-existing PatternShadowsConstructor warning in BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40"
+      ],
+      "source_sha256": {
+        "DASHI/Physics/YangMills/YMClayPhysicalRealTotalLimitNoGoExact.agda": "f72b403b358b4f7888c951bf4d1859e1a4fc5a398ffbea472c9b9037836d2cd4",
+        "DASHI/Physics/YangMills/YMClayD1OriginalPlaquetteSupportDecisionExact.agda": "c9bd5f70ecddf713b76a6cd31aac3a2317fd8b923582ce3237f622483028cb7e",
+        "DASHI/Physics/YangMills/YMClayNativeEvenSiteReflectionGeometryExact.agda": "1239aaf06353474a168cb1456479e7bde5aedf7d5b04c2713af54ddac5cb5ca1",
+        "DASHI/Physics/YangMills/YMClayE1D1NativeDyadicWilsonWordPhysicalSourceExact.agda": "e216d0581acfcfd3d49e40674f546ad6d78d1bc5a33caebc869bc601b71aad78",
+        "DASHI/Physics/YangMills/YMClayNativeEvenWilsonReflectionPositivityExact.agda": "f13aafc80592d0fe1d63a97685b4ebea6894bf89a91f7d83adb50f92d6565cc9"
+      },
+      "command": "LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayPhysicalRealTotalLimitNoGoExact.agda DASHI/Physics/YangMills/YMClayD1OriginalPlaquetteSupportDecisionExact.agda DASHI/Physics/YangMills/YMClayNativeEvenSiteReflectionGeometryExact.agda DASHI/Physics/YangMills/YMClayE1D1NativeDyadicWilsonWordPhysicalSourceExact.agda DASHI/Physics/YangMills/YMClayNativeEvenWilsonReflectionPositivityExact.agda"
     }
   ],
   "repairs": [
@@ -66,6 +105,16 @@
       "path": "DASHI/Physics/YangMills/YMClayPhysicalRGDriftToUniformInfluenceExact.agda",
       "change": "renamed the let-bound name `inductive` to `ih` (Agda 2.9.0 reserved keyword) and replaced the final `ℚP.+-mono-≤ ℚP.≤-refl (...)` with `ℚP.+-monoʳ-≤ (referenceInfluence source) (...)` to pin the implicit rational addend; statement unchanged",
       "reason": "the pre-existing module failed to parse and then failed to solve the implicit addend under the sanctioned Agda 2.9.0 binary; both edits are definitionally the same rational monotonicity step"
+    },
+    {
+      "path": "DASHI/Physics/YangMills/YMClayD1OriginalPlaquetteSupportDecisionExact.agda",
+      "change": "extracted nested-with branches into mutual helpers and replaced greedyOriginalDisjointStars with structurally terminating fuel-by-length greedyOriginalDisjointStarsFuel (preserving all exported names and types, zero postulates/pragmas)",
+      "reason": "Agda 2.9.0 rejected the pre-existing nested-with split and non-structural recursion on filtered lists"
+    },
+    {
+      "path": "DASHI/Physics/YangMills/YMClayE1D1NativeDyadicWilsonWordPhysicalSourceExact.agda",
+      "change": "imported nativeDyadicEndpoint from lightweight YMClayNativeEvenSiteReflectionGeometryExact instead of YMClayR445VariableDyadicBondSlotExact (1-line import change; all exported types and proofs unchanged)",
+      "reason": "avoided pulling the unrelated 1024-bond side-four C3 cone during verification of the all-size dyadic word source"
     }
   ],
   "remaining_assumptions": [

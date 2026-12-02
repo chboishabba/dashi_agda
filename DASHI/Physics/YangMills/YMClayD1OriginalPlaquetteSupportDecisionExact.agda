@@ -14,7 +14,9 @@ module DASHI.Physics.YangMills.YMClayD1OriginalPlaquetteSupportDecisionExact whe
 -- or a physical full-Wilson CMP116 estimate.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Nat using (Nat; suc)
+open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Data.Nat.Base using (_≤_; z≤n; s≤s)
+import Data.Nat.Properties as ℕP
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Sigma using (Σ; _,_)
@@ -155,21 +157,34 @@ originalIncidentPlaquettes {n} bond =
 -- Every output plaquette really has the original indicated positive
 -- link among its four boundary variables, with a native membership
 -- witness. No abstract incident-to-source bridge is postulated.
-incidentFilterSound :
-  ∀ {n} (bond : Bond n)
-    (ps : List (Plaquette.PeriodicPlaquette n))
-    (p : Plaquette.PeriodicPlaquette n) →
-  Torus._∈_ p (originalIncidentPlaquettesFilter bond ps) →
-  Torus._∈_ bond (Source.originalFourPositiveBonds p)
-incidentFilterSound bond [] p ()
-incidentFilterSound bond (first ∷ rest) p membership
-  with decideBondIn bond (Source.originalFourPositiveBonds first)
-... | Torus.yes member with membership
-...   | Torus.here = member
-...   | Torus.there tailMember =
-      incidentFilterSound bond rest p tailMember
-... | Torus.no _ =
-      incidentFilterSound bond rest p membership
+mutual
+  incidentFilterSoundYes :
+    ∀ {n} (bond : Bond n)
+      (first : Plaquette.PeriodicPlaquette n)
+      (rest : List (Plaquette.PeriodicPlaquette n))
+      (p : Plaquette.PeriodicPlaquette n) →
+    Torus._∈_ bond (Source.originalFourPositiveBonds first) →
+    Torus._∈_ p (first ∷ originalIncidentPlaquettesFilter bond rest) →
+    Torus._∈_ bond (Source.originalFourPositiveBonds p)
+  incidentFilterSoundYes bond first rest p member membership
+    with membership
+  ... | Torus.here = member
+  ... | Torus.there tailMember =
+        incidentFilterSound bond rest p tailMember
+
+  incidentFilterSound :
+    ∀ {n} (bond : Bond n)
+      (ps : List (Plaquette.PeriodicPlaquette n))
+      (p : Plaquette.PeriodicPlaquette n) →
+    Torus._∈_ p (originalIncidentPlaquettesFilter bond ps) →
+    Torus._∈_ bond (Source.originalFourPositiveBonds p)
+  incidentFilterSound bond [] p ()
+  incidentFilterSound bond (first ∷ rest) p membership
+    with decideBondIn bond (Source.originalFourPositiveBonds first)
+  ... | Torus.yes member =
+        incidentFilterSoundYes bond first rest p member membership
+  ... | Torus.no _ =
+        incidentFilterSound bond rest p membership
 
 originalIncidentPlaquetteSound :
   ∀ {n} (bond : Bond n)
@@ -354,56 +369,87 @@ filterOriginalStarFree a (b ∷ bs)
 ... | Torus.yes _ = b ∷ filterOriginalStarFree a bs
 ... | Torus.no _ = filterOriginalStarFree a bs
 
-filterOriginalStarFreeSubset :
-  ∀ {n} (a : Bond n) (bs : List (Bond n)) →
-  ∀ {b} → Torus._∈_ b (filterOriginalStarFree a bs) →
-  Torus._∈_ b bs
-filterOriginalStarFreeSubset a [] ()
-filterOriginalStarFreeSubset a (b ∷ bs) member
-  with decideOriginalStarsDisjoint a b
-... | Torus.yes _ with member
-...   | Torus.here = Torus.here
-...   | Torus.there tailMember =
-      Torus.there (filterOriginalStarFreeSubset a bs tailMember)
-... | Torus.no _ =
-  Torus.there (filterOriginalStarFreeSubset a bs member)
+mutual
+  filterOriginalStarFreeSubsetYes :
+    ∀ {n} (a : Bond n) (b : Bond n) (bs : List (Bond n)) →
+    ∀ {x} → Torus._∈_ x (b ∷ filterOriginalStarFree a bs) →
+    Torus._∈_ x (b ∷ bs)
+  filterOriginalStarFreeSubsetYes a b bs Torus.here = Torus.here
+  filterOriginalStarFreeSubsetYes a b bs (Torus.there tailMember) =
+    Torus.there (filterOriginalStarFreeSubset a bs tailMember)
 
-filterOriginalStarFreeSound :
-  ∀ {n} (a : Bond n) (bs : List (Bond n))
-    (b : Bond n) →
-  Torus._∈_ b (filterOriginalStarFree a bs) →
-  OriginalStarsDisjoint a b
-filterOriginalStarFreeSound a [] b ()
-filterOriginalStarFreeSound a (first ∷ rest) b member
-  with decideOriginalStarsDisjoint a first
-... | Torus.yes separate with member
-...   | Torus.here = separate
-...   | Torus.there tailMember =
-      filterOriginalStarFreeSound a rest b tailMember
-... | Torus.no _ =
-  filterOriginalStarFreeSound a rest b member
+  filterOriginalStarFreeSubset :
+    ∀ {n} (a : Bond n) (bs : List (Bond n)) →
+    ∀ {b} → Torus._∈_ b (filterOriginalStarFree a bs) →
+    Torus._∈_ b bs
+  filterOriginalStarFreeSubset a [] ()
+  filterOriginalStarFreeSubset a (b ∷ bs) member
+    with decideOriginalStarsDisjoint a b
+  ... | Torus.yes _ = filterOriginalStarFreeSubsetYes a b bs member
+  ... | Torus.no _ =
+    Torus.there (filterOriginalStarFreeSubset a bs member)
+
+mutual
+  filterOriginalStarFreeSoundYes :
+    ∀ {n} (a : Bond n) (first : Bond n) (rest : List (Bond n))
+      (b : Bond n) →
+    OriginalStarsDisjoint a first →
+    Torus._∈_ b (first ∷ filterOriginalStarFree a rest) →
+    OriginalStarsDisjoint a b
+  filterOriginalStarFreeSoundYes a first rest .first separate Torus.here =
+    separate
+  filterOriginalStarFreeSoundYes a first rest b separate (Torus.there tailMember) =
+    filterOriginalStarFreeSound a rest b tailMember
+
+  filterOriginalStarFreeSound :
+    ∀ {n} (a : Bond n) (bs : List (Bond n))
+      (b : Bond n) →
+    Torus._∈_ b (filterOriginalStarFree a bs) →
+    OriginalStarsDisjoint a b
+  filterOriginalStarFreeSound a [] b ()
+  filterOriginalStarFreeSound a (first ∷ rest) b member
+    with decideOriginalStarsDisjoint a first
+  ... | Torus.yes separate =
+    filterOriginalStarFreeSoundYes a first rest b separate member
+  ... | Torus.no _ =
+    filterOriginalStarFreeSound a rest b member
 
 -- The greedy procedure is genuinely executable on any finite list of
 -- literal native 4D Wilson positive links, including duplicates.
+-- Structurally recursive on explicit fuel = Source.length marked.
+greedyOriginalDisjointStarsFuel :
+  ∀ {n} → Nat → List (Bond n) → List (Bond n)
+greedyOriginalDisjointStarsFuel zero _ = []
+greedyOriginalDisjointStarsFuel (suc fuel) [] = []
+greedyOriginalDisjointStarsFuel (suc fuel) (a ∷ as) =
+  a ∷ greedyOriginalDisjointStarsFuel fuel (filterOriginalStarFree a as)
+
 greedyOriginalDisjointStars :
   ∀ {n} → List (Bond n) → List (Bond n)
-greedyOriginalDisjointStars [] = []
-greedyOriginalDisjointStars (a ∷ as) =
-  a ∷ greedyOriginalDisjointStars (filterOriginalStarFree a as)
+greedyOriginalDisjointStars as =
+  greedyOriginalDisjointStarsFuel (Source.length as) as
+
+greedyOriginalDisjointStarsFuelSubset :
+  ∀ {n} (fuel : Nat) (as : List (Bond n)) (b : Bond n) →
+  Torus._∈_ b (greedyOriginalDisjointStarsFuel fuel as) →
+  Torus._∈_ b as
+greedyOriginalDisjointStarsFuelSubset zero as b ()
+greedyOriginalDisjointStarsFuelSubset (suc fuel) [] b ()
+greedyOriginalDisjointStarsFuelSubset (suc fuel) (a ∷ as) b Torus.here =
+  Torus.here
+greedyOriginalDisjointStarsFuelSubset (suc fuel) (a ∷ as) b
+  (Torus.there inTail) =
+  Torus.there
+    (filterOriginalStarFreeSubset a as
+      (greedyOriginalDisjointStarsFuelSubset fuel
+        (filterOriginalStarFree a as) b inTail))
 
 greedyOriginalDisjointStarsSubset :
   ∀ {n} (as : List (Bond n)) (b : Bond n) →
   Torus._∈_ b (greedyOriginalDisjointStars as) →
   Torus._∈_ b as
-greedyOriginalDisjointStarsSubset [] b ()
-greedyOriginalDisjointStarsSubset (a ∷ as) b Torus.here =
-  Torus.here
-greedyOriginalDisjointStarsSubset (a ∷ as) b
-  (Torus.there inTail) =
-  Torus.there
-    (filterOriginalStarFreeSubset a as
-      (greedyOriginalDisjointStarsSubset
-        (filterOriginalStarFree a as) b inTail))
+greedyOriginalDisjointStarsSubset as =
+  greedyOriginalDisjointStarsFuelSubset (Source.length as) as
 
 data AllOriginalStarsIndependent {n} :
     List (Bond n) → Set where
@@ -414,18 +460,25 @@ data AllOriginalStarsIndependent {n} :
     AllOriginalStarsIndependent bs →
     AllOriginalStarsIndependent (a ∷ bs)
 
-greedyOriginalDisjointStarsIndependent :
-  ∀ {n} (as : List (Bond n)) →
-  AllOriginalStarsIndependent (greedyOriginalDisjointStars as)
-greedyOriginalDisjointStarsIndependent [] = noStars
-greedyOriginalDisjointStarsIndependent (a ∷ as) =
+greedyOriginalDisjointStarsFuelIndependent :
+  ∀ {n} (fuel : Nat) (as : List (Bond n)) →
+  AllOriginalStarsIndependent (greedyOriginalDisjointStarsFuel fuel as)
+greedyOriginalDisjointStarsFuelIndependent zero as = noStars
+greedyOriginalDisjointStarsFuelIndependent (suc fuel) [] = noStars
+greedyOriginalDisjointStarsFuelIndependent (suc fuel) (a ∷ as) =
   addFreeStar
     (λ b member →
       filterOriginalStarFreeSound a as b
-        (greedyOriginalDisjointStarsSubset
+        (greedyOriginalDisjointStarsFuelSubset fuel
           (filterOriginalStarFree a as) b member))
-    (greedyOriginalDisjointStarsIndependent
+    (greedyOriginalDisjointStarsFuelIndependent fuel
       (filterOriginalStarFree a as))
+
+greedyOriginalDisjointStarsIndependent :
+  ∀ {n} (as : List (Bond n)) →
+  AllOriginalStarsIndependent (greedyOriginalDisjointStars as)
+greedyOriginalDisjointStarsIndependent as =
+  greedyOriginalDisjointStarsFuelIndependent (Source.length as) as
 
 
 ------------------------------------------------------------------------
@@ -467,29 +520,55 @@ OriginalStarDominated {n} b selected =
         (Torus._∈_ chosen selected)
         (OriginalStarsDisjoint chosen b → Torus.Empty))
 
-greedyOriginalDisjointStarsMaximal :
-  ∀ {n} (marked : List (Bond n)) (b : Bond n) →
-  Torus._∈_ b marked →
-  OriginalStarDominated b (greedyOriginalDisjointStars marked)
-greedyOriginalDisjointStarsMaximal [] b ()
-greedyOriginalDisjointStarsMaximal (a ∷ as) b Torus.here =
-  inj₁ Torus.here
-greedyOriginalDisjointStarsMaximal (a ∷ as) b
-  (Torus.there inInput)
+filterOriginalStarFreeLength :
+  ∀ {n} (a : Bond n) (as : List (Bond n)) →
+  Source.length (filterOriginalStarFree a as) ≤ Source.length as
+filterOriginalStarFreeLength a [] = z≤n
+filterOriginalStarFreeLength a (b ∷ bs)
   with decideOriginalStarsDisjoint a b
-... | Torus.no conflict =
-  inj₂ (a , Torus.pair Torus.here conflict)
-... | Torus.yes separate
-  with greedyOriginalDisjointStarsMaximal
-    (filterOriginalStarFree a as) b
-    (filterOriginalStarFreeComplete a as b inInput separate)
-... | inj₁ selected =
-  inj₁ (Torus.there selected)
-... | inj₂ (chosen , witness) =
+... | Torus.yes _ = s≤s (filterOriginalStarFreeLength a bs)
+... | Torus.no _ = ℕP.≤-trans (filterOriginalStarFreeLength a bs) (ℕP.n≤1+n (Source.length bs))
+
+liftDominatedTail :
+  ∀ {n} {a b : Bond n} {selected : List (Bond n)} →
+  OriginalStarDominated b selected →
+  OriginalStarDominated b (a ∷ selected)
+liftDominatedTail (inj₁ selected) = inj₁ (Torus.there selected)
+liftDominatedTail (inj₂ (chosen , witness)) =
   inj₂ (chosen ,
     Torus.pair
       (Torus.there (Torus.first witness))
       (Torus.second witness))
+
+greedyOriginalDisjointStarsFuelMaximal :
+  ∀ {n} (fuel : Nat) (marked : List (Bond n)) (b : Bond n) →
+  Source.length marked ≤ fuel →
+  Torus._∈_ b marked →
+  OriginalStarDominated b (greedyOriginalDisjointStarsFuel fuel marked)
+greedyOriginalDisjointStarsFuelMaximal zero [] b len≤ ()
+greedyOriginalDisjointStarsFuelMaximal zero (a ∷ as) b () _
+greedyOriginalDisjointStarsFuelMaximal (suc fuel) [] b len≤ ()
+greedyOriginalDisjointStarsFuelMaximal (suc fuel) (a ∷ as) b len≤ Torus.here =
+  inj₁ Torus.here
+greedyOriginalDisjointStarsFuelMaximal (suc fuel) (a ∷ as) b (s≤s tail≤fuel)
+  (Torus.there inInput)
+  with decideOriginalStarsDisjoint a b
+... | Torus.no conflict =
+  inj₂ (a , Torus.pair Torus.here conflict)
+... | Torus.yes separate =
+  liftDominatedTail
+    (greedyOriginalDisjointStarsFuelMaximal fuel
+      (filterOriginalStarFree a as) b
+      (ℕP.≤-trans (filterOriginalStarFreeLength a as) tail≤fuel)
+      (filterOriginalStarFreeComplete a as b inInput separate))
+
+greedyOriginalDisjointStarsMaximal :
+  ∀ {n} (marked : List (Bond n)) (b : Bond n) →
+  Torus._∈_ b marked →
+  OriginalStarDominated b (greedyOriginalDisjointStars marked)
+greedyOriginalDisjointStarsMaximal marked b inMarked =
+  greedyOriginalDisjointStarsFuelMaximal (Source.length marked) marked b
+    ℕP.≤-refl inMarked
 
 ------------------------------------------------------------------------
 -- Next source-native D1 proof:
