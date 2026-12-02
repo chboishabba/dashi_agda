@@ -5037,3 +5037,23 @@ Remaining A concrete field transport, B literal buffer/atlas/stage
 schedule, C actual word/SPIR-V correspondence, D executable checked
 signed division/decoder evidence, E native/kernel/hardware/throughput.
 No CI.
+
+### COMP6af — native Agda prime-field and stage witnesses
+
+Reuse stdlib Data.Nat.Primality roughness/Euclid and the existing
+SyracuseNatModCongruenceExact/CRT owners. Paper9SPVNTTPrimeFieldExact
+constructs the actual canonical bounded Nat residue carrier, ring laws,
+additive cancellation, Euclidean zero-product exclusion and nontrivial
+fixed-point law. Instantiates the existing Spectral.Algebra directly;
+coefficient is the linear convolution theorem on literal prime residues.
+Binary exponent proof reuses powSquare; Stage transports root order,
+inverse and normalization. No complex DFT or cross-prover axiom.
+Paper9SPVNTTPrimeLanesExact supplies both concrete prime witnesses via
+495 bounded trial blocks (128 divisors max, stdlib rough-square
+criterion) and 42 literal stage records with binary power proof
+terms and exact residue normalizer/inverse equality. JS construction
+checked each trial divisor and root row. Kernel evaluation of these
+closed proof terms has not been executed; proof resource/stack acceptance
+is unknown. Lean companion remains independent comparator, not required
+for this native route. Remaining concrete address/word and decoder
+refinement and actual kernel/host/GPU acceptance; no speed claim.
