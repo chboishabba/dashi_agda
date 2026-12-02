@@ -11,3 +11,5 @@ import DASHI.Crypto.ShorReachableObservationExact
 import DASHI.Crypto.ShorReachableNonzeroExact
 import DASHI.Crypto.ShorNativeOracleMassExact
 import DASHI.Crypto.ShorNativeNormalizationMassAssemblyExact
+import DASHI.Algebra.Quantum.ShorDyadicCyclotomicTowerExact
+import DASHI.Algebra.Quantum.ShorDyadicCharacterGeometryExact
