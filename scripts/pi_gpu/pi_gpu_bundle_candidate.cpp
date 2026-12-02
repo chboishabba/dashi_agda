@@ -14,8 +14,8 @@ static unsigned gpuNumber(const char* raw,unsigned max){
 }
 template<class Backend>
 static void produceForest(Host& h,Backend& gpu,const char* valuation,unsigned cutoffCap,size_t budget,
- const std::vector<unsigned>& depths,const std::filesystem::path& directory,const char* receipt,const char* trace){
- paper9_gpu_tree::ForestSession<Backend> session(h,gpu,valuation,budget);
+ const std::vector<unsigned>& depths,const std::filesystem::path& directory,const char* receipt,const char* trace,GPUAdmission admission){
+ paper9_gpu_tree::ForestSession<Backend> session(h,gpu,valuation,budget,admission);
  for(size_t i=0;i<depths.size();++i){
   auto stem=directory/("candidate-"+std::to_string(i));
   auto rp=receipt?std::string(receipt):stem.string()+".receipt";
@@ -35,7 +35,9 @@ static void produceForest(Host& h,Backend& gpu,const char* valuation,unsigned cu
  }
 }
 int main(int argc,char** argv){try{
- const bool session=argc>=5&&(std::string(argv[1])=="--session-gpu-ntt-forest"||std::string(argv[1])=="--session-gpu-schoolbook-forest");
+ const std::string arg=argc>1?argv[1]:"";
+ const bool session=argc>=5&&(arg=="--session-gpu-ntt-forest"||arg=="--session-gpu-schoolbook-forest"||
+  arg=="--session-gpu-ntt-device-forest-replay"||arg=="--session-gpu-ntt-forest-replay"||arg=="--session-gpu-schoolbook-forest-replay");
  if(!session&&argc!=5){std::cerr<<"usage: gpu_candidate digits receipt trace --compact-trace-gpu-ntt|--compact-trace-gpu-schoolbook|--compact-trace-gpu-ntt-forest|--compact-trace-gpu-schoolbook-forest|--compact-trace-gpu-ntt-device|--compact-trace-gpu-ntt-replay|--compact-trace-gpu-schoolbook-replay|--compact-trace-gpu-ntt-device-replay; --session-gpu-{ntt,schoolbook}-forest NEW_DIRECTORY RETAINED_BYTES digits...\n";return 2;}
  const char* cutoff=std::getenv("PAPER9_GPU_MAX_CUTOFF");
  unsigned cutoffCap=cutoff?gpuNumber(cutoff,1u<<20):256;
@@ -43,11 +45,12 @@ int main(int argc,char** argv){try{
  unsigned digitLimit=14*(cutoffCap-1)-1;
  std::string mode=session?std::string("--compact-trace-")+std::string(argv[1]).substr(10):argv[4];
  // The session flag prefix is "--session-" (10 bytes).
- bool deviceCRT=mode=="--compact-trace-gpu-ntt-device"||mode=="--compact-trace-gpu-ntt-device-replay";
- bool replay=mode=="--compact-trace-gpu-ntt-device-replay"||mode=="--compact-trace-gpu-ntt-replay"||mode=="--compact-trace-gpu-schoolbook-replay";
+ bool deviceCRT=mode=="--compact-trace-gpu-ntt-device"||mode=="--compact-trace-gpu-ntt-device-replay"||mode=="--compact-trace-gpu-ntt-device-forest-replay";
+ bool forestReplay=mode=="--compact-trace-gpu-ntt-device-forest-replay"||mode=="--compact-trace-gpu-ntt-forest-replay"||mode=="--compact-trace-gpu-schoolbook-forest-replay";
+ bool replay=forestReplay||mode=="--compact-trace-gpu-ntt-device-replay"||mode=="--compact-trace-gpu-ntt-replay"||mode=="--compact-trace-gpu-schoolbook-replay";
  auto admission=replay?GPUAdmission::independentReplay:GPUAdmission::exhaustive;
- bool forest=mode=="--compact-trace-gpu-ntt-forest"||mode=="--compact-trace-gpu-schoolbook-forest";
- bool ntt=deviceCRT||mode=="--compact-trace-gpu-ntt-replay"||mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-ntt-forest";
+ bool forest=forestReplay||mode=="--compact-trace-gpu-ntt-forest"||mode=="--compact-trace-gpu-schoolbook-forest";
+ bool ntt=deviceCRT||mode=="--compact-trace-gpu-ntt-forest-replay"||mode=="--compact-trace-gpu-ntt-replay"||mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-ntt-forest";
  need(deviceCRT||replay||forest||mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-schoolbook");
  std::vector<unsigned> depths;std::filesystem::path directory;
  size_t budget=64u*1024u*1024u;
@@ -76,14 +79,14 @@ int main(int argc,char** argv){try{
    auto block=path("limb_carry_block_u32"),offset=path("limb_carry_offset_u32");
    gpu.enableHierarchicalCarry({block.c_str(),offset.c_str()});
   }
-  if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3]);
+  if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3],admission);
   else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap,admission);
   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" device_crt_products="<<gpu.deviceCRTProducts<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" payload_bytes="<<gpu.storageBytes<<"\n";
  }else{
   std::array<std::string,9> names{valuation,path("limb_partial_u32"),path("limb_reduce_u32"),path("limb_carry_init_u32"),path("limb_carry_scan_u32"),path("limb_carry_emit_u32"),path("limb_carry_block_u32"),path("limb_carry_offset_u32"),path("limb_refusal_u32")};
   std::array<const char*,9> shaders{};for(size_t i=0;i<names.size();++i)shaders[i]=names[i].c_str();
   ResidentProducts gpu(h);gpu.setup(shaders);
-  if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3]);
+  if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3],admission);
   else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap,admission);
   std::cout<<"GPU_CANDIDATE backend=schoolbook joins="<<joins<<" submissions="<<gpu.submissions<<"\n";
  }

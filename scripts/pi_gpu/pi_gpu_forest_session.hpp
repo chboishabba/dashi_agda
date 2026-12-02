@@ -14,14 +14,15 @@ struct ForestSession {
  size_t upperJoins=0,valuationSubmissions=0,requests=0;
  uint64_t reused=0;
  bool append=true;
- ForestSession(Host& h,Backend& b,const char* v,size_t budget):
-  host(h),backend(b),valuation(v),valuationPool(h,v),geometry(budget){}
+ GPUAdmission admission;
+ ForestSession(Host& h,Backend& b,const char* v,size_t budget,GPUAdmission policy=GPUAdmission::exhaustive):
+  host(h),backend(b),valuation(v),valuationPool(h,v),geometry(budget),admission(policy){}
  P9::StableForest::Entry request(unsigned n){
   auto e=geometry.arithmetic.requestBatched(n,append,Backend::batchCap/4,[&](const auto& in){
    std::vector<std::pair<const P9::Node*,const P9::Node*>> children;
    for(const auto& xy:in)children.emplace_back(xy.first.get(),xy.second.get());
    auto cuts=batchDeviceCuts(host,valuation,children,valuationSubmissions,[&](const Words& w){return valuationPool.run(w);});
-   auto result=P9::checkedJoinBatch(in,std::move(cuts),[&](const auto& words){return backend.run(words);});
+   auto result=P9::checkedJoinBatch(in,std::move(cuts),[&](const auto& words){return backend.run(words);},admission==GPUAdmission::exhaustive);
    upperJoins+=in.size();return std::move(result.nodes);
   });
   current=e;++requests;reused+=geometry.arithmetic.stats.reused;
@@ -33,7 +34,7 @@ struct ForestSession {
  }
  void certify(unsigned digits,const char* receipt=nullptr,const char* factors=nullptr,unsigned cap=4096){
   certifySource([&](unsigned n){return request(n).value->x;},
-   [&](unsigned n,std::ostream& out){trace(n,out);},digits,receipt,factors,cap);
+   [&](unsigned n,std::ostream& out){trace(n,out);},digits,receipt,factors,cap,admission);
  }
 };
 }

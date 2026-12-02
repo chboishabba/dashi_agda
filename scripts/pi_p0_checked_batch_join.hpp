@@ -18,7 +18,7 @@ static Z importWords(const WordVector& w){
 struct CheckedJoinResult {std::vector<Node> nodes;std::vector<Z> factors;};
 template<class Multiply>
 static CheckedJoinResult checkedJoinBatch(const std::vector<StableForest::JoinOperands>& children,
- std::vector<LedgerCut> cuts,Multiply&& multiply){
+ std::vector<LedgerCut> cuts,Multiply&& multiply,bool exhaustive=true){
  if(children.empty()||cuts.size()!=children.size())throw std::logic_error("join batch arity");
  using Pair=std::pair<Z,Z>;
  std::vector<std::array<Pair,4>> signedOps;std::vector<WordProduct> words;
@@ -39,10 +39,11 @@ static CheckedJoinResult checkedJoinBatch(const std::vector<StableForest::JoinOp
   for(size_t i=0;i<4;++i){
    const auto& xy=signedOps[j][i];z[i]=importWords(out[4*j+i]);
    if((xy.first<0)!=(xy.second<0))z[i]=-z[i];
-   if(z[i]!=xy.first*xy.second)throw std::logic_error("batch signed product mismatch");
+   if(exhaustive&&z[i]!=xy.first*xy.second)throw std::logic_error("batch signed product mismatch");
   }
   auto& cut=cuts[j];
-  if(abs(z[0])!=product(cut.p,0,cut.p.size())||z[1]!=product(cut.q,0,cut.q.size()))
+  if(z[1]<=0)throw std::logic_error("batch nonpositive denominator");
+  if(exhaustive&&(abs(z[0])!=product(cut.p,0,cut.p.size())||z[1]!=product(cut.q,0,cut.q.size())))
    throw std::logic_error("batch residual ledger mismatch");
   result.nodes.push_back({{std::move(z[0]),std::move(z[1]),z[2]+z[3]},std::move(cut.p),std::move(cut.q)});
  }

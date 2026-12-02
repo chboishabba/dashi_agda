@@ -14,7 +14,7 @@ export PAPER9_GPU_SHADER_DIR="$work"
 export PAPER9_GPU_DEVICE="${2:-0}"
 export PAPER9_GPU_MAX_CUTOFF=2048
 export PAPER9_GPU_MAX_WORDS=4096
-shaders=(valuation_join_u32 limb_partial_u32 limb_reduce_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32 limb_refusal_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32)
+shaders=(valuation_join_u32 limb_partial_u32 limb_reduce_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32 limb_refusal_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32)
 for shader in "${shaders[@]}"; do
  timeout 90s glslangValidator -V --target-env vulkan1.1 "$shader.comp" -o "$work/$shader.spv"
  timeout 90s spirv-val --target-env vulkan1.1 "$work/$shader.spv"
@@ -24,7 +24,7 @@ timeout 90s "$cxx" -O2 -std=c++17 -pthread pi_gpu_bundle_candidate.cpp -lvulkan 
 timeout 90s "$cxx" -O2 -std=c++17 -pthread ../paper9_gmp_native_certificate.cpp -lgmpxx -lgmp -lcrypto -o "$work/gmp"
 # Separate checkpointed jobs: saved summaries always reopen and replay
 # the immutable proof members before skipping a job.
-fingerprint=$( (sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv; sha256sum ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py; printf '%s\n' "gpu-forest-v1 cutoff=2048 words=4096 device=$PAPER9_GPU_DEVICE") | sha256sum | cut -d' ' -f1)
+fingerprint=$( (sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv; sha256sum ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py; printf '%s\n' "gpu-forest-v2 cutoff=2048 words=4096 device=$PAPER9_GPU_DEVICE") | sha256sum | cut -d' ' -f1)
 checkpoint="${root}.forest-campaign/$fingerprint"
 mkdir -p -- "$checkpoint"
 python3 - "$root" "$checkpoint" "$work" <<'PY'
@@ -34,7 +34,7 @@ import paper9_gmp_proof_bundle as B
 root,checkpoint,work=map(pathlib.Path,sys.argv[1:])
 depths=[7200,7500,7500,4000,14000]
 budget=64*1024*1024
-jobs=[("reduced",d,None) for d in sorted(set(depths))]+[(m,None,b) for m in ("gpu_ntt_forest","gpu_schoolbook_forest") for b in (0,budget)]
+jobs=[("reduced",d,None) for d in sorted(set(depths))]+[(m,None,b) for m in ("gpu_ntt_forest","gpu_schoolbook_forest","gpu_ntt_forest_replay","gpu_schoolbook_forest_replay","gpu_ntt_device_forest_replay") for b in (0,budget)]
 start=time.monotonic(); done=0; results={}
 for mode,d,b in jobs:
     tag=f"{mode}-{d if d is not None else b}"; path=checkpoint/(tag+".json")
@@ -54,7 +54,7 @@ for mode,d,b in jobs:
     results[tag]=row;done+=1
     elapsed=max(time.monotonic()-start,1e-9)
     print(f"GPU_FOREST_PROGRESS completed={done} total={len(jobs)} rate_per_min={60*done/elapsed:.2f} eta_s={elapsed*(len(jobs)-done)/done:.2f}",flush=True)
-for mode in ("gpu_ntt_forest","gpu_schoolbook_forest"):
+for mode in ("gpu_ntt_forest","gpu_schoolbook_forest","gpu_ntt_forest_replay","gpu_schoolbook_forest_replay","gpu_ntt_device_forest_replay"):
     cold=results[f"{mode}-0"];warm=results[f"{mode}-{budget}"]
     for d,x,y in zip(depths,cold["occurrences"],warm["occurrences"]):
         ref=results[f"reduced-{d}"]["manifest"]
