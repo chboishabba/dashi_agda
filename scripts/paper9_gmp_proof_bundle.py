@@ -160,21 +160,30 @@ def publish_prepared(stage,root,prepared):
 def seal(stage,root,depths,mode,cert):
     return publish_prepared(stage,root,prepare(stage,depths,mode,cert))
 
-def produce_session(binary,root,depths,mode,budget,timeout=60):
+def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None,checkpoint_out=None):
     """Run ordered separate requests, retaining native state only in process.
     Each candidate is independently reopened and published by seal().
     Repeated depths remain separate occurrences; no invented cache receipt.
     """
     if mode not in ("valuation4_dag_peeled","uncached_forest_peeled","stable_forest_peeled") or not depths or min(depths)<0 or budget<0:
         raise ValueError("session configuration")
+    resume=checkpoint_out is not None
+    if (resume and mode!="stable_forest_peeled") or (checkpoint_in is not None and not resume):
+        raise ValueError("checkpoint session requires stable forest and new checkpoint directory")
+    if checkpoint_in is not None: regular(checkpoint_in)
+    if resume and checkpoint_out.exists(): raise ValueError("checkpoint directory already exists")
     root.mkdir(parents=True,exist_ok=True)
     start=monotonic()
     with tempfile.TemporaryDirectory(prefix=".session-",dir=root) as tmp:
         work=Path(tmp); raw=work/"candidates"; rss=work/"rss"
         forest=mode in ("uncached_forest_peeled","stable_forest_peeled")
         flag={"uncached_forest_peeled":"--session-uncached","stable_forest_peeled":"--session-forest"}.get(mode,"--session")
+        extra=[]
+        if resume:
+            flag="--session-forest-resume"
+            extra=[str(checkpoint_in.resolve()) if checkpoint_in is not None else "-"]
         proc=run_producer(["/usr/bin/time","-f","%M","-o",str(rss),str(binary.resolve()),
-            flag,str(raw),str(budget),*map(str,depths)],timeout)
+            flag,str(raw),str(budget),*extra,*map(str,depths)],timeout)
         produce_seconds=monotonic()-start
         peak=int(rss.read_text())
         if peak<=0: raise ValueError("RSS")
@@ -189,6 +198,23 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
         if any(len(x)!=len(depths) for x in (certs,candidates,traces,repairs,caches,peeled)):
             raise ValueError("session occurrence count")
         expected={f"candidate-{i}.{ext}" for i in range(len(depths)) for ext in ("receipt","trace")}
+        saves=parse_records(proc.stdout,"CHECKPOINT_SAVED")
+        restores=parse_records(proc.stdout,"CHECKPOINT_RESTORE")
+        if len(restores)!=(1 if checkpoint_in is not None else 0) or (saves and not resume):
+            raise ValueError("checkpoint mode/count")
+        if restores and (restores[0]["authority"]!="exact_replay" or int(restores[0]["cutoff"])<=0):
+            raise ValueError("checkpoint restore authority")
+        checkpoint_members={}
+        for row in saves:
+            i=int(row["index"])
+            if not 0<=i<len(depths) or i in checkpoint_members or row["independent_replay"]!="pending":
+                raise ValueError("checkpoint occurrence")
+            path=raw/f"candidate-{i}.checkpoint"
+            regular(path)
+            if int(row["cutoff"])!=int(certs[i]["cutoff"]) or path.stat().st_size!=int(row["bytes"]):
+                raise ValueError("checkpoint coordinate")
+            expected.add(path.name)
+            checkpoint_members[i]=path
         if {p.name for p in raw.iterdir()}!=expected: raise ValueError("candidate member set")
         # Validate every occurrence before publishing any. A later fsync or
         # publication failure can leave earlier valid bundles, never a
@@ -227,8 +253,19 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
             stage,receipt=prepared[i]
             result=publish_prepared(stage,root,receipt)
             results.append(dict(index=i,digits=d,**result,cache=caches[i],repair=repairs[i],canonical_cache=canonical_caches[i] if canonical_caches else None))
+        snapshots=[]
+        if resume:
+            # Separate untrusted arithmetic checkpoints, never members of
+            # an independently replayed proof bundle. Revalidate on restore.
+            checkpoint_out.mkdir(mode=0o700)
+            for i,path in checkpoint_members.items():
+                target=checkpoint_out/path.name; temp=checkpoint_out/(path.name+".tmp")
+                shutil.copyfile(path,temp);fsync_file(temp)
+                os.rename(temp,target);sync_dir(checkpoint_out)
+                snapshots.append(dict(index=i,path=str(target.resolve()),sha256=digest(target),bytes=target.stat().st_size))
+            sync_dir(checkpoint_out.parent)
         return dict(schema="paper9-session-bundles-v1",mode=mode,depths=depths,
-            budget=budget,occurrences=results,produce_seconds=produce_seconds,
+            budget=budget,occurrences=results,checkpoints=snapshots,checkpoint_restore=restores,produce_seconds=produce_seconds,
             validation_seconds=validation_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr,kernel_checked=False)
 
@@ -263,12 +300,15 @@ def main():
     p.add_argument("--mode",choices=MODES,default="adaptive")
     p.add_argument("--timeout",type=float,default=60)
     p.add_argument("--session-budget",type=int)
+    p.add_argument("--resume-checkpoint",type=Path)
+    p.add_argument("--checkpoint-out",type=Path)
     a=p.parse_args()
     if a.verify:
         result=verify(a.verify)
     else:
         if a.binary is None or a.root is None or not a.depths: p.error("binary/root/depths required")
+        if a.session_budget is None and (a.resume_checkpoint is not None or a.checkpoint_out is not None): p.error("checkpoint requires --session-budget")
         result=(produce(a.binary,a.root,a.depths,a.mode,a.timeout) if a.session_budget is None else
-                produce_session(a.binary,a.root,a.depths,a.mode,a.session_budget,a.timeout))
+                produce_session(a.binary,a.root,a.depths,a.mode,a.session_budget,a.timeout,a.resume_checkpoint,a.checkpoint_out))
     print(json.dumps(result),flush=True)
 if __name__=="__main__": main()
