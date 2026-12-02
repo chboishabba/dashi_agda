@@ -90,7 +90,11 @@
 
     #[test]
     fn hf_dashi_export_kept_v1() {
-        let alloc=blaze_own::testing::heap().alloc();
+        let heap=blaze_own::testing::heap();
+        let alloc=heap.alloc();
+        // libtest can write its test-name prefix without a trailing newline.
+        // Keep every framed record at the start of its own line.
+        std::println!("\nHF_BEGIN_V1");
         // Actual existing upstream fixture: includes loop, branch and 36/6/42
         // arithmetic. Additional tiny no-core scalar fixtures exercise the
         // current adapter without claiming checked arithmetic is wrapping.
