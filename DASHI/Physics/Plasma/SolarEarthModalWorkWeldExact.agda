@@ -124,3 +124,15 @@ receiverStorageRate v z g t = R.solve-∀ v z g t
 nullDirectionWork : (u i : ℚ) →
   u * i - 0ℚ * i * i ≡ u * i
 nullDirectionWork u i = R.solve-∀ u i
+
+-- The lab-frame and mechanical efforts both consume the same current.
+-- w denotes the signed neutral-motion electric contribution.
+neutralCoupledWork : (e w j : ℚ) →
+  e * j + w * j ≡ (e + w) * j
+neutralCoupledWork e w j = R.solve-∀ e w j
+
+-- Joint electric and material trace, including cross dissipation.
+jointTraceLoss : (s e w : ℚ) →
+  s * (e + w) * (e + w)
+    ≡ s * e * e + (s * e * w + s * w * e) + s * w * w
+jointTraceLoss s e w = R.solve-∀ s e w
