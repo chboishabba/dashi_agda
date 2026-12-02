@@ -5134,3 +5134,19 @@ parity cases, 7 refusals, -O3 -Wall -Wextra -Werror. Exact source
 blobs 9b185f7f7334f69dbcb8a180e04cfce0390e47a7 and
 d60e11b5bf8dff23031cf335e519698efcbd5e75. No full native verifier,
 GPU, kernel, or performance claim in this cut. No CI.
+
+### COMP6ak — literal scalar shader referee
+
+Executed local C++17 GMP referee using restricted textual GLSL source
+translation (Python only orchestrates translation/compile/run). Actual
+scalar shader expressions for reversal, butterfly, pointwise/inverse
+normalization, CRT grouping, carry init, ping-pong scan and emit are
+executed with uint32 arithmetic and explicit extended word intrinsics.
+120 complete products against GMP, 217104 intermediate direct DFT
+coordinates, 6216 coefficient slots, 3348 carry columns, 120 invalid
+residue refusals. All eight copied shader blob hashes matched GitHub.
+Offset shader compiled but not exercised; shared-memory block/barrier
+kernel excluded. The reference uses the same bit-reverse intrinsic shim
+for the offset chart; not an independent ISA model. No SPIR-V compiler,
+Vulkan, proof-kernel or physical performance claim. Source fixture
+identities checked separately after commit. No CI.

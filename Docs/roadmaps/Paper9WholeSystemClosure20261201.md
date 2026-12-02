@@ -423,3 +423,7 @@ COMP6ai adds finite selected-pair enumeration and coefficient bounds, weighted m
 ### P0 — native signed cut audit
 
 COMP6aj checks actual native factor bytes and signed division reopening in an opt-in audit, preserving independent literal cache authority and default fast path. Reduced GMP fixture executed; full integration/kernel/hardware gates pending.
+
+### P0 — literal scalar shader referee
+
+COMP6ak runs the actual scalar GLSL expressions through restricted native u32 translation against GMP and direct DFT, retaining zero high words and refusal checks. Not a physical/SPIR-V or shared-memory barrier proof.
