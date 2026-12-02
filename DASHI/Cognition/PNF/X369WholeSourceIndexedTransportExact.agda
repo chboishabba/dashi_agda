@@ -572,3 +572,82 @@ module HybridFineRead
 -- catalog search sees every relevant historical fibre, that the
 -- convex hybrid equals the unrestricted softmax, or that C2/C3
 -- action on projected features equals semantic action.
+
+
+-- The selective attention defect is a normalized, signed quotient
+-- defect, not an ambient distance between two state vectors.
+-- rho denotes exp(score error) - 1; no scalar order or exp laws
+-- are assumed by this algebraic module. Instantiate the module laws
+-- and analytic exponential/triangle/denominator bounds separately.
+module CenteredAttentionResidual
+  (S V : Set)
+  (one : S) (zeroV : V)
+  (_+S_ _*S_ : S → S → S)
+  (_+V_ _-V_ : V → V → V)
+  (scale : S → V → V)
+  (mulOne : (a : S) → (a *S one) ≡ a)
+  (mulDist : (a b c : S) → (a *S (b +S c)) ≡ ((a *S b) +S (a *S c)))
+  (centerPlus : (v d y : V) → ((v +V d) -V y) ≡ ((v -V y) +V d))
+  (scaleAddV : (a : S) (x y : V) → scale a (x +V y) ≡ (scale a x +V scale a y))
+  (scaleAddS : (a b : S) (x : V) → scale (a +S b) x ≡ (scale a x +V scale b x))
+  (assoc : (a b c : V) → ((a +V b) +V c) ≡ (a +V (b +V c)))
+  (zeroLeft : (a : V) → (zeroV +V a) ≡ a)
+  (interchange : (a b c d : V) →
+    ((a +V b) +V (c +V d)) ≡ ((a +V c) +V (b +V d))) where
+
+  -- a = approximate normalized mass; rho = signed relative
+  -- mass defect; v = approximate value; d = signed value defect.
+  Site : Set
+  Site = S × (S × (V × V))
+
+  base : V → Site → V
+  base y (a , (rho , (v , d))) = scale a (v -V y)
+
+  defect : V → Site → V
+  defect y (a , (rho , (v , d))) =
+    scale (a *S rho) (v -V y) +V scale (a *S (one +S rho)) d
+
+  exact : V → Site → V
+  exact y (a , (rho , (v , d))) =
+    scale (a *S (one +S rho)) ((v +V d) -V y)
+
+  siteExpansion : (y : V) (s : Site) → exact y s ≡ (base y s +V defect y s)
+  siteExpansion y (a , (rho , (v , d)))
+    rewrite centerPlus v d y
+          | scaleAddV (a *S (one +S rho)) (v -V y) d
+          | mulDist a one rho
+          | mulOne a
+          | scaleAddS a (a *S rho) (v -V y)
+          | assoc (scale a (v -V y)) (scale (a *S rho) (v -V y))
+                  (scale (a +S (a *S rho)) d) = refl
+
+  fold : (Site → V) → List Site → V
+  fold f [] = zeroV
+  fold f (s ∷ ss) = f s +V fold f ss
+
+  foldExpansion : (y : V) (ss : List Site) →
+    fold (exact y) ss ≡ (fold (base y) ss +V fold (defect y) ss)
+  foldExpansion y [] with zeroLeft zeroV
+  ... | refl = refl
+  foldExpansion y (s ∷ ss)
+    rewrite siteExpansion y s | foldExpansion y ss =
+    interchange (base y s) (defect y s) (fold (base y) ss) (fold (defect y) ss)
+
+  -- A normalized coarse readout pays the centered base sum.
+  -- The remaining numerator is exactly the signed relative defect.
+  centeredDefect : (y : V) (ss : List Site) →
+    fold (base y) ss ≡ zeroV →
+    fold (exact y) ss ≡ fold (defect y) ss
+  centeredDefect y ss paid
+    rewrite foldExpansion y ss | paid = zeroLeft (fold (defect y) ss)
+
+-- The native estimator uses a_i >= 0, sum a_i = 1,
+-- |score error| <= delta_i, ||value error|| <= epsilon_i.
+-- Z >= sum a_i exp(-delta_i); triangle applied to centeredDefect
+-- yields numerator <= sum a_i[(exp(delta_i)-1)(||v_i||+||y||)
+-- + exp(delta_i)epsilon_i]. Divide by the positive lower mass.
+-- This analytic ordered-real step and its native interval rounding
+-- interpretation are distinct obligations, not proved by this fold.
+-- Common score gauge cancels, common value shift restored once.
+-- Independent head addresses are retained by the existing
+-- CoarseFineReopening and exact source transport owners.

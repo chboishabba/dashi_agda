@@ -1336,3 +1336,46 @@ signed2 warm matched campaign, deterministic fibre preflight,
 solver acceptance and rank 24/48/96 assay. Old source runs may
 continue only at b301927; changed rule fresh spec. No GPU, full
 regression suite, kernel or CI executed in corrective turn.
+
+
+### CURRENT Dec 2 — consumer-relative selective rank fibre, not truncation
+User report 41740e8 Section59: 80/80 executed regressions,
+deterministic fibre matched KV 32-row AR/block CE at steps0/8;
+rank24/48/96 penalties .698/.413/.118 nats and speed .98/1.18/
+1.42x full fibre, substantial nonzero residual. This does not
+measure actual selective reopening. Live Leech c7deb588 audited
+before write, formal f771eef1, #1560 30aabc6, #1291 c68b44f.
+Master CoarseFineRelativeFibreExact e5e7a1f,
+ConsumerRelativeReductionKernelExact b9e946a,
+ObserverFactorizedRefinementExact 4ed0301 reused. Do not
+invent global reduced-state closure or assume all heads share
+one active support. Leech 2e97d95: actual SelectiveRankFibre
+retains original X, coarse Z and key residual 24D consumer
+block radii, value residual and coarse value norms; select
+by attention mass times relative defect, exact score/value
+correction at fine sites, local quotient bound. Leech ac0331c:
+common signed DC anchor fixed from first chunk, softmax gauge
+and common value restore; independent head/batch site incidence,
+selective exact head fallback until aggregate local error
+estimate paid. Original full fibre fallback if nonfinite/unpaid,
+prefill/arbitrary masks original direct consumer. No global
+logit/FP interval guarantee. Exact source still GPU-resident;
+charge coarse+metadata and full retained state separately,
+candidate work plus repeated fallback work, not misleading
+final support count alone. Run bounded rank assay with explicit
+fraction and output tolerance against full and truncated
+controls. Independent synthetic NumPy 5632 head cases checked
+centered score/value quotient bound with selected corrections
+and common gauge; max actual/bound .99234512384714; not
+repository/native execution. CenteredAttentionResidual module
+written: site expansion, fold expansion, centered numerator
+identity conditional on module laws and paid normalized
+base. Ordered-real exponential/denominator bound and native
+rounding interpretation remain separate; kernel unrun.
+No raw workstation receipts independently fetched, no native
+execution or CI. Next: actual per-head reopen/fallback profile,
+consumer-specific rank and tighter directional bounds if
+needed; exact fine-byte offload/packed residual with existing
+predictive archive when working-set economics justify.
+P0 sustained native learner independent of optional selective
+assay. Existing registrations immutable; fresh rule/source.
