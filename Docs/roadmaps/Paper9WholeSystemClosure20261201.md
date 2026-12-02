@@ -251,3 +251,27 @@ VkFFT coefficient reconstruction (schoolbook remains quadratic).
 Measure original GMP vs resident and scalable candidate with identical
 certification scope, matched wall/submit/fence/RSS/VRAM, then choose
 consumer-specific frontier. No dependence on P1/P2 totality/normality.
+
+### P0 scalable exact multiplication — NTT/CRT (2 December)
+
+39b54e91906b adds pi_gpu_ntt_exact.hpp, check_pi_gpu_ntt_exact.cpp and
+limb_ntt_butterfly_u32.comp. Classical NTT, CRT and Montgomery arithmetic
+retain prior-art attribution; dashiCORE supplies persistent transform
+execution geometry, not an exactness claim for floating VkFFT.
+Split u32 into radix-65536 digits, power-of-two transform length >=
+2*(na+nb)-1 and <=2^21. Primes 998244353 and 1004535809, root 3;
+primality and exact 2^21 order checked. Coefficients bounded by
+2*min(na,nb)*65535^2 < p0*p1; reconstruct c=x+p0*((y-x)*p0^-1 mod p1),
+check bound and final zero carry. Montgomery R=2^32, q=lo*(-p^-1)
+mod R; upper<2*p<2^31, so device umulExtended/uaddCarry suffice.
+Native exact-source C++17/GMP execution:
+NTT_CPU_PASS montgomery=200000 products=27 words=181377 refusal=1.
+Includes 32768 x 16385 u32 words (zero/all-max/random). Header blob
+9c046e2de9cd383d1ef3bef5e26d30d001d8b90a, test blob
+1a49c05bb9befb462bab65fabafab3cde170818f and original integer-fibre
+fb800197225cc06059649c4f2a4be8288939b842 verified. Only renamed-main
+warning. No GPU compilation, kernel acceptance or performance claim.
+Remaining: resident bit reversal/encoding, twiddle upload, forward and
+inverse stages, pointwise multiply, CRT/carry and full native source
+consumer; benchmark against GMP and resident schoolbook under equal
+certification scope. No CI.
