@@ -134,8 +134,8 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response",
-      "missing_coarse_weld": "Execute corrected original histories; full source/Codazzi/initial gauge compatibility, uniform high-frequency long-clock coupled causal domain, complete directional/radial mode integration and native 96 receiver; independent physical emitter.",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer",
+      "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
@@ -190,8 +190,8 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response",
-      "missing_coarse_weld": "Execute corrected original histories; full source/Codazzi/initial gauge compatibility, uniform high-frequency long-clock coupled causal domain, complete directional/radial mode integration and native 96 receiver; independent physical emitter.",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer",
+      "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -274,8 +274,8 @@
   },
   "original_retarded_all_sector": {
     "checker": "scripts/check_f8_original_retarded_all_sector.py",
-    "blob": "9cdb864bb51e16bdfae1692fcc0b03b1c1c79b11",
-    "status": "QUADRATIC_WALL_GEOMETRY_SOURCE_WRITTEN_NOT_EXECUTED",
+    "blob": "079cc3ef8b7d2f1d7f1d095ef8321bf7e5957d60",
+    "status": "STALE_PIN_REPAIRED_DIRECTIONAL_INPUT_WRITTEN_NOT_EXECUTED",
     "scope": "Original common-clock bulk/wall/control histories and finite 15-component reduced retarded collar, independent residual and partial tidal readout; full IBVP and physical receiver unpaid",
     "physical_paid": false
   },
@@ -435,6 +435,37 @@
       "blob": "4b80476948d49ec4aa8c5faabf24d030494d30d7",
       "jobs": 37,
       "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "physical_paid": false
+  },
+  "w21": {
+    "proof": "Docs/proofs/EngineeredGravityDirectionalModeSupport20261202.md",
+    "producer": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "079cc3ef8b7d2f1d7f1d095ef8321bf7e5957d60",
+      "status": "STALE_PIN_REPAIRED_AND_DIRECTIONAL_INPUT_SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "kernel": {
+      "path": "scripts/check_f8_directional_mode_campaign.py",
+      "blob": "74611997a7391b9c19e6b3ffaac7fd4f17bdfa65",
+      "local_sha256": "431f30d392df732c96ec04c4f6e9337bf452b7bf60ef67dd26ebefb3e276d207",
+      "exit_code": 0,
+      "packets": 192,
+      "status": "LOCAL_BYTE_IDENTICAL_MANUFACTURED_INTEGRATION_REGRESSION"
+    },
+    "w20_replay": {
+      "blob": "180ee26e210e05097a03c2953b5a8334393a5712",
+      "exit_code": 0,
+      "errors": [
+        0.00006558981589485099,
+        0.000034149375405627836,
+        0.000017420273463541558
+      ]
+    },
+    "directional": {
+      "default_packets": 24,
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+      "native96": false
     },
     "physical_paid": false
   }

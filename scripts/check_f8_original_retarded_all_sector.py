@@ -16,7 +16,10 @@ from scipy.interpolate import CubicSpline
 
 PINS = {
     "check_f8_quadratic_wall_geometry.py": "0bf37eed33b20aa6fd5f95cd1a04f30a4ce0e1c5",
-    "check_f8_original_wall_geometry_history.py": "cb527094e706e97a41ec9177897b33684e90df50",
+    "check_f8_original_wall_geometry_history.py": "5f90d65d4207e2f324eeb0ce6576ec8aaed3a69b",
+    "check_engineered_gravity_endpoint_receiver_w19.py": "a9b18d9d59cf0166a22083c7165f84f3f2a5d50a",
+    "check_f8_actual_pair_sample.py": "5bb7677bd208281153418c64441cddcd7b04fa66",
+    "check_f8_directional_mode_campaign.py": "74611997a7391b9c19e6b3ffaac7fd4f17bdfa65",
     "check_f8_quadratic_relative_harmonic.py": "0b9717f24631600f0b30f857ac80eb2268b68990",
     "check_f8_characteristic_history.py": "f559bc7906e3e70156f45aec4dd7e15c9cdd3595",
     "check_f8_full_band_wall_controller.py": "6a03d87d4ddd13455105377fbe20b97ff7d7a102",
@@ -180,12 +183,17 @@ def _source_phase(args):
     K=args.cutoff
     # Original controller charge A=1, S=1 (c+=1,c-=0); actual shear coefficient.
     muS=float(source_shear_bound()+1)
+    if args.mode_k is None:
+        modes=[0.,.75*K,2.5*K];rot=rotation()
+    else:
+        from check_f8_directional_mode_campaign import rotation as directional_rotation
+        modes=[args.mode_k];rot=directional_rotation(args.direction)
     config=dict(K=K,cells=args.cells,nh=args.histories,nodes=args.nodes,end=args.end,
                 normal_cells=args.normal_cells,source_times=args.source_times,muS=muS,
-                modes=[0.,.75*K,2.5*K])
+                modes=modes,rotation=rot.tolist())
     token=identity(config);file=args.work/'source.npz'
     n=np.linspace(0,1/8,args.normal_cells+1);ts=np.linspace(1,args.end,args.source_times)
-    ks=np.array(config['modes']);rot=rotation();Q=rot.T@np.diag([0.,1.,-1.])@rot
+    ks=np.array(config['modes']);Q=rot.T@np.diag([0.,1.,-1.])@rot
     old=load(file,token) if file.exists() else None
     if old is not None and len(old['Q'])==len(ts):
         print('source complete',token,flush=True);return
@@ -408,7 +416,10 @@ def main():
     p.add_argument('--normal-cells',type=int,default=8)
     p.add_argument('--source-times',type=int,default=5)
     p.add_argument('--dt',type=float,default=.001)
+    p.add_argument('--mode-k',type=float);p.add_argument('--direction',nargs=3,type=float)
     a=p.parse_args();pins()
+    if (a.mode_k is None)!=(a.direction is None):p.error('mode-k and direction must be supplied together')
+    if a.mode_k is not None and (not 0<=a.mode_k<3*a.cutoff or not np.isfinite(a.direction).all() or np.linalg.norm(a.direction)==0):p.error('invalid finite-band directional mode')
     if not(1<a.end<=1.1 and a.cutoff>0 and a.cells>=64 and a.histories>=4 and
            a.nodes>=2 and a.normal_cells>=4 and a.source_times>=4 and a.dt>0):
         p.error('small original finite collar comparison only')
