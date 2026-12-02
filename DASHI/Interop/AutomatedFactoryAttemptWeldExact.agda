@@ -110,3 +110,38 @@ differentArtifactCannotTransfer :
   ∀ {k} {v : V.ScopedValidator (Observation k)} {a b} →
   (a ≡ b → ⊥) → a ≡ b → ExactCheck v a → ⊥
 differentArtifactCannotTransfer unequal eq _ = unequal eq
+
+
+-- One lead's published contract and the asynchronous worker operation are
+-- source-bound coordinates, not new scheduling authority. A launch is only
+-- an acknowledgement; the existing scoped validator must still see the
+-- actual observation. Native journal persistence and host identity remain
+-- explicit external obligations.
+record LeadContract (k : AttemptKey) : Set where
+  constructor leadContract
+  field planRevision taskRef baseRevision acceptanceRef : String
+
+record StartedOperation (k : AttemptKey) : Set where
+  constructor startedOperation
+  field contract : LeadContract k
+        externalThread externalRun : String
+
+record BoundObservation {k : AttemptKey}
+    (op : StartedOperation k) : Set where
+  constructor boundObservation
+  field result : Observation k
+
+data LaunchCreatesAcceptance {k : AttemptKey}
+    (op : StartedOperation k) : Set where
+
+launchAloneDoesNotAccept : ∀ {k} {op : StartedOperation k} →
+  LaunchCreatesAcceptance op → ⊥
+launchAloneDoesNotAccept ()
+
+transportBoundObservation : ∀ {k} {a b : StartedOperation k} →
+  a ≡ b → BoundObservation a → BoundObservation b
+transportBoundObservation refl o = o
+
+foreignOperationCannotTransfer : ∀ {k} {a b : StartedOperation k} →
+  (a ≡ b → ⊥) → a ≡ b → BoundObservation a → ⊥
+foreignOperationCannotTransfer unequal eq _ = unequal eq
