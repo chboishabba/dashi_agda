@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+cxx=${CXX:-g++}
+timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_exact.cpp -lgmpxx -lgmp -o "$work/cpu"
+timeout 90s "$work/cpu"
+shaders=(valuation_join_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32)
+args=()
+for shader in "${shaders[@]}"; do
+ timeout 90s glslangValidator -V --target-env vulkan1.1 "$shader.comp" -o "$work/$shader.spv"
+ timeout 90s spirv-val --target-env vulkan1.1 "$work/$shader.spv"
+ sha256sum "$shader.comp" "$work/$shader.spv"
+ args+=("$work/$shader.spv")
+done
+timeout 90s "$cxx" -O2 -std=c++17 -Wall -Wextra -Wno-missing-field-initializers -pthread check_pi_gpu_ntt_resident.cpp -lvulkan -lgmpxx -lgmp -lcrypto -o "$work/ntt"
+timeout 90s "$work/ntt" "${args[@]}" "${1:-0}" "${2:-4096}"
