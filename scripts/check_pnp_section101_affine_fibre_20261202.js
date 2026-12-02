@@ -8,16 +8,17 @@ function kernel(Work,Refusal){
   function model(fill){let x=fill?(1n<<BigInt(N))-1n:0n;for(let [j,r] of [...R].sort((a,b)=>a[0]-b[0])){B.pay(1+N);if(evalF(r,x))x^=1n<<BigInt(j-1)}return x}
   return {reduce,add,model,R}
  }
- function compile(M,q,N,T,traj,anchor,B,receipt=null){
+ function compile(M,q,N,T,traj,anchor,B,receipt=null,live=false){
   const d=Math.ceil(Math.log2(q+2)),D=d+4;if(D>15)return {status:"UNKNOWN",reason:"local width"};
   const mask=(1<<d)-1,constant=(x,k)=>seq(k).map(i=>BigInt(x>>i&1)),E=basis(N,B),steps=[];
-  let Q=constant(2,d),V=seq(T+1).map(()=>constant(2,2)),rank=0,peak=0;
-  function transition(t,v){let [h,p]=traj[t],[j,u]=traj[t+1],s=(v&mask)-2,w=v>>d&3,x=v>>(d+2)&3;
+  let Q=constant(2,d),V=seq(T+1).map(()=>constant(2,2)),rank=0,peak=0,reads=[],writes=[];
+  function raw(t,v,keep){let [h,p]=traj[t],[j,u]=traj[t+1],s=(v&mask)-2,w=v>>d&3,x=v>>(d+2)&3;
    if(s<0||s>=q||w>2||x>2||Number(M.read(s)&&p<N)!==u-p)return null;
    try{let z=M.step(s,w,x);if(!Array.isArray(z)||z.length!==3||!Number.isInteger(z[0])||z[0]<-2||z[0]>=q||![0,1,2].includes(z[1])||![-1,0,1].includes(z[2])||Math.max(0,h+z[2])!==j)return null;
-    if(t===traj.length-2?z[0]!==-2:z[0]<0)return null;return z[0]+2+(z[1]<<d)
+    if(t===traj.length-2?z[0]!==-2:z[0]<0)return null;return z[0]+2+(keep?z[1]<<d:0)
    }catch(e){return null}
   }
+  function transition(t,v){return raw(t,v,!live||writes[t])}
   function image(F){
    let G=F.map(E.reduce),base=0,C=new Map();for(let i=0;i<G.length;i++){let f=G[i];if(f&1n)base|=1<<i;for(let x=f>>1n;x;x&=x-1n){B.pay(1+N);let j=width(x&-x)-1;C.set(j,(C.get(j)??0)^(1<<i))}}
    let S=[0],A=new Set(S);for(let v of C.values())if(!A.has(v)){B.pay(S.length);let z=S.map(x=>x^v);z.forEach(x=>A.add(x));S=S.concat(z)}
@@ -31,9 +32,11 @@ function kernel(Work,Refusal){
   }
   try{
    if(!Array.isArray(traj)||traj.length<2||traj.length>T+1||String(traj[0])!=="0,0")return {status:"UNKNOWN",reason:"trajectory"};
+   for(let t=0;t<traj.length-1;t++){let [h,p]=traj[t],[j,u]=traj[t+1];if(![h,p,j,u].every(Number.isSafeInteger)||h<0||j<0||h>T||j>T||p<0||p>N||u<p||u>Math.min(p+1,N))return {status:"UNKNOWN",reason:"trajectory"}}
+   if(live){let demand=new Set();for(let t=traj.length-2;t>=0;t--){let [h,p]=traj[t],read=traj[t+1][1]>p,keep=demand.has(h),need=false;writes[t]=keep;for(let s=0;s<q;s++)for(let x of read?[0,1]:[2]){let u=s+2+(x<<(d+2));B.pay(3);let z=raw(t,u+(2<<d),keep);if(raw(t,u,keep)!==z||raw(t,u+(1<<d),keep)!==z)need=true}reads[t]=need;if(need)demand.add(h);else demand.delete(h)}}
    for(let t=0;t<traj.length-1;t++){
     let [h,p]=traj[t],[j,u]=traj[t+1];if(![h,p,j,u].every(Number.isSafeInteger)||h<0||j<0||h>T||j>T||p<0||p>N||u<p||u>Math.min(p+1,N))return {status:"UNKNOWN",reason:"trajectory"};
-    let F=Q.concat(V[h],u>p?[1n<<BigInt(p+1),0n]:constant(2,2)),I=image(F),a0=receipt?receipt[t]?.a:val(F,anchor),dirs=[];
+    let F=Q.concat(live&&!reads[t]?constant(2,2):V[h],u>p?[1n<<BigInt(p+1),0n]:constant(2,2)),I=image(F),a0=receipt?receipt[t]?.a:val(F,anchor),dirs=[];
     if(!Number.isInteger(a0)||!I.A.has(a0^I.base))return {status:"UNKNOWN",reason:"anchor"};
     if(receipt){dirs=receipt[t].dirs;if(!Array.isArray(dirs)||dirs.some(v=>!Number.isInteger(v)||!I.A.has(v)))return {status:"UNKNOWN",reason:"direction"}}
     else{let S=new Set([0]);for(let v of I.S){if(S.has(v))continue;let test=affineTable(t,a0,dirs.concat([v]));if(test){dirs.push(v);S=new Set(test.P.map(z=>z^a0))}}}
@@ -49,11 +52,11 @@ function kernel(Work,Refusal){
    if(receipt&&receipt.length!==steps.length)return {status:"UNKNOWN",reason:"length"};
    let a=E.model(0),b=E.model(1),w=x=>{let k=0;while(x){x&=x-1n;k++}return k},pa=w(a),pb=N-w(b),x=pa<=pb?a:b;
    ck(rank===E.R.size&&Math.min(pa,pb)<=rank);
-   return {status:"WITNESS",word:String(x),rank,patch:Math.min(pa,pb),fill:Number(pa>pb),equations:[...E.R.values()].map(String),steps,trajectory:traj,peak,work:B.cap-B.left}
+   return {status:"WITNESS",word:String(x),rank,patch:Math.min(pa,pb),fill:Number(pa>pb),equations:[...E.R.values()].map(String),steps,trajectory:traj,peak,work:B.cap-B.left,...(live?{live:true,deadWrites:writes.filter(x=>!x).length,deadReads:reads.filter(x=>!x).length}:{})}
   }catch(e){if(e instanceof Refusal)return {status:"UNKNOWN",reason:"cap"};throw e}
  }
- function produce(tape,M,q,N,T,x,cap){let r=tape.run(M,i=>Number(x>>BigInt(i)&1n),N,T);if(r.rows.at(-1)[3]!==-2)return {status:"UNKNOWN",reason:"nonreject"};return compile(M,q,N,T,r.rows.map(r=>[r[1],r[2]]),x,new Work(cap))}
- function verify(M,q,N,T,R,cap){if(R.status!=="WITNESS")return false;let z=compile(M,q,N,T,R.trajectory,0n,new Work(cap),R.steps);return z.status==="WITNESS"&&z.word===R.word&&z.rank===R.rank&&z.patch===R.patch&&JSON.stringify(z.equations)===JSON.stringify(R.equations)}
+ function produce(tape,M,q,N,T,x,cap,live=false){let r=tape.run(M,i=>Number(x>>BigInt(i)&1n),N,T);if(r.rows.at(-1)[3]!==-2)return {status:"UNKNOWN",reason:"nonreject"};return compile(M,q,N,T,r.rows.map(r=>[r[1],r[2]]),x,new Work(cap),null,live)}
+ function verify(M,q,N,T,R,cap){if(R.status!=="WITNESS")return false;let z=compile(M,q,N,T,R.trajectory,0n,new Work(cap),R.steps,R.live===true);return z.status==="WITNESS"&&z.word===R.word&&z.rank===R.rank&&z.patch===R.patch&&JSON.stringify(z.equations)===JSON.stringify(R.equations)}
  return {produce,verify}
 }
 function campaign(K,tape,rect){
