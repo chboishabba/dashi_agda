@@ -4200,3 +4200,26 @@ stable_forest_peeled / --session-forest to SharedPrefixSession. Preserve
 that mapping; explicit uncached_forest_peeled / --session-uncached is
 the older direct canonical ledger comparator, not a new cache. Preserve
 concurrent peak upper and trace counters alongside acceptance aliases.
+
+
+### P0 verified ordered-session acceptance — complete source path
+
+Use same prepare/publish authority for fresh and retained requests. One
+independent source replay per candidate, all ordered session occurrences
+prepared privately before first publication. Recheck prepared byte hashes
+before rename, no redundant full arithmetic replay. Per-bundle atomic;
+not whole-session transaction. Incomplete publication can leave valid
+bundles, never a complete session claim. New check_paper9_session_throughput.py
+compares fresh peeled, fresh shared forest, retained DAG, retained uncached
+forest and retained shared forest at identical ordered depths incl repeats
+and smaller requests. Default 2 retention caps x3 reps x5 arms=30 jobs,
+small/large separate schedules, exact committed fingerprints, known output
+hashes and literal matched member hashes, local bounded process group,
+checkpoint, progress/rate/ETA, all costs charged. Fresh arms always default
+64 MiB cap; zero-cap session arm correctness control rather than equal-cap
+speed claim. Producer peak RSS separate from verifier. No execution yet.
+P0 acceptance order: full exact adapter compile and bundle failure controls;
+184 single-request jobs; 30 matched session jobs per schedule; digit-only
+Pareto; select measured consumer-specific frontier; native source kernels.
+GPU shader/hardware acceptance then native device implementation separately.
+P1/P2 remaining proof obligations unchanged; no normality dependency on P0.

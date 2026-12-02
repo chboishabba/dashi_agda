@@ -117,8 +117,8 @@ def run_producer(args, timeout):
 def parse_records(stdout,tag):
     return [dict(x.split("=",1) for x in l.split()[1:]) for l in stdout.splitlines() if l.startswith(tag+" ")]
 
-def seal(stage,root,depths,mode,cert):
-    """Replay and publish one literal candidate; no session-wide atomicity."""
+def prepare(stage,depths,mode,cert):
+    """Replay exactly once, and bind private candidate bytes before publication."""
     t=monotonic()
     doc=bridge.parse_native((stage/"receipt").read_text(),stage/"trace")
     rows=bridge.prefixes(doc,depths)
@@ -132,8 +132,20 @@ def seal(stage,root,depths,mode,cert):
     raw=canonical(manifest)
     (stage/"manifest.json").write_bytes(raw)
     key=hashlib.sha256(raw).hexdigest()
+    return dict(bundle=key,manifest=manifest,replay_seconds=replay_seconds)
+
+def publish_prepared(stage,root,prepared):
+    key=prepared["bundle"]
+    manifest=prepared["manifest"]
     final=root/key
     t=monotonic()
+    # Private candidate already replayed. Recheck byte identity, not the
+    # expensive source arithmetic, before committing it to durable storage.
+    if (stage/"manifest.json").read_bytes()!=canonical(manifest):
+        raise ValueError("prepared manifest changed")
+    for name,sha in manifest["files"].items():
+        regular(stage/name)
+        if digest(stage/name)!=sha: raise ValueError("prepared candidate changed")
     for p in stage.iterdir(): fsync_file(p)
     sync_dir(stage)
     try: publish_noreplace(stage,final)
@@ -142,9 +154,11 @@ def seal(stage,root,depths,mode,cert):
         if verify(final,replay=False)!=manifest: raise ValueError("publication collision")
         shutil.rmtree(stage)
     sync_dir(root)
-    return dict(bundle=key,manifest=manifest,replay_seconds=replay_seconds,
-        publication_seconds=monotonic()-t,trace_bytes=(final/"trace").stat().st_size,
+    return dict(**prepared,publication_seconds=monotonic()-t,trace_bytes=(final/"trace").stat().st_size,
         receipt_bytes=(final/"receipt").stat().st_size)
+
+def seal(stage,root,depths,mode,cert):
+    return publish_prepared(stage,root,prepare(stage,depths,mode,cert))
 
 def produce_session(binary,root,depths,mode,budget,timeout=60):
     """Run ordered separate requests, retaining native state only in process.
@@ -179,6 +193,7 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
         # Validate every occurrence before publishing any. A later fsync or
         # publication failure can leave earlier valid bundles, never a
         # completed session claim; rerun can reuse their content addresses.
+        prepared=[]
         for i,d in enumerate(depths):
             c=candidates[i]; tr=traces[i]; rr=repairs[i]; ca=caches[i]; pp=peeled[i]
             if int(c["index"])!=i or int(c["digits"])!=d or int(certs[i]["digits"])!=d or c["independent_replay"]!="pending" or tr["mode"]!=mode:
@@ -203,19 +218,15 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
                     raise ValueError("canonical cache accounting")
             receipt=raw/f"candidate-{i}.receipt"; trace=raw/f"candidate-{i}.trace"
             regular(receipt);regular(trace)
-            doc=bridge.parse_native(receipt.read_text(),trace)
-            if doc["digits"]!=d or doc["sha256"]!=certs[i]["sha"] or doc["n"]!=n or doc["bits"]!=int(certs[i]["bits"]):
-                raise ValueError("session replay mismatch")
+            stage=work/f"prepared-{i}";stage.mkdir()
+            os.rename(receipt,stage/"receipt");os.rename(trace,stage/"trace")
+            prepared.append((stage,prepare(stage,sorted(set([0,min(16,d),d])),mode,certs[i])))
         validation_seconds=monotonic()-start-produce_seconds
         results=[]
         for i,d in enumerate(depths):
-            stage=Path(tempfile.mkdtemp(prefix=".stage-",dir=root))
-            try:
-                for ext in ("receipt","trace"): os.rename(raw/f"candidate-{i}.{ext}",stage/ext)
-                result=seal(stage,root,sorted(set([0,min(16,d),d])),mode,certs[i])
-                results.append(dict(index=i,digits=d,**result,cache=caches[i],repair=repairs[i],canonical_cache=canonical_caches[i] if canonical_caches else None))
-            finally:
-                if stage.exists(): shutil.rmtree(stage)
+            stage,receipt=prepared[i]
+            result=publish_prepared(stage,root,receipt)
+            results.append(dict(index=i,digits=d,**result,cache=caches[i],repair=repairs[i],canonical_cache=canonical_caches[i] if canonical_caches else None))
         return dict(schema="paper9-session-bundles-v1",mode=mode,depths=depths,
             budget=budget,occurrences=results,produce_seconds=produce_seconds,
             validation_seconds=validation_seconds,total_seconds=monotonic()-start,
