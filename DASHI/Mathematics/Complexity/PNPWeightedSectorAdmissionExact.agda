@@ -84,3 +84,14 @@ admitTriad A B C slack bound with aggregateChoice
 ... | inj₁ p = inj₁ (admit A slack p)
 ... | inj₂ (inj₁ p) = inj₂ (inj₁ (admit B slack p))
 ... | inj₂ (inj₂ p) = inj₂ (inj₂ (admit C slack p))
+
+-- Zero-hash guard: at most one retained singleton occurrence and at
+-- least one unresolved integral collision occurrence. The latter has
+-- weight -2 and label-zero multiplier 2. Even slack 1 cannot admit.
+collisionDebtBlocks : ∀ {p q s : Nat} →
+  p ≤ 1 → 1 ≤ q → s ≤ 1 →
+  ((q + q) + (q + q)) ≤ ((p + p) + s) → ⊥
+collisionDebtBlocks hp hq hs h =
+  notSucc 3
+    (≤-trans (+-mono-≤ (+-mono-≤ hq hq) (+-mono-≤ hq hq))
+      (≤-trans h (+-mono-≤ (+-mono-≤ hp hp) hs)))

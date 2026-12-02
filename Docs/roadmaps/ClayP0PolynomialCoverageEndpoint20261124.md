@@ -1,4 +1,8 @@
 
+## Live Section98 — separate-input moving cuts and guarded collision barrier
+
+[Section98 actual source, mathematical derivation, visual model and six-lane ledger](PNPSection98SeparateInputGuardedBarrier20261202.md). Arbitrary separate-input causal interval products under fixed owner schedule; shifted-grid many-heavy-cut condition, universal time implication OPEN. Pure signed polynomial batch-to-admission refuted for current policy by actual guarded collision-to-resolution translation; verified anchor bypass implemented, hybrid remains OPEN. All thirteen principal universal contracts OPEN.
+
 ### Section97 follow-through — arbitrary reentry after copy
 
 [Section97 F](PNPSection97SpatialSweepHitting20261202.md#f-second-cut-remove-the-complete-sweep-restriction-after-the-copy) extends Boolean interval products to time-stamped crossing labels, includes actual original replay and one-sided crossing-cap density bound. General separate-input time implication and small-threshold magnification still OPEN.
