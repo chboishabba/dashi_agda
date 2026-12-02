@@ -285,3 +285,92 @@ module _
             (local stage) (center stage) (support stage))
           (bound stage))
         tail
+
+    -- B: exact normalization of the two-support connected marginal
+    -- on the SAME native measure. Cancel the actual positive partition
+    -- twice; do not demand a volume-uniform partition lower bound.
+    module NativeJoint
+        (m k l e : Nat)
+        (eq : k + (l + e) ≡ Arity.pairCount m)
+        (order : Haar.LinkPermutation (k + (l + e)))
+        where
+
+      module J = Center.Joint theory traceData coreExp beta oneLink bilateral
+      (Quotient.divide quotient) ordered m k l e eq order
+
+      Coarse = Vec Link (Arity.pairCount m)
+
+      encodeTest : (Coarse → ℝ) → Links m → ℝ
+      encodeTest f links = f (Codec.encodeOriginalBonds (suc m) links)
+
+      moment = DRef.sourceMoment theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division m
+
+      covariance : (Coarse → ℝ) → (Coarse → ℝ) → ℝ
+      covariance f g =
+        moment (encodeTest (λ v → f v *ℝ g v))
+          -ℝ moment (encodeTest f) *ℝ moment (encodeTest g)
+
+      numeratorExact : ∀ f →
+        numerator m (encodeTest f) ≡
+          integral (λ v → Center.bare theory traceData coreExp beta oneLink bilateral
+      (Quotient.divide quotient) ordered m v *ℝ f v)
+      numeratorExact f = Center.actualBareNumerator theory traceData coreExp beta oneLink bilateral
+      (Quotient.divide quotient) ordered m f
+
+      crossFactor :
+        (finite : FiniteIntegration) → ∀ f g →
+        J.nativeCovarianceCross f g ≡
+          covariance f g *ℝ (partition m *ℝ partition m)
+      crossFactor finite f g =
+        let z = partition m
+            a = moment (encodeTest f)
+            b = moment (encodeTest g)
+            c = moment (encodeTest (λ v → f v *ℝ g v))
+            cancel = DRef.sourceMomentTimesPartition theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division finite m
+            integralEqualsProduct = λ h → trans (sym (numeratorExact h))
+              (sym (cancel (encodeTest h)))
+        in trans
+          (cong₂ _-ℝ_
+            (cong₂ _*ℝ_
+              (sym (Center.actualBarePartition theory traceData coreExp beta oneLink bilateral
+      (Quotient.divide quotient) ordered m))
+              (integralEqualsProduct (λ v → f v *ℝ g v)))
+            (cong₂ _*ℝ_ (integralEqualsProduct f) (integralEqualsProduct g)))
+          (trans
+            (cong₂ _-ℝ_
+              (trans (*-comm z (c *ℝ z)) (*-assoc c z z))
+              (J.interleaveScalars a z b z))
+            (sym (subMulDistributes c (a *ℝ b) (z *ℝ z))))
+
+      relativeConnectedBound :
+        (finite : FiniteIntegration) →
+        ∀ f g (F : J.X → ℝ) (G : J.Y → ℝ) budget →
+        (∀ x y outside → f (J.original x y outside) ≡ F x) →
+        (∀ x y outside → g (J.original x y outside) ≡ G y) →
+        J.J (λ x y → absℝ (J.connected x y) *ℝ
+          (absℝ (F x) *ℝ absℝ (G y)))
+          ≤ℝ budget *ℝ (partition m *ℝ partition m) →
+        absℝ (covariance f g) ≤ℝ budget
+      relativeConnectedBound finite f g F G budget fs gs bound =
+        let z = partition m
+            d = covariance f g
+            nonzero = E1.nonzero finite m
+            positive = DRef.sourcePartitionNonnegative theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division finite m
+            absFactor = trans
+              (cong absℝ (crossFactor finite f g))
+              (trans (absMul d (z *ℝ z))
+                (cong (absℝ d *ℝ_)
+                  (absOfNonnegative (mulNonnegative positive positive))))
+            factored = subst (λ x → x ≤ℝ budget *ℝ (z *ℝ z))
+              absFactor (≤ℝ-trans (J.nativeCovarianceCrossBound f g F G fs gs) bound)
+            associated = subst (λ x → (absℝ d *ℝ z) *ℝ z ≤ℝ x)
+              (sym (*-assoc budget z z))
+              (subst (λ x → x ≤ℝ budget *ℝ (z *ℝ z))
+                (sym (*-assoc (absℝ d) z z)) factored)
+            cancel = DRef.cancelPartitionOrder theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+        in cancel (absℝ d) budget z nonzero
+          (cancel (absℝ d *ℝ z) (budget *ℝ z) z nonzero associated)
