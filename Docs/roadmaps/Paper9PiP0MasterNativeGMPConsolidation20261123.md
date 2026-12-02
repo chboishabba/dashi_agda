@@ -4578,3 +4578,117 @@ Remaining P0, not new mathematical projects:
    fingerprint. Separate digit-only and full certificate cost.
 5. No fastest-pi, universal acceleration, analytic/normality or
    universality promotion based on these finite tests.
+
+
+### COMP6w — stable source forest × resident transform atlas × exact certificate endpoint (2 December)
+
+Entry c8929486c78f6cbf6d405844a403e57b42f9d377. Recovered
+intervening source-tree batched valuation and release of consumed
+children, explicit cutoff guard and original native receipt-format
+owner at 743fbeb13e78415be1af2b3638a80b131f26b95c. Retain the
+existing bounded literal GPU tree as independent comparator. No new
+series, factor convention, floor definition, or proof codec.
+
+**Backend-selectable missing frontier.** StableForest::requestBatched
+builds the exact original fixed-address or append association using
+the existing cache and tile owner. Retained values are terminal
+occurrences carrying their original plan; fresh <=256-term tiles use
+the original CPU midpoint walk. Only missing upper joins reach the
+bounded dependency-ready batches. Each new occurrence is ready only
+after both ordered child values exist, and children are released after
+the parent consumes them (retained immutable references survive).
+Existing admit()/retain() is shared with the recursive forest.
+Append-root cache eligibility corrected after executed differential
+found double retention displaced other reusable intervals; now the
+append root is only considered for the last-root slot, as in the
+original path. Refused backend batch never reaches retained-value
+admission. Atlas extension and backend counters are not rolled back;
+this is arithmetic-cache transactionality, not physical undo.
+Transient frontier/candidate/root objects, RSS and device allocation
+remain outside stable payload accounting.
+
+pi_p0_checked_batch_join.hpp owns original ledger cut, independent
+GMP GCD validation, exact signed division, four unsigned word
+products, signed reconstruction and residual factor-ledger checks.
+No fallback on wrong arity, bad cut, failed backend, or incorrect
+product. The native NTT referee and hardware ForestSession invoke
+the same adapter. GPU path reuses batchDeviceCuts, existing
+ResidentProducts/ResidentNTT and immutable atlas; CPU tile,
+exact division and signed sum boundary remain explicit. It is not
+a fully device-resident tree or an all-GPU arithmetic claim.
+Unsupported operand size fails closed.
+
+**Endpoint weld.** certifySource takes exact root and trace providers
+while retaining original strict floor and independent original digit
+comparator. Literal tree preserves its canonical bytes; retained
+forest requests canonical ledger/rope emission only after strict
+admission. Enforce cutoff on every repair. Optional
+gpu_ntt_forest / gpu_schoolbook_forest modes use one persistent
+ForestSession per process. Ordered session flags retain one backend,
+arithmetic forest and trace cache across precision increases,
+decreases and repeated requests. Distinguish upper device joins,
+valuation submissions, root attempts, logical reused occurrences,
+canonical trace merges, retained payload. Existing proof-bundle
+prepare/publish_prepared are unchanged authority: private session
+candidates all independently replayed before any published.
+The new Python adapter is orchestration only, no arithmetic semantics.
+GPU session snapshots not yet supported. CPU cross-process checkpoint
+restore remains prior exact replay path, not cheap verified restore.
+
+**Executed acceptance.** Exact core/referee Git blobs locally checked:
+forest e196aa6e2645855525cb0283749cad9724b1b924, checked join
+5bf2c3972ae3565a86336904759acda7b086379a, referee
+00ff9beb08266196884664da60e2d814f93015d4. Original split and
+independent trace reference helpers copied from source into reduced
+local translation unit; full repository include graph not compiled.
+GCC14.2/GMP6.3, -O3 C++17; ASan/UBSan -O1 complete exit zero.
+Six combinations of zero/64KiB/16MiB retention and append/fixed
+association, seven requests 513/1024/1089/1089/1025/2049/4097.
+42 exact roots, 42 canonical traces, 42 original recursive plans,
+42 actual plan reopens, matching logical and operand-bit counts;
+24050 of 65274 logical merges reopened, 215 new upper joins,
+860 exact native NTT products, 159 batches, 2 refused corrupt/empty
+backend results leave retained history unchanged, repeat no dispatch.
+No performance comparison measured. Native NTT is correctness
+referee, not a GPU measurement. Receipt
+Docs/support/reference/Paper9BatchedPrefixFrontier20261202.json.
+
+**Formal source.** Paper9StablePrefixFrontierExact composes retained
+and fresh checked subtrees with exact local cuts into the original
+AtlasTree.Checked witness. Reopening preserves original leaves and
+signed root via exactSameLeaves; computed+reused counts partition
+the original tree occurrences. Concrete level scheduler lowering,
+full NTT transform proof and all kernel checks still pending.
+Classical binary splitting, ordered tree pruning, FFT/NTT, CRT,
+Montgomery arithmetic, Vulkan and dashiCORE original architecture
+retain attribution. DASHI synthesis and existing Paper9/FRACDASH
+and JMD/SFM source contributions remain distinct.
+
+**Bounded hardware acceptance source:** run_gpu_forest_referee.sh
+compiles native referee, all shader modules, shared GPU and original
+GMP candidates; eight checkpointed jobs (four distinct GMP depths
+and four ordered GPU sessions, schoolbook/NTT × zero/64MiB
+retention). Every resumed job reopens independent immutable proof
+members; progress/rate/ETA. Ordered precision schedule
+7200/7500/7500/4000/14000, explicit cutoff cap 2048, operand bound
+4096 words. Require identical manifest member bytes for each
+occurrence against GMP, zero retention reopens none, retained
+repeat executes no upper join or valuation submission; charge all
+producer, independent replay and publication costs separately.
+No local Vulkan headers, shaders compiler, GPU or Agda, so this
+campaign, full adapter compile, device acceptance and kernel are
+source-only. No CI. User runs when ready.
+
+**Remaining P0 endpoint gates:** (1) actual full native adapter,
+CPU checkpoint publication and device proof-bundle acceptance;
+(2) exact full radix-2 stage/convolution and instruction lowering
+proofs, kernel all source graph; (3) cheap exact cross-process
+restoration (avoid replaying full multiplication without trusting
+hashes or probabilistic fingerprints), weighted retention and
+transient/RSS accounting; (4) actual device crossover against GMP,
+genuinely concurrent independent groups and blocked large products,
+device-resident signed boundary, all certified throughput costs.
+The persistent source forest and transform atlas are now composed
+in source; do not recast their integration as a remaining
+unimplemented abstraction. No universal speedup or fastest-pi
+claim; Turing completeness acceptance remains separate.
