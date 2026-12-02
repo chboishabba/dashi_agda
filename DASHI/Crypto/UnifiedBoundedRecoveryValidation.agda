@@ -44,3 +44,5 @@ import DASHI.Crypto.RecoveryCostAcquisitionWeldExact
 import DASHI.ComputerScience.QutritTraceResourceRegressionExact
 
 import DASHI.ComputerScience.ShorAmplitudeSupportBoundaryExact
+
+import DASHI.ComputerScience.ShorLiteralFourierSourceExact

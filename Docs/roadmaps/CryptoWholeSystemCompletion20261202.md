@@ -134,3 +134,8 @@ See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-37--sourc
 ## Cut 38 — minimum resource models and amplitude support
 
 See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-38--minimal-library-costs-and-actual-amplitude-support-obstruction). Actual cyclic library minima and amplitude support obstruction source-written; local exact controls passed. Primary cubic proof remains unavailable; no physical model or global complexity closure.
+
+
+## Cut 39 — literal Fourier and original source costs
+
+See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-39--original-fourier-endpoint-and-literal-source-resource-accounting). Actual character sum and pinned Lean column endpoints; exact source-level operation accounting. Physical resources, original cubic proof and actual cross-model costs remain open.
