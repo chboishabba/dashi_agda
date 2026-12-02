@@ -38,7 +38,7 @@ def main():
     jobs=[(cap,i,arm) for cap in a.retained_bytes for i in range(a.reps)
           for arm in ARMS[i%len(ARMS):]+ARMS[:i%len(ARMS)]]
     key=lambda j:":".join(map(str,j))
-    deps=["paper9_gmp_native_certificate.cpp","paper9_native_receipt_format.hpp","paper9_native_replay.cpp","paper9_native_replay_cache.hpp","paper9_native_replay_residual.hpp","paper9_native_replay_cut.hpp","paper9_gmp_proof_bundle.py",
+    deps=["paper9_gmp_native_certificate.cpp","paper9_native_receipt_format.hpp","pi_p0_factorized_endpoint.hpp","paper9_native_replay.cpp","paper9_native_replay_cache.hpp","paper9_native_replay_residual.hpp","paper9_native_replay_cut.hpp","paper9_gmp_proof_bundle.py",
           "paper9_native_receipt_to_agda.py","check_paper9_gmp_certificate_receipt.py",
           "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
           "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",
@@ -48,7 +48,7 @@ def main():
         host=dict(system=platform.platform(),machine=platform.machine(),compiler=capture(["g++","--version"]),
                   cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),"unknown"),
                   gmp=capture(["pkg-config","--modversion","gmp"]),openssl=capture(["pkg-config","--modversion","openssl"])),
-        depths=depths,reps=a.reps,caps=a.retained_bytes,arms=list(ARMS),flags=flags,link=LINK,bundles=str(a.bundles.resolve()),replay_engine=a.replay_engine,replay_cache_bytes=a.native_replay_cache_bytes,coarsening_audit=os.environ.get("PAPER9_REPLAY_AUDIT_COARSENING","0"),cut_audit=os.environ.get("PAPER9_REPLAY_AUDIT_CUTS","0"),endpoint_mode=os.environ.get("PAPER9_REPLAY_ENDPOINT_MODE","direct"),receipt_format=os.environ.get("PAPER9_RECEIPT_FORMAT","expanded"),replay_profile=os.environ.get("PAPER9_REPLAY_PROFILE","0"),kernel_checked=False)
+        depths=depths,reps=a.reps,caps=a.retained_bytes,arms=list(ARMS),flags=flags,link=LINK,bundles=str(a.bundles.resolve()),replay_engine=a.replay_engine,replay_cache_bytes=a.native_replay_cache_bytes,coarsening_audit=os.environ.get("PAPER9_REPLAY_AUDIT_COARSENING","0"),cut_audit=os.environ.get("PAPER9_REPLAY_AUDIT_CUTS","0"),endpoint_mode=os.environ.get("PAPER9_REPLAY_ENDPOINT_MODE","direct"),receipt_format=os.environ.get("PAPER9_RECEIPT_FORMAT","expanded"),producer_endpoint_mode=os.environ.get("PAPER9_PRODUCER_ENDPOINT_MODE","auto"),replay_profile=os.environ.get("PAPER9_REPLAY_PROFILE","0"),kernel_checked=False)
     state=json.loads(a.checkpoint.read_text()) if a.checkpoint.exists() else dict(header=header,jobs={})
     if state["header"]!=header or set(state["jobs"])-{key(j) for j in jobs}: raise ValueError("checkpoint mismatch")
     def run(args):
