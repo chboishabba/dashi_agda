@@ -406,7 +406,7 @@ module _
   localCrossMassZero :
     ∀ {m k e} (eq : k + e ≡ Actual.pairCount m)
       (order : Haar.LinkPermutation (k + e)) →
-    I (localCrossDensity {m} eq order) ≡ 0ℝ
+    I (localCrossDensity {m} {k} {e} eq order) ≡ 0ℝ
   localCrossMassZero {m} {k} {e} eq order =
     trans (sym (localIntegral {m} {k} {e} eq order (crossDensity m))) (crossMassZero m)
 
@@ -420,7 +420,7 @@ module _
     (∀ front outside →
       f (originalOfSorted {m} {k} {e} eq order front outside) ≡ local front) →
     nativeCross m f ≡ I (λ front →
-      localCrossDensity {m} eq order front *ℝ (local front -ℝ c))
+      localCrossDensity {m} {k} {e} eq order front *ℝ (local front -ℝ c))
   nativeCrossIsLocalCentered {m} {k} {e} eq order f local c support =
     trans (nativeCrossIsCentered m f c)
       (trans
@@ -445,18 +445,236 @@ module _
     (∀ front outside →
       f (originalOfSorted {m} {k} {e} eq order front outside) ≡ local front) →
     absℝ (nativeCross m f) ≤ℝ
-      I (λ front → absℝ (localCrossDensity {m} eq order front)
+      I (λ front → absℝ (localCrossDensity {m} {k} {e} eq order front)
         *ℝ absℝ (local front -ℝ c))
   nativeCrossLocalAbsoluteBound {m} {k} {e} eq order f local c support =
     subst (λ x → x ≤ℝ I (λ front →
-      absℝ (localCrossDensity {m} eq order front)
+      absℝ (localCrossDensity {m} {k} {e} eq order front)
         *ℝ absℝ (local front -ℝ c)))
       (sym (cong absℝ
         (nativeCrossIsLocalCentered {m} {k} {e} eq order f local c support)))
       (subst
         (λ x → absℝ (I (λ front →
-          localCrossDensity {m} eq order front *ℝ (local front -ℝ c))) ≤ℝ x)
+          localCrossDensity {m} {k} {e} eq order front *ℝ (local front -ℝ c))) ≤ℝ x)
         (IExt _ _ (λ front → absMul
-          (localCrossDensity {m} eq order front) (local front -ℝ c)))
+          (localCrossDensity {m} {k} {e} eq order front) (local front -ℝ c)))
         (IAbsBound (λ front →
-          localCrossDensity {m} eq order front *ℝ (local front -ℝ c))))
+          localCrossDensity {m} {k} {e} eq order front *ℝ (local front -ℝ c))))
+
+  -- Reuse one-link-across-product Fubini to exchange two full support
+  -- vectors. No independence of the Gibbs marginal is inferred.
+  vectorFubini :
+    ∀ {k l} (h : Vec Link k → Vec Link l → ℝ) →
+    I (λ x → I (h x)) ≡ I (λ y → I (λ x → h x y))
+  vectorFubini {k = zero} h = refl
+  vectorFubini {k = suc k} {l} h =
+    trans
+      (Haar.integrateCongruent oneLink _ _
+        (λ first → vectorFubini {k = k} {l = l}
+          (λ tail y → h (first V.∷ tail) y)))
+      (Fibre.oneLinkAcrossProductFubini theory oneLink bilateral
+        (λ first y → I (λ tail → h (first V.∷ tail) y)))
+
+  -- B: actual joint support marginal of the original Wilson density,
+  -- with the entire interacting exterior integrated. The partition
+  -- is Zb m, not a product of two independent partition functions.
+  module Joint
+      (m k l e : Nat)
+      (eq : k + (l + e) ≡ Actual.pairCount m)
+      (order : Haar.LinkPermutation (k + (l + e)))
+      where
+
+    X = Vec Link k
+    Y = Vec Link l
+
+    original : X → Y → Vec Link e → CoarseVec m
+    original x y outside =
+      originalOfSorted {m} {k} {l + e} eq order x
+        (Original.appendVec y outside)
+
+    joint : X → Y → ℝ
+    joint x y = I (λ outside → bare m (original x y outside))
+
+    leftMarginal : X → ℝ
+    leftMarginal x = I (joint x)
+
+    rightMarginal : Y → ℝ
+    rightMarginal y = I (λ x → joint x y)
+
+    J : (X → Y → ℝ) → ℝ
+    J h = I (λ x → I (h x))
+
+    JExt : ∀ f g → (∀ x y → f x y ≡ g x y) → J f ≡ J g
+    JExt f g same = IExt _ _ (λ x → IExt _ _ (same x))
+
+    JSub : ∀ f g →
+      J (λ x y → f x y -ℝ g x y) ≡ J f -ℝ J g
+    JSub f g =
+      trans (IExt _ _ (λ x → ISub (f x) (g x)))
+        (ISub (λ x → I (f x)) (λ x → I (g x)))
+
+    JScale : ∀ c f → J (λ x y → c *ℝ f x y) ≡ c *ℝ J f
+    JScale c f =
+      trans (IExt _ _ (λ x → Ordered.productIntegralScale oneLink ordered c (f x)))
+        (Ordered.productIntegralScale oneLink ordered c (λ x → I (f x)))
+
+    JAbsolute : ∀ f → absℝ (J f) ≤ℝ J (λ x y → absℝ (f x y))
+    JAbsolute f =
+      ≤ℝ-trans (IAbsBound (λ x → I (f x)))
+        (IMono _ _ (λ x → IAbsBound (f x)))
+
+    JProduct : ∀ (f : X → ℝ) (g : Y → ℝ) →
+      J (λ x y → f x *ℝ g y) ≡ I f *ℝ I g
+    JProduct f g =
+      trans (IExt _ _ (λ x → Ordered.productIntegralScale oneLink ordered (f x) g))
+        (IRightScale f (I g))
+
+    -- Complete native integral on the two selected supports.
+    jointMarkedIntegral :
+      (f : CoarseVec m → ℝ) (h : X → Y → ℝ) →
+      (∀ x y outside → f (original x y outside) ≡ h x y) →
+      I (λ v → bare m v *ℝ f v) ≡ J (λ x y → joint x y *ℝ h x y)
+    jointMarkedIntegral f h support =
+      trans
+        (localIntegral {m} {k} {l + e} eq order (λ v → bare m v *ℝ f v))
+        (IExt _ _ (λ x →
+          trans
+            (prefixDisintegration {k = l} {e = e}
+              (λ tail →
+                bare m (originalOfSorted {m} {k} {l + e} eq order x tail)
+                  *ℝ f (originalOfSorted {m} {k} {l + e} eq order x tail)))
+            (IExt _ _ (λ y →
+              trans
+                (IExt _ _ (λ outside →
+                  cong (λ z → bare m (original x y outside) *ℝ z)
+                    (support x y outside)))
+                (IRightScale (λ outside → bare m (original x y outside)) (h x y))))))
+
+    jointPartition : Zb m ≡ J joint
+    jointPartition =
+      trans (sym (IExt _ _ (λ v → mulOneʳ (bare m v))))
+        (trans (jointMarkedIntegral (λ _ → 1ℝ) (λ _ _ → 1ℝ) (λ _ _ _ → refl))
+          (JExt _ _ (λ x y → mulOneʳ (joint x y))))
+
+    leftPartition : I leftMarginal ≡ Zb m
+    leftPartition = sym jointPartition
+
+    rightPartition : I rightMarginal ≡ Zb m
+    rightPartition = trans (sym (vectorFubini joint)) (sym jointPartition)
+
+    connected : X → Y → ℝ
+    connected x y = Zb m *ℝ joint x y -ℝ leftMarginal x *ℝ rightMarginal y
+
+    -- Both marginal directions vanish EXACTLY. Thus arbitrary constant
+    -- shifts of the two marks cannot create a connected contribution.
+    connectedLeftZero : ∀ x → I (connected x) ≡ 0ℝ
+    connectedLeftZero x =
+      trans (ISub _ _)
+        (trans
+          (cong₂ _-ℝ_
+            (Ordered.productIntegralScale oneLink ordered (Zb m) (joint x))
+            (trans
+              (Ordered.productIntegralScale oneLink ordered (leftMarginal x) rightMarginal)
+              (cong (λ z → leftMarginal x *ℝ z) rightPartition)))
+          (trans (cong (λ z → z -ℝ leftMarginal x *ℝ Zb m)
+            (*-comm (Zb m) (leftMarginal x)))
+            (subSelf (leftMarginal x *ℝ Zb m))))
+
+    connectedRightZero : ∀ y → I (λ x → connected x y) ≡ 0ℝ
+    connectedRightZero y =
+      trans (ISub _ _)
+        (trans
+          (cong₂ _-ℝ_
+            (Ordered.productIntegralScale oneLink ordered (Zb m) (λ x → joint x y))
+            (trans (IRightScale leftMarginal (rightMarginal y))
+              (cong (λ z → z *ℝ rightMarginal y) leftPartition)))
+          (subSelf (Zb m *ℝ rightMarginal y)))
+
+    leftMark : (X → ℝ) → ℝ
+    leftMark f = I (λ x → leftMarginal x *ℝ f x)
+
+    rightMark : (Y → ℝ) → ℝ
+    rightMark g = I (λ y → rightMarginal y *ℝ g y)
+
+    mixedMark : (X → ℝ) → (Y → ℝ) → ℝ
+    mixedMark f g = J (λ x y → joint x y *ℝ (f x *ℝ g y))
+
+    leftMarkExact : ∀ f → J (λ x y → joint x y *ℝ f x) ≡ leftMark f
+    leftMarkExact f = IExt _ _ (λ x → IRightScale (joint x) (f x))
+
+    rightMarkExact : ∀ g → J (λ x y → joint x y *ℝ g y) ≡ rightMark g
+    rightMarkExact g =
+      trans (vectorFubini (λ x y → joint x y *ℝ g y))
+        (IExt _ _ (λ y → IRightScale (λ x → joint x y) (g y)))
+
+    interleaveScalars : ∀ a b c d →
+      (a *ℝ b) *ℝ (c *ℝ d) ≡ (a *ℝ c) *ℝ (b *ℝ d)
+    interleaveScalars a b c d =
+      trans (*-assoc a b (c *ℝ d))
+        (trans (cong (λ z → a *ℝ z) (sym (*-assoc b c d)))
+          (trans (cong (λ z → a *ℝ (z *ℝ d)) (*-comm b c))
+            (trans (cong (λ z → a *ℝ z) (*-assoc c b d))
+              (sym (*-assoc a c (b *ℝ d))))))
+
+    connectedNumerator : ∀ f g →
+      J (λ x y → connected x y *ℝ (f x *ℝ g y))
+      ≡ Zb m *ℝ mixedMark f g -ℝ leftMark f *ℝ rightMark g
+    connectedNumerator f g =
+      trans
+        (JExt _ _ (λ x y →
+          trans (subMulDistributes
+            (Zb m *ℝ joint x y) (leftMarginal x *ℝ rightMarginal y)
+            (f x *ℝ g y))
+            (cong₂ _-ℝ_
+              (*-assoc (Zb m) (joint x y) (f x *ℝ g y))
+              (interleaveScalars (leftMarginal x) (rightMarginal y) (f x) (g y)))))
+        (trans (JSub _ _)
+          (cong₂ _-ℝ_
+            (JScale (Zb m) (λ x y → joint x y *ℝ (f x *ℝ g y)))
+            (JProduct (λ x → leftMarginal x *ℝ f x)
+              (λ y → rightMarginal y *ℝ g y))))
+
+    -- Literal covariance numerator of three ORIGINAL normalized
+    -- moments, prior to cancelling Z^2. Support equations are the
+    -- physical readout conditions, not arbitrary new marginal laws.
+    nativeCovarianceCross :
+      (f g : CoarseVec m → ℝ) → ℝ
+    nativeCovarianceCross f g =
+      Zb m *ℝ I (λ v → bare m v *ℝ (f v *ℝ g v))
+        -ℝ I (λ v → bare m v *ℝ f v) *ℝ I (λ v → bare m v *ℝ g v)
+
+    nativeCovarianceCrossIsConnected :
+      ∀ f g (F : X → ℝ) (G : Y → ℝ) →
+      (∀ x y outside → f (original x y outside) ≡ F x) →
+      (∀ x y outside → g (original x y outside) ≡ G y) →
+      nativeCovarianceCross f g
+        ≡ J (λ x y → connected x y *ℝ (F x *ℝ G y))
+    nativeCovarianceCrossIsConnected f g F G fs gs =
+      trans
+        (cong₂ _-ℝ_
+          (cong (Zb m *ℝ_)
+            (jointMarkedIntegral (λ v → f v *ℝ g v)
+              (λ x y → F x *ℝ G y)
+              (λ x y outside → cong₂ _*ℝ_ (fs x y outside) (gs x y outside))))
+          (cong₂ _*ℝ_
+            (trans (jointMarkedIntegral f (λ x _ → F x) fs) (leftMarkExact F))
+            (trans (jointMarkedIntegral g (λ _ y → G y) gs) (rightMarkExact G))))
+        (sym (connectedNumerator F G))
+
+    nativeCovarianceCrossBound :
+      ∀ f g (F : X → ℝ) (G : Y → ℝ) →
+      (∀ x y outside → f (original x y outside) ≡ F x) →
+      (∀ x y outside → g (original x y outside) ≡ G y) →
+      absℝ (nativeCovarianceCross f g) ≤ℝ
+        J (λ x y → absℝ (connected x y) *ℝ (absℝ (F x) *ℝ absℝ (G y)))
+    nativeCovarianceCrossBound f g F G fs gs =
+      subst
+        (λ z → z ≤ℝ J (λ x y → absℝ (connected x y) *ℝ
+          (absℝ (F x) *ℝ absℝ (G y))))
+        (sym (cong absℝ (nativeCovarianceCrossIsConnected f g F G fs gs)))
+        (subst
+          (λ z → absℝ (J (λ x y → connected x y *ℝ (F x *ℝ G y))) ≤ℝ z)
+          (JExt _ _ (λ x y →
+            trans (absMul (connected x y) (F x *ℝ G y))
+              (cong (absℝ (connected x y) *ℝ_) (absMul (F x) (G y)))))
+          (JAbsolute (λ x y → connected x y *ℝ (F x *ℝ G y))))
