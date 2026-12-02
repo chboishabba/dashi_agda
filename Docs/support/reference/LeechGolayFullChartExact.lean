@@ -218,8 +218,8 @@ def fullChart : Z24 ≃ {u : Z24 // admitted u} where
 
 -- Literal standard Golay congruence predicate, retained separately.
 -- The full chart equivalence above is for the inverse-divisibility
--- predicate. The mathematical congruence proof in the roadmap and code
--- census are not yet a kernel proof of this separate equivalence.
+-- predicate. The congruence proof bodies below relate the two carriers; kernel
+-- acceptance is still pending.
 def standardMember (u : Z24) : Prop :=
   ∃ m : ℤ, (m = 0 ∨ m = 1) ∧
     (∃ c : Fin 12 → ℤ, ∀ i,
@@ -228,4 +228,88 @@ def standardMember (u : Z24) : Prop :=
 
 #print axioms fullChart
 #print axioms gram_inverse
+-- Standard congruences, proved through linear witnesses, not a bounded
+-- census. All coefficient variables remain arbitrary integers.
+def glue : Z24 := fun i => if i = 0 then -3 else 1
+
+set_option maxHeartbeats 0 in
+theorem standard_to_admitted (u : Z24) (h : standardMember u) : admitted u := by
+  rcases h with ⟨m, hm, ⟨c, hc⟩, hs⟩
+  let z : Z24 := fun i : Fin 24 => (u i - m * glue i - 2 * ∑ j : Fin 12, c j * codeRows j i) / 4
+  have hz (i : Fin 24) :
+      u i = m * glue i + 2 * (∑ j : Fin 12, c j * codeRows j i) + 4 * z i := by
+    have hci := hc i
+    by_cases hi : i = 0
+    · simp [z, glue, hi] at *
+      omega
+    · simp [z, glue, hi] at *
+      omega
+  have h0 := hz (0 : Fin 24)
+  have h1 := hz (1 : Fin 24)
+  have h2 := hz (2 : Fin 24)
+  have h3 := hz (3 : Fin 24)
+  have h4 := hz (4 : Fin 24)
+  have h5 := hz (5 : Fin 24)
+  have h6 := hz (6 : Fin 24)
+  have h7 := hz (7 : Fin 24)
+  have h8 := hz (8 : Fin 24)
+  have h9 := hz (9 : Fin 24)
+  have h10 := hz (10 : Fin 24)
+  have h11 := hz (11 : Fin 24)
+  have h12 := hz (12 : Fin 24)
+  have h13 := hz (13 : Fin 24)
+  have h14 := hz (14 : Fin 24)
+  have h15 := hz (15 : Fin 24)
+  have h16 := hz (16 : Fin 24)
+  have h17 := hz (17 : Fin 24)
+  have h18 := hz (18 : Fin 24)
+  have h19 := hz (19 : Fin 24)
+  have h20 := hz (20 : Fin 24)
+  have h21 := hz (21 : Fin 24)
+  have h22 := hz (22 : Fin 24)
+  have h23 := hz (23 : Fin 24)
+  norm_num [glue, codeRows, Fin.sum_univ_succ] at h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20, h21, h22, h23
+  have hzsum : (∑ i : Fin 24, z i) % 2 = 0 := by
+    simp only [Fin.sum_univ_succ, Finset.sum_empty, add_zero] at hs ⊢
+    omega
+  have hzsum' : (∑ i : Fin 24, z i) =
+      2 * ((∑ i : Fin 24, z i) / 2) := by omega
+  intro i
+  unfold numerator
+  fin_cases i <;>
+    norm_num [Matrix.mulVec, dotProduct, inverseNumerator, Fin.sum_univ_succ] at hzsum' ⊢ <;>
+    omega
+
+set_option maxHeartbeats 0 in
+theorem write_standard (v : Z24) : standardMember (write v) := by
+  let m : ℤ := v 1 % 2
+  let k : ℤ := v 1 / 2
+  let c : Fin 12 → ℤ := fun j => (if j = 1 then 0 else v ⟨j.val, by omega⟩) + k
+  have hm : m = 0 ∨ m = 1 := by dsimp [m]; omega
+  have hk : v 1 = 2 * k + m := by dsimp [k, m]; omega
+  refine ⟨m, hm, ⟨c, ?_⟩, ?_⟩
+  · intro i
+    fin_cases i <;>
+      norm_num [write, Matrix.mulVec, dotProduct, basis8, codeRows, c, Fin.sum_univ_succ] <;>
+      omega
+  · norm_num [write, Matrix.mulVec, dotProduct, basis8, Fin.sum_univ_succ]
+    omega
+
+theorem admitted_iff_standard (u : Z24) : admitted u ↔ standardMember u := by
+  constructor
+  · intro h
+    rw [← write_read u h]
+    exact write_standard (read u)
+  · exact standard_to_admitted u
+
+def standardChart : Z24 ≃ {u : Z24 // standardMember u} where
+  toFun c := ⟨write c, write_standard c⟩
+  invFun u := read u.val
+  left_inv := read_write
+  right_inv u := Subtype.ext (write_read u.val (standard_to_admitted u.val u.property))
+
+#print axioms standard_to_admitted
+#print axioms write_standard
+#print axioms standardChart
+
 end DASHI.LeechGolayFullChartExact
