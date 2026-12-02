@@ -64,7 +64,7 @@
     {
       "lane": "A_shielding",
       "branch": "apparatus_same_action",
-      "existing": "reciprocal shell + compliant support + multiport; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes",
+      "existing": "reciprocal shell + compliant support + multiport; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid",
       "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "neutral clock/tide inverse",
       "terminal_unpaid": [
@@ -92,7 +92,7 @@
     {
       "lane": "C_radion",
       "branch": "KK_physical_alternative",
-      "existing": "Casimir + same metric + winding; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes",
+      "existing": "Casimir + same metric + winding; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid",
       "missing_coarse_weld": "Actual nonisometric action, spectrum/vertical PDE, Earth match and fifth-force budget.",
       "receiver": "matched Earth and fifth force",
       "terminal_unpaid": [
@@ -176,7 +176,7 @@
     {
       "lane": "I_hybrid",
       "branch": "apparatus_same_action",
-      "existing": "reciprocal Hessian + support Ward; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes",
+      "existing": "reciprocal Hessian + support Ward; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid",
       "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "work ledger and neutral curvature",
       "terminal_unpaid": [
@@ -649,6 +649,49 @@
       "scalar_gradient_J_m3": 171995475496.20593,
       "vacuum_interior_J": 6.60277293016452e+27,
       "scalar_point_trace_mass_kg": 440794540251.4122
+    },
+    "physical_paid": false
+  },
+  "w26_28": {
+    "proof": "Docs/proofs/EngineeredGravityCombinedSourceReverse20261202.md",
+    "scope": "PARTIAL_JOINT_CONDITIONAL_FIELD_AND_DYNAMIC_FRONTIER",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_combined_frontier.py",
+      "blob": "d83ae11b3db849e3036b1d815f5910f12a21d8a8",
+      "sha256": "3104d0b1420e1ddf8d5ab5d970395631216f7a5e850f70555a10065178a33d55",
+      "exit_code": 0
+    },
+    "earth": {
+      "path": "scripts/check_engineered_gravity_earth_shell_reverse.py",
+      "blob": "daecbdd4d494e9eba47d5072206a82e423df67bb",
+      "sha256": "d3e20cbbfdc8bc1558bd9618b6cf6d68969e6370514f3bdfd95b772358a17bd2",
+      "exit_code": 0,
+      "target": 0.1,
+      "b_m": 1,
+      "range_m": [
+        1000000,
+        1500000,
+        10000000,
+        100000000
+      ],
+      "coupling": [
+        null,
+        72.4544278079928,
+        1.98104626054707,
+        1.853425834268549
+      ],
+      "margin": [
+        null,
+        0.000190416565842273,
+        0.17389335788701663,
+        0.19067551699065718
+      ],
+      "absolute_shell_energy_J": [
+        null,
+        5454626.486786219,
+        28287218047.66605,
+        37074676987.08607
+      ]
     },
     "physical_paid": false
   }
