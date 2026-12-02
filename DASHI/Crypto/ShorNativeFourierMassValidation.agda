@@ -14,3 +14,5 @@ import DASHI.Crypto.ShorNativeNormalizationMassAssemblyExact
 import DASHI.Algebra.Quantum.ShorDyadicCyclotomicTowerExact
 import DASHI.Algebra.Quantum.ShorDyadicCharacterGeometryExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
+import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisionProofExact
+import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
