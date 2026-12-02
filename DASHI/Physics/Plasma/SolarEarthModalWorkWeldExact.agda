@@ -37,3 +37,22 @@ netDifferencePolynomial : (n0 n1 c0 c1 d0 d1 u0 u1 k0 k1 : ℚ) →
     ≡ (n1 - n0) - (d1 - d0) - (u1 - u0) - (k1 - k0)
 netDifferencePolynomial n0 n1 c0 c1 d0 d1 u0 u1 k0 k1 =
   R.solve-∀ n0 n1 c0 c1 d0 d1 u0 u1 k0 k1
+
+-- Restricted terminal current, complex scalar in real quadratures.
+-- r is the real part of the terminal impedance, not the full planetary H.
+-- Strict positivity and weighted matrix lifting are separate obligations.
+terminalQuadratureWorkScaled : (r u w i k : ℚ) →
+  (r + r + r + r) * (u * i + w * k - r * (i * i + k * k))
+    ≡ u * u + w * w
+      - ((u - (r + r) * i) * (u - (r + r) * i)
+         + (w - (r + r) * k) * (w - (r + r) * k))
+terminalQuadratureWorkScaled r u w i k = R.solve-∀ r u w i k
+
+-- Real quadrature of (a+ib)* (a+ib) and terminal loss congruence
+-- in one scalar coordinate: Re(1/(h+ij)) = h/(h²+j²).
+-- The inverse and positive denominator must be supplied separately.
+terminalCongruenceScaled : (h j x y : ℚ) →
+  h * ((h * x + j * y) * (h * x + j * y)
+       + (h * y - j * x) * (h * y - j * x))
+    ≡ h * (h * h + j * j) * (x * x + y * y)
+terminalCongruenceScaled h j x y = R.solve-∀ h j x y
