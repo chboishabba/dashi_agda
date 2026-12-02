@@ -369,3 +369,8 @@ Executed actual committed JS module bodies loaded with module export shim in V8,
 ## Cut 32 — introspective geometry and joint-law weld
 
 See [whole-system completion ledger](CryptoWholeSystemCompletion20261202.md#cut-32--introspective-visual-proof-and-exact-remaining-transport-laws) and [reviewed visual model](../support/reference/CryptoGeometryJointLaw20261202.svg). Finite law transport, marginal collision and original receipt assembly proof bodies written; 202756 local Python exact checks. No formal kernel acceptance or cryptographic hardness claim.
+
+
+## Cut 33 — finite law and concrete identity receipts
+
+See [completion ledger](CryptoWholeSystemCompletion20261202.md#cut-33--original-law-boundaries-normalized-event-endpoint-and-concrete-identity-receipts). Product-law premises, normalized event equivalence, concrete E8/Leech identity-row endpoints and exact finite checks; no kernel or security claim.

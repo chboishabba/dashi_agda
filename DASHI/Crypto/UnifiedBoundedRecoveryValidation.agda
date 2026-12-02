@@ -33,3 +33,5 @@ import DASHI.Crypto.BoundedRecoveryActionTransportExact
 import DASHI.Crypto.NoisyResidualChartTransportExact
 
 import DASHI.Crypto.NoisyJointLawTransportExact
+
+import DASHI.Crypto.NoisyIndependentLawWeldExact
