@@ -136,3 +136,20 @@ jointTraceLoss : (s e w : ℚ) →
   s * (e + w) * (e + w)
     ≡ s * e * e + (s * e * w + s * w * e) + s * w * w
 jointTraceLoss s e w = R.solve-∀ s e w
+
+
+-- W4 exact scalar heating-fibre completion, before positive division.
+heatingFibreScaled : (h g k z : ℚ) →
+  h * (h * z * z + (g + g) * z + k)
+    ≡ h * k - g * g + (h * z + g) * (h * z + g)
+heatingFibreScaled h g k z = R.solve-∀ h g k z
+
+-- Whitened observation coordinate. For lambda >= 0 the multiplier
+-- 1+lambda*c*c is positive; a feasible residual gives the lower bound
+-- after division. Orthogonal residual and sum are separate lifts.
+heatingDualScaled : (x c y l r : ℚ) →
+  (1ℚ + l * c * c) * (x * x + l * ((c * x - y) * (c * x - y) - r * r))
+    ≡ (l * y * y - l * r * r * (1ℚ + l * c * c))
+      + ((1ℚ + l * c * c) * x - l * c * y)
+        * ((1ℚ + l * c * c) * x - l * c * y)
+heatingDualScaled x c y l r = R.solve-∀ x c y l r
