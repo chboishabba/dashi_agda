@@ -1454,3 +1454,45 @@ interpretation/ordered real bounds/kernel acceptance. No
 unrestricted universal quotient or semantic equivariance
 promotion. P0 remains training/inference/quality on actual
 same model, not architecture expansion. Roadmap in same commits.
+
+
+### CURRENT Dec 2 — path Hamiltonian / graph-native fine execution
+User asked whether selective reopening uses path/graph Hamiltonian.
+Live Leech 800684b and formal feb0fed: previous adaptive planner
+was independent sorted scalar debt only. Actual donors re-read:
+master ContactHamiltonian f9d74ad (energy not promotion),
+Base369Ternary27PathCubeSpectralBandsExact adead70 (nonperiodic
+P3 cube distinct from cyclic C3 labels), PR1562 b87aa3a graph
+transport f6aaacb (graph-port action and Schur, not a neural
+Hamiltonian), PR1548 current 6cc7bd2 section97 intrinsic signed
+components, existing #1550 occurrence debt payment. No physical
+energy or SU3 interaction assigned to neural paths.
+Leech 0fed552: optional weighted temporal path graph Laplacian
+action, onsite debt for unopened site plus explicit reopening
+price and edge cut coupling from actual signed coarse-coordinate
+and pulled-score differences. Mandatory current endpoint, no
+wrap. Bounded two-state min-plus DP indexed by exact count,
+backtrack selected path. Lower graph energy alone is insufficient:
+unchanged frozen debt budget, then original normalized quotient
+postcheck; retain sorted cut when candidate unpaid. Arbitrary
+graph not solved, signed coherent cancellation not certified.
+Leech b8657da: one original fine materialization union across
+all paid head groups; current native chunk not round-tripped;
+known exact-head fallback shared, failed postcheck reopens only
+missing old sites. Actual transfer counters separate.
+Local exact committed-blob CPU replay 3/3 tests PASS 1.53s
+torch 2.10.0+cpu, 90s deadline; 81 exhaustive small path/count
+comparison fixtures and paid connected/unpaid rejection.
+No full model, GPU, CI or Agda execution.
+Formal X369PathHamiltonianCutExact: ordered cost bank attained/
+empty, monotone shift, disjoint choice and bidirectional bank
+transport; actual endpoint/count indexed Path, action on
+adjacent incidence, two predecessor BIDI and bestNext0/1
+transition optimality given ordered additive laws and actual
+predecessor minima. Base/full table, ordered real/FP interpretation
+and concrete physical transfer costs remain independent; no
+global graph optimizer claim. Existing debt/consumer gate stays
+authority. P0 direct observed-row learning and sustained
+quality unchanged; compare optional path policy in existing
+rank assay, actual total native time, fine read/write, CE,
+fallback and DP cost. No new default architecture or P0 gate.
