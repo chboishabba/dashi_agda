@@ -5057,3 +5057,20 @@ closed proof terms has not been executed; proof resource/stack acceptance
 is unknown. Lean companion remains independent comparator, not required
 for this native route. Remaining concrete address/word and decoder
 refinement and actual kernel/host/GPU acceptance; no speed claim.
+
+### COMP6ag — checked signed decoder, exclusive slots and atlas coherence
+
+Paper9CompactTraceDecoderExact constructs signed quotient candidates by
+magnitude division and checks exact multiplication before constructing
+Cut. checkPlan recursively constructs Checked, checks positive
+right/reduced denominators; admitKey combines concrete decoder and this
+checker. No assumed arithmetic checker at this pure interface; native
+GMP/byte instruction and resource cap refinement still pending.
+WordWeld adds slotReopen, inverse block/side, same-side injectivity and
+cross-side exclusion; fixes multiplication monotonicity orientation.
+Concrete lane records add 80 adjacent forward/inverse root-square
+witnesses, 42 half-root negation witnesses and dependent stageFor.
+JS checked the literal root-square equalities. No kernel execution.
+Remaining: flat buffer/atlas stage refinement to ditForward, actual
+SPIR-V word/CRT/carry interpretation, concrete native decoder witness
+extraction and complete kernel/native/device/matched acceptance. No CI.

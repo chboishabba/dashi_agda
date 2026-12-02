@@ -117,6 +117,75 @@ blockedCarry xs ys cols addressed =
       (C.reassemble W.basePred cols zero)))
 
 
+
+-- Inverse physical slot chart: quotient gives block and side, remainder j.
+blockOf : Nat → Nat → Nat
+blockOf h k = E.quot (E.quot k h) 1
+
+sideOf : Nat → Nat → Nat
+sideOf h k = E.rem (E.quot k h) 1
+
+twiddleOf : Nat → Nat → Nat
+twiddleOf h k = E.rem k h
+
+slotReopen : ∀ h k →
+  k ≡ twiddleOf h k + (2 * blockOf h k + sideOf h k) * suc h
+slotReopen h k =
+  trans (E.decompose k h)
+    (trans (cong (λ v → twiddleOf h k + v * suc h) (E.decompose (E.quot k h) 1))
+      (cong (λ v → twiddleOf h k + v * suc h)
+        (solve 2 (λ a b → a :+ b :* con 2 := con 2 :* b :+ a)
+          refl (sideOf h k) (blockOf h k))))
+
+firstReopen : ∀ h q j → j < suc h → blockOf h (firstSlot h q j) ≡ q
+firstReopen h q j jb =
+  trans (cong (λ v → E.quot v 1) (proj₁ (firstAddress h q j jb)))
+    (trans (cong (λ v → E.quot v 1) (*-comm 2 q))
+      (E.readQuot q zero 1 (s≤s z≤n)))
+
+secondReopen : ∀ h q j → j < suc h → blockOf h (secondSlot h q j) ≡ q
+secondReopen h q j jb =
+  trans (cong (λ v → E.quot v 1) (proj₁ (secondAddress h q j jb)))
+    (trans (cong (λ v → E.quot (suc v) 1) (*-comm 2 q))
+      (E.readQuot q 1 1 (s≤s (s≤s z≤n))))
+
+firstSide : ∀ h q j → j < suc h → sideOf h (firstSlot h q j) ≡ zero
+firstSide h q j jb =
+  trans (cong (λ v → E.rem v 1) (proj₁ (firstAddress h q j jb)))
+    (trans (cong (λ v → E.rem v 1) (*-comm 2 q))
+      (E.readRem q zero 1 (s≤s z≤n)))
+
+secondSide : ∀ h q j → j < suc h → sideOf h (secondSlot h q j) ≡ 1
+secondSide h q j jb =
+  trans (cong (λ v → E.rem v 1) (proj₁ (secondAddress h q j jb)))
+    (trans (cong (λ v → E.rem (suc v) 1) (*-comm 2 q))
+      (E.readRem q 1 1 (s≤s (s≤s z≤n))))
+
+exclusiveSides : ∀ h q j q′ j′ → j < suc h → j′ < suc h →
+  firstSlot h q j ≡ secondSlot h q′ j′ → ⊥
+exclusiveSides h q j q′ j′ jb j′b eq =
+  impossible (trans (sym (firstSide h q j jb))
+    (trans (cong (sideOf h) eq) (secondSide h q′ j′ j′b)))
+  where
+  impossible : zero ≡ 1 → ⊥
+  impossible ()
+
+firstInjective : ∀ h q j q′ j′ → j < suc h → j′ < suc h →
+  firstSlot h q j ≡ firstSlot h q′ j′ → (q ≡ q′) × (j ≡ j′)
+firstInjective h q j q′ j′ jb j′b eq =
+  trans (sym (firstReopen h q j jb))
+    (trans (cong (blockOf h) eq) (firstReopen h q′ j′ j′b)) ,
+  trans (sym (proj₂ (firstAddress h q j jb)))
+    (trans (cong (twiddleOf h) eq) (proj₂ (firstAddress h q′ j′ j′b)))
+
+secondInjective : ∀ h q j q′ j′ → j < suc h → j′ < suc h →
+  secondSlot h q j ≡ secondSlot h q′ j′ → (q ≡ q′) × (j ≡ j′)
+secondInjective h q j q′ j′ jb j′b eq =
+  trans (sym (secondReopen h q j jb))
+    (trans (cong (blockOf h) eq) (secondReopen h q′ j′ j′b)) ,
+  trans (sym (proj₂ (secondAddress h q j jb)))
+    (trans (cong (twiddleOf h) eq) (proj₂ (secondAddress h q′ j′ j′b)))
+
 -- Actual extended arithmetic instruction interpretation in the natural
 -- word carrier. Both components are canonical Euclidean readouts.
 lowWord highWord : Nat → Nat → Nat
@@ -149,7 +218,7 @@ upperBound r p xy qp t bx bq lift =
 productBound : ∀ r p a b →
   a < p → b ≤ suc r → a * b < suc r * p
 productBound r p a b ab bb =
-  ≤-<-trans (*-monoˡ-≤ a bb)
+  ≤-<-trans (*-monoʳ-≤ a bb)
     (subst (λ v → a * suc r < v) (*-comm p (suc r))
       (*-monoˡ-< (suc r) ab))
 

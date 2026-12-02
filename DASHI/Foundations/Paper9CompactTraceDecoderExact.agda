@@ -9,6 +9,11 @@ open import Data.Nat.DivMod using (_/_)
 open import Relation.Nullary using (yes; no)
 import DASHI.Foundations.Paper9IndependentReplayReuseExact as R
 import DASHI.Foundations.HypergeometricBSplitIntegerMergeExact as S
+import DASHI.Foundations.Paper9StablePrefixGaugeLiftExact as L
+import DASHI.Foundations.BishopPiDecimalSourceCarryExact as E
+import DASHI.Foundations.BishopChudnovskyRationalMidpointExact as CH
+import Data.Integer as I
+import Data.Integer.Properties as IP
 
 bind : ∀ {A B : Set} → Maybe A → (A → Maybe B) → Maybe B
 bind nothing f = nothing
@@ -109,6 +114,65 @@ module Admission
   ... | just p with check p
   ...   | nothing = nothing
   ...   | just (x , checked) = just (Reuse.receipt p x decoded checked)
+
+
+-- The signed quotient proposal is accepted only on exact multiplication.
+quotient : I.ℤ → Nat → I.ℤ
+quotient (I.+ n) d = I.+ (E.quot n d)
+quotient (I.-[1+ n ]) d = I.- (I.+ (E.quot (suc n) d))
+
+leftQuotient : Nat → S.SplitNode → S.SplitNode
+leftQuotient d (S.node p q b t) = S.node (quotient p d) q b t
+
+rightQuotient : Nat → S.SplitNode → S.SplitNode
+rightQuotient d (S.node p q b t) = S.node p (quotient q d) b t
+
+leftEvidence : ∀ d (x : S.SplitNode) →
+  S.P x ≡ I._*_ (I.+ (suc d)) (S.P (leftQuotient d x)) →
+  x ≡ L.inflateL (I.+ (suc d)) (leftQuotient d x)
+leftEvidence d (S.node p q b t) eq = S.nodeExt eq refl refl refl
+
+rightEvidence : ∀ d (x : S.SplitNode) →
+  S.Q x ≡ I._*_ (I.+ (suc d)) (S.Q (rightQuotient d x)) →
+  x ≡ L.inflateR (I.+ (suc d)) (rightQuotient d x)
+rightEvidence d (S.node p q b t) eq = S.nodeExt refl eq refl refl
+
+cutCheck : (d : Nat) (l r : S.SplitNode) → Maybe (L.Cut (suc d) l r)
+cutCheck d l r
+  with IP._≟_ (S.P l) (I._*_ (I.+ (suc d)) (S.P (leftQuotient d l)))
+     | IP._≟_ (S.Q r) (I._*_ (I.+ (suc d)) (S.Q (rightQuotient d r)))
+... | yes pe | yes qe = just record
+  { left = leftQuotient d l
+  ; right = rightQuotient d r
+  ; leftExact = leftEvidence d l pe
+  ; rightExact = rightEvidence d r qe
+  }
+... | _ | _ = nothing
+
+positive : I.ℤ → Bool
+positive (I.+ zero) = false
+positive (I.+ (suc _)) = true
+positive (I.-[1+ _ ]) = false
+
+finishCut : ∀ {g l r x y} → R.Checked l x → R.Checked r y →
+  L.Cut (suc g) x y → Maybe (Σ S.SplitNode (R.Checked (R.fork g l r)))
+finishCut lc rc cut with positive (S.Q (L.right cut)) | positive (S.Q (L.reduced cut))
+... | true | true = just (L.reduced cut , R.join lc rc cut)
+... | _ | _ = nothing
+
+checkPlan : (p : R.Plan) → Maybe (Σ S.SplitNode (R.Checked p))
+checkPlan (R.at j) = just (CH.sourceLeaf j , R.literal j)
+checkPlan (R.fork g l r) =
+  bind (checkPlan l) (λ { (x , lc) →
+    bind (checkPlan r) (λ { (y , rc) →
+      bind (cutCheck g x y) (finishCut lc rc) }) })
+
+module LiteralAdmission = Admission checkPlan
+
+-- Pure concrete syntax and exact signed-division checked admission.
+-- Native allocation caps and GMP instruction correspondence remain separate.
+admitKey : (k : R.Key) → Maybe (Reuse.Receipt k)
+admitKey = LiteralAdmission.admit
 
 unitExample : decodeKey (R.key 0 2 (0 ∷ 0 ∷ 0 ∷ 0 ∷ [])) ≡
   just (R.fork 0 (R.at 0) (R.at 1))

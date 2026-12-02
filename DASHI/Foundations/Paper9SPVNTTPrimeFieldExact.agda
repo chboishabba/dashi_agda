@@ -141,18 +141,30 @@ module Field (pPred : Nat) (prime : Prime (suc (suc pPred))) where
   ... | inj₁ d = inj₁ (boundedDivisor a d)
   ... | inj₂ d = inj₂ (boundedDivisor b d)
 
+  differenceProduct : ∀ a b → mulR a b ≡ b → mulR (addR a (neg oneR)) b ≡ zeroR
+  differenceProduct a b eq =
+    trans (distributeRight a (neg oneR) b)
+      (trans (cong (λ v → addR v (mulR (neg oneR) b)) eq)
+        (trans (cong (λ v → addR v (mulR (neg oneR) b)) (sym (mulOne b)))
+          (trans (sym (distributeRight oneR (neg oneR) b))
+            (trans (cong (λ v → mulR v b) (addInverse oneR)) (mulZero b)))))
+
   fixed : ∀ a b → (a ≡ oneR → ⊥) → mulR a b ≡ b → b ≡ zeroR
-  fixed a b nontrivial eq with noZeroDivisors (addR a (neg oneR)) b productZero
-    where
-    productZero : mulR (addR a (neg oneR)) b ≡ zeroR
-    productZero =
-      trans (distributeRight a (neg oneR) b)
-        (trans (cong (λ v → addR v (mulR (neg oneR) b)) eq)
-          (trans (cong (λ v → addR v (mulR (neg oneR) b)) (sym (mulOne b)))
-            (trans (sym (distributeRight oneR (neg oneR) b))
-              (trans (cong (λ v → mulR v b) (addInverse oneR)) (mulZero b)))))
+  fixed a b nontrivial eq with noZeroDivisors (addR a (neg oneR)) b (differenceProduct a b eq)
   ... | inj₁ d = ⊥-elim (nontrivial (cancelAdd (trans d (sym (addInverse oneR)))))
   ... | inj₂ bz = bz
+
+  minusOneActs : ∀ a → mulR (neg oneR) a ≡ neg a
+  minusOneActs a = cancelAdd
+    (trans left (sym (trans (addComm (neg a) a) (addInverse a))))
+    where
+    left : addR (mulR (neg oneR) a) a ≡ zeroR
+    left =
+      trans (cong (addR (mulR (neg oneR) a)) (sym (mulOne a)))
+        (trans (sym (distributeRight (neg oneR) oneR a))
+          (trans (cong (λ x → mulR x a)
+            (trans (addComm (neg oneR) oneR) (addInverse oneR)))
+            (mulZero a)))
 
   module NTT = Spectral.Algebra Residue zeroR oneR addR mulR
     addAssoc addComm addZero mulAssoc mulComm mulZero mulOne distribute cancelAdd fixed

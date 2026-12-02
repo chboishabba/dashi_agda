@@ -4,6 +4,7 @@ module DASHI.Foundations.Paper9SPVNTTPrimeLanesExact where
 -- Trial blocks are explicit 128-divisor segments, not a trusted Boolean
 -- returned from external code. No proof by billion-element enumeration.
 open import DASHI.Core.Prelude
+open import Agda.Builtin.Maybe using (Maybe; just; nothing)
 open import Data.Nat.DivMod using (_%_; _/_; m*n%n≡0)
 open import Data.Nat.Divisibility using (_∣_; _∤_; divides)
 open import Data.Nat.Primality using (Prime; _Rough_; 2-rough; ∤⇒rough-suc; rough∧square>⇒prime)
@@ -1271,6 +1272,299 @@ module Lane0 where
     different : raw (decode 998244352) ≡ raw oneR → ⊥
     different ()
 
+
+  -- Concrete atlas stage roots are the squares of the next larger roots.
+  squareStage2 : mulR root2 root2 ≡ root1
+  squareStage2 = ext refl
+
+  squareInverse2 : mulR (inverse stage2) (inverse stage2) ≡ inverse stage1
+  squareInverse2 = ext refl
+
+  squareStage3 : mulR root3 root3 ≡ root2
+  squareStage3 = ext refl
+
+  squareInverse3 : mulR (inverse stage3) (inverse stage3) ≡ inverse stage2
+  squareInverse3 = ext refl
+
+  squareStage4 : mulR root4 root4 ≡ root3
+  squareStage4 = ext refl
+
+  squareInverse4 : mulR (inverse stage4) (inverse stage4) ≡ inverse stage3
+  squareInverse4 = ext refl
+
+  squareStage5 : mulR root5 root5 ≡ root4
+  squareStage5 = ext refl
+
+  squareInverse5 : mulR (inverse stage5) (inverse stage5) ≡ inverse stage4
+  squareInverse5 = ext refl
+
+  squareStage6 : mulR root6 root6 ≡ root5
+  squareStage6 = ext refl
+
+  squareInverse6 : mulR (inverse stage6) (inverse stage6) ≡ inverse stage5
+  squareInverse6 = ext refl
+
+  squareStage7 : mulR root7 root7 ≡ root6
+  squareStage7 = ext refl
+
+  squareInverse7 : mulR (inverse stage7) (inverse stage7) ≡ inverse stage6
+  squareInverse7 = ext refl
+
+  squareStage8 : mulR root8 root8 ≡ root7
+  squareStage8 = ext refl
+
+  squareInverse8 : mulR (inverse stage8) (inverse stage8) ≡ inverse stage7
+  squareInverse8 = ext refl
+
+  squareStage9 : mulR root9 root9 ≡ root8
+  squareStage9 = ext refl
+
+  squareInverse9 : mulR (inverse stage9) (inverse stage9) ≡ inverse stage8
+  squareInverse9 = ext refl
+
+  squareStage10 : mulR root10 root10 ≡ root9
+  squareStage10 = ext refl
+
+  squareInverse10 : mulR (inverse stage10) (inverse stage10) ≡ inverse stage9
+  squareInverse10 = ext refl
+
+  squareStage11 : mulR root11 root11 ≡ root10
+  squareStage11 = ext refl
+
+  squareInverse11 : mulR (inverse stage11) (inverse stage11) ≡ inverse stage10
+  squareInverse11 = ext refl
+
+  squareStage12 : mulR root12 root12 ≡ root11
+  squareStage12 = ext refl
+
+  squareInverse12 : mulR (inverse stage12) (inverse stage12) ≡ inverse stage11
+  squareInverse12 = ext refl
+
+  squareStage13 : mulR root13 root13 ≡ root12
+  squareStage13 = ext refl
+
+  squareInverse13 : mulR (inverse stage13) (inverse stage13) ≡ inverse stage12
+  squareInverse13 = ext refl
+
+  squareStage14 : mulR root14 root14 ≡ root13
+  squareStage14 = ext refl
+
+  squareInverse14 : mulR (inverse stage14) (inverse stage14) ≡ inverse stage13
+  squareInverse14 = ext refl
+
+  squareStage15 : mulR root15 root15 ≡ root14
+  squareStage15 = ext refl
+
+  squareInverse15 : mulR (inverse stage15) (inverse stage15) ≡ inverse stage14
+  squareInverse15 = ext refl
+
+  squareStage16 : mulR root16 root16 ≡ root15
+  squareStage16 = ext refl
+
+  squareInverse16 : mulR (inverse stage16) (inverse stage16) ≡ inverse stage15
+  squareInverse16 = ext refl
+
+  squareStage17 : mulR root17 root17 ≡ root16
+  squareStage17 = ext refl
+
+  squareInverse17 : mulR (inverse stage17) (inverse stage17) ≡ inverse stage16
+  squareInverse17 = ext refl
+
+  squareStage18 : mulR root18 root18 ≡ root17
+  squareStage18 = ext refl
+
+  squareInverse18 : mulR (inverse stage18) (inverse stage18) ≡ inverse stage17
+  squareInverse18 = ext refl
+
+  squareStage19 : mulR root19 root19 ≡ root18
+  squareStage19 = ext refl
+
+  squareInverse19 : mulR (inverse stage19) (inverse stage19) ≡ inverse stage18
+  squareInverse19 = ext refl
+
+  squareStage20 : mulR root20 root20 ≡ root19
+  squareStage20 = ext refl
+
+  squareInverse20 : mulR (inverse stage20) (inverse stage20) ≡ inverse stage19
+  squareInverse20 = ext refl
+
+  squareStage21 : mulR root21 root21 ≡ root20
+  squareStage21 = ext refl
+
+  squareInverse21 : mulR (inverse stage21) (inverse stage21) ≡ inverse stage20
+  squareInverse21 = ext refl
+
+  halfActs1 : (a : Residue) → mulR (NTT.pow root1 (NTT.D 0)) a ≡ neg a
+  halfActs1 a = trans (cong (λ x → mulR x a) half1)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs2 : (a : Residue) → mulR (NTT.pow root2 (NTT.D 1)) a ≡ neg a
+  halfActs2 a = trans (cong (λ x → mulR x a) half2)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs3 : (a : Residue) → mulR (NTT.pow root3 (NTT.D 2)) a ≡ neg a
+  halfActs3 a = trans (cong (λ x → mulR x a) half3)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs4 : (a : Residue) → mulR (NTT.pow root4 (NTT.D 3)) a ≡ neg a
+  halfActs4 a = trans (cong (λ x → mulR x a) half4)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs5 : (a : Residue) → mulR (NTT.pow root5 (NTT.D 4)) a ≡ neg a
+  halfActs5 a = trans (cong (λ x → mulR x a) half5)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs6 : (a : Residue) → mulR (NTT.pow root6 (NTT.D 5)) a ≡ neg a
+  halfActs6 a = trans (cong (λ x → mulR x a) half6)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs7 : (a : Residue) → mulR (NTT.pow root7 (NTT.D 6)) a ≡ neg a
+  halfActs7 a = trans (cong (λ x → mulR x a) half7)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs8 : (a : Residue) → mulR (NTT.pow root8 (NTT.D 7)) a ≡ neg a
+  halfActs8 a = trans (cong (λ x → mulR x a) half8)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs9 : (a : Residue) → mulR (NTT.pow root9 (NTT.D 8)) a ≡ neg a
+  halfActs9 a = trans (cong (λ x → mulR x a) half9)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs10 : (a : Residue) → mulR (NTT.pow root10 (NTT.D 9)) a ≡ neg a
+  halfActs10 a = trans (cong (λ x → mulR x a) half10)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs11 : (a : Residue) → mulR (NTT.pow root11 (NTT.D 10)) a ≡ neg a
+  halfActs11 a = trans (cong (λ x → mulR x a) half11)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs12 : (a : Residue) → mulR (NTT.pow root12 (NTT.D 11)) a ≡ neg a
+  halfActs12 a = trans (cong (λ x → mulR x a) half12)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs13 : (a : Residue) → mulR (NTT.pow root13 (NTT.D 12)) a ≡ neg a
+  halfActs13 a = trans (cong (λ x → mulR x a) half13)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs14 : (a : Residue) → mulR (NTT.pow root14 (NTT.D 13)) a ≡ neg a
+  halfActs14 a = trans (cong (λ x → mulR x a) half14)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs15 : (a : Residue) → mulR (NTT.pow root15 (NTT.D 14)) a ≡ neg a
+  halfActs15 a = trans (cong (λ x → mulR x a) half15)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs16 : (a : Residue) → mulR (NTT.pow root16 (NTT.D 15)) a ≡ neg a
+  halfActs16 a = trans (cong (λ x → mulR x a) half16)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs17 : (a : Residue) → mulR (NTT.pow root17 (NTT.D 16)) a ≡ neg a
+  halfActs17 a = trans (cong (λ x → mulR x a) half17)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs18 : (a : Residue) → mulR (NTT.pow root18 (NTT.D 17)) a ≡ neg a
+  halfActs18 a = trans (cong (λ x → mulR x a) half18)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs19 : (a : Residue) → mulR (NTT.pow root19 (NTT.D 18)) a ≡ neg a
+  halfActs19 a = trans (cong (λ x → mulR x a) half19)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs20 : (a : Residue) → mulR (NTT.pow root20 (NTT.D 19)) a ≡ neg a
+  halfActs20 a = trans (cong (λ x → mulR x a) half20)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs21 : (a : Residue) → mulR (NTT.pow root21 (NTT.D 20)) a ≡ neg a
+  halfActs21 a = trans (cong (λ x → mulR x a) half21)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 998244352 ≡ neg oneR
+    minusOne = ext refl
+
+  stageFor : (b : Nat) → Maybe (Stage b)
+  stageFor 1 = just stage1
+  stageFor 2 = just stage2
+  stageFor 3 = just stage3
+  stageFor 4 = just stage4
+  stageFor 5 = just stage5
+  stageFor 6 = just stage6
+  stageFor 7 = just stage7
+  stageFor 8 = just stage8
+  stageFor 9 = just stage9
+  stageFor 10 = just stage10
+  stageFor 11 = just stage11
+  stageFor 12 = just stage12
+  stageFor 13 = just stage13
+  stageFor 14 = just stage14
+  stageFor 15 = just stage15
+  stageFor 16 = just stage16
+  stageFor 17 = just stage17
+  stageFor 18 = just stage18
+  stageFor 19 = just stage19
+  stageFor 20 = just stage20
+  stageFor 21 = just stage21
+  stageFor _ = nothing
+
 module Lane1 where
   p : Nat
   p = 1004535809
@@ -2511,3 +2805,295 @@ module Lane1 where
     different : raw (decode 1004535808) ≡ raw oneR → ⊥
     different ()
 
+
+  -- Concrete atlas stage roots are the squares of the next larger roots.
+  squareStage2 : mulR root2 root2 ≡ root1
+  squareStage2 = ext refl
+
+  squareInverse2 : mulR (inverse stage2) (inverse stage2) ≡ inverse stage1
+  squareInverse2 = ext refl
+
+  squareStage3 : mulR root3 root3 ≡ root2
+  squareStage3 = ext refl
+
+  squareInverse3 : mulR (inverse stage3) (inverse stage3) ≡ inverse stage2
+  squareInverse3 = ext refl
+
+  squareStage4 : mulR root4 root4 ≡ root3
+  squareStage4 = ext refl
+
+  squareInverse4 : mulR (inverse stage4) (inverse stage4) ≡ inverse stage3
+  squareInverse4 = ext refl
+
+  squareStage5 : mulR root5 root5 ≡ root4
+  squareStage5 = ext refl
+
+  squareInverse5 : mulR (inverse stage5) (inverse stage5) ≡ inverse stage4
+  squareInverse5 = ext refl
+
+  squareStage6 : mulR root6 root6 ≡ root5
+  squareStage6 = ext refl
+
+  squareInverse6 : mulR (inverse stage6) (inverse stage6) ≡ inverse stage5
+  squareInverse6 = ext refl
+
+  squareStage7 : mulR root7 root7 ≡ root6
+  squareStage7 = ext refl
+
+  squareInverse7 : mulR (inverse stage7) (inverse stage7) ≡ inverse stage6
+  squareInverse7 = ext refl
+
+  squareStage8 : mulR root8 root8 ≡ root7
+  squareStage8 = ext refl
+
+  squareInverse8 : mulR (inverse stage8) (inverse stage8) ≡ inverse stage7
+  squareInverse8 = ext refl
+
+  squareStage9 : mulR root9 root9 ≡ root8
+  squareStage9 = ext refl
+
+  squareInverse9 : mulR (inverse stage9) (inverse stage9) ≡ inverse stage8
+  squareInverse9 = ext refl
+
+  squareStage10 : mulR root10 root10 ≡ root9
+  squareStage10 = ext refl
+
+  squareInverse10 : mulR (inverse stage10) (inverse stage10) ≡ inverse stage9
+  squareInverse10 = ext refl
+
+  squareStage11 : mulR root11 root11 ≡ root10
+  squareStage11 = ext refl
+
+  squareInverse11 : mulR (inverse stage11) (inverse stage11) ≡ inverse stage10
+  squareInverse11 = ext refl
+
+  squareStage12 : mulR root12 root12 ≡ root11
+  squareStage12 = ext refl
+
+  squareInverse12 : mulR (inverse stage12) (inverse stage12) ≡ inverse stage11
+  squareInverse12 = ext refl
+
+  squareStage13 : mulR root13 root13 ≡ root12
+  squareStage13 = ext refl
+
+  squareInverse13 : mulR (inverse stage13) (inverse stage13) ≡ inverse stage12
+  squareInverse13 = ext refl
+
+  squareStage14 : mulR root14 root14 ≡ root13
+  squareStage14 = ext refl
+
+  squareInverse14 : mulR (inverse stage14) (inverse stage14) ≡ inverse stage13
+  squareInverse14 = ext refl
+
+  squareStage15 : mulR root15 root15 ≡ root14
+  squareStage15 = ext refl
+
+  squareInverse15 : mulR (inverse stage15) (inverse stage15) ≡ inverse stage14
+  squareInverse15 = ext refl
+
+  squareStage16 : mulR root16 root16 ≡ root15
+  squareStage16 = ext refl
+
+  squareInverse16 : mulR (inverse stage16) (inverse stage16) ≡ inverse stage15
+  squareInverse16 = ext refl
+
+  squareStage17 : mulR root17 root17 ≡ root16
+  squareStage17 = ext refl
+
+  squareInverse17 : mulR (inverse stage17) (inverse stage17) ≡ inverse stage16
+  squareInverse17 = ext refl
+
+  squareStage18 : mulR root18 root18 ≡ root17
+  squareStage18 = ext refl
+
+  squareInverse18 : mulR (inverse stage18) (inverse stage18) ≡ inverse stage17
+  squareInverse18 = ext refl
+
+  squareStage19 : mulR root19 root19 ≡ root18
+  squareStage19 = ext refl
+
+  squareInverse19 : mulR (inverse stage19) (inverse stage19) ≡ inverse stage18
+  squareInverse19 = ext refl
+
+  squareStage20 : mulR root20 root20 ≡ root19
+  squareStage20 = ext refl
+
+  squareInverse20 : mulR (inverse stage20) (inverse stage20) ≡ inverse stage19
+  squareInverse20 = ext refl
+
+  squareStage21 : mulR root21 root21 ≡ root20
+  squareStage21 = ext refl
+
+  squareInverse21 : mulR (inverse stage21) (inverse stage21) ≡ inverse stage20
+  squareInverse21 = ext refl
+
+  halfActs1 : (a : Residue) → mulR (NTT.pow root1 (NTT.D 0)) a ≡ neg a
+  halfActs1 a = trans (cong (λ x → mulR x a) half1)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs2 : (a : Residue) → mulR (NTT.pow root2 (NTT.D 1)) a ≡ neg a
+  halfActs2 a = trans (cong (λ x → mulR x a) half2)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs3 : (a : Residue) → mulR (NTT.pow root3 (NTT.D 2)) a ≡ neg a
+  halfActs3 a = trans (cong (λ x → mulR x a) half3)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs4 : (a : Residue) → mulR (NTT.pow root4 (NTT.D 3)) a ≡ neg a
+  halfActs4 a = trans (cong (λ x → mulR x a) half4)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs5 : (a : Residue) → mulR (NTT.pow root5 (NTT.D 4)) a ≡ neg a
+  halfActs5 a = trans (cong (λ x → mulR x a) half5)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs6 : (a : Residue) → mulR (NTT.pow root6 (NTT.D 5)) a ≡ neg a
+  halfActs6 a = trans (cong (λ x → mulR x a) half6)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs7 : (a : Residue) → mulR (NTT.pow root7 (NTT.D 6)) a ≡ neg a
+  halfActs7 a = trans (cong (λ x → mulR x a) half7)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs8 : (a : Residue) → mulR (NTT.pow root8 (NTT.D 7)) a ≡ neg a
+  halfActs8 a = trans (cong (λ x → mulR x a) half8)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs9 : (a : Residue) → mulR (NTT.pow root9 (NTT.D 8)) a ≡ neg a
+  halfActs9 a = trans (cong (λ x → mulR x a) half9)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs10 : (a : Residue) → mulR (NTT.pow root10 (NTT.D 9)) a ≡ neg a
+  halfActs10 a = trans (cong (λ x → mulR x a) half10)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs11 : (a : Residue) → mulR (NTT.pow root11 (NTT.D 10)) a ≡ neg a
+  halfActs11 a = trans (cong (λ x → mulR x a) half11)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs12 : (a : Residue) → mulR (NTT.pow root12 (NTT.D 11)) a ≡ neg a
+  halfActs12 a = trans (cong (λ x → mulR x a) half12)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs13 : (a : Residue) → mulR (NTT.pow root13 (NTT.D 12)) a ≡ neg a
+  halfActs13 a = trans (cong (λ x → mulR x a) half13)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs14 : (a : Residue) → mulR (NTT.pow root14 (NTT.D 13)) a ≡ neg a
+  halfActs14 a = trans (cong (λ x → mulR x a) half14)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs15 : (a : Residue) → mulR (NTT.pow root15 (NTT.D 14)) a ≡ neg a
+  halfActs15 a = trans (cong (λ x → mulR x a) half15)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs16 : (a : Residue) → mulR (NTT.pow root16 (NTT.D 15)) a ≡ neg a
+  halfActs16 a = trans (cong (λ x → mulR x a) half16)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs17 : (a : Residue) → mulR (NTT.pow root17 (NTT.D 16)) a ≡ neg a
+  halfActs17 a = trans (cong (λ x → mulR x a) half17)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs18 : (a : Residue) → mulR (NTT.pow root18 (NTT.D 17)) a ≡ neg a
+  halfActs18 a = trans (cong (λ x → mulR x a) half18)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs19 : (a : Residue) → mulR (NTT.pow root19 (NTT.D 18)) a ≡ neg a
+  halfActs19 a = trans (cong (λ x → mulR x a) half19)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs20 : (a : Residue) → mulR (NTT.pow root20 (NTT.D 19)) a ≡ neg a
+  halfActs20 a = trans (cong (λ x → mulR x a) half20)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  halfActs21 : (a : Residue) → mulR (NTT.pow root21 (NTT.D 20)) a ≡ neg a
+  halfActs21 a = trans (cong (λ x → mulR x a) half21)
+    (trans (cong (λ x → mulR x a) minusOne) (minusOneActs a))
+    where
+    minusOne : decode 1004535808 ≡ neg oneR
+    minusOne = ext refl
+
+  stageFor : (b : Nat) → Maybe (Stage b)
+  stageFor 1 = just stage1
+  stageFor 2 = just stage2
+  stageFor 3 = just stage3
+  stageFor 4 = just stage4
+  stageFor 5 = just stage5
+  stageFor 6 = just stage6
+  stageFor 7 = just stage7
+  stageFor 8 = just stage8
+  stageFor 9 = just stage9
+  stageFor 10 = just stage10
+  stageFor 11 = just stage11
+  stageFor 12 = just stage12
+  stageFor 13 = just stage13
+  stageFor 14 = just stage14
+  stageFor 15 = just stage15
+  stageFor 16 = just stage16
+  stageFor 17 = just stage17
+  stageFor 18 = just stage18
+  stageFor 19 = just stage19
+  stageFor 20 = just stage20
+  stageFor 21 = just stage21
+  stageFor _ = nothing
