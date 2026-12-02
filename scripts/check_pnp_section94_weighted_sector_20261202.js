@@ -1,0 +1,117 @@
+// Section94: source-owned signed Toeplitz coefficient/translation sectors.
+function kernel(){
+ const ck=(x,m)=>{if(!x)throw Error(m||"check")},mod=x=>(x%3+3)%3,seq=n=>Array.from({length:n},(_,i)=>i),pow=(b,n)=>BigInt(b)**BigInt(n);
+ function norm(F){let M=new Map();for(let c of F){c=[...new Set(c)].sort((a,b)=>a-b);if(c.some(l=>c.includes(-l)))continue;M.set(c.join(","),c)}return [...M.values()].sort((a,b)=>a.join(",").localeCompare(b.join(",")))}
+ function restrict(F,i,b){let l=(i+1)*(b?1:-1);return norm(F.filter(c=>!c.includes(l)).map(c=>c.filter(x=>x!==-l)))}
+ const add=(a,b,k=1)=>a.map((x,i)=>mod(x+k*b[i])),dot=(a,b)=>mod(a.reduce((s,x,i)=>s+x*b[i],0));
+ function pair(F,n,A,E=[],target=[],first=null){
+  let y=[],N=n;for(let i=0;i<n;i++)y.push(first!==null&&i<=first?[i,Number(i===first)]:[N++,0]);
+  let G=F.concat(F.map(c=>c.map(l=>{let [i,f]=y[Math.abs(l)-1];return (i+1)*((l>0)!==Boolean(f)?1:-1)}))),R=[],t=[];
+  for(let r of A){let a=seq(N).map(()=>0),c=0;for(let i=0;i<n;i++){let [j,f]=y[i];a[i]+=r[i];a[j]-=r[i]*(1-2*f);c-=r[i]*f}R.push(a.map(mod));t.push(mod(-c))}
+  for(let i=0;i<E.length;i++){R.push(E[i].concat(seq(N-n).map(()=>0)).map(mod));t.push(target[i])}
+  return {F:G,n:N,R,t}
+ }
+ function roots(F,n,k,p,b=[]){
+  let A=seq(k).map(i=>seq(n).map(j=>p[n-1+i-j]??0)),out=[],den,kind;
+  function push(s,obs,offset,w){out.push({...s,F:norm(s.F),obs:obs.map(mod),offset:mod(offset),w})}
+  if(p.length<n+k-1){
+   kind="coefficient";den=pow(3,2*k);
+   for(let j=0;j<n;j++){let t=p.length-n+1+j;if(t<0||t>=k)continue;let s=pair(F,n,A.slice(0,t+1),[],[],j),last=s.R.pop(),rhs=s.t.pop();s.F=s.F.concat([[j+1]]);push(s,last.map(x=>-x),rhs,-6n*pow(3,t))}
+  }else{
+   kind="translation";let e=b.length;ck(e<k);den=pow(3,k-e-1);
+   push({F,n,R:A.slice(0,e),t:b},A[e],0,1n);
+   for(let j=0;j<n;j++){let s=pair(F,n,A,A.slice(0,e),b,j);s.F=s.F.concat([[j+1]]);push(s,A[e].concat(seq(s.n-n).map(()=>0)),0,-2n)}
+  }
+  return {out,den,kind}
+ }
+ // F3 column rank capacity and exact consistency, with actual residual CNF
+ // disjoint free-clause capacity. Counts Boolean completions, not F3 points.
+ function cap(F,cols,target,remaining,B){
+  if(F.some(c=>!c.length))return 0n;
+  let M=new Map(),free=new Set();
+  function reduce(a){a=a.slice();for(let [i,v] of [...M].sort((a,b)=>a[0]-b[0])){B.pay(1+a.length);if(a[i])a=add(a,v,-a[i])}return a}
+  for(let j of remaining){B.pay(1+target.length);let a=reduce(cols[j]),i=a.findIndex(x=>x);if(i<0)free.add(j);else M.set(i,a.map(x=>mod(x*a[i])))}
+  if(reduce(target).some(x=>x))return 0n;
+  let used=new Set(),z=1n;for(let c of F){B.pay(1+c.length);let I=c.map(l=>Math.abs(l)-1);if(I.every(i=>free.has(i)&&!used.has(i))){I.forEach(i=>used.add(i));z*=pow(2,I.length)-1n}}
+  return z*pow(2,free.size-used.size)
+ }
+ // Exact same-source signed aggregation before any acquisition. All sector
+ // occurrences remain in receipt. Distinct RHS/observables never merged.
+ function coalesce(out,B){
+  let M=new Map();for(let [i,s] of out.entries()){let k=JSON.stringify([s.n,s.F,s.R,s.t,s.obs,s.offset]);B.pay(1+k.length);let z=M.get(k);if(!z)M.set(k,z={...s,w:0n,occ:[]});z.w+=s.w;z.occ.push([i,String(s.w)])}
+  return [...M.values()]
+ }
+ function histogram(s,K,B){
+  let cols=seq(s.n).map(i=>s.R.map(r=>r[i])),zero=seq(s.R.length).map(()=>0),T=new Map(),lost=[0n,0n,0n],stats={expanded:0,dropped:0,merged:0,peak:1};
+  function put(M,F,t,o,m){let k=JSON.stringify([F,t,o]);B.pay(1+k.length);let v=M.get(k);if(v){v.m+=m;stats.merged++}else M.set(k,{F,t,o,m})}
+  put(T,s.F,zero,s.offset,1n);
+  for(let i=0;i<s.n;i++){
+   let U=new Map(),rest=seq(s.n-i-1).map(j=>i+j+1);
+   for(let z of T.values())for(let b of [0,1]){B.pay();stats.expanded++;put(U,restrict(z.F,i,b),add(z.t,cols[i],b),mod(z.o+b*s.obs[i]),z.m)}
+   let C=[];for(let z of U.values()){
+    let t=add(s.t,z.t,-1),total=cap(z.F,cols,t,rest,B);if(!total)continue;
+    let ext=cols.map((c,j)=>c.concat([s.obs[j]])),H=seq(3).map(d=>{let v=cap(z.F,ext,t.concat([mod(d-z.o)]),rest,B);return v<total?v:total});
+    let h=H.reduce((a,b)=>a+b,0n);if(!h)continue;let c=total<h?total:h;
+    C.push({z,H,total:c,priority:z.m*c})
+   }
+   B.pay(1+C.length*Math.ceil(Math.log2(C.length+1)));
+   C.sort((a,b)=>a.priority>b.priority?-1:a.priority<b.priority?1:0);T=new Map();
+   for(let [j,x] of C.entries()){
+    if(j<K)put(T,x.z.F,x.z.t,x.z.o,x.z.m);
+    else{stats.dropped++;for(let d=0;d<3;d++)lost[d]+=x.z.m*x.H[d]}
+   }stats.peak=Math.max(stats.peak,T.size)
+  }
+  let h=[0n,0n,0n];for(let z of T.values()){ck(!z.F.length&&z.t.every((x,i)=>x===s.t[i]));h[z.o]+=z.m}
+  return {h,lost,stats}
+ }
+ function observe(F,n,k,p,b,K,B){
+  let r=roots(F,n,k,p,b),S=coalesce(r.out,B),lo=[0n,0n,0n],hi=lo.slice(),naive=lo.slice(),rows=[];
+  for(let s of S){if(!s.w){rows.push({w:"0",occ:s.occ});continue}let H=histogram(s,K,B),h=H.h,e=H.lost,m=h.reduce((a,b)=>a+b,0n);
+   for(let d=0;d<3;d++){let v=s.w*(3n*h[d]-m),a=2n*s.w*e[d],c=-s.w*e.reduce((t,x,j)=>t+(j===d?0n:x),0n);lo[d]+=v+(a<0n?a:0n)+(c<0n?c:0n);hi[d]+=v+(a>0n?a:0n)+(c>0n?c:0n);naive[d]+=v-(s.w<0n?-s.w:s.w)*2n*e.reduce((a,b)=>a+b,0n)}
+   rows.push({w:String(s.w),occ:s.occ,h:h.map(String),lost:e.map(String),stats:H.stats})
+  }
+  // Actual zero-sum plane. Absolute threshold retained exactly.
+  let lower=lo.map((v,d)=>{let t=-hi.reduce((a,b,j)=>a+(j===d?0n:b),0n);return v>t?v:t}),upper=hi.map((v,d)=>{let t=-lo.reduce((a,b,j)=>a+(j===d?0n:b),0n);return v<t?v:t}),L=BigInt(n+2*k-1);
+  let choose=seq(3).filter(d=>8n*L*lower[d]>=-r.den),base=seq(3).filter(d=>8n*L*naive[d]>=-r.den);
+  return {kind:r.kind,den:r.den,lower,upper,choose,base,rows}
+ }
+ // Independent literal original witness and ordered-pair formula.
+ function values(F,n,k,p,b){
+  let S=[];for(let x=0;x<2**n;x++){let z=seq(n).map(i=>x>>i&1);if(F.every(c=>c.some(l=>z[Math.abs(l)-1]===Number(l>0))))S.push(z)}
+  function val(p,b){let A=seq(k).map(i=>seq(n).map(j=>p[n-1+i-j]??0));
+   if(p.length<n+k-1){let v=BigInt(S.length)*pow(3,k);for(let x of S)for(let y of S){let j=x.findIndex((a,i)=>a!==y[i]);if(j<0)continue;let t=Math.min(k,Math.max(0,p.length-n+1+j));if(A.slice(0,t).every(r=>dot(r,x)===dot(r,y)))v-=pow(3,t)}return v}
+   let H=new Map();for(let x of S){let v=A.map(r=>dot(r,x));if(b.every((a,i)=>a===v[i])){let key=v.join(",");H.set(key,(H.get(key)??0n)+1n)}}return [...H.values()].reduce((a,h)=>a+h*(2n-h),0n)
+  }
+  if(p.length<n+k-1){let v=seq(3).map(d=>{let q=p.concat([d]);return q.length===n+k-1?val(q,[])*pow(3,k):val(q,[])}),sum=v.reduce((a,b)=>a+b,0n);return {den:pow(3,2*k),v:v.map(x=>3n*x-sum)}}
+  let v=seq(3).map(d=>val(p,b.concat([d]))),sum=v.reduce((a,b)=>a+b,0n);return {den:pow(3,k-b.length-1),v:v.map(x=>3n*x-sum)}
+ }
+ return {roots,observe,values,histogram,coalesce}
+}
+function campaign(K,Work,Refusal){
+ let seed=940369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},ck=(x,m)=>{if(!x)throw Error(m||"check")},checks=0,exact=0,promises=0,admit={},naive={},strict=0,dropped=0,descents=0,steps=0,refused=0;
+ const seq=n=>Array.from({length:n},(_,i)=>i),B=()=>new Work(200000000);
+ for(let n=1;n<=5;n++)for(let trial=0;trial<12;trial++){
+  let F=seq(rnd(7)).map(()=>{let I=new Set(),s=1+rnd(Math.min(n,3));while(I.size<s)I.add(1+rnd(n));return [...I].map(i=>rnd(2)?i:-i)}),k=1+rnd(3),p=seq(n+k-1).map(()=>rnd(3)),b=seq(rnd(k)).map(()=>rnd(3)),L=BigInt(n+2*k-1);
+  for(let [a,t] of [[p.slice(0,rnd(p.length)),[]],[p,b]]){
+   let ref=K.values(F,n,k,a,t);promises++;
+   for(let cap of [1,4,16,2048]){let q=K.observe(F,n,k,a,t,cap,B());ck(q.den===ref.den);
+    for(let d=0;d<3;d++){ck(q.lower[d]<=ref.v[d]&&ref.v[d]<=q.upper[d],"actual contrast "+JSON.stringify([F,n,k,a,t,d,String(q.lower[d]),String(ref.v[d]),String(q.upper[d])])) ;checks++}
+    for(let d of q.choose)ck(8n*L*ref.v[d]>=-ref.den,"strict admission");
+    if(q.choose.length)admit[cap]=(admit[cap]??0)+1;if(q.base.length)naive[cap]=(naive[cap]??0)+1;if(q.choose.length&&!q.base.length)strict++;
+    dropped+=q.rows.reduce((s,x)=>s+(x.stats?.dropped??0),0);
+    if(cap===2048){ck(q.lower.every((x,d)=>x===ref.v[d]&&x===q.upper[d]),"exact");exact++}
+   }
+  }
+  // Actual full seed descent on inhabited sources, choosing the correct
+  // root k only in the independent fixture reference (portfolio in use).
+  let m=0;for(let x=0;x<2**n;x++)if(F.every(c=>c.some(l=>Boolean(x>>(Math.abs(l)-1)&1)===(l>0))))m++;
+  if(!m)continue;let j=1;while(3**j<2*m)j++;
+  let a=[],t=[],ok=true;
+  try{let meter=B();while(a.length<n+j-1||t.length<j){let q=K.observe(F,n,j,a,t,16,meter);if(!q.choose.length){ok=false;break}let d=q.choose[0];if(a.length<n+j-1)a.push(d);else t.push(d);steps++}
+   if(ok){let A=seq(j).map(i=>seq(n).map(h=>a[n-1+i-h])),H=0;for(let x=0;x<2**n;x++){let z=seq(n).map(i=>x>>i&1);if(F.every(c=>c.some(l=>z[Math.abs(l)-1]===Number(l>0)))&&A.every((r,i)=>r.reduce((s,v,h)=>s+v*z[h],0)%3===t[i]))H++}ck(H===1,"terminal singleton");descents++}else refused++;
+  }catch(e){if(e instanceof Refusal)refused++;else throw e}
+ }
+ return {checks,exact,promises,admit,naive,strict,dropped,descents,steps,refused}
+}
+module.exports=kernel();
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(campaign(module.exports,K.Work,K.Refusal),null,2))}
