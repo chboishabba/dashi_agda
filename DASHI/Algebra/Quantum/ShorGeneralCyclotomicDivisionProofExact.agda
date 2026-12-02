@@ -103,3 +103,36 @@ module Monic (ps : Poly) where
     Σ Division (λ d → divideLoop (suc (length r)) p [] (trim r) ≡ just d)
   totalMonic r = totalLoop (suc (length r)) [] (trim r)
     (≤-trans (trimLength r) (n≤1+n (length r)))
+
+  -- Refine the very same run with a remainder-length certificate.
+  totalBounded : ∀ fuel q r → length r ≤ fuel →
+    Σ Division (λ d → (divideLoop fuel p q r ≡ just d) ×
+      (length (Division.remainder d) < length p))
+  totalBounded fuel q [] le = division q [] , refl , s≤s z≤n
+  totalBounded zero q (a ∷ as) ()
+  totalBounded (suc fuel) q r@(a ∷ as) (s≤s le) with length r <? length p
+  ... | yes short = division q r , refl , short
+  ... | no notShort =
+    totalBounded fuel (add q (shift (a ∷ []) (kFor r))) (residual r)
+      (≤-trans (predBound (descent a as (≮⇒≥ notShort))) le)
+    where
+      predBound : ∀ {m n} → m < suc n → m ≤ n
+      predBound (s≤s h) = h
+
+  trimMonic : trim p ≡ p
+  trimMonic with RP._≟_ 1ℚ 0ℚ
+  ... | yes ()
+  ... | no _ = refl
+
+  divideTotal : ∀ r →
+    Σ Division (λ d → (divide p r ≡ just d) ×
+      (length (Division.remainder d) < length p))
+  divideTotal r rewrite trimMonic with RP._≟_ 1ℚ 1ℚ
+  ... | yes _ = totalBounded (suc (length r)) [] (trim r)
+      (≤-trans (trimLength r) (n≤1+n (length r)))
+  ... | no neq = ⊥-elim (neq refl)
+
+  remainderTotal : ∀ r → Σ Poly (λ s →
+    (remainder p r ≡ just s) × (length s < length p))
+  remainderTotal r with divideTotal r
+  ... | d , eq , small rewrite eq = Division.remainder d , refl , small
