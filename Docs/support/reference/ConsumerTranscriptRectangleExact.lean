@@ -246,4 +246,51 @@ end Protocol
 
 #print axioms Protocol.actual_clock_capacity
 
+
+
+namespace Protocol
+variable {A B : Type*}
+
+-- Distributional receiver: even when there is no global message cap,
+-- at most 2^fuel members of a fooling family can finish within fuel.
+-- Under the uniform law on I this bounds the short-run probability;
+-- it does not add worst cases of different input laws.
+def shortMembers {I : Type*} [Fintype I] (p : Protocol A B)
+    (a : I → A) (b : I → B) (fuel : ℕ) : Finset I :=
+  Finset.univ.filter (fun i => (p.path (a i) (b i)).length ≤ fuel)
+
+theorem short_capacity {I : Type*} [Fintype I] (p : Protocol A B)
+    (fuel : ℕ) (f : A → B → Bool) (correct : ∀ a b, p.answer a b = f a b)
+    (a : I → A) (b : I → B)
+    (positive : ∀ i, f (a i) (b i) = true)
+    (cross : ∀ i j, i ≠ j →
+      f (a i) (b j) = false ∨ f (a j) (b i) = false) :
+    (shortMembers p a b fuel).card ≤ 2^fuel := by
+  classical
+  let q := truncate fuel p
+  let S := shortMembers p a b fuel
+  let code : {i // i ∈ S} → {t // t ∈ q.paths} :=
+    fun i => ⟨q.path (a i.val) (b i.val), q.path_mem _ _⟩
+  have exactPath (i : {i // i ∈ S}) :
+      q.path (a i.val) (b i.val) = p.path (a i.val) (b i.val) := by
+    have hi : (p.path (a i.val) (b i.val)).length ≤ fuel :=
+      (Finset.mem_filter.mp i.property).2
+    exact (truncate_exact fuel p _ _ hi).1
+  have inj : Function.Injective code := by
+    intro i j h
+    apply Subtype.ext
+    apply fooling_injective p f correct a b positive cross
+    have hc : q.path (a i.val) (b i.val) = q.path (a j.val) (b j.val) :=
+      congrArg Subtype.val h
+    rw [← exactPath i, ← exactPath j]
+    exact hc
+  have hcard : S.card ≤ q.paths.card := by
+    simpa only [Fintype.card_coe] using Fintype.card_le_of_injective code inj
+  exact hcard.trans (q.paths_card.trans (q.leaves_bound.trans
+    (pow_le_pow_right' (by norm_num) (truncate_depth fuel p))))
+
+end Protocol
+
+#print axioms Protocol.short_capacity
+
 end DASHI.ConsumerTranscriptRectangleExact
