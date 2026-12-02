@@ -78,31 +78,19 @@ normSqConjugateExact : ∀ value →
 normSqConjugateExact (Q.quat q0 q1 q2 q3) =
   ℚRing.solve (q0 ∷ q1 ∷ q2 ∷ q3 ∷ [])
 
+private
+  addSquareRight : ∀ base x → base ≤ base + x * x
+  addSquareRight base x =
+    subst (λ left → left ≤ base + x * x)
+      (ℚP.+-identityʳ base)
+      (ℚP.+-monoʳ-≤ base (FiniteL2.squareNonnegative x))
+
 scalarPartSquareBelowNormSq : ∀ value →
   Q.q0 value * Q.q0 value ≤ normSq value
 scalarPartSquareBelowNormSq (Q.quat q0 q1 q2 q3) =
-  let
-    tailNonnegative :
-      0ℚ ≤ q1 * q1 + q2 * q2 + q3 * q3
-    tailNonnegative =
-      FiniteL2.addNonnegative
-        (FiniteL2.addNonnegative
-          (FiniteL2.squareNonnegative q1)
-          (FiniteL2.squareNonnegative q2))
-        (FiniteL2.squareNonnegative q3)
-  in
-  subst
-    (λ lower → lower ≤ q0 * q0 + q1 * q1 + q2 * q2 + q3 * q3)
-    (ℚP.+-identityʳ (q0 * q0))
-    (subst
-      (λ upper → q0 * q0 + 0ℚ ≤ upper)
-      (sym (trans
-        (ℚP.+-assoc (q0 * q0 + q1 * q1) (q2 * q2) (q3 * q3))
-        (ℚP.+-assoc (q0 * q0) (q1 * q1) (q2 * q2 + q3 * q3))))
-      (subst
-        (λ upper → q0 * q0 + 0ℚ ≤ q0 * q0 + upper)
-        (ℚP.+-assoc (q1 * q1) (q2 * q2) (q3 * q3))
-        (ℚP.+-monoʳ-≤ (q0 * q0) tailNonnegative)))
+  ℚP.≤-trans (addSquareRight (q0 * q0) q1)
+    (ℚP.≤-trans (addSquareRight (q0 * q0 + q1 * q1) q2)
+      (addSquareRight (q0 * q0 + q1 * q1 + q2 * q2) q3))
 
 nonnegativeDifferenceImpliesBelow : ∀ {lower upper} →
   0ℚ ≤ upper - lower → lower ≤ upper
@@ -160,6 +148,15 @@ normSqAddBound
             (scalarTwoTermSquareBound a1 b1))
           (scalarTwoTermSquareBound a2 b2))
         (scalarTwoTermSquareBound a3 b3)
+    regroup :
+      (+ 2 / 1) * (a0 * a0 + b0 * b0)
+        + (+ 2 / 1) * (a1 * a1 + b1 * b1)
+        + (+ 2 / 1) * (a2 * a2 + b2 * b2)
+        + (+ 2 / 1) * (a3 * a3 + b3 * b3)
+      ≡ (+ 2 / 1) * (normSq (Q.quat a0 a1 a2 a3)
+                     + normSq (Q.quat b0 b1 b2 b3))
+    regroup = ℚRing.solve (a0 ∷ a1 ∷ a2 ∷ a3 ∷ b0 ∷ b1 ∷ b2 ∷ b3 ∷ [])
+
   in
   subst
     (λ upper →
