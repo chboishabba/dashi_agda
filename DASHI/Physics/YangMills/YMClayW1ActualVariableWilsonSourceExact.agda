@@ -38,124 +38,51 @@ import DASHI.Physics.YangMills.YMClayW1F19IntegratedCovarianceMomentWeldExact as
 import DASHI.Physics.YangMills.YMClayW1SourceFamilyNormalizedCovarianceWeldExact as Fam
 import DASHI.Physics.YangMills.YMClayW1VariableScaleSourceFamilyExact as Var
 
-twiceDoubleSucc : ∀ n → suc (suc (2 * n)) ≡ 2 * suc n
-twiceDoubleSucc n = cong suc (sym (+-suc n (n + 0)))
+open import DASHI.Physics.YangMills.YMClayW1VariableDyadicArityExact public
+import DASHI.Physics.YangMills.YMClayR445VariableDyadicBondSlotExact as Geo
 
-originalTwiceIsTwoMul : ∀ n → Original.twice n ≡ 2 * n
-originalTwiceIsTwoMul zero = refl
-originalTwiceIsTwoMul (suc n) =
-  trans
-    (cong (λ value → suc (suc value)) (originalTwiceIsTwoMul n))
-    (twiceDoubleSucc n)
+geometrySideExact : ∀ m → (suc m * 2) ≡ suc (m + suc m)
+geometrySideExact m = trans (*-comm (suc m) 2) (sym (fineSideDouble m))
 
-twoPlusFourteenIsSixteen : ∀ p → 2 * p + 14 * p ≡ 16 * p
-twoPlusFourteenIsSixteen p =
-  trans
-    (cong₂ _+_ (*-comm 2 p) (*-comm 14 p))
-    (trans
-      (sym (*-distribˡ-+ p 2 14))
-      (*-comm p 16))
+geometryCountExact : ∀ m →
+  Codec.originalPositiveBondCount (suc m * 2) ≡ fineCount m
+geometryCountExact m = cong Codec.originalPositiveBondCount (geometrySideExact m)
 
-originalTwicePlusFourteenIsSixteen :
-  ∀ p → Original.twice p + 14 * p ≡ 16 * p
-originalTwicePlusFourteenIsSixteen p =
-  trans
-    (cong (λ value → value + 14 * p) (originalTwiceIsTwoMul p))
-    (twoPlusFourteenIsSixteen p)
+physicalUnsort : ∀ {A : Set} (m : Nat) → Vec A (fineCount m) → Vec A (fineCount m)
+physicalUnsort {A} m v =
+  subst (Vec A) (geometryCountExact m)
+    (Geo.PhysicalPermutation.unsortedVector (suc m)
+      (subst (Vec A) (sym (geometryCountExact m)) v))
 
-fineSideDouble : ∀ m → suc (m + suc m) ≡ 2 * suc m
-fineSideDouble m = cong (λ t → suc (m + suc t)) (sym (+-identityʳ m))
+physicalSort : ∀ {A : Set} (m : Nat) → Vec A (fineCount m) → Vec A (fineCount m)
+physicalSort {A} m v =
+  subst (Vec A) (geometryCountExact m)
+    (Geo.PhysicalPermutation.sortedVector (suc m)
+      (subst (Vec A) (sym (geometryCountExact m)) v))
 
-polynomialFineSide :
-  ∀ m →
-  ((suc (m + suc m) * suc (m + suc m)) *
-   (suc (m + suc m) * suc (m + suc m))) * 4
-    ≡
-  (((2 * suc m) * (2 * suc m)) * ((2 * suc m) * (2 * suc m))) * 4
-polynomialFineSide m =
-  cong (λ side → ((side * side) * (side * side)) * 4) (fineSideDouble m)
+physicalUnsortSort : ∀ {A : Set} m (v : Vec A (fineCount m)) →
+  physicalUnsort m (physicalSort m v) ≡ v
+physicalUnsortSort {A} m v =
+  let eq = geometryCountExact m
+      x = subst (Vec A) (sym eq) v
+  in trans
+      (cong (λ z → subst (Vec A) eq (Geo.PhysicalPermutation.unsortedVector (suc m) z))
+        (unsubstThenSubst eq (Geo.PhysicalPermutation.sortedVector (suc m) x)))
+      (trans
+        (cong (subst (Vec A) eq) (Geo.PhysicalPermutation.sortedRoundTrip (suc m) x))
+        (substThenUnsubst eq v))
 
-multiplySquare : ∀ c x → (c * x) * (c * x) ≡ (c * c) * (x * x)
-multiplySquare c x =
-  trans
-    (*-assoc c x (c * x))
-    (trans
-      (cong (λ t → c * t)
-        (trans
-          (sym (*-assoc x c x))
-          (trans
-            (cong (λ t → t * x) (*-comm x c))
-            (*-assoc c x x))))
-      (sym (*-assoc c c (x * x))))
-
-twoMulSquare : ∀ a → (2 * a) * (2 * a) ≡ 4 * (a * a)
-twoMulSquare = multiplySquare 2
-
-fourSquareTimesFour : ∀ x → ((4 * x) * (4 * x)) * 4 ≡ 16 * (x * x * 4)
-fourSquareTimesFour x =
-  trans
-    (cong (λ square → square * 4) (multiplySquare 4 x))
-    (*-assoc 16 (x * x) 4)
-
-sixteenBondCount :
-  ∀ a →
-  (((2 * a) * (2 * a)) * ((2 * a) * (2 * a))) * 4
-    ≡ 16 * ((a * a) * (a * a) * 4)
-sixteenBondCount a =
-  trans
-    (cong (λ square → (square * square) * 4) (twoMulSquare a))
-    (fourSquareTimesFour (a * a))
-
-pairCount : Nat → Nat
-pairCount m = Codec.originalPositiveBondCount (suc m)
-
-fineCount : Nat → Nat
-fineCount m = Codec.originalPositiveBondCount (suc (m + suc m))
-
-spectatorCount : Nat → Nat
-spectatorCount m = 14 * pairCount m
-
-pairCountFormula :
-  ∀ m →
-  pairCount m ≡ ((suc m * suc m) * (suc m * suc m)) * 4
-pairCountFormula m =
-  Codec.originalPositiveBondCountFormula (suc m)
-
-fineCountFormula :
-  ∀ m →
-  fineCount m ≡ (((2 * suc m) * (2 * suc m)) * ((2 * suc m) * (2 * suc m))) * 4
-fineCountFormula m =
-  trans
-    (Codec.originalPositiveBondCountFormula (suc (m + suc m)))
-    (polynomialFineSide m)
-
-fineCountIsSixteenPairCount :
-  ∀ m → fineCount m ≡ 16 * pairCount m
-fineCountIsSixteenPairCount m =
-  trans
-    (fineCountFormula m)
-    (trans
-      (sixteenBondCount (suc m))
-      (cong (λ value → 16 * value) (sym (pairCountFormula m))))
-
-codecLength :
-  ∀ m → Original.twice (pairCount m) + spectatorCount m ≡ fineCount m
-codecLength m =
-  trans
-    (originalTwicePlusFourteenIsSixteen (pairCount m))
-    (sym (fineCountIsSixteenPairCount m))
-
-substThenUnsubst :
-  ∀ {A : Set} {n m : Nat}
-    (eq : n ≡ m) (xs : Vec A m) →
-  subst (Vec A) eq (subst (Vec A) (sym eq) xs) ≡ xs
-substThenUnsubst refl xs = refl
-
-unsubstThenSubst :
-  ∀ {A : Set} {n m : Nat}
-    (eq : n ≡ m) (xs : Vec A n) →
-  subst (Vec A) (sym eq) (subst (Vec A) eq xs) ≡ xs
-unsubstThenSubst refl xs = refl
+physicalSortUnsort : ∀ {A : Set} m (v : Vec A (fineCount m)) →
+  physicalSort m (physicalUnsort m v) ≡ v
+physicalSortUnsort {A} m v =
+  let eq = geometryCountExact m
+      x = subst (Vec A) (sym eq) v
+  in trans
+      (cong (λ z → subst (Vec A) eq (Geo.PhysicalPermutation.sortedVector (suc m) z))
+        (unsubstThenSubst eq (Geo.PhysicalPermutation.unsortedVector (suc m) x)))
+      (trans
+        (cong (subst (Vec A) eq) (Geo.PhysicalPermutation.unsortedRoundTrip (suc m) x))
+        (substThenUnsubst eq v))
 
 module _ {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
@@ -173,32 +100,32 @@ module _ {Matrix Complex : Set} {N : Nat}
   Pair : Set
   Pair = Var.Pair theory oneLink bilateral
 
-  joinFineBonds :
+  joinChartBonds :
     (m : Nat) →
     Vec Pair (pairCount m) →
     Vec Link (spectatorCount m) →
     Vec Link (Codec.originalPositiveBondCount (suc (m + suc m)))
-  joinFineBonds m pairs spectators =
+  joinChartBonds m pairs spectators =
     subst (Vec Link) (codecLength m)
       (Original.appendVec (Original.flattenPairs pairs) spectators)
 
-  splitFineBonds :
+  splitChartBonds :
     (m : Nat) →
     Vec Link (Codec.originalPositiveBondCount (suc (m + suc m))) →
     Torus.Product
       (Vec Pair (pairCount m))
       (Vec Link (spectatorCount m))
-  splitFineBonds m links =
+  splitChartBonds m links =
     Split.splitOriginalPairsSpectators {A = Link}
       {n = pairCount m} {m = spectatorCount m}
       (subst (Vec Link) (sym (codecLength m)) links)
 
-  splitJoinFineBonds :
+  splitJoinChartBonds :
     (m : Nat) →
     ∀ pairs spectators →
-      splitFineBonds m (joinFineBonds m pairs spectators)
+      splitChartBonds m (joinChartBonds m pairs spectators)
         ≡ Torus.pair pairs spectators
-  splitJoinFineBonds m pairs spectators =
+  splitJoinChartBonds m pairs spectators =
     trans
       (cong
         (Split.splitOriginalPairsSpectators {A = Link}
@@ -207,14 +134,14 @@ module _ {Matrix Complex : Set} {N : Nat}
           (Original.appendVec (Original.flattenPairs pairs) spectators)))
       (Split.splitJoinedOriginalExactly pairs spectators)
 
-  joinSplitFineBonds :
+  joinSplitChartBonds :
     (m : Nat) →
     ∀ links →
-      joinFineBonds
-        m (Torus.first (splitFineBonds m links))
-        (Torus.second (splitFineBonds m links))
+      joinChartBonds
+        m (Torus.first (splitChartBonds m links))
+        (Torus.second (splitChartBonds m links))
       ≡ links
-  joinSplitFineBonds m links =
+  joinSplitChartBonds m links =
     trans
       (cong
         (λ xs → subst (Vec Link) (codecLength m) xs)
@@ -222,6 +149,33 @@ module _ {Matrix Complex : Set} {N : Nat}
           {n = pairCount m} {m = spectatorCount m}
           (subst (Vec Link) (sym (codecLength m)) links)))
       (substThenUnsubst (codecLength m) links)
+
+  -- Canonical concatenation is chart order, not native field order.
+  joinFineBonds :
+    (m : Nat) → Vec Pair (pairCount m) → Vec Link (spectatorCount m) →
+    Vec Link (fineCount m)
+  joinFineBonds m pairs spectators =
+    physicalUnsort m (joinChartBonds m pairs spectators)
+
+  splitFineBonds :
+    (m : Nat) → Vec Link (fineCount m) →
+    Torus.Product (Vec Pair (pairCount m)) (Vec Link (spectatorCount m))
+  splitFineBonds m links = splitChartBonds m (physicalSort m links)
+
+  splitJoinFineBonds : (m : Nat) → ∀ pairs spectators →
+    splitFineBonds m (joinFineBonds m pairs spectators) ≡ Torus.pair pairs spectators
+  splitJoinFineBonds m pairs spectators =
+    trans
+      (cong (splitChartBonds m) (physicalSortUnsort m (joinChartBonds m pairs spectators)))
+      (splitJoinChartBonds m pairs spectators)
+
+  joinSplitFineBonds : (m : Nat) → ∀ links →
+    joinFineBonds m (Torus.first (splitFineBonds m links))
+      (Torus.second (splitFineBonds m links)) ≡ links
+  joinSplitFineBonds m links =
+    trans
+      (cong (physicalUnsort m) (joinSplitChartBonds m (physicalSort m links)))
+      (physicalUnsortSort m links)
 
   physicalWeight :
     (m : Nat) →
