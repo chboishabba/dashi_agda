@@ -230,7 +230,7 @@
       "coarse_status": "ORIGINAL_HISTORY_WRITTEN_MAXWELL_ACTION_DONOR"
     }
   ],
-  "priority": "assemble original coarse forward/reverse paths before unrelated fine refinements",
+  "priority": "P0 joint admissible source-image and quantitative whole-system feasibility frontier before P1 fine F8/native acceptance",
   "physical_paid": false,
   "original_history_receiver": {
     "checker": "scripts/check_engineered_gravity_original_history_receiver.py",
@@ -557,6 +557,33 @@
       "status": "SOURCE_WRITTEN_NOT_EXECUTED",
       "normal_slice_resume": true
     },
+    "physical_paid": false
+  },
+  "w24": {
+    "proof": "Docs/proofs/EngineeredGravityJointFeasibilityFrontier20261202.md",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_joint_frontier.py",
+      "blob": "bd2cc9d4f88527327db8a917baf2baef0e3bd340",
+      "sha256": "89a3bac72bc32eac2d12e2e7b99f6a542b8059ee3ed892b95ce2b37fd41d19e7",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_EXACT_FINITE_FRONTIER_AND_SI_ARITHMETIC"
+    },
+    "frontier_scope": "CONDITIONAL_POSITIVE_REDUCED_STATIC_LINEAR_FAMILY_NOT_GLOBAL_NONLINEAR_OR_PHYSICAL",
+    "ordinary_gr": {
+      "scope": "STATIONARY_ISOLATED_COMPLETE_COMPACT_DEC_SOURCE_LINEARIZED_GR",
+      "one_g_distance_m": 1,
+      "energy_lower_J": 3.301386465082261e+27,
+      "equivalent_mass_lower_kg": 36732878354.28435,
+      "point_monopole_mass_kg": 146931513417.1374
+    },
+    "priority": [
+      "P0.1 same-action physical source maps",
+      "P0.2 joint forward/reverse source-image frontier",
+      "P0.3 admissible mechanism gluing and stability",
+      "P0.4 SI scale and work/backreaction budget",
+      "P0.5 feasible witness or scoped obstruction",
+      "P1 numerical/native validation"
+    ],
     "physical_paid": false
   }
 }
