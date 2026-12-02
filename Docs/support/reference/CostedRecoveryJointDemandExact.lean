@@ -124,10 +124,10 @@ variable {X Z T Y : Type*} [DecidableEq T] [DecidableEq Y]
 -- recorded history. The decoder equality is the missing semantic
 -- premise for any proposed MCSP discriminator.
 theorem decoder_fibre_capacity (E : Finset X)
-    (local : X → Z) (transcript : X → T) (required : X → Y)
+    (sideInfo : X → Z) (transcript : X → T) (required : X → Y)
     (decode : Z → T → Y) (z : Z)
-    (side : ∀ x ∈ E, local x = z)
-    (correct : ∀ x ∈ E, decode (local x) (transcript x) = required x) :
+    (side : ∀ x ∈ E, sideInfo x = z)
+    (correct : ∀ x ∈ E, decode (sideInfo x) (transcript x) = required x) :
     (E.image required).card ≤ (E.image transcript).card := by
   have hsub : E.image required ⊆ (E.image transcript).image (decode z) := by
     intro y hy
