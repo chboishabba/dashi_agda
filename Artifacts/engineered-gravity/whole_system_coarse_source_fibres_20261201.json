@@ -124,7 +124,8 @@
       "w32_geometry_first_next": "Invert static exterior and interior geometry, impose DEC, wall traction, actual material and stability.",
       "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
       "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
-      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -139,7 +140,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "EXISTING_DYNAMIC_CONTROLLER_JOINT_WARD",
-      "w32_geometry_first_next": "Actual microscopic scalar and metric vertices and full support; independent neutral receiver."
+      "w32_geometry_first_next": "Actual microscopic scalar and metric vertices and full support; independent neutral receiver.",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
     },
     {
       "lane": "F_EM_GW",
@@ -156,7 +158,8 @@
       "coarse_status": "RETARDED_SOURCE_WRITTEN_MAXWELL_ACTION_DONOR",
       "w32_geometry_first_next": "Reverse DC vs radiative tidal target from actual EM/RMHD source and pump/work ledger.",
       "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
-      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
     },
     {
       "lane": "G_warp_junction",
@@ -174,7 +177,8 @@
       "w32_geometry_first_next": "Kottler inverse plus complete localized finite-thickness moving source, exterior and stability.",
       "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
       "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
-      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
     },
     {
       "lane": "H_lift",
@@ -189,7 +193,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "CONDITIONAL_FOUR_CHANNEL_WARD",
-      "w32_geometry_first_next": "Compare support with neutral free-fall and clock, cavity source cost and independent EM controls."
+      "w32_geometry_first_next": "Compare support with neutral free-fall and clock, cavity source cost and independent EM controls.",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
     },
     {
       "lane": "I_hybrid",
@@ -206,7 +211,8 @@
       "coarse_status": "JOINT_WARD_RECIPROCAL_SCHUR_DONORS",
       "w32_geometry_first_next": "Same-action static/dynamic mean-metric Pareto frontier with complete support and geometry cost.",
       "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
-      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
     },
     {
       "lane": "J_F8",
@@ -257,7 +263,8 @@
       "w32_geometry_first_next": "Actual constrained RMHD source and dynamic mean-metric, boundary, work and receiver.",
       "w33": "Actual initial positive active increment and physical CMC scale, ensemble-sensitive mean source; actual pumped metric unpaid",
       "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
-      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
     }
   ],
   "priority": "P0 geometry-first cross-family reverse and physical energy/source compatibility; fine F8 P1 unless coarse decision requires",
@@ -990,6 +997,52 @@
       "scope": "COMMON_CONFORMAL_TORUS_EH_INITIAL_SMALL_AMPLITUDE",
       "limit_energy_ratio": 0.8666666666666667,
       "physical_admitted": false
+    },
+    "physical_paid": false
+  },
+  "w36": {
+    "proof": "Docs/proofs/EngineeredGravityMixedFluxMassNullFrontier20261202.md",
+    "scope": "LEADING_STATIC_MIXED_FLUX_MASS_NULL_AND_FINITE_SIX_MODE_OPTIMUM_REDUCED_LC",
+    "checks": [
+      {
+        "path": "scripts/check_engineered_gravity_mixed_flux.py",
+        "blob": "4414bb5bbe439c804c95c68f4a701321db5286a5",
+        "sha256": "7aaf4ac061c5cb8a73ff5c1dc7a2a67bfc407cc7254404714964358dc4ed161b",
+        "exit_code": 0
+      },
+      {
+        "path": "scripts/check_engineered_gravity_mixed_flux_optimum.py",
+        "blob": "8ac5e03a2de1f22a038aab3dcca46d563c40f9f7",
+        "sha256": "5124e401bd3259ec1fd7d29cc18f64fad92be8a64d98d2f6f122685384f00c55",
+        "exit_code": 0
+      }
+    ],
+    "mixed": {
+      "ratio_squared": "1495/16208",
+      "leading_rest_quad": 0,
+      "quad_per_magnetic_energy_R2": "64/3103",
+      "full_elastic_coefficients": 40
+    },
+    "optimum": {
+      "scope": "BINARY64_SIX_MODE_PRIMAL_DUAL",
+      "positive": 0.12089476405932738,
+      "negative": -0.19861708893157987,
+      "abs_gain": 9.629825421167073,
+      "magnetic_energy_reverse_J_1g_R1_r2": 3.5459978947741304e+29
+    },
+    "reduced_LC": {
+      "scope": "SIMPLE_PAIR_QUASISTATIC_LOSSLESS_REDUCED_MODEL_NOT_FULL_SOURCE",
+      "period": 6.2832078592775975,
+      "energy_drift": 6.592301574417925e-15,
+      "actual_physical_controller": false
+    },
+    "approximation_guard": {
+      "scope": "ILLUSTRATIVE_DECLARED_SMALL_STRAIN_AND_SELF_GRAVITY_GUARDS",
+      "shear_speed_m_s": 3000,
+      "eta": 0.01,
+      "delta": 0.01,
+      "max_B_energy_J": 60680520803679790000,
+      "max_quad_g": 1.711239617291001e-10
     },
     "physical_paid": false
   }
