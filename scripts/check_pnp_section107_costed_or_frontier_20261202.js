@@ -2,10 +2,28 @@
 // UNKNOWN/NO_VERIFIED_EXIT never promoted to original UNSAT.
 "use strict";
 const ck=(x,m)=>{if(!x)throw Error(m)},seq=n=>Array.from({length:n},(_,i)=>i);
+// Same named suffix coordinates only. Clause subsumption is a sufficient
+// implication certificate, not an equivalence test or arbitrary SAT oracle.
+function residual(F,pins,pay){
+ let a=new Map(pins.map(l=>[Math.abs(l),l]));
+ let out=[];pay(1+pins.length);
+ for(let c of F){pay(1+c.length);if(c.some(l=>a.get(Math.abs(l))===l))continue;
+  let d=[...new Set(c.filter(l=>!a.has(Math.abs(l))))];
+  if(d.some(l=>d.includes(-l)))continue;
+  out.push(d)}
+ return out;
+}
+function weaker(A,B,pay){
+ for(let a of A){let found=false;
+  for(let b of B){pay(1+a.length+b.length+a.length*b.length);
+   if(b.every(l=>a.includes(l))){found=true;break}}
+  if(!found)return false}
+ return true;
+}
 function kernel(M,Two,Gauge,Signed){
  function solve(n,F,cap,options={}){
   ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(cap)&&cap>=0&&F.every(c=>c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n)),"source");
-  let B=new M.Work(cap),front=[[]],active=null,stats={nodes:0,splits:0,empty:0,attempts:0,refusals:0,peak:1,exits:{},charges:{}},width=1+n+F.reduce((s,c)=>s+1+c.length,0);
+  let B=new M.Work(cap),front=[[]],active=null,stats={nodes:0,splits:0,empty:0,attempts:0,refusals:0,peak:1,exits:{},charges:{},dominanceDrops:0,dominanceProbes:0},width=1+n+F.reduce((s,c)=>s+1+c.length,0);
   function pay(k,v=1){B.pay(v);stats.charges[k]=(stats.charges[k]||0)+v}
   function meter(k,budget){
    let a=new M.Work(Math.min(B.left,budget));
@@ -38,7 +56,29 @@ function kernel(M,Two,Gauge,Signed){
     }
     if(pins.length===n){active=null;continue;}
     let j=seq(n).map(i=>i+1).find(i=>!assignment.has(i));
-    pay("split",2+2*pins.length);front.push([...pins,j],[...pins,-j]);stats.splits++;active=null;stats.peak=Math.max(stats.peak,front.length);
+    pay("split",2+2*pins.length);
+    let children=[[...pins,j],[...pins,-j]];
+    if(options.dominance){
+     // Transaction: on budget refusal keep the parent and all old
+     // pending prefixes; commit the filtered frontier only after payment.
+     let depth=pins.length+1,keep=front.filter(p=>p.length!==depth),
+       pool=front.filter(p=>p.length===depth).concat(children),antichain=[];
+     let meter=v=>pay("dominance",v);
+     meter(1+front.length+pool.length);
+     for(let p of pool){
+      let R=residual(F,p,meter),dominated=false,remove=[];
+      for(let i=0;i<antichain.length;i++){
+       stats.dominanceProbes++;
+       if(weaker(antichain[i].R,R,meter)){dominated=true;break}
+       if(weaker(R,antichain[i].R,meter))remove.push(i)
+      }
+      if(dominated)continue;
+      antichain=antichain.filter((_,i)=>!remove.includes(i));antichain.push({p,R})
+     }
+     stats.dominanceDrops+=pool.length-antichain.length;
+     front=keep.concat(antichain.map(z=>z.p))
+    }else front.push(...children);
+    stats.splits++;active=null;stats.peak=Math.max(stats.peak,front.length);
    }
    return result("NO_VERIFIED_EXIT");
   }catch(e){if(!(e instanceof M.Refusal))throw e;if(active!==null)front.push(active);return result("UNKNOWN",{frontier:front})}
@@ -81,5 +121,5 @@ function campaign(K,M){
  }
  return {fixtures,inhabited,witnesses,noExit,zero,lowRefusal,logical,splitNodes,donorExits,pureWork,hybridWork,raceWork,raceChecks,maxRaceRatio};
 }
-module.exports=kernel;module.exports.campaign=campaign;
+module.exports=kernel;module.exports.campaign=campaign;module.exports.residual=residual;module.exports.weaker=weaker;
 if(require.main===module){let M=require("./check_pnp_mixed_source_certificate_20261129.js"),Two=require("./check_pnp_section101_weak_backdoor_20261202.js")(M),G=require("./check_pnp_section103_gauge_autarky_20261202.js")(M,Two),S=require("./check_pnp_section94_weighted_sector_20261202.js");console.log(JSON.stringify(campaign(kernel(M,Two,G,S),M),null,2))}
