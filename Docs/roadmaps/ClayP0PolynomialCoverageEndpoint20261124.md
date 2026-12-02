@@ -1,4 +1,8 @@
 
+## Live Section101 — consumer affine rank and logarithmic weak backdoor progress
+
+[Section101 mathematical derivations and exact endpoint ledger](PNPSection101ConsumerAffineBackdoor20261202.md). Backward demand plus affine trace fibre preserves live correlations without rank cost for dead nonlinear writes. Source-derived logarithmic weak/deletion 2CNF backdoor completeness, robust higher-clock structural obstruction conditional on misses. Four universal contracts remain OPEN.
+
 ## Live Section100 — actual hybrid recovery, terminal rectangles and robust pin-ball failure
 
 [Section100 mathematical proof and endpoint ledger](PNPSection100TerminalRectanglesRobustGain20261202.md). All four old signed resistant controls recovered; zero-pin rejection certificates on dummy sweeps; ordered bounded pin-neighbourhood acceleration and robust higher-clock miss implication. Universal four contracts remain OPEN.
