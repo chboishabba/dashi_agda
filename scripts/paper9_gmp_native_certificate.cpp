@@ -16,7 +16,9 @@
 #include "pi_p0_affine_edge_retry.hpp"
 #include "pi_p0_valuation_trace_dag.hpp"
 #include "pi_p0_stable_prefix_forest.hpp"
-#include "pi_p0_canonical_trace_cache.hpp"
+#include "pi_p0_prefix_checkpoint.hpp"
+#include <fcntl.h>
+#include <unistd.h>
 #include "pi_p0_peeled_corner.hpp"
 
 static void require(bool b, const char* msg) {
@@ -498,28 +500,50 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
 // retaining only canonical subtrees. Raw receipts are candidate files, not
 // independently replayed immutable proof bundles.
 int main(int argc,char** argv){
- const bool sharedMode=argc>=2&&std::string(argv[1])=="--session-forest";
+ const bool resumeMode=argc>=2&&std::string(argv[1])=="--session-forest-resume";
+ const bool sharedMode=resumeMode||(argc>=2&&std::string(argv[1])=="--session-forest");
  const bool forestMode=argc>=2&&std::string(argv[1])=="--session-uncached";
  if(argc<2||(!sharedMode&&!forestMode&&std::string(argv[1])!="--session"))return runCertificate(argc,argv);
  try{
-  require(argc>=5,"usage: --session|--session-uncached|--session-forest NEW_DIRECTORY RETAINED_BYTES depth...");
+  require(argc>=(resumeMode?6:5),"usage: --session|--session-uncached|--session-forest NEW_DIRECTORY RETAINED_BYTES depth...; --session-forest-resume NEW_DIRECTORY RETAINED_BYTES SNAPSHOT|- depth...");
   auto number=[](const std::string& s){
    require(!s.empty()&&s.find_first_not_of("0123456789")==std::string::npos,"invalid unsigned session argument");
    size_t end=0;auto n=std::stoull(s,&end);require(end==s.size(),"invalid session number");return n;
   };
   auto budget=number(argv[3]);require(budget<=std::numeric_limits<size_t>::max(),"budget overflow");
   std::vector<unsigned> depths;
-  for(int i=4;i<argc;++i){auto n=number(argv[i]);require(n<=139999972u,"session cutoff bound");depths.push_back(static_cast<unsigned>(n));}
+  for(int i=resumeMode?5:4;i<argc;++i){auto n=number(argv[i]);require(n<=139999972u,"session cutoff bound");depths.push_back(static_cast<unsigned>(n));}
   auto folder=std::filesystem::path(argv[2]);require(std::filesystem::create_directory(folder),"session needs a new private directory");
   paper9_valuation::TraceDAG session(writeFactor,PrefixDAG::canonical,static_cast<size_t>(budget));
   paper9_valuation::StableForest forest(static_cast<size_t>(budget));
   paper9_valuation::SharedPrefixSession shared(static_cast<size_t>(budget));
+  if(resumeMode&&std::string(argv[4])!="-"){
+   auto start=Clock::now();auto input=std::filesystem::path(argv[4]);
+   require(std::filesystem::is_regular_file(std::filesystem::symlink_status(input)),"snapshot must be a regular file");
+   auto bytes=std::filesystem::file_size(input);require(bytes<=SIZE_MAX,"snapshot length");
+   std::ifstream in(input,std::ios::binary);require(bool(in),"snapshot open");
+   paper9_valuation::PrefixCheckpoint::restore(in,shared.arithmetic,static_cast<size_t>(bytes));
+   std::cout<<"CHECKPOINT_RESTORE cutoff="<<shared.arithmetic.lastN<<" bytes="<<bytes<<" elapsed_ms="<<elapsed(start)<<" authority=exact_replay\n"<<std::flush;
+  }
+  auto syncPath=[](const std::filesystem::path& p,int flags){
+   int fd=::open(p.c_str(),flags|O_CLOEXEC);require(fd>=0,"checkpoint sync open");
+   int ok=::fsync(fd);int closed=::close(fd);require(ok==0&&closed==0,"checkpoint sync");
+  };
   for(size_t i=0;i<depths.size();++i){
    auto stem=folder/("candidate-"+std::to_string(i));
    std::array<std::string,5> a{argv[0],std::to_string(depths[i]),stem.string()+".receipt",stem.string()+".trace",sharedMode?"--compact-trace-stable-forest-peeled":(forestMode?"--compact-trace-uncached-forest-peeled":"--compact-trace-valuation4-dag-peeled")};
    std::array<char*,5> v;for(size_t j=0;j<a.size();++j)v[j]=a[j].data();
    unsigned next=i+1<depths.size()?depths[i+1]/14+2:0;
    if(runCertificate(5,v.data(),(forestMode||sharedMode)?nullptr:&session,next,forestMode?&forest:nullptr,sharedMode?&shared:nullptr))return 1;
+   if(resumeMode&&shared.arithmetic.last.value){
+    auto start=Clock::now();auto tmp=stem.string()+".checkpoint.tmp",final=stem.string()+".checkpoint";
+    {std::ofstream out(tmp,std::ios::binary|std::ios::trunc);require(bool(out),"checkpoint open");
+     paper9_valuation::PrefixCheckpoint::write(out,shared.arithmetic);out.close();require(bool(out),"checkpoint close");}
+    syncPath(tmp,O_RDONLY);require(!std::filesystem::exists(final),"checkpoint destination exists");
+    std::filesystem::rename(tmp,final);syncPath(folder,O_RDONLY|O_DIRECTORY);
+    std::cout<<"CHECKPOINT_SAVED index="<<i<<" cutoff="<<shared.arithmetic.lastN<<" bytes="<<std::filesystem::file_size(final)
+     <<" elapsed_ms="<<elapsed(start)<<" independent_replay=pending\n"<<std::flush;
+   }
    std::cout<<"SESSION_CANDIDATE index="<<i<<" digits="<<depths[i]<<" next_cutoff="<<next
     <<" retained_payload="<<(sharedMode?shared.retained():(forestMode?forest.stableBytes+(forest.last.value?paper9_valuation::StableForest::payload(forest.last):0):session.retainedPayload))<<" independent_replay=pending\n"<<std::flush;
   }
