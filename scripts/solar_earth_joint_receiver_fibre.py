@@ -265,6 +265,14 @@ def passive_history_candidate(chart,observations,material,ports,absorption_duals
         return dict(status=hist['status'],material=hist,physical_admission=False)
     if hist['controller_input']!=0:
         return dict(status='NOT_PASSIVE_HISTORY',material=hist,physical_admission=False)
+    # The existing port replay certifies total sheet work only. A
+    # nonzero total does not identify its distribution over material
+    # cells. Refuse positive multi-cell deposition until cell-resolved
+    # work forms are independently tied to the same field and clock.
+    # Zero total permits only zero nonnegative cell absorption.
+    if n>1 and any(r['absorbed']!=0 for r in hist['rows']):
+        return dict(status='CELL_ABSORPTION_FIBRE_UNPAID',material=hist,
+                    physical_admission=False)
     density=S.Matrix([q(x)/q(v) for x,v in zip(material['pairs'],material['volume'])])
     forms={};audit=[]
     for j,(k,m,dt) in enumerate(zip(keys,chart['dimensions'],chart['durations'])):
@@ -332,6 +340,23 @@ def passive_history_fixture():
     assert net_row(certified_candidate(z,y['candidate'],obs)['row'])[0] is None
     args2=list(args);args2[4]={'one':{}}
     assert passive_history_candidate(*args2,field_return_verified=True)['status']=='ABSORPTION_FIBRE_UNPAID'
-    print('PASS original passive material/port replay, common absorbed-work and return controls',flush=True)
+    # Two cells, all dissipative action in the first, but the supplied
+    # local ledger falsely assigns it to the zero-action second cell.
+    # Matching the total and restoring material stores cannot pay this.
+    from solar_earth_common_source_comparison import exact_port,replay
+    row2=dict(row,atoms=[[[1]],[[0]]])
+    port=exact_port(row2['T'],1,[[1]],row2['Ybelow'],row2['B'])
+    a=replay(port,row2['load'])['sheet_loss'][0]
+    assert a>0
+    step2=dict(transport=[[1,0],[0,1]],thermal_transport=[[1,0],[0,1]],
+               removed=[0,0],target_pairs=[1,1],target_heat=[0,0],
+               cooling=[0,a],natural=[0,0],absorbed=[0,a],deposition_cap=[0,0])
+    mat2=dict(pairs=[1,1],heat=[0,0],total=[1,1],volume=[1,1],
+              ion_energy=[1,1],steps=[step2])
+    x=passive_history_candidate(z,obs,mat2,{'one':row2},
+          {'one':{'lower':[a],'upper':[a]}},{'upper':[1]},[0,0],
+          receipts,'p',field_return_verified=True)
+    assert x['status']=='CELL_ABSORPTION_FIBRE_UNPAID'
+    print('PASS original passive material/port replay, common absorbed-work, cell allocation refusal and return controls',flush=True)
 
 if __name__=='__main__':passive_history_fixture()

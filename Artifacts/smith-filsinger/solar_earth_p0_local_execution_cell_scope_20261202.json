@@ -1,0 +1,247 @@
+{
+  "status": "PARTIAL_LOCAL_EXECUTION_WITH_REPRODUCED_AND_FIXED_CELL_SCOPE_DEFECT",
+  "tested_parent": "5cc62b71925db045fed80dc1e1f511226b78f3bd",
+  "original_tested_head": "cbe9a1db17eb426a957bceebb3f33943318a904a",
+  "previous_receipt": "Artifacts/smith-filsinger/solar_earth_p0_local_execution_followup_20261202.json",
+  "scope": "Overlapping reruns, not additive to previous fixture counts. Actual subprocess execution on local isolated CPU container. Complete copied owners verified with git hash-object. For isolated dependency execution, original source definitions copied verbatim from connector fetches and inserted into separate module namespaces; full dependency import tree unavailable. Joint feasibility gate used selected original sections plus original dependency definitions, not full owner file.",
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "timeout_seconds": 90
+  },
+  "results": [
+    {
+      "owner": "solar_earth_mhd_boundary_work.py",
+      "blob": "a94cdc4615b7e2c14d2257ae4766bd7bd62eabf9",
+      "sha256": "77fe3e365e464ca2590a74f81244f560344f42493ce80d43b575d013310807e8",
+      "mode": "exact direct",
+      "groups": 1,
+      "exit": 0,
+      "stdout": "PASS signed total MHD face work, disjoint matter and EM terms"
+    },
+    {
+      "owner": "solar_earth_event_observation_join.py",
+      "blob": "8bdf50288d96d00bf35616b2eacf6cbaee8055d9",
+      "sha256": "2f36f3a7f120a53bfcbcd3e32ec57266297bec51904b51496f3a4a924450a4ac",
+      "mode": "exact direct --fixture",
+      "groups": 1,
+      "exit": 0,
+      "stdout": "PASS archive format, signed fill, event support and overlap controls"
+    },
+    {
+      "owner": "solar_earth_frozen_receiver_accuracy.py",
+      "blob": "3266f6ce1d2a8568d580c5a5d0a76b41e376a95b",
+      "sha256": "13a513c155f95735b36815c31b4aa6c1a881c178197946cb9f380c8e6d5a7fdf",
+      "mode": "exact direct, no --work",
+      "groups": 1,
+      "exit": 0,
+      "stdout": "",
+      "scope": "standalone arithmetic only"
+    },
+    {
+      "owner": "solar_earth_observation_certificate.py",
+      "blob": "2711cc30c56a950872300ee41bf15706a50f967b",
+      "sha256": "62114f0752524af2d9893b5dcd4bdb9c07a5d250e4010c9d5398ebdc8f132d52",
+      "mode": "exact owner; isolated donor definitions",
+      "groups": 5,
+      "exit": 0,
+      "stdout": [
+        "PASS signed partial covariance certificate, trace and hidden residual controls",
+        "PASS signed flux objective, missing phase, scale residual and direct observation controls",
+        "PASS signed wind exchange, mixed-scale cancellation and missing-moment controls",
+        "PASS signed terminal moments, missing cross moment and current-only dissipation controls",
+        "PASS signed source effort partition, identical terminal observation and unpaid attribution controls"
+      ]
+    },
+    {
+      "owner": "solar_earth_source_history_budget.py",
+      "blob": "2a94d3bd35339964602f291b618b8c0f722549d6",
+      "sha256": "7fb15d34e9a71219a46190870547066cd32a957fe373bda52e064fe119803783",
+      "mode": "exact owner; isolated donor definitions",
+      "groups": 2,
+      "exit": 0,
+      "stdout": [
+        "PASS exact covariance and net history arithmetic controls",
+        "PASS indexed source/material work, paired covariance and missing-clock controls"
+      ]
+    },
+    {
+      "owner": "solar_earth_joint_feasibility_gate.py",
+      "blob": "1423a191a6feefc245993a933384c04f3e1c9dbd",
+      "mode": "selected source sections, all seven original fixture groups; no full import tree",
+      "groups": 7,
+      "exit": 0,
+      "local_excerpt_sha256": "cc26e904e28d746825db7ea0c68211af43d673ea1380e874dfe14fc9042aa9e9",
+      "legacy_excerpt_sha256": "417c5194dbfcb1c28803460714f63e732979351851d97a84845010ed2dbbccff",
+      "legacy_donor_excerpt_sha256": "5ffb64885c329c9ded48be81fc37870f899a40ff12d66bca7ac984bf6f4100a8",
+      "log_sha256": "7fb055a2f35eab23cf85bdf1573e0c8e4dfb84de6b818cb50e0c6291000291b1",
+      "legacy_log_sha256": "f75bc13d74c27b84c4f8a05373a04dfad863266e3b7b02a671cec3b4bfc38543",
+      "stdout": [
+        "PASS joint correlated world, fixed policy, coverage, passive endpoint and target controls",
+        "PASS correlated history gate, paired cancellation, class funding and return controls",
+        "PASS reported signed partition and missing-boundary controls",
+        "PASS direct observed work, storage debit and incomplete clock controls",
+        "PASS natural contrast, missing confounder and reversed association controls",
+        "PASS direct signed terminal history, missing bin and actual clock controls",
+        "PASS whole-system comparison, unknown coverage, passive attainment and source-separation controls"
+      ]
+    },
+    {
+      "owner": "solar_earth_joint_receiver_fibre.py",
+      "original_blob": "46aa25c6723a03a448f68ae37259f42b8c41e228",
+      "original_sha256": "e9a971d89c12cc3635f98ce71e2830f93030d86060064333fb122a246e05e677",
+      "tested_corrected_blob": "aac4807367f5620083ab5049bd1ccc57dbc1563d",
+      "tested_corrected_sha256": "d7e6482b964ba37d62a78614395a5bc4ce682655244032e6dae92f3279e99a89",
+      "mode": "exact original owner then corrected owner; isolated donor definitions",
+      "groups": 3,
+      "exit": 0,
+      "log_sha256": "8ba8d5f56cc33e0ea744400103079927ba61cc7facfffa5f39368d51015793c5",
+      "stdout": [
+        "PASS passive outer, exact joint material target, source replay and history controls",
+        "PASS joint action, trace-negative control and exact outer-certificate fixtures",
+        "PASS original passive material/port replay, common absorbed-work, cell allocation refusal and return controls"
+      ]
+    }
+  ],
+  "donor_scope": {
+    "common_source_comparison": {
+      "blob": "88e1b9866454cd0e58453a49455ac691302d8c1f",
+      "functions": [
+        "clean",
+        "psd",
+        "covariance_work",
+        "exact_port",
+        "replay"
+      ],
+      "first_excerpt_sha256": "f16de0cde59b36b1bda3788cf80a6799ad809345a446c072d4a3bde40cf94dee",
+      "second_excerpt_sha256": "941008e96fd5a34c093332b3c34503b748db2f7e03dbd0df044420d44530ca9b"
+    },
+    "upstream_receiver_weld": {
+      "blob": "c5c10b7c15df8c012d5d0d14b07e37dc201b45f9",
+      "functions": [
+        "h",
+        "zero",
+        "work",
+        "passive",
+        "split",
+        "upstream_exact",
+        "target_sheet_fibre"
+      ],
+      "excerpt_sha256": "ce43f26244d97ac10c2ffcf8608da32a7e519ad0e5f761b4abef9d2c576d484f"
+    },
+    "atmospheric_state_fibre": {
+      "blob": "997e3deee1b767b5cf4ec4601b777ba510333815",
+      "functions": [
+        "q",
+        "bounded_witness"
+      ],
+      "excerpt_sha256": "d302ed0d73bc017e785ca0adc90af33b05632cb86c3db7a58955f0ef544f0904"
+    },
+    "atmospheric_history_fibre": {
+      "blob": "40082ae4a2db5dff1f9cd6ad236734c21b5e0aac",
+      "functions": [
+        "vec",
+        "conservative",
+        "history"
+      ],
+      "excerpt_sha256": "da93c7b9d3a99219bcd3da92651a78d4d0dbc91e2fdb63e6c6445b08c5b53a14"
+    },
+    "endpoint_inverse_fibre": {
+      "blob": "11b66bc53847f2b502e1faffb66620f540c9d45a",
+      "functions": [
+        "zero",
+        "positive",
+        "minimum_cost_fibre"
+      ],
+      "excerpt_sha256": "8855e7ded28072175f2bc0bd0730d5efab4c03a03ecd6cb100c3a98070e044c1"
+    },
+    "planetary_receiver": {
+      "blob": "5f5e8632ea214479e3e7b58e260b2b7b0adb1eb7",
+      "functions": [
+        "exact_receiver"
+      ],
+      "excerpt_sha256": "41a5341cf3a059b9b896916949311e85b8fe29ffbdf9cb3bfdee21dab59d52e5"
+    },
+    "legacy_coarse_joint_budget": {
+      "blob": "c9658c11e5bc178ddf58f82b3f890d8c86b46c0e",
+      "functions": [
+        "source_cycle",
+        "dc_ceiling",
+        "static_receiver"
+      ]
+    },
+    "legacy_whole_system_atlas": {
+      "blob": "5fa42f33f4fbb4e896a0138e716701c3b7b609e6",
+      "functions": [
+        "zero",
+        "closed_ports",
+        "ground_return",
+        "coupled_exciter"
+      ]
+    }
+  },
+  "defect": {
+    "scope": "dimensionless mathematical counterexample, not physical data",
+    "before": {
+      "exit": 1,
+      "status": "CONDITIONAL_PASSIVE_HISTORY",
+      "aggregate_sheet_work": "16/121",
+      "actual_cell_work": [
+        "16/121",
+        "0"
+      ],
+      "declared_cell_work": [
+        "0",
+        "16/121"
+      ],
+      "assertion": "aggregate-only cell allocation was admitted",
+      "log_sha256": "16a10d07f227741582706d74cfa3dedebe4c16d28fb222ecc75e1dd3405bd98b"
+    },
+    "after": {
+      "exit": 0,
+      "status": "CELL_ABSORPTION_FIBRE_UNPAID",
+      "log_sha256": "5a223bb797c863faafeea3aa192b10a9f88aac68ab9ed998c16ffc3c089f5209",
+      "stdout": "PASS cellwise absorption refuses aggregate-only work certificate"
+    },
+    "fix": "Refuse positive multi-cell material absorption when only total sheet work is certified. Retain single-cell and zero total cases. Cell-resolved same-source work forms remain unpaid; no physical admission. Embedded regression executes in original passive_history_fixture."
+  },
+  "archive_attempts": [
+    {
+      "name": "OMNI",
+      "endpoints": 2,
+      "exit": 1,
+      "error": "Temporary failure in name resolution",
+      "log_sha256": "2f4022b7315fb732732dc14237f46f6d78608d765ade2de5fb9e10845148c3b0"
+    },
+    {
+      "name": "IMAGE",
+      "endpoints": 1,
+      "exit": 1,
+      "error": "Temporary failure in name resolution",
+      "log_sha256": "6d526ce4969604d5da14e1de012600dd8fef4ee6db69dae61ef12ed4c3ee8852"
+    }
+  ],
+  "summary": {
+    "owners_exercised": 7,
+    "total_runner_owners": 8,
+    "original_fixture_groups_passing_after_fix": 20,
+    "additional_discriminator_reproduced_then_passed": 1,
+    "full_exact_direct_owners": 3,
+    "complete_owner_files_hash_verified": 6,
+    "full_runner_executed": false,
+    "remaining": [
+      "planetary_history_bounds original fixture",
+      "full import-tree execution",
+      "two frozen historical receiver replays",
+      "raw archive join",
+      "Agda kernel acceptance"
+    ],
+    "physical_admission": false,
+    "physical_net_bounds": null,
+    "ci": false
+  },
+  "decisions": "No claim that a selected excerpt proves full module import acceptance; no fabricated observation or work bound; no new optimization or physical design."
+}
