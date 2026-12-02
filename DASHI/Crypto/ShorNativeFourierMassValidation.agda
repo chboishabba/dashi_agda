@@ -13,3 +13,4 @@ import DASHI.Crypto.ShorNativeOracleMassExact
 import DASHI.Crypto.ShorNativeNormalizationMassAssemblyExact
 import DASHI.Algebra.Quantum.ShorDyadicCyclotomicTowerExact
 import DASHI.Algebra.Quantum.ShorDyadicCharacterGeometryExact
+import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
