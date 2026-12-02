@@ -134,6 +134,26 @@ naturalLessLoss p = Signed.directedSignedWork
   (Port.MidpointTwoPortWorkWindow.naturalOutgoing p +
     Port.MidpointTwoPortWorkWindow.internalLoss p)
 
+-- Consume an independently derived same-window conservation proof.
+terminalNetFromSignedBalance :
+  (p : Port.MidpointTwoPortWorkWindow) →
+  Signed.sameSignedWork
+    (Signed.combinedPorts (Signed.netNaturalPort p) (Signed.netControllerPort p))
+    (Signed.paidLoadAndLoss p) →
+  Signed.sameSignedWork (terminalNet p) (naturalLessLoss p)
+terminalNetFromSignedBalance p balance =
+  Cycle.trans
+    (solve 4
+      (λ l c n h → ((l :+ c) :+ (n :+ h)) := ((l :+ h) :+ (n :+ c)))
+      refl l co no h)
+    (Cycle.trans
+      (Bound.sym (balance))
+      (Cycle.+-zeroRight (ni + ci)))
+  where
+    open Port.MidpointTwoPortWorkWindow p renaming
+      (usefulWork to l; controllerOutgoing to co; naturalOutgoing to no;
+       internalLoss to h; naturalIncident to ni; controllerIncident to ci)
+
 -- Same port theorem, including reversed flow: load - controller net
 -- = natural net - heat. No independent global ledger assumed.
 terminalNetIsNaturalLessLoss :
@@ -142,17 +162,8 @@ terminalNetIsNaturalLessLoss :
     Port.MidpointTwoPortWorkWindow.finalStored p →
   Signed.sameSignedWork (terminalNet p) (naturalLessLoss p)
 terminalNetIsNaturalLessLoss p restored =
-  Cycle.trans
-    (solve 4
-      (λ l c n h → ((l :+ c) :+ (n :+ h)) := ((l :+ h) :+ (n :+ c)))
-      refl l co no h)
-    (Cycle.trans
-      (Bound.sym (Signed.originalTwoPortSignedWorkConservation p restored))
-      (Cycle.+-zeroRight (ni + ci)))
-  where
-    open Port.MidpointTwoPortWorkWindow p renaming
-      (usefulWork to l; controllerOutgoing to co; naturalOutgoing to no;
-       internalLoss to h; naturalIncident to ni; controllerIncident to ci)
+  terminalNetFromSignedBalance p
+    (Signed.originalTwoPortSignedWorkConservation p restored)
 
 -- A selected original port uses the same historical provenance and same
 -- port restoration proof. This is not a second source admission.
@@ -314,3 +325,32 @@ robustFixedPolicyPartitionSuffices :
 robustFixedPolicyPartitionSuffices active passive t ar pr evidence w p =
   partitionSufficesForAdvantageTarget (active w) (passive w p) t
     (ar w) (pr w p) (evidence w p)
+
+-- Direct indexed finite-volume route: consume the actual mesh
+-- cancellation proof, not the duplicate completeBoundaryBalance field.
+import DASHI.Physics.Motors.SmithFilsingerIndexedFaceSourceWeldExact as Indexed
+
+indexedTerminalNetIsNaturalLessLoss :
+  (b : Weld.SelectedBoundary) (f : Weld.FormalFieldToPort b) →
+  Indexed.SameOriginalIndexedFaceAdmission b f →
+  Port.MidpointTwoPortWorkWindow.initialStored
+    (Weld.FormalFieldToPort.portWindow f) ≡
+    Port.MidpointTwoPortWorkWindow.finalStored
+      (Weld.FormalFieldToPort.portWindow f) →
+  Signed.sameSignedWork (terminalNet (Weld.FormalFieldToPort.portWindow f))
+    (naturalLessLoss (Weld.FormalFieldToPort.portWindow f))
+indexedTerminalNetIsNaturalLessLoss b f mesh restored =
+  terminalNetFromSignedBalance p
+    (Signed.signedRawPortBalance ni ci no co i z l h restored
+      (Cycle.trans (Indexed.indexedFaceClosesSelectedOriginalPort b f mesh)
+        (solve 5
+          (λ no co l h z →
+            ((no :+ co) :+ (l :+ (h :+ z)))
+              := (l :+ (h :+ (no :+ (co :+ z)))))
+          refl no co l h z)))
+  where
+    p = Weld.FormalFieldToPort.portWindow f
+    open Port.MidpointTwoPortWorkWindow p renaming
+      (naturalIncident to ni; controllerIncident to ci;
+       naturalOutgoing to no; controllerOutgoing to co;
+       initialStored to i; finalStored to z; usefulWork to l; internalLoss to h)
