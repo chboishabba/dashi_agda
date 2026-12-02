@@ -305,7 +305,7 @@
     "expected_ground_timestamps_per_station": 810,
     "source_owner": "scripts/solar_earth_event_observation_join.py",
     "acceptance_runner": "scripts/run_solar_maxcut_local.sh",
-    "acceptance_state": "NOT_RUN",
+    "acceptance_state": "PARTIAL_LOCAL_EXECUTION_15_FIXTURE_GROUPS_PASS_FULL_RUNNER_NOT_EXECUTED",
     "event_equivalent_target_work_J": {
       "1": "8100",
       "1000": "8100000",
@@ -316,5 +316,286 @@
     "actual_physical_useful_upper_J": null,
     "actual_physical_net_lower_J": null,
     "physical_admission": false
+  },
+  "local_p0_execution_20261202": {
+    "status": "PARTIAL_LOCAL_EXECUTION_PASS",
+    "tested_head": "cbe9a1db17eb426a957bceebb3f33943318a904a",
+    "environment": {
+      "python": "3.13.5",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "numpy": "2.3.5",
+      "scipy": "1.17.0",
+      "sympy": "1.14.0",
+      "mpmath": "1.3.0",
+      "agda_available": false,
+      "ci": false,
+      "timeout_per_stage_s": 90
+    },
+    "transport": "GitHub connector returned source text; direct raw GitHub network failed DNS in container. Five complete source files manually transferred and Git blob hashes verified. Observation and source-history runs used only verbatim arithmetic dependency definitions from original owners; full dependency import tree not loaded. Gate and receiver focused slices transferred from original sources; per-definition FNV-1a 32-bit and character length checked against connector text. No full runner execution claimed.",
+    "complete_file_default_entry_points": [
+      {
+        "path": "scripts/solar_earth_mhd_boundary_work.py",
+        "blob": "a94cdc4615b7e2c14d2257ae4766bd7bd62eabf9",
+        "args": [],
+        "exit": 0,
+        "fixture_groups": 1,
+        "stdout": [
+          "PASS signed total MHD face work, disjoint matter and EM terms"
+        ],
+        "scope": "complete file, original imports"
+      },
+      {
+        "path": "scripts/solar_earth_event_observation_join.py",
+        "blob": "8bdf50288d96d00bf35616b2eacf6cbaee8055d9",
+        "args": [
+          "--fixture"
+        ],
+        "exit": 0,
+        "fixture_groups": 1,
+        "stdout": [
+          "PASS archive format, signed fill, event support and overlap controls"
+        ],
+        "scope": "complete file, original imports; no real radar input"
+      },
+      {
+        "path": "scripts/solar_earth_frozen_receiver_accuracy.py",
+        "blob": "3266f6ce1d2a8568d580c5a5d0a76b41e376a95b",
+        "args": [],
+        "exit": 0,
+        "fixture_groups": 1,
+        "stdout": [],
+        "scope": "default fixture only; no --work or original historical frozen-model replay"
+      },
+      {
+        "path": "scripts/solar_earth_observation_certificate.py",
+        "blob": "2711cc30c56a950872300ee41bf15706a50f967b",
+        "args": [],
+        "exit": 0,
+        "fixture_groups": 5,
+        "stdout": [
+          "PASS signed partial covariance certificate, trace and hidden residual controls",
+          "PASS signed flux objective, missing phase, scale residual and direct observation controls",
+          "PASS signed wind exchange, mixed-scale cancellation and missing-moment controls",
+          "PASS signed terminal moments, missing cross moment and current-only dissipation controls",
+          "PASS signed source effort partition, identical terminal observation and unpaid attribution controls"
+        ],
+        "scope": "complete exact owner with verbatim clean, psd, covariance_work, zero dependency slices; not full dependency tree"
+      },
+      {
+        "path": "scripts/solar_earth_source_history_budget.py",
+        "blob": "2a94d3bd35339964602f291b618b8c0f722549d6",
+        "args": [],
+        "exit": 0,
+        "fixture_groups": 2,
+        "stdout": [
+          "PASS exact covariance and net history arithmetic controls",
+          "PASS indexed source/material work, paired covariance and missing-clock controls"
+        ],
+        "scope": "complete exact owner with exact observation owner and original arithmetic slices"
+      }
+    ],
+    "focused_dependency_slice_runs": [
+      {
+        "path": "scripts/solar_earth_joint_feasibility_gate.py",
+        "blob": "1423a191a6feefc245993a933384c04f3e1c9dbd",
+        "exit": 0,
+        "fixture_groups": 4,
+        "stdout": [
+          "PASS correlated history gate, paired cancellation, class funding and return controls",
+          "PASS direct observed work, storage debit and incomplete clock controls",
+          "PASS natural contrast, missing confounder and reversed association controls",
+          "PASS direct signed terminal history, missing bin and actual clock controls"
+        ],
+        "scope": "original selected definitions and fixture functions only; legacy fixture, standalone joint_uncertainty_fixture and partition_fixture not executed"
+      },
+      {
+        "path": "scripts/solar_earth_joint_receiver_fibre.py",
+        "blob": "46aa25c6723a03a448f68ae37259f42b8c41e228",
+        "exit": 0,
+        "fixture_groups": 1,
+        "stdout": [
+          "PASS joint action, trace-negative control and exact outer-certificate fixtures"
+        ],
+        "scope": "joint_target_fixture and verbatim upstream feedback/passivity arithmetic; original material and passive-history fixtures not executed"
+      }
+    ],
+    "source_slice_checks": {
+      "method": "FNV-1a 32-bit over function source characters and exact character length, excluding trailing whitespace; not a cryptographic file verification",
+      "all_matched": true,
+      "original_common_source_blob": "88e1b9866454cd0e58453a49455ac691302d8c1f",
+      "common_source": {
+        "clean": [
+          "49b5ec4d",
+          48
+        ],
+        "psd": [
+          "7b721da7",
+          83
+        ],
+        "covariance_work": [
+          "0173b3b4",
+          174
+        ]
+      },
+      "original_upstream_blob": "c5c10b7c15df8c012d5d0d14b07e37dc201b45f9",
+      "upstream": {
+        "h": [
+          "ad92c22f",
+          25
+        ],
+        "zero": [
+          "9bdd2d08",
+          103
+        ],
+        "passive": [
+          "e98a8d73",
+          61
+        ],
+        "split": [
+          "e988ce51",
+          240
+        ],
+        "target_sheet_fibre": [
+          "9c94c8fd",
+          979
+        ]
+      },
+      "original_state_fibre_blob": "997e3deee1b767b5cf4ec4601b777ba510333815",
+      "state_fibre": {
+        "q": [
+          "99ed9328",
+          102
+        ]
+      },
+      "gate": {
+        "q": [
+          "ebb33236",
+          102
+        ],
+        "interval": [
+          "e2081496",
+          204
+        ],
+        "net_row": [
+          "b9551f61",
+          761
+        ],
+        "maximum_bound": [
+          "cb4ca7ac",
+          469
+        ],
+        "compare": [
+          "4cfaf20b",
+          1891
+        ],
+        "joint_uncertainty": [
+          "2886fdfe",
+          4738
+        ],
+        "absolute_target": [
+          "c0987d0d",
+          861
+        ],
+        "exact_work": [
+          "a83b1f03",
+          153
+        ],
+        "certified_candidate": [
+          "68a8e0df",
+          1590
+        ],
+        "whole_class_funding_outer": [
+          "189c62f3",
+          1348
+        ],
+        "correlated_history_gate": [
+          "41976db5",
+          5597
+        ],
+        "correlated_gate_fixture": [
+          "6401fd49",
+          2346
+        ],
+        "observed_load_work": [
+          "03ca5f0f",
+          2665
+        ],
+        "observed_load_fixture": [
+          "7d3e09a9",
+          886
+        ],
+        "natural_state_contrast": [
+          "83823979",
+          1236
+        ],
+        "natural_state_contrast_fixture": [
+          "07acd6b6",
+          794
+        ],
+        "observed_terminal_history": [
+          "aeb24650",
+          2668
+        ],
+        "observed_terminal_history_fixture": [
+          "33117cd1",
+          1374
+        ]
+      },
+      "receiver": {
+        "effective_source": [
+          "d389718f",
+          679
+        ],
+        "outer_target": [
+          "1b5342b3",
+          1096
+        ],
+        "passive_action_certificate": [
+          "62e7dbac",
+          2017
+        ],
+        "target_action_audit": [
+          "1a126b83",
+          999
+        ],
+        "quadratic_outer_certificate": [
+          "0bc8e7f7",
+          1290
+        ],
+        "joint_target_fixture": [
+          "fee9d0a8",
+          1991
+        ]
+      }
+    },
+    "totals": {
+      "fixture_groups_passed": 15,
+      "fixture_groups_failed": 0,
+      "complete_source_file_entrypoints_executed": 5,
+      "full_original_import_tree_entrypoints": 3,
+      "dependency_slice_entrypoints": 2,
+      "focused_partial_owners": 2,
+      "unexecuted_owner": "scripts/solar_earth_planetary_history_bounds.py"
+    },
+    "archive_attempts": [
+      {
+        "product": "omni",
+        "exit": 1,
+        "attempts": 2,
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      },
+      {
+        "product": "image",
+        "exit": 1,
+        "attempts": 1,
+        "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      }
+    ],
+    "raw_archive_replay": false,
+    "full_runner_pass": false,
+    "kernel_acceptance": false,
+    "physical_admission": false,
+    "physical_net_lower_J": null,
+    "physical_useful_upper_J": null
   }
 }
