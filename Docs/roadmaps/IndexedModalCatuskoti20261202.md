@@ -101,3 +101,24 @@ P1 items 2–3 have typed finite exemplars now, not deployed interfaces.
 Remaining: kernel and aggregate admission; live hyperfabric enumeration
 and source admission; general candidate discovery/cost; actual dialogic and
 native SLR/ITIR/learner runtime integration.
+
+## Third cut — actual typed carrier and native receiver
+
+- ModalHyperfabricConsumerExact consumes TypedHyperfabric vertex stalks,
+  original restriction, claim-indexed projection and bidirectional declared
+  incidence/accessibility alignment. A supplied incident enumeration produces
+  the existing sound/complete sample. Mask descent uses the canonical
+  FactorizedRefinement/ConsumerDescentMinimalObserverExact owner.
+- Paper section and explicit attribution ledger:
+  Docs/papers/drafts/IndexedModalCatuskotiAttributionDraft.md.
+  Preserve JMD North Star/geometry prompt vs DASHI formal owners vs original
+  literature; source signposting and co-authorship are separate.
+- Native SLR receiver: https://github.com/chboishabba/slr/pull/81,
+  0fd38606dfe893d6154d2468e05cf91178bc0fae. Uses canonical EvidenceObservation
+  and fixed snapshot/context scope. Returns candidate witness IDs or missing
+  declared contexts; no global necessity or promotion. No new Python or
+  dependencies. Rust test source written, execution pending.
+- Remaining: kernel verification and aggregate admission; actual world
+  producer for qualified complete valuations and domain receipt verification;
+  native residual planner/ITIR invocation and unified learner auxiliary
+  consumer. No live data or training run claimed.
