@@ -12,6 +12,15 @@ const fixtures={
 };
 const receipt={schema:"hf-blaze-integration-v1",upstream:m.source_blob,rows:[],missing:[]};
 let serial=0;
+// Detect recurrence in the actual lowered CFG, not the fixture name.
+// Kahn elimination is independent of runtime execution and bounds.
+function hasCycle(g){
+ const edges=g.rows.map(r=>r.op==="halt"?[]:r.op==="branchZero"?[r.yes.target,r.no.target]:[r.yes.target]);
+ const degree=edges.map(()=>0);for(const es of edges)for(const v of es)degree[v]++;
+ const queue=[];degree.forEach((d,i)=>{if(!d)queue.push(i)});
+ for(let i=0;i<queue.length;i++)for(const v of edges[queue[i]])if(--degree[v]===0)queue.push(v);
+ return queue.length!==edges.length;
+}
 function call(...args){
  const r=cp.spawnSync(hf,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
  fs.writeFileSync(path.join(out,"cmd-"+serial+++".json"),JSON.stringify({args,status:r.status,signal:r.signal,stdout:r.stdout,stderr:r.stderr,error:r.error?.message},null,2)+"\n");
@@ -30,6 +39,8 @@ for(const entry of m.records){
  receipt.rows.push(row);
  try{
   const g=L.lower(fs.readFileSync(path.join(dir,"body.txt"),"utf8"),fs.readFileSync(path.join(dir,"types.txt"),"utf8"));
+  if(name==="hf_branch")assert(g.rows.some(r=>r.op==="branchZero"),"actual branch absent");
+  if(name==="hf_loop")assert(hasCycle(g),"actual recurrent CFG absent");
   fs.writeFileSync(path.join(out,entry.id+"-cfg.json"),JSON.stringify(g,null,2)+"\n");
   for(let i=0;i<spec.inputs.length;i++){
    const input=spec.inputs[i],stem=path.join(out,entry.id+"-"+i),want=spec.want(input),js=C.evaluate(g,input,1000);
@@ -39,6 +50,7 @@ for(const entry of m.records){
    const end=call("resume","cfg",stem+".ck","1000");assert.equal(end.status,"halted");assert.equal(end.registers[0],want);
    for(const k of Object.keys(js))assert.deepEqual(end[k],js[k],k);
    assert.equal(call("verify","cfg",stem+".ck").microclock,end.microclock);
+   if(name==="hf_branch"||name==="hf_loop")assert(end.microclock>0,"no FRACTRAN transitions exercised");
    assert.equal(call("point","cfg",stem+".ck",String(end.microclock)).pc,end.pc);
    if(entry.projection==="graph"){
     const pure=JSON.parse(fs.readFileSync(path.join(dir,"graph.json"),"utf8"));assert.equal(F.evaluate(pure,input).value,want);
@@ -47,6 +59,7 @@ for(const entry of m.records){
    }
    row.checks.push({input,want,source_steps:end.source_steps,microclock:end.microclock,segments:end.segments});
   }
+  if(name==="hf_loop")assert(row.checks.slice(1).every(c=>c.source_steps>row.checks[0].source_steps),"nonzero inputs did not traverse additional loop steps");
   row.status="passed";
  }catch(e){row.status="refused_or_failed";row.reason=String(e)}
 }
