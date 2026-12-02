@@ -203,3 +203,66 @@ module VerifiedMonic (ps : Poly) where
         trans (loopConservation (suc (length r)) D.p [] (trim r) d' h x)
           (trans (cong (_⊕ eval x (trim r)) (RP.*-zeroʳ (eval x D.p)))
             (trans (RP.+-identityˡ (eval x (trim r))) (evalTrim x r)))
+
+
+-- The exact quotient consumer retains the conservation identity even
+-- for the actual trimmed input modulus. No hypothesis of a successful
+-- cyclotomic build is silently converted into a totality theorem.
+divideConservation : ∀ p r d → divide p r ≡ just d →
+  ∀ x → eval x p ⊗ eval x (Division.quotient d) ⊕
+    eval x (Division.remainder d) ≡ eval x r
+divideConservation p r d h x with trim p in hp
+... | [] = ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just d → ⊥
+    impossible ()
+... | a ∷ as with RP._≟_ a 1ℚ
+...   | no _ = ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just d → ⊥
+    impossible ()
+...   | yes _ =
+  trans (cong (λ t → t ⊗ eval x (Division.quotient d) ⊕
+    eval x (Division.remainder d))
+    (trans (sym (evalTrim x p)) (cong (eval x) hp)))
+    (trans (loopConservation (suc (length r)) (a ∷ as) [] (trim r) d h x)
+      (trans (cong (_⊕ eval x (trim r)) (RP.*-zeroʳ (eval x (a ∷ as))))
+        (trans (RP.+-identityˡ (eval x (trim r))) (evalTrim x r))))
+
+exactQuotientEval : ∀ p r q → exactQuotient p r ≡ just q →
+  ∀ x → eval x p ⊗ eval x q ≡ eval x r
+exactQuotientEval p r q h x with divide p r in hd
+... | nothing = ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just q → ⊥
+    impossible ()
+... | just (division v []) with h
+...   | refl = trans (sym (RP.+-identityʳ (eval x p ⊗ eval x v)))
+      (divideConservation p r (division v []) hd x)
+exactQuotientEval p r q h x | just (division v (a ∷ as)) =
+  ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just q → ⊥
+    impossible ()
+
+factorProduct : Nat → Table → ℚ → ℚ
+factorProduct n [] x = 1ℚ
+factorProduct n ((d , phi) ∷ ds) x with divides d n
+... | false = factorProduct n ds x
+... | true = eval x phi ⊗ factorProduct n ds x
+
+properDivisorConservation : ∀ n ds p q →
+  removeProperDivisors n ds p ≡ just q →
+  ∀ x → factorProduct n ds x ⊗ eval x q ≡ eval x p
+properDivisorConservation n [] p .p refl x = RP.*-identityˡ (eval x p)
+properDivisorConservation n ((d , phi) ∷ ds) p q h x with divides d n
+... | false = properDivisorConservation n ds p q h x
+... | true with exactQuotient phi p in he
+...   | nothing = ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just q → ⊥
+    impossible ()
+...   | just v =
+  trans (RP.*-assoc (eval x phi) (factorProduct n ds x) (eval x q))
+    (trans (cong (eval x phi ⊗_) (properDivisorConservation n ds v q h x))
+      (exactQuotientEval phi p v he x))
