@@ -168,3 +168,86 @@ def signed_flux_fixture():
         assert full==(coarse.T*D*coarse)[0]+sum((v.T*D*v)[0] for v in residuals)/2
     print('PASS signed flux objective, missing phase, scale residual and direct observation controls',flush=True)
 if __name__=='__main__':signed_flux_fixture()
+
+# Observed neutral-frame exchange, and signed multiscale decomposition.
+# Retrospective arithmetic on specified field/flow values, not a source
+# prediction, a control model, or a proof of available terminal work.
+def neutral_frame_work(E,J,u,B):
+    """Nonrelativistic neutral-frame E'=E+u cross B. For the declared
+    current J, J.E = J.E' + u.(J cross B). The latter is signed work on
+    neutral motion in the ionospheric energy-exchange convention.
+    J.E' equals frictional heat only with the relevant constitutive
+    balance (no unresolved inertia, pressure or other work).
+    """
+    E,J,u,B=map(S.Matrix,(E,J,u,B))
+    if any(v.shape!=(3,1) or any(x.is_Rational is not True for x in v)
+           for v in (E,J,u,B)):
+        raise ValueError('exact real vector chart')
+    em=J.dot(E);relative=J.dot(E+u.cross(B))
+    mechanical=u.dot(J.cross(B))
+    assert em==relative+mechanical
+    return dict(em_transfer=em,neutral_frame_work=relative,
+                mechanical_work=mechanical,physical_admission=False)
+
+def multiscale_flux_forms(normal,mu):
+    """Real instantaneous carrier (E_large,E_residual,B_large,B_residual),
+    each a 3-vector in common physical units. All four signed products
+    retained. No orthogonality assumption; filters are not automatically
+    orthogonal projections. An exact split on common support is required.
+    """
+    D=normal_flux_form(normal,mu);K=D[:3,3:]
+    forms={}
+    for name,i,j in (('large_large',0,6),('large_residual',0,9),
+                     ('residual_large',3,6),('residual_residual',3,9)):
+        M=S.zeros(12);M[i:i+3,j:j+3]=K;M[j:j+3,i:i+3]=K.T
+        forms[name]=M
+    L=S.zeros(6,12);I=S.eye(3)
+    L[:3,:3]=I;L[:3,3:6]=I;L[3:,6:9]=I;L[3:,9:12]=I
+    total=L.T*D*L
+    assert total==sum(forms.values(),S.zeros(12))
+    # The published E-only split uses the SAME total perturbation B
+    # for both E components. It retains cross terms automatically.
+    return dict(total=total,terms=forms,
+                large_E=forms['large_large']+forms['large_residual'],
+                residual_E=forms['residual_large']+forms['residual_residual'])
+
+def multiscale_inward_bounds(normal,mu,observations,duals):
+    """Certificate on one co-indexed covariance and actual observation
+    support. Bounds are for signed inward mean flux, not integrated
+    work, a spatial extrapolation, or a receiver capacity. Missing
+    certificate stays unknown. No summing separately sampled extrema.
+    """
+    f=multiscale_flux_forms(normal,mu)
+    forms=dict(total=f['total'],large_E=f['large_E'],
+               residual_E=f['residual_E'],**f['terms'])
+    if set(duals)-set(forms):raise ValueError('unknown flux objective')
+    result={}
+    for name,D in forms.items():
+        c=duals.get(name,{})
+        if set(c)-{'lower','upper'}:raise ValueError('unknown dual side')
+        lo=certificate(-D,observations,c['lower'],'lower')['bound'] if 'lower' in c else None
+        hi=certificate(-D,observations,c['upper'],'upper')['bound'] if 'upper' in c else None
+        if lo is not None and hi is not None and lo>hi:raise ValueError('inconsistent bounds')
+        result[name]=(lo,hi)
+    return dict(bounds=result,physical_admission=False,useful_work_bound=None)
+
+def partition_geometry_fixture():
+    # Neutral wind supplies heat even with zero laboratory EM transfer.
+    x=neutral_frame_work([0,0,0],[1,0,0],[0,1,0],[0,0,1])
+    assert x['em_transfer']==0 and x['neutral_frame_work']==1 and x['mechanical_work']==-1
+    x=neutral_frame_work([2,0,0],[1,0,0],[0,-1,0],[0,0,1])
+    assert x['em_transfer']==2 and x['neutral_frame_work']==1 and x['mechanical_work']==1
+    # Mixed terms cannot be dropped with arbitrary field splits.
+    f=multiscale_flux_forms([0,0,1],1)
+    x=S.Matrix([1,0,0, -1,0,0, 0,1,0, 0,1,0]);C=x*x.T
+    assert witness(f['total'],[],C)==0
+    assert witness(f['large_E'],[],C)==2
+    assert witness(f['residual_E'],[],C)==-2
+    assert witness(f['terms']['large_residual'],[],C)==1
+    M=f['total'];obs=[(M,0,0)]
+    z=multiscale_inward_bounds([0,0,1],1,obs,{'total':{'lower':[-1],'upper':[-1]}})
+    assert z['bounds']['total']==(0,0)
+    assert z['bounds']['large_E']==(None,None)
+    print('PASS signed wind exchange, mixed-scale cancellation and missing-moment controls',flush=True)
+
+if __name__=='__main__':partition_geometry_fixture()

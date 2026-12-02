@@ -423,5 +423,72 @@
     ],
     "physical_admission": false,
     "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
+  },
+  "neutral_wind_multiscale_partition": {
+    "status": "REPORTED_CLIMATOLOGY_AND_SIGNED_MULTISCALE_OBSERVATIONS",
+    "studies": [
+      {
+        "authors": "Zhan et al.",
+        "doi": "10.1029/2021JA029719",
+        "published": "2021-11-14",
+        "observation_years": [
+          2010,
+          2019
+        ],
+        "support": "PFISR 90–130 km, evening sector moderate geomagnetic activity, all solar activity levels; Fig. 2 / section 3",
+        "unit": "mW/m^2",
+        "reported_enhancements": {
+          "summer": {
+            "stationary_neutral_proxy": "2.18",
+            "joule": "1.98",
+            "em": "1.85"
+          },
+          "fall": {
+            "stationary_neutral_proxy": "3.86",
+            "joule": "3.27",
+            "em": "3.40"
+          },
+          "spring": {
+            "stationary_neutral_proxy": "4.45",
+            "joule": "3.87",
+            "em": "4.21"
+          },
+          "winter": {
+            "stationary_neutral_proxy": "4.97",
+            "joule": "4.28",
+            "em": "4.45"
+          }
+        },
+        "winter_summer_em_ratio": "89/37",
+        "scope": "Separate climatological median enhancements; do not subtract peaks to infer mechanical work, integrate over a clock or infer confidence bounds. Conductivity uses radar and NRLMSISE-00; Bayesian velocities assume spatial uniformity. 130–150 km additional 27–38% conductance (not heat fraction). Quiet conditions can show negative mechanical energy transfer, with neutral kinetic work contributing to heating. No terminal measurement.",
+        "processed_doi": "10.5281/zenodo.3885547",
+        "raw_archive": "https://isr.sri.com/madrigal",
+        "retrieval": "DOI and Zenodo record inaccessible; publication data statement verified"
+      },
+      {
+        "authors": "Zhan et al.",
+        "doi": "10.1029/2021JA029371",
+        "scope": "Fall 2015, active conditions neutral winds can reduce heating by 25% or more relative to stationary-neutral proxy; not universal uncertainty correction.",
+        "processed_doi": "10.5281/zenodo.4627540",
+        "retrieval": "Zenodo record inaccessible"
+      },
+      {
+        "authors": "Billett et al.",
+        "doi": "10.1029/2023GL103733",
+        "year": 2023,
+        "scope": "Three Swarm/SuperDARN/AMPERE conjunctions, residual electric field multiplied by total perturbation magnetic field; small/mesoscale contribution up to about half in studied events. Opposing signed terms during about 40 s make total closer to zero. Storm-case static and residual each reach approximately 70 mW/m², not guaranteed simultaneous peaks. No universal scale correction or complete loaded boundary. Arbitrary filter not orthogonal projection.",
+        "data_sources": [
+          "https://swarm-diss.eo.esa.int",
+          "https://superdarn.ca/data-products",
+          "http://ampere.jhuapl.edu/"
+        ]
+      }
+    ],
+    "terminal_work_bounds": [
+      null,
+      null
+    ],
+    "physical_admission": false,
+    "raw_replay": false
   }
 }

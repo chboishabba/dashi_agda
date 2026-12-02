@@ -6,7 +6,7 @@ module DASHI.Physics.Motors.SmithFilsingerPlanetaryInternalFaceWorkExact where
 -- Finite identity only; field equations and measurement separate.
 
 open import Agda.Builtin.Equality using (_≡_)
-open import Data.Rational.Base using (ℚ; _+_; _-_)
+open import Data.Rational.Base using (ℚ; _+_; _-_; _*_)
 import Data.Rational.Tactic.RingSolver as Ring
 
 internalWaveCancellation :
@@ -38,3 +38,19 @@ signedReadoutError :
   (net + netError) - (partition + partitionError)
     ≡ (net - partition) + (netError - partitionError)
 signedReadoutError n p e f = Ring.solve-∀ n p e f
+
+-- Moving neutral frame scalar triple product (one cyclic component).
+-- The other components follow by cyclic permutation. In the stated
+-- nonrelativistic chart J.E = J.(E+u cross B) + u.(J cross B).
+-- Constitutive conversion of relative work to heat is separate.
+neutralFrameWorkComponent :
+  (j e u b v c : ℚ) →
+  j * e ≡ j * (e + (u * b - v * c)) + (v * (j * c) - u * (j * b))
+neutralFrameWorkComponent j e u b v c = Ring.solve-∀ j e u b v c
+
+-- Arbitrary (not necessarily orthogonal) large/residual split.
+-- Both cross terms remain until a same-measure proof cancels them.
+mixedScaleWork :
+  (e f b c : ℚ) →
+  (e + f) * (b + c) ≡ (e * b + e * c) + (f * b + f * c)
+mixedScaleWork e f b c = Ring.solve-∀ e f b c
