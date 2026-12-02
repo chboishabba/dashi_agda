@@ -97,8 +97,8 @@ int main(int argc,char** argv){try{
  const char* dir=std::getenv("PAPER9_GPU_SHADER_DIR");need(dir&&*dir);
  const char* index=std::getenv("PAPER9_GPU_DEVICE");need(index);
  unsigned groups=1;
- if(const char* raw=std::getenv("PAPER9_GPU_NTT_GROUPS"))groups=gpuNumber(raw,4);
- need(groups>=1&&(ntt||groups==1));
+ if(ntt)if(const char* raw=std::getenv("PAPER9_GPU_NTT_GROUPS"))groups=gpuNumber(raw,4);
+ need(groups>=1);
  Host h(gpuNumber(index,UINT32_MAX),groups);
  std::string prefix=std::string(dir)+"/";
  auto path=[&](const char* name){return prefix+name+".spv";};

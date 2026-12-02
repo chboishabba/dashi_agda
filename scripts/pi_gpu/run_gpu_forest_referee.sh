@@ -31,7 +31,7 @@ fi
 # Separate checkpointed jobs: saved summaries always reopen and replay
 # the immutable proof members before skipping a job.
 fingerprint=$( (
- printf '%s\n' "gpu-forest-v3 cutoff=2048 words=4096 device=$PAPER9_GPU_DEVICE engine=$engine" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}"
+ printf '%s\n' "gpu-forest-v3 cutoff=2048 words=4096 device=$PAPER9_GPU_DEVICE engine=$engine" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}"
  cat /proc/sys/kernel/random/boot_id
  sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py ../paper9_native_replay.cpp run_gpu_forest_referee.sh | awk '{print $1}'
  if [[ "$engine" == native ]]; then sha256sum "$work/replay" | awk '{print $1}'; fi
@@ -95,5 +95,7 @@ PY
 
 if [[ ${PAPER9_GPU_CHECKPOINT_REFEREE:-0} == 1 ]]; then
   # Each producer invocation has its own 90s bound in the bundle adapter.
-  python3 check_pi_gpu_forest_checkpoint.py "$work/gpu" "$work/gmp" "${root}.checkpoint-referee" --mode "${PAPER9_GPU_CHECKPOINT_MODE:-gpu_ntt_forest}"
+  replay_args=()
+  if [[ "$engine" == native ]]; then replay_args+=(--native-replay "$work/replay"); fi
+  python3 check_pi_gpu_forest_checkpoint.py "$work/gpu" "$work/gmp" "${root}.checkpoint-referee" --mode "${PAPER9_GPU_CHECKPOINT_MODE:-gpu_ntt_forest}" "${replay_args[@]}"
 fi

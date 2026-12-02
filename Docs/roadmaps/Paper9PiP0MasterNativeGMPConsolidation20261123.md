@@ -4849,3 +4849,16 @@ not compiled/run here. Remaining full transform and backend lowering,
 physical device acceptance, complete campaign and matched measured
 crossover/VRAM/RSS; actual concurrency depends on device implementation.
 No CI.
+
+**COMP6aa exact native blocked acceptance.** Compiled the two exact committed
+headers (Git blobs f58c7d04f2b14de5ed8c941cbd4d35eaf44900c9 and
+e3b15ddfb5fe319ebf25275e7bdee4d4c9e0fac9) with GCC 14.2/GMP 6.3
+in the reduced translation unit check_pi_gpu_ntt_blocked_reduced.cpp.
+192 exact products, 37065 actual native NTT partials, 4 refusals (empty
+late operand before dispatch, wrong arity, wrong output extent, carry
+escape). Optimized and ASan/UBSan runs both exit zero. Receipt
+Docs/support/reference/Paper9BlockedNTTNative20261202.json. No full
+adapter, hardware, shader or kernel execution. Mixed campaigns now
+ignore NTT queue settings for schoolbook modes; checkpointed benchmark
+fingerprints bind both group count and blocked-mode settings; optional
+GPU snapshot referee uses the selected native replay engine.

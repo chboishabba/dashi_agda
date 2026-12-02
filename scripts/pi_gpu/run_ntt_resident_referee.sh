@@ -6,6 +6,8 @@ trap 'rm -rf -- "$work"' EXIT
 cxx=${CXX:-g++}
 timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_exact.cpp -lgmpxx -lgmp -o "$work/cpu"
 timeout 90s "$work/cpu"
+timeout 90s "$cxx" -O3 -std=c++17 check_pi_gpu_ntt_blocked_reduced.cpp -lgmpxx -lgmp -o "$work/blocked"
+timeout 90s "$work/blocked"
 timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_atlas.cpp -lgmpxx -lgmp -o "$work/atlas"
 timeout 90s "$work/atlas"
 timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_batch.cpp -lgmpxx -lgmp -o "$work/batch"
