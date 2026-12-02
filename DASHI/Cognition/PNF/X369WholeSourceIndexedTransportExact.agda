@@ -627,8 +627,7 @@ module CenteredAttentionResidual
 
   foldExpansion : (y : V) (ss : List Site) →
     fold (exact y) ss ≡ (fold (base y) ss +V fold (defect y) ss)
-  foldExpansion y [] with zeroLeft zeroV
-  ... | refl = refl
+  foldExpansion y [] rewrite zeroLeft zeroV = refl
   foldExpansion y (s ∷ ss)
     rewrite siteExpansion y s | foldExpansion y ss =
     interchange (base y s) (defect y s) (fold (base y) ss) (fold (defect y) ss)
