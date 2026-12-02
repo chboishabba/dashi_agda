@@ -37,7 +37,8 @@ record Frame : Set₁ where
     oneLeft : ∀ x → P.multiplyCoefficient A (P.oneCoefficient A) x ≡ x
     cancel : ∀ a b c → P.addCoefficient A a b ≡ P.addCoefficient A a c → b ≡ c
     decEq : (a b : C) → Dec (a ≡ b)
-    minusOne minusHalf : C
+    minusOne minusHalf positiveHalf : C
+    halfAdd : P.addCoefficient A positiveHalf positiveHalf ≡ P.oneCoefficient A
     oneApart : P.oneCoefficient A ≡ P.zeroCoefficient A → ⊥
     minusOneSquare : P.multiplyCoefficient A minusOne minusOne ≡ P.oneCoefficient A
     halfWitness : P.multiplyCoefficient A minusHalf minusOne ≡
@@ -91,6 +92,34 @@ module Calc (F : Frame) where
 
   oddMinusOne : ∀ n → pow minusOne (suc (twice n)) ≡ minusOne
   oddMinusOne n = trans (cong (minusOne ⊗_) (evenMinusOne n)) (oneRight minusOne)
+
+
+  count : Nat → C
+  count zero = z
+  count (suc k) = u ⊕ count k
+
+  countAdd : ∀ a b → count (a + b) ≡ count a ⊕ count b
+  countAdd zero b = sym (B.FiniteSumAlgebra.sumAddZeroLeft laws (count b))
+  countAdd (suc a) b = trans (cong (u ⊕_) (countAdd a b))
+    (sym (B.FiniteSumAlgebra.sumAddAssoc laws u (count a) (count b)))
+
+  countTwice : ∀ k → count (twice k) ≡ count k ⊕ count k
+  countTwice k = trans (cong count (twiceAdd k)) (countAdd k k)
+
+  countSum : ∀ k → K.prefix k (λ _ → u) ≡ count k
+  countSum zero = refl
+  countSum (suc k) = trans (K.front k (λ _ → u))
+    (cong (u ⊕_) (countSum k))
+
+  scaleDouble : ∀ beta k → beta ⊗ count k ≡ u →
+    (positiveHalf ⊗ beta) ⊗ count (twice k) ≡ u
+  scaleDouble beta k h =
+    trans (B.FiniteSumAlgebra.sumMulAssociative laws positiveHalf beta (count (twice k)))
+      (trans (cong (λ x → positiveHalf ⊗ (beta ⊗ x)) (countTwice k))
+        (trans (cong (positiveHalf ⊗_) (B.FiniteSumAlgebra.sumMulDistributesLeft laws beta (count k) (count k)))
+          (trans (cong (positiveHalf ⊗_) (cong₂ _⊕_ h h))
+            (trans (B.FiniteSumAlgebra.sumMulDistributesLeft laws positiveHalf u u)
+              (trans (cong₂ _⊕_ (oneRight positiveHalf) (oneRight positiveHalf)) halfAdd)))))
 
   sumPower : C → Nat → C
   sumPower r n = K.prefix n (pow r)
@@ -168,6 +197,8 @@ rationalFrame = record
   ; decEq = RP._≟_
   ; minusOne = Rat.- 1ℚ
   ; minusHalf = Rat.- (normalize 1 2)
+  ; positiveHalf = normalize 1 2
+  ; halfAdd = solve-∀
   ; oneApart = λ ()
   ; minusOneSquare = solve-∀
   ; halfWitness = solve-∀
@@ -194,6 +225,8 @@ module Step (F : Frame) (root : Frame.C F) where
     ; decEq = eqPair
     ; minusOne = E.embed minusOne
     ; minusHalf = E.embed minusHalf
+    ; positiveHalf = E.embed positiveHalf
+    ; halfAdd = trans (sym (E.embedAdd positiveHalf positiveHalf)) (cong E.embed halfAdd)
     ; oneApart = λ eq → oneApart (cong low eq)
     ; minusOneSquare = trans (sym (E.embedMul minusOne minusOne))
         (cong E.embed minusOneSquare)
@@ -211,10 +244,24 @@ module Step (F : Frame) (root : Frame.C F) where
       (trans (cong₂ E._⊠_ E.alphaSquare (rootPowerDouble n))
         (sym (E.embedMul root (Old.pow root n))))
 
+
+  countEmbed : ∀ k → New.count k ≡ E.embed (Old.count k)
+  countEmbed zero = refl
+  countEmbed (suc k) =
+    trans (cong (E.onePair E.⊞_) (countEmbed k))
+      (sym (E.embedAdd (P.oneCoefficient A) (Old.count k)))
+
+  scaleEmbed : ∀ beta k → Old._⊗_ beta (Old.count k) ≡ Old.u →
+    New._⊗_ (E.embed beta) (New.count k) ≡ New.u
+  scaleEmbed beta k h =
+    trans (cong (E.embed beta E.⊠_) (countEmbed k))
+      (trans (sym (E.embedMul beta (Old.count k))) (cong E.embed h))
+
 record Stage (n : Nat) : Set₁ where
   field
     frame : Frame
-    root : Frame.C frame
+    root beta : Frame.C frame
+    scaleLaw : P.multiplyCoefficient (Frame.A frame) beta (Calc.count frame (order n)) ≡ P.oneCoefficient (Frame.A frame)
     halfPower : Calc.pow frame root (halfOrder n) ≡ Frame.minusOne frame
 open Stage public
 
@@ -222,6 +269,8 @@ initial : Stage zero
 initial = record
   { frame = rationalFrame
   ; root = Frame.minusOne rationalFrame
+  ; beta = Frame.positiveHalf rationalFrame
+  ; scaleLaw = solve-∀
   ; halfPower = Calc.oneRight rationalFrame (Frame.minusOne rationalFrame)
   }
 
@@ -229,6 +278,9 @@ extend : ∀ {n} → Stage n → Stage (suc n)
 extend {n} s = record
   { frame = S.frame
   ; root = S.E.alpha
+  ; beta = S.New._⊗_ (Frame.positiveHalf S.frame) (S.E.embed (beta s))
+  ; scaleLaw = S.New.scaleDouble (S.E.embed (beta s)) (order n)
+      (S.scaleEmbed (beta s) (order n) (scaleLaw s))
   ; halfPower = trans (S.rootPowerDouble (halfOrder n)) (cong S.E.embed (halfPower s))
   }
   where module S = Step (frame s) (root s)
