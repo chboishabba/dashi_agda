@@ -157,9 +157,10 @@ struct StableForest {
  Entry requestBatched(unsigned n,bool append,size_t batchCap,BatchJoin&& execute){
   if(!n||n>10000000u||!batchCap||batchCap>1024)throw std::invalid_argument("forest batch bounds");
   atlas.extend(6*n);Work w;Frontier plan;size_t root;
+  bool appended=false;
   if(last.value&&lastN==n){reused(w,n);return admit(n,w,last);}
   if(append&&last.value&&lastN<n){
-   reused(w,lastN);auto l=plan.terminal(0,lastN,last);auto r=planRange(lastN,n,plan,w);root=plan.pair(l,r);
+   appended=true;reused(w,lastN);auto l=plan.terminal(0,lastN,last);auto r=planRange(lastN,n,plan,w);root=plan.pair(l,r);
   }else root=planRange(0,n,plan,w);
   for(size_t level=1;level<plan.levels.size();++level){
    const auto& row=plan.levels[level];
@@ -180,7 +181,7 @@ struct StableForest {
      ++w.stats.joins;w.stats.operandBits+=bits(*l.value)+bits(*r.value);
      e.value={std::make_shared<Node>(std::move(out[j-first])),
        std::make_shared<Plan>(Plan{e.a,e.b,l.plan,r.plan}),sizeof(Plan)+l.planBytes+r.planBytes};
-     if(e.b-e.a>=tile&&aligned(e.a,e.b)&&payload(e.value)<=budget)
+     if(!(appended&&row[j]==root)&&e.b-e.a>=tile&&aligned(e.a,e.b)&&payload(e.value)<=budget)
       w.candidates.emplace_back(Key{e.a,e.b},e.value);
      l={};r={}; // each occurrence has exactly one parent
     }
