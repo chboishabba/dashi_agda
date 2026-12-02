@@ -277,5 +277,79 @@
     "physical_terminal_upper": null,
     "physical_admission": false,
     "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
+  },
+  "energy_partition_evidence": {
+    "status": "PUBLISHED_SIGNED_PARTITION_RECONCILED_NO_RAW_REPLAY",
+    "sources": [
+      {
+        "authors": "Yordanova et al.",
+        "doi": "10.1029/2006GL028617",
+        "publication_year": 2007,
+        "event": "2002-02-01 12:00–12:30 UTC",
+        "sections": "4, paragraphs 11–13 and Figure 4",
+        "unit": "mW/m^2",
+        "reported": {
+          "mapped_em_paragraph_11": "12",
+          "joule_estimate_paragraph_13": "3",
+          "mapped_em_from_threefold_comparison_paragraph_13": "9",
+          "particle_electron": "0.19",
+          "particle_ion": "0.15",
+          "F_region_input_estimate": "0.4"
+        },
+        "arithmetic_only": {
+          "paragraph_13_difference": "6",
+          "paragraph_11_minus_paragraph_13_heat": "9"
+        },
+        "scope": "Both approximate EM summaries preserved; not a certified [9,12] interval. Closest magnetic footprint separation about 400 km. Joule heat reconstructed using equivalent current, Hall-only assumption, no conductance gradients; unresolved small-scale variability. Net perturbation flux, not gross incident power. No measured terminal work."
+      },
+      {
+        "authors": "Tian et al.",
+        "doi": "10.1029/2024JA032644",
+        "publication_year": 2024,
+        "event": "1998-09-25",
+        "table": 1,
+        "unit": "mW/m^2 mapped to 100 km",
+        "sign": "positive earthward",
+        "upper": {
+          "em": "22.72",
+          "ion": "-2.35",
+          "electron": "-0.03",
+          "total": "20.34"
+        },
+        "lower": {
+          "em": "5.80",
+          "ion": "0.27",
+          "electron": "6.55",
+          "total": "12.62"
+        },
+        "arithmetic": {
+          "em_drop": "16.92",
+          "ion_gain": "2.62",
+          "electron_gain": "6.58",
+          "signed_unallocated": "7.72"
+        },
+        "scope": "Spatial-average quasi-conjunction, not simultaneous complete flux surface; side transport/storage and other terms unresolved; no positive terminal lower or finite cap.",
+        "catalogues": [
+          "https://cdaweb.gsfc.nasa.gov/data/polar/",
+          "https://cdaweb.gsfc.nasa.gov/data/fast/"
+        ]
+      },
+      {
+        "authors": "Ivarsen et al.",
+        "doi": "10.1029/2020JA028119",
+        "publication_year": 2020,
+        "scope": "Five years Swarm A observations; statistical reflection coefficient and Poynting flux; inferred Hall conductance role based on natural precipitation and model, not controlled material change or loaded useful work. Mode conversion and horizontal transport must be retained."
+      },
+      {
+        "authors": "Park et al.",
+        "doi": "10.1002/2016JA023527",
+        "publication_year": 2017,
+        "scope": "Reflection inference assumes coplanar waves and oxygen-ion plasma, may fail for other modes; signed amplitude coefficient not itself power fraction."
+      }
+    ],
+    "consumer": "scripts/solar_earth_joint_feasibility_gate.py",
+    "physical_useful_upper": null,
+    "physical_admission": false,
+    "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
   }
 }

@@ -314,3 +314,74 @@ def joint_uncertainty_fixture():
     print('PASS joint correlated world, fixed policy, coverage, passive endpoint and target controls',flush=True)
 
 if __name__=='__main__':joint_uncertainty_fixture()
+
+# Retrospective signed partition: this is an arithmetic consumer of the
+# original boundary ledger, never an inferred available-power model.
+def reported_section_partition(upper,lower):
+    """Two published section averages in the same declared mapping and
+    signed convention (positive earthward). Arithmetic only: this does
+    not prove simultaneity, common support, stationarity or closed sides.
+    A net Poynting term already includes reflected-wave contributions.
+    """
+    names={'em','ion','electron'}
+    if set(upper)!=names or set(lower)!=names:raise ValueError('signed section channels')
+    a,b=({k:q(row[k]) for k in names} for row in (upper,lower))
+    em_drop=a['em']-b['em']
+    particle_gain={k:b[k]-a[k] for k in ('ion','electron')}
+    residual=em_drop-sum(particle_gain.values())
+    assert residual==sum(a.values())-sum(b.values())
+    return dict(em_drop=em_drop,particle_gain=particle_gain,
+                signed_unallocated=residual,upper_total=sum(a.values()),
+                lower_total=sum(b.values()),physical_admission=False,
+                useful_upper=None)
+
+def partition_residual(inputs,outputs,storage_change):
+    """Exact signed interval ledger for one already co-indexed boundary,
+    clock and unit. A negative signed input is a net exit. Output terms
+    are nonnegative, disjoint channels. Storage change signed, positive
+    for accumulation. None endpoint means unbounded by evidence.
+    This checks outer marginal intervals, NOT joint attainability or
+    source attribution. Do not count reflection twice with net flux.
+    """
+    def signed(pair):
+        if pair is None:return (None,None)
+        a,b=(None if v is None else q(v) for v in pair)
+        if a is not None and b is not None and a>b:raise ValueError('inverted signed interval')
+        return a,b
+    def minus(a,b):
+        return (None if a[0] is None or b[1] is None else a[0]-b[1],
+                None if a[1] is None or b[0] is None else a[1]-b[0])
+    ids=[x['id'] for x in inputs+outputs]
+    if len(ids)!=len(set(ids)):raise ValueError('duplicate partition crossing')
+    z=(F(0),F(0))
+    for x in inputs:
+        a,b=signed(x['bound'])
+        z=(None if z[0] is None or a is None else z[0]+a,
+           None if z[1] is None or b is None else z[1]+b)
+    for x in outputs:
+        a,b=signed(x['bound'])
+        if a is not None and a<0 or b is not None and b<0:raise ValueError('nonnegative output')
+        z=minus(z,(F(0) if a is None else a,b))
+    z=minus(z,signed(storage_change))
+    return dict(signed_residual=z,physical_admission=False)
+
+def partition_fixture():
+    z=reported_section_partition(
+        dict(em='22.72',ion='-2.35',electron='-0.03'),
+        dict(em='5.80',ion='0.27',electron='6.55'))
+    assert z['upper_total']==F('20.34') and z['lower_total']==F('12.62')
+    assert z['em_drop']==F('16.92')
+    assert z['particle_gain']==dict(ion=F('2.62'),electron=F('6.58'))
+    assert z['signed_unallocated']==F('7.72') and z['useful_upper'] is None
+    a=[dict(id='net_em',bound=[9,12])]
+    b=[dict(id='heat',bound=[3,3])]
+    assert partition_residual(a,b,[0,0])['signed_residual']==(6,9)
+    assert partition_residual(a,b,None)['signed_residual']==(None,None)
+    assert partition_residual(a,b+[dict(id='unknown_exit',bound=None)],[0,0])['signed_residual']==(None,9)
+    assert partition_residual([dict(id='net_em',bound=[-3,-2])],[],[0,0])['signed_residual']==(-3,-2)
+    try:partition_residual(a,[dict(id='net_em',bound=[1,1])],[0,0])
+    except ValueError:pass
+    else:raise AssertionError('double counted crossing')
+    print('PASS reported signed partition and missing-boundary controls',flush=True)
+
+if __name__=='__main__':partition_fixture()
