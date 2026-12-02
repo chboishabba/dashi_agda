@@ -375,3 +375,7 @@ The spectral owner now derives primitive-root separation from full/half powers a
 ### P0 — concrete prime lanes and endpoint arithmetic reduction
 
 COMP6ad adds 42 source-written Lean modular stage certificates, exact padded support, Montgomery low-zero/address charts, and nonduplicative native sqrt/order/corner arithmetic with original audit checks. No kernel or full native/GPU acceptance yet; concrete stage/word/decoder correspondence remains.
+
+### P0 — literal DIT and compact byte geometry
+
+COMP6ae extends the existing algebra with constructive per-frequency DIT correctness, bit reversal, Euclidean word bounds and actual compact trace syntax linked to the checked replay owner. Model acceptance separate; concrete buffer/word/decoder lowering and all kernel/hardware gates remain.

@@ -479,6 +479,124 @@ module Algebra (A : Set) (z e : A) (add mul : A → A → A)
       (cong₂ add (cong (λ v → eval v (evens xs)) sq)
         (cong (λ v → mul u (eval v (odds xs))) sq))
 
+
+  -- Literal DIT stage: pair the even/odd source addresses. The bounded
+  -- frequency type stores the low frequency bits first, with the final
+  -- butterfly side as a high bit. This is the contiguous block chart
+  -- after initial input bit reversal, not an assumed Fourier operator.
+  data Frequency : Nat → Set where
+    origin : Frequency zero
+    lower : ∀ {b} → Frequency b → Frequency (suc b)
+    upper : ∀ {b} → Frequency b → Frequency (suc b)
+
+  frequency : ∀ {b} → Frequency b → Nat
+  frequency origin = zero
+  frequency (lower k) = frequency k
+  frequency (upper {b} k) = frequency k + D b
+
+  -- Split a finite snoc sum into pairs at the actual even/odd addresses.
+  sumPair : ∀ n (f : Nat → A) →
+    sum (2 * n) f ≡
+    add (sum n (λ i → f (2 * i))) (sum n (λ i → f (suc (2 * i))))
+  sumPair zero f = sym (az z)
+  sumPair (suc n) f rewrite twoSucc n =
+    trans (cong (λ v → add (add v (f (2 * n))) (f (suc (2 * n))))
+      (sumPair n f))
+      (trans (aa (add (sum n (λ i → f (2 * i))) (sum n (λ i → f (suc (2 * i)))))
+        (f (2 * n)) (f (suc (2 * n))))
+        (shuffle add aa ac (sum n (λ i → f (2 * i))) (sum n (λ i → f (suc (2 * i))))
+          (f (2 * n)) (f (suc (2 * n)))))
+
+  evalSum : Nat → A → (Nat → A) → A
+  evalSum n u f = sum n (λ i → mul (pow u i) (f i))
+
+  evalForward : ∀ n w f k → evalSum n (pow w k) f ≡ forward n w f k
+  evalForward n w f k =
+    sumCong n _ _ (λ i → cong (λ x → mul x (f i)) (powerExchange w k i))
+
+  evalPair : ∀ n u f →
+    evalSum (2 * n) u f ≡
+    add (evalSum n (mul u u) (λ i → f (2 * i)))
+        (mul u (evalSum n (mul u u) (λ i → f (suc (2 * i)))))
+  evalPair n u f =
+    trans (sumPair n (λ i → mul (pow u i) (f i)))
+      (cong₂ add
+        (sumCong n _ _ (λ i → cong (λ x → mul x (f (2 * i))) (sym (powSquare u i))))
+        (trans (sumCong n _ _ (λ i →
+          trans (cong (λ x → mul (mul u x) (f (suc (2 * i)))) (sym (powSquare u i)))
+            (ma u (pow (mul u u) i) (f (suc (2 * i))))))
+          (sym (sumScale n u _))))
+
+  squaredPhase : ∀ w k →
+    mul (pow w k) (pow w k) ≡ pow (mul w w) k
+  squaredPhase w k =
+    trans (sym (powTwo (pow w k)))
+      (trans (powerExchange w k 2) (cong (λ a → pow a k) (powTwo w)))
+
+  upperSquare : ∀ b w k → Order (suc b) w →
+    mul (pow w (k + D b)) (pow w (k + D b)) ≡ pow (mul w w) k
+  upperSquare b w k order =
+    trans (cong₂ mul (powAdd w k (D b)) (powAdd w k (D b)))
+      (trans (shuffle mul ma mc (pow w k) (pow w (D b)) (pow w k) (pow w (D b)))
+        (trans (cong (mul (mul (pow w k) (pow w k))) (halfSquared b w order))
+          (trans (rightOne (mul (pow w k) (pow w k))) (squaredPhase w k))))
+
+  -- Pointwise structural semantics of the bit-reversed DIT schedule.
+  -- Each stage uses the same two preceding transforms at k, then applies
+  -- the stage root twiddle. Upper side uses the half-root multiplier.
+  dit : ∀ {b} → A → (Nat → A) → Frequency b → A
+  dit w f origin = f zero
+  dit w f (lower k) =
+    add (dit (mul w w) (λ i → f (2 * i)) k)
+        (mul (pow w (frequency k)) (dit (mul w w) (λ i → f (suc (2 * i))) k))
+  dit w f (upper {b} k) =
+    add (dit (mul w w) (λ i → f (2 * i)) k)
+        (mul (mul (pow w (frequency k)) (pow w (D b)))
+          (dit (mul w w) (λ i → f (suc (2 * i))) k))
+
+  ditEval : ∀ {b} w f (k : Frequency b) → Order b w →
+    dit w f k ≡ evalSum (D b) (pow w (frequency k)) f
+  ditEval w f origin order = sym (trans
+    (cong (add z) (me (f zero))) (az (f zero)))
+  ditEval w f (lower {b} k) order =
+    trans (cong₂ add
+      (ditEval (mul w w) (λ i → f (2 * i)) k (orderSquare b w order))
+      (cong (mul (pow w (frequency k)))
+        (ditEval (mul w w) (λ i → f (suc (2 * i))) k (orderSquare b w order))))
+      (trans (cong₂ add
+        (cong (λ u → evalSum (D b) u (λ i → f (2 * i))) (sym (squaredPhase w (frequency k))))
+        (cong (λ u → mul (pow w (frequency k)) (evalSum (D b) u (λ i → f (suc (2 * i)))))
+          (sym (squaredPhase w (frequency k)))))
+        (sym (evalPair (D b) (pow w (frequency k)) f)))
+  ditEval w f (upper {b} k) order =
+    trans (cong₂ add
+      (ditEval (mul w w) (λ i → f (2 * i)) k (orderSquare b w order))
+      (cong (mul (mul (pow w (frequency k)) (pow w (D b))))
+        (ditEval (mul w w) (λ i → f (suc (2 * i))) k (orderSquare b w order))))
+      (trans (cong₂ add
+        (cong (λ u → evalSum (D b) u (λ i → f (2 * i))) (sym (upperSquare b w (frequency k) order)))
+        (cong₂ mul (sym (powAdd w (frequency k) (D b)))
+          (cong (λ u → evalSum (D b) u (λ i → f (suc (2 * i))))
+            (sym (upperSquare b w (frequency k) order)))))
+        (sym (evalPair (D b) (pow w (frequency k + D b)) f)))
+
+  ditForward : ∀ {b} w f (k : Frequency b) → Order b w →
+    dit w f k ≡ forward (D b) w f (frequency k)
+  ditForward {b} w f k order =
+    trans (ditEval w f k order) (evalForward (D b) w f (frequency k))
+
+  -- The second physical butterfly is subtraction if the half-root
+  -- is -1. This equality is the ordinary coefficient-field negation
+  -- witness; it is not a new spectral hypothesis.
+  upperAsSubtract : ∀ b w k x y (neg : A → A) →
+    (∀ a → mul (pow w (D b)) a ≡ neg a) →
+    add x (mul (mul (pow w k) (pow w (D b))) y) ≡
+    add x (neg (mul (pow w k) y))
+  upperAsSubtract b w k x y neg half =
+    cong (add x) (trans
+      (cong (λ a → mul a y) (mc (pow w k) (pow w (D b))))
+      (trans (ma (pow w (D b)) (pow w k) y) (half (mul (pow w k) y))))
+
 -- Still pay concrete p0/p1 field laws, primitive roots/inverse lengths,
 -- actual finite operand shape witness, and the actual address/stage
 -- refinement. Neither this file nor Shor's complex DFT receipt is an

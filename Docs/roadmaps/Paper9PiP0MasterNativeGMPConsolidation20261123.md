@@ -5002,3 +5002,38 @@ literal compact-byte decoder refinement to checked source, (iv) full
 native/GPU matched independent certificate campaign and measured
 backend/retention/crossover choice. Original Bishop analytic same-real,
 normality, external record comparison separate. No CI.
+
+### COMP6ae — literal stage, word and compact byte correspondence (2 December)
+
+Entry 6dc026fbaaa02751aa79fc4d4f7500315c3e094e. Extend the existing spectral algebra rather than assume
+a DFT equality: Frequency indexes each low/high butterfly side;
+sumPair/evalPair split actual even/odd finite sums, squaredPhase and
+upperSquare pay the shared child root, ditEval/ditForward prove the
+recursive DIT readout equals the original finite transform at each
+frequency, upperAsSubtract reduces upper twist to the field negation
+witness. Paper9SPVNTTBitAddressExact proves fixed-width reversal
+involution and high/low address transport. The raw memory schedule still
+requires the concrete block/stride refinement and actual SPIR-V decode;
+no device execution is asserted. WordWeld adds Euclidean extended
+product/add semantics and high-sum overflow bound; actual branch and
+Montgomery residue transport still must be bound to shader instructions.
+
+Paper9CompactTraceDecoderExact constructs actual four-byte big endian
+length/positive factor parsing, canonical unit encoding, explicit midpoint
+postorder shape, interval key, complete header/cutoff and trailing-byte
+refusal, and instantiates Paper9IndependentReplayReuseExact.Reuse with
+this decoder. Admission requires actual signed exact-division checker
+witnesses (not supplied by syntax); native GMP parser size caps and
+instruction-level refinement remain distinct. No new source semantics.
+
+Executed separate JS BigInt model of the physical-array stage invariant:
+96 transforms, 432 stages, 43032 independent direct DFT
+block coordinates, 21516 Montgomery word products, 6120
+bit reversal round trips. Each stage checked against the original
+strided input, not the previous candidate output. Model only, not native
+or kernel acceptance. Reproducible Python counterpart committed and
+wired into local runner (not independently executed as committed here).
+Remaining A concrete field transport, B literal buffer/atlas/stage
+schedule, C actual word/SPIR-V correspondence, D executable checked
+signed division/decoder evidence, E native/kernel/hardware/throughput.
+No CI.

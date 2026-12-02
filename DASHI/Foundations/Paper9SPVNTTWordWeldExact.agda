@@ -116,5 +116,46 @@ blockedCarry xs ys cols addressed =
     (trans addressed (trans (sym (+-identityʳ (C.value W.basePred cols)))
       (C.reassemble W.basePred cols zero)))
 
+
+-- Actual extended arithmetic instruction interpretation in the natural
+-- word carrier. Both components are canonical Euclidean readouts.
+lowWord highWord : Nat → Nat → Nat
+lowWord r x = E.rem x r
+highWord r x = E.quot x r
+
+extendedProduct : ∀ r a b →
+  a * b ≡ lowWord r (a * b) + suc r * highWord r (a * b)
+extendedProduct r a b =
+  trans (E.decompose (a * b) r)
+    (cong (lowWord r (a * b) +_) (*-comm (highWord r (a * b)) (suc r)))
+
+extendedAdd : ∀ r a b →
+  a + b ≡ lowWord r (a + b) + suc r * highWord r (a + b)
+extendedAdd r a b =
+  trans (E.decompose (a + b) r)
+    (cong (lowWord r (a + b) +_) (*-comm (highWord r (a + b)) (suc r)))
+
+-- If both exact extended products are <R*p, their sum gives t<2p.
+-- The actual operands a,b<p<R and q<R supply those strict bounds.
+upperBound : ∀ r p xy qp t →
+  xy < suc r * p → qp < suc r * p →
+  xy + qp ≡ suc r * t → t < 2 * p
+upperBound r p xy qp t bx bq lift =
+  *-cancelˡ-< (suc r) t (2 * p)
+    (subst (λ v → suc r * t < v)
+      (solve 2 (λ R p → R :* p :+ R :* p := R :* (con 2 :* p)) refl (suc r) p)
+      (subst (_< (suc r * p + suc r * p)) lift (+-mono-< bx bq)))
+
+productBound : ∀ r p a b →
+  a < p → b ≤ suc r → a * b < suc r * p
+productBound r p a b ab bb =
+  ≤-<-trans (*-monoˡ-≤ a bb)
+    (subst (λ v → a * suc r < v) (*-comm p (suc r))
+      (*-monoˡ-< (suc r) ab))
+
+-- t<2p and 2p≤R exclude u32 overflow in the final high sum.
+upperFits : ∀ r p t → t < 2 * p → 2 * p ≤ suc r → t < suc r
+upperFits r p t below fits = <-≤-trans below fits
+
 -- Concrete SPIR-V u32 lowering still needs machine-word equations,
 -- low-zero and range proof for the actual Montgomery inverse.
