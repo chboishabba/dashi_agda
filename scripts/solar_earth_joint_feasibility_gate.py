@@ -584,3 +584,65 @@ def correlated_gate_fixture():
     print('PASS correlated history gate, paired cancellation, class funding and return controls',flush=True)
 
 if __name__=='__main__':correlated_gate_fixture()
+
+# Direct historical load observations are not RMS source covariance.
+# Keep the actual metered boundary and the replenishment deduction.
+def observed_load_work(contract, *, useful_work=None, external_paid=None,
+                       storage_change=None, other_natural_upper=None,
+                       clock_seconds=None, restored=False):
+    """Retrospective arithmetic on INTEGRATED, independently certified
+    same-boundary joules, not a procedure for generating or collecting
+    atmospheric electricity. A nominal point power is NOT a work bound.
+    Useful denotes the selected exported/load work; input costs and
+    storage are separate. Nonnegative unlisted losses are assumed.
+    Other natural input is separate from the selected source.
+    """
+    if set(contract)!={'source','boundary','clock','resources','unit'} or contract['unit']!='J' or any(
+            not isinstance(x,str) or not x for x in contract.values()):
+        raise ValueError('physical work chart')
+    if type(restored) is not bool:raise ValueError('explicit restoration')
+    u,c=interval(useful_work),interval(external_paid)
+    T=None if clock_seconds is None else q(clock_seconds)
+    if T is not None and T<=0:raise ValueError('positive clock')
+    if restored and storage_change is not None and tuple(map(q,storage_change))!=(0,0):
+        raise ValueError('restoration contradiction')
+    change=(0,0) if restored else storage_change
+    if change is not None:
+        change=tuple(None if x is None else q(x) for x in change)
+        if change[0] is not None and change[1] is not None and change[0]>change[1]:
+            raise ValueError('storage interval')
+    other=None if other_natural_upper is None else q(other_natural_upper)
+    if other is not None and other<0:raise ValueError('nonnegative other funding upper')
+    # N_selected = load + losses + delta_U - controller - other.
+    # Only a lower is implied; unmeasured loss prevents an upper.
+    source_lower=None
+    if u is not None and c is not None and c[1] is not None and change is not None and change[0] is not None and other is not None:
+        source_lower=u[0]+change[0]-c[1]-other
+    row=dict(id='observed-load',contract=contract,useful=u,cost=c,
+             **{'return':'verified' if restored else 'unknown'})
+    lower,upper=net_row(row)
+    # No period, no sustained power bound. A verified observed cycle
+    # still needs policy repetition/availability and scope separately.
+    return dict(selected_natural_signed_lower_J=source_lower,
+                observed_cycle_net_J=(lower,upper),
+                observed_cycle_mean_W=(None if lower is None or T is None else lower/T,
+                                       None if upper is None or T is None else upper/T),
+                sustained_net_W=None,physical_admission=False)
+
+def observed_load_fixture():
+    ct=dict(source='fixture',boundary='fixture',clock='fixture',resources='fixture',unit='J')
+    a=observed_load_work(ct,useful_work=[8,9],external_paid=[1,2],
+                         storage_change=[-5,-4],other_natural_upper=1,clock_seconds=2)
+    assert a['selected_natural_signed_lower_J']==0
+    assert a['observed_cycle_net_J']==(None,8)
+    a=observed_load_work(ct,useful_work=[8,9],external_paid=[1,2],
+                         restored=True,other_natural_upper=1,clock_seconds=2)
+    assert a['selected_natural_signed_lower_J']==5
+    assert a['observed_cycle_mean_W']==(3,4)
+    assert a['sustained_net_W'] is None
+    a=observed_load_work(ct)
+    assert a['selected_natural_signed_lower_J'] is None
+    assert a['observed_cycle_mean_W']==(None,None)
+    print('PASS direct observed work, storage debit and incomplete clock controls',flush=True)
+
+if __name__=='__main__':observed_load_fixture()

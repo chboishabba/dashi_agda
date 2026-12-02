@@ -121,5 +121,57 @@
     "measurement_limit": "Perturbation amplitudes alone do not identify signed normal E cross H, time-average work, background terms, aperture integral or terminal power. No physical source upper inferred. Existing joint gate unchanged; no operation, site selection or hardware prescription.",
     "raw_replay": false,
     "physical_admission": false
+  },
+  "historical_direct_load_comparator": {
+    "status": "PUBLISHED_LOADED_CURRENT_AND_RECHARGE_NOT_CERTIFIED_SUSTAINED_NET",
+    "authors": "Holzworth, Dazey, Schnauss and Youngbluth",
+    "publication": "Geophysical Research Letters 8(7), 783–786, July 1981",
+    "doi": "10.1029/GL008i007p00783",
+    "catalogue": "https://ntrs.nasa.gov/citations/19810057006",
+    "event": "1980-10-23",
+    "source_family": "atmospheric global electric circuit plus unresolved local convective/corona contribution; not ULF or independently solar-wind funded",
+    "source_locations": "Observations and Figures 2–3 pp. 784–785; discussion p. 786; screenshot checked",
+    "published_observations": {
+      "typical_steady_loaded_current_order_uA": "10",
+      "nominal_gross_resistive_dissipation_W": "0.1",
+      "separate_figure3_nominal_plateau_gross_dissipation_W": "0.4",
+      "initial_storage_J_approx": "52",
+      "impedance_scale_ohm": "10^10",
+      "recharge_time_constant_s": "25.5"
+    },
+    "scope": "Arithmetic gross estimates at historical measured conditions only; not an uncertainty interval, not a measured sustained useful electrical export, not a full source I–V identification. Open-circuit and loaded corona conditions differ. Calibration, support equipment, weather/convection, complete costs, exact synchronous load duration and restored complete storage unavailable. No reconstruction, parameter selection, extrapolation or physical operating prescription.",
+    "gate": {
+      "clock_seconds": null,
+      "useful_work_J": null,
+      "external_paid_J": null,
+      "storage_change_J": null,
+      "other_natural_upper_J": null,
+      "restored": false,
+      "selected_natural_signed_lower_J": null,
+      "observed_cycle_mean_W": [
+        null,
+        null
+      ],
+      "sustained_net_W": null
+    },
+    "raw_trace_replayed": false,
+    "physical_admission": false
+  },
+  "independent_path_measurement_geometry": {
+    "authors": "Yusuke Ebihara",
+    "doi": "10.1186/s40623-026-02536-2",
+    "published": "2026-09-29",
+    "sections": "5, Eq. 38, conclusion 4–5",
+    "scope": "High-impedance ideal voltmeter reading includes both electrostatic ground potential difference and induced lead-path integral. If total surface field already includes both contributions, do not double count an extra ground-potential term. Contact and instrument effects excluded by paper idealization. No new ground terminal impedance measurement.",
+    "dataset_doi": "10.5281/zenodo.20953498",
+    "dataset_role": "FDTD simulation archive; not raw measured load"
+  },
+  "secondary_capture_comparator": {
+    "authors": "Daniel S. Helman",
+    "doi": "10.1002/gch2.202000029",
+    "publication_year": 2020,
+    "section": "2.3",
+    "reported_event_capture_J_approx": 30,
+    "scope": "Secondary report of Ariza González storm-event capacitor capture; equipment failure reported. No full work clock, restored-cycle cost or independent source attribution. Not added to fair-weather or ULF budget."
   }
 }
