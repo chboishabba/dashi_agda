@@ -678,3 +678,187 @@ module _
             trans (absMul (connected x y) (F x *ℝ G y))
               (cong (absℝ (connected x y) *ℝ_) (absMul (F x) (G y)))))
           (JAbsolute (λ x y → connected x y *ℝ (F x *ℝ G y))))
+
+    -- B P0: the actual two-sided signed connected marginal annihilates
+    -- independently shifted local marks.  Prove this on the original
+    -- joint Wilson density, without a second observable law or a
+    -- mixing/localization assumption.  The actual physical distance
+    -- estimate is NOT supplied by this algebraic cancellation.
+
+    integralZero : ∀ {n} →
+      I {n = n} (λ _ → 0ℝ) ≡ 0ℝ
+    integralZero = Ordered.productIntegralZero oneLink ordered
+
+    jointZero : J (λ _ _ → 0ℝ) ≡ 0ℝ
+    jointZero =
+      trans
+        (IExt _ _ (λ x → integralZero))
+        integralZero
+
+    leftConnectedWeightedZero : ∀ (f : X → ℝ) →
+      J (λ x y → connected x y *ℝ f x) ≡ 0ℝ
+    leftConnectedWeightedZero f =
+      trans
+        (IExt _ _
+          (λ x →
+            trans (IRightScale (connected x) (f x))
+              (trans
+                (cong (λ z → z *ℝ f x) (connectedLeftZero x))
+                (mulZeroˡ (f x)))))
+        integralZero
+
+    rightConnectedWeightedZero : ∀ (g : Y → ℝ) →
+      J (λ x y → connected x y *ℝ g y) ≡ 0ℝ
+    rightConnectedWeightedZero g =
+      trans
+        (vectorFubini (λ x y → connected x y *ℝ g y))
+        (trans
+          (IExt _ _
+            (λ y →
+              trans (IRightScale (λ x → connected x y) (g y))
+                (trans
+                  (cong (λ z → z *ℝ g y) (connectedRightZero y))
+                  (mulZeroˡ (g y)))))
+          integralZero)
+
+    subZeroLocal : ∀ a → a -ℝ 0ℝ ≡ a
+    subZeroLocal a =
+      trans
+        (sym (+-identityʳ (a -ℝ 0ℝ)))
+        (subAddCancel a 0ℝ)
+
+    -- Constant in X may be moved outside the Y-centered connected
+    -- integral.  This uses the actual right marginal annihilation.
+    leftCenterConnected :
+      ∀ (f : X → ℝ) (g : Y → ℝ) c →
+      J (λ x y →
+        connected x y *ℝ ((f x -ℝ c) *ℝ g y))
+      ≡
+      J (λ x y → connected x y *ℝ (f x *ℝ g y))
+    leftCenterConnected f g c =
+      let base = λ x y → connected x y *ℝ (f x *ℝ g y)
+          shift = λ x y → connected x y *ℝ (c *ℝ g y)
+          swapFactor = λ x y →
+            trans (*-assoc (connected x y) c (g y))
+              (trans
+                (cong (λ z → z *ℝ g y)
+                  (*-comm (connected x y) c))
+                (sym (*-assoc c (connected x y) (g y))))
+          shiftIsZero =
+            trans
+              (JExt shift
+                (λ x y → c *ℝ (connected x y *ℝ g y))
+                swapFactor)
+              (trans
+                (JScale c (λ x y → connected x y *ℝ g y))
+                (trans
+                  (cong (λ z → c *ℝ z)
+                    (rightConnectedWeightedZero g))
+                  (mulZeroʳ c)))
+      in trans
+        (JExt _ _
+          (λ x y →
+            trans
+              (cong (connected x y *ℝ_)
+                (subMulDistributes (f x) c (g y)))
+              (mulSubDistributes
+                (connected x y) (f x *ℝ g y) (c *ℝ g y))))
+        (trans
+          (JSub base shift)
+          (trans
+            (cong (λ z → J base -ℝ z) shiftIsZero)
+            (subZeroLocal (J base))))
+
+    -- Constant in Y is paid by the other actual marginal.  Combining
+    -- the two identities permits separate optimal centering of F and
+    -- G, without assigning remote nonconnecting sectors a cost.
+    rightCenterConnected :
+      ∀ (f : X → ℝ) (g : Y → ℝ) d →
+      J (λ x y →
+        connected x y *ℝ (f x *ℝ (g y -ℝ d)))
+      ≡
+      J (λ x y → connected x y *ℝ (f x *ℝ g y))
+    rightCenterConnected f g d =
+      let base = λ x y → connected x y *ℝ (f x *ℝ g y)
+          shift = λ x y → connected x y *ℝ (f x *ℝ d)
+          swapFactor = λ x y →
+            trans (*-assoc (connected x y) (f x) d)
+              (trans
+                (*-comm (connected x y *ℝ f x) d)
+                refl)
+          shiftIsZero =
+            trans
+              (JExt shift
+                (λ x y → d *ℝ (connected x y *ℝ f x))
+                swapFactor)
+              (trans
+                (JScale d (λ x y → connected x y *ℝ f x))
+                (trans
+                  (cong (λ z → d *ℝ z)
+                    (leftConnectedWeightedZero f))
+                  (mulZeroʳ d)))
+      in trans
+        (JExt _ _
+          (λ x y →
+            trans
+              (cong (connected x y *ℝ_)
+                (mulSubDistributes (f x) (g y) d))
+              (mulSubDistributes
+                (connected x y) (f x *ℝ g y) (f x *ℝ d))))
+        (trans
+          (JSub base shift)
+          (trans
+            (cong (λ z → J base -ℝ z) shiftIsZero)
+            (subZeroLocal (J base))))
+
+    connectedTwoSideCentered :
+      ∀ (f : X → ℝ) (g : Y → ℝ) c d →
+      J (λ x y →
+        connected x y *ℝ
+          ((f x -ℝ c) *ℝ (g y -ℝ d)))
+      ≡
+      J (λ x y → connected x y *ℝ (f x *ℝ g y))
+    connectedTwoSideCentered f g c d =
+      trans
+        (leftCenterConnected f (λ y → g y -ℝ d) c)
+        (rightCenterConnected f g d)
+
+    -- The existing original Wilson covariance identity now pays a
+    -- strictly sharper TWO-SIDED local estimate.  Uniform physical
+    -- distance decay of the remaining weighted integral is still an
+    -- open quantitative source theorem.
+    nativeCovarianceCenteredBound :
+      ∀ f g (F : X → ℝ) (G : Y → ℝ) c d →
+      (∀ x y outside → f (original x y outside) ≡ F x) →
+      (∀ x y outside → g (original x y outside) ≡ G y) →
+      absℝ (nativeCovarianceCross f g) ≤ℝ
+        J (λ x y →
+          absℝ (connected x y) *ℝ
+            (absℝ (F x -ℝ c) *ℝ absℝ (G y -ℝ d)))
+    nativeCovarianceCenteredBound f g F G c d fs gs =
+      subst
+        (λ z → z ≤ℝ
+          J (λ x y → absℝ (connected x y) *ℝ
+            (absℝ (F x -ℝ c) *ℝ absℝ (G y -ℝ d))))
+        (sym (cong absℝ
+          (trans (nativeCovarianceCrossIsConnected f g F G fs gs)
+            (sym (connectedTwoSideCentered F G c d)))))
+        (subst
+          (λ z →
+            absℝ
+              (J (λ x y →
+                connected x y *ℝ
+                  ((F x -ℝ c) *ℝ (G y -ℝ d)))) ≤ℝ z)
+          (JExt _ _
+            (λ x y →
+              trans
+                (absMul
+                  (connected x y)
+                  ((F x -ℝ c) *ℝ (G y -ℝ d)))
+                (cong
+                  (absℝ (connected x y) *ℝ_)
+                  (absMul (F x -ℝ c) (G y -ℝ d)))))
+          (JAbsolute
+            (λ x y →
+              connected x y *ℝ
+                ((F x -ℝ c) *ℝ (G y -ℝ d)))))
