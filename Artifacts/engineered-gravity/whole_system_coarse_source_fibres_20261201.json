@@ -64,7 +64,7 @@
     {
       "lane": "A_shielding",
       "branch": "apparatus_same_action",
-      "existing": "reciprocal shell + compliant support + multiport; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid",
+      "existing": "reciprocal shell + compliant support + multiport; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
       "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "neutral clock/tide inverse",
       "terminal_unpaid": [
@@ -92,7 +92,7 @@
     {
       "lane": "C_radion",
       "branch": "KK_physical_alternative",
-      "existing": "Casimir + same metric + winding; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid",
+      "existing": "Casimir + same metric + winding; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
       "missing_coarse_weld": "Actual nonisometric action, spectrum/vertical PDE, Earth match and fifth-force budget.",
       "receiver": "matched Earth and fifth force",
       "terminal_unpaid": [
@@ -120,7 +120,7 @@
     {
       "lane": "E_coherent_OCT369",
       "branch": "apparatus_same_action",
-      "existing": "OCT effective Ward + support; W15 original OCT model consumer and strain identifiability obstruction; W29 conditional weak-drive DC quotient and complete periodic stress virial guard, not actual source/receiver admission",
+      "existing": "OCT effective Ward + support; W15 original OCT model consumer and strain identifiability obstruction; W29 conditional weak-drive DC quotient and complete periodic stress virial guard, not actual source/receiver admission; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
       "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "independent neutral discriminator",
       "terminal_unpaid": [
@@ -134,7 +134,7 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller; W23 direct mixed wall coefficient, actual retained-history wall source parity, normal-prefix checkpoint written; nonzero independent initial jet defect retained; W29 conditional weak-drive DC quotient and complete periodic stress virial guard, not actual source/receiver admission",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller; W23 direct mixed wall coefficient, actual retained-history wall source parity, normal-prefix checkpoint written; nonzero independent initial jet defect retained; W29 conditional weak-drive DC quotient and complete periodic stress virial guard, not actual source/receiver admission; W30–31 separate plane-wave tidal flux comparator, not DC or actual emitter",
       "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
@@ -162,7 +162,7 @@
     {
       "lane": "H_lift",
       "branch": "apparatus_same_action",
-      "existing": "signed inverse + multiport; W15 original OCT model consumer and strain identifiability obstruction",
+      "existing": "signed inverse + multiport; W15 original OCT model consumer and strain identifiability obstruction; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
       "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "independent neutral free fall",
       "terminal_unpaid": [
@@ -176,7 +176,7 @@
     {
       "lane": "I_hybrid",
       "branch": "apparatus_same_action",
-      "existing": "reciprocal Hessian + support Ward; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid",
+      "existing": "reciprocal Hessian + support Ward; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes; W26–28 actual conditional massive reciprocal l=1 transmission and Earth incident reverse roots, passive dynamic work frontier; support and microscopic ports unpaid; W29 finite chameleon background and analytic depression/tangent bound, supported mass-port Hessian, sampled contrast reverse; physical material port unpaid; W30–31 conditional microscopic thermal direct vertex vs susceptibility, relaxed source storage and Earth normalized orbital comparison; no calibrated physical port",
       "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "work ledger and neutral curvature",
       "terminal_unpaid": [
@@ -190,7 +190,7 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller; W23 direct mixed wall coefficient, actual retained-history wall source parity, normal-prefix checkpoint written; nonzero independent initial jet defect retained",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller; W23 direct mixed wall coefficient, actual retained-history wall source parity, normal-prefix checkpoint written; nonzero independent initial jet defect retained; W30–31 separate plane-wave tidal flux comparator, not DC or actual emitter",
       "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
@@ -744,6 +744,57 @@
       "mean_state_correction": true,
       "quartic_resonance_active_sign": "POSITIVE_LOCAL_INCREMENT",
       "complete_cycle_virial": "ANALYTIC_CONDITIONAL"
+    },
+    "physical_paid": false
+  },
+  "w30_31": {
+    "proof": "Docs/proofs/EngineeredGravityPhysicalPortAndWholeSystemBudget20261202.md",
+    "scope": "PARTIAL_PHYSICAL_REVERSE_PORT_AND_BUDGET_NO_ADMITTED_DEVICE",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_physical_port_budget.py",
+      "blob": "af5eabfc46945120cf1d20e6bbbfde707705ffa0",
+      "sha256": "d7e41906919cb706a94ced338d07cc8eefc9813be5ba6f337e0c6836eabec808",
+      "exit_code": 0,
+      "thermal_fixtures": 13,
+      "hessian_comparisons": 39
+    },
+    "oct": {
+      "owner_blob": "f87d3177861f4c61f924d5ed6d137870a13abb4a",
+      "scope": "LOCAL_SOURCE_EQUIVALENT_HSINGLE_EXCERPT_ONLY",
+      "rows": 4,
+      "exit_code": 0,
+      "physical_vertex_admitted": false
+    },
+    "hybrid": {
+      "target": 0.1848347378312281,
+      "curvature_J_m3_per_q2": 8.136163761251242e+42,
+      "perturbation_field_energy_massless_comparator_J": 5203304047.091703,
+      "material_storage_lower_J_over_smax": 1.49102988421044e+43,
+      "physical_paid": false
+    },
+    "earth": {
+      "altitude_m": [
+        1000,
+        400000,
+        2000000
+      ],
+      "normalized_r2g_residual": [
+        -0.000008991628862031753,
+        -0.0036355053806073068,
+        -0.018771623010393368
+      ],
+      "empirical_comparison": false
+    },
+    "wave": {
+      "scope": "WEAK_PLANE_TIDAL_NOT_DC",
+      "freq_Hz": [
+        100,
+        1000000
+      ],
+      "flux_W_m2": [
+        3.9128945119587367e+30,
+        3.912894511958737e+22
+      ]
     },
     "physical_paid": false
   }
