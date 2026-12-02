@@ -109,30 +109,6 @@
           '';
         };
 
-        dashiAgda = pkgs.agdaPackages.mkDerivation {
-          pname = "dashi-agda";
-          version = "local";
-          src = ./.;
-          libraryName = "dashi-agda";
-          libraryFile = "dashi-agda.agda-lib";
-          meta = {
-            description = "DASHI Agda library with local DCHoTT and Cubical dependencies";
-          };
-          buildInputs = [
-            pkgs.agdaPackages.standard-library
-            dchottAgda
-            cubicalLocal
-          ];
-          buildPhase = ''
-            runHook preBuild
-            cp -R ${dchottSrc}/. DCHoTT-Agda
-            cp -R ${cubicalSrc}/. cubical
-            rm -f dchott-agda.agda-lib
-            agda ${agdaArgs} DASHI/Everything.agda
-            runHook postBuild
-          '';
-        };
-
         authoritativeCheck = pkgs.runCommand "dashi-agda-authoritative-check" {
           buildInputs = [ agdaWithDashiDeps pkgs.glibcLocales pkgs.python3 ];
           src = ./.;
