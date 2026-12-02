@@ -81,10 +81,11 @@ module.exports={inject,extract,graph,writeResult,blob,pin,anchor};
 if(require.main===module){
  const [op,a,b]=process.argv.slice(2);
  if(op==="patch"){
-  const hook=fs.readFileSync(path.join(__dirname,"blaze_kept_export.rs.inc"),"utf8");
+  const profile=b||"baseline";need(profile==="baseline"||profile==="control","capture fixture profile");
+  const hook=fs.readFileSync(path.join(__dirname,profile==="control"?"blaze_kept_export_control.rs.inc":"blaze_kept_export.rs.inc"),"utf8");
   const source=fs.readFileSync(a,"utf8"),next=inject(source,hook);if(next!==source)fs.writeFileSync(a,next);
  }else if(op==="extract"){
   need(fs.statSync(a).size<=64*1024*1024,"capture log bound");
   writeResult(extract(fs.readFileSync(a,"utf8")),b);
- }else throw Error("usage: node blaze_kept_capture.js patch TASK_RS | extract LOG NEW_OUTPUT_DIR");
+ }else throw Error("usage: node blaze_kept_capture.js patch TASK_RS [baseline|control] | extract LOG NEW_OUTPUT_DIR");
 }
