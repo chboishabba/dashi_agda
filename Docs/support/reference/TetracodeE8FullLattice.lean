@@ -312,4 +312,111 @@ theorem sourceTurn_square (x : Z8) (hx : sourceMember x) :
 #print axioms sourceTurn_norm
 #print axioms sourceTurn_pair
 
+-- Coordinate matrices derived from the existing chart, not guessed from
+-- root counts. Columns of doubledBasis are the actual targetChart ∘ forward
+-- applied to the eight coefficient unit vectors. Physical basis = B/2.
+def sourceAction (c : Z8) : Z8 :=
+  ![c 1 - c 6 + c 7,
+    c 1 + c 4 - c 5 - 2*c 6 + 2*c 7,
+    -c 0 - c 1 - c 2 - c 6 - c 7,
+    -2*c 0 - 2*c 1 - 2*c 2 - c 3 + c 4 + c 5 - 2*c 6 - 2*c 7,
+    -c 1 - c 3 + c 4 - 2*c 6,
+    -2*c 0 - c 1 - c 3 + c 5 - 2*c 7,
+    c 0 + c 2 + c 6,
+    -c 1 + c 2 - c 4 + c 5 + 3*c 6 - 2*c 7]
+
+theorem sourceAction_conjugacy (c : Z8) :
+    targetChart (forward (sourceAction c)) =
+      quarterTurn (targetChart (forward c)) := by
+  funext i
+  fin_cases i <;> simp [targetChart, forward, sourceAction, quarterTurn] <;> ring
+
+theorem sourceTurn_chart (c : Z8) :
+    sourceTurn (sourceChart c) = sourceChart (sourceAction c) := by
+  simp only [sourceTurn, toTarget, source_read_chart]
+  rw [← sourceAction_conjugacy c]
+  simp only [toSource, target_read_chart, backward_forward]
+
+theorem sourceAction_square (c : Z8) :
+    sourceAction (sourceAction c) = fun i => -c i := by
+  funext i
+  fin_cases i <;> simp [sourceAction] <;> ring
+
+open Matrix in
+def actionMatrix : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![0,1,0,0,0,0,-1,1;
+    0,1,0,0,1,-1,-2,2;
+    -1,-1,-1,0,0,0,-1,-1;
+    -2,-2,-2,-1,1,1,-2,-2;
+    0,-1,0,-1,1,0,-2,0;
+    -2,-1,0,-1,0,1,0,-2;
+    1,0,1,0,0,0,1,0;
+    0,-1,1,0,-1,1,3,-2]
+
+open Matrix in
+def doubledBasis : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![3,3,2,2,-1,-1,3,3;
+    1,1,0,0,-1,-1,1,1;
+    1,1,0,2,-1,-1,1,1;
+    1,1,2,0,-1,-1,1,1;
+    -1,-1,0,0,-1,1,3,-3;
+    -1,-1,0,0,-1,1,1,-1;
+    -1,1,0,0,-1,1,1,-1;
+    1,-1,0,0,-1,1,1,-1]
+
+open Matrix in
+def gramMatrix : Matrix (Fin 8) (Fin 8) ℤ :=
+  !![4,3,2,2,-1,-2,2,4;
+    3,4,2,2,-1,-2,2,4;
+    2,2,2,1,-1,-1,2,2;
+    2,2,1,2,-1,-1,2,2;
+    -1,-1,-1,-1,2,0,-3,0;
+    -2,-2,-1,-1,0,2,0,-3;
+    2,2,2,2,-3,0,6,0;
+    4,4,2,2,0,-3,0,6]
+
+open Matrix in
+theorem matrix_action_exact (c : Z8) :
+    actionMatrix *ᵥ c = sourceAction c := by
+  funext i
+  fin_cases i <;>
+    simp [actionMatrix, sourceAction, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> ring
+
+open Matrix in
+theorem matrix_basis_exact (c : Z8) :
+    doubledBasis *ᵥ c = targetChart (forward c) := by
+  funext i
+  fin_cases i <;>
+    simp [doubledBasis, targetChart, forward, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> ring
+
+-- Literal rational input matrices for the upstream definition, with the
+-- physical (not doubled) Euclidean Gram. The full real-basis witness is
+-- still to be assembled in the upstream Lake environment.
+def actionQ : Matrix (Fin 8) (Fin 8) ℚ := actionMatrix.map (fun x => (x : ℚ))
+def gramQ : Matrix (Fin 8) (Fin 8) ℚ := gramMatrix.map (fun x => (x : ℚ))
+
+theorem actionQ_integral (i j : Fin 8) : ∃ z : ℤ, actionQ i j = z :=
+  ⟨actionMatrix i j, rfl⟩
+
+theorem actionQ_root : actionQ ^ 2 = -1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [actionQ, actionMatrix, pow_two, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply]
+
+theorem actionQ_isometry : actionQᵀ * gramQ * actionQ = gramQ := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [actionQ, gramQ, actionMatrix, gramMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+
+theorem basis_gram_exact :
+    doubledBasisᵀ * doubledBasis = 4 • gramMatrix := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [doubledBasis, gramMatrix, Matrix.mul_apply, Fin.sum_univ_succ]
+
+#print axioms sourceAction_conjugacy
+#print axioms actionQ_root
+#print axioms actionQ_isometry
+#print axioms basis_gram_exact
+
 end DASHI.TetracodeE8FullLattice
