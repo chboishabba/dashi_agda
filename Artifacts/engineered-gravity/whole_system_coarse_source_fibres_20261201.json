@@ -64,7 +64,7 @@
     {
       "lane": "A_shielding",
       "branch": "apparatus_same_action",
-      "existing": "reciprocal shell + compliant support + multiport; W15 original OCT model consumer and strain identifiability obstruction",
+      "existing": "reciprocal shell + compliant support + multiport; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes",
       "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "neutral clock/tide inverse",
       "terminal_unpaid": [
@@ -92,7 +92,7 @@
     {
       "lane": "C_radion",
       "branch": "KK_physical_alternative",
-      "existing": "Casimir + same metric + winding",
+      "existing": "Casimir + same metric + winding; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes",
       "missing_coarse_weld": "Actual nonisometric action, spectrum/vertical PDE, Earth match and fifth-force budget.",
       "receiver": "matched Earth and fifth force",
       "terminal_unpaid": [
@@ -106,7 +106,7 @@
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
-      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof; W18 prepared compatible initial-data density with mass-anchor repair; W19 first-graph Lp/Holder slope bootstrap proof candidate; W10.5/10.7 actual existing scaled common graph, linear generator, Picard and anchored on-shell recovery reaudited W20",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof; W18 prepared compatible initial-data density with mass-anchor repair; W19 first-graph Lp/Holder slope bootstrap proof candidate; W10.5/10.7 actual existing scaled common graph, linear generator, Picard and anchored on-shell recovery reaudited W20; W25 independent canonical gradient and local positive-Lambda interior scale thresholds",
       "missing_coarse_weld": "Independent analytic review/formalization and actual compatible iteration acceptance of existing W10.7 candidate; all-parity interior and physical receiver.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
@@ -148,7 +148,7 @@
     {
       "lane": "G_warp_junction",
       "branch": "declared_moving_worldtube",
-      "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor; W13.3 full spherical moving extrinsic trace donor source written, replay required",
+      "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor; W13.3 full spherical moving extrinsic trace donor source written, replay required; W25 independent canonical gradient and local positive-Lambda interior scale thresholds",
       "missing_coarse_weld": "Actual source-native material/finite thickness, stability adverse; general moving source/exterior and physical viability.",
       "receiver": "exterior causal observer",
       "terminal_unpaid": [
@@ -176,7 +176,7 @@
     {
       "lane": "I_hybrid",
       "branch": "apparatus_same_action",
-      "existing": "reciprocal Hessian + support Ward; W15 original OCT model consumer and strain identifiability obstruction",
+      "existing": "reciprocal Hessian + support Ward; W15 original OCT model consumer and strain identifiability obstruction; W25 conditional Earth available scalar frontier, massless shell inverse/kinetic margin and signed dipole, original Casimir parameter thresholds, distinct model scopes",
       "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "work ledger and neutral curvature",
       "terminal_unpaid": [
@@ -584,6 +584,72 @@
       "P0.5 feasible witness or scoped obstruction",
       "P1 numerical/native validation"
     ],
+    "physical_paid": false
+  },
+  "w25": {
+    "proof": "Docs/proofs/EngineeredGravitySourceOwnedPhysicalFrontiers20261202.md",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_source_frontiers.py",
+      "blob": "996490dcdc9f29811ad34144dcb3a1d0822be21d",
+      "sha256": "ee8810e8767b7877412fe26b5f7ecfe7c1d7feeaf0b37df70d5e17eea359c899",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_EXACT_CONDITIONAL_AND_NUMERIC_THRESHOLDS"
+    },
+    "earth": {
+      "scope": "UNIFORM_SPHERE_CANONICAL_SCALAR_UNCHANGED_TENSOR_IDEAL_REMOVAL",
+      "targets": [
+        0.01,
+        0.1,
+        0.2,
+        0.24
+      ],
+      "minimum_range_m": [
+        128759.66326409894,
+        1498158.53848457,
+        5077169.478251987,
+        14787031.581475867
+      ],
+      "passive_limit": 0.25
+    },
+    "shell": {
+      "scope": "MASSLESS_CONSTANT_ORDER_NORMALIZED_KINETIC_BLOCK",
+      "f": 0.125,
+      "tau": [
+        0.96,
+        0.6,
+        0.2,
+        0.04
+      ],
+      "coupling": [
+        0.46291004988627615,
+        1.851640199545103,
+        4.535573676110728,
+        11.109841197270596
+      ],
+      "kinetic_margin": [
+        0.6319951894410686,
+        0.19092546676347233,
+        0.0443911011965703,
+        0.007973171982118703
+      ],
+      "dipole": [
+        0.12961481396815724,
+        0.32403703492039304,
+        0.264575131106459,
+        0.12961481396815744
+      ]
+    },
+    "casimir": {
+      "scope": "THREE_ORIGINAL_CONDITIONAL_FINITE_SUM_SPECTRA_SOURCE_EQUIVALENT",
+      "primary_10_percent_radius_m": 1.850822236296247e-15,
+      "primary_20_percent_radius_m": 3.4071923501709367e-15,
+      "primary_short_range_fraction": 3.4323435905721915e-20
+    },
+    "scale": {
+      "scalar_gradient_J_m3": 171995475496.20593,
+      "vacuum_interior_J": 6.60277293016452e+27,
+      "scalar_point_trace_mass_kg": 440794540251.4122
+    },
     "physical_paid": false
   }
 }
