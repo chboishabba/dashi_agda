@@ -137,9 +137,9 @@ module Extension {C Q} (A : P.CyclicPhaseCoefficientAuthority C Q)
     (trans (cong₂ _⊕_ (mZeroL u) (mZeroR u)) (aZeroL z))
 
   pairCancel : ∀ a b c → a ⊞ b ≡ a ⊞ c → b ≡ c
-  pairCancel a b c eq = pairExt
-    (cancel (low a) (low b) (low c) (cong low eq))
-    (cancel (high a) (high b) (high c) (cong high eq))
+  pairCancel (pair a b) (pair c d) (pair e f) eq = pairExt
+    (cancel a c e (cong low eq))
+    (cancel b d f (cong high eq))
 
   alphaNonzero : (u ≡ z → ⊥) → alpha ≡ zeroPair → ⊥
   alphaNonzero nz eq = nz (cong high eq)
