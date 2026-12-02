@@ -75,3 +75,18 @@ causalLoadExchange : (x z b t g : ℚ) →
     + z * (t * b * x - z)
   ≡ 0ℚ - (g * (b * x) * (b * x) + z * z)
 causalLoadExchange x z b t g = R.solve-∀ x z b t g
+
+-- Local lab-frame work is neutral-frame work less mechanical transfer.
+neutralFrameWork : (e w j : ℚ) →
+  e * j ≡ (e + w) * j - w * j
+neutralFrameWork e w j = R.solve-∀ e w j
+
+-- Pullback by the SAME physical trace coefficient, with cell volume.
+cellWorkPullback : (v p s x : ℚ) →
+  x * (v * p * s * p * x) ≡ v * (p * x) * s * (p * x)
+cellWorkPullback v p s x = R.solve-∀ v p s x
+
+-- Antisymmetric Hall exchange cancels between two coordinates.
+hallWorkCancellation : (h x y : ℚ) →
+  x * (h * y) - y * (h * x) ≡ 0ℚ
+hallWorkCancellation h x y = R.solve-∀ h x y
