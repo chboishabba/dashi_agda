@@ -53,6 +53,10 @@ def jobs(work):
         for phase,folder in [('zero-control','zero_'),('solve','response_')]:
             rows.append((tag+'_'+phase,[f8,phase,'--work',str(fwork),*opts],
                          [fwork/folder/('mode_%d.npz'%i) for i in range(3)],[tag+'_source']))
+            for i in range(3):
+                name=tag+'_wall_'+('zero_' if phase=='zero-control' else 'response_')+str(i)
+                dest=fwork/(name+'.npz')
+                rows.append((name,['check_f8_original_wall_geometry_history.py','--work',str(fwork),'--mode',str(i),'--output',str(dest)]+(['--zero'] if phase=='zero-control' else []),[dest],[tag+'_'+phase]))
     return rows
 
 def validate(name,outputs):
@@ -74,6 +78,11 @@ def validate(name,outputs):
         with np.load(outputs[0],allow_pickle=False) as f:
             if len(f['t'])<3 or not all(np.isfinite(f[key]).all() for key in ('total_ward','em_equation_defect','fluid_exchange_defect','homogeneous_maxwell')):
                 raise ValueError('incomplete G4 exchange')
+    elif '_wall_' in name:
+        with np.load(outputs[0],allow_pickle=False) as f:
+            keys=('bulk_weyl_tetrad','intrinsic_weyl_tetrad','bulk_tidal','intrinsic_tidal','israel_defect','material_ward','ricci_normal','normal_einstein','geometric_codazzi_identity','geometric_gauss_identity','gauss_tensor_defect')
+            if not all(len(f[key])==len(f['t']) and np.isfinite(f[key]).all() for key in keys):raise ValueError('wall diagnostic incomplete')
+            if '_wall_zero_' in name and any(np.max(abs(f[key]))!=0 for key in keys):raise ValueError('wall zero control nonzero')
     elif name in ('G3','G4'):
         d=json.loads(outputs[0].read_text())
         if d['lane']!=name or d['history_sha256']!=sha(outputs[1]):raise ValueError('G3/G4 history mismatch')
@@ -83,7 +92,7 @@ def validate(name,outputs):
             with np.load(p,allow_pickle=False) as f:
                 if name.endswith('_source'):
                     if len(f['Q'])!=len(f['t']):raise ValueError('partial source')
-                    if not all(len(f[key])==len(f['t']) and np.isfinite(f[key]).all() for key in ('Q','Q_reduced','gauge_quadratic','gauge_gradient')):raise ValueError('nonfinite/incomplete quadratic source')
+                    if not all(len(f[key])==len(f['t']) and np.isfinite(f[key]).all() for key in ('Q','Q_reduced','gauge_quadratic','gauge_gradient','wall_bulk_weyl','wall_intrinsic_weyl','wall_matter_cross','wall_extrinsic')):raise ValueError('nonfinite/incomplete quadratic source')
                 else:
                     if len(f['state'])!=len(f['t']):raise ValueError('partial response')
                     if not all(len(f[key])==len(f['t']) and np.isfinite(f[key]).all() for key in ('state','harmonic','harmonic_linear','harmonic_quadratic','boundary')):raise ValueError('nonfinite/incomplete quadratic response')

@@ -106,8 +106,8 @@
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
-      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof",
-      "missing_coarse_weld": "Uniform higher mixed graph/endpoint bounds and compatible approximating existence, nonspherical Cauchy and receiver.",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof; W18 prepared compatible initial-data density with mass-anchor repair",
+      "missing_coarse_weld": "Uniform lifespan and higher mixed graph bounds independent of shrinking endpoint collars; nonspherical Cauchy and receiver.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -134,8 +134,8 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written",
-      "missing_coarse_weld": "Execute original corrected source/response; actual complete quadratic Codazzi/initial/physical incoming constraints and full Weyl/96 receiver; F actual apparatus emitter.",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer",
+      "missing_coarse_weld": "Execute corrected original histories and wall diagnostics; physical causal exterior, material-comoving/96 native receiver; actual emitter for F.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
@@ -190,8 +190,8 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written",
-      "missing_coarse_weld": "Execute original corrected source/response; actual complete quadratic Codazzi/initial/physical incoming constraints and full Weyl/96 receiver; F actual apparatus emitter.",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer",
+      "missing_coarse_weld": "Execute corrected original histories and wall diagnostics; physical causal exterior, material-comoving/96 native receiver; actual emitter for F.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -274,14 +274,14 @@
   },
   "original_retarded_all_sector": {
     "checker": "scripts/check_f8_original_retarded_all_sector.py",
-    "blob": "2ba0a61725993cac8817ef8c51cd3e8d7e1b558d",
-    "status": "QUADRATIC_RELATIVE_GAUGE_SOURCE_WRITTEN_NOT_EXECUTED",
+    "blob": "9cdb864bb51e16bdfae1692fcc0b03b1c1c79b11",
+    "status": "QUADRATIC_WALL_GEOMETRY_SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "Original common-clock bulk/wall/control histories and finite 15-component reduced retarded collar, independent residual and partial tidal readout; full IBVP and physical receiver unpaid",
     "physical_paid": false
   },
   "original_coarse_campaign": {
     "runner": "scripts/run_engineered_gravity_original_coarse_campaign.py",
-    "blob": "3b966b7a2d5be6b6590596c9d2a2f678c48ba354",
+    "blob": "ae902b0a00e61ef4f272d292e632c2a897463b8a",
     "status": "SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "90s local bounded per-job campaign; source/receipt fingerprints; no physical acceptance"
   },
@@ -356,6 +356,35 @@
       "blob": "3b966b7a2d5be6b6590596c9d2a2f678c48ba354",
       "status": "SOURCE_WRITTEN_NOT_EXECUTED"
     },
+    "physical_paid": false
+  },
+  "w18": {
+    "proof": "Docs/proofs/EngineeredGravityWallGeometryAndPreparedDensity20261202.md",
+    "kernel": {
+      "path": "scripts/check_f8_quadratic_wall_geometry.py",
+      "blob": "0bf37eed33b20aa6fd5f95cd1a04f30a4ce0e1c5",
+      "local_sha256": "220e3bfb827c8df4d57582b744ff08e861731422af745d785b1c2d897bc6f665",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_COEFFICIENT_REGRESSION"
+    },
+    "consumer": {
+      "path": "scripts/check_f8_original_wall_geometry_history.py",
+      "blob": "cb527094e706e97a41ec9177897b33684e90df50",
+      "local_sha256": "1c1540ac9137a64f691f65ef6e7a7b05e76def5819adfc29c2617a4da66590de",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_SYNTHETIC_ZERO_CONTROL"
+    },
+    "solver": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "9cdb864bb51e16bdfae1692fcc0b03b1c1c79b11",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "campaign": {
+      "path": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+      "blob": "ae902b0a00e61ef4f272d292e632c2a897463b8a",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "density": "WRITTEN_CONDITIONAL_PREPARED_INITIAL_DATA_DENSITY_NOT_UNIFORM_LIFESPAN",
     "physical_paid": false
   }
 }

@@ -15,6 +15,8 @@ import sympy as s
 from scipy.interpolate import CubicSpline
 
 PINS = {
+    "check_f8_quadratic_wall_geometry.py": "0bf37eed33b20aa6fd5f95cd1a04f30a4ce0e1c5",
+    "check_f8_original_wall_geometry_history.py": "cb527094e706e97a41ec9177897b33684e90df50",
     "check_f8_quadratic_relative_harmonic.py": "0b9717f24631600f0b30f857ac80eb2268b68990",
     "check_f8_characteristic_history.py": "f559bc7906e3e70156f45aec4dd7e15c9cdd3595",
     "check_f8_full_band_wall_controller.py": "6a03d87d4ddd13455105377fbe20b97ff7d7a102",
@@ -139,6 +141,11 @@ def source_at(t,n,interp,table):
     from check_f8_quadratic_relative_harmonic import ordered_gauge
     raw=np.zeros((5,5),complex);swap=raw.copy();negative=raw.copy()
     gauge=np.zeros(5,complex);ggrad=np.zeros((5,5),complex)
+    wallgeo=None
+    if n==0:
+        from check_f8_quadratic_wall_geometry import linear,zerojet,quadratic
+        from check_f8_characteristic_history import bump
+        wallgeo=linear(t,zerojet());wallgeo['matter_cross']=np.zeros(4,complex)
     a,_,_,_,_=geo(t,n);z=1/a;B=np.sqrt(1+z*z)
     # Deferred reconstruction: one transformed jet per distinct radius, not
     # once per azimuthal pair. Preserve quadrature summation order.
@@ -153,6 +160,12 @@ def source_at(t,n,interp,table):
         negative+=w*ordered(jets(-p,A,*gp),jets(-q,G,*gq),z)
         v,s=ordered_gauge(P,Q,z);u,h=ordered_gauge(Q,P,z)
         gauge+=w*(v+u)/2;ggrad+=w*(s+h)/2
+        if wallgeo is not None:
+            # GN relative spatial TT jets, same coefficient-free history,
+            # same signed pair and cp*cq quadrature weight as Ricci.
+            Pi=np.zeros((4,4));Pj=Pi.copy();Pi[1:,1:]=bump(t)*A;Pj[1:,1:]=bump(t)*G
+            vals=quadratic(t,jets(p,A,*interp(rp)),jets(q,G,*interp(rq)),Pi,Pj)
+            for name,value in vals.items():wallgeo[name]+=w*value
     # Same normal-parallel GN orthonormal frame as the bulk operator.
     L=np.eye(5)*z
     L[0,0]=L[4,4]=z*B;L[0,4]=L[4,0]=-z*z
@@ -160,7 +173,7 @@ def source_at(t,n,interp,table):
         raise ValueError('frame conversion')
     sym=(raw+swap+raw.T+swap.T)/4
     Ric=L.T@sym@L;V=L.T@gauge;S=L.T@ggrad@L
-    return Ric,raw,swap,negative,V,S
+    return Ric,raw,swap,negative,V,S,wallgeo
 
 def _source_phase(args):
     from check_f8_material_clock_controller import source_shear_bound
@@ -181,21 +194,24 @@ def _source_phase(args):
     print('original history captured; constructing signed convolution tables',flush=True)
     history=CubicSpline(clock,states,axis=0)
     tables=[kernel_tables(K,k,args.nodes,Q) for k in ks]
-    names=['Q','raw','swap','negative','gauge_quadratic','gauge_gradient','Q_reduced','jet_defect','T','C','R','controller']
+    from check_f8_quadratic_wall_geometry import linear,zerojet
+    wallnames=list(linear(1.,zerojet()))+['matter_cross']
+    names=['Q','raw','swap','negative','gauge_quadratic','gauge_gradient','Q_reduced','jet_defect','T','C','R','controller']+['wall_'+x for x in wallnames]
     rows={key:list(old[key]) if old is not None else [] for key in names}
     start=time.monotonic();first=len(rows['Q'])
     for i in range(first,len(ts)):
-        t=ts[i];bulk=[];raw=[];swap=[];negative=[];gauges=[];grads=[];defects=[]
+        t=ts[i];bulk=[];raw=[];swap=[];negative=[];gauges=[];grads=[];defects=[];wallvals=None
         for x in n:
             interp,defect=bulk_jets(H,history,t,x)
             v=[source_at(t,x,interp,tab) for tab in tables]
-            b,a,c,d,g,h=map(np.array,zip(*v))
+            b,a,c,d,g,h=map(np.array,zip(*(row[:6] for row in v)))
+            if x==0:wallvals=[np.array([row[6][name] for row in v]) for name in wallnames]
             bulk.append(b);raw.append(a);swap.append(c);negative.append(d);gauges.append(g);grads.append(h);defects.append(defect)
         T,C,R=map(np.array,zip(*(H.known_ward(t,k,Qrot=Q,muS=muS) for k in ks)))
         vals=[np.array(bulk).swapaxes(0,1),np.array(raw).swapaxes(0,1),
               np.array(swap).swapaxes(0,1),np.array(negative).swapaxes(0,1),
               np.array(gauges).swapaxes(0,1),np.array(grads).swapaxes(0,1),
-              (np.array(bulk)-np.array(grads)).swapaxes(0,1),np.array(defects),T,C,R,H.ctrl(t)]
+              (np.array(bulk)-np.array(grads)).swapaxes(0,1),np.array(defects),T,C,R,H.ctrl(t)]+wallvals
         for key,val in zip(names,vals):
             if not np.isfinite(val).all():raise ValueError(('nonfinite source',key))
             rows[key].append(val)
