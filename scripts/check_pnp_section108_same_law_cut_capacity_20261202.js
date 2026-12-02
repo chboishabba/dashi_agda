@@ -17,9 +17,9 @@ function receipt(run,c,N){
  return {mask,end,side:JSON.stringify([mask,end]),key:JSON.stringify([cross,end]),J:cross.length}
 }
 function cut(tape,M,N,T,c,E,runs,stats,full=true){
- let A=new Map(),Z=new Map(),cross=0;
+ let A=new Map(),Z=new Map(),ends=new Map(),cross=0;
  for(let x of E){
-  let z=receipt(runs[x],c,N);cross+=z.J;
+  let z=receipt(runs[x],c,N);cross+=z.J;inc(ends,JSON.stringify(z.end));
   if(!A.has(z.key))A.set(z.key,{z,L:new Set(),R:new Set(),words:[]});
   let a=A.get(z.key);ck(a.z.side===z.side,"mask from transcript");
   let l=x&z.mask,r=x&~z.mask;a.L.add(l);a.R.add(r);a.words.push(x);
@@ -55,9 +55,16 @@ function cut(tape,M,N,T,c,E,runs,stats,full=true){
   stats.fibres++;
  }
  if(full)ck(den>=recDen,"aggregate conditional MI");
+ const endNum=countProduct(ends);
+ // Ownership is itself derived from the paid crossing transcript. Charge
+ // H(mask|end) as well as I(left;right|mask,end), conditioning only on
+ // the common terminal row, not on an uncharged adaptive partition.
+ ck(endNum>=num,"mask entropy");
+ ck(endNum<=recDen*(1n<<BigInt(E.length+(B+1)*cross)),"end-conditioned prefix-code");
+ let maskH=([ ...ends.values()].reduce((a,m)=>a+m*Math.log2(m),0)-[...Z.values()].reduce((a,w)=>a+w.words.length*Math.log2(w.words.length),0))/(E.length||1);
  ck(num<=recDen*(1n<<BigInt(E.length+(B+1)*cross)),"aggregate prefix-code");
  stats.conflicts+=conflicts;
- return {num,den,recDen,cross,B,I:E.length?I/E.length:0,H:E.length?H/E.length:0,closure:closure.size}
+ return {num,endNum,den,recDen,cross,B,maskH,I:E.length?I/E.length:0,H:E.length?H/E.length:0,closure:closure.size}
 }
 function trie(N,L){
  let base=1<<N;return {read:()=>true,step(q,v,x){
@@ -68,26 +75,30 @@ function trie(N,L){
  }}
 }
 function campaign(tape,enumerator){
- let stats={machines:0,cutChecks:0,fibres:0,replays:0,conflicts:0,positive:0,commonLawChecks:0,correctMCSP:0,negative:0,rows:[]};
+ let stats={machines:0,cutChecks:0,fibres:0,replays:0,conflicts:0,positive:0,adaptivePositive:0,commonLawChecks:0,correctMCSP:0,negative:0,rows:[]};
  const all={read:()=>true,step:(q,v,x)=>x===2?[-1,v,0]:[0,v,1]};
  const copy={read:()=>true,step:(q,v,x)=>x===2?[-1,v,0]:[0,x,1]};
  const pair={read:()=>true,step(q,v,x){
   if(q===0)return x===2?[-1,v,0]:[1+x,v,1];
   return x===q-1?[0,v,-1]:[-2,v,0]
  }};
+ const adaptive={read:()=>true,step(q,v,x){
+  if(q===0)return x===2?[-1,v,0]:[1+x,v,x];
+  return x===2?[-2,v,0]:[0,v,q===2?-1:0]
+ }};
  const parity={read:()=>true,step:(q,v,x)=>x===2?[q?-2:-1,v,0]:[q^x,v,q?1:-1]};
  let seed=108369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)};
  for(let N of [4,6,8]){
-  let T=24,Ms=[["all",all],["copy",copy],["pair",pair],["parity",parity]];
+  let T=24,Ms=[["all",all],["copy",copy],["pair",pair],["adaptive",adaptive],["parity",parity]];
   if(N!==6)for(let s of [0,1,2])Ms.push(["mcsp"+s,trie(N,new Set(enumerator.tables(Math.log2(N),s).D.keys()))]);
   for(let k=0;k<8;k++){let q=4,R=seq(q).map(()=>!!rnd(2)),D=seq(q).map(()=>seq(3).map(()=>seq(3).map(()=>[rnd(q+2)-2,rnd(3),rnd(3)-1])));Ms.push(["random"+k,{read:s=>R[s],step:(s,v,x)=>D[s][v][x]}])}
   for(let [name,M] of Ms){
    let runs=seq(2**N).map(x=>tape.run(M,x,N,T)),E=seq(2**N).filter(x=>runs[x].accept);
    if(name.startsWith("mcsp")){let L=enumerator.tables(Math.log2(N),Number(name.slice(4))).D;ck(E.length===L.size&&E.every(x=>L.has(x)),"complete language");stats.correctMCSP++}
    if(!E.length)continue;
-   let n=1n,d=1n,cross=0,cap=0,totalI=0,totalH=0;
+   let n=1n,d=1n,cross=0,cap=0,totalI=0,totalH=0,totalMask=0;
    for(let c=0;c<T;c++){
-    let z=cut(tape,M,N,T,c,E,runs,stats);n*=z.num;d*=z.den;cross+=z.cross;cap+=E.length+(z.B+1)*z.cross;totalI+=z.I;totalH+=z.H;
+    let z=cut(tape,M,N,T,c,E,runs,stats);n*=z.endNum;d*=z.den;cross+=z.cross;cap+=E.length+(z.B+1)*z.cross;totalI+=z.I;totalH+=z.H;totalMask+=z.maskH;stats.adaptivePositive+=+(z.endNum>z.num);
     stats.cutChecks++;stats.positive+=+(z.num>z.den);
    }
    let time=E.reduce((s,x)=>s+runs[x].rows.length-1,0);
@@ -95,6 +106,7 @@ function campaign(tape,enumerator){
    ck(n<=d*(1n<<BigInt(cap)),"same law entropy budget");
    stats.commonLawChecks++;stats.machines++;
    if(name==="pair"){ck(Math.abs(totalI-N/2)<1e-9,"pair control");stats.rows.push({N,name,accept:E.length,I:totalI,H:totalH,averageCross:cross/E.length,averageTime:time/E.length})}
+   if(name==="adaptive"){ck(Math.abs(totalMask-N/2)<1e-9,"adaptive mask demand");stats.rows.push({N,name,accept:E.length,I:totalI,maskH:totalMask,averageCross:cross/E.length,averageTime:time/E.length})}
    if(name.startsWith("mcsp"))ck(n===d,"one-owner correct control");
    // A proper selected accepting ensemble need not be rectangle-closed.
    // All-accept, pair-repeated words: use a cut splitting the first pair.
@@ -104,7 +116,7 @@ function campaign(tape,enumerator){
    }
   }
  }
- ck(stats.positive>0&&stats.negative===3&&stats.correctMCSP===6,"controls");
+ ck(stats.positive>0&&stats.adaptivePositive>0&&stats.negative===3&&stats.correctMCSP===6,"controls");
  return stats
 }
 module.exports={campaign,receipt,cut};
