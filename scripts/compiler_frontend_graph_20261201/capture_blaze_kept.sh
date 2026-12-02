@@ -8,6 +8,8 @@ fi
 # Host Rust builds the exporter test, not the subject program. The test
 # calls Blaze's actual frontend, type checker and kept-record lowering.
 # This avoids executing Blaze-generated AArch64 code on x86-64.
+profile=${HF_BLAZE_FIXTURE_PROFILE:-baseline}
+case "$profile" in baseline|control) ;; *) echo "invalid fixture profile" >&2; exit 2;; esac
 runner=${HF_BLAZE_CAPTURE_RUNNER:-blaze}
 case "$runner" in
     blaze) tools=(blaze) ;;
@@ -36,11 +38,15 @@ if [[ ! -e "$out" ]]; then
     mkdir -- "$out"
     git -C "$upstream" worktree add --detach "$out/upstream" "$rev"
     printf '%s\n' "$rev" > "$out/upstream-revision"
+    printf '%s\n' "$profile" > "$out/fixture-profile"
 else
     [[ -d "$out/upstream" && -f "$out/upstream-revision" && $(cat "$out/upstream-revision") == "$rev" ]] || {
         echo "Not a matching capture directory" >&2; exit 2;
     }
 fi
+previous=baseline
+if [[ -f "$out/fixture-profile" ]]; then previous=$(cat "$out/fixture-profile"); fi
+[[ $previous == "$profile" ]] || { echo "use a fresh capture directory for a different fixture profile" >&2; exit 2; }
 scratch="$out/upstream"
 [[ $(git -C "$scratch" rev-parse HEAD) == "$rev" ]] || { echo "scratch revision changed" >&2; exit 2; }
 # Reject other tracked edits. The single known instrumentation file is the
@@ -48,13 +54,14 @@ scratch="$out/upstream"
 while IFS= read -r changed; do
     [[ -z "$changed" || "$changed" == "$rel" ]] || { echo "unexpected scratch edit: $changed" >&2; exit 2; }
 done < <(git -C "$scratch" diff --name-only HEAD)
-node "$here/blaze_kept_capture.js" patch "$scratch/$rel"
+node "$here/blaze_kept_capture.js" patch "$scratch/$rel" "$profile"
 mkdir -p "$out/attempts"
 attempt=$(mktemp -d "$out/attempts/run.XXXXXX")
 printf '%s\n' "$rev" > "$attempt/upstream-revision"
 printf '%s\n' "$pin" > "$attempt/oracle-blob"
 printf 'Capture attempt: %s\n' "$attempt" >&2
 printf '%s\n' "$runner" > "$attempt/runner"
+printf '%s\n' "$profile" > "$attempt/fixture-profile"
 if [[ $runner == cargo-host ]]; then
     [[ $(uname -s) == Linux && $(uname -m) == x86_64 ]] || { echo "cargo-host mode currently expects x86_64 Linux" >&2; exit 2; }
     nightly=$(cat "$scratch/pins/toolchain")
@@ -117,7 +124,7 @@ fi
 node "$here/blaze_kept_capture.js" extract "$attempt/test.log" "$attempt/records"
 (
     cd "$attempt"
-    files=(upstream-revision oracle-blob runner blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json)
+    files=(upstream-revision oracle-blob runner fixture-profile blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json)
     if [[ $runner == cargo-host ]]; then
         files+=(cargo-metadata.json cargo-build.jsonl cargo-build.stderr build-exit-status host-test-path host-test.sha256 host-test-list.txt host-test-name)
     fi
