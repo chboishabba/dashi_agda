@@ -4692,3 +4692,51 @@ The persistent source forest and transform atlas are now composed
 in source; do not recast their integration as a remaining
 unimplemented abstraction. No universal speedup or fastest-pi
 claim; Turing completeness acceptance remains separate.
+
+
+### COMP6x — independent root + ledger-only restoration; cost-weighted retention pilot (2 December)
+
+Entry e46f28d174c6a5968efc93ee73c673c53f1c3c3a. Six intervening commits already own device CRT,
+grouped carry, hierarchical scan, persistent valuation and private
+replay-only GPU candidate modes; see Paper9WholeSystemClosure20261201.
+Do not reimplement those. Reuse Paper9StablePrefixTreeExact.exactSameLeaves
+and the ordered valuation cut; the existing checkpoint format is unchanged.
+
+Checkpoint default still independently recomputes original signed GMP
+P/Q/T (all three exact equality checks). It parses the actual stored
+association and derives its residual prime ledger without nonleaf
+signed arithmetic or materialized local cancellation factors. Verify
+the two ledger products against |P| and Q before installing. Original
+double replay remains explicit fullTree referee; no cache publication
+on refusal. The improvement is removal of one full signed tree walk,
+not elimination of independent multiplication or demonstrated cheaper
+wall time. No authenticated hash or modular fingerprint substitutes
+for source verification. Only latest retained root is serialized.
+
+Optional bitWorkDensity retention ranks estimated root-coordinate bits
+times binary levels per charged payload byte. Historical longest-span
+ordering remains default. This is a proxy, not measured per-node work,
+not exact optimization and not full transient/RSS accounting. Both
+policies use the same occurrence and payload bounds. Referee now checks
+both restoration modes, identical checkpoint bytes and exact factor
+ledgers, all poisoned inputs under both modes, plus weighted/unweighted
+root and budget controls. Source-written, not executed here.
+
+Remaining whole P0:
+1. Run full native checkpoint/publication and matched restore timings,
+   alternate policy order to control cache effects; separate parse,
+   source replay, ledger, admission and publication cost. Extend to
+   all retained intervals with explicit bounded aggregate accounting,
+   share independent source witnesses across nested intervals. No
+   cheap trustless multiplication-free verification claim.
+2. Pay exact radix-2 stage/orthogonality/padding/inverse proof and
+   Montgomery instruction/backend correspondence; compose grouped CRT
+   and hierarchy already written. Kernel-check source graph.
+3. Implement blocked products past single-transform cap and independent
+   scratch-disjoint concurrent groups, preserve signed source and
+   independent immutable proof publication. Distinguish replay-only
+   private candidates from already checked retained arithmetic.
+4. RX 580 matched full-certificate producer/replay/publication/RSS/VRAM
+   campaign, then select measured GMP/GPU crossover and retention policy.
+   No CI, no user hardware or kernel execution in this cut; no speed
+   or record claim.

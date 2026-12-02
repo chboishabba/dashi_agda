@@ -1,8 +1,8 @@
 #pragma once
 // Bounded, untrusted checkpoint for the actual latest StableForest root.
-// No trust in hashes or stored arithmetic: replay actual plan and compare
-// independent original GCD root before installing. Does not persist trace
-// cache or promise faster cold restore. Source and codec schema explicit.
+// Independent original GCD root before installing; default restores
+// the parsed association's ledger without a second signed P/Q/T walk.
+// Full replay remains a referee. No hash trust or cold speed claim.
 #include "pi_p0_stable_prefix_forest.hpp"
 #include <fstream>
 namespace paper9_valuation {
@@ -43,7 +43,9 @@ struct PrefixCheckpoint {
   integer(out,f.last.value->x.p);integer(out,f.last.value->x.q);integer(out,f.last.value->x.t);
   require(bool(out),"checkpoint write");
  }
- static void restore(std::istream& in,StableForest& dest,size_t encodedBytes,unsigned replayLimit=defaultReplayLimit){
+ enum class ReplayMode { rootAndLedger, fullTree };
+ static void restore(std::istream& in,StableForest& dest,size_t encodedBytes,unsigned replayLimit=defaultReplayLimit,
+                     ReplayMode mode=ReplayMode::rootAndLedger){
   require(!dest.last.value&&dest.cache.empty(),"restore into nonempty forest");
   // Encoded hex may use two bytes per GMP byte; allowance is deliberately
   // conservative and independent of process RSS. No oversized allocations.
@@ -53,11 +55,23 @@ struct PrefixCheckpoint {
   size_t nodes=0;auto p=plan(in,0,n,nodes,dest.budget/sizeof(StableForest::Plan));
   Triple supplied{integer(in,encodedBytes),integer(in,encodedBytes),integer(in,encodedBytes)};
   require(in.peek()==EOF&&!in.bad(),"checkpoint trailing bytes");
-  StableForest staging(dest.budget);staging.atlas.extend(6*n);
-  // Actual stored plan replay, not a relabelled canonical association.
-  auto rebuilt=staging.reopen(p);
-  require(same(rebuilt.x,supplied),"checkpoint poisoned root");
+  StableForest staging(dest.budget,dest.retentionPolicy);staging.atlas.extend(6*n);
+  // Literal midpoint source binds all signed coordinates. Plan parsing
+  // binds ordered leaves; Paper9StablePrefixTreeExact supplies the
+  // association theorem (kernel acceptance remains pending).
   require(same(split(0,n,2),supplied),"checkpoint independent source replay");
+  Node rebuilt;
+  if(mode==ReplayMode::fullTree){
+   rebuilt=staging.reopen(p);
+   require(same(rebuilt.x,supplied),"checkpoint poisoned root");
+  }else{
+   auto ledger=staging.reopenLedger(p);
+   Z absoluteP=supplied.p;if(absoluteP<0)absoluteP=-absoluteP;
+   require(product(ledger.p,0,ledger.p.size())==absoluteP&&
+           product(ledger.q,0,ledger.q.size())==supplied.q,
+           "checkpoint factor ledger mismatch");
+   rebuilt={std::move(supplied),std::move(ledger.p),std::move(ledger.q)};
+  }
   StableForest::Entry e{std::make_shared<Node>(std::move(rebuilt)),p,nodes*sizeof(StableForest::Plan)};
   auto cost=StableForest::payload(e);require(cost<=dest.budget,"checkpoint retained allowance");
   staging.last=std::move(e);staging.lastN=n;staging.peakStableBytes=cost;

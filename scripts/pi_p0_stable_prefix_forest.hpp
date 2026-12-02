@@ -42,7 +42,16 @@ struct StableForest {
  size_t budget,stableBytes=0,peakStableBytes=0;
  uint64_t evicted=0;Stats stats;
  static constexpr unsigned tile=256;
- explicit StableForest(size_t bytes):budget(bytes){}
+ enum class RetentionPolicy { span, bitWorkDensity };
+ RetentionPolicy retentionPolicy;
+ explicit StableForest(size_t bytes,RetentionPolicy policy=RetentionPolicy::span)
+  :budget(bytes),retentionPolicy(policy){}
+ // Proxy for saved bit-work: root coordinate bits times binary levels.
+ // This is a heuristic, not measured cycles or an optimality assertion.
+ static long double retentionDensity(Key k,const Entry& e){
+  unsigned levels=0;for(unsigned n=k.second-k.first-1;n;n>>=1)++levels;
+  return static_cast<long double>(bits(*e.value))*std::max(1u,levels)/payload(e);
+ }
  static size_t payload(const Entry& e){
   const auto& n=*e.value;
   return sizeof(Entry)+sizeof(Key)+sizeof(Node)+e.planBytes+
@@ -67,7 +76,13 @@ struct StableForest {
  void retain(Work& w,size_t limit){
   for(auto& c:w.candidates)cache.emplace(c.first,std::move(c.second));
   std::vector<Key> keys;for(const auto& c:cache)keys.push_back(c.first);
-  std::sort(keys.begin(),keys.end(),[](Key a,Key b){auto x=a.second-a.first,y=b.second-b.first;return x!=y?x>y:a<b;});
+  if(retentionPolicy==RetentionPolicy::bitWorkDensity){
+   std::map<Key,long double> scores;
+   for(const auto& k:keys)scores.emplace(k,retentionDensity(k,cache.at(k)));
+   std::sort(keys.begin(),keys.end(),[&](Key a,Key b){
+    auto x=scores.at(a),y=scores.at(b);return x!=y?x>y:a<b;
+   });
+  }else std::sort(keys.begin(),keys.end(),[](Key a,Key b){auto x=a.second-a.first,y=b.second-b.first;return x!=y?x>y:a<b;});
   stableBytes=0;for(const auto& k:keys){auto it=cache.find(k);auto n=payload(it->second);if(n>limit-stableBytes){cache.erase(it);++evicted;}else stableBytes+=n;}
  }
  static void reused(Work& w,unsigned n){w.stats.reused+=n-1;++w.stats.hit;}
@@ -188,6 +203,27 @@ struct StableForest {
    }
   }
   return admit(n,w,std::move(plan.slots[root].value));
+ }
+ // Ledger-only reconstruction of the actual association: no nonleaf
+ // signed P/Q/T multiplication, factor materialization or trace emission.
+ Ledger ledgerRange(unsigned a,unsigned b)const{
+  if(a>=b)throw std::logic_error("invalid ledger interval");
+  if(b-a==1){auto n=leaf(a,&atlas);return {std::move(n.p),std::move(n.q)};}
+  auto m=a+(b-a)/2;auto l=ledgerRange(a,m),r=ledgerRange(m,b);
+  auto c=ledgerJoin(std::move(l.p),l.q,r.p,std::move(r.q));
+  return {std::move(c.p),std::move(c.q)};
+ }
+ Ledger reopenLedger(const PlanPtr& p)const{
+  if(!p||p->a>=p->b)throw std::logic_error("invalid ledger plan");
+  if(!p->l&&!p->r){
+   if(p->b-p->a>tile)throw std::logic_error("invalid ledger tile");
+   return ledgerRange(p->a,p->b);
+  }
+  if(!p->l||!p->r||p->l->a!=p->a||p->l->b!=p->r->a||p->r->b!=p->b)
+   throw std::logic_error("invalid ledger incidence");
+  auto l=reopenLedger(p->l),r=reopenLedger(p->r);
+  auto c=ledgerJoin(std::move(l.p),l.q,r.p,std::move(r.q));
+  return {std::move(c.p),std::move(c.q)};
  }
  // Reopen the actual logical association, not a different canonical tree.
  // A tile uses the original deterministic midpoint recursion. A composite

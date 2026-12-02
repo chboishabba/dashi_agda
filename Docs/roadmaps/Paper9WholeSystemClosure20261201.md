@@ -315,3 +315,11 @@ Replay-only publication failure controls added to the local receipt referee: val
 ### P0 — retained forest replay-only integration
 
 Reused the actual stable forest and canonical trace cache, not a second association implementation. Explicit gpu_ntt_forest_replay, gpu_schoolbook_forest_replay and gpu_ntt_device_forest_replay modes use the same immutable session publisher; all occurrences must replay before any publication. Candidate-only policy skips repeated per-product GMP and materialized ledger checks but keeps GCD, exact division, positive denominator, shape/status guards and canonical ledger agreement. Retention is private untrusted arithmetic, not proof authority; CPU tiles remain explicit. The existing exhaustive forest modes remain unchanged by default. Device-native CRT and recursive carry are available on the retained replay path. Physical hardware and complete session acceptance pending.
+
+### P0 — checkpoint verification cut
+
+See COMP6x in Paper9PiP0MasterNativeGMPConsolidation20261123.md. Independent
+GMP source equality remains mandatory. Ledger-only restoration eliminates
+the duplicate signed tree walk; fullTree referee remains selectable.
+Optional bit-work-density retention is not promoted until matched evidence.
+Source-written checkpoint controls; no execution claim.
