@@ -68,8 +68,10 @@ function kernel(){
 // Python refine is the mathematical donor; this is a shared-budget JS arm.
 // Partition cells preserve original assignment incidences. Exact local
 // histograms and label capacities stay separate from unknown frontier mass.
-function adaptiveObserve(F,n,k,p,b,limit,B,intrinsic=false,audit=null){
+function adaptiveObserve(F,n,k,p,b,limit,B,intrinsic=false,audit=null,bypass=false){
  let r=roots(F,n,k,p,b),S=coalesce(r.out,B),front=[],lo=[0n,0n,0n],hi=lo.slice(),stats={cells:0,splits:0,units:0,exact:0,rankBuilds:0,rankHits:0,peak:0,components:0,componentPoints:0,intrinsicComponents:0,intrinsicPoints:0,intrinsicFreeMax:0,balanced:0},L=BigInt(n+2*k-1);
+ let found=null;
+ function witness(x,kind){if(!bypass||found!==null)return;let bits=seq(n).map(i=>Number(x>>BigInt(i)&1n));B.pay(1+n+F.reduce((a,c)=>a+1+c.length,0));if(F.every(c=>c.some(l=>bits[Math.abs(l)-1]===Number(l>0))))found={status:'WITNESS',witness:String(x&((1n<<BigInt(n))-1n)),bypass:kind,stats};}
  function sums(h,w){let t=h.reduce((a,b)=>a+b,0n);return h.map(v=>w*(3n*v-t))}
  function account(c,sgn){for(let d=0;d<3;d++){lo[d]+=sgn*c.lo[d];hi[d]+=sgn*c.hi[d]}}
  function prepare(s){let cols=seq(s.n).map(i=>s.R.map(row=>row[i])),ext=cols.map((c,i)=>c.concat([s.obs[i]])),tables=new Map();
@@ -90,7 +92,8 @@ function adaptiveObserve(F,n,k,p,b,limit,B,intrinsic=false,audit=null){
   return v*pow(2,T.free.size-used.size)
  }
  function convolution(a,b){B.pay(9);return seq(3).map(i=>a.reduce((v,x,j)=>v+x*b[mod(i-j)],0n))}
- function exactComponents(s,F,R,t,o){
+ function exactComponents(s,F,R,t,o,prefix){
+  let candidate=prefix;
   // Separate on the original row and clause supports; no split on the
   // observable, whose histogram combines by convolution.
   let parent=new Map(R.map(i=>[i,i]));
@@ -108,15 +111,16 @@ function adaptiveObserve(F,n,k,p,b,limit,B,intrinsic=false,audit=null){
   let H=[0n,0n,0n];H[o]=1n;
   for(let g of G.values()){stats.components++;let h=[1n,0n,0n];
    if(!g.F.length&&!g.rows.length){for(let i of g.I){B.pay();let v=[1n,0n,0n];v[s.obs[i]]+=1n;h=convolution(h,v)}}
-   else {h=[0n,0n,0n];for(let x=0;x<2**g.I.length;x++){stats.componentPoints++;B.pay(1+g.I.length*(1+g.rows.length)+g.F.reduce((a,c)=>a+1+c.length,0));let v=new Map(g.I.map((i,j)=>[i,x>>j&1]));if(g.F.every(c=>c.some(l=>v.get(Math.abs(l)-1)===Number(l>0)))&&g.rows.every(j=>mod(g.I.reduce((a,i)=>a+s.R[j][i]*v.get(i),0))===t[j]))h[mod(g.I.reduce((a,i)=>a+s.obs[i]*v.get(i),0))]++}}
+   else {let first=true;h=[0n,0n,0n];for(let x=0;x<2**g.I.length;x++){stats.componentPoints++;B.pay(1+g.I.length*(1+g.rows.length)+g.F.reduce((a,c)=>a+1+c.length,0));let v=new Map(g.I.map((i,j)=>[i,x>>j&1]));if(g.F.every(c=>c.some(l=>v.get(Math.abs(l)-1)===Number(l>0)))&&g.rows.every(j=>mod(g.I.reduce((a,i)=>a+s.R[j][i]*v.get(i),0))===t[j])){h[mod(g.I.reduce((a,i)=>a+s.obs[i]*v.get(i),0))]++;if(bypass&&first){for(let i of g.I)if(v.get(i))candidate|=1n<<BigInt(i);first=false}}}}
    H=convolution(H,h)
-  }return H
+  }if(bypass&&H.some(x=>x>0n))witness(candidate,'exact sector representative');return H
  }
  // Section97: existing Python component_bounds/local donor, now on the
 // actual JS signed observer. Normalize the augmented original row system,
 // factor the row/clauses incidence, and enumerate free Boolean coordinates
 // instead of ambient coordinates. No assumption that all charts split.
-function intrinsicComponents(s,F,R,t,o){
+function intrinsicComponents(s,F,R,t,o,prefix){
+ let candidate=prefix;
  let A=s.R.map((r,j)=>R.map(i=>r[i]).concat([t[j]])),n=R.length,p=0;
  B.pay(1+A.length*(n+1));
  for(let j=0;j<n&&p<A.length;j++){
@@ -140,18 +144,18 @@ function intrinsicComponents(s,F,R,t,o){
   let piv=g.rows.map(r=>r.findIndex(x=>x)),free=g.I.filter(i=>!piv.includes(i));
   if(!g.rows.length&&!g.F.length){let h=[1n,0n,0n];for(let i of g.I){let v=[1n,0n,0n];v[s.obs[R[i]]]+=1n;h=convolution(h,v)}H=convolution(H,h);continue}
   if(free.length>5){unknown=true;continue}
-  let h=[0n,0n,0n];stats.intrinsicComponents++;stats.intrinsicFreeMax=Math.max(stats.intrinsicFreeMax,free.length);
+  let h=[0n,0n,0n],first=true;stats.intrinsicComponents++;stats.intrinsicFreeMax=Math.max(stats.intrinsicFreeMax,free.length);
   for(let a=0;a<2**free.length;a++){
    stats.intrinsicPoints++;B.pay(1+n+g.rows.length*(1+free.length)+g.F.reduce((q,c)=>q+1+c.length,0));
    let x=Array(n).fill(0);for(let j=0;j<free.length;j++)x[free[j]]=a>>j&1;
    for(let j=0;j<piv.length;j++){let r=g.rows[j];x[piv[j]]=mod(r[n]-free.reduce((q,i)=>q+r[i]*x[i],0))}
    if(g.I.some(i=>x[i]===2)||!g.F.every(c=>c.some(([i,b])=>x[i]===b)))continue;
-   h[mod(g.I.reduce((q,i)=>q+s.obs[R[i]]*x[i],0))]++;
+   h[mod(g.I.reduce((q,i)=>q+s.obs[R[i]]*x[i],0))]++;if(bypass&&first){for(let i of g.I)if(x[i])candidate|=1n<<BigInt(R[i]);first=false}
   }
   if(h.every(x=>x===0n))return [0n,0n,0n];
   H=convolution(H,h);
  }
- if(!unknown)return H;
+ if(!unknown){if(bypass&&H.some(x=>x>0n))witness(candidate,'intrinsic sector representative');return H}
  // An exactly balanced factor annihilates every nontrivial C3 character,
  // irrespective of the remaining histogram. Only the signed contrast is
  // zero; this must NEVER be used as a zero-count or empty-source result.
@@ -159,22 +163,23 @@ function intrinsicComponents(s,F,R,t,o){
  return null
 }
 
- function cell(s,F,R,t,o){
+ function cell(s,F,R,t,o,prefix=0n){
   stats.cells++;B.pay(1+R.length+F.reduce((a,c)=>a+1+c.length,0));
-  while(true){if(F.some(c=>!c.length))return null;let c=F.find(c=>c.length===1);if(!c)break;let i=Math.abs(c[0])-1,v=Number(c[0]>0);ck(R.includes(i));B.pay(1+R.length+F.reduce((a,c)=>a+1+c.length,0));F=restrict(F,i,v);R=R.filter(j=>j!==i);t=add(t,s.cols[i],-v);o=mod(o+v*s.obs[i]);stats.units++}
-  let H=exactComponents(s,F,R,t,o);
-  if(H===null&&intrinsic&&(intrinsic!=="gated"||R.length<=12||R.length-s.R.length<=5))H=intrinsicComponents(s,F,R,t,o);
+  while(true){if(F.some(c=>!c.length))return null;let c=F.find(c=>c.length===1);if(!c)break;let i=Math.abs(c[0])-1,v=Number(c[0]>0);ck(R.includes(i));B.pay(1+R.length+F.reduce((a,c)=>a+1+c.length,0));F=restrict(F,i,v);R=R.filter(j=>j!==i);t=add(t,s.cols[i],-v);o=mod(o+v*s.obs[i]);if(bypass&&v)prefix|=1n<<BigInt(i);stats.units++}
+  if(bypass){witness(prefix,'source projection after unit propagation');if(found)return null}
+  let H=exactComponents(s,F,R,t,o,prefix);
+  if(H===null&&intrinsic&&(intrinsic!=="gated"||R.length<=12||R.length-s.R.length<=5))H=intrinsicComponents(s,F,R,t,o,prefix);
   if(H==="balanced"){stats.exact++;return {lo:[0n,0n,0n],hi:[0n,0n,0n],done:true}}
   if(H!==null){stats.exact++;let v=sums(H,s.w);return {lo:v,hi:v.slice(),done:true}}
   let C=capacity(s,F,R,t);if(!C)return null;
   let E=seq(3).map(d=>{let q=capacity(s,F,R,t.concat([mod(d-o)]),true);return q<C?q:C});
   let a=[],b=[];
   for(let d=0;d<3;d++){let neg=E.reduce((a,b,j)=>a+(j===d?0n:b),0n);if(neg>C)neg=C;let u=2n*s.w*E[d],v=-s.w*neg;a.push((u<0n?u:0n)+(v<0n?v:0n));b.push((u>0n?u:0n)+(v>0n?v:0n))}
-  return {s,F,R,t,o,lo:a,hi:b,done:a.every((v,i)=>v===b[i])}
+  return {s,F,R,t,o,prefix,lo:a,hi:b,done:a.every((v,i)=>v===b[i])}
  }
  function push(c){if(!c)return;account(c,1n);if(!c.done)front.push(c)}
- function visit(s,F,R,t,o,parent=null,branch=null){let c=cell(s,F,R,t,o);if(audit&&s.occ.some(([i])=>i===1)){let id=audit.nodes.length;let z={id,parent,branch,state:c&&!c.done?'live':'closed',split:null,children:[]};audit.nodes.push(z);if(parent===null)audit.root=id;else audit.nodes[parent].children.push(id);if(c)c.auditId=id}return c}
- for(let s0 of S){if(s0.w===0n)continue;let s=prepare(s0);push(visit(s,s.F,seq(s.n),s.t,s.offset))}
+ function visit(s,F,R,t,o,parent=null,branch=null,prefix=0n){let c=cell(s,F,R,t,o,prefix);if(audit&&s.occ.some(([i])=>i===1)){let id=audit.nodes.length;let z={id,parent,branch,state:c&&!c.done?'live':'closed',split:null,children:[]};audit.nodes.push(z);if(parent===null)audit.root=id;else audit.nodes[parent].children.push(id);if(c)c.auditId=id}return c}
+ for(let s0 of S){if(s0.w===0n)continue;let s=prepare(s0);push(visit(s,s.F,seq(s.n),s.t,s.offset));if(found)return found}
  let low=lo.slice(),high=hi.slice();
  for(;;){
   stats.peak=Math.max(stats.peak,front.length);
@@ -196,7 +201,7 @@ function intrinsicComponents(s,F,R,t,o){
   let freq=new Map(c.R.map(i=>[i,0]));for(let cl of c.F)for(let l of cl){B.pay();let i=Math.abs(l)-1;freq.set(i,freq.get(i)+1)}
   let i=c.R.reduce((a,j)=>freq.get(j)>freq.get(a)?j:a),R=c.R.filter(j=>j!==i);
   if(audit&&c.auditId!==undefined){let z=audit.nodes[c.auditId];z.state='split';z.split=i+1}
-  for(let v of [0,1])push(visit(c.s,restrict(c.F,i,v),R,add(c.t,c.s.cols[i],-v),mod(c.o+v*c.s.obs[i]),c.auditId??null,v));
+  for(let v of [0,1]){push(visit(c.s,restrict(c.F,i,v),R,add(c.t,c.s.cols[i],-v),mod(c.o+v*c.s.obs[i]),c.auditId??null,v,bypass?c.prefix|(BigInt(v)<<BigInt(i)):0n));if(found)return found}
   stats.splits++;
  }
 }
@@ -232,7 +237,8 @@ function portfolio(F,n,K,B,adaptive=false,bypass=false){
   for(let k=1;k<=n+1;k++){
    let p=[],b=[],L=n+2*k-1,stage="contrast",reason=null;
    for(let i=0;i<L;i++){
-    let q=adaptive?adaptiveObserve(F,n,k,p,b,K,B,adaptive==="gated"?"gated":adaptive==="intrinsic"):observe(F,n,k,p,b,K,B);
+    let q=adaptive?adaptiveObserve(F,n,k,p,b,K,B,adaptive==="gated"?"gated":adaptive==="intrinsic",null,bypass):observe(F,n,k,p,b,K,B);
+    if(q.status==="WITNESS"){let x=BigInt(q.witness);B.pay(1+n+original.reduce((a,c)=>a+1+c.length,0));ck(original.every(c=>c.some(l=>Number(x>>BigInt(Math.abs(l)-1)&1n)===Number(l>0))),"original bypass");return {...q,trials,steps,work:B.cap-B.left}}
     if(!q.choose.length){reason="weighted frontier";break}
     let d=q.choose.reduce((a,j)=>q.lower[j]>q.lower[a]?j:a);
     if(p.length<n+k-1)p.push(d);else b.push(d);steps++
