@@ -19,7 +19,7 @@ int main(){try{
   for(unsigned d:{n,n+17,n/2,2*n}){
    auto r=reopened.request(d,true,4);reused+=reopened.stats.reused;t=Clock::now();auto oracle=split(0,d,2);coldMs+=elapsed(t);need(CP::same(r.value->x,oracle));++exact;
   }
-  auto refuse=[&](std::string b,size_t cap=budget,unsigned limit=1000000){
+  auto refuse=[&](std::string b,size_t cap=16*1024*1024,unsigned limit=1000000){
    V::StableForest f(cap);bool fail=false;try{restore(b,f,limit);}catch(const std::runtime_error&){fail=true;}
    need(fail&&!f.last.value&&f.cache.empty());++refusals;
   };
