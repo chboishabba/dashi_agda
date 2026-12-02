@@ -50,6 +50,20 @@ def rg_files(root, *flags):
                          allowed=(0, 1)).split(b"\0") if p}
 
 
+def removed_live_imports(index, head, *reference_trees):
+    """Detect lost live sources regardless of whether they were quarantined."""
+    reference_paths = set().union(*(set(t) for t in reference_trees))
+    removed = sorted(p for p in reference_paths - set(head)
+                     if p.startswith("DASHI/") and p.endswith(".agda"))
+    broken = []
+    for path in removed:
+        module = ".".join(Path(path).with_suffix("").parts)
+        importers = sorted(index.reverse_imports.get(module, ()))
+        if importers:
+            broken.append({"source": path, "module": module, "importers": importers})
+    return broken
+
+
 def accept(root, baseline=None, campaign_inventory=None, upstream="origin/master"):
     summary = json.loads((root / CAMPAIGN).read_text())
     before = tree(root, summary["base_commit"])
@@ -114,6 +128,7 @@ def accept(root, baseline=None, campaign_inventory=None, upstream="origin/master
     if reconciliation["identity_reconciliation"] != "complete":
         warnings.append("Original full candidate inventories not supplied; aggregate counts are not identity reconciliation.")
     upstream_report = {"ref": upstream, "status": "unavailable"}
+    upstream_tree = {}
     try:
         upstream_tree = tree(root, upstream)
         conflicts = sorted(src for src in moved
@@ -125,6 +140,12 @@ def accept(root, baseline=None, campaign_inventory=None, upstream="origin/master
             errors.append({"upstream_changed_archived_sources": conflicts})
     except RuntimeError as exc:
         warnings.append(str(exc))
+    # The archive receipt alone misses sources deleted outside that campaign.
+    # Compare against the original tree AND reconciled upstream, including
+    # modules formerly labelled "already absent". Never infer absence is safe.
+    removed_imports = removed_live_imports(index, head, before, upstream_tree)
+    if removed_imports:
+        errors.append({"removed_live_imports": removed_imports})
     dirty = run(root, "git", "status", "--porcelain", "--untracked-files=no").decode()
     if dirty:
         errors.append({"tracked_worktree_dirty": dirty})
@@ -132,6 +153,7 @@ def accept(root, baseline=None, campaign_inventory=None, upstream="origin/master
             "head": run(root, "git", "rev-parse", "HEAD").decode().strip(),
             "archive_files_checked": len(moved), "active_proofs_checked": len(active),
             "campaign": reconciliation, "upstream": upstream_report,
+            "removed_live_imports": removed_imports,
             "errors": errors, "warnings": warnings, "agda_invoked": False}
 
 

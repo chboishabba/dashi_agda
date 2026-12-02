@@ -12,3 +12,10 @@ Baseline: PR #1556 at `7ef3340595` and master have the same P33 norm module blob
 - [ ] If a deeper error appears, repair only the precise safe-cone/typing boundary. Do not weaken safe, introduce postulates, or promote Clay claims.
 
 Library reference: https://agda.github.io/agda-stdlib/master/Data.Rational.Properties.html and https://agda.github.io/agda-stdlib/v2.4/Data.Rational.Tactic.RingSolver.html ; actual host toolchain remains repository-sanctioned. No CI or Agda invoked in this commit. The four restored live historical sources from 7ef3340595 must remain intact.
+
+## Independent cleanup regression gate
+
+The four sources restored at 7ef3340595 are not present in the campaign quarantine path. Archive integrity alone cannot catch such deletions. The final acceptance now also compares every removed DASHI Agda path from the pre-campaign and upstream Git trees with the current reverse-import graph. A missing source with a live importer fails acceptance even if there is no archive entry. Regression fixture covers a deleted non-archived source and its restoration. The original baseline inventory caveat remains non-blocking; this check uses recoverable Git trees, not reconstructed candidate counts.
+
+- [x] Implement removed-source live-import check and regression fixture.
+- [ ] Run focused pytest and acceptance against the full reconciled tree.

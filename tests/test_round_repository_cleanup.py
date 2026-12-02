@@ -70,3 +70,24 @@ def test_blocked_candidate_retains_its_dependencies(tmp_path):
     assert gate["eligible_modules"] == 0
     assert dependent.exists()
     assert (root / "DASHI" / "Round1Exact.agda").exists()
+
+
+def test_acceptance_detects_missing_live_source_outside_archive(tmp_path):
+    from scripts.agda_import_cone import build_dependency_index
+    from scripts.round_cleanup_acceptance import removed_live_imports
+
+    root = repo(tmp_path)
+    lost = "DASHI/Round1Exact.agda"
+    live = "DASHI/Live.agda"
+    (root / live).write_text("module DASHI.Live where\nimport DASHI.Round1Exact\n",
+                             encoding="utf-8")
+    (root / lost).unlink()
+    head = {live: "live"}
+    master = {lost: "original", live: "live"}
+    broken = removed_live_imports(build_dependency_index(root), head, {}, master)
+    assert broken == [{"source": lost, "module": "DASHI.Round1Exact",
+                       "importers": ["DASHI.Live"]}]
+    # Restored source remains valid; no archive entry was ever necessary.
+    (root / lost).write_text("module DASHI.Round1Exact where\n", encoding="utf-8")
+    assert removed_live_imports(build_dependency_index(root),
+                                {**head, lost: "original"}, {}, master) == []
