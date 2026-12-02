@@ -357,3 +357,106 @@ module _
       (subst (λ x → absℝ (I (λ v → crossDensity m v *ℝ (f v -ℝ c))) ≤ℝ x)
         (IExt _ _ (λ v → absMul (crossDensity m v) (f v -ℝ c)))
         (IAbsBound (λ v → crossDensity m v *ℝ (f v -ℝ c))))
+
+  -- Local marginal BEFORE absolute value. A global TV bound would
+  -- charge remote changes even if the selected local word cannot see
+  -- them. A support ordering is an existing finite Haar permutation;
+  -- the arity equality only transports vector lengths.
+  prefixDisintegration :
+    ∀ {k e} (h : Vec Link (k + e) → ℝ) →
+    I h ≡ I (λ (front : Vec Link k) →
+      I (λ (outside : Vec Link e) → h (Original.appendVec front outside)))
+  prefixDisintegration {k = zero} h = refl
+  prefixDisintegration {k = suc k} {e} h =
+    Haar.integrateCongruent oneLink _ _
+      (λ first → prefixDisintegration {k = k} {e = e}
+        (λ rest → h (first V.∷ rest)))
+
+  originalOfSorted :
+    ∀ {m k e} → k + e ≡ Actual.pairCount m →
+    Haar.LinkPermutation (k + e) → Vec Link k → Vec Link e → CoarseVec m
+  originalOfSorted eq order front outside =
+    subst (Vec Link) eq
+      (Haar.permuteLinks (Cong.inverseProgram order)
+        (Original.appendVec front outside))
+
+  localCrossDensity :
+    ∀ {m k e} → (eq : k + e ≡ Actual.pairCount m) →
+    Haar.LinkPermutation (k + e) → Vec Link k → ℝ
+  localCrossDensity {m} {k} {e} eq order front =
+    I (λ (outside : Vec Link e) →
+      crossDensity m (originalOfSorted eq order front outside))
+
+  localIntegral :
+    ∀ {m k e} (eq : k + e ≡ Actual.pairCount m)
+      (order : Haar.LinkPermutation (k + e))
+      (h : CoarseVec m → ℝ) →
+    I h ≡ I (λ (front : Vec Link k) →
+      I (λ (outside : Vec Link e) →
+        h (originalOfSorted eq order front outside)))
+  localIntegral {k = k} {e} eq order h =
+    trans (sym (castIntegral eq h))
+      (trans
+        (Cong.actualWeightedReindex oneLink order
+          (λ v → h (subst (Vec Link) eq v)))
+        (prefixDisintegration {k = k} {e = e}
+          (λ v → h (subst (Vec Link) eq
+            (Haar.permuteLinks (Cong.inverseProgram order) v)))))
+
+  localCrossMassZero :
+    ∀ {m k e} (eq : k + e ≡ Actual.pairCount m)
+      (order : Haar.LinkPermutation (k + e)) →
+    I (localCrossDensity {m} eq order) ≡ 0ℝ
+  localCrossMassZero {m} eq order =
+    trans (sym (localIntegral eq order (crossDensity m))) (crossMassZero m)
+
+  -- For an ACTUAL local observable the exact signed marginal is its
+  -- entire cross residual. No independence of outside links assumed;
+  -- all their interactions remain inside localCrossDensity.
+  nativeCrossIsLocalCentered :
+    ∀ {m k e} (eq : k + e ≡ Actual.pairCount m)
+      (order : Haar.LinkPermutation (k + e))
+      (f : CoarseVec m → ℝ) (local : Vec Link k → ℝ) c →
+    (∀ front outside →
+      f (originalOfSorted eq order front outside) ≡ local front) →
+    nativeCross m f ≡ I (λ front →
+      localCrossDensity {m} eq order front *ℝ (local front -ℝ c))
+  nativeCrossIsLocalCentered {m} {k} {e} eq order f local c support =
+    trans (nativeCrossIsCentered m f c)
+      (trans
+        (localIntegral eq order (λ v → crossDensity m v *ℝ (f v -ℝ c)))
+        (IExt _ _
+          (λ front →
+            trans
+              (IExt _ _
+                (λ outside →
+                  cong (λ x → crossDensity m
+                    (originalOfSorted eq order front outside) *ℝ (x -ℝ c))
+                    (support front outside)))
+              (IRightScale
+                (λ outside → crossDensity m
+                  (originalOfSorted eq order front outside))
+                (local front -ℝ c)))))
+
+  nativeCrossLocalAbsoluteBound :
+    ∀ {m k e} (eq : k + e ≡ Actual.pairCount m)
+      (order : Haar.LinkPermutation (k + e))
+      (f : CoarseVec m → ℝ) (local : Vec Link k → ℝ) c →
+    (∀ front outside →
+      f (originalOfSorted eq order front outside) ≡ local front) →
+    absℝ (nativeCross m f) ≤ℝ
+      I (λ front → absℝ (localCrossDensity {m} eq order front)
+        *ℝ absℝ (local front -ℝ c))
+  nativeCrossLocalAbsoluteBound {m} eq order f local c support =
+    subst (λ x → x ≤ℝ I (λ front →
+      absℝ (localCrossDensity {m} eq order front)
+        *ℝ absℝ (local front -ℝ c)))
+      (sym (cong absℝ
+        (nativeCrossIsLocalCentered eq order f local c support)))
+      (subst
+        (λ x → absℝ (I (λ front →
+          localCrossDensity {m} eq order front *ℝ (local front -ℝ c))) ≤ℝ x)
+        (IExt _ _ (λ front → absMul
+          (localCrossDensity {m} eq order front) (local front -ℝ c)))
+        (IAbsBound (λ front →
+          localCrossDensity {m} eq order front *ℝ (local front -ℝ c))))
