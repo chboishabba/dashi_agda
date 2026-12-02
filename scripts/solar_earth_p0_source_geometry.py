@@ -37,7 +37,7 @@ def lin(root):
         return a
     period=[50,100,200,300,500,1000,None]
     conductance=[3,5,10,20]
-    rows=lambda labels,k1,k2:[dict(scenario=x,alfven_GW=float(a),joule_GW=float(b)) for x,a,b in zip(labels,vec(j,k1,len(labels)),vec(j,k2,len(labels)))]
+    rows=lambda labels,k1,k2:[dict(scenario=x,alfven_GW=float(a),dc_poynting_native_magnitude_GW=float(b)) for x,a,b in zip(labels,vec(j,k1,len(labels)),vec(j,k2,len(labels)))]
     t=vec(p,"tplt",61); ds=vec(p,"dsfl",615)
     e,b=p["emrd_plts"],p["bphi_plts"]
     if e.shape!=(len(t),len(ds)) or b.shape!=e.shape or not np.isfinite(e).all() or not np.isfinite(b).all():
