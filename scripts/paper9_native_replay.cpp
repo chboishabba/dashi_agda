@@ -16,6 +16,7 @@
 #include <stdexcept>
 #include <string>
 #include <vector>
+#include "paper9_native_replay_residual.hpp"
 namespace {
 using Z=mpz_class;
 struct Triple { Z p,q,t; };
@@ -100,38 +101,55 @@ Rows receipt(const char* path){
 Z pow10(unsigned d){Z z;mpz_ui_pow_ui(z.get_mpz_t(),10,d);return z;}
 }
 std::string replay(const char* rp,const char* tp,const std::vector<std::string>& depthArgs,ReplayCache* cache){
+ using Clock=std::chrono::steady_clock;
+ auto phase=Clock::now();double parseSeconds=0,traceSeconds=0,coordinateSeconds=0,sqrtSeconds=0,cornerSeconds=0,residualSeconds=0,prefixSeconds=0;
+ auto tick=[&](double& dest){auto now=Clock::now();dest=std::chrono::duration<double>(now-phase).count();phase=now;};
+ bool shared=false,profile=false;
+ if(const char* flag=std::getenv("PAPER9_REPLAY_ENDPOINT_MODE")){
+  require(std::string(flag)=="direct"||std::string(flag)=="shared","endpoint mode");shared=std::string(flag)=="shared";
+ }
+ if(const char* flag=std::getenv("PAPER9_REPLAY_PROFILE")){
+  require(std::string(flag)=="0"||std::string(flag)=="1","profile flag");profile=std::string(flag)=="1";
+ }
  require(!depthArgs.empty(),"missing depths");auto rows=receipt(rp);
  auto val=[&](const char* k,size_t i=0){return integer(rows.at(k).at(i));};
  auto triple=[&](const char* k){return Triple{val(k),val(k,1),val(k,2)};};
  unsigned d=checkedIndex(rows.at("digits")[0],100000000),n=checkedIndex(rows.at("cutoff")[0],10000000),bits=checkedIndex(rows.at("root_bits")[0],400000000);
  require(n>0&&bits>0,"positive indices");std::vector<unsigned> depths;
  for(const auto& arg:depthArgs){auto j=checkedIndex(arg,d);require(depths.empty()||depths.back()<j,"ordered distinct depths");depths.push_back(j);}
- require(depths.back()==d,"deepest depth required");
+ require(depths.back()==d,"deepest depth required");tick(parseSeconds);
  Trace tr(tp,cache);tr.header(n);auto a=tr.walk(0,n);require(!tr.remaining&&tr.factors==n-1,"trace occurrence count or trailing data");
- if(cache)require(cache->computed+cache->reused==n-1,"cache occurrence count");
+ if(cache)require(cache->computed+cache->reused==n-1,"cache occurrence count");tick(traceSeconds);
  bool audit=false;
  if(const char* flag=std::getenv("PAPER9_REPLAY_AUDIT_COARSENING")){
   require(std::string(flag)=="0"||std::string(flag)=="1","coarsening audit flag");
   audit=std::string(flag)=="1";
  }
- auto next=leaf(n);auto b=join(a,next);require(equal(a,triple("prefix"))&&equal(b,triple("next_prefix")),"literal source coordinates");
- require(a.q>0&&b.q>0&&a.t>0&&b.t>0,"positive prefixes");
+ auto next=leaf(n);Z delta=a.p*next.t;Triple b{a.p*next.p,a.q*next.q,a.t*next.q+delta};require(equal(a,triple("prefix"))&&equal(b,triple("next_prefix")),"literal source coordinates");
+ require(a.q>0&&b.q>0&&a.t>0&&b.t>0,"positive prefixes");tick(coordinateSeconds);
  Z r=val("sqrt"),s=val("sqrt",1);require(s==(Z(1)<<bits)&&r>=0,"sqrt scale/sign");
  Z target=Z(10005)<<(2*bits),square=r*r;
  require(square<=target&&target<square+2*r+1,"sqrt witness");
- if(audit)require(target==10005*s*s&&r*r<=target&&target<(r+1)*(r+1),"sqrt direct audit");
+ if(audit)require(target==10005*s*s&&r*r<=target&&target<(r+1)*(r+1),"sqrt direct audit");tick(sqrtSeconds);
  // b.t*a.q-a.t*b.q = a.p*next.t*a.q, and a.q>0.
  // Only the sign of the original signed adjacent product is needed.
- bool swapped=a.p!=0&&next.t!=0&&((a.p<0)!=(next.t<0));
+ bool swapped=delta<0;
  if(audit)require(swapped==(a.t*b.q>b.t*a.q),"adjacent order direct audit");
  const Triple *lo=&a,*hi=&b;if(swapped)std::swap(lo,hi);
  Z ln=426880*r*hi->q,ld=s*hi->t,un=426880*(r+1)*lo->q,ud=s*lo->t;
  require(ln==val("low")&&ld==val("low",1)&&un==val("high")&&ud==val("high",1),"window corners");
- Z x=val("floor"),ten=pow10(d),lower=ten*ln-x*ld,upper=(x+1)*ud-ten*un;
+ Z x=val("floor");tick(cornerSeconds);
  // Ordered positive series views and r<=r+1 imply ordered corners.
  // Paper9NativeReplayEndpointExact.cornerCross pays the algebra.
  if(audit)require(ln*ud<=un*ld,"corner order direct audit");
- require(x>=0&&ld>0&&ud>0&&lower>=0&&lower<ld&&upper>0,"strict floor");
+ require(x>=0&&ld>0&&ud>0,"floor signs");
+ auto direct=[&](){Z ten=pow10(d);return paper9_replay_residual::Residuals{ten*ln-x*ld,(x+1)*ud-ten*un,ld,0};};
+ if(shared){
+  auto z=paper9_replay_residual::shared(a.q,a.t,next.q,delta,r,x,d,bits);
+  if(audit){auto v=direct();require((z.lower<<z.removedBits)==v.lower&&(z.upper<<z.removedBits)==v.upper&&(z.lowerDen<<z.removedBits)==v.lowerDen,"shared residual direct audit");}
+  require(paper9_replay_residual::admitted(z),"strict floor");
+ }else require(paper9_replay_residual::admitted(direct()),"strict floor");
+ tick(residualSeconds);
  auto text=x.get_str();auto sha=digest(text);require(text.size()==size_t(d)+1&&text.front()=='3'&&sha==rows.at("sha")[0],"decimal shape/digest");
  // Deepest admitted half-open bucket is contained in every coarsened
  // decimal bucket (BishopPiDecimalSourceCarryExact.receiptDropPrefix,
@@ -143,7 +161,11 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
   if(i)out<<',';
   out<<"{\"depth\":"<<j<<",\"floor\":\""<<v<<"\",\"sha256\":\""<<(j==d?sha:digest(v))<<"\"}";
  }
- out<<"]}";return out.str();
+ out<<"]}";tick(prefixSeconds);
+ if(profile)std::cerr<<"P9_REPLAY_PHASE digits="<<d<<" endpoint="<<(shared?"shared":"direct")<<" audit="<<audit
+  <<" parse_s="<<parseSeconds<<" trace_s="<<traceSeconds<<" coordinate_s="<<coordinateSeconds<<" sqrt_s="<<sqrtSeconds
+  <<" corner_s="<<cornerSeconds<<" residual_s="<<residualSeconds<<" prefix_s="<<prefixSeconds<<"\n";
+ return out.str();
 }
 int main(int argc,char** argv){try{
  require(argc>=4,"usage: native_replay receipt trace depth... | --session budget receipt trace count depth... ...");

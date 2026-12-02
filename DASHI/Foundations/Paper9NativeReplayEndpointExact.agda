@@ -54,3 +54,57 @@ module NaturalCut where
 -- The existing BishopPiDecimalSourceCarryExact coarsening owner pays
 -- the projection of the deepest bucket. Decoder and sign implementation
 -- correspondence are still explicit refinement obligations.
+
+-- Shared residual transport in additive balance form. No subtraction
+-- syntax or division authority: the signed residuals are literal integers
+-- and their balance equations can be transported by ring congruence.
+module SharedResidual where
+  open import Data.Integer.Solver using (module +-*-Solver)
+  open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
+
+  parentBalance : (r h x b t : I.ℤ) →
+    I._+_ (I._*_ (I._+_ r (I.+ 1)) h) (I._*_ (I._+_ x (I.+ 1)) (I._*_ b t)) ≡
+    I._+_ (I._+_ (I._*_ r h) (I._*_ x (I._*_ b t))) (I._+_ h (I._*_ b t))
+  parentBalance r h x b t =
+    solve 5 (λ r h x b t →
+      (r :+ con (I.+ 1)) :* h :+ (x :+ con (I.+ 1)) :* (b :* t) :=
+      (r :* h :+ x :* (b :* t)) :+ (h :+ b :* t)) refl r h x b t
+
+  adjacentBalance : (q x b t delta : I.ℤ) →
+    I._*_ x (I._*_ b (I._+_ (I._*_ q t) delta)) ≡
+    I._+_ (I._*_ q (I._*_ x (I._*_ b t))) (I._*_ x (I._*_ b delta))
+  adjacentBalance q x b t delta =
+    solve 5 (λ q x b t delta →
+      x :* (b :* (q :* t :+ delta)) :=
+      q :* (x :* (b :* t)) :+ x :* (b :* delta)) refl q x b t delta
+
+  -- If E+xBT=rH, then qE+xB(qT+delta)=qrH+xBdelta.
+  -- Consequently E'=qE-xBdelta is the unique adjacent lower residual.
+  lowerTransport : (q e x b t delta r h : I.ℤ) →
+    I._+_ e (I._*_ x (I._*_ b t)) ≡ I._*_ r h →
+    I._+_ (I._*_ q e) (I._*_ x (I._*_ b (I._+_ (I._*_ q t) delta))) ≡
+    I._+_ (I._*_ q (I._*_ r h)) (I._*_ x (I._*_ b delta))
+  lowerTransport q e x b t delta r h eq =
+    trans (solve 6 (λ q e x b t delta →
+      q :* e :+ x :* (b :* (q :* t :+ delta)) :=
+      q :* (e :+ x :* (b :* t)) :+ x :* (b :* delta)) refl q e x b t delta)
+      (cong (λ z → I._+_ (I._*_ q z) (I._*_ x (I._*_ b delta))) eq)
+
+  -- If U+(r+1)H=(x+1)BT, the adjacent upper residual is
+  -- qU+(x+1)Bdelta. This balance retains its sign.
+  upperTransport : (q u x b t delta r h : I.ℤ) →
+    I._+_ u (I._*_ (I._+_ r (I.+ 1)) h) ≡ I._*_ (I._+_ x (I.+ 1)) (I._*_ b t) →
+    I._+_ (I._+_ (I._*_ q u) (I._*_ (I._+_ x (I.+ 1)) (I._*_ b delta)))
+      (I._*_ q (I._*_ (I._+_ r (I.+ 1)) h)) ≡
+    I._*_ (I._+_ x (I.+ 1)) (I._*_ b (I._+_ (I._*_ q t) delta))
+  upperTransport q u x b t delta r h eq =
+    trans (solve 7 (λ q u x b delta r h →
+      (q :* u :+ (x :+ con (I.+ 1)) :* (b :* delta)) :+
+      q :* ((r :+ con (I.+ 1)) :* h) :=
+      q :* (u :+ (r :+ con (I.+ 1)) :* h) :+
+      (x :+ con (I.+ 1)) :* (b :* delta)) refl q u x b delta r h)
+      (trans (cong (λ z → I._+_ (I._*_ q z) (I._*_ (I._+_ x (I.+ 1)) (I._*_ b delta))) eq)
+        (sym (adjacentBalance q (I._+_ x (I.+ 1)) b t delta)))
+
+-- Positive common dyadic scale and executable subtraction refinement
+-- remain explicit obligations. No kernel execution claimed here.
