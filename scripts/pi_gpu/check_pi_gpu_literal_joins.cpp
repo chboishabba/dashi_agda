@@ -41,6 +41,7 @@ static P9::LedgerCut deviceCut(Host& h,const char* shader,const P9::Node& l,cons
  auto same=[](const P9::Factors& a,const P9::Factors& b){return a.size()==b.size()&&std::equal(a.begin(),a.end(),b.begin(),[](auto x,auto y){return x.p==y.p&&x.e==y.e;});};
  need(same(cut.g,ref.g)&&same(cut.p,ref.p)&&same(cut.q,ref.q));return cut;
 }
+#ifndef PAPER9_LITERAL_NO_MAIN
 int main(int argc,char** argv){try{
  if(argc!=8){std::cerr<<"usage: literal_join valuation.spv limb.spv reduce.spv init.spv scan.spv emit.spv device_index\n";return 2;}
  std::array<const char*,6> spv{argv[1],argv[2],argv[3],argv[4],argv[5],argv[6]};
@@ -64,3 +65,5 @@ int main(int argc,char** argv){try{
  std::cout<<"GPU_LITERAL_RESIDENT_PASS joins="<<joins<<" products="<<4*joins<<" partial_checks="<<partials<<"\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
+
+#endif
