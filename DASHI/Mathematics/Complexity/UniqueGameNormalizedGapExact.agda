@@ -7,7 +7,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Integer using (ℤ; +_; _+_; _*_; _≤_; _<_)
 open import Data.Product using (Σ; _×_; _,_)
 open import Relation.Nullary.Decidable.Core using (Dec)
-open import Relation.Binary.PropositionalEquality using (subst; sym)
+open import Relation.Binary.PropositionalEquality using (subst; sym; cong)
 import DASHI.Mathematics.Complexity.WeightedUniqueGameEndpointExact as G
 import DASHI.Mathematics.Complexity.Karp21FiniteWeightedMaxCutVerifierExact as C
 open import Agda.Builtin.Nat using (Nat)
@@ -58,14 +58,20 @@ module Endpoint {A : Set} (_≟_ : (a b : A) → Dec (a ≡ b)) where
   completeForward : ∀ {n} (g : E.Chart n) f es →
     Complete f es → Complete f (E.transportGraph g es)
   completeForward g f es (a , p)
-    rewrite weightPreserved g es | E.scorePreserved g a es =
-    E.transportLabeling g a , p
+    = E.transportLabeling g a ,
+      subst (high f * weightSum (E.transportGraph g es) ≤_)
+        (sym (cong (denominator f *_) (E.scorePreserved g a es)))
+        (subst (_≤ denominator f * E.score es a)
+          (sym (cong (high f *_) (weightPreserved g es))) p)
 
   completeBackward : ∀ {n} (g : E.Chart n) f es →
     Complete f (E.transportGraph g es) → Complete f es
   completeBackward g f es (a , p)
-    rewrite E.scoreRecovered g a es | sym (weightPreserved g es) =
-    E.recoverLabeling g a , p
+    = E.recoverLabeling g a ,
+      subst (high f * weightSum es ≤_)
+        (sym (cong (denominator f *_) (E.scoreRecovered g a es)))
+        (subst (_≤ denominator f * E.score (E.transportGraph g es) a)
+          (cong (high f *_) (weightPreserved g es)) p)
 
   soundForward : ∀ {n} (g : E.Chart n) f es →
     Sound f es → Sound f (E.transportGraph g es)
