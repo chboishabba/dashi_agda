@@ -5,7 +5,16 @@ set -euo pipefail
 if [[ $# != 2 ]]; then
     echo "usage: bash $0 BLAZE_SOURCE_CHECKOUT CAPTURE_DIRECTORY" >&2; exit 2
 fi
-for c in git node blaze timeout realpath sha256sum tee; do
+# Host Rust builds the exporter test, not the subject program. The test
+# calls Blaze's actual frontend, type checker and kept-record lowering.
+# This avoids executing Blaze-generated AArch64 code on x86-64.
+runner=${HF_BLAZE_CAPTURE_RUNNER:-blaze}
+case "$runner" in
+    blaze) tools=(blaze) ;;
+    cargo-host) tools=(rustup cargo uname) ;;
+    *) echo "invalid HF_BLAZE_CAPTURE_RUNNER: $runner" >&2; exit 2 ;;
+esac
+for c in git node timeout realpath sha256sum tee "${tools[@]}"; do
     command -v "$c" >/dev/null || { echo "missing $c" >&2; exit 2; }
 done
 here=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -45,15 +54,34 @@ attempt=$(mktemp -d "$out/attempts/run.XXXXXX")
 printf '%s\n' "$rev" > "$attempt/upstream-revision"
 printf '%s\n' "$pin" > "$attempt/oracle-blob"
 printf 'Capture attempt: %s\n' "$attempt" >&2
-timeout --kill-after=5s 90s blaze version > "$attempt/blaze-version.txt" 2>&1 || true
-timeout --kill-after=5s 90s blaze toolchain > "$attempt/blaze-toolchain.txt" 2>&1 || true
+printf '%s\n' "$runner" > "$attempt/runner"
+if [[ $runner == cargo-host ]]; then
+    [[ $(uname -m) == x86_64 ]] || { echo "cargo-host mode currently expects x86_64 Linux" >&2; exit 2; }
+    nightly=$(cat "$scratch/pins/toolchain")
+    [[ $nightly == nightly-2026-10-27 ]] || { echo "unexpected Rust pin" >&2; exit 2; }
+    timeout --kill-after=5s 90s rustup run "$nightly" rustc -vV > "$attempt/blaze-version.txt" 2>&1 || {
+        echo "Pinned Rust toolchain unavailable; inspect $attempt/blaze-version.txt" >&2; exit 2;
+    }
+    grep -qx 'host: x86_64-unknown-linux-gnu' "$attempt/blaze-version.txt" || { echo "unexpected Rust host" >&2; exit 2; }
+    timeout --kill-after=5s 90s rustup run "$nightly" cargo -V > "$attempt/blaze-toolchain.txt" 2>&1
+else
+    timeout --kill-after=5s 90s blaze version > "$attempt/blaze-version.txt" 2>&1 || true
+    timeout --kill-after=5s 90s blaze toolchain > "$attempt/blaze-toolchain.txt" 2>&1 || true
+fi
 rc=0
 # Existing upstream CLI accepts a single test filter and --nocapture.
 # First build may be larger than the bounded attempt. Preserve the cache
 # and the worktree; rerun the same command for another bounded attempt.
 (
     cd "$scratch"
-    timeout --kill-after=5s 90s blaze test -p blaze-ladder --status-every 5 -- hf_dashi_export_kept_v1 --nocapture
+    if [[ $runner == cargo-host ]]; then
+        # Only library test harness; do not run upstream's AArch64 JIT tests.
+        # Keep target cache per capture. Locked dependency resolution, no
+        # automatic changes to source checkout or toolchain installation.
+        CARGO_TARGET_DIR="$out/cargo-target" timeout --kill-after=5s 90s rustup run "$nightly" cargo test --locked --target x86_64-unknown-linux-gnu -p blaze-ladder --lib hf_dashi_export_kept_v1 -- --nocapture --test-threads=1
+    else
+        timeout --kill-after=5s 90s blaze test -p blaze-ladder --status-every 5 -- hf_dashi_export_kept_v1 --nocapture
+    fi
 ) 2>&1 | tee "$attempt/test.log" || rc=$?
 printf '%s\n' "$rc" > "$attempt/exit-status"
 if [[ $rc != 0 ]]; then
@@ -64,7 +92,7 @@ fi
 # Extraction is admitted only when both the upstream test and the
 # completion/count/shape checks succeed.
 node "$here/blaze_kept_capture.js" extract "$attempt/test.log" "$attempt/records"
-(cd "$attempt"; sha256sum upstream-revision oracle-blob blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json > SHA256SUMS)
+(cd "$attempt"; sha256sum upstream-revision oracle-blob runner blaze-version.txt blaze-toolchain.txt exit-status test.log records/manifest.json > SHA256SUMS)
 printf '%s\n' "$attempt" > "$attempt/success-path"
 cp -- "$attempt/success-path" "$out/latest-success.tmp.$"
 mv -- "$out/latest-success.tmp.$" "$out/latest-success"
