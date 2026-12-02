@@ -1,3 +1,4 @@
+{-# OPTIONS --safe #-}
 module DASHI.Physics.Closure.NSTriadKNRationalOrderedFiniteL2 where
 
 ------------------------------------------------------------------------
