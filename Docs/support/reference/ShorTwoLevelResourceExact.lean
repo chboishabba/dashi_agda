@@ -10,6 +10,7 @@ No physical layout, bit-cost or Shor circuit synthesis claimed.
 -/
 namespace DASHI.ShorTwoLevelResourceExact
 open Matrix
+noncomputable section
 
 structure Gate (Q : ℕ) where
   i j : Fin Q
@@ -140,16 +141,14 @@ theorem trace_adds (gs : List (Gate Q)) (T : Table Q W) :
   induction gs generalizing T with
   | nil => simp [classicalRun]
   | cons g gs ih =>
-    simp only [classicalRun, gateAdds_exact, ih, List.length_cons]
-    omega
+    simp [classicalRun, gateAdds_exact, ih, Nat.succ_mul, Nat.add_comm]
 
 theorem trace_muls (gs : List (Gate Q)) (T : Table Q W) :
     (classicalRun gs T).2.2 = gs.length * (W * 4) := by
   induction gs generalizing T with
   | nil => simp [classicalRun]
   | cons g gs ih =>
-    simp only [classicalRun, gateMuls_exact, ih, List.length_cons]
-    omega
+    simp [classicalRun, gateMuls_exact, ih, Nat.succ_mul, Nat.add_comm]
 
 -- Any independently proved realization of a specified map can now be
 -- consumed without identifying gate counts with scalar operation counts.
@@ -163,4 +162,5 @@ theorem realized_map (gs : List (Gate Q)) (f : Table Q W → Table Q W)
 #print axioms inverse
 #print axioms trace_exact
 #print axioms realized_map
+end
 end DASHI.ShorTwoLevelResourceExact
