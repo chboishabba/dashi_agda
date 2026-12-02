@@ -120,7 +120,8 @@
       "physical_paid": false,
       "coarse_status": "EXACT_FORCED_CONSTRAINTS_AND_FINITE_ORIGINAL_REPLAY",
       "w32_geometry_first_next": "Invert static exterior and interior geometry, impose DEC, wall traction, actual material and stability.",
-      "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid"
+      "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -150,7 +151,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "RETARDED_SOURCE_WRITTEN_MAXWELL_ACTION_DONOR",
-      "w32_geometry_first_next": "Reverse DC vs radiative tidal target from actual EM/RMHD source and pump/work ledger."
+      "w32_geometry_first_next": "Reverse DC vs radiative tidal target from actual EM/RMHD source and pump/work ledger.",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
     },
     {
       "lane": "G_warp_junction",
@@ -166,7 +168,8 @@
       "physical_paid": false,
       "coarse_status": "DISTINCT_FIXED_ACTION_NAMBU_LOCAL_ANALYTIC_MOVING_BRANCH",
       "w32_geometry_first_next": "Kottler inverse plus complete localized finite-thickness moving source, exterior and stability.",
-      "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid"
+      "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
     },
     {
       "lane": "H_lift",
@@ -196,7 +199,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "JOINT_WARD_RECIPROCAL_SCHUR_DONORS",
-      "w32_geometry_first_next": "Same-action static/dynamic mean-metric Pareto frontier with complete support and geometry cost."
+      "w32_geometry_first_next": "Same-action static/dynamic mean-metric Pareto frontier with complete support and geometry cost.",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
     },
     {
       "lane": "J_F8",
@@ -227,7 +231,8 @@
       "physical_paid": false,
       "coarse_status": "ORIGINAL_HISTORY_WRITTEN_SUBSIDIARY_IDENTITY",
       "w32_geometry_first_next": "Original initial-tide inverse; normalize physical 5D energy, causal and finite-time receiver.",
-      "w33": "Conditional original KK ADM normalization established; physical creation, finite duration, action/stabilization and calibration unpaid"
+      "w33": "Conditional original KK ADM normalization established; physical creation, finite duration, action/stabilization and calibration unpaid",
+      "w34": "Independent leading KK gauge energy integral matches W33 ADM, central energy density quantified; physical creation and alternative action unpaid"
     },
     {
       "lane": "G4_Einstein_RMHD",
@@ -243,7 +248,8 @@
       "physical_paid": false,
       "coarse_status": "ORIGINAL_HISTORY_WRITTEN_MAXWELL_ACTION_DONOR",
       "w32_geometry_first_next": "Actual constrained RMHD source and dynamic mean-metric, boundary, work and receiver.",
-      "w33": "Actual initial positive active increment and physical CMC scale, ensemble-sensitive mean source; actual pumped metric unpaid"
+      "w33": "Actual initial positive active increment and physical CMC scale, ensemble-sensitive mean source; actual pumped metric unpaid",
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
     }
   ],
   "priority": "P0 geometry-first cross-family reverse and physical energy/source compatibility; fine F8 P1 unless coarse decision requires",
@@ -903,6 +909,49 @@
         919393.050983058
       ],
       "pumped_mean_metric_executed": false
+    },
+    "physical_paid": false
+  },
+  "w34": {
+    "proof": "Docs/proofs/EngineeredGravitySupportedMeanMetric20261202.md",
+    "scope": "CONSERVED_PRESCRIBED_STRESS_LINEAR_MEAN_METRIC_AND_SUPPORTED_IDEAL_MHD_KINEMATICS_NOT_PUMP_ACTION",
+    "checks": [
+      {
+        "path": "scripts/check_engineered_gravity_supported_mean.py",
+        "blob": "dacbdc87744f20e323c5bba6bde71c2fd836fe46",
+        "sha256": "8b98cba62cac37a547cd52fa7701d024c93749d7ad425039338415e5f6defce1",
+        "exit_code": 0
+      },
+      {
+        "path": "scripts/check_engineered_gravity_supported_rmhd.py",
+        "blob": "f07df9451db0b6298f6dc718f086936650ecb39b",
+        "sha256": "398019be7c980b3db656d0eac7cf38c454e7f1394b5cba747b30097b7c8703aa",
+        "exit_code": 0
+      }
+    ],
+    "quadrupole": {
+      "scope": "FIXED_DENSITY_COMPACT_CONSERVED_COMPLETE_LINEARIZED_SOURCE",
+      "R_m": 1,
+      "receiver_r_m": 2,
+      "mean_correction_g": 1,
+      "constructed_mass_kg": 75424843554130.52,
+      "constructed_energy_J": 6.778846874968908e+30,
+      "ratio_to_own_monopole": 0.007792207792207794,
+      "pump_work_known": false
+    },
+    "rmhd": {
+      "scope": "PRESCRIBED_PERIODIC_IDEAL_INDUCTION_PLUS_EXPLICIT_SUPPORT_COMPLEMENT",
+      "analytic_support_DEC_margin": 1.2984,
+      "sampled_support_DEC_margin": 2.5636566290905276,
+      "samples": 128,
+      "physical_controller_action": false,
+      "pumped_nonlinear_metric": false
+    },
+    "G3": {
+      "scope": "LEADING_CIRCLE_EH_GEOMETRIC_GAUGE_ENERGY",
+      "central_J_m3": 3.6376059805928363e+26,
+      "equal_energy_Maxwell_T": 30236238167.478188,
+      "physical_EM_identification": false
     },
     "physical_paid": false
   }
