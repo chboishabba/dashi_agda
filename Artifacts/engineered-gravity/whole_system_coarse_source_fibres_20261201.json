@@ -64,8 +64,8 @@
     {
       "lane": "A_shielding",
       "branch": "apparatus_same_action",
-      "existing": "reciprocal shell + compliant support + multiport",
-      "missing_coarse_weld": "Actual common microscopic action, Earth scalar/tensor boundary and calibrated receiver.",
+      "existing": "reciprocal shell + compliant support + multiport; W15 original OCT model consumer and strain identifiability obstruction",
+      "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "neutral clock/tide inverse",
       "terminal_unpaid": [
         "physical material susceptibility and conserved stress",
@@ -106,8 +106,8 @@
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
-      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator",
-      "missing_coarse_weld": "Original smooth compatible Cauchy evolution, discrete mass-flux consistency, nonspherical graph/spectrum/receiver; W13.3 replay.",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written",
+      "missing_coarse_weld": "Execute independent mass/constraint comparison; discrete compatible difference and global regular graph/Cauchy and nonspherical proof.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -120,8 +120,8 @@
     {
       "lane": "E_coherent_OCT369",
       "branch": "apparatus_same_action",
-      "existing": "OCT effective Ward + support",
-      "missing_coarse_weld": "Microscopic spinor/SC orientation and EM/support action, calibrated independent receiver.",
+      "existing": "OCT effective Ward + support; W15 original OCT model consumer and strain identifiability obstruction",
+      "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "independent neutral discriminator",
       "terminal_unpaid": [
         "same-state microscopic Hamiltonian/current/stress",
@@ -134,7 +134,7 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written",
       "missing_coarse_weld": "Actual emitter/support source identity, W13.4 execution, constraints and complete receiver.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
@@ -162,8 +162,8 @@
     {
       "lane": "H_lift",
       "branch": "apparatus_same_action",
-      "existing": "signed inverse + multiport",
-      "missing_coarse_weld": "Actual apparatus work/reaction/support and independent neutral receiver, uncertainty.",
+      "existing": "signed inverse + multiport; W15 original OCT model consumer and strain identifiability obstruction",
+      "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "independent neutral free fall",
       "terminal_unpaid": [
         "actual apparatus EM work/reaction",
@@ -176,8 +176,8 @@
     {
       "lane": "I_hybrid",
       "branch": "apparatus_same_action",
-      "existing": "reciprocal Hessian + support Ward",
-      "missing_coarse_weld": "Actual common source/support, quantitative branch error and Einstein response.",
+      "existing": "reciprocal Hessian + support Ward; W15 original OCT model consumer and strain identifiability obstruction",
+      "missing_coarse_weld": "Actual microscopic deformation/metric vertices and same supported apparatus action, physical boundary and neutral calibrated receiver; execute OCT fixture separately.",
       "receiver": "work ledger and neutral curvature",
       "terminal_unpaid": [
         "physical same-source orientation/support",
@@ -218,7 +218,7 @@
     {
       "lane": "G4_Einstein_RMHD",
       "branch": "BR280_BR283_original",
-      "existing": "global York + stiff RMHD + adapter; W13.1 original history/observer adapter written",
+      "existing": "global York + stiff RMHD + adapter; W13.1 original history/observer adapter written; W15 original G4 Maxwell/fluid exchange history consumer source written",
       "missing_coarse_weld": "Execute path; full RMHD symmetrizer/entropy, physical boundary, subsidiary and receiver convergence.",
       "receiver": "matched source/receiver and convergence",
       "terminal_unpaid": [
@@ -294,6 +294,35 @@
     "receipt": "Artifacts/engineered-gravity/w14_original_geometry_exact_local_receipt_20261202.json",
     "reference_master": "d272802ce9a4f991e4ecf0d54501bb13981c091e",
     "scope": "Local fixed-action moving Nambu thin-shell theorem; conditional TOV moving trace, nonisometric KK inverse, joint Ward and subsidiary proof; no physical acceptance",
+    "physical_paid": false
+  },
+  "w15": {
+    "proof": "Docs/proofs/EngineeredGravitySourceFluxCompatibility20261202.md",
+    "exact": {
+      "path": "scripts/check_engineered_gravity_w15_exact.py",
+      "blob": "d2da2e9db1be178a02fb951b18c249b0005cf522",
+      "status": "LOCAL_EXACT_COMMITTED_BYTES_PASS",
+      "local_git_blob": "d2da2e9db1be178a02fb951b18c249b0005cf522",
+      "local_sha256": "67a87e2fb49d3dd35ed151c57bb961122dbfb90c1a0cb722e6e62e1730de301c",
+      "exit_code": 0,
+      "scope": "exact material mass identity and finite reference-strain ambiguity only"
+    },
+    "mass": {
+      "path": "scripts/check_tov_original_mass_flux_evolution.py",
+      "blob": "c11c2d8309fc83c6d22c816b321c62c212955508",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "exchange": {
+      "path": "scripts/check_engineered_gravity_g4_history_exchange.py",
+      "blob": "f1b46c290718d506c1ff62c9e5a7056b8ef011f0",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+      "donor": "8e12bda0c3ca0b182d006684b96badcda293652f"
+    },
+    "oct": {
+      "path": "scripts/check_engineered_gravity_oct_original_source.py",
+      "blob": "4d5de4481e293cb0d1aa8c290998f3a277fd48a8",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
     "physical_paid": false
   }
 }
