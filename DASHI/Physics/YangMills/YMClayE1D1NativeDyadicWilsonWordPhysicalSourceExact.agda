@@ -299,3 +299,130 @@ module _
     iteratedWordIsNativeTest root word stage
       (Block.nativeSUNBlockLinks
         {m = DRef.dyadicCutoff root stage} {l = 1} theory links)
+
+  -- Direct selected-sequence OS2 transport. No total limit on arbitrary
+  -- scalar sequences is used. The selected reflection must be justified
+  -- as the actual physical time reflection; finite positivity and
+  -- convergence of the actual words are mathematical inputs, not tags.
+  Topology : Set₁
+  Topology =
+    E1.PhysicalRealSequentialConvergenceLaws
+      theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+
+  Converges : (Nat → ℝ) → ℝ → Set
+  Converges =
+    E1.PhysicalRealConverges
+      theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+
+  MarkedWord : Nat → Set
+  MarkedWord root = Σ (Word root) (λ _ → ℝ)
+
+  markWord : ∀ {root} → MarkedWord root → Word root
+  markWord (word , coefficient) = word
+
+  markCoefficient : ∀ {root} → MarkedWord root → ℝ
+  markCoefficient (word , coefficient) = coefficient
+
+  sumMarks : ∀ {A : Set} → List A → (A → ℝ) → ℝ
+  sumMarks [] term = 0ℝ
+  sumMarks (value ∷ values) term =
+    term value +ℝ sumMarks values term
+
+  selectedFiniteSumConverges :
+    (topology : Topology) →
+    ∀ {A : Set} (values : List A)
+      (sequence : A → Nat → ℝ) (target : A → ℝ) →
+    (∀ value → Converges (sequence value) (target value)) →
+    Converges
+      (λ stage → sumMarks values (λ value → sequence value stage))
+      (sumMarks values target)
+  selectedFiniteSumConverges topology [] sequence target converges =
+    E1.constantConverges topology 0ℝ
+  selectedFiniteSumConverges topology (value ∷ values) sequence target converges =
+    E1.addConverges topology
+      (sequence value)
+      (λ stage → sumMarks values (λ item → sequence item stage))
+      (target value) (sumMarks values target)
+      (converges value)
+      (selectedFiniteSumConverges topology values sequence target converges)
+
+  reflectedWord :
+    ∀ root → (Word root → Word root) →
+    MarkedWord root → MarkedWord root → Word root
+  reflectedWord root reflect left right =
+    Torus._++_ (reflect (markWord left)) (markWord right)
+
+  nativeWordGram :
+    (root : Nat) → (Word root → Word root) →
+    List (MarkedWord root) → Nat → ℝ
+  nativeWordGram root reflect family stage =
+    sumMarks family (λ left →
+      sumMarks family (λ right →
+        (markCoefficient left *ℝ markCoefficient right)
+          *ℝ nativeWordMoment root
+            (reflectedWord root reflect left right) stage))
+
+  selectedLimitWordGram :
+    (root : Nat) → (Word root → Word root) →
+    (Word root → ℝ) → List (MarkedWord root) → ℝ
+  selectedLimitWordGram root reflect limit family =
+    sumMarks family (λ left →
+      sumMarks family (λ right →
+        (markCoefficient left *ℝ markCoefficient right)
+          *ℝ limit (reflectedWord root reflect left right)))
+
+  nativeWordGramConverges :
+    (topology : Topology) →
+    (root : Nat) →
+    (reflect : Word root → Word root) →
+    (limit : Word root → ℝ) →
+    (∀ word → Converges (nativeWordMoment root word) (limit word)) →
+    (family : List (MarkedWord root)) →
+    Converges (nativeWordGram root reflect family)
+      (selectedLimitWordGram root reflect limit family)
+  nativeWordGramConverges topology root reflect limit wordConverges family =
+    selectedFiniteSumConverges topology family
+      (λ left stage → sumMarks family (λ right →
+        (markCoefficient left *ℝ markCoefficient right)
+          *ℝ nativeWordMoment root
+            (reflectedWord root reflect left right) stage))
+      (λ left → sumMarks family (λ right →
+        (markCoefficient left *ℝ markCoefficient right)
+          *ℝ limit (reflectedWord root reflect left right)))
+      (λ left → selectedFiniteSumConverges topology family
+        (λ right stage →
+          (markCoefficient left *ℝ markCoefficient right)
+            *ℝ nativeWordMoment root
+              (reflectedWord root reflect left right) stage)
+        (λ right →
+          (markCoefficient left *ℝ markCoefficient right)
+            *ℝ limit (reflectedWord root reflect left right))
+        (λ right → E1.multiplyConstantConverges topology
+          (markCoefficient left *ℝ markCoefficient right)
+          (nativeWordMoment root (reflectedWord root reflect left right))
+          (limit (reflectedWord root reflect left right))
+          (wordConverges (reflectedWord root reflect left right))))
+
+  -- Actual finite real reflected quadratic forms yield the corresponding
+  -- selected continuum real Gram positivity. This is the OS2 passage on
+  -- this real word algebra, not full complex OS reconstruction or an
+  -- assertion of finite RP for an arbitrary chosen reflection.
+  nativeWordLimitGramNonnegative :
+    (topology : Topology) →
+    (root : Nat) →
+    (reflect : Word root → Word root) →
+    (limit : Word root → ℝ) →
+    (∀ word → Converges (nativeWordMoment root word) (limit word)) →
+    (family : List (MarkedWord root)) →
+    (∀ stage → 0ℝ ≤ℝ nativeWordGram root reflect family stage) →
+    0ℝ ≤ℝ selectedLimitWordGram root reflect limit family
+  nativeWordLimitGramNonnegative topology root reflect limit
+      wordConverges family finitePositive =
+    E1.nonnegativeClosed topology
+      (nativeWordGram root reflect family)
+      (selectedLimitWordGram root reflect limit family)
+      (nativeWordGramConverges topology root reflect limit
+        wordConverges family)
+      finitePositive
