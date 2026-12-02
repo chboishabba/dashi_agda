@@ -33,6 +33,14 @@ int main(int argc,char** argv){try{
   }
   std::cout<<"NTT_DEVICE_STAGE n="<<n<<" products="<<count<<" submissions="<<gpu.gpu.submissions<<"\n"<<std::flush;
  }
+ // Force a blocked product past the device's bounded transform capacity.
+ // Include a second ordered result and all-max overlap carries.
+ gpu.blocked=true;
+ std::vector<ResidentNTT::Operand> blockedInputs{{Words(cap/2+1,UINT32_MAX),Words(3,UINT32_MAX)},{{7},{9}}};
+ auto blockOut=gpu.run(blockedInputs);
+ for(size_t i=0;i<blockOut.size();++i)need(readWords(blockOut[i].data(),blockOut[i].size())==
+  readWords(blockedInputs[i].first.data(),blockedInputs[i].first.size())*readWords(blockedInputs[i].second.data(),blockedInputs[i].second.size()));
+ need(gpu.blockedPartials>=3);gpu.blocked=false;
  // Empty and unsupported shape fail before any dispatch, then recover.
  auto before=gpu.gpu.submissions;bool refused=false;
  try{(void)gpu.run({{{7},{9}},{{},{1}}});}catch(const std::runtime_error&){refused=true;}

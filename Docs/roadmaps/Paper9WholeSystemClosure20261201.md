@@ -335,3 +335,7 @@ COMP6y adds P9FOREST2 and staged exact independent source replay using only prev
 ### P0 — native replay differential and equal-verifier GPU comparison
 
 Committed standalone regression check_paper9_native_replay.py exact local blob 4f8439fe7a90ea22c40ecbbc8af109546f4e125f: 11 independent generated fixtures plus seven existing original-writer fixture pairs (54 successful replay invocations over three repetitions), 27 refusal controls. Local median native process replay 0.1023 s at 100000 digits; no measured comparison against the original Python owner yet. --reference runs the actual Python owner with alternating order and identical bytes and prefixes. The receipt runner builds the native verifier and executes both reference comparison and publication attacks for both engines. GPU matched campaign explicitly selects PAPER9_GPU_REPLAY_ENGINE=python|native, uses same engine for every arm, fingerprints binary/source, and rejects stale checkpoint engine. The native CLI is compact-only and intentionally has no fallback. Hardware and full cross-engine publication runner pending. No CI.
+
+### P0 — blocked device NTT and GPU snapshot integration
+
+See COMP6z in Paper9PiP0MasterNativeGMPConsolidation20261123.md. Optional blocked overlap-add reuses the resident exact NTT; GPU forest sessions now share CPU-independent P9FOREST2 restoration and private snapshot publication. Device and native acceptance remain pending; no speed claim.

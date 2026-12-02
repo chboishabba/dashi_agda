@@ -4,6 +4,7 @@
 #undef main
 #include "pi_gpu_ntt_exact.hpp"
 #include "pi_gpu_ntt_batch.hpp"
+#include "pi_gpu_ntt_blocked.hpp"
 int main(){try{
  using namespace paper9_ntt;checkPrime(p0);checkPrime(p1);
  std::mt19937 rng(369);size_t mont=0,products=0,words=0;
@@ -20,6 +21,26 @@ int main(){try{
    ++products;words+=out.size();
   }
  }
+ size_t blockedCount=0,blockedTiles=0;
+ for(U cap:{4u,16u,64u,256u})for(size_t n:{1,7,31,65})for(size_t m:{1,9,33,67}){
+  std::vector<BlockOperand> inputs;
+  for(unsigned mode=0;mode<3;++mode){
+   W a(n),b(m);for(auto& v:a)v=mode==0?0u:mode==1?UINT32_MAX:U(rng());
+   for(auto& v:b)v=mode==0?0u:mode==1?UINT32_MAX:U(rng());
+   inputs.emplace_back(std::move(a),std::move(b));
+  }
+  BlockStats stats;auto out=blockedProducts(inputs,cap,7,[&](const auto& pairs){
+   std::vector<W> res;for(const auto& p:pairs){need(shape(p.first,p.second).n<=cap);res.push_back(product(p.first,p.second));}
+   return res;},stats);
+  for(size_t i=0;i<out.size();++i){
+   need(readWords(out[i].data(),out[i].size())==readWords(inputs[i].first.data(),n)*readWords(inputs[i].second.data(),m));++blockedCount;
+  }
+  blockedTiles+=stats.partials;
+ }
+ bool badBlock=false;size_t calls=0;BlockStats blockedStats;
+ try{(void)blockedProducts({{{1},{2}},{{},{3}}},16,7,[&](const auto&){++calls;return std::vector<W>{};},blockedStats);}catch(const std::runtime_error&){badBlock=true;}
+ need(badBlock&&!calls);
+ std::cout<<"NTT_BLOCKED_CPU_PASS products="<<blockedCount<<" partials="<<blockedTiles<<" refusal=1\n";
  // Test the exact production chart with mixed and maximum shapes.
  size_t slots=0,chunkCount=0;
  for(U cap=4;cap<=maxN;cap*=2)for(unsigned trial=0;trial<256;++trial){

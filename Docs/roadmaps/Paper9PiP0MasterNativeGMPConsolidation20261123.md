@@ -4794,3 +4794,34 @@ restoreTerminal and restoredExact by equality transport from the
 independent Checked frontier; no assumption that a persisted coordinate
 is already checked. Kernel acceptance and concrete decoder-to-witness
 correspondence remain pending.
+
+### COMP6z — bounded blocked NTT and GPU durable session weld (2 December)
+
+Entry de38d1add3ed58621ed48e69cdf0a8d5ef705247. Explicit PAPER9_GPU_BLOCKED_NTT=1 enables overlap-add
+past resident single-transform capacity. The original path remains default.
+BlockShape partitions each unsigned operand into radix-2^32 intervals with
+pair lengths <=cap/2; all original product shapes, output words and total
+partial-count bounds checked before dispatch. Bounded batches reuse the
+same ResidentNTT, atlas, staging and device CRT/carry. Host addShifted
+normalizes every overlap with exact uint64 carry and refuses overflow or
+wrong arity/extent; exhaustive mode independently compares complete
+integer product as well as bounded products. Replay-only remains private.
+No CPU multiplication fallback. Classical blocked multiplication/overlap-add
+prior art; existing DASHI forest and dashiCORE execution geometry reused.
+Executed independent JS BigInt model: 600 products, 353237 partials,
+171861 extra carry propagation steps; not native NTT or physical execution.
+Native and hardware referees source-written. Paper9SPVNTTBlockedExact
+uses semiring distributivity for arbitrary weighted block grid; concrete
+word decoder and carry correspondence, full transform proof and kernel
+remain pending.
+
+GPU forest session -resume suffix uses existing P9FOREST2 verifier before
+any request; GPU shader/pipeline/atlas recreated, arithmetic only restored.
+Private candidate snapshots saved only within replay bounds; Python bundle
+adapter validates snapshot metadata and copies snapshots after all bundle
+candidates independently replay. Snapshots are untrusted even in exhaustive
+mode; resume verifies each retained coordinate. No trace/VRAM checkpoint.
+No native compile, shader, physical GPU, publication or kernel execution.
+Remaining: scratch-disjoint independent groups (actual device overlap not
+claimed), GPU cross-process corruption/byte parity campaign, complete NTT
+and instruction proof, measured matched RX580 crossover, no CI.

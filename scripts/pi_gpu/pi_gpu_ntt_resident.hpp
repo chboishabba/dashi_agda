@@ -5,6 +5,7 @@
 // costs. No software fallback or correctness promotion from timing.
 #include "pi_gpu_ntt_exact.hpp"
 #include "pi_gpu_ntt_batch.hpp"
+#include "pi_gpu_ntt_blocked.hpp"
 #include "pi_gpu_admission.hpp"
 struct ResidentNTT {
  using Pool=ResidentProducts;
@@ -13,7 +14,8 @@ struct ResidentNTT {
  Pool gpu;
  U cap;
  GPUAdmission admission=GPUAdmission::exhaustive;
- bool deviceCRT=false,hierarchicalCarry=false;
+ bool deviceCRT=false,hierarchicalCarry=false,blocked=false;
+ size_t blockedPartials=0,blockedBatches=0;
  size_t carryPrefixDispatches=0;
  size_t deviceCRTProducts=0;
  size_t products=0,transforms=0,dispatches=0,storageBytes=0,chunks=0;
@@ -155,6 +157,25 @@ struct ResidentNTT {
   transforms+=3;
  }
  std::vector<Words> run(const std::vector<Operand>& in,bool injectRefusal=false){
+  if(!blocked||injectRefusal)return runBounded(in,injectRefusal);
+  bool split=false;
+  for(const auto& xy:in){
+   need(!xy.first.empty()&&!xy.second.empty());
+   if(xy.first.size()>cap/2||xy.second.size()>cap/2||
+      xy.first.size()+xy.second.size()>cap/2)split=true;
+  }
+  if(!split)return runBounded(in);
+  paper9_ntt::BlockStats stats;
+  auto out=paper9_ntt::blockedProducts(in,cap,batchCap,
+    [&](const auto& partial){return runBounded(partial);},stats);
+  if(admission==GPUAdmission::exhaustive)
+   for(size_t i=0;i<in.size();++i)
+    need(readWords(out[i].data(),out[i].size())==
+         readWords(in[i].first.data(),in[i].first.size())*readWords(in[i].second.data(),in[i].second.size()));
+  blockedPartials+=stats.partials;blockedBatches+=stats.batches;
+  return out;
+ }
+ std::vector<Words> runBounded(const std::vector<Operand>& in,bool injectRefusal=false){
   using namespace paper9_ntt;
   need(!in.empty()&&in.size()<=batchCap&&(!injectRefusal||deviceCRT));
   std::vector<Shape> shapes;for(const auto& x:in)shapes.push_back(shape(x.first,x.second));

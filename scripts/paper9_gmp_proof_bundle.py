@@ -193,17 +193,23 @@ def publish_prepared(stage,root,prepared):
 def seal(stage,root,depths,mode,cert,native_replay=None):
     return publish_prepared(stage,root,prepare(stage,depths,mode,cert,native_replay))
 
-def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay=None):
+def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay=None,checkpoint_in=None,checkpoint_out=None):
     """Reuse one device/forest process; original independent replay and sealing."""
     if mode not in GPU_FOREST_MODES or not depths or min(depths)<0 or not 0<=budget<=2**32-1:
         raise ValueError("GPU forest session configuration")
+    resume=checkpoint_out is not None
+    if checkpoint_in is not None:
+        if not resume: raise ValueError("GPU restore requires new checkpoint directory")
+        regular(checkpoint_in)
+    if resume and checkpoint_out.exists(): raise ValueError("checkpoint directory already exists")
     root.mkdir(parents=True,exist_ok=True)
     start=monotonic()
     with tempfile.TemporaryDirectory(prefix=".gpu-forest-session-",dir=root) as tmp:
         work=Path(tmp); raw=work/"candidates"; rss=work/"rss"
-        flag="--session-"+mode.replace("_","-")
+        flag="--session-"+mode.replace("_","-")+("-resume" if resume else "")
+        extra=[str(checkpoint_in.resolve()) if checkpoint_in is not None else "-"] if resume else []
         proc=run_producer(["/usr/bin/time","-f","%M","-o",str(rss),str(binary.resolve()),
-            flag,str(raw),str(budget),*map(str,depths)],timeout)
+            flag,str(raw),str(budget),*extra,*map(str,depths)],timeout)
         produce_seconds=monotonic()-start
         peak=int(rss.read_text())
         if peak<=0: raise ValueError("GPU forest RSS")
@@ -212,7 +218,24 @@ def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_rep
             raise ValueError("unadmitted forest policy mismatch")
         summaries=parse_records(proc.stdout,"GPU_FOREST_SUMMARY")
         expected={f"candidate-{i}.{ext}" for i in range(len(depths)) for ext in ("receipt","trace")}
-        if len(certs)!=len(depths) or len(summaries)!=len(depths) or {p.name for p in raw.iterdir()}!=expected:
+        saves=parse_records(proc.stdout,"CHECKPOINT_SAVED")
+        restores=parse_records(proc.stdout,"CHECKPOINT_RESTORE")
+        if len(restores)!=(1 if checkpoint_in is not None else 0) or (saves and not resume):
+            raise ValueError("GPU checkpoint mode/count")
+        if restores and (restores[0]["authority"]!="exact_replay" or int(restores[0]["cutoff"])<=0):
+            raise ValueError("GPU checkpoint restore authority")
+        if len(certs)!=len(depths) or len(summaries)!=len(depths):
+            raise ValueError("GPU forest occurrence count")
+        checkpoint_members={}
+        for row in saves:
+            i=int(row["index"])
+            if not 0<=i<len(depths) or i in checkpoint_members or row["independent_replay"]!="pending":
+                raise ValueError("GPU checkpoint occurrence")
+            path=raw/f"candidate-{i}.checkpoint";regular(path)
+            if int(row["cutoff"])!=int(certs[i]["cutoff"]) or path.stat().st_size!=int(row["bytes"]):
+                raise ValueError("GPU checkpoint coordinate")
+            expected.add(path.name);checkpoint_members[i]=path
+        if {p.name for p in raw.iterdir()}!=expected:
             raise ValueError("GPU forest candidate occurrence set")
         prepared=[]
         for i,(d,cert,row) in enumerate(zip(depths,certs,summaries)):
@@ -234,8 +257,17 @@ def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_rep
         occurrences=[]
         for stage,checked,row in prepared:
             occurrences.append(dict(**publish_prepared(stage,root,checked),cache=row))
+        snapshots=[]
+        if resume:
+            checkpoint_out.mkdir(mode=0o700)
+            for i,path in checkpoint_members.items():
+                target=checkpoint_out/path.name;temp=checkpoint_out/(path.name+".tmp")
+                shutil.copyfile(path,temp);fsync_file(temp);os.rename(temp,target);sync_dir(checkpoint_out)
+                snapshots.append(dict(index=i,path=str(target.resolve()),sha256=digest(target),bytes=target.stat().st_size))
+            sync_dir(checkpoint_out.parent)
         return dict(schema="paper9-gpu-forest-session-v1",mode=mode,depths=depths,budget=budget,
-            occurrences=occurrences,produce_seconds=produce_seconds,total_seconds=monotonic()-start,
+            occurrences=occurrences,checkpoints=snapshots,checkpoint_restore=restores,
+            produce_seconds=produce_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr)
 
 def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None,checkpoint_out=None,native_replay=None):
@@ -244,8 +276,7 @@ def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None
     Repeated depths remain separate occurrences; no invented cache receipt.
     """
     if mode in GPU_FOREST_MODES:
-        if checkpoint_in is not None or checkpoint_out is not None: raise ValueError("GPU forest snapshots not supported in this adapter")
-        return produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay)
+        return produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay,checkpoint_in,checkpoint_out)
     if mode not in ("valuation4_dag_peeled","uncached_forest_peeled","stable_forest_peeled") or not depths or min(depths)<0 or budget<0:
         raise ValueError("session configuration")
     resume=checkpoint_out is not None
