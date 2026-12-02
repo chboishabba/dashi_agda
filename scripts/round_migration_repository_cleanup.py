@@ -44,20 +44,19 @@ def build_inventory(root: Path, index=None) -> dict:
     # quadratic on the full repository and adds no evidence beyond this set.
     live_historical: set[str] = set()
     live_consumers: dict[str, set[str]] = {}
-    seen: set[tuple[str, str]] = set()
-    stack = [(module, module) for module in index.module_to_record if module not in historical]
+    seen: set[str] = set()
+    stack = [module for module in index.module_to_record if module not in historical]
     while stack:
-        module, origin = stack.pop()
-        visit = (module, origin)
-        if visit in seen:
+        module = stack.pop()
+        if module in seen:
             continue
-        seen.add(visit)
+        seen.add(module)
         for dependency in index.direct_imports.get(module, ()):
             if dependency in historical:
                 live_historical.add(dependency)
-                live_consumers.setdefault(dependency, set()).add(origin)
-            if dependency in index.module_to_record:
-                stack.append((dependency, origin))
+                live_consumers.setdefault(dependency, set()).add(module)
+            if dependency in index.module_to_record and dependency not in seen:
+                stack.append(dependency)
     rows = []
     for module in sorted(historical):
         record = index.module_to_record[module]

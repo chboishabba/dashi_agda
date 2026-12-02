@@ -39,22 +39,19 @@ KNOWN_GENERATED_DIRS = {
 def _evidence(root: Path, index) -> list[dict]:
     imported_paths = {record.path.resolve() for record in index.files}
     rows: list[dict] = []
-    for current, directories, names in os.walk(root):
-        current_path = Path(current)
-        directories[:] = sorted(directories)
-        name = current_path.name
-        if name not in KNOWN_GENERATED_DIRS:
+    # Only repository-root generated surfaces become default rules. This keeps
+    # the filter O(number of root entries) instead of walking the entire
+    # evidence/archive tree a second time after the Agda index is built.
+    for path in sorted(root.iterdir()):
+        if not path.is_dir() or path.name not in KNOWN_GENERATED_DIRS:
             continue
-        # One evidence row per generated root. Do not repeatedly rescan nested
-        # generated directories such as every .dashi receipt subtree.
-        directories[:] = []
-        files = [current_path / item for item in names]
+        files = [item for item in path.iterdir() if item.is_file()]
         agda_files = [item for item in files if item.suffix == ".agda"]
         imported = sorted(str(item.relative_to(root)) for item in files if item.resolve() in imported_paths)
         rows.append({
-            "path": str(current_path.relative_to(root)),
-            "pattern": str(current_path.relative_to(root)) + "/",
-            "reason": KNOWN_GENERATED_DIRS[name],
+            "path": str(path.relative_to(root)),
+            "pattern": str(path.relative_to(root)) + "/",
+            "reason": KNOWN_GENERATED_DIRS[path.name],
             "file_count": len(files),
             "agda_file_count": len(agda_files),
             "imported_source_paths": imported,
