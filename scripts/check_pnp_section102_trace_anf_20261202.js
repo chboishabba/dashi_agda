@@ -1,11 +1,12 @@
 // Section102: exact nonlinear trace indicator with backward consumer demand.
 function kernel(Mix){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"trace ANF")},wt=a=>{let n=0;while(a){a&=a-1n;n++}return n},val=(P,x)=>P.reduce((a,m)=>a^Number((m&x)===m),0);
- function compile(M,q,N,T,traj,degree,B,live=true){
+ function compile(M,q,N,T,traj,degree,B,live=true,ball=null){
   const one=()=>new Set([0n]),zero=()=>new Set(),ind=(k,j)=>seq(k).map(i=>i===j?one():zero()),limit=1+N;
-  let peak=0,maxDegree=0,cancel=0,dead=0;
+  let peak=0,maxDegree=0,cancel=0,dead=0,omitted=0;
+  const bg=ball===null?0n:BigInt(ball);if(bg<0n||bg>=(1n<<BigInt(N)))return {status:'UNKNOWN',reason:'background'};
   const out=(status,reason,extra={})=>({status,reason,peak,maxDegree,cancel,dead,work:B.cap-B.left,...extra});
-  function toggle(S,a){B.pay(limit);if(S.has(a)){S.delete(a);cancel++}else S.add(a)}
+  function toggle(S,a){B.pay(limit);if(ball!==null&&wt(a)>degree){omitted++;return}if(S.has(a)){S.delete(a);cancel++}else S.add(a)}
   function prod(A,C){let S=zero();for(let a of A)for(let b of C)toggle(S,a|b);return S}
   function bound(S){peak=Math.max(peak,S.size);for(let a of S){B.pay(limit);let d=wt(a);maxDegree=Math.max(maxDegree,d);if(d>degree)return false}return true}
   if(!Array.isArray(traj)||traj.length<2||traj.length>T+1||String(traj[0])!=="0,0")return out("UNKNOWN","trajectory");
@@ -23,7 +24,7 @@ function kernel(Mix){
    }
    let Q=ind(q+2,2),V=new Map();
    for(let t=0;t<=last;t++){
-    let [h,p]=traj[t],read=traj[t+1][1]>p,X=read?[new Set([0n,1n<<BigInt(p)]),new Set([1n<<BigInt(p)]),zero()]:ind(3,2),C=need[t]?(V.get(h)??ind(3,2)):ind(3,2),Q1=seq(q+2).map(zero),C1=seq(3).map(zero);
+    let [h,p]=traj[t],read=traj[t+1][1]>p,X=read?(ball!==null&&degree===0?ind(3,Number(bg>>BigInt(p)&1n)):(bg>>BigInt(p)&1n?[new Set([1n<<BigInt(p)]),new Set([0n,1n<<BigInt(p)]),zero()]:[new Set([0n,1n<<BigInt(p)]),new Set([1n<<BigInt(p)]),zero()])):ind(3,2),C=need[t]?(V.get(h)??ind(3,2)):ind(3,2),Q1=seq(q+2).map(zero),C1=seq(3).map(zero);
     for(let s=0;s<q;s++)for(let v=0;v<3;v++)for(let x=0;x<3;x++){
      B.pay();if(!Q[s+2].size||!C[v].size||!X[x].size)continue;let z=local(t,s,v,x,keep[t]);if(!z)continue;
      let P=prod(prod(Q[s+2],C[v]),X[x]);for(let m of P){toggle(Q1[z[0]],m);if(keep[t])toggle(C1[z[1]],m)}
@@ -32,13 +33,13 @@ function kernel(Mix){
     Q=Q1;if(keep[t])V.set(h,C1);else V.delete(h)
    }
    let P=[...Q[0]].sort((a,b)=>wt(a)-wt(b)||(a<b?-1:a>b?1:0));
-   if(!P.length)return out("EMPTY_TRACE",null,{polynomial:[],trajectory:traj,live});
+   if(!P.length)return out(ball===null?"EMPTY_TRACE":"NO_BALL_REJECT",null,{polynomial:[],trajectory:traj,live,...(ball===null?{}:{background:String(bg),radius:degree,omitted})});
    let x=P[0];ck(val(P,x)===1);
-   return out("WITNESS",null,{polynomial:P.map(String),word:String(x),patch:wt(x),trajectory:traj,live});
+   return out("WITNESS",null,{polynomial:P.map(String),word:String(x^bg),patch:wt(x),trajectory:traj,live,...(ball===null?{}:{background:String(bg),radius:degree,omitted})});
   }catch(e){if(e instanceof Mix.Refusal)return out("UNKNOWN","cap");throw e}
  }
- function produce(tape,M,q,N,T,x,d,cap,live=true){let r=tape.run(M,i=>Number(x>>BigInt(i)&1n),N,T);if(r.rows.at(-1)[3]!==-2)return {status:"UNKNOWN",reason:"nonreject"};return compile(M,q,N,T,r.rows.map(z=>[z[1],z[2]]),d,new Mix.Work(cap),live)}
- function verify(M,q,N,T,R,d,cap){if(R.status!=="WITNESS")return false;let z=compile(M,q,N,T,R.trajectory,d,new Mix.Work(cap),R.live===true);return z.status==="WITNESS"&&z.word===R.word&&JSON.stringify(z.polynomial)===JSON.stringify(R.polynomial)}
+ function produce(tape,M,q,N,T,x,d,cap,live=true,ball=null){let r=tape.run(M,i=>Number(x>>BigInt(i)&1n),N,T);if(r.rows.at(-1)[3]!==-2)return {status:"UNKNOWN",reason:"nonreject"};return compile(M,q,N,T,r.rows.map(z=>[z[1],z[2]]),d,new Mix.Work(cap),live,ball)}
+ function verify(M,q,N,T,R,d,cap){if(R.status!=="WITNESS")return false;let z=compile(M,q,N,T,R.trajectory,d,new Mix.Work(cap),R.live===true,R.background??null);return z.status==="WITNESS"&&z.word===R.word&&JSON.stringify(z.polynomial)===JSON.stringify(R.polynomial)}
  return {produce,compile,verify,val,wt}
 }
 function campaign(K,A,tape,Mix){
