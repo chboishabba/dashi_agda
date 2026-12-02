@@ -103,3 +103,109 @@ twoBound T.inverseCycleGate = s≤s (s≤s z≤n)
 
 translatedCountBound : ∀ t → length (Forward.translate t) ≤ Forward.budget 2 t
 translatedCountBound = Forward.costBound 2 twoBound
+
+-- Exact minimum length in the two stated single-qutrit libraries.
+-- This is a quotient of the existing C3 permutation semantics, not a
+-- compiler for general unitary or Shor operations.
+gateCommutesCycle : ∀ g q →
+  T.applyGate g (T.cycleQutrit q) ≡ T.cycleQutrit (T.applyGate g q)
+gateCommutesCycle T.identityGate q = refl
+gateCommutesCycle T.cycleGate q = refl
+gateCommutesCycle T.inverseCycleGate T.qNeg = refl
+gateCommutesCycle T.inverseCycleGate T.qZero = refl
+gateCommutesCycle T.inverseCycleGate T.qPos = refl
+
+traceCommutesCycle : ∀ t q →
+  R.execute t (T.cycleQutrit q) ≡ T.cycleQutrit (R.execute t q)
+traceCommutesCycle [] q = refl
+traceCommutesCycle (g ∷ gs) q rewrite gateCommutesCycle g q =
+  traceCommutesCycle gs (T.applyGate g q)
+
+sameAtOrigin : ∀ t u →
+  R.execute t T.qNeg ≡ R.execute u T.qNeg →
+  ∀ q → R.execute t q ≡ R.execute u q
+sameAtOrigin t u h T.qNeg = h
+sameAtOrigin t u h T.qZero =
+  trans (traceCommutesCycle t T.qNeg)
+    (trans (cong T.cycleQutrit h) (sym (traceCommutesCycle u T.qNeg)))
+sameAtOrigin t u h T.qPos =
+  trans (traceCommutesCycle t T.qZero)
+    (trans (cong T.cycleQutrit (sameAtOrigin t u h T.qZero))
+      (sym (traceCommutesCycle u T.qZero)))
+
+fullWord : T.QutritBasis → List T.QutritGate
+fullWord T.qNeg = []
+fullWord T.qZero = T.cycleGate ∷ []
+fullWord T.qPos = T.inverseCycleGate ∷ []
+
+fullAtOrigin : ∀ q → R.execute (fullWord q) T.qNeg ≡ q
+fullAtOrigin T.qNeg = refl
+fullAtOrigin T.qZero = refl
+fullAtOrigin T.qPos = refl
+
+normalFull : List T.QutritGate → List T.QutritGate
+normalFull t = fullWord (R.execute t T.qNeg)
+
+normalFullExact : ∀ t q → R.execute (normalFull t) q ≡ R.execute t q
+normalFullExact t = sameAtOrigin (normalFull t) t (fullAtOrigin (R.execute t T.qNeg))
+
+normalFullMinimum : ∀ t → length (normalFull t) ≤ length t
+normalFullMinimum [] = z≤n
+normalFullMinimum (g ∷ gs) with R.execute (g ∷ gs) T.qNeg
+... | T.qNeg = z≤n
+... | T.qZero = s≤s z≤n
+... | T.qPos = s≤s z≤n
+
+-- Every equivalent implementation has at least this length.
+fullLowerBound : ∀ t u → (∀ q → R.execute t q ≡ R.execute u q) →
+  length (normalFull t) ≤ length u
+fullLowerBound t u h rewrite h T.qNeg = normalFullMinimum u
+
+forwardWord : Nat → List T.QutritGate
+forwardWord zero = []
+forwardWord (suc n) = T.cycleGate ∷ forwardWord n
+
+forwardLength : ∀ n → length (forwardWord n) ≡ n
+forwardLength zero = refl
+forwardLength (suc n) = cong suc (forwardLength n)
+
+forwardMinimum : T.QutritBasis → Nat
+forwardMinimum T.qNeg = 0
+forwardMinimum T.qZero = 1
+forwardMinimum T.qPos = 2
+
+forwardAttains : ∀ q →
+  R.execute (forwardWord (forwardMinimum q)) T.qNeg ≡ q
+forwardAttains T.qNeg = refl
+forwardAttains T.qZero = refl
+forwardAttains T.qPos = refl
+
+forwardLowerBound : ∀ n →
+  forwardMinimum (R.execute (forwardWord n) T.qNeg) ≤ n
+forwardLowerBound zero = z≤n
+forwardLowerBound (suc zero) = s≤s z≤n
+forwardLowerBound (suc (suc n)) with R.execute (forwardWord (suc (suc n))) T.qNeg
+... | T.qNeg = z≤n
+... | T.qZero = s≤s z≤n
+... | T.qPos = s≤s (s≤s z≤n)
+
+normalForward : List T.QutritGate → List T.QutritGate
+normalForward t = forwardWord (forwardMinimum (R.execute t T.qNeg))
+
+normalForwardExact : ∀ t q → R.execute (normalForward t) q ≡ R.execute t q
+normalForwardExact t =
+  sameAtOrigin (normalForward t) t (forwardAttains (R.execute t T.qNeg))
+
+forwardOptimal : ∀ t n →
+  (∀ q → R.execute t q ≡ R.execute (forwardWord n) q) →
+  length (normalForward t) ≤ length (forwardWord n)
+forwardOptimal t n h
+  rewrite forwardLength (forwardMinimum (R.execute t T.qNeg))
+        | h T.qNeg | forwardLength n = forwardLowerBound n
+
+-- Same permutation, different exact minimal lengths, even without padding.
+inverseFullCost : length (normalFull (T.inverseCycleGate ∷ [])) ≡ 1
+inverseFullCost = refl
+
+inverseForwardCost : length (normalForward (T.inverseCycleGate ∷ [])) ≡ 2
+inverseForwardCost = refl

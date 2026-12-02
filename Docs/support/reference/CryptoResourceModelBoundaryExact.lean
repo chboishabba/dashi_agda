@@ -70,4 +70,28 @@ theorem bidirectional_excess_trans (x y z a b c d : ℕ)
 #print axioms nilpotent_maps_to_zero
 #print axioms bidirectional_excess_trans
 
+
+-- A concrete public two-coordinate Fourier/Hadamard support example.
+-- The scalar 1/sqrt(2) is irrelevant to the nonzero-support obstruction.
+def twoMix (v : Fin 2 → ℚ) : Fin 2 → ℚ :=
+  fun i => if i = 0 then v 0 + v 1 else v 0 - v 1
+
+def delta (a : ℚ) : Fin 2 → ℚ :=
+  fun i => if i = 0 then a else 0
+
+theorem mix_has_two_nonzero (a : ℚ) (ha : a ≠ 0) :
+    ∀ i, twoMix (delta a) i ≠ 0 := by
+  intro i
+  fin_cases i <;> simpa [twoMix, delta] using ha
+
+theorem permutation_cannot_mix (a : ℚ) (ha : a ≠ 0)
+    (p : Equiv.Perm (Fin 2)) :
+    (fun i => delta a (p i)) ≠ twoMix (delta a) := by
+  intro h
+  have h1 := congrFun h (p.symm 1)
+  have hz : delta a (p (p.symm 1)) = 0 := by simp [delta]
+  exact mix_has_two_nonzero a ha (p.symm 1) (h1.symm.trans hz)
+
+#print axioms permutation_cannot_mix
+
 end DASHI.CryptoResourceModelBoundaryExact

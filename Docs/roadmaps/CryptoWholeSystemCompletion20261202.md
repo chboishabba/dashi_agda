@@ -129,3 +129,8 @@ See [focused roadmap](CryptoResourceCubicComplexityP020261202.md). Actual same-r
 ## Cut 37 — targeted names and resource translation
 
 See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-37--source-name-recovery-and-concrete-tracecost-translation). Existing qutrit circuit owner instantiated; exact conditional cross-model trace cost theorem and algebraic negative control. Kernel pending.
+
+
+## Cut 38 — minimum resource models and amplitude support
+
+See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-38--minimal-library-costs-and-actual-amplitude-support-obstruction). Actual cyclic library minima and amplitude support obstruction source-written; local exact controls passed. Primary cubic proof remains unavailable; no physical model or global complexity closure.
