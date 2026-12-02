@@ -1,0 +1,10 @@
+#version 450
+// Disjoint bit-reversal pairs: only the smaller index writes the pair.
+layout(local_size_x=64) in;
+layout(std430,set=0,binding=0) buffer Data { uint a[]; };
+layout(push_constant) uniform PC { uint n; uint bits; } pc;
+void main(){
+ uint i=gl_GlobalInvocationID.x;if(i>=pc.n)return;
+ uint j=bitfieldReverse(i)>>(32u-pc.bits);
+ if(i<j){uint x=a[i];a[i]=a[j];a[j]=x;}
+}
