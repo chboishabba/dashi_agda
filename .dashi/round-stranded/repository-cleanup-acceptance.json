@@ -1,5 +1,5 @@
 {
-  "active_proofs_checked": 26612,
+  "active_proofs_checked": 26649,
   "agda_invoked": false,
   "archive_files_checked": 612,
   "campaign": {
@@ -433,7 +433,7 @@
     "reported_difference": 110
   },
   "errors": [],
-  "head": "421e2f25d7fe7573ba903c973fd886517179f6fe",
+  "head": "2f4542bf7b69b0a5a3db033aac59ab91b2e66807",
   "status": "partial",
   "upstream": {
     "changed_archived_sources": [],
