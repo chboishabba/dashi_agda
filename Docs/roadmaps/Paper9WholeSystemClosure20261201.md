@@ -439,3 +439,7 @@ Use original signed source Q,T, adjacent q,delta=P*leaf.T and retained basis H=4
 ### P0 — CPU/GPU factorized producer admission weld
 
 Both actual producers now use the shared quotient/remainder endpoint kernel when PAPER9_RECEIPT_FORMAT=factorized (override PAPER9_PRODUCER_ENDPOINT_MODE=legacy|factorized|audit; expanded default legacy). CPU retains basis across explicit root-only retries and rebuilds on changed source cutoff. Existing peeled-pair sign/valuation checks and counters remain; adaptive classifier and repair schedule unchanged. GPU compact factorized path does not construct adjacent P/Q or expanded window; T' is derived by the kernel. Original full window only materialized for expanded output or explicit audit; audit compares exact restored residuals and CPU peeled comparator. Exhaustive GPU output comparison stays enabled for exhaustive mode; independent replay remains publication authority. Added actual four-arm producer comparison for source bytes, reconstructed original receipt, output, retry and peeled accounting, including a compile-time forced-guard variant. Full repository compilation/integration and physical device execution remain pending. Standalone kernel acceptance above is executed, not an integrated performance claim.
+
+### P0 — literal hierarchical carry referee
+
+COMP6am executes synchronous block phases, scalar offset/init/emit, and the host 1/3/5 dispatch topology over 13 boundary sizes through 1048578 columns. Sequential oracle parity; actual device memory visibility remains explicit.

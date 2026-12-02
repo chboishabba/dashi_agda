@@ -5163,3 +5163,17 @@ Concrete inverse word equalities for both primes are source-written.
 Still require literal SPIR-V instruction/compiler and dispatch visibility
 refinement, kernel acceptance and complete native/GPU integration.
 No new executed proof claim. No CI.
+
+### COMP6am — literal hierarchical carry under synchronous barrier phases
+
+Local C++17 execution: 13 boundary-size cases, 1255686 ordered map
+positions (all three input states each), 1255712 emitted carry columns
+with actual init/offset/emit scalar statements. Block source must match
+reviewed declarations/phase statements exactly; then synchronous CPU
+read-all/write-all phases implement those statements. Host 1/3/5-level
+schedule checked against independent sequential oracle. Arbitrary maps
+include noncommuting transitions; actual carry inputs checked separately.
+Shader/translator blobs verified against current PR. Executed fixture
+blobs cf7bfb654fc169142a1de67d68359412e435786b and
+305c0430cd2cbfdc8dbc8a6b5d060ca64dda3270. No physical barrier or device
+claim; no kernel run. No CI.

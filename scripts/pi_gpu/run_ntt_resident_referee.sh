@@ -15,6 +15,7 @@ timeout 90s "$work/batch"
 timeout 90s python3 check_pi_gpu_ntt_spectral_model.py
 timeout 90s python3 check_pi_gpu_ntt_stage_model.py
 timeout 90s python3 check_pi_gpu_literal_shader.py --cxx "$cxx"
+timeout 90s python3 check_pi_gpu_literal_hierarchy.py
 timeout 90s python3 check_pi_gpu_ntt_crt_group.py
 timeout 90s python3 check_pi_gpu_ntt_hierarchical_carry.py
 shaders=(valuation_join_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32 limb_refusal_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32)
