@@ -161,3 +161,113 @@ def fixture():
     assert coupled_exciter(2,1,3,1,3,1,1,1)['net_after_primary']<0
     print('PASS whole-system comparison, unknown coverage, passive attainment and source-separation controls',flush=True)
 if __name__=='__main__':fixture()
+
+# Joint uncertainty is indexed by complete correlated source worlds, not
+# independently sampled marginal uncertainties or products of efficiencies.
+UNCERTAINTY_AXES = ('natural_terminal_work','numerical_receiver_error',
+                    'loaded_impedance_backreaction','availability',
+                    'signed_spatial_coherence','material_interaction')
+
+def joint_uncertainty(worlds, *, worlds_covered=False, fixed_policy_ids=()):
+    """Conditional finite-world endpoint consumer; bounds in work per
+    identical clock (not power). Each world carries the six residual IDs,
+    one common exterior contract, and original candidate rows. Coverage
+    and same-policy identity are caller premises, not established here.
+    A policy may use only its declared observations, not the hidden world.
+    No probability or independence assumption. None is unidentified.
+    """
+    if not worlds or len({w['id'] for w in worlds}) != len(worlds):
+        raise ValueError('nonempty uniquely indexed worlds')
+    if len(set(fixed_policy_ids)) != len(fixed_policy_ids):
+        raise ValueError('duplicate policy')
+    if type(worlds_covered) is not bool:
+        raise ValueError('explicit world coverage required')
+    common = {k:worlds[0]['contract'][k] for k in ('boundary','clock','resources','unit')}
+    summaries, fixed = [], {p:[] for p in fixed_policy_ids}
+    for w in worlds:
+        ct=w['contract']
+        if any(ct[k]!=v for k,v in common.items()):
+            raise ValueError('incompatible world comparison domain')
+        residuals=w['residuals']
+        if set(residuals)!=set(UNCERTAINTY_AXES) or any(
+                not isinstance(v,str) or not v for v in residuals.values()):
+            raise ValueError('six indexed evidence residuals required')
+        if any(type(w[k]) is not bool for k in ('active_covered','passive_covered')):
+            raise ValueError('explicit class coverage required')
+        a,p=w['active'],w['passive']
+        cmp=compare(ct,a,p,w['active_covered'],w['passive_covered'])
+        summaries.append(dict(id=w['id'],residuals=residuals,**cmp))
+        rows={x['id']:x for x in a}
+        for pid in fixed:
+            b=net_row(rows[pid]) if pid in rows else None
+            fixed[pid].append((None if b is None else b[0],cmp['passive'][1]))
+    def all_min(xs):
+        return min(xs) if xs and all(x is not None for x in xs) else None
+    def all_max(xs):
+        return max(xs) if xs and all(x is not None for x in xs) else None
+    # Sup over worlds: optimistic existence upper. Inf over worlds:
+    # even an oracle choosing a different policy in each world cannot
+    # beat the smallest certified world upper.
+    def optimistic(key):
+        return all_max([s[key][1] for s in summaries]) if worlds_covered else None
+    def robust_outer(key):
+        known=[s[key][1] for s in summaries if s[key][1] is not None]
+        return min(known) if known else None
+    policy_bounds={}
+    for pid,entries in fixed.items():
+        net=all_min([a for a,_ in entries]) if worlds_covered else None
+        gain=all_min([a-b if a is not None and b is not None else None
+                      for a,b in entries]) if worlds_covered else None
+        policy_bounds[pid]=dict(net_lower=net,advantage_lower=gain)
+    def best_lower(key):
+        known=[b[key] for b in policy_bounds.values() if b[key] is not None]
+        return max(known) if known else None
+    def endpoint(key,lower_key):
+        lo=best_lower(lower_key); hi=robust_outer(key)
+        if lo is not None and hi is not None and lo>hi:
+            raise ValueError('inconsistent endpoint bounds')
+        return dict(robust_lower=lo,robust_upper=hi,optimistic_upper=optimistic(key),
+                    status='POSITIVE_CONDITIONAL' if lo is not None and lo>0 else
+                    'NONPOSITIVE_ROBUST_CONDITIONAL' if hi is not None and hi<=0
+                    else 'UNRESOLVED')
+    return dict(worlds=summaries,fixed_policies=policy_bounds,
+                active_net=endpoint('active','net_lower'),
+                active_advantage=endpoint('advantage','advantage_lower'),
+                passive_optimistic_upper=optimistic('passive'),
+                world_coverage=worlds_covered,physical_admission=False)
+
+def joint_uncertainty_fixture():
+    residuals={k:'synthetic:'+k for k in UNCERTAINTY_AXES}
+    def world(id,values,passive=1,covered=True):
+        ct=dict(source=id,boundary='same',clock='cycle',resources='same',unit='normalized work')
+        def row(id,value):
+            return dict(id=id,useful=[value,value],cost=[0,0],contract=ct,**{'return':'verified'})
+        return dict(id=id,contract=ct,residuals=residuals,
+                    active=[row(k,v) for k,v in values.items()],
+                    passive=[row('p',passive)],active_covered=True,passive_covered=covered)
+    a=world('a',{'x':3,'y':0});b=world('b',{'x':0,'y':3})
+    x=joint_uncertainty([a,b],worlds_covered=True,fixed_policy_ids=('x','y'))
+    assert x['active_advantage']['robust_lower']==-1
+    assert x['active_advantage']['robust_upper']==2
+    assert x['active_advantage']['status']=='UNRESOLVED'
+    c=world('c',{'x':2,'y':0})
+    x=joint_uncertainty([a,c],worlds_covered=True,fixed_policy_ids=('x',))
+    assert x['active_advantage']['robust_lower']==1
+    assert x['active_advantage']['status']=='POSITIVE_CONDITIONAL'
+    x=joint_uncertainty([a,c],fixed_policy_ids=('x',))
+    assert x['active_advantage']['robust_lower'] is None
+    assert x['active_advantage']['optimistic_upper'] is None
+    c['passive_covered']=False
+    x=joint_uncertainty([a,c],worlds_covered=True,fixed_policy_ids=('x',))
+    assert x['active_advantage']['robust_lower'] is None
+    assert x['active_advantage']['optimistic_upper']==2
+    d=world('d',{'x':0,'y':0},passive=1)
+    x=joint_uncertainty([a,d],fixed_policy_ids=('x',))
+    assert x['active_advantage']['robust_upper']==-1
+    assert x['active_advantage']['status']=='NONPOSITIVE_ROBUST_CONDITIONAL'
+    assert x['active_advantage']['optimistic_upper'] is None
+    x=joint_uncertainty([a,b],worlds_covered=True,fixed_policy_ids=('missing',))
+    assert x['active_net']['robust_lower'] is None
+    print('PASS joint correlated world, fixed policy, coverage and oracle controls',flush=True)
+
+if __name__=='__main__':joint_uncertainty_fixture()
