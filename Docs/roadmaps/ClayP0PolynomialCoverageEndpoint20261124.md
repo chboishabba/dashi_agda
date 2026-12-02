@@ -1,4 +1,8 @@
 
+## Live Section99 — four endpoint steelman and reverse solve
+
+[Section99 substantive cut and exact remaining targets](PNPSection99OptimalCutsCanonicalGain20261202.md). Actual hybrid recovers previous n12/n20 refusals; n32/n48 remain. Exact simultaneous minimum moving cuts, schedule-family hitting and dummy-sweep barrier. Canonical clock-family tail gains and one dominating universal search narrow S1/R1; universal contracts remain OPEN.
+
 ## Live Section98 — separate-input moving cuts and guarded collision barrier
 
 [Section98 actual source, mathematical derivation, visual model and six-lane ledger](PNPSection98SeparateInputGuardedBarrier20261202.md). Arbitrary separate-input causal interval products under fixed owner schedule; shifted-grid many-heavy-cut condition, universal time implication OPEN. Pure signed polynomial batch-to-admission refuted for current policy by actual guarded collision-to-resolution translation; verified anchor bypass implemented, hybrid remains OPEN. All thirteen principal universal contracts OPEN.
