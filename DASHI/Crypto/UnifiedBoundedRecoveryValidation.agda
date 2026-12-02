@@ -40,3 +40,5 @@ import DASHI.Crypto.ShorFiniteVectorProbabilityBoundsExact
 
 import DASHI.ComputerScience.ShorPrefixResourceTraceExact
 import DASHI.Crypto.RecoveryCostAcquisitionWeldExact
+
+import DASHI.ComputerScience.QutritTraceResourceRegressionExact

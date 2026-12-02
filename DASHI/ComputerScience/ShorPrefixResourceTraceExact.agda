@@ -4,6 +4,7 @@ module DASHI.ComputerScience.ShorPrefixResourceTraceExact where
 -- This is not an elementary-gate compiler or hardware estimate.
 open import DASHI.Core.Prelude
 open import Data.List.Base using (_++_; length)
+open import Data.List.Properties using (length-++)
 import DASHI.Foundations.Base369Nat as B369
 import DASHI.Algebra.Quantum.FiniteQuantumRegister as F
 import DASHI.Algebra.Quantum.QuantumFourierTransformFinite as Q
@@ -130,3 +131,59 @@ module EndpointBoundary {B : F.FiniteBasis} (R : F.FiniteQuantumRegister B)
 
   notSufficient : O.ConsumerSufficient observe count → ⊥
   notSufficient = O.coarseCollisionBlocksSufficiency collision
+
+-- Translation is paid against the concrete source and target circuit
+-- semantics. The embedding need not identify state carriers.
+module Translation
+  {B B' : F.FiniteBasis}
+  {R : F.FiniteQuantumRegister B} {R' : F.FiniteQuantumRegister B'}
+  {L M : Set}
+  (source : L → F.ReversibleCircuit R)
+  (target : M → F.ReversibleCircuit R')
+  (embed : F.State R → F.State R')
+  (expand : L → List M)
+  (commutes : ∀ l x →
+    Replay.execute target (expand l) (embed x) ≡
+    embed (F.run (source l) x)) where
+
+  module Src = Replay source
+  module Dst = Replay target
+
+  translate : List L → List M
+  translate [] = []
+  translate (l ∷ ls) = expand l ++ translate ls
+
+  translateExact : ∀ ls x →
+    Dst.execute (translate ls) (embed x) ≡ embed (Src.execute ls x)
+  translateExact [] x = refl
+  translateExact (l ∷ ls) x =
+    trans (Dst.executeAppend (expand l) (translate ls) (embed x))
+      (trans (cong (Dst.execute (translate ls)) (commutes l x))
+        (translateExact ls (F.run (source l) x)))
+
+  expansionCost : List L → Nat
+  expansionCost [] = zero
+  expansionCost (l ∷ ls) = length (expand l) + expansionCost ls
+
+  lengthExact : ∀ ls → length (translate ls) ≡ expansionCost ls
+  lengthExact [] = refl
+  lengthExact (l ∷ ls)
+    rewrite length-++ (expand l) {ys = translate ls} | lengthExact ls = refl
+
+  -- The bound has a declared per-label premise. It cannot be inferred
+  -- from a shared endpoint or from the source's abstract step count.
+  budget : Nat → List L → Nat
+  budget k [] = zero
+  budget k (_ ∷ ls) = k + budget k ls
+
+  costBound : ∀ k → (∀ l → length (expand l) ≤ k) →
+    ∀ ls → length (translate ls) ≤ budget k ls
+  costBound k h [] = z≤n
+  costBound k h (l ∷ ls)
+    rewrite length-++ (expand l) {ys = translate ls} =
+      +-mono-≤ (h l) (costBound k h ls)
+
+  derivedTargetCost : ∀ ls x →
+    C.pathTransitionCount (Dst.path (translate ls) (embed x)) ≡
+    expansionCost ls
+  derivedTargetCost ls x = trans (Dst.steps (translate ls) (embed x)) (lengthExact ls)

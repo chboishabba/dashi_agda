@@ -124,3 +124,8 @@ Next priority after this cut is auditing original proof obligations and acceptan
 ## Cut 36 — focused resource, cubic and complexity P0
 
 See [focused roadmap](CryptoResourceCubicComplexityP020261202.md). Actual same-register Shor prefix trace and conditional primitive realization, acquisition accounting and generic algebraic negative control written. Likely cubic attribution recovered from secondary sources; primary post inaccessible and global proof unresolved. 4136 exact local toy arithmetic checks. Structured lattice frozen; kernel pending.
+
+
+## Cut 37 — targeted names and resource translation
+
+See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-37--source-name-recovery-and-concrete-tracecost-translation). Existing qutrit circuit owner instantiated; exact conditional cross-model trace cost theorem and algebraic negative control. Kernel pending.

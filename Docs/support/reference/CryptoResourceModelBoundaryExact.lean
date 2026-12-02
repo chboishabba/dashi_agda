@@ -36,4 +36,38 @@ theorem same_zero_different_degree :
 #print axioms affordable_overhead
 #print axioms comparison_with_overhead
 #print axioms same_zero_different_degree
+
+-- A genuine nilpotent coordinate in a truncated algebra cannot be
+-- evaluated at a nonzero point in a domain via a ring homomorphism.
+-- This distinguishes literal evaluation from associated-graded arguments.
+-- It does not decide the validity of any particular filtered-algebra proof.
+theorem nilpotent_maps_to_zero
+    {R K : Type*} [CommRing R] [CommRing K] [IsDomain K]
+    (f : R →+* K) (x : R) (n : ℕ) (h : x ^ n = 0) :
+    f x = 0 := by
+  by_contra hn
+  have hz : (f x)^n = 0 := by
+    rw [← map_pow, h, map_zero]
+  exact (pow_ne_zero n hn) hz
+
+theorem nonzero_evaluation_not_truncated
+    {R K : Type*} [CommRing R] [CommRing K] [IsDomain K]
+    (f : R →+* K) (x : R) (n : ℕ) (h : x ^ n = 0)
+    (hne : f x ≠ 0) : False :=
+  hne (nilpotent_maps_to_zero f x n h)
+
+-- Compose separately justified translation bounds. No units are
+-- converted by these arithmetic lemmas.
+theorem directional_excess_trans (x y z a b : ℕ)
+    (h₁ : x ≤ y + a) (h₂ : y ≤ z + b) :
+    x ≤ z + (a + b) := by omega
+
+theorem bidirectional_excess_trans (x y z a b c d : ℕ)
+    (hxy : x ≤ y + a) (hyx : y ≤ x + b)
+    (hyz : y ≤ z + c) (hzy : z ≤ y + d) :
+    x ≤ z + (a+c) ∧ z ≤ x + (d+b) := by omega
+
+#print axioms nilpotent_maps_to_zero
+#print axioms bidirectional_excess_trans
+
 end DASHI.CryptoResourceModelBoundaryExact
