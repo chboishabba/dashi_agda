@@ -48,6 +48,7 @@ def coefficient_symbol(rows_a,rows_b):
     return {k:v for k,v in out.items() if v}
 HCOEF=coefficient_symbol(RF,RF)
 BCOEF=coefficient_symbol(RF,RS)
+CCOEF=coefficient_symbol(RS,RS)
 
 def bloch(phase,coefficients,rows,cols):
     out=np.zeros((rows,cols),dtype=complex)
@@ -60,6 +61,16 @@ def H(phase):
     return h
 def B(phase):
     return bloch(phase,BCOEF,45,4)
+def C(phase):
+    return bloch(phase,CCOEF,4,4)
+def schur(phase):
+    h=H(phase);b=B(phase)
+    return C(phase)-b.conj().T@np.linalg.solve(h,b)
+def gradient(phase):
+    # Selected links are indexed by parity-bit lexicographic order,
+    # NOT Cartesian axis order. Preserve actual (offset,axis) indices.
+    return np.array([np.expm1(1j*phase[axis]) for _,axis in SELECTED])
+
 
 def real_action(x,M,cols=RF):
     result=np.zeros((M,)*4+(45,))
@@ -139,6 +150,7 @@ def verify(M):
         smallest=min(smallest,float(np.linalg.eigvalsh(h)[0]))
         zhat[wave]=-np.linalg.solve(h,b@uhat[wave])
         assert np.max(np.abs(h@zhat[wave]+b@uhat[wave]))<1e-9
+        assert np.max(np.abs(schur(phase)@gradient(phase)))<1e-9,("Ward",wave)
     z=np.fft.ifftn(zhat,axes=(0,1,2,3)).real
     assert np.max(np.abs(real_action(z,M)+b0))<1e-9
     assert smallest>1/48-1e-10
@@ -163,6 +175,13 @@ def main():
             h[i][j]+=sign*v
         shifted=[[9*h[i][j]-(i==j) for j in range(45)] for i in range(45)]
         assert bareiss_positive(shifted),flags
-    print("PASS: 16 exact M=2 Bloch modes H>1/9; numerical M=2,3 and saddle parity")
+    for t in (0.3,0.1,0.03,0.01):
+        p=np.array([t,0.,0.,0.])
+        transverse=SELECTED.index((tuple(1 if j==2 else 0 for j in AXES),2))
+        vec=np.eye(4,dtype=complex)[transverse]
+        ratio=float(np.vdot(vec,schur(p)@vec).real/(abs(np.expm1(1j*t))**2))
+        assert abs(ratio-1)<t*t
+        print("Classical low-momentum Schur/Wilson ratio",t,ratio)
+    print("PASS: exact finite M=2 spectral, M=2/3 FFT, saddle and Ward")
 
 if __name__=="__main__":main()
