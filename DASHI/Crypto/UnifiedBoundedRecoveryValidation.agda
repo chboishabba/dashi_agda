@@ -27,3 +27,5 @@ import DASHI.Crypto.ModularHyperfabricCertifiedConsumerCutExact
 import DASHI.ComputerScience.HyperfabricOrderedProjectiveProductExact
 import DASHI.ComputerScience.HyperfabricDeferredProjectiveScaleExact
 import DASHI.Crypto.BoundedRecoveryNormChartExact
+import DASHI.Crypto.ShorFiniteVectorEventMassExact
+import DASHI.Crypto.ShorCertifiedInputCostBoundaryExact
