@@ -68,7 +68,7 @@ function kernel(){
 // Python refine is the mathematical donor; this is a shared-budget JS arm.
 // Partition cells preserve original assignment incidences. Exact local
 // histograms and label capacities stay separate from unknown frontier mass.
-function adaptiveObserve(F,n,k,p,b,limit,B,intrinsic=false){
+function adaptiveObserve(F,n,k,p,b,limit,B,intrinsic=false,audit=null){
  let r=roots(F,n,k,p,b),S=coalesce(r.out,B),front=[],lo=[0n,0n,0n],hi=lo.slice(),stats={cells:0,splits:0,units:0,exact:0,rankBuilds:0,rankHits:0,peak:0,components:0,componentPoints:0,intrinsicComponents:0,intrinsicPoints:0,intrinsicFreeMax:0,balanced:0},L=BigInt(n+2*k-1);
  function sums(h,w){let t=h.reduce((a,b)=>a+b,0n);return h.map(v=>w*(3n*v-t))}
  function account(c,sgn){for(let d=0;d<3;d++){lo[d]+=sgn*c.lo[d];hi[d]+=sgn*c.hi[d]}}
@@ -173,7 +173,8 @@ function intrinsicComponents(s,F,R,t,o){
   return {s,F,R,t,o,lo:a,hi:b,done:a.every((v,i)=>v===b[i])}
  }
  function push(c){if(!c)return;account(c,1n);if(!c.done)front.push(c)}
- for(let s0 of S){if(s0.w===0n)continue;let s=prepare(s0);push(cell(s,s.F,seq(s.n),s.t,s.offset))}
+ function visit(s,F,R,t,o,parent=null,branch=null){let c=cell(s,F,R,t,o);if(audit&&s.occ.some(([i])=>i===1)){let id=audit.nodes.length;let z={id,parent,branch,state:c&&!c.done?'live':'closed',split:null,children:[]};audit.nodes.push(z);if(parent===null)audit.root=id;else audit.nodes[parent].children.push(id);if(c)c.auditId=id}return c}
+ for(let s0 of S){if(s0.w===0n)continue;let s=prepare(s0);push(visit(s,s.F,seq(s.n),s.t,s.offset))}
  let low=lo.slice(),high=hi.slice();
  for(;;){
   stats.peak=Math.max(stats.peak,front.length);
@@ -194,7 +195,8 @@ function intrinsicComponents(s,F,R,t,o){
   let c=front[best];front[best]=front.at(-1);front.pop();account(c,-1n);
   let freq=new Map(c.R.map(i=>[i,0]));for(let cl of c.F)for(let l of cl){B.pay();let i=Math.abs(l)-1;freq.set(i,freq.get(i)+1)}
   let i=c.R.reduce((a,j)=>freq.get(j)>freq.get(a)?j:a),R=c.R.filter(j=>j!==i);
-  for(let v of [0,1])push(cell(c.s,restrict(c.F,i,v),R,add(c.t,c.s.cols[i],-v),mod(c.o+v*c.s.obs[i])));
+  if(audit&&c.auditId!==undefined){let z=audit.nodes[c.auditId];z.state='split';z.split=i+1}
+  for(let v of [0,1])push(visit(c.s,restrict(c.F,i,v),R,add(c.t,c.s.cols[i],-v),mod(c.o+v*c.s.obs[i]),c.auditId??null,v));
   stats.splits++;
  }
 }
