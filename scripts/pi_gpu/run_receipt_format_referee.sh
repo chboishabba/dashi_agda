@@ -24,3 +24,5 @@ timeout 90s python3 ../check_paper9_native_replay.py "$work/replay" --reference 
 timeout 90s python3 check_pi_gpu_replay_admission.py "$work" "$work/replay"
 
 timeout 90s python3 ../check_paper9_native_replay_session.py "$work/replay"
+
+timeout 90s python3 ../check_paper9_replay_session_publication.py "$work/replay"

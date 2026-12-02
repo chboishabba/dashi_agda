@@ -49,6 +49,14 @@ def main():
             _,_,d,n,x=files[name];assert c["result"]==w["result"] and w["result"]["prefixes"][-1]["floor"]==x
             assert c["index"]==w["index"]==i and c["computed"]==n-1 and c["reused"]==c["retained"]==0
             assert w["computed"]+w["reused"]==n-1 and 0<=w["retained"]<=w["peak"]<=budget
+        narrow,_=run(names,128*1024)
+        assert not narrow.returncode,narrow.stderr
+        nr=[json.loads(line) for line in narrow.stdout.splitlines()]
+        assert len(nr)==len(cr)
+        for c,v in zip(cr,nr):
+            assert c["result"]==v["result"] and v["computed"]+v["reused"]==v["result"]["n"]-1
+            assert 0<=v["retained"]<=v["peak"]<=128*1024
+        assert max(v["peak"] for v in nr)>0
         assert wr[2]["computed"]==wr[3]["computed"]==wr[6]["computed"]==0
         assert wr[5]["mismatches"]>0 and wr[5]["computed"]>0 and wr[7]["mismatches"]>0
         # Warm the exact interval, then corrupt/truncate/append factor bytes,
