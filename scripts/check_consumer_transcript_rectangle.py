@@ -72,6 +72,9 @@ def main():
         cap = max(len(t) for t,v in rows.values())
         assert n <= 2**cap
         checks += 3
+        for k in range(cap+1):
+            assert sum(len(rows[a,a][0]) <= k for a in range(n)) <= 2**k
+            checks += 1
     # An unreachable branch must not inflate the actual message budget.
     p = ('left', 0, ('leaf', 1), eq_tree(8))
     assert all(run(p,a,b) == ((0,),1) for a,b in product(range(8),repeat=2))
