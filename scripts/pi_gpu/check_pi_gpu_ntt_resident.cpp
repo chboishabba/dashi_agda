@@ -20,7 +20,11 @@ int main(int argc,char** argv){try{
    for(auto& v:b)v=mode==0?0u:mode==1?UINT32_MAX:U(rng());
    inputs.emplace_back(std::move(a),std::move(b));
   }
+  auto beforeBatch=gpu.gpu.submissions;
+  std::vector<paper9_ntt::Shape> shapes;for(const auto& xy:inputs)shapes.push_back(paper9_ntt::shape(xy.first,xy.second));
+  auto expected=paper9_ntt::packShapes(shapes,cap).size();
   auto out=gpu.run(inputs);
+  need(gpu.gpu.submissions-beforeBatch==expected);
   for(size_t i=0;i<inputs.size();++i){
    auto& xy=inputs[i];auto& w=out[i];need(w==paper9_ntt::product(xy.first,xy.second));words+=w.size();++count;
   }
@@ -28,14 +32,14 @@ int main(int argc,char** argv){try{
  }
  // Empty and unsupported shape fail before any dispatch, then recover.
  auto before=gpu.gpu.submissions;bool refused=false;
- try{(void)gpu.run({{{},{1}}});}catch(const std::runtime_error&){refused=true;}
+ try{(void)gpu.run({{{7},{9}},{{},{1}}});}catch(const std::runtime_error&){refused=true;}
  need(refused&&gpu.gpu.submissions==before);auto r=gpu.run({{{7},{9}}});need(r[0][0]==63);
  if(maxWords>=256){
   (void)paper9_gpu_tree::run(h,gpu,argv[1],3,19,joins);
   for(unsigned d:{32u,128u,512u})paper9_gpu_tree::certifyDigits(h,gpu,argv[1],d,joins);
  }
  std::cout<<"NTT_DEVICE_PASS products="<<count<<" words="<<words<<" joins="<<joins<<" submissions="<<gpu.gpu.submissions
- <<" transforms="<<gpu.transforms<<" dispatches="<<gpu.dispatches<<" allocated_payload="<<gpu.storageBytes
+ <<" chunks="<<gpu.chunks<<" transforms="<<gpu.transforms<<" dispatches="<<gpu.dispatches<<" allocated_payload="<<gpu.storageBytes
  <<" atlas_setup_ms="<<gpu.atlasSetupMs<<" encode_ms="<<gpu.encodeMs<<" transfer_submit_ms="<<gpu.transferSubmitMs<<" crt_ms="<<gpu.crtMs<<" refusal=1 recovery=1\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

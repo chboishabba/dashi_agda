@@ -1,16 +1,17 @@
 #pragma once
 // Full device NTT on the existing pooled Vulkan storage/pipeline owner.
-// Two exact prime lanes are evaluated serially, one submission per lane.
+// Both prime lanes of each bounded staging chunk share one submission.
 // Host Montgomery encoding, twiddle tables and exact CRT/carry are explicit
 // costs. No software fallback or correctness promotion from timing.
 #include "pi_gpu_ntt_exact.hpp"
+#include "pi_gpu_ntt_batch.hpp"
 struct ResidentNTT {
  using Pool=ResidentProducts;
  using Operand=Pool::Operand;
  static constexpr size_t batchCap=Pool::batchCap;
  Pool gpu;
  U cap;
- size_t products=0,transforms=0,dispatches=0,storageBytes=0;
+ size_t products=0,transforms=0,dispatches=0,storageBytes=0,chunks=0;
  double atlasSetupMs=0,encodeMs=0,transferSubmitMs=0,crtMs=0;
  explicit ResidentNTT(Host& h,U capacity,const std::array<const char*,3>& spv):gpu(h),cap(capacity){
   using namespace paper9_ntt;
@@ -21,7 +22,7 @@ struct ResidentNTT {
   // A and B are in-place transform fibres; Partial is only a twiddle
   // atlas, not the quadratic schoolbook partial matrix.
   gpu.buffer(Pool::A,cap);gpu.buffer(Pool::Boperand,cap);gpu.buffer(Pool::Partial,size_t(4)*cap);
-  gpu.buffer(Pool::Upload,size_t(4)*cap,true);gpu.buffer(Pool::Download,cap,true);
+  gpu.buffer(Pool::Upload,size_t(4)*cap,true);gpu.buffer(Pool::Download,size_t(2)*cap,true);
   for(auto& b:gpu.b)storageBytes+=b.bytes;
   auto d=h.device;
   VkDescriptorPoolSize ps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,8};
@@ -54,23 +55,12 @@ struct ResidentNTT {
   if(vkWaitForFences(d,1,&gpu.fence,VK_TRUE,30000000000ULL)!=VK_SUCCESS){std::cerr<<"NTT atlas fence failure\n";std::_Exit(3);}
   atlasSetupMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
  }
- Words residue(const Words& a,const Words& b,U n,U p){
+ // Records one prime lane; all buffers remain owned by this executor.
+ void recordLane(U n,U p,size_t uploadBase,size_t downloadBase){
   using namespace paper9_ntt;
-  need(n>=4&&n<=cap&&(n&(n-1))==0&&2*a.size()<=n&&2*b.size()<=n&&(p==p0||p==p1));
-  auto start=std::chrono::steady_clock::now();Montgomery m(p);
-  auto d=gpu.h.device;void* mapped=nullptr;
-  // Only the two encoded operands are uploaded per prime lane.
-  Words upload(size_t(2)*n);
-  for(size_t i=0;i<a.size();++i){upload[2*i]=m.encode(a[i]&65535u);upload[2*i+1]=m.encode(a[i]>>16);}
-  for(size_t i=0;i<b.size();++i){upload[n+2*i]=m.encode(b[i]&65535u);upload[n+2*i+1]=m.encode(b[i]>>16);}
-  encodeMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
-  start=std::chrono::steady_clock::now();
-  vkcheck(vkMapMemory(d,gpu.b[Pool::Upload].m,0,upload.size()*4,0,&mapped),"NTT upload");
-  std::memcpy(mapped,upload.data(),upload.size()*4);vkUnmapMemory(d,gpu.b[Pool::Upload].m);
-  vkcheck(vkResetFences(d,1,&gpu.fence),"NTT fence reset");vkcheck(vkResetCommandBuffer(gpu.cb,0),"NTT reset");
-  VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};bi.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;vkcheck(vkBeginCommandBuffer(gpu.cb,&bi),"NTT begin");
-  gpu.barrier(VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT);
-  gpu.copy(Pool::Upload,Pool::A,0,0,n);gpu.copy(Pool::Upload,Pool::Boperand,n,0,n);gpu.between();
+  Montgomery m(p);
+  gpu.copy(Pool::Upload,Pool::A,uploadBase,0,n);
+  gpu.copy(Pool::Upload,Pool::Boperand,uploadBase+n,0,n);gpu.between();
   U bits=0;for(U v=n;v>1;v>>=1)++bits;
   auto dispatch=[&](size_t idx,std::initializer_list<U> pc,U gx){gpu.dispatch(idx,pc,gx);++dispatches;};
   dispatch(0,{n,bits},(n+63)/64);dispatch(1,{n,bits},(n+63)/64);
@@ -86,33 +76,65 @@ struct ResidentNTT {
   }
   // Ordinary inverse length both normalizes and decodes Montgomery words.
   dispatch(4,{n,p,m.negativeInverse,1,powmod(n,p-2,p)},(n+63)/64);
-  gpu.copy(Pool::A,Pool::Download,0,0,n);
-  gpu.barrier(VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT);
-  vkcheck(vkEndCommandBuffer(gpu.cb),"NTT end");
-  VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};si.commandBufferCount=1;si.pCommandBuffers=&gpu.cb;
-  vkcheck(vkQueueSubmit(gpu.h.queue,1,&si,gpu.fence),"NTT submit");++gpu.submissions;
-  if(vkWaitForFences(d,1,&gpu.fence,VK_TRUE,30000000000ULL)!=VK_SUCCESS){std::cerr<<"NTT fence failure\n";std::_Exit(3);}
-  Words result(n);vkcheck(vkMapMemory(d,gpu.b[Pool::Download].m,0,size_t(n)*4,0,&mapped),"NTT read");
-  std::memcpy(result.data(),mapped,size_t(n)*4);vkUnmapMemory(d,gpu.b[Pool::Download].m);
-  transferSubmitMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
-  transforms+=3;return result;
+  gpu.copy(Pool::A,Pool::Download,0,downloadBase,n);gpu.between();
+  transforms+=3;
  }
  std::vector<Words> run(const std::vector<Operand>& in){
   using namespace paper9_ntt;
   need(!in.empty()&&in.size()<=batchCap);
-  for(const auto& x:in)need(shape(x.first,x.second).n<=cap);
-  std::vector<Words> out;
-  for(const auto& x:in){
-   auto s=shape(x.first,x.second);
-   auto a=residue(x.first,x.second,s.n,p0),b=residue(x.first,x.second,s.n,p1);
+  std::vector<Shape> shapes;for(const auto& x:in)shapes.push_back(shape(x.first,x.second));
+  auto schedule=packShapes(shapes,cap);
+  std::vector<Words> out;out.reserve(in.size());
+  auto d=gpu.h.device;
+  for(const auto& chunk:schedule){
+   size_t used=chunk.back().offset+chunk.back().n;
    auto start=std::chrono::steady_clock::now();
-   auto w=reconstruct(s,a,b);
-   crtMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
-   // Admission checks actual device residues against the exact native
-   // transform, and complete product against independent GMP.
-   need(a==paper9_ntt::residue(x.first,x.second,s.n,p0)&&b==paper9_ntt::residue(x.first,x.second,s.n,p1));
-   need(readWords(w.data(),w.size())==readWords(x.first.data(),x.first.size())*readWords(x.second.data(),x.second.size()));
-   out.push_back(std::move(w));++products;
+   Words upload(4*used),download(2*used);
+   for(const auto& slot:chunk){
+    const auto& xy=in[slot.index];size_t n=slot.n;
+    for(U lane=0;lane<2;++lane){
+     Montgomery m(lane?p1:p0);size_t base=4*slot.offset+2*lane*n;
+     for(size_t i=0;i<xy.first.size();++i){
+      upload[base+2*i]=m.encode(xy.first[i]&65535u);
+      upload[base+2*i+1]=m.encode(xy.first[i]>>16);
+     }
+     for(size_t i=0;i<xy.second.size();++i){
+      upload[base+n+2*i]=m.encode(xy.second[i]&65535u);
+      upload[base+n+2*i+1]=m.encode(xy.second[i]>>16);
+     }
+    }
+   }
+   encodeMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
+   start=std::chrono::steady_clock::now();void* mapped=nullptr;
+   vkcheck(vkMapMemory(d,gpu.b[Pool::Upload].m,0,upload.size()*4,0,&mapped),"NTT chunk upload");
+   std::memcpy(mapped,upload.data(),upload.size()*4);vkUnmapMemory(d,gpu.b[Pool::Upload].m);
+   vkcheck(vkResetFences(d,1,&gpu.fence),"NTT fence reset");
+   vkcheck(vkResetCommandBuffer(gpu.cb,0),"NTT reset");
+   VkCommandBufferBeginInfo bi{VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO};bi.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+   vkcheck(vkBeginCommandBuffer(gpu.cb,&bi),"NTT chunk begin");
+   gpu.barrier(VK_PIPELINE_STAGE_HOST_BIT,VK_PIPELINE_STAGE_TRANSFER_BIT,VK_ACCESS_HOST_WRITE_BIT,VK_ACCESS_TRANSFER_READ_BIT);
+   for(const auto& slot:chunk)for(U lane=0;lane<2;++lane)
+    recordLane(slot.n,lane?p1:p0,4*slot.offset+2*lane*slot.n,2*slot.offset+lane*slot.n);
+   gpu.barrier(VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT);
+   vkcheck(vkEndCommandBuffer(gpu.cb),"NTT chunk end");
+   VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};si.commandBufferCount=1;si.pCommandBuffers=&gpu.cb;
+   vkcheck(vkQueueSubmit(gpu.h.queue,1,&si,gpu.fence),"NTT chunk submit");++gpu.submissions;
+   if(vkWaitForFences(d,1,&gpu.fence,VK_TRUE,30000000000ULL)!=VK_SUCCESS){std::cerr<<"NTT fence failure\n";std::_Exit(3);}
+   vkcheck(vkMapMemory(d,gpu.b[Pool::Download].m,0,download.size()*4,0,&mapped),"NTT chunk read");
+   std::memcpy(download.data(),mapped,download.size()*4);vkUnmapMemory(d,gpu.b[Pool::Download].m);
+   transferSubmitMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
+   for(const auto& slot:chunk){
+    const auto& x=in[slot.index];const auto& sh=shapes[slot.index];size_t base=2*slot.offset;
+    Words a(download.begin()+base,download.begin()+base+slot.n);
+    Words b(download.begin()+base+slot.n,download.begin()+base+2*slot.n);
+    start=std::chrono::steady_clock::now();auto w=reconstruct(sh,a,b);
+    crtMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
+    // Exact independent residues and integer parity remain mandatory.
+    need(a==paper9_ntt::residue(x.first,x.second,sh.n,p0)&&b==paper9_ntt::residue(x.first,x.second,sh.n,p1));
+    need(readWords(w.data(),w.size())==readWords(x.first.data(),x.first.size())*readWords(x.second.data(),x.second.size()));
+    out.push_back(std::move(w));++products;
+   }
+   ++chunks;
   }
   return out;
  }

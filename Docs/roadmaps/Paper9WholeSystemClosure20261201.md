@@ -275,3 +275,7 @@ Remaining: resident bit reversal/encoding, twiddle upload, forward and
 inverse stages, pointwise multiply, CRT/carry and full native source
 consumer; benchmark against GMP and resident schoolbook under equal
 certification scope. No CI.
+
+### P0 — bounded dual-prime staging chunks
+
+The existing resident twiddle atlas is reused. Pack ordered product shapes into chunks of total transform length at most the existing capacity. Each slot of length n at offset o owns upload [4o,4o+4n) and download [2o,2o+2n). Its two prime lanes own disjoint halves. Scratch A/B is reused only after conservative transfer/compute barriers; one fence/readback per chunk, no intermediate host observation. All shapes are validated before the first submission. Independent CPU residues and GMP equality remain mandatory; no fallback. One full-capacity product now needs one submission rather than two; small products can share a submission. Upload capacity unchanged; download increases by one capacity of u32 words. No measured speed claim. Mixed-shape chart regression, hardware submission-count assertion and invalid late-member refusal/recovery added. Hardware, shader and proof-kernel execution remain pending. Canonical production receipt integration and equal-scope speed selection remain P0.

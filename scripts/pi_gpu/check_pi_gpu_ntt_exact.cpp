@@ -3,6 +3,7 @@
 #include "check_pi_gpu_integer_fibres.cpp"
 #undef main
 #include "pi_gpu_ntt_exact.hpp"
+#include "pi_gpu_ntt_batch.hpp"
 int main(){try{
  using namespace paper9_ntt;checkPrime(p0);checkPrime(p1);
  std::mt19937 rng(369);size_t mont=0,products=0,words=0;
@@ -19,6 +20,28 @@ int main(){try{
    ++products;words+=out.size();
   }
  }
+ // Test the exact production chart with mixed and maximum shapes.
+ size_t slots=0,chunkCount=0;
+ for(U cap=4;cap<=maxN;cap*=2)for(unsigned trial=0;trial<256;++trial){
+  std::vector<Shape> shapes;for(unsigned j=0;j<1+trial%16;++j){
+   U n=4;while(n<cap&&(rng()&1u))n*=2;
+   if(trial%7==0)n=cap;
+   shapes.push_back({0,0,n,0});
+  }
+  auto chunks=packShapes(shapes,cap);size_t index=0;
+  for(const auto& chunk:chunks){
+   size_t used=0;need(!chunk.empty());
+   for(const auto& slot:chunk){
+    need(slot.index==index&&slot.offset==used&&slot.n==shapes[index].n);
+    used+=slot.n;need(used<=cap);++index;++slots;
+   }
+   if(index<shapes.size())need(shapes[index].n>cap-used);
+   ++chunkCount;
+  }
+  need(index==shapes.size());
+ }
+ bool invalid=false;try{(void)packShapes({{0,0,4,0},{0,0,8,0}},4);}catch(const std::runtime_error&){invalid=true;}need(invalid);
+ std::cout<<"NTT_BATCH_CPU_PASS slots="<<slots<<" chunks="<<chunkCount<<" refusal=1\n";
  bool refused=false;try{(void)product({}, {1});}catch(const std::runtime_error&){refused=true;}need(refused);
  std::cout<<"NTT_CPU_PASS montgomery="<<mont<<" products="<<products<<" words="<<words<<" refusal=1\n";
  return 0;
