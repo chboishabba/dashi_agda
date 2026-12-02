@@ -1,0 +1,39 @@
+module DASHI.Physics.Plasma.SolarEarthModalWorkWeldExact where
+
+-- Scalar rational coordinate polynomial owners. These do not assert
+-- a physical source, positivity, complex matrix diagonalisation or stability.
+-- Ring solver donor: SmithFilsingerLocalCayleyMidpointExact.
+open import Agda.Builtin.Equality using (_≡_)
+open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_)
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
+import Data.Rational.Tactic.RingSolver as R
+
+-- Scaled available-work identity: no division or hidden nonzero premise.
+-- Sum over energy-orthogonal coordinates only after metric weld.
+availableWorkScaled : (h j v : ℚ) →
+  (h + h + h + h) * (j * v - h * v * v)
+    ≡ j * j - (j - (h + h) * v) * (j - (h + h) * v)
+availableWorkScaled h j v = R.solve-∀ h j v
+
+-- A scalar eliminated block with certified inverse. This is the exact
+-- source-affine Schur row after multiplication by the original D.
+schurSourceScaled : (a b c d x y : ℚ) →
+  d * (a * x + b * y) - b * (c * x + d * y)
+    ≡ (d * a - b * c) * x
+schurSourceScaled a b c d x y = R.solve-∀ a b c d x y
+
+-- No interpolation of a missing field: explicit signed input and residual.
+-- Pedersen upper envelope: 1+x² - 2x = (x-1)².
+pedersenGap : (x : ℚ) →
+  1ℚ + x * x - (x + x) ≡ (x - 1ℚ) * (x - 1ℚ)
+pedersenGap x = R.solve-∀ x
+
+-- Difference of the two exact, source-owned first-law ledgers.
+-- U is final-minus-initial stored energy; C is controller net input.
+-- P is useful work, D environmental loss. Other cost K stays separate.
+netDifferencePolynomial : (n0 n1 c0 c1 d0 d1 u0 u1 k0 k1 : ℚ) →
+  ((n1 + c1 - d1 - u1) - c1 - k1)
+    - ((n0 + c0 - d0 - u0) - c0 - k0)
+    ≡ (n1 - n0) - (d1 - d0) - (u1 - u0) - (k1 - k0)
+netDifferencePolynomial n0 n1 c0 c1 d0 d1 u0 u1 k0 k1 =
+  R.solve-∀ n0 n1 c0 c1 d0 d1 u0 u1 k0 k1
