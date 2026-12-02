@@ -376,7 +376,7 @@ def main() -> int:
             "--repo-root", ".",
         ]
         if args.apply_repository_cleanup:
-            command.append("--apply")
+            command.extend(["--apply", "--run-existing-stages"])
         _run(args.repo_root.resolve(), command)
         return 0
     if args.tidy_search:

@@ -385,5 +385,15 @@
       "status": "automatable-after-rewiring"
     }
   ],
+  "repository_cleanup_campaign": {
+    "agda_invoked": false,
+    "already_absent_from_pr_tree": 421,
+    "candidate_count": 1033,
+    "content_mismatches": 0,
+    "destination_collisions": 0,
+    "next_action": "rerun the fresh inventory after merge and process only any remaining closed candidates",
+    "quarantined_in_pr_tree": 612,
+    "status": "executed-exact-matches-only"
+  },
   "schema_version": 1
 }
