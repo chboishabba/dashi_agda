@@ -1,4 +1,8 @@
 
+## Live Section102 — nonlinear all-schedule ball hitting and component-depth barriers
+
+[Section102 mathematical derivation and endpoint ledger](PNPSection102NonlinearBallComponentDepth20261202.md). Exact affine-cover obstruction, translated Boolean quotient and all-schedule original-clock rejection, component-local backdoor search and grid depth obstruction. All four universal endpoints remain OPEN; pure small-rank/cover and pure logarithmic binary decomposition premises blocked.
+
 ## Live Section101 — consumer affine rank and logarithmic weak backdoor progress
 
 [Section101 mathematical derivations and exact endpoint ledger](PNPSection101ConsumerAffineBackdoor20261202.md). Backward demand plus affine trace fibre preserves live correlations without rank cost for dead nonlinear writes. Source-derived logarithmic weak/deletion 2CNF backdoor completeness, robust higher-clock structural obstruction conditional on misses. Four universal contracts remain OPEN.
