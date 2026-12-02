@@ -1,4 +1,8 @@
 
+## Live Section103 — full-circuit hitting and bounded gain diagonal
+
+[Section103 exact endpoint compiler, gauge bypass and clock obstruction](PNPSection103FullCircuitGainClock20261202.md). Direct SAT source for every bounded B2 circuit and actual original tape clock; gauge and matching autarky original witnesses; unconditional no-fast-gain-finder argument on incomplete candidates, not SAT separation. Four universal contracts remain OPEN.
+
 ## Live Section102 — nonlinear all-schedule ball hitting and component-depth barriers
 
 [Section102 mathematical derivation and endpoint ledger](PNPSection102NonlinearBallComponentDepth20261202.md). Exact affine-cover obstruction, translated Boolean quotient and all-schedule original-clock rejection, component-local backdoor search and grid depth obstruction. All four universal endpoints remain OPEN; pure small-rank/cover and pure logarithmic binary decomposition premises blocked.
