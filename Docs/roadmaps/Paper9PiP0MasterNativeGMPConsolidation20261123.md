@@ -5150,3 +5150,16 @@ kernel excluded. The reference uses the same bit-reverse intrinsic shim
 for the offset chart; not an independent ISA model. No SPIR-V compiler,
 Vulkan, proof-kernel or physical performance claim. Source fixture
 identities checked separately after commit. No CI.
+
+### COMP6al — fixed-width product and literal Montgomery word proof
+
+Paper9SPVFixedWidthExact derives strict product width from canonical
+operand digits, high-contribution bound, all-zero physical tail and
+value-preserving truncation. No high-zero premise; the exact whole
+emitted value is the premise. Paper9SPVNTTLiteralMontgomeryExact
+instantiates the word equations with actual Euclidean low/high reads,
+wrapped low multiplication, carry, high sum and conditional reduction.
+Concrete inverse word equalities for both primes are source-written.
+Still require literal SPIR-V instruction/compiler and dispatch visibility
+refinement, kernel acceptance and complete native/GPU integration.
+No new executed proof claim. No CI.

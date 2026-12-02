@@ -427,3 +427,7 @@ COMP6aj checks actual native factor bytes and signed division reopening in an op
 ### P0 — literal scalar shader referee
 
 COMP6ak runs the actual scalar GLSL expressions through restricted native u32 translation against GMP and direct DFT, retaining zero high words and refusal checks. Not a physical/SPIR-V or shared-memory barrier proof.
+
+### P0 — fixed-width output and literal Montgomery
+
+COMP6al proves the source-level zero-tail/truncation consequence from operand widths and exact emitted value; literal Euclidean Montgomery computation composes the existing word weld with concrete inverse constants. Kernel and physical interpretation pending.
