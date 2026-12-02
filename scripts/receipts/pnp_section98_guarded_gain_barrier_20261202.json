@@ -5,6 +5,7 @@
       "m": 2,
       "variables": 4,
       "clauses": 6,
+      "bypassWork": 24,
       "status": "ADMITTED",
       "work": 1512,
       "choices": [
@@ -26,6 +27,7 @@
       "m": 6,
       "variables": 8,
       "clauses": 16,
+      "bypassWork": 66,
       "status": "ADMITTED",
       "work": 8218,
       "choices": [
@@ -47,6 +49,7 @@
       "m": 12,
       "variables": 14,
       "clauses": 35,
+      "bypassWork": 146,
       "status": "ADMITTED",
       "work": 62822,
       "choices": [
@@ -68,6 +71,7 @@
       "m": 20,
       "variables": 22,
       "clauses": 66,
+      "bypassWork": 276,
       "status": "ADMITTED",
       "work": 560150,
       "choices": [
@@ -89,6 +93,7 @@
       "m": 30,
       "variables": 32,
       "clauses": 112,
+      "bypassWork": 468,
       "status": "ADMITTED",
       "work": 8728068,
       "choices": [
@@ -104,9 +109,23 @@
         "skipped": 0,
         "empty": 1050
       }
+    },
+    {
+      "h": 6,
+      "m": 42,
+      "variables": 44,
+      "clauses": 176,
+      "bypassWork": 734,
+      "status": "UNKNOWN",
+      "work": 10000000,
+      "choices": [],
+      "nodes": 1,
+      "live": 1,
+      "proof": null
     }
   ],
   "proved": 7,
-  "refused": 0,
-  "modelChecks": 16656
+  "refused": 1,
+  "modelChecks": 16656,
+  "zeroBudget": "UNKNOWN"
 }

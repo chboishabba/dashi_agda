@@ -224,10 +224,11 @@ function intrinsicComponents(s,F,R,t,o){
  }
  // Uniform finite k portfolio: no true model count, no correct k supplied.
 // A failed sector or terminal recovery is refusal, not original UNSAT.
-function portfolio(F,n,K,B,adaptive=false){
+function portfolio(F,n,K,B,adaptive=false,bypass=false){
  ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(K)&&K>=1);
- F=norm(F);let trials=[],steps=0;
+ const original=F;F=norm(F);let trials=[],steps=0;
  try{
+  if(bypass){B.pay(1+n+original.reduce((s,c)=>s+1+c.length,0));if(original.every(c=>c.some(l=>l<0)))return {status:'WITNESS',witness:'0',bypass:'verified original zero word',trials,steps,work:B.cap-B.left}}
   for(let k=1;k<=n+1;k++){
    let p=[],b=[],L=n+2*k-1,stage="contrast",reason=null;
    for(let i=0;i<L;i++){

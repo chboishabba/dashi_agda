@@ -9,7 +9,7 @@ function guardKernel(){
   let rows=G.map(c=>({c:norm(c),source:true})),A=new Map(),calls=0,units=0,local=0,skipped=0;
   function falseLit(l){return A.has(Math.abs(l))&&A.get(Math.abs(l))!==Number(l>0)}
   function residual(){return G.map((c,i)=>({i,c:c.filter(l=>!A.has(Math.abs(l))),sat:c.some(l=>A.has(Math.abs(l))&&!falseLit(l))})).filter(r=>!r.sat)}
-  function join(i,a,b){let x=rows[a].c,y=rows[b].c;ck(x.every(l=>l===i||falseLit(l))||true);if(!x.includes(i))return a;if(!y.includes(-i))return b;let c=norm(x.filter(l=>l!==i).concat(y.filter(l=>l!==-i)));ck(c.every(falseLit),"resolvent falsified");let z=rows.length;rows.push({c,a,b,p:i});return z}
+  function join(i,a,b){let x=rows[a].c,y=rows[b].c;if(!x.includes(i))return a;if(!y.includes(-i))return b;let c=norm(x.filter(l=>l!==i).concat(y.filter(l=>l!==-i)));ck(c.every(falseLit),"resolvent falsified");let z=rows.length;rows.push({c,a,b,p:i});return z}
   function split(i,f,g){ck(!A.has(i));A.set(i,0);let a=f();ck(rows[a].c.every(falseLit));A.set(i,1);let b=g();ck(rows[b].c.every(falseLit));A.delete(i);return join(i,a,b)}
   function solveSmall(R){let parent=new Map();function root(i){if(!parent.has(i))parent.set(i,i);while(parent.get(i)!==i)i=parent.get(i);return i}
    for(let {c} of R){let I=c.map(Math.abs);if(!I.length)continue;let j=root(I[0]);for(let i of I)parent.set(root(i),j)}
@@ -40,19 +40,19 @@ function campaign(K,M,G){
  const ck=(x,m)=>{if(!x)throw Error(m||"check")},seq=n=>Array.from({length:n},(_,i)=>i);let cases=[],proved=0,refused=0,modelChecks=0;
  // Each G has no witness (PHP by pigeon count); the full guarded source
  // has its all-zero anchor. SAT controls have a free clone bit.
- for(let h of [1,2,3,4,5]){
+ for(let h of [1,2,3,4,5,6]){
   let {G:F,m}=G.php(h),z=G.guard(F,m),p=z.p,n=z.n,L=BigInt(n+1),a={nodes:[]},B=new M.Work(10000000),q;
   try{q=K.adaptiveObserve(z.F,n,1,p,[],8192,B,false,a)}catch(e){if(!(e instanceof M.Refusal))throw e;q=null}
   ck(z.F.every(c=>c.some(l=>l<0)),"anchor");
   if(m<=12){let count=0;for(let x=0;x<2**n;x++){modelChecks++;if(M.valid(z.F,BigInt(x)))count++}ck(count===1)}
   let proof=null;if(q&&q.choose.includes(0)){ck(q.choose.length===1,"only zero");proof=G.extract(F,m,a);proved++}else refused++;
-  cases.push({h,m,variables:n,clauses:z.F.length,status:proof?"ADMITTED":"UNKNOWN",work:B.cap-B.left,choices:q?.choose??[],nodes:a.nodes.length,live:a.nodes.filter(x=>x.state==="live").length,proof});
+  let bypass=K.portfolio(z.F,n,1,new M.Work(10000000),true,true);ck(bypass.status==='WITNESS'&&bypass.witness==='0'&&M.valid(z.F,0n)&&bypass.steps===0);cases.push({h,m,variables:n,clauses:z.F.length,bypassWork:bypass.work,status:proof?"ADMITTED":"UNKNOWN",work:B.cap-B.left,choices:q?.choose??[],nodes:a.nodes.length,live:a.nodes.filter(x=>x.state==="live").length,proof});
  }
  for(let F of [[[1]],[[1],[-1]],[[1,2],[-1,2],[1,-2],[-1,-2]],[]]){
   let m=F.flat().reduce((a,b)=>Math.max(a,Math.abs(b)),1),z=G.guard(F,m),q=K.values(z.F,z.n,1,z.p,[]),count=seq(2**z.n).filter(x=>M.valid(z.F,BigInt(x))).length;
   ck(count===1||count>=3);let psi=BigInt(count*(2-count));ck(q.den===1n&&q.v[0]===2n*psi&&q.v[1]===-psi&&q.v[2]===-psi);let a={nodes:[]},B=new M.Work(10000000),r=K.adaptiveObserve(z.F,z.n,1,z.p,[],1024,B,false,a);ck(r.choose.length&&r.choose.includes(0)===(count===1));if(count===1){G.extract(F,m,a);proved++}
  }
- return {cases,proved,refused,modelChecks}
+ let zero=K.portfolio([[1]],1,1,new M.Work(0),true,true);ck(zero.status==='UNKNOWN');let notZero=K.portfolio([[1]],1,8,new M.Work(100000),true,true);ck(notZero.status!=='WITNESS'||M.valid([[1]],BigInt(notZero.witness)));return {cases,proved,refused,modelChecks,zeroBudget:zero.status}
 }
 module.exports=guardKernel();
 module.exports.campaign=campaign;
