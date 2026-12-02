@@ -1,26 +1,31 @@
 module DASHI.Physics.YangMills.YMClayE1D1CommonPhysicalRefinementBudgetExact where
 
 ------------------------------------------------------------------------
--- E1/D1 common physical refinement-budget boundary.
+-- E1/D1 independent physical refinement-budget boundaries.
 --
--- This module does not prove the actual Wilson source estimate.  It
--- records the exact shape of a common refinement budget that would feed
--- two existing consumers:
+-- This module does not prove the actual Wilson source estimate and does
+-- NOT claim that the E1 and D1/RG budgets arise from one shared physical
+-- source.  It exposes the two existing consumers independently:
 --
 --   * E1: ActualNormalizedRefinementSource / PhysicalRealCauchy for the
 --         actual selected normalized Wilson expectations.
 --   * D1: SelectedPhysicalRGInfluenceBudget / uniform strict influence
 --         margin for the selected physical RG drift.
 --
+-- History: an earlier revision bundled both budgets in a
+-- `CommonPhysicalRefinementBudget` record whose `samePhysicalRefinementSource`
+-- field was merely `Set` (a type placeholder, not a proof) and was never
+-- consumed.  That record has been bypassed rather than wrapped again.  A
+-- genuine same-source weld must be a proof-bearing dependent relationship
+-- and is left as open terminal work.
+--
 -- The refinement index is kept explicit.  The E1 native cutoff family is
--- indexed by n with lattice side n+1; geometric blocking towers may use a
--- different cofinal map (e.g. dyadic n ↦ 2n+1).  A caller must supply the
--- chosen cofinal refinement trajectory and any comparison transport.
+-- indexed by n with lattice side n+1.  The corrected `dyadicTrajectory`
+-- reuses the accepted `DRef.dyadicCutoff` iterated blocking tower (root 1),
+-- not the non-iterated map n ↦ 2n+1.
 --
 -- The ℝ-valued E1 increment and ℚ-valued RG drift live in different
--- carriers.  A common physical budget must therefore either provide both
--- carriers directly or provide an explicit scalar weld.  No weld is
--- invented here.
+-- carriers.  No scalar weld is invented here.
 --
 -- No continuum limit, completeness, clustering, spectral gap, OS
 -- positivity, noncollapse, or Clay promotion is claimed.
@@ -47,6 +52,7 @@ import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Q
 import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as Division
 import DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact as E1
 import DASHI.Physics.YangMills.YMClayE1OriginalNormalizedRefinementCauchyExact as Cauchy
+import DASHI.Physics.YangMills.YMClayE1OriginalDyadicRefinementSourceExact as DRef
 import DASHI.Physics.YangMills.YMClayPhysicalRGDriftToUniformInfluenceExact as RG
 
 module _
@@ -123,15 +129,15 @@ module _
     where
       import Data.Nat.Properties as ℕP
 
+  -- Iterated dyadic blocking tower on the literal native FineTail, reusing
+  -- the accepted `DRef.dyadicCutoff` / `DRef.stageBelowDyadicCutoff`
+  -- (root 1).  This is the actual repeated dyadic refinement map, unlike
+  -- the earlier non-iterated n ↦ 2n+1 placeholder.
   dyadicTrajectory : RefinementTrajectory
   dyadicTrajectory = record
-    { cutoff = λ n → suc (NatBase._+_ n n)
-    ; cofinal = λ n → n≤1+n+n n
+    { cutoff = DRef.dyadicCutoff 1
+    ; cofinal = DRef.stageBelowDyadicCutoff 1
     }
-    where
-      open import Data.Nat.Properties as ℕP using (≤-trans; m≤n+m; n≤1+n)
-      n≤1+n+n : ∀ n → NatBase._≤_ n (suc (NatBase._+_ n n))
-      n≤1+n+n n = ≤-trans (m≤n+m n n) (n≤1+n (NatBase._+_ n n))
 
   -- A common source budget stated at the E1 real carrier.  It is the
   -- direct physical input needed by light99/CauchyM.
@@ -176,51 +182,17 @@ module _
   actualSelectedRGStrictMargin budget =
     RG.selectedRGInfluenceUniformStrictMargin (rg budget)
 
-  -- Combined boundary: the exact common physical refinement budget shape.
-  -- The two carriers are intentionally not silently identified.  A real
-  -- E1 budget and a rational RG budget are both required, along with any
-  -- source-specific proof that they arise from the same physical
-  -- refinement errors.
-  record CommonPhysicalRefinementBudget
-      (selection : SelectedNativeCylinderAlgebraHere)
-      (observable : E1.Observable selection) : Set₁ where
-    field
-      trajectory : RefinementTrajectory
-      e1Budget : ActualSelectedRealRefinementBudget selection observable
-      rgBudget : ActualSelectedRGInfluenceBudget
-      -- Source proof obligation: same physical refinement errors control
-      -- both the E1 selected increment/tail and the RG influence drift.
-      -- The exact scalar weld is left explicit by the consumer.
-      samePhysicalRefinementSource : Set
-
-  open CommonPhysicalRefinementBudget public
-
-  commonBudgetYieldsE1Cauchy :
-    (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
-    CommonPhysicalRefinementBudget selection observable →
-    PhysicalRealCauchyHere
-      (actualSelectedSequenceHere selection observable)
-  commonBudgetYieldsE1Cauchy selection observable budget =
-    actualSelectedCauchyFromRealBudget selection observable
-      (e1Budget budget)
-
-  commonBudgetYieldsRGUniformUpper :
-    (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
-    (budget : CommonPhysicalRefinementBudget selection observable) →
-    ∀ n →
-    RG.selectedPhysicalInfluence (rg (rgBudget budget)) n
-    ≤ RG.referenceInfluence (rg (rgBudget budget))
-      + RG.uniformTotalRGErrorBudget (rg (rgBudget budget))
-  commonBudgetYieldsRGUniformUpper selection observable budget =
-    actualSelectedRGUniformUpper (rgBudget budget)
-
-  commonBudgetYieldsRGStrictMargin :
-    (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
-    (budget : CommonPhysicalRefinementBudget selection observable) →
-    RG.referenceInfluence (rg (rgBudget budget))
-      + RG.uniformTotalRGErrorBudget (rg (rgBudget budget)) < 1ℚ
-  commonBudgetYieldsRGStrictMargin selection observable budget =
-    actualSelectedRGStrictMargin (rgBudget budget)
+  -- BYPASS.  There is intentionally no `CommonPhysicalRefinementBudget`
+  -- record here.  The two boundaries above are the existing consumers and
+  -- are applied directly:
+  --
+  --   actualSelectedCauchyFromRealBudget   -- needs an E1 real source
+  --   actualSelectedRGUniformUpper         -- needs an RG rational budget
+  --   actualSelectedRGStrictMargin         -- needs an RG rational budget
+  --
+  -- A future same-source weld must relate the E1 `ActualNormalizedRefinementSource`
+  -- (real adjacent increment/tail) to the RG `SelectedPhysicalRGInfluenceBudget`
+  -- (rational drift) through a proof-bearing transport, e.g. via
+  -- `DRef.iteratedNativeCauchyFromRelativeCrossTail` on `dyadicTrajectory`.
+  -- That relationship is NOT proved here and must not be faked by a
+  -- `Set`-valued placeholder.

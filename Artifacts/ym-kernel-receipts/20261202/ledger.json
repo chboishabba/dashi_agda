@@ -13,6 +13,7 @@
       "path": "Artifacts/ym-kernel-receipts/20261202/light100-e1d1-common-refinement-budget-20261202.log",
       "target": "DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda",
       "base_accepted_head": "befbdbc9ed",
+      "revision": "PR review found samePhysicalRefinementSource was a `Set` placeholder (not a proof), was never consumed, and dyadicTrajectory was the non-iterated n |-> 2n+1 map. Corrected by bypassing the CommonPhysicalRefinementBudget record and its commonBudgetYields* lemmas, and by rebuilding dyadicTrajectory from the accepted DRef.dyadicCutoff 1 / DRef.stageBelowDyadicCutoff 1 tower. This is a bypass, not a same-source weld.",
       "declarations": [
         "RefinementTrajectory",
         "nativeAdjacentTrajectory",
@@ -21,11 +22,7 @@
         "actualSelectedCauchyFromRealBudget",
         "ActualSelectedRGInfluenceBudget",
         "actualSelectedRGUniformUpper",
-        "actualSelectedRGStrictMargin",
-        "CommonPhysicalRefinementBudget",
-        "commonBudgetYieldsE1Cauchy",
-        "commonBudgetYieldsRGUniformUpper",
-        "commonBudgetYieldsRGStrictMargin"
+        "actualSelectedRGStrictMargin"
       ],
       "status": "KERNEL_ACCEPTED_LOCAL",
       "exit_code": 0,
@@ -33,7 +30,7 @@
         "pre-existing PatternShadowsConstructor warning in BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40"
       ],
       "source_sha256": {
-        "DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda": "cb8b50a5ec553b5fb2f8880e2221b51effa223952271fb66e3bd0d6bfd40c587",
+        "DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda": "0216c4d7ff371c6293f3a5877012a33b331de290d89bd359af6fb5a278d27b29",
         "DASHI/Physics/YangMills/YMClayPhysicalRGDriftToUniformInfluenceExact.agda": "97db165fb34d39e86f5d0e5cd3a0523c4845fed3848fac09b76cfacfcbfbe33b"
       },
       "command": "LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda"

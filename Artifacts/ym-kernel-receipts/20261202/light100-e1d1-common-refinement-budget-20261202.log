@@ -1,29 +1,27 @@
-# light100: E1/D1 common physical refinement-budget boundary
+# light100 (revised): independent E1/D1 physical refinement-budget boundaries
 # PR: https://github.com/chboishabba/dashi_agda/pull/1557
-# Base accepted head: befbdbc9ed (light99 E1 normalized-refinement Cauchy)
+# Base accepted head: befbdbc9ed (light99); revised after PR review of theSet placeholder
 # Status: KERNEL_ACCEPTED_LOCAL
 # Command: LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 \
 #   AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda \
 #   DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh \
 #   DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda
 # Source SHA-256:
-#   cb8b50a5ec553b5fb2f8880e2221b51effa223952271fb66e3bd0d6bfd40c587  YMClayE1D1CommonPhysicalRefinementBudgetExact.agda
-#   97db165fb34d39e86f5d0e5cd3a0523c4845fed3848fac09b76cfacfcbfbe33b  YMClayPhysicalRGDriftToUniformInfluenceExact.agda (rename inductive -> ih; use +-monoʳ-≤ to pin the implicit rational addend)
+#   0216c4d7ff371c6293f3a5877012a33b331de290d89bd359af6fb5a278d27b29  YMClayE1D1CommonPhysicalRefinementBudgetExact.agda
+#   97db165fb34d39e86f5d0e5cd3a0523c4845fed3848fac09b76cfacfcbfbe33b  YMClayPhysicalRGDriftToUniformInfluenceExact.agda
 # Declarations checked:
-#   RefinementTrajectory / nativeAdjacentTrajectory / dyadicTrajectory
-#   ActualSelectedRealRefinementBudget
-#   actualSelectedCauchyFromRealBudget
-#   ActualSelectedRGInfluenceBudget
-#   actualSelectedRGUniformUpper / actualSelectedRGStrictMargin
-#   CommonPhysicalRefinementBudget
-#   commonBudgetYieldsE1Cauchy
-#   commonBudgetYieldsRGUniformUpper / commonBudgetYieldsRGStrictMargin
-# Scope: boundary shape only. The physical same-source estimate controlling
-#   both the E1 adjacent real increment/tail and the D1/RG rational drift is
-#   the explicit `samePhysicalRefinementSource` premise, NOT proved here.
+#   RefinementTrajectory / nativeAdjacentTrajectory
+#   dyadicTrajectory  (corrected: reuses DRef.dyadicCutoff 1 and DRef.stageBelowDyadicCutoff 1)
+#   ActualSelectedRealRefinementBudget / actualSelectedCauchyFromRealBudget
+#   ActualSelectedRGInfluenceBudget / actualSelectedRGUniformUpper / actualSelectedRGStrictMargin
+# Revision: removed the bogus CommonPhysicalRefinementBudget record whose
+#   samePhysicalRefinementSource field was merely `Set` (not a proof) and was
+#   never consumed, together with commonBudgetYields*; the two existing
+#   consumers are now applied directly.  This is a BYPASS, not a same-source
+#   weld.  A genuine proof-bearing E1<->RG weld remains open terminal work.
+# Scope: independent boundary shapes only.  No cutoff-uniform physical estimate.
 # Non-claims: no continuum limit, completeness, clustering, spectral gap,
-#   OS positivity, noncollapse, or Clay promotion. The E1 real carrier and the
-#   RG rational carrier are intentionally not silently identified.
+#   OS positivity, noncollapse, or Clay promotion.
 # Only warning: pre-existing PatternShadowsConstructor in
 #   BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.
 
@@ -48,4 +46,3 @@ literalBadComponentAgreesWithLargeFieldReachability dataSet scale
   configuration
   component
   block
-__EXIT__:0
