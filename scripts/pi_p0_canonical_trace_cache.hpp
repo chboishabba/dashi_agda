@@ -22,6 +22,7 @@ struct CanonicalTraceCache {
  };
  std::map<Key,Ptr> cache;
  size_t budget,retained=0,peak=0;uint64_t evicted=0,computed=0,reused=0,hits=0;
+ FactorWriter codec=nullptr;
  explicit CanonicalTraceCache(size_t b):budget(b){}
  static size_t payload(const Ptr& p){
   return sizeof(Key)+sizeof(Entry)+sizeof(Ptr)+p->span->charge+
@@ -32,7 +33,8 @@ struct CanonicalTraceCache {
   return std::make_shared<Rope>(Rope{std::move(l),std::move(r),std::move(bytes),cost});
  }
  static void write(const Span& p,std::ostream& out){
-  if(p->l)write(p->l,out);if(p->r)write(p->r,out);
+  if(p->l)write(p->l,out);
+  if(p->r)write(p->r,out);
   out.write(p->bytes.data(),static_cast<std::streamsize>(p->bytes.size()));
   if(!out)throw std::runtime_error("canonical rope write");
  }
@@ -59,6 +61,8 @@ struct CanonicalTraceCache {
  Ptr request(unsigned n,const Atlas& atlas,unsigned threads,FactorWriter emit){
   if(!n||n>10000000u||!threads||threads>4||atlas.spf.size()<=6ull*n||!emit)
    throw std::invalid_argument("canonical trace cache bounds");
+  if(codec&&codec!=emit)throw std::invalid_argument("canonical trace codec changed");
+  codec=emit;
   Work w;auto root=build(0,n,atlas,threads,emit,w);
   if(w.computed+w.reused!=n-1)throw std::logic_error("canonical trace occurrence accounting");
   computed=w.computed;reused=w.reused;hits=w.hits;
