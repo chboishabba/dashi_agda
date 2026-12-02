@@ -228,4 +228,88 @@ def boundedEquiv (beta : ℤ) : sourceBall beta ≃ targetBall beta where
 
 #print axioms boundedEquiv
 
+-- Actual degree-two cyclotomic action on the full E8 lattice, not a root-list
+-- permutation. Quarter turn on each of the four coordinate planes.
+def quarterTurn (y : Z8) : Z8 :=
+  ![-y 1,y 0,-y 3,y 2,-y 5,y 4,-y 7,y 6]
+
+theorem quarterTurn_member (y : Z8) (hy : targetMember y) :
+    targetMember (quarterTurn y) := by
+  rcases hy with ⟨h0,h1,h2,h3,h4,h5,h6,hs⟩
+  unfold total at hs
+  simp [targetMember, quarterTurn, total]
+  <;> omega
+
+theorem quarterTurn_square (y : Z8) :
+    quarterTurn (quarterTurn y) = fun i => -y i := by
+  funext i
+  fin_cases i <;> simp [quarterTurn]
+
+theorem quarterTurn_norm (y : Z8) :
+    targetNorm4 (quarterTurn y) = targetNorm4 y := by
+  simp [targetNorm4, quarterTurn]
+  <;> ring
+
+theorem quarterTurn_pair (y v : Z8) :
+    targetPair4 (quarterTurn y) (quarterTurn v) = targetPair4 y v := by
+  simp [targetPair4, quarterTurn]
+  <;> ring
+
+theorem quarterTurn_add (y v : Z8) :
+    quarterTurn (fun i => y i + v i) =
+      fun i => quarterTurn y i + quarterTurn v i := by
+  funext i
+  fin_cases i <;> simp [quarterTurn] <;> ring
+
+def sourceTurn (x : Z8) : Z8 := toSource (quarterTurn (toTarget x))
+
+theorem sourceTurn_member (x : Z8) : sourceMember (sourceTurn x) :=
+  source_admitted _
+
+theorem sourceTurn_commute (x : Z8) :
+    toTarget (sourceTurn x) = quarterTurn (toTarget x) :=
+  target_roundtrip _ (quarterTurn_member _ (target_admitted x))
+
+theorem sourceTurn_norm (x : Z8) (hx : sourceMember x) :
+    sourceNorm (sourceTurn x) = sourceNorm x := by
+  have a := full_lattice_norm (sourceTurn x) (sourceTurn_member x)
+  have b := full_lattice_norm x hx
+  rw [sourceTurn_commute, quarterTurn_norm] at a
+  omega
+
+theorem sourceTurn_pair (x w : Z8) (hx : sourceMember x) (hw : sourceMember w) :
+    sourcePair (sourceTurn x) (sourceTurn w) = sourcePair x w := by
+  have a := full_lattice_pairing (sourceTurn x) (sourceTurn w)
+    (sourceTurn_member x) (sourceTurn_member w)
+  have b := full_lattice_pairing x w hx hw
+  rw [sourceTurn_commute, sourceTurn_commute, quarterTurn_pair] at a
+  omega
+
+theorem source_neg_member (x : Z8) (hx : sourceMember x) :
+    sourceMember (fun i => -x i) := by
+  rcases hx with ⟨h1,h2⟩
+  simp [sourceMember]
+  <;> omega
+
+theorem target_neg_commute (x : Z8) (hx : sourceMember x) :
+    toTarget (fun i => -x i) = fun i => -toTarget x i := by
+  funext i
+  have h : originalM (fun j => -x j) i = -originalM x i := by
+    fin_cases i <;> simp [originalM] <;> ring
+  rw [full_lattice_map _ (source_neg_member x hx) i, full_lattice_map x hx i] at h
+  omega
+
+theorem sourceTurn_square (x : Z8) (hx : sourceMember x) :
+    sourceTurn (sourceTurn x) = fun i => -x i := by
+  have h : toTarget (sourceTurn (sourceTurn x)) = toTarget (fun i => -x i) := by
+    rw [sourceTurn_commute, sourceTurn_commute, quarterTurn_square, target_neg_commute x hx]
+  have h' := congrArg toSource h
+  simpa only [source_roundtrip _ (sourceTurn_member _),
+    source_roundtrip _ (source_neg_member x hx)] using h'
+
+#print axioms quarterTurn_member
+#print axioms sourceTurn_square
+#print axioms sourceTurn_norm
+#print axioms sourceTurn_pair
+
 end DASHI.TetracodeE8FullLattice

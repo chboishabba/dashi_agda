@@ -29,3 +29,5 @@ import DASHI.ComputerScience.HyperfabricDeferredProjectiveScaleExact
 import DASHI.Crypto.BoundedRecoveryNormChartExact
 import DASHI.Crypto.ShorFiniteVectorEventMassExact
 import DASHI.Crypto.ShorCertifiedInputCostBoundaryExact
+import DASHI.Crypto.BoundedRecoveryActionTransportExact
+import DASHI.Crypto.NoisyResidualChartTransportExact
