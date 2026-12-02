@@ -1,0 +1,52 @@
+{
+  "upstream": "7cc7c4dd4ff52ce04ebb6a3b98d99d6738b14197",
+  "status": "finite_JS_mirror_only",
+  "kernelAccepted": false,
+  "sourceTheoremTransport": false,
+  "results": [
+    {
+      "name": "goldbach21",
+      "states": 21,
+      "defined": 41,
+      "steps": 250000,
+      "fullTapeChecks": 246,
+      "stopped": false,
+      "ones": 34,
+      "state": 9,
+      "head": 6
+    },
+    {
+      "name": "riemann95",
+      "states": 95,
+      "defined": 189,
+      "steps": 250000,
+      "fullTapeChecks": 246,
+      "stopped": false,
+      "ones": 262,
+      "state": 8,
+      "head": 68
+    },
+    {
+      "name": "growing-blank",
+      "states": 1,
+      "defined": 2,
+      "steps": 10000,
+      "fullTapeChecks": 11,
+      "stopped": false,
+      "ones": 0,
+      "state": 0,
+      "head": 10000
+    },
+    {
+      "name": "immediate-halt",
+      "states": 1,
+      "defined": 0,
+      "steps": 0,
+      "fullTapeChecks": 1,
+      "stopped": true,
+      "ones": 0,
+      "state": 0,
+      "head": 0
+    }
+  ]
+}
