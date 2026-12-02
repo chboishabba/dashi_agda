@@ -106,8 +106,8 @@
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
-      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof; W18 prepared compatible initial-data density with mass-anchor repair; W19 first-graph Lp/Holder slope bootstrap proof candidate",
-      "missing_coarse_weld": "Common-domain compatible weighted approximation/linear solve with uniform lifespan and higher graph control; nonspherical evolution and physical receiver.",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof; W18 prepared compatible initial-data density with mass-anchor repair; W19 first-graph Lp/Holder slope bootstrap proof candidate; W10.5/10.7 actual existing scaled common graph, linear generator, Picard and anchored on-shell recovery reaudited W20",
+      "missing_coarse_weld": "Independent analytic review/formalization and actual compatible iteration acceptance of existing W10.7 candidate; all-parity interior and physical receiver.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -134,8 +134,8 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer",
-      "missing_coarse_weld": "Execute actual corrected histories and complete physical causal boundary/constraints, mode integration and native 96 receiver; independent physical source.",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response",
+      "missing_coarse_weld": "Execute corrected original histories; full source/Codazzi/initial gauge compatibility, uniform high-frequency long-clock coupled causal domain, complete directional/radial mode integration and native 96 receiver; independent physical emitter.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
@@ -190,8 +190,8 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer",
-      "missing_coarse_weld": "Execute actual corrected histories and complete physical causal boundary/constraints, mode integration and native 96 receiver; independent physical source.",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response",
+      "missing_coarse_weld": "Execute corrected original histories; full source/Codazzi/initial gauge compatibility, uniform high-frequency long-clock coupled causal domain, complete directional/radial mode integration and native 96 receiver; independent physical emitter.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -281,7 +281,7 @@
   },
   "original_coarse_campaign": {
     "runner": "scripts/run_engineered_gravity_original_coarse_campaign.py",
-    "blob": "ae902b0a00e61ef4f272d292e632c2a897463b8a",
+    "blob": "4b80476948d49ec4aa8c5faabf24d030494d30d7",
     "status": "SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "90s local bounded per-job campaign; source/receipt fingerprints; no physical acceptance"
   },
@@ -406,7 +406,36 @@
       "blob": "3f7c018a1d5f62400022b77a9cd3e3a61efb9d19",
       "status": "SOURCE_WRITTEN_NOT_EXECUTED"
     },
-    "density": "WRITTEN_CONDITIONAL_LOW_SLOPE_BOOTSTRAP_UNIFORM_EXISTENCE_OPEN",
+    "density": "AUXILIARY_CONDITIONAL_LOW_SLOPE_BOOTSTRAP_W10_7_EXISTENCE_CANDIDATE_ALREADY_WRITTEN",
+    "physical_paid": false
+  },
+  "w20": {
+    "proof": "Docs/proofs/EngineeredGravityCommonDomainReauditAndCausalCharacteristic20261202.md",
+    "radial": {
+      "owner": "W10.7a-d in Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md",
+      "checker": "scripts/check_tov_common_domain_picard.py",
+      "blob": "d121fca87cbc84975460b66675cbdaa6821dd632",
+      "status": "EXISTING_WRITTEN_CANDIDATE_REAUDITED_ANALYTIC_REVIEW_AND_ACTUAL_ITERATION_OPEN"
+    },
+    "characteristic": {
+      "path": "scripts/check_f8_original_characteristic_response.py",
+      "blob": "180ee26e210e05097a03c2953b5a8334393a5712",
+      "local_sha256": "6fcd3290fafc896c31ccbb1b0ca0c41d5996e8b57406114745e66044513c8928",
+      "exit_code": 0,
+      "standalone_status": "LOCAL_BYTE_IDENTICAL_MANUFACTURED_WAVE_CONTROL",
+      "original_status": "SOURCE_WRITTEN_NOT_EXECUTED",
+      "errors": [
+        0.00006558981589485099,
+        0.000034149375405627836,
+        0.000017420273463541558
+      ]
+    },
+    "campaign": {
+      "path": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+      "blob": "4b80476948d49ec4aa8c5faabf24d030494d30d7",
+      "jobs": 37,
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
     "physical_paid": false
   }
 }

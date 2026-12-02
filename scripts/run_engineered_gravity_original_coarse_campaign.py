@@ -57,6 +57,12 @@ def jobs(work):
                 name=tag+'_wall_'+('zero_' if phase=='zero-control' else 'response_')+str(i)
                 dest=fwork/(name+'.npz')
                 rows.append((name,['check_f8_original_wall_geometry_history.py','--work',str(fwork),'--mode',str(i),'--output',str(dest)]+(['--zero'] if phase=='zero-control' else []),[dest],[tag+'_'+phase]))
+        # Independent incoming-characteristic comparison, sharing original source.
+        for zero,folder in [(True,'characteristic_zero'),(False,'characteristic_response')]:
+            for i in range(3):
+                name=tag+'_'+folder+'_'+str(i)
+                dest=fwork/folder/('mode_%d.npz'%i)
+                rows.append((name,['check_f8_original_characteristic_response.py','--work',str(fwork),'--mode',str(i),'--dt','.0005' if tag=='f8_fine' else '.001']+(['--zero'] if zero else []),[dest,dest.with_name('wall_'+dest.name)],[tag+'_source']))
     return rows
 
 def validate(name,outputs):
@@ -78,6 +84,16 @@ def validate(name,outputs):
         with np.load(outputs[0],allow_pickle=False) as f:
             if len(f['t'])<3 or not all(np.isfinite(f[key]).all() for key in ('total_ward','em_equation_defect','fluid_exchange_defect','homogeneous_maxwell')):
                 raise ValueError('incomplete G4 exchange')
+    elif '_characteristic_' in name:
+        with np.load(outputs[0],allow_pickle=False) as f,np.load(outputs[1],allow_pickle=False) as w:
+            keys=('state','characteristic_state','harmonic','harmonic_linear','harmonic_quadratic','boundary','normal_jet_defect','outer_incoming','outer_outgoing','outer_field','outer_source')
+            if not all(len(f[key])==len(f['t']) and np.isfinite(f[key]).all() for key in keys):raise ValueError('incomplete characteristic history')
+            if len(f['t'])<4 or np.max(abs(f['outer_incoming']))!=0:raise ValueError('invalid incoming characteristic')
+            np.testing.assert_allclose(f['harmonic'],f['harmonic_linear']+f['harmonic_quadratic'],rtol=1e-12,atol=1e-12)
+            if not np.array_equal(f['t'],w['t']) or str(w['response_sha256'])!=sha(outputs[0]):raise ValueError('wall/history mismatch')
+            wallkeys=('israel_defect','material_ward','ricci_normal','normal_einstein','label_intrinsic_tidal','clock_intrinsic_tidal','label_bulk_weyl','clock_bulk_weyl')
+            if not all(len(w[key])==len(w['t']) and np.isfinite(w[key]).all() for key in wallkeys):raise ValueError('incomplete characteristic wall diagnostic')
+            if '_characteristic_zero_' in name and (np.max(abs(f['state']))!=0 or any(np.max(abs(w[key]))!=0 for key in wallkeys)):raise ValueError('characteristic zero control nonzero')
     elif '_wall_' in name:
         with np.load(outputs[0],allow_pickle=False) as f:
             keys=('bulk_weyl_tetrad','intrinsic_weyl_tetrad','bulk_tidal','intrinsic_tidal','israel_defect','material_ward','ricci_normal','normal_einstein','geometric_codazzi_identity','geometric_gauss_identity','gauss_tensor_defect','label_boost','clock_boost','relative_boost','event_time_shift','event_label_shift','proper_time_rate_defect','label_bulk_riemann','label_intrinsic_riemann','clock_bulk_riemann','clock_intrinsic_riemann','label_bulk_weyl','label_intrinsic_weyl','clock_bulk_weyl','clock_intrinsic_weyl','label_bulk_tidal','label_intrinsic_tidal','clock_bulk_tidal','clock_intrinsic_tidal')
