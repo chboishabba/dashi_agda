@@ -1,0 +1,64 @@
+// Section107 shared paid OR frontier. Reuses actual producer APIs.
+// UNKNOWN/NO_VERIFIED_EXIT never promoted to original UNSAT.
+"use strict";
+const ck=(x,m)=>{if(!x)throw Error(m)},seq=n=>Array.from({length:n},(_,i)=>i);
+function kernel(M,Two,Gauge,Signed){
+ function solve(n,F,cap,options={}){
+  ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(cap)&&cap>=0&&F.every(c=>c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n)),"source");
+  let B=new M.Work(cap),front=[[]],stats={nodes:0,splits:0,empty:0,attempts:0,refusals:0,peak:1,exits:{},charges:{}},width=1+n+F.reduce((s,c)=>s+1+c.length,0);
+  function pay(k,v=1){B.pay(v);stats.charges[k]=(stats.charges[k]||0)+v}
+  function meter(k,budget){
+   let a=new M.Work(Math.min(B.left,budget));
+   return {cap:a.cap,get left(){return a.left},pay(v=1){a.pay(v);pay(k,v)}}
+  }
+  const result=(status,extra={})=>{ck(Object.values(stats.charges).reduce((s,v)=>s+v,0)===cap-B.left,"ledger");return {status,work:cap-B.left,left:B.left,remaining:front.length,stats,...extra}};
+  try{
+   pay("source",width);
+   while(front.length){
+    pay("frontier",1);let pins=front.pop(),G=[...F,...pins.map(l=>[l])],cost=width+2*pins.length;
+    pay("source",cost);stats.nodes++;
+    let assignment=new Map(pins.map(l=>[Math.abs(l),l>0]));
+    let impossible=F.some(c=>c.every(l=>assignment.has(Math.abs(l))&&assignment.get(Math.abs(l))!==(l>0)));
+    if(impossible){stats.empty++;continue}
+    let guess=0n;for(let c of G)if(c.length===1&&c[0]>0)guess|=1n<<BigInt(c[0]-1);
+    function verify(x){pay("verify",2*cost);return M.valid(G,x)&&M.valid(F,x)}
+    if(verify(guess)){stats.exits.guess=(stats.exits.guess||0)+1;return result("WITNESS",{witness:String(guess)})}
+    let quota=options.quota??Math.max(64,8*cost*cost);
+    for(let [name,fn] of [
+      ["gauge",a=>Gauge.solve(n,G,0,a)],
+      ["component",a=>Two.solve(n,G,1,a,true,true)],
+      ["signed",a=>Signed.portfolio(G,n,4,a,"gated",true)]
+    ]){
+     if(options.skip===true)break;
+     if(B.left<=2*cost+2)break;
+     let a=meter(name,Math.min(quota,B.left-2*cost-2)),z;stats.attempts++;
+     try{z=fn(a)}catch(e){if(!(e instanceof M.Refusal))throw e;stats.refusals++;continue}
+     if(z.status!=="WITNESS"){stats.refusals+=+(z.status==="UNKNOWN");continue}
+     let x=BigInt(z.witness);ck(verify(x),"donor original witness");stats.exits[name]=(stats.exits[name]||0)+1;return result("WITNESS",{witness:String(x)})
+    }
+    if(pins.length===n)continue;
+    let j=seq(n).map(i=>i+1).find(i=>!assignment.has(i));
+    pay("split",2+2*pins.length);front.push([...pins,j],[...pins,-j]);stats.splits++;stats.peak=Math.max(stats.peak,front.length);
+   }
+   return result("NO_VERIFIED_EXIT");
+  }catch(e){if(!(e instanceof M.Refusal))throw e;return result("UNKNOWN")}
+ }
+ return {solve};
+}
+function campaign(K,M){
+ let seed=107369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},fixtures=0,inhabited=0,witnesses=0,noExit=0,zero=0,lowRefusal=0,logical=0,splitNodes=0,donorExits={},pureWork=0,hybridWork=0;
+ for(let n=1;n<=6;n++)for(let t=0;t<30;t++){
+  let F=seq(rnd(4*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
+  let sat=seq(2**n).some(x=>M.valid(F,BigInt(x)));
+  let z=K.solve(n,F,2000000,{quota:4096}),p=K.solve(n,F,2000000,{skip:true});
+  ck((z.status==="WITNESS")===sat&&(p.status==="WITNESS")===sat&&z.status!=="UNKNOWN"&&p.status!=="UNKNOWN","complete finite cohort");
+  if(sat){inhabited++;witnesses++;ck(M.valid(F,BigInt(z.witness))&&M.valid(F,BigInt(p.witness)),"independent truth")}else noExit++;
+  let q=K.solve(n,F,0);ck(q.status==="UNKNOWN","zero cap");zero++;
+  let a=K.solve(n,F,8);ck(a.work<=8);if(a.status==="WITNESS")ck(M.valid(F,BigInt(a.witness)));else lowRefusal+=+(a.status==="UNKNOWN");
+  for(let [k,v] of Object.entries(z.stats.exits))donorExits[k]=(donorExits[k]||0)+v;
+  fixtures++;logical+=z.work;splitNodes+=z.stats.splits;pureWork+=p.work;hybridWork+=z.work;
+ }
+ return {fixtures,inhabited,witnesses,noExit,zero,lowRefusal,logical,splitNodes,donorExits,pureWork,hybridWork};
+}
+module.exports=kernel;module.exports.campaign=campaign;
+if(require.main===module){let M=require("./check_pnp_mixed_source_certificate_20261129.js"),Two=require("./check_pnp_section101_weak_backdoor_20261202.js")(M),G=require("./check_pnp_section103_gauge_autarky_20261202.js")(M,Two),S=require("./check_pnp_section94_weighted_sector_20261202.js");console.log(JSON.stringify(campaign(kernel(M,Two,G,S),M),null,2))}
