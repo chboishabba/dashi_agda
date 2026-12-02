@@ -211,3 +211,6 @@ module PNFRepeatingMacroCertificate = RepeatingMacro
 
 import DASHI.ComputerScience.HyperfabricObservationPeelingExact as ObservationPeeling
 module PNFObservationPeeling = ObservationPeeling
+
+import DASHI.ComputerScience.HyperfabricFinitePeelingExact as FinitePeeling
+module PNFFinitePeeling = FinitePeeling
