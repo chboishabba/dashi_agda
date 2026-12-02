@@ -1,4 +1,8 @@
 
+## Live Section96 — introspective endpoint attack (2026-12-02)
+
+[One-sided polynomial hitting and actual signed plateau](PNPSection96IntrospectivePolynomialEndpoint20261202.md). Source-owned low-degree feature span, original tape replay, formal Agda/Lean minimum-term receivers, strict single-split gain refuted on an exactly admitted-path positive prefix; bounded batch open. All thirteen universal contracts OPEN.
+
 ## Live Section95 — adaptive debt and conflict reuse (2026-12-02)
 
 [Actual adaptive continuation, RUP conflict reuse, aggregate admission and endpoint ledger](PNPSection95AdaptiveDebtConflictEndpoint20261202.md). 57/57 inhabited matched small signed sources; larger controls UNKNOWN. Conflict arm same resistant success counts, generally higher work. Aggregate-width sufficient amortized target, no universal gain theorem. All thirteen principal universal contracts OPEN.
