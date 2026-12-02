@@ -59,6 +59,16 @@ def regular(path):
     if not stat.S_ISREG(path.lstat().st_mode):
         raise ValueError("nonregular bundle member")
 
+def require_candidate_format(path):
+    """Reject accidental format fallback, without restricting historical verification."""
+    mode=os.environ.get("PAPER9_RECEIPT_FORMAT","expanded")
+    schemas={"expanded":"paper9-gmp-native-coordinate-v1","factorized":"paper9-gmp-factorized-coordinate-v1"}
+    if mode not in schemas: raise ValueError("unknown producer receipt format")
+    regular(path)
+    with path.open("rb") as f: line=f.readline(128)
+    if line!=("schema "+schemas[mode]+"\n").encode():
+        raise ValueError("producer receipt format mismatch")
+
 def replay_members(folder,depths,native_replay=None):
     """Same literal proof boundary, explicitly selected independent engine."""
     for name in ("receipt","trace"):
@@ -300,6 +310,7 @@ def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_rep
             stage=work/f"stage-{i}";stage.mkdir()
             for ext in ("receipt","trace"):
                 source=raw/f"candidate-{i}.{ext}";regular(source);os.rename(source,stage/ext)
+            require_candidate_format(stage/"receipt")
             items.append((stage,[d],mode,cert))
         prepared,replay_session=prepare_many(items,native_replay,replay_cache_bytes)
         # No publication before all candidate members independently replay.
@@ -410,6 +421,7 @@ def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None
             regular(receipt);regular(trace)
             stage=work/f"prepared-{i}";stage.mkdir()
             os.rename(receipt,stage/"receipt");os.rename(trace,stage/"trace")
+            require_candidate_format(stage/"receipt")
             items.append((stage,sorted(set([0,min(16,d),d])),mode,certs[i]))
         prepared,replay_session=prepare_many(items,native_replay,replay_cache_bytes)
         validation_seconds=monotonic()-start-produce_seconds
@@ -451,6 +463,7 @@ def produce(binary,root,depths,mode,timeout=60,native_replay=None):
         if len(certs)!=1: raise ValueError("producer certificate count")
         if mode in GPU_REPLAY_MODES:
             if parse_records(proc.stdout,"GPU_ADMISSION")!=[{"policy":"independent_replay_pending"}]: raise ValueError("unadmitted GPU policy mismatch")
+        require_candidate_format(stage/"receipt")
         result=seal(stage,root,depths,mode,certs[0],native_replay)
         return dict(**result,produce_seconds=produce_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr)

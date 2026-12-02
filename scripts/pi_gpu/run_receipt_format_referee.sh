@@ -4,6 +4,7 @@ cd -- "$(dirname -- "$0")"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 timeout 90s "${CXX:-g++}" -O2 -std=c++17 check_pi_gpu_receipt_format.cpp -lgmpxx -lgmp -lcrypto -o "$work/test"
+export PAPER9_RECEIPT_FORMAT=expanded
 timeout 90s "$work/test" "$work"
 cmp "$work/16.receipt" ../../Docs/support/reference/Paper9NativeBatch16.receipt
 timeout 90s python3 - "$work" <<'PY'
@@ -33,3 +34,21 @@ timeout 90s "${CXX:-g++}" -O3 -std=c++17 -Wall -Wextra -Werror ../check_paper9_n
 timeout 90s "$work/residual"
 
 timeout 90s python3 ../check_paper9_replay_endpoint_modes.py "$work/replay"
+
+timeout 90s python3 ../check_paper9_factorized_receipt.py "$work/replay" --reference --fixtures "$work" --reps 3
+mkdir "$work/factorized"
+PAPER9_RECEIPT_FORMAT=factorized timeout 90s "$work/test" "$work/factorized"
+timeout 90s python3 - "$work" <<'PY'
+import pathlib,sys
+sys.path.insert(0,"..")
+import paper9_native_receipt_to_agda as A
+import paper9_gmp_proof_bundle as B
+root=pathlib.Path(sys.argv[1])
+for d in (0,16,32,128,512,1024,3000):
+    original=root/f"{d}.receipt"; trace=root/f"{d}.trace"
+    compact=root/"factorized"/original.name; ct=compact.with_suffix(".trace")
+    assert trace.read_bytes()==ct.read_bytes()
+    assert A.expand_factorized(compact.read_text(),ct)==original.read_text()
+    assert A.parse_native(compact.read_text(),ct)==A.parse_native(original.read_text(),trace)
+print("P9_FACTORIZED_WRITER_PASS depths=7 literal_expansion=byte_identical",flush=True)
+PY

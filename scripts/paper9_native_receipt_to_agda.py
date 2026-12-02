@@ -17,7 +17,45 @@ FIELDS = {"schema": 1, "formal_status": 1, "digits": 1, "cutoff": 1,
           "low": 2, "high": 2, "floor": 1, "sha": 1}
 
 
+FACTORIZED_SCHEMA = "paper9-gmp-factorized-coordinate-v1"
+FACTORIZED_FIELDS = {"schema", "formal_status", "digits", "cutoff", "root_bits", "sqrt", "floor", "sha"}
+
+def expand_factorized(text, trace):
+    """Offline exact readout of the original coordinates, not a producer
+    assertion. The caller still authenticates the original strict window."""
+    original.require(trace is not None, "factorized receipt requires compact trace")
+    rows = {}
+    for line in text.splitlines():
+        parts = line.split()
+        original.require(len(parts)==2 and parts[0] in FACTORIZED_FIELDS and parts[0] not in rows,
+                         "factorized receipt row")
+        rows[parts[0]]=parts[1]
+    original.require(rows.keys()==FACTORIZED_FIELDS and rows["schema"]==FACTORIZED_SCHEMA and
+                     rows["formal_status"]=="source_written_unaccepted", "factorized schema/status")
+    original.require(re.fullmatch(r"[0-9a-f]{64}",rows["sha"]) is not None,"digest syntax")
+    def number(key):
+        original.require(re.fullmatch(r"(0|[1-9][0-9]*)",rows[key]) is not None,"factorized integer syntax")
+        return int(rows[key])
+    d,n,bits,r,x=(number(k) for k in ("digits","cutoff","root_bits","sqrt","floor"))
+    original.require(d<=100000000 and 1<=n<=10000000 and 1<=bits<=400000000,"factorized bounds")
+    from paper9_gmp_trace_to_lean import read_compact
+    a,b,_=read_compact(Path(trace),n,emit=False)
+    original.require(a[1]>0 and b[1]>0 and a[2]>0 and b[2]>0,"positive prefixes")
+    s=1<<bits
+    lo,hi=(a,b) if a[2]*b[1]<=b[2]*a[1] else (b,a)
+    low=(426880*r*hi[1],s*hi[2])
+    high=(426880*(r+1)*lo[1],s*lo[2])
+    fields=[("schema","paper9-gmp-native-coordinate-v1"),("formal_status",rows["formal_status"]),
+            ("digits",d),("cutoff",n),("root_bits",bits),("prefix",*a),("next_prefix",*b),
+            ("sqrt",r,s),("low",*low),("high",*high),("floor",x),("sha",rows["sha"])]
+    return "".join(" ".join(map(str,row))+"\n" for row in fields)
+
 def parse_native(text, trace=None):
+    if any(line.split()==["schema",FACTORIZED_SCHEMA] for line in text.splitlines()):
+        # Offline reference intentionally reopens the expanded readout
+        # through the unchanged original authority. Native fast path does
+        # not materialize or reparse these values.
+        text=expand_factorized(text,trace)
     rows = {}
     for line in text.splitlines():
         parts = line.split()
@@ -212,9 +250,14 @@ def main():
     ap.add_argument("--depths", type=int, nargs="+")
     ap.add_argument("--trace", type=Path, help="authenticate with original postorder trace instead of full split")
     ap.add_argument("--emit-agda", type=Path)
+    ap.add_argument("--expand-native", type=Path, help="write independently authenticated legacy coordinate receipt")
     ap.add_argument("--literal-cross", action="store_true", help="emit direct literal-cross P0 proof lane")
     a = ap.parse_args()
-    doc = parse_native(a.receipt.read_text(), a.trace)
+    source = a.receipt.read_text()
+    doc = parse_native(source, a.trace)
+    if a.expand_native:
+        expanded=expand_factorized(source,a.trace) if any(line.split()==["schema",FACTORIZED_SCHEMA] for line in source.splitlines()) else source
+        a.expand_native.write_text(expanded,encoding="utf-8")
     rows = prefixes(doc, a.depths if a.depths is not None else [doc["digits"]])
     if a.emit_agda:
         emit = agda_literal_batch if a.literal_cross else agda_batch

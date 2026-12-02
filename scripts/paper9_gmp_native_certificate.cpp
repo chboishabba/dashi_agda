@@ -196,6 +196,7 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
   const bool reduced=parallelMode||dag||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced");
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
+  require(!paper9_receipt::factorizedFormat()||compact,"factorized receipt requires compact source trace");
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
    std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive|--compact-trace-valuation4-dag-peeled|--compact-trace-uncached-forest-peeled|--compact-trace-stable-forest-peeled]] or --batch receipt-path|- depth...\n";
    return 2;

@@ -5,6 +5,9 @@
 #include <ostream>
 #include <limits>
 #include <cstdint>
+#include <cstdlib>
+#include <string>
+#include <stdexcept>
 #include "pi_p0_certified_prefix_batch.hpp"
 namespace paper9_receipt {
 static void require(bool b,const char* msg){if(!b)throw std::runtime_error(msg);}
@@ -35,9 +38,23 @@ static Window window(const Triple& a,const Triple& b,const Z& r,const Z& scale) 
          Z(426880)*(r+1)*lo->q,scale*lo->t};
 }
 
+// Explicit representation selection; no implicit compression or downgrade.
+static bool factorizedFormat(){
+ const char* flag=std::getenv("PAPER9_RECEIPT_FORMAT");
+ if(!flag||std::string(flag)=="expanded")return false;
+ require(std::string(flag)=="factorized","unknown receipt format");
+ return true;
+}
 static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bits,
                          const Triple& a,const Triple& b,const Z& r,const Z& scale,
                          const Window& w,const std::string& x) {
+ if(factorizedFormat()){
+  o<<"schema paper9-gmp-factorized-coordinate-v1\n";
+  o<<"formal_status source_written_unaccepted\n";
+  o<<"digits "<<digits<<"\ncutoff "<<n<<"\nroot_bits "<<bits<<"\n";
+  o<<"sqrt "<<r<<"\nfloor "<<x<<"\nsha "<<paper9_prefix_batch::digest(x)<<"\n";
+  return;
+ }
  o<<"schema paper9-gmp-native-coordinate-v1\n";
  o<<"formal_status source_written_unaccepted\n";
  o<<"digits "<<digits<<"\ncutoff "<<n<<"\nroot_bits "<<bits<<"\n";
