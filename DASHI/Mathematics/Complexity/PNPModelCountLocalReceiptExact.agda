@@ -35,3 +35,17 @@ markerDisjoint : ∀ {I N : Set} (mark : I → N)
   (i j : I) → mark i ≡ mark j → i ≡ j
 markerDisjoint mark decode law i j e =
   trans (sym (law i)) (trans (cong decode e) (law j))
+
+-- Preserve only the live next-boundary projection. Dead writes have no
+-- consumer authority; actual replay still pays all physical steps.
+liveFrame : ∀ {C V : Set} (written live : C → Bool)
+  (beforeA beforeB afterA afterB : C → V) →
+  ((c : C) → live c ≡ true → written c ≡ false → beforeA c ≡ beforeB c) →
+  ((c : C) → live c ≡ true → written c ≡ true → afterA c ≡ afterB c) →
+  ((c : C) → written c ≡ false → afterA c ≡ beforeA c) →
+  ((c : C) → written c ≡ false → afterB c ≡ beforeB c) →
+  (c : C) → live c ≡ true → afterA c ≡ afterB c
+liveFrame written live beforeA beforeB afterA afterB incoming outgoing frameA frameB c hl
+  with written c in eq
+... | true = outgoing c hl eq
+... | false = trans (frameA c eq) (trans (incoming c hl eq) (sym (frameB c eq)))
