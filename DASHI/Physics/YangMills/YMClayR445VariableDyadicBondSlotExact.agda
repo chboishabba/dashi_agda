@@ -32,7 +32,7 @@ import DASHI.Physics.YangMills.BalabanBlockedPeriodicLattice as Block
 import DASHI.Physics.YangMills.YMClayNativeBlockedPeriodicBondWeldExact as Weld
 import DASHI.Physics.YangMills.BalabanFiniteEnumerationDistinctExact as Unique
 import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
-import DASHI.Physics.YangMills.YMClayW1ActualVariableWilsonSourceExact as Actual
+import DASHI.Physics.YangMills.YMClayW1VariableDyadicArityExact as Actual
 import DASHI.Physics.YangMills.YMClayNativeBlockedPositiveHolonomyGaugeExact as Native
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
