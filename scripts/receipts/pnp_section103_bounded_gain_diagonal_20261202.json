@@ -1,0 +1,125 @@
+{
+  "sources": 73,
+  "patchChecks": 36,
+  "rows": [
+    {
+      "cap": 0,
+      "findSteps": 36,
+      "calls": 18,
+      "maxDepth": 0,
+      "parent": [
+        [
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "literal": 2,
+      "witness": 2
+    },
+    {
+      "cap": 4,
+      "findSteps": 72,
+      "calls": 36,
+      "maxDepth": 1,
+      "parent": [
+        [
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "literal": 2,
+      "witness": 2
+    },
+    {
+      "cap": 8,
+      "findSteps": 108,
+      "calls": 54,
+      "maxDepth": 2,
+      "parent": [
+        [
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "literal": 2,
+      "witness": 2
+    },
+    {
+      "cap": 16,
+      "findSteps": 180,
+      "calls": 90,
+      "maxDepth": 3,
+      "parent": [
+        [
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "literal": 2,
+      "witness": 2
+    },
+    {
+      "cap": 32,
+      "findSteps": 324,
+      "calls": 162,
+      "maxDepth": 5,
+      "parent": [
+        [
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "literal": 2,
+      "witness": 2
+    },
+    {
+      "cap": 64,
+      "findSteps": 612,
+      "calls": 306,
+      "maxDepth": 9,
+      "parent": [
+        [
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "literal": 2,
+      "witness": 2
+    },
+    {
+      "cap": 128,
+      "findSteps": 1188,
+      "calls": 594,
+      "maxDepth": 17,
+      "parent": [
+        [
+          -1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "literal": 2,
+      "witness": 2
+    }
+  ]
+}

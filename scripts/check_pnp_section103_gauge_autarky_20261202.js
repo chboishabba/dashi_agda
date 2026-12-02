@@ -38,7 +38,7 @@ function kernel(M,Two){
    let H=A.residual;stats.gaugeCalls++;let z=gauge(n,H,B);if(z.status==="UNKNOWN")throw new M.Refusal();
    let y=null;if(z.status==="WITNESS")y=BigInt(z.witness);else if(z.status==="HORN_EMPTY")return null;
    else if(k){ // complete search over all original single-variable deletions; no FPT claim
-    for(let i of [...new Set(H.flat().map(Math.abs))])for(let b of [0,1]){B.pay(1+H.reduce((a,c)=>a+1+c.length,0));let l=b?i:-i,q=walk(H.filter(c=>!c.includes(l)).map(c=>c.filter(v=>v!==-l)),k-1);if(q!==null){let mask=1n<<BigInt(i-1);y=b?q|mask:q&~mask;break}if(y!==null)break}
+    branch: for(let i of [...new Set(H.flat().map(Math.abs))])for(let b of [0,1]){B.pay(1+H.reduce((a,c)=>a+1+c.length,0));let l=b?i:-i,q=walk(H.filter(c=>!c.includes(l)).map(c=>c.filter(v=>v!==-l)),k-1);if(q!==null){let mask=1n<<BigInt(i-1);y=b?q|mask:q&~mask;break branch}}
    }
    if(y===null)return null;for(let [i,b] of A.fixed){let m=1n<<BigInt(i);y=b?y|m:y&~m}ck(M.valid(F,y),"merge");return y
   }

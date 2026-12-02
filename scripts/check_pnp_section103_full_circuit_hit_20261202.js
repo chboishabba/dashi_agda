@@ -37,7 +37,7 @@ function kernel(Mix){
   function decode(x){function num(S){return S.reduce((a,v,i)=>a+(get(x,v)?2**i:0),0)}let gates=choices.map((c,i)=>[num(c.op),Math.min(num(c.a),n+1+i),Math.min(num(c.b),n+1+i)]),o=Math.min(num(out),n+1+s),word=words.reduce((a,z,i)=>a|(BigInt(get(x,z))<<BigInt(i)),0n);return {gates,out:o,word:String(word)}}
   return {F,nv,inputs,extend,decode,work:B.cap-B.left};
  }
- function recover(C,M,tape,N,T,cap){let z=Mix.unitGeometrySolve(C.nv,C.F,cap,"watched");if(z.status!=="WITNESS")return {status:z.status,work:z.work??null};let x=BigInt(z.witness);ck(Mix.valid(C.F,x),"original CNF");let p=C.decode(x);ck(tape.run(M,i=>Number(BigInt(p.word)>>BigInt(i)&1n),N,T).rows.at(-1)[3]===-2,"literal reject");return {status:"WITNESS",...p,work:z.work??null}}
+ function recover(C,M,tape,N,T,cap){let z=Mix.unitGeometrySolve(C.nv,C.F,cap,"watched");if(z.status==="EMPTY"){try{let B=new Mix.Work(cap);ck(Mix.verifyUnit(C.nv,C.F,z.receipt,B),"independent empty replay");return {status:"EMPTY",work:z.work,replay:cap-B.left}}catch(e){if(e instanceof Mix.Refusal)return {status:"UNKNOWN",reason:"replay cap",work:z.work};throw e}}if(z.status!=="WITNESS")return {status:z.status,work:z.work??null};let x=BigInt(z.witness);ck(Mix.valid(C.F,x),"original CNF");let p=C.decode(x),n=Math.log2(N),word=0n;for(let j=0;j<N;j++){let V=[0,1,...seq(n).map(i=>j>>i&1)];for(let [op,a,b] of p.gates){ck(a<V.length&&b<V.length&&a>=0&&b>=0&&op>=0&&op<16);V.push(op>>(2*V[a]+V[b])&1)}if(V[p.out])word|=1n<<BigInt(j)}ck(String(word)===p.word,"independent B2 replay");ck(tape.run(M,i=>Number(BigInt(p.word)>>BigInt(i)&1n),N,T).rows.at(-1)[3]===-2,"literal reject");return {status:"WITNESS",...p,work:z.work??null}}
  return {compile,recover}
 }
 function campaign(K,Mix,tape,enumK){
@@ -48,7 +48,7 @@ function campaign(K,Mix,tape,enumK){
    let r=tape.run(M,word,N,T).rows.at(-1)[3]===-2;ck(z.reject===r&&Mix.valid(C.F,z.x)===r,"CNF original decision");
    D.add(word);if(r)hits.add(word);descriptions++}
   let E=enumK.tables(n,s).D;ck(D.size===E.size&&[...D].every(x=>E.has(x)),"complete circuit family");coverage+=D.size;tables++;
-  if(solve){let z=K.recover(C,M,tape,N,T,3000000);if(z.status==="WITNESS")ck(hits.has(Number(z.word)),"solver witness");else if(z.status==="EMPTY")ck(!hits.size,"empty");solver.push({n,s,T,variables:C.nv,clauses:C.F.length,lowCircuitWords:D.size,actualHits:hits.size,status:z.status,work:z.work})}
+  if(solve){let z=K.recover(C,M,tape,N,T,3000000);if(z.status==="WITNESS")ck(hits.has(Number(z.word)),"solver witness");else if(z.status==="EMPTY")ck(!hits.size,"empty");solver.push({n,s,T,variables:C.nv,clauses:C.F.length,lowCircuitWords:D.size,actualHits:hits.size,status:z.status,work:z.work,...(z.replay===undefined?{}:{replay:z.replay})})}
  }
  for(let n of [1,2])for(let s of [0,1])for(let i=0;i<5;i++){let q=3,T=2**n+2,R=seq(q).map(()=>!!rnd(2)),A=seq(q).map(()=>seq(3).map(()=>seq(3).map(()=>[rnd(q+2)-2,rnd(3),rnd(3)-1])));test({read:q=>R[q],step:(q,v,x)=>A[q][v][x]},q,n,s,T,i<2)}
  for(let n of [1,2,3])for(let s of [0,1]){let N=2**n;

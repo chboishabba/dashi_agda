@@ -25,7 +25,8 @@
       "lowCircuitWords": 3,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 498
+      "work": 498,
+      "replay": 143
     },
     {
       "n": 1,
@@ -47,7 +48,8 @@
       "lowCircuitWords": 4,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 2074
+      "work": 2074,
+      "replay": 591
     },
     {
       "n": 2,
@@ -69,7 +71,8 @@
       "lowCircuitWords": 4,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 186
+      "work": 186,
+      "replay": 55
     },
     {
       "n": 2,
@@ -113,7 +116,8 @@
       "lowCircuitWords": 3,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 810
+      "work": 810,
+      "replay": 231
     },
     {
       "n": 1,
@@ -135,7 +139,8 @@
       "lowCircuitWords": 4,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 1918
+      "work": 1918,
+      "replay": 547
     },
     {
       "n": 2,
@@ -157,7 +162,8 @@
       "lowCircuitWords": 4,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 4983
+      "work": 4983,
+      "replay": 1408
     },
     {
       "n": 2,
@@ -179,7 +185,8 @@
       "lowCircuitWords": 16,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 7185
+      "work": 7185,
+      "replay": 2033
     },
     {
       "n": 3,
@@ -201,7 +208,8 @@
       "lowCircuitWords": 5,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 23315
+      "work": 23315,
+      "replay": 6579
     },
     {
       "n": 3,
@@ -223,7 +231,8 @@
       "lowCircuitWords": 38,
       "actualHits": 0,
       "status": "EMPTY",
-      "work": 28951
+      "work": 28951,
+      "replay": 8173
     }
   ]
 }
