@@ -1,4 +1,38 @@
 // Section102: exact nonlinear trace indicator with backward consumer demand.
+function globalBall(Mix,M,q,N,T,d,b,B){
+ const seq=n=>Array.from({length:n},(_,i)=>i),wt=a=>{let n=0;while(a){a&=a-1n;n++}return n},ck=(x,m)=>{if(!x)throw Error(m||"global ball")};
+ ck([q,N,T,d].every(Number.isSafeInteger)&&q>0&&N>0&&T>=0&&d>=0);b=BigInt(b);ck(b>=0n&&b<(1n<<BigInt(N)));
+ let Q=new Map([["0,0,0",{h:0,p:0,s:0,P:new Set([0n])}]]),V=new Map(),R=new Set(),peak=1,frontier=1,omitted=0,steps=0,transitions=0;
+ const zero=()=>new Set(),one=()=>new Set([0n]),blank=()=>[zero(),zero(),one()],limit=N+1;
+ function toggle(S,a){B.pay(limit);if(wt(a)>d){omitted++;return}if(S.has(a))S.delete(a);else S.add(a)}
+ function add(S,P){for(let a of P)toggle(S,a)}
+ function prod(A,C){let S=zero();for(let a of A)for(let c of C)toggle(S,a|c);return S}
+ function out(status,reason,extra={}){return {status,reason,background:String(b),radius:d,steps,transitions,peak,frontier,omitted,work:B.cap-B.left,...extra}}
+ try{
+  B.pay(1+N);
+  for(let t=0;t<T&&Q.size;t++){
+   let Q1=new Map(),W=new Map(),H=new Map();
+   for(let {h,p,s,P} of Q.values()){
+    B.pay();if(!P.size)continue;
+    if(!H.has(h))H.set(h,zero());add(H.get(h),P);if(!W.has(h))W.set(h,seq(3).map(zero));
+    let read=M.read(s)&&p<N,x=1n<<BigInt(p),v=Number(b>>BigInt(p)&1n),D=read?(d===0?(v?[zero(),one(),zero()]:[one(),zero(),zero()]):(v?[new Set([x]),new Set([0n,x]),zero()]:[new Set([0n,x]),new Set([x]),zero()])):blank(),C=V.get(h)??blank();
+    for(let a=0;a<3;a++)for(let i=0;i<3;i++){
+     B.pay();if(!C[a].size||!D[i].size)continue;
+     let F=prod(prod(P,C[a]),D[i]);if(!F.size)continue;let z;
+     try{z=M.step(s,a,i)}catch(e){return out("UNKNOWN","undefined transition")}
+     if(!Array.isArray(z)||z.length!==3||!Number.isInteger(z[0])||z[0]<-2||z[0]>=q||![0,1,2].includes(z[1])||![-1,0,1].includes(z[2]))return out("UNKNOWN","invalid transition");
+     transitions++;let [r,w,j]=z;add(W.get(h)[w],F);
+     if(r===-2){add(R,F);continue}if(r===-1)continue;
+     let k=Math.max(0,h+j),u=p+Number(read);if(k>T)return out("UNKNOWN","space");let id=[k,u,r].join(",");
+     if(!Q1.has(id))Q1.set(id,{h:k,u,p:u,s:r,P:zero()});add(Q1.get(id).P,F)
+    }
+   }
+   for(let [h,A] of H){let keep=one();add(keep,A);let C=V.get(h)??blank(),D=W.get(h).map((P,i)=>{let S=prod(C[i],keep);add(S,P);return S});V.set(h,D);for(let P of D)peak=Math.max(peak,P.size)}
+   Q=new Map([...Q1].filter(([k,z])=>z.P.size));for(let {P} of Q.values())peak=Math.max(peak,P.size);peak=Math.max(peak,R.size);frontier=Math.max(frontier,Q.size);steps++;
+  }
+  let P=[...R].sort((a,b)=>wt(a)-wt(b)||(a<b?-1:a>b?1:0));if(!P.length)return out("NO_BALL_REJECT",null,{polynomial:[]});let y=P[0];return out("WITNESS",null,{polynomial:P.map(String),word:String(y^b),patch:wt(y)});
+ }catch(e){if(e instanceof Mix.Refusal)return out("UNKNOWN","cap");throw e}
+}
 function kernel(Mix){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"trace ANF")},wt=a=>{let n=0;while(a){a&=a-1n;n++}return n},val=(P,x)=>P.reduce((a,m)=>a^Number((m&x)===m),0);
  function compile(M,q,N,T,traj,degree,B,live=true,ball=null){
@@ -40,7 +74,7 @@ function kernel(Mix){
  }
  function produce(tape,M,q,N,T,x,d,cap,live=true,ball=null){let r=tape.run(M,i=>Number(x>>BigInt(i)&1n),N,T);if(r.rows.at(-1)[3]!==-2)return {status:"UNKNOWN",reason:"nonreject"};return compile(M,q,N,T,r.rows.map(z=>[z[1],z[2]]),d,new Mix.Work(cap),live,ball)}
  function verify(M,q,N,T,R,d,cap){if(R.status!=="WITNESS")return false;let z=compile(M,q,N,T,R.trajectory,d,new Mix.Work(cap),R.live===true,R.background??null);return z.status==="WITNESS"&&z.word===R.word&&JSON.stringify(z.polynomial)===JSON.stringify(R.polynomial)}
- return {produce,compile,verify,val,wt}
+ return {produce,compile,verify,val,wt,global:(M,q,N,T,d,b,cap)=>globalBall(Mix,M,q,N,T,d,b,new Mix.Work(cap))}
 }
 function campaign(K,A,tape,Mix){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};
