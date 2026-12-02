@@ -739,11 +739,11 @@ module _
       let base = λ x y → connected x y *ℝ (f x *ℝ g y)
           shift = λ x y → connected x y *ℝ (c *ℝ g y)
           swapFactor = λ x y →
-            trans (*-assoc (connected x y) c (g y))
+            trans (sym (*-assoc (connected x y) c (g y)))
               (trans
                 (cong (λ z → z *ℝ g y)
                   (*-comm (connected x y) c))
-                (sym (*-assoc c (connected x y) (g y))))
+                (*-assoc c (connected x y) (g y)))
           shiftIsZero =
             trans
               (JExt shift
@@ -782,10 +782,8 @@ module _
       let base = λ x y → connected x y *ℝ (f x *ℝ g y)
           shift = λ x y → connected x y *ℝ (f x *ℝ d)
           swapFactor = λ x y →
-            trans (*-assoc (connected x y) (f x) d)
-              (trans
-                (*-comm (connected x y *ℝ f x) d)
-                refl)
+            trans (sym (*-assoc (connected x y) (f x) d))
+              (*-comm (connected x y *ℝ f x) d)
           shiftIsZero =
             trans
               (JExt shift
