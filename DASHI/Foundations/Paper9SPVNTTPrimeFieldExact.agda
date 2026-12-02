@@ -226,3 +226,48 @@ module Field (pPred : Nat) (prime : Prime (suc (suc pPred))) where
   coefficient b stage m l f g t tb shape =
     NTT.shapeConvolution b m l (normalizer stage) (root stage) (inverse stage) f g t
       (rootOrder stage) (rootInverse stage) (normalized stage) tb shape
+
+  -- Cancel an explicitly checked nonzero radix unit. No generic inverse
+  -- operation is required; the concrete lanes supply the inverse word.
+  unitCancel : ∀ r ri a b → mulR ri r ≡ oneR →
+    mulR r a ≡ mulR r b → a ≡ b
+  unitCancel r ri a b unit eq =
+    trans (sym (unscale a)) (trans (cong (mulR ri) eq) (unscale b))
+    where
+    unscale : ∀ x → mulR ri (mulR r x) ≡ x
+    unscale x = trans (sym (mulAssoc ri r x))
+      (trans (cong (λ v → mulR v x) unit) (mulOne x))
+
+  -- Actual Montgomery product congruence xy=R*out (mod p) is paid
+  -- by the Euclidean word weld. This converts the scaled coordinates
+  -- into the same prime-field product, not a second residue semantics.
+  montProduct : ∀ R inv a b out x y →
+    mulR (decode inv) (decode R) ≡ oneR →
+    decode a ≡ mulR (decode R) x →
+    decode b ≡ mulR (decode R) y →
+    (a * b) % p ≡ (R * out) % p →
+    decode out ≡ mulR (decode R) (mulR x y)
+  montProduct R inv a b out x y unit ae be equation =
+    unitCancel (decode R) (decode inv) _ _ unit
+      (trans (sym (scaledResidue R (a * b) out equation))
+        (trans (sym (mulHom a b))
+          (trans (cong₂ mulR ae be)
+            (trans (NTT.shuffle mulR mulAssoc mulComm (decode R) x (decode R) y)
+              (mulAssoc (decode R) (decode R) (mulR x y))))))
+
+  montOrdinary : ∀ R inv a b out x y →
+    mulR (decode inv) (decode R) ≡ oneR →
+    decode a ≡ mulR (decode R) x → decode b ≡ y →
+    (a * b) % p ≡ (R * out) % p →
+    decode out ≡ mulR x y
+  montOrdinary R inv a b out x y unit ae be equation =
+    unitCancel (decode R) (decode inv) _ _ unit
+      (trans (sym (scaledResidue R (a * b) out equation))
+        (trans (sym (mulHom a b))
+          (trans (cong₂ mulR ae be) (mulAssoc (decode R) x y))))
+
+  montAdd : ∀ r a b x y →
+    decode a ≡ mulR r x → decode b ≡ mulR r y →
+    addR (decode a) (decode b) ≡ mulR r (addR x y)
+  montAdd r a b x y ae be =
+    trans (cong₂ addR ae be) (sym (distribute r x y))

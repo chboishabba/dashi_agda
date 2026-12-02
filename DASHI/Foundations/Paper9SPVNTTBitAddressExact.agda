@@ -67,3 +67,14 @@ reverseAddress (bit b bs) =
 -- one strided original subsequence (high input bits vary, low fixed).
 -- Remaining: concrete u32 bitfieldReverse instruction decode and
 -- dispatch buffer write correspondence, not another permutation law.
+
+-- A new low-source bit occupies the next strided position. Together
+-- with snocHigh this is the actual contiguous-block/strided-source weld.
+lowSnoc : ∀ {n} (bs : Bits n) b → low (snoc bs b) ≡ low bs + size n * digit b
+lowSnoc end false = refl
+lowSnoc end true = refl
+lowSnoc (bit {n} a as) b rewrite lowSnoc as b =
+  solve 4 (λ a l s b →
+    a :+ con 2 :* (l :+ s :* b) :=
+    (a :+ con 2 :* l) :+ (con 2 :* s) :* b)
+    refl (digit a) (low as) (size n) (digit b)

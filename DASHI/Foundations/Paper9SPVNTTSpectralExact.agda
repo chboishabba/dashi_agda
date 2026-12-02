@@ -494,6 +494,19 @@ module Algebra (A : Set) (z e : A) (add mul : A → A → A)
   frequency (lower k) = frequency k
   frequency (upper {b} k) = frequency k + D b
 
+  sizePositive : ∀ b → 1 ≤ D b
+  sizePositive zero = ≤-refl
+  sizePositive (suc b) = *-mono-≤ (s≤s z≤n) (sizePositive b)
+
+  frequencyBound : ∀ {b} (k : Frequency b) → frequency k < D b
+  frequencyBound origin = ≤-refl
+  frequencyBound (lower {b} k) =
+    <-≤-trans (frequencyBound k)
+      (subst (D b ≤_) (twice (D b)) (m≤m+n (D b) (D b)))
+  frequencyBound (upper {b} k) =
+    subst (frequency k + D b <_) (twice (D b))
+      (+-mono-<-≤ (frequencyBound k) ≤-refl)
+
   -- Split a finite snoc sum into pairs at the actual even/odd addresses.
   sumPair : ∀ n (f : Nat → A) →
     sum (2 * n) f ≡

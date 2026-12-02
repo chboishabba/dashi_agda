@@ -5074,3 +5074,28 @@ JS checked the literal root-square equalities. No kernel execution.
 Remaining: flat buffer/atlas stage refinement to ditForward, actual
 SPIR-V word/CRT/carry interpretation, concrete native decoder witness
 extraction and complete kernel/native/device/matched acceptance. No CI.
+
+### COMP6ah — flat stage invariant, Montgomery domain and original prefix endpoint
+
+Entry 59c2faceeb31ab3b1d1b26efe235b3c1d8a098bc. Paper9SPVNTTFlatStageExact composes the existing
+recursive DIT owner with literal physical block/slot addressing:
+lowSnoc gives stride doubling and offset, snocHigh gives contiguous
+child blocks, firstAddress/secondAddress bind the shader write slots.
+initial transports bit reversal, advance proves the invariant for
+one literal dispatch using child-root square and half-negation,
+final projects the full original spectral transform. Dispatch remains
+a literal load/store contract, not claimed to be a decoded SPIR-V
+execution. Active dispatch bounds and memory visibility still explicit.
+PrimeField adds unit cancellation and encoded/ordinary Montgomery
+product transport; word congruence and explicit inverse are required.
+
+Paper9CompactTraceSourceEndpointExact reopens each Checked plan with
+its total positive factor, folds actual ordered leaf addresses back
+to CH.sourcePrefix, and constructs a prefix receipt from checked bytes
+and exact address list comparison. Nonmaximal cuts need not match
+canonical GCD coordinates. scaledView/samePrefix/sameNext derive the
+original positive ratio (native cutoff suc n corresponds to source n)
+and certifiedBucket calls the original receiptBucket owner, rather
+than creating another pi semantics. Strict cross-inequality/scale
+witnesses are still required; actual C++/GMP extraction not yet bound.
+No new kernel or native/physical execution claim. No CI.
