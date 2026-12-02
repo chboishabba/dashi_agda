@@ -59,8 +59,61 @@ data Fits {Q L R : Set} : List (Pass Q L R) → L → R → List (Q × Q) → Se
 traceExact : ∀ {Q L R} {ps : List (Pass Q L R)} {l r cs} →
   Fits ps l r cs → trace ps l r ≡ cs
 traceExact done = refl
-traceExact (next e rest) rewrite e = cong (_ ∷_) (traceExact rest)
+traceExact (next {m = m} {o = o} e rest) rewrite e =
+  cong (λ xs → (m , o) ∷ xs) (traceExact rest)
 
 unique : ∀ {Q L R} {ps : List (Pass Q L R)} {l r cs ds} →
   Fits ps l r cs → Fits ps l r ds → cs ≡ ds
 unique f g = trans (sym (traceExact f)) (traceExact g)
+
+-- Causal spatial join for a reentrant time-indexed interval. Local
+-- states include tape contents, active arrivals and a failure flag.
+-- External arrival schedule is fixed in the per-time transition.
+-- X is the left-to-right message; Y is the right-to-left message.
+record Tick (L R X Y : Set) : Set where
+  field
+    leftTick : L → Y → L × X
+    rightTick : R → X → R × Y
+open Tick
+
+TimedState : Set → Set → Set → Set → Set
+TimedState L R X Y = (L × R) × (X × Y)
+
+tick : ∀ {L R X Y} → Tick L R X Y →
+  TimedState L R X Y → TimedState L R X Y
+tick t ((l , r) , (x , y)) =
+  let lx = leftTick t l y
+      ry = rightTick t r x
+  in ((proj₁ lx , proj₁ ry) , (proj₂ lx , proj₂ ry))
+
+-- Both sides read the previous tick's messages. No instantaneous loop
+-- or alternative same-time crossing is admitted.
+tickJoin : ∀ {L R X Y} (t : Tick L R X Y)
+  (l l′ : L) (r r′ : R) (x x′ : X) (y y′ : Y) →
+  leftTick t l y ≡ (l′ , x′) →
+  rightTick t r x ≡ (r′ , y′) →
+  tick t ((l , r) , (x , y)) ≡ ((l′ , r′) , (x′ , y′))
+tickJoin t l l′ r r′ x x′ y y′ h k rewrite h | k = refl
+
+timeline : ∀ {L R X Y} → List (Tick L R X Y) →
+  TimedState L R X Y → List (TimedState L R X Y)
+timeline [] s = []
+timeline (t ∷ ts) s = tick t s ∷ timeline ts (tick t s)
+
+data TimedFits {L R X Y : Set} : List (Tick L R X Y) →
+  TimedState L R X Y → List (TimedState L R X Y) → Set where
+  endTime : ∀ {s} → TimedFits [] s []
+  nextTime : ∀ {t ts s s′ ss} →
+    tick t s ≡ s′ →
+    TimedFits ts s′ ss →
+    TimedFits (t ∷ ts) s (s′ ∷ ss)
+
+timelineExact : ∀ {L R X Y} {ts : List (Tick L R X Y)} {s ss} →
+  TimedFits ts s ss → timeline ts s ≡ ss
+timelineExact endTime = refl
+timelineExact (nextTime {s′ = s′} e rest) rewrite e =
+  cong (λ xs → s′ ∷ xs) (timelineExact rest)
+
+timelineUnique : ∀ {L R X Y} {ts : List (Tick L R X Y)} {s ss zs} →
+  TimedFits ts s ss → TimedFits ts s zs → ss ≡ zs
+timelineUnique f g = trans (sym (timelineExact f)) (timelineExact g)

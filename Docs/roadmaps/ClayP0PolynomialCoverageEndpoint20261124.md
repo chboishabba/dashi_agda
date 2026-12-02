@@ -1,4 +1,8 @@
 
+### Section97 follow-through — arbitrary reentry after copy
+
+[Section97 F](PNPSection97SpatialSweepHitting20261202.md#f-second-cut-remove-the-complete-sweep-restriction-after-the-copy) extends Boolean interval products to time-stamped crossing labels, includes actual original replay and one-sided crossing-cap density bound. General separate-input time implication and small-threshold magnification still OPEN.
+
 ## Live Section97 — spatial sweep hitting and intrinsic signed contraction (2026-12-02)
 
 [Section97 mathematical derivation, visual proof, source and endpoint ledger](PNPSection97SpatialSweepHitting20261202.md). Fixed read/write full sweeps give Boolean interval products and local hashing hit at soft-O(1+k log q) circuit size. Arbitrary schedule and required small-threshold regime open. Gated intrinsic signed arm improves small matched work but no new resistant witness; strict per-split plateau retained. All thirteen universal contracts OPEN.
