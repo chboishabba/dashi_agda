@@ -40,15 +40,39 @@ let cols=[],col=new Map();for(let a of [...used].sort((a,b)=>a-b)){let j=cols.fi
 let E=P.map(p=>new Map(p.keep.map(a=>[col.get(a),a]))),match=new Map();function aug(i,seen){for(let j of E[i].keys()){B.pay();if(seen.has(j))continue;seen.add(j);if(!match.has(j)||aug(match.get(j),seen)){match.set(j,i);return true}}return false}
 for(let i=0;i<P.length;i++)if(!aug(i,new Set())){let L=new Set([i]),R=new Set(),todo=[i];while(todo.length){let a=todo.pop();for(let j of E[a].keys()){B.pay();if(R.has(j))continue;R.add(j);ck(match.has(j));let k=match.get(j);if(!L.has(k)){L.add(k);todo.push(k)}}}ck(L.size>R.size);let U=new Set([...L].flatMap(i=>P[i].keep));return {proof:{tag:"hall",rows:[...L].map(i=>({i:P[i].i,drop:P[i].drop})),cols:[...R].map(j=>cols[j].filter(a=>U.has(a)))}}}
 let chosen=new Set([...match].map(([j,i])=>E[i].get(j)));return {pins:[...used].map(a=>[bit(a),Number(chosen.has(a))])}}
-function solve(n,input,cap,proposed=null){
-let B=new Work(cap),stage="produce",stats={nodes:0,units:0,hall:0,splits:0,extracted:0};
+// Section93: incremental sparse normal rows and source-combination receipts.
+// Rows use sorted original coordinate supports. A branch pushes one original
+// equation and restores its exact ancestor table; no copying whole basis.
+function sparseStack(n,R,B,stats){
+ const M=new Map(),history=[];let bad=null;
+ function ids(a){let out=[];while(a){B.pay();let t=a&-a;out.push(t.toString(2).length);a^=t}return out}
+ function xor(a,b){B.pay(1+a.length+b.length);stats.sparseXors++;stats.supportReads+=a.length+b.length;let i=0,j=0,c=[];while(i<a.length||j<b.length){if(j===b.length||i<a.length&&a[i]<b[j])c.push(a[i++]);else if(i===a.length||b[j]<a[i])c.push(b[j++]);else{i++;j++}}return c}
+ function mask(S){let p=0n;for(let i of S){B.pay();p|=1n<<BigInt(i-1)}return p}
+ function push([x,b]){
+  B.pay();stats.pushes++;let a=ids(x),p=[history.length+1],old=bad,k=null;
+  if(bad===null){while(a.length){B.pay();let j=a.at(-1),v=M.get(j);if(!v){M.set(j,[a,b,p]);k=j;stats.maxSupport=Math.max(stats.maxSupport,a.length);stats.maxProvenance=Math.max(stats.maxProvenance,p.length);break}a=xor(a,v[0]);p=xor(p,v[2]);b^=v[1]}
+   if(!a.length&&b)bad=mask(p)}
+  history.push({k,old});return k!==null||old===null&&bad!==null
+ }
+ function pop(){B.pay();let z=history.pop();ck(z);if(z.k!==null)M.delete(z.k);bad=z.old;stats.pops++}
+ // Do not materialize a coefficient mask when the normal is not implied.
+ function query(x){let a=ids(x),b=0,steps=[];stats.sparseQueries++;while(a.length){B.pay();let v=M.get(a.at(-1));if(!v)return null;a=xor(a,v[0]);b^=v[1];steps.push(v[2])}let p=[];for(let q of steps)p=xor(p,q);return [b,mask(p)]}
+ function model(){let x=0n;for(let [k,[a,b]] of [...M].sort((a,b)=>a[0]-b[0])){B.pay(1+a.length);let v=0;for(let i of a)v^=Number((x>>BigInt(i-1))&1n);if(v!==b)x|=bit(k)}return x}
+ let chosen=[];for(let j=0;j<R.length;j++){if(push(R[j]))chosen.push(j);if(bad!==null)break}
+ return {push,pop,query,model,chosen,get bad(){return bad},get rank(){return M.size}};
+}
+
+function solve(n,input,cap,proposed=null,sparse=false){
+let B=new Work(cap),stage="produce",stats={nodes:0,units:0,hall:0,splits:0,extracted:0};if(sparse)Object.assign(stats,{pushes:0,pops:0,sparseXors:0,supportReads:0,sparseQueries:0,maxSupport:0,maxProvenance:0});
 try{let F=source(n,input,B),R0=proposed===null?extract(F,B):proposed;ck(checkRows(n,F,R0,B),"source rows");stats.extracted=R0.length;
 function audit(x){B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));return valid(F,x)}
-function go(R,d){B.pay();stats.nodes++;ck(d<=n+1,"rank progress");let M=basis(n,R,B);if(d===0)stats.rootRank=M.rank;if(stats.splits===0)stats.preSplitRank=M.rank;stats.maxBranchRank=Math.max(stats.maxBranchRank??0,M.rank);if(M.bad!==null)return {proof:{tag:"xor",mask:String(M.bad)}};let branch=null;
-for(let i=0;i<F.length;i++){let c=F[i],E=[],U=[],yes=false;B.pay(1+c.length);for(let l of c){let q=M.query(bit(Math.abs(l)));if(!q){U.push(l);continue}if(q[0]===Number(l>0)){yes=true;break}E.push(String(q[1]))}if(yes)continue;if(!U.length)return {proof:{tag:"clause",i,e:E}};if(U.length===1){stats.units++;let l=U[0],z=go([...R,[bit(Math.abs(l)),Number(l>0)]],d+1);return z.proof?{proof:{tag:"unit",i,l,e:E,child:z.proof}}:z}if(!branch||U.length<branch.length)branch=U}
+const stack=sparse?sparseStack(n,R0.map(row),B,stats):null;
+function descend(R,d,e){if(!sparse)return go([...R,e],d+1);stack.push(e);try{return go([...R,e],d+1)}finally{stack.pop()}}
+function go(R,d){B.pay();stats.nodes++;ck(d<=n+1,"rank progress");let M=stack??basis(n,R,B);if(d===0)stats.rootRank=M.rank;if(stats.splits===0)stats.preSplitRank=M.rank;stats.maxBranchRank=Math.max(stats.maxBranchRank??0,M.rank);if(M.bad!==null)return {proof:{tag:"xor",mask:String(M.bad)}};let branch=null;
+for(let i=0;i<F.length;i++){let c=F[i],E=[],U=[],yes=false;B.pay(1+c.length);for(let l of c){let q=M.query(bit(Math.abs(l)));if(!q){U.push(l);continue}if(q[0]===Number(l>0)){yes=true;break}E.push(String(q[1]))}if(yes)continue;if(!U.length)return {proof:{tag:"clause",i,e:E}};if(U.length===1){stats.units++;let l=U[0],z=descend(R,d,[bit(Math.abs(l)),Number(l>0)]);return z.proof?{proof:{tag:"unit",i,l,e:E,child:z.proof}}:z}if(!branch||U.length<branch.length)branch=U}
 let x=M.model();if(audit(x))return {witness:String(x)};let H=hall(n,F,M,B);if(H.proof){stats.hall++;return H}
-if(H.pins.length){let Q=basis(n,[...R,...H.pins],B);if(Q.bad===null){let y=Q.model();if(audit(y))return {witness:String(y)}}}
-ck(branch!==null,"missing residual");let a=bit(Math.abs(branch[0]));if(stats.splits===0)stats.firstSplitFree=n-M.rank;stats.splits++;let l=go([...R,[a,0]],d+1);if(!l.proof)return l;let r=go([...R,[a,1]],d+1);if(!r.proof)return r;return {proof:{tag:"split",a:String(a),zero:l.proof,one:r.proof}}}
+if(H.pins.length){let Q=sparse?sparseStack(n,[...R,...H.pins],B,stats):basis(n,[...R,...H.pins],B);if(Q.bad===null){let y=Q.model();if(audit(y))return {witness:String(y)}}}
+ck(branch!==null,"missing residual");let a=bit(Math.abs(branch[0]));if(stats.splits===0)stats.firstSplitFree=n-M.rank;stats.splits++;let l=descend(R,d,[a,0]);if(!l.proof)return l;let r=descend(R,d,[a,1]);if(!r.proof)return r;return {proof:{tag:"split",a:String(a),zero:l.proof,one:r.proof}}}
 let z=go(R0.map(row),0);if(z.witness!==undefined){ck(audit(BigInt(z.witness)));return {status:"WITNESS",witness:z.witness,stats,work:cap-B.left}}
 let receipt={rows:R0,rup:[],tree:z.proof};stage="replay";let bytes=JSON.stringify(receipt).length;B.pay(bytes);let before=B.left;ck(verify(n,input,receipt,B),"proof replay");return {status:"EMPTY",receipt,stats,work:cap-B.left,replayWork:before-B.left,bytes}
 }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",stage,reason:e.message,stats,work:cap-B.left};throw e}}
@@ -110,7 +134,7 @@ function unitGeometrySolve(n,input,cap,mode="compact"){
   // and reduced proof replay remain charged. No claim of full physical clock.
   const final=1+n+input.reduce((s,c)=>s+1+c.length,0)+n;
   if(reserved<final)throw new Refusal("original reopen");
-  let q=mode==="geometry"?geometricSolve(z.n,z.F,reserved-final):compactSolve(z.n,z.F,reserved-final);
+  let q=mode==="sparse"?solve(z.n,z.F,reserved-final,null,true):mode==="geometry"?geometricSolve(z.n,z.F,reserved-final):compactSolve(z.n,z.F,reserved-final);
   B.pay(q.work);stats.inner=q.status;stats.innerStage=q.stage??null;stats.innerStats=q.stats??null;
   if(q.status==="WITNESS"){let y=BigInt(q.witness),x=0n;for(let [i,b] of r.v){B.pay();if(b)x|=bit(i)}for(let j=0;j<r.old.length;j++){B.pay();if(y&(1n<<BigInt(j)))x|=bit(r.old[j])}
    B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),"original unit reopen");
@@ -549,10 +573,12 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
+  if(process.argv[2]==="--solve-unit-sparse"||process.argv[2]==="--verify-unit"||process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
    const q=JSON.parse(require("fs").readFileSync(0,"utf8")),K=module.exports;
    if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
-   if(process.argv[2]==="--solve")console.log(JSON.stringify(K.solve(q.n,q.F,q.cap,q.rows===undefined?null:q.rows)));
+   if(process.argv[2]==="--solve-unit-sparse")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"sparse")));
+   else if(process.argv[2]==="--verify-unit"){let B=new K.Work(q.cap);try{console.log(JSON.stringify({status:K.verifyUnit(q.n,q.F,q.receipt,B)?"VERIFIED":"REJECTED",work:q.cap-B.left}))}catch(e){if(!(e instanceof K.Refusal))throw e;console.log(JSON.stringify({status:"UNKNOWN",work:q.cap-B.left}))}}
+   else if(process.argv[2]==="--solve")console.log(JSON.stringify(K.solve(q.n,q.F,q.cap,q.rows===undefined?null:q.rows)));
    else if(process.argv[2]==="--solve-compact"){if(q.rows!==undefined)throw Error("compact path extracts its own source rows");console.log(JSON.stringify(K.compactSolve(q.n,q.F,q.cap)))}
    else if(process.argv[2]==="--solve-geometry"){if(q.rows!==undefined)throw Error("geometry extracts original rows");console.log(JSON.stringify(K.geometricSolve(q.n,q.F,q.cap,q.maxDegree??2,q.momentMode??'raw')))}
    else if(process.argv[2]==="--support-envelope")console.log(JSON.stringify(K.enclosureSolve(q.n,q.F,q.cap,q.maxDegree??2,q.momentMode??'dual-indexed',true,q.anchor===undefined?null:BigInt(q.anchor))));
