@@ -261,6 +261,32 @@ def compare(case):
                 source_covariance=source["covariance"],source_ids=source["sources"],
                 decision="INDETERMINATE",physical_admission=False)
 
+def family(scenarios):
+    # Finite, shared uncertainty ensemble only. Do not maximize each
+    # candidate over a different forcing or pick a different load per scenario.
+    if not scenarios: raise ValueError("empty scenario family")
+    names=set(scenarios[0]["candidates"])
+    if not names: raise ValueError("empty candidate family")
+    by_name={k:[] for k in sorted(names)}
+    for scene in scenarios:
+        if set(scene["candidates"])!=names: raise ValueError("incomplete candidate cross product")
+        if not scene.get("scenario_id"): raise ValueError("missing scenario identity")
+        common=scene["common"]
+        for k in by_name:
+            result=compare(dict(common,candidate=scene["candidates"][k]))
+            by_name[k].append(dict(scenario_id=scene["scenario_id"],result=result))
+    if len(set(s["scenario_id"] for s in scenarios))!=len(scenarios):
+        raise ValueError("duplicate scenario")
+    score={}
+    for k,results in by_name.items():
+        absolute=[r["result"]["candidate"]["net_diagnostic_J"] for r in results]
+        incremental=[r["result"]["incremental_diagnostic_J"] for r in results]
+        score[k]=dict(worst_absolute_J=min(absolute),worst_incremental_J=min(incremental),
+                      best_incremental_J=max(incremental),score_J=min(min(absolute),min(incremental)))
+    return dict(scores=score,diagnostic_choice=max(score,key=lambda k:score[k]["score_J"]),
+                results=by_name,decision="INDETERMINATE",
+                exhaustive_physical_coverage=False)
+
 def selftest():
     rng=np.random.default_rng(369); checks=0
     for _ in range(64):
@@ -280,6 +306,47 @@ def selftest():
     s=aligned([[0,2],[2,4]],[dict(start=0,end=1,vector=[1,2],source_id="a"),dict(start=1,end=4,vector=[3,4],source_id="b")],np.eye(2))
     assert np.allclose(s["force"],[[2,3],[3,4]]) and np.allclose(s["covariance"],np.ones((2,2))*.25); checks+=1
     assert regional([dict(cell_id="x",start=0,end=2,volume_m3=3,lower_W_m3=4,upper_W_m3=None)])["lower_J"]==24; checks+=1
+    # Whole cycle fixture: real donor loaded_step, not a scalar proxy.
+    q=1.602176634e-19
+    species=[[1e11,-q,9.109e-31,1000.],[1e11,q,16*1.66053906660e-27,20.]]
+    arm=dict(cells=[dict(cell_id="a",B_T=[0,0,5e-5],neutral_m_s=[0,0,0],
+                        species=species,electric_trace=np.eye(3),volume_m3=1.,
+                        permittivity_F_m=1.)],
+             W=np.eye(1),C=np.zeros((1,3)),D=np.zeros((1,1)),G=np.zeros((3,1)),
+             B=np.array([[1.],[0.],[0.]]),T=np.zeros((1,1)),L=np.eye(1),K=np.eye(1),
+             e=np.zeros(3),b=np.zeros(1),z=np.zeros(1),useful_fraction=.8,
+             external_cost_J=dict(pump=0,maintenance=0,restoration=0,other=0))
+    t=cycle(arm,np.array([[1.,0,0],[1.,0,0]]),np.array([.1,.1]))
+    assert abs(t["residual"])<1e-9 and t["receiver"]>0; checks+=1
+    assert np.isclose(t["net_diagnostic_J"],.8*t["receiver"]); checks+=1
+    # Real conditional W1-W8 and max-min cross product, synthetic source only.
+    site=[69.58,19.23,100.]
+    x=ecef(*site)+100000*enu(*site[:2])[:,2]
+    row=dict(original_row=1,azm=0,elm=90,range=100,gdalt=geodetic(x)[2]/1000,
+             ut1_unix=0,ut2_unix=.2,ne=1e11,dne=1e6,pm=0,dpm=.01,
+             **{"po+":1,"dpo+":.01},co=20,dco=1,vo=0,dvo=1)
+    model=dict(original_row=1,provenance="synthetic",convention_receipt="synthetic",
+               convention="monostatic_geodetic_slant_range",alt_tolerance_m=.01,
+               ecef_m=x,position_tolerance_m=.01,utc_support=[0,.2],
+               B_ned_nT=[0,0,-50000],wind_enu_m_s=[0,0,0],species=species,
+               radar_effective_collision_s=20,collision_operator_receipt="synthetic",
+               quality_receipt="synthetic",los_species_weights=[0,1],los_sign=1,
+               whitened_radius=1)
+    base=dict(arm,cells=[dict(arm["cells"][0],original_row=1,support_receipt="synthetic")])
+    candidate=dict(arm,counterfactual_receipt="synthetic")
+    case=dict(radar_rows=[row],model_rows=[model],site_deg_m=site,
+              radar_source_sha256="synthetic",boundary_receipt="synthetic",
+              quadrature=[dict(original_row=1,cell_id="a",start=0,end=.2,volume_m3=1,
+                               support_receipt="synthetic")],
+              baseline=base,windows=[[0,.1],[.1,.2]],
+              samples=[dict(start=0,end=.2,vector=[1,0,0],source_id="synthetic")],
+              boundary_trace=np.eye(3))
+    result=compare(dict(case,candidate=candidate))
+    assert result["decision"]=="INDETERMINATE" and result["regional_heating"]["upper_J"] is None; checks+=1
+    costly=dict(candidate,external_cost_J=dict(pump=1,maintenance=0,restoration=0,other=0))
+    result=family([dict(scenario_id="one",common=case,candidates={"a":candidate,"b":costly}),
+                   dict(scenario_id="two",common=case,candidates={"a":candidate,"b":costly})])
+    assert result["diagnostic_choice"]=="a" and not result["exhaustive_physical_coverage"]; checks+=1
     print(f"{checks}/{checks} synthetic whole-cut geometry controls PASS")
 
 def main():
@@ -294,8 +361,10 @@ def main():
     case=json.loads(args.case.read_text())
     if args.radar is not None:
         raw=radar_rows(args.radar)
-        case.update(radar_rows=raw["rows"],radar_source_sha256=RADAR_SHA)
-    result=compare(case)
+        targets=[s["common"] for s in case["scenarios"]] if "scenarios" in case else [case]
+        for target in targets:
+            target.update(radar_rows=raw["rows"],radar_source_sha256=RADAR_SHA)
+    result=family(case["scenarios"]) if "scenarios" in case else compare(case)
     result["raw_radar_replayed"]=args.radar is not None
     args.out.write_text(json.dumps(result,default=lambda x:x.tolist(),allow_nan=False))
 if __name__=="__main__": main()
