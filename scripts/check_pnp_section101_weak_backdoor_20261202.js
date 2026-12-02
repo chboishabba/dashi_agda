@@ -1,7 +1,7 @@
 // Section101: bounded weak 2-CNF backdoor, original-clause branching and Section76 implication graph.
 function kernel(M){
  const ck=(x,m)=>{if(!x)throw Error(m||"backdoor")},seq=n=>Array.from({length:n},(_,i)=>i);
- function solve(n,F,r,B,preflight=false){
+ function solve(n,F,r,B,preflight=false,factor=false){
   ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(r)&&r>=0&&F.every(c=>Array.isArray(c)&&c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n)));
   let stats={nodes:0,branches:0,units:0,twoSAT:0,edgeVisits:0,maxDepth:0};
   const cost=1+n+F.reduce((s,c)=>s+1+c.length,0);
@@ -17,9 +17,15 @@ function kernel(M){
    let x=0n;for(let i=0;i<n;i++){B.pay();if(C[2*i]===C[2*i+1])return null;let b=Number(C[2*i+1]>C[2*i]);if(A[i]!==-1)ck(A[i]===b,"pin");if(b)x|=1n<<BigInt(i)}
    ck(M.valid(F,x),"SCC");return x
   }
+  function components(F,skip=0){let D=new Map();function root(i){if(!D.has(i))D.set(i,i);while(D.get(i)!==i){B.pay();i=D.get(i)}return i}
+   for(let c of F){let I=c.map(Math.abs).filter(i=>i!==skip);B.pay(1+c.length);if(I.length){let a=root(I[0]);for(let i of I)D.set(root(i),a)}}
+   let S=new Map();for(let c of F){let i=c.find(l=>Math.abs(l)!==skip);if(i===undefined)continue;let j=root(Math.abs(i));if(!S.has(j))S.set(j,[]);S.get(j).push(c)}return [...S.values()]}
+  function articulation(F){let I=[...new Set(F.flatMap(c=>c.map(Math.abs)))],best=F.length,j=0;for(let i of I){let C=components(F,i),m=Math.max(0,...C.map(c=>c.length));if(C.length>1&&m<best){best=m;j=i}}return j}
   function walk(F,A,k,depth){B.pay();stats.nodes++;stats.maxDepth=Math.max(stats.maxDepth,depth);F=close(F,A);if(F===null)return null;let C=F.find(c=>c.length>2);
    if(!C){let x=two(F,A);return x===null?null:{x,depth}}
+   if(factor){let groups=components(F);if(groups.length>1){stats.splits=(stats.splits??0)+1;let x=A.reduce((s,v,i)=>s|(BigInt(v===1)<<BigInt(i)),0n),d=depth;for(let G of groups){let z=walk(G,A.slice(),k,depth);if(!z)return null;let mask=G.flat().reduce((s,l)=>s|(1n<<BigInt(Math.abs(l)-1)),0n);x=(x&~mask)|(z.x&mask);d=Math.max(d,z.depth)}B.pay(cost);ck(M.valid(F,x),'component merge');return {x,depth:d}}}
    if(!k)return null;
+   if(factor){let i=articulation(F);if(i){stats.articulations=(stats.articulations??0)+1;for(let v of [0,1]){stats.branches++;B.pay(1+n);let D=A.slice();D[i-1]=v;let z=walk(set(F,v?i:-i),D,k-1,depth+1);if(z)return z}}}
    let O=seq(n).map(()=>0);for(let c of F)if(c.length===3)for(let l of c){B.pay();O[Math.abs(l)-1]++}
    C=C.slice().sort((a,b)=>O[Math.abs(b)-1]-O[Math.abs(a)-1]);
    for(let l of C)for(let v of [Number(l>0),Number(l<0)]){stats.branches++;B.pay(1+n);let i=Math.abs(l)-1,D=A.slice();D[i]=v;let q=walk(set(F,v?i+1:-i-1),D,k-1,depth+1);if(q)return q}
