@@ -207,4 +207,25 @@ theorem full_lattice_add (x w : Z8) (hx : sourceMember x) (hw : sourceMember w) 
 #print axioms full_lattice_norm
 #print axioms full_lattice_map
 
+-- Cryptographic certificate comparison must transport the actual bound:
+-- targetNorm4 is FOUR times the Euclidean squared norm. No raw bound copy.
+theorem source_target_bound (x : Z8) (hx : sourceMember x) (beta : ℤ) :
+    sourceNorm x ≤ beta ↔ 3 * targetNorm4 (toTarget x) ≤ 8 * beta := by
+  rw [full_lattice_norm x hx]
+  omega
+
+def sourceBall (beta : ℤ) := {x : Z8 // sourceMember x ∧ sourceNorm x ≤ beta}
+def targetBall (beta : ℤ) := {y : Z8 // targetMember y ∧ 3 * targetNorm4 y ≤ 8 * beta}
+
+def boundedEquiv (beta : ℤ) : sourceBall beta ≃ targetBall beta where
+  toFun x := ⟨toTarget x.val, target_admitted x.val,
+    (source_target_bound x.val x.property.1 beta).mp x.property.2⟩
+  invFun y := ⟨toSource y.val, source_admitted y.val,
+    (source_target_bound (toSource y.val) (source_admitted y.val) beta).mpr
+      (by simpa only [target_roundtrip y.val y.property.1] using y.property.2)⟩
+  left_inv x := Subtype.ext (source_roundtrip x.val x.property.1)
+  right_inv y := Subtype.ext (target_roundtrip y.val y.property.1)
+
+#print axioms boundedEquiv
+
 end DASHI.TetracodeE8FullLattice
