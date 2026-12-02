@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import numpy as np
 from solar_earth_p0_material import material
+from solar_earth_p0_event_calibration import radar_rows, RADAR_SHA
 from solar_earth_p0_loaded_maxwell import loaded_step
 from solar_earth_p0_physical_assembly import assemble_cells
 
@@ -62,7 +63,8 @@ def calibrate(row,site,model):
     g=ray(site,row,model["convention"],model["alt_tolerance_m"])
     if not g["altitude_agrees"]: raise ValueError("altitude mismatch")
     target=finite(model["ecef_m"])
-    if target.shape!=(3,) or np.linalg.norm(target-g["ecef_m"])>model["position_tolerance_m"]:
+    tol=float(model["position_tolerance_m"])
+    if target.shape!=(3,) or not np.isfinite(tol) or tol<0 or np.linalg.norm(target-g["ecef_m"])>tol:
         raise ValueError("model position mismatch")
     if list(model["utc_support"])!=[row["ut1_unix"],row["ut2_unix"]]: raise ValueError("model time mismatch")
     lat,lon=g["geodetic_deg_m"][:2]; R=enu(lat,lon)
@@ -78,6 +80,20 @@ def calibrate(row,site,model):
     if not np.isfinite([ne,dne]).all() or ne<=0 or dne<0: raise ValueError("density")
     for mask in (sp[:,1]<0,sp[:,1]>0):
         if abs(sp[mask,0].sum()-ne)>dne: raise ValueError("density closure")
+    # Source-specific effective collision definition must be supplied, not guessed.
+    # Mass numbers identify the original composition bins, not a molecular split.
+    amu=1.66053906660e-27
+    ions=sp[:,1]>0; mass=sp[:,2]/amu
+    for key,mask in (("pm",ions&(mass>=27.5)&(mass<=32.5)),
+                     ("po+",ions&(mass>=15.5)&(mass<=16.5))):
+        observed,error=finite([row[key],row["d"+key]])
+        if error<0 or not 0<=observed<=1 or abs(sp[mask,0].sum()/ne-observed)>error:
+            raise ValueError("composition closure "+key)
+    co,dco=finite([row["co"],row["dco"]])
+    effective=float(model["radar_effective_collision_s"])
+    if dco<0 or co<=0 or not np.isfinite(effective) or effective<=0 or abs(effective-co)>dco or not model.get("collision_operator_receipt"):
+        raise ValueError("collision closure")
+    if not model.get("quality_receipt"): raise ValueError("quality admission unpaid")
     sigma,mu,*_=material(B,sp)
     weights=finite(model["los_species_weights"])
     if weights.shape!=(len(sp),) or np.any(weights<0) or not np.isclose(weights.sum(),1) or np.any(weights[sp[:,1]<0]!=0):
@@ -107,7 +123,8 @@ def heating_bounds(A,y,S,radius,rtol=1e-10):
     orth=max(0.,float(y@y-p@p))
     def dual(lam):
         return float(lam*(orth-radius**2)+np.sum(lam*p*p/(1+lam*s*s)))
-    scale=max(float(np.max(s*s)),1e-300)
+    scale=float(np.max(s*s))
+    if scale<1e-200: raise ValueError("zero or unresolved observation operator")
     grid=np.r_[0.,np.logspace(-12,12,97)/scale]
     lo=max(0.,max(dual(l) for l in grid))
     x=Vh[:rank].T@(p[:rank]/s[:rank])
@@ -172,13 +189,14 @@ def cycle(arm,F,dt):
     Me,He,Je,wind=assemble_cells(arm["cells"],n)
     W,C,D,G,B,T,L,K=map(lambda k:finite(arm[k]),("W","C","D","G","B","T","L","K"))
     e,b,z=map(lambda k:finite(arm[k]),("e","b","z"))
-    q=G.T@Me@e; start=np.r_[e,b,z]; total=dict(natural=0.,wind=0.,loss=0.,receiver=0.,storage=0.)
+    q=G.T@Me@e; start=np.r_[e,b,z]; total=dict(natural=0.,wind=0.,wind_charge=0.,loss=0.,receiver=0.,storage=0.)
     eta=float(arm["useful_fraction"])
     if not np.isfinite(eta) or not 0<=eta<=1: raise ValueError("useful fraction")
     for force,h in zip(F,dt):
         r=loaded_step(Me,He,Je,W,C,D,G,e,b,q,z,B,T,L,K,force+wind,h)
         em=(e+r["e"])/2
         total["natural"]+=float(h*em@force); total["wind"]+=float(h*em@wind)
+        total["wind_charge"]+=max(0.,float(h*em@wind))
         total["loss"]+=float(r["environmental_loss"])
         total["receiver"]+=float(r["receiver_dissipation"])
         total["storage"]+=float(r["storage_change"])
@@ -192,17 +210,54 @@ def cycle(arm,F,dt):
     # Not a restored cycle certificate: full material and neutral state absent.
     total["residual"]=total["natural"]+total["wind"]-total["loss"]-total["receiver"]-total["storage"]
     total["state_return_norm"]=float(np.linalg.norm(np.r_[e,b,z]-start))
-    total["net_diagnostic_J"]=eta*total["receiver"]-float(c.sum())-max(0.,total["wind"])
+    total["net_diagnostic_J"]=eta*total["receiver"]-float(c.sum())-total["wind_charge"]
     total["receiver_ceiling_J"]=total["receiver"]
     total["physical_admission"]=False
     return total
 
+def event_calibration(case):
+    # Join source identity to every calibrated observation; no arbitrary
+    # per-cell interpolation or coverage promotion.
+    rows={r["original_row"]:r for r in case["radar_rows"]}
+    if len(rows)!=len(case["radar_rows"]): raise ValueError("duplicate original row")
+    cal={}
+    for m in case["model_rows"]:
+        k=m["original_row"]
+        if k in cal or k not in rows: raise ValueError("model join")
+        cal[k]=calibrate(rows[k],case["site_deg_m"],m)
+    quad=[]
+    for c in case["quadrature"]:
+        k=c["original_row"]; row=rows[k]; h=cal[k]["heating"]
+        if c["start"]<row["ut1_unix"] or c["end"]>row["ut2_unix"] or not c.get("support_receipt"):
+            raise ValueError("quadrature outside observation or missing support")
+        quad.append(dict(c,lower_W_m3=h["lower_W_m3"],upper_W_m3=h["upper_W_m3"]))
+    return cal,regional(quad)
+
 def compare(case):
+    if not case.get("radar_source_sha256") or not case.get("boundary_receipt"):
+        raise ValueError("source provenance")
+    cal,region=event_calibration(case)
+    # Baseline operator must pull back the calibrated species and wind, rather
+    # than accept a disconnected arbitrary conductivity. Frozen support is
+    # an explicit model assumption. Candidate is counterfactual only.
+    baseline=dict(case["baseline"])
+    cells=[]
+    for c in baseline["cells"]:
+        g=cal[c["original_row"]]
+        if not c.get("support_receipt"): raise ValueError("unpaid cell trace")
+        cells.append(dict(c,B_T=g["B_T"],neutral_m_s=g["wind_ecef_m_s"],species=g["species"]))
+    baseline["cells"]=cells
+    if not case["candidate"].get("counterfactual_receipt"): raise ValueError("unpaid candidate model")
+    windows=finite(case["windows"])
+    if len(windows)>1 and not np.array_equal(windows[1:,0],windows[:-1,1]):
+        raise ValueError("dynamic window gap")
     source=aligned(case["windows"],case["samples"],case["boundary_trace"])
     dt=np.diff(finite(case["windows"]),axis=1).ravel()
-    base,candidate=[cycle(case[k],source["force"],dt) for k in ("baseline","candidate")]
+    base=cycle(baseline,source["force"],dt)
+    candidate=cycle(case["candidate"],source["force"],dt)
     return dict(baseline=base,candidate=candidate,
                 incremental_diagnostic_J=candidate["net_diagnostic_J"]-base["net_diagnostic_J"],
+                calibrated_rows=cal,regional_heating=region,
                 source_covariance=source["covariance"],source_ids=source["sources"],
                 decision="INDETERMINATE",physical_admission=False)
 
@@ -232,9 +287,15 @@ def main():
     p.add_argument("--selftest",action="store_true")
     p.add_argument("--case",type=Path)
     p.add_argument("--out",type=Path)
+    p.add_argument("--radar",type=Path,help="authenticated original radar binary")
     args=p.parse_args()
     if args.selftest: selftest(); return
     if args.case is None or args.out is None: p.error("case and output required")
-    result=compare(json.loads(args.case.read_text()))
+    case=json.loads(args.case.read_text())
+    if args.radar is not None:
+        raw=radar_rows(args.radar)
+        case.update(radar_rows=raw["rows"],radar_source_sha256=RADAR_SHA)
+    result=compare(case)
+    result["raw_radar_replayed"]=args.radar is not None
     args.out.write_text(json.dumps(result,default=lambda x:x.tolist(),allow_nan=False))
 if __name__=="__main__": main()
