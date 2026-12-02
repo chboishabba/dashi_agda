@@ -1,4 +1,8 @@
 
+## Live Section97 — spatial sweep hitting and intrinsic signed contraction (2026-12-02)
+
+[Section97 mathematical derivation, visual proof, source and endpoint ledger](PNPSection97SpatialSweepHitting20261202.md). Fixed read/write full sweeps give Boolean interval products and local hashing hit at soft-O(1+k log q) circuit size. Arbitrary schedule and required small-threshold regime open. Gated intrinsic signed arm improves small matched work but no new resistant witness; strict per-split plateau retained. All thirteen universal contracts OPEN.
+
 ## Live Section96 — introspective endpoint attack (2026-12-02)
 
 [One-sided polynomial hitting and actual signed plateau](PNPSection96IntrospectivePolynomialEndpoint20261202.md). Source-owned low-degree feature span, original tape replay, formal Agda/Lean minimum-term receivers, strict single-split gain refuted on an exactly admitted-path positive prefix; bounded batch open. All thirteen universal contracts OPEN.

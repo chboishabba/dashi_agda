@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" role="img" aria-labelledby="title desc">
+<title id="title">Turn time-ordered tape sweeps into spatial boundary states</title><desc id="desc">Three alternating sweeps read and overwrite four cells. At each vertical cut retain one state per sweep. A cell accepts a pair of adjacent boundary tuples only when all its updates agree. Joining cells gives the unique interval execution for fixed incoming states.</desc>
+<rect width="1000" height="480" fill="white"/><g font-family="sans-serif" fill="#18334a">
+<text x="24" y="35" font-size="24" font-weight="bold">Tape sweeps: from chronological updates to spatial joins</text><text x="24" y="63" font-size="15">Each pass can overwrite the cell for the next pass. The complete input need not fit in finite control.</text>
+<g fill="#e6eef5" stroke="#46657e"><rect x="192" y="92" width="150" height="225" rx="6"/><rect x="347" y="92" width="150" height="225" rx="6"/><rect x="502" y="92" width="150" height="225" rx="6"/><rect x="657" y="92" width="150" height="225" rx="6"/></g>
+<g font-size="15" text-anchor="middle"><text x="267" y="115">Cell 0</text><text x="422" y="115">Cell 1</text><text x="577" y="115">Cell 2</text><text x="732" y="115">Cell 3</text></g>
+<g font-size="15"><text x="24" y="153">Pass 1: right to left</text><text x="24" y="222">Pass 2: left to right</text><text x="24" y="291">Pass 3: right to left</text></g>
+<g stroke="#315b7b" stroke-width="3" fill="none"><path d="M797 148H202l10 -7m-10 7l10 7"/><path d="M202 217H797l-10 -7m10 7l-10 7"/><path d="M797 286H202l10 -7m-10 7l10 7"/></g>
+<g stroke="#a05a16" stroke-width="3" stroke-dasharray="5 4"><path d="M499 125v180"/><path d="M654 125v180"/></g>
+<g fill="#fff" stroke="#a05a16"><circle cx="499" cy="148" r="8"/><circle cx="499" cy="217" r="8"/><circle cx="499" cy="286" r="8"/><circle cx="654" cy="148" r="8"/><circle cx="654" cy="217" r="8"/><circle cx="654" cy="286" r="8"/></g>
+<text x="410" y="340" font-size="14">Left tuple L</text><text x="650" y="340" font-size="14">Right tuple R</text>
+<text x="24" y="379" font-size="18" font-weight="bold">Local relation</text><text x="24" y="404" font-size="15">A cell relates L to R if all three deterministic updates agree with the same cell history.</text><text x="24" y="432" font-size="15">For an interval and fixed incoming states, all passes are uniquely determined. Its matrix entry is 0 or 1.</text><text x="24" y="459" font-size="14">Scope: fixed complete sweeps. Arbitrary turns, input-dependent schedules and general tape machines are not covered.</text>
+</g></svg>
