@@ -1,0 +1,588 @@
+{
+  "fixtures": 49,
+  "original": 1896,
+  "rankChecks": 196,
+  "zeroChecks": 942,
+  "replays": 82,
+  "refusals": 114,
+  "controls": [
+    {
+      "name": "quadratic full affine hull",
+      "N": 4,
+      "T": 2,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 5,
+          "dimension": 5,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "WITNESS",
+          "rank": 10,
+          "dimension": 11,
+          "word": "3",
+          "degree": 2,
+          "terms": [
+            "3"
+          ]
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 12,
+          "dimension": 15,
+          "word": "3",
+          "degree": 2,
+          "terms": [
+            "3"
+          ]
+        }
+      ],
+      "graph": 5
+    },
+    {
+      "name": "quadratic full affine hull",
+      "N": 6,
+      "T": 2,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 7,
+          "dimension": 7,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "WITNESS",
+          "rank": 21,
+          "dimension": 22,
+          "word": "3",
+          "degree": 2,
+          "terms": [
+            "3"
+          ]
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 37,
+          "dimension": 42,
+          "word": "3",
+          "degree": 2,
+          "terms": [
+            "3"
+          ]
+        }
+      ],
+      "graph": 5
+    },
+    {
+      "name": "quadratic full affine hull",
+      "N": 8,
+      "T": 2,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 9,
+          "dimension": 9,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "WITNESS",
+          "rank": 36,
+          "dimension": 37,
+          "word": "3",
+          "degree": 2,
+          "terms": [
+            "3"
+          ]
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 86,
+          "dimension": 93,
+          "word": "3",
+          "degree": 2,
+          "terms": [
+            "3"
+          ]
+        }
+      ],
+      "graph": 5
+    },
+    {
+      "name": "low-complexity reject without degree-three annihilator",
+      "N": 4,
+      "T": 4,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 5,
+          "dimension": 5,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "UNKNOWN",
+          "rank": 11,
+          "dimension": 11,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 3,
+          "status": "UNKNOWN",
+          "rank": 15,
+          "dimension": 15,
+          "word": null,
+          "degree": null,
+          "terms": null
+        }
+      ],
+      "graph": 9
+    },
+    {
+      "name": "low-complexity reject without degree-three annihilator",
+      "N": 6,
+      "T": 6,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 7,
+          "dimension": 7,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "UNKNOWN",
+          "rank": 22,
+          "dimension": 22,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 3,
+          "status": "UNKNOWN",
+          "rank": 42,
+          "dimension": 42,
+          "word": null,
+          "degree": null,
+          "terms": null
+        }
+      ],
+      "graph": 13
+    },
+    {
+      "name": "low-complexity reject without degree-three annihilator",
+      "N": 8,
+      "T": 8,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 9,
+          "dimension": 9,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "UNKNOWN",
+          "rank": 37,
+          "dimension": 37,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 3,
+          "status": "UNKNOWN",
+          "rank": 93,
+          "dimension": 93,
+          "word": null,
+          "degree": null,
+          "terms": null
+        }
+      ],
+      "graph": 17
+    },
+    {
+      "name": "early-stop cubic",
+      "N": 4,
+      "T": 3,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 5,
+          "dimension": 5,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "UNKNOWN",
+          "rank": 11,
+          "dimension": 11,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 14,
+          "dimension": 15,
+          "word": "7",
+          "degree": 3,
+          "terms": [
+            "7"
+          ]
+        }
+      ],
+      "graph": 7
+    },
+    {
+      "name": "early-stop cubic",
+      "N": 6,
+      "T": 3,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 7,
+          "dimension": 7,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "UNKNOWN",
+          "rank": 22,
+          "dimension": 22,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 41,
+          "dimension": 42,
+          "word": "7",
+          "degree": 3,
+          "terms": [
+            "7"
+          ]
+        }
+      ],
+      "graph": 7
+    },
+    {
+      "name": "early-stop cubic",
+      "N": 8,
+      "T": 3,
+      "rows": [
+        {
+          "d": 0,
+          "status": "UNKNOWN",
+          "rank": 1,
+          "dimension": 1,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 1,
+          "status": "UNKNOWN",
+          "rank": 9,
+          "dimension": 9,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 2,
+          "status": "UNKNOWN",
+          "rank": 37,
+          "dimension": 37,
+          "word": null,
+          "degree": null,
+          "terms": null
+        },
+        {
+          "d": 3,
+          "status": "WITNESS",
+          "rank": 92,
+          "dimension": 93,
+          "word": "7",
+          "degree": 3,
+          "terms": [
+            "7"
+          ]
+        }
+      ],
+      "graph": 7
+    }
+  ],
+  "plateau": {
+    "F": [
+      [
+        1,
+        5,
+        -7
+      ],
+      [
+        -3,
+        -6,
+        2
+      ],
+      [
+        2,
+        -7,
+        5
+      ],
+      [
+        6,
+        2,
+        5
+      ],
+      [
+        7,
+        -1,
+        6
+      ],
+      [
+        3,
+        -6,
+        -4
+      ],
+      [
+        -2,
+        -3,
+        5
+      ],
+      [
+        2,
+        -4,
+        3
+      ],
+      [
+        5,
+        4,
+        3
+      ],
+      [
+        7,
+        -4,
+        6
+      ],
+      [
+        -6,
+        4,
+        -1
+      ],
+      [
+        5,
+        -6,
+        -7
+      ],
+      [
+        3,
+        5,
+        -4
+      ],
+      [
+        5,
+        -3,
+        2
+      ],
+      [
+        4,
+        -3,
+        1
+      ],
+      [
+        -5,
+        1,
+        -3
+      ],
+      [
+        -1,
+        7,
+        3
+      ],
+      [
+        4,
+        7,
+        -6
+      ]
+    ],
+    "n": 7,
+    "k": 4,
+    "p": [
+      2,
+      1,
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      2,
+      0
+    ],
+    "b": [],
+    "models": 16,
+    "potentialNumerator": 10,
+    "potentialDenominator": 81,
+    "contrast": [
+      "-4",
+      "-1",
+      "5"
+    ],
+    "contrastDenominator": "27",
+    "profile": [
+      {
+        "cap": 0,
+        "width": "6888",
+        "choose": [],
+        "splits": 0,
+        "work": 11810
+      },
+      {
+        "cap": 1,
+        "width": "6888",
+        "choose": [],
+        "splits": 1,
+        "work": 14045
+      },
+      {
+        "cap": 2,
+        "width": "5670",
+        "choose": [],
+        "splits": 2,
+        "work": 15149
+      },
+      {
+        "cap": 4,
+        "width": "3120",
+        "choose": [],
+        "splits": 4,
+        "work": 17738
+      },
+      {
+        "cap": 8,
+        "width": "1236",
+        "choose": [],
+        "splits": 8,
+        "work": 22948
+      },
+      {
+        "cap": 16,
+        "width": "0",
+        "choose": [
+          2
+        ],
+        "splits": 15,
+        "work": 28788
+      }
+    ]
+  }
+}
