@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
+#include <chrono>
 #include <limits>
 #include <fstream>
 #include <iomanip>
@@ -138,9 +139,10 @@ int main(int argc,char** argv){try{
   require(argc-i>=4,"session request arity");const char* rp=argv[i++];const char* tp=argv[i++];
   auto count=checkedIndex(argv[i++],10000);require(count&&count<=static_cast<unsigned>(argc-i),"session depth count");
   std::vector<std::string> ds(argv+i,argv+i+count);i+=count;cache.reset();
-  auto result=replay(rp,tp,ds,&cache);
+  auto started=std::chrono::steady_clock::now();auto result=replay(rp,tp,ds,&cache);
+  double seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count();
   std::cout<<"{\"index\":"<<index++<<",\"result\":"<<result<<",\"computed\":"<<cache.computed<<",\"reused\":"<<cache.reused
-   <<",\"hits\":"<<cache.hits<<",\"mismatches\":"<<cache.mismatches<<",\"retained\":"<<cache.retained<<",\"peak\":"<<cache.peak<<"}\n";
+   <<",\"hits\":"<<cache.hits<<",\"mismatches\":"<<cache.mismatches<<",\"retained\":"<<cache.retained<<",\"peak\":"<<cache.peak<<",\"seconds\":"<<std::setprecision(17)<<seconds<<"}\n";
  }
  require(index>0,"empty session");return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

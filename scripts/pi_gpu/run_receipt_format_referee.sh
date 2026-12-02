@@ -22,3 +22,5 @@ timeout 90s python3 check_pi_gpu_replay_admission.py "$work"
 timeout 90s "${CXX:-g++}" -O3 -std=c++17 -Wall -Wextra -Werror ../paper9_native_replay.cpp -lgmpxx -lgmp -lcrypto -o "$work/replay"
 timeout 90s python3 ../check_paper9_native_replay.py "$work/replay" --reference --fixtures "$work" --reps 3
 timeout 90s python3 check_pi_gpu_replay_admission.py "$work" "$work/replay"
+
+timeout 90s python3 ../check_paper9_native_replay_session.py "$work/replay"

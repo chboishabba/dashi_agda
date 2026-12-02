@@ -16,6 +16,8 @@ export PAPER9_GPU_MAX_CUTOFF=2048
 export PAPER9_GPU_MAX_WORDS=4096
 engine=${PAPER9_GPU_REPLAY_ENGINE:-python}
 [[ "$engine" == python || "$engine" == native ]] || exit 2
+replay_cache=${PAPER9_GPU_REPLAY_CACHE_BYTES:-}
+if [[ -n "$replay_cache" ]]; then [[ "$engine" == native && "$replay_cache" =~ ^(0|[1-9][0-9]{0,9})$ ]] && ((replay_cache<=1073741824)) || exit 2; fi
 # Independent GPU checkpoint campaign is explicit; ordinary campaign remains unchanged.
 shaders=(valuation_join_u32 limb_partial_u32 limb_reduce_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32 limb_refusal_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32)
 for shader in "${shaders[@]}"; do
@@ -31,18 +33,18 @@ fi
 # Separate checkpointed jobs: saved summaries always reopen and replay
 # the immutable proof members before skipping a job.
 fingerprint=$( (
- printf '%s\n' "gpu-forest-v3 cutoff=2048 words=4096 device=$PAPER9_GPU_DEVICE engine=$engine" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}"
+ printf '%s\n' "gpu-forest-v4 cutoff=2048 words=4096 device=$PAPER9_GPU_DEVICE engine=$engine replay_cache=$replay_cache" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}"
  cat /proc/sys/kernel/random/boot_id
- sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py ../paper9_native_replay.cpp run_gpu_forest_referee.sh | awk '{print $1}'
+ sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py ../paper9_native_replay.cpp ../paper9_native_replay_cache.hpp run_gpu_forest_referee.sh | awk '{print $1}'
  if [[ "$engine" == native ]]; then sha256sum "$work/replay" | awk '{print $1}'; fi
  ) | sha256sum | cut -d' ' -f1)
 checkpoint="${root}.forest-campaign/$fingerprint"
 mkdir -p -- "$checkpoint"
-python3 - "$root" "$checkpoint" "$work" "$engine" <<'PY'
+python3 - "$root" "$checkpoint" "$work" "$engine" "$replay_cache" <<'PY'
 import json,pathlib,sys,time,os,subprocess,signal
 sys.path.insert(0,"..")
 import paper9_gmp_proof_bundle as B
-root,checkpoint,work=map(pathlib.Path,sys.argv[1:4]); engine=sys.argv[4]
+root,checkpoint,work=map(pathlib.Path,sys.argv[1:4]); engine=sys.argv[4]; replay_cache=int(sys.argv[5]) if sys.argv[5] else None
 replay_args=["--native-replay",str(work/"replay")] if engine=="native" else []
 def invoke(args):
     proc=subprocess.Popen([sys.executable,"../paper9_gmp_proof_bundle.py",*args,*replay_args],
@@ -66,14 +68,19 @@ for mode,d,b in jobs:
         items=[row] if d is not None else row["occurrences"]
         want=[d] if d is not None else depths
         assert len(items)==len(want)
-        if d is None: assert row["depths"]==depths and row["budget"]==b
+        if d is None:
+            assert row["depths"]==depths and row["budget"]==b
+            if replay_cache is not None: assert row["replay_session"]["cache_bytes"]==replay_cache
+            else: assert row.get("replay_session") is None
         for item,x in zip(items,want):
             assert invoke(["--verify",str(root/item["bundle"])])==item["manifest"]
             assert item.get("replay_engine","python")==engine
             assert item["manifest"]["mode"]==mode and item["manifest"]["depths"]==[x]
     else:
         args=["--binary",str(work/("gmp" if d is not None else "gpu")),"--root",str(root),"--mode",mode,"--timeout","80","--depths",*map(str,[d] if d is not None else depths)]
-        if d is None: args+=["--session-budget",str(b)]
+        if d is None:
+            args+=["--session-budget",str(b)]
+            if replay_cache is not None: args+=["--native-replay-cache-bytes",str(replay_cache)]
         row=invoke(args)
         temp=path.with_suffix(".tmp");temp.write_bytes(B.canonical(row));B.fsync_file(temp);os.replace(temp,path);B.sync_dir(checkpoint)
     results[tag]=row;done+=1
@@ -90,6 +97,9 @@ for mode in ("gpu_ntt_forest","gpu_schoolbook_forest","gpu_ntt_forest_replay","g
     repeat=warm["occurrences"][2]["cache"]
     assert int(repeat["upper_joins"])==0 and int(repeat["valuation_submissions"])==0 and int(repeat["reused_merges"])>0
     assert sum(int(x["cache"]["upper_joins"]) for x in warm["occurrences"])>0
+    if replay_cache is not None:
+        for label,run in (("cold_producer",cold),("warm_producer",warm)):
+            print("GPU_FOREST_VERIFIER",json.dumps(dict(mode=mode,arm=label,**run["replay_session"],reused=sum(o["replay_cache"]["reused"] for o in run["occurrences"]))),flush=True)
     print(f"GPU_FOREST_MATCH engine={engine} mode={mode} requests={len(depths)} cold_s={cold['produce_seconds']} warm_s={warm['produce_seconds']}",flush=True)
 PY
 

@@ -10,6 +10,7 @@ import re
 import signal
 import stat
 import hashlib
+import math
 import json
 import os
 from pathlib import Path
@@ -69,8 +70,10 @@ def replay_members(folder,depths,native_replay=None):
     # Nonzero status, unsupported format or timeout is a hard refusal.
     proc=run_producer([str(Path(native_replay).resolve()),str(folder/"receipt"),
                        str(folder/"trace"),*map(str,depths)],80)
-    doc=json.loads(proc.stdout)
-    if set(doc)!={"digits","n","bits","sha256","prefixes"} or any(type(doc[k]) is not int for k in ("digits","n","bits")):
+    return validate_native_result(json.loads(proc.stdout),depths)
+
+def validate_native_result(doc,depths):
+    if not isinstance(doc,dict) or set(doc)!={"digits","n","bits","sha256","prefixes"} or any(type(doc[k]) is not int for k in ("digits","n","bits")):
         raise ValueError("native replay schema")
     if doc["digits"]!=max(depths) or doc["n"]<=0 or doc["bits"]<=0 or not isinstance(doc["sha256"],str) or re.fullmatch(r"[0-9a-f]{64}",doc["sha256"]) is None:
         raise ValueError("native replay identity")
@@ -151,21 +154,66 @@ def run_producer(args, timeout):
 def parse_records(stdout,tag):
     return [dict(x.split("=",1) for x in l.split()[1:]) for l in stdout.splitlines() if l.startswith(tag+" ")]
 
-def prepare(stage,depths,mode,cert,native_replay=None):
+def prepare(stage,depths,mode,cert,native_replay=None,prechecked=None):
     """Replay exactly once, and bind private candidate bytes before publication."""
     t=monotonic()
-    doc,rows=replay_members(stage,depths,native_replay)
+    if prechecked is None:
+        doc,rows=replay_members(stage,depths,native_replay)
+        prior_seconds=0.0; cache=None; bound=None
+    else:
+        doc,rows,prior_seconds,cache,bound=prechecked
     if doc["digits"]!=max(depths) or cert.get("sha")!=doc["sha256"] or int(cert["digits"])!=doc["digits"] or int(cert["cutoff"])!=doc["n"] or int(cert["bits"])!=doc["bits"]:
         raise ValueError("producer certificate identity")
     (stage/"prefixes.json").write_bytes(canonical(rows))
-    replay_seconds=monotonic()-t
+    replay_seconds=prior_seconds+monotonic()-t
     manifest=dict(schema="paper9-proof-bundle-v1",mode=mode,depths=depths,
         output_sha=doc["sha256"],kernel_checked=False,
         files={n:digest(stage/n) for n in ("receipt","trace","prefixes.json")})
+    if bound is not None and any(manifest["files"][k]!=v for k,v in bound.items()):
+        raise ValueError("session source bytes changed after replay")
     raw=canonical(manifest)
     (stage/"manifest.json").write_bytes(raw)
     key=hashlib.sha256(raw).hexdigest()
-    return dict(bundle=key,manifest=manifest,replay_seconds=replay_seconds,replay_engine="native" if native_replay is not None else "python")
+    result=dict(bundle=key,manifest=manifest,replay_seconds=replay_seconds,replay_engine="native" if native_replay is not None else "python")
+    if cache is not None: result["replay_cache"]=cache
+    return result
+
+def prepare_many(items,native_replay=None,cache_bytes=None):
+    """Authenticate all staged occurrences before publication. The cache is
+    independent process-local replay state, never a producer checkpoint."""
+    if cache_bytes is None:
+        return [prepare(*item,native_replay) for item in items],None
+    if native_replay is None or type(cache_bytes) is not int or not 0<=cache_bytes<=1<<30 or not items:
+        raise ValueError("native replay session configuration")
+    argv=[str(Path(native_replay).resolve()),"--session",str(cache_bytes)]
+    bounds=[]
+    for stage,depths,mode,cert in items:
+        for k in ("receipt","trace"): regular(stage/k)
+        bounds.append({k:digest(stage/k) for k in ("receipt","trace")})
+        argv.extend([str(stage/"receipt"),str(stage/"trace"),str(len(depths)),*map(str,depths)])
+    start=monotonic()
+    proc=run_producer(argv,80)
+    session_seconds=monotonic()-start
+    records=[json.loads(line) for line in proc.stdout.splitlines()]
+    if len(records)!=len(items): raise ValueError("native replay session occurrence count")
+    prepared=[];previous_peak=0
+    for i,(record,item,bound) in enumerate(zip(records,items,bounds)):
+        if not isinstance(record,dict) or set(record)!={"index","result","computed","reused","hits","mismatches","retained","peak","seconds"} or type(record["index"]) is not int or record["index"]!=i:
+            raise ValueError("native replay session schema")
+        stage,depths,mode,cert=item
+        doc,rows=validate_native_result(record["result"],depths)
+        cache={k:record[k] for k in ("computed","reused","hits","mismatches","retained","peak")}
+        if any(type(v) is not int or v<0 for v in cache.values()) or cache["computed"]+cache["reused"]!=doc["n"]-1 or cache["hits"]>cache["reused"] or not 0<=cache["retained"]<=cache["peak"]<=cache_bytes or cache["peak"]<previous_peak:
+            raise ValueError("native replay session accounting")
+        if cache_bytes==0 and any(cache[k] for k in ("reused","hits","mismatches","retained","peak")):
+            raise ValueError("zero-retention replay reused state")
+        previous_peak=cache["peak"]
+        seconds=record["seconds"]
+        if type(seconds) not in (int,float) or not math.isfinite(seconds) or seconds<0:
+            raise ValueError("native replay session timing")
+        prepared.append(prepare(*item,native_replay,prechecked=(doc,rows,seconds,cache,bound)))
+    return prepared,dict(cache_bytes=cache_bytes,process_seconds=session_seconds,peak_payload=previous_peak)
+
 
 def publish_prepared(stage,root,prepared):
     key=prepared["bundle"]
@@ -193,7 +241,7 @@ def publish_prepared(stage,root,prepared):
 def seal(stage,root,depths,mode,cert,native_replay=None):
     return publish_prepared(stage,root,prepare(stage,depths,mode,cert,native_replay))
 
-def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay=None,checkpoint_in=None,checkpoint_out=None):
+def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay=None,checkpoint_in=None,checkpoint_out=None,replay_cache_bytes=None):
     """Reuse one device/forest process; original independent replay and sealing."""
     if mode not in GPU_FOREST_MODES or not depths or min(depths)<0 or not 0<=budget<=2**32-1:
         raise ValueError("GPU forest session configuration")
@@ -237,7 +285,7 @@ def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_rep
             expected.add(path.name);checkpoint_members[i]=path
         if {p.name for p in raw.iterdir()}!=expected:
             raise ValueError("GPU forest candidate occurrence set")
-        prepared=[]
+        items=[]
         for i,(d,cert,row) in enumerate(zip(depths,certs,summaries)):
             n=int(cert["cutoff"])
             if int(row["index"])!=i or int(row["digits"])!=d or int(row["cutoff"])!=n or int(row["budget"])!=budget:
@@ -252,10 +300,12 @@ def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_rep
             stage=work/f"stage-{i}";stage.mkdir()
             for ext in ("receipt","trace"):
                 source=raw/f"candidate-{i}.{ext}";regular(source);os.rename(source,stage/ext)
-            prepared.append((stage,prepare(stage,[d],mode,cert,native_replay),row))
+            items.append((stage,[d],mode,cert))
+        prepared,replay_session=prepare_many(items,native_replay,replay_cache_bytes)
         # No publication before all candidate members independently replay.
         occurrences=[]
-        for stage,checked,row in prepared:
+        for item,checked,row in zip(items,prepared,summaries):
+            stage=item[0]
             occurrences.append(dict(**publish_prepared(stage,root,checked),cache=row))
         snapshots=[]
         if resume:
@@ -266,17 +316,19 @@ def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_rep
                 snapshots.append(dict(index=i,path=str(target.resolve()),sha256=digest(target),bytes=target.stat().st_size))
             sync_dir(checkpoint_out.parent)
         return dict(schema="paper9-gpu-forest-session-v1",mode=mode,depths=depths,budget=budget,
-            occurrences=occurrences,checkpoints=snapshots,checkpoint_restore=restores,
+            occurrences=occurrences,checkpoints=snapshots,checkpoint_restore=restores,replay_session=replay_session,
             produce_seconds=produce_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr)
 
-def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None,checkpoint_out=None,native_replay=None):
+def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None,checkpoint_out=None,native_replay=None,replay_cache_bytes=None):
     """Run ordered separate requests, retaining native state only in process.
     Each candidate is independently reopened and published by seal().
     Repeated depths remain separate occurrences; no invented cache receipt.
     """
+    if replay_cache_bytes is not None and (native_replay is None or type(replay_cache_bytes) is not int or not 0<=replay_cache_bytes<=1<<30):
+        raise ValueError("native replay cache requires native verifier and bounded allowance")
     if mode in GPU_FOREST_MODES:
-        return produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay,checkpoint_in,checkpoint_out)
+        return produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay,checkpoint_in,checkpoint_out,replay_cache_bytes)
     if mode not in ("valuation4_dag_peeled","uncached_forest_peeled","stable_forest_peeled") or not depths or min(depths)<0 or budget<0:
         raise ValueError("session configuration")
     resume=checkpoint_out is not None
@@ -331,7 +383,7 @@ def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None
         # Validate every occurrence before publishing any. A later fsync or
         # publication failure can leave earlier valid bundles, never a
         # completed session claim; rerun can reuse their content addresses.
-        prepared=[]
+        items=[]
         for i,d in enumerate(depths):
             c=candidates[i]; tr=traces[i]; rr=repairs[i]; ca=caches[i]; pp=peeled[i]
             if int(c["index"])!=i or int(c["digits"])!=d or int(certs[i]["digits"])!=d or c["independent_replay"]!="pending" or tr["mode"]!=mode:
@@ -358,12 +410,12 @@ def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None
             regular(receipt);regular(trace)
             stage=work/f"prepared-{i}";stage.mkdir()
             os.rename(receipt,stage/"receipt");os.rename(trace,stage/"trace")
-            prepared.append((stage,prepare(stage,sorted(set([0,min(16,d),d])),mode,certs[i],native_replay)))
+            items.append((stage,sorted(set([0,min(16,d),d])),mode,certs[i]))
+        prepared,replay_session=prepare_many(items,native_replay,replay_cache_bytes)
         validation_seconds=monotonic()-start-produce_seconds
         results=[]
         for i,d in enumerate(depths):
-            stage,receipt=prepared[i]
-            result=publish_prepared(stage,root,receipt)
+            result=publish_prepared(items[i][0],root,prepared[i])
             results.append(dict(index=i,digits=d,**result,cache=caches[i],repair=repairs[i],canonical_cache=canonical_caches[i] if canonical_caches else None))
         snapshots=[]
         if resume:
@@ -377,7 +429,7 @@ def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None
                 snapshots.append(dict(index=i,path=str(target.resolve()),sha256=digest(target),bytes=target.stat().st_size))
             sync_dir(checkpoint_out.parent)
         return dict(schema="paper9-session-bundles-v1",mode=mode,depths=depths,
-            budget=budget,occurrences=results,checkpoints=snapshots,checkpoint_restore=restores,produce_seconds=produce_seconds,
+            budget=budget,occurrences=results,checkpoints=snapshots,checkpoint_restore=restores,replay_session=replay_session,produce_seconds=produce_seconds,
             validation_seconds=validation_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr,kernel_checked=False)
 
@@ -409,6 +461,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify",type=Path)
     p.add_argument("--native-replay",type=Path,help="explicit independently built compact-trace verifier; no fallback")
+    p.add_argument("--native-replay-cache-bytes",type=int,help="explicit private verifier session allowance (0=cold); requires native verifier and session budget")
     p.add_argument("--binary",type=Path)
     p.add_argument("--root",type=Path)
     p.add_argument("--depths",type=int,nargs="+")
@@ -418,12 +471,13 @@ def main():
     p.add_argument("--resume-checkpoint",type=Path)
     p.add_argument("--checkpoint-out",type=Path)
     a=p.parse_args()
+    if a.native_replay_cache_bytes is not None and (a.verify or a.native_replay is None or a.session_budget is None or not 0<=a.native_replay_cache_bytes<=1<<30): p.error("native replay cache requires native producer session")
     if a.verify:
         result=verify(a.verify,native_replay=a.native_replay)
     else:
         if a.binary is None or a.root is None or not a.depths: p.error("binary/root/depths required")
         if a.session_budget is None and (a.resume_checkpoint is not None or a.checkpoint_out is not None): p.error("checkpoint requires --session-budget")
         result=(produce(a.binary,a.root,a.depths,a.mode,a.timeout,a.native_replay) if a.session_budget is None else
-                produce_session(a.binary,a.root,a.depths,a.mode,a.session_budget,a.timeout,a.resume_checkpoint,a.checkpoint_out,a.native_replay))
+                produce_session(a.binary,a.root,a.depths,a.mode,a.session_budget,a.timeout,a.resume_checkpoint,a.checkpoint_out,a.native_replay,a.native_replay_cache_bytes))
     print(json.dumps(result),flush=True)
 if __name__=="__main__": main()
