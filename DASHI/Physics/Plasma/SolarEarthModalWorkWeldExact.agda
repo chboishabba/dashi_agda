@@ -56,3 +56,22 @@ terminalCongruenceScaled : (h j x y : ℚ) →
        + (h * y - j * x) * (h * y - j * x))
     ≡ h * (h * h + j * j) * (x * x + y * y)
 terminalCongruenceScaled h j x y = R.solve-∀ h j x y
+
+-- Same power-conjugate coefficient in both oriented interface equations.
+interfaceCancellation : (x y t : ℚ) →
+  x * (0ℚ - t * y) + y * (t * x) ≡ 0ℚ
+interfaceCancellation x y t = R.solve-∀ x y t
+
+-- Four times the storage difference with doubled midpoint x+y.
+-- The actual midpoint equation supplies the force/dissipation factor.
+midpointStorageScaled : (m x y : ℚ) →
+  m * (y * y - x * x) ≡ (x + y) * (m * (y - x))
+midpointStorageScaled m x y = R.solve-∀ m x y
+
+-- Causal load's internal transfer is not environmental loss.
+-- In the aggregate ledger it cancels, retaining receiver dissipation.
+causalLoadExchange : (x z b t g : ℚ) →
+  x * (0ℚ - b * (g * b * x + t * z))
+    + z * (t * b * x - z)
+  ≡ 0ℚ - (g * (b * x) * (b * x) + z * z)
+causalLoadExchange x z b t g = R.solve-∀ x z b t g
