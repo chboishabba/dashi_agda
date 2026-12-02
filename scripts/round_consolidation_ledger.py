@@ -33,7 +33,7 @@ except ModuleNotFoundError:  # direct execution: python scripts/round_consolidat
 # Explicit historical units only: do not classify a canonical mathematical
 # module merely because it embeds a source label such as YMClayOriginalR445.
 ROUND_MODULE_RE = re.compile(r"(?:^|\.)(?:R\d+|Round\d+)(?:[^.]|$)")
-ROUND_FILE_RE = re.compile(r"(?:^|_)Round\d+|^R\d+")
+ROUND_FILE_RE = re.compile(r"Round\d+|^R\d+")
 DECL_RE = re.compile(r"^[ \t]*([A-Za-z][A-Za-z0-9_']*)[ \t]*:", re.MULTILINE)
 # These are useful reachability aggregators, but are not declaration-level
 # migration recipients by themselves.
