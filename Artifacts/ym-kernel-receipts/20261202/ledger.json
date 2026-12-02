@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-02",
+  "pr": "https://github.com/chboishabba/dashi_agda/pull/1557",
+  "branch_head_before_commit": "befbdbc9ed",
+  "scope": "Common E1/D1 physical refinement-budget boundary plus a minimal Agda 2.9.0 compatibility repair of the existing RG drift compiler; boundary only, not a physical source estimate and not Clay promotion",
+  "clay_flags": {
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "receipts": [
+    {
+      "id": "light100",
+      "path": "Artifacts/ym-kernel-receipts/20261202/light100-e1d1-common-refinement-budget-20261202.log",
+      "target": "DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda",
+      "base_accepted_head": "befbdbc9ed",
+      "declarations": [
+        "RefinementTrajectory",
+        "nativeAdjacentTrajectory",
+        "dyadicTrajectory",
+        "ActualSelectedRealRefinementBudget",
+        "actualSelectedCauchyFromRealBudget",
+        "ActualSelectedRGInfluenceBudget",
+        "actualSelectedRGUniformUpper",
+        "actualSelectedRGStrictMargin",
+        "CommonPhysicalRefinementBudget",
+        "commonBudgetYieldsE1Cauchy",
+        "commonBudgetYieldsRGUniformUpper",
+        "commonBudgetYieldsRGStrictMargin"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL",
+      "exit_code": 0,
+      "warnings": [
+        "pre-existing PatternShadowsConstructor warning in BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40"
+      ],
+      "source_sha256": {
+        "DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda": "cb8b50a5ec553b5fb2f8880e2221b51effa223952271fb66e3bd0d6bfd40c587",
+        "DASHI/Physics/YangMills/YMClayPhysicalRGDriftToUniformInfluenceExact.agda": "97db165fb34d39e86f5d0e5cd3a0523c4845fed3848fac09b76cfacfcbfbe33b"
+      },
+      "command": "LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda"
+    }
+  ],
+  "repairs": [
+    {
+      "path": "DASHI/Physics/YangMills/YMClayPhysicalRGDriftToUniformInfluenceExact.agda",
+      "change": "renamed the let-bound name `inductive` to `ih` (Agda 2.9.0 reserved keyword) and replaced the final `ℚP.+-mono-≤ ℚP.≤-refl (...)` with `ℚP.+-monoʳ-≤ (referenceInfluence source) (...)` to pin the implicit rational addend; statement unchanged",
+      "reason": "the pre-existing module failed to parse and then failed to solve the implicit addend under the sanctioned Agda 2.9.0 binary; both edits are definitionally the same rational monotonicity step"
+    }
+  ],
+  "remaining_assumptions": [
+    "CertifiedSUNMatrixTheory and SUNMatrixRealTrace authority",
+    "StrictPositiveRealExponential and OneLinkStrictlyPositiveIntegration authority",
+    "balabanAction and oneLinkHaar authority",
+    "the legacy DASHI.Foundations.RealAnalysisAxioms real carrier and order/division laws; this is not a constructive Archimedean completion",
+    "a same-physical-source estimate controlling both the E1 actual selected adjacent real increment/tail and the D1/RG rational influence drift; this is the explicit samePhysicalRefinementSource premise of CommonPhysicalRefinementBudget",
+    "actual normalized marked-source adjacent increment estimates and uniform tail vanishing over physical refinement and volume",
+    "no physical continuum, spectral gap, OS positivity, clustering, noncollapse, or Clay promotion is established by light100"
+  ]
+}

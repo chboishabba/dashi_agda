@@ -86,11 +86,11 @@ selectedRGInfluenceBelowFiniteDrift source zero =
     (referenceInfluenceUpper source)
 selectedRGInfluenceBelowFiniteDrift source (suc n) =
   let
-    inductive = selectedRGInfluenceBelowFiniteDrift source n
+    ih = selectedRGInfluenceBelowFiniteDrift source n
     atStep =
       ℚP.≤-trans
         (eachActualRGDriftUpper source n)
-        (ℚP.+-mono-≤ inductive ℚP.≤-refl)
+        (ℚP.+-mono-≤ ih ℚP.≤-refl)
     reassociate =
       ℚP.+-assoc
         (referenceInfluence source)
@@ -110,7 +110,7 @@ selectedRGInfluenceUniformPhysicalUpper :
 selectedRGInfluenceUniformPhysicalUpper source n =
   ℚP.≤-trans
     (selectedRGInfluenceBelowFiniteDrift source n)
-    (ℚP.+-mono-≤ ℚP.≤-refl
+    (ℚP.+-monoʳ-≤ (referenceInfluence source)
       (everyFiniteRGDriftBelowBudget source n))
 
 -- The proof-bearing STRICT physical margin is passed unchanged;
