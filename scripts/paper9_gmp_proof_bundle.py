@@ -58,7 +58,36 @@ def regular(path):
     if not stat.S_ISREG(path.lstat().st_mode):
         raise ValueError("nonregular bundle member")
 
-def verify(folder, replay=True):
+def replay_members(folder,depths,native_replay=None):
+    """Same literal proof boundary, explicitly selected independent engine."""
+    for name in ("receipt","trace"):
+        regular(folder/name)
+    if native_replay is None:
+        doc=bridge.parse_native((folder/"receipt").read_text(),folder/"trace")
+        return doc,bridge.prefixes(doc,depths)
+    # Native executable is a trusted local verifier, NOT the producer.
+    # Nonzero status, unsupported format or timeout is a hard refusal.
+    proc=run_producer([str(Path(native_replay).resolve()),str(folder/"receipt"),
+                       str(folder/"trace"),*map(str,depths)],80)
+    doc=json.loads(proc.stdout)
+    if set(doc)!={"digits","n","bits","sha256","prefixes"} or any(type(doc[k]) is not int for k in ("digits","n","bits")):
+        raise ValueError("native replay schema")
+    if doc["digits"]!=max(depths) or doc["n"]<=0 or doc["bits"]<=0 or not isinstance(doc["sha256"],str) or re.fullmatch(r"[0-9a-f]{64}",doc["sha256"]) is None:
+        raise ValueError("native replay identity")
+    rows=doc["prefixes"]
+    if not isinstance(rows,list) or len(rows)!=len(depths):
+        raise ValueError("native replay depths")
+    for j,row in zip(depths,rows):
+        if set(row)!={"depth","floor","sha256"} or row["depth"]!=j or type(row["depth"]) is not int:
+            raise ValueError("native prefix identity")
+        v=row["floor"]
+        if not isinstance(v,str) or len(v)!=j+1 or re.fullmatch(r"3[0-9]*",v) is None or hashlib.sha256(v.encode()).hexdigest()!=row["sha256"]:
+            raise ValueError("native prefix shape/digest")
+    if rows[-1]["sha256"]!=doc["sha256"] or any(not rows[-1]["floor"].startswith(x["floor"]) for x in rows):
+        raise ValueError("native prefix coarsening")
+    return doc,rows
+
+def verify(folder, replay=True, native_replay=None):
     if not stat.S_ISDIR(folder.lstat().st_mode):
         raise ValueError("non-directory bundle")
     regular(folder/"manifest.json")
@@ -83,8 +112,7 @@ def verify(folder, replay=True):
         regular(folder/name)
         if digest(folder/name)!=sha: raise ValueError("bundle member digest")
     if replay:
-        doc=bridge.parse_native((folder/"receipt").read_text(),folder/"trace")
-        rows=bridge.prefixes(doc,manifest["depths"])
+        doc,rows=replay_members(folder,manifest["depths"],native_replay)
         if doc["sha256"]!=manifest["output_sha"] or doc["digits"]!=max(manifest["depths"]):
             raise ValueError("source identity")
         if canonical(rows)!=(folder/"prefixes.json").read_bytes():
@@ -123,11 +151,10 @@ def run_producer(args, timeout):
 def parse_records(stdout,tag):
     return [dict(x.split("=",1) for x in l.split()[1:]) for l in stdout.splitlines() if l.startswith(tag+" ")]
 
-def prepare(stage,depths,mode,cert):
+def prepare(stage,depths,mode,cert,native_replay=None):
     """Replay exactly once, and bind private candidate bytes before publication."""
     t=monotonic()
-    doc=bridge.parse_native((stage/"receipt").read_text(),stage/"trace")
-    rows=bridge.prefixes(doc,depths)
+    doc,rows=replay_members(stage,depths,native_replay)
     if doc["digits"]!=max(depths) or cert.get("sha")!=doc["sha256"] or int(cert["digits"])!=doc["digits"] or int(cert["cutoff"])!=doc["n"] or int(cert["bits"])!=doc["bits"]:
         raise ValueError("producer certificate identity")
     (stage/"prefixes.json").write_bytes(canonical(rows))
@@ -138,7 +165,7 @@ def prepare(stage,depths,mode,cert):
     raw=canonical(manifest)
     (stage/"manifest.json").write_bytes(raw)
     key=hashlib.sha256(raw).hexdigest()
-    return dict(bundle=key,manifest=manifest,replay_seconds=replay_seconds)
+    return dict(bundle=key,manifest=manifest,replay_seconds=replay_seconds,replay_engine="native" if native_replay is not None else "python")
 
 def publish_prepared(stage,root,prepared):
     key=prepared["bundle"]
@@ -163,10 +190,10 @@ def publish_prepared(stage,root,prepared):
     return dict(**prepared,publication_seconds=monotonic()-t,trace_bytes=(final/"trace").stat().st_size,
         receipt_bytes=(final/"receipt").stat().st_size)
 
-def seal(stage,root,depths,mode,cert):
-    return publish_prepared(stage,root,prepare(stage,depths,mode,cert))
+def seal(stage,root,depths,mode,cert,native_replay=None):
+    return publish_prepared(stage,root,prepare(stage,depths,mode,cert,native_replay))
 
-def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout):
+def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay=None):
     """Reuse one device/forest process; original independent replay and sealing."""
     if mode not in GPU_FOREST_MODES or not depths or min(depths)<0 or not 0<=budget<=2**32-1:
         raise ValueError("GPU forest session configuration")
@@ -202,7 +229,7 @@ def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout):
             stage=work/f"stage-{i}";stage.mkdir()
             for ext in ("receipt","trace"):
                 source=raw/f"candidate-{i}.{ext}";regular(source);os.rename(source,stage/ext)
-            prepared.append((stage,prepare(stage,[d],mode,cert),row))
+            prepared.append((stage,prepare(stage,[d],mode,cert,native_replay),row))
         # No publication before all candidate members independently replay.
         occurrences=[]
         for stage,checked,row in prepared:
@@ -211,14 +238,14 @@ def produce_gpu_forest_session(binary,root,depths,mode,budget,timeout):
             occurrences=occurrences,produce_seconds=produce_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr)
 
-def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None,checkpoint_out=None):
+def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None,checkpoint_out=None,native_replay=None):
     """Run ordered separate requests, retaining native state only in process.
     Each candidate is independently reopened and published by seal().
     Repeated depths remain separate occurrences; no invented cache receipt.
     """
     if mode in GPU_FOREST_MODES:
         if checkpoint_in is not None or checkpoint_out is not None: raise ValueError("GPU forest snapshots not supported in this adapter")
-        return produce_gpu_forest_session(binary,root,depths,mode,budget,timeout)
+        return produce_gpu_forest_session(binary,root,depths,mode,budget,timeout,native_replay)
     if mode not in ("valuation4_dag_peeled","uncached_forest_peeled","stable_forest_peeled") or not depths or min(depths)<0 or budget<0:
         raise ValueError("session configuration")
     resume=checkpoint_out is not None
@@ -300,7 +327,7 @@ def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None
             regular(receipt);regular(trace)
             stage=work/f"prepared-{i}";stage.mkdir()
             os.rename(receipt,stage/"receipt");os.rename(trace,stage/"trace")
-            prepared.append((stage,prepare(stage,sorted(set([0,min(16,d),d])),mode,certs[i])))
+            prepared.append((stage,prepare(stage,sorted(set([0,min(16,d),d])),mode,certs[i],native_replay)))
         validation_seconds=monotonic()-start-produce_seconds
         results=[]
         for i,d in enumerate(depths):
@@ -323,7 +350,7 @@ def produce_session(binary,root,depths,mode,budget,timeout=60,checkpoint_in=None
             validation_seconds=validation_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr,kernel_checked=False)
 
-def produce(binary,root,depths,mode,timeout=60):
+def produce(binary,root,depths,mode,timeout=60,native_replay=None):
     depths=sorted(set(depths))
     if not depths or min(depths)<0: raise ValueError("depths")
     root.mkdir(parents=True,exist_ok=True)
@@ -341,7 +368,7 @@ def produce(binary,root,depths,mode,timeout=60):
         if len(certs)!=1: raise ValueError("producer certificate count")
         if mode in GPU_REPLAY_MODES:
             if parse_records(proc.stdout,"GPU_ADMISSION")!=[{"policy":"independent_replay_pending"}]: raise ValueError("unadmitted GPU policy mismatch")
-        result=seal(stage,root,depths,mode,certs[0])
+        result=seal(stage,root,depths,mode,certs[0],native_replay)
         return dict(**result,produce_seconds=produce_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr)
     finally:
@@ -350,6 +377,7 @@ def produce(binary,root,depths,mode,timeout=60):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--verify",type=Path)
+    p.add_argument("--native-replay",type=Path,help="explicit independently built compact-trace verifier; no fallback")
     p.add_argument("--binary",type=Path)
     p.add_argument("--root",type=Path)
     p.add_argument("--depths",type=int,nargs="+")
@@ -360,11 +388,11 @@ def main():
     p.add_argument("--checkpoint-out",type=Path)
     a=p.parse_args()
     if a.verify:
-        result=verify(a.verify)
+        result=verify(a.verify,native_replay=a.native_replay)
     else:
         if a.binary is None or a.root is None or not a.depths: p.error("binary/root/depths required")
         if a.session_budget is None and (a.resume_checkpoint is not None or a.checkpoint_out is not None): p.error("checkpoint requires --session-budget")
-        result=(produce(a.binary,a.root,a.depths,a.mode,a.timeout) if a.session_budget is None else
-                produce_session(a.binary,a.root,a.depths,a.mode,a.session_budget,a.timeout,a.resume_checkpoint,a.checkpoint_out))
+        result=(produce(a.binary,a.root,a.depths,a.mode,a.timeout,a.native_replay) if a.session_budget is None else
+                produce_session(a.binary,a.root,a.depths,a.mode,a.session_budget,a.timeout,a.resume_checkpoint,a.checkpoint_out,a.native_replay))
     print(json.dumps(result),flush=True)
 if __name__=="__main__": main()

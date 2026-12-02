@@ -323,3 +323,7 @@ GMP source equality remains mandatory. Ledger-only restoration eliminates
 the duplicate signed tree walk; fullTree referee remains selectable.
 Optional bit-work-density retention is not promoted until matched evidence.
 Source-written checkpoint controls; no execution claim.
+
+### P0 — independent native compact-trace replay
+
+Native verifier is a standalone C++17/GMP integer consumer: no producer, valuation atlas, GPU, original split or receipt-writer includes. Reconstruct original indexed midpoint leaves and factor witnesses; exact divisions, actual signed root and adjacent triple, strict square-root and raw corners, decimal floor, digest and all shallower quotient/cross checks. Explicit bounds digits<=100000000, cutoff<=10000000, bits<=400000000; compact P9GCD1 only (legacy textual traces stay on the Python reference). CLI --native-replay selects an independently built local verifier, never the candidate executable; failure/timeout has no fallback. Both native and Python engines publish identical manifests; engine is recorded outside content address. Original Python remains default. Tested local exact source compiled -O3 -std=c++17 -Wall -Wextra -Werror, Git blob 47029f4d979b278b6ce3dc3579101ecb829fc68d; 11 independently generated fixtures from 0 to 100000 digits, 27 malformed-input controls, all passed. At 100000 digits one observed native process replay 0.116 s (not a matched benchmark). Integration and differential original-owner campaign remain to be run. No physical GPU or kernel acceptance claim.

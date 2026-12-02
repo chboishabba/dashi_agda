@@ -1,0 +1,101 @@
+// Independent compact-trace verifier. No producer, valuation atlas, split,
+// receipt writer or GPU headers. GMP is the integer arithmetic library.
+#include <gmpxx.h>
+#include <openssl/sha.h>
+#include <algorithm>
+#include <cstdint>
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <map>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+namespace {
+using Z=mpz_class;
+struct Triple { Z p,q,t; };
+void require(bool ok,const char* msg){if(!ok)throw std::runtime_error(msg);}
+std::string digest(const std::string& s){
+ unsigned char h[SHA256_DIGEST_LENGTH];SHA256(reinterpret_cast<const unsigned char*>(s.data()),s.size(),h);
+ std::ostringstream o;o<<std::hex<<std::setfill('0');for(auto b:h)o<<std::setw(2)<<unsigned(b);return o.str();
+}
+Z integer(const std::string& s){
+ size_t i=!s.empty()&&s.front()=='-'?1:0;
+ require(i<s.size()&&(s[i]!='0'||i+1==s.size()),"integer syntax");
+ for(size_t j=i;j<s.size();++j)require(s[j]>='0'&&s[j]<='9',"integer syntax");
+ Z z;require(mpz_set_str(z.get_mpz_t(),s.c_str(),10)==0,"integer parse");return z;
+}
+unsigned checkedIndex(const std::string& s,unsigned limit){Z z=integer(s);require(z>=0&&z<=limit,"index bound");return static_cast<unsigned>(z.get_ui());}
+Triple leaf(unsigned n){
+ Z k=n,p=1,q=1;if(n){p=-24*(2*k-1)*(6*k-5)*(6*k-1);q=Z(640320)*640320*640320*k*k*k;}
+ return {p,q,(13591409+Z(545140134)*k)*p};
+}
+Triple join(const Triple& l,const Triple& r){return {l.p*r.p,l.q*r.q,l.t*r.q+l.p*r.t};}
+bool equal(const Triple& l,const Triple& r){return l.p==r.p&&l.q==r.q&&l.t==r.t;}
+struct Trace {
+ std::ifstream in;uint64_t remaining;uint64_t factors=0;
+ explicit Trace(const char* path):in(path,std::ios::binary|std::ios::ate),remaining(0){
+  require(bool(in),"trace open");auto len=in.tellg();require(len>=0,"trace length");remaining=static_cast<uint64_t>(len);in.seekg(0);
+ }
+ void read(char* p,size_t n){require(n<=remaining,"truncated trace");in.read(p,static_cast<std::streamsize>(n));require(bool(in),"trace read");remaining-=n;}
+ uint32_t u32(){unsigned char b[4];read(reinterpret_cast<char*>(b),4);return (uint32_t(b[0])<<24)|(uint32_t(b[1])<<16)|(uint32_t(b[2])<<8)|b[3];}
+ void header(unsigned n){char h[7];read(h,7);require(std::string(h,7)=="P9GCD1\n"&&u32()==n,"compact header");require(remaining>=4ull*(n-1),"compact trace too short");}
+ Triple walk(unsigned a,unsigned b){
+  if(b-a==1)return leaf(a);
+  unsigned m=a+(b-a)/2;auto l=walk(a,m),r=walk(m,b);auto count=u32();Z g=1;++factors;
+  if(count){
+   auto limit=(std::min(mpz_sizeinbase(l.p.get_mpz_t(),2),mpz_sizeinbase(r.q.get_mpz_t(),2))+7)/8;
+   require(count<=limit&&count<=remaining,"oversized compact factor");std::vector<unsigned char> bytes(count);
+   read(reinterpret_cast<char*>(bytes.data()),count);require(bytes[0]!=0,"noncanonical factor");
+   mpz_import(g.get_mpz_t(),count,1,1,1,0,bytes.data());require(g>1,"noncanonical unit factor");
+  }
+  require(mpz_divisible_p(l.p.get_mpz_t(),g.get_mpz_t())&&mpz_divisible_p(r.q.get_mpz_t(),g.get_mpz_t()),"inexact compact factor");
+  mpz_divexact(l.p.get_mpz_t(),l.p.get_mpz_t(),g.get_mpz_t());mpz_divexact(r.q.get_mpz_t(),r.q.get_mpz_t(),g.get_mpz_t());
+  require(r.q>0,"nonpositive quotient");auto v=join(l,r);require(v.q>0,"nonpositive denominator");return v;
+ }
+};
+using Rows=std::map<std::string,std::vector<std::string>>;
+Rows receipt(const char* path){
+ const std::map<std::string,size_t> fields={{"schema",1},{"formal_status",1},{"digits",1},{"cutoff",1},{"root_bits",1},{"prefix",3},{"next_prefix",3},{"sqrt",2},{"low",2},{"high",2},{"floor",1},{"sha",1}};
+ std::ifstream in(path);require(bool(in),"receipt open");Rows rows;std::string line,key,v;
+ while(std::getline(in,line)){
+  std::istringstream s(line);require(bool(s>>key)&&fields.count(key)&&!rows.count(key),"unexpected or duplicate field");
+  auto& values=rows[key];while(s>>v)values.push_back(v);require(values.size()==fields.at(key),"field arity");
+ }
+ require(in.eof()&&rows.size()==fields.size(),"missing receipt fields");
+ require(rows.at("schema")[0]=="paper9-gmp-native-coordinate-v1"&&rows.at("formal_status")[0]=="source_written_unaccepted","receipt schema/status");
+ return rows;
+}
+Z pow10(unsigned d){Z z;mpz_ui_pow_ui(z.get_mpz_t(),10,d);return z;}
+}
+int main(int argc,char** argv){try{
+ require(argc>=4,"usage: native_replay receipt trace depth...");auto rows=receipt(argv[1]);
+ auto val=[&](const char* k,size_t i=0){return integer(rows.at(k).at(i));};
+ auto triple=[&](const char* k){return Triple{val(k),val(k,1),val(k,2)};};
+ unsigned d=checkedIndex(rows.at("digits")[0],100000000),n=checkedIndex(rows.at("cutoff")[0],10000000),bits=checkedIndex(rows.at("root_bits")[0],400000000);
+ require(n>0&&bits>0,"positive indices");std::vector<unsigned> depths;
+ for(int i=3;i<argc;++i){auto j=checkedIndex(argv[i],d);require(depths.empty()||depths.back()<j,"ordered distinct depths");depths.push_back(j);}
+ require(depths.back()==d,"deepest depth required");
+ Trace tr(argv[2]);tr.header(n);auto a=tr.walk(0,n);require(!tr.remaining&&tr.factors==n-1,"trace occurrence count or trailing data");
+ auto b=join(a,leaf(n));require(equal(a,triple("prefix"))&&equal(b,triple("next_prefix")),"literal source coordinates");
+ require(a.q>0&&b.q>0&&a.t>0&&b.t>0,"positive prefixes");
+ Z r=val("sqrt"),s=val("sqrt",1),target=10005*s*s;
+ require(s==(Z(1)<<bits)&&r>=0&&r*r<=target&&target<(r+1)*(r+1),"sqrt witness");
+ const Triple *lo=&a,*hi=&b;if(a.t*b.q>b.t*a.q)std::swap(lo,hi);
+ Z ln=426880*r*hi->q,ld=s*hi->t,un=426880*(r+1)*lo->q,ud=s*lo->t;
+ require(ln==val("low")&&ld==val("low",1)&&un==val("high")&&ud==val("high",1),"window corners");
+ Z x=val("floor"),ten=pow10(d),lower=ten*ln-x*ld,upper=(x+1)*ud-ten*un;
+ require(x>=0&&ld>0&&ud>0&&ln*ud<=un*ld&&lower>=0&&lower<ld&&upper>0,"strict floor");
+ auto text=x.get_str();auto sha=digest(text);require(text.size()==size_t(d)+1&&text.front()=='3'&&sha==rows.at("sha")[0],"decimal shape/digest");
+ // Exact coarsening: Euclidean base-10 division of an admitted deepest
+ // bucket implies the shallower bucket. Retain explicit cross checks
+ // against the same raw corners for parity with the Python reference.
+ std::ostringstream out;out<<"{\"digits\":"<<d<<",\"n\":"<<n<<",\"bits\":"<<bits<<",\"sha256\":\""<<sha<<"\",\"prefixes\":[";
+ for(size_t i=0;i<depths.size();++i){auto j=depths[i];auto v=text.substr(0,size_t(j)+1);Z y=integer(v),p=pow10(j);
+  if(j!=d){Z divisor=pow10(d-j),q;mpz_fdiv_q(q.get_mpz_t(),x.get_mpz_t(),divisor.get_mpz_t());require(q==y,"coarsened quotient");require(y*ld<=ln*p&&ln*p<(y+1)*ld&&un*p<(y+1)*ud,"coarsened floor");}
+  if(i)out<<',';
+  out<<"{\"depth\":"<<j<<",\"floor\":\""<<v<<"\",\"sha256\":\""<<(j==d?sha:digest(v))<<"\"}";
+ }
+ out<<"]}";std::cout<<out.str()<<'\n';return 0;
+}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
