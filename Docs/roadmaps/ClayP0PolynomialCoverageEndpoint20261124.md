@@ -1,4 +1,8 @@
 
+## Live Section93 — 2026-12-02
+
+[Incremental sparse nonlinear producer and one-sided terminal affine cover](PNPSection93SparseSolverTerminalAffineCover20261202.md). Actual matched resistant witnesses: 5/14 fixture rows (4 distinct products) at 2M declared logical allowance; 3/3 n48 random now witnessed; n72/96 and 40-bit unresolved. Terminal nonreject envelope -> low-rank sparse exclusion patch, actual replay; source-written Agda one-sided cover law. All thirteen universal endpoints remain OPEN, no CI/kernel or physical clock claim.
+
 ## Live Section92 intrinsic acquisition and terminal semantic rank — 2026-12-01
 
 [Exact unit/sparse acquisition and terminal rank-tail obstruction](PNPSection92IntrinsicAcquisitionTerminalRankEndpoint20261201.md). 14/14 matched factoring charts now complete (13 distinct products), 40-bit active2109, max sparse row38; both original capped solver arms still UNKNOWN. 160 unit/replay and300 dense/sparse chart controls. Actual full tape quotient and rank/mass one-sided truncation; source-written finite Agda law. No universal principal contract closed; no comparable work-meter speed claim, native acceptance or CI.
