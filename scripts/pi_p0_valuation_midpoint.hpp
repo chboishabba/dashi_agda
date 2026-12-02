@@ -42,8 +42,25 @@ static Triple merge(Triple l,Triple r){mpz_mul(l.t.get_mpz_t(),l.t.get_mpz_t(),r
 static Node leaf(unsigned a,const Atlas* atlas){
 Node n{split(a,a+1,2),{}, {}};if(a&&atlas){atlas->factor(n.p,2*a-1);atlas->factor(n.p,6*a-5);atlas->factor(n.p,6*a-1);addFactor(n.p,2,3);addFactor(n.p,3,1);atlas->factor(n.q,a,3);for(auto f:Factors{{2,18},{3,3},{5,3},{23,3},{29,3}})n.q.push_back(f);normalize(n.p);normalize(n.q);}return n;
 }
+// A single ordered valuation cut serves bigint joins and trace-only consumers.
+struct LedgerCut {Factors g,p,q;};
+static LedgerCut ledgerJoin(Factors lp,const Factors& lq,const Factors& rp,Factors rq){
+ auto g=intersectRemove(lp,rq);return {std::move(g),sumFactors(lp,rp),sumFactors(lq,rq)};
+}
 static Node valuationJoin(Node l,Node r,Z* retained){
-auto g=intersectRemove(l.p,r.q);auto v=product(g,0,g.size());divide(l.x.p,v);divide(r.x.q,v);if(retained)*retained=v;auto pp=sumFactors(l.p,r.p),qq=sumFactors(l.q,r.q);return {merge(std::move(l.x),std::move(r.x)),std::move(pp),std::move(qq)};
+ auto cut=ledgerJoin(std::move(l.p),l.q,r.p,std::move(r.q));auto v=product(cut.g,0,cut.g.size());
+ divide(l.x.p,v);divide(r.x.q,v);if(retained)*retained=v;
+ return {merge(std::move(l.x),std::move(r.x)),std::move(cut.p),std::move(cut.q)};
+}
+// A cached child is immutable: only the two divided coordinates are copied.
+static Node valuationJoinShared(const Node& l,const Node& r){
+ auto cut=ledgerJoin(l.p,l.q,r.p,r.q);auto g=product(cut.g,0,cut.g.size());
+ Z p=l.x.p,q=r.x.q;divide(p,g);divide(q,g);
+ Triple t;mpz_mul(t.t.get_mpz_t(),l.x.t.get_mpz_t(),q.get_mpz_t());
+ mpz_addmul(t.t.get_mpz_t(),p.get_mpz_t(),r.x.t.get_mpz_t());
+ mpz_mul(t.p.get_mpz_t(),p.get_mpz_t(),r.x.p.get_mpz_t());
+ mpz_mul(t.q.get_mpz_t(),l.x.q.get_mpz_t(),q.get_mpz_t());
+ return {std::move(t),std::move(cut.p),std::move(cut.q)};
 }
 // Same midpoint tree. Distinct interval subtrees commute in evaluation
 // order, NOT in multiplication order. Fixed child order at every join.
