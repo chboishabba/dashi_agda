@@ -5177,3 +5177,33 @@ Shader/translator blobs verified against current PR. Executed fixture
 blobs cf7bfb654fc169142a1de67d68359412e435786b and
 305c0430cd2cbfdc8dbc8a6b5d060ca64dda3270. No physical barrier or device
 claim; no kernel run. No CI.
+
+### COMP6an — composed finite backend and endpoint receipt
+
+Paper9SPVHierarchicalReadoutExact gives the three-state table read and
+composition law, existing block offset law, shifted three-word column
+scatter, exact emitted normalization and weighted readout. The physical
+block prefix/offset/emit must inhabit the literal readback; the CPU
+phase test is not a proof of device barriers.
+
+Paper9SPVBackendReceiptExact composes the bounded natural selected-pair
+coefficients and both lane readbacks into the concrete CRT lift, actual
+grouped three-word coefficient readout, complete carry readout, original
+weighted product and fixed-width truncation. Input packing and readback
+equations remain explicit physical correspondence premises, not an
+assumed final product equality. Signed readout uses ordinary integer
+negation and multiplication; four products construct original B=1
+merge and transport checked cut into original Checked tree. The
+independent replay still owns admission; no producer self-certification.
+
+Paper9FiniteEndpointAdmissionExact constructs a finite checker: checked
+compact byte prefix, literal positive views, dyadic scale/square
+witnesses, actual deepest floor equality and strict rational endpoints
+return the existing Bishop Bucket. No second real. This is proof-side
+reference computation, not a proposal to re-execute it on the fast path.
+Actual native residual/decoder and shader instruction/visibility
+refinement, literal two-prime stage readout inhabitants, and kernel
+acceptance still unpaid. All new Agda is source-written, no kernel run.
+The next cut must prioritize compiling the complete proof dependency
+chain and full native integration, not further speculative abstraction.
+No CI.

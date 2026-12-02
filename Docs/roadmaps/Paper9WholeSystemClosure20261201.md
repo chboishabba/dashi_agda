@@ -443,3 +443,7 @@ Both actual producers now use the shared quotient/remainder endpoint kernel when
 ### P0 — literal hierarchical carry referee
 
 COMP6am executes synchronous block phases, scalar offset/init/emit, and the host 1/3/5 dispatch topology over 13 boundary sizes through 1048578 columns. Sequential oracle parity; actual device memory visibility remains explicit.
+
+### P0 — composed finite backend/endpoint receipt
+
+COMP6an composes three-word scatter, carry, bounded CRT, fixed-width signed product and original B=1 checked join, plus a finite byte/source/strict-endpoint proof-producing checker returning the existing Bishop bucket. Actual stage/word/byte/strict residual correspondence and full acceptance remain explicit. Source written only.
