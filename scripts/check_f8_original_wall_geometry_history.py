@@ -7,6 +7,8 @@ import numpy as np
 from scipy.interpolate import CubicSpline
 from check_f8_quadratic_wall_geometry import linear,zerojet,connection_stress,coefficients
 
+from check_engineered_gravity_endpoint_receiver_w19 import material_readout
+
 IDS=[(i,j) for i in range(5) for j in range(i,5)]
 
 
@@ -21,6 +23,8 @@ def consume(source,response,j,zero=False):
     if len(t)<4 or len(n)<4 or len(state)!=len(t) or not np.array_equal(n,source['n']) or k!=source['k'][j]:
         raise ValueError('incomplete or mismatched history')
     N=len(n);size=15*N
+    if state.shape!=(len(t),2*size+8):raise ValueError('missing material clock/displacement state')
+    material=state[:,2*size:2*size+4];material_t=state[:,2*size+4:]
     p=unpack(state[:,:size].reshape(len(t),N,15));v=unpack(state[:,size:2*size].reshape(len(t),N,15))
     pn=CubicSpline(n,p,axis=1)(n[0],1);pnn=CubicSpline(n,p,axis=1)(n[0],2)
     ptn=CubicSpline(n,v,axis=1)(n[0],1);ptt=CubicSpline(t,v[:,0],axis=0)(t,1)
@@ -48,6 +52,7 @@ def consume(source,response,j,zero=False):
         row=dict(tot, israel_defect=israel,material_ward=ward,codazzi_ward_defect=tot['codazzi']+3*ward,
                  geometric_codazzi_identity=tot['codazzi']-tot['ricci_normal'],geometric_gauss_identity=tot['gauss_scalar']-tot['normal_einstein'],
                  bulk_tidal=tot['bulk_riemann_tetrad'][0,1:,0,1:],intrinsic_tidal=tot['intrinsic_riemann_tetrad'][0,1:,0,1:])
+        row.update(material_readout(s,k,P,material[i],material_t[i],tot))
         for name,value in row.items():out.setdefault(name,[]).append(value)
     out={name:np.array(value) for name,value in out.items()}
     out['time_jet_defect']=CubicSpline(t,p[:,0],axis=0)(t,1)-v[:,0]

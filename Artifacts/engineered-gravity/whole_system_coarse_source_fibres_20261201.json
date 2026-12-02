@@ -106,8 +106,8 @@
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
-      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof; W18 prepared compatible initial-data density with mass-anchor repair",
-      "missing_coarse_weld": "Uniform lifespan and higher mixed graph bounds independent of shrinking endpoint collars; nonspherical Cauchy and receiver.",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay; W17 conditional whole-state low weighted difference proof; W18 prepared compatible initial-data density with mass-anchor repair; W19 first-graph Lp/Holder slope bootstrap proof candidate",
+      "missing_coarse_weld": "Common-domain compatible weighted approximation/linear solve with uniform lifespan and higher graph control; nonspherical evolution and physical receiver.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -134,8 +134,8 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer",
-      "missing_coarse_weld": "Execute corrected original histories and wall diagnostics; physical causal exterior, material-comoving/96 native receiver; actual emitter for F.",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer",
+      "missing_coarse_weld": "Execute actual corrected histories and complete physical causal boundary/constraints, mode integration and native 96 receiver; independent physical source.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
@@ -190,8 +190,8 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer",
-      "missing_coarse_weld": "Execute corrected original histories and wall diagnostics; physical causal exterior, material-comoving/96 native receiver; actual emitter for F.",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer",
+      "missing_coarse_weld": "Execute actual corrected histories and complete physical causal boundary/constraints, mode integration and native 96 receiver; independent physical source.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -385,6 +385,28 @@
       "status": "SOURCE_WRITTEN_NOT_EXECUTED"
     },
     "density": "WRITTEN_CONDITIONAL_PREPARED_INITIAL_DATA_DENSITY_NOT_UNIFORM_LIFESPAN",
+    "physical_paid": false
+  },
+  "w19": {
+    "proof": "Docs/proofs/EngineeredGravityEndpointBootstrapAndMaterialReceiver20261202.md",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_endpoint_receiver_w19.py",
+      "blob": "a9b18d9d59cf0166a22083c7165f84f3f2a5d50a",
+      "local_sha256": "dc5c0314f7b333a65f730fe02ceb31dedfd1e81a2c73ed38b331bfbe80a9200f",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_ALGEBRA_AND_FINITE_FRAME_REGRESSION"
+    },
+    "consumer": {
+      "path": "scripts/check_f8_original_wall_geometry_history.py",
+      "blob": "5f90d65d4207e2f324eeb0ce6576ec8aaed3a69b",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "campaign": {
+      "path": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+      "blob": "3f7c018a1d5f62400022b77a9cd3e3a61efb9d19",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "density": "WRITTEN_CONDITIONAL_LOW_SLOPE_BOOTSTRAP_UNIFORM_EXISTENCE_OPEN",
     "physical_paid": false
   }
 }
