@@ -4223,3 +4223,32 @@ P0 acceptance order: full exact adapter compile and bundle failure controls;
 Pareto; select measured consumer-specific frontier; native source kernels.
 GPU shader/hardware acceptance then native device implementation separately.
 P1/P2 remaining proof obligations unchanged; no normality dependency on P0.
+
+
+### P0 literal leaf-to-tree acceptance (2 December)
+
+Re-audited 07626ce7ef0905b5859b718bc9e394e2647fcf82: newly
+added Paper9StablePrefixTreeExact already supplies sameLeaves folds,
+removedSame, reopenTree and exactSameLeaves over checked local cuts.
+No duplicate rotation induction. Paper9LiteralPrefixPlanExact now
+uses literal CH.sourceLeaf, checks decoded signed P and positive Q,
+constructs quotient candidates from residual exponent vectors, and
+checks exact signed divisibility at each join. Returns Accepted with
+literal leaf bindings and actual Checked tree, composes exactSameLeaves.
+No assumed primality/SPF correctness needed for finite checked witness
+soundness; canonical maximal-GCD certification is a separate property.
+Offline bounded receipt-to-Agda generator reuses original independent
+receipt parser, derives actual factor ledgers, emits two ordered plans
+and literal root acceptance by kernel reduction. Alternate is fixed
+address fixture, not a claim to reconstruct actual production session
+plan. Limit 256 cutoff, no timing claim. Remaining: run kernel, fix any
+source typing defects; export actual runtime plan if needed for its
+individual witness, independent canonical replay remains authority.
+Source-written, no CI/native execution or proof acceptance.
+
+Concurrent 4c7e91a6 supplies Paper9StablePrefixLiteralSourceExact;
+reuse its actual LeafReceipt in checkLeaf, rather than duplicate.
+Finite indexTree/orderedFold/literalReopening avoids assuming an infinite
+all-j factorization function on one finite atlas. Generated fixture
+checks both literal cutoff address lists and transports to actual raw
+sourcePrefix. GPU carry reduction/scan shaders recovered, not repeated.
