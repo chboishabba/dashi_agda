@@ -31,3 +31,5 @@ timeout 90s python3 ../check_paper9_shared_replay_publisher.py "$work/replay"
 
 timeout 90s "${CXX:-g++}" -O3 -std=c++17 -Wall -Wextra -Werror ../check_paper9_native_replay_residual.cpp -lgmpxx -lgmp -o "$work/residual"
 timeout 90s "$work/residual"
+
+timeout 90s python3 ../check_paper9_replay_endpoint_modes.py "$work/replay"
