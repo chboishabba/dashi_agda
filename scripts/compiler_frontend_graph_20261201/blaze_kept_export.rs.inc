@@ -98,7 +98,7 @@
         // Actual existing upstream fixture: includes loop, branch and 36/6/42
         // arithmetic. Additional tiny no-core scalar fixtures exercise the
         // current adapter without claiming checked arithmetic is wrapping.
-        let tiny="#![feature(no_core, lang_items)]\n#![no_core]\n#![no_main]\n#[lang = \"sized\"] trait Sized {}\n#[lang = \"copy\"] trait Copy {}\nimpl Copy for u8 {}\nimpl Copy for i32 {}\n#[unsafe(no_mangle)] pub extern \"C\" fn main()->i32 { 0 }\nfn hf_identity(a:u8)->u8 { a }\nfn hf_literal()->u8 { 42 }\n";
+        let tiny="#![feature(no_core, lang_items)]\n#![no_core]\n#![no_main]\n#[lang = \"sized\"] trait Sized {}\n#[lang = \"copy\"] trait Copy {}\nimpl Copy for u8 {}\nimpl Copy for i32 {}\npub fn hf_identity(a:u8)->u8 { a }\n#[unsafe(no_mangle)] pub extern \"C\" fn main()->i32 { hf_identity(1); 0 }\npub fn hf_literal()->u8 { 42 }\n";
         let tiny_files=[("src/main.rs",tiny)];
         let rung=LADDER_RUNGS.iter().find(|r|r.name=="2-exit").expect("pinned rung");
         let mut count=0usize;
