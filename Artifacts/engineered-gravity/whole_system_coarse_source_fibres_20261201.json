@@ -90,7 +90,8 @@
       "physical_paid": false,
       "coarse_status": "GENERAL_CAUSAL_FIBRE_INVERSE",
       "w32_geometry_first_next": "Same-endpoint causal target: compare positive fibre projection with genuine nonisometric physical reference geometry.",
-      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid"
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
     },
     {
       "lane": "C_radion",
@@ -106,7 +107,8 @@
       "physical_paid": false,
       "coarse_status": "NON_KILLING_INVERSE_VERTICAL_STRESS_CONSTRAINT",
       "w32_geometry_first_next": "Normalize physical Jordan/Einstein action and KK energy; source match and tests; nonminimal coupling/gradient bounds.",
-      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid"
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
     },
     {
       "lane": "D_active_stress_TOV",
@@ -178,7 +180,8 @@
       "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
       "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
       "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid",
-      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid"
+      "w36": "Mixed flux elastic leading exterior rest mass null, six-mode signed primal/dual moment frontier and reduced lossless simple-pair LC; physical full controller, nonlinear mass cancellation, actual source/receiver unpaid",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
     },
     {
       "lane": "H_lift",
@@ -227,7 +230,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "ALL_SECTOR_SOURCE_WRITTEN_SUBSIDIARY_IDENTITY",
-      "w32_geometry_first_next": "Coarse brane/bulk receiver and physical Israel source; fine acceptance only for specific feasibility decision."
+      "w32_geometry_first_next": "Coarse brane/bulk receiver and physical Israel source; fine acceptance only for specific feasibility decision.",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
     },
     {
       "lane": "G3_vacuum",
@@ -245,7 +249,8 @@
       "w32_geometry_first_next": "Original initial-tide inverse; normalize physical 5D energy, causal and finite-time receiver.",
       "w33": "Conditional original KK ADM normalization established; physical creation, finite duration, action/stabilization and calibration unpaid",
       "w34": "Independent leading KK gauge energy integral matches W33 ADM, central energy density quantified; physical creation and alternative action unpaid",
-      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid"
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid",
+      "w37": "Static compact asymmetric warp NEC and quantitative negative-null requirement; original moving AdS brane horizon reverse and canonical background scalar; finite localized source/receiver/stability unpaid"
     },
     {
       "lane": "G4_Einstein_RMHD",
@@ -1043,6 +1048,57 @@
       "delta": 0.01,
       "max_B_energy_J": 60680520803679790000,
       "max_quad_g": 1.711239617291001e-10
+    },
+    "physical_paid": false
+  },
+  "w37": {
+    "proof": "Docs/proofs/EngineeredGravityWarpAndMovingBraneReverse20261202.md",
+    "scope": "STATIC_COMPACT_WARP_NEC_REVERSE_AND_ORIGINAL_MOVING_ADS_BRANE_HORIZON_BOUND",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_warp_reverse.py",
+      "blob": "be4856f528771ce57fadb5b254bfb577d3034f28",
+      "sha256": "4baf51fe737595f87f9e5ba7e1e9fbdd6cf4f8ac16d39d502f9316f1208e866d",
+      "exit_code": 0
+    },
+    "static_warp": {
+      "scope": "SMOOTH_PERIODIC_STANDARD_EH_FLAT_HORIZONTAL_SLICES",
+      "NEC_forces_constant_U": true,
+      "weighted_negative_null_budget": "4 DeltaU / integral dy/W",
+      "optical_threshold_D_over_ell": [
+        314.1618833321317,
+        31.442085769001213,
+        6.411555639654369
+      ]
+    },
+    "moving_brane": {
+      "scope": "ORIGINAL_TUNED_ADS_FRW_EXPANDING_BRANCH",
+      "original_interval": [
+        1,
+        2
+      ],
+      "same_receiver_delay_dimensionless": 0.009322862731127923,
+      "delay_at_ell_1m_s": 3.1097722715652585e-11,
+      "rho_at_t1_ell_1m_J_m3": 1.196775785317597e+43,
+      "targets": [
+        0.001,
+        0.01,
+        0.1,
+        1
+      ],
+      "min_rapidity_excursion": [
+        0.08943526721661368,
+        0.2826075389712973,
+        0.8871365087702308,
+        2.633915793849633
+      ],
+      "min_peak_rho_over_tension": [
+        0.004002,
+        0.0402,
+        0.42,
+        6
+      ],
+      "canonical_background_scalar": true,
+      "finite_device": false
     },
     "physical_paid": false
   }
