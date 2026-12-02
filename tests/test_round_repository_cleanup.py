@@ -29,8 +29,8 @@ def test_closed_move_and_restore(tmp_path):
 
 def test_fresh_import_blocks_move_and_stale_hash_blocks(tmp_path):
     root = repo(tmp_path)
-    (root / "DASHI" / "Live.agda").write_text("module DASHI.Live where\nimport DASHI.Round1Exact\n", encoding="utf-8")
     inventory = build_inventory(root)
+    (root / "DASHI" / "Live.agda").write_text("module DASHI.Live where\nimport DASHI.Round1Exact\n", encoding="utf-8")
     applied, gate = apply_quarantine(root, inventory, root / ".dashi" / "q")
     assert gate["eligible_modules"] == 0
     assert applied[0]["status"] == "fresh-graph-or-source-gate-skipped"
