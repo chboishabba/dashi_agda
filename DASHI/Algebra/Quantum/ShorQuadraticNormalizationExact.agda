@@ -227,3 +227,59 @@ module Extension {C Q} (A : P.CyclicPhaseCoefficientAuthority C Q)
     V.VectorCyclicPhaseInversionAuthority authority
   vectorInversion left right h = R.vectorInversionFromCharacterResolution authority
     (resolution left right h)
+
+
+  -- The normalization coordinate is formally real. Only the original
+  -- base conjugation and the reality of beta are required.
+  module Conjugation (star : C → C)
+    (starZero : star z ≡ z)
+    (starOne : star u ≡ u)
+    (starAdd : ∀ x y → star (x ⊕ y) ≡ star x ⊕ star y)
+    (starMul : ∀ x y → star (x ⊗ y) ≡ star x ⊗ star y)
+    (starBeta : star beta ≡ beta) where
+
+    starPair : Pair → Pair
+    starPair (pair a b) = pair (star a) (star b)
+
+    zeroFixed : starPair zeroPair ≡ zeroPair
+    zeroFixed = pairExt starZero starZero
+
+    alphaFixed : starPair alpha ≡ alpha
+    alphaFixed = pairExt starZero starOne
+
+    starEmbed : ∀ x → starPair (embed x) ≡ embed (star x)
+    starEmbed x = pairExt refl starZero
+
+    pairStarAdd : ∀ x y → starPair (x ⊞ y) ≡ starPair x ⊞ starPair y
+    pairStarAdd (pair a b) (pair c d) = pairExt (starAdd a c) (starAdd b d)
+
+    pairStarMul : ∀ x y → starPair (x ⊠ y) ≡ starPair x ⊠ starPair y
+    pairStarMul (pair a b) (pair c d) = pairExt
+      (trans (starAdd (a ⊗ c) (beta ⊗ (b ⊗ d)))
+        (cong₂ _⊕_ (starMul a c)
+          (trans (starMul beta (b ⊗ d))
+            (cong₂ _⊗_ starBeta (starMul b d)))))
+      (trans (starAdd (a ⊗ d) (b ⊗ c))
+        (cong₂ _⊕_ (starMul a d) (starMul b c)))
+
+    adjointEntry : (∀ i k → star (P.phase A k i) ≡ P.inversePhase A i k) →
+      ∀ i k → starPair (Lift.K.forward k i) ≡ Lift.K.inverse i k
+    adjointEntry h i k =
+      trans (pairStarMul alpha (embed (P.phase A k i)))
+        (cong₂ _⊠_ alphaFixed
+          (trans (starEmbed (P.phase A k i)) (cong embed (h i k))))
+
+    mulOneR : ∀ x → x ⊠ onePair ≡ x
+    mulOneR x = trans (mulComm x onePair) (mulOneL x)
+
+    -- Unit mass of the uniform clean preparation follows from the SAME
+    -- scalar normalization, not another independent norm-one premise.
+    scalarUniformMass : beta ⊗ Base.K.sum (allFin Q) (λ _ → u) ≡ u →
+      Lift.K.sum (allFin Q) (λ _ → starPair alpha ⊠ alpha) ≡ onePair
+    scalarUniformMass h =
+      trans (Lift.K.sumCong (allFin Q) _ _ (λ _ →
+        trans (cong (_⊠ alpha) alphaFixed)
+          (sym (mulOneR (alpha ⊠ alpha)))))
+        (trans (B.sumAllScaleLeft (M.ops authority) pairLaws
+          (alpha ⊠ alpha) (allFin Q) (λ _ → onePair))
+          (normalized h))
