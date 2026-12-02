@@ -1,6 +1,7 @@
 #pragma once
 // Original midpoint tree, ordered dependency levels, no CPU arithmetic fallback.
 // Leaf construction, exact division, valuation and sign remain existing owners.
+#include "../paper9_native_receipt_format.hpp"
 namespace paper9_gpu_tree {
 struct Entry {unsigned a,b,level;size_t l,r;P9::Node node;Z factor=1;};
 struct Plan {
@@ -16,7 +17,7 @@ struct Plan {
 };
 static void factorText(std::ostream& os,const Z& z){os<<z.get_str()<<'\n';}
 template<class Backend>
-static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins){
+static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins,std::ostream* canonical=nullptr){
  need(a<b&&b<=256);
  P9::Atlas atlas(6*b);Plan plan;size_t root=plan.build(a,b,atlas);
  for(size_t level=1;level<plan.levels.size();++level){
@@ -51,26 +52,45 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
  const auto& node=plan.nodes[root].node;need(got.str()==refTrace.str());
  need(node.x.p==cpu.x.p&&node.x.q==cpu.x.q&&node.x.t==cpu.x.t);
  need(node.x.p==ref.p&&node.x.q==ref.q&&node.x.t==ref.t);
+ if(canonical){
+  canonical->write("P9GCD1\n",7);paper9_receipt::writeU32(*canonical,b-a);
+  // The compact receipt format is rooted at zero, not arbitrary intervals.
+  need(a==0);
+  for(const auto& e:plan.nodes)if(e.level)paper9_receipt::writeFactor(*canonical,e.factor);
+  need(bool(*canonical));
+ }
  std::cout<<"RESIDENT_TREE interval="<<a<<":"<<b<<" levels="<<plan.levels.size()<<" trace_sha="<<sha(got.str())<<" exact=1\n"<<std::flush;
  return node;
 }
-// Same strict one-floor endpoint consumer as pinned original GMP source;
-// independent original certify() comparison; not immutable bundle publication.
+// Same literal native receipt and one-floor endpoint as original GMP.
 template<class Backend>
-static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned digits,size_t& joins){
+static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned digits,size_t& joins,
+ const char* receiptPath=nullptr,const char* tracePath=nullptr){
+ need((receiptPath==nullptr)==(tracePath==nullptr)&&digits<=3000);
  unsigned n=digits/14+2,bits=static_cast<unsigned>(ceil(digits*log2(10.0)))+64;
  Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
  for(unsigned attempt=1;attempt<=4;++attempt){
-  auto s=run(h,gpu,valuationSpv,0,n,joins).x;
+  std::ostringstream trace(std::ios::out|std::ios::binary);
+  auto s=run(h,gpu,valuationSpv,0,n,joins,tracePath?&trace:nullptr).x;
+  auto leaf=split(n,n+1,2);
+  Triple adjacent{s.p*leaf.p,s.q*leaf.q,s.t*leaf.q+s.p*leaf.t};
   Z scale=Z(1)<<bits,z,radicand=10005*scale*scale;mpz_sqrt(z.get_mpz_t(),radicand.get_mpz_t());
-  Z pn=Z(-24)*(2*n-1)*(6*n-5)*(6*n-1),qn=C*Z(n)*n*n;
-  Z lo=s.t,loD=s.q,hi=s.t*qn+s.p*pn*(A+B*n),hiD=s.q*qn;
-  need(lo>0&&hi>0);if(hi*loD<lo*hiD){swap(lo,hi);swap(loD,hiD);}
-  Z numLow=Z(426880)*z*decimal*hiD,denLow=scale*hi;
-  Z numHigh=Z(426880)*(z+1)*decimal*loD,denHigh=scale*lo;
-  Z x=floor_div(numLow,denLow);
-  if(numHigh<(x+1)*denHigh){
-   auto receipt=::certify(digits,2,true,true);need(x.get_str().size()==receipt.length&&sha(x.get_str())==receipt.digest);
+  need(z*z<=radicand&&radicand<(z+1)*(z+1));
+  auto w=paper9_receipt::window(s,adjacent,z,scale);
+  need(w.lowN*w.highD<=w.highN*w.lowD);
+  Z x=floor_div(w.lowN*decimal,w.lowD);
+  need(x*w.lowD<=w.lowN*decimal&&w.lowN*decimal<(x+1)*w.lowD);
+  if(w.highN*decimal<(x+1)*w.highD){
+   auto receipt=::certify(digits,2,true,true);auto output=x.get_str();
+   need(output.size()==receipt.length&&sha(output)==receipt.digest);
+   if(receiptPath){
+    std::ofstream out(receiptPath),factors(tracePath,std::ios::binary);
+    need(bool(out)&&bool(factors));
+    paper9_receipt::writeReceipt(out,digits,n,bits,s,adjacent,z,scale,w,output);
+    auto bytes=trace.str();factors.write(bytes.data(),static_cast<std::streamsize>(bytes.size()));
+    out.close();factors.close();need(bool(out)&&bool(factors));
+    std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits<<" sha="<<receipt.digest<<"\n";
+   }
    std::cout<<"RESIDENT_CERTIFIED digits="<<digits<<" cutoff="<<n<<" attempts="<<attempt<<" sha="<<receipt.digest<<"\n"<<std::flush;return;
   }
   n+=std::max(1u,n/16);bits+=std::max(32u,bits/16);

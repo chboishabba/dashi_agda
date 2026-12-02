@@ -32,22 +32,12 @@ static void require(bool b, const char* msg) {
 // Compact trace: deterministic midpoint topology and leaves; retain only
 // positive projective cancellation factors in postorder. Zero byte count
 // denotes g=1, not a zero factor. All integers are big-endian.
-static void writeU32(std::ostream& out,uint32_t x) {
- unsigned char bytes[4]={static_cast<unsigned char>(x>>24),static_cast<unsigned char>(x>>16),
-                         static_cast<unsigned char>(x>>8),static_cast<unsigned char>(x)};
- out.write(reinterpret_cast<const char*>(bytes),4);
-}
-static void writeFactor(std::ostream& out,const Z& g) {
- require(g>0,"nonpositive compact factor");
- if(g==1){writeU32(out,0);return;}
- size_t bytes=(mpz_sizeinbase(g.get_mpz_t(),2)+7)/8,count=0;
- require(bytes<=std::numeric_limits<uint32_t>::max(),"compact factor too large");
- std::vector<unsigned char> buf(bytes);
- mpz_export(buf.data(),&count,1,1,1,0,g.get_mpz_t());
- require(count==bytes,"compact factor length mismatch");
- writeU32(out,static_cast<uint32_t>(count));
- out.write(reinterpret_cast<const char*>(buf.data()),count);
-}
+#include "paper9_native_receipt_format.hpp"
+using paper9_receipt::writeU32;
+using paper9_receipt::writeFactor;
+using paper9_receipt::Window;
+using paper9_receipt::window;
+using paper9_receipt::writeReceipt;
 static Triple reducedMerge(Triple l,Triple r,unsigned width,unsigned threshold,std::ostream& out) {
   require(l.q>0&&r.q>0,"nonpositive child denominator");
   Z g=1;
@@ -187,31 +177,6 @@ struct PrefixDAG {
   previous.emplace(std::move(stage));
  }
 };
-struct Window {
- Z lowN,lowD,highN,highD;
-};
-static Window window(const Triple& a,const Triple& b,const Z& r,const Z& scale) {
- require(a.q>0&&b.q>0&&a.t>0&&b.t>0&&scale>0,"invalid interval denominators");
- const Triple* lo=&a;const Triple* hi=&b;
- if(a.t*b.q>b.t*a.q)std::swap(lo,hi);
- return {Z(426880)*r*hi->q,scale*hi->t,
-         Z(426880)*(r+1)*lo->q,scale*lo->t};
-}
-
-static void writeReceipt(std::ostream& o,unsigned digits,unsigned n,unsigned bits,
-                         const Triple& a,const Triple& b,const Z& r,const Z& scale,
-                         const Window& w,const std::string& x) {
- o<<"schema paper9-gmp-native-coordinate-v1\n";
- o<<"formal_status source_written_unaccepted\n";
- o<<"digits "<<digits<<"\ncutoff "<<n<<"\nroot_bits "<<bits<<"\n";
- o<<"prefix "<<a.p<<" "<<a.q<<" "<<a.t<<"\n";
- o<<"next_prefix "<<b.p<<" "<<b.q<<" "<<b.t<<"\n";
- o<<"sqrt "<<r<<" "<<scale<<"\n";
- o<<"low "<<w.lowN<<" "<<w.lowD<<"\n";
- o<<"high "<<w.highN<<" "<<w.highD<<"\n";
- o<<"floor "<<x<<"\nsha "<<paper9_prefix_batch::digest(x)<<"\n";
-}
-
 static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* session=nullptr,unsigned requestedNext=0,paper9_valuation::StableForest* forestSession=nullptr,paper9_valuation::SharedPrefixSession* sharedSession=nullptr) {
  try {
   const bool batch=argc>=2&&std::string(argv[1])=="--batch";

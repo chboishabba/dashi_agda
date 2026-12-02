@@ -28,7 +28,8 @@ MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
          "valuation4_dag_adaptive":"--compact-trace-valuation4-dag-adaptive",
          "valuation4_dag_peeled":"--compact-trace-valuation4-dag-peeled",
          "uncached_forest_peeled":"--compact-trace-uncached-forest-peeled",
-         "stable_forest_peeled":"--compact-trace-stable-forest-peeled"}
+         "stable_forest_peeled":"--compact-trace-stable-forest-peeled",
+         "gpu_ntt":"--compact-trace-gpu-ntt","gpu_schoolbook":"--compact-trace-gpu-schoolbook"}
 
 def digest(path):
     h=hashlib.sha256()
