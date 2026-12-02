@@ -86,8 +86,10 @@ def main():
             fr={k:int(v) for k,v in (s.split("=",1) for s in lines[0].split()[1:])}
             if fr["requests"]!=1+rr["series_repairs"] or int(counter["trace_traversals"])!=1 or int(counter["discarded_traces"])!=0:
                 raise ValueError("forest deferred trace accounting")
-            if not 0<=fr["retained_payload"]<=fr["peak_retained_payload"]<=fr["payload_budget"]:
+            if not 0<=fr["retained_payload"]<=fr["peak_retained_payload_upper"]<=fr["payload_budget"]:
                 raise ValueError("forest budget")
+            if not 0<=fr["trace_retained_payload"]<=fr["payload_budget"]//4 or fr["trace_computed_merges"]<0 or fr["trace_reused_merges"]<0:
+                raise ValueError("canonical trace accounting")
         if m=="stable_forest_peeled":
             lines=[l for l in r["stdout"].splitlines() if l.startswith("CANONICAL_CACHE_SUMMARY ")]
             if len(lines)!=1: raise ValueError("canonical cache counters")
