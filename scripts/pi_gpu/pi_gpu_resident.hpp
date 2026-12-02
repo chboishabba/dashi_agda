@@ -4,7 +4,7 @@
 // Domain arithmetic remains the original Paper 9 shader chain.
 struct ResidentProducts {
  static constexpr U cap=4096, coeffCap=2*cap-1, colCap=coeffCap+2,
-   tilesCap=(cap+255)/256, blockCap=(colCap+255)/256, batchCap=4;
+   tilesCap=(cap+255)/256, blockCap=(colCap+255)/256, batchCap=16;
  enum B { A, Boperand, Partial, Coeff, Init, Local, Summary, Prefix,
           Spare, Result, Status, Upload, Download, BufferCount };
  struct Buffer {VkBuffer b{};VkDeviceMemory m{};VkDeviceSize bytes{};};

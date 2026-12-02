@@ -1,0 +1,78 @@
+#pragma once
+// Original midpoint tree, ordered dependency levels, no CPU arithmetic fallback.
+// Leaf construction, exact division, valuation and sign remain existing owners.
+namespace paper9_gpu_tree {
+struct Entry {unsigned a,b,level;size_t l,r;P9::Node node;Z factor=1;};
+struct Plan {
+ std::vector<Entry> nodes;std::vector<std::vector<size_t>> levels;
+ size_t build(unsigned a,unsigned b,const P9::Atlas& atlas){
+  need(a<b);
+  if(b-a==1){auto idx=nodes.size();nodes.push_back({a,b,0,0,0,P9::leaf(a,&atlas),1});return idx;}
+  unsigned m=a+(b-a)/2;size_t l=build(a,m,atlas),r=build(m,b,atlas);
+  unsigned level=1+std::max(nodes[l].level,nodes[r].level);
+  if(levels.size()<=level)levels.resize(level+1);
+  size_t idx=nodes.size();nodes.push_back({a,b,level,l,r,{},1});levels[level].push_back(idx);return idx;
+ }
+};
+static void factorText(std::ostream& os,const Z& z){os<<z.get_str()<<'\n';}
+static P9::Node run(Host& h,ResidentProducts& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins){
+ need(a<b&&b<=256);
+ P9::Atlas atlas(6*b);Plan plan;size_t root=plan.build(a,b,atlas);
+ for(size_t level=1;level<plan.levels.size();++level){
+  auto& row=plan.levels[level];
+  for(size_t first=0;first<row.size();first+=ResidentProducts::batchCap/4){
+   size_t last=std::min(row.size(),first+ResidentProducts::batchCap/4);
+   struct Pending {size_t idx;P9::LedgerCut cut;std::array<std::pair<Z,Z>,4> ops;};
+   std::vector<Pending> pending;std::vector<ResidentProducts::Operand> inputs;
+   for(size_t j=first;j<last;++j){
+    size_t idx=row[j];auto& e=plan.nodes[idx];const auto& l=plan.nodes[e.l].node;const auto& r=plan.nodes[e.r].node;
+    auto cut=deviceCut(h,valuationSpv,l,r);Z g=P9::product(cut.g,0,cut.g.size()),lp=l.x.p,rq=r.x.q;
+    Z independent;mpz_gcd(independent.get_mpz_t(),lp.get_mpz_t(),rq.get_mpz_t());need(g==independent);
+    e.factor=g;P9::divide(lp,g);P9::divide(rq,g);
+    Pending task{idx,std::move(cut),{{{lp,r.x.p},{l.x.q,rq},{l.x.t,rq},{lp,r.x.t}}}};
+    for(auto& xy:task.ops)inputs.emplace_back(magnitude(xy.first),magnitude(xy.second));
+    pending.push_back(std::move(task));
+   }
+   auto out=gpu.run(inputs);
+   for(size_t j=0;j<pending.size();++j){
+    auto& task=pending[j];std::array<Z,4> z;
+    for(size_t i=0;i<4;++i){auto& w=out[4*j+i];auto& xy=task.ops[i];z[i]=readWords(w.data(),w.size());
+     if((xy.first<0)!=(xy.second<0))z[i]=-z[i];need(z[i]==xy.first*xy.second);}
+    Triple t{z[0],z[1],z[2]+z[3]};auto& e=plan.nodes[task.idx];
+    need(abs(t.p)==P9::product(task.cut.p,0,task.cut.p.size())&&t.q==P9::product(task.cut.q,0,task.cut.q.size()));
+    e.node={std::move(t),std::move(task.cut.p),std::move(task.cut.q)};++joins;
+   }
+  }
+ }
+ // Original canonical factor stream, independent walk, and original GMP root.
+ std::ostringstream got,refTrace;for(auto& e:plan.nodes)if(e.level)factorText(got,e.factor);
+ auto cpu=P9::walk(a,b,&atlas,1,true,&refTrace,factorText);auto ref=split(a,b,2);
+ const auto& node=plan.nodes[root].node;need(got.str()==refTrace.str());
+ need(node.x.p==cpu.x.p&&node.x.q==cpu.x.q&&node.x.t==cpu.x.t);
+ need(node.x.p==ref.p&&node.x.q==ref.q&&node.x.t==ref.t);
+ std::cout<<"RESIDENT_TREE interval="<<a<<":"<<b<<" levels="<<plan.levels.size()<<" trace_sha="<<sha(got.str())<<" exact=1\n"<<std::flush;
+ return node;
+}
+// Same strict one-floor endpoint consumer as pinned original GMP source;
+// independent original certify() comparison; not immutable bundle publication.
+static void certifyDigits(Host& h,ResidentProducts& gpu,const char* valuationSpv,unsigned digits,size_t& joins){
+ unsigned n=digits/14+2,bits=static_cast<unsigned>(ceil(digits*log2(10.0)))+64;
+ Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
+ for(unsigned attempt=1;attempt<=4;++attempt){
+  auto s=run(h,gpu,valuationSpv,0,n,joins).x;
+  Z scale=Z(1)<<bits,z,radicand=10005*scale*scale;mpz_sqrt(z.get_mpz_t(),radicand.get_mpz_t());
+  Z pn=Z(-24)*(2*n-1)*(6*n-5)*(6*n-1),qn=C*Z(n)*n*n;
+  Z lo=s.t,loD=s.q,hi=s.t*qn+s.p*pn*(A+B*n),hiD=s.q*qn;
+  need(lo>0&&hi>0);if(hi*loD<lo*hiD){swap(lo,hi);swap(loD,hiD);}
+  Z numLow=Z(426880)*z*decimal*hiD,denLow=scale*hi;
+  Z numHigh=Z(426880)*(z+1)*decimal*loD,denHigh=scale*lo;
+  Z x=floor_div(numLow,denLow);
+  if(numHigh<(x+1)*denHigh){
+   auto receipt=::certify(digits,2,true,true);need(x.get_str().size()==receipt.length&&sha(x.get_str())==receipt.digest);
+   std::cout<<"RESIDENT_CERTIFIED digits="<<digits<<" cutoff="<<n<<" attempts="<<attempt<<" sha="<<receipt.digest<<"\n"<<std::flush;return;
+  }
+  n+=std::max(1u,n/16);bits+=std::max(32u,bits/16);
+ }
+ throw std::runtime_error("resident strict admission attempt cap");
+}
+}

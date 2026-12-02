@@ -2,6 +2,7 @@
 #define PAPER9_LITERAL_NO_MAIN
 #include "check_pi_gpu_literal_joins.cpp"
 #include "pi_gpu_resident.hpp"
+#include "pi_gpu_source_tree.hpp"
 int main(int argc,char** argv){try{
  if(argc!=11){std::cerr<<"usage: resident valuation partial reduce init scan emit block offset refusal device\n";return 2;}
  std::array<const char*,9> shaders{argv[1],argv[2],argv[3],argv[4],argv[5],argv[6],argv[7],argv[8],argv[9]};
@@ -46,6 +47,10 @@ int main(int argc,char** argv){try{
   need(abs(z[0])==P9::product(cut.p,0,cut.p.size())&&z[1]==P9::product(cut.q,0,cut.q.size()));
   ++joins;std::cout<<"RESIDENT_LITERAL interval="<<a<<":"<<b<<" exact=1\n"<<std::flush;
  }
+ size_t treeJoins=0;
+ (void)paper9_gpu_tree::run(h,gpu,shaders[0],3,19,treeJoins);
+ for(unsigned digits:{32u,128u,512u})paper9_gpu_tree::certifyDigits(h,gpu,shaders[0],digits,treeJoins);
+ std::cout<<"RESIDENT_TREE_PASS joins="<<treeJoins<<" products="<<4*treeJoins<<" certified_cutoffs=3\n" ;
  std::cout<<"RESIDENT_GPU_PASS products="<<exact+4*joins<<" joins="<<joins<<" refusal_controls=1 recovery=1 resident_submissions="<<gpu.submissions<<" submit_fence_ms="<<gpu.submitMs<<" wall_ms="<<std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count()<<"\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
