@@ -31,28 +31,33 @@ module Source {n : Nat} (bases : V.Vec Nat n) where
   literal : (j : Nat) → LeafReceipt j → Leaf
   literal j r = leaf (chart r) (CH.sourceLeaf j)
 
-  module Prefix (receiptAt : (j : Nat) → LeafReceipt j) where
-    ordered : Nat → List Leaf
-    ordered zero = []
-    ordered (suc j) = T.append (ordered j) (literal j (receiptAt j) ∷ [])
+  -- A finite atlas only has to cover the requested finite prefix.
+  -- Never require one finite prime support to cover every natural j.
+  data Receipts : Nat → Set where
+    none : Receipts zero
+    snoc : ∀ {j} → Receipts j → LeafReceipt j → Receipts (suc j)
 
-    literalFold : (j : Nat) → RawFold.word (ordered j) ≡ CH.sourcePrefix j
-    literalFold zero = refl
-    literalFold (suc j) =
-      trans (RawFold.appendLaw (ordered j) (literal j (receiptAt j) ∷ []))
-        (cong₂ S.merge (literalFold j) (T.rawRight (CH.sourceLeaf j)))
+  ordered : ∀ {j} → Receipts j → List Leaf
+  ordered none = []
+  ordered (snoc {j} rs r) = T.append (ordered rs) (literal j r ∷ [])
 
-    literalReopening : ∀ {t x} (j : Nat) → Checked t x →
-      T.leaves t ≡ ordered j →
-      CH.sourcePrefix j ≡ L.scale (I.+ (decode (removed t))) x
-    literalReopening {t} j checked address =
-      trans (sym (literalFold j))
-        (trans (cong RawFold.word (sym address))
-          (trans (sym (RawFold.treeWord t)) (reopenTree checked)))
+  literalFold : ∀ {j} (rs : Receipts j) → RawFold.word (ordered rs) ≡ CH.sourcePrefix j
+  literalFold none = refl
+  literalFold (snoc {j} rs r) =
+    trans (RawFold.appendLaw (ordered rs) (literal j r ∷ []))
+      (cong₂ S.merge (literalFold rs) (T.rawRight (CH.sourceLeaf j)))
 
-    literalSameCutoff : ∀ {l r x y} (j : Nat) → Checked l x → Checked r y →
-      T.leaves l ≡ ordered j → T.leaves r ≡ ordered j → x ≡ y
-    literalSameCutoff j cl cr left right = exactSameLeaves cl cr (trans left (sym right))
+  literalReopening : ∀ {t x j} (rs : Receipts j) → Checked t x →
+    T.leaves t ≡ ordered rs →
+    CH.sourcePrefix j ≡ L.scale (I.+ (decode (removed t))) x
+  literalReopening {t} rs checked address =
+    trans (sym (literalFold rs))
+      (trans (cong RawFold.word (sym address))
+        (trans (sym (RawFold.treeWord t)) (reopenTree checked)))
+
+  literalSameCutoff : ∀ {l r x y j} (rs : Receipts j) → Checked l x → Checked r y →
+    T.leaves l ≡ ordered rs → T.leaves r ≡ ordered rs → x ≡ y
+  literalSameCutoff rs cl cr left right = exactSameLeaves cl cr (trans left (sym right))
 
 -- Source leaf receipts and local exact division witnesses are constructive
 -- inputs. Master HyperfabricPrimeMultiplicityExact gives product-count
