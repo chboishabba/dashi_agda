@@ -75,15 +75,14 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
  return node;
 }
 // Same literal native receipt and one-floor endpoint as original GMP.
-template<class Backend>
-static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned digits,size_t& joins,
+template<class Root,class Trace>
+static void certifySource(Root&& root,Trace&& emit,unsigned digits,
  const char* receiptPath=nullptr,const char* tracePath=nullptr,unsigned cutoffCap=256){
  need((receiptPath==nullptr)==(tracePath==nullptr)&&cutoffCap>=2&&cutoffCap<=(1u<<20)&&digits/14+2<=cutoffCap);
  unsigned n=digits/14+2,bits=static_cast<unsigned>(ceil(digits*log2(10.0)))+64;
  Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
  for(unsigned attempt=1;attempt<=4;++attempt){
-  std::ostringstream trace(std::ios::out|std::ios::binary);
-  auto s=run(h,gpu,valuationSpv,0,n,joins,tracePath?&trace:nullptr,cutoffCap).x;
+  auto s=root(n);
   auto leaf=split(n,n+1,2);
   Triple adjacent{s.p*leaf.p,s.q*leaf.q,s.t*leaf.q+s.p*leaf.t};
   Z scale=Z(1)<<bits,z,radicand=10005*scale*scale;mpz_sqrt(z.get_mpz_t(),radicand.get_mpz_t());
@@ -99,7 +98,7 @@ static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned
     std::ofstream out(receiptPath),factors(tracePath,std::ios::binary);
     need(bool(out)&&bool(factors));
     paper9_receipt::writeReceipt(out,digits,n,bits,s,adjacent,z,scale,w,output);
-    auto bytes=trace.str();factors.write(bytes.data(),static_cast<std::streamsize>(bytes.size()));
+    emit(n,factors);
     out.close();factors.close();need(bool(out)&&bool(factors));
     std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits<<" sha="<<receipt.digest<<"\n";
    }
@@ -108,5 +107,17 @@ static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned
   n+=std::max(1u,n/16);bits+=std::max(32u,bits/16);
  }
  throw std::runtime_error("resident strict admission attempt cap");
+}
+template<class Backend>
+static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned digits,size_t& joins,
+ const char* receiptPath=nullptr,const char* tracePath=nullptr,unsigned cutoffCap=256){
+ std::string bytes;
+ certifySource([&](unsigned n){
+  std::ostringstream trace(std::ios::out|std::ios::binary);
+  auto node=run(h,gpu,valuationSpv,0,n,joins,tracePath?&trace:nullptr,cutoffCap);
+  if(tracePath)bytes=trace.str();
+  return std::move(node.x);
+ },[&](unsigned,std::ostream& out){out.write(bytes.data(),static_cast<std::streamsize>(bytes.size()));},
+ digits,receiptPath,tracePath,cutoffCap);
 }
 }
