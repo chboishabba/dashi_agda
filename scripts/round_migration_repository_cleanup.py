@@ -91,7 +91,7 @@ def build_inventory(root: Path, index=None) -> dict:
     }
 
 
-def _fresh_closed_candidates(root: Path, candidates: list[dict]) -> tuple[set[str], dict]:
+def _fresh_closed_candidates(root: Path, candidates: list[dict], quarantine: Path | None = None) -> tuple[set[str], dict]:
     """Recompute the reverse-import gate immediately before any move."""
     index = build_dependency_index(root)
     candidate_modules = {row["module"] for row in candidates}
@@ -106,18 +106,30 @@ def _fresh_closed_candidates(root: Path, candidates: list[dict]) -> tuple[set[st
         if source_hash(source) != row.get("sha256"):
             blocked[module] = "stale-source"
             continue
+        if quarantine is not None and (quarantine / row["path"]).exists():
+            blocked[module] = "quarantine-collision"
+            continue
         importers = set(index.reverse_imports.get(module, ()))
         outside = sorted(importer for importer in importers if importer not in candidate_modules)
         if outside:
             blocked[module] = "fresh-live-importers:" + ",".join(outside[:8])
             continue
         eligible.add(module)
+    # A blocked candidate is a retained importer, not an eligible island member.
+    while True:
+        remove = {module for module in eligible
+                  if set(index.reverse_imports.get(module, ())) - eligible}
+        if not remove:
+            break
+        for module in remove:
+            blocked[module] = "retained-importer"
+        eligible.difference_update(remove)
     return eligible, {"checked_modules": len(candidates), "eligible_modules": len(eligible), "blocked": blocked}
 
 
 def apply_quarantine(root: Path, inventory: dict, quarantine: Path) -> tuple[list[dict], dict]:
     candidates = [row for row in inventory["modules"] if row["closed_historical_island"]]
-    eligible, gate = _fresh_closed_candidates(root, candidates)
+    eligible, gate = _fresh_closed_candidates(root, candidates, quarantine)
     quarantine.mkdir(parents=True, exist_ok=True)
     results: list[dict] = []
     moved: list[tuple[Path, Path]] = []
@@ -125,7 +137,7 @@ def apply_quarantine(root: Path, inventory: dict, quarantine: Path) -> tuple[lis
         for row in candidates:
             module = row["module"]
             if module not in eligible:
-                results.append({"module": module, "status": "fresh-graph-or-source-gate-skipped"})
+                results.append({"module": module, "status": "quarantine-collision-skipped" if gate["blocked"].get(module) == "quarantine-collision" else "fresh-graph-or-source-gate-skipped"})
                 continue
             source = root / row["path"]
             destination = quarantine / row["path"]
@@ -208,6 +220,7 @@ def main() -> int:
     stage_receipt = {"status": "not-requested"}
     if args.apply:
         update_rgignore(root, filter_report, Path(".rgignore"))
+        update_rgignore(root, filter_report, Path(".ignore"))
         if args.run_existing_stages:
             stage_receipt = run_existing_safe_stages(root)
     quarantine_path = args.quarantine if args.quarantine.is_absolute() else root / args.quarantine

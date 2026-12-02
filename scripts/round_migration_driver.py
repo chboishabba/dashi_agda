@@ -24,28 +24,19 @@ def _run(root: Path, args: list[str]) -> None:
     subprocess.run([sys.executable, *args], cwd=root, check=True)
 
 
-# Search hygiene is independent of theorem migration and Agda verification.
-SEARCH_FILTER = "# BEGIN historical round search filter\n# Search-only: historical iteration files remain valid Agda sources.\n# Use rg --no-ignore -g '*.agda' PATTERN DASHI for historical searches.\nDASHI/**/*Round[0-9]*.agda\nDASHI/**/R[0-9][0-9][0-9]*.agda\nDASHI/**/*R[0-9][0-9][0-9]Exact.agda\nDASHI/**/*R[0-9][0-9][0-9][0-9]Exact.agda\n# END historical round search filter\n"
-
-
 def tidy_search(root: Path) -> list[str]:
-    """Keep default search filters in sync without moving or editing proof files."""
-    start = "# BEGIN historical round search filter"
-    end = "# END historical round search filter"
+    """Refresh evidence-based filters without altering proof sources."""
+    try:
+        from scripts.round_search_filter import build_report, update_rgignore
+    except ModuleNotFoundError:
+        from round_search_filter import build_report, update_rgignore
+    report = build_report(root)
     changed = []
     for name in (".rgignore", ".ignore"):
         path = root / name
-        previous = path.read_text(encoding="utf-8") if path.is_file() else ""
-        if start in previous or end in previous:
-            if previous.count(start) != 1 or previous.count(end) != 1 or previous.index(start) > previous.index(end):
-                raise ValueError(f"malformed historical search filter: {path}")
-            head, remainder = previous.split(start, 1)
-            _, tail = remainder.split(end, 1)
-            updated = head + SEARCH_FILTER.rstrip("\n") + tail
-        else:
-            updated = previous.rstrip("\n") + ("\n\n" if previous else "") + SEARCH_FILTER
-        if updated != previous:
-            path.write_text(updated, encoding="utf-8")
+        before = path.read_bytes() if path.exists() else b""
+        update_rgignore(root, report, Path(name))
+        if path.read_bytes() != before:
             changed.append(name)
     return changed
 
@@ -369,7 +360,11 @@ def main() -> int:
                         help="with --mechanical-cleanup, update filters and quarantine closed historical islands")
     parser.add_argument("--tidy-search", action="store_true",
                         help="update search filters only; no proof edits, scan, Agda or quarantine")
+    parser.add_argument("--cleanup-acceptance", action="store_true", help="read-only final archive and search acceptance")
     args = parser.parse_args()
+    if args.cleanup_acceptance:
+        _run(args.repo_root.resolve(), ["scripts/round_cleanup_acceptance.py"])
+        return 0
     if args.mechanical_cleanup:
         command = [
             "scripts/round_migration_repository_cleanup.py",

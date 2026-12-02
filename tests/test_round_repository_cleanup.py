@@ -56,3 +56,17 @@ def test_legacy_filename_filter_is_removed(tmp_path):
     text = (root / ".rgignore").read_text(encoding="utf-8")
     assert "historical round search filter" not in text
     assert "Round1Exact.agda" not in text
+
+def test_blocked_candidate_retains_its_dependencies(tmp_path):
+    root = repo(tmp_path)
+    dependent = root / "DASHI" / "Round2Exact.agda"
+    dependent.write_text("module DASHI.Round2Exact where\nimport DASHI.Round1Exact\n", encoding="utf-8")
+    inventory = build_inventory(root)
+    quarantine = root / ".dashi" / "q"
+    collision = quarantine / "DASHI" / "Round2Exact.agda"
+    collision.parent.mkdir(parents=True)
+    collision.write_text("existing", encoding="utf-8")
+    applied, gate = apply_quarantine(root, inventory, quarantine)
+    assert gate["eligible_modules"] == 0
+    assert dependent.exists()
+    assert (root / "DASHI" / "Round1Exact.agda").exists()

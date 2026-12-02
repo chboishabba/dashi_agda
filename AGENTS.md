@@ -165,14 +165,10 @@ Read `scripts/ns_a_schwartz_fourier_same_object.py` and roadmap first.
 
 ## Default proof search: historical iteration noise
 
-For ordinary proof discovery, use `rg -g '*.agda' PATTERN DASHI`. The root
-`.rgignore` and `.ignore` intentionally suppress explicit Round-numbered
-filenames and common three-/four-digit R iteration filename forms in DASHI.
-These are search heuristics, not proof classification or deletion authority;
-some live mathematical sources may match them. If a canonical search is
-insufficient, search historical sources with
-`rg --no-ignore -g '*.agda' PATTERN DASHI` or read the exact imported file.
-Refresh the shared filter with
-`python scripts/round_migration_driver.py --tidy-search`. This mode does not
-rewrite proofs, run Agda, or quarantine anything. Do not solve open theorems
-as part of routine repository tidying.
+Use `rg -g '*.agda' PATTERN DASHI` for active proof sources. Retained
+Round/R-numbered proofs must stay visible; only generated receipts and
+recoverable quarantine are excluded by default. Use `rg --hidden --no-ignore`
+on the archive explicitly for historical recovery. Refresh both ignore files
+with `python scripts/round_migration_driver.py --tidy-search`.
+Run `python scripts/round_cleanup_acceptance.py` for final mechanical
+acceptance. Do not solve open theorems during routine tidying.
