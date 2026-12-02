@@ -10,6 +10,10 @@ import DASHI.Foundations.Base369Nat as B369
 import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as P
 import DASHI.Algebra.Quantum.ShorFiniteVectorAmplitudeRegisterExact as V
 import DASHI.Algebra.Quantum.ShorCyclicCharacterResolutionExact as R
+import DASHI.Crypto.ShorFiniteVectorBornWeightsExact as W
+import DASHI.Crypto.ShorFiniteVectorBornProbabilityExact as Prob
+import DASHI.Crypto.ShorFiniteVectorBornNormalizationExact as Norm
+import DASHI.Crypto.ShorFiniteVectorBornNonnegativeExact as NN
 
 module Transport {C D Q} (A : P.CyclicPhaseCoefficientAuthority C Q)
   (B : P.CyclicPhaseCoefficientAuthority D Q)
@@ -130,3 +134,76 @@ module Transport {C D Q} (A : P.CyclicPhaseCoefficientAuthority C Q)
     vectorInversion : R.CyclicCharacterResolutionAuthority B →
       V.VectorCyclicPhaseInversionAuthority A
     vectorInversion target = R.vectorInversionFromCharacterResolution A (resolution target)
+
+
+  -- Pull back the ACTUAL target weight operations. Equality of physical
+  -- weights along forward evaluation does not need scalar injectivity.
+  mapState : ∀ {N} → V.VectorAmplitudeState Q N A → V.VectorAmplitudeState Q N B
+  mapState state = V.vectorAmplitudeState (V.classicalTag state)
+    (mapTable (V.amplitudeTable state))
+
+  module Born {Weight : Set} (target : W.CoefficientBornWeightAuthority B Weight)
+    (division : Prob.FiniteBornDivisionAuthority target)
+    (normal : Norm.FiniteBornNormalizationAlgebra division)
+    (nonnegative : NN.FiniteBornNonnegativeAuthority division) where
+
+    weights : W.CoefficientBornWeightAuthority A Weight
+    weights = W.coefficientBornWeightAuthority
+      (W.zeroWeight target) (W.addWeight target)
+      (λ x → W.normSquared target (embed x))
+      (trans (cong (W.normSquared target) zeroExact) (W.zeroCoefficientWeight target))
+
+    sourceDivision : Prob.FiniteBornDivisionAuthority weights
+    sourceDivision = Prob.finiteBornDivisionAuthority
+      (Prob.divideWeight division) (Prob.admissibleDenominatorWeight division)
+
+    sourceNormal : Norm.FiniteBornNormalizationAlgebra sourceDivision
+    sourceNormal = record
+      { oneWeight = Norm.oneWeight normal
+      ; zeroQuotient = Norm.zeroQuotient normal
+      ; addQuotient = Norm.addQuotient normal
+      ; selfQuotient = Norm.selfQuotient normal
+      }
+
+    sourceNonnegative : NN.FiniteBornNonnegativeAuthority sourceDivision
+    sourceNonnegative = record
+      { Nonnegative = NN.Nonnegative nonnegative
+      ; zeroNonnegative = NN.zeroNonnegative nonnegative
+      ; addNonnegative = NN.addNonnegative nonnegative
+      ; coefficientNonnegative = λ x → NN.coefficientNonnegative nonnegative (embed x)
+      ; quotientNonnegative = NN.quotientNonnegative nonnegative
+      }
+
+    foldExact : ∀ {J : Set} (f g : J → Weight) xs →
+      (∀ i → f i ≡ g i) →
+      W.sumWeights weights f xs ≡ W.sumWeights target g xs
+    foldExact f g [] eq = refl
+    foldExact f g (i ∷ is) eq =
+      cong₂ (W.addWeight target) (eq i) (foldExact f g is eq)
+
+    rowExact : ∀ {N} (state : V.VectorAmplitudeState Q N A) i →
+      W.exponentWeight weights state i ≡ W.exponentWeight target (mapState state) i
+    rowExact {N} state i = foldExact _ _ (allFin (suc N))
+      (λ j → cong (W.normSquared target) (sym (lookupMap (V.amplitudeTable state) i j)))
+
+    totalExact : ∀ {N} (state : V.VectorAmplitudeState Q N A) →
+      W.totalVectorWeight weights state ≡ W.totalVectorWeight target (mapState state)
+    totalExact state = foldExact _ _ (allFin Q) (rowExact state)
+
+    positiveTransport : ∀ {N} (state : V.VectorAmplitudeState Q N A) →
+      Prob.PositiveTotalWeight sourceDivision state →
+      Prob.PositiveTotalWeight division (mapState state)
+    positiveTransport state = subst (Prob.admissibleDenominatorWeight division)
+      (totalExact state)
+
+    probabilityExact : ∀ {N} (state : V.VectorAmplitudeState Q N A)
+      (positive : Prob.PositiveTotalWeight sourceDivision state) i →
+      Prob.exponentProbability sourceDivision state positive i ≡
+        Prob.exponentProbability division (mapState state) (positiveTransport state positive) i
+    probabilityExact state positive i = cong₂ (Prob.divideWeight division)
+      (rowExact state i) (totalExact state)
+
+    normalized : ∀ {N} (state : V.VectorAmplitudeState Q N A)
+      (positive : Prob.PositiveTotalWeight sourceDivision state) →
+      Norm.sumExponentProbabilities sourceDivision state positive ≡ Norm.oneWeight sourceNormal
+    normalized = Norm.sumExponentProbabilitiesIsOne sourceDivision sourceNormal
