@@ -1,5 +1,6 @@
 import MathlibUpstream.Analysis.DFT
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.Data.Complex.BigOperators
 
 /-!
 Concrete positive-dimension endpoint for the original upstream normalized DFT.
@@ -42,7 +43,7 @@ theorem normalizedTrivial (N : ℕ+) :
     (alpha N * alpha N) * (∑ _ : ZMod N, (1 : ℂ)) = 1 := by
   rw [← pow_two, alphaSquared]
   simp only [sum_const, nsmul_eq_mul, ZMod.card, mul_one]
-  exact div_mul_cancel₀ _ (Nat.cast_ne_zero.mpr N.ne_zero)
+  rw [one_div, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr N.ne_zero)]
 
 theorem characterZero (N : ℕ+) : character N 0 = 1 := by
   simp [character, AddChar.map_zero_eq_one]
@@ -144,5 +145,85 @@ theorem additiveCancellation (a b c : ℂ) (h : a + b = a + c) : b = c :=
 #print axioms differenceWitness
 #print axioms leftPairPower
 #print axioms canonicalLeft
+
+
+-- Instantiate the existing finite Born weight semantics on the same
+-- original matrix state. This is a mathematical probability law,
+-- not an implementation of physical or random sampling.
+section Born
+variable {Target : Type*} [Fintype Target]
+
+noncomputable def transform (N : ℕ+) (T : Matrix (ZMod N) Target ℂ) :
+    Matrix (ZMod N) Target ℂ :=
+  dftMatrix (root N) (rootPrimitive N) * T
+
+noncomputable def rowMass {N : ℕ+} (T : Matrix (ZMod N) Target ℂ) (i : ZMod N) : ℝ :=
+  ∑ j, Complex.normSq (T i j)
+
+noncomputable def totalMass {N : ℕ+} (T : Matrix (ZMod N) Target ℂ) : ℝ :=
+  ∑ i, rowMass T i
+
+noncomputable def probability {N : ℕ+} (T : Matrix (ZMod N) Target ℂ) (i : ZMod N) : ℝ :=
+  rowMass T i / totalMass T
+
+theorem rowMassNonnegative {N : ℕ+} (T : Matrix (ZMod N) Target ℂ) (i : ZMod N) :
+    0 ≤ rowMass T i := by
+  unfold rowMass
+  exact Finset.sum_nonneg (fun j _ => Complex.normSq_nonneg (T i j))
+
+theorem probabilityNonnegative {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) (i : ZMod N) : 0 ≤ probability T i :=
+  div_nonneg (rowMassNonnegative T i) h.le
+
+theorem probabilityNormalized {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) : (∑ i, probability T i) = 1 := by
+  unfold probability
+  rw [← Finset.sum_div]
+  exact div_self h.ne'
+
+theorem starMulReal (z : ℂ) : (star z * z).re = Complex.normSq z := by
+  rw [mul_comm]
+  change (z * Complex.conj z).re = _
+  rw [Complex.mul_conj]
+  rfl
+
+theorem gram (N : ℕ+) (T : Matrix (ZMod N) Target ℂ) :
+    (transform N T)ᴴ * transform N T = Tᴴ * T := by
+  unfold transform
+  rw [Matrix.conjTranspose_mul]
+  change (Tᴴ * dftMatrix_star (root N) (rootPrimitive N)) *
+    (dftMatrix (root N) (rootPrimitive N) * T) = _
+  calc
+    _ = Tᴴ * ((dftMatrix_star (root N) (rootPrimitive N) *
+      dftMatrix (root N) (rootPrimitive N)) * T) := by
+        simp only [Matrix.mul_assoc]
+    _ = _ := by rw [canonicalLeft, Matrix.one_mul]
+
+theorem columnMass (N : ℕ+) (T : Matrix (ZMod N) Target ℂ) (j : Target) :
+    (∑ k, Complex.normSq (transform N T k j)) =
+    ∑ k, Complex.normSq (T k j) := by
+  have h := congrArg Complex.re (congrFun (congrFun (gram N T) j) j)
+  simpa only [Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum,
+    starMulReal] using h
+
+theorem totalMassPreserved (N : ℕ+) (T : Matrix (ZMod N) Target ℂ) :
+    totalMass (transform N T) = totalMass T := by
+  unfold totalMass rowMass
+  calc
+    (∑ k, ∑ j, Complex.normSq (transform N T k j)) =
+        ∑ j, ∑ k, Complex.normSq (transform N T k j) := by rw [Finset.sum_comm]
+    _ = ∑ j, ∑ k, Complex.normSq (T k j) := by
+      apply Finset.sum_congr rfl
+      intro j _
+      exact columnMass N T j
+    _ = ∑ k, ∑ j, Complex.normSq (T k j) := by rw [Finset.sum_comm]
+
+theorem transformedProbabilityNormalized (N : ℕ+) (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) : (∑ i, probability (transform N T) i) = 1 := by
+  apply probabilityNormalized
+  rwa [totalMassPreserved]
+
+#print axioms transformedProbabilityNormalized
+end Born
 
 end DASHI.ShorCanonicalComplexCharacterExact
