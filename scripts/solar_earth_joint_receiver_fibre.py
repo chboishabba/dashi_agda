@@ -155,7 +155,16 @@ def target_action_audit(T,m,YB,u,E):
     replay and costs remain necessary for inner physical membership."""
     f=target_sheet_fibre(T,m,YB,u,E)
     if f['status']!='AFFINE_SHEET_FIBRE':return dict(f,physical_admission=False)
-    return dict(passive_action_certificate(E,f['required_current']),
+    # Matrix-valued completion of the existing scalar ellipsoid.
+    # This is one joint source-column constraint, not a collection of
+    # independent trace budgets or a selected polarization.
+    z=effective_source(T,m,YB,u)
+    E=S.Matrix(E);H=z['H'];c=z['centre'];D=E-c
+    radius=(c.H*H*c).applyfunc(S.simplify)
+    distance=(D.H*H*D).applyfunc(S.simplify)
+    a=passive_action_certificate(E,f['required_current'])
+    assert zero(a['gram']-radius+distance)
+    return dict(a,radius_gram=radius,distance_gram=distance,
                 physical_admission=False)
 
 def quadratic_outer_certificate(H,centre,r2,Q,cap,multiplier):
@@ -201,6 +210,16 @@ def joint_target_fixture():
     # A complex source retains phase.
     E=S.Matrix([[1],[S.I]]);J=S.I*E
     assert passive_action_certificate(E,J)['status']=='ABSTRACT_PASSIVE_ACTION_EXISTS'
+    # Original feedback owner, two coherent source columns. Same
+    # target passes the trace ellipsoid but fails the matrix action.
+    I=S.eye(2);T=(I/3).row_join(2*I/3).col_join((2*I/3).row_join(I/3))
+    f=effective_source(T,2,I/4,I);c=f['centre']
+    E=c*S.diag(1,2+R(1,10))
+    assert outer_target(T,2,I/4,I,E,I/4,1)['inside']
+    assert target_action_audit(T,2,I/4,I,E)['status']=='EMPTY_PASSIVE_ACTION'
+    z=target_action_audit(T,2,I/4,I,c)
+    assert z['status']=='ABSTRACT_PASSIVE_ACTION_EXISTS'
+    assert z['distance_gram']==S.zeros(2)
     H=S.eye(1);c=S.ones(1,1);Q=H
     # |e-1|<=1 -> |e|²<=4, exactly with lambda=2.
     assert quadratic_outer_certificate(H,c,1,Q,4,2)['upper']==4
