@@ -30,8 +30,8 @@ def answer : Protocol A B → A → B → Bool
 def decode : Protocol A B → List Bool → Option Bool
   | .leaf out, [] => some out
   | .leaf _, _ :: _ => none
-  | .left _ lo hi, bit :: rest => decode (if bit then hi else lo) rest
-  | .right _ lo hi, bit :: rest => decode (if bit then hi else lo) rest
+  | .left _ lo hi, bit :: rest => if bit then decode hi rest else decode lo rest
+  | .right _ lo hi, bit :: rest => if bit then decode hi rest else decode lo rest
   | .left _ _ _, [] => none
   | .right _ _ _, [] => none
 
@@ -167,4 +167,83 @@ end Protocol
 
 #print axioms Protocol.rectangle
 #print axioms Protocol.fooling_capacity
+
+
+namespace Protocol
+variable {A B : Type*}
+
+-- Cut the actual tree at the claimed message budget. The discarded
+-- tail returns false, but any run already terminating within the cap
+-- has unchanged transcript and answer. This excludes unreachable deep
+-- branches from falsely inflating the worst-case lower bound.
+def truncate : ℕ → Protocol A B → Protocol A B
+  | _, .leaf out => .leaf out
+  | 0, .left _ _ _ => .leaf false
+  | 0, .right _ _ _ => .leaf false
+  | n+1, .left q lo hi => .left q (truncate n lo) (truncate n hi)
+  | n+1, .right q lo hi => .right q (truncate n lo) (truncate n hi)
+
+theorem truncate_depth (fuel : ℕ) (p : Protocol A B) :
+    (truncate fuel p).depth ≤ fuel := by
+  induction fuel generalizing p with
+  | zero => cases p <;> simp [truncate,depth]
+  | succ n ih =>
+    cases p with
+    | leaf out => simp [truncate,depth]
+    | left q lo hi =>
+      have hl := ih lo
+      have hh := ih hi
+      have hm := max_le hl hh
+      simp only [truncate,depth]
+      omega
+    | right q lo hi =>
+      have hl := ih lo
+      have hh := ih hi
+      have hm := max_le hl hh
+      simp only [truncate,depth]
+      omega
+
+theorem truncate_exact (fuel : ℕ) (p : Protocol A B) (a : A) (b : B)
+    (h : (p.path a b).length ≤ fuel) :
+    (truncate fuel p).path a b = p.path a b ∧
+      (truncate fuel p).answer a b = p.answer a b := by
+  induction fuel generalizing p with
+  | zero =>
+    cases p with
+    | leaf out => exact ⟨rfl,rfl⟩
+    | left q lo hi => cases hq : q a <;> simp [path,hq] at h
+    | right q lo hi => cases hq : q b <;> simp [path,hq] at h
+  | succ n ih =>
+    cases p with
+    | leaf out => exact ⟨rfl,rfl⟩
+    | left q lo hi =>
+      cases hq : q a
+      · have h' : (lo.path a b).length ≤ n := by simpa [path,hq] using h
+        simpa [truncate,path,answer,hq] using ih lo h'
+      · have h' : (hi.path a b).length ≤ n := by simpa [path,hq] using h
+        simpa [truncate,path,answer,hq] using ih hi h'
+    | right q lo hi =>
+      cases hq : q b
+      · have h' : (lo.path a b).length ≤ n := by simpa [path,hq] using h
+        simpa [truncate,path,answer,hq] using ih lo h'
+      · have h' : (hi.path a b).length ≤ n := by simpa [path,hq] using h
+        simpa [truncate,path,answer,hq] using ih hi h'
+
+theorem actual_clock_capacity {I : Type*} [Fintype I] (p : Protocol A B)
+    (fuel : ℕ) (bounded : ∀ a b, (p.path a b).length ≤ fuel)
+    (f : A → B → Bool) (correct : ∀ a b, p.answer a b = f a b)
+    (a : I → A) (b : I → B)
+    (positive : ∀ i, f (a i) (b i) = true)
+    (cross : ∀ i j, i ≠ j →
+      f (a i) (b j) = false ∨ f (a j) (b i) = false) :
+    Fintype.card I ≤ 2^fuel := by
+  have hc : ∀ u v, (truncate fuel p).answer u v = f u v :=
+    fun u v => (truncate_exact fuel p u v (bounded u v)).2.trans (correct u v)
+  exact (fooling_capacity (truncate fuel p) f hc a b positive cross).trans
+    (pow_le_pow_right' (by norm_num) (truncate_depth fuel p))
+
+end Protocol
+
+#print axioms Protocol.actual_clock_capacity
+
 end DASHI.ConsumerTranscriptRectangleExact
