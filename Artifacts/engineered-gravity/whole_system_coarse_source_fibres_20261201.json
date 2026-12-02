@@ -105,7 +105,7 @@
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
       "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator",
-      "missing_coarse_weld": "W13.3 full finite moving trace source written, execute and inspect; global exact Cauchy/domain, full physical matching and nonspherical mode remain.",
+      "missing_coarse_weld": "W13.3 both spherical moving extrinsic eigenvalues locally exercised at two resolutions; global exact Cauchy/domain, physical matching and nonspherical mode remain.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -113,7 +113,7 @@
         "full free-metric nonlinear branch and physical receiver"
       ],
       "physical_paid": false,
-      "coarse_status": "LOCAL_ORIGINAL_RADIAL_COMPARATOR_PASS"
+      "coarse_status": "LOCAL_ORIGINAL_RADIAL_FULL_MOVING_TRACE_EXECUTED"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -145,7 +145,7 @@
     {
       "lane": "G_warp_junction",
       "branch": "declared_moving_worldtube",
-      "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor",
+      "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor; W13.3 full spherical moving extrinsic trace donor locally executed",
       "missing_coarse_weld": "Actual distinct moving conserved source, full Israel/GHY and causal receiver; TOV is not general warp.",
       "receiver": "exterior causal observer",
       "terminal_unpaid": [
@@ -261,8 +261,9 @@
   "original_full_moving_trace": {
     "checker": "scripts/check_tov_original_full_moving_trace.py",
     "blob": "4d404e0879cbc14018ecb68915919c635c592cf2",
-    "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+    "status": "LOCAL_ORIGINAL_SHORT_TRACE_EXECUTED",
     "scope": "Original W13.2 radial stage to both moving extrinsic eigenvalues and signed time-jet residual; not physical shell or exact matching",
-    "physical_paid": false
+    "physical_paid": false,
+    "receipt": "Artifacts/engineered-gravity/w13_3_original_full_moving_trace_local_receipt_20261202.json"
   }
 }
