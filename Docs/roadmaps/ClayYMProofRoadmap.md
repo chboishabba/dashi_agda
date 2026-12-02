@@ -1,3 +1,28 @@
+## 2 December 2026 — terminal reverse-solve at light101: exact uninhabited inputs
+
+Reconciled head `37073d4e7c` (light101 receipt + light100 bypass). The number of checked intermediate modules is no longer the progress metric; the frontier is now recorded as exact inhabited vs uninhabited terminal inputs in `Artifacts/ym-terminal-frontier/20261202.json`.
+
+Two valid endpoints exist and both are compilers, not assertions:
+
+- **Shortest OS endpoint:** `YangMillsDirectSourceOSLiteralClayMaxCutExact.literalClaySolution` (source `c3ce776c…`) consumes exactly three fields: `compactSimpleDirectSource : H5.LiteralCompactSimpleDirectSourceContinuation Y`, `localSameFamily : Local.Goal1CanonicalCSource Y`, and `nontrivialSameSystem : H6.LiteralDirectSourceSameSystemNontriviality Y compactSimpleDirectSource`.
+- **Pinned ABC endpoint:** `YangMillsClayPinnedLiteralCompilerExact.literalClaySolutionFromPinnedABC` (source `c1de799b…`) consumes `PinnedYangMillsConstruction S` plus `StandardSameHGaussianNontrivialityConsequence`.
+
+Inhabited terminal producers (real constructors, not parameters):
+
+- `compilePinnedFinite` / `compilePinnedContinuum` (`YangMillsClayPinnedCMP119LiteralAExact`, source `40490bbd…`) build the pinned **finite** and **continuum** records from `PinnedCMP119LiteralAInputs` (11 finite-RG and 5 continuum/OS semantic predicates on the CMP119 OS family).
+- `YangMillsClayDirectPhysicalCExact.asGoal1CanonicalCSource` (source `1f968d01…`) builds **C** from `DirectPhysicalCSource`.
+- `H1H3.asCutoffUniformPhysicalMassGap`, `H5.*`, and `H6.asInteractingContinuumNontriviality` are adapters that re-package those records onto the literal `Y`.
+
+Uninhabited terminal inputs — the actual obstruction (no producer anywhere in the repo):
+
+- `Pinned.PinnedPhysicalMassGap` and `Pinned.PinnedLocalQFTConstruction` have **zero** constructors. Directed B and C therefore cannot be assembled through the pinned route.
+- **B** reduces to per-group `LiteralGroupDirectSourceSameHGap` (source `b72f7afc…`): a selected convergence carrier, `PhysicalMeasureConvergenceData`, `ScalarCovarianceConvergenceExtension`, state family, `SelectedConnectedCovarianceTests`, `ContinuumCovarianceSpectrumData`, `R467.PublishedLiteralSelectedLocalization`, `PositiveEnergy`, `PhysicalSpectrumInterpretation`, `selectedGapIsLiteral`, and the certificate→predicate endpoint closures.
+- **C** reduces to `DirectPhysicalCSource`: one completed marked stress family (R109), a `R442.PhysicalOPERemainderSharedTail` with literal remainder magnitude, an OPE one-step `CoefficientRGRecurrence` plus `CoefficientWeld`, and the C4 combined stress/OPE semantics.
+- **H6** reduces to per-group `SameFamilyOPEStressWardGaussianKernel` plus the R77 `StandardGaussianMaxwellSameHGapBridge`; it is not derivable from a positive gap alone.
+- **H2** (`LiteralSelectedWilsonExpectationApplication`) is stated on the R278 selected-covariance `dataSet`. light99/101 realize the actual selected native/dyadic normalized-refinement Cauchy conditional on `ActualNormalizedRefinementSource` / relative-cross budgets, but do **not** yet instantiate H2; the object-identity weld from the E1 native sequence to the R278 `dataSet` is unproved.
+
+Specific mathematical obstruction: these are physical analysis theorems (localization, spectrum, OPE recurrence/remainder, Gaussian Ward), not algebraic identities. The next real work is the B/C same-system source proofs, not another checked boundary interface. No Clay promotion; `YangMillsClaySolved=false` and `clayYangMillsPromoted=false`.
+
 ## 1 December 2026 — actual native dyadic refinement, relative cross budget, endpoint-first maximum cut
 
 Reconciled physical head before this cut befbdbc9eda184f3d4a58201387f9d470e96f07a (light99). Master c67d5d0e51f98d6171e77f440ddacc717a3201d8; #1536 bab85b029b89cf233ecfb4a86db4ceaf48cb0b5d; #1444 9bd4bb0a0a579ab67e22ace8e97623b166a3b040; #1544 c87b36b2a818da39f238acb180bada9b1d4bada1; #1556 a0d5ed36308b466a33673313a427aa1b7bf0f427; #1551 127b135ced7f3f2654a5838fa3ec87c969c1f0be; #1560 23976ab06b31c827ea827df68bdcd65292d5d0e0; #1559 dbbd84daff1f222fc2cbfc4e319312dfeb2e7bca; #1492 0c2077f14e61899ec8c53c439fd66630498c4c5f. These are inspected heads, not an exhaustive dependency proof for each branch. #1556 latest changes are migration scripts, inventories and tests, not new physical estimates; #1560 history enclosure is a computational donor, not the actual Wilson estimate. Preserve light98/99 source bytes; no reclassification of local kernel acceptance as axiom-free certification.
