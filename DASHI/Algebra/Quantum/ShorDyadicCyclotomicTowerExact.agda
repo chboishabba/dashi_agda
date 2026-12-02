@@ -7,6 +7,8 @@ module DASHI.Algebra.Quantum.ShorDyadicCyclotomicTowerExact where
 open import DASHI.Core.Prelude
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; normalize)
 import Data.Rational.Base as Rat
+import Data.Fin.Base as Fin
+open import Data.List.Base using (allFin)
 import Data.Rational.Properties as RP
 open import Data.Rational.Tactic.RingSolver using (solve-∀)
 open import Relation.Nullary using (Dec; yes; no)
@@ -89,6 +91,46 @@ module Calc (F : Frame) where
 
   oddMinusOne : ∀ n → pow minusOne (suc (twice n)) ≡ minusOne
   oddMinusOne n = trans (cong (minusOne ⊗_) (evenMinusOne n)) (oneRight minusOne)
+
+  sumPower : C → Nat → C
+  sumPower r n = K.prefix n (pow r)
+
+  shiftEquation : ∀ r n → (r ⊗ sumPower r n) ⊕ u ≡ sumPower r n ⊕ pow r n
+  shiftEquation r n =
+    trans (B.FiniteSumAlgebra.sumAddComm laws (r ⊗ sumPower r n) u)
+      (trans (cong (u ⊕_)
+        (sym (B.sumAllScaleLeft (M.ops A) laws r (allFin n)
+          (λ i → pow r (Fin.toℕ i)))))
+        (trans (sym (K.front n (pow r))) (K.end n (pow r))))
+
+  differenceInverse : C → Nat → C
+  differenceInverse r n = minusHalf ⊗ sumPower r n
+
+  -- Telescope first, then multiply by -1/2. The only division
+  -- required is already in the original rational base.
+  differenceExact : ∀ r n → pow r n ≡ minusOne →
+    differenceInverse r n ⊗ r ≡ differenceInverse r n ⊕ u
+  differenceExact r n hit =
+    let w = differenceInverse r n
+        S = sumPower r n
+        m = minusHalf
+        assoc = B.FiniteSumAlgebra.sumMulAssociative laws
+        comm = B.FiniteSumAlgebra.sumMulCommutative laws
+        dist = B.FiniteSumAlgebra.sumMulDistributesLeft laws
+        addComm = B.FiniteSumAlgebra.sumAddComm laws
+        addAssoc = B.FiniteSumAlgebra.sumAddAssoc laws
+    in cancel m (w ⊗ r) (w ⊕ u)
+      (trans (addComm m (w ⊗ r))
+        (trans (cong (_⊕ m) (trans (assoc m S r)
+          (cong (m ⊗_) (comm S r))))
+          (trans (cong ((m ⊗ (r ⊗ S)) ⊕_) (sym (oneRight m)))
+            (trans (sym (dist m (r ⊗ S) u))
+              (trans (cong (m ⊗_) (shiftEquation r n))
+                (trans (dist m S (pow r n))
+                  (trans (cong (w ⊕_) (trans (cong (m ⊗_) hit) halfWitness))
+                    (trans (sym (addAssoc w m u))
+                      (trans (cong (_⊕ u) (addComm w m)) (addAssoc m w u))))))))))
+
 
 
 rationalAuthority : P.CyclicPhaseCoefficientAuthority ℚ 1
@@ -265,3 +307,16 @@ halfHit (suc n) d nz bound with parity d
     (trans (S.E.powerEmbed (S.Old.pow (root (stage n)) k) (suc h))
       (cong S.E.embed proof))
   where module S = Step (frame (stage n)) (root (stage n))
+
+-- Explicit witness for (zeta^d - 1)^(-1) at each nontrivial
+-- character. No arbitrary inversion of coefficient elements.
+characterDifference : ∀ n d → (d ≡ zero → ⊥) → d < order n →
+  Σ (Frame.C (frame (stage n))) (λ w →
+    P.multiplyCoefficient (Frame.A (frame (stage n))) w
+      (Calc.pow (frame (stage n)) (dyadicRoot n) d)
+      ≡ P.addCoefficient (Frame.A (frame (stage n))) w
+        (P.oneCoefficient (Frame.A (frame (stage n)))))
+characterDifference n d nz bound with halfHit n d nz bound
+... | h , hit = C.differenceInverse (C.pow (dyadicRoot n) d) (suc h) ,
+  C.differenceExact (C.pow (dyadicRoot n) d) (suc h) hit
+  where module C = Calc (frame (stage n))
