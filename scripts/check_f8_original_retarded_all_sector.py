@@ -16,6 +16,7 @@ from scipy.interpolate import CubicSpline
 
 PINS = {
     "check_f8_quadratic_wall_geometry.py": "0bf37eed33b20aa6fd5f95cd1a04f30a4ce0e1c5",
+    "check_f8_wall_cross_coefficient.py": "e72f27fc4f80902d554c269bd52ad6afaeac6ff7",
     "check_f8_original_wall_geometry_history.py": "5f90d65d4207e2f324eeb0ce6576ec8aaed3a69b",
     "check_engineered_gravity_endpoint_receiver_w19.py": "a9b18d9d59cf0166a22083c7165f84f3f2a5d50a",
     "check_f8_actual_pair_sample.py": "5bb7677bd208281153418c64441cddcd7b04fa66",
@@ -139,7 +140,7 @@ def kernel_tables(K,k,nodes,Q):
         tab.append((p,q,w*cp*cq,rp,rq,project(Q,p),project(Q,q)))
     return tab
 
-def source_at(t,n,interp,table):
+def source_at(t,n,interp,table,wall_polarization=False):
     from check_f8_actual_pair_sample import transform
     from check_f8_full_pair_source import jets,ordered
     from check_f8_quadratic_relative_harmonic import ordered_gauge
@@ -147,7 +148,11 @@ def source_at(t,n,interp,table):
     gauge=np.zeros(5,complex);ggrad=np.zeros((5,5),complex)
     wallgeo=None
     if n==0:
-        from check_f8_quadratic_wall_geometry import linear,zerojet,quadratic
+        from check_f8_quadratic_wall_geometry import linear,zerojet
+        if wall_polarization:
+            from check_f8_quadratic_wall_geometry import quadratic
+        else:
+            from check_f8_wall_cross_coefficient import quadratic
         from check_f8_characteristic_history import bump
         wallgeo=linear(t,zerojet());wallgeo['matter_cross']=np.zeros(4,complex)
     a,_,_,_,_=geo(t,n);z=1/a;B=np.sqrt(1+z*z)
@@ -191,7 +196,7 @@ def _source_phase(args):
         modes=[args.mode_k];rot=directional_rotation(args.direction)
     config=dict(K=K,cells=args.cells,nh=args.histories,nodes=args.nodes,end=args.end,
                 normal_cells=args.normal_cells,source_times=args.source_times,muS=muS,
-                modes=modes,rotation=rot.tolist())
+                modes=modes,rotation=rot.tolist(),wall_kernel='polarization' if args.wall_polarization else 'mixed-coefficient')
     capture_config=dict(K=K,cells=args.cells,nh=args.histories,nodes=args.nodes,end=args.end)
     shared=None
     if args.shared_history is not None:
@@ -215,14 +220,42 @@ def _source_phase(args):
     names=['Q','raw','swap','negative','gauge_quadratic','gauge_gradient','Q_reduced','jet_defect','T','C','R','controller']+['wall_'+x for x in wallnames]
     rows={key:list(old[key]) if old is not None else [] for key in names}
     start=time.monotonic();first=len(rows['Q'])
+    if first>len(ts) or any(len(v)!=first for v in rows.values()):raise ValueError('incomplete clock checkpoint')
+    partial=file.with_name('source.partial.npz')
+    slice_names=('bulk','raw','swap','negative','gauges','grads','defects')
     for i in range(first,len(ts)):
-        t=ts[i];bulk=[];raw=[];swap=[];negative=[];gauges=[];grads=[];defects=[];wallvals=None
-        for x in n:
-            interp,defect=bulk_jets(H,history,t,x)
-            v=[source_at(t,x,interp,tab) for tab in tables]
+        t=ts[i];slices={key:[] for key in slice_names};wallvals=None
+        if partial.exists():
+            part=load(partial,token);cursor=int(part['clock_index'])
+            if cursor==i-1 and i==first:
+                # Interrupted after publishing the complete previous clock.
+                partial.unlink()
+            else:
+                if cursor!=i:raise ValueError('partial clock index mismatch')
+                slices={key:list(part[key]) for key in slice_names}
+                done=len(slices['bulk'])
+                if not 1<=done<=len(n) or any(len(v)!=done for v in slices.values()) or not np.array_equal(part['normal_prefix'],n[:done]):
+                    raise ValueError('partial normal prefix mismatch')
+                wallvals=[part['wall_'+key] for key in wallnames]
+                expected_shapes=[(len(ks),5,5)]*4+[(len(ks),5),(len(ks),5,5),(2,len(H.kh))]
+                if any(np.asarray(slices[key]).shape!=(done,)+shape for key,shape in zip(slice_names,expected_shapes)):
+                    raise ValueError('partial source slice shape mismatch')
+                if not all(np.isfinite(v).all() for v in [*map(np.asarray,slices.values()),*wallvals]):
+                    raise ValueError('nonfinite partial source')
+        for j in range(len(slices['bulk']),len(n)):
+            x=n[j];interp,defect=bulk_jets(H,history,t,x)
+            v=[source_at(t,x,interp,tab,args.wall_polarization) for tab in tables]
             b,a,c,d,g,h=map(np.array,zip(*(row[:6] for row in v)))
-            if x==0:wallvals=[np.array([row[6][name] for row in v]) for name in wallnames]
-            bulk.append(b);raw.append(a);swap.append(c);negative.append(d);gauges.append(g);grads.append(h);defects.append(defect)
+            if j==0:wallvals=[np.array([row[6][name] for row in v]) for name in wallnames]
+            for key,value in zip(slice_names,(b,a,c,d,g,h,defect)):
+                if not np.isfinite(value).all():raise ValueError(('nonfinite source slice',key))
+                slices[key].append(value)
+            if not all(np.isfinite(v).all() for v in wallvals):raise ValueError('nonfinite wall slice')
+            save(partial,identity=token,clock_index=i,normal_prefix=n[:j+1],
+                 **{key:np.array(v) for key,v in slices.items()},
+                 **{'wall_'+key:value for key,value in zip(wallnames,wallvals)})
+            progress('source normal slices',(i-first)*len(n)+j+1,(len(ts)-first)*len(n),start)
+        bulk,raw,swap,negative,gauges,grads,defects=(slices[key] for key in slice_names)
         T,C,R=map(np.array,zip(*(H.known_ward(t,k,Qrot=Q,muS=muS) for k in ks)))
         vals=[np.array(bulk).swapaxes(0,1),np.array(raw).swapaxes(0,1),
               np.array(swap).swapaxes(0,1),np.array(negative).swapaxes(0,1),
@@ -233,6 +266,7 @@ def _source_phase(args):
             rows[key].append(val)
         save(file,identity=token,config=json.dumps(config,sort_keys=True),t=ts,n=n,k=ks,
              rotation=rot,**{key:np.array(v) for key,v in rows.items()})
+        partial.unlink(missing_ok=True)
         progress('source clocks',i+1-first,len(ts)-first,start)
     print('source packet complete',token,'finite band and collar only',flush=True)
 
@@ -426,6 +460,7 @@ def main():
     p.add_argument('--dt',type=float,default=.001)
     p.add_argument('--mode-k',type=float);p.add_argument('--direction',nargs=3,type=float)
     p.add_argument('--shared-history',type=Path,help='reuse immutable original radial/controller dense history')
+    p.add_argument('--wall-polarization',action='store_true',help='independent original three-evaluation wall comparator')
     a=p.parse_args();pins()
     if (a.mode_k is None)!=(a.direction is None):p.error('mode-k and direction must be supplied together')
     if a.mode_k is not None and (not 0<=a.mode_k<3*a.cutoff or not np.isfinite(a.direction).all() or np.linalg.norm(a.direction)==0):p.error('invalid finite-band directional mode')

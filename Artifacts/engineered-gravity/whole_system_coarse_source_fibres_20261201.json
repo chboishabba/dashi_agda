@@ -134,7 +134,7 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller; W23 direct mixed wall coefficient, actual retained-history wall source parity, normal-prefix checkpoint written; nonzero independent initial jet defect retained",
       "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
@@ -190,7 +190,7 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller; W23 direct mixed wall coefficient, actual retained-history wall source parity, normal-prefix checkpoint written; nonzero independent initial jet defect retained",
       "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
@@ -274,8 +274,8 @@
   },
   "original_retarded_all_sector": {
     "checker": "scripts/check_f8_original_retarded_all_sector.py",
-    "blob": "3edd23a8aa133edccf246c1bc0b392e82f7ecfdc",
-    "status": "SHARED_HISTORY_SOURCE_WRITTEN_NOT_EXECUTED",
+    "blob": "02de72db39ea27abb598d0f586399f9d1ce3e839",
+    "status": "DIRECT_MIXED_WALL_AND_NORMAL_PREFIX_CHECKPOINT_SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "Original common-clock bulk/wall/control histories and finite 15-component reduced retarded collar, independent residual and partial tidal readout; full IBVP and physical receiver unpaid",
     "physical_paid": false
   },
@@ -510,6 +510,53 @@
       "status": "SHARED_HISTORY_AND_COMMON_CLOCK_SOURCE_WRITTEN_NOT_EXECUTED"
     },
     "native96": false,
+    "physical_paid": false
+  },
+  "w23": {
+    "proof": "Docs/proofs/EngineeredGravityDirectMixedWallGeometry20261202.md",
+    "helper": {
+      "path": "scripts/check_f8_wall_cross_coefficient.py",
+      "blob": "e72f27fc4f80902d554c269bd52ad6afaeac6ff7",
+      "sha256": "b7bc3f2263012c8d92536384df6412e77bcb5d116baafbb7e7fa39b43617be22",
+      "exit_code": 0,
+      "pairs": 24,
+      "coefficients": 92976,
+      "max_abs_defect": 5.0242958677880804e-14,
+      "old_seconds": 0.4863747549999289,
+      "new_seconds": 0.192367685000022
+    },
+    "original_retained_history": {
+      "scope": "W22_ACTUAL_HISTORY_WITH_SOURCE_EQUIVALENT_EXCERPTS_AND_LITERAL_WALL_KERNEL",
+      "wall_blob": "0bf37eed33b20aa6fd5f95cd1a04f30a4ce0e1c5",
+      "payload_digest": "09b3746468afd5bbecd1b11974c44b1952057da962ab78adc5ea7de479c04857",
+      "clocks": [
+        1,
+        1.025,
+        1.05
+      ],
+      "modes": [
+        0,
+        30,
+        100
+      ],
+      "pairs": 768,
+      "coefficients": 34866,
+      "max_abs_defect": 4.0657581468206416e-20,
+      "old_seconds": 15.81477240400011,
+      "new_seconds": 6.430678740000076,
+      "jet_defects": [
+        0.0443939975299942,
+        0.1528070838948068,
+        0.5986943355049497
+      ],
+      "completed": true
+    },
+    "producer": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "02de72db39ea27abb598d0f586399f9d1ce3e839",
+      "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+      "normal_slice_resume": true
+    },
     "physical_paid": false
   }
 }
