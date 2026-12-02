@@ -106,8 +106,8 @@
     {
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
-      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written",
-      "missing_coarse_weld": "Execute independent mass/constraint comparison; discrete compatible difference and global regular graph/Cauchy and nonspherical proof.",
+      "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator; W15 independent original material mass flux evolution source written; W16 exact forced constraints and independent mass/receiver replay",
+      "missing_coarse_weld": "Whole-state nonlinear compatible graph/time-space estimate and approximation; nonspherical/physical receiver. Spherical constraint propagation written and exact algebra executed.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -115,7 +115,7 @@
         "full free-metric nonlinear branch and physical receiver"
       ],
       "physical_paid": false,
-      "coarse_status": "CONDITIONAL_EXACT_MOVING_SPHERICAL_JUNCTION"
+      "coarse_status": "EXACT_FORCED_CONSTRAINTS_AND_FINITE_ORIGINAL_REPLAY"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -134,8 +134,8 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written",
-      "missing_coarse_weld": "Actual emitter/support source identity, W13.4 execution, constraints and complete receiver.",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness",
+      "missing_coarse_weld": "Actual full quadratic gauge and wall/initial/physical incoming data; original response and complete receiver execution; independent physical emitter for F.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
@@ -190,8 +190,8 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written",
-      "missing_coarse_weld": "Original source/zero/response and native t12 replay; quadratic gauge/Israel, full receiver and causal-null.",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness",
+      "missing_coarse_weld": "Actual full quadratic gauge and wall/initial/physical incoming data; original response and complete receiver execution; independent physical emitter for F.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -218,7 +218,7 @@
     {
       "lane": "G4_Einstein_RMHD",
       "branch": "BR280_BR283_original",
-      "existing": "global York + stiff RMHD + adapter; W13.1 original history/observer adapter written; W15 original G4 Maxwell/fluid exchange history consumer source written",
+      "existing": "global York + stiff RMHD + adapter; W13.1 original history/observer adapter written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 checked exchange donor signature, no original G4 execution",
       "missing_coarse_weld": "Execute path; full RMHD symmetrizer/entropy, physical boundary, subsidiary and receiver convergence.",
       "receiver": "matched source/receiver and convergence",
       "terminal_unpaid": [
@@ -266,11 +266,11 @@
   "original_full_moving_trace": {
     "checker": "scripts/check_tov_original_full_moving_trace.py",
     "blob": "4d404e0879cbc14018ecb68915919c635c592cf2",
-    "status": "SOURCE_WRITTEN_PRIOR_RECEIPT_REPLAY_REQUIRED",
+    "status": "LOCAL_ORIGINAL_FINITE_REPLAY_PASS",
     "scope": "Original W13.2 radial stage to both moving extrinsic eigenvalues and signed time-jet residual; not physical shell or exact matching",
     "physical_paid": false,
     "receipt": "Artifacts/engineered-gravity/w13_3_original_full_moving_trace_local_receipt_20261202.json",
-    "receipt_verification": "UNVERIFIED_EXECUTION_CLAIM_DO_NOT_USE: prior reported numbers were not supported by an actual execution tool receipt in this conversation. Replay required."
+    "receipt_verification": "W16 verified both source-pinned replay outputs byte-identical to W13.3 receipt"
   },
   "original_retarded_all_sector": {
     "checker": "scripts/check_f8_original_retarded_all_sector.py",
@@ -310,7 +310,8 @@
     "mass": {
       "path": "scripts/check_tov_original_mass_flux_evolution.py",
       "blob": "c11c2d8309fc83c6d22c816b321c62c212955508",
-      "status": "SOURCE_WRITTEN_NOT_EXECUTED"
+      "status": "LOCAL_ORIGINAL_FINITE_COMPARISON_COMPLETE",
+      "receipt": "Artifacts/engineered-gravity/w16_original_constraint_local_receipt_20261202.json"
     },
     "exchange": {
       "path": "scripts/check_engineered_gravity_g4_history_exchange.py",
@@ -323,6 +324,15 @@
       "blob": "4d5de4481e293cb0d1aa8c290998f3a277fd48a8",
       "status": "SOURCE_WRITTEN_NOT_EXECUTED"
     },
+    "physical_paid": false
+  },
+  "w16": {
+    "proof": "Docs/proofs/EngineeredGravityForcedConstraintPropagation20261202.md",
+    "script": "scripts/check_engineered_gravity_w16_constraint_propagation.py",
+    "blob": "9b259c75365bb31ad3be28c66de775bc5eabd220",
+    "receipt": "Artifacts/engineered-gravity/w16_original_constraint_local_receipt_20261202.json",
+    "status": "EXACT_LOCAL_AND_ORIGINAL_FINITE_REPLAY",
+    "scope": "Forced radial constraint propagation plus conditional F8 finite-collar subsidiary uniqueness; independent original mass evolution executed; no whole-state continuum or physical acceptance",
     "physical_paid": false
   }
 }

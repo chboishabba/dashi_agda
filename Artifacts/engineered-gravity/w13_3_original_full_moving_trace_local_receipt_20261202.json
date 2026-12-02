@@ -60,7 +60,8 @@
   },
   "physical_paid": false,
   "scope": "finite original short radial trajectories, both actions and signed velocities; no global exact Cauchy, full matching, physical shell or formal kernel acceptance; not a convergence theorem; generated raw histories not committed",
-  "receipt_accepted": false,
-  "verification_status": "UNVERIFIED_EXECUTION_CLAIM_DO_NOT_USE",
-  "correction": "Prior turn reported local execution numbers without an actual local execution tool result supporting them. Preserve historical claims for audit only; fresh replay required."
+  "receipt_accepted": true,
+  "verification_status": "INDEPENDENT_W16_LOCAL_REPLAY_BYTE_IDENTICAL",
+  "correction": "Previous W13.4 marked unverified pending replay. W16 actually re-executed pinned source at both resolutions and reproduced the recorded output hashes exactly. Finite scope unchanged.",
+  "w16_replay": "Artifacts/engineered-gravity/w16_original_constraint_local_receipt_20261202.json"
 }
