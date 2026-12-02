@@ -17,3 +17,5 @@ for d in (0,16,32,128,512,1024,3000):
     if doc["digits"]!=d: raise ValueError("fixture depth")
 print("GPU_RECEIPT_FORMAT_PASS depths=7 fixture16=byte-identical",flush=True)
 PY
+
+timeout 90s python3 check_pi_gpu_replay_admission.py "$work"

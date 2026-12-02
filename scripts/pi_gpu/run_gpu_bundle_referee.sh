@@ -38,7 +38,7 @@ timeout 90s "$cxx" -O2 -std=c++17 -pthread ../paper9_gmp_native_certificate.cpp 
 fingerprint=$( (
  printf '%s\n' "$PAPER9_GPU_DEVICE" "${PAPER9_GPU_MAX_WORDS:-4096}" "${PAPER9_GPU_MAX_CUTOFF:-256}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}" "$reps" "${depths[*]}" "${modes[*]}"
  cat /proc/sys/kernel/random/boot_id
- sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py "$0" | awk '{print $1}'
+ sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py run_gpu_bundle_referee.sh | awk '{print $1}'
  ) | sha256sum | cut -d' ' -f1)
 checkpoint="${root}.campaign/$fingerprint"
 mkdir -p -- "$checkpoint"
