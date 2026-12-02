@@ -379,3 +379,8 @@ See [completion ledger](CryptoWholeSystemCompletion20261202.md#cut-33--original-
 ## Cut 34 — missing Born owner and literal mixed receipt
 
 See [completion ledger](CryptoWholeSystemCompletion20261202.md#cut-34--repair-missing-born-owner-and-bind-the-literal-mixed-receipt). Existing regression import repaired; exact finite event bounds and concrete rank36 matrix proof sources; local rational and receipt checks. Kernel and physical/sample law acceptance pending.
+
+
+## Cut 35 — full structured source endpoint
+
+See [completion ledger](CryptoWholeSystemCompletion20261202.md#cut-35--whole-structured-endpoint-source-written-original-p0-boundaries) and [concrete mixed and equal-weight endpoint](../support/reference/AnthropicMixedFiltrationEndpointExact.lean). Actual factor/inverse and group chain; kernel pending.
