@@ -186,11 +186,13 @@ def produce_session(binary,root,depths,mode,budget,timeout=60):
             n=int(certs[i]["cutoff"]); sr=int(rr["series_repairs"]); r=int(rr["root_repairs"])
             if int(tr["attempts"])!=1+sr+r or int(tr["source_traversals"])!=1+sr or int(pp["builds"])!=1+sr or int(pp["reuses"])!=r:
                 raise ValueError("session retry accounting")
-            if not 0<=int(c["retained_payload"])<=budget or not 0<=int(ca["retained_payload"])<=int(ca["peak_retained_payload"])<=budget or int(ca["payload_budget"])!=budget:
+            if not 0<=int(c["retained_payload"])<=budget or not 0<=int(ca["retained_payload"])<=int(ca["peak_retained_payload_upper"] if mode=="stable_forest_peeled" else ca["peak_retained_payload"])<=budget or int(ca["payload_budget"])!=budget:
                 raise ValueError("session budget")
             if forest:
                 if int(ca["requests"])!=1+sr or int(tr["trace_traversals"])!=1 or int(tr["discarded_traces"])!=0:
                     raise ValueError("forest deferred trace")
+                if int(ca["trace_computed_merges"])+int(ca["trace_reused_merges"])!=n-1 or not 0<=int(ca["trace_retained_payload"])<=budget//4:
+                    raise ValueError("forest canonical trace accounting")
                 if sr==0 and int(ca["computed_merges"])+int(ca["reused_merges"])!=n-1:
                     raise ValueError("forest occurrence accounting")
             elif int(ca["computed_merges"])+int(ca["reused_merges"])!=int(ca["scheduled_merges"]):
