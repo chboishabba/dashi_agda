@@ -1,6 +1,9 @@
 import MathlibUpstream.Analysis.DFT
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Data.Complex.BigOperators
+import Mathlib.NumberTheory.Cyclotomic.Basic
+import Mathlib.Probability.ProbabilityMassFunction.Constructions
+import Mathlib.Data.ENNReal.BigOperators
 
 /-!
 Concrete positive-dimension endpoint for the original upstream normalized DFT.
@@ -225,5 +228,131 @@ theorem transformedProbabilityNormalized (N : ℕ+) (T : Matrix (ZMod N) Target 
 
 #print axioms transformedProbabilityNormalized
 end Born
+
+
+
+/-! Cut 46: arbitrary-order faithful scalar carrier and stochastic law.
+The intermediate field is a subtype of the SAME complex coefficients as
+the pinned DFT; it cannot inherit the split-normalization zero divisors.
+This is a mathematical Lean carrier, not native Agda executable reduction.
+-/
+section ArbitraryOrder
+open scoped BigOperators
+
+noncomputable def normalizedField (N : ℕ+) : IntermediateField ℚ ℂ :=
+  IntermediateField.adjoin ℚ ({root N, alpha N} : Set ℂ)
+
+theorem rootMem (N : ℕ+) : root N ∈ normalizedField N :=
+  IntermediateField.subset_adjoin ℚ _ (by simp)
+
+theorem alphaMem (N : ℕ+) : alpha N ∈ normalizedField N :=
+  IntermediateField.subset_adjoin ℚ _ (by simp)
+
+noncomputable def rootK (N : ℕ+) : normalizedField N := ⟨root N, rootMem N⟩
+noncomputable def alphaK (N : ℕ+) : normalizedField N := ⟨alpha N, alphaMem N⟩
+
+theorem primitiveK (N : ℕ+) : IsPrimitiveRoot (rootK N) (N : ℕ) := by
+  constructor
+  · apply Subtype.ext
+    exact (rootPrimitive N).pow_eq_one
+  · intro k hk
+    exact (rootPrimitive N).dvd_of_pow_eq_one k (congrArg Subtype.val hk)
+
+theorem characterMem (N : ℕ+) (x : ZMod N) : character N x ∈ normalizedField N := by
+  change root N ^ x.val ∈ normalizedField N
+  exact (normalizedField N).pow_mem (rootMem N) _
+
+noncomputable def characterK (N : ℕ+) (x : ZMod N) : normalizedField N :=
+  ⟨character N x, characterMem N x⟩
+
+noncomputable def differenceK (N : ℕ+) (x : ZMod N) : normalizedField N :=
+  (characterK N x - 1)⁻¹
+
+theorem differenceKExact (N : ℕ+) (x : ZMod N) (hx : x ≠ 0) :
+    differenceK N x * characterK N x = differenceK N x + 1 := by
+  apply Subtype.ext
+  exact differenceWitness N x hx
+
+theorem fieldEntry (N : ℕ+) (i j : ZMod N) :
+    ((alphaK N * characterK N (i * j) : normalizedField N) : ℂ) =
+      dftMatrix (root N) (rootPrimitive N) i j :=
+  (literalEntry N i j).symm
+
+theorem fieldInverseEntry (N : ℕ+) (i j : ZMod N) :
+    ((alphaK N * characterK N (-(j * i)) : normalizedField N) : ℂ) =
+      dftMatrix_star (root N) (rootPrimitive N) i j := by
+  change alpha N * character N (-(j * i)) = _
+  rw [literalInverseEntry, characterStar]
+
+theorem fieldNormalization (N : ℕ+) :
+    (alphaK N * alphaK N) * (∑ _ : ZMod N, (1 : normalizedField N)) = 1 := by
+  apply Subtype.ext
+  push_cast
+  exact normalizedTrivial N
+
+theorem fieldInterpretationFaithful (N : ℕ+) :
+    Function.Injective (fun x : normalizedField N => (x : ℂ)) :=
+  Subtype.val_injective
+
+theorem physicalNormZero (N : ℕ+) (x : normalizedField N) :
+    Complex.normSq (x : ℂ) = 0 ↔ x = 0 := by
+  rw [Complex.normSq_eq_zero]
+  constructor
+  · exact fun h => Subtype.ext h
+  · exact fun h => congrArg Subtype.val h
+
+#print axioms primitiveK
+#print axioms differenceKExact
+#print axioms fieldNormalization
+#print axioms physicalNormZero
+end ArbitraryOrder
+
+section StochasticLaw
+variable {Target : Type*} [Fintype Target]
+
+-- A genuine normalized probability mass function on the actual row
+-- weights, not a deterministic support scan or a claimed hardware RNG.
+noncomputable def bornPMF {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) : PMF (ZMod N) :=
+  PMF.ofFintype (fun k => ENNReal.ofReal (probability T k)) (by
+    rw [← ENNReal.ofReal_sum_of_nonneg
+      (fun k _ => probabilityNonnegative T h k), probabilityNormalized T h]
+    simp)
+
+theorem bornPMF_apply {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) (k : ZMod N) :
+    bornPMF T h k = ENNReal.ofReal (probability T k) := rfl
+
+theorem bornPMF_support {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) (k : ZMod N) :
+    k ∈ (bornPMF T h).support ↔ 0 < rowMass T k := by
+  rw [PMF.mem_support_iff, bornPMF_apply, ENNReal.ofReal_ne_zero_iff]
+  exact div_pos_iff_of_pos_right h
+
+-- Success/refusal is an actual pushforward of this law. The event
+-- must be supplied by the real certified consumer, not chosen to
+-- manufacture a successful outcome.
+noncomputable def eventLaw {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) (event : ZMod N → Bool) : PMF Bool :=
+  (bornPMF T h).map event
+
+theorem eventLaw_exact {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) (event : ZMod N → Bool) :
+    eventLaw T h event true =
+      ∑ k, if true = event k then ENNReal.ofReal (probability T k) else 0 := by
+  classical
+  rw [eventLaw, PMF.map_apply, tsum_fintype]
+  rfl
+
+theorem transformedBornLaw {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (h : 0 < totalMass T) :
+    ∃ p : PMF (ZMod N), ∀ k,
+      p k = ENNReal.ofReal (probability (transform N T) k) := by
+  have h' : 0 < totalMass (transform N T) := by rwa [totalMassPreserved]
+  exact ⟨bornPMF (transform N T) h', fun k => bornPMF_apply _ _ k⟩
+
+#print axioms bornPMF
+#print axioms eventLaw_exact
+end StochasticLaw
 
 end DASHI.ShorCanonicalComplexCharacterExact
