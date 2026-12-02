@@ -18,18 +18,42 @@ for shader in "${shaders[@]}"; do
 done
 timeout 90s "$cxx" -O2 -std=c++17 -pthread pi_gpu_bundle_candidate.cpp -lvulkan -lgmpxx -lgmp -lcrypto -o "$work/gpu"
 timeout 90s "$cxx" -O2 -std=c++17 -pthread ../paper9_gmp_native_certificate.cpp -lgmpxx -lgmp -lcrypto -o "$work/gmp"
-i=0
+# The checkpoint is outside the immutable bundle directory. A changed
+# compiled binary or shader set gets its own campaign, not stale reuse.
+fingerprint=$( (sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv; sha256sum ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py) | awk '{print $1}' | sha256sum | cut -d' ' -f1)
+checkpoint="${root}.campaign/$fingerprint"
+mkdir -p -- "$checkpoint"
+i=0; started=$SECONDS
 for d in 32 128 512; do
- for mode in fused_reduced gpu_schoolbook gpu_ntt; do
-  binary="$work/gpu"; [[ "$mode" != fused_reduced ]] || binary="$work/gmp"
+ for mode in reduced gpu_schoolbook gpu_ntt; do
+  binary="$work/gpu"; [[ "$mode" != reduced ]] || binary="$work/gmp"
   # Existing authority uses a bounded process group and atomic publication.
-  python3 ../paper9_gmp_proof_bundle.py --binary "$binary" --root "$root" --depths 0 16 "$d" --mode "$mode" --timeout 90 > "$work/$d-$mode.json"
-  i=$((i+1)); printf 'GPU_BUNDLE_PROGRESS completed=%d total=9 mode=%s digits=%s\n' "$i" "$mode" "$d"
+  result="$checkpoint/$d-$mode.json"
+  if [[ -f "$result" ]]; then
+   # Never trust a checkpoint alone: re-open and replay the immutable bundle.
+   python3 - "$result" "$root" "$mode" "$d" <<'PY'
+import json,pathlib,sys
+sys.path.insert(0,"..")
+import paper9_gmp_proof_bundle as owner
+f,root,mode,d=sys.argv[1:]
+row=json.loads(pathlib.Path(f).read_text())
+key=row["bundle"]
+assert len(key)==64 and all(c in "0123456789abcdef" for c in key)
+manifest=owner.verify(pathlib.Path(root)/key)
+assert manifest==row["manifest"] and manifest["mode"]==mode and manifest["depths"]==[0,16,int(d)]
+PY
+  else
+   python3 ../paper9_gmp_proof_bundle.py --binary "$binary" --root "$root" --depths 0 16 "$d" --mode "$mode" --timeout 90 > "$result.tmp"
+   mv -- "$result.tmp" "$result"
+  fi
+  cp -- "$result" "$work/$d-$mode.json"
+  i=$((i+1)); elapsed=$((SECONDS-started)); ((elapsed>0)) || elapsed=1
+  printf 'GPU_BUNDLE_PROGRESS completed=%d total=9 mode=%s digits=%s elapsed_s=%d rate_per_min=%d eta_s=%d\n' "$i" "$mode" "$d" "$elapsed" "$((60*i/elapsed))" "$((elapsed*(9-i)/i))"
  done
  python3 - "$work" "$d" <<'PY'
 import json, pathlib, sys
 p=pathlib.Path(sys.argv[1]); d=sys.argv[2]
-rows=[json.loads((p/f"{d}-{m}.json").read_text()) for m in ("fused_reduced","gpu_schoolbook","gpu_ntt")]
+rows=[json.loads((p/f"{d}-{m}.json").read_text()) for m in ("reduced","gpu_schoolbook","gpu_ntt")]
 assert all(x["manifest"]["files"]==rows[0]["manifest"]["files"] for x in rows), "literal receipt/trace/prefix mismatch"
 assert all(x["manifest"]["kernel_checked"] is False for x in rows)
 print("GPU_BUNDLE_MATCH digits="+d+" bundles="+",".join(x["bundle"] for x in rows),flush=True)
