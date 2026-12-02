@@ -101,5 +101,101 @@ theorem proper_product_quotient (n : ℕ) (hn : 0 < n) :
 #print axioms receipt_unique
 #print axioms receipts_same
 #print axioms proper_product_quotient
+
+
+-- Literal high-to-low list canonicality, not only equality of quotient
+-- classes. Internal zero coefficients remain meaningful.
+def Trimmed : List ℚ → Prop
+  | [] => True
+  | a :: _ => a ≠ 0
+
+theorem encode_cons_degree (a : ℚ) (as : List ℚ) (ha : a ≠ 0) :
+    (encode (a :: as)).degree = (as.length : WithBot ℕ) := by
+  change (C a * X ^ as.length + encode as).degree = _
+  have hd := degree_C_mul_X_pow as.length ha
+  rw [degree_add_eq_left_of_degree_lt (show (encode as).degree <
+      (C a * X ^ as.length).degree by rw [hd]; exact encode_degree as), hd]
+
+theorem encode_cons_head (a : ℚ) (as : List ℚ) :
+    (encode (a :: as)).coeff as.length = a := by
+  change (C a * X ^ as.length + encode as).coeff as.length = a
+  rw [coeff_add, coeff_C_mul_X_pow, if_pos rfl,
+    coeff_eq_zero_of_degree_lt (encode_degree as), add_zero]
+
+theorem encode_fixed_length (as bs : List ℚ) (hl : as.length = bs.length)
+    (he : encode as = encode bs) : as = bs := by
+  induction as generalizing bs with
+  | nil => simpa using hl.symm
+  | cons a as ih =>
+    cases bs with
+    | nil => simp at hl
+    | cons b bs =>
+      have ht : as.length = bs.length := by simpa using hl
+      have hh : a = b := by
+        calc
+          a = (encode (a :: as)).coeff as.length := (encode_cons_head a as).symm
+          _ = (encode (b :: bs)).coeff bs.length := by rw [he, ht]
+          _ = b := encode_cons_head b bs
+      subst b
+      have htail : encode as = encode bs := by
+        change C a * X ^ as.length + encode as =
+          C a * X ^ bs.length + encode bs at he
+        rw [ht] at he
+        exact add_left_cancel he
+      rw [ih bs ht htail]
+
+theorem trimmed_encode_injective (as bs : List ℚ)
+    (ha : Trimmed as) (hb : Trimmed bs) (he : encode as = encode bs) : as = bs := by
+  cases as with
+  | nil =>
+    cases bs with
+    | nil => rfl
+    | cons b bs =>
+      have hd := encode_cons_degree b bs hb
+      rw [← he] at hd
+      simp [encode] at hd
+  | cons a as =>
+    cases bs with
+    | nil =>
+      have hd := encode_cons_degree a as ha
+      rw [he] at hd
+      simp [encode] at hd
+    | cons b bs =>
+      have hd : (as.length : WithBot ℕ) = (bs.length : WithBot ℕ) := by
+        rw [← encode_cons_degree a as ha, he, encode_cons_degree b bs hb]
+      have hl : as.length = bs.length := by exact_mod_cast hd
+      exact encode_fixed_length _ _ (by simp [hl]) he
+
+theorem monic_list_degree (ps : List ℚ) :
+    (encode (1 :: ps)).degree = (ps.length : WithBot ℕ) :=
+  encode_cons_degree 1 ps one_ne_zero
+
+theorem monic_list_monic (ps : List ℚ) : (encode (1 :: ps)).Monic := by
+  change (C (1:ℚ) * X ^ ps.length + encode ps).leadingCoeff = 1
+  rw [leadingCoeff_add_of_degree_lt' (show (encode ps).degree <
+      (C (1:ℚ) * X ^ ps.length).degree by
+        rw [degree_C_mul_X_pow ps.length one_ne_zero]; exact encode_degree ps),
+    leadingCoeff_C_mul_X_pow]
+
+-- Strengthen Cut48's receipt from polynomial equality to list equality
+-- once both original producer outputs certify trimmed coordinates.
+theorem monic_receipts_list_unique (ps a q r q' r' : List ℚ)
+    (hr : r.length < (1 :: ps).length)
+    (hr' : r'.length < (1 :: ps).length)
+    (hq : Trimmed q) (hq' : Trimmed q') (hc : Trimmed r) (hc' : Trimmed r')
+    (h : ∀ x : ℚ, evaluate x (1 :: ps) * evaluate x q + evaluate x r = evaluate x a)
+    (h' : ∀ x : ℚ, evaluate x (1 :: ps) * evaluate x q' + evaluate x r' = evaluate x a) :
+    q = q' ∧ r = r' := by
+  have h₁ : r.length ≤ ps.length := by simpa using hr
+  have h₂ : r'.length ≤ ps.length := by simpa using hr'
+  have hh := receipts_same (1 :: ps) a q r q' r' (monic_list_monic ps)
+    (by rw [monic_list_degree]; exact_mod_cast h₁)
+    (by rw [monic_list_degree]; exact_mod_cast h₂) h h'
+  exact ⟨trimmed_encode_injective q q' hq hq' hh.1,
+    trimmed_encode_injective r r' hc hc' hh.2⟩
+
+#print axioms trimmed_encode_injective
+#print axioms monic_receipts_list_unique
+
 end
 end DASHI.ShorPolynomialReceiptWeldExact
