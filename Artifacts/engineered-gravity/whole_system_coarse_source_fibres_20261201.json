@@ -89,7 +89,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "GENERAL_CAUSAL_FIBRE_INVERSE",
-      "w32_geometry_first_next": "Same-endpoint causal target: compare positive fibre projection with genuine nonisometric physical reference geometry."
+      "w32_geometry_first_next": "Same-endpoint causal target: compare positive fibre projection with genuine nonisometric physical reference geometry.",
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid"
     },
     {
       "lane": "C_radion",
@@ -104,7 +105,8 @@
       ],
       "physical_paid": false,
       "coarse_status": "NON_KILLING_INVERSE_VERTICAL_STRESS_CONSTRAINT",
-      "w32_geometry_first_next": "Normalize physical Jordan/Einstein action and KK energy; source match and tests; nonminimal coupling/gradient bounds."
+      "w32_geometry_first_next": "Normalize physical Jordan/Einstein action and KK energy; source match and tests; nonminimal coupling/gradient bounds.",
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid"
     },
     {
       "lane": "D_active_stress_TOV",
@@ -121,7 +123,8 @@
       "coarse_status": "EXACT_FORCED_CONSTRAINTS_AND_FINITE_ORIGINAL_REPLAY",
       "w32_geometry_first_next": "Invert static exterior and interior geometry, impose DEC, wall traction, actual material and stability.",
       "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
-      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -152,7 +155,8 @@
       "physical_paid": false,
       "coarse_status": "RETARDED_SOURCE_WRITTEN_MAXWELL_ACTION_DONOR",
       "w32_geometry_first_next": "Reverse DC vs radiative tidal target from actual EM/RMHD source and pump/work ledger.",
-      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
     },
     {
       "lane": "G_warp_junction",
@@ -169,7 +173,8 @@
       "coarse_status": "DISTINCT_FIXED_ACTION_NAMBU_LOCAL_ANALYTIC_MOVING_BRANCH",
       "w32_geometry_first_next": "Kottler inverse plus complete localized finite-thickness moving source, exterior and stability.",
       "w33": "AF de Sitter/Schwarzschild standard shell DEC obstruction and 26 local radial stable samples; actual supported exterior unpaid",
-      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
     },
     {
       "lane": "H_lift",
@@ -200,7 +205,8 @@
       "physical_paid": false,
       "coarse_status": "JOINT_WARD_RECIPROCAL_SCHUR_DONORS",
       "w32_geometry_first_next": "Same-action static/dynamic mean-metric Pareto frontier with complete support and geometry cost.",
-      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
     },
     {
       "lane": "J_F8",
@@ -232,7 +238,8 @@
       "coarse_status": "ORIGINAL_HISTORY_WRITTEN_SUBSIDIARY_IDENTITY",
       "w32_geometry_first_next": "Original initial-tide inverse; normalize physical 5D energy, causal and finite-time receiver.",
       "w33": "Conditional original KK ADM normalization established; physical creation, finite duration, action/stabilization and calibration unpaid",
-      "w34": "Independent leading KK gauge energy integral matches W33 ADM, central energy density quantified; physical creation and alternative action unpaid"
+      "w34": "Independent leading KK gauge energy integral matches W33 ADM, central energy density quantified; physical creation and alternative action unpaid",
+      "w35": "Conditional common-conformal n-torus EH initial tidal normalization, energy ratio bounded by 13/15 at leading order; nonisometric and source admission unpaid"
     },
     {
       "lane": "G4_Einstein_RMHD",
@@ -249,7 +256,8 @@
       "coarse_status": "ORIGINAL_HISTORY_WRITTEN_MAXWELL_ACTION_DONOR",
       "w32_geometry_first_next": "Actual constrained RMHD source and dynamic mean-metric, boundary, work and receiver.",
       "w33": "Actual initial positive active increment and physical CMC scale, ensemble-sensitive mean source; actual pumped metric unpaid",
-      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid"
+      "w34": "Compact conserved fixed-energy mean exterior quadrupole, exact ideal-MHD kinematics and explicit DEC support complement; physical constitutive/pump action and nonlinear metric unpaid",
+      "w35": "Restricted radial stress-function optimum and exact leading frozen-flux elastic free-boundary traction equilibrium; rest transport included, actual periodic pumping unpaid"
     }
   ],
   "priority": "P0 geometry-first cross-family reverse and physical energy/source compatibility; fine F8 P1 unless coarse decision requires",
@@ -952,6 +960,36 @@
       "central_J_m3": 3.6376059805928363e+26,
       "equal_energy_Maxwell_T": 30236238167.478188,
       "physical_EM_identification": false
+    },
+    "physical_paid": false
+  },
+  "w35": {
+    "proof": "Docs/proofs/EngineeredGravityOptimizedStressAndFluxElasticity20261202.md",
+    "scope": "RESTRICTED_PROFILE_OPTIMUM_STATIC_FLUX_ELASTIC_AND_CONDITIONAL_TORUS_INITIAL_TIDE",
+    "kernel": {
+      "path": "scripts/check_engineered_gravity_optimized_stress.py",
+      "blob": "cc0e28ee38bf11c13e21a3163a587917722f1346",
+      "sha256": "b8ccbda3b226a6c6c54f3e4c94e1c1c3cb8826f4de54f974536683d629458857",
+      "exit_code": 0
+    },
+    "profile": {
+      "gain": 3.3837890625,
+      "relative_monopole": 0.0263671875,
+      "energy_J": 2.003330216441028e+30,
+      "physical_admitted": false
+    },
+    "elastic": {
+      "coefficients": 20,
+      "stress_mono": 0,
+      "stress_quad": "1024pi/343035",
+      "field_energy_quad": "-32pi/10395",
+      "rest_transport_quad": "736pi/68607",
+      "pump_action_executed": false
+    },
+    "torus": {
+      "scope": "COMMON_CONFORMAL_TORUS_EH_INITIAL_SMALL_AMPLITUDE",
+      "limit_energy_ratio": 0.8666666666666667,
+      "physical_admitted": false
     },
     "physical_paid": false
   }
