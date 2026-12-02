@@ -1,3 +1,11 @@
+## 2 December 2026 — same-source all-order connected cumulant weld
+
+Further quantum source commit `b0a530eea28e9c626edf6895cd4c39a2a2298872` adds `scripts/check_ym_native_all_order_cumulants_20261202.py`. Corresponding section 9 of `Docs/physics/YMClayNativeQuantumBlochStrictCertificates20261202.md` updated at `c921f221fd596ac9096a5e747616c68591faffc3`. For the literal finite-volume all-sector Haar expectation, differentiate `-log∫e^{-S}` using set partitions: `D_[n]Γ=Σ_{π}(-1)^(|π|-1)κ(S_B:B∈π)`. For a moving mark F, distinguish a possibly empty marked derivative block B0, with remaining source blocks and sign `(-1)^k`. This closes all-order combinatorial source ownership and mixed-mark derivative transport *algebraically* without a fresh per-order axiom. The complete jet identity passed 48 independent exact rational random finite-measure comparisons (n1–4, 12 seeds each); no Agda/CI, no continuum test. Existing literal E1/D1 marked source correspondences are the appropriate recipients.
+
+A second actual physical-source result: bounded one-link exponential derivatives of normalized Wilson plaquettes give uniform-in-volume local source bound `|S_B|≤6β` per repeatedly differentiated unit coarse crossing link. General finite cumulant bound `|κ_k|≤(Σ_{π}(|π|-1)!)∏||X_j||∞`; in particular `|D³Γ|≤6β+216β²+1296β³` for three such derivatives. This is valid on the **whole compact Haar integration domain**, with bad fields retained. It is a pointwise derivative bound without separation decay; it does not pay the source-local polymer/RG remainder. Uniform physical mixing and running coupling are still genuinely open, as are A/B/terminal.
+
+---
+
 ## 2 December 2026 — P0 strict native quantum Bloch and all-sector remainder frontier (current cut)
 
 Physical #1557 starting head `f009bc6fd557d6ce112fb95fec0571f1cb2a5a43`; master `ea52a05c41371b53adce090bd19325d3a770a39d`; donor #1536 `133c2e98ad9ac1291e8e1d42270644c2969cbbcb`, #1444 `06cf30070cbe4a1c507b124aadebb9fffe3eb5b8`, #1551 `732ccb66236604720dd677e0c7a7fa286bafb2d7`. Audited actual source in `BalabanClayT4LocalizedPlaquetteCoefficientProducerExact`, `BalabanYM4SU2GaussianBetaLowerExact`, `BalabanYM4SourceNormalizedCouplingRecurrenceExact`. These consume the physical coefficient/step enclosure, they do not provide it. Retain without wrappers.
