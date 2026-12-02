@@ -16,6 +16,7 @@ esac
 for c in node g++ timeout git "${runner_tools[@]}"; do command -v "$c" >/dev/null || { echo "missing $c"; exit 2; }; done
 # Keep logs, including failures. No assumption that upstream compilation can
 # complete cold in one 90 second window.
+node "$here/check_host_test_selection.js" | tee "$attempt/host-selection.log"
 node "$here/check_blaze_kept_capture.js" | tee "$attempt/transport.log"
 node "$here/check_kept_cfg.js" | tee "$attempt/lowering.log"
 timeout --kill-after=5s 90s g++ -std=c++20 -O2 -Wall -Wextra -Werror "$root/fracdash-impl/native/hf_run.cpp" -o "$attempt/hf_run" 2>&1 | tee "$attempt/build.log"
