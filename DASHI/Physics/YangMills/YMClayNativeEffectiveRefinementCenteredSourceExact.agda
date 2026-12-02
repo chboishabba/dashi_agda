@@ -385,7 +385,7 @@ module _
     Haar.LinkPermutation (k + e) → Vec Link k → ℝ
   localCrossDensity {m} {k} {e} eq order front =
     I (λ (outside : Vec Link e) →
-      crossDensity m (originalOfSorted eq order front outside))
+      crossDensity m (originalOfSorted {m} {k} {e} eq order front outside))
 
   localIntegral :
     ∀ {m k e} (eq : k + e ≡ Actual.pairCount m)
@@ -393,7 +393,7 @@ module _
       (h : CoarseVec m → ℝ) →
     I h ≡ I (λ (front : Vec Link k) →
       I (λ (outside : Vec Link e) →
-        h (originalOfSorted eq order front outside)))
+        h (originalOfSorted {m} {k} {e} eq order front outside)))
   localIntegral {k = k} {e} eq order h =
     trans (sym (castIntegral eq h))
       (trans
@@ -407,8 +407,8 @@ module _
     ∀ {m k e} (eq : k + e ≡ Actual.pairCount m)
       (order : Haar.LinkPermutation (k + e)) →
     I (localCrossDensity {m} eq order) ≡ 0ℝ
-  localCrossMassZero {m} eq order =
-    trans (sym (localIntegral eq order (crossDensity m))) (crossMassZero m)
+  localCrossMassZero {m} {k} {e} eq order =
+    trans (sym (localIntegral {m} {k} {e} eq order (crossDensity m))) (crossMassZero m)
 
   -- For an ACTUAL local observable the exact signed marginal is its
   -- entire cross residual. No independence of outside links assumed;
@@ -418,24 +418,24 @@ module _
       (order : Haar.LinkPermutation (k + e))
       (f : CoarseVec m → ℝ) (local : Vec Link k → ℝ) c →
     (∀ front outside →
-      f (originalOfSorted eq order front outside) ≡ local front) →
+      f (originalOfSorted {m} {k} {e} eq order front outside) ≡ local front) →
     nativeCross m f ≡ I (λ front →
       localCrossDensity {m} eq order front *ℝ (local front -ℝ c))
   nativeCrossIsLocalCentered {m} {k} {e} eq order f local c support =
     trans (nativeCrossIsCentered m f c)
       (trans
-        (localIntegral eq order (λ v → crossDensity m v *ℝ (f v -ℝ c)))
+        (localIntegral {m} {k} {e} eq order (λ v → crossDensity m v *ℝ (f v -ℝ c)))
         (IExt _ _
           (λ front →
             trans
               (IExt _ _
                 (λ outside →
                   cong (λ x → crossDensity m
-                    (originalOfSorted eq order front outside) *ℝ (x -ℝ c))
+                    (originalOfSorted {m} {k} {e} eq order front outside) *ℝ (x -ℝ c))
                     (support front outside)))
               (IRightScale
                 (λ outside → crossDensity m
-                  (originalOfSorted eq order front outside))
+                  (originalOfSorted {m} {k} {e} eq order front outside))
                 (local front -ℝ c)))))
 
   nativeCrossLocalAbsoluteBound :
@@ -443,16 +443,16 @@ module _
       (order : Haar.LinkPermutation (k + e))
       (f : CoarseVec m → ℝ) (local : Vec Link k → ℝ) c →
     (∀ front outside →
-      f (originalOfSorted eq order front outside) ≡ local front) →
+      f (originalOfSorted {m} {k} {e} eq order front outside) ≡ local front) →
     absℝ (nativeCross m f) ≤ℝ
       I (λ front → absℝ (localCrossDensity {m} eq order front)
         *ℝ absℝ (local front -ℝ c))
-  nativeCrossLocalAbsoluteBound {m} eq order f local c support =
+  nativeCrossLocalAbsoluteBound {m} {k} {e} eq order f local c support =
     subst (λ x → x ≤ℝ I (λ front →
       absℝ (localCrossDensity {m} eq order front)
         *ℝ absℝ (local front -ℝ c)))
       (sym (cong absℝ
-        (nativeCrossIsLocalCentered eq order f local c support)))
+        (nativeCrossIsLocalCentered {m} {k} {e} eq order f local c support)))
       (subst
         (λ x → absℝ (I (λ front →
           localCrossDensity {m} eq order front *ℝ (local front -ℝ c))) ≤ℝ x)
