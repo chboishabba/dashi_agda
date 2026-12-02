@@ -11,6 +11,7 @@ timeout 90s "$work/atlas"
 timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_batch.cpp -lgmpxx -lgmp -o "$work/batch"
 timeout 90s "$work/batch"
 timeout 90s python3 check_pi_gpu_ntt_crt_group.py
+timeout 90s python3 check_pi_gpu_ntt_hierarchical_carry.py
 shaders=(valuation_join_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32 limb_refusal_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32)
 args=()
 for shader in "${shaders[@]}"; do
