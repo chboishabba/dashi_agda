@@ -83,11 +83,11 @@ actualArities = record
 -- Existing dyadic source uses M*2; existing tower uses suc(m+suc m).
 -- Preserve the exact dependent arity transport, not definitional guessing.
 geometrySideExact : ∀ m → (suc m * 2) ≡ Core.fineSide m
-geometrySideExact m = trans (*-comm (suc m) 2) (sym (Actual.fineSideDouble m))
+geometrySideExact = Actual.geometrySideExact
 
 geometryCountExact : ∀ m →
   Codec.originalPositiveBondCount (suc m * 2) ≡ Actual.fineCount m
-geometryCountExact m = cong Codec.originalPositiveBondCount (geometrySideExact m)
+geometryCountExact = Actual.geometryCountExact
 
 module _ {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
@@ -107,10 +107,7 @@ module _ {Matrix Complex : Set} {N : Nat}
 
   physicalUnsort : (m : Nat) → Vec Link (Actual.fineCount m) →
     Vec Link (Actual.fineCount m)
-  physicalUnsort m v =
-    subst (Vec Link) (geometryCountExact m)
-      (Geo.PhysicalPermutation.unsortedVector (suc m)
-        (subst (Vec Link) (sym (geometryCountExact m)) v))
+  physicalUnsort = Actual.physicalUnsort
 
   join :
     (m : Nat) →
@@ -118,10 +115,9 @@ module _ {Matrix Complex : Set} {N : Nat}
     Vec Link (Actual.spectatorCount m) →
     Vec Link (Actual.pairCount (Core.blockingIndex m))
   join m pairs spectators =
-    physicalUnsort m
-      (Actual.joinFineBonds
-        theory traceData exponential beta oneLink bilateral divide
-        m pairs spectators)
+    Actual.joinFineBonds
+      theory traceData exponential beta oneLink bilateral divide
+      m pairs spectators
 
   -- Reconstruct the actual original Wilson field AFTER the geometric
   -- pair/spectator inverse. The previous canonical concatenation was
