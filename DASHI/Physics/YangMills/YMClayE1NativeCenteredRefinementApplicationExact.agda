@@ -244,3 +244,44 @@ module _
                 (center stage))
               (bound stage)))
         tail
+
+    -- The local route is the weaker sufficient physical target:
+    -- exterior cancellation precedes absolute value at EVERY stage.
+    iteratedCauchyFromLocalMarginalTail :
+      (finite : FiniteIntegration) →
+      ∀ root (test : Links root → ℝ) →
+      Pointwise root test →
+      (k e : Nat → Nat) →
+      (eq : ∀ stage → k stage + e stage
+        ≡ Arity.pairCount (DRef.dyadicCutoff root stage)) →
+      (order : ∀ stage → Haar.LinkPermutation (k stage + e stage)) →
+      (local : ∀ stage → Vec Link (k stage) → ℝ) →
+      (center budget : Nat → ℝ) →
+      (∀ stage front outside →
+        vectorTest root test stage
+          (Center.originalOfSorted theory traceData coreExp beta oneLink bilateral
+      (Quotient.divide quotient) ordered
+            {m = DRef.dyadicCutoff root stage} {k = k stage} {e = e stage}
+            (eq stage) (order stage) front outside) ≡ local stage front) →
+      (∀ stage → integral (λ front →
+        absℝ (localCrossDensityHere {m = DRef.dyadicCutoff root stage}
+          {k = k stage} {e = e stage} (eq stage) (order stage) front)
+        *ℝ absℝ (local stage front -ℝ center stage))
+        ≤ℝ budget stage *ℝ
+          (partition (DRef.dyadicCutoff root (suc stage))
+            *ℝ partition (DRef.dyadicCutoff root stage))) →
+      (∀ epsilon → 0ℝ <ℝ epsilon →
+        Σ Nat (λ threshold → ∀ start count → threshold ≤ start →
+          tailSum budget start count ≤ℝ epsilon)) →
+      Cauchy (iteratedMoment root test)
+    iteratedCauchyFromLocalMarginalTail finite root test ext k e eq order
+        local center budget support bound tail =
+      DRef.iteratedNativeCauchyFromRelativeCrossTail theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+        finite root test budget
+        (λ stage → ≤ℝ-trans
+          (iteratedLocalCrossBound root test ext stage
+            {k = k stage} {e = e stage} (eq stage) (order stage)
+            (local stage) (center stage) (support stage))
+          (bound stage))
+        tail
