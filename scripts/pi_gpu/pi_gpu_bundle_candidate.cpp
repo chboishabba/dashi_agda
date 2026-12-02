@@ -5,37 +5,76 @@
 #include "pi_gpu_resident.hpp"
 #include "pi_gpu_ntt_resident.hpp"
 #include "pi_gpu_source_tree.hpp"
+#include "pi_gpu_forest_session.hpp"
+#include <filesystem>
 #include <cstdlib>
 static unsigned gpuNumber(const char* raw,unsigned max){
  need(raw&&*raw);std::string s(raw);need(s.find_first_not_of("0123456789")==std::string::npos);
  auto n=std::stoul(s);need(n<=max);return static_cast<unsigned>(n);
 }
+template<class Backend>
+static void produceForest(Host& h,Backend& gpu,const char* valuation,unsigned cutoffCap,size_t budget,
+ const std::vector<unsigned>& depths,const std::filesystem::path& directory,const char* receipt,const char* trace){
+ paper9_gpu_tree::ForestSession<Backend> session(h,gpu,valuation,budget);
+ for(size_t i=0;i<depths.size();++i){
+  auto stem=directory/("candidate-"+std::to_string(i));
+  auto rp=receipt?std::string(receipt):stem.string()+".receipt";
+  auto tp=trace?std::string(trace):stem.string()+".trace";
+  auto requests=session.requests,joins=session.upperJoins;auto reused=session.reused;
+  auto submissions=session.valuationSubmissions;
+  auto t=std::chrono::steady_clock::now();
+  session.certify(depths[i],rp.c_str(),tp.c_str(),cutoffCap);
+  const auto& a=session.geometry.arithmetic;const auto& c=session.geometry.trace;
+  std::cout<<"GPU_FOREST_SUMMARY index="<<i<<" digits="<<depths[i]<<" cutoff="<<session.current.plan->b
+   <<" root_requests="<<session.requests-requests<<" upper_joins="<<session.upperJoins-joins
+   <<" reused_merges="<<session.reused-reused<<" valuation_submissions="<<session.valuationSubmissions-submissions
+   <<" final_computed="<<a.stats.joins<<" final_reused="<<a.stats.reused
+   <<" trace_computed="<<c.computed<<" trace_reused="<<c.reused
+   <<" retained="<<session.geometry.retained()<<" budget="<<budget
+   <<" elapsed_ms="<<std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-t).count()<<"\n"<<std::flush;
+ }
+}
 int main(int argc,char** argv){try{
- if(argc!=5){std::cerr<<"usage: gpu_candidate digits receipt trace --compact-trace-gpu-ntt|--compact-trace-gpu-schoolbook\n";return 2;}
+ const bool session=argc>=5&&(std::string(argv[1])=="--session-gpu-ntt-forest"||std::string(argv[1])=="--session-gpu-schoolbook-forest");
+ if(!session&&argc!=5){std::cerr<<"usage: gpu_candidate digits receipt trace --compact-trace-gpu-ntt|--compact-trace-gpu-schoolbook|--compact-trace-gpu-ntt-forest|--compact-trace-gpu-schoolbook-forest; --session-gpu-{ntt,schoolbook}-forest NEW_DIRECTORY RETAINED_BYTES digits...\n";return 2;}
  const char* cutoff=std::getenv("PAPER9_GPU_MAX_CUTOFF");
  unsigned cutoffCap=cutoff?gpuNumber(cutoff,1u<<20):256;
  need(cutoffCap>=2);
- unsigned digits=gpuNumber(argv[1],14*(cutoffCap-1)-1);
- std::string mode=argv[4];need(mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-schoolbook");
+ unsigned digitLimit=14*(cutoffCap-1)-1;
+ std::string mode=session?std::string("--compact-trace-")+std::string(argv[1]).substr(10):argv[4];
+ // The session flag prefix is "--session-" (10 bytes).
+ bool forest=mode=="--compact-trace-gpu-ntt-forest"||mode=="--compact-trace-gpu-schoolbook-forest";
+ bool ntt=mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-ntt-forest";
+ need(forest||mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-schoolbook");
+ std::vector<unsigned> depths;std::filesystem::path directory;
+ size_t budget=64u*1024u*1024u;
+ if(session){
+  need(forest);budget=gpuNumber(argv[3],UINT32_MAX);
+  for(int i=4;i<argc;++i)depths.push_back(gpuNumber(argv[i],digitLimit));
+  directory=argv[2];need(std::filesystem::create_directory(directory));
+ }else depths.push_back(gpuNumber(argv[1],digitLimit));
+ unsigned digits=depths.front();
  const char* dir=std::getenv("PAPER9_GPU_SHADER_DIR");need(dir&&*dir);
  const char* index=std::getenv("PAPER9_GPU_DEVICE");need(index);
  Host h(gpuNumber(index,UINT32_MAX));
  std::string prefix=std::string(dir)+"/";
  auto path=[&](const char* name){return prefix+name+".spv";};
  auto valuation=path("valuation_join_u32");size_t joins=0;
- if(mode=="--compact-trace-gpu-ntt"){
+ if(ntt){
   const char* max=std::getenv("PAPER9_GPU_MAX_WORDS");unsigned words=max?gpuNumber(max,paper9_ntt::maxN/4):4096;
   need(words>=1);U cap=4;while(cap<4*words)cap*=2;
   std::array<std::string,3> names{path("limb_ntt_reverse_u32"),path("limb_ntt_butterfly_u32"),path("limb_ntt_product_u32")};
   std::array<const char*,3> shaders{names[0].c_str(),names[1].c_str(),names[2].c_str()};
   ResidentNTT gpu(h,cap,shaders);
-  paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap);
+  if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3]);
+  else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap);
   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" payload_bytes="<<gpu.storageBytes<<"\n";
  }else{
   std::array<std::string,9> names{valuation,path("limb_partial_u32"),path("limb_reduce_u32"),path("limb_carry_init_u32"),path("limb_carry_scan_u32"),path("limb_carry_emit_u32"),path("limb_carry_block_u32"),path("limb_carry_offset_u32"),path("limb_refusal_u32")};
   std::array<const char*,9> shaders{};for(size_t i=0;i<names.size();++i)shaders[i]=names[i].c_str();
   ResidentProducts gpu(h);gpu.setup(shaders);
-  paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap);
+  if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3]);
+  else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap);
   std::cout<<"GPU_CANDIDATE backend=schoolbook joins="<<joins<<" submissions="<<gpu.submissions<<"\n";
  }
  return 0;
