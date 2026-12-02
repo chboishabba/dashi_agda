@@ -29,6 +29,23 @@ module Source {n : Nat} (bases : V.Vec Nat n) where
     T.leaves l ≡ T.leaves r → x ≡ y
   exact l r same = exactSameLeaves (reopen l) r same
 
+  -- Cold restoration first establishes an independent source frontier,
+  -- then checks the supplied coordinates for literal equality. Equality
+  -- transports the checked witness; a stored address alone cannot do so.
+  admitRestored : ∀ {t x supplied} → Frontier t x →
+    x ≡ supplied → Checked t supplied
+  admitRestored f refl = reopen f
+
+  restoreTerminal : ∀ {t x supplied} → Frontier t x →
+    x ≡ supplied → Frontier t supplied
+  restoreTerminal f equal = retained (admitRestored f equal)
+
+  restoredExact : ∀ {l r x supplied y} →
+    (f : Frontier l x) → x ≡ supplied → Checked r y →
+    T.leaves l ≡ T.leaves r → supplied ≡ y
+  restoredExact f equal other same =
+    exact (restoreTerminal f equal) other same
+
   joins : T.Tree Leaf → Nat
   joins (T.atom a) = zero
   joins (T.fork l r) = suc (joins l + joins r)

@@ -4780,3 +4780,17 @@ groups; full radix-2/instruction correspondence; matched RX580 certified
 crossover and restoration cost. Shared replay eliminates duplicate
 retained intervals, not the need to establish every untrusted source
 arithmetic claim. No multiplication-free exact restore claim.
+
+**COMP6y finite model and proof boundary.** Independent Python exact
+integer model executed in this conversation (50 seeded random retained
+forests): 526 interval roots equal original midpoint, 107850 fresh and
+224548 reused logical joins, 332398 total; every interval conserves
+span-1. The midpoint oracle is memoized, so these are logical counts,
+not speed measurements; model does not exercise native codec, SPF,
+ledger or GPU. Reproducible source scripts/check_pi_checkpoint_shared_model.py
+committed; exact committed script not separately re-executed here.
+Paper9StablePrefixFrontierExact now constructs admitRestored,
+restoreTerminal and restoredExact by equality transport from the
+independent Checked frontier; no assumption that a persisted coordinate
+is already checked. Kernel acceptance and concrete decoder-to-witness
+correspondence remain pending.
