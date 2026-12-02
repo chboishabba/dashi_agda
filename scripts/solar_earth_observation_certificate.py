@@ -313,3 +313,68 @@ def terminal_observation_fixture():
     print('PASS signed terminal moments, missing cross moment and current-only dissipation controls',flush=True)
 
 if __name__=='__main__':terminal_observation_fixture()
+
+# Retrospective source separation on one declared terminal carrier.
+# No inference of individual source efforts from total current, and
+# no counterfactual current or circuit synthesis.
+def attributed_terminal_forms():
+    """Real x=(V_selected,V_other,I) with a separately justified
+    additive voltage partition at the SAME measured terminal.
+    Each source effort pairs with the actual common current, not
+    a separately estimated current for that source. If the assumed
+    voltage partition is not physically justified this is only algebra.
+    """
+    D=terminal_power_form()
+    a=S.zeros(3);b=S.zeros(3)
+    a[0,2]=a[2,0]=D[0,1]
+    b[1,2]=b[2,1]=D[0,1]
+    L=S.Matrix([[1,1,0],[0,0,1]])
+    total=L.T*D*L
+    assert total==a+b
+    return dict(total=total,selected=a,other=b)
+
+def attributed_terminal_bounds(observations,duals,*,partition_admitted=False):
+    """Reuse signed covariance certificates only on an independently
+    admitted source partition. Successful arithmetic cannot establish
+    that the declared effort split corresponds to actual natural and
+    nonnatural sources. Missing duals leave signed endpoints unknown.
+    """
+    if type(partition_admitted) is not bool:
+        raise ValueError('explicit partition premise')
+    forms=attributed_terminal_forms()
+    if set(duals)-set(forms):raise ValueError('unknown terminal objective')
+    bounds={}
+    for k,D in forms.items():
+        c=duals.get(k,{})
+        if set(c)-{'lower','upper'}:raise ValueError('unknown dual side')
+        lo=certificate(D,observations,c['lower'],'lower')['bound'] if 'lower' in c else None
+        hi=certificate(D,observations,c['upper'],'upper')['bound'] if 'upper' in c else None
+        if lo is not None and hi is not None and lo>hi:raise ValueError('inconsistent interval')
+        bounds[k]=(lo,hi) if k=='total' or partition_admitted else (None,None)
+    return dict(bounds=bounds,partition_premise=partition_admitted,
+                physical_admission=False,net_useful_work=None)
+
+def source_attribution_fixture():
+    f=attributed_terminal_forms()
+    # Identical actual total V=1 and I=1. Two different effort
+    # partitions, including an opposing source. No unique attribution.
+    a=S.Matrix([1,0,1]);b=S.Matrix([-1,2,1])
+    L=S.Matrix([[1,1,0],[0,0,1]])
+    assert L*a==L*b
+    obs=[(f['total'],1,1)]
+    assert witness(f['selected'],obs,a*a.T)==1
+    assert witness(f['selected'],obs,b*b.T)==-1
+    assert identify(f['selected'],obs)['status']=='NOT_IDENTIFIED_GLOBALLY'
+    z=attributed_terminal_bounds(obs,{'total':{'lower':[1],'upper':[1]}})
+    assert z['bounds']['total']==(1,1) and z['bounds']['selected']==(None,None)
+    # Separately paid selected contribution and total identify other.
+    obs.append((f['selected'],-1,-1))
+    ds={'total':{'lower':[1,0],'upper':[1,0]},
+        'selected':{'lower':[0,1],'upper':[0,1]},
+        'other':{'lower':[1,-1],'upper':[1,-1]}}
+    z=attributed_terminal_bounds(obs,ds,partition_admitted=True)
+    assert z['bounds']==dict(total=(1,1),selected=(-1,-1),other=(2,2))
+    assert attributed_terminal_bounds(obs,ds)['bounds']['selected']==(None,None)
+    print('PASS signed source effort partition, identical terminal observation and unpaid attribution controls',flush=True)
+
+if __name__=='__main__':source_attribution_fixture()

@@ -244,5 +244,47 @@
     ],
     "sustained_net_W": null,
     "physical_admission": false
+  },
+  "terminal_evidence_disposition_20261202": {
+    "status": "NO_ADMITTED_SAME_BOUNDARY_ULF_TERMINAL_WORK_RECEIPT",
+    "sources": [
+      {
+        "doi": "10.1002/2017SW001635",
+        "authors": "Mac Manus et al.",
+        "year": 2017,
+        "role": "historical current observations and separation of nonnatural earth-return currents",
+        "scope": "Near-continuous current archive 2001–2015. Corrected currents and geomagnetic correlation demonstrate coupling but do not identify signed natural source effort, complete terminal power or storage/cost. No asset-level data or configurations copied."
+      },
+      {
+        "doi": "10.1029/2026SW004966",
+        "authors": "Feng et al.",
+        "published": "2026-06-17",
+        "role": "distinguish reactive power response from useful real work",
+        "scope": "Five-year retrospective study, eight events with detected saturation-associated reactive response. Operational background removal required. Reactive power is not mean active power or energy supplied by space weather; externally energized apparatus. No asset-level data copied."
+      },
+      {
+        "doi": "10.1029/2025JA034968",
+        "year": 2026,
+        "role": "independent ionospheric dissipation reconstruction",
+        "scope": "Article notes separately inferred current and field may produce nonphysical apparent negative Joule heat. Published database is reconstructed heating, not terminal work.",
+        "archive": "https://doi.org/10.5281/zenodo.19084965"
+      }
+    ],
+    "admission_requirements": {
+      "same_loaded_terminal": "unpaid",
+      "complete_synchronous_real_power_or_independent_resistor": "unpaid",
+      "natural_source_partition": "unpaid",
+      "external_paid_work": "unpaid",
+      "storage_change_and_return": "unpaid",
+      "availability_and_repeatability": "unpaid"
+    },
+    "physical_ulf_terminal_work_J": [
+      null,
+      null
+    ],
+    "sustained_net_W": null,
+    "physical_admission": false,
+    "raw_replay": false,
+    "scope": "Public retrospective scientific evidence review, not grid modeling, operating guidance, or receiver design. No class-wide upper inferred. Historical loaded atmospheric DC comparator retained separately."
   }
 }
