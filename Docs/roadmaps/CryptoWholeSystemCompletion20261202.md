@@ -119,3 +119,8 @@ Executed 23 exact BigInt matrix/data assertions, including factor inverse and we
 - Hardness/model: verification vs discovery, output costs and classical/quantum models distinct; source-backed barriers to unwarranted inference. General cryptographic hardness not established.
 - Kernel acceptance: all accumulated new sources unexecuted; no CI; user runs when ready. Source-written is not leafClosed. No new axioms/sorry added.
 Next priority after this cut is auditing original proof obligations and acceptance, not another lattice or probability infrastructure round. No promise that the genuine external theorem or complexity gaps follow from current geometry.
+
+
+## Cut 36 — focused resource, cubic and complexity P0
+
+See [focused roadmap](CryptoResourceCubicComplexityP020261202.md). Actual same-register Shor prefix trace and conditional primitive realization, acquisition accounting and generic algebraic negative control written. Likely cubic attribution recovered from secondary sources; primary post inaccessible and global proof unresolved. 4136 exact local toy arithmetic checks. Structured lattice frozen; kernel pending.

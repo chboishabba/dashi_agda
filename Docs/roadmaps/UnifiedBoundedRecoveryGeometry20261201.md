@@ -384,3 +384,8 @@ See [completion ledger](CryptoWholeSystemCompletion20261202.md#cut-34--repair-mi
 ## Cut 35 — full structured source endpoint
 
 See [completion ledger](CryptoWholeSystemCompletion20261202.md#cut-35--whole-structured-endpoint-source-written-original-p0-boundaries) and [concrete mixed and equal-weight endpoint](../support/reference/AnthropicMixedFiltrationEndpointExact.lean). Actual factor/inverse and group chain; kernel pending.
+
+
+## Cut 36 — focused resource, cubic and complexity P0
+
+See [focused roadmap](CryptoResourceCubicComplexityP020261202.md). Actual same-register Shor prefix trace and conditional primitive realization, acquisition accounting and generic algebraic negative control written. Likely cubic attribution recovered from secondary sources; primary post inaccessible and global proof unresolved. 4136 exact local toy arithmetic checks. Structured lattice frozen; kernel pending.

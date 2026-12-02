@@ -37,3 +37,6 @@ import DASHI.Crypto.NoisyJointLawTransportExact
 import DASHI.Crypto.NoisyIndependentLawWeldExact
 
 import DASHI.Crypto.ShorFiniteVectorProbabilityBoundsExact
+
+import DASHI.ComputerScience.ShorPrefixResourceTraceExact
+import DASHI.Crypto.RecoveryCostAcquisitionWeldExact
