@@ -63,8 +63,17 @@ module _
         (RealLimit.canonicalCylinderAlgebra limitLaws) quotient)
   where
 
-  private
-    module W = WordSrc theory traceData exponential beta oneLink bilateral
+  TopologyHere = WordSrc.Topology theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+  ConvergesHere = WordSrc.Converges theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+  WordHere = WordSrc.Word theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+  nativeWordMomentHere = WordSrc.nativeWordMoment theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+  nativeWordCovarianceHere = WordSrc.nativeWordCovariance theory traceData exponential beta oneLink bilateral
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+  nativeWordCovarianceIsThreeMomentsHere = WordSrc.nativeWordCovarianceIsThreeMoments theory traceData exponential beta oneLink bilateral
       {sequenceLimit = sequenceLimit} limitLaws quotient division
 
   subZero : ∀ a → a -ℝ 0ℝ ≡ a
@@ -73,12 +82,12 @@ module _
   minusOneMul : ∀ a → (-ℝ 1ℝ) *ℝ a ≡ -ℝ a
   minusOneMul a =
     trans (negℝ-mulˡ 1ℝ a)
-      (cong -ℝ_ (trans (*-comm 1ℝ a) (mulOneʳ a)))
+      (cong (-ℝ_) (trans (*-comm 1ℝ a) (mulOneʳ a)))
 
   selectedNegConverges :
-    (topology : W.Topology) (sequence : Nat → ℝ) (target : ℝ) →
-    W.Converges sequence target →
-    W.Converges (λ n → -ℝ sequence n) (-ℝ target)
+    (topology : TopologyHere) (sequence : Nat → ℝ) (target : ℝ) →
+    ConvergesHere sequence target →
+    ConvergesHere (λ n → -ℝ sequence n) (-ℝ target)
   selectedNegConverges topology sequence target converges =
     E1.convergenceCongruent topology
       (λ n → -ℝ sequence n)
@@ -86,20 +95,20 @@ module _
       (-ℝ target)
       (λ n → sym (minusOneMul (sequence n)))
       (subst
-        (W.Converges (λ n → (-ℝ 1ℝ) *ℝ sequence n))
+        (ConvergesHere (λ n → (-ℝ 1ℝ) *ℝ sequence n))
         (minusOneMul target)
         (E1.multiplyConstantConverges topology
           (-ℝ 1ℝ) sequence target converges))
 
   selectedSubConverges :
-    (topology : W.Topology) (x y : Nat → ℝ) (a b : ℝ) →
-    W.Converges x a → W.Converges y b →
-    W.Converges (λ n → x n -ℝ y n) (a -ℝ b)
+    (topology : TopologyHere) (x y : Nat → ℝ) (a b : ℝ) →
+    ConvergesHere x a → ConvergesHere y b →
+    ConvergesHere (λ n → x n -ℝ y n) (a -ℝ b)
   selectedSubConverges topology x y a b xc yc =
     E1.convergenceCongruent topology
       (λ n → x n -ℝ y n) (λ n → x n +ℝ (-ℝ y n))
       (a -ℝ b) (λ n → subEqAddNeg (x n) (y n))
-      (subst (W.Converges (λ n → x n +ℝ (-ℝ y n)))
+      (subst (ConvergesHere (λ n → x n +ℝ (-ℝ y n)))
         (sym (subEqAddNeg a b))
         (E1.addConverges topology x (λ n → -ℝ y n) a (-ℝ b)
           xc (selectedNegConverges topology y b yc)))
@@ -108,8 +117,8 @@ module _
   -- epsilon predicate. It does not require a magnitude-limit authority.
   absoluteErrorConverges :
     (sequence : Nat → ℝ) (target : ℝ) →
-    W.Converges sequence target →
-    W.Converges (λ n → absℝ (sequence n -ℝ target)) 0ℝ
+    ConvergesHere sequence target →
+    ConvergesHere (λ n → absℝ (sequence n -ℝ target)) 0ℝ
   absoluteErrorConverges sequence target converges epsilon positive
     with converges epsilon positive
   ... | threshold , bound =
@@ -164,9 +173,9 @@ module _
       (+-mono-≤ firstBound secondBound)
 
   selectedProductConverges :
-    (topology : W.Topology) (x y : Nat → ℝ) (a b : ℝ) →
-    W.Converges x a → W.Converges y b →
-    W.Converges (λ n → x n *ℝ y n) (a *ℝ b)
+    (topology : TopologyHere) (x y : Nat → ℝ) (a b : ℝ) →
+    ConvergesHere x a → ConvergesHere y b →
+    ConvergesHere (λ n → x n *ℝ y n) (a *ℝ b)
   selectedProductConverges topology x y a b xc yc epsilon positive
     with xc 1ℝ zeroLtOne
   ... | first , xBound =
@@ -177,7 +186,7 @@ module _
       envelopeZero = trans
         (cong₂ _+ℝ_ (mulZeroʳ cap) (mulZeroʳ (absℝ b)))
         (+-identityʳ 0ℝ)
-      envelopeConverges = subst (W.Converges envelope) envelopeZero
+      envelopeConverges = subst (ConvergesHere envelope) envelopeZero
         (E1.addConverges topology
           (λ n → cap *ℝ absℝ (y n -ℝ b))
           (λ n → absℝ b *ℝ absℝ (x n -ℝ a))
@@ -219,8 +228,8 @@ module _
                     (ℕP.m≤m+n second first)) beyond))))
 
   selectedUpperClosed :
-    (topology : W.Topology) (sequence : Nat → ℝ) (target upper : ℝ) →
-    W.Converges sequence target →
+    (topology : TopologyHere) (sequence : Nat → ℝ) (target upper : ℝ) →
+    ConvergesHere sequence target →
     (∀ n → sequence n ≤ℝ upper) → target ≤ℝ upper
   selectedUpperClosed topology sequence target upper converges bound =
     let
@@ -235,8 +244,8 @@ module _
         (+-mono-≤ diffNonnegative (≤ℝ-refl {a = target})))
 
   selectedMagnitudeUpperClosed :
-    (topology : W.Topology) (sequence : Nat → ℝ) (target upper : ℝ) →
-    W.Converges sequence target →
+    (topology : TopologyHere) (sequence : Nat → ℝ) (target upper : ℝ) →
+    ConvergesHere sequence target →
     (∀ n → absℝ (sequence n) ≤ℝ upper) → absℝ target ≤ℝ upper
   selectedMagnitudeUpperClosed topology sequence target upper converges bound
     with ≤ℝ-total target 0ℝ
@@ -254,47 +263,47 @@ module _
 
   -- Direct native analogue of the R278 limit theorem on the selected
   -- word class, with the actual three moments and genuine epsilon-N.
-  limitCovariance : ∀ root → (W.Word root → ℝ) →
-    W.Word root → W.Word root → ℝ
+  limitCovariance : ∀ root → (WordHere root → ℝ) →
+    WordHere root → WordHere root → ℝ
   limitCovariance root limit f g =
     limit (Torus._++_ f g) -ℝ (limit f *ℝ limit g)
 
   nativeWordCovarianceConverges :
-    (topology : W.Topology) (root : Nat)
-    (limit : W.Word root → ℝ) →
-    (∀ word → W.Converges (W.nativeWordMoment root word) (limit word)) →
+    (topology : TopologyHere) (root : Nat)
+    (limit : WordHere root → ℝ) →
+    (∀ word → ConvergesHere (nativeWordMomentHere root word) (limit word)) →
     ∀ f g →
-    W.Converges (W.nativeWordCovariance root f g)
+    ConvergesHere (nativeWordCovarianceHere root f g)
       (limitCovariance root limit f g)
   nativeWordCovarianceConverges topology root limit converges f g =
     E1.convergenceCongruent topology
-      (W.nativeWordCovariance root f g)
-      (λ n → W.nativeWordMoment root (Torus._++_ f g) n
-        -ℝ (W.nativeWordMoment root f n *ℝ W.nativeWordMoment root g n))
+      (nativeWordCovarianceHere root f g)
+      (λ n → nativeWordMomentHere root (Torus._++_ f g) n
+        -ℝ (nativeWordMomentHere root f n *ℝ nativeWordMomentHere root g n))
       (limitCovariance root limit f g)
-      (W.nativeWordCovarianceIsThreeMoments root f g)
+      (nativeWordCovarianceIsThreeMomentsHere root f g)
       (selectedSubConverges topology
-        (W.nativeWordMoment root (Torus._++_ f g))
-        (λ n → W.nativeWordMoment root f n *ℝ W.nativeWordMoment root g n)
+        (nativeWordMomentHere root (Torus._++_ f g))
+        (λ n → nativeWordMomentHere root f n *ℝ nativeWordMomentHere root g n)
         (limit (Torus._++_ f g)) (limit f *ℝ limit g)
         (converges (Torus._++_ f g))
         (selectedProductConverges topology
-          (W.nativeWordMoment root f) (W.nativeWordMoment root g)
+          (nativeWordMomentHere root f) (nativeWordMomentHere root g)
           (limit f) (limit g) (converges f) (converges g)))
 
   -- A genuinely uniform physical finite envelope survives the selected
   -- continuum passage. The envelope must come from actual physical
   -- localization and calibrated distance, not a lattice q alone.
   nativeWordContinuumCovarianceBelowEnvelope :
-    (topology : W.Topology) (root : Nat)
-    (limit : W.Word root → ℝ) →
-    (∀ word → W.Converges (W.nativeWordMoment root word) (limit word)) →
+    (topology : TopologyHere) (root : Nat)
+    (limit : WordHere root → ℝ) →
+    (∀ word → ConvergesHere (nativeWordMomentHere root word) (limit word)) →
     ∀ f g upper →
-    (∀ stage → absℝ (W.nativeWordCovariance root f g stage) ≤ℝ upper) →
+    (∀ stage → absℝ (nativeWordCovarianceHere root f g stage) ≤ℝ upper) →
     absℝ (limitCovariance root limit f g) ≤ℝ upper
   nativeWordContinuumCovarianceBelowEnvelope topology root limit
       converges f g upper bound =
-    selectedMagnitudeUpperClosed topology (W.nativeWordCovariance root f g)
+    selectedMagnitudeUpperClosed topology (nativeWordCovarianceHere root f g)
       (limitCovariance root limit f g) upper
       (nativeWordCovarianceConverges topology root limit converges f g)
       bound
