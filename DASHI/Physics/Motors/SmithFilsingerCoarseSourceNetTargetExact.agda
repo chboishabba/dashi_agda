@@ -190,13 +190,13 @@ addCongruenceLeft :
   Signed.sameSignedWork (Signed.combinedPorts c a) (Signed.combinedPorts c b)
 addCongruenceLeft a b c eq =
   Cycle.trans
-    (solve 4
-      (λ ai ao bi bo → ((ci :+ ai) :+ (co :+ bo)) := ((ai :+ ci) :+ (bo :+ co)))
-      refl ai ao bi bo)
+    (solve 6
+      (λ ai ao bi bo ci co → ((ci :+ ai) :+ (co :+ bo)) := ((ai :+ ci) :+ (bo :+ co)))
+      refl ai ao bi bo ci co)
     (Cycle.trans (Signed.sameSignedAddCongruenceRight a b c eq)
-      (solve 4
-        (λ ai ao bi bo → ((bi :+ ci) :+ (ao :+ co)) := ((ci :+ bi) :+ (co :+ ao)))
-        refl ai ao bi bo))
+      (solve 6
+        (λ ai ao bi bo ci co → ((bi :+ ci) :+ (ao :+ co)) := ((ci :+ bi) :+ (co :+ ao)))
+        refl ai ao bi bo ci co))
   where
     open Signed.DirectedSignedWork a renaming (incoming to ai; outgoing to ao)
     open Signed.DirectedSignedWork b renaming (incoming to bi; outgoing to bo)
@@ -227,3 +227,90 @@ driverOnlyNetNegative :
   Signed.sameSignedWork (terminalNet Port.driverOnlyCanRadiateIntoEnvironment)
     (Signed.directedSignedWork 0 1)
 driverOnlyNetNegative = refl
+
+-- A target is an ordered cross-sum, not an unsigned truncation.
+-- It descends to the existing signed work equivalence.
+MeetsTarget : Nat → Signed.DirectedSignedWork → Set
+MeetsTarget t a =
+  Bound._≤_ (t + Signed.DirectedSignedWork.outgoing a)
+    (Signed.DirectedSignedWork.incoming a)
+
+targetTransport :
+  (t : Nat) (a b : Signed.DirectedSignedWork) →
+  Signed.sameSignedWork a b → MeetsTarget t a → MeetsTarget t b
+targetTransport t a b eq p =
+  cancelRightOrder ao
+    (transportLower (swapTail t bo ao)
+      (Bound.transportUpper eq (Cycle.+-monotoneRight bo p)))
+  where
+    open Signed.DirectedSignedWork a renaming (incoming to ai; outgoing to ao)
+    open Signed.DirectedSignedWork b renaming (incoming to bi; outgoing to bo)
+
+-- Forward and reverse directions on the actual signed work carrier.
+-- This also holds for net-negative natural source or controller ports.
+signedTerminalTargetRequiresNaturalPartition :
+  (p : Port.MidpointTwoPortWorkWindow) (t : Nat) →
+  Port.MidpointTwoPortWorkWindow.initialStored p ≡
+    Port.MidpointTwoPortWorkWindow.finalStored p →
+  MeetsTarget t (terminalNet p) → MeetsTarget t (naturalLessLoss p)
+signedTerminalTargetRequiresNaturalPartition p t restored =
+  targetTransport t (terminalNet p) (naturalLessLoss p)
+    (terminalNetIsNaturalLessLoss p restored)
+
+signedNaturalPartitionSuffices :
+  (p : Port.MidpointTwoPortWorkWindow) (t : Nat) →
+  Port.MidpointTwoPortWorkWindow.initialStored p ≡
+    Port.MidpointTwoPortWorkWindow.finalStored p →
+  MeetsTarget t (naturalLessLoss p) → MeetsTarget t (terminalNet p)
+signedNaturalPartitionSuffices p t restored =
+  targetTransport t (naturalLessLoss p) (terminalNet p)
+    (Signed.sameSignedSymmetric _ _ (terminalNetIsNaturalLessLoss p restored))
+
+-- Endpoint reverse solve for any strictly positive improvement threshold.
+-- Passing it for every admissible world and EVERY same-resource passive
+-- alternative is a sufficient robust advantage certificate for ONE
+-- fixed admissible active policy. Do not swap the quantifier order.
+advantageTargetRequiresPartition :
+  (a p : Port.MidpointTwoPortWorkWindow) (t : Nat) →
+  Port.MidpointTwoPortWorkWindow.initialStored a ≡
+    Port.MidpointTwoPortWorkWindow.finalStored a →
+  Port.MidpointTwoPortWorkWindow.initialStored p ≡
+    Port.MidpointTwoPortWorkWindow.finalStored p →
+  MeetsTarget t (signedAdvantage a p) →
+  MeetsTarget t (Signed.combinedPorts (naturalLessLoss a)
+    (Signed.negativeSignedWork (naturalLessLoss p)))
+advantageTargetRequiresPartition a p t ar pr =
+  targetTransport t _ _ (advantageIsNaturalPartitionDifference a p ar pr)
+
+partitionSufficesForAdvantageTarget :
+  (a p : Port.MidpointTwoPortWorkWindow) (t : Nat) →
+  Port.MidpointTwoPortWorkWindow.initialStored a ≡
+    Port.MidpointTwoPortWorkWindow.finalStored a →
+  Port.MidpointTwoPortWorkWindow.initialStored p ≡
+    Port.MidpointTwoPortWorkWindow.finalStored p →
+  MeetsTarget t (Signed.combinedPorts (naturalLessLoss a)
+    (Signed.negativeSignedWork (naturalLessLoss p))) →
+  MeetsTarget t (signedAdvantage a p)
+partitionSufficesForAdvantageTarget a p t ar pr =
+  targetTransport t _ _
+    (Signed.sameSignedSymmetric _ _ (advantageIsNaturalPartitionDifference a p ar pr))
+
+-- Whole-domain conditional proof; the active policy is selected outside
+-- the world/passive quantifiers, not supplied per hidden world. Inputs
+-- are actual evaluation maps, with physical scope and causality external.
+robustFixedPolicyPartitionSuffices :
+  {World Passive : Set} →
+  (active : World → Port.MidpointTwoPortWorkWindow) →
+  (passive : World → Passive → Port.MidpointTwoPortWorkWindow) →
+  (t : Nat) →
+  (∀ w → Port.MidpointTwoPortWorkWindow.initialStored (active w) ≡
+    Port.MidpointTwoPortWorkWindow.finalStored (active w)) →
+  (∀ w p → Port.MidpointTwoPortWorkWindow.initialStored (passive w p) ≡
+    Port.MidpointTwoPortWorkWindow.finalStored (passive w p)) →
+  (∀ w p → MeetsTarget t
+    (Signed.combinedPorts (naturalLessLoss (active w))
+      (Signed.negativeSignedWork (naturalLessLoss (passive w p))))) →
+  ∀ w p → MeetsTarget t (signedAdvantage (active w) (passive w p))
+robustFixedPolicyPartitionSuffices active passive t ar pr evidence w p =
+  partitionSufficesForAdvantageTarget (active w) (passive w p) t
+    (ar w) (pr w p) (evidence w p)
