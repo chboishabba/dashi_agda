@@ -44,8 +44,7 @@ def acquire(root, archive=None):
         parse=parse_omni if key=='omni' else parse_image
         if p.exists():
             parse(p);h=digest(p)
-            if meta.exists() and json.loads(meta.read_text())['sha256']!=h:
-                raise ValueError('existing archive provenance mismatch')
+            if meta.exists():archive_source(root,name)
             print('archive exists',name,h,flush=True);continue
         tmp=p.with_suffix(p.suffix+'.partial')
         errors=[]
@@ -64,10 +63,13 @@ def acquire(root, archive=None):
                 parse(tmp);h=digest(tmp)
                 mt=meta.with_suffix('.json.partial')
                 mt.write_text(json.dumps(dict(product=key,url=url,sha256=h,bytes=n),
-                                         indent=2)+'\\n')
+                                         indent=2)+'\n')
                 os.replace(tmp,p);os.replace(mt,meta)
                 print('acquired',name,h,flush=True);break
             except (OSError,ValueError) as exc:
+                # Once data is published, do not overwrite it while
+                # retrying a failed metadata publication.
+                if p.exists():raise
                 errors.append(dict(url=url,error=str(exc)))
                 print('archive refused',name,url,str(exc),flush=True)
         else:raise RuntimeError('archive acquisition failed '+json.dumps(errors))
@@ -222,6 +224,17 @@ def fixture():
         p=Path(tmp)/'omni';vals=['0']*46;vals[:4]=['2017','352','3','15'];vals[14]='9999.99';vals[22]='-400.0'
         p.write_text(''.join(v.rjust(w) for v,w in zip(vals,WIDTH))+'\n')
         o=parse_omni(p);assert o[START]['Bx_GSE_nT'] is None and o[START]['Vx_GSE_km_s']=='-400'
+        assert archive_source(tmp,'omni')['url'] is None
+        m=p.with_name(p.name+'.source.json')
+        m.write_text(json.dumps(dict(product='omni',url=OMNI,sha256=digest(p),
+                                     bytes=p.stat().st_size))+'\n')
+        assert archive_source(tmp,'omni')['url']==OMNI
+        m.write_text(json.dumps(dict(product='omni',url=OMNI,sha256='wrong',
+                                     bytes=p.stat().st_size))+'\n')
+        try:archive_source(tmp,'omni')
+        except ValueError:pass
+        else:raise AssertionError('mismatched provenance admitted')
+
         p=Path(tmp)/'image';p.write_text('YYYY MM DD HH MM SS '+' '.join(s+' '+k for s in ('LYR','HOR','BJN','SOR') for k in 'XYZ')+'\n---\n2017 12 18 03 15 00 99999.9 '+' '.join(['1']*11)+'\n')
         g=parse_image(p);assert g[START]['LYR']['X'] is None and g[START]['SOR']['Z']=='1'
         assert links(START+timedelta(seconds=30),START+timedelta(seconds=90),o,60)[0]['overlap_s']==30
