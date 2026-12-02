@@ -24,6 +24,32 @@ def _run(root: Path, args: list[str]) -> None:
     subprocess.run([sys.executable, *args], cwd=root, check=True)
 
 
+# Search hygiene is independent of theorem migration and Agda verification.
+SEARCH_FILTER = "# BEGIN historical round search filter\n# Search-only: historical iteration files remain valid Agda sources.\n# Use rg --no-ignore -g '*.agda' PATTERN DASHI for historical searches.\nDASHI/**/*Round[0-9]*.agda\nDASHI/**/R[0-9][0-9][0-9]*.agda\nDASHI/**/*R[0-9][0-9][0-9]Exact.agda\nDASHI/**/*R[0-9][0-9][0-9][0-9]Exact.agda\n# END historical round search filter\n"
+
+
+def tidy_search(root: Path) -> list[str]:
+    """Keep default search filters in sync without moving or editing proof files."""
+    start = "# BEGIN historical round search filter"
+    end = "# END historical round search filter"
+    changed = []
+    for name in (".rgignore", ".ignore"):
+        path = root / name
+        previous = path.read_text(encoding="utf-8") if path.is_file() else ""
+        if start in previous or end in previous:
+            if previous.count(start) != 1 or previous.count(end) != 1 or previous.index(start) > previous.index(end):
+                raise ValueError(f"malformed historical search filter: {path}")
+            head, remainder = previous.split(start, 1)
+            _, tail = remainder.split(end, 1)
+            updated = head + SEARCH_FILTER.rstrip("\n") + tail
+        else:
+            updated = previous.rstrip("\n") + ("\n\n" if previous else "") + SEARCH_FILTER
+        if updated != previous:
+            path.write_text(updated, encoding="utf-8")
+            changed.append(name)
+    return changed
+
+
 def refresh(root: Path, regenerate_bundles: bool = False,
             regenerate_candidates: bool = False) -> None:
     base = root / ".dashi/round-stranded"
@@ -337,7 +363,13 @@ def main() -> int:
                         help="run local static/mechanical stages; use --preflight explicitly for bounded LSP checks")
     parser.add_argument("--apply-safe-deletions", action="store_true",
                         help="quarantine only ledger-approved deletion candidates, with hash and importer rechecks")
+    parser.add_argument("--tidy-search", action="store_true",
+                        help="update search filters only; no proof edits, scan, Agda or quarantine")
     args = parser.parse_args()
+    if args.tidy_search:
+        print(json.dumps({"search_filters_changed": tidy_search(args.repo_root.resolve()),
+                          "proof_files_changed": 0, "agda_invoked": False}, indent=2))
+        return 0
     if args.auto:
         args.promote_terminal_exact = True
         args.apply_static_safe_removals = True

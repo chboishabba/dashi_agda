@@ -162,3 +162,17 @@ with actual tensor/convection L1 differences is already derived
 mathematically and checked by exact symbolic integration. It is NOT
 a Bishop kernel receipt or A2 signed resolvent estimate.
 Read `scripts/ns_a_schwartz_fourier_same_object.py` and roadmap first.
+
+## Default proof search: historical iteration noise
+
+For ordinary proof discovery, use `rg -g '*.agda' PATTERN DASHI`. The root
+`.rgignore` and `.ignore` intentionally suppress explicit Round-numbered
+filenames and common three-/four-digit R iteration filename forms in DASHI.
+These are search heuristics, not proof classification or deletion authority;
+some live mathematical sources may match them. If a canonical search is
+insufficient, search historical sources with
+`rg --no-ignore -g '*.agda' PATTERN DASHI` or read the exact imported file.
+Refresh the shared filter with
+`python scripts/round_migration_driver.py --tidy-search`. This mode does not
+rewrite proofs, run Agda, or quarantine anything. Do not solve open theorems
+as part of routine repository tidying.

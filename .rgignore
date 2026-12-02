@@ -31,3 +31,12 @@ Docs/archive/
 # Orchestrator history and log archives
 .autonomous-orchestrator/log_archive/
 logs/
+
+# BEGIN historical round search filter
+# Search-only: historical iteration files remain valid Agda sources.
+# Use rg --no-ignore -g '*.agda' PATTERN DASHI for historical searches.
+DASHI/**/*Round[0-9]*.agda
+DASHI/**/R[0-9][0-9][0-9]*.agda
+DASHI/**/*R[0-9][0-9][0-9]Exact.agda
+DASHI/**/*R[0-9][0-9][0-9][0-9]Exact.agda
+# END historical round search filter
