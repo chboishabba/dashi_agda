@@ -8,6 +8,8 @@ timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_exact.cpp -lgmp
 timeout 90s "$work/cpu"
 timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_atlas.cpp -lgmpxx -lgmp -o "$work/atlas"
 timeout 90s "$work/atlas"
+timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_batch.cpp -lgmpxx -lgmp -o "$work/batch"
+timeout 90s "$work/batch"
 shaders=(valuation_join_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32)
 args=()
 for shader in "${shaders[@]}"; do
