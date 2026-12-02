@@ -43,11 +43,11 @@ function kernel(){
  }
  function histogram(s,K,B){
   let cols=seq(s.n).map(i=>s.R.map(r=>r[i])),zero=seq(s.R.length).map(()=>0),T=new Map(),lost=[0n,0n,0n],stats={expanded:0,dropped:0,merged:0,peak:1};
-  function put(M,F,t,o,m){let k=JSON.stringify([F,t,o]);B.pay(1+k.length);let v=M.get(k);if(v){v.m+=m;stats.merged++}else M.set(k,{F,t,o,m})}
-  put(T,s.F,zero,s.offset,1n);
+  function put(M,F,t,o,m,x){let k=JSON.stringify([F,t,o]);B.pay(1+k.length);let v=M.get(k);if(v){v.m+=m;stats.merged++}else M.set(k,{F,t,o,m,x})}
+  put(T,s.F,zero,s.offset,1n,0n);
   for(let i=0;i<s.n;i++){
    let U=new Map(),rest=seq(s.n-i-1).map(j=>i+j+1);
-   for(let z of T.values())for(let b of [0,1]){B.pay();stats.expanded++;put(U,restrict(z.F,i,b),add(z.t,cols[i],b),mod(z.o+b*s.obs[i]),z.m)}
+   for(let z of T.values())for(let b of [0,1]){B.pay();stats.expanded++;put(U,restrict(z.F,i,b),add(z.t,cols[i],b),mod(z.o+b*s.obs[i]),z.m,z.x|(BigInt(b)<<BigInt(i)))}
    let C=[];for(let z of U.values()){
     let t=add(s.t,z.t,-1),total=cap(z.F,cols,t,rest,B);if(!total)continue;
     let ext=cols.map((c,j)=>c.concat([s.obs[j]])),H=seq(3).map(d=>{let v=cap(z.F,ext,t.concat([mod(d-z.o)]),rest,B);return v<total?v:total});
@@ -57,12 +57,12 @@ function kernel(){
    B.pay(1+C.length*Math.ceil(Math.log2(C.length+1)));
    C.sort((a,b)=>a.priority>b.priority?-1:a.priority<b.priority?1:0);T=new Map();
    for(let [j,x] of C.entries()){
-    if(j<K)put(T,x.z.F,x.z.t,x.z.o,x.z.m);
+    if(j<K)put(T,x.z.F,x.z.t,x.z.o,x.z.m,x.z.x);
     else{stats.dropped++;for(let d=0;d<3;d++)lost[d]+=x.z.m*x.H[d]}
    }stats.peak=Math.max(stats.peak,T.size)
   }
-  let h=[0n,0n,0n];for(let z of T.values()){ck(!z.F.length&&z.t.every((x,i)=>x===s.t[i]));h[z.o]+=z.m}
-  return {h,lost,stats}
+  let h=[0n,0n,0n],rep=[null,null,null];for(let z of T.values()){ck(!z.F.length&&z.t.every((x,i)=>x===s.t[i]));h[z.o]+=z.m;rep[z.o]=z.x}
+  return {h,lost,stats,rep}
  }
  function observe(F,n,k,p,b,K,B){
   let r=roots(F,n,k,p,b),S=coalesce(r.out,B),lo=[0n,0n,0n],hi=lo.slice(),naive=lo.slice(),rows=[];
@@ -85,7 +85,36 @@ function kernel(){
   if(p.length<n+k-1){let v=seq(3).map(d=>{let q=p.concat([d]);return q.length===n+k-1?val(q,[])*pow(3,k):val(q,[])}),sum=v.reduce((a,b)=>a+b,0n);return {den:pow(3,2*k),v:v.map(x=>3n*x-sum)}}
   let v=seq(3).map(d=>val(p,b.concat([d]))),sum=v.reduce((a,b)=>a+b,0n);return {den:pow(3,k-b.length-1),v:v.map(x=>3n*x-sum)}
  }
- return {roots,observe,values,histogram,coalesce}
+ // Uniform finite k portfolio: no true model count, no correct k supplied.
+// A failed sector or terminal recovery is refusal, not original UNSAT.
+function portfolio(F,n,K,B){
+ ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(K)&&K>=1);
+ F=norm(F);let trials=[],steps=0;
+ try{
+  for(let k=1;k<=n+1;k++){
+   let p=[],b=[],L=n+2*k-1,stage="contrast",reason=null;
+   for(let i=0;i<L;i++){
+    let q=observe(F,n,k,p,b,K,B);
+    if(!q.choose.length){reason="weighted frontier";break}
+    let d=q.choose.reduce((a,j)=>q.lower[j]>q.lower[a]?j:a);
+    if(p.length<n+k-1)p.push(d);else b.push(d);steps++
+   }
+   if(reason){trials.push({k,stage,reason,depth:p.length+b.length});continue}
+   stage="reopen";let A=seq(k).map(i=>seq(n).map(j=>p[n-1+i-j])),H=histogram({F,n,R:A,t:b,obs:seq(n).map(()=>0),offset:0},K,B);
+   if(H.rep[0]!==null){
+    let x=H.rep[0],bits=seq(n).map(i=>Number(x>>BigInt(i)&1n));
+    B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0)+n*k);
+    ck(F.every(c=>c.some(l=>bits[Math.abs(l)-1]===Number(l>0)))&&A.every((r,i)=>dot(r,bits)===b[i]),"original seed reopening");
+    trials.push({k,stage,lower:String(H.h[0]),upper:String(H.h[0]+H.lost[0])});
+    return {status:"WITNESS",witness:String(x),seed:{p,b},trials,steps,work:B.cap-B.left}
+   }
+   trials.push({k,stage,reason:"no retained model",lower:String(H.h[0]),upper:String(H.h[0]+H.lost[0])});
+  }
+  return {status:"UNKNOWN",trials,steps,work:B.cap-B.left}
+ }catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"shared work",trials,steps,work:B.cap-B.left};throw e}
+}
+
+ return {roots,observe,values,histogram,coalesce,portfolio}
 }
 function campaign(K,Work,Refusal){
  let seed=940369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},ck=(x,m)=>{if(!x)throw Error(m||"check")},checks=0,exact=0,promises=0,admit={},naive={},strict=0,dropped=0,descents=0,steps=0,refused=0;

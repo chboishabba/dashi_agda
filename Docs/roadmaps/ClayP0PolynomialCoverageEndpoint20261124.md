@@ -1,4 +1,8 @@
 
+## Live Section94 — signed endpoint return weld (2026-12-02)
+
+[Actual weighted first-difference sectors and uniform finite portfolio, complete Clay P0 ledger](PNPSection94WeightedSectorClayEndpoint20261202.md). Actual coefficient/translation contrast, label-specific omitted mass, original representative reopening. Universal progress, singleton coverage, MCSP time-derived hitting and unrestricted separation all open. See source and receipts; no kernel/CI or physical clock claim.
+
 ## Live Section93 — 2026-12-02
 
 [Incremental sparse nonlinear producer and one-sided terminal affine cover](PNPSection93SparseSolverTerminalAffineCover20261202.md). Actual matched resistant witnesses: 5/14 fixture rows (4 distinct products) at 2M declared logical allowance; 3/3 n48 random now witnessed; n72/96 and 40-bit unresolved. Terminal nonreject envelope -> low-rank sparse exclusion patch, actual replay; source-written Agda one-sided cover law. All thirteen universal endpoints remain OPEN, no CI/kernel or physical clock claim.
