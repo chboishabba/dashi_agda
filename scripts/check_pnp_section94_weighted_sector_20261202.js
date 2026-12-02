@@ -163,7 +163,7 @@ function intrinsicComponents(s,F,R,t,o){
   stats.cells++;B.pay(1+R.length+F.reduce((a,c)=>a+1+c.length,0));
   while(true){if(F.some(c=>!c.length))return null;let c=F.find(c=>c.length===1);if(!c)break;let i=Math.abs(c[0])-1,v=Number(c[0]>0);ck(R.includes(i));B.pay(1+R.length+F.reduce((a,c)=>a+1+c.length,0));F=restrict(F,i,v);R=R.filter(j=>j!==i);t=add(t,s.cols[i],-v);o=mod(o+v*s.obs[i]);stats.units++}
   let H=exactComponents(s,F,R,t,o);
-  if(H===null&&intrinsic)H=intrinsicComponents(s,F,R,t,o);
+  if(H===null&&intrinsic&&(intrinsic!=="gated"||R.length<=12||R.length-s.R.length<=5))H=intrinsicComponents(s,F,R,t,o);
   if(H==="balanced"){stats.exact++;return {lo:[0n,0n,0n],hi:[0n,0n,0n],done:true}}
   if(H!==null){stats.exact++;let v=sums(H,s.w);return {lo:v,hi:v.slice(),done:true}}
   let C=capacity(s,F,R,t);if(!C)return null;
@@ -229,7 +229,7 @@ function portfolio(F,n,K,B,adaptive=false){
   for(let k=1;k<=n+1;k++){
    let p=[],b=[],L=n+2*k-1,stage="contrast",reason=null;
    for(let i=0;i<L;i++){
-    let q=adaptive?adaptiveObserve(F,n,k,p,b,K,B,adaptive==="intrinsic"):observe(F,n,k,p,b,K,B);
+    let q=adaptive?adaptiveObserve(F,n,k,p,b,K,B,adaptive==="gated"?"gated":adaptive==="intrinsic"):observe(F,n,k,p,b,K,B);
     if(!q.choose.length){reason="weighted frontier";break}
     let d=q.choose.reduce((a,j)=>q.lower[j]>q.lower[a]?j:a);
     if(p.length<n+k-1)p.push(d);else b.push(d);steps++
