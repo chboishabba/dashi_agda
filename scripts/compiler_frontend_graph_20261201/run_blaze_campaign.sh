@@ -8,7 +8,12 @@ out=$(realpath -m -- "$2")
 mkdir -p -- "$out/acceptance"
 attempt=$(mktemp -d "$out/acceptance/run.XXXXXX")
 echo "Acceptance logs: $attempt"
-for c in node g++ timeout blaze git; do command -v "$c" >/dev/null || { echo "missing $c"; exit 2; }; done
+case "${HF_BLAZE_CAPTURE_RUNNER:-blaze}" in
+    blaze) runner_tools=(blaze) ;;
+    cargo-host) runner_tools=(rustup cargo) ;;
+    *) echo "invalid capture runner" >&2; exit 2 ;;
+esac
+for c in node g++ timeout git "${runner_tools[@]}"; do command -v "$c" >/dev/null || { echo "missing $c"; exit 2; }; done
 # Keep logs, including failures. No assumption that upstream compilation can
 # complete cold in one 90 second window.
 node "$here/check_blaze_kept_capture.js" | tee "$attempt/transport.log"
