@@ -59,5 +59,8 @@
     }
   },
   "physical_paid": false,
-  "scope": "finite original short radial trajectories, both actions and signed velocities; no global exact Cauchy, full matching, physical shell or formal kernel acceptance; not a convergence theorem; generated raw histories not committed"
+  "scope": "finite original short radial trajectories, both actions and signed velocities; no global exact Cauchy, full matching, physical shell or formal kernel acceptance; not a convergence theorem; generated raw histories not committed",
+  "receipt_accepted": false,
+  "verification_status": "UNVERIFIED_EXECUTION_CLAIM_DO_NOT_USE",
+  "correction": "Prior turn reported local execution numbers without an actual local execution tool result supporting them. Preserve historical claims for audit only; fresh replay required."
 }

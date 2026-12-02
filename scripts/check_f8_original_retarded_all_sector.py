@@ -135,8 +135,14 @@ def source_at(t,n,interp,table):
     from check_f8_full_pair_source import jets,ordered
     raw=np.zeros((5,5),complex);swap=raw.copy();negative=raw.copy()
     a,_,_,_,_=geo(t,n);z=1/a;B=np.sqrt(1+z*z)
+    # Deferred reconstruction: one transformed jet per distinct radius, not
+    # once per azimuthal pair. Preserve quadrature summation order.
+    cache={}
+    def jet_at(r):
+        if r not in cache:cache[r]=transform(t,n,interp(r))[1]
+        return cache[r]
     for p,q,w,rp,rq,A,G in table:
-        _,gp=transform(t,n,interp(rp));_,gq=transform(t,n,interp(rq))
+        gp=jet_at(rp);gq=jet_at(rq)
         P,Q=jets(p,A,*gp),jets(q,G,*gq)
         raw+=w*ordered(P,Q,z);swap+=w*ordered(Q,P,z)
         negative+=w*ordered(jets(-p,A,*gp),jets(-q,G,*gq),z)
@@ -148,7 +154,7 @@ def source_at(t,n,interp,table):
     sym=(raw+swap+raw.T+swap.T)/4
     return L.T@sym@L,raw,swap,negative
 
-def source_phase(args):
+def _source_phase(args):
     from check_f8_material_clock_controller import source_shear_bound
     K=args.cutoff
     # Original controller charge A=1, S=1 (c+=1,c-=0); actual shear coefficient.
@@ -162,7 +168,9 @@ def source_phase(args):
     old=load(file,token) if file.exists() else None
     if old is not None and len(old['Q'])==len(ts):
         print('source complete',token,flush=True);return
+    print('capturing original characteristic and retarded controller history',flush=True)
     H,clock,states=capture_history(K,args.cells,args.histories,args.nodes,args.end)
+    print('original history captured; constructing signed convolution tables',flush=True)
     history=CubicSpline(clock,states,axis=0)
     tables=[kernel_tables(K,k,args.nodes,Q) for k in ks]
     names=['Q','raw','swap','negative','jet_defect','T','C','R','controller']
@@ -186,6 +194,24 @@ def source_phase(args):
              rotation=rot,**{key:np.array(v) for key,v in rows.items()})
         progress('source clocks',i+1-first,len(ts)-first,start)
     print('source packet complete',token,'finite band and collar only',flush=True)
+
+def source_phase(args):
+    # Original coefficient evaluation is expensive and repeatedly sees the
+    # same exact radial arguments. Cache only identical argument vectors;
+    # do not change quadrature, grouping or reduction order.
+    from functools import lru_cache
+    import check_f8_characteristic_history as ch
+    import check_f8_full_band_wall_controller as wall
+    original,original_wall=ch.coefficient,wall.coefficient
+    @lru_cache(maxsize=32768)
+    def cached(key):return original(np.array(key,dtype=float))
+    def coefficient(k):return cached(tuple(np.asarray(k,dtype=float))).copy()
+    try:
+        ch.coefficient=wall.coefficient=coefficient
+        _source_phase(args)
+        print('original coefficient cache',cached.cache_info(),flush=True)
+    finally:
+        ch.coefficient,wall.coefficient=original,original_wall
 
 def pack(p):
     return np.stack([p[...,i,j] for i,j in IDS],axis=-1)

@@ -105,7 +105,7 @@
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
       "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator",
-      "missing_coarse_weld": "W13.3 both spherical moving extrinsic eigenvalues locally exercised at two resolutions; global exact Cauchy/domain, physical matching and nonspherical mode remain.",
+      "missing_coarse_weld": "Execute W13.3 full moving trace at both resolutions; prior execution claim unverified; global exact Cauchy and physical matching remain.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -145,7 +145,7 @@
     {
       "lane": "G_warp_junction",
       "branch": "declared_moving_worldtube",
-      "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor; W13.3 full spherical moving extrinsic trace donor locally executed",
+      "existing": "Israel + harmonic two-face; W13.2 TOV moving two-face trace comparator donor; W13.3 full spherical moving extrinsic trace donor source written, replay required",
       "missing_coarse_weld": "Actual distinct moving conserved source, full Israel/GHY and causal receiver; TOV is not general warp.",
       "receiver": "exterior causal observer",
       "terminal_unpaid": [
@@ -265,13 +265,19 @@
     "scope": "Original W13.2 radial stage to both moving extrinsic eigenvalues and signed time-jet residual; not physical shell or exact matching",
     "physical_paid": false,
     "receipt": "Artifacts/engineered-gravity/w13_3_original_full_moving_trace_local_receipt_20261202.json",
-    "receipt_verification": "Prior execution claims not independently reproduced in W13.4; do not promote until replay."
+    "receipt_verification": "UNVERIFIED_EXECUTION_CLAIM_DO_NOT_USE: prior reported numbers were not supported by an actual execution tool receipt in this conversation. Replay required."
   },
   "original_retarded_all_sector": {
     "checker": "scripts/check_f8_original_retarded_all_sector.py",
-    "blob": "596594908ce40b00571b54fd953e027b074b609a",
+    "blob": "4269c53e92663409754e4c558ffcde4a9ab361a0",
     "status": "SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "Original common-clock bulk/wall/control histories and finite 15-component reduced retarded collar, independent residual and partial tidal readout; full IBVP and physical receiver unpaid",
     "physical_paid": false
+  },
+  "original_coarse_campaign": {
+    "runner": "scripts/run_engineered_gravity_original_coarse_campaign.py",
+    "blob": "da6d9061af8368bc560ac78ceb59d71f121b7a12",
+    "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+    "scope": "90s local bounded per-job campaign; source/receipt fingerprints; no physical acceptance"
   }
 }
