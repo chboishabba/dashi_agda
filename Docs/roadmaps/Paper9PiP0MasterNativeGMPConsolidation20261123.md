@@ -5099,3 +5099,20 @@ and certifiedBucket calls the original receiptBucket owner, rather
 than creating another pi semantics. Strict cross-inequality/scale
 witnesses are still required; actual C++/GMP extraction not yet bound.
 No new kernel or native/physical execution claim. No CI.
+
+### COMP6ai — literal selected-pair coefficients, CRT lift and carry composition
+
+Paper9SPVNTTConvolutionCarryExact constructs finite selected-pair sums,
+row uniqueness via t-i, both operand-length coefficient bounds, exact
+weighted integer evaluation and radix-16 to grouped radix-32 carry
+composition. Lane.coefficientReadout connects the existing prime-field
+spectral theorem to those same natural coefficients. ConcreteCRTExact
+constructs the shader difference and lift formula a+p0*((d*inverse)%p1),
+with inverse 669690699, both residue readouts and bounded uniqueness.
+The actual reconstructed word pair must encode this lift, actual fixed
+width output must prove its extra high carry zero, and physical dispatch
+must inhabit the literal stage/word contracts. Source-written, not kernel
+checked. Executed independent JS model: 360 products, 35587
+selected coefficients, 71174 modular readouts, 17880 grouped
+columns and 17880 carry steps, exact complete integer equality.
+No physical GPU/throughput claim. No CI.

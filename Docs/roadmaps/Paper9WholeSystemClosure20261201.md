@@ -415,3 +415,7 @@ Final unsigned-grammar native verifier and regression blobs 53c33e646ae25380d798
 ### P0 — flat buffer and original-source endpoint correspondence
 
 COMP6ah adds a literal block/stride stage induction and Montgomery-domain transport, and composes checked nonmaximal trace plans with the original source-prefix ratio and Bishop bucket consumer. Remaining physical load/store/word, native decoder/inequality and actual acceptance gates explicit.
+
+### P0 — selected coefficients and literal CRT
+
+COMP6ai adds finite selected-pair enumeration and coefficient bounds, weighted multiplication and grouped carry composition, prime-lane readout, and literal two-prime reconstruction. Source written; actual shader words and fixed-width high carry still need binding and acceptance.
