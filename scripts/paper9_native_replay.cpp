@@ -4,6 +4,8 @@
 #include <openssl/sha.h>
 #include <algorithm>
 #include <cstdint>
+#include <cstring>
+#include <limits>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -33,17 +35,40 @@ Triple leaf(unsigned n){
 }
 Triple join(const Triple& l,const Triple& r){return {l.p*r.p,l.q*r.q,l.t*r.q+l.p*r.t};}
 bool equal(const Triple& l,const Triple& r){return l.p==r.p&&l.q==r.q&&l.t==r.t;}
+#include "paper9_native_replay_cache.hpp"
 struct Trace {
  std::ifstream in;uint64_t remaining;uint64_t factors=0;
- explicit Trace(const char* path):in(path,std::ios::binary|std::ios::ate),remaining(0){
+ ReplayCache* cache;std::string snapshot;size_t pos=0;
+ explicit Trace(const char* path,ReplayCache* c=nullptr):in(path,std::ios::binary|std::ios::ate),remaining(0),cache(c){
   require(bool(in),"trace open");auto len=in.tellg();require(len>=0,"trace length");remaining=static_cast<uint64_t>(len);in.seekg(0);
+  if(cache&&cache->budget){
+   require(remaining<=512ull*1024*1024,"session trace snapshot bound");
+   snapshot.resize(static_cast<size_t>(remaining));in.read(snapshot.data(),static_cast<std::streamsize>(remaining));
+   require(bool(in)&&in.peek()==std::char_traits<char>::eof(),"trace snapshot read");
+  }
  }
- void read(char* p,size_t n){require(n<=remaining,"truncated trace");in.read(p,static_cast<std::streamsize>(n));require(bool(in),"trace read");remaining-=n;}
+ void read(char* p,size_t n){require(n<=remaining,"truncated trace");
+  if(cache&&cache->budget){std::memcpy(p,snapshot.data()+pos,n);pos+=n;}
+  else{in.read(p,static_cast<std::streamsize>(n));require(bool(in),"trace read");}
+  remaining-=n;
+ }
  uint32_t u32(){unsigned char b[4];read(reinterpret_cast<char*>(b),4);return (uint32_t(b[0])<<24)|(uint32_t(b[1])<<16)|(uint32_t(b[2])<<8)|b[3];}
  void header(unsigned n){char h[7];read(h,7);require(std::string(h,7)=="P9GCD1\n"&&u32()==n,"compact header");require(remaining>=4ull*(n-1),"compact trace too short");}
  Triple walk(unsigned a,unsigned b){
   if(b-a==1)return leaf(a);
+  size_t start=pos;ReplayCache::Key key{a,b};
+  if(cache&&cache->budget){
+   auto hit=cache->entries.find(key);
+   if(hit!=cache->entries.end()){
+    const auto& e=hit->second;auto n=e.bytes.size();
+    if(n<=remaining&&std::memcmp(snapshot.data()+pos,e.bytes.data(),n)==0){
+     pos+=n;remaining-=n;factors+=b-a-1;cache->reused+=b-a-1;++cache->hits;return e.value;
+    }
+    ++cache->mismatches;
+   }
+  }
   unsigned m=a+(b-a)/2;auto l=walk(a,m),r=walk(m,b);auto count=u32();Z g=1;++factors;
+  if(cache)++cache->computed;
   if(count){
    auto limit=(std::min(mpz_sizeinbase(l.p.get_mpz_t(),2),mpz_sizeinbase(r.q.get_mpz_t(),2))+7)/8;
    require(count<=limit&&count<=remaining,"oversized compact factor");std::vector<unsigned char> bytes(count);
@@ -52,7 +77,10 @@ struct Trace {
   }
   require(mpz_divisible_p(l.p.get_mpz_t(),g.get_mpz_t())&&mpz_divisible_p(r.q.get_mpz_t(),g.get_mpz_t()),"inexact compact factor");
   mpz_divexact(l.p.get_mpz_t(),l.p.get_mpz_t(),g.get_mpz_t());mpz_divexact(r.q.get_mpz_t(),r.q.get_mpz_t(),g.get_mpz_t());
-  require(r.q>0,"nonpositive quotient");auto v=join(l,r);require(v.q>0,"nonpositive denominator");return v;
+  require(r.q>0,"nonpositive quotient");auto v=join(l,r);require(v.q>0,"nonpositive denominator");
+  if(cache&&cache->budget&&b-a>=256&&pos-start<=cache->budget)
+   cache->retain(key,snapshot.substr(start,pos-start),v);
+  return v;
  }
 };
 using Rows=std::map<std::string,std::vector<std::string>>;
@@ -69,15 +97,16 @@ Rows receipt(const char* path){
 }
 Z pow10(unsigned d){Z z;mpz_ui_pow_ui(z.get_mpz_t(),10,d);return z;}
 }
-int main(int argc,char** argv){try{
- require(argc>=4,"usage: native_replay receipt trace depth...");auto rows=receipt(argv[1]);
+std::string replay(const char* rp,const char* tp,const std::vector<std::string>& depthArgs,ReplayCache* cache){
+ require(!depthArgs.empty(),"missing depths");auto rows=receipt(rp);
  auto val=[&](const char* k,size_t i=0){return integer(rows.at(k).at(i));};
  auto triple=[&](const char* k){return Triple{val(k),val(k,1),val(k,2)};};
  unsigned d=checkedIndex(rows.at("digits")[0],100000000),n=checkedIndex(rows.at("cutoff")[0],10000000),bits=checkedIndex(rows.at("root_bits")[0],400000000);
  require(n>0&&bits>0,"positive indices");std::vector<unsigned> depths;
- for(int i=3;i<argc;++i){auto j=checkedIndex(argv[i],d);require(depths.empty()||depths.back()<j,"ordered distinct depths");depths.push_back(j);}
+ for(const auto& arg:depthArgs){auto j=checkedIndex(arg,d);require(depths.empty()||depths.back()<j,"ordered distinct depths");depths.push_back(j);}
  require(depths.back()==d,"deepest depth required");
- Trace tr(argv[2]);tr.header(n);auto a=tr.walk(0,n);require(!tr.remaining&&tr.factors==n-1,"trace occurrence count or trailing data");
+ Trace tr(tp,cache);tr.header(n);auto a=tr.walk(0,n);require(!tr.remaining&&tr.factors==n-1,"trace occurrence count or trailing data");
+ if(cache)require(cache->computed+cache->reused==n-1,"cache occurrence count");
  auto b=join(a,leaf(n));require(equal(a,triple("prefix"))&&equal(b,triple("next_prefix")),"literal source coordinates");
  require(a.q>0&&b.q>0&&a.t>0&&b.t>0,"positive prefixes");
  Z r=val("sqrt"),s=val("sqrt",1),target=10005*s*s;
@@ -97,5 +126,21 @@ int main(int argc,char** argv){try{
   if(i)out<<',';
   out<<"{\"depth\":"<<j<<",\"floor\":\""<<v<<"\",\"sha256\":\""<<(j==d?sha:digest(v))<<"\"}";
  }
- out<<"]}";std::cout<<out.str()<<'\n';return 0;
+ out<<"]}";return out.str();
+}
+int main(int argc,char** argv){try{
+ require(argc>=4,"usage: native_replay receipt trace depth... | --session budget receipt trace count depth... ...");
+ if(std::string(argv[1])!="--session"){
+  std::vector<std::string> ds(argv+3,argv+argc);std::cout<<replay(argv[1],argv[2],ds,nullptr)<<'\n';return 0;
+ }
+ ReplayCache cache(checkedIndex(argv[2],1073741824));int i=3;unsigned index=0;
+ while(i<argc){
+  require(argc-i>=4,"session request arity");const char* rp=argv[i++];const char* tp=argv[i++];
+  auto count=checkedIndex(argv[i++],10000);require(count&&count<=static_cast<unsigned>(argc-i),"session depth count");
+  std::vector<std::string> ds(argv+i,argv+i+count);i+=count;cache.reset();
+  auto result=replay(rp,tp,ds,&cache);
+  std::cout<<"{\"index\":"<<index++<<",\"result\":"<<result<<",\"computed\":"<<cache.computed<<",\"reused\":"<<cache.reused
+   <<",\"hits\":"<<cache.hits<<",\"mismatches\":"<<cache.mismatches<<",\"retained\":"<<cache.retained<<",\"peak\":"<<cache.peak<<"}\n";
+ }
+ require(index>0,"empty session");return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}
