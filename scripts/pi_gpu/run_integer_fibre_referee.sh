@@ -16,3 +16,5 @@ for shader in valuation_join_u32 limb_partial_u32 limb_reduce_u32 limb_carry_ini
 done
 timeout 90s "$cxx" -O2 -std=c++17 -Wall -Wextra -Wno-missing-field-initializers vulkan_integer_fibre_referee.cpp -lvulkan -lgmpxx -lgmp -o "$work/gpu"
 timeout 90s "$work/gpu" "$work/valuation_join_u32.spv" "$work/limb_partial_u32.spv" "$work/limb_reduce_u32.spv" "$work/limb_carry_init_u32.spv" "$work/limb_carry_scan_u32.spv" "$work/limb_carry_emit_u32.spv" "$device"
+timeout 90s "$cxx" -O2 -std=c++17 -Wall -Wextra -Wno-missing-field-initializers -pthread check_pi_gpu_literal_joins.cpp -lvulkan -lgmpxx -lgmp -lcrypto -o "$work/literal"
+timeout 90s "$work/literal" "$work/valuation_join_u32.spv" "$work/limb_partial_u32.spv" "$work/limb_reduce_u32.spv" "$work/limb_carry_init_u32.spv" "$work/limb_carry_scan_u32.spv" "$work/limb_carry_emit_u32.spv" "$device"

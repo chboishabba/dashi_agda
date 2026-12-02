@@ -87,30 +87,42 @@ struct Job {
   Words result(outputWords);void* src=nullptr;auto& b=buffers.back();vkcheck(vkMapMemory(d,b.m,0,b.bytes,0,&src),"readback");std::memcpy(result.data(),src,b.bytes);vkUnmapMemory(d,b.m);return result;
  }
 };
+
+// Reused by the original synthetic referee and literal source joins.
+// Bounded correctness-first dispatch, with independent stage readback.
+static Z deviceProductWords(Host& h,const std::array<const char*,6>& spv,const Words& a,const Words& b,size_t& partials){
+ need(!a.empty()&&!b.empty()&&a.size()<=4096&&b.size()<=4096);
+ U n=static_cast<U>(a.size()),m=static_cast<U>(b.size());
+  U coeff=n+m-1,tiles=(n+255)/256;auto out=Job(h).run(spv[1],{a,b},size_t(coeff)*tiles*4,{n,m,coeff,tiles},(coeff+63)/64,tiles,64);
+  Z z=0;for(U k=0;k<coeff;++k){Z c=0;for(U t=0;t<tiles;++t){auto p=partial(a,b,k,t);auto at=(size_t(k)*tiles+t)*4;need(std::equal(p.begin(),p.end(),out.begin()+at)&&out[at+2]<256&&out[at+3]==0);c+=readWords(out.data()+at,3);++partials;}z+=c<<(32*k);}
+  need(z==readWords(a.data(),n)*readWords(b.data(),m));
+  auto coefficients=Job(h).run(spv[2],{out},size_t(coeff)*4,{coeff,tiles},(coeff+63)/64,1,64);
+  for(U k=0;k<coeff;++k){auto v=paper9_carry::reduce(out,k,tiles);need(v[3]==0&&std::equal(v.begin(),v.end(),coefficients.begin()+4*k));}
+  U columns=coeff+2;
+  auto scanned=Job(h).run(spv[3],{coefficients},size_t(columns)*4,{coeff},(columns+63)/64,1,64);
+  std::vector<V> expected(columns),next(columns);
+  for(U i=0;i<columns;++i){expected[i]=paper9_carry::init(coefficients,i);need(std::equal(expected[i].begin(),expected[i].end(),scanned.begin()+4*i));}
+  for(U stride=1;stride<columns;stride*=2){
+   scanned=Job(h).run(spv[4],{scanned},size_t(columns)*4,{columns,stride},(columns+63)/64,1,64);
+   for(U i=0;i<columns;++i){next[i]=i<stride?expected[i]:paper9_carry::compose(expected[i],expected[i-stride]);need(std::equal(next[i].begin(),next[i].end(),scanned.begin()+4*i));}
+   expected.swap(next);
+  }
+  auto words=Job(h).run(spv[5],{scanned},size_t(columns)+1,{columns},(columns+63)/64,1,64);
+  need(words==paper9_carry::carry(coefficients)&&words[n+m]==0&&words[n+m+1]==0&&readWords(words.data(),words.size())==z);
+
+ return readWords(words.data(),words.size());
+}
+
 int main(int argc,char** argv){try{
  if(argc!=8){std::cerr<<"usage: gpu_referee valuation.spv limb.spv reduce.spv init.spv scan.spv emit.spv device_index\n";return 2;}
+ std::array<const char*,6> spv{argv[1],argv[2],argv[3],argv[4],argv[5],argv[6]};
  Host h(std::stoul(argv[7]));std::mt19937 rng(369);constexpr U count=100000;Words exponents(count*4);for(auto& x:exponents)x=rng();
  auto start=std::chrono::steady_clock::now();auto result=Job(h).run(argv[1],{exponents},exponents.size(),{count},(count+255)/256,1,256);size_t over=0;
  for(U i=0;i<count;++i){V x;std::copy_n(exponents.begin()+4*i,4,x.begin());auto y=valuation(x);need(std::equal(y.begin(),y.end(),result.begin()+4*i));over+=y[3];}
  size_t products=0,partials=0;
  for(U n:{1u,255u,256u,257u,513u})for(U m:{1u,257u})for(unsigned mode=0;mode<3;++mode){
   Words a(n),b(m);for(auto& x:a)x=mode==0?0u:mode==1?UINT32_MAX:U(rng());for(auto& x:b)x=mode==0?0u:mode==1?UINT32_MAX:U(rng());
-  U coeff=n+m-1,tiles=(n+255)/256;auto out=Job(h).run(argv[2],{a,b},size_t(coeff)*tiles*4,{n,m,coeff,tiles},(coeff+63)/64,tiles,64);
-  Z z=0;for(U k=0;k<coeff;++k){Z c=0;for(U t=0;t<tiles;++t){auto p=partial(a,b,k,t);auto at=(size_t(k)*tiles+t)*4;need(std::equal(p.begin(),p.end(),out.begin()+at)&&out[at+2]<256&&out[at+3]==0);c+=readWords(out.data()+at,3);++partials;}z+=c<<(32*k);}
-  need(z==readWords(a.data(),n)*readWords(b.data(),m));
-  auto coefficients=Job(h).run(argv[3],{out},size_t(coeff)*4,{coeff,tiles},(coeff+63)/64,1,64);
-  for(U k=0;k<coeff;++k){auto v=paper9_carry::reduce(out,k,tiles);need(v[3]==0&&std::equal(v.begin(),v.end(),coefficients.begin()+4*k));}
-  U columns=coeff+2;
-  auto scanned=Job(h).run(argv[4],{coefficients},size_t(columns)*4,{coeff},(columns+63)/64,1,64);
-  std::vector<V> expected(columns),next(columns);
-  for(U i=0;i<columns;++i){expected[i]=paper9_carry::init(coefficients,i);need(std::equal(expected[i].begin(),expected[i].end(),scanned.begin()+4*i));}
-  for(U stride=1;stride<columns;stride*=2){
-   scanned=Job(h).run(argv[5],{scanned},size_t(columns)*4,{columns,stride},(columns+63)/64,1,64);
-   for(U i=0;i<columns;++i){next[i]=i<stride?expected[i]:paper9_carry::compose(expected[i],expected[i-stride]);need(std::equal(next[i].begin(),next[i].end(),scanned.begin()+4*i));}
-   expected.swap(next);
-  }
-  auto words=Job(h).run(argv[6],{scanned},size_t(columns)+1,{columns},(columns+63)/64,1,64);
-  need(words==paper9_carry::carry(coefficients)&&words[n+m]==0&&words[n+m+1]==0&&readWords(words.data(),words.size())==z);
+  (void)deviceProductWords(h,spv,a,b,partials);
   ++products;
  }
  std::cout<<"GPU_PASS valuation_checks="<<count<<" overflow_refusals="<<over<<" partial_checks="<<partials<<" exact_products="<<products<<" wall_seconds="<<std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()<<"\n";

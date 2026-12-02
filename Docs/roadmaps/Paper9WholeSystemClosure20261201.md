@@ -177,3 +177,21 @@ Finite indexTree/orderedFold/literalReopening avoids assuming an infinite
 all-j factorization function on one finite atlas. Generated fixture
 checks both literal cutoff address lists and transports to actual raw
 sourcePrefix. GPU carry reduction/scan shaders recovered, not repeated.
+
+
+### Literal signed GPU source joins (source only)
+
+Recovered concurrent carry-prefix shader chain and Paper9SPVCarryPrefixExact;
+reuse existing six shader stages and per-stage independent readback.
+Extract deviceProductWords from Vulkan referee, same checks, bounded 4096
+limbs per input. New check_pi_gpu_literal_joins.cpp aligns actual source
+prime support, invokes hardware valuation join, rejects overflow, checks
+against existing ledgerJoin. Actual signed P/Q/T join consumes four device
+products, host exact division and signed addition. Four literal original
+intervals (0:2,0:17,3:19,0:65) compare all three coordinates with original
+GMP split, and residual ledgers with decoded magnitudes. No software
+fallback. Run appended to hardware referee with separate 90s limit.
+Correctness-first per-stage submission/readback; not resident execution,
+not full prefix/floor/certificate or performance acceptance. No GPU or
+compiler executed in this cut. Next device seam: reusable resident pipeline
+and buffer pool, ordered layer batches, full original receipt replay.
