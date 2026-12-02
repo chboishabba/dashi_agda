@@ -171,3 +171,14 @@ module Characters (n : Nat) where
     module E = QN.Extension raw laws oneLeft cancel beta
     resolution = E.resolution left right norm
     vectorInversion = E.vectorInversion left right norm
+
+
+  -- The original normalization extension now has a concrete beta witness
+  -- at every dyadic depth. No user-supplied root or matrix premise remains.
+  beta = D.beta (D.stage n)
+
+  normalizedScale : beta ⊗ K.K.sum K.K.indices (λ _ → u) ≡ u
+  normalizedScale =
+    trans (cong (beta ⊗_) (T.countSum Q)) (D.scaleLaw (D.stage n))
+
+  module Concrete = Normalize beta normalizedScale
