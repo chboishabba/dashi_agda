@@ -10,7 +10,7 @@ static void need(bool x){if(!x)throw runtime_error("checkpoint referee");}
 static std::string encode(const V::StableForest& f){std::ostringstream out(std::ios::binary);CP::write(out,f);return out.str();}
 static void restore(const std::string& bytes,V::StableForest& f,unsigned limit=1000000){std::istringstream in(bytes,std::ios::binary);CP::restore(in,f,bytes.size(),limit);}
 int main(){try{
- constexpr size_t budget=16*1024*1024;
+ static constexpr size_t budget=16*1024*1024;
  size_t exact=0,reused=0,refusals=0;double replayMs=0,coldMs=0;
  for(unsigned n:{257u,513u,7144u,71430u}){
   V::StableForest old(budget);old.request(n/2,true,4);auto x=old.request(n,true,4);auto bytes=encode(old);
