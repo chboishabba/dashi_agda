@@ -75,10 +75,14 @@ def power(n, a, k):
 
 def main():
     rng = Random(45)
-    checks = witnesses = 0
+    checks = witnesses = matrix_pairs = 0
+    beta = F(1)
     for n in range(5):
         m, q = 1 << n, 2 << n
         one, neg, zero = (scalar(n, x) for x in (1, -1, 0))
+        beta /= 2
+        assert scale(one, beta * q) == one
+        checks += 1
         assert power(n, root(n), m) == neg
         assert power(n, root(n), q) == one
         checks += 2
@@ -102,8 +106,26 @@ def main():
             a, b = (tuple(F(rng.randint(-3, 3), rng.randint(1, 4)) for _ in range(m)) for _ in range(2))
             assert mul(n, a, b) == signed_wrap(a, b)
             checks += 1
+        for i in range(q):
+            for j in range(q):
+                d = (j-i) % q
+                left = zero
+                right = zero
+                for k in range(q):
+                    l = monomial(n, (q-i)*k + j*k)
+                    r = monomial(n, k*i + (q-k)*j)
+                    assert l == monomial(n, d*k)
+                    assert r == monomial(n, -d*k)
+                    left = add(left, l)
+                    right = add(right, r)
+                    checks += 2
+                expected = one if i == j else zero
+                assert scale(left, beta) == expected
+                assert scale(right, beta) == expected
+                checks += 2
+                matrix_pairs += 1
         print(f'depth={n} order={q} witnesses={q-1}', flush=True)
-    print(f'PASS {checks} exact assertions; {witnesses} difference witnesses; Q=2..32')
+    print(f'PASS {checks} exact assertions; {witnesses} difference witnesses; {matrix_pairs} ordered matrix pairs; Q=2..32')
 
 
 if __name__ == '__main__':
