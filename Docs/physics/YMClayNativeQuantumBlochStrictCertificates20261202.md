@@ -133,3 +133,22 @@ The actual P0 outstanding cut is therefore: (i) derive an interval-enclosed zero
 ## 8. Verification and attribution
 
 Executed locally in the current model container: finite direct/FFT Bloch checks at M2/M3, exact integer M2 Sylvester at all 16 phases, exact rational Chebyshev bounds, exact SymPy 45×45 fourth-order Schur Taylor, and exact rational M2 quantum direct/loop/Haar trace. Results match the repository-committed scripts. No GitHub CI and no actual Agda kernel execution in this cut. The analytic general claims beyond the exact finite certificates require independent review and formalization. The original source, earlier scripts and P0 roadmap retain attribution and accepted receipt boundaries. Both Clay flags remain false; actual quantum marginal sign and uniform physical remainder remain open.
+
+
+## 9. Complete finite-volume all-order marked-source identity and a useful uniform local bound
+
+The preceding cumulant formula is an actual algebraic theorem, not a proposed new coupling input. Here is a direct proof: introduce independent square-zero formal variables `t_1,...,t_n` for mixed derivatives and, for the marked case, a scalar source `λ`. For finite-volume compact Haar, the derivative polynomial of the integrand can be expanded to order n at the background; no convergence of an infinite formal series is required. Expand `Z(t,λ)=∫exp(-S(t,T)+λF(t,T))dH(T)` in this truncated commutative polynomial algebra. The coefficient of `t_1...t_n` in `-log Z(t,0)` is obtained by distributing derivative labels into nonempty blocks: each source block contributes its actual derivative `S_B`, and the logarithm of normalized expectation gives the joint cumulant with sign `(-1)^(|π|-1)`. Taking `∂_λ log Z(t,λ)|_(λ=0)` distinguishes one (possibly empty) marked derivative block and gives `(-1)^k κ(F_B0,S_B1,...,S_Bk)`. The sign and multiplicities are forced by mixed-variable differentiation, with no separate per-order axioms.
+
+For the actual finite Wilson source every fixed finite set of coarse external link directions `h_i` has local derivatives `S_B` supported on plaquettes meeting all participating coarse links. In a one-parameter exponential link chart with unit anti-Hermitian direction each one-link k-th derivative of the normalized unitary plaquette trace has magnitude at most one; hence a single external coarse link contributes a uniform bound `M_B≤6β` to every fixed derivative block, independent of the total volume. More general bounded marked directions have explicit sums of such local bounds. For bounded variables `|X_j|≤M_j`, finite moment–cumulant inversion gives
+[
+|kappa(X_1,...,X_k)|le
+igg[sum_{piinPi([k])}(|pi|-1)!igg]prod_j M_j.
+]
+For k=1,2,3 the combinatorial constants are 1,2,6. Consequently, for three derivatives at a single unit coarse link (and likewise mixed local directions whose derivative blocks meet a uniformly bounded plaquette set),
+[
+|D^3Gamma_eta|
+le 6eta+216eta^2+1296eta^3.
+]
+This is a **genuine volume-independent, all-sector, pointwise local-derivative bound**, requiring no good/bad restriction. It is weak in beta and contains no decay in physical separation, so it does not by itself bound the interaction-remainder norm that the RG recursion needs.
+
+`scripts/check_ym_native_all_order_cumulants_20261202.py` constructs full square-zero multivariate partition functions on positive rational finite measures, with independently moving marked sources. It compares the exact `-log Z` and normalized `N/Z` coefficient jets against the all-block cumulant formulas for n=1,2,3,4 across 12 rational fixtures each: 48/48 exact paired checks PASS locally. This regression tests the combinatorial identity, not a SU(N) strong-field localization or Agda kernel.
