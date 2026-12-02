@@ -4150,3 +4150,26 @@ baselines, bounded separate large samples with receipts;
 (5) GPU resident independent valuation fibres after real hardware
 referee and exact multiplication/reassembly acceptance. No new
 universality obligation, no world-record claim.
+
+
+### P0 closure 2 December — forest and retained sessions at the verified-output boundary
+
+Re-audit e589b468661e9bd25460da85e3c28a587c15b516 (21 commits since
+47a57f85). COMP6s already implements stable forest and canonical ledger,
+SPV integer-fibre source and CPU receipts; no full adapter or device
+acceptance. Root-only forest benefit not a full trace win. Do not repeat
+these owners. Now bundle mode list includes stable_forest_peeled; shared
+seal() authenticates exact original receipt and trace, canonical manifest
+and no-replace publication. New produce_session() connects both native
+session modes to that same authority, preserving order, repeated and
+smaller requests, per-occurrence retries, cache accounting and full replay.
+Prevalidate all candidates before publishing; seal replays again deliberately
+and charges both passes. Each bundle atomic individually, not a global
+transaction; incomplete session may leave valid bundles, no complete claim.
+Campaign v5 includes forest: 13*4*3+14=170 jobs; matched adaptive/peeled/
+forest literal member hashes, canonical trace and retention counters.
+Remaining: execute exact translation unit and failure controls; run matched
+session benchmark (fresh independent vs DAG vs forest, same ordered requests,
+budgets and output proof scope); choose actual consumer frontier. GPU path
+requires actual device referee then resident batches, no software fallback.
+No CI, new native execution or measured speedup in this cut.

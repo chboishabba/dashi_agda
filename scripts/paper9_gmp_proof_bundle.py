@@ -26,7 +26,8 @@ MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
          "valuation4_adaptive":"--compact-trace-valuation4-adaptive","gcd4":"--compact-trace-gcd4",
          "valuation4_dag":"--compact-trace-valuation4-dag",
          "valuation4_dag_adaptive":"--compact-trace-valuation4-dag-adaptive",
-         "valuation4_dag_peeled":"--compact-trace-valuation4-dag-peeled"}
+         "valuation4_dag_peeled":"--compact-trace-valuation4-dag-peeled",
+         "stable_forest_peeled":"--compact-trace-stable-forest-peeled"}
 
 def digest(path):
     h=hashlib.sha256()
@@ -112,6 +113,104 @@ def run_producer(args, timeout):
     if p.returncode: raise subprocess.CalledProcessError(p.returncode,args,out,err)
     return subprocess.CompletedProcess(args,p.returncode,out,err)
 
+def parse_records(stdout,tag):
+    return [dict(x.split("=",1) for x in l.split()[1:]) for l in stdout.splitlines() if l.startswith(tag+" ")]
+
+def seal(stage,root,depths,mode,cert):
+    """Replay and publish one literal candidate; no session-wide atomicity."""
+    t=monotonic()
+    doc=bridge.parse_native((stage/"receipt").read_text(),stage/"trace")
+    rows=bridge.prefixes(doc,depths)
+    if doc["digits"]!=max(depths) or cert.get("sha")!=doc["sha256"] or int(cert["digits"])!=doc["digits"] or int(cert["cutoff"])!=doc["n"] or int(cert["bits"])!=doc["bits"]:
+        raise ValueError("producer certificate identity")
+    (stage/"prefixes.json").write_bytes(canonical(rows))
+    replay_seconds=monotonic()-t
+    manifest=dict(schema="paper9-proof-bundle-v1",mode=mode,depths=depths,
+        output_sha=doc["sha256"],kernel_checked=False,
+        files={n:digest(stage/n) for n in ("receipt","trace","prefixes.json")})
+    raw=canonical(manifest)
+    (stage/"manifest.json").write_bytes(raw)
+    key=hashlib.sha256(raw).hexdigest()
+    final=root/key
+    t=monotonic()
+    for p in stage.iterdir(): fsync_file(p)
+    sync_dir(stage)
+    try: publish_noreplace(stage,final)
+    except OSError as exc:
+        if exc.errno!=errno.EEXIST: raise
+        if verify(final,replay=False)!=manifest: raise ValueError("publication collision")
+        shutil.rmtree(stage)
+    sync_dir(root)
+    return dict(bundle=key,manifest=manifest,replay_seconds=replay_seconds,
+        publication_seconds=monotonic()-t,trace_bytes=(final/"trace").stat().st_size,
+        receipt_bytes=(final/"receipt").stat().st_size)
+
+def produce_session(binary,root,depths,mode,budget,timeout=60):
+    """Run ordered separate requests, retaining native state only in process.
+    Each candidate is independently reopened and published by seal().
+    Repeated depths remain separate occurrences; no invented cache receipt.
+    """
+    if mode not in ("valuation4_dag_peeled","stable_forest_peeled") or not depths or min(depths)<0 or budget<0:
+        raise ValueError("session configuration")
+    root.mkdir(parents=True,exist_ok=True)
+    start=monotonic()
+    with tempfile.TemporaryDirectory(prefix=".session-",dir=root) as tmp:
+        work=Path(tmp); raw=work/"candidates"; rss=work/"rss"
+        flag="--session-forest" if mode=="stable_forest_peeled" else "--session"
+        proc=run_producer(["/usr/bin/time","-f","%M","-o",str(rss),str(binary.resolve()),
+            flag,str(raw),str(budget),*map(str,depths)],timeout)
+        produce_seconds=monotonic()-start
+        peak=int(rss.read_text())
+        if peak<=0: raise ValueError("RSS")
+        certs=parse_records(proc.stdout,"CERT")
+        candidates=parse_records(proc.stdout,"SESSION_CANDIDATE")
+        traces=parse_records(proc.stdout,"TRACE_SUMMARY")
+        repairs=parse_records(proc.stdout,"REPAIR_SUMMARY")
+        caches=parse_records(proc.stdout,"FOREST_SUMMARY" if mode=="stable_forest_peeled" else "DAG_SUMMARY")
+        peeled=parse_records(proc.stdout,"PEELED_SUMMARY")
+        if any(len(x)!=len(depths) for x in (certs,candidates,traces,repairs,caches,peeled)):
+            raise ValueError("session occurrence count")
+        expected={f"candidate-{i}.{ext}" for i in range(len(depths)) for ext in ("receipt","trace")}
+        if {p.name for p in raw.iterdir()}!=expected: raise ValueError("candidate member set")
+        # Validate every occurrence before publishing any. A later fsync or
+        # publication failure can leave earlier valid bundles, never a
+        # completed session claim; rerun can reuse their content addresses.
+        for i,d in enumerate(depths):
+            c=candidates[i]; tr=traces[i]; rr=repairs[i]; ca=caches[i]; pp=peeled[i]
+            if int(c["index"])!=i or int(c["digits"])!=d or int(certs[i]["digits"])!=d or c["independent_replay"]!="pending" or tr["mode"]!=mode:
+                raise ValueError("session source coordinate")
+            n=int(certs[i]["cutoff"]); sr=int(rr["series_repairs"]); r=int(rr["root_repairs"])
+            if int(tr["attempts"])!=1+sr+r or int(tr["source_traversals"])!=1+sr or int(pp["builds"])!=1+sr or int(pp["reuses"])!=r:
+                raise ValueError("session retry accounting")
+            if not 0<=int(c["retained_payload"])<=budget or not 0<=int(ca["retained_payload"])<=int(ca["peak_retained_payload"])<=budget or int(ca["payload_budget"])!=budget:
+                raise ValueError("session budget")
+            if mode=="stable_forest_peeled":
+                if int(ca["requests"])!=1+sr or int(tr["trace_traversals"])!=1 or int(tr["discarded_traces"])!=0:
+                    raise ValueError("forest deferred trace")
+                if sr==0 and int(ca["computed_merges"])+int(ca["reused_merges"])!=n-1:
+                    raise ValueError("forest occurrence accounting")
+            elif int(ca["computed_merges"])+int(ca["reused_merges"])!=int(ca["scheduled_merges"]):
+                raise ValueError("DAG occurrence accounting")
+            receipt=raw/f"candidate-{i}.receipt"; trace=raw/f"candidate-{i}.trace"
+            regular(receipt);regular(trace)
+            doc=bridge.parse_native(receipt.read_text(),trace)
+            if doc["digits"]!=d or doc["sha256"]!=certs[i]["sha"] or doc["n"]!=n or doc["bits"]!=int(certs[i]["bits"]):
+                raise ValueError("session replay mismatch")
+        validation_seconds=monotonic()-start-produce_seconds
+        results=[]
+        for i,d in enumerate(depths):
+            stage=Path(tempfile.mkdtemp(prefix=".stage-",dir=root))
+            try:
+                for ext in ("receipt","trace"): os.rename(raw/f"candidate-{i}.{ext}",stage/ext)
+                result=seal(stage,root,sorted(set([0,min(16,d),d])),mode,certs[i])
+                results.append(dict(index=i,digits=d,**result,cache=caches[i],repair=repairs[i]))
+            finally:
+                if stage.exists(): shutil.rmtree(stage)
+        return dict(schema="paper9-session-bundles-v1",mode=mode,depths=depths,
+            budget=budget,occurrences=results,produce_seconds=produce_seconds,
+            validation_seconds=validation_seconds,total_seconds=monotonic()-start,
+            producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr,kernel_checked=False)
+
 def produce(binary,root,depths,mode,timeout=60):
     depths=sorted(set(depths))
     if not depths or min(depths)<0: raise ValueError("depths")
@@ -126,38 +225,11 @@ def produce(binary,root,depths,mode,timeout=60):
         produce_seconds=monotonic()-t
         peak=int(rss.read_text());rss.unlink()
         if peak<=0: raise ValueError("RSS")
-        t=monotonic()
-        doc=bridge.parse_native((stage/"receipt").read_text(),stage/"trace")
-        rows=bridge.prefixes(doc,depths)
-        if doc["digits"]!=max(depths): raise ValueError("wrong deepest precision")
-        cert=[dict(x.split("=",1) for x in line.split()[1:]) for line in proc.stdout.splitlines() if line.startswith("CERT ")]
-        if len(cert)!=1 or cert[0].get("sha")!=doc["sha256"] or int(cert[0]["digits"])!=doc["digits"] or int(cert[0]["cutoff"])!=doc["n"] or int(cert[0]["bits"])!=doc["bits"]:
-            raise ValueError("producer certificate identity")
-        (stage/"prefixes.json").write_bytes(canonical(rows))
-        replay_seconds=monotonic()-t
-        manifest=dict(schema="paper9-proof-bundle-v1",mode=mode,depths=depths,
-            output_sha=doc["sha256"],kernel_checked=False,
-            files={n:digest(stage/n) for n in ("receipt","trace","prefixes.json")})
-        raw=canonical(manifest)
-        (stage/"manifest.json").write_bytes(raw)
-        key=hashlib.sha256(raw).hexdigest()
-        final=root/key
-        t=monotonic()
-        for p in stage.iterdir(): fsync_file(p)
-        sync_dir(stage)
-        # Never overwrite even an empty or invalid destination.
-        try: publish_noreplace(stage,final)
-        except OSError as exc:
-            if exc.errno!=errno.EEXIST: raise
-            if verify(final,replay=False)!=manifest: raise ValueError("publication collision")
-            shutil.rmtree(stage)
-        sync_dir(root)
-        publication_seconds=monotonic()-t
-        return dict(bundle=key,manifest=manifest,produce_seconds=produce_seconds,
-            replay_seconds=replay_seconds,publication_seconds=publication_seconds,
-            total_seconds=monotonic()-start,producer_peak_rss_kib=peak,
-            trace_bytes=(final/"trace").stat().st_size,receipt_bytes=(final/"receipt").stat().st_size,
-            stdout=proc.stdout,stderr=proc.stderr)
+        certs=parse_records(proc.stdout,"CERT")
+        if len(certs)!=1: raise ValueError("producer certificate count")
+        result=seal(stage,root,depths,mode,certs[0])
+        return dict(**result,produce_seconds=produce_seconds,total_seconds=monotonic()-start,
+            producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr)
     finally:
         if stage.exists(): shutil.rmtree(stage)
 
@@ -169,11 +241,13 @@ def main():
     p.add_argument("--depths",type=int,nargs="+")
     p.add_argument("--mode",choices=MODES,default="adaptive")
     p.add_argument("--timeout",type=float,default=60)
+    p.add_argument("--session-budget",type=int)
     a=p.parse_args()
     if a.verify:
         result=verify(a.verify)
     else:
         if a.binary is None or a.root is None or not a.depths: p.error("binary/root/depths required")
-        result=produce(a.binary,a.root,a.depths,a.mode,a.timeout)
+        result=(produce(a.binary,a.root,a.depths,a.mode,a.timeout) if a.session_budget is None else
+                produce_session(a.binary,a.root,a.depths,a.mode,a.session_budget,a.timeout))
     print(json.dumps(result),flush=True)
 if __name__=="__main__": main()

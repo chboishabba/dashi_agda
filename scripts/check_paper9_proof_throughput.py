@@ -29,7 +29,7 @@ def main():
         "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
         "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",
         "check_pi_p0_consolidated_acceptance.py",Path(__file__).name]
-    header=dict(schema="paper9-proof-throughput-v4",manifest=fingerprint([scripts/n for n in deps]),
+    header=dict(schema="paper9-proof-throughput-v5",manifest=fingerprint([scripts/n for n in deps]),
         host=dict(system=platform.platform(),machine=platform.machine(),compiler=capture(["g++","--version"]),
                   cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),"unknown"),
                   gmp=capture(["pkg-config","--modversion","gmp"]),openssl=capture(["pkg-config","--modversion","openssl"])),
@@ -37,7 +37,7 @@ def main():
     state=json.loads(a.checkpoint.read_text()) if a.checkpoint.exists() else dict(header=header,jobs={})
     if state["header"]!=header: raise ValueError("checkpoint mismatch")
     jobs=[("normal",d,i,m) for d in a.digits for i in range(a.reps) for m in names[i%len(names):]+names[:i%len(names)]]
-    jobs += [(case,10000,0,m) for case in ("guard","series") for m in ("dag","adaptive","valuation4_adaptive","valuation4_dag","valuation4_dag_adaptive","valuation4_dag_peeled")]
+    jobs += [(case,10000,0,m) for case in ("guard","series") for m in ("dag","adaptive","valuation4_adaptive","valuation4_dag","valuation4_dag_adaptive","valuation4_dag_peeled","stable_forest_peeled")]
     def key(j): return ":".join(map(str,j))
     if set(state["jobs"])-{key(j) for j in jobs}: raise ValueError("unknown checkpoint job")
     def run(args):
@@ -67,19 +67,27 @@ def main():
         mode_names={"post_admission":"post_admission","fused":"fused","reduced":"fused_reduced","dag":"fused_dag","adaptive":"fused_adaptive"}
         if counter["mode"]!=mode_names.get(m,m): raise ValueError("literal producer mode mismatch")
         if case!="normal" and int(counter["attempts"])<2: raise ValueError("stress did not retry")
-        if m in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive","valuation4_dag_peeled"):
+        if m in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive","valuation4_dag_peeled","stable_forest_peeled"):
             repair=[l for l in r["stdout"].splitlines() if l.startswith("REPAIR_SUMMARY ")]
             if len(repair)!=1: raise ValueError("repair counters")
             rr={k:int(v) for k,v in (t.split("=",1) for t in repair[0].split()[1:])}
             if rr["root_repairs"]+rr["series_repairs"]!=int(counter["attempts"])-1 or int(counter["source_traversals"])!=1+rr["series_repairs"]: raise ValueError("repair accounting")
             if case=="guard" and rr["root_repairs"]<1: raise ValueError("guard-only control")
             if case=="series" and rr["series_repairs"]<1: raise ValueError("series extension control")
-        if m=="valuation4_dag_peeled":
+        if m in ("valuation4_dag_peeled","stable_forest_peeled"):
             lines=[l for l in r["stdout"].splitlines() if l.startswith("PEELED_SUMMARY ")]
             if len(lines)!=1: raise ValueError("peeled counters")
             pr={k:int(v) for k,v in (s.split("=",1) for s in lines[0].split()[1:])}
             if pr["builds"]!=1+rr["series_repairs"] or pr["reuses"]!=rr["root_repairs"]:
                 raise ValueError("peeled root accounting")
+        if m=="stable_forest_peeled":
+            lines=[l for l in r["stdout"].splitlines() if l.startswith("FOREST_SUMMARY ")]
+            if len(lines)!=1: raise ValueError("forest counters")
+            fr={k:int(v) for k,v in (s.split("=",1) for s in lines[0].split()[1:])}
+            if fr["requests"]!=1+rr["series_repairs"] or int(counter["trace_traversals"])!=1 or int(counter["discarded_traces"])!=0:
+                raise ValueError("forest deferred trace accounting")
+            if not 0<=fr["retained_payload"]<=fr["peak_retained_payload"]<=fr["payload_budget"]:
+                raise ValueError("forest budget")
         if m in ("dag","adaptive","valuation4_dag","valuation4_dag_adaptive","valuation4_dag_peeled"):
             dag=[l for l in r["stdout"].splitlines() if l.startswith("DAG_SUMMARY ")]
             if len(dag)!=1: raise ValueError("DAG counters")
@@ -99,14 +107,15 @@ def main():
     # are allowed different cutoff/bit coordinates.
     def matched(j,r):
         case,d,i,m=j
-        if m in ("valuation4_dag_adaptive","valuation4_dag_peeled"):
-            other="valuation4_dag_peeled" if m=="valuation4_dag_adaptive" else "valuation4_dag_adaptive"
-            prior=state["jobs"].get(key((case,d,i,other)))
-            if prior and prior["status"]=="pass" and prior["row"]["manifest"]["files"]!=r["manifest"]["files"]:
-                raise ValueError("matched peeled/adaptive source coordinates")
-        if case!="normal" or m in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive","valuation4_dag_peeled"): return
+        paired=("valuation4_dag_adaptive","valuation4_dag_peeled","stable_forest_peeled")
+        if m in paired:
+            for other in paired:
+                prior=state["jobs"].get(key((case,d,i,other)))
+                if prior and prior["status"]=="pass" and prior["row"]["manifest"]["files"]!=r["manifest"]["files"]:
+                    raise ValueError("matched forest/peeled/adaptive source coordinates")
+        if case!="normal" or m in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive","valuation4_dag_peeled","stable_forest_peeled"): return
         for other in names:
-            if other in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive","valuation4_dag_peeled"): continue
+            if other in ("adaptive","valuation4_adaptive","valuation4_dag_adaptive","valuation4_dag_peeled","stable_forest_peeled"): continue
             prior=state["jobs"].get(key((case,d,i,other)))
             if prior and prior["status"]=="pass" and prior["row"]["manifest"]["files"]!=r["manifest"]["files"]:
                 raise ValueError("matched source trace mismatch "+other)
