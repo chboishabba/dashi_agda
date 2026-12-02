@@ -12,6 +12,7 @@ struct ResidentNTT {
  using Operand=Pool::Operand;
  static constexpr size_t batchCap=Pool::batchCap;
  Pool gpu;
+ VkQueue queue;
  U cap;
  GPUAdmission admission=GPUAdmission::exhaustive;
  bool deviceCRT=false,hierarchicalCarry=false,blocked=false;
@@ -20,7 +21,7 @@ struct ResidentNTT {
  size_t deviceCRTProducts=0;
  size_t products=0,transforms=0,dispatches=0,storageBytes=0,chunks=0;
  double atlasSetupMs=0,encodeMs=0,transferSubmitMs=0,crtMs=0;
- explicit ResidentNTT(Host& h,U capacity,const std::array<const char*,3>& spv):gpu(h),cap(capacity){
+ explicit ResidentNTT(Host& h,U capacity,const std::array<const char*,3>& spv,unsigned queueIndex=0):gpu(h),queue(h.computeQueues.at(queueIndex)),cap(capacity){
   using namespace paper9_ntt;
   need(cap>=4&&cap<=maxN&&(cap&(cap-1))==0);
   checkPrime(p0);checkPrime(p1);
@@ -127,7 +128,7 @@ struct ResidentNTT {
   gpu.copy(Pool::Upload,Pool::Partial,0,0,table.size());gpu.between();
   vkcheck(vkEndCommandBuffer(gpu.cb),"NTT atlas end");
   VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};si.commandBufferCount=1;si.pCommandBuffers=&gpu.cb;
-  vkcheck(vkQueueSubmit(gpu.h.queue,1,&si,gpu.fence),"NTT atlas submit");++gpu.submissions;
+  vkcheck(vkQueueSubmit(queue,1,&si,gpu.fence),"NTT atlas submit");++gpu.submissions;
   if(vkWaitForFences(d,1,&gpu.fence,VK_TRUE,30000000000ULL)!=VK_SUCCESS){std::cerr<<"NTT atlas fence failure\n";std::_Exit(3);}
   atlasSetupMs=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
  }
@@ -216,7 +217,7 @@ struct ResidentNTT {
    gpu.barrier(VK_PIPELINE_STAGE_TRANSFER_BIT,VK_PIPELINE_STAGE_HOST_BIT,VK_ACCESS_TRANSFER_WRITE_BIT,VK_ACCESS_HOST_READ_BIT);
    vkcheck(vkEndCommandBuffer(gpu.cb),"NTT chunk end");
    VkSubmitInfo si{VK_STRUCTURE_TYPE_SUBMIT_INFO};si.commandBufferCount=1;si.pCommandBuffers=&gpu.cb;
-   vkcheck(vkQueueSubmit(gpu.h.queue,1,&si,gpu.fence),"NTT chunk submit");++gpu.submissions;
+   vkcheck(vkQueueSubmit(queue,1,&si,gpu.fence),"NTT chunk submit");++gpu.submissions;
    if(vkWaitForFences(d,1,&gpu.fence,VK_TRUE,30000000000ULL)!=VK_SUCCESS){std::cerr<<"NTT fence failure\n";std::_Exit(3);}
    vkcheck(vkMapMemory(d,gpu.b[Pool::Download].m,0,download.size()*4,0,&mapped),"NTT chunk read");
    std::memcpy(download.data(),mapped,download.size()*4);vkUnmapMemory(d,gpu.b[Pool::Download].m);

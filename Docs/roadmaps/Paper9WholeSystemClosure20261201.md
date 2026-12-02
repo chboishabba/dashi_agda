@@ -339,3 +339,7 @@ Committed standalone regression check_paper9_native_replay.py exact local blob 4
 ### P0 — blocked device NTT and GPU snapshot integration
 
 See COMP6z in Paper9PiP0MasterNativeGMPConsolidation20261123.md. Optional blocked overlap-add reuses the resident exact NTT; GPU forest sessions now share CPU-independent P9FOREST2 restoration and private snapshot publication. Device and native acceptance remain pending; no speed claim.
+
+### P0 — disjoint GPU queue groups
+
+COMP6aa adds opt-in independent ResidentNTT lanes with distinct compute queues and scratch ownership, stable output slot reconstruction, and a GPU cold-restore referee. Physical overlap and throughput remain measured gates, not asserted by source.

@@ -3,10 +3,14 @@
 #include "check_pi_gpu_literal_joins.cpp"
 #include "pi_gpu_resident.hpp"
 #include "pi_gpu_ntt_resident.hpp"
+#include "pi_gpu_ntt_groups.hpp"
+#include <cstdlib>
 #include "pi_gpu_source_tree.hpp"
 int main(int argc,char** argv){try{
  if(argc!=7&&argc!=12&&argc!=14){std::cerr<<"usage: ntt valuation reverse butterfly product device maxWords [crt refusal init scan emit [block offset]]\n";return 2;}
- Host h(std::stoul(argv[5]));auto maxWords=std::stoul(argv[6]);need(maxWords>=1&&maxWords<=paper9_ntt::maxN/4);
+ unsigned groups=1;if(const char* raw=std::getenv("PAPER9_GPU_NTT_GROUPS"))groups=std::stoul(raw);
+ need(groups>=1&&groups<=4);
+ Host h(std::stoul(argv[5]),groups);auto maxWords=std::stoul(argv[6]);need(maxWords>=1&&maxWords<=paper9_ntt::maxN/4);
  U cap=4;while(cap<4*maxWords)cap*=2;
  std::array<const char*,3> spv{argv[2],argv[3],argv[4]};
  ResidentNTT gpu(h,cap,spv);
@@ -41,6 +45,18 @@ int main(int argc,char** argv){try{
  for(size_t i=0;i<blockOut.size();++i)need(readWords(blockOut[i].data(),blockOut[i].size())==
   readWords(blockedInputs[i].first.data(),blockedInputs[i].first.size())*readWords(blockedInputs[i].second.data(),blockedInputs[i].second.size()));
  need(gpu.blockedPartials>=3);gpu.blocked=false;
+ if(groups>1){
+  ResidentNTTGroups parallel(h,cap,spv,groups);
+  if(argc>=12)parallel.enableDeviceCRT({argv[7],argv[8],argv[9],argv[10],argv[11]});
+  if(argc==14)parallel.enableHierarchicalCarry({argv[12],argv[13]});
+  parallel.blocked=true;
+  auto outputs=parallel.run(blockedInputs);need(outputs==blockOut);
+  need(parallel.activeGroups>parallel.waves);
+  auto before=parallel.submissions();bool invalid=false;
+  try{(void)parallel.run({{{1},{2}},{{},{3}}});}catch(const std::runtime_error&){invalid=true;}
+  need(invalid&&before==parallel.submissions()&&parallel.run({{{7},{9}}})[0][0]==63);
+  std::cout<<"NTT_GROUP_PASS groups="<<groups<<" waves="<<parallel.waves<<" active_groups="<<parallel.activeGroups<<" payload_bytes="<<parallel.storageBytes()<<"\n"<<std::flush;
+ }
  // Empty and unsupported shape fail before any dispatch, then recover.
  auto before=gpu.gpu.submissions;bool refused=false;
  try{(void)gpu.run({{{7},{9}},{{},{1}}});}catch(const std::runtime_error&){refused=true;}

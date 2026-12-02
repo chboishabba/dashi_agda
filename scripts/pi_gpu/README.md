@@ -234,3 +234,10 @@ Native verifier is a standalone C++17/GMP integer consumer: no producer, valuati
 ### P0 — native replay differential and equal-verifier GPU comparison
 
 Committed standalone regression check_paper9_native_replay.py exact local blob 4f8439fe7a90ea22c40ecbbc8af109546f4e125f: 11 independent generated fixtures plus seven existing original-writer fixture pairs (54 successful replay invocations over three repetitions), 27 refusal controls. Local median native process replay 0.1023 s at 100000 digits; no measured comparison against the original Python owner yet. --reference runs the actual Python owner with alternating order and identical bytes and prefixes. The receipt runner builds the native verifier and executes both reference comparison and publication attacks for both engines. GPU matched campaign explicitly selects PAPER9_GPU_REPLAY_ENGINE=python|native, uses same engine for every arm, fingerprints binary/source, and rejects stale checkpoint engine. The native CLI is compact-only and intentionally has no fallback. Hardware and full cross-engine publication runner pending. No CI.
+
+### Optional scalable NTT and durable GPU sessions
+
+* `PAPER9_GPU_BLOCKED_NTT=1`: exact limb-block overlap-add above a single transform capacity.
+* `PAPER9_GPU_NTT_GROUPS=2` (up to 4): separate compute queues and pools, fails if unavailable. Use only NTT modes. Extra device memory and atlas setup are charged; no physical overlap claim.
+* GPU forest publisher accepts `--checkpoint-out` and `--resume-checkpoint` with `--session-budget`. Restores use independent CPU source verification; snapshots are untrusted, not proof-bundle members.
+* `PAPER9_GPU_CHECKPOINT_REFEREE=1` on `run_gpu_forest_referee.sh` adds cross-process checkpoint tests. Default remains the existing campaign. Multi-queue tests can be requested via the NTT hardware referee.

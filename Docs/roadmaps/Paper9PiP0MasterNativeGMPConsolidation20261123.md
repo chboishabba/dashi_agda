@@ -4825,3 +4825,27 @@ No native compile, shader, physical GPU, publication or kernel execution.
 Remaining: scratch-disjoint independent groups (actual device overlap not
 claimed), GPU cross-process corruption/byte parity campaign, complete NTT
 and instruction proof, measured matched RX580 crossover, no CI.
+
+### COMP6aa — scratch-disjoint queue lanes and GPU cold-restore referee
+
+Entry b090d77eeca2db042d090842f00d8aef1e199e15. Optional PAPER9_GPU_NTT_GROUPS=2..4 requests that many
+compute queues in one family (refuses unsupported devices); one queue
+remains the default. Each lane owns a distinct ResidentNTT instance,
+Vulkan queue, mutable allocations, command buffer, fence and atlas copy.
+Prevalidate bounded shapes, assign each product to lowest accumulated
+n*log2(n) lane, dispatch nonempty lanes by independent host futures and
+reassemble original output slots. No queue is externally synchronized
+by two concurrent workers; valuation submits on lane zero only outside
+product waves. For blocked products, the same overlap-add scheduler
+sends partial batches through these lanes. Exact exhaustive checks and
+private replay policy retained. Charge all duplicate payload bytes and
+report waves/active groups; actual GPU overlap/speed not claimed.
+Multi-queue hardware referee covers blocked output, shape refusal and
+recovery. New check_pi_gpu_forest_checkpoint.py checks separate process
+restore, repeat without new upper joins/valuation dispatch, fresh GPU
+and CPU immutable member equality, and corrupt input refusal; opt-in
+PAPER9_GPU_CHECKPOINT_REFEREE=1 in existing local runner. Source-written,
+not compiled/run here. Remaining full transform and backend lowering,
+physical device acceptance, complete campaign and matched measured
+crossover/VRAM/RSS; actual concurrency depends on device implementation.
+No CI.

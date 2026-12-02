@@ -13,9 +13,10 @@
 static void vkcheck(VkResult r,const char* msg){if(r!=VK_SUCCESS)throw std::runtime_error(std::string(msg)+": "+std::to_string(r));}
 using Words=std::vector<U>;
 struct Host {
- VkInstance instance{};VkPhysicalDevice physical{};VkDevice device{};VkQueue queue{};uint32_t family=0;
+ VkInstance instance{};VkPhysicalDevice physical{};VkDevice device{};VkQueue queue{};uint32_t family=0;std::vector<VkQueue> computeQueues;
  VkPhysicalDeviceProperties props{};VkPhysicalDeviceMemoryProperties memory{};
- explicit Host(unsigned index){
+ explicit Host(unsigned index,unsigned queues=1){
+  need(queues>=1&&queues<=4);
   VkApplicationInfo ai{VK_STRUCTURE_TYPE_APPLICATION_INFO};ai.pApplicationName="Paper9 exact integer fibres";ai.apiVersion=VK_API_VERSION_1_1;
   VkInstanceCreateInfo ci{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};ci.pApplicationInfo=&ai;
   vkcheck(vkCreateInstance(&ci,nullptr,&instance),"instance");
@@ -23,9 +24,11 @@ struct Host {
   vkcheck(vkEnumeratePhysicalDevices(instance,&n,p.data()),"devices");need(index<n);physical=p[index];vkGetPhysicalDeviceProperties(physical,&props);
   need(props.deviceType==VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU||props.deviceType==VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU);
   vkGetPhysicalDeviceMemoryProperties(physical,&memory);uint32_t count=0;vkGetPhysicalDeviceQueueFamilyProperties(physical,&count,nullptr);std::vector<VkQueueFamilyProperties> families(count);vkGetPhysicalDeviceQueueFamilyProperties(physical,&count,families.data());
-  while(family<count&&!(families[family].queueFlags&VK_QUEUE_COMPUTE_BIT))++family;need(family<count);
-  float priority=1;VkDeviceQueueCreateInfo qi{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO};qi.queueFamilyIndex=family;qi.queueCount=1;qi.pQueuePriorities=&priority;
-  VkDeviceCreateInfo di{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};di.queueCreateInfoCount=1;di.pQueueCreateInfos=&qi;vkcheck(vkCreateDevice(physical,&di,nullptr,&device),"device");vkGetDeviceQueue(device,family,0,&queue);
+  while(family<count&&(!(families[family].queueFlags&VK_QUEUE_COMPUTE_BIT)||families[family].queueCount<queues))++family;
+  need(family<count);
+  std::vector<float> priorities(queues,1.0f);VkDeviceQueueCreateInfo qi{VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO};
+  qi.queueFamilyIndex=family;qi.queueCount=queues;qi.pQueuePriorities=priorities.data();
+  VkDeviceCreateInfo di{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};di.queueCreateInfoCount=1;di.pQueueCreateInfos=&qi;vkcheck(vkCreateDevice(physical,&di,nullptr,&device),"device");computeQueues.resize(queues);for(unsigned i=0;i<queues;++i)vkGetDeviceQueue(device,family,i,&computeQueues[i]);queue=computeQueues.front();
   std::cout<<"device="<<props.deviceName<<" vendor="<<props.vendorID<<" device_id="<<props.deviceID<<" driver="<<props.driverVersion<<"\n";
  }
  ~Host(){if(device)vkDestroyDevice(device,nullptr);if(instance)vkDestroyInstance(instance,nullptr);}

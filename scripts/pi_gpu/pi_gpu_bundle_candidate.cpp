@@ -4,6 +4,7 @@
 #include "check_pi_gpu_literal_joins.cpp"
 #include "pi_gpu_resident.hpp"
 #include "pi_gpu_ntt_resident.hpp"
+#include "pi_gpu_ntt_groups.hpp"
 #include "pi_gpu_source_tree.hpp"
 #include "pi_gpu_forest_session.hpp"
 #include "../pi_p0_prefix_checkpoint.hpp"
@@ -95,7 +96,10 @@ int main(int argc,char** argv){try{
  unsigned digits=depths.front();
  const char* dir=std::getenv("PAPER9_GPU_SHADER_DIR");need(dir&&*dir);
  const char* index=std::getenv("PAPER9_GPU_DEVICE");need(index);
- Host h(gpuNumber(index,UINT32_MAX));
+ unsigned groups=1;
+ if(const char* raw=std::getenv("PAPER9_GPU_NTT_GROUPS"))groups=gpuNumber(raw,4);
+ need(groups>=1&&(ntt||groups==1));
+ Host h(gpuNumber(index,UINT32_MAX),groups);
  std::string prefix=std::string(dir)+"/";
  auto path=[&](const char* name){return prefix+name+".spv";};
  auto valuation=path("valuation_join_u32");size_t joins=0;
@@ -104,7 +108,9 @@ int main(int argc,char** argv){try{
   need(words>=1);U cap=4;while(cap<4*words)cap*=2;
   std::array<std::string,3> names{path("limb_ntt_reverse_u32"),path("limb_ntt_butterfly_u32"),path("limb_ntt_product_u32")};
   std::array<const char*,3> shaders{names[0].c_str(),names[1].c_str(),names[2].c_str()};
-  ResidentNTT gpu(h,cap,shaders);gpu.admission=admission;
+  // Keep the single-lane original path by default; opt-in queues use
+  // the same source recurrence and blocked product chart.
+  auto execute=[&](auto& gpu){gpu.admission=admission;
   const char* blockMode=std::getenv("PAPER9_GPU_BLOCKED_NTT");
   if(blockMode){need(std::string(blockMode)=="0"||std::string(blockMode)=="1");gpu.blocked=std::string(blockMode)=="1";}
   if(deviceCRT){
@@ -116,7 +122,14 @@ int main(int argc,char** argv){try{
   }
   if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3],admission,resume,resume?argv[4]:nullptr);
   else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap,admission);
-  std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" device_crt_products="<<gpu.deviceCRTProducts<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes<<"\n";
+  };
+  if(groups==1){
+   ResidentNTT gpu(h,cap,shaders);execute(gpu);
+   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" device_crt_products="<<gpu.deviceCRTProducts<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes<<" groups=1\n";
+  }else{
+   ResidentNTTGroups gpu(h,cap,shaders,groups);execute(gpu);
+   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.submissions()<<" device_crt_products="<<gpu.deviceCRTProducts()<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches()<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes()<<" groups="<<groups<<" group_waves="<<gpu.waves<<" active_groups="<<gpu.activeGroups<<"\n";
+  }
  }else{
   std::array<std::string,9> names{valuation,path("limb_partial_u32"),path("limb_reduce_u32"),path("limb_carry_init_u32"),path("limb_carry_scan_u32"),path("limb_carry_emit_u32"),path("limb_carry_block_u32"),path("limb_carry_offset_u32"),path("limb_refusal_u32")};
   std::array<const char*,9> shaders{};for(size_t i=0;i<names.size();++i)shaders[i]=names[i].c_str();

@@ -14,6 +14,7 @@ export PAPER9_GPU_SHADER_DIR="$work"
 export PAPER9_GPU_DEVICE="${2:-0}"
 export PAPER9_GPU_MAX_CUTOFF=2048
 export PAPER9_GPU_MAX_WORDS=4096
+# Independent GPU checkpoint campaign is explicit; ordinary campaign remains unchanged.
 shaders=(valuation_join_u32 limb_partial_u32 limb_reduce_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32 limb_refusal_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32)
 for shader in "${shaders[@]}"; do
  timeout 90s glslangValidator -V --target-env vulkan1.1 "$shader.comp" -o "$work/$shader.spv"
@@ -66,3 +67,8 @@ for mode in ("gpu_ntt_forest","gpu_schoolbook_forest","gpu_ntt_forest_replay","g
     assert sum(int(x["cache"]["upper_joins"]) for x in warm["occurrences"])>0
     print(f"GPU_FOREST_MATCH mode={mode} requests={len(depths)} cold_s={cold['produce_seconds']} warm_s={warm['produce_seconds']}",flush=True)
 PY
+
+if [[ ${PAPER9_GPU_CHECKPOINT_REFEREE:-0} == 1 ]]; then
+  # Each producer invocation has its own 90s bound in the bundle adapter.
+  python3 check_pi_gpu_forest_checkpoint.py "$work/gpu" "$work/gmp" "${root}.checkpoint-referee" --mode "${PAPER9_GPU_CHECKPOINT_MODE:-gpu_ntt_forest}"
+fi
