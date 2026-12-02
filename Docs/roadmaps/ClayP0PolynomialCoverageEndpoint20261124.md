@@ -1,4 +1,8 @@
 
+## Live Section95 — adaptive debt and conflict reuse (2026-12-02)
+
+[Actual adaptive continuation, RUP conflict reuse, aggregate admission and endpoint ledger](PNPSection95AdaptiveDebtConflictEndpoint20261202.md). 57/57 inhabited matched small signed sources; larger controls UNKNOWN. Conflict arm same resistant success counts, generally higher work. Aggregate-width sufficient amortized target, no universal gain theorem. All thirteen principal universal contracts OPEN.
+
 ## Live Section94 — signed endpoint return weld (2026-12-02)
 
 [Actual weighted first-difference sectors and uniform finite portfolio, complete Clay P0 ledger](PNPSection94WeightedSectorClayEndpoint20261202.md). Actual coefficient/translation contrast, label-specific omitted mass, original representative reopening. Universal progress, singleton coverage, MCSP time-derived hitting and unrestricted separation all open. See source and receipts; no kernel/CI or physical clock claim.

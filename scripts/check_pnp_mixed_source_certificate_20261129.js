@@ -626,10 +626,11 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--solve-unit-watched"||process.argv[2]==="--solve-unit-sparse"||process.argv[2]==="--verify-unit"||process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
+  if(process.argv[2]==="--solve-unit-learned"||process.argv[2]==="--solve-unit-watched"||process.argv[2]==="--solve-unit-sparse"||process.argv[2]==="--verify-unit"||process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
    const q=JSON.parse(require("fs").readFileSync(0,"utf8")),K=module.exports;
    if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
-   if(process.argv[2]==="--solve-unit-watched")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"watched")));
+   if(process.argv[2]==="--solve-unit-learned")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"learned")));
+   else if(process.argv[2]==="--solve-unit-watched")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"watched")));
    else if(process.argv[2]==="--solve-unit-sparse")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"sparse")));
    else if(process.argv[2]==="--verify-unit"){let B=new K.Work(q.cap);try{console.log(JSON.stringify({status:K.verifyUnit(q.n,q.F,q.receipt,B)?"VERIFIED":"REJECTED",work:q.cap-B.left}))}catch(e){if(!(e instanceof K.Refusal))throw e;console.log(JSON.stringify({status:"UNKNOWN",work:q.cap-B.left}))}}
    else if(process.argv[2]==="--solve")console.log(JSON.stringify(K.solve(q.n,q.F,q.cap,q.rows===undefined?null:q.rows)));
