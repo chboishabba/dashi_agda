@@ -488,8 +488,10 @@ int main(int argc,char** argv){
    require(std::filesystem::is_regular_file(std::filesystem::symlink_status(input)),"snapshot must be a regular file");
    auto bytes=std::filesystem::file_size(input);require(bytes<=SIZE_MAX,"snapshot length");
    std::ifstream in(input,std::ios::binary);require(bool(in),"snapshot open");
-   paper9_valuation::PrefixCheckpoint::restore(in,shared.arithmetic,static_cast<size_t>(bytes));
-   std::cout<<"CHECKPOINT_RESTORE cutoff="<<shared.arithmetic.lastN<<" bytes="<<bytes<<" elapsed_ms="<<elapsed(start)<<" authority=exact_replay\n"<<std::flush;
+   paper9_valuation::PrefixCheckpoint::RestoreStats stats;
+   paper9_valuation::PrefixCheckpoint::restore(in,shared.arithmetic,static_cast<size_t>(bytes),
+    paper9_valuation::PrefixCheckpoint::defaultReplayLimit,paper9_valuation::PrefixCheckpoint::ReplayMode::rootAndLedger,&stats);
+   std::cout<<"CHECKPOINT_RESTORE cutoff="<<shared.arithmetic.lastN<<" bytes="<<bytes<<" elapsed_ms="<<elapsed(start)<<" entries="<<stats.entries<<" fresh_joins="<<stats.freshJoins<<" reused_joins="<<stats.reusedJoins<<" authority=exact_replay\n"<<std::flush;
   }
   auto syncPath=[](const std::filesystem::path& p,int flags){
    int fd=::open(p.c_str(),flags|O_CLOEXEC);require(fd>=0,"checkpoint sync open");
@@ -504,7 +506,10 @@ int main(int argc,char** argv){
    if(resumeMode&&shared.arithmetic.last.value&&shared.arithmetic.lastN<=paper9_valuation::PrefixCheckpoint::defaultReplayLimit){
     auto start=Clock::now();auto tmp=stem.string()+".checkpoint.tmp",final=stem.string()+".checkpoint";
     {std::ofstream out(tmp,std::ios::binary|std::ios::trunc);require(bool(out),"checkpoint open");
-     paper9_valuation::PrefixCheckpoint::write(out,shared.arithmetic);out.close();require(bool(out),"checkpoint close");}
+     if(paper9_valuation::PrefixCheckpoint::canWrite(shared.arithmetic))
+      paper9_valuation::PrefixCheckpoint::write(out,shared.arithmetic);
+     else paper9_valuation::PrefixCheckpoint::writeLegacy(out,shared.arithmetic);
+     out.close();require(bool(out),"checkpoint close");}
     syncPath(tmp,O_RDONLY);require(!std::filesystem::exists(final),"checkpoint destination exists");
     std::filesystem::rename(tmp,final);syncPath(folder,O_RDONLY|O_DIRECTORY);
     std::cout<<"CHECKPOINT_SAVED index="<<i<<" cutoff="<<shared.arithmetic.lastN<<" bytes="<<std::filesystem::file_size(final)

@@ -4740,3 +4740,43 @@ Remaining whole P0:
    campaign, then select measured GMP/GPU crossover and retention policy.
    No CI, no user hardware or kernel execution in this cut; no speed
    or record claim.
+
+
+### COMP6y — durable all-retained forest with shared independent source replay (2 December)
+
+Entry 7b269f8743714f38a9f75ade8e41be579ec2bbb4. Existing whole-tree association/valuation conservation
+and frontier exactness are the semantic donors. P9FOREST2 serializes all
+retained aligned intervals (including those above current request after
+a decrease), the last root and actual association plans. P9FOREST1
+remains readable and is used if any retained interval exceeds the
+configured replay bound. No persisted factor ledger or hash is authority.
+
+Verification order is increasing span, then source address. For each
+interval independently reconstruct using original literal GMP leaves,
+original cross-GCD and signed merge, with fixed-address partition. Only
+previously checked interval values are reusable terminals; each stored
+triple is checked in full before entry admission, its prime ledger
+derived and materialized P/Q checked. Unretained temporary children
+released on unwind. Actual saved plan parsed and retained; fullTree
+referee separately replays its exact association and compares ledgers.
+For every restored interval fresh+reused joins = span-1; no universal
+unique-occurrence claim for gaps or unaligned histories. Aggregate
+retained payload, source/depth, entry count, canonical order, duplicate,
+trailing bytes and all-or-nothing staging enforced. RestoreStats reports
+fresh/reused logical joins and entry count; not elapsed-time savings.
+Transient memory, SPF and serialized overhead are not RSS accounting.
+
+Existing CPU native session now emits V2 within bound, retains V1 input
+compatibility and reports restore counts; fsync/rename and independent
+proof-bundle publication unchanged. Referee covers both policies,
+decreasing request, exact per-entry original GMP comparison, both
+replay modes, byte re-encoding, later requests and early/late corruption
+refusal. Source-written; full native, publication, hardware and kernel
+acceptance remain unpaid. No CI or speed claim.
+
+Next P0: GPU session snapshot wiring under explicit exhaustive/replay-only
+authority distinction; exact blocked NTT and scratch-disjoint concurrent
+groups; full radix-2/instruction correspondence; matched RX580 certified
+crossover and restoration cost. Shared replay eliminates duplicate
+retained intervals, not the need to establish every untrusted source
+arithmetic claim. No multiplication-free exact restore claim.
