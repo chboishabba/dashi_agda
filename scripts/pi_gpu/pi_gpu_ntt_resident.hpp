@@ -13,7 +13,8 @@ struct ResidentNTT {
  Pool gpu;
  U cap;
  GPUAdmission admission=GPUAdmission::exhaustive;
- bool deviceCRT=false;
+ bool deviceCRT=false,hierarchicalCarry=false;
+ size_t carryPrefixDispatches=0;
  size_t deviceCRTProducts=0;
  size_t products=0,transforms=0,dispatches=0,storageBytes=0,chunks=0;
  double atlasSetupMs=0,encodeMs=0,transferSubmitMs=0,crtMs=0;
@@ -29,8 +30,8 @@ struct ResidentNTT {
   gpu.buffer(Pool::Upload,size_t(4)*cap,true);gpu.buffer(Pool::Download,size_t(2)*cap,true);
   for(auto& b:gpu.b)storageBytes+=b.bytes;
   auto d=h.device;
-  VkDescriptorPoolSize ps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,32};
-  VkDescriptorPoolCreateInfo dp{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};dp.maxSets=12;dp.poolSizeCount=1;dp.pPoolSizes=&ps;
+  VkDescriptorPoolSize ps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,48};
+  VkDescriptorPoolCreateInfo dp{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};dp.maxSets=18;dp.poolSizeCount=1;dp.pPoolSizes=&ps;
   vkcheck(vkCreateDescriptorPool(d,&dp,nullptr,&gpu.pool),"NTT descriptor pool");
   gpu.pipeline(0,spv[0],{Pool::A},2);
   gpu.pipeline(1,spv[0],{Pool::Boperand},2);
@@ -61,6 +62,24 @@ struct ResidentNTT {
   storageBytes=0;for(auto& b:gpu.b)storageBytes+=b.bytes;
   deviceCRT=true;
  }
+ // Existing block scan and offset owners, recursively composed over
+ // a second block level. At maxN the super-summary fits one workgroup.
+ void enableHierarchicalCarry(const std::array<const char*,2>& spv){
+  need(deviceCRT&&!hierarchicalCarry);const auto& lim=gpu.h.props.limits;
+  U blocks=(cap/2+2+255)/256,supers=(blocks+255)/256;
+  need(supers<=256&&size_t(4)*supers<=cap&&lim.maxComputeWorkGroupSize[0]>=256&&lim.maxComputeWorkGroupInvocations>=256&&lim.maxComputeSharedMemorySize>=4096&&lim.maxComputeWorkGroupCount[0]>=blocks);
+  gpu.buffer(Pool::Summary,size_t(4)*blocks);gpu.buffer(Pool::Prefix,size_t(4)*blocks);
+  // After CRT consumes both residue lanes, Spare and Boperand are dead.
+  // Coeff is dead after carry-init and refusal reduction.
+  gpu.pipeline(12,spv[0],{Pool::Init,Pool::Local,Pool::Summary},1);
+  gpu.pipeline(13,spv[0],{Pool::Summary,Pool::Prefix,Pool::Spare},1);
+  gpu.pipeline(14,spv[0],{Pool::Spare,Pool::Boperand,Pool::Coeff},1);
+  gpu.pipeline(15,spv[1],{Pool::Prefix,Pool::Boperand,Pool::Summary},1);
+  gpu.pipeline(16,spv[1],{Pool::Local,Pool::Summary,Pool::Init},1);
+  gpu.pipeline(17,spv[1],{Pool::Local,Pool::Prefix,Pool::Init},1);
+  storageBytes=0;for(auto& b:gpu.b)storageBytes+=b.bytes;
+  hierarchicalCarry=true;
+ }
  void recordCRT(const paper9_ntt::Shape& s,size_t base,bool injectRefusal=false){
   using namespace paper9_ntt;
   U words=static_cast<U>(s.words),cols=words+2;
@@ -72,8 +91,23 @@ struct ResidentNTT {
   gpu.dispatch(6,{s.n/2},(s.n/2+63)/64);++dispatches;
   gpu.dispatch(7,{words},(cols+63)/64);++dispatches;
   bool local=false;
-  for(U stride=1;stride<cols;stride*=2){
-   gpu.dispatch(local?9:8,{cols,stride},(cols+63)/64);++dispatches;local=!local;
+  if(hierarchicalCarry){
+   U blocks=(cols+255)/256,supers=(blocks+255)/256;
+   auto prefix=[&](size_t idx,U count,U groups){gpu.dispatch(idx,{count},groups);++dispatches;++carryPrefixDispatches;};
+   prefix(12,cols,blocks);local=true;
+   if(blocks>1){
+    prefix(13,blocks,supers);
+    if(supers>1){
+     prefix(14,supers,1);
+     prefix(15,blocks,(blocks+63)/64);
+     prefix(16,cols,(cols+63)/64);
+    }else prefix(17,cols,(cols+63)/64);
+    local=false;
+   }
+  }else{
+   for(U stride=1;stride<cols;stride*=2){
+    gpu.dispatch(local?9:8,{cols,stride},(cols+63)/64);++dispatches;++carryPrefixDispatches;local=!local;
+   }
   }
   gpu.dispatch(local?11:10,{cols},(cols+63)/64);++dispatches;
   gpu.copy(Pool::Result,Pool::Download,0,base,words+3);

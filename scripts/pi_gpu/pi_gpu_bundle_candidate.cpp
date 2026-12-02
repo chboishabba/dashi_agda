@@ -73,10 +73,12 @@ int main(int argc,char** argv){try{
    std::array<std::string,5> crt{path("limb_ntt_crt_group_u32"),path("limb_refusal_u32"),path("limb_carry_init_u32"),path("limb_carry_scan_u32"),path("limb_carry_emit_u32")};
    std::array<const char*,5> shaderPaths{};for(size_t i=0;i<crt.size();++i)shaderPaths[i]=crt[i].c_str();
    gpu.enableDeviceCRT(shaderPaths);
+   auto block=path("limb_carry_block_u32"),offset=path("limb_carry_offset_u32");
+   gpu.enableHierarchicalCarry({block.c_str(),offset.c_str()});
   }
   if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3]);
   else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap,admission);
-  std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" device_crt_products="<<gpu.deviceCRTProducts<<" payload_bytes="<<gpu.storageBytes<<"\n";
+  std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" device_crt_products="<<gpu.deviceCRTProducts<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" payload_bytes="<<gpu.storageBytes<<"\n";
  }else{
   std::array<std::string,9> names{valuation,path("limb_partial_u32"),path("limb_reduce_u32"),path("limb_carry_init_u32"),path("limb_carry_scan_u32"),path("limb_carry_emit_u32"),path("limb_carry_block_u32"),path("limb_carry_offset_u32"),path("limb_refusal_u32")};
   std::array<const char*,9> shaders{};for(size_t i=0;i<names.size();++i)shaders[i]=names[i].c_str();
