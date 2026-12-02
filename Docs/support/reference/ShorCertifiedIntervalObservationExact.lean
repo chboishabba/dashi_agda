@@ -120,9 +120,9 @@ theorem gridLaw_exact (n : ℕ) (b : Cuts) (d : ℕ) [NeZero d] (out : Option �
 theorem gridWidth (d : ℕ) (hd : 0 < d) (k : Fin d) :
     (gridHi d k.val : ℝ) - (gridLo d k.val : ℝ) = 1/(d : ℝ) := by
   have hd' : (d : ℝ) ≠ 0 := by exact_mod_cast hd.ne'
-  push_cast [gridHi, gridLo]
-  field_simp
-  ring
+  unfold gridHi gridLo
+  push_cast
+  field_simp <;> ring
 
 -- Pointwise, the only possible refusal for a normalized input lies
 -- in a boundary strip of radius eps+1/d around one of its cuts.
@@ -219,7 +219,8 @@ theorem refusal_measure_bound (ws : List ℝ) (hw : ∀ w ∈ ws, 0 ≤ w)
       apply Finset.sum_le_sum
       intro i _
       have hle : uniformUnit (strip i) ≤ volume (strip i) :=
-        Measure.restrict_le_self _
+        Measure.le_iff'.1 (show uniformUnit ≤ (volume : Measure ℝ) from
+          Measure.restrict_le_self) (strip i)
       exact hle.trans (by
         rw [strip, Real.volume_Icc]
         congr 1
