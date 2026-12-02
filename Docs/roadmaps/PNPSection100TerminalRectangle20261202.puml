@@ -1,0 +1,22 @@
+@startuml
+title Section 100 - actual source and consumer
+rectangle "Original source and fixed clock" as S
+rectangle "Incremental defect repair" as R
+rectangle "Signed sector witness recovery" as W
+rectangle "Verified original SAT witness" as A
+rectangle "Actual rejecting tape trace" as T
+rectangle "Backward product-domain constraints" as C
+rectangle "Forward independent replay" as V
+rectangle "Sparse or constant rejection word" as H
+rectangle "Ordered bounded pin neighbourhood" as B
+S --> R
+S --> W
+R --> A : verify
+W --> A : verify
+S --> B
+B --> A : verified child projects
+S --> T
+T --> C
+C --> V
+V --> H
+@enduml

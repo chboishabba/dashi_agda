@@ -1,4 +1,8 @@
 
+## Live Section100 — actual hybrid recovery, terminal rectangles and robust pin-ball failure
+
+[Section100 mathematical proof and endpoint ledger](PNPSection100TerminalRectanglesRobustGain20261202.md). All four old signed resistant controls recovered; zero-pin rejection certificates on dummy sweeps; ordered bounded pin-neighbourhood acceleration and robust higher-clock miss implication. Universal four contracts remain OPEN.
+
 ## Live Section99 — four endpoint steelman and reverse solve
 
 [Section99 substantive cut and exact remaining targets](PNPSection99OptimalCutsCanonicalGain20261202.md). Actual hybrid recovers previous n12/n20 refusals; n32/n48 remain. Exact simultaneous minimum moving cuts, schedule-family hitting and dummy-sweep barrier. Canonical clock-family tail gains and one dominating universal search narrow S1/R1; universal contracts remain OPEN.
