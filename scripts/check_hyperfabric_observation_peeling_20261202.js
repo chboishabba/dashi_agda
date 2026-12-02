@@ -1,6 +1,6 @@
 // Observation-relative robust predecessor peeling; classical fixed-point prior art.
 // V8 diagnostic, logical bit vectors; not physical heap or universal space proof.
-function campaign(){
+function campaign(apiOnly){
 "use strict";
 const assert=(x,m)=>{if(!x)throw Error(m)};
 const bits=n=>Math.max(1,Math.ceil(Math.log2(n)));
@@ -91,6 +91,7 @@ function acquire(m,cap=1e8,maxK=Infinity){
  return {status:"UNKNOWN",reason:"family-exhausted",work,trials,refusedKeys,largestRegisters};
 }
 function parityCount(x){let n=0;let z=BigInt(x);while(z){z&=z-1n;n++;}return n;}
+if(apiOnly)return {peel,tape,obs,acquire,discoverNormal,ref,parityCount};
 let graphChecks=0,identityCases=0,admittedCoarse=0,refusedCoarse=0,negativeControls=0;
 for(let N=1;N<=3;N++)for(let e=0;e<2**(N*N);e++)for(let t=0;t<2**N;t++){
  const g={N,B:N,goal:x=>!!(t&(1<<x)),next:(x,j)=>e&(1<<(x*N+j))?j:-1};
@@ -164,4 +165,5 @@ for(const L of [4,6,8])for(const kind of ["left-bit","left-pair"]){
 const short=discoverNormal(tape(4,"left-pair"),1);assert(short.status==="UNKNOWN"&&short.reason==="budget","normal cap");negativeControls++;
 return {identityCases,admittedCoarse,refusedCoarse,graphChecks,tapeChecks,negativeControls,cases,familyRefusal:bad,budgetRefusal:low,refinementChecks,refinements,refinementBudgetRefusal:short};
 }
-console.log(JSON.stringify(campaign(),null,2));
+if(typeof module!=="undefined")module.exports={campaign,api:()=>campaign(true)};
+if(typeof require!=="undefined"&&require.main===module)console.log(JSON.stringify(campaign(),null,2));
