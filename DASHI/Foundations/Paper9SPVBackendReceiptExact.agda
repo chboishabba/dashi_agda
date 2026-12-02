@@ -9,6 +9,7 @@ import Data.Integer.Properties as IP
 import DASHI.Foundations.Paper9SPVNTTConvolutionCarryExact as N
 import DASHI.Foundations.Paper9SPVNTTConcreteCRTExact as CRT
 import DASHI.Foundations.Paper9SPVNTTCRTExact as P
+import DASHI.Foundations.Paper9SPVNTTPrimeLanesExact as Lanes
 import DASHI.Foundations.Paper9SPVNTTGroupedCarryExact as G
 import DASHI.Foundations.Paper9SPVCarryPrefixExact as C
 import DASHI.Foundations.Paper9SPVHierarchicalReadoutExact as H
@@ -44,6 +45,41 @@ record Readback (x y : Input) (n : Nat) : Set where
         residue1 : ∀ t → t < n →
           N.coefficient (size x) (size y) (digits x) (digits y) t % P.p1 ≡ lane1 t
 open Readback public
+
+-- Concrete spectral readback constructor. The flat-stage/Montgomery
+-- correspondence supplies actual inverse-product coordinates.
+module R0 = Lanes.Lane0.R
+module R1 = Lanes.Lane1.R
+module N0 = N.Lane 998244351 Lanes.Lane0.prime
+module N1 = N.Lane 1004535807 Lanes.Lane1.prime
+
+spectralReadback : ∀ (x y : Input) b
+  (s0 : R0.Stage b) (s1 : R1.Stage b)
+  (v0 : Nat → R0.Residue) (v1 : Nat → R1.Residue) →
+  size x + size y ≤ suc (R0.NTT.D b) →
+  ((size x * (65535 * 65535) < P.p0 * P.p1) ⊎
+   (size y * (65535 * 65535) < P.p0 * P.p1)) →
+  (∀ t → t < R0.NTT.D b → v0 t ≡
+    R0.NTT.inverseProduct (R0.NTT.D b) (size x) (size y)
+      (R0.normalizer s0) (R0.root s0) (R0.inverse s0)
+      (λ i → R0.decode (digits x i)) (λ j → R0.decode (digits y j)) t) →
+  (∀ t → t < R1.NTT.D b → v1 t ≡
+    R1.NTT.inverseProduct (R1.NTT.D b) (size x) (size y)
+      (R1.normalizer s1) (R1.root s1) (R1.inverse s1)
+      (λ i → R1.decode (digits x i)) (λ j → R1.decode (digits y j)) t) →
+  Readback x y (R0.NTT.D b)
+spectralReadback x y b s0 s1 v0 v1 shape overlap e0 e1 = record
+  { lane0 = λ t → R0.raw (v0 t)
+  ; lane1 = λ t → R1.raw (v1 t)
+  ; padded = λ i j ib jb → R0.NTT.paddedSupport (size x) (size y) (R0.NTT.D b) i j shape ib jb
+  ; overlapBound = overlap
+  ; canonical0 = λ t _ → R0.bounded (v0 t)
+  ; canonical1 = λ t _ → R1.bounded (v1 t)
+  ; residue0 = λ t tb → sym (cong R0.raw
+      (trans (e0 t tb) (N0.coefficientReadout b s0 (size x) (size y) (digits x) (digits y) t tb shape)))
+  ; residue1 = λ t tb → sym (cong R1.raw
+      (trans (e1 t tb) (N1.coefficientReadout b s1 (size x) (size y) (digits x) (digits y) t tb shape)))
+  }
 
 coefficientExact : ∀ {x y n} (r : Readback x y n) t → t < n →
   CRT.lift (lane0 r t) (lane1 r t) ≡ N.coefficient (size x) (size y) (digits x) (digits y) t

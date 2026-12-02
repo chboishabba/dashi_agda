@@ -5207,3 +5207,17 @@ acceptance still unpaid. All new Agda is source-written, no kernel run.
 The next cut must prioritize compiling the complete proof dependency
 chain and full native integration, not further speculative abstraction.
 No CI.
+
+### COMP6ao — spectral readback constructor and local proof gate
+
+Concrete spectralReadback derives the two natural residue congruences
+from both prime-lane inverse-product readouts, actual shape and bounded
+coefficient theorem; these feed Backend.productExact rather than being
+assumed a second time. The readout equations remain physical premises.
+Added scripts/run_paper9_backend_kernel.sh: local, ordered 16 roots,
+--safe, per-module 90s default, persistent status/logs, elapsed and
+rough ETA, fail closed on first kernel failure. No stale acceptance
+skip, no CI. Agda absent in current environment; runner source written,
+not executed with a kernel. Full native integration and physical proof
+still unpaid. Prioritize actual acceptance and correction of source
+failures over new abstract constructors.

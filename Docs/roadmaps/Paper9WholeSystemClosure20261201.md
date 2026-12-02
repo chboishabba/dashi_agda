@@ -451,3 +451,7 @@ COMP6an composes three-word scatter, carry, bounded CRT, fixed-width signed prod
 ### P0 — retry closure and endpoint campaign identity
 
 Local exact schedule referee check_pi_p0_factorized_retry.cpp blob 7485b228dab632f2faf9784b5de16ea3ab083bc3 compiled -O3 -std=c++17 -Wall -Wextra -Werror with actual affine repair owner 2fff5404c755a4f8c464b93d53de4a09cdafb0a2 and exact factorized/peeled endpoint test. Initial test harness timed out due to unsigned test-guard underflow at d=0; corrected saturating subtraction and explicit cutoff cap. Final bounded campaign 48/48, 24 root-only repairs, 15 series extensions, 24 basis reuses, identical output/final n/bits/attempts and repair categories. Square-slack repair count zero, so that positive subtype is not covered. This is an isolated schedule referee, not the full production wrapper. Both CPU and GPU matched campaigns bind producer endpoint policy and header into checkpoint fingerprints. Added Paper9ProducerFactorizedEndpointExact source-written quotient-gap identity and adjacent transports, reusing existing SharedResidual. Concrete GMP/positive-scale refinement and proof kernel remain unexecuted. Original full-wrapper comparison and physical RX580 gates pending. No CI.
+
+### P0 — concrete spectral readback and proof gate
+
+COMP6ao binds both actual spectral inverse-product readouts into the composed residue receipt and adds the ordered local 16-root kernel gate. The physical readout equations and actual kernel/native/device acceptance remain outstanding.
