@@ -162,5 +162,56 @@ theorem realized_map (gs : List (Gate Q)) (f : Table Q W → Table Q W)
 #print axioms inverse
 #print axioms trace_exact
 #print axioms realized_map
+
+
+-- Model-specific lower bound from the actual execution footprint.
+-- An untouched row retains ALL its original target coordinates.
+def footprint (gs : List (Gate Q)) : Finset (Fin Q) :=
+  gs.foldr (fun g s => insert g.i (insert g.j s)) ∅
+
+theorem untouched (gs : List (Gate Q)) (T : Table Q W)
+    (i : Fin Q) (hi : i ∉ footprint gs) (k : Fin W) :
+    run gs T i k = T i k := by
+  induction gs generalizing T with
+  | nil => rfl
+  | cons g gs ih =>
+    have hh : i ≠ g.i ∧ i ≠ g.j ∧ i ∉ footprint gs := by
+      simpa [footprint, not_or] using hi
+    rw [run, ih (act g T) hh.2.2]
+    simp [act, hh.1, hh.2.1]
+
+theorem footprint_bound (gs : List (Gate Q)) :
+    (footprint gs).card ≤ 2 * gs.length := by
+  induction gs with
+  | nil => simp [footprint]
+  | cons g gs ih =>
+    change (insert g.i (insert g.j (footprint gs))).card ≤ 2 * (gs.length+1)
+    have h₁ := Finset.card_insert_le g.i (insert g.j (footprint gs))
+    have h₂ := Finset.card_insert_le g.j (footprint gs)
+    omega
+
+theorem all_rows_change_bound (gs : List (Gate Q)) (T : Table Q W)
+    (h : ∀ i, ∃ k, run gs T i k ≠ T i k) :
+    Q ≤ 2 * gs.length := by
+  have hall : footprint gs = Finset.univ := by
+    ext i
+    simp only [Finset.mem_univ, iff_true]
+    by_contra hi
+    obtain ⟨k, hk⟩ := h i
+    exact hk (untouched gs T i hi k)
+  simpa [hall] using footprint_bound gs
+
+-- The already defined evaluator has equal observable outputs, not
+-- merely a related resource-count field. The law transfers only for
+-- the SAME observer on the SAME state.
+theorem trace_observation {Outcome : Type*} (observe : Table Q W → Outcome)
+    (gs : List (Gate Q)) (T : Table Q W) :
+    observe (classicalRun gs T).1 = observe (run gs T) :=
+  congrArg observe (trace_exact gs T)
+
+#print axioms untouched
+#print axioms all_rows_change_bound
+#print axioms trace_observation
+
 end
 end DASHI.ShorTwoLevelResourceExact
