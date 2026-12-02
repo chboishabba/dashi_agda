@@ -105,7 +105,7 @@
       "lane": "D_active_stress_TOV",
       "branch": "TOV_bare_or_repaired_distinct",
       "existing": "nonlinear constraints + ADM + moving trace; W13.2 executed original bare/repaired radial short finite path and moving exterior comparator",
-      "missing_coarse_weld": "Verify global exact Cauchy/domain, time-time Israel and full physical matching; nonspherical physical mode independent.",
+      "missing_coarse_weld": "W13.3 full finite moving trace source written, execute and inspect; global exact Cauchy/domain, full physical matching and nonspherical mode remain.",
       "receiver": "exterior mass/tide/clock",
       "terminal_unpaid": [
         "second-order bulk Einstein Cauchy source and solution",
@@ -256,6 +256,13 @@
     ],
     "status": "LOCAL_ORIGINAL_SHORT_COMPARATORS_PASS",
     "scope": "radial finite source-to-exterior comparator; F8 bulk source samples only",
+    "physical_paid": false
+  },
+  "original_full_moving_trace": {
+    "checker": "scripts/check_tov_original_full_moving_trace.py",
+    "blob": "4d404e0879cbc14018ecb68915919c635c592cf2",
+    "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+    "scope": "Original W13.2 radial stage to both moving extrinsic eigenvalues and signed time-jet residual; not physical shell or exact matching",
     "physical_paid": false
   }
 }
