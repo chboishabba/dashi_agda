@@ -111,16 +111,33 @@ record Backend (x y : Input) (n : Nat) : Set where
   field residues : Readback x y n
         triplets : List (H.Triple d)
         emitted : List Nat
-        grouped : H.groups triplets ≡ G.group 65536 (coefficients residues)
+        -- recordCRT scans only words = lhs.size + rhs.size; the
+        -- status reduction still examines every padded NTT group.
+        activeWidth : W.length (H.groups triplets) ≡ W.length (words x) + W.length (words y)
+        padding : List Nat
+        discardedZero : W.AllZero padding
+        grouped : C.append (H.groups triplets) padding ≡ G.group 65536 (coefficients residues)
         scanReadback : emitted ≡ H.emit (H.columns triplets) H.zeroCarry
 open Backend public
+
+valueAppendZeros : ∀ xs ys → W.AllZero ys →
+  C.value d (C.append xs ys) ≡ C.value d xs
+valueAppendZeros [] ys zs = sym (W.truncateExact d zero ys zs)
+valueAppendZeros (x ∷ xs) ys zs =
+  cong (λ v → x + suc d * v) (valueAppendZeros xs ys zs)
+
+activeGroupedValue : ∀ {x y n} (r : Backend x y n) →
+  C.value d (H.groups (triplets r)) ≡ C.value d (G.group 65536 (coefficients (residues r)))
+activeGroupedValue r =
+  trans (sym (valueAppendZeros (H.groups (triplets r)) (padding r) (discardedZero r)))
+    (cong (C.value d) (grouped r))
 
 productExact : ∀ {x y n} (r : Backend x y n) →
   C.value d (emitted r) ≡ C.value d (words x) * C.value d (words y)
 productExact {x} {y} {n} r =
   trans (cong (C.value d) (scanReadback r))
     (trans (H.completeValue (triplets r))
-      (trans (cong (C.value d) (grouped r))
+      (trans (activeGroupedValue r)
         (trans (cong (λ v → C.value d (G.group 65536 v))
           (tabulateCong n _ _ (coefficientExact (residues r))))
           (trans (sym (G.grouped32 (N.tabulate n (N.coefficient (size x) (size y) (digits x) (digits y)))))

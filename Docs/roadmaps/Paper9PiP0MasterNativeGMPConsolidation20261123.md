@@ -5240,3 +5240,26 @@ bundle integration, no --reference/producer fixture campaign, no device
 or kernel acceptance. Receipt Docs/support/reference/Paper9NativeReplayIntegration20261202.json.
 No CI. Next: complete producer/receipt format integration and actual
 kernel check; do not promote the backend receipt on the basis of this run.
+
+### COMP6ap — acceptance-first producer endpoints and actual host width
+
+Recovered existing full native replay receipt Paper9NativeReplayIntegration20261202
+(commit 1aaf1f95b3c965e824fca9a5b96fbc051911e99c); no unchanged verifier rerun. Executed exact-blob standalone
+producer endpoint and retry fixtures: 12144 algebra cases (3799 admitted,
+8345 correctly held), seven literal source depths through 1M digits, 48
+matched repair schedules, 24 root-only repairs and 15 series repairs,
+retained basis reused 24 times. Median endpoint phase at 1M: direct
+.199701s, factorized .0932553s, peeled .116887s. Not full producer throughput.
+
+Actual recordCRT scans words+2 columns, not n/2+2. Backend receipt now
+models active group width plus explicit zero padding, with valueAppendZeros
+and activeGroupedValue preserving the exact product. Native scalar referee
+uses actual host width and literal refusal reduction across all padded
+groups: 120 GMP products, 217104 stage coordinates, 6216 coefficient slots,
+2519 carry columns, 829 discarded zero groups, 480 refusal controls
+(bits 1/2/4/8). Initial new referee failed due to invocation index overwritten
+by status dispatch; fixed in test harness, then all passed. No production
+shader change. Receipt Docs/support/reference/Paper9ProducerHostWidthAcceptance20261202.json.
+Full producer/bundle integration and Agda kernel still pending: compiler
+unavailable and full native source dependency graph not materialized locally.
+No CI. Physical memory correspondence unpaid.

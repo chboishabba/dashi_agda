@@ -9,7 +9,7 @@ import tempfile
 SHADERS = ('limb_ntt_reverse_u32', 'limb_ntt_butterfly_u32',
            'limb_ntt_product_u32', 'limb_ntt_crt_group_u32',
            'limb_carry_init_u32', 'limb_carry_scan_u32',
-           'limb_carry_emit_u32', 'limb_carry_offset_u32')
+           'limb_carry_emit_u32', 'limb_carry_offset_u32', 'limb_refusal_u32')
 
 def translate(path):
     # Fail closed on unsupported declarations. Only these scalar kernels
@@ -22,6 +22,7 @@ def translate(path):
     assert count == 1
     text = re.sub(r'layout\(std430,set=0,binding=\d+\)\s+(?:readonly |writeonly )?buffer \w+\s*\{\s*(uint|uvec[24]) (\w+)\[\];\s*\};',
                   r'std::vector<\1> \2;', text)
+    text = re.sub(r'layout\(std430,set=0,binding=1\) buffer Status \{ uint refusal; \};', 'uint refusal;', text)
     text, count = re.subn(r'layout\(push_constant\) uniform PC\s*\{([^{}]*)\}\s*pc;', r'struct PC {\1} pc;', text)
     assert count == 1
     text, count = re.subn(r'void main\(\)', 'void invoke()', text)

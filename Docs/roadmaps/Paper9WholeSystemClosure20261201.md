@@ -459,3 +459,7 @@ COMP6ao binds both actual spectral inverse-product readouts into the composed re
 ### P0 — complete native independent verifier acceptance
 
 COMP6ap compiles and executes the actual native replay translation unit, repairs negative-zero grammar, and accepts literal/cut/factorized/session campaigns with exact source hashes. Full producer and bundle, kernel and GPU acceptance remain unpaid.
+
+### P0 — acceptance-first host-width correction
+
+COMP6ap records executed exact-blob producer endpoint/retry tests and corrects the backend active group/padding receipt to match recordCRT. Literal scalar host-width/refusal tests passed; full producer/bundle, kernel and physical acceptance remain pending.

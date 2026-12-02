@@ -15,6 +15,7 @@ struct uvec2 {uint x,y;explicit uvec2(uint a):x(a),y(a){} uvec2(uint a,uint b):x
 struct uvec4 {uint x=0,y=0,z=0,w=0;uvec4()=default;uvec4(uint a,uint b,uint c,uint d):x(a),y(b),z(c),w(d){} uint operator[](uint i)const{need(i<4);return i==0?x:i==1?y:i==2?z:w;}};
 struct {uint x;} gl_GlobalInvocationID;
 static uint uaddCarry(uint a,uint b,uint& c){uint64_t s=uint64_t(a)+b;c=uint(s>>32);return uint(s);}
+static uint atomicOr(uint& a,uint b){uint prior=a;a|=b;return prior;}
 static void umulExtended(uint a,uint b,uint& hi,uint& lo){uint64_t v=uint64_t(a)*b;hi=uint(v>>32);lo=uint(v);}
 static uint bitfieldReverse(uint a){uint b=0;for(uint i=0;i<32;++i){b=(b<<1)|(a&1);a>>=1;}return b;}
 #include "literal_shaders.hpp"
@@ -54,7 +55,8 @@ static W lane(const W& a,const W& b,uint n,uint p){
 }
 static Z value(const W& v){Z x=0;for(auto i=v.rbegin();i!=v.rend();++i){x<<=32;x+=*i;}return x;}
 static Z value3(uvec4 v){Z x=v.z;x<<=32;x+=v.y;x<<=32;x+=v.x;return x;}
-static size_t coeffs=0,carryColumns=0;
+static size_t coeffs=0,carryColumns=0,paddedGroups=0,refusals=0;
+static uint status(const std::vector<uvec4>& coeff){namespace R=limb_refusal_u32;R::coefficients=coeff;R::refusal=0;R::pc={uint(coeff.size())};dispatch(R::pc.n,R::invoke);return R::refusal;}
 static void product(const W& a,const W& b){
  uint words=uint(a.size()+b.size()),count=2*words-1,n=1;while(n<count)n*=2;
  namespace C=limb_ntt_crt_group_u32;
@@ -65,14 +67,25 @@ static void product(const W& a,const W& b){
  std::vector<uint64_t> expect(n);for(size_t i=0;i<2*a.size();++i)for(size_t j=0;j<2*b.size();++j)expect[i+j]+=uint64_t((a[i/2]>>(16*(i%2)))&65535)*((b[j/2]>>(16*(j%2)))&65535);
  for(uint i=0;i<n/2;++i){Z z=expect[2*i];z+=Z(expect[2*i+1])<<16;need(!C::coefficient[i].w&&value3(C::coefficient[i])==z);coeffs+=2;}
  namespace I=limb_carry_init_u32;namespace S=limb_carry_scan_u32;namespace E=limb_carry_emit_u32;
- I::coefficient=C::coefficient;I::pc={n/2};uint cols=n/2+2;I::transition.assign(cols,{});dispatch(cols,I::invoke);
+ need(words<=n/2&&status(C::coefficient)==0);
+ for(uint i=words;i<n/2;++i){need(value3(C::coefficient[i])==0);++paddedGroups;}
+ // The production host carries only active product-width groups, but
+ // refusal reduction still covers every NTT slot, including padding.
+ I::coefficient=C::coefficient;I::pc={words};uint cols=words+2;I::transition.assign(cols,{});dispatch(cols,I::invoke);
  S::old=I::transition;S::next.assign(cols,{});
  for(uint stride=1;stride<cols;stride*=2){S::pc={cols,stride};dispatch(cols,S::invoke);S::old.swap(S::next);}
  E::scanned=S::old;E::pc={cols};E::words.assign(cols+1,0);dispatch(cols,E::invoke);
- uint c=0;for(uint i=0;i<cols;++i){uint64_t sum=c;if(i<n/2)sum+=C::coefficient[i].x;if(i&&i-1<n/2)sum+=C::coefficient[i-1].y;if(i>=2&&i-2<n/2)sum+=C::coefficient[i-2].z;need(E::words[i]==uint(sum));c=uint(sum>>32);need(S::old[i].y==c);++carryColumns;}
+ uint c=0;for(uint i=0;i<cols;++i){uint64_t sum=c;if(i<words)sum+=C::coefficient[i].x;if(i&&i-1<words)sum+=C::coefficient[i-1].y;if(i>=2&&i-2<words)sum+=C::coefficient[i-2].z;need(E::words[i]==uint(sum));c=uint(sum>>32);need(S::old[i].y==c);++carryColumns;}
  need(!c&&!E::words.back());for(uint i=words;i<E::words.size();++i)need(!E::words[i]);need(value(E::words)==value(a)*value(b));
- // Refusal bits on a single corrupted input (restore original afterward).
- uint save=C::x[0];C::x[0]=p0;gl_GlobalInvocationID.x=0;C::invoke();need(C::coefficient[0].w&1);C::x[0]=save;
+ // All three literal coefficient controls and injected host refusal.
+ auto corrupt=[&](uint k,uint a,uint b,uint flag){
+  uint oldA=C::x[k],oldB=C::y[k];C::x[k]=a;C::y[k]=b;
+  gl_GlobalInvocationID.x=k/2;C::invoke();need(status(C::coefficient)==flag);++refusals;
+  C::x[k]=oldA;C::y[k]=oldB;gl_GlobalInvocationID.x=k/2;C::invoke();need(status(C::coefficient)==0);
+ };
+ corrupt(0,p0,0,1);corrupt(count,1,1,2);
+ corrupt(0,uint((bound+1)%p0),uint((bound+1)%p1),4);
+ C::coefficient.back().w=8;need(status(C::coefficient)==8);++refusals;
 }
 int main(){std::mt19937 rng(369);for(uint t=0;t<120;++t){W a(1+rng()%17),b(1+rng()%19);for(auto& x:a)x=t%3==0?UINT32_MAX:t%3==1?0:rng();for(auto& x:b)x=t%3==0?UINT32_MAX:t%3==1?0:rng();product(a,b);}
- std::cout<<"P9_LITERAL_SHADER_PASS products=120 stage_coordinates="<<coordinates<<" coefficient_slots="<<coeffs<<" carry_columns="<<carryColumns<<" refusals=120\n";}
+ std::cout<<"P9_LITERAL_SHADER_PASS products=120 stage_coordinates="<<coordinates<<" coefficient_slots="<<coeffs<<" carry_columns="<<carryColumns<<" padded_groups="<<paddedGroups<<" refusals="<<refusals<<"\n";}
