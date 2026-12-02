@@ -11,3 +11,7 @@ Y3: actual two-mark connected expansion with uniform absolute rooted shell/entro
 Y4: interacting original cylinder limit; OS regularity, locality, positivity and nontriviality; same physical H/vacuum/form and resolvent, compact simple group scope. PinnedPhysicalMassGap/PinnedLocalQFTConstruction remain uninhabited by these finite identities. Conditional producer is not an inhabitant. Rational Gram direct route requires separate same-object comparison.
 
 Native source-written only. Verify all dependent modules locally, no CI, no new postulates, no endpoint promotion.
+
+## Continuation: exact positional bridge (2026-12-02)
+
+Source commit 5ea91323c0679877f08714aee7da719598d279d3 extends the actual W1 source owner: flatIsTarget, sortedIsTarget, sortedEqualsChart and physical split/join at positions. No replacement of original carrier or discarded spectator. This is the missing finite coordinate correspondence before nonlinear physical-source transport. Independent finite controls on rollup commit de35d038494aaa4cfab73f67caf195ab40245b05 cover 145,600 bond positions and 9,100 axial pairs, coarse sides 1..6; not Agda proof acceptance. Native kernel not available. Need validate actual declaration dependencies, dependent casts and all consumers. Y2: existing literal nonlinear Q, retained defect Q W^{-1}, source-constrained measure/Jacobian and Eq 1.71; Y3: uniform physical connected shell and exceptional-sector bounds; Y4: original interacting continuum, same-H, nontriviality and compact-simple scope remain.
