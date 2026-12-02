@@ -371,3 +371,7 @@ COMP6ac supplies finite-sum exchange/product expansion, geometric orthogonality,
 ### P0 — dyadic character separation and padded convolution
 
 The spectral owner now derives primitive-root separation from full/half powers and the actual finite support indicator, rather than requiring a character-resolution authority. Concrete modular field/shape and machine refinement pending kernel and execution.
+
+### P0 — concrete prime lanes and endpoint arithmetic reduction
+
+COMP6ad adds 42 source-written Lean modular stage certificates, exact padded support, Montgomery low-zero/address charts, and nonduplicative native sqrt/order/corner arithmetic with original audit checks. No kernel or full native/GPU acceptance yet; concrete stage/word/decoder correspondence remains.

@@ -210,7 +210,7 @@ module Algebra (A : Set) (z e : A) (add mul : A → A → A)
           trans (sumSwap n l (λ k j → term norm w v f g t k i j))
             (sumCong l _ _ (λ j →
               trans (sumCong n _ _ (λ k → factorAt norm w v f g t k i j))
-                (sym (sumScaleRight n (mul (f i) (g j)) _))))))))
+                (sym (sumScaleRight n (mul (f i) (g j)) _)))))))
 
   -- Once the concrete pair-root diagonal/off-diagonal witness is paid,
   -- this is the exact coefficient (linear if padding prevents aliasing).
@@ -361,11 +361,13 @@ module Algebra (A : Set) (z e : A) (add mul : A → A → A)
   ... | below k eq = below k (cong suc eq)
   ... | above k eq = above k (cong suc eq)
 
+  gapIndicator : ∀ {a b} → Gap a b → A
+  gapIndicator (equal _) = e
+  gapIndicator (below _ _) = z
+  gapIndicator (above _ _) = z
+
   indicator : Nat → Nat → A
-  indicator a b with compareGap a b
-  ... | equal _ = e
-  ... | below _ _ = z
-  ... | above _ _ = z
+  indicator a b = gapIndicator (compareGap a b)
 
   gapLess : ∀ a b k n → b ≡ a + suc k → b < n → suc k < n
   gapLess a b k n eq bound =
@@ -411,6 +413,25 @@ module Algebra (A : Set) (z e : A) (add mul : A → A → A)
   linearConvolution b m l norm w v f g t order inv normal tb padded =
     convolutionFromKernel (D b) m l norm w v f g t (λ i j → indicator (i + j) t)
       (λ i j ib jb → dyadicKernel b norm w v t i j order inv normal tb (padded i j ib jb))
+
+  -- Shape admission m+l-1≤N gives actual no-alias, not a circular
+  -- convolution assumption. This uses both literal operand lengths.
+  paddedSupport : ∀ m l n i j →
+    m + l ≤ suc n → i < m → j < l → i + j < n
+  paddedSupport m l n i j shape ib jb with
+    subst (_≤ suc n) (cong suc (+-suc i j))
+      (≤-trans (+-mono-≤ ib jb) shape)
+  ... | s≤s bound = bound
+
+  shapeConvolution : ∀ b m l norm w v f g t →
+    Order b w → mul w v ≡ e →
+    mul norm (sum (D b) (λ _ → e)) ≡ e →
+    t < D b → m + l ≤ suc (D b) →
+    inverseProduct (D b) m l norm w v f g t ≡
+    sum m (λ i → sum l (λ j → mul (indicator (i + j) t) (mul (f i) (g j))))
+  shapeConvolution b m l norm w v f g t order inv normal tb shape =
+    linearConvolution b m l norm w v f g t order inv normal tb
+      (λ i j ib jb → paddedSupport m l (D b) i j shape ib jb)
 
   -- Radix-2 even/odd polynomial split. This is the mathematical owner
   -- behind each DIT layer after bit reversal, independent of memory.

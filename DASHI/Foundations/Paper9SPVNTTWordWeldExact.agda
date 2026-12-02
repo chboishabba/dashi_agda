@@ -3,12 +3,13 @@ module DASHI.Foundations.Paper9SPVNTTWordWeldExact where
 -- Reuse the original radix Euclidean and CRT owners. These equations
 -- interpret the exact word cuts, not an arbitrary machine instruction.
 open import DASHI.Core.Prelude
-open import Data.Nat.DivMod using (_%_; [m+kn]%n≡m%n)
+open import Data.Nat.DivMod using (_%_; [m+kn]%n≡m%n; m*n%n≡0)
 open import Data.Nat.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
 import DASHI.Foundations.Paper9SPVIntegerFibreExact as W
 import DASHI.Foundations.Paper9SPVCarryPrefixExact as C
 import DASHI.Foundations.Paper9SPVNTTBlockedExact as B
+import DASHI.Foundations.BishopPiDecimalSourceCarryExact as E
 
 -- The two extended products plus the low-word carry determine the
 -- unreduced Montgomery quotient. lo+qlo = R*c is the actual low-zero cut.
@@ -25,6 +26,44 @@ montgomeryLift R xy qp lo hi qlo qhi c e₀ e₁ e₂ =
         (solve 4 (λ r h q c →
           r :* c :+ r :* (h :+ q) := r :* (h :+ q :+ c))
           refl R hi qhi c)))
+
+-- Derive the actual low-zero cut from the inverse word and two
+-- ordinary extended-product decompositions. R=suc r is positive.
+montgomeryLowZero : (r p ni lo q qlo a b k : Nat) →
+  ni * p + 1 ≡ k * suc r →
+  lo * ni ≡ q + a * suc r →
+  q * p ≡ qlo + b * suc r →
+  (lo + qlo) % suc r ≡ zero
+montgomeryLowZero r p ni lo q qlo a b k inv e₀ e₁ =
+  trans (sym ([m+kn]%n≡m%n (lo + qlo) (a * p + b) (suc r)))
+    (trans (cong (_% suc r) combined) (m*n%n≡0 (lo * k) (suc r)))
+  where
+  combined : lo + qlo + (a * p + b) * suc r ≡ (lo * k) * suc r
+  combined =
+    trans (solve 6 (λ l q a p b R →
+      l :+ q :+ (a :* p :+ b) :* R :=
+      l :+ (q :+ b :* R) :+ a :* R :* p)
+      refl lo qlo a p b (suc r))
+      (trans (cong (λ v → lo + v + a * suc r * p) (sym e₁))
+        (trans (solve 5 (λ l q p a R →
+          l :+ q :* p :+ a :* R :* p := l :+ (q :+ a :* R) :* p)
+          refl lo q p a (suc r))
+          (trans (cong (λ v → lo + v * p) (sym e₀))
+            (trans (solve 3 (λ l n p →
+              l :+ (l :* n) :* p := l :* (n :* p :+ con 1))
+              refl lo ni p)
+              (trans (cong (lo *_) inv) (sym (*-assoc lo k (suc r))))))))
+
+montgomeryCarry : (r p ni lo q qlo a b k : Nat) →
+  ni * p + 1 ≡ k * suc r →
+  lo * ni ≡ q + a * suc r →
+  q * p ≡ qlo + b * suc r →
+  lo + qlo ≡ suc r * E.quot (lo + qlo) r
+montgomeryCarry r p ni lo q qlo a b k inv e₀ e₁ =
+  trans (E.decompose (lo + qlo) r)
+    (trans (cong (λ v → v + E.quot (lo + qlo) r * suc r)
+      (montgomeryLowZero r p ni lo q qlo a b k inv e₀ e₁))
+      (*-comm (E.quot (lo + qlo) r) (suc r)))
 
 -- Conditional subtraction preserves exactly the scaled residue.
 -- The bound t<2p and the branch's result<p are separate range witnesses.
@@ -50,6 +89,22 @@ butterflySecond q h j =
   solve 3 (λ q h j →
     j :+ q :* (con 2 :* h) :+ h :=
     j :+ (con 2 :* q :+ con 1) :* h) refl q h j
+
+-- Exact inverse chart for both exclusive butterfly slots. The
+-- quotient gives the block and side; the remainder is the twiddle j.
+firstSlot : Nat → Nat → Nat → Nat
+firstSlot h q j = j + (2 * q) * suc h
+
+secondSlot : Nat → Nat → Nat → Nat
+secondSlot h q j = j + suc (2 * q) * suc h
+
+firstAddress : ∀ h q j → j < suc h →
+  (E.quot (firstSlot h q j) h ≡ 2 * q) × (E.rem (firstSlot h q j) h ≡ j)
+firstAddress h q j jb = E.readQuot (2 * q) j h jb , E.readRem (2 * q) j h jb
+
+secondAddress : ∀ h q j → j < suc h →
+  (E.quot (secondSlot h q j) h ≡ suc (2 * q)) × (E.rem (secondSlot h q j) h ≡ j)
+secondAddress h q j jb = E.readQuot (suc (2 * q)) j h jb , E.readRem (suc (2 * q)) j h jb
 
 -- Shifted overlap-add has the same evaluated integer after normalization.
 -- The caller supplies the actual addressed coefficient list.

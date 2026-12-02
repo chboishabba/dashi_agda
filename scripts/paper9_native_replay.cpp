@@ -109,25 +109,34 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
  require(depths.back()==d,"deepest depth required");
  Trace tr(tp,cache);tr.header(n);auto a=tr.walk(0,n);require(!tr.remaining&&tr.factors==n-1,"trace occurrence count or trailing data");
  if(cache)require(cache->computed+cache->reused==n-1,"cache occurrence count");
- auto b=join(a,leaf(n));require(equal(a,triple("prefix"))&&equal(b,triple("next_prefix")),"literal source coordinates");
- require(a.q>0&&b.q>0&&a.t>0&&b.t>0,"positive prefixes");
- Z r=val("sqrt"),s=val("sqrt",1),target=10005*s*s;
- require(s==(Z(1)<<bits)&&r>=0&&r*r<=target&&target<(r+1)*(r+1),"sqrt witness");
- const Triple *lo=&a,*hi=&b;if(a.t*b.q>b.t*a.q)std::swap(lo,hi);
- Z ln=426880*r*hi->q,ld=s*hi->t,un=426880*(r+1)*lo->q,ud=s*lo->t;
- require(ln==val("low")&&ld==val("low",1)&&un==val("high")&&ud==val("high",1),"window corners");
- Z x=val("floor"),ten=pow10(d),lower=ten*ln-x*ld,upper=(x+1)*ud-ten*un;
- require(x>=0&&ld>0&&ud>0&&ln*ud<=un*ld&&lower>=0&&lower<ld&&upper>0,"strict floor");
- auto text=x.get_str();auto sha=digest(text);require(text.size()==size_t(d)+1&&text.front()=='3'&&sha==rows.at("sha")[0],"decimal shape/digest");
- // Deepest admitted half-open bucket is contained in every coarsened
- // decimal bucket (BishopPiDecimalSourceCarryExact.receiptDropPrefix,
- // receiptUpperAllShallow). Canonical decimal prefix is the quotient.
- // The original independent cross checks remain a diagnostic comparator.
  bool audit=false;
  if(const char* flag=std::getenv("PAPER9_REPLAY_AUDIT_COARSENING")){
   require(std::string(flag)=="0"||std::string(flag)=="1","coarsening audit flag");
   audit=std::string(flag)=="1";
  }
+ auto next=leaf(n);auto b=join(a,next);require(equal(a,triple("prefix"))&&equal(b,triple("next_prefix")),"literal source coordinates");
+ require(a.q>0&&b.q>0&&a.t>0&&b.t>0,"positive prefixes");
+ Z r=val("sqrt"),s=val("sqrt",1);require(s==(Z(1)<<bits)&&r>=0,"sqrt scale/sign");
+ Z target=Z(10005)<<(2*bits),square=r*r;
+ require(square<=target&&target<square+2*r+1,"sqrt witness");
+ if(audit)require(target==10005*s*s&&r*r<=target&&target<(r+1)*(r+1),"sqrt direct audit");
+ // b.t*a.q-a.t*b.q = a.p*next.t*a.q, and a.q>0.
+ // Only the sign of the original signed adjacent product is needed.
+ bool swapped=a.p!=0&&next.t!=0&&((a.p<0)!=(next.t<0));
+ if(audit)require(swapped==(a.t*b.q>b.t*a.q),"adjacent order direct audit");
+ const Triple *lo=&a,*hi=&b;if(swapped)std::swap(lo,hi);
+ Z ln=426880*r*hi->q,ld=s*hi->t,un=426880*(r+1)*lo->q,ud=s*lo->t;
+ require(ln==val("low")&&ld==val("low",1)&&un==val("high")&&ud==val("high",1),"window corners");
+ Z x=val("floor"),ten=pow10(d),lower=ten*ln-x*ld,upper=(x+1)*ud-ten*un;
+ // Ordered positive series views and r<=r+1 imply ordered corners.
+ // Paper9NativeReplayEndpointExact.cornerCross pays the algebra.
+ if(audit)require(ln*ud<=un*ld,"corner order direct audit");
+ require(x>=0&&ld>0&&ud>0&&lower>=0&&lower<ld&&upper>0,"strict floor");
+ auto text=x.get_str();auto sha=digest(text);require(text.size()==size_t(d)+1&&text.front()=='3'&&sha==rows.at("sha")[0],"decimal shape/digest");
+ // Deepest admitted half-open bucket is contained in every coarsened
+ // decimal bucket (BishopPiDecimalSourceCarryExact.receiptDropPrefix,
+ // receiptUpperAllShallow). Canonical decimal prefix is the quotient.
+ // The original independent cross checks remain a diagnostic comparator.
  std::ostringstream out;out<<"{\"digits\":"<<d<<",\"n\":"<<n<<",\"bits\":"<<bits<<",\"sha256\":\""<<sha<<"\",\"prefixes\":[";
  for(size_t i=0;i<depths.size();++i){auto j=depths[i];auto v=text.substr(0,size_t(j)+1);
   if(audit&&j!=d){Z y=integer(v),p=pow10(j),divisor=pow10(d-j),q;mpz_fdiv_q(q.get_mpz_t(),x.get_mpz_t(),divisor.get_mpz_t());require(q==y,"coarsened quotient");require(y*ld<=ln*p&&ln*p<(y+1)*ld&&un*p<(y+1)*ud,"coarsened floor");}

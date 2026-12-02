@@ -4964,3 +4964,41 @@ with spectralExpansion. No assumed character-resolution identity. The
 concrete p0/p1 coefficient laws and checked finite root/normalization
 witnesses, actual operand support and stage/word/byte refinement still
 need proof and execution. Agda source only, no new executed result.
+
+### COMP6ad — literal support, concrete prime witnesses and nonduplicative endpoint
+
+Fixed extra source parenthesis in spectralExpansion, made indicator
+reduction explicit. shapeConvolution derives finite no-alias directly
+from m+l<=N+1. WordWeld now derives Montgomery low-word zero from
+literal inverse and extended-product decompositions, and quotient/
+remainder inverse charts for the two exclusive butterfly slots.
+Paper9NTTPrimeLane.lean is a Mathlib companion in the same location
+as prior Paper9 Lean companion proofs: both prime propositions,
+ordinary ZMod field fixed-point law, generic binary exponentiation
+correctness, 42 concrete root/full/half/inverse/normalizer rows with
+literal generator and Fermat exponent equalities. Explicit kernel
+decision terms, not native_decide or new axioms. Not yet compiled;
+Agda field representation transport is still a real cross-prover
+weld, not established by Lean source alone.
+
+Native verifier now uses one sqrt square and its exact successor,
+bit-shift target after verifying scale, and adjacent order from the
+sign of the literal signed join. Ordered positive views imply ordered
+corners. Paper9NativeReplayEndpointExact supplies adjacentCross,
+successorSquare and cornerCross. Original square, order, corner and
+shallow cross checks retained under PAPER9_REPLAY_AUDIT_COARSENING=1.
+Strict deepest floor, literal source, raw corners and output digest
+still independently checked. Executed independent JS integer model:
+20000 adjacent sign/cross comparisons, 17916 positive ordered corner
+comparisons, 20000 successor squares. Model only; no native build,
+Agda/Lean kernel, GPU hardware or speed claim.
+
+Final remaining proof correspondence cuts: (i) concrete modular field
+representation and root certificates kernel acceptance in Agda/Lean,
+(ii) induction on literal bit-reversed DIT schedule and each actual
+u32/SPIR-V word instruction, range and address disjointness, (iii)
+coefficient pair enumeration, CRT normalization, signed join and
+literal compact-byte decoder refinement to checked source, (iv) full
+native/GPU matched independent certificate campaign and measured
+backend/retention/crossover choice. Original Bishop analytic same-real,
+normality, external record comparison separate. No CI.
