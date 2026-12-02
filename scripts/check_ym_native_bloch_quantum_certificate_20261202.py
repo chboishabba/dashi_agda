@@ -159,7 +159,7 @@ def main():
     for flags in product((0,1),repeat=4):
         h=[[0]*45 for _ in range(45)]
         for (i,j,d),v in HCOEF.items():
-            sign=(-1)**sum(flags[k]*d[k] for k in AXES)
+            sign=-1 if sum(flags[k]*d[k] for k in AXES)%2 else 1
             h[i][j]+=sign*v
         shifted=[[9*h[i][j]-(i==j) for j in range(45)] for i in range(45)]
         assert bareiss_positive(shifted),flags
