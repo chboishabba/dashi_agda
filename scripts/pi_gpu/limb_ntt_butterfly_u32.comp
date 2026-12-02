@@ -6,7 +6,7 @@
 layout(local_size_x=64) in;
 layout(std430,set=0,binding=0) buffer Data { uint a[]; };
 layout(std430,set=0,binding=1) readonly buffer Twiddle { uint w[]; };
-layout(push_constant) uniform PC { uint n; uint halfStage; uint p; uint negativeInverse; } pc;
+layout(push_constant) uniform PC { uint n; uint halfStage; uint p; uint negativeInverse; uint twiddleBase; } pc;
 uint mont(uint x,uint y){
  uint hi,lo,qhi,qlo,c;
  umulExtended(x,y,hi,lo);uint q=lo*pc.negativeInverse;
@@ -16,7 +16,7 @@ uint mont(uint x,uint y){
 void main(){
  uint i=gl_GlobalInvocationID.x;if(i>=pc.n/2u)return;
  uint j=i%pc.halfStage,k=(i/pc.halfStage)*(2u*pc.halfStage)+j;
- uint x=a[k],y=mont(a[k+pc.halfStage],w[j]),s=x+y;
+ uint x=a[k],y=mont(a[k+pc.halfStage],w[pc.twiddleBase+j]),s=x+y;
  a[k]=s>=pc.p?s-pc.p:s;
  a[k+pc.halfStage]=x>=y?x-y:x+pc.p-y;
 }
