@@ -264,7 +264,7 @@ function portfolio(F,n,K,B,adaptive=false,bypass=false){
  const original=F;F=norm(F);let trials=[],steps=0;
  try{
   if(bypass){B.pay(1+n+original.reduce((s,c)=>s+1+c.length,0));if(original.every(c=>c.some(l=>l<0)))return {status:'WITNESS',witness:'0',bypass:'verified original zero word',trials,steps,work:B.cap-B.left}}
-  if(bypass==='repair'){let allowance=Math.floor(B.left/3),R={left:allowance,pay(v=1){if(v>this.left)throw Error('repair allowance');B.pay(v);this.left-=v}};try{let z=repair(original,n,R);if(z.status==='WITNESS')return {...z,bypass:'source-local defect repair',trials,steps,work:B.cap-B.left}}catch(e){if(e.message!=='repair allowance')throw e}}
+  if(bypass==='repair'&&n>=10){let allowance=Math.floor(B.left/3),R={left:allowance,pay(v=1){if(v>this.left)throw Error('repair allowance');B.pay(v);this.left-=v}};try{let z=repair(original,n,R);if(z.status==='WITNESS')return {...z,bypass:'source-local defect repair',trials,steps,work:B.cap-B.left}}catch(e){if(e.message!=='repair allowance')throw e}}
   for(let k=1;k<=n+1;k++){
    let p=[],b=[],L=n+2*k-1,stage="contrast",reason=null;
    for(let i=0;i<L;i++){
