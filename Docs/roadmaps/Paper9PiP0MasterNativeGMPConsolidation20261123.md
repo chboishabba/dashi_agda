@@ -4270,3 +4270,125 @@ Correctness-first per-stage submission/readback; not resident execution,
 not full prefix/floor/certificate or performance acceptance. No GPU or
 compiler executed in this cut. Next device seam: reusable resident pipeline
 and buffer pool, ordered layer batches, full original receipt replay.
+
+
+### COMP6t — whole certified-output closure, shared trace spans and integer carry prefix (2 December)
+
+Coarse endpoint first, not another isolated optimization: the same
+ordered signed Chudnovsky source must admit the original strict floor
+and independently replay the canonical P9GCD1 trace, with exact source
+reopening and explicit physical cost, on either CPU or an admitted GPU
+backend. Keep Turing completeness (#1560) separate from performance.
+No assertion of a world record, universal amortized speedup or normality.
+
+Entry e589b468661e9bd25460da85e3c28a587c15b516; re-audit #1559
+1c62130b9116554e8064f0d862d404b97390ad26, #1560
+1ba6645df6876c11cd7c57a63bc82884d8f52d4e, #1561
+e707b9d369521aee9852ac142df8f14ef1acc3c6, #1548
+d6d6d4b815b4bf50180fd6681cb54141ae17610e and master. Master
+HyperfabricPrimeMultiplicityExact 24084f89b70b6596d0e478d61899fc1edafb6202
+owns constructive factorization count uniqueness/divisibility; the entry
+π branch does not contain that file. #1559 ordered/deferred projective
+owners remain branch-specific. Do not blindly import divergent branches
+or duplicate factorization. Classical Chudnovsky/binary splitting,
+bicyclic normal form, finite prime factorization, prefix carry-lookahead
+and Khronos Vulkan/SPIR-V prior art remain attributed; existing Paper9,
+DASHI/FRACDASH, JMD/SFM source lineage and dashiCORE owners distinct.
+DASHI synthesis under Johl Brown's direction, agent-assisted.
+
+**Weld matrix (reverse from consumers; status is not acceptance):**
+
+| Endpoint / dependency | Recovered owner | Current exact weld | Remaining paid gate |
+| --- | --- | --- | --- |
+| Original same-real strict bucket | BishopChudnovskyRationalMidpointExact, original adaptive/literal bucket, source carry | unchanged signed source and strict peeled floor | separate same-real analytic/kernel obligations; do not promote finite hashes |
+| Literal reduced root independent of association | Paper9StablePrefixGaugeExact, HypergeometricBSplitIntegerMergeExact | GaugeLiftExact exactRotation, TreeExact exactSameLeaves/reopenTree, LiteralSourceExact finite Receipts, intervening Paper9LiteralPrefixPlanExact.check constructs actual signed divisions and literal leaf bindings | kernel all modules; source SPF/prime maximality and actual runtime plan witness |
+| Stable arithmetic across histories | StableForest, incremental atlas, valuationJoinShared | immutable entries, ordered incidence, root and exact gauge | resource/bit-work weighted cache selection and actual physical RSS; no claim every historical node resident |
+| Canonical trace consumer | ledgerJoin, original writeFactor/P9GCD1, TraceDAG | CanonicalTraceCache stores immutable postorder ropes and residual ledgers, exact same-address/codec check; SharedPrefixSession splits one allowance | full adapter/replay campaign; no new codec or tree relabeling |
+| Independent proof authority | existing paper9_native_receipt_to_agda, paper9_gmp_trace_to_lean, intervening proof-bundle prepare/publish_prepared | existing session adapter, original strict checks, original independent replay, shared/uncached mode counters reconciled | compile exact translation unit, normal/guard/series/negative controls and session throughput; no CI |
+| Durable cross-process arithmetic | content-addressed immutable proof bundles, native continuation donors #1560 | exact published bundles already retain independently replayable source; in-process cache untrusted by verifier | actual version/source/codec/budget-bound snapshot parser, replay or validated reconstruction before reuse, interrupted/truncated/wrong-source/poisoned controls; charge cold restore vs recompute; no disk-cache promotion |
+| GPU exact integer product | dashiCORE SPIR-V indexed/scan architecture, COMP6q partial shader and native Vulkan referee | reduce/init/ordered-scan/emit shader chain, carry prefix model, formal bounded carry/reassembly | actual glslang/spirv-val and hardware readback, signed P/Q/T integration; no fallback |
+| GPU production cost | existing Vulkan dispatcher, exact CPU baseline, independent child layers | backend plan: retain prime support, limbs and trace coordinates in device buffers; complete unsigned arithmetic source above | reusable descriptor/pipeline/buffer pool, compute barriers, batch ordered joins, exact divisions/reconstruction, NTT/CRT or bounded FFT comparator, GPU-resident resource cost |
+| Performance/selection | existing proof throughput v6 and verified session campaign; digit-only Pareto | root-only and full-trace modes kept separate; existing DAG remains measured full-trace comparator | matched repeat/irregular/doubling/decrease at larger depths, all proof output/replay/publication costs, process RSS, no world-record claim |
+
+**Formal source advanced:** Paper9StablePrefixGaugeLiftExact
+1c7c7d0efed756fa295818aad1fb5eba8e629724 lifts scalar rotation via
+finite positive base products, exact signed local cut/reopening and
+scale cancellation. Paper9StablePrefixTreeExact
+0f34568421be31459d83bb9cd0146eeccadb09a1 proves ordered leaf folds,
+cumulative removed exponent equality via total supply conservation,
+whole-tree reopening and equality for accepted local cuts.
+Paper9StablePrefixLiteralSourceExact 221d337e5ddf4067250632a3bdd9942a1803a6e5
+binds finite leaf receipts and raw CH.sourcePrefix, no impossible
+single finite atlas for all natural indices. Intervening
+Paper9LiteralPrefixPlanExact d01f16373dcc5a646f913a3e59edfab1a3dadf66
+checks actual decoded literal source P/Q and exact signed quotients,
+constructs Accepted; existing paper9_literal_plan_to_agda.py
+ef9f046536c362a89af14e2ae810a76e6135a0f0 produces bounded (1..256)
+proof fixture from independently parsed receipt and two plans. It is
+not the exact actual runtime plan. No new production Python semantics.
+Leaf/cut checking establishes exact checked gauge equality; certified
+prime atlas uniqueness/maximal GCD is separate from supplied-chart
+soundness. All proof sources unkernelled; check source/import graph
+and repair type errors before any acceptance claim.
+
+**Native shared trace cut EXECUTED:** exact cache header
+54385dfde94797b77b27af42b53f20acd3d2a429 and referee
+182a79996c22d93543f8fc8e7576143de21dbfed, existing midpoint/forest/
+DAG blobs verified with git hash-object. Original split/GCD reference
+helpers reconstructed locally (not complete repository translation
+unit). All six bounded invocations exit zero, 18 rotated timing arms,
+108 exact root/trace pairs, 36 controls including no retention, repeat,
+wrong address and changed codec. Four workers, 64 MiB stable payload
+allowance, shared design split 48 MiB arithmetic /16 MiB trace,
+conservative double accounting of shared spans. Atlas, transient
+candidates and process RSS separate. No full-proof or memory bound
+claim. Six-request base, +1/16, +1/8, repeat, +1/32, double.
+100k base medians prior DAG 64.1982ms, uncached append 83.469ms,
+shared 76.4689ms; 1M base 1081.6/1152.16/1143.81ms. At 1M
+524556 scheduled occurrences, 380686 arithmetic and 151786 trace
+reopened in their separate consumers. Payload 63622570 bytes
+combined vs 46855544 uncached and 3528032 prior; trace bytes 5305329.
+No full-trace win against existing DAG. Reuse is not equal bit-work.
+Use known max depth batch for prefix-only consumers; retain measured
+DAG comparator/default for full trace, forest optional for histories.
+Do not silently auto-select by merge counts. Existing adapter now
+has shared and uncached forest modes; concurrent bundle/session
+validator and preparation owners preserved, combined counters reconciled.
+Full exact adapter and bundle campaign source-only in this cut.
+
+**GPU complete unsigned reassembly source:** six shader modules in
+scripts/pi_gpu, four new coefficient-reduction / carry-init / ordered
+scan / emit modules; each column sums three shifted words and incoming
+carry 0..2, hence sum <3*2^32. Prefix function composition is ordered,
+not commutative. Paper9SPVCarryPrefixExact writes carry bound,
+ordered composition and radix reassembly proof using existing
+BishopPiDecimalSourceCarryExact and Paper9SPVIntegerFibreExact.
+Native CPU mirror 85f568fd63e0cef6e2f3a680a2ca767eb9cc96b0 and
+referee 75df749c68b7dab8869cb61b31fe4c350ec2b4b4, original
+fb800197225cc06059649c4f2a4be8288939b842 exact Git blob match.
+105 complete GMP products, 56190 partials, 31779 coefficient
+reductions, 192 arbitrary streams, 67125 columns, 2 refusal controls,
+exit zero. Renamed unused original main warning only. Hardware-only
+runner extended to compare each actual dispatch readback including
+every carry scan round and final GMP product; explicit hardware
+device only. Separate per-stage buffers/transfers; not a resident
+performance implementation. No Vulkan headers, shader compiler,
+spirv-val or GPU locally. No shader validation, actual GPU dispatch,
+kernel or CI run.
+
+Receipt: Docs/support/reference/Paper9SharedPrefixClosure20261202.json.
+Bounded execution: use existing check_paper9_proof_bundle_failures.py,
+check_paper9_proof_throughput.py (184-job v6 campaign) and
+check_paper9_session_throughput.py (30 default jobs per schedule),
+checkpoint and progress/rate/ETA preserved. Run individual bounded
+90s invocations; repeat larger precision only with persisted receipts.
+Native trace referee scripts/check_pi_shared_trace_cache.cpp and
+scripts/pi_gpu/run_integer_fibre_referee.sh remain in repo. Next
+acceptance order: exact native adapter and failure controls -> literal
+kernel fixture and proof module graph -> matched full published
+session costs and digit-only Pareto -> actual hardware shader acceptance
+-> resident signed midpoint path and exact bigint algorithm comparison.
+Durable cache restoration remains a separate unimplemented runtime
+boundary; a saved receipt alone is not an admitted executable cache.
+No additional universality obligation, and no claim that this completes
+the π analytic/Bishop/normality programme.
