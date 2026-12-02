@@ -105,6 +105,9 @@ struct StableForest {
   if(last.value&&lastN==n){reused(w,n);e=last;}
   else if(append&&last.value&&lastN<n){reused(w,lastN);e=join(w,last,range(lastN,n,threads,w));}
   else e=range(0,n,threads,w);
+  return admit(n,w,std::move(e));
+ }
+ Entry admit(unsigned n,Work& w,Entry e){
   stats=w.stats;if(stats.joins+stats.reused!=n-1)throw std::logic_error("forest occurrence accounting");
   last={};lastN=0;
   // Charge the last root separately (conservatively double-count shared
@@ -113,6 +116,77 @@ struct StableForest {
   peakStableBytes=std::max(peakStableBytes,stableBytes+(last.value?payload(last):0));
   if(stableBytes+(last.value?payload(last):0)>budget)throw std::logic_error("forest payload cap");
   return e;
+ }
+ // Plan only missing upper joins. Cached intervals and deterministic
+ // midpoint tiles are terminal values, not expanded/recomputed. Each
+ // level is ordered by source incidence, independent of backend order.
+ using JoinOperands=std::pair<Ptr,Ptr>;
+ struct FrontierSlot {unsigned a,b,level;size_t l,r;Entry value;};
+ struct Frontier {
+  std::vector<FrontierSlot> slots;
+  std::vector<std::vector<size_t>> levels;
+  size_t terminal(unsigned a,unsigned b,Entry e){
+   size_t i=slots.size();slots.push_back({a,b,0,0,0,std::move(e)});return i;
+  }
+  size_t pair(size_t l,size_t r){
+   if(slots[l].b!=slots[r].a)throw std::logic_error("frontier incidence");
+   unsigned level=1+std::max(slots[l].level,slots[r].level);
+   if(levels.size()<=level)levels.resize(level+1);
+   size_t i=slots.size();slots.push_back({slots[l].a,slots[r].b,level,l,r,{}});
+   levels[level].push_back(i);return i;
+  }
+ };
+ size_t planRange(unsigned a,unsigned b,Frontier& plan,Work& w)const{
+  if(a>=b)throw std::invalid_argument("empty frontier interval");
+  auto hit=cache.find({a,b});
+  if(hit!=cache.end()){reused(w,b-a);return plan.terminal(a,b,hit->second);}
+  if(b-a<=tile){
+   w.stats.joins+=b-a-1;w.stats.leaves+=b-a;
+   Entry e{std::make_shared<Node>(walk(a,b,&atlas,1,true)),std::make_shared<Plan>(Plan{a,b,{},{}}),sizeof(Plan)};
+   if(b-a>=tile&&aligned(a,b)&&payload(e)<=budget)w.candidates.emplace_back(Key{a,b},e);
+   return plan.terminal(a,b,std::move(e));
+  }
+  unsigned m=boundary(a,b);auto l=planRange(a,m,plan,w),r=planRange(m,b,plan,w);
+  return plan.pair(l,r);
+ }
+ // The supplied backend must return exact checked ordered Nodes, one
+ // per input in order. It is not an authority on its own: the existing
+ // independent root/trace verifier remains the publication boundary.
+ // No cache publication until every requested join has succeeded.
+ template<class BatchJoin>
+ Entry requestBatched(unsigned n,bool append,size_t batchCap,BatchJoin&& execute){
+  if(!n||n>10000000u||!batchCap||batchCap>1024)throw std::invalid_argument("forest batch bounds");
+  atlas.extend(6*n);Work w;Frontier plan;size_t root;
+  if(last.value&&lastN==n){reused(w,n);return admit(n,w,last);}
+  if(append&&last.value&&lastN<n){
+   reused(w,lastN);auto l=plan.terminal(0,lastN,last);auto r=planRange(lastN,n,plan,w);root=plan.pair(l,r);
+  }else root=planRange(0,n,plan,w);
+  for(size_t level=1;level<plan.levels.size();++level){
+   const auto& row=plan.levels[level];
+   for(size_t first=0;first<row.size();first+=batchCap){
+    size_t end=std::min(row.size(),first+batchCap);
+    std::vector<JoinOperands> inputs;inputs.reserve(end-first);
+    for(size_t j=first;j<end;++j){
+     const auto& e=plan.slots[row[j]];
+     const auto& l=plan.slots[e.l].value;const auto& r=plan.slots[e.r].value;
+     if(!l.value||!r.value)throw std::logic_error("unready forest frontier");
+     inputs.emplace_back(l.value,r.value);
+    }
+    auto out=execute(inputs);
+    if(out.size()!=inputs.size())throw std::logic_error("forest batch arity");
+    for(size_t j=first;j<end;++j){
+     auto& e=plan.slots[row[j]];
+     auto& l=plan.slots[e.l].value;auto& r=plan.slots[e.r].value;
+     ++w.stats.joins;w.stats.operandBits+=bits(*l.value)+bits(*r.value);
+     e.value={std::make_shared<Node>(std::move(out[j-first])),
+       std::make_shared<Plan>(Plan{e.a,e.b,l.plan,r.plan}),sizeof(Plan)+l.planBytes+r.planBytes};
+     if(e.b-e.a>=tile&&aligned(e.a,e.b)&&payload(e.value)<=budget)
+      w.candidates.emplace_back(Key{e.a,e.b},e.value);
+     l={};r={}; // each occurrence has exactly one parent
+    }
+   }
+  }
+  return admit(n,w,std::move(plan.slots[root].value));
  }
  // Reopen the actual logical association, not a different canonical tree.
  // A tile uses the original deterministic midpoint recursion. A composite
