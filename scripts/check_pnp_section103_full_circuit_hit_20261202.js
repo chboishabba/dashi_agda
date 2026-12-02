@@ -35,7 +35,11 @@ function kernel(Mix){
   function get(x,z){return Number((x>>BigInt(Math.abs(z)-1))&1n)===Number(z>0)}
   function extend(seed){let x=0n;for(let j=0;j<inputs.length;j++)if(seed>>BigInt(j)&1n)x|=1n<<BigInt(inputs[j]-1);for(let j=2;j<nodes.length;j++){let a=nodes[j];if(a&&a.every(z=>get(x,z)))x|=1n<<BigInt(j-1)}return {x,reject:get(x,R)}}
   function decode(x){function num(S){return S.reduce((a,v,i)=>a+(get(x,v)?2**i:0),0)}let gates=choices.map((c,i)=>[num(c.op),Math.min(num(c.a),n+1+i),Math.min(num(c.b),n+1+i)]),o=Math.min(num(out),n+1+s),word=words.reduce((a,z,i)=>a|(BigInt(get(x,z))<<BigInt(i)),0n);return {gates,out:o,word:String(word)}}
-  return {F,nv,inputs,extend,decode,work:B.cap-B.left};
+  function encode(p){ck(p.gates.length<=s&&p.out>=0&&p.out<n+2+p.gates.length,"code size");let seed=0n,j=0;
+   function put(v,w){ck(Number.isSafeInteger(v)&&v>=0&&v<2**w,"code field");seed|=BigInt(v)<<BigInt(j);j+=w}
+   for(let i=0;i<s;i++){let [op,a,b]=p.gates[i]??[0,0,0];ck(a<n+2+i&&b<n+2+i);put(a,choices[i].a.length);put(b,choices[i].b.length);put(op,4)}
+   put(p.out,out.length);ck(j===inputs.length);return seed}
+  return {F,nv,inputs,extend,decode,encode,work:B.cap-B.left};
  }
  function recover(C,M,tape,N,T,cap){let z=Mix.unitGeometrySolve(C.nv,C.F,cap,"watched");if(z.status==="EMPTY"){try{let B=new Mix.Work(cap);ck(Mix.verifyUnit(C.nv,C.F,z.receipt,B),"independent empty replay");return {status:"EMPTY",work:z.work,replay:cap-B.left}}catch(e){if(e instanceof Mix.Refusal)return {status:"UNKNOWN",reason:"replay cap",work:z.work};throw e}}if(z.status!=="WITNESS")return {status:z.status,work:z.work??null};let x=BigInt(z.witness);ck(Mix.valid(C.F,x),"original CNF");let p=C.decode(x),n=Math.log2(N),word=0n;for(let j=0;j<N;j++){let V=[0,1,...seq(n).map(i=>j>>i&1)];for(let [op,a,b] of p.gates){ck(a<V.length&&b<V.length&&a>=0&&b>=0&&op>=0&&op<16);V.push(op>>(2*V[a]+V[b])&1)}if(V[p.out])word|=1n<<BigInt(j)}ck(String(word)===p.word,"independent B2 replay");ck(tape.run(M,i=>Number(BigInt(p.word)>>BigInt(i)&1n),N,T).rows.at(-1)[3]===-2,"literal reject");return {status:"WITNESS",...p,work:z.work??null}}
  return {compile,recover}
