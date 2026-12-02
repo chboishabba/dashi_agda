@@ -82,6 +82,7 @@ static void certifySource(Root&& root,Trace&& emit,unsigned digits,
  unsigned n=digits/14+2,bits=static_cast<unsigned>(ceil(digits*log2(10.0)))+64;
  Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
  for(unsigned attempt=1;attempt<=4;++attempt){
+  need(n<=cutoffCap);
   auto s=root(n);
   auto leaf=split(n,n+1,2);
   Triple adjacent{s.p*leaf.p,s.q*leaf.q,s.t*leaf.q+s.p*leaf.t};
