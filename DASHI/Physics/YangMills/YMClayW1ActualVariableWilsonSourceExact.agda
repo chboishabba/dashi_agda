@@ -44,6 +44,7 @@ open import DASHI.Physics.YangMills.YMClayW1VariableDyadicArityExact public
 import DASHI.Physics.YangMills.YMClayR445VariableDyadicBondSlotExact as Geo
 import DASHI.Physics.YangMills.BalabanClayGate4CMP109PrintedPathFormulaExact as Printed
 import DASHI.Physics.YangMills.CompactLieGroupCore as Group
+import DASHI.Physics.YangMills.YMClaySUNWeightedDisjointPairFibreReparamExact as Fibre
 
 geometrySideExact : ∀ m → (suc m * 2) ≡ suc (m + suc m)
 geometrySideExact m = trans (*-comm (suc m) 2) (sym (fineSideDouble m))
@@ -407,6 +408,33 @@ module _ {Matrix Complex : Set} {N : Nat}
               (Codec.encodeOriginalBonds (suc m * 2) f)))
           (Codec.originalBondsDecodeEncodeAt (suc m * 2) f bond))
 
+    -- The inverse is also exact for ARBITRARY chart pairs/spectators,
+    -- not just chart values obtained from some preselected field.
+    nativeFieldEncodesJoin :
+      (pairs : Vec Pair (pairCount m)) (spectators : Vec Link (spectatorCount m)) →
+      Positional.canonicalVector m (nativeField pairs spectators)
+      ≡ joinFineBonds m pairs spectators
+    nativeFieldEncodesJoin pairs spectators =
+      let v = joinFineBonds m pairs spectators
+          eq = geometryCountExact m
+      in trans
+        (cong (subst (Vec Link) eq)
+          (Codec.originalBondsEncodeDecodeExactly (suc m * 2)
+            (subst (Vec Link) (sym eq) v)))
+        (substThenUnsubst eq v)
+
+    nativeReadoutRecoversChart :
+      (pairs : Vec Pair (pairCount m)) (spectators : Vec Link (spectatorCount m)) →
+      Torus.pair (Positional.selectedPairs m (nativeField pairs spectators))
+        (Positional.spectators m (nativeField pairs spectators))
+      ≡ Torus.pair pairs spectators
+    nativeReadoutRecoversChart pairs spectators =
+      trans
+        (sym (splitOriginalFieldAtPhysicalPositions m (nativeField pairs spectators)))
+        (trans
+          (cong (splitFineBonds m) (nativeFieldEncodesJoin pairs spectators))
+          (splitJoinFineBonds m pairs spectators))
+
     group : Group.Group Link
     group = SUN.sunMatrixGroup theory
 
@@ -415,6 +443,29 @@ module _ {Matrix Complex : Set} {N : Nat}
 
     Q : NativeField → CoarseField
     Q = Printed.printedEquation012Map printed
+
+    -- The native W readout is literally the existing Haar chart's
+    -- pair holonomy vector, in the original coarse-label order.
+    blockValues : ∀ {B : Set} (xs : List B) (left right : B → Link) →
+      Fibre.actualPairBlockVector theory oneLink bilateral
+        (Codec.listValues xs (λ b → Torus.pair (left b) (right b)))
+      ≡ Codec.listValues xs (λ b → Group.multiply group (left b) (right b))
+    blockValues [] left right = refl
+    blockValues (b ∷ bs) left right =
+      cong (V._∷_ (Group.multiply group (left b) (right b)))
+        (blockValues bs left right)
+
+    nativeWIsHaarChartHolonomy :
+      (pairs : Vec Pair (pairCount m)) (spectators : Vec Link (spectatorCount m)) →
+      Codec.listValues G.coarseLabels (W (nativeField pairs spectators))
+      ≡ Fibre.actualPairBlockVector theory oneLink bilateral pairs
+    nativeWIsHaarChartHolonomy pairs spectators =
+      let f = nativeField pairs spectators in
+      trans
+        (sym (blockValues G.coarseLabels (λ b → f (G.firstFineBond b))
+          (λ b → f (G.secondFineBond b))))
+        (cong (Fibre.actualPairBlockVector theory oneLink bilateral)
+          (cong Torus.first (nativeReadoutRecoversChart pairs spectators)))
 
     -- Relative defect, not a replacement of Q by a straight holonomy.
     D : NativeField → CoarseField
