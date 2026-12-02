@@ -351,5 +351,77 @@
     "physical_useful_upper": null,
     "physical_admission": false,
     "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
+  },
+  "natural_material_state_comparison": {
+    "status": "OBSERVATIONAL_ASSOCIATION_AND_MODEL_COUNTERFACTUAL_DISTINCT",
+    "studies": [
+      {
+        "authors": "Knipp et al.",
+        "doi": "10.1029/2021GL094781",
+        "year": 2021,
+        "source": "DMSP 2011–2014; nine satellite-years",
+        "location": "Figure 3 and discussion; co-sampled local summer conjugate bins",
+        "reported_GW": {
+          "north": "31",
+          "south": "24",
+          "difference": "7"
+        },
+        "arithmetic_from_rounded_values": {
+          "ratio_north_south": "31/24",
+          "relative_to_south": "7/24",
+          "relative_to_mean": "14/55"
+        },
+        "scope": "Published binned estimates over corresponding sampled regions in different local summers; not simultaneous complete boundary, fixed forcing or certified intervals. Solar illumination, geometry, FAC and sampling differ. Electric field and PF seasonal variation out of phase. Not a loaded terminal.",
+        "archives": [
+          "https://cdaweb.gsfc.nasa.gov/pub/data/dmsp/",
+          "https://spdf.gsfc.nasa.gov/pub/data/dmsp/"
+        ],
+        "material_effect": null
+      },
+      {
+        "authors": "Yu et al.",
+        "doi": "10.1029/2024JA032519",
+        "year": 2024,
+        "source": "DMSP F13 1998–2009, Kp<3",
+        "scope": "Quiet-time north/south and seasonal association; orbit sampling, geometry and different illumination remain. Up/down conditional averages combined by authors; not a synchronized integrated boundary or controlled material effect."
+      },
+      {
+        "authors": "Oliveira and Zesta",
+        "doi": "10.1029/2024JA032486",
+        "year": 2024,
+        "storm_count": 427,
+        "scope": "OMNI-indexed storm statistics show reversal of hemispheric PF preference in different IMF By strata; broad average does not identify material-state cause. Particle precipitation comparison limited by missing conjugate coverage."
+      },
+      {
+        "authors": "Hong et al.",
+        "doi": "10.1029/2026JA035392",
+        "year": 2026,
+        "event": "2021-12-04",
+        "source": "GITM/SWMF sequential directional coupling, paired eclipse/no-eclipse simulations; observed TEC comparison",
+        "reported_model_diagnostics": {
+          "maximum_pedersen_reduction_percent": 29,
+          "maximum_hall_reduction_percent": 32,
+          "reported_southern_CPCP_kV": [
+            "46",
+            "66"
+          ],
+          "reported_peak_southern_FAC_reduction_percent": 20
+        },
+        "scope": "Model contrasts only; TEC observation supports qualitative response, substorms and day-to-day variability confound observational contrast. No simultaneous measurement of conductance and terminal work, no total energy partition or control cost. No extrapolation or operation parameters.",
+        "archive": "https://doi.org/10.5281/zenodo.15871438",
+        "raw_replay": false
+      }
+    ],
+    "reported_association_GW": "7",
+    "material_only_contrast_GW": [
+      null,
+      null
+    ],
+    "physical_terminal_work_bounds": [
+      null,
+      null
+    ],
+    "physical_admission": false,
+    "execution": "SOURCE_WRITTEN_NO_RAW_REPLAY"
   }
 }

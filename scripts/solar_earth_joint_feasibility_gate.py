@@ -646,3 +646,44 @@ def observed_load_fixture():
     print('PASS direct observed work, storage debit and incomplete clock controls',flush=True)
 
 if __name__=='__main__':observed_load_fixture()
+
+# Natural-state observational contrasts do not identify a controlled
+# material effect. The residual includes source history, mapping,
+# sampling, other physics and measurement differences.
+def natural_state_contrast(a,b,*,mismatch=None):
+    """Two comparable reported signed scalar observables, same units
+    and definition. Intervals are supplied evidence, not uncertainty
+    inferred from rounded publication numbers. If mismatch is provided,
+    it must bound the entire signed difference NOT due to material
+    state on the target common-source contrast. No causal assumption
+    follows from a shared Kp bin or equal external scalar index.
+    """
+    def signed(v):
+        if v is None:return (None,None)
+        l,u=tuple(None if x is None else q(x) for x in v)
+        if l is not None and u is not None and l>u:
+            raise ValueError('inverted signed interval')
+        return l,u
+    def sub(x,y):
+        return (None if x[0] is None or y[1] is None else x[0]-y[1],
+                None if x[1] is None or y[0] is None else x[1]-y[0])
+    observed=sub(signed(a),signed(b))
+    effect=sub(observed,signed(mismatch))
+    return dict(observed_contrast=observed,material_contrast=effect,
+                material_positive=(effect[0] is not None and effect[0]>0),
+                material_nonpositive=(effect[1] is not None and effect[1]<=0),
+                useful_work_bound=None,physical_admission=False)
+
+def natural_state_contrast_fixture():
+    x=natural_state_contrast([31,31],[24,24])
+    assert x['observed_contrast']==(7,7)
+    assert x['material_contrast']==(None,None)
+    assert not x['material_positive'] and x['useful_work_bound'] is None
+    # Synthetic mismatch bounds, not measured errors of the DMSP study.
+    assert natural_state_contrast([31,31],[24,24],mismatch=[-2,2])['material_contrast']==(5,9)
+    assert not natural_state_contrast([31,31],[24,24],mismatch=[-8,8])['material_positive']
+    assert natural_state_contrast([24,24],[31,31],mismatch=[-2,2])['material_nonpositive']
+    assert natural_state_contrast([30,32],[23,25],mismatch=[None,2])['material_contrast']==(3,None)
+    print('PASS natural contrast, missing confounder and reversed association controls',flush=True)
+
+if __name__=='__main__':natural_state_contrast_fixture()
