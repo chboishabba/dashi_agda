@@ -10,3 +10,4 @@ import DASHI.Crypto.ShorFiniteVectorBornSupportExact
 import DASHI.Crypto.ShorReachableObservationExact
 import DASHI.Crypto.ShorReachableNonzeroExact
 import DASHI.Crypto.ShorNativeOracleMassExact
+import DASHI.Crypto.ShorNativeNormalizationMassAssemblyExact
