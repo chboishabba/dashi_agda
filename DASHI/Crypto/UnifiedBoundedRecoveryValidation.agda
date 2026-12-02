@@ -35,3 +35,5 @@ import DASHI.Crypto.NoisyResidualChartTransportExact
 import DASHI.Crypto.NoisyJointLawTransportExact
 
 import DASHI.Crypto.NoisyIndependentLawWeldExact
+
+import DASHI.Crypto.ShorFiniteVectorProbabilityBoundsExact
