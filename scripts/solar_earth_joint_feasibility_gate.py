@@ -168,7 +168,7 @@ UNCERTAINTY_AXES = ('natural_terminal_work','numerical_receiver_error',
                     'loaded_impedance_backreaction','availability',
                     'signed_spatial_coherence','material_interaction')
 
-def joint_uncertainty(worlds, *, worlds_covered=False, fixed_policy_ids=()):
+def joint_uncertainty(worlds, *, worlds_covered=False, fixed_policy_ids=(), passive_policy_ids=()):
     """Conditional finite-world endpoint consumer; bounds in work per
     identical clock (not power). Each world carries the six residual IDs,
     one common exterior contract, and original candidate rows. Coverage
@@ -178,12 +178,13 @@ def joint_uncertainty(worlds, *, worlds_covered=False, fixed_policy_ids=()):
     """
     if not worlds or len({w['id'] for w in worlds}) != len(worlds):
         raise ValueError('nonempty uniquely indexed worlds')
-    if len(set(fixed_policy_ids)) != len(fixed_policy_ids):
+    if len(set(fixed_policy_ids)) != len(fixed_policy_ids) or len(set(passive_policy_ids)) != len(passive_policy_ids):
         raise ValueError('duplicate policy')
     if type(worlds_covered) is not bool:
         raise ValueError('explicit world coverage required')
     common = {k:worlds[0]['contract'][k] for k in ('boundary','clock','resources','unit')}
     summaries, fixed = [], {p:[] for p in fixed_policy_ids}
+    passive_fixed={p:[] for p in passive_policy_ids}
     for w in worlds:
         ct=w['contract']
         if any(ct[k]!=v for k,v in common.items()):
@@ -201,6 +202,10 @@ def joint_uncertainty(worlds, *, worlds_covered=False, fixed_policy_ids=()):
         for pid in fixed:
             b=net_row(rows[pid]) if pid in rows else None
             fixed[pid].append((None if b is None else b[0],cmp['passive'][1]))
+        rows={x['id']:x for x in p}
+        for pid in passive_fixed:
+            b=net_row(rows[pid]) if pid in rows else None
+            passive_fixed[pid].append(None if b is None else b[0])
     def all_min(xs):
         return min(xs) if xs and all(x is not None for x in xs) else None
     def all_max(xs):
@@ -222,8 +227,12 @@ def joint_uncertainty(worlds, *, worlds_covered=False, fixed_policy_ids=()):
     def best_lower(key):
         known=[b[key] for b in policy_bounds.values() if b[key] is not None]
         return max(known) if known else None
+    passive_bounds={pid:all_min(entries) if worlds_covered else None
+                    for pid,entries in passive_fixed.items()}
+    passive_known=[v for v in passive_bounds.values() if v is not None]
     def endpoint(key,lower_key):
-        lo=best_lower(lower_key); hi=robust_outer(key)
+        lo=(max(passive_known) if passive_known else None) if key=='passive' else best_lower(lower_key)
+        hi=robust_outer(key)
         if lo is not None and hi is not None and lo>hi:
             raise ValueError('inconsistent endpoint bounds')
         return dict(robust_lower=lo,robust_upper=hi,optimistic_upper=optimistic(key),
@@ -233,8 +242,25 @@ def joint_uncertainty(worlds, *, worlds_covered=False, fixed_policy_ids=()):
     return dict(worlds=summaries,fixed_policies=policy_bounds,
                 active_net=endpoint('active','net_lower'),
                 active_advantage=endpoint('advantage','advantage_lower'),
+                passive_net=endpoint('passive',None),
+                passive_fixed_policies=passive_bounds,
                 passive_optimistic_upper=optimistic('passive'),
                 world_coverage=worlds_covered,physical_admission=False)
+
+def absolute_target(endpoint, watts, seconds):
+    """Exact work threshold; caller must declare SI joules and seconds
+    on the same complete clock. No conversion of normalized fixtures."""
+    watts,seconds=q(watts),q(seconds)
+    if watts<=0 or seconds<=0:raise ValueError('positive target and clock required')
+    target=watts*seconds
+    lo,hi,outer=(endpoint[k] for k in ('robust_lower','robust_upper','optimistic_upper'))
+    if lo is not None and ((hi is not None and lo>hi) or (outer is not None and lo>outer)):
+        raise ValueError('inconsistent target bounds')
+    return dict(target_joules=target,
+                robust_attainment=(lo is not None and lo>=target),
+                robust_exclusion=(hi is not None and hi<target),
+                existence_exclusion=(outer is not None and outer<target),
+                physical_admission=False)
 
 def joint_uncertainty_fixture():
     residuals={k:'synthetic:'+k for k in UNCERTAINTY_AXES}
@@ -268,6 +294,23 @@ def joint_uncertainty_fixture():
     assert x['active_advantage']['optimistic_upper'] is None
     x=joint_uncertainty([a,b],worlds_covered=True,fixed_policy_ids=('missing',))
     assert x['active_net']['robust_lower'] is None
-    print('PASS joint correlated world, fixed policy, coverage and oracle controls',flush=True)
+    # Passive-first direct endpoint, not merely active comparator.
+    x=joint_uncertainty([a,b],worlds_covered=True,passive_policy_ids=('p',))
+    assert x['passive_net']['robust_lower']==1
+    assert x['passive_net']['robust_upper']==1
+    assert x['passive_net']['optimistic_upper']==1
+    x=joint_uncertainty([a,b],passive_policy_ids=('p',))
+    assert x['passive_net']['robust_lower'] is None
+    assert x['passive_net']['optimistic_upper'] is None
+    # Independent synthetic SI threshold fixtures, not normalized worlds.
+    ep=dict(robust_lower=F(10),robust_upper=F(12),optimistic_upper=F(20))
+    assert absolute_target(ep,1,10)['robust_attainment']
+    assert absolute_target(ep,2,10)['robust_exclusion']
+    assert not absolute_target(ep,2,10)['existence_exclusion']
+    assert absolute_target(ep,3,10)['existence_exclusion']
+    ep=dict(robust_lower=None,robust_upper=None,optimistic_upper=None)
+    assert not any(absolute_target(ep,1,10)[k] for k in
+                   ('robust_attainment','robust_exclusion','existence_exclusion'))
+    print('PASS joint correlated world, fixed policy, coverage, passive endpoint and target controls',flush=True)
 
 if __name__=='__main__':joint_uncertainty_fixture()
