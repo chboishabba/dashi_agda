@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-29",
+  "classification": "LOCAL_MATHEMATICALLY_EQUIVALENT_FIXTURES_NOT_BYTE_IDENTICAL_TO_COMMITTED_VERSIONS",
+  "environment": {
+    "python": "local Python",
+    "sympy": "1.14.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "module_search_path": "/mnt/data/solar_validation and /mnt/data/solar_audit",
+    "timeout_per_module_seconds": 45
+  },
+  "results": [
+    {
+      "name": "solar_steelman_history_weighted_reverse_cut.py",
+      "exit_code": 0,
+      "result": "PASS local equivalent fixture"
+    },
+    {
+      "name": "solar_steelman_history_modular_observability.py",
+      "exit_code": 0,
+      "result": "PASS local equivalent fixture"
+    },
+    {
+      "name": "solar_steelman_history_fixed_clock_jet.py",
+      "exit_code": 0,
+      "result": "PASS local equivalent fixture"
+    },
+    {
+      "name": "solar_steelman_history_observation_gram_weld.py",
+      "exit_code": 0,
+      "result": "PASS local equivalent fixture"
+    },
+    {
+      "name": "solar_steelman_history_observation_energy_weld.py",
+      "exit_code": 0,
+      "result": "PASS local equivalent fixture"
+    },
+    {
+      "name": "solar_steelman_history_delay_observation_weld.py",
+      "exit_code": 0,
+      "result": "PASS local equivalent fixture"
+    },
+    {
+      "name": "solar_steelman_history_tangent_template_exact.py",
+      "exit_code": 0,
+      "result": "PASS local equivalent fixture"
+    },
+    {
+      "name": "solar_steelman_paid_material_damping_weld.py",
+      "exit_code": 0,
+      "result": "PASS local equivalent fixture"
+    }
+  ],
+  "all_passed": 8,
+  "source_identity_caveat": "The executed local versions have different Git blob SHA1s than the subsequently authored GitHub branch files. Do NOT label this as a committed-source acceptance run. The committed exact owner runner is scripts/check_solar_steelman_history_whole_endpoint_fixtures.py; requires fresh native rerun on final HEAD.",
+  "known_environment_issue": "Initial bare runs of two files failed ModuleNotFoundError because validation files were split into two directories. Both passed with correct PYTHONPATH; no mathematics failure.",
+  "full_original_model": "451D fixed-clock rational-centre observability and 48-cell store floor were separately executed on actual checkpoint; continuous full 2pi delayed theorem remains OPEN."
+}

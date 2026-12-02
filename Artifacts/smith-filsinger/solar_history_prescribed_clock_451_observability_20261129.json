@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-29",
+  "model": "Original normalized Whitney/Maxwell 48-cell mediator, 599D ambient and exact 451D leaf",
+  "operator": "Certified exact rational polynomial centre of 599x599 present-state enclosure on time interval [0,1/100], degree 4, projected with existing exact Q,L",
+  "fixed_clock_series": "(k+1)U_(k+1)=h*sum_(j=0..min(k,4)) A_j U_(k-j) for U_s=hA(s)U, U_0=I, h=1/100",
+  "observer": "8 original source/load current directions plus 47 relative rotor-speed differences and 1 anchor speed; no added material measurements",
+  "verified_primes": [
+    65537,
+    104729
+  ],
+  "measured_runs": [
+    {
+      "prime": 65537,
+      "rank": 451,
+      "first_full_jet_order": 44,
+      "total_orders": 45,
+      "elapsed_seconds": 5.29
+    },
+    {
+      "prime": 104729,
+      "rank": 451,
+      "first_full_jet_order": 44,
+      "total_orders": 45,
+      "elapsed_seconds": 5.47
+    }
+  ],
+  "rank_progress": {
+    "order_0": 56,
+    "order_5": 144,
+    "order_10": 184,
+    "order_15": 224,
+    "order_20": 264,
+    "order_25": 304,
+    "order_30": 344,
+    "order_35": 384,
+    "order_40": 424,
+    "order_41": 432,
+    "order_42": 440,
+    "order_43": 448,
+    "order_44": 451
+  },
+  "exact_conclusion": "The rational-polynomial-centre analytic prescribed-clock ODE has locally injective output Taylor map at start of the slab; nonzero rank in either finite field is an exact full-column-rank certificate over Q for the centre, subject to source digest and exact rational denominator checks.",
+  "inputs_sha256": {
+    "matrix": "26b38d3af9a229961354b815a691a91303317db405444f2d8a20e13342f5f9d2",
+    "leaf": "e334ae4c05a0ec2e2467fe0a9c4387c15d1579072d98ab210e5e4f204aa1ca40",
+    "mediator": "9eedfc278d0e5578d08803af2ba0104211453d6e1baa22bbe412dae0ee948e74"
+  },
+  "limitations": [
+    "No robust singular-value lower bound compared with the 599D polynomial-ball coefficient error; the original unrounded Fourier system is not admitted.",
+    "Only the present-state ODE x'=A(t)x is included; B1/B2 delayed history and ratio map still require a corresponding method-of-steps observation estimate.",
+    "The result proves injectivity, not exponential energy dissipation or contraction. Original controller/load work and physical source measurements remain separate.",
+    "No Agda/Lean kernel execution claimed."
+  ],
+  "status": "EXECUTED_EXACT_RATIONAL_CENTRE_FIXED_CLOCK_ODE_OBSERVABILITY_NOT_DELAYED_RETURN"
+}
