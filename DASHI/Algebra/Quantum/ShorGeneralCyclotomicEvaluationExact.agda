@@ -8,12 +8,18 @@ open import Data.List.Base using (length; replicate; _++_)
 import Data.List.Properties as LP
 open import Data.Maybe.Base using (just; nothing)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
-open import Data.Rational.Base renaming (_+_ to _⊕_; _*_ to _⊗_; -_ to negR) using ()
+import Data.Rational.Base as Rat
 import Data.Rational.Properties as RP
 open import Data.Rational.Tactic.RingSolver using (solve-∀)
 open import Relation.Nullary using (yes; no)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisionProofExact
+
+infixl 6 _⊕_
+infixl 7 _⊗_
+_⊕_ = Rat._+_
+_⊗_ = Rat._*_
+negR = Rat.-_
 
 pow : ℚ → Nat → ℚ
 pow x zero = 1ℚ
@@ -170,3 +176,30 @@ loopConservation fuel p q r@(a ∷ as) d eq x | no _ with fuel
   trans (loopConservation f p (add q (shift (a ∷ []) k))
     (add r (neg (shift (scale a p) k))) d eq x)
     (stepConservation x p q a as)
+
+
+module VerifiedMonic (ps : Poly) where
+  module D = Monic ps
+
+  verified : ∀ r → Σ Division (λ d →
+    (divide D.p r ≡ just d) ×
+    (length (Division.remainder d) < length D.p) ×
+    (∀ x → eval x D.p ⊗ eval x (Division.quotient d) ⊕
+      eval x (Division.remainder d) ≡ eval x r))
+  verified r with D.totalBounded (suc (length r)) [] (trim r)
+    (≤-trans (trimLength r) (n≤1+n (length r)))
+  ... | d , eq , small = d , lift eq , small , conserved d eq
+    where
+      lift : ∀ {d'} → divideLoop (suc (length r)) D.p [] (trim r) ≡ just d' →
+        divide D.p r ≡ just d'
+      lift h rewrite D.trimMonic with RP._≟_ 1ℚ 1ℚ
+      ... | yes _ = h
+      ... | no neq = ⊥-elim (neq refl)
+
+      conserved : ∀ d' → divideLoop (suc (length r)) D.p [] (trim r) ≡ just d' →
+        ∀ x → eval x D.p ⊗ eval x (Division.quotient d') ⊕
+          eval x (Division.remainder d') ≡ eval x r
+      conserved d' h x =
+        trans (loopConservation (suc (length r)) D.p [] (trim r) d' h x)
+          (trans (cong (_⊕ eval x (trim r)) (RP.*-zeroʳ (eval x D.p)))
+            (trans (RP.+-identityˡ (eval x (trim r))) (evalTrim x r)))
