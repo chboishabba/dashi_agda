@@ -139,3 +139,8 @@ See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-38--minim
 ## Cut 39 — literal Fourier and original source costs
 
 See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-39--original-fourier-endpoint-and-literal-source-resource-accounting). Actual character sum and pinned Lean column endpoints; exact source-level operation accounting. Physical resources, original cubic proof and actual cross-model costs remain open.
+
+
+## Cut 40 — native normalized character authority
+
+See [focused P0 ledger](CryptoResourceCubicComplexityP020261202.md#cut-40--native-normalized-character-authority-and-exact-finite-index-transport). Actual existing Gaussian C4 authority, general matrix-to-scalar resolution and pinned Lean Fin reindexing; 44 local symbolic identities. General coefficient, actual resource and cubic global theorem remain open.

@@ -73,4 +73,46 @@ theorem zero_column_nonzero (k : ZMod N) :
 #print axioms column_gram
 #print axioms total_weight
 #print axioms zero_column_nonzero
+
+-- Literal index transport in the pinned Mathlib revision, not an
+-- assumed identification between two distinct proof assistants.
+section FinIndex
+variable [NeZero (N : ℕ)]
+
+noncomputable def finIndex : Fin (N : ℕ) ≃ ZMod N :=
+  (ZMod.finEquiv (N : ℕ)).toEquiv
+
+noncomputable def finForward : Matrix (Fin (N : ℕ)) (Fin (N : ℕ)) ℂ :=
+  (dftMatrix zeta hzeta).submatrix finIndex finIndex
+
+noncomputable def finInverse : Matrix (Fin (N : ℕ)) (Fin (N : ℕ)) ℂ :=
+  (dftMatrix_star zeta hzeta).submatrix finIndex finIndex
+
+theorem fin_inverse_forward :
+    finInverse zeta hzeta * finForward zeta hzeta = 1 := by
+  unfold finInverse finForward
+  rw [Matrix.submatrix_mul_equiv, dft_star_mul]
+  ext i j
+  simp [Matrix.one_apply, finIndex]
+
+theorem fin_forward_inverse :
+    finForward zeta hzeta * finInverse zeta hzeta = 1 := by
+  unfold finInverse finForward
+  rw [Matrix.submatrix_mul_equiv, dft_mul_star]
+  ext i j
+  simp [Matrix.one_apply, finIndex]
+
+theorem fin_scalar_inverse (v : Fin (N : ℕ) → ℂ) :
+    finInverse zeta hzeta *ᵥ (finForward zeta hzeta *ᵥ v) = v := by
+  rw [Matrix.mulVec_mulVec, fin_inverse_forward, Matrix.one_mulVec]
+
+theorem fin_scalar_forward (v : Fin (N : ℕ) → ℂ) :
+    finForward zeta hzeta *ᵥ (finInverse zeta hzeta *ᵥ v) = v := by
+  rw [Matrix.mulVec_mulVec, fin_forward_inverse, Matrix.one_mulVec]
+
+end FinIndex
+
+#print axioms fin_inverse_forward
+#print axioms fin_scalar_inverse
+
 end DASHI.ShorPinnedDFTColumnEndpointExact
