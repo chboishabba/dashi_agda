@@ -107,3 +107,20 @@ tetrahedronDivCurl ab ac ad bc bd cd =
 gaussResidualTransport : (d q i : ℚ) →
   (d - i) - (q - i) ≡ d - q
 gaussResidualTransport d q i = R.solve-∀ d q i
+
+-- Charge continuity must use the same environmental, receiver and source current.
+loadedGaussTransport : (d q env load src : ℚ) →
+  (d - (env + load - src)) - (q - (env + load - src)) ≡ d - q
+loadedGaussTransport d q env load src = R.solve-∀ d q env load src
+
+-- Signed receiver input equals dissipation plus internal storage rate.
+receiverStorageRate : (v z g t : ℚ) →
+  v * (g * v + t * z) ≡
+    (g * v * v + z * z) + z * (t * v - z)
+receiverStorageRate v z g t = R.solve-∀ v z g t
+
+-- Along a zero-loss terminal direction, the quadratic gain vanishes
+-- in a scalar coordinate; its linear source work survives.
+nullDirectionWork : (u i : ℚ) →
+  u * i - 0ℚ * i * i ≡ u * i
+nullDirectionWork u i = R.solve-∀ u i
