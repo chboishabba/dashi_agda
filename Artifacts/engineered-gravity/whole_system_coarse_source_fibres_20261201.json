@@ -134,7 +134,7 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W15 original G4 Maxwell/fluid exchange history consumer source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller",
       "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
@@ -190,7 +190,7 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written; W16 forced Codazzi Robin and conditional homogeneous finite-collar subsidiary uniqueness; W17 original ordered quadratic harmonic covector/gradient, reduced source and normal wall correction source written; W18 full quadratic wall curvature, perturbed tetrad, Israel and independent Ward/Codazzi history consumer; W19 material label-flow and clock-normal curvature consumer; W20 fixed-mode short-collar characteristic IVP proof candidate and source-written original characteristic response; W21 literal stale-pin repair, complete finite directional plan and common-frame quadrature consumer; W22 lossless original shared radial/controller history and common-clock mode plan; actual dense capture replay scoped to extracted original controller",
       "missing_coarse_weld": "Execute actual source and directional/centered/characteristic response, matched refinement and tail, full constraint/long-clock physical exterior, actual native 96 identities at t=12; independent physical emitter.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
@@ -274,8 +274,8 @@
   },
   "original_retarded_all_sector": {
     "checker": "scripts/check_f8_original_retarded_all_sector.py",
-    "blob": "079cc3ef8b7d2f1d7f1d095ef8321bf7e5957d60",
-    "status": "STALE_PIN_REPAIRED_DIRECTIONAL_INPUT_WRITTEN_NOT_EXECUTED",
+    "blob": "3edd23a8aa133edccf246c1bc0b392e82f7ecfdc",
+    "status": "SHARED_HISTORY_SOURCE_WRITTEN_NOT_EXECUTED",
     "scope": "Original common-clock bulk/wall/control histories and finite 15-component reduced retarded collar, independent residual and partial tidal readout; full IBVP and physical receiver unpaid",
     "physical_paid": false
   },
@@ -467,6 +467,49 @@
       "status": "SOURCE_WRITTEN_NOT_EXECUTED",
       "native96": false
     },
+    "physical_paid": false
+  },
+  "w22": {
+    "proof": "Docs/proofs/EngineeredGravitySharedOriginalHistory20261202.md",
+    "helper": {
+      "path": "scripts/check_f8_shared_history.py",
+      "blob": "e7ab0564117729dce1d639c907e227e927c06167",
+      "sha256": "0f15c0c66445fe6ccd1a8c13b871fb06712fa8910c9cd78e91be6b71314c8b67",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_DENSE_ROUNDTRIP"
+    },
+    "capture_replay": {
+      "characteristic_blob": "f559bc7906e3e70156f45aec4dd7e15c9cdd3595",
+      "scope": "EXACT_CHARACTERISTIC_AND_EXTRACTED_ORIGINAL_CONTROLLER_CONSTRUCTOR",
+      "exit_code": 0,
+      "clocks": 44,
+      "shape": [
+        44,
+        3,
+        6,
+        129
+      ],
+      "payload_digest": "09b3746468afd5bbecd1b11974c44b1952057da962ab78adc5ea7de479c04857",
+      "cold_seconds": 0.465306427999991,
+      "warm_seconds": 0.006458432000016501,
+      "controller_max": 5.749703005444418e-8
+    },
+    "radial_replay": {
+      "blob": "d121fca87cbc84975460b66675cbdaa6821dd632",
+      "sha256": "bd5564f7f23b5de1d40b7c535266ec234d21e7ae613a5e882b108b04e18af7b6",
+      "exit_code": 0,
+      "status": "LOCAL_BYTE_IDENTICAL_ALGEBRA_ONLY"
+    },
+    "producer": {
+      "path": "scripts/check_f8_original_retarded_all_sector.py",
+      "blob": "3edd23a8aa133edccf246c1bc0b392e82f7ecfdc"
+    },
+    "direction": {
+      "path": "scripts/check_f8_directional_mode_campaign.py",
+      "blob": "73573f56b38504d30ec1f9231021351b62eaa4dc",
+      "status": "SHARED_HISTORY_AND_COMMON_CLOCK_SOURCE_WRITTEN_NOT_EXECUTED"
+    },
+    "native96": false,
     "physical_paid": false
   }
 }

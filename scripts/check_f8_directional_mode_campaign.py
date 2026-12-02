@@ -96,7 +96,9 @@ def main():
     import check_f8_original_retarded_all_sector as owner
     owner.pins();root=Path(__file__).resolve().parent;work=a.work.resolve();work.mkdir(parents=True,exist_ok=True)
     rows=plan(a.cutoff,a.radial,a.latitude,a.azimuth);manifest=work/'manifest.json'
-    identity=dict(rows=rows,source=sha(root/'check_f8_original_retarded_all_sector.py'),solver=sha(root/'check_f8_original_characteristic_response.py'),consumer=sha(root/'check_f8_original_wall_geometry_history.py'),integration=sha(Path(__file__)),cutoff=a.cutoff)
+    # One time grid across all output modes, including larger cutoffs.
+    dt=min(.001,.15/(1+3*a.cutoff));shared=work/'shared_history.npz'
+    identity=dict(rows=rows,source=sha(root/'check_f8_original_retarded_all_sector.py'),solver=sha(root/'check_f8_original_characteristic_response.py'),consumer=sha(root/'check_f8_original_wall_geometry_history.py'),integration=sha(Path(__file__)),cutoff=a.cutoff,dt=dt,shared_history='shared_history.npz')
     if manifest.exists() and json.loads(manifest.read_text())!=identity:raise ValueError('manifest changed; use fresh workdir')
     if not manifest.exists():atomic(manifest,identity)
     receipt=work/'progress.json';rec=json.loads(receipt.read_text()) if receipt.exists() else {};attempts=0;start=time.monotonic()
@@ -105,6 +107,13 @@ def main():
     def validated(r):
         d,sp,rp,wp=files(r);s,h,w=map(load,(sp,rp,wp));cfg=json.loads(str(s['config']))
         if str(s['identity'])!=owner.identity(cfg) or cfg['K']!=a.cutoff or not np.array_equal(s['k'],[r['k']]) or not np.allclose(s['rotation'],rotation(r['direction']),atol=1e-14):raise ValueError('source mode identity mismatch')
+        from check_f8_shared_history import digest
+        sh=load(shared);payload={k:v for k,v in sh.items() if k not in ('spec','payload_sha256')}
+        if digest(payload)!=str(sh['payload_sha256']) or cfg.get('shared_history_digest')!=str(sh['payload_sha256']):raise ValueError('shared history linkage mismatch')
+        steps=int(np.ceil((s['t'][-1]-s['t'][0])/min(dt,.15*(s['n'][1]-s['n'][0]))))
+        if not np.array_equal(h['t'],np.linspace(s['t'][0],s['t'][-1],steps+1)):raise ValueError('common mode time grid mismatch')
+        expected=hashlib.sha256(json.dumps(dict(source_sha=sha(sp),owner_sha=sha(root/'check_f8_original_retarded_all_sector.py'),implementation=sha(root/'check_f8_original_characteristic_response.py'),k=float(r['k']),steps=steps,zero=False),sort_keys=True).encode()).hexdigest()
+        if str(h['identity'])!=expected:raise ValueError('characteristic response identity mismatch')
         if str(w['source_sha256'])!=sha(sp) or str(w['response_sha256'])!=sha(rp) or not np.array_equal(w['t'],h['t']) or len(h['state'])!=len(h['t']):raise ValueError('incomplete or mismatched response')
         if not all(len(w[k])==len(w['t']) and np.isfinite(w[k]).all() for k in FIELDS):raise ValueError('incomplete curvature packet')
         if not np.isfinite(h['outer_incoming']).all() or np.max(abs(h['outer_incoming']))!=0:raise ValueError('incoming defect')
@@ -116,7 +125,7 @@ def main():
                 if validated(r)[1]!=old['hashes']:raise ValueError('completed packet changed')
                 continue
             d.mkdir(parents=True,exist_ok=True)
-            cmds=[('source',[str(root/'check_f8_original_retarded_all_sector.py'),'source','--work',str(d),'--cutoff',str(a.cutoff),'--mode-k',str(r['k']),'--direction',*map(str,r['direction'])]),('response',[str(root/'check_f8_original_characteristic_response.py'),'--work',str(d),'--mode','0'])]
+            cmds=[('source',[str(root/'check_f8_original_retarded_all_sector.py'),'source','--work',str(d),'--cutoff',str(a.cutoff),'--mode-k',str(r['k']),'--direction',*map(str,r['direction']),'--shared-history',str(shared)]),('response',[str(root/'check_f8_original_characteristic_response.py'),'--work',str(d),'--mode','0','--dt',str(dt)])]
             for stage,cmd in cmds:
                 if stage=='source' and sp.exists():
                     s=load(sp)
