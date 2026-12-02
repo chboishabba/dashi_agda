@@ -99,15 +99,15 @@ def indexed_chart(contract,windows):
         raise ValueError('work unit')
     if not windows or len({w['id'] for w in windows})!=len(windows):
         raise ValueError('unique time bins required')
-    durations=[];dimensions=[];end=None
+    durations=[];dimensions=[];spans=[];end=None
     for w in windows:
         a,b=q(w['start_s']),q(w['end_s'])
         n=w['modes']
         if not isinstance(w['id'],str) or not w['id'] or type(n)!=int or n<1 or b<=a or (end is not None and a!=end):
             raise ValueError('incomplete or overlapping clock')
-        durations.append(b-a);dimensions.append(n);end=b
+        durations.append(b-a);dimensions.append(n);spans.append((a,b));end=b
     return dict(contract=dict(contract),windows=tuple(w['id'] for w in windows),
-                durations=tuple(durations),dimensions=tuple(dimensions),
+                durations=tuple(durations),dimensions=tuple(dimensions),spans=tuple(spans),
                 duration=sum(durations),dimension=sum(dimensions),
                 physical_admission=False)
 
