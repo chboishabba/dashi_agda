@@ -1,0 +1,22 @@
+{
+  "status": "independent_js_campaign_pass",
+  "kernelAccepted": false,
+  "nativeProductionRuntime": false,
+  "receipt": {
+    "counterRoundtrips": 65537,
+    "carryBorrow": 65537,
+    "bigBoundary": 1280,
+    "cm2Transitions": 100000,
+    "cm2HistorySteps": 24328,
+    "cm2TerminalOutputs": 2437,
+    "tmPrograms": 512,
+    "tmTransitions": 139206,
+    "tmTerminalOutputs": 10262,
+    "tmTapeCellChecks": 22631252,
+    "tmBlankExtensions": 58323,
+    "busyBeaverSteps": 6,
+    "busyBeaverMarks": 4,
+    "growingTapeSteps": 1024,
+    "growingTapeMarks": 1024
+  }
+}

@@ -1,6 +1,7 @@
 module DASHI.Unified.PNFHyperfabric where
 
 open import Agda.Builtin.Bool using (false)
+open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Empty using (⊥)
 open import Data.List.Base using (List; _∷_; [])
@@ -55,3 +56,108 @@ pnfContextualSemanticFractranZKPFrame :
   ParetoSnowballTOE.TOEZKPFrame
 pnfContextualSemanticFractranZKPFrame =
   ContextualTOE.canonicalContextualSemanticFractranTOEZKPFrame
+
+------------------------------------------------------------------------
+-- Executable time-indexed section / inverse-limit history.
+------------------------------------------------------------------------
+
+import DASHI.ComputerScience.HyperfabricUniversalHistoryExact as Computation
+import DASHI.Foundations.StratifiedResolutionTowerExact as HistoryTower
+
+pnfInfiniteGrowthHistory :
+  HistoryTower.InverseLimitPoint Computation.Growth.H.prefixTower
+pnfInfiniteGrowthHistory = Computation.Growth.whole (Computation.cfg 0 0 0)
+
+pnfInfiniteGrowthHistoryLive :
+  Computation.Growth.LiveEnclosure (Computation.cfg 0 0 0)
+pnfInfiniteGrowthHistoryLive = Computation.growthWholeLive
+
+import DASHI.ComputerScience.HyperfabricGuardedStalkComputationExact as GuardedComputation
+
+pnfSpatialGrowthHistory :
+  HistoryTower.InverseLimitPoint GuardedComputation.Growth.S.H.prefixTower
+pnfSpatialGrowthHistory =
+  GuardedComputation.Growth.S.whole (Computation.cfg 0 0 0)
+
+pnfSpatialGrowthHistoryLive :
+  GuardedComputation.Growth.S.LiveEnclosure (Computation.cfg 0 0 0)
+pnfSpatialGrowthHistoryLive = GuardedComputation.growthLive
+
+import DASHI.ComputerScience.HyperfabricCM2UniversalityAdapterExact as CM2
+
+pnfCM2SpatialSimulation :
+  (p : CM2.CM2Program) (s : Computation.Config) →
+  GuardedComputation.spatialStep (CM2.compile p) s ≡ CM2.cm2Step p s
+pnfCM2SpatialSimulation = CM2.geometryCorrect
+
+import DASHI.ComputerScience.HyperfabricNetworkCertificateExamplesExact as DecisionExamples
+
+pnfInfiniteGrowthTargetExcluded :
+  (n : Nat) → DecisionExamples.Growth.Fine.Avoids
+    DecisionExamples.Growth.FineTarget n
+pnfInfiniteGrowthTargetExcluded = DecisionExamples.growthExcluded
+
+
+------------------------------------------------------------------------
+-- Native balanced signed-radix computational universality routes.
+------------------------------------------------------------------------
+import DASHI.ComputerScience.HyperfabricBalancedExecutionExact as BalancedExec
+import DASHI.ComputerScience.HyperfabricBalancedTapeUniversalityExact as BalancedTM
+
+pnfBalancedFiniteTableSimulator : BalancedTM.FiniteTableSimulation
+pnfBalancedFiniteTableSimulator = BalancedTM.canonicalFiniteTableSimulation
+
+pnfBalancedCM2History :
+  (p : CM2.CM2Program) (s : Computation.Config) (n : Nat) →
+  BalancedExec.mapMaybe BalancedExec.decode
+    (BalancedExec.Simulation.Native.at p (BalancedExec.encode s) n)
+  ≡ BalancedExec.Simulation.Source.at p s n
+pnfBalancedCM2History = BalancedExec.Simulation.allTimeDecoded
+
+
+import DASHI.ComputerScience.HyperfabricFractranCompilerExact as Fractran
+
+pnfFractranCM2Boundary :
+  (p : CM2.CM2Program) (s : Computation.Config) (n : Nat) →
+  Fractran.Simulation.decodeMaybe
+    (Fractran.Simulation.Micro.at p (Fractran.encode s)
+      (Fractran.Simulation.double p n))
+  ≡ Fractran.Simulation.Source.at p s n
+pnfFractranCM2Boundary = Fractran.Simulation.decodedBoundary
+
+
+------------------------------------------------------------------------
+-- Concrete integer FRACTRAN universality, not an assumed arithmetic seam.
+------------------------------------------------------------------------
+import Agda.Builtin.Maybe as Maybe
+import DASHI.ComputerScience.HyperfabricFreshPrimeAtlasExact as PrimeAtlas
+import DASHI.ComputerScience.HyperfabricFractranPrimeArithmeticExact as PrimeArithmetic
+import DASHI.ComputerScience.HyperfabricFractranTraceExact as FractranTrace
+
+pnfCertifiedControlPrimeAtlas : PrimeAtlas.CertifiedControlAtlas
+pnfCertifiedControlPrimeAtlas = PrimeAtlas.canonicalControlAtlas
+
+module PNFIntegerFractran (p : CM2.CM2Program) where
+  module Exact = PrimeArithmetic.CM2 p
+  boundary :
+    (s : Computation.Config) (n : Nat) →
+    Exact.W.Integer.at (Exact.rawEncode s) (Fractran.Simulation.double p n)
+    ≡ BalancedExec.mapMaybe Exact.rawEncode (Fractran.Simulation.Source.at p s n)
+  boundary = Exact.boundary
+
+module PNFFractranTrace (p : Computation.Program) where
+  open FractranTrace.MicroHistory p public
+
+import DASHI.ComputerScience.HyperfabricCFGNetworkWeldExact as CFGNetwork
+import DASHI.ComputerScience.HyperfabricTypedStateTransportExact as TypedTransport
+
+module PNFCFGNetwork (p : Computation.Program) where
+  open CFGNetwork.CFG p public
+
+module PNFTypedTransport (advance : TypedTransport.State → Maybe.Maybe TypedTransport.State) where
+  open TypedTransport.Transport advance public
+
+import DASHI.ComputerScience.HyperfabricGraphCopyWrapExact as GraphCopyWrap
+
+module PNFGraphCopyWrap where
+  open GraphCopyWrap public
