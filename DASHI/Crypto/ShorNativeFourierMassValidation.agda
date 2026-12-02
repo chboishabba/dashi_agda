@@ -17,3 +17,4 @@ import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisionProofExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisorIndexExact
+import DASHI.Algebra.Quantum.ShorGeneralCyclotomicCanonicalCarrierExact
