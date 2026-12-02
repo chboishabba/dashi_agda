@@ -16,6 +16,7 @@
 #include "pi_p0_affine_edge_retry.hpp"
 #include "pi_p0_valuation_trace_dag.hpp"
 #include "pi_p0_stable_prefix_forest.hpp"
+#include "pi_p0_canonical_trace_cache.hpp"
 #include "pi_p0_prefix_checkpoint.hpp"
 #include <fcntl.h>
 #include <unistd.h>
@@ -535,7 +536,7 @@ int main(int argc,char** argv){
    std::array<char*,5> v;for(size_t j=0;j<a.size();++j)v[j]=a[j].data();
    unsigned next=i+1<depths.size()?depths[i+1]/14+2:0;
    if(runCertificate(5,v.data(),(forestMode||sharedMode)?nullptr:&session,next,forestMode?&forest:nullptr,sharedMode?&shared:nullptr))return 1;
-   if(resumeMode&&shared.arithmetic.last.value){
+   if(resumeMode&&shared.arithmetic.last.value&&shared.arithmetic.lastN<=paper9_valuation::PrefixCheckpoint::defaultReplayLimit){
     auto start=Clock::now();auto tmp=stem.string()+".checkpoint.tmp",final=stem.string()+".checkpoint";
     {std::ofstream out(tmp,std::ios::binary|std::ios::trunc);require(bool(out),"checkpoint open");
      paper9_valuation::PrefixCheckpoint::write(out,shared.arithmetic);out.close();require(bool(out),"checkpoint close");}
