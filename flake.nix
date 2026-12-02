@@ -216,7 +216,7 @@
             2>"$outdir/$base.stat.txt" || true
 
           # Parse stat to witness JSON (stat file written by now)
-          ${zkperf-parse}/bin/zkperf-parse "$OUTDIR/$BASE.stat.txt" "$FILE" \
+          ${zkperfParse}/bin/zkperf-parse "$OUTDIR/$BASE.stat.txt" "$FILE" \
             > "$OUTDIR/$BASE.witness.json" 2>/dev/null || true
 
           echo "=== $BASE recorded ==="
@@ -224,7 +224,7 @@
         '';
 
         # Script: batch record all .agda files
-        agda-record-all = pkgs.writeShellScriptBin "agda-record-all" ''
+        agdaRecordAll = pkgs.writeShellScriptBin "agda-record-all" ''
           set -euo pipefail
           DIR="''${1:-.}"
           OUTDIR="''${2:-recordings}"
@@ -232,19 +232,19 @@
 
           for f in "$DIR"/*.agda; do
             [ -f "$f" ] || continue
-            ${agda-record}/bin/agda-record "$f" "$OUTDIR"
+            ${agdaRecord}/bin/agda-record "$f" "$OUTDIR"
           done
 
           if [ -d "$DIR/Verification" ]; then
             for f in "$DIR"/Verification/*.agda; do
               [ -f "$f" ] || continue
-              ${agda-record}/bin/agda-record "$f" "$OUTDIR"
+              ${agdaRecord}/bin/agda-record "$f" "$OUTDIR"
             done
           fi
 
           echo "=== All recorded ==="
-          echo "Witnesses: $(wc -l < "$outdir/all_witnesses.jsonl")"
-          cat "$outdir/commitment.json"
+          echo "Witnesses: $(wc -l < "$OUTDIR/all_witnesses.jsonl")"
+          cat "$OUTDIR/commitment.json"
         '';
       in {
         checks = {
@@ -253,13 +253,8 @@
           merge-smoke = mergeSmokeCheck;
         };
 
-          echo "=== All recorded ==="
-          echo "Witnesses: $(wc -l < "$OUTDIR/all_witnesses.jsonl")"
-          cat "$OUTDIR/commitment.json"
-        '';
-
         checkAll = pkgs.runCommand "dashi-agda-check" {
-          buildInputs = [ agdaWithStdlib ];
+          buildInputs = [ agdaWithDashiDeps ];
           src = ./.;
         } ''
           mkdir -p $out
@@ -277,7 +272,6 @@
           echo "$ok OK, $fail FAIL" | tee -a $out/check.log
         '';
 
-      in {
         packages = {
           default = dashiAgda;
           dashi-agda = dashiAgda;
@@ -325,9 +319,9 @@
           buildInputs = [
             agdaWithDashiDeps
             perf
-            zkperf-parse
-            agda-record
-            agda-record-all
+            zkperfParse
+            agdaRecord
+            agdaRecordAll
             pkgs.python3
           ];
           shellHook = ''
