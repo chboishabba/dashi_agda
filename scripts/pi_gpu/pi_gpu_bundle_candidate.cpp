@@ -43,9 +43,11 @@ int main(int argc,char** argv){try{
  unsigned digitLimit=14*(cutoffCap-1)-1;
  std::string mode=session?std::string("--compact-trace-")+std::string(argv[1]).substr(10):argv[4];
  // The session flag prefix is "--session-" (10 bytes).
+ bool replay=mode=="--compact-trace-gpu-ntt-replay"||mode=="--compact-trace-gpu-schoolbook-replay";
+ auto admission=replay?GPUAdmission::independentReplay:GPUAdmission::exhaustive;
  bool forest=mode=="--compact-trace-gpu-ntt-forest"||mode=="--compact-trace-gpu-schoolbook-forest";
- bool ntt=mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-ntt-forest";
- need(forest||mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-schoolbook");
+ bool ntt=mode=="--compact-trace-gpu-ntt-replay"||mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-ntt-forest";
+ need(replay||forest||mode=="--compact-trace-gpu-ntt"||mode=="--compact-trace-gpu-schoolbook");
  std::vector<unsigned> depths;std::filesystem::path directory;
  size_t budget=64u*1024u*1024u;
  if(session){
@@ -65,17 +67,18 @@ int main(int argc,char** argv){try{
   need(words>=1);U cap=4;while(cap<4*words)cap*=2;
   std::array<std::string,3> names{path("limb_ntt_reverse_u32"),path("limb_ntt_butterfly_u32"),path("limb_ntt_product_u32")};
   std::array<const char*,3> shaders{names[0].c_str(),names[1].c_str(),names[2].c_str()};
-  ResidentNTT gpu(h,cap,shaders);
+  ResidentNTT gpu(h,cap,shaders);gpu.admission=admission;
   if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3]);
-  else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap);
+  else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap,admission);
   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" payload_bytes="<<gpu.storageBytes<<"\n";
  }else{
   std::array<std::string,9> names{valuation,path("limb_partial_u32"),path("limb_reduce_u32"),path("limb_carry_init_u32"),path("limb_carry_scan_u32"),path("limb_carry_emit_u32"),path("limb_carry_block_u32"),path("limb_carry_offset_u32"),path("limb_refusal_u32")};
   std::array<const char*,9> shaders{};for(size_t i=0;i<names.size();++i)shaders[i]=names[i].c_str();
   ResidentProducts gpu(h);gpu.setup(shaders);
   if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3]);
-  else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap);
+  else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap,admission);
   std::cout<<"GPU_CANDIDATE backend=schoolbook joins="<<joins<<" submissions="<<gpu.submissions<<"\n";
  }
+ if(replay)std::cout<<"GPU_ADMISSION policy=independent_replay_pending\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

@@ -32,7 +32,8 @@ MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
 
 GPU_FOREST_MODES = {"gpu_ntt_forest":"--compact-trace-gpu-ntt-forest","gpu_schoolbook_forest":"--compact-trace-gpu-schoolbook-forest"}
 GPU_MODES = {"gpu_ntt":"--compact-trace-gpu-ntt","gpu_schoolbook":"--compact-trace-gpu-schoolbook",**GPU_FOREST_MODES}
-ALL_MODES = {**MODES, **GPU_MODES}
+GPU_REPLAY_MODES = {"gpu_ntt_replay":"--compact-trace-gpu-ntt-replay", "gpu_schoolbook_replay":"--compact-trace-gpu-schoolbook-replay"}
+ALL_MODES = {**MODES, **GPU_MODES, **GPU_REPLAY_MODES}
 
 def digest(path):
     h=hashlib.sha256()
@@ -335,6 +336,8 @@ def produce(binary,root,depths,mode,timeout=60):
         if peak<=0: raise ValueError("RSS")
         certs=parse_records(proc.stdout,"CERT")
         if len(certs)!=1: raise ValueError("producer certificate count")
+        if mode in GPU_REPLAY_MODES:
+            if parse_records(proc.stdout,"GPU_ADMISSION")!=[{"policy":"independent_replay_pending"}]: raise ValueError("unadmitted GPU policy mismatch")
         result=seal(stage,root,depths,mode,certs[0])
         return dict(**result,produce_seconds=produce_seconds,total_seconds=monotonic()-start,
             producer_peak_rss_kib=peak,stdout=proc.stdout,stderr=proc.stderr)

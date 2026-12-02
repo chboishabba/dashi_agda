@@ -5,12 +5,14 @@
 // costs. No software fallback or correctness promotion from timing.
 #include "pi_gpu_ntt_exact.hpp"
 #include "pi_gpu_ntt_batch.hpp"
+#include "pi_gpu_admission.hpp"
 struct ResidentNTT {
  using Pool=ResidentProducts;
  using Operand=Pool::Operand;
  static constexpr size_t batchCap=Pool::batchCap;
  Pool gpu;
  U cap;
+ GPUAdmission admission=GPUAdmission::exhaustive;
  size_t products=0,transforms=0,dispatches=0,storageBytes=0,chunks=0;
  double atlasSetupMs=0,encodeMs=0,transferSubmitMs=0,crtMs=0;
  explicit ResidentNTT(Host& h,U capacity,const std::array<const char*,3>& spv):gpu(h),cap(capacity){
@@ -130,8 +132,10 @@ struct ResidentNTT {
     start=std::chrono::steady_clock::now();auto w=reconstruct(sh,a,b);
     crtMs+=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
     // Exact independent residues and integer parity remain mandatory.
+    if(admission==GPUAdmission::exhaustive){
     need(a==paper9_ntt::residue(x.first,x.second,sh.n,p0)&&b==paper9_ntt::residue(x.first,x.second,sh.n,p1));
     need(readWords(w.data(),w.size())==readWords(x.first.data(),x.first.size())*readWords(x.second.data(),x.second.size()));
+    }
     out.push_back(std::move(w));++products;
    }
    ++chunks;

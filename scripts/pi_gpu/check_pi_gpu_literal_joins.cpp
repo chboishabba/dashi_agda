@@ -45,8 +45,9 @@ static P9::LedgerCut deviceCut(Host& h,const char* shader,const P9::Node& l,cons
 // share a prime. Concatenate rows for one hardware dispatch and recover
 // cuts by the ordered per-join boundaries. The original deviceCut above
 // remains the independent single-join device referee.
-static std::vector<P9::LedgerCut> batchDeviceCuts(Host& h,const char* shader,
- const std::vector<std::pair<const P9::Node*,const P9::Node*>>& joins,size_t& submissions){
+template<class Dispatch>
+static std::vector<P9::LedgerCut> batchDeviceCuts(Host&,const char*,
+ const std::vector<std::pair<const P9::Node*,const P9::Node*>>& joins,size_t& submissions,Dispatch&& dispatch){
  need(!joins.empty());
  struct KeyRow {U prime;V exponents;};
  std::vector<KeyRow> rows;std::vector<size_t> ends;Words input;
@@ -63,8 +64,7 @@ static std::vector<P9::LedgerCut> batchDeviceCuts(Host& h,const char* shader,
  std::vector<P9::LedgerCut> cuts(joins.size());Words output;
  if(!rows.empty()){
   need(rows.size()<=UINT32_MAX/4);
-  U n=static_cast<U>(rows.size());
-  output=Job(h).run(shader,{input},input.size(),{n},(n+255)/256,1,256);++submissions;
+  output=dispatch(input);++submissions;
   need(output.size()==input.size());
  }
  size_t first=0;
@@ -83,6 +83,13 @@ static std::vector<P9::LedgerCut> batchDeviceCuts(Host& h,const char* shader,
   need(same(cut.g,ref.g)&&same(cut.p,ref.p)&&same(cut.q,ref.q));first=ends[j];
  }
  need(first==rows.size());return cuts;
+}
+static std::vector<P9::LedgerCut> batchDeviceCuts(Host& h,const char* shader,
+ const std::vector<std::pair<const P9::Node*,const P9::Node*>>& joins,size_t& submissions){
+ return batchDeviceCuts(h,shader,joins,submissions,[&](const Words& input){
+  U n=static_cast<U>(input.size()/4);
+  return Job(h).run(shader,{input},input.size(),{n},(n+255)/256,1,256);
+ });
 }
 #ifndef PAPER9_LITERAL_NO_MAIN
 int main(int argc,char** argv){try{

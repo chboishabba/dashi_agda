@@ -2,6 +2,8 @@
 // Original midpoint tree, ordered dependency levels, no CPU arithmetic fallback.
 // Leaf construction, exact division, valuation and sign remain existing owners.
 #include "../paper9_native_receipt_format.hpp"
+#include "pi_gpu_admission.hpp"
+#include "pi_gpu_valuation_resident.hpp"
 namespace paper9_gpu_tree {
 struct Entry {unsigned a,b,level;size_t l,r;P9::Node node;Z factor=1;};
 struct Plan {
@@ -17,9 +19,10 @@ struct Plan {
 };
 static void factorText(std::ostream& os,const Z& z){os<<z.get_str()<<'\n';}
 template<class Backend>
-static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins,std::ostream* canonical=nullptr,unsigned cutoffCap=256){
+static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,unsigned b,size_t& joins,std::ostream* canonical=nullptr,unsigned cutoffCap=256,GPUAdmission admission=GPUAdmission::exhaustive,ResidentValuation* retainedValuation=nullptr){
  need(a<b&&b<=cutoffCap&&cutoffCap<=(1u<<20));
  size_t valuationSubmissions=0,releasedChildren=0;
+ ResidentValuation localValuation(h,valuationSpv);auto& valuation=retainedValuation?*retainedValuation:localValuation;
  P9::Atlas atlas(6*b);Plan plan;size_t root=plan.build(a,b,atlas);
  for(size_t level=1;level<plan.levels.size();++level){
   auto& row=plan.levels[level];
@@ -32,7 +35,7 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
     const auto& e=plan.nodes[row[j]];
     children.emplace_back(&plan.nodes[e.l].node,&plan.nodes[e.r].node);
    }
-   auto cuts=batchDeviceCuts(h,valuationSpv,children,valuationSubmissions);
+   auto cuts=batchDeviceCuts(h,valuationSpv,children,valuationSubmissions,[&](const Words& w){return valuation.run(w);});
    need(cuts.size()==last-first);
    for(size_t j=first;j<last;++j){
     size_t idx=row[j];auto& e=plan.nodes[idx];const auto& l=plan.nodes[e.l].node;const auto& r=plan.nodes[e.r].node;
@@ -43,13 +46,15 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
     for(auto& xy:task.ops)inputs.emplace_back(magnitude(xy.first),magnitude(xy.second));
     pending.push_back(std::move(task));
    }
-   auto out=gpu.run(inputs);
+   auto out=gpu.run(inputs);need(out.size()==inputs.size());
    for(size_t j=0;j<pending.size();++j){
     auto& task=pending[j];std::array<Z,4> z;
     for(size_t i=0;i<4;++i){auto& w=out[4*j+i];auto& xy=task.ops[i];z[i]=readWords(w.data(),w.size());
-     if((xy.first<0)!=(xy.second<0))z[i]=-z[i];need(z[i]==xy.first*xy.second);}
+     if((xy.first<0)!=(xy.second<0))z[i]=-z[i];
+     if(admission==GPUAdmission::exhaustive)need(z[i]==xy.first*xy.second);}
     Triple t{z[0],z[1],z[2]+z[3]};auto& e=plan.nodes[task.idx];
-    need(abs(t.p)==P9::product(task.cut.p,0,task.cut.p.size())&&t.q==P9::product(task.cut.q,0,task.cut.q.size()));
+    need(t.q>0);
+    if(admission==GPUAdmission::exhaustive)need(abs(t.p)==P9::product(task.cut.p,0,task.cut.p.size())&&t.q==P9::product(task.cut.q,0,task.cut.q.size()));
     e.node={std::move(t),std::move(task.cut.p),std::move(task.cut.q)};++joins;
     // Literal midpoint topology is a tree: each child has exactly one
     // consumer. Keep its address and factor, release its arithmetic fibre.
@@ -60,10 +65,13 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
  need(releasedChildren==2*size_t(b-a-1));
  // Original canonical factor stream, independent walk, and original GMP root.
  std::ostringstream got,refTrace;for(auto& e:plan.nodes)if(e.level)factorText(got,e.factor);
- auto cpu=P9::walk(a,b,&atlas,1,true,&refTrace,factorText);auto ref=split(a,b,2);
- const auto& node=plan.nodes[root].node;need(got.str()==refTrace.str());
- need(node.x.p==cpu.x.p&&node.x.q==cpu.x.q&&node.x.t==cpu.x.t);
- need(node.x.p==ref.p&&node.x.q==ref.q&&node.x.t==ref.t);
+ const auto& node=plan.nodes[root].node;
+ if(admission==GPUAdmission::exhaustive){
+  auto cpu=P9::walk(a,b,&atlas,1,true,&refTrace,factorText);auto ref=split(a,b,2);
+  need(got.str()==refTrace.str());
+  need(node.x.p==cpu.x.p&&node.x.q==cpu.x.q&&node.x.t==cpu.x.t);
+  need(node.x.p==ref.p&&node.x.q==ref.q&&node.x.t==ref.t);
+ }
  if(canonical){
   canonical->write("P9GCD1\n",7);paper9_receipt::writeU32(*canonical,b-a);
   // The compact receipt format is rooted at zero, not arbitrary intervals.
@@ -71,13 +79,14 @@ static P9::Node run(Host& h,Backend& gpu,const char* valuationSpv,unsigned a,uns
   for(const auto& e:plan.nodes)if(e.level)paper9_receipt::writeFactor(*canonical,e.factor);
   need(bool(*canonical));
  }
- std::cout<<"RESIDENT_TREE interval="<<a<<":"<<b<<" levels="<<plan.levels.size()<<" valuation_submissions="<<valuationSubmissions<<" released_children="<<releasedChildren<<" trace_sha="<<sha(got.str())<<" exact=1\n"<<std::flush;
+ std::cout<<"RESIDENT_TREE interval="<<a<<":"<<b<<" levels="<<plan.levels.size()<<" valuation_submissions="<<valuationSubmissions<<" released_children="<<releasedChildren<<" trace_sha="<<sha(got.str())<<" policy="<<(admission==GPUAdmission::exhaustive?"exhaustive":"independent_replay_pending")<<"\n"<<std::flush;
  return node;
 }
 // Same literal native receipt and one-floor endpoint as original GMP.
 template<class Root,class Trace>
 static void certifySource(Root&& root,Trace&& emit,unsigned digits,
- const char* receiptPath=nullptr,const char* tracePath=nullptr,unsigned cutoffCap=256){
+ const char* receiptPath=nullptr,const char* tracePath=nullptr,unsigned cutoffCap=256,GPUAdmission admission=GPUAdmission::exhaustive){
+ need(admission==GPUAdmission::exhaustive||(receiptPath&&tracePath));
  need((receiptPath==nullptr)==(tracePath==nullptr)&&cutoffCap>=2&&cutoffCap<=(1u<<20)&&digits/14+2<=cutoffCap);
  unsigned n=digits/14+2,bits=static_cast<unsigned>(ceil(digits*log2(10.0)))+64;
  Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
@@ -93,17 +102,18 @@ static void certifySource(Root&& root,Trace&& emit,unsigned digits,
   Z x=floor_div(w.lowN*decimal,w.lowD);
   need(x*w.lowD<=w.lowN*decimal&&w.lowN*decimal<(x+1)*w.lowD);
   if(w.highN*decimal<(x+1)*w.highD){
-   auto receipt=::certify(digits,2,true,true);auto output=x.get_str();
-   need(output.size()==receipt.length&&sha(output)==receipt.digest);
+   auto output=x.get_str();auto digest=sha(output);
+   need(output.size()==size_t(digits)+1&&output.front()=='3');
+   if(admission==GPUAdmission::exhaustive){auto receipt=::certify(digits,2,true,true);need(output.size()==receipt.length&&digest==receipt.digest);}
    if(receiptPath){
     std::ofstream out(receiptPath),factors(tracePath,std::ios::binary);
     need(bool(out)&&bool(factors));
     paper9_receipt::writeReceipt(out,digits,n,bits,s,adjacent,z,scale,w,output);
     emit(n,factors);
     out.close();factors.close();need(bool(out)&&bool(factors));
-    std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits<<" sha="<<receipt.digest<<"\n";
+    std::cout<<"CERT digits="<<digits<<" cutoff="<<n<<" bits="<<bits<<" sha="<<digest<<"\n";
    }
-   std::cout<<"RESIDENT_CERTIFIED digits="<<digits<<" cutoff="<<n<<" attempts="<<attempt<<" sha="<<receipt.digest<<"\n"<<std::flush;return;
+   std::cout<<(admission==GPUAdmission::exhaustive?"RESIDENT_CERTIFIED":"GPU_UNADMITTED")<<" digits="<<digits<<" cutoff="<<n<<" attempts="<<attempt<<" sha="<<digest<<"\n"<<std::flush;return;
   }
   n+=std::max(1u,n/16);bits+=std::max(32u,bits/16);
  }
@@ -111,14 +121,15 @@ static void certifySource(Root&& root,Trace&& emit,unsigned digits,
 }
 template<class Backend>
 static void certifyDigits(Host& h,Backend& gpu,const char* valuationSpv,unsigned digits,size_t& joins,
- const char* receiptPath=nullptr,const char* tracePath=nullptr,unsigned cutoffCap=256){
+ const char* receiptPath=nullptr,const char* tracePath=nullptr,unsigned cutoffCap=256,GPUAdmission admission=GPUAdmission::exhaustive){
+ ResidentValuation valuation(h,valuationSpv);
  std::string bytes;
  certifySource([&](unsigned n){
   std::ostringstream trace(std::ios::out|std::ios::binary);
-  auto node=run(h,gpu,valuationSpv,0,n,joins,tracePath?&trace:nullptr,cutoffCap);
+  auto node=run(h,gpu,valuationSpv,0,n,joins,tracePath?&trace:nullptr,cutoffCap,admission,&valuation);
   if(tracePath)bytes=trace.str();
   return std::move(node.x);
  },[&](unsigned,std::ostream& out){out.write(bytes.data(),static_cast<std::streamsize>(bytes.size()));},
- digits,receiptPath,tracePath,cutoffCap);
+ digits,receiptPath,tracePath,cutoffCap,admission);
 }
 }
