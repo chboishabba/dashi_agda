@@ -1,7 +1,7 @@
 // Section101: bounded weak 2-CNF backdoor, original-clause branching and Section76 implication graph.
 function kernel(M){
  const ck=(x,m)=>{if(!x)throw Error(m||"backdoor")},seq=n=>Array.from({length:n},(_,i)=>i);
- function solve(n,F,r,B){
+ function solve(n,F,r,B,preflight=false){
   ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(r)&&r>=0&&F.every(c=>Array.isArray(c)&&c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n)));
   let stats={nodes:0,branches:0,units:0,twoSAT:0,edgeVisits:0,maxDepth:0};
   const cost=1+n+F.reduce((s,c)=>s+1+c.length,0);
@@ -25,8 +25,10 @@ function kernel(M){
    for(let l of C)for(let v of [Number(l>0),Number(l<0)]){stats.branches++;B.pay(1+n);let i=Math.abs(l)-1,D=A.slice();D[i]=v;let q=walk(set(F,v?i+1:-i-1),D,k-1,depth+1);if(q)return q}
    return null
   }
+  function deletion(C,k,S){B.pay(1+C.length);let c=C.find(c=>c.length>2);if(!c)return S;if(!k)return null;let O=seq(n).map(()=>0);for(let c of C)if(c.length>2)for(let l of c){B.pay();O[Math.abs(l)-1]++}for(let l of c.slice().sort((a,b)=>O[Math.abs(b)-1]-O[Math.abs(a)-1])){let i=Math.abs(l);B.pay(1+C.reduce((s,c)=>s+1+c.length,0));let z=deletion(C.map(c=>c.filter(l=>Math.abs(l)!==i)),k-1,S.concat([i]));if(z)return z}return null}
+  function assign(C,S,j,A){B.pay(1+n);if(j===S.length){let z=two(C,A);return z===null?null:{x:z,depth:S.length}}let i=S[j];for(let v of [0,1]){let D=A.slice();D[i-1]=v;let q=assign(set(C,v?i:-i),S,j+1,D);if(q)return q}return null}
   try{B.pay(cost);let C=F.map(c=>[...new Set(c)]).filter(c=>!c.some(l=>c.includes(-l)));if(C.some(c=>c.length>3))return {status:"UNKNOWN",reason:"arity",stats,work:B.cap-B.left};
-   let q=walk(C,seq(n).map(()=>-1),Math.min(r,n),0);if(!q)return {status:"NO_BOUNDED_EXIT",stats,work:B.cap-B.left};B.pay(cost);ck(M.valid(F,q.x),"original");return {status:"WITNESS",witness:String(q.x),depth:q.depth,stats,work:B.cap-B.left}
+   let q=null;if(preflight){let S=deletion(C,Math.min(r,n),[]);if(S){stats.deletion=S;q=assign(C,S,0,seq(n).map(()=>-1));if(!q)return {status:'NO_BOUNDED_EXIT',stats,work:B.cap-B.left}}}if(!q)q=walk(C,seq(n).map(()=>-1),Math.min(r,n),0);if(!q)return {status:"NO_BOUNDED_EXIT",stats,work:B.cap-B.left};B.pay(cost);ck(M.valid(F,q.x),"original");return {status:"WITNESS",witness:String(q.x),depth:q.depth,stats,work:B.cap-B.left}
   }catch(e){if(e instanceof M.Refusal)return {status:"UNKNOWN",reason:"cap",stats,work:B.cap-B.left};throw e}
  }
  return {solve}
