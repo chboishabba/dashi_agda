@@ -331,3 +331,7 @@ Native verifier is a standalone C++17/GMP integer consumer: no producer, valuati
 ### P0 — all-retained durable forest
 
 COMP6y adds P9FOREST2 and staged exact independent source replay using only previously verified interval terminals. CPU resume wired; legacy reader retained. GPU snapshot integration, full native/publication and hardware acceptance pending. No speed claim.
+
+### P0 — native replay differential and equal-verifier GPU comparison
+
+Committed standalone regression check_paper9_native_replay.py exact local blob 4f8439fe7a90ea22c40ecbbc8af109546f4e125f: 11 independent generated fixtures plus seven existing original-writer fixture pairs (54 successful replay invocations over three repetitions), 27 refusal controls. Local median native process replay 0.1023 s at 100000 digits; no measured comparison against the original Python owner yet. --reference runs the actual Python owner with alternating order and identical bytes and prefixes. The receipt runner builds the native verifier and executes both reference comparison and publication attacks for both engines. GPU matched campaign explicitly selects PAPER9_GPU_REPLAY_ENGINE=python|native, uses same engine for every arm, fingerprints binary/source, and rejects stale checkpoint engine. The native CLI is compact-only and intentionally has no fallback. Hardware and full cross-engine publication runner pending. No CI.

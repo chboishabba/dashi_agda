@@ -3,12 +3,12 @@
 A synthetic producer is used only to attack the publication boundary;
 it is never an alternate GPU execution path.
 """
-import hashlib, pathlib, sys, tempfile
+import pathlib, subprocess, sys, tempfile
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 import paper9_gmp_proof_bundle as B
 
 def main():
-    source=pathlib.Path(sys.argv[1])
+    source=pathlib.Path(sys.argv[1]); native=pathlib.Path(sys.argv[2]) if len(sys.argv)>2 else None
     receipt=(source/"16.receipt").read_text()
     trace=(source/"16.trace").read_bytes()
     lines=dict((l.split()[0],l.split()[1:]) for l in receipt.splitlines())
@@ -33,13 +33,13 @@ def main():
                 +("print('GPU_ADMISSION policy=independent_replay_pending')\n" if policy else ""))
             producer.chmod(0o700);before=set(root.iterdir())
             try:
-                result=B.produce(producer,root,[0,16],"gpu_ntt_device_replay",timeout=30)
-            except (ValueError,OSError):
+                result=B.produce(producer,root,[0,16],"gpu_ntt_device_replay",timeout=30,native_replay=native)
+            except (ValueError,OSError,subprocess.CalledProcessError):
                 if admit or set(root.iterdir())!=before: raise
             else:
-                if not admit or B.verify(root/result["bundle"])!=result["manifest"]:
+                if not admit or B.verify(root/result["bundle"])!=result["manifest"] or B.verify(root/result["bundle"],native_replay=native)!=result["manifest"]:
                     raise ValueError("invalid replay publication: "+name)
-            print("GPU_REPLAY_CONTROL_PASS",name,flush=True)
+            print("GPU_REPLAY_CONTROL_PASS",name,"native" if native else "python",flush=True)
         if len(list(root.iterdir()))!=1: raise ValueError("unexpected publications")
 
 if __name__=="__main__":

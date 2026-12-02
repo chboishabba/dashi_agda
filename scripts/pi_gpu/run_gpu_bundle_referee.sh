@@ -13,6 +13,9 @@ export PAPER9_GPU_DEVICE="${2:-0}"
 read -r -a depths <<< "${PAPER9_GPU_BUNDLE_DEPTHS:-32 128 512}"
 read -r -a modes <<< "${PAPER9_GPU_BUNDLE_MODES:-reduced gpu_schoolbook gpu_ntt gpu_ntt_device gpu_schoolbook_replay gpu_ntt_replay gpu_ntt_device_replay}"
 reps=${PAPER9_GPU_BUNDLE_REPS:-1}
+engine=${PAPER9_GPU_REPLAY_ENGINE:-python}
+[[ "$engine" == python || "$engine" == native ]] || exit 2
+replay_args=()
 [[ "$reps" =~ ^(1|3|5)$ && ${#depths[@]} -gt 0 && ${#modes[@]} -ge 2 ]] || exit 2
 declare -A seen_depths=() seen_modes=()
 for d in "${depths[@]}"; do
@@ -33,12 +36,17 @@ for shader in "${shaders[@]}"; do
 done
 timeout 90s "$cxx" -O2 -std=c++17 -pthread pi_gpu_bundle_candidate.cpp -lvulkan -lgmpxx -lgmp -lcrypto -o "$work/gpu"
 timeout 90s "$cxx" -O2 -std=c++17 -pthread ../paper9_gmp_native_certificate.cpp -lgmpxx -lgmp -lcrypto -o "$work/gmp"
+if [[ "$engine" == native ]]; then
+ timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra -Werror ../paper9_native_replay.cpp -lgmpxx -lgmp -lcrypto -o "$work/replay"
+ replay_args=(--native-replay "$work/replay")
+fi
 # Bind the schedule, binary/shader bytes, verifier (including trace reader),
 # selected device, driver configuration and boot. No stale timing reuse.
 fingerprint=$( (
- printf '%s\n' "$PAPER9_GPU_DEVICE" "${PAPER9_GPU_MAX_WORDS:-4096}" "${PAPER9_GPU_MAX_CUTOFF:-256}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}" "$reps" "${depths[*]}" "${modes[*]}"
+ printf '%s\n' "$PAPER9_GPU_DEVICE" "${PAPER9_GPU_MAX_WORDS:-4096}" "${PAPER9_GPU_MAX_CUTOFF:-256}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}" "$reps" "${depths[*]}" "${modes[*]}" "$engine"
  cat /proc/sys/kernel/random/boot_id
- sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py run_gpu_bundle_referee.sh | awk '{print $1}'
+ sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py ../paper9_native_replay.cpp run_gpu_bundle_referee.sh | awk '{print $1}'
+ if [[ "$engine" == native ]]; then sha256sum "$work/replay" | awk '{print $1}'; fi
  ) | sha256sum | cut -d' ' -f1)
 checkpoint="${root}.campaign/$fingerprint"
 mkdir -p -- "$checkpoint"
@@ -51,20 +59,21 @@ for d in "${depths[@]}"; do
    binary="$work/gpu"; [[ "$mode" != reduced ]] || binary="$work/gmp"
    result="$checkpoint/$d-$rep-$mode.json"
    if [[ -f "$result" ]]; then
-    timeout -k 5s 85s python3 - "$result" "$root" "$mode" "$d" <<'PY'
+    timeout -k 5s 85s python3 - "$result" "$root" "$mode" "$d" "$engine" "$work" <<'PY'
 import json,pathlib,sys
 sys.path.insert(0,"..")
 import paper9_gmp_proof_bundle as owner
-f,root,mode,d=sys.argv[1:]
+f,root,mode,d,engine,work=sys.argv[1:]
 row=json.loads(pathlib.Path(f).read_text())
 key=row["bundle"]
 if not (len(key)==64 and all(c in "0123456789abcdef" for c in key)): raise ValueError("checkpoint bundle key")
-manifest=owner.verify(pathlib.Path(root)/key)
+manifest=owner.verify(pathlib.Path(root)/key,native_replay=pathlib.Path(work)/"replay" if engine=="native" else None)
+if row.get("replay_engine","python")!=engine: raise ValueError("checkpoint verifier identity")
 if not (manifest==row["manifest"] and manifest["mode"]==mode and manifest["depths"]==[0,16,int(d)]): raise ValueError("checkpoint identity")
 PY
    else
     # Producer and verifier share this bounded process group.
-    timeout -k 5s 85s env PAPER9_CAMPAIGN_GROUP=1 python3 ../paper9_gmp_proof_bundle.py --binary "$binary" --root "$root" --depths 0 16 "$d" --mode "$mode" --timeout 80 > "$result.tmp"
+    timeout -k 5s 85s env PAPER9_CAMPAIGN_GROUP=1 python3 ../paper9_gmp_proof_bundle.py --binary "$binary" --root "$root" --depths 0 16 "$d" --mode "$mode" --timeout 80 "${replay_args[@]}" > "$result.tmp"
     mv -- "$result.tmp" "$result"
    fi
    i=$((i+1)); elapsed=$((SECONDS-started)); ((elapsed>0)) || elapsed=1
@@ -84,7 +93,7 @@ if not all(x["manifest"]["kernel_checked"] is False for x in allrows): raise Val
 for m,group in rows.items():
     keys=("produce_seconds","replay_seconds","publication_seconds","total_seconds","producer_peak_rss_kib")
     med={k:statistics.median(x[k] for x in group) for k in keys}
-    print("GPU_BUNDLE_METRICS",json.dumps(dict(digits=int(d),mode=m,reps=reps,**med),sort_keys=True),flush=True)
+    print("GPU_BUNDLE_METRICS",json.dumps(dict(digits=int(d),mode=m,reps=reps,replay_engine=group[0]["replay_engine"],**med),sort_keys=True),flush=True)
 print("GPU_BUNDLE_MATCH digits="+d+" occurrences="+str(len(allrows))+" sha="+allrows[0]["manifest"]["output_sha"],flush=True)
 PY
 done
