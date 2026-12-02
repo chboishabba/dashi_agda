@@ -534,6 +534,12 @@ A cleanup batch is promotable only if:
 - [x] Add or refresh `ROOT_INDEX.md`.
 - [x] Add `Docs/LiveSurfaceIndex.md`.
 - [x] Add repo-local default search-noise reduction through `.rgignore`.
+- [x] Generate evidence-backed search-noise rules while retaining historical
+      Agda source files (`scripts/round_search_filter.py`).
+- [x] Add repository-wide checkpointed mechanical cleanup and recoverable
+      quarantine (`scripts/round_migration_repository_cleanup.py`).
+- [x] Execute the consolidated cleanup in the PR worktree and retain its JSON
+      receipt; no live historical source was quarantined.
 - [ ] Classify tracked generated-looking files into `archive`,
       `untrack-future-generated`, or `keep tracked`.
 - [ ] Decide the archive location convention:

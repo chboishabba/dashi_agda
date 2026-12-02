@@ -363,9 +363,22 @@ def main() -> int:
                         help="run local static/mechanical stages; use --preflight explicitly for bounded LSP checks")
     parser.add_argument("--apply-safe-deletions", action="store_true",
                         help="quarantine only ledger-approved deletion candidates, with hash and importer rechecks")
+    parser.add_argument("--mechanical-cleanup", action="store_true",
+                        help="run the repository-wide evidence-backed mechanical cleanup control plane")
+    parser.add_argument("--apply-repository-cleanup", action="store_true",
+                        help="with --mechanical-cleanup, update filters and quarantine closed historical islands")
     parser.add_argument("--tidy-search", action="store_true",
                         help="update search filters only; no proof edits, scan, Agda or quarantine")
     args = parser.parse_args()
+    if args.mechanical_cleanup:
+        command = [
+            "scripts/round_migration_repository_cleanup.py",
+            "--repo-root", ".",
+        ]
+        if args.apply_repository_cleanup:
+            command.append("--apply")
+        _run(args.repo_root.resolve(), command)
+        return 0
     if args.tidy_search:
         print(json.dumps({"search_filters_changed": tidy_search(args.repo_root.resolve()),
                           "proof_files_changed": 0, "agda_invoked": False}, indent=2))
