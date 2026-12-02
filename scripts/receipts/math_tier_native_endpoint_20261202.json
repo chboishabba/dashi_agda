@@ -1,0 +1,38 @@
+{
+  "schema": "math-tier-native-endpoint-v1",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "gmp": "6.3.0",
+  "flags": "-std=c++20 -O2 -Wall -Wextra -Werror -lgmpxx -lgmp",
+  "timeout_seconds": 90,
+  "blobs": {
+    "fracdash-impl/native/math_tier_endpoint.hpp": "a489a9813fc68d973fc87c4686582b9480d0eaf8",
+    "fracdash-impl/native/math_tier_native.cpp": "8b6ef7df157961dd57a4715c08db0bf8f988fefc",
+    "fracdash-impl/native/check_math_tier_endpoint.cpp": "e0c06c92b77fe6385619d41783cc6cd8a4f1ea8d"
+  },
+  "native_smoke": {
+    "checks": 165,
+    "passed": true,
+    "cache": {
+      "queries": 128,
+      "cold_work": 13440,
+      "warm_work": 6760,
+      "cold_states": 128,
+      "warm_states": 2,
+      "hits": 126,
+      "retained_logical_chars": 47
+    }
+  },
+  "differential": {
+    "matching": 160,
+    "actions": 128,
+    "games": 96,
+    "slacks": 768,
+    "sats": 512,
+    "controls": 3,
+    "total": 1667,
+    "normal": "pass",
+    "sanitizer": "pass",
+    "sanitizer_flags": "-std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer"
+  },
+  "scope": "Local CPU execution of exact git-blob-equivalent sources, bounded deterministic fixtures, declared mixed work counters, no latency speedup, no GPU, no Agda kernel, no CI. Smoke sanitizer also passed earlier monolithic source, current differential sanitizer includes current header."
+}
