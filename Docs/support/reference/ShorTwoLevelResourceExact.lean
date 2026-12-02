@@ -1,4 +1,5 @@
 import Mathlib
+import Mathlib.Logic.Equiv.Fin.Basic
 
 /-!
 Cut 46: independent finite-dimensional two-coordinate amplitude model.
@@ -284,6 +285,82 @@ theorem residual_separates {X Y R : Type*} (observe : X → Y) (residual : X →
 #print axioms classical_reverse_cost
 #print axioms collision_not_reversible
 #print axioms residual_separates
+
+
+
+-- Cut49: the original exponent-row library cannot implement arbitrary
+-- joint-register transformations. This is a concrete model obstruction.
+def ZeroColumn (T : Table Q W) (k : Fin W) : Prop :=
+  ∀ i, T i k = 0
+
+theorem act_zero_column (g : Gate Q) (T : Table Q W) (k : Fin W)
+    (h : ZeroColumn T k) : ZeroColumn (act g T) k := by
+  intro i
+  have hp : pairInput g T k = 0 := by
+    funext b
+    simp [pairInput, h]
+  have ho : outputPair g T k = 0 := by
+    simp [outputPair, hp]
+  simp [act, ho, h]
+
+theorem run_zero_column (gs : List (Gate Q)) (T : Table Q W) (k : Fin W)
+    (h : ZeroColumn T k) : ZeroColumn (run gs T) k := by
+  induction gs generalizing T with
+  | nil => exact h
+  | cons g gs ih => exact ih (act g T) (act_zero_column g T k h)
+
+theorem cannot_create_target_column (gs : List (Gate Q))
+    (T U : Table Q W) (k : Fin W) (h : ZeroColumn T k)
+    (hne : ∃ i, U i k ≠ 0) : run gs T ≠ U := by
+  intro he
+  obtain ⟨i, hi⟩ := hne
+  exact hi (he ▸ run_zero_column gs T k h i)
+
+-- Joint coordinate chart. The full state is retained, not projected to
+-- an exponent marginal. A two-level gate in this chart addresses two
+-- joint coordinates and is still not a physical qubit gate.
+def jointIndex : Fin Q × Fin W ≃ Fin (Q*W) := finProdFinEquiv
+
+def flatten (T : Table Q W) : Table (Q*W) 1 :=
+  fun i _ => let p := jointIndex.symm i; T p.1 p.2
+
+def unflatten (T : Table (Q*W) 1) : Table Q W :=
+  fun i k => T (jointIndex (i,k)) 0
+
+theorem unflatten_flatten (T : Table Q W) :
+    unflatten (flatten T) = T := by
+  ext i k
+  simp [unflatten, flatten]
+
+theorem flatten_unflatten (T : Table (Q*W) 1) :
+    flatten (unflatten T) = T := by
+  ext i k
+  have hk : k = 0 := Subsingleton.elim _ _
+  subst k
+  simp [flatten, unflatten]
+
+def jointRun (gs : List (Gate (Q*W))) (T : Table Q W) : Table Q W :=
+  unflatten (run gs (flatten T))
+
+theorem jointReverse (gs : List (Gate (Q*W))) (T : Table Q W) :
+    jointRun (reverseTrace gs) (jointRun gs T) = T := by
+  simp only [jointRun, flatten_unflatten, reverse_exact, unflatten_flatten]
+
+def jointClassical (gs : List (Gate (Q*W))) (T : Table Q W) :
+    Table Q W × ℕ × ℕ :=
+  let receipt := classicalRun gs (flatten T)
+  (unflatten receipt.1, receipt.2)
+
+theorem jointClassical_exact (gs : List (Gate (Q*W))) (T : Table Q W) :
+    (jointClassical gs T).1 = jointRun gs T ∧
+    (jointClassical gs T).2.1 = gs.length * 2 ∧
+    (jointClassical gs T).2.2 = gs.length * 4 := by
+  unfold jointClassical jointRun
+  simp [trace_exact, trace_adds, trace_muls]
+
+#print axioms cannot_create_target_column
+#print axioms jointReverse
+#print axioms jointClassical_exact
 
 end
 end DASHI.ShorTwoLevelResourceExact
