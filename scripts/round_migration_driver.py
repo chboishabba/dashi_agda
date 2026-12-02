@@ -325,7 +325,20 @@ def main() -> int:
                         help="run local static/mechanical stages; use --preflight explicitly for bounded LSP checks")
     parser.add_argument("--apply-safe-deletions", action="store_true",
                         help="quarantine only ledger-approved deletion candidates, with hash and importer rechecks")
+    parser.add_argument("--mechanical-cleanup", action="store_true",
+                        help="run the repository-wide evidence-backed mechanical cleanup control plane")
+    parser.add_argument("--apply-repository-cleanup", action="store_true",
+                        help="with --mechanical-cleanup, update filters and quarantine closed historical islands")
     args = parser.parse_args()
+    if args.mechanical_cleanup:
+        command = [
+            "scripts/round_migration_repository_cleanup.py",
+            "--repo-root", ".",
+        ]
+        if args.apply_repository_cleanup:
+            command.append("--apply")
+        _run(args.repo_root.resolve(), command)
+        return 0
     if args.auto:
         args.promote_terminal_exact = True
         args.apply_static_safe_removals = True

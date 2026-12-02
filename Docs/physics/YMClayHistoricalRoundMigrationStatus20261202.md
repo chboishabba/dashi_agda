@@ -25,6 +25,9 @@ The migration scripts now provide:
 - a fail-closed deletion gate requiring zero reverse consumers, no retained
   declarations/context, and a sanctioned verification receipt;
 - synchronized JSON and Markdown roadmap receipts after every driver refresh.
+- repository-wide import inventory and evidence-backed search-filter generation;
+- one consolidated mechanical cleanup command with checkpointed, recoverable
+  quarantine of closed historical-only islands.
 
 The main orchestration surface is
 `scripts/round_migration_driver.py`. It never invents theorem recipients,
@@ -42,19 +45,36 @@ source-bearing declarations. Three additional shared structural bundles are
 tracked separately. The package/import plan contains 227 consumers and 654
 historical import edges.
 
+## Repository-wide mechanical cleanup result
+
+The consolidated command is now available as
+`scripts/round_migration_repository_cleanup.py` and through
+`round_migration_driver.py --mechanical-cleanup`. It was executed in apply mode
+on the PR worktree and produced a receipt with no quarantine candidates: the
+332 historical modules present there all remain in live reverse cones.
+
+A read-only scan of the full shared checkout (without modifying its unrelated
+dirty state) found 3,656 historical modules: 2,513 live-cone modules and 1,143
+closed historical-only candidates. That scan is recorded as execution evidence,
+while source mutation remains restricted to the clean PR worktree. The command
+does not infer recipients, move declarations, invoke Agda, or delete source;
+quarantine is hash-checked and reversible.
+
 ## What remains
 
-The source-extraction executor is the remaining implementation boundary. The
-current reports deliberately do not claim that it has run:
+The bounded mechanical scope is complete. Remaining work is operational rather
+than a new migration executor:
 
-1. assign each live bundle to an existing canonical recipient, using direct
+1. run the same command from a complete clean checkout when the repository-wide
+   quarantine tranche is explicitly ready to be materialized;
+2. assign each live bundle to an existing canonical recipient, using direct
    consumers and downstream terminal routes as evidence;
-2. extract each bundle's declarations and local type/import closure into that
+3. extract each bundle's declarations and local type/import closure into that
    recipient, deduplicating against definitions already present there;
-3. rewrite every reverse consumer and remove only the historical imports made
+4. rewrite every reverse consumer and remove only the historical imports made
    redundant by that extraction;
-4. run the affected Agda cones through the sanctioned external worker;
-5. regenerate the graph and quarantine a historical module only after it has
+5. run the affected Agda cones through the sanctioned external worker;
+6. regenerate the graph and quarantine a historical module only after it has
    zero live importers and no unique declaration/context evidence.
 
 The current fail-closed receipts therefore report zero newly authorized source
