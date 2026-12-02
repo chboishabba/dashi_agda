@@ -236,7 +236,11 @@ def _verification_commands(
 
 
 def _build_scoped_index(repo_root: Path, scope: Path) -> DependencyIndex:
-    paths = sorted(scope.rglob("*.agda"))
+    # Candidate scope is not the consumer universe: cross-domain imports count.
+    # Exclude the migration quarantine and other non-source caches.
+    ignored = {".git", ".dashi", ".cache", ".venv", "__pycache__", "build", "dist"}
+    paths = sorted(path for path in repo_root.rglob("*.agda")
+                   if not ignored.intersection(path.relative_to(repo_root).parts))
     files: list[ModuleRecord] = []
     module_to_record: dict[str, ModuleRecord] = {}
     path_to_module: dict[Path, str] = {}
@@ -271,7 +275,8 @@ def build_ledger(
     mapping: dict[str, str] | None = None,
     include_validation: bool = True,
 ) -> dict[str, Any]:
-    index = _build_scoped_index(repo_root, scope or (repo_root / "DASHI/Physics/YangMills"))
+    scope = scope or (repo_root / "DASHI/Physics/YangMills")
+    index = _build_scoped_index(repo_root, scope)
     mapping = mapping or {}
     manifest = _load_json(endpoint_manifest)
     recipients = set(_manifest_recipients(manifest, repo_root))
@@ -282,6 +287,8 @@ def build_ledger(
     rows: list[dict[str, Any]] = []
 
     for record in index.files:
+        if not record.path.is_relative_to(scope):
+            continue
         if not is_historical_round_module(record.module, record.path):
             continue
         if not include_validation and "Validation" in record.path.name:

@@ -27,6 +27,18 @@ def _run(root: Path, args: list[str]) -> None:
 def refresh(root: Path, regenerate_bundles: bool = False,
             regenerate_candidates: bool = False) -> None:
     base = root / ".dashi/round-stranded"
+    # Preserve reviewed YM artifacts, but make the whole-repository frontier
+    # visible independently of their scope and package/endpoint evidence.
+    _run(root, [
+        "scripts/round_consolidation_ledger.py", "--repo-root", ".", "--scope", ".",
+        "--json-output", str(base / "repo-consolidation-ledger.json"),
+        "--markdown-output", str(base / "repo-consolidation-ledger.md"),
+    ])
+    _run(root, [
+        "scripts/round_migration_bundle_discovery.py", "--repo-root", ".", "--scope", ".",
+        "--ledger", str(base / "repo-consolidation-ledger.json"),
+        "--output", str(base / "repo-historical-bundle-discovery.json"),
+    ])
     _run(root, [
         "scripts/round_consolidation_ledger.py",
         "--repo-root", ".",

@@ -66,3 +66,12 @@ The remaining work is bundle-level migration, not 332 independent theorem
 proofs. Ambiguous recipient selection, local closure extraction, and genuine
 Agda failures must remain separate queues; a context or proof-cone failure must
 not be relabeled as a missing theorem mapping.
+
+
+## Repository-wide correction (same branch)
+
+The counts above describe the YM candidate scope, not repository acceptance. Candidate selection may be scoped, but reverse consumers must be indexed across the active tree, including Core and other physics/mathematics programmes. The driver now emits separate repo-wide ledger and bundle reports while retaining the reviewed YM-specific files. The YM package/endpoint evidence does not certify non-YM declarations; missing evidence remains unresolved. The global reports have not yet been executed. Fresh quarantine application now recomputes reverse closure against the active tree before moving candidates.
+
+Actual source migration: all 15 Round285 NS status/proof declarations are copied verbatim into the existing NS critical-cone Aristotle route owner, and the five indexed NS importers are rewired. The two YM Round140 status values are rehomed in the existing Balaban active-source discriminator, with explicit ProofLevel qualification; the shared Core consumer is rewired as well. Old source files remain unchanged pending complete importer scan and sanctioned Agda checks, so the staged copies are not a claim of completed deduplication. Round140's mathematical carrier still requires migration. No physical theorem is promoted. No CI was run.
+
+Repository acceptance requires all source families and actual active PR/master consumers, reviewed declaration closure extraction, rewrites and kernel checks. Neither the YM counts nor this first cross-domain source cut close that objective.

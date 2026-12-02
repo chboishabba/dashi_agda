@@ -124,9 +124,32 @@ def build_deletion_plan(repo_root: Path, ledger: dict,
 
 
 def apply_deletions(repo_root: Path, report: dict, quarantine: Path) -> list[dict]:
+    # A ledger may predate a cross-programme import or a concurrent source edit.
+    # Check the complete live graph again, then take a reverse-closed subset
+    # of hash-current, non-colliding candidates before moving anything.
+    try:
+        from scripts.round_consolidation_ledger import _build_scoped_index
+    except ModuleNotFoundError:
+        from round_consolidation_ledger import _build_scoped_index
+    index = _build_scoped_index(repo_root, repo_root)
     quarantine.mkdir(parents=True, exist_ok=True)
     results = []
-    for candidate in report.get("candidates", []):
+    candidates = report.get("candidates", [])
+    eligible = {c["module"] for c in candidates
+                if (repo_root / c["path"]).is_file()
+                and source_hash(repo_root / c["path"]) == c.get("source_sha256")
+                and not (quarantine / c["path"]).exists()}
+    while True:
+        closed = {m for m in eligible
+                  if set(index.reverse_imports.get(m, ())) <= eligible}
+        if closed == eligible:
+            break
+        eligible = closed
+    for candidate in candidates:
+        if candidate["module"] not in eligible:
+            results.append({"module": candidate["module"],
+                            "status": "fresh-graph-or-source-gate-skipped"})
+            continue
         source = repo_root / candidate["path"]
         if not source.is_file():
             results.append({"module": candidate["module"], "status": "missing-source"})

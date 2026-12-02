@@ -1098,3 +1098,29 @@ def test_probe_batch_apply_requires_matching_source_hash(tmp_path):
     assert "DASHI.RoundA" not in target.read_text(encoding="utf-8")
     assert "DASHI.RoundB" in target.read_text(encoding="utf-8")
     assert list((tmp_path / "checkpoints").iterdir())
+
+
+def test_scoped_round_discovery_preserves_cross_programme_consumers(tmp_path):
+    ym = tmp_path / "DASHI" / "Physics" / "YangMills"
+    core = tmp_path / "DASHI" / "Core"
+    ym.mkdir(parents=True)
+    core.mkdir(parents=True)
+    mod = "DASHI.Physics.YangMills.Round9Exact"
+    (ym / "Round9Exact.agda").write_text(f"module {mod} where\n", encoding="utf-8")
+    (core / "Live.agda").write_text(f"module DASHI.Core.Live where\nimport {mod}\n", encoding="utf-8")
+    index = _build_scoped_index(tmp_path, ym)
+    assert "DASHI.Core.Live" in index.reverse_imports[mod]
+    report = build_discovery(tmp_path, {"modules": []}, ym)
+    assert report["bundles"][0]["direct_nonhistorical_consumers"] == ["DASHI.Core.Live"]
+    assert not report["bundles"][0]["deletion_eligible"]
+
+
+def test_quarantine_rechecks_cross_programme_import_added_after_plan(tmp_path):
+    source = tmp_path / "Round9Exact.agda"
+    source.write_text("module Round9Exact where\n", encoding="utf-8")
+    plan = {"candidates": [{"module": "Round9Exact", "path": source.name,
+                            "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest()}]}
+    (tmp_path / "Live.agda").write_text("module Live where\nimport Round9Exact\n", encoding="utf-8")
+    receipt = apply_deletions(tmp_path, plan, tmp_path / ".dashi" / "quarantine")
+    assert receipt[0]["status"] != "quarantined"
+    assert source.is_file()

@@ -117,7 +117,9 @@ def reverse_cone(index: DependencyIndex, module: str) -> set[str]:
 
 def build_scoped_index(repo_root: Path, scope: Path) -> DependencyIndex:
     """Build the migration graph without scanning unrelated repo families."""
-    paths = sorted(scope.rglob("*.agda"))
+    ignored = {".git", ".dashi", ".cache", ".venv", "__pycache__", "build", "dist"}
+    paths = sorted(path for path in repo_root.rglob("*.agda")
+                   if not ignored.intersection(path.relative_to(repo_root).parts))
     records: list[ModuleRecord] = []
     module_to_record: dict[str, ModuleRecord] = {}
     path_to_module: dict[Path, str] = {}
@@ -145,12 +147,14 @@ def build_scoped_index(repo_root: Path, scope: Path) -> DependencyIndex:
 
 
 def build_discovery(repo_root: Path, ledger: dict[str, Any], scope: Path | None = None) -> dict[str, Any]:
-    index = build_scoped_index(repo_root, scope or (repo_root / "DASHI/Physics/YangMills"))
+    scope = scope or (repo_root / "DASHI/Physics/YangMills")
+    index = build_scoped_index(repo_root, scope)
     ledger_rows = {
         row.get("module", ""): row for row in ledger.get("modules", [])
     }
     historical_modules = {
-        module for module in index.module_to_record if historical(module)
+        module for module, record in index.module_to_record.items()
+        if historical(module) and record.path.is_relative_to(scope)
     }
     terminal_recipients = set(ledger.get("terminal_recipients", []))
     bundles = []

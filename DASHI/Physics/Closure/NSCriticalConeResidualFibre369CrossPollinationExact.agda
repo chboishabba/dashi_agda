@@ -4,7 +4,7 @@ open import DASHI.Core.Prelude
 
 import DASHI.Core.ResidualObserverDependencyExact as Residual
 import DASHI.Core.ObserverRefinementLatticeExact as Observer
-import DASHI.Physics.Closure.NSTriadKNHighestAlphaFrontierRound285Exact as NS285
+import DASHI.Physics.Closure.NSCriticalConeAristotleRouteHypergraph2026Exact as NS285
 
 ------------------------------------------------------------------------
 -- NS CRITICAL-CONE RESIDUAL FIBRE / 369 CROSS-POLLINATION
