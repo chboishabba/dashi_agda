@@ -106,3 +106,107 @@ def fixture():
     assert not s['restored']
     print('PASS passive outer, exact joint material target, source replay and history controls',flush=True)
 if __name__=='__main__':fixture()
+
+# The scalar ellipsoid is an outer relaxation. Recover the stronger
+# operator-level feasibility on all original source columns at once.
+def passive_action_certificate(E,J):
+    """Exact retrospective test for existence of an abstract accretive
+    linear map Y with YE=J, not an atmospheric constitutive realization.
+    No restriction of reciprocity, locality, density, causal bandwidth
+    or resource limits is paid here. Do not use the formal completion
+    as a physical receiving-state witness. Keep the signed residuals.
+    """
+    E,J=map(S.Matrix,(E,J))
+    if E.shape!=J.shape or min(E.shape)<1 or E.has(S.Float) or J.has(S.Float):
+        raise ValueError('exact action chart')
+    if any(not (S.re(x).is_Rational is True and S.im(x).is_Rational is True)
+           for x in list(E)+list(J)):
+        raise ValueError('exact rational complex action required')
+    simplify=lambda A:A.applyfunc(S.simplify)
+    P=simplify(E*E.pinv())
+    A=simplify(J*E.pinv())
+    mismatch=simplify(J-A*E)
+    G=simplify(h(E.H*J))
+    if not zero(mismatch):
+        return dict(status='EMPTY_LINEAR_ACTION',kernel_residual=mismatch,
+                    gram=G,physical_admission=False)
+    if G.is_positive_semidefinite is False:
+        return dict(status='EMPTY_PASSIVE_ACTION',kernel_residual=mismatch,
+                    gram=G,physical_admission=False)
+    if G.is_positive_semidefinite is not True:
+        return dict(status='PASSIVITY_UNDECIDED',gram=G,physical_admission=False)
+    # Block cancellation certificate only: with A=A P,
+    # the Hermitian compression of A to im(E) is PSD by congruence.
+    # Off-diagonal Hermitian contributions cancel by skew extension.
+    # This pays the abstract action test, not any physical material.
+    K=simplify(P*h(A)*P)
+    assert K.is_positive_semidefinite is True
+    assert zero(A-A*P) and zero(P-P.H) and zero(P*P-P)
+    assert zero(K-E.pinv().H*G*E.pinv())
+    return dict(status='ABSTRACT_PASSIVE_ACTION_EXISTS',gram=G,
+                observed_projector=P,hidden_projector=S.eye(E.rows)-P,
+                hermitian_compression=K,kernel_residual=mismatch,
+                physical_admission=False)
+
+def target_action_audit(T,m,YB,u,E):
+    """Reuse the original feedback inverse, then assess the complete
+    column action, not just total trace work. A passed audit is an
+    outer candidate only; actual material_target + history + terminal
+    replay and costs remain necessary for inner physical membership."""
+    f=target_sheet_fibre(T,m,YB,u,E)
+    if f['status']!='AFFINE_SHEET_FIBRE':return dict(f,physical_admission=False)
+    return dict(passive_action_certificate(E,f['required_current']),
+                physical_admission=False)
+
+def quadratic_outer_certificate(H,centre,r2,Q,cap,multiplier):
+    """Check a supplied exact upper certificate on the existing field
+    ellipsoid. For one field column, f=e^H Q e (Hermitian Q);
+    H>0, (e-c)^H H(e-c)<=r2. A PSD augmented block certifies
+    cap-f-lambda*(r2-(e-c)^H H(e-c)) >=0 for every e.
+    No solver, material selection or parameter search. A refusal does
+    not exclude a target. Objective may be signed; it is NOT automatically
+    useful output. All units and coverage supplied by caller.
+    """
+    H,c,Q=map(S.Matrix,(H,centre,Q))
+    r2,cap,lam=map(q,(r2,cap,multiplier))
+    n=H.rows
+    if H.shape!=(n,n) or Q.shape!=H.shape or c.shape!=(n,1) or n<1 or H!=H.H or Q!=Q.H or H.is_positive_definite is not True or min(r2,lam)<0:
+        raise ValueError('ellipsoid chart')
+    if any(M.has(S.Float) for M in (H,c,Q)):
+        raise ValueError('exact chart required')
+    K=lam*H-Q
+    b=-lam*H*c
+    z=S.simplify(cap-lam*r2+lam*(c.H*H*c)[0])
+    M=K.row_join(b).col_join(b.H.row_join(S.Matrix([[z]]))).applyfunc(S.simplify)
+    return dict(status='CERTIFIED_OUTER' if M.is_positive_semidefinite is True else
+                'CERTIFICATE_NOT_ADMITTED',upper=cap if M.is_positive_semidefinite is True else None,
+                slack=M,physical_admission=False)
+
+def joint_target_fixture():
+    R=S.Rational
+    E=S.eye(2);J=S.diag(2,-1)
+    # Positive trace total, but one column violates passivity.
+    assert S.trace(h(E.H*J))==1
+    assert passive_action_certificate(E,J)['status']=='EMPTY_PASSIVE_ACTION'
+    E=S.Matrix([[1,0],[0,0]])
+    assert passive_action_certificate(E,S.eye(2))['status']=='EMPTY_LINEAR_ACTION'
+    # Unobserved cross coupling need not vanish; observed Hermitian
+    # compression zero can coexist with nonzero skew action.
+    J=S.Matrix([[0,0],[2,0]])
+    x=passive_action_certificate(E,J)
+    assert x['status']=='ABSTRACT_PASSIVE_ACTION_EXISTS'
+    assert x['hermitian_compression']==S.zeros(2)
+    assert x['hidden_projector']==S.diag(0,1)
+    assert passive_action_certificate(S.zeros(2),S.zeros(2))['status']=='ABSTRACT_PASSIVE_ACTION_EXISTS'
+    # A complex source retains phase.
+    E=S.Matrix([[1],[S.I]]);J=S.I*E
+    assert passive_action_certificate(E,J)['status']=='ABSTRACT_PASSIVE_ACTION_EXISTS'
+    H=S.eye(1);c=S.ones(1,1);Q=H
+    # |e-1|<=1 -> |e|²<=4, exactly with lambda=2.
+    assert quadratic_outer_certificate(H,c,1,Q,4,2)['upper']==4
+    assert quadratic_outer_certificate(H,c,1,Q,3,2)['upper'] is None
+    # Signed objective can be bounded without pretending it is a load.
+    assert quadratic_outer_certificate(H,S.zeros(1,1),1,-Q,0,0)['upper']==0
+    print('PASS joint action, trace-negative control and exact outer-certificate fixtures',flush=True)
+
+if __name__=='__main__':joint_target_fixture()
