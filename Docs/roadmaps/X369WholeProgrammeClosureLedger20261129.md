@@ -1379,3 +1379,78 @@ needed; exact fine-byte offload/packed residual with existing
 predictive archive when working-set economics justify.
 P0 sustained native learner independent of optional selective
 assay. Existing registrations immutable; fresh rule/source.
+
+
+### CURRENT Dec 2 — whole-source re-audit and P0 direct row solve / adaptive cold fibre
+Live initial Leech #5 ac0331c, DASHI #1550 67e86ff, #1559
+4cae4fb, #1561 245f1c5, #1560 30aabc6, #1548 a7534a3,
+#1563 e85f4c9, #1562 b87aa3a, #1554 65222a9, Leech #4
+7a94a79. Recovered actual #1559 ModularHyperfabricMemoizedConsumerExact
+b36a6b3 (materialized table with separate occurrence counts),
+ModularHyperfabricCertifiedConsumerCutExact (typed frontier
+witness and table soundness), #1561 MatrixActionDeferredProductExact
+330001a (action not dense product), #1560 GoldbachAdaptiveSignedDebtExact
+0f8875d (occurrence-indexed payment), #1548 section97 intrinsic
+signed campaign script d4badcb (bounded interval and witness
+acceptance), master ConsumerIndexedResidualRefinementExact
+(collision necessity). No dependencies on unmerged branches.
+Leech parallel work since 41740e8: actual teacher-fit/benchmark/
+student export, architecture donor algebra, Plato persistent key
+objective in native smoke, DSpine source primitives + ordered
+transition scan, not a trained DSpine or accepted external student.
+Read full source primitives, teacher objective, source roadmap
+tail and committed local replay receipt (10 CPU tests and 325
+symbolic identities in synthetic scope). Do not recreate these.
+Latest actual signed_pair_fisher still iterative even on reduced
+row system. Leech df7a209: general arbitrary RHS observed-row
+Woodbury via native FP64 Cholesky or native LDL, <=128 rows
+and smaller than ambient. Returned dtype original residual
+and descent gate unchanged, CG fallback when unpaid; no promise
+of exact FP32 or measured speed. Formal ObservedRowFisher
+imageCorrect/sourceEquation given explicit linearity and ridge
+laws and actual row equation; no free solver existence.
+Leech 034e303: adaptive debt cut, frozen coarse mass and
+positive lower normalization, independent head budgets and
+minimum sorted prefix for conservative scalar debt. Early
+exact-head fallback for unpaid cap avoids wasted candidate
+gather, recomputed bound postcheck retained. Group equal counts,
+no all-head padded union. Leech 1262cd3: optional cold exact
+source chunks on host, native computation only, indexed union
+transfer, exact full fallback shared, actual logical native/
+off-device state and transfer cost. No predictive codec ratio
+claimed, no proof of useful cut or speed. New formal
+X369SelectiveDebtCutExact balance and remainingNonincreasing
+preserve indexed witnesses; real and native interval instantiation
+remain separate.
+Independent local executed checks: 48 exact rational arbitrary
+RHS Woodbury identities incl duplicate rows; 2048 synthetic
+centered adaptive cut real-bound comparisons (max actual/bound
+.711813); 1024 exhaustive small-support minimum-count checks.
+Not repository test or native/Agda execution. Source tests
+committed, user runs. Preserve old registration at exact source.
+Whole endpoint:
+P0 actual usable model: current native 80/80 acceptance at
+41740e8, sustained AR/block CE and actual generation, recover
+Fisher steps1/3 at new source, compare three matched arms,
+then sustained training and ordinary benchmark. No theoretical
+prerequisite. P0 external inheritance/compression lane already
+has strict teacher-fit and student export, actual pinned
+teacher assets and native acceptance still needed, no fabricated
+weights or labels. P1 selective compute: compare full/truncated/
+fixed/adaptive resident/cold, actual cut coverage and total
+work/time; next tighten per-head/block directional basis and
+native rounding if needed, learn fit-only joint consumer
+subspace, not participation ratio as rank. Existing direct
+source and exact bytes permit fallback. P2 memory: existing
+signed2 and hybrid moment/fine archive, actual quality and
+long-history acceptance, cold predictive codec and hot reuse
+only if transfer/storage measurements justify. P3 block/draft:
+existing immutable prefix owner, new DSpine ordered transitions,
+actual source drafter training/verification, no rejected
+candidate history; native cached parity and throughput first.
+P4 federation and exact residual archive durability; source
+already exists, WAN acceptance separate. P5 formal source
+interpretation/ordered real bounds/kernel acceptance. No
+unrestricted universal quotient or semantic equivariance
+promotion. P0 remains training/inference/quality on actual
+same model, not architecture expansion. Roadmap in same commits.

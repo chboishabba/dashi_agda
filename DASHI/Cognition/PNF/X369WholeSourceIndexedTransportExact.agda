@@ -650,3 +650,50 @@ module CenteredAttentionResidual
 -- Common score gauge cancels, common value shift restored once.
 -- Independent head addresses are retained by the existing
 -- CoarseFineReopening and exact source transport owners.
+
+
+-- Deferred observed-row action. The smaller solve is an input
+-- equation, not a proof that a numerical factorization succeeds.
+-- Works for arbitrary g, including its component outside row space.
+module ObservedRowFisher
+  (X Y : Set)
+  (A : X → Y) (At : Y → X)
+  (ridgeX : X → X) (ridgeY : Y → Y)
+  (divideX : X → X)
+  (_+X_ _-X_ : X → X → X)
+  (_+Y_ _-Y_ : Y → Y → Y)
+  (divideLaw : (x : X) → ridgeX (divideX x) ≡ x)
+  (ridgeCommutes : (x : X) → A (ridgeX x) ≡ ridgeY (A x))
+  (subCommutes : (x y : X) → A (x -X y) ≡ (A x -Y A y))
+  (cancelRidge : {a b : Y} → ridgeY a ≡ ridgeY b → a ≡ b)
+  (removeLeft : (a b : Y) → ((a +Y b) -Y a) ≡ b)
+  (restoreLeft : (a b : X) → (a +X (b -X a)) ≡ b) where
+
+  lift : X → Y → X
+  lift g z = divideX (g -X At z)
+
+  RowEquation : X → Y → Set
+  RowEquation g z = (A (At z) +Y ridgeY z) ≡ A g
+
+  trans : ∀ {B : Set} {a b c : B} → a ≡ b → b ≡ c → a ≡ c
+  trans refl q = q
+
+  sym : ∀ {B : Set} {a b : B} → a ≡ b → b ≡ a
+  sym refl = refl
+
+  imageCorrect : (g : X) (z : Y) → RowEquation g z →
+    A (lift g z) ≡ z
+  imageCorrect g z eq = cancelRidge
+    (trans (sym (ridgeCommutes (lift g z)))
+      (trans (Future.cong A (divideLaw (g -X At z)))
+        (trans (subCommutes g (At z))
+          (trans (Future.cong (λ b → b -Y A (At z)) (sym eq))
+            (removeLeft (A (At z)) (ridgeY z))))))
+
+  sourceEquation : (g : X) (z : Y) → RowEquation g z →
+    (At (A (lift g z)) +X ridgeX (lift g z)) ≡ g
+  sourceEquation g z eq =
+    trans (Future.cong₂ _+X_
+      (Future.cong At (imageCorrect g z eq))
+      (divideLaw (g -X At z)))
+      (restoreLeft (At z) g)
