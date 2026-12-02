@@ -173,5 +173,76 @@
     "section": "2.3",
     "reported_event_capture_J_approx": 30,
     "scope": "Secondary report of Ariza González storm-event capacitor capture; equipment failure reported. No full work clock, restored-cycle cost or independent source attribution. Not added to fair-weather or ULF budget."
+  },
+  "loaded_observation_followup": {
+    "status": "DIRECT_TERMINAL_HISTORY_STILL_UNIDENTIFIED",
+    "geoelectric_history": {
+      "authors": "Lyon, Richardson and Baillie",
+      "doi": "10.5194/gi-14-295-2025",
+      "publication_date": "2025-11-07",
+      "years": [
+        2012,
+        2024
+      ],
+      "scope": "Long-term direct field monitoring, externally powered high-impedance electronics; tidal signatures and space-weather variations both present. Reported survey cross-axis coupling ~21% and component attenuation ~2% for one installation, not universal calibration bounds. No independently measured loaded source work or fixed source attribution.",
+      "archive": "https://swe.bgs.ac.uk/bgs/obsy_data.shtml?data_set=efield&iaga_codes=ler",
+      "raw_replay": false
+    },
+    "rotation_comparator": {
+      "source_family": "disputed Earth rotational kinetic energy hypothesis, not solar/ULF or GEC",
+      "authors": "Christopher F. Chyba, Kevin P. Hand, Thomas H. Chyba",
+      "doi": "10.1103/PhysRevResearch.7.013285",
+      "publication_date": "2025-03-19",
+      "correction_date": "2025-05-28",
+      "sections": "VI B–D, Fig. 3/5, Appendix B; PDF pp. 8,9,11 inspected",
+      "reported_emf_microV": [
+        "17.3",
+        "1.5"
+      ],
+      "reported_current_nA": [
+        "25.4",
+        "1.5"
+      ],
+      "uncertainty_scope": "reported fit plus/minus values; not certified simultaneous bounds",
+      "reported_inferred_resistance_ohm": [
+        "683",
+        "74"
+      ],
+      "nominal_separate_reading_product_W": "43942/100000000000000000",
+      "scope": "Voltage and current measured in distinct multimeter modes, not synchronous terminal work. Product is arithmetic signal scale only, no useful-power lower. Same authors' second-location voltage comparison not independent replication. Inferred resistance is not independent same-load resistor evidence. No operating prescription.",
+      "rival_evidence": [
+        {
+          "doi": "10.1103/PhysRevApplied.10.054023",
+          "year": 2018,
+          "scope": "Independent different apparatus test reports voltage more than three orders below prediction; 2025 authors dispute applicability."
+        },
+        {
+          "doi": "10.1103/6qlw-cjr2",
+          "date": "2026-06-02",
+          "scope": "Wijngaarden theoretical objection"
+        },
+        {
+          "doi": "10.1103/fwtw-h9xd",
+          "date": "2026-06-02",
+          "scope": "Authors' response disputes rigid field-translation premise in diffusive case."
+        }
+      ],
+      "dataset": {
+        "doi": "10.5281/zenodo.14676436",
+        "version": "v4",
+        "file_hashes_md5": {
+          "dataset_Fig3.xlsx": "c08d3bfc1a554c3dcb365af089af4359",
+          "dataset_Fig5.xlsx": "2697f0c77462bf443ddc90a800f111e8"
+        },
+        "scope": "Catalogue inspected; Fig5 binary retrieval web decoder failed; no raw bytes/replay."
+      },
+      "physical_admission": false
+    },
+    "terminal_work_bounds_J": [
+      null,
+      null
+    ],
+    "sustained_net_W": null,
+    "physical_admission": false
   }
 }

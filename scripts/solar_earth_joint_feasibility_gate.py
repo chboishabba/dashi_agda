@@ -687,3 +687,70 @@ def natural_state_contrast_fixture():
     print('PASS natural contrast, missing confounder and reversed association controls',flush=True)
 
 if __name__=='__main__':natural_state_contrast_fixture()
+
+def observed_terminal_history(contract,windows,*,clock_start_s,clock_end_s,
+                              external_paid=None,storage_change=None,
+                              other_natural_upper=None,restored=False,useful_boundary_admitted=False):
+    """Retrospective direct-work certificate, using the existing
+    observation dual on each actual terminal/clock bin. Explicit
+    missing bins retain unknown upper/lower; no deletion of quiet
+    or unfavorable windows. Signed terminal work is not automatically
+    useful gross export. A separately admitted nonnegative useful
+    output boundary is needed before calling observed_load_work.
+    """
+    from solar_earth_observation_certificate import terminal_power_bounds
+    if set(contract)!={'source','boundary','clock','resources','unit'} or contract['unit']!='J' or any(
+            not isinstance(v,str) or not v for v in contract.values()):
+        raise ValueError('integrated work identity')
+    start,end=map(q,(clock_start_s,clock_end_s))
+    if end<=start or not windows:raise ValueError('positive complete clock')
+    last=start;lo=hi=F(0);seen=set()
+    for row in windows:
+        if row['contract']!=contract or row['id'] in seen:raise ValueError('terminal carrier')
+        seen.add(row['id']);a,b=map(q,(row['start_s'],row['end_s']))
+        if a!=last or b<=a or b>end:raise ValueError('gap or overlap in work clock')
+        last=b
+        if row.get('observations') is None:
+            l,u=None,None
+        else:
+            l,u=terminal_power_bounds(row['observations'],row.get('duals',{}),
+                       row.get('voltage_scale',1),row.get('current_scale',1))
+        l,u=(None if x is None else F(str(x)) for x in (l,u))
+        lo=None if lo is None or l is None else lo+(b-a)*l
+        hi=None if hi is None or u is None else hi+(b-a)*u
+    if last!=end:raise ValueError('uncovered clock tail')
+    # Only a certified nonnegative lower on the useful terminal allows
+    # the existing unsigned gross-load consumer. Signed return or
+    # unknown sign is retained instead of truncating it.
+    result=None
+    if type(useful_boundary_admitted) is not bool:raise ValueError('explicit useful boundary premise')
+    if useful_boundary_admitted and lo is not None and lo>=0:
+        result=observed_load_work(contract,useful_work=(lo,hi),
+                    external_paid=external_paid,storage_change=storage_change,
+                    other_natural_upper=other_natural_upper,clock_seconds=end-start,
+                    restored=restored)
+    return dict(signed_terminal_work_J=(lo,hi),duration_s=end-start,
+                conditional_load_gate=result,physical_admission=False)
+
+def observed_terminal_history_fixture():
+    from solar_earth_observation_certificate import terminal_power_form
+    ct=dict(source='fixture',boundary='fixture',clock='fixture',resources='fixture',unit='J')
+    D=terminal_power_form()
+    def row(id,a,b,obs):
+        return dict(id=id,contract=ct,start_s=a,end_s=b,observations=obs,
+                    duals={'lower':[1],'upper':[1]})
+    a=row('a',0,2,[(D,1,2)]);b=row('b',2,3,[(D,2,3)])
+    z=observed_terminal_history(ct,[a,b],clock_start_s=0,clock_end_s=3,
+                     external_paid=[0,0],other_natural_upper=0,restored=True,useful_boundary_admitted=True)
+    assert z['signed_terminal_work_J']==(4,7)
+    assert z['conditional_load_gate']['observed_cycle_mean_W']==(F(4,3),F(7,3))
+    z=observed_terminal_history(ct,[a,dict(b,observations=None)],clock_start_s=0,clock_end_s=3)
+    assert z['signed_terminal_work_J']==(None,None) and z['conditional_load_gate'] is None
+    z=observed_terminal_history(ct,[row('a',0,3,[(D,-2,-1)])],clock_start_s=0,clock_end_s=3)
+    assert z['signed_terminal_work_J']==(-6,-3) and z['conditional_load_gate'] is None
+    try:observed_terminal_history(ct,[a],clock_start_s=0,clock_end_s=3)
+    except ValueError:pass
+    else:raise AssertionError('uncovered clock tail accepted')
+    print('PASS direct signed terminal history, missing bin and actual clock controls',flush=True)
+
+if __name__=='__main__':observed_terminal_history_fixture()

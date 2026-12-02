@@ -251,3 +251,65 @@ def partition_geometry_fixture():
     print('PASS signed wind exchange, mixed-scale cancellation and missing-moment controls',flush=True)
 
 if __name__=='__main__':partition_geometry_fixture()
+
+# Direct retrospective terminal work on a common observation carrier.
+# Unlike products of separately measured open/short readings, the
+# off-diagonal second moment is actual signed mean terminal power.
+def terminal_power_form(voltage_scale=1,current_scale=1):
+    v,i=map(rational,(voltage_scale,current_scale))
+    if min(v,i)<=0:raise ValueError('positive SI scale')
+    return S.Matrix([[0,v*i/2],[v*i/2,0]])
+
+def terminal_power_bounds(observations,duals,voltage_scale=1,current_scale=1):
+    """Real x=(V,I) at ONE actual loaded terminal and common clock.
+    Current positive into the selected load. Observations refer to
+    the same joint second moment. Different meter modes are NOT
+    observations of this carrier. No source attribution inferred.
+    """
+    D=terminal_power_form(voltage_scale,current_scale)
+    if set(duals)-{'lower','upper'}:raise ValueError('unknown dual side')
+    lo=certificate(D,observations,duals['lower'],'lower')['bound'] if 'lower' in duals else None
+    hi=certificate(D,observations,duals['upper'],'upper')['bound'] if 'upper' in duals else None
+    if lo is not None and hi is not None and lo>hi:raise ValueError('contradictory terminal bounds')
+    return lo,hi
+
+def resistive_dissipation_bounds(resistance,mean_current=None,mean_square=None):
+    """Independent nonnegative R enclosure on the same historical
+    resistor and clock; pointwise bounds if R varies. Jensen gives a
+    lower on mean I squared from a certified mean signed current.
+    No upper from a mean alone. Dissipation is not useful export
+    or natural-source attribution. R inferred from distinct open/short
+    measurements is NOT an independent same-load resistance receipt.
+    """
+    def pair(p):
+        if p is None:return None,None
+        a,b=(None if x is None else rational(x) for x in p)
+        if a is not None and b is not None and a>b:raise ValueError('inverted interval')
+        return a,b
+    r,R=pair(resistance);a,b=pair(mean_current);l,u=pair(mean_square)
+    if any(x is not None and x<0 for x in (r,R,l,u)):raise ValueError('negative dissipation data')
+    r=0 if r is None else r
+    lower=max(0 if l is None else l,a*a if a is not None and a>0 else 0,
+              b*b if b is not None and b<0 else 0)
+    if u is not None and u<lower:raise ValueError('inconsistent current moments')
+    hi=0 if R==0 or u==0 else None if R is None or u is None else R*u
+    return dict(mean_dissipation_W=(r*lower,hi),physical_admission=False)
+
+def terminal_observation_fixture():
+    D=terminal_power_form();C=S.Matrix([[4,2],[2,1]])
+    assert witness(D,[],C)==2
+    obs=[(D,1,2)]
+    assert terminal_power_bounds(obs,{'lower':[1],'upper':[1]})==(1,2)
+    # Same marginal second moments can give opposite signed work.
+    a=S.diag(1,0);b=S.diag(0,1)
+    obs=[(a,4,4),(b,1,1)]
+    assert witness(D,obs,C)==2
+    assert witness(D,obs,S.Matrix([[4,-2],[-2,1]]))==-2
+    assert terminal_power_bounds(obs,{})==(None,None)
+    assert terminal_power_bounds(obs,{'lower':[-S.Rational(1,4),-1],
+                                       'upper':[S.Rational(1,4),1]})==(-2,2)
+    assert resistive_dissipation_bounds([2,3],[-2,-1])['mean_dissipation_W']==(2,None)
+    assert resistive_dissipation_bounds([2,3],[-1,1],[2,4])['mean_dissipation_W']==(4,12)
+    print('PASS signed terminal moments, missing cross moment and current-only dissipation controls',flush=True)
+
+if __name__=='__main__':terminal_observation_fixture()
