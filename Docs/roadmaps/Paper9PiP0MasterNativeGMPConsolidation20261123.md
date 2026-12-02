@@ -4392,3 +4392,95 @@ Durable cache restoration remains a separate unimplemented runtime
 boundary; a saved receipt alone is not an admitted executable cache.
 No additional universality obligation, and no claim that this completes
 the π analytic/Bishop/normality programme.
+
+
+### COMP6u — durable exact prefix and single-submit GPU product (2 December)
+
+Re-audit entry 68266a98a233abe7b7596979fdd90fa097139204:
+intervening check_pi_gpu_literal_joins.cpp already owns actual signed
+source join and all four unsigned products, using deviceProductWords.
+Reuse it; no new series, no replacement floor or trace codec.
+Existing transform/CRT geometry donor search recovered
+DASHI/Crypto/TransformLocalFibreGeometryExact and RSACRTChamberCore;
+these do not by themselves establish an exact fast bigint GPU backend.
+Classical ordered binary splitting, checkpoint/replay, carry-lookahead,
+Vulkan/SPIR-V and dashiCORE prior art retain distinct attribution.
+
+**Native durable checkpoint implemented, core EXECUTED.** P9FOREST1
+records latest admitted arithmetic root interval, literal recurrence/
+reduction/codec schema, actual plan incidence and canonical signed
+hex integers. Bounded parser checks field lengths, addresses, node
+count, depth <=128, budget, cutoff and EOF before replay; default
+cold replay limit 1,000,000 series terms. Rebuild atlas and actual
+retained association plan, compare exact P/Q/T both to supplied
+coordinates and independent original GCD split(0,n,2), only then
+move staging into fresh forest. Do not trust stored hashes or values.
+Latest root only, not all arithmetic subtrees/trace ropes; no persisted
+schedule or clock claim. Stable payload bound, not total memory.
+No fast cold restore claim: replay computes arithmetic again and
+requires additional independent reference work. Native opt-in
+--session-forest-resume NEW_DIRECTORY RETAINED_BYTES SNAPSHOT|- depth...
+records restore elapsed and per-request fsynced snapshot (temporary
+file then rename in new private directory; skip nonretained/out-of-limit
+root). Raw candidate receipt still independent_replay=pending.
+Existing proof-bundle produce_session optional --resume-checkpoint
+and --checkpoint-out route native mode, validate occurrence/address/
+size/status and original candidate member set, prepare every original
+proof, publish by unchanged independent authority, export snapshot
+separately (untrusted on next use). No snapshot in proof manifest.
+No new Python arithmetic semantics. Source-written full native
+adapter and bundle publication path; end-to-end execution pending.
+Native exact checkpoint referee + publication referee committed.
+
+Native checkpoint receipt Paper9NativeCheckpointResident20261202.json:
+exact tested core blobs 7b7c3d117a31dab2841bf7130b5fc379f1e0e5c9
+(checkpoint), f4af28f350536a6b355499aff75a198c9d5f047c (forest),
+c3b4b90bf351e3916cac6f0994c556d3e06d2acb (midpoint),
+2e8df8ef4b4e8b2fc48ed44d920b6453e060b8de (referee).
+Original GCD split helper copied literally from source, reduced local
+translation unit, not full original adapter. GCC14.2/GMP6.3,
+-O3 C++17, 4 workers, 16MiB stable allowance. 20/20 exact comparisons,
+28/28 malformed snapshot refusals, 198347 reopened merge occurrences,
+4 cutoffs 257/513/7144/71430, encoded bytes 8207/16294/226434/2263824.
+Single-run cumulative restore 937.943ms and independently timed
+reference 2364.15ms on different schedules, not a matched speedup.
+Sanitizer first three stages 15 exact/21 refusals completed, outer
+20s tool wrapper interrupted final stage. No full sanitizer pass.
+No CI. DNS prevented ordinary source retrieval; verified exact
+tested header/referee Git blobs. Full adapter and publication tests
+unpaid, do not conflate this native test with formal acceptance.
+
+**GPU resident product SOURCE WRITTEN.** pi_resident_product.hpp
+reuses original Host/Job allocation/resource ownership and same six
+shader modules. Five compute pipelines retained across products;
+one product uses seven shared host-visible coherent storage buffers
+and one command buffer/fence, no intermediate stage readback or host
+copy before fence. Ordered compute read/write barriers cover
+ping-pong dependencies; status-bearing coefficients and final words
+read after completion. Independent GMP equality, final carries and
+coefficient overflow checks; actual literal signed join referee
+compares resident and original per-stage device paths and GMP.
+Still bounded to 4096 input words; no cross-product buffer pool,
+no device-local allocation promise, no resident product tree or
+multi-join batching claim. Signs, division, final signed addition
+host-side. Real GPU only, no software fallback. No Vulkan headers/
+glslang/spirv-val/hardware or Agda in local runtime. Existing
+run_integer_fibre_referee.sh owns hardware acceptance; source only.
+Remaining: exact device test, persistent scratch pool/batched independent
+joins, signed boundary costs, exact NTT/CRT or bounded FFT candidate
+with coefficient bounds and exact reconstruction, matched GMP
+comparison. No GPU throughput/fastest-pi claim.
+
+**Remaining endpoint gates (reconciled):** full exact certificate
+translation unit compile and original bundle failures, checkpoint
+publication differential (fresh/resumed byte-identical proof members,
+poisoned cache rejected), 184 single request and 30 session jobs
+per schedule; literal-source/whole-tree/gauge and carry proof
+kernel acceptance; device hardware acceptance and production
+GPU cost lane; weighted retention and cold restore validation
+cost. For known max depth continue existing batch; for full trace
+retain prior measured canonical DAG comparator. All previous exact
+proof and infinite-history owners retained. Durable recovery now
+implemented for latest prefix, but all-frontier persistence and
+cheap verified restore not claimed. Separate finite runtime
+acceptance from original Bishop/normality and external record claim.
