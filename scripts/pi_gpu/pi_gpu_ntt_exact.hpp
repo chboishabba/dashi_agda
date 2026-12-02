@@ -30,6 +30,28 @@ struct Montgomery {
  U encode(U x)const{return product(x,r2);}
  U decode(U x)const{return product(x,1);}
 };
+// Fixed stage address half-1: every smaller transform is a prefix
+// of the same prime/direction atlas. Blocks are padded to capacity.
+static W twiddleAtlas(U cap){
+ need(cap>=4&&cap<=maxN&&(cap&(cap-1))==0);
+ W table(size_t(4)*cap);
+ for(U lane=0;lane<2;++lane){
+  U p=lane?p1:p0;Montgomery m(p);
+  for(U dir=0;dir<2;++dir){
+   size_t off=size_t(2*lane+dir)*cap;
+   for(U half=1;half<cap;half*=2){
+    U w=powmod(root,(p-1)/(2*half),p);if(dir)w=powmod(w,p-2,p);
+    U step=m.encode(w),v=m.encode(1);
+    for(U j=0;j<half;++j){table[off+half-1+j]=v;v=m.product(v,step);}
+   }
+  }
+ }
+ return table;
+}
+static U twiddleBase(U cap,U p,bool inverse,U half){
+ need((p==p0||p==p1)&&half&&half<cap&&(half&(half-1))==0);
+ return ((p==p1?2u:0u)+U(inverse))*cap+half-1;
+}
 static void transform(W& a,U p,bool inverse){
  U n=U(a.size());need(n&&n<=maxN&&(n&(n-1))==0&&(p-1)%n==0);
  Montgomery m(p);
