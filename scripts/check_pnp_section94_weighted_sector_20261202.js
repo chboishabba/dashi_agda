@@ -229,11 +229,42 @@ function intrinsicComponents(s,F,R,t,o,prefix){
  }
  // Uniform finite k portfolio: no true model count, no correct k supplied.
 // A failed sector or terminal recovery is refusal, not original UNSAT.
+function repair(F,n,B,limit=4096){
+ const seq=n=>Array.from({length:n},(_,i)=>i),ck=(v,m)=>{if(!v)throw Error(m||"repair")};ck(Number.isSafeInteger(n)&&n>=1&&F.every(c=>c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n)));
+ let stats={flips:0,restarts:0,visits:0,checks:0,best:F.length},seed=100369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+ B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));
+ const C=F.map(c=>[...new Set(c)]).filter(c=>!c.some(l=>c.includes(-l))),O=seq(n).map(()=>[]);if(C.some(c=>!c.length))return {status:"UNKNOWN",stats};
+ for(let j=0;j<C.length;j++)for(let l of C[j])O[Math.abs(l)-1].push([j,Number(l>0)]);
+ const valid=x=>{B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));stats.checks++;return F.every(c=>c.some(l=>x[Math.abs(l)-1]===Number(l>0)))};
+ let best=null,remaining=limit;
+ for(let r=0;remaining>0;r++){
+  stats.restarts++;B.pay(1+n+C.reduce((s,c)=>s+1+c.length,0));
+  let x=seq(n).map(i=>r===0?0:r===1?1:r===2?Number(O[i].filter(e=>e[1]).length*2>=O[i].length):rnd(2)),cnt=C.map(c=>c.reduce((s,l)=>s+Number(x[Math.abs(l)-1]===Number(l>0)),0)),bad=[],loc=C.map(()=>-1),weight=C.map(()=>1);
+  function add(j){loc[j]=bad.length;bad.push(j)}
+  function remove(j){let i=loc[j],k=bad.pop();if(i<bad.length){bad[i]=k;loc[k]=i}loc[j]=-1}
+  cnt.forEach((v,j)=>{if(!v)add(j)});
+  let last=seq(n).map(()=>-100000),run=Math.min(remaining,Math.max(32,8*n));
+  for(let t=0;t<=run;t++){
+   if(bad.length<stats.best||best===null){stats.best=bad.length;best=x.slice()}
+   if(!bad.length){ck(valid(x),"original");return {status:"WITNESS",witness:String(x.reduce((s,v,i)=>s|(BigInt(v)<<BigInt(i)),0n)),stats}}
+   if(t===run)break;
+   let j=bad[rnd(bad.length)],I=C[j].map(l=>Math.abs(l)-1),scores=[];
+   for(let i of I){let gain=0,br=0;for(let [k,v] of O[i]){B.pay();stats.visits++;if(x[i]===v&&cnt[k]===1){gain-=weight[k];br++}else if(x[i]!==v&&cnt[k]===0)gain+=weight[k]}scores.push({i,gain,br,age:last[i]})}
+   B.pay(1+scores.length);let max=Math.max(...scores.map(z=>z.gain)),eligible=scores.filter(z=>z.gain===max),z=eligible.reduce((a,b)=>a.age<=b.age?a:b);
+   if(max<=0&&rnd(5)===0)z=scores[rnd(scores.length)];
+   if(max<=0){B.pay(bad.length);for(let k of bad)weight[k]++}
+   let i=z.i;for(let [k,v] of O[i]){B.pay();stats.visits++;let old=cnt[k];cnt[k]+=x[i]===v?-1:1;if(!old&&cnt[k])remove(k);else if(old&&!cnt[k])add(k)}
+   x[i]^=1;last[i]=t;stats.flips++;remaining--;
+  }
+ }
+ return {status:"UNKNOWN",stats,best:best===null?null:String(best.reduce((s,v,i)=>s|(BigInt(v)<<BigInt(i)),0n))}
+}
 function portfolio(F,n,K,B,adaptive=false,bypass=false){
  ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(K)&&K>=1);
  const original=F;F=norm(F);let trials=[],steps=0;
  try{
   if(bypass){B.pay(1+n+original.reduce((s,c)=>s+1+c.length,0));if(original.every(c=>c.some(l=>l<0)))return {status:'WITNESS',witness:'0',bypass:'verified original zero word',trials,steps,work:B.cap-B.left}}
+  if(bypass==='repair'){let allowance=Math.floor(B.left/3),R={left:allowance,pay(v=1){if(v>this.left)throw Error('repair allowance');B.pay(v);this.left-=v}};try{let z=repair(original,n,R);if(z.status==='WITNESS')return {...z,bypass:'source-local defect repair',trials,steps,work:B.cap-B.left}}catch(e){if(e.message!=='repair allowance')throw e}}
   for(let k=1;k<=n+1;k++){
    let p=[],b=[],L=n+2*k-1,stage="contrast",reason=null;
    for(let i=0;i<L;i++){
@@ -258,7 +289,7 @@ function portfolio(F,n,K,B,adaptive=false,bypass=false){
  }catch(e){if(e.message==="work")return {status:"UNKNOWN",reason:"shared work",trials,steps,work:B.cap-B.left};throw e}
 }
 
- return {roots,observe,adaptiveObserve,values,histogram,coalesce,portfolio}
+ return {roots,observe,adaptiveObserve,values,histogram,coalesce,portfolio,repair}
 }
 function campaign(K,Work,Refusal){
  let seed=940369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},ck=(x,m)=>{if(!x)throw Error(m||"check")},checks=0,exact=0,promises=0,admit={},naive={},strict=0,dropped=0,descents=0,steps=0,refused=0;
