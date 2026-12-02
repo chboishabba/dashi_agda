@@ -35,7 +35,7 @@ def main():
     jobs=[(cap,i,arm) for cap in a.retained_bytes for i in range(a.reps)
           for arm in ARMS[i%len(ARMS):]+ARMS[:i%len(ARMS)]]
     key=lambda j:":".join(map(str,j))
-    deps=["paper9_gmp_native_certificate.cpp","paper9_gmp_proof_bundle.py",
+    deps=["paper9_gmp_native_certificate.cpp","paper9_native_receipt_format.hpp","paper9_gmp_proof_bundle.py",
           "paper9_native_receipt_to_agda.py","check_paper9_gmp_certificate_receipt.py",
           "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
           "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",

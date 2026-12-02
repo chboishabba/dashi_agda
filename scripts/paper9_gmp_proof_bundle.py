@@ -28,8 +28,10 @@ MODES = {"post_admission":"--compact-trace", "fused":"--compact-trace-fused",
          "valuation4_dag_adaptive":"--compact-trace-valuation4-dag-adaptive",
          "valuation4_dag_peeled":"--compact-trace-valuation4-dag-peeled",
          "uncached_forest_peeled":"--compact-trace-uncached-forest-peeled",
-         "stable_forest_peeled":"--compact-trace-stable-forest-peeled",
-         "gpu_ntt":"--compact-trace-gpu-ntt","gpu_schoolbook":"--compact-trace-gpu-schoolbook"}
+         "stable_forest_peeled":"--compact-trace-stable-forest-peeled"}
+
+GPU_MODES = {"gpu_ntt":"--compact-trace-gpu-ntt","gpu_schoolbook":"--compact-trace-gpu-schoolbook"}
+ALL_MODES = {**MODES, **GPU_MODES}
 
 def digest(path):
     h=hashlib.sha256()
@@ -66,7 +68,7 @@ def verify(folder, replay=True):
     ds=manifest["depths"]
     if not isinstance(ds,list) or not ds or any(type(d) is not int or d<0 for d in ds) or ds!=sorted(set(ds)):
         raise ValueError("manifest depths")
-    if manifest["mode"] not in MODES or not isinstance(manifest["output_sha"],str) or re.fullmatch(r"[0-9a-f]{64}",manifest["output_sha"]) is None:
+    if manifest["mode"] not in ALL_MODES or not isinstance(manifest["output_sha"],str) or re.fullmatch(r"[0-9a-f]{64}",manifest["output_sha"]) is None:
         raise ValueError("manifest mode/hash")
     if manifest["schema"]!="paper9-proof-bundle-v1" or manifest["kernel_checked"] is not False:
         raise ValueError("bundle schema/status")
@@ -280,7 +282,7 @@ def produce(binary,root,depths,mode,timeout=60):
         rss=stage/"rss"
         t=monotonic()
         proc=run_producer(["/usr/bin/time","-f","%M","-o",str(rss),str(binary.resolve()),
-          str(max(depths)),str(stage/"receipt"),str(stage/"trace"),MODES[mode]],timeout)
+          str(max(depths)),str(stage/"receipt"),str(stage/"trace"),ALL_MODES[mode]],timeout)
         produce_seconds=monotonic()-t
         peak=int(rss.read_text());rss.unlink()
         if peak<=0: raise ValueError("RSS")
@@ -298,7 +300,7 @@ def main():
     p.add_argument("--binary",type=Path)
     p.add_argument("--root",type=Path)
     p.add_argument("--depths",type=int,nargs="+")
-    p.add_argument("--mode",choices=MODES,default="adaptive")
+    p.add_argument("--mode",choices=ALL_MODES,default="adaptive")
     p.add_argument("--timeout",type=float,default=60)
     p.add_argument("--session-budget",type=int)
     p.add_argument("--resume-checkpoint",type=Path)

@@ -24,7 +24,7 @@ def main():
     start=monotonic(); scripts=ROOT/"scripts"
     names=list(MODES)
     flags=[*FLAGS,"-pthread"]
-    deps=["paper9_gmp_native_certificate.cpp","paper9_gmp_proof_bundle.py",
+    deps=["paper9_gmp_native_certificate.cpp","paper9_native_receipt_format.hpp","paper9_gmp_proof_bundle.py",
         "paper9_native_receipt_to_agda.py","check_paper9_gmp_certificate_receipt.py",
         "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
         "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",
