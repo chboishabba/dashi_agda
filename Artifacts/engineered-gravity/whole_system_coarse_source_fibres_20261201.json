@@ -113,7 +113,7 @@
         "full free-metric nonlinear branch and physical receiver"
       ],
       "physical_paid": false,
-      "coarse_status": "LOCAL_ORIGINAL_RADIAL_FULL_MOVING_TRACE_EXECUTED"
+      "coarse_status": "FULL_MOVING_TRACE_SOURCE_WRITTEN_PRIOR_RECEIPT_REPLAY_REQUIRED"
     },
     {
       "lane": "E_coherent_OCT369",
@@ -131,8 +131,8 @@
     {
       "lane": "F_EM_GW",
       "branch": "original_em_source_to_F8_conditional",
-      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples",
-      "missing_coarse_weld": "Actual Maxwell/material emitter/support, full retarded compatible scalar/vector/TT and zero, same-clock receiver.",
+      "existing": "Maxwell work + ordered Ricci; W13.2 original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written",
+      "missing_coarse_weld": "Execute W13.4 source/zero/solve; verify all constraints, same-clock full receiver, actual emitter/support and continuum/native causal boundary separately.",
       "receiver": "same-clock curvature",
       "terminal_unpaid": [
         "original Maxwell/material source work and support",
@@ -140,7 +140,7 @@
         "static vs radiative neutral receiver"
       ],
       "physical_paid": false,
-      "coarse_status": "LOCAL_ORIGINAL_BULK_PACKET_PASS"
+      "coarse_status": "ORIGINAL_REDUCED_RETARDED_SOURCE_WRITTEN_NOT_EXECUTED"
     },
     {
       "lane": "G_warp_junction",
@@ -185,8 +185,8 @@
     {
       "lane": "J_F8",
       "branch": "original_F8_effective",
-      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples",
-      "missing_coarse_weld": "Connect full bulk and wall/controller source histories to existing retarded sectors, Bianchi/Israel and native same-clock receiver.",
+      "existing": "ordered quadratic source + original receiver; W13.2 executed original all-sector short-slab bulk packet samples; W13.4 common-clock all-sector reduced retarded comparison source written",
+      "missing_coarse_weld": "Execute W13.4 source/zero/solve; verify all constraints, same-clock full receiver, actual emitter/support and continuum/native causal boundary separately.",
       "receiver": "96 signed original readouts and causal null",
       "terminal_unpaid": [
         "original source-hash-pinned native same-time capture",
@@ -194,7 +194,7 @@
         "96 signed receiver and causal-null continuum"
       ],
       "physical_paid": false,
-      "coarse_status": "LOCAL_ORIGINAL_BULK_PACKET_PASS"
+      "coarse_status": "ORIGINAL_REDUCED_RETARDED_SOURCE_WRITTEN_NOT_EXECUTED"
     },
     {
       "lane": "G3_vacuum",
@@ -261,9 +261,17 @@
   "original_full_moving_trace": {
     "checker": "scripts/check_tov_original_full_moving_trace.py",
     "blob": "4d404e0879cbc14018ecb68915919c635c592cf2",
-    "status": "LOCAL_ORIGINAL_SHORT_TRACE_EXECUTED",
+    "status": "SOURCE_WRITTEN_PRIOR_RECEIPT_REPLAY_REQUIRED",
     "scope": "Original W13.2 radial stage to both moving extrinsic eigenvalues and signed time-jet residual; not physical shell or exact matching",
     "physical_paid": false,
-    "receipt": "Artifacts/engineered-gravity/w13_3_original_full_moving_trace_local_receipt_20261202.json"
+    "receipt": "Artifacts/engineered-gravity/w13_3_original_full_moving_trace_local_receipt_20261202.json",
+    "receipt_verification": "Prior execution claims not independently reproduced in W13.4; do not promote until replay."
+  },
+  "original_retarded_all_sector": {
+    "checker": "scripts/check_f8_original_retarded_all_sector.py",
+    "blob": "596594908ce40b00571b54fd953e027b074b609a",
+    "status": "SOURCE_WRITTEN_NOT_EXECUTED",
+    "scope": "Original common-clock bulk/wall/control histories and finite 15-component reduced retarded collar, independent residual and partial tidal readout; full IBVP and physical receiver unpaid",
+    "physical_paid": false
   }
 }
