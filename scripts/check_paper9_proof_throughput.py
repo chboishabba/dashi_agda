@@ -18,13 +18,14 @@ def main():
     p.add_argument("--reps",type=int,default=3)
     p.add_argument("--budget",type=float,default=82)
     p.add_argument("--retry-failed",action="store_true")
+    p.add_argument("--replay-engine",choices=("python","native"),default="python")
     a=p.parse_args()
     if not(0<a.budget<=85 and a.reps in (1,3,5)) or len(set(a.digits))!=len(a.digits) or any(d not in EXPECTED for d in a.digits):
         p.error("unsupported campaign configuration")
     start=monotonic(); scripts=ROOT/"scripts"
     names=list(MODES)
     flags=[*FLAGS,"-pthread"]
-    deps=["paper9_gmp_native_certificate.cpp","paper9_native_receipt_format.hpp","paper9_gmp_proof_bundle.py",
+    deps=["paper9_gmp_native_certificate.cpp","paper9_native_receipt_format.hpp","paper9_native_replay.cpp","paper9_gmp_proof_bundle.py",
         "paper9_native_receipt_to_agda.py","check_paper9_gmp_certificate_receipt.py",
         "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
         "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",
@@ -33,7 +34,7 @@ def main():
         host=dict(system=platform.platform(),machine=platform.machine(),compiler=capture(["g++","--version"]),
                   cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),"unknown"),
                   gmp=capture(["pkg-config","--modversion","gmp"]),openssl=capture(["pkg-config","--modversion","openssl"])),
-        digits=a.digits,reps=a.reps,modes=names,bundles=str(a.bundles.resolve()),flags=flags,link=LINK,kernel_checked=False)
+        digits=a.digits,reps=a.reps,modes=names,bundles=str(a.bundles.resolve()),flags=flags,link=LINK,replay_engine=a.replay_engine,kernel_checked=False)
     state=json.loads(a.checkpoint.read_text()) if a.checkpoint.exists() else dict(header=header,jobs={})
     if state["header"]!=header: raise ValueError("checkpoint mismatch")
     jobs=[("normal",d,i,m) for d in a.digits for i in range(a.reps) for m in names[i%len(names):]+names[:i%len(names)]]
@@ -59,6 +60,7 @@ def main():
     def validate(j,r):
         case,d,i,m=j
         manifest=r["manifest"]
+        if r.get("replay_engine","python")!=a.replay_engine: raise ValueError("replay engine mismatch")
         if manifest["output_sha"]!=EXPECTED[d] or manifest["mode"]!=m or max(manifest["depths"])!=d:
             raise ValueError("wrong output/mode")
         rows=[l for l in r["stdout"].splitlines() if l.startswith("TRACE_SUMMARY ")]
@@ -138,7 +140,7 @@ def main():
             validate(j,row["row"]);matched(j,row["row"])
     done=0
     with tempfile.TemporaryDirectory(prefix="paper9-proof-campaign-") as td:
-        binaries={}
+        binaries={}; verifier=Path(td)/"replay"
         for j in jobs:
             k=key(j); case,d,i,m=j;old=state["jobs"].get(k)
             if old and (old["status"]=="pass" or not a.retry_failed): continue
@@ -148,9 +150,12 @@ def main():
                     extra={"normal":[],"guard":["-DPAPER9_TEST_GUARD_BITS=-32"],"series":["-DPAPER9_TEST_SERIES_SHORT=64"]}[case]
                     run(["g++",*flags,*extra,str(scripts/deps[0]),*LINK,"-o",str(exe)])
                     binaries[case]=exe
+                if a.replay_engine=="native" and not verifier.exists():
+                    run(["g++","-O3","-std=c++17","-Wall","-Wextra","-Werror",str(scripts/"paper9_native_replay.cpp"),"-lgmpxx","-lgmp","-lcrypto","-o",str(verifier)])
+                replay_args=["--native-replay",str(verifier)] if a.replay_engine=="native" else []
                 remaining=a.budget-(monotonic()-start)
-                result=run(["python3",str(scripts/deps[1]),"--binary",str(binaries[case]),"--root",str(a.bundles.resolve()),
-                            "--depths","0","16",str(d),"--mode",m,"--timeout",str(max(0.01,remaining))])
+                result=run(["python3",str(scripts/"paper9_gmp_proof_bundle.py"),"--binary",str(binaries[case]),"--root",str(a.bundles.resolve()),
+                            "--depths","0","16",str(d),"--mode",m,"--timeout",str(max(0.01,remaining)),*replay_args])
                 row=json.loads(result.stdout);validate(j,row);matched(j,row)
                 state["jobs"][k]=dict(status="pass",row=row)
             except subprocess.TimeoutExpired:

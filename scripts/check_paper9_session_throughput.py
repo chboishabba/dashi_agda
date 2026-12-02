@@ -26,6 +26,7 @@ def main():
     p.add_argument("--budget",type=float,default=82)
     p.add_argument("--retained-bytes",type=int,nargs="+",default=[0,64*1024*1024])
     p.add_argument("--retry-failed",action="store_true")
+    p.add_argument("--replay-engine",choices=("python","native"),default="python")
     a=p.parse_args()
     if a.reps not in (1,3,5) or not 0<a.budget<=85 or min(a.retained_bytes)<0 or len(set(a.retained_bytes))!=len(a.retained_bytes):
         p.error("invalid campaign parameters")
@@ -35,7 +36,7 @@ def main():
     jobs=[(cap,i,arm) for cap in a.retained_bytes for i in range(a.reps)
           for arm in ARMS[i%len(ARMS):]+ARMS[:i%len(ARMS)]]
     key=lambda j:":".join(map(str,j))
-    deps=["paper9_gmp_native_certificate.cpp","paper9_native_receipt_format.hpp","paper9_gmp_proof_bundle.py",
+    deps=["paper9_gmp_native_certificate.cpp","paper9_native_receipt_format.hpp","paper9_native_replay.cpp","paper9_gmp_proof_bundle.py",
           "paper9_native_receipt_to_agda.py","check_paper9_gmp_certificate_receipt.py",
           "paper9_gmp_trace_to_lean.py","check_pi_p0_existing_candidate_campaign.py",
           "check_pi_p0_checkpointed.py","check_pi_p0_cost_fibre_pareto.py",
@@ -45,7 +46,7 @@ def main():
         host=dict(system=platform.platform(),machine=platform.machine(),compiler=capture(["g++","--version"]),
                   cpu=next((l.split(":",1)[1].strip() for l in Path("/proc/cpuinfo").read_text().splitlines() if l.startswith("model name")),"unknown"),
                   gmp=capture(["pkg-config","--modversion","gmp"]),openssl=capture(["pkg-config","--modversion","openssl"])),
-        depths=depths,reps=a.reps,caps=a.retained_bytes,arms=list(ARMS),flags=flags,link=LINK,bundles=str(a.bundles.resolve()),kernel_checked=False)
+        depths=depths,reps=a.reps,caps=a.retained_bytes,arms=list(ARMS),flags=flags,link=LINK,bundles=str(a.bundles.resolve()),replay_engine=a.replay_engine,kernel_checked=False)
     state=json.loads(a.checkpoint.read_text()) if a.checkpoint.exists() else dict(header=header,jobs={})
     if state["header"]!=header or set(state["jobs"])-{key(j) for j in jobs}: raise ValueError("checkpoint mismatch")
     def run(args):
@@ -67,6 +68,7 @@ def main():
         if any(not 0<=r[k]<float("inf") for k in METRICS): raise ValueError("invalid metrics")
         for k,(d,o) in enumerate(zip(depths,r["occurrences"])):
             m=o["manifest"]
+            if o.get("replay_engine","python")!=a.replay_engine: raise ValueError("replay engine mismatch")
             if o["index"]!=k or o["digits"]!=d or m["mode"]!=MODES[arm] or m["output_sha"]!=EXPECTED[d] or m["depths"]!=[0,16,d]:
                 raise ValueError("literal output identity")
             if verify(a.bundles/o["bundle"],replay=False)!=m: raise ValueError("bundle mismatch")
@@ -82,15 +84,18 @@ def main():
         if row and row["status"]=="pass":validate(j,row["row"])
     completed=0
     with tempfile.TemporaryDirectory(prefix="paper9-session-campaign-") as td:
-        exe=Path(td)/"native"
+        exe=Path(td)/"native"; verifier=Path(td)/"replay"
         for j in jobs:
             cap,i,arm=j;k=key(j);old=state["jobs"].get(k)
             if old and (old["status"]=="pass" or not a.retry_failed):continue
             try:
                 if not exe.exists():run(["g++",*flags,str(scripts/deps[0]),*LINK,"-o",str(exe)])
-                base=["python3",str(scripts/deps[1]),"--binary",str(exe),"--root",str(a.bundles.resolve()),"--mode",MODES[arm]]
+                if a.replay_engine=="native" and not verifier.exists():
+                    run(["g++","-O3","-std=c++17","-Wall","-Wextra","-Werror",str(scripts/"paper9_native_replay.cpp"),"-lgmpxx","-lgmp","-lcrypto","-o",str(verifier)])
+                replay_args=["--native-replay",str(verifier)] if a.replay_engine=="native" else []
+                base=["python3",str(scripts/"paper9_gmp_proof_bundle.py"),"--binary",str(exe),"--root",str(a.bundles.resolve()),"--mode",MODES[arm]]
                 def invoke(extra):
-                    return json.loads(run([*base,"--timeout",str(max(.01,a.budget-(monotonic()-start))),*extra]))
+                    return json.loads(run([*base,"--timeout",str(max(.01,a.budget-(monotonic()-start))),*replay_args,*extra]))
                 begin=monotonic()
                 if arm.startswith("fresh"):
                     occurrences=[]
