@@ -196,7 +196,11 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
   const bool reduced=parallelMode||dag||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused-reduced");
   const bool fused=reduced||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace-fused");
   const bool compact=fused||(!batch&&argc==5&&std::string(argv[4])=="--compact-trace");
-  require(!paper9_receipt::factorizedFormat()||compact,"factorized receipt requires compact source trace");
+  const bool factorizedReceipt=paper9_receipt::factorizedFormat();
+  require(!factorizedReceipt||compact,"factorized receipt requires compact source trace");
+  namespace Endpoint=paper9_factorized_endpoint;
+  const auto endpointMode=Endpoint::mode(factorizedReceipt);
+  const bool factorizedEndpoint=endpointMode!=Endpoint::Mode::legacy;
   if((batch&&argc<4)||(!batch&&(argc<2||(argc>4&&!compact)))){
    std::cerr<<"usage: paper9_gmp_native_certificate digits [receipt-path] [trace-path [--compact-trace|--compact-trace-fused|--compact-trace-fused-reduced|--compact-trace-fused-dag|--compact-trace-fused-adaptive|--compact-trace-valuation1|--compact-trace-valuation4|--compact-trace-valuation4-adaptive|--compact-trace-gcd4|--compact-trace-valuation4-dag|--compact-trace-valuation4-dag-adaptive|--compact-trace-valuation4-dag-peeled|--compact-trace-uncached-forest-peeled|--compact-trace-stable-forest-peeled]] or --batch receipt-path|- depth...\n";
    return 2;
@@ -255,8 +259,9 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
   uint64_t peeledBuilds=0,peeledReuses=0;
   std::optional<std::stringstream> savedTrace;
   Z decimal,five;
-  if(peeled)mpz_ui_pow_ui(five.get_mpz_t(),5,digits);
-  else mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
+  std::optional<Z> endpointBasis;
+  if(peeled||factorizedEndpoint)mpz_ui_pow_ui(five.get_mpz_t(),5,digits);
+  if((!peeled&&!factorizedEndpoint)||endpointMode==Endpoint::Mode::audit)mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
   for(;;) {
    ++attempts;
    require(n<std::numeric_limits<unsigned>::max()/6,"prefix index overflow");
@@ -309,10 +314,10 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
    }else a=split(0,n,2);
    // Original production recurrence for the adjacent prefix: retain
    // the same compressed a, signed leaf P, and exact positive Q.
-   Triple leaf;
-   if(!reuseRoot){
-    leaf=split(n,n+1,2);
-    b=Triple{a.p*leaf.p,a.q*leaf.q,a.t*leaf.q+a.p*leaf.t};
+   Triple leaf;Z delta;
+   if(!reuseRoot||factorizedEndpoint){
+    leaf=split(n,n+1,2);delta=a.p*leaf.t;
+    if(!reuseRoot)b=Triple{a.p*leaf.p,a.q*leaf.q,a.t*leaf.q+delta};
    }
    Z scale=Z(1)<<bits,r,radicand=10005*scale*scale;
    mpz_sqrt(r.get_mpz_t(),radicand.get_mpz_t());
@@ -321,12 +326,27 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
    if(peeled){
     if(!reuseRoot){peeledPair.emplace(a,b,n);++peeledBuilds;}
     else {require(peeledPair.has_value(),"missing peeled root");++peeledReuses;}
+   }
+   if(factorizedEndpoint){
+    if(!reuseRoot)endpointBasis.emplace(Endpoint::basis(five,a.q));
+    require(endpointBasis.has_value(),"missing endpoint basis");
+    auto candidate=Endpoint::admit(*endpointBasis,a.t,leaf.q,delta,r,digits,bits);
+    admitted=candidate.admitted();
+    if(endpointMode==Endpoint::Mode::audit){
+     auto original=window(a,b,r,scale);
+     paper9_receipt::auditEndpoint(candidate,original,decimal,leaf.q);
+     if(peeled){
+      auto old=peeledPair->high().bucket(r,five,bits,digits);
+      require(old==candidate.floor&&peeledPair->low().belowSuccessor(r+1,five,bits,digits,old)==admitted,"peeled endpoint audit");
+     }
+    }
+    x=std::move(candidate.floor);
+    if(admitted&&!factorizedReceipt)w=window(a,b,r,scale);
+   }else if(peeled){
     const auto& pair=*peeledPair;
     x=pair.high().bucket(r,five,bits,digits);
-    // The literal source parity orders positive adjacent sums. Compare
-    // the upper shifted numerator directly; no second large division.
     admitted=pair.low().belowSuccessor(r+1,five,bits,digits,x);
-    if(admitted)w=window(a,b,r,scale); // literal unchanged receipt
+    if(admitted&&!factorizedReceipt)w=window(a,b,r,scale);
    }else{
     w=window(a,b,r,scale);
     require(w.lowN*w.highD<=w.highN*w.lowD,"inverted interval");
@@ -442,7 +462,7 @@ static int runCertificate(int argc,char** argv,paper9_valuation::TraceDAG* sessi
     const Triple* lo=&a;const Triple* hi=&b;
     if(a.t*b.q>b.t*a.q)std::swap(lo,hi);
     using paper9_affine_retry::Repair;
-    if(peeled&&decimal==0)mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
+    if(decimal==0)mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
     auto repair=paper9_affine_retry::selectRepair(x,Z(426880)*decimal,
                                                  lo->t,lo->q,hi->t,hi->q);
     if(repair!=Repair::ExtendSeries){

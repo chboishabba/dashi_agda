@@ -89,19 +89,39 @@ static void certifySource(Root&& root,Trace&& emit,unsigned digits,
  need(admission==GPUAdmission::exhaustive||(receiptPath&&tracePath));
  need((receiptPath==nullptr)==(tracePath==nullptr)&&cutoffCap>=2&&cutoffCap<=(1u<<20)&&digits/14+2<=cutoffCap);
  unsigned n=digits/14+2,bits=static_cast<unsigned>(ceil(digits*log2(10.0)))+64;
- Z decimal;mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
+ namespace Endpoint=paper9_factorized_endpoint;
+ const bool factorizedReceipt=paper9_receipt::factorizedFormat();
+ const auto endpointMode=Endpoint::mode(factorizedReceipt);
+ const bool factorizedEndpoint=endpointMode!=Endpoint::Mode::legacy;
+ Z decimal,five;
+ if(factorizedEndpoint)mpz_ui_pow_ui(five.get_mpz_t(),5,digits);
+ if(!factorizedEndpoint||endpointMode==Endpoint::Mode::audit)mpz_ui_pow_ui(decimal.get_mpz_t(),10,digits);
  for(unsigned attempt=1;attempt<=4;++attempt){
   need(n<=cutoffCap);
   auto s=root(n);
   auto leaf=split(n,n+1,2);
-  Triple adjacent{s.p*leaf.p,s.q*leaf.q,s.t*leaf.q+s.p*leaf.t};
+  Z delta=s.p*leaf.t;
+  Triple adjacent;
+  if(!factorizedEndpoint||!factorizedReceipt||endpointMode==Endpoint::Mode::audit)
+   adjacent=Triple{s.p*leaf.p,s.q*leaf.q,s.t*leaf.q+delta};
   Z scale=Z(1)<<bits,z,radicand=10005*scale*scale;mpz_sqrt(z.get_mpz_t(),radicand.get_mpz_t());
   need(z*z<=radicand&&radicand<(z+1)*(z+1));
-  auto w=paper9_receipt::window(s,adjacent,z,scale);
-  need(w.lowN*w.highD<=w.highN*w.lowD);
-  Z x=floor_div(w.lowN*decimal,w.lowD);
-  need(x*w.lowD<=w.lowN*decimal&&w.lowN*decimal<(x+1)*w.lowD);
-  if(w.highN*decimal<(x+1)*w.highD){
+  paper9_receipt::Window w;Z x;bool admitted=false;
+  if(factorizedEndpoint){
+   auto candidate=Endpoint::admit(Endpoint::basis(five,s.q),s.t,leaf.q,delta,z,digits,bits);
+   admitted=candidate.admitted();
+   if(endpointMode==Endpoint::Mode::audit)
+    paper9_receipt::auditEndpoint(candidate,paper9_receipt::window(s,adjacent,z,scale),decimal,leaf.q);
+   x=std::move(candidate.floor);
+   if(admitted&&!factorizedReceipt)w=paper9_receipt::window(s,adjacent,z,scale);
+  }else{
+   w=paper9_receipt::window(s,adjacent,z,scale);
+   need(w.lowN*w.highD<=w.highN*w.lowD);
+   x=floor_div(w.lowN*decimal,w.lowD);
+   need(x*w.lowD<=w.lowN*decimal&&w.lowN*decimal<(x+1)*w.lowD);
+   admitted=w.highN*decimal<(x+1)*w.highD;
+  }
+  if(admitted){
    auto output=x.get_str();auto digest=sha(output);
    need(output.size()==size_t(digits)+1&&output.front()=='3');
    if(admission==GPUAdmission::exhaustive){auto receipt=::certify(digits,2,true,true);need(output.size()==receipt.length&&digest==receipt.digest);}

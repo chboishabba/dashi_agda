@@ -9,6 +9,7 @@
 #include <string>
 #include <stdexcept>
 #include "pi_p0_certified_prefix_batch.hpp"
+#include "pi_p0_factorized_endpoint.hpp"
 namespace paper9_receipt {
 static void require(bool b,const char* msg){if(!b)throw std::runtime_error(msg);}
 static void writeU32(std::ostream& out,uint32_t x) {
@@ -36,6 +37,17 @@ static Window window(const Triple& a,const Triple& b,const Z& r,const Z& scale) 
  if(a.t*b.q>b.t*a.q)std::swap(lo,hi);
  return {Z(426880)*r*hi->q,scale*hi->t,
          Z(426880)*(r+1)*lo->q,scale*lo->t};
+}
+
+// Audit only: exact original unpeeled witnesses, including the sign and
+// magnitude of both residuals (not merely a matching acceptance bit).
+inline void auditEndpoint(const paper9_factorized_endpoint::Result& z,const Window& w,const Z& decimal,const Z& q){
+ require(w.lowD>0&&w.highD>0&&w.lowN*w.highD<=w.highN*w.lowD,"audit corner order");
+ Z x,lower=w.lowN*decimal;
+ mpz_fdiv_q(x.get_mpz_t(),lower.get_mpz_t(),w.lowD.get_mpz_t());
+ Z gap=(x+1)*w.lowD-lower,upper=(x+1)*w.highD-w.highN*decimal;
+ if(z.upperTimesLeaf)upper*=q;
+ require(x==z.floor&&gap==(z.lowerGap<<z.removedBits)&&upper==(z.upper<<z.removedBits),"factorized producer audit");
 }
 
 // Explicit representation selection; no implicit compression or downgrade.

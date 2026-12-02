@@ -58,3 +58,10 @@ timeout 90s python3 ../check_paper9_factorized_publication.py "$work/replay"
 timeout 90s "${CXX:-g++}" -O3 -std=c++17 -Wall -Wextra -Werror ../check_paper9_native_replay_cut.cpp -lgmpxx -lgmp -o "$work/cut"
 timeout 90s "$work/cut"
 timeout 90s python3 ../check_paper9_native_replay_cut.py "$work/replay"
+
+timeout 90s "${CXX:-g++}" -O3 -std=c++17 -Wall -Wextra -Werror ../check_pi_p0_factorized_endpoint.cpp -lgmpxx -lgmp -o "$work/endpoint"
+timeout 90s "$work/endpoint"
+timeout 90s "${CXX:-g++}" -O2 -std=c++17 -pthread ../paper9_gmp_native_certificate.cpp -lgmpxx -lgmp -lcrypto -o "$work/producer"
+timeout 90s python3 ../check_paper9_factorized_producer.py "$work/producer" "$work/replay"
+timeout 90s "${CXX:-g++}" -O2 -std=c++17 -pthread -DPAPER9_TEST_GUARD_BITS=-8 -DPAPER9_TEST_MAX_ATTEMPTS=32 ../paper9_gmp_native_certificate.cpp -lgmpxx -lgmp -lcrypto -o "$work/stress-producer"
+timeout 90s python3 ../check_paper9_factorized_producer.py "$work/stress-producer" "$work/replay" --digits 16 128 1024 --require-repair
