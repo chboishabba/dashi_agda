@@ -88,14 +88,20 @@ struct Trace {
 };
 using Rows=std::map<std::string,std::vector<std::string>>;
 Rows receipt(const char* path){
- const std::map<std::string,size_t> fields={{"schema",1},{"formal_status",1},{"digits",1},{"cutoff",1},{"root_bits",1},{"prefix",3},{"next_prefix",3},{"sqrt",2},{"low",2},{"high",2},{"floor",1},{"sha",1}};
+ const std::map<std::string,size_t> expanded={{"schema",1},{"formal_status",1},{"digits",1},{"cutoff",1},{"root_bits",1},{"prefix",3},{"next_prefix",3},{"sqrt",2},{"low",2},{"high",2},{"floor",1},{"sha",1}};
+ const std::map<std::string,size_t> factorized={{"schema",1},{"formal_status",1},{"digits",1},{"cutoff",1},{"root_bits",1},{"sqrt",1},{"floor",1},{"sha",1}};
  std::ifstream in(path);require(bool(in),"receipt open");Rows rows;std::string line,key,v;
  while(std::getline(in,line)){
-  std::istringstream s(line);require(bool(s>>key)&&fields.count(key)&&!rows.count(key),"unexpected or duplicate field");
-  auto& values=rows[key];while(s>>v)values.push_back(v);require(values.size()==fields.at(key),"field arity");
+  std::istringstream s(line);require(bool(s>>key)&&expanded.count(key)&&!rows.count(key),"unexpected or duplicate field");
+  auto& values=rows[key];while(s>>v)values.push_back(v);require(!values.empty()&&values.size()<=expanded.at(key),"field arity");
  }
- require(in.eof()&&rows.size()==fields.size(),"missing receipt fields");
- require(rows.at("schema")[0]=="paper9-gmp-native-coordinate-v1"&&rows.at("formal_status")[0]=="source_written_unaccepted","receipt schema/status");
+ require(in.eof()&&rows.count("schema"),"receipt schema missing");
+ const auto& schema=rows.at("schema")[0];
+ require(schema=="paper9-gmp-native-coordinate-v1"||schema=="paper9-gmp-factorized-coordinate-v1","receipt schema");
+ const auto& fields=schema=="paper9-gmp-factorized-coordinate-v1"?factorized:expanded;
+ require(rows.size()==fields.size(),"receipt field set");
+ for(const auto& f:fields)require(rows.count(f.first)&&rows.at(f.first).size()==f.second,"receipt field arity");
+ require(rows.at("formal_status")[0]=="source_written_unaccepted","receipt status");
  return rows;
 }
 Z pow10(unsigned d){Z z;mpz_ui_pow_ui(z.get_mpz_t(),10,d);return z;}
@@ -112,6 +118,7 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
   require(std::string(flag)=="0"||std::string(flag)=="1","profile flag");profile=std::string(flag)=="1";
  }
  require(!depthArgs.empty(),"missing depths");auto rows=receipt(rp);
+ bool factorized=rows.at("schema")[0]=="paper9-gmp-factorized-coordinate-v1";
  auto val=[&](const char* k,size_t i=0){return integer(rows.at(k).at(i));};
  auto triple=[&](const char* k){return Triple{val(k),val(k,1),val(k,2)};};
  unsigned d=checkedIndex(rows.at("digits")[0],100000000),n=checkedIndex(rows.at("cutoff")[0],10000000),bits=checkedIndex(rows.at("root_bits")[0],400000000);
@@ -126,9 +133,10 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
   require(std::string(flag)=="0"||std::string(flag)=="1","coarsening audit flag");
   audit=std::string(flag)=="1";
  }
- auto next=leaf(n);Z delta=a.p*next.t;Triple b{a.p*next.p,a.q*next.q,a.t*next.q+delta};require(equal(a,triple("prefix"))&&equal(b,triple("next_prefix")),"literal source coordinates");
+ auto next=leaf(n);Z delta=a.p*next.t;Triple b{a.p*next.p,a.q*next.q,a.t*next.q+delta};
+ if(!factorized)require(equal(a,triple("prefix"))&&equal(b,triple("next_prefix")),"literal source coordinates");
  require(a.q>0&&b.q>0&&a.t>0&&b.t>0,"positive prefixes");tick(coordinateSeconds);
- Z r=val("sqrt"),s=val("sqrt",1);require(s==(Z(1)<<bits)&&r>=0,"sqrt scale/sign");
+ Z r=val("sqrt"),s=factorized?Z(Z(1)<<bits):val("sqrt",1);require(s==(Z(1)<<bits)&&r>=0,"sqrt scale/sign");
  Z target=Z(10005)<<(2*bits),square=r*r;
  require(square<=target&&target<square+2*r+1,"sqrt witness");
  if(audit)require(target==10005*s*s&&r*r<=target&&target<(r+1)*(r+1),"sqrt direct audit");
@@ -139,6 +147,7 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
  if(audit)require(swapped==(a.t*b.q>b.t*a.q),"adjacent order direct audit");
  const Triple *lo=&a,*hi=&b;if(swapped)std::swap(lo,hi);
  Z ln,ld,un,ud;
+ if(!factorized||!shared||audit){
  if(shared){
   // Literal corners share the same parent numerator. The adjacent Q
   // is a small-leaf multiple; both dyadic denominators are shifts.
@@ -147,12 +156,14 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
   ld=hi->t<<bits;ud=lo->t<<bits;
   if(audit)require(ln==426880*r*hi->q&&un==426880*(r+1)*lo->q&&ld==s*hi->t&&ud==s*lo->t,"shared corner direct audit");
  }else{ln=426880*r*hi->q;ld=s*hi->t;un=426880*(r+1)*lo->q;ud=s*lo->t;}
- require(ln==val("low")&&ld==val("low",1)&&un==val("high")&&ud==val("high",1),"window corners");
+ }
+ if(!factorized)require(ln==val("low")&&ld==val("low",1)&&un==val("high")&&ud==val("high",1),"window corners");
  Z x=val("floor");tick(cornerSeconds);
  // Ordered positive series views and r<=r+1 imply ordered corners.
  // Paper9NativeReplayEndpointExact.cornerCross pays the algebra.
  if(audit)require(ln*ud<=un*ld,"corner order direct audit");
- require(x>=0&&ld>0&&ud>0,"floor signs");
+ require(x>=0,"floor sign");
+ if(!factorized||!shared||audit)require(ld>0&&ud>0,"corner denominator signs");
  auto direct=[&](){Z ten=pow10(d);return paper9_replay_residual::Residuals{ten*ln-x*ld,(x+1)*ud-ten*un,ld,0};};
  if(shared){
   auto z=paper9_replay_residual::shared(a.q,a.t,next.q,delta,r,x,d,bits);
@@ -176,7 +187,7 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
   out<<"{\"depth\":"<<j<<",\"floor\":\""<<v<<"\",\"sha256\":\""<<(j==d?sha:digest(v))<<"\"}";
  }
  out<<"]}";tick(prefixSeconds);
- if(profile)std::cerr<<"P9_REPLAY_PHASE digits="<<d<<" endpoint="<<(shared?"shared":"direct")<<" audit="<<audit
+ if(profile)std::cerr<<"P9_REPLAY_PHASE digits="<<d<<" endpoint="<<(shared?"shared":"direct")<<" audit="<<audit<<" receipt="<<(factorized?"factorized":"expanded")
   <<" parse_s="<<parseSeconds<<" trace_s="<<traceSeconds<<" coordinate_s="<<coordinateSeconds<<" sqrt_s="<<sqrtSeconds
   <<" corner_s="<<cornerSeconds<<" residual_s="<<residualSeconds<<" prefix_s="<<prefixSeconds<<"\n";
  return out.str();
