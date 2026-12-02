@@ -217,3 +217,6 @@ module PNFFinitePeeling = FinitePeeling
 
 import DASHI.ComputerScience.HyperfabricPeelingStallExact as PeelingStall
 module PNFPeelingStall = PeelingStall
+
+import DASHI.ComputerScience.HyperfabricMacroPeelingExact as MacroPeeling
+module PNFMacroPeeling = MacroPeeling

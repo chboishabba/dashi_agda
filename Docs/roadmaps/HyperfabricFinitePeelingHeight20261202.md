@@ -112,3 +112,7 @@ Packed Uint8Array vectors with bytewise in-place post-scan merge; exact small di
 2. Portfolio: use ranked terminal admission for long-height/small description, rank-free peeling for bounded class height, exact coarse Savitch for sublinear key, ordinary Savitch fallback. Uniform acquisition remains the controlling open theorem. Don't confuse exponential shortest paths with superlinear necessary workspace.
 3. Recover existing PNP target observation/ANF and signed residual owners for general source-derived rank construction and adaptive contraction, not a catalogue of more handpicked features. Seek macro-edge rank descent with original local path replay and paid acquisition; compare concurrent macro certificate, Paper9 ordered products. For unrestricted LBA, no free shortcut certificate or witness search. Prove resource bound and explicit obstruction, not another benchmark-only cut.
 4. Keep regular, pushdown and LBA language authority distinct. Universal DSPACE(n)=NSPACE(n) remains open here. L=NL stronger sufficient route; no converse inferred. Transfer only proven gains.
+
+
+## Macro-height weld
+See [HyperfabricMacroPeeling20261202.md](HyperfabricMacroPeeling20261202.md): bounded original policy replay admits counter with four classes and no rank table. Policy acquisition and original negative closure are separate; incomplete policy family stays UNKNOWN.
