@@ -82,7 +82,7 @@ module Quotient (ps : Poly) where
                 (trans (cong₂ _⊕_
                   (cong (eval x q ⊗_) (sym (j x))) refl)
                   (trans (cong₂ _⊕_ (sym (evalMul x q c)) (sym (evalMul x b s)))
-                    (sym (evalAdd x (mul q c) (mul b s))))))))))
+                    (sym (evalAdd x (mul q c) (mul b s)))))))))
 
   -- Every actual successful reduction returns a representative in the
   -- same relation class, with the actual quotient as its witness.
