@@ -4862,3 +4862,58 @@ adapter, hardware, shader or kernel execution. Mixed campaigns now
 ignore NTT queue settings for schoolbook modes; checkpointed benchmark
 fingerprints bind both group count and blocked-mode settings; optional
 GPU snapshot referee uses the selected native replay engine.
+
+### COMP6ab — coarse endpoint re-audit, deepest certificate projection and word weld (2 December)
+
+Entry 590b48ca5106d252f20051ed3225648d3bacb7a2; master search indexed 522a2906f40a. Donor PRs
+1559 2c1d0da6, 1560 30aabc6c2, 1561 245f1c58, 1548 eb9b4c76.
+ModularHyperfabricCertifiedConsumerCutExact uses proof-bearing stops;
+ModularHyperfabricSharedReplayExact owns checkpoint same-object transport.
+Do not transplant its Z5 carrier into the NTT field. Existing
+ShorCyclicCharacterResolutionExact uses symmetric normalization and
+assumed scalar resolution; not a concrete modular NTT proof.
+
+Concurrent work already implements independent verifier retained literal
+trace-byte substitution and publisher prepare_many. Retain its
+--native-replay-cache-bytes interface and all-candidates-before-publication
+policy. Native shallow output now uses canonical decimal projection of
+deepest strict floor; BishopPiDecimalSourceCarryExact.receiptDropPrefix,
+receiptUpperAllShallow pay coarsening. PAPER9_REPLAY_AUDIT_COARSENING=1
+keeps prior explicit shallow cross checks. All root, adjacent, sqrt,
+corner, deepest floor and digest checks remain. CPU session campaign now
+takes explicit verifier retention allowance; CPU/GPU fingerprints bind
+coarsening mode. Shared publisher regression compares cold/audited and
+warm/projected manifests, corrupt late trace refusal and reopens every
+published bundle. Source-written, no executed integration claim.
+
+Paper9SPVNTTWordWeldExact gives Montgomery extended-product low-word
+cancellation and scaled-residue congruence, second butterfly address
+identity and blocked weighted-grid to carry normalization. Reuse
+Paper9SPVIntegerFibreExact, Paper9SPVCarryPrefixExact and
+Paper9SPVNTTBlockedExact. Intervening Paper9IndependentReplayReuseExact already constructs literal
+nonmaximal signed-cut uniqueness and address+byte substitution; reuse it
+rather than a parallel generic receipt interface. Decoder correspondence
+remains explicit. The verifier accepts valid nonmaximal
+cancellation; canonical maximal-GCD tree equality must not be claimed
+for that path. Kernel and concrete lowering pending.
+
+Remaining P0 reverse chain:
+1. Literal receipt strict square root/window/floor, decimal projection,
+   source/canonical or nonmaximal factor semantics; existing Bishop and
+   finite certificate owners. Actual compact byte decoder witness and
+   literal source interpretation still need construction.
+2. Exact signed join from four verified unsigned products; existing
+   checked cuts and stable association. Blocked grid and carry algebra
+   written; need concrete addressed coefficient list/word normalization.
+3. CRT bound and uniqueness, grouped radix and ordered hierarchical
+   carry already written. Need concrete residue/word instruction proof.
+4. Full finite-field radix-2 transform: p0/p1 primality, root orders,
+   geometric sum orthogonality, convolution/padding, bit reversal and
+   stage index/twiddle invariant, Montgomery encode/decode. Concrete
+   fields and shader semantics not supplied by Shor complex DFT receipt.
+5. Execute full native, shader, kernel, RX580 and independent replay
+   acceptance; match cold/warm/restore/queue/blocked scope with measured
+   producer/verifier/publication/RSS/VRAM. Select measured crossover and
+   external comparison. No trustless free verification, fastest-pi,
+   analytic same-real or universal claim from these finite proofs.
+No CI.

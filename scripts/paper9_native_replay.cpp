@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstring>
 #include <chrono>
+#include <cstdlib>
 #include <limits>
 #include <fstream>
 #include <iomanip>
@@ -118,12 +119,18 @@ std::string replay(const char* rp,const char* tp,const std::vector<std::string>&
  Z x=val("floor"),ten=pow10(d),lower=ten*ln-x*ld,upper=(x+1)*ud-ten*un;
  require(x>=0&&ld>0&&ud>0&&ln*ud<=un*ld&&lower>=0&&lower<ld&&upper>0,"strict floor");
  auto text=x.get_str();auto sha=digest(text);require(text.size()==size_t(d)+1&&text.front()=='3'&&sha==rows.at("sha")[0],"decimal shape/digest");
- // Exact coarsening: Euclidean base-10 division of an admitted deepest
- // bucket implies the shallower bucket. Retain explicit cross checks
- // against the same raw corners for parity with the Python reference.
+ // Deepest admitted half-open bucket is contained in every coarsened
+ // decimal bucket (BishopPiDecimalSourceCarryExact.receiptDropPrefix,
+ // receiptUpperAllShallow). Canonical decimal prefix is the quotient.
+ // The original independent cross checks remain a diagnostic comparator.
+ bool audit=false;
+ if(const char* flag=std::getenv("PAPER9_REPLAY_AUDIT_COARSENING")){
+  require(std::string(flag)=="0"||std::string(flag)=="1","coarsening audit flag");
+  audit=std::string(flag)=="1";
+ }
  std::ostringstream out;out<<"{\"digits\":"<<d<<",\"n\":"<<n<<",\"bits\":"<<bits<<",\"sha256\":\""<<sha<<"\",\"prefixes\":[";
- for(size_t i=0;i<depths.size();++i){auto j=depths[i];auto v=text.substr(0,size_t(j)+1);Z y=integer(v),p=pow10(j);
-  if(j!=d){Z divisor=pow10(d-j),q;mpz_fdiv_q(q.get_mpz_t(),x.get_mpz_t(),divisor.get_mpz_t());require(q==y,"coarsened quotient");require(y*ld<=ln*p&&ln*p<(y+1)*ld&&un*p<(y+1)*ud,"coarsened floor");}
+ for(size_t i=0;i<depths.size();++i){auto j=depths[i];auto v=text.substr(0,size_t(j)+1);
+  if(audit&&j!=d){Z y=integer(v),p=pow10(j),divisor=pow10(d-j),q;mpz_fdiv_q(q.get_mpz_t(),x.get_mpz_t(),divisor.get_mpz_t());require(q==y,"coarsened quotient");require(y*ld<=ln*p&&ln*p<(y+1)*ld&&un*p<(y+1)*ud,"coarsened floor");}
   if(i)out<<',';
   out<<"{\"depth\":"<<j<<",\"floor\":\""<<v<<"\",\"sha256\":\""<<(j==d?sha:digest(v))<<"\"}";
  }
