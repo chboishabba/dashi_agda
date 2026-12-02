@@ -9,7 +9,7 @@ import DASHI.Biology.EmbodiedProofSideStreamExact as Side
 -- DASHI: dependent weld of existing OODA and situated proof owners.
 -- New learner states cannot manufacture a CheckedAction.
 
-record AddressedStep : Set₁ where
+record AddressedStep : Set₂ where
   field
     spine : OODA.HistoryIndexedCyberneticLoop
     fibre : OODA.LiveResidualFibre
@@ -36,7 +36,7 @@ targetOf unresolved = seekEvidence
 
 -- Feedback contains the real witness; the learning target is a lossy
 -- projection. An action can only be paid by a separate situated check.
-record Experience {W O A Z : Set} (m : Side.SituatedAction W O A) : Set₁ where
+record Experience {W O A Z : Set} (m : Side.SituatedAction W O A) : Set₂ where
   field
     address : AddressedStep
     orientation : Z
