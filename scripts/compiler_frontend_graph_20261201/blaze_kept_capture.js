@@ -33,7 +33,7 @@ function graph(g){
  });
  need(next===g.arity,"missing input");return g;
 }
-function extract(log){
+function extract(log,{allowNoGraph=false}={}){
  need(Buffer.byteLength(log)<=64*1024*1024,"capture log bound");
  const records=[],skips=[],ids=new Set();let done=null;
  function identity(rung,encoded){
@@ -60,7 +60,7 @@ function extract(log){
   }
  }
  const admitted=records.filter(x=>x.g).length;
- need(done&&done[0]===records.length&&done[1]===admitted&&done[2]===skips.length&&admitted>0,"incomplete or empty capture");
+ need(done&&done[0]===records.length&&done[1]===admitted&&done[2]===skips.length&&(allowNoGraph||admitted>0),"incomplete or empty capture");
  need(records.length+skips.length<=1000,"record count");
  return {records,skips,admitted};
 }
@@ -81,8 +81,8 @@ module.exports={inject,extract,graph,writeResult,blob,pin,anchor};
 if(require.main===module){
  const [op,a,b]=process.argv.slice(2);
  if(op==="patch"){
-  const profile=b||"baseline";need(profile==="baseline"||profile==="control","capture fixture profile");
-  const hook=fs.readFileSync(path.join(__dirname,profile==="control"?"blaze_kept_export_control.rs.inc":"blaze_kept_export.rs.inc"),"utf8");
+  const profile=b||"baseline";need(["baseline","control","runtime"].includes(profile),"capture fixture profile");
+  const hook=fs.readFileSync(path.join(__dirname,({baseline:"blaze_kept_export.rs.inc",control:"blaze_kept_export_control.rs.inc",runtime:"blaze_kept_export_runtime.rs.inc"})[profile]),"utf8");
   const source=fs.readFileSync(a,"utf8"),next=inject(source,hook);if(next!==source)fs.writeFileSync(a,next);
  }else if(op==="extract"){
   need(fs.statSync(a).size<=64*1024*1024,"capture log bound");
