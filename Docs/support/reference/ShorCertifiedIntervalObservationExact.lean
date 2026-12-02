@@ -155,4 +155,82 @@ theorem refusal_near_cut (ws : List ℝ) (hw : ∀ w ∈ ws, 0 ≤ w)
 #print axioms interior_accepts
 #print axioms gridLaw_exact
 #print axioms refusal_near_cut
+
+
+-- Couple uniform-real input to the finite grid by its literal floor.
+-- This construction is mathematical; the finite PMF above is the
+-- executable-index law supplied with independent uniform randomness.
+noncomputable def cellAt (d : ℕ) (u : ℝ) : ℕ := ⌊u * (d : ℝ)⌋₊
+
+theorem cellAt_spec (d : ℕ) (hd : 0 < d) (u : ℝ)
+    (hu : u ∈ Ico (0:ℝ) 1) :
+    ∃ k : Fin d, k.val = cellAt d u ∧
+      (gridLo d k.val : ℝ) ≤ u ∧ u < (gridHi d k.val : ℝ) := by
+  have hd' : 0 < (d : ℝ) := by exact_mod_cast hd
+  have hp : 0 ≤ u * (d : ℝ) := mul_nonneg hu.1 hd'.le
+  have ht : u * (d : ℝ) < (d : ℝ) := by
+    nlinarith [mul_lt_mul_of_pos_right hu.2 hd']
+  have hk : cellAt d u < d := (Nat.floor_lt hp).2 ht
+  refine ⟨⟨cellAt d u, hk⟩, rfl, ?_, ?_⟩
+  · simp only [gridLo, Rat.cast_div, Rat.cast_natCast]
+    exact (div_le_iff₀ hd').2 (Nat.floor_le hp)
+  · simp only [gridHi, Rat.cast_div, Rat.cast_natCast, Nat.cast_add, Nat.cast_one]
+    exact (lt_div_iff₀ hd').2 (Nat.lt_floor_add_one _)
+
+def observeAt (n : ℕ) (b : Cuts) (d k : ℕ) : Option ℕ :=
+  observe n b (gridLo d k) (gridHi d k)
+
+noncomputable def refusedReal (n : ℕ) (b : Cuts) (d : ℕ) : Set ℝ :=
+  {u | u ∈ Ico (0:ℝ) 1 ∧ observeAt n b d (cellAt d u) = none}
+
+theorem refused_subset (ws : List ℝ) (hw : ∀ w ∈ ws, 0 ≤ w)
+    (hn : ws.sum = 1) (b : Cuts) (eps : ℝ) (hc : Certified ws b eps)
+    (d : ℕ) (hd : 0 < d) :
+    refusedReal ws.length b d ⊆
+      ⋃ i : Fin (ws.length+1),
+        Icc (cut ws i.val - (eps+1/(d : ℝ))) (cut ws i.val + (eps+1/(d : ℝ))) := by
+  intro u hu
+  obtain ⟨hunit, href⟩ := hu
+  obtain ⟨k, hk, hcell⟩ := cellAt_spec d hd u hunit
+  have hr : gridObserve ws.length b d k = none := by
+    simpa [gridObserve, observeAt, hk] using href
+  obtain ⟨i, hil, habs⟩ := refusal_near_cut ws hw hn b eps hc d hd k u hcell hunit hr
+  refine Set.mem_iUnion.mpr ⟨⟨i, by omega⟩, ?_⟩
+  obtain ⟨hl, hh⟩ := abs_le.mp habs
+  exact ⟨by linarith, by linarith⟩
+
+-- A finite union bound on the actual refused real-input event.
+-- No claim that refusal mass is uniform across outcomes.
+theorem refusal_measure_bound (ws : List ℝ) (hw : ∀ w ∈ ws, 0 ≤ w)
+    (hn : ws.sum = 1) (b : Cuts) (eps : ℝ) (hc : Certified ws b eps)
+    (d : ℕ) (hd : 0 < d) :
+    uniformUnit (refusedReal ws.length b d) ≤
+      ENNReal.ofReal (2*(ws.length+1 : ℕ)*(eps+1/(d : ℝ))) := by
+  let radius := eps+1/(d : ℝ)
+  let strip : Fin (ws.length+1) → Set ℝ := fun i =>
+    Icc (cut ws i.val-radius) (cut ws i.val+radius)
+  have hr : 0 ≤ radius := add_nonneg hc.eps_nonnegative (by positivity)
+  calc
+    uniformUnit (refusedReal ws.length b d) ≤ uniformUnit (⋃ i, strip i) :=
+      measure_mono (refused_subset ws hw hn b eps hc d hd)
+    _ ≤ ∑' i, uniformUnit (strip i) := measure_iUnion_le _
+    _ = ∑ i, uniformUnit (strip i) := tsum_fintype _
+    _ ≤ ∑ _ : Fin (ws.length+1), ENNReal.ofReal (2*radius) := by
+      apply Finset.sum_le_sum
+      intro i _
+      have hle : uniformUnit (strip i) ≤ volume (strip i) :=
+        Measure.restrict_le_self _
+      exact hle.trans (by
+        rw [strip, Real.volume_Icc]
+        congr 1
+        ring_nf)
+    _ = ENNReal.ofReal (2*(ws.length+1 : ℕ)*(eps+1/(d : ℝ))) := by
+      rw [← ENNReal.ofReal_sum_of_nonneg (fun _ _ => mul_nonneg (by norm_num) hr)]
+      congr 1
+      simp [radius]
+      ring
+
+#print axioms cellAt_spec
+#print axioms refusal_measure_bound
+
 end DASHI.ShorCertifiedIntervalObservationExact
