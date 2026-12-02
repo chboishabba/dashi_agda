@@ -9,6 +9,8 @@ No Challenge imports or new axioms.
 -/
 import QL.Named.MinimalRotation
 import QL.Named.MinimalGram
+import QL.Named.Papers01Filtration
+import QL.Papers.P01.Filtration
 
 namespace DASHI.AnthropicLatticeBaseline
 
@@ -31,6 +33,20 @@ theorem unitVectorBaseline := gramUnitFinder_solves
 theorem rotationEndpoint : RotationTheorem := rotationTheorem
 theorem unitVectorEndpoint : UnitVectorsFromGramTheorem := unitVectorsFromGram_named
 
+-- General module-filtration reference: preserve original hypotheses,
+-- sampler-oracle model, zero-error quantum model and verifier bounds.
+abbrev filtrationProgram := QL.ModuleLattices.solvers.filtration.P
+abbrev filtrationVerifier := QL.ModuleLattices.solvers.filtration.V
+abbrev filtrationCostConstant := QL.ModuleLattices.solvers.filtration.C
+
+theorem filtrationNamedBaseline := QL.ModuleLattices.all_named
+theorem filtrationEndpoint : QL.P01.Theorem_A := QL.P01.theorem_A
+theorem filtrationQuantumEndpoint : QL.P01.Corollary_9_9 := QL.P01.corollary_9_9
+theorem filtrationCertificateEndpoint : QL.P01.Corollary_24_8 := QL.P01.corollary_24_8
+
+#print axioms filtrationEndpoint
+#print axioms filtrationQuantumEndpoint
+#print axioms filtrationCertificateEndpoint
 #print axioms rotationBaseline
 #print axioms unitVectorBaseline
 #print axioms rotationEndpoint
