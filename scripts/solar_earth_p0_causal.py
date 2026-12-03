@@ -57,3 +57,26 @@ def selftest():
         assert z@S@z < x@S@x; checks+=1
     print(f"{checks}/{checks} synthetic coupled controls PASS")
 if __name__=="__main__": selftest()
+
+
+def metric_midpoint(S0,S1,D,Q,L,x,fn,fc,dt):
+    """Endpoint effort chart for a prescribed symmetric storage change.
+
+    S1*y-S0*x=dt*((Q-D-L)*mid+fn+fc).  Signed modulation work
+    is distinct from actuator input cost. No physical control law implied.
+    """
+    S0,S1,D,Q,L,x,fn,fc=map(lambda a:np.asarray(a,float),(S0,S1,D,Q,L,x,fn,fc))
+    n=len(x)
+    if not np.isfinite(dt) or dt<=0 or x.shape!=(n,) or fn.shape!=(n,) or fc.shape!=(n,):
+        raise ValueError('step support')
+    if not all(a.shape==(n,n) for a in (S0,S1,D,Q,L)) or not all(np.isfinite(a).all() for a in (S0,S1,D,Q,L,x,fn,fc)):
+        raise ValueError('operator support')
+    for a in (S0,S1,D,L):
+        if not np.allclose(a,a.T) or np.linalg.eigvalsh(a).min()<0: raise ValueError('unpaid positive metric/loss')
+    if min(np.linalg.eigvalsh(S0).min(),np.linalg.eigvalsh(S1).min())<=0 or not np.allclose(Q,-Q.T):
+        raise ValueError('unpaid storage or skew exchange')
+    A=Q-D-L;y=np.linalg.solve(S1-dt*A/2,(S0+dt*A/2)@x+dt*(fn+fc));m=(x+y)/2
+    natural=dt*(m@fn);controller=dt*(m@fc);modulation=-.5*(x@(S1-S0)@y)
+    loss=dt*(m@D@m);useful=dt*(m@L@m);delta=.5*(y@S1@y-x@S0@x)
+    residual=delta+loss+useful-natural-controller-modulation
+    return dict(state=y,natural=float(natural),controller=float(controller),modulation=float(modulation),loss=float(loss),useful=float(useful),storage=float(delta),residual=float(residual))
