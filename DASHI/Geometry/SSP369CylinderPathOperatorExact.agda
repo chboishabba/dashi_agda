@@ -500,3 +500,95 @@ inverseExact f p =
         trans (siteSumScale (λ e → pairKernel e p q) (f q))
           (cong (_* f q) (tensorResolution p q))))
         (deltaSelect p f)))
+
+
+-- Actual linearity of the native stencil and iteration. This pays the
+-- transition from individual eigenmodes to arbitrary rational fields.
+sumAdd : ∀ {A : Set} (f g : A → ℚ) xs →
+  sum (λ x → f x + g x) xs ≡ sum f xs + sum g xs
+sumAdd f g [] = sym (RP.+-identityˡ 0ℚ)
+sumAdd f g (x ∷ xs) rewrite sumAdd f g xs =
+  solve 4 (λ a b c d → (a :+ b) :+ (c :+ d) := (a :+ c) :+ (b :+ d))
+    refl (f x) (g x) (sum f xs) (sum g xs)
+
+diffAdd : ∀ a b c d → diff (a + b) (c + d) ≡ diff a c + diff b d
+diffAdd a b c d = solve 4 (λ a b c d →
+  (a :+ b) :+ (:- (c :+ d)) := (a :+ (:- c)) :+ (b :+ (:- d)))
+  refl a b c d
+
+lapAdd : ∀ {n} (f g : Field n) p →
+  lap (λ q → f q + g q) p ≡ lap f p + lap g p
+lapAdd f g p =
+  trans (sym (graphExact (λ q → f q + g q) p))
+    (trans (sumCong _ _ (λ q → diffAdd (f p) (g p) (f q) (g q)) (neighbours p))
+      (trans (sumAdd (λ q → diff (f p) (f q)) (λ q → diff (g p) (g q)) (neighbours p))
+        (cong₂ _+_ (graphExact f p) (graphExact g p))))
+
+shiftAdd : ∀ {n} (f g : Field n) p →
+  shift (λ q → f q + g q) p ≡ shift f p + shift g p
+shiftAdd f g p rewrite lapAdd f g p =
+  solve 4 (λ a b c d →
+    con three :* (a :+ b) :+ (:- (c :+ d)) :=
+    (con three :* a :+ (:- c)) :+ (con three :* b :+ (:- d)))
+    refl (f p) (g p) (lap f p) (lap g p)
+
+shiftAxisSum : ∀ {n} (f : Axis3 → Field n) p →
+  shift (λ q → axisSum (λ a → f a q)) p ≡ axisSum (λ a → shift (f a) p)
+shiftAxisSum f p =
+  trans (shiftAdd (f axis-low) (λ q → f axis-mid q + f axis-high q) p)
+    (cong (shift (f axis-low) p +_) (shiftAdd (f axis-mid) (f axis-high) p))
+
+shiftSiteSum : ∀ {m n} (f : Site m → Field n) p →
+  shift (λ q → siteSum (λ e → f e q)) p ≡ siteSum (λ e → shift (f e) p)
+shiftSiteSum {zero} f p = refl
+shiftSiteSum {suc m} f p =
+  trans (shiftSiteSum {m} (λ e q → axisSum (λ a → f (append e a) q)) p)
+    (siteSumCong _ _ (λ e → shiftAxisSum (λ a → f (append e a)) p))
+
+iterateCong : ∀ {n} t (f g : Field n) →
+  (∀ p → f p ≡ g p) → ∀ p → iterate t f p ≡ iterate t g p
+iterateCong zero f g h p = h p
+iterateCong (suc t) f g h p =
+  shiftCong (iterate t f) (iterate t g) (iterateCong t f g h) p
+
+iterateScale : ∀ {n} t (f : Field n) c p →
+  iterate t (λ q → f q * c) p ≡ iterate t f p * c
+iterateScale zero f c p = refl
+iterateScale (suc t) f c p =
+  trans (shiftCong (iterate t (λ q → f q * c)) (λ q → iterate t f q * c)
+    (iterateScale t f c) p)
+    (shiftScale (iterate t f) p c)
+
+iterateSiteSum : ∀ {m n} t (f : Site m → Field n) p →
+  iterate t (λ q → siteSum (λ e → f e q)) p ≡
+  siteSum (λ e → iterate t (f e) p)
+iterateSiteSum zero f p = refl
+iterateSiteSum (suc t) f p =
+  trans (shiftCong (iterate t (λ q → siteSum (λ e → f e q)))
+    (λ q → siteSum (λ e → iterate t (f e) q))
+    (iterateSiteSum t f) p)
+    (shiftSiteSum (λ e → iterate t (f e)) p)
+
+evolveSpectrum : ∀ {n} → Nat → Field n → Field n
+evolveSpectrum t h e = h e * power (diff three (shellValue e)) t
+
+iterateInverse : ∀ {n} t (h : Field n) p →
+  iterate t (scaledInverse h) p ≡ scaledInverse (evolveSpectrum t h) p
+iterateInverse t h p =
+  trans (iterateSiteSum t (λ e q → (mode e q * modeWeight e) * h e) p)
+    (siteSumCong _ _ (λ e →
+      trans (iterateScale t (λ q → mode e q * modeWeight e) (h e) p)
+        (trans (cong (_* h e) (iterateScale t (mode e) (modeWeight e) p))
+          (trans (cong (λ z → (z * modeWeight e) * h e) (iterateMode e t p))
+            (solve 4 (λ v k w h → ((v :* k) :* w) :* h := (v :* w) :* (h :* k))
+              refl (mode e p) (power (diff three (shellValue e)) t) (modeWeight e) (h e))))))
+
+-- Full native dense spectral terminal correspondence, with exact
+-- common scale 6^n. Sparse cylinder pair-table correctness is separate.
+terminalExact : ∀ {n} t (f : Field n) p →
+  scaledInverse (evolveSpectrum t (transform f)) p ≡ iterate t f p * power six n
+terminalExact {n} t f p =
+  trans (sym (iterateInverse t (transform f) p))
+    (trans (iterateCong t (scaledInverse (transform f)) (λ q → f q * power six n)
+      (inverseExact f) p)
+      (iterateScale t f (power six n) p))
