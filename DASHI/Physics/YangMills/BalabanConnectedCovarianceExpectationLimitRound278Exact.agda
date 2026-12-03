@@ -227,6 +227,40 @@ selectedConnectedCovarianceMagnitudeConverges
       (left tests index) (right tests index))
     (selectedConnectedCovarianceConverges extension tests index)
 
+-- Direct order transport on the actual selected scalar, including real
+-- expectations bounded by embedded rational envelopes. No rationality of
+-- the expectations, second covariance carrier, or uniform-in-test amplitude
+-- is required. The selected Index can include support pairs and all times.
+selectedConnectedCovarianceMagnitudeUpper :
+  ∀ {Measure Observable Scalar}
+    {dataSet : Gram.PhysicalMeasureConvergenceData Measure Observable Scalar}
+    (extension : ScalarCovarianceConvergenceExtension dataSet)
+    (tests : SelectedConnectedCovarianceTests dataSet)
+    (LessEqual : Scalar → Scalar → Set)
+    (upperClosed : ∀ sequence target bound →
+      Gram.Converges (Gram.scalarConvergence dataSet) sequence target →
+      (∀ cutoff → LessEqual (sequence cutoff) bound) →
+      LessEqual target bound)
+    (envelope : Index tests → Scalar) →
+    (∀ cutoff i → LessEqual
+      (connectedCovarianceMagnitude extension
+        (Gram.measureSequence dataSet cutoff) (left tests i) (right tests i))
+      (envelope i)) →
+    ∀ i → LessEqual
+      (connectedCovarianceMagnitude extension
+        (Gram.continuumMeasure dataSet) (left tests i) (right tests i))
+      (envelope i)
+selectedConnectedCovarianceMagnitudeUpper
+    {dataSet = dataSet} extension tests LessEqual upperClosed envelope finiteUpper i =
+  upperClosed
+    (λ cutoff → connectedCovarianceMagnitude extension
+      (Gram.measureSequence dataSet cutoff) (left tests i) (right tests i))
+    (connectedCovarianceMagnitude extension
+      (Gram.continuumMeasure dataSet) (left tests i) (right tests i))
+    (envelope i)
+    (selectedConnectedCovarianceMagnitudeConverges extension tests i)
+    (λ cutoff → finiteUpper cutoff i)
+
 record Round278Boundary : Set where
   constructor round278-boundary
   field
