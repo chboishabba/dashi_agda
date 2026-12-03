@@ -4,16 +4,11 @@ Coordinates 0,1,2 correspond to balanced path -1,0,1. No dense grid in cylinder(
 """
 from itertools import product
 from random import Random
-from math import prod
 from collections import defaultdict
+import check_cut66_path_rank as P
+import check_hyperfabric_27_729_19683_refinement as G
 
-V = ((1,1,1),(1,0,-1),(1,-2,1))
-W = (2,3,1)
-LAM = (0,1,3)
-
-
-def hat(v):
-    return tuple(sum(a*b for a,b in zip(row,v)) for row in V)
+V,W,LAM,hat = P.V,P.W,P.LAM,P.hat
 
 
 def cylinder(terms, prefix, t):
@@ -62,31 +57,15 @@ def original_terms(d):
     return terms
 
 
-def dense(terms,d):
-    return {p:sum(prod(v[x] for v,x in zip(f,p)) for f in terms)
-            for p in product(range(3),repeat=d)}
-
-
-def step(a):
-    out={}
-    for p,x in a.items():
-        y=3*x
-        for i in range(len(p)):
-            for q in (p[i]-1,p[i]+1):
-                if 0<=q<3: y-=x-a[p[:i]+(q,)+p[i+1:]]
-        out[p]=y
-    return out
-
-
 def main():
     rng=Random(67); count=splits=source=0
     for d in (2,3,4,6,9):
         terms=original_terms(d) if d>=3 else [[tuple(rng.randrange(-2,3) for _ in range(3)) for _ in range(d)] for _ in range(3)]
-        a=dense(terms,d)
+        a=P.dense(terms,d)
         if d>=3:
             for p,x in a.items():
                 y=tuple(v-1 for v in p)
-                assert x==2*y[0]-3*y[1]+y[2]**2+4*y[-1]+y[0]*y[-1]-y[d//2]**2+1
+                assert x==G.field(y)
                 source+=1
         for t in range(4):
             # All prefixes for small cases, selected paths for the larger hierarchy.
@@ -103,7 +82,7 @@ def main():
                 if len(p)<d:
                     assert got==sum(cylinder(terms,p+(j,),t)[0] for j in range(3))
                     splits+=1
-            a=step(a)
+            a=P.step(a)
         print(f'd={d} exact prefix comparisons complete')
     # Fully cancelling terms: zero mass at every cylinder, not a normalized law.
     assert cylinder([[(1,1,1)], [(-1,-1,-1)]],(),2)[0]==0
