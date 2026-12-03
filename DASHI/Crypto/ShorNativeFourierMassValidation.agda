@@ -19,3 +19,4 @@ import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisorIndexExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicCanonicalCarrierExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicQuotientCongruenceExact
+import DASHI.Algebra.Quantum.ShorReducedMonicPowerReceiptExact
