@@ -17,8 +17,7 @@ def pairMul (beta : K) (x y : K × K) : K × K :=
 
 theorem eval_add (alpha : ℂ) (x y : K × K) :
     eval K alpha (pairAdd K x y) = eval K alpha x + eval K alpha y := by
-  simp [eval,pairAdd]
-  ring
+  simp [eval,pairAdd] <;> ring
 
 theorem eval_mul (alpha : ℂ) (beta : K) (h : alpha^2 = (beta : ℂ))
     (x y : K × K) :
