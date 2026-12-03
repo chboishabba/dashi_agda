@@ -3,6 +3,7 @@ Conditional cochain model, not a calibrated physical receiver or deployment.
 """
 import numpy as np
 from solar_earth_p0_terminal import terminal, herm
+from factored_terminal import wave_terminal, witness
 
 
 def ports(G,C,regions,specs):
@@ -61,17 +62,20 @@ def compare(M,H,J,P,B,a,omega,L):
         raise ValueError("passive metrics")
     A=H-J+P@P.T+1j*omega*M
     F=2*P@a
-    # Rank quotient for ideal bound only; retain physical coordinates for L.
-    U,s,_=np.linalg.svd(B,full_matrices=False)
+    # Preserve full physical port coordinates, including redundant directions.
     rank=int(np.linalg.matrix_rank(B))
     if not rank: raise ValueError("zero support")
-    Q=U[:,:rank]
-    _,_,_,_,_,upper=terminal(A,Q,F)
+    t=wave_terminal(A,B,H,P,a)
+    if t["status"]!="FACTORED_CONDITIONAL":
+        raise ValueError("reopen unresolved operator")
+    upper=t["source_cap"]
     x=np.linalg.solve(A+B@L@B.T,F); effort=B.T@x; current=L@effort
     outgoing=a-P.T@x
     natural=float(np.vdot(a,a).real-np.vdot(outgoing,outgoing).real)
     loss=float(np.vdot(x,H@x).real); load=float(np.vdot(effort,current).real)
-    return dict(rank=rank,ideal_upper=upper,load_input=load,natural=natural,
+    return dict(rank=rank,ideal_upper=upper,ideal_upper_kind="SOURCE_CAP_CONDITIONAL",
+                ideal_projection_estimate=t["candidate_work"],terminal_numerical_rank=t["numerical_rank"],
+                rank_certified=False,load_input=load,natural=natural,
                 environmental_loss=loss,residual=natural-loss-load,
                 outgoing=outgoing,state=x,physical_admission=False)
 
@@ -167,7 +171,8 @@ def family_sweep(G,C,regions,designs,scenarios,frequencies):
                 L=causal_admittance(*d["load"],w)
                 y=compare(s["M"],s["H"],s["J"],s["P"],B,a,w,L)
                 rows.append(dict(scenario=s["id"],omega=w,rank=y["rank"],
-                                 ideal_upper=y["ideal_upper"],load_input=y["load_input"],
+                                 ideal_upper=y["ideal_upper"],ideal_upper_kind=y["ideal_upper_kind"],
+                                 ideal_projection_estimate=y["ideal_projection_estimate"],load_input=y["load_input"],
                                  natural=y["natural"],environmental_loss=y["environmental_loss"],
                                  residual=y["residual"]))
         results[d["id"]]=dict(endpoint_charge=E,rows=rows,physical_admission=False)
@@ -199,3 +204,16 @@ def reverse_target(A,B,F,target):
                 required_current=ip,state=x,load_input=work,
                 loss_metric_current_norm=float(np.sqrt(max(0.,np.vdot(iq,R@iq).real))),
                 physical_admission=False)
+
+
+def reverse_wave_target(A,B,H,P,a,target):
+    """Source-supported current inverse, including lossless directions.
+    A and H must use the same reference wave normalization.
+    Not a hardware or causal-load realization; floating rank is diagnostic.
+    """
+    t=wave_terminal(A,B,H,P,a)
+    z=witness(A,B,2*np.asarray(P)@np.asarray(a),t,target)
+    z.update(physical_admission=False,rank_certified=False)
+    if t["status"]=="FACTORED_CONDITIONAL":
+        z.update(source_cap=t["source_cap"],ideal_projection_estimate=t["candidate_work"])
+    return z
