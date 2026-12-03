@@ -215,3 +215,19 @@ structuredCouplingDenominator a b c = R.solve-∀ a b c
 materialDifferenceScaled : (n m a b : ℚ) →
   m * a - n * b ≡ (m - n) * a + n * (a - b)
 materialDifferenceScaled n m a b = R.solve-∀ n m a b
+
+
+-- Exterior elimination: real scalar self-energy after clearing the
+-- common positive complex denominator. g is the wave coupling, h the
+-- external competing loss; matrix lifting requires ordered adjoints.
+exteriorLossPartitionScaled : (l h g : ℚ) →
+  l * l * (h + g * g) ≡ (l * g) * (l * g) + l * l * h
+exteriorLossPartitionScaled l h g = R.solve-∀ l h g
+
+-- Real power waves: b=a-k*x, source current=2*k*a-k²*x.
+-- This is the original boundary source balance, with external storage
+-- and losses still owned by the coupled dynamics.
+boundaryWavePower : (a k x : ℚ) →
+  a * a - (a - k * x) * (a - k * x)
+    ≡ x * (k * a + k * a - k * k * x)
+boundaryWavePower a k x = R.solve-∀ a k x
