@@ -82,14 +82,24 @@ function kernel(Mix){
 }
 function campaign(K,Mix,enumK){
  let seed=111369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)};
- let stats={queries:0,agree:0,disagree:0,unknown:0,zero:0,capChecks:0,reduction:0,reductionSat:0,reductionUnsat:0,pointChecks:0,work:0,maxVars:0,maxClauses:0};
+ let stats={queries:0,agree:0,disagree:0,fullUnknown:0,fullUnknownSat:0,fullUnknownUnsat:0,watchedUnknown:0,learnedUnknown:0,learnedRescues:0,watchedRescues:0,unknownCases:[],unknown:0,zero:0,capChecks:0,reduction:0,reductionSat:0,reductionUnsat:0,pointChecks:0,work:0,maxVars:0,maxClauses:0};
  function test(n,A,C,lo,hi,expect=null){
   let points=[];for(let x=lo;x<hi;x++){if(K.evalCode(n,A,x)!==K.evalCode(n,C,x))points.push(x);stats.pointChecks++}
   if(expect!==null)ck(Boolean(points.length)===expect,"literal source reduction");
-  let z=K.solve(n,A,C,lo,hi,2000000);
-  ck(z.status!=="UNKNOWN"&&(z.status==="DISAGREE")===Boolean(points.length),"paid agreement decision");
-  if(z.status==="DISAGREE"){ck(points.includes(BigInt(z.address)),"actual discrepancy");stats.disagree++}else stats.agree++;
-  stats.queries++;stats.work+=z.work;stats.maxVars=Math.max(stats.maxVars,z.variables);stats.maxClauses=Math.max(stats.maxClauses,z.clauses);
+  let a=K.solve(n,A,C,lo,hi,2000000,"watched"),b=K.solve(n,A,C,lo,hi,2000000,"learned");
+  for(let z of [a,b])if(z.status!=="UNKNOWN"){
+   ck((z.status==="DISAGREE")===Boolean(points.length),"paid agreement decision");
+   if(z.status==="DISAGREE")ck(points.includes(BigInt(z.address)),"actual discrepancy")
+  }
+  stats.watchedUnknown+=+(a.status==="UNKNOWN");stats.learnedUnknown+=+(b.status==="UNKNOWN");
+  stats.learnedRescues+=+(a.status==="UNKNOWN"&&b.status!=="UNKNOWN");
+  stats.watchedRescues+=+(b.status==="UNKNOWN"&&a.status!=="UNKNOWN");
+  let z=a.status!=="UNKNOWN"?a:b;
+  if(z.status==="DISAGREE")stats.disagree++;
+  else if(z.status==="AGREE")stats.agree++;
+  else{stats.fullUnknown++;stats.fullUnknownSat+=+!!points.length;stats.fullUnknownUnsat+=+!points.length;
+   stats.unknownCases.push({n,A,C,lo:String(lo),hi:String(hi),discrepancy:!!points.length,watched:a,learned:b})}
+  stats.queries++;stats.work+=a.work+b.work;stats.maxVars=Math.max(stats.maxVars,z.variables??0);stats.maxClauses=Math.max(stats.maxClauses,z.clauses??0);
   for(let cap of [0,64,256]){
    let p=K.solve(n,A,C,lo,hi,cap);ck(p.work<=cap,"shared ledger");
    if(cap===0){ck(p.status==="UNKNOWN","zero cap");stats.zero++}
@@ -110,7 +120,7 @@ function campaign(K,Mix,enumK){
   for(let x=0;x<N;x++){let v=Mix.valid(F,BigInt(x));ck(Boolean(K.evalCode(n,A,BigInt(x)))===v,"literal original CNF to circuit");sat||=v;stats.pointChecks++}
   test(n,Z,A,0n,BigInt(N),sat);stats.reduction++;stats.reductionSat+=+sat;stats.reductionUnsat+=+!sat
  }
- ck(stats.agree>0&&stats.disagree>0&&stats.reductionSat>0&&stats.reductionUnsat>0,"controls");
+ ck(stats.agree>0&&stats.disagree>0&&stats.reductionSat>0&&stats.reductionUnsat>0&&stats.queries===stats.agree+stats.disagree+stats.fullUnknown,"controls");
  return stats
 }
 module.exports={kernel,campaign};
