@@ -159,7 +159,7 @@ nativeS3Commutes Grid.permutationCBA =
   composeCommutes swapXY rotateXYZ swapXYCommutes rotateXYZCommutes
 nativeS3Commutes Grid.permutationACB =
   composeCommutes swapXY (λ p → rotateXYZ (rotateXYZ p)) swapXYCommutes
-    (nativeS3Commutes Grid.permutationCAB)
+    (composeCommutes rotateXYZ rotateXYZ rotateXYZCommutes rotateXYZCommutes)
 
 nativeS3PantsExact : ∀ g (p : Frontier.PantsPath 3) →
   C.pantsToRadix (Grid.actS3Pants g p) ≡ nativeS3 g (C.pantsToRadix p)
@@ -172,7 +172,7 @@ nativeS3PantsExact Grid.permutationCBA p =
   trans (pantsSwapExact (Grid.rotatePants p)) (cong swapXY (pantsRotateExact p))
 nativeS3PantsExact Grid.permutationACB p =
   trans (pantsSwapExact (Grid.rotatePants (Grid.rotatePants p)))
-    (cong swapXY (nativeS3PantsExact Grid.permutationCAB p))
+    (cong swapXY (trans (pantsRotateExact (Grid.rotatePants p)) (cong rotateXYZ (pantsRotateExact p))))
 
 -- Pullbacks of product sources: even a noncommuting local palette
 -- action preserves one supplied product term. No rank-growth claim
@@ -206,3 +206,58 @@ liftFactorExact : ∀ {n} (g : Site n → Site n) (G : Factors n → Factors n) 
   ∀ f p → factorField (liftFactor G f) p ≡ factorField f (lift g p)
 liftFactorExact g G eq (snoc f u) (address-refine p (block-cons a block-root)) =
   cong (_* u a) (eq f p)
+
+
+-- Contravariant factor transport: composing coordinate maps needs
+-- the reverse order on the source-factor maps.
+composeFactorExact : ∀ {n} (g h : Site n → Site n)
+  (G J : Factors n → Factors n) →
+  (∀ f p → factorField (G f) p ≡ factorField f (g p)) →
+  (∀ f p → factorField (J f) p ≡ factorField f (h p)) →
+  ∀ f p → factorField (J (G f)) p ≡ factorField f (g (h p))
+composeFactorExact g h G J hg hj f p =
+  trans (hj (G f) p) (hg f (h p))
+
+swapXYFactor : Factors 3 → Factors 3
+swapXYFactor = liftFactor swapLastFactor
+
+swapXYFactorExact : ∀ f p → factorField (swapXYFactor f) p ≡ factorField f (swapXY p)
+swapXYFactorExact = liftFactorExact swapLast swapLastFactor swapLastFactorExact
+
+rotateXYZFactor : Factors 3 → Factors 3
+rotateXYZFactor f = swapXYFactor (swapLastFactor f)
+
+rotateXYZFactorExact : ∀ f p → factorField (rotateXYZFactor f) p ≡ factorField f (rotateXYZ p)
+rotateXYZFactorExact = composeFactorExact swapLast swapXY swapLastFactor swapXYFactor
+  swapLastFactorExact swapXYFactorExact
+
+flipYFactor : Factors 3 → Factors 3
+flipYFactor = liftFactor (mapLastFactor axisReflect)
+
+flipYFactorExact : ∀ f p → factorField (flipYFactor f) p ≡ factorField f (flipY p)
+flipYFactorExact = liftFactorExact lastReflect (mapLastFactor axisReflect)
+  (mapLastFactorExact axisReflect)
+
+nativeS3Factor : Grid.S3CoordinatePermutation → Factors 3 → Factors 3
+nativeS3Factor Grid.permutationABC f = f
+nativeS3Factor Grid.permutationBCA f = rotateXYZFactor f
+nativeS3Factor Grid.permutationCAB f = rotateXYZFactor (rotateXYZFactor f)
+nativeS3Factor Grid.permutationBAC f = swapXYFactor f
+nativeS3Factor Grid.permutationCBA f = rotateXYZFactor (swapXYFactor f)
+nativeS3Factor Grid.permutationACB f = rotateXYZFactor (rotateXYZFactor (swapXYFactor f))
+
+nativeS3FactorExact : ∀ g f p →
+  factorField (nativeS3Factor g f) p ≡ factorField f (nativeS3 g p)
+nativeS3FactorExact Grid.permutationABC = λ f p → refl
+nativeS3FactorExact Grid.permutationBCA = rotateXYZFactorExact
+nativeS3FactorExact Grid.permutationCAB =
+  composeFactorExact rotateXYZ rotateXYZ rotateXYZFactor rotateXYZFactor
+    rotateXYZFactorExact rotateXYZFactorExact
+nativeS3FactorExact Grid.permutationBAC = swapXYFactorExact
+nativeS3FactorExact Grid.permutationCBA =
+  composeFactorExact swapXY rotateXYZ swapXYFactor rotateXYZFactor
+    swapXYFactorExact rotateXYZFactorExact
+nativeS3FactorExact Grid.permutationACB = λ f p →
+  trans (rotateXYZFactorExact (rotateXYZFactor (swapXYFactor f)) p)
+    (trans (rotateXYZFactorExact (swapXYFactor f) (rotateXYZ p))
+      (swapXYFactorExact f (rotateXYZ (rotateXYZ p))))
