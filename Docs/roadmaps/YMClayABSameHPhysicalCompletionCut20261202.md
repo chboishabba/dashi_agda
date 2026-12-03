@@ -93,3 +93,8 @@ Updated `YMClayNativeEffectiveRefinementCenteredSourceExact.agda` in the existin
 `scripts/check_ym_native_double_centering_20261202.py` independent exact Fraction regression executed locally: 64 seeded positive 3×4 joint measures; 2,048 / 2,048 assertions PASS, including both marginal zero directions, covariance identity, arbitrary independent centers, and centered absolute upper bound. Synthetic finite algebra, not SU(N), OS, or a physical rate.
 
 The missing proof obligations should stay one coarse P0 completion cut, not hundreds of extra terminal records. Any claimed solved status needs literal `ClayYangMillsSolution` actually instantiated and kernel-accepted on a real physical construction, with its nontriviality/compact-simple group scope and no hidden total-limit or postulate sources. No such result is presently established.
+
+
+## 2026-12-04 terminal priority continuation
+
+See [actual Wilson slab, local influence and separated curvature](../physics/YMClayTerminalSlabSameHCurvature20261204.md). This gives the exact original time-slab kernel/trace interpretation, a local row criterion for the full real centered physical transfer spectrum (no global diameter), explicit temporal diagonal error, selected Gram limit with vanishing defects (c0d58102), and a separated curvature comparator with a concrete AF/OPE noncollapse error budget. It replaces neither the actual uniform source estimates nor continuum construction. Retain C local AF/stress/OPE and all-group scope; optional isolated-particle/confinement/stress-charge common-core work not terminal P0. Direct real spectral form avoids impossible exact rational energy coordinates and requires migration of legacy terminal adapters. Both Clay flags false.
