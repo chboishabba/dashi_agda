@@ -53,3 +53,6 @@ import DASHI.ComputerScience.ConsumerExecutionPlanExact
 
 -- Cut72 focused native cylinder chain (also check this module directly).
 import DASHI.Geometry.SSP369CylinderSparseTableExact
+
+-- Cut73 native root ticket replay and interval admission.
+import DASHI.Geometry.SSP369CylinderObservationExact
