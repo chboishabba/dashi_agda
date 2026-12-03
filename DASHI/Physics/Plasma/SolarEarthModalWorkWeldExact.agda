@@ -230,4 +230,4 @@ exteriorLossPartitionScaled l h g = R.solve-∀ l h g
 boundaryWavePower : (a k x : ℚ) →
   a * a - (a - k * x) * (a - k * x)
     ≡ x * (k * a + k * a - k * k * x)
-boundaryWavePower a k x = R.solve-∀ a k x
+boundaryWavePower = incidentOutgoingWork
