@@ -296,3 +296,103 @@ trianglePartition {n} c t fs =
 triangleLeaf : ∀ {n} (p : Site n) t (fs : List (Factors n)) →
   triangle (leaf p) t fs ≡ sq (iterate t (fieldSum fs) p) * sq (power six n)
 triangleLeaf p t fs = triangleExact (leaf p) t fs
+
+
+-- Cut74: read the SAME materialized shell table with different
+-- multipliers, including the mixed correlation of two evolutions.
+shellPairTable : ∀ {n} (c : Cylinder n) h k (f g : Factors n) →
+  eval (table c f g) (shellReadout h k) ≡
+  cylinderSum c (λ p → shellAction h (factorField f) p * shellAction k (factorField g) p)
+shellPairTable c h k f g =
+  trans (tableExact c f g (shellReadout h k)) (factorPairShell c h k f g)
+
+shellBilinear : ∀ {n} → Cylinder n → (ℚ → ℚ) → (ℚ → ℚ) → Field n → Field n → ℚ
+shellBilinear c h k f g = cylinderSum c (λ p → shellAction h f p * shellAction k g p)
+
+shellBilinearSym : ∀ {n} (c : Cylinder n) h k (f g : Field n) →
+  shellBilinear c h k f g ≡ shellBilinear c k h g f
+shellBilinearSym c h k f g =
+  cylCong c _ _ (λ p → RP.*-comm (shellAction h f p) (shellAction k g p))
+
+shellBilinearZeroR : ∀ {n} (c : Cylinder n) h k (f : Field n) →
+  shellBilinear c h k f (λ _ → 0ℚ) ≡ 0ℚ
+shellBilinearZeroR c h k f =
+  trans (cylCong c _ _ (λ p →
+    trans (cong (shellAction h f p *_) (shellActionZero k p))
+      (RP.*-zeroʳ (shellAction h f p)))) (cylZero c)
+
+shellBilinearZeroL : ∀ {n} (c : Cylinder n) h k (f : Field n) →
+  shellBilinear c h k (λ _ → 0ℚ) f ≡ 0ℚ
+shellBilinearZeroL c h k f =
+  trans (shellBilinearSym c h k (λ _ → 0ℚ) f) (shellBilinearZeroR c k h f)
+
+shellBilinearAddR : ∀ {n} (c : Cylinder n) h k (f g j : Field n) →
+  shellBilinear c h k f (λ p → g p + j p) ≡
+  shellBilinear c h k f g + shellBilinear c h k f j
+shellBilinearAddR c h k f g j =
+  trans (cylCong c _ _ (λ p →
+    trans (cong (shellAction h f p *_) (shellActionAdd k g j p))
+      (solve 3 (λ a b d → a :* (b :+ d) := a :* b :+ a :* d)
+        refl (shellAction h f p) (shellAction k g p) (shellAction k j p))))
+    (cylAdd c (λ p → shellAction h f p * shellAction k g p)
+              (λ p → shellAction h f p * shellAction k j p))
+
+shellBilinearAddL : ∀ {n} (c : Cylinder n) h k (f g j : Field n) →
+  shellBilinear c h k (λ p → f p + g p) j ≡
+  shellBilinear c h k f j + shellBilinear c h k g j
+shellBilinearAddL c h k f g j =
+  trans (shellBilinearSym c h k (λ p → f p + g p) j)
+    (trans (shellBilinearAddR c k h j f g)
+      (cong₂ _+_ (shellBilinearSym c k h j f) (shellBilinearSym c k h j g)))
+
+shellAgainst : ∀ {n} → Cylinder n → (ℚ → ℚ) → (ℚ → ℚ) → Factors n → List (Factors n) → ℚ
+shellAgainst c h k f gs = sum (λ g → eval (table c f g) (shellReadout h k)) gs
+
+shellAgainstExact : ∀ {n} (c : Cylinder n) h k (f : Factors n) gs →
+  shellAgainst c h k f gs ≡ shellBilinear c h k (factorField f) (fieldSum gs)
+shellAgainstExact c h k f [] = sym (shellBilinearZeroR c h k (factorField f))
+shellAgainstExact c h k f (g ∷ gs) =
+  trans (cong₂ _+_ (shellPairTable c h k f g) (shellAgainstExact c h k f gs))
+    (sym (shellBilinearAddR c h k (factorField f) (factorField g) (fieldSum gs)))
+
+shellAllPairs : ∀ {n} → Cylinder n → (ℚ → ℚ) → (ℚ → ℚ) →
+  List (Factors n) → List (Factors n) → ℚ
+shellAllPairs c h k fs gs = sum (λ f → shellAgainst c h k f gs) fs
+
+shellAllPairsExact : ∀ {n} (c : Cylinder n) h k (fs gs : List (Factors n)) →
+  shellAllPairs c h k fs gs ≡ shellBilinear c h k (fieldSum fs) (fieldSum gs)
+shellAllPairsExact c h k [] gs = sym (shellBilinearZeroL c h k (fieldSum gs))
+shellAllPairsExact c h k (f ∷ fs) gs =
+  trans (cong₂ _+_ (shellAgainstExact c h k f gs) (shellAllPairsExact c h k fs gs))
+    (sym (shellBilinearAddL c h k (factorField f) (fieldSum fs) (fieldSum gs)))
+
+-- Triangular doubling is legal for equal multipliers, not in general
+-- for mixed h,k on an ordered pair. Mixed allPairs retains orientation.
+shellTriangle : ∀ {n} → Cylinder n → (ℚ → ℚ) → List (Factors n) → ℚ
+shellTriangle c h [] = 0ℚ
+shellTriangle c h (f ∷ fs) =
+  eval (table c f f) (shellReadout h h) + (two * shellAgainst c h h f fs + shellTriangle c h fs)
+
+shellTriangleExact : ∀ {n} (c : Cylinder n) h (fs : List (Factors n)) →
+  shellTriangle c h fs ≡ mass c (shellAction h (fieldSum fs))
+shellTriangleExact c h [] = shellAllPairsExact c h h [] []
+shellTriangleExact c h (f ∷ fs) =
+  trans (cong₂ _+_ (shellPairTable c h h f f)
+    (cong₂ _+_ (cong (two *_) (shellAgainstExact c h h f fs)) (shellTriangleExact c h fs)))
+    (trans (solve 3 (λ a b d → a :+ (con two :* b :+ d) := (a :+ b) :+ (b :+ d))
+      refl (shellBilinear c h h (factorField f) (factorField f))
+           (shellBilinear c h h (factorField f) (fieldSum fs))
+           (shellBilinear c h h (fieldSum fs) (fieldSum fs)))
+      (sym (trans (shellBilinearAddL c h h (factorField f) (fieldSum fs)
+                    (λ p → factorField f p + fieldSum fs p))
+        (cong₂ _+_ (shellBilinearAddR c h h (factorField f) (factorField f) (fieldSum fs))
+          (trans (shellBilinearAddR c h h (fieldSum fs) (factorField f) (fieldSum fs))
+            (cong (_+ shellBilinear c h h (fieldSum fs) (fieldSum fs))
+              (shellBilinearSym c h h (fieldSum fs) (factorField f))))))))
+
+shellTrianglePartition : ∀ {n} (c : Cylinder n) h (fs : List (Factors (suc n))) →
+  shellTriangle (free c) h fs ≡ axisSum (λ a → shellTriangle (splitChild (free c) a) h fs)
+shellTrianglePartition c h fs =
+  trans (shellTriangleExact (free c) h fs)
+    (trans (massPartition c (shellAction h (fieldSum fs)))
+      (axisSumCong _ _ (λ a → sym (shellTriangleExact (splitChild (free c) a) h fs))))
