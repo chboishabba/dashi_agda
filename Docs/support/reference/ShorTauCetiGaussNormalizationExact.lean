@@ -76,7 +76,9 @@ theorem foldedNormalization (N : ℕ) (h : 0 < N) :
       _ = (1-I^2)*(Real.sqrt (N : ℝ) : ℂ) := by ring
       _ = _ := by rw [Complex.I_sq]; ring]
   apply (div_eq_div_iff (mul_ne_zero (by norm_num) hn) hs0).2
-  rw [← mul_assoc, ← pow_two, hsq, one_mul]
+  calc
+    _ = 2 * (Real.sqrt (N : ℝ) : ℂ)^2 := by ring
+    _ = 1 * (2*(N : ℂ)) := by rw [hsq]; ring
 
 #print axioms foldedHalf_exact
 #print axioms foldedNormalization
