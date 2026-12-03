@@ -14,6 +14,7 @@ import shutil
 import signal
 import subprocess
 import tempfile
+from time import monotonic
 
 ROOT = Path(__file__).resolve().parents[1]
 MOON = "DASHI/Moonshine/"
@@ -112,11 +113,11 @@ RISK = re.compile(
 )
 
 
-def source_audit(extra_roots):
+def source_audit(extra_roots, strengthening=False):
     roots = [ROOT, ROOT/"vendor/bishop", ROOT/"DCHoTT-Agda",
              ROOT/"cubical", *map(Path, extra_roots)]
     seen, unresolved, risks = {}, set(), []
-    pending = [ROOT/TERMINAL]
+    pending = [ROOT/TERMINAL] + ([ROOT/STRENGTHENING] if strengthening else [])
     while pending:
         path = pending.pop().resolve()
         if str(path) in seen:
@@ -140,13 +141,46 @@ def source_audit(extra_roots):
             "scope": "reachable lexical imports in supplied roots; kernel is authoritative"}
 
 
+APPROVED_WRAPPER = "scripts/run_agda29_parallel_check.sh"
+
+
+def acceptance_environment(inherited, root):
+    """Never let inherited diagnostic wrapper switches change the checked source or target."""
+    env = dict(inherited)
+    for key in ("AGDA_TARGETS_FILE", "DASHI_REPO_ROOT", "DASHI_SYNC_ONLY",
+                "DASHI_SKIP_RSYNC", "DASHI_AGDA29_CLEAN",
+                "DASHI_AGDA29_EPHEMERAL", "AGDA_STDLIB_UPDATE"):
+        env.pop(key, None)
+    env.update(DASHI_REPO_ROOT=str(root), DASHI_NO_TMUX="1",
+               DASHI_SYNC_ONLY="0", DASHI_SKIP_RSYNC="0",
+               DASHI_AGDA29_CLEAN="0", DASHI_AGDA29_EPHEMERAL="0",
+               AGDA_STDLIB_UPDATE="0")
+    return env
+
+
+def checked_requested_stage(log, stage):
+    """Require the approved wrapper's actual target marker, not just exit zero."""
+    targets = [line[len("Checking: "):] for line in log.splitlines()
+               if line.startswith("Checking: ")]
+    return targets == [stage] and "Shadow tree synchronized:" not in log
+
+
+def interrupt_run(signum, frame):
+    raise InterruptedError(f"signal {signum}")
+
+
 def main():
+    started = monotonic()
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--checkpoint", type=Path, required=True)
     ap.add_argument("--budget", type=float, default=80,
                     help="per-stage timeout seconds (checkpoint after every stage)")
-    ap.add_argument("--wrapper", default="scripts/run_agda29_parallel_check.sh",
+    ap.add_argument("--wrapper", default=APPROVED_WRAPPER,
                     help="repository-approved Agda entrypoint")
+    ap.add_argument("--max-stages", type=int, default=1,
+                    help="maximum newly attempted stages per invocation; defaults to one")
+    ap.add_argument("--run-budget", type=float, default=85,
+                    help="soft whole-invocation deadline, leaving time for checkpoint under timeout 90s")
     ap.add_argument("--include", action="append", default=[])
     ap.add_argument("--audit-only", action="store_true")
     ap.add_argument("--matrix-strengthening", action="store_true",
@@ -156,7 +190,13 @@ def main():
     args = ap.parse_args()
     if not 0 < args.budget <= 85:
         ap.error("budget must be in (0,85], use external timeout 90s")
-    env = os.environ.copy()
+    if args.max_stages < 1 or not 0 < args.run_budget <= 85:
+        ap.error("max-stages must be positive and run-budget in (0,85]")
+    if not args.diagnostic_unsafe and Path(args.wrapper) != Path(APPROVED_WRAPPER):
+        ap.error("strict acceptance requires the repository-approved wrapper")
+    env = acceptance_environment(os.environ, ROOT)
+    signal.signal(signal.SIGTERM, interrupt_run)
+    signal.signal(signal.SIGINT, interrupt_run)
     audit_roots = list(args.include)
     for key in ("AGDA_STDLIB_SRC_29", "AGDA_STDLIB_SRC"):
         if env.get(key):
@@ -164,9 +204,13 @@ def main():
     xdg = env.get("XDG_CACHE_HOME", str(ROOT/".cache"))
     cache_root = Path(env.get("DASHI_AGDA29_CACHE_ROOT",
         str(Path(xdg)/"dashi-agda29")))
-    cached_stdlib = cache_root/"agda-stdlib-experimental"/"src"
-    if cached_stdlib.is_dir():
+    cached_stdlib = cache_root/("agda-stdlib-" + env.get("AGDA_STDLIB_REF", "experimental"))/"src"
+    explicit_stdlib = env.get("AGDA_STDLIB_SRC_29") or env.get("AGDA_STDLIB_SRC")
+    if not explicit_stdlib and cached_stdlib.is_dir():
         audit_roots.append(str(cached_stdlib))
+    if not args.audit_only and not explicit_stdlib and not cached_stdlib.is_dir():
+        print("BLOCKED: prepare pinned local Agda stdlib before acceptance; no automatic acquisition", flush=True)
+        return 2
     def include_root(value):
         root = Path(value)
         if not root.is_absolute():
@@ -175,7 +219,7 @@ def main():
         return root/"src" if (root/"src").is_dir() else root
     audit_roots = [str(include_root(p)) for p in audit_roots]
     args.include = [str(include_root(p)) for p in args.include]
-    audit = source_audit(audit_roots)
+    audit = source_audit(audit_roots, args.matrix_strengthening)
     audit_path = args.checkpoint.with_suffix(".audit.json")
     atomic_json(audit_path, audit)
     print("SOURCE_AUDIT", len(audit["sources"]), "files;",
@@ -221,13 +265,18 @@ def main():
     flags = [] if args.diagnostic_unsafe else ["--safe"]
     for include in args.include:
         flags.extend(["-i", include])
-    header = {"schema": 2, "head": git("rev-parse", "HEAD"),
+    header = {"schema": 3, "driver_sha256": digest(Path(__file__).resolve()), "head": git("rev-parse", "HEAD"),
               "submodules": submodules, "agda": version,
               "executable": str(executable_path),
               "executable_sha256": digest(executable_path),
               "wrapper": str(wrapper.relative_to(ROOT)),
               "wrapper_sha256": digest(wrapper),
               "flags": flags, "source_audit": audit,
+              "wrapper_environment": {key: env.get(key) for key in (
+                  "DASHI_REPO_ROOT", "DASHI_AGDA29_CACHE_ROOT", "XDG_CACHE_HOME",
+                  "AGDA_STDLIB_SRC_29", "AGDA_STDLIB_SRC", "AGDA_STDLIB_REF",
+                  "DASHI_SYNC_ONLY", "DASHI_SKIP_RSYNC", "DASHI_NO_TMUX",
+                  "AGDA_STDLIB_UPDATE")},
               "lane": "diagnostic" if args.diagnostic_unsafe else "strict-safe",
               "entrypoint": "scripts/run_agda29_parallel_check.sh"}
     stages = STAGES + ((STRENGTHENING,) if args.matrix_strengthening else ())
@@ -240,13 +289,22 @@ def main():
         raise RuntimeError("unknown checkpoint stage")
     logs = args.checkpoint.with_suffix(".logs")
     logs.mkdir(parents=True, exist_ok=True)
+    attempted = 0
     for i, stage in enumerate(stages):
         if stage in state["passed"]:
             receipt = state["passed"][stage]
             log = logs/receipt["log"]
             if not log.is_file() or digest(log) != receipt["sha256"]:
                 raise RuntimeError("missing or changed stage receipt")
+            if receipt.get("stage") != stage or receipt.get("status") != "PASS" or receipt.get("returncode") != 0:
+                raise RuntimeError("invalid successful-stage checkpoint receipt")
+            if not checked_requested_stage(log.read_text(errors="replace"), stage):
+                raise RuntimeError("checkpoint log does not identify exactly the requested target")
             continue
+        remaining = args.run_budget - (monotonic() - started)
+        if attempted >= args.max_stages or remaining <= 1:
+            break
+        attempted += 1
         log = logs/f"{i:02d}-{len(state['attempts']):04d}.log"
         argv = ["bash", str(wrapper), *flags, stage]
         print("RUN", *argv, flush=True)
@@ -254,12 +312,21 @@ def main():
             proc = subprocess.Popen(argv, cwd=ROOT, env=env, stdout=out,
                                     stderr=subprocess.STDOUT, start_new_session=True)
             try:
-                rc = proc.wait(timeout=args.budget)
+                rc = proc.wait(timeout=min(args.budget, remaining))
                 status = "PASS" if rc == 0 else "FAIL"
             except subprocess.TimeoutExpired:
                 os.killpg(proc.pid, signal.SIGKILL)
                 proc.wait()
                 rc, status = None, "TIMEOUT"
+            except InterruptedError:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                proc.wait()
+                rc, status = None, "INTERRUPTED"
+        if status == "PASS" and not checked_requested_stage(log.read_text(errors="replace"), stage):
+            status = "WRONG_TARGET"
         receipt = {"stage": stage, "status": status, "returncode": rc,
                    "log": log.name, "sha256": digest(log)}
         state["attempts"].append(receipt)
@@ -268,7 +335,7 @@ def main():
         atomic_json(args.checkpoint, state)
         print(status, stage, "log", log, flush=True)
         if status != "PASS":
-            return 124 if status == "TIMEOUT" else 1
+            return 124 if status == "TIMEOUT" else (130 if status == "INTERRUPTED" else 1)
     complete = set(state["passed"]) == set(stages)
     # A receipt is execution evidence, never an Agda proof term.
     if complete and not args.diagnostic_unsafe:
