@@ -10,6 +10,8 @@ open import Data.List.Base using (length; replicate; _++_)
 open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; normalize)
 import Data.Rational.Base as Rat
+open import Data.Nat.Base using (nonZero)
+import Data.Nat.DivMod as DM
 import Data.Rational.Properties as RP
 open import Relation.Nullary using (yes; no)
 
@@ -178,3 +180,32 @@ normalizationNumerator (suc n) =
       numerator = mul (add (1ℚ ∷ []) (neg (shift (1ℚ ∷ []) q))) (gaussPolynomial m)
   in bind (cyclotomic m) λ phi →
        bind (remainder phi numerator) λ r → just (r , m)
+
+
+-- Half-period Gauss producer, with exponents reduced in the original
+-- cyclic order BEFORE constructing the polynomial. N=suc n, modulus
+-- fourOrder n = 4N. The positive order is explicit in the constructor.
+fourIndex : Nat → Nat
+fourIndex n = 3 + 4 * n
+
+fourOrder : Nat → Nat
+fourOrder n = suc (fourIndex n)
+
+gaussFolded : Nat → Nat → Poly
+gaussFolded zero count = []
+gaussFolded (suc m) zero = []
+gaussFolded (suc m) (suc a) =
+  add (gaussFolded (suc m) a)
+    (shift (1ℚ ∷ []) (DM._%_ (a * a) (suc m) {{nonZero}}))
+
+normalizationFoldedInput : Nat → Poly
+normalizationFoldedInput n =
+  mul (add (1ℚ ∷ []) (neg (shift (1ℚ ∷ []) (suc n))))
+      (gaussFolded (fourOrder n) (2 * suc n))
+
+normalizationNumeratorFolded : Nat → Maybe (Poly × Nat)
+normalizationNumeratorFolded zero = nothing
+normalizationNumeratorFolded (suc n) =
+  bind (cyclotomic (fourOrder n)) λ phi →
+  bind (remainder phi (normalizationFoldedInput n)) λ r →
+  just (r , 2 * suc n)

@@ -1,0 +1,83 @@
+import TauCeti.NumberTheory.ModularForms.JacobiTheta.GaussSum
+import Mathlib
+
+/-!
+Separate donor-toolchain reference, NOT imported by the pinned original
+Shor validation project. Tau Ceti contributors, Apache-2.0:
+https://github.com/TauCetiProject/TauCeti/blob/3ae1cb004d1803b2ae9befd668560f1ff4a18b6b/TauCeti/NumberTheory/ModularForms/JacobiTheta/GaussSum.lean
+Source blob 581e3f71d06bb35600f87846ee4ab1b663ea9fdb.
+Donor Lean v4.37.0-rc1, Mathlib 9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52.
+No dependency upgrade, no cross-kernel coercion, not locally checked.
+The same positive root and alpha expressions as the original source.
+-/
+namespace DASHI.ShorTauCetiGaussNormalizationExact
+open scoped BigOperators
+open Complex
+
+noncomputable def enlargedRoot (N : ℕ) : ℂ :=
+  exp (2 * (Real.pi : ℂ) * I / (4 * (N : ℂ)))
+
+theorem phasePow (N a : ℕ) :
+    enlargedRoot N ^ a = exp (2 * (Real.pi : ℂ) * I * (a : ℂ) / (4 * (N : ℂ))) := by
+  unfold enlargedRoot
+  rw [← Complex.exp_natCast_mul]
+  congr 1
+  ring
+
+theorem originalRoot (N : ℕ) (h : 0 < N) :
+    enlargedRoot N ^ 4 = exp (2 * (Real.pi : ℂ) * I / (N : ℂ)) := by
+  rw [phasePow]
+  have hn : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr h.ne'
+  congr 1
+  push_cast
+  field_simp [hn] <;> ring
+
+theorem quarterRoot (N : ℕ) (h : 0 < N) : enlargedRoot N ^ N = I := by
+  rw [phasePow]
+  have hn : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr h.ne'
+  rw [show 2 * (Real.pi : ℂ) * I * (N : ℂ) / (4 * (N : ℂ)) =
+      (Real.pi : ℂ) / 2 * I by field_simp [hn] <;> ring]
+  exact Complex.exp_pi_div_two_mul_I
+
+theorem orderPower (N : ℕ) (h : 0 < N) :
+    enlargedRoot N ^ (4*N) = 1 := by
+  rw [Nat.mul_comm, pow_mul, quarterRoot N h, Complex.I_pow_four]
+
+noncomputable def foldedHalf (N : ℕ) : ℂ :=
+  ∑ a ∈ Finset.range (2*N), enlargedRoot N ^ ((a*a) % (4*N))
+
+theorem foldedHalf_exact (N : ℕ) (h : 0 < N) :
+    foldedHalf N = (1+I) * (Real.sqrt (N : ℝ) : ℂ) := by
+  unfold foldedHalf
+  calc
+    _ = ∑ a ∈ Finset.range (2*N),
+        exp (2 * (Real.pi : ℂ) * I * ((a : ℂ)^2 / (4*(N : ℂ)))) := by
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [← pow_eq_pow_mod (a*a) (orderPower N h), phasePow]
+      push_cast
+      congr 1
+      ring
+    _ = _ := TauCeti.sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul N
+
+theorem foldedNormalization (N : ℕ) (h : 0 < N) :
+    (1-enlargedRoot N^N)*foldedHalf N/(2*(N : ℂ)) =
+      1/(Real.sqrt (N : ℝ) : ℂ) := by
+  rw [quarterRoot N h, foldedHalf_exact N h]
+  have hn : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr h.ne'
+  have hs : 0 < Real.sqrt (N : ℝ) := Real.sqrt_pos.2 (by exact_mod_cast h)
+  have hs0 : (Real.sqrt (N : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hs.ne'
+  have hsq : (Real.sqrt (N : ℝ) : ℂ)^2 = (N : ℂ) := by
+    norm_cast
+    exact Real.sq_sqrt (by positivity)
+  rw [show (1-I)*((1+I)*(Real.sqrt (N : ℝ) : ℂ)) =
+      2*(Real.sqrt (N : ℝ) : ℂ) by
+    calc
+      _ = (1-I^2)*(Real.sqrt (N : ℝ) : ℂ) := by ring
+      _ = _ := by rw [Complex.I_sq]; ring]
+  apply (div_eq_div_iff (mul_ne_zero (by norm_num) hn) hs0).2
+  rw [← mul_assoc, ← pow_two, hsq, one_mul]
+
+#print axioms foldedHalf_exact
+#print axioms foldedNormalization
+end DASHI.ShorTauCetiGaussNormalizationExact

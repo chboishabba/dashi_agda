@@ -6,6 +6,8 @@ module DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact where
 open import DASHI.Core.Prelude
 open import Data.List.Base using (length; replicate; _++_)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
+open import Data.Maybe.Base using (just)
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicCanonicalCarrierExact using (ReducedMonic)
 import Data.Rational.Properties as RP
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
@@ -54,3 +56,21 @@ fromSelectedFamily tails h = record
     trans (xnEval n x) (trans (h n x)
       (cong (_⊗ eval x (1ℚ ∷ tails n)) (sym (factorSelected tails (suc n) n x))))
   }
+
+
+-- Once the literal all-order native family is inhabited, the existing
+-- total monic remainder producer discharges this normalization path.
+-- No extra refusal-totality or supplied remainder premise is needed.
+module FoldedNormalization (tails : Nat → Poly)
+                           (law : SelectedFamilyLaw tails) where
+  module B = Build (fromSelectedFamily tails law)
+
+  foldedTotal : ∀ n → Σ Poly (λ r →
+    normalizationNumeratorFolded (suc n) ≡ just (r , 2 * suc n))
+  foldedTotal n = R.coefficients (R.reduce (normalizationFoldedInput n)) , exact
+    where
+      module R = ReducedMonic (tails (fourIndex n))
+      exact : normalizationNumeratorFolded (suc n) ≡
+        just (R.coefficients (R.reduce (normalizationFoldedInput n)) , 2 * suc n)
+      exact rewrite B.cyclotomicExact (fourIndex n) |
+                    R.reduceExact (normalizationFoldedInput n) = refl
