@@ -32,7 +32,7 @@ module DASHI.Physics.YangMills.YMClaySUNWeightedDisjointPairFibreReparamExact wh
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Sigma using (fst; snd)
 open import Data.Vec.Base using (Vec; []; _∷_)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
@@ -896,3 +896,35 @@ module AdmittedFibre
     ∀ {f pf g pg} → PairAdmission 896 64 f pf g pg →
     H.admittedIntegral 1024 g pg ≡ H.admittedIntegral 1024 f pf
   admitted64Pair896SpectatorChange = admittedAllPairsChange
+
+
+  -- Coarse-first order expressed on the original flattened pair vector.
+  -- A prefix move is the same adjacent-swap induction as moveFirstLast,
+  -- but retains an untouched suffix, including all spectators.
+  moveHeadAcross : ∀ prefix suffix → Product.LinkPermutation (suc (prefix + suffix))
+  moveHeadAcross zero suffix = Product.identity
+  moveHeadAcross (suc prefix) suffix =
+    Product.compose (Product.fixHead (moveHeadAcross prefix suffix)) Product.swapHead
+
+  prefixMove :
+    ∀ {prefix suffix} (before : Vec Carrier prefix) (x : Carrier)
+      (after : Vec Carrier suffix) → Vec Carrier (suc (prefix + suffix))
+  prefixMove [] x after = x ∷ after
+  prefixMove (y ∷ ys) x after = y ∷ prefixMove ys x after
+
+  appendVector : ∀ {m n} → Vec Carrier m → Vec Carrier n → Vec Carrier (m + n)
+  appendVector [] ys = ys
+  appendVector (x ∷ xs) ys = x ∷ appendVector xs ys
+
+  moveHeadAcrossCorrect :
+    ∀ {prefix suffix} (before : Vec Carrier prefix) x (after : Vec Carrier suffix) →
+    Product.permuteLinks (moveHeadAcross prefix suffix)
+      (x ∷ appendVector before after) ≡ prefixMove before x after
+  moveHeadAcrossCorrect [] x after = refl
+  moveHeadAcrossCorrect (y ∷ ys) x after =
+    cong (y ∷_) (moveHeadAcrossCorrect ys x after)
+
+  -- Adjacent transposition at a specified prefix; suffix untouched.
+  swapAt : ∀ i rest → Product.LinkPermutation (i + suc (suc rest))
+  swapAt zero rest = Product.swapHead
+  swapAt (suc i) rest = Product.fixHead (swapAt i rest)
