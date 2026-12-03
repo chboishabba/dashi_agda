@@ -19,8 +19,11 @@ open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceCoreExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNPeriodicWilsonDensityCoreExact as Wilson
+import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
 import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as Exp
 import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
 import DASHI.Physics.YangMills.YMClayNativeC3SingleVectorPermutationCertificateExact as Native
@@ -95,6 +98,53 @@ actualWeightedReindex source program originalWeight =
         sym (cong originalWeight (inverseAfterForward program original))))
     (Haar.productHaarPermutationInvariant source program sortedWeight)
 
+module GroupWeight
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : ℝ)
+  where
+
+  Link : Set
+  Link = Carrier
+
+  originalWilsonVectorWeight : Vec.Vec Link Native.Count → ℝ
+  originalWilsonVectorWeight original =
+    Variable.periodicGroupGibbsDensity groupHere value classValue exponential 3 beta
+      (Codec.decodeOriginalBonds 4 original)
+
+  actualPairProgram : Haar.LinkPermutation Native.Count
+  actualPairProgram = Reindex.GroupReindex.actualPairProgram groupHere
+
+  physicallySortedWilsonWeight : Vec.Vec Link Native.Count → ℝ
+  physicallySortedWilsonWeight sorted =
+    originalWilsonVectorWeight
+      (Haar.permuteLinks (inverseProgram actualPairProgram) sorted)
+
+  -- The original physical Wilson action, not an independent effective
+  -- source chosen after blocking, is reconstructed pointwise.
+  sortedWilsonWeightRecoversOriginal :
+    ∀ original →
+    physicallySortedWilsonWeight
+      (Haar.permuteLinks actualPairProgram original)
+      ≡ originalWilsonVectorWeight original
+  sortedWilsonWeightRecoversOriginal original =
+    cong originalWilsonVectorWeight
+      (inverseAfterForward actualPairProgram original)
+
+  -- Its FULL partition is unchanged, with all spectator interactions
+  -- retained in physicallySortedWilsonWeight.
+  originalWilsonPartitionIsSortedPhysicalPartition :
+    (source : Haar.OneLinkProductHaar Link) →
+    Haar.productIntegral source originalWilsonVectorWeight
+      ≡ Haar.productIntegral source physicallySortedWilsonWeight
+  originalWilsonPartitionIsSortedPhysicalPartition source =
+    actualWeightedReindex source actualPairProgram originalWilsonVectorWeight
+
+
+-- Original specialized finite proof retained pending exact-head definitional audit.
 module _
     {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)

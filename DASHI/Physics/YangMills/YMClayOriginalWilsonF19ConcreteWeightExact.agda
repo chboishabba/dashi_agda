@@ -7,6 +7,8 @@ open import Relation.Binary.PropositionalEquality using (sym; subst)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceCoreExact as Trace
 import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as Exp
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
@@ -40,6 +42,50 @@ originalPairsAndSpectators {A = A} pairs spectators =
     (sym Codec.originalSideFourCountIs1024)
     (appendVec (flattenPairs pairs) spectators)
 
+module GroupConcreteWeight
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : ℝ)
+    (source : Haar.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere source)
+    (linear : Ordered.OneLinkOrderedHaarAlgebra source)
+  where
+  physicalWeight : F19.GroupMarkedEffective.OriginalFineWeight groupHere source bilateral linear
+  physicalWeight pairs spectators =
+    Original.GroupWeight.physicallySortedWilsonWeight groupHere value classValue exponential beta
+      (originalPairsAndSpectators pairs spectators)
+
+  actualF19WilsonTwoMarkTheorem :
+    (left right : F19.GroupMarkedEffective.OriginalCoarseTest groupHere source bilateral linear)
+    (s t : ℝ) →
+    F19.GroupMarkedEffective.actualOriginalFineTwoMarkedNumerator
+      groupHere source bilateral linear physicalWeight left right s t
+    ≡ F19.GroupMarkedEffective.actualEffectiveTwoMarkedNumerator
+      groupHere source bilateral linear physicalWeight left right s t
+  actualF19WilsonTwoMarkTheorem left right s t =
+    F19.GroupMarkedEffective.originalFullTwoMarkedFibreEqualsActualEffectiveDensity
+      groupHere source bilateral linear physicalWeight left right s t
+
+  actualF19WilsonNormalizedTwoMarkTheorem :
+    (divide : ℝ → ℝ → ℝ)
+    (left right : F19.GroupMarkedEffective.OriginalCoarseTest groupHere source bilateral linear)
+    (s t : ℝ) →
+    F19.GroupMarkedEffective.actualFineNormalizedTwoMarkedSource
+      groupHere source bilateral linear
+      divide physicalWeight left right s t
+    ≡ F19.GroupMarkedEffective.actualEffectiveNormalizedTwoMarkedSource
+      groupHere source bilateral linear
+      divide physicalWeight left right s t
+  actualF19WilsonNormalizedTwoMarkTheorem divide left right s t =
+    F19.GroupMarkedEffective.originalSamePartitionNormalizedMarkedSource
+      groupHere source bilateral linear
+      divide physicalWeight left right s t
+
+
+-- Original specialized finite proof retained pending exact-head definitional audit.
 module _
     {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
