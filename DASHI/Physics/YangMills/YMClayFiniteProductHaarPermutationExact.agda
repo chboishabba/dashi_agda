@@ -21,11 +21,15 @@ module DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Sigma using (Σ; _,_)
+open import Data.Unit using (⊤)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Vec.Base using (Vec; []; _∷_)
 open import Relation.Binary.PropositionalEquality using (cong; trans)
 
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 1ℝ)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; 1ℝ; _≤ℝ_; _<ℝ_)
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
 
 record OneLinkProductHaar (Link : Set) : Set₁ where
   field
@@ -112,3 +116,79 @@ productHaarPermutationInvariant {n = suc (suc n)} source swapHead observable =
     (λ second first →
       productIntegral source
         (λ tail → observable (first ∷ second ∷ tail)))
+
+
+------------------------------------------------------------------------
+-- Physical selected domain, on the EXISTING NormalizedHaarTheory.
+-- Unlike OneLinkProductHaar above, this never assigns a real integral to
+-- an arbitrary nonintegrable function. The evidence records each admitted
+-- partial integral on the actual finite product, not a fresh measure.
+-- On C(G^n), compactness and continuity of parameterized integration give
+-- this evidence recursively. Fubini is invoked only for admitted tests.
+------------------------------------------------------------------------
+module AdmittedHaarProduct
+    {Link : Set} {groupHere : Core.Group Link}
+    (haar : Analytic.NormalizedHaarTheory groupHere)
+  where
+
+  mutual
+    ProductAdmitted : (n : Nat) → (Vec Link n → ℝ) → Set
+    ProductAdmitted zero f = ⊤
+    ProductAdmitted (suc n) f =
+      Σ ((x : Link) → ProductAdmitted n (λ tail → f (x ∷ tail)))
+        (λ slices → Analytic.Integrable haar
+          (λ x → admittedIntegral n (λ tail → f (x ∷ tail)) (slices x)))
+
+    admittedIntegral :
+      (n : Nat) (f : Vec Link n → ℝ) → ProductAdmitted n f → ℝ
+    admittedIntegral zero f evidence = f []
+    admittedIntegral (suc n) f (slices , outer) =
+      Analytic.integral haar
+        (λ x → admittedIntegral n (λ tail → f (x ∷ tail)) (slices x))
+        outer
+
+  -- These elementary one-link laws have the integrable proof in their
+  -- telescope. They hold on ordinary continuous Haar integration.
+  OneExtensional : Set
+  OneExtensional =
+    ∀ (f g : Link → ℝ) (pf : Analytic.Integrable haar f)
+      (pg : Analytic.Integrable haar g) →
+      (∀ x → f x ≡ g x) →
+      Analytic.integral haar f pf ≡ Analytic.integral haar g pg
+
+  OneNonnegative : Set
+  OneNonnegative =
+    ∀ (f : Link → ℝ) (proof : Analytic.Integrable haar f) →
+      (∀ x → 0ℝ ≤ℝ f x) → 0ℝ ≤ℝ Analytic.integral haar f proof
+
+  OneStrictlyPositive : Set
+  OneStrictlyPositive =
+    ∀ (f : Link → ℝ) (proof : Analytic.Integrable haar f) →
+      (∀ x → 0ℝ <ℝ f x) → 0ℝ <ℝ Analytic.integral haar f proof
+
+  admittedCongruent :
+    OneExtensional → ∀ n (f g : Vec Link n → ℝ)
+      (pf : ProductAdmitted n f) (pg : ProductAdmitted n g) →
+    (∀ x → f x ≡ g x) →
+    admittedIntegral n f pf ≡ admittedIntegral n g pg
+  admittedCongruent ext zero f g pf pg same = same []
+  admittedCongruent ext (suc n) f g (fs , fp) (gs , gp) same =
+    ext _ _ fp gp (λ x → admittedCongruent ext n
+      (λ tail → f (x ∷ tail)) (λ tail → g (x ∷ tail))
+      (fs x) (gs x) (λ tail → same (x ∷ tail)))
+
+  admittedNonnegative :
+    OneNonnegative → ∀ n (f : Vec Link n → ℝ) (proof : ProductAdmitted n f) →
+    (∀ x → 0ℝ ≤ℝ f x) → 0ℝ ≤ℝ admittedIntegral n f proof
+  admittedNonnegative positive zero f proof pointwise = pointwise []
+  admittedNonnegative positive (suc n) f (slices , outer) pointwise =
+    positive _ outer (λ x → admittedNonnegative positive n
+      (λ tail → f (x ∷ tail)) (slices x) (λ tail → pointwise (x ∷ tail)))
+
+  admittedStrictlyPositive :
+    OneStrictlyPositive → ∀ n (f : Vec Link n → ℝ) (proof : ProductAdmitted n f) →
+    (∀ x → 0ℝ <ℝ f x) → 0ℝ <ℝ admittedIntegral n f proof
+  admittedStrictlyPositive positive zero f proof pointwise = pointwise []
+  admittedStrictlyPositive positive (suc n) f (slices , outer) pointwise =
+    positive _ outer (λ x → admittedStrictlyPositive positive n
+      (λ tail → f (x ∷ tail)) (slices x) (λ tail → pointwise (x ∷ tail)))

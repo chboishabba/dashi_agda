@@ -24,10 +24,12 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Data.Vec.Base using (Vec)
 open import DASHI.Foundations.RealAnalysisAxioms using
-  (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; -ℝ_; _≤ℝ_; _<ℝ_)
+  (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; -ℝ_; _≤ℝ_; _<ℝ_; _/ℝ_; mulOneʳ; mulNonnegative; divℝ-nonnegative; strictToNonnegative)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
+import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
 import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
@@ -166,3 +168,85 @@ module _
   open GroupProduct (SUN.sunMatrixGroup theory)
     (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
     exponential n beta oneLink decode divide public
+
+
+------------------------------------------------------------------------
+-- Literal Wilson density on the original complete positive-bond decoder,
+-- now with an admitted compact Haar integration domain. No total integral
+-- or total sequence limit occurs in this physical finite source.
+------------------------------------------------------------------------
+module AdmittedGroupWilson
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (n : Nat) (beta : ℝ)
+    (haar : Analytic.NormalizedHaarTheory groupHere)
+  where
+
+  private
+    module H = Product.AdmittedHaarProduct haar
+
+  linkCount : Nat
+  linkCount = Codec.originalPositiveBondCount (suc n)
+
+  weight : Vec Carrier linkCount → ℝ
+  weight vector =
+    Variable.periodicGroupGibbsDensity groupHere value classValue exponential n beta
+      (Codec.decodeOriginalBonds (suc n) vector)
+
+  weightPositive : ∀ vector → 0ℝ <ℝ weight vector
+  weightPositive vector = Exp.expPositive exponential
+    (-ℝ Variable.periodicGroupWilsonAction groupHere value classValue n beta
+      (Codec.decodeOriginalBonds (suc n) vector))
+
+  weightedMark :
+    (Variable.GroupPeriodicLinks groupHere n → ℝ) →
+    Vec Carrier linkCount → ℝ
+  weightedMark mark vector = weight vector *ℝ mark (Codec.decodeOriginalBonds (suc n) vector)
+
+  partition : H.ProductAdmitted linkCount weight → ℝ
+  partition admitted = H.admittedIntegral linkCount weight admitted
+
+  partitionPositive :
+    H.OneStrictlyPositive →
+    (admitted : H.ProductAdmitted linkCount weight) →
+    0ℝ <ℝ partition admitted
+  partitionPositive strict admitted =
+    H.admittedStrictlyPositive strict linkCount weight admitted weightPositive
+
+  numerator :
+    (mark : Variable.GroupPeriodicLinks groupHere n → ℝ) →
+    H.ProductAdmitted linkCount (weightedMark mark) → ℝ
+  numerator mark admitted = H.admittedIntegral linkCount (weightedMark mark) admitted
+
+  expectation :
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (mark : Variable.GroupPeriodicLinks groupHere n → ℝ) →
+    H.ProductAdmitted linkCount (weightedMark mark) → ℝ
+  expectation denominator mark admitted =
+    numerator mark admitted /ℝ partition denominator
+
+  unitNumeratorIsPartition :
+    H.OneExtensional →
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (unit : H.ProductAdmitted linkCount (weightedMark (λ _ → 1ℝ))) →
+    numerator (λ _ → 1ℝ) unit ≡ partition denominator
+  unitNumeratorIsPartition ext denominator unit =
+    H.admittedCongruent ext linkCount _ _ unit denominator
+      (λ vector → mulOneʳ (weight vector))
+
+  expectationPositive :
+    H.OneNonnegative → H.OneStrictlyPositive →
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (mark : Variable.GroupPeriodicLinks groupHere n → ℝ) →
+    (admitted : H.ProductAdmitted linkCount (weightedMark mark)) →
+    (∀ links → 0ℝ ≤ℝ mark links) →
+    0ℝ ≤ℝ expectation denominator mark admitted
+  expectationPositive positive strict denominator mark admitted nn =
+    divℝ-nonnegative
+      (H.admittedNonnegative positive linkCount _ admitted
+        (λ vector → mulNonnegative (strictToNonnegative (weightPositive vector))
+          (nn (Codec.decodeOriginalBonds (suc n) vector))))
+      (partitionPositive strict denominator)
