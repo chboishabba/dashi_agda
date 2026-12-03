@@ -75,3 +75,53 @@ module Synchronous
 -- incoming row sums, and the sensory square with actual port weights.
 -- Floating thresholds, native arithmetic, physical readout multiplicity,
 -- source graph identity and arbitrary nonsynchronous states are separate.
+
+
+-- Actual nonnegative dyadic-unit channel aggregation. A row is supplied
+-- in source-block order, with the original incidence weights within each
+-- group. The compiler must justify that this is a complete partition of
+-- the original row. No rational or floating conversion is hidden here.
+open import Data.List.Base using (_++_)
+
+sumUnits : List Nat → Nat
+sumUnits [] = zero
+sumUnits (w ∷ rest) = w + sumUnits rest
+
+selectUnits : Bool → Nat → Nat
+selectUnits false w = zero
+selectUnits true w = w
+
+markGroup : Bool → List Nat → List Nat
+markGroup b [] = []
+markGroup b (w ∷ rest) = selectUnits b w ∷ markGroup b rest
+
+groupSum : ∀ b ws → sumUnits (markGroup b ws) ≡ selectUnits b (sumUnits ws)
+groupSum false [] = refl
+groupSum false (w ∷ rest) = groupSum false rest
+groupSum true [] = refl
+groupSum true (w ∷ rest) = cong (λ z → w + z) (groupSum true rest)
+
+sumAppend : ∀ xs ys → sumUnits (xs ++ ys) ≡ sumUnits xs + sumUnits ys
+sumAppend [] ys = refl
+sumAppend (w ∷ rest) ys =
+  trans (cong (λ z → w + z) (sumAppend rest ys))
+    (sym (+-assoc w (sumUnits rest) (sumUnits ys)))
+
+expandRow : List (Bool × List Nat) → List Nat
+expandRow [] = []
+expandRow ((b , ws) ∷ rest) = markGroup b ws ++ expandRow rest
+
+aggregateRow : List (Bool × List Nat) → Nat
+aggregateRow [] = zero
+aggregateRow ((b , ws) ∷ rest) =
+  selectUnits b (sumUnits ws) + aggregateRow rest
+
+selectedIncidencesEqualBlockSums : ∀ groups →
+  sumUnits (expandRow groups) ≡ aggregateRow groups
+selectedIncidencesEqualBlockSums [] = refl
+selectedIncidencesEqualBlockSums ((b , ws) ∷ rest) =
+  trans (sumAppend (markGroup b ws) (expandRow rest))
+    (cong₂ _+_ (groupSum b ws) (selectedIncidencesEqualBlockSums rest))
+
+-- Both positive and negative channels use this same exact source sum.
+-- Equality of a net signed sum does not inhabit the two separate laws.
