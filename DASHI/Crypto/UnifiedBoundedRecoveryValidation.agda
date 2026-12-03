@@ -48,3 +48,5 @@ import DASHI.ComputerScience.ShorAmplitudeSupportBoundaryExact
 import DASHI.ComputerScience.ShorLiteralFourierSourceExact
 
 import DASHI.Algebra.Quantum.ShorGaussianC4AuthorityExact
+
+import DASHI.ComputerScience.ConsumerExecutionPlanExact
