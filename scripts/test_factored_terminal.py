@@ -4,7 +4,7 @@ from itertools import combinations
 from pathlib import Path
 import numpy as np
 import sympy as s
-from factored_terminal import wave_terminal,witness,factored_terminal
+from factored_terminal import wave_terminal,witness,factored_terminal,quotient_terminal
 from solar_earth_p0_receiver_geometry import compare,reverse_wave_target
 
 
@@ -41,6 +41,23 @@ def main():
             assert z['ideal_upper_kind']=='SOURCE_CAP_CONDITIONAL';checks+=1
             inv=reverse_wave_target(A,B,H,P,a,.5*t['candidate_work'])
             assert inv['status']=='CONDITIONAL_CURRENT_WITNESS';checks+=1;eq(inv['work'],.5*t['candidate_work'])
+    # DC tetrahedral Maxwell: ker C^T is the oriented volume boundary.
+    # The complementary coordinate frame drops the last magnetic face.
+    A=H-J+P@P.T; N=np.vstack((np.zeros((6,1)),D.T)); Q=np.eye(10)[:,:9]
+    Hfactor=np.diag(np.sqrt(np.diag(H))); Gf=np.column_stack((Hfactor,P)); c=np.vstack((np.zeros((10,3)),2*a))
+    eq(A@N,0);eq(A.T@N,0);eq(N.T@Gf,0)
+    t=quotient_terminal(A,B,Gf,c,N,Q,np.eye(B.shape[1]))
+    assert t['status']=='GAUGE_QUOTIENT_CONDITIONAL';checks+=1
+    eq(A@t['state']+B@t['I'],Gf@c);eq(t['candidate_work'],np.vdot(t['I'],B.T@t['state']).real)
+    # The work is gauge independent for admitted electric currents.
+    eq(np.vdot(t['I'],B.T@(t['state']+N@np.ones((1,3)))).real,t['candidate_work'])
+    # A current in the missing magnetic gauge direction is incompatible.
+    bad=np.column_stack((B,N))
+    try: quotient_terminal(A,bad,Gf,c,N,Q,np.eye(bad.shape[1]))
+    except ValueError: checks+=1
+    else: raise AssertionError('incompatible current admitted')
+    K=np.eye(bad.shape[1])[:,:B.shape[1]];q=quotient_terminal(A,bad,Gf,c,N,Q,K)
+    eq(q['candidate_work'],t['candidate_work']);eq(q['I'][-1],0)
     # True lossless terminal with zero source, not a fake regularized mode.
     A=np.diag([1.,1j]);B=np.eye(2);G=np.array([[1.],[0.]]);c=np.array([[2.]])
     t=factored_terminal(A,B,G,c);eq(t['R'],np.diag([1.,0.]));eq(t['U'],[[2.],[0.]]);eq(t['candidate_work'],1.)
