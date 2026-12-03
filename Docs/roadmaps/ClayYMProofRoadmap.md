@@ -1,3 +1,15 @@
+# Current P0 — full axial generated score and marked jets (4 December 2026)
+
+[Actual finite-source proof and regression](../physics/YMClayFullAxialGeneratedScoreMarkedJets20261204.md). Reuse arbitrary-depth axial full Haar source, original microscopic force, effective trajectory and total-covariance owners; no alternate endpoint. Original beta and actual surviving axial law, not printed nonlinear Q or a running beta_j.
+
+**S04/R01/R02/R07/R08:** disjoint first-link pivot lift; exact conditional score, Hessian minus conditional variance and marked derivative; volume/depth-uniform subgaussian score proxy 24 beta ||v||², fixed-order all-source normalized marked jets and L^p Hessian upper bounds. Separated score/mark coarse covariance equals negative averaged conditional covariance when direct Haar contact term vanishes. Frozen-complement SU2 W=-1 has exact negative Hessian - (6 beta)^2/4: retain good-chart relative lower bound and actual exceptions. Smeared equation-of-motion score moments/finite Ward only, not renormalized curvature or stress. No complete R01–R09 closure or Clay promotion.
+
+**Next:** actual averaged conditional connecting bound on the full selected axial source (local exceptions, rough coarse law); for arbitrary curvature/metric tests the surviving coarse law and calibrated physical reference remain. Recover literal nonlinear Q/mean lift, Jacobian, common generated action and adjoint/irrelevant/outer recurrence. Use W45/CMP116/122 and existing selected continuum consumers. All 60 ledger obligations retain open/partial statuses.
+
+**Acceptance:** local exact regression 2386 PASS, script blob ec61ab6b1ca707dfb09e4e7c24b59ad0bab74a65. Finite proof regression only; no Agda executable, CI or kernel acceptance. Both Clay flags false.
+
+---
+
 # Current P0 — selected T5 diagonal, moments and same-family recovery (3 December 2026)
 
 [Implementation and residual proof cut](../physics/YMClaySelectedT5DiagonalMomentRecovery20261203.md) (7ec4ad34). Continuation from bec7f1ef on #1557; #1536/#1444/#1551 heads rechecked, targeted owner audit.
