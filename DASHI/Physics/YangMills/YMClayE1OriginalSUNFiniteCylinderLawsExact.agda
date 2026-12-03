@@ -17,6 +17,7 @@ module DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact where
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.List.Base using (List)
 open import Agda.Builtin.Sigma using (Σ; _,_)
+open import Data.Unit using (⊤; tt)
 open import Data.Nat.Base using (_≤_; _+_; _∸_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
@@ -629,8 +630,11 @@ module GroupSelectedFinite
   nativeSUNAsDependentE1Source finite selection topology selected = record
     { finitePhysicalMeasure =
         nativeMeasure
+    -- Historical compatibility only: this total source cannot be physical Haar.
+    ; Admitted = λ _ _ _ → ⊤
     ; originalNormalizedExpectation =
-        λ n → Physical.normalizedExpectation
+        λ n measure test _ → Physical.normalizedExpectation measure test
+    ; selectedAdmission = λ _ _ → tt
     ; finiteExpectation =
         λ n observable →
           nativeExpectation n (selectedSection selection observable)

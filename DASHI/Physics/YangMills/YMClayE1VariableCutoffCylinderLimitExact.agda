@@ -83,8 +83,15 @@ record ActualVariableCutoffCylinderFamily
     -- These are the original n-dependent Wilson/Haar measure objects.
     finitePhysicalMeasure : (n : Nat) → Measure n
 
+    -- The admitted domain is indexed by the SAME physical measure and test.
+    -- A total expectation on all functions is not required.
+    Admitted : (n : Nat) → Measure n → (Configuration n → Scalar) → Set
     originalNormalizedExpectation :
-      (n : Nat) → Measure n → (Configuration n → Scalar) → Scalar
+      (n : Nat) (measure : Measure n) (test : Configuration n → Scalar) →
+      Admitted n measure test → Scalar
+    selectedAdmission : ∀ n observable →
+      Admitted n (finitePhysicalMeasure n)
+        (CylinderRealization.realization realization n observable)
 
     -- This is the SAME literal normalization at every physical cutoff.
     finiteExpectation :
@@ -95,6 +102,7 @@ record ActualVariableCutoffCylinderFamily
       finiteExpectation n observable
       ≡ originalNormalizedExpectation n (finitePhysicalMeasure n)
           (CylinderRealization.realization realization n observable)
+          (selectedAdmission n observable)
 
     -- Finite Wilson/Haar identities are derived from actual integration
     -- laws, not inferred from arbitrary assigned finite expectations.

@@ -21,7 +21,7 @@ module DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.Sigma using (Σ; _,_)
+open import Agda.Builtin.Sigma using (Σ; _,_; fst; snd)
 open import Data.Unit using (⊤)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Vec.Base using (Vec; []; _∷_)
@@ -287,3 +287,38 @@ module AdmittedHaarProduct
         (λ tail → g (x ∷ tail))
         (fs (Core.multiply groupHere (Core.multiply groupHere l x) r))
         (gs x) (λ tail → same (x ∷ tail)))
+
+
+  -- Fubini for TWO admitted coordinates, with both iterated integrals
+  -- and their slice witnesses explicit. The resulting permutation proof
+  -- is the same induction as the original unrestricted owner above.
+  OneSwap : Set
+  OneSwap =
+    ∀ (f g : Link → Link → ℝ)
+      (pf : ∀ x → Analytic.Integrable haar (f x))
+      (pg : ∀ y → Analytic.Integrable haar (g y))
+      (pfo : Analytic.Integrable haar (λ x → Analytic.integral haar (f x) (pf x)))
+      (pgo : Analytic.Integrable haar (λ y → Analytic.integral haar (g y) (pg y))) →
+    (∀ x y → f x y ≡ g y x) →
+    Analytic.integral haar _ pfo ≡ Analytic.integral haar _ pgo
+
+
+  admittedSwapHead :
+    OneExtensional → OneSwap → ∀ n (f g : Vec Link (suc (suc n)) → ℝ)
+      (pf : ProductAdmitted (suc (suc n)) f)
+      (pg : ProductAdmitted (suc (suc n)) g) →
+    (∀ x y tail → f (x ∷ y ∷ tail) ≡ g (y ∷ x ∷ tail)) →
+    admittedIntegral (suc (suc n)) f pf ≡
+      admittedIntegral (suc (suc n)) g pg
+  admittedSwapHead ext swap n f g (fs , fo) (gs , go) same =
+    swap
+      (λ x y → admittedIntegral n (λ tail → f (x ∷ y ∷ tail))
+        (fst (fs x) y))
+      (λ y x → admittedIntegral n (λ tail → g (y ∷ x ∷ tail))
+        (fst (gs y) x))
+      (λ x → snd (fs x))
+      (λ y → snd (gs y)) fo go
+      (λ x y → admittedCongruent ext n _ _
+        (fst (fs x) y)
+        (fst (gs y) x) (same x y))
+

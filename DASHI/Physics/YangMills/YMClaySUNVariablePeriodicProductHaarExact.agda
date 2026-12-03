@@ -23,8 +23,10 @@ module DASHI.Physics.YangMills.YMClaySUNVariablePeriodicProductHaarExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; suc)
 open import Data.Vec.Base using (Vec)
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
 open import DASHI.Foundations.RealAnalysisAxioms using
-  (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; -ℝ_; _≤ℝ_; _<ℝ_; _/ℝ_; mulOneʳ; mulNonnegative; divℝ-nonnegative; strictToNonnegative)
+  (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; -ℝ_; _≤ℝ_; _<ℝ_; _/ℝ_; mulOneʳ; mulNonnegative; divℝ-nonnegative; strictToNonnegative;
+   divℝ-le-one; divℝ-nonpositive; ≤ℝ-refl; ≤ℝ-antisym; mulZeroʳ; *-distribˡ-+; *-assoc; *-comm; mulMonotoneNonnegative; _-ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
@@ -249,4 +251,62 @@ module AdmittedGroupWilson
       (H.admittedNonnegative positive linkCount _ admitted
         (λ vector → mulNonnegative (strictToNonnegative (weightPositive vector))
           (nn (Codec.decodeOriginalBonds (suc n) vector))))
+      (partitionPositive strict denominator)
+
+
+  numeratorCongruent :
+    H.OneExtensional → ∀ left right
+      (pl : H.ProductAdmitted linkCount (weightedMark left))
+      (pr : H.ProductAdmitted linkCount (weightedMark right)) →
+    (∀ links → left links ≡ right links) →
+    numerator left pl ≡ numerator right pr
+  numeratorCongruent ext left right pl pr same =
+    H.admittedCongruent ext linkCount _ _ pl pr
+      (λ v → cong (weight v *ℝ_) (same (Codec.decodeOriginalBonds (suc n) v)))
+
+  numeratorAdd :
+    H.OneAdd → ∀ left right
+      (pl : H.ProductAdmitted linkCount (weightedMark left))
+      (pr : H.ProductAdmitted linkCount (weightedMark right))
+      (ps : H.ProductAdmitted linkCount (weightedMark (λ links → left links +ℝ right links))) →
+    numerator (λ links → left links +ℝ right links) ps ≡
+      numerator left pl +ℝ numerator right pr
+  numeratorAdd add left right pl pr ps =
+    H.admittedAdd add linkCount _ _ _ pl pr ps
+      (λ v → *-distribˡ-+ (weight v)
+        (left (Codec.decodeOriginalBonds (suc n) v))
+        (right (Codec.decodeOriginalBonds (suc n) v)))
+
+  numeratorScale :
+    H.OneScale → ∀ a mark
+      (pm : H.ProductAdmitted linkCount (weightedMark mark))
+      (ps : H.ProductAdmitted linkCount (weightedMark (λ links → a *ℝ mark links))) →
+    numerator (λ links → a *ℝ mark links) ps ≡ a *ℝ numerator mark pm
+  numeratorScale scale a mark pm ps =
+    H.admittedScale scale linkCount a _ _ pm ps
+      (λ v → trans (sym (*-assoc (weight v) a (mark (Codec.decodeOriginalBonds (suc n) v))))
+        (trans (cong (λ u → u *ℝ mark (Codec.decodeOriginalBonds (suc n) v))
+          (*-comm (weight v) a))
+          (*-assoc a (weight v) (mark (Codec.decodeOriginalBonds (suc n) v)))))
+
+  -- Uniform bounded moment on the actual admitted source. The difference
+  -- is required to be admitted; for continuous marks it is continuous.
+  expectationUnitUpper :
+    H.OneAdd → H.OneNonnegative → H.OneStrictlyPositive →
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (mark : Variable.GroupPeriodicLinks groupHere n → ℝ) →
+    (pm : H.ProductAdmitted linkCount (weightedMark mark)) →
+    H.ProductAdmitted linkCount (λ v → weight v -ℝ weightedMark mark v) →
+    (∀ links → 0ℝ ≤ℝ mark links) →
+    (∀ links → mark links ≤ℝ 1ℝ) →
+    expectation denominator mark pm ≤ℝ 1ℝ
+  expectationUnitUpper add positive strict denominator mark pm pd nn upper =
+    divℝ-le-one
+      (H.admittedMonotone add positive linkCount _ _ pm denominator pd
+        (λ v → subst (λ bound → weightedMark mark v ≤ℝ bound)
+          (mulOneʳ (weight v))
+          (mulMonotoneNonnegative
+            (strictToNonnegative (weightPositive v)) ≤ℝ-refl
+            (nn (Codec.decodeOriginalBonds (suc n) v))
+            (upper (Codec.decodeOriginalBonds (suc n) v)))))
       (partitionPositive strict denominator)
