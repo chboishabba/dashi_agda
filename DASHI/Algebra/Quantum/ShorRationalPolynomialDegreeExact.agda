@@ -74,8 +74,10 @@ mulBound (a ∷ as) bs = addBound (shift (scale a bs) (length as)) (mul as bs)
 
 tailStrict : ∀ as b bs → length (mul as (b ∷ bs)) < length (b ∷ bs) + length as
 tailStrict [] b bs rewrite +-identityʳ (length (b ∷ bs)) = s≤s z≤n
-tailStrict (a ∷ as) b bs rewrite +-suc (length (b ∷ bs)) (length as)
-  | +-comm (length (b ∷ bs)) (length as) = s≤s (mulBound (a ∷ as) (b ∷ bs))
+tailStrict (a ∷ as) b bs = subst (length (mul (a ∷ as) (b ∷ bs)) <_)
+  (trans (cong suc (+-comm (length as) (length (b ∷ bs))))
+    (sym (+-suc (length (b ∷ bs)) (length as))))
+  (s≤s (mulBound (a ∷ as) (b ∷ bs)))
 
 nonzeroProduct : ∀ a b → ¬ (a ≡ 0ℚ) → ¬ (b ≡ 0ℚ) → ¬ (a ⊗ b ≡ 0ℚ)
 nonzeroProduct a b na nb h = nb (cancelZeroProduct a b na h)
