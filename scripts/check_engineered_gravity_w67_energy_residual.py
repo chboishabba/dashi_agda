@@ -37,7 +37,7 @@ def tubes(mode,steps,path):
     print('complete tube export',digest(path),flush=True)
 
 def ramp_primitive(r,j):
-    return (max(N*r-j,0)**2-max(N*r-j-1,0)**2)/(2*N)
+    return (max(N*r-j,Q(0))**2-max(N*r-j-1,Q(0))**2)/Q(2*N)
 def ramp_eta(r,j):
     if r==0:return Q(N if j==0 else 0)
     return min(Q(1),max(Q(0),N*r-j))/r
@@ -195,6 +195,8 @@ def selftest():
     assert ramp_box(Q(0),Q(1,N),0).bounds()==(Q(N),Q(N))
     assert ramp_primitive(Q(1),0)==1-Q(1,2*N)
     exact_factor()
+    assert all(isinstance(ramp_primitive(Q(i,N),j),Q) for i in range(N+1) for j in range(N))
+    assert all(sum(ramp_primitive(Q(i+1,2400),j)-ramp_primitive(Q(i,2400),j) for i in range(2400))==ramp_primitive(Q(1),j) for j in (0,1,N-1))
     assert np.array_equal(gram_integer(m),m.T@m)
     print('PASS synthetic exact controls; no physical matrix certified',flush=True)
 
