@@ -27,6 +27,8 @@ open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; -ℝ_; _≤ℝ_; _<ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
@@ -36,32 +38,33 @@ import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as E
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
 import DASHI.Physics.YangMills.YangMillsPhysicalFiniteMeasureCylinderAlgebraExact as Finite
 
-module _
-    {Matrix Complex : Set} {N linkCount : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupProduct
+    {Carrier : Set} {linkCount : Nat}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (n : Nat) (beta : ℝ)
-    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (oneLink : Product.OneLinkProductHaar Carrier)
     (decode :
-      Vec (SUN.SUNMatrixElement theory) linkCount →
-      Variable.SUNPeriodicLinks theory n)
+      Vec Carrier linkCount →
+      Variable.GroupPeriodicLinks groupHere n)
     (divide : ℝ → ℝ → ℝ)
   where
 
   -- The per-cutoff integral is no longer an arbitrary independent input.
   -- This is the original link carrier, reached through a visible decoder.
   periodicProductHaar :
-    (Variable.SUNPeriodicLinks theory n → ℝ) → ℝ
+    (Variable.GroupPeriodicLinks groupHere n → ℝ) → ℝ
   periodicProductHaar observable =
     Product.productIntegral oneLink (λ links → observable (decode links))
 
   periodicProductFiniteMeasure :
     Physical.PhysicalFiniteYMMeasure
-      (Variable.SUNPeriodicLinks theory n) ℝ
+      (Variable.GroupPeriodicLinks groupHere n) ℝ
   periodicProductFiniteMeasure =
-    Variable.periodicSUNFiniteGibbsMeasure
-      theory traceData exponential n beta periodicProductHaar divide
+    Variable.periodicGroupFiniteGibbsMeasure
+      groupHere value classValue exponential n beta periodicProductHaar divide
 
   -- Product normalization follows from one-link normalization at any
   -- finite linkCount, not from another all-link Haar axiom.
@@ -73,12 +76,12 @@ module _
   -- Strict pointwise positivity uses the same native variable-n action.
   periodicActualDensityStrictPositive :
     ∀ links →
-    0ℝ <ℝ Variable.periodicSUNGibbsDensity
-      theory traceData exponential n beta links
+    0ℝ <ℝ Variable.periodicGroupGibbsDensity
+      groupHere value classValue exponential n beta links
   periodicActualDensityStrictPositive links =
     Exp.expPositive exponential
-      (-ℝ Variable.periodicSUNWilsonAction
-        theory traceData n beta links)
+      (-ℝ Variable.periodicGroupWilsonAction
+        groupHere value classValue n beta links)
 
   -- A positive one-link integral on the selected test class implies
   -- that the *same* finite Wilson-Gibbs partition is strictly positive.
@@ -89,8 +92,8 @@ module _
   periodicProductPartitionStrictPositive strict =
     Ordered.productIntegralStrictlyPositive oneLink strict
       (λ links →
-        Variable.periodicSUNGibbsDensity
-          theory traceData exponential n beta (decode links))
+        Variable.periodicGroupGibbsDensity
+          groupHere value classValue exponential n beta (decode links))
       (λ links → periodicActualDensityStrictPositive (decode links))
 
   -- Every finite cylinder integration law is inherited from the SAME
@@ -134,13 +137,32 @@ module _
   periodicProductDensitySameObject :
     ∀ links →
     Physical.density periodicProductFiniteMeasure links
-    ≡ Variable.periodicSUNGibbsDensity
-        theory traceData exponential n beta links
+    ≡ Variable.periodicGroupGibbsDensity
+        groupHere value classValue exponential n beta links
   periodicProductDensitySameObject links = refl
 
   periodicProductPartitionSameObject :
     Physical.partitionFunction periodicProductFiniteMeasure
     ≡ periodicProductHaar
-        (Variable.periodicSUNGibbsDensity
-          theory traceData exponential n beta)
+        (Variable.periodicGroupGibbsDensity
+          groupHere value classValue exponential n beta)
   periodicProductPartitionSameObject = refl
+
+
+-- Original API, now specialized to the same product-integral proof.
+module _
+    {Matrix Complex : Set} {N linkCount : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (n : Nat) (beta : ℝ)
+    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (decode :
+      Vec (SUN.SUNMatrixElement theory) linkCount →
+      Variable.SUNPeriodicLinks theory n)
+    (divide : ℝ → ℝ → ℝ)
+  where
+
+  open GroupProduct (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential n beta oneLink decode divide public
