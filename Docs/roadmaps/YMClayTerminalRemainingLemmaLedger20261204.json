@@ -1,0 +1,501 @@
+{
+  "auditHead": "ebcedc9bf68e1180faf33cb2a570d5cb67493729",
+  "counts": {
+    "S": 7,
+    "R": 9,
+    "B": 5,
+    "E": 12,
+    "C": 9,
+    "H": 6,
+    "V": 4,
+    "P": 3,
+    "N": 3,
+    "Q": 2
+  },
+  "rows": [
+    {
+      "id": "S01",
+      "group": "S",
+      "kind": "M",
+      "statement": "Actual group/global-form carrier: construct every compact simple G, correct central subgroup quotient (not centre order alone), faithful unitary representation, invariant metric and Casimir normalization.",
+      "owner": "CompactSimpleQuantitativeCoverage; YMClaySUNConcreteUnitaryTraceBridgeExact",
+      "route": "shared"
+    },
+    {
+      "id": "S02",
+      "group": "S",
+      "kind": "W",
+      "statement": "Actual admitted continuous Haar algebra: integration of continuous tests, Fubini, full support, bilateral translations/inversion, finite product and real scalar order.",
+      "owner": "CompactLieAnalyticPackage.NormalizedHaarTheory; YMClayFiniteProductHaarPermutationExact.AdmittedHaarProduct",
+      "route": "shared"
+    },
+    {
+      "id": "S03",
+      "group": "S",
+      "kind": "W",
+      "statement": "All varying-cutoff original positive-link, plaquette, gauge and reflection decoder equalities; attach the admitted Wilson density, including normalized unit and actual positive partition.",
+      "owner": "YMClaySUNVariablePeriodicProductHaarExact; YMClaySUNVariablePhysicalCutoffFamilyExact",
+      "route": "shared"
+    },
+    {
+      "id": "S04",
+      "group": "S",
+      "kind": "W",
+      "statement": "Arbitrary-depth/block-size marked pushforward and inverse transport on actual changing carriers; preserve all spectator dependence, all products, and common denominator.",
+      "owner": "YMClayNative1024WeightedWilsonReindexExact; YMClaySUNWeightedDisjointPairFibreReparamExact",
+      "route": "shared"
+    },
+    {
+      "id": "S05",
+      "group": "S",
+      "kind": "M",
+      "statement": "Select a nonzero physical reference scale and actual beta(a) trajectory, a→0 and L a→∞, with same physical source clock and renormalization conditions.",
+      "owner": "BalabanYM4SourceNormalizedCouplingRecurrenceExact; physical cube roadmap",
+      "route": "shared"
+    },
+    {
+      "id": "S06",
+      "group": "S",
+      "kind": "W",
+      "statement": "Finite complex RP on literal decoded site/link reflections, strict positive-time supports and transported adjoints; attach existing analytic half-square and link feature proof to actual all-word family.",
+      "owner": "YMClayOriginalWilsonNativeOSPullbackExact; #1535; admitted complex RP proof",
+      "route": "shared"
+    },
+    {
+      "id": "S07",
+      "group": "S",
+      "kind": "W",
+      "statement": "Construct actual rooted oriented curvature/metric mark decoder, real representation normalization, and finite smeared joint source algebra (all derivatives and contact marks).",
+      "owner": "CMP119ClassicalCurvatureTenMetricVariationExact; YMClayTerminalMetricSourceHalfCylinder20261204",
+      "route": "shared"
+    },
+    {
+      "id": "R01",
+      "group": "R",
+      "kind": "M",
+      "statement": "Generated effective action decomposition on a single actual history: extract vacuum, gauge-invariant marginal and irrelevant/remainder terms, with exact normalization; never restart from bare Wilson.",
+      "owner": "BalabanCMP119Equation218FactorizedFunctionalDensityExact; native F19 full marked marginal",
+      "route": "shared"
+    },
+    {
+      "id": "R02",
+      "group": "R",
+      "kind": "M",
+      "statement": "Uniform actual regular domain along that history: constrained minimum, Hessian relative perturbation and inverse/locality under generated interactions, including nonflat backgrounds.",
+      "owner": "W45 constraint reaction; BalabanRelativeHessianCoercivity; averaged inverse",
+      "route": "shared"
+    },
+    {
+      "id": "R03",
+      "group": "R",
+      "kind": "M",
+      "statement": "Actual normalized running marginal including all adjoint, constraint, measure, gauge/FP (where used) and representation matching terms, with correct finite log-block units.",
+      "owner": "BalabanYM4SourceNormalizedCouplingRecurrenceExact; native determinant and common mean marginal",
+      "route": "shared"
+    },
+    {
+      "id": "R04",
+      "group": "R",
+      "kind": "M",
+      "statement": "Uniform higher-order and history-dependent marginal remainder sufficient for strictly positive asymptotically free running and tuned finite physical scale.",
+      "owner": "BalabanCompactSimplePositiveBetaFromSharedMarkedShellExact; active beta compilers",
+      "route": "shared"
+    },
+    {
+      "id": "R05",
+      "group": "R",
+      "kind": "M",
+      "statement": "Uniform generated irrelevant interaction norm and strict contraction/reblocking with reserved support and analytic radii, not just single regular chart.",
+      "owner": "NativeWhitenedPolymerSourceAndReblockingRepair; published UV core",
+      "route": "shared"
+    },
+    {
+      "id": "R06",
+      "group": "R",
+      "kind": "M",
+      "statement": "Actual outer compact/white/local exceptional and mixed-boundary activity estimates including regulator, normalized mass, and reinjection; local bad events cannot be discarded from a two-mark correlation.",
+      "owner": "BalabanCMP122Equation1100SharedSlackExact; CMP119/CMP122 R operation; native mesoscopic shell",
+      "route": "shared"
+    },
+    {
+      "id": "R07",
+      "group": "R",
+      "kind": "M",
+      "statement": "Uniform all-order supported renormalized marked source norms (including coincident products/contact derivatives), with actual operator mixing, transport and repeated history.",
+      "owner": "BalabanSharedMarkedAnalyticShellExact; R467; total cumulance",
+      "route": "shared"
+    },
+    {
+      "id": "R08",
+      "group": "R",
+      "kind": "M",
+      "statement": "Control surviving coarse measure and complement contributions, not only conditional fluctuation cumulants; same normalized all-mark reconstruction.",
+      "owner": "YMClayNativeEffectiveRefinementCenteredSourceExact; total covariance/cumulance",
+      "route": "shared"
+    },
+    {
+      "id": "R09",
+      "group": "R",
+      "kind": "M",
+      "statement": "Actual finite-to-physical terminal reference/crossover estimate at fixed positive physical length, including intermediate coupling if using a strong-coupling reference; no assumed overlap.",
+      "owner": "BalabanSZZActiveWindowOverlapNecessaryExact; YMClayNativeGeneratedInteractionPhysicalEndpointCut",
+      "route": "shared"
+    },
+    {
+      "id": "B01",
+      "group": "B",
+      "kind": "M",
+      "statement": "Actual good/regular two-support connected marked decay on the original selected full source, or an equivalent physical transfer/Poincare estimate; include surviving coarse law.",
+      "owner": "R467.literalSelectedCMP116Localization; R320; Perron slab alternative",
+      "route": "shared"
+    },
+    {
+      "id": "B02",
+      "group": "B",
+      "kind": "M",
+      "statement": "Source-specific comparison of the restricted/good law with the actual full marked source, with local/mixed exceptional corrections and physically decaying error. Connecting bad-event estimate already proved only for periodic law.",
+      "owner": "YMClayOriginalWilsonContinuousA2BridgeExact; OriginalSmallLargePhysicalSource; terminal UV moments",
+      "route": "shared"
+    },
+    {
+      "id": "B03",
+      "group": "B",
+      "kind": "M",
+      "statement": "Uniform physical-distance calibration: one m_G>0 and per-test finite amplitudes independent of a,L for all dense centered local tests, or a fixed physical slab contraction q<1.",
+      "owner": "R467.sourceEnvelopeBelowPhysicalClusteringEnvelope; R342/R344; selected Gram defect closure",
+      "route": "shared"
+    },
+    {
+      "id": "B04",
+      "group": "B",
+      "kind": "W",
+      "statement": "All required multi-mark/dense-word extension and physical support separation, including real/imaginary tests, reflection and translations. A single two-plaquette covariance is insufficient.",
+      "owner": "BalabanClayDenseCoreSpectralGapExact; total cumulance; selected complex Gram",
+      "route": "shared"
+    },
+    {
+      "id": "B05",
+      "group": "B",
+      "kind": "W",
+      "statement": "Pass actual source bound to selected continuum on same physical clock with vanishing periodic/finite-cutoff defects; exclude zero-energy complement as well.",
+      "owner": "YMClayE1D1NativeSelectedCovarianceLimitExact; selectedPhysicalTimeGramDefectClosed",
+      "route": "shared"
+    },
+    {
+      "id": "E01",
+      "group": "E",
+      "kind": "M",
+      "statement": "Construct renormalized local smeared fields and fixed physical test transport across cutoffs; specify subtraction/contact terms and operator mixing (shared with C).",
+      "owner": "R427/R437; original metric source; selected cylinder realization",
+      "route": "shared"
+    },
+    {
+      "id": "E02",
+      "group": "E",
+      "kind": "M",
+      "statement": "Uniform distributional second-moment seminorm bounds for each renormalized field (not microscopic beta*s); control short-distance singularities and contact subtractions.",
+      "owner": "R75 nuclear continuity; characteristic modulus; terminal UV moments",
+      "route": "shared"
+    },
+    {
+      "id": "E03",
+      "group": "E",
+      "kind": "M",
+      "statement": "Uniform higher mixed moments and uniform integrability with order/support growth sufficient for actual OS regularity/reconstruction; bounded microscopic moments alone insufficient.",
+      "owner": "BalabanClayT5LpUniformIntegrabilityExact; R109; marked shell",
+      "route": "shared"
+    },
+    {
+      "id": "E04",
+      "group": "E",
+      "kind": "M",
+      "statement": "Actual selected refinement convergence or tight subsequential compactness on a common countable dense family; if using Cauchy route, summable signed normalized marked defects including observable transport.",
+      "owner": "YMClayE1OriginalDyadicRefinementSourceExact; ActualVariableCutoffCylinderFamily.originalWilsonConverges",
+      "route": "shared"
+    },
+    {
+      "id": "E05",
+      "group": "E",
+      "kind": "M",
+      "statement": "Infinite spatial-volume compatibility/limit and temporal trace removal on the same family; selected diagonal allowed, no unnecessary full sequence uniqueness.",
+      "owner": "BalabanInfiniteVolumeContinuumLimits; terminal slab trace-tail proof",
+      "route": "shared"
+    },
+    {
+      "id": "E06",
+      "group": "E",
+      "kind": "W",
+      "statement": "Construct common joint characteristic functional / distributional law from actual selected convergence and nuclear modulus; all mixed moments belong to it.",
+      "owner": "BalabanCharacteristicNuclearContinuityTransportExact; R75",
+      "route": "shared"
+    },
+    {
+      "id": "E07",
+      "group": "E",
+      "kind": "M",
+      "statement": "OS0 distributional regularity and OS growth hypothesis appropriate to cited reconstruction theorem, including coincident-point extensions.",
+      "owner": "YangMillsFinitePhysicalMeasureContinuumOS2Exact; selected marked regularity",
+      "route": "shared"
+    },
+    {
+      "id": "E08",
+      "group": "E",
+      "kind": "M",
+      "statement": "OS1 full interacting Euclidean covariance under continuous translations and rotations, not only hypercubic symmetry; restore anisotropy/contact transformation of tensor fields.",
+      "owner": "YMClaySelectedConvergenceFullActionFiniteModeWeld20261203",
+      "route": "shared"
+    },
+    {
+      "id": "E09",
+      "group": "E",
+      "kind": "W",
+      "statement": "OS2 complex reflection positivity of every actual positive-time finite Gram after selected convergence; same finite original form and test pullback.",
+      "owner": "YMClayE1VariableCutoffCylinderLimitExact; admitted RP",
+      "route": "shared"
+    },
+    {
+      "id": "E10",
+      "group": "E",
+      "kind": "W",
+      "statement": "OS3 permutation/hermiticity and field-index covariance on actual mixed Schwinger functions; symmetric joint source derivatives with renormalized contact convention.",
+      "owner": "same selected joint generating functional; OS receivers",
+      "route": "shared"
+    },
+    {
+      "id": "E11",
+      "group": "E",
+      "kind": "W",
+      "statement": "Pre-gap OS reconstruction: quotient nulls, completion, dense local positive-time domain, strongly continuous contraction semigroup and real self-adjoint generator; no assumed OS4 gap.",
+      "owner": "YangMillsClayCMP119CorePhysicalH5Exact; BalabanOSReconstructionMassGapProduction",
+      "route": "shared"
+    },
+    {
+      "id": "E12",
+      "group": "E",
+      "kind": "W",
+      "statement": "OS4 clustering / vacuum uniqueness after actual same-H gap and Euclidean covariance, and resulting local relativistic Wightman reconstruction with spectrum and locality.",
+      "owner": "existing OS reconstruction and dense-core gap consumers",
+      "route": "shared"
+    },
+    {
+      "id": "C01",
+      "group": "C",
+      "kind": "M",
+      "statement": "Gauge-invariant differential curvature polynomial algebra and covariant derivatives as actual renormalized local quantum fields, with mixing by dimension/symmetry and physical normalization.",
+      "owner": "Goal1CanonicalCSource; R427; finite oriented metric Gram",
+      "route": "shared"
+    },
+    {
+      "id": "C02",
+      "group": "C",
+      "kind": "M",
+      "statement": "Same-history AF short-distance coefficient matching to actual perturbative YM, with uniform error in local correlations and coupling normalization, not merely a positive beta coefficient.",
+      "owner": "R437 C3; common adjoint marginal; compact simple normalization",
+      "route": "shared"
+    },
+    {
+      "id": "C03",
+      "group": "C",
+      "kind": "M",
+      "statement": "Physical OPE coefficients (identity and allowed local operators) on same Schwinger family, including mixing and contact terms.",
+      "owner": "Goal1CanonicalCSource.physicalOPECoefficient",
+      "route": "shared"
+    },
+    {
+      "id": "C04",
+      "group": "C",
+      "kind": "M",
+      "statement": "Physical OPE remainder bound in actual local test/distribution topology, with short-distance power/log control to required order.",
+      "owner": "Goal1CanonicalCSource.physicalOPERemainder; R427 C2",
+      "route": "shared"
+    },
+    {
+      "id": "C05",
+      "group": "C",
+      "kind": "M",
+      "statement": "Renormalized stress insertion from actual metric derivative, improvement/contact/identity mixing and local translation Ward identity; same completed continuum family.",
+      "owner": "Round105/109; R427 C4; ten original metric marks",
+      "route": "shared"
+    },
+    {
+      "id": "C06",
+      "group": "C",
+      "kind": "M",
+      "statement": "Quantum trace/anomaly and gauge Ward/Schwinger-Dyson identities at required physical normalization; bare trace zero and integrated-link force moments do not establish these.",
+      "owner": "existing Ward/OPE source; actual marked metric variations",
+      "route": "shared"
+    },
+    {
+      "id": "C07",
+      "group": "C",
+      "kind": "M",
+      "statement": "Separated interacting curvature lower bound at one fixed physical t with positive normalization c(t), using error < half the explicit free magnetic squared-curvature floor or another genuine same-family lower witness.",
+      "owner": "YMClayTerminalSlabSameHCurvature20261204; BalabanClayLocalNoncollapseExact",
+      "route": "shared"
+    },
+    {
+      "id": "C08",
+      "group": "C",
+      "kind": "W",
+      "statement": "Identify nonzero centered OS state with actual local YM field, not arbitrary composite Gaussian statistic; preserve same-system interacting meaning.",
+      "owner": "YangMillsDirectSourceOSSameSystemH6Exact; R549/R77",
+      "route": "shared"
+    },
+    {
+      "id": "C09",
+      "group": "C",
+      "kind": "W",
+      "statement": "Finite mass threshold from nonzero centered vector and strong continuity of same H, plus positive lower gap; no isolated particle required.",
+      "owner": "terminal separated curvature proof; spectral calculus",
+      "route": "shared"
+    },
+    {
+      "id": "H01",
+      "group": "H",
+      "kind": "W",
+      "statement": "Physical finite slab or marked-time correlation identification with reconstructed semigroup on dense centered local span, no auxiliary Langevin H.",
+      "owner": "terminal Wilson K=MCP_gM; R281; R445",
+      "route": "shared"
+    },
+    {
+      "id": "H02",
+      "group": "H",
+      "kind": "W",
+      "statement": "Real full-spectrum exclusion [0,m) in vacuum complement and actual positive finite gap in fixed physical units; include no extra zero mode, no exact rational eigenmode requirement.",
+      "owner": "BalabanClayDenseCoreSpectralGapExact; selected Gram closure",
+      "route": "shared"
+    },
+    {
+      "id": "H03",
+      "group": "H",
+      "kind": "W",
+      "statement": "Actual per-G continuation through all preceding source estimates and limits; group-dependent constants allowed, same-G source and global form retained.",
+      "owner": "LiteralCompactSimpleDirectSourceContinuation.continueLiteralDirectSource",
+      "route": "shared"
+    },
+    {
+      "id": "H04",
+      "group": "H",
+      "kind": "W",
+      "statement": "Instantiate literal semantics with actual measures, distributional field predicates, Hilbert/Hamiltonian, positive support and gauge predicates; no arbitrary Set labels or reflexive semantic oracle.",
+      "owner": "YangMillsClayLiteralTopDownConstructionExact; SEM.P01-P03",
+      "route": "shared"
+    },
+    {
+      "id": "H05",
+      "group": "H",
+      "kind": "W",
+      "statement": "Migrate literal endpoint from rational-only/total-limit consumers to actual selected real/complex OS system; retain rational envelope bounds only.",
+      "owner": "YangMillsDirectSourceOSRationalContinuumH2Exact; R302; selected E1",
+      "route": "shared"
+    },
+    {
+      "id": "H06",
+      "group": "H",
+      "kind": "W",
+      "statement": "Complete actual three inputs compactSimpleDirectSource, localSameFamily, nontrivialSameSystem (or equivalent faithful real compiler), with literal end-to-end theorem.",
+      "owner": "YangMillsDirectSourceOSLiteralClayMaxCutExact.literalClaySolution",
+      "route": "shared"
+    },
+    {
+      "id": "V01",
+      "group": "V",
+      "kind": "A",
+      "statement": "Audit actual edited modules and their transitive trust cone; remove/justify impossible total limits, arbitrary nonzero division positivity, placeholder analytic/group/semantic authorities, including no circular OS4.",
+      "owner": "RealAnalysisAxioms; BalabanNormalizedCylinderExpectationLimitExact; selected E1",
+      "route": "shared"
+    },
+    {
+      "id": "V02",
+      "group": "V",
+      "kind": "A",
+      "statement": "Reconcile source-only and local reported acceptance commits, native full vector labels and actual imported theorem conditions; run exact pinned Agda toolchain locally in dependency order with checkpointed capped jobs.",
+      "owner": "#1557/#1536/#1444; prior light102 receipt; no CI",
+      "route": "shared"
+    },
+    {
+      "id": "V03",
+      "group": "V",
+      "kind": "A",
+      "statement": "Run actual source regression and all terminal native proofs, negative controls for bad scalar/clock/group/source substitutions, and document remaining standard imported theorem authorities.",
+      "owner": "existing scripts; exact-head trust audit",
+      "route": "shared"
+    },
+    {
+      "id": "V04",
+      "group": "V",
+      "kind": "A",
+      "statement": "Independent mathematical review/publication and Clay governance are distinct from kernel proof completion; keep both flags false until their own requirements are met.",
+      "owner": "ClayPromotionAuthorityGate",
+      "route": "shared"
+    },
+    {
+      "id": "P01",
+      "group": "P",
+      "kind": "M",
+      "statement": "Identify literal CMP98/102/109 averaging Q, nonlinear constraint, gauge/FP/Jacobian/ghost, domains and active histories Ω/Λ/S/B.",
+      "owner": "W0 primary visual crosswalk; CMP109 reopening",
+      "route": "alternative"
+    },
+    {
+      "id": "P02",
+      "group": "P",
+      "kind": "M",
+      "statement": "Identify full selected CMP119/122-II Eq.(1.71) integrated T' and Eq.(2.18) with original all-mark pushforward, or quantified marked error; include boundary R and reinjection.",
+      "owner": "BalabanCMP119Equation171WeightedStepApproximationExact.sourceStepIsEquation171Mass",
+      "route": "alternative"
+    },
+    {
+      "id": "P03",
+      "group": "P",
+      "kind": "M",
+      "statement": "Prove actual selected analytic domain and norm/localization hypotheses of CMP116 and CMP122 UV stability on same active history; not an imported unconditional continuum theorem.",
+      "owner": "R467; BalabanPublishedUVStabilityNonlinearRGCoreExact",
+      "route": "alternative"
+    },
+    {
+      "id": "N01",
+      "group": "N",
+      "kind": "M",
+      "statement": "Prove actual repeated averaged native constrained coordinate scheme covers all sectors with common regulator and generated interactions.",
+      "owner": "native averaged mean transport; W45; collar proof",
+      "route": "alternative"
+    },
+    {
+      "id": "N02",
+      "group": "N",
+      "kind": "M",
+      "statement": "Compute/enclose single common adjoint low-momentum coefficient with remainder; explicit/implicit mean difference at quadratic order already eliminated.",
+      "owner": "native determinant jets; section 7 whole-cut mean transport",
+      "route": "alternative"
+    },
+    {
+      "id": "N03",
+      "group": "N",
+      "kind": "M",
+      "statement": "Close native regular/outer signed activity and generated-action recurrence without relying on unmatched published Q.",
+      "owner": "native whitened polymer and mesoscopic shell",
+      "route": "alternative"
+    },
+    {
+      "id": "Q01",
+      "group": "Q",
+      "kind": "M",
+      "statement": "Actual physical composed slab rectangular within-layer and cross-layer influence majorants (including fixed-boundary marks and direct action terms), not periodic moments.",
+      "owner": "terminal weighted Perron weld; CMP116 boundary-score identity",
+      "route": "alternative"
+    },
+    {
+      "id": "Q02",
+      "group": "Q",
+      "kind": "M",
+      "statement": "Prove uniform rho(A+2D)<1 at b a→tau (or actual stationary Poincare lower bound). Only one alternative required; translation quotient and weighted algebra already exist.",
+      "owner": "P33 weighted row; Gielis edge; physical cube checker",
+      "route": "alternative"
+    }
+  ],
+  "completionFlags": {
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  }
+}

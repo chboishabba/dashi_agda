@@ -1,0 +1,133 @@
+# Terminal Clay YM complete remaining-obligation ledger — 2026-12-04
+
+Audited head #1557 ebcedc9bf68e1180faf33cb2a570d5cb67493729; master 57e509d29202b85cbea10964911bd100fa818d81; #1536 de3fefc9, #1444 269a096d, #1551 732ccb66, #1544 c87b36b2, #1535 0293147b (closed), #1281 b1edbf15 (closed), #1291 643d58ec, #1217 2575966e, #1556 61bb918a. Live heads verified, targeted body/search audit, NOT exhaustive history or full transitive kernel scan. Reopened old 31-item audit, endpoint decomposition/219-field inventory reference, A/B same-H cut, actual literal three-input compiler, H5/H6/R437/R467 and real E1. The old 31 and 219 counts are not missing theorem counts. This ledger is the currently identified route-level finite inventory; not a proof that no further sublemma can arise, nor a claim all alternative routes are required.
+
+Official Jaffe–Witten pp.6–7 visually checked https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf ; nontrivial R4 theory with local curvature/AF/OPE/stress, accepted axioms and positive finite mass for each compact simple G. No extra confinement, isolated particles, arbitrary manifolds, auxiliary stochastic dynamics or stress-charge=H gate. CMI current problem page https://www.claymath.org/millennium/yang-mills-the-maths-gap/ ; Nature Reviews Physics 8 (2026) 86–97 https://doi.org/10.1038/s42254-025-00909-2 and recent conditional one-cube preprint https://hexagonmath.org/2610.00341?version=1 reinforce the distinction between lattice and continuum. No external claim imported as proof.
+
+M = actual mathematical source estimate or construction open; W = existing theorem/finite source/standard authority needs actual source attachment or native realization, not automatically trivial; A = acceptance/semantic audit. IDs are roadmap labels, not existing Agda names. R is the shared proof budget for chosen RG construction; a successful other construction may replace it. B items are the direct marked route, or corresponding spectral alternative. P and N are competing routes, not cumulative. Q is alternative to direct B source. E/C/H remain terminal, and V04 is governance not mathematical obligation.
+
+## Recovered / do not reopen
+
+Actual F19 64+896 normalized full marked transport, finite product Haar permutations and separated half-product algebra; finite RP analytic proof and original K=MCP_gM, Perron/translation quotient/Gielis ground state and dense real gap implication; explicit/implicit native marginal equality at flat reference; all ten original Wilson metric marks, free separated comparator, selected Gram/defect and nuclear modulus consumers; actual periodic all-group uniform microscopic energy/metric moments, normalized microscopic variance, integrated-link force bounds and connecting exceptional event contribution (schedule log beta/L bounded). None supplies regular/coarse physical decay or renormalized distribution moments. #1544 already owns fifth-order exterior restoration/F19 normalization, not historical source identity. #1535 finite reflection owner not an independent new RP architecture. TOE geometry and #1281 are donors, not independent Clay gates.
+
+Concrete corrections: old A2 clamp contradiction is **already repaired** in current YMClayOriginalWilsonContinuousA2BridgeExact: fixed separated thresholds, explicit clampHalfOne. Still attach normalized deficit and actual measurable continuous contour support/completeness. The legacy RealDivisionAlgebra.dividePreservesNonnegative still assumes merely Nonzero denominator, invalid if it includes negative reals; restrict to positive partitions or bypass using admitted normalized source. R302 zero ratio cannot be finite physical energy; rational-only H2/H3/H5/H6 remain not a literal general real spectrum. Avoid total sequence limits and arbitrary Set semantics. Verify previous source-written additions against actual imports/kernel, not the historical machineChecked tag.
+
+## Dependency order
+
+S → (P OR N) and R → {B or Q, E01–E05, C01–C07} → E06–E11 → H01–H02 and C08–C09 → E12/H03–H06 → V01–V03. Feedback: choose physical reference R09 jointly with S05/B03, not after choosing arbitrary beta. Mark renormalization C01/E01 shared, not two independent projects. OS4 follows gap or independent cluster, not assumed for pre-gap reconstruction. V04 external governance separate. No independent requirement to compute every scheme or prove full global TV when signed local control suffices.
+
+## S — Actual group and source (7)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| S01 | M | Actual group/global-form carrier: construct every compact simple G, correct central subgroup quotient (not centre order alone), faithful unitary representation, invariant metric and Casimir normalization. | CompactSimpleQuantitativeCoverage; YMClaySUNConcreteUnitaryTraceBridgeExact |
+| S02 | W | Actual admitted continuous Haar algebra: integration of continuous tests, Fubini, full support, bilateral translations/inversion, finite product and real scalar order. | CompactLieAnalyticPackage.NormalizedHaarTheory; YMClayFiniteProductHaarPermutationExact.AdmittedHaarProduct |
+| S03 | W | All varying-cutoff original positive-link, plaquette, gauge and reflection decoder equalities; attach the admitted Wilson density, including normalized unit and actual positive partition. | YMClaySUNVariablePeriodicProductHaarExact; YMClaySUNVariablePhysicalCutoffFamilyExact |
+| S04 | W | Arbitrary-depth/block-size marked pushforward and inverse transport on actual changing carriers; preserve all spectator dependence, all products, and common denominator. | YMClayNative1024WeightedWilsonReindexExact; YMClaySUNWeightedDisjointPairFibreReparamExact |
+| S05 | M | Select a nonzero physical reference scale and actual beta(a) trajectory, a→0 and L a→∞, with same physical source clock and renormalization conditions. | BalabanYM4SourceNormalizedCouplingRecurrenceExact; physical cube roadmap |
+| S06 | W | Finite complex RP on literal decoded site/link reflections, strict positive-time supports and transported adjoints; attach existing analytic half-square and link feature proof to actual all-word family. | YMClayOriginalWilsonNativeOSPullbackExact; #1535; admitted complex RP proof |
+| S07 | W | Construct actual rooted oriented curvature/metric mark decoder, real representation normalization, and finite smeared joint source algebra (all derivatives and contact marks). | CMP119ClassicalCurvatureTenMetricVariationExact; YMClayTerminalMetricSourceHalfCylinder20261204 |
+
+## R — Shared renormalized source (chosen RG route) (9)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| R01 | M | Generated effective action decomposition on a single actual history: extract vacuum, gauge-invariant marginal and irrelevant/remainder terms, with exact normalization; never restart from bare Wilson. | BalabanCMP119Equation218FactorizedFunctionalDensityExact; native F19 full marked marginal |
+| R02 | M | Uniform actual regular domain along that history: constrained minimum, Hessian relative perturbation and inverse/locality under generated interactions, including nonflat backgrounds. | W45 constraint reaction; BalabanRelativeHessianCoercivity; averaged inverse |
+| R03 | M | Actual normalized running marginal including all adjoint, constraint, measure, gauge/FP (where used) and representation matching terms, with correct finite log-block units. | BalabanYM4SourceNormalizedCouplingRecurrenceExact; native determinant and common mean marginal |
+| R04 | M | Uniform higher-order and history-dependent marginal remainder sufficient for strictly positive asymptotically free running and tuned finite physical scale. | BalabanCompactSimplePositiveBetaFromSharedMarkedShellExact; active beta compilers |
+| R05 | M | Uniform generated irrelevant interaction norm and strict contraction/reblocking with reserved support and analytic radii, not just single regular chart. | NativeWhitenedPolymerSourceAndReblockingRepair; published UV core |
+| R06 | M | Actual outer compact/white/local exceptional and mixed-boundary activity estimates including regulator, normalized mass, and reinjection; local bad events cannot be discarded from a two-mark correlation. | BalabanCMP122Equation1100SharedSlackExact; CMP119/CMP122 R operation; native mesoscopic shell |
+| R07 | M | Uniform all-order supported renormalized marked source norms (including coincident products/contact derivatives), with actual operator mixing, transport and repeated history. | BalabanSharedMarkedAnalyticShellExact; R467; total cumulance |
+| R08 | M | Control surviving coarse measure and complement contributions, not only conditional fluctuation cumulants; same normalized all-mark reconstruction. | YMClayNativeEffectiveRefinementCenteredSourceExact; total covariance/cumulance |
+| R09 | M | Actual finite-to-physical terminal reference/crossover estimate at fixed positive physical length, including intermediate coupling if using a strong-coupling reference; no assumed overlap. | BalabanSZZActiveWindowOverlapNecessaryExact; YMClayNativeGeneratedInteractionPhysicalEndpointCut |
+
+## B — Physical decay / mass-gap source (5)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| B01 | M | Actual good/regular two-support connected marked decay on the original selected full source, or an equivalent physical transfer/Poincare estimate; include surviving coarse law. | R467.literalSelectedCMP116Localization; R320; Perron slab alternative |
+| B02 | M | Source-specific comparison of the restricted/good law with the actual full marked source, with local/mixed exceptional corrections and physically decaying error. Connecting bad-event estimate already proved only for periodic law. | YMClayOriginalWilsonContinuousA2BridgeExact; OriginalSmallLargePhysicalSource; terminal UV moments |
+| B03 | M | Uniform physical-distance calibration: one m_G>0 and per-test finite amplitudes independent of a,L for all dense centered local tests, or a fixed physical slab contraction q<1. | R467.sourceEnvelopeBelowPhysicalClusteringEnvelope; R342/R344; selected Gram defect closure |
+| B04 | W | All required multi-mark/dense-word extension and physical support separation, including real/imaginary tests, reflection and translations. A single two-plaquette covariance is insufficient. | BalabanClayDenseCoreSpectralGapExact; total cumulance; selected complex Gram |
+| B05 | W | Pass actual source bound to selected continuum on same physical clock with vanishing periodic/finite-cutoff defects; exclude zero-energy complement as well. | YMClayE1D1NativeSelectedCovarianceLimitExact; selectedPhysicalTimeGramDefectClosed |
+
+## E — Continuum and OS (12)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| E01 | M | Construct renormalized local smeared fields and fixed physical test transport across cutoffs; specify subtraction/contact terms and operator mixing (shared with C). | R427/R437; original metric source; selected cylinder realization |
+| E02 | M | Uniform distributional second-moment seminorm bounds for each renormalized field (not microscopic beta*s); control short-distance singularities and contact subtractions. | R75 nuclear continuity; characteristic modulus; terminal UV moments |
+| E03 | M | Uniform higher mixed moments and uniform integrability with order/support growth sufficient for actual OS regularity/reconstruction; bounded microscopic moments alone insufficient. | BalabanClayT5LpUniformIntegrabilityExact; R109; marked shell |
+| E04 | M | Actual selected refinement convergence or tight subsequential compactness on a common countable dense family; if using Cauchy route, summable signed normalized marked defects including observable transport. | YMClayE1OriginalDyadicRefinementSourceExact; ActualVariableCutoffCylinderFamily.originalWilsonConverges |
+| E05 | M | Infinite spatial-volume compatibility/limit and temporal trace removal on the same family; selected diagonal allowed, no unnecessary full sequence uniqueness. | BalabanInfiniteVolumeContinuumLimits; terminal slab trace-tail proof |
+| E06 | W | Construct common joint characteristic functional / distributional law from actual selected convergence and nuclear modulus; all mixed moments belong to it. | BalabanCharacteristicNuclearContinuityTransportExact; R75 |
+| E07 | M | OS0 distributional regularity and OS growth hypothesis appropriate to cited reconstruction theorem, including coincident-point extensions. | YangMillsFinitePhysicalMeasureContinuumOS2Exact; selected marked regularity |
+| E08 | M | OS1 full interacting Euclidean covariance under continuous translations and rotations, not only hypercubic symmetry; restore anisotropy/contact transformation of tensor fields. | YMClaySelectedConvergenceFullActionFiniteModeWeld20261203 |
+| E09 | W | OS2 complex reflection positivity of every actual positive-time finite Gram after selected convergence; same finite original form and test pullback. | YMClayE1VariableCutoffCylinderLimitExact; admitted RP |
+| E10 | W | OS3 permutation/hermiticity and field-index covariance on actual mixed Schwinger functions; symmetric joint source derivatives with renormalized contact convention. | same selected joint generating functional; OS receivers |
+| E11 | W | Pre-gap OS reconstruction: quotient nulls, completion, dense local positive-time domain, strongly continuous contraction semigroup and real self-adjoint generator; no assumed OS4 gap. | YangMillsClayCMP119CorePhysicalH5Exact; BalabanOSReconstructionMassGapProduction |
+| E12 | W | OS4 clustering / vacuum uniqueness after actual same-H gap and Euclidean covariance, and resulting local relativistic Wightman reconstruction with spectrum and locality. | existing OS reconstruction and dense-core gap consumers |
+
+## C — Actual local YM, AF/OPE, stress and noncollapse (9)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| C01 | M | Gauge-invariant differential curvature polynomial algebra and covariant derivatives as actual renormalized local quantum fields, with mixing by dimension/symmetry and physical normalization. | Goal1CanonicalCSource; R427; finite oriented metric Gram |
+| C02 | M | Same-history AF short-distance coefficient matching to actual perturbative YM, with uniform error in local correlations and coupling normalization, not merely a positive beta coefficient. | R437 C3; common adjoint marginal; compact simple normalization |
+| C03 | M | Physical OPE coefficients (identity and allowed local operators) on same Schwinger family, including mixing and contact terms. | Goal1CanonicalCSource.physicalOPECoefficient |
+| C04 | M | Physical OPE remainder bound in actual local test/distribution topology, with short-distance power/log control to required order. | Goal1CanonicalCSource.physicalOPERemainder; R427 C2 |
+| C05 | M | Renormalized stress insertion from actual metric derivative, improvement/contact/identity mixing and local translation Ward identity; same completed continuum family. | Round105/109; R427 C4; ten original metric marks |
+| C06 | M | Quantum trace/anomaly and gauge Ward/Schwinger-Dyson identities at required physical normalization; bare trace zero and integrated-link force moments do not establish these. | existing Ward/OPE source; actual marked metric variations |
+| C07 | M | Separated interacting curvature lower bound at one fixed physical t with positive normalization c(t), using error < half the explicit free magnetic squared-curvature floor or another genuine same-family lower witness. | YMClayTerminalSlabSameHCurvature20261204; BalabanClayLocalNoncollapseExact |
+| C08 | W | Identify nonzero centered OS state with actual local YM field, not arbitrary composite Gaussian statistic; preserve same-system interacting meaning. | YangMillsDirectSourceOSSameSystemH6Exact; R549/R77 |
+| C09 | W | Finite mass threshold from nonzero centered vector and strong continuity of same H, plus positive lower gap; no isolated particle required. | terminal separated curvature proof; spectral calculus |
+
+## H — Same Hamiltonian and formal terminal (6)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| H01 | W | Physical finite slab or marked-time correlation identification with reconstructed semigroup on dense centered local span, no auxiliary Langevin H. | terminal Wilson K=MCP_gM; R281; R445 |
+| H02 | W | Real full-spectrum exclusion [0,m) in vacuum complement and actual positive finite gap in fixed physical units; include no extra zero mode, no exact rational eigenmode requirement. | BalabanClayDenseCoreSpectralGapExact; selected Gram closure |
+| H03 | W | Actual per-G continuation through all preceding source estimates and limits; group-dependent constants allowed, same-G source and global form retained. | LiteralCompactSimpleDirectSourceContinuation.continueLiteralDirectSource |
+| H04 | W | Instantiate literal semantics with actual measures, distributional field predicates, Hilbert/Hamiltonian, positive support and gauge predicates; no arbitrary Set labels or reflexive semantic oracle. | YangMillsClayLiteralTopDownConstructionExact; SEM.P01-P03 |
+| H05 | W | Migrate literal endpoint from rational-only/total-limit consumers to actual selected real/complex OS system; retain rational envelope bounds only. | YangMillsDirectSourceOSRationalContinuumH2Exact; R302; selected E1 |
+| H06 | W | Complete actual three inputs compactSimpleDirectSource, localSameFamily, nontrivialSameSystem (or equivalent faithful real compiler), with literal end-to-end theorem. | YangMillsDirectSourceOSLiteralClayMaxCutExact.literalClaySolution |
+
+## V — Proof acceptance (4)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| V01 | A | Audit actual edited modules and their transitive trust cone; remove/justify impossible total limits, arbitrary nonzero division positivity, placeholder analytic/group/semantic authorities, including no circular OS4. | RealAnalysisAxioms; BalabanNormalizedCylinderExpectationLimitExact; selected E1 |
+| V02 | A | Reconcile source-only and local reported acceptance commits, native full vector labels and actual imported theorem conditions; run exact pinned Agda toolchain locally in dependency order with checkpointed capped jobs. | #1557/#1536/#1444; prior light102 receipt; no CI |
+| V03 | A | Run actual source regression and all terminal native proofs, negative controls for bad scalar/clock/group/source substitutions, and document remaining standard imported theorem authorities. | existing scripts; exact-head trust audit |
+| V04 | A | Independent mathematical review/publication and Clay governance are distinct from kernel proof completion; keep both flags false until their own requirements are met. | ClayPromotionAuthorityGate |
+
+## P — Published CMP route (3)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| P01 | M | Identify literal CMP98/102/109 averaging Q, nonlinear constraint, gauge/FP/Jacobian/ghost, domains and active histories Ω/Λ/S/B. | W0 primary visual crosswalk; CMP109 reopening |
+| P02 | M | Identify full selected CMP119/122-II Eq.(1.71) integrated T' and Eq.(2.18) with original all-mark pushforward, or quantified marked error; include boundary R and reinjection. | BalabanCMP119Equation171WeightedStepApproximationExact.sourceStepIsEquation171Mass |
+| P03 | M | Prove actual selected analytic domain and norm/localization hypotheses of CMP116 and CMP122 UV stability on same active history; not an imported unconditional continuum theorem. | R467; BalabanPublishedUVStabilityNonlinearRGCoreExact |
+
+## N — Native RG alternative (3)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| N01 | M | Prove actual repeated averaged native constrained coordinate scheme covers all sectors with common regulator and generated interactions. | native averaged mean transport; W45; collar proof |
+| N02 | M | Compute/enclose single common adjoint low-momentum coefficient with remainder; explicit/implicit mean difference at quadratic order already eliminated. | native determinant jets; section 7 whole-cut mean transport |
+| N03 | M | Close native regular/outer signed activity and generated-action recurrence without relying on unmatched published Q. | native whitened polymer and mesoscopic shell |
+
+## Q — Alternative physical spectral route (2)
+
+| ID | Class | Exact remaining payment | Existing owner / donor |
+|---|---|---|---|
+| Q01 | M | Actual physical composed slab rectangular within-layer and cross-layer influence majorants (including fixed-boundary marks and direct action terms), not periodic moments. | terminal weighted Perron weld; CMP116 boundary-score identity |
+| Q02 | M | Prove uniform rho(A+2D)<1 at b a→tau (or actual stationary Poincare lower bound). Only one alternative required; translation quotient and weighted algebra already exist. | P33 weighted row; Gielis edge; physical cube checker |
+
+## Highest-alpha work order
+
+First pay R01–R08 as one same-source multiscale norm, not nine independent scaffolds: actual selected generated action, retained marks, marginal/irrelevant and exceptional budgets with uniform scale constants. Reverse from B03 and E02/E03/C07 to choose physical normalization and source norms; if using published lane pay P01–P03, otherwise native N01–N03. Next actual R09/B01–B03 or Q01–Q02, together with E01–E05/C01–C07. Only then inhabit existing selected E1/OS and literal H terminal. The highest-alpha unknown is full nonperturbative surviving coarse law and physical renormalized marked estimates; microscopic rare-event/finite gap does not pay them. Every physical estimate must be on the same normalized original family, all relevant sectors and actual per-G scope. No claim of Clay completion.
+
+Accounting: 52 shared route/check/acceptance entries, 8 explicitly alternative route entries, 60 total labels; not 60 logically independent theorems. Both Clay flags false. This tranche implements ledger and source-defect audit, not new physical theorem or kernel run.
