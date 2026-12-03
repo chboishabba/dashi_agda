@@ -575,589 +575,589 @@ module Source
     Pair.multiply gi (nodes x) (nodes y)
     ≡ Pair.multiply gi (nodes y) (nodes x)
   commuteFromSource Y.a Y.a ()
-commuteFromSource Y.a Y.b1 ()
-commuteFromSource Y.a Y.c1 proof =
+  commuteFromSource Y.a Y.b1 ()
+  commuteFromSource Y.a Y.c1 proof =
     R.commuteFromThreeSquares (nodes Y.a) (nodes Y.c1)
       (squareOriginal Y.a) (squareOriginal Y.c1)
       (R.nonedgeProductSquare Y.a Y.c1
         (pairMember Y.a Y.c1 refl) refl)
-commuteFromSource Y.a Y.d1 proof =
+  commuteFromSource Y.a Y.d1 proof =
     R.commuteFromThreeSquares (nodes Y.a) (nodes Y.d1)
       (squareOriginal Y.a) (squareOriginal Y.d1)
       (R.nonedgeProductSquare Y.a Y.d1
         (pairMember Y.a Y.d1 refl) refl)
-commuteFromSource Y.a Y.e1 proof =
+  commuteFromSource Y.a Y.e1 proof =
     R.commuteFromThreeSquares (nodes Y.a) (nodes Y.e1)
       (squareOriginal Y.a) (squareOriginal Y.e1)
       (R.nonedgeProductSquare Y.a Y.e1
         (pairMember Y.a Y.e1 refl) refl)
-commuteFromSource Y.a Y.b2 ()
-commuteFromSource Y.a Y.c2 proof =
+  commuteFromSource Y.a Y.b2 ()
+  commuteFromSource Y.a Y.c2 proof =
     R.commuteFromThreeSquares (nodes Y.a) (nodes Y.c2)
       (squareOriginal Y.a) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.a Y.c2
         (pairMember Y.a Y.c2 refl) refl)
-commuteFromSource Y.a Y.d2 proof =
+  commuteFromSource Y.a Y.d2 proof =
     R.commuteFromThreeSquares (nodes Y.a) (nodes Y.d2)
       (squareOriginal Y.a) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.a Y.d2
         (pairMember Y.a Y.d2 refl) refl)
-commuteFromSource Y.a Y.e2 proof =
+  commuteFromSource Y.a Y.e2 proof =
     R.commuteFromThreeSquares (nodes Y.a) (nodes Y.e2)
       (squareOriginal Y.a) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.a Y.e2
         (pairMember Y.a Y.e2 refl) refl)
-commuteFromSource Y.a Y.b3 ()
-commuteFromSource Y.a Y.c3 proof =
+  commuteFromSource Y.a Y.b3 ()
+  commuteFromSource Y.a Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.a) (nodes Y.c3)
       (squareOriginal Y.a) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.a Y.c3
         (pairMember Y.a Y.c3 refl) refl)
-commuteFromSource Y.a Y.d3 proof =
+  commuteFromSource Y.a Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.a) (nodes Y.d3)
       (squareOriginal Y.a) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.a Y.d3
         (pairMember Y.a Y.d3 refl) refl)
-commuteFromSource Y.b1 Y.a ()
-commuteFromSource Y.b1 Y.b1 ()
-commuteFromSource Y.b1 Y.c1 ()
-commuteFromSource Y.b1 Y.d1 proof =
+  commuteFromSource Y.b1 Y.a ()
+  commuteFromSource Y.b1 Y.b1 ()
+  commuteFromSource Y.b1 Y.c1 ()
+  commuteFromSource Y.b1 Y.d1 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.d1)
       (squareOriginal Y.b1) (squareOriginal Y.d1)
       (R.nonedgeProductSquare Y.b1 Y.d1
         (pairMember Y.b1 Y.d1 refl) refl)
-commuteFromSource Y.b1 Y.e1 proof =
+  commuteFromSource Y.b1 Y.e1 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.e1)
       (squareOriginal Y.b1) (squareOriginal Y.e1)
       (R.nonedgeProductSquare Y.b1 Y.e1
         (pairMember Y.b1 Y.e1 refl) refl)
-commuteFromSource Y.b1 Y.b2 proof =
+  commuteFromSource Y.b1 Y.b2 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.b2)
       (squareOriginal Y.b1) (squareOriginal Y.b2)
       (R.nonedgeProductSquare Y.b1 Y.b2
         (pairMember Y.b1 Y.b2 refl) refl)
-commuteFromSource Y.b1 Y.c2 proof =
+  commuteFromSource Y.b1 Y.c2 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.c2)
       (squareOriginal Y.b1) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.b1 Y.c2
         (pairMember Y.b1 Y.c2 refl) refl)
-commuteFromSource Y.b1 Y.d2 proof =
+  commuteFromSource Y.b1 Y.d2 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.d2)
       (squareOriginal Y.b1) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.b1 Y.d2
         (pairMember Y.b1 Y.d2 refl) refl)
-commuteFromSource Y.b1 Y.e2 proof =
+  commuteFromSource Y.b1 Y.e2 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.e2)
       (squareOriginal Y.b1) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.b1 Y.e2
         (pairMember Y.b1 Y.e2 refl) refl)
-commuteFromSource Y.b1 Y.b3 proof =
+  commuteFromSource Y.b1 Y.b3 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.b3)
       (squareOriginal Y.b1) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.b1 Y.b3
         (pairMember Y.b1 Y.b3 refl) refl)
-commuteFromSource Y.b1 Y.c3 proof =
+  commuteFromSource Y.b1 Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.c3)
       (squareOriginal Y.b1) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.b1 Y.c3
         (pairMember Y.b1 Y.c3 refl) refl)
-commuteFromSource Y.b1 Y.d3 proof =
+  commuteFromSource Y.b1 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.d3)
       (squareOriginal Y.b1) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.b1 Y.d3
         (pairMember Y.b1 Y.d3 refl) refl)
-commuteFromSource Y.c1 Y.a proof =
+  commuteFromSource Y.c1 Y.a proof =
     sym (R.commuteFromThreeSquares (nodes Y.a) (nodes Y.c1)
       (squareOriginal Y.a) (squareOriginal Y.c1)
       (R.nonedgeProductSquare Y.a Y.c1
         (pairMember Y.a Y.c1 refl) refl))
-commuteFromSource Y.c1 Y.b1 ()
-commuteFromSource Y.c1 Y.c1 ()
-commuteFromSource Y.c1 Y.d1 ()
-commuteFromSource Y.c1 Y.e1 proof =
+  commuteFromSource Y.c1 Y.b1 ()
+  commuteFromSource Y.c1 Y.c1 ()
+  commuteFromSource Y.c1 Y.d1 ()
+  commuteFromSource Y.c1 Y.e1 proof =
     R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.e1)
       (squareOriginal Y.c1) (squareOriginal Y.e1)
       (R.nonedgeProductSquare Y.c1 Y.e1
         (pairMember Y.c1 Y.e1 refl) refl)
-commuteFromSource Y.c1 Y.b2 proof =
+  commuteFromSource Y.c1 Y.b2 proof =
     R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.b2)
       (squareOriginal Y.c1) (squareOriginal Y.b2)
       (R.nonedgeProductSquare Y.c1 Y.b2
         (pairMember Y.c1 Y.b2 refl) refl)
-commuteFromSource Y.c1 Y.c2 proof =
+  commuteFromSource Y.c1 Y.c2 proof =
     R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.c2)
       (squareOriginal Y.c1) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.c1 Y.c2
         (pairMember Y.c1 Y.c2 refl) refl)
-commuteFromSource Y.c1 Y.d2 proof =
+  commuteFromSource Y.c1 Y.d2 proof =
     R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.d2)
       (squareOriginal Y.c1) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.c1 Y.d2
         (pairMember Y.c1 Y.d2 refl) refl)
-commuteFromSource Y.c1 Y.e2 proof =
+  commuteFromSource Y.c1 Y.e2 proof =
     R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.e2)
       (squareOriginal Y.c1) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.c1 Y.e2
         (pairMember Y.c1 Y.e2 refl) refl)
-commuteFromSource Y.c1 Y.b3 proof =
+  commuteFromSource Y.c1 Y.b3 proof =
     R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.b3)
       (squareOriginal Y.c1) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.c1 Y.b3
         (pairMember Y.c1 Y.b3 refl) refl)
-commuteFromSource Y.c1 Y.c3 proof =
+  commuteFromSource Y.c1 Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.c3)
       (squareOriginal Y.c1) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.c1 Y.c3
         (pairMember Y.c1 Y.c3 refl) refl)
-commuteFromSource Y.c1 Y.d3 proof =
+  commuteFromSource Y.c1 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.d3)
       (squareOriginal Y.c1) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.c1 Y.d3
         (pairMember Y.c1 Y.d3 refl) refl)
-commuteFromSource Y.d1 Y.a proof =
+  commuteFromSource Y.d1 Y.a proof =
     sym (R.commuteFromThreeSquares (nodes Y.a) (nodes Y.d1)
       (squareOriginal Y.a) (squareOriginal Y.d1)
       (R.nonedgeProductSquare Y.a Y.d1
         (pairMember Y.a Y.d1 refl) refl))
-commuteFromSource Y.d1 Y.b1 proof =
+  commuteFromSource Y.d1 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.d1)
       (squareOriginal Y.b1) (squareOriginal Y.d1)
       (R.nonedgeProductSquare Y.b1 Y.d1
         (pairMember Y.b1 Y.d1 refl) refl))
-commuteFromSource Y.d1 Y.c1 ()
-commuteFromSource Y.d1 Y.d1 ()
-commuteFromSource Y.d1 Y.e1 ()
-commuteFromSource Y.d1 Y.b2 proof =
+  commuteFromSource Y.d1 Y.c1 ()
+  commuteFromSource Y.d1 Y.d1 ()
+  commuteFromSource Y.d1 Y.e1 ()
+  commuteFromSource Y.d1 Y.b2 proof =
     R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.b2)
       (squareOriginal Y.d1) (squareOriginal Y.b2)
       (R.nonedgeProductSquare Y.d1 Y.b2
         (pairMember Y.d1 Y.b2 refl) refl)
-commuteFromSource Y.d1 Y.c2 proof =
+  commuteFromSource Y.d1 Y.c2 proof =
     R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.c2)
       (squareOriginal Y.d1) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.d1 Y.c2
         (pairMember Y.d1 Y.c2 refl) refl)
-commuteFromSource Y.d1 Y.d2 proof =
+  commuteFromSource Y.d1 Y.d2 proof =
     R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.d2)
       (squareOriginal Y.d1) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.d1 Y.d2
         (pairMember Y.d1 Y.d2 refl) refl)
-commuteFromSource Y.d1 Y.e2 proof =
+  commuteFromSource Y.d1 Y.e2 proof =
     R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.e2)
       (squareOriginal Y.d1) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.d1 Y.e2
         (pairMember Y.d1 Y.e2 refl) refl)
-commuteFromSource Y.d1 Y.b3 proof =
+  commuteFromSource Y.d1 Y.b3 proof =
     R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.b3)
       (squareOriginal Y.d1) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.d1 Y.b3
         (pairMember Y.d1 Y.b3 refl) refl)
-commuteFromSource Y.d1 Y.c3 proof =
+  commuteFromSource Y.d1 Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.c3)
       (squareOriginal Y.d1) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.d1 Y.c3
         (pairMember Y.d1 Y.c3 refl) refl)
-commuteFromSource Y.d1 Y.d3 proof =
+  commuteFromSource Y.d1 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.d3)
       (squareOriginal Y.d1) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.d1 Y.d3
         (pairMember Y.d1 Y.d3 refl) refl)
-commuteFromSource Y.e1 Y.a proof =
+  commuteFromSource Y.e1 Y.a proof =
     sym (R.commuteFromThreeSquares (nodes Y.a) (nodes Y.e1)
       (squareOriginal Y.a) (squareOriginal Y.e1)
       (R.nonedgeProductSquare Y.a Y.e1
         (pairMember Y.a Y.e1 refl) refl))
-commuteFromSource Y.e1 Y.b1 proof =
+  commuteFromSource Y.e1 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.e1)
       (squareOriginal Y.b1) (squareOriginal Y.e1)
       (R.nonedgeProductSquare Y.b1 Y.e1
         (pairMember Y.b1 Y.e1 refl) refl))
-commuteFromSource Y.e1 Y.c1 proof =
+  commuteFromSource Y.e1 Y.c1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.e1)
       (squareOriginal Y.c1) (squareOriginal Y.e1)
       (R.nonedgeProductSquare Y.c1 Y.e1
         (pairMember Y.c1 Y.e1 refl) refl))
-commuteFromSource Y.e1 Y.d1 ()
-commuteFromSource Y.e1 Y.e1 ()
-commuteFromSource Y.e1 Y.b2 proof =
+  commuteFromSource Y.e1 Y.d1 ()
+  commuteFromSource Y.e1 Y.e1 ()
+  commuteFromSource Y.e1 Y.b2 proof =
     R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.b2)
       (squareOriginal Y.e1) (squareOriginal Y.b2)
       (R.nonedgeProductSquare Y.e1 Y.b2
         (pairMember Y.e1 Y.b2 refl) refl)
-commuteFromSource Y.e1 Y.c2 proof =
+  commuteFromSource Y.e1 Y.c2 proof =
     R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.c2)
       (squareOriginal Y.e1) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.e1 Y.c2
         (pairMember Y.e1 Y.c2 refl) refl)
-commuteFromSource Y.e1 Y.d2 proof =
+  commuteFromSource Y.e1 Y.d2 proof =
     R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.d2)
       (squareOriginal Y.e1) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.e1 Y.d2
         (pairMember Y.e1 Y.d2 refl) refl)
-commuteFromSource Y.e1 Y.e2 proof =
+  commuteFromSource Y.e1 Y.e2 proof =
     R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.e2)
       (squareOriginal Y.e1) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.e1 Y.e2
         (pairMember Y.e1 Y.e2 refl) refl)
-commuteFromSource Y.e1 Y.b3 proof =
+  commuteFromSource Y.e1 Y.b3 proof =
     R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.b3)
       (squareOriginal Y.e1) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.e1 Y.b3
         (pairMember Y.e1 Y.b3 refl) refl)
-commuteFromSource Y.e1 Y.c3 proof =
+  commuteFromSource Y.e1 Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.c3)
       (squareOriginal Y.e1) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.e1 Y.c3
         (pairMember Y.e1 Y.c3 refl) refl)
-commuteFromSource Y.e1 Y.d3 proof =
+  commuteFromSource Y.e1 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.d3)
       (squareOriginal Y.e1) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.e1 Y.d3
         (pairMember Y.e1 Y.d3 refl) refl)
-commuteFromSource Y.b2 Y.a ()
-commuteFromSource Y.b2 Y.b1 proof =
+  commuteFromSource Y.b2 Y.a ()
+  commuteFromSource Y.b2 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.b2)
       (squareOriginal Y.b1) (squareOriginal Y.b2)
       (R.nonedgeProductSquare Y.b1 Y.b2
         (pairMember Y.b1 Y.b2 refl) refl))
-commuteFromSource Y.b2 Y.c1 proof =
+  commuteFromSource Y.b2 Y.c1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.b2)
       (squareOriginal Y.c1) (squareOriginal Y.b2)
       (R.nonedgeProductSquare Y.c1 Y.b2
         (pairMember Y.c1 Y.b2 refl) refl))
-commuteFromSource Y.b2 Y.d1 proof =
+  commuteFromSource Y.b2 Y.d1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.b2)
       (squareOriginal Y.d1) (squareOriginal Y.b2)
       (R.nonedgeProductSquare Y.d1 Y.b2
         (pairMember Y.d1 Y.b2 refl) refl))
-commuteFromSource Y.b2 Y.e1 proof =
+  commuteFromSource Y.b2 Y.e1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.b2)
       (squareOriginal Y.e1) (squareOriginal Y.b2)
       (R.nonedgeProductSquare Y.e1 Y.b2
         (pairMember Y.e1 Y.b2 refl) refl))
-commuteFromSource Y.b2 Y.b2 ()
-commuteFromSource Y.b2 Y.c2 ()
-commuteFromSource Y.b2 Y.d2 proof =
+  commuteFromSource Y.b2 Y.b2 ()
+  commuteFromSource Y.b2 Y.c2 ()
+  commuteFromSource Y.b2 Y.d2 proof =
     R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.d2)
       (squareOriginal Y.b2) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.b2 Y.d2
         (pairMember Y.b2 Y.d2 refl) refl)
-commuteFromSource Y.b2 Y.e2 proof =
+  commuteFromSource Y.b2 Y.e2 proof =
     R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.e2)
       (squareOriginal Y.b2) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.b2 Y.e2
         (pairMember Y.b2 Y.e2 refl) refl)
-commuteFromSource Y.b2 Y.b3 proof =
+  commuteFromSource Y.b2 Y.b3 proof =
     R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.b3)
       (squareOriginal Y.b2) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.b2 Y.b3
         (pairMember Y.b2 Y.b3 refl) refl)
-commuteFromSource Y.b2 Y.c3 proof =
+  commuteFromSource Y.b2 Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.c3)
       (squareOriginal Y.b2) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.b2 Y.c3
         (pairMember Y.b2 Y.c3 refl) refl)
-commuteFromSource Y.b2 Y.d3 proof =
+  commuteFromSource Y.b2 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.d3)
       (squareOriginal Y.b2) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.b2 Y.d3
         (pairMember Y.b2 Y.d3 refl) refl)
-commuteFromSource Y.c2 Y.a proof =
+  commuteFromSource Y.c2 Y.a proof =
     sym (R.commuteFromThreeSquares (nodes Y.a) (nodes Y.c2)
       (squareOriginal Y.a) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.a Y.c2
         (pairMember Y.a Y.c2 refl) refl))
-commuteFromSource Y.c2 Y.b1 proof =
+  commuteFromSource Y.c2 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.c2)
       (squareOriginal Y.b1) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.b1 Y.c2
         (pairMember Y.b1 Y.c2 refl) refl))
-commuteFromSource Y.c2 Y.c1 proof =
+  commuteFromSource Y.c2 Y.c1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.c2)
       (squareOriginal Y.c1) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.c1 Y.c2
         (pairMember Y.c1 Y.c2 refl) refl))
-commuteFromSource Y.c2 Y.d1 proof =
+  commuteFromSource Y.c2 Y.d1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.c2)
       (squareOriginal Y.d1) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.d1 Y.c2
         (pairMember Y.d1 Y.c2 refl) refl))
-commuteFromSource Y.c2 Y.e1 proof =
+  commuteFromSource Y.c2 Y.e1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.c2)
       (squareOriginal Y.e1) (squareOriginal Y.c2)
       (R.nonedgeProductSquare Y.e1 Y.c2
         (pairMember Y.e1 Y.c2 refl) refl))
-commuteFromSource Y.c2 Y.b2 ()
-commuteFromSource Y.c2 Y.c2 ()
-commuteFromSource Y.c2 Y.d2 ()
-commuteFromSource Y.c2 Y.e2 proof =
+  commuteFromSource Y.c2 Y.b2 ()
+  commuteFromSource Y.c2 Y.c2 ()
+  commuteFromSource Y.c2 Y.d2 ()
+  commuteFromSource Y.c2 Y.e2 proof =
     R.commuteFromThreeSquares (nodes Y.c2) (nodes Y.e2)
       (squareOriginal Y.c2) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.c2 Y.e2
         (pairMember Y.c2 Y.e2 refl) refl)
-commuteFromSource Y.c2 Y.b3 proof =
+  commuteFromSource Y.c2 Y.b3 proof =
     R.commuteFromThreeSquares (nodes Y.c2) (nodes Y.b3)
       (squareOriginal Y.c2) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.c2 Y.b3
         (pairMember Y.c2 Y.b3 refl) refl)
-commuteFromSource Y.c2 Y.c3 proof =
+  commuteFromSource Y.c2 Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.c2) (nodes Y.c3)
       (squareOriginal Y.c2) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.c2 Y.c3
         (pairMember Y.c2 Y.c3 refl) refl)
-commuteFromSource Y.c2 Y.d3 proof =
+  commuteFromSource Y.c2 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.c2) (nodes Y.d3)
       (squareOriginal Y.c2) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.c2 Y.d3
         (pairMember Y.c2 Y.d3 refl) refl)
-commuteFromSource Y.d2 Y.a proof =
+  commuteFromSource Y.d2 Y.a proof =
     sym (R.commuteFromThreeSquares (nodes Y.a) (nodes Y.d2)
       (squareOriginal Y.a) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.a Y.d2
         (pairMember Y.a Y.d2 refl) refl))
-commuteFromSource Y.d2 Y.b1 proof =
+  commuteFromSource Y.d2 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.d2)
       (squareOriginal Y.b1) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.b1 Y.d2
         (pairMember Y.b1 Y.d2 refl) refl))
-commuteFromSource Y.d2 Y.c1 proof =
+  commuteFromSource Y.d2 Y.c1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.d2)
       (squareOriginal Y.c1) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.c1 Y.d2
         (pairMember Y.c1 Y.d2 refl) refl))
-commuteFromSource Y.d2 Y.d1 proof =
+  commuteFromSource Y.d2 Y.d1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.d2)
       (squareOriginal Y.d1) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.d1 Y.d2
         (pairMember Y.d1 Y.d2 refl) refl))
-commuteFromSource Y.d2 Y.e1 proof =
+  commuteFromSource Y.d2 Y.e1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.d2)
       (squareOriginal Y.e1) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.e1 Y.d2
         (pairMember Y.e1 Y.d2 refl) refl))
-commuteFromSource Y.d2 Y.b2 proof =
+  commuteFromSource Y.d2 Y.b2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.d2)
       (squareOriginal Y.b2) (squareOriginal Y.d2)
       (R.nonedgeProductSquare Y.b2 Y.d2
         (pairMember Y.b2 Y.d2 refl) refl))
-commuteFromSource Y.d2 Y.c2 ()
-commuteFromSource Y.d2 Y.d2 ()
-commuteFromSource Y.d2 Y.e2 ()
-commuteFromSource Y.d2 Y.b3 proof =
+  commuteFromSource Y.d2 Y.c2 ()
+  commuteFromSource Y.d2 Y.d2 ()
+  commuteFromSource Y.d2 Y.e2 ()
+  commuteFromSource Y.d2 Y.b3 proof =
     R.commuteFromThreeSquares (nodes Y.d2) (nodes Y.b3)
       (squareOriginal Y.d2) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.d2 Y.b3
         (pairMember Y.d2 Y.b3 refl) refl)
-commuteFromSource Y.d2 Y.c3 proof =
+  commuteFromSource Y.d2 Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.d2) (nodes Y.c3)
       (squareOriginal Y.d2) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.d2 Y.c3
         (pairMember Y.d2 Y.c3 refl) refl)
-commuteFromSource Y.d2 Y.d3 proof =
+  commuteFromSource Y.d2 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.d2) (nodes Y.d3)
       (squareOriginal Y.d2) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.d2 Y.d3
         (pairMember Y.d2 Y.d3 refl) refl)
-commuteFromSource Y.e2 Y.a proof =
+  commuteFromSource Y.e2 Y.a proof =
     sym (R.commuteFromThreeSquares (nodes Y.a) (nodes Y.e2)
       (squareOriginal Y.a) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.a Y.e2
         (pairMember Y.a Y.e2 refl) refl))
-commuteFromSource Y.e2 Y.b1 proof =
+  commuteFromSource Y.e2 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.e2)
       (squareOriginal Y.b1) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.b1 Y.e2
         (pairMember Y.b1 Y.e2 refl) refl))
-commuteFromSource Y.e2 Y.c1 proof =
+  commuteFromSource Y.e2 Y.c1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.e2)
       (squareOriginal Y.c1) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.c1 Y.e2
         (pairMember Y.c1 Y.e2 refl) refl))
-commuteFromSource Y.e2 Y.d1 proof =
+  commuteFromSource Y.e2 Y.d1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.e2)
       (squareOriginal Y.d1) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.d1 Y.e2
         (pairMember Y.d1 Y.e2 refl) refl))
-commuteFromSource Y.e2 Y.e1 proof =
+  commuteFromSource Y.e2 Y.e1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.e2)
       (squareOriginal Y.e1) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.e1 Y.e2
         (pairMember Y.e1 Y.e2 refl) refl))
-commuteFromSource Y.e2 Y.b2 proof =
+  commuteFromSource Y.e2 Y.b2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.e2)
       (squareOriginal Y.b2) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.b2 Y.e2
         (pairMember Y.b2 Y.e2 refl) refl))
-commuteFromSource Y.e2 Y.c2 proof =
+  commuteFromSource Y.e2 Y.c2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c2) (nodes Y.e2)
       (squareOriginal Y.c2) (squareOriginal Y.e2)
       (R.nonedgeProductSquare Y.c2 Y.e2
         (pairMember Y.c2 Y.e2 refl) refl))
-commuteFromSource Y.e2 Y.d2 ()
-commuteFromSource Y.e2 Y.e2 ()
-commuteFromSource Y.e2 Y.b3 proof =
+  commuteFromSource Y.e2 Y.d2 ()
+  commuteFromSource Y.e2 Y.e2 ()
+  commuteFromSource Y.e2 Y.b3 proof =
     R.commuteFromThreeSquares (nodes Y.e2) (nodes Y.b3)
       (squareOriginal Y.e2) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.e2 Y.b3
         (pairMember Y.e2 Y.b3 refl) refl)
-commuteFromSource Y.e2 Y.c3 proof =
+  commuteFromSource Y.e2 Y.c3 proof =
     R.commuteFromThreeSquares (nodes Y.e2) (nodes Y.c3)
       (squareOriginal Y.e2) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.e2 Y.c3
         (pairMember Y.e2 Y.c3 refl) refl)
-commuteFromSource Y.e2 Y.d3 proof =
+  commuteFromSource Y.e2 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.e2) (nodes Y.d3)
       (squareOriginal Y.e2) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.e2 Y.d3
         (pairMember Y.e2 Y.d3 refl) refl)
-commuteFromSource Y.b3 Y.a ()
-commuteFromSource Y.b3 Y.b1 proof =
+  commuteFromSource Y.b3 Y.a ()
+  commuteFromSource Y.b3 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.b3)
       (squareOriginal Y.b1) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.b1 Y.b3
         (pairMember Y.b1 Y.b3 refl) refl))
-commuteFromSource Y.b3 Y.c1 proof =
+  commuteFromSource Y.b3 Y.c1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.b3)
       (squareOriginal Y.c1) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.c1 Y.b3
         (pairMember Y.c1 Y.b3 refl) refl))
-commuteFromSource Y.b3 Y.d1 proof =
+  commuteFromSource Y.b3 Y.d1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.b3)
       (squareOriginal Y.d1) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.d1 Y.b3
         (pairMember Y.d1 Y.b3 refl) refl))
-commuteFromSource Y.b3 Y.e1 proof =
+  commuteFromSource Y.b3 Y.e1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.b3)
       (squareOriginal Y.e1) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.e1 Y.b3
         (pairMember Y.e1 Y.b3 refl) refl))
-commuteFromSource Y.b3 Y.b2 proof =
+  commuteFromSource Y.b3 Y.b2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.b3)
       (squareOriginal Y.b2) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.b2 Y.b3
         (pairMember Y.b2 Y.b3 refl) refl))
-commuteFromSource Y.b3 Y.c2 proof =
+  commuteFromSource Y.b3 Y.c2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c2) (nodes Y.b3)
       (squareOriginal Y.c2) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.c2 Y.b3
         (pairMember Y.c2 Y.b3 refl) refl))
-commuteFromSource Y.b3 Y.d2 proof =
+  commuteFromSource Y.b3 Y.d2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d2) (nodes Y.b3)
       (squareOriginal Y.d2) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.d2 Y.b3
         (pairMember Y.d2 Y.b3 refl) refl))
-commuteFromSource Y.b3 Y.e2 proof =
+  commuteFromSource Y.b3 Y.e2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e2) (nodes Y.b3)
       (squareOriginal Y.e2) (squareOriginal Y.b3)
       (R.nonedgeProductSquare Y.e2 Y.b3
         (pairMember Y.e2 Y.b3 refl) refl))
-commuteFromSource Y.b3 Y.b3 ()
-commuteFromSource Y.b3 Y.c3 ()
-commuteFromSource Y.b3 Y.d3 proof =
+  commuteFromSource Y.b3 Y.b3 ()
+  commuteFromSource Y.b3 Y.c3 ()
+  commuteFromSource Y.b3 Y.d3 proof =
     R.commuteFromThreeSquares (nodes Y.b3) (nodes Y.d3)
       (squareOriginal Y.b3) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.b3 Y.d3
         (pairMember Y.b3 Y.d3 refl) refl)
-commuteFromSource Y.c3 Y.a proof =
+  commuteFromSource Y.c3 Y.a proof =
     sym (R.commuteFromThreeSquares (nodes Y.a) (nodes Y.c3)
       (squareOriginal Y.a) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.a Y.c3
         (pairMember Y.a Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.b1 proof =
+  commuteFromSource Y.c3 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.c3)
       (squareOriginal Y.b1) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.b1 Y.c3
         (pairMember Y.b1 Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.c1 proof =
+  commuteFromSource Y.c3 Y.c1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.c3)
       (squareOriginal Y.c1) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.c1 Y.c3
         (pairMember Y.c1 Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.d1 proof =
+  commuteFromSource Y.c3 Y.d1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.c3)
       (squareOriginal Y.d1) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.d1 Y.c3
         (pairMember Y.d1 Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.e1 proof =
+  commuteFromSource Y.c3 Y.e1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.c3)
       (squareOriginal Y.e1) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.e1 Y.c3
         (pairMember Y.e1 Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.b2 proof =
+  commuteFromSource Y.c3 Y.b2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.c3)
       (squareOriginal Y.b2) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.b2 Y.c3
         (pairMember Y.b2 Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.c2 proof =
+  commuteFromSource Y.c3 Y.c2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c2) (nodes Y.c3)
       (squareOriginal Y.c2) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.c2 Y.c3
         (pairMember Y.c2 Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.d2 proof =
+  commuteFromSource Y.c3 Y.d2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d2) (nodes Y.c3)
       (squareOriginal Y.d2) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.d2 Y.c3
         (pairMember Y.d2 Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.e2 proof =
+  commuteFromSource Y.c3 Y.e2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e2) (nodes Y.c3)
       (squareOriginal Y.e2) (squareOriginal Y.c3)
       (R.nonedgeProductSquare Y.e2 Y.c3
         (pairMember Y.e2 Y.c3 refl) refl))
-commuteFromSource Y.c3 Y.b3 ()
-commuteFromSource Y.c3 Y.c3 ()
-commuteFromSource Y.c3 Y.d3 ()
-commuteFromSource Y.d3 Y.a proof =
+  commuteFromSource Y.c3 Y.b3 ()
+  commuteFromSource Y.c3 Y.c3 ()
+  commuteFromSource Y.c3 Y.d3 ()
+  commuteFromSource Y.d3 Y.a proof =
     sym (R.commuteFromThreeSquares (nodes Y.a) (nodes Y.d3)
       (squareOriginal Y.a) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.a Y.d3
         (pairMember Y.a Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.b1 proof =
+  commuteFromSource Y.d3 Y.b1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b1) (nodes Y.d3)
       (squareOriginal Y.b1) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.b1 Y.d3
         (pairMember Y.b1 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.c1 proof =
+  commuteFromSource Y.d3 Y.c1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c1) (nodes Y.d3)
       (squareOriginal Y.c1) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.c1 Y.d3
         (pairMember Y.c1 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.d1 proof =
+  commuteFromSource Y.d3 Y.d1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d1) (nodes Y.d3)
       (squareOriginal Y.d1) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.d1 Y.d3
         (pairMember Y.d1 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.e1 proof =
+  commuteFromSource Y.d3 Y.e1 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e1) (nodes Y.d3)
       (squareOriginal Y.e1) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.e1 Y.d3
         (pairMember Y.e1 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.b2 proof =
+  commuteFromSource Y.d3 Y.b2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b2) (nodes Y.d3)
       (squareOriginal Y.b2) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.b2 Y.d3
         (pairMember Y.b2 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.c2 proof =
+  commuteFromSource Y.d3 Y.c2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.c2) (nodes Y.d3)
       (squareOriginal Y.c2) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.c2 Y.d3
         (pairMember Y.c2 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.d2 proof =
+  commuteFromSource Y.d3 Y.d2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.d2) (nodes Y.d3)
       (squareOriginal Y.d2) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.d2 Y.d3
         (pairMember Y.d2 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.e2 proof =
+  commuteFromSource Y.d3 Y.e2 proof =
     sym (R.commuteFromThreeSquares (nodes Y.e2) (nodes Y.d3)
       (squareOriginal Y.e2) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.e2 Y.d3
         (pairMember Y.e2 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.b3 proof =
+  commuteFromSource Y.d3 Y.b3 proof =
     sym (R.commuteFromThreeSquares (nodes Y.b3) (nodes Y.d3)
       (squareOriginal Y.b3) (squareOriginal Y.d3)
       (R.nonedgeProductSquare Y.b3 Y.d3
         (pairMember Y.b3 Y.d3 refl) refl))
-commuteFromSource Y.d3 Y.c3 ()
-commuteFromSource Y.d3 Y.d3 ()
+  commuteFromSource Y.d3 Y.c3 ()
+  commuteFromSource Y.d3 Y.d3 ()
 
   braidAdjacent :
     (x y : Y.Node) →
@@ -1167,215 +1167,215 @@ commuteFromSource Y.d3 Y.d3 ()
     ≡ Pair.multiply gi (nodes y)
       (Pair.multiply gi (nodes x) (nodes y))
   braidAdjacent Y.a Y.a ()
-braidAdjacent Y.a Y.b1 proof =
+  braidAdjacent Y.a Y.b1 proof =
     L.edgeBraid Y.a Y.b1
       (pairMember Y.a Y.b1 refl)
       (squareMember Y.a) (squareMember Y.b1) refl
-braidAdjacent Y.a Y.c1 ()
-braidAdjacent Y.a Y.d1 ()
-braidAdjacent Y.a Y.e1 ()
-braidAdjacent Y.a Y.b2 proof =
+  braidAdjacent Y.a Y.c1 ()
+  braidAdjacent Y.a Y.d1 ()
+  braidAdjacent Y.a Y.e1 ()
+  braidAdjacent Y.a Y.b2 proof =
     L.edgeBraid Y.a Y.b2
       (pairMember Y.a Y.b2 refl)
       (squareMember Y.a) (squareMember Y.b2) refl
-braidAdjacent Y.a Y.c2 ()
-braidAdjacent Y.a Y.d2 ()
-braidAdjacent Y.a Y.e2 ()
-braidAdjacent Y.a Y.b3 proof =
+  braidAdjacent Y.a Y.c2 ()
+  braidAdjacent Y.a Y.d2 ()
+  braidAdjacent Y.a Y.e2 ()
+  braidAdjacent Y.a Y.b3 proof =
     L.edgeBraid Y.a Y.b3
       (pairMember Y.a Y.b3 refl)
       (squareMember Y.a) (squareMember Y.b3) refl
-braidAdjacent Y.a Y.c3 ()
-braidAdjacent Y.a Y.d3 ()
-braidAdjacent Y.b1 Y.a proof =
+  braidAdjacent Y.a Y.c3 ()
+  braidAdjacent Y.a Y.d3 ()
+  braidAdjacent Y.b1 Y.a proof =
     sym (L.edgeBraid Y.a Y.b1
       (pairMember Y.a Y.b1 refl)
       (squareMember Y.a) (squareMember Y.b1) refl)
-braidAdjacent Y.b1 Y.b1 ()
-braidAdjacent Y.b1 Y.c1 proof =
+  braidAdjacent Y.b1 Y.b1 ()
+  braidAdjacent Y.b1 Y.c1 proof =
     L.edgeBraid Y.b1 Y.c1
       (pairMember Y.b1 Y.c1 refl)
       (squareMember Y.b1) (squareMember Y.c1) refl
-braidAdjacent Y.b1 Y.d1 ()
-braidAdjacent Y.b1 Y.e1 ()
-braidAdjacent Y.b1 Y.b2 ()
-braidAdjacent Y.b1 Y.c2 ()
-braidAdjacent Y.b1 Y.d2 ()
-braidAdjacent Y.b1 Y.e2 ()
-braidAdjacent Y.b1 Y.b3 ()
-braidAdjacent Y.b1 Y.c3 ()
-braidAdjacent Y.b1 Y.d3 ()
-braidAdjacent Y.c1 Y.a ()
-braidAdjacent Y.c1 Y.b1 proof =
+  braidAdjacent Y.b1 Y.d1 ()
+  braidAdjacent Y.b1 Y.e1 ()
+  braidAdjacent Y.b1 Y.b2 ()
+  braidAdjacent Y.b1 Y.c2 ()
+  braidAdjacent Y.b1 Y.d2 ()
+  braidAdjacent Y.b1 Y.e2 ()
+  braidAdjacent Y.b1 Y.b3 ()
+  braidAdjacent Y.b1 Y.c3 ()
+  braidAdjacent Y.b1 Y.d3 ()
+  braidAdjacent Y.c1 Y.a ()
+  braidAdjacent Y.c1 Y.b1 proof =
     sym (L.edgeBraid Y.b1 Y.c1
       (pairMember Y.b1 Y.c1 refl)
       (squareMember Y.b1) (squareMember Y.c1) refl)
-braidAdjacent Y.c1 Y.c1 ()
-braidAdjacent Y.c1 Y.d1 proof =
+  braidAdjacent Y.c1 Y.c1 ()
+  braidAdjacent Y.c1 Y.d1 proof =
     L.edgeBraid Y.c1 Y.d1
       (pairMember Y.c1 Y.d1 refl)
       (squareMember Y.c1) (squareMember Y.d1) refl
-braidAdjacent Y.c1 Y.e1 ()
-braidAdjacent Y.c1 Y.b2 ()
-braidAdjacent Y.c1 Y.c2 ()
-braidAdjacent Y.c1 Y.d2 ()
-braidAdjacent Y.c1 Y.e2 ()
-braidAdjacent Y.c1 Y.b3 ()
-braidAdjacent Y.c1 Y.c3 ()
-braidAdjacent Y.c1 Y.d3 ()
-braidAdjacent Y.d1 Y.a ()
-braidAdjacent Y.d1 Y.b1 ()
-braidAdjacent Y.d1 Y.c1 proof =
+  braidAdjacent Y.c1 Y.e1 ()
+  braidAdjacent Y.c1 Y.b2 ()
+  braidAdjacent Y.c1 Y.c2 ()
+  braidAdjacent Y.c1 Y.d2 ()
+  braidAdjacent Y.c1 Y.e2 ()
+  braidAdjacent Y.c1 Y.b3 ()
+  braidAdjacent Y.c1 Y.c3 ()
+  braidAdjacent Y.c1 Y.d3 ()
+  braidAdjacent Y.d1 Y.a ()
+  braidAdjacent Y.d1 Y.b1 ()
+  braidAdjacent Y.d1 Y.c1 proof =
     sym (L.edgeBraid Y.c1 Y.d1
       (pairMember Y.c1 Y.d1 refl)
       (squareMember Y.c1) (squareMember Y.d1) refl)
-braidAdjacent Y.d1 Y.d1 ()
-braidAdjacent Y.d1 Y.e1 proof =
+  braidAdjacent Y.d1 Y.d1 ()
+  braidAdjacent Y.d1 Y.e1 proof =
     L.edgeBraid Y.d1 Y.e1
       (pairMember Y.d1 Y.e1 refl)
       (squareMember Y.d1) (squareMember Y.e1) refl
-braidAdjacent Y.d1 Y.b2 ()
-braidAdjacent Y.d1 Y.c2 ()
-braidAdjacent Y.d1 Y.d2 ()
-braidAdjacent Y.d1 Y.e2 ()
-braidAdjacent Y.d1 Y.b3 ()
-braidAdjacent Y.d1 Y.c3 ()
-braidAdjacent Y.d1 Y.d3 ()
-braidAdjacent Y.e1 Y.a ()
-braidAdjacent Y.e1 Y.b1 ()
-braidAdjacent Y.e1 Y.c1 ()
-braidAdjacent Y.e1 Y.d1 proof =
+  braidAdjacent Y.d1 Y.b2 ()
+  braidAdjacent Y.d1 Y.c2 ()
+  braidAdjacent Y.d1 Y.d2 ()
+  braidAdjacent Y.d1 Y.e2 ()
+  braidAdjacent Y.d1 Y.b3 ()
+  braidAdjacent Y.d1 Y.c3 ()
+  braidAdjacent Y.d1 Y.d3 ()
+  braidAdjacent Y.e1 Y.a ()
+  braidAdjacent Y.e1 Y.b1 ()
+  braidAdjacent Y.e1 Y.c1 ()
+  braidAdjacent Y.e1 Y.d1 proof =
     sym (L.edgeBraid Y.d1 Y.e1
       (pairMember Y.d1 Y.e1 refl)
       (squareMember Y.d1) (squareMember Y.e1) refl)
-braidAdjacent Y.e1 Y.e1 ()
-braidAdjacent Y.e1 Y.b2 ()
-braidAdjacent Y.e1 Y.c2 ()
-braidAdjacent Y.e1 Y.d2 ()
-braidAdjacent Y.e1 Y.e2 ()
-braidAdjacent Y.e1 Y.b3 ()
-braidAdjacent Y.e1 Y.c3 ()
-braidAdjacent Y.e1 Y.d3 ()
-braidAdjacent Y.b2 Y.a proof =
+  braidAdjacent Y.e1 Y.e1 ()
+  braidAdjacent Y.e1 Y.b2 ()
+  braidAdjacent Y.e1 Y.c2 ()
+  braidAdjacent Y.e1 Y.d2 ()
+  braidAdjacent Y.e1 Y.e2 ()
+  braidAdjacent Y.e1 Y.b3 ()
+  braidAdjacent Y.e1 Y.c3 ()
+  braidAdjacent Y.e1 Y.d3 ()
+  braidAdjacent Y.b2 Y.a proof =
     sym (L.edgeBraid Y.a Y.b2
       (pairMember Y.a Y.b2 refl)
       (squareMember Y.a) (squareMember Y.b2) refl)
-braidAdjacent Y.b2 Y.b1 ()
-braidAdjacent Y.b2 Y.c1 ()
-braidAdjacent Y.b2 Y.d1 ()
-braidAdjacent Y.b2 Y.e1 ()
-braidAdjacent Y.b2 Y.b2 ()
-braidAdjacent Y.b2 Y.c2 proof =
+  braidAdjacent Y.b2 Y.b1 ()
+  braidAdjacent Y.b2 Y.c1 ()
+  braidAdjacent Y.b2 Y.d1 ()
+  braidAdjacent Y.b2 Y.e1 ()
+  braidAdjacent Y.b2 Y.b2 ()
+  braidAdjacent Y.b2 Y.c2 proof =
     L.edgeBraid Y.b2 Y.c2
       (pairMember Y.b2 Y.c2 refl)
       (squareMember Y.b2) (squareMember Y.c2) refl
-braidAdjacent Y.b2 Y.d2 ()
-braidAdjacent Y.b2 Y.e2 ()
-braidAdjacent Y.b2 Y.b3 ()
-braidAdjacent Y.b2 Y.c3 ()
-braidAdjacent Y.b2 Y.d3 ()
-braidAdjacent Y.c2 Y.a ()
-braidAdjacent Y.c2 Y.b1 ()
-braidAdjacent Y.c2 Y.c1 ()
-braidAdjacent Y.c2 Y.d1 ()
-braidAdjacent Y.c2 Y.e1 ()
-braidAdjacent Y.c2 Y.b2 proof =
+  braidAdjacent Y.b2 Y.d2 ()
+  braidAdjacent Y.b2 Y.e2 ()
+  braidAdjacent Y.b2 Y.b3 ()
+  braidAdjacent Y.b2 Y.c3 ()
+  braidAdjacent Y.b2 Y.d3 ()
+  braidAdjacent Y.c2 Y.a ()
+  braidAdjacent Y.c2 Y.b1 ()
+  braidAdjacent Y.c2 Y.c1 ()
+  braidAdjacent Y.c2 Y.d1 ()
+  braidAdjacent Y.c2 Y.e1 ()
+  braidAdjacent Y.c2 Y.b2 proof =
     sym (L.edgeBraid Y.b2 Y.c2
       (pairMember Y.b2 Y.c2 refl)
       (squareMember Y.b2) (squareMember Y.c2) refl)
-braidAdjacent Y.c2 Y.c2 ()
-braidAdjacent Y.c2 Y.d2 proof =
+  braidAdjacent Y.c2 Y.c2 ()
+  braidAdjacent Y.c2 Y.d2 proof =
     L.edgeBraid Y.c2 Y.d2
       (pairMember Y.c2 Y.d2 refl)
       (squareMember Y.c2) (squareMember Y.d2) refl
-braidAdjacent Y.c2 Y.e2 ()
-braidAdjacent Y.c2 Y.b3 ()
-braidAdjacent Y.c2 Y.c3 ()
-braidAdjacent Y.c2 Y.d3 ()
-braidAdjacent Y.d2 Y.a ()
-braidAdjacent Y.d2 Y.b1 ()
-braidAdjacent Y.d2 Y.c1 ()
-braidAdjacent Y.d2 Y.d1 ()
-braidAdjacent Y.d2 Y.e1 ()
-braidAdjacent Y.d2 Y.b2 ()
-braidAdjacent Y.d2 Y.c2 proof =
+  braidAdjacent Y.c2 Y.e2 ()
+  braidAdjacent Y.c2 Y.b3 ()
+  braidAdjacent Y.c2 Y.c3 ()
+  braidAdjacent Y.c2 Y.d3 ()
+  braidAdjacent Y.d2 Y.a ()
+  braidAdjacent Y.d2 Y.b1 ()
+  braidAdjacent Y.d2 Y.c1 ()
+  braidAdjacent Y.d2 Y.d1 ()
+  braidAdjacent Y.d2 Y.e1 ()
+  braidAdjacent Y.d2 Y.b2 ()
+  braidAdjacent Y.d2 Y.c2 proof =
     sym (L.edgeBraid Y.c2 Y.d2
       (pairMember Y.c2 Y.d2 refl)
       (squareMember Y.c2) (squareMember Y.d2) refl)
-braidAdjacent Y.d2 Y.d2 ()
-braidAdjacent Y.d2 Y.e2 proof =
+  braidAdjacent Y.d2 Y.d2 ()
+  braidAdjacent Y.d2 Y.e2 proof =
     L.edgeBraid Y.d2 Y.e2
       (pairMember Y.d2 Y.e2 refl)
       (squareMember Y.d2) (squareMember Y.e2) refl
-braidAdjacent Y.d2 Y.b3 ()
-braidAdjacent Y.d2 Y.c3 ()
-braidAdjacent Y.d2 Y.d3 ()
-braidAdjacent Y.e2 Y.a ()
-braidAdjacent Y.e2 Y.b1 ()
-braidAdjacent Y.e2 Y.c1 ()
-braidAdjacent Y.e2 Y.d1 ()
-braidAdjacent Y.e2 Y.e1 ()
-braidAdjacent Y.e2 Y.b2 ()
-braidAdjacent Y.e2 Y.c2 ()
-braidAdjacent Y.e2 Y.d2 proof =
+  braidAdjacent Y.d2 Y.b3 ()
+  braidAdjacent Y.d2 Y.c3 ()
+  braidAdjacent Y.d2 Y.d3 ()
+  braidAdjacent Y.e2 Y.a ()
+  braidAdjacent Y.e2 Y.b1 ()
+  braidAdjacent Y.e2 Y.c1 ()
+  braidAdjacent Y.e2 Y.d1 ()
+  braidAdjacent Y.e2 Y.e1 ()
+  braidAdjacent Y.e2 Y.b2 ()
+  braidAdjacent Y.e2 Y.c2 ()
+  braidAdjacent Y.e2 Y.d2 proof =
     sym (L.edgeBraid Y.d2 Y.e2
       (pairMember Y.d2 Y.e2 refl)
       (squareMember Y.d2) (squareMember Y.e2) refl)
-braidAdjacent Y.e2 Y.e2 ()
-braidAdjacent Y.e2 Y.b3 ()
-braidAdjacent Y.e2 Y.c3 ()
-braidAdjacent Y.e2 Y.d3 ()
-braidAdjacent Y.b3 Y.a proof =
+  braidAdjacent Y.e2 Y.e2 ()
+  braidAdjacent Y.e2 Y.b3 ()
+  braidAdjacent Y.e2 Y.c3 ()
+  braidAdjacent Y.e2 Y.d3 ()
+  braidAdjacent Y.b3 Y.a proof =
     sym (L.edgeBraid Y.a Y.b3
       (pairMember Y.a Y.b3 refl)
       (squareMember Y.a) (squareMember Y.b3) refl)
-braidAdjacent Y.b3 Y.b1 ()
-braidAdjacent Y.b3 Y.c1 ()
-braidAdjacent Y.b3 Y.d1 ()
-braidAdjacent Y.b3 Y.e1 ()
-braidAdjacent Y.b3 Y.b2 ()
-braidAdjacent Y.b3 Y.c2 ()
-braidAdjacent Y.b3 Y.d2 ()
-braidAdjacent Y.b3 Y.e2 ()
-braidAdjacent Y.b3 Y.b3 ()
-braidAdjacent Y.b3 Y.c3 proof =
+  braidAdjacent Y.b3 Y.b1 ()
+  braidAdjacent Y.b3 Y.c1 ()
+  braidAdjacent Y.b3 Y.d1 ()
+  braidAdjacent Y.b3 Y.e1 ()
+  braidAdjacent Y.b3 Y.b2 ()
+  braidAdjacent Y.b3 Y.c2 ()
+  braidAdjacent Y.b3 Y.d2 ()
+  braidAdjacent Y.b3 Y.e2 ()
+  braidAdjacent Y.b3 Y.b3 ()
+  braidAdjacent Y.b3 Y.c3 proof =
     L.edgeBraid Y.b3 Y.c3
       (pairMember Y.b3 Y.c3 refl)
       (squareMember Y.b3) (squareMember Y.c3) refl
-braidAdjacent Y.b3 Y.d3 ()
-braidAdjacent Y.c3 Y.a ()
-braidAdjacent Y.c3 Y.b1 ()
-braidAdjacent Y.c3 Y.c1 ()
-braidAdjacent Y.c3 Y.d1 ()
-braidAdjacent Y.c3 Y.e1 ()
-braidAdjacent Y.c3 Y.b2 ()
-braidAdjacent Y.c3 Y.c2 ()
-braidAdjacent Y.c3 Y.d2 ()
-braidAdjacent Y.c3 Y.e2 ()
-braidAdjacent Y.c3 Y.b3 proof =
+  braidAdjacent Y.b3 Y.d3 ()
+  braidAdjacent Y.c3 Y.a ()
+  braidAdjacent Y.c3 Y.b1 ()
+  braidAdjacent Y.c3 Y.c1 ()
+  braidAdjacent Y.c3 Y.d1 ()
+  braidAdjacent Y.c3 Y.e1 ()
+  braidAdjacent Y.c3 Y.b2 ()
+  braidAdjacent Y.c3 Y.c2 ()
+  braidAdjacent Y.c3 Y.d2 ()
+  braidAdjacent Y.c3 Y.e2 ()
+  braidAdjacent Y.c3 Y.b3 proof =
     sym (L.edgeBraid Y.b3 Y.c3
       (pairMember Y.b3 Y.c3 refl)
       (squareMember Y.b3) (squareMember Y.c3) refl)
-braidAdjacent Y.c3 Y.c3 ()
-braidAdjacent Y.c3 Y.d3 proof =
+  braidAdjacent Y.c3 Y.c3 ()
+  braidAdjacent Y.c3 Y.d3 proof =
     L.edgeBraid Y.c3 Y.d3
       (pairMember Y.c3 Y.d3 refl)
       (squareMember Y.c3) (squareMember Y.d3) refl
-braidAdjacent Y.d3 Y.a ()
-braidAdjacent Y.d3 Y.b1 ()
-braidAdjacent Y.d3 Y.c1 ()
-braidAdjacent Y.d3 Y.d1 ()
-braidAdjacent Y.d3 Y.e1 ()
-braidAdjacent Y.d3 Y.b2 ()
-braidAdjacent Y.d3 Y.c2 ()
-braidAdjacent Y.d3 Y.d2 ()
-braidAdjacent Y.d3 Y.e2 ()
-braidAdjacent Y.d3 Y.b3 ()
-braidAdjacent Y.d3 Y.c3 proof =
+  braidAdjacent Y.d3 Y.a ()
+  braidAdjacent Y.d3 Y.b1 ()
+  braidAdjacent Y.d3 Y.c1 ()
+  braidAdjacent Y.d3 Y.d1 ()
+  braidAdjacent Y.d3 Y.e1 ()
+  braidAdjacent Y.d3 Y.b2 ()
+  braidAdjacent Y.d3 Y.c2 ()
+  braidAdjacent Y.d3 Y.d2 ()
+  braidAdjacent Y.d3 Y.e2 ()
+  braidAdjacent Y.d3 Y.b3 ()
+  braidAdjacent Y.d3 Y.c3 proof =
     sym (L.edgeBraid Y.c3 Y.d3
       (pairMember Y.c3 Y.d3 refl)
       (squareMember Y.c3) (squareMember Y.d3) refl)
-braidAdjacent Y.d3 Y.d3 ()
+  braidAdjacent Y.d3 Y.d3 ()
 
   braidFromSource :
     (x y z : Y.Node) →
