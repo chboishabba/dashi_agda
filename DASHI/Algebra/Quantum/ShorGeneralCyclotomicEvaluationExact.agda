@@ -10,15 +10,19 @@ open import Data.Maybe.Base using (just; nothing)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Base as Rat
 import Data.Rational.Properties as RP
-open import Data.Rational.Tactic.RingSolver using (solve-∀)
+open import Data.Rational.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; :-_; con; _:=_)
 open import Relation.Nullary using (yes; no)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisionProofExact
 
 infixl 6 _⊕_
 infixl 7 _⊗_
+_⊕_ : ℚ → ℚ → ℚ
 _⊕_ = Rat._+_
+_⊗_ : ℚ → ℚ → ℚ
 _⊗_ = Rat._*_
+negR : ℚ → ℚ
 negR = Rat.-_
 
 pow : ℚ → Nat → ℚ
@@ -67,7 +71,7 @@ padsEqual as bs with ≤-total (length as) (length bs)
 
 zipRing : ∀ a b t u v → ((a ⊕ b) ⊗ t) ⊕ (u ⊕ v) ≡
   (a ⊗ t ⊕ u) ⊕ (b ⊗ t ⊕ v)
-zipRing a b t u v = solve-∀
+zipRing a b t u v = solve 5 (λ a b t u v → ((a :+ b) :* t) :+ (u :+ v) := (a :* t :+ u) :+ (b :* t :+ v)) refl a b t u v
 
 evalZip : ∀ x as bs → length as ≡ length bs →
   eval x (zipAdd as bs) ≡ eval x as ⊕ eval x bs
@@ -92,7 +96,7 @@ evalAdd x as bs =
       (cong₂ _⊕_ (evalPad x _ as) (evalPad x _ bs)))
 
 scaleRing : ∀ a b t u → ((a ⊗ b) ⊗ t) ⊕ (a ⊗ u) ≡ a ⊗ (b ⊗ t ⊕ u)
-scaleRing a b t u = solve-∀
+scaleRing a b t u = solve 4 (λ a b t u → ((a :* b) :* t) :+ (a :* u) := a :* (b :* t :+ u)) refl a b t u
 
 evalScale : ∀ x a as → eval x (scale a as) ≡ a ⊗ eval x as
 evalScale x a [] = sym (RP.*-zeroʳ a)
@@ -107,7 +111,7 @@ evalZeros x (suc k) = trans (cong₂ _⊕_ (RP.*-zeroˡ _) (evalZeros x k))
   (RP.+-identityˡ 0ℚ)
 
 shiftRing : ∀ a t u v → (a ⊗ (t ⊗ v)) ⊕ (u ⊗ v) ≡ (a ⊗ t ⊕ u) ⊗ v
-shiftRing a t u v = solve-∀
+shiftRing a t u v = solve 4 (λ a t u v → a :* (t :* v) :+ (u :* v) := (a :* t :+ u) :* v) refl a t u v
 
 evalShift : ∀ x as k → eval x (shift as k) ≡ eval x as ⊗ pow x k
 evalShift x [] k = trans (evalZeros x k) (sym (RP.*-zeroˡ (pow x k)))
@@ -118,7 +122,7 @@ evalShift x (a ∷ as) k =
     (shiftRing a (pow x (length as)) (eval x as) (pow x k))
 
 mulRing : ∀ a b t u → (a ⊗ b) ⊗ t ⊕ u ⊗ b ≡ (a ⊗ t ⊕ u) ⊗ b
-mulRing a b t u = solve-∀
+mulRing a b t u = solve 4 (λ a b t u → ((a :* b) :* t) :+ (u :* b) := (a :* t :+ u) :* b) refl a b t u
 
 evalMul : ∀ x as bs → eval x (mul as bs) ≡ eval x as ⊗ eval x bs
 evalMul x [] bs = sym (RP.*-zeroˡ (eval x bs))
@@ -134,7 +138,7 @@ evalMul x (a ∷ as) bs =
 -- actual lists; the equality is not asserted by a Boolean certificate.
 stepRing : ∀ p q r a t →
   p ⊗ (q ⊕ a ⊗ t) ⊕ (r ⊕ negR 1ℚ ⊗ ((a ⊗ p) ⊗ t)) ≡ p ⊗ q ⊕ r
-stepRing p q r a t = solve-∀
+stepRing p q r a t = solve 5 (λ p q r a t → p :* (q :+ a :* t) :+ (r :+ con (negR 1ℚ) :* ((a :* p) :* t)) := p :* q :+ r) refl p q r a t
 
 evalTerm : ∀ x a k → eval x (shift (a ∷ []) k) ≡ a ⊗ pow x k
 evalTerm x a k = trans (evalShift x (a ∷ []) k)
