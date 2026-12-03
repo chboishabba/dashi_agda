@@ -132,10 +132,6 @@ canonicalGramScalarConvergence
         trans
           (multiplyConstantLimit laws coefficient sequence)
           (cong (λ value → coefficient *ℝ value) converges)
-  ; limit =
-      Seq.limit sequenceLimit
-  ; sequenceConvergesToLimit =
-      λ sequence → refl
   }
 
 cylinderAndGramShareConvergence :
