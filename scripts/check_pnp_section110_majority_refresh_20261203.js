@@ -84,7 +84,7 @@ function campaign(enumerator){
  }
  // Explicit final-check counterexample: {00,01,10} has majority 00;
  // {01,10,11} etc. use three-bit one-hot complement: majority 000 is absent.
- let v=[1,2,4],z=run(v,4,0,new Map(),S); // N=4 input word 0000
+ let v=[1,2,4],z=run(v,4,0,new Map([[v.join(','),{sample:v,word:0}]]),S); // N=4 input word 0000
  ck(!z.accept&&z.changes===0,"final consistency cannot be skipped");S.finalReject++;
  return S
 }
