@@ -185,3 +185,98 @@ sumMonotone (x ∷ xs) (y ∷ ys) (p , ps) =
 
 -- Actual real-valued synaptic/voltage radius recurrence and outward
 -- floating-point instantiation must be supplied by the source model.
+
+
+-- Paid-event local reopening: the affine current-based neuron can be
+-- reconstructed without rerunning the full graph. The tick word carries
+-- the actual center incidence, signed local incidence residual, identical
+-- sensory drive and already paid keep/reset bit. No threshold is decided
+-- here; the preceding margin theorem is the source of the common word.
+module PaidCurrentResidual (A : Set)
+  (zeroA : A) (plus : A → A → A)
+  (assoc : ∀ x y z → plus (plus x y) z ≡ plus x (plus y z))
+  (comm : ∀ x y → plus x y ≡ plus y x)
+  (zeroPlus : plus zeroA zeroA ≡ zeroA)
+  (a b k : A → A)
+  (aLinear : ∀ x y → a (plus x y) ≡ plus (a x) (a y))
+  (bLinear : ∀ x y → b (plus x y) ≡ plus (b x) (b y))
+  (kLinear : ∀ x y → k (plus x y) ≡ plus (k x) (k y)) where
+
+  exchange : ∀ x y z → plus (plus x y) z ≡ plus (plus x z) y
+  exchange x y z = trans (assoc x y z)
+    (trans (cong (plus x) (comm y z)) (sym (assoc x z y)))
+
+  interchange : ∀ x y z w →
+    plus (plus x y) (plus z w) ≡ plus (plus x z) (plus y w)
+  interchange x y z w =
+    trans (sym (assoc (plus x y) z w))
+      (trans (cong (λ q → plus q w) (exchange x y z))
+        (assoc (plus x z) y w))
+
+  record Local : Set where
+    constructor local
+    field v g : A
+
+  record Tick : Set where
+    constructor tick
+    field incidence defect drive : A
+          keep : Bool
+
+  combine : Local → Local → Local
+  combine (local v g) (local dv dg) = local (plus v dv) (plus g dg)
+
+  mask : Bool → A → A
+  mask false x = zeroA
+  mask true x = x
+
+  maskLinear : ∀ keep x y →
+    mask keep (plus x y) ≡ plus (mask keep x) (mask keep y)
+  maskLinear false x y = sym zeroPlus
+  maskLinear true x y = refl
+
+  centerStep : Local → Tick → Local
+  centerStep (local v g) (tick i d u p) =
+    local (mask p (plus (plus (a v) (k (plus g i))) u))
+      (b (plus g i))
+
+  residualStep : Local → Tick → Local
+  residualStep (local v g) (tick i d u p) =
+    local (mask p (plus (a v) (k (plus g d)))) (b (plus g d))
+
+  fineStep : Local → Tick → Local
+  fineStep (local v g) (tick i d u p) =
+    local (mask p (plus (plus (a v) (k (plus g (plus i d)))) u))
+      (b (plus g (plus i d)))
+
+  voltageSplit : ∀ v dv g dg i d u →
+    plus (plus (a (plus v dv)) (k (plus (plus g dg) (plus i d)))) u ≡
+    plus (plus (plus (a v) (k (plus g i))) u)
+      (plus (a dv) (k (plus dg d)))
+  voltageSplit v dv g dg i d u
+    rewrite aLinear v dv | interchange g dg i d |
+      kLinear (plus g i) (plus dg d) |
+      interchange (a v) (a dv) (k (plus g i)) (k (plus dg d)) =
+      exchange (plus (a v) (k (plus g i))) (plus (a dv) (k (plus dg d))) u
+
+  stepSplit : ∀ x r w →
+    fineStep (combine x r) w ≡ combine (centerStep x w) (residualStep r w)
+  stepSplit (local v g) (local dv dg) (tick i d u p) =
+    cong₂ local
+      (trans (cong (mask p) (voltageSplit v dv g dg i d u))
+        (maskLinear p (plus (plus (a v) (k (plus g i))) u)
+          (plus (a dv) (k (plus dg d)))))
+      (trans (cong b (interchange g dg i d)) (bLinear (plus g i) (plus dg d)))
+
+  -- Reuse the existing finite trajectory carrier, and allow a carried
+  -- residual at a checkpoint. Zero residual is the source-reset instance.
+  reopenWord : ∀ x r word →
+    T.run fineStep (combine x r) word ≡
+      combine (T.run centerStep x word) (T.run residualStep r word)
+  reopenWord x r T.done = refl
+  reopenWord x r (T.more w rest) =
+    trans (cong (λ z → T.run fineStep z rest) (stepSplit x r w))
+      (reopenWord (centerStep x w) (residualStep r w) rest)
+
+-- This closes the affine algebra conditional on the actual paid common
+-- event word and linear scalar operators. No theorem of arbitrary
+-- nonlinear conductance state reconstruction or IEEE equality follows.
