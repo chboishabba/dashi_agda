@@ -143,8 +143,8 @@ record ScalarConvergenceAlgebra
       Converges
         (λ cutoff → multiplyValue coefficient (sequence cutoff))
         (multiplyValue coefficient limit)
-    limit : (Nat → Scalar) → Scalar
-    sequenceConvergesToLimit : ∀ sequence → Converges sequence (limit sequence)
+    -- No total limit or universal convergence: all consumers below use
+    -- selected witnesses for the finite sums and marked expectations.
 
 open ScalarConvergenceAlgebra public
 
@@ -364,11 +364,7 @@ physicalMeasureTopologyControlsOSGram dataSet = record
           (operations (convergenceData dataSet)) measure
           (decodeFamily dataSet family)
   ; scalarLimit = record
-      { limit = limit (scalarConvergence (convergenceData dataSet))
-      ; Converges = Converges (scalarConvergence (convergenceData dataSet))
-      ; sequenceConvergesToLimit =
-          sequenceConvergesToLimit (scalarConvergence (convergenceData dataSet))
-      }
+      { Converges = Converges (scalarConvergence (convergenceData dataSet)) }
   ; Nonnegative = Nonnegative dataSet
   ; gramQuadraticFormConverges =
       λ family →
