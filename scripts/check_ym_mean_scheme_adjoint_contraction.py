@@ -72,11 +72,28 @@ def external():
     return out
 
 def exact_cov():
-    out=S.zeros(4,64)
+    out=S.zeros(4,64); local=S.zeros(64,64); data=[]
     for phase in product((0,1),repeat=D):
         a=exact(A,45,phase); j=exact(J,4,phase); t=exact(T,45,phase)
         g=(a.T*a).inv(method='DM')
         out+=j.T*a*g*t.T/16
+        local+=t*g*t.T/16
+        b=a.T*j; data.append((phase,g,b,j.T*j-b.T*g*b,t))
+    # Second Wick term: average (tau_y h_y - sigma_y H)/12.
+    # Here sigma_y=Var(h_y), tau_y=Cov(h_y,H), per scalar colour.
+    results=[]
+    for phase,g,b,schur,t in data:
+        L=S.zeros(4,45)
+        for i in axes:
+            rows=t[16*i:16*i+16,:]; mean=sum((rows[y,:] for y in range(16)),S.zeros(1,45))/16
+            sig=[local[16*i+y,16*i+y] for y in range(16)]
+            tau=[sum(local[16*i+y,16*i+w] for w in range(16))/16 for y in range(16)]
+            L[i,:]=(sum((tau[y]*rows[y,:] for y in range(16)),S.zeros(1,45))-sum(sig)*mean)/192
+        Qmat=-schur*L*g*b
+        assert Qmat*S.Matrix([-2*f for f in phase])==S.zeros(4,1)
+        results.extend(Qmat[i,i] for i in axes)
+    print('exact full scheme-difference contraction nonzero diagonal entries',sum(bool(v) for v in results),'of',len(results),flush=True)
+    print('exact full scheme-difference range',min(results),max(results),flush=True)
     return out
 
 def numerical_cov(M):
