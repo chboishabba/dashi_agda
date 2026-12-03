@@ -122,7 +122,25 @@ def coherent_point(n,M,H,B,width=256):
 
 
 
-def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B):
+def low_rank_normals(n,C,psi,B):
+    """Paid independent source normals modulo the selected affine chart.
+    Return only a complete basis with 2**rank <= 2*(n+1).
+    None means this sufficient route is unavailable, not UNSAT.
+    """
+    span=canon(tuple((a,0) for a,_ in C))
+    forms=[]
+    for A in psi:
+        for a,_ in A:
+            B.pay('ternary_normal_chart',max(1,n*n))
+            ext=canon(span+((a,0),))
+            assert ext is not None
+            if len(ext)>len(span):
+                forms.append(a);span=ext
+                if 1<<len(forms)>2*(n+1):return None
+    return forms
+
+
+def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B,forms=None):
     """Find an affine-chart prefix with gain >= score/(2*(n+1)).
     Only positive energy prunes; signed correlation is never a support test.
     Returns one actual correction, or None for this chart and threshold.
@@ -130,7 +148,7 @@ def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B):
     if score<=0:return None
     threshold=Fraction(score,2*(n+1))
     pivots={a.bit_length()-1 for a,b in C}
-    free=[i for i in range(n) if i not in pivots]
+    if forms is None:forms=[1<<i for i in range(n) if i not in pivots]
     stack=[(C,score,0)]
     while stack:
         P,g,k=stack.pop()
@@ -143,9 +161,9 @@ def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B):
         gain=corr*coefficient
         assert 0<=gain<=g
         if gain>=threshold:return P,coefficient,gain
-        if k==len(free):raise AssertionError('singleton gain must equal energy')
-        A=canon(P+((1<<free[k],0),))
-        D=canon(P+((1<<free[k],1),))
+        if k==len(forms):raise AssertionError('constant-fibre gain must equal energy')
+        A=canon(P+((forms[k],0),))
+        D=canon(P+((forms[k],1),))
         assert A is not None and D is not None
         left=-energy(square,A);right=g-left
         assert left>=0 and right>=0
@@ -234,7 +252,14 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
             # Existing term probes may be blind to a small energetic fibre.
             # Search only cylinders with enough exact energy to pay the
             # weaker inverse-polynomial gain. No prebuilt cylinder inventory.
-            q=demanded_cylinder_correction(n,best,score,energy,psi,square,Q,B)
+            forms=low_rank_normals(n,best,psi,B)
+            q=None
+            if forms is not None:
+                q=demanded_cylinder_correction(n,best,score,energy,psi,square,Q,B,forms)
+                assert q is not None # positive energy, complete low-rank normal chart
+                B.pay('ternary_normal_admission')
+            else:
+                q=demanded_cylinder_correction(n,best,score,energy,psi,square,Q,B)
             if q is not None:
                 C,a,g=q
                 add(psi,C,-a)
@@ -415,6 +440,15 @@ def main():
     assert energy(psi,())==0 and energy(square,())==-2
     q=demanded_cylinder_correction(1,(),2,energy,psi,square,Q,B)
     assert q is not None and q[2]==1
+    # Low-rank source normals, dense parity orientation; no coordinate chart.
+    d=32;Q={():-1};psi={():1,(((1<<d)-1,1),):-2};B=Budget(10000000)
+    square=product(psi,psi,B,4)
+    def energy(field,P):
+        return sum(w*mass(d,Q,canon(A+P),B) for A,w in field.items()
+                   if canon(A+P) is not None)
+    forms=low_rank_normals(d,(),psi,B);assert forms==[(1<<d)-1]
+    score=-energy(square,());q=demanded_cylinder_correction(d,(),score,energy,psi,square,Q,B,forms)
+    assert q is not None and q[2]==score/2
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
