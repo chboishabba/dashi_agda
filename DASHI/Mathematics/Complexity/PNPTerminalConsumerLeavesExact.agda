@@ -23,6 +23,7 @@ import DASHI.Core.ConsumerDescentMinimalObserverExact as D
 import DASHI.Core.ObserverFactorizedRefinementExact as F
 import DASHI.Mathematics.Complexity.CookLevinCircuitGCTBoundary as Cook
 import DASHI.Mathematics.Complexity.Karp21CookFiniteOccurrenceWitnessExact as K
+import DASHI.Mathematics.Complexity.Karp21CookExecutableFiniteVerifierBidiExact as Verifier
 import DASHI.Mathematics.Complexity.PNotEqualsNPCookFormulaBinaryCodecExact as Binary
 import DASHI.Mathematics.Complexity.PolynomialClockArithmeticExact as Clock
 import DASHI.Mathematics.Complexity.PNotEqualsNPDirectSATLowerBoundExact as Direct
@@ -61,32 +62,26 @@ Valid f w =
       (K.recoverAssignment
         (K.pairObservations (K.formulaVariables f) w)) ≡ true))
 
+-- Use the already-established executable verifier, not a second
+-- implementation of the compact-witness predicate.
 check : (f : Source) (w : Word) → Dec (Valid f w)
-check f w with NP._≟_ (L.length w) (L.length (K.formulaVariables f))
-... | no bad = no (λ p → bad (proj₁ p))
-... | yes size with BP._≟_
-  (K.allCookObservationsConsistent (K.pairObservations (K.formulaVariables f) w)) true
-...   | no bad = no (λ p → bad (proj₁ (proj₂ p)))
-...   | yes consistent with BP._≟_
-  (Cook.evaluate f (K.recoverAssignment (K.pairObservations (K.formulaVariables f) w))) true
-...     | no bad = no (λ p → bad (proj₂ (proj₂ p)))
-...     | yes valid = yes (size , consistent , valid)
+check f w with Verifier.verifyCompactCookBits f w in eq
+... | true = yes (Verifier.verifyCompactCookBitsSound f w eq)
+... | false = no (λ p → falseNeTrue
+  (trans (sym eq) (Verifier.verifyCompactCookBitsComplete f w p)))
+  where
+  falseNeTrue : false ≡ true → ⊥
+  falseNeTrue ()
 
 verify : Source → Maybe Word → Bool
 verify f nothing = false
-verify f (just w) with check f w
-... | yes _ = true
-... | no _ = false
+verify f (just w) = Verifier.verifyCompactCookBits f w
 
 verifySound : (f : Source) (o : Maybe Word) →
   verify f o ≡ true → Cook.Satisfiable f
 verifySound f nothing ()
-verifySound f (just w) h with check f w
-... | yes p = K.compactToCookSatisfiable f (w , p)
-... | no _ = ⊥-elim (falseNeTrue h)
-  where
-  falseNeTrue : false ≡ true → ⊥
-  falseNeTrue ()
+verifySound f (just w) h =
+  Verifier.cookExecutableCertificateToSAT f (w , h)
 
 -- The run parameter MUST be instantiated by the ordinary fixed-code
 -- bounded interpreter, not arbitrary mathematical functions. This
