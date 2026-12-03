@@ -1,5 +1,14 @@
 # Paper 1 Draft: Periodic Navier–Stokes Signed-Commutator Reduction and Shared Analytic Frontier
 
+## Current proof-state reconciliation — 3 December 2026
+
+The advanced [Paper 1 on #1551](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper1NavierStokesClayDraft.md) corrects the historical R752/R734 unrestricted W2: the original six-mode positive-helicity counterexample refutes it; the real radius-four witness also defeats the universal R820/R823/R825 reserve. Neither is a PDE breakdown. W1 remains unpaid; the older conditional identities are useful but not the preferred unconditional proof route.
+
+Source-written Lean #123 constructs the actual cutoff Banach-state C1 RHS, local Picard–Lindelöf existence, modal reality on a common ball, divergence/mean invariance and integrated dissipation-tail consumers (Section 20: 1312 independent exact convolution/viscous symmetry controls). Section 21k derives pressure summability from summable raw and projected cells at a nonzero output component; at zero the pressure cell vanishes. Remaining local weld: norm-summable-to-summable coercion, actual nonzero coordinate choice and same-witness pressure decomposition. Still unpaid: arbitrary-horizon actual Galerkin continuation, uniform critical-time bound or independent valid continuation criterion, compactness/distributional PDE and regularity; Lane A needs its own whole-space transfer. Forced C/D pinned original admission and unforced breakdown certificate are separate. [cross-Clay proof ledger, through Section 21k](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) reports missing native toolchains/original upstream inputs; no kernel acceptance. Do not use spatial E^(1/2)D^(3/2) as an integrable estimate from energy alone.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 Author: Johl Brown  
 Original Paper-1 draft date: `2026-06-09`  
 Modern proof-spine migration: `2026-09-13`  
@@ -9,78 +18,9 @@ Status: live analytic manuscript draft; conditional; non-promoting
 
 ## Abstract
 
-This manuscript records the current proof-critical **periodic** Navier–Stokes
-reduction in DASHI. The programme freezes the Clay alternatives as four separate
-lanes:
+This manuscript studies the original periodic Navier–Stokes signed Galerkin reduction, its exact conditional identities and its obstructions. Lane A is unforced whole-space regularity, B unforced periodic regularity, C forced whole-space breakdown, D forced periodic breakdown. The unrestricted R734/R752 W2 payment and the later universal R820/R823/R825 reserve are refuted on original finite Fourier carriers; neither is a PDE breakdown. The current construction uses actual ordered finite modal dynamics, pressure projection, reality, divergence, finite energy and tail consumers. A valid uniform critical-time budget or independent continuation theorem and continuum attachment remain necessary. A is separate; C/D original source admission and unforced breakdown have distinct verification requirements. No unconditional regularity claim.
 
-```text
-Lane A = unforced whole-space R^3 regularity
-Lane B = unforced periodic T^3 regularity
-Lane C = forced whole-space breakdown
-Lane D = forced periodic breakdown
-```
-
-The active manuscript construction is **Lane B**. The current preferred
-Clay-facing analytic frontier is the R752 dyadic-difference two-leaf cut. Its
-nonstandard PDE inputs are:
-
-1. **W1**, a cutoff-uniform signed payment
-   \[
-   W_N(T)+Q_{+-,N}(T)\le B(T);
-   \]
-2. **W2**, nonnegativity of the integrated R751 dyadic-difference residual,
-   \[
-   0\le \int_0^T G_{N,\delta}(t)\,dt,
-   \qquad \delta_N>0,
-   \]
-   where
-   \[
-   G_{N,\delta}(t)
-   =
-   \sum_\beta\!\left[
-     3R^{\rm nested}_N(\beta,t)
-     -P^{\rm dyad\text{-}diff}_N(\beta,t)
-   \right]
-   +3(2\nu-\delta_N)d_N(t).
-   \]
-
-R733 identifies the coherent mixed endpoint with the canonical \(Q_{+-}\)
-observable. R737--R742 then differentiate the augmented observable
-\(\mathscr A_N=X_N-12Q_{+-}\), substitute the R684 input-Laplacian form, and
-show that the weighted/input-Laplacian term cancels exactly from the local W2
-inequality. Thus the derivative calculation does **not** manufacture a new
-coercive term: it exposes W2 as one signed physical packet-versus-combined
-comparison. R741 gives a stronger pointwise producer form; R742 preserves the
-original integrated theorem without that strengthening.
-
-R744--R751 then put both nonlinear pieces on the same complete physical triad
-carrier.  The production term must first be paired with its swap mate before
-the exact three-leg energy cancellation applies.  After pairing, R748 reduces
-it to exactly two differences of the **actual dyadic critical weights**,
-not the historical radial \\(|k|\\) coefficients. R750 proves these production
-difference channels vanish identically on same-shell nonzero triads. R751
-integrates this literal local carrier, and R747/R746 prove its nonnegativity is
-exactly equivalent to R742's packet-versus-combined spacetime inequality.
-
-Once W1 and W2 are supplied, the existing exact compiler gives the uniform
-critical barrier and the standard periodic compactness/continuation layer can
-be invoked at its typed source boundary. The present paper is therefore a
-conditional reduction manuscript, not an unconditional Clay/global-regularity
-claim.
-
-The R568/R572/R503 direct-companion chain, the R726 literal-R406 transport,
-and the older centered/Taylor, second-moment, Gram/P3, Bony/Schur, radial,
-Pluecker, and self/external decompositions remain theorem-bearing alternate
-coordinates or producer strategies. They are not the current terminal analytic
-cut.
-
-Lane A remains an independent unforced whole-space obligation. Periodic B proof
-progress does not imply whole-space A proof progress, and A does not imply B,
-unless an explicit transfer theorem is constructed. Lanes C/D are
-forced-breakdown BIDI verification/provenance lanes and do not settle either
-unforced alternative.
-
-## 1. Four-lane claim boundary and live Lane-B cutset
+## 1. Historical four-lane conditional Lane-B cutset (not a universal proof)
 
 The current preferred periodic-B interface is R752:
 

@@ -1,5 +1,12 @@
 # Paper 0 Submission Draft: Shared Margin Grammar
 
+## Current proof-state reconciliation — 3 December 2026
+
+The strict-margin algebra remains a useful common theorem schema; the physical absorber and source ratios are not supplied by the schema. The periodic NS unrestricted W2 payment and universal four-helicity reserve have counterexamples on their original carriers; YM finite transfer positivity does not establish a physical continuum gap. Use [cross-Clay proof ledger, through Section 21k](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) and [same-H physical completion cut](https://github.com/chboishabba/dashi_agda/blob/e75082fadd95ee32096e8d79eaa5d19770ddd18e/Docs/roadmaps/YMClayABSameHPhysicalCompletionCut20261202.md) as updated non-promoting instances. Keep signed cancellation, zero modes, actual source, scale/time and domain explicit. Do not interpret the historical checked grammar as an accepted proof of its physical premises. Next: give a valid actual-source uniform margin or a different continuation argument for each consumer, not a generic ratio fit.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 ## Working Title
 
 Fail-Closed Margin Grammar for Scale-Resolved Physical Closure

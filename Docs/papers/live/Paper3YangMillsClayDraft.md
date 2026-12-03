@@ -1,5 +1,14 @@
 # Paper 3 Draft: Yang–Mills Mass-Gap Reduction on the Literal Wilson Family
 
+## Current proof-state reconciliation — 3 December 2026
+
+Read the expanded [rollup manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper3YangMillsClayDraft.md) alongside [#1536](https://github.com/chboishabba/dashi_agda/pull/1536) and [#1557](https://github.com/chboishabba/dashi_agda/pull/1557). Route S and strong F1/F3/F4 are distinct sufficient routes. Section 20 supplies source-written ordered signed quaternion body velocities, suffix adjoint transport and norm/reopening (1992 independent rational controls); all-n original CMP102 finite factorial/Cauchy rows already source-written. Nonflat selected Path13 H(s(Y0)), actual logarithm differential and common-ball enclosure are still required.
+
+[physical source order](https://github.com/chboishabba/dashi_agda/blob/e75082fadd95ee32096e8d79eaa5d19770ddd18e/Docs/roadmaps/ClayYMPhysicalSourceOrder20261202.md) records actual canonical pair/spectator positional bridge (145600 positions / 9100 axial pairs, finite controls), original printed CMP109 Q with D=QW^-1 and DW=Q, full interacting marked integrals (216 S3 configurations, 180 Q≠W). These are not an identity of Q and W or Haar/coarea measure equivalence. The actual printed-map physical constraint/Jacobian/gauge/domain and Eq 1.71 masses remain. [same-H physical completion cut](https://github.com/chboishabba/dashi_agda/blob/e75082fadd95ee32096e8d79eaa5d19770ddd18e/Docs/roadmaps/YMClayABSameHPhysicalCompletionCut20261202.md) identifies the original terminal literalClaySolution and its three required inhabitants; independently centered connected-density identity pays algebra, not decay. Need physical beta(a), summable signed RG increments and absolute all-connected/exceptional bounds, uniform positive physical rate, actual interacting continuum OS construction and nontriviality, same H/vacuum/spectrum on dense tests and all compact simple groups. Finite transfer positivity alone is insufficient; rational-real transport is not automatic. No fresh native kernel, actual physical mass gap or Clay resolution.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 Author: Johl Brown
 Date: `2026-09-17`
 Version: `draft 3 — source-native 20 November 2026 reconciliation`

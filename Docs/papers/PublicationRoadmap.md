@@ -1,5 +1,10 @@
 # DASHI Publication Roadmap
 
+## Current endpoint reconciliation — 3 December 2026
+
+Use [the current paper-family endpoint reconciliation](PaperFamilyEndpointReconciliation20261203.md) before historical priority or proof-state text below. Eleven numbered families (0–10); three live core manuscripts (1, 3, 8), independent revived Paper 2, Paper 9 and Paper 10, historical support 0 and 4–7. Current expanded owner manuscripts: [revived Paper 2 BR229 manuscript](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md); [Paper 9 #1546](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md); [expanded Paper 10 owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md); [rollup #1551 family audit](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md). No corpus promotion, proof-kernel acceptance or external publication implied. Preserve source-native parallel work rather than replacing it with master versions.
+
+
 Date: `2026-06-14`
 Declared surface level: `publication router`
 
@@ -83,7 +88,7 @@ Submission target state:
 independently readable mathematical physics preprint with a formal supplement.
 ```
 
-## Priority 2: Paper 1, Navier-Stokes
+## Priority 2: Paper 1, Navier-Stokes (historical route; current endpoint reconciliation controls)
 
 Live manuscript:
 
@@ -319,7 +324,7 @@ self-contained:
 Paper 8 and the satellites may cite the core papers. The core papers should not
 ask reviewers to first accept Paper 8.
 
-## Immediate Work Queue
+## Historical Immediate Work Queue (superseded where inconsistent with 3 December reconciliation)
 
 1. Update Paper 3 to submission-standard prose.
 2. Finish Paper 1 modern proof-spine migration and certification receipt.

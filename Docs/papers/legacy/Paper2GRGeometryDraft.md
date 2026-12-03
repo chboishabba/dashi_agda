@@ -1,5 +1,12 @@
 # Paper 2 Draft: DCHoTT Bridge and Finite GR Geometry
 
+## Current proof-state reconciliation — 3 December 2026
+
+The historical finite DCHoTT/Gate 4 draft remains support, not the current independent GR manuscript. Use [revived Paper 2 BR229 manuscript](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) on [#1554](https://github.com/chboishabba/dashi_agda/pull/1554); its source-preserving Hopf/KK/Einstein–Israel work advances through BR225–229: curved exterior identity, original G3 complex initial coefficient budget, magnetized stiff-EOS inverse, evolving-volume storage and selected n=2 interacting operator have reported standalone exact controls. BR221–224 finite interval DAE/energy: rank-ten physical projector/rank-25 constraint complement, stable Green lift and conditional fixed-positive-damping glancing collar bound; compatible sources/solutions are premises. Do not infer curved existence, arbitrary periodic boundary surjectivity or physical source admissibility. Parallel [#1547](https://github.com/chboishabba/dashi_agda/pull/1547) carries the integrated F8 original geometry and native acceptance programme; distinguish static/conditional initial data from nonlinear physical-time solution, receiver normalization, complete constrained stability and work/energy admission. The original finite B0/DCHoTT continuum equivalence, W4 physical stress, and external GR/TOE promotion remain separate. Current paper owner is the revived draft; preserve both sources.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 Status: complete working draft; fail-closed; non-promoting.
 
 Scope: Paper 2 packages the current geometry and Gate 4 GR surfaces as an

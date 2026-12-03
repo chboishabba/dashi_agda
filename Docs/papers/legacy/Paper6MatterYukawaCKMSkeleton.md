@@ -1,5 +1,12 @@
 # Paper 6 Matter, Yukawa, CKM, and Penguin Draft
 
+## Current proof-state reconciliation — 3 December 2026
+
+Keep the ramified CM j=0,1728 exact trace ratios and reciprocal quadratic/Hecke arithmetic in [#1546](https://github.com/chboishabba/dashi_agda/pull/1546) as diagnostic donors, not measured coupling constants. Paper 10's selected finite character arithmetic and Paper 2's geometric energy sources do not determine physical Yukawa matrices. The identity CKM carrier remains explicitly nonphysical. Need absolute Higgs/VEV and scale calibration, actual charged-lepton and quark Yukawa operators, nonidentity weak/mass diagonalizers, CP/Jarlskog and uncertainty-bearing authority comparison. The p=29 phase and Cabibbo/alpha diagnostic do not supply these; no observed masses, CKM, or Standard Model prediction promoted. See [earlier family reconciliation](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md) for exact historical scope.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 Date: `2026-05-29`
 Status: docs-only substantive draft; fail-closed; non-promoting
 

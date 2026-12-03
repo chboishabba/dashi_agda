@@ -1,5 +1,12 @@
 # Paper 5 Draft: Finite Prime-Lane DHR Reconstruction
 
+## Current proof-state reconciliation — 3 December 2026
+
+The finite p2/p3/p5 category and conditional DR authority are unchanged; no arbitrary-sector DHR category or physical compact group identification was located in the targeted reconciliation. [#1217](https://github.com/chboishabba/dashi_agda/pull/1217) contains selected interacting C3 Hamiltonian and group-level U(1)→SU(2) donors; neither the finite selected action nor [expanded Paper 10 owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md)'s character recognition is an arbitrary localized transportable sector theorem. Require original local net/OS reconstruction, arbitrary sectors with tensor/star/conjugate/subobject laws, faithful fibre functor, compact automorphism group and actual kernel/image/quotient comparison to the Standard Model group including global quotient. Preserve conditionalOnDRAuthority and original Doplicher–Haag–Roberts/Doplicher–Roberts attribution. Do not infer gauge-group equality from matching selected dimensions.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 ## Abstract
 
 This paper records the finite prime-lane part of the DASHI DHR/DR

@@ -1,5 +1,14 @@
 # Exact cyclotomic intertwiners for finite Heisenberg representations: signed polarization transport and Monster normalizer recognition
 
+## Current proof-state reconciliation — 3 December 2026
+
+Use [expanded Paper 10 owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) on [#1545](https://github.com/chboishabba/dashi_agda/pull/1545), not the older selected-family search in #1546. The expanded owner reports the user's authentic GAP original 210-class 6.Suz character comparison: faithful12 Irr153/154 and Nebe nonfaithful Sym²/direct-dual78 Irr79/80; the same-C3-phase 90D constituent is V12 ⊕ Sym²(V12^∨) and central C2 trace is +66, not -90. On the multiplicity Hom (after removal of the 729D Heisenberg factor), the central involution J gives (I−J)/2 and (I+J)/2 of ranks 12 and 78. The source four-class fusion identifies original class 4D, not any particular MM word. Raw original main JSON was not mounted in the cited report; this is reported source acceptance, not a fresh independently reproduced GAP receipt.
+
+Do not repeat selected-family or original source four-class search. Remaining actual complex marked matrix/word and Hom intertwiner, absolute ζ orientation, cover/outer phase, kernel and D8 source realization remain distinct; full VOA FLM canonical lift, oscillator/mixed modes and relations separate. The expanded draft also records binary Weyl/Leech finite controls and restricted rank-24 physical non-descent, not full Monster action. Classical Heisenberg/Weil, Nebe, ATLAS, FLM, Carnahan and source-specific DASHI/JMD attribution remain explicit. See [Monster P0–P6 roadmap](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/roadmaps/Monster3BEndpointFirstConstruction20261123.md).
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 Working Paper 10 candidate — 2026-11-20. TOE #1217 mathematical owner. Not a submission.
 
 ## Abstract

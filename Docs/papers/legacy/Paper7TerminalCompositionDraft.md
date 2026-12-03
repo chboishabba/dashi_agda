@@ -1,5 +1,12 @@
 # Paper 7 Terminal Composition Draft: Terminal Composition And Blocker Map
 
+## Current proof-state reconciliation — 3 December 2026
+
+This historical composition map is folded into live Paper 8; use [cross-Clay proof ledger, through Section 21k](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md), [same-H physical completion cut](https://github.com/chboishabba/dashi_agda/blob/e75082fadd95ee32096e8d79eaa5d19770ddd18e/Docs/roadmaps/YMClayABSameHPhysicalCompletionCut20261202.md), [revived Paper 2 BR229 manuscript](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md), [universal hyperfabric and infinite-history ledger](https://github.com/chboishabba/dashi_agda/blob/30aabc6c2f1a5256e05719d3de7acaafe01173a0/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md), [PNP Section 104](https://github.com/chboishabba/dashi_agda/blob/916d9171a4c8b723d2177139221acdc55ecc4f01/Docs/roadmaps/PNPSection104PaddingGainCensus20261202.md) and [#1291](https://github.com/chboishabba/dashi_agda/pull/1291) for original source consumers, not a new terminal record. Each programme has materially stronger finite/conditional producers but the required same-source physical carrier, analytic continuum, local quantum fields, sector/matter calibration and compatibility laws are not supplied by the donor product. Native acceptance of each source, preservation through interfaces, and actual external physical/authority gates remain separate. Terminal composition and UCT.1–UCT.4 remain non-promoted. No all-Clay endpoint follows from combining partial reducers.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 Date: `2026-05-29`
 Status: standalone draft; docs-only; non-constructive; fail-closed
 Scope: terminal composition remains non-constructible in the current repository

@@ -1,5 +1,14 @@
 # Paper 9 — Exact CM derivative certificates from modular polynomial slices
 
+## Current proof-state reconciliation — 3 December 2026
+
+The substantially expanded [owner manuscript on #1546](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md) supersedes the historical #1529 source pointer for current work. Reduced real stride norm and signed finite reflection, original Machin phase reuse, and existing Lean global Hecke rigidity/ramified remainder consumers are already source-written. Do not recreate global rigidity; actual analytic germ/prefix producers and original Bishop carrier transport, signed jet and factorial hypergeometric identity are still separate. Exact decimal production/replay, same-real proof and normality are distinct.
+
+[COMP6ap native acceptance ledger](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/roadmaps/Paper9PiP0MasterNativeGMPConsolidation20261123.md) reports compiled actual independent native replay and negative-zero grammar repair: 11 literal fixtures through 100k digits, 96 matched factorized cases and 66 refusals; at 100k receipt bytes 1741894→200231, unchanged trace 62461; median expanded shared replay .058019126 s vs factorized .027479236 s (three repetitions, includes startup). Standalone exact-blob producer endpoints: 12144 algebra cases (3799 admitted, 8345 held), 48 matched repair schedules; 1M-digit endpoint median direct .199701 s, factorized .0932553 s, peeled .116887 s. These are endpoint/replay timings, not full production throughput or a world record. Host width 120 GMP products / 217104 stage coordinates and 480 refusal controls; full native producer/bundle, physical RX580 GPU memory/readback and Agda kernel acceptance remain unpaid. [whole-system π closure](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/roadmaps/Paper9WholeSystemClosure20261201.md) distinguishes actual proof and performance obligations. No decimal normality result, unrestricted bit-complexity conclusion, or external SOTA claim. Classical Chudnovsky, Machin, modular forms and prior arithmetic attribution retained.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 **Subtitle:** A constructive derivation and verification of Chudnovsky-type series  
 **Status:** Living working manuscript, 20 November 2026. Independent computational mathematics candidate; not submitted, peer reviewed, or kernel certified.  
 **Primary classification:** math.NT; secondary math.NA, cs.SC.  

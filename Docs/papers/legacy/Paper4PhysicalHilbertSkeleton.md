@@ -1,5 +1,12 @@
 # Paper 4: Physical Hilbert Space Construction Route
 
+## Current proof-state reconciliation — 3 December 2026
+
+The actual depth embeddings and finite quotient/Stone/GNS target remain the positive content. [#1492](https://github.com/chboishabba/dashi_agda/pull/1492) derives original selected physical-energy eigenmode forward/backward transport from the existing same-operator graph/intertwining and linear scale, conditional on the original selected source. [same-H physical completion cut](https://github.com/chboishabba/dashi_agda/blob/e75082fadd95ee32096e8d79eaa5d19770ddd18e/Docs/roadmaps/YMClayABSameHPhysicalCompletionCut20261202.md) identifies the selected real spectrum with the same H2 OS Hamiltonian only under literal R281 source, faithful spectrum interpretation and positive gap. These are genuine donor reductions, not physical Hilbert inhabitants. Require an actual noncollapsed positive quotient, completed physical carrier, physical strongly continuous unitary group on a common dense domain, Stone generator, GNS and same-object OS/Wick correspondence. A finite transfer gap or a rational Gram construction cannot pay those by itself. [cross-Clay proof ledger, through Section 21k](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) records the current source and native acceptance boundary.
+
+Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
+
+
 Date: `2026-05-29`
 Status: substantive non-promoting draft; fail-closed at infinite-dimensional and
 physical-completion boundaries
