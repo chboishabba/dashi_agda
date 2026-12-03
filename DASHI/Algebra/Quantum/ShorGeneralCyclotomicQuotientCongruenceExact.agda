@@ -8,30 +8,31 @@ open import DASHI.Core.Prelude
 import Data.Maybe.Base as Maybe
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Properties as RP
-open import Data.Rational.Tactic.RingSolver using (solve)
+open import Data.Rational.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; :-_; con; _:=_)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicCanonicalCarrierExact
 
 reflRing : ∀ a p → a ≡ a ⊕ p ⊗ 0ℚ
-reflRing a p = solve (a ∷ p ∷ [])
+reflRing a p = solve 2 (λ a p → a := a :+ p :* con 0ℚ) refl a p
 
 symRing : ∀ b p q → b ≡ (b ⊕ p ⊗ q) ⊕ p ⊗ (negR 1ℚ ⊗ q)
-symRing b p q = solve (b ∷ p ∷ q ∷ [])
+symRing b p q = solve 3 (λ b p q → b := (b :+ p :* q) :+ p :* (con (negR 1ℚ) :* q)) refl b p q
 
 transRing : ∀ c p q s → (c ⊕ p ⊗ s) ⊕ p ⊗ q ≡ c ⊕ p ⊗ (q ⊕ s)
-transRing c p q s = solve (c ∷ p ∷ q ∷ s ∷ [])
+transRing c p q s = solve 4 (λ c p q s → (c :+ p :* s) :+ p :* q := c :+ p :* (q :+ s)) refl c p q s
 
 plusRing : ∀ b d p q s → (b ⊕ p ⊗ q) ⊕ (d ⊕ p ⊗ s)
   ≡ (b ⊕ d) ⊕ p ⊗ (q ⊕ s)
-plusRing b d p q s = solve (b ∷ d ∷ p ∷ q ∷ s ∷ [])
+plusRing b d p q s = solve 5 (λ b d p q s → (b :+ p :* q) :+ (d :+ p :* s) := (b :+ d) :+ p :* (q :+ s)) refl b d p q s
 
 -- Use the unmodified second input c in the witness q*c + b*s.
 -- This avoids multiplying two residual corrections separately.
 productRing : ∀ b d p q s →
   (b ⊕ p ⊗ q) ⊗ (d ⊕ p ⊗ s) ≡
   b ⊗ d ⊕ p ⊗ (q ⊗ (d ⊕ p ⊗ s) ⊕ b ⊗ s)
-productRing b d p q s = solve (b ∷ d ∷ p ∷ q ∷ s ∷ [])
+productRing b d p q s = solve 5 (λ b d p q s → (b :+ p :* q) :* (d :+ p :* s) := b :* d :+ p :* (q :* (d :+ p :* s) :+ b :* s)) refl b d p q s
 
 module Quotient (ps : Poly) where
   module C = ReducedMonic ps
@@ -160,7 +161,7 @@ module Quotient (ps : Poly) where
 
   negRing : ∀ b p q → negR 1ℚ ⊗ (b ⊕ p ⊗ q) ≡
     negR 1ℚ ⊗ b ⊕ p ⊗ (negR 1ℚ ⊗ q)
-  negRing b p q = solve (b ∷ p ∷ q ∷ [])
+  negRing b p q = solve 3 (λ b p q → con (negR 1ℚ) :* (b :+ p :* q) := con (negR 1ℚ) :* b :+ p :* (con (negR 1ℚ) :* q)) refl b p q
 
   neg~ : ∀ {a b} → a ~ b → neg a ~ neg b
   neg~ {a} {b} (q , h) = neg q , λ x →
@@ -253,7 +254,7 @@ module Quotient (ps : Poly) where
         (RP.*-identityʳ (eval x (C.coefficients a)))))
 
   inverseAddRing : ∀ a → a ⊕ negR 1ℚ ⊗ a ≡ 0ℚ
-  inverseAddRing a = solve (a ∷ [])
+  inverseAddRing a = solve 1 (λ a → a :+ con (negR 1ℚ) :* a := con 0ℚ) refl a
 
   addInverse : ∀ a → C.addR a (C.reduce (neg (C.coefficients a))) ≋ C.zeroR
   addInverse a = equationalTransfer (addE (atom a) (negE (atom a))) zeroE
