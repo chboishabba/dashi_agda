@@ -428,3 +428,8 @@ The original [dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1
 ### Actual all-word moment transport — 4 December 2026
 
 [Original finite-word proof owner](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Foundations/TSVFOriginalAllWordMomentTransportExact.agda) already transports arbitrary finite composed pairing words under literal pointwise letter agreement and same expectation pushforward. Reuse with actual admitted Wilson block source only for marks satisfying those premises. Conditional disintegration of products is not product of conditional means; actual noncommutative star/OS/observer compatibility remains. No new all-order induction needed.
+
+
+### Actual exceptional same-action and scale comparison — 4 December 2026
+
+[Literal cubic/unit theorem](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) now proves the same original Jordan product is reconstructed from the cubic and unit, and the original product determines cubic preservation through trace of multiplication and Newton identity. [Time-dependent positive comparison](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) extends the existing rational affine owner to actual trajectories with arbitrary initial states and moving supersolution. These are scoped source mathematics, not a common physical action or lane estimate. Native and physical attachment remain.
