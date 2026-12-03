@@ -449,4 +449,101 @@ end ActiveBlock
 #print axioms actual_block_run
 #print axioms actual_block_marginal
 
+
+
+-- Cut77: exact open/close of one coordinate across the existing
+-- active/passive chart. No new field, address or spectral basis.
+section DynamicRechart
+variable {A : Type*} [Fintype A]
+
+def openBlock (k r : ℕ) (U : A → ℕ → Site k → ℚ)
+    (v : A → Fin (r+1) → Fin 3 → ℚ) (a : A) (s : ℕ) (p : Site (k+1)) : ℚ :=
+  U a (s + axisShell p.2) p.1 * axisTransform (v a (Fin.last r)) p.2
+
+-- Rechart ((i,b),j) <-> (i,(j,b)). The original spectral coordinate
+-- and total shell are unchanged, including the zero shell.
+theorem open_block_exact (k r : ℕ) (U : A → ℕ → Site k → ℚ)
+    (v : A → Fin (r+1) → Fin 3 → ℚ) (i : Site k) (j : Site r) (b : Fin 3) :
+    blockColumn (k+1) r (openBlock k r U v)
+      (fun a l => v a l.castSucc) ((i,b),j) () =
+      blockColumn k (r+1) U v (i,(j,b)) () := by
+  simp only [blockColumn,openBlock,shell,tailProduct]
+  apply Finset.sum_congr rfl
+  intro a _
+  ring
+
+-- Exact inverse certificate on the reachable passive shells. The
+-- condition is deliberately stronger than a single observed mass.
+-- It preserves the full signed field and every subsequent consumer.
+def CanClose (k r : ℕ) (U : A → ℕ → Site (k+1) → ℚ)
+    (W : A → ℕ → Site k → ℚ) (v : A → Fin (r+1) → Fin 3 → ℚ) : Prop :=
+  ∀ a (j : Site r) (i : Site k) (b : Fin 3),
+    U a (shell r j) (i,b) = openBlock k r W v a (shell r j) (i,b)
+
+theorem close_block_exact (k r : ℕ) (U : A → ℕ → Site (k+1) → ℚ)
+    (W : A → ℕ → Site k → ℚ) (v : A → Fin (r+1) → Fin 3 → ℚ)
+    (h : CanClose k r U W v) (i : Site k) (j : Site r) (b : Fin 3) :
+    blockColumn (k+1) r U (fun a l => v a l.castSucc) ((i,b),j) () =
+      blockColumn k (r+1) W v (i,(j,b)) () := by
+  calc
+    _ = blockColumn (k+1) r (openBlock k r W v)
+        (fun a l => v a l.castSucc) ((i,b),j) () := by
+      simp only [blockColumn]
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [h a j i b]
+    _ = _ := open_block_exact k r W v i j b
+
+-- A spectral delta is represented by an actual physical factor, not
+-- an independent spectral-carrier axiom.
+def deltaPhysical (b : Fin 3) (x : Fin 3) : ℚ :=
+  pathV b x / pathNorm b
+
+theorem delta_transform (b j : Fin 3) :
+    axisTransform (deltaPhysical b) j = if j=b then 1 else 0 := by
+  fin_cases b <;> fin_cases j <;>
+    norm_num [axisTransform,deltaPhysical,pathV,pathNorm,Fin.sum_univ_three]
+
+-- Universal fallback: split one factor into at most three terms.
+-- Shift the shell back only inside the selected spectral component;
+-- values at unreachable shell/axis pairs are irrelevant.
+def splitBlock (k : ℕ) (U : A → ℕ → Site (k+1) → ℚ)
+    (ab : A × Fin 3) (s : ℕ) (i : Site k) : ℚ :=
+  U ab.1 (s-axisShell ab.2) (i,ab.2)
+
+def splitTail (r : ℕ) (v : A → Fin r → Fin 3 → ℚ)
+    (ab : A × Fin 3) (l : Fin (r+1)) : Fin 3 → ℚ :=
+  Fin.lastCases (deltaPhysical ab.2) (v ab.1) l
+
+theorem split_close_exact (k r : ℕ) (U : A → ℕ → Site (k+1) → ℚ)
+    (v : A → Fin r → Fin 3 → ℚ) (i : Site k) (j : Site r) (b : Fin 3) :
+    blockColumn (k+1) r U v ((i,b),j) () =
+      blockColumn k (r+1) (splitBlock k U) (splitTail r v) (i,(j,b)) () := by
+  simp only [blockColumn,Fintype.sum_prod_type,splitBlock,tailProduct,shell,splitTail,
+    Fin.lastCases_castSucc,Fin.lastCases_last,delta_transform]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [Finset.sum_eq_single b]
+  · simp
+  · intro c _ hcb
+    simp [Ne.symm hcb]
+  · simp
+
+-- Reopening a coordinate that was just losslessly closed restores the
+-- same block entries on all actually reachable shells. No assumption
+-- is made about the unreachable padded table entries.
+theorem reopen_after_close (k r : ℕ) (U : A → ℕ → Site (k+1) → ℚ)
+    (W : A → ℕ → Site k → ℚ) (v : A → Fin (r+1) → Fin 3 → ℚ)
+    (h : CanClose k r U W v) (a : A) (j : Site r) (p : Site (k+1)) :
+    openBlock k r W v a (shell r j) p = U a (shell r j) p := by
+  rcases p with ⟨i,b⟩
+  exact (h a j i b).symm
+
+end DynamicRechart
+
+#print axioms open_block_exact
+#print axioms close_block_exact
+#print axioms split_close_exact
+#print axioms reopen_after_close
+
 end DASHI.PathCylinderFactorTerminalExact
