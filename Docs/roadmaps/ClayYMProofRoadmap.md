@@ -1,3 +1,17 @@
+# Current P0 — selected T5 diagonal, moments and same-family recovery (3 December 2026)
+
+[Implementation and residual proof cut](../physics/YMClaySelectedT5DiagonalMomentRecovery20261203.md) (7ec4ad34). Continuation from bec7f1ef on #1557; #1536/#1444/#1551 heads rechecked, targeted owner audit.
+
+**Selected migration:** aa1c1dd2/b819d279 remove unrestricted total limit from shared Gram; 43fddc28/460f90ad/6dd5aea4 migrate consumers. 054d17a6 defines the actual T5 diagonal measure and requires inhabited vanishing-tail proof plus direct distance to the selected target. da1f34f3/d875890f migrate existing staged and quadrature tail consumers; e8ce217f/bbd7145e remove independent diagonal assignment and derive same-object witness. 5216e226 scopes finite Gram convergence to actual list members. 94394a4d/050628c3 share relational cylinder scalar algebra directly. 7d4061fc connects existing R440 selected pre-gap core directly to R425 and R278 on the very same finite and continuum measures. Legacy pinned H2/H3 canonical total-limit route remains to migrate; no endpoint promotion.
+
+**Actual drift and moments:** 1f72d83c derives signed adjacent telescope and absolute decreasing-coordinate tail; candidate coordinate B_j=(A+D/b)g_j²+2C2^(-j)+sum_(r>=j)h_r consumes prior finite-mode lower floor on actual marked source estimates. af530d62/e10f6be4/791485d6 generalize existing R444/R445 physical scalar moment path with rational arithmetic/order-preserving bound embedding. fd2902af transfers polynomial moment upper bounds using selected convergence and closed order. Actual UI, test seminorms and full OS0/OS5 closure remain needed.
+
+**Controlling source cut:** instantiate full nonlinear printed-Q marked Haar transport with actual CMP122-II Eq171 and histories; attach literal finite-mode floor to actual adjacent errors; use existing regular/exceptional induction and R-operation/common regulator to derive absolute marked connecting tails (WEXT/R576 and real H1). Pay physical reference and selected target, not merely signed drift or an arbitrary Cauchy target. Use R440 same-family reconstruction for actual dense OS core and same-H gap; retain prior OS1 orientation comparison and actual physical test admissibility obligations. See linked proof for exact residuals.
+
+**Acceptance:** faa3dbf4 local exact regression 229411 assertions passed within 90s. Agda unavailable; no kernel receipt, no CI, no claim of interacting continuum integration or Clay completion. Existing owner status flags are not execution receipts.
+
+---
+
 # Current P0 — selected convergence, full-action restoration and literal finite-mode drift weld (3 December 2026)
 
 [Whole-spine corrections and proof](../physics/YMClaySelectedConvergenceFullActionFiniteModeWeld20261203.md) (22438dfd). Started at ffa35e7c; retain prior arbitrary axial source, active R250, reciprocal drift, real R278 order transport. Recovered actual real H1/H2/H3, R582 pre-gap core, literal positive-cost Wilson probe and selected finite beta/Section2 owner. #1536/#1444/#1551 heads rechecked; targeted source audit, not exhaustive merge audit.
