@@ -9,7 +9,8 @@ open import Data.List.Base using (length)
 open import Data.Maybe.Base using (just)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Properties as RP
-import Data.Rational.Tactic.RingSolver as Ring
+open import Data.Rational.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; :-_; con; _:=_)
 open import Relation.Nullary using (yes; no)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
@@ -25,7 +26,7 @@ diffEval x a b = trans (evalAdd x a (neg b))
 
 diffProduct : ∀ p a b → p ⊗ (a ⊕ negR 1ℚ ⊗ b) ≡
   p ⊗ a ⊕ negR 1ℚ ⊗ (p ⊗ b)
-diffProduct p a b = Ring.solve (p ∷ a ∷ b ∷ [])
+diffProduct p a b = solve 3 (λ p a b → p :* (a :+ con (negR 1ℚ) :* b) := p :* a :+ con (negR 1ℚ) :* (p :* b)) refl p a b
 
 differenceEmpty : ∀ a b → add a (neg b) ≡ [] →
   ∀ x → eval x a ≡ eval x b
