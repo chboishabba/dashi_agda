@@ -15,11 +15,13 @@ module DASHI.Physics.YangMills.YMClayNative1024WeightedWilsonReindexExact where
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 import Data.Vec.Base as Vec
-open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _*ℝ_; _/ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
+import DASHI.Physics.YangMills.YMClaySUNWeightedDisjointPairFibreReparamExact as Fibre
 import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceCoreExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNPeriodicWilsonDensityCoreExact as Wilson
@@ -188,3 +190,70 @@ module _
       ≡ Haar.productIntegral source physicallySortedWilsonWeight
   originalWilsonPartitionIsSortedPhysicalPartition source =
     actualWeightedReindex source actualPairProgram originalWilsonVectorWeight
+
+
+------------------------------------------------------------------------
+-- Admitted original F19 source: actual 1024-bond sort and all 64 pair
+-- changes, with exactly the original full Wilson weight and marks.
+-- The same theorem applies to Z, F, G, FG, or a source polynomial.
+------------------------------------------------------------------------
+module AdmittedOriginalF19
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : ℝ)
+    (haar : Analytic.NormalizedHaarTheory groupHere)
+  where
+
+  private
+    module H = Haar.AdmittedHaarProduct haar
+    module A = Fibre.AdmittedFibre groupHere haar
+    module W = GroupWeight groupHere value classValue exponential beta
+
+  originalMarkedWeight : (Vec.Vec Carrier Native.Count → ℝ) →
+    Vec.Vec Carrier Native.Count → ℝ
+  originalMarkedWeight mark v = W.originalWilsonVectorWeight v *ℝ mark v
+
+  sortedMarkedWeight : (Vec.Vec Carrier Native.Count → ℝ) →
+    Vec.Vec Carrier Native.Count → ℝ
+  sortedMarkedWeight mark v =
+    originalMarkedWeight mark (Haar.permuteLinks (inverseProgram W.actualPairProgram) v)
+
+  reopenedMarkedWeight : (Vec.Vec Carrier Native.Count → ℝ) →
+    Vec.Vec Carrier Native.Count → ℝ
+  reopenedMarkedWeight mark v = sortedMarkedWeight mark (A.reopenAllPairs 64 896 v)
+
+  record MarkAdmission (mark : Vec.Vec Carrier Native.Count → ℝ) : Set where
+    field
+      original : H.ProductAdmitted Native.Count (originalMarkedWeight mark)
+      sorted : H.ProductAdmitted Native.Count (sortedMarkedWeight mark)
+      reopened : H.ProductAdmitted Native.Count (reopenedMarkedWeight mark)
+      originalSort : H.PermutationAdmission (inverseProgram W.actualPairProgram)
+        (originalMarkedWeight mark) original (sortedMarkedWeight mark) sorted
+      allFibres : A.PairAdmission 896 64
+        (sortedMarkedWeight mark) sorted (reopenedMarkedWeight mark) reopened
+
+  open MarkAdmission public
+
+  literalF19MarkedNumerator :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ mark (admitted : MarkAdmission mark) →
+    H.admittedIntegral Native.Count (reopenedMarkedWeight mark) (reopened admitted)
+    ≡ H.admittedIntegral Native.Count (originalMarkedWeight mark) (original admitted)
+  literalF19MarkedNumerator ext swap bilateral mark admitted =
+    trans (A.admitted64Pair896SpectatorChange ext swap bilateral (allFibres admitted))
+      (H.admittedPermutationInvariant ext swap (originalSort admitted))
+
+  literalF19NormalizedMark :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ mark unit (admitted : MarkAdmission mark) (denominator : MarkAdmission unit) →
+    H.admittedIntegral Native.Count (reopenedMarkedWeight mark) (reopened admitted)
+      /ℝ H.admittedIntegral Native.Count (reopenedMarkedWeight unit) (reopened denominator)
+    ≡ H.admittedIntegral Native.Count (originalMarkedWeight mark) (original admitted)
+      /ℝ H.admittedIntegral Native.Count (originalMarkedWeight unit) (original denominator)
+  literalF19NormalizedMark ext swap bilateral mark unit admitted denominator =
+    cong₂ _/ℝ_
+      (literalF19MarkedNumerator ext swap bilateral mark admitted)
+      (literalF19MarkedNumerator ext swap bilateral unit denominator)
