@@ -7,9 +7,8 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Unit using (tt)
 open import Data.Empty using (⊥)
-open import Data.Fin using (Fin)
-import Data.Fin
-import Data.Sum.Base
+open import Data.Fin using (Fin) renaming (zero to fzero)
+open import Data.Sum.Base using (inj₁)
 open import Data.Product using (Σ; _,_)
 open import Relation.Binary.PropositionalEquality using (cong)
 import DASHI.Biology.SelfIndexingHyperfabricTetrationExact as Self
@@ -17,7 +16,7 @@ import DASHI.Mathematics.Complexity.PNPCostedFrontierClosureExact as Paid
 
 anchor : (h : Nat) → Self.SelfIndexedCarrier h
 anchor zero = tt
-anchor (suc h) = λ _ → Data.Fin.zero
+anchor (suc h) = λ _ → fzero
 
 liftDigit : (h : Nat) → Fin 9 → Self.SelfIndexedCarrier (suc h)
 liftDigit h d _ = d
@@ -75,4 +74,4 @@ zeroTrace p (i ∷ is) (cons h hs) rewrite h | zeroTrace p is hs = refl
 originalHit : ∀ {X I : Set} (c : Chart X I) (p : X → Bool)
   (i : I) → pull c p i ≡ true →
   Paid.Live (λ x → p x ≡ true) (decode c i ∷ [])
-originalHit c p i hi = Data.Sum.Base.inj₁ hi
+originalHit c p i hi = inj₁ hi
