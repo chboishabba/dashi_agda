@@ -1,0 +1,154 @@
+module DASHI.Geometry.SSP369CylinderObservationExact where
+
+-- Cut73: one root ticket, native prefix refinement, no fresh random
+-- choices at internal nodes. This is deterministic replay; the law
+-- of the input ticket and integer scaling are separate authorities.
+open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Agda.Builtin.Equality using (_≡_; refl)
+open import Data.List.Base using (List)
+open import Data.Maybe.Base using (Maybe; just; nothing)
+open import Data.Product.Base using (Σ; _,_; _×_)
+open import Data.Sum.Base using (inj₁; inj₂)
+open import Data.Empty using (⊥)
+open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _*_; _≤_; _<_; nonNegative; nonPositive)
+import Data.Rational.Properties as RP
+open import Relation.Nullary using (yes; no)
+open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
+open import Data.Rational.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; con; _:+_; _:*_; :-_; _:=_)
+import DASHI.Foundations.RecursiveRadixHypervoxel as H
+open import DASHI.Geometry.SSP369CylinderPathOperatorExact
+open import DASHI.Geometry.SSP369CylinderMassExact
+open import DASHI.Geometry.SSP369CylinderFactorContractionExact
+open import DASHI.Geometry.SSP369CylinderSparseTableExact
+open H using (Axis3; axis-low; axis-mid; axis-high)
+
+squareNonneg : ∀ a → 0ℚ ≤ sq a
+squareNonneg a with RP.≤-total 0ℚ a
+... | inj₁ h = subst (_≤ sq a) (RP.*-zeroˡ a)
+  (RP.*-monoʳ-≤-nonNeg a {{nonNegative h}} h)
+... | inj₂ h = subst (_≤ sq a) (RP.*-zeroˡ a)
+  (RP.*-monoʳ-≤-nonPos a {{nonPositive h}} h)
+
+axisNonneg : ∀ f → (∀ a → 0ℚ ≤ f a) → 0ℚ ≤ axisSum f
+axisNonneg f h = RP.+-mono-≤ (h axis-low) (RP.+-mono-≤ (h axis-mid) (h axis-high))
+
+cylNonneg : ∀ {n} (c : Cylinder n) (f : Field n) →
+  (∀ p → 0ℚ ≤ f p) → 0ℚ ≤ cylinderSum c f
+cylNonneg (leaf p) f h = h p
+cylNonneg (free c) f h = cylNonneg c _ (λ p → axisNonneg _ (λ a → h (append p a)))
+
+triangleNonneg : ∀ {n} (c : Cylinder n) t (fs : List (Factors n)) →
+  0ℚ ≤ triangle c t fs
+triangleNonneg {n} c t fs = subst (0ℚ ≤_) (sym (triangleExact c t fs))
+  (subst (_≤ (mass c (iterate t (fieldSum fs)) * sq (power six n)))
+    (RP.*-zeroˡ (sq (power six n)))
+    (RP.*-monoʳ-≤-nonNeg (sq (power six n)) {{nonNegative (squareNonneg (power six n))}}
+      (cylNonneg c _ (λ p → squareNonneg (iterate t (fieldSum fs) p)))))
+
+-- Absolute offset of each child relative to its parent. The right
+-- associated mass sum is the native axisSum order 3,6,9.
+childWeight : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) → Axis3 → ℚ
+childWeight c t fs a = triangle (splitChild (free c) a) t fs
+
+before : (Axis3 → ℚ) → Axis3 → ℚ
+before w axis-low = 0ℚ
+before w axis-mid = w axis-low
+before w axis-high = w axis-low + w axis-mid
+
+childEnd : (Axis3 → ℚ) → Axis3 → ℚ
+childEnd w a = before w a + w a
+
+lastEnd : ∀ w → childEnd w axis-high ≡ axisSum w
+lastEnd w = RP.+-assoc (w axis-low) (w axis-mid) (w axis-high)
+
+-- Native cylinder partition pays the width of the final boundary.
+childLastExact : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) →
+  childEnd (childWeight c t fs) axis-high ≡ triangle (free c) t fs
+childLastExact c t fs = trans (lastEnd (childWeight c t fs)) (sym (trianglePartition c t fs))
+
+record Inside (u lo w : ℚ) : Set where
+  constructor inside
+  field
+    lower : lo ≤ u
+    upper : u < lo + w
+open Inside
+
+check : ∀ u lo w → Maybe (Inside u lo w)
+check u lo w with lo RP.≤? u | u RP.<? (lo + w)
+... | yes l | yes h = just (inside l h)
+... | _ | _ = nothing
+
+-- A zero width interval cannot admit any ticket.
+zeroImpossible : ∀ {u lo} → Inside u lo 0ℚ → ⊥
+zeroImpossible {u} {lo} h =
+  RP.<-irrefl refl (RP.≤-<-trans (lower h)
+    (subst (u <_) (RP.+-identityʳ lo) (upper h)))
+
+-- A receipt is indexed by the actual cylinder; branches refer to
+-- splitChild and a native Site, not a new address representation.
+data Route : ∀ {n : Nat} → Cylinder n → Site n → Set where
+  atLeaf : ∀ {n} (p : Site n) → Route (leaf p) p
+  through : ∀ {m} {c : Cylinder m} {p : Site (suc m)} (a : Axis3) →
+    Route (splitChild (free c) a) p → Route (free c) p
+
+-- Offset accumulated along the original native path.
+routeOffset : ∀ {n} {c : Cylinder n} {p} → Route c p →
+  Nat → List (Factors n) → ℚ
+routeOffset (atLeaf p) t fs = 0ℚ
+routeOffset (through {c = c} a r) t fs =
+  before (childWeight c t fs) a + routeOffset r t fs
+
+record Receipt {n : Nat} (c : Cylinder n) (t : Nat)
+    (fs : List (Factors n)) (u lo : ℚ) : Set where
+  constructor receipt
+  field
+    site : Site n
+    route : Route c site
+    admitted : Inside u (lo + routeOffset route t fs) (triangle (leaf site) t fs)
+open Receipt
+
+promote : ∀ {n} {c : Cylinder n} {t fs u lo} a →
+  Receipt (splitChild (free c) a) t fs u (lo + before (childWeight c t fs) a) →
+  Receipt (free c) t fs u lo
+promote {c = c} {t} {fs} {u} {lo} a (receipt p r h) =
+  receipt p (through a r)
+    (subst (λ start → Inside u start (triangle (leaf p) t fs))
+      (RP.+-assoc lo (before (childWeight c t fs) a) (routeOffset r t fs)) h)
+
+mapReceipt : ∀ {n} {c : Cylinder n} {t fs u lo} a →
+  Maybe (Receipt (splitChild (free c) a) t fs u (lo + before (childWeight c t fs) a)) →
+  Maybe (Receipt (free c) t fs u lo)
+mapReceipt a nothing = nothing
+mapReceipt a (just h) = just (promote a h)
+
+-- The original single root ticket u is kept unchanged. Only its
+-- absolute cylinder offset is updated. Each step asks for at most
+-- three child masses; no dense enumeration or entropy is invoked.
+walk : ∀ {n} → Nat → (c : Cylinder n) → (t : Nat) →
+  (fs : List (Factors n)) → (u lo : ℚ) → Maybe (Receipt c t fs u lo)
+walk fuel (leaf p) t fs u lo with check u (lo + 0ℚ) (triangle (leaf p) t fs)
+... | nothing = nothing
+... | just h = just (receipt p (atLeaf p) h)
+walk zero (free c) t fs u lo = nothing
+walk (suc fuel) (free c) t fs u lo with check u lo (triangle (free c) t fs)
+... | nothing = nothing
+... | just h with u RP.<? (lo + childWeight c t fs axis-low)
+...   | yes _ = mapReceipt axis-low
+  (walk fuel (splitChild (free c) axis-low) t fs u (lo + before (childWeight c t fs) axis-low))
+...   | no _ with u RP.<? (lo + childEnd (childWeight c t fs) axis-mid)
+...     | yes _ = mapReceipt axis-mid
+  (walk fuel (splitChild (free c) axis-mid) t fs u (lo + before (childWeight c t fs) axis-mid))
+...     | no _ = mapReceipt axis-high
+  (walk fuel (splitChild (free c) axis-high) t fs u (lo + before (childWeight c t fs) axis-high))
+
+observe : ∀ {n} t (fs : List (Factors n)) u → Maybe (Receipt (whole n) t fs u 0ℚ)
+observe {n} t fs u = walk n (whole n) t fs u 0ℚ
+
+-- Every accepted receipt proves the original leaf interval, and
+-- therefore cannot point to a zero mass. Completeness of the
+-- executable walk for every in-range ticket is a separate proof.
+acceptedPositive : ∀ {n} {c : Cylinder n} {t fs u lo} →
+  (h : Receipt c t fs u lo) → triangle (leaf (site h)) t fs ≡ 0ℚ → ⊥
+acceptedPositive {t = t} {fs = fs} {u = u} {lo = lo} h eq =
+  zeroImpossible (subst (Inside u (lo + routeOffset (route h) t fs)) eq (admitted h))
