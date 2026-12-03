@@ -165,3 +165,20 @@ thermalStorageWeld c k h t u e q p = R.solve-∀ c k h t u e q p
 -- Receiver useful and parasitic losses are disjoint shares.
 receiverPartition : (η w : ℚ) → η * w + (1ℚ - η) * w ≡ w
 receiverPartition η w = R.solve-∀ η w
+
+
+-- Source backreaction in one real power-normalized incident/outgoing mode.
+-- Complex quadratures and weighted vector lifting are separate obligations.
+incidentOutgoingWork : (a k x : ℚ) →
+  a * a - (a - k * x) * (a - k * x)
+    ≡ x * ((k * a + k * a) - k * k * x)
+incidentOutgoingWork a k x = R.solve-∀ a k x
+
+-- Critical coupling comparison after clearing positive denominators.
+-- When m²=t²+d² and m>0 the right side is a nonnegative square.
+criticalCouplingGap : (m g t d : ℚ) →
+  m * ((t + g) * (t + g) + d * d)
+    - g * ((t + m) * (t + m) + d * d)
+    ≡ m * (m - g) * (m - g)
+      + (m - g) * (t * t + d * d - m * m)
+criticalCouplingGap m g t d = R.solve-∀ m g t d
