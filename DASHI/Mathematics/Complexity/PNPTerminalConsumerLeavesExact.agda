@@ -29,6 +29,18 @@ import DASHI.Mathematics.Complexity.PNotEqualsNPDirectSATLowerBoundExact as Dire
 import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
 import DASHI.Mathematics.Complexity.PNotEqualsNPClayCoreExact as Clay
 
+import DASHI.Mathematics.Complexity.PNotEqualsNPDiagonalizationSourceAtlasExact as Atlas
+
+chmy2021 : Atlas.ComplexitySource
+chmy2021 = Atlas.complexitySource
+  "Mahdi Cheraghchi; Shuichi Hirahara; Dimitrios Myrisiotis; Yuichi Yoshida"
+  "One-Tape Turing Machine and Branching Program Lower Bounds for MCSP"
+  2021
+  "STACS 2021, Theorem 1; ECCC TR20-103 rev.1 Appendix A, Theorem 47"
+  "doi:10.4230/LIPIcs.STACS.2021.23"
+  Atlas.metaComplexityContext Atlas.verifiedDOI
+  "External conditional magnification only. AND/OR/NOT basis and one-way input/two-way work tape. No HAt inhabitant, threshold transfer or native machine-cost closure supplied."
+
 Source : Set
 Source = Cook.BooleanFormula
 
