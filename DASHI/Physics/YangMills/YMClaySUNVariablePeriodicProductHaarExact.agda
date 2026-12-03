@@ -26,11 +26,12 @@ open import Data.Vec.Base using (Vec)
 open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; -ℝ_; _≤ℝ_; _<ℝ_; _/ℝ_; mulOneʳ; mulNonnegative; divℝ-nonnegative; strictToNonnegative;
-   divℝ-le-one; divℝ-nonpositive; ≤ℝ-refl; ≤ℝ-antisym; mulZeroʳ; *-distribˡ-+; *-assoc; *-comm; mulMonotoneNonnegative; _-ℝ_)
+   divℝ-le-one; divℝ-one-le; divℝ-nonpositive; ≤ℝ-refl; ≤ℝ-antisym; mulZeroʳ; mulZeroˡ; *-distribˡ-+; *-assoc; *-comm; mulMonotoneNonnegative; _-ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
+import DASHI.Physics.YangMills.YMClayE1VariableCutoffCylinderLimitExact as E1
 import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
 import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
@@ -310,3 +311,176 @@ module AdmittedGroupWilson
             (nn (Codec.decodeOriginalBonds (suc n) v))
             (upper (Codec.decodeOriginalBonds (suc n) v)))))
       (partitionPositive strict denominator)
+
+
+------------------------------------------------------------------------
+-- Same original finite source, now in the EXISTING selected E1 consumer.
+-- Cutoff is an explicit trajectory (e.g. even tori); beta is indexed by
+-- that trajectory. No all-function Haar or all-sequence limit authority.
+-- Ordinary positive-denominator linear division laws are the real-field
+-- input, not a false positivity law for arbitrary nonzero denominators.
+------------------------------------------------------------------------
+module AdmittedWilsonE1
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (cutoff : Nat → Nat)
+    (beta : Nat → ℝ)
+    (haar : Analytic.NormalizedHaarTheory groupHere)
+  where
+
+  private
+    module H = Product.AdmittedHaarProduct haar
+    module W (stage : Nat) = AdmittedGroupWilson groupHere value classValue
+      exponential (cutoff stage) (beta stage) haar
+
+  Configuration : Nat → Set
+  Configuration stage = Variable.GroupPeriodicLinks groupHere (cutoff stage)
+
+  Measure : Nat → Set
+  Measure stage = H.ProductAdmitted (W.linkCount stage) (W.weight stage)
+
+  record SelectedTests : Set₁ where
+    field
+      Observable : Set
+      realization : E1.CylinderRealization Configuration Observable ℝ
+      weightAdmitted : ∀ stage → Measure stage
+      testAdmitted : ∀ stage observable →
+        H.ProductAdmitted (W.linkCount stage)
+          (W.weightedMark stage (E1.realization realization stage observable))
+      zeroMeaning : ∀ stage links →
+        E1.realization realization stage (E1.zeroObservable realization) links ≡ 0ℝ
+      oneMeaning : ∀ stage links →
+        E1.realization realization stage (E1.oneObservable realization) links ≡ 1ℝ
+      addMeaning : ∀ stage f g links →
+        E1.realization realization stage (E1.addObservable realization f g) links ≡
+          E1.realization realization stage f links +ℝ E1.realization realization stage g links
+      scaleMeaning : ∀ stage a f links →
+        E1.realization realization stage (E1.scalarObservable realization a f) links ≡
+          a *ℝ E1.realization realization stage f links
+      Positive : Observable → Set
+      positiveMeaning : ∀ stage observable → Positive observable →
+        ∀ links → 0ℝ ≤ℝ E1.realization realization stage observable links
+
+  open SelectedTests public
+
+  finiteMoment : (s : SelectedTests) → Nat → Observable s → ℝ
+  finiteMoment s stage observable = W.expectation stage (weightAdmitted s stage)
+    (E1.realization (realization s) stage observable) (testAdmitted s stage observable)
+
+  module FiniteLaws
+      (ext : H.OneExtensional)
+      (add : H.OneAdd)
+      (scale : H.OneScale)
+      (positive : H.OneNonnegative)
+      (strict : H.OneStrictlyPositive)
+      (divideAdd : ∀ a b z → 0ℝ <ℝ z →
+        (a +ℝ b) /ℝ z ≡ a /ℝ z +ℝ b /ℝ z)
+      (divideScale : ∀ a b z → 0ℝ <ℝ z →
+        (a *ℝ b) /ℝ z ≡ a *ℝ (b /ℝ z))
+    where
+
+    finiteZero : ∀ s stage → finiteMoment s stage (E1.zeroObservable (realization s)) ≡ 0ℝ
+    finiteZero s stage =
+      let z = W.partition stage (weightAdmitted s stage)
+          pos = W.partitionPositive stage strict (weightAdmitted s stage)
+          massZero = trans
+            (H.admittedScale scale (W.linkCount stage) 0ℝ
+              (W.weight stage) _ (weightAdmitted s stage)
+              (testAdmitted s stage (E1.zeroObservable (realization s)))
+              (λ v → trans
+                (cong (W.weight stage v *ℝ_)
+                  (zeroMeaning s stage (Codec.decodeOriginalBonds (suc (cutoff stage)) v)))
+                (trans (mulZeroʳ (W.weight stage v)) (sym (mulZeroˡ (W.weight stage v))))))
+            (mulZeroˡ z)
+      in trans (cong (λ mass → mass /ℝ z) massZero)
+        (≤ℝ-antisym (divℝ-nonpositive ≤ℝ-refl pos) (divℝ-nonnegative ≤ℝ-refl pos))
+
+    finiteOne : ∀ s stage → finiteMoment s stage (E1.oneObservable (realization s)) ≡ 1ℝ
+    finiteOne s stage =
+      let z = W.partition stage (weightAdmitted s stage)
+          pos = W.partitionPositive stage strict (weightAdmitted s stage)
+          massOne = H.admittedCongruent ext (W.linkCount stage) _ _
+            (testAdmitted s stage (E1.oneObservable (realization s))) (weightAdmitted s stage)
+            (λ v → trans
+              (cong (W.weight stage v *ℝ_)
+                (oneMeaning s stage (Codec.decodeOriginalBonds (suc (cutoff stage)) v)))
+              (mulOneʳ (W.weight stage v)))
+      in trans (cong (λ mass → mass /ℝ z) massOne)
+        (≤ℝ-antisym (divℝ-le-one ≤ℝ-refl pos) (divℝ-one-le ≤ℝ-refl pos))
+
+    finiteAdd : ∀ s stage f g →
+      finiteMoment s stage (E1.addObservable (realization s) f g) ≡
+        finiteMoment s stage f +ℝ finiteMoment s stage g
+    finiteAdd s stage f g =
+      let z = W.partition stage (weightAdmitted s stage)
+          pos = W.partitionPositive stage strict (weightAdmitted s stage)
+          mf = W.numerator stage (E1.realization (realization s) stage f) (testAdmitted s stage f)
+          mg = W.numerator stage (E1.realization (realization s) stage g) (testAdmitted s stage g)
+          massAdd = H.admittedAdd add (W.linkCount stage) _ _ _
+            (testAdmitted s stage f) (testAdmitted s stage g)
+            (testAdmitted s stage (E1.addObservable (realization s) f g))
+            (λ v → trans
+              (cong (W.weight stage v *ℝ_)
+                (addMeaning s stage f g (Codec.decodeOriginalBonds (suc (cutoff stage)) v)))
+              (*-distribˡ-+ (W.weight stage v) _ _))
+      in trans (cong (λ mass → mass /ℝ z) massAdd) (divideAdd mf mg z pos)
+
+    finiteScale : ∀ s stage a f →
+      finiteMoment s stage (E1.scalarObservable (realization s) a f) ≡
+        a *ℝ finiteMoment s stage f
+    finiteScale s stage a f =
+      let z = W.partition stage (weightAdmitted s stage)
+          pos = W.partitionPositive stage strict (weightAdmitted s stage)
+          mf = W.numerator stage (E1.realization (realization s) stage f) (testAdmitted s stage f)
+          massScale = H.admittedScale scale (W.linkCount stage) a _ _
+            (testAdmitted s stage f) (testAdmitted s stage (E1.scalarObservable (realization s) a f))
+            (λ v → let x = E1.realization (realization s) stage f
+                             (Codec.decodeOriginalBonds (suc (cutoff stage)) v)
+                       w = W.weight stage v
+                   in trans (cong (w *ℝ_)
+                        (scaleMeaning s stage a f (Codec.decodeOriginalBonds (suc (cutoff stage)) v)))
+                      (trans (sym (*-assoc w a x))
+                        (trans (cong (λ q → q *ℝ x) (*-comm w a)) (*-assoc a w x))))
+      in trans (cong (λ mass → mass /ℝ z) massScale) (divideScale a mf z pos)
+
+    finitePositive : ∀ s stage f → Positive s f → 0ℝ ≤ℝ finiteMoment s stage f
+    finitePositive s stage f nn =
+      W.expectationPositive stage positive strict (weightAdmitted s stage)
+        (E1.realization (realization s) stage f) (testAdmitted s stage f)
+        (positiveMeaning s stage f nn)
+
+    -- Only actual selected convergence is supplied. The entire finite
+    -- normalization and order algebra above is derived on the same source.
+    asSelectedE1 :
+      (s : SelectedTests)
+      (laws : E1.SelectedScalarConvergence ℝ) →
+      0ℝ ≡ E1.zero laws → 1ℝ ≡ E1.one laws →
+      (∀ x y → x +ℝ y ≡ E1.add laws x y) →
+      (∀ x y → x *ℝ y ≡ E1.multiply laws x y) →
+      (∀ x → 0ℝ ≤ℝ x → E1.Nonnegative laws x) →
+      (limit : Observable s → ℝ) →
+      (∀ f → E1.Converges laws (λ stage → finiteMoment s stage f) (limit f)) →
+      E1.ActualVariableCutoffCylinderFamily Configuration Measure
+        (Observable s) ℝ (realization s) laws
+    asSelectedE1 s laws zeroEq oneEq addEq scaleEq nonnegative limit converges = record
+      { finitePhysicalMeasure = weightAdmitted s
+      ; Admitted = λ stage measure mark →
+          H.ProductAdmitted (W.linkCount stage) (W.weightedMark stage mark)
+      ; originalNormalizedExpectation = W.expectation
+      ; selectedAdmission = testAdmitted s
+      ; finiteExpectation = finiteMoment s
+      ; finiteExpectationIsOriginalWilson = λ _ _ → refl
+      ; finiteZero = λ stage → trans (finiteZero s stage) zeroEq
+      ; finiteOne = λ stage → trans (finiteOne s stage) oneEq
+      ; finiteAdd = λ stage f g → trans (finiteAdd s stage f g)
+          (addEq (finiteMoment s stage f) (finiteMoment s stage g))
+      ; finiteScale = λ stage a f → trans (finiteScale s stage a f)
+          (scaleEq a (finiteMoment s stage f))
+      ; PositiveCylinder = Positive s
+      ; finitePositive = λ stage f nn → nonnegative _ (finitePositive s stage f nn)
+      ; continuumExpectation = limit
+      ; originalWilsonConverges = converges
+      }
