@@ -247,3 +247,17 @@ roundTripTimeGap : (a b : ℚ) →
   (a + b) * (a + b) - (a * b + a * b + a * b + a * b)
     ≡ (a - b) * (a - b)
 roundTripTimeGap a b = R.solve-∀ a b
+
+
+-- Equal-and-opposite species/neutral drag forces consume the relative
+-- kinetic energy once. Thermal deposition must use this same loss.
+multifluidRelativeDrag : (a b d : ℚ) →
+  a * (d * (a - b)) + b * (d * (b - a))
+    ≡ d * (a - b) * (a - b)
+multifluidRelativeDrag a b d = R.solve-∀ a b d
+
+-- Ionization of one neutral into one positive ion and one electron.
+-- Species/element conservation and reaction energetics are separate premises.
+ionPairChargeExchange : (i e r q : ℚ) →
+  q * (i + r) - q * (e + r) ≡ q * i - q * e
+ionPairChargeExchange i e r q = R.solve-∀ i e r q
