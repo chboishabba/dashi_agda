@@ -6,15 +6,27 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 ## Abstract
 
-We state a common strict-margin implication for scale-resolved dynamics and distinguish its elementary ordered-scalar proof from a typed consumer interface. If R'≤P−A, P≤θA, θ<1 and A>0, then R'≤−(1−θ)A<0. The repository packages NS, Yang–Mills and Gate 3 instantiations. The generic Agda MarginFunctional supplies the implication as a field rather than proving it on an ordered field; formal receipt acceptance does not establish the scalar theorem or its concrete physical premises. Original-carrier negative controls and finite-to-continuum boundaries govern the remaining work.
+We prove elementary strict-margin comparison, integrated and quantitative decay, with exact counterexamples to promotion from pointwise strictness alone. The existing shared NS, Yang–Mills and Gate 3 consumers are conditional applications, not proofs of their physical estimates. The standalone mathematical contribution is independent of Clay closure; native ordered-scalar certification remains separate.
 
 ## Main results and proof dependencies
 
-### Ordered-scalar theorem
-For real scalars, subtract A from P≤θA and combine with R'≤P−A. Since 1−θ>0 and A>0, (1−θ)A>0. The signed margin A−P=A(1−P/A), hence for positive A, P/A<1 if and only if A−P>0. This is an ordinary mathematical derivation; the existing generic record encodes the implication as a supplied field and does not formalize this ordered-field derivation.
+### Proposition 1 — integrated strict absorption and ratio equivalence
 
-### Actual domain instantiations
-The NS tail, YM polymer and Gate 3 projection estimates must be established on their original physical domains. A common ratio notation cannot transport positivity through an infinite-depth or continuum limit. Preserve the unrestricted NS W2 and finite-transfer-versus-continuum YM negative controls. Only explicit ordered-scalar proof and actual domain-specific source estimates are substantive further obligations.
+Let R be absolutely continuous on [0,T], P,A measurable real functions with P−A integrable, A>0 almost everywhere, θ<1 almost everywhere, P≤θA and R′≤P−A. Assume (1−θ)A integrable. Then R′≤−(1−θ)A and
+
+    R(t)+∫_0^t (1−θ(s))A(s) ds ≤ R(0).
+
+Proof. Subtract A and apply the fundamental theorem for absolutely continuous functions. At A>0, P/A<1 iff P<A iff A−P>0, by positive multiplication and division. This proves the scalar result without asserting any physical premise.
+
+### Proposition 2 — quantitative rate requires a cumulative budget
+
+If R≥0 and (1−θ)A≥b(t)R with b nonnegative locally integrable, the integrating factor yields R(t)≤R(0) exp(−∫_0^t b). Thus A≥cR and θ≤1−δ with c,δ>0 give exponential decay, while divergence of ∫b suffices for convergence to zero. For discrete R_(n+1)≤(1−δ_n)R_n with R_n≥0 and 0≤δ_n≤1, induction and 1−x≤e^(−x) give R_n≤R_0 exp(−Σ_(j<n)δ_j).
+
+Strict decrease alone does not imply a zero limit: R(t)=1+e^(−t), P=0, A=e^(−t), θ=0 satisfies strict absorption yet tends to 1. R(t)=1/(1+t), A=R, P=(1−1/(1+t))A, θ=P/A has only algebraic decay. These counterexamples separate a strict pointwise margin from uniform or cumulative control.
+
+### Scope
+
+These classical ordered-scalar and comparison arguments are self-contained as a methods contribution. NS production/dissipation, YM polymer/covariance and Gate3 frame estimates are distinct physical premises. The existing Agda grammar supplies the scalar implication as a field; native certification remains separate. No new classical inequality or Clay result is claimed.
 
 ## Original source owners and evidence
 

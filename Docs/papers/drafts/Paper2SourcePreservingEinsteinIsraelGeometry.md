@@ -6,7 +6,7 @@ Revised 3 December 2026. Independent working manuscript; not submitted, peer rev
 
 ## Abstract
 
-We investigate source-preserving dimensional reduction through signed Hopf connections, periodic Kaluza–Klein fibres, Einstein–Israel junction geometry and AdS tensor spectra. Conditional intrinsic/normal evolution, finite-collar transmission and regular constrained complements establish precise geometric reductions, not global curved existence. Complementary numerical Einstein–scalar–Vlasov equilibria provide nonlinear neutral sources and restricted energy-Casimir and linear-current tests. The failed n=1 occupation fixture is repaired at sampled n=3,4 using the existing KK tower; this is not a quantum-state, lifetime or global stability theorem. The common physical action, source, receiver, spectrum and work remain the controlling admission problem.
+We investigate source-preserving Hopf/KK reduction, Einstein–Israel geometry and constrained source evolution. Conditional finite-collar inverses are complemented by nonlinear neutral Einstein–scalar–Vlasov equilibria, occupation-screened KK modes, finite current and executed fixed-count monopole/coupled quadrupole diagnostics. A restricted stationary magnetic accessibility obstruction distinguishes the prepared family from smooth collisionless canonical evolution. Global constrained inverse, full stability, actual spectrum/action, preparation and same-event receiver/work remain unproved.
 
 ## Main results and proof dependencies
 
@@ -21,6 +21,14 @@ W48 solves finite-domain nonlinear static spherical Einstein–scalar–Vlasov e
 ### Exact physical frontier
 
 Retain the W50 n=1 negative control, and use W51 n=3,4 as current sampled comparators. Establish actual quantum/interaction lifetime, collisional mode-changing and annihilation constraints, complete dynamically accessible energy-Casimir coercivity, self-consistent metric/scalar continuation of the existing finite-amplitude fixed-background current and distinct W42 balanced topology. W49 azimuthal current does not supply W42 meridional current. Complete global regular/asymptotic enclosure, physical spectrum and same-action receiver/work. No device or physical unification claim. [W48–51 ledger](https://github.com/chboishabba/dashi_agda/blob/eaa2a0c0842bc18f97098728bbc312a612b792a8/Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md).
+
+### Prepared finite-current family and accessible stability
+
+W52 constructs finite-amplitude fixed-background current. [W53](https://github.com/chboishabba/dashi_agda/blob/485e487ddfa2f9623d912a289dcb59f1459b8d29/Docs/proofs/EngineeredGravityFixedCountBackreaction20261203.md) reports executed fixed-count monopole, four fixed-metric quadrupole BVPs and four ordinary-circle reference rate campaigns. Fine count residuals ~2.56e−17; same-Jordan-radius inward acceleration changes +2.4368e−9/+2.4438e−9, not attenuation. [W54](https://github.com/chboishabba/dashi_agda/blob/485e487ddfa2f9623d912a289dcb59f1459b8d29/Docs/proofs/EngineeredGravityCoupledQuadrupoleAccessibility20261203.md) derives coupled static l=2 metric/scalar equations and reports four forced and sixteen homogeneous BVPs, fine residuals below 1e−8 and sampled interface singular values near (5.00085,4.66368). These are finite-domain prepared-family diagnostics, not global nonlinear existence.
+
+Under neutral isotropic decreasing equilibrium, smooth canonical rearrangements, skew-adjoint occupied transport and no boundary work, the W54 obstruction ∫ NZ|δB|²+Σ∫(−φ′)h_s²=0 excludes a nonzero first-order stationary accessible magnetic tangent. W53 fixed-count family changes quadratic Casimir by ~2.10e−4. Prepared ensemble and collisionless accessible path are distinct; no smooth stationary magnetic bifurcation from this reference.
+
+W55 [orbit projection](https://github.com/chboishabba/dashi_agda/blob/eb90474d26d6949cb218fb8a004311bb4cdc6743/scripts/check_engineered_gravity_w55_orbits.py) and [Volterra kinetic bound](https://github.com/chboishabba/dashi_agda/blob/eb90474d26d6949cb218fb8a004311bb4cdc6743/scripts/check_engineered_gravity_w55_kinetic_bound.py) implement n=3,4 orbit/momentum measure and fixed-metric l=0,2 projected Ritz comparison plus sampled radial kinetic-only lower bound 1−cross−square. No W55 execution receipt recovered at this head; implemented only. Rigorous all-mode accessible Hessian, metric constraints, spectral enclosures, full prepared inverse, actual preparation/lifetime/receiver remain.
 
 ## Original source owners and evidence
 

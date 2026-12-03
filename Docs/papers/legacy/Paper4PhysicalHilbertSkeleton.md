@@ -6,12 +6,26 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 ## Abstract
 
-We describe finite depth embeddings, finite quotient Hilbert staging and concrete one-point Stone, continuity and generator witnesses, with existing GNS and operator-graph consumers. The source-defined Stone bundle assumes its group, continuity and symmetry laws; modular GNS packaging is not an independently proved physical universal property. The physical frontier is parametric multiplication/positive-state descent and a noncollapsed filtered-colimit carrier, followed by original physical traversal and self-adjoint-domain attachment. Finite g-TPS or same-energy graph correspondence alone does not produce the physical completion.
+Finite Hilbert staging, one-point Stone witnesses and bidirectional energy graph transport are distinct from the physical continuum. Selected Wilson expectation/Gram closure provides conditional reflected positivity and same-family reconstruction without an unrestricted limit. The actual positive-state local algebra, compatible filtered colimit, GNS quotient and completion, strongly continuous real-time evolution and self-adjoint domains on the same noncollapsed physical H remain the controlling inputs.
 
 ## Main results and proof dependencies
 
 ### Existing finite construction and its actual extension
 The one-point finite Stone carrier has a concrete generator and strong-continuity witness, but not evidence of a noncollapsed physical infinite-depth quotient. The actual pre-C* multiplication and positive-state/null-ideal laws, compatible local-algebra colimit and quotient inner product must be supplied on the physical carrier. Only then can the original traversal and real-time topology, unitary group and self-adjoint operator domain be attached to the same physical H. Euclidean transfer and real-time unitary are distinct. Do not equate the source record's total-carrier symmetry field with the unbounded-operator Stone theorem.
+
+### Selected physical convergence and pre-gap recovery
+
+The diagonal is literally μ_n=μ_(n,V(n)). [PreferredDiagonalExpectationProducerExact](https://github.com/chboishabba/dashi_agda/blob/7d4061fcf9d14b1a291eca6370a17ebff2ddbdfd/DASHI/Physics/YangMills/BalabanClayT5PreferredDiagonalExpectationProducerExact.agda) (07fcc82f) and [DiagonalFiniteVolumeSameObjectExact](https://github.com/chboishabba/dashi_agda/blob/7d4061fcf9d14b1a291eca6370a17ebff2ddbdfd/DASHI/Physics/YangMills/BalabanClayT5DiagonalFiniteVolumeSameObjectExact.agda) (cc8094f6) give the selected finite-volume equality by refl, including canonicalDiagonalFiniteVolumeSameObject. No independent diagonal-measure transport remains; actual finite-volume measures, moments and tails still need construction.
+
+For actual quadrature, volume and cutoff errors e_Q(n),e_V(n),e_C(n), the triangle inequality gives |E_n−E|≤e(n)=e_Q(n)+e_V(n)+e_C(n); the Cauchy bound is e(n)+e(m), or 2e(min(n,m)) for antitone tails. Existing [quadrature staged tail](https://github.com/chboishabba/dashi_agda/blob/7d4061fcf9d14b1a291eca6370a17ebff2ddbdfd/DASHI/Physics/YangMills/BalabanClayT5QuadratureStagedDiagonalTailExact.agda) (aaea57f5) and [staged diagonal tail](https://github.com/chboishabba/dashi_agda/blob/7d4061fcf9d14b1a291eca6370a17ebff2ddbdfd/DASHI/Physics/YangMills/BalabanClayT5StagedDiagonalTailExact.agda) (ce4e90e7) implement these transports on supplied actual vanishing tails.
+
+[selected Gram closure](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/YangMills/BalabanClayT5SelectedWeakGramReflectionClosureExact.agda) (aaddbfc6) derives continuum reflection positivity from actual expectation continuity on admissible reflected products, finite sums and nonnegative closure. [R435 selected topology](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/YangMills/BalabanClayT5SelectedWeakTopologyMeaningRound435Exact.agda) (2ebfad42) derives cluster agreement via subsequence preservation and uniqueness. The determining class, topology and separation remain actual inputs; SelectedCompactUniqueFullSequenceExact still takes its compact-unique implication as authority.
+
+Crucially, [R440](https://github.com/chboishabba/dashi_agda/blob/7d4061fcf9d14b1a291eca6370a17ebff2ddbdfd/DASHI/Physics/YangMills/BalabanClayT5BoundedWeakPreGapCoreRound440Exact.agda) (e152fbdb) supplies selectedSameFamilyCoreRecovery into R425 and selectedCovarianceMagnitudeBelowEnvelope through scalar R278, with definitionally identical measures and no total scalar limit or prior clustering. Reconstruction is still a supplied function; actual test meaning, positive cone, OS1 action discrepancy, A/B envelope and nontrivial same-H remain. The legacy literal/cylinder OS2 modules still take CanonicalRealLimitLaws; reuse R440 rather than reimplement OS2. Source inspected, not freshly kernel checked.
+
+### Classical GNS construction on the actual state
+
+For a unital C*-algebra A and positive state φ, Cauchy–Schwarz gives |φ(a* b)|²≤φ(a*a)φ(b*b). N_φ={a:φ(a*a)=0} is a left ideal since φ(a* c*c a)≤||c||²φ(a*a). Thus ⟨[a],[b]⟩=φ(a*b) descends and completion gives H_φ, bounded left multiplication π(c) and cyclic [1]. This classical construction specifies the required actual local C*-algebra and state; one-point Hilbert or Set-valued receipts do not supply them. OS reflection positivity alone does not establish noncollapse, self-adjointness or representation semantics.
 
 ## Original source owners and evidence
 

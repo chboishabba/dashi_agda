@@ -6,7 +6,7 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 ## Abstract
 
-The finite DCHoTT and Lorentzian valuation-metric chain stages connection, curvature and Einstein tensors on an indexed carrier. These finite identities are distinct from the revived continuum Einstein–Israel and Hopf/KK manuscript, which now includes conditional boundary and source constructions and numerical nonlinear Einstein–scalar–Vlasov equilibria. Neither finite geometry nor numerical comparators prove continuum DCHoTT equivalence, the full sourced Einstein equations or physical unification. The revived Paper 2 is the current independent gravity candidate; this earlier manuscript remains its finite mathematical antecedent.
+Finite DCHoTT and valuation-metric geometry stages connection, curvature and Einstein tensors. The separate revived continuum manuscript contains numerical neutral equilibria, finite current, fixed-count monopole and coupled quadrupole diagnostics, and a restricted accessibility obstruction. Neither establishes continuum DCHoTT equivalence or physical unification. This older draft remains the finite antecedent.
 
 ## Main results and proof dependencies
 
@@ -14,6 +14,14 @@ The finite DCHoTT and Lorentzian valuation-metric chain stages connection, curva
 The finite B0 and Gate 4 carrier is an antecedent, not identification of a continuum metric. The [revived Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now contains the complete independent gravity draft through BR229 and complementary W48–51 source comparison. Do not conflate finite zero-table curvature, conditional local analytic development and physical source admission.
 
 W50 retains the failed n=1 occupation control. The newer W51 independently solves n=1..4 on the same existing tower, with sampled n=3,4 passing the semiclassical occupation bound at g=6 (n=3 also passes g=2). Full quantum-state and lifetime, global constrained stability, self-consistent finite-current backreaction, receiver/work and spectrum remain separate. See [W51 source correction](https://github.com/chboishabba/dashi_agda/blob/eaa2a0c0842bc18f97098728bbc312a612b792a8/Docs/proofs/EngineeredGravityTowerOccupationCorrection20261203.md). The finite DCHoTT continuum equivalence and physical W4 stress remain independent.
+
+### Prepared finite-current family and accessible stability
+
+W52 constructs finite-amplitude fixed-background current. [W53](https://github.com/chboishabba/dashi_agda/blob/485e487ddfa2f9623d912a289dcb59f1459b8d29/Docs/proofs/EngineeredGravityFixedCountBackreaction20261203.md) reports executed fixed-count monopole, four fixed-metric quadrupole BVPs and four ordinary-circle reference rate campaigns. Fine count residuals ~2.56e−17; same-Jordan-radius inward acceleration changes +2.4368e−9/+2.4438e−9, not attenuation. [W54](https://github.com/chboishabba/dashi_agda/blob/485e487ddfa2f9623d912a289dcb59f1459b8d29/Docs/proofs/EngineeredGravityCoupledQuadrupoleAccessibility20261203.md) derives coupled static l=2 metric/scalar equations and reports four forced and sixteen homogeneous BVPs, fine residuals below 1e−8 and sampled interface singular values near (5.00085,4.66368). These are finite-domain prepared-family diagnostics, not global nonlinear existence.
+
+Under neutral isotropic decreasing equilibrium, smooth canonical rearrangements, skew-adjoint occupied transport and no boundary work, the W54 obstruction ∫ NZ|δB|²+Σ∫(−φ′)h_s²=0 excludes a nonzero first-order stationary accessible magnetic tangent. W53 fixed-count family changes quadratic Casimir by ~2.10e−4. Prepared ensemble and collisionless accessible path are distinct; no smooth stationary magnetic bifurcation from this reference.
+
+W55 [orbit projection](https://github.com/chboishabba/dashi_agda/blob/eb90474d26d6949cb218fb8a004311bb4cdc6743/scripts/check_engineered_gravity_w55_orbits.py) and [Volterra kinetic bound](https://github.com/chboishabba/dashi_agda/blob/eb90474d26d6949cb218fb8a004311bb4cdc6743/scripts/check_engineered_gravity_w55_kinetic_bound.py) implement n=3,4 orbit/momentum measure and fixed-metric l=0,2 projected Ritz comparison plus sampled radial kinetic-only lower bound 1−cross−square. No W55 execution receipt recovered at this head; implemented only. Rigorous all-mode accessible Hessian, metric constraints, spectral enclosures, full prepared inverse, actual preparation/lifetime/receiver remain.
 
 ## Original source owners and evidence
 

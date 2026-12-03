@@ -6,7 +6,7 @@ Revised 3 December 2026. Live conditional manuscript; no theorem promotion.
 
 ## Abstract
 
-We study the unforced periodic three-dimensional Navier–Stokes problem via the original ordered Fourier–Galerkin dynamics, signed helical rows and critical-time continuation. Exact conditional reductions and original-carrier counterexamples distinguish valid identities from invalid uniform estimates. The unrestricted R734/R752 W2 and universal R820–825 reserve fail on real finite Fourier witnesses; neither is a PDE breakdown. Existing literal-row, common local-ED, Q4+E derivative/FTC and continuation compilers reduce valid alternatives to actual uniform analytic inputs. Source-written finite polynomial ODE, reality/divergence/mean preservation, integrated energy tail and pressure-summability reductions strengthen the original carrier. Classical finite arbitrary-horizon continuation is derived; native transport, uniform critical continuum control and continuum identification remain unresolved. Whole-space A, periodic B and forced C/D are separate alternatives.
+We study periodic three-dimensional Navier–Stokes through signed Fourier–Galerkin rows and critical continuation. Classical global finite flow and a cutoff/horizon-independent fixed-output signed integral are derived. Real finite Fourier witnesses refute unrestricted W2 and universal reserve, not PDE regularity. Existing continuation compilers reduce periodic B to valid uniform joint-output spacetime control or an independent continuation criterion, native transport and continuum identification. Whole-space A and forced C/D remain distinct alternatives.
 
 ## Main results and proof dependencies
 
@@ -18,6 +18,10 @@ The R752 W2 and universal four-helicity reserve are refuted without proving blow
 
 ### Exact frontier
 Native transport of existing classical arbitrary-horizon finite continuation, valid uniform critical-time budget and compactness/distributional PDE; independent whole-space A; pinned original C/D admission or separate verified unforced-breakdown certificate. No requirement to prove all alternatives.
+
+### Fixed-output versus joint-output estimate
+
+On the actual finite trajectory Q_raw′=2F−||ΣM||², Q_raw≥0 by Gram representation. For k≠0, K_ab≤1/(ν|k|²) and ||ΣM||≤4E(t)^2 give ∫_0^T F≤8E_0^4/(ν|k|²)+2E_0^4/ν uniformly in cutoff and horizon. Summing individual constants gives O(C³), not the aggregate R568 bound. Classical finite ODE continuation follows from the bounded energy ball; native R240/R565 transport remains. [Original signed energy envelope](https://github.com/chboishabba/dashi_agda/blob/46c2673eee9d0ff47764958b5c538701b6a9b9bf/Docs/roadmaps/NSR568EnergyControlledOriginalFlowEnvelope20261129.md). No new first finite flow or generic FTC compiler is needed.
 
 ## Original source theorem owners
 
