@@ -201,14 +201,18 @@ def main():
     for key in ("AGDA_STDLIB_SRC_29", "AGDA_STDLIB_SRC"):
         if env.get(key):
             audit_roots.append(env[key])
-    xdg = env.get("XDG_CACHE_HOME", str(ROOT/".cache"))
-    cache_root = Path(env.get("DASHI_AGDA29_CACHE_ROOT",
-        str(Path(xdg)/"dashi-agda29")))
+    # The wrapper resolves its shadow before setting its own XDG default.
+    # Give it exactly the cache that the source audit will inspect.
+    xdg = env.get("XDG_CACHE_HOME") or str(ROOT/".cache")
+    env["XDG_CACHE_HOME"] = str(Path(xdg).resolve())
+    cache_root = Path(env.get("DASHI_AGDA29_CACHE_ROOT") or
+        str(Path(xdg)/"dashi-agda29")).resolve()
+    env["DASHI_AGDA29_CACHE_ROOT"] = str(cache_root)
     cached_stdlib = cache_root/("agda-stdlib-" + env.get("AGDA_STDLIB_REF", "experimental"))/"src"
     explicit_stdlib = env.get("AGDA_STDLIB_SRC_29") or env.get("AGDA_STDLIB_SRC")
     if not explicit_stdlib and cached_stdlib.is_dir():
         audit_roots.append(str(cached_stdlib))
-    if not args.audit_only and not explicit_stdlib and not cached_stdlib.is_dir():
+    if not args.audit_only and not explicit_stdlib and not (cached_stdlib.is_dir() and (cached_stdlib.parent/".git").exists()):
         print("BLOCKED: prepare pinned local Agda stdlib before acceptance; no automatic acquisition", flush=True)
         return 2
     def include_root(value):
@@ -217,6 +221,17 @@ def main():
             root = ROOT/root
         root = root.resolve()
         return root/"src" if (root/"src").is_dir() else root
+    if explicit_stdlib:
+        selected = include_root(explicit_stdlib)
+        if not selected.is_dir():
+            ap.error("explicit local stdlib path does not exist")
+        # The wrapper rsyncs a supplied stdlib into its cache. Do not
+        # allow a source inside that destination (rsync --delete hazard).
+        destination = cached_stdlib.parent.resolve()
+        if selected == destination or destination in selected.parents or selected in destination.parents:
+            ap.error("explicit stdlib must be separate from the wrapper cache destination")
+        env["AGDA_STDLIB_SRC_29"] = str(selected)
+        env.pop("AGDA_STDLIB_SRC", None)
     audit_roots = [str(include_root(p)) for p in audit_roots]
     args.include = [str(include_root(p)) for p in args.include]
     audit = source_audit(audit_roots, args.matrix_strengthening)
@@ -315,7 +330,10 @@ def main():
                 rc = proc.wait(timeout=min(args.budget, remaining))
                 status = "PASS" if rc == 0 else "FAIL"
             except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
                 proc.wait()
                 rc, status = None, "TIMEOUT"
             except InterruptedError:
