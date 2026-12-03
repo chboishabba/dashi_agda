@@ -16,7 +16,7 @@ open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 import Data.Vec.Base as Vec
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; _*ℝ_; _/ℝ_)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 1ℝ; _*ℝ_; _/ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
@@ -257,3 +257,62 @@ module AdmittedOriginalF19
     cong₂ _/ℝ_
       (literalF19MarkedNumerator ext swap bilateral mark admitted)
       (literalF19MarkedNumerator ext swap bilateral unit denominator)
+
+
+  -- This is the actual coarse-first pushforward of the same marked
+  -- 1024-link density. The 960 tail variables are 64 fibre + 896
+  -- spectators; conditional integration is the existing prefix marginal.
+  coarseFirstMarkedWeight : (Vec.Vec Carrier Native.Count → ℝ) →
+    Vec.Vec Carrier Native.Count → ℝ
+  coarseFirstMarkedWeight mark coarseFirst =
+    reopenedMarkedWeight mark
+      (Haar.permuteLinks (inverseProgram A.coarseFirst64) coarseFirst)
+
+  record CoarseAdmission (mark : Vec.Vec Carrier Native.Count → ℝ)
+      (admitted : MarkAdmission mark) : Set where
+    field
+      coarseFirst : H.ProductAdmitted Native.Count (coarseFirstMarkedWeight mark)
+      coarsePermutation :
+        H.PermutationAdmission (inverseProgram A.coarseFirst64)
+          (reopenedMarkedWeight mark) (reopened admitted)
+          (coarseFirstMarkedWeight mark) coarseFirst
+      marginalAdmitted :
+        H.ProductAdmitted 64
+          (A.prefixMarginal 64 960 (coarseFirstMarkedWeight mark) coarseFirst)
+
+  open CoarseAdmission public
+
+  literalF19Density :
+    ∀ mark {admitted : MarkAdmission mark} →
+    CoarseAdmission mark admitted → Vec.Vec Carrier 64 → ℝ
+  literalF19Density mark coarse =
+    A.prefixMarginal 64 960 (coarseFirstMarkedWeight mark) (coarseFirst coarse)
+
+  literalF19DensityIntegral :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ mark (admitted : MarkAdmission mark) (coarse : CoarseAdmission mark admitted) →
+    H.admittedIntegral 64 (literalF19Density mark coarse) (marginalAdmitted coarse)
+    ≡ H.admittedIntegral Native.Count (originalMarkedWeight mark) (original admitted)
+  literalF19DensityIntegral ext swap bilateral mark admitted coarse =
+    trans
+      (A.admittedPrefixMarginalIntegral ext 64 960
+        (coarseFirstMarkedWeight mark) (coarseFirst coarse)
+        (literalF19Density mark coarse) (marginalAdmitted coarse) (λ _ → refl))
+      (trans (H.admittedPermutationInvariant ext swap (coarsePermutation coarse))
+        (literalF19MarkedNumerator ext swap bilateral mark admitted))
+
+  -- Fix the denominator to the unit mark, rather than a second arbitrary
+  -- marked partition. F, G and FG all use this single common integral.
+  literalF19NormalizedDensityMoment :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ mark (admitted : MarkAdmission mark) (coarse : CoarseAdmission mark admitted)
+      (unit : MarkAdmission (λ _ → 1ℝ)) (unitCoarse : CoarseAdmission (λ _ → 1ℝ) unit) →
+    H.admittedIntegral 64 (literalF19Density mark coarse) (marginalAdmitted coarse)
+      /ℝ H.admittedIntegral 64 (literalF19Density (λ _ → 1ℝ) unitCoarse)
+        (marginalAdmitted unitCoarse)
+    ≡ H.admittedIntegral Native.Count (originalMarkedWeight mark) (original admitted)
+      /ℝ H.admittedIntegral Native.Count (originalMarkedWeight (λ _ → 1ℝ)) (original unit)
+  literalF19NormalizedDensityMoment ext swap bilateral mark admitted coarse unit unitCoarse =
+    cong₂ _/ℝ_
+      (literalF19DensityIntegral ext swap bilateral mark admitted coarse)
+      (literalF19DensityIntegral ext swap bilateral (λ _ → 1ℝ) unit unitCoarse)
