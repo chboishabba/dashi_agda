@@ -5,6 +5,10 @@ module DASHI.Geometry.SSP369CylinderPathOperatorExact where
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.List.Base using (List; []; _∷_; _++_; map)
+open import Data.List.Membership.Propositional using (_∈_)
+open import Data.List.Relation.Unary.Any using (here; there)
+open import Data.Sum.Base using (_⊎_; inj₁; inj₂)
+open import Data.Product.Base using (Σ; _×_; _,_)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _*_)
 import Data.Rational.Base as Q
 import Data.Rational.Properties as RP
@@ -184,3 +188,75 @@ shiftModeEigen : ∀ {n} (e p : Site n) →
 shiftModeEigen e p rewrite modeEigen e p =
   solve 2 (λ l v → con three :* v :+ (:- (l :* v)) :=
     (con three :+ (:- l)) :* v) refl (shellValue e) (mode e p)
+
+
+-- Enumerated neighbours are exactly the edge relation from Cut70.
+-- The list multiplicity/no-duplicates theorem is a separate payment.
+mapIn : ∀ {A B : Set} (f : A → B) {x xs} →
+  x ∈ xs → f x ∈ map f xs
+mapIn f (here eq) = here (cong f eq)
+mapIn f (there h) = there (mapIn f h)
+
+mapOut : ∀ {A B : Set} (f : A → B) {y xs} →
+  y ∈ map f xs → Σ A (λ x → (x ∈ xs) × (y ≡ f x))
+mapOut f {xs = []} ()
+mapOut f {xs = x ∷ xs} (here eq) = x , here refl , eq
+mapOut f {xs = x ∷ xs} (there h) with mapOut f {xs = xs} h
+... | a , ha , eq = a , there ha , eq
+
+leftIn : ∀ {A : Set} {x : A} {xs : List A} (ys : List A) →
+  x ∈ xs → x ∈ (xs ++ ys)
+leftIn ys (here eq) = here eq
+leftIn ys (there h) = there (leftIn ys h)
+
+rightIn : ∀ {A : Set} {x : A} (xs : List A) {ys} →
+  x ∈ ys → x ∈ (xs ++ ys)
+rightIn [] h = h
+rightIn (a ∷ xs) h = there (rightIn xs h)
+
+splitIn : ∀ {A : Set} {x : A} (xs ys : List A) →
+  x ∈ (xs ++ ys) → (x ∈ xs) ⊎ (x ∈ ys)
+splitIn [] ys h = inj₂ h
+splitIn (a ∷ xs) ys (here eq) = inj₁ (here eq)
+splitIn (a ∷ xs) ys (there h) with splitIn xs ys h
+... | inj₁ hx = inj₁ (there hx)
+... | inj₂ hy = inj₂ hy
+
+axisNeighbourSound : ∀ a b → b ∈ axisNeighbours a → C.AxisStep a b
+axisNeighbourSound axis-low .axis-mid (here refl) = C.lowMid
+axisNeighbourSound axis-low b (there ())
+axisNeighbourSound axis-mid .axis-low (here refl) = C.midLow
+axisNeighbourSound axis-mid .axis-high (there (here refl)) = C.midHigh
+axisNeighbourSound axis-mid b (there (there ()))
+axisNeighbourSound axis-high .axis-mid (here refl) = C.highMid
+axisNeighbourSound axis-high b (there ())
+
+axisNeighbourComplete : ∀ a b → C.AxisStep a b → b ∈ axisNeighbours a
+axisNeighbourComplete axis-low axis-low ()
+axisNeighbourComplete axis-low axis-mid C.lowMid = here refl
+axisNeighbourComplete axis-low axis-high ()
+axisNeighbourComplete axis-mid axis-low C.midLow = here refl
+axisNeighbourComplete axis-mid axis-mid ()
+axisNeighbourComplete axis-mid axis-high C.midHigh = there (here refl)
+axisNeighbourComplete axis-high axis-low ()
+axisNeighbourComplete axis-high axis-mid C.highMid = here refl
+axisNeighbourComplete axis-high axis-high ()
+
+neighbourSound : ∀ {n} (p q : Site n) → q ∈ neighbours p → C.RadixStep p q
+neighbourSound address-root q ()
+neighbourSound (address-refine p (block-cons a block-root)) q h
+  with splitIn (map (λ z → append z a) (neighbours p))
+    (map (append p) (axisNeighbours a)) h
+... | inj₁ hp with mapOut (λ z → append z a) {xs = neighbours p} hp
+...   | z , hz , refl = C.prefixStep a (neighbourSound p z hz)
+neighbourSound (address-refine p (block-cons a block-root)) q h
+  | inj₂ hp with mapOut (append p) {xs = axisNeighbours a} hp
+...   | b , hb , refl = C.lastStep (axisNeighbourSound a b hb)
+
+neighbourComplete : ∀ {n} {p q : Site n} → C.RadixStep p q → q ∈ neighbours p
+neighbourComplete (C.lastStep {a = a} {b = b} {p = p} e) =
+  rightIn (map (λ z → append z a) (neighbours p))
+    (mapIn (append p) (axisNeighbourComplete a b e))
+neighbourComplete (C.prefixStep a {p = p} e) =
+  leftIn (map (append p) (axisNeighbours a))
+    (mapIn (λ z → append z a) (neighbourComplete e))
