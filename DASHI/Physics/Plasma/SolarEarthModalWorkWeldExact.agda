@@ -261,3 +261,13 @@ multifluidRelativeDrag a b d = R.solve-∀ a b d
 ionPairChargeExchange : (i e r q : ℚ) →
   q * (i + r) - q * (e + r) ≡ q * i - q * e
 ionPairChargeExchange i e r q = R.solve-∀ i e r q
+
+
+-- Conservative packet mixing: clearing the positive total mass yields
+-- the exact relative-velocity square. Vector summation and a positive
+-- total-mass premise remain separate; no assertion of physical flux law.
+transportMixingSquare : (a b u v : ℚ) →
+  (a + b) * (a * u * u + b * v * v)
+    - (a * u + b * v) * (a * u + b * v)
+  ≡ a * b * (u - v) * (u - v)
+transportMixingSquare a b u v = R.solve-∀ a b u v
