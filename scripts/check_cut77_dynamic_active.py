@@ -14,6 +14,14 @@ def sites(k): return product(range(3),repeat=k)
 def shells(r): return (0,) if not r else tuple(s for s in range(3*r+1) if s!=3*r-1)
 def shell(p): return sum(E[j] for j in p)
 
+def support_shells(p):
+    """Exact attainable shells of the nonzero product support, not ambient."""
+    support={0}
+    for v in p.values():
+        support={s+E[b] for s in support for b in range(3) if v[b]}
+    return support
+
+
 def rank_one(rows):
     """Complete a partially observed rational matrix with rank <=1.
     Rows have <=3 entries. Nonzero rows determine zero columns and ratios.
@@ -76,21 +84,24 @@ class Dynamic:
             z={(s,x+(b,)):u[s+E[b],x]*v[b] for s in shells(r) for x in sites(len(self.active)) for b in range(3)}
             out.append((q,z))
         self.active.append(j); self.terms=out; self.peak_active=max(self.peak_active,len(self.active)); self.merge()
-    def close(self,j,try_one=True):
+    def close(self,j,try_one=True,support_aware=True):
         a=self.active.index(j); k=len(self.active); r=self.d-k; out=[]
         for p,u in self.terms:
             rows=defaultdict(dict)
-            for s in shells(r):
+            support=support_shells(p) if support_aware else shells(r)
+            for s in support:
                 for x in sites(k):
                     b=x[a]; y=x[:a]+x[a+1:]
                     rows[s+E[b],y][b]=u[s,x]
             fac=rank_one(rows) if try_one else None
             if fac is not None:
-                z,v=fac; out.append((p|{j:v},z)); self.closes[0]+=1
+                z,v=fac
+                z={(s,y):z.get((s,y),Q(0)) for s in shells(r+1) for y in sites(k-1)}
+                out.append((p|{j:v},z)); self.closes[0]+=1
             else:
                 self.closes[1]+=1
                 for b in range(3):
-                    z={key:row.get(b,Q(0)) for key,row in rows.items()}
+                    z={(s,y):rows.get((s,y),{}).get(b,Q(0)) for s in shells(r+1) for y in sites(k-1)}
                     out.append((p|{j:tuple(Q(l==b) for l in range(3))},z))
         self.active.pop(a); self.terms=out; self.merge()
     def multiplier(self,h):
@@ -143,6 +154,20 @@ def dense_gate(x,js,G):
 
 def main():
     rng=Random(77); checks=0; exports=0; close_counts=[0,0]
+    # Poison unsupported shells: they are invisible to the actual term,
+    # but can create spurious ratio-cycle obstructions to closing.
+    D=Dynamic([[(1,0,0),(1,1,1),(1,1,1)]])
+    D.open(1);D.open(2)
+    p,u=D.terms[0]
+    for (s,x) in u:
+        if s!=0:u[s,x]=Q(1+x[0]+2*x[1]+s*x[0]*x[1])
+    X={x:D.value(x) for x in sites(3)}
+    D.close(2);assert len(D.terms)==1
+    D.close(1);assert len(D.terms)==1
+    assert all(D.value(x)==v for x,v in X.items())
+    D.open(2);assert all(D.value(x)==v for x,v in X.items())
+    print('support-aware close/reopen: poisoned invisible shells PASS',flush=True)
+
     # Generate rank-one partial matrices, including zero rows/columns.
     for _ in range(500):
         v=[Q(rng.randrange(-2,3)) for j in range(3)]; u=[Q(rng.randrange(-2,3)) for j in range(5)]

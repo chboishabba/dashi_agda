@@ -539,6 +539,34 @@ theorem reopen_after_close (k r : ℕ) (U : A → ℕ → Site (k+1) → ℚ)
   rcases p with ⟨i,b⟩
   exact (h a j i b).symm
 
+
+
+-- Cut78: closing only needs equality on the actual nonzero passive
+-- product support of each factor, not every ambient shell.
+def CanCloseOnSupport (k r : ℕ) (U : A → ℕ → Site (k+1) → ℚ)
+    (W : A → ℕ → Site k → ℚ) (v : A → Fin (r+1) → Fin 3 → ℚ) : Prop :=
+  ∀ a (j : Site r) (i : Site k) (b : Fin 3),
+    tailProduct r (fun l => axisTransform (v a l.castSucc)) j ≠ 0 →
+    U a (shell r j) (i,b) = openBlock k r W v a (shell r j) (i,b)
+
+theorem close_block_on_support_exact (k r : ℕ) (U : A → ℕ → Site (k+1) → ℚ)
+    (W : A → ℕ → Site k → ℚ) (v : A → Fin (r+1) → Fin 3 → ℚ)
+    (h : CanCloseOnSupport k r U W v) (i : Site k) (j : Site r) (b : Fin 3) :
+    blockColumn (k+1) r U (fun a l => v a l.castSucc) ((i,b),j) () =
+      blockColumn k (r+1) W v (i,(j,b)) () := by
+  calc
+    _ = blockColumn (k+1) r (openBlock k r W v)
+        (fun a l => v a l.castSucc) ((i,b),j) () := by
+      simp only [blockColumn]
+      apply Finset.sum_congr rfl
+      intro a _
+      by_cases hz : tailProduct r (fun l => axisTransform (v a l.castSucc)) j = 0
+      · rw [hz, mul_zero, mul_zero]
+      · rw [h a j i b hz]
+    _ = _ := open_block_exact k r W v i j b
+
+#print axioms close_block_on_support_exact
+
 end DynamicRechart
 
 #print axioms open_block_exact
