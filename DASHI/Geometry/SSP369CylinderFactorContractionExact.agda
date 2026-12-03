@@ -283,3 +283,71 @@ shellActionZero h p =
       (trans (cong ((mode e p * modeWeight e) *_) (RP.*-zeroˡ (h (shellValue e))))
         (RP.*-zeroʳ (mode e p * modeWeight e)))))
     siteSumZero
+
+
+-- Cut74: the other resolution of identity, now summing over actual
+-- physical sites. The weights belong to the second mode, not the site.
+axisDualResolution : ∀ j k →
+  axisSum (λ a → (row j a * row k a) * axisWeight k) ≡ axisDelta j k
+axisDualResolution axis-low axis-low = refl
+axisDualResolution axis-low axis-mid = refl
+axisDualResolution axis-low axis-high = refl
+axisDualResolution axis-mid axis-low = refl
+axisDualResolution axis-mid axis-mid = refl
+axisDualResolution axis-mid axis-high = refl
+axisDualResolution axis-high axis-low = refl
+axisDualResolution axis-high axis-mid = refl
+axisDualResolution axis-high axis-high = refl
+
+dualKernel : ∀ {n} → Site n → Site n → Site n → ℚ
+dualKernel e j p = (mode e p * mode j p) * modeWeight j
+
+dualResolution : ∀ {n} (e j : Site n) →
+  siteSum (λ p → dualKernel e j p) ≡ scaledDelta e j
+dualResolution address-root address-root = refl
+dualResolution (address-refine e (block-cons a block-root))
+               (address-refine j (block-cons b block-root)) =
+  trans (siteSumCong _ _ (λ p →
+    trans (axisSumCong _ _ (λ x →
+      solve 6 (λ u v w x y z →
+        ((u :* x) :* (v :* y)) :* (w :* z) :=
+        ((u :* v) :* w) :* ((x :* y) :* z))
+        refl (mode e p) (mode j p) (modeWeight j)
+             (row a x) (row b x) (axisWeight b)))
+      (trans (axisSumScaleLeft (λ x → (row a x * row b x) * axisWeight b)
+                              (dualKernel e j p))
+        (cong (dualKernel e j p *_) (axisDualResolution a b)))))
+    (trans (siteSumScale (λ p → dualKernel e j p) (axisDelta a b))
+      (cong (_* axisDelta a b) (dualResolution e j)))
+
+-- Forward transform of the original scaled inverse, on the SAME
+-- native carrier. No division, new basis, or extensionality axiom.
+transformInverse : ∀ {n} (z : Field n) e →
+  transform (scaledInverse z) e ≡ z e * power six n
+transformInverse z e =
+  trans (siteSumCong _ _ (λ p →
+    trans (sym (siteSumScaleLeft (λ j → (mode j p * modeWeight j) * z j) (mode e p)))
+      (siteSumCong _ _ (λ j →
+        solve 4 (λ a b c d → a :* ((b :* c) :* d) := ((a :* b) :* c) :* d)
+          refl (mode e p) (mode j p) (modeWeight j) (z j)))))
+    (trans (siteSumSwap (λ p j → dualKernel e j p * z j))
+      (trans (siteSumCong _ _ (λ j →
+        trans (siteSumScale (λ p → dualKernel e j p) (z j))
+          (cong (_* z j) (dualResolution e j))))
+        (deltaSelect e z)))
+
+-- All finite successive SAME-SHELL multipliers fuse before acquiring
+-- a cylinder table. Each scaled action introduces 6^n; after removing
+-- that common scale the usual product law has no extra factor.
+shellCompose : ∀ {n} h k (f : Field n) p →
+  shellAction h (shellAction k f) p ≡
+  shellAction (λ s → k s * h s) f p * power six n
+shellCompose {n} h k f p =
+  trans (siteSumCong _ _ (λ e →
+    trans (cong (λ z → (mode e p * modeWeight e) * (z * h (shellValue e)))
+      (transformInverse (λ j → transform f j * k (shellValue j)) e))
+      (solve 5 (λ w a b c d →
+        w :* (((a :* b) :* c) :* d) := (w :* (a :* (b :* d))) :* c)
+        refl (mode e p * modeWeight e) (transform f e)
+          (k (shellValue e)) (power six n) (h (shellValue e)))))
+    (siteSumScale (λ e → shellTerm (λ s → k s * h s) f e p) (power six n))
