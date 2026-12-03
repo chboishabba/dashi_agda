@@ -73,4 +73,42 @@ def selftest():
         assert np.isclose(r['control_J'],.05*ctl.sum()); checks+=1
     print(f'{checks}/{checks} synthetic coupled thermal controls PASS; max residual {worst:.3g} J')
 
+
+
+def cycle(model,forcing,dt,heat_control,other_cost_J):
+    # Same prescribed source sequence for paired comparison; state-dependent
+    # source replenishment is not implied by matching input arrays.
+    F=np.asarray(forcing,float); dt=np.asarray(dt,float); heat_control=np.asarray(heat_control,float)
+    if F.ndim!=2 or not len(F) or dt.shape!=(len(F),) or heat_control.shape!=(len(F),len(model["cells"])) or not np.isfinite(other_cost_J) or other_cost_J<0:
+        raise ValueError("cycle support or costs")
+    x0=np.asarray(model["state"],float); T0=np.asarray(model["temperature"],float)
+    x=x0.copy(); T=T0.copy()
+    sums={k:0. for k in ("natural_J","control_J","useful_J","parasitic_J","thermal_export_J","storage_change_J","residual_J","material_heat_J")}
+    for f,h,c in zip(F,dt,heat_control):
+        result=step(model["M"],model["J"],x,T,model["cells"],f,model["port"],model["load"],model["efficiency"],c,h)
+        x,T=result["state"],result["temperature"]
+        for k in sums: sums[k]+=result[k]
+    sums.update(state_return_norm=float(np.linalg.norm(x-x0)),
+                temperature_return_norm_K=float(np.linalg.norm(T-T0)),
+                final_state=x,final_temperature=T,
+                net_diagnostic_J=sums["useful_J"]-sums["control_J"]-other_cost_J,
+                physical_admission=False,restoration_certified=False)
+    return sums
+
+def matched(baseline,candidate,forcing,dt,base_control,candidate_control,base_cost,candidate_cost):
+    for k in ("M","J","state","temperature"):
+        if not np.array_equal(np.asarray(baseline[k]),np.asarray(candidate[k])):
+            raise ValueError("initial physical state or coordinate basis mismatch "+k)
+    # Same cell-level material law and thermal domain; candidate differences
+    # are receiver and control, not a silently pre-paid initial material state.
+    if len(baseline["cells"])!=len(candidate["cells"]):
+        raise ValueError("cell count mismatch")
+    for a,b in zip(baseline["cells"],candidate["cells"]):
+        if set(a)!=set(b) or any(not np.array_equal(a[k],b[k]) for k in a):
+            raise ValueError("unpaid material-law difference")
+    b=cycle(baseline,forcing,dt,base_control,base_cost)
+    c=cycle(candidate,forcing,dt,candidate_control,candidate_cost)
+    return dict(baseline=b,candidate=c,incremental_diagnostic_J=c["net_diagnostic_J"]-b["net_diagnostic_J"],
+                decision="INDETERMINATE",physical_admission=False)
+
 if __name__=='__main__': selftest()
