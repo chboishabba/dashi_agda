@@ -271,6 +271,23 @@ def main():
     def advance(x):V.advance(x);T.advance(x)
     walk(2*m,N,N//2,read,advance)
     print('tight hybrid:',V.B.paid,'reads',V.obs.reads,flush=True)
+    # Explicit cross-term component control: different affine supports,
+    # signed rational coefficients, different character masks.
+    m=4;G=((0,4),(1,5),(2,6),(3,7));ts=[Term(m,[(3,0),(12,1)],5,Q(2,3)),Term(m,[(3,1)],10,Q(-3,5))]
+    B=Budget(10**8);parts=components(m,ts,B);assert len(parts)==2
+    plans=[plan_trellises([restrict(t,J) for t in ts],range(len(J)),B) for J in parts]
+    T=AffineObserver(G,ts);U=ComponentObserver(G,ts,parts,plans);N=U.read(());assert T.read(())==N
+    def read(p):
+        a=U.read(p);assert a==T.read(p);return a
+    def advance(x):U.advance(x);T.advance(x)
+    walk(2*m,N,N//2,read,advance)
+    f=dense(G,ts);cross=0
+    for n in range(2*m+1):
+        for p in product(range(3),repeat=n):
+            U=ComponentObserver(G,ts,parts,plans)
+            for x in p:U.advance(x)
+            assert U.read(p)==U.scale*sum(v for q,v in f.items() if q[:n]==p);cross+=1
+    print('signed cross-component prefixes:',cross,flush=True)
     # Exact quotient sign: same affine fibre, phase differs by a normal.
     t=Term(3,[(3,1)],4,Q(2,3));s=Term(3,[(3,1)],7,Q(2,3))
     assert not coalesce([t,s],Budget(1000))
