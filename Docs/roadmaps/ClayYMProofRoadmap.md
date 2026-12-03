@@ -2645,3 +2645,8 @@ Double-checked source leaves against ActiveAxialSourceWholeSpine, W0PrimaryVisua
 7. actual dense same-H autocorrelation bound and continuum H6/Ward noncollapse, not finite noncollapse. Legacy endpoint migration and kernel acceptance remain.
 
 The user-directed rule is owner/constructor/source-body double check before implementation; close existing source leaves where possible and distinguish mathematical proof, source-written formalization, kernel and executed acceptance. Both Clay flags remain false.
+
+
+## 2026-12-03 — finite noncollapse strengthened without reopening F19
+
+[Actual all-group polynomial lower floor](../proofs/YMClayActualGroupAdmittedHaarComplexRP20261203.md), commit 79836301bdc8c2800bd72b97709b0cf215994568, section 8. For fixed faithful unitary rho of dimension d, uniform in volume and beta, finite boundary plaquette OS variance >=c(G,rho)(1+|beta|)^(-k), 1<=k<=2d. One-sided Lie algebra half-ball transport removes volume loss; compact Taylor coefficient bound follows from finite exponential Vandermonde. Retain stronger explicit SU2 k=2 source from 9 November. This is actual classical source proof, not native acceptance or fixed-physical-support field normalization. Uniform upper moments/UI, continuum same-object identification, physical-time separated autocorrelation, nonlinear printed-Q, complete adjoint marginal, absolute activities remain. No new numerical or kernel execution. Do not return to independent F19 transport as missing.
