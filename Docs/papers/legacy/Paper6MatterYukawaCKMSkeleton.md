@@ -680,3 +680,8 @@ Paper 9 PR #1546 now supplies exact finite integer two-slice checks for the orig
 ### Original cubic and product compatibility — 4 December 2026
 
 [Literal first-Tits stabilizer proof](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) verifies original adjoint, trace pairing and Newton identities on the same cubic used by the rank-one Hessian. Any original norm/unit-preserving linear action preserves the exact Jordan product and conversely. The actual physical CY residue, kinetic metric and complex mass matrices are not implied by this algebraic weld. 31 exact symbolic checks, not native acceptance.
+
+
+### All-rank original cubic Hessian, not physical mass stability (4 December 2026)
+
+[All-rank literal first-Tits proof](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) generalizes previous rank-one slice to rank r of the single nonzero matrix C: AB Hessian rank 6r, determinant block ranks 0,4,6,9, total 0,10,18,27. Real inertia (positive,negative,zero) is (0,0,27),(5,5,17),(9,9,9),(13,14,0) for positive determinant at r=3 and (14,13,0) for negative determinant. Cubic critical slice precisely rank<=1, from adj(C)=0. Existing [checker extended](https://github.com/chboishabba/dashi_agda/commit/3c2918ed66adb1acc274d22be237cde4881d4450); five canonical inertia and five dense transformed rank/gradient local SymPy controls passed; not full committed checker replay. Cubic Hessian is not Hessian of |dN|², actual scalar potential, calibrated fermion mass or physical tachyon diagnosis. Same-source CY overlap, normalization and nonidentity weak action remain.
