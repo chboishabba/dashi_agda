@@ -2,7 +2,7 @@ module DASHI.Geometry.SSP369CylinderSparseTableExact where
 
 -- Cut72: actual finite sparse coefficient table, with exact signed
 -- merging and zero removal. No dictionary runtime or complexity claim.
-open import Agda.Builtin.Nat using (Nat)
+open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.List.Base using (List; []; _∷_; _++_)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _*_)
@@ -154,3 +154,124 @@ tableTerminalExact : ∀ {n} (c : Cylinder n) t (f g : Factors n) →
   cylinderSum c (λ p → iterate t (factorField f) p * iterate t (factorField g) p) * sq (power six n)
 tableTerminalExact c t f g =
   trans (tableExact c f g (terminalReadout t)) (factorPairTerminal c t f g)
+
+
+-- All ordered factor pairs, including every cross term and repeated
+-- factor. No assumed orthogonality between distinct source factors.
+fieldSum : ∀ {n} → List (Factors n) → Field n
+fieldSum fs p = sum (λ f → factorField f p) fs
+
+iterateAdd : ∀ {n} t (f g : Field n) p →
+  iterate t (λ q → f q + g q) p ≡ iterate t f p + iterate t g p
+iterateAdd zero f g p = refl
+iterateAdd (suc t) f g p =
+  trans (shiftCong (iterate t (λ q → f q + g q))
+    (λ q → iterate t f q + iterate t g q) (iterateAdd t f g) p)
+    (shiftAdd (iterate t f) (iterate t g) p)
+
+iterateZero : ∀ {n} t (p : Site n) → iterate t (λ _ → 0ℚ) p ≡ 0ℚ
+iterateZero t p =
+  trans (iterateCong t (λ _ → 0ℚ) (λ _ → 0ℚ * 0ℚ)
+    (λ _ → sym (RP.*-zeroʳ 0ℚ)) p)
+    (trans (iterateScale t (λ _ → 0ℚ) 0ℚ p)
+      (RP.*-zeroʳ (iterate t (λ _ → 0ℚ) p)))
+
+cylZero : ∀ {n} (c : Cylinder n) → cylinderSum c (λ _ → 0ℚ) ≡ 0ℚ
+cylZero (leaf p) = refl
+cylZero (free c) = cylZero c
+
+bilinear : ∀ {n} → Cylinder n → Nat → Field n → Field n → ℚ
+bilinear c t f g = cylinderSum c (λ p → iterate t f p * iterate t g p)
+
+bilinearSym : ∀ {n} (c : Cylinder n) t (f g : Field n) →
+  bilinear c t f g ≡ bilinear c t g f
+bilinearSym c t f g =
+  cylCong c _ _ (λ p → RP.*-comm (iterate t f p) (iterate t g p))
+
+bilinearZeroR : ∀ {n} (c : Cylinder n) t (f : Field n) →
+  bilinear c t f (λ _ → 0ℚ) ≡ 0ℚ
+bilinearZeroR c t f =
+  trans (cylCong c _ _ (λ p →
+    trans (cong (iterate t f p *_) (iterateZero t p))
+      (RP.*-zeroʳ (iterate t f p))))
+    (cylZero c)
+
+bilinearZeroL : ∀ {n} (c : Cylinder n) t (f : Field n) →
+  bilinear c t (λ _ → 0ℚ) f ≡ 0ℚ
+bilinearZeroL c t f =
+  trans (bilinearSym c t (λ _ → 0ℚ) f) (bilinearZeroR c t f)
+
+bilinearAddR : ∀ {n} (c : Cylinder n) t (f g h : Field n) →
+  bilinear c t f (λ p → g p + h p) ≡ bilinear c t f g + bilinear c t f h
+bilinearAddR c t f g h =
+  trans (cylCong c _ _ (λ p →
+    trans (cong (iterate t f p *_) (iterateAdd t g h p))
+      (solve 3 (λ a b d → a :* (b :+ d) := a :* b :+ a :* d)
+        refl (iterate t f p) (iterate t g p) (iterate t h p))))
+    (cylAdd c (λ p → iterate t f p * iterate t g p)
+              (λ p → iterate t f p * iterate t h p))
+
+bilinearAddL : ∀ {n} (c : Cylinder n) t (f g h : Field n) →
+  bilinear c t (λ p → f p + g p) h ≡ bilinear c t f h + bilinear c t g h
+bilinearAddL c t f g h =
+  trans (bilinearSym c t (λ p → f p + g p) h)
+    (trans (bilinearAddR c t h f g)
+      (cong₂ _+_ (bilinearSym c t h f) (bilinearSym c t h g)))
+
+against : ∀ {n} → Cylinder n → Nat → Factors n → List (Factors n) → ℚ
+against c t f gs = sum (λ g → eval (table c f g) (terminalReadout t)) gs
+
+againstExact : ∀ {n} (c : Cylinder n) t (f : Factors n) gs →
+  against c t f gs ≡ bilinear c t (factorField f) (fieldSum gs) * sq (power six n)
+againstExact {n} c t f [] =
+  sym (trans (cong (_* sq (power six n)) (bilinearZeroR c t (factorField f)))
+    (RP.*-zeroˡ (sq (power six n))))
+againstExact {n} c t f (g ∷ gs) =
+  trans (cong₂ _+_ (tableTerminalExact c t f g) (againstExact c t f gs))
+    (trans (solve 3 (λ a b k → a :* k :+ b :* k := (a :+ b) :* k)
+      refl (bilinear c t (factorField f) (factorField g))
+           (bilinear c t (factorField f) (fieldSum gs)) (sq (power six n)))
+      (cong (_* sq (power six n)) (sym (bilinearAddR c t (factorField f) (factorField g) (fieldSum gs)))))
+
+allPairs : ∀ {n} → Cylinder n → Nat → List (Factors n) → List (Factors n) → ℚ
+allPairs c t fs gs = sum (λ f → against c t f gs) fs
+
+allPairsExact : ∀ {n} (c : Cylinder n) t (fs gs : List (Factors n)) →
+  allPairs c t fs gs ≡ bilinear c t (fieldSum fs) (fieldSum gs) * sq (power six n)
+allPairsExact {n} c t [] gs =
+  sym (trans (cong (_* sq (power six n)) (bilinearZeroL c t (fieldSum gs)))
+    (RP.*-zeroˡ (sq (power six n))))
+allPairsExact {n} c t (f ∷ fs) gs =
+  trans (cong₂ _+_ (againstExact c t f gs) (allPairsExact c t fs gs))
+    (trans (solve 3 (λ a b k → a :* k :+ b :* k := (a :+ b) :* k)
+      refl (bilinear c t (factorField f) (fieldSum gs))
+           (bilinear c t (fieldSum fs) (fieldSum gs)) (sq (power six n)))
+      (cong (_* sq (power six n)) (sym (bilinearAddL c t (factorField f) (fieldSum fs) (fieldSum gs)))))
+
+-- The reference implementation visits the upper triangle and doubles
+-- distinct incidences; equality to the full ordered sum follows from
+-- the same bilinear expansion, even under exact cancellations.
+triangle : ∀ {n} → Cylinder n → Nat → List (Factors n) → ℚ
+triangle c t [] = 0ℚ
+triangle c t (f ∷ fs) =
+  eval (table c f f) (terminalReadout t) + (two * against c t f fs + triangle c t fs)
+
+triangleExact : ∀ {n} (c : Cylinder n) t (fs : List (Factors n)) →
+  triangle c t fs ≡ mass c (iterate t (fieldSum fs)) * sq (power six n)
+triangleExact {n} c t [] = allPairsExact c t [] []
+triangleExact {n} c t (f ∷ fs) =
+  trans (cong₂ _+_ (tableTerminalExact c t f f)
+    (cong₂ _+_ (cong (two *_) (againstExact c t f fs)) (triangleExact c t fs)))
+    (trans (solve 4 (λ a b d k →
+      a :* k :+ (con two :* (b :* k) :+ d :* k) :=
+      ((a :+ b) :+ (b :+ d)) :* k)
+      refl (bilinear c t (factorField f) (factorField f))
+           (bilinear c t (factorField f) (fieldSum fs))
+           (bilinear c t (fieldSum fs) (fieldSum fs)) (sq (power six n)))
+      (cong (_* sq (power six n))
+        (sym (trans (bilinearAddL c t (factorField f) (fieldSum fs)
+                  (λ p → factorField f p + fieldSum fs p))
+          (cong₂ _+_ (bilinearAddR c t (factorField f) (factorField f) (fieldSum fs))
+            (trans (bilinearAddR c t (fieldSum fs) (factorField f) (fieldSum fs))
+              (cong (_+ bilinear c t (fieldSum fs) (fieldSum fs))
+                (bilinearSym c t (fieldSum fs) (factorField f)))))))))
