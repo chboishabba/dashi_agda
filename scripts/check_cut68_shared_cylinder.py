@@ -112,6 +112,51 @@ def shared(terms,t,queries):
     return [totals[p] for p in queries],m,peak,maxbits
 
 
+class OnlineShell:
+    """Adaptive prefix walk using Cut68 kernels; memoize free suffix readout.
+    One live selected prefix, at most two speculative child tables, no fine grid.
+    Explicitly count arithmetic, memo states and live prefix-table keys.
+    """
+    def __init__(self,terms,t,multiplier=None):
+        self.d=len(terms[0]) if terms else 0
+        self.m=Meter();self.p=();self.queries=0;self.peak_prefix=0
+        self.powers,self.pairs=kernels(terms,t,self.m) if terms else ([],[])
+        if multiplier is not None:self.powers=[multiplier(s) for s in range(3*self.d+1)]
+        self.acc=[{(0,0):1} for _ in self.pairs];self.pending={};self.memo={}
+        self._peak()
+    def _peak(self):
+        self.peak_prefix=max(self.peak_prefix,sum(map(len,self.acc))+sum(len(a) for tabs in self.pending.values() for a in tabs))
+    def response(self,k,i,s,q):
+        key=(k,i,s,q)
+        if key in self.memo:return self.memo[key]
+        if i==self.d:v=self.m.times(self.powers[s],self.powers[q])
+        else:
+            v=0
+            for a,b,w in self.pairs[k][1][i]:
+                if w:v=self.m.plus(v,self.m.times(w,self.response(k,i+1,s+a,q+b)))
+        self.memo[key]=v
+        return v
+    def child(self,x):
+        if x not in self.pending:
+            i=len(self.p)
+            self.pending[x]=[extend(a,p[2][i][x],self.m) for a,p in zip(self.acc,self.pairs)]
+            self._peak()
+        return self.pending[x]
+    def read(self,p):
+        assert p==self.p or (p[:-1]==self.p and len(p)==len(self.p)+1)
+        tabs=self.acc if p==self.p else self.child(p[-1]);self.queries+=1
+        v=0
+        for k,a in enumerate(tabs):
+            z=0
+            for (s,q),w in a.items():z=self.m.plus(z,self.m.times(w,self.response(k,len(p),s,q)))
+            v=self.m.plus(v,self.m.times(self.pairs[k][0],z))
+        return v
+    def advance(self,x):
+        # Discard rejected alternatives before computing an unqueried third table.
+        if x not in self.pending:self.pending.clear()
+        self.acc=self.child(x);self.pending.clear();self.p+=(x,);self._peak()
+
+
 def original_terms(d):
     out=[]
     def term(*axes):

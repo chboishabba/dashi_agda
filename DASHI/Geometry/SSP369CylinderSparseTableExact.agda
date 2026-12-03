@@ -396,3 +396,37 @@ shellTrianglePartition c h fs =
   trans (shellTriangleExact (free c) h fs)
     (trans (massPartition c (shellAction h (fieldSum fs)))
       (axisSumCong _ _ (λ a → sym (shellTriangleExact (splitChild (free c) a) h fs))))
+
+
+-- Actual forward native table versus a cached backward response.
+-- A suffix is a list of the original local shell kernels, not a new
+-- address or coefficient carrier. This equality covers arbitrary signed
+-- readouts and is independent of the order in which queries are demanded.
+advanceSuffix : List ShellKernel → Table → Table
+advanceSuffix [] xs = xs
+advanceSuffix (K ∷ Ks) xs = advanceSuffix Ks (advance K xs)
+
+pullSuffix : List ShellKernel → Readout → Readout
+pullSuffix [] F = F
+pullSuffix (K ∷ Ks) F = pull K (pullSuffix Ks F)
+
+suffixExact : ∀ Ks xs F →
+  eval (advanceSuffix Ks xs) F ≡ eval xs (pullSuffix Ks F)
+suffixExact [] xs F = refl
+suffixExact (K ∷ Ks) xs F =
+  trans (suffixExact Ks (advance K xs) F)
+    (advanceExact K xs (pullSuffix Ks F))
+
+childSuffixExact : ∀ K Ks xs F →
+  eval (advanceSuffix Ks (advance K xs)) F ≡
+    eval (advance K xs) (pullSuffix Ks F)
+childSuffixExact K Ks xs F = suffixExact Ks (advance K xs) F
+
+-- Source-level attachment to the actual native forward table and
+-- factor contraction; the runtime cache represents pullSuffix.
+nativePrefixSuffixExact : ∀ {n} (c : Cylinder n) (f g : Factors n) Ks F →
+  eval (advanceSuffix Ks (table c f g)) F ≡
+    contract c f g (pullSuffix Ks F)
+nativePrefixSuffixExact c f g Ks F =
+  trans (suffixExact Ks (table c f g) F)
+    (tableExact c f g (pullSuffix Ks F))

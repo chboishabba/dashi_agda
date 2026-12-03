@@ -107,7 +107,7 @@ def main():
         assert walk(d,N,u,read)[0]==p; routes+=1
     print(f'PASS {counts} prefix counts, {routes} ticket routes, {refusals} range refusals, {tapes} exhaustive tapes; zero/unit and depth-40 controls')
 
-def walk_bits(n,N,tape,read):
+def walk_bits(n,N,tape,read,advance=None):
     """One dyadic input cell; retain its prefix across native children.
     No denominator clearing, root rejection, or child RNG. A finite tape
     can refuse; return path (or None), consumed bits, child mass queries.
@@ -127,6 +127,7 @@ def walk_bits(n,N,tape,read):
             bit=tape[used];assert bit in (0,1)
             z=2*z+bit;B*=2;used+=1
         p+=(j,)
+        if advance is not None:advance(j)
         assert m>0 and lo*B<=N*z and N*(z+1)<=(lo+m)*B
     return p,used,reads
 
@@ -158,7 +159,25 @@ def check_interval():
     # Actual compact evaluator, not an expanded amplitude table.
     d=63;t=8;fs=[((1,0,-1),)*d];N=mass(fs,(),t)
     assert N==6**(2*d)*2**d*(3-d)**(2*t)
-    p,b,q=walk_bits(d,N,(0,)*d,lambda p:mass(fs,p,t))
+    from check_cut68_shared_cylinder import OnlineShell
+    online=OnlineShell(fs,t)
+    assert online.read(())==N
+    p,b,q=walk_bits(d,N,(0,)*d,online.read,online.advance)
+    assert online.queries==127
+    print('depth63 online',online.queries,'reads',len(online.memo),'memo states',
+          online.peak_prefix,'prefix keys',online.m.mul,'counted multiplications')
+    # Check chosen adaptive routes against the existing stateless Cut73 mass.
+    for d in range(1,5):
+        for _ in range(5):
+            fs=[tuple(tuple(Q(rng.randrange(-3,4),rng.randrange(1,4)) for _ in range(3)) for _ in range(d)) for _ in range(2)]
+            online=OnlineShell(fs,2);N=online.read(())
+            assert N==mass(fs,(),2)
+            tape=tuple(rng.randrange(2) for _ in range(24))
+            expected=walk_bits(d,N,tape,lambda p:mass(fs,p,2))
+            got=walk_bits(d,N,tape,online.read,online.advance)
+            assert expected==got and online.queries==1+got[2]
+    # The d=63 assertion refers to the original large-depth route.
+    d=63
     assert p==(0,)*d and b==d and q+1==127
 
 

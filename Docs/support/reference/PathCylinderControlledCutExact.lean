@@ -268,4 +268,70 @@ end SparseCylinder
 #print axioms sparse_kernels_exact
 #print axioms possibleSupport_card
 
+
+
+-- Actual arbitrary functions of the SAME shell coordinate; no assumption
+-- about polynomial degree, horizon or how cheaply h can be evaluated.
+section Multiplier
+variable {B E A : Type*} [Fintype A]
+
+def shellMultiplier (u : A → B → ℚ) (v : A → E → ℚ)
+    (l : B → ℕ) (r : E → ℕ) (h : ℕ → ℚ) (x : B) (y : E) : ℚ :=
+  h (l x + r y) * ∑ a, u a x * v a y
+
+theorem multiplier_left_split (u : A → B → ℚ) (v : A → E → ℚ)
+    (l : B → ℕ) (r : E → ℕ) (h : ℕ → ℚ) (L : ℕ)
+    (bound : ∀ x, l x ≤ L) (x : B) (y : E) :
+    shellMultiplier u v l r h x y =
+      ∑ a, ∑ s ∈ Finset.range (L+1),
+        (if l x = s then u a x else 0) * (v a y * h (s+r y)) := by
+  unfold shellMultiplier
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro a _
+  simp only [ite_mul,zero_mul]
+  rw [Finset.sum_ite_eq,Finset.mem_range,
+    if_pos (Nat.lt_succ_of_le (bound x))]
+  ring
+
+theorem multiplier_right_split (u : A → B → ℚ) (v : A → E → ℚ)
+    (l : B → ℕ) (r : E → ℕ) (h : ℕ → ℚ) (R : ℕ)
+    (bound : ∀ y, r y ≤ R) (x : B) (y : E) :
+    shellMultiplier u v l r h x y =
+      ∑ a, ∑ s ∈ Finset.range (R+1),
+        (u a x * h (l x+s)) * (if r y = s then v a y else 0) := by
+  unfold shellMultiplier
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro a _
+  simp only [mul_ite,mul_zero]
+  rw [Finset.sum_ite_eq,Finset.mem_range,
+    if_pos (Nat.lt_succ_of_le (bound y))]
+  ring
+
+end Multiplier
+
+-- This is the concrete separated representation on the existing Site,
+-- with the shell bound from the original path owner.
+theorem path_multiplier_left {A : Type*} [Fintype A] (k r : ℕ)
+    (u : A → Site k → ℚ) (v : A → Site r → ℚ)
+    (h : ℕ → ℚ) (x : Site k) (y : Site r) :
+    shellMultiplier u v (shell k) (shell r) h x y =
+      ∑ a, ∑ s ∈ Finset.range (3*k+1),
+        (if shell k x = s then u a x else 0) *
+          (v a y * h (s+shell r y)) :=
+  multiplier_left_split u v (shell k) (shell r) h (3*k) (shell_bound k) x y
+
+theorem path_multiplier_right {A : Type*} [Fintype A] (k r : ℕ)
+    (u : A → Site k → ℚ) (v : A → Site r → ℚ)
+    (h : ℕ → ℚ) (x : Site k) (y : Site r) :
+    shellMultiplier u v (shell k) (shell r) h x y =
+      ∑ a, ∑ s ∈ Finset.range (3*r+1),
+        (u a x * h (shell k x+s)) *
+          (if shell r y = s then v a y else 0) :=
+  multiplier_right_split u v (shell k) (shell r) h (3*r) (shell_bound r) x y
+
+#print axioms path_multiplier_left
+#print axioms path_multiplier_right
+
 end DASHI.PathCylinderControlledCutExact
