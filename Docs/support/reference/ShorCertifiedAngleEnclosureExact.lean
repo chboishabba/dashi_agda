@@ -1,4 +1,6 @@
 import ShorRationalEnclosureAlgebraExact
+import ShorEnclosedMassCutExact
+import ShorCanonicalComplexCharacterExact
 import Mathlib.Analysis.Real.Pi.Leibniz
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.Exponential
@@ -174,4 +176,54 @@ theorem rootRect_sound (n k m : ℕ) (r : Rect) (h : rootRect n k m = some r) :
 #print axioms piBall_sound
 #print axioms angleRect_sound
 #print axioms rootRect_sound
+
+
+open DASHI.ShorCanonicalComplexCharacterExact
+open DASHI.ShorEnclosedMassCutExact
+
+-- Match the original positive primitive root, not just some solution
+-- of the cyclotomic equation or a root with unspecified orientation.
+theorem actual_root_sound (N : ℕ+) (k m : ℕ) (r : Rect)
+    (h : rootRect (N : ℕ) k m = some r) : r.sound (root N) := by
+  have he := rootRect_sound (N : ℕ) k m r h
+  unfold root
+  convert he using 1 <;> push_cast <;> ring
+
+def alphaBracket (n k : ℕ) : Bracket :=
+  sqrtRefine (1/(n : ℚ)) k ⟨0,1⟩
+
+def alphaBall (n k : ℕ) : Ball := bracketBall (alphaBracket n k)
+
+theorem alphaBall_sound (n k : ℕ) (hn : 0 < n) :
+    Contains (alphaBall n k) (Real.sqrt (1/(n : ℝ))) := by
+  have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
+  have hn1 : (1:ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
+  have hr : (0:ℚ) ≤ 1/(n : ℚ) := by positivity
+  have hs : SqrtSound (1/(n : ℚ)) ⟨0,1⟩ := by
+    unfold SqrtSound
+    norm_num
+    constructor
+    · exact Real.sqrt_nonneg _
+    · rw [← Real.sqrt_one]
+      apply Real.sqrt_le_sqrt
+      exact (div_le_iff₀ hn').2 (by simpa using hn1)
+  have hb := sqrtBall_sound _ _ (sqrtRefine_sound _ hr _ hs k)
+  simpa [alphaBall,alphaBracket] using hb
+
+theorem alphaBracket_width (n k : ℕ) :
+    (alphaBracket n k).hi-(alphaBracket n k).lo = 1/2^k := by
+  simpa [alphaBracket] using sqrtRefine_width (1/(n : ℚ)) ⟨0,1⟩ k
+
+theorem actual_alpha_sound (N : ℕ+) (k : ℕ) :
+    (Rect.mk (alphaBall (N : ℕ) k) (point 0)).sound (alpha N) := by
+  have h := alphaBall_sound (N : ℕ) k N.pos
+  have he : alpha N = (Real.sqrt (1/(N : ℝ)) : ℂ) := by
+    simp [alpha,one_div,Real.sqrt_inv]
+  rw [he]
+  exact ⟨by simpa using h, by simp [Contains,point]⟩
+
+#print axioms actual_root_sound
+#print axioms actual_alpha_sound
+#print axioms alphaBracket_width
+
 end DASHI.ShorCertifiedAngleEnclosureExact
