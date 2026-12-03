@@ -168,3 +168,40 @@ consumeExact n ((d , 1ℚ ∷ ps) ∷ ds) r target (monicEntry .d .ps .ds mt) cr
       trans (h x)
         (trans (RP.*-assoc (eval x (1ℚ ∷ ps)) (factorProduct n ds x) (eval x target))
           (cong (eval x (1ℚ ∷ ps) ⊗_) (sym (untrimmedEval x))))
+
+
+-- Exact global recurrence receiver: the order-indexed native monic
+-- family and factorization are the only mathematical input here.
+-- This does NOT assert an inhabitant of that family.
+familyTable : (Nat → Poly) → Nat → Table
+familyTable tails zero = []
+familyTable tails (suc n) = (suc n , 1ℚ ∷ tails n) ∷ familyTable tails n
+
+familyMonic : ∀ tails n → MonicTable (familyTable tails n)
+familyMonic tails zero = emptyTable
+familyMonic tails (suc n) = monicEntry (suc n) (tails n) (familyTable tails n)
+  (familyMonic tails n)
+
+record NativeFactorizationFamily : Set where
+  field
+    tails : Nat → Poly
+    factorization : ∀ n x → eval x (xnMinusOne (suc n)) ≡
+      factorProduct (suc n) (familyTable tails n) x ⊗ eval x (1ℚ ∷ tails n)
+
+module Build (family : NativeFactorizationFamily) where
+  open NativeFactorizationFamily family
+
+  stepExact : ∀ n →
+    removeProperDivisors (suc n) (familyTable tails n) (xnMinusOne (suc n))
+      ≡ just (1ℚ ∷ tails n)
+  stepExact n = trans (consumeExact (suc n) (familyTable tails n)
+    (xnMinusOne (suc n)) (1ℚ ∷ tails n) (familyMonic tails n)
+    (trimNonzero 1ℚ _ RP.1≢0) (factorization n))
+    (cong just (trimNonzero 1ℚ (tails n) RP.1≢0))
+
+  buildExact : ∀ n → build n ≡ just (familyTable tails n)
+  buildExact zero = refl
+  buildExact (suc n) rewrite buildExact n | stepExact n = refl
+
+  cyclotomicExact : ∀ n → cyclotomic (suc n) ≡ just (1ℚ ∷ tails n)
+  cyclotomicExact n rewrite buildExact (suc n) = refl
