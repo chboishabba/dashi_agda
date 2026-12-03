@@ -28,6 +28,8 @@ open import DASHI.Foundations.RealAnalysisAxioms
          subAddCancelMiddle; +-mono-≤; *-distribʳ-+; mulOneʳ)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact as Ordered
@@ -53,14 +55,15 @@ import DASHI.Physics.YangMills.BalabanScalarCylinderExpectationLimitExact as Sha
 import DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact as Gram
 import DASHI.Physics.YangMills.BalabanClayT5OSGramTopologyExact as OS
 
-module SelectedFinite
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupSelectedFinite
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (beta : Nat → ℝ)
-    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (oneLink : Haar.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere oneLink)
     (algebra : SharedCylinder.ScalarCylinderLimitAlgebra ℝ)
     (quotient : Quotient.RealQuotientConvergenceAuthority
       (SharedCylinder.Converges algebra))
@@ -76,18 +79,18 @@ module SelectedFinite
   nativeMeasure :
     (n : Nat) →
     Physical.PhysicalFiniteYMMeasure
-      (Native.ActualLinks theory traceData exponential beta oneLink
+      (Native.GroupCylinder.ActualLinks groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient) n) ℝ
-  nativeMeasure = Native.actualOriginalWilsonMeasureAt
-    theory traceData exponential beta oneLink bilateral
+  nativeMeasure = Native.GroupCylinder.actualOriginalWilsonMeasureAt
+    groupHere value classValue exponential beta oneLink bilateral
     (Quotient.divide quotient)
 
   nativeExpectation :
     (n : Nat) →
-    Native.Cylinder theory traceData exponential beta oneLink
+    Native.GroupCylinder.Cylinder groupHere value classValue exponential beta oneLink
       bilateral (Quotient.divide quotient) → ℝ
-  nativeExpectation = Native.actualOriginalWilsonCylinderExpectation
-    theory traceData exponential beta oneLink bilateral
+  nativeExpectation = Native.GroupCylinder.actualOriginalWilsonCylinderExpectation
+    groupHere value classValue exponential beta oneLink bilateral
     (Quotient.divide quotient)
 
   record ActualNativeFiniteIntegration : Set₁ where
@@ -111,14 +114,14 @@ module SelectedFinite
   constructActualNativeFiniteIntegration ordered strictToWeak strict strictToNonzero =
     record
       { integrals = λ n →
-          Original.originalWilsonFiniteIntegrationLaws
-            theory traceData exponential beta oneLink bilateral
+          Original.GroupJet.originalWilsonFiniteIntegrationLaws
+            groupHere value classValue exponential beta oneLink bilateral
             (Quotient.divide quotient) ordered strictToWeak n
       ; nonzero = λ n →
           strictToNonzero
             (Physical.partitionFunction (nativeMeasure n))
-            (Family.physicalFinitePartitionPositive
-              theory traceData coreExponential beta oneLink bilateral
+            (Family.GroupFamily.physicalFinitePartitionPositive
+              groupHere value classValue coreExponential beta oneLink bilateral
               (Quotient.divide quotient) strict n)
       }
 
@@ -128,7 +131,7 @@ module SelectedFinite
     (source : ActualNativeFiniteIntegration) →
     ∀ n →
     nativeExpectation n
-      (Native.zeroCylinder theory traceData exponential beta oneLink
+      (Native.GroupCylinder.zeroCylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient))
     ≡ 0ℝ
   nativeExpectationZero source n =
@@ -139,7 +142,7 @@ module SelectedFinite
     (source : ActualNativeFiniteIntegration) →
     ∀ n →
     nativeExpectation n
-      (Native.oneCylinder theory traceData exponential beta oneLink
+      (Native.GroupCylinder.oneCylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient))
     ≡ 1ℝ
   nativeExpectationOne source n =
@@ -150,7 +153,7 @@ module SelectedFinite
     (source : ActualNativeFiniteIntegration) →
     ∀ n left right →
     nativeExpectation n
-      (Native.addCylinder theory traceData exponential beta oneLink
+      (Native.GroupCylinder.addCylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient) left right)
     ≡ nativeExpectation n left +ℝ nativeExpectation n right
   nativeExpectationAdd source n left right =
@@ -162,7 +165,7 @@ module SelectedFinite
     (source : ActualNativeFiniteIntegration) →
     ∀ n scalar cylinder →
     nativeExpectation n
-      (Native.scaleCylinder theory traceData exponential beta oneLink
+      (Native.GroupCylinder.scaleCylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient) scalar cylinder)
     ≡ scalar *ℝ nativeExpectation n cylinder
   nativeExpectationScale source n scalar cylinder =
@@ -447,7 +450,7 @@ module SelectedFinite
     field
       Observable : Set
       selectedSection : Observable →
-        Native.Cylinder theory traceData exponential beta oneLink
+        Native.GroupCylinder.Cylinder groupHere value classValue exponential beta oneLink
           bilateral (Quotient.divide quotient)
 
       zeroObservable oneObservable : Observable
@@ -482,8 +485,8 @@ module SelectedFinite
       -- Wilson link carrier, not a new abstract gauge-invariance token.
       gaugeInvariantSelection :
         ∀ observable →
-        OriginalWilson.OriginalGaugeInvariantSection
-          theory traceData exponential beta oneLink bilateral
+        OriginalWilson.GroupCovariance.OriginalGaugeInvariantSection
+          groupHere value classValue exponential beta oneLink bilateral
           (Quotient.divide quotient)
           (selectedSection observable)
 
@@ -492,7 +495,7 @@ module SelectedFinite
   selectedRealization :
     (selection : SelectedNativeCylinderAlgebra) →
     E1.CylinderRealization
-      (Native.ActualLinks theory traceData exponential beta oneLink
+      (Native.GroupCylinder.ActualLinks groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient))
       (Observable selection) ℝ
   selectedRealization selection = record
@@ -507,13 +510,13 @@ module SelectedFinite
   nativeExpectationExtensional :
     (n : Nat)
     (left right :
-      Native.Cylinder theory traceData exponential beta oneLink
+      Native.GroupCylinder.Cylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient)) →
     (∀ links → left n links ≡ right n links) →
     nativeExpectation n left ≡ nativeExpectation n right
   nativeExpectationExtensional n left right same =
-    OriginalWilson.originalWilsonExpectationExtensional
-      theory traceData exponential beta oneLink bilateral
+    OriginalWilson.GroupCovariance.originalWilsonExpectationExtensional
+      groupHere value classValue exponential beta oneLink bilateral
       (Quotient.divide quotient)
       n (left n) (right n) same
 
@@ -527,7 +530,7 @@ module SelectedFinite
     trans
       (nativeExpectationExtensional n
         (selectedSection selection (zeroObservable selection))
-        (Native.zeroCylinder theory traceData exponential beta oneLink
+        (Native.GroupCylinder.zeroCylinder groupHere value classValue exponential beta oneLink
           bilateral (Quotient.divide quotient))
         (zeroMeaning selection n))
       (nativeExpectationZero finite n)
@@ -542,7 +545,7 @@ module SelectedFinite
     trans
       (nativeExpectationExtensional n
         (selectedSection selection (oneObservable selection))
-        (Native.oneCylinder theory traceData exponential beta oneLink
+        (Native.GroupCylinder.oneCylinder groupHere value classValue exponential beta oneLink
           bilateral (Quotient.divide quotient))
         (oneMeaning selection n))
       (nativeExpectationOne finite n)
@@ -614,10 +617,10 @@ module SelectedFinite
     (topology : PhysicalRealSequentialConvergenceLaws)
     (selected : ActualSelectedOriginalSUNConvergence finite selection) →
     E1.ActualVariableCutoffCylinderFamily
-      (Native.ActualLinks theory traceData exponential beta oneLink
+      (Native.GroupCylinder.ActualLinks groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient))
       (λ n → Physical.PhysicalFiniteYMMeasure
-        (Native.ActualLinks theory traceData exponential beta oneLink
+        (Native.GroupCylinder.ActualLinks groupHere value classValue exponential beta oneLink
           bilateral (Quotient.divide quotient) n) ℝ)
       (Observable selection)
       ℝ
@@ -653,6 +656,98 @@ module SelectedFinite
     ; originalWilsonConverges =
         originalWilsonCylinderConverges selected
     }
+
+  ------------------------------------------------------------------------
+  -- Native E1 source into the existing shared continuum consumers.
+  -- The selected producer itself has no legacy total-limit parameter.
+  ------------------------------------------------------------------------
+
+  nativeSelectedSharedCylinderData :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    SharedCylinder.ScalarCylinderExpectationLimitData
+      (Observable selection) ℝ
+      (E1.selectedAsSharedCylinderAlgebra
+        (realSelectedScalarLaws topology) _≤ℝ_
+        (λ value proof → proof) (λ value proof → proof))
+  nativeSelectedSharedCylinderData finite selection topology selected =
+    E1.variableCutoffAsSharedCylinderData
+      (nativeSUNAsDependentE1Source finite selection topology selected)
+      _≤ℝ_ (λ value proof → proof) (λ value proof → proof)
+
+  nativeSelectedSharedGramLimit :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection)
+    (reflect : Observable selection → Observable selection)
+    (product : Observable selection → Observable selection → Observable selection)
+    (TestFamily : Set)
+    (decode : TestFamily → Gram.PhysicalOSFiniteTestFamily
+      (Observable selection) ℝ) →
+    let source = nativeSUNAsDependentE1Source finite selection topology selected
+    in
+    (∀ n family → 0ℝ ≤ℝ
+      Gram.physicalReflectedGramQuadraticForm
+        (E1.selectedGramOperations source (λ value → value) reflect product)
+        (E1.finiteExpectation source n) (decode family)) →
+    OS.OSGramLimitData (Observable selection → ℝ) TestFamily ℝ
+  nativeSelectedSharedGramLimit finite selection topology selected
+      reflect product TestFamily decode finiteRP =
+    E1.selectedVariableCutoffOSGramLimit
+      (nativeSUNAsDependentE1Source finite selection topology selected)
+      (λ value → value) reflect product TestFamily decode finiteRP
+
+  -- These are identity witnesses for the actual native finite and continuum
+  -- expectation functionals. They are NOT convergence witnesses; the latter
+  -- come from originalWilsonCylinderConverges, not reflexivity.
+  nativeSelectedSharedFiniteIsOriginal :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    ∀ n observable →
+    SharedCylinder.finiteExpectation
+      (nativeSelectedSharedCylinderData finite selection topology selected)
+      n observable ≡ nativeExpectation n (selectedSection selection observable)
+  nativeSelectedSharedFiniteIsOriginal finite selection topology selected n observable =
+    refl
+
+  nativeSelectedSharedContinuumIsSelected :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    ∀ observable →
+    SharedCylinder.limitExpectation
+      (nativeSelectedSharedCylinderData finite selection topology selected)
+      observable ≡ continuumExpectation selected observable
+  nativeSelectedSharedContinuumIsSelected finite selection topology selected observable =
+    refl
+
+
+
+-- Original matrix-specific observables and A2 adapters remain specialized.
+module SelectedFinite
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (algebra : SharedCylinder.ScalarCylinderLimitAlgebra ℝ)
+    (quotient : Quotient.RealQuotientConvergenceAuthority
+      (SharedCylinder.Converges algebra))
+    (division : Division.RealDivisionAlgebra algebra quotient)
+  where
+
+  open GroupSelectedFinite (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
+    algebra quotient division public
 
   ----------------------------------------------------------------------
   -- A CONCRETE NONEMPTY SELECTED ALGEBRA from the actual original
@@ -951,76 +1046,6 @@ module SelectedFinite
               n p gamma config)))
       contours links
 
-
-  ------------------------------------------------------------------------
-  -- Native E1 source into the existing shared continuum consumers.
-  -- The selected producer itself has no legacy total-limit parameter.
-  ------------------------------------------------------------------------
-
-  nativeSelectedSharedCylinderData :
-    (finite : ActualNativeFiniteIntegration)
-    (selection : SelectedNativeCylinderAlgebra)
-    (topology : PhysicalRealSequentialConvergenceLaws)
-    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
-    SharedCylinder.ScalarCylinderExpectationLimitData
-      (Observable selection) ℝ
-      (E1.selectedAsSharedCylinderAlgebra
-        (realSelectedScalarLaws topology) _≤ℝ_
-        (λ value proof → proof) (λ value proof → proof))
-  nativeSelectedSharedCylinderData finite selection topology selected =
-    E1.variableCutoffAsSharedCylinderData
-      (nativeSUNAsDependentE1Source finite selection topology selected)
-      _≤ℝ_ (λ value proof → proof) (λ value proof → proof)
-
-  nativeSelectedSharedGramLimit :
-    (finite : ActualNativeFiniteIntegration)
-    (selection : SelectedNativeCylinderAlgebra)
-    (topology : PhysicalRealSequentialConvergenceLaws)
-    (selected : ActualSelectedOriginalSUNConvergence finite selection)
-    (reflect : Observable selection → Observable selection)
-    (product : Observable selection → Observable selection → Observable selection)
-    (TestFamily : Set)
-    (decode : TestFamily → Gram.PhysicalOSFiniteTestFamily
-      (Observable selection) ℝ) →
-    let source = nativeSUNAsDependentE1Source finite selection topology selected
-    in
-    (∀ n family → 0ℝ ≤ℝ
-      Gram.physicalReflectedGramQuadraticForm
-        (E1.selectedGramOperations source (λ value → value) reflect product)
-        (E1.finiteExpectation source n) (decode family)) →
-    OS.OSGramLimitData (Observable selection → ℝ) TestFamily ℝ
-  nativeSelectedSharedGramLimit finite selection topology selected
-      reflect product TestFamily decode finiteRP =
-    E1.selectedVariableCutoffOSGramLimit
-      (nativeSUNAsDependentE1Source finite selection topology selected)
-      (λ value → value) reflect product TestFamily decode finiteRP
-
-  -- These are identity witnesses for the actual native finite and continuum
-  -- expectation functionals. They are NOT convergence witnesses; the latter
-  -- come from originalWilsonCylinderConverges, not reflexivity.
-  nativeSelectedSharedFiniteIsOriginal :
-    (finite : ActualNativeFiniteIntegration)
-    (selection : SelectedNativeCylinderAlgebra)
-    (topology : PhysicalRealSequentialConvergenceLaws)
-    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
-    ∀ n observable →
-    SharedCylinder.finiteExpectation
-      (nativeSelectedSharedCylinderData finite selection topology selected)
-      n observable ≡ nativeExpectation n (selectedSection selection observable)
-  nativeSelectedSharedFiniteIsOriginal finite selection topology selected n observable =
-    refl
-
-  nativeSelectedSharedContinuumIsSelected :
-    (finite : ActualNativeFiniteIntegration)
-    (selection : SelectedNativeCylinderAlgebra)
-    (topology : PhysicalRealSequentialConvergenceLaws)
-    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
-    ∀ observable →
-    SharedCylinder.limitExpectation
-      (nativeSelectedSharedCylinderData finite selection topology selected)
-      observable ≡ continuumExpectation selected observable
-  nativeSelectedSharedContinuumIsSelected finite selection topology selected observable =
-    refl
 
 
 ------------------------------------------------------------------------
