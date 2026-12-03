@@ -179,32 +179,63 @@ def compactMass {A : Type*} [Fintype A] (k r t : ℕ)
       (fun l => axisTransform (v b l))).coeff s *
     baseTerminal k t s (u a) i * baseTerminal k t s (u b) i
 
+-- The finite shell range includes every mode; no polynomial
+-- coefficient outside the range can contribute to the readout.
+theorem shell_contract (r : ℕ) (u v : Fin r → Fin 3 → ℚ)
+    (f : ℕ → ℚ) :
+    (∑ s ∈ Finset.range (3*r+1), (pairPoly r u v).coeff s * f s) =
+      ∑ j : Site r, pairCoeff r u v j * f (shell r j) := by
+  simp only [pairPoly_coeff,Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [ite_mul,zero_mul]
+  rw [Finset.sum_ite_eq,Finset.mem_range,
+    if_pos (Nat.lt_succ_of_le (shell_bound r j))]
+
 theorem compact_mass_exact {A : Type*} [Fintype A] (k r t : ℕ)
     (u : A → Site k → ℚ) (v : A → Fin r → Fin 3 → ℚ)
     (i : Site k) :
     compactMass k r t u v i =
       ∑ j, weight r j * (spectralTerm k r t u v i j)^2 := by
-  unfold compactMass spectralTerm
-  simp_rw [pairPoly_coeff,Finset.sum_mul]
-  rw [Finset.sum_comm]
-  -- Swap the second factor sum and the shell sum, then tail and shell.
-  simp_rw [Finset.sum_comm (s := Finset.range (3*r+1))]
-  simp_rw [ite_mul,zero_mul]
-  -- Each tail mode has exactly one admitted shell.
-  simp_rw [Finset.sum_comm (s := Finset.range (3*r+1)),
-    Finset.sum_ite_eq,Finset.mem_range]
-  simp_rw [if_pos (Nat.lt_succ_of_le (shell_bound r _))]
-  simp_rw [pairCoeff_exact]
-  rw [Finset.sum_comm]
-  simp_rw [pow_two,Finset.sum_mul,Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro j _
-  rw [Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro a _
-  apply Finset.sum_congr rfl
-  intro b _
-  ring
+  let U (a : A) (s : ℕ) := baseTerminal k t s (u a) i
+  let V (a : A) := fun l => axisTransform (v a l)
+  let F (s : ℕ) (a b : A) :=
+    (pairPoly r (V a) (V b)).coeff s * (U a s * U b s)
+  have regroup :
+      (∑ s ∈ Finset.range (3*r+1), ∑ a, ∑ b, F s a b) =
+        ∑ a, ∑ b, ∑ s ∈ Finset.range (3*r+1), F s a b := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [Finset.sum_comm]
+  have pull :
+      compactMass k r t u v i =
+        ∑ s ∈ Finset.range (3*r+1), ∑ a, ∑ b, F s a b := by
+    simp only [compactMass,F,U,V,mul_assoc]
+  rw [pull,regroup]
+  simp_rw [F,shell_contract]
+  -- Reorder the actual pair-and-tail sum once, without reordering
+  -- unrelated nested sums using a general simp rule.
+  calc
+    _ = ∑ a, ∑ j : Site r, ∑ b,
+        pairCoeff r (V a) (V b) j * (U a (shell r j) * U b (shell r j)) := by
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.sum_comm]
+    _ = ∑ j : Site r, ∑ a, ∑ b,
+        pairCoeff r (V a) (V b) j * (U a (shell r j) * U b (shell r j)) := by
+      rw [Finset.sum_comm]
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro j _
+      simp only [spectralTerm,U,V,pow_two,Finset.mul_sum,Finset.sum_mul,pairCoeff_exact]
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      dsimp [V]
+      ring
 
 theorem factor_terminal_marginal {A : Type*} [Fintype A] (k r t : ℕ)
     (u : A → Site k → ℚ) (v : A → Fin r → Fin 3 → ℚ)
