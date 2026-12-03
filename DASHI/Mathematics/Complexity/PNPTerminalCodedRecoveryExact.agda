@@ -11,6 +11,15 @@ module DASHI.Mathematics.Complexity.PNPTerminalCodedRecoveryExact where
 open import DASHI.Core.Prelude
 open import Data.Maybe.Base using (Maybe; nothing; just)
 import Data.Fin.Base as Fin
+open import Relation.Nullary using (Dec; yes; no)
+import Data.Nat.Properties as NP
+import Data.List.Base as L
+import DASHI.Mathematics.Complexity.CookLevinCircuitGCTBoundary as Cook
+import DASHI.Mathematics.Complexity.PNotEqualsNPCookFormulaBinaryCodecExact as Binary
+import DASHI.Mathematics.Complexity.Karp21CookStrictTripleBitBoundaryExact as Strict
+import DASHI.Mathematics.Complexity.Karp21CookFiniteOccurrenceWitnessExact as K
+import DASHI.Mathematics.Complexity.PNPCompactOccurrenceDecisionGainExact as Compact
+import DASHI.Mathematics.Complexity.BooleanFormulaFiniteSATDecisionExact as SAT
 import DASHI.Mathematics.Complexity.CodedFiniteStandardMachineExact as Code
 import DASHI.Mathematics.Complexity.StandardFiniteTapePresentationExact as Present
 import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as TM
@@ -126,3 +135,114 @@ S-blocks-C : S → C → ⊥
 S-blocks-C = Terminal.S-blocks-C
 
 -- No code witness for C, no universal miss producer for S supplied.
+
+------------------------------------------------------------------------
+-- Direct terminal S witness production. No new complexity invariant.
+-- Reuse the existing original-source finite SAT decision and exact
+-- compact/reopen equivalence. Enumerate literal binary source words
+-- up to a supplied length, then replay the SAME coded candidate at
+-- its SAME original polynomial clock. Exhaustion is only bounded.
+------------------------------------------------------------------------
+
+private
+  decideWord : (P : Leaves.Word → Set) →
+    ((w : Leaves.Word) → Dec (P w)) → (n : Nat) →
+    Dec (Σ Leaves.Word (λ w → (L.length w ≤ n) × P w))
+  decideWord P test zero with test []
+  ... | yes p = yes ([] , z≤n , p)
+  ... | no absent = no λ
+    { ([] , _ , p) → absent p
+    ; (_ ∷ _ , () , _) }
+  decideWord P test (suc n) with test []
+  ... | yes p = yes ([] , z≤n , p)
+  ... | no absent with decideWord (λ w → P (false ∷ w))
+      (λ w → test (false ∷ w)) n
+  ...   | yes (w , size , p) = yes (false ∷ w , s≤s size , p)
+  ...   | no noFalse with decideWord (λ w → P (true ∷ w))
+        (λ w → test (true ∷ w)) n
+  ...     | yes (w , size , p) = yes (true ∷ w , s≤s size , p)
+  ...     | no noTrue = no λ
+    { ([] , _ , p) → absent p
+    ; (false ∷ w , s≤s size , p) → noFalse (w , size , p)
+    ; (true ∷ w , s≤s size , p) → noTrue (w , size , p) }
+
+  decideSat : (f : Leaves.Source) → Dec (Cook.Satisfiable f)
+  decideSat f with SAT.decideFiniteSAT (Compact.compact f)
+  ... | inj₁ sat = yes (Compact.fromCompactSat f sat)
+  ... | inj₂ empty = no (λ sat → empty (Compact.toCompactSat f sat))
+
+  falseNeTrue : false ≡ true → ⊥
+  falseNeTrue ()
+
+  -- The cutoffs are checked on the original canonical input grade,
+  -- not on a normalized or renamed equivalent formula.
+  FitsMiss : SearchCode → Nat → Nat → Nat → Nat → Leaves.Source → Set
+  FitsMiss e c k lower upper f =
+    (lower ≤ Leaves.grade f) ×
+    ((Leaves.grade f ≤ upper) ×
+      (Cook.Satisfiable f × (Terminal.observed e c k f ≡ false)))
+
+  decideFitsMiss : (e : SearchCode) (c k lower upper : Nat)
+    (f : Leaves.Source) → Dec (FitsMiss e c k lower upper f)
+  decideFitsMiss e c k lower upper f
+    with NP._≤?_ lower (Leaves.grade f)
+  ... | no bad = no (λ p → bad (proj₁ p))
+  ... | yes lo with NP._≤?_ (Leaves.grade f) upper
+  ...   | no bad = no (λ p → bad (proj₁ (proj₂ p)))
+  ...   | yes hi with Terminal.observed e c k f in eq
+  ...     | true = no (λ p → falseNeTrue
+    (trans (sym (proj₂ (proj₂ (proj₂ p)))) eq))
+  ...     | false with decideSat f
+  ...       | no empty = no (λ p → empty (proj₁ (proj₂ (proj₂ p))))
+  ...       | yes sat = yes (lo , hi , sat , eq)
+
+  DecodedMiss : SearchCode → Nat → Nat → Nat → Nat → Leaves.Word → Set
+  DecodedMiss e c k lower upper w with Strict.strictDecodeCookFormulaBits w
+  ... | nothing = ⊥
+  ... | just f = FitsMiss e c k lower upper f
+
+  decideDecodedMiss : (e : SearchCode) (c k lower upper : Nat)
+    (w : Leaves.Word) → Dec (DecodedMiss e c k lower upper w)
+  decideDecodedMiss e c k lower upper w with Strict.strictDecodeCookFormulaBits w
+  ... | nothing = no (λ p → p)
+  ... | just f = decideFitsMiss e c k lower upper f
+
+  decodedToMiss : (e : SearchCode) (c k lower upper : Nat)
+    (w : Leaves.Word) → DecodedMiss e c k lower upper w →
+    Σ (Terminal.Miss e c k lower) (λ m → Leaves.grade (proj₁ m) ≤ upper)
+  decodedToMiss e c k lower upper w p with Strict.strictDecodeCookFormulaBits w
+  ... | nothing = ⊥-elim p
+  ... | just f with p
+  ...   | lo , hi , sat , miss = (f , lo , sat , miss) , hi
+
+  originalWordMiss : (e : SearchCode) (c k lower upper : Nat)
+    (f : Leaves.Source) → FitsMiss e c k lower upper f →
+    DecodedMiss e c k lower upper (Binary.encodeFormulaBits f)
+  originalWordMiss e c k lower upper f p
+    rewrite Strict.strictCookFormulaRoundTrip f = p
+
+  encodedLength : (f : Leaves.Source) →
+    L.length (Binary.encodeFormulaBits f) ≡ Leaves.grade f
+  encodedLength f =
+    trans (sym (K.canonicalBitWordIsListLength (Binary.encodeFormulaBits f)))
+      (K.wordLengthMatchesCookBinaryLength (Binary.encodeFormulaBits f))
+
+-- Exact finite decision: positive result INHABITS the original
+-- pointwise S obligation; negative result certifies only this bound.
+-- No caller-supplied satisfiability proof or candidate miss is needed.
+findMissWithin : (e : SearchCode) (c k lower upper : Nat) →
+  Dec (Σ (Terminal.Miss e c k lower) (λ m → Leaves.grade (proj₁ m) ≤ upper))
+findMissWithin e c k lower upper with
+    decideWord (DecodedMiss e c k lower upper)
+      (decideDecodedMiss e c k lower upper) upper
+... | yes (w , size , miss) = yes (decodedToMiss e c k lower upper w miss)
+... | no exhausted = no λ
+  { ((f , lo , sat , miss) , hi) →
+      exhausted (Binary.encodeFormulaBits f ,
+        subst (λ n → n ≤ upper) (sym (encodedLength f)) hi ,
+        originalWordMiss e c k lower upper f (lo , hi , sat , miss)) }
+
+-- S now has a literal witness-search route: increase upper until
+-- findMissWithin succeeds, keeping e,c,k,lower fixed. Its universal
+-- termination is NOT established and is precisely the mathematical
+-- obstruction. No timeout of this meta-search is an S witness.
