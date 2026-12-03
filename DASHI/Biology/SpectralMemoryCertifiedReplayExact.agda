@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.Biology.SpectralMemoryCertifiedReplayExact where
 
 open import DASHI.Core.Prelude
@@ -57,3 +56,42 @@ cacheReuse : {P S K : Set} (c : Cache.CacheContract P S K) (p : P) →
   Cache.CacheContract.restrict c (Cache.CacheContract.after c) p →
   Cache.CacheContract.oldCache c p ≡ Cache.CacheContract.newCache c p
 cacheReuse = Cache.unchangedPair
+
+
+-- Forced minus unforced is supported exactly on the sparse input port.
+-- Linear projection distributes over the decomposition; no DEIM pivot
+-- coverage premise occurs in this identity. The unforced DEIM
+-- approximation and actual real/numerical instantiation remain separate.
+module SparseDrive (I A Z : Set)
+  (zeroA : A) (add sub : A → A → A)
+  (rightZero : ∀ a → add a zeroA ≡ a)
+  (cancel : ∀ a b → add a (sub b a) ≡ b)
+  (activate : A → A) (sensor : I → Bool)
+  (base drive : I → A)
+  (project : (I → A) → Z)
+  (sumZ : Z → Z → Z)
+  (linear : ∀ f g → project (λ i → add (f i) (g i)) ≡
+    sumZ (project f) (project g))
+  (extensional : ∀ f g → ((i : I) → f i ≡ g i) → project f ≡ project g) where
+
+  unforced : I → A
+  unforced i = activate (base i)
+
+  forced : I → A
+  forced i with sensor i
+  ... | false = unforced i
+  ... | true = activate (add (base i) (drive i))
+
+  correction : I → A
+  correction i with sensor i
+  ... | false = zeroA
+  ... | true = sub (activate (add (base i) (drive i))) (unforced i)
+
+  pointwise : ∀ i → forced i ≡ add (unforced i) (correction i)
+  pointwise i with sensor i
+  ... | false = sym (rightZero (unforced i))
+  ... | true = sym (cancel (unforced i) (activate (add (base i) (drive i))))
+
+  projected : project forced ≡ sumZ (project unforced) (project correction)
+  projected = trans (extensional forced (λ i → add (unforced i) (correction i)) pointwise)
+    (linear unforced correction)
