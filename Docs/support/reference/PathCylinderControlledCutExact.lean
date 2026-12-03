@@ -140,4 +140,70 @@ end Cylinder
 #print axioms child_kernel_sum
 #print axioms cylinder_mass_split
 
+
+
+-- Shared suffix semantics for the SAME local cylinder kernels.
+-- This is an exact finite contraction identity; the sparse Python
+-- schedule and its storage/cost ledger are independent executable controls.
+section SharedCylinder
+
+abbrev ShellKernel := Fin 3 → Fin 3 → ℚ
+abbrev ShellReadout := ℕ → ℕ → ℚ
+
+def pullKernel (K : ShellKernel) (F : ShellReadout) : ShellReadout :=
+  fun s q => ∑ j, ∑ k, K j k * F (s + axisShell j) (q + axisShell k)
+
+def pullKernels : List ShellKernel → ShellReadout → ShellReadout
+  | [], F => F
+  | K :: rest, F => pullKernel K (pullKernels rest F)
+
+def terminalReadout (t : ℕ) : ShellReadout :=
+  fun s q => (3-(s : ℚ))^t * (3-(q : ℚ))^t
+
+theorem shared_suffix_exact (prefix suffix : List ShellKernel) (F : ShellReadout) :
+    pullKernels (prefix ++ suffix) F =
+      pullKernels prefix (pullKernels suffix F) := by
+  induction prefix with
+  | nil => rfl
+  | cons K rest ih =>
+    simp only [List.cons_append, pullKernels, ih]
+
+theorem child_readout_sum (u v : Fin 3 → ℚ) (F : ShellReadout) (s q : ℕ) :
+    (∑ x, pullKernel (fixedChildKernel u v x) F s q) =
+      pullKernel (freeChildKernel u v) F s q := by
+  unfold pullKernel
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [← Finset.sum_mul, child_kernel_sum]
+
+-- Pair the materialized prefix coefficients with the same backward
+-- readout, rather than materializing every unrestricted fine address.
+-- The finite sum here is a semantics, not the executable dictionary.
+theorem prefix_pairing_step {I : Type*} [Fintype I]
+    (s q : I → ℕ) (z : I → ℚ) (K : ShellKernel) (F : ShellReadout) :
+    (∑ i, z i * pullKernel K F (s i) (q i)) =
+      ∑ i, ∑ j, ∑ k, (z i * K j k) *
+        F (s i + axisShell j) (q i + axisShell k) := by
+  unfold pullKernel
+  simp only [Finset.mul_sum, mul_assoc]
+
+theorem prefix_child_conservation {I : Type*} [Fintype I]
+    (s q : I → ℕ) (z : I → ℚ) (u v : Fin 3 → ℚ) (F : ShellReadout) :
+    (∑ x, ∑ i, z i * pullKernel (fixedChildKernel u v x) F (s i) (q i)) =
+      ∑ i, z i * pullKernel (freeChildKernel u v) F (s i) (q i) := by
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [← Finset.mul_sum, child_readout_sum]
+
+end SharedCylinder
+
+#print axioms shared_suffix_exact
+#print axioms prefix_pairing_step
+#print axioms prefix_child_conservation
+
 end DASHI.PathCylinderControlledCutExact
