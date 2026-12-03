@@ -38,24 +38,35 @@ function predictor(V,N,stats){
  for(let j=0;j<N;j++){let agree=V.filter(x=>bit(x,j)===bit(word,j)).length;ck(4*agree>M,"prediction not rare");stats.rareChecks++}
  return {sample,word}
 }
-function run(V,N,input,cache,stats){
+function run(V,N,input,cache,stats,codeMap=null){
  let k=0,segments=[],current=V.slice(),start=0,changes=0,lastCount=current.length;
+ const n=Math.log2(N);
+ function predict(P,j){
+  if(!P.codes)return bit(P.word,j); // synthetic finite negative control only
+  let ones=0;
+  for(let C of P.codes){
+   let vals=[0,1,...seq(n).map(i=>bit(j,i))];
+   for(let [op,a,b] of C.gates)vals.push(op>>(2*vals[a]+vals[b])&1);
+   ones+=vals[C.out];stats.circuitEvals++;
+  }
+  return Number(2*ones>P.codes.length)
+ }
  function filter(){
   // Reconstruct from compact phase receipts, not original input.
   return V.filter(x=>segments.every(z=>{
-   for(let j=z.start;j<z.end;j++)if(bit(x,j)!==bit(z.word,j))return false;
+   for(let j=z.start;j<z.end;j++)if(bit(x,j)!==predict(z.P,j))return false;
    return z.miss===null||bit(x,z.end)===z.miss
   }))
  }
  function get(V){
-  let key=V.join(",");if(!cache.has(key)){cache.set(key,predictor(V,N,stats));stats.constructed++}
+  let key=V.join(',');if(!cache.has(key)){let P=predictor(V,N,stats);if(codeMap){let Q={codes:P.sample.map(x=>codeMap.get(x))};for(let j=0;j<N;j++)ck(predict(Q,j)===bit(P.word,j),'literal predictor circuit');P=Q}cache.set(key,P);stats.constructed++}
   return cache.get(key)
  }
  let P=get(current);stats.refreshes++;
  while(k<N){
   let b=bit(input,k);stats.predictions++;
-  if(b===bit(P.word,k)){k++;continue}
-  segments.push({start,end:k,word:P.word,miss:b});k++;
+  if(b===predict(P,k)){k++;continue}
+  segments.push({start,end:k,P,miss:b});k++;
   let next=filter();ck(4*next.length<3*current.length||next.length===0,"strict fractional descent");
   ck(next.every(x=>current.includes(x)),"nested version space");changes++;stats.mistakes++;
   ck(4n**BigInt(changes)*BigInt(next.length)<=3n**BigInt(changes)*BigInt(V.length),"global descent");
@@ -64,7 +75,7 @@ function run(V,N,input,cache,stats){
   if(!current.length){stats.earlyReject++;return {accept:false,changes,segments:segments.length}}
   if(k<N){P=get(current);stats.refreshes++;start=k}
  }
- if(start<N&&segments.at(-1)?.end!==N-1){segments.push({start,end:N,word:P.word,miss:null})}
+ if(start<N&&segments.at(-1)?.end!==N-1){segments.push({start,end:N,P,miss:null})}
  // Even if all predicted bits matched, final version space may be empty.
  let final=filter();stats.finalChecks++;
  ck(final.every(x=>x===input),"final original word");
@@ -72,11 +83,11 @@ function run(V,N,input,cache,stats){
  return {accept:final.length>0,changes,segments:segments.length}
 }
 function campaign(enumerator){
- let S={streams:0,accepted:0,rejected:0,predictions:0,mistakes:0,refreshes:0,constructed:0,sampleSteps:0,sampleProbes:0,rareChecks:0,earlyReject:0,finalChecks:0,finalReject:0,rows:[]};
+ let S={streams:0,accepted:0,rejected:0,predictions:0,mistakes:0,refreshes:0,constructed:0,sampleSteps:0,sampleProbes:0,rareChecks:0,earlyReject:0,finalChecks:0,finalReject:0,circuitEvals:0,rows:[]};
  for(let n of [1,2,3])for(let s of [0,1,2]){
-  let N=2**n,V=[...enumerator.tables(n,s).D.keys()].sort((a,b)=>a-b),cache=new Map(),maxChanges=0,maxSegments=0,baseline=0,refresh=0;
+  let N=2**n,codeMap=enumerator.tables(n,s).D,V=[...codeMap.keys()].sort((a,b)=>a-b),cache=new Map(),maxChanges=0,maxSegments=0,baseline=0,refresh=0;
   for(let x=0;x<2**N;x++){
-   let p=S.refreshes+S.finalChecks,z=run(V,N,x,cache,S);refresh+=S.refreshes+S.finalChecks-p;
+   let p=S.refreshes+S.finalChecks,z=run(V,N,x,cache,S,codeMap);refresh+=S.refreshes+S.finalChecks-p;
    ck(z.accept===V.includes(x),"full B2 language");S.streams++;S.accepted+=+z.accept;S.rejected+=+!z.accept;maxChanges=Math.max(maxChanges,z.changes);maxSegments=Math.max(maxSegments,z.segments);
    baseline+=N;
   }
