@@ -11,7 +11,7 @@ open import Data.Vec using (Vec; []; _∷_)
 open import Data.Maybe using (Maybe; just; nothing)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _*_)
 import Data.Rational.Properties as RP
-open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym)
 import DASHI.ComputerScience.BinaryBalancedTernarySubcarrierExact as B
 import DASHI.Reasoning.Trialectic369RubikRefinementExact as R
 import DASHI.Foundations.RecursiveRadixHypervoxel as H
@@ -132,3 +132,32 @@ pairReadoutTrue axis-mid axis-high = refl
 pairReadoutTrue axis-high axis-low = refl
 pairReadoutTrue axis-high axis-mid = refl
 pairReadoutTrue axis-high axis-high = refl
+
+
+-- Cut80: all same-length Boolean orientation transformations preserve
+-- the original spectral eigenvalue. This is not a claim of physical
+-- implementability of an arbitrary Boolean transformation.
+encodedOrientationShell : ∀ {n} (g : Vec Bool n → Vec Bool n) bs →
+  shellValue (encodeBits (g bs)) ≡ shellValue (encodeBits bs)
+encodedOrientationShell g bs =
+  trans (encodedShell (g bs)) (sym (encodedShell bs))
+
+-- Logical controlled complement on the existing binary fibre.
+-- First bit is control, second is target, remaining orientation retained.
+logicalCNOT : ∀ {n} → Vec Bool (suc (suc n)) → Vec Bool (suc (suc n))
+logicalCNOT (false ∷ b ∷ bs) = false ∷ b ∷ bs
+logicalCNOT (true ∷ b ∷ bs) = true ∷ B.boolComplement b ∷ bs
+
+logicalCNOTInvolutive : ∀ {n} (bs : Vec Bool (suc (suc n))) →
+  logicalCNOT (logicalCNOT bs) ≡ bs
+logicalCNOTInvolutive (false ∷ b ∷ bs) = refl
+logicalCNOTInvolutive (true ∷ false ∷ bs) = refl
+logicalCNOTInvolutive (true ∷ true ∷ bs) = refl
+
+encodedCNOTShell : ∀ {n} (bs : Vec Bool (suc (suc n))) →
+  shellValue (encodeBits (logicalCNOT bs)) ≡ shellValue (encodeBits bs)
+encodedCNOTShell = encodedOrientationShell logicalCNOT
+
+encodedCNOTRoundTrip : ∀ {n} (bs : Vec Bool (suc (suc n))) →
+  decodeBits (suc (suc n)) (encodeBits (logicalCNOT (logicalCNOT bs))) ≡ just bs
+encodedCNOTRoundTrip bs rewrite logicalCNOTInvolutive bs = encodedRoundTrip bs
