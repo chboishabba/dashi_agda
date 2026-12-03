@@ -29,6 +29,11 @@ Actual [Mosco constructed receipt](https://github.com/chboishabba/dashi_agda/blo
 
 This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
 
+## Terminal-first owner status — latest 3 December
+
+[actual GNS owner](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/GNSCarrierQuotientReceipt.agda) explicitly names missingFilteredColimitLocalAlgebraInhabitant; finite one-point Stone/selected graph transport and finite trace receipts cannot establish the physical carrier. Reuse actual positive-state GNS construction on genuine local C*-algebra (classical GNS), supply noncollapsed actual colimit and state, then native strong-continuity and same-H domain. YM selected convergence repair upstream affects this route; do not use a total positive limit on all real sequences.
+
+
 ## Technical derivations and historical source record
 
 Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper4PhysicalHilbertSkeleton.md) (blob `cb46bc7142d19f2d671bed969717ccb8f46fdef9`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.

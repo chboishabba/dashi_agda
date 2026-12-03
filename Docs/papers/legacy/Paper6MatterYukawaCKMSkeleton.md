@@ -28,6 +28,11 @@ The six-quantity honesty receipt treats λ as a literature structural relation, 
 
 This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
 
+## Terminal-first owner status — latest 3 December
+
+Existing two-sector comparator and Higgs load are already implemented, not empirical prediction. Same physical kinetic metrics and left SVD eigenvectors (MM†), genuine common weak chart, CY Hessian and pole-self energy required. Source phase negative control and failed prior CKM remain. No need for another eigensolver or fitted angle.
+
+
 ## Technical derivations and historical source record
 
 Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/legacy/Paper6MatterYukawaCKMSkeleton.md) (blob `82322005a9dc2b0360e08d93624eeeb176348b06`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.

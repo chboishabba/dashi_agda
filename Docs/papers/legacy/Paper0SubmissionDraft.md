@@ -32,6 +32,11 @@ Actual [Mosco constructed receipt](https://github.com/chboishabba/dashi_agda/blo
 
 This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
 
+## Terminal-first owner status — latest 3 December
+
+Standalone ordered scalar theorem is ordinary mathematical closure; native proof may be made acceptance-first after direct ordered real arithmetic, independent of NS/YM/Gate3 instantiations. The inspected strict-margin owner d56cf1da supplies the implication rather than proving it, so no Paper9-style unconditional native endpoint found. No need to wait on a Clay theorem to publish a clearly scoped method note.
+
+
 ## Technical derivations and historical source record
 
 Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper0SubmissionDraft.md) (blob `bf46d8902ec10ace89f44c8847da8816998343e9`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.

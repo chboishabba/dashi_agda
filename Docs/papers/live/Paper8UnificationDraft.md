@@ -35,6 +35,11 @@ This later source-specific correction controls conflicting earlier status text; 
 
 This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
 
+## Terminal-first owner status — latest 3 December
+
+Existing UCT.1–4 conditional compiler and UCT.6→7 exact law retained; actual residual PDE/operator class/unique continuation/nullity and quotient-compatible four-point law are controlling. Classical JvN on actual normed linear quotient is downstream, not a new universal geometry theorem. Do not conflate conditional gluing and nonlinear YM gauge quotient. The shared YM selected convergence and physical Hilbert/gauge semantic problems are upstream, not additional wrappers.
+
+
 ## Technical derivations and historical source record
 
 Full expanded [owner manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper8UnificationDraft.md) (blob `aa4428328699ceda5e62132438ec7a466e14a5f9`) and distinct branch supplements retained below. Earlier abstracts and dated status/priority statements are historical where superseded by the current mathematical contribution. Branch-specific links are pinned; no proof branches are merged. No fresh kernel, local run or external acceptance asserted.

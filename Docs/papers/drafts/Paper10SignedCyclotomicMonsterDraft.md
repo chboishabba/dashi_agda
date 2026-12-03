@@ -34,6 +34,11 @@ Rechecked #1545 and Lean #47 pinned source heads unchanged since consolidation. 
 
 This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
 
+## Terminal-first owner status — latest 3 December
+
+[actual signed composition](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/DASHI/Moonshine/Monster3BSignedOrdinaryWeightCompositionExact.agda) implements inverse roundtrips, additive/scalar transport, literalInverter and negativeGaugeSquare; it still consumes actual PhaseEndpoint S p with literal restriction, weight frame and VacuumChart. [field descent](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/physics/Monster3BSignedFormalEndpointComposition20261125.md) has a classical K-linear nullspace descent proof under A–C actual original source; formal field proof and genuine literal source inhabitants remain. [native endpoint](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/physics/Monster3BActualChar0FullWeightEndpointExecution20261125.md) has actual-source execution wrapper, reduced control 99 checks, not full Monster source-run. Recover actual original source artifacts before repeating broad discovery. Nearer to Paper9 than physical papers in finite source scope, but not an unconditional native theorem yet. Coordinate realization optional for abstract existence; actual source authentication mandatory.
+
+
 ## Technical derivations and historical source record
 
 Full expanded [owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) (blob `77238a33bb389529e95b35ec2804ea9ea0b21cbb`) retained below. Earlier abstracts and status/priority statements are historical wherever superseded by the current mathematical results. Branch-relative source links are pinned; no proof branch merge, fresh local execution, kernel acceptance or promotion is implied.

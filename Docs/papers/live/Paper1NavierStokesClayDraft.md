@@ -29,6 +29,11 @@ Actual master [NSClayFacingBLiteralRowAnalyticMaxCut20261004Exact.agda](https://
 
 This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
 
+## Terminal-first owner status — latest 3 December
+
+[R568](https://github.com/chboishabba/dashi_agda/blob/46c2673eee9d0ff47764958b5c538701b6a9b9bf/Docs/roadmaps/NSR568EnergyControlledOriginalFlowEnvelope20261129.md) supplies global finite ODE and fixed-output bound, with signed identity Qraw'=2F-||sum M||². [literal-row compiler](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/NSClayFacingBLiteralRowAnalyticMaxCut20261004Exact.agda) still takes actual B1–4 inequalities; no unconditional B inhabitant in this owner. Sum joint-output using a valid weighted or critical continuation estimate; do not sum fixed-output constants as if summable. Existing classical finite theorem needs native R240/R565 transport. Independent whole-space A and forced C/D remain distinct alternatives.
+
+
 ## Technical derivations and historical source record
 
 Full expanded [owner manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper1NavierStokesClayDraft.md) (blob `c78c56c2cbc00b46d2a752e42624945593addfa0`) and distinct branch supplements retained below. Earlier abstracts and dated status/priority statements are historical where superseded by the current mathematical contribution. Branch-specific links are pinned; no proof branches are merged. No fresh kernel, local run or external acceptance asserted.

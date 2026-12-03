@@ -23,6 +23,11 @@ Actual [ConditionalGDHRSMPromotionReceipt.agda](https://github.com/chboishabba/d
 
 This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
 
+## Terminal-first owner status — latest 3 December
+
+[actual tensor/dual endpoint](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) explicitly retains missing Gate1 gauge representation semantics, arbitrary-sector identity and exact carrier-functor equivalence. Classical DR conditional theorem and finite wiring reused; actual local net/transportable category and matching global quotient remain.
+
+
 ## Technical derivations and historical source record
 
 Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper5DHRSkeleton.md) (blob `aa723a162a3e59c7b7f815ea99896d65edece060`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.

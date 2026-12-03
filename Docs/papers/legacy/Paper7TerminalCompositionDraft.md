@@ -32,6 +32,11 @@ This later source-specific correction controls conflicting earlier status text; 
 
 This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
 
+## Terminal-first owner status — latest 3 December
+
+[TOE terminal](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Unified/DASHITOETerminalMaxCutExact.agda) has currentPartialPhysicalClosureInhabitant but PhysicallyClosedTOE requires actual UniversalPhysicalState, UniversalDynamicsAction, ControlledSectorReductions, QFTStressEnergyClosure, EinsteinLorentzianGeometryClosure, CalibratedMatterObservables, HeldOutEmpiricalSuccess and IndependentReplication. Not all these Set-valued fields are concrete physical target definitions yet. No new product/receipt; derive source-specific inhabitants, attach physical action/stress and independent predictions. Paper9's unparameterized intended native theorem is an arithmetic donor, not the entire cubic-character/Jacobi or physical TOE cut.
+
+
 ## Technical derivations and historical source record
 
 Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper7TerminalCompositionDraft.md) (blob `20930c99567537cc2cbe8929f08b522341fec222`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.

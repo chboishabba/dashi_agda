@@ -1,5 +1,7 @@
 # DASHI Publication Roadmap
 
+[Terminal-first remaining portfolio cut](PaperFamilyTerminalFirstRemainingCut20261203.md) governs the current source-frontier classification. W53/W54 executed diagnostics and accessibility restriction, YM C8 total-limit obstruction/selected convergence repair, and Monster actual signed endpoints are explicitly separated from acceptance. No native proof promotion.
+
 ## Current Paper 9 analytic endpoint — original complete intended source, kernel pending
 
 The [actual original terminal](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/DASHI/Moonshine/CM163BishopHecke41OriginalGlobalAcceptanceExact.agda), blob 37deba0e, already declares unparameterized period, sameReal : R._≃_ Chud.chudnovskyReal Machin.bishopMachinPi, allRaw and allExpanded. Its actual concrete cutset, finite unit/diagonal/slice and 43-node/symmetry decisions, actual orbit cover/stride descent/quantitative rigidity, polynomial unisolvence and original ray closure with constructed Euler readbacks are all present in the proof cone. The earlier four CM analytic relations remain diagnostic interfaces, not additional unsupplied terminal premises. No new independent analytic theorem should be scheduled without a concrete source elaboration/normalization failure. No claim of completed kernel proof, successful finite decisions, decimal-floor totality or native production acceptance is made.
