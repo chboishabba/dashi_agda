@@ -14,6 +14,10 @@ Direct S implementation: existing PNPTerminalCodedRecoveryExact.findMissWithin r
 
 [Terminal roadmap §8](PNPTerminalThreeLeavesConsumerExact20261203.md#8-situated-observer--rsa-philosophical-correction-to-terminal-proof-admission-2026-12-03), commit 7e2659a2. Uniform code may select input-dependent situated charts; no unpaid source/witness advice. A sufficient present answer is not necessarily sufficient future witness recovery; retain original source and pay reopening, not exact replay of every origin. Recursive aggregation can reuse valid partial arguments, but only original verified output or an actual universal failure proof pays a terminal leaf. Distinguish named RSA paper, Anthropic compaction, DeepMind proof search and separate cryptographic RSA-260 donor attribution. No new research lane, all C/H/S leafOpen. Philosophy-first direction retained.
 
+### Direct computational terminal cut (2026-12-03)
+
+[Terminal roadmap §9](PNPTerminalThreeLeavesConsumerExact20261203.md#9-direct-computational-terminal-cut-after-situated-observer-synthesis-2026-12-03), 53158270. Existing decision-guided recovery now emits consistent original occurrence bits and independently verifies them (8544bdc5), with the actual coded C receiver (066bc5cf); a correct universal decision and its ordinary paid compilation remain owed. Lean #119 9c46cfe9 implements exhaustive original standard-basis H failure search at exact integer threshold/clock, with finite coverage and sound/exhausted proof bodies; no universal failure theorem or real-clock transport established. Existing S finder unchanged. All three leafOpen. No new abstraction, benchmark, CI or native kernel acceptance. P0 invariant remains controlling.
+
 ## Live Section103 — full-circuit hitting and bounded gain diagonal
 
 [Section103 exact endpoint compiler, gauge bypass and clock obstruction](PNPSection103FullCircuitGainClock20261202.md). Direct SAT source for every bounded B2 circuit and actual original tape clock; gauge and matching autarky original witnesses; unconditional no-fast-gain-finder argument on incomplete candidates, not SAT separation. Four universal contracts remain OPEN.
