@@ -172,3 +172,30 @@ def family_sweep(G,C,regions,designs,scenarios,frequencies):
                                  residual=y["residual"]))
         results[d["id"]]=dict(endpoint_charge=E,rows=rows,physical_admission=False)
     return results
+
+
+def reverse_target(A,B,F,target):
+    """Single-frequency current-space inverse in existing terminal geometry.
+    Target is load input, not net or useful output. No hardware realization
+    of the witness claimed; common causal load must still be evaluated.
+    """
+    A,B,F=map(np.asarray,(A,B,F))
+    if B.ndim!=2 or not np.isfinite(target) or target<0:
+        raise ValueError("invalid target")
+    Q,_,_=np.linalg.svd(B,full_matrices=False)
+    rank=np.linalg.matrix_rank(B)
+    if not rank: raise ValueError("zero support")
+    Q=Q[:,:rank]
+    Z,U,R,I,_,upper=terminal(A,Q,F)
+    if target>upper:
+        return dict(status="ABOVE_IDEAL_BOUND",ideal_upper=upper,physical_admission=False)
+    alpha=0. if upper==0 else (target/upper)/(1+np.sqrt(max(0.,1-target/upper)))
+    iq=alpha*I
+    # Minimum Euclidean norm physical coordinate representative of Q iq.
+    ip=np.linalg.lstsq(B,Q@iq,rcond=None)[0]
+    x=np.linalg.solve(A,F-B@ip)
+    work=float(np.vdot(B.conj().T@x,ip).real)
+    return dict(status="CONDITIONAL_CURRENT_WITNESS",ideal_upper=upper,
+                required_current=ip,state=x,load_input=work,
+                loss_metric_current_norm=float(np.sqrt(max(0.,np.vdot(iq,R@iq).real))),
+                physical_admission=False)
