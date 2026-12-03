@@ -59,3 +59,6 @@ import DASHI.Geometry.SSP369CylinderObservationExact
 
 -- Cut76: actual original generator/native path correspondence.
 import DASHI.Geometry.SSP369CylinderGeneratorClosureExact
+
+-- Cut78: literal rational-to-integer scale and native observation event.
+import DASHI.Geometry.SSP369CylinderIntegerScaleExact
