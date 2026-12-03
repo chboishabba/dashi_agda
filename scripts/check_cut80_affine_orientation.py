@@ -125,6 +125,7 @@ def dense(groups,terms):
         f=sum(sum(t.value(x) for t in terms)*prod(r[p[g[0] if x>>i&1 else g[1]]] for i,g in enumerate(groups)) for x in range(1<<m))/6**m
         out[p]=f*f
     return out
+
 def main():
     rng=Random(80);gates=masses=routes=0
     for m in range(1,4):
