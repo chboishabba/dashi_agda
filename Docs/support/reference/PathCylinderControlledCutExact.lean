@@ -718,4 +718,85 @@ end OrientationPortfolio
 #print axioms binary_indicator_character
 #print axioms independent_orientation_product
 
+
+
+-- Cut82: source-relative nonlinear guards and consumer-relative cuts.
+-- The consumer is quadratic on the original signed physical Gram.
+section GuardedOrientation
+
+theorem signed_guard_partition (f : ℚ) (b : Bool) :
+    (if b then f else 0) + (if b then 0 else f) = f := by
+  cases b <;> simp
+
+-- A pair of parallel affine siblings with opposite coefficients can
+-- close by retaining the normal as a signed character on the coface.
+theorem signed_coface_character (p n e : ZMod 2) (c : ℚ) :
+    (if n=e then c*binaryCharacter p else -c*binaryCharacter p) =
+      (c*binaryCharacter e)*binaryCharacter (p+n) := by
+  fin_cases p <;> fin_cases n <;> fin_cases e <;>
+    norm_num [binaryCharacter]
+
+-- The actual one-pin physical Gram has no cross orientation term.
+theorem binary_cross_left_pin (x : Fin 3) :
+    binaryGram 1 0 0 1 {x} Finset.univ = 0 := by
+  fin_cases x <;> norm_num [binaryGram,binaryPair,pathV,Fin.sum_univ_three]
+
+theorem binary_cross_right_pin (y : Fin 3) :
+    binaryGram 1 0 0 1 Finset.univ {y} = 0 := by
+  fin_cases y <;> norm_num [binaryGram,binaryPair,pathV,Fin.sum_univ_three]
+
+def orientationQuadratic {I : Type*} [Fintype I]
+    (K : I → I → ℚ) (f : I → ℚ) : ℚ :=
+  ∑ i, ∑ j, f i * K i j * f j
+
+-- Pull back the terminal Gram by the signed permutation. This is
+-- expressed in source coordinates (the bijection reindexes the output).
+def signedPull {I : Type*} (g : I → I) (s : I → ℚ)
+    (K : I → I → ℚ) : I → I → ℚ :=
+  fun i j => s i * K (g i) (g j) * s j
+
+theorem signed_consumer_cut {I : Type*} [Fintype I]
+    (g : I → I) (s : I → ℚ) (K : I → I → ℚ) (f : I → ℚ)
+    (h : ∀ i j, signedPull g s K i j = K i j) :
+    orientationQuadratic (signedPull g s K) f = orientationQuadratic K f := by
+  unfold orientationQuadratic
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [h i j]
+
+-- Every injective signed permutation preserves diagonality of a
+-- pulled-back terminal observable, even across overlapping gates.
+theorem signed_pull_diagonal {I : Type*}
+    (g : I → I) (s : I → ℚ) (K : I → I → ℚ)
+    (hg : Function.Injective g)
+    (hK : ∀ i j, i ≠ j → K i j = 0) :
+    ∀ i j, i ≠ j → signedPull g s K i j = 0 := by
+  intro i j hij
+  have h : g i ≠ g j := fun e => hij (hg e)
+  simp [signedPull,hK (g i) (g j) h]
+
+theorem diagonal_phase_cut {I : Type*} (s : I → ℚ)
+    (K : I → I → ℚ) (hs : ∀ i, s i*s i=1)
+    (hK : ∀ i j, i ≠ j → K i j=0) :
+    ∀ i j, signedPull (fun x => x) s K i j = K i j := by
+  intro i j
+  by_cases h : i=j
+  · subst j
+    unfold signedPull
+    calc
+      s i * K i i * s i = (s i*s i)*K i i := by ring
+      _ = K i i := by rw [hs i,one_mul]
+  · simp [signedPull,hK i j h]
+
+end GuardedOrientation
+
+#print axioms signed_coface_character
+#print axioms binary_cross_left_pin
+#print axioms binary_cross_right_pin
+#print axioms signed_consumer_cut
+#print axioms signed_pull_diagonal
+#print axioms diagonal_phase_cut
+
 end DASHI.PathCylinderControlledCutExact
