@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Public path-product terminal quadratic marginal; exact integer arithmetic.
-Compare original stencil, shell hybrid, and tensor spectral terminal evaluation.
+Compare original stencil with tensor spectral terminal evaluation.
 Not an arbitrary circuit or cryptographic algorithm.
 """
 from itertools import product
