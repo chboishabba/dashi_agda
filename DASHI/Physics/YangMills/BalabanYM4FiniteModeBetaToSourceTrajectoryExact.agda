@@ -31,7 +31,7 @@ module DASHI.Physics.YangMills.BalabanYM4FiniteModeBetaToSourceTrajectoryExact w
 
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat; suc)
-open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; _+_; _-_; _*_; _≤_)
+open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; _≤_)
 import Data.Rational.Properties as ℚP
 open import Relation.Binary.PropositionalEquality using (subst; sym; trans; cong)
 import Data.Rational.Tactic.RingSolver as ℚRing
@@ -41,6 +41,7 @@ import DASHI.Physics.YangMills.BalabanP33RationalQuaternionNormSquaredExact as N
 import DASHI.Physics.YangMills.BalabanYM4FiniteModeBetaLowerRemainderExact as Local
 import DASHI.Physics.YangMills.BalabanYM4SourceNormalizedCouplingRecurrenceExact as Flow
 import DASHI.Physics.YangMills.BalabanYM4SourceCouplingSmallnessPropagationExact as Source
+import DASHI.Physics.YangMills.YMClayPhysicalRGDriftToUniformInfluenceExact as Drift
 
 record FiniteModeBetaTrajectoryData
     (trajectory : Flow.SourceNormalizedCouplingTrajectory)
@@ -151,3 +152,23 @@ yM4FiniteModeBetaToSourceTrajectoryLevel = machineChecked
 -- global beta-positivity field is accepted by this producer.
 yM4LiteralFiniteModeSourceSplitInstantiationLevel : ProofLevel
 yM4LiteralFiniteModeSourceSplitInstantiationLevel = conditional
+
+-- One direct selected CMP109 edge feeds the existing reverse-UV drift
+-- inequality. No separately chosen beta, or a second coupling trajectory.
+-- w,z are the actual squared couplings on fine/coarse active endpoints.
+finiteModeReciprocalUVQuarticPaidByDrop :
+  ∀ {trajectory Mode Atom}
+    (dataSet : FiniteModeBetaTrajectoryData trajectory Mode Atom)
+    step w z floor →
+  0ℚ ≤ w → 0ℚ ≤ z → 0ℚ ≤ floor → w ≤ z →
+  Flow.inverseCoupling trajectory step * w ≡ 1ℚ →
+  Flow.inverseCoupling trajectory (suc step) * z ≡ 1ℚ →
+  floor ≤ Local.half * Local.computedGaussianLower (gaussianAt dataSet step) →
+  floor * (w * w) + w ≤ z
+finiteModeReciprocalUVQuarticPaidByDrop {trajectory} dataSet step w z floor
+    wNN zNN floorNN wz uw vz lower =
+  Drift.reciprocalUVQuarticPaidByDrop
+    (Flow.inverseCoupling trajectory step)
+    (Flow.inverseCoupling trajectory (suc step))
+    w z floor wNN zNN floorNN wz uw vz
+    (sourceInverseCouplingEdgeFromFiniteModes dataSet step floor lower)
