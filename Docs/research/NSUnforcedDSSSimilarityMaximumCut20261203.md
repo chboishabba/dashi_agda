@@ -207,3 +207,116 @@ reuse existing C/D terminal semantics, not the forced theorem.
 Reverse-test the actual B signed R568/R653 and A continuation hypotheses
 on any independently validated profile/localized trajectory, rather than
 assuming unrestricted regularity bounds must hold.
+
+## W2b (2026-12-03): stationary leading tail and physical core/exterior Galerkin
+
+Independent search, not external profile replay. Reuse W1/W1b, the
+physical Fourier owner and finite scale/recurrence geometry. The legacy
+NSFlowMDLTailDominanceLemmaCandidate is only an abstract tail donor.
+
+### Necessary leading-tail constraint (classical, conditional)
+
+Suppose smooth periodic W=U_{-1}+O(r^-3), with U_{-1} homogeneous
+of degree -1, smooth angular coefficients, and corresponding
+differentiated bounds through the curl, time and diffusion terms.
+The rescaled vorticity equation is
+    d_s Omega + Omega + (y.grad Omega)/2
+      + W.grad Omega - Omega.grad W = nu Delta Omega.
+The degree -2 leading vorticity cancels the two algebraic drift terms.
+Convection/stretching/diffusion are O(r^-4). Therefore
+d_s curl U_{-1}=0. Also div d_s U_{-1}=0 by solenoidality.
+Every Cartesian component of d_s U_{-1} is consequently harmonic,
+homogeneous of degree -1, smooth on S². Its angular coefficient
+satisfies Delta_S² A=0 and is constant. Hence the vector field is
+c(s)/r, whose divergence is -c(s).y/r³. Thus c=0. The leading
+velocity tail is stationary. This is necessary in the differentiable
+expansion class, not a theorem that every DSS field has such an expansion.
+
+### Exact trial fields
+
+For real homogeneous harmonic P of degree d, q=1+|y|², f=q^-a,
+define W=curl(P f e_k)=grad(P f) cross e_k.
+Take a=d/2 for d>=1 (leading O(r^-1)); a=d/2+1 for d>=0 (core O(r^-3)).
+    grad(P f)=f grad P+2P f' y
+    Hess(P f)=f Hess P+2f'[(grad P)y^T+y(grad P)^T+P I]
+               +4P f'' yy^T
+    Delta(P f)=P[(4d+6)f'+4r² f''].
+Stable drift:
+    (1+y.grad) W = curl((y.grad(P f))e_k)
+    y.grad(P f)=P[(d-2a)f+2a f/q].
+This evaluates leading cancellation analytically. 42 exact SymPy
+checks passed (six identities on seven polynomial/exponent cases);
+source scripts/check_ns_similarity_tail.py, blob
+debd685903abd83cff14994e9137222a3dcd0973.
+
+Test actual PDE against -Delta W_i to eliminate pressure. H1 Gram
+whitening uses core first, then orthogonalizes tail against core, so
+oscillatory core coefficients do not introduce leading tail.
+Compactify radial integration via t=r/(1+r), use Gauss-Legendre
+polar cosine and uniform azimuth; radial orders 36 and 48 independently
+compare linear and quadratic entries. Floating quadrature is diagnostic.
+Test all retained spatial modes at each retained temporal harmonic,
+including oscillatory tail test directions absent from the trial space.
+
+### Hard shape, phase, period and temporal complement
+
+For raw coefficient vector z, steady/oscillatory split, N=||z||,
+o=||z_osc||, m in (0,1), b=sqrt(1-m²), set
+    V_steady=b z_steady/N
+    V_osc=sqrt(m²+b² o²/N²) z_osc/o.
+On N,o>0 this has unit norm and oscillatory fraction >=m identically.
+It excludes the degenerate chart boundary and arbitrarily small
+oscillations. Solve for positive amplitude and period through log
+parameters, reference phase slice, analytic quadratic/period/chart
+Jacobian. Independently probe generated temporal harmonics K+1..2K.
+This does NOT control unresolved spatial modes or a continuum norm.
+
+### Executed local diagnostic
+
+Source scripts/ns_similarity_tail.py, blob
+8264b2397a35c7470c373f95caeabc4f45cdc2af. Reproduce:
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/ns_similarity_tail.py --radial 36 --degree 1 --harmonics 1 --starts 4 --max-nfev 90 --output receipt1.json
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/ns_similarity_tail.py --radial 36 --degree 2 --harmonics 2 --starts 3 --max-nfev 80 --output receipt2.json
+Both nu=1, seed369, initial period 1, period box [1/4,4], amplitude
+box [exp(-5),exp(8)], minimum oscillatory fraction .1.
+
+| metric | degree1 K1 | degree2 K2 |
+|---|---:|---:|
+| spatial rank | 19 | 49 |
+| core rank | 11 | 26 |
+| tail rank | 8 | 23 |
+| radial quadrature crosscheck max | 3.268496584496461e-13 | 6.252776074688882e-13 |
+| H1 orthogonality error | 2.932857396168621e-15 | 6.737278929804752e-14 |
+| symmetric free operator min eigenvalue | 1.115889531975929 | 0.615935209151616 |
+| Jacobian directional error | 1.3021710563362411e-9 | 2.1664127930977682e-9 |
+| best normalized projected residual | 1.396435890946365 | 0.813297601024881 |
+| discarded temporal residual (same spatial tests) | 0.0012215968437722488 | 5.864153876675649e-7 |
+| unit shape norm error | 0 | 0 |
+| oscillatory fraction | 0.10000000000007282 | 0.1000782626944104 |
+| phase error | 0.001221354116935115 | 0.0002359630447167632 |
+| positive amplitude | 8.84909030061123 | 1.0296463997937475 |
+| selected period | 2.0251492223995133 | 2.6711847684786973 |
+| finite root | false | false |
+
+Preliminary soft normalization allowed shrinkage; corrected by hard
+chart. Both final runs seek the imposed oscillation floor. The second
+improves the finite objective but changes both test spaces: no
+convergence or existence claim. Gaussian run is a different negative
+control. Compact results and exact source committed; full floating
+coefficient/Gram-change JSON reproducible, not committed as a certificate.
+
+### Next controlling construction
+
+- Nested radial families q^(-d/2-j), j>=1, high angular harmonics;
+  preserve static leading tail; separate actual C19 sector from
+  unrestricted search. Add spatial holdout and continuum defect norm.
+- Generate branches by controlled homotopy/temporary explicit forcing,
+  find actual complex linearization eigenpairs, continue periodic
+  branch with phase and drive homotopy/force to literal zero. No
+  promotion of forced or stationary intermediates. Viscosity alone
+  can be scaled out, so do not treat it as an independent bifurcation
+  parameter without a fixed-scale constraint.
+- Reuse W1 inverse and W3 nonlinear certification only on a real
+  nonzero candidate. W4 unforced localization remains unpaid.
+
+No native kernel checks, no CI, no Clay promotion.
