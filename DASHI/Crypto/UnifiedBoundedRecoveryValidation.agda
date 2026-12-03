@@ -50,3 +50,6 @@ import DASHI.ComputerScience.ShorLiteralFourierSourceExact
 import DASHI.Algebra.Quantum.ShorGaussianC4AuthorityExact
 
 import DASHI.ComputerScience.ConsumerExecutionPlanExact
+
+-- Cut72 focused native cylinder chain (also check this module directly).
+import DASHI.Geometry.SSP369CylinderSparseTableExact
