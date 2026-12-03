@@ -23,7 +23,7 @@ def main():
         ans=family_sweep(G,C,regions,designs,[s0,s1],frequencies)
         for i,h in enumerate(ans["hybrid"]["rows"]):
             rows=[ans[k]["rows"][i] for k in ("g","a","l")]
-            assert all(h["ideal_upper"]+1e-10>=r["ideal_upper"] for r in rows); checks+=1
+            assert all(h["ideal_projection_estimate"]+1e-10>=r["ideal_projection_estimate"] for r in rows); checks+=1
             assert all(0<=r["load_input"]<=r["ideal_upper"]+1e-10 for r in rows+[h]); checks+=1
             worst=max(worst,max(abs(r["residual"]) for r in rows+[h]))
             assert all(abs(r["residual"])<1e-10 for r in rows+[h]); checks+=1
