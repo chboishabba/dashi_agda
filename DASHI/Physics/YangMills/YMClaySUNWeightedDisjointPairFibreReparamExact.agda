@@ -33,6 +33,7 @@ module DASHI.Physics.YangMills.YMClaySUNWeightedDisjointPairFibreReparamExact wh
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Agda.Builtin.Sigma using (fst; snd)
 open import Data.Vec.Base using (Vec; []; _∷_)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; _*ℝ_; _<ℝ_; *-comm)
@@ -41,6 +42,7 @@ import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
 import DASHI.Physics.YangMills.CompactLieGroupDerived as Derived
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
@@ -687,3 +689,133 @@ module _
 
   open GroupFibre (SUN.sunMatrixGroup theory) source
     (Bilateral.sunAsGroupBilateral theory source bilateral) public
+
+
+------------------------------------------------------------------------
+-- Domain-correct version of the original F18/F19 weighted axial change.
+-- Every intermediate integrand is admitted to the SAME normalized Haar.
+-- Continuous functions on finite compact products supply these witnesses.
+-- No total positive functional or total limit enters this construction.
+------------------------------------------------------------------------
+module AdmittedFibre
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (haar : Analytic.NormalizedHaarTheory groupHere)
+  where
+
+  private
+    module H = Product.AdmittedHaarProduct haar
+
+  tailHolonomy : ∀ {n} → Vec Carrier n → Carrier
+  tailHolonomy [] = Core.identity groupHere
+  tailHolonomy (x ∷ xs) = Core.multiply groupHere x (tailHolonomy xs)
+
+  reopen : ∀ {n} → Vec Carrier (suc n) → Vec Carrier (suc n)
+  reopen (w ∷ tail) =
+    Core.multiply groupHere w (Core.inverse groupHere (tailHolonomy tail)) ∷ tail
+
+  reopenedBlock : ∀ {n} (w : Carrier) (tail : Vec Carrier n) →
+    tailHolonomy (reopen (w ∷ tail)) ≡ w
+  reopenedBlock w tail =
+    trans (Core.multiplyAssociative groupHere w
+      (Core.inverse groupHere (tailHolonomy tail)) (tailHolonomy tail))
+      (trans (cong (Core.multiply groupHere w)
+        (Core.inverseLeft groupHere (tailHolonomy tail)))
+        (Core.identityRight groupHere w))
+
+  admittedAxialChange :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ n (f rotated translated g : Vec Carrier (suc n) → ℝ)
+      (pf : H.ProductAdmitted (suc n) f)
+      (pr : H.ProductAdmitted (suc n) rotated)
+      (pt : H.ProductAdmitted (suc n) translated)
+      (pg : H.ProductAdmitted (suc n) g) →
+    H.PermutationAdmission (H.moveLastFirst n) f pf rotated pr →
+    (∀ v → translated v ≡ rotated
+      (H.finalRightTranslate n (λ tail → Core.inverse groupHere (tailHolonomy tail)) v)) →
+    H.PermutationAdmission (H.moveFirstLast n) translated pt g pg →
+    H.admittedIntegral (suc n) g pg ≡ H.admittedIntegral (suc n) f pf
+  admittedAxialChange ext swap bilateral n f rotated translated g pf pr pt pg
+      first middle last =
+    trans (H.admittedPermutationInvariant ext swap last)
+      (trans (H.admittedFinalRightInvariant ext bilateral n
+        (λ tail → Core.inverse groupHere (tailHolonomy tail))
+        rotated translated pr pt middle)
+        (H.admittedPermutationInvariant ext swap first))
+
+  admittedAxialChangeIsOriginal :
+    ∀ n (f rotated translated g : Vec Carrier (suc n) → ℝ)
+      (pf : H.ProductAdmitted (suc n) f)
+      (pr : H.ProductAdmitted (suc n) rotated)
+      (pt : H.ProductAdmitted (suc n) translated)
+      (pg : H.ProductAdmitted (suc n) g) →
+    H.PermutationAdmission (H.moveLastFirst n) f pf rotated pr →
+    (∀ v → translated v ≡ rotated
+      (H.finalRightTranslate n (λ tail → Core.inverse groupHere (tailHolonomy tail)) v)) →
+    H.PermutationAdmission (H.moveFirstLast n) translated pt g pg →
+    ∀ v → g v ≡ f (reopen v)
+  admittedAxialChangeIsOriginal n f rotated translated g pf pr pt pg
+      first middle last (w ∷ tail) =
+    let r = λ t → Core.inverse groupHere (tailHolonomy t)
+        moved = H.snoc tail w
+        shifted = H.snoc tail (Core.multiply groupHere w (r tail))
+    in trans (H.admittedPermutationPointwise last (w ∷ tail))
+      (trans (cong translated (H.moveFirstLastSnoc n w tail))
+        (trans (middle moved)
+          (trans (cong rotated (H.finalRightTranslateSnoc n r tail w))
+            (trans (H.admittedPermutationPointwise first shifted)
+              (cong f (H.moveLastFirstSnoc n tail
+                (Core.multiply groupHere w (r tail))))))))
+
+  -- Literal disjoint-pair reparametrization with an arbitrary interacting
+  -- suffix (including the entire 896 spectators). For fixed v, translation
+  -- of u changes only the first coordinate; the full suffix integral
+  -- stays inside the function being translated.
+  reopenHeadPair : ∀ {n} → Vec Carrier (suc (suc n)) → Vec Carrier (suc (suc n))
+  reopenHeadPair (w ∷ v ∷ xs) =
+    Core.multiply groupHere w (Core.inverse groupHere v) ∷ v ∷ xs
+
+  admittedHeadPairChange :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ n (f g rotated shifted : Vec Carrier (suc (suc n)) → ℝ)
+      (pf : H.ProductAdmitted (suc (suc n)) f)
+      (pg : H.ProductAdmitted (suc (suc n)) g)
+      (pr : H.ProductAdmitted (suc (suc n)) rotated)
+      (ps : H.ProductAdmitted (suc (suc n)) shifted) →
+    (∀ u v xs → rotated (v ∷ u ∷ xs) ≡ f (u ∷ v ∷ xs)) →
+    (∀ w v xs → shifted (v ∷ w ∷ xs) ≡
+      rotated (v ∷ Core.multiply groupHere w (Core.inverse groupHere v) ∷ xs)) →
+    (∀ w v xs → g (w ∷ v ∷ xs) ≡ shifted (v ∷ w ∷ xs)) →
+    H.admittedIntegral (suc (suc n)) g pg ≡
+      H.admittedIntegral (suc (suc n)) f pf
+  admittedHeadPairChange ext swap bilateral n f g rotated shifted
+      pf pg pr ps first middle last =
+    trans (H.admittedSwapHead ext swap n g shifted pg ps last)
+      (trans
+        (ext _ _ (snd ps) (snd pr) (λ v →
+          H.admittedGaugeVectorInvariant bilateral (suc n)
+            (Core.identity groupHere ∷ identityVector n)
+            (Core.inverse groupHere v ∷ identityVector n)
+            (λ xs → rotated (v ∷ xs)) (λ xs → shifted (v ∷ xs))
+            (fst pr v) (fst ps v)
+            (λ { (w ∷ xs) → trans (middle w v xs)
+              (cong (λ ys → rotated (v ∷ ys))
+                (sym (cong₂ _∷_
+                  (cong (λ u → Core.multiply groupHere u (Core.inverse groupHere v))
+                    (Core.identityLeft groupHere w))
+                  (identityVectorActs n xs))))) })))
+        (H.admittedSwapHead ext swap n rotated f pr pf
+          (λ v u xs → first u v xs)))
+    where
+      identityVector : (k : Nat) → Vec Carrier k
+      identityVector zero = []
+      identityVector (suc k) = Core.identity groupHere ∷ identityVector k
+
+      identityVectorActs : ∀ k (xs : Vec Carrier k) →
+        H.translateVector (identityVector k) (identityVector k) xs ≡ xs
+      identityVectorActs zero [] = refl
+      identityVectorActs (suc k) (x ∷ xs) =
+        cong₂ _∷_
+          (trans (cong (λ y → Core.multiply groupHere y (Core.identity groupHere))
+            (Core.identityLeft groupHere x)) (Core.identityRight groupHere x))
+          (identityVectorActs k xs)
