@@ -122,6 +122,14 @@ def coherent_point(n,M,H,B,width=256):
 
 
 
+def restricted_terms(n,C,psi,B):
+    out={}
+    for A,w in psi.items():
+        B.pay('ternary_normal_restrict',max(1,n*n))
+        add(out,canon(C+A),w)
+    return out
+
+
 def low_rank_normals(n,C,psi,B):
     """Paid independent source normals modulo the selected affine chart.
     Return only a complete basis with 2**rank <= 2*(n+1).
@@ -129,7 +137,7 @@ def low_rank_normals(n,C,psi,B):
     """
     span=canon(tuple((a,0) for a,_ in C))
     forms=[]
-    for A in psi:
+    for A in restricted_terms(n,C,psi,B):
         for a,_ in A:
             B.pay('ternary_normal_chart',max(1,n*n))
             ext=canon(span+((a,0),))
@@ -140,7 +148,35 @@ def low_rank_normals(n,C,psi,B):
     return forms
 
 
-def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B,forms=None):
+def normal_core(n,C,psi,score,energy,Q,B):
+    """Find a certified low-normal-rank core, allowing a high-rank tail.
+    Use exact tail energy, not the heuristic term ordering, for admission.
+    """
+    local=restricted_terms(n,C,psi,B)
+    span=canon(tuple((a,0) for a,_ in C));forms=[]
+    priorities=[]
+    for A,c in local.items():
+        norm=-mass(n,Q,A,B);assert norm>=0
+        if norm==0:continue
+        priorities.append((c*c*norm,A,c))
+    tail={A:c for _,A,c in priorities}
+    for _,A,c in sorted(priorities,reverse=True):
+        ext=span;new=[]
+        for a,_ in A:
+            B.pay('ternary_normal_core',max(1,n*n))
+            nxt=canon(ext+((a,0),));assert nxt is not None
+            if len(nxt)>len(ext):new.append(a);ext=nxt
+            if 1<<(len(forms)+len(new))>n+1:break
+        else:
+            span=ext;forms+=new;tail.pop(A)
+    square=product(tail,tail,B,max(1,len(tail)**2));assert square is not None
+    loss=-energy(square,C);assert loss>=0
+    if (score-loss)*2*(n+1)>=score*(1<<len(forms)):
+        return forms,loss
+    return None
+
+
+def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B,forms=None,complete=True):
     """Find an affine-chart prefix with gain >= score/(2*(n+1)).
     Only positive energy prunes; signed correlation is never a support test.
     Returns one actual correction, or None for this chart and threshold.
@@ -161,7 +197,9 @@ def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B,forms=None):
         gain=corr*coefficient
         assert 0<=gain<=g
         if gain>=threshold:return P,coefficient,gain
-        if k==len(forms):raise AssertionError('constant-fibre gain must equal energy')
+        if k==len(forms):
+            if complete:raise AssertionError('constant-fibre gain must equal energy')
+            continue
         A=canon(P+((forms[k],0),))
         D=canon(P+((forms[k],1),))
         assert A is not None and D is not None
@@ -259,7 +297,14 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
                 assert q is not None # positive energy, complete low-rank normal chart
                 B.pay('ternary_normal_admission')
             else:
-                q=demanded_cylinder_correction(n,best,score,energy,psi,square,Q,B)
+                core=normal_core(n,best,psi,score,energy,Q,B)
+                if core is not None:
+                    forms,loss=core
+                    q=demanded_cylinder_correction(n,best,score,energy,psi,square,Q,B,forms,complete=False)
+                    assert q is not None # exact weighted core certificate
+                    B.pay('ternary_core_admission')
+                else:
+                    q=demanded_cylinder_correction(n,best,score,energy,psi,square,Q,B)
             if q is not None:
                 C,a,g=q
                 add(psi,C,-a)
@@ -449,6 +494,22 @@ def main():
     forms=low_rank_normals(d,(),psi,B);assert forms==[(1<<d)-1]
     score=-energy(square,());q=demanded_cylinder_correction(d,(),score,energy,psi,square,Q,B,forms)
     assert q is not None and q[2]==score/2
+    # Full normal rank exceeds the §22 cap; exact small tail still
+    # guarantees gain without opening the high-rank residual dictionary.
+    d=16;Q={():-1};psi={():Fraction(1),(((1<<d)-1,1),):Fraction(-2)}
+    for i in range(d):add(psi,((1<<i,1),),Fraction(1,100*d))
+    B=Budget(10000000);square=product(psi,psi,B,len(psi)**2)
+    def energy(field,P):
+        return sum(w*mass(d,Q,canon(A+P),B) for A,w in field.items()
+                   if canon(A+P) is not None)
+    score=-energy(square,())
+    assert low_rank_normals(d,(),psi,B) is None
+    core=normal_core(d,(),psi,score,energy,Q,B);assert core is not None
+    forms,loss=core
+    q=demanded_cylinder_correction(d,(),score,energy,psi,square,Q,B,forms,complete=False)
+    assert q is not None and q[2]>=Fraction(score,2*(d+1))
+    A,a,g=q;add(psi,A,-a)
+    assert -energy(product(psi,psi,B,len(psi)**2),())==score-g
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
