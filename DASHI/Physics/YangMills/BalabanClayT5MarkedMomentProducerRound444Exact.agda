@@ -25,7 +25,8 @@ module DASHI.Physics.YangMills.BalabanClayT5MarkedMomentProducerRound444Exact wh
 
 open import Agda.Builtin.Bool using (Bool; false)
 open import Agda.Builtin.Nat using (Nat)
-open import Data.Rational.Base using (ℚ)
+open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; 1ℚ)
+open import Agda.Builtin.Equality using (_≡_)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
@@ -53,6 +54,15 @@ record MarkedMomentTypedRealization
     zero one lambda : Scalar
     add multiply divide exp : Scalar → Scalar → Scalar
     LessEqual : Scalar → Scalar → Set
+
+    -- The literal source bound image must preserve the selected arithmetic
+    -- and order. For real moments instantiate the existing rational-real
+    -- embedding, not a freely rescaled majorant or rational expectation.
+    embedBoundZero : embedBound 0ℚ ≡ zero
+    embedBoundOne : embedBound 1ℚ ≡ one
+    embedBoundAdd : ∀ x y → embedBound (ℚ._+_ x y) ≡ add (embedBound x) (embedBound y)
+    embedBoundMultiply : ∀ x y → embedBound (ℚ._*_ x y) ≡ multiply (embedBound x) (embedBound y)
+    embedBoundOrder : ∀ x y → ℚ._≤_ x y → LessEqual (embedBound x) (embedBound y)
 
     -- Typed realization of the mature uniform exponential-moment theorem.
     uniformExponentialMomentRealized :
