@@ -78,6 +78,18 @@ def main():
                 if n<k+r:
                     assert got==sum(mass(blocks,fs,p+(a,),k,r) for a in range(3)); routes+=1
         print(f'k={k} r={r}: all prefixes PASS',flush=True)
+    # Depth 63: one active cyclic coordinate and 62 passive eigenmode axes.
+    k,r=1,62; fs=[((1,0,-1),)*r]; u={(0,):Q(2),(1,):Q(-1),(2,):Q(3)}
+    rot=lambda p:((p[0]+1)%3,)
+    ops=[('h',lambda s:Q((-1)**s,s+1)),('g',rot),('h',lambda s:3-s),('g',rot)]
+    blocks={(0,s):block(u,k,s,ops) for s in range(3*r+1)}
+    # Independent active-only physical evolution with h shifted by r.
+    expected=run(u,k,0,[(tag,(lambda s,h=op:h(s+r)) if tag=='h' else op) for tag,op in ops])
+    for p in [(),(0,),(1,),(2,),(0,)+(0,)*31,(2,)+(2,)*62,(1,1)]:
+        pa,pb=p[:k],p[k:]
+        want=sum(x*x for i,x in expected.items() if i[:len(pa)]==pa)* (0 if 1 in pb else 2**(r-len(pb)))
+        assert mass(blocks,fs,p,k,r)==want
+    print('depth=63, k=1: 7 analytic mixed-operation cylinder controls PASS',flush=True)
     print(f'PASS {symmetry} signed coordinate stencil checks, {cases} exact mixed-sequence masses, {routes} partitions; cyclic obstruction')
 
 if __name__=='__main__': main()
