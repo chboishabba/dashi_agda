@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exact continuous SU(2) Haar enclosures on the original L=2 axial chart.
-Frozen identity complement, fixed coarse pair, not the nonlinear printed-Q source.
+Arbitrary frozen complement, fixed coarse pair, not the nonlinear printed-Q source.
 """
 from fractions import Fraction as F
 from functools import lru_cache
@@ -57,10 +57,10 @@ def incident(e,S):
         if i!=j:
             lo,hi=sorted((i,j));yield face(z,lo,hi,S);yield face(step(z,j,S,-1),lo,hi,S)
 
-def literal(a,c,x,y):
+def literal(a,c,x,y,complement=None):
     z=(0,)*4;S=4;p=((z,0),(step(z,0,S),0));q=((z,1),(step(z,1,S),1))
-    U=dict(zip(p,(qmul(a,qinv(x)),x)));U.update(zip(q,(qmul(c,qinv(y)),y)))
-    faces=set().union(*(set(incident(e,S)) for e in U))
+    active=p+q; U=dict(complement or {}); U.update(zip(p,(qmul(a,qinv(x)),x)));U.update(zip(q,(qmul(c,qinv(y)),y)))
+    faces=set().union(*(set(incident(e,S)) for e in active))
     def tr(f):
         a,b,c,d=(U.get(e,I) for e in f)
         return qmul(qmul(a,b),qmul(qinv(c),qinv(d)))[0]
@@ -73,11 +73,38 @@ def vectors(a,c):
     O=tuple(qmul(e,R) for e in (Q[:4]))
     return A,B,O
 
+def actual_vectors(a,c,complement):
+    # The shared origin face is the only face containing two active links.
+    # Every other affected face is linear in one tail, including the adjacent mark.
+    z=(0,)*4;S=4;p=((z,0),(step(z,0,S),0));q=((z,1),(step(z,1,S),1))
+    active=p+q; faces=set().union(*(set(incident(e,S)) for e in active))
+    F0=face(z,0,1,S);G0=face(step(z,0,S),0,1,S)
+    left=[f for f in faces if set(f).intersection(p) and f!=F0]
+    right=[f for f in faces if set(f).intersection(q) and f!=F0]
+    assert len(left)==len(right)==11 and len(faces)==23
+    assert all(len(set(f).intersection(active))==1 for f in left+right)
+    assert G0 in left and len(set(F0).intersection(active))==2
+    def tr(f,x,y):
+        U=dict(complement);U.update(zip(p,(qmul(a,qinv(x)),x)));U.update(zip(q,(qmul(c,qinv(y)),y)))
+        l,m,n,o=(U.get(e,I) for e in f)
+        return qmul(qmul(l,m),qmul(qinv(n),qinv(o)))[0]
+    basis=Q[:4]
+    A=tuple(sum(tr(f,x,I) for f in left) for x in basis)
+    B=tuple(sum(tr(f,I,y) for f in right) for y in basis)
+    O=tuple(tuple(tr(F0,x,y) for x in basis) for y in basis)
+    g=tuple(tr(G0,x,I) for x in basis)
+    assert all(dot(O[i],O[j])==int(i==j) for i,j in product(range(4),repeat=2))
+    assert dot(g,g)==1 and dot(A,A)<=121 and dot(B,B)<=121
+    return A,B,O,g
+
 def coefficients(a,c,n):
     A,B,O=vectors(a,c)
+    return coefficients_from_vectors(A,B,O,I,n)
+
+def coefficients_from_vectors(A,B,O,g,n):
     # z=Oy, v=A+z. On S^3, z.z=1.
-    Az=lin(tuple(dot(A,o) for o in O)); z0=lin(tuple(o[0] for o in O))
-    norm=add({Z:dot(A,A)+1},scale(Az,2)); vz=add(Az,ONE); v0=add({Z:A[0]},z0)
+    Az=lin(tuple(dot(A,o) for o in O)); z0=lin(tuple(dot(g,o) for o in O))
+    norm=add({Z:dot(A,A)+1},scale(Az,2)); vz=add(Az,ONE); v0=add({Z:dot(A,g)},z0)
     N=powers(norm,(n+2)//2); Y=powers(lin(B),n)
     # Exact beta coefficients from derivatives of the x Haar exponential.
     # rows: 1,F,G,FG; y exponential is multiplied afterwards.
@@ -133,6 +160,26 @@ def main():
             cv=covariance(box); assert cv[0]<=cv[1];count+=2
             results.append((a,c,str(beta),str(box[0][0]),str(box[0][1]),str(cv[0]),str(cv[1])))
             print('coarse',a,c,'beta',beta,'Z',tuple(float(v) for v in box[0]),'Cov',tuple(float(v) for v in cv),flush=True)
+    # General fixed complements: all spectator links on affected faces assigned
+    # independently from a rational noncommuting unit quaternion alphabet.
+    from random import Random
+    rng=Random(369);z=(0,)*4;S=4
+    active=((z,0),(step(z,0,S),0),(z,1),(step(z,1,S),1))
+    faces=set().union(*(set(incident(e,S)) for e in active))
+    spectators=sorted(set().union(*(set(f) for f in faces))-set(active))
+    for case in range(8):
+        complement={e:rng.choice(pts) for e in spectators}
+        a,c=rng.choice(pts),rng.choice(pts)
+        A,B,O,g=actual_vectors(a,c,complement)
+        for x,y in product(pts,repeat=2):
+            v=tuple(sum(y[j]*O[j][i] for j in range(4)) for i in range(4))
+            f=dot(x,v); assert literal(a,c,x,y,complement)==(dot(A,x)+dot(B,y)+f,f,dot(g,x));count+=1
+        rows=coefficients_from_vectors(A,B,O,g,12)
+        assert [r[0] for r in rows]==[1,0,0,0];count+=4
+        # Check linear response at zero independently from Haar E[xx^T]=I/4.
+        assert rows[1][1]==F(1,4) and rows[2][1]==F(dot(A,g),4);count+=2
+        box=masses(rows,F(1,16));cv=covariance(box);assert box[0][0]>0 and cv[0]<=cv[1];count+=2
+        print('general complement',case,'Z',tuple(float(v) for v in box[0]),'Cov',tuple(float(v) for v in cv),flush=True)
     print('PASS',count,'exact source-formula and interval checks; seconds',monotonic()-started,flush=True)
     # Exact intervals are printed in deterministic machine-readable form.
     import json
