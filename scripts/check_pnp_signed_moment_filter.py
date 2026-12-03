@@ -72,7 +72,56 @@ def moment_point(n,M,H,B,width=256,degree=4):
     return None
 
 
-def direct(n,required,F,cap,width=256,degree=4):
+
+def coherent_point(n,M,H,B,width=256):
+    """Independent source-domain amplitudes, not just powers of Q.
+    Exact positive direction in the supplied domain span; otherwise UNKNOWN.
+    Reuse the original affine mass, gate, inertia and witness consumers.
+    """
+    Q=gated(M,H,B,width)
+    domains=sorted(set(Q)|set(H)|{()},key=lambda A:(len(A),A))
+    R=len(domains)
+    if R>width:return None
+    B.pay('coherent_matrix',R*R)
+    G=[[0]*R for _ in domains]
+    pairs=[]
+    for i,A in enumerate(domains):
+        for j in range(i+1):
+            B.pay('coherent_intersection')
+            C=canon(A+domains[j])
+            if C is None:continue
+            G[i][j]=G[j][i]=mass(n,Q,C,B)
+            pairs.append((i,j,C))
+    v=direction(G,B)
+    if v is None:return None
+    # Reuse intersections for every prefix. No expansion of higher powers
+    # or enumeration of original assignments. Off-diagonal terms are paid.
+    square={}
+    for i,j,C in pairs:
+        B.pay('coherent_pair')
+        add(square,C,v[i]*v[j]*(1 if i==j else 2))
+    def energy(P):
+        z=0
+        for A,w in square.items():
+            B.pay('coherent_prefix_intersection')
+            C=canon(A+P)
+            if C is not None:z+=w*mass(n,Q,C,B)
+        return z
+    c=energy(())
+    assert c>0
+    P=();y=0
+    for i in range(n):
+        A=P+((1<<i,0),)
+        q=energy(A)
+        if q>0:P=A;c=q
+        else:P=P+((1<<i,1),);y|=1<<i;c-=q
+        assert c>0
+    assert point(Q,y)>0 and satisfies(y,(),H) and point(M,y)>0
+    B.pay('coherent_admission')
+    return y,point(M,y),()
+
+
+def direct(n,required,F,cap,width=256,degree=4,coherent=False):
     B=Budget(cap)
     try:
         B.pay('input',n+len(required)+sum(len(G)+1 for G in F)+1)
@@ -82,17 +131,20 @@ def direct(n,required,F,cap,width=256,degree=4):
         if () in H:return None,B.stats,True
         M={():1}
         for A in H:add(M,A,-1)
-        q=moment_point(len(V),M,(),B,width,degree)
+        q=coherent_point(len(V),M,(),B,width) if coherent else None
+        if q is None:q=moment_point(len(V),M,(),B,width,degree)
         if q is None:return None,B.stats,False
         y=lift(u,V,q[0]);assert satisfies(y,required,F)
         return y,B.stats,True
     except (Exhausted,RecursionError):return None,B.stats,False
 
 
-def solve(n,required,F,cap,width=256,degree=4):
-    share=cap//2;x,s,done=direct(n,required,F,share,width,degree)
+def solve(n,required,F,cap,width=256,degree=4,coherent=False):
+    share=cap//2;x,s,done=direct(n,required,F,share,width,degree,coherent)
     if done:return x,s,done
-    def consume(n,M,H,B,w):return moment_point(n,M,H,B,min(w,width),degree)
+    def consume(n,M,H,B,w):
+        q=coherent_point(n,M,H,B,min(w,width)) if coherent else None
+        return q if q is not None else moment_point(n,M,H,B,min(w,width),degree)
     x,t,done=partial(n,required,F,cap-share,point_solver=consume);s.update(t)
     return x,s,done
 
@@ -142,6 +194,23 @@ def main():
     B=Budget(1000000);q=block_witness(5,F,(16,),B,promotions=0,point_solver=moment_point)
     assert q is not None and q[1]==0 and satisfies(q[0],(),F) and B.stats['moment_degree']>0
     print('block_control','witness',q[0],'degree',B.stats['moment_degree'],'charged',sum(B.stats.values()))
+
+    # Independent clause-domain amplitudes strictly enlarge degree-one
+    # Krylov on this original 4-variable source. No supplied assignment.
+    H=tuple(canon(tuple((1<<i,b) for i,b in A)) for A in (
+        ((0,1),(1,0),(3,1)),((1,1),(2,0),(3,1)),((1,0),(2,0),(3,0)),
+        ((0,1),(1,1)),((0,1),(1,0),(2,0)),((0,1),(2,1)),
+        ((0,0),(1,1),(2,0)),((1,1),(2,1),(3,0)),
+        ((0,1),(3,0)),((0,0),(1,0))))
+    M={():1}
+    for A in H:add(M,A,-1)
+    B=Budget(1000000)
+    assert moment_point(4,M,(),B,256,1) is None
+    q=coherent_point(4,M,(),B,256)
+    assert q is not None and q[0]==14 and satisfies(q[0],(),H)
+    x,stats,done=direct(4,(),H,1000000,256,1,coherent=True)
+    assert done and x==14 and stats['coherent_admission']==1
+    print('independent_coherent_control',x,'charged',sum(stats.values()))
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
