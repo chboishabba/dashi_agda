@@ -206,4 +206,66 @@ end SharedCylinder
 #print axioms prefix_pairing_step
 #print axioms prefix_child_conservation
 
+
+
+-- Cut69: exact local sparse acquisition. Reuse the original kernel:
+-- the one-term amplitudes are acquired once, and zero coefficients
+-- need not be materialized. No arbitrary approximate pruning.
+section SparseCylinder
+
+open DASHI.PathCylinderShellGramExact
+
+def localAmplitude (u : Fin 3 → ℚ) (x j : Fin 3) : ℚ :=
+  scaledWeight j * pathV j x * u j
+
+theorem fixedChild_factor (u v : Fin 3 → ℚ) (x j k : Fin 3) :
+    fixedChildKernel u v x j k = localAmplitude u x j * localAmplitude v x k :=
+  rfl
+
+def pullSparseKernel (K : ShellKernel) (F : ShellReadout) : ShellReadout :=
+  fun s q => ∑ j : Fin 3, ∑ k ∈ Finset.univ.filter (fun k : Fin 3 => K j k ≠ 0),
+    K j k * F (s + axisShell j) (q + axisShell k)
+
+theorem sparse_kernel_exact (K : ShellKernel) (F : ShellReadout) :
+    pullSparseKernel K F = pullKernel K F := by
+  funext s q
+  unfold pullSparseKernel pullKernel
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro k _
+  by_cases h : K j k = 0 <;> simp [h]
+
+def pullSparseKernels : List ShellKernel → ShellReadout → ShellReadout
+  | [], F => F
+  | K :: rest, F => pullSparseKernel K (pullSparseKernels rest F)
+
+theorem sparse_kernels_exact (ks : List ShellKernel) (F : ShellReadout) :
+    pullSparseKernels ks F = pullKernels ks F := by
+  induction ks with
+  | nil => rfl
+  | cons K rest ih =>
+    simp only [pullSparseKernels, pullKernels, ih, sparse_kernel_exact]
+
+-- Counting potential coefficient addresses before signed collisions.
+-- Cancellation may shrink the actual support; this bound is not an
+-- optimality claim or an extracted proof of the Python estimator.
+def possibleSupport (P Q : Finset (ℕ × ℕ)) : Finset (ℕ × ℕ) :=
+  (P.product Q).image (fun pq =>
+    (pq.1.1 + pq.2.1, pq.1.2 + pq.2.2))
+
+theorem possibleSupport_card (P Q : Finset (ℕ × ℕ)) :
+    (possibleSupport P Q).card ≤ P.card * Q.card := by
+  unfold possibleSupport
+  calc
+    _ ≤ (P.product Q).card := Finset.card_image_le
+    _ = _ := Finset.card_product _ _
+
+end SparseCylinder
+
+#print axioms fixedChild_factor
+#print axioms sparse_kernels_exact
+#print axioms possibleSupport_card
+
 end DASHI.PathCylinderControlledCutExact
