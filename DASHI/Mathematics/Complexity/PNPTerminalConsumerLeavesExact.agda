@@ -174,6 +174,33 @@ module Recovery (Code : Set)
         (PR.backward (law Direct.contradictionFormula)
           (trans (sym same) (PR.forward (law f) sat))))
 
+  -- For this sound success bit, the empty anchor removes the
+  -- arbitrary factor-map orientation ambiguity. Sufficiency is
+  -- equivalent to completeness, not a substitute for affordable code.
+  sufficientGivesComplete : (truth : Source → Bool) → TruthExact truth →
+    ∀ e c k → D.ConsumerSufficient (observed e c k) truth →
+    Complete e c k
+  sufficientGivesComplete truth law e c k sufficient f sat
+    with observed e c k f in eq
+  ... | true = refl
+  ... | false = ⊥-elim (D.nonDescentWitnessBlocksSufficiency
+    (missCollision truth law e c k zero (f , z≤n , sat , eq)) sufficient)
+
+  completeGivesFactors : (truth : Source → Bool) → TruthExact truth →
+    ∀ e c k → Complete e c k →
+    D.FactorsThrough (observed e c k) truth
+  completeGivesFactors truth law e c k complete =
+    F.factorizedRefinement (λ b → b) (exactBit truth law e c k complete)
+
+  completeIffSufficient : (truth : Source → Bool) → TruthExact truth →
+    ∀ e c k → PR.Iff (Complete e c k)
+      (D.ConsumerSufficient (observed e c k) truth)
+  completeIffSufficient truth law e c k = PR.iff
+    (λ complete → D.fibreConstantIsConsumerSufficient
+      (D.factorsThroughImpliesFibreConstant
+        (completeGivesFactors truth law e c k complete)))
+    (sufficientGivesComplete truth law e c k)
+
   S-blocks-success-bit-factorization : (truth : Source → Bool) → TruthExact truth →
     S → ∀ e c k → D.FactorsThrough (observed e c k) truth → ⊥
   S-blocks-success-bit-factorization truth law separate e c k factors =
@@ -202,8 +229,9 @@ module Recovery (Code : Set)
 -- H is the concrete failure predicate on a declared one-way separate
 -- input machine model. Parameterization exposes the model alignment
 -- obligation: no arbitrary runner counts as the CHMY machine model.
--- Lean companion instantiates a finite transition table and B2 circuit
--- carrier with a distinct timeout, and real-exponent clock/threshold.
+-- Lean companion instantiates a finite local transition table, standard
+-- AND/OR/NOT and separate B2 circuit carriers, distinct timeout, and
+-- real-exponent clock/threshold.
 module Hitting (Machine Exponent : Set)
   (Positive : Exponent → Set)
   (AtMost : Exponent → Exponent → Set)
@@ -219,6 +247,41 @@ module Hitting (Machine Exponent : Set)
       run m (nearClock c n) n x ≡ just false → Failure mu m c n x
     falsePositive : (low mu n x → ⊥) →
       run m (nearClock c n) n x ≡ just true → Failure mu m c n x
+
+  -- The actual truth bit has exact low-language semantics.
+  -- A collision is a sufficient producer of failure, not necessary:
+  -- e.g. an inverted correct bit is sufficient but not oriented.
+  collisionGivesFailure : ∀ mu m c n (truth : Input n → Bool) →
+    (∀ x → PR.Iff (low mu n x) (truth x ≡ true)) →
+    D.ConsumerNonDescentWitness (run m (nearClock c n) n) truth →
+    Σ (Input n) (Failure mu m c n)
+  collisionGivesFailure mu m c n truth exact w
+    with truth (D.left w) in tl | truth (D.right w) in tr
+       | run m (nearClock c n) n (D.left w) in rl
+  ... | false | false | _ =
+    ⊥-elim (D.differentOutcome w (trans tl (sym tr)))
+  ... | true | true | _ =
+    ⊥-elim (D.differentOutcome w (trans tl (sym tr)))
+  ... | false | true | nothing = D.left w , timeout rl
+  ... | true | false | nothing = D.left w , timeout rl
+  ... | false | true | just false =
+    D.right w , falseNegative (PR.backward (exact (D.right w)) tr)
+      (trans (sym (D.sameSurface w)) rl)
+  ... | true | false | just false =
+    D.left w , falseNegative (PR.backward (exact (D.left w)) tl) rl
+  ... | false | true | just true =
+    D.left w , falsePositive
+      (λ lowL → falseNeTrue (trans (sym tl) (PR.forward (exact (D.left w)) lowL))) rl
+    where
+    falseNeTrue : false ≡ true → ⊥
+    falseNeTrue ()
+  ... | true | false | just true =
+    D.right w , falsePositive
+      (λ lowR → falseNeTrue (trans (sym tr) (PR.forward (exact (D.right w)) lowR)))
+      (trans (sym (D.sameSurface w)) rl)
+    where
+    falseNeTrue : false ≡ true → ⊥
+    falseNeTrue ()
 
   HAt : Exponent → Set
   HAt mu = ∀ m c → 0 < c → ∀ L →
