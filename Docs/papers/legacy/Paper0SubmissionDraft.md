@@ -249,3 +249,8 @@ clayPromoted         = false
 These fields are checked by
 `Paper0SharedMarginGrammarConsolidationReceipt`.
 
+
+
+### Actual finite discrete graph comparison — 4 December 2026
+
+The actual publication-branch proofs/paper0/StrictMarginExact.lean (blob f550ef44515eff8e38a454f6086894634409b89d) remain present; failed master lookup was a path/branch issue, not loss of proof. The existing [weighted YM rational affine owner](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) already contains affineInfluenceBelowSupersolution for zero-start fixed rows. New affineTrajectoryBelowSupersolution extends it on the same finite sum algebra to any original trajectory q, time-varying nonnegative M_n, source f_n and comparison b_n, with q_0<=b_0, q_{n+1}<=f_n+M_n q_n and f_n+M_n b_n<=b_{n+1}. Induction gives q_n<=b_n, hence strict ratio <1 if b_n<1 pointwise (uniform if uniform margin supplied). This is the actual discrete comparison theorem, not a proof of the lane premises or continuous-time ratio dynamics. Older universal target receipt remains scoped to physical projection and original edge laws. Native source acceptance pending; no Agda/Lean executable here.
