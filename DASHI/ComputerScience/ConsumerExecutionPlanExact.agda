@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.ComputerScience.ConsumerExecutionPlanExact where
 
 -- Application weld: compose the existing one-step observation calculus
