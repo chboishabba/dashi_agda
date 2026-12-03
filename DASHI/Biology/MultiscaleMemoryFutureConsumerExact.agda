@@ -32,7 +32,7 @@ module StableMemory
     Related x y →
     observe (Future.run step word x) ≡ observe (Future.run step word y)
   allFiniteConsumers [] r = now depth r
-  allFiniteConsumers (a ∷ as) r = allFiniteConsumers as (advance r a)
+  allFiniteConsumers (a ∷ rest) r = allFiniteConsumers rest (advance r a)
 
   continuationFamily : Family.ConsumerFamily State (List Action)
   continuationFamily = Family.consumer-family
@@ -109,7 +109,6 @@ import DASHI.Biology.Levin.WaveInterferenceRecruitmentExact as Wave
 import DASHI.Cognition.PNF.FullLearningStateFutureQuotientExact as Learning
 import DASHI.Cognition.PNF.OrientedZeroFutureQuotientExact as Zero
 import DASHI.Cognition.PNF.OrientedZeroCanonicalPartitionPresentationExact as ZeroPartition
-import DASHI.Cognition.PNF.OrientedZeroMinimalDynamicalRealizationExact as ZeroCompiler
 
 developmentCollision : NF.NonFactorabilityWitness
   Development.morphologyProjection
