@@ -57,7 +57,8 @@ def tube_cell(d,W,speed_m_s):
     J=np.zeros((6,6));J[:2,4:]=-np.eye(2);J[2:4,4:]=np.eye(2);J=J-J.T
     return S,D,J
 
-def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S):
+def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S,material_cell=None):
+    material_rows=[]; gradients=[]
     speeds,_=flight_profile(rows,speed_m_s)
     mm=modes(lmax);n=2*len(mm);a=Assembly(3*n);ground=(np.array([],int),np.array([],float));unit=lambda i:(np.array([i]),np.ones(1))
     for j,(l,m) in enumerate(mm+mm):
@@ -67,7 +68,16 @@ def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S):
             for i in range(count):
                 z=lo+(i+.5)*d;sig=10**np.interp(z/1000,table[:,0],table[:,1]) if p<2 else 1e-300
                 cell=radial_cell(d,np.sqrt(l*(l+1))/(RE+z),sig,j>=len(mm))
-                a.add(*cell,nodes[i:i+2]+a.free(cell[0].shape[0]-2))
+                local=nodes[i:i+2]+a.free(cell[0].shape[0]-2)
+                a.add(*cell,local)
+                if material_cell is not None and p==2:
+                    if i==material_cell:
+                        material_rows.append((z,d,local))
+                        if j<len(mm):
+                            if i==0: raise ValueError("need preceding radial cell")
+                            k0=np.sqrt(l*(l+1))/(RE+z-d);k1=np.sqrt(l*(l+1))/(RE+z)
+                            gradients.append((local[0][0][0],previous[3][0][0],local[3][0][0],-1/(k0*d),1/(k1*d)))
+                    previous=local
             prev=nodes[-1]
     for row,speed in zip(rows,speeds):
         N=row['U'].T@vector_basis(row['xyz'][0],lmax)/R;T=row['Jhit'].T@vector_basis(row['xyz'][-1],lmax)/R
@@ -75,7 +85,15 @@ def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S):
         nodes=[end(N)]+[a.free(2) for _ in range(len(row['ds'])-1)]+[end(T)]
         for i,(d,W) in enumerate(zip(row['ds'],row['metric']*row['weight'])):
             a.add(*tube_cell(d,W,speed[i]),nodes[i]+nodes[i+1]+a.free(2))
-    return a.finish(),n
+    result=a.finish(),n
+    if material_cell is None: return result
+    if len(material_rows)!=n: raise ValueError("unresolved upper radial cell")
+    ii=[];jj=[];vv=[]
+    for j,(u,w0,w1,a0,a1) in enumerate(gradients):
+        ii.extend((u,w0,w1));jj.extend((j,j,j));vv.extend((1.,a0,a1))
+    grad=coo_matrix((vv,(ii,jj)),shape=(result[0][0].shape[0],len(gradients))).tocsr()
+    if np.linalg.norm((result[0][2]@grad).data)>1e-10: raise ValueError("non-null radial gradient")
+    return (*result,material_rows,grad)
 
 def run(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S):
     speeds,times=flight_profile(rows,speed_m_s)
