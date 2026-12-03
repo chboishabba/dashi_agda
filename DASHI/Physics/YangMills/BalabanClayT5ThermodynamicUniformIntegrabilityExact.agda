@@ -61,13 +61,20 @@ record TailControlledConvergence
       LessEqual (Distance (sequence left) (sequence right))
         (Tail (earlier left right))
 
-    tailVanishes : Set
+    -- Cauchy control alone does not identify a chosen target. Retain the
+    -- direct target bound already produced by the staged source geometry.
+    targetTail : Nat → Scalar
+    targetDistanceControlled : ∀ cutoff →
+      LessEqual (Distance (sequence cutoff) target) (targetTail cutoff)
 
-    cauchyCompletionFromTail :
-      (∀ left right →
-        LessEqual (Distance (sequence left) (sequence right))
-          (Tail (earlier left right))) →
-      tailVanishes → Converges sequence target
+    TailVanishes : (Nat → Scalar) → Set
+    tailVanishes : TailVanishes Tail
+    targetTailVanishes : TailVanishes targetTail
+
+    convergenceFromTargetTail :
+      (∀ cutoff →
+        LessEqual (Distance (sequence cutoff) target) (targetTail cutoff)) →
+      TailVanishes targetTail → Converges sequence target
 
 open TailControlledConvergence public
 
@@ -76,9 +83,9 @@ tailControlledSequenceConverges :
   TailControlledConvergence Scalar Converges sequence target →
   Converges sequence target
 tailControlledSequenceConverges dataSet =
-  cauchyCompletionFromTail dataSet
-    (differenceControlled dataSet)
-    (tailVanishes dataSet)
+  convergenceFromTargetTail dataSet
+    (targetDistanceControlled dataSet)
+    (targetTailVanishes dataSet)
 
 ------------------------------------------------------------------------
 -- Staged finite-volume -> thermodynamic -> continuum convergence.
@@ -449,9 +456,13 @@ record PhysicalExpectationProducerData
   field
     thermodynamic : PhysicalThermodynamicClusterData Measure Observable Scalar
 
-    diagonalMeasure : Nat → Measure
-    diagonalMeasureDefinition : ∀ cutoff → Set
+  -- The preferred existing diagonal definition is now authoritative.
+  -- The moment source, reflected pair tails and bounded tests use one law.
+  diagonalMeasure : Nat → Measure
+  diagonalMeasure cutoff =
+    finiteVolumeMeasure thermodynamic cutoff (diagonalVolume thermodynamic cutoff)
 
+  field
     moments : ExponentialMomentProducer
       (operations thermodynamic)
       diagonalMeasure
