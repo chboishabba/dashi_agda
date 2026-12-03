@@ -164,6 +164,14 @@ def replay(keep,depth):
           f'{packed} symmetric slots (actual dense {len(shells)*b*b}); '
           f'{2*b*m} explicit real amplitude slots; {mults} sparse-congruence scalar multiplies / 3 stages')
     print(f'HYBRID: {slots} dense scalar slots + {weights} fixed weights; {hybrid_mults} update scalar multiplies / 3 stages')
+    # Derived scalar multiplication occurrences for these literal arithmetic schedules.
+    # No claim about elapsed time, optimality, or +/-1 compiler simplification.
+    transform_mults = 6*(depth-keep)*3**depth
+    gram_mults = (b*b+b)*(2*m-weights)
+    fine_mults = 6*3**depth*(1+depth//3)  # these depths divisible by 3
+    print(f'LEDGER: derived transform {transform_mults}, Gram acquisition {gram_mults}, '
+          f'fine stencil {fine_mults} scalar multiplies / 3 stages; '
+          'excludes metadata, base construction, reads, additions, bit costs, output')
     return check
 
 
@@ -185,7 +193,7 @@ def main():
         counts=Counter(sum(lam[i] for i in idx) for idx in product(range(3),repeat=r))
         b=3**k; m=3**r
         print(f'CAPACITY k={k},r={r}: {len(counts)} shells, packed {len(counts)*b*(b+1)//2}, '
-              f'complex fine {2*b*m} real slots, shell rank caps {dict(sorted(counts.items()))}')
+              f'complex fine {2*b*m} real slots, shell multiplicities {dict(sorted(counts.items()))}')
     print(f'PASS {checks} exact marginal masses; shell and coherence collision controls')
 
 
