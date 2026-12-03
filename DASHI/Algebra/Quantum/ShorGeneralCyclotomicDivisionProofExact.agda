@@ -9,7 +9,8 @@ open import Data.Maybe.Base using (just)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Base as Rat
 import Data.Rational.Properties as RP
-open import Data.Rational.Tactic.RingSolver using (solve-∀)
+open import Data.Rational.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; :-_; con; _:=_)
 open import Relation.Nullary using (yes; no)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 
@@ -40,7 +41,7 @@ addAligned : ∀ xs ys → length xs ≡ length ys →
 addAligned xs ys eq rewrite eq | n∸n≡0 (length ys) = refl
 
 cancelCoefficient : ∀ a → Rat._+_ a (Rat._*_ (Rat.- 1ℚ) (Rat._*_ a 1ℚ)) ≡ 0ℚ
-cancelCoefficient a = solve-∀
+cancelCoefficient a = solve 1 (λ a → a :+ (con (Rat.- 1ℚ) :* (a :* con 1ℚ)) := con 0ℚ) refl a
 
 trimZero : ∀ xs → trim (0ℚ ∷ xs) ≡ trim xs
 trimZero xs with RP._≟_ 0ℚ 0ℚ
