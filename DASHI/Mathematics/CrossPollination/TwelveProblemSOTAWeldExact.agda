@@ -10,8 +10,10 @@ open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.List using (List)
 open import Data.Empty using (⊥)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
-open import Data.Nat.Base renaming (_*_ to _*N_) using (_<_)
-open import Data.Fin.Base as Fin using (Fin)
+import Data.Nat.Base as N
+open N using (_<_)
+import Data.Fin.Base as F
+open F using (Fin)
 open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _*_; _≤_)
 import Data.Rational.Properties as QP
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
@@ -60,6 +62,13 @@ roundInverter : ∀ {State} (r : ReversibleRound State) →
   Fibre.PublicInverter (roundPublicMap r)
 roundInverter r = Fibre.publicInverter (backward r) (backwardForward r)
 
+roundInjective : ∀ {State} (r : ReversibleRound State) →
+  Fibre.InjectivePublicMap (roundPublicMap r)
+roundInjective r = Fibre.injectivePublicMap
+  (λ {left} {right} same →
+    trans (sym (backwardForward r left))
+      (trans (cong (backward r) same) (backwardForward r right)))
+
 -- ECC: exact uniqueness only on a supplied injective scalar-domain map.
 -- The existing F5 row is an arithmetic donor, not a discrete-log cost theorem.
 
@@ -90,7 +99,7 @@ record NontrivialFactors (n : Nat) : Set where
     p q : Nat
     pNontrivial : 1 < p
     qNontrivial : 1 < q
-    product : p *N q ≡ n
+    product : N._*_ p q ≡ n
 
 factor15ModelAgreement :
   Factor.evidence Factor.factor15ClassicalReceipt ≡
@@ -116,6 +125,18 @@ digestAgreement w =
   trans (Hash.fiberObjectToDigestIsFiberDigest (Hash.leftFiber r))
     (trans (Hash.collisionDigestEquality r)
       (sym (Hash.fiberObjectToDigestIsFiberDigest (Hash.rightFiber r))))
+
+distinctObjects : ∀ {core} (w : DistinctMessageCollision core) →
+  Hash.fiberObject (Hash.leftFiber (DistinctMessageCollision.receipt w)) ≡
+  Hash.fiberObject (Hash.rightFiber (DistinctMessageCollision.receipt w)) → ⊥
+distinctObjects {core} w same =
+  let r = DistinctMessageCollision.receipt w
+      left = Hash.leftFiber r
+      right = Hash.rightFiber r
+  in DistinctMessageCollision.distinctBytes w
+    (trans (sym (Hash.fiberObjectToCanonicalBytesIsCanonical left))
+      (trans (cong (Hash.objectToCanonicalBytes core) same)
+        (Hash.fiberObjectToCanonicalBytesIsCanonical right)))
 
 ------------------------------------------------------------------------
 -- Lattice: preserve literal signal-plus-error and the authorized KEM law.
@@ -162,23 +183,23 @@ errorSyndrome s codeword error valid =
 
 sum : (n : Nat) → (Fin n → ℚ) → ℚ
 sum zero f = 0ℚ
-sum (suc n) f = f Fin.zero + sum n (λ i → f (Fin.suc i))
+sum (suc n) f = f F.zero + sum n (λ i → f (F.suc i))
 
 sumCong : ∀ n (f g : Fin n → ℚ) →
   (∀ i → f i ≡ g i) → sum n f ≡ sum n g
 sumCong zero f g eq = refl
 sumCong (suc n) f g eq =
-  cong₂ _+_ (eq Fin.zero)
-    (sumCong n (λ i → f (Fin.suc i)) (λ i → g (Fin.suc i))
-      (λ i → eq (Fin.suc i)))
+  cong₂ _+_ (eq F.zero)
+    (sumCong n (λ i → f (F.suc i)) (λ i → g (F.suc i))
+      (λ i → eq (F.suc i)))
 
 sumMono : ∀ n (f g : Fin n → ℚ) →
   (∀ i → f i ≤ g i) → sum n f ≤ sum n g
 sumMono zero f g le = QP.≤-refl
 sumMono (suc n) f g le =
-  QP.+-mono-≤ (le Fin.zero)
-    (sumMono n (λ i → f (Fin.suc i)) (λ i → g (Fin.suc i))
-      (λ i → le (Fin.suc i)))
+  QP.+-mono-≤ (le F.zero)
+    (sumMono n (λ i → f (F.suc i)) (λ i → g (F.suc i))
+      (λ i → le (F.suc i)))
 
 dot : ∀ n → (Fin n → ℚ) → (Fin n → ℚ) → ℚ
 dot n x y = sum n (λ i → x i * y i)
