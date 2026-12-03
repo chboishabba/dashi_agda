@@ -1,5 +1,11 @@
 # Paper 1 Draft: Periodic Navier–Stokes Signed-Commutator Reduction and Shared Analytic Frontier
 
+## Correction-first source-body re-audit — 3 December 2026
+
+Actual master [NSClayFacingBLiteralRowAnalyticMaxCut20261004Exact.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/NSClayFacingBLiteralRowAnalyticMaxCut20261004Exact.agda) (8834636f) constructs literalRowsBuildPhysicalFamily by transporting four B1–B4 row inequalities to CommonLocalEDAnalyticLeaves. B_localED, shell receipt reconstruction and row-to-family compiler are NOT independent open leaves. [NSClayFacingBFinalAnalyticFrontier20261004Exact.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/NSClayFacingBFinalAnalyticFrontier20261004Exact.agda) (8218cf43) already composes Q4+E derivative/FTC, endpoint split, negative endpoint producer and positive terminal amplitude reduction; Q5 is fallback, not prerequisite. Conditional continuum/BKM compiler exists. Its inputs and actual uniform B4/B1–3 and Q4/positive-terminal estimates are not supplied by the wrapper. Preserve refuted R823/universal W2. Newer Lean #123 head 5d011010d388ec0b98b2739ef7304048dee6a55a remains source-written; do not equate its local ODE proof with continuum continuation. Existing alternate sufficient routes need not all be proved.
+
+This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
+
 ## Current proof-state reconciliation — 3 December 2026
 
 The advanced [Paper 1 on #1551](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper1NavierStokesClayDraft.md) corrects the historical R752/R734 unrestricted W2: the original six-mode positive-helicity counterexample refutes it; the real radius-four witness also defeats the universal R820/R823/R825 reserve. Neither is a PDE breakdown. W1 remains unpaid; the older conditional identities are useful but not the preferred unconditional proof route.

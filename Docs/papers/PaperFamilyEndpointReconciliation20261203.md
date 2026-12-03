@@ -1,5 +1,9 @@
 # Paper-family master / active endpoint reconciliation — 3 December 2026
 
+## Controlling correction-first source audit (3 December 2026, second pass)
+
+[PaperFamilyCorrectionFirstSourceAudit20261203.md](PaperFamilyCorrectionFirstSourceAudit20261203.md) supersedes earlier generic missing labels. Reuse existing actual source owners, distinguish conditional compiler from physical inhabitant, and retain failed diagnostics and competing routes. New source heads #1557 `c817573f9c99`, #1547 `58708aad02d2`, #1548 `78848c7d1c61`. No promotion or new execution.
+
 Master audited at `57e509d29202b85cbea10964911bd100fa818d81`. This master-based editorial PR updates the numbered manuscript entry points (0–10), not the active proof branches. Read the more extensive parallel manuscripts at the pinned sources below. No proof code, generated renderer, archive, claim flag, CI or external submission changed. Targeted audit of branch heads, actual manuscript contents and endpoint ledgers; not exhaustive repo-wide proof-body or kernel audit.
 
 ## Publication hierarchy

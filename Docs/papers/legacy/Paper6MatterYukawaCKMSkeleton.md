@@ -1,5 +1,11 @@
 # Paper 6 Matter, Yukawa, CKM, and Penguin Draft
 
+## Correction-first source-body re-audit — 3 December 2026
+
+**Correction to the earlier absence language:** [YukawaMatrixFullReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/YukawaMatrixFullReceipt.agda) inhabits explicit down-type carrier matrix including diagnostic y13. [PhysicalMassMatrixReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/PhysicalMassMatrixReceipt.agda) (4df4753e) records computed VEV-scaled eigenvalues [0.0134, 7.148, 59.687] GeV using external PDG VEV, PSD construction, and false mass match. [CKMFromPhysicalMassMatrix.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/CKMFromPhysicalMassMatrix.agda) (master) records a nonidentity numerical CKM diagnostic: |Vus|=.0897650, |Vub|=.7557621, |Vcb|=.6548045, |Vtb|=.00739823; far from the target. Overall VEV scaling cannot fix eigenvectors. The identity CKM carrier is a separate earlier symbolic model; numerical diagonalization and a nonidentity diagnostic are NOT absent. [CKMFullHonestyReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/CKMFullHonestyReceipt.agda) demotes Vcb to PDG-input tautology, gamma to ungrounded D=-7, beta to inherited uncertainty, alpha to dependent identity; lambda is literature structural connection and Vub leading-order estimate. [StandardModelHiggsYukawaParameterFrontier.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Promotion/StandardModelHiggsYukawaParameterFrontier.agda) inventories six finite arithmetic surfaces and five diagonalization surfaces; physical guards false. True frontier: source-correct two-sector operators/relative eigenbasis, first-principles absolute normalization and common scheme/scale, independent uncertainty-bound spectral/CKM/CP prediction. Do not just fit VEV, repeat initial eigensolve or promote old near-hits.
+
+This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
+
 ## Current proof-state reconciliation — 3 December 2026
 
 Keep the ramified CM j=0,1728 exact trace ratios and reciprocal quadratic/Hecke arithmetic in [#1546](https://github.com/chboishabba/dashi_agda/pull/1546) as diagnostic donors, not measured coupling constants. Paper 10's selected finite character arithmetic and Paper 2's geometric energy sources do not determine physical Yukawa matrices. The identity CKM carrier remains explicitly nonphysical. Need absolute Higgs/VEV and scale calibration, actual charged-lepton and quark Yukawa operators, nonidentity weak/mass diagonalizers, CP/Jarlskog and uncertainty-bearing authority comparison. The p=29 phase and Cabibbo/alpha diagnostic do not supply these; no observed masses, CKM, or Standard Model prediction promoted. See [earlier family reconciliation](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md) for exact historical scope.
@@ -566,14 +572,14 @@ those diagnostics into accepted physical predictions.
 The current blockers are:
 
 - physical Yukawa promotion: missing absolute Higgs/VEV/W4 calibration,
-  physical fermion mass eigenvalue receipts, splitting-field/eigenbasis lifts,
+  certified source-derived physical fermion mass eigenvalues (VEV-scaled numerical diagnostic already exists), splitting-field/eigenbasis lifts,
   and physical Yukawa matrices;
 - ratio validation: missing authority-bound mass table, scale convention,
   uncertainty model, accepted alpha target value, and accepted alpha bound;
 - charged leptons: named `e/mu` and `mu/tau` targets, but no charged-lepton
   Yukawa carrier matrix;
 - CKM transport: missing non-diagonal physical Yukawa matrices, physical
-  weak/mass-basis identification, non-identity diagonalizers, exact physical
+  weak/mass-basis identification, certified physical non-identity diagonalizers (a failing numerical one exists), exact physical
   CKM product, and CP/Jarlskog derivation;
 - Cabibbo target: missing accepted common alpha, evaluated `g12`, arcsin error
   bound, and PDG authority binding in the legacy parametrization; in the active
