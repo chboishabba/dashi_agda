@@ -105,4 +105,39 @@ theorem actual_spectral_cut {A : Type*} [Fintype A] (k r t : ℕ)
 #print axioms path_left_split
 #print axioms path_right_split
 #print axioms actual_spectral_cut
+
+
+-- Cylinder contraction on the existing path eigenrows. Fixing a child
+-- retains both spectral indices; summing over children kills the
+-- off-diagonal terms by orthogonality. This is not a new address system.
+section Cylinder
+open DASHI.PathCylinderShellGramExact
+
+def scaledWeight : Fin 3 → ℚ := ![2,3,1]
+
+def fixedChildKernel (u v : Fin 3 → ℚ) (x j k : Fin 3) : ℚ :=
+  scaledWeight j * pathV j x * u j *
+    (scaledWeight k * pathV k x * v k)
+
+def freeChildKernel (u v : Fin 3 → ℚ) (j k : Fin 3) : ℚ :=
+  if j = k then 6 * scaledWeight j * u j * v k else 0
+
+theorem child_kernel_sum (u v : Fin 3 → ℚ) (j k : Fin 3) :
+    (∑ x, fixedChildKernel u v x j k) = freeChildKernel u v j k := by
+  fin_cases j <;> fin_cases k <;>
+    norm_num [fixedChildKernel,freeChildKernel,scaledWeight,pathV,
+      Fin.sum_univ_three] <;> ring
+
+-- The actual finite cylinder mass partitions into its three children
+-- even when the field is signed and not separable.
+theorem cylinder_mass_split {E : Type*} [Fintype E]
+    (f : Fin 3 × E → ℚ) :
+    (∑ p, (f p)^2) = ∑ x : Fin 3, ∑ y : E, (f (x,y))^2 := by
+  rw [Fintype.sum_prod_type]
+
+end Cylinder
+
+#print axioms child_kernel_sum
+#print axioms cylinder_mass_split
+
 end DASHI.PathCylinderControlledCutExact
