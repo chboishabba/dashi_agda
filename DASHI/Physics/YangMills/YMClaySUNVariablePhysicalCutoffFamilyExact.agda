@@ -32,6 +32,10 @@ open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; 1ℝ; _<ℝ_;
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
+import DASHI.Physics.YangMills.YMClaySUNConcreteUnitaryTraceBridgeExact as Character
+import DASHI.Physics.YangMills.YMClaySUNConcreteUnitaryTraceRangeExact as Matrix
+import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceCoreExact as TraceCore
+import DASHI.Physics.YangMills.BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact as Plaquette
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicProductHaarExact as VariableHaar
@@ -249,3 +253,58 @@ module ActualGroupBoundedMoments
         (divℝ-nonpositive ≤ℝ-refl positive)
         (divℝ-nonnegative ≤ℝ-refl positive)
     in trans (cong (λ mass → mass /ℝ partition) massZero) dividedZero
+
+
+------------------------------------------------------------------------
+-- Literal group-representation plaquettes now inhabit the unit-bounded
+-- mark premises from the concrete finite matrix proof, not an arbitrary
+-- independently supplied mark-bound field. Same actual group and Haar.
+-- The legacy total Haar functional still needs a domain-correct migration.
+------------------------------------------------------------------------
+module ActualGroupWilsonCharacterMoments
+    {Carrier Lie : Set} {N : Nat}
+    (actual : Core.CompactSimpleLieGroup Carrier Lie)
+    (theory : SUN.CertifiedSUNMatrixTheory N
+      (Matrix.ConcreteMatrix N) Matrix.C.ComplexPair)
+    (rho : Core.LieGroupHomomorphism (Core.group actual) (SUN.sunMatrixGroup theory))
+    (traceData : TraceCore.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (normalizer : ℝ)
+    (agreement : Character.CertifiedSUNConcreteUnitaryTraceAgreement theory traceData normalizer)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Product.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar (Core.group actual) oneLink)
+    (ordered : Ordered.OneLinkOrderedHaarAlgebra oneLink)
+    (strict : Ordered.OneLinkStrictlyPositiveIntegration oneLink)
+    (strictToWeak : ∀ {v} → 0ℝ <ℝ v → 0ℝ ≤ℝ v)
+  where
+
+  private
+    module Char = Character.ActualGroupCharacter (Core.group actual)
+      theory rho traceData normalizer agreement
+    module Source = GroupFamily (Core.group actual) Char.value Char.valueClass
+      exponential beta oneLink bilateral _/ℝ_
+    module Moments = ActualGroupBoundedMoments actual Char.value Char.valueClass
+      exponential beta oneLink bilateral ordered strict strictToWeak
+
+  plaquetteMark :
+    ∀ n → Plaquette.PeriodicPlaquette n → Source.linksAt n → ℝ
+  plaquetteMark n p links =
+    Char.value (Variable.periodicGroupPositivePlaquette (Core.group actual) n links p)
+
+  plaquetteMarkUnitBound :
+    ∀ n p links → absℝ (plaquetteMark n p links) ≤ℝ 1ℝ
+  plaquetteMarkUnitBound n p links =
+    Char.valueUnitBound (Variable.periodicGroupPositivePlaquette (Core.group actual) n links p)
+
+  actualPlaquettePairMomentUniform :
+    (left right : (n : Nat) → Plaquette.PeriodicPlaquette n) →
+    ∀ n →
+    Physical.normalizedExpectation (Source.physicalFiniteCutoffMeasure n)
+      (λ links → absℝ (plaquetteMark n (left n) links *ℝ plaquetteMark n (right n) links))
+      ≤ℝ 1ℝ
+  actualPlaquettePairMomentUniform left right =
+    Moments.actualAbsolutePairMomentUniform
+      (λ n → plaquetteMark n (left n)) (λ n → plaquetteMark n (right n))
+      (λ n → plaquetteMarkUnitBound n (left n))
+      (λ n → plaquetteMarkUnitBound n (right n))

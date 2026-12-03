@@ -1,6 +1,6 @@
 module DASHI.Physics.YangMills.YMClaySUNConcreteUnitaryTraceBridgeExact where
 
-open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat)
 open import Relation.Binary.PropositionalEquality using (cong; sym; subst; trans)
 
@@ -153,6 +153,9 @@ module ActualGroupCharacter
     concreteSUNMatrixTraceRange theory traceData normalizer agreement
       (Core.LieGroupHomomorphism.map rho x)
 
+  conjugateReal : ∀ z → Concrete.C.re (Concrete.C.conjugateC z) ≡ Concrete.C.re z
+  conjugateReal (Concrete.C.complex re im) = refl
+
   -- Real trace of the inverse is the real trace of the unitary dagger.
   -- This is the additional identity needed by literal orientation reflection.
   valueInverse : ∀ x → value (Core.inverse groupHere x) ≡ value x
@@ -163,7 +166,10 @@ module ActualGroupCharacter
     in trans (cong (Trace.matrixWilsonValue traceData) (representationInverse x))
       (trans (cong T (daggerIsConcrete agreement U))
         (trans (traceIsConcreteDiagonal agreement (Concrete.concreteDagger U))
-          (sym (traceIsConcreteDiagonal agreement U))))
+          (trans
+            (cong (λ v → normalizer *ℝ v)
+              (Concrete.sumFinCongr (λ i → conjugateReal (U i i))))
+            (sym (traceIsConcreteDiagonal agreement U)))))
 
 -- Faithfulness is a separate source condition. A mere representation
 -- (including the trivial one) proves the preceding finite identities but
