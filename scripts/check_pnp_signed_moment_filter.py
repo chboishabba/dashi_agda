@@ -213,9 +213,22 @@ def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B,forms=None,comp
     return None
 
 
-def solve_psd(G,b,B):
-    """Exact PSD Schur elimination. Return one solution to G x=b."""
-    A=[[Fraction(z) for z in row] for row in G];c=list(map(Fraction,b));I=list(range(len(c)));history=[]
+def solve_psd(G,b,B,target=None):
+    """Fraction-free augmented PSD elimination; reject low gain before backsolve.
+    Positive pivots and exact signed divisions retain the original span.
+    G may be rational; the production weighted Gram has integer entries.
+    """
+    n=len(b)
+    B.pay('ternary_block_scale',n*n+n)
+    L=lcm(*(Fraction(z).denominator for row in G for z in row))
+    D=lcm(*(Fraction(z).denominator for z in b))
+    A=[[int(L*Fraction(z)) for z in row] for row in G]
+    c=[int(D*Fraction(z)) for z in b];I=list(range(n));history=[]
+    prev=1;residual=0
+    def exact_div(x,d):
+        q,r=divmod(x,d)
+        assert r==0 and q*d==x
+        return q
     while I:
         B.pay('ternary_block_pivot',len(I)**2)
         j=next((j for j,a in enumerate(A) if a[j]>0),None)
@@ -223,18 +236,28 @@ def solve_psd(G,b,B):
             assert not any(c) and not any(z for row in A for z in row)
             break
         p=A[j][j];J=[i for i in range(len(I)) if i!=j]
-        a=[A[j][i]/p for i in J];v=c[j]/p
-        history.append((I[j],v,[(I[i],z) for i,z in zip(J,a)]))
-        B.pay('ternary_block_eliminate',len(J)**2+len(J))
-        c=[c[i]-A[i][j]*v for i in J]
-        A=[[A[i][k]-A[i][j]*z for k,z in zip(J,a)] for i in J]
-        I=[I[i] for i in J]
-    x=[Fraction(0)]*len(b)
-    for j,v,row in reversed(history):
+        history.append((I[j],p,c[j],[(I[i],A[j][i]) for i in J]))
+        B.pay('ternary_block_eliminate',len(J)**2+len(J)+1)
+        residual=exact_div(p*residual-c[j]*c[j],prev)
+        nc=[exact_div(p*c[i]-A[i][j]*c[j],prev) for i in J]
+        A=[[exact_div(p*A[i][k]-A[i][j]*A[j][k],prev) for k in J] for i in J]
+        c=nc;I=[I[i] for i in J];prev=p
+    num=-L*residual;den=D*D*prev
+    assert num>=0 and den>0
+    B.pay('ternary_block_gain')
+    if target is not None:
+        t=Fraction(target)
+        if num*t.denominator<t.numerator*den:
+            B.pay('ternary_block_gain_refusal')
+            return None
+    y=[Fraction(0)]*n
+    for j,p,v,row in reversed(history):
         B.pay('ternary_block_backsolve',1+len(row))
-        x[j]=v-sum(z*x[i] for i,z in row)
-    B.pay('ternary_block_verify',len(b)**2)
-    assert all(sum(a*z for a,z in zip(row,x))==y for row,y in zip(G,b))
+        y[j]=Fraction(v-sum(z*y[i] for i,z in row),p)
+    x=[Fraction(L,D)*z for z in y]
+    B.pay('ternary_block_verify',n*n+n)
+    assert all(sum(a*z for a,z in zip(row,x))==v for row,v in zip(G,b))
+    assert sum(a*z for a,z in zip(b,x))==Fraction(num,den)
     return x
 
 
@@ -270,7 +293,8 @@ def width_admitted_block(n,C,psi,score,energy,Q,B,width,target=None):
                 B.pay('ternary_block_intersection',max(1,n*n))
                 D=canon(A+domains[j])
                 if D is not None:G[i][j]=G[j][i]=-mass(n,Q,D,B)
-        x=solve_psd(G,b,B)
+        x=solve_psd(G,b,B,target=target)
+        if x is None:continue
         gain=sum(a*z for a,z in zip(b,x))
         assert 0<=gain<=score
         if gain>=target:
