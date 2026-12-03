@@ -88,6 +88,30 @@ boundedHalt m (suc fuel) start with TM.standardNext m start in eq
   ; execution = Run.standardRunStep eq (execution h)
   ; quiescent = quiescent h })
 
+-- Completeness of bounded replay on the actual standard run: a
+-- quiescent execution within the cap cannot be reported as timeout.
+-- This is needed for the counterexample finder to certify a real
+-- missed computation rather than merely a failed simulator.
+boundedHaltComplete : ∀ {State Symbol : Set}
+  (m : TM.StandardSingleTapeMachine State Symbol)
+  {fuel count : Nat}
+  {start end : TM.StandardConfiguration m} →
+  Run.StandardExactRun m count start end →
+  TM.standardNext m end ≡ nothing → count ≤ fuel →
+  Σ (HaltReceipt m fuel start) (λ h →
+    (boundedHalt m fuel start ≡ just h) ×
+    (finish h ≡ end))
+boundedHaltComplete m {fuel = zero}
+  Run.standardRunDone halt bound rewrite halt = _ , refl , refl
+boundedHaltComplete m {fuel = suc fuel}
+  Run.standardRunDone halt bound rewrite halt = _ , refl , refl
+boundedHaltComplete m {fuel = zero}
+  (Run.standardRunStep edge rest) halt ()
+boundedHaltComplete m {fuel = suc fuel}
+  (Run.standardRunStep edge rest) halt (s≤s bound)
+  rewrite edge with boundedHaltComplete m rest halt bound
+... | h , replay , endpoint rewrite replay = _ , refl , endpoint
+
 prepend : Bool → Maybe Leaves.Word → Maybe Leaves.Word
 prepend b nothing = nothing
 prepend b (just bs) = just (b ∷ bs)
@@ -117,6 +141,17 @@ execute : SearchCode → Nat → Leaves.Source → Maybe Leaves.Word
 execute p t f with boundedHalt (machine p) t (initial p f)
 ... | nothing = nothing
 ... | just receipt = readOutput p (finish receipt)
+
+-- No hypothetical output or clock is substituted for the original
+-- quiescent execution in the terminal observation.
+executeExact : (p : SearchCode) (t : Nat) (f : Leaves.Source)
+  {count : Nat} {end : TM.StandardConfiguration (machine p)} →
+  Run.StandardExactRun (machine p) count (initial p f) end →
+  TM.standardNext (machine p) end ≡ nothing → count ≤ t →
+  execute p t f ≡ readOutput p end
+executeExact p t f actual halt fits
+  with boundedHaltComplete (machine p) actual halt fits
+... | h , replay , endpoint rewrite replay | endpoint = refl
 
 -- These are now concrete literal finite-code endpoints, not arbitrary
 -- mathematical functions. Actual verification remains independently
