@@ -77,8 +77,7 @@ theorem taylor_eval (t : ℚ) (m : ℕ) :
         (gpow (0,t) j).2 / j.factorial) =
       ((t : ℂ)*Complex.I)^j / j.factorial := by
     rw [← he, ← gval_pow]
-    apply Complex.ext <;> simp [gval,Complex.div_re,Complex.div_im,Complex.normSq_natCast] <;>
-      field_simp <;> ring
+    apply Complex.ext <;> simp [gval,Complex.div_natCast]
   apply Complex.ext
   · simp only [gval,taylor, Rat.cast_sum,Complex.re_sum]
     apply Finset.sum_congr rfl
@@ -106,7 +105,7 @@ theorem angleRect_sound (a : Ball) (m : ℕ) (t : ℝ)
   have hg : ‖(a.center : ℂ)*Complex.I‖ / (m.succ : ℝ) ≤ 1/2 := by
     rw [hnorm]
     exact_mod_cast guard
-  have he := Complex.exp_bound' hg
+  have he := Complex.exp_bound' (n := m) hg
   rw [← taylor_eval, hnorm] at he
   have ht : ‖Complex.exp ((a.center : ℂ)*Complex.I) -
       gval (taylor a.center m)‖ ≤ (tailError a.center m : ℝ) := by
