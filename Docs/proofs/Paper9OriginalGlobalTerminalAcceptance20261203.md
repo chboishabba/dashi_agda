@@ -15,3 +15,7 @@ timeout 90s python scripts/check_paper9_native_global_checkpointed.py --checkpoi
 Repeat on CHECKPOINT (exit 3); FAIL/TIMEOUT/WRONG_TARGET/INTERRUPTED are not PASS. Diagnostic unsafe replay is separate. Actual GMP/backend/device and full production acceptance remain independent.
 
 Classical Hecke/Eisenstein, modular reduction, Fourier theory, Machin and Chudnovsky retain original attribution; DASHI owns source-preserving constructive integration. No new proof claim, no CI.
+
+### Local guard regression (3 December)
+
+Executed two unittest cases with a 90-second cap, both PASS. The test file local Git blob matched committed `23d60014a6661ac78156aaa2890787425863b93c`; the two relevant helper functions and terminal path were reconstructed from connector source in a minimal local module (local helper-module blob `8f4ccae4fcc7de540ae960643aac694e8b9fdd58`). This checks the environment override and exact-target marker rejection (empty, sync-only, wrong and multiple target controls), not the whole committed runner, Agda, finite decisions, or terminal proof. No agda/nix/lean executable in this runtime. Current runner blob `0f0f8e410ce1ffd28dd46556937c0dcd91d73648` additionally binds the source audit and wrapper cache to the same path, freezes stdlib updates, and refuses explicit stdlib source overlapping the rsync destination. Whole-driver integrated test, pinned dependency/authority audit, strict replay of the actual cone and GMP acceptance remain. No CI.
