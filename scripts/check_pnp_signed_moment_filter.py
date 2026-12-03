@@ -494,11 +494,24 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False,trace=None,cofaces=Tru
 
 
 
+def affine_unit_point(n,F,B):
+    """Exact original affine-system exit; no signed dictionary acquisition."""
+    if not F or any(len(A)!=1 for A in F):return None
+    B.pay('ternary_affine_unit',max(1,len(F)*(n+1)**2))
+    R=canon((a,b^1) for ((a,b),) in F)
+    if R is None:return None
+    y=chart(n,R)[0]
+    B.pay('ternary_affine_unit_verify',max(1,len(F)*(n+1)))
+    assert satisfies(y,(),F)
+    return y,1,()
+
+
 def ternary_component_point(n,F,B,width=256):
     """Use original normal components before acquiring any global amplitude."""
     B.pay('ternary_zero_probe',1+sum(len(A)+1 for A in F))
     if satisfies(0,(),F):return 0,1,()
     if () in F:return None
+    if all(len(A)==1 for A in F):return affine_unit_point(n,F,B)
     basis,parts=split(n,F,B)
     if len(parts)==1 and len(basis)==n:
         return ternary_pair_point(n,F,B,width,neutral_free=True)
