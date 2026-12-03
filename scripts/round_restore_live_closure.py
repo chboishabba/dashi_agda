@@ -27,11 +27,17 @@ def restoration_closure(seeds, present, available, read_imports):
     queue = deque(sorted(seeds))
     while queue:
         module, importer = queue.popleft()
-        if module in seen or not module.startswith("DASHI."):
+        if not module.startswith("DASHI."):
+            continue
+        if module in unresolved:
+            if importer not in unresolved[module]:
+                unresolved[module].append(importer)
+            continue
+        if module in seen:
             continue
         seen.add(module)
         if module not in available:
-            unresolved[module] = importer
+            unresolved[module] = [importer]
             continue
         selected[module] = importer
         queue.extend((dep, module) for dep in sorted(read_imports(module)))
@@ -94,7 +100,8 @@ def apply(root, report):
         raise RuntimeError("Restoration has archive or filesystem conflicts; nothing staged")
     # Unknown internal dependencies of restored modules must not be hidden.
     restored = {e["module"] for e in report["restore"]}
-    if any(parent in restored for parent in report["unknown_internal_imports"].values()):
+    if any(parent in restored for parents in report["unknown_internal_imports"].values()
+           for parent in parents):
         raise RuntimeError("Restored source depends on an unavailable internal module")
     if run(root, "git", "rev-parse", "HEAD").decode().strip() != report["head"]:
         raise RuntimeError("HEAD changed after planning")
