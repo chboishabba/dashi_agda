@@ -115,24 +115,8 @@ canonicalGramScalarConvergence :
   ∀ {sequenceLimit} →
   CanonicalRealLimitLaws sequenceLimit →
   Gram.ScalarConvergenceAlgebra ℝ 0ℝ _+ℝ_ _*ℝ_
-canonicalGramScalarConvergence
-    {sequenceLimit = sequenceLimit} laws = record
-  { Converges =
-      Converges sequenceLimit
-  ; constantConverges =
-      constantLimit laws
-  ; addConverges =
-      λ firstSequence firstLimit secondSequence secondLimit
-         firstConv secondConv →
-        trans
-          (addLimit laws firstSequence secondSequence)
-          (cong₂ _+ℝ_ firstConv secondConv)
-  ; multiplyConstantConverges =
-      λ coefficient sequence target converges →
-        trans
-          (multiplyConstantLimit laws coefficient sequence)
-          (cong (λ value → coefficient *ℝ value) converges)
-  }
+canonicalGramScalarConvergence laws =
+  Gram.cylinderScalarConvergence (canonicalCylinderAlgebra laws)
 
 cylinderAndGramShareConvergence :
   ∀ {sequenceLimit}
