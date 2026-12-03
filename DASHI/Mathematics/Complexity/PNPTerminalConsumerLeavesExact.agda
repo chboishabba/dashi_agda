@@ -10,7 +10,7 @@ module DASHI.Mathematics.Complexity.PNPTerminalConsumerLeavesExact where
 -- doi:10.1007/978-1-4684-2001-2_9; Levin (1973), Math-Net.Ru:ppi914.
 -- CHMY, STACS 2021, Theorem 1, doi:10.4230/LIPIcs.STACS.2021.23:
 -- external magnification implication ONLY, not a hitting theorem.
--- See Docs/SourceAttributionPolicy.md and Section111 roadmap.
+-- See Docs/SourceAttributionPolicy.md and terminal three-leaf roadmap.
 ------------------------------------------------------------------------
 
 open import DASHI.Core.Prelude
@@ -206,6 +206,7 @@ module Recovery (Code : Set)
 -- carrier with a distinct timeout, and real-exponent clock/threshold.
 module Hitting (Machine Exponent : Set)
   (Positive : Exponent → Set)
+  (AtMost : Exponent → Exponent → Set)
   (Input : Nat → Set)
   (low : Exponent → (n : Nat) → Input n → Set)
   (run : Machine → Nat → (n : Nat) → Input n → Maybe Bool)
@@ -219,19 +220,46 @@ module Hitting (Machine Exponent : Set)
     falsePositive : (low mu n x → ⊥) →
       run m (nearClock c n) n x ≡ just true → Failure mu m c n x
 
-  H : Set
-  H = ∀ mu → Positive mu → ∀ m c → 0 < c → ∀ L →
+  HAt : Exponent → Set
+  HAt mu = ∀ m c → 0 < c → ∀ L →
     Σ Nat (λ n → (L ≤ n) × Σ (Input n) (Failure mu m c n))
+
+  -- A neighbourhood of small positive thresholds, not all exponents
+  -- (large thresholds eventually admit every truth table).
+  H : Set
+  H = Σ Exponent (λ delta → Positive delta ×
+    (∀ mu → Positive mu → AtMost mu delta → HAt mu))
 
   CorrectTail : Exponent → Machine → Nat → Nat → Set
   CorrectTail mu m c L = ∀ n → L ≤ n → ∀ x →
     Failure mu m c n x → ⊥
 
-  H-blocks-tail : H → ∀ mu → Positive mu → ∀ m c → 0 < c →
+  HAt-blocks-tail : ∀ mu → HAt mu → ∀ m c → 0 < c →
     ∀ L → CorrectTail mu m c L → ⊥
-  H-blocks-tail hit mu positive m c hc L correct
-    with hit mu positive m c hc L
+  HAt-blocks-tail mu hit m c hc L correct
+    with hit m c hc L
   ... | n , large , x , failure = correct n large x failure
+
+  -- Explicit form of the published streaming upper transfer, to be
+  -- instantiated at the actual small exponent, basis and machine ABI.
+  ArbitrarilySmallUpper : Set
+  ArbitrarilySmallUpper = ∀ delta → Positive delta →
+    Σ Exponent (λ mu → Positive mu × (AtMost mu delta ×
+      Σ Machine (λ m → Σ Nat (λ c → (0 < c) ×
+        Σ Nat (CorrectTail mu m c)))))
+
+  H-blocks-upper : H → ArbitrarilySmallUpper → ⊥
+  H-blocks-upper (delta , positive , hit) upper
+    with upper delta positive
+  ... | mu , pos , small , m , c , hc , L , correct =
+    HAt-blocks-tail mu (hit mu pos small) m c hc L correct
+
+  -- Intuitionistically H only refutes C via the upper transfer.
+  -- Extracting S's concrete witnesses from not-C needs the classical
+  -- tail-duality/finite-patch proof supplied by the Lean companion.
+  H-blocks-C : ∀ {Candidate : Set} →
+    (Candidate → ArbitrarilySmallUpper) → H → Candidate → ⊥
+  H-blocks-C upper hit candidate = H-blocks-upper hit (upper candidate)
 
 -- No postulate, no endpoint inhabitant, no assertion that philosophical
 -- analogies or a finite counterexample family settle a universal leaf.
