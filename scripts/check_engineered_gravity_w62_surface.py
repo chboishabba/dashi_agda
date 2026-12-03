@@ -20,7 +20,7 @@ yL=Q('.001'); mL=Q('.00009'); mloss=(T*T+vmax*Y*Y)/(8*k)
 assert yL+G*H<Y and mu*yL+Gd*H<Z and mL+mloss<M
 DB=(2*M/L**2+vmax*Y**2/L)/Fmin+Bnum*dF/Fmin**2
 DH=(eps+mu*mu*dF)*Y/Fmin+vmax*Y*dF/Fmin**2+B*T+DB*T
-DM=((2+dF)*T*T/4+vmax*Y**2/2)/(2*k)
+DM=((2+dF)*T*T/4+vmax*Y*Y/2)/(2*k)
 rows=[G*DH/Y,Gd*DH/Z,DM/M]
 assert max(rows)<Q('.2')
 # Nonnegative solution and monotonic q follow by W60 maximum principle/flux.
@@ -28,7 +28,7 @@ assert max(rows)<Q('.2')
 # Lapse derivative is positive since m>=5e-5 and r^3 V/2<=5 vmax Y^2/4.
 assert 5*vmax*Y*Y/4<Q('.00005')
 # With nu(1)=0, rest-energy threshold increases strictly outside r=1.
-# W(1)=1/sqrt(F(1)), log W increment bounded by T^2/(4*k*L).
+# W(1)=1/sqrt(F(1)), log W increment bounded by T^2/(4kL).
 assert Q('1.0002')/(1-T*T/(4*k*L))<Q('1.001')
 assert Q('1.0002')**2*Fmin>1
 # Comparison supersolution y_s=.001 exp(-lambda*(r-1)). With B>=0
