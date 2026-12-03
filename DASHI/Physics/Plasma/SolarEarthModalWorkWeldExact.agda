@@ -182,3 +182,22 @@ criticalCouplingGap : (m g t d : ℚ) →
     ≡ m * (m - g) * (m - g)
       + (m - g) * (t * t + d * d - m * m)
 criticalCouplingGap m g t d = R.solve-∀ m g t d
+
+
+-- Reverse source-admission disk: coherent real input a, outgoing quadratures
+-- b,c. After substituting t=a²-b²-c² and d=2ac, the residual is 4a²b².
+-- Positive division, complex/vector lifting, physical coupling membership
+-- and interval enclosure are separate obligations.
+reverseAdmissionDisk : (a b c : ℚ) →
+  (a * a + a * a + a * a + a * a)
+    * (a * a - (a * a - b * b - c * c))
+    - ((a * c + a * c) * (a * c + a * c))
+  ≡ (a * a + a * a + a * a + a * a) * b * b
+reverseAdmissionDisk a b c = R.solve-∀ a b c
+
+-- Directional maximal-radius polynomial, with the separate premise
+-- m²=1+d². This identity retains the premise as an explicit residual.
+reverseRadiusScaled : (m d : ℚ) →
+  (1ℚ + m) * (1ℚ + m) - (1ℚ + m + 1ℚ + m) - d * d
+  ≡ m * m - 1ℚ - d * d
+reverseRadiusScaled m d = R.solve-∀ m d
