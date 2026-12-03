@@ -466,3 +466,43 @@ Controlling follow-through:
 - R3: actual coefficient-derived same-table enclosure and finite refinement still outstanding; derive aggregate error on the actual requested law, not one separate bound per output (R568 lesson).
 - E1/E2: compare independently paid full execution, not expanded histories vs a standard known matrix operation as novel advantage. NS Gram c/N remains unproved and has no resource or crypto implication.
 - R1/R2 native factor-family and normalization selection remain open. D independent primary proof hold unchanged. No fresh external search necessary for this source reuse; prior-art classical cyclic convolution, linearity and direct matrix update explicitly credited. V kernel acceptance pending. All five terminal endpoints remain open.
+
+
+## Cut 62 — recover the existing 729 geometry, not another carrier (2026-12-03)
+
+Entry #1559 5e024689163c446a5ea91b37fff5fe82cde90f68. User points out existing 729 geometry. Targeted master searches and exact source reads; PR metadata #1407 a434f396336d532aa4b6d8a9c9aa8ddf6fee9aa7, #1291 b4c83a7334e0ddb301033adcee65861a33f7fd1d, #1249 956f0240322edc496a6897007c5f16eba68535cf. No exhaustive inventory or kernel claim. Recovered exact authorities already on #1559 where checked:
+
+| Owner / blob | Paid source statement and remaining seam |
+|---|---|
+| Base369Ternary27HypervoxelFabricGeometryExact eabb5876f391abc285d042a789ab4a29fc6b82b0 | 27 interaction base x 729 two-appraisal fibre = 19683 sites, path adjacency. Not the periodic group operator. |
+| Base369AppraisalFibreHeisenbergCarrierBidiExact 7dcdefba37a4ce4435de7043de860f1970cdc2b9 (master) / Base369AppraisalHeisenbergMonomialActionBidiExact 14031dde14369eb1a2bc5d47f255ccb22c0b49d2 | literal six-trit X6 chart and phase-aware generator transport; not actual Monster recognition or an arbitrary 729-amplitude compression. |
+| R2P227729FourierObserverIncidenceExact 5708854d72c64e51434f792a946c2aa56eb47e34 (master) | 729 ordered pairs, 343 retained and 386 outside true integer cube. Sign vs mod3 and path vs periodic distinction. |
+| R2P227729PairOrbit365CanonicalSymmetryExact 70ad5f863d04d8f5ff530026c3984615d1c4ddcf (master) | simultaneous inversion gives 1+364*2, independent antipodes not sufficient. |
+| R2P227729OrbitWeighted365ConvolutionExact 869136b3f38bf2a70bb30548eb82ecf2822495c2 | 365 source products, 364 conjugated mates, 729 events, for Hermitian fields; shared stream required for actual multiplication count across all targets. |
+| R2P227729Orbit365RankSortPermutationExact 933d54bd284255bd26e68882e2ea7fba558f9e32 | actualOriginal729PermutesToExpanded365 and orbit365FullHermitianConvolutionEquals729; **the older permutation premise is already discharged at source level** by literal rank-sort equality, all 125 integer outputs, no new proof needed. Kernel still pending. |
+| R2P227729HermitianConvolutionTransportExact 78a0f6ce48b54f597b7cc7a015c987613569bd0f (master) | 13 complex antipodal values + real centre, exact all-125 integer output, not itself reduced multiplication algorithm. |
+| scripts/toe_cyclotomic_butterfly.py 81b2d0969de408d61bc8d2b5c27e5ef995aca860 / master check_toe_butterfly_atlas.py aa0fe5a65c3b042a45c18aa4b1239a561e0bfa16 | existing rank-structured C3 butterfly and phase-aware block planning; benchmark against it, don't call standard radix-3 factorization novel. Not rerun this cut. |
+| scripts/check_hyperfabric_27_729_19683_refinement.py e9c2e52af6d986b8aa584ea3f3f5f875a7e14a0b | actual P3 path-product cylinder inclusion and averaging, free Laplacian squares, flat sign-twist repair and curved plaquette obstruction. |
+
+Existing R2P2ThreeModeBinaryTernaryNSAliasingMaxCut.md (master 099f74444886d26af44c3cda944234bebd906f7d) also states C4 retained and C5 full sampled character-sum correspondence source-written; padded tensor FFT array vs character sum still separate. Do not equate sign chart, GF729, F3^6, periodic C3^6, path P3^6, 729 ordered pairs, actual Monster module. Standard orbit counting, Hermitian conjugation, tensor FFT, graph-product Laplacians and cylinder averages retain prior-art attribution; original repository source owners retained.
+
+### Concrete replay, C1/C2
+
+Replayed the exact existing cylinder script locally from connector source, git hash-object matched e9c2e52af6d986b8aa584ea3f3f5f875a7e14a0b. All 5 PASS lines: free P3^3↔P3^6 and P3^6↔P3^9 RI=id, LI=IL, RL=LR; naive sign twist defect 4/3; flat Z2 gauge-covariant repair; nontrivial holonomy no global parallel sign section.
+
+New [check_cut62_729_refinement_consumer.py](../../scripts/check_cut62_729_refinement_consumer.py), dc33100cfe58c6c7df33123185ac0ccf11e08110, blob 6fe09e94d1a0ea3df2a6b2e9c5ac52c181930677, imports existing exact G.sites, G.field, G.laplace, G.average_last and G.pullback rather than redefining geometry. Literal public linear update A=3I-L, 3 stages, compare entire declared averaged linear output field at each stage. Timeout 90s local Fraction/integer replay PASS 2349 coordinate equalities, exact measured field read counts:
+
+| Fine -> retained | Initial dense projection reads | Fine update reads (3 stages) | Retained update reads (3 stages) |
+|---|---:|---:|---:|
+| 729 -> 27 | 729 | 37179 | 729 |
+| 19683 -> 729 | 19683 | 1476225 | 37179 |
+| 19683 -> 27 | 19683 | 1476225 | 729 |
+
+Count for literal update on P3^d is 3^d + 8*d*3^(d-1) reads, because original G.laplace reads both endpoints per directed edge. This is measured program-access count, not minimum number of reads or wall time. Acquisition of a dense arbitrary input still scans whole input; structured lifted input can use supplied source chart (its equality replay visits fine sites for independent verification). Fine comparator and replay reads excluded from deployed coarse count, not free verification. No generic speedup over optimal tensor graph methods. Negative control: discarded tail t[-1] has zero averaged field yet positive full squared mass 2*3^(d-1). Linear cylinder averaging cannot replace a full Born distribution or general nonlinear dynamics. No additional abstract formal receiver or proof-body edits this cut; kernel unavailable. No CI, no edits to other branches.
+
+### Revised controlling C2 welds
+
+1. Use existing actual 729/365 source theorem as restricted operator authority rather than recreate pair reduction. For full output resource receipt, share one event stream/accumulator across targets, do not multiply the 365 count by 125 or pretend the existing per-target definition has certified caching. Account for output, scans, precision and input representation. The existing reference script r2p2_27x27_orbit365_weighted_convolution.py blob 47719296fc8bfc8787a1ee4f190b9fc3b91d3353 already implements shared accumulation; not rerun this cut.
+2. Use exact path-cylinder intertwiner for growing public linear consumer, and original phase-aware F3^6 action only on identified compatible operators; no operator identity from matching carrier size. Free graph averages can compose at arbitrary depth mathematically by product structure, but no new all-depth kernel proof or original coherent task realization claimed.
+3. For a quadratic consumer, do not discard mean-zero fibres: retain necessary norm/Gram or phase/correlation data; derive actual same-consumer transition closure before pruning. Existing C3 phase counterexample and NS R734 remain controls. General live-width and full-law costs still open.
+4. Retain R1/R2/R3/E1/E2/D/V obligations from Cut60 and Cut61. Native factor family, physical coefficient selection, actual same-table measurement, complete elementary realization and original cubic primary proof remain open. No universal quantum simulation or cryptographic recovery claim.
