@@ -59,6 +59,8 @@ function generate() {
 module ${base} where
 
 open import Agda.Builtin.Equality using (refl)
+open import Data.Vec.Base using ([]; _∷_; lookup)
+open import Data.Fin.Base using (zero; suc)
 open import Data.Rational.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:-_; _:*_; con; _:=_)
 open import DASHI.Core.Q using (zeroℚ; oneℚ)
@@ -68,17 +70,20 @@ import DASHI.Mathematics.Algebra.Ternary27RationalFirstTitsBasicLawWitnessesExac
 
 directJordanWitness : Laws.JordanIdentity
 directJordanWitness X Y =
-  Basic.firstTits27Ext
+  let
+    equations = λ ${variables.join(" ")} →
+      let
 `;
+  for(const n of nodes)content+=`        ${n.name} = (${n.a.name}) ${n.s} (${n.b.name})\n`;
+  content+=`      in ${lhs.map((x,i)=>`(${x.name} := ${rhs[i].name})`).join(" ∷ ")} ∷ []\n  in Basic.firstTits27Ext\n`;
   for(let b=0;b<3;b++){
     content+="    (Basic.qmatrix3Ext\n";
     for(let j=0;j<9;j++){
-      const i=9*b+j, needed=new Set();
-      function visit(n){if(!n.a||needed.has(n))return;visit(n.a);visit(n.b);needed.add(n)}
-      visit(lhs[i]);visit(rhs[i]);
-      content+=`      (solve 54\n        (λ ${variables.join(" ")} →\n          let\n`;
-      for(const n of needed)content+=`            ${n.name} = (${n.a.name}) ${n.s} (${n.b.name})\n`;
-      content+=`          in ${lhs[i].name} := ${rhs[i].name})\n        refl\n        ${args.join(" ")}${j===8?"))":" )"}\n`;
+      const i=9*b+j, idx="suc (".repeat(i)+"zero"+")".repeat(i);
+      content+=`      (solve 54
+        (λ ${variables.join(" ")} → lookup (equations ${variables.join(" ")}) (${idx}))
+        refl
+        ${args.join(" ")}${j===8?"))":" )"}\n`;
     }
   }
   return {content,stats,nodeCount:nodes.length};
