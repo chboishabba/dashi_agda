@@ -53,7 +53,7 @@ import DASHI.Physics.YangMills.BalabanScalarCylinderExpectationLimitExact as Sha
 import DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact as Gram
 import DASHI.Physics.YangMills.BalabanClayT5OSGramTopologyExact as OS
 
-module _
+module SelectedFinite
     {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
     (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
@@ -61,14 +61,10 @@ module _
     (beta : Nat → ℝ)
     (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
     (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
-    {sequenceLimit : Seq.RealSequenceLimitByVanishingError}
-    (limitLaws : RealLimit.CanonicalRealLimitLaws sequenceLimit)
-    (quotient :
-      Quotient.RealQuotientConvergenceAuthority
-        (RealLimit.Converges sequenceLimit))
-    (division :
-      Division.RealDivisionAlgebra
-        (RealLimit.canonicalCylinderAlgebra limitLaws) quotient)
+    (algebra : SharedCylinder.ScalarCylinderLimitAlgebra ℝ)
+    (quotient : Quotient.RealQuotientConvergenceAuthority
+      (SharedCylinder.Converges algebra))
+    (division : Division.RealDivisionAlgebra algebra quotient)
   where
 
   coreExponential : CoreExp.StrictPositiveRealExponential
@@ -126,25 +122,8 @@ module _
               (Quotient.divide quotient) strict n)
       }
 
-  -- Existing finite-cylinder normalized laws apply at any ONE n by
-  -- making an irrelevant constant family at that fixed link carrier.
-  -- The actual source across n is STILL the varying nativeMeasure.
-  fixedCutoffFiniteLaws :
-    ActualNativeFiniteIntegration →
-    (n : Nat) →
-    Limit.FinitePhysicalNormalizedFamily
-      (Native.ActualLinks theory traceData exponential beta
-        oneLink bilateral (Quotient.divide quotient) n)
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
-  fixedCutoffFiniteLaws source n = record
-    { finiteMeasure = λ _ → nativeMeasure n
-    ; integrationLaws = λ _ → integrals source n
-    ; partitionNonzero = λ _ → nonzero source n
-    }
-
-  -- Notice: finiteExpectation (fixedCutoffFiniteLaws source n) zero
-  -- is definitionally the true original Wilson normalized expectation
-  -- at cutoff n, because the quotient/divide are the same function.
+  -- The finite laws use the actual varying-cutoff measure directly.
+  -- No constant-family total limit or continuum quotient theorem is used.
   nativeExpectationZero :
     (source : ActualNativeFiniteIntegration) →
     ∀ n →
@@ -153,7 +132,8 @@ module _
         bilateral (Quotient.divide quotient))
     ≡ 0ℝ
   nativeExpectationZero source n =
-    Limit.finiteExpectationZero (fixedCutoffFiniteLaws source n) zero
+    Limit.singlePhysicalFiniteExpectationZero division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
 
   nativeExpectationOne :
     (source : ActualNativeFiniteIntegration) →
@@ -163,7 +143,8 @@ module _
         bilateral (Quotient.divide quotient))
     ≡ 1ℝ
   nativeExpectationOne source n =
-    Limit.finiteExpectationOne (fixedCutoffFiniteLaws source n) zero
+    Limit.singlePhysicalFiniteExpectationOne division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
 
   nativeExpectationAdd :
     (source : ActualNativeFiniteIntegration) →
@@ -173,8 +154,9 @@ module _
         bilateral (Quotient.divide quotient) left right)
     ≡ nativeExpectation n left +ℝ nativeExpectation n right
   nativeExpectationAdd source n left right =
-    Limit.finiteExpectationAdd (fixedCutoffFiniteLaws source n)
-      zero (λ links → left n links) (λ links → right n links)
+    Limit.singlePhysicalFiniteExpectationAdd division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
+      (λ links → left n links) (λ links → right n links)
 
   nativeExpectationScale :
     (source : ActualNativeFiniteIntegration) →
@@ -184,8 +166,9 @@ module _
         bilateral (Quotient.divide quotient) scalar cylinder)
     ≡ scalar *ℝ nativeExpectation n cylinder
   nativeExpectationScale source n scalar cylinder =
-    Limit.finiteExpectationScale (fixedCutoffFiniteLaws source n)
-      zero scalar (λ links → cylinder n links)
+    Limit.singlePhysicalFiniteExpectationScale division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
+      scalar (λ links → cylinder n links)
 
   nativeExpectationPositive :
     (source : ActualNativeFiniteIntegration) →
@@ -193,8 +176,9 @@ module _
     (∀ links → 0ℝ ≤ℝ cylinder n links) →
     0ℝ ≤ℝ nativeExpectation n cylinder
   nativeExpectationPositive source n cylinder positive =
-    Limit.finiteExpectationPositive (fixedCutoffFiniteLaws source n)
-      zero (λ links → cylinder n links) positive
+    Limit.singlePhysicalFiniteExpectationPositive division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
+      (λ links → cylinder n links) positive
 
   ----------------------------------------------------------------------
   -- ONE ORIGINAL SOURCE: finite integration laws plus the genuinely
@@ -803,10 +787,12 @@ module _
         bilateral (Quotient.divide quotient) n)
   originalSUNFixedCutoffA2Expectation finite arithmetic n =
     let
-      family = fixedCutoffFiniteLaws finite n
-      E = Limit.finiteExpectation family zero
-      addLaw = Limit.finiteExpectationAdd family zero
-      scaleLaw = Limit.finiteExpectationScale family zero
+      measure = nativeMeasure n
+      integration = integrals finite n
+      partitionNZ = nonzero finite n
+      E = Limit.singlePhysicalFiniteExpectation quotient measure
+      addLaw = Limit.singlePhysicalFiniteExpectationAdd division measure integration partitionNZ
+      scaleLaw = Limit.singlePhysicalFiniteExpectationScale division measure integration partitionNZ
       extLaw =
         OriginalWilson.originalWilsonExpectationExtensional
           theory traceData exponential beta oneLink bilateral
@@ -814,13 +800,13 @@ module _
     in record
       { E = E
       ; EZero =
-          Limit.finiteExpectationZero family zero
+          Limit.singlePhysicalFiniteExpectationZero division measure integration partitionNZ
       ; EOne =
-          Limit.finiteExpectationOne family zero
+          Limit.singlePhysicalFiniteExpectationOne division measure integration partitionNZ
       ; EAdd = addLaw
       ; EScale = scaleLaw
       ; EPositive =
-          Limit.finiteExpectationPositive family zero
+          Limit.singlePhysicalFiniteExpectationPositive division measure integration partitionNZ
       ; EExt = extLaw
       ; ECenteredProduct =
           A2.ContinuousWilsonArithmetic.centeredProductExpectation
@@ -968,8 +954,7 @@ module _
 
   ------------------------------------------------------------------------
   -- Native E1 source into the existing shared continuum consumers.
-  -- No use of the total-limit compatibility path in the conclusion:
-  -- its finite integration inputs remain historical parameters only.
+  -- The selected producer itself has no legacy total-limit parameter.
   ------------------------------------------------------------------------
 
   nativeSelectedSharedCylinderData :
@@ -1036,3 +1021,45 @@ module _
       observable ≡ continuumExpectation selected observable
   nativeSelectedSharedContinuumIsSelected finite selection topology selected observable =
     refl
+
+
+------------------------------------------------------------------------
+-- Compatibility entry points retain the old argument order and definition
+-- of fixedCutoffFiniteLaws, but all actual finite and selected proof bodies
+-- are shared with SelectedFinite. New physical callers should enter the
+-- named module with their genuine relational scalar/quotient algebra.
+------------------------------------------------------------------------
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    {sequenceLimit : Seq.RealSequenceLimitByVanishingError}
+    (limitLaws : RealLimit.CanonicalRealLimitLaws sequenceLimit)
+    (quotient :
+      Quotient.RealQuotientConvergenceAuthority
+        (RealLimit.Converges sequenceLimit))
+    (division :
+      Division.RealDivisionAlgebra
+        (RealLimit.canonicalCylinderAlgebra limitLaws) quotient)
+  where
+
+  open SelectedFinite theory traceData exponential beta oneLink bilateral
+    (RealLimit.canonicalCylinderAlgebra limitLaws) quotient division public
+
+  fixedCutoffFiniteLaws :
+    ActualNativeFiniteIntegration →
+    (n : Nat) →
+    Limit.FinitePhysicalNormalizedFamily
+      (Native.ActualLinks theory traceData exponential beta
+        oneLink bilateral (Quotient.divide quotient) n)
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+  fixedCutoffFiniteLaws source n = record
+    { finiteMeasure = λ _ → nativeMeasure n
+    ; integrationLaws = λ _ → integrals source n
+    ; partitionNonzero = λ _ → nonzero source n
+    }
+
