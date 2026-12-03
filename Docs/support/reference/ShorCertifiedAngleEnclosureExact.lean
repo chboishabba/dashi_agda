@@ -200,13 +200,14 @@ theorem alphaBall_sound (n k : ℕ) (hn : 0 < n) :
   have hn1 : (1:ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
   have hr : (0:ℚ) ≤ 1/(n : ℚ) := by positivity
   have hs : SqrtSound (1/(n : ℚ)) ⟨0,1⟩ := by
-    unfold SqrtSound
-    norm_num
-    constructor
-    · exact Real.sqrt_nonneg _
-    · rw [← Real.sqrt_one]
-      apply Real.sqrt_le_sqrt
-      exact (div_le_iff₀ hn').2 (by simpa using hn1)
+    change (0:ℝ) ≤ 0 ∧ (0:ℝ) ≤ Real.sqrt (((1/(n : ℚ)) : ℚ) : ℝ) ∧
+      Real.sqrt (((1/(n : ℚ)) : ℚ) : ℝ) ≤ 1
+    simp only [Rat.cast_div,Rat.cast_one,Rat.cast_natCast]
+    refine ⟨le_rfl,Real.sqrt_nonneg _,?_⟩
+    calc
+      Real.sqrt (1/(n : ℝ)) ≤ Real.sqrt 1 := Real.sqrt_le_sqrt
+        ((div_le_iff₀ hn').2 (by simpa using hn1))
+      _ = 1 := Real.sqrt_one
   have hb := sqrtBall_sound _ _ (sqrtRefine_sound _ hr _ hs k)
   simpa [alphaBall,alphaBracket] using hb
 
