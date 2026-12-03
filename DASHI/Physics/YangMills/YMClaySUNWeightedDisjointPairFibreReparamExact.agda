@@ -303,6 +303,88 @@ module _
           oneLinkAcrossProductFubini {n = n}
             (λ first tail → integrand first (head ∷ tail))))
 
+  ----------------------------------------------------------------------
+  -- Extend the SAME F18/F19 change of variables from length two to
+  -- arbitrary positive axial path length (in particular CMP98 side 13).
+  -- This is exact for arbitrary coupled integrands, including fine marks
+  -- and the original spectators. It is not an equality of the straight
+  -- holonomy with the nonlinear printed average.
+  ----------------------------------------------------------------------
+
+  tailHolonomy : ∀ {n} → Vec Link n → Link
+  tailHolonomy [] = Core.identity group
+  tailHolonomy (x ∷ xs) = multiply x (tailHolonomy xs)
+
+  axialPathFromBlockAndTail : ∀ {n} → Link → Vec Link n → Vec Link (suc n)
+  axialPathFromBlockAndTail block tail =
+    multiply block (inverse (tailHolonomy tail)) ∷ tail
+
+  axialPathReopensBlock : ∀ {n} (block : Link) (tail : Vec Link n) →
+    tailHolonomy (axialPathFromBlockAndTail block tail) ≡ block
+  axialPathReopensBlock block tail =
+    selectedBlockAfterPairReparam block (tailHolonomy tail)
+
+  originalOnePathGeneralWeightedChange :
+    ∀ {n} (integrand : Vec Link (suc n) → ℝ) →
+    Product.productIntegral source integrand
+    ≡ Product.integrateOne source
+        (λ block → Product.productIntegral source
+          (λ tail → integrand (axialPathFromBlockAndTail block tail)))
+  originalOnePathGeneralWeightedChange {n} integrand =
+    trans
+      (oneLinkAcrossProductFubini {n = n}
+        (λ first tail → integrand (first ∷ tail)))
+      (trans
+        (IntegralCongruence.productIntegralCongruent source _ _
+          (λ tail →
+            sym (Bilateral.oneRightInvariant bilateral
+              (inverse (tailHolonomy tail))
+              (λ first → integrand (first ∷ tail)))))
+        (sym (oneLinkAcrossProductFubini {n = n}
+          (λ block tail → integrand (axialPathFromBlockAndTail block tail)))))
+
+  fineAxialPathsIntegral :
+    ∀ {n count} → (Vec (Vec Link (suc n)) count → ℝ) → ℝ
+  fineAxialPathsIntegral {count = zero} integrand = integrand []
+  fineAxialPathsIntegral {count = suc count} integrand =
+    Product.productIntegral source
+      (λ path → fineAxialPathsIntegral {count = count}
+        (λ remaining → integrand (path ∷ remaining)))
+
+  reopenedAxialPathsIntegral :
+    ∀ {n count} → (Vec (Vec Link (suc n)) count → ℝ) → ℝ
+  reopenedAxialPathsIntegral {count = zero} integrand = integrand []
+  reopenedAxialPathsIntegral {count = suc count} integrand =
+    Product.integrateOne source
+      (λ block → Product.productIntegral source
+        (λ tail → reopenedAxialPathsIntegral {count = count}
+          (λ remaining →
+            integrand (axialPathFromBlockAndTail block tail ∷ remaining))))
+
+  originalAllAxialPathsWeightedChange :
+    ∀ {n count} (integrand : Vec (Vec Link (suc n)) count → ℝ) →
+    fineAxialPathsIntegral integrand ≡ reopenedAxialPathsIntegral integrand
+  originalAllAxialPathsWeightedChange {count = zero} integrand = refl
+  originalAllAxialPathsWeightedChange {count = suc count} integrand =
+    trans
+      (IntegralCongruence.productIntegralCongruent source _ _
+        (λ path → originalAllAxialPathsWeightedChange {count = count}
+          (λ remaining → integrand (path ∷ remaining))))
+      (originalOnePathGeneralWeightedChange
+        (λ path → reopenedAxialPathsIntegral {count = count}
+          (λ remaining → integrand (path ∷ remaining))))
+
+  originalAllAxialPathsWithSpectators :
+    ∀ {n count spectators}
+      (integrand : Vec (Vec Link (suc n)) count → Vec Link spectators → ℝ) →
+    fineAxialPathsIntegral
+      (λ paths → Product.productIntegral source (integrand paths))
+    ≡ reopenedAxialPathsIntegral
+      (λ paths → Product.productIntegral source (integrand paths))
+  originalAllAxialPathsWithSpectators integrand =
+    originalAllAxialPathsWeightedChange
+      (λ paths → Product.productIntegral source (integrand paths))
+
   -- The true fibre V_j at each coarse group value W_j is integrated
   -- conditionally at fixed W_j; ALL other fibre variables are retained.
   -- It is the explicit finite Haar Radon--Nikodym candidate density.
