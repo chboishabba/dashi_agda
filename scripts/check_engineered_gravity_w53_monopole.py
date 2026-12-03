@@ -51,9 +51,10 @@ def run(n,order=48,tol=1e-7):
         UB=g2*Z*(2*a*a/(3*r**4)+F*ap*ap/(3*r*r)); PB=g2*Z*(-2*a*a/(3*r**4)+F*ap*ap/(3*r*r))
         H=2*g2*a/3
         UB2=g2*Z*(4*a*a/(3*r**4)-F*ap*ap/(3*r*r))
-        return (q,v,m,nu,F,N,V,Vq,Vqq,mom,mqmom,mnmom,mr,nr,Fr,UB,PB,zz,H,UB2)
+        c2=np.array([inte(d*d),inte(2*d*dq),inte(2*d*dn),inte(d*d*p*p)])
+        return (q,v,m,nu,F,N,V,Vq,Vqq,mom,mqmom,mnmom,mr,nr,Fr,UB,PB,zz,H,UB2,c2)
     def rhs(r,Y,c,ext,source=True):
-        q,v,m,nu,F,N,V,Vq,Vqq,mom,mqmom,mnmom,mr,nr,Fr,UB,PB,zz,H,UB2=profile(r,ext)
+        q,v,m,nu,F,N,V,Vq,Vqq,mom,mqmom,mnmom,mr,nr,Fr,UB,PB,zz,H,UB2,c2=profile(r,ext)
         Q,D,M,U=Y[:4]; dF=-2*M/r
         if not source: UB=PB=H=np.zeros_like(r)
         dmom=mqmom*Q+mnmom*U+mom*(c+H/scale)
@@ -87,7 +88,21 @@ def run(n,order=48,tol=1e-7):
     # Inward acceleration monopole at original areal r=1, not shifted surface.
     acc=np.sqrt(F)*np.exp(q/np.sqrt(6))*(nr-v/np.sqrt(6))
     da=np.sqrt(F)*np.exp(q/np.sqrt(6))*(dnu-D/np.sqrt(6)+(Q/np.sqrt(6)-M/F)*(nr-v/np.sqrt(6)))
-    out=dict(n=n,order=order,tol=tol,dlogC=float(scale*sol.p[0]),dq_center=float(scale*sol.sol(0.)[0]),dq_edge=float(Q),dm_outer=float(scale*edge[7]),relative_mass=float(scale*edge[7]/info['mass_outer']),relative_inward=float((da/acc)[0]),count_error=float(count_rel),residual=float(max(sol.rms_residuals)))
+    # Matched physical Jordan radius: R_J=r exp(-q/sqrt(6)) R.
+    drj=Q/np.sqrt(6)/(1-v/np.sqrt(6))
+    def accbg(rr,ext):
+        B=profile(np.array([rr]),ext)
+        return (np.sqrt(B[4])*np.exp(B[0]/np.sqrt(6))*(B[13]-B[1]/np.sqrt(6)))[0]
+    apr=[(accbg(1+h,True)-accbg(1-h,False))/(2*h) for h in (1e-4,1e-5)]
+    assert abs(apr[0]-apr[1])<1e-5*abs(apr[1])
+    daj=da+apr[-1]*drj
+    # Quadratic Casimir of the pair: sum f_s^2, canonical phase measure.
+    # The common even correction and volume variation are from the monopole;
+    # angle-averaged square of odd Lz term = 2 r^2 p^2 / 9.
+    P0=profile(r,False); c2=P0[20]; F0=P0[4]; H0=P0[18]
+    c2delta=(c2[1]*y[0]+c2[2]*y[3]+2*c2[0]*(sol.p[0]+H0/scale)+c2[0]*y[2]/(r*F0))*scale+2*r*r*c2[3]/9
+    dc2=simpson(r*r*c2delta/np.sqrt(F0),x=r)/simpson(r*r*c2[0]/np.sqrt(F0),x=r)
+    out=dict(relative_inward_same_jordan_radius=float((daj/acc)[0]),relative_quadratic_casimir=float(dc2),n=n,order=order,tol=tol,dlogC=float(scale*sol.p[0]),dq_center=float(scale*sol.sol(0.)[0]),dq_edge=float(Q),dm_outer=float(scale*edge[7]),relative_mass=float(scale*edge[7]/info['mass_outer']),relative_inward=float((da/acc)[0]),count_error=float(count_rel),residual=float(max(sol.rms_residuals)))
     # Fixed-metric scalar l=2 inverse: not the full stationary metric block.
     def coeff2(r,ext):
         p=profile(r,ext); F,N=p[4],p[5]; weight=r*r*N/np.sqrt(F)
@@ -119,7 +134,7 @@ def run(n,order=48,tol=1e-7):
 if __name__=='__main__':
     for n in (3,4):
         a=run(n,32,1e-6); b=run(n,64,1e-8)
-        err=max(abs(a[k]-b[k])/max(abs(b[k]),1e-15) for k in ('dlogC','dq_center','dm_outer','relative_inward','q2_edge'))
+        err=max(abs(a[k]-b[k])/max(abs(b[k]),1e-15) for k in ('dlogC','dq_center','dm_outer','relative_inward','q2_edge','relative_inward_same_jordan_radius','relative_quadratic_casimir'))
         assert err<2e-3,err
         print('refinement',n,err,flush=True)
     print('PASS: matched-count monopole and fixed-metric quadrupole scalar diagnostics')
