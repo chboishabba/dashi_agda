@@ -668,4 +668,54 @@ end AffineOrientation
 #print axioms orientation_step_exact
 #print axioms orientation_suffix_zero
 
+
+
+-- Cut81: signed character reduction modulo an actually satisfied
+-- affine normal, and independent component contraction. No claim that
+-- the supplied normal components constitute an optimal partition.
+section OrientationPortfolio
+
+def binaryCharacter (u : ZMod 2) : ℚ :=
+  if u = 0 then 1 else -1
+
+theorem binary_character_add (u v : ZMod 2) :
+    binaryCharacter (u+v) = binaryCharacter u * binaryCharacter v := by
+  fin_cases u <;> fin_cases v <;> norm_num [binaryCharacter]
+
+theorem affine_character_quotient (p n b : ZMod 2) (c : ℚ)
+    (h : n=b) :
+    c * binaryCharacter p =
+      (c * binaryCharacter b) * binaryCharacter (p+n) := by
+  subst n
+  fin_cases p <;> fin_cases b <;> norm_num [binaryCharacter]
+
+-- Primal/dual local constraint indicator. Multiplying these factors
+-- gives the full dual expansion by distributivity.
+theorem binary_indicator_character (u b : ZMod 2) :
+    (if u=b then (1:ℚ) else 0) =
+      (1+binaryCharacter (u+b))/2 := by
+  fin_cases u <;> fin_cases b <;> norm_num [binaryCharacter]
+
+-- Restricting an independent pair of components splits the actual
+-- signed mass sum, not merely the cardinality of its support.
+theorem independent_orientation_product {I J : Type*} [Fintype I] [Fintype J]
+    (a : I → ℚ) (b : J → ℚ) (p : I → Prop) (q : J → Prop)
+    [DecidablePred p] [DecidablePred q] :
+    (∑ z : I × J, if p z.1 ∧ q z.2 then a z.1*b z.2 else 0) =
+      (∑ i, if p i then a i else 0) * (∑ j, if q j then b j else 0) := by
+  rw [Fintype.sum_prod_type,Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases hi : p i <;> by_cases hj : q j <;> simp [hi,hj]
+
+end OrientationPortfolio
+
+#print axioms binary_character_add
+#print axioms affine_character_quotient
+#print axioms binary_indicator_character
+#print axioms independent_orientation_product
+
 end DASHI.PathCylinderControlledCutExact
