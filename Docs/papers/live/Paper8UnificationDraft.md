@@ -6,7 +6,7 @@ Revised 3 December 2026. Live conditional manuscript; no theorem promotion.
 
 ## Abstract
 
-We present the DASHI closure grammar, Jordan–von Neumann recovery and controlled consumers with source-preserving finite and conditional examples. U-1a/U-1a-H and the terminal non-promotion boundary are unchanged. Concrete examples include graded two-slice residuals, signed Hopf/KK normal jets, original Fourier and Wilson carriers, exact arithmetic and group actions, and coded computation with infinite histories. These distinguish consumer-sufficient quotients from full reconstruction and source-written or executable receipts from universal mathematical conclusions. Existing cross-gate and terminal candidate compilers are reused; their primitive analytic, physical and empirical hypotheses remain unresolved.
+We present controlled closure, conditional quotient/inner-product recovery and source-preserving consumer reductions. Finite residual examples establish exact scope and failures of full reconstruction. Existing UCT.1–4 and UCT.6–7 compilers, selected continuum recovery and classical Jordan–von Neumann downstream theorem narrow the true analytic and quotient premises. Fixed-operator terminal spectral transport preserves selected full quadratic marginal laws in its scoped finite model; it does not prove universal simulation efficiency or P versus NP. Actual physical source, gluing, action and empirical hypotheses remain unresolved.
 
 ## Main results and proof dependencies
 
@@ -18,6 +18,14 @@ The original CM2 compiler and inverse-limit history distinguish productive infin
 
 ### Exact frontier
 Reuse actual cross-gate composition and terminal candidate. UCT.1–4, noncollapsed physical carrier, analytic continuum, same-object action and empirical admission remain distinct. No additional generic terminal or quotient infrastructure required.
+
+### Quotient law and selected consumer frontier
+
+Use the existing actual UCT compiler and four-point-to-parallelogram identity rather than reconstruct downstream consumers. On an actual real normed vector quotient satisfying ||x+y||²+||x−y||²=2||x||²+2||y||², the classical Jordan–von Neumann polarization (||x+y||²−||x−y||²)/4 yields the inner product. The original residual PDE, nullity, quotient linearity and four-point identity are the missing physical hypotheses; no arbitrary gauge quotient is assumed linear. The shared R440 selected core avoids the impossible unrestricted scalar limit, not the physical state/representation premise.
+
+[Cut64 terminal spectral transport](https://github.com/chboishabba/dashi_agda/blob/c895f0ceb6b3fdcf1430d91b1aef5e8e42b781ed/Docs/roadmaps/CryptoResourceCubicComplexityP020261202.md) gives an alternative to repeated intermediate Gram evolution for a fixed operator and fixed terminal horizon: transform all axes, power the eigenvalues, invert retained axes and contract the tail squared norm with the original weights. Reported 4,698 exact marginal equalities on selected 729/19683-state fixtures. For 19683→27 at t=64, spectral 355,575 versus direct 10,117,062 scalar multiplications; dense acquisition/arrays remain, bit complexity and peak memory not paid. This is a terminal consumer improvement, not a universal dynamic or cryptographic bound.
+
+[C/H/S terminal ledger](https://github.com/chboishabba/dashi_agda/blob/e172b7efab9e2ba70e2f6cfaed9420f5b1fd66bf/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) constructs opposite full-language witnesses for a restricted observer combining smaller verdicts, hybrid and phase probes; the coherent baseline inner product N−2·2^k wt(g) distinguishes every nonzero g from zero, so restricted collisions do not imply universal machine failure. Smaller residual circuit complexity differs from original by O(n), but smaller threshold N^(μ/2) is not original N^μ. C/H/S remain open, no additional milestone or proof of P≠NP.
 
 ## Original source theorem owners
 

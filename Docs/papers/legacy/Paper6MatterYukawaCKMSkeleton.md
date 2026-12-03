@@ -6,7 +6,7 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 ## Abstract
 
-We study explicit carrier Yukawa textures, hierarchy diagnostics, numerical mass and mixing readouts. Existing VEV-scaled down-sector eigenvalues and nonidentity numerical CKM have been calculated, but do not reproduce the target physical observations. The overall VEV rescales masses without rotating the relative eigenbasis. The central open problem is deriving source-correct two-sector operators with calibrated common normalization and independently predictive relative diagonalization and CP structure, not implementing a first eigensolve. CM/Hecke arithmetic and leading-order hierarchy relations remain diagnostic or conditional, not physical Standard Model predictions.
+We distinguish explicit finite mass and mixing operators and a two-sector Higgs-loading comparator from a physical prediction. The selected numerical CKM mismatch, target-dependent fits and real CM period phase obstruction remain negative controls. Actual left mixing eigenspaces in a common weak basis, physical kinetic normalization, complex source phase and independent calibrated mass operators are required; no further generic diagonalization algorithm is necessary.
 
 ## Main results and proof dependencies
 
@@ -17,6 +17,10 @@ For M_d=vY_d/√2, M_d M_d†=(v²/2)Y_d Y_d† and M_d†M_d=(v²/2)Y_d†Y_d. 
 
 ### Prediction discipline
 The six-quantity honesty receipt treats λ as a literature structural relation, |Vcb| with supplied A as tautological, |Vub| as leading order, γ as ungrounded D=−7, β as dependent, α as triangle identity. None is an independent physical CKM prediction. Correct the physical two-sector action and normalization, certify eigenbasis and common renormalization scheme/scale, and freeze uncertainty-bearing mass/CKM/CP predictions before empirical comparison.
+
+### Physical relative eigenbasis and source normalization
+
+For a mass operator M=UΣV†, left mixing is determined by MM†, not M†M. The existing two-sector SVD comparator uses V_CKM=U_u†U_d. A common weak-basis transformation W sends U_u,U_d to WU_u,WU_d and cancels from V_CKM; a down-only reversal is not such a transformation. Positive common scalar VEV rescaling changes singular values, not eigenvectors. With positive kinetic metrics, choose canonically normalized fields first: M_can=K_L^(-1/2) M K_R^(-1/2) in a fixed convention, then use its left SVD. Actual kinetic metrics and source chart are inputs, not fitted rotations. [two-sector comparator](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/scripts/check_string369_joint_higgs_two_sector_ckm.py) implements the numerical comparison. The original observed mismatch is retained; do not use an independently selected experimental angle as a prediction. Physical masses require source action/Higgs scale, scheme/scale and pole corrections; non-real CKM phase must come from the actual source rather than a positive real period ratio.
 
 ## Original source owners and evidence
 

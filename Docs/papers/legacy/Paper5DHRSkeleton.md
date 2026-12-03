@@ -6,12 +6,16 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 ## Abstract
 
-We organize the selected finite p2,p3,p5 sector data, finite internal DR conditions, tensor/dual wiring and conditional DHR/DR authority. These are distinct from an arbitrary-sector localized transportable endomorphism category on a physical inductive-limit net. The existing conditional reconstruction consumer requires actual Gate 1 gauge-representation semantics and an exact carrier-functor equivalence. The physical compact group, global quotient and Standard Model identification are not unconditional consequences of finite dimensions.
+We describe selected finite sector data, conditional DR reconstruction and tensor/dual consumers. The shared selected Wilson continuum path avoids an invalid total-limit authority, but does not itself produce arbitrary transportable sectors or gauge action. Actual local net, representation semantics and faithful carrier-functor equivalence, including the global gauge quotient, remain. No Standard Model equivalence is inferred from finite group labels.
 
 ## Main results and proof dependencies
 
 ### Finite theorem and conditional authority
 The selected sector fibre functor and finite internal condition are inhabited. The DR/Tannaka authority is explicitly conditional. Use original Gate1 semantics and arbitrary-sector localization/transport on the same net; establish actual tensor/conjugate/naturality laws, genuine colimit and faithful carrier-functor comparison. No physical gauge group follows from matching the selected sector dimensions; low-energy breaking and global quotient remain explicit. Do not reimplement the finite sector or generic reconstruction receiver.
+
+### Actual sector construction versus finite recognition
+
+The existing R440 selected pre-gap recovery in Paper 3 supplies conditional same-family OS/Gram transport, not an independent DHR representation. [Tensor/dual reconstruction](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) explicitly retains missing Gate1 gauge representation semantics. Once an actual physical local algebra net and vacuum representation are inhabited, establish localized transportable endomorphisms, morphisms, fusion and duals, naturality and symmetric braiding with the required finite-statistics/DR hypotheses on the same net. The classical DR reconstruction consumer then applies. The finite U(1), SU(2), SU(3) evidence does not determine a global quotient or faithful tensor equivalence. The actual representations and sector hypotheses are the remaining source, not another finite fusion table.
 
 ## Original source owners and evidence
 

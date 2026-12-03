@@ -6,7 +6,7 @@ Revised 3 December 2026. Independent working manuscript; not submitted, peer rev
 
 ## Abstract
 
-We investigate exact local CM derivative extraction from symmetric modular correspondences using diagonal and specialized univariate slices. Integer series arithmetic and signed cyclic norm filtering give a source-specific route at the discriminant −163 degree-41 self-isogeny; existing analytic pole-free Hecke rigidity and original Machin phase consumers are reused. A separate computational contribution is certified-prefix arithmetic with compact factorized endpoint receipts and independent native replay. The reported 100,000-digit receipt falls from 1,741,894 to 200,231 bytes with the same trace length. Standalone endpoint/replay measurements are not total production throughput. The original same-Bishop-real endpoint is source-written without free analytic premises; its native elaboration, exact finite decisions, authority audit, concrete GMP refinement and integrated CPU/GPU acceptance remain explicit. Classical Chudnovsky and Machin identities retain attribution; neither decimal normality nor external record performance is claimed.
+We investigate exact local CM derivative certificates via degree-41 modular diagonal and fixed slices, original signed Hecke rigidity and constructive Bishop-real transport. The concrete intended native endpoint now exports period, sameReal and universal raw/expanded cross bounds without free analytic premises; no kernel acceptance is inferred. Certified-prefix arithmetic separately reduces factorized receipt size and independent native replay costs. Actual finite decision normalization, authority audit, GMP/shader correspondence and integrated production acceptance remain. Classical Machin/Chudnovsky attribution is retained; no normality or record-speed claim.
 
 ## Main results and proof dependencies
 
@@ -21,6 +21,10 @@ Existing factorized endpoint transport preserves quotient-gap, signed residual a
 ### Exact remaining frontier
 
 Reuse the original unparameterized terminal and force its actual native finite decisions; repair specific elaboration failures rather than reopen the analytic construction. Bind concrete GMP quotient/low-bit/signed readout and literal GPU shader/readback to the existing endpoint proof; complete native producer/bundle, device and exact-head kernel acceptance. Normality, bit-complexity and external performance records are independent. No new generic replay, rigidity or phase framework needed.
+
+### Original unparameterized proof endpoint
+
+[OriginalGlobalAcceptanceExact](https://github.com/chboishabba/dashi_agda/blob/b5c35d7043b6ad689f2f89865aa841b36c1c1d4a/DASHI/Moonshine/CM163BishopHecke41OriginalGlobalAcceptanceExact.agda) constructs period : NativePeriod, sameReal : chudnovskyReal ≃ bishopMachinPi, allRaw and allExpanded, using concrete elementary cutset, actual finite unit/diagonal/slice and 43-node/symmetry decisions, global matrix rigidity and original reciprocal-ray closure. Earlier conditional CM root/signed jet/Euler relations are diagnostic cuts, not independent free premises of this terminal. The revised [acceptance register](https://github.com/chboishabba/dashi_agda/blob/b5c35d7043b6ad689f2f89865aa841b36c1c1d4a/Docs/proofs/Paper9OriginalGlobalTerminalAcceptance20261203.md) records fail-closed runner fixes and scoped guard tests; whole runner and actual Agda cone remain unexecuted. Remaining work is actual kernel normalization/elaboration, audit and backend attachment, not another analytic reduction.
 
 ## Original source owners and evidence
 

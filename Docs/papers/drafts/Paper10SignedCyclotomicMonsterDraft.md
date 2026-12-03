@@ -6,7 +6,7 @@ Revised 3 December 2026. Independent working manuscript; not submitted, peer rev
 
 ## Abstract
 
-We investigate signed polarization transport for the two nontrivial central characters of the finite Heisenberg group over F3 with six position coordinates. Native 729-state charts and cyclotomic kernels represent selected symplectic and anti-symplectic source actions. A reported original 210-class 6.Suz character comparison selects the same-phase faithful 12 plus dual symmetric-square 78 multiplicity family, with central C2 trace +66, and original class fusion selects 4D. Existing exact functor, literal Weyl frame, projected-character and signed Hom/normalizer consumers reduce original-action correspondence to literal A–C source inputs and field/cover alignment. Authentic source custody and independent raw-receipt replay are separate from conditional character proof and numerical matrix realization. No full Monster VOA or physical realization is inferred.
+We investigate exact signed polarization transport for nontrivial central characters of the six-position F3 Heisenberg group. The reported original character comparison selects a faithful 12 plus dual symmetric-square 78 Hom factor in each marked phase, with involution trace 66 and selected class fusion 4D. Exact Weyl-frame, signed linear composition and original-field descent narrow the remaining proof to authentic marked source A–C and proof-bearing linear instances. Actual raw source custody, formal kernel and optional coordinate realization remain distinct; no full Monster VOA or physical claim is inferred.
 
 ## Main results and proof dependencies
 
@@ -21,6 +21,10 @@ The expanded owner further contracts mandatory matrix search: central half-proje
 ### Exact remaining frontier
 
 Attach actual marked Conway/Weyl/normalizer actions, BW tensor/word character equality and selected norms/signs, literal Lindsey/cover and phase conventions, actual signed N-equivariant tensor/Hom instance. Raw workstation receipts were unavailable in the cited audit; obtain source custody without redundant rerun by default. Original field/cover and source-action proof and native kernel acceptance are distinct from actual coordinate output or numerical matrix realization. Full Monster VOA and physical realization remain separate.
+
+### Field descent and exact signed endpoint
+
+Under actual A–C, the two simple complex blocks have one-dimensional equivariant Hom by Schur. Generator intertwining equations are a finite homogeneous linear system over K=Q(ζ). Rank is unchanged by extension to C; hence the K-nullspace is one-dimensional, and any nonzero K-intertwiner becomes a scalar multiple of the complex isomorphism and is invertible already over K. This classical argument is recorded in [signed field descent](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/physics/Monster3BSignedFormalEndpointComposition20261125.md); native field proof and actual original character premises are still required. [signed composition](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/DASHI/Moonshine/Monster3BSignedOrdinaryWeightCompositionExact.agda) has literalInverter, additive/scalar coordinate transport, inverse roundtrips and negativeGaugeSquare, conditional on actual PhaseEndpoint and VacuumChart. Do not require a fresh exhaustive matrix search to prove abstract isomorphism. The actual-source execution wrapper and reduced 99-check control in [native source endpoint](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/physics/Monster3BActualChar0FullWeightEndpointExecution20261125.md) are not full Monster replay; recover actual marked source bytes and instantiate the existing linear records.
 
 ## Original source owners and evidence
 

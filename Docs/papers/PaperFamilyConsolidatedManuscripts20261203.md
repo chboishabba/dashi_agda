@@ -1,5 +1,7 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+[Current manuscript-body recheck](PaperFamilyManuscriptBodyRecheck20261203.md): all twelve abstracts and main-results sections now reflect actual terminal signatures and selected continuum recovery; scope and historical record retained. This is not final typesetting or kernel acceptance.
+
 [Terminal-first remaining portfolio cut](PaperFamilyTerminalFirstRemainingCut20261203.md) governs the current source-frontier classification. W53/W54 executed diagnostics and accessibility restriction, YM C8 total-limit obstruction/selected convergence repair, and Monster actual signed endpoints are explicitly separated from acceptance. No native proof promotion.
 
 ## Current Paper 9 analytic endpoint — original complete intended source, kernel pending
