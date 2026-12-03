@@ -675,3 +675,8 @@ Paper 9 PR #1546 now supplies exact finite integer two-slice checks for the orig
 ### Actual rational cubic carrier local-law source — 4 December 2026
 
 [Direct first-Tits law terminal](https://github.com/chboishabba/dashi_agda/commit/16db9a3592c22422afd4cffd64129f8632a5fad7) applies existing local-law compiler to the generated direct Jordan identity on literal M3(Q)^3. All 27 symbolic coordinate differences vanish in exact dyadic polynomial arithmetic; native kernel pending. Existing cubic, rank-one Hessian, global quotient and residue/physical normalization boundaries unchanged. No inference of physical Yukawa or CKM calibration from the algebra law.
+
+
+### Original cubic and product compatibility — 4 December 2026
+
+[Literal first-Tits stabilizer proof](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) verifies original adjoint, trace pairing and Newton identities on the same cubic used by the rank-one Hessian. Any original norm/unit-preserving linear action preserves the exact Jordan product and conversely. The actual physical CY residue, kinetic metric and complex mass matrices are not implied by this algebraic weld. 31 exact symbolic checks, not native acceptance.
