@@ -9,6 +9,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Vec using (Vec; []; _∷_)
 open import Data.Fin.Base using (Fin) renaming (zero to fzero; suc to fsuc)
 open import Data.Empty using (⊥)
+open import Relation.Binary.PropositionalEquality using (subst)
 import DASHI.Geometry.SSP369Ultrametric as U
 import DASHI.Topology.TernaryCylinderPantsGeometryExact as B
 import DASHI.Topology.TernaryPantsFrontierExact as P
@@ -140,3 +141,68 @@ indexToGrid highMid = G.posToZero
 
 noWrap : IndexStep fzero (fsuc (fsuc fzero)) → ⊥
 noWrap ()
+
+
+-- All-depth product adjacency in the existing two address orders.
+-- Local edge witnesses are exactly the finite path edges above.
+DigitStep : U.Digit369 → U.Digit369 → Set
+DigitStep a b = IndexStep (axisIndex (digitAxis a)) (axisIndex (digitAxis b))
+
+AxisStep : H.Axis3 → H.Axis3 → Set
+AxisStep a b = IndexStep (axisIndex a) (axisIndex b)
+
+data AddressStep : ∀ {n} → U.Address n → U.Address n → Set where
+  headStep : ∀ {n a b} {p : U.Address n} →
+    DigitStep a b → AddressStep (a ∷ p) (b ∷ p)
+  tailStep : ∀ {n} a {p q : U.Address n} →
+    AddressStep p q → AddressStep (a ∷ p) (a ∷ q)
+
+data RadixStep : ∀ {n} → H.TernaryAddress 1 n → H.TernaryAddress 1 n → Set where
+  lastStep : ∀ {n a b} {p : H.TernaryAddress 1 n} →
+    AxisStep a b →
+    RadixStep (H.address-refine p (oneBlock a)) (H.address-refine p (oneBlock b))
+  prefixStep : ∀ {n} a {p q : H.TernaryAddress 1 n} →
+    RadixStep p q →
+    RadixStep (H.address-refine p (oneBlock a)) (H.address-refine q (oneBlock a))
+
+prependEdge : ∀ {n a b} (p : H.TernaryAddress 1 n) →
+  AxisStep a b → RadixStep (prependAxis a p) (prependAxis b p)
+prependEdge H.address-root e = lastStep e
+prependEdge (H.address-refine p (H.block-cons c H.block-root)) e =
+  prefixStep c (prependEdge p e)
+
+prependSame : ∀ {n} a {p q : H.TernaryAddress 1 n} →
+  RadixStep p q → RadixStep (prependAxis a p) (prependAxis a q)
+prependSame a (lastStep e) = lastStep e
+prependSame a (prefixStep b e) = prefixStep b (prependSame a e)
+
+toRadixEdge : ∀ {n} {p q : U.Address n} →
+  AddressStep p q → RadixStep (toRadix p) (toRadix q)
+toRadixEdge (headStep {p = p} e) = prependEdge (toRadix p) e
+toRadixEdge (tailStep a e) = prependSame (digitAxis a) (toRadixEdge e)
+
+appendEdge : ∀ {n a b} (p : U.Address n) →
+  DigitStep a b → AddressStep (B.appendDigit p a) (B.appendDigit p b)
+appendEdge [] e = headStep e
+appendEdge (c ∷ p) e = tailStep c (appendEdge p e)
+
+appendSame : ∀ {n} {p q : U.Address n} a →
+  AddressStep p q → AddressStep (B.appendDigit p a) (B.appendDigit q a)
+appendSame a (headStep e) = headStep e
+appendSame a (tailStep b e) = tailStep b (appendSame a e)
+
+axisEdgeDigit : ∀ {a b} → AxisStep a b → DigitStep (axisDigit a) (axisDigit b)
+axisEdgeDigit {a} {b} e rewrite axisDigitBack a | axisDigitBack b = e
+
+fromRadixEdge : ∀ {n} {p q : H.TernaryAddress 1 n} →
+  RadixStep p q → AddressStep (fromRadix p) (fromRadix q)
+fromRadixEdge (lastStep {p = p} e) = appendEdge (fromRadix p) (axisEdgeDigit e)
+fromRadixEdge (prefixStep a e) = appendSame (axisDigit a) (fromRadixEdge e)
+
+-- Transport a native product-edge witness back along the actual chart.
+reflectRadixEdge : ∀ {n} {p q : U.Address n} →
+  RadixStep (toRadix p) (toRadix q) → AddressStep p q
+reflectRadixEdge {p = p} {q = q} e =
+  subst (AddressStep p) (addressRoundTrip q)
+    (subst (λ x → AddressStep x (fromRadix (toRadix q)))
+      (addressRoundTrip p) (fromRadixEdge e))
