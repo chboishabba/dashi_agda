@@ -4,8 +4,12 @@ from fractions import Fraction as Q
 from itertools import product
 from collections import defaultdict
 from random import Random
+from math import prod
 
 E=(0,1,3)
+V=((1,1,1),(1,0,-1),(1,-2,1)); W=(2,3,1)
+
+def inv(j,x): return Q(W[j]*V[j][x],6)
 def sites(k): return product(range(3),repeat=k)
 def shells(r): return (0,) if not r else tuple(s for s in range(3*r+1) if s!=3*r-1)
 def shell(p): return sum(E[j] for j in p)
@@ -108,6 +112,28 @@ class Dynamic:
             ans+=w
         return ans
 
+    def observer_inputs(self):
+        """Physical-factor/active-block inputs of existing ActiveOnline.
+        Both internal orders are sorted original axes, not opening order.
+        Unreachable padded shells have arbitrary zero entries.
+        """
+        a=sorted(self.active); p=[j for j in range(self.d) if j not in a]
+        k,r=len(a),len(p); fs=[]; blocks={}
+        order=[('a',a.index(j)) if j in a else ('p',p.index(j)) for j in range(self.d)]
+        terms=self.terms or [({j:(Q(1),Q(0),Q(0)) for j in p},{})]
+        for n,(v,u) in enumerate(terms):
+            fs.append(tuple(tuple(sum(inv(b,x)*v[j][b] for b in range(3)) for x in range(3)) for j in p))
+            for s in range(3*r+1):
+                blocks[n,s]={x:sum(u.get((s,tuple(e[a.index(j)] for j in self.active)),Q(0))*prod(inv(b,c) for b,c in zip(e,x)) for e in sites(k)) for x in sites(k)}
+        return fs,blocks,k,r,order
+
+
+def export_value(inputs,x):
+    fs,blocks,k,r,order=inputs
+    a=tuple(c for c,(tag,_) in zip(x,order) if tag=='a')
+    p=tuple(c for c,(tag,_) in zip(x,order) if tag=='p')
+    return sum(blocks[n,shell(e)][a]*prod(inv(b,c)*sum(V[b][t]*v[t] for t in range(3)) for b,c,v in zip(e,p,f)) for n,f in enumerate(fs) for e in sites(r))
+
 def dense_gate(x,js,G):
     def upd(p,y):
         q=list(p)
@@ -116,7 +142,7 @@ def dense_gate(x,js,G):
     return {p:sum(G(tuple(p[j] for j in js),y)*x[upd(p,y)] for y in sites(len(js))) for p in x}
 
 def main():
-    rng=Random(77); checks=0; close_counts=[0,0]
+    rng=Random(77); checks=0; exports=0; close_counts=[0,0]
     # Generate rank-one partial matrices, including zero rows/columns.
     for _ in range(500):
         v=[Q(rng.randrange(-2,3)) for j in range(3)]; u=[Q(rng.randrange(-2,3)) for j in range(5)]
@@ -141,7 +167,26 @@ def main():
                 D.gate([j],G); X=dense_gate(X,[j],G); check()
                 D.close(j); check()
             assert D.peak_active==1
+            # Reopen in reversed original order and test full physical export.
+            for j in reversed(range(min(d,2))): D.open(j)
+            check()
+            inputs=D.observer_inputs()
+            for p in sites(d):
+                want=sum(v*prod(inv(b,c) for b,c in zip(e,p)) for e,v in X.items())
+                assert export_value(inputs,p)==want; exports+=1
             close_counts=[a+b for a,b in zip(close_counts,D.closes)]
+    # Disjoint pair gates: bounded simultaneous opening is NOT a bound
+    # on retained factors. Each gate maps |00> to |01>+|10> on its pair.
+    growth=[]
+    for m in range(1,5):
+        D=Dynamic([[(1,0,0)]*(2*m)])
+        G=lambda a,b: Q(a in ((0,1),(1,0)) and b==(0,0))
+        for j in range(m):
+            D.open(j); D.open(j+m); D.gate([j,j+m],G); D.close(j+m); D.close(j)
+        assert D.peak_active==2
+        assert all(D.value(p)==int(all((p[j],p[j+m]) in ((0,1),(1,0)) for j in range(m))) for p in sites(2*m))
+        checks+=3**(2*m); growth.append(len(D.terms))
+    print("disjoint-pair retained factors:",growth,flush=True)
     # 63 coordinates, each opened and closed once; independent local gates
     # preserve one product term. Only sampled amplitudes, no dense grid.
     d=63; f=[(Q(1),Q(2),Q(3))]*d; D=Dynamic([f]); expected=list(f)
@@ -153,7 +198,7 @@ def main():
     for _ in range(20):
         x=tuple(rng.randrange(3) for _ in range(d)); assert D.value(x)==prod_term(expected,x); checks+=1
     assert D.peak_active==1 and D.peak_terms==1
-    print(f'PASS {checks} exact controls; small-run rank-one/split closes {close_counts}; depth63 peak active={D.peak_active}, peak terms={D.peak_terms}',flush=True)
+    print(f'PASS {checks} exact controls; {exports} physical exports; small-run rank-one/split closes {close_counts}; disjoint-pair factor growth={growth}; depth63 peak active={D.peak_active}, peak terms={D.peak_terms}',flush=True)
 
 def prod_term(f,p):
     z=Q(1)
