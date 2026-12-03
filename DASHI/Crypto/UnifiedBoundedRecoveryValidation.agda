@@ -62,3 +62,6 @@ import DASHI.Geometry.SSP369CylinderGeneratorClosureExact
 
 -- Cut78: literal rational-to-integer scale and native observation event.
 import DASHI.Geometry.SSP369CylinderIntegerScaleExact
+
+-- Cut79: original binary-in-ternary fixed-shell spectral chart.
+import DASHI.Geometry.SSP369BinarySpectralFibreExact
