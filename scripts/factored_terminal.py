@@ -65,3 +65,31 @@ def witness(A,B,F,result,target):
     I=alpha*I; x=np.linalg.solve(A,F-B@I)
     return dict(status='CONDITIONAL_CURRENT_WITNESS',current=I,state=x,
                 work=float(np.vdot(I,B.conj().T@x).real),physical_admission=False)
+
+
+def quotient_terminal(A,B,G,c,N,Q,K,rtol=1e-10):
+    """Declared exact gauge N, complementary frame Q, admissible current frame K.
+    Numerical checks do not certify either frame's exact completeness.
+    No pseudoinverse of the original singular operator or diagonal damping.
+    """
+    A,B,G,c,N,Q,K=map(lambda x:np.asarray(x,complex),(A,B,G,c,N,Q,K))
+    n=len(A); frame=np.column_stack((Q,N))
+    if frame.shape!=(n,n) or not all(np.isfinite(x).all() for x in (A,B,G,c,N,Q,K)):
+        raise ValueError('gauge frame support')
+    if np.linalg.cond(frame)>1/rtol or K.ndim!=2 or K.shape[0]!=B.shape[1] or not K.shape[1] or np.linalg.matrix_rank(K)!=K.shape[1]:
+        raise ValueError('unresolved gauge/current frame')
+    def zero(x,scale): return np.linalg.norm(x)<=rtol*max(scale,1e-300)
+    if not zero(A@N,np.linalg.norm(A)*np.linalg.norm(N)) or not zero(A.conj().T@N,np.linalg.norm(A)*np.linalg.norm(N)):
+        raise ValueError('unpaid common nullspace')
+    if not zero(N.conj().T@G,np.linalg.norm(N)*np.linalg.norm(G)) or not zero(N.conj().T@B@K,np.linalg.norm(N)*np.linalg.norm(B)*np.linalg.norm(K)):
+        raise ValueError('unpaid source/current compatibility')
+    if not zero((A+A.conj().T)/2-G@G.conj().T,np.linalg.norm(A)+np.linalg.norm(G)**2):
+        raise ValueError('unpaid full loss factor')
+    t=factored_terminal(Q.conj().T@A@Q,Q.conj().T@B@K,Q.conj().T@G,c,rtol)
+    if t['status']!='FACTORED_CONDITIONAL': return t
+    x=Q@t['state']; I=K@t['I']; F=G@c
+    residual=float(np.linalg.norm(A@x+B@I-F)/max(1.,np.linalg.norm(F),np.linalg.norm(A@x),np.linalg.norm(B@I)))
+    if residual>10*rtol: raise ValueError('unresolved original equation')
+    t.update(state=x,I=I,original_residual=residual,gauge_dimension=N.shape[1],current_frame_certified=False,
+             status='GAUGE_QUOTIENT_CONDITIONAL')
+    return t
