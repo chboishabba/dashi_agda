@@ -571,3 +571,8 @@ The [revived continuum manuscript](../drafts/Paper2SourcePreservingEinsteinIsrae
 ### Current continuum source correction (3 December 2026)
 
 The [revived Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now retains actual matter-surface exterior existence and validated finite interior tubes. Three central parameters suffice for matching instead of five; source-reported mode-3 kinetic lower bound .945468 conditional on matched background, not a global certified equilibrium. Finite DCHoTT antecedent remains distinct.
+
+
+### Selected continuum matching correction (4 December 2026)
+
+The revived Paper 2 now reports W65 strict interval contraction existence and local uniqueness of selected neutral mathematical equilibria, subject to inherited center/exterior/surface certificates, and a posteriori reduced root cubes. No independent matching search remains for these selected certified models; complete stability and physical continuum DCHoTT identification still distinct.
