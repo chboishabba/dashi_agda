@@ -28,6 +28,8 @@ open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; -ℝ_; _<ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.BalabanClayT2PeriodicBlockPolymerCarrierExact as Periodic
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
@@ -53,19 +55,208 @@ realSumMapCong [] equality = refl
 realSumMapCong (value ∷ values) equality =
   cong₂ _+ℝ_ (equality value) (realSumMapCong values equality)
 
+-- The same native finite action for any actual group and its class function.
+GroupPeriodicLinks :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier) →
+    Nat → Set
+GroupPeriodicLinks {Carrier = Carrier} groupHere n =
+  Bond.PeriodicBondField n (Carrier)
+
+GroupPeriodicGauge :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier) →
+    Nat → Set
+GroupPeriodicGauge {Carrier = Carrier} groupHere n =
+  Bond.PeriodicSiteGauge n (Carrier)
+
+periodicGroupRealization :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (n : Nat)
+    (links : GroupPeriodicLinks groupHere n)
+    (gamma : GroupPeriodicGauge groupHere n) →
+  Bond.PeriodicBondGaugeRealization n
+    (Carrier) (Density.periodicGroupLinkGroup groupHere)
+periodicGroupRealization groupHere n links gamma =
+  Covariance.literalPeriodicBondGaugeRealization
+    (Density.periodicGroupLinkGroup groupHere)
+    (Geometry.periodicStepInverseLaws n)
+    links gamma
+
+periodicGroupGaugeTransform :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (n : Nat) →
+  GroupPeriodicLinks groupHere n →
+  GroupPeriodicGauge groupHere n →
+  GroupPeriodicLinks groupHere n
+periodicGroupGaugeTransform groupHere n links gamma =
+  Bond.transformedBond (periodicGroupRealization groupHere n links gamma)
+
+periodicGroupPositivePlaquette :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (n : Nat)
+    (links : GroupPeriodicLinks groupHere n) →
+  Plaquette.PeriodicPlaquette n → Carrier
+periodicGroupPositivePlaquette groupHere n links p =
+  Bond.plaquetteHolonomyFromBonds
+    (periodicGroupRealization groupHere n links (λ _ → Core.identity groupHere))
+    p
+
+periodicGroupPositivePlaquetteGaugeTrace :
+  ∀ {Carrier Scalar : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → Scalar)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (n : Nat)
+    (links : GroupPeriodicLinks groupHere n)
+    (gamma : GroupPeriodicGauge groupHere n)
+    (p : Plaquette.PeriodicPlaquette n) →
+  value
+    (periodicGroupPositivePlaquette groupHere n
+      (periodicGroupGaugeTransform groupHere n links gamma) p)
+  ≡ value
+      (periodicGroupPositivePlaquette groupHere n links p)
+periodicGroupPositivePlaquetteGaugeTrace
+    groupHere value classValue n links gamma p =
+  trans
+    (cong (value)
+      (Bond.plaquetteGaugeCancellation
+        (Geometry.periodicPlaquetteClosure n)
+        (periodicGroupRealization groupHere n links gamma) p))
+    (Gauge.conjugationInvariant classValue
+      (gamma (Torus.first p))
+      (periodicGroupPositivePlaquette groupHere n links p))
+
+periodicGroupSixDeficit :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (n : Nat) →
+  GroupPeriodicLinks groupHere n → ℝ
+periodicGroupSixDeficit groupHere value classValue n links =
+  realSumMap
+    (Torus.elements (Torus.periodicTorus4Finite (suc n)))
+    (λ site →
+      realSumMap (Plaquette.ownedPeriodicPlaquettes site)
+        (λ p → 1ℝ -ℝ
+          value
+            (periodicGroupPositivePlaquette groupHere n links p)))
+
+periodicGroupSixDeficitGaugeInvariant :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (n : Nat)
+    (links : GroupPeriodicLinks groupHere n)
+    (gamma : GroupPeriodicGauge groupHere n) →
+  periodicGroupSixDeficit groupHere value classValue n
+    (periodicGroupGaugeTransform groupHere n links gamma)
+  ≡ periodicGroupSixDeficit groupHere value classValue n links
+periodicGroupSixDeficitGaugeInvariant groupHere value classValue n links gamma =
+  realSumMapCong
+    (Torus.elements (Torus.periodicTorus4Finite (suc n)))
+    (λ site →
+      realSumMapCong (Plaquette.ownedPeriodicPlaquettes site)
+        (λ p → cong (λ x → 1ℝ -ℝ x)
+          (periodicGroupPositivePlaquetteGaugeTrace
+            groupHere value classValue n links gamma p)))
+
+periodicGroupWilsonAction :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (n : Nat) (beta : ℝ) →
+  GroupPeriodicLinks groupHere n → ℝ
+periodicGroupWilsonAction groupHere value classValue n beta links =
+  beta *ℝ periodicGroupSixDeficit groupHere value classValue n links
+
+periodicGroupWilsonActionGaugeInvariant :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (n : Nat) (beta : ℝ)
+    (links : GroupPeriodicLinks groupHere n)
+    (gamma : GroupPeriodicGauge groupHere n) →
+  periodicGroupWilsonAction groupHere value classValue n beta
+    (periodicGroupGaugeTransform groupHere n links gamma)
+  ≡ periodicGroupWilsonAction groupHere value classValue n beta links
+periodicGroupWilsonActionGaugeInvariant groupHere value classValue n beta links gamma =
+  cong (beta *ℝ_)
+    (periodicGroupSixDeficitGaugeInvariant groupHere value classValue n links gamma)
+
+periodicGroupGibbsDensity :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (n : Nat) (beta : ℝ) →
+  GroupPeriodicLinks groupHere n → ℝ
+periodicGroupGibbsDensity groupHere value classValue exponential n beta links =
+  Exp.expReal exponential
+    (-ℝ periodicGroupWilsonAction groupHere value classValue n beta links)
+
+periodicGroupGibbsDensityGaugeInvariant :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (n : Nat) (beta : ℝ)
+    (links : GroupPeriodicLinks groupHere n)
+    (gamma : GroupPeriodicGauge groupHere n) →
+  periodicGroupGibbsDensity groupHere value classValue exponential n beta
+    (periodicGroupGaugeTransform groupHere n links gamma)
+  ≡ periodicGroupGibbsDensity groupHere value classValue exponential n beta links
+periodicGroupGibbsDensityGaugeInvariant
+    groupHere value classValue exponential n beta links gamma =
+  cong (λ action → Exp.expReal exponential (-ℝ action))
+    (periodicGroupWilsonActionGaugeInvariant
+      groupHere value classValue n beta links gamma)
+
+-- Selected physical n-dependent finite measure constructor. The Haar
+-- integral remains an explicit *per-n physical input*, not counting
+-- rational points or assuming arbitrary selected measures are Haar.
+periodicGroupFiniteGibbsMeasure :
+  ∀ {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (n : Nat) (beta : ℝ)
+    (productHaar : (GroupPeriodicLinks groupHere n → ℝ) → ℝ)
+    (divide : ℝ → ℝ → ℝ) →
+  Physical.PhysicalFiniteYMMeasure (GroupPeriodicLinks groupHere n) ℝ
+periodicGroupFiniteGibbsMeasure groupHere value classValue exponential n beta productHaar divide =
+  Physical.physicalFiniteMeasure
+    (periodicGroupGibbsDensity groupHere value classValue exponential n beta)
+    productHaar
+    _*ℝ_
+    divide
+    (productHaar (periodicGroupGibbsDensity groupHere value classValue exponential n beta))
+
 SUNPeriodicLinks :
   ∀ {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex) →
     Nat → Set
 SUNPeriodicLinks theory n =
-  Bond.PeriodicBondField n (SUN.SUNMatrixElement theory)
+  GroupPeriodicLinks (SUN.sunMatrixGroup theory) n
+
 
 SUNPeriodicGauge :
   ∀ {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex) →
     Nat → Set
 SUNPeriodicGauge theory n =
-  Bond.PeriodicSiteGauge n (SUN.SUNMatrixElement theory)
+  GroupPeriodicGauge (SUN.sunMatrixGroup theory) n
+
 
 periodicSUNRealization :
   ∀ {Matrix Complex : Set} {N : Nat}
@@ -76,10 +267,8 @@ periodicSUNRealization :
   Bond.PeriodicBondGaugeRealization n
     (SUN.SUNMatrixElement theory) (Density.periodicSUNLinkGroup theory)
 periodicSUNRealization theory n links gamma =
-  Covariance.literalPeriodicBondGaugeRealization
-    (Density.periodicSUNLinkGroup theory)
-    (Geometry.periodicStepInverseLaws n)
-    links gamma
+  periodicGroupRealization (SUN.sunMatrixGroup theory) n links gamma
+
 
 periodicSUNGaugeTransform :
   ∀ {Matrix Complex : Set} {N : Nat}
@@ -89,7 +278,8 @@ periodicSUNGaugeTransform :
   SUNPeriodicGauge theory n →
   SUNPeriodicLinks theory n
 periodicSUNGaugeTransform theory n links gamma =
-  Bond.transformedBond (periodicSUNRealization theory n links gamma)
+  periodicGroupGaugeTransform (SUN.sunMatrixGroup theory) n links gamma
+
 
 periodicSUNPositivePlaquette :
   ∀ {Matrix Complex : Set} {N : Nat}
@@ -98,9 +288,8 @@ periodicSUNPositivePlaquette :
     (links : SUNPeriodicLinks theory n) →
   Plaquette.PeriodicPlaquette n → SUN.SUNMatrixElement theory
 periodicSUNPositivePlaquette theory n links p =
-  Bond.plaquetteHolonomyFromBonds
-    (periodicSUNRealization theory n links (λ _ → SUN.sunIdentity theory))
-    p
+  periodicGroupPositivePlaquette (SUN.sunMatrixGroup theory) n links p
+
 
 periodicSUNPositivePlaquetteGaugeTrace :
   ∀ {Matrix Complex Scalar : Set} {N : Nat}
@@ -115,16 +304,9 @@ periodicSUNPositivePlaquetteGaugeTrace :
       (periodicSUNGaugeTransform theory n links gamma) p)
   ≡ Trace.matrixWilsonValue traceData
       (periodicSUNPositivePlaquette theory n links p)
-periodicSUNPositivePlaquetteGaugeTrace
-    theory traceData n links gamma p =
-  trans
-    (cong (Trace.matrixWilsonValue traceData)
-      (Bond.plaquetteGaugeCancellation
-        (Geometry.periodicPlaquetteClosure n)
-        (periodicSUNRealization theory n links gamma) p))
-    (Trace.sunTraceConjugationInvariant traceData
-      (gamma (Torus.first p))
-      (periodicSUNPositivePlaquette theory n links p))
+periodicSUNPositivePlaquetteGaugeTrace theory traceData n links gamma p =
+  periodicGroupPositivePlaquetteGaugeTrace (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData) n links gamma p
+
 
 -- Original canonical all-site enumeration; changing n changes the
 -- ACTUAL physical lattice and #links, not just beta at side four.
@@ -140,13 +322,8 @@ periodicSUNSixDeficit :
     (n : Nat) →
   SUNPeriodicLinks theory n → ℝ
 periodicSUNSixDeficit theory traceData n links =
-  realSumMap
-    (Torus.elements (Torus.periodicTorus4Finite (suc n)))
-    (λ site →
-      realSumMap (Plaquette.ownedPeriodicPlaquettes site)
-        (λ p → 1ℝ -ℝ
-          Trace.matrixWilsonValue traceData
-            (periodicSUNPositivePlaquette theory n links p)))
+  periodicGroupSixDeficit (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData) n links
+
 
 periodicSUNSixDeficitGaugeInvariant :
   ∀ {Matrix Complex : Set} {N : Nat}
@@ -159,13 +336,8 @@ periodicSUNSixDeficitGaugeInvariant :
     (periodicSUNGaugeTransform theory n links gamma)
   ≡ periodicSUNSixDeficit theory traceData n links
 periodicSUNSixDeficitGaugeInvariant theory traceData n links gamma =
-  realSumMapCong
-    (Torus.elements (Torus.periodicTorus4Finite (suc n)))
-    (λ site →
-      realSumMapCong (Plaquette.ownedPeriodicPlaquettes site)
-        (λ p → cong (λ value → 1ℝ -ℝ value)
-          (periodicSUNPositivePlaquetteGaugeTrace
-            theory traceData n links gamma p)))
+  periodicGroupSixDeficitGaugeInvariant (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData) n links gamma
+
 
 periodicSUNWilsonAction :
   ∀ {Matrix Complex : Set} {N : Nat}
@@ -174,7 +346,8 @@ periodicSUNWilsonAction :
     (n : Nat) (beta : ℝ) →
   SUNPeriodicLinks theory n → ℝ
 periodicSUNWilsonAction theory traceData n beta links =
-  beta *ℝ periodicSUNSixDeficit theory traceData n links
+  periodicGroupWilsonAction (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData) n beta links
+
 
 periodicSUNWilsonActionGaugeInvariant :
   ∀ {Matrix Complex : Set} {N : Nat}
@@ -187,8 +360,8 @@ periodicSUNWilsonActionGaugeInvariant :
     (periodicSUNGaugeTransform theory n links gamma)
   ≡ periodicSUNWilsonAction theory traceData n beta links
 periodicSUNWilsonActionGaugeInvariant theory traceData n beta links gamma =
-  cong (beta *ℝ_)
-    (periodicSUNSixDeficitGaugeInvariant theory traceData n links gamma)
+  periodicGroupWilsonActionGaugeInvariant (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData) n beta links gamma
+
 
 periodicSUNGibbsDensity :
   ∀ {Matrix Complex : Set} {N : Nat}
@@ -198,8 +371,8 @@ periodicSUNGibbsDensity :
     (n : Nat) (beta : ℝ) →
   SUNPeriodicLinks theory n → ℝ
 periodicSUNGibbsDensity theory traceData exponential n beta links =
-  Exp.expReal exponential
-    (-ℝ periodicSUNWilsonAction theory traceData n beta links)
+  periodicGroupGibbsDensity (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData) exponential n beta links
+
 
 periodicSUNGibbsDensityGaugeInvariant :
   ∀ {Matrix Complex : Set} {N : Nat}
@@ -212,11 +385,9 @@ periodicSUNGibbsDensityGaugeInvariant :
   periodicSUNGibbsDensity theory traceData exponential n beta
     (periodicSUNGaugeTransform theory n links gamma)
   ≡ periodicSUNGibbsDensity theory traceData exponential n beta links
-periodicSUNGibbsDensityGaugeInvariant
-    theory traceData exponential n beta links gamma =
-  cong (λ action → Exp.expReal exponential (-ℝ action))
-    (periodicSUNWilsonActionGaugeInvariant
-      theory traceData n beta links gamma)
+periodicSUNGibbsDensityGaugeInvariant theory traceData exponential n beta links gamma =
+  periodicGroupGibbsDensityGaugeInvariant (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData) exponential n beta links gamma
+
 
 -- Selected physical n-dependent finite measure constructor. The Haar
 -- integral remains an explicit *per-n physical input*, not counting
@@ -231,12 +402,9 @@ periodicSUNFiniteGibbsMeasure :
     (divide : ℝ → ℝ → ℝ) →
   Physical.PhysicalFiniteYMMeasure (SUNPeriodicLinks theory n) ℝ
 periodicSUNFiniteGibbsMeasure theory traceData exponential n beta productHaar divide =
-  Physical.physicalFiniteMeasure
-    (periodicSUNGibbsDensity theory traceData exponential n beta)
-    productHaar
-    _*ℝ_
-    divide
-    (productHaar (periodicSUNGibbsDensity theory traceData exponential n beta))
+  periodicGroupFiniteGibbsMeasure (SUN.sunMatrixGroup theory) (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData) exponential n beta productHaar divide
+
+
 
 
 ------------------------------------------------------------------------
