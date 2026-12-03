@@ -27,12 +27,12 @@ module Power (ps : Poly) where
 
   powerR : C.Reduced → Nat → C.Reduced
   powerR z zero = C.oneR
-  powerR z (suc n) = C.mulR (powerR z n) z
+  powerR z (suc n) = C.mulR z (powerR z n)
 
   powerExact : ∀ z n →
     A.power (C.coefficients z) n ≡ just (C.coefficients (powerR z n))
   powerExact z zero = C.reduceExact A.oneP
-  powerExact z (suc n) rewrite powerExact z n = C.mulExact (powerR z n) z
+  powerExact z (suc n) rewrite powerExact z n = C.mulExact z (powerR z n)
 
   rootExact : A.root ≡ just (C.coefficients C.rootR)
   rootExact = C.reduceExact (1ℚ ∷ 0ℚ ∷ [])
