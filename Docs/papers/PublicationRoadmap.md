@@ -1,5 +1,7 @@
 # DASHI Publication Roadmap
 
+[Restored and growing source audit](PaperFamilyRestoredAndGrowingSourceAudit20261203.md) governs the latest statement-first recheck: actual gravity orbit/kinetic acceptance, restored Wilson transports, cyclic action, DHR authority, parity-projected Higgs donor, source-specific factor transport and original Monster source custody. No new kernel or physical promotion.
+
 The [statement-first proof frontier](PaperFamilyStatementFirstFourTargets20261203.md) supersedes iteration-number-based task descriptions. Historical module/round identifiers remain provenance only; the migration is structurally reconciled and its acceptance partial. Paper0 native source, actual marked expectation, original NS late-entry interval, and marked Monster acquisition govern the current cut.
 
 [Current manuscript-body recheck](PaperFamilyManuscriptBodyRecheck20261203.md): all twelve abstracts and main-results sections now reflect actual terminal signatures and selected continuum recovery; scope and historical record retained. This is not final typesetting or kernel acceptance.
