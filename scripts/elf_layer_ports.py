@@ -7,9 +7,12 @@ from scipy.linalg import solve_banded
 from numpy.polynomial.legendre import leggauss
 from solar_earth_p0_elf_profile import R
 
-def layer(table,kind,f,l,step,low=60000.,high=98000.):
+def layer(table,kind,f,l,step,low=60000.,high=98000.,spherical=False):
+    # Spherical coordinates u=r E_t and v=r H_t, angular harmonics
+    # orthonormal in solid angle; modal power Re(u* v) has SI watts.
+    # Planar default retains the original per-area field coordinates.
     j={'median':1,'day':2,'night':3}[kind];n=int(round((high-low)/step));dz=(high-low)/n;z=low+(np.arange(n)+.5)*dz
-    sigma=10**np.interp(z/1000,table[:,0],table[:,j]);omega=2*np.pi*f;k=np.sqrt(l*(l+1))/R
+    sigma=10**np.interp(z/1000,table[:,0],table[:,j]);omega=2*np.pi*f;k=np.sqrt(l*(l+1))/(R+z if spherical else R)
     Y=sigma+1j*omega*eps;A=1j*omega*mu+k*k/Y;gamma=np.sqrt(A*Y);u=gamma*dz;yc=gamma/A
     a=yc/np.tanh(u);b=-yc/np.sinh(u)
     L=a[0];C=b[0];D=a[0]
