@@ -71,7 +71,7 @@ def tube(X,endpoint):
     raise ValueError('tube inclusion failed')
 def matvec(G,v,Cref,j):return [sum(g.d[i]*v[i] for i in range(4))+g.d[4]*Cref*int(j==2) for g in G]
 def intersect(a,c):return I.raw(max(a.lo,c.lo),min(a.hi,c.hi))
-def run(n,steps=400,h=Q('.001'),sens=True,observe=None,require_match=True):
+def run(n,steps=400,h=Q('.001'),sens=True,observe=None,require_match=True,resume=None,checkpoint=None):
     # p=(q0/.001,nu0/.0001,C/Cref), centered on W61 estimates.
     p=[Q('3.8497239452603713'),Q('-1.7729745200398075'),Q(1)] if n==3 else [Q('3.8497615020981932'),Q('-1.7669443206591193'),Q(1)]
     Cref=Q('24.82456765') if n==3 else Q('24.53569581')
@@ -86,7 +86,11 @@ def run(n,steps=400,h=Q('.001'),sens=True,observe=None,require_match=True):
     assert Q("-.00019")<= (P[1]*scales[1]).bounds()[0] and (P[1]*scales[1]).bounds()[1]<=Q("-.00016")
     assert Q(24)<=C.bounds()[0] and C.bounds()[1]<=Q(26)
     Xc=[I(p[0]),I(p[1]),I(0),I(0)]; gc=source(I(0),Xc,I(Cref),w,ec); Xc[2:]=[gc[2].x,gc[3].x]
-    for i in range(steps):
+    start=0
+    if resume is not None:
+        start,X,Xc,V,minF,minA,maxT,maxV,minNu,H,a2,be=resume
+        assert 0<=start<=steps
+    for i in range(start,steps):
         a=Q(i,steps); c=Q(i+1,steps); r=I(a,c); dt=(c*c-a*a)/2; lam=(a/c)**3
         def advance(X,C):
             def endpoint(Y):return combine(X,[g.x for g in source(r,Y,C,w,ec)],dt,lam)
@@ -99,27 +103,34 @@ def run(n,steps=400,h=Q('.001'),sens=True,observe=None,require_match=True):
                 E=[intersect(x,y+ww*d) for x,y,ww,d in zip(E,R,[w1,w1,w2,w2],dg)]
             return Y,E,G
         Y,E,G=advance(X,C)
-        if observe is not None:observe(i,a,c,Y,C,w,ec)
         q,nu,u,zf=[v*s for v,s in zip(Y,scales)]; F=1-2*r*r*u; N=b.ex(nu); A=N*b.sqrt(F); W=N/b.sqrt(F)
         m,_=b.mass(q,w); t=b.pos((ec/(N*m))**2-1); Pmax=m*b.sqrt(t)
         minF=min(minF,F.bounds()[0]); minA=min(minA,A.bounds()[0]); maxT=max(maxT,t.bounds()[1]); maxV=max(maxV,(G[0].x*scales[0]).bounds()[1]); minNu=min(minNu,(G[1].x*scales[1]).bounds()[0])
         A0=4*b.pi*C*(m*m*Pmax**3/3+Pmax**5/5)
         A1=4*b.pi*C*(m*m*Pmax**3/3+Pmax**5/3+Pmax**7/(35*m*m)); A2=b.matter(q,nu,C,w,ec)[0]/4
         H+=(c**3-a**3)/3*(W**2*b.sqrt(F)*A0); a2+=(c-a)*I.raw(0,H.hi)*(A1/(F*b.sqrt(F))); be+=(c-a)*I.raw(0,H.hi)*(A2/(F**2*W))
+        sensitivity_tubes=[]
         if sens:
             for j in range(3):
                 old=V[j]
                 T,E0=tube(old,lambda v:combine(old,matvec(G,v,Cref,j),dt,lam))
+                sensitivity_tubes.append(T)
                 gv=matvec(G,T,Cref,j); wgt=[dt,dt,1-lam,1-lam]; keep=[Q(1),Q(1),lam,lam]
                 diff=[I(0,dt)*gv[i] if i<2 else I(0,1-lam)*(gv[i]-old[i]) for i in range(4)]
                 # Evaluate the signed affine map on the initial sensitivity box
                 # before adding the whole-cell variation remainder.
                 E1=[sum((I(int(i==k)*keep[i])+wgt[i]*G[i].d[k])*old[k] for k in range(4))+wgt[i]*(G[i].d[4]*Cref*int(j==2)+sum(G[i].d[k]*diff[k] for k in range(4))) for i in range(4)]
                 V[j]=[intersect(v,e) for v,e in zip(E0,E1)]
-        _,Xc,_=advance(Xc,I(Cref))
+        Yc,Xc,_=advance(Xc,I(Cref))
         if sens:
             E=[intersect(e,xc+sum(v[k]*I(-h,h) for v in V)) for k,(e,xc) in enumerate(zip(E,Xc))]
         X=E
+        if observe is not None:
+            # Mean-value enclosure at EVERY radius in this cell, not just its endpoint.
+            tight=[intersect(y,yc+sum(T[k]*I(-h,h) for T in sensitivity_tubes)) for k,(y,yc) in enumerate(zip(Y,Yc))] if sens else Y
+            observe(i,a,c,tight,C,w,ec)
+        if checkpoint is not None:
+            checkpoint((i+1,X,Xc,V,minF,minA,maxT,maxV,minNu,H,a2,be))
         if (i+1)%100==0:print('progress',n,i+1,'of',steps,'q',X[0],flush=True)
     q,nu,u,z=[x*s for x,s in zip(X,scales)]; A=b.ex(nu)*b.sqrt(1-2*u); d=z/A
     R=[X[0]-1,X[1],d/scales[3]-I('-1.198873478480','-1.198856221592')]
