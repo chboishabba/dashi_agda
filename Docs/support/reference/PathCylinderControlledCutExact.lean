@@ -1,5 +1,6 @@
 import PathCylinderFactorTerminalExact
 import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.Data.ZMod.Basic
 
 /-! Explicit separated sums across a path-product cut. These are
 upper bounds on ordinary matrix rank of a flattening, not an
@@ -609,5 +610,62 @@ end BinarySpectralFibre
 #print axioms binary_gram_free
 #print axioms binary_cross_reappears
 #print axioms replace_nonzero_factor
+
+
+
+-- Cut80: actual binary syndrome receiver for the signed two-copy
+-- physical Gram, adapting PNP's target-conditioned boundary. Here
+-- addition is in F2, NOT the F3 syndrome or the path eigenvalue.
+section AffineOrientation
+abbrev OrientationSyndrome (n : ℕ) := Fin n → ZMod 2
+
+def orientationColumn {n : ℕ} (u v : OrientationSyndrome n)
+    (b c : Bool) : OrientationSyndrome n :=
+  (if b then u else 0) + (if c then v else 0)
+
+def orientationStep {n : ℕ} (u v : OrientationSyndrome n)
+    (K : Bool → Bool → ℚ) (F : OrientationSyndrome n → ℚ)
+    (t : OrientationSyndrome n) : ℚ :=
+  ∑ b : Bool, ∑ c : Bool, K b c * F (t - orientationColumn u v b c)
+
+-- One recurrence step is the exact signed sum over original logical
+-- choices and suffix completions, including zero/negative local Gram.
+theorem orientation_step_exact {n : ℕ} {I : Type*} [Fintype I]
+    (u v : OrientationSyndrome n) (K : Bool → Bool → ℚ)
+    (σ : I → OrientationSyndrome n) (w : I → ℚ)
+    (t : OrientationSyndrome n) :
+    orientationStep u v K (fun s => ∑ z, if σ z = s then w z else 0) t =
+      ∑ b : Bool, ∑ c : Bool, ∑ z,
+        if σ z + orientationColumn u v b c = t then K b c * w z else 0 := by
+  classical
+  unfold orientationStep
+  apply Finset.sum_congr rfl
+  intro b _
+  apply Finset.sum_congr rfl
+  intro c _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro z _
+  by_cases h : σ z = t - orientationColumn u v b c
+  · have he := eq_sub_iff_add_eq.mp h
+    simp [h,he]
+  · have hn : ¬ σ z + orientationColumn u v b c = t :=
+      fun he => h (eq_sub_iff_add_eq.mpr he)
+    simp [h,hn]
+
+-- The suffix range is an acquisition certificate, not a sign or
+-- probability threshold. If the residual is outside it, every
+-- suffix summand is literally absent.
+theorem orientation_suffix_zero {n : ℕ} {I : Type*} [Fintype I]
+    (σ : I → OrientationSyndrome n) (w : I → ℚ)
+    (t : OrientationSyndrome n) (h : ∀ z, σ z ≠ t) :
+    (∑ z, if σ z = t then w z else 0) = 0 := by
+  classical
+  simp [h]
+
+end AffineOrientation
+
+#print axioms orientation_step_exact
+#print axioms orientation_suffix_zero
 
 end DASHI.PathCylinderControlledCutExact
