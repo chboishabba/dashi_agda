@@ -122,6 +122,40 @@ def coherent_point(n,M,H,B,width=256):
 
 
 
+def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B):
+    """Find an affine-chart prefix with gain >= score/(2*(n+1)).
+    Only positive energy prunes; signed correlation is never a support test.
+    Returns one actual correction, or None for this chart and threshold.
+    """
+    if score<=0:return None
+    threshold=Fraction(score,2*(n+1))
+    pivots={a.bit_length()-1 for a,b in C}
+    free=[i for i in range(n) if i not in pivots]
+    stack=[(C,score,0)]
+    while stack:
+        P,g,k=stack.pop()
+        B.pay('ternary_cylinder_visit')
+        if g<threshold:continue
+        norm=-mass(n,Q,P,B)
+        assert norm>0
+        corr=-energy(psi,P)
+        coefficient=Fraction(corr,norm)
+        gain=corr*coefficient
+        assert 0<=gain<=g
+        if gain>=threshold:return P,coefficient,gain
+        if k==len(free):raise AssertionError('singleton gain must equal energy')
+        A=canon(P+((1<<free[k],0),))
+        D=canon(P+((1<<free[k],1),))
+        assert A is not None and D is not None
+        left=-energy(square,A);right=g-left
+        assert left>=0 and right>=0
+        # Demand only children whose exact energy can pay for admission.
+        children=sorted(((A,left,k+1),(D,right,k+1)),key=lambda p:p[1])
+        for child in children:
+            if child[1]>=threshold:stack.append(child)
+    return None
+
+
 def ternary_pair_point(n,F,B,width=256,neutral_free=False):
     """Paid original violation-domain correction, witness or UNKNOWN.
     All masks preserve satisfying amplitudes. With neutral_free, zero-weight
@@ -152,7 +186,7 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
             C=canon(A+P)
             if C is not None:z+=w*mass(n,Q,C,B)
         return z
-    steps=(1 if neutral_free else 2)*len(cover)*(n+len(F).bit_length()+1)
+    steps=(n+1 if neutral_free else 2)*len(cover)*(n+len(F).bit_length()+1)
     for stage in range(steps+1):
         B.pay('ternary_stage')
         square=product(psi,psi,B,max(1,len(psi)**2))
@@ -191,19 +225,29 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
             g=corr*a
             if g>gain and (C in psi or len(psi)<width):
                 chosen=C;coefficient=a;gain=g
-        if chosen is not None and 2*gain>=score:
+        if chosen is not None and (2*gain>=score or
+                (neutral_free and 2*(n+1)*gain>=score)):
             add(psi,chosen,-coefficient)
             B.pay('ternary_sparse_correction')
-        else:
-            # Exact pair projector, only if its actual retained support fits.
-            # Intermediate workspace is at most twice the current width.
-            out=dict(psi)
-            for A,w in psi.items():
-                B.pay('ternary_pair_project')
-                add(out,canon(best+A),-w)
-            if len(out)>width:return None
-            psi=out
-            B.pay('ternary_exact_project')
+            continue
+        if neutral_free and len(psi)<width:
+            # Existing term probes may be blind to a small energetic fibre.
+            # Search only cylinders with enough exact energy to pay the
+            # weaker inverse-polynomial gain. No prebuilt cylinder inventory.
+            q=demanded_cylinder_correction(n,best,score,energy,psi,square,Q,B)
+            if q is not None:
+                C,a,g=q
+                add(psi,C,-a)
+                B.pay('ternary_cylinder_correction')
+                continue
+        # Exact projector only within the actual retained width.
+        out=dict(psi)
+        for A,w in psi.items():
+            B.pay('ternary_pair_project')
+            add(out,canon(best+A),-w)
+        if len(out)>width:return None
+        psi=out
+        B.pay('ternary_exact_project')
     return None
 
 
@@ -345,6 +389,32 @@ def main():
     assert q is not None and q[0]==(1<<32)-1 and B.stats['ternary_component_admission']==1
     # Contradictory unit clauses: neutral != witness.
     assert ternary_pair_point(1,(((1,0),),((1,1),)),Budget(100000),256,neutral_free=True) is None
+    # §20 spike: current term probes are exponentially weak; demanded
+    # cylinders recover the omitted singleton without dense enumeration.
+    for d in (8,16,32,64):
+        C=();Q={():-1};psi={():Fraction(1)}
+        for j in range(d):
+            A=canon(tuple((1<<i,0) for i in range(j))+((1<<j,1),))
+            add(psi,A,-1)
+        B=Budget(10000000);square=product(psi,psi,B,len(psi)**2)
+        def energy(field,P):
+            return sum(w*mass(d,Q,canon(A+P),B) for A,w in field.items()
+                       if canon(A+P) is not None)
+        score=-energy(square,C);assert score==1
+        q=demanded_cylinder_correction(d,C,score,energy,psi,square,Q,B)
+        assert q is not None and q[2]>=Fraction(1,2*(d+1))
+        A,a,g=q;add(psi,A,-a)
+        assert -energy(product(psi,psi,B,len(psi)**2),C)==score-g
+        assert B.stats['ternary_cylinder_visit']<=2*(d+1)**2
+    # Opposite signed amplitudes have zero first moment, nonzero energy.
+    Q={():-1};psi={():1,((1,1),):-2};B=Budget(10000)
+    square=product(psi,psi,B,4)
+    def energy(field,P):
+        return sum(w*mass(1,Q,canon(A+P),B) for A,w in field.items()
+                   if canon(A+P) is not None)
+    assert energy(psi,())==0 and energy(square,())==-2
+    q=demanded_cylinder_correction(1,(),2,energy,psi,square,Q,B)
+    assert q is not None and q[2]==1
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
