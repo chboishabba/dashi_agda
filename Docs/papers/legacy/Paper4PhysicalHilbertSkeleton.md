@@ -1,17 +1,25 @@
 # Paper 4: Physical Hilbert Space Construction Route
 
-## Correction-first source-body re-audit — 3 December 2026
+Author: Johl Brown
+
+Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+
+## Abstract
+
+We describe finite depth embeddings, finite quotient Hilbert staging and concrete one-point Stone, continuity and generator witnesses, with existing GNS and operator-graph consumers. The source-defined Stone bundle assumes its group, continuity and symmetry laws; modular GNS packaging is not an independently proved physical universal property. The physical frontier is parametric multiplication/positive-state descent and a noncollapsed filtered-colimit carrier, followed by original physical traversal and self-adjoint-domain attachment. Finite g-TPS or same-energy graph correspondence alone does not produce the physical completion.
+
+## Main results and proof dependencies
+
+### Existing finite construction and its actual extension
+The one-point finite Stone carrier has a concrete generator and strong-continuity witness, but not evidence of a noncollapsed physical infinite-depth quotient. The actual pre-C* multiplication and positive-state/null-ideal laws, compatible local-algebra colimit and quotient inner product must be supplied on the physical carrier. Only then can the original traversal and real-time topology, unitary group and self-adjoint operator domain be attached to the same physical H. Euclidean transfer and real-time unitary are distinct. Do not equate the source record's total-carrier symmetry field with the unbounded-operator Stone theorem.
+
+## Original source owners and evidence
 
 Actual [StrongContinuity.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Quantum/StrongContinuity.agda) and [SelfAdjointGenerator.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Quantum/SelfAdjointGenerator.agda) construct concrete one-point witnesses; do not recreate them. In [Stone.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Quantum/Stone.agda), Stone-theorem projects the supplied StoneBundle and StoneSelfAdjoint is symmetry on the total carrier; it is not independently an unbounded-operator Stone existence theorem. canonicalGate5StoneGNSFiniteTraceCauchySchwarzBlockerReceipt names missingParametricPreCStarMultiplicationLaw as the finite-trace residual and targetGlobalNoncollapsedPhysicalPhaseSpace as first Stone blocker. [GNSUniversalProperty.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Quantum/GNSUniversalProperty.agda) packages abstract modular receipts, not a universal-property proof. [GNSCarrierQuotientReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/GNSCarrierQuotientReceipt.agda) names missingFilteredColimitLocalAlgebraInhabitant and keeps GNS Hilbert false despite finite local algebra closure. The actual cut is parametric algebra/positive-state quotient descent, actual filtered colimit and physical noncollapsed carrier; only then traversal/continuity/self-adjoint-domain/same-H. [TOEPrimitiveMaxCutExact.agda](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/DASHI/Unified/TOEPrimitiveMaxCutExact.agda) retains physical Hilbert/g-TPS/Hamiltonian attachment open. Do not equate finite one-point proof or finite g-TPS metric with physical Stone construction.
 
-This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
+## Technical derivations and historical source record
 
-## Current proof-state reconciliation — 3 December 2026
-
-The actual depth embeddings and finite quotient/Stone/GNS target remain the positive content. [#1492](https://github.com/chboishabba/dashi_agda/pull/1492) derives original selected physical-energy eigenmode forward/backward transport from the existing same-operator graph/intertwining and linear scale, conditional on the original selected source. [same-H physical completion cut](https://github.com/chboishabba/dashi_agda/blob/e75082fadd95ee32096e8d79eaa5d19770ddd18e/Docs/roadmaps/YMClayABSameHPhysicalCompletionCut20261202.md) identifies the selected real spectrum with the same H2 OS Hamiltonian only under literal R281 source, faithful spectrum interpretation and positive gap. These are genuine donor reductions, not physical Hilbert inhabitants. Require an actual noncollapsed positive quotient, completed physical carrier, physical strongly continuous unitary group on a common dense domain, Stone generator, GNS and same-object OS/Wick correspondence. A finite transfer gap or a rational Gram construction cannot pay those by itself. [cross-Clay proof ledger, through Section 21k](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) records the current source and native acceptance boundary.
-
-Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
-
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper4PhysicalHilbertSkeleton.md) (blob `cb46bc7142d19f2d671bed969717ccb8f46fdef9`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
 
 Date: `2026-05-29`
 Status: substantive non-promoting draft; fail-closed at infinite-dimensional and
@@ -27,6 +35,11 @@ space, an accepted infinite-depth Hilbert completion, a physical strongly
 continuous traversal group, a self-adjoint physical colimit generator, a GNS
 Hilbert-space construction, or a Born-rule theorem.  Those promotion boundaries
 are fixed false in the cited receipt modules.
+
+
+## Current proof-state note — 28 November 2026
+
+This historical support draft retains its own finite Hilbert/Stone/GNS scope. TOE #1217 AX supplies a selected normalized Matrix2C pointer real self-pair on the original cyclic Gram carrier, including zero; the stronger ABL admissibility does not follow from half-normalization. NS finite physical energy and YM conditional Path13 inverse bounds are additional source-specific controlled consumers, not physical colimit, Stone or same-H_OS realizations. The physical infinite-depth completion, noncollapsed quotient, strong continuity and GNS remain open. See the [current paper-family ledger](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md).
 
 ## 1. Scope And Claim
 
@@ -422,3 +435,4 @@ invertible physical traversal unitary group, physical strong continuity,
 traversal-derived Stone bundle, self-adjoint physical colimit generator,
 GNS Hilbert-space construction, cross-gate Hamiltonian identification, and
 Born-rule/measurement adapter.
+

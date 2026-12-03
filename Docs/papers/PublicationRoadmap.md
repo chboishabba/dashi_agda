@@ -1,5 +1,10 @@
 # DASHI Publication Roadmap
 
+## Current consolidated manuscripts — 3 December 2026
+
+[Consolidated manuscript register](PaperFamilyConsolidatedManuscripts20261203.md) controls the current publication text. Full revised live Papers 1/3/8 and independent Papers 2/9/10 are now present in this branch, alongside corrected support Papers 0/4–7. Earlier audits remain historical. W51 sampled tower admission supersedes blanket W50 failure wording; Paper 10 direct original-field proof separates literal source attachment from optional matrix realization. No theorem promotion, CI, render or submission changes.
+
+
 ## Controlling correction-first source audit (3 December 2026, second pass)
 
 [PaperFamilyCorrectionFirstSourceAudit20261203.md](PaperFamilyCorrectionFirstSourceAudit20261203.md) supersedes earlier generic missing labels. Reuse existing actual source owners, distinguish conditional compiler from physical inhabitant, and retain failed diagnostics and competing routes. New source heads #1557 `c817573f9c99`, #1547 `58708aad02d2`, #1548 `78848c7d1c61`. No promotion or new execution.
@@ -46,109 +51,13 @@ The remaining old paper lanes are not deleted. They are source material,
 support examples, or later satellites unless a future router explicitly
 promotes them.
 
-## Priority 1: Paper 3, Yang-Mills
+## Priority 1: Paper 3 — original Wilson source
 
-Live manuscript:
+Read [the consolidated live manuscript](live/Paper3YangMillsClayDraft.md). Reuse published RG/marked/OS compilers. Pay the actual original four-mark T/active history, normalized classical trajectory and adjoint marginal, common-regulator exceptional source and contraction, physical A/B and same-H continuum, nontriviality and compact-simple scope. Route S and F1/F3/F4 are distinct sufficient alternatives; do not demand both. Native acceptance and publication governance remain separate.
 
-- `Docs/papers/live/Paper3YangMillsClayDraft.md`
+## Priority 2: Paper 1 — original A/B carrier
 
-Formal support:
-
-- `DASHI/Papers/YangMills/TheoremInterface.agda`
-- `Docs/papers/generated/core_papers_theorem_var_manifest.md`
-- `Docs/support/live/SupportCompendium.md`
-
-Reason for first priority:
-
-- the narrative is the cleanest reviewer path: finite self-adjointness,
-  domination, spectral margin, continuum transfer, no spectral pollution,
-  reflection positivity, OS/Wightman reconstruction, and mass-gap assembly;
-- the central scrutiny point is well localized: continuum transfer strong
-  enough to preserve the vacuum-orthogonal gap;
-- the current paper already has conservative authority-backed, non-promoting
-  status language.
-
-Required update before submission:
-
-- make the finite lattice gap versus continuum physical mass gap distinction
-  explicit in the introduction and in the transfer section;
-- move the Mosco / norm-resolvent / no-spectral-pollution interface into a
-  theorem-level statement with exact hypotheses;
-- convert the `H3a` Balaban authority socket into an explicit intake chain:
-  block-spin RG, Balaban 1988 Lemma 3 / cluster-expansion activity bound,
-  polymer summability, Casimir suppression on the vacuum-orthogonal sector,
-  trace-norm transfer, and Seiler compatibility;
-- keep Option B, the DASHI-native polymer-bound rederivation, separated as a
-  companion-paper target rather than as a hidden premise of the current draft;
-- cite the generated theorem-variable manifest as a formal supplement, not as a
-  substitute for the prose proof;
-- keep the abstract, status box, formal-support appendix, and claim-boundary
-  table aligned on candidate preprint language;
-- keep terminal Clay promotion false until external governance changes.
-
-Submission target state:
-
-```text
-independently readable mathematical physics preprint with a formal supplement.
-```
-
-## Priority 2: Paper 1, Navier-Stokes (historical route; current endpoint reconciliation controls)
-
-Live manuscript:
-
-- `Docs/papers/live/Paper1NavierStokesClayDraft.md`
-
-Formal support:
-
-- `DASHI/Papers/NavierStokes/TheoremInterface.agda`
-- `DASHI/Papers/NavierStokes/TheoremInterfaceValidation.agda`
-- `Docs/papers/generated/core_papers_theorem_var_manifest.md`
-- `Docs/support/reference/NSAnalyticState.md`
-- `Docs/support/reference/AgdaValidationTargets.md`
-
-Reason for second priority:
-
-- it is mathematically highest-stakes and likely to receive the harshest
-  review;
-- it must be self-contained as a PDE paper and must not depend on the reader
-  accepting the unification architecture first;
-- its primary burden is now sharply localized: P3 must pay the same-output
-  between-partner residual on the literal compressed physical carrier, and the
-  modern direct route still requires the cutoff-uniform R568
-  `CommutatorOnlySpacetimeBudget568` producer;
-- the downstream R572/R503 compiler chain is already constructed and should be
-  presented as compiler infrastructure, not as evidence that R568 is solved.
-
-Required update before submission:
-
-- keep the main theorem conditional on R568 until a genuine source-written
-  producer closes it;
-- present `C_direct` / the integrated direct companion as constructed rather
-  than as a missing object;
-- expose the exact modern causal spine:
-  `R104/R406 -> C_direct -> R568 -> R572 -> R503 -> critical barrier`;
-- present the same-output Gram residual through R207/R209/R211 and state P3 as
-  the local physical anti-alignment/separation producer frontier;
-- retain R214 as a negative control showing constant shell width/localization
-  alone does not pay same-output covariance;
-- preserve the June `A1-A9` ESS/Abel-defect route and the Round62 Com/Schur
-  route as dated historical/alternative strategies, with explicit statements
-  of what they proved, what remained open, and why they were superseded as the
-  primary Paper-1 route;
-- keep `MathematicalStatus`, `StatementStatus`, and `CertificationStatus`
-  separate, including the distinction between validation-root existence,
-  workflow targeting, and an observed commit-specific Agda success receipt;
-- update the generated theorem-variable manifest only after the canonical
-  theorem interface stabilizes;
-- keep the formal status box conservative: conditional reduction manuscript,
-  not Clay resolution.
-
-Submission target state:
-
-```text
-independently readable PDE preprint with exact same-object dependencies,
-explicit open producer fields, historical provenance, and a formal supplement.
-```
+Read [the consolidated live manuscript](live/Paper1NavierStokesClayDraft.md). Universal W2 and four-helicity reserve are refuted; do not schedule their unrestricted proof. Existing literal-row/ED/Q4+E and continuum/BKM compilers are reusable. Pay actual uniform critical-time budget or other valid continuation, same-source pressure and finite trajectory, compactness/PDE and independent Lane A. C/D pinned admission is separate. Do not require every alternative route.
 
 ## Priority 3: Paper 8, Closure Grammar
 
@@ -394,3 +303,6 @@ established algorithms, and conduct external mathematics and novelty
 review. Initial computational paper can use local SymPy/integer certificates;
 native Bishop/Agda kernel supplement is optional for that paper but required
 for any formal-verification claim. Paper 8 may cite Paper 9 after stabilization.
+
+
+The previous detailed Priority 1/2 roadmap is retained at [the pinned source](https://github.com/chboishabba/dashi_agda/blob/29a8e68ce6f6a7c015e02a685e76d1e090221042/Docs/papers/PublicationRoadmap.md).

@@ -1,20 +1,31 @@
 # Paper 5 Draft: Finite Prime-Lane DHR Reconstruction
 
-## Correction-first source-body re-audit — 3 December 2026
+Author: Johl Brown
 
-Actual [ConditionalGDHRSMPromotionReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/ConditionalGDHRSMPromotionReceipt.agda) inhabits finiteInternalConditionSatisfied and conditionalOnDRAuthority. [DHRTensorDualGroupReconstruction.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) has concrete localization/fusion/dual/hexagon target wiring, but canonicalGate6DHRConcreteLocalFusionDualHexagonReceipt sets semantic action/tensor/conjugate/naturality/hexagon laws false and first blocker blockedByMissingGate1GaugeRepresentationSemantics. [ExactSMMatchToken.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/ExactSMMatchToken.agda) packages finite U1/SU2/SU3 and names first carrier-functor equivalence; [DHRThermodynamicLimit.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRThermodynamicLimit.agda) records diagram/colimit target without inhabited infinite-volume theorem. So do not rederive selected finite sectors, generic DR theorem or their existing conditional compiler; instantiate actual Gate1 representation semantics and arbitrary-sector transport, genuine colimit and faithful carrier-functor comparison before any compact group/SM match. Global gauge quotient and low-energy breaking remain independent.
-
-This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
-
-## Current proof-state reconciliation — 3 December 2026
-
-The finite p2/p3/p5 category and conditional DR authority are unchanged; no arbitrary-sector DHR category or physical compact group identification was located in the targeted reconciliation. [#1217](https://github.com/chboishabba/dashi_agda/pull/1217) contains selected interacting C3 Hamiltonian and group-level U(1)→SU(2) donors; neither the finite selected action nor [expanded Paper 10 owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md)'s character recognition is an arbitrary localized transportable sector theorem. Require original local net/OS reconstruction, arbitrary sectors with tensor/star/conjugate/subobject laws, faithful fibre functor, compact automorphism group and actual kernel/image/quotient comparison to the Standard Model group including global quotient. Preserve conditionalOnDRAuthority and original Doplicher–Haag–Roberts/Doplicher–Roberts attribution. Do not infer gauge-group equality from matching selected dimensions.
-
-Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
-
+Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
 
 ## Abstract
 
+We organize the selected finite p2,p3,p5 sector data, finite internal DR conditions, tensor/dual wiring and conditional DHR/DR authority. These are distinct from an arbitrary-sector localized transportable endomorphism category on a physical inductive-limit net. The existing conditional reconstruction consumer requires actual Gate 1 gauge-representation semantics and an exact carrier-functor equivalence. The physical compact group, global quotient and Standard Model identification are not unconditional consequences of finite dimensions.
+
+## Main results and proof dependencies
+
+### Finite theorem and conditional authority
+The selected sector fibre functor and finite internal condition are inhabited. The DR/Tannaka authority is explicitly conditional. Use original Gate1 semantics and arbitrary-sector localization/transport on the same net; establish actual tensor/conjugate/naturality laws, genuine colimit and faithful carrier-functor comparison. No physical gauge group follows from matching the selected sector dimensions; low-energy breaking and global quotient remain explicit. Do not reimplement the finite sector or generic reconstruction receiver.
+
+## Original source owners and evidence
+
+Actual [ConditionalGDHRSMPromotionReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/ConditionalGDHRSMPromotionReceipt.agda) inhabits finiteInternalConditionSatisfied and conditionalOnDRAuthority. [DHRTensorDualGroupReconstruction.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) has concrete localization/fusion/dual/hexagon target wiring, but canonicalGate6DHRConcreteLocalFusionDualHexagonReceipt sets semantic action/tensor/conjugate/naturality/hexagon laws false and first blocker blockedByMissingGate1GaugeRepresentationSemantics. [ExactSMMatchToken.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/ExactSMMatchToken.agda) packages finite U1/SU2/SU3 and names first carrier-functor equivalence; [DHRThermodynamicLimit.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRThermodynamicLimit.agda) records diagram/colimit target without inhabited infinite-volume theorem. So do not rederive selected finite sectors, generic DR theorem or their existing conditional compiler; instantiate actual Gate1 representation semantics and arbitrary-sector transport, genuine colimit and faithful carrier-functor comparison before any compact group/SM match. Global gauge quotient and low-energy breaking remain independent.
+
+## Technical derivations and historical source record
+
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper5DHRSkeleton.md) (blob `aa723a162a3e59c7b7f815ea99896d65edece060`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
+
+## Current proof-state note — 28 November 2026
+
+Historical support manuscript. The current endpoint and TOE/CM/Monster advances do not inhabit arbitrary localized transportable endomorphisms or a complete symmetric tensor category. Preserve the selected finite sectors and conditional authority, with full DHR/DR reconstruction, exact compact group realization and Standard Model identification open. See the [current paper-family ledger](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md); no new DHR theorem or promotion in this cut.
+
+## Earlier abstract (source provenance)
 This paper records the finite prime-lane part of the DASHI DHR/DR
 reconstruction story.  The verified object is not the full category of
 localized transportable DHR endomorphisms.  It is the finite carrier-level
@@ -526,3 +537,4 @@ reconstruction should pass the following checks:
   authority boundary;
 - if it states Theorem 5.1, it includes the false full-promotion flags or an
   equivalent non-promotion paragraph nearby.
+

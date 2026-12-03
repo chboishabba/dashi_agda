@@ -1,24 +1,34 @@
 # Paper 0 Submission Draft: Shared Margin Grammar
 
-## Correction-first source-body re-audit — 3 December 2026
+Author: Johl Brown
+
+Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+
+## Abstract
+
+We state a common strict-margin implication for scale-resolved dynamics and distinguish its elementary ordered-scalar proof from a typed consumer interface. If R'≤P−A, P≤θA, θ<1 and A>0, then R'≤−(1−θ)A<0. The repository packages NS, Yang–Mills and Gate 3 instantiations. The generic Agda MarginFunctional supplies the implication as a field rather than proving it on an ordered field; formal receipt acceptance does not establish the scalar theorem or its concrete physical premises. Original-carrier negative controls and finite-to-continuum boundaries govern the remaining work.
+
+## Main results and proof dependencies
+
+### Ordered-scalar theorem
+For real scalars, subtract A from P≤θA and combine with R'≤P−A. Since 1−θ>0 and A>0, (1−θ)A>0. The signed margin A−P=A(1−P/A), hence for positive A, P/A<1 if and only if A−P>0. This is an ordinary mathematical derivation; the existing generic record encodes the implication as a supplied field and does not formalize this ordered-field derivation.
+
+### Actual domain instantiations
+The NS tail, YM polymer and Gate 3 projection estimates must be established on their original physical domains. A common ratio notation cannot transport positivity through an infinite-depth or continuum limit. Preserve the unrestricted NS W2 and finite-transfer-versus-continuum YM negative controls. Only explicit ordered-scalar proof and actual domain-specific source estimates are substantive further obligations.
+
+## Original source owners and evidence
 
 Actual [StrictMarginImpliesAbsorptionReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/StrictMarginImpliesAbsorptionReceipt.agda) (d56cf1da) defines MarginFunctional with arbitrary domain-specific propositions and requires strictMarginImpliesAbsorption and ratioSignedEquiv as fields; the latter is typed only forward. Its canonical receipt records formula strings and proposition tags. The ordinary ordered-real inequality is elementary and may be proved directly in prose, but do not describe this receipt as a generic formal ordered-field proof or BIDI equivalence. [Paper0SharedMarginGrammarConsolidationReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Paper0SharedMarginGrammarConsolidationReceipt.agda) already composes NS, YM and Gate3 instantiations; no new grammar is needed. Pay each actual inequality and use the existing carrier consumers, or prove the scalar implication on an explicit ordered scalar carrier if claiming formal arithmetic certification.
 
-This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
+## Technical derivations and historical source record
 
-## Current proof-state reconciliation — 3 December 2026
-
-The strict-margin algebra remains a useful common theorem schema; the physical absorber and source ratios are not supplied by the schema. The periodic NS unrestricted W2 payment and universal four-helicity reserve have counterexamples on their original carriers; YM finite transfer positivity does not establish a physical continuum gap. Use [cross-Clay proof ledger, through Section 21k](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) and [same-H physical completion cut](https://github.com/chboishabba/dashi_agda/blob/e75082fadd95ee32096e8d79eaa5d19770ddd18e/Docs/roadmaps/YMClayABSameHPhysicalCompletionCut20261202.md) as updated non-promoting instances. Keep signed cancellation, zero modes, actual source, scale/time and domain explicit. Do not interpret the historical checked grammar as an accepted proof of its physical premises. Next: give a valid actual-source uniform margin or a different continuation argument for each consumer, not a generic ratio fit.
-
-Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
-
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper0SubmissionDraft.md) (blob `bf46d8902ec10ace89f44c8847da8816998343e9`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
 
 ## Working Title
 
 Fail-Closed Margin Grammar for Scale-Resolved Physical Closure
 
-## Abstract
-
+## Earlier abstract (source provenance)
 We present a small typed grammar for conditional absorption arguments across
 scale-resolved physical systems.  The grammar separates residual, production,
 absorption, ratio, and signed margin data, and proves the domain-independent
@@ -201,3 +211,4 @@ clayPromoted         = false
 
 These fields are checked by
 `Paper0SharedMarginGrammarConsolidationReceipt`.
+

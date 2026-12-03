@@ -1,5 +1,10 @@
 # Correction-first paper endpoint audit — 3 December 2026 (second pass)
 
+## Current consolidated manuscripts — 3 December 2026
+
+[Consolidated manuscript register](PaperFamilyConsolidatedManuscripts20261203.md) controls the current publication text. Full revised live Papers 1/3/8 and independent Papers 2/9/10 are now present in this branch, alongside corrected support Papers 0/4–7. Earlier audits remain historical. W51 sampled tower admission supersedes blanket W50 failure wording; Paper 10 direct original-field proof separates literal source attachment from optional matrix realization. No theorem promotion, CI, render or submission changes.
+
+
 Master `57e509d29202b85cbea10964911bd100fa818d81`; publication PR #1567 prior head `c68c2a4ca4092ab78f263a92fa3e0916f3b77c1c`. Inspected actual source bodies, latest changed-path deltas #1557, #1547, #1548 and targeted branch-specific owners. Search results alone are not evidence of nonexistence. No new local run, no CI, no kernel acceptance. Source-defined Boolean/receipt fields are not proof of their physical propositions. Prior local execution counts are attributed to their pinned owners.
 
 ## Corrected primitive leaves and reuse order

@@ -1,24 +1,37 @@
 # Paper 6 Matter, Yukawa, CKM, and Penguin Draft
 
-## Correction-first source-body re-audit — 3 December 2026
+Author: Johl Brown
+
+Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+
+## Abstract
+
+We study explicit carrier Yukawa textures, hierarchy diagnostics, numerical mass and mixing readouts. Existing VEV-scaled down-sector eigenvalues and nonidentity numerical CKM have been calculated, but do not reproduce the target physical observations. The overall VEV rescales masses without rotating the relative eigenbasis. The central open problem is deriving source-correct two-sector operators with calibrated common normalization and independently predictive relative diagonalization and CP structure, not implementing a first eigensolve. CM/Hecke arithmetic and leading-order hierarchy relations remain diagnostic or conditional, not physical Standard Model predictions.
+
+## Main results and proof dependencies
+
+### Existing diagnostic calculation and its failure
+The explicit down-type matrix and externally VEV-scaled PSD mass calculation already exist. Recorded masses are 0.0134, 7.148 and 59.687 GeV. The same numerical diagnostic reports |Vus|=0.0897650, |Vub|=0.7557621, |Vcb|=0.6548045 and |Vtb|=0.00739823. These do not match the intended physical targets.
+
+For M_d=vY_d/√2, M_d†M_d=(v²/2)Y_d†Y_d. Positive scalar v does not change eigenvectors. Correct source-derived up/down operators and common weak-basis transport are required to compute U_u†U_d. The earlier identity carrier and failed nonidentity numerical diagnostic are distinct; preserve both. No fit of the global scale can repair the relative eigenbasis.
+
+### Prediction discipline
+The six-quantity honesty receipt treats λ as a literature structural relation, |Vcb| with supplied A as tautological, |Vub| as leading order, γ as ungrounded D=−7, β as dependent, α as triangle identity. None is an independent physical CKM prediction. Correct the physical two-sector action and normalization, certify eigenbasis and common renormalization scheme/scale, and freeze uncertainty-bearing mass/CKM/CP predictions before empirical comparison.
+
+## Original source owners and evidence
 
 **Correction to the earlier absence language:** [YukawaMatrixFullReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/YukawaMatrixFullReceipt.agda) inhabits explicit down-type carrier matrix including diagnostic y13. [PhysicalMassMatrixReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/PhysicalMassMatrixReceipt.agda) (4df4753e) records computed VEV-scaled eigenvalues [0.0134, 7.148, 59.687] GeV using external PDG VEV, PSD construction, and false mass match. [CKMFromPhysicalMassMatrix.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/CKMFromPhysicalMassMatrix.agda) (master) records a nonidentity numerical CKM diagnostic: |Vus|=.0897650, |Vub|=.7557621, |Vcb|=.6548045, |Vtb|=.00739823; far from the target. Overall VEV scaling cannot fix eigenvectors. The identity CKM carrier is a separate earlier symbolic model; numerical diagonalization and a nonidentity diagnostic are NOT absent. [CKMFullHonestyReceipt.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/CKMFullHonestyReceipt.agda) demotes Vcb to PDG-input tautology, gamma to ungrounded D=-7, beta to inherited uncertainty, alpha to dependent identity; lambda is literature structural connection and Vub leading-order estimate. [StandardModelHiggsYukawaParameterFrontier.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Promotion/StandardModelHiggsYukawaParameterFrontier.agda) inventories six finite arithmetic surfaces and five diagonalization surfaces; physical guards false. True frontier: source-correct two-sector operators/relative eigenbasis, first-principles absolute normalization and common scheme/scale, independent uncertainty-bound spectral/CKM/CP prediction. Do not just fit VEV, repeat initial eigensolve or promote old near-hits.
 
-This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
+## Technical derivations and historical source record
 
-## Current proof-state reconciliation — 3 December 2026
-
-Keep the ramified CM j=0,1728 exact trace ratios and reciprocal quadratic/Hecke arithmetic in [#1546](https://github.com/chboishabba/dashi_agda/pull/1546) as diagnostic donors, not measured coupling constants. Paper 10's selected finite character arithmetic and Paper 2's geometric energy sources do not determine physical Yukawa matrices. The identity CKM carrier remains explicitly nonphysical. Need absolute Higgs/VEV and scale calibration, actual charged-lepton and quark Yukawa operators, nonidentity weak/mass diagonalizers, CP/Jarlskog and uncertainty-bearing authority comparison. The p=29 phase and Cabibbo/alpha diagnostic do not supply these; no observed masses, CKM, or Standard Model prediction promoted. See [earlier family reconciliation](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md) for exact historical scope.
-
-Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
-
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/legacy/Paper6MatterYukawaCKMSkeleton.md) (blob `82322005a9dc2b0360e08d93624eeeb176348b06`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
 
 Date: `2026-05-29`
 Status: docs-only substantive draft; fail-closed; non-promoting
 
 Manager A final CKM consolidation is in
-[`Docs/papers/legacy/Paper6FinalDraftUpdate.md`](./Paper6FinalDraftUpdate.md), with the
-companion CKM section in [`Docs/papers/legacy/Paper6CKMSection.md`](./Paper6CKMSection.md).
+[`Docs/papers/legacy/Paper6FinalDraftUpdate.md`](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/legacy/Paper6FinalDraftUpdate.md), with the
+companion CKM section in [`Docs/papers/legacy/Paper6CKMSection.md`](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/legacy/Paper6CKMSection.md).
 That update records the `y13` bridge formula
 `(Y_d)13 = (24*pi/sqrt6) * exp(i delta_29)`, the Hecke `p=29` phase diagnostic,
 the now-specified diagnostic CKM diagonalisation pipeline, and the deg23
@@ -43,8 +56,7 @@ matrix as identity and the `|V_us|` target as comparison-only; and
 `YukawaFromCarrier.agda` keeps `physicalYukawaPromotionConstructed = false`
 even after exposing diagonal and symbolic off-diagonal carrier entries.
 
-## Abstract
-
+## Earlier abstract (source provenance)
 We describe the matter/Yukawa/CKM frontier currently formalized in DASHI as a
 fail-closed carrier geometry.  The positive content is a concrete carrier-side
 Yukawa package: canonical up/down `3x3` matrices, carrier flavor bases,
@@ -567,19 +579,19 @@ diagnostics, including `alpha1`, `alpha2`, and `alpha1^2`, but it does not yet
 contain the authority-bound experimental table or error model needed to turn
 those diagnostics into accepted physical predictions.
 
-## 10. Blocker Map
+## Historical source-era 10. Blocker Map
 
 The current blockers are:
 
 - physical Yukawa promotion: missing absolute Higgs/VEV/W4 calibration,
-  certified source-derived physical fermion mass eigenvalues (VEV-scaled numerical diagnostic already exists), splitting-field/eigenbasis lifts,
+  certified physical eigenvalues (the failing numerical VEV-scaled diagnostic already exists), splitting-field/eigenbasis lifts,
   and physical Yukawa matrices;
 - ratio validation: missing authority-bound mass table, scale convention,
   uncertainty model, accepted alpha target value, and accepted alpha bound;
 - charged leptons: named `e/mu` and `mu/tau` targets, but no charged-lepton
   Yukawa carrier matrix;
 - CKM transport: missing non-diagonal physical Yukawa matrices, physical
-  weak/mass-basis identification, certified physical non-identity diagonalizers (a failing numerical one exists), exact physical
+  weak/mass-basis identification, certified physical non-identity diagonalizers (the numerical diagnostic already exists), exact physical
   CKM product, and CP/Jarlskog derivation;
 - Cabibbo target: missing accepted common alpha, evaluated `g12`, arcsin error
   bound, and PDG authority binding in the legacy parametrization; in the active
@@ -623,3 +635,9 @@ Not acceptable:
 
 The final manuscript should keep this distinction visible in the abstract,
 the theorem statements, the alpha diagnostic section, and the blocker map.
+
+
+## 25 November — Paper 9 ramified CM diagnostic donor (not physical calibration)
+
+Paper 9 PR #1546 now supplies exact finite integer two-slice checks for the original elliptic anchors: i, j=1728, e=2, prime 5, reciprocal trace -14/25 in W=w²; rho, j=0, e=3, prime 7, reciprocal trace -286/343 in W=w³. Conditional signed disk jet ratios are 23/46656 and -23/55296 respectively. See the current Paper 9 manuscript and original elliptic special-value owners. Distinguish the stabilizer ramification from the Hecke prime and from the selected physical carrier's depth. These numbers do not identify the 0.98976 correction, alpha2, p=29 Hecke character, degree-23 Faltings route, or physical CKM. Future target: derive the actual Kronecker/eta normalization observable in the same geometry, or prove non-identifiability with a concrete collision. No physical promotion; original classical and repository attribution retained.
+

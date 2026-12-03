@@ -1,5 +1,10 @@
 # Paper-family master / active endpoint reconciliation — 3 December 2026
 
+## Current consolidated manuscripts — 3 December 2026
+
+[Consolidated manuscript register](PaperFamilyConsolidatedManuscripts20261203.md) controls the current publication text. Full revised live Papers 1/3/8 and independent Papers 2/9/10 are now present in this branch, alongside corrected support Papers 0/4–7. Earlier audits remain historical. W51 sampled tower admission supersedes blanket W50 failure wording; Paper 10 direct original-field proof separates literal source attachment from optional matrix realization. No theorem promotion, CI, render or submission changes.
+
+
 ## Controlling correction-first source audit (3 December 2026, second pass)
 
 [PaperFamilyCorrectionFirstSourceAudit20261203.md](PaperFamilyCorrectionFirstSourceAudit20261203.md) supersedes earlier generic missing labels. Reuse existing actual source owners, distinguish conditional compiler from physical inhabitant, and retain failed diagnostics and competing routes. New source heads #1557 `c817573f9c99`, #1547 `58708aad02d2`, #1548 `78848c7d1c61`. No promotion or new execution.

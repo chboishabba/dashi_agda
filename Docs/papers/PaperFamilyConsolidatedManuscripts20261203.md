@@ -1,0 +1,22 @@
+# Consolidated publication manuscripts — 3 December 2026
+
+PR #1567 now consolidates the complete owner manuscripts, not just status overlays. Revised abstracts, scientific contribution, theorem premises, existing source owners and current frontiers lead each document. Full source technical bodies are retained, with earlier abstract/status/priority statements identified as historical where superseded. Relative proof-source links are pinned to the originating revision rather than requiring divergent proof merges. No proof flags or native proof branches modified.
+
+| Paper | Current manuscript | Originating manuscript head |
+|---|---|---|
+| 0 | [legacy/Paper0SubmissionDraft.md](legacy/Paper0SubmissionDraft.md) | [`57e509d29202`](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper0SubmissionDraft.md) |
+| 1 | [live/Paper1NavierStokesClayDraft.md](live/Paper1NavierStokesClayDraft.md) | [`732ccb662366`](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper1NavierStokesClayDraft.md) |
+| 2 (finite antecedent) | [legacy/Paper2GRGeometryDraft.md](legacy/Paper2GRGeometryDraft.md) | [`57e509d29202`](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper2GRGeometryDraft.md) |
+| 2 (revived) | [drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md](drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) | [`65222a948253`](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) |
+| 3 | [live/Paper3YangMillsClayDraft.md](live/Paper3YangMillsClayDraft.md) | [`732ccb662366`](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper3YangMillsClayDraft.md) |
+| 4 | [legacy/Paper4PhysicalHilbertSkeleton.md](legacy/Paper4PhysicalHilbertSkeleton.md) | [`732ccb662366`](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper4PhysicalHilbertSkeleton.md) |
+| 5 | [legacy/Paper5DHRSkeleton.md](legacy/Paper5DHRSkeleton.md) | [`732ccb662366`](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper5DHRSkeleton.md) |
+| 6 | [legacy/Paper6MatterYukawaCKMSkeleton.md](legacy/Paper6MatterYukawaCKMSkeleton.md) | [`ae58a5e8a9ca`](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/legacy/Paper6MatterYukawaCKMSkeleton.md) |
+| 7 | [legacy/Paper7TerminalCompositionDraft.md](legacy/Paper7TerminalCompositionDraft.md) | [`732ccb662366`](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/legacy/Paper7TerminalCompositionDraft.md) |
+| 8 | [live/Paper8UnificationDraft.md](live/Paper8UnificationDraft.md) | [`732ccb662366`](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper8UnificationDraft.md) |
+| 9 | [drafts/Paper9ExactCMModularJetCertificates.md](drafts/Paper9ExactCMModularJetCertificates.md) | [`ae58a5e8a9ca`](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md) |
+| 10 | [drafts/Paper10SignedCyclotomicMonsterDraft.md](drafts/Paper10SignedCyclotomicMonsterDraft.md) | [`ab583022e81b`](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) |
+
+## Distinct branch supplements and corrections
+
+Paper 3 includes #1536 original signed A/B/Cauchy supplements; Paper 8 includes both the separate #1546 two-slice residual and #1554 Hopf/KK case studies. Paper 2 adds W51 higher-tower sampled occupation admission (W50 n=1 failure retained); Paper 10 corrects the matrix-specific gate by distinguishing the original-field A–C proof from coordinate realization. Paper 6 makes the already computed failed CKM diagnostic a central scientific result. Main live corpus 1/3/8, independent 2/9/10, support 0/older 2/4–7 unchanged. No claim of complete universal theorem, external submission, new local execution, native kernel acceptance or generated PDF/TeX rendering. Source technical records remain long; final line-by-line editorial deduplication and typeset review remain separate.

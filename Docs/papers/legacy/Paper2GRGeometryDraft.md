@@ -1,17 +1,29 @@
 # Paper 2 Draft: DCHoTT Bridge and Finite GR Geometry
 
-## Correction-first source-body re-audit — 3 December 2026
+Author: Johl Brown
+
+Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+
+## Abstract
+
+The finite DCHoTT and Lorentzian valuation-metric chain stages connection, curvature and Einstein tensors on an indexed carrier. These finite identities are distinct from the revived continuum Einstein–Israel and Hopf/KK manuscript, which now includes conditional boundary and source constructions and numerical nonlinear Einstein–scalar–Vlasov equilibria. Neither finite geometry nor numerical comparators prove continuum DCHoTT equivalence, the full sourced Einstein equations or physical unification. The revived Paper 2 is the current independent gravity candidate; this earlier manuscript remains its finite mathematical antecedent.
+
+## Main results and proof dependencies
+
+### Finite and continuum source distinction
+The finite B0 and Gate 4 carrier is an antecedent, not identification of a continuum metric. The [revived Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now contains the complete independent gravity draft through BR229 and complementary W48–51 source comparison. Do not conflate finite zero-table curvature, conditional local analytic development and physical source admission.
+
+W50 retains the failed n=1 occupation control. The newer W51 independently solves n=1..4 on the same existing tower, with sampled n=3,4 passing the semiclassical occupation bound at g=6 (n=3 also passes g=2). Full quantum-state and lifetime, global constrained stability, finite-amplitude current, receiver/work and spectrum remain separate. See [W51 source correction](https://github.com/chboishabba/dashi_agda/blob/eaa2a0c0842bc18f97098728bbc312a612b792a8/Docs/proofs/EngineeredGravityTowerOccupationCorrection20261203.md). The finite DCHoTT continuum equivalence and physical W4 stress remain independent.
+
+## Original source owners and evidence
 
 Latest #1547 [W47–W50 source ledger](https://github.com/chboishabba/dashi_agda/blob/58708aad02d28905f2b815025dd9df964db6a3e0/Docs/roadmaps/EngineeredGravityWholeProgrammeGeometryClosure20261129.md) supersedes a blanket demand to construct the first nonlinear neutral equilibrium, first nonzero current or first constrained Hessian. W48 reports six finite-domain numerical nonlinear Einstein–scalar–Vlasov BVP solutions, max RMS 9.999e-9; W49 reports linear stationary azimuthal current and charge-odd conserved energy, not finite-amplitude current or W42 distinct topology. W50 [EngineeredGravityRadialCasimirOccupation20261203.md](https://github.com/chboishabba/dashi_agda/blob/58708aad02d28905f2b815025dd9df964db6a3e0/Docs/proofs/EngineeredGravityRadialCasimirOccupation20261203.md) derives radial time-symmetric charge-even mass-eliminated Hessian; four finite Ritz tests positive (minimum sampled .254995311), not full coercivity. Crucially the selected classical donor is Pauli-inadmissible: required peak degeneracy ~145.03 per sign vs 6 or generous 12, hence occupations ~24.17 or 12.09. Not universal no-go; rebuild self-consistent bounded-statistics equilibrium in the same vacuum, then full constrained/dynamical stability and nonzero-current nonlinear continuation, asymptotic/central enclosure, physical receiver/spectrum/work. W50 checker exact blob matched; reconstructed W48 dependency hash differed. No exact full dependency or native kernel acceptance.
 
-This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
+W51 supersedes the blanket W50 failure wording; see the revived manuscript's current mathematical contribution.
 
-## Current proof-state reconciliation — 3 December 2026
+## Technical derivations and historical source record
 
-The historical finite DCHoTT/Gate 4 draft remains support, not the current independent GR manuscript. Use [revived Paper 2 BR229 manuscript](https://github.com/chboishabba/dashi_agda/blob/65222a9482532575578af355d48fc207149e87c5/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) on [#1554](https://github.com/chboishabba/dashi_agda/pull/1554); its source-preserving Hopf/KK/Einstein–Israel work advances through BR225–229: curved exterior identity, original G3 complex initial coefficient budget, magnetized stiff-EOS inverse, evolving-volume storage and selected n=2 interacting operator have reported standalone exact controls. BR221–224 finite interval DAE/energy: rank-ten physical projector/rank-25 constraint complement, stable Green lift and conditional fixed-positive-damping glancing collar bound; compatible sources/solutions are premises. Do not infer curved existence, arbitrary periodic boundary surjectivity or physical source admissibility. Parallel [#1547](https://github.com/chboishabba/dashi_agda/pull/1547) carries the integrated F8 original geometry and native acceptance programme; distinguish static/conditional initial data from nonlinear physical-time solution, receiver normalization, complete constrained stability and work/energy admission. The original finite B0/DCHoTT continuum equivalence, W4 physical stress, and external GR/TOE promotion remain separate. Current paper owner is the revived draft; preserve both sources.
-
-Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
-
+Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper2GRGeometryDraft.md) (blob `e4ecc0d51a6836b35042f6a23841205ca5d8815a`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
 
 Status: complete working draft; fail-closed; non-promoting.
 
@@ -507,3 +519,4 @@ geometry/GR staging map: constructed pro-object semantics, typed B0 bridge
 obligations, finite Lorentzian valuation-metric tensor staging, Wald authority
 boundary, and a blocker map precise enough for Paper 3 to execute without
 silent promotion.
+
