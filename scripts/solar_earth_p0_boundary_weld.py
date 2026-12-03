@@ -31,6 +31,33 @@ def boundary(interior_trace,exterior_trace,metric):
     return P.T@G@Q
 
 
+def poynting_interface(faces,n,m):
+    """Oriented interface quadrature: E from interior, H from exterior.
+    Requires compatible tangential physical trace/face receipts separately.
+    """
+    L=np.zeros((n,m)); seen=set()
+    for f in faces:
+        if f['face_id'] in seen: raise ValueError('duplicate face')
+        seen.add(f['face_id'])
+        P,Q,N=map(lambda a:np.asarray(a,float),(f['E_trace'],f['H_trace'],f['normal']))
+        area=float(f['area_m2'])
+        if P.shape!=(3,n) or Q.shape!=(3,m) or N.shape!=(3,) or not all(np.isfinite(a).all() for a in (P,Q,N)) or not np.isfinite(area) or area<=0 or not np.isclose(np.linalg.norm(N),1):
+            raise ValueError('invalid oriented face')
+        L+=area*P.T@np.cross(Q.T,N).T
+    if not seen: raise ValueError('no interface faces')
+    return L
+
+
+def wave_port(trace,admittance):
+    """Reference real positive admittance, effort trace, power wave port."""
+    C,Y=map(lambda a:np.asarray(a,float),(trace,admittance))
+    if C.ndim!=2 or Y.shape!=(len(C),len(C)) or not len(C) or not all(np.isfinite(a).all() for a in (C,Y)) or not np.allclose(Y,Y.T):
+        raise ValueError('port metric')
+    d,V=np.linalg.eigh(Y)
+    if d.min()<=0: raise ValueError('positive reference admittance required')
+    return C.T@(V*np.sqrt(d))@V.T
+
+
 def assemble(interior,exterior,L,K):
     Mi,Hi,Ji,R=matrices(*interior)
     Me,He,Je,Re=matrices(*exterior)
@@ -130,6 +157,16 @@ def selftest():
         i,e=block(n,.4),block(m,0.)
         P=rng.normal(size=(3,n)); Q=rng.normal(size=(3,m)); G=np.diag([.5,1,2])
         L=boundary(P,Q,G); K=rng.normal(size=(m,k)); a=rng.normal(size=(k,3))+1j*rng.normal(size=(k,3))
+        N=np.array([0.,0.,1.]); e0=rng.normal(size=n); h0=rng.normal(size=m)
+        face=dict(face_id='f',E_trace=P,H_trace=Q,normal=N,area_m2=2.)
+        Lf=poynting_interface([face],n,m)
+        assert np.isclose(e0@Lf@h0,2*np.cross(P@e0,Q@h0)@N); checks+=1
+        assert np.allclose(poynting_interface([dict(face,normal=-N)],n,m),-Lf); checks+=1
+        C=rng.normal(size=(k,m)); Y=np.diag([.5,2.]); Kw=wave_port(C,Y)
+        aa=rng.normal(size=k); effort=C@h0; root=np.diag(np.sqrt(np.diag(Y)))
+        bb=aa-root@effort; current=root@(aa+bb)
+        assert np.allclose(C.T@current,2*Kw@aa-Kw@Kw.T@h0); checks+=1
+        assert np.isclose(effort@current,aa@aa-bb@bb); checks+=1
         w=rng.uniform(.01,3); r=spectral(i,e,L,K,a,w)
         err=np.linalg.norm(r['state']-r['full']); worst=max(worst,err)
         assert err<1e-10; checks+=1
