@@ -30,11 +30,11 @@
     "max": 61.200000047683716
   },
   "interintegration_gap_s": {
-    "n": 0,
-    "min": null,
-    "median": null,
-    "p95": null,
-    "max": null
+    "n": 132,
+    "min": 0,
+    "median": 0,
+    "p95": 0,
+    "max": 147.60000014305115
   },
   "selected_integrations": 133,
   "bins": [
@@ -1354,5 +1354,6 @@
     "Beam tuples at different positions/times cannot be stacked for 3D velocity; one LOS leaves a two-dimensional local velocity fibre.",
     "No original IMAGE trace, phase, spatial covariance, independently validated quality selection, or physical admission."
   ],
-  "physical_admission": false
+  "physical_admission": false,
+  "observed_coverage_fraction": 0.9817777777601171
 }
