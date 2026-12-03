@@ -176,13 +176,14 @@ def normal_core(n,C,psi,score,energy,Q,B):
     return None
 
 
-def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B,forms=None,complete=True):
+def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B,forms=None,complete=True,target=None):
     """Find an affine-chart prefix with gain >= score/(2*(n+1)).
     Only positive energy prunes; signed correlation is never a support test.
     Returns one actual correction, or None for this chart and threshold.
     """
     if score<=0:return None
-    threshold=Fraction(score,2*(n+1))
+    threshold=Fraction(score,2*(n+1)) if target is None else Fraction(target)
+    assert threshold>0
     pivots={a.bit_length()-1 for a,b in C}
     if forms is None:forms=[1<<i for i in range(n) if i not in pivots]
     stack=[(C,score,0)]
@@ -237,11 +238,12 @@ def solve_psd(G,b,B):
     return x
 
 
-def width_admitted_block(n,C,psi,score,energy,Q,B,width):
+def width_admitted_block(n,C,psi,score,energy,Q,B,width,target=None):
     """Project on affordable restricted dictionary columns, not a fine grid.
     First use existing columns (zero new width); then paid spare columns.
     No gain guarantee if the admitted span misses important energy.
     """
+    target=Fraction(score,2*(n+1)) if target is None else Fraction(target)
     candidates={}
     for A in psi:
         B.pay('ternary_block_restrict',max(1,n*n))
@@ -271,10 +273,41 @@ def width_admitted_block(n,C,psi,score,energy,Q,B,width):
         x=solve_psd(G,b,B)
         gain=sum(a*z for a,z in zip(b,x))
         assert 0<=gain<=score
-        if gain*2*(n+1)>=score:
+        if gain>=target:
             correction={A:z for A,z in zip(domains,x) if z}
             assert len(set(psi)|set(correction))<=width
             return correction,gain
+    return None
+
+
+def alternate_chart_correction(n,charts,best,score,psi,square,energy,Q,B,width):
+    """Keep the original max-chart gain target while changing chart.
+    First try all affordable exact projectors, then collective or single
+    cylinder corrections. No change of source, weight, or progress law.
+    """
+    target=Fraction(score,2*(n+1))
+    eligible=sorted(((g,C) for C,g in charts.items() if C!=best and g>=target),reverse=True)
+    for g,C in eligible:
+        out=dict(psi)
+        for A,w in psi.items():
+            B.pay('ternary_alternate_project',max(1,n*n))
+            add(out,canon(C+A),-w)
+        if len(out)<=width:
+            B.pay('ternary_alternate_exact')
+            return out,g
+    for g,C in eligible:
+        block=width_admitted_block(n,C,psi,g,energy,Q,B,width,target=target)
+        if block is not None:
+            correction,gain=block;out=dict(psi)
+            for A,a in correction.items():add(out,A,-a)
+            B.pay('ternary_alternate_block')
+            return out,gain
+        if len(psi)<width:
+            q=demanded_cylinder_correction(n,C,g,energy,psi,square,Q,B,target=target)
+            if q is not None:
+                A,a,gain=q;out=dict(psi);add(out,A,-a)
+                B.pay('ternary_alternate_cylinder')
+                return out,gain
     return None
 
 
@@ -327,10 +360,11 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
         if stage==steps:return None
         # Pair cover: score >= L/P. Clause cover: score >= 2L/m.
         # On a clause domain Q<=0, so neutral amplitudes are immaterial.
-        best=None;score=0
+        best=None;score=0;chart_scores={}
         for A in cover:
             g=-energy(square,A)
             assert g>=0
+            chart_scores[A]=g
             if g>score:best=A;score=g
         if best is None:return None
         # Try a SINGLE source-derived correction in the chosen domain.
@@ -390,7 +424,13 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
         for A,w in psi.items():
             B.pay('ternary_pair_project')
             add(out,canon(best+A),-w)
-        if len(out)>width:return None
+        if len(out)>width:
+            if not neutral_free:return None
+            alt=alternate_chart_correction(n,chart_scores,best,score,psi,square,energy,Q,B,width)
+            if alt is None:return None
+            psi,gain=alt
+            assert len(psi)<=width and 2*(n+1)*gain>=score
+            continue
         psi=out
         B.pay('ternary_exact_project')
     return None
@@ -598,6 +638,20 @@ def main():
     assert block is not None and block[1]==score
     for A,a in block[0].items():add(psi,A,-a)
     assert not psi
+    # The maximum-energy chart overflows width, but a smaller chart
+    # still pays the SAME global contraction threshold without new width.
+    d=4;C=((1,0),);D=((1,1),);Q={():-1};psi={():Fraction(1),D:Fraction(-1,2)}
+    B=Budget(100000);square=product(psi,psi,B,len(psi)**2)
+    def energy(field,P):
+        return sum(w*mass(d,Q,canon(A+P),B) for A,w in field.items()
+                   if canon(A+P) is not None)
+    scores={A:-energy(square,A) for A in (C,D)}
+    trial=dict(psi)
+    for A,w in psi.items():add(trial,canon(C+A),-w)
+    assert len(trial)>len(psi) and scores[C]==8 and scores[D]==2
+    out,gain=alternate_chart_correction(d,scores,C,scores[C],psi,square,energy,Q,B,len(psi))
+    assert len(out)<=len(psi) and gain==2
+    assert energy(product(out,out,B,len(out)**2),())-energy(square,())==gain
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
