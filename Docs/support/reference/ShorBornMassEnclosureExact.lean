@@ -186,4 +186,52 @@ end QuantitativeBorn
 #print axioms positive_total_from_radius
 #print axioms born_certified_from_precision
 
+
+
+-- Actual finite rational acceptance, reusing the Cut59 inequality.
+-- This is a reference numerical validation step, not an acquisition
+-- procedure. It checks every declared cumulative boundary, including
+-- zero and the total, and refuses nonpositive denominators.
+def precisionPaid (n : ℕ) (b : RawBounds) (eps : ℚ) : Prop :=
+  0 < b.totalLower ∧ 0 ≤ eps ∧
+    ∀ i : Fin (n+1), b.upper i.val - b.lower i.val +
+      (b.totalUpper - b.totalLower) ≤ eps*b.totalLower
+
+instance (n : ℕ) (b : RawBounds) (eps : ℚ) :
+    Decidable (precisionPaid n b eps) := by
+  unfold precisionPaid
+  infer_instance
+
+def acceptBounds (n : ℕ) (b : RawBounds) (eps : ℚ) : Option Cuts :=
+  if precisionPaid n b eps then some (normalized b) else none
+
+theorem acceptBounds_exact (n : ℕ) (b : RawBounds) (eps : ℚ) (c : Cuts)
+    (h : acceptBounds n b eps = some c) :
+    precisionPaid n b eps ∧ c = normalized b := by
+  by_cases hp : precisionPaid n b eps
+  · exact ⟨hp, (Option.some.inj (by simpa only [acceptBounds, if_pos hp] using h)).symm⟩
+  · simp [acceptBounds,hp] at h
+
+theorem acceptBounds_refuses (n : ℕ) (b : RawBounds) (eps : ℚ) :
+    acceptBounds n b eps = none ↔ ¬ precisionPaid n b eps := by
+  by_cases hp : precisionPaid n b eps <;> simp [acceptBounds,hp]
+
+theorem paid_real (n : ℕ) (b : RawBounds) (eps : ℚ)
+    (h : precisionPaid n b eps) :
+    0 < (b.totalLower : ℝ) ∧ 0 ≤ (eps : ℝ) ∧
+      ∀ i ≤ n,
+        ((b.upper i : ℝ)-(b.lower i : ℝ))+
+          ((b.totalUpper : ℝ)-(b.totalLower : ℝ)) ≤
+            (eps : ℝ)*(b.totalLower : ℝ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact_mod_cast h.1
+  · exact_mod_cast h.2.1
+  · intro i hi
+    have hp := h.2.2 ⟨i,Nat.lt_succ_of_le hi⟩
+    exact_mod_cast hp
+
+#print axioms acceptBounds_exact
+#print axioms acceptBounds_refuses
+#print axioms paid_real
+
 end DASHI.ShorBornMassEnclosureExact
