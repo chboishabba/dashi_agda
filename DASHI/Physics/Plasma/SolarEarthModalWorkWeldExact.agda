@@ -271,3 +271,54 @@ transportMixingSquare : (a b u v : ℚ) →
     - (a * u + b * v) * (a * u + b * v)
   ≡ a * b * (u - v) * (u - v)
 transportMixingSquare a b u v = R.solve-∀ a b u v
+
+
+-- Source-supported semidefinite terminal completion. The ordered matrix
+-- factorisation R=T T*, U=T c is a separate interface hypothesis; once
+-- it is supplied, these identities sum over *all* real quadratures,
+-- including exact zero-loss directions, without a rank assumption.
+open import Data.List.Base using (List; []; _∷_)
+open import Data.Product using (_×_; _,_)
+open import Relation.Binary.PropositionalEquality using (cong₂)
+
+sourceCoordinateWorkScaled : (c y : ℚ) →
+  (c * y - y * y) + (c * y - y * y)
+    + ((c * y - y * y) + (c * y - y * y))
+  ≡ c * c - (c - (y + y)) * (c - (y + y))
+sourceCoordinateWorkScaled c y = R.solve-∀ c y
+
+sourceWork4 : List (ℚ × ℚ) → ℚ
+sourceWork4 [] = 0ℚ
+sourceWork4 ((c , y) ∷ xs) =
+  ((c * y - y * y) + (c * y - y * y)
+    + ((c * y - y * y) + (c * y - y * y))) + sourceWork4 xs
+
+sourceCap4 : List (ℚ × ℚ) → ℚ
+sourceCap4 [] = 0ℚ
+sourceCap4 ((c , y) ∷ xs) = c * c + sourceCap4 xs
+
+sourceGap4 : List (ℚ × ℚ) → ℚ
+sourceGap4 [] = 0ℚ
+sourceGap4 ((c , y) ∷ xs) =
+  (c - (y + y)) * (c - (y + y)) + sourceGap4 xs
+
+sourceRegroup : (a b c d : ℚ) →
+  (a - b) + (c - d) ≡ (a + c) - (b + d)
+sourceRegroup a b c d = R.solve-∀ a b c d
+
+zeroMinusSelf : (x : ℚ) → x - x ≡ 0ℚ
+zeroMinusSelf x = R.solve-∀ x
+
+-- All finite quadrature counts, not just the scalar or two-port fixture.
+-- The nonnegativity of sourceGap4 and positive division by four use the
+-- ordered-rational lift, not asserted by this polynomial identity alone.
+sourceCompletionAllCoordinates :
+  (xs : List (ℚ × ℚ)) →
+  sourceWork4 xs ≡ sourceCap4 xs - sourceGap4 xs
+sourceCompletionAllCoordinates [] = sym (zeroMinusSelf 0ℚ)
+sourceCompletionAllCoordinates ((c , y) ∷ xs) =
+  trans
+    (cong₂ _+_ (sourceCoordinateWorkScaled c y)
+      (sourceCompletionAllCoordinates xs))
+    (sourceRegroup (c * c) ((c - (y + y)) * (c - (y + y)))
+      (sourceCap4 xs) (sourceGap4 xs))
