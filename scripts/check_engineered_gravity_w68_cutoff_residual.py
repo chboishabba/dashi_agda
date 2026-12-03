@@ -223,6 +223,27 @@ def positive(B):
     if margin<=0:return None
     return dict(margin=margin,preconditioner=C.tolist())
 
+def sharpen_covariance(G,d,proof,n):
+    """Reuse the exact positive congruence to certify a smaller amplitude.
+    Bisection only proposes thresholds; the returned integer margin is checked.
+    No optimality or monotonicity claim for diagonal dominance is required.
+    """
+    C=np.array(proof['preconditioner'],dtype=object)
+    M5=5*n*np.eye(n,dtype=object)+np.ones((n,n),dtype=object)
+    A=C.T@M5@C;P=5*(C.T@(G+np.diag(d))@C)
+    def test(t):
+        V=t*t*A-P
+        return min(int(V[i,i])-sum(abs(int(V[i,j])) for j in range(n) if i!=j)
+                   for i in range(n))
+    lo,hi=0,4*QN//5
+    assert test(hi)>0
+    while hi-lo>1:
+        mid=(hi+lo)//2
+        if test(mid)>0:hi=mid
+        else:lo=mid
+    margin=test(hi);assert margin>0
+    return dict(amplitude_num=hi,amplitude_scale=QN,sharpened_margin=margin)
+
 def decide(G,H,err,n):
     # Exact covariance upper bound; positive weights are merely proposals.
     M5=5*n*np.eye(n,dtype=object)+np.ones((n,n),dtype=object)
@@ -231,7 +252,8 @@ def decide(G,H,err,n):
     for attempt in range(5):
         d=diag_bound(H,z)
         proof=positive(target-5*(G+np.diag(d)))
-        if proof is not None:return dict(pass_=True,route='covariance',weights=z.tolist(),diagonal=d.tolist(),**proof)
+        if proof is not None:return dict(pass_=True,route='covariance',weights=z.tolist(),diagonal=d.tolist(),
+                                         **proof,**sharpen_covariance(G,d,proof,n))
         q=H@z;scale=max(q)
         if scale==0:break
         z=np.array([max(1,int(x)*10**6//int(scale)) for x in q],dtype=object)
