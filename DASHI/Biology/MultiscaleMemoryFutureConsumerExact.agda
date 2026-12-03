@@ -144,3 +144,68 @@ orientedZeroCollision = NF.nonFactorabilityWitness
 -- to rebuild its four-state quotient as a competing memory algebra.
 module AbstractWave = StableMemory Zero.scalar ZeroPartition.step 1
   ZeroPartition.orientedZeroStableAtDepthOne
+
+
+-- TOE residual action is safe to quotient only when it preserves the
+-- actual fixed intervention operators as well as the present observer.
+-- A reindexing that transports the intervention is a different statement.
+import DASHI.Core.ResidualSymmetryCollisionFibreExact as Symmetry
+
+module FixedInterventionOrbit
+  {State Group Action Observation : Set}
+  (action : Symmetry.InvertibleSymmetryAction State Group)
+  (observe : State → Observation)
+  (step : Action → State → State)
+  (preserving : Symmetry.ObserverPreservingSymmetry action observe)
+  (commuting : Symmetry.CommutingWithFamily action step) where
+
+  runCommutes : (g : Group) (word : List Action) (x : State) →
+    Future.run step word (Symmetry.act action g x) ≡
+    Symmetry.act action g (Future.run step word x)
+  runCommutes g [] x = refl
+  runCommutes g (a ∷ rest) x =
+    trans (cong (Future.run step rest) (commuting g a x))
+      (runCommutes g rest (step a x))
+
+  orbitPaysFuture : (g : Group) (word : List Action) (x : State) →
+    observe (Future.run step word (Symmetry.act action g x)) ≡
+    observe (Future.run step word x)
+  orbitPaysFuture g word x =
+    trans (cong observe (runCommutes g word x))
+      (Symmetry.observationInvariant preserving g (Future.run step word x))
+
+-- Actual source rechart: the action word must be transported too.
+-- No surjectivity of an arbitrary projection or equality of carriers is
+-- inferred from this one direction.
+module TransportedIntervention
+  {X Y A B O : Set}
+  (encode : X → Y) (port : A → B)
+  (fx : A → X → X) (fy : B → Y → Y)
+  (ox : X → O) (oy : Y → O)
+  (stepSquare : ∀ a x → encode (fx a x) ≡ fy (port a) (encode x))
+  (readSquare : ∀ x → ox x ≡ oy (encode x)) where
+
+  wordMap : List A → List B
+  wordMap [] = []
+  wordMap (a ∷ rest) = port a ∷ wordMap rest
+
+  runSquare : ∀ word x →
+    encode (Future.run fx word x) ≡
+    Future.run fy (wordMap word) (encode x)
+  runSquare [] x = refl
+  runSquare (a ∷ rest) x =
+    trans (runSquare rest (fx a x))
+      (cong (Future.run fy (wordMap rest)) (stepSquare a x))
+
+  readFuture : ∀ word x →
+    ox (Future.run fx word x) ≡
+    oy (Future.run fy (wordMap word) (encode x))
+  readFuture word x =
+    trans (readSquare (Future.run fx word x))
+      (cong oy (runSquare word x))
+
+-- Phase is a collision fibre, but a fixed readout can distinguish its
+-- two points. Reuse the already inhabited wave witness above.
+phaseSector : Symmetry.ResidualSectorWitness waveMagnitudeOnly waveRecruitment
+phaseSector = Symmetry.residualSectorWitness Wave.inPhase Wave.antiPhase
+  refl Wave.phaseDifferenceChangesRecruitment
