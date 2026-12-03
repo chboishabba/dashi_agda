@@ -98,3 +98,14 @@ canonicalBoundary =
     true true true true true true
     false false true false false
     "The proof-relevant local first-Tits wall is reduced to one proposition: JordanIdentity. All other PaidRationalFirstTitsLaws fields have literal source-written inhabitants and are packaged in canonicalLawsExceptJordan. An inhabitant of JordanIdentity compiles directly to the full paid package. External Albert classification, Python diagnostics, E6/F4 root recognition and source citations cannot replace that inhabitant; exact-head kernel verification remains separate."
+
+
+-- The actual coordinate proof source is separate so the small law receiver
+-- can still be checked independently. The generator verifies each literal
+-- reflected polynomial over exact dyadics; native proof acceptance remains
+-- an explicit separate step.
+import DASHI.Mathematics.Algebra.Ternary27RationalFirstTitsJordanCoordinateExact as Coordinate
+
+directPaidRationalFirstTitsLaws : Laws.PaidRationalFirstTitsLaws
+directPaidRationalFirstTitsLaws =
+  compilePaidRationalFirstTitsLaws Coordinate.directJordanWitness
