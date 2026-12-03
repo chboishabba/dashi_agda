@@ -20,8 +20,8 @@ DASHI contribution: the explicit same-carrier weld to SSP, retained orientation,
 New source: DASHI/Combinatorics/Sona369TransitionFibreExact.agda.
 - Four ports F2^2; each existing SSP trit translates by a distinct nonzero vector.
 - Fixed-point-free involutions, injective direction chart, existing C3/C2 intertwined by ramified mod-two matrix (a,b)->(a xor b,a) and coordinate swap.
-- Two-strand stack shape and closed-loop defect; 27-case associativity/cocycle proofs, exact support/sign reopening, typed support-only counterexample (vertical trace 2 vs cup/cap trace 1).
-- Free diagonal C3 action on nonempty words via head.
+- Two-strand stack shape and closed-loop defect; 27-case associativity/cocycle proofs and full arbitrary-count stack associativity, exact support/sign reopening, typed support-only counterexample (vertical trace 2 vs cup/cap trace 1).
+- Free diagonal C3 action on nonempty words via head, reversible head/normalized-tail chart and exact action intertwiner.
 - These are source-written, not kernel checked; no Agda or Lean executable available in this environment.
 
 Independent Python regression scripts/check_sona369_transition.py executed locally:
@@ -33,7 +33,7 @@ Independent Python regression scripts/check_sona369_transition.py executed local
 - Local acceptance: python scripts/check_sona369_transition.py; run Agda on new module with repository include/library settings. No CI.
 
 ## Coarse whole solution
-For a region with four boundary ports, summarize by (pairing, internally closed loop count); stack by (a,m)*(b,n)=(shape(a,b),m+n+defect(a,b)). The local cocycle plus natural-number associativity/commutativity gives associativity. For arbitrary cuts, retain a perfect matching on ALL boundary ports plus closed loops, not just a trit. Boundary arity b can require (b-1)!! distinct matching states; no blanket polynomial state-width assertion.
+For a region with four boundary ports, summarize by (pairing, internally closed loop count); stack by (a,m)*(b,n)=(shape(a,b),m+n+defect(a,b)). The local cocycle plus natural-number associativity/commutativity gives associativity (source-written stackAssoc). For arbitrary cuts, retain a perfect matching on ALL boundary ports plus closed loops, not just a trit. Boundary arity b can require (b-1)!! distinct matching states; no blanket polynomial state-width assertion.
 
 For an arbitrary four-regular graph, choose an Euler system and construct IAS=[I|A|I+A] over F2. Choose one column per vertex in the Euler-relative chart. Circuit count = c(G)+nullity(M). Rank is a consumer, not a complete representation. A connected graph with unrestricted transitions has an Euler circuit; constrained optimization and resource totality are separate.
 
@@ -46,10 +46,10 @@ On T^n, n>=1, act by simultaneous cyclic shift. Every orbit has length three. Th
 | S1 | Four-port matching / trit equivalence | Source-written injection and fixed-point-free involutions; arbitrary matching completeness theorem and kernel acceptance due |
 | S2 | Elliptic 2-torsion | Finite mod-two action written; actual Lean map to O,(-1,0),(-omega,0),(-omega^2,0), prove all and addition, intertwine 1-omegaPointEndomorphism |
 | S3 | Ramified tower | Recover existing ideal/adic owners; prove E[varpi^n] chart with carries and degree/kernel exactness; distinguish from componentwise trit group |
-| S4 | Composition | Shape/cocycle written, general Nat stack associativity and arbitrary-boundary graph gluing theorem due |
+| S4 | Composition | Shape/cocycle and general Nat stack associativity source-written; arbitrary-boundary graph gluing theorem due |
 | S5 | Consumer-relative residual | Local CF witness written, generalized cut/reopening and provenance-bearing actual textile/TypedHyperfabric instantiation due |
 | S6 | IAS | Finite checker executed; universal Euler-system/interlacement construction, rank-nullity proof and independent certificate verification due |
-| S7 | 369 carriers | Actual 27 constructor reused, free-word action written; explicit normalized orbit equivalence and 729/19683 consumer maps due |
+| S7 | 369 carriers | Actual 27 constructor reused, free-word action and reversible normalized orbit equivalence source-written; length-indexed 729/19683 consumer maps due |
 | S8 | 196884 | Existing C3 owner recovered; explicit regular orbit linearization, completion54 incidence compatibility and S3 reflection trace negative control; actual Monster intertwiner open |
 | S9 | Restricted solver | Use graph Euler producer, exact split/join residual; constrained solver gain and width/resource bounds open |
 | S10 | Consumers | Recover path-Hamiltonian, P vs NP and existing Rust SLR/LILA owners; actual integrations and separate native execution receipts open |
