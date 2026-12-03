@@ -22,6 +22,9 @@ def advance(model,x,q,a,force,dt,temperature,mass,charge,cv,formation,elements,
         if c['cell_id']!=i or d!=3*k or sp.shape!=(k-1,4) or not np.array_equal(sp[:,1],charge[:-1]) or not np.array_equal(sp[:,2],mass[:-1]):
             raise ValueError('species/vertex map mismatch')
         N[i]=np.r_[V*sp[:,0],V*c['rho_neutral_kg_m3']/mass[-1]]
+        expected=np.repeat(N[i]*mass,3)
+        if not np.allclose(model['M'][pos:pos+d,pos:pos+d],np.diag(expected),rtol=1e-12,atol=0):
+            raise ValueError('stale material storage metric')
         P[i]=N[i,:,None]*mass[:,None]*x[pos:pos+d].reshape(k,3)
         traces.append(np.asarray(c['electric_trace'],float))
     capacity=N@cv
