@@ -1,0 +1,122 @@
+{
+  "scope": "IGRF_LABEL_BAND_MANUFACTURED_PASSIVE_WELD_NOT_PHYSICAL_ADMISSION",
+  "initial_head": "31d0c620d8745e4d436514bd4e07cc3cb514c9a5",
+  "sources": {
+    "mapping_input_blob": "e44c9f2822a8fa9034b1745c1cf2d0cc5166e018",
+    "profile_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "mapping_donor": "211fb67f7e7db04e96bc7dfde85681e8ca2793fa",
+    "line_donor": "e4250fc511f464fe098f5d3c7401ece35ab0d473",
+    "layer_donor": "c15ff8692c9f95dd5f6cfa34cea06e5b74f76d4f",
+    "terminal_donor": "9946f4057a0e2558b122e198dd6440bc1bed2063"
+  },
+  "local": {
+    "new_solver_blob": "9cbcb68348d53c94483d03557cc2fe77f852a68b",
+    "new_control_blob": "6535b0ac11394adb61c14937b9516362121ec750",
+    "profile_exact": true,
+    "donors": "Reconstructed extracted functions, not full exact donor modules. Coefficients manually transferred from original committed input; all 48 retained seed B fields reproduced exactly from previous mapping.npz. No complete input blob replay.",
+    "formal": "source-written traceAdjointAllCoordinates, not kernel checked"
+  },
+  "geometry": {
+    "band_geocentric_deg": [
+      20,
+      50
+    ],
+    "longitude": "full periodic circle",
+    "normalized_label_area": 2.7911500026620524,
+    "angular_degrees": [
+      1,
+      2,
+      3
+    ],
+    "real_poloidal_coordinates": 15,
+    "basis_gram_error": 2.6609029228031918e-15,
+    "trace_evaluations_across_runs": 3348,
+    "all_sampled_returns": true,
+    "not_certified_full_band": true
+  },
+  "joint": [
+    {
+      "labels": 36,
+      "segments": 24,
+      "radial_step_m": 500,
+      "max_flux_error": 4.967492528429318e-8,
+      "incident_admission": 0.7497411424648157,
+      "radial_loss": 0.6779781946222007,
+      "tube_loss": 0.07176294784261507,
+      "work_error": 1.0269562977782698e-15,
+      "adjoint_error": 3.477968777717117e-15
+    },
+    {
+      "labels": 144,
+      "segments": 48,
+      "radial_step_m": 250,
+      "max_flux_error": 7.952986091908087e-8,
+      "incident_admission": 0.7283851789782376,
+      "radial_loss": 0.671681127446213,
+      "tube_loss": 0.05670405153202425,
+      "work_error": 2.7755575615628914e-15,
+      "adjoint_error": 5.652200105898381e-15,
+      "relative_matrix_change": 0.6223454225875606
+    },
+    {
+      "labels": 576,
+      "segments": 96,
+      "radial_step_m": 125,
+      "max_flux_error": 9.270898804203398e-8,
+      "incident_admission": 0.7382866637313661,
+      "radial_loss": 0.6741636966820057,
+      "tube_loss": 0.06412296704936112,
+      "work_error": 1.27675647831893e-15,
+      "adjoint_error": 9.02944255636534e-15,
+      "relative_matrix_change": 0.15773481980399148
+    }
+  ],
+  "independent": [
+    {
+      "latitude": 6,
+      "longitude": 24,
+      "segments": 96,
+      "matrix_change": 0.0002793521718035632,
+      "candidate_work": 0.06572161656521207
+    },
+    {
+      "latitude": 6,
+      "longitude": 24,
+      "segments": 192,
+      "matrix_change": 0.0000698137651482059,
+      "candidate_work": 0.06572200270555234
+    },
+    {
+      "latitude": 12,
+      "longitude": 96,
+      "segments": 96,
+      "matrix_change": 0.006792731654224631,
+      "candidate_work": 0.06249302864228441
+    },
+    {
+      "latitude": 24,
+      "longitude": 48,
+      "segments": 96,
+      "matrix_change": 0.0440524445382701,
+      "candidate_work": 0.06265596634778312
+    }
+  ],
+  "terminal": {
+    "original_finest_candidate": 0.06241764292979842,
+    "source_cap": 1.09,
+    "numerical_rank": 15,
+    "rank_certified": false,
+    "max_terminal_factor_residual": 4.0765653631566855e-14,
+    "scope": "Abstract all-upper-mode current witness in manufactured passive model; no physical receiver or optimization admission."
+  },
+  "limits": [
+    "15 poloidal angular modes only; no toroidal/inductive field, no angular order convergence",
+    "60-98 km median table; 0-60 km PEC with endpoint extension below 2 km; 98-150 km manufactured near-vacuum continuation, not observation",
+    "Line uses normalized omega=1 and reference 1-ohm scale at radial 7.83 Hz, not actual frequency-dependent plasma impedance",
+    "Manufactured two-channel incident waves; no real source or load; no coupled nonlinear material evolution",
+    "Radial losses computed by port work (prior layer quadrature regression), line losses independently integrated",
+    "No CI, full checkout or Agda kernel; old boundary regression not rerun",
+    "Joint continuum gate remains open; latitude refinement dominates; no certified rank or physical net energy"
+  ],
+  "physical_admission": false
+}
