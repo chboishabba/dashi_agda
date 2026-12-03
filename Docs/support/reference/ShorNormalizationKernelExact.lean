@@ -95,6 +95,30 @@ theorem physicalEval_injective (alpha : ℂ) :
       intro h
       exact Quotient.sound h
 
+
+-- Transport the classical positive-oriented quadratic Gauss evaluation
+-- into the existing normalization kernel. The analytic Gauss evaluation
+-- itself is an explicit premise; this theorem is not a proof of it.
+theorem gaussNumeratorEval (G s : ℂ)
+    (hG : G = (1+Complex.I)*(2*s)) :
+    (1-Complex.I)*G = 4*s := by
+  rw [hG]
+  calc
+    (1-Complex.I)*((1+Complex.I)*(2*s)) =
+        (1-Complex.I^2)*(2*s) := by ring
+    _ = 4*s := by rw [Complex.I_sq]; ring
+
+theorem gaussNormalizationOfEvaluation (G s n : ℂ)
+    (hG : G = (1+Complex.I)*(2*s))
+    (hsq : s^2 = n) (hs : s ≠ 0) (hn : n ≠ 0) :
+    (1-Complex.I)*G/(4*n) = 1/s := by
+  apply (div_eq_div_iff (mul_ne_zero (by norm_num) hn) hs).2
+  rw [gaussNumeratorEval G s hG]
+  calc
+    (4*s)*s = 4*s^2 := by ring
+    _ = 1*(4*n) := by rw [hsq]; ring
+
+#print axioms gaussNormalizationOfEvaluation
 #print axioms injective_outside
 #print axioms inside_kernel
 #print axioms physicalEval_injective

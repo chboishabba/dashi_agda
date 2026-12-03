@@ -156,3 +156,25 @@ module Arithmetic (p : Poly) where
 -- The field/monic reduction theorem is separately owned in the pinned
 -- Lean source. Nothing here asserts that the Agda and Lean kernels
 -- have identified those representations.
+
+
+-- One effective enlarged coefficient carrier for the original positive
+-- Nth root and its inverse-square-root normalization. Literal numerator
+-- of the classical quadratic Gauss sum (1-X^N)*sum_{a<4N} X^(a*a).
+-- The denominator is the positive integer 4N; no factoring oracle.
+-- This baseline uses the existing monic producer, retaining refusal.
+-- Faithful evaluation at the positive primitive 4Nth root and the
+-- classical Gauss evaluation are separate proof obligations.
+gaussPolynomial : Nat → Poly
+gaussPolynomial zero = []
+gaussPolynomial (suc a) =
+  add (gaussPolynomial a) (shift (1ℚ ∷ []) (a * a))
+
+normalizationNumerator : Nat → Maybe (Poly × Nat)
+normalizationNumerator zero = nothing
+normalizationNumerator (suc n) =
+  let q = suc n
+      m = 4 * q
+      numerator = mul (add (1ℚ ∷ []) (neg (shift (1ℚ ∷ []) q))) (gaussPolynomial m)
+  in bind (cyclotomic m) λ phi →
+       bind (remainder phi numerator) λ r → just (r , m)

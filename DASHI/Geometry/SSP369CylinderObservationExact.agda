@@ -4,6 +4,7 @@ module DASHI.Geometry.SSP369CylinderObservationExact where
 -- choices at internal nodes. This is deterministic replay; the law
 -- of the input ticket and integer scaling are separate authorities.
 open import Agda.Builtin.Nat using (Nat; zero; suc)
+import Agda.Builtin.Bool
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.List.Base using (List)
 open import Data.Maybe.Base using (Maybe; just; nothing)
@@ -222,3 +223,81 @@ observeComplete {n} t fs u h with check u 0ℚ (triangle (whole n) t fs) in eq
   where
   nothingNotJust : ∀ {A : Set} {x : A} → nothing ≡ just x → ⊥
   nothingNotJust ()
+
+
+-- J+1 accounting on the actual native Route, not a new address.
+-- This counts one root read and two logical child reads per route
+-- edge with retained parent mass; it is not an evaluator timing proof.
+import Data.Nat.Base as N
+import Data.Nat.Properties as NP
+import DASHI.Foundations.MarkedUnitExtensionCore as Marked
+import DASHI.Foundations.JChartSuccessorBoundary as Chart
+
+queryBudget : Nat → Nat
+queryBudget zero = suc zero
+queryBudget (suc j) = suc (suc (queryBudget j))
+
+routeQueries : ∀ {n} {c : Cylinder n} {p : Site n} → Route c p → Nat
+routeQueries (atLeaf p) = suc zero
+routeQueries (through a r) = suc (suc (routeQueries r))
+
+routeQueriesExact : ∀ {n} {c : Cylinder n} {p : Site n}
+  (r : Route c p) → routeQueries r ≡ queryBudget (freeCount c)
+routeQueriesExact (atLeaf p) = refl
+routeQueriesExact (through {c = c} a r) =
+  cong (λ k → suc (suc k))
+    (trans (routeQueriesExact r) (cong queryBudget (childCount c a)))
+
+rootRouteQueries : ∀ {n} {p : Site n} (r : Route (whole n) p) →
+  routeQueries r ≡ queryBudget n
+rootRouteQueries {n} r =
+  trans (routeQueriesExact r) (cong queryBudget (wholeCount n))
+
+queryDouble : Nat → Nat
+queryDouble zero = zero
+queryDouble (suc j) = suc (suc (queryDouble j))
+
+queryCompletion : ∀ j → suc (queryBudget j) ≡ queryDouble (suc j)
+queryCompletion zero = refl
+queryCompletion (suc j) = cong (λ k → suc (suc k)) (queryCompletion j)
+
+dyadicPredecessor : Nat → Nat
+dyadicPredecessor zero = zero
+dyadicPredecessor (suc k) = queryBudget (dyadicPredecessor k)
+
+dyadicCompleted : Nat → Nat
+dyadicCompleted zero = suc zero
+dyadicCompleted (suc k) = queryDouble (dyadicCompleted k)
+
+dyadicCompletionExact : ∀ k → suc (dyadicPredecessor k) ≡ dyadicCompleted k
+dyadicCompletionExact zero = refl
+dyadicCompletionExact (suc k) =
+  trans (queryCompletion (dyadicPredecessor k))
+    (cong queryDouble (dyadicCompletionExact k))
+
+queryMarkedCompletion : Nat → Marked.MarkedUnitExtension
+queryMarkedCompletion j = record
+  { carrierMeasure = queryBudget j
+  ; unitMeasure = 1
+  ; extendedMeasure = suc (queryBudget j)
+  ; unitIsOne = refl
+  ; extensionExact = trans (NP.+-suc (queryBudget j) zero)
+      (cong suc (NP.+-identityʳ (queryBudget j)))
+  ; unitOrigin = Marked.freshExternalUnit
+  ; carrierLabel = "logical native route query budget"
+  ; unitLabel = "fresh bookkeeping completion, not an executed mass query"
+  ; extendedLabel = "completed query carrier"
+  ; originRetainedAfterExtension = Agda.Builtin.Bool.true
+  ; internalSubobjectClaimed = Agda.Builtin.Bool.false
+  ; semanticIdentityWithOtherCarriersClaimed = Agda.Builtin.Bool.false
+  }
+
+queryChartSuccessor : ∀ j → Chart.chartNat (Chart.nextChart (Chart.chart (queryBudget j))) ≡
+  queryDouble (suc j)
+queryChartSuccessor j = queryCompletion j
+
+-- A retained dyadic cell entirely inside the actual leaf interval
+-- certifies every point in it. Bounded straddling cells must refuse.
+containedTicket : ∀ {u a b lo w} →
+  lo ≤ a → b ≤ lo + w → a ≤ u → u < b → Inside u lo w
+containedTicket l h a b = inside (RP.≤-trans l a) (RP.<-≤-trans b h)

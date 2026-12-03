@@ -107,4 +107,60 @@ def main():
         assert walk(d,N,u,read)[0]==p; routes+=1
     print(f'PASS {counts} prefix counts, {routes} ticket routes, {refusals} range refusals, {tapes} exhaustive tapes; zero/unit and depth-40 controls')
 
-if __name__=='__main__': main()
+def walk_bits(n,N,tape,read):
+    """One dyadic input cell; retain its prefix across native children.
+    No denominator clearing, root rejection, or child RNG. A finite tape
+    can refuse; return path (or None), consumed bits, child mass queries.
+    """
+    if N<=0:return None,0,0
+    p=();lo=0;m=N;z=0;B=1;used=reads=0
+    for _ in range(n):
+        a,b=(read(p+(j,)) for j in (0,1));reads+=2
+        assert 0<=a and 0<=b and a+b<=m
+        c=lo+a;d=c+b
+        while True:
+            left=N*z;right=N*(z+1)
+            if right<=c*B:j=0;m=a;break
+            if left>=d*B:j=2;lo=d;m-=a+b;break
+            if left>=c*B and right<=d*B:j=1;lo=c;m=b;break
+            if used==len(tape):return None,used,reads
+            bit=tape[used];assert bit in (0,1)
+            z=2*z+bit;B*=2;used+=1
+        p+=(j,)
+        assert m>0 and lo*B<=N*z and N*(z+1)<=(lo+m)*B
+    return p,used,reads
+
+
+def check_interval():
+    rng=Random(369);cases=tapes=refused=0
+    for d in range(5):
+        for _ in range(12):
+            weights={p:Q(rng.randrange(7),rng.randrange(1,8)) for p in product(range(3),repeat=d)}
+            pref=defaultdict(int)
+            for p,w in weights.items():
+                for k in range(d+1):pref[p[:k]]+=w
+            N=pref[()]
+            if not N:continue
+            for K in (0,3,6,9):
+                B=1<<K;counts=Counter()
+                intervals=[];lo=0
+                for p,w in weights.items():intervals.append((p,lo,lo+w));lo+=w
+                for z in range(B):
+                    bits=tuple((z>>i)&1 for i in reversed(range(K)))
+                    p,u,q=walk_bits(d,N,bits,pref.__getitem__)
+                    expected=next((p for p,a,b in intervals if a*B<=N*z and N*(z+1)<=b*B),None)
+                    assert p==expected and u<=K and q<=2*d
+                    counts[p]+=1;tapes+=1
+                assert counts[None]<=sum(w>0 for w in weights.values())-1
+                refused+=counts[None];cases+=1
+    assert walk_bits(1,0,(),lambda p:0)==(None,0,0)
+    print('PASS',cases,'distribution/cap cases',tapes,'exhaustive tapes',refused,'refusals')
+    # Actual compact evaluator, not an expanded amplitude table.
+    d=63;t=8;fs=[((1,0,-1),)*d];N=mass(fs,(),t)
+    assert N==6**(2*d)*2**d*(3-d)**(2*t)
+    p,b,q=walk_bits(d,N,(0,)*d,lambda p:mass(fs,p,t))
+    assert p==(0,)*d and b==d and q+1==127
+
+
+if __name__=='__main__':
+    main();check_interval()
