@@ -161,3 +161,64 @@ module Selector (F : Set) (zeroF oneF : F)
   roundConsistency : ∀ {n} (f : Point (suc n) → F) →
     sumBoolean f ≡ add (roundPolynomial f zeroF) (roundPolynomial f oneF)
   roundConsistency f = refl
+
+  -- Weighted Boolean zero-check is exactly the MLE, by distributivity.
+  -- This is the honest algebra underneath Spartan, not its random-oracle
+  -- soundness or the WHIR opening theorem.
+  module Weighted
+    (mulAssoc : ∀ a b c → mul (mul a b) c ≡ mul a (mul b c))
+    (mulComm : ∀ a b → mul a b ≡ mul b a)
+    (distribute : ∀ a b c → mul a (add b c) ≡ add (mul a b) (mul a c)) where
+
+    sumAddress : ∀ {n} → (Address n → F) → F
+    sumAddress {zero} f = f end
+    sumAddress {suc n} f =
+      add (sumAddress (λ p → f (low p))) (sumAddress (λ p → f (high p)))
+
+    sumCong : ∀ {n} (f g : Address n → F) →
+      (∀ p → f p ≡ g p) → sumAddress f ≡ sumAddress g
+    sumCong {zero} f g h = h end
+    sumCong {suc n} f g h =
+      cong₂ add (sumCong (λ p → f (low p)) (λ p → g (low p)) (λ p → h (low p)))
+                (sumCong (λ p → f (high p)) (λ p → g (high p)) (λ p → h (high p)))
+
+    sumScale : ∀ {n} (s : F) (f : Address n → F) →
+      sumAddress (λ p → mul s (f p)) ≡ mul s (sumAddress f)
+    sumScale {zero} s f = refl
+    sumScale {suc n} s f =
+      trans (cong₂ add (sumScale s (λ p → f (low p)))
+                       (sumScale s (λ p → f (high p))))
+        (sym (distribute s (sumAddress (λ p → f (low p)))
+                           (sumAddress (λ p → f (high p)))))
+
+    weight : ∀ {n} → Point n → Address n → F
+    weight nil end = oneF
+    weight (coord x p) (low q) = mul (oneMinus x) (weight p q)
+    weight (coord x p) (high q) = mul x (weight p q)
+
+    weightedMLE : ∀ {n} (t : Cube n) (p : Point n) →
+      sumAddress (λ q → mul (weight p q) (at t q)) ≡ mle t p
+    weightedMLE (leaf v) nil = leftOneMul v
+    weightedMLE (branch l r) (coord x p) =
+      cong₂ add
+        (trans (sumCong _ _ (λ q → mulAssoc (oneMinus x) (weight p q) (at l q)))
+          (trans (sumScale (oneMinus x) (λ q → mul (weight p q) (at l q)))
+            (cong (mul (oneMinus x)) (weightedMLE l p))))
+        (trans (sumCong _ _ (λ q → mulAssoc x (weight p q) (at r q)))
+          (trans (sumScale x (λ q → mul (weight p q) (at r q)))
+            (cong (mul x) (weightedMLE r p))))
+
+    module WeightedResidual (sub : F → F → F) where
+      module R = Residual sub
+
+      -- The actual product of three MLEs is evaluated on Boolean
+      -- addresses; no equality with residual MLE off that cube.
+      weightedZeroCheck : ∀ {n} (a b c : Cube n) (tau : Point n) →
+        sumAddress (λ q → mul (weight tau q)
+          (sub (mul (mle a (embed q)) (mle b (embed q))) (mle c (embed q))))
+        ≡ mle (R.residual a b c) tau
+      weightedZeroCheck a b c tau =
+        trans (sumCong _ _ (λ q → cong (mul (weight tau q))
+          (trans (sym (R.productExtensionAtBoolean a b c q))
+            (selectorExact (R.residual a b c) q))))
+          (weightedMLE (R.residual a b c) tau)
