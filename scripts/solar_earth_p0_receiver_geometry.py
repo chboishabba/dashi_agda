@@ -1,0 +1,132 @@
+"""Geometry-derived receiver ports on the existing Maxwell complex.
+Conditional cochain model, not a calibrated physical receiver or deployment.
+"""
+import numpy as np
+from solar_earth_p0_terminal import terminal, herm
+
+
+def ports(G,C,regions,specs):
+    G,C=np.asarray(G),np.asarray(C)
+    if G.ndim!=2 or C.ndim!=2 or C.shape[1]!=len(G) or len(regions)!=G.shape[1]:
+        raise ValueError("complex support")
+    if not np.array_equal(G,np.sign(G)) or np.any((G==1).sum(1)!=1) or np.any((G==-1).sum(1)!=1) or np.any(C@G):
+        raise ValueError("oriented complex")
+    columns=[]; ids=set()
+    for spec in specs:
+        key=spec["id"]; family=spec["family"]
+        if key in ids: raise ValueError("duplicate port")
+        ids.add(key)
+        if family in ("ground","atmospheric"):
+            # Explicit oriented contiguous path, from terminal to return.
+            p=np.zeros(len(G)); start=prev=None
+            for edge,sign in spec["path"]:
+                if not isinstance(edge,int) or not 0<=edge<len(G) or sign not in (-1,1):
+                    raise ValueError("invalid edge")
+                row=sign*G[edge]; tail=int(np.argmin(row)); head=int(np.argmax(row))
+                if prev is not None and tail!=prev: raise ValueError("disconnected path")
+                if start is None: start=tail
+                prev=head; p[edge]+=sign
+            if start is None or start==prev: raise ValueError("distinct terminals required")
+            pair=(regions[start],regions[prev])
+            if family=="ground" and pair!=("ground","ground"): raise ValueError("ground return")
+            if family=="atmospheric" and set(pair)!={"ground","air"}: raise ValueError("atmospheric return")
+            target=np.zeros(G.shape[1]); target[start]=-1; target[prev]=1
+            if not np.array_equal(G.T@p,target): raise ValueError("endpoint mismatch")
+        elif family=="inductive":
+            # A closed loop is the boundary of an explicitly supplied face chain.
+            s=np.asarray(spec["surface"],float)
+            if s.shape!=(len(C),) or not np.isfinite(s).all() or not np.array_equal(s,np.rint(s)):
+                raise ValueError("surface chain")
+            p=C.T@s
+            if np.any(G.T@p): raise ValueError("loop not closed")
+        else: raise ValueError("material/multiphase must reuse physical ports")
+        if not np.any(p): raise ValueError("zero port")
+        columns.append(p)
+    if not columns: raise ValueError("no ports")
+    B=np.column_stack(columns)
+    return B,G.T@B
+
+
+def compare(M,H,J,P,B,a,omega,L):
+    # RMS/power-normalized complex phasors. SAME incident a across designs.
+    M,H,J,P,B,a,L=map(np.asarray,(M,H,J,P,B,a,L))
+    n=len(M)
+    if any(x.shape!=(n,n) for x in (M,H,J)) or P.ndim!=2 or B.ndim!=2 or P.shape[0]!=n or B.shape[0]!=n or a.ndim!=2 or a.shape[0]!=P.shape[1] or L.shape!=(B.shape[1],)*2:
+        raise ValueError("common support")
+    if not all(np.isfinite(x).all() for x in (M,H,J,P,B,a,L)) or not np.isfinite(omega):
+        raise ValueError("nonfinite")
+    if not np.allclose(M,M.T) or not np.allclose(H,H.T) or not np.allclose(J,-J.T) or any(np.iscomplexobj(x) for x in (M,H,J,P,B)):
+        raise ValueError("real storage/loss/exchange")
+    if np.linalg.eigvalsh(M).min()<=0 or np.linalg.eigvalsh(H).min()<0 or np.linalg.eigvalsh(herm(L)).min()<0:
+        raise ValueError("passive metrics")
+    A=H-J+P@P.T+1j*omega*M
+    F=2*P@a
+    # Rank quotient for ideal bound only; retain physical coordinates for L.
+    U,s,_=np.linalg.svd(B,full_matrices=False)
+    rank=int(np.linalg.matrix_rank(B))
+    if not rank: raise ValueError("zero support")
+    Q=U[:,:rank]
+    _,_,_,_,_,upper=terminal(A,Q,F)
+    x=np.linalg.solve(A+B@L@B.T,F); effort=B.T@x; current=L@effort
+    outgoing=a-P.T@x
+    natural=float(np.vdot(a,a).real-np.vdot(outgoing,outgoing).real)
+    loss=float(np.vdot(x,H@x).real); load=float(np.vdot(effort,current).real)
+    return dict(rank=rank,ideal_upper=upper,load_input=load,natural=natural,
+                environmental_loss=loss,residual=natural-loss-load,
+                outgoing=outgoing,state=x,physical_admission=False)
+
+
+def causal_admittance(G,T,K,omega):
+    G,T,K=map(np.asarray,(G,T,K))
+    if G.ndim!=2 or K.ndim!=2 or G.shape[0]!=G.shape[1] or K.shape[0]!=K.shape[1] or T.shape!=(len(G),len(K)) or not all(np.isfinite(x).all() and not np.iscomplexobj(x) for x in (G,T,K)):
+        raise ValueError("causal load shape")
+    if any(not np.allclose(x,x.T) or np.linalg.eigvalsh(x).min()<=0 for x in (G,K)):
+        raise ValueError("causal load metric")
+    return G+T@np.linalg.solve(np.eye(len(K))+1j*omega*K,T.T)
+
+
+def c3(A,B,S):
+    # S signed/orthogonal state action; R cycles three physical port columns.
+    A,B,S=map(np.asarray,(A,B,S))
+    R=np.roll(np.eye(3),1,axis=0)
+    if B.shape!=(len(A),3) or S.shape!=A.shape or not np.allclose(S.T@S,np.eye(len(A))) or not np.allclose(S@S@S,np.eye(len(A))):
+        raise ValueError("C3 action")
+    w=np.exp(2j*np.pi/3); V=np.array([[1,1,1],[1,w,w*w],[1,w*w,w]])/np.sqrt(3)
+    intertwiner=np.linalg.norm(S@B-B@R)
+    commutator=np.linalg.norm(S@A-A@S)
+    return dict(intertwiner=intertwiner,commutator=commutator,modes=B@V,
+                symmetry_admitted=bool(np.allclose(S@B,B@R) and np.allclose(S@A,A@S)),
+                physical_admission=False)
+
+
+def selftest():
+    G=np.array([[-1,1,0], [0,-1,1], [1,0,-1]])
+    C=np.array([[1,1,1]])
+    specs=[dict(id="g",family="ground",path=[(0,1)]),
+           dict(id="a",family="atmospheric",path=[(1,1)]),
+           dict(id="l",family="inductive",surface=[1])]
+    B,E=ports(G,C,["ground","ground","air"],specs)
+    rng=np.random.default_rng(369); checks=0
+    for _ in range(64):
+        X=rng.normal(size=(3,3)); M=X.T@X+np.eye(3); H=np.eye(3); J=X-X.T
+        P=rng.normal(size=(3,2)); a=rng.normal(size=(2,2))+1j*rng.normal(size=(2,2))
+        w=rng.uniform(.1,3); L=causal_admittance(np.eye(3),np.eye(3),np.eye(3),w)
+        y=compare(M,H,J,P,B,a,w,L)
+        assert np.array_equal(E[:,2],np.zeros(3)); checks+=1
+        assert np.array_equal(E[:,0],G[0]); checks+=1
+        assert abs(y["residual"])<1e-10; checks+=1
+        assert 0<=y["load_input"]<=y["ideal_upper"]+1e-10; checks+=1
+        assert y["natural"]<=np.vdot(a,a).real+1e-10; checks+=1
+        z=compare(M,H,J,P,np.column_stack((B,B[:,0])),a,w,np.eye(4))
+        assert z["rank"]==y["rank"] and np.isclose(z["ideal_upper"],y["ideal_upper"]); checks+=1
+        assert np.isclose(compare(M,H,J,P,B,a*0,w,L)["load_input"],0); checks+=1
+        R=np.roll(np.eye(3),1,axis=0)
+        assert c3(2*np.eye(3)+R+R.T,np.eye(3),R)["symmetry_admitted"]; checks+=1
+        assert not c3(np.diag([1.,2.,3.]),np.eye(3),R)["symmetry_admitted"]; checks+=1
+        try: ports(G,C,["ground","ground","air"],[dict(id="bad",family="ground",path=[(0,1),(2,1)])])
+        except ValueError: checks+=1
+        else: raise AssertionError("disconnected port admitted")
+    print(f"{checks}/{checks} conditional receiver geometry checks PASS")
+
+
+if __name__=="__main__": selftest()
