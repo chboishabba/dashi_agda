@@ -172,4 +172,55 @@ end Table
 #print axioms rawBounds_from_table
 #print axioms certified_from_table
 
+
+
+section Acceptance
+open DASHI.ShorCanonicalComplexCharacterExact
+open DASHI.ShorBornCumulativeWeldExact
+open DASHI.ShorGridLawCouplingExact
+open scoped ENNReal
+variable {Target : Type*} [Fintype Target]
+
+-- Literal reference-table acceptance, not a native coefficient producer.
+-- No positive-mass or numerical-width oracle is required by this check.
+def acceptTable {N : ℕ+} (R : Matrix (ZMod N) Target Rect)
+    (eps : ℚ) : Option Cuts :=
+  acceptBounds (N : ℕ) (buildBounds (rowBalls R)) eps
+
+theorem acceptTable_sound {N : ℕ+} (R : Matrix (ZMod N) Target Rect)
+    (T : Matrix (ZMod N) Target ℂ) (h : ∀ i j, (R i j).sound (T i j))
+    (eps : ℚ) (c : Cuts) (ha : acceptTable R eps = some c) :
+    0 < totalMass T ∧ Certified (weights T) c (eps : ℝ) := by
+  let b := buildBounds (rowBalls R)
+  have ha' : acceptBounds (N : ℕ) b eps = some c := ha
+  obtain ⟨hp,he⟩ := acceptBounds_exact _ _ _ _ ha'
+  obtain ⟨hpos,hn,hwidth⟩ := paid_real _ _ _ hp
+  have hc : RawCertified (rawWeights T) (totalMass T) b :=
+    rawBounds_from_table R T h hpos
+  have hlen : (rawWeights T).length = (N : ℕ) := by simp [rawWeights]
+  refine ⟨hpos.trans_le hc.totalLo, ?_⟩
+  rw [he]
+  apply born_certified_from_precision T b hc eps hn
+  intro i hi
+  exact hwidth i (by simpa only [hlen] using hi)
+
+-- Direct terminal numerical guarantee: the admitted bounds concern
+-- this same original table; a refusal is not a new sampled outcome.
+theorem acceptTable_refusal_bound {N : ℕ+}
+    (R : Matrix (ZMod N) Target Rect) (T : Matrix (ZMod N) Target ℂ)
+    (h : ∀ i j, (R i j).sound (T i j))
+    (eps : ℚ) (c : Cuts) (ha : acceptTable R eps = some c)
+    (d : ℕ) [NeZero d] :
+    gridLaw (N : ℕ) c d none ≤
+      ENNReal.ofReal (2*((N : ℕ)+1 : ℕ)*((eps : ℝ)+1/(d : ℝ))) := by
+  obtain ⟨hm,hc⟩ := acceptTable_sound R T h eps c ha
+  have hb := refusal_law_bound (weights T) (weights_nonnegative T hm)
+    (weights_normalized T hm) c (eps : ℝ) hc d
+  simpa only [weights_length T] using hb
+
+end Acceptance
+
+#print axioms acceptTable_sound
+#print axioms acceptTable_refusal_bound
+
 end DASHI.ShorEnclosedMassCutExact
