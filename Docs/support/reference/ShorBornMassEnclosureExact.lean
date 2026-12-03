@@ -121,4 +121,69 @@ end Born
 
 #print axioms normalized_certified
 #print axioms born_certified
+
+
+-- Quantitative reverse precision payment. No assumption that the
+-- lower cumulative endpoint is nonnegative; soundness suffices.
+theorem normalized_width_bound (lo hi l h : ℝ)
+    (hl : 0 < l) (hlh : l ≤ h) (hlo : lo ≤ h) :
+    hi/l-lo/h ≤ ((hi-lo)+(h-l))/l := by
+  have hp : 0 < h := hl.trans_le hlh
+  have hr : lo/h ≤ 1 := (div_le_iff₀ hp).2 (by simpa using hlo)
+  have he : hi/l-lo/h = ((hi-lo)+(lo/h)*(h-l))/l := by
+    field_simp [ne_of_gt hl,ne_of_gt hp] <;> ring
+  rw [he]
+  apply div_le_div_of_nonneg_right _ hl.le
+  have hh := mul_le_mul_of_nonneg_right hr (sub_nonneg.mpr hlh)
+  linarith
+
+-- If an enclosure around positive total mass has radius at most
+-- one quarter of that mass, its lower endpoint is at least half
+-- the actual mass. This pays a positive-denominator certificate
+-- once the earlier enclosure producer has the declared precision.
+theorem positive_total_from_radius (c r M : ℝ) (hM : 0 < M)
+    (contains : |M-c| ≤ r) (small : 4*r ≤ M) :
+    M/2 ≤ c-r ∧ 0 < c-r := by
+  have h := (abs_le.mp contains).2
+  constructor <;> linarith
+
+theorem width_from_raw (raw : List ℝ) (b : RawBounds)
+    (hn : ∀ r ∈ raw, 0 ≤ r) (hb : RawCertified raw raw.sum b)
+    (eps : ℝ)
+    (pay : ∀ i ≤ raw.length,
+      ((b.upper i : ℝ)-(b.lower i : ℝ))+
+        ((b.totalUpper : ℝ)-(b.totalLower : ℝ)) ≤
+          eps*(b.totalLower : ℝ)) :
+    ∀ i ≤ raw.length,
+      ((normalized b).upper i : ℝ) - ((normalized b).lower i : ℝ) ≤ eps := by
+  intro i hi
+  have hlo : (b.lower i : ℝ) ≤ (b.totalUpper : ℝ) :=
+    (hb.lo i hi).trans ((cut_le_sum raw hn i).trans hb.totalHi)
+  simp only [normalized,Rat.cast_div]
+  exact (normalized_width_bound _ _ _ _ hb.positive
+    (hb.totalLo.trans hb.totalHi) hlo).trans
+      ((div_le_iff₀ hb.positive).2 (pay i hi))
+
+section QuantitativeBorn
+variable {Target : Type*} [Fintype Target]
+
+theorem born_certified_from_precision {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
+    (b : RawBounds) (hb : RawCertified (rawWeights T) (totalMass T) b)
+    (eps : ℝ) (he : 0 ≤ eps)
+    (pay : ∀ i ≤ (rawWeights T).length,
+      ((b.upper i : ℝ)-(b.lower i : ℝ))+
+        ((b.totalUpper : ℝ)-(b.totalLower : ℝ)) ≤
+          eps*(b.totalLower : ℝ)) :
+    Certified (weights T) (normalized b) eps := by
+  apply born_certified T b hb eps he
+  have hb' : RawCertified (rawWeights T) (rawWeights T).sum b := by
+    rw [rawWeights_total]
+    exact hb
+  exact width_from_raw _ _ (rawWeights_nonnegative T) hb' eps pay
+end QuantitativeBorn
+
+#print axioms normalized_width_bound
+#print axioms positive_total_from_radius
+#print axioms born_certified_from_precision
+
 end DASHI.ShorBornMassEnclosureExact
