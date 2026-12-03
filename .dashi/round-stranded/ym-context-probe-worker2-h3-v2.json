@@ -1,0 +1,49 @@
+{
+  "deletion_authorized": false,
+  "purpose": "Agda context probe receipt; batch evidence never authorizes deletion",
+  "receipt": {
+    "authorization": "batch-evidence-only",
+    "batch_key": "5980100fc0f9c2b3426fc7b6f8a03b000a72a2a6f4adc251d251decd2366a497",
+    "command": "DASHI_NO_TMUX=1 AGDA_JOBS=1 DASHI_AGDA_RSS_LIMIT_MB=49152 scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda",
+    "consumer": "DASHI.Physics.YangMills.YangMillsClayCMP119CoreSemigroupH3Exact",
+    "consumer_path": "DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda",
+    "failure_class": "parse-error",
+    "first_diagnostic": "/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda:338.49: error: [ParseError] =<ERROR>",
+    "output_tail": "Logging Agda output to: /home/c/.gemini/antigravity/scratch/dashi-agda29-parallel-check-20261129-083841-DASHI__Physics__YangMills__YangMillsClayCMP119CoreSemigroupH3Exact.agda.log\nAgda RSS guard: 49152 MiB\nChecking: DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda\n/root/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda:338.49: error: [ParseError]\n=<ERROR> \n        Pinned.reconstructedH...\nAgda failed for: DASHI/Physics/YangMills/YangMillsClayCMP119CoreSemigroupH3Exact.agda\n",
+    "probe_kind": "import-removal-batch",
+    "removed_historical_modules": [
+      "DASHI.Physics.YangMills.BalabanOSIndexedTransferCoordinateRound331Exact",
+      "DASHI.Physics.YangMills.BalabanTransferEnergyDecayRatioCoordinateRound302Exact",
+      "DASHI.Physics.YangMills.BalabanPairwiseMassRateFromTransferCoordinateRound311Exact",
+      "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+      "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact"
+    ],
+    "removed_imports": [
+      {
+        "historical_module": "DASHI.Physics.YangMills.BalabanOSIndexedTransferCoordinateRound331Exact",
+        "line": 34
+      },
+      {
+        "historical_module": "DASHI.Physics.YangMills.BalabanTransferEnergyDecayRatioCoordinateRound302Exact",
+        "line": 35
+      },
+      {
+        "historical_module": "DASHI.Physics.YangMills.BalabanPairwiseMassRateFromTransferCoordinateRound311Exact",
+        "line": 36
+      },
+      {
+        "historical_module": "DASHI.Physics.YangMills.BalabanContinuumCovarianceSpectrumConstructorRound281Exact",
+        "line": 39
+      },
+      {
+        "historical_module": "DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact",
+        "line": 40
+      }
+    ],
+    "removed_line_count": 5,
+    "returncode": 42,
+    "source_sha256": "21da12087595d9b1d96d3dad3f76237e19e6467d4ab9b4cfb97152866bb9d9ba",
+    "status": "probe-fail"
+  },
+  "schema_version": 2
+}

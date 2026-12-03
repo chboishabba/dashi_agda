@@ -1,0 +1,30 @@
+{
+  "agda_invoked": false,
+  "applied_consensus_rewrites": [],
+  "applied_generated_repairs": [],
+  "applied_probe_receipts": [],
+  "applied_rewrites": [],
+  "applied_static_safe_removals": [],
+  "completed_at": "2026-12-01T05:42:42.125781+00:00",
+  "deletion_authorized": false,
+  "deletion_candidate_count": 0,
+  "mapping_count": 3,
+  "preflight": {
+    "fixed_count": 0,
+    "target_count": 227
+  },
+  "preflight_ran": false,
+  "purpose": "checkpointed mechanical YM historical-R migration lifecycle receipt",
+  "quarantined_deletions": [],
+  "schema_version": 1,
+  "stages": [
+    "deletion-gate-plan",
+    "exact-terminal-mapping-promotion",
+    "exact-context-probe-receipt-application",
+    "symbol-owner-index",
+    "static-context-safe-import-removal",
+    "canonical-rewrite-application",
+    "baseline-clean-consensus-rewrite-application",
+    "derived-report-refresh"
+  ]
+}

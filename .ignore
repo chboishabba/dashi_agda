@@ -30,3 +30,6 @@ Docs/archive/
 # Orchestrator history and log archives
 .autonomous-orchestrator/log_archive/
 logs/
+
+# Archived historical sources and generated receipts
+.dashi/

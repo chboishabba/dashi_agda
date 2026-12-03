@@ -1,0 +1,57 @@
+{
+  "bundle_count": 3,
+  "declaration_count": 4,
+  "evidence_counts": {
+    "no-current-owner": 4
+  },
+  "policy": {
+    "deletion_authorized": false,
+    "no_recipient_assignment": true,
+    "same_name_is_candidate_only": true
+  },
+  "purpose": "fail-closed owner discovery for unresolved shared structural bundles",
+  "rows": [
+    {
+      "bundle_action": "no-existing-owner-evidence",
+      "declarations": [
+        {
+          "candidate_modules": [],
+          "evidence": "no-current-owner",
+          "name": "unifiedPresentCutSchwingerRecoveryCompilerLevel"
+        },
+        {
+          "candidate_modules": [],
+          "evidence": "no-current-owner",
+          "name": "literalUnifiedPresentCutSchwingerRecoveryLevel"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact",
+      "recipient_status": "status-owner-review-required"
+    },
+    {
+      "bundle_action": "no-existing-owner-evidence",
+      "declarations": [
+        {
+          "candidate_modules": [],
+          "evidence": "no-current-owner",
+          "name": "BetaDrivenCMP119ResidualFamily"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+      "recipient_status": "recipient-review-required"
+    },
+    {
+      "bundle_action": "no-existing-owner-evidence",
+      "declarations": [
+        {
+          "candidate_modules": [],
+          "evidence": "no-current-owner",
+          "name": "FiniteVolumeReopeningPresentation"
+        }
+      ],
+      "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+      "recipient_status": "recipient-review-required"
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,122 @@
+{
+  "bundle_count": 3,
+  "bundles": [
+    {
+      "candidates": [
+        {
+          "cycle_risk": false,
+          "cycle_risk_consumers": [],
+          "imports_historical_source_directly": true,
+          "live_consumers_already_importing_owner": [],
+          "module": "DASHI.Core.SourceExactFrontierBidiCrossPollination2026",
+          "round_import_count": 2,
+          "round_imports": [
+            "DASHI.Physics.Closure.NSTriadKNHighestAlphaFrontierRound285Exact",
+            "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact"
+          ],
+          "source_exists": true,
+          "static_score": -16,
+          "static_status": "reject-direct-historical-import"
+        },
+        {
+          "cycle_risk": false,
+          "cycle_risk_consumers": [],
+          "imports_historical_source_directly": true,
+          "live_consumers_already_importing_owner": [],
+          "module": "DASHI.Physics.YangMills.BalabanActiveSourceDiscriminator2026Exact",
+          "round_import_count": 1,
+          "round_imports": [
+            "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact"
+          ],
+          "source_exists": true,
+          "static_score": -16,
+          "static_status": "reject-direct-historical-import"
+        }
+      ],
+      "consumer_count": 1,
+      "historical_module": "DASHI.Physics.YangMills.BalabanUnifiedPresentCutSchwingerRecoveryRound140Exact",
+      "policy": "static ranking only; no recipient assignment or rewrite authorized",
+      "recommendation": "semantic-record-compatibility-review",
+      "source_kind": "metadata-status-surface"
+    },
+    {
+      "candidates": [
+        {
+          "cycle_risk": false,
+          "cycle_risk_consumers": [],
+          "imports_historical_source_directly": false,
+          "live_consumers_already_importing_owner": [],
+          "module": "DASHI.Physics.YangMills.Balaban1989BetaDrivenCompleteDensityFlowExact",
+          "round_import_count": 0,
+          "round_imports": [],
+          "source_exists": true,
+          "static_score": 7,
+          "static_status": "static-owner-candidate"
+        },
+        {
+          "cycle_risk": false,
+          "cycle_risk_consumers": [],
+          "imports_historical_source_directly": false,
+          "live_consumers_already_importing_owner": [],
+          "module": "DASHI.Physics.YangMills.BalabanCMP119Section2CompleteDensityDictionaryExact",
+          "round_import_count": 0,
+          "round_imports": [],
+          "source_exists": true,
+          "static_score": 7,
+          "static_status": "static-owner-candidate"
+        }
+      ],
+      "consumer_count": 29,
+      "historical_module": "DASHI.Physics.YangMills.BalabanBetaDrivenCMP119ResidualFamilyRound219Exact",
+      "policy": "static ranking only; no recipient assignment or rewrite authorized",
+      "recommendation": "semantic-record-compatibility-review",
+      "source_kind": "shared-structural-record"
+    },
+    {
+      "candidates": [
+        {
+          "cycle_risk": false,
+          "cycle_risk_consumers": [],
+          "imports_historical_source_directly": false,
+          "live_consumers_already_importing_owner": [
+            "DASHI.Physics.YangMills.BalabanClayGate4ReferenceToFiniteRGProbabilityExact",
+            "DASHI.Physics.YangMills.BalabanFiniteRGProbabilityExpectationSemanticsExact",
+            "DASHI.Physics.YangMills.BalabanFiniteVolumeCanonicalGate4PresentationExact"
+          ],
+          "module": "DASHI.Physics.YangMills.BalabanFiniteRGObservableReopeningExact",
+          "round_import_count": 0,
+          "round_imports": [],
+          "source_exists": true,
+          "static_score": 9,
+          "static_status": "static-owner-candidate"
+        },
+        {
+          "cycle_risk": true,
+          "cycle_risk_consumers": [
+            "DASHI.Physics.YangMills.BalabanClayGate4ReferenceToFiniteRGProbabilityExact",
+            "DASHI.Physics.YangMills.BalabanFiniteRGProbabilityExpectationSemanticsExact"
+          ],
+          "imports_historical_source_directly": true,
+          "live_consumers_already_importing_owner": [],
+          "module": "DASHI.Physics.YangMills.BalabanFiniteVolumeCanonicalGate4PresentationExact",
+          "round_import_count": 1,
+          "round_imports": [
+            "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact"
+          ],
+          "source_exists": true,
+          "static_score": -36,
+          "static_status": "reject-direct-historical-import"
+        }
+      ],
+      "consumer_count": 18,
+      "historical_module": "DASHI.Physics.YangMills.BalabanFiniteVolumeReopeningPresentationRound283Exact",
+      "policy": "static ranking only; no recipient assignment or rewrite authorized",
+      "recommendation": "semantic-record-compatibility-review",
+      "source_kind": "shared-structural-record"
+    }
+  ],
+  "deletion_authorized": false,
+  "purpose": "static owner ranking for shared historical Round bundles",
+  "rewrite_authorized": false,
+  "schema_version": 1
+}

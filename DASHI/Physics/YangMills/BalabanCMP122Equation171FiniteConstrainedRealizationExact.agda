@@ -255,7 +255,7 @@ equation171SourceMassIsEmbeddedGate4TOperation :
         (PhysicalT.canonicalPhysicalTData construction)))
 equation171SourceMassIsEmbeddedGate4TOperation realization cutoff slow =
   trans
-    (Eq171.equation171DefinesTOperationMass _ cutoff slow)
+    (Eq171.equation171DefinesTOperationMass source cutoff slow)
     (trans
       (equation171IntegralIsFiniteSelectedFold realization cutoff slow)
       (sourceFiniteFoldIsEmbeddedGate4Fold realization cutoff slow))

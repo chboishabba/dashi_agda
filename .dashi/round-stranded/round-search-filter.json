@@ -1,0 +1,56 @@
+{
+  "directories": [
+    {
+      "agda_file_count": 0,
+      "eligible": true,
+      "file_count": 0,
+      "imported_source_paths": [],
+      "path": ".dashi",
+      "pattern": ".dashi/",
+      "reason": "generated migration/audit receipts"
+    },
+    {
+      "agda_file_count": 0,
+      "eligible": true,
+      "file_count": 3,
+      "imported_source_paths": [],
+      "path": ".pytest_cache",
+      "pattern": ".pytest_cache/",
+      "reason": "pytest cache"
+    },
+    {
+      "agda_file_count": 0,
+      "eligible": true,
+      "file_count": 26,
+      "imported_source_paths": [],
+      "path": "scripts/__pycache__",
+      "pattern": "scripts/__pycache__/",
+      "reason": "Python bytecode cache"
+    },
+    {
+      "agda_file_count": 0,
+      "eligible": true,
+      "file_count": 3,
+      "imported_source_paths": [],
+      "path": "tests/__pycache__",
+      "pattern": "tests/__pycache__/",
+      "reason": "Python bytecode cache"
+    }
+  ],
+  "eligible_patterns": [
+    ".dashi/",
+    ".pytest_cache/"
+  ],
+  "generated_at": "2026-12-02T03:51:56.204546+00:00",
+  "inventory": {
+    "agda_files": 3284,
+    "agda_modules": 3284
+  },
+  "policy": {
+    "filename_only_historical_filter": false,
+    "ignore_only_non_agda_unimported_surfaces": true,
+    "retain_historical_agda": true
+  },
+  "purpose": "evidence-backed default rg search-noise filter",
+  "schema_version": 1
+}

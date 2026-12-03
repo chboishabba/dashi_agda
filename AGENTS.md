@@ -162,3 +162,13 @@ with actual tensor/convection L1 differences is already derived
 mathematically and checked by exact symbolic integration. It is NOT
 a Bishop kernel receipt or A2 signed resolvent estimate.
 Read `scripts/ns_a_schwartz_fourier_same_object.py` and roadmap first.
+
+## Default proof search: historical iteration noise
+
+Use `rg -g '*.agda' PATTERN DASHI` for active proof sources. Retained
+Round/R-numbered proofs must stay visible; only generated receipts and
+recoverable quarantine are excluded by default. Use `rg --hidden --no-ignore`
+on the archive explicitly for historical recovery. Refresh both ignore files
+with `python scripts/round_migration_driver.py --tidy-search`.
+Run `python scripts/round_cleanup_acceptance.py` for final mechanical
+acceptance. Do not solve open theorems during routine tidying.
