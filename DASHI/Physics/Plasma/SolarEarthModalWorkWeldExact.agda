@@ -370,3 +370,29 @@ endpointMetricSymmetricPair a b x u y v = R.solve-∀ a b x u y v
 -- the finite symmetric matrix endpoint metric work identity. The
 -- matrix enumeration, positivity, physical material and actuator
 -- realization are separate lifts, not asserted by these ring lemmas.
+
+
+-- A weak Gauss moment is propagated only if material charge and the
+-- separately tagged nonmaterial boundary charge pay the same current.
+-- d, m, b are initial displacement/material/other charge moments.
+-- i, j are integrated signed material and other outward currents.
+-- f is the particle-transport charge increment, not a fitted current.
+weakGaussResidualStep : (d m b i j f : ℚ) →
+  ((d - i - j) - (m + f) - (b - j))
+  ≡ (d - m - b) - (i + f)
+weakGaussResidualStep d m b i j f = R.solve-∀ d m b i j f
+
+-- With f = -i the initial residual is preserved, for each weak row.
+-- An actual compatible gradient/charge/flux complex must supply f=-i.
+weakGaussSameCurrent : (d m b i j : ℚ) →
+  ((d - i - j) - (m - i) - (b - j))
+  ≡ d - m - b
+weakGaussSameCurrent d m b i j = R.solve-∀ d m b i j
+
+-- Drag heat is internal transfer, not an additional external loss.
+-- A subsequent conservative reaction remap exchanges kinetic,
+-- thermal and chemical storage while adding only its tagged input.
+materialRemapLedger : (n l h k u c r a z : ℚ) →
+  (n - l - h - k) + (h - u - c) + (r - a - z)
+  ≡ n + r - l - ((k + a) + (u + z) + c)
+materialRemapLedger n l h k u c r a z = R.solve-∀ n l h k u c r a z
