@@ -5,6 +5,9 @@ module DASHI.Crypto.WorldProveKitResidualZeroCheckExact where
 -- This is the exact finite selector/fold algebra, not a cryptographic
 -- soundness theorem. No field, code proximity or transcript security assumed.
 open import Agda.Builtin.Bool using (Bool; false; true)
+open import Agda.Builtin.List using (List; []; _∷_)
+import DASHI.ComputerScience.BinaryBalancedTernarySubcarrierExact as B
+import DASHI.Foundations.SSPTritCarrier as SSP
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Product using (_×_; _,_)
@@ -80,3 +83,81 @@ module Selector (F : Set) (zeroF oneF : F)
   -- zero-pad to a power of two, bind w to commitments and public input.
   -- A single random challenge is NOT the universal Boolean selector test.
   -- The degree/error theorem and WHIR commitment opening are separate.
+
+  -- Address transport uses the existing DASHI binary embedding (not a
+  -- redefinition of ternary digits or a replacement of the field).
+  addressBits : ∀ {n} → Address n → List Bool
+  addressBits end = []
+  addressBits (low p) = false ∷ addressBits p
+  addressBits (high p) = true ∷ addressBits p
+
+  signedAddress : ∀ {n} → Address n → List SSP.SSPTrit
+  signedAddress p = B.embedBits (addressBits p)
+
+  signedAddressRoundTrip : ∀ {n} (p : Address n) →
+    B.decodeEmbeddedBits (signedAddress p) ≡ addressBits p
+  signedAddressRoundTrip p = B.binaryTernaryStreamRoundTrip (addressBits p)
+
+  addressBitsInjective : ∀ {n} {p q : Address n} →
+    addressBits p ≡ addressBits q → p ≡ q
+  addressBitsInjective {p = end} {q = end} eq = refl
+  addressBitsInjective {p = low p} {q = low q} eq =
+    cong low (addressBitsInjective (tailEq eq))
+    where
+    tailEq : ∀ {xs ys : List Bool} → (false ∷ xs) ≡ (false ∷ ys) → xs ≡ ys
+    tailEq refl = refl
+  addressBitsInjective {p = low p} {q = high q} ()
+  addressBitsInjective {p = high p} {q = low q} ()
+  addressBitsInjective {p = high p} {q = high q} eq =
+    cong high (addressBitsInjective (tailEq eq))
+    where
+    tailEq : ∀ {xs ys : List Bool} → (true ∷ xs) ≡ (true ∷ ys) → xs ≡ ys
+    tailEq refl = refl
+
+  signedAddressInjective : ∀ {n} {p q : Address n} →
+    signedAddress p ≡ signedAddress q → p ≡ q
+  signedAddressInjective {p = p} {q = q} eq =
+    addressBitsInjective
+      (trans (sym (signedAddressRoundTrip p))
+        (trans (cong B.decodeEmbeddedBits eq) (signedAddressRoundTrip q)))
+
+  -- Componentwise residual and product-of-extensions agree at the
+  -- Boolean addresses only. Subtraction is an explicit field operation.
+  module Residual (sub : F → F → F) where
+    residual : ∀ {n} → Cube n → Cube n → Cube n → Cube n
+    residual (leaf a) (leaf b) (leaf c) = leaf (sub (mul a b) c)
+    residual (branch a a′) (branch b b′) (branch c c′) =
+      branch (residual a b c) (residual a′ b′ c′)
+
+    residualAt : ∀ {n} (a b c : Cube n) (p : Address n) →
+      at (residual a b c) p ≡ sub (mul (at a p) (at b p)) (at c p)
+    residualAt (leaf a) (leaf b) (leaf c) end = refl
+    residualAt (branch a a′) (branch b b′) (branch c c′) (low p) =
+      residualAt a b c p
+    residualAt (branch a a′) (branch b b′) (branch c c′) (high p) =
+      residualAt a′ b′ c′ p
+
+    productExtensionAtBoolean : ∀ {n} (a b c : Cube n) (p : Address n) →
+      mle (residual a b c) (embed p) ≡
+        sub (mul (mle a (embed p)) (mle b (embed p))) (mle c (embed p))
+    productExtensionAtBoolean a b c p =
+      trans (selectorExact (residual a b c) p)
+        (trans (residualAt a b c p)
+          (sym (cong₂ sub
+            (cong₂ mul (selectorExact a p) (selectorExact b p))
+            (selectorExact c p))))
+
+  -- Honest sumcheck round recurrence on a field-point function.
+  -- No degree or probabilistic conclusion is inferred from this equality.
+  sumBoolean : ∀ {n} → (Point n → F) → F
+  sumBoolean {zero} f = f nil
+  sumBoolean {suc n} f =
+    add (sumBoolean (λ p → f (coord zeroF p)))
+        (sumBoolean (λ p → f (coord oneF p)))
+
+  roundPolynomial : ∀ {n} → (Point (suc n) → F) → F → F
+  roundPolynomial f t = sumBoolean (λ p → f (coord t p))
+
+  roundConsistency : ∀ {n} (f : Point (suc n) → F) →
+    sumBoolean f ≡ add (roundPolynomial f zeroF) (roundPolynomial f oneF)
+  roundConsistency f = refl
