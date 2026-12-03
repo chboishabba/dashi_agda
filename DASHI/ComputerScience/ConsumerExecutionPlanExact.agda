@@ -14,10 +14,9 @@ module Execution (X : Set) where
   -- Each constructor owns one original transition, one surface
   -- transition, and the exact commuting square. A change of chart
   -- never silently changes the original state.
-  data Plan {A : Set} (p : X → A) :
-    {B : Set} → (X → B) → Set₁ where
-    finish : Plan p p
-    advance : ∀ {M B : Set} {q : X → M} {r : X → B} →
+  data Plan : ∀ {A B : Set} → (X → A) → (X → B) → Set₁ where
+    finish : ∀ {A : Set} {p : X → A} → Plan p p
+    advance : ∀ {A M B : Set} {p : X → A} {q : X → M} {r : X → B} →
       (fine : X → X) → (coarse : A → M) →
       (∀ x → q (fine x) ≡ coarse (p x)) →
       Plan q r → Plan p r
