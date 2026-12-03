@@ -72,6 +72,36 @@ def frontier(H,R,D,S,cap):
     return dict(lower=best['fraction'],upper=upper,witness=best,physical_admission=False,interval_certified=False)
 
 
+def reverse_cap(H,R,D,S,target):
+    """Necessary norm budget for a specified fraction; not sufficient globally."""
+    if not np.isfinite(target) or not 0<=target<=1: raise ValueError('target fraction')
+    A,Y,F,G,C=geometry(H,R,D,S)
+    if target==0: return 0.
+    r=float(np.linalg.eigvalsh(F)[-1]); d=np.linalg.eigvalsh(G)
+    c=float(np.linalg.eigvalsh(C)[0]); delta=max(0.,d[0],-d[-1])
+    if r<=0: return np.inf
+    s=target/r; end=2/(1+np.hypot(1,delta))
+    if s>end: return np.inf
+    b=np.sqrt(max(0.,1-s-(s*delta/2)**2))
+    return np.sqrt(s*c/(2-s+2*b))
+
+
+def conductivity_change_bound(B0,B1,sp0,sp1):
+    """SI low-frequency resolvent bound for identical species charge/mass.
+    Frozen local momentum law only; no physical bound on K follows by itself.
+    """
+    B0,B1,sp0,sp1=map(lambda a:np.asarray(a,float),(B0,B1,sp0,sp1))
+    if B0.shape!=(3,) or B1.shape!=(3,) or sp0.ndim!=2 or sp0.shape[1]!=4 or sp0.shape!=sp1.shape or not len(sp0):
+        raise ValueError('species geometry')
+    if not all(np.isfinite(a).all() for a in (B0,B1,sp0,sp1)) or not np.array_equal(sp0[:,1:3],sp1[:,1:3]):
+        raise ValueError('species identity')
+    if np.any(sp0[:,0]<0) or np.any(sp1[:,0]<0) or np.any(sp0[:,2:]<=0) or np.any(sp1[:,2:]<=0):
+        raise ValueError('invalid species')
+    n0,q,m,v0=sp0.T; n1,_,_,v1=sp1.T
+    dv=np.abs(v1-v0)+np.abs(q)/m*np.linalg.norm(B1-B0)
+    return float(np.sum(q*q/m*(np.abs(n1-n0)/v1+n0*dv/(v0*v1))))
+
+
 def selftest():
     rng=np.random.default_rng(369); checks=0; worst=0.
     for _ in range(64):
@@ -91,6 +121,7 @@ def selftest():
             assert abs(np.vdot(x,R@x).real-w['fraction'])<1e-9; checks+=1
             assert w['fraction']<=out['upper']+1e-9; checks+=1
         assert out['lower']<=out['upper']+1e-9; checks+=1
+        assert reverse_cap(H,R,D,S,out['lower'])<=cap+1e-9; checks+=1
         # Independent random physically supported coupling alternatives.
         for _ in range(8):
             k=S@(rng.normal(size=2)+1j*rng.normal(size=2)); k*=rng.uniform(0,cap)/np.linalg.norm(k)
@@ -103,6 +134,15 @@ def selftest():
             out=frontier([[.3]],[[.7]],[[d]],[[1.]],cap)
             assert abs(out['lower']-expected)<1e-10; checks+=1
             assert abs(out['upper']-expected)<1e-10; checks+=1
+    def sigma(B,sp):
+        x,y,z=B; skew=np.array([[0,-z,y],[z,0,-x],[-y,x,0]])
+        return sum(n*q*q/m*np.linalg.inv(v*np.eye(3)+q/m*skew) for n,q,m,v in sp)
+    for _ in range(64):
+        B0=rng.normal(size=3); B1=B0+rng.normal(size=3)*.1
+        sp0=np.array([[2.,-1.,.1,1.],[2.,1.,2.,.4]])
+        sp1=sp0.copy(); sp1[:,0]*=rng.uniform(.5,2,2); sp1[:,3]*=rng.uniform(.5,2,2)
+        assert np.linalg.norm(sigma(B1,sp1)-sigma(B0,sp0),2)<=conductivity_change_bound(B0,B1,sp0,sp1)+1e-10; checks+=1
+        assert conductivity_change_bound(B0,B0,sp0,sp0)==0.; checks+=1
     print(f'{checks}/{checks} structured coupling checks PASS; worst state residual {worst:.3g}')
 
 if __name__=='__main__': selftest()
