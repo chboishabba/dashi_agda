@@ -39,7 +39,7 @@ def count(fs,p,t,D):
     assert z.denominator==1 and z>=0
     return z.numerator
 
-def walk(n,N,u,read):
+def walk(n,N,u,read,advance=None):
     if not 0<=u<N: return None
     p=(); reads=0; lo=0; m=N
     for _ in range(n):
@@ -49,6 +49,7 @@ def walk(n,N,u,read):
         elif u<a+b: j=1; u-=a; lo+=a; m=b
         else: j=2; u-=a+b; lo+=a+b; m-=a+b
         p+=(j,)
+        if advance is not None:advance(j)
         assert 0<=u<m
     return p,lo,m,reads
 
@@ -166,6 +167,7 @@ def check_interval():
     assert online.queries==127
     print('depth63 online',online.queries,'reads',len(online.memo),'memo states',
           online.peak_prefix,'prefix keys',online.m.mul,'counted multiplications')
+    assert p==(0,)*d and b==d and q+1==127
     # Check chosen adaptive routes against the existing stateless Cut73 mass.
     for d in range(1,5):
         for _ in range(5):
@@ -176,9 +178,6 @@ def check_interval():
             expected=walk_bits(d,N,tape,lambda p:mass(fs,p,2))
             got=walk_bits(d,N,tape,online.read,online.advance)
             assert expected==got and online.queries==1+got[2]
-    # The d=63 assertion refers to the original large-depth route.
-    d=63
-    assert p==(0,)*d and b==d and q+1==127
 
 
 if __name__=='__main__':
