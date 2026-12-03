@@ -426,3 +426,43 @@ affineInfluenceBelowSupersolution sites influence source barrier inn bnn super (
           (affineInfluenceBelowSupersolution
             sites influence source barrier inn bnn super n y))))
     (super x)
+
+
+------------------------------------------------------------------------
+-- Paper 0 scale-graph barrier: arbitrary original trajectory and
+-- time-dependent rows, forcing, and comparison profile.
+-- Reuse the exact finite sum monotonicity and scaling laws above.
+-- No equality with a freshly constructed zero-start Neumann iterate
+-- is required; the physical trajectory supplies its actual row inequality.
+------------------------------------------------------------------------
+
+affineTrajectoryBelowSupersolution :
+  ∀ {Site : Set} (sites : List Site)
+    (influence : Nat → Site → Site → ℚ)
+    (source trajectory barrier : Nat → Site → ℚ) →
+  (∀ n x y → 0ℚ ≤ influence n x y) →
+  (∀ x → trajectory zero x ≤ barrier zero x) →
+  (∀ n x → trajectory (suc n) x ≤
+    source n x + Sums.sumRational sites
+      (λ y → influence n x y * trajectory n y)) →
+  (∀ n x → source n x + Sums.sumRational sites
+    (λ y → influence n x y * barrier n y) ≤ barrier (suc n) x) →
+  ∀ n x → trajectory n x ≤ barrier n x
+affineTrajectoryBelowSupersolution sites influence source trajectory barrier
+  inn initial step super zero x = initial x
+affineTrajectoryBelowSupersolution sites influence source trajectory barrier
+  inn initial step super (suc n) x =
+  ℚP.≤-trans (step n x)
+    (ℚP.≤-trans
+      (ℚP.+-mono-≤ ℚP.≤-refl
+        (sumMono sites _ _
+          (λ y → Norm.scaleNonnegative (influence n x y) (inn n x y)
+            (affineTrajectoryBelowSupersolution sites influence source
+              trajectory barrier inn initial step super n y))))
+      (super n x))
+
+-- For Paper 0, choose a constant barrier strictly below one, or a
+-- varying positive weighted profile with each entry below one.
+-- The actual ratio update, projection fidelity and lane-specific
+-- supersolution inequalities remain physical/source obligations.
+-- Source-written extension; no fresh native acceptance.
