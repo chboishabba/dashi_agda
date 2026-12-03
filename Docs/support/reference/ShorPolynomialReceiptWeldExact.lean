@@ -197,5 +197,68 @@ theorem monic_receipts_list_unique (ps a q r q' r' : List ℚ)
 #print axioms trimmed_encode_injective
 #print axioms monic_receipts_list_unique
 
+
+
+-- Reflect the exact Cut50 all-x witnessed relation on bounded trimmed
+-- lists, in Lean's polynomial interpretation. Agda still needs its
+-- own native proof or an independently checked representation weld.
+theorem monic_list_relation_reflect (ps a b q : List ℚ)
+    (ha : Trimmed a) (hb : Trimmed b)
+    (sa : a.length < (1 :: ps).length)
+    (sb : b.length < (1 :: ps).length)
+    (h : ∀ x : ℚ, evaluate x a = evaluate x b +
+      evaluate x (1 :: ps) * evaluate x q) : a = b := by
+  have ha' : a.length ≤ ps.length := by simpa using sa
+  have hb' : b.length ≤ ps.length := by simpa using sb
+  have hda : (encode a).degree < (encode (1 :: ps)).degree := by
+    rw [monic_list_degree]
+    exact (encode_degree a).trans_le (by exact_mod_cast ha')
+  have hdb : (b.length : WithBot ℕ) ≤ (encode (1 :: ps)).degree := by
+    rw [monic_list_degree]
+    exact_mod_cast hb'
+  have hrec := receipt_unique (1 :: ps) a q b (monic_list_monic ps) hdb
+    (fun x => by simpa only [add_comm] using (h x).symm)
+  have hself : encode a %ₘ encode (1 :: ps) = encode a :=
+    (modByMonic_eq_self_iff (monic_list_monic ps)).2 hda
+  exact trimmed_encode_injective a b ha hb (hself.symm.trans hrec.2)
+
+-- Sequential exact division of a factor list. This implements the
+-- mathematical product-side reverse solve; the Agda predecessor table
+-- must separately prove it enumerates the same monic factor list.
+def consumeFactors : List ℚ[X] → ℚ[X] → Option ℚ[X]
+  | [], r => some r
+  | p :: ps, r =>
+    if r %ₘ p = 0 then consumeFactors ps (r /ₘ p) else none
+
+theorem consumeFactors_exact (ps : List ℚ[X]) (target : ℚ[X])
+    (hm : ∀ p ∈ ps, p.Monic) :
+    consumeFactors ps (ps.prod * target) = some target := by
+  induction ps with
+  | nil => simp [consumeFactors]
+  | cons p ps ih =>
+    have hp : p.Monic := hm p (by simp)
+    have ht : ∀ q ∈ ps, q.Monic := fun q hq => hm q (by simp [hq])
+    have hdiv : (p * (ps.prod * target)) /ₘ p = ps.prod * target :=
+      mul_divByMonic_cancel_left _ hp
+    have hrem : (p * (ps.prod * target)) %ₘ p = 0 :=
+      (modByMonic_eq_zero_iff_dvd hp).2 ⟨ps.prod * target, rfl⟩
+    simpa only [List.prod_cons, mul_assoc, consumeFactors, hrem, if_pos rfl, hdiv]
+      using ih ht
+
+theorem recurrence_receipt (n : ℕ) (hn : 0 < n) (ps : List ℚ[X])
+    (hm : ∀ p ∈ ps, p.Monic)
+    (hprod : ps.prod = ∏ d ∈ n.divisors.erase n, cyclotomic d ℚ) :
+    consumeFactors ps (X ^ n - 1) = some (cyclotomic n ℚ) := by
+  have h := proper_product_quotient n hn
+  dsimp at h
+  have hf : (X ^ n - 1 : ℚ[X]) = ps.prod * cyclotomic n ℚ := by
+    rw [hprod, mul_comm]
+    exact h
+  rw [hf]
+  exact consumeFactors_exact ps _ hm
+
+#print axioms monic_list_relation_reflect
+#print axioms recurrence_receipt
+
 end
 end DASHI.ShorPolynomialReceiptWeldExact
