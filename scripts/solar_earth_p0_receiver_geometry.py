@@ -130,3 +130,45 @@ def selftest():
 
 
 if __name__=="__main__": selftest()
+
+
+def family_sweep(G,C,regions,designs,scenarios,frequencies):
+    """Compare fixed geometry and causal load over common incident support.
+    Scenarios share state and incident-coordinate labels. Source traces and
+    medium may differ; physical provenance of these inputs remains external.
+    No spectral integration without separately supplied measure.
+    """
+    if not designs or not scenarios or not frequencies or len(set(frequencies))!=len(frequencies):
+        raise ValueError("empty or duplicate frequency support")
+    ref=scenarios[0]; names=tuple(ref["state_ids"]); incident_ids=tuple(ref["incident_ids"])
+    if not names or len(set(names))!=len(names) or not incident_ids or len(set(incident_ids))!=len(incident_ids):
+        raise ValueError("coordinate identity")
+    # First len(G) state coordinates must be the common electric edge efforts.
+    if len(names)<len(G) or tuple(names[:len(G)])!=tuple(("edge",i) for i in range(len(G))):
+        raise ValueError("electric edge embedding")
+    if len({s["id"] for s in scenarios})!=len(scenarios) or len({d["id"] for d in designs})!=len(designs):
+        raise ValueError("duplicate scenario or design")
+    for s in scenarios:
+        if tuple(s["state_ids"])!=names or tuple(s["incident_ids"])!=incident_ids:
+            raise ValueError("changed state or incident coordinate identity")
+        if len(s["M"])!=len(names) or np.shape(s["P"])[1]!=len(incident_ids):
+            raise ValueError("coordinate dimension")
+        if len(s["incident"])!=len(frequencies):
+            raise ValueError("incident frequency support")
+        for a,b in zip(s["incident"],ref["incident"]):
+            if not np.array_equal(a,b): raise ValueError("changed exogenous incident")
+    results={}
+    for d in designs:
+        B0,E=ports(G,C,regions,d["ports"])
+        B=np.vstack((B0,np.zeros((len(names)-len(G),B0.shape[1]))))
+        rows=[]
+        for s in scenarios:
+            for w,a in zip(frequencies,s["incident"]):
+                L=causal_admittance(*d["load"],w)
+                y=compare(s["M"],s["H"],s["J"],s["P"],B,a,w,L)
+                rows.append(dict(scenario=s["id"],omega=w,rank=y["rank"],
+                                 ideal_upper=y["ideal_upper"],load_input=y["load_input"],
+                                 natural=y["natural"],environmental_loss=y["environmental_loss"],
+                                 residual=y["residual"]))
+        results[d["id"]]=dict(endpoint_charge=E,rows=rows,physical_admission=False)
+    return results
