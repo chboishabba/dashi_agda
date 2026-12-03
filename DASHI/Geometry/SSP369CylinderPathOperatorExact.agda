@@ -313,3 +313,190 @@ iterateMode e (suc t) p =
         (solve 3 (λ k v w → (k :* v) :* w := v :* (w :* k))
           refl k (mode e p) (power k t))))
   where k = diff three (shellValue e)
+
+
+-- Finite sums on the EXISTING snoc address. No new spectral index type.
+axisSum : (Axis3 → ℚ) → ℚ
+axisSum f = f axis-low + (f axis-mid + f axis-high)
+
+siteSum : ∀ {n} → Field n → ℚ
+siteSum {zero} f = f address-root
+siteSum {suc n} f =
+  siteSum {n} (λ p → axisSum (λ a → f (append p a)))
+
+axisSumCong : ∀ f g → (∀ a → f a ≡ g a) → axisSum f ≡ axisSum g
+axisSumCong f g h = cong₂ _+_ (h axis-low)
+  (cong₂ _+_ (h axis-mid) (h axis-high))
+
+siteSumCong : ∀ {n} (f g : Field n) →
+  (∀ p → f p ≡ g p) → siteSum f ≡ siteSum g
+siteSumCong {zero} f g h = h address-root
+siteSumCong {suc n} f g h = siteSumCong
+  (λ p → axisSum (λ a → f (append p a)))
+  (λ p → axisSum (λ a → g (append p a)))
+  (λ p → axisSumCong _ _ (λ a → h (append p a)))
+
+axisSumScale : ∀ f c → axisSum (λ a → f a * c) ≡ axisSum f * c
+axisSumScale f c = solve 4 (λ a b d c →
+  a :* c :+ (b :* c :+ d :* c) := (a :+ (b :+ d)) :* c)
+  refl (f axis-low) (f axis-mid) (f axis-high) c
+
+axisSumScaleLeft : ∀ f c → axisSum (λ a → c * f a) ≡ c * axisSum f
+axisSumScaleLeft f c = solve 4 (λ a b d c →
+  c :* a :+ (c :* b :+ c :* d) := c :* (a :+ (b :+ d)))
+  refl (f axis-low) (f axis-mid) (f axis-high) c
+
+siteSumScale : ∀ {n} (f : Field n) c →
+  siteSum (λ p → f p * c) ≡ siteSum f * c
+siteSumScale {zero} f c = refl
+siteSumScale {suc n} f c =
+  trans (siteSumCong _ _ (λ p → axisSumScale (λ a → f (append p a)) c))
+    (siteSumScale (λ p → axisSum (λ a → f (append p a))) c)
+
+siteSumScaleLeft : ∀ {n} (f : Field n) c →
+  siteSum (λ p → c * f p) ≡ c * siteSum f
+siteSumScaleLeft {zero} f c = refl
+siteSumScaleLeft {suc n} f c =
+  trans (siteSumCong _ _ (λ p → axisSumScaleLeft (λ a → f (append p a)) c))
+    (siteSumScaleLeft (λ p → axisSum (λ a → f (append p a))) c)
+
+axisSumAdd : ∀ f g → axisSum (λ a → f a + g a) ≡ axisSum f + axisSum g
+axisSumAdd f g = solve 6 (λ a b c d e h →
+  (a :+ d) :+ ((b :+ e) :+ (c :+ h)) :=
+  (a :+ (b :+ c)) :+ (d :+ (e :+ h))) refl
+  (f axis-low) (f axis-mid) (f axis-high)
+  (g axis-low) (g axis-mid) (g axis-high)
+
+siteSumAdd : ∀ {n} (f g : Field n) →
+  siteSum (λ p → f p + g p) ≡ siteSum f + siteSum g
+siteSumAdd {zero} f g = refl
+siteSumAdd {suc n} f g =
+  trans (siteSumCong _ _ (λ p → axisSumAdd (λ a → f (append p a)) (λ a → g (append p a))))
+    (siteSumAdd (λ p → axisSum (λ a → f (append p a)))
+      (λ p → axisSum (λ a → g (append p a))))
+
+siteAxisSwap : ∀ {n} (f : Site n → Axis3 → ℚ) →
+  siteSum (λ p → axisSum (f p)) ≡ axisSum (λ a → siteSum (λ p → f p a))
+siteAxisSwap f =
+  trans (siteSumAdd (λ p → f p axis-low) (λ p → f p axis-mid + f p axis-high))
+    (cong (siteSum (λ p → f p axis-low) +_)
+      (siteSumAdd (λ p → f p axis-mid) (λ p → f p axis-high)))
+
+siteSumSwap : ∀ {n m} (f : Site n → Site m → ℚ) →
+  siteSum (λ p → siteSum (f p)) ≡ siteSum (λ q → siteSum (λ p → f p q))
+siteSumSwap {zero} f = refl
+siteSumSwap {suc n} f =
+  trans (siteSumCong _ _ (λ p → sym (siteAxisSwap (λ q a → f (append p a) q))))
+    (siteSumSwap {n} (λ p q → axisSum (λ a → f (append p a) q)))
+
+-- Scaled inverse: use integer weights (2,3,1), denominator 6 per axis.
+six : ℚ
+six = three + three
+
+axisWeight : Axis3 → ℚ
+axisWeight axis-low = two
+axisWeight axis-mid = three
+axisWeight axis-high = 1ℚ
+
+axisDelta : Axis3 → Axis3 → ℚ
+axisDelta axis-low axis-low = six
+axisDelta axis-mid axis-mid = six
+axisDelta axis-high axis-high = six
+axisDelta _ _ = 0ℚ
+
+axisResolution : ∀ a b →
+  axisSum (λ j → (row j a * axisWeight j) * row j b) ≡ axisDelta a b
+axisResolution axis-low axis-low = refl
+axisResolution axis-low axis-mid = refl
+axisResolution axis-low axis-high = refl
+axisResolution axis-mid axis-low = refl
+axisResolution axis-mid axis-mid = refl
+axisResolution axis-mid axis-high = refl
+axisResolution axis-high axis-low = refl
+axisResolution axis-high axis-mid = refl
+axisResolution axis-high axis-high = refl
+
+modeWeight : ∀ {n} → Site n → ℚ
+modeWeight address-root = 1ℚ
+modeWeight (address-refine e (block-cons j block-root)) = modeWeight e * axisWeight j
+
+pairKernel : ∀ {n} → Site n → Site n → Site n → ℚ
+pairKernel address-root address-root address-root = 1ℚ
+pairKernel (address-refine e (block-cons j block-root))
+           (address-refine p (block-cons a block-root))
+           (address-refine q (block-cons b block-root)) =
+  pairKernel e p q * ((row j a * axisWeight j) * row j b)
+
+pairKernelExact : ∀ {n} (e p q : Site n) →
+  pairKernel e p q ≡ (mode e p * modeWeight e) * mode e q
+pairKernelExact address-root address-root address-root = refl
+pairKernelExact (address-refine e (block-cons j block-root))
+                (address-refine p (block-cons a block-root))
+                (address-refine q (block-cons b block-root))
+  rewrite pairKernelExact e p q =
+  solve 6 (λ u v w x y z →
+    ((u :* v) :* w) :* ((x :* y) :* z) :=
+    (((u :* x) :* (v :* y)) :* (w :* z))) refl
+    (mode e p) (modeWeight e) (mode e q) (row j a) (axisWeight j) (row j b)
+
+scaledDelta : ∀ {n} → Site n → Site n → ℚ
+scaledDelta address-root address-root = 1ℚ
+scaledDelta (address-refine p (block-cons a block-root))
+            (address-refine q (block-cons b block-root)) =
+  scaledDelta p q * axisDelta a b
+
+tensorResolution : ∀ {n} (p q : Site n) →
+  siteSum (λ e → pairKernel e p q) ≡ scaledDelta p q
+tensorResolution address-root address-root = refl
+tensorResolution (address-refine p (block-cons a block-root))
+                 (address-refine q (block-cons b block-root)) =
+  trans (siteSumCong _ _ (λ e →
+    trans (axisSumScaleLeft (λ j → (row j a * axisWeight j) * row j b) (pairKernel e p q))
+      (cong (pairKernel e p q *_) (axisResolution a b))))
+    (trans (siteSumScale (λ e → pairKernel e p q) (axisDelta a b))
+      (cong (_* axisDelta a b) (tensorResolution p q)))
+
+-- Selection by the scaled delta on one coordinate and then every axis.
+axisSelect : ∀ a f c →
+  axisSum (λ b → (c * axisDelta a b) * f b) ≡ (c * f a) * six
+axisSelect axis-low f c = solve 4 (λ x y z c →
+  (c :* con six) :* x :+ ((c :* con 0ℚ) :* y :+ (c :* con 0ℚ) :* z) :=
+  (c :* x) :* con six) refl (f axis-low) (f axis-mid) (f axis-high) c
+axisSelect axis-mid f c = solve 4 (λ x y z c →
+  (c :* con 0ℚ) :* x :+ ((c :* con six) :* y :+ (c :* con 0ℚ) :* z) :=
+  (c :* y) :* con six) refl (f axis-low) (f axis-mid) (f axis-high) c
+axisSelect axis-high f c = solve 4 (λ x y z c →
+  (c :* con 0ℚ) :* x :+ ((c :* con 0ℚ) :* y :+ (c :* con six) :* z) :=
+  (c :* z) :* con six) refl (f axis-low) (f axis-mid) (f axis-high) c
+
+deltaSelect : ∀ {n} (p : Site n) (f : Field n) →
+  siteSum (λ q → scaledDelta p q * f q) ≡ f p * power six n
+deltaSelect address-root f =
+  trans (RP.*-identityˡ (f address-root)) (sym (RP.*-identityʳ (f address-root)))
+deltaSelect {suc n} (address-refine p (block-cons a block-root)) f =
+  trans (siteSumCong _ _ (λ q → axisSelect a (λ b → f (append q b)) (scaledDelta p q)))
+    (trans (siteSumScale (λ q → scaledDelta p q * f (append q a)) six)
+      (trans (cong (_* six) (deltaSelect p (λ q → f (append q a))))
+        (RP.*-assoc (f (append p a)) (power six n) six)))
+
+transform : ∀ {n} → Field n → Field n
+transform f e = siteSum (λ p → mode e p * f p)
+
+scaledInverse : ∀ {n} → Field n → Field n
+scaledInverse h p = siteSum (λ e → (mode e p * modeWeight e) * h e)
+
+-- Native finite basis completeness: every rational field is recovered,
+-- after a common exact factor 6^n, without assuming any factorization.
+inverseExact : ∀ {n} (f : Field n) p →
+  scaledInverse (transform f) p ≡ f p * power six n
+inverseExact f p =
+  trans (siteSumCong _ _ (λ e →
+    trans (sym (siteSumScaleLeft (λ q → mode e q * f q) (mode e p * modeWeight e)))
+      (siteSumCong _ _ (λ q →
+        trans (sym (RP.*-assoc (mode e p * modeWeight e) (mode e q) (f q)))
+          (cong (_* f q) (sym (pairKernelExact e p q)))))))
+    (trans (siteSumSwap (λ e q → pairKernel e p q * f q))
+      (trans (siteSumCong _ _ (λ q →
+        trans (siteSumScale (λ e → pairKernel e p q) (f q))
+          (cong (_* f q) (tensorResolution p q))))
+        (deltaSelect p f)))
