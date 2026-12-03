@@ -351,6 +351,44 @@ theorem root_interval_first_hit (N B w : ℕ) (k : ℕ)
 
 #print axioms root_interval_count
 #print axioms root_interval_first_hit
+
+-- Cut77: consume the exact same observer event, including its invalid
+-- root tickets. This is the finite law side of the native route fibre,
+-- not an assertion of Agda/Lean representation identity.
+theorem root_observer_count {I : Type*} [DecidableEq I]
+    (observe : ℕ → Option I) (p : I) (N B lo w : ℕ)
+    (hNB : N ≤ B) (hEnd : lo+w ≤ N)
+    (hEvent : ∀ u, observe u = some p ↔ lo ≤ u ∧ u < lo+w) :
+    ((Finset.range B).filter (fun u => observe u = some p)).card = w := by
+  have he : (Finset.range B).filter (fun u => observe u = some p) =
+      (Finset.range N).filter (fun u => lo ≤ u ∧ u < lo+w) := by
+    ext u
+    simp only [Finset.mem_filter, Finset.mem_range, hEvent]
+    omega
+  rw [he, root_interval_count N lo w hEnd]
+
+-- Input-derived common scaling cancels exactly. Only the actual
+-- integer event count is used for the finite draw's one-hit mass.
+theorem root_observer_scaled_first_hit {I : Type*} [DecidableEq I]
+    (observe : ℕ → Option I) (p : I) (N B lo w k : ℕ)
+    (S total leaf : ℝ)
+    (hN : 0 < N) (hNB : N ≤ B) (hEnd : lo+w ≤ N)
+    (hS : 0 < S) (hTotal : 0 < total)
+    (hRoot : (N : ℝ) = S*total) (hLeaf : (w : ℝ) = S*leaf)
+    (hEvent : ∀ u, observe u = some p ↔ lo ≤ u ∧ u < lo+w) :
+    hitMass (((((Finset.range B).filter
+      (fun u => observe u = some p)).card : ℕ) : ℝ)/B)
+      (1-(N : ℝ)/B) k =
+      (1-(1-(N : ℝ)/B)^k) * (leaf/total) := by
+  rw [root_observer_count observe p N B lo w hNB hEnd hEvent,
+    root_interval_first_hit N B w k hN hNB, hRoot, hLeaf]
+  have he : S*leaf/(S*total) = leaf/total := by
+    field_simp [ne_of_gt hS, ne_of_gt hTotal]
+  rw [he]
+
+#print axioms root_observer_count
+#print axioms root_observer_scaled_first_hit
+
 end RootInterval
 
 end DASHI.ShorFiniteTicketMeasurementExact
