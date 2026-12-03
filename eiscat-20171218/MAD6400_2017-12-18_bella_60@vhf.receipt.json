@@ -159,5 +159,5 @@
   "experiment_name": "2017-12-18_bella@vhf",
   "remote_file": "/opt/madrigal/experiments/2017/eis/18dec17/MAD6400_2017-12-18_bella_60@vhf.hdf5",
   "catalogue_url": "https://madrigal.eiscat.se/madrigal/",
-  "local_file": "/home/c/Documents/code/dashi_agda/eiscat-20171218/MAD6400_2017-12-18_bella_60@vhf.hdf5"
+  "local_file": "eiscat-20171218/MAD6400_2017-12-18_bella_60@vhf.hdf5"
 }
