@@ -1,0 +1,234 @@
+module DASHI.Mathematics.Complexity.PNPTerminalConsumerLeavesExact where
+
+------------------------------------------------------------------------
+-- Three terminal leaves, NOT three theorem inhabitants.
+-- DASHI extension: original Cook finite-witness carrier + canonical
+-- ConsumerDescentMinimalObserverExact and ObserverFactorizedRefinementExact.
+-- JMD's existing geometry/observer owners retain their own provenance;
+-- research direction Johl Brown; agent-assisted endpoint implementation.
+-- Cook (1971), doi:10.1145/800157.805047; Karp (1972),
+-- doi:10.1007/978-1-4684-2001-2_9; Levin (1973), Math-Net.Ru:ppi914.
+-- CHMY, STACS 2021, Theorem 1, doi:10.4230/LIPIcs.STACS.2021.23:
+-- external magnification implication ONLY, not a hitting theorem.
+-- See Docs/SourceAttributionPolicy.md and Section111 roadmap.
+------------------------------------------------------------------------
+
+open import DASHI.Core.Prelude
+open import Data.Maybe.Base using (Maybe; just; nothing)
+open import Relation.Nullary using (Dec; yes; no)
+import Data.Nat.Properties as NP
+import Data.Bool.Properties as BP
+import Data.List.Base as L
+import DASHI.Core.ConsumerDescentMinimalObserverExact as D
+import DASHI.Core.ObserverFactorizedRefinementExact as F
+import DASHI.Mathematics.Complexity.CookLevinCircuitGCTBoundary as Cook
+import DASHI.Mathematics.Complexity.Karp21CookFiniteOccurrenceWitnessExact as K
+import DASHI.Mathematics.Complexity.PNotEqualsNPCookFormulaBinaryCodecExact as Binary
+import DASHI.Mathematics.Complexity.PolynomialClockArithmeticExact as Clock
+import DASHI.Mathematics.Complexity.PNotEqualsNPDirectSATLowerBoundExact as Direct
+import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
+import DASHI.Mathematics.Complexity.PNotEqualsNPClayCoreExact as Clay
+
+Source = Cook.BooleanFormula
+Word = List Bool
+
+grade : Source → Nat
+grade = Binary.formulaBitCodeLength
+
+-- The existing compact witness is a finite bitword, not an arbitrary
+-- Nat -> Bool assignment supplied for free.
+Valid : Source → Word → Set
+Valid f w =
+  (L.length w ≡ L.length (K.formulaVariables f)) ×
+  ((K.allCookObservationsConsistent
+      (K.pairObservations (K.formulaVariables f) w) ≡ true) ×
+   (Cook.evaluate f
+      (K.recoverAssignment
+        (K.pairObservations (K.formulaVariables f) w)) ≡ true))
+
+check : (f : Source) (w : Word) → Dec (Valid f w)
+check f w with NP._≟_ (L.length w) (L.length (K.formulaVariables f))
+... | no bad = no (λ p → bad (proj₁ p))
+... | yes size with BP._≟_
+  (K.allCookObservationsConsistent (K.pairObservations (K.formulaVariables f) w)) true
+...   | no bad = no (λ p → bad (proj₁ (proj₂ p)))
+...   | yes consistent with BP._≟_
+  (Cook.evaluate f (K.recoverAssignment (K.pairObservations (K.formulaVariables f) w))) true
+...     | no bad = no (λ p → bad (proj₂ (proj₂ p)))
+...     | yes valid = yes (size , consistent , valid)
+
+verify : Source → Maybe Word → Bool
+verify f nothing = false
+verify f (just w) with check f w
+... | yes _ = true
+... | no _ = false
+
+verifySound : (f : Source) (o : Maybe Word) →
+  verify f o ≡ true → Cook.Satisfiable f
+verifySound f nothing ()
+verifySound f (just w) h with check f w
+... | yes p = K.compactToCookSatisfiable f (w , p)
+... | no _ = ⊥-elim (falseNeTrue h)
+  where
+  falseNeTrue : false ≡ true → ⊥
+  falseNeTrue ()
+
+-- The run parameter MUST be instantiated by the ordinary fixed-code
+-- bounded interpreter, not arbitrary mathematical functions. This
+-- module does not identify the existing decision-only machine output
+-- ABI with a witness transducer or infer a physical clock from fuel.
+module Recovery (Code : Set)
+  (run : Code → Nat → Source → Maybe Word) where
+
+  observed : Code → Nat → Nat → Source → Bool
+  observed e c k f = verify f (run e (Clock.formulaPolynomialBudget c k f) f)
+
+  sound : ∀ e c k f → observed e c k f ≡ true → Cook.Satisfiable f
+  sound e c k f = verifySound f (run e (Clock.formulaPolynomialBudget c k f) f)
+
+  Complete : Code → Nat → Nat → Set
+  Complete e c k = ∀ f → Cook.Satisfiable f → observed e c k f ≡ true
+
+  C : Set
+  C = Σ Code (λ e → Σ Nat (λ c → Σ Nat (λ k → Complete e c k)))
+
+  Miss : Code → Nat → Nat → Nat → Set
+  Miss e c k L = Σ Source (λ f →
+    (L ≤ grade f) × (Cook.Satisfiable f × (observed e c k f ≡ false)))
+
+  S : Set
+  S = ∀ e c k L → Miss e c k L
+
+  S-blocks-C : S → C → ⊥
+  S-blocks-C separate (e , c , k , complete)
+    with separate e c k zero
+  ... | f , large , sat , miss =
+    contradiction (trans (sym miss) (complete f sat))
+    where
+    contradiction : false ≡ true → ⊥
+    contradiction ()
+
+  -- The same source-defined consumer bit can be factored through a
+  -- retained view. Neither sufficiency nor factorization pays for
+  -- acquiring this view; polynomialDecision is a separate receipt.
+  TruthExact : (Source → Bool) → Set
+  TruthExact truth = ∀ f → PR.Iff (Cook.Satisfiable f) (truth f ≡ true)
+
+  exactBit : (truth : Source → Bool) → TruthExact truth →
+    ∀ e c k → Complete e c k → ∀ f → truth f ≡ observed e c k f
+  exactBit truth law e c k complete f
+    with truth f in et | observed e c k f in eo
+  ... | true | true = refl
+  ... | false | false = refl
+  ... | true | false = contradiction
+    (trans (sym eo) (complete f (PR.backward (law f) et)))
+    where
+    contradiction : false ≡ true → ⊥
+    contradiction ()
+  ... | false | true = contradiction
+    (trans (sym et) (PR.forward (law f) (sound e c k f eo)))
+    where
+    contradiction : false ≡ true → ⊥
+    contradiction ()
+
+  paidObserverFactorsTruth : ∀ {View : Set} (observe : Source → View)
+    (truth : Source → Bool) → TruthExact truth →
+    ∀ e c k → Complete e c k →
+    D.FactorsThrough observe (observed e c k) →
+    D.FactorsThrough observe truth
+  paidObserverFactorsTruth observe truth law e c k complete factors =
+    F.factorizedRefinement (F.factor factors)
+      (λ f → trans (exactBit truth law e c k complete f)
+        (F.factorizes factors f))
+
+  paidObserverSufficient : ∀ {View : Set} (observe : Source → View)
+    (truth : Source → Bool) → TruthExact truth →
+    ∀ e c k → Complete e c k →
+    D.FactorsThrough observe (observed e c k) →
+    D.ConsumerSufficient observe truth
+  paidObserverSufficient observe truth law e c k complete factors =
+    D.fibreConstantIsConsumerSufficient
+      (D.factorsThroughImpliesFibreConstant
+        (paidObserverFactorsTruth observe truth law e c k complete factors))
+
+  unsatMiss : ∀ e c k → observed e c k Direct.contradictionFormula ≡ false
+  unsatMiss e c k with observed e c k Direct.contradictionFormula in eq
+  ... | false = refl
+  ... | true = ⊥-elim
+    (Direct.contradictionFormulaIsUnsatisfiable
+      (sound e c k Direct.contradictionFormula eq))
+
+  -- A real inhabited MISS and the known empty anchor have identical
+  -- observed success bits, but opposite semantic consumer values.
+  -- This uses the actual canonical non-descent owner, not an analogy.
+  missCollision : (truth : Source → Bool) → TruthExact truth →
+    ∀ e c k L → Miss e c k L →
+    D.ConsumerNonDescentWitness (observed e c k) truth
+  missCollision truth law e c k L (f , large , sat , miss) =
+    D.consumerNonDescentWitness f Direct.contradictionFormula
+      (trans miss (sym (unsatMiss e c k)))
+      (λ same → Direct.contradictionFormulaIsUnsatisfiable
+        (PR.backward (law Direct.contradictionFormula)
+          (trans (sym same) (PR.forward (law f) sat))))
+
+  S-blocks-every-observer : (truth : Source → Bool) → TruthExact truth →
+    S → ∀ e c k → D.FactorsThrough (observed e c k) truth → ⊥
+  S-blocks-every-observer truth law separate e c k factors =
+    D.nonDescentWitnessBlocksFactorization
+      (missCollision truth law e c k zero (separate e c k zero)) factors
+
+  -- Reuse actual Cook polynomial decision model. The compilation
+  -- theorem must pay verification, output and ordinary simulation.
+  searchToSATInP : (cost : PR.PolynomialCostModel Source) →
+    (∀ e c k → PR.polynomialTimeDecider cost (observed e c k)) →
+    C → PR.InP cost Clay.SATLanguage
+  searchToSATInP cost compiled (e , c , k , complete) = record
+    { PR.decide = observed e c k
+    ; PR.sound = sound e c k
+    ; PR.complete = complete
+    ; PR.polynomialDecision = compiled e c k
+    }
+
+  -- The converse is the paid search/decision self-reduction, not
+  -- merely extracting the existential in Cook.Satisfiable.
+  S-gives-SATNotInP : (cost : PR.PolynomialCostModel Source) →
+    (PR.InP cost Clay.SATLanguage → C) → S → Clay.SATNotInP cost
+  S-gives-SATNotInP cost paidSearch separate satP =
+    S-blocks-C separate (paidSearch satP)
+
+-- H is the concrete failure predicate on a declared one-way separate
+-- input machine model. Parameterization exposes the model alignment
+-- obligation: no arbitrary runner counts as the CHMY machine model.
+-- Lean companion instantiates a finite transition table and B2 circuit
+-- carrier with a distinct timeout, and real-exponent clock/threshold.
+module Hitting (Machine Exponent : Set)
+  (Positive : Exponent → Set)
+  (Input : Nat → Set)
+  (low : Exponent → (n : Nat) → Input n → Set)
+  (run : Machine → Nat → (n : Nat) → Input n → Maybe Bool)
+  (nearClock : Nat → Nat → Nat) where
+
+  data Failure (mu : Exponent) (m : Machine) (c n : Nat)
+      (x : Input n) : Set where
+    timeout : run m (nearClock c n) n x ≡ nothing → Failure mu m c n x
+    falseNegative : low mu n x →
+      run m (nearClock c n) n x ≡ just false → Failure mu m c n x
+    falsePositive : (low mu n x → ⊥) →
+      run m (nearClock c n) n x ≡ just true → Failure mu m c n x
+
+  H : Set
+  H = ∀ mu → Positive mu → ∀ m c → 0 < c → ∀ L →
+    Σ Nat (λ n → (L ≤ n) × Σ (Input n) (Failure mu m c n))
+
+  CorrectTail : Exponent → Machine → Nat → Nat → Set
+  CorrectTail mu m c L = ∀ n → L ≤ n → ∀ x →
+    Failure mu m c n x → ⊥
+
+  H-blocks-tail : H → ∀ mu → Positive mu → ∀ m c → 0 < c →
+    ∀ L → CorrectTail mu m c L → ⊥
+  H-blocks-tail hit mu positive m c hc L correct
+    with hit mu positive m c hc L
+  ... | n , large , x , failure = correct n large x failure
+
+-- No postulate, no endpoint inhabitant, no assertion that philosophical
+-- analogies or a finite counterexample family settle a universal leaf.
