@@ -1,0 +1,170 @@
+module DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact where
+
+-- Exact native monic division on represented rational polynomials.
+-- Conditional factor-list totality uses the original predecessor-table
+-- consumer. The existence of the global cyclotomic factorization in
+-- the native representation is a separate remaining obligation.
+open import DASHI.Core.Prelude
+open import Data.List.Base using (length)
+open import Data.Maybe.Base using (just)
+open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
+import Data.Rational.Properties as RP
+import Data.Rational.Tactic.RingSolver as Ring
+open import Relation.Nullary using (yes; no)
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisionProofExact
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicCanonicalCarrierExact
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialDegreeExact
+open import DASHI.Algebra.Quantum.ShorReducedMonicPowerReceiptExact using (canonicalHead)
+
+diffEval : ∀ x a b → eval x (add a (neg b)) ≡ eval x a ⊕ negR 1ℚ ⊗ eval x b
+diffEval x a b = trans (evalAdd x a (neg b))
+  (cong (eval x a ⊕_) (evalScale x (negR 1ℚ) b))
+
+diffProduct : ∀ p a b → p ⊗ (a ⊕ negR 1ℚ ⊗ b) ≡
+  p ⊗ a ⊕ negR 1ℚ ⊗ (p ⊗ b)
+diffProduct p a b = Ring.solve (p ∷ a ∷ b ∷ [])
+
+differenceEmpty : ∀ a b → add a (neg b) ≡ [] →
+  ∀ x → eval x a ≡ eval x b
+differenceEmpty a b empty x = trans (sym (diffRecover (eval x a) (eval x b)))
+  (trans (cong (_⊕ eval x b)
+    (trans (sym (diffEval x a b)) (cong (eval x) empty)))
+    (RP.+-identityˡ (eval x b)))
+
+-- The nonzero monic multiplier cannot erase any polynomial information.
+monicCancel : ∀ ps a b →
+  (∀ x → eval x (1ℚ ∷ ps) ⊗ eval x a ≡ eval x (1ℚ ∷ ps) ⊗ eval x b) →
+  trim a ≡ trim b
+monicCancel ps a b h with add a (neg b) in hd
+... | [] = evalExtensional a b (differenceEmpty a b hd)
+... | c ∷ cs with mulLeading 1ℚ ps c cs RP.1≢0
+  (canonicalHead c cs (subst Canonical hd (canonicalAdd a (neg b))))
+...   | ds , eq , len = ⊥-elim (impossible contradiction)
+  where
+    p = 1ℚ ∷ ps
+    d = add a (neg b)
+
+    zeroEval : ∀ x → eval x (mul p (c ∷ cs)) ≡ 0ℚ
+    zeroEval x = trans (cong (eval x) (cong (mul p) (sym hd)))
+      (trans (evalMul x p d)
+        (trans (cong (eval x p ⊗_) (diffEval x a b))
+          (trans (diffProduct (eval x p) (eval x a) (eval x b))
+            (trans (cong (_⊕ negR 1ℚ ⊗ (eval x p ⊗ eval x b)) (h x))
+              (sameDiff (eval x p ⊗ eval x b))))))
+
+    contradiction : (1ℚ ⊗ c) ∷ ds ≡ []
+    contradiction = trans
+      (sym (trimNonzero (1ℚ ⊗ c) ds
+        (nonzeroProduct 1ℚ c RP.1≢0
+          (canonicalHead c cs (subst Canonical hd (canonicalAdd a (neg b)))))))
+      (trans (cong trim (sym eq)) (evalExtensional (mul p (c ∷ cs)) [] zeroEval))
+
+    impossible : (1ℚ ⊗ c) ∷ ds ≡ [] → ⊥
+    impossible ()
+
+module ExactMonic (ps : Poly) where
+  module N = NativeReflect ps
+  module R = N.R
+  module C = R.C
+  module V = R.V
+  module D = V.D
+  p = C.p
+
+  zeroSmall : C.Reduced
+  zeroSmall = C.reduced [] refl (s≤s z≤n)
+
+  divideCanonical : ∀ r d → divide p r ≡ just d → Canonical (Division.quotient d)
+  divideCanonical r d h rewrite D.trimMonic with RP._≟_ 1ℚ 1ℚ
+  ... | yes _ = fst (loopCanonical (suc (length r)) p [] (trim r)
+      d refl (trimIdempotent r) h)
+  ... | no ne = ⊥-elim (ne refl)
+
+  receiptExact : ∀ r d → divide p r ≡ just d → Division.remainder d ≡ [] →
+    exactQuotient p r ≡ just (Division.quotient d)
+  receiptExact r (division q []) h re rewrite h = refl
+  receiptExact r (division q (_ ∷ _)) h ()
+
+  -- A supplied exact evaluation factorization forces the actual
+  -- native remainder to be empty and the actual quotient to be trim q.
+  exactDivision : ∀ r q →
+    (∀ x → eval x r ≡ eval x p ⊗ eval x q) →
+    exactQuotient p r ≡ just (trim q)
+  exactDivision r q h with V.verified r
+  ... | d , hd , small , conserved =
+    trans (receiptExact r d hd remEmpty)
+      (cong just quotientEq)
+    where
+      inputZero : R._~_ r []
+      inputZero = q , λ x → trans (h x)
+        (sym (RP.+-identityˡ (eval x p ⊗ eval x q)))
+
+      reducedEmpty : C.coefficients (C.reduce r) ≡ []
+      reducedEmpty = N.unique (C.reduce r) zeroSmall
+        (R.trans~ (R.sym~ (R.reduction r)) inputZero)
+
+      actualRemainder : remainder p r ≡ just (Division.remainder d)
+      actualRemainder rewrite hd = refl
+
+      remEmpty : Division.remainder d ≡ []
+      remEmpty = trans (C.justInjective (trans (sym actualRemainder) (C.reduceExact r)))
+        reducedEmpty
+
+      productEqual : ∀ x → eval x p ⊗ eval x (Division.quotient d) ≡ eval x p ⊗ eval x q
+      productEqual x = trans (sym (RP.+-identityʳ _))
+        (trans (cong (eval x p ⊗ eval x (Division.quotient d) ⊕_)
+          (sym (cong (eval x) remEmpty))) (trans (conserved x) (h x)))
+
+      quotientEq : Division.quotient d ≡ trim q
+      quotientEq = trans (sym (divideCanonical r d hd))
+        (monicCancel ps (Division.quotient d) q productEqual)
+
+-- The same factor table as the original native build. All table
+-- entries are supplied as literal monic lists, not chosen by oracle.
+data MonicTable : Table → Set where
+  emptyTable : MonicTable []
+  monicEntry : ∀ d ps ds → MonicTable ds →
+    MonicTable ((d , 1ℚ ∷ ps) ∷ ds)
+
+factorList : Nat → Table → Poly
+factorList n [] = 1ℚ ∷ []
+factorList n ((d , p) ∷ ds) with divides d n
+... | false = factorList n ds
+... | true = mul p (factorList n ds)
+
+factorListEval : ∀ n ds x → eval x (factorList n ds) ≡ factorProduct n ds x
+factorListEval n [] x = constantEval x 1ℚ
+factorListEval n ((d , p) ∷ ds) x with divides d n
+... | false = factorListEval n ds x
+... | true = trans (evalMul x p (factorList n ds))
+    (cong (eval x p ⊗_) (factorListEval n ds x))
+
+consumeExact : ∀ n ds r target → MonicTable ds → Canonical r →
+  (∀ x → eval x r ≡ factorProduct n ds x ⊗ eval x target) →
+  removeProperDivisors n ds r ≡ just (trim target)
+consumeExact n [] r target emptyTable cr h = cong just
+  (trans (sym cr) (evalExtensional r target λ x →
+    trans (h x) (RP.*-identityˡ (eval x target))))
+consumeExact n ((d , 1ℚ ∷ ps) ∷ ds) r target (monicEntry .d .ps .ds mt) cr h
+  with divides d n
+... | false = consumeExact n ds r target mt cr h
+... | true rewrite exact =
+    consumeExact n ds (trim witness) target mt (trimIdempotent witness) witnessEval
+  where
+    module M = ExactMonic ps
+    witness = mul (factorList n ds) target
+
+    untrimmedEval : ∀ x → eval x witness ≡ factorProduct n ds x ⊗ eval x target
+    untrimmedEval x = trans (evalMul x (factorList n ds) target)
+      (cong (_⊗ eval x target) (factorListEval n ds x))
+
+    witnessEval : ∀ x → eval x (trim witness) ≡ factorProduct n ds x ⊗ eval x target
+    witnessEval x = trans (evalTrim x witness) (untrimmedEval x)
+
+    exact : exactQuotient (1ℚ ∷ ps) r ≡ just (trim witness)
+    exact = M.exactDivision r witness λ x →
+      trans (h x)
+        (trans (RP.*-assoc (eval x (1ℚ ∷ ps)) (factorProduct n ds x) (eval x target))
+          (cong (eval x (1ℚ ∷ ps) ⊗_) (sym (untrimmedEval x))))
