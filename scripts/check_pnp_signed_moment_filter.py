@@ -3,7 +3,7 @@ from fractions import Fraction
 from math import lcm
 from random import Random
 from check_pnp_affine_normal_components import (canon, chart, lift, restrict,
-    simplify, satisfies, Budget, Exhausted)
+    simplify, satisfies, split, reopen, Budget, Exhausted)
 from check_pnp_adaptive_signed_escape import add, point
 from check_pnp_partial_quotient import gated, mass, positive_point, solve as partial
 
@@ -122,24 +122,28 @@ def coherent_point(n,M,H,B,width=256):
 
 
 
-def ternary_pair_point(n,F,B,width=256):
-    """Original CNF: paid negative-sector pair correction, witness or UNKNOWN.
-    No mask may touch assignments with zero or one original violation.
-    Width bounds the retained amplitude; work cap bounds all probes.
+def ternary_pair_point(n,F,B,width=256,neutral_free=False):
+    """Paid original violation-domain correction, witness or UNKNOWN.
+    All masks preserve satisfying amplitudes. With neutral_free, zero-weight
+    one-violation assignments need not retain their amplitudes.
+    Width bounds retained amplitude; work cap bounds all probes.
     """
     if width<1:return None
     Q={():1}
     for A in F:B.pay('ternary_source');add(Q,A,-1)
-    pairs=set()
-    for i,A in enumerate(F):
-        for C in F[:i]:
-            B.pay('ternary_pair_inventory')
-            D=canon(A+C)
-            if D is not None:pairs.add(D)
-    # Existing exact coface/subsumption simplifier preserves the union.
-    # A merged domain is still entirely negative; it need not be one
-    # literal pair intersection anymore.
-    pairs=sorted(simplify(tuple(sorted(pairs)),B),key=lambda A:(len(A),A))
+    if neutral_free:
+        # Preserve multiplicity: every negative assignment is covered E>=2
+        # times. No pair inventory or coface planner is needed for this route.
+        cover=[]
+        for A in F:B.pay('ternary_clause_inventory');cover.append(A)
+    else:
+        pairs=set()
+        for i,A in enumerate(F):
+            for C in F[:i]:
+                B.pay('ternary_pair_inventory')
+                D=canon(A+C)
+                if D is not None:pairs.add(D)
+        cover=sorted(simplify(tuple(sorted(pairs)),B),key=lambda A:(len(A),A))
     psi={():Fraction(1)}
     def energy(field,P):
         z=0
@@ -148,7 +152,7 @@ def ternary_pair_point(n,F,B,width=256):
             C=canon(A+P)
             if C is not None:z+=w*mass(n,Q,C,B)
         return z
-    steps=2*len(pairs)*(n+len(F).bit_length()+1)
+    steps=(1 if neutral_free else 2)*len(cover)*(n+len(F).bit_length()+1)
     for stage in range(steps+1):
         B.pay('ternary_stage')
         square=product(psi,psi,B,max(1,len(psi)**2))
@@ -165,15 +169,15 @@ def ternary_pair_point(n,F,B,width=256):
             B.pay('ternary_admission')
             return y,point(Q,y),()
         if stage==steps:return None
-        # Every pair is wholly in the negative sector. Maximal score
-        # is at least total negative mass / number of distinct pairs.
+        # Pair cover: score >= L/P. Clause cover: score >= 2L/m.
+        # On a clause domain Q<=0, so neutral amplitudes are immaterial.
         best=None;score=0
-        for A in pairs:
+        for A in cover:
             g=-energy(square,A)
             assert g>=0
             if g>score:best=A;score=g
         if best is None:return None
-        # Try a SINGLE source-derived correction in the chosen pair.
+        # Try a SINGLE source-derived correction in the chosen domain.
         # Its exact weighted projection gain is corr^2/norm.
         gain=0;chosen=None;coefficient=0
         for A in psi:
@@ -203,6 +207,30 @@ def ternary_pair_point(n,F,B,width=256):
     return None
 
 
+
+def ternary_component_point(n,F,B,width=256):
+    """Use original normal components before acquiring any global amplitude."""
+    B.pay('ternary_zero_probe',1+sum(len(A)+1 for A in F))
+    if satisfies(0,(),F):return 0,1,()
+    if () in F:return None
+    basis,parts=split(n,F,B)
+    if len(parts)==1 and len(basis)==n:
+        return ternary_pair_point(n,F,B,width,neutral_free=True)
+    y=0
+    for I,H in parts:
+        B.pay('ternary_component',1+len(I)+sum(len(A)+1 for A in H))
+        if satisfies(0,(),H):v=0
+        else:
+            q=ternary_pair_point(len(I),H,B,width,neutral_free=True)
+            if q is None:return None
+            v=q[0]
+        y|=sum(((v>>j)&1)<<i for j,i in enumerate(I))
+    B.pay('ternary_reopen',1+n*(1+len(basis)))
+    x=reopen(n,basis,y);assert satisfies(x,(),F)
+    B.pay('ternary_component_admission')
+    return x,1,()
+
+
 def direct(n,required,F,cap,width=256,degree=4,coherent=False,ternary=False):
     B=Budget(cap)
     try:
@@ -213,7 +241,7 @@ def direct(n,required,F,cap,width=256,degree=4,coherent=False,ternary=False):
         if () in H:return None,B.stats,True
         M={():1}
         for A in H:add(M,A,-1)
-        q=ternary_pair_point(len(V),H,B,width) if ternary else None
+        q=ternary_component_point(len(V),H,B,width) if ternary else None
         if q is None and coherent:q=coherent_point(len(V),M,(),B,width)
         if q is None:q=moment_point(len(V),M,(),B,width,degree)
         if q is None:return None,B.stats,False
@@ -306,6 +334,17 @@ def main():
     F=(((1,0),),((1,1),))
     assert ternary_pair_point(1,F,Budget(1000000),256) is None
 
+    # Neutral-free consumer: a linear cover, no paid pair acquisition.
+    F=tuple(((1<<i,0),) for i in range(3))
+    B=Budget(1000000);q=ternary_pair_point(3,F,B,256,neutral_free=True)
+    assert q is not None and q[0]==7 and B.stats['ternary_clause_inventory']==3
+    assert B.stats['ternary_pair_inventory']==0
+    # Same original witness, independent normal components, width one.
+    F=tuple(((1<<i,0),) for i in range(32))
+    B=Budget(1000000);q=ternary_component_point(32,F,B,1)
+    assert q is not None and q[0]==(1<<32)-1 and B.stats['ternary_component_admission']==1
+    # Contradictory unit clauses: neutral != witness.
+    assert ternary_pair_point(1,(((1,0),),((1,1),)),Budget(100000),256,neutral_free=True) is None
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
