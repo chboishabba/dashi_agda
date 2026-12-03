@@ -1,6 +1,7 @@
 module DASHI.Combinatorics.Sona369TransitionFibreExact where
 
 open import DASHI.Core.Prelude
+import Data.Nat.Properties as N
 import DASHI.Foundations.SSPTritCarrier as SSP
 import DASHI.ComputerScience.BalancedTernaryC2C3DihedralCodecBridgeExact as D
 import DASHI.Codec.BalancedTritBitFibre as B
@@ -227,3 +228,114 @@ headOf fallback (t ∷ ts) = t
 
 nonemptyWordNoFixed : (t : T) (ts : List T) → cycleWord (t ∷ ts) ≡ (t ∷ ts) → ⊥
 nonemptyWordNoFixed t ts eq = cycleNoFixed t (cong (headOf t) eq)
+
+-- Complete the lifted monoid law for arbitrary retained loop counts.
+collectLeft : (m n p d e : Nat) →
+  ((((m + n) + d) + p) + e) ≡ (m + (n + p)) + (d + e)
+collectLeft m n p d e
+  rewrite N.+-assoc (m + n) d p
+        | N.+-comm d p
+        | sym (N.+-assoc (m + n) p d)
+        | N.+-assoc m n p
+        | N.+-assoc (m + (n + p)) d e = refl
+
+collectRight : (m n p f g : Nat) →
+  (m + ((n + p) + f)) + g ≡ (m + (n + p)) + (f + g)
+collectRight m n p f g
+  rewrite N.+-assoc m (n + p) f
+        | N.+-assoc (m + (n + p)) f g = refl
+
+stackAssoc : (x y z : Summary) → stack (stack x y) z ≡ stack x (stack y z)
+stackAssoc (summary a m) (summary b n) (summary c p)
+  rewrite shapeAssoc a b c
+        | collectLeft m n p (defect a b) (defect (shape a b) c)
+        | collectRight m n p (defect b c) (defect a (shape b c))
+        | defectCocycle a b c = refl
+
+-- Actual free-orbit chart: head phase and normalized tail. No cardinality-only map.
+normalizeTrit : T → T → T
+normalizeTrit SSP.sspZero x = x
+normalizeTrit SSP.sspPosOne x = D.cycle (D.cycle x)
+normalizeTrit SSP.sspNegOne x = D.cycle x
+
+restoreTrit : T → T → T
+restoreTrit SSP.sspZero x = x
+restoreTrit SSP.sspPosOne x = D.cycle x
+restoreTrit SSP.sspNegOne x = D.cycle (D.cycle x)
+
+restoreNormalize : (h x : T) → restoreTrit h (normalizeTrit h x) ≡ x
+restoreNormalize SSP.sspNegOne SSP.sspNegOne = refl
+restoreNormalize SSP.sspNegOne SSP.sspZero = refl
+restoreNormalize SSP.sspNegOne SSP.sspPosOne = refl
+restoreNormalize SSP.sspZero SSP.sspNegOne = refl
+restoreNormalize SSP.sspZero SSP.sspZero = refl
+restoreNormalize SSP.sspZero SSP.sspPosOne = refl
+restoreNormalize SSP.sspPosOne SSP.sspNegOne = refl
+restoreNormalize SSP.sspPosOne SSP.sspZero = refl
+restoreNormalize SSP.sspPosOne SSP.sspPosOne = refl
+
+normalizeRestore : (h x : T) → normalizeTrit h (restoreTrit h x) ≡ x
+normalizeRestore SSP.sspNegOne SSP.sspNegOne = refl
+normalizeRestore SSP.sspNegOne SSP.sspZero = refl
+normalizeRestore SSP.sspNegOne SSP.sspPosOne = refl
+normalizeRestore SSP.sspZero SSP.sspNegOne = refl
+normalizeRestore SSP.sspZero SSP.sspZero = refl
+normalizeRestore SSP.sspZero SSP.sspPosOne = refl
+normalizeRestore SSP.sspPosOne SSP.sspNegOne = refl
+normalizeRestore SSP.sspPosOne SSP.sspZero = refl
+normalizeRestore SSP.sspPosOne SSP.sspPosOne = refl
+
+normalizeInvariant : (h x : T) →
+  normalizeTrit (D.cycle h) (D.cycle x) ≡ normalizeTrit h x
+normalizeInvariant SSP.sspNegOne SSP.sspNegOne = refl
+normalizeInvariant SSP.sspNegOne SSP.sspZero = refl
+normalizeInvariant SSP.sspNegOne SSP.sspPosOne = refl
+normalizeInvariant SSP.sspZero SSP.sspNegOne = refl
+normalizeInvariant SSP.sspZero SSP.sspZero = refl
+normalizeInvariant SSP.sspZero SSP.sspPosOne = refl
+normalizeInvariant SSP.sspPosOne SSP.sspNegOne = refl
+normalizeInvariant SSP.sspPosOne SSP.sspZero = refl
+normalizeInvariant SSP.sspPosOne SSP.sspPosOne = refl
+
+normalizeWord : T → List T → List T
+normalizeWord h [] = []
+normalizeWord h (x ∷ xs) = normalizeTrit h x ∷ normalizeWord h xs
+
+restoreWord : T → List T → List T
+restoreWord h [] = []
+restoreWord h (x ∷ xs) = restoreTrit h x ∷ restoreWord h xs
+
+restoreNormalizeWord : (h : T) (xs : List T) → restoreWord h (normalizeWord h xs) ≡ xs
+restoreNormalizeWord h [] = refl
+restoreNormalizeWord h (x ∷ xs) rewrite restoreNormalize h x | restoreNormalizeWord h xs = refl
+
+normalizeRestoreWord : (h : T) (xs : List T) → normalizeWord h (restoreWord h xs) ≡ xs
+normalizeRestoreWord h [] = refl
+normalizeRestoreWord h (x ∷ xs) rewrite normalizeRestore h x | normalizeRestoreWord h xs = refl
+
+orbitTailInvariant : (h : T) (xs : List T) →
+  normalizeWord (D.cycle h) (cycleWord xs) ≡ normalizeWord h xs
+orbitTailInvariant h [] = refl
+orbitTailInvariant h (x ∷ xs) rewrite normalizeInvariant h x | orbitTailInvariant h xs = refl
+
+orbitChart : T × List T → T × List T
+orbitChart (h , xs) = h , normalizeWord h xs
+
+orbitUnchart : T × List T → T × List T
+orbitUnchart (h , xs) = h , restoreWord h xs
+
+orbitChartRoundTrip : (x : T × List T) → orbitUnchart (orbitChart x) ≡ x
+orbitChartRoundTrip (h , xs) rewrite restoreNormalizeWord h xs = refl
+
+orbitUnchartRoundTrip : (x : T × List T) → orbitChart (orbitUnchart x) ≡ x
+orbitUnchartRoundTrip (h , xs) rewrite normalizeRestoreWord h xs = refl
+
+diagonalStep : T × List T → T × List T
+diagonalStep (h , xs) = D.cycle h , cycleWord xs
+
+phaseStep : T × List T → T × List T
+phaseStep (h , xs) = D.cycle h , xs
+
+orbitChartIntertwines : (x : T × List T) →
+  orbitChart (diagonalStep x) ≡ phaseStep (orbitChart x)
+orbitChartIntertwines (h , xs) rewrite orbitTailInvariant h xs = refl
