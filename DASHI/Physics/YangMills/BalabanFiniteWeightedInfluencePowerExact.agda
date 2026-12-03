@@ -375,3 +375,54 @@ finiteWeightedInfluenceAllPowerRowLevel = machineChecked
 -- then propagates through all finite Dyson powers automatically.
 literalYMWeightedDerivativeGeneratorLevel : ProofLevel
 literalYMWeightedDerivativeGeneratorLevel = conditional
+
+
+------------------------------------------------------------------------
+-- Terminal Perron half-cylinder: inhomogeneous positive comparison.
+-- Reuse the same finite sums and nonnegative row algebra. The physical
+-- left-boundary forcing is not silently discarded in a homogeneous
+-- power estimate. A positive geometric/Perron supersolution bounds every
+-- finite Neumann iterate, even when the unweighted row exceeds one.
+------------------------------------------------------------------------
+
+affineInfluenceIterate :
+  ∀ {Site : Set} → List Site → (Site → Site → ℚ) →
+  (Site → ℚ) → Nat → Site → ℚ
+affineInfluenceIterate sites influence source zero x = 0ℚ
+affineInfluenceIterate sites influence source (suc n) x =
+  source x + Sums.sumRational sites
+    (λ y → influence x y * affineInfluenceIterate sites influence source n y)
+
+affineInfluenceNonnegative :
+  ∀ {Site : Set} (sites : List Site) (influence : Site → Site → ℚ)
+    (source : Site → ℚ) →
+  (∀ x y → 0ℚ ≤ influence x y) →
+  (∀ x → 0ℚ ≤ source x) →
+  ∀ n x → 0ℚ ≤ affineInfluenceIterate sites influence source n x
+affineInfluenceNonnegative sites influence source inn snn zero x = ℚP.≤-refl
+affineInfluenceNonnegative sites influence source inn snn (suc n) x =
+  subst (λ lower → lower ≤ affineInfluenceIterate sites influence source (suc n) x)
+    (ℚP.+-identityˡ 0ℚ)
+    (ℚP.+-mono-≤ (snn x)
+      (Positive.sumRationalNonnegative sites _
+        (λ y → mulNN (inn x y)
+          (affineInfluenceNonnegative sites influence source inn snn n y))))
+
+affineInfluenceBelowSupersolution :
+  ∀ {Site : Set} (sites : List Site) (influence : Site → Site → ℚ)
+    (source barrier : Site → ℚ) →
+  (∀ x y → 0ℚ ≤ influence x y) →
+  (∀ x → 0ℚ ≤ barrier x) →
+  (∀ x → source x + Sums.sumRational sites
+      (λ y → influence x y * barrier y) ≤ barrier x) →
+  ∀ n x → affineInfluenceIterate sites influence source n x ≤ barrier x
+affineInfluenceBelowSupersolution sites influence source barrier inn bnn super zero x =
+  bnn x
+affineInfluenceBelowSupersolution sites influence source barrier inn bnn super (suc n) x =
+  ℚP.≤-trans
+    (ℚP.+-mono-≤ ℚP.≤-refl
+      (sumMono sites _ _
+        (λ y → Norm.scaleNonnegative (influence x y) (inn x y)
+          (affineInfluenceBelowSupersolution
+            sites influence source barrier inn bnn super n y))))
+    (super x)
