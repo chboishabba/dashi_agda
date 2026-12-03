@@ -71,6 +71,28 @@ def spectral(interior,exterior,L,K,a,omega):
                 outgoing_state=K.T@Z,physical_admission=False)
 
 
+def source_geometry(exterior,L,K,omega):
+    """Effective source support, strength and accompanying dissipation.
+    Not a physical calibration of the supplied traces or external wave ports.
+    """
+    M,H,J,R=matrices(*exterior)
+    L,K=map(lambda a:np.asarray(a,float),(L,K))
+    if L.ndim!=2 or L.shape[1]!=len(M) or K.ndim!=2 or K.shape[0]!=len(M) or not K.shape[1] or np.any(R):
+        raise ValueError('external geometry')
+    if not np.isfinite(L).all() or not np.isfinite(K).all() or not np.isfinite(omega):
+        raise ValueError('nonfinite boundary')
+    Ae=H-J+K@K.T+1j*omega*M
+    if np.linalg.cond(Ae)>1e12: raise ValueError('reopen exterior modes')
+    Z=np.linalg.solve(Ae,L.T); F=np.linalg.solve(Ae,K)
+    B=L@F; O=K.T@Z; E=L@Z; E=(E+adj(E))/2
+    T=adj(np.linalg.solve(adj(Ae),L.T))
+    input_loss=T@H@adj(T); output_loss=adj(Z)@H@Z
+    return dict(drive=B,outgoing_state=O,induced_loss=E,input_loss=input_loss,
+                output_loss=output_loss,drive_norm=float(np.linalg.norm(B,2)),
+                induced_cap=float(np.sqrt(max(0.,np.linalg.eigvalsh(E).max()))),
+                physical_admission=False)
+
+
 def midpoint(interior,exterior,L,K,y,a,dt):
     M,H,J,R,K=assemble(interior,exterior,L,K)
     y,a=np.asarray(y,float),np.asarray(a,float)
@@ -126,6 +148,12 @@ def selftest():
         r1=spectral(i1,e,L1,K,a,w)
         assert np.isclose(r1['receiver']-r['receiver'],r1['admitted']-r['admitted']-(r1['environment']-r['environment'])); checks+=1
         assert spectral(i,e,L*0,K,a,w)['receiver']==0; checks+=1
+        t=source_geometry(e,L,K,w); B,O,E=t['drive'],t['outgoing_state'],t['induced_loss']
+        assert np.allclose(E,B@adj(B)+t['input_loss']); checks+=1
+        assert np.allclose(E,adj(O)@O+t['output_loss']); checks+=1
+        assert t['drive_norm']<=t['induced_cap']+1e-10; checks+=1
+        assert np.linalg.norm(B-L@np.linalg.lstsq(L,B,rcond=None)[0])<1e-10; checks+=1
+        assert np.linalg.norm(O,2)<=t['induced_cap']+1e-10; checks+=1
     print(f'{checks}/{checks} boundary weld controls PASS; spectral residual {worst:.3g}; time residual {timeworst:.3g}')
 
 
