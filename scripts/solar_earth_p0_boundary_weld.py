@@ -32,7 +32,9 @@ def boundary(interior_trace,exterior_trace,metric):
 
 
 def poynting_interface(faces,n,m):
-    """Oriented interface quadrature: E from interior, H from exterior.
+    """Outward Poynting trace: E interior, H exterior, outward interior normal.
+    Returns L_out so e^T L_out h is outward power. The skew exchange
+    in assemble uses INWARD power, so pass -L_out there.
     Requires compatible tangential physical trace/face receipts separately.
     """
     L=np.zeros((n,m)); seen=set()
@@ -48,6 +50,11 @@ def poynting_interface(faces,n,m):
     return L
 
 
+def inward_poynting_interface(faces,n,m):
+    """Power entering the interior, with face normals outward from it."""
+    return -poynting_interface(faces,n,m)
+
+
 def wave_port(trace,admittance):
     """Reference real positive admittance, effort trace, power wave port."""
     C,Y=map(lambda a:np.asarray(a,float),(trace,admittance))
@@ -59,6 +66,7 @@ def wave_port(trace,admittance):
 
 
 def assemble(interior,exterior,L,K):
+    # L is the inward-work coefficient, not outward Poynting flux.
     Mi,Hi,Ji,R=matrices(*interior)
     Me,He,Je,Re=matrices(*exterior)
     L,K=map(lambda a:np.asarray(a,float),(L,K))
