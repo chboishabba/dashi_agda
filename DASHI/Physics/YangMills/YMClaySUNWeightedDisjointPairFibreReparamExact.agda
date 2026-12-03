@@ -928,3 +928,53 @@ module AdmittedFibre
   swapAt : ∀ i rest → Product.LinkPermutation (i + suc (suc rest))
   swapAt zero rest = Product.swapHead
   swapAt (suc i) rest = Product.fixHead (swapAt i rest)
+
+
+  boundedSwapAt : ∀ size index → Product.LinkPermutation size
+  boundedSwapAt zero index = Product.identity
+  boundedSwapAt (suc zero) index = Product.identity
+  boundedSwapAt (suc (suc rest)) zero = Product.swapHead
+  boundedSwapAt (suc (suc rest)) (suc index) =
+    Product.fixHead (boundedSwapAt (suc rest) index)
+
+  bubbleLeft : ∀ size position steps → Product.LinkPermutation size
+  bubbleLeft size zero steps = Product.identity
+  bubbleLeft size (suc position) zero = Product.identity
+  bubbleLeft size (suc position) (suc steps) =
+    Product.compose (bubbleLeft size position steps) (boundedSwapAt size position)
+
+  -- Process the next coarse coordinate at slot 2i, moving it left i
+  -- times; all earlier coarse slots and all spectators remain fixed.
+  coarseFirstLoop : ∀ size remaining next → Product.LinkPermutation size
+  coarseFirstLoop size zero next = Product.identity
+  coarseFirstLoop size (suc remaining) next =
+    Product.compose (coarseFirstLoop size remaining (suc next))
+      (bubbleLeft size (next + next) next)
+
+  coarseFirst64 : Product.LinkPermutation 1024
+  coarseFirst64 = coarseFirstLoop 1024 63 1
+
+  -- Witnessed iterated marginal, using exactly the original admitted
+  -- product integral and its slices. Admission of the resulting
+  -- marginal is explicit, e.g. by compact continuous parameterization.
+  prefixMarginal :
+    ∀ prefix suffix (f : Vec Carrier (prefix + suffix) → ℝ) →
+    H.ProductAdmitted (prefix + suffix) f → Vec Carrier prefix → ℝ
+  prefixMarginal zero suffix f pf [] = H.admittedIntegral suffix f pf
+  prefixMarginal (suc prefix) suffix f pf (x ∷ xs) =
+    prefixMarginal prefix suffix (λ v → f (x ∷ v)) (fst pf x) xs
+
+  admittedPrefixMarginalIntegral :
+    H.OneExtensional →
+    ∀ prefix suffix (f : Vec Carrier (prefix + suffix) → ℝ)
+      (pf : H.ProductAdmitted (prefix + suffix) f)
+      (marginal : Vec Carrier prefix → ℝ)
+      (pm : H.ProductAdmitted prefix marginal) →
+    (∀ prefixValues → marginal prefixValues ≡ prefixMarginal prefix suffix f pf prefixValues) →
+    H.admittedIntegral prefix marginal pm ≡ H.admittedIntegral (prefix + suffix) f pf
+  admittedPrefixMarginalIntegral ext zero suffix f pf marginal pm eq = eq []
+  admittedPrefixMarginalIntegral ext (suc prefix) suffix f pf marginal pm eq =
+    ext _ _ (snd pm) (snd pf) (λ x →
+      admittedPrefixMarginalIntegral ext prefix suffix
+        (λ v → f (x ∷ v)) (fst pf x)
+        (λ xs → marginal (x ∷ xs)) (fst pm x) (λ xs → eq (x ∷ xs)))
