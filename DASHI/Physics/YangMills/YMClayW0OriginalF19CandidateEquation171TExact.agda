@@ -20,6 +20,7 @@ module DASHI.Physics.YangMills.YMClayW0OriginalF19CandidateEquation171TExact whe
 open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Vec.Base using (Vec; _∷_)
+open import Data.Product.Base using (_×_; _,_; proj₁; proj₂)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
@@ -248,6 +249,59 @@ module _
 
   sourceKFG : FineTest → FineTest → SlowField → ℝ
   sourceKFG left right = sourceFixedWilsonTTwoMarks left right
+
+  ----------------------------------------------------------------------
+  -- Retain the entire fine carrier until AFTER insertion of each mark.
+  -- The legacy pair-only unmarked density has already integrated the
+  -- 896 spectators and cannot receive an arbitrary original fine mark.
+  -- This is the same original fixed Wilson/F19 operator, not a literal
+  -- published CMP122 domain/FP identification.
+  ----------------------------------------------------------------------
+
+  FullFineSource : Set
+  FullFineSource = FinePairField × Vec Link 896
+
+  fullSourceMark : FineTest → FullFineSource → ℝ
+  fullSourceMark observable fine =
+    observable (proj₁ fine) (proj₂ fine)
+
+  originalF19FullCarrierEquation171 :
+    Eq171.CMP122Equation171TOperationSemantics FullFineSource SlowField
+  originalF19FullCarrierEquation171 = record
+    { equation171ExponentialDensity =
+        λ cutoff coarse → fullSourceMark sourceFixedWilsonDensity
+    ; equation171ConstrainedIntegral =
+        λ cutoff coarse values →
+          candidateF19Mass
+            (λ pairs spectators → values (pairs , spectators))
+            coarse
+    ; sourceTOperationMass = λ cutoff coarse → sourceK0 coarse
+    ; equation171DefinesTOperationMass = λ cutoff coarse → refl
+    }
+
+  sourceK0IsFullCarrierMass :
+    ∀ coarse → sourceK0 coarse
+      ≡ Eq171.sourceTOperationMass originalF19FullCarrierEquation171 0 coarse
+  sourceK0IsFullCarrierMass coarse = refl
+
+  sourceKFIsFullCarrierMarkedMass :
+    ∀ left coarse → sourceKF left coarse
+      ≡ Eq171.sourceTOperationMarkedMass
+          originalF19FullCarrierEquation171 0 coarse (fullSourceMark left)
+  sourceKFIsFullCarrierMarkedMass left coarse = refl
+
+  sourceKGIsFullCarrierMarkedMass :
+    ∀ right coarse → sourceKG right coarse
+      ≡ Eq171.sourceTOperationMarkedMass
+          originalF19FullCarrierEquation171 0 coarse (fullSourceMark right)
+  sourceKGIsFullCarrierMarkedMass right coarse = refl
+
+  sourceKFGIsFullCarrierTwoMarkedMass :
+    ∀ left right coarse → sourceKFG left right coarse
+      ≡ Eq171.sourceTOperationTwoMarkedMass
+          originalF19FullCarrierEquation171 0 coarse
+          (fullSourceMark left) (fullSourceMark right)
+  sourceKFGIsFullCarrierTwoMarkedMass left right coarse = refl
 
   -- The same Haar reindex theorem proves each source column.
   physicalFineZEqualsCoarseCandidateT :
