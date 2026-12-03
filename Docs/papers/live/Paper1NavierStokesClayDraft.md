@@ -790,3 +790,8 @@ Lean #123 62ef5713d71a writes signed conjugation of the actual ordered force usi
 
 Lean #123 59eafe9b67d5 / c515e2aa71e6 constructs the actual cutoff Banach carrier and C1 polynomial RHS, local existence through Mathlib Picard–Lindelöf, modal zero-extension, finite reflected trajectory and uniqueness/reality on a common closed ball. AB import 28ab0c54090d. 1312 exact independent full finite convolution/viscous symmetry controls; native existence/uniqueness not executed. Compact-time common ball, arbitrary-horizon continuation, actual continuum and uniform critical estimate remain open.
 
+
+
+### Controlling continuation alternatives — source recheck (3 December 2026)
+
+[Original joint-output heat Gram](https://github.com/chboishabba/dashi_agda/blob/2160d73772e03a1f6cf9992d520ca9286142140c/Docs/roadmaps/NSOriginalMixedHelicityJointOutputHeatGram20261203.md) supplies cutoff-uniform L²_t Q, distributional lower bound on unweighted signed forcing, and actual H^(-1/2) weighted integrated two-sided bounds on the coherent original cross product. These do not give an arbitrary-data unweighted upper; the upper on late/local intervals follows from existing X control. Retain initial/intermediate integral XD or independent continuation as the exact periodic research frontier. The [all-endpoint roadmap](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/NavierStokesAllEndpointsGeometryForwardMaxCut20261128.md) already has literal original forced C/D adapters, not verified source fidelity or kernel acceptance. A valid official A OR B OR C OR D suffices; no requirement to prove all four. Do not reopen global classical finite ODE existence or treat weighted negative norm as critical positive control.
