@@ -6,7 +6,7 @@ open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.List.Base using (List; []; _∷_)
 open import Data.Product.Base using (Σ; _,_; _×_)
-open import Data.Maybe.Base using (just)
+open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.Integer.Base using (ℤ; +_; -[1+_])
 import Data.Integer.Base as I
 import Data.Integer.Properties as IP
@@ -28,6 +28,8 @@ open import DASHI.Geometry.SSP369CylinderFactorContractionExact
 open import DASHI.Geometry.SSP369CylinderSparseTableExact
 open import DASHI.Geometry.SSP369CylinderObservationExact
 open H using (Axis3; axis-low; axis-mid; axis-high; address-root; address-refine; block-cons; block-root)
+open Inside
+open Receipt
 
 embed : ℤ → ℚ
 embed z = Q.mkℚ z zero (C.sym (C.1-coprimeTo (I.∣ z ∣)))
@@ -260,7 +262,7 @@ fromEmbedLt z w h = Q.*<* (subst₂ I._<_ (sym (IP.*-identityʳ z)) (sym (IP.*-i
 
 naturalCount : ∀ {q} → Integral q → 0ℚ ≤ q → Σ Nat (λ n → q ≡ embed (+ n))
 naturalCount (+ n , eq) h = n , eq
-naturalCount (-[1+ n ] , eq) h with embedLe (+ 0) -[1+ n ] (subst (0ℚ ≤_) eq h)
+naturalCount (-[1+ n ] , eq) h with embedLe (+ 0) (-[1+ n ]) (subst (0ℚ ≤_) eq h)
 ... | ()
 
 scaledNN : ∀ q s → 0ℚ ≤ q → Q.Positive s → 0ℚ ≤ q * s
@@ -345,3 +347,82 @@ integerLeafConverse p t fs u L W l w h =
         (sym (ticketExact (massScale fs) (massScalePos fs) u))
         (subst₂ (λ lo width → Inside (embed (+ u)) lo width) (sym l) (sym w)
           (fromNatInside u L W h))))
+
+
+-- Bound the endpoint of every route, including empty intervals.
+-- This does not use the existence of an admitted ticket.
+childStopBound : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) a lo →
+  (lo + before (childWeight c t fs) a) + childWeight c t fs a ≤
+  lo + triangle (free c) t fs
+childStopBound c t fs axis-low lo = subst
+  (_≤ (lo + triangle (free c) t fs)) (sym (lowStop (childWeight c t fs) lo))
+  (RP.≤-trans (boundaryStep (childWeight c t fs) lo (childNN c t fs axis-mid))
+    (parentBound c t fs lo))
+childStopBound c t fs axis-mid lo = subst
+  (_≤ (lo + triangle (free c) t fs)) (sym (midStop (childWeight c t fs) lo))
+  (parentBound c t fs lo)
+childStopBound c t fs axis-high lo = RP.≤-reflexive (highStop c t fs lo)
+
+routeStopBound : ∀ {n} {c : Cylinder n} {p : Site n}
+  (r : Route c p) t fs lo →
+  (lo + routeOffset r t fs) + triangle (leaf p) t fs ≤ lo + triangle c t fs
+routeStopBound (atLeaf p) t fs lo =
+  RP.≤-reflexive (cong (_+ triangle (leaf p) t fs) (RP.+-identityʳ lo))
+routeStopBound {p = p} (through {c = c} a r) t fs lo =
+  subst (_≤ (lo + triangle (free c) t fs))
+    (cong (_+ triangle (leaf p) t fs)
+      (RP.+-assoc lo (before (childWeight c t fs) a) (routeOffset r t fs)))
+    (RP.≤-trans (routeStopBound r t fs (lo + before (childWeight c t fs) a))
+      (childStopBound c t fs a lo))
+
+integerRootBound : ∀ {n} (p : Site n) t (fs : List (Factors n)) L W N₀ →
+  (0ℚ + routeOffset (siteRoute p) t fs) * massScale fs ≡ embed (+ L) →
+  triangle (leaf p) t fs * massScale fs ≡ embed (+ W) →
+  triangle (whole n) t fs * massScale fs ≡ embed (+ N₀) →
+  (L N.+ W) N.≤ N₀
+integerRootBound {n} p t fs L W N₀ l w root = toNat
+  (embedLe (+ (L N.+ W)) (+ N₀) bound)
+  where
+  toNat : (+ (L N.+ W)) I.≤ (+ N₀) → (L N.+ W) N.≤ N₀
+  toNat (I.+≤+ h) = h
+  s = massScale fs
+  lo = 0ℚ + routeOffset (siteRoute p) t fs
+  width = triangle (leaf p) t fs
+  bound : embed (+ (L N.+ W)) ≤ embed (+ N₀)
+  bound = subst₂ _≤_
+    (trans (RP.*-distribʳ-+ s lo width)
+      (trans (cong₂ _+_ l w) (embedAdd (+ L) (+ W))))
+    (trans (cong (_* s) (RP.+-identityˡ (triangle (whole n) t fs))) root)
+    (RP.*-monoʳ-≤-nonNeg s
+      {{Q.nonNegative (RP.<⇒≤ (RP.positive⁻¹ s {{massScalePos fs}}))}}
+      (routeStopBound (siteRoute p) t fs 0ℚ))
+
+-- The exact selector consumed by the finite-law receiver: forget
+-- the proof-carrying receipt only after running the original observer.
+integerSite : ∀ {n} t (fs : List (Factors n)) u → Maybe (Site n)
+integerSite t fs u with observe t fs (ticket (massScale fs) (massScalePos fs) u)
+... | nothing = nothing
+... | just h = just (site h)
+
+justSiteInjective : ∀ {n} {p q : Site n} → just p ≡ just q → p ≡ q
+justSiteInjective refl = refl
+
+integerSiteSound : ∀ {n} (p : Site n) t (fs : List (Factors n)) u L W →
+  (0ℚ + routeOffset (siteRoute p) t fs) * massScale fs ≡ embed (+ L) →
+  triangle (leaf p) t fs * massScale fs ≡ embed (+ W) →
+  integerSite t fs u ≡ just p → natInside u L W
+integerSiteSound p t fs u L W l w h with
+  observe t fs (ticket (massScale fs) (massScalePos fs) u) in eq
+... | nothing = impossible h
+  where
+  impossible : nothing ≡ just p → natInside u L W
+  impossible ()
+... | just r =
+  integerLeafSound p t fs u L W l w (r , (eq , justSiteInjective h))
+
+integerSiteConverse : ∀ {n} (p : Site n) t (fs : List (Factors n)) u L W →
+  (0ℚ + routeOffset (siteRoute p) t fs) * massScale fs ≡ embed (+ L) →
+  triangle (leaf p) t fs * massScale fs ≡ embed (+ W) →
+  natInside u L W → integerSite t fs u ≡ just p
+integerSiteConverse p t fs u L W l w h with integerLeafConverse p t fs u L W l w h
+... | r , (eq , sp) rewrite eq = cong just sp
