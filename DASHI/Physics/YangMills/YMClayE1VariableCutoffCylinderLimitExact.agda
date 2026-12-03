@@ -445,3 +445,125 @@ module _
   selectedVariableCutoffContinuumRP TestFamily decode finiteRP =
     OS.continuumReflectionPositiveFromGramTopology
       (selectedVariableCutoffOSGramLimit TestFamily decode finiteRP)
+
+
+------------------------------------------------------------------------
+-- Terminal physical-time comparison on the SAME selected source.
+-- The signed forms below are encoded as nonnegative residuals, so the
+-- theorem works for the actual ordered real algebra without importing
+-- a total limit or an energy-to-rational coordinate. The cutoff defect
+-- is itself a selected sequence with limit zero. Neither transfer
+-- comparison nor noncollapse is assumed for the continuum.
+------------------------------------------------------------------------
+
+selectedAffineDefectClosed :
+  ∀ {Scalar} (laws : SelectedScalarConvergence Scalar)
+    (a b : Scalar) (left right error : Nat → Scalar)
+    (leftLimit rightLimit : Scalar) →
+  Converges laws left leftLimit →
+  Converges laws right rightLimit →
+  Converges laws error (zero laws) →
+  (∀ n → Nonnegative laws
+    (add laws (add laws (multiply laws a (left n))
+                        (multiply laws b (right n))) (error n))) →
+  Nonnegative laws
+    (add laws (add laws (multiply laws a leftLimit)
+                        (multiply laws b rightLimit)) (zero laws))
+selectedAffineDefectClosed laws a b left right error leftLimit rightLimit
+    lc rc ec nonnegative =
+  nonnegativeClosed laws _ _
+    (addConverges laws _ _ error (zero laws)
+      (addConverges laws _ _ _ _
+        (multiplyConstantConverges laws a left leftLimit lc)
+        (multiplyConstantConverges laws b right rightLimit rc))
+      ec)
+    nonnegative
+
+module _
+    {Configuration Measure : Nat → Set}
+    {Observable Scalar : Set}
+    {realization : CylinderRealization Configuration Observable Scalar}
+    {laws : SelectedScalarConvergence Scalar}
+    (source : ActualVariableCutoffCylinderFamily
+      Configuration Measure Observable Scalar realization laws)
+    (conjugate : Scalar → Scalar)
+    (reflect : Observable → Observable)
+    (product : Observable → Observable → Observable)
+  where
+
+  -- The shifted family is the physical half-time translate of the
+  -- centered family when applying the theorem to the OS generator.
+  -- No new expectation functional: both forms use the original E1.
+  selectedPhysicalTimeGramDefectClosed :
+    (a b : Scalar)
+    (family shifted : Gram.PhysicalOSFiniteTestFamily Observable Scalar)
+    (error : Nat → Scalar) →
+    Converges laws error (zero laws) →
+    (∀ n → Nonnegative laws
+      (add laws
+        (add laws
+          (multiply laws a (Gram.physicalReflectedGramQuadraticForm
+            (selectedGramOperations source conjugate reflect product)
+            (finiteExpectation source n) family))
+          (multiply laws b (Gram.physicalReflectedGramQuadraticForm
+            (selectedGramOperations source conjugate reflect product)
+            (finiteExpectation source n) shifted)))
+        (error n))) →
+    Nonnegative laws
+      (add laws
+        (add laws
+          (multiply laws a (Gram.physicalReflectedGramQuadraticForm
+            (selectedGramOperations source conjugate reflect product)
+            (continuumExpectation source) family))
+          (multiply laws b (Gram.physicalReflectedGramQuadraticForm
+            (selectedGramOperations source conjugate reflect product)
+            (continuumExpectation source) shifted)))
+        (zero laws))
+  selectedPhysicalTimeGramDefectClosed a b family shifted error ec finite =
+    selectedAffineDefectClosed laws a b
+      (λ n → Gram.physicalReflectedGramQuadraticForm
+        (selectedGramOperations source conjugate reflect product)
+        (finiteExpectation source n) family)
+      (λ n → Gram.physicalReflectedGramQuadraticForm
+        (selectedGramOperations source conjugate reflect product)
+        (finiteExpectation source n) shifted)
+      error _ _
+      (selectedReflectedGramConverges source conjugate reflect product family)
+      (selectedReflectedGramConverges source conjugate reflect product shifted)
+      ec finite
+
+  -- Noncollapse can be paid by a lower bound on a genuinely separated
+  -- reflected Gram test; the constant lower floor is not a cutoff
+  -- dependent bare plaquette variance. This is the very same E1 limit.
+  selectedSeparatedGramFloorClosed :
+    (family : Gram.PhysicalOSFiniteTestFamily Observable Scalar)
+    (oneCoefficient floorCoefficient : Scalar)
+    (error : Nat → Scalar) →
+    Converges laws error (zero laws) →
+    (∀ n → Nonnegative laws
+      (add laws
+        (add laws
+          (multiply laws oneCoefficient
+            (Gram.physicalReflectedGramQuadraticForm
+              (selectedGramOperations source conjugate reflect product)
+              (finiteExpectation source n) family))
+          floorCoefficient)
+        (error n))) →
+    Nonnegative laws
+      (add laws
+        (add laws
+          (multiply laws oneCoefficient
+            (Gram.physicalReflectedGramQuadraticForm
+              (selectedGramOperations source conjugate reflect product)
+              (continuumExpectation source) family))
+          floorCoefficient)
+        (zero laws))
+  selectedSeparatedGramFloorClosed family oneCoefficient floorCoefficient error ec finite =
+    nonnegativeClosed laws _ _
+      (addConverges laws _ _ error (zero laws)
+        (addConverges laws _ _ (λ _ → floorCoefficient) floorCoefficient
+          (multiplyConstantConverges laws oneCoefficient _ _
+            (selectedReflectedGramConverges source conjugate reflect product family))
+          (constantConverges laws floorCoefficient))
+        ec)
+      finite
