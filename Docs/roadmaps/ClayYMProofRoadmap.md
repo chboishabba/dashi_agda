@@ -2588,3 +2588,21 @@ Continuation of #1557 after 210ba5dd. Verified #1536 at 2d95dd2c, #1444 at 20fb0
 ## Continuous literal axial marked source
 
 [Actual continuous two-path Haar source](../proofs/YMClayContinuousAxialHaarMarkedMass20261203.md) constructs four exact marked mass enclosures for the original L=2 chart, now arbitrary fixed complement; uniform conditional Z>=1 and relative axial marginal normalization floor. 7296 exact local checks, not full complement covariance, printed-Q gauge history or physical coupling-step floor. Use actual full constrained complement law and retain covariance of conditional means. No generic framework or kernel promotion.
+
+
+## 2026-12-03 — actual compact-simple-group admitted Haar and finite complex RP
+
+After de7a21ef, audited the current PR #1557 and the original #1536 (2d95dd2c) and #1444 (20fb0f5e). Prior finite group-parametric Haar/F19/E1 extension retained; kernel not run. New [proof and exact acceptance](../proofs/YMClayActualGroupAdmittedHaarComplexRP20261203.md) gives the faithful actual-global-group representation via the standard compact Lie theorem, normalized bi-invariant Haar on the admissible continuous domain, explicit representation-metric local bracket/exp/log/BCH/Haar constants, and direct finite complex site/link-plane RP on the ORIGINAL even periodic Wilson source.
+
+**Native source changes:** 0dca508a and 2a8e5ff0 extend the existing unitary trace bridge to actual group homomorphism and literal plaquette bound. 6296d0e6 proves obstruction to positive all-function finite-real Haar extension (explicit escaping majorant), so the historical total interface cannot be called a physical inhabitant. e7f55303 introduces admitted recursive finite product integral and actual Wilson partition, positive normalized expectation and unit numerator identity, using existing NormalizedHaarTheory. 369f808a migrates the existing normalized adjacent-refinement Cauchy compiler off the total sequence limit on its new group-parametric path. Mathematical proof uses continuous functions and standard Haar; native analytic integration witnesses/Fubini/linearity and all remaining consumers need domain-correct migration and kernel acceptance. 
+   
+**Remaining whole cut, after source-owner double check:** 
+1. All-group: mathematical representation/Haar and local quantitative constants supplied on actual G; native admitted source and group-specific analytic normalization/sector construction, all-group physical RG still need inhabitance.
+2. CMP119/122: original marked full F19 fixed source already exists; literal nonlinear printed Q, active histories/gauge-FP/domain/residual identification still open.
+3. Classical+quantum: preserve all-depth flat Gaussian/finite jets, source metric correction and universal coefficient; actual nonflat all-scale classical control, complete loop/finite marginal normalized sign and remainder still open.
+4. Regular+exceptional: fixed-chart KP and reblocking, absolute-shell compiler already exist; actual local gauge regulator and absolute marked connecting weights still open.
+5. Physical A/B: dyadic relative cross-tail and double-centered covariance consumers exist; actual common physical reference, summable adjacent defect and strict physical decay on surviving coarse law open.
+6. Continuum: finite complex RP mathematically established on even original tori and admitted continuous tests; native source equality/complex Gram, admitted physical continuum selection, renormalized moments, interacting orientation defect, Ward/noncollapse open.
+7. H1/H2/H3/H5/H6: existing dense-core spectral projection route; exact spectral theorem argument excludes even nonvacuum zero modes given centered dense autocorrelation decay on actual H. No actual bound/OS core inhabitant established; remaining selected word and endpoint migration open.
+
+Local exact regression 470460 PASS, blob 0a3921b7b59dad60328711e056edca56e356eeff matches executed local and remote readback. No Agda executable, no CI or new postulates; source-written additions are not kernel acceptance. Both Clay flags false. The seven-frontier tranche is partially implemented, not closed.
