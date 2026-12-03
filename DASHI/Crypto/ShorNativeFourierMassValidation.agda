@@ -23,3 +23,4 @@ import DASHI.Algebra.Quantum.ShorReducedMonicPowerReceiptExact
 import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact
 import DASHI.Algebra.Quantum.ShorRationalPolynomialDegreeExact
 import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact
+import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact
