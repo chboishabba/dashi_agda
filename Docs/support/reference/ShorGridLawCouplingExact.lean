@@ -144,4 +144,75 @@ theorem accepted_mass_le (ws : List ℝ) (hw : ∀ w ∈ ws, 0 ≤ w)
 #print axioms event_measure
 #print axioms refusal_law_bound
 #print axioms accepted_mass_le
+
+
+-- Every original event not accepted by the grid belongs to its
+-- refusal event, rather than being assigned to a different outcome.
+theorem ideal_subset_accepted_or_refused (ws : List ℝ)
+    (hw : ∀ w ∈ ws, 0 ≤ w) (hn : ws.sum = 1)
+    (b : Cuts) (eps : ℝ) (hc : Certified ws b eps)
+    (d : ℕ) (hd : 0 < d) (i : ℕ) :
+    {u | chooseReal ws u = some i} ⊆
+      event ws.length b d (some i) ∪ event ws.length b d none := by
+  intro u hi
+  have hf := (chooseReal_fibre ws hw i u).1 hi
+  have hu : u ∈ Ico (0:ℝ) 1 :=
+    ⟨(cut_nonnegative ws hw i).trans hf.2.1,
+      hf.2.2.trans_le ((cut_le_sum ws hw (i+1)).trans_eq hn)⟩
+  cases he : observeAt ws.length b d (cellAt d u) with
+  | none => exact Or.inr ⟨hu,he⟩
+  | some j =>
+    have hmem : u ∈ event ws.length b d (some j) := ⟨hu,he⟩
+    have hj := accepted_event_subset ws hw b eps hc d hd j hmem
+    have hij : i = j := Option.some.inj (hi.symm.trans hj)
+    subst j
+    exact Or.inl hmem
+
+theorem ideal_mass_le_grid_plus_refusal (ws : List ℝ)
+    (hw : ∀ w ∈ ws, 0 ≤ w) (hn : ws.sum = 1)
+    (b : Cuts) (eps : ℝ) (hc : Certified ws b eps)
+    (d : ℕ) [NeZero d] (i : ℕ) (hi : i < ws.length) :
+    ENNReal.ofReal ws[i] ≤ gridLaw ws.length b d (some i) +
+      gridLaw ws.length b d none := by
+  rw [← chooseReal_exact_mass ws hw hn i hi,
+    ← event_measure ws.length b d (some i), ← event_measure ws.length b d none]
+  exact (measure_mono (ideal_subset_accepted_or_refused ws hw hn b eps hc d
+    (Nat.pos_of_ne_zero (NeZero.ne d)) i)).trans (measure_union_le _ _)
+
+-- Literal candidate-visit metering for the original rational scan.
+-- Each visited candidate has a declared budget of two comparisons.
+-- This is not a bit-operation or wall-clock claim.
+def scanMeter (b : Cuts) (l h : ℚ) : List ℕ → Option ℕ × ℕ
+  | [] => (none,0)
+  | i :: is =>
+    if admissible b l h i then (some i,1)
+    else let r := scanMeter b l h is; (r.1,r.2+1)
+
+theorem scanMeter_exact (b : Cuts) (l h : ℚ) (is : List ℕ) :
+    (scanMeter b l h is).1 = scan b l h is := by
+  induction is with
+  | nil => rfl
+  | cons i is ih =>
+    by_cases h' : admissible b l h i <;> simp [scanMeter,scan,h',ih]
+
+theorem scanMeter_bound (b : Cuts) (l h : ℚ) (is : List ℕ) :
+    (scanMeter b l h is).2 ≤ is.length := by
+  induction is with
+  | nil => rfl
+  | cons i is ih =>
+    by_cases h' : admissible b l h i
+    · simp [scanMeter,h']
+    · simpa [scanMeter,h'] using Nat.succ_le_succ ih
+
+theorem observeMeter_budget (n : ℕ) (b : Cuts) (l h : ℚ) :
+    (scanMeter b l h (List.range n)).1 = observe n b l h ∧
+      2*(scanMeter b l h (List.range n)).2 ≤ 2*n := by
+  refine ⟨scanMeter_exact _ _ _ _, ?_⟩
+  have hb := scanMeter_bound b l h (List.range n)
+  rw [List.length_range] at hb
+  omega
+
+#print axioms ideal_mass_le_grid_plus_refusal
+#print axioms observeMeter_budget
+
 end DASHI.ShorGridLawCouplingExact
