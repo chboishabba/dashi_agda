@@ -4,6 +4,8 @@ module DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact w
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat)
+open import Data.List.Membership.Propositional using (_∈_)
+open import Data.List.Relation.Unary.Any using (here; there)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanClayT5OSGramTopologyExact as OS
@@ -174,6 +176,29 @@ finiteSumCommutesWithLimit algebra (value ∷ values) sequence limit pointwise =
     (pointwise value)
     (finiteSumCommutesWithLimit algebra values sequence limit pointwise)
 
+-- Only the terms actually present in the finite sum need a witness.
+finiteSumCommutesWithLimitOnMembers :
+  ∀ {A : Set₁} {Scalar : Set}
+    {zeroValue : Scalar}
+    {addValue multiplyValue : Scalar → Scalar → Scalar}
+    (algebra : ScalarConvergenceAlgebra Scalar zeroValue addValue multiplyValue)
+    (values : List A)
+    (sequence : A → Nat → Scalar)
+    (target : A → Scalar) →
+  (∀ value → value ∈ values → Converges algebra (sequence value) (target value)) →
+  Converges algebra
+    (λ cutoff → sumList addValue zeroValue values (λ value → sequence value cutoff))
+    (sumList addValue zeroValue values target)
+finiteSumCommutesWithLimitOnMembers algebra [] sequence target pointwise =
+  constantConverges algebra _
+finiteSumCommutesWithLimitOnMembers algebra (value ∷ values) sequence target pointwise =
+  addConverges algebra (sequence value) (target value)
+    (λ cutoff → sumList _ _ values (λ tail → sequence tail cutoff))
+    (sumList _ _ values target)
+    (pointwise value (here refl))
+    (finiteSumCommutesWithLimitOnMembers algebra values sequence target
+      (λ tail listed → pointwise tail (there listed)))
+
 record PhysicalMeasureConvergenceData
     (Measure Observable Scalar : Set) : Set₁ where
   field
@@ -251,7 +276,7 @@ record AdmissiblePhysicalTestFamily
     (family : PhysicalOSFiniteTestFamily Observable Scalar) : Set₁ where
   field
     testObservableLocal : ∀ (test : PhysicalPositiveTimeCylinderTest Observable Scalar) →
-      LocalGaugeInvariant dataSet (observable test)
+      test ∈ tests family → LocalGaugeInvariant dataSet (observable test)
 
 open AdmissiblePhysicalTestFamily public
 
@@ -261,13 +286,14 @@ finiteGramEntrywiseConvergence :
     (family : PhysicalOSFiniteTestFamily Observable Scalar) →
   AdmissiblePhysicalTestFamily dataSet family →
   ∀ left right →
+  left ∈ tests family → right ∈ tests family →
   Converges (scalarConvergence dataSet)
     (λ cutoff →
       physicalReflectedGramEntry (operations dataSet)
         (measureSequence dataSet cutoff) left right)
     (physicalReflectedGramEntry (operations dataSet)
       (continuumMeasure dataSet) left right)
-finiteGramEntrywiseConvergence dataSet family admissible left right =
+finiteGramEntrywiseConvergence dataSet family admissible left right leftListed rightListed =
   multiplyConstantConverges (scalarConvergence dataSet)
     (multiply (operations dataSet)
       (conjugate (operations dataSet) (coefficient left))
@@ -285,8 +311,8 @@ finiteGramEntrywiseConvergence dataSet family admissible left right =
         (observable right)))
     (finiteVolumeReflectedPairExpectationConverges dataSet
       (observable left) (observable right)
-      (testObservableLocal admissible left)
-      (testObservableLocal admissible right))
+      (testObservableLocal admissible left leftListed)
+      (testObservableLocal admissible right rightListed))
 
 finiteDoubleSumCommutesWithLimit :
   ∀ {Measure Observable Scalar}
@@ -300,7 +326,7 @@ finiteDoubleSumCommutesWithLimit :
     (physicalReflectedGramQuadraticForm (operations dataSet)
       (continuumMeasure dataSet) family)
 finiteDoubleSumCommutesWithLimit dataSet family admissible =
-  finiteSumCommutesWithLimit
+  finiteSumCommutesWithLimitOnMembers
     (scalarConvergence dataSet) (tests family)
     (λ left cutoff →
       sumList (add (operations dataSet)) (zero (operations dataSet))
@@ -314,8 +340,8 @@ finiteDoubleSumCommutesWithLimit dataSet family admissible =
         (λ right →
           physicalReflectedGramEntry (operations dataSet)
             (continuumMeasure dataSet) left right))
-    (λ left →
-      finiteSumCommutesWithLimit
+    (λ left leftListed →
+      finiteSumCommutesWithLimitOnMembers
         (scalarConvergence dataSet) (tests family)
         (λ right cutoff →
           physicalReflectedGramEntry (operations dataSet)
@@ -323,8 +349,8 @@ finiteDoubleSumCommutesWithLimit dataSet family admissible =
         (λ right →
           physicalReflectedGramEntry (operations dataSet)
             (continuumMeasure dataSet) left right)
-        (λ right →
-          finiteGramEntrywiseConvergence dataSet family admissible left right))
+        (λ right rightListed →
+          finiteGramEntrywiseConvergence dataSet family admissible left right leftListed rightListed))
 
 finiteGramQuadraticFormConverges = finiteDoubleSumCommutesWithLimit
 
