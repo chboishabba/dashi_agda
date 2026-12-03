@@ -136,37 +136,53 @@ collectiveNonDescent = CF.fineSensitiveConsumer
   (collectiveReading R.rabbit Cell.sameBoundaryDifferentAttachedFaceRight)
   refl (λ ()) "synthetic collective reading: same drawing and dyadic boundary, distinct attached face"
 
--- Existing knowledge carrier is retained alongside the grounded drawing,
--- not fabricated by mapping Sona into the medicinal-plant toy constructors.
-record SituatedDrawing : Set where
+-- The existing knowledge-carrier owner motivates retaining context, but its
+-- finite medicinal examples are not Sona. Parameterize the actual context
+-- instead of inventing custodial status or forcing a toy constructor.
+record SituatedDrawing (Context : Set) : Set where
   constructor situatedDrawing
   field
     groundedDrawing : R.Grounded
-    sourceContext : Situated.KnowledgeCarrier
+    sourceContext : Context
 open SituatedDrawing public
 
-situatedReopening : CF.CoarseFineReopening SituatedDrawing
-situatedReopening = CF.coarseFineReopening R.Grounded Situated.KnowledgeCarrier
+situatedReopening : (Context : Set) → CF.CoarseFineReopening (SituatedDrawing Context)
+situatedReopening Context = CF.coarseFineReopening R.Grounded Context
   groundedDrawing sourceContext situatedDrawing
   (λ { (situatedDrawing g k) → refl })
 
--- This is an analytic review pipeline, NOT permission to act on cultural data.
--- Existing process interface ensures later stages receive context/relations.
-record ReviewInput : Set where
+-- Generic review interface only. It does not determine permissions or
+-- justify the user's proposed response. Output retains context and predicate
+-- alongside a diagnostic target, not a verdict or authorized action.
+record ReviewInput (Context : Set) : Set where
   constructor reviewInput
   field
-    drawingWithContext : SituatedDrawing
+    drawingWithContext : SituatedDrawing Context
     requestedResponse : Arg.ResponseKind
 open ReviewInput public
 
-reviewProcess : Process.RelationalEpistemicProcess
-  ReviewInput R.Grounded R.Access Arg.ResponseKind Back.ReopenCoordinate
-reviewProcess = record
-  { contextualise = λ i → groundedDrawing (drawingWithContext i)
-  ; relate = λ i g → R.access (R.geometry g)
+record ReviewReceipt (Context : Set) : Set where
+  constructor reviewReceipt
+  field
+    retainedContext : SituatedDrawing Context
+    retainedRelation : R.Access
+    retainedResponse : Arg.ResponseKind
+    diagnosticTarget : Back.ReopenCoordinate
+open ReviewReceipt public
+
+reviewProcess : (Context : Set) → Process.RelationalEpistemicProcess
+  (ReviewInput Context) (SituatedDrawing Context) R.Access Arg.ResponseKind (ReviewReceipt Context)
+reviewProcess Context = record
+  { contextualise = drawingWithContext
+  ; relate = λ i g → R.access (R.geometry (groundedDrawing g))
   ; reflect = λ i g a → requestedResponse i
-  ; act = λ i g a response → Arg.responseReopens response
+  ; act = λ i g a response → reviewReceipt g a response (Arg.responseReopens response)
   }
--- The phase interface is instantiated, not a proof that the proposed response
--- is justified, that these fields are sufficient cultural context, or that
--- an action may be executed. The output is only a diagnostic target.
+
+-- Existing finite non-descent results are used with their original scopes.
+knowledgeProvenanceNonDescent = Situated.propositionCannotRecoverProvenance
+knowledgePermissionNonDescent = Situated.propositionCannotRecoverPermission
+knowledgeObligationNonDescent = Situated.propositionCannotRecoverObligation
+sharedObservationNonDescent = Two.sharedObservationDoesNotRecoverProvenance
+calibrationNonDescent = Calibration.calibratedMeaningDoesNotDescendThroughInitialReading
+sweetgrassAttribution = Sweetgrass.sweetgrassAttribution
