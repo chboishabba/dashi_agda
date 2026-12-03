@@ -27,6 +27,10 @@ import DASHI.Mathematics.Complexity.CodedStandardPolynomialDeciderExact as Input
 import DASHI.Mathematics.Complexity.CodedStandardCanonicalInputExact as Start
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardRunExact as Run
 import DASHI.Mathematics.Complexity.PNPTerminalConsumerLeavesExact as Leaves
+import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
+import DASHI.Mathematics.Complexity.PNotEqualsNPClayCoreExact as Clay
+import DASHI.Mathematics.Complexity.PNotEqualsNPDirectSATLowerBoundExact as Direct
+import DASHI.Mathematics.Complexity.PolynomialClockArithmeticExact as Clock
 
 record SearchCode : Set where
   field
@@ -281,3 +285,20 @@ findMissWithin e c k lower upper with
 -- findMissWithin succeeds, keeping e,c,k,lower fixed. Its universal
 -- termination is NOT established and is precisely the mathematical
 -- obstruction. No timeout of this meta-search is an S witness.
+
+-- Actual terminal C receiver for the existing decision-guided source
+-- algorithm. A correct decision function alone is not a finite code.
+-- The same-code execution equality at the declared polynomial budget
+-- must be proved by the ordinary-machine compiler, not postulated.
+compiledDecisionGivesC : ∀ {cost}
+  (satP : PR.InP cost Clay.SATLanguage)
+  (p : SearchCode) (c k : Nat) →
+  (∀ f → execute p (Clock.formulaPolynomialBudget c k f) f ≡
+    Compact.candidateOutput (Direct.inPToPolynomialSATDeciderCandidate satP) f) →
+  C
+compiledDecisionGivesC satP p c k compiled =
+  p , c , k , λ f sat →
+    trans
+      (cong (Leaves.verify f)
+        (trans (compiled f) (Compact.candidateOutputComplete satP f sat)))
+      (Compact.candidateBitsComplete satP f sat)
