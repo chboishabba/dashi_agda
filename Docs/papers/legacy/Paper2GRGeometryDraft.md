@@ -566,3 +566,8 @@ silent promotion.
 ### Updated finite-to-continuum distinction (3 December 2026)
 
 The [revived continuum manuscript](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now consumes independently constructed local centre and decaying exterior, exact regular cutoff moment factors and exterior sensitivity bounds, and reported numerical two-ended matching residuals near 1e-12. No global interval root or physical equilibrium is certified. Do not require a separate exterior existence proof or infer continuum DCHoTT equivalence from that selected analytic construction. The historical finite antecedent remains scoped.
+
+
+### Current continuum source correction (3 December 2026)
+
+The [revived Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now retains actual matter-surface exterior existence and validated finite interior tubes. Three central parameters suffice for matching instead of five; source-reported mode-3 kinetic lower bound .945468 conditional on matched background, not a global certified equilibrium. Finite DCHoTT antecedent remains distinct.
