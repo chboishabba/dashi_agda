@@ -1,0 +1,29 @@
+# Weierstrass / ramified Eisenstein torsion / 369 weld — 2026-12-04
+
+## Scope and precedence
+External visual guide: https://github.com/meta-introspector/vesper-studio/blob/main/examples/supersingular/weierstrass.md (meta-introspector/JMD source attribution; playbooks not executed). Classical elliptic uniformization and Weierstrass formulas: https://dlmf.nist.gov/23.2 , https://dlmf.nist.gov/23.3 , https://dlmf.nist.gov/23.10 . DASHI owns only the finite crosswalk and its source-specific synthesis. This is a master-based donor for TOE #1291, not a merge of its stale history or a promotion of H05/H14/H15. No ESD edits.
+
+Recovered owners on Agda master: EisensteinJZeroCubicSymmetryExact, EisensteinAZeroConcreteCurveExact (y²=x³+1), TriadicEllipticModuliGate, AlexanderHornedC3ModularJordanF3Exact (same integral A, characteristic-three Jordan N), OggSSPEllipticNineWeilHeisenbergFiniteActionExact (finite determinant pairing and Heisenberg action), TriadicPAdicCylinderExact. TOE #1291 has the independent Base369BinaryTernaryRefinement and its original phase diamond; the old branch lacks several current master arithmetic files. Do not copy original proofs.
+
+Lean main native owners: Integration/EisensteinJZeroCMEndomorphismExact.lean (actual point-group addition and Phi²+Phi+1=0), EisensteinCMOrderActionExact (ring action), EisensteinRamifiedThreeExact (norm and square of 1−ω), EisensteinJZeroHeckeLocalAgreementExact (all good primes; separate analytic obligations), OggSSPP2F4ActualThreeTorsion (actual F4 curve points, NOT the characteristic-zero curve). Main's JZeroMainNativeOwnerIntegration20261121 roadmap separates original E32 y²=x³−x from E36 y²=x³+1. Do not confuse either with generic BSD/GRH.
+
+## Whole-system geometry and exact cuts
+Let O=Z[ω], ω²+ω+1=0, λ=1−ω. In basis (1,ω), multiplication by ω is A=[[0,-1],[1,-1]], B=I−A=[[1,1],[-1,2]]. A²+A+I=0, B²=−3A, det B=3. Consequently λ^(2n)O=3^n O, |O/λ^k O|=3^k, with one ternary digit per ramified step, two per multiplication-by-three step. Explicit digit d=(x+y) mod 3 in {0,1,2}, quotient ((2(x−d)−y)/3, ((x−d)+y)/3). Both are integers since x+y−d≡0. Reconstruct (x,y)=(d,0)+Bq. Uniqueness follows by reduction mod λ then injectivity of B. Recursive extraction gives compatible quotient addresses (not a claim of unique finite expansion of all integers). Smith invariants of B^k: even k=2n gives (3^n,3^n), odd k=2n+1 gives (3^n,3^(n+1)) by B²=−3A and SNF(B)=(1,3). Inverse limit identifies O completed at λ with rank-two Z_3 module; do not identify this with arbitrary DASHI hyperfabric without source/restriction map.
+
+For the complex torus C/(cO), multiplication by ω matches (x,y)↦(ωx,y) under (wp,wp'/2); choose c so g3=−4, g2=0 for E36. At the lattice quotient level torsion E[λ^k] ≅ O/λ^kO via [a]↦c a/λ^k mod cO; transition λ (not inclusion) corresponds to reduction, while inclusions correspond to numerator multiplication by λ. Classical analytic uniformization is an external mathematical input, not new formal source here. E[3^n] has 9^n points and exactly three ω-fixed points: solve x=−y, 3y=0 modulo 3^n; all other orbits length three. At level one this is three fixed points and two three-cycles, not three disjoint C3 cycles. Characteristic three is only the residue coefficient field here, not the base field of E36, whose reduction at 3 is bad.
+
+At level one C(x,y)=(x,x+y) has determinant +1 and conjugates A to inverse shear; R C with R=diag(1,−1) conjugates A to positive shear with pairing multiplier −1. For a nonfixed vector f over F3, det((A−I)f,f)=−(x+y)^2=−1, so any positive-shear conjugating basis has det −1. The new Agda module EisensteinRamifiedNineWeilWeldExact imports original Jordan and Weil finite carriers, writes both chart roundtrips, conjugacies and pairing sign as exhaustive refl clauses. It does not identify the intrinsic Weil pairing of E with the coordinate determinant. Existing finite Heisenberg centre inversion supplies the corresponding orientation warning.
+
+## Executed acceptance and next gates
+scripts/check_eisenstein_ramified_nine.py independently executed locally; exact blob 30803f294bd6739746f7ae4a8a8274bd74a4704f verified after commit. 9 chart cases, 81 pairs both pairing orientations, 6561 signed digit roundtrips, all 7380 points at n=1..4 (fixed counts 3 each); SymPy matrix identities pass. Agda source-written only; no kernel/CI/axiom acceptance. These finite tests do not prove infinite analytic uniformization.
+
+P0 for this donor (not global Clay priorities):
+- W0 original point group and ramification identity recovered, preserve native Lean owners and provenance.
+- W1 finite Jordan/Weil change of chart source-written; exact-head local Agda check pending.
+- W2 formalize arbitrary ramified-depth digit decomposition and quotient naturality using existing p-adic codec and Eisenstein order; above gives explicit constructive proof, not kernel code yet.
+- W3 formalize same complex E36 torus uniformization, including origin, addition, pole and nonsingular proof; match actual scalar extension of original Lean point group, not just a j-coordinate.
+- W4 instantiate actual E36 geometric λ^k torsion, transition and inclusion; identify intrinsic Weil pairing with oriented basis (and central character); do not substitute the separate F4 torsion model.
+- W5 attach original signed/zero-aware 369 consumer with explicit inverse, restriction square and observer cost. Three ramified addresses are not automatically three physical sectors; nine points have the stated fixed/orbit decomposition. No H05/H14/H15 or physical privilege promotion.
+- W6 retain exact conductor, arithmetic field and source for Hecke/analytic BSD/RH applications. No universal BSD/RH/GRH conclusion.
+
+The finite comparison is a narrow new donor; no source ownership reassignment. Proof leads dev, dev leads local run. No GitHub CI.
