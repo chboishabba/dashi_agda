@@ -2625,3 +2625,23 @@ Double-checked actual owners, not only names:
 - H1/H2/H3/H5/H6: keep actual pre-gap H1 -> same-H dense-core spectral theorem; finite complex span matching doesn't supply a physical autocorrelation estimate or dense reconstructed H. Remaining legacy migrations and physical premises not closed.
 
 No new postulates or CI. Agda binary unavailable; source-written, no kernel claim. Both Clay completion flags false. Targeted owner audit, not exhaustive proof of nonexistence.
+
+
+## 2026-12-03 — admitted F19 full marginal and finite boundary OS noncollapse
+
+Started at #1557 1c49a783; rechecked #1536 2d95dd2c and #1444 20fb0f5e. New [actual-group proof continuation](../proofs/YMClayActualGroupAdmittedHaarComplexRP20261203.md#7-2026-12-03-continuation-admitted-full-f19-transport-and-finite-noncollapse) records:
+- 61b8cc32, 67dbe2c3, bdf4d3c9: admitted witnessed arbitrary permutation, arbitrary-length single axial path and disjoint pair transport including full 64+896 F19 arity. 31193e1c uses actual original 1024-bond sort and full marked Wilson weight. 3dac7ffe, 3176c7d0, 5bf9eba6: coarse-first permutation (2016 swaps), actual admitted prefix marginal and common unit-normalized marked density. No arbitrary total Haar or total limit on this path. Continuous-domain mathematical admission; native proof witnesses, closed label equality, kernel and remaining compatibility migration pending.
+- f5bf207c, 9badc869: admitted separated half-product and complex real norm-square / imaginary-zero proof; positive outer boundary integral. Actual original periodic reflection split transport and complex selected OS convergence still native obligations. Earlier mathematical finite RP proof retained.
+- Actual finite all-group local noncollapse: choose reflection-fixed boundary spatial plaquette mark v_G, use six incident plaquettes to bound conditional density relative Haar by exp(-12|beta|) below. Character orthogonality gives Haar variance >=1/(2d_G^2); finite centered site-plane OS norm squared >=exp(-12|beta|)/(2d_G^2)>0. Existing BalabanClayLocalNoncollapseExact is the consumer. This is uniform in finite volume and complements at fixed beta, NOT the renormalized continuum H6 noncollapse bound; that lower bound may vanish in the UV.
+- scripts/check_ym_admitted_f19_transport.py 44626/44626 exact local PASS, remote-matched rerun blob 807b703cb26fd113a1b772c085b96adc42672078. No Agda or CI; no new postulates. No claim of continuous full Wilson numerical integration or continuum acceptance.
+
+Double-checked source leaves against ActiveAxialSourceWholeSpine, W0PrimaryVisualEquationCrosswalk, W45ConstraintReactionClassicalMinimumDepthColour, ActualResidualTSVFRegularPatchColour, CMP116ReuseNativeMesoscopicShell. Existing exact path, full original marked F19, finite-mode reference/inverse jets, direct representation-Casimir matching telescope, regular fixed-chart KP and mesoscopic shell, and normalized A/B / selected OS/dense spectral consumers are not new outstanding architectures. Actual leaves:
+1. native analytic admitted witnesses/full physical RG for actual global compact simple G; no separate Lie-type framework.
+2. literal nonlinear printed-Q and active CMP119/122 history/FP/domain/sector identification; straight path not printed Q.
+3. complete adjoint finite marginal coefficient, nonflat generated-action relative Hessian/contraction and uniform remainder, actual beta history.
+4. uniform absolute marked regular/exceptional activities in common regulator, including outer white/compact defects; source small/large extraction and actual incoming residual contraction.
+5. actual same-reference summable adjacent defect and physical distance decay of surviving coarse covariance, not just small beta conditional chart.
+6. native literal complex RP transport, actual selected renormalized moments/UI, interacting Euclidean covariance, tightness/regularity and convergence.
+7. actual dense same-H autocorrelation bound and continuum H6/Ward noncollapse, not finite noncollapse. Legacy endpoint migration and kernel acceptance remain.
+
+The user-directed rule is owner/constructor/source-body double check before implementation; close existing source leaves where possible and distinguish mathematical proof, source-written formalization, kernel and executed acceptance. Both Clay flags remain false.
