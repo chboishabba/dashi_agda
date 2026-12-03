@@ -227,4 +227,56 @@ theorem actual_alpha_sound (N : ℕ+) (k : ℕ) :
 #print axioms actual_alpha_sound
 #print axioms alphaBracket_width
 
+
+
+-- Generic paid numerical refinement after an admitted Taylor index.
+-- This is a scalar arithmetic error bound, not a bit-cost theorem.
+theorem tailError_step (t : ℚ) (m : ℕ) :
+    tailError t (m+1) = tailError t m * (|t| / (m+1 : ℕ)) := by
+  unfold tailError
+  rw [pow_succ,Nat.factorial_succ,Nat.cast_mul]
+  have hf : (m.factorial : ℚ) ≠ 0 := by positivity
+  have hm : ((m+1 : ℕ) : ℚ) ≠ 0 := by positivity
+  field_simp [hf,hm] <;> ring
+
+theorem guard_monotone (t : ℚ) (m n : ℕ) (hmn : m ≤ n)
+    (guard : |t| / (m+1 : ℕ) ≤ 1/2) :
+    |t| / (n+1 : ℕ) ≤ 1/2 := by
+  have hm : 0 < ((m+1 : ℕ) : ℚ) := by positivity
+  have hn : 0 < ((n+1 : ℕ) : ℚ) := by positivity
+  have hmn' : ((m+1 : ℕ) : ℚ) ≤ ((n+1 : ℕ) : ℚ) := by exact_mod_cast (Nat.succ_le_succ hmn)
+  apply (div_le_iff₀ hn).2
+  exact ((div_le_iff₀ hm).1 guard).trans
+    (mul_le_mul_of_nonneg_left hmn' (by norm_num))
+
+theorem tailError_refine (t : ℚ) (m k : ℕ)
+    (guard : |t| / (m+1 : ℕ) ≤ 1/2) :
+    tailError t (m+k) ≤ tailError t m / 2^k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have hg := guard_monotone t m (m+k) (by omega) guard
+    have hp : 0 ≤ tailError t (m+k) := by unfold tailError; positivity
+    calc
+      tailError t (m+(k+1)) = tailError t (m+k) *
+          (|t| / (m+k+1 : ℕ)) := by
+        rw [← Nat.add_assoc,tailError_step]
+      _ ≤ tailError t (m+k) * (1/2) := mul_le_mul_of_nonneg_left hg hp
+      _ ≤ (tailError t m / 2^k) * (1/2) :=
+        mul_le_mul_of_nonneg_right ih (by norm_num)
+      _ = tailError t m / 2^(k+1) := by
+        rw [pow_succ,← div_div]
+        ring
+
+-- Same angle input, larger index: the existing root acquisition
+-- guard remains admitted. Numerical angle uncertainty is separate.
+theorem root_guard_refine (n k m j : ℕ) (hn : n ≠ 0)
+    (guard : |(rootAngle n k).center| / (m+1 : ℕ) ≤ 1/2) :
+    rootRect n k (m+j) = some (angleRect (rootAngle n k) (m+j)) := by
+  have hg := guard_monotone _ m (m+j) (by omega) guard
+  simp [rootRect,hn,hg]
+
+#print axioms tailError_refine
+#print axioms root_guard_refine
+
 end DASHI.ShorCertifiedAngleEnclosureExact
