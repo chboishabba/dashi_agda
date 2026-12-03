@@ -22,12 +22,12 @@ This manuscript studies the original periodic Navier–Stokes signed Galerkin re
 
 ## 1. Historical four-lane conditional Lane-B cutset (not a universal proof)
 
-The current preferred periodic-B interface is R752:
+The historical R752 periodic-B interface is an exact conditional compiler, not an available universal proof:
 
 ```text
 W1  cutoff-uniform signed weighted work + terminal Q_+- payment     OPEN
 
-W2  integral R751 dyadic-difference residual >= 0                  OPEN
+W2  integral R751 dyadic-difference residual >= 0                  REFUTED universally
     residual = 3*nested orbit
                - swap-paired two-dyadic-difference production
                + 3*(2nu-delta_N)*critical dissipation
@@ -99,7 +99,7 @@ requiring that pointwise strengthening:
 \]
 
 Therefore the derivative attack has resolved the representation question but
-has **not** closed W2. It shows precisely what W2 is.
+does not establish W2. The later original-carrier counterexample refutes its unrestricted form; the exact identity still identifies the failed payment.
 
 R744--R751 sharpen that exact representation further. R744 places literal
 critical production on the same complete zero-masked physical triad
@@ -140,7 +140,7 @@ the same local carrier. R747/R746 identify
 }
 \]
 
-This is the preferred W2 analytic surface. The R742 packet-versus-combined
+This is the exact historical W2 analytic surface, not a universally valid estimate. The R742 packet-versus-combined
 inequality remains an exact alternate coordinate, not a separate theorem.
 
 W1 remains
@@ -462,8 +462,8 @@ A configured workflow is not itself a kernel receipt.
 | R503 | direct companion -> R415 compiler | compiler constructed; direct budget itself still open | alternate Lane-B producer/compiler spine | certification tracked independently |
 | R568 | commutator-only spacetime leaf | interface constructed; producer payment open | historical/alternate Lane-B producer lane | no producer receipt until an inhabitant is actually proved |
 | R572 | direct leaf-A compiler | constructed given listed receipts | alternate Lane-B compiler | source/workflow status does not constitute R568 proof |
-| R733-R736 | Q_+- endpoint weld and shared-weighted two-leaf recut | exact coordinate reductions; W1/W2 payments open | current Lane-B frontier precursor | source-written; head-specific kernel receipt not claimed here |
-| R737-R743 | augmented derivative, cancellation, packet/combined W2 normal form | derivative and same-object reductions closed; packet/combined payment open | current frontier precursor | source-written/static-audited; no fresh kernel receipt claimed |
+| R733-R736 | Q_+- endpoint weld and shared-weighted two-leaf recut | exact coordinate reductions; W1 open, unrestricted W2 refuted | historical Lane-B frontier precursor | source-written; head-specific kernel receipt not claimed here |
+| R737-R743 | augmented derivative, cancellation, packet/combined W2 normal form | derivative and same-object reductions source-written; unrestricted payment refuted | historical frontier precursor | source-written/static-audited; no fresh kernel receipt claimed |
 | R744-R752 | complete physical carrier, swap pairing, two actual dyadic differences, same-shell vanishing, integrated residual | exact carrier reductions closed; W1 and residual nonnegativity open | **current Lane-B analytic frontier** | source-written/static-audited; no fresh kernel receipt claimed |
 
 This table is intentionally conservative. Later validation work may upgrade a
@@ -535,9 +535,19 @@ internal results receive their own mathematical credit; earlier DASHI objects
 receive only the ancestry/priority statement supported by dated source.
 Citation does not import proof or certification.
 
-## Current roadmap
+## Current roadmap — original A/B carrier and critical continuation
 
-The active periodic-B proof-search order is now:
+1. Pay native proof elaboration of the actual finite polynomial Galerkin RHS, local existence, reality/divergence/mean preservation and finite energy/tail source consumers, then actual continuation on arbitrary compact time intervals.
+2. Attach pressure summability to the actual raw/projected ordered cells and same-witness pressure decomposition, retaining the zero-output branch and nonzero coordinate witness.
+3. Derive a valid cutoff-uniform signed critical-time budget (N2e or another independently valid continuation criterion), and prove compactness, the actual distributional PDE and smooth continuation. Ordinary energy does not bound the required time integral of a spatial D^(3/2) majorant.
+4. Lane A requires the independent Euclidean measure/continuation weld. C/D retain original pinned external source admission; unforced breakdown requires a separately verified literal continuum profile and interval certificate.
+5. Preserve negative controls and source attribution. No native or external acceptance is inferred from the source-written statements.
+
+Controlling source: [Section 21k and prior sections, #1551](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
+
+## Historical R752 roadmap (retained for provenance; superseded)
+
+The September proposal was the following conditional proof-search order; its unrestricted W2 premise is refuted.
 
 ```text
 W1
@@ -577,8 +587,7 @@ The R737--R740 derivative experiment remains a completed no-shortcut result:
 the R684 input-Laplacian (W_N) term cancels exactly from local W2. Likewise,
 the finite critical-norm equivalence machinery does not justify replacing
 signed dyadic coefficient differences by physical mode-norm differences.
-The next analytic work must therefore act on the literal R751 signed residual
-or prove a lawful further cancellation on that same carrier.
+Any reuse of this residual requires an independently justified restriction or a new valid estimate; the universal payment cannot be assumed.
 
 Alternate/historical producer work remains available but is not the primary
 queue:
