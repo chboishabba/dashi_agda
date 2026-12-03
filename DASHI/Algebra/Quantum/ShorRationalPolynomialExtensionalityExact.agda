@@ -8,7 +8,8 @@ open import Data.List.Base using (length; replicate; _++_)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Base as Rat
 import Data.Rational.Properties as RP
-import Data.Rational.Tactic.RingSolver as Ring
+open import Data.Rational.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; :-_; con; _:=_)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisionProofExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
@@ -32,12 +33,12 @@ constantEval x a = trans (cong (_⊕ 0ℚ) (RP.*-identityʳ a)) (RP.+-identityʳ
 synStep : ∀ x r a b t u →
   a ⊗ (x ⊗ t) ⊕ (b ⊗ t ⊕ u) ≡
   (Rat._-_ x r) ⊗ (a ⊗ t) ⊕ ((a ⊗ r ⊕ b) ⊗ t ⊕ u)
-synStep x r a b t u = Ring.solve (x ∷ r ∷ a ∷ b ∷ t ∷ u ∷ [])
+synStep x r a b t u = solve 6 (λ x r a b t u → a :* (x :* t) :+ (b :* t :+ u) := (x :+ (:- r)) :* (a :* t) :+ ((a :* r :+ b) :* t :+ u)) refl x r a b t u
 
 synCombine : ∀ x r v w z →
   (Rat._-_ x r) ⊗ v ⊕ ((Rat._-_ x r) ⊗ w ⊕ z) ≡
   (Rat._-_ x r) ⊗ (v ⊕ w) ⊕ z
-synCombine x r v w z = Ring.solve (x ∷ r ∷ v ∷ w ∷ z ∷ [])
+synCombine x r v w z = solve 5 (λ x r v w z → (x :+ (:- r)) :* v :+ ((x :+ (:- r)) :* w :+ z) := (x :+ (:- r)) :* (v :+ w) :+ z) refl x r v w z
 
 synEval : ∀ x r a as →
   eval x (a ∷ as) ≡ Rat._-_ x r ⊗ eval x (synQ r a as) ⊕ synR r a as
@@ -52,14 +53,14 @@ synEval x r a (b ∷ bs) rewrite synLength r (a ⊗ r ⊕ b) bs =
         (eval x (synQ r (a ⊗ r ⊕ b) bs)) (synR r (a ⊗ r ⊕ b) bs)))
 
 sameRoot : ∀ r v w → Rat._-_ r r ⊗ v ⊕ w ≡ w
-sameRoot r v w = Ring.solve (r ∷ v ∷ w ∷ [])
+sameRoot r v w = solve 3 (λ r v w → (r :+ (:- r)) :* v :+ w := w) refl r v w
 
 synAtRoot : ∀ r a as → eval r (a ∷ as) ≡ synR r a as
 synAtRoot r a as = trans (synEval r r a as)
   (sameRoot r (eval r (synQ r a as)) (synR r a as))
 
 recoverDifference : ∀ x r → Rat._-_ x r ⊕ r ≡ x
-recoverDifference x r = Ring.solve (x ∷ r ∷ [])
+recoverDifference x r = solve 2 (λ x r → (x :+ (:- r)) :+ r := x) refl x r
 
 differenceNonzero : ∀ x r → ¬ (x ≡ r) → ¬ (Rat._-_ x r ≡ 0ℚ)
 differenceNonzero x r ne h = ne
@@ -112,17 +113,17 @@ zeroHeadAll : ∀ a as → (∀ x → eval x (a ∷ as) ≡ 0ℚ) → a ≡ 0ℚ
 zeroHeadAll a as hz = headZero (length as) a as 0ℚ ≤-refl (λ x _ → hz x)
 
 diffRecover : ∀ a b → (a ⊕ negR 1ℚ ⊗ b) ⊕ b ≡ a
-diffRecover a b = Ring.solve (a ∷ b ∷ [])
+diffRecover a b = solve 2 (λ a b → (a :+ con (negR 1ℚ) :* b) :+ b := a) refl a b
 
 sameDiff : ∀ a → a ⊕ negR 1ℚ ⊗ a ≡ 0ℚ
-sameDiff a = Ring.solve (a ∷ [])
+sameDiff a = solve 1 (λ a → a :+ con (negR 1ℚ) :* a := con 0ℚ) refl a
 
 cancelAdd : ∀ t a b → t ⊕ a ≡ t ⊕ b → a ≡ b
 cancelAdd t a b h = trans (sym (undo a))
   (trans (cong (negR t ⊕_) h) (undo b))
   where
     undo : ∀ v → negR t ⊕ (t ⊕ v) ≡ v
-    undo v = Ring.solve (t ∷ v ∷ [])
+    undo v = solve 2 (λ t v → (:- t) :+ (t :+ v) := v) refl t v
 
 equalLengthEval : ∀ as bs → length as ≡ length bs →
   (∀ x → eval x as ≡ eval x bs) → as ≡ bs
