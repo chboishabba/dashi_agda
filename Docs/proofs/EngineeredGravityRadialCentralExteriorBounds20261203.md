@@ -84,3 +84,21 @@ For the original kinetic-only Volterra factor k², use A0<=P0 emax², W>=w_*>0 a
 ## 3. Exact remaining evaluation
 
 For the actual selected n=3,4 equilibria, supply certified center/matter/exterior ODE and potential/moment intervals, ADM upper and tail mass difference, then evaluate these displayed constants and the existing projected coarse/complement criterion in the massive half-line norm. The reported finite-interval numerical lower coefficients ~.416 are evidence, not rigorous half-line margins. No fresh numerical run or interval certificate here. No new general framework; the source ODE has removed independent tail/center derivative demands. Classical flux/energy estimates and comparison inequalities retain attribution. Full constrained radial, nonspherical/dynamical stability, prepared source/physical work and spectrum remain separate. No CI or native proof promotion.
+
+
+## 4. Sharper actual projected radial certificate implication (3 December)
+
+Reuse the existing projected mixed Schur form and massive-norm coarse/complement decomposition, not a new stability model. The exact conditional budget checker at 3ded280e8f6890233063a32b3f2792001e192544 prescribes kinetic a=.94, coarse c=.40, complement d=.98, cross e=.06, tail loss .01 and mixed operator norm b=.8. These are targets, not actual interval enclosures. For the coarse/complement lower bound choose k=393/1000: c-k>0, d-k>0 and (c-k)(d-k)-e²=509/1000000>0. Thus after the tail loss the same Schur form has scalar lower s=383/1000 (instead of .37).
+
+Let x be the accessible kinetic direction, y the scalar direction in the actual massive norm; A is the compressed kinetic operator on the accessible closed subspace and B its projected mixed operator. Under the same hypotheses A>=a I and ||B||<=b, the exact elimination gives
+
+    Q(x,y) >= a ||x+Ty||²+s||y||²,   T=A^(-1)B,   ||T||<=b/a.
+
+For 0<lambda<a, subtract lambda(||x||²+||y||²) and complete the square directly:
+
+    >= (a-lambda)||x+a/(a-lambda) Ty||²
+       +(s-lambda)||y||²-a lambda/(a-lambda)||Ty||².
+
+Hence the sufficient condition is (a-lambda)(s-lambda)-lambda b²/a>=0 with lambda<=s. At lambda=199/1000 the determinant margin is exactly 5021/5875000>0. The prescribed budgets therefore imply full coupled radial coercivity >=.199, versus the previous sufficient .15, without strengthening any input hypothesis. This is a sharper classical Schur/Young estimate in the SAME norm, not actual background acceptance or a claim about a new scalar spectrum. The actual half-line interval, orbital Gram, kinetic coercivity and mixed-norm certification obligations are unchanged.
+
+Local Python Fraction comparisons for both determinants passed; the original 3ded280e checker was also independently executed after matching Git blob 5c02bb084fa257bed216664cb3698129e65d56cf (conditional .37/.15 and constant-metric momentum symbol PASS). No kernel/CI. Do not infer actual certified values from the sampled profiles. Classical Schur complement and completion of squares retain standard attribution.
