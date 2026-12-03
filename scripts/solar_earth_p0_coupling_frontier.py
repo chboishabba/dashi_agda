@@ -50,9 +50,14 @@ def frontier(H,R,D):
         def dual(v):
             return float(np.linalg.eigvalsh(F-q*v*G/2).max()-q*(1+np.sqrt(max(0.,1-v*v)))/2)
         opt=minimize_scalar(dual,bounds=(-1.,1.),method='bounded',options={'xatol':1e-13})
-        v=float(opt.x); _,U=np.linalg.eigh(F-q*v*G/2)
-        # An eigenvector is a feasible witness; degeneracy can require mixtures.
-        for u in U.T:
+        v=float(opt.x); eig,U=np.linalg.eigh(F-q*v*G/2)
+        # At a degenerate top face choose a mixture with the required detuning.
+        B=U[:,eig>=eig[-1]-1e-8*max(1.,abs(eig[-1]))]
+        ds,Z=np.linalg.eigh(B.conj().T@G@B)
+        target=v/np.sqrt(max(1e-30,1-v*v))
+        t=np.clip((target-ds[0])/(ds[-1]-ds[0]),0.,1.) if ds[-1]>ds[0] else 0.
+        mixture=B@(np.sqrt(1-t)*Z[:,0]+np.sqrt(t)*Z[:,-1])
+        for u in [*U.T,mixture]:
             cand=direction(H,R,D,u)
             if cand['fraction']>best['fraction']: best=cand
         lo=best['fraction']
@@ -91,6 +96,9 @@ def selftest():
     for d in (0.,.1,1.,10.):
         o=frontier([[.3]],[[.7]],[[d]])
         assert np.isclose(o['lower'],1.4/(1+np.hypot(1,d))); checks+=1
+    # Degenerate top face: a coherent superposition cancels detuning.
+    o=frontier(np.eye(2)*.3,np.eye(2)*.7,np.diag([-4.,4.]))
+    assert np.isclose(o['lower'],.7) and np.isclose(o['upper'],.7); checks+=1
     print(f'{checks}/{checks} conditional frontier checks PASS; witness residual {worst:.3g}')
 
 if __name__=='__main__': selftest()
