@@ -262,22 +262,22 @@ section ActiveBlock
 variable {A : Type*} [Fintype A]
 
 inductive ActiveStep (k : ℕ) where
-  | local (G : Matrix (Site k) (Site k) ℚ)
+  | activeGate (G : Matrix (Site k) (Site k) ℚ)
   | shellFn (h : ℚ → ℚ)
 
 -- local is in the original physical basis; shellFn is in the actual
 -- spectral basis of the original joint path operator.
 def activeMatrix (k : ℕ) (s : ℕ) : ActiveStep k → Matrix (Site k) (Site k) ℚ
-  | .local G => basis k * G * invBasis k
+  | .activeGate G => basis k * G * invBasis k
   | .shellFn h => diagonal (fun i => h (eig k i + (s : ℚ)))
 
 def spectralStep (k r : ℕ) : ActiveStep k → Matrix (Site k × Site r) (Site k × Site r) ℚ
-  | .local G => (basis k * G * invBasis k) ⊗ₖ (1 : Matrix (Site r) (Site r) ℚ)
+  | .activeGate G => (basis k * G * invBasis k) ⊗ₖ (1 : Matrix (Site r) (Site r) ℚ)
   | .shellFn h => diagonal (fun p => h (jointEig k r p))
 
 -- Literal conjugation of any admitted active physical gate.
 theorem local_intertwine (k r : ℕ) (G : Matrix (Site k) (Site k) ℚ) :
-    spectralStep k r (.local G) * jointBasis k r =
+    spectralStep k r (.activeGate G) * jointBasis k r =
       jointBasis k r * (G ⊗ₖ (1 : Matrix (Site r) (Site r) ℚ)) := by
   unfold spectralStep jointBasis
   rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul,
@@ -292,7 +292,7 @@ theorem spectralStep_fibre (k r : ℕ) (op : ActiveStep k)
     (spectralStep k r op * X) (i,j) () =
       ∑ a, activeMatrix k (shell r j) op i a * X (a,j) () := by
   cases op with
-  | local G =>
+  | activeGate G =>
     simp [spectralStep,activeMatrix,Matrix.mul_apply,Matrix.kronecker_apply,
       Fintype.sum_prod_type,Matrix.one_apply]
   | shellFn h =>
@@ -360,10 +360,93 @@ theorem actual_block_run (k r : ℕ) (ops : List (ActiveStep k))
   rw [hs]
   exact blockColumn_run k r ops (fun a _ => activeSource k (u a)) v
 
+
+
+-- Invert the active coordinates only; the untouched modes remain in
+-- the original weighted tail chart. This pays the selected active
+-- site marginal without constructing the passive fine field.
+def blockRead (k : ℕ) (U : A → ℕ → Site k → ℚ) (a : A) (s : ℕ) (i : Site k) : ℚ :=
+  ∑ b, invBasis k i b * U a s b
+
+theorem block_partial_inverse (k r : ℕ) (U : A → ℕ → Site k → ℚ)
+    (v : A → Fin r → Fin 3 → ℚ) (i : Site k) (j : Site r) :
+    (partialInverse k r * blockColumn k r U v) (i,j) () =
+      ∑ a, blockRead k U a (shell r j) i *
+        tailProduct r (fun l => axisTransform (v a l)) j := by
+  simp only [Matrix.mul_apply,partialInverse,Matrix.kronecker_apply,
+    Matrix.one_apply,Fintype.sum_prod_type]
+  simp only [mul_ite,ite_mul,mul_one,mul_zero,Finset.sum_ite_eq',Finset.mem_univ,if_true]
+  simp only [blockColumn,Finset.mul_sum,blockRead,Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro b _
+  ring
+
+-- Same original pairPoly shell contractor. Only the active readout
+-- is changed from a single power to an arbitrary finite block run.
+def blockMass (k r : ℕ) (U : A → ℕ → Site k → ℚ)
+    (v : A → Fin r → Fin 3 → ℚ) (i : Site k) : ℚ :=
+  ∑ s ∈ Finset.range (3*r+1), ∑ a, ∑ b,
+    (pairPoly r (fun l => axisTransform (v a l))
+      (fun l => axisTransform (v b l))).coeff s *
+      (blockRead k U a s i * blockRead k U b s i)
+
+theorem block_mass_exact (k r : ℕ) (U : A → ℕ → Site k → ℚ)
+    (v : A → Fin r → Fin 3 → ℚ) (i : Site k) :
+    blockMass k r U v i =
+      ∑ j, weight r j * ((partialInverse k r * blockColumn k r U v) (i,j) ())^2 := by
+  let V (a : A) := fun l => axisTransform (v a l)
+  let F (s : ℕ) (a b : A) :=
+    (pairPoly r (V a) (V b)).coeff s *
+      (blockRead k U a s i * blockRead k U b s i)
+  change (∑ s ∈ Finset.range (3*r+1), ∑ a, ∑ b, F s a b) = _
+  have regroup :
+      (∑ s ∈ Finset.range (3*r+1), ∑ a, ∑ b, F s a b) =
+        ∑ a, ∑ b, ∑ s ∈ Finset.range (3*r+1), F s a b := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro a _
+    rw [Finset.sum_comm]
+  rw [regroup]
+  simp_rw [F,shell_contract]
+  calc
+    _ = ∑ a, ∑ j : Site r, ∑ b,
+        pairCoeff r (V a) (V b) j *
+          (blockRead k U a (shell r j) i * blockRead k U b (shell r j) i) := by
+      apply Finset.sum_congr rfl
+      intro a _
+      rw [Finset.sum_comm]
+    _ = ∑ j : Site r, ∑ a, ∑ b,
+        pairCoeff r (V a) (V b) j *
+          (blockRead k U a (shell r j) i * blockRead k U b (shell r j) i) := by
+      rw [Finset.sum_comm]
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro j _
+      simp only [block_partial_inverse,pow_two,Finset.mul_sum,Finset.sum_mul,pairCoeff_exact]
+      apply Finset.sum_congr rfl
+      intro a _
+      apply Finset.sum_congr rfl
+      intro b _
+      dsimp [V]
+      ring
+
+theorem actual_block_marginal (k r : ℕ) (ops : List (ActiveStep k))
+    (u : A → Site k → ℚ) (v : A → Fin r → Fin 3 → ℚ) (i : Site k) :
+    blockMass k r (fun a s j => activeRun k s ops (activeSource k (u a)) j ()) v i =
+      ∑ j, weight r j *
+        ((partialInverse k r * spectralRun k r ops
+          (jointBasis k r * factorInput k r u v)) (i,j) ())^2 := by
+  rw [actual_block_run]
+  exact block_mass_exact k r _ v i
+
 end ActiveBlock
 
 #print axioms local_intertwine
 #print axioms spectralStep_fibre
 #print axioms actual_block_run
+#print axioms actual_block_marginal
 
 end DASHI.PathCylinderFactorTerminalExact
