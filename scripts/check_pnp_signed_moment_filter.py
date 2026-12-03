@@ -136,7 +136,10 @@ def ternary_pair_point(n,F,B,width=256):
             B.pay('ternary_pair_inventory')
             D=canon(A+C)
             if D is not None:pairs.add(D)
-    pairs=sorted(pairs,key=lambda A:(len(A),A))
+    # Existing exact coface/subsumption simplifier preserves the union.
+    # A merged domain is still entirely negative; it need not be one
+    # literal pair intersection anymore.
+    pairs=sorted(simplify(tuple(sorted(pairs)),B),key=lambda A:(len(A),A))
     psi={():Fraction(1)}
     def energy(field,P):
         z=0
@@ -293,7 +296,7 @@ def main():
     print('independent_coherent_control',x,'charged',sum(stats.values()))
 
     # Negative-sector cancellation retains the exact neutral fibre.
-    # Three forbidden halfspaces: disjoint pair corrections suffice.
+    # Three forbidden halfspaces: negative overlap corrections suffice.
     F=tuple(((1<<i,0),) for i in range(3))
     B=Budget(1000000);q=ternary_pair_point(3,F,B,256)
     assert q is not None and q[0]==7 and satisfies(q[0],(),F)
