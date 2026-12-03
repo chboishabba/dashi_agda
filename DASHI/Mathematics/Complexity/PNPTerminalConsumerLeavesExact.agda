@@ -29,7 +29,10 @@ import DASHI.Mathematics.Complexity.PNotEqualsNPDirectSATLowerBoundExact as Dire
 import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
 import DASHI.Mathematics.Complexity.PNotEqualsNPClayCoreExact as Clay
 
+Source : Set
 Source = Cook.BooleanFormula
+
+Word : Set
 Word = List Bool
 
 grade : Source → Nat
@@ -120,13 +123,13 @@ module Recovery (Code : Set)
     with truth f in et | observed e c k f in eo
   ... | true | true = refl
   ... | false | false = refl
-  ... | true | false = contradiction
-    (trans (sym eo) (complete f (PR.backward (law f) et)))
+  ... | true | false = ⊥-elim (contradiction
+    (trans (sym eo) (complete f (PR.backward (law f) et))))
     where
     contradiction : false ≡ true → ⊥
     contradiction ()
-  ... | false | true = contradiction
-    (trans (sym et) (PR.forward (law f) (sound e c k f eo)))
+  ... | false | true = ⊥-elim (contradiction
+    (trans (sym et) (PR.forward (law f) (sound e c k f eo))))
     where
     contradiction : false ≡ true → ⊥
     contradiction ()
@@ -171,9 +174,9 @@ module Recovery (Code : Set)
         (PR.backward (law Direct.contradictionFormula)
           (trans (sym same) (PR.forward (law f) sat))))
 
-  S-blocks-every-observer : (truth : Source → Bool) → TruthExact truth →
+  S-blocks-success-bit-factorization : (truth : Source → Bool) → TruthExact truth →
     S → ∀ e c k → D.FactorsThrough (observed e c k) truth → ⊥
-  S-blocks-every-observer truth law separate e c k factors =
+  S-blocks-success-bit-factorization truth law separate e c k factors =
     D.nonDescentWitnessBlocksFactorization
       (missCollision truth law e c k zero (separate e c k zero)) factors
 
