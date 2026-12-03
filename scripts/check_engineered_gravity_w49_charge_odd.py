@@ -6,12 +6,12 @@ from scipy.integrate import solve_bvp, simpson
 from numpy.polynomial.legendre import leggauss
 import check_engineered_gravity_w48_einstein_vlasov as base
 
-def check(f,mu,L,eps,order):
+def check(f,mu,L,eps,order,w=.5):
     saved=[]; original=base.solve_bvp
     def capture(*a,**k):
         s=original(*a,**k); saved.append(s); return s
     base.solve_bvp=capture
-    try: info=base.run(f,mu,L,1e-7,order,eps=eps)
+    try: info=base.run(f,mu,L,1e-7,order,eps=eps,w=w)
     finally: base.solve_bvp=original
     sol,=saved; qe=.01*f
     nodes,weights=leggauss(order); xi=(nodes+1)/2; weights=weights/2
@@ -20,9 +20,9 @@ def check(f,mu,L,eps,order):
         q,dq,m,nu=sol.sol(t)[4:] if ext else sol.sol(t)[:4]
         q,dq=q*qe,dq*qe; F=1-2*m/r
         b=1+np.expm1(base.alpha*q)/f
-        mass=np.exp(-q/np.sqrt(6))*np.sqrt(.5+.5/b**2)
+        mass=np.exp(-q/np.sqrt(6))*np.sqrt(1-w+w/b**2)
         be=1+np.expm1(base.alpha*qe)/f
-        ec=np.exp(-qe/np.sqrt(6))*np.sqrt(.5+.5/be**2)
+        ec=np.exp(-qe/np.sqrt(6))*np.sqrt(1-w+w/be**2)
         local=ec*np.exp(-nu); pm=np.sqrt(np.maximum((local-mass)*(local+mass),0))
         p=pm[:,None]*xi; en=np.sqrt(mass[:,None]**2+p*p)
         dist=np.exp(nu[:,None])*np.maximum((pm[:,None]**2-p*p)/(local[:,None]+en),0)
@@ -61,7 +61,7 @@ def check(f,mu,L,eps,order):
     dm=sol.sol(1.,1)[2]/(1-eps); Fp=2*y[2]-2*dm; dlp=dl*(Fp/(2*F[0])+dq[0]/np.sqrt(6))
     radial=-(dl*(dlp*(nuprime-dq[0]/np.sqrt(6))+dl*(d2nu-d2q/np.sqrt(6)))+inward**2)
     assert inward>0 and transverse<0 and rest>0
-    return dict(f=f,mu=mu,L=L,eps=eps,order=order,compactness=info['compactness'],qcenter=info['qcenter'],mass_outer=info['m_outer'],dipole_edge=float(bi[0]),bilinear_residual=float(err),dipole_residual=float(max(ms.rms_residuals)),rest_ratio=float(energy/rest),inward=float(inward),radial_tide=float(radial),transverse_tide=float(transverse))
+    return dict(f=f,mu=mu,L=L,eps=eps,order=order,w=w,compactness=info['compactness'],qcenter=info['qcenter'],mass_outer=info['m_outer'],dipole_edge=float(bi[0]),bilinear_residual=float(err),dipole_residual=float(max(ms.rms_residuals)),rest_ratio=float(energy/rest),inward=float(inward),radial_tide=float(radial),transverse_tide=float(transverse))
 
 if __name__=='__main__':
     keys=('mass_outer','dipole_edge','rest_ratio','inward','transverse_tide')
@@ -73,4 +73,8 @@ if __name__=='__main__':
     for label,L,eps,order in [('outer',50.,1e-5,32),('center',35.,5e-6,32),('quadrature',35.,1e-5,64)]:
         b=check(.1,.2,L,eps,order)
         print(json.dumps(dict(refinement_axis=label,max_change=max(abs(a[k]-b[k])/abs(b[k]) for k in keys))),flush=True)
+    w=1/(1+(base.z0/(2*np.pi))**2)
+    a=check(.1,.2,35.,1e-5,32,w); b=check(.1,.2,50.,5e-6,64,w)
+    err=max(abs(a[k]-b[k])/abs(b[k]) for k in keys); assert err<2e-3
+    print(json.dumps(dict(b,donor_n1=True,refinement=err)),flush=True)
     print('PASS: charge-odd linear dipole, positive bilinear identity, receiver and rest-energy diagnostics')
