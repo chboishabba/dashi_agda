@@ -573,6 +573,42 @@ physicalMeasureConvergenceDataFromProducer dataSet = record
   }
 
 ------------------------------------------------------------------------
+-- The actual selected moment bound on the same T5 continuum measure.
+-- Polynomial moment convergence can come from the existing UI/truncation
+-- theorem, or a direct selected tail. No total scalar limit and no
+-- universal bounded-observable claim are used. For the exponential itself
+-- one may instead use the standard truncated/Fatou upper-bound route.
+selectedPolynomialMomentUpper :
+  ∀ {Measure Observable Scalar}
+    (producer : PhysicalExpectationProducerData Measure Observable Scalar)
+    (upperClosed : ∀ sequence target bound →
+      Gram.Converges (scalarConvergence (thermodynamic producer)) sequence target →
+      (∀ cutoff → LessEqual (moments producer) (sequence cutoff) bound) →
+      LessEqual (moments producer) target bound)
+    degree observable →
+  RenormalizedObservable (thermodynamic producer) observable →
+  Gram.Converges (scalarConvergence (thermodynamic producer))
+    (λ cutoff → Gram.expectation (operations (thermodynamic producer))
+      (diagonalMeasure producer cutoff)
+      (powerObservable (moments producer) degree
+        (absoluteObservable (moments producer) observable)))
+    (Gram.expectation (operations (thermodynamic producer))
+      (continuumMeasure (thermodynamic producer))
+      (powerObservable (moments producer) degree
+        (absoluteObservable (moments producer) observable))) →
+  LessEqual (moments producer)
+    (Gram.expectation (operations (thermodynamic producer))
+      (continuumMeasure (thermodynamic producer))
+      (powerObservable (moments producer) degree
+        (absoluteObservable (moments producer) observable)))
+    (multiply (moments producer) (factorial (moments producer) degree)
+      (divide (moments producer) (exponentialMomentBound (moments producer) observable)
+        (scalarNatPower (one (moments producer)) (multiply (moments producer))
+          (lambda (moments producer)) degree)))
+selectedPolynomialMomentUpper producer upperClosed degree observable admissible converges =
+  upperClosed _ _ _ converges
+    (singleScaleInsertionMomentBound (moments producer) degree observable admissible)
+
 -- Proof-level ledger.
 ------------------------------------------------------------------------
 
