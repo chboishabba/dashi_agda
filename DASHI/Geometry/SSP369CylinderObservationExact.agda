@@ -116,38 +116,87 @@ promote {c = c} {t} {fs} {u} {lo} a (receipt p r h) =
     (subst (λ start → Inside u start (triangle (leaf p) t fs))
       (RP.+-assoc lo (before (childWeight c t fs) a) (routeOffset r t fs)) h)
 
-mapReceipt : ∀ {n} {c : Cylinder n} {t fs u lo} a →
-  Maybe (Receipt (splitChild (free c) a) t fs u (lo + before (childWeight c t fs) a)) →
-  Maybe (Receipt (free c) t fs u lo)
-mapReceipt a nothing = nothing
-mapReceipt a (just h) = just (promote a h)
+-- The number of remaining free axes is the recursion measure.
+freeCount : ∀ {n} → Cylinder n → Nat
+freeCount (leaf p) = zero
+freeCount (free c) = suc (freeCount c)
 
--- The original single root ticket u is kept unchanged. Only its
--- absolute cylinder offset is updated. Each step asks for at most
--- three child masses; no dense enumeration or entropy is invoked.
-walk : ∀ {n} → Nat → (c : Cylinder n) → (t : Nat) →
-  (fs : List (Factors n)) → (u lo : ℚ) → Maybe (Receipt c t fs u lo)
-walk fuel (leaf p) t fs u lo with check u (lo + 0ℚ) (triangle (leaf p) t fs)
-... | nothing = nothing
-... | just h = just (receipt p (atLeaf p) h)
-walk zero (free c) t fs u lo = nothing
-walk (suc fuel) (free c) t fs u lo with check u lo (triangle (free c) t fs)
-... | nothing = nothing
-... | just h with u RP.<? (lo + childWeight c t fs axis-low)
-...   | yes _ = mapReceipt axis-low
-  (walk fuel (splitChild (free c) axis-low) t fs u (lo + before (childWeight c t fs) axis-low))
-...   | no _ with u RP.<? (lo + childEnd (childWeight c t fs) axis-mid)
-...     | yes _ = mapReceipt axis-mid
-  (walk fuel (splitChild (free c) axis-mid) t fs u (lo + before (childWeight c t fs) axis-mid))
-...     | no _ = mapReceipt axis-high
-  (walk fuel (splitChild (free c) axis-high) t fs u (lo + before (childWeight c t fs) axis-high))
+childCount : ∀ {n} (c : Cylinder n) a →
+  freeCount (splitChild (free c) a) ≡ freeCount c
+childCount (leaf p) a = refl
+childCount (free c) a = cong suc (childCount c a)
+
+wholeCount : ∀ n → freeCount (whole n) ≡ n
+wholeCount zero = refl
+wholeCount (suc n) = cong suc (wholeCount n)
+
+sucInjective : ∀ {a b} → suc a ≡ suc b → a ≡ b
+sucInjective refl = refl
+
+-- The three half-open subintervals use exactly the native child
+-- offsets. These are the actual branch comparisons of the walk.
+lowInside : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) u lo →
+  Inside u lo (triangle (free c) t fs) →
+  u < lo + childWeight c t fs axis-low →
+  Inside u (lo + before (childWeight c t fs) axis-low) (childWeight c t fs axis-low)
+lowInside c t fs u lo h lt =
+  subst (λ start → Inside u start (childWeight c t fs axis-low))
+    (sym (RP.+-identityʳ lo)) (inside (lower h) lt)
+
+midInside : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) u lo →
+  lo + childWeight c t fs axis-low ≤ u →
+  u < lo + childEnd (childWeight c t fs) axis-mid →
+  Inside u (lo + before (childWeight c t fs) axis-mid) (childWeight c t fs axis-mid)
+midInside c t fs u lo l h =
+  inside l (subst (u <_)
+    (sym (RP.+-assoc lo (childWeight c t fs axis-low) (childWeight c t fs axis-mid))) h)
+
+highInside : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) u lo →
+  Inside u lo (triangle (free c) t fs) →
+  lo + childEnd (childWeight c t fs) axis-mid ≤ u →
+  Inside u (lo + before (childWeight c t fs) axis-high) (childWeight c t fs axis-high)
+highInside c t fs u lo h l =
+  inside l (subst (u <_)
+    (trans (cong (lo +_) (sym (childLastExact c t fs)))
+      (sym (RP.+-assoc lo (before (childWeight c t fs) axis-high) (childWeight c t fs axis-high))))
+    (upper h))
+
+-- Total replay on an admitted ticket. The fuel is exactly the number
+-- of free coordinates. No rejected internal draws, no fallback leaf.
+walk : ∀ {n} (fuel : Nat) (c : Cylinder n) (t : Nat) →
+  (fs : List (Factors n)) → (u lo : ℚ) →
+  freeCount c ≡ fuel → Inside u lo (triangle c t fs) → Receipt c t fs u lo
+walk fuel (leaf p) t fs u lo count h =
+  receipt p (atLeaf p) (subst (λ start → Inside u start (triangle (leaf p) t fs))
+    (sym (RP.+-identityʳ lo)) h)
+walk zero (free c) t fs u lo () h
+walk (suc fuel) (free c) t fs u lo count h
+  with u RP.<? (lo + childWeight c t fs axis-low)
+... | yes lt = promote axis-low
+  (walk fuel (splitChild (free c) axis-low) t fs u (lo + before (childWeight c t fs) axis-low)
+    (trans (childCount c axis-low) (sucInjective count)) (lowInside c t fs u lo h lt))
+... | no nlt with u RP.<? (lo + childEnd (childWeight c t fs) axis-mid)
+...   | yes lt = promote axis-mid
+  (walk fuel (splitChild (free c) axis-mid) t fs u (lo + before (childWeight c t fs) axis-mid)
+    (trans (childCount c axis-mid) (sucInjective count)) (midInside c t fs u lo (RP.≮⇒≥ nlt) lt))
+...   | no nlt′ = promote axis-high
+  (walk fuel (splitChild (free c) axis-high) t fs u (lo + before (childWeight c t fs) axis-high)
+    (trans (childCount c axis-high) (sucInjective count)) (highInside c t fs u lo h (RP.≮⇒≥ nlt′)))
 
 observe : ∀ {n} t (fs : List (Factors n)) u → Maybe (Receipt (whole n) t fs u 0ℚ)
-observe {n} t fs u = walk n (whole n) t fs u 0ℚ
+observe {n} t fs u with check u 0ℚ (triangle (whole n) t fs)
+... | nothing = nothing
+... | just h = just (walk n (whole n) t fs u 0ℚ (wholeCount n) h)
+
+-- In-range completeness is constructive: the same branch walk takes
+-- a witnessed root interval and returns a leaf receipt, not Maybe.
+observeAdmitted : ∀ {n} t (fs : List (Factors n)) u →
+  Inside u 0ℚ (triangle (whole n) t fs) → Receipt (whole n) t fs u 0ℚ
+observeAdmitted {n} t fs u = walk n (whole n) t fs u 0ℚ (wholeCount n)
 
 -- Every accepted receipt proves the original leaf interval, and
--- therefore cannot point to a zero mass. Completeness of the
--- executable walk for every in-range ticket is a separate proof.
+-- therefore cannot point to a zero mass. In-range completeness is
+-- the total walk above; fibre cardinality uses integer scaling.
 acceptedPositive : ∀ {n} {c : Cylinder n} {t fs u lo} →
   (h : Receipt c t fs u lo) → triangle (leaf (site h)) t fs ≡ 0ℚ → ⊥
 acceptedPositive {t = t} {fs = fs} {u = u} {lo = lo} h eq =
