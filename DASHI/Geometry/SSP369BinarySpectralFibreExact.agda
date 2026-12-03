@@ -161,3 +161,32 @@ encodedCNOTShell = encodedOrientationShell logicalCNOT
 encodedCNOTRoundTrip : ∀ {n} (bs : Vec Bool (suc (suc n))) →
   decodeBits (suc (suc n)) (encodeBits (logicalCNOT (logicalCNOT bs))) ≡ just bs
 encodedCNOTRoundTrip bs rewrite logicalCNOTInvolutive bs = encodedRoundTrip bs
+
+
+-- Cut82: actual nonlinear Boolean orientation within the same shell.
+-- This is logical orientation transport, not a hardware gate compiler.
+logicalToffoli : ∀ {n} → Vec Bool (suc (suc (suc n))) → Vec Bool (suc (suc (suc n)))
+logicalToffoli (false ∷ b ∷ c ∷ bs) = false ∷ b ∷ c ∷ bs
+logicalToffoli (true ∷ false ∷ c ∷ bs) = true ∷ false ∷ c ∷ bs
+logicalToffoli (true ∷ true ∷ c ∷ bs) = true ∷ true ∷ B.boolComplement c ∷ bs
+
+logicalToffoliInvolutive : ∀ {n} (bs : Vec Bool (suc (suc (suc n)))) →
+  logicalToffoli (logicalToffoli bs) ≡ bs
+logicalToffoliInvolutive (false ∷ b ∷ c ∷ bs) = refl
+logicalToffoliInvolutive (true ∷ false ∷ c ∷ bs) = refl
+logicalToffoliInvolutive (true ∷ true ∷ false ∷ bs) = refl
+logicalToffoliInvolutive (true ∷ true ∷ true ∷ bs) = refl
+
+encodedToffoliShell : ∀ {n} (bs : Vec Bool (suc (suc (suc n)))) →
+  shellValue (encodeBits (logicalToffoli bs)) ≡ shellValue (encodeBits bs)
+encodedToffoliShell = encodedOrientationShell logicalToffoli
+
+encodedToffoliRoundTrip : ∀ {n} (bs : Vec Bool (suc (suc (suc n)))) →
+  decodeBits (suc (suc (suc n))) (encodeBits (logicalToffoli (logicalToffoli bs))) ≡ just bs
+encodedToffoliRoundTrip bs rewrite logicalToffoliInvolutive bs = encodedRoundTrip bs
+
+-- True means the original real amplitude has sign -1. The CCZ label
+-- does not move the encoded mode or alter its shell.
+logicalCCZSign : ∀ {n} → Vec Bool (suc (suc (suc n))) → Bool
+logicalCCZSign (true ∷ true ∷ true ∷ bs) = true
+logicalCCZSign _ = false
