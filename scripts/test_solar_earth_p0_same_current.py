@@ -37,6 +37,10 @@ def main():
         assert abs(z['remap_energy_residual'])<1e-9;count+=1
         assert abs(z['total_energy_residual'])<1e-9;count+=1
         assert all(np.allclose(c['species'][:,0]*c['volume_m3'],z['N'][i,:2]) for i,c in enumerate(z['cells']));count+=1
+        stale=dict(model); stale['M']=model['M'].copy(); stale['M'][4,4]*=2
+        try: advance(stale,*args[1:-1])
+        except ValueError as err: assert 'stale material storage' in str(err); count+=1
+        else: raise AssertionError('stale mass admitted')
         worst=max(worst,abs(z['total_energy_residual']))
     print(f'{count}/{count} reference fixture checks PASS, worst ledger residual {worst:.3g}')
 if __name__=='__main__':main()
