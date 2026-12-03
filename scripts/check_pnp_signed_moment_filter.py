@@ -280,6 +280,26 @@ def width_admitted_block(n,C,psi,score,energy,Q,B,width,target=None):
     return None
 
 
+def coface_reduce(n,psi,B):
+    """Exact signed coface reduction using the original affine union.
+    Only equal coefficients on distinct parallel fibres may merge.
+    Every step decreases retained dictionary width.
+    """
+    out=dict(psi)
+    while True:
+        groups={}
+        for A,w in out.items():
+            B.pay('ternary_coface_group',1+len(A))
+            groups.setdefault((tuple(a for a,b in A),w),[]).append(A)
+        pair=next((sorted(g)[:2] for g in groups.values() if len(g)>=2),None)
+        if pair is None:return out
+        A,C=pair;w=out[A]
+        B.pay('ternary_coface_union',max(1,n*n))
+        H,=simplify((A,C),B)
+        assert len(H)+1==len(A)
+        del out[A];del out[C];add(out,H,w)
+
+
 def alternate_chart_correction(n,charts,best,score,psi,square,energy,Q,B,width):
     """Keep the original max-chart gain target while changing chart.
     First try all affordable exact projectors, then collective or single
@@ -292,6 +312,7 @@ def alternate_chart_correction(n,charts,best,score,psi,square,energy,Q,B,width):
         for A,w in psi.items():
             B.pay('ternary_alternate_project',max(1,n*n))
             add(out,canon(C+A),-w)
+        out=coface_reduce(n,out,B)
         if len(out)<=width:
             B.pay('ternary_alternate_exact')
             return out,g
@@ -301,17 +322,17 @@ def alternate_chart_correction(n,charts,best,score,psi,square,energy,Q,B,width):
             correction,gain=block;out=dict(psi)
             for A,a in correction.items():add(out,A,-a)
             B.pay('ternary_alternate_block')
-            return out,gain
+            return coface_reduce(n,out,B),gain
         if len(psi)<width:
             q=demanded_cylinder_correction(n,C,g,energy,psi,square,Q,B,target=target)
             if q is not None:
                 A,a,gain=q;out=dict(psi);add(out,A,-a)
                 B.pay('ternary_alternate_cylinder')
-                return out,gain
+                return coface_reduce(n,out,B),gain
     return None
 
 
-def ternary_pair_point(n,F,B,width=256,neutral_free=False):
+def ternary_pair_point(n,F,B,width=256,neutral_free=False,trace=None,cofaces=True):
     """Paid original violation-domain correction, witness or UNKNOWN.
     All masks preserve satisfying amplitudes. With neutral_free, zero-weight
     one-violation assignments need not retain their amplitudes.
@@ -344,9 +365,11 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
     steps=(n+1 if neutral_free else 2)*len(cover)*(n+len(F).bit_length()+1)
     for stage in range(steps+1):
         B.pay('ternary_stage')
+        if cofaces:psi=coface_reduce(n,psi,B)
         square=product(psi,psi,B,max(1,len(psi)**2))
         assert square is not None
         d=energy(square,())
+        if trace is not None:trace('stage',stage,dict(psi),d)
         if d>0:
             P=();y=0
             for i in range(n):
@@ -369,7 +392,7 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
         if best is None:return None
         # Try a SINGLE source-derived correction in the chosen domain.
         # Its exact weighted projection gain is corr^2/norm.
-        gain=0;chosen=None;coefficient=0
+        gain=0;chosen=None;coefficient=0;chosen_state=None
         for A in psi:
             B.pay('ternary_select')
             C=canon(best+A)
@@ -379,11 +402,18 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
             corr=-energy(psi,C)
             a=Fraction(corr,norm)
             g=corr*a
-            if g>gain and (C in psi or len(psi)<width):
-                chosen=C;coefficient=a;gain=g
+            if g<=gain:continue
+            trial=None
+            if C not in psi and len(psi)>=width:
+                if not cofaces:continue
+                trial=dict(psi);add(trial,C,-a)
+                trial=coface_reduce(n,trial,B)
+                if len(trial)>width:continue
+            chosen=C;coefficient=a;gain=g;chosen_state=trial
         if chosen is not None and (2*gain>=score or
                 (neutral_free and 2*(n+1)*gain>=score)):
-            add(psi,chosen,-coefficient)
+            if chosen_state is None:add(psi,chosen,-coefficient)
+            else:psi=chosen_state;B.pay('ternary_coface_admission')
             B.pay('ternary_sparse_correction')
             continue
         if neutral_free and len(psi)<width:
@@ -424,10 +454,13 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
         for A,w in psi.items():
             B.pay('ternary_pair_project')
             add(out,canon(best+A),-w)
+        if cofaces:out=coface_reduce(n,out,B)
         if len(out)>width:
             if not neutral_free:return None
             alt=alternate_chart_correction(n,chart_scores,best,score,psi,square,energy,Q,B,width)
-            if alt is None:return None
+            if alt is None:
+                if trace is not None:trace('width_refusal',stage,dict(psi),d)
+                return None
             psi,gain=alt
             assert len(psi)<=width and 2*(n+1)*gain>=score
             continue
@@ -652,6 +685,28 @@ def main():
     out,gain=alternate_chart_correction(d,scores,C,scores[C],psi,square,energy,Q,B,len(psi))
     assert len(out)<=len(psi) and gain==2
     assert energy(product(out,out,B,len(out)**2),())-energy(square,())==gain
+    # Exact signed siblings use the existing coface union, including
+    # non-coordinate normals and cancellation with an existing parent.
+    d=4;P=canon(((3,1),));A=canon(P+((12,0),));C=canon(P+((12,1),))
+    psi={A:Fraction(-3,5),C:Fraction(-3,5),P:Fraction(3,5)}
+    assert coface_reduce(d,psi,Budget(10000))=={}
+    # Actual source-reachable trace from the unit amplitude. This
+    # records the width/energy frontier without certifying UNKNOWN.
+    rng2=Random(78);observed=0
+    for n in range(3,7):
+        for _ in range(12):
+            F=tuple(A for _ in range(2*n) if
+                (A:=canon((rng2.randrange(1,1<<n),rng2.randrange(2)) for j in range(2))) is not None)
+            B=Budget(10000000);events=[]
+            try:
+                q=ternary_pair_point(n,F,B,width=4,neutral_free=True,trace=lambda *e:events.append(e))
+            except Exhausted:q=None
+            if q is not None:assert satisfies(q[0],(),F)
+            stages=[e for e in events if e[0]=='stage']
+            assert all(len(e[2])<=4 for e in stages)
+            assert all(a[3]<=b[3] for a,b in zip(stages,stages[1:]))
+            observed+=len(stages)
+    print('reachable stages traced',observed,flush=True)
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
