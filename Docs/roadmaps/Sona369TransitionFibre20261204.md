@@ -58,3 +58,6 @@ Do not classify missing source as absent until active and historical branches ar
 
 ## S11 — documented story–geometry acceptance
 See [documented fixture ledger](Sona369DocumentedStoryGeometryFixtures20261204.md) and scripts/check_sona369_documented_motifs.py. N07–N09 exact rectangular body counts and 729/729 rectangle cases executed locally. N01 raw screenshot negative control (1,0,0,1) vs published expected (1,0,0,0); clean-source transcription pending. Separate strand and complement graphs; semantic execution and cross-consumer native integration remain outstanding.
+
+### S11.1 — Sambálu restricted inverse
+Source-described local symmetry break reconstructed schematically; 81/81 central assignments, 162 raster cross-checks, unique selective-access monolinear candidate, finite factorization and semantic non-descent proof source written. See fixture ledger continuation and `scripts/check_sona369_rabbit_roundtrip.py`, `DASHI/Combinatorics/Sona369RabbitNarrativeExact.agda`. Original published-figure incidence certificate, kernel acceptance, native consumers and further stories outstanding. No historical-invention inference; original cultural and published prior art retained.
