@@ -1,4 +1,11 @@
 
+## Controlling terminal P0 invariant — 2026-12-03
+
+**We should not introduce further quotient, entropy, residual or resource abstractions unless they directly construct an inhabitant of C, H or S.** User-confirmed. The controlling source and ledger are [Terminal C/H/S](PNPTerminalThreeLeavesConsumerExact20261203.md). All historical sections below are retained as donor evidence, not separate controlling research priorities. C is one actual uniformly affordable original-witness code; H is universal original-machine failure at the calibrated small MCSP thresholds; S is universal arbitrarily-large inhabited misses at every fixed polynomial recovery clock. C and S are opposing outcomes, and anchored R1 is dependent. All three remain leafOpen.
+
+Direct S implementation: existing PNPTerminalCodedRecoveryExact.findMissWithin returns an actual pointwise Terminal.Miss or an exact bounded exclusion, using the original strict source parser, finite SAT decision, and literal coded candidate at its own clock. Terminal verification now reuses the existing executable Cook checker; boundedHaltComplete/executeExact source-written completeness proofs retain the original quiescent execution. Commits 312ffc05, fe8f3272, 6b8c2671; [controlling proof and attribution update](PNPTerminalThreeLeavesConsumerExact20261203.md#6-direct-s-execution-2026-12-03-p0-invariant-enforced) 4f0fd0f5. No universal termination proof, no kernel or CI, no new abstraction or benchmark. Do not expand intermediate research lanes or treat exact finite exhaustion as a complexity separation.
+
+
 ## Live Section103 — full-circuit hitting and bounded gain diagonal
 
 [Section103 exact endpoint compiler, gauge bypass and clock obstruction](PNPSection103FullCircuitGainClock20261202.md). Direct SAT source for every bounded B2 circuit and actual original tape clock; gauge and matching autarky original witnesses; unconditional no-fast-gain-finder argument on incomplete candidates, not SAT separation. Four universal contracts remain OPEN.
