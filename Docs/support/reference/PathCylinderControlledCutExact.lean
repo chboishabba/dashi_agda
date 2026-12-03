@@ -376,4 +376,162 @@ end FixedShellRank
 #print axioms fixed_shell_rank
 #print axioms fixed_shell_identity_lower
 
+
+
+-- Cut78: component-local exact shell contraction, on the same path
+-- basis as the original one-axis kernel. A balanced join is merely
+-- reassociation of these finite signed sums, not an approximate cut.
+section Components
+open DASHI.PathCylinderShellGramExact
+
+def componentPull {I : Type*} [Fintype I]
+    (s q : I → ℕ) (w : I → ℚ) (F : ShellReadout) : ShellReadout :=
+  fun a b => ∑ i, w i * F (a+s i) (b+q i)
+
+theorem component_join_exact {I J : Type*} [Fintype I] [Fintype J]
+    (s q : I → ℕ) (u v : J → ℕ) (w : I → ℚ) (z : J → ℚ)
+    (F : ShellReadout) (a b : ℕ) :
+    componentPull s q w (componentPull u v z F) a b =
+      componentPull
+        (fun ij : I × J => s ij.1+u ij.2)
+        (fun ij : I × J => q ij.1+v ij.2)
+        (fun ij : I × J => w ij.1*z ij.2) F a b := by
+  unfold componentPull
+  rw [Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  simp only [Nat.add_assoc,mul_assoc]
+
+-- A component can be an arbitrary correlated finite block.
+-- The mask C selects actual physical sites of the original Site k.
+def componentGram {I X : Type*} (C : Finset X)
+    (A B : I → X → ℚ) (e f : I) : ℚ :=
+  ∑ x ∈ C, A e x * B f x
+
+theorem component_gram_product {I J X Y : Type*}
+    (C : Finset X) (D : Finset Y)
+    (A B : I → X → ℚ) (P Q : J → Y → ℚ)
+    (e f : I) (j k : J) :
+    componentGram (C.product D)
+      (fun p : I × J => fun x : X × Y => A p.1 x.1 * P p.2 x.2)
+      (fun p : I × J => fun x : X × Y => B p.1 x.1 * Q p.2 x.2)
+      (e,j) (f,k) =
+      componentGram C A B e f * componentGram D P Q j k := by
+  unfold componentGram
+  rw [Finset.sum_product, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro y _
+  ring
+
+-- Positive content is a checked gauge, not independent normalization
+-- of child probabilities. The scalar must accompany every pair table.
+theorem component_content_exact {I J : Type*} [Fintype I] [Fintype J]
+    (s q : I → ℕ) (u v : J → ℕ) (w : I → ℚ) (z : J → ℚ)
+    (g h : ℚ) (F : ShellReadout) (a b : ℕ) :
+    componentPull s q (fun i => g*w i)
+        (componentPull u v (fun j => h*z j) F) a b =
+      (g*h) * componentPull
+        (fun ij : I × J => s ij.1+u ij.2)
+        (fun ij : I × J => q ij.1+v ij.2)
+        (fun ij : I × J => w ij.1*z ij.2) F a b := by
+  rw [component_join_exact]
+  unfold componentPull
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro ij _
+  ring
+
+-- Literal scaled inverse entries are integers, including negative
+-- rows. This is the original 6^k scale, not a new spectral carrier.
+def scaledAxisZ (j x : Fin 3) : ℤ :=
+  (![2,3,1] : Fin 3 → ℤ) j *
+    (![![1,1,1],![1,0,-1],![1,-2,1]] : Fin 3 → Fin 3 → ℤ) j x
+
+theorem scaled_axis_inverse (j x : Fin 3) :
+    (scaledAxisZ j x : ℚ) = 6 * (pathV j x * (1/pathNorm j)) := by
+  fin_cases j <;> fin_cases x <;>
+    norm_num [scaledAxisZ,pathV,pathNorm]
+
+def scaledBasisZ : (d : ℕ) → Site d → Site d → ℤ
+  | 0, _, _ => 1
+  | d+1, x, e => scaledBasisZ d x.1 e.1 * scaledAxisZ e.2 x.2
+
+theorem invBasis_entry (d : ℕ) (x e : Site d) :
+    invBasis d x e = basis d e x * weight d e := by
+  simp [invBasis,Matrix.mul_diagonal,Matrix.transpose_apply]
+
+theorem scaled_basis_integer : ∀ d (x e : Site d),
+    (scaledBasisZ d x e : ℚ) = (6:ℚ)^d * invBasis d x e
+  | 0, x, e => by
+    simp [scaledBasisZ,invBasis_entry,basis,weight,Matrix.one_apply,Subsingleton.elim e x]
+  | d+1, x, e => by
+    rw [invBasis_entry]
+    simp only [scaledBasisZ,Int.cast_mul,scaled_basis_integer d,scaled_axis_inverse,
+      invBasis_entry,basis,Matrix.kronecker_apply,weight,pow_succ]
+    ring
+
+-- With supplied integer-scaled spectral coefficients, the inverse
+-- and every demanded physical cylinder mass have literal integer
+-- witnesses. The external common coefficient denominator is retained.
+def scaledAmplitude (d : ℕ) (z : Site d → ℤ) (x : Site d) : ℤ :=
+  ∑ e, scaledBasisZ d x e * z e
+
+theorem scaled_amplitude_integer (d : ℕ) (z : Site d → ℤ)
+    (f : Site d → ℚ) (D : ℤ) (hz : ∀ e, (z e : ℚ) = (D:ℚ)*f e)
+    (x : Site d) :
+    (scaledAmplitude d z x : ℚ) =
+      ((D:ℚ)*6^d) * ∑ e, invBasis d x e * f e := by
+  unfold scaledAmplitude
+  push_cast
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro e _
+  rw [scaled_basis_integer, hz e]
+  ring
+
+theorem integer_cylinder_mass {X : Type*} (C : Finset X)
+    (z : X → ℤ) (f : X → ℚ) (D : ℚ)
+    (hz : ∀ x, (z x : ℚ) = D*f x) :
+    ((∑ x ∈ C, z x ^ 2 : ℤ) : ℚ) =
+      D^2 * ∑ x ∈ C, f x ^ 2 := by
+  push_cast
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [hz x]
+  ring
+
+-- Shell-preserving component gates can be transported across any
+-- retained total-shell scalar. Cross-shell entries need the explicit
+-- equality below or an actual reopen; no commutation is assumed.
+theorem component_gate_shell_commute {I : Type*} [Fintype I]
+    (G : I → I → ℚ) (u : I → ℚ) (s : I → ℕ)
+    (h : ℕ → ℚ) (t : ℕ) (i : I)
+    (ok : ∀ j, G i j ≠ 0 → h (t+s i)=h (t+s j)) :
+    (∑ j, G i j * (h (t+s j)*u j)) =
+      h (t+s i) * ∑ j, G i j * u j := by
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  by_cases hz : G i j = 0
+  · simp [hz]
+  · rw [← ok j hz]
+    ring
+
+end Components
+
+#print axioms component_join_exact
+#print axioms component_gram_product
+#print axioms component_content_exact
+#print axioms scaled_basis_integer
+#print axioms scaled_amplitude_integer
+#print axioms integer_cylinder_mass
+#print axioms component_gate_shell_commute
+
 end DASHI.PathCylinderControlledCutExact
