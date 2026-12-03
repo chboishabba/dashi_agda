@@ -153,3 +153,15 @@ heatingDualScaled : (x c y l r : ℚ) →
       + ((1ℚ + l * c * c) * x - l * c * y)
         * ((1ℚ + l * c * c) * x - l * c * y)
 heatingDualScaled x c y l r = R.solve-∀ x c y l r
+
+
+-- Thermal storage and signed environmental export are the same original
+-- heat row, not a second copy of collisional dissipation.
+thermalStorageWeld : (c k h t u e q p : ℚ) →
+  (c + h * k) * u - (c * t + q + h * p + h * k * e)
+    ≡ c * (u - t) - q - h * p + h * k * (u - e)
+thermalStorageWeld c k h t u e q p = R.solve-∀ c k h t u e q p
+
+-- Receiver useful and parasitic losses are disjoint shares.
+receiverPartition : (η w : ℚ) → η * w + (1ℚ - η) * w ≡ w
+receiverPartition η w = R.solve-∀ η w
