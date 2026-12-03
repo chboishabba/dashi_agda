@@ -252,4 +252,118 @@ theorem factor_terminal_marginal {A : Type*} [Fintype A] (k r t : ℕ)
 #print axioms terminal_factor_transform
 #print axioms compact_mass_exact
 #print axioms factor_terminal_marginal
+
+
+-- Cut76: reopen a fixed active block, keeping the passive shell.
+-- Original joint spectral coordinates and factorInput are retained.
+-- Arbitrary noncommuting operations within the active block are
+-- allowed. No assertion that arbitrary gates have a small active set.
+section ActiveBlock
+variable {A : Type*} [Fintype A]
+
+inductive ActiveStep (k : ℕ) where
+  | local (G : Matrix (Site k) (Site k) ℚ)
+  | shellFn (h : ℚ → ℚ)
+
+-- local is in the original physical basis; shellFn is in the actual
+-- spectral basis of the original joint path operator.
+def activeMatrix (k : ℕ) (s : ℕ) : ActiveStep k → Matrix (Site k) (Site k) ℚ
+  | .local G => basis k * G * invBasis k
+  | .shellFn h => diagonal (fun i => h (eig k i + (s : ℚ)))
+
+def spectralStep (k r : ℕ) : ActiveStep k → Matrix (Site k × Site r) (Site k × Site r) ℚ
+  | .local G => (basis k * G * invBasis k) ⊗ₖ (1 : Matrix (Site r) (Site r) ℚ)
+  | .shellFn h => diagonal (fun p => h (jointEig k r p))
+
+-- Literal conjugation of any admitted active physical gate.
+theorem local_intertwine (k r : ℕ) (G : Matrix (Site k) (Site k) ℚ) :
+    spectralStep k r (.local G) * jointBasis k r =
+      jointBasis k r * (G ⊗ₖ (1 : Matrix (Site r) (Site r) ℚ)) := by
+  unfold spectralStep jointBasis
+  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul,
+    Matrix.one_mul, Matrix.mul_one, Matrix.mul_assoc (basis k * G),
+    inv_left, Matrix.mul_one]
+
+-- Pointwise action on a fixed passive mode: its entire identity,
+-- not just its energy, stays unchanged. The active block depends
+-- on that passive mode solely through its existing shell.
+theorem spectralStep_fibre (k r : ℕ) (op : ActiveStep k)
+    (X : Matrix (Site k × Site r) Unit ℚ) (i : Site k) (j : Site r) :
+    (spectralStep k r op * X) (i,j) () =
+      ∑ a, activeMatrix k (shell r j) op i a * X (a,j) () := by
+  cases op with
+  | local G =>
+    simp [spectralStep,activeMatrix,Matrix.mul_apply,Matrix.kronecker_apply,
+      Fintype.sum_prod_type,Matrix.one_apply]
+  | shellFn h =>
+    simp [spectralStep,activeMatrix,Matrix.diagonal_mul,Matrix.diagonal,
+      jointEig,shell_eig r]
+
+def activeRun (k : ℕ) (s : ℕ) : List (ActiveStep k) →
+    Matrix (Site k) Unit ℚ → Matrix (Site k) Unit ℚ
+  | [], X => X
+  | op :: ops, X => activeRun k s ops (activeMatrix k s op * X)
+
+def spectralRun (k r : ℕ) : List (ActiveStep k) →
+    Matrix (Site k × Site r) Unit ℚ → Matrix (Site k × Site r) Unit ℚ
+  | [], X => X
+  | op :: ops, X => spectralRun k r ops (spectralStep k r op * X)
+
+def activeSource (k : ℕ) (u : Site k → ℚ) : Matrix (Site k) Unit ℚ :=
+  fun i _ => ∑ b, basis k i b * u b
+
+def blockColumn (k r : ℕ) (U : A → ℕ → Site k → ℚ)
+    (v : A → Fin r → Fin 3 → ℚ) : Matrix (Site k × Site r) Unit ℚ :=
+  fun p _ => ∑ a, U a (shell r p.2) p.1 *
+    tailProduct r (fun l => axisTransform (v a l)) p.2
+
+theorem blockColumn_step (k r : ℕ) (op : ActiveStep k)
+    (U : A → ℕ → Site k → ℚ) (v : A → Fin r → Fin 3 → ℚ) :
+    spectralStep k r op * blockColumn k r U v =
+      blockColumn k r
+        (fun a s i => ∑ b, activeMatrix k s op i b * U a s b) v := by
+  ext p z
+  rcases p with ⟨i,j⟩
+  cases z
+  rw [spectralStep_fibre]
+  simp only [blockColumn,Finset.mul_sum,Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro b _
+  ring
+
+-- All-length run: no intermediate full field or passive mode table
+-- required by this separated representation.
+theorem blockColumn_run (k r : ℕ) (ops : List (ActiveStep k))
+    (U : A → ℕ → Matrix (Site k) Unit ℚ) (v : A → Fin r → Fin 3 → ℚ) :
+    spectralRun k r ops (blockColumn k r (fun a s i => U a s i ()) v) =
+      blockColumn k r (fun a s i => activeRun k s ops (U a s) i ()) v := by
+  induction ops generalizing U with
+  | nil => rfl
+  | cons op ops ih =>
+    simp only [spectralRun,activeRun]
+    rw [blockColumn_step]
+    exact ih (fun a s => activeMatrix k s op * U a s)
+
+theorem actual_block_run (k r : ℕ) (ops : List (ActiveStep k))
+    (u : A → Site k → ℚ) (v : A → Fin r → Fin 3 → ℚ) :
+    spectralRun k r ops (jointBasis k r * factorInput k r u v) =
+      blockColumn k r (fun a s i => activeRun k s ops (activeSource k (u a)) i ()) v := by
+  have hs : jointBasis k r * factorInput k r u v =
+      blockColumn k r (fun a _ i => activeSource k (u a) i ()) v := by
+    ext p z
+    rcases p with ⟨i,j⟩
+    cases z
+    exact joint_factor_transform k r u v i j
+  rw [hs]
+  exact blockColumn_run k r ops (fun a _ => activeSource k (u a)) v
+
+end ActiveBlock
+
+#print axioms local_intertwine
+#print axioms spectralStep_fibre
+#print axioms actual_block_run
+
 end DASHI.PathCylinderFactorTerminalExact
