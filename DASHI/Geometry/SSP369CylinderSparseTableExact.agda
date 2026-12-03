@@ -275,3 +275,24 @@ triangleExact {n} c t (f ∷ fs) =
             (trans (bilinearAddR c t (fieldSum fs) (factorField f) (fieldSum fs))
               (cong (_+ bilinear c t (fieldSum fs) (fieldSum fs))
                 (bilinearSym c t (fieldSum fs) (factorField f)))))))))
+
+
+-- Tie the executable-shaped triangle directly to Cut71's arbitrary
+-- field spectral mass, and prove the native first-free-axis partition.
+triangleSpectralExact : ∀ {n} (c : Cylinder n) t (fs : List (Factors n)) →
+  triangle c t fs ≡ pairMass c t (fieldSum fs)
+triangleSpectralExact c t fs =
+  trans (triangleExact c t fs) (sym (terminalMassExact c t (fieldSum fs)))
+
+trianglePartition : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) →
+  triangle (free c) t fs ≡ axisSum (λ a → triangle (splitChild (free c) a) t fs)
+trianglePartition {n} c t fs =
+  trans (triangleExact (free c) t fs)
+    (trans (cong (_* sq (power six (suc n))) (massPartition c (iterate t (fieldSum fs))))
+      (trans (sym (axisSumScale (λ a → mass (splitChild (free c) a) (iterate t (fieldSum fs)))
+        (sq (power six (suc n)))))
+        (axisSumCong _ _ (λ a → sym (triangleExact (splitChild (free c) a) t fs)))))
+
+triangleLeaf : ∀ {n} (p : Site n) t (fs : List (Factors n)) →
+  triangle (leaf p) t fs ≡ sq (iterate t (fieldSum fs) p) * sq (power six n)
+triangleLeaf p t fs = triangleExact (leaf p) t fs
