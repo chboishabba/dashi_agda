@@ -26,9 +26,9 @@ coef[:2]+=[ell,ell]; assert max(abs(coef[:2]))<1e-12
 coef[:2]=0
 J2=2*coef[2]; assert abs(J2-23.619407163)<1e-7
 
-def run(f=.1,mu=.2,L=35.,tol=1e-7,order=48,gravity=1.,full=True,eps=1e-5):
+def run(f=.1,mu=.2,L=35.,tol=1e-7,order=48,gravity=1.,full=True,eps=1e-5,w=.5):
     nodes,weights=leggauss(order); xi=(nodes+1)/2; weights=weights/2
-    qe=.01*f; w=.5
+    qe=.01*f; assert 0<w<=1
     def mass(q):
         b=1+np.expm1(alpha*q)/f; k=w/b**2
         m=np.exp(-q/np.sqrt(6))*np.sqrt(1-w+k)
