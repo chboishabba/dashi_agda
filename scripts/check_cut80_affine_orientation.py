@@ -27,12 +27,14 @@ def canon(rows):
     return tuple(B[i] for i in sorted(B,reverse=True))
 
 def parity(x):return x.bit_count()&1
+
 def member(B,x):
     while x:
         y=B.get(x.bit_length()-1)
         if y is None:return False
         x^=y
     return True
+
 def insert(B,x):
     B=B.copy()
     while x:
