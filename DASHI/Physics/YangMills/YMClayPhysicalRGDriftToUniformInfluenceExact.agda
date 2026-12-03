@@ -23,8 +23,7 @@ open import Data.Rational.Base as ℚ using
   (ℚ; 0ℚ; 1ℚ; NonNegative; _+_; _-_; _*_; _≤_; _<_)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
-import DASHI.Physics.YangMills.BalabanP33RationalQuaternionNormSquaredExact as Norm
-open import Relation.Binary.PropositionalEquality using (subst; sym)
+open import Relation.Binary.PropositionalEquality using (subst; sym; cong₂; trans)
 
 -- Total RG drift through the first n original refinement steps.
 finiteRGDrift : (Nat → ℚ) → Nat → ℚ
@@ -55,12 +54,18 @@ reciprocalUVQuarticPaidByDrop u v w z b wNN zNN bNN w≤z uw vz b≤step =
     productNN : 0ℚ ≤ w * z
     productNN = ℚP.nonNegative⁻¹ (w * z)
 
+    scaleNN : ∀ a {x y : ℚ} → 0ℚ ≤ a → x ≤ y → a * x ≤ a * y
+    scaleNN a aNN x≤y =
+      let instance aNonnegative : NonNegative a
+                   aNonnegative = ℚ.nonNegative aNN
+      in ℚP.*-monoˡ-≤-nonNeg a x≤y
+
     lower : b * (w * w) ≤ b * (w * z)
-    lower = Norm.scaleNonnegative b bNN
-      (Norm.scaleNonnegative w wNN w≤z)
+    lower = scaleNN b bNN
+      (scaleNN w wNN w≤z)
 
     scaled : (w * z) * b ≤ (w * z) * (u - v)
-    scaled = Norm.scaleNonnegative (w * z) productNN b≤step
+    scaled = scaleNN (w * z) productNN b≤step
 
     toStep : b * (w * z) ≤ (w * z) * (u - v)
     toStep = subst (λ x → x ≤ (w * z) * (u - v))
@@ -70,18 +75,17 @@ reciprocalUVQuarticPaidByDrop u v w z b wNN zNN bNN w≤z uw vz b≤step =
     rearrange = ℚRing.solve-∀ u v w z
 
     cancel : (u * w) * z - (v * z) * w ≡ z - w
-    cancel rewrite uw | vz = ℚRing.solve-∀ z w
+    cancel = trans (cong₂ (λ x y → x * z - y * w) uw vz)
+      (ℚRing.solve-∀ z w)
 
     paid : b * (w * w) ≤ z - w
     paid = subst (λ upper → b * (w * w) ≤ upper)
-      (Relation.Binary.PropositionalEquality.trans rearrange cancel)
+      (trans rearrange cancel)
       (ℚP.≤-trans lower toStep)
   in
   subst (λ upper → b * (w * w) + w ≤ upper)
     (ℚRing.solve-∀ z w)
     (ℚP.+-mono-≤ paid ℚP.≤-refl)
-  where
-  import Relation.Binary.PropositionalEquality
 
 -- The same loss telescope used by physical influence can be paid directly
 -- by a decreasing nonnegative source coordinate. No assumed summability.
