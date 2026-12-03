@@ -121,7 +121,86 @@ def coherent_point(n,M,H,B,width=256):
     return y,point(M,y),()
 
 
-def direct(n,required,F,cap,width=256,degree=4,coherent=False):
+
+def ternary_pair_point(n,F,B,width=256):
+    """Original CNF: paid negative-sector pair correction, witness or UNKNOWN.
+    No mask may touch assignments with zero or one original violation.
+    Width bounds the retained amplitude; work cap bounds all probes.
+    """
+    if width<1:return None
+    Q={():1}
+    for A in F:B.pay('ternary_source');add(Q,A,-1)
+    pairs=set()
+    for i,A in enumerate(F):
+        for C in F[:i]:
+            B.pay('ternary_pair_inventory')
+            D=canon(A+C)
+            if D is not None:pairs.add(D)
+    pairs=sorted(pairs,key=lambda A:(len(A),A))
+    psi={():Fraction(1)}
+    def energy(field,P):
+        z=0
+        for A,w in field.items():
+            B.pay('ternary_contraction')
+            C=canon(A+P)
+            if C is not None:z+=w*mass(n,Q,C,B)
+        return z
+    steps=2*len(pairs)*(n+len(F).bit_length()+1)
+    for stage in range(steps+1):
+        B.pay('ternary_stage')
+        square=product(psi,psi,B,max(1,len(psi)**2))
+        assert square is not None
+        d=energy(square,())
+        if d>0:
+            P=();y=0
+            for i in range(n):
+                A=P+((1<<i,0),);v=energy(square,A)
+                if v>0:P=A;d=v
+                else:P=P+((1<<i,1),);y|=1<<i;d-=v
+                assert d>0
+            assert satisfies(y,(),F)
+            B.pay('ternary_admission')
+            return y,point(Q,y),()
+        if stage==steps:return None
+        # Every pair is wholly in the negative sector. Maximal score
+        # is at least total negative mass / number of distinct pairs.
+        best=None;score=0
+        for A in pairs:
+            g=-energy(square,A)
+            assert g>=0
+            if g>score:best=A;score=g
+        if best is None:return None
+        # Try a SINGLE source-derived correction in the chosen pair.
+        # Its exact weighted projection gain is corr^2/norm.
+        gain=0;chosen=None;coefficient=0
+        for A in psi:
+            B.pay('ternary_select')
+            C=canon(best+A)
+            if C is None:continue
+            norm=-mass(n,Q,C,B)
+            if norm<=0:continue
+            corr=-energy(psi,C)
+            a=Fraction(corr,norm)
+            g=corr*a
+            if g>gain and (C in psi or len(psi)<width):
+                chosen=C;coefficient=a;gain=g
+        if chosen is not None and 2*gain>=score:
+            add(psi,chosen,-coefficient)
+            B.pay('ternary_sparse_correction')
+        else:
+            # Exact pair projector, only if its actual retained support fits.
+            # Intermediate workspace is at most twice the current width.
+            out=dict(psi)
+            for A,w in psi.items():
+                B.pay('ternary_pair_project')
+                add(out,canon(best+A),-w)
+            if len(out)>width:return None
+            psi=out
+            B.pay('ternary_exact_project')
+    return None
+
+
+def direct(n,required,F,cap,width=256,degree=4,coherent=False,ternary=False):
     B=Budget(cap)
     try:
         B.pay('input',n+len(required)+sum(len(G)+1 for G in F)+1)
@@ -131,7 +210,8 @@ def direct(n,required,F,cap,width=256,degree=4,coherent=False):
         if () in H:return None,B.stats,True
         M={():1}
         for A in H:add(M,A,-1)
-        q=coherent_point(len(V),M,(),B,width) if coherent else None
+        q=ternary_pair_point(len(V),H,B,width) if ternary else None
+        if q is None and coherent:q=coherent_point(len(V),M,(),B,width)
         if q is None:q=moment_point(len(V),M,(),B,width,degree)
         if q is None:return None,B.stats,False
         y=lift(u,V,q[0]);assert satisfies(y,required,F)
@@ -139,8 +219,8 @@ def direct(n,required,F,cap,width=256,degree=4,coherent=False):
     except (Exhausted,RecursionError):return None,B.stats,False
 
 
-def solve(n,required,F,cap,width=256,degree=4,coherent=False):
-    share=cap//2;x,s,done=direct(n,required,F,share,width,degree,coherent)
+def solve(n,required,F,cap,width=256,degree=4,coherent=False,ternary=False):
+    share=cap//2;x,s,done=direct(n,required,F,share,width,degree,coherent,ternary)
     if done:return x,s,done
     def consume(n,M,H,B,w):
         q=coherent_point(n,M,H,B,min(w,width)) if coherent else None
@@ -211,6 +291,18 @@ def main():
     x,stats,done=direct(4,(),H,1000000,256,1,coherent=True)
     assert done and x==14 and stats['coherent_admission']==1
     print('independent_coherent_control',x,'charged',sum(stats.values()))
+
+    # Negative-sector cancellation retains the exact neutral fibre.
+    # Three forbidden halfspaces: disjoint pair corrections suffice.
+    F=tuple(((1<<i,0),) for i in range(3))
+    B=Budget(1000000);q=ternary_pair_point(3,F,B,256)
+    assert q is not None and q[0]==7 and satisfies(q[0],(),F)
+    assert B.stats['ternary_admission']==1
+    assert ternary_pair_point(3,F,Budget(1000000),0) is None
+    # Every assignment violates at least one of these complementary clauses.
+    F=(((1,0),),((1,1),))
+    assert ternary_pair_point(1,F,Budget(1000000),256) is None
+
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
