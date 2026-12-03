@@ -35,14 +35,15 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Sigma using (fst; snd)
 open import Data.Vec.Base using (Vec; []; _∷_)
-open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; _*ℝ_; _<ℝ_; *-comm)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; _*ℝ_; _+ℝ_; _-ℝ_; _≤ℝ_; _<ℝ_; *-comm; addSubCancel; subAddCancel; subSelf; mulNonnegative)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
+import DASHI.Physics.YangMills.YMClaySUNConcreteUnitaryTraceRangeExact as Concrete
 import DASHI.Physics.YangMills.CompactLieGroupDerived as Derived
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
@@ -1033,3 +1034,121 @@ module AdmittedFibre
             (λ xs → left xs *ℝ H.admittedIntegral suffix right pr) pl outer
             (λ xs → *-comm (left xs) (H.admittedIntegral suffix right pr)))
           (*-comm (H.admittedIntegral suffix right pr) (H.admittedIntegral prefix left pl))
+
+
+  takePrefix : ∀ prefix {suffix} → Vec Carrier (prefix + suffix) → Vec Carrier prefix
+  takePrefix zero v = []
+  takePrefix (suc prefix) (x ∷ xs) = x ∷ takePrefix prefix xs
+
+  dropPrefix : ∀ prefix {suffix} → Vec Carrier (prefix + suffix) → Vec Carrier suffix
+  dropPrefix zero v = v
+  dropPrefix (suc prefix) (x ∷ xs) = dropPrefix prefix xs
+
+  takeAppend : ∀ {prefix suffix} (xs : Vec Carrier prefix) (ys : Vec Carrier suffix) →
+    takePrefix prefix (appendVector xs ys) ≡ xs
+  takeAppend [] ys = refl
+  takeAppend (x ∷ xs) ys = cong (x ∷_) (takeAppend xs ys)
+
+  dropAppend : ∀ {prefix suffix} (xs : Vec Carrier prefix) (ys : Vec Carrier suffix) →
+    dropPrefix prefix (appendVector xs ys) ≡ ys
+  dropAppend [] ys = refl
+  dropAppend (x ∷ xs) ys = dropAppend xs ys
+
+  halfProduct : ∀ m → (Vec Carrier m → ℝ) → (Vec Carrier m → ℝ) →
+    Vec Carrier (m + m) → ℝ
+  halfProduct m p q v = p (takePrefix m v) *ℝ q (dropPrefix m v)
+
+  halfProductIntegral :
+    H.OneExtensional → H.OneScale →
+    ∀ m (p q : Vec Carrier m → ℝ)
+      (pp : H.ProductAdmitted m p) (pq : H.ProductAdmitted m q)
+      (joined : H.ProductAdmitted (m + m) (halfProduct m p q))
+      (outer : H.ProductAdmitted m (λ x → p x *ℝ H.admittedIntegral m q pq)) →
+    H.admittedIntegral (m + m) (halfProduct m p q) joined ≡
+      H.admittedIntegral m p pp *ℝ H.admittedIntegral m q pq
+  halfProductIntegral ext scale m p q pp pq joined outer =
+    admittedSeparatedProduct ext scale m m p q (halfProduct m p q)
+      pp pq joined outer (λ x y →
+        cong₂ _*ℝ_ (cong p (takeAppend x y)) (cong q (dropAppend x y)))
+
+  -- Real and imaginary components of the literal conjugated product
+  -- of the weighted half-amplitudes p+i q, at fixed boundary links.
+  -- Every component is admitted, rather than extending Haar to all tests.
+  complexHalfReal : ∀ m → (Vec Carrier m → ℝ) → (Vec Carrier m → ℝ) →
+    Vec Carrier (m + m) → ℝ
+  complexHalfReal m p q v = halfProduct m p p v +ℝ halfProduct m q q v
+
+  complexHalfImag : ∀ m → (Vec Carrier m → ℝ) → (Vec Carrier m → ℝ) →
+    Vec Carrier (m + m) → ℝ
+  complexHalfImag m p q v = halfProduct m p q v -ℝ halfProduct m q p v
+
+  admittedComplexHalfRealValue :
+    H.OneExtensional → H.OneScale → H.OneAdd →
+    ∀ m (p q : Vec Carrier m → ℝ)
+      (pp : H.ProductAdmitted m p) (pq : H.ProductAdmitted m q)
+      (p2 : H.ProductAdmitted (m + m) (halfProduct m p p))
+      (q2 : H.ProductAdmitted (m + m) (halfProduct m q q))
+      (pr : H.ProductAdmitted (m + m) (complexHalfReal m p q))
+      (outerP : H.ProductAdmitted m (λ x → p x *ℝ H.admittedIntegral m p pp))
+      (outerQ : H.ProductAdmitted m (λ x → q x *ℝ H.admittedIntegral m q pq)) →
+    H.admittedIntegral (m + m) (complexHalfReal m p q) pr ≡
+      Concrete.C.normSqC (Concrete.C.complex
+        (H.admittedIntegral m p pp) (H.admittedIntegral m q pq))
+  admittedComplexHalfRealValue ext scale add m p q pp pq p2 q2 pr outerP outerQ =
+    trans (H.admittedAdd add (m + m) _ _ _ p2 q2 pr (λ _ → refl))
+      (cong₂ _+ℝ_
+        (halfProductIntegral ext scale m p p pp pp p2 outerP)
+        (halfProductIntegral ext scale m q q pq pq q2 outerQ))
+
+  admittedComplexHalfRealPositive :
+    H.OneExtensional → H.OneScale → H.OneAdd →
+    ∀ m (p q : Vec Carrier m → ℝ)
+      (pp : H.ProductAdmitted m p) (pq : H.ProductAdmitted m q)
+      (p2 : H.ProductAdmitted (m + m) (halfProduct m p p))
+      (q2 : H.ProductAdmitted (m + m) (halfProduct m q q))
+      (pr : H.ProductAdmitted (m + m) (complexHalfReal m p q))
+      (outerP : H.ProductAdmitted m (λ x → p x *ℝ H.admittedIntegral m p pp))
+      (outerQ : H.ProductAdmitted m (λ x → q x *ℝ H.admittedIntegral m q pq)) →
+    0ℝ ≤ℝ H.admittedIntegral (m + m) (complexHalfReal m p q) pr
+  admittedComplexHalfRealPositive ext scale add m p q pp pq p2 q2 pr outerP outerQ =
+    subst (λ a → 0ℝ ≤ℝ a)
+      (sym (admittedComplexHalfRealValue ext scale add m p q pp pq p2 q2 pr outerP outerQ))
+      (Concrete.normSqNonnegative (Concrete.C.complex
+        (H.admittedIntegral m p pp) (H.admittedIntegral m q pq)))
+
+  admittedComplexHalfImagZero :
+    H.OneExtensional → H.OneScale → H.OneAdd →
+    ∀ m (p q : Vec Carrier m → ℝ)
+      (pp : H.ProductAdmitted m p) (pq : H.ProductAdmitted m q)
+      (crossPQ : H.ProductAdmitted (m + m) (halfProduct m p q))
+      (crossQP : H.ProductAdmitted (m + m) (halfProduct m q p))
+      (pi : H.ProductAdmitted (m + m) (complexHalfImag m p q))
+      (outerPQ : H.ProductAdmitted m (λ x → p x *ℝ H.admittedIntegral m q pq))
+      (outerQP : H.ProductAdmitted m (λ x → q x *ℝ H.admittedIntegral m p pp)) →
+    H.admittedIntegral (m + m) (complexHalfImag m p q) pi ≡ 0ℝ
+  admittedComplexHalfImagZero ext scale add m p q pp pq crossPQ crossQP pi outerPQ outerQP =
+    let a = H.admittedIntegral (m + m) (complexHalfImag m p q) pi
+        b = H.admittedIntegral (m + m) (halfProduct m q p) crossQP
+        c = H.admittedIntegral (m + m) (halfProduct m p q) crossPQ
+        sumEq = sym (H.admittedAdd add (m + m) _ _ _ pi crossQP crossPQ
+          (λ v → sym (subAddCancel (halfProduct m p q v) (halfProduct m q p v))))
+        cb = trans (halfProductIntegral ext scale m p q pp pq crossPQ outerPQ)
+          (trans (*-comm (H.admittedIntegral m p pp) (H.admittedIntegral m q pq))
+            (sym (halfProductIntegral ext scale m q p pq pp crossQP outerQP)))
+    in trans (sym (addSubCancel a b))
+      (trans (cong (λ v → v -ℝ b) (trans sumEq cb)) (subSelf b))
+
+  -- The actual site-plane outer boundary weight is nonnegative.
+  -- Given the already evaluated half integrals, this is the literal
+  -- nonnegative boundary integral, prior to division by the partition.
+  admittedBoundaryNormSqPositive :
+    H.OneNonnegative →
+    ∀ count (boundaryWeight realAmplitude imagAmplitude : Vec Carrier count → ℝ)
+      (proof : H.ProductAdmitted count (λ v → boundaryWeight v *ℝ
+        Concrete.C.normSqC (Concrete.C.complex (realAmplitude v) (imagAmplitude v)))) →
+    (∀ v → 0ℝ ≤ℝ boundaryWeight v) →
+    0ℝ ≤ℝ H.admittedIntegral count _ proof
+  admittedBoundaryNormSqPositive positive count boundaryWeight realAmplitude imagAmplitude proof nn =
+    H.admittedNonnegative positive count _ proof (λ v →
+      mulNonnegative (nn v)
+        (Concrete.normSqNonnegative (Concrete.C.complex (realAmplitude v) (imagAmplitude v))))
