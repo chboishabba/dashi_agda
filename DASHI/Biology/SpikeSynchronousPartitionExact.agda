@@ -125,3 +125,63 @@ selectedIncidencesEqualBlockSums ((b , ws) ∷ rest) =
 
 -- Both positive and negative channels use this same exact source sum.
 -- Equality of a net signed sum does not inhabit the two separate laws.
+
+
+-- Reuse the existing adaptive fidelity owner, on exact nonnegative
+-- shifted integer threshold intervals. No assumption of an IEEE bound.
+import DASHI.Core.AdaptiveFidelityConsumerMarginExact as Fidelity
+
+module SpikeMargin (threshold : Nat) where
+  firesAt : Nat → Nat → Bool
+  firesAt zero x = true
+  firesAt (suc t) zero = false
+  firesAt (suc t) (suc x) = firesAt t x
+
+  firesAbove : ∀ {t x} → t ≤ x → firesAt t x ≡ true
+  firesAbove z≤n = refl
+  firesAbove (s≤s p) = firesAbove p
+
+  firesBelow : ∀ {t x} → x < t → firesAt t x ≡ false
+  firesBelow {x = zero} (s≤s p) = refl
+  firesBelow {x = suc x} (s≤s p) = firesBelow p
+
+  record PaidInterval (center actual : Nat) : Set where
+    constructor paidInterval
+    field
+      lo hi : Nat
+      centerLower : lo ≤ center
+      centerUpper : center ≤ hi
+      actualLower : lo ≤ actual
+      actualUpper : actual ≤ hi
+      separated : (hi < threshold) ⊎ (threshold ≤ lo)
+
+  sameDecision : ∀ {center actual} → PaidInterval center actual →
+    firesAt threshold center ≡ firesAt threshold actual
+  sameDecision (paidInterval lo hi cl cu al au (inj₁ below)) =
+    trans (firesBelow (≤-trans (s≤s cu) below))
+      (sym (firesBelow (≤-trans (s≤s au) below)))
+  sameDecision (paidInterval lo hi cl cu al au (inj₂ above)) =
+    trans (firesAbove (≤-trans above cl))
+      (sym (firesAbove (≤-trans above al)))
+
+  consumer : Fidelity.ConsumerDecisionMargin (firesAt threshold)
+  consumer = Fidelity.consumerDecisionMargin PaidInterval sameDecision
+    "common exact shifted threshold interval"
+
+-- A finite active word of nonnegative error bounds may be aggregated
+-- without widening it to the full source support.
+boundedSum : (xs ys : List Nat) →
+  Set
+boundedSum [] [] = ⊤
+boundedSum (x ∷ xs) (y ∷ ys) = (x ≤ y) × boundedSum xs ys
+boundedSum _ _ = ⊥
+
+sumMonotone : ∀ xs ys → boundedSum xs ys → sumUnits xs ≤ sumUnits ys
+sumMonotone [] [] p = z≤n
+sumMonotone [] (_ ∷ _) ()
+sumMonotone (_ ∷ _) [] ()
+sumMonotone (x ∷ xs) (y ∷ ys) (p , ps) =
+  +-mono-≤ p (sumMonotone xs ys ps)
+
+-- Actual real-valued synaptic/voltage radius recurrence and outward
+-- floating-point instantiation must be supplied by the source model.
