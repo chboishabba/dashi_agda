@@ -9,6 +9,7 @@ open import Data.List.Relation.Unary.Any using (here; there)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanClayT5OSGramTopologyExact as OS
+import DASHI.Physics.YangMills.BalabanScalarCylinderExpectationLimitExact as Cylinder
 
 ------------------------------------------------------------------------
 -- Literature:
@@ -149,6 +150,19 @@ record ScalarConvergenceAlgebra
     -- selected witnesses for the finite sums and marked expectations.
 
 open ScalarConvergenceAlgebra public
+
+-- Reuse the original relational cylinder algebra; there is no second
+-- scalar topology or need to choose a limit for unselected sequences.
+cylinderScalarConvergence :
+  ∀ {Scalar} (algebra : Cylinder.ScalarCylinderLimitAlgebra Scalar) →
+  ScalarConvergenceAlgebra Scalar (Cylinder.zero algebra)
+    (Cylinder.add algebra) (Cylinder.multiply algebra)
+cylinderScalarConvergence algebra = record
+  { Converges = Cylinder.Converges algebra
+  ; constantConverges = Cylinder.constantConverges algebra
+  ; addConverges = Cylinder.addConverges algebra
+  ; multiplyConstantConverges = Cylinder.multiplyConstantConverges algebra
+  }
 
 finiteSumCommutesWithLimit :
   ∀ {A : Set₁} {Scalar : Set}
