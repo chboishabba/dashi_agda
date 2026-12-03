@@ -350,3 +350,23 @@ traceAdjointAllCoordinates w h ((a , x) ∷ xs) =
   trans (traceWorkStep w h a x (traceDot xs))
     (cong (λ v → x * (w * h * a) + v)
       (traceAdjointAllCoordinates w h xs))
+
+
+-- Endpoint effort metric, including symmetric off-diagonal storage.
+-- The physical storage is one half of the quadratic form.
+endpointMetricDiagonal : (a b x y : ℚ) →
+  b * y * y - a * x * x
+  ≡ (x + y) * (b * y - a * x) - (b - a) * x * y
+endpointMetricDiagonal a b x y = R.solve-∀ a b x y
+
+endpointMetricSymmetricPair : (a b x u y v : ℚ) →
+  (b * y * v - a * x * u) + (b * y * v - a * x * u)
+  ≡ (x + y) * (b * v - a * u)
+    + (u + v) * (b * y - a * x)
+    - (b - a) * (x * v + u * y)
+endpointMetricSymmetricPair a b x u y v = R.solve-∀ a b x u y v
+
+-- Summing diagonal and unordered off-diagonal pair identities gives
+-- the finite symmetric matrix endpoint metric work identity. The
+-- matrix enumeration, positivity, physical material and actuator
+-- realization are separate lifts, not asserted by these ring lemmas.
