@@ -608,3 +608,8 @@ The [Paper 2 AZ–BC development](https://github.com/chboishabba/dashi_agda/blob
 ### Coordinate-first algebra closure and native acceptance — 4 December 2026
 
 [Literal first-Tits Jordan coordinate proof](https://github.com/chboishabba/dashi_agda/blob/5555f9750572dd9ae0665b815f1c8a741cee32f8/DASHI/Mathematics/Algebra/Ternary27RationalFirstTitsJordanCoordinateExact.agda) uses existing ring and matrix extensionality owners to prove the original 27-coordinate identity directly. Exact dyadic polynomial generation matches all coordinates, source-writes full law terminal, no native elaboration or resource acceptance yet. Distinguish this local algebra closure candidate from physical gluing nullity and quotient, positive rational form and global groups.
+
+
+### Same-object exceptional symmetry and trajectory comparison — 4 December 2026
+
+[Actual cubic/unit stabilizer](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) proves Aut(J)=Stab_Isom(N)(e) by the literal trace, adjoint and Newton relations over characteristic zero. This is independent of root-count diagnostics and does not identify the physical gauge group or positive rational form. [Actual arbitrary-trajectory affine supersolution proof](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) supplies time-dependent finite rational comparison, not physical PDE cancellation or continuum quotient. Native acceptance pending.
