@@ -231,3 +231,19 @@ boundaryWavePower : (a k x : ℚ) →
   a * a - (a - k * x) * (a - k * x)
     ≡ x * (k * a + k * a - k * k * x)
 boundaryWavePower = incidentOutgoingWork
+
+
+-- Variable inverse storage metric: four times the energy difference.
+-- Endpoint metric and field changes must both be charged in the work ledger.
+variableMetricStorageScaled : (n m x y : ℚ) →
+  (m * y * y - n * x * x) + (m * y * y - n * x * x)
+    ≡ (n + m) * (x + y) * (y - x)
+      + (m - n) * (x * x + y * y)
+variableMetricStorageScaled n m x y = R.solve-∀ n m x y
+
+-- Time allocation for the constant-drag out-and-back lower bound.
+-- Positive time division and metric Cauchy-Schwarz are separate premises.
+roundTripTimeGap : (a b : ℚ) →
+  (a + b) * (a + b) - (a * b + a * b + a * b + a * b)
+    ≡ (a - b) * (a - b)
+roundTripTimeGap a b = R.solve-∀ a b
