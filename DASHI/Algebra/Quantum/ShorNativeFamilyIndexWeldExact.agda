@@ -1,0 +1,56 @@
+module DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact where
+
+-- Native side of the dense family representation. Keep the original
+-- divisibility test and predecessor-table ordering. The mathematical
+-- existence of a native coefficient family is still a premise.
+open import DASHI.Core.Prelude
+open import Data.List.Base using (length; replicate; _++_)
+open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
+import Data.Rational.Properties as RP
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact using (constantEval)
+open import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact
+
+-- Zero-based indices into tails. Order and filter are literally those
+-- of familyTable (k contains the polynomial of order k+1).
+selected : Nat → Nat → List Nat
+selected n zero = []
+selected n (suc k) with divides (suc k) n
+... | true = k ∷ selected n k
+... | false = selected n k
+
+selectedEval : (Nat → Poly) → List Nat → ℚ → ℚ
+selectedEval tails [] x = 1ℚ
+selectedEval tails (k ∷ ks) x =
+  eval x (1ℚ ∷ tails k) ⊗ selectedEval tails ks x
+
+factorSelected : ∀ tails n k x →
+  factorProduct n (familyTable tails k) x ≡ selectedEval tails (selected n k) x
+factorSelected tails n zero x = refl
+factorSelected tails n (suc k) x with divides (suc k) n
+... | false = factorSelected tails n k x
+... | true = cong (eval x (1ℚ ∷ tails k) ⊗_) (factorSelected tails n k x)
+
+xnEval : ∀ n x → eval x (xnMinusOne (suc n)) ≡ pow x (suc n) ⊕ negR 1ℚ
+xnEval n x =
+  trans (cong₂ _⊕_
+    (trans (cong (λ k → 1ℚ ⊗ pow x k)
+      (trans (padLength n (negR 1ℚ ∷ [])) (trans (+-suc n zero) (cong suc (+-identityʳ n)))))
+      (RP.*-identityˡ (pow x (suc n))))
+    (trans (evalPad x n (negR 1ℚ ∷ [])) (constantEval x (negR 1ℚ)))) refl
+
+-- The exact remaining all-order theorem is a single equation on
+-- native rational lists and literal selected indices.
+SelectedFamilyLaw : (Nat → Poly) → Set
+SelectedFamilyLaw tails = ∀ n x →
+  pow x (suc n) ⊕ negR 1ℚ ≡
+    selectedEval tails (selected (suc n) n) x ⊗ eval x (1ℚ ∷ tails n)
+
+fromSelectedFamily : ∀ tails → SelectedFamilyLaw tails → NativeFactorizationFamily
+fromSelectedFamily tails h = record
+  { tails = tails
+  ; factorization = λ n x →
+    trans (xnEval n x) (trans (h n x)
+      (cong (_⊗ eval x (1ℚ ∷ tails n)) (sym (factorSelected tails (suc n) n x))))
+  }
