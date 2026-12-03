@@ -24,8 +24,10 @@ module DASHI.Physics.YangMills.YMClaySUNVariablePhysicalCutoffFamilyExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Relation.Binary.PropositionalEquality using (cong; trans)
+open import Data.Product.Base using (_×_; _,_)
 open import Agda.Builtin.Nat using (Nat; suc; _*_)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; _<ℝ_)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; 1ℝ; _<ℝ_; _≤ℝ_; _*ℝ_; _/ℝ_; absℝ; ≤ℝ-antisym; ≤ℝ-refl; ≤ℝ-trans; divℝ-nonnegative; divℝ-nonpositive)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
@@ -40,6 +42,7 @@ import DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact as Ord
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
 import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as Exp
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
+import DASHI.Physics.YangMills.YangMillsPhysicalFiniteMeasureCylinderAlgebraExact as Finite
 
 module GroupFamily
     {Carrier : Set}
@@ -153,3 +156,96 @@ module _
     (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
     exponential beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
     divide public
+
+
+------------------------------------------------------------------------
+-- Actual compact-simple source with ordinary positive-denominator division.
+-- These all-cutoff bounds are for the original UNRENORMALIZED bounded
+-- Wilson marks. They do not bound cutoff-dependent renormalization factors,
+-- interacting orientation defects or separated connected correlations.
+------------------------------------------------------------------------
+module ActualGroupBoundedMoments
+    {Carrier Lie : Set}
+    (actual : Core.CompactSimpleLieGroup Carrier Lie)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction (Core.group actual) value)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Product.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar (Core.group actual) oneLink)
+    (ordered : Ordered.OneLinkOrderedHaarAlgebra oneLink)
+    (strict : Ordered.OneLinkStrictlyPositiveIntegration oneLink)
+    (strictToWeak : ∀ {v} → 0ℝ <ℝ v → 0ℝ ≤ℝ v)
+  where
+
+  private
+    module Source = GroupFamily (Core.group actual) value classValue
+      exponential beta oneLink bilateral _/ℝ_
+
+  actualFiniteIntegration :
+    ∀ n → Finite.PhysicalFiniteMeasureIntegrationLaws
+      (Source.physicalFiniteCutoffMeasure n)
+  actualFiniteIntegration n =
+    VariableHaar.GroupProduct.periodicProductIntegrationLaws
+      (Core.group actual) value classValue exponential n (beta n)
+      oneLink (Codec.decodeOriginalBonds (suc n)) _/ℝ_
+      ordered strictToWeak
+
+  actualUnitMomentUniform :
+    (mark : (n : Nat) → Source.linksAt n → ℝ) →
+    (∀ n links → 0ℝ ≤ℝ mark n links) →
+    (∀ n links → mark n links ≤ℝ 1ℝ) →
+    ∀ n →
+      (0ℝ ≤ℝ Physical.normalizedExpectation (Source.physicalFiniteCutoffMeasure n) (mark n))
+      × (Physical.normalizedExpectation (Source.physicalFiniteCutoffMeasure n) (mark n) ≤ℝ 1ℝ)
+  actualUnitMomentUniform mark nonnegative upper n =
+    Finite.normalizedUnitMomentBounds (actualFiniteIntegration n)
+      (Source.physicalFinitePartitionPositive strict n) (mark n)
+      (nonnegative n) (upper n)
+
+  actualAbsolutePairMomentUniform :
+    (left right : (n : Nat) → Source.linksAt n → ℝ) →
+    (∀ n links → absℝ (left n links) ≤ℝ 1ℝ) →
+    (∀ n links → absℝ (right n links) ≤ℝ 1ℝ) →
+    ∀ n →
+    Physical.normalizedExpectation (Source.physicalFiniteCutoffMeasure n)
+      (λ links → absℝ (left n links *ℝ right n links)) ≤ℝ 1ℝ
+  actualAbsolutePairMomentUniform left right leftBound rightBound n =
+    Finite.normalizedUnitAbsolutePairMoment (actualFiniteIntegration n)
+      (Source.physicalFinitePartitionPositive strict n)
+      (left n) (right n) (leftBound n) (rightBound n)
+
+  -- UI for the unit-bounded pair: every admitted absolute tail function
+  -- that vanishes on |FG|<=K has zero expectation for K>=1, for ALL n.
+  -- This is an actual uniform vanishing-tail bound, not a Set placeholder.
+  -- The selected test domain must admit the chosen truncation. It may not
+  -- silently stand for all measurable/unbounded functions.
+  actualBoundedPairTailZero :
+    (left right tail : (n : Nat) → Source.linksAt n → ℝ)
+    (threshold : ℝ) →
+    1ℝ ≤ℝ threshold →
+    (∀ n links → absℝ (left n links) ≤ℝ 1ℝ) →
+    (∀ n links → absℝ (right n links) ≤ℝ 1ℝ) →
+    (∀ n links → absℝ (left n links *ℝ right n links) ≤ℝ threshold →
+      tail n links ≡ 0ℝ) →
+    ∀ n →
+    Physical.normalizedExpectation (Source.physicalFiniteCutoffMeasure n) (tail n)
+      ≡ 0ℝ
+  actualBoundedPairTailZero left right tail threshold large leftBound rightBound
+      vanishes n =
+    let
+      measure = Source.physicalFiniteCutoffMeasure n
+      partition = Physical.partitionFunction measure
+      positive = Source.physicalFinitePartitionPositive strict n
+      laws = actualFiniteIntegration n
+      massZero = trans
+        (Finite.numeratorCongruent laws (tail n) Finite.zeroObservable
+          (λ links → vanishes n links
+            (≤ℝ-trans
+              (Finite.unitAbsoluteProductBound (left n links) (right n links)
+                (leftBound n links) (rightBound n links)) large)))
+        (Finite.numeratorZero laws)
+      dividedZero = ≤ℝ-antisym
+        (divℝ-nonpositive ≤ℝ-refl positive)
+        (divℝ-nonnegative ≤ℝ-refl positive)
+    in trans (cong (λ mass → mass /ℝ partition) massZero) dividedZero
