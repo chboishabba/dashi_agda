@@ -561,3 +561,8 @@ reconstruction should pass the following checks:
 - if it states Theorem 5.1, it includes the false full-promotion flags or an
   equivalent non-promotion paragraph nearby.
 
+
+
+### Same-action physical category frontier (3 December 2026)
+
+[Original functoriality facade](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/DHRSectorFunctoriality.agda) explicitly records sector composition and inclusion transport as target shapes, not an actual DHR functor. The existing [faithful diagonal Z3 action](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Gravity/KKE6TrinificationDiagonalZThreeQuotientExact.agda) and selected residual global SM Z6 quotient are available as algebraic donors. Do not require another finite group or tensor-category prototype. Actual compatible local net, arbitrary localized transportable finite-statistics endomorphisms, intertwiners and category laws followed by classical DR and same-action identification remain. No inference from finite cyclic charge arithmetic to physical DHR.
