@@ -6,7 +6,7 @@ open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Integer using (ℤ; +_; -[1+_]; _+_; _≤_; +≤+; -≤+)
-open import Data.Integer.Properties using (≤-refl; +-mono-≤; +-assoc; +-comm; +-identityʳ)
+open import Data.Integer.Properties using (≤-refl; +-mono-≤; +-assoc; +-comm; +-identityˡ; +-identityʳ)
 import Data.Nat.Base as N
 open import Data.Product using (_×_; _,_)
 open import Relation.Binary.PropositionalEquality using (cong₂; trans; sym)
@@ -100,7 +100,8 @@ append (x ∷ xs) ys = x ∷ append xs ys
 appendScore : (xs ys : List Pair) →
   C.scoreStream (append xs ys) ≡ C._⊕_ (C.scoreStream xs) (C.scoreStream ys)
 appendScore [] ys with C.scoreStream ys
-... | C.score m d s = refl
+... | C.score m d s
+  rewrite +-identityˡ m | +-identityˡ d | +-identityˡ s = refl
 appendScore ((x , y) ∷ xs) ys
   rewrite appendScore xs ys
   = sym (assocScore (C.local x y) (C.scoreStream xs) (C.scoreStream ys))
