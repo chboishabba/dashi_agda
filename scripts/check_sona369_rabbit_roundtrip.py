@@ -100,6 +100,10 @@ def campaign():
   for p,k in zip(sites,ts):
    if k!='cross':lines=edit(lines,p,k)
   a=access(lines);c=strand_count(lines);hist[c]+=1
+  good=('vertical','horizontal','vertical','horizontal')
+  bad=('horizontal','vertical','horizontal','vertical')
+  assert a==tuple(int(ts[i]==good[i]) for i in (0,2,3,1))
+  assert c==1+sum(x==y for x,y in zip(ts,bad))
   for scale in (3,6):
    assert raster(lines,scale)==a,(ts,a,scale,raster(lines,scale))
    trials+=1
@@ -107,6 +111,7 @@ def campaign():
  assert trials==162 and winners==[('vertical','cross','cross','cross')]
  assert hist=={1:16,2:32,3:24,4:8,5:1}
  print('81 configurations; raster cross-checks',trials,'PASS')
+ print('factorized access and strand count: 81/81 PASS')
  print('strand count histogram',sorted(hist.items()))
  print('rabbit access + one strand winners',len(winners),winners)
  print('minimum edits',min(sum(t!='cross' for t in w) for w in winners))
