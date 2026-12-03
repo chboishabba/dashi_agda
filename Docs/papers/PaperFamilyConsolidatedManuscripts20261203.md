@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## Further primitive owner contraction (3 December)
+
+[Actual source-body audit](PaperFamilyPrimitiveOwnerContraction20261203.md) recovers native Bishop elementary cutset/real/Euler streams, UCT.6→7 compiler and W53 matched-count source; explicitly distinguishes Gate3 status flags from analytic proofs. Retain actual residual premises only. No fresh kernel or execution.
+
 ## Latest primitive proof recheck
 
 [Post-consolidation proof recheck](PaperFamilyPostConsolidationProofRecheck20261203.md): classical finite NS continuation and fixed-output integral, general-L marked Haar reparametrization and reciprocal RG budget, W52 finite-current fixed-background source, two-sector SVD, E36 original all-prime reciprocal terminal are existing producers. Actual universal/physical source attachments and kernel acceptance remain distinct.

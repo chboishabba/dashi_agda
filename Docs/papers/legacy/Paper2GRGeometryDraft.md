@@ -27,6 +27,12 @@ W51 supersedes the blanket W50 failure wording; see the revived manuscript's cur
 
 This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
 
+## Further primitive source-owner contraction — 3 December 2026
+
+Latest W53 source [matched-count monopole and scalar quadrupole solver](https://github.com/chboishabba/dashi_agda/blob/fbe7d1b15dc08a0490e08b906cd4096fe007e0d2/scripts/check_engineered_gravity_w53_monopole.py) (blob 4cc24325) imports the existing W51 and W52 solvers and implements the O(tau²) monopole metric/scalar response with a normalization parameter enforcing conserved particle count, plus a separate fixed-metric l=2 scalar inverse. It contains numerical boundary conditions, count-error and refinement checks and a scalar energy/work check; the commit title reports solve, but no numeric execution receipt was recovered in this audit. Treat as implemented source, not a fresh executed pass or full nonlinear stationary solution. The full coupled l=2 metric constraints/axisymmetric inverse, rigorous asymptotic closure, higher-order nonlinear continuation, full constrained stability and actual augmented collision lifetime remain. W52 finite-current and W51 sampled occupation controls retained.
+
+This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
+
 ## Technical derivations and historical source record
 
 Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper2GRGeometryDraft.md) (blob `e4ecc0d51a6836b35042f6a23841205ca5d8815a`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.

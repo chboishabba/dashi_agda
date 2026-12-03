@@ -26,6 +26,12 @@ Reopened [scale-graph algebra receipt](https://github.com/chboishabba/dashi_agda
 
 This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
 
+## Further primitive source-owner contraction — 3 December 2026
+
+Actual [Mosco constructed receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3MoscoRecoveryConstructedReceipt.agda) (a8e9f9ea) and [no-pollution constructed receipt](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3NoSpectralPollutionConstructedReceipt.agda) (cd0753a1) set constructed/proved flags and discharge equalities of those flags by refl. Their types do not quantify actual form/sequence/operator spectra. The former mixes historical labels for Mosco conditions, so use the definitions (weak liminf and strong recovery), not condition-number labels. The existing [dual-frame recovery surface](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/Gate3MoscoConstructiveSequenceReceipt.agda) canonical Scale and H are both unit types, not the noncollapsed physical carrier. The actual PAWOTG concrete condition owner (a566c560) distinguishes the conditional normalized Gershgorin row-sum estimate and selected p=2 evidence from uniform p≥3 proof. Reuse the recorded construction plan and conditional consumers, but do not promote their flags into physical Mosco/strong resolvent/no-pollution results. Actual uniform frame/PAWOTG, physical density/recovery and spectral compactness or stronger convergence appropriate to the target remain; strong resolvent convergence alone does not exclude spectral pollution.
+
+This source-body recheck supersedes earlier conflicting absence language; native acceptance is not inferred from the source definitions.
+
 ## Technical derivations and historical source record
 
 Full [pinned source manuscript](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/Docs/papers/legacy/Paper0SubmissionDraft.md) (blob `bf46d8902ec10ace89f44c8847da8816998343e9`) retained below. Earlier abstracts and status/priority statements are historical where superseded above. Branch-specific source links pinned. No fresh local execution, kernel acceptance or physical promotion asserted.
