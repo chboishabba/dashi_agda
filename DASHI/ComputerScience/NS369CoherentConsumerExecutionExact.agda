@@ -7,6 +7,7 @@ module DASHI.ComputerScience.NS369CoherentConsumerExecutionExact where
 open import DASHI.Core.Prelude using (List; []; _∷_; _×_; _,_; proj₁; proj₂; _≡_; refl; cong; sym; trans)
 open import Data.List.Base using (length)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_)
+import Data.Rational.Properties as RP
 open import Data.Rational.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; con; _:+_; _:*_; _:=_)
 import DASHI.Physics.QuantumSensors.NVComplexC3NSBornExact as V
@@ -47,6 +48,66 @@ opticalPairReadout t = momentReadout (momentFold (V.pairWork t))
 opticalPairReadoutExact : ∀ t → opticalPairReadout t ≡
   NS.pairDifferenceWorkSum proj₁ proj₂ (V.pairWork t)
 opticalPairReadoutExact t = pairReadoutExact (V.pairWork t)
+
+
+-- Tail-recursive paid evaluator. The reference fold above is kept
+-- for its direct equality to the original NS three sums and count.
+-- The accumulator carries four rationals; encoded bit size is separate.
+mergeMoments : Moments → Moments → Moments
+mergeMoments (moments n a b c) (moments m d e f) =
+  moments (n + m) (a + d) (b + e) (c + f)
+
+singleMoment : ℚ × ℚ → Moments
+singleMoment (r , w) = moments 1ℚ r w (r * w)
+
+emptyMoments : Moments
+emptyMoments = moments 0ℚ 0ℚ 0ℚ 0ℚ
+
+mergeAssoc : ∀ a b c →
+  mergeMoments (mergeMoments a b) c ≡ mergeMoments a (mergeMoments b c)
+mergeAssoc (moments a b c d) (moments e f g h) (moments i j k l)
+  rewrite RP.+-assoc a e i | RP.+-assoc b f j |
+          RP.+-assoc c g k | RP.+-assoc d h l = refl
+
+mergeRightZero : ∀ a → mergeMoments a emptyMoments ≡ a
+mergeRightZero (moments a b c d)
+  rewrite RP.+-identityʳ a | RP.+-identityʳ b |
+          RP.+-identityʳ c | RP.+-identityʳ d = refl
+
+mergeLeftZero : ∀ a → mergeMoments emptyMoments a ≡ a
+mergeLeftZero (moments a b c d)
+  rewrite RP.+-identityˡ a | RP.+-identityˡ b |
+          RP.+-identityˡ c | RP.+-identityˡ d = refl
+
+foldCons : ∀ x xs →
+  momentFold (x ∷ xs) ≡ mergeMoments (singleMoment x) (momentFold xs)
+foldCons (r , w) xs with momentFold xs
+... | moments n a b c = refl
+
+foldAcc : Moments → List (ℚ × ℚ) → Moments
+foldAcc a [] = a
+foldAcc a (x ∷ xs) = foldAcc (mergeMoments a (singleMoment x)) xs
+
+foldAccExact : ∀ a xs → foldAcc a xs ≡ mergeMoments a (momentFold xs)
+foldAccExact a [] = sym (mergeRightZero a)
+foldAccExact a (x ∷ xs) = trans (foldAccExact (mergeMoments a (singleMoment x)) xs)
+  (trans (mergeAssoc a (singleMoment x) (momentFold xs))
+    (cong (mergeMoments a) (sym (foldCons x xs))))
+
+foldFast : List (ℚ × ℚ) → Moments
+foldFast = foldAcc emptyMoments
+
+fastExact : ∀ xs → foldFast xs ≡ momentFold xs
+fastExact xs = trans (foldAccExact emptyMoments xs) (mergeLeftZero (momentFold xs))
+
+pairFastExact : ∀ xs →
+  momentReadout (foldFast xs) ≡ NS.pairDifferenceWorkSum proj₁ proj₂ xs
+pairFastExact xs = trans (cong momentReadout (fastExact xs)) (pairReadoutExact xs)
+
+opticalFastExact : ∀ t →
+  momentReadout (foldFast (V.pairWork t)) ≡
+  NS.pairDifferenceWorkSum proj₁ proj₂ (V.pairWork t)
+opticalFastExact t = pairFastExact (V.pairWork t)
 
 open V using (ComplexQ; complex; OpticalTriple; triple; rotate; _⊕_; modulusSquared)
 
