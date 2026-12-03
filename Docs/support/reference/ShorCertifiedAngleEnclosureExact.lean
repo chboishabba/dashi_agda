@@ -1,0 +1,178 @@
+import ShorRationalEnclosureAlgebraExact
+import Mathlib.Analysis.Real.Pi.Leibniz
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Complex.Exponential
+
+/-! Generic certified numerical enclosure of exp(i*t) for real angles.
+Use a deliberately simple Leibniz baseline for pi; not an efficiency
+claim. All finite centers and error radii are rational computations.
+The convergence and error theorems are mathematical Lean proof bodies.
+-/
+namespace DASHI.ShorCertifiedAngleEnclosureExact
+open DASHI.ShorRationalEnclosureAlgebraExact
+open scoped BigOperators
+open Finset Filter
+
+def piLower (k : ℕ) : ℚ :=
+  4 * ∑ j ∈ range (2*k), (-1 : ℚ)^j / (2*j+1 : ℕ)
+
+def piError (k : ℕ) : ℚ := 4 / (4*k+1 : ℕ)
+def piBall (k : ℕ) : Ball := ⟨piLower k,piError k⟩
+
+theorem piBall_sound (k : ℕ) : Contains (piBall k) Real.pi := by
+  let f : ℕ → ℝ := fun j => 1 / (2*j+1 : ℕ)
+  have hmono : Antitone f := by
+    intro a b hab
+    unfold f
+    apply one_div_le_one_div_of_le
+    · positivity
+    · exact_mod_cast (show 2*a+1 ≤ 2*b+1 by omega)
+  have hlim : Tendsto (fun n => ∑ j ∈ range n, (-1 : ℝ)^j * f j)
+      atTop (nhds (Real.pi/4)) := by
+    simpa only [f, mul_one_div, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+      using Real.tendsto_sum_pi_div_four
+  have hlo := hmono.alternating_series_le_tendsto hlim k
+  have hhi := hmono.tendsto_le_alternating_series hlim k
+  rw [sum_range_succ] at hhi
+  have he : (-1 : ℝ)^(2*k) = 1 := by simp
+  rw [he,one_mul] at hhi
+  unfold Contains piBall piLower piError
+  push_cast
+  simp only [f, mul_one_div, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one] at hlo hhi
+  have hterm : (2 * (2 * (k : ℝ)) + 1) = 4 * (k : ℝ) + 1 := by ring
+  rw [hterm] at hhi
+  apply abs_le.mpr
+  constructor <;> linarith [hlo,hhi,show 0 ≤ (4 : ℝ)/(4*(k : ℝ)+1) by positivity]
+
+-- Gaussian rational pairs for finite Taylor polynomials.
+abbrev GQ := ℚ × ℚ
+
+def gmul (a b : GQ) : GQ :=
+  (a.1*b.1-a.2*b.2,a.1*b.2+a.2*b.1)
+
+def gpow (a : GQ) : ℕ → GQ
+  | 0 => (1,0)
+  | n+1 => gmul (gpow a n) a
+
+def gval (a : GQ) : ℂ := ⟨(a.1 : ℝ),(a.2 : ℝ)⟩
+
+theorem gval_mul (a b : GQ) : gval (gmul a b) = gval a * gval b := by
+  apply Complex.ext <;> simp [gval,gmul,Complex.mul_re,Complex.mul_im]
+
+theorem gval_pow (a : GQ) (n : ℕ) : gval (gpow a n) = gval a ^ n := by
+  induction n with
+  | zero => apply Complex.ext <;> norm_num [gpow,gval]
+  | succ n ih => simp [gpow,gval_mul,ih,pow_succ]
+
+def taylor (t : ℚ) (m : ℕ) : GQ :=
+  (∑ j ∈ range m, (gpow (0,t) j).1 / j.factorial,
+   ∑ j ∈ range m, (gpow (0,t) j).2 / j.factorial)
+
+theorem taylor_eval (t : ℚ) (m : ℕ) :
+    gval (taylor t m) = ∑ j ∈ range m, ((t : ℂ)*Complex.I)^j / j.factorial := by
+  have he : gval (0,t) = (t : ℂ)*Complex.I := by
+    apply Complex.ext <;> simp [gval,Complex.mul_re,Complex.mul_im]
+  have hterm (j : ℕ) :
+      gval ((gpow (0,t) j).1 / j.factorial,
+        (gpow (0,t) j).2 / j.factorial) =
+      ((t : ℂ)*Complex.I)^j / j.factorial := by
+    rw [← he, ← gval_pow]
+    apply Complex.ext <;> simp [gval,Complex.div_re,Complex.div_im,Complex.normSq_natCast] <;>
+      field_simp <;> ring
+  apply Complex.ext
+  · simp only [gval,taylor, Rat.cast_sum,Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    exact congrArg Complex.re (hterm j)
+  · simp only [gval,taylor,Rat.cast_sum,Complex.im_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    exact congrArg Complex.im (hterm j)
+
+def tailError (t : ℚ) (m : ℕ) : ℚ := 2 * |t|^m / m.factorial
+
+def angleRect (a : Ball) (m : ℕ) : Rect :=
+  let c := taylor a.center m
+  let e := a.radius + tailError a.center m
+  ⟨⟨c.1,e⟩,⟨c.2,e⟩⟩
+
+-- The Taylor tail guard is a decidable rational inequality. The
+-- Lipschitz angle term is charged independently of truncation.
+theorem angleRect_sound (a : Ball) (m : ℕ) (t : ℝ)
+    (ha : Contains a t) (guard : |a.center| / (m+1 : ℕ) ≤ 1/2) :
+    (angleRect a m).sound (Complex.exp ((t : ℂ)*Complex.I)) := by
+  have hnorm : ‖(a.center : ℂ)*Complex.I‖ = |(a.center : ℝ)| := by
+    simp [norm_mul,Complex.norm_ratCast]
+  have hg : ‖(a.center : ℂ)*Complex.I‖ / (m.succ : ℝ) ≤ 1/2 := by
+    rw [hnorm]
+    exact_mod_cast guard
+  have he := Complex.exp_bound' hg
+  rw [← taylor_eval, hnorm] at he
+  have ht : ‖Complex.exp ((a.center : ℂ)*Complex.I) -
+      gval (taylor a.center m)‖ ≤ (tailError a.center m : ℝ) := by
+    unfold tailError
+    push_cast
+    convert he using 1 <;> ring
+  have hre := (Complex.abs_re_le_norm _).trans ht
+  have him := (Complex.abs_im_le_norm _).trans ht
+  simp only [Complex.sub_re,Complex.sub_im,gval] at hre him
+  have hcos := Real.abs_cos_sub_cos_le t (a.center : ℝ)
+  have hsin := Real.abs_sin_sub_sin_le t (a.center : ℝ)
+  unfold Rect.sound angleRect Contains
+  push_cast
+  rw [Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im]
+  have hcr : |Real.cos (a.center : ℝ) - ((taylor a.center m).1 : ℝ)| ≤
+      (tailError a.center m : ℝ) := by
+    simpa only [← Complex.ofReal_ratCast,Complex.exp_ofReal_mul_I_re] using hre
+  have hci : |Real.sin (a.center : ℝ) - ((taylor a.center m).2 : ℝ)| ≤
+      (tailError a.center m : ℝ) := by
+    simpa only [← Complex.ofReal_ratCast,Complex.exp_ofReal_mul_I_im] using him
+  constructor
+  · calc
+      |Real.cos t - ((taylor a.center m).1 : ℝ)| ≤
+          |Real.cos t - Real.cos (a.center : ℝ)| +
+          |Real.cos (a.center : ℝ) - ((taylor a.center m).1 : ℝ)| := by
+        convert abs_add_le (Real.cos t - Real.cos (a.center : ℝ))
+          (Real.cos (a.center : ℝ) - ((taylor a.center m).1 : ℝ)) using 1 <;> ring
+      _ ≤ (a.radius : ℝ)+(tailError a.center m : ℝ) :=
+        add_le_add (hcos.trans ha) hcr
+  · calc
+      |Real.sin t - ((taylor a.center m).2 : ℝ)| ≤
+          |Real.sin t - Real.sin (a.center : ℝ)| +
+          |Real.sin (a.center : ℝ) - ((taylor a.center m).2 : ℝ)| := by
+        convert abs_add_le (Real.sin t - Real.sin (a.center : ℝ))
+          (Real.sin (a.center : ℝ) - ((taylor a.center m).2 : ℝ)) using 1 <;> ring
+      _ ≤ (a.radius : ℝ)+(tailError a.center m : ℝ) :=
+        add_le_add (hsin.trans ha) hci
+
+-- Public n-th root of unity, positive orientation. Rational input
+-- guard/refusal is explicit, rather than a claimed arbitrary precision
+-- oracle. This is a numerical baseline, not a gate synthesis.
+def rootAngle (n k : ℕ) : Ball := times (point (2/(n : ℚ))) (piBall k)
+
+theorem rootAngle_sound (n k : ℕ) :
+    Contains (rootAngle n k) (2*Real.pi/(n : ℝ)) := by
+  have h := times_sound (point_sound (2/(n : ℚ))) (piBall_sound k)
+  convert h using 1
+  push_cast
+  ring
+
+def rootRect (n k m : ℕ) : Option Rect :=
+  if n = 0 ∨ ¬ |(rootAngle n k).center| / (m+1 : ℕ) ≤ 1/2 then none
+  else some (angleRect (rootAngle n k) m)
+
+theorem rootRect_sound (n k m : ℕ) (r : Rect) (h : rootRect n k m = some r) :
+    r.sound (Complex.exp (((2*Real.pi/(n : ℝ) : ℝ) : ℂ)*Complex.I)) := by
+  unfold rootRect at h
+  split_ifs at h with hg
+  · contradiction
+  · have hguard : |(rootAngle n k).center| / (m+1 : ℕ) ≤ 1/2 := by
+      push_neg at hg
+      exact hg.2
+    cases h
+    exact angleRect_sound _ _ _ (rootAngle_sound n k) hguard
+
+#print axioms piBall_sound
+#print axioms angleRect_sound
+#print axioms rootRect_sound
+end DASHI.ShorCertifiedAngleEnclosureExact
