@@ -29,7 +29,8 @@ theorem horizon_split (u : A → B → ℚ) (v : A → E → ℚ)
   rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro a _
-  rw [sub_eq_add_neg,add_pow,Finset.sum_mul]
+  rw [show (3-(l x : ℚ)-(r y : ℚ)) = (3-(l x : ℚ)) + -(r y : ℚ) by ring,
+    add_pow,Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro j _
   ring
@@ -98,9 +99,7 @@ theorem actual_spectral_cut {A : Type*} [Fintype A] (k r t : ℕ)
         (fun a j => tailProduct r (fun h => axisTransform (v a h)) j)
         (shell k) (shell r) t x y := by
   rw [Matrix.diagonal_mul,joint_factor_transform]
-  simp only [spectralCut,jointEig,shell_eig]
-  congr 1
-  ring
+  simp only [spectralCut,jointEig,shell_eig,sub_sub]
 
 #print axioms horizon_split
 #print axioms path_left_split
