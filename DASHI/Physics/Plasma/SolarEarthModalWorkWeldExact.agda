@@ -322,3 +322,31 @@ sourceCompletionAllCoordinates ((c , y) ∷ xs) =
       (sourceCompletionAllCoordinates xs))
     (sourceRegroup (c * c) ((c - (y + y)) * (c - (y + y)))
       (sourceCap4 xs) (sourceGap4 xs))
+
+
+-- Weighted trace/transpose work for any finite real coordinate row.
+-- The sampled trace and its lift use the same entries and quadrature weight.
+-- Complex Hermitian lifting and integration limits are separate obligations.
+traceDot : List (ℚ × ℚ) → ℚ
+traceDot [] = 0ℚ
+traceDot ((a , x) ∷ xs) = a * x + traceDot xs
+
+traceLiftWork : ℚ → ℚ → List (ℚ × ℚ) → ℚ
+traceLiftWork w h [] = 0ℚ
+traceLiftWork w h ((a , x) ∷ xs) =
+  x * (w * h * a) + traceLiftWork w h xs
+
+traceWorkZero : (w h : ℚ) → w * h * 0ℚ ≡ 0ℚ
+traceWorkZero w h = R.solve-∀ w h
+
+traceWorkStep : (w h a x t : ℚ) →
+  w * h * (a * x + t) ≡ x * (w * h * a) + w * h * t
+traceWorkStep w h a x t = R.solve-∀ w h a x t
+
+traceAdjointAllCoordinates : (w h : ℚ) (xs : List (ℚ × ℚ)) →
+  w * h * traceDot xs ≡ traceLiftWork w h xs
+traceAdjointAllCoordinates w h [] = traceWorkZero w h
+traceAdjointAllCoordinates w h ((a , x) ∷ xs) =
+  trans (traceWorkStep w h a x (traceDot xs))
+    (cong (λ v → x * (w * h * a) + v)
+      (traceAdjointAllCoordinates w h xs))
