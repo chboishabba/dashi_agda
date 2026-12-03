@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## Latest primitive proof recheck
+
+[Post-consolidation proof recheck](PaperFamilyPostConsolidationProofRecheck20261203.md): classical finite NS continuation and fixed-output integral, general-L marked Haar reparametrization and reciprocal RG budget, W52 finite-current fixed-background source, two-sector SVD, E36 original all-prime reciprocal terminal are existing producers. Actual universal/physical source attachments and kernel acceptance remain distinct.
+
 PR #1567 now consolidates the complete owner manuscripts, not just status overlays. Revised abstracts, scientific contribution, theorem premises, existing source owners and current frontiers lead each document. Full source technical bodies are retained, with earlier abstract/status/priority statements identified as historical where superseded. Relative proof-source links are pinned to the originating revision rather than requiring divergent proof merges. No proof flags or native proof branches modified.
 
 | Paper | Current manuscript | Originating manuscript head |

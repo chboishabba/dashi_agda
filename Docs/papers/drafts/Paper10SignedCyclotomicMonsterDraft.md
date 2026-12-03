@@ -28,6 +28,12 @@ Actual [Monster3BSteelOrdinary12Exact90SourceAlignmentMaxCut20261124.md](https:/
 
 **Route correction:** the earlier Steel-matrix-specific gate below applies to the coordinate route, not the direct original-field mathematical theorem. The literal A–C attachments above control.
 
+## Current proof-frontier recheck — 3 December 2026 (post-consolidation)
+
+Rechecked #1545 and Lean #47 pinned source heads unchanged since consolidation. Direct original-field A–C character/Hom route remains available; optional Steel matrix acquisition and coordinate realization are not universal mathematical prerequisites. Actual source custody/marked actions and cover/phase equality plus native acceptance still not established by the inspected source. No new claim.
+
+This later source-specific correction controls conflicting earlier status text; source-written or reported prior execution is not fresh kernel acceptance.
+
 ## Technical derivations and historical source record
 
 Full expanded [owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) (blob `77238a33bb389529e95b35ec2804ea9ea0b21cbb`) retained below. Earlier abstracts and status/priority statements are historical wherever superseded by the current mathematical results. Branch-relative source links are pinned; no proof branch merge, fresh local execution, kernel acceptance or promotion is implied.

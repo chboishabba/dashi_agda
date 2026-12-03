@@ -1,5 +1,9 @@
 # DASHI Publication Roadmap
 
+## Latest primitive proof recheck
+
+[Post-consolidation proof recheck](PaperFamilyPostConsolidationProofRecheck20261203.md): classical finite NS continuation and fixed-output integral, general-L marked Haar reparametrization and reciprocal RG budget, W52 finite-current fixed-background source, two-sector SVD, E36 original all-prime reciprocal terminal are existing producers. Actual universal/physical source attachments and kernel acceptance remain distinct.
+
 ## Current consolidated manuscripts — 3 December 2026
 
 [Consolidated manuscript register](PaperFamilyConsolidatedManuscripts20261203.md) controls the current publication text. Full revised live Papers 1/3/8 and independent Papers 2/9/10 are now present in this branch, alongside corrected support Papers 0/4–7. Earlier audits remain historical. W51 sampled tower admission supersedes blanket W50 failure wording; Paper 10 direct original-field proof separates literal source attachment from optional matrix realization. No theorem promotion, CI, render or submission changes.
