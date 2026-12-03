@@ -20,6 +20,12 @@ import DASHI.Mathematics.Complexity.BooleanFormulaSATSelfReductionExact as SAT
 import DASHI.Mathematics.Complexity.PNotEqualsNPCookIndexedFormulaBridgeExact as Bridge
 import DASHI.Mathematics.Complexity.PNPDecisionDerivedGainFailureExact as Gain
 import DASHI.Mathematics.Complexity.PNotEqualsNPDirectSATLowerBoundExact as Direct
+import DASHI.Mathematics.Complexity.Karp21CookExecutableFiniteVerifierBidiExact as Verifier
+import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
+import DASHI.Mathematics.Complexity.PNotEqualsNPClayCoreExact as Clay
+open import Data.Product using (_,_; proj₁; proj₂)
+open import Data.Maybe.Base using (Maybe; just; nothing)
+open import Data.Sum.Base using (inj₁; inj₂)
 import DASHI.Mathematics.Complexity.PNotEqualsNPCookFormulaPrefixCodecExact as Prefix
 import DASHI.Mathematics.Complexity.PNotEqualsNPCookFormulaBinaryCodecExact as Binary
 import DASHI.Mathematics.Complexity.FiniteWordSizeExact as Word
@@ -164,3 +170,59 @@ occurrenceBound f rewrite K.canonicalCookFormulaWordSizeExact f =
 -- the same candidate. No invariance of its answer under renaming is
 -- assumed. Source evaluation is reopened to the ORIGINAL formula.
 -- Native runtime/bit-machine compilation remains a distinct receipt.
+
+------------------------------------------------------------------------
+-- Direct terminal C output path (2026-12-03).
+-- Reuse the actual deterministic candidate query path above, not the
+-- proof-dependent witness of recoverSatisfyingAssignment. Re-project the
+-- chosen original assignment to every ORIGINAL occurrence so repeated
+-- labels agree. No inhabitation proof is an input to this computation.
+-- Cook/Levin attribution and existing compact-owner provenance retained.
+------------------------------------------------------------------------
+
+candidateBits : ∀ {cost} → Gain.Candidate cost →
+  Cook.BooleanFormula → List Bool
+candidateBits c f =
+  K.projectBits (K.formulaVariables f) (candidateWitness c f)
+
+candidateOutput : ∀ {cost} → Gain.Candidate cost →
+  Cook.BooleanFormula → Maybe (List Bool)
+candidateOutput c f with Verifier.verifyCompactCookBits f (candidateBits c f)
+... | true = just (candidateBits c f)
+... | false = nothing
+
+-- A correct actual decision candidate forces the candidate's own
+-- query-guided assignment to verify, by the EXISTING miss-to-error
+-- proof. This theorem does not construct a polynomial decider.
+candidateBitsComplete : ∀ {cost}
+  (satP : PR.InP cost Clay.SATLanguage) (f : Cook.BooleanFormula) →
+  Cook.Satisfiable f →
+  Verifier.verifyCompactCookBits f
+    (candidateBits (Direct.inPToPolynomialSATDeciderCandidate satP) f) ≡ true
+candidateBitsComplete satP f sat with
+    Cook.evaluate f (candidateWitness
+      (Direct.inPToPolynomialSATDeciderCandidate satP) f) in result
+... | false = ⊥-elim
+  (Direct.failureContradictsCorrectSATDecision satP
+    (candidateMissGivesFailure
+      (Direct.inPToPolynomialSATDeciderCandidate satP) f sat result))
+... | true =
+  Verifier.verifyCompactCookBitsComplete f
+    (candidateBits (Direct.inPToPolynomialSATDeciderCandidate satP) f)
+    (proj₂ (K.cookSatisfiableToCompact f
+      (Cook.satisfyingAssignment
+        (candidateWitness (Direct.inPToPolynomialSATDeciderCandidate satP) f)
+        result)))
+
+candidateOutputComplete : ∀ {cost}
+  (satP : PR.InP cost Clay.SATLanguage) (f : Cook.BooleanFormula) →
+  Cook.Satisfiable f →
+  candidateOutput (Direct.inPToPolynomialSATDeciderCandidate satP) f ≡
+    just (candidateBits (Direct.inPToPolynomialSATDeciderCandidate satP) f)
+candidateOutputComplete satP f sat
+  rewrite candidateBitsComplete satP f sat = refl
+
+-- To inhabit concrete Terminal.C one must still compile this actual
+-- output function into a fixed SearchCode with an ordinary polynomial
+-- transition bound. No free oracle, supplied satisfying assignment,
+-- or mathematical factor map is counted as an ordinary program.
