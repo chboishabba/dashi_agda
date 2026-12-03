@@ -2,7 +2,7 @@
 Periodic comparison is asymptotic, not same-initial-state finite-event work.
 """
 import numpy as np
-from solar_earth_p0_material_path import replay, periodic
+from solar_earth_p0_material_path import replay, periodic, drag_floor
 
 
 def coupled_model(state_map, reference_admittance):
@@ -14,6 +14,20 @@ def coupled_model(state_map, reference_admittance):
         K=wave_port(C,Y)
         return assemble(i,e,L,K)
     return model
+
+
+def restored_ceiling(path,dt,incident,drag,other_cost):
+    """Scoped incident-energy ceiling for a restored prescribed path.
+    Drag may be supplied by natural field work; this is a NET bound, not
+    a lower bound on independent external controller expenditure.
+    """
+    path,dt,incident=map(lambda a:np.asarray(a,float),(path,dt,incident))
+    if path.ndim!=2 or len(path)<2 or dt.shape!=(len(path)-1,) or incident.ndim!=2 or len(incident)!=len(dt) or not all(np.isfinite(a).all() for a in (path,dt,incident)) or np.any(dt<=0) or not np.array_equal(path[0],path[-1]) or not np.isfinite(other_cost) or other_cost<0:
+        raise ValueError('restored scope')
+    floor=max(drag_floor(q-path[0],drag,dt.sum()) for q in path)
+    supply=float(dt@np.sum(incident**2,axis=1))
+    return dict(incident=supply,drag_floor=floor,net_upper=supply-floor-other_cost,
+                interval_certified=False,physical_admission=False)
 
 
 def catalogue(paths,dt,scenarios):
@@ -30,7 +44,7 @@ def catalogue(paths,dt,scenarios):
         path=np.asarray(path,float)
         if path.shape!=base.shape or not np.isfinite(path).all() or not np.array_equal(path[0],base[0]) or not np.array_equal(path[-1],base[0]):
             raise ValueError('common material start and return required')
-        outcomes=[]; unresolved=[]
+        outcomes=[]; unresolved=[]; finite=[]
         for j,s in enumerate(scenarios):
             costs=np.asarray(s['other_costs'],float)
             if costs.shape!=(len(paths),) or not np.isfinite(costs).all() or np.any(costs<0):
@@ -39,6 +53,8 @@ def catalogue(paths,dt,scenarios):
             # Also expose same-initial-state finite-event diagnostics, without
             # treating an unrestored finite trajectory as a net cycle.
             b=replay(s['initial_p'],base,*args); c=replay(s['initial_p'],path,*args)
+            ceiling=restored_ceiling(path,dt,s['incident'],s['drag'],costs[index])
+            finite.append(dict(scenario=j,baseline=b,candidate=c,restored_ceiling=ceiling))
             try:
                 bp=periodic(base,*args); cp=periodic(path,*args)
             except ValueError as exc:
@@ -47,9 +63,9 @@ def catalogue(paths,dt,scenarios):
             bn=bp['net_diagnostic']-costs[0]; cn=cp['net_diagnostic']-costs[index]
             outcomes.append(dict(scenario=j,absolute=cn,incremental=cn-bn,
                 baseline_periodic=bp,candidate_periodic=cp,
-                baseline_finite=b,candidate_finite=c))
+                baseline_finite=b,candidate_finite=c,restored_ceiling=ceiling))
         score=None if unresolved else min(min(z['absolute'],z['incremental']) for z in outcomes)
-        rows.append(dict(index=index,score=score,outcomes=outcomes,unresolved=unresolved))
+        rows.append(dict(index=index,score=score,outcomes=outcomes,unresolved=unresolved,finite=finite))
     known=[z for z in rows if z['score'] is not None]
     return dict(rows=rows,best_evaluated=max(known,key=lambda z:z['score'])['index'] if known else None,
                 catalogue_complete=all(z['score'] is not None for z in rows),
@@ -79,6 +95,9 @@ def selftest():
             for o in r['outcomes']:
                 assert o['candidate_periodic']['field_return_norm']<1e-10; checks+=1
                 assert abs(o['candidate_periodic']['residual'])<1e-10; checks+=1
+                assert o['absolute']<=o['restored_ceiling']['net_upper']+1e-10; checks+=1
+                cp=o['candidate_periodic']; cost=scenarios[o['scenario']]['other_costs'][r['index']]
+                assert np.isclose(o['absolute'],cp['natural']-cp['environment']-cp['parasitic']-cp['drag']-(cp['charged']-cp['controller'])-cost); checks+=1
     print(f'{checks}/{checks} conditional catalogue controls PASS')
 
 if __name__=='__main__': selftest()
