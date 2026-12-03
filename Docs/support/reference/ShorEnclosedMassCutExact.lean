@@ -102,4 +102,74 @@ theorem sqrtBall_sound (r : ℚ) (b : Bracket) (h : SqrtSound r b) :
 #print axioms same_list_eval
 #print axioms normalization_pair_collision
 #print axioms sqrtBall_sound
+
+section Table
+open DASHI.ShorCanonicalComplexCharacterExact
+open DASHI.ShorBornCumulativeWeldExact
+open scoped BigOperators
+variable {Target : Type*} [Fintype Target]
+
+def sumBall {I : Type*} (s : Finset I) (b : I → Ball) : Ball :=
+  ⟨∑ i ∈ s, (b i).center, ∑ i ∈ s, (b i).radius⟩
+
+theorem sumBall_sound {I : Type*} (s : Finset I) (b : I → Ball) (v : I → ℝ)
+    (h : ∀ i ∈ s, Contains (b i) (v i)) :
+    Contains (sumBall s b) (∑ i ∈ s, v i) := by
+  unfold Contains sumBall
+  push_cast
+  rw [← Finset.sum_sub_distrib]
+  exact (Finset.abs_sum_le_sum_abs _ _).trans
+    (Finset.sum_le_sum fun i hi => h i hi)
+
+def rowBall {N : ℕ+} (R : Matrix (ZMod N) Target Rect) (i : ZMod N) : Ball :=
+  sumBall Finset.univ (fun j => mass (R i j))
+
+theorem rowBall_sound {N : ℕ+} (R : Matrix (ZMod N) Target Rect)
+    (T : Matrix (ZMod N) Target ℂ)
+    (h : ∀ i j, (R i j).sound (T i j)) (i : ZMod N) :
+    Contains (rowBall R i) (rowMass T i) := by
+  exact sumBall_sound Finset.univ _ _ (fun j _ => mass_sound (h i j))
+
+def rowBalls {N : ℕ+} (R : Matrix (ZMod N) Target Rect) : List Ball :=
+  List.ofFn (fun i : Fin (N : ℕ) => rowBall R (ZMod.finEquiv N i))
+
+theorem rawBounds_from_table {N : ℕ+} (R : Matrix (ZMod N) Target Rect)
+    (T : Matrix (ZMod N) Target ℂ) (h : ∀ i j, (R i j).sound (T i j))
+    (pos : 0 < ((buildBounds (rowBalls R)).totalLower : ℝ)) :
+    RawCertified (rawWeights T) (totalMass T) (buildBounds (rowBalls R)) := by
+  let rows : List (Ball × ℝ) := List.ofFn
+    (fun i : Fin (N : ℕ) => (rowBall R (ZMod.finEquiv N i), rowMass T (ZMod.finEquiv N i)))
+  have hf : rows.map Prod.fst = rowBalls R := by
+    simp [rows,rowBalls,List.map_ofFn,Function.comp_def]
+  have hs : rows.map Prod.snd = rawWeights T := by
+    simp [rows,rawWeights,List.map_ofFn,Function.comp_def]
+  have hall : ∀ r ∈ rows, Contains r.1 r.2 := by
+    intro r hr
+    change r ∈ List.ofFn (fun i : Fin (N : ℕ) =>
+      (rowBall R (ZMod.finEquiv N i), rowMass T (ZMod.finEquiv N i))) at hr
+    rw [List.mem_ofFn'] at hr
+    obtain ⟨i,rfl⟩ := hr
+    exact rowBall_sound R T h _
+  have hp : 0 < ((buildBounds (rows.map Prod.fst)).totalLower : ℝ) := by
+    rw [hf]
+    exact pos
+  have hc := buildBounds_sound rows hall hp
+  rw [hf,hs,rawWeights_total] at hc
+  exact hc
+
+theorem certified_from_table {N : ℕ+} (R : Matrix (ZMod N) Target Rect)
+    (T : Matrix (ZMod N) Target ℂ) (h : ∀ i j, (R i j).sound (T i j))
+    (pos : 0 < ((buildBounds (rowBalls R)).totalLower : ℝ))
+    (eps : ℝ) (he : 0 ≤ eps)
+    (width : ∀ i ≤ (rawWeights T).length,
+      ((normalized (buildBounds (rowBalls R))).upper i : ℝ) -
+      ((normalized (buildBounds (rowBalls R))).lower i : ℝ) ≤ eps) :
+    Certified (weights T) (normalized (buildBounds (rowBalls R))) eps :=
+  born_certified T _ (rawBounds_from_table R T h pos) eps he width
+
+end Table
+
+#print axioms rawBounds_from_table
+#print axioms certified_from_table
+
 end DASHI.ShorEnclosedMassCutExact
