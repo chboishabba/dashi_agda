@@ -38,6 +38,10 @@ class ActiveOnline(OnlineShell):
         self.indices=list((a,b) for a in range(len(fs)) for b in range(a,len(fs)))
         super().__init__(factors,0)
         self.channel_memo={}
+    @classmethod
+    def from_dynamic(cls, state):
+        """Use the actual dynamic state export, then the SAME observer."""
+        return cls(*state.observer_inputs())
     def channel_response(self,pair,level,s,q,site):
         key=(pair,level,s,q,site)
         if key in self.channel_memo:return self.channel_memo[key]
