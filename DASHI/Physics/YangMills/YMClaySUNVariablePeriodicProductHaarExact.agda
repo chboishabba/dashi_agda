@@ -22,8 +22,8 @@ module DASHI.Physics.YangMills.YMClaySUNVariablePeriodicProductHaarExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; suc)
-open import Data.Vec.Base using (Vec)
-open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
+open import Data.Vec.Base using (Vec; []; _∷_)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym; subst)
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; -ℝ_; _≤ℝ_; _<ℝ_; _/ℝ_; mulOneʳ; mulNonnegative; divℝ-nonnegative; strictToNonnegative;
    divℝ-le-one; divℝ-one-le; divℝ-nonpositive; ≤ℝ-refl; ≤ℝ-antisym; mulZeroʳ; mulZeroˡ; *-distribˡ-+; *-assoc; *-comm; mulMonotoneNonnegative; _-ℝ_)
@@ -33,6 +33,10 @@ import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
 import DASHI.Physics.YangMills.YMClayE1VariableCutoffCylinderLimitExact as E1
 import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
+import DASHI.Physics.YangMills.YMClayNativeFiniteGaugeVectorNaturalitySafeExact as Safe
+import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
+import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
+import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicBondPointwiseExact as Pointwise
 import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
@@ -312,6 +316,62 @@ module AdmittedGroupWilson
             (upper (Codec.decodeOriginalBonds (suc n) v)))))
       (partitionPositive strict denominator)
 
+
+
+
+  -- The admitted gauge law uses precisely the safe original bond-vector
+  -- codec. The group association convention is the only transport.
+  originalTarget : Torus.PositiveBond (suc n) → Torus.periodicTorus4Definition (suc n)
+  originalTarget (Torus.pair site axis) = Bond.positiveStep site axis
+
+  admittedVectorMatchesSafe :
+    ∀ {k} (l r v : Vec Carrier k) →
+    H.translateVector l r v ≡ Safe.vectorGauge (suc n) groupHere originalTarget l r v
+  admittedVectorMatchesSafe [] [] [] = refl
+  admittedVectorMatchesSafe (l ∷ ls) (r ∷ rs) (x ∷ xs) =
+    cong₂ _∷_ (Core.multiplyAssociative groupHere l x r)
+      (admittedVectorMatchesSafe ls rs xs)
+
+  admittedGaugeDecodeAt :
+    ∀ gamma v bond →
+    Variable.periodicGroupGaugeTransform groupHere n
+      (Codec.decodeOriginalBonds (suc n) v) gamma bond
+    ≡ Codec.decodeOriginalBonds (suc n)
+        (H.translateVector (Safe.leftVector (suc n) groupHere originalTarget gamma) (Safe.rightVector (suc n) groupHere originalTarget gamma) v) bond
+  admittedGaugeDecodeAt gamma v bond =
+    trans (Safe.originalGaugeDecodedAt (suc n) groupHere originalTarget gamma v bond)
+      (cong (λ vec → Codec.decodeOriginalBonds (suc n) vec bond)
+        (sym (admittedVectorMatchesSafe (Safe.leftVector (suc n) groupHere originalTarget gamma) (Safe.rightVector (suc n) groupHere originalTarget gamma) v)))
+
+  admittedNormalizedGaugeInvariant :
+    H.OneBilateral →
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (mark : Variable.GroupPeriodicLinks groupHere n → ℝ) →
+    (∀ left right →
+      Pointwise.groupVariableBondPointwise groupHere n left right → mark left ≡ mark right) →
+    (gamma : Variable.GroupPeriodicGauge groupHere n) →
+    (pm : H.ProductAdmitted linkCount (weightedMark mark)) →
+    (pt : H.ProductAdmitted linkCount (weightedMark (λ links →
+      mark (Variable.periodicGroupGaugeTransform groupHere n links gamma)))) →
+    expectation denominator (λ links →
+      mark (Variable.periodicGroupGaugeTransform groupHere n links gamma)) pt
+    ≡ expectation denominator mark pm
+  admittedNormalizedGaugeInvariant bilateral denominator mark ext gamma pm pt =
+    cong (λ mass → mass /ℝ partition denominator)
+      (H.admittedGaugeVectorInvariant bilateral linkCount
+        (Safe.leftVector (suc n) groupHere originalTarget gamma) (Safe.rightVector (suc n) groupHere originalTarget gamma) _ _ pm pt
+        (λ v →
+          let links = Codec.decodeOriginalBonds (suc n) v
+              transformed = Variable.periodicGroupGaugeTransform groupHere n links gamma
+              reindexed = Codec.decodeOriginalBonds (suc n)
+                (H.translateVector (Safe.leftVector (suc n) groupHere originalTarget gamma) (Safe.rightVector (suc n) groupHere originalTarget gamma) v)
+              same = admittedGaugeDecodeAt gamma v
+              weightSame = trans
+                (sym (Variable.periodicGroupGibbsDensityGaugeInvariant
+                  groupHere value classValue exponential n beta links gamma))
+                (Pointwise.groupVariableGibbsDensityPointwise
+                  groupHere value classValue exponential n beta transformed reindexed same)
+          in cong₂ _*ℝ_ weightSame (ext transformed reindexed same)))
 
 ------------------------------------------------------------------------
 -- Same original finite source, now in the EXISTING selected E1 consumer.
