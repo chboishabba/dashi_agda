@@ -49,6 +49,9 @@ import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as 
 import DASHI.Physics.YangMills.BalabanCanonicalRealLimitAlgebraExact as RealLimit
 import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Quotient
 import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as Division
+import DASHI.Physics.YangMills.BalabanScalarCylinderExpectationLimitExact as SharedCylinder
+import DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact as Gram
+import DASHI.Physics.YangMills.BalabanClayT5OSGramTopologyExact as OS
 
 module _
     {Matrix Complex : Set} {N : Nat}
@@ -961,3 +964,75 @@ module _
             (originalSUNRawPlaquetteDeficitGaugeInvariant
               n p gamma config)))
       contours links
+
+
+  ------------------------------------------------------------------------
+  -- Native E1 source into the existing shared continuum consumers.
+  -- No use of the total-limit compatibility path in the conclusion:
+  -- its finite integration inputs remain historical parameters only.
+  ------------------------------------------------------------------------
+
+  nativeSelectedSharedCylinderData :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    SharedCylinder.ScalarCylinderExpectationLimitData
+      (Observable selection) ℝ
+      (E1.selectedAsSharedCylinderAlgebra
+        (realSelectedScalarLaws topology) _≤ℝ_
+        (λ value proof → proof) (λ value proof → proof))
+  nativeSelectedSharedCylinderData finite selection topology selected =
+    E1.variableCutoffAsSharedCylinderData
+      (nativeSUNAsDependentE1Source finite selection topology selected)
+      _≤ℝ_ (λ value proof → proof) (λ value proof → proof)
+
+  nativeSelectedSharedGramLimit :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection)
+    (reflect : Observable selection → Observable selection)
+    (product : Observable selection → Observable selection → Observable selection)
+    (TestFamily : Set)
+    (decode : TestFamily → Gram.PhysicalOSFiniteTestFamily
+      (Observable selection) ℝ) →
+    let source = nativeSUNAsDependentE1Source finite selection topology selected
+    in
+    (∀ n family → 0ℝ ≤ℝ
+      Gram.physicalReflectedGramQuadraticForm
+        (E1.selectedGramOperations source (λ value → value) reflect product)
+        (E1.finiteExpectation source n) (decode family)) →
+    OS.OSGramLimitData (Observable selection → ℝ) TestFamily ℝ
+  nativeSelectedSharedGramLimit finite selection topology selected
+      reflect product TestFamily decode finiteRP =
+    E1.selectedVariableCutoffOSGramLimit
+      (nativeSUNAsDependentE1Source finite selection topology selected)
+      (λ value → value) reflect product TestFamily decode finiteRP
+
+  -- These are identity witnesses for the actual native finite and continuum
+  -- expectation functionals. They are NOT convergence witnesses; the latter
+  -- come from originalWilsonCylinderConverges, not reflexivity.
+  nativeSelectedSharedFiniteIsOriginal :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    ∀ n observable →
+    SharedCylinder.finiteExpectation
+      (nativeSelectedSharedCylinderData finite selection topology selected)
+      n observable ≡ nativeExpectation n (selectedSection selection observable)
+  nativeSelectedSharedFiniteIsOriginal finite selection topology selected n observable =
+    refl
+
+  nativeSelectedSharedContinuumIsSelected :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    ∀ observable →
+    SharedCylinder.limitExpectation
+      (nativeSelectedSharedCylinderData finite selection topology selected)
+      observable ≡ continuumExpectation selected observable
+  nativeSelectedSharedContinuumIsSelected finite selection topology selected observable =
+    refl
