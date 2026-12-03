@@ -5,7 +5,7 @@ No source covariance, actuator reachability or planetary admission inferred.
 import numpy as np
 from solar_earth_p0_maxwell import maxwell
 from solar_earth_p0_multifluid import cell
-from solar_earth_p0_boundary_weld import poynting_interface, wave_port
+from solar_earth_p0_boundary_weld import inward_poynting_interface, wave_port
 from solar_earth_p0_causal import midpoint
 
 
@@ -42,7 +42,7 @@ def assemble(Me,W,C,D,G,cells,faces,exterior,trace,Y,B,T,L,K):
     sl=slice(pos,ni); M[sl,sl]=K; R[sl,sl]=np.eye(p)
     R[:n,:n]=B@L@B.T; J[:n,sl]=-B@T; J[sl,:n]=T.T@B.T
     M[ni:,ni:]=Me0; H[ni:,ni:]=He; J[ni:,ni:]=Je
-    F=poynting_interface(faces,n,ext)
+    F=inward_poynting_interface(faces,n,ext)
     J[:n,ni:]=F; J[ni:,:n]=-F.T
     P=np.zeros((total,len(Y))); P[ni:]=wave_port(trace,Y)
     return dict(M=M,H=H,J=J,R=R,P=P,heat=heat,currents=currents,
