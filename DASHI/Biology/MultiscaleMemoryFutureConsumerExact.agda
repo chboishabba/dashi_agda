@@ -101,3 +101,47 @@ module ShuntCollision where
     Balance (λ x → x)
     (NF.factorsThrough currentAtRest (λ _ → refl))
     (NF.factorsThrough fires (λ _ → refl))
+
+
+-- Actual existing finite owner witnesses, not new domain ontologies.
+import DASHI.Biology.Physical.DevelopmentalHiddenStateFutureDefectExact as Development
+import DASHI.Biology.Levin.WaveInterferenceRecruitmentExact as Wave
+import DASHI.Cognition.PNF.FullLearningStateFutureQuotientExact as Learning
+import DASHI.Cognition.PNF.OrientedZeroFutureQuotientExact as Zero
+import DASHI.Cognition.PNF.OrientedZeroCanonicalPartitionPresentationExact as ZeroPartition
+import DASHI.Cognition.PNF.OrientedZeroMinimalDynamicalRealizationExact as ZeroCompiler
+
+developmentCollision : NF.NonFactorabilityWitness
+  Development.morphologyProjection
+  (λ x → Development.morphologyProjection (Development.developmentalTransition x))
+developmentCollision = NF.nonFactorabilityWitness
+  Development.leftState Development.rightState
+  Development.samePresentMorphology Development.futureMorphologiesDiffer
+
+learningCollision : NF.NonFactorabilityWitness Learning.visibleModel
+  (λ x → Learning.visibleModel (Learning.update Learning.commonBatch x))
+learningCollision = NF.nonFactorabilityWitness
+  Learning.leftLearner Learning.rightLearner Learning.sameWeightsNow
+  Learning.sameBatchDifferentLearningFuture
+
+-- Same individual amplitude is insufficient for the joint wave consumer.
+waveMagnitudeOnly : Wave.RelativePhase → Nat
+waveMagnitudeOnly _ = Wave.one
+
+waveRecruitment : Wave.RelativePhase → Bool
+waveRecruitment phase = Wave.nonzeroRecruit (Wave.combinedAmplitude Wave.one phase)
+
+waveCollision : NF.NonFactorabilityWitness waveMagnitudeOnly waveRecruitment
+waveCollision = NF.nonFactorabilityWitness Wave.inPhase Wave.antiPhase
+  refl Wave.phaseDifferenceChangesRecruitment
+
+orientedZeroCollision : NF.NonFactorabilityWitness Zero.scalar
+  (λ x → Zero.scalar (Zero.waveStep x))
+orientedZeroCollision = NF.nonFactorabilityWitness
+  Zero.negativeZero Zero.positiveZero
+  Zero.zeroFibreCollapsesOrientation Zero.zeroOrientationChangesNextScalar
+
+-- The canonical abstract future realization is already compiled; no need
+-- to rebuild its four-state quotient as a competing memory algebra.
+module AbstractWave = StableMemory Zero.scalar ZeroPartition.step 1
+  ZeroPartition.orientedZeroStableAtDepthOne
