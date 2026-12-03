@@ -9,7 +9,7 @@ open import Data.List.Base using (List)
 open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.Product.Base using (Σ; _,_; _×_)
 open import Data.Sum.Base using (inj₁; inj₂)
-open import Data.Empty using (⊥)
+open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Rational.Base using (ℚ; 0ℚ; _+_; _*_; _≤_; _<_; nonNegative; nonPositive)
 import Data.Rational.Properties as RP
 open import Relation.Nullary using (yes; no)
@@ -201,3 +201,24 @@ acceptedPositive : ∀ {n} {c : Cylinder n} {t fs u lo} →
   (h : Receipt c t fs u lo) → triangle (leaf (site h)) t fs ≡ 0ℚ → ⊥
 acceptedPositive {t = t} {fs = fs} {u = u} {lo = lo} h eq =
   zeroImpossible (subst (Inside u (lo + routeOffset (route h) t fs)) eq (admitted h))
+
+
+-- Root admission is not an opaque premise: the actual comparison
+-- function returns a witness whenever the half-open interval holds.
+checkComplete : ∀ {u lo w} → Inside u lo w →
+  Σ (Inside u lo w) (λ h → check u lo w ≡ just h)
+checkComplete {u} {lo} {w} h with lo RP.≤? u | u RP.<? (lo + w)
+... | yes l | yes r = inside l r , refl
+... | yes l | no r = ⊥-elim (r (upper h))
+... | no l | _ = ⊥-elim (l (lower h))
+ 
+observeComplete : ∀ {n} t (fs : List (Factors n)) u →
+  Inside u 0ℚ (triangle (whole n) t fs) →
+  Σ (Receipt (whole n) t fs u 0ℚ) (λ h → observe t fs u ≡ just h)
+observeComplete {n} t fs u h with check u 0ℚ (triangle (whole n) t fs) in eq
+... | just r = walk n (whole n) t fs u 0ℚ (wholeCount n) r , refl
+... | nothing with checkComplete h
+...   | r , good = ⊥-elim (nothingNotJust (trans (sym eq) good))
+  where
+  nothingNotJust : ∀ {A : Set} {x : A} → nothing ≡ just x → ⊥
+  nothingNotJust ()
