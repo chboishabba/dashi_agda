@@ -4,12 +4,21 @@ No actuator law, modulation search, or physical source calibration.
 import argparse,json
 from pathlib import Path
 import numpy as np
-from scipy.constants import epsilon_0 as eps,mu_0 as mu
+from scipy.constants import epsilon_0 as eps,mu_0 as mu,c
 from scipy.sparse import coo_matrix,csr_matrix,block_diag,diags
 from scipy.sparse.linalg import splu
 from solar_earth_p0_vector_trace import vector_basis,magnetic,radial,RE
 from solar_earth_p0_integrated_trace import modes,samples,R
-OMEGA_REF=2*np.pi*7.83
+SPEED_CEILING_M_S=c  # reference only, not measured Alfven speed
+
+def flight_profile(rows,speed_m_s=SPEED_CEILING_M_S):
+    """Characteristic line travel times, not a global numerical light cone."""
+    ds=np.asarray([row['ds'] for row in rows],float)
+    speed=np.broadcast_to(np.asarray(speed_m_s,float),ds.shape)
+    if not np.isfinite(ds).all() or np.any(ds<=0) or not np.isfinite(speed).all() or np.any(speed<=0) or np.any(speed>c):
+        raise ValueError('unadmitted characteristic speed or segment length')
+    return speed,RE*ds/speed
+
 
 class Assembly:
     def __init__(self,n):
@@ -38,14 +47,18 @@ def radial_cell(d,k,sigma,te):
     J[0,2]=-1;J[1,2]=1;J=J-J.T
     return S,D,J
 
-def tube_cell(d,W):
-    # reference omega_norm=omega/OMEGA_REF; explicit time scale, not measured.
-    L=d*np.linalg.inv(W);C=d*W/2;S=block_diag([C,C,L]).toarray()/OMEGA_REF
+def tube_cell(d,W,speed_m_s):
+    # Paired capacitance/inductance scale fixes characteristic flight time.
+    # W and .12 retain the reference impedance and loss, not plasma data.
+    if not np.isfinite(speed_m_s) or not 0<speed_m_s<=c or not np.isfinite(d) or d<=0:
+        raise ValueError('unadmitted characteristic speed or segment length')
+    L=d*np.linalg.inv(W);C=d*W/2;S=block_diag([C,C,L]).toarray()*(RE/speed_m_s)
     D=block_diag([np.zeros((2,2)),np.zeros((2,2)),.12*L]).toarray()
     J=np.zeros((6,6));J[:2,4:]=-np.eye(2);J[2:4,4:]=np.eye(2);J=J-J.T
     return S,D,J
 
-def assemble(rows,table,lmax,step):
+def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S):
+    speeds,_=flight_profile(rows,speed_m_s)
     mm=modes(lmax);n=2*len(mm);a=Assembly(3*n);ground=(np.array([],int),np.array([],float));unit=lambda i:(np.array([i]),np.ones(1))
     for j,(l,m) in enumerate(mm+mm):
         prev=ground
@@ -56,20 +69,21 @@ def assemble(rows,table,lmax,step):
                 cell=radial_cell(d,np.sqrt(l*(l+1))/(RE+z),sig,j>=len(mm))
                 a.add(*cell,nodes[i:i+2]+a.free(cell[0].shape[0]-2))
             prev=nodes[-1]
-    for row in rows:
+    for row,speed in zip(rows,speeds):
         N=row['U'].T@vector_basis(row['xyz'][0],lmax)/R;T=row['Jhit'].T@vector_basis(row['xyz'][-1],lmax)/R
         ids=np.arange(2*n,3*n);end=lambda M:[(ids,v) for v in M]
         nodes=[end(N)]+[a.free(2) for _ in range(len(row['ds'])-1)]+[end(T)]
         for i,(d,W) in enumerate(zip(row['ds'],row['metric']*row['weight'])):
-            a.add(*tube_cell(d,W),nodes[i]+nodes[i+1]+a.free(2))
+            a.add(*tube_cell(d,W,speed[i]),nodes[i]+nodes[i+1]+a.free(2))
     return a.finish(),n
 
-def run(rows,table,lmax,step):
-    (S,D,J),n=assemble(rows,table,lmax,step);N=S.shape[0];ix=np.array([0,2*n]);P=csr_matrix((np.ones(2),(ix,np.arange(2))),shape=(N,2));Dtot=D+P@P.T
+def run(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S):
+    speeds,times=flight_profile(rows,speed_m_s)
+    (S,D,J),n=assemble(rows,table,lmax,step,speeds);N=S.shape[0];ix=np.array([0,2*n]);P=csr_matrix((np.ones(2),(ix,np.arange(2))),shape=(N,2));Dtot=D+P@P.T
     # Congruence scaling avoids disparate SI storage magnitudes; not damping.
     C=diags(1/np.sqrt(S.diagonal()));M=(C@S@C).tocsc();H=(C@Dtot@C).tocsc();Q=(C@J@C).tocsc();F=2*(C@P).toarray();a=np.array([1.,.3j]);out=[]
     for f in (5.,7.83,14.3):
-        w=2*np.pi*f;Y,_=magnetic(rows,lmax,w/OMEGA_REF);A=radial(table,lmax,f,step);A[-n:,-n:]+=Y;Ps=P[:3*n].toarray();ref=np.linalg.solve(A+Ps@Ps.T,2*Ps@a)
+        w=2*np.pi*f;Y,_=magnetic(rows,lmax,w*RE/speeds);A=radial(table,lmax,f,step);A[-n:,-n:]+=Y;Ps=P[:3*n].toarray();ref=np.linalg.solve(A+Ps@Ps.T,2*Ps@a)
         b=F@a;z=splu((H-Q+1j*w*M).tocsc()).solve(b);x=C@z;v=x[:3*n];refl=a-P.T@x;work=np.vdot(a,a).real-np.vdot(refl,refl).real;loss=np.vdot(x,D@x).real
         err=abs(work-loss);assert err<1e-7
         out.append(dict(f=f,relative_trace_error=float(np.linalg.norm(v-ref)/np.linalg.norm(ref)),work_error=float(err),admission=float(work),reference_admission=float(np.vdot(a,a).real-np.vdot(a-Ps.T@ref,a-Ps.T@ref).real)))
@@ -82,10 +96,10 @@ def run(rows,table,lmax,step):
         if k>=7:assert delta<=1e-10
         z=y;checks+=1
     closure=abs(total-.5*z@(M@z));assert max(err,waveerr,closure)<1e-8
-    return dict(states=N,frequency=out,time_steps=checks,max_step_work_error=float(err),wave_work_error=float(waveerr),history_work_error=float(closure))
+    return dict(states=N,characteristic_speed_range_m_s=[float(speeds.min()),float(speeds.max())],flight_time_range_s=[float(times.sum(1).min()),float(times.sum(1).max())],frequency=out,time_steps=checks,max_step_work_error=float(err),wave_work_error=float(waveerr),history_work_error=float(closure))
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('input',type=Path);p.add_argument('profile',type=Path);p.add_argument('receipt',type=Path);a=p.parse_args();inp=json.loads(a.input.read_text());coeff=inp['coeffs'] if isinstance(inp,dict) else inp;table=np.loadtxt(a.profile,delimiter=',',skiprows=1);out=[]
     for seg,step in ((24,1000.),(48,500.),(96,250.)):
-        rows=samples(coeff,3,12,seg);r=run(rows,table,3,step);r.update(labels=len(rows),segments=seg,radial_step_m=step);out.append(r);a.receipt.write_text(json.dumps(dict(scope='PASSIVE_CAUSAL_VECTOR_REFERENCE_NOT_PHYSICAL_ADMISSION',rows=out,physical_admission=False),indent=2)+'\n');print(json.dumps(r),flush=True)
+        rows=samples(coeff,3,12,seg);r=run(rows,table,3,step);r.update(labels=len(rows),segments=seg,radial_step_m=step);out.append(r);a.receipt.write_text(json.dumps(dict(scope='BOUNDED_SPEED_CAUSAL_VECTOR_REFERENCE_NOT_PHYSICAL_ADMISSION',rows=out,physical_admission=False),indent=2)+'\n');print(json.dumps(r),flush=True)
 if __name__=='__main__':main()
