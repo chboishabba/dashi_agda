@@ -20,6 +20,22 @@ function weaker(A,B,pay){
   if(!found)return false}
  return true;
 }
+// Capped union bound over the actual residual, not model-count acquisition.
+// Return null on an excessive bound. Never interpret refusal as UNSAT.
+function sparseBound(R,free,limit,pay){
+ ck(Number.isSafeInteger(free)&&free>=0&&Number.isSafeInteger(limit)&&limit>=0,"sparse cap");
+ let k=0;
+ for(const c of R){
+  pay(1+c.length);let s=new Set(c);
+  if([...s].some(l=>s.has(-l)))continue;
+  let e=free-new Set([...s].map(Math.abs)).size;
+  ck(e>=0,"residual scope");
+  if(e>=53)return null;
+  let v=2**e;if(v>limit-k)return null;k+=v;
+ }
+ if(free<53&&k>=2**free)return null;
+ return k;
+}
 function kernel(M,Two,Gauge,Signed){
  function solve(n,F,cap,options={}){
   ck(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(cap)&&cap>=0&&F.every(c=>c.every(l=>Number.isSafeInteger(l)&&l&&Math.abs(l)<=n)),"source");
@@ -41,6 +57,22 @@ function kernel(M,Two,Gauge,Signed){
     let guess=0n;for(let c of G)if(c.length===1&&c[0]>0)guess|=1n<<BigInt(c[0]-1);
     function verify(x){pay("verify",2*cost);return M.valid(G,x)&&M.valid(F,x)}
     if(verify(guess)){stats.exits.guess=(stats.exits.guess||0)+1;return result("WITNESS",{witness:String(guess)})}
+    if(options.sparseLimit!==undefined&&options.sparseLimit>0){
+     const free=seq(n).map(i=>i+1).filter(i=>!assignment.has(i));
+     pay("sparse",1+n);
+     const R=residual(F,pins,v=>pay("sparse",v));
+     const k=sparseBound(R,free.length,options.sparseLimit,v=>pay("sparse",v));
+     stats.sparseAttempts=(stats.sparseAttempts||0)+1;
+     if(k!==null){
+      let base=0n;for(const [j,b] of assignment)if(b)base|=1n<<BigInt(j-1);
+      for(let t=0;t<=k;t++){
+       pay("sparse",1+n);let x=base;
+       for(let j=0;j<free.length;j++)if((BigInt(t)>>BigInt(j))&1n)x|=1n<<BigInt(free[j]-1);
+       if(verify(x)){stats.exits.sparse=(stats.exits.sparse||0)+1;return result("WITNESS",{witness:String(x)})}
+      }
+      ck(false,"certified sparse bound failed");
+     }
+    }
     let quota=options.quota??Math.max(64,8*cost*cost);
     for(let [name,fn] of [
       ["gauge",a=>Gauge.solve(n,G,0,a)],
@@ -121,5 +153,5 @@ function campaign(K,M){
  }
  return {fixtures,inhabited,witnesses,noExit,zero,lowRefusal,logical,splitNodes,donorExits,pureWork,hybridWork,raceWork,raceChecks,maxRaceRatio};
 }
-module.exports=kernel;module.exports.campaign=campaign;module.exports.residual=residual;module.exports.weaker=weaker;
+module.exports=kernel;module.exports.campaign=campaign;module.exports.residual=residual;module.exports.weaker=weaker;module.exports.sparseBound=sparseBound;
 if(require.main===module){let M=require("./check_pnp_mixed_source_certificate_20261129.js"),Two=require("./check_pnp_section101_weak_backdoor_20261202.js")(M),G=require("./check_pnp_section103_gauge_autarky_20261202.js")(M,Two),S=require("./check_pnp_section94_weighted_sector_20261202.js");console.log(JSON.stringify(campaign(kernel(M,Two,G,S),M),null,2))}
