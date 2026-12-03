@@ -71,7 +71,7 @@ def tube(X,endpoint):
     raise ValueError('tube inclusion failed')
 def matvec(G,v,Cref,j):return [sum(g.d[i]*v[i] for i in range(4))+g.d[4]*Cref*int(j==2) for g in G]
 def intersect(a,c):return I.raw(max(a.lo,c.lo),min(a.hi,c.hi))
-def run(n,steps=400,h=Q('.001'),sens=True):
+def run(n,steps=400,h=Q('.001'),sens=True,observe=None,require_match=True):
     # p=(q0/.001,nu0/.0001,C/Cref), centered on W61 estimates.
     p=[Q('3.8497239452603713'),Q('-1.7729745200398075'),Q(1)] if n==3 else [Q('3.8497615020981932'),Q('-1.7669443206591193'),Q(1)]
     Cref=Q('24.82456765') if n==3 else Q('24.53569581')
@@ -99,6 +99,7 @@ def run(n,steps=400,h=Q('.001'),sens=True):
                 E=[intersect(x,y+ww*d) for x,y,ww,d in zip(E,R,[w1,w1,w2,w2],dg)]
             return Y,E,G
         Y,E,G=advance(X,C)
+        if observe is not None:observe(i,a,c,Y,C,w,ec)
         q,nu,u,zf=[v*s for v,s in zip(Y,scales)]; F=1-2*r*r*u; N=b.ex(nu); A=N*b.sqrt(F); W=N/b.sqrt(F)
         m,_=b.mass(q,w); t=b.pos((ec/(N*m))**2-1); Pmax=m*b.sqrt(t)
         minF=min(minF,F.bounds()[0]); minA=min(minA,A.bounds()[0]); maxT=max(maxT,t.bounds()[1]); maxV=max(maxV,(G[0].x*scales[0]).bounds()[1]); minNu=min(minNu,(G[1].x*scales[1]).bounds()[0])
@@ -145,8 +146,12 @@ def run(n,steps=400,h=Q('.001'),sens=True):
         kinetic=1-b.sqrt(I.raw(0,a2.hi)).bounds()[1]-be.bounds()[1]
         print('full cube coefficient bounds F,A,t,qprime/r,nuprime/r,a0',*[float(x) for x in (minF,minA,maxT,maxV,minNu,kinetic)],flush=True)
         print('Brouwer budget pass',ok,flush=True)
-        assert ok and minF>Q('.999') and minA>Q('.999') and maxT<Q('.1') and maxV<0 and minNu>0 and kinetic>Q('.94')
-        print('PASS: matched root existence and kinetic lower coefficient on the whole cube, conditional on W59/W62/W64 certificates',flush=True)
+        assert minF>Q('.999') and minA>Q('.999') and maxT<Q('.1') and maxV<0 and minNu>0 and kinetic>Q('.94')
+        if require_match:
+            assert ok
+            print('PASS: matched root existence and kinetic lower coefficient on the whole cube, conditional on W59/W62/W64 certificates',flush=True)
+        else:
+            print('PASS: whole-cell tube export guards; no new matching-root assertion',flush=True)
     return R
 if __name__=='__main__':
     run(int(sys.argv[1]),int(sys.argv[2]),Q(sys.argv[3]))
