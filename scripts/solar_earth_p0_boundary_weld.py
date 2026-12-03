@@ -168,6 +168,8 @@ def selftest():
         N=np.array([0.,0.,1.]); e0=rng.normal(size=n); h0=rng.normal(size=m)
         face=dict(face_id='f',E_trace=P,H_trace=Q,normal=N,area_m2=2.)
         Lf=poynting_interface([face],n,m)
+        Li=inward_poynting_interface([face],n,m)
+        assert np.allclose(Li,-Lf); checks+=1
         assert np.isclose(e0@Lf@h0,2*np.cross(P@e0,Q@h0)@N); checks+=1
         assert np.allclose(poynting_interface([dict(face,normal=-N)],n,m),-Lf); checks+=1
         C=rng.normal(size=(k,m)); Y=np.diag([.5,2.]); Kw=wave_port(C,Y)
