@@ -47,22 +47,24 @@ import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bila
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact as Ordered
 import DASHI.Physics.YangMills.YMClaySUNMatrixProductHaarC3Exact as IntegralCongruence
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (source : Product.OneLinkProductHaar
-      (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory source)
+-- Arbitrary actual compact group, same full fine-weight and spectator
+-- disintegration, including arbitrary-length axial paths. No use of
+-- matrix coordinates in any of these algebraic proof bodies.
+module GroupFibre
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (source : Product.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere source)
   where
 
   Link : Set
-  Link = SUN.SUNMatrixElement theory
+  Link = Carrier
 
   Pair : Set
   Pair = Torus.Product Link Link
 
   group : Core.Group Link
-  group = SUN.sunMatrixGroup theory
+  group = groupHere
 
   inverseOfProduct : ∀ x y →
     Core.inverse group (Core.multiply group x y)
@@ -101,10 +103,10 @@ module _
     }
 
   multiply : Link → Link → Link
-  multiply = SUN.sunMultiply theory
+  multiply = Core.multiply groupHere
 
   inverse : Link → Link
-  inverse = SUN.sunInverse theory
+  inverse = Core.inverse groupHere
 
   actualPairBlock : Pair → Link
   actualPairBlock pair =
@@ -202,7 +204,7 @@ module _
       (trans
         (Product.integrateCongruent source _ _
           (λ fibre →
-            sym (Bilateral.oneRightInvariant
+            sym (Bilateral.groupRightInvariant
               bilateral (inverse fibre)
               (λ first → integrand first fibre))))
         (sym (Product.integrateTwoSwap source
@@ -337,7 +339,7 @@ module _
       (trans
         (IntegralCongruence.productIntegralCongruent source _ _
           (λ tail →
-            sym (Bilateral.oneRightInvariant bilateral
+            sym (Bilateral.groupRightInvariant bilateral
               (inverse (tailHolonomy tail))
               (λ first → integrand (first ∷ tail)))))
         (sym (oneLinkAcrossProductFubini {n = n}
@@ -672,3 +674,16 @@ module _
           Product.productIntegral source
             (λ spectators → fineWeight pairs spectators))
         observable
+
+
+-- Preserve the original SU(N) API as a specialization.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (source : Product.OneLinkProductHaar
+      (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory source)
+  where
+
+  open GroupFibre (SUN.sunMatrixGroup theory) source
+    (Bilateral.sunAsGroupBilateral theory source bilateral) public
