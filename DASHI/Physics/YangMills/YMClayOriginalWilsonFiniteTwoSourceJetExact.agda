@@ -30,6 +30,8 @@ open import DASHI.Foundations.RealAnalysisAxioms
   using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _-ℝ_; _<ℝ_; _≤ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Wilson
 import DASHI.Physics.YangMills.YMClaySUNVariablePhysicalCutoffFamilyExact as Family
@@ -45,14 +47,15 @@ import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physi
 import DASHI.Physics.YangMills.NormalizedTwoSourceConnectedCumulantExact as Cumulant
 open Cumulant
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupJet
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (beta : Nat → ℝ)
-    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (oneLink : Haar.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere oneLink)
     (divide : ℝ → ℝ → ℝ)
   where
 
@@ -63,7 +66,7 @@ module _
     }
 
   OriginalLinks : Nat → Set
-  OriginalLinks n = Wilson.SUNPeriodicLinks theory n
+  OriginalLinks n = Wilson.GroupPeriodicLinks groupHere n
 
   OriginalObservable : Nat → Set
   OriginalObservable n = OriginalLinks n → ℝ
@@ -71,19 +74,19 @@ module _
   originalWilsonMeasure :
     (n : Nat) → Physical.PhysicalFiniteYMMeasure (OriginalLinks n) ℝ
   originalWilsonMeasure =
-    Family.physicalFiniteCutoffMeasure
-      theory traceData coreExponential beta oneLink bilateral divide
+    Family.GroupFamily.physicalFiniteCutoffMeasure
+      groupHere value classValue coreExponential beta oneLink bilateral divide
 
   -- Y.01 source anchoring: the measure used by BOTH marked directions
   -- is the literal six-plane Wilson Gibbs density at each physical cutoff.
   originalWilsonDensityIsSelectedWilson :
     ∀ n links →
     Physical.density (originalWilsonMeasure n) links
-    ≡ Wilson.periodicSUNGibbsDensity
-        theory traceData coreExponential n (beta n) links
+    ≡ Wilson.periodicGroupGibbsDensity
+        groupHere value classValue coreExponential n (beta n) links
   originalWilsonDensityIsSelectedWilson =
-    Family.physicalFiniteDensitySameWilson
-      theory traceData coreExponential beta oneLink bilateral divide
+    Family.GroupFamily.physicalFiniteDensitySameWilson
+      groupHere value classValue coreExponential beta oneLink bilateral divide
 
   -- This proof is the actual partition identity already derived from one
   -- selected product-Haar source, not a fresh normalization axiom.
@@ -92,8 +95,8 @@ module _
     Physical.partitionFunction (originalWilsonMeasure n)
     ≡
     (Physical.haarIntegral (originalWilsonMeasure n))
-      (Wilson.periodicSUNGibbsDensity
-        theory traceData coreExponential n (beta n))
+      (Wilson.periodicGroupGibbsDensity
+        groupHere value classValue coreExponential n (beta n))
   originalWilsonPartitionIsSelectedProductHaar n = refl
 
   -- All per-cutoff numerator integration laws come from the ORIGINAL
@@ -104,8 +107,8 @@ module _
     (n : Nat) →
     Finite.PhysicalFiniteMeasureIntegrationLaws (originalWilsonMeasure n)
   originalWilsonFiniteIntegrationLaws ordered strictToWeak n =
-    ProductHaar.periodicProductIntegrationLaws
-      theory traceData coreExponential n (beta n)
+    ProductHaar.GroupProduct.periodicProductIntegrationLaws
+      groupHere value classValue coreExponential n (beta n)
       oneLink (Codec.decodeOriginalBonds (suc n)) divide
       ordered strictToWeak
 
@@ -161,8 +164,8 @@ module _
         (originalWilsonUnitNumeratorIsPartition ordered strictToWeak n))
       (divideSelf
         (Physical.partitionFunction (originalWilsonMeasure n))
-        (Family.physicalFinitePartitionPositive
-          theory traceData coreExponential beta oneLink bilateral divide
+        (Family.GroupFamily.physicalFinitePartitionPositive
+          groupHere value classValue coreExponential beta oneLink bilateral divide
           strict n))
 
   originalWilsonExpectation :
@@ -274,3 +277,21 @@ module _
 
 -- Audit boundary: this module supplies a closed formal finite-source jet,
 -- not a physical CMP116 localization theorem or a Clay solution.
+
+
+-- Existing matrix API specialized to the actual group source.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (divide : ℝ → ℝ → ℝ)
+  where
+
+  open GroupJet (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
+    divide public
