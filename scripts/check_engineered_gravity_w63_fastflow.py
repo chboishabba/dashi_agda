@@ -103,6 +103,7 @@ def matter(q,nu,C,w,ec):
     assert t.hi<=Q('.1')*S,('cutoff',t)
     p=4*pi*C*N*m**5*t**2*sqrt(t); a,b,c=[poly(v,t)+I(-e,e) for v,e in zip(coef,err)]
     return p*a,p*t*b/3,p*mq/m*c
+
 def run(n,steps=400,refine=None):
     q0,nu0,C=([I('.00384972394','.00384972396'),I('-.000177297453','-.000177297451'),I('24.82456764','24.82456767')] if n==3 else [I('.00384976149','.00384976152'),I('-.000176694434','-.000176694430'),I('24.53569579','24.53569583')])
     w=n*n/(n*n+(z/(2*pi))**2); ec=mass(I(qe),w)[0]
