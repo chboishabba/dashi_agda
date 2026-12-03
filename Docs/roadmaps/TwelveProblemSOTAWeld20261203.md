@@ -46,3 +46,10 @@ Existing [corpus crosswalk](OpenAIMathCorpusCrosswalk20261114.md) is the source 
 4. Preserve proof → implementation → local execution order. No GitHub CI requested or run by this task. Use local scoped Agda checking from repository root with existing project include/library options; 90-second checkpointed wrapper if needed. Do not promote on timeout or missing dependencies. No native checker invocation in this pass.
 
 Acceptance ledger: all twelve have source-level conditional consumer statements/lemmas or existing source theorem receivers. None is newly certified as a complete end-to-end formalization of the named standard, external theorem, or open conjecture. Remaining gates: proof-kernel replay, specialist branch integration, actual source-pin/type correspondence, full standard realization/quantitative model and original endpoint inhabitation. No automatic terminal promotion.
+
+
+## Cross-repository finite algebra follow-up
+
+Agda follow-up f42636032756e21c1bf1b2d7af09c9ab1f40625a writes actual round injection from the left inverse and proves distinct objects from the distinct canonical-byte collision receipt. Finite-index imports are made explicit.
+
+Lean companion [#127](https://github.com/chboishabba/dashi_lean4/pull/127), source [33779424](https://github.com/chboishabba/dashi_lean4/blob/337794241d7cb2aa699376aa921db2871d9c3241/Integration/TwelveProblemFiniteAlgebraExact.lean), roadmap [51f8f51e](https://github.com/chboishabba/dashi_lean4/blob/51f8f51e1d56380ee6b87c7857519a452ce8afb7/docs/TwelveProblemSOTAFiniteAlgebra20261203.md). Actual source-written Strassen seven-product 2x2 equality, signed rational finite LP transpose pairing and weak duality, tight optimum, infeasibility and unbounded ray certificates, and binary linear code syndrome over ZMod 2. The signed LP receiver pays the row-sign limitation in Lean only; exact producer/strong duality/general polynomial clock are still open. No automatic Agda port. Lean #78 upstream finite-CNF source and #119 original C/H/S source reopened at their stated pins. No native kernel executables available; no CI; terminal gates unchanged.
