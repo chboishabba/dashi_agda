@@ -301,3 +301,180 @@ queryChartSuccessor j = queryCompletion j
 containedTicket : ∀ {u a b lo w} →
   lo ≤ a → b ≤ lo + w → a ≤ u → u < b → Inside u lo w
 containedTicket l h a b = inside (RP.≤-trans l a) (RP.<-≤-trans b h)
+
+
+-- Cut76: every original snoc site has a whole-cylinder route.
+-- Preserve the existing route when appending a free coordinate.
+appendRoute : ∀ {n} {c : Cylinder n} {p : Site n} →
+  Route c p → (a : Axis3) → Route (free c) (append p a)
+appendRoute (atLeaf p) a = through a (atLeaf (append p a))
+appendRoute (through b r) a = through b (appendRoute r a)
+
+siteRoute : ∀ {n} (p : Site n) → Route (whole n) p
+siteRoute H.address-root = atLeaf H.address-root
+siteRoute (H.address-refine p (H.block-cons a H.block-root)) =
+  appendRoute (siteRoute p) a
+
+-- Exact interval endpoints. All three child intervals share boundaries;
+-- zero-width intervals cannot admit tickets. Use the existing partition
+-- rather than enumerate leaf sites.
+addRightNonneg : ∀ x y → 0ℚ ≤ y → x ≤ x + y
+addRightNonneg x y h = subst (_≤ (x + y)) (RP.+-identityʳ x)
+  (RP.+-mono-≤ RP.≤-refl h)
+
+childNN : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) a →
+  0ℚ ≤ childWeight c t fs a
+childNN c t fs a = triangleNonneg (splitChild (free c) a) t fs
+
+boundary1 : (Axis3 → ℚ) → ℚ → ℚ
+boundary1 w lo = lo + w axis-low
+
+boundary2 : (Axis3 → ℚ) → ℚ → ℚ
+boundary2 w lo = lo + (w axis-low + w axis-mid)
+
+boundaryStep : ∀ w lo → 0ℚ ≤ w axis-mid → boundary1 w lo ≤ boundary2 w lo
+boundaryStep w lo h = subst (boundary1 w lo ≤_)
+  (RP.+-assoc lo (w axis-low) (w axis-mid))
+  (addRightNonneg (boundary1 w lo) (w axis-mid) h)
+
+lowStop : ∀ w lo → (lo + before w axis-low) + w axis-low ≡ boundary1 w lo
+lowStop w lo = cong (_+ w axis-low) (RP.+-identityʳ lo)
+
+midStop : ∀ w lo → (lo + before w axis-mid) + w axis-mid ≡ boundary2 w lo
+midStop w lo = RP.+-assoc lo (w axis-low) (w axis-mid)
+
+highStop : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) lo →
+  (lo + before (childWeight c t fs) axis-high) + childWeight c t fs axis-high
+    ≡ lo + triangle (free c) t fs
+highStop c t fs lo = trans (RP.+-assoc lo
+    (before (childWeight c t fs) axis-high) (childWeight c t fs axis-high))
+  (cong (lo +_) (childLastExact c t fs))
+
+parentBound : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) lo →
+  boundary2 (childWeight c t fs) lo ≤ lo + triangle (free c) t fs
+parentBound c t fs lo = subst (boundary2 (childWeight c t fs) lo ≤_)
+  (highStop c t fs lo)
+  (addRightNonneg (boundary2 (childWeight c t fs) lo)
+    (childWeight c t fs axis-high) (childNN c t fs axis-high))
+
+childToParent : ∀ {n} (c : Cylinder n) t (fs : List (Factors (suc n))) a u lo →
+  Inside u (lo + before (childWeight c t fs) a) (childWeight c t fs a) →
+  Inside u lo (triangle (free c) t fs)
+childToParent c t fs axis-low u lo h = inside
+  (subst (_≤ u) (RP.+-identityʳ lo) (lower h))
+  (RP.<-≤-trans (subst (u <_) (lowStop (childWeight c t fs) lo) (upper h))
+    (RP.≤-trans (boundaryStep (childWeight c t fs) lo (childNN c t fs axis-mid))
+      (parentBound c t fs lo)))
+childToParent c t fs axis-mid u lo h = inside
+  (RP.≤-trans (addRightNonneg lo (childWeight c t fs axis-low)
+    (childNN c t fs axis-low)) (lower h))
+  (RP.<-≤-trans (subst (u <_) (midStop (childWeight c t fs) lo) (upper h))
+    (parentBound c t fs lo))
+childToParent c t fs axis-high u lo h = inside
+  (RP.≤-trans (addRightNonneg lo (childWeight c t fs axis-low)
+    (childNN c t fs axis-low))
+    (RP.≤-trans (boundaryStep (childWeight c t fs) lo (childNN c t fs axis-mid)) (lower h)))
+  (subst (u <_) (highStop c t fs lo) (upper h))
+
+routeInside : ∀ {n} {c : Cylinder n} {p : Site n} (r : Route c p) t fs u lo →
+  Inside u (lo + routeOffset r t fs) (triangle (leaf p) t fs) →
+  Inside u lo (triangle c t fs)
+routeInside (atLeaf p) t fs u lo h =
+  subst (λ start → Inside u start (triangle (leaf p) t fs))
+    (RP.+-identityʳ lo) h
+routeInside {p = p} (through {c = c} a r) t fs u lo h =
+  childToParent c t fs a u lo
+    (routeInside r t fs u (lo + before (childWeight c t fs) a)
+      (subst (λ start → Inside u start (triangle (leaf p) t fs))
+        (sym (RP.+-assoc lo (before (childWeight c t fs) a) (routeOffset r t fs))) h))
+
+-- A ticket cannot be in two sibling intervals. Explicit six cases
+-- avoid assuming decidable equality of proof-carrying receipts.
+clash : ∀ {u b} → u < b → b ≤ u → ⊥
+clash lt le = RP.<-irrefl refl (RP.<-≤-trans lt le)
+
+lowMidClash : ∀ w u lo →
+  Inside u (lo + before w axis-low) (w axis-low) →
+  Inside u (lo + before w axis-mid) (w axis-mid) → ⊥
+lowMidClash w u lo l m = clash
+  (subst (u <_) (lowStop w lo) (upper l)) (lower m)
+
+midHighClash : ∀ w u lo →
+  Inside u (lo + before w axis-mid) (w axis-mid) →
+  Inside u (lo + before w axis-high) (w axis-high) → ⊥
+midHighClash w u lo m h = clash
+  (subst (u <_) (midStop w lo) (upper m)) (lower h)
+
+lowHighClash : ∀ w u lo → 0ℚ ≤ w axis-mid →
+  Inside u (lo + before w axis-low) (w axis-low) →
+  Inside u (lo + before w axis-high) (w axis-high) → ⊥
+lowHighClash w u lo nn l h = clash
+  (subst (u <_) (lowStop w lo) (upper l))
+  (RP.≤-trans (boundaryStep w lo nn) (lower h))
+
+routeChildInside : ∀ {n} {c : Cylinder n} {p : Site (suc n)}
+  (a : Axis3) (r : Route (splitChild (free c) a) p) t fs u lo →
+  Inside u (lo + routeOffset (through a r) t fs) (triangle (leaf p) t fs) →
+  Inside u (lo + before (childWeight c t fs) a) (childWeight c t fs a)
+routeChildInside {c = c} {p = p} a r t fs u lo h =
+  routeInside r t fs u (lo + before (childWeight c t fs) a)
+    (subst (λ start → Inside u start (triangle (leaf p) t fs))
+      (sym (RP.+-assoc lo (before (childWeight c t fs) a) (routeOffset r t fs))) h)
+
+routeUnique : ∀ {n} {c : Cylinder n} {p q : Site n}
+  (r : Route c p) (s : Route c q) t fs u lo →
+  Inside u (lo + routeOffset r t fs) (triangle (leaf p) t fs) →
+  Inside u (lo + routeOffset s t fs) (triangle (leaf q) t fs) → p ≡ q
+routeUnique (atLeaf p) (atLeaf .p) t fs u lo h k = refl
+routeUnique (through {c = c} axis-low r) (through axis-low s) t fs u lo h k =
+  routeUnique r s t fs u (lo + before (childWeight c t fs) axis-low)
+    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+      (sym (RP.+-assoc lo (before (childWeight c t fs) axis-low) (routeOffset r t fs))) h)
+    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+      (sym (RP.+-assoc lo (before (childWeight c t fs) axis-low) (routeOffset s t fs))) k)
+routeUnique (through {c = c} axis-low r) (through axis-mid s) t fs u lo h k =
+  ⊥-elim (lowMidClash (childWeight c t fs) u lo
+    (routeChildInside {c = c} axis-low r t fs u lo h)
+    (routeChildInside {c = c} axis-mid s t fs u lo k))
+routeUnique (through {c = c} axis-low r) (through axis-high s) t fs u lo h k =
+  ⊥-elim (lowHighClash (childWeight c t fs) u lo (childNN c t fs axis-mid)
+    (routeChildInside {c = c} axis-low r t fs u lo h)
+    (routeChildInside {c = c} axis-high s t fs u lo k))
+routeUnique (through {c = c} axis-mid r) (through axis-low s) t fs u lo h k =
+  ⊥-elim (lowMidClash (childWeight c t fs) u lo
+    (routeChildInside {c = c} axis-low s t fs u lo k)
+    (routeChildInside {c = c} axis-mid r t fs u lo h))
+routeUnique (through {c = c} axis-mid r) (through axis-mid s) t fs u lo h k =
+  routeUnique r s t fs u (lo + before (childWeight c t fs) axis-mid)
+    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+      (sym (RP.+-assoc lo (before (childWeight c t fs) axis-mid) (routeOffset r t fs))) h)
+    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+      (sym (RP.+-assoc lo (before (childWeight c t fs) axis-mid) (routeOffset s t fs))) k)
+routeUnique (through {c = c} axis-mid r) (through axis-high s) t fs u lo h k =
+  ⊥-elim (midHighClash (childWeight c t fs) u lo
+    (routeChildInside {c = c} axis-mid r t fs u lo h)
+    (routeChildInside {c = c} axis-high s t fs u lo k))
+routeUnique (through {c = c} axis-high r) (through axis-low s) t fs u lo h k =
+  ⊥-elim (lowHighClash (childWeight c t fs) u lo (childNN c t fs axis-mid)
+    (routeChildInside {c = c} axis-low s t fs u lo k)
+    (routeChildInside {c = c} axis-high r t fs u lo h))
+routeUnique (through {c = c} axis-high r) (through axis-mid s) t fs u lo h k =
+  ⊥-elim (midHighClash (childWeight c t fs) u lo
+    (routeChildInside {c = c} axis-mid s t fs u lo k)
+    (routeChildInside {c = c} axis-high r t fs u lo h))
+routeUnique (through {c = c} axis-high r) (through axis-high s) t fs u lo h k =
+  routeUnique r s t fs u (lo + before (childWeight c t fs) axis-high)
+    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+      (sym (RP.+-assoc lo (before (childWeight c t fs) axis-high) (routeOffset r t fs))) h)
+    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+      (sym (RP.+-assoc lo (before (childWeight c t fs) axis-high) (routeOffset s t fs))) k)
+
+
+-- Converse for the actual observe function: every point in a specified
+-- native leaf route is admitted and the returned site is that leaf.
+observeLeafConverse : ∀ {n} (p : Site n) t (fs : List (Factors n)) u →
+  Inside u (0ℚ + routeOffset (siteRoute p) t fs) (triangle (leaf p) t fs) →
+  Σ (Receipt (whole n) t fs u 0ℚ) (λ h → (observe t fs u ≡ just h) × (site h ≡ p))
+observeLeafConverse p t fs u h with observeComplete t fs u
+  (routeInside (siteRoute p) t fs u 0ℚ h)
+... | r , eq = r , (eq , routeUnique (route r) (siteRoute p) t fs u 0ℚ (admitted r) h)
