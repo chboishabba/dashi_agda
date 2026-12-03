@@ -581,3 +581,8 @@ reconstruction should pass the following checks:
 ### Same-carrier cubic/unit stabilizer theorem — 4 December 2026
 
 [Literal proof](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) derives trace t, quadratic coefficient sigma and nondegenerate pairing b from the original cubic expanded around e=(I,0,0). Its adjoint satisfies x#=x∘x-t(x)x+sigma(x)e, giving Jordan product preservation by polarization for any unit-fixing linear norm isometry. Conversely Tr L_x=9t(x) and 6N=t³-3t*t(x²)+2t(x³) show original Jordan automorphisms preserve N. Thus Aut(J)=Stab_Isom(N)(e) on the same characteristic-zero M3³ carrier, not a Lie-root count. 31 exact symbolic identities pass in extended existing generator, Jordan output unchanged. Classical proof, not native theorem/accepted kernel or independent global F4/E6 classification; positive rational form and physical local DHR category distinct.
+
+
+### Additional same-carrier cubic diagnostic (4 December 2026)
+
+[Original cubic all-rank Hessian proof](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) retains same literal carrier and shows rank strata on the one-block slice and its critical rank<=1 locus, rather than an unrelated quadratic comparison. This does not pay global E6/F4 classification, native acceptance or physical DHR category.
