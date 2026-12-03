@@ -32,6 +32,9 @@ open import DASHI.Foundations.RealAnalysisAxioms
          +-identityʳ)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
+import DASHI.Physics.YangMills.BalabanScalarCylinderExpectationLimitExact as Shared
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
@@ -42,102 +45,102 @@ import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Q
 import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as Division
 import DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact as E1
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupRefinement
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (beta : Nat → ℝ)
-    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
-    {sequenceLimit : Seq.RealSequenceLimitByVanishingError}
-    (limitLaws : RealLimit.CanonicalRealLimitLaws sequenceLimit)
+    (oneLink : Haar.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere oneLink)
+    (algebra : Shared.ScalarCylinderLimitAlgebra ℝ)
     (quotient :
       Quotient.RealQuotientConvergenceAuthority
-        (RealLimit.Converges sequenceLimit))
+        (Shared.Converges algebra))
     (division :
       Division.RealDivisionAlgebra
-        (RealLimit.canonicalCylinderAlgebra limitLaws) quotient)
+        algebra quotient)
   where
 
   SelectedNativeCylinderAlgebraHere : Set₁
   SelectedNativeCylinderAlgebraHere =
-    E1.SelectedNativeCylinderAlgebra
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.SelectedNativeCylinderAlgebra
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   ActualNativeFiniteIntegrationHere : Set₁
   ActualNativeFiniteIntegrationHere =
-    E1.ActualNativeFiniteIntegration
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.ActualNativeFiniteIntegration
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   nativeExpectationHere =
-    E1.nativeExpectation
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.nativeExpectation
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   nativeSelectedExpectationZeroHere =
-    E1.nativeSelectedExpectationZero
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.nativeSelectedExpectationZero
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   nativeSelectedExpectationOneHere =
-    E1.nativeSelectedExpectationOne
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.nativeSelectedExpectationOne
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   PhysicalRealCauchyHere : (Nat → ℝ) → Set
   PhysicalRealCauchyHere =
-    E1.PhysicalRealCauchy
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.PhysicalRealCauchy
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   PhysicalRealConvergesHere : (Nat → ℝ) → ℝ → Set
   PhysicalRealConvergesHere =
-    E1.PhysicalRealConverges
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.PhysicalRealConverges
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   realCutoffTailHere : (Nat → ℝ) → Nat → Nat → ℝ
   realCutoffTailHere =
-    E1.realCutoffTail
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.realCutoffTail
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   physicalCauchyFromVanishingCutoffTailHere =
-    E1.physicalCauchyFromVanishingCutoffTail
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.physicalCauchyFromVanishingCutoffTail
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   absDifferenceCommuteHere =
-    E1.absDifferenceCommute
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.absDifferenceCommute
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   twoTimesHere =
-    E1.twoTimes
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.twoTimes
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   ActualSelectedOriginalSUNConvergenceHere :
     ActualNativeFiniteIntegrationHere →
     SelectedNativeCylinderAlgebraHere → Set₁
   ActualSelectedOriginalSUNConvergenceHere =
-    E1.ActualSelectedOriginalSUNConvergence
-      theory traceData exponential beta oneLink bilateral
-      {sequenceLimit = sequenceLimit} limitLaws quotient division
+    E1.GroupSelectedFinite.ActualSelectedOriginalSUNConvergence
+      groupHere value classValue exponential beta oneLink bilateral
+      algebra quotient division
 
   actualSelectedSequence :
     (selection : SelectedNativeCylinderAlgebraHere) →
-    E1.Observable selection →
+    E1.GroupSelectedFinite.Observable selection →
     Nat → ℝ
   actualSelectedSequence selection observable n =
-    nativeExpectationHere n (E1.selectedSection selection observable)
+    nativeExpectationHere n (E1.GroupSelectedFinite.selectedSection selection observable)
 
   actualSelectedIncrement :
     (selection : SelectedNativeCylinderAlgebraHere) →
-    E1.Observable selection →
+    E1.GroupSelectedFinite.Observable selection →
     Nat → ℝ
   actualSelectedIncrement selection observable n =
     absℝ
@@ -146,7 +149,7 @@ module _
 
   actualSelectedAdjacentBound :
     (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
+    (observable : E1.GroupSelectedFinite.Observable selection) →
     ∀ n →
     absℝ
       (actualSelectedSequence selection observable (suc n)
@@ -160,7 +163,7 @@ module _
   -- starting cutoff.  This is the only extra datum consumed below.
   record ActualNormalizedRefinementSource
       (selection : SelectedNativeCylinderAlgebraHere)
-      (observable : E1.Observable selection) : Set where
+      (observable : E1.GroupSelectedFinite.Observable selection) : Set where
     field
       increment : Nat → ℝ
       adjacentBound :
@@ -179,7 +182,7 @@ module _
 
   actualSelectedCauchyFromSource :
     (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
+    (observable : E1.GroupSelectedFinite.Observable selection) →
     ActualNormalizedRefinementSource selection observable →
     PhysicalRealCauchyHere
       (actualSelectedSequence selection observable)
@@ -192,7 +195,7 @@ module _
 
   actualSelectedCauchyFromCanonicalIncrement :
     (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
+    (observable : E1.GroupSelectedFinite.Observable selection) →
     (tailVanishes :
       ∀ epsilon → 0ℝ <ℝ epsilon →
       Σ Nat (λ threshold →
@@ -226,7 +229,7 @@ module _
 
   constantSelectedIncrementZero :
     (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
+    (observable : E1.GroupSelectedFinite.Observable selection) →
     (value : ℝ) →
     (pointwise :
       ∀ n → actualSelectedSequence selection observable n ≡ value) →
@@ -240,7 +243,7 @@ module _
 
   pointwiseConstantSource :
     (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
+    (observable : E1.GroupSelectedFinite.Observable selection) →
     (value : ℝ) →
     (pointwise :
       ∀ n → actualSelectedSequence selection observable n ≡ value) →
@@ -271,36 +274,36 @@ module _
     (finite : ActualNativeFiniteIntegrationHere) →
     (selection : SelectedNativeCylinderAlgebraHere) →
     ActualNormalizedRefinementSource
-      selection (E1.zeroObservable selection)
+      selection (E1.GroupSelectedFinite.zeroObservable selection)
   actualSelectedZeroSource finite selection =
-    pointwiseConstantSource selection (E1.zeroObservable selection) 0ℝ
+    pointwiseConstantSource selection (E1.GroupSelectedFinite.zeroObservable selection) 0ℝ
       (λ n → nativeSelectedExpectationZeroHere finite selection n)
 
   actualSelectedOneSource :
     (finite : ActualNativeFiniteIntegrationHere) →
     (selection : SelectedNativeCylinderAlgebraHere) →
     ActualNormalizedRefinementSource
-      selection (E1.oneObservable selection)
+      selection (E1.GroupSelectedFinite.oneObservable selection)
   actualSelectedOneSource finite selection =
-    pointwiseConstantSource selection (E1.oneObservable selection) 1ℝ
+    pointwiseConstantSource selection (E1.GroupSelectedFinite.oneObservable selection) 1ℝ
       (λ n → nativeSelectedExpectationOneHere finite selection n)
 
   actualSelectedZeroCauchy :
     (finite : ActualNativeFiniteIntegrationHere) →
     (selection : SelectedNativeCylinderAlgebraHere) →
     PhysicalRealCauchyHere
-      (actualSelectedSequence selection (E1.zeroObservable selection))
+      (actualSelectedSequence selection (E1.GroupSelectedFinite.zeroObservable selection))
   actualSelectedZeroCauchy finite selection =
-    actualSelectedCauchyFromSource selection (E1.zeroObservable selection)
+    actualSelectedCauchyFromSource selection (E1.GroupSelectedFinite.zeroObservable selection)
       (actualSelectedZeroSource finite selection)
 
   actualSelectedOneCauchy :
     (finite : ActualNativeFiniteIntegrationHere) →
     (selection : SelectedNativeCylinderAlgebraHere) →
     PhysicalRealCauchyHere
-      (actualSelectedSequence selection (E1.oneObservable selection))
+      (actualSelectedSequence selection (E1.GroupSelectedFinite.oneObservable selection))
   actualSelectedOneCauchy finite selection =
-    actualSelectedCauchyFromSource selection (E1.oneObservable selection)
+    actualSelectedCauchyFromSource selection (E1.GroupSelectedFinite.oneObservable selection)
       (actualSelectedOneSource finite selection)
 
   physicalCauchyFromConverges :
@@ -341,7 +344,7 @@ module _
 
   actualSelectedCauchyFromConvergence :
     (selection : SelectedNativeCylinderAlgebraHere) →
-    (observable : E1.Observable selection) →
+    (observable : E1.GroupSelectedFinite.Observable selection) →
     (target : ℝ) →
     PhysicalRealConvergesHere
       (actualSelectedSequence selection observable)
@@ -364,8 +367,8 @@ module _
   actualSelectedCauchyFromSelectedConvergence
       finite selection selected observable =
     actualSelectedCauchyFromConvergence selection observable
-      (E1.continuumExpectation selected observable)
-      (E1.originalWilsonCylinderConverges selected observable)
+      (E1.GroupSelectedFinite.continuumExpectation selected observable)
+      (E1.GroupSelectedFinite.originalWilsonCylinderConverges selected observable)
 
   ----------------------------------------------------------------------
   -- The remaining physical obligation is now explicit:
@@ -378,3 +381,29 @@ module _
   -- an actual adjacent-cutoff normalized increment estimate, or a
   -- same-object coupling/thermodynamic-limit source that yields one.
   ----------------------------------------------------------------------
+
+
+-- Historical argument order remains only a compatibility specialization.
+
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    {sequenceLimit : Seq.RealSequenceLimitByVanishingError}
+    (limitLaws : RealLimit.CanonicalRealLimitLaws sequenceLimit)
+    (quotient :
+      Quotient.RealQuotientConvergenceAuthority
+        (RealLimit.Converges sequenceLimit))
+    (division :
+      Division.RealDivisionAlgebra
+        (RealLimit.canonicalCylinderAlgebra limitLaws) quotient)
+  where
+
+  open GroupRefinement (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
+    (RealLimit.canonicalCylinderAlgebra limitLaws) quotient division public
