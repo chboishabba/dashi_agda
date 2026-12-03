@@ -414,7 +414,7 @@ lowHighClash w u lo nn l h = clash
 
 routeChildInside : ∀ {n} {c : Cylinder n} {p : Site (suc n)}
   (a : Axis3) (r : Route (splitChild (free c) a) p) t fs u lo →
-  Inside u (lo + routeOffset (through a r) t fs) (triangle (leaf p) t fs) →
+  Inside u (lo + routeOffset (through {c = c} a r) t fs) (triangle (leaf p) t fs) →
   Inside u (lo + before (childWeight c t fs) a) (childWeight c t fs a)
 routeChildInside {c = c} {p = p} a r t fs u lo h =
   routeInside r t fs u (lo + before (childWeight c t fs) a)
@@ -426,11 +426,11 @@ routeUnique : ∀ {n} {c : Cylinder n} {p q : Site n}
   Inside u (lo + routeOffset r t fs) (triangle (leaf p) t fs) →
   Inside u (lo + routeOffset s t fs) (triangle (leaf q) t fs) → p ≡ q
 routeUnique (atLeaf p) (atLeaf .p) t fs u lo h k = refl
-routeUnique (through {c = c} axis-low r) (through axis-low s) t fs u lo h k =
+routeUnique {p = p} {q = q} (through {c = c} axis-low r) (through axis-low s) t fs u lo h k =
   routeUnique r s t fs u (lo + before (childWeight c t fs) axis-low)
-    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+    (subst (λ z → Inside u z (triangle (leaf p) t fs))
       (sym (RP.+-assoc lo (before (childWeight c t fs) axis-low) (routeOffset r t fs))) h)
-    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+    (subst (λ z → Inside u z (triangle (leaf q) t fs))
       (sym (RP.+-assoc lo (before (childWeight c t fs) axis-low) (routeOffset s t fs))) k)
 routeUnique (through {c = c} axis-low r) (through axis-mid s) t fs u lo h k =
   ⊥-elim (lowMidClash (childWeight c t fs) u lo
@@ -444,11 +444,11 @@ routeUnique (through {c = c} axis-mid r) (through axis-low s) t fs u lo h k =
   ⊥-elim (lowMidClash (childWeight c t fs) u lo
     (routeChildInside {c = c} axis-low s t fs u lo k)
     (routeChildInside {c = c} axis-mid r t fs u lo h))
-routeUnique (through {c = c} axis-mid r) (through axis-mid s) t fs u lo h k =
+routeUnique {p = p} {q = q} (through {c = c} axis-mid r) (through axis-mid s) t fs u lo h k =
   routeUnique r s t fs u (lo + before (childWeight c t fs) axis-mid)
-    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+    (subst (λ z → Inside u z (triangle (leaf p) t fs))
       (sym (RP.+-assoc lo (before (childWeight c t fs) axis-mid) (routeOffset r t fs))) h)
-    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+    (subst (λ z → Inside u z (triangle (leaf q) t fs))
       (sym (RP.+-assoc lo (before (childWeight c t fs) axis-mid) (routeOffset s t fs))) k)
 routeUnique (through {c = c} axis-mid r) (through axis-high s) t fs u lo h k =
   ⊥-elim (midHighClash (childWeight c t fs) u lo
@@ -462,11 +462,11 @@ routeUnique (through {c = c} axis-high r) (through axis-mid s) t fs u lo h k =
   ⊥-elim (midHighClash (childWeight c t fs) u lo
     (routeChildInside {c = c} axis-mid s t fs u lo k)
     (routeChildInside {c = c} axis-high r t fs u lo h))
-routeUnique (through {c = c} axis-high r) (through axis-high s) t fs u lo h k =
+routeUnique {p = p} {q = q} (through {c = c} axis-high r) (through axis-high s) t fs u lo h k =
   routeUnique r s t fs u (lo + before (childWeight c t fs) axis-high)
-    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+    (subst (λ z → Inside u z (triangle (leaf p) t fs))
       (sym (RP.+-assoc lo (before (childWeight c t fs) axis-high) (routeOffset r t fs))) h)
-    (subst (λ z → Inside u z (triangle (leaf _) t fs))
+    (subst (λ z → Inside u z (triangle (leaf q) t fs))
       (sym (RP.+-assoc lo (before (childWeight c t fs) axis-high) (routeOffset s t fs))) k)
 
 
@@ -478,3 +478,55 @@ observeLeafConverse : ∀ {n} (p : Site n) t (fs : List (Factors n)) u →
 observeLeafConverse p t fs u h with observeComplete t fs u
   (routeInside (siteRoute p) t fs u 0ℚ h)
 ... | r , eq = r , (eq , routeUnique (route r) (siteRoute p) t fs u 0ℚ (admitted r) h)
+
+
+-- The address itself determines the first free digit: coarsen only
+-- the last axis until the current fixed prefix is reached.
+lastAxis : ∀ {n} → Site (suc n) → Axis3
+lastAxis (H.address-refine p (H.block-cons a H.block-root)) = a
+
+firstFreeAxis : ∀ {n} → Cylinder n → Site (suc n) → Axis3
+firstFreeAxis (leaf q) p = lastAxis p
+firstFreeAxis (free c) p = firstFreeAxis c (H.coarsen p)
+
+-- Forgetting the last coordinate transports a route, not its measure.
+-- Structural recursion is on the actual route.
+coarsenRoute : ∀ {n} (c : Cylinder n) {p : Site (suc n)} →
+  Route (free c) p → Route c (H.coarsen p)
+coarsenRoute (leaf q) (through a (atLeaf .(append q a))) = atLeaf q
+coarsenRoute (free c) (through a r) =
+  through a (coarsenRoute (splitChild (free c) a) r)
+
+firstFreeExact : ∀ {n} (c : Cylinder n) {p : Site (suc n)} (a : Axis3) →
+  Route (splitChild (free c) a) p → firstFreeAxis c p ≡ a
+firstFreeExact (leaf q) a (atLeaf .(append q a)) = refl
+firstFreeExact (free c) a r =
+  firstFreeExact c a (coarsenRoute (splitChild (free c) a) r)
+
+-- Same native site forces the same first child, even when mass is zero.
+-- Thus the offset does not depend on the choice of route witness.
+routeOffsetUnique : ∀ {n} {c : Cylinder n} {p : Site n}
+  (r s : Route c p) t fs → routeOffset r t fs ≡ routeOffset s t fs
+routeOffsetUnique (atLeaf p) (atLeaf .p) t fs = refl
+routeOffsetUnique (through {c = c} a r) (through b s) t fs
+  with trans (sym (firstFreeExact c a r)) (firstFreeExact c b s)
+... | refl = cong (before (childWeight c t fs) a +_)
+  (routeOffsetUnique r s t fs)
+
+canonicalAdmission : ∀ {n} {t : Nat} {fs : List (Factors n)} {u : ℚ} →
+  (h : Receipt (whole n) t fs u 0ℚ) →
+  Inside u (0ℚ + routeOffset (siteRoute (site h)) t fs)
+    (triangle (leaf (site h)) t fs)
+canonicalAdmission {t = t} {fs = fs} {u = u} h =
+  subst (λ z → Inside u (0ℚ + z) (triangle (leaf (site h)) t fs))
+    (routeOffsetUnique (route h) (siteRoute (site h)) t fs) (admitted h)
+
+-- Actual observation fibre, in both directions with the same canonical
+-- interval. This is the deterministic event identity; probability
+-- transport and integer scaling are separate.
+observeLeafSound : ∀ {n} (p : Site n) t (fs : List (Factors n)) u →
+  Σ (Receipt (whole n) t fs u 0ℚ) (λ h → (observe t fs u ≡ just h) × (site h ≡ p)) →
+  Inside u (0ℚ + routeOffset (siteRoute p) t fs) (triangle (leaf p) t fs)
+observeLeafSound p t fs u (h , eq , sp) =
+  subst (λ q → Inside u (0ℚ + routeOffset (siteRoute q) t fs)
+    (triangle (leaf q) t fs)) sp (canonicalAdmission h)
