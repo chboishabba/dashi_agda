@@ -25,9 +25,10 @@ open import Agda.Builtin.Sigma using (Σ; _,_)
 open import Data.Unit using (⊤)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Vec.Base using (Vec; []; _∷_)
-open import Relation.Binary.PropositionalEquality using (cong; trans)
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
 
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; 1ℝ; _≤ℝ_; _<ℝ_)
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; 1ℝ; _≤ℝ_; _<ℝ_; _+ℝ_; _-ℝ_; _*ℝ_;
+    subNonnegative; subAddCancel; +-comm; +-identityʳ; +-mono-≤; ≤ℝ-refl)
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.CompactLieAnalyticPackage as Analytic
 
@@ -192,3 +193,97 @@ module AdmittedHaarProduct
   admittedStrictlyPositive positive (suc n) f (slices , outer) pointwise =
     positive _ outer (λ x → admittedStrictlyPositive positive n
       (λ tail → f (x ∷ tail)) (slices x) (λ tail → pointwise (x ∷ tail)))
+
+
+  -- Use pointwise versions of the one-link linearity laws: all three
+  -- operands are already admitted. This avoids identifying distinct
+  -- integrability proofs or asserting a total integral.
+  OneAdd : Set
+  OneAdd =
+    ∀ (f g h : Link → ℝ) (pf : Analytic.Integrable haar f)
+      (pg : Analytic.Integrable haar g) (ph : Analytic.Integrable haar h) →
+    (∀ x → h x ≡ f x +ℝ g x) →
+    Analytic.integral haar h ph ≡
+      Analytic.integral haar f pf +ℝ Analytic.integral haar g pg
+
+  OneScale : Set
+  OneScale =
+    ∀ (a : ℝ) (f h : Link → ℝ) (pf : Analytic.Integrable haar f)
+      (ph : Analytic.Integrable haar h) →
+    (∀ x → h x ≡ a *ℝ f x) →
+    Analytic.integral haar h ph ≡ a *ℝ Analytic.integral haar f pf
+
+  admittedAdd :
+    OneAdd → ∀ n (f g h : Vec Link n → ℝ)
+      (pf : ProductAdmitted n f) (pg : ProductAdmitted n g)
+      (ph : ProductAdmitted n h) →
+    (∀ v → h v ≡ f v +ℝ g v) →
+    admittedIntegral n h ph ≡ admittedIntegral n f pf +ℝ admittedIntegral n g pg
+  admittedAdd add zero f g h pf pg ph same = same []
+  admittedAdd add (suc n) f g h (fs , fp) (gs , gp) (hs , hp) same =
+    add _ _ _ fp gp hp (λ x → admittedAdd add n
+      (λ tail → f (x ∷ tail)) (λ tail → g (x ∷ tail))
+      (λ tail → h (x ∷ tail)) (fs x) (gs x) (hs x)
+      (λ tail → same (x ∷ tail)))
+
+  admittedScale :
+    OneScale → ∀ n a (f h : Vec Link n → ℝ)
+      (pf : ProductAdmitted n f) (ph : ProductAdmitted n h) →
+    (∀ v → h v ≡ a *ℝ f v) →
+    admittedIntegral n h ph ≡ a *ℝ admittedIntegral n f pf
+  admittedScale scale zero a f h pf ph same = same []
+  admittedScale scale (suc n) a f h (fs , fp) (hs , hp) same =
+    scale a _ _ fp hp (λ x → admittedScale scale n a
+      (λ tail → f (x ∷ tail)) (λ tail → h (x ∷ tail))
+      (fs x) (hs x) (λ tail → same (x ∷ tail)))
+
+  admittedMonotone :
+    OneAdd → OneNonnegative →
+    ∀ n (f g : Vec Link n → ℝ)
+      (pf : ProductAdmitted n f) (pg : ProductAdmitted n g) →
+    ProductAdmitted n (λ v → g v -ℝ f v) →
+    (∀ v → f v ≤ℝ g v) →
+    admittedIntegral n f pf ≤ℝ admittedIntegral n g pg
+  admittedMonotone add positive n f g pf pg pd below =
+    let d = λ v → g v -ℝ f v
+        a = admittedIntegral n f pf
+        b = admittedIntegral n d pd
+        bNN = admittedNonnegative positive n d pd (λ v → subNonnegative (below v))
+        sumEq = admittedAdd add n f d g pf pd pg
+          (λ v → sym (trans (+-comm (f v) (d v)) (subAddCancel (g v) (f v))))
+    in subst (λ upper → a ≤ℝ upper) (sym sumEq)
+      (subst (λ lower → lower ≤ℝ a +ℝ b) (+-identityʳ a)
+        (+-mono-≤ ≤ℝ-refl bNN))
+
+  -- Admitted bilateral translations, as pointwise laws with evidence.
+  -- The translated function may be represented by a different witness.
+  OneBilateral : Set
+  OneBilateral =
+    ∀ (l r : Link) (f g : Link → ℝ)
+      (pf : Analytic.Integrable haar f) (pg : Analytic.Integrable haar g) →
+    (∀ x → g x ≡ f (Core.multiply groupHere
+      (Core.multiply groupHere l x) r)) →
+    Analytic.integral haar g pg ≡ Analytic.integral haar f pf
+
+  translateVector :
+    ∀ {n} → Vec Link n → Vec Link n → Vec Link n → Vec Link n
+  translateVector [] [] [] = []
+  translateVector (l ∷ ls) (r ∷ rs) (x ∷ xs) =
+    Core.multiply groupHere (Core.multiply groupHere l x) r ∷
+      translateVector ls rs xs
+
+  admittedGaugeVectorInvariant :
+    OneBilateral → ∀ n (left right : Vec Link n)
+      (f g : Vec Link n → ℝ)
+      (pf : ProductAdmitted n f) (pg : ProductAdmitted n g) →
+    (∀ v → g v ≡ f (translateVector left right v)) →
+    admittedIntegral n g pg ≡ admittedIntegral n f pf
+  admittedGaugeVectorInvariant bilateral zero [] [] f g pf pg same = same []
+  admittedGaugeVectorInvariant bilateral (suc n) (l ∷ ls) (r ∷ rs)
+      f g (fs , fp) (gs , gp) same =
+    bilateral l r _ _ fp gp
+      (λ x → admittedGaugeVectorInvariant bilateral n ls rs
+        (λ tail → f (Core.multiply groupHere (Core.multiply groupHere l x) r ∷ tail))
+        (λ tail → g (x ∷ tail))
+        (fs (Core.multiply groupHere (Core.multiply groupHere l x) r))
+        (gs x) (λ tail → same (x ∷ tail)))
