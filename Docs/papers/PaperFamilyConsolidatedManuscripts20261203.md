@@ -1,5 +1,7 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+[Current source-specific quantitative proofs](PaperFamilyActualSourceQuantitative20261203.md) records the new owner-branch mathematical work and explicit remaining hypotheses. Three source programmes advanced; no fresh native or full physical promotion.
+
 [Restored and growing source audit](PaperFamilyRestoredAndGrowingSourceAudit20261203.md) governs the latest statement-first recheck: actual gravity orbit/kinetic acceptance, restored Wilson transports, cyclic action, DHR authority, parity-projected Higgs donor, source-specific factor transport and original Monster source custody. No new kernel or physical promotion.
 
 The [statement-first proof frontier](PaperFamilyStatementFirstFourTargets20261203.md) supersedes iteration-number-based task descriptions. Historical module/round identifiers remain provenance only; the migration is structurally reconciled and its acceptance partial. Paper0 native source, actual marked expectation, original NS late-entry interval, and marked Monster acquisition govern the current cut.
