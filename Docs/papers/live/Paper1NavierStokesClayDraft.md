@@ -1,19 +1,31 @@
 # Paper 1 Draft: Periodic Navier–Stokes Signed-Commutator Reduction and Shared Analytic Frontier
 
-## Correction-first source-body re-audit — 3 December 2026
+Author: Johl Brown
+
+Revised 3 December 2026. Live conditional manuscript; no theorem promotion.
+
+## Abstract
+
+We study the unforced periodic three-dimensional Navier–Stokes problem via the original ordered Fourier–Galerkin dynamics, signed helical rows and critical-time continuation. Exact conditional reductions and original-carrier counterexamples distinguish valid identities from invalid uniform estimates. The unrestricted R734/R752 W2 and universal R820–825 reserve fail on real finite Fourier witnesses; neither is a PDE breakdown. Existing literal-row, common local-ED, Q4+E derivative/FTC and continuation compilers reduce valid alternatives to actual uniform analytic inputs. Source-written finite polynomial ODE, reality/divergence/mean preservation, integrated energy tail and pressure-summability reductions strengthen the original carrier. Arbitrary-horizon uniform critical continuation and continuum identification remain unresolved. Whole-space A, periodic B and forced C/D are separate alternatives.
+
+## Main results and proof dependencies
+
+### Original-carrier conditional theorem
+For periodic B, start with the actual finite projected Fourier–Galerkin polynomial ODE, conjugate reality, transverse modes and mean preservation. Given a valid cutoff-uniform critical-time estimate or independent continuation criterion, and the original compactness/PDE hypotheses, the existing continuum/BKM compiler yields the corresponding conditional regularity conclusion. Local ODE and energy do not independently prove these hypotheses.
+
+### Signed estimates and negative controls
+The R752 W2 and universal four-helicity reserve are refuted without proving blow-up. In the distinct literal-row route, B1–B4 feed the existing common local-ED compiler; B_localED is not an independent leaf. In Q4+E, derivative/FTC, endpoint splitting and negative endpoint producer exist; integrated Gram and positive terminal amplitude are actual remaining estimates if using this route. Q5 is fallback, not mandatory. Pressure summability follows from same raw/projected ordered cells once the actual nonzero coordinate and summability coercion are supplied; zero output is separate. Do not integrate a spatial D^(3/2) bound from ordinary energy alone.
+
+### Exact frontier
+Actual arbitrary-horizon finite continuation, valid uniform critical-time budget and compactness/distributional PDE; independent whole-space A; pinned original C/D admission or separate verified unforced-breakdown certificate. No requirement to prove all alternatives.
+
+## Original source theorem owners
 
 Actual master [NSClayFacingBLiteralRowAnalyticMaxCut20261004Exact.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/NSClayFacingBLiteralRowAnalyticMaxCut20261004Exact.agda) (8834636f) constructs literalRowsBuildPhysicalFamily by transporting four B1–B4 row inequalities to CommonLocalEDAnalyticLeaves. B_localED, shell receipt reconstruction and row-to-family compiler are NOT independent open leaves. [NSClayFacingBFinalAnalyticFrontier20261004Exact.agda](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Closure/NSClayFacingBFinalAnalyticFrontier20261004Exact.agda) (8218cf43) already composes Q4+E derivative/FTC, endpoint split, negative endpoint producer and positive terminal amplitude reduction; Q5 is fallback, not prerequisite. Conditional continuum/BKM compiler exists. Its inputs and actual uniform B4/B1–3 and Q4/positive-terminal estimates are not supplied by the wrapper. Preserve refuted R823/universal W2. Newer Lean #123 head 5d011010d388ec0b98b2739ef7304048dee6a55a remains source-written; do not equate its local ODE proof with continuum continuation. Existing alternate sufficient routes need not all be proved.
 
-This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
+## Technical derivations and historical source record
 
-## Current proof-state reconciliation — 3 December 2026
-
-The advanced [Paper 1 on #1551](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper1NavierStokesClayDraft.md) corrects the historical R752/R734 unrestricted W2: the original six-mode positive-helicity counterexample refutes it; the real radius-four witness also defeats the universal R820/R823/R825 reserve. Neither is a PDE breakdown. W1 remains unpaid; the older conditional identities are useful but not the preferred unconditional proof route.
-
-Source-written Lean #123 constructs the actual cutoff Banach-state C1 RHS, local Picard–Lindelöf existence, modal reality on a common ball, divergence/mean invariance and integrated dissipation-tail consumers (Section 20: 1312 independent exact convolution/viscous symmetry controls). Section 21k derives pressure summability from summable raw and projected cells at a nonzero output component; at zero the pressure cell vanishes. Remaining local weld: norm-summable-to-summable coercion, actual nonzero coordinate choice and same-witness pressure decomposition. Still unpaid: arbitrary-horizon actual Galerkin continuation, uniform critical-time bound or independent valid continuation criterion, compactness/distributional PDE and regularity; Lane A needs its own whole-space transfer. Forced C/D pinned original admission and unforced breakdown certificate are separate. [cross-Clay proof ledger, through Section 21k](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) reports missing native toolchains/original upstream inputs; no kernel acceptance. Do not use spatial E^(1/2)D^(3/2) as an integrable estimate from energy alone.
-
-Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
-
+Full expanded [owner manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper1NavierStokesClayDraft.md) (blob `c78c56c2cbc00b46d2a752e42624945593addfa0`) and distinct branch supplements retained below. Earlier abstracts and dated status/priority statements are historical where superseded by the current mathematical contribution. Branch-specific links are pinned; no proof branches are merged. No fresh kernel, local run or external acceptance asserted.
 
 Author: Johl Brown  
 Original Paper-1 draft date: `2026-06-09`  
@@ -22,11 +34,91 @@ A/B/C/D nomenclature correction: `2026-09-15 09:32 AEST (UTC+10)`
 Clay max-cut reconciliation: `2026-09-23 AEST (UTC+10)`  
 Status: live analytic manuscript draft; conditional; non-promoting
 
-## Abstract
 
-This manuscript studies the original periodic Navier–Stokes signed Galerkin reduction, its exact conditional identities and its obstructions. Lane A is unforced whole-space regularity, B unforced periodic regularity, C forced whole-space breakdown, D forced periodic breakdown. The unrestricted R734/R752 W2 payment and the later universal R820/R823/R825 reserve are refuted on original finite Fourier carriers; neither is a PDE breakdown. The current construction uses actual ordered finite modal dynamics, pressure projection, reality, divergence, finite energy and tail consumers. A valid uniform critical-time budget or independent continuation theorem and continuum attachment remain necessary. A is separate; C/D original source admission and unforced breakdown have distinct verification requirements. No unconditional regularity claim.
 
-## 1. Historical four-lane conditional Lane-B cutset (not a universal proof)
+
+
+
+## Historical source-era Current proof state — 28 November 2026, Section 16
+
+The original Fourier pressure split uses the same ordered advective cell, with pressureCell = −(k·u)(k·v)/|k|² and zero longitudinal work against a transverse output. The integrated half-weight limit theorem gives strong weighted modal error convergence from the original unweighted error and a uniform squared-radius moment; its actual trajectory attachment remains pending. Lean #123 (`ad808cfed463`, `578de5f4742c`). This is not a supremum-in-time critical estimate, a smooth global solution or a full physical pressure reconstruction. Forced C/D source replay now rejects untracked/deleted local proof inputs (`a66aa599c155`); native pin still unavailable. Unforced profile/certificate absent as recorded in Section 15. [Section 16](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
+
+## Historical source-era Current proof state — 28 November 2026, Section 15
+
+The whole-space A route now has the actual signed advective involution on Cartesian frequencies, transported through Lebesgue translation/reflection and Fubini (Lean #123, `7b924eacace0`), conditional on integrability of the two actual weighted folds. For both A and B, the quarter-weight difference has the exact physical radial numerator |p|²+2p·q and division-free zero seam (`922c41261367`). The time-uniform signed critical bound, localization and physical PDE continuation remain open. The local Gaussian-polynomial Fourier fixture has nonzero exact normalized signed transfer, not a nonlinear trajectory.
+
+The forced C/D direct source spines now consume the existing canonical Fefferman transport and require its terminal fresh replay (`0895759c0657`, `82cf5183f679`). Native execution is still unavailable. Rechecking the unforced original pinned and current main README confirms that the physical certificate and external rigorous interval verifier are not yet in the source; prior conditional coercivity consumers remain. No new unforced profile is asserted. See [Section 15](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
+
+## Historical source-era Current proof state — 28 November 2026, cross-Clay P0 (Section 14)
+
+The periodic construction now has a source-written joint energy–dissipation inequality on the same modal subsequence (Lean #123, `c778a128d53d`): both positive sums are summable and their combined budget is the original initial energy. The exact weighted nonlinear commutator uses the physical energy involution (p,q) ↦ (−p,p+q), retaining the signed weight difference w(p+q)−w(q) (`80d388848b36`). This is not a uniform bound for the critical signed time integral; the prior counterexamples remain operative. Whole-space localization and measure transport, physical-space limit reconstruction, and critical continuation remain open.
+
+For C/D the pinned original forced-source declarations were reopened and all five audited source/toolchain blobs matched; the local admission runner now requires fresh isolated terminal kernel replay (`492a87dc3f44`). No replay occurred here. The unforced branch has the literal five-channel interval margin compiler (`ac8438c1f43f`), conditional on actual profile-derived intervals and Hardy/cover bounds. No nonzero physical profile or certificate is supplied by that compiler. These alternatives must not be conflated with an unconditional regularity proof.
+
+All new Lean bodies remain pending native elaboration. Exact local algebraic controls are recorded in the consolidated [P0 roadmap, Section 14](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
+
+## Historical source-era Current proof state — 28 November 2026 (periodic modal limit and N2e)
+
+Supersedes the earlier prospective compactness paragraph. Lean #123 now has source-written simultaneous modal extraction, actual original initial projection and integrated strong Fourier convergence. The compact countable product of Arzelà–Ascoli closures on [0,T] gives one strictly increasing cutoff subsequence with uniform convergence of each fixed complex Fourier coordinate. The actual energy identity supplies all finite-subset mass/dissipation bounds, and the limit inherits initial data, zero mean, reality and transversality. The finite-prefix/tail theorem proves summability of the modal squared error integrals and convergence of their sum to zero.
+
+The nonlinear fixed-output series uses the actual signed -i projected divergence coefficient and the unique reflected translate q=k-p. It is absolutely summable in the energy ball and equals the original finite ordered forcing on retained outputs. For integrated squared modal error e, the norm of the nonlinear primitive difference at fixed output is bounded by |k|(e/ε+εBT), ε>0, so the original real modal FTC passes to the selected limit on every subinterval of this fixed horizon. [Original modal integral limit](https://github.com/chboishabba/dashi_lean4/commit/bf45a06a72b9762761948d3784e23790434624e8). This is a finite-horizon weak Fourier integral equation, pending native elaboration; physical-space Parseval/Tonelli, limit energy inequality, distributional pressure and global horizon compatibility are not yet supplied as a native PDE solution.
+
+The actual N2e fractional transfer now has the original weighted energy-square FTC, with w_k=|k|^(1/2), E'_a=T_a−2νD_a and E_a(T)^2−E_a(0)^2=2∫E_aT_a−4ν∫E_aD_a, all on the same finite physical trajectory. Finite Fourier Cauchy gives E_(1/4)^4≤E^3 D and hence ∫E_(1/4)^4≤B^4/(2ν) under the original energy identity. [Actual fractional FTC](https://github.com/chboishabba/dashi_lean4/commit/be8490b51e2344322a7e9bcffe834b17222e2753). The actual cutoff-uniform signed transfer ceiling remains P0; integrated convergence alone cannot pay the critical norm or smooth continuation. Whole-space A still requires the Euclidean source localization and measure limit. No reinstatement of refuted R645/R726/R734/R820 routes. Exact 192975 local regression controls passed on algebraic fixtures, not native kernels or full nonlinear trajectories. [Section 13 controlling proof ledger](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
+
+## Historical source-era Current proof state — 28 November 2026 (P0)
+
+The original finite-cutoff Galerkin RHS now has a source-written Picard–Lindelöf local trajectory, full reflected-field equivariance F_N(Ru)=R F_N(u), local reality by ODE uniqueness, longitudinal heat preservation and mean-zero support. Lean #123 `NavierStokesActualPhysicalLocalEnergyFlowExact.lean` ([38eb54564b6e](https://github.com/chboishabba/dashi_lean4/commit/38eb54564b6e69ac28eb0d319fb7c6dcccae85df)) composes these on the SAME finite curve, initial data and positive existence interval with the actual finite energy FTC E_N(t)+2ν∫D_N=E_N(0). The interval FTC no longer requires continuity beyond the interval. Source-written, not yet elaborated. This advances the trajectory/invariant cut, not the signed critical-time estimate: finite maximal continuation, cutoff-independent critical budget, whole-space measure realization and continuum continuation remain P0. R734/W2 and R820–825 are still refuted, not viable universal routes.
+
+Forced C/D use the existing original direct source terms and fail-closed pinned admission; unforced breakdown instead needs the independent Alpöge–Buckmaster physical certificate (absent from the inspected upstream release) and full coercivity. No new native admission or Clay result. See the [current endpoint roadmap](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
+
+
+## Historical source-era Current proof state — 28 November 2026 (clopen energy continuation)
+
+The original R27/R29/R30 finite-flow reducers and Base369 nested-prefix topology are now joined in Lean #123 by actual real ODE solution-chart agreement: the equality set on a connected common existence interval is closed by continuity and open by local uniqueness. The literal energy sublevel K_N(B)={u:E_N(u)≤B} at fixed cutoff is compact in its finite real coefficient space, with each coordinate bounded by sqrt(B). It is not ambient clopen. A finite subcover of local Picard charts yields a positive restart radius at fixed N; compatible overlap gluing gives the source-written arbitrary-forward-horizon finite physical flow with transverse, conjugate-real and mean-zero conditions and the original energy identity. See [actual global flow](https://github.com/chboishabba/dashi_lean4/commit/958e62961bc619822aca6da13f85d28a998663d4).
+
+The genuine closed real ternary refinement cells have shared endpoints and shrinking diameters; the nested compact singleton construction is distinct from the symbolic clopen address cylinder. The original energy/dissipation gives time-integrated high-frequency L² tail ≤E0/(2νR²) and squared homogeneous H^(1/2) tail ≤E0/(2νR). The fixed-output ordered resonance p+q=k has injective projections to both inputs; using the existing physical Leray contraction, each input mass fold costs at most E_N, so |F_N(k)_i|≤|k|E_N and the fixed-mode time Lipschitz bound is ν|k|² sqrt(B)+|k|B. The finite-prefix diagonal subsequence and full original nonlinear PDE limit remain to be constructed. This is weak/strong integrated compactness preparation, not a cutoff-uniform critical-time budget or pointwise H^(1/2) control. Energy balls across unbounded cutoffs are not strongly precompact (distinct transverse unit shear modes have constant energy and pairwise separated norms). R734/R820/R645/R726 negative controls remain.
+
+Source-written pending native kernel. Exact local 177062/177062 regression controls on ternary geometry, heat shears, tail budgets and Gaussian-rational original fixed-mode force; no full nonlinear time integration. [Section 12 proof ledger](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) records source and matching Git blobs. No CI, no Clay result.
+
+## Earlier abstract and theorem formulation (source provenance)
+This manuscript records the current proof-critical **periodic** Navier–Stokes
+reduction in DASHI. The programme freezes the Clay alternatives as four separate
+lanes:
+
+```text
+Lane A = unforced whole-space R^3 regularity
+Lane B = unforced periodic T^3 regularity
+Lane C = forced whole-space breakdown
+Lane D = forced periodic breakdown
+```
+
+The active manuscript construction is **Lane B**, with a parallel independent
+Lane A programme. The September R752 dyadic-difference reduction is retained
+as an exact conditional identity, but its unrestricted W2 positive-margin
+payment is **refuted** by the October 27 real six-mode positive-helicity
+counterexample on the original dyadic carrier. The later complete four-helicity
+R820/R823/R825 universal reserve also fails on the original radius-four real
+Fourier witness. Neither counterexample is a breakdown of Navier–Stokes.
+
+The November source-written work instead constructs the original signed
+ordered Galerkin RHS, the real-time mixed-helical trace, coherent Cauchy
+Laplace realization and ordinary finite energy equality. The quartic Gram
+and the quintic R406 remainder must not be identified. A valid cutoff-uniform
+critical-time estimate (or an independent critical continuation theorem),
+actual trajectory and continuum attachment remain open. No absolute spatial
+majorant proportional to E^(1/2) D^(3/2) can be integrated using only the
+ordinary energy budget without an additional bound. Section 1 records the
+historical conditional identities; the current roadmap states the repaired
+frontier. The manuscript is a conditional reduction and obstruction study,
+not an unconditional global regularity claim.
+
+Lane A remains an independent unforced whole-space obligation. Periodic B proof
+progress does not imply whole-space A proof progress, and A does not imply B,
+unless an explicit transfer theorem is constructed. Lanes C/D are
+forced-breakdown BIDI verification/provenance lanes and do not settle either
+unforced alternative.
+
+## 1. Historical conditional four-lane cutset
 
 The historical R752 periodic-B interface is an exact conditional compiler, not an available universal proof:
 
@@ -105,7 +197,7 @@ requiring that pointwise strengthening:
 \]
 
 Therefore the derivative attack has resolved the representation question but
-does not establish W2. The later original-carrier counterexample refutes its unrestricted form; the exact identity still identifies the failed payment.
+has **not** closed W2. It shows precisely what W2 is.
 
 R744--R751 sharpen that exact representation further. R744 places literal
 critical production on the same complete zero-masked physical triad
@@ -146,7 +238,7 @@ the same local carrier. R747/R746 identify
 }
 \]
 
-This is the exact historical W2 analytic surface, not a universally valid estimate. The R742 packet-versus-combined
+This is the exact historical W2 analytic surface; its universal positivity is refuted. The R742 packet-versus-combined
 inequality remains an exact alternate coordinate, not a separate theorem.
 
 W1 remains
@@ -163,8 +255,9 @@ without circularity, because W1+W2 are being used to construct the uniform
 \(H^{1/2}\) barrier.
 
 The R723/R730 direct-combined cut is an exact alternate terminal presentation.
-R726 plus strict-margin literal-R406 production remain a sufficient
-factorization of R730, not mandatory independent leaves.
+R726 plus strict-margin literal-R406 production give a conditional
+factorization of R730, not mandatory leaves. Their unrestricted signed
+comparison and strict-margin premises fail on physical witnesses.
 
 ### Historical/alternate direct-companion route
 
@@ -468,9 +561,9 @@ A configured workflow is not itself a kernel receipt.
 | R503 | direct companion -> R415 compiler | compiler constructed; direct budget itself still open | alternate Lane-B producer/compiler spine | certification tracked independently |
 | R568 | commutator-only spacetime leaf | interface constructed; producer payment open | historical/alternate Lane-B producer lane | no producer receipt until an inhabitant is actually proved |
 | R572 | direct leaf-A compiler | constructed given listed receipts | alternate Lane-B compiler | source/workflow status does not constitute R568 proof |
-| R733-R736 | Q_+- endpoint weld and shared-weighted two-leaf recut | exact coordinate reductions; W1 open, unrestricted W2 refuted | historical Lane-B frontier precursor | source-written; head-specific kernel receipt not claimed here |
-| R737-R743 | augmented derivative, cancellation, packet/combined W2 normal form | derivative and same-object reductions source-written; unrestricted payment refuted | historical frontier precursor | source-written/static-audited; no fresh kernel receipt claimed |
-| R744-R752 | complete physical carrier, swap pairing, two actual dyadic differences, same-shell vanishing, integrated residual | exact carrier reductions closed; W1 and residual nonnegativity open | **current Lane-B analytic frontier** | source-written/static-audited; no fresh kernel receipt claimed |
+| R733-R736 | Q_+- endpoint weld and shared-weighted two-leaf recut | exact coordinate reductions; W1/W2 payments open | current Lane-B frontier precursor | source-written; head-specific kernel receipt not claimed here |
+| R737-R743 | augmented derivative, cancellation, packet/combined W2 normal form | derivative and same-object reductions closed; packet/combined payment open | current frontier precursor | source-written/static-audited; no fresh kernel receipt claimed |
+| R744-R752 | complete physical carrier, swap pairing, two actual dyadic differences, same-shell vanishing, integrated residual | exact carrier reductions source-written; W1 open; unrestricted residual nonnegativity refuted | historical conditional compiler; unrestricted W2 refuted | source-written/static-audited; no fresh kernel receipt claimed |
 
 This table is intentionally conservative. Later validation work may upgrade a
 `CertificationStatus` without changing the underlying mathematical theorem.
@@ -541,19 +634,9 @@ internal results receive their own mathematical credit; earlier DASHI objects
 receive only the ancestry/priority statement supported by dated source.
 Citation does not import proof or certification.
 
-## Current roadmap — original A/B carrier and critical continuation
+## Historical source-era Current roadmap (superseded September route)
 
-1. Pay native proof elaboration of the actual finite polynomial Galerkin RHS, local existence, reality/divergence/mean preservation and finite energy/tail source consumers, then actual continuation on arbitrary compact time intervals.
-2. Attach pressure summability to the actual raw/projected ordered cells and same-witness pressure decomposition, retaining the zero-output branch and nonzero coordinate witness.
-3. Derive a valid cutoff-uniform signed critical-time budget (N2e or another independently valid continuation criterion), and prove compactness, the actual distributional PDE and smooth continuation. Ordinary energy does not bound the required time integral of a spatial D^(3/2) majorant.
-4. Lane A requires the independent Euclidean measure/continuation weld. C/D retain original pinned external source admission; unforced breakdown requires a separately verified literal continuum profile and interval certificate.
-5. Preserve negative controls and source attribution. No native or external acceptance is inferred from the source-written statements.
-
-Controlling source: [Section 21k and prior sections, #1551](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
-
-## Historical R752 roadmap (retained for provenance; superseded)
-
-The September proposal was the following conditional proof-search order; its unrestricted W2 premise is refuted.
+The September conditional proof-search order was the following. It is no longer a viable universal route:
 
 ```text
 W1
@@ -593,7 +676,7 @@ The R737--R740 derivative experiment remains a completed no-shortcut result:
 the R684 input-Laplacian (W_N) term cancels exactly from local W2. Likewise,
 the finite critical-norm equivalence machinery does not justify replacing
 signed dyadic coefficient differences by physical mode-norm differences.
-Any reuse of this residual requires an independently justified restriction or a new valid estimate; the universal payment cannot be assumed.
+Any new analytic work must change the invalid universal inequality, not merely repackage R751. A restricted trajectory or compensated bound must explicitly pay its additional hypotheses.
 
 Alternate/historical producer work remains available but is not the primary
 queue:
@@ -621,7 +704,7 @@ visible as provenance.
 
 ## 2026-11-20 — canonical #1444 reconciliation (NS)
 
-All new Clay proof work is routed to PR #1444; older PRs and numbered rounds are historical theorem donors, not competing endpoints. Steelman the literal endpoint, BIDI, reverse solve, weld existing producers, then local verification. Use SymPy for exact independent arithmetic/physical controls; this is not Agda kernel acceptance.
+Historical routing at 20 November was PR #1444; current NS proof source is Lean #123, with Agda #1551 reconciliation. Older numbered rounds remain theorem donors, not competing endpoints. Steelman the literal endpoint, BIDI, reverse solve, weld existing producers, then local verification. Use SymPy for exact independent arithmetic/physical controls; this is not Agda kernel acceptance.
 
 The R664/R665/R685 collinear heat-flow regression, originally committed at 08996708ed951abcd3b21bd89b8c63646fc17c05, is preserved at `scripts/check_ns_collinear_rate_kernel.py`. Local SymPy execution was repeated: N=5, K=2, k=(5,0,0), 726 ordered incidences, two active mixed cells, W(0)=-56 nu, n W(0)=-40656 nu, and W=-d|M|²/dt for this exact unforced real Fourier heat flow. This is only a historical signed-kernel positivity negative control, not a new current collar gate, not a C2 refutation, and not the original rational Agda trajectory weld.
 
@@ -642,3 +725,35 @@ Local `python scripts/check_ns_r236_moments.py` passed 81 symbolic tag assignmen
 The source-native physicalOutputFiber is the ordered integer cutoff cube intersected with its reflection about k/2. For cumulative radii a,b, each axis has L=max(-a,k_i-b), U=min(a,k_i+b); empty intersections give zero. Count is the product of interval lengths. Input mass J=sum(|p|²+|q|²) follows from the telescoping polynomials F1(x)=x(x+1)/2, F2(x)=x(x+1)(2x+1)/6: each axis contributes 2ΔF2-2k_iΔF1+k_i² length, multiplied by the other two axis lengths. The two-shell inclusion-exclusion then yields exact count and mass per shell pair; route by existing R236 tags. The actual NSTriadKNPhysicalScaleTrichotomy / Round25/63 comparisons are strict j+3<j', with precedence LH, HL, HH, CC. Shell zero includes zero and unit modes. The final shell is clipped at N; outputs outside N have empty fibres. Existing NSPeriodicFarLowShellIntersectionCount and NSPeriodicNearShellOverlapCount do not replace these exact weighted counts.
 
 Local SymPy 1.14.0 regression scripts/check_ns_r236_lattice_moments.py passed 2600 literal fibre comparisons, three symbolic telescoping identities, all region classes, reflection and strict collar controls. At N=5,k=(5,0,0), core count=726 and input mass=42350. At N=2^20,k=(5,0,0), total count=9223363240747073532 with 441 shell pairs; no explicit large fibre enumeration. O((1+log N)^2) arithmetic operations per output for geometric moments only; no bit-complexity or all-output complexity claim. For physical decay rate multiply mass by viscosity, but the literal R236 row uses input mass prior to viscosity. Counts and mass cover zero-work cells; sparse W,V still depend on the actual mixed-product fold and coherent work. The classifier is a source-transcribed Python consumer, not an Agda execution; both comparison routes share it. No B1–B4 inequality, new Clay endpoint, or kernel acceptance follows. Canonical PR #1444 only.
+
+
+## 28 November 2026 — corrected current A/B/C/D frontier
+
+**Refutations:** [R734/R735 original physical W2](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/research/ns_r734_pure_plus_physical_w2_no_go_20261027.md) and [R820–R825 unrestricted reserve](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/ClayB1R820R825UnrestrictedSignedPaymentNoGo20261115.md) are not open positive producers. The former uses a six-mode positive-helicity state at N=2, scaled by 512, with mixed field initially zero and positive critical production exceeding viscous payment. The latter has actual R853 rate -28273644/125 at initial time and strict negative signed integral on a certified short interval. Both refute auxiliary inequalities only. R645/R726 signed defect and homogeneity failures are likewise retained in the current rollup, not reinterpreted as blow-up.
+
+**Constructed pending native kernel:** Lean #123 commits 199a4f1cae3e, cac7be7c530f, 1994278d0ec5: exact ordered cutoff fibre with original -i Leray force, real mixed-cell derivative/FTC, coherent heat square, signed energy involution (p,q,k)->(-p,k,q), and finite E(T)+2 nu integral D=E(0) conditional on actual differentiable modal curve with reality, transverse and mean-zero invariants. The weighted all-output trace is not a uniform critical estimate. The Euclidean same-output four-factor majorant is spatial; its D^(3/2) cost does not follow from energy. Original R369/R568/R854 consumers remain, but need genuinely valid hypotheses.
+
+**Next proof cut:** actual finite Galerkin existence/invariance and source transport; signed cutoff-uniform critical-time budget (N2e or a new valid critical continuation criterion) and compactness; independent Euclidean A measure/continuation. C/D retain the existing nested ExternalClayNS direct source admission at pin f9e8bc5b38b6e212696e8a30e3e91517af887bbd, Lean 4.34.0-rc2; no new kernel admission or independent source validation claimed. Unforced breakdown is a separate candidate route requiring a literal nonzero continuum profile, verified coercivity and interval certificate. Any one valid Fefferman alternative suffices, not a simultaneous proof of incompatible outcomes.
+
+Current implementation and exact regression receipts: [consolidated Sections 6–9 and following](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md). Classical Galerkin/Leray, Waleffe and original external source attribution retained. No external or Clay acceptance.
+
+
+## Section 17 source-state update
+
+Lean #123 d04a2fff44d8 writes the literal zero-mode force, mean constancy on the same modal ODE, transverse Leray and Galerkin forcing and squared-radius dissipation tail inequality. The exact independent regression exercises projection including zero and tail controls (1012). Reality/divergence preservation along an actual trajectory, global physical existence and the cutoff-uniform critical budget remain open. Forced C/D admission runner 0c7b03758407 strengthens tracked-input and manifest checks; native replay still absent. Unforced profile/certificate still unavailable.
+
+
+## Section 18 — original modal divergence and integrated tail
+
+Lean #123 b30b86c379b5 / dc4e9aa8dd8f: actual longitudinal heat identity gives initial-to-later divergence preservation; existing energy FTC and pointwise tail inequality supply 2νR²∫tail≤initial energy under original trajectory premises. Finite ODE existence, conjugate reality, physical continuum and critical-time estimate remain open. Native kernel pending; three independent symbolic integrating-factor controls, integrated bound not separately executed.
+
+
+## Section 19 — actual signed reality covariance
+
+Lean #123 62ef5713d71a writes signed conjugation of the actual ordered force using the original negated input pair carrier; 7999cc7057da imports the divergence/reality chain into AB. Conditional fixed-point consequence; actual reflected trajectory, ODE uniqueness/existence and critical continuation remain open. 128 independent ordered-cell exact controls, not full finite-force or native replay.
+
+
+## Section 20 — original finite state ODE and reality
+
+Lean #123 59eafe9b67d5 / c515e2aa71e6 constructs the actual cutoff Banach carrier and C1 polynomial RHS, local existence through Mathlib Picard–Lindelöf, modal zero-extension, finite reflected trajectory and uniqueness/reality on a common closed ball. AB import 28ab0c54090d. 1312 exact independent full finite convolution/viscous symmetry controls; native existence/uniqueness not executed. Compact-time common ball, arbitrary-horizon continuation, actual continuum and uniform critical estimate remain open.
+

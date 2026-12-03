@@ -1,25 +1,72 @@
 # Paper 8 Draft: Closure Grammar, Jordan-von Neumann Recovery, and Controlled Consumers
 
-## Correction-first source-body re-audit — 3 December 2026
+Author: Johl Brown
+
+Revised 3 December 2026. Live conditional manuscript; no theorem promotion.
+
+## Abstract
+
+We present the DASHI closure grammar, Jordan–von Neumann recovery and controlled consumers with source-preserving finite and conditional examples. U-1a/U-1a-H and the terminal non-promotion boundary are unchanged. Concrete examples include graded two-slice residuals, signed Hopf/KK normal jets, original Fourier and Wilson carriers, exact arithmetic and group actions, and coded computation with infinite histories. These distinguish consumer-sufficient quotients from full reconstruction and source-written or executable receipts from universal mathematical conclusions. Existing cross-gate and terminal candidate compilers are reused; their primitive analytic, physical and empirical hypotheses remain unresolved.
+
+## Main results and proof dependencies
+
+### Controlled reconstruction and non-descent
+For the centered symmetric polynomial two-slice observation, ker O=xy(x−y)² Q[x+y,xy]. Compatible observations admit a section, but higher branch jets can depend on the retained residual. The signed Hopf normal-jet example has an analogous loss mechanism, not the same physical carrier. Preserve source, indexed observation and complement; a finite bijection is not automatically equivariant or physically identical.
+
+### Computation and terminal leaves
+The original CM2 compiler and inverse-limit history distinguish productive infinite observation from deciding divergence. Existing literal SAT coded receivers supply bounded execution and witness reopening. The controlling C/H/S cut is polynomial recovery, universal clocked-machine failure, or universal inhabited miss; all remain open. The planted-family near-linear competitor refutes that restricted H strategy, not H itself. The optional sparse producer and point-query controls do not settle arbitrary SAT. [Current terminal ledger](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md).
+
+### Exact frontier
+Reuse actual cross-gate composition and terminal candidate. UCT.1–4, noncollapsed physical carrier, analytic continuum, same-object action and empirical admission remain distinct. No additional generic terminal or quotient infrastructure required.
+
+## Original source theorem owners
 
 Rechecked actual TOE primitive/terminal sources and CrossGateCompositionTheorems as in Paper 7; wrapper debt contracted, candidate and partial inhabitants already exist, not physically closed. Latest #1548 [PNPTerminalCodedRecoveryExact.agda](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/DASHI/Mathematics/Complexity/PNPTerminalCodedRecoveryExact.agda) has literal SearchCode, boundedHaltComplete, executeExact, S-blocks-C and compiledDecisionGivesC; [PNPTetrationalDemandExact.agda](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/DASHI/Mathematics/Complexity/PNPTetrationalDemandExact.agda) has actual chart retraction, recovery and point-query trace control. [PNPTerminalThreeLeavesConsumerExact20261203.md](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) supersedes older four-leaf priorities: only C/H/S control, R1 dependent under paid coverage/anchor. C actual polynomial SAT recovery, H universal clocked-machine failure, S universal inhabited miss. All open; explicit planted-family near-linear competing machine defeats that restricted H strategy, not H itself. [PNPTetrationalDemandRecovery20261203.md](https://github.com/chboishabba/dashi_agda/blob/78848c7d1c616c5325969ceba0c511669e443a01/Docs/roadmaps/PNPTetrationalDemandRecovery20261203.md) reports optional sparse producer in actual Section107 residual: 392 sources, 209 inhabited, 38 sparse exits, 42799→38475 declared work, no universal source certificate or bit-clock guarantee. No further abstract receiver required. Original RH Lean #121 repaired parser, #123 NS and #124 BSD/Hodge native source heads remain distinct from admitted original proofs and universal endpoints.
 
-This later source-body audit controls conflicting historical absence language. Source-written and reported prior local tests are not fresh kernel or physical acceptance.
+## Technical derivations and historical source record
 
-## Current proof-state reconciliation — 3 December 2026
-
-The four-layer closure grammar and U-1a/U-1a-H are unchanged; update the case studies rather than claiming a new terminal UCT theorem. [expanded #1551 manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper8UnificationDraft.md) and [cross-Clay proof ledger, through Section 21k](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) distinguish source-written actual NS finite ODE, BSD split Kummer/doubling, Hodge homogeneous cone/actual cycle-class comparison, YM signed quaternion transport and PNP paid epoch injection from accepted endpoints. Section 21 source replay roots are written; native toolchains unavailable in the cited run. RH original external Main replay is separate from geometric transport; cite original authors. [PNP Section 104](https://github.com/chboishabba/dashi_agda/blob/916d9171a4c8b723d2177139221acdc55ecc4f01/Docs/roadmaps/PNPSection104PaddingGainCensus20261202.md) gives finite canonical miss/gain census receivers and a conditional MCSP magnification dual; all four universal leaves remain open. [universal hyperfabric and infinite-history ledger](https://github.com/chboishabba/dashi_agda/blob/30aabc6c2f1a5256e05719d3de7acaafe01173a0/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md) encloses checked execution prefixes including productive infinite histories and compiles the original CM2 instruction set; finite BigInt mirrors and source-written native compilers do not decide divergence or prove P=NP. [#1550](https://github.com/chboishabba/dashi_agda/pull/1550) distinguishes fixed-model consumer quotient from training state and explicitly partial native E8 Fourier reopening; E8^3 norm-two obstruction must not be confused with a rootless Leech isometry. [#1291](https://github.com/chboishabba/dashi_agda/pull/1291) preserves signed/zero-aware local fibre and pants gluing, not an automatic physical same-object identification. [whole-system π closure](https://github.com/chboishabba/dashi_agda/blob/ae58a5e8a9ca3dd85e77b9a35f90105e751a700c/Docs/roadmaps/Paper9WholeSystemClosure20261201.md) and [expanded Paper 10 owner manuscript](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) provide independent arithmetic/action case studies; do not import their unresolved physical or full VOA claims. Separate ESD/observer-report structure from phenomenal recovery, and retain JMD versus DASHI attribution.
-
-Evidence levels are independent: source-written, independently executed exact/numerical control, native proof-kernel acceptance, and external mathematical/physical validation. This editorial reconciliation does not perform a new proof run or promote any terminal claim. Earlier dated material is retained as provenance; the current boundary below controls where it conflicts.
-
+Full expanded [owner manuscript](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/live/Paper8UnificationDraft.md) (blob `aa4428328699ceda5e62132438ec7a466e14a5f9`) and distinct branch supplements retained below. Earlier abstracts and dated status/priority statements are historical where superseded by the current mathematical contribution. Branch-specific links are pinned; no proof branches are merged. No fresh kernel, local run or external acceptance asserted.
 
 Author: Johl Brown
 Date: `2026-06-09`
 Version: `draft 1`
 Status: live closure-architecture manuscript; non-promoting
 
-## Abstract
 
+
+
+
+
+## Historical source-era Current proof state — 28 November 2026, Section 16
+
+All-Clay parallel implementation explicitly reuses the existing RSA/Shor exact hidden-subgroup coset law in the original elliptic geometry. Actual geometric doubling fibre E[2]≃[2]⁻¹(P) uses Q+T and R−Q, and the Galois address σQ−Q equals the actual Kummer cocycle. The distinct rational Kummer observation has kernel 2E(K), not E[2]. The even sign action now feeds Mathlib affine secant addition by the actual root point (e0,0), with nonsingularity from the same split curve (Lean #124 `462c91fa2a12`, `65a1cc338de2`). The old RSA/SSP local-product nonseparation control and finite cyclic Shor scope are preserved: no quantum speedup, rational rank conclusion or Selmer proof follows from finite fibre counts. Actual x−T cohomological comparison, all-place arithmetic exhaustion and analytic rank remain.
+
+NS source-written pressure and half-weight integrated convergence, forced replay hardening and unforced certificate blocker are retained. Hodge's actual chart denominator squared descends from the base discriminant; finite/proper localized base change and global primitive cycle remain. RH revalidates the pinned target vendor before/after replay; no native proof receipt. PNP actual bounded larger-block normal-fold ingress passed 44 checks on top of the connected cubic carrier, not a universal resource bound. YM actual unit quaternion conjugation and chord/angle bound feed the signed word, with differential/selected operator still open. Local exact controls total 14,022; no native kernel available. See [Section 16](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md).
+
+## Historical source-era Current proof state — 28 November 2026, Section 15
+
+Parallel original-source proofs: NS A has the signed continuum involution and Lebesgue integral commutator; A/B retain the exact radial numerator, critical ceiling open. Forced C/D consume the canonical Fefferman carrier, fresh kernel pending; original unforced data still absent. BSD reverse-solves the nonexceptional geometric half from signed roots and recovers the same tangent-root coordinates, not yet actual arithmetic Kummer/analytic rank equality. Hodge has an explicit point and nonzero denominator in the coupled affine quotient, not a proper global primitive cycle. RH consumes the pinned external proof through actual universal xi/zeta subtype endpoints, native replay pending. PNP has a bounded original Boolean CNF ingress through the actual compiler body (190 local controls), not the unrestricted resource theorem. YM actual quaternion word angle/ad-radius feeds the previous series bound, pending actual differential and selected CMP102 identification. 5,347 algebraic/CNF controls plus 52 parser fixtures in each mode; no native kernel acceptance. See [Section 15](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md). Earlier sections are historical snapshots.
+
+## Historical source-era Current proof state — 28 November 2026, cross-Clay P0 (Section 14)
+
+The cross-programme implementation remains parallel. NS has the joint periodic limit energy inequality and signed commutator, original forced-source pin audit and fresh-replay gate, and conditional unforced interval margin compiler. BSD has the split x−T Galois sign character and exact tangent product, not yet the actual cocycle comparison or analytic rank equality. Hodge has a universal six-coordinate monic quotient algebra over the explicit Dickson/Q0 and derivative-product base, with a source-written proper affine projection (Lean #124, `0e6f49de3d78`); saturation, global projective cycle and primitive pairing remain open. RH has a strengthened original-source pinned admission runner and a matched compact upstream statement/main source, not a locally replayed proof. PNP's production phase contractor now attempts connected separator elimination and exact completed-residual sharing (Agda #1548, `d7ab0b9e3dda`); full CNF campaign and unrestricted resource bound are not established. YM has the quantitative exponential-differential/inverse series bounds (Lean #15, `7071c042ed1d`), pending actual principal-differential and CMP102 source-ball attachment.
+
+The local exact regression passed 77,672 algebraic controls, including the extracted changed PNP recursion against independent donors, not a full production CNF execution. All new native proof bodies await elaboration. No external recognition or unconditional Clay claim follows. The [consolidated roadmap, Section 14](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) records source owners, exact commits, remaining cuts and regression scope. Earlier status sections are historical snapshots.
+
+## Historical source-era Current proof state — 28 November 2026 (same-source diagonal and signed limit)
+
+The clopen continuation construction now feeds a source-written finite-horizon periodic modal integral equation: one compact countable product of actual Fourier time charts, one increasing cutoff subsequence, explicit original initial data, integrated strong modal error, and original absolutely summable signed nonlinear convolution primitive. This is a substantive same-carrier limiting construction, not an assertion of strong infinite-dimensional ball compactness. N2e's weighted signed energy-square FTC is attached to the actual finite trajectories; its uniform signed ceiling remains unproved. Preserve the distinction between weak Fourier modal limit, physical-space PDE formulation, critical smooth continuation and terminal UCT. [Section 13 proof ledger](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md), 192975 exact local algebraic controls, native pending. Other programme claims unchanged.
+
+## Historical source-era Current proof state — 28 November 2026 (P0)
+
+Current same-object examples: (i) NS local original Galerkin flow with conjugate-reality uniqueness and finite energy FTC, not a uniform critical bound; (ii) YM signed path derivative recursion and conditional quantitative nonflat Path13 inverse budget, not same-H_OS; (iii) original BSD split-cubic torsion translation gives (+,−,−) tangent-root signs, with actual continuous H1/point-group arithmetic character and analytic rank still distinct; (iv) Hodge generic Dickson projection is injective on fixed seventh-power addresses away from y²=a⁷, and five free deck coordinates determine the sixth, not a Chow pairing; (v) connected PNP cubic characters admit affine orthogonality and nonlinear square elimination when no quartic spill occurs. The local extracted phase core passed 284/284 controls including a 256-variable connected chain with one quadratic leaf; exact quartic escape is retained. Newer PNP source #1548 also has fixed-program compressed exact-extent stack simulation, actual constructive witness search and restricted same-input multiple-cut bounds; ordinary integer FRACTRAN time and unrestricted complexity not identified. RH pinned admission remains kernel-blocked. The [live endpoint roadmap](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md) carries actual source revisions and exact remaining cuts. No U-1a/UCT or physical terminal claim is promoted.
+
+
+## Historical source-era Current proof state — 28 November 2026 (clopen real continuation)
+
+The NS finite-flow source now gives an actual topology distinction and compatible-chart construction: symbolic Base369 prefix equivalence supplies refinement; real closed energy cells shrink to a singleton on a compact fixed-dimensional carrier; the equality set of actual ODE solution charts, not the ambient physical ball, is clopen on their connected time overlap. This source-written attachment to original R27/R29/R30 yields global finite forward flow at fixed N, integrated high-mode tails and cutoff-independent fixed-mode equicontinuity. It does not make the infinite-dimensional strong energy ball compact or prove the signed critical NS budget. [Current proof ledger, Section 12](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/roadmaps/Clay369RichCarrierGeometryForwardEndpointMaxCut20261128.md); exact local regressions passed, kernel pending. No change to U-1a/UCT or other physical endpoints.
+
+## Earlier abstract and theorem formulation (source provenance)
 This paper is the canonical home for the DASHI closure grammar. Its core claim
 is not a new Yang-Mills or Navier-Stokes theorem. Its core claim is that the
 repository now supports a disciplined closure pipeline
@@ -446,3 +493,64 @@ mathematical-physics readership.
 | Propositions 3.1-3.3 state the NS-lane, YM-lane, and global compatibility surfaces for `U-1a-H`. | The analytic content of those lanes remains in Papers 1 and 3 and in their cited external inputs. | Any analytic YM or NS proof narrative inside Paper 8. |
 | Section 5.3 fixes the permitted DHR bridge as `JvN -> C* completion -> Hilbert bimodules`. | External DHR authority may be cited by downstream illustrations. | Full DHR reconstruction, internal compact-group construction, or exact `G_DHR ~= G_SM`. |
 | Sections 6-8 and the blocker table freeze the architecture-level scope boundary for GR, empirical, and prediction consumers. | Any GR or empirical authority belongs to the downstream consumer lane that invokes it. | Continuum GR, empirical validation, terminal unification, or automatic promotion from closure grammar to observational adequacy. |
+
+
+## 28 November — original-carrier closure and non-descent examples
+
+Cross-paper updates use the existing FactorsThrough / indexed-residual governance, not a new claim of U-1a or UCT closure. Paper 1 gives an instructive counterexample: exact positive Cauchy Gram does not imply positive centered signed remainder; ordinary kinetic energy does not control a D^(3/2) time integral; quartic and quintic observables are not interchangeable. Paper 3's 12-channel pivot and mixed inverse preserve the actual signed free-coordinate defect; finite jets do not determine the nonflat source-ball inverse. General Weierstrass doubling and actual place-indexed Kummer exactness are classical algebraic constructions, source-written in Lean #124; no analytic BSD rank equality follows. The signed Dickson full deck trace has 64 delta on full support and zero on proper supports; a proper algebraic cycle-class pairing is a separate consumer. PNP's character product applies to actually separated pulled-back phase supports, not arbitrary connected problems or a universal resource closure. RH's pinned proof admission is not a replacement for kernel execution.
+
+Retain original mathematical attribution, especially JMD finite algebra/action and DASHI source-specific attachment. The #1546 Paper 9 two-slice residual and #1554 Paper 2 source-preserving metric/normal-jet examples are independent working-draft donors, not coequal live corpus additions or evidence of terminal unification. Their distinct Paper 8 branch appendices should be reconciled by source-linked union, not by replacing one with the other. See [paper-family reconciliation](https://github.com/chboishabba/dashi_agda/blob/732ccb66236604720dd677e0c7a7fa286bafb2d7/Docs/papers/PaperFamilyReconciliation20261128.md). No new U-1a/UCT theorem or verification status promotion.
+
+
+## Section 17 and 17a cross-programme source-state update
+
+Actual BSD split sign rows and first root cocycle difference (Lean #124 6dea0c83e043), Hodge canonical source/pulled localization equivalence and finite/proper localized projection (f7017b2748cd), NS mean and transverse force/tail (#123 d04a2fff44d8), same-run PNP support criterion attached to separated_epoch and survives_epoch (#119 f5b3c14e68db), actual quaternion tangent (#15 2f1f58f30b6f), and strengthened RH/forced NS admission are source-written. See the consolidated roadmap Section 17/17a at ba318f0100d6. 4503 independently executed exact controls, committed matching blob 0feec3741f7a. Native elaboration and universal mathematical endpoints remain open; no proof promotion. PNP default-branch merge-forward confirmed; other branch transitive compatibility still pending.
+
+
+## Section 18 — actual carrier geometry
+
+NS divergence heat identity and integrated energy tail, Hodge actual affine closure saturation (Lean #124 2cc4f8dfdd8d), BSD actual cyclic split sign differences (339eb7fb57bf), original-source PNP component planner (Agda #1548 8d26c500b2c1), and YM signed exponential tangent (Lean #15 711fa9bdf761) advance the original carriers. See consolidated roadmap 6b4b13d80e6e. 6475 exact local controls; planner and regression blob parity; donor function slices rather than full checkout. RH and NS C/D pinned replay, all universal endpoint cuts, native proof elaboration remain outstanding. No claim promotion.
+
+
+## Section 19 — original carrier advances
+
+BSD explicit actual split doubling 1cba973d61a4, Hodge full-coordinate homogenized cone kernel and h-saturation b257907ab3f8, NS ordered reality covariance 62ef5713d71a and AB import 7999cc7057da, YM signed ordered derivative 595945568544, PNP reserved exterior search 7987ab9699bd. See consolidated roadmap 703761273f04. 2827 local scoped controls, not native acceptance. RH/forced NS pinned replay and unforced physical certificate remain blocked. No universal endpoint promotion.
+
+
+## Section 20 — original carrier advances
+
+Original finite NS ODE/local existence and bounded-ball reality (#123 c515e2aa71e6; AB import 28ab0c54090d), actual split BSD Kummer value (#124 226757cc1778), actual Hodge cone homogeneous ideal (#124 178be82a6f1b), reversible signed-word body velocity (#15 79d5b59751a5), and actual disjoint epoch injection (#119 1d1a435ba629) are source-written. See consolidated Section 20 roadmap 92e26c2caa51. Independent regression 6172/6172, tested bytes verified at a0c3795c7390. Native kernel absent; no universal endpoint promotion.
+
+
+## 25 November — controlled signed residual annihilation (Paper 9 example)
+
+Over a commutative ring, observe (u,v)=(ar,b(r+d)) with fixed a,b. The signed covector (-b,a) gives av-bu=ab d, without division or reconstruction of r. In particular the weighted consumer ab d factors through the paired observation even in singular sectors. For unrestricted (r,d), raw d is fibre-constant exactly when multiplication by a and by b are both injective: sufficiency follows from the two equal observations; necessity uses a nonzero kernel element k, the collision (0,0) versus (k,-k) for a, or (0,k) for b. If ab is a unit, an explicit decoder is (av-bu)/(ab); fibre constancy alone is not a constructive global decoder on arbitrary observations. Use the existing ConsumerDescentMinimalObserverExact/FactorsThrough and ObserverRefinementLatticeExact, not a new observation grammar. The identity is standard commutative algebra. Paper 9 is a source-specific conditional instantiation, not a proof of Hilbert recovery, unification or a physical PDE estimate. Paper 9 does not depend on Paper 8.
+
+
+## 25 November — concrete graded non-descent donor from Paper 9
+
+The centered symmetric polynomial observation O(F)=(F(x,0),F(x,x)) has full kernel xy(x-y)^2 Q[x+y,xy]. It has an explicit degree-indexed section on the compatible observation image, so F=I O(F)+xy(x-y)^2 H is a lossless retained-residual decomposition. Degree-three consumers descend; the fourth-degree perturbation can change a downstream normalized third branch jet. Minimal transverse slopes repair the selected consumer at each homogeneous order. This is the exact algebraic analogue of the Hopf P0AB coarse/fine future-non-descent report, not identification of the electromagnetic and modular objects. Reuse FactorsThrough and governed indexed residuals. See Paper9TwoSliceIndexedResidualFibre20261125.md. Classical polynomial algebra attribution retained; no unification or native kernel promotion.
+
+
+## Bounded realization case study — signed Hopf, KK and Moonshine geometry (26 November 2026)
+
+Source custody: [Paper 2 revived draft](https://github.com/chboishabba/dashi_agda/blob/db4e6fdad79e91043fb5449f77e326cdc6c16c1b/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md), [Hopf #1554 P0AK–AO](https://github.com/chboishabba/dashi_agda/blob/7914ec131be930eb8baa237f3489930ec91c2d24/docs/c3-hopfion-abha-prior-art-maxcut-20261125.md), [Paper 10 binary supplement](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md). The selected examples instantiate parts of the existing realization grammar; they are not new universal axioms or proofs of UCT.1–UCT.4.
+
+For an actual reduction R:X→Y, retain the dependent residual over R(x) and, when supplied, a reconstruction B(R(x),r(x))=x. The most general carrier is a dependent fibre, not a presumed product or vector-space direct sum. The zero mode and null class have different roles: a null direction is quotiented only after proving the relevant norm and consumer descend, while a hidden nonzero physical mode may be indispensable for a downstream observable. Existing TOE realization and H05/H07 indexed hyperfabric interfaces own this structure; no new closure API is required.
+
+Concrete bounded consumers:
+
+| Source | Exact attained relation | Missing or refuted stronger claim |
+|---|---|---|
+| Periodic KK/Hopf metric | Explicit connection and common-normal spatial Israel seam; signed fibre-reflection equality | Horizontal geometry alone does not recover all radion/fibre data; full evolution and actual matter stress remain |
+| AdS constraint quadratic form | Positive ground-state energy, selected Hilbert form closure | Not dynamical radion stability, universal Hilbert construction or UCT overlap PDE |
+| AdS3 tensor reduction | Exact separated normalizable tower, positive selected mass gap | Constant massless profile nonnormalizable; boundary gravity requires new actual domain/action |
+| Einstein metric comparison | Equal Ricci, different Weyl squared (72c^4 residual) | Ricci-only physical equivalence fails |
+| Leech mod-two extension | Actual quadratic form and cocycle BIDI to binary Weyl model | Canonical FLM lifts, oscillator fields and mixed modes remain |
+| Gravity/FLM rank24 | Selected exchange-dressed C2 parity representation with retained odd sector | Natural inversion and selected 3-cycle character comparisons refuted; full Monster dynamics/action missing |
+
+These examples test the consumer discipline: a finite coordinate bijection does not imply group equivariance; character match does not identify a physical Hamiltonian; curvature contraction does not imply same metric; a weak solver residual does not certify continuum trace. Where a selected positive quadratic form exists, JvN/closure can consume that form under its original assumptions, not unrelated data or a different background. Preserve full source, domain, action and calibration before applying higher consumers. The prior numerical results are reported cross-PR receipts; no fresh executable or kernel run here. No change to the paper's central U-1a theorem statement, UCT proof frontier, live status or unification promotion.
+
+
+The [Paper 2 AZ–BC development](https://github.com/chboishabba/dashi_agda/blob/2ef136631e542417832134e0400dd8c914b052f7/Docs/papers/drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now gives a stronger bounded consumer example: a selected intrinsic symmetric-hyperbolic wall system, conditional local analytic two-sided Einstein development, and an executed finite cubic normal-jet audit. The common second-normal jet does not eliminate the signed third-normal-jet jump. This is an instance of retaining the actual dependent residual under reduction, not a proof of the closure grammar's outstanding cross-term-nullity theorem, UCT.1–UCT.4, global bulk closure, or physical unification. Refer to Paper 2 for the analytic hypotheses, numerical error floors and remaining proof obligations; do not duplicate its gravity proof lane here.
+
