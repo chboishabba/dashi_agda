@@ -20,3 +20,6 @@ import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisorIndexExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicCanonicalCarrierExact
 import DASHI.Algebra.Quantum.ShorGeneralCyclotomicQuotientCongruenceExact
 import DASHI.Algebra.Quantum.ShorReducedMonicPowerReceiptExact
+import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact
+import DASHI.Algebra.Quantum.ShorRationalPolynomialDegreeExact
+import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact
