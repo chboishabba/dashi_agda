@@ -212,6 +212,72 @@ def demanded_cylinder_correction(n,C,score,energy,psi,square,Q,B,forms=None,comp
     return None
 
 
+def solve_psd(G,b,B):
+    """Exact PSD Schur elimination. Return one solution to G x=b."""
+    A=[[Fraction(z) for z in row] for row in G];c=list(map(Fraction,b));I=list(range(len(c)));history=[]
+    while I:
+        B.pay('ternary_block_pivot',len(I)**2)
+        j=next((j for j,a in enumerate(A) if a[j]>0),None)
+        if j is None:
+            assert not any(c) and not any(z for row in A for z in row)
+            break
+        p=A[j][j];J=[i for i in range(len(I)) if i!=j]
+        a=[A[j][i]/p for i in J];v=c[j]/p
+        history.append((I[j],v,[(I[i],z) for i,z in zip(J,a)]))
+        B.pay('ternary_block_eliminate',len(J)**2+len(J))
+        c=[c[i]-A[i][j]*v for i in J]
+        A=[[A[i][k]-A[i][j]*z for k,z in zip(J,a)] for i in J]
+        I=[I[i] for i in J]
+    x=[Fraction(0)]*len(b)
+    for j,v,row in reversed(history):
+        B.pay('ternary_block_backsolve',1+len(row))
+        x[j]=v-sum(z*x[i] for i,z in row)
+    B.pay('ternary_block_verify',len(b)**2)
+    assert all(sum(a*z for a,z in zip(row,x))==y for row,y in zip(G,b))
+    return x
+
+
+def width_admitted_block(n,C,psi,score,energy,Q,B,width):
+    """Project on affordable restricted dictionary columns, not a fine grid.
+    First use existing columns (zero new width); then paid spare columns.
+    No gain guarantee if the admitted span misses important energy.
+    """
+    candidates={}
+    for A in psi:
+        B.pay('ternary_block_restrict',max(1,n*n))
+        D=canon(C+A)
+        if D is None or D in candidates:continue
+        norm=-mass(n,Q,D,B)
+        assert norm>=0
+        if norm:
+            corr=-energy(psi,D)
+            candidates[D]=(norm,corr,Fraction(corr*corr,norm))
+    existing=sorted(A for A in candidates if A in psi)
+    fresh=sorted((A for A in candidates if A not in psi),key=lambda A:(candidates[A][2],A),reverse=True)
+    extra=fresh[:max(0,width-len(psi))]
+    charts=[existing]
+    if extra:charts.append(existing+extra)
+    for domains in charts:
+        if not domains:continue
+        k=len(domains);B.pay('ternary_block_matrix',k*k)
+        b=[candidates[A][1] for A in domains]
+        G=[[Fraction(0)]*k for _ in domains]
+        for i,A in enumerate(domains):
+            G[i][i]=candidates[A][0]
+            for j in range(i):
+                B.pay('ternary_block_intersection',max(1,n*n))
+                D=canon(A+domains[j])
+                if D is not None:G[i][j]=G[j][i]=-mass(n,Q,D,B)
+        x=solve_psd(G,b,B)
+        gain=sum(a*z for a,z in zip(b,x))
+        assert 0<=gain<=score
+        if gain*2*(n+1)>=score:
+            correction={A:z for A,z in zip(domains,x) if z}
+            assert len(set(psi)|set(correction))<=width
+            return correction,gain
+    return None
+
+
 def ternary_pair_point(n,F,B,width=256,neutral_free=False):
     """Paid original violation-domain correction, witness or UNKNOWN.
     All masks preserve satisfying amplitudes. With neutral_free, zero-weight
@@ -309,6 +375,15 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False):
                 C,a,g=q
                 add(psi,C,-a)
                 B.pay('ternary_cylinder_correction')
+                continue
+        # Collective gain can fit even when no new dictionary slot remains.
+        if neutral_free:
+            block=width_admitted_block(n,best,psi,score,energy,Q,B,width)
+            if block is not None:
+                correction,gain=block
+                for A,a in correction.items():add(psi,A,-a)
+                assert len(psi)<=width
+                B.pay('ternary_block_admission')
                 continue
         # Exact projector only within the actual retained width.
         out=dict(psi)
@@ -510,6 +585,19 @@ def main():
     assert q is not None and q[2]>=Fraction(score,2*(d+1))
     A,a,g=q;add(psi,A,-a)
     assert -energy(product(psi,psi,B,len(psi)**2),())==score-g
+    # Collective projection with no spare width: each individual
+    # singleton fails the fractional threshold but the admitted span pays.
+    d=5;Q={():-1};psi={tuple((1<<i,(x>>i)&1) for i in reversed(range(d))):Fraction(1) for x in range(1<<d)}
+    B=Budget(10000000);square=product(psi,psi,B,len(psi)**2)
+    def energy(field,P):
+        return sum(w*mass(d,Q,canon(A+P),B) for A,w in field.items()
+                   if canon(A+P) is not None)
+    score=-energy(square,())
+    assert score==32 and all(2*(d+1)*(-energy(psi,A))**2 < score*(-mass(d,Q,A,B)) for A in psi)
+    block=width_admitted_block(d,(),psi,score,energy,Q,B,len(psi))
+    assert block is not None and block[1]==score
+    for A,a in block[0].items():add(psi,A,-a)
+    assert not psi
     # Actual source/quotient integration, with witness-only UNKNOWN firewall.
     fixtures=verified=completed_empty=unknown=0
     for n in range(1,7):
