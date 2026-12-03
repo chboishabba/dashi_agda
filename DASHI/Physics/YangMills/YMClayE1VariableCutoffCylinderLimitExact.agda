@@ -19,6 +19,11 @@ open import Agda.Builtin.Nat using (Nat)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
 
+import DASHI.Physics.YangMills.BalabanScalarCylinderExpectationLimitExact as Cylinder
+import DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact as Gram
+import DASHI.Physics.YangMills.BalabanClayT5OSGramTopologyExact as OS
+import DASHI.Physics.YangMills.BalabanClayT5SelectedSequentialConvergenceExact as Selected
+
 
 record CylinderRealization
     (Configuration : Nat → Set)
@@ -247,3 +252,188 @@ variableCutoffContinuumPositive {laws = laws} source observable positive =
     (continuumExpectation source observable)
     (originalWilsonConverges source observable)
     (λ n → finitePositive source n observable positive)
+
+------------------------------------------------------------------------
+-- Selected variable-cutoff E1 -> existing shared cylinder and OS Gram.
+-- The finite physical measures continue to have DIFFERENT carriers.
+-- Only the certified selected Observable algebra is used. In particular,
+-- no unrestricted limit, fixed Configuration cast, or trivial physical
+-- boundedness/uniform-integrability witness is introduced.
+------------------------------------------------------------------------
+
+selectedAsSharedCylinderAlgebra :
+  ∀ {Scalar} (laws : SelectedScalarConvergence Scalar)
+    (LessEqual : Scalar → Scalar → Set) →
+  (∀ value → Nonnegative laws value → LessEqual (zero laws) value) →
+  (∀ value → LessEqual (zero laws) value → Nonnegative laws value) →
+  Cylinder.ScalarCylinderLimitAlgebra Scalar
+selectedAsSharedCylinderAlgebra laws LessEqual nonnegativeOrder fromOrder = record
+  { Cylinder.zero = zero laws
+  ; Cylinder.one = one laws
+  ; Cylinder.add = add laws
+  ; Cylinder.multiply = multiply laws
+  ; Cylinder.LessEqual = LessEqual
+  ; Cylinder.Converges = Converges laws
+  ; Cylinder.convergenceUnique = convergenceUnique laws
+  ; Cylinder.convergencePointwiseCongruent = convergenceCongruent laws
+  ; Cylinder.constantConverges = constantConverges laws
+  ; Cylinder.addConverges = addConverges laws
+  ; Cylinder.multiplyConstantConverges = multiplyConstantConverges laws
+  ; Cylinder.nonnegativeClosedUnderLimit =
+      λ sequence target converges pointwise →
+        nonnegativeOrder target
+          (nonnegativeClosed laws sequence target converges
+            (λ n → fromOrder (sequence n) (pointwise n)))
+  }
+
+variableCutoffAsSharedCylinderData :
+  ∀ {Configuration Measure Observable Scalar realization laws}
+    (source : ActualVariableCutoffCylinderFamily
+      Configuration Measure Observable Scalar realization laws)
+    (LessEqual : Scalar → Scalar → Set)
+    (toOrder : ∀ value → Nonnegative laws value → LessEqual (zero laws) value)
+    (fromOrder : ∀ value → LessEqual (zero laws) value → Nonnegative laws value) →
+  Cylinder.ScalarCylinderExpectationLimitData Observable Scalar
+    (selectedAsSharedCylinderAlgebra laws LessEqual toOrder fromOrder)
+variableCutoffAsSharedCylinderData
+    {realization = realization} source LessEqual toOrder fromOrder = record
+  { Cylinder.zeroObservable = zeroObservable realization
+  ; Cylinder.oneObservable = oneObservable realization
+  ; Cylinder.addObservable = addObservable realization
+  ; Cylinder.scaleObservable = scalarObservable realization
+  ; Cylinder.Nonnegative = PositiveCylinder source
+  ; Cylinder.finiteExpectation = finiteExpectation source
+  ; Cylinder.limitExpectation = continuumExpectation source
+  ; Cylinder.finiteZero = finiteZero source
+  ; Cylinder.finiteOne = finiteOne source
+  ; Cylinder.finiteAdd = finiteAdd source
+  ; Cylinder.finiteScale = finiteScale source
+  ; Cylinder.finitePositive =
+      λ n observable positive →
+        toOrder (finiteExpectation source n observable)
+          (finitePositive source n observable positive)
+  ; Cylinder.selectedConverges = originalWilsonConverges source
+  }
+
+selectedAsSharedGramAlgebra :
+  ∀ {Scalar} (laws : SelectedScalarConvergence Scalar) →
+  Gram.ScalarConvergenceAlgebra Scalar (zero laws)
+    (add laws) (multiply laws)
+selectedAsSharedGramAlgebra laws = record
+  { Gram.Converges = Converges laws
+  ; Gram.constantConverges = constantConverges laws
+  ; Gram.addConverges =
+      λ first firstLimit second secondLimit →
+        addConverges laws first second firstLimit secondLimit
+  ; Gram.multiplyConstantConverges = multiplyConstantConverges laws
+  }
+
+module _
+    {Configuration Measure : Nat → Set}
+    {Observable Scalar : Set}
+    {realization : CylinderRealization Configuration Observable Scalar}
+    {laws : SelectedScalarConvergence Scalar}
+    (source : ActualVariableCutoffCylinderFamily
+      Configuration Measure Observable Scalar realization laws)
+    (conjugate : Scalar → Scalar)
+    (reflect : Observable → Observable)
+    (product : Observable → Observable → Observable)
+    where
+
+  selectedGramOperations :
+    Gram.PhysicalOSOperations (Observable → Scalar) Observable Scalar
+  selectedGramOperations = record
+    { Gram.zero = zero laws
+    ; Gram.add = add laws
+    ; Gram.multiply = multiply laws
+    ; Gram.conjugate = conjugate
+    ; Gram.reflectObservable = reflect
+    ; Gram.multiplyObservable = product
+    ; Gram.expectation = λ measure observable → measure observable
+    }
+
+  selectedReflectedGramEntryConverges :
+    ∀ left right →
+    Converges laws
+      (λ n → Gram.physicalReflectedGramEntry selectedGramOperations
+        (finiteExpectation source n) left right)
+      (Gram.physicalReflectedGramEntry selectedGramOperations
+        (continuumExpectation source) left right)
+  selectedReflectedGramEntryConverges left right =
+    multiplyConstantConverges laws
+      (multiply laws (conjugate (Gram.coefficient left))
+        (Gram.coefficient right))
+      (λ n → finiteExpectation source n
+        (product (reflect (Gram.observable left)) (Gram.observable right)))
+      (continuumExpectation source
+        (product (reflect (Gram.observable left)) (Gram.observable right)))
+      (originalWilsonConverges source
+        (product (reflect (Gram.observable left)) (Gram.observable right)))
+
+  -- Both finite sums are consumed by the EXISTING shared Gram lemma.
+  -- Every entry is a selected observable of the SAME E1 source.
+  selectedReflectedGramConverges :
+    ∀ family →
+    Converges laws
+      (λ n → Gram.physicalReflectedGramQuadraticForm selectedGramOperations
+        (finiteExpectation source n) family)
+      (Gram.physicalReflectedGramQuadraticForm selectedGramOperations
+        (continuumExpectation source) family)
+  selectedReflectedGramConverges family =
+    Gram.finiteSumCommutesWithLimit (selectedAsSharedGramAlgebra laws)
+      (Gram.tests family)
+      (λ left n →
+        Gram.sumList (add laws) (zero laws) (Gram.tests family)
+          (λ right → Gram.physicalReflectedGramEntry selectedGramOperations
+            (finiteExpectation source n) left right))
+      (λ left →
+        Gram.sumList (add laws) (zero laws) (Gram.tests family)
+          (λ right → Gram.physicalReflectedGramEntry selectedGramOperations
+            (continuumExpectation source) left right))
+      (λ left →
+        Gram.finiteSumCommutesWithLimit (selectedAsSharedGramAlgebra laws)
+          (Gram.tests family)
+          (λ right n → Gram.physicalReflectedGramEntry selectedGramOperations
+            (finiteExpectation source n) left right)
+          (λ right → Gram.physicalReflectedGramEntry selectedGramOperations
+            (continuumExpectation source) left right)
+          (selectedReflectedGramEntryConverges left))
+
+  -- Actual finite RP is an inhabited premise on the admitted decoder,
+  -- not a proposition-valued metadata field or an assertion for all lists.
+  -- Physical reflection/product meanings and positive-time test coverage
+  -- must be supplied by the original source when instantiating this adapter.
+  selectedVariableCutoffOSGramLimit :
+    (TestFamily : Set)
+    (decode : TestFamily → Gram.PhysicalOSFiniteTestFamily Observable Scalar) →
+    (∀ n family → Nonnegative laws
+      (Gram.physicalReflectedGramQuadraticForm selectedGramOperations
+        (finiteExpectation source n) (decode family))) →
+    OS.OSGramLimitData (Observable → Scalar) TestFamily Scalar
+  selectedVariableCutoffOSGramLimit TestFamily decode finiteRP = record
+    { OS.finiteSchwinger = finiteExpectation source
+    ; OS.continuumSchwinger = continuumExpectation source
+    ; OS.reflectedGramQuadraticForm =
+        λ measure family →
+          Gram.physicalReflectedGramQuadraticForm selectedGramOperations
+            measure (decode family)
+    ; OS.scalarLimit = record { Selected.Converges = Converges laws }
+    ; OS.Nonnegative = Nonnegative laws
+    ; OS.gramQuadraticFormConverges =
+        λ family → selectedReflectedGramConverges (decode family)
+    ; OS.finiteGramNonnegative = finiteRP
+    ; OS.nonnegativeConeClosed = nonnegativeClosed laws
+    }
+
+  selectedVariableCutoffContinuumRP :
+    (TestFamily : Set)
+    (decode : TestFamily → Gram.PhysicalOSFiniteTestFamily Observable Scalar)
+    (finiteRP : ∀ n family → Nonnegative laws
+      (Gram.physicalReflectedGramQuadraticForm selectedGramOperations
+        (finiteExpectation source n) (decode family))) →
+    OS.GramReflectionPositive
+      (selectedVariableCutoffOSGramLimit TestFamily decode finiteRP)
+      (continuumExpectation source)
+  selectedVariableCutoffContinuumRP TestFamily decode finiteRP =
+    OS.continuumReflectionPositiveFromGramTopology
+      (selectedVariableCutoffOSGramLimit TestFamily decode finiteRP)
