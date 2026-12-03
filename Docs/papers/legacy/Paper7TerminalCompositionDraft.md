@@ -408,3 +408,8 @@ for any future terminal claim, separates finite and conditional evidence from
 promoted theorems, and records why the terminal receipt is not currently inhabitable.
 This is a proof-governance result, not a completed physical unification.
 
+
+
+### Current dedicated TOE and arithmetic source handoff (3 December 2026)
+
+The original [dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md) is a distinct historical lineage, not present NS Paper 1. [Unified actual terminal](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/DASHI/Unified/DASHITOETerminalMaxCutExact.agda) already has currentTOECandidate and currentPartialPhysicalClosureInhabitant; do not rebuild them. [Lean E36 original Hecke terminal](https://github.com/chboishabba/dashi_lean4/blob/99fd05fc20da51df02e0baf6e8496c039ca87c73/Integration/EisensteinJZeroOriginalHeckeTerminalExact.lean) now gives principal ray, fractional cross-product character and convergent equal nonzero original reciprocal prime products in Re(s)>3/2, not generic CM or physical spectrum. [Selected E32 central Mellin terminal](https://github.com/chboishabba/dashi_lean4/blob/7f4b60a3f07c0f741e668076a3e601ac90cea089/Synthesis/MillenniumBSDCMActualCentralMellinPositiveExact.lean) has an unconditional source-written coefficient agreement/entire continuation/FE/nonzero central theorem, distinct curve and trust boundary. These shrink arithmetic donor acquisition, not actual common universal physical state/action or empirical success. Native acceptance pending.
