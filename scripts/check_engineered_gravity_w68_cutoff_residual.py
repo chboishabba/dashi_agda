@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""W68: W65/W67 cutoff-centered, resumable radial residual certificate.
+"""W68/W69: cutoff-centered, signed-scale Taylor, resumable radial residual certificate.
 Actual PASS only after both inherited validated tube and exact matrix gates.
 """
 import argparse, json, time
@@ -63,7 +63,7 @@ def tubes(mode,steps,root,batch):
         if i%batch==0 or i==steps:
             w.save(ck,dict(meta=meta,rows=rows,state=encode(state)))
             w.progress('tubes',i-1,steps,start)
-    flow.run(mode,steps,HROOT,observe=observe,require_match=False,
+    flow.run(mode,steps,HROOT,observe=observe,require_match=True,
              resume=resume,checkpoint=checkpoint)
     assert len(rows)==steps
     w.save(dst,dict(**meta,rows=rows));print('validated tubes',w.digest(dst),flush=True)
@@ -115,22 +115,75 @@ def factor(H,cell,LD):
     L,D=LD
     return row_scale(w.mm(L,H),[b.sqrt(cell['weight']*x) for x in D])
 
+def fast_mm(A,B):
+    """Exact interval contraction using outward integer compression.
+    Each of p and the three error products has at most 25 terms bounded by
+    2**54. Thus even p +/- e fits signed int64; rescale with Python integers.
+    """
+    if A[0].shape[1]>25:return w.mm(A,B)
+    def compress(V):
+        l,h=V
+        v=max(max(abs(int(x)) for x in l.flat),max(abs(int(x)) for x in h.flat))
+        d=max(1,(v+2**27-2)//(2**27-1))
+        return (np.asarray(l//d,dtype=np.int64),
+                np.asarray(-((-h)//d),dtype=np.int64)),d
+    a,da=compress(A);c,dc=compress(B)
+    m,r=w.midrad(a);n,s=w.midrad(c)
+    assert max(np.max(abs(m)),np.max(r),np.max(abs(n)),np.max(s))<=2**27
+    p=m@n;e=abs(m)@s+r@abs(n)+r@s
+    lo=(p-e).astype(object)*(da*dc);hi=(p+e).astype(object)*(da*dc)
+    return lo//S,-((-hi)//S)
+
+def centered(L,C,B,d,l):
+    """L^T times (B - diag(d^i l^j) C), using the two COMMON scales.
+    Evaluate signed first derivatives before applying uncertainty.
+    Bound the second-order Taylor remainder on the whole scale rectangle.
+    """
+    def mid_r(x):
+        assert x.lo>=0
+        m=(x.lo+x.hi)//2;rad=max(m-x.lo,x.hi-m)
+        return I.raw(m,m),I.raw(rad,rad)
+    d0,rd=mid_r(d);l0,rl=mid_r(l);dm=I.raw(d.hi,d.hi);lm=I.raw(l.hi,l.hi)
+    p=[d0**i*l0**j for i,j in KEYS]
+    pd=[i*d0**(i-1)*l0**j if i else I(0) for i,j in KEYS]
+    pl=[j*d0**i*l0**(j-1) if j else I(0) for i,j in KEYS]
+    rem=[(Q(i*(i-1),2)*dm**(i-2)*lm**j*rd**2 if i>=2 else I(0))
+         +(i*j*dm**(i-1)*lm**(j-1)*rd*rl if i and j else I(0))
+         +(Q(j*(j-1),2)*dm**i*lm**(j-2)*rl**2 if j>=2 else I(0))
+         for i,j in KEYS]
+    V=[w.sub(B,row_scale(C,p)),row_scale(C,pd),row_scale(C,pl)]
+    allv=fast_mm(L,tuple(np.concatenate([v[k] for v in V],axis=1) for k in (0,1)))
+    width=C[0].shape[1]
+    P,PD,PL=[tuple(v[:,a*width:(a+1)*width] for v in allv) for a in range(3)]
+    def mag(V):return np.maximum(abs(V[0]),abs(V[1]))
+    def absbox(V):return np.zeros_like(V[0]),mag(V)
+    rest=fast_mm(absbox(L),row_scale(absbox(C),rem))[1]
+    radius=(mag(PD)*rd.hi+mag(PL)*rl.hi+S-1)//S+rest
+    return P[0]-radius,P[1]+radius
+
+def centered_factor(B,C,cell,norm,LD):
+    L,D=LD;ds,ls=norm
+    return row_scale(centered(L,C,B,cell['delta']/ds,cell['L0']/ls),
+                     [b.sqrt(cell['weight']*x) for x in D])
+
 def fit(tube,root,batch):
     cs,norm,LD=setup(tube); dst=root/'fit.json';ck=root/'fit.partial.json'
     meta=dict(tubes_sha256=w.digest(tube),normalization=[str(x) for x in norm],sources=sources(),fitq=FITQ)
     if dst.exists():
         assert all(load(dst)[k]==v for k,v in meta.items())
         print('verified frozen fit identity',w.digest(dst),flush=True);return
-    J=np.zeros((DIMS,DIMS));X=np.zeros((DIMS,N));start=0;T=transform()
+    J=np.zeros((DIMS,DIMS));X=np.zeros((DIMS,N));start=0;T=transform();Lf=w.midfloat(LD[0])
     if ck.exists():
         old=load(ck);assert old['meta']==meta
         J=np.array(old['J']);X=np.array(old['X']);start=old['next']
     assert 0<=start<=len(cs);clock=time.monotonic()
     for i in range(start,len(cs)):
         cell=cs[i];B,scales=coeffs(cell,norm)
-        A=w.pack([[scales[k] if k==j else I(0) for j in range(DIMS)] for k in range(DIMS)])
-        a=w.midfloat(factor(A,cell,LD))@T
-        h=w.midfloat(factor(B,cell,LD))
+        # Midpoint proposal only; exact integer proof never trusts this calculation.
+        fv=np.array([float(sum(b.sqrt(cell['weight']*x).bounds())/2) for x in LD[1]])
+        sv=np.array([float(sum(x.bounds())/2) for x in scales])
+        a=(fv[:,None]*Lf*sv[None,:])@T
+        h=(fv[:,None]*Lf)@w.midfloat(B)
         J+=a.T@a;X+=a.T@h
         if (i+1)%batch==0 or i+1==len(cs):
             w.save(ck,dict(meta=meta,J=J.tolist(),X=X.tolist(),next=i+1))
@@ -201,7 +254,7 @@ def certify(tube,root,batch):
     mids=[];rads=[]
     for i in range(start,len(cs)):
         cell=cs[i];B,scales=coeffs(cell,norm)
-        R=factor(w.sub(B,row_scale(C,scales)),cell,LD)
+        R=centered_factor(B,C,cell,norm,LD)
         m,r=w.quant(*R);mids.extend(m);rads.extend(r)
         if (i+1)%batch==0 or i+1==len(cs):
             g,h,e=chunk(np.asarray(mids,dtype=object),np.asarray(rads,dtype=object))
@@ -231,7 +284,23 @@ def selftest():
         assert B[0,0]>=0 and B[1,1]>=0 and B.det()>=0
     assert decide(G,H,err,2)['pass_']
     assert not decide(np.eye(2,dtype=object)*QN**2*10,np.zeros((2,2),dtype=object),0,2)['pass_']
-    print('PASS exact beta/Gram/Legendre/uncertainty controls',flush=True)
+    # Exact compression containment including mixed signs.
+    A=w.pack([[I(-3,2),I(4,5)],[I(1,3),I(-2,1)]])
+    B=w.pack([[I(-7,8),I(2,3)],[I(-1,4),I(-5,2)]])
+    lo,hi=fast_mm(A,B);elo,ehi=w.mm(A,B)
+    assert np.all(lo<=elo) and np.all(hi>=ehi)
+    # Centered correlated polynomial (d-l)^2 evaluated near d=l=1.
+    # A direct power interval loses the cancellation of both derivatives.
+    L=w.pack([[I(1)]*DIMS])
+    coeff=[I({(2,0):1,(1,1):-2,(0,2):1}.get(key,0)) for key in KEYS]
+    C=w.pack([[x] for x in coeff]);B=w.pack([[I(0)] for _ in KEYS])
+    d=I(Q(99,100),Q(101,100));l=d
+    lo,hi=centered(L,C,B,d,l)
+    for u,v in product((Q(99,100),Q(1),Q(101,100)),repeat=2):
+        val=-(u-v)**2*S
+        assert lo[0,0]<=val<=hi[0,0]
+    assert hi[0,0]-lo[0,0]<S//100
+    print('PASS exact beta/Gram/Legendre/uncertainty and centered scale controls',flush=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('phase',choices=['selftest','tubes','fit','certify'])
