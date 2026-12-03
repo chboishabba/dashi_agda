@@ -55,3 +55,6 @@ On T^n, n>=1, act by simultaneous cyclic shift. Every orbit has length three. Th
 | S10 | Consumers | Recover path-Hamiltonian, P vs NP and existing Rust SLR/LILA owners; actual integrations and separate native execution receipts open |
 
 Do not classify missing source as absent until active and historical branches are audited. Proof leads development; development leads local acceptance. No new generic fibre or hyperfabric core, no asserted general P=NP result.
+
+## S11 — documented story–geometry acceptance
+See [documented fixture ledger](Sona369DocumentedStoryGeometryFixtures20261204.md) and scripts/check_sona369_documented_motifs.py. N07–N09 exact rectangular body counts and 729/729 rectangle cases executed locally. N01 raw screenshot negative control (1,0,0,1) vs published expected (1,0,0,0); clean-source transcription pending. Separate strand and complement graphs; semantic execution and cross-consumer native integration remain outstanding.
