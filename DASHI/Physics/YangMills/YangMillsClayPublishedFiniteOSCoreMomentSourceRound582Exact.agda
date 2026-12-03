@@ -8,7 +8,7 @@ module DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSCoreMomentSourceRou
 -- This is R581 with OS4 removed.  It constructs the exact pinned CMP119 core
 -- consumed by H2 reconstruction:
 --
---   finite Euclidean + bosonic + Wilson RP
+--   full Euclidean cutoff defect + finite bosonic + Wilson RP
 --   + literal exponential moments
 --   + standard OS0/OS5 closure
 --   ------------------------------------------------
@@ -79,8 +79,8 @@ record PublishedFiniteOSCoreMomentSource
 
     euclidean :
       ∀ group →
-      Euclidean.CMP119WholeLatticeEuclideanCovariance
-        Configuration EuclideanAction (family group)
+      ActionLimit.RealCylinderActionLimitInputs limitLaws
+        (Limit.asCylinderLimitData (family group)) EuclideanAction
 
     bosonic :
       ∀ group →
@@ -122,15 +122,9 @@ euclideanCoreLimitInputs :
         {sequenceLimit = sequenceLimit}
         limitLaws quotient division S)
     group →
-  ActionLimit.CylinderActionInvariantInputs
-    (Limit.asCylinderLimitData (family source group))
-    EuclideanAction
-euclideanCoreLimitInputs source group = record
-  { ActionLimit.CylinderActionInvariantInputs.act =
-      Euclidean.actObservable (euclidean source group)
-  ; ActionLimit.CylinderActionInvariantInputs.finiteActionInvariant =
-      Euclidean.finiteEuclideanInvariant (euclidean source group)
-  }
+  ActionLimit.RealCylinderActionLimitInputs limitLaws
+    (Limit.asCylinderLimitData (family source group)) EuclideanAction
+euclideanCoreLimitInputs source group = euclidean source group
 
 bosonicCoreLimitInputs :
   ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
@@ -190,7 +184,7 @@ asPinnedOSCoreInputs source = record
   ; Pinned.PinnedCMP119OSCoreInputs.OS1EuclideanCovarianceCore =
       λ group → ∀ action observable →
         Limit.limitExpectation (family source group)
-          (Euclidean.actObservable
+          (ActionLimit.actLimit
             (euclidean source group) action observable)
         ≡
         Limit.limitExpectation (family source group) observable
@@ -216,7 +210,7 @@ asPinnedOSCoreInputs source = record
             (os05Closure source group))
   ; Pinned.PinnedCMP119OSCoreInputs.os1Core =
       λ group →
-        ActionLimit.continuumActionInvariant
+        ActionLimit.continuumRealActionInvariant
           (euclideanCoreLimitInputs source group)
   ; Pinned.PinnedCMP119OSCoreInputs.os3Core =
       λ group →
