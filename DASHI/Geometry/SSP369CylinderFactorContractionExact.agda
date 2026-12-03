@@ -70,11 +70,10 @@ overlap c f g e h = cylinderSum c (λ p → amp f e p * amp g h p)
 overlapFixed : ∀ {n} (f g : Factors n) u v p e h x j k →
   overlap (leaf (append p x)) (snoc f u) (snoc g v) (append e j) (append h k)
   ≡ overlap (leaf p) f g e h * fixedKernel (hat u) (hat v) x j k
-overlapFixed f g u v p e h x j k with p | e | h
-... | p′ | e′ | h′ =
+overlapFixed f g u v p e h x j k =
   solve 4 (λ a b c d → (a :* b) :* (c :* d) := (a :* c) :* (b :* d))
-    refl (amp f e′ p′) (localAmplitude (hat u) x j)
-         (amp g h′ p′) (localAmplitude (hat v) x k)
+    refl (amp f e p) (localAmplitude (hat u) x j)
+         (amp g h p) (localAmplitude (hat v) x k)
 
 -- Spell out the native snoc reductions by a pointwise lemma. This
 -- makes the free-axis contraction independent of the prefix length.
