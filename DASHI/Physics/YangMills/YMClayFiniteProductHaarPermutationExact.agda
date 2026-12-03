@@ -322,3 +322,116 @@ module AdmittedHaarProduct
         (fst (fs x) y)
         (fst (gs y) x) (same x y))
 
+
+
+  -- The existing finite permutation syntax, with admission of each
+  -- intermediate integrand. This is not a new coordinate permutation.
+  -- For continuous tests, every intermediate is continuous on compact G^n.
+  data PermutationAdmission :
+    ∀ {n} (p : LinkPermutation n)
+      (f : Vec Link n → ℝ) → ProductAdmitted n f →
+      (g : Vec Link n → ℝ) → ProductAdmitted n g → Set where
+    admittedIdentity : ∀ {n f g pf pg} →
+      (∀ v → g v ≡ f v) →
+      PermutationAdmission (identity {n}) f pf g pg
+    admittedCompose : ∀ {n} {p q : LinkPermutation n}
+      {f h g pf ph pg} →
+      PermutationAdmission p f pf h ph →
+      PermutationAdmission q h ph g pg →
+      PermutationAdmission (compose p q) f pf g pg
+    admittedFixHead : ∀ {n} {p : LinkPermutation n}
+      {f g : Vec Link (suc n) → ℝ}
+      {pf : ProductAdmitted (suc n) f} {pg : ProductAdmitted (suc n) g} →
+      (∀ x → PermutationAdmission p
+        (λ tail → f (x ∷ tail)) (fst pf x)
+        (λ tail → g (x ∷ tail)) (fst pg x)) →
+      PermutationAdmission (fixHead p) f pf g pg
+    admittedSwap : ∀ {n} {f g : Vec Link (suc (suc n)) → ℝ}
+      {pf : ProductAdmitted (suc (suc n)) f} {pg : ProductAdmitted (suc (suc n)) g} →
+      (∀ x y tail → g (x ∷ y ∷ tail) ≡ f (y ∷ x ∷ tail)) →
+      PermutationAdmission swapHead f pf g pg
+
+  admittedPermutationPointwise :
+    ∀ {n p f pf g pg} → PermutationAdmission {n} p f pf g pg →
+    ∀ v → g v ≡ f (permuteLinks p v)
+  admittedPermutationPointwise (admittedIdentity eq) v = eq v
+  admittedPermutationPointwise (admittedCompose first second) v =
+    trans (admittedPermutationPointwise second v)
+      (admittedPermutationPointwise first (permuteLinks _ v))
+  admittedPermutationPointwise (admittedFixHead sliced) (x ∷ xs) =
+    admittedPermutationPointwise (sliced x) xs
+  admittedPermutationPointwise (admittedSwap eq) (x ∷ y ∷ xs) = eq x y xs
+
+  admittedPermutationInvariant :
+    OneExtensional → OneSwap →
+    ∀ {n p f pf g pg} → PermutationAdmission {n} p f pf g pg →
+    admittedIntegral n g pg ≡ admittedIntegral n f pf
+  admittedPermutationInvariant ext swap (admittedIdentity eq) =
+    admittedCongruent ext _ _ _ _ _ eq
+  admittedPermutationInvariant ext swap (admittedCompose first second) =
+    trans (admittedPermutationInvariant ext swap second)
+      (admittedPermutationInvariant ext swap first)
+  admittedPermutationInvariant ext swap (admittedFixHead sliced) =
+    ext _ _ _ _ (λ x → admittedPermutationInvariant ext swap (sliced x))
+  admittedPermutationInvariant ext swap (admittedSwap eq) =
+    admittedSwapHead ext swap _ _ _ _ _ eq
+
+  -- Tail-dependent translation of the FINAL coordinate. Fubini first
+  -- places the axial head at this position, where each fixed tail
+  -- gives an ordinary one-link right translation. No independence of
+  -- the full weight, spectators or marks is assumed.
+  snoc : ∀ {n} → Vec Link n → Link → Vec Link (suc n)
+  snoc [] x = x ∷ []
+  snoc (y ∷ ys) x = y ∷ snoc ys x
+
+  finalRightTranslate :
+    ∀ n → (Vec Link n → Link) → Vec Link (suc n) → Vec Link (suc n)
+  finalRightTranslate zero r (x ∷ []) = Core.multiply groupHere x (r []) ∷ []
+  finalRightTranslate (suc n) r (x ∷ xs) =
+    x ∷ finalRightTranslate n (λ tail → r (x ∷ tail)) xs
+
+  admittedFinalRightInvariant :
+    OneExtensional → OneBilateral →
+    ∀ n (r : Vec Link n → Link) (f g : Vec Link (suc n) → ℝ)
+      (pf : ProductAdmitted (suc n) f) (pg : ProductAdmitted (suc n) g) →
+    (∀ v → g v ≡ f (finalRightTranslate n r v)) →
+    admittedIntegral (suc n) g pg ≡ admittedIntegral (suc n) f pf
+  admittedFinalRightInvariant ext bilateral zero r f g (fs , fo) (gs , go) same =
+    bilateral (Core.identity groupHere) (r []) _ _ fo go
+      (λ x → trans (same (x ∷ []))
+        (cong (λ y → f (Core.multiply groupHere y (r []) ∷ []))
+          (sym (Core.identityLeft groupHere x))))
+  admittedFinalRightInvariant ext bilateral (suc n) r f g (fs , fo) (gs , go) same =
+    ext _ _ fo go (λ x →
+      admittedFinalRightInvariant ext bilateral n (λ tail → r (x ∷ tail))
+        (λ tail → f (x ∷ tail)) (λ tail → g (x ∷ tail))
+        (fs x) (gs x) (λ tail → same (x ∷ tail)))
+
+  -- Existing permutation constructors move the first coordinate to the end.
+  moveFirstLast : (n : Nat) → LinkPermutation (suc n)
+  moveFirstLast zero = identity
+  moveFirstLast (suc n) = compose (fixHead (moveFirstLast n)) swapHead
+
+  moveLastFirst : (n : Nat) → LinkPermutation (suc n)
+  moveLastFirst zero = identity
+  moveLastFirst (suc n) = compose swapHead (fixHead (moveLastFirst n))
+
+  moveFirstLastSnoc : ∀ n x (tail : Vec Link n) →
+    permuteLinks (moveFirstLast n) (x ∷ tail) ≡ snoc tail x
+  moveFirstLastSnoc zero x [] = refl
+  moveFirstLastSnoc (suc n) x (y ∷ ys) =
+    cong (y ∷_) (moveFirstLastSnoc n x ys)
+
+  moveLastFirstSnoc : ∀ n (tail : Vec Link n) x →
+    permuteLinks (moveLastFirst n) (snoc tail x) ≡ x ∷ tail
+  moveLastFirstSnoc zero [] x = refl
+  moveLastFirstSnoc (suc n) (y ∷ ys) x =
+    cong (permuteLinks swapHead)
+      (cong (y ∷_) (moveLastFirstSnoc n ys x))
+
+  finalRightTranslateSnoc : ∀ n r (tail : Vec Link n) x →
+    finalRightTranslate n r (snoc tail x) ≡
+      snoc tail (Core.multiply groupHere x (r tail))
+  finalRightTranslateSnoc zero r [] x = refl
+  finalRightTranslateSnoc (suc n) r (y ∷ ys) x =
+    cong (y ∷_) (finalRightTranslateSnoc n (λ t → r (y ∷ t)) ys x)
