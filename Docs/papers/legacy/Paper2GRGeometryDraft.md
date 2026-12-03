@@ -561,3 +561,8 @@ obligations, finite Lorentzian valuation-metric tensor staging, Wald authority
 boundary, and a blocker map precise enough for Paper 3 to execute without
 silent promotion.
 
+
+
+### Updated finite-to-continuum distinction (3 December 2026)
+
+The [revived continuum manuscript](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now consumes independently constructed local centre and decaying exterior, exact regular cutoff moment factors and exterior sensitivity bounds, and reported numerical two-ended matching residuals near 1e-12. No global interval root or physical equilibrium is certified. Do not require a separate exterior existence proof or infer continuum DCHoTT equivalence from that selected analytic construction. The historical finite antecedent remains scoped.
