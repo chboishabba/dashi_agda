@@ -479,3 +479,8 @@ traversal-derived Stone bundle, self-adjoint physical colimit generator,
 GNS Hilbert-space construction, cross-gate Hamiltonian identification, and
 Born-rule/measurement adapter.
 
+
+
+### Exact remaining representation source (3 December 2026)
+
+The [actual GNS/Fell target](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/QFT/GNSFellRepresentationSurface.agda) declares explicit postulates and identifies the finite trace descent blocker as missingParametricPreCStarMultiplicationLaw. Do not treat that facade as a proved Hilbert/Fell construction. Reuse the existing rooted positive form/null compiler, original normalized cyclic matrix chart and [finite g-TPS projection and partial trace owners](https://github.com/chboishabba/dashi_lean4/pull/76); finite trace API and finite Hilbert geometry are already present. The actual local *-algebra multiplication, positive functional, null left ideal and original completion/OS source remain, with classical GNS universal property applied at its proper hypotheses. No fresh kernel or physical promotion.
