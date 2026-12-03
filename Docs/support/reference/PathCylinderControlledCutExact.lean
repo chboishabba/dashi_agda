@@ -1,4 +1,5 @@
 import PathCylinderFactorTerminalExact
+import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-! Explicit separated sums across a path-product cut. These are
 upper bounds on ordinary matrix rank of a flattening, not an
@@ -333,5 +334,46 @@ theorem path_multiplier_right {A : Type*} [Fintype A] (k r : ℕ)
 
 #print axioms path_multiplier_left
 #print axioms path_multiplier_right
+
+
+
+-- Cut77 obstruction: a fixed TOTAL shell slice removes every
+-- per-factor shell multiplier's dependence on the left/right labels.
+-- The retained product mixture must then pay ordinary matrix rank.
+section FixedShellRank
+variable {A B E : Type*} [Fintype A] [Fintype B] [Fintype E]
+
+def retainedSlice (u : A → B → ℚ) (v : A → E → ℚ)
+    (h : A → ℕ → ℚ) (l : B → ℕ) (r : E → ℕ) : Matrix B E ℚ :=
+  fun i j => ∑ a, h a (l i+r j) * u a i * v a j
+
+theorem fixed_shell_rank (u : A → B → ℚ) (v : A → E → ℚ)
+    (h : A → ℕ → ℚ) (l : B → ℕ) (r : E → ℕ) (s : ℕ)
+    (hs : ∀ i j, l i+r j=s) :
+    (retainedSlice u v h l r).rank ≤ Fintype.card A := by
+  let P : Matrix B A ℚ := fun i a => h a s * u a i
+  let Q : Matrix A E ℚ := fun a j => v a j
+  have he : retainedSlice u v h l r = P * Q := by
+    ext i j
+    simp only [retainedSlice,Matrix.mul_apply,P,Q,hs i j]
+  rw [he]
+  exact (Matrix.rank_mul_le_left P Q).trans (Matrix.rank_le_card_width P)
+
+-- Reindex the right half by complement. A disjoint-pair target on a
+-- fixed Hamming-weight slice becomes the identity; no cancellations
+-- among factors can evade its rank. The slice cardinality is charged.
+theorem fixed_shell_identity_lower {J : Type*} [Fintype J] [DecidableEq J]
+    (u v : A → J → ℚ) (h : A → ℕ → ℚ)
+    (l r : J → ℕ) (s : ℕ) (hs : ∀ i j, l i+r j=s)
+    (target : retainedSlice u v h l r = (1 : Matrix J J ℚ)) :
+    Fintype.card J ≤ Fintype.card A := by
+  have hr := fixed_shell_rank u v h l r s hs
+  rw [target,Matrix.rank_one] at hr
+  exact hr
+
+end FixedShellRank
+
+#print axioms fixed_shell_rank
+#print axioms fixed_shell_identity_lower
 
 end DASHI.PathCylinderControlledCutExact
