@@ -125,7 +125,7 @@ theorem encode_cons_head (a : ℚ) (as : List ℚ) :
 theorem encode_fixed_length (as bs : List ℚ) (hl : as.length = bs.length)
     (he : encode as = encode bs) : as = bs := by
   induction as generalizing bs with
-  | nil => simpa using hl.symm
+  | nil => cases bs <;> simp_all
   | cons a as ih =>
     cases bs with
     | nil => simp at hl
