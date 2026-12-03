@@ -19,7 +19,7 @@ canonicalHead a as ca az with RP._≟_ a 0ℚ
 ... | yes _ = impossible (subst (λ n → n ≤ length as) (cong length ca) (trimLength as))
   where
     impossible : suc (length as) ≤ length as → ⊥
-    impossible h = <⇒≱ (≤-refl {n = suc (length as)}) h
+    impossible h = <⇒≱ (s≤s (≤-refl {n = length as})) h
 
 module Power (ps : Poly) where
   module C = ReducedMonic ps
