@@ -32,6 +32,7 @@ import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bila
 import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
 import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as Seq
 import DASHI.Physics.YangMills.BalabanCanonicalRealLimitAlgebraExact as RealLimit
+import DASHI.Physics.YangMills.BalabanConnectedCovarianceExpectationLimitRound278Exact as R278
 import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Quotient
 import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as Division
 import DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact as E1
@@ -276,20 +277,27 @@ module _
     ConvergesHere (nativeWordCovarianceHere root f g)
       (limitCovariance root limit f g)
   nativeWordCovarianceConverges topology root limit converges f g =
-    E1.convergenceCongruent topology
-      (nativeWordCovarianceHere root f g)
-      (λ n → nativeWordMomentHere root (Torus._++_ f g) n
-        -ℝ (nativeWordMomentHere root f n *ℝ nativeWordMomentHere root g n))
+    let
+      scalar = E1.selectedAsSharedGramAlgebra
+        (E1.realSelectedScalarLaws theory traceData exponential beta oneLink
+          bilateral {sequenceLimit = sequenceLimit} limitLaws quotient division topology)
+      left = nativeWordMomentHere root f
+      right = nativeWordMomentHere root g
+      mixed = nativeWordMomentHere root (Torus._++_ f g)
+      signed = λ n → mixed n +ℝ (-ℝ (left n *ℝ right n))
+      shared = R278.threeSelectedMomentsCovarianceConverges
+        scalar (-ℝ_) (selectedProductConverges topology)
+        (selectedNegConverges topology) left right mixed
+        (limit f) (limit g) (limit (Torus._++_ f g))
+        (converges f) (converges g) (converges (Torus._++_ f g))
+    in E1.convergenceCongruent topology
+      (nativeWordCovarianceHere root f g) signed
       (limitCovariance root limit f g)
-      (nativeWordCovarianceIsThreeMomentsHere root f g)
-      (selectedSubConverges topology
-        (nativeWordMomentHere root (Torus._++_ f g))
-        (λ n → nativeWordMomentHere root f n *ℝ nativeWordMomentHere root g n)
-        (limit (Torus._++_ f g)) (limit f *ℝ limit g)
-        (converges (Torus._++_ f g))
-        (selectedProductConverges topology
-          (nativeWordMomentHere root f) (nativeWordMomentHere root g)
-          (limit f) (limit g) (converges f) (converges g)))
+      (λ n → trans (nativeWordCovarianceIsThreeMomentsHere root f g n)
+        (subEqAddNeg (mixed n) (left n *ℝ right n)))
+      (subst (ConvergesHere signed)
+        (sym (subEqAddNeg (limit (Torus._++_ f g))
+          (limit f *ℝ limit g))) shared)
 
   -- A genuinely uniform physical finite envelope survives the selected
   -- continuum passage. The envelope must come from actual physical
