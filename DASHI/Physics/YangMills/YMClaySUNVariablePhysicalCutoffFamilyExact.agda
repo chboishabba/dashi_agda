@@ -28,6 +28,8 @@ open import Agda.Builtin.Nat using (Nat; suc; _*_)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; _<ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicProductHaarExact as VariableHaar
@@ -39,14 +41,15 @@ import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bila
 import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as Exp
 import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physical
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupFamily
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (beta : Nat → ℝ)
-    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (oneLink : Product.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere oneLink)
     (divide : ℝ → ℝ → ℝ)
   where
 
@@ -54,16 +57,16 @@ module _
   finiteCutoffLinks n = Codec.originalPositiveBondCount (suc n)
 
   linksAt : Nat → Set
-  linksAt n = Variable.SUNPeriodicLinks theory n
+  linksAt n = Variable.GroupPeriodicLinks groupHere n
 
   gaugeAt : Nat → Set
-  gaugeAt n = Variable.SUNPeriodicGauge theory n
+  gaugeAt n = Variable.GroupPeriodicGauge groupHere n
 
   physicalFiniteCutoffMeasure :
     (n : Nat) → Physical.PhysicalFiniteYMMeasure (linksAt n) ℝ
   physicalFiniteCutoffMeasure n =
-    Constructed.actualPeriodicProductMeasure
-      theory traceData exponential n (beta n) oneLink bilateral divide
+    Constructed.GroupCodec.actualPeriodicProductMeasure
+      groupHere value classValue exponential n (beta n) oneLink bilateral divide
 
   -- The size count is tied to the original bond-list enumeration; it
   -- cannot be supplied as a floating external cardinality.
@@ -78,19 +81,19 @@ module _
     ∀ n links →
     Physical.density (physicalFiniteCutoffMeasure n) links
     ≡
-    Variable.periodicSUNGibbsDensity
-      theory traceData exponential n (beta n) links
+    Variable.periodicGroupGibbsDensity
+      groupHere value classValue exponential n (beta n) links
   physicalFiniteDensitySameWilson n links = refl
 
   physicalFinitePartitionSameWilson :
     ∀ n →
     Physical.partitionFunction (physicalFiniteCutoffMeasure n)
     ≡
-    VariableHaar.periodicProductHaar
-      theory traceData exponential n (beta n)
+    VariableHaar.GroupProduct.periodicProductHaar
+      groupHere value classValue exponential n (beta n)
       oneLink (Codec.decodeOriginalBonds (suc n)) divide
-      (Variable.periodicSUNGibbsDensity
-        theory traceData exponential n (beta n))
+      (Variable.periodicGroupGibbsDensity
+        groupHere value classValue exponential n (beta n))
   physicalFinitePartitionSameWilson n = refl
 
   physicalFinitePartitionPositive :
@@ -98,8 +101,8 @@ module _
     ∀ n →
     0ℝ <ℝ Physical.partitionFunction (physicalFiniteCutoffMeasure n)
   physicalFinitePartitionPositive strict n =
-    Constructed.actualPeriodicPartitionPositive
-      theory traceData exponential n (beta n)
+    Constructed.GroupCodec.actualPeriodicPartitionPositive
+      groupHere value classValue exponential n (beta n)
       oneLink bilateral divide strict
 
   -- This is the literal ORIGINAL six-plane source, not an unrelated
@@ -108,27 +111,45 @@ module _
     ∀ n (gamma : gaugeAt n) →
     Physical.normalizedExpectation (physicalFiniteCutoffMeasure n)
       (λ links →
-        Variable.periodicSUNSixDeficit theory traceData n
-          (Variable.periodicSUNGaugeTransform theory n links gamma))
+        Variable.periodicGroupSixDeficit groupHere value classValue n
+          (Variable.periodicGroupGaugeTransform groupHere n links gamma))
     ≡
     Physical.normalizedExpectation (physicalFiniteCutoffMeasure n)
-      (Variable.periodicSUNSixDeficit theory traceData n)
+      (Variable.periodicGroupSixDeficit groupHere value classValue n)
   physicalSixDeficitGaugeExpectation n gamma =
-    Constructed.actualSixDeficitGaugeNormalized
-      theory traceData exponential n (beta n)
+    Constructed.GroupCodec.actualSixDeficitGaugeNormalized
+      groupHere value classValue exponential n (beta n)
       oneLink bilateral divide gamma
 
   -- The original β(n) SU(N) Wilson action and its Gibbs density are the
   -- same physical finite source at each size, by definitional reduction.
   physicalWilsonActionAt : (n : Nat) → linksAt n → ℝ
   physicalWilsonActionAt n =
-    Variable.periodicSUNWilsonAction theory traceData n (beta n)
+    Variable.periodicGroupWilsonAction groupHere value classValue n (beta n)
 
   physicalWilsonActionGauge :
     ∀ n (links : linksAt n) (gamma : gaugeAt n) →
     physicalWilsonActionAt n
-      (Variable.periodicSUNGaugeTransform theory n links gamma)
+      (Variable.periodicGroupGaugeTransform groupHere n links gamma)
     ≡ physicalWilsonActionAt n links
   physicalWilsonActionGauge n links gamma =
-    Variable.periodicSUNWilsonActionGaugeInvariant
-      theory traceData n (beta n) links gamma
+    Variable.periodicGroupWilsonActionGaugeInvariant
+      groupHere value classValue n (beta n) links gamma
+
+
+-- Historical SU(N) dependent family shares the exact original source.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Product.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (divide : ℝ → ℝ → ℝ)
+  where
+
+  open GroupFamily (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
+    divide public
