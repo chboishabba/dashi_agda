@@ -534,4 +534,80 @@ end Components
 #print axioms integer_cylinder_mass
 #print axioms component_gate_shell_commute
 
+
+
+-- Cut79: binary orientation on the two modes of the literal shell 1.
+-- Physical observation is not a read of the encoded bit.
+section BinarySpectralFibre
+open DASHI.PathCylinderShellGramExact
+
+def pairSite (x y : Fin 3) : Site 2 := ((0,x),y)
+
+def pairBit (b : Bool) : Site 2 :=
+  if b then pairSite 1 0 else pairSite 0 1
+
+theorem pair_bit_shell (b : Bool) : shell 2 (pairBit b) = 1 := by
+  cases b <;> decide
+
+theorem pair_inverse_false (x y : Fin 3) :
+    invBasis 2 (pairSite x y) (pairBit false) = pathV 1 y / 6 := by
+  fin_cases x <;> fin_cases y <;>
+    norm_num [pairSite,pairBit,invBasis_entry,basis,weight,
+      Matrix.kronecker_apply,Matrix.one_apply,pathV,pathNorm]
+
+theorem pair_inverse_true (x y : Fin 3) :
+    invBasis 2 (pairSite x y) (pairBit true) = pathV 1 x / 6 := by
+  fin_cases x <;> fin_cases y <;>
+    norm_num [pairSite,pairBit,invBasis_entry,basis,weight,
+      Matrix.kronecker_apply,Matrix.one_apply,pathV,pathNorm]
+
+def binaryPair (a b : ℚ) (x y : Fin 3) : ℚ :=
+  a * pathV 1 y + b * pathV 1 x
+
+theorem pair_amplitude_exact (a b : ℚ) (x y : Fin 3) :
+    a * invBasis 2 (pairSite x y) (pairBit false) +
+      b * invBasis 2 (pairSite x y) (pairBit true) =
+    binaryPair a b x y / 6 := by
+  rw [pair_inverse_false,pair_inverse_true]
+  unfold binaryPair
+  ring
+
+def binaryGram (a b c d : ℚ) (C D : Finset (Fin 3)) : ℚ :=
+  ∑ x ∈ C, ∑ y ∈ D, binaryPair a b x y * binaryPair c d x y
+
+-- Whole-pair physical Gram is diagonal in the two encoded labels.
+-- But the pinned Gram need not be diagonal: interference is retained.
+theorem binary_gram_free (a b c d : ℚ) :
+    binaryGram a b c d Finset.univ Finset.univ = 6*(a*c+b*d) := by
+  simp [binaryGram,binaryPair,pathV,Fin.sum_univ_three]
+  ring
+
+theorem binary_cross_zero_free :
+    binaryGram 1 0 0 1 Finset.univ Finset.univ = 0 := by
+  rw [binary_gram_free]
+  norm_num
+
+theorem binary_cross_reappears :
+    binaryGram 1 0 0 1 {0} {0} = 1 := by
+  norm_num [binaryGram,binaryPair,pathV]
+
+-- An exact product accumulator must retain the product of the
+-- NONZERO factors even while a zero factor hides its value.
+-- These identities pay the two local replacement cases, with the
+-- zero count and signed integer divisibility explicit in the runtime.
+theorem replace_nonzero_factor (p a b : ℚ) (ha : a ≠ 0) :
+    (p*a)/a*b = p*b := by
+  rw [mul_div_cancel_right₀ _ ha]
+
+theorem replace_zero_factor (p b : ℚ) :
+    p*0 = 0 ∧ p*b = p*b := by simp
+
+end BinarySpectralFibre
+
+#print axioms pair_bit_shell
+#print axioms pair_amplitude_exact
+#print axioms binary_gram_free
+#print axioms binary_cross_reappears
+#print axioms replace_nonzero_factor
+
 end DASHI.PathCylinderControlledCutExact
