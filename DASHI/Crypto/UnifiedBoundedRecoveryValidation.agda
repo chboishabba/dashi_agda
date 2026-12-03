@@ -56,3 +56,6 @@ import DASHI.Geometry.SSP369CylinderSparseTableExact
 
 -- Cut73 native root ticket replay and interval admission.
 import DASHI.Geometry.SSP369CylinderObservationExact
+
+-- Cut76: actual original generator/native path correspondence.
+import DASHI.Geometry.SSP369CylinderGeneratorClosureExact
