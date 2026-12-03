@@ -423,3 +423,8 @@ The original [dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1
 ### Exceptional algebra local terminal — 4 December 2026
 
 [Actual directPaidRationalFirstTitsLaws source](https://github.com/chboishabba/dashi_agda/commit/16db9a3592c22422afd4cffd64129f8632a5fad7) joins existing bilinearity, unit and cubic proofs with a generated 27-coordinate Jordan proof term, bypassing separate polarized-basis extension. Source-written, exact polynomial verification and exact regeneration, kernel/resource acceptance pending. This is the literal split rational carrier, not a universal physical action.
+
+
+### Actual all-word moment transport — 4 December 2026
+
+[Original finite-word proof owner](https://github.com/chboishabba/dashi_agda/blob/57e509d29202b85cbea10964911bd100fa818d81/DASHI/Physics/Foundations/TSVFOriginalAllWordMomentTransportExact.agda) already transports arbitrary finite composed pairing words under literal pointwise letter agreement and same expectation pushforward. Reuse with actual admitted Wilson block source only for marks satisfying those premises. Conditional disintegration of products is not product of conditional means; actual noncommutative star/OS/observer compatibility remains. No new all-order induction needed.
