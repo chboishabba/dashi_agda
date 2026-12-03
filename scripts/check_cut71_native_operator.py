@@ -78,6 +78,5 @@ def main():
     assert stencil(lambda p: int(C.flatten(p)==(2,)),radix((0,)))==0
     print(f'PASS {count} rational field sites; {edges} duplicate-free directed incidences; {eigenchecks} product eigenmode/shift checks; no-wrap control')
 
-
 if __name__=='__main__':
     main()
