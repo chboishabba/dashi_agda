@@ -150,6 +150,7 @@ module AbstractWave = StableMemory Zero.scalar ZeroPartition.step 1
 -- actual fixed intervention operators as well as the present observer.
 -- A reindexing that transports the intervention is a different statement.
 import DASHI.Core.ResidualSymmetryCollisionFibreExact as Symmetry
+import DASHI.Core.ConsumerRelativeReductionKernelExact as Reduction
 
 module FixedInterventionOrbit
   {State Group Action Observation : Set}
@@ -159,20 +160,28 @@ module FixedInterventionOrbit
   (preserving : Symmetry.ObserverPreservingSymmetry action observe)
   (commuting : Symmetry.CommutingWithFamily action step) where
 
+  orbitReduction : Group → Reduction.ConsumerRelativeReduction State Action Observation
+  orbitReduction g = record
+    { Reduced = State
+    ; encode = Symmetry.act action g
+    ; fineStep = step
+    ; reducedStep = step
+    ; fineObserve = observe
+    ; reducedObserve = observe
+    ; stepCommutes = λ a x → sym (commuting g a x)
+    ; observationFactors = λ x → sym (Symmetry.observationInvariant preserving g x)
+    }
+
   runCommutes : (g : Group) (word : List Action) (x : State) →
     Future.run step word (Symmetry.act action g x) ≡
     Symmetry.act action g (Future.run step word x)
-  runCommutes g [] x = refl
-  runCommutes g (a ∷ rest) x =
-    trans (cong (Future.run step rest) (commuting g a x))
-      (runCommutes g rest (step a x))
+  runCommutes g word x = sym (Reduction.runCommutes (orbitReduction g) word x)
 
   orbitPaysFuture : (g : Group) (word : List Action) (x : State) →
     observe (Future.run step word (Symmetry.act action g x)) ≡
     observe (Future.run step word x)
   orbitPaysFuture g word x =
-    trans (cong observe (runCommutes g word x))
-      (Symmetry.observationInvariant preserving g (Future.run step word x))
+    sym (Reduction.consumerFuturePreserved (orbitReduction g) word x)
 
 -- Actual source rechart: the action word must be transported too.
 -- No surjectivity of an arbitrary projection or equality of carriers is
@@ -189,20 +198,35 @@ module TransportedIntervention
   wordMap [] = []
   wordMap (a ∷ rest) = port a ∷ wordMap rest
 
+  portReduction : Reduction.ConsumerRelativeReduction X A O
+  portReduction = record
+    { Reduced = Y
+    ; encode = encode
+    ; fineStep = fx
+    ; reducedStep = λ a → fy (port a)
+    ; fineObserve = ox
+    ; reducedObserve = oy
+    ; stepCommutes = stepSquare
+    ; observationFactors = readSquare
+    }
+
+  mappedRun : ∀ word y →
+    Future.run (λ a → fy (port a)) word y ≡ Future.run fy (wordMap word) y
+  mappedRun [] y = refl
+  mappedRun (a ∷ rest) y = mappedRun rest (fy (port a) y)
+
   runSquare : ∀ word x →
     encode (Future.run fx word x) ≡
     Future.run fy (wordMap word) (encode x)
-  runSquare [] x = refl
-  runSquare (a ∷ rest) x =
-    trans (runSquare rest (fx a x))
-      (cong (Future.run fy (wordMap rest)) (stepSquare a x))
+  runSquare word x =
+    trans (Reduction.runCommutes portReduction word x) (mappedRun word (encode x))
 
   readFuture : ∀ word x →
     ox (Future.run fx word x) ≡
     oy (Future.run fy (wordMap word) (encode x))
   readFuture word x =
-    trans (readSquare (Future.run fx word x))
-      (cong oy (runSquare word x))
+    trans (Reduction.consumerFuturePreserved portReduction word x)
+      (cong oy (mappedRun word (encode x)))
 
 -- Phase is a collision fibre, but a fixed readout can distinguish its
 -- two points. Reuse the already inhabited wave witness above.
