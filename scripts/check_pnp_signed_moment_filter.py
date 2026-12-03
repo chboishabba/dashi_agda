@@ -305,10 +305,7 @@ def width_admitted_block(n,C,psi,score,energy,Q,B,width,target=None):
 
 
 def coface_reduce(n,psi,B):
-    """Exact signed coface reduction using the original affine union.
-    Only equal coefficients on distinct parallel fibres may merge.
-    Every step decreases retained dictionary width.
-    """
+    """Exact signed coface and complementary half-flat reduction."""
     out=dict(psi)
     while True:
         groups={}
@@ -316,12 +313,56 @@ def coface_reduce(n,psi,B):
             B.pay('ternary_coface_group',1+len(A))
             groups.setdefault((tuple(a for a,b in A),w),[]).append(A)
         pair=next((sorted(g)[:2] for g in groups.values() if len(g)>=2),None)
-        if pair is None:return out
-        A,C=pair;w=out[A]
-        B.pay('ternary_coface_union',max(1,n*n))
-        H,=simplify((A,C),B)
-        assert len(H)+1==len(A)
-        del out[A];del out[C];add(out,H,w)
+        if pair is not None:
+            A,C=pair;w=out[A]
+            B.pay('ternary_coface_union',max(1,n*n))
+            H,=simplify((A,C),B)
+            assert len(H)+1==len(A)
+            del out[A];del out[C];add(out,H,w)
+            continue
+        reduced=False
+        for A,v in sorted(out.items()):
+            for H,w in sorted(out.items()):
+                B.pay('ternary_coface_complement_probe')
+                if len(A)!=len(H)+1 or v!=-w:continue
+                B.pay('ternary_coface_complement',max(1,n*n))
+                if canon(H+A)!=A:continue
+                # In H, exactly one independent binary normal remains.
+                for a,b in A:
+                    B.pay('ternary_coface_normal',max(1,n*n))
+                    C=canon(H+((a,b^1),))
+                    if C is None:continue
+                    assert len(C)==len(A) and canon(C+A) is None
+                    break
+                else:raise AssertionError('missing complementary fibre')
+                del out[A];del out[H];add(out,C,w)
+                reduced=True;break
+            if reduced:break
+        if not reduced:return out
+
+
+def primal_support_point(n,F,psi,B):
+    """A charged primal chart exit on an actual enclosing affine term."""
+    for H in sorted(psi,key=lambda A:(len(A),A)):
+        B.pay('ternary_primal_envelope',max(1,n*n))
+        d=n-len(H)
+        if 1<<d>(n+1)**2:continue
+        contained=True
+        for A in psi:
+            B.pay('ternary_primal_containment',max(1,n*n))
+            if canon(H+A)!=A:contained=False;break
+        if not contained:continue
+        B.pay('ternary_primal_chart',max(1,n*n))
+        u,V=chart(n,H)
+        cost=max(1,n*(d+1)+sum(len(A)+1 for A in F)*n)
+        for x in range(1<<d):
+            B.pay('ternary_primal_point',cost)
+            y=lift(u,V,x)
+            if satisfies(y,(),F):
+                B.pay('ternary_primal_admission')
+                return y,1,()
+        return None
+    return None
 
 
 def alternate_chart_correction(n,charts,best,score,psi,square,energy,Q,B,width):
@@ -483,6 +524,10 @@ def ternary_pair_point(n,F,B,width=256,neutral_free=False,trace=None,cofaces=Tru
             if not neutral_free:return None
             alt=alternate_chart_correction(n,chart_scores,best,score,psi,square,energy,Q,B,width)
             if alt is None:
+                q=primal_support_point(n,F,psi,B)
+                if q is not None:
+                    if trace is not None:trace('primal_admission',stage,dict(psi),d)
+                    return q
                 if trace is not None:trace('width_refusal',stage,dict(psi),d)
                 return None
             psi,gain=alt
@@ -641,7 +686,7 @@ def main():
     # Same original witness, independent normal components, width one.
     F=tuple(((1<<i,0),) for i in range(32))
     B=Budget(1000000);q=ternary_component_point(32,F,B,1)
-    assert q is not None and q[0]==(1<<32)-1 and B.stats['ternary_component_admission']==1
+    assert q is not None and q[0]==(1<<32)-1 and B.stats['ternary_affine_unit_verify']>0
     # Contradictory unit clauses: neutral != witness.
     assert ternary_pair_point(1,(((1,0),),((1,1),)),Budget(100000),256,neutral_free=True) is None
     # §20 spike: current term probes are exponentially weak; demanded

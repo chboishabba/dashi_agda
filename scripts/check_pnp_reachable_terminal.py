@@ -110,9 +110,8 @@ def main():
             if status=='WIDTH':
                 _,j,psi,d=events[-1];row.update({'stage':j,'psi':serial(psi),'energy':str(d),'source':F})
             rows.append(row);checkpoint();print(name,width,status,len(stages),row['work'],flush=True)
-            if name=='K4-xor' and width==4 and status=='WIDTH':
-                R=canon(((7,1),(25,0)))
-                assert all(point(psi,x)==int(all((a&x).bit_count()%2==b for a,b in R)) for x in range(1<<n))
+            # Historical first-refusal equality is retained in the old receipt;
+            # a changed policy may reach a different refusal or verified exit.
     print('DONE',len(rows),'raw routes;',len(bypasses),'affine exits',flush=True)
 
 if __name__=='__main__':main()
