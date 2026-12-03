@@ -26,3 +26,7 @@ Opposite signs persist at same k on common min horizon (pointwise sign bound ove
 
 ## 5. Exact remaining NS cut
 A. Native algebraic field and original carrier weld, R565 FTC on actual R240 trajectory, finite Galerkin global real proof term. B. Sum the exact signed identity over original k with the proper cutoff-independent control; original R568 upper and R653 lower sandwich remain. C. R853/R854 finite classical source already recovered above; native transport and continuum remain. D. Preserve separate A/B/C/D routes, no Clay promotion. Attribution: original DASHI helical sources; standard finite Galerkin energy, Young convolution, Cauchy-Schwarz, Picard-Lindelof, FTC.
+
+## Actual joint-output quantitative continuation
+
+[Original mixed-helicity joint-output heat-Gram estimates](NSOriginalMixedHelicityJointOutputHeatGram20261203.md) derive unweighted Q L²-time, a distributional signed lower bound, |k|^-1 weighted joint signed integral, and unweighted signed upper on actual critical-controlled intervals. No arbitrary-data intermediate upper or native kernel promotion.
