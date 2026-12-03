@@ -819,3 +819,80 @@ module AdmittedFibre
           (trans (cong (λ y → Core.multiply groupHere y (Core.identity groupHere))
             (Core.identityLeft groupHere x)) (Core.identityRight groupHere x))
           (identityVectorActs k xs)
+
+
+  pairSpectatorCount : Nat → Nat → Nat
+  pairSpectatorCount zero spectators = spectators
+  pairSpectatorCount (suc count) spectators = suc (suc (pairSpectatorCount count spectators))
+
+  reopenAllPairs :
+    ∀ count spectators → Vec Carrier (pairSpectatorCount count spectators) →
+    Vec Carrier (pairSpectatorCount count spectators)
+  reopenAllPairs zero spectators xs = xs
+  reopenAllPairs (suc count) spectators (w ∷ v ∷ xs) =
+    Core.multiply groupHere w (Core.inverse groupHere v) ∷ v ∷
+      reopenAllPairs count spectators xs
+
+  -- Witnesses of the finite change of variables, NOT an integral-equality
+  -- premise. At a pair step the intermediate functions are the actual
+  -- continuous pullbacks under two swaps and right translation.
+  data PairAdmission (spectators : Nat) :
+    ∀ count (f : Vec Carrier (pairSpectatorCount count spectators) → ℝ)
+      (pf : H.ProductAdmitted (pairSpectatorCount count spectators) f)
+      (g : Vec Carrier (pairSpectatorCount count spectators) → ℝ)
+      (pg : H.ProductAdmitted (pairSpectatorCount count spectators) g) → Set where
+    noPairs : ∀ {f g pf pg} → (∀ xs → g xs ≡ f xs) →
+      PairAdmission spectators zero f pf g pg
+    oneMorePair :
+      ∀ {count} {f g h rotated shifted :
+        Vec Carrier (pairSpectatorCount (suc count) spectators) → ℝ}
+      {pf : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) f}
+      {pg : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) g}
+      {ph : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) h}
+      {pr : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) rotated}
+      {ps : H.ProductAdmitted (pairSpectatorCount (suc count) spectators) shifted} →
+      (∀ u v xs → rotated (v ∷ u ∷ xs) ≡ f (u ∷ v ∷ xs)) →
+      (∀ w v xs → shifted (v ∷ w ∷ xs) ≡
+        rotated (v ∷ Core.multiply groupHere w (Core.inverse groupHere v) ∷ xs)) →
+      (∀ w v xs → h (w ∷ v ∷ xs) ≡ shifted (v ∷ w ∷ xs)) →
+      (∀ w v → PairAdmission spectators count
+        (λ xs → h (w ∷ v ∷ xs)) (fst (fst ph w) v)
+        (λ xs → g (w ∷ v ∷ xs)) (fst (fst pg w) v)) →
+      PairAdmission spectators (suc count) f pf g pg
+
+  allPairsPointwise :
+    ∀ {spectators count f pf g pg} →
+    PairAdmission spectators count f pf g pg →
+    ∀ xs → g xs ≡ f (reopenAllPairs count spectators xs)
+  allPairsPointwise (noPairs eq) xs = eq xs
+  allPairsPointwise (oneMorePair first middle last rest) (w ∷ v ∷ xs) =
+    trans (allPairsPointwise (rest w v) xs)
+      (trans (last w v _)
+        (trans (middle w v _) (first (Core.multiply groupHere w (Core.inverse groupHere v)) v _)))
+
+  admittedAllPairsChange :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ {spectators count f pf g pg} →
+    PairAdmission spectators count f pf g pg →
+    H.admittedIntegral (pairSpectatorCount count spectators) g pg ≡
+      H.admittedIntegral (pairSpectatorCount count spectators) f pf
+  admittedAllPairsChange ext swap bilateral (noPairs eq) =
+    H.admittedCongruent ext _ _ _ _ _ eq
+  admittedAllPairsChange ext swap bilateral
+      (oneMorePair {count = count} {f = f} {g = g} {h = h}
+        {rotated = rotated} {shifted = shifted} {pf = pf} {pg = pg}
+        {ph = ph} {pr = pr} {ps = ps} first middle last rest) =
+    trans
+      (ext _ _ (snd pg) (snd ph) (λ w →
+        ext _ _ (snd (fst pg w)) (snd (fst ph w)) (λ v →
+          admittedAllPairsChange ext swap bilateral (rest w v))))
+      (admittedHeadPairChange ext swap bilateral _ f h rotated shifted
+        pf ph pr ps first middle last)
+
+  -- Concrete F19 arity: 64 original ordered products, 64 fibre links,
+  -- 896 ORIGINAL spectators. The tail coordinates are not averaged away.
+  admitted64Pair896SpectatorChange :
+    H.OneExtensional → H.OneSwap → H.OneBilateral →
+    ∀ {f pf g pg} → PairAdmission 896 64 f pf g pg →
+    H.admittedIntegral 1024 g pg ≡ H.admittedIntegral 1024 f pf
+  admitted64Pair896SpectatorChange = admittedAllPairsChange
