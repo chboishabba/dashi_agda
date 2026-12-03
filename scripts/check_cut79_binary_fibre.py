@@ -105,5 +105,17 @@ def main():
     assert N==exact(())
     p,lo,w,q=walk(2*m,N,N//2,read,T.advance);assert w==exact(p) and T.reads==125
     print('depth62:',T.reads,'mass reads;',T.updates,'pair-product updates;',T.divisions,'exact divisions;',len(T.tables[0])*16,'cached mask entries;',N.bit_length(),'root bits',flush=True)
+    # Same source, same physical route as the existing generic component tree.
+    from check_cut78_component_tree import ComponentTree
+    U=BinaryFibre(groups,terms,h)
+    C=ComponentTree(groups,[[{(0,1):Q(1),(1,0):Q(1)} for _ in groups]],[lambda s:h[0]])
+    ratio=C.scale//U.scale; assert ratio==6**(2*m) and C.scale==ratio*U.scale
+    root=U.read(());assert C.read(())==ratio*root
+    def matched(p):
+        z=U.read(p);assert C.read(p)==ratio*z;return z
+    def advance(x):U.advance(x);C.advance(x)
+    route=walk(2*m,root,root//2,matched,advance)
+    assert route[:3]==(p,lo,w) and U.reads==C.reads==125
+    print('matched component tree:',C.joins,'joins;',C.leaves,'leaf acquisitions;',C.m.mul,'join multiplications;',C.m.add,'join additions; scale ratio exact',flush=True)
     print('PASS',masses,'prefix masses,',zero,'zero masses,',routes,'ticket routes; zero recovery; 125 analytic depth62 reads',flush=True)
 if __name__=='__main__':main()
