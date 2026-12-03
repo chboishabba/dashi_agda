@@ -1,5 +1,12 @@
 # Papers Index
 
+## Current TOE manuscript identity and source reconciliation — 3 December 2026
+
+The historical integrated manuscript is **DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures**, subtitle *Ultrametric Carrier Geometry, Projection-Defect Semantics, and Mechanized Closure Frontiers*, at [PaperDraftWorkingFolder/Paper1_Manuscript.md](drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md). Its workspace README preserves the earlier working title *A Fail-Closed Constructive TOE Architecture With Typed Obstruction Semantics*. The historical Paper 1 name is NOT current numbered Paper 1 (Navier–Stokes). The original integrated Markdown, TeX, bibliography, source/claim ledgers and section drafts remain a distinct historical manuscript lineage, not a new numbered Paper 11 or an additional live submission by editorial fiat. Paper 7 is terminal composition; Paper 8 is the live narrower closure grammar/JvN unification manuscript. Track all three explicitly.
+
+The [actual unified TOE design](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/docs/superpowers/specs/2026-10-16-dashi-toe-universal-realization-design.md) and [execution ledger](https://github.com/chboishabba/dashi_agda/blob/09166d57a3cb13b6e298d53bc56b55bbb4601402/docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md) are the current source-level synthesis (Agda #1217, Lean #80 and #122), not merely a governance proposal. Read the [updated actual-source register](PaperFamilyActualSourceQuantitative20261203.md) for the current conditional theorem bodies, native acceptance boundaries, same-object physical and empirical gaps. Historical manuscript claims retain their original evidence/authority; do not silently refresh old experimental values or promote a completed physical TOE. No new paper number, rendering, submission or merge is implied.
+
+
 ## Current consolidated manuscripts — 3 December 2026
 
 [Consolidated manuscript register](PaperFamilyConsolidatedManuscripts20261203.md) controls the current publication text. Full revised live Papers 1/3/8 and independent Papers 2/9/10 are now present in this branch, alongside corrected support Papers 0/4–7. Earlier audits remain historical. W51 sampled tower admission supersedes blanket W50 failure wording; Paper 10 direct original-field proof separates literal source attachment from optional matrix realization. No theorem promotion, CI, render or submission changes.
