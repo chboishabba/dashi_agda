@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import sympy as s
 from factored_terminal import wave_terminal,witness,factored_terminal
+from solar_earth_p0_receiver_geometry import compare,reverse_wave_target
 
 
 def main():
@@ -35,6 +36,11 @@ def main():
             L=np.eye(3)*.3;x=np.linalg.solve(A+B@L@B.T,F);i=L@B.T@x;out=a-P.T@x
             load=np.vdot(i,B.T@x).real;eq(np.vdot(a,a).real-np.vdot(out,out).real,np.vdot(x,H@x).real+load)
             assert load<=t['source_cap']+1e-9 and load<=t['candidate_work']+1e-9;checks+=1
+            z=compare(np.eye(10),H,J,P,B,a,omega,L)
+            eq(z['load_input'],load);eq(z['ideal_upper'],t['source_cap']);eq(z['ideal_projection_estimate'],t['candidate_work'])
+            assert z['ideal_upper_kind']=='SOURCE_CAP_CONDITIONAL';checks+=1
+            inv=reverse_wave_target(A,B,H,P,a,.5*t['candidate_work'])
+            assert inv['status']=='CONDITIONAL_CURRENT_WITNESS';checks+=1;eq(inv['work'],.5*t['candidate_work'])
     # True lossless terminal with zero source, not a fake regularized mode.
     A=np.diag([1.,1j]);B=np.eye(2);G=np.array([[1.],[0.]]);c=np.array([[2.]])
     t=factored_terminal(A,B,G,c);eq(t['R'],np.diag([1.,0.]));eq(t['U'],[[2.],[0.]]);eq(t['candidate_work'],1.)
