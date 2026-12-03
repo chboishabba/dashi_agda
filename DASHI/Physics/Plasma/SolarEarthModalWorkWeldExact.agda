@@ -201,3 +201,17 @@ reverseRadiusScaled : (m d : ℚ) →
   (1ℚ + m) * (1ℚ + m) - (1ℚ + m + 1ℚ + m) - d * d
   ≡ m * m - 1ℚ - d * d
 reverseRadiusScaled m d = R.solve-∀ m d
+
+
+-- Structured coherent coupling: the squared denominator of the rank-one
+-- reverse witness. If t = a²-b²-c², this is 2a²-t+2ab.
+structuredCouplingDenominator : (a b c : ℚ) →
+  (a + b) * (a + b) + c * c
+    ≡ (a * a + a * a) - (a * a - b * b - c * c) + (a * b + a * b)
+structuredCouplingDenominator a b c = R.solve-∀ a b c
+
+-- Finite material resolvent difference after multiplication by the
+-- two nonzero denominators. Matrix lift uses the ordered resolvent identity.
+materialDifferenceScaled : (n m a b : ℚ) →
+  m * a - n * b ≡ (m - n) * a + n * (a - b)
+materialDifferenceScaled n m a b = R.solve-∀ n m a b
