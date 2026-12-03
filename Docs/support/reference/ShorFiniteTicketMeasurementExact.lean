@@ -315,4 +315,42 @@ theorem normalized_no_refusal (ws : List ℝ) (h : ∀ w ∈ ws, 0 ≤ w)
 end
 end CumulativePartition
 
+
+
+-- Cut73: the native cylinder supplies an exact half-open interval of
+-- integer root tickets. A uniform accepted root ticket pays its whole
+-- leaf law; do not perform independent bounded rejection at each node.
+section RootInterval
+
+theorem root_interval_count (N lo w : ℕ) (h : lo+w ≤ N) :
+    ((Finset.range N).filter (fun u => lo ≤ u ∧ u < lo+w)).card = w := by
+  have he : (Finset.range N).filter (fun u => lo ≤ u ∧ u < lo+w) =
+      Finset.Ico lo (lo+w) := by
+    ext u
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
+    omega
+  rw [he, Nat.card_Ico]
+  omega
+
+-- Apply the EXISTING first-hit law once to the whole root ticket.
+-- N valid integers among B equiprobable candidates, w in the leaf.
+-- This is unconditional success mass; refusal remains an outcome.
+theorem root_interval_first_hit (N B w : ℕ) (k : ℕ)
+    (hN : 0 < N) (hNB : N ≤ B) :
+    hitMass ((w : ℝ)/B) (1-(N : ℝ)/B) k =
+      (1-(1-(N : ℝ)/B)^k) * ((w : ℝ)/N) := by
+  have hn : (N : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hN)
+  have hB : 0 < B := lt_of_lt_of_le hN hNB
+  have hb : (B : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hB)
+  have h := bounded_refusal_accounting ((w : ℝ)/B) (1-(N : ℝ)/B) k
+  have he : 1-(1-(N : ℝ)/B) = (N : ℝ)/B := by ring
+  rw [he] at h
+  apply mul_left_cancel₀ (div_ne_zero hn hb)
+  rw [h]
+  field_simp [hn, hb] <;> ring
+
+#print axioms root_interval_count
+#print axioms root_interval_first_hit
+end RootInterval
+
 end DASHI.ShorFiniteTicketMeasurementExact
