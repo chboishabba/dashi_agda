@@ -118,6 +118,5 @@ def main():
     print(f'PASS {checks} exact terminal marginal masses; normalized law and phase controls')
     print('BOUNDARY: public real path dynamics, dense input, terminal-only consumer; no full joint law or arbitrary unitary claim. Counts are literal scalar occurrences, not bit-cost or optimality.')
 
-
 if __name__=='__main__':
     main()
