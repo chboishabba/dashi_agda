@@ -260,3 +260,56 @@ neighbourComplete (C.lastStep {a = a} {b = b} {p = p} e) =
 neighbourComplete (C.prefixStep a {p = p} e) =
   leftIn (map (append p) (axisNeighbours a))
     (mapIn (λ z → append z a) (neighbourComplete e))
+
+
+-- Pointwise congruence, so no function-extensionality axiom is needed.
+sumCong : ∀ {A : Set} (f g : A → ℚ) →
+  (∀ x → f x ≡ g x) → ∀ xs → sum f xs ≡ sum g xs
+sumCong f g h [] = refl
+sumCong f g h (x ∷ xs) = cong₂ _+_ (h x) (sumCong f g h xs)
+
+graphCong : ∀ {n} (f g : Field n) →
+  (∀ p → f p ≡ g p) → ∀ p → graphLap f p ≡ graphLap g p
+graphCong f g h p =
+  sumCong (λ q → diff (f p) (f q)) (λ q → diff (g p) (g q))
+    (λ q → cong₂ diff (h p) (h q)) (neighbours p)
+
+lapCong : ∀ {n} (f g : Field n) →
+  (∀ p → f p ≡ g p) → ∀ p → lap f p ≡ lap g p
+lapCong f g h p = trans (sym (graphExact f p))
+  (trans (graphCong f g h p) (graphExact g p))
+
+shiftCong : ∀ {n} (f g : Field n) →
+  (∀ p → f p ≡ g p) → ∀ p → shift f p ≡ shift g p
+shiftCong f g h p =
+  cong₂ diff (cong (three *_) (h p)) (lapCong f g h p)
+
+shiftScale : ∀ {n} (f : Field n) p c →
+  shift (λ q → f q * c) p ≡ shift f p * c
+shiftScale f p c rewrite lapScale f p c =
+  solve 3 (λ v l c →
+    con three :* (v :* c) :+ (:- (l :* c)) :=
+    (con three :* v :+ (:- l)) :* c) refl (f p) (lap f p) c
+
+power : ℚ → Nat → ℚ
+power a zero = 1ℚ
+power a (suc t) = power a t * a
+
+iterate : ∀ {n} → Nat → Field n → Field n
+iterate zero f = f
+iterate (suc t) f = shift (iterate t f)
+
+-- Actual arbitrary finite terminal power on each native product mode.
+-- A spectral expansion of arbitrary input and the implementation's
+-- pair-table invariant are distinct further theorems.
+iterateMode : ∀ {n} (e : Site n) t p →
+  iterate t (mode e) p ≡ mode e p * power (diff three (shellValue e)) t
+iterateMode e zero p = sym (RP.*-identityʳ (mode e p))
+iterateMode e (suc t) p =
+  trans (shiftCong (iterate t (mode e)) (λ q → mode e q * power k t)
+    (iterateMode e t) p)
+    (trans (shiftScale (mode e) p (power k t))
+      (trans (cong (λ z → z * power k t) (shiftModeEigen e p))
+        (solve 3 (λ k v w → (k :* v) :* w := v :* (w :* k))
+          refl k (mode e p) (power k t))))
+  where k = diff three (shellValue e)
