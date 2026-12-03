@@ -978,3 +978,58 @@ module AdmittedFibre
       admittedPrefixMarginalIntegral ext prefix suffix
         (λ v → f (x ∷ v)) (fst pf x)
         (λ xs → marginal (x ∷ xs)) (fst pm x) (λ xs → eq (x ∷ xs)))
+
+
+  sliceAdmission :
+    ∀ prefix suffix (f : Vec Carrier (prefix + suffix) → ℝ)
+      (pf : H.ProductAdmitted (prefix + suffix) f)
+      (xs : Vec Carrier prefix) →
+    H.ProductAdmitted suffix (λ ys → f (appendVector xs ys))
+  sliceAdmission zero suffix f pf [] = pf
+  sliceAdmission (suc prefix) suffix f pf (x ∷ xs) =
+    sliceAdmission prefix suffix (λ v → f (x ∷ v)) (fst pf x) xs
+
+  prefixMarginalIsSlice :
+    ∀ prefix suffix (f : Vec Carrier (prefix + suffix) → ℝ)
+      (pf : H.ProductAdmitted (prefix + suffix) f) xs →
+    prefixMarginal prefix suffix f pf xs ≡
+      H.admittedIntegral suffix (λ ys → f (appendVector xs ys))
+        (sliceAdmission prefix suffix f pf xs)
+  prefixMarginalIsSlice zero suffix f pf [] = refl
+  prefixMarginalIsSlice (suc prefix) suffix f pf (x ∷ xs) =
+    prefixMarginalIsSlice prefix suffix (λ v → f (x ∷ v)) (fst pf x) xs
+
+  -- Separation ONLY after the actual boundary/half factorization.
+  -- This is the elementary admitted Fubini square used in site RP;
+  -- it is not an assumption of independence for a full interacting law.
+  admittedSeparatedProduct :
+    H.OneExtensional → H.OneScale →
+    ∀ prefix suffix (left : Vec Carrier prefix → ℝ)
+      (right : Vec Carrier suffix → ℝ)
+      (joined : Vec Carrier (prefix + suffix) → ℝ)
+      (pl : H.ProductAdmitted prefix left)
+      (pr : H.ProductAdmitted suffix right)
+      (pj : H.ProductAdmitted (prefix + suffix) joined)
+      (outer : H.ProductAdmitted prefix (λ xs → left xs *ℝ H.admittedIntegral suffix right pr)) →
+    (∀ xs ys → joined (appendVector xs ys) ≡ left xs *ℝ right ys) →
+    H.admittedIntegral (prefix + suffix) joined pj ≡
+      H.admittedIntegral prefix left pl *ℝ H.admittedIntegral suffix right pr
+  admittedSeparatedProduct ext scale prefix suffix left right joined pl pr pj outer eq =
+    trans
+      (sym (admittedPrefixMarginalIntegral ext prefix suffix joined pj
+        (λ xs → left xs *ℝ H.admittedIntegral suffix right pr) outer
+        (λ xs → sym (trans (prefixMarginalIsSlice prefix suffix joined pj xs)
+          (H.admittedScale scale suffix (left xs) right
+            (λ ys → joined (appendVector xs ys)) pr
+            (sliceAdmission prefix suffix joined pj xs) (eq xs))))))
+      commuteProduct
+    where
+      commuteProduct :
+        H.admittedIntegral prefix (λ xs → left xs *ℝ H.admittedIntegral suffix right pr) outer
+        ≡ H.admittedIntegral prefix left pl *ℝ H.admittedIntegral suffix right pr
+      commuteProduct =
+        trans
+          (H.admittedScale scale prefix (H.admittedIntegral suffix right pr) left
+            (λ xs → left xs *ℝ H.admittedIntegral suffix right pr) pl outer
+            (λ xs → *-comm (left xs) (H.admittedIntegral suffix right pr)))
+          (*-comm (H.admittedIntegral suffix right pr) (H.admittedIntegral prefix left pl))
