@@ -193,3 +193,93 @@ factorPairTerminal {n} c t f g =
                   (solve 3 (λ a b c → (a :* c) :* (b :* c) := (a :* b) :* (c :* c))
                     refl (iterate t (factorField f) p) (iterate t (factorField g) p) (power six n))))
                 (cylScale c (λ p → iterate t (factorField f) p * iterate t (factorField g) p) (sq (power six n)))))))))
+
+
+-- Cut74: the same native tables admit every supplied rational scalar
+-- shell multiplier, not just powers of the path shift. Keep the exact
+-- scaled inverse convention, so no reciprocal proof or new carrier.
+shellAction : ∀ {n} → (ℚ → ℚ) → Field n → Field n
+shellAction h f = scaledInverse (λ e → transform f e * h (shellValue e))
+
+shellTerm : ∀ {n} → (ℚ → ℚ) → Field n → Site n → Field n
+shellTerm h f e p = (mode e p * modeWeight e) * (transform f e * h (shellValue e))
+
+shellReadout : (ℚ → ℚ) → (ℚ → ℚ) → Readout
+shellReadout h k s q = h s * k q
+
+shellTermFactor : ∀ {n} h (f : Factors n) e p →
+  shellTerm h (factorField f) e p ≡ amp f e p * h (shellValue e)
+shellTermFactor h f e p =
+  trans (sym (RP.*-assoc (mode e p * modeWeight e) (transform (factorField f) e)
+    (h (shellValue e))))
+    (cong (λ z → z * h (shellValue e)) (sym (ampExact f e p)))
+
+shellTermPair : ∀ {n} (c : Cylinder n) h k (f g : Factors n) e j →
+  cylinderSum c (λ p → shellTerm h (factorField f) e p * shellTerm k (factorField g) j p)
+  ≡ overlap c f g e j * shellReadout h k (shellValue e) (shellValue j)
+shellTermPair c h k f g e j =
+  trans (cylCong c _ _ (λ p →
+    trans (cong₂ _*_ (shellTermFactor h f e p) (shellTermFactor k g j p))
+      (solve 4 (λ a b c d → (a :* b) :* (c :* d) := (a :* c) :* (b :* d))
+        refl (amp f e p) (h (shellValue e)) (amp g j p) (k (shellValue j)))))
+    (cylScale c (λ p → amp f e p * amp g j p) (shellReadout h k (shellValue e) (shellValue j)))
+
+-- Even two different terminal multipliers can use the same table.
+-- This is a mixed inner-product / cylinder correlation, not a
+-- claim that the multiplier is unitary or physically realizable.
+factorPairShell : ∀ {n} (c : Cylinder n) h k (f g : Factors n) →
+  contract c f g (shellReadout h k) ≡
+    cylinderSum c (λ p → shellAction h (factorField f) p * shellAction k (factorField g) p)
+factorPairShell c h k f g =
+  trans (contractExact c f g (shellReadout h k))
+    (trans (pairSiteExact (λ e j → overlap c f g e j * shellReadout h k (shellValue e) (shellValue j)))
+      (trans (siteSumCong _ _ (λ e → siteSumCong _ _ (λ j → sym (shellTermPair c h k f g e j))))
+        (trans (sym (siteSumCong _ _ (λ e → cylSiteSwap c (λ p j → shellTerm h (factorField f) e p * shellTerm k (factorField g) j p))))
+          (trans (sym (cylSiteSwap c (λ p e → siteSum (λ j → shellTerm h (factorField f) e p * shellTerm k (factorField g) j p))))
+            (cylCong c _ _ (λ p →
+              sym (sumProduct (λ e → shellTerm h (factorField f) e p)
+                              (λ j → shellTerm k (factorField g) j p))))))))
+
+-- Recover the original actual path iteration (not just a similar
+-- operator), with precisely the inherited common scale.
+shellPathExact : ∀ {n} t (f : Field n) p →
+  shellAction (λ s → power (diff three s) t) f p ≡ iterate t f p * power six n
+shellPathExact = terminalExact
+
+shellIdentity : ∀ {n} (f : Field n) p →
+  shellAction (λ _ → 1ℚ) f p ≡ f p * power six n
+shellIdentity f p =
+  trans (siteSumCong _ _ (λ e →
+    cong ((mode e p * modeWeight e) *_) (RP.*-identityʳ (transform f e))))
+    (inverseExact f p)
+
+-- Linearity in the source field is needed for coherent mixtures.
+transformAdd : ∀ {n} (f g : Field n) e →
+  transform (λ p → f p + g p) e ≡ transform f e + transform g e
+transformAdd f g e =
+  trans (siteSumCong _ _ (λ p →
+    solve 3 (λ a b c → a :* (b :+ c) := a :* b :+ a :* c)
+      refl (mode e p) (f p) (g p)))
+    (siteSumAdd (λ p → mode e p * f p) (λ p → mode e p * g p))
+
+shellActionAdd : ∀ {n} h (f g : Field n) p →
+  shellAction h (λ q → f q + g q) p ≡ shellAction h f p + shellAction h g p
+shellActionAdd h f g p =
+  trans (siteSumCong _ _ (λ e →
+    trans (cong (λ z → (mode e p * modeWeight e) * (z * h (shellValue e))) (transformAdd f g e))
+      (solve 4 (λ a b c d → a :* ((b :+ c) :* d) := a :* (b :* d) :+ a :* (c :* d))
+        refl (mode e p * modeWeight e) (transform f e) (transform g e) (h (shellValue e)))))
+    (siteSumAdd (λ e → shellTerm h f e p) (λ e → shellTerm h g e p))
+
+siteSumZero : ∀ {n} → siteSum {n} (λ _ → 0ℚ) ≡ 0ℚ
+siteSumZero {zero} = refl
+siteSumZero {suc n} = siteSumZero {n}
+
+shellActionZero : ∀ {n} h (p : Site n) → shellAction h (λ _ → 0ℚ) p ≡ 0ℚ
+shellActionZero h p =
+  trans (siteSumCong _ _ (λ e →
+    trans (cong (λ z → (mode e p * modeWeight e) * (z * h (shellValue e)))
+      (trans (siteSumCong _ _ (λ q → RP.*-zeroʳ (mode e q))) siteSumZero))
+      (trans (cong ((mode e p * modeWeight e) *_) (RP.*-zeroˡ (h (shellValue e))))
+        (RP.*-zeroʳ (mode e p * modeWeight e)))))
+    siteSumZero
