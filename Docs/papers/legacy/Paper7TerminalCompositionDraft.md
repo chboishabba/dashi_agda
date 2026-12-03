@@ -418,3 +418,8 @@ The original [dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1
 ### Original finite physical-input matrix correction — 4 December 2026
 
 [Original full finite matrix source and classical completion](https://github.com/chboishabba/dashi_agda/blob/2575966e85094b6e194eb3dede65cea33e23c7e1/docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md) recovers selected Matrix2C multiplication, adjoint, normalized state, cyclic Gram, left-kernel quotient and section, then completes to C² and M2(C) on the same finite forward ket. This pays finite-source algebra/GNS mathematics, not physical local net, reconstructed OS, clock or common action. No new native acceptance.
+
+
+### Exceptional algebra local terminal — 4 December 2026
+
+[Actual directPaidRationalFirstTitsLaws source](https://github.com/chboishabba/dashi_agda/commit/16db9a3592c22422afd4cffd64129f8632a5fad7) joins existing bilinearity, unit and cubic proofs with a generated 27-coordinate Jordan proof term, bypassing separate polarized-basis extension. Source-written, exact polynomial verification and exact regeneration, kernel/resource acceptance pending. This is the literal split rational carrier, not a universal physical action.
