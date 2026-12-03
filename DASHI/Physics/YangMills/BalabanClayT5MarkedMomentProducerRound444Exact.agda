@@ -35,22 +35,24 @@ import DASHI.Physics.YangMills.BalabanClayT5PhysicalClusterMomentCompactnessExac
 import DASHI.Physics.YangMills.BalabanClayT5MarkedFernandezProcacciExact as FP
 
 record MarkedMomentTypedRealization
-    {Measure Observable Polymer : Set}
+    {Measure Observable Polymer Scalar : Set}
     (thermodynamic :
-      T5.PhysicalThermodynamicClusterData Measure Observable ℚ)
+      T5.PhysicalThermodynamicClusterData Measure Observable Scalar)
     (measureSequence : Nat → Measure)
     (model : FP.AbstractPolymerModel Polymer)
     (marked : FP.MarkedActivityData Polymer Observable model)
     (closure : Physical.MarkedMomentClosure Polymer Observable model marked)
     : Set₁ where
   field
+    -- Keep rational certificates as bounds, not as physical expectations.
+    embedBound : ℚ → Scalar
     absoluteObservable : Observable → Observable
-    exponentialObservable : ℚ → Observable → Observable
+    exponentialObservable : Scalar → Observable → Observable
     powerObservable : Nat → Observable → Observable
 
-    zero one lambda : ℚ
-    add multiply divide exp : ℚ → ℚ → ℚ
-    LessEqual : ℚ → ℚ → Set
+    zero one lambda : Scalar
+    add multiply divide exp : Scalar → Scalar → Scalar
+    LessEqual : Scalar → Scalar → Set
 
     -- Typed realization of the mature uniform exponential-moment theorem.
     uniformExponentialMomentRealized :
@@ -61,7 +63,7 @@ record MarkedMomentTypedRealization
         (Gram.expectation (T5.operations thermodynamic)
           (measureSequence cutoff)
           (exponentialObservable lambda (absoluteObservable observable)))
-        (Physical.uniformMomentBound closure observable)
+        (embedBound (Physical.uniformMomentBound closure observable))
 
     -- Typed realization of the already-owned polynomial-from-exponential step.
     powerBelowFactorialExponentialRealized :
@@ -75,8 +77,8 @@ record MarkedMomentTypedRealization
         (Gram.expectation (T5.operations thermodynamic)
           (measureSequence cutoff)
           (powerObservable degree (absoluteObservable observable)))
-        (multiply (Physical.factorial closure degree)
-          (divide (Physical.uniformMomentBound closure observable)
+        (multiply (embedBound (Physical.factorial closure degree))
+          (divide (embedBound (Physical.uniformMomentBound closure observable))
             (T5.scalarNatPower one multiply lambda degree)))
 
     reflectedProductYoungRealized :
@@ -92,7 +94,7 @@ record MarkedMomentTypedRealization
       ∀ left right →
       T5.RenormalizedObservable thermodynamic left →
       T5.RenormalizedObservable thermodynamic right →
-      T5.UniformIntegrabilityWitness Observable ℚ
+      T5.UniformIntegrabilityWitness Observable Scalar
         (λ cutoff →
           Gram.multiplyObservable (T5.operations thermodynamic)
             (Gram.reflectObservable (T5.operations thermodynamic) left)
@@ -101,9 +103,9 @@ record MarkedMomentTypedRealization
 open MarkedMomentTypedRealization public
 
 compileExponentialMomentProducer :
-  ∀ {Measure Observable Polymer}
+  ∀ {Measure Observable Polymer Scalar}
     {thermodynamic :
-      T5.PhysicalThermodynamicClusterData Measure Observable ℚ}
+      T5.PhysicalThermodynamicClusterData Measure Observable Scalar}
     {measureSequence : Nat → Measure}
     {model : FP.AbstractPolymerModel Polymer}
     {marked : FP.MarkedActivityData Polymer Observable model}
@@ -136,11 +138,11 @@ compileExponentialMomentProducer {closure = closure} realization = record
   ; T5.ExponentialMomentProducer.exp =
       exp realization
   ; T5.ExponentialMomentProducer.factorial =
-      Physical.factorial closure
+      λ degree → embedBound realization (Physical.factorial closure degree)
   ; T5.ExponentialMomentProducer.LessEqual =
       LessEqual realization
   ; T5.ExponentialMomentProducer.exponentialMomentBound =
-      Physical.uniformMomentBound closure
+      λ observable → embedBound realization (Physical.uniformMomentBound closure observable)
   ; T5.ExponentialMomentProducer.exponentialMomentUniformBound =
       uniformExponentialMomentRealized realization
   ; T5.ExponentialMomentProducer.powerBelowFactorialExponential =
