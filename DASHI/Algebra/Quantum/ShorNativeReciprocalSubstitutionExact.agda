@@ -1402,6 +1402,17 @@ module AtDimension (n : Nat) where
   fromCRT u t split dyadic odd =
     fromPhase (FoldedMagnitude.fromCRTPhase u t split dyadic odd)
 
+  -- Uniform arithmetic entry: no supplied permutation or CRT split.
+  -- The remaining premises are the two actual local phase identities.
+  fromCoprimeCRT : ∀ u t →
+    FoldedMagnitude.M₀ ≡ u * FoldedMagnitude.oddOrder t →
+    Cp.Coprime u (FoldedMagnitude.oddOrder t) →
+    FoldedMagnitude.dyadicSum u t ≡ FoldedMagnitude.dyadicPhaseRoot t *R star (FoldedMagnitude.dyadicSum u t) →
+    FoldedMagnitude.oddSum u t ≡ FoldedMagnitude.oddPhaseRoot t *R star (FoldedMagnitude.oddSum u t) →
+    Admission
+  fromCoprimeCRT u t order cp =
+    fromCRT u t (FoldedMagnitude.crtSplitUniform u t order cp)
+
   -- Independent local CRT acceptance, with actual permutation and
   -- local phase witnesses.  No check of final alpha reality, no
   -- matrix enumeration, and no assumed CRT split.  This is a finite
