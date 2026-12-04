@@ -217,3 +217,28 @@ C and S are competing outcomes; H is sufficient for separation under its transfe
 7. S. Hirahara, NP-hardness of learning programs and partial MCSP, FOCS 2022, [ECCC TR22-119](https://eccc.weizmann.ac.il/report/2022/119/). Randomized partial-MCSP reductions do not establish deterministic complete-language H.
 8. Existing DASHI/JMD proof-source provenance and individual manuscript ledgers, as linked above. Prior art for signed support, observer factorization, variable elimination, CEGIS, classical machine models and affine elimination is retained in their original source owners. Novelty of the combined integration requires independent literature review. No claim that these established mathematical operations originated in DASHI.
 
+
+
+## 13. Joint factorized acquisition and actual witness transport — 4 December continuation
+
+Section 41 of the [controlling roadmap](https://github.com/chboishabba/dashi_agda/blob/aad9265a648b6709cb13ab1c7c4266d45d4b31e5/Docs/roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md) records the new actual implementation and proofs, not a new terminal. Keep the original Sections 1–12 as the first integrated source baseline.
+
+**Exact scope-local projection.** For a conjunction R AND A with R independent of pivot v, existential elimination is exactly R AND (A[v:=0] OR A[v:=1]). The unchanged factors are retained once, the two active cofactor roots are retained for reverse reconstruction, and hash-consing and signed complements avoid unnecessary common-subgraph duplication. An affine basis recovered from the original clauses permits every dependent coordinate to be expressed as a signed parity of free coordinates before nonlinear cofactoring. This is a concrete representation-sensitive acquisition producer, not a universal complexity bound. On fixed free dimension f, full direct enumeration is complete and costs exponential in f; f=O(log L) is a polynomially tractable restriction, not an invariant of all SAT sources.
+
+**Native charge criterion.** [Lean ea8b8db6](https://github.com/chboishabba/dashi_lean4/commit/ea8b8db6927acfc69121ffeb8f32321320ff86ef) writes the actual scoped factor equivalence, functional auxiliary elimination and finite harmonic charged-stage telescope. These proof bodies remain kernel-unverified. A positive acquisition charge w_j with w_j W_j <= P(L)(W_j-W_(j+1)) bounds complete work by P(L) H_(W0), including the terminal correction. This still needs a uniform policy proof on original arbitrary nonlinear sources.
+
+**Stronger full-language opponent.** The original MCSP symbolic gate values are functions of selectors and addresses. Existential projection can eliminate the address choices directly on their definitional gate DAG instead of eliminating all gate auxiliaries in CNF. The actual compiler re-encodes only reachable retained selector gates, uses the incoming-bit constraint and the existing verified watched/projection-hybrid solver. Positive candidates are checked by the original miter. This provides a stronger competing acquisition algorithm for H, not a lower bound or unconditional near-linear algorithm.
+
+| Executed reference controls | Scope |
+|---|---|
+| Factorized projection | 350 finite sources, 2,411 retained-coordinate comparisons, 233 EMPTY |
+| Affine-factor projection | 384 mixed sources, 153 WITNESS, 231 EMPTY; four affine-chain cases up to n=128 |
+| One-debt/full-hull combined acquisition | 32 matched sources; 30 WITNESS and 2 EMPTY, no UNKNOWN vs watched's 2 UNKNOWN; 21,629,474 vs 7,421,602 logical work |
+| MCSP direct merges | 4,724 selector-specific comparisons; 56 decisions, 38 WITNESS, 18 EMPTY, no UNKNOWN after paid residual fallback |
+| Complete MCSP tiny tables | 120 classifications across three modes; all exact; n=2,s=1 matched 3,132,186 vs 161,826 logical work for explicit CNF vs factorized projection |
+
+Logical metering is not physical time; finite fixtures are not universal asymptotics. All 32 combined SAT results used the affine-factor arm. Emptiness replay for factor/affine projection recomputes the transformation, not an independent native proof. Campaigns executed from fetched complete modules, not user's pinned local kernel. Commands: mixed-source script --factor-projection-campaign and --affine-factor-campaign, one-debt script --global-acquisition, prefix runner --factor.
+
+**Actual machine output transport.** Existing StandardBlankTailBisimulationExact and CodedStandardGuardedExecutionCompilerExact already transport exact decision-side runs at equal step count. [Native a8e922be](https://github.com/chboishabba/dashi_agda/commit/a8e922be6df64791a3dca7826d29d99108e2084c) extends the actual search-code ABI: readback until first blank, quiescence, literal output and both directions between canonical and guarded Cook starts at the same clock. This is source-written, not a native kernel receipt; finite patch dispatch, full policy compilation and actual verifier bit costs remain distinct. It is incorrect to list the entire blank-tail bisimulation as missing.
+
+**Claim boundary.** C1 uniform aggregate cost/termination, C2 actual code, H1 algorithm-independent calibrated lower bound, H2 native ordinary magnification and S1 universal inhabited misses remain open. Neither Clay outcome follows. Classical variable elimination, Shannon cofactors, AIG sharing, affine Gaussian elimination and functional Tseitin gate valuations are established prior art. Current literature on beta-acyclic SAT (doi:10.1016/j.tcs.2012.12.039), beta-acyclic counting (doi:10.4230/LIPIcs.STACS.2015.143) and Factoring Learned Clauses (SAT 2026) contextualizes restricted tractability and factoring, not unrestricted P versus NP.
