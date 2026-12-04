@@ -11,7 +11,7 @@ def kinetic(N,P,m):
     return np.divide(np.sum(P*P,axis=-1),2*mass,out=np.zeros_like(mass),where=mass>0)
 
 
-def step(N,P,U,m,charge,formation,elements,G,transfer,S,extent,impulse,external):
+def step(N,P,U,m,charge,formation,elements,G,transfer,S,extent,impulse,external,stable_mix=False):
     # transfer: signed particle counts along each oriented edge and species.
     # S: species x reactions; extent: nonnegative counts per vertex/reaction.
     # impulse: reaction momentum increments per vertex/species, internal only.
@@ -42,6 +42,17 @@ def step(N,P,U,m,charge,formation,elements,G,transfer,S,extent,impulse,external)
             N1[i,s]-=f; N1[j,s]+=f; P1[i,s]-=p; P1[j,s]+=p
             K1[i,s]-=ke; K1[j,s]+=ke; U1[i]-=th; U1[j]+=th
     mix=K1.sum(axis=1)-kinetic(N1,P1,m).sum(axis=1)
+    if stable_mix:
+        # Equivalent kinetic mixing identity in the receiving mean frame.
+        a0=N*m[None,:];a1=N1*m[None,:]
+        v0=np.divide(P,a0[:,:,None],out=np.zeros_like(P),where=a0[:,:,None]>0)
+        v1=np.divide(P1,a1[:,:,None],out=np.zeros_like(P1),where=a1[:,:,None]>0)
+        mix=.5*np.sum((N-outgoing)*m[None,:]*np.sum((v0-v1)**2,axis=2),axis=1)
+        for e,g in enumerate(G):
+            a,b=int(np.argmin(g)),int(np.argmax(g))
+            for s,f in enumerate(transfer[e]):
+                i,j=(a,b) if f>=0 else (b,a)
+                mix[j]+=.5*abs(f)*m[s]*np.sum((v0[i,s]-v1[j,s])**2)
     U1+=mix
     N2=N1+extent@S.T; P2=P1+impulse
     if np.any(N2<0): raise ValueError('reaction extent exhausted')
