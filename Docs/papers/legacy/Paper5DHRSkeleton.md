@@ -513,3 +513,10 @@ reconstruction should pass the following checks:
   authority boundary;
 - if it states Theorem 5.1, it includes the false full-promotion flags or an
   equivalent non-promotion paragraph nearby.
+
+
+## 2026-12-04 — Finite sector actions (cross-programme supplement)
+
+The [music/atomic chart](../../../DASHI/Music/MusicalFifthAtomicChargeTransportExact.agda) transports the C12 exponent action through the original C3 charge step and a C4 step. The [golden generator module](../../../DASHI/Foundations/GoldenIcosahedralAxisActionExact.agda) separately implements signed lifts of icosahedral generators, preserving the distinction between cyclic product and noncommuting generator relations. These finite actions are examples of action-sensitive carrier comparison, not constructions of localized transportable DHR endomorphisms, a symmetric tensor category or a DR field algebra.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
