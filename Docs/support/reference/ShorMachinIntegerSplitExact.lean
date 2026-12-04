@@ -152,6 +152,92 @@ theorem actual_split_prefix (q n : ℕ) (hq : 0 < q) (t : Tree)
   | zero => simpa [ratioList,series] using hs
   | succ n => exact hs.trans (atan_series_prefix q n hq).2
 
+-- A constructive balanced tree using the literal list of integer
+-- ratios. Fuel only controls grouping; even the fallback preserves
+-- every leaf. Thus finite-prefix correctness is not conditional on
+-- a termination or a supplied leaf-order certificate.
+def serialTree : List (ℤ × ℤ) → Tree
+  | [] => .nil
+  | x::xs => .join (.term x.1 x.2) (serialTree xs)
+
+def balancedTree : ℕ → List (ℤ × ℤ) → Tree
+  | 0, xs => serialTree xs
+  | _+1, [] => .nil
+  | _+1, [x] => .term x.1 x.2
+  | f+1, x::y::xs =>
+    let all := x::y::xs
+    .join (balancedTree f (all.take (all.length/2)))
+      (balancedTree f (all.drop (all.length/2)))
+
+theorem serialTree_ratios (xs : List (ℤ × ℤ)) :
+    ratios (serialTree xs) = xs.map (fun x => (x.1:ℚ)/x.2) := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp [serialTree,ratios,ih]
+
+theorem serialTree_valid (xs : List (ℤ × ℤ))
+    (h : ∀ x ∈ xs, 0 < x.2) : Valid (serialTree xs) := by
+  induction xs with
+  | nil => trivial
+  | cons x xs ih =>
+    exact ⟨h x (by simp),ih (fun y hy => h y (by simp [hy]))⟩
+
+theorem balancedTree_ratios (f : ℕ) (xs : List (ℤ × ℤ)) :
+    ratios (balancedTree f xs) = xs.map (fun x => (x.1:ℚ)/x.2) := by
+  induction f generalizing xs with
+  | zero => exact serialTree_ratios xs
+  | succ f ih =>
+    cases xs with
+    | nil => rfl
+    | cons x xs =>
+      cases xs with
+      | nil => rfl
+      | cons y xs =>
+        let all := x::y::xs
+        change ratios (balancedTree f (all.take (all.length/2))) ++
+          ratios (balancedTree f (all.drop (all.length/2))) = _
+        rw [ih,ih,← List.map_append,List.take_append_drop]
+
+theorem balancedTree_valid (f : ℕ) (xs : List (ℤ × ℤ))
+    (h : ∀ x ∈ xs, 0 < x.2) : Valid (balancedTree f xs) := by
+  induction f generalizing xs with
+  | zero => exact serialTree_valid xs h
+  | succ f ih =>
+    cases xs with
+    | nil => trivial
+    | cons x xs =>
+      cases xs with
+      | nil => exact h x (by simp)
+      | cons y xs =>
+        let all := x::y::xs
+        change Valid (balancedTree f (all.take (all.length/2))) ∧
+          Valid (balancedTree f (all.drop (all.length/2)))
+        constructor
+        · apply ih
+          intro z hz
+          exact h z (List.mem_of_mem_take hz)
+        · apply ih
+          intro z hz
+          exact h z (List.mem_of_mem_drop hz)
+
+def machinTree (q n : ℕ) : Tree :=
+  balancedTree n ((List.range n).map (termRatio q))
+
+def splitAtan (q n : ℕ) : ℚ := prefix (evaluate (machinTree q n))
+
+theorem splitAtan_exact (q n : ℕ) (hq : 0 < q) :
+    splitAtan q n = ∑ k ∈ Finset.range n, atanTerm q k := by
+  apply actual_split_prefix q n hq
+  · unfold machinTree
+    apply balancedTree_valid
+    intro x hx
+    obtain ⟨k,_,rfl⟩ := List.mem_map.mp hx
+    exact termRatio_positive q k hq
+  · unfold machinTree
+    rw [balancedTree_ratios,List.map_map]
+    rfl
+
+#print axioms splitAtan_exact
 #print axioms evaluate_series
 #print axioms ratio_step
 #print axioms actual_split_prefix
