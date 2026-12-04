@@ -212,6 +212,87 @@ theorem observeMeter_budget (n : ℕ) (b : Cuts) (l h : ℚ) :
   rw [List.length_range] at hb
   omega
 
+-- A union of original outcomes, not just a single cell or a
+-- parity proxy. Map the actual certified selector through any
+-- consumer predicate, including verified order recovery.
+def acceptsPredicate (pred : ℕ → Bool) (out : Option ℕ) : Prop :=
+  ∃ i, out = some i ∧ pred i = true
+
+noncomputable def originalPredicateEvent (ws : List ℝ) (pred : ℕ → Bool) : Set ℝ :=
+  {u | acceptsPredicate pred (chooseReal ws u)}
+
+noncomputable def gridPredicateEvent (n : ℕ) (b : Cuts) (d : ℕ)
+    (pred : ℕ → Bool) : Set ℝ :=
+  {u | u ∈ Ico (0:ℝ) 1 ∧
+    acceptsPredicate pred (observeAt n b d (cellAt d u))}
+
+theorem predicate_accepted_subset (ws : List ℝ) (hw : ∀ w ∈ ws, 0 ≤ w)
+    (b : Cuts) (eps : ℝ) (hc : Certified ws b eps)
+    (d : ℕ) (hd : 0 < d) (pred : ℕ → Bool) :
+    gridPredicateEvent ws.length b d pred ⊆ originalPredicateEvent ws pred := by
+  intro u hu
+  obtain ⟨hunit,i,hi,hp⟩ := hu
+  exact ⟨i, accepted_event_subset ws hw b eps hc d hd i ⟨hunit,hi⟩, hp⟩
+
+theorem predicate_ideal_subset (ws : List ℝ) (hw : ∀ w ∈ ws, 0 ≤ w)
+    (hn : ws.sum = 1) (b : Cuts) (eps : ℝ) (hc : Certified ws b eps)
+    (d : ℕ) (hd : 0 < d) (pred : ℕ → Bool) :
+    originalPredicateEvent ws pred ⊆
+      gridPredicateEvent ws.length b d pred ∪ event ws.length b d none := by
+  intro u hu
+  obtain ⟨i,hi,hp⟩ := hu
+  rcases ideal_subset_accepted_or_refused ws hw hn b eps hc d hd i hi with ha | hr
+  · exact Or.inl ⟨ha.1,i,ha.2,hp⟩
+  · exact Or.inr hr
+
+theorem predicate_mass_bracket (ws : List ℝ) (hw : ∀ w ∈ ws, 0 ≤ w)
+    (hn : ws.sum = 1) (b : Cuts) (eps : ℝ) (hc : Certified ws b eps)
+    (d : ℕ) [NeZero d] (pred : ℕ → Bool) :
+    uniformUnit (gridPredicateEvent ws.length b d pred) ≤
+      uniformUnit (originalPredicateEvent ws pred) ∧
+    uniformUnit (originalPredicateEvent ws pred) ≤
+      uniformUnit (gridPredicateEvent ws.length b d pred) + gridLaw ws.length b d none := by
+  have hd := Nat.pos_of_ne_zero (NeZero.ne d)
+  refine ⟨measure_mono (predicate_accepted_subset ws hw b eps hc d hd pred),?_⟩
+  rw [← event_measure ws.length b d none]
+  exact (measure_mono (predicate_ideal_subset ws hw hn b eps hc d hd pred)).trans
+    (measure_union_le _ _)
+
+-- Actual finite tape replay of the existing certified grid selector.
+-- The tape is typed in Fin d; invalid integer input is refused by the
+-- executable decoder before constructing such a ticket.
+def replayGrid (n : ℕ) (b : Cuts) (d : ℕ) : List (Fin d) → Option ℕ
+  | [] => none
+  | u :: us =>
+    match gridObserve n b d u with
+    | none => replayGrid n b d us
+    | some i => some i
+
+theorem replayGrid_refusal (n : ℕ) (b : Cuts) (d : ℕ) (tape : List (Fin d)) :
+    replayGrid n b d tape = none ↔ ∀ u ∈ tape, gridObserve n b d u = none := by
+  induction tape with
+  | nil => simp [replayGrid]
+  | cons u us ih =>
+    cases h : gridObserve n b d u <;> simp [replayGrid,h,ih]
+
+theorem replayGrid_witness (n : ℕ) (b : Cuts) (d : ℕ) (tape : List (Fin d))
+    (i : ℕ) (h : replayGrid n b d tape = some i) :
+    ∃ u ∈ tape, gridObserve n b d u = some i := by
+  induction tape with
+  | nil => simp [replayGrid] at h
+  | cons u us ih =>
+    cases hu : gridObserve n b d u with
+    | none =>
+      obtain ⟨v,hv,he⟩ := ih (by simpa [replayGrid,hu] using h)
+      exact ⟨v,by simp [hv],he⟩
+    | some j =>
+      have hj : j = i := by simpa [replayGrid,hu] using h
+      exact ⟨u,by simp,by simpa [hj] using hu⟩
+
+#print axioms predicate_mass_bracket
+#print axioms replayGrid_refusal
+#print axioms replayGrid_witness
+
 #print axioms ideal_mass_le_grid_plus_refusal
 #print axioms observeMeter_budget
 
