@@ -237,6 +237,60 @@ theorem splitAtan_exact (q n : ℕ) (hq : 0 < q) :
     rw [balancedTree_ratios,List.map_map]
     rfl
 
+-- Resource invariant on the literal stored integer merge nodes.
+-- The denominator budget is per ratio leaf; the proof tracks
+-- numerator magnitude and prefix magnitude through every merge.
+def Bounded (d : ℤ) (n : ℕ) (a : Node) : Prop :=
+  0 < a.q ∧ a.q ≤ d^n ∧ |a.p| ≤ a.q ∧ |a.t| ≤ (n:ℤ)*a.q
+
+theorem bounded_empty (d : ℤ) : Bounded d 0 empty := by
+  norm_num [Bounded,empty]
+
+theorem bounded_leaf (d p q : ℤ) (hq : 0 < q)
+    (hd : q ≤ d) (hp : |p| ≤ q) : Bounded d 1 (leaf p q) := by
+  simpa [Bounded,leaf] using And.intro hq (And.intro hd (And.intro hp hp))
+
+theorem bounded_merge (d : ℤ) (n m : ℕ) (a b : Node)
+    (hd : 0 ≤ d) (ha : Bounded d n a) (hb : Bounded d m b) :
+    Bounded d (n+m) (merge a b) := by
+  rcases ha with ⟨haq,hda,hpa,hta⟩
+  rcases hb with ⟨hbq,hdb,hpb,htb⟩
+  refine ⟨mul_pos haq hbq,?_,?_,?_⟩
+  · change a.q*b.q ≤ d^(n+m)
+    rw [pow_add]
+    exact mul_le_mul hda hdb hbq.le (pow_nonneg hd _)
+  · change |a.p*b.p| ≤ a.q*b.q
+    rw [abs_mul]
+    exact mul_le_mul hpa hpb (abs_nonneg _) haq.le
+  · change |a.t*b.q+a.p*b.t| ≤ ((n+m:ℕ):ℤ)*(a.q*b.q)
+    calc
+      |a.t*b.q+a.p*b.t| ≤ |a.t*b.q|+|a.p*b.t| := abs_add_le _ _
+      _ = |a.t|*b.q+|a.p|*|b.t| := by
+        rw [abs_mul,abs_mul,abs_of_pos hbq]
+      _ ≤ ((n:ℤ)*a.q)*b.q + a.q*((m:ℤ)*b.q) :=
+        add_le_add (mul_le_mul_of_nonneg_right hta hbq.le)
+          (mul_le_mul hpa htb (abs_nonneg _) haq.le)
+      _ = ((n+m:ℕ):ℤ)*(a.q*b.q) := by push_cast; ring
+
+def leafCount : Tree → ℕ
+  | .nil => 0
+  | .term _ _ => 1
+  | .join l r => leafCount l + leafCount r
+
+def BoundedLeaves (d : ℤ) : Tree → Prop
+  | .nil => True
+  | .term p q => 0 < q ∧ q ≤ d ∧ |p| ≤ q
+  | .join l r => BoundedLeaves d l ∧ BoundedLeaves d r
+
+theorem evaluate_bounded (d : ℤ) (hd : 0 ≤ d) (t : Tree)
+    (h : BoundedLeaves d t) : Bounded d (leafCount t) (evaluate t) := by
+  induction t with
+  | nil => exact bounded_empty d
+  | term p q => exact bounded_leaf d p q h.1 h.2.1 h.2.2
+  | join l r il ir =>
+    exact bounded_merge d _ _ _ _ hd (il h.1) (ir h.2)
+
+#print axioms evaluate_bounded
 #print axioms splitAtan_exact
 #print axioms evaluate_series
 #print axioms ratio_step
