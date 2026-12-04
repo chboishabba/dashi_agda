@@ -7,16 +7,37 @@ from itertools import product
 from check_shor_native_general_cyclotomic import build,divide,add,mul,scale
 from check_cut60_reference_acceptance import admit
 from check_shor_native_all_order_family import construct
+from check_bishop_fast_pi_binary_split import MACHIN, enclosure
 
 class Refusal(Exception): pass
 
-def pi_ball(k):
+def leibniz_pi_ball(k):
     # Existing certified Leibniz lower sum and next-term error. Round the
     # center outward with an extra exact rational error to limit bit size.
     p=4*sum((Q((-1)**j,2*j+1) for j in range(2*k)),Q(0))
     scale_bits=max(24,k.bit_length()+8)
     c=Q(p*2**scale_bits//1,2**scale_bits)
     return c,Q(4,4*k+1)+abs(p-c)
+
+def pi_terms(k):
+    if type(k) is not int or k<1:raise Refusal("positive precision level")
+    # Equal argument lengths, using the existing Machin error <=4/25^n.
+    # With n=bit_length(k), this is <=1/k even for k=1.
+    return k.bit_length()
+
+def pi_ball(k):
+    # Reuse Paper 9's exact integer binary-splitting and alternating
+    # interval producer, preserving the old level interface.
+    n=pi_terms(k)
+    lo,hi=enclosure(MACHIN,(n,n))
+    assert 0<=lo<=hi<=4
+    assert hi-lo<=Q(4,25**n)
+    bits=max(24,k.bit_length()+8)
+    mid=(lo+hi)/2
+    c=Q(mid*2**bits//1,2**bits)
+    radius=max(c-lo,hi-c)
+    assert radius<=Q(1,k)+Q(1,2**bits)
+    return c,radius
 
 def coefficient_l1(rows):
     return sum((abs(x) for row in rows for x in row),Q(0))
@@ -38,7 +59,7 @@ def precision_plan(rows,eps,max_level):
 
 def root_radius_bound(k,m):
     if k<1 or m<32+2*k.bit_length():raise Refusal("precision shape")
-    angle=Q(4,4*k+1)+Q(1,2**max(24,k.bit_length()+8))
+    angle=Q(4,25**pi_terms(k))+Q(1,2**max(24,k.bit_length()+8))
     tail=Q(2*4**m,factorial(m))
     bound=angle+tail
     assert bound<=Q(3,k)
