@@ -15,3 +15,6 @@ import DASHI.Reasoning.DialecticPaletteStableSectionsExact
 import DASHI.Reasoning.TrialecticReflectionSynthesisTransportExact
 
 import DASHI.Physics.QuantumSensors.NVGoldenQuadraticActionExact
+
+import DASHI.Physics.Closure.SignedFourierHistoryReopeningExact
+import DASHI.Interop.PointedJAndBellConsumerSeparationExact

@@ -148,3 +148,8 @@ Priority remains same-source synthesis/physical transport, not closing the ledge
 
 
 - T09/T10/T12: NVGoldenQuadraticActionExact imports the actual axial NV and diamond-axis owners. Native rational Hermitian transverse magnetic/strain extension, exact axial restriction; four native-axis quadratic readouts, exact three-coordinate reconstruction and diagonal kernel; original D coefficient in traceless Cartesian axial tensor and exact Frobenius coupling; six-line quadratic frame energy identity and factored isotropy polynomial, cleared denominators. This advances the physical algebra but does not derive measured strain constants, optical readout or material energy preference. All source-written, no kernel execution in this tranche.
+
+
+- G15/G22: SignedFourierHistoryReopeningExact: actual original five-mode sum and fold, dependent residual (zero unit, other modes binary), exact bidirectional codec and arbitrary finite histories, original Galerkin history consumer factors through retained trace but not folded history. Source-owned finite index model, not NS continuum amplitudes. Paired with IndexedZeroHistoryLanguageExact for the phase consumer; do not identify scalar Fourier frequency with cyclotomic phase.
+- G20: PointedJAndBellConsumerSeparationExact: constructive Maybe original decimal completion ↔ SSP15 pointed five-mode sign carrier, both inverses and complement/flip intertwiner; actual 27 encounter plane antipodal observer vs Bell equality pattern, mutual non-factorability on the same original 27-code. Distinguishes 9 native, 10 completion and 11 pointed without asserting equality of unrelated five-class actions.
+- NV adapter corrected reserved binder spelling. Source-level implementation; no kernel run.

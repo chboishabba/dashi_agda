@@ -173,10 +173,10 @@ frobenius (tensor a b d e f) (tensor A B D E F) =
 -- not an assumption that an ODMR intensity equals that coupling.
 actionReadout : (p : NV.AxialNV) (q : Tensor5) (axis : Ax.Axis) →
   frobenius q (axialTensor p axis) ≡ 0ℚ - NV.zeroFieldSplitting p * observe q axis
-actionReadout (NV.axial-nv z gamma field) (tensor a b d e f) Ax.aaa = solve (z ∷ gamma ∷ field ∷ a ∷ b ∷ d ∷ e ∷ f ∷ [])
-actionReadout (NV.axial-nv z gamma field) (tensor a b d e f) Ax.abb = solve (z ∷ gamma ∷ field ∷ a ∷ b ∷ d ∷ e ∷ f ∷ [])
-actionReadout (NV.axial-nv z gamma field) (tensor a b d e f) Ax.bab = solve (z ∷ gamma ∷ field ∷ a ∷ b ∷ d ∷ e ∷ f ∷ [])
-actionReadout (NV.axial-nv z gamma field) (tensor a b d e f) Ax.bba = solve (z ∷ gamma ∷ field ∷ a ∷ b ∷ d ∷ e ∷ f ∷ [])
+actionReadout (NV.axial-nv z gamma bfield) (tensor a b d e f) Ax.aaa = solve (z ∷ gamma ∷ bfield ∷ a ∷ b ∷ d ∷ e ∷ f ∷ [])
+actionReadout (NV.axial-nv z gamma bfield) (tensor a b d e f) Ax.abb = solve (z ∷ gamma ∷ bfield ∷ a ∷ b ∷ d ∷ e ∷ f ∷ [])
+actionReadout (NV.axial-nv z gamma bfield) (tensor a b d e f) Ax.bab = solve (z ∷ gamma ∷ bfield ∷ a ∷ b ∷ d ∷ e ∷ f ∷ [])
+actionReadout (NV.axial-nv z gamma bfield) (tensor a b d e f) Ax.bba = solve (z ∷ gamma ∷ bfield ∷ a ∷ b ∷ d ∷ e ∷ f ∷ [])
 
 -- Six golden-deformable lines. Work with homogeneous quadratic
 -- observations (numerators), so the proof is rational even before
