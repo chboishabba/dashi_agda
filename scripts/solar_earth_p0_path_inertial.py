@@ -26,7 +26,7 @@ def velocity_trace(N,volumes,G,tails,heads,area):
     return coo_matrix((w,(i,j)),shape=(ne*k,nv*k*3)).tocsr()
 
 
-def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None):
+def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
     Optional quadratic density energy, separate from advected thermal storage.
     No physical equation of state, reactions, or external actuation.
@@ -82,6 +82,14 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
         A=bmat([[J-D,-B,None],[B.T,Jv-Hv,-Z.T],[None,Z,csr_matrix((nv*k,nv*k))]],format='csr')
         x0=np.r_[x0,mu0]
     external_force=np.r_[source_force,np.zeros(len(x0)-n)]
+    if frozen_only:
+        if entropy is not None: raise ValueError('nonlinear entropy needs actual tangent, not frozen pressure')
+        # Return the exact matrices that would enter the midpoint solve.
+        # A already includes matched source damping and receiver loss.
+        # No separately fitted transfer operator, nor implicit material remap.
+        return dict(M=M,A=A,force=external_force,initial=x0,n=n,
+                    source=Pw,receiver=Rw,environment=Denv,material_drag=Hv,
+                    physical_admission=False)
     if entropy is not None:
         y,Eadv,entropy_data=entropy_midpoint(M,A,x0,n,W,G,N,E,volumes,c,theta,dref,dt,external_force=external_force)
         mid=(x0+y)/2;v=mid[n:n+nvel];xm=mid[:n]
