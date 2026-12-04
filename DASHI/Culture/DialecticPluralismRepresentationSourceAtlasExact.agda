@@ -209,18 +209,19 @@ nyayaInferenceSource =
     "Epistemology in Classical Indian Philosophy"
     "secondary scholarly encyclopedia"
     "modern"
-    "https://seop.lovelace.illc.uva.nl/entries/epistemology-india/"
+    "https://plato.stanford.edu/entries/epistemology-india/"
     Source.academicArticleSource
     "Nyaya inference, tarka and conditions of reliable inference; distinguish Jaina use of tarka."
     Source.publicAttribution
 
 akalankaSynthesisStudy : Source.AttributedSource
 akalankaSynthesisStudy =
-  Source.mkNoDOISource
+  Source.mkDOISource
     "Shree Nahata"
     "In Some Ways: Syādvāda as the Synthesis of Anekāntavāda and Nayavāda in Akalaṅka’s Philosophical Treatises"
     "Journal of Indian Philosophy 54, 423–452"
     "online 2024; volume 2026"
+    "10.1007/s10781-024-09575-7"
     "https://doi.org/10.1007/s10781-024-09575-7"
     Source.academicArticleSource
     "Secondary passage-level study of Laghīyastraya 62 and Nyāyaviniścaya; whole description and partial viewpoints, not seven unqualified truth values."
@@ -281,7 +282,7 @@ wantzelConstructibilitySource =
     "Recherches sur les moyens de reconnaître si un problème de géométrie peut se résoudre avec la règle et le compas"
     "Journal de Mathématiques Pures et Appliquées; historical Cambridge account"
     "1837"
-    "https://www.cambridge.org/core/books/abs/field-extensions-and-galois-theory/historical-introduction/80850AC9DED77E605EB1F0BBF8726A13"
+    "https://www.numdam.org/item/?id=JMPA_1837_1_2__366_0"
     Source.academicArticleSource
     "Model-specific constructibility necessity; not a time lower bound for arbitrary machines."
     Source.publicAttribution
