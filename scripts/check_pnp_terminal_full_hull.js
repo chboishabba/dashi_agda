@@ -68,5 +68,22 @@ function oneDebtCampaign(Mix){
  }
  return {cases,words,neighbourhood,seeds};
 }
-module.exports={liftSource,pull,lift,campaign,oneDebtSource,oneDebtCampaign};
-if(require.main===module)console.log(JSON.stringify({majority:campaign(require('./check_pnp_mixed_source_certificate_20261129.js')),oneDebt:oneDebtCampaign(require('./check_pnp_mixed_source_certificate_20261129.js'))}));
+
+function globalAcquisitionCampaign(Mix){
+ let seed=4101,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},counts={},rows=[],sum={};
+ for(let n=2;n<=5;n++)for(let t=0;t<8;t++){
+  let F=seq(3*n).map(()=>seq(3).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),truth=seq(1<<n).some(i=>Mix.valid(F,BigInt(i))),z=oneDebtSource(n,F);
+  ck(z.F.filter(c=>!Mix.valid([c],z.seed)).length===1);
+  for(let mode of ['watched','global-acquire']){
+   let q=Mix.unitGeometrySolve(z.n,z.F,5000000,mode);
+   if(q.status==='WITNESS')ck(truth&&Mix.valid(z.F,BigInt(q.witness))&&Mix.valid(F,pull(n,BigInt(q.witness))),'original recovery');
+   else if(q.status==='EMPTY')ck(!truth&&Mix.verifyUnit(z.n,z.F,q.receipt,new Mix.Work(5000000)),'original empty replay');
+   ck(q.work<=5000000);
+   counts[mode]??={WITNESS:0,EMPTY:0,UNKNOWN:0};counts[mode][q.status]++;sum[mode]=(sum[mode]??0)+q.work;
+   rows.push({n,t,mode,truth,status:q.status,work:q.work,attempts:q.attempts})
+  }
+ }
+ return {counts,sum,rows};
+}
+module.exports={liftSource,pull,lift,campaign,oneDebtSource,oneDebtCampaign,globalAcquisitionCampaign};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv[2]==='--global-acquisition'?globalAcquisitionCampaign(Mix):{majority:campaign(Mix),oneDebt:oneDebtCampaign(Mix)}))}
