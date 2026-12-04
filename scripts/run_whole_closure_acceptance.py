@@ -43,18 +43,37 @@ def fingerprint(scope):
             'submodules':command(['git','submodule','status','--recursive']),
             'scope':scope,'python':sys.executable,'python_version':sys.version,
             'platform':platform.platform()}
-    if scope=='agda':
+    if scope in ('agda','native-receipt'):
         path=shutil.which('agda')
         if not path:raise RuntimeError('Agda unavailable; native acceptance is blocked')
         record['agda']=path;record['agda_version']=command([path,'--version'])
-    else:
+    if scope in ('reference','native-receipt'):
         import sympy
         record['sympy']=sympy.__version__
+    if scope=='native-receipt':
+        path=shutil.which('ghc')
+        if not path:raise RuntimeError('GHC unavailable; native exporter compilation blocked')
+        record['ghc']=path;record['ghc_version']=command([path,'--version'])
     return record
 
 
-def plan(scope):
+def plan(scope,dest=None):
     if scope=='reference':return [(p,[sys.executable,'scripts/'+p]) for p in REFERENCES]
+    if scope=='native-receipt':
+        # Export goes directly to the stage-3 log, then the independent
+        # consumer reads that exact file. No reference-generated receipt.
+        dest=dest or Path('/tmp/shor-native-receipt-plan.json')
+        build=dest.with_name(dest.stem+'.native-build')
+        mod='DASHI/Crypto/ShorNativeReceiptExport.agda'
+        exe=build/'ShorNativeReceiptExport'
+        raw=dest.with_name(dest.stem+'.stage-3.log')
+        return [
+            ('native-receipt-kernel',['agda','-l','dashi-agda',mod]),
+            ('native-receipt-compile',['agda','-l','dashi-agda','--compile',
+                                      '--compile-dir='+str(build),mod]),
+            ('native-receipt-export',[str(exe)]),
+            ('native-receipt-independent-check',[sys.executable,
+                 'scripts/check_shor_native_receipt.py',str(raw)])]
     return [(p,['agda','-l','dashi-agda',p]) for p in NATIVE]
 
 
@@ -67,12 +86,13 @@ def save(path,receipt):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--scope',choices=('reference','agda'),default='reference')
+    p.add_argument('--scope',choices=('reference','agda','native-receipt'),default='reference')
     p.add_argument('--plan',action='store_true')
     p.add_argument('--checkpoint',type=Path)
     p.add_argument('--resume',action='store_true')
     p.add_argument('--stage',action='append',help='select exact stage name(s)')
-    a=p.parse_args();steps=plan(a.scope)
+    a=p.parse_args();steps=plan(a.scope,a.checkpoint.resolve() if a.checkpoint else None)
+    if a.scope=='native-receipt' and a.stage:p.error('native receipt acceptance requires the ordered full pipeline')
     if a.stage:
         if not set(a.stage)<=set(n for n,_ in steps):p.error('unknown stage')
         steps=[(n,c) for n,c in steps if n in a.stage]
@@ -83,6 +103,8 @@ def main():
     dest=a.checkpoint.resolve()
     if dest==ROOT or ROOT in dest.parents:p.error('checkpoint must be outside source tree')
     dest.parent.mkdir(parents=True,exist_ok=True)
+    if a.scope=='native-receipt':
+        dest.with_name(dest.stem+'.native-build').mkdir(parents=True,exist_ok=True)
     record=fingerprint(a.scope);record['steps']=steps
     # JSON round trip normalizes tuples for literal receipt comparison.
     record=json.loads(json.dumps(record))
@@ -108,6 +130,12 @@ def main():
             except OSError as e:f.write(str(e).encode());code=None;status='BLOCKED'
         receipt['stages'][name]={'status':status,'exit':code,'wall_seconds':time.monotonic()-start,
                                  'log':str(log),'log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()}
+        if a.scope=='native-receipt' and name=='native-receipt-compile' and status=='PASS':
+            exe=dest.with_name(dest.stem+'.native-build')/'ShorNativeReceiptExport'
+            if not exe.is_file():
+                status='BLOCKED';receipt['stages'][name]['status']=status
+            else:
+                receipt['stages'][name]['executable_sha256']=hashlib.sha256(exe.read_bytes()).hexdigest()
         save(dest,receipt);print(f'{i}/{len(steps)} {name}: {status}',flush=True)
         if status!='PASS':return 1
     if fingerprint(a.scope)!= {k:v for k,v in record.items() if k!='steps'}:
