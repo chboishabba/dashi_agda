@@ -100,3 +100,5 @@ import DASHI.Physics.QuantumSensors.NVSevenLevelShelfPathFactorizationExact
 
 import DASHI.Physics.YangMills.KKWilsonSideFourSitePlaneSupportExact
 import DASHI.Physics.YangMills.KKSitePlaneProductHaarSquareExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelTaggedKrausPartitionExact
