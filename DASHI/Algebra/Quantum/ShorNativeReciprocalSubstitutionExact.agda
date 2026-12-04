@@ -4,7 +4,13 @@ module DASHI.Algebra.Quantum.ShorNativeReciprocalSubstitutionExact where
 -- on the ACTUAL modulus, not from finite sampling of coefficient pairs.
 -- All evaluation and remainder operations stay in the same reduced list.
 open import DASHI.Core.Prelude
-open import Data.List.Base using (length; replicate; _++_; allFin; map)
+open import Data.List.Base using (length; replicate; _++_; allFin; map; cartesianProductWith)
+import Data.List.Properties as LP
+open import Data.List.Membership.Propositional using (_∈_)
+import Data.List.Membership.Propositional.Properties as MemP
+import Data.List.Relation.Unary.Unique.Propositional as Unique
+import Data.List.Relation.Unary.Unique.Propositional.Properties as UniqueP
+import Data.List.Relation.Unary.Any as Any
 open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Properties as RP
@@ -1027,6 +1033,99 @@ module AtDimension (n : Nat) where
     crtIndices : Nat → Nat → List Nat
     crtIndices u t = Pairs.concatMapL (crtRow u t) (allFin u)
 
+    -- The Cartesian enumeration is only a proof view of crtIndices.
+    -- Its literal order agrees with the existing nested list.
+    crtAddress : ∀ u t → Fin.Fin u × Fin.Fin (oddOrder t) → Nat
+    crtAddress u t (a , b) =
+      residue (oddOrder t * Fin.toℕ a + u * Fin.toℕ b)
+
+    crtPairList : ∀ u t → List (Fin.Fin u × Fin.Fin (oddOrder t))
+    crtPairList u t = cartesianProductWith _,_ (allFin u) (allFin (oddOrder t))
+
+    crtIndicesAsPairs : ∀ u t →
+      crtIndices u t ≡ map (crtAddress u t) (crtPairList u t)
+    crtIndicesAsPairs u t = rows (allFin u)
+      where
+        appendExact : ∀ (xs ys : List Nat) → Pairs._++L_ xs ys ≡ xs ++ ys
+        appendExact [] ys = refl
+        appendExact (x ∷ xs) ys = cong (x ∷_) (appendExact xs ys)
+
+        row : ∀ a (bs : List (Fin.Fin (oddOrder t))) →
+          map (λ b → crtAddress u t (a , b)) bs ≡
+          map (crtAddress u t) (map (λ b → a , b) bs)
+        row a [] = refl
+        row a (b ∷ bs) = cong (crtAddress u t (a , b) ∷_) (row a bs)
+
+        rows : ∀ (as : List (Fin.Fin u)) →
+          Pairs.concatMapL (crtRow u t) as ≡
+          map (crtAddress u t) (cartesianProductWith _,_ as (allFin (oddOrder t)))
+        rows [] = refl
+        rows (a ∷ as) = trans (appendExact _ _)
+          (trans (cong₂ _++_ (row a (allFin (oddOrder t))) (rows as))
+            (sym (LP.map-++ (crtAddress u t)
+              (map (λ b → a , b) (allFin (oddOrder t)))
+              (cartesianProductWith _,_ as (allFin (oddOrder t))))))
+
+    crtPairUnique : ∀ u t → Unique.Unique (crtPairList u t)
+    crtPairUnique u t =
+      UniqueP.cartesianProductWith⁺ _,_ pairInjective
+        (UniqueP.allFin⁺ u) (UniqueP.allFin⁺ (oddOrder t))
+      where
+        pairInjective : ∀ {a a′ : Fin.Fin u} {b b′ : Fin.Fin (oddOrder t)} →
+          (a , b) ≡ (a′ , b′) → (a ≡ a′) × (b ≡ b′)
+        pairInjective refl = refl , refl
+
+    lengthAllFin : ∀ k → length (allFin k) ≡ k
+    lengthAllFin zero = refl
+    lengthAllFin (suc k) =
+      cong suc (trans (LP.length-map Fin.suc (allFin k)) (lengthAllFin k))
+
+    lengthPairs : ∀ {A B : Set} (as : List A) (bs : List B) →
+      length (cartesianProductWith _,_ as bs) ≡ length as * length bs
+    lengthPairs [] bs = refl
+    lengthPairs (a ∷ as) bs =
+      trans (LP.length-++ (map (λ b → a , b) bs) (cartesianProductWith _,_ as bs))
+        (cong₂ _+_ (LP.length-map (λ b → a , b) bs) (lengthPairs as bs))
+
+    crtPermutationUniform : ∀ u t →
+      M₀ ≡ u * oddOrder t → Cp.Coprime u (oddOrder t) →
+      crtIndices u t Perm.↭ map Fin.toℕ (allFin M₀)
+    crtPermutationUniform u t order cp =
+      subst (λ xs → xs Perm.↭ target) (sym (crtIndicesAsPairs u t))
+        (Reindex.subsetSameLengthToPermutation
+          (UniqueP.map⁺ injective (crtPairUnique u t)) count forward)
+      where
+        target = map Fin.toℕ (allFin M₀)
+        pairs = crtPairList u t
+        addr = crtAddress u t
+
+        injective : ∀ {x y} → addr x ≡ addr y → x ≡ y
+        injective {(a , b)} {(a′ , b′)} eq
+          with crtCoordinatesInjective u t order cp a a′ b b′ eq
+        ... | ea , eb = cong₂ _,_ ea eb
+
+        count : length (map addr pairs) ≡ length target
+        count =
+          trans (LP.length-map addr pairs)
+            (trans (lengthPairs (allFin u) (allFin (oddOrder t)))
+              (trans (cong₂ _*_ (lengthAllFin u) (lengthAllFin (oddOrder t)))
+                (trans (sym order)
+                  (sym (trans (LP.length-map Fin.toℕ (allFin M₀))
+                    (lengthAllFin M₀))))))
+
+        bound : ∀ {z} (ps : List (Fin.Fin u × Fin.Fin (oddOrder t))) →
+          z ∈ map addr ps → z < M₀
+        bound [] ()
+        bound ((a , b) ∷ ps) (Any.here eq) =
+          subst (λ k → k < M₀) (sym eq)
+            (DM.m%n<n (oddOrder t * Fin.toℕ a + u * Fin.toℕ b) M₀)
+        bound (p ∷ ps) (Any.there member) = bound ps member
+
+        forward : ∀ {z} → z ∈ map addr pairs → z ∈ target
+        forward member =
+          subst (λ k → k ∈ target) (FinP.toℕ-fromℕ< (bound pairs member))
+            (MemP.∈-map⁺ Fin.toℕ (MemP.∈-allFin (Fin.fromℕ< (bound pairs member))))
+
     crtPermutationSplit : ∀ u t → M₀ ≡ u * oddOrder t →
       crtIndices u t Perm.↭ map Fin.toℕ (allFin M₀) →
       fullH ≡ dyadicSum u t *R oddSum u t
@@ -1045,9 +1144,15 @@ module AtDimension (n : Nat) where
                 (λ a → P.rootPowerR (oddOrder t * oddOrder t * (Fin.toℕ a * Fin.toℕ a)))
                 (λ b → P.rootPowerR (u * u * (Fin.toℕ b * Fin.toℕ b))))))))
 
+    crtSplitUniform : ∀ u t → M₀ ≡ u * oddOrder t →
+      Cp.Coprime u (oddOrder t) →
+      fullH ≡ dyadicSum u t *R oddSum u t
+    crtSplitUniform u t order cp =
+      crtPermutationSplit u t order (crtPermutationUniform u t order cp)
+
     -- Exact finite proof producer for the literal CRT address map.
-    -- This is a decision, not the universal coprime CRT theorem:
-    -- the latter should eventually replace the finite search here.
+    -- Independent finite decision; the uniform coprime path above
+    -- does not rely on this search.
     crtPermutation? : ∀ u t → Dec
       (crtIndices u t Perm.↭ map Fin.toℕ (allFin M₀))
     crtPermutation? u t =
