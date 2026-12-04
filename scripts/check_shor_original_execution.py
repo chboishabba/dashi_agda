@@ -173,6 +173,21 @@ def observe_ticket(intervals,D,u,m):
         if a<=u<b:return k
     return None
 
+def unit_mass_bounds(balls,eps):
+    # The original table has already passed exact total=one.
+    # Each cumulative error is at most the total absolute radius.
+    # Clipping to [0,1] preserves soundness for nonnegative unit weights.
+    if eps<0 or any(r<0 for _,r in balls):return None
+    if 2*sum(r for _,r in balls)>eps:return None
+    lo=[Q(0)];hi=[Q(0)];c=Q(0);r=Q(0)
+    for center,radius in balls:
+        c+=center;r+=radius
+        lo.append(max(Q(0),c-r));hi.append(min(Q(1),c+r))
+        if lo[-1]>hi[-1]:return None
+    if not lo[-1]<=1<=hi[-1]:return None
+    lo[-1]=hi[-1]=Q(1)
+    return lo,hi
+
 def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
     # The actual marginal is computed from the same table used by
     # the primitive execution. Each cell is one finite entropy ticket.
@@ -198,10 +213,9 @@ def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
         bounds=(cuts,cuts); level=0
     else:
         # Charge each attempted full-table enclosure, not only success.
-        from check_cut60_reference_acceptance import admit
         for level in levels:
             m.pay("enclosure_row",len(weights))
-            bounds=admit([C.real_ball(w,level) for w in weights],Q(1,64))
+            bounds=unit_mass_bounds([C.real_ball(w,level) for w in weights],Q(1,64))
             if bounds is not None:break
         else:raise Refusal("precision budget")
     D=1<<bits
