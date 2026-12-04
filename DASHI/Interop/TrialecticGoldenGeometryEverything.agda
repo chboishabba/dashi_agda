@@ -112,3 +112,5 @@ import DASHI.Physics.QuantumSensors.NVSevenLevelUniformResetExcessExact
 import DASHI.Mathematics.Algebra.RationalAlbertCubicUnitRecoveryExact
 
 import DASHI.Physics.YangMills.KKWilsonSitePlaneActionRegroupExact
+
+import DASHI.Foundations.GoldenBishopWindowEscapeExact
