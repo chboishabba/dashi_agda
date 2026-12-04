@@ -138,6 +138,50 @@ def collective_control_ceiling(gain_lipschitz, duration, independent_cost, targe
                 conditional_excluded=upper<h,physical_admission=False,interval_certified=False)
 
 
+
+def source_receipt_frontier(root):
+    """One whole coarse pass over the actual retained source/model receipts.
+    No merging of distinct epochs or source scales into physical capacity.
+    The Lin comparison is a static constitutive parameter experiment,
+    not the cost or trajectory of a physically achievable intervention.
+    """
+    import json,math
+    from pathlib import Path
+    from decimal import Decimal
+    from solar_earth_p0_covariance_certificate import whole_funding
+    from check_smith_filsinger_earth_admittance_access import DCColumn
+    root=Path(root)
+    event=json.loads((root/"event_joint_support_20171218_20261204.json").read_text())
+    lin=json.loads((root/"lin_modal_replay_20261202.json").read_text(),parse_float=Decimal)
+    if lin["conductance_S"]!=[3,5,10,20]:raise ValueError("unexpected original model grid")
+    t=event["totals"]
+    if t["joint_seconds"]<=0:raise ValueError("empty original overlap")
+    p=[340*4*math.pi*6371000**2,240*4*math.pi*6371000**2,
+       *[t[k]/t["joint_seconds"] for k in ("incident_10RE_J","epsilon_total_B_J","epsilon_transverse_B_J")],
+       float(lin["PF_Ped_GW"][1])*1e9,float(lin["JH_Ped_GW"][1])*1e9,250000*1000]
+    names=("solar_toa","solar_absorbed","proton_kinetic_10RE","epsilon_total_B","epsilon_transverse_B","lin_wave_5S","lin_quasistatic_5S","gec_throughput")
+    scale=[dict(id=k,W=x,required_fraction_for_99MW=99e6/x,
+                required_fraction_for_1MW_net_plus_1MW_cost_at_eta_0p2=1e7/x)
+           for k,x in zip(names,p)]
+    ref=1;rows=[]
+    for i,s in enumerate(lin["conductance_S"]):
+        a=(lin["PF_Ped_GW"][i]-lin["PF_Ped_GW"][ref])*10**9
+        b=(lin["JH_Ped_GW"][i]-lin["JH_Ped_GW"][ref])*10**9
+        rows.append(dict(conductance_S=s,wave_change_W=str(a),quasistatic_change_W=str(b),
+                         hurdles=[matched_route_reverse(str(a),str(b),h) for h in (1000000,99000000)]))
+    dc=DCColumn(250000,2e-12,1)
+    # Explicit illustration: 1 s cycle-equivalent rates; actual periodic
+    # restoration not established. No actual upper cap or cost bound.
+    unknown=dict(delivered_controller_J=[1000000,1000000],nonuseful_J=[0,0],
+                 additional_external_cost_J=[0,0],best_passive_net_J=None,
+                 target_net_J=[99000000,99000000],target_increment_J=[0,0],gross_gain=100,
+                 independent_boundaries=[dict(boundary_id="unresolved_common_natural_budget",
+                    natural_cap_J=None,route_cover_receipt="coarse W/B/N plus hybrid relaxation, not physical certificate",
+                    routes=[dict(route_id=k,family=k,cap_J=None) for k in ("W","B","N","HYBRID")])])
+    return dict(scope="COARSE_SCENARIOS_NOT_PHYSICAL_BOUND",source_scales=scale,lin_fixed_driver=rows,
+                fixed_column_area_km2={str(x):dc.needed_area_m2(x)/1e6 for x in (1,1000,1000000,100000000)},
+                illustrative_100fold=whole_funding(unknown),physical_admission=False)
+
 def selftest():
     rng=np.random.default_rng(369); checks=0; worst=0.
     for _ in range(64):
@@ -166,4 +210,14 @@ def selftest():
     q=collective_control_ceiling(8,1,1,3);assert np.isclose(q["increment_upper"],3);checks+=1
     print(f'{checks}/{checks} conditional frontier checks PASS; witness residual {worst:.3g}')
 
-if __name__=='__main__': selftest()
+if __name__=='__main__':
+    import argparse,json
+    from pathlib import Path
+    p=argparse.ArgumentParser();p.add_argument("--source-receipts",type=Path);p.add_argument("--out",type=Path)
+    a=p.parse_args()
+    if a.source_receipts is None:selftest()
+    else:
+        z=source_receipt_frontier(a.source_receipts)
+        if a.out:
+            tmp=a.out.with_suffix(".tmp");tmp.write_text(json.dumps(z,indent=2)+"\n");tmp.replace(a.out)
+        else:print(json.dumps(z,indent=2))
