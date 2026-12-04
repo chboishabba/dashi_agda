@@ -180,7 +180,8 @@
       "route": "shared",
       "terminalAdvance20261204": "One physical-cut gap gamma=kappa delta/(2kappa+2delta+4); both source bounds and same continuum passage unpaid.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
-      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open."
+      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
     },
     {
       "id": "B04",
@@ -227,7 +228,8 @@
       "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
       "terminalAdvance20261204": "Uniform all-order microscopic polynomial moments for fixed finite bare mark family; not full renormalized mixed moment/OS growth.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
-      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open."
+      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
     },
     {
       "id": "E04",
@@ -238,7 +240,8 @@
       "route": "shared",
       "terminalAdvance20261204": "Inner coincidence sector vanishes on ordered Schwartz tests, separated/mesoscopic uniform bound and actual selected convergence remain open.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
-      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open."
+      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
     },
     {
       "id": "E05",
@@ -315,7 +318,8 @@
       "route": "shared",
       "terminalAdvance20261204": "Gauge invariant bare curvature/covariant difference tensor construction, actual quantum renormalized identification open.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
-      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open."
+      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
     },
     {
       "id": "C02",
@@ -324,7 +328,8 @@
       "statement": "Same-history AF short-distance coefficient matching to actual perturbative YM, with uniform error in local correlations and coupling normalization, not merely a positive beta coefficient.",
       "owner": "R437 C3; common adjoint marginal; compact simple normalization",
       "route": "shared",
-      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open."
+      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
     },
     {
       "id": "C03",
@@ -333,7 +338,8 @@
       "statement": "Physical OPE coefficients (identity and allowed local operators) on same Schwinger family, including mixing and contact terms.",
       "owner": "Goal1CanonicalCSource.physicalOPECoefficient",
       "route": "shared",
-      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open."
+      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
     },
     {
       "id": "C04",
@@ -376,7 +382,8 @@
       "statement": "Identify nonzero centered OS state with actual local YM field, not arbitrary composite Gaussian statistic; preserve same-system interacting meaning.",
       "owner": "YangMillsDirectSourceOSSameSystemH6Exact; R549/R77",
       "route": "shared",
-      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open."
+      "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
     },
     {
       "id": "C09",
@@ -540,7 +547,7 @@
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
   },
-  "latestSourceAudit": "c0c8d77ff79fa89f461adf3c6eb9afee8269e25c",
+  "latestSourceAudit": "272023c53a3166c37fbb90f850cbddbd9db5dd93",
   "latestSourceProof": "Docs/physics/YMClayAveragedWeightedLocalityOrderedSchwinger20261204.md",
   "controllingTerminals": {
     "A": "Actual selected renormalized joint Schwinger existence and OS",
@@ -583,5 +590,12 @@
     "blob": "c07232df3bef39657b10e626e13e286d401753b8",
     "checks": 9366,
     "scope": "Actual stationary microscopic Gaussian curvature law at fixed lattice supports under beta and spatial sizes diverging; harmonic eliminated by site RP. Not fixed physical convergence, AF matching, or positive physical gap."
+  },
+  "latestQuantitativeUVMatching": {
+    "commit": "9e7f4b7c27c1b06105b47c3114ecf8ceadd42b53",
+    "path": "Docs/physics/YMClayTerminalAllGroupUniformMarkedUV20261204.md",
+    "section": 11,
+    "scope": "Actual stationary normalized curvature fixed-degree moments in radius floor(g^-1/38), error O(g^(1/19)), dyadic spatial sides >1600 M^7; actual separated energy relative matching for n->infinity with n<=g^-1/200. Not fixed-physical-distance matching, physical lower gap, continuum Schwinger convergence or full AF/OPE/stress.",
+    "verification": "Ordinary-mathematical source proof written; independent review and formalization pending, no new numerical or kernel execution."
   }
 }
