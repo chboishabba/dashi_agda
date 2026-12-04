@@ -38,9 +38,18 @@ def build(geometry,arm,f):
     from solar_earth_p0_whole_closure import admittance_component
     from scipy.linalg import block_diag
     table=np.asarray(arm["table"],float)
-    if "ground_admittance" in arm:
+    if "ground_admittance_by_frequency" in arm:
+        if "ground_admittance" in arm:raise ValueError("ambiguous ground model")
+        records=[v for v in arm["ground_admittance_by_frequency"] if v["frequency_Hz"]==f]
+        if len(records)!=1:raise ValueError("unpaid ground frequency support")
+        z=records[0]
+        if not z.get("model_receipt"):raise ValueError("ground model provenance")
+        Y=np.asarray(z["real"],float)+1j*np.asarray(z["imag"],float)
+        ground=radial_ground(table,geometry["lmax"],f,geometry["step_m"],Y)
+        A=ground["admittance"];ground_kind="SUPPLIED_FREQUENCY_ADMITTANCE"
+    elif "ground_admittance" in arm:
         ground=radial_ground(table,geometry["lmax"],f,geometry["step_m"],arm["ground_admittance"])
-        A=ground["admittance"]
+        A=ground["admittance"];ground_kind="FIXED_ADMITTANCE_REFERENCE"
     else:
         ground=None
         A=radial(table,geometry["lmax"],f,geometry["step_m"],upper_gap=False)
@@ -61,7 +70,7 @@ def build(geometry,arm,f):
         z=tensor_slab(m["B_T"],m["species"],Q,w,g["length_m"],g["Yref"])
         components.append(dict(z,ports=g["ports"]))
     out=assemble_faces(components,geometry["links"])
-    out["ground_boundary"]="SUPPLIED_ADMITTANCE" if ground is not None else "PEC_REFERENCE"
+    out["ground_boundary"]=ground_kind if ground is not None else "PEC_REFERENCE"
     return out
 
 
