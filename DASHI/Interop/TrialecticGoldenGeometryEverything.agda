@@ -120,3 +120,5 @@ import DASHI.Physics.YangMills.KKAdmittedSharedPeriodicFibreExact
 import DASHI.Physics.YangMills.KKAdmittedSitePlaneComplexSquareExact
 
 import DASHI.Physics.YangMills.KKWilsonSitePlaneCoordinatePermutationExact
+
+import DASHI.Physics.YangMills.KKWilsonCyclicTransverseSchurExact
