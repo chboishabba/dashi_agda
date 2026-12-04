@@ -98,13 +98,18 @@ def precision_plan(rows,eps,max_level):
     # Since 2*4^32/32!<1 and each extra tail term contracts
     # by <=1/2, its Taylor tail is <=1/k.
     # Thus every root-power real radius is <=3/k.
+    # Match uniform_power_budget in the formal source: 4/2^b
+    # with b=bit_length(k), which is at most 4/k. Use 8*S/eps
+    # so both the stronger executable and conservative formal bounds pay.
     # This is deliberately a sufficient, not minimal, allocation.
     if eps<=0 or max_level<1:raise Refusal("precision allocation")
     S=coefficient_l1(rows)
-    q=6*S/eps
+    q=8*S/eps
     k=max(1,(q.numerator+q.denominator-1)//q.denominator)
     if k>max_level:raise Refusal("precision allocation exceeds level cap")
-    m=32+2*k.bit_length()
+    b=k.bit_length()
+    m=32+2*b
+    assert 8*S<=eps*(1<<b)
     return k,m,S
 
 def root_radius_bound(k,m):
