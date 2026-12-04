@@ -187,6 +187,66 @@ function kernel(Mix){
    empty(C,P.accepted,blocks);return done('VERIFIED')
   }catch(e){if(e instanceof Mix.Refusal||e instanceof RangeError)return done('UNKNOWN');return done('REJECTED')}
  }
+
+ // Exact integer calibration for fixed positive rational mu=a/b.
+ // No floating rounding or replacing the original threshold by a nearby one.
+ // Multiplication charges are conservative bit-length products, not a
+ // measured physical tape clock.
+ function integerPower(x,e,B){
+  let y=1n;const bits=v=>v.toString(2).length;
+  const mul=(u,v)=>{B.pay(1+bits(u)*bits(v));return u*v};
+  while(e>0n){B.pay();if(e&1n)y=mul(y,x);e>>=1n;if(e)x=mul(x,x)}
+  return y
+ }
+ function floorRoot(X,d,B){
+  ck(typeof X==='bigint'&&X>=0n&&typeof d==='bigint'&&d>0n,'integer root');
+  let bits=X.toString(2).length;B.pay(1+bits);let lo=0n,hi=1n<<((BigInt(bits)+d-1n)/d);
+  while(hi-lo>1n){B.pay(1+bits);let m=(lo+hi)>>1n;if(integerPower(m,d,B)<=X)lo=m;else hi=m}
+  ck(integerPower(lo,d,B)<=X&&integerPower(lo+1n,d,B)>X,'exact root sandwich');return lo
+ }
+ function calibratedNumbers(n,a,b,c,B){
+  ck([n,a,b,c].every(Number.isSafeInteger)&&n>=1&&a>0&&b>0&&c>0,'positive calibration');
+  let e=BigInt(a)*BigInt(n),f=101n*BigInt(n);
+  if(e+f+2n>BigInt(B.left))throw new Mix.Refusal('integer bit allocation');
+  B.pay(Number(e+f+2n));
+  let s=floorRoot(1n<<e,BigInt(b),B);
+  let scale=integerPower(BigInt(c),100n,B);B.pay(1+Number(f)+scale.toString(2).length);
+  let T=floorRoot(scale<<f,100n,B);
+  return {s,T}
+ }
+ function calibratedFailure(M,q,n,a,b,c,cap,alphabet=3){
+  let B=new Mix.Work(cap);
+  try{
+   let {s,T}=calibratedNumbers(n,a,b,c,B);
+   if(n>12||s>BigInt(Number.MAX_SAFE_INTEGER)||T>BigInt(Number.MAX_SAFE_INTEGER))return {status:'UNKNOWN',stage:'finite host bound',work:cap-B.left};
+   let z=recoverFailure(M,q,n,Number(s),Number(T),B.left,alphabet);B.pay(z.work);
+   return {...z,calibration:{n,a,b,c,s:String(s),T:String(T)},work:cap-B.left}
+  }catch(e){if(e instanceof Mix.Refusal||e instanceof RangeError)return {status:'UNKNOWN',stage:'calibration',work:cap-B.left};throw e}
+ }
+ function verifyCalibratedFailure(M,q,n,a,b,c,z,cap,alphabet=3){
+  let B=new Mix.Work(cap),done=status=>({status,work:cap-B.left});
+  try{
+   let {s,T}=calibratedNumbers(n,a,b,c,B),v=z.calibration;
+   if(!v||v.n!==n||v.a!==a||v.b!==b||v.c!==c||v.s!==String(s)||v.T!==String(T))return done('REJECTED');
+   if(n>12||s>BigInt(Number.MAX_SAFE_INTEGER)||T>BigInt(Number.MAX_SAFE_INTEGER))return done('UNKNOWN');
+   let p=verifyFailure(M,q,n,Number(s),Number(T),z,B.left,alphabet);B.pay(p.work);return done(p.status)
+  }catch(e){if(e instanceof Mix.Refusal||e instanceof RangeError)return done('UNKNOWN');return done('REJECTED')}
+ }
+ function calibrationCampaign(){
+  let rows=[],checks=0,peak=0;
+  for(let n of [1,2,3,8,16,32,64,128])for(let a of [1,2,3])for(let b of [2,7,100,1000])for(let c of [1,3,17]){
+   let B=new Mix.Work(1000000000000),z=calibratedNumbers(n,a,b,c,B),x=1n<<BigInt(a*n),y=BigInt(c)**100n<<BigInt(101*n);
+   ck(z.s**BigInt(b)<=x&&(z.s+1n)**BigInt(b)>x&&z.T**100n<=y&&(z.T+1n)**100n>y,'independent root sandwich');checks++;peak=Math.max(peak,B.cap-B.left)
+  }
+  for(let n of [1,2])for(let [name,M] of [["reject",{step:(q,w,a)=>[-2,w,0,false]}],["timeout",{step:(q,w,a)=>[0,w,0,false]}],["accept",{step:(q,w,a)=>[-1,w,0,false]}]]){
+   let z=calibratedFailure(M,1,n,1,100,1,50000000),v=verifyCalibratedFailure(M,1,n,1,100,1,z,50000000);
+   ck(z.status==='WITNESS'&&v.status==='VERIFIED','calibrated failure');
+   ck(verifyCalibratedFailure(M,1,n,1,99,1,z,50000000).status==='REJECTED','stale calibration');
+   rows.push({n,name,status:z.status,failure:z.failure,calibration:z.calibration,work:z.work,replay:v.status})
+  }
+  return {checks,peak,rows}
+ }
+
  function compileSamples(n,s,samples,B){
   B.pay(1+samples.length);
   const target=Object.freeze(samples.map(z=>Object.freeze([...z])));
@@ -256,7 +316,7 @@ function kernel(Mix){
   return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
  }
 
- return {compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
+ return {calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
@@ -275,4 +335,4 @@ function campaign(K,Mix,tape,enumK){
  return {tables,descriptions,coverage,maxVariables,maxClauses,solver}
 }
 module.exports=kernel;module.exports.campaign=campaign;
-if(require.main===module){let M=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(campaign(kernel(M),M,require('./check_pnp_actual_tape_hyperfabric_20261130.js')(true),require('./check_pnp_mcsp_antichecker_reference_20261129.js')),null,2))}
+if(require.main===module){let M=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv[2]==='--calibration'?kernel(M).calibrationCampaign():campaign(kernel(M),M,require('./check_pnp_actual_tape_hyperfabric_20261130.js')(true),require('./check_pnp_mcsp_antichecker_reference_20261129.js')),null,2))}
