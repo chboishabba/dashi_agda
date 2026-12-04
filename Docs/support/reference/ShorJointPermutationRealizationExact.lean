@@ -81,6 +81,117 @@ theorem logical_output_realization (e W : ℕ) :
       run gs T k j = T (logicalFin e k) j := by
   exact permutation_realization (W := W) (logicalPerm e)
 
+-- Deterministic output correction, using the same greedy current
+-- address / inverse-address update as the reference compiler.
+def pullRows {Q W : ℕ} (p : Equiv.Perm (Fin Q)) (T : Table Q W) : Table Q W :=
+  fun i j => T (p i) j
+
+def routeRows {Q : ℕ} (goal : Equiv.Perm (Fin Q)) :
+    List (Fin Q) → Equiv.Perm (Fin Q) → List (Gate Q) × Equiv.Perm (Fin Q)
+  | [], cur => ([],cur)
+  | i::is, cur =>
+    let j := cur.symm (goal i)
+    if h : i = j then routeRows goal is cur
+    else
+      let next := (Equiv.swap i j).trans cur
+      let rest := routeRows goal is next
+      (swapGate i j h :: rest.1,rest.2)
+
+theorem routeRows_replay {Q W : ℕ} (goal : Equiv.Perm (Fin Q))
+    (is : List (Fin Q)) (cur : Equiv.Perm (Fin Q)) (T : Table Q W) :
+    run (routeRows goal is cur).1 (pullRows cur T) =
+      pullRows (routeRows goal is cur).2 T := by
+  induction is generalizing cur with
+  | nil => rfl
+  | cons i is ih =>
+    let j := cur.symm (goal i)
+    by_cases h : i = j
+    · simpa only [routeRows,dif_pos h] using ih cur
+    · simp only [routeRows,dif_neg h]
+      let next := (Equiv.swap i j).trans cur
+      have hp : act (swapGate i j h) (pullRows cur T) = pullRows next T := by
+        ext x k
+        rw [swapGate_action]
+        rfl
+      change run (routeRows goal is next).1
+        (act (swapGate i j h) (pullRows cur T)) =
+          pullRows (routeRows goal is next).2 T
+      rw [hp,ih next]
+
+-- Fixing one index cannot disturb a previously correct index,
+-- because both the target and current address maps are injective.
+theorem routeRows_fixed {Q : ℕ} (goal : Equiv.Perm (Fin Q))
+    (is : List (Fin Q)) (cur : Equiv.Perm (Fin Q)) (x : Fin Q)
+    (hx : x ∈ is ∨ cur x = goal x) :
+    (routeRows goal is cur).2 x = goal x := by
+  induction is generalizing cur with
+  | nil => simpa [routeRows] using hx
+  | cons i is ih =>
+    let j := cur.symm (goal i)
+    have hj : cur j = goal i := cur.apply_symm_apply _
+    by_cases h : i = j
+    · simp only [routeRows,dif_pos h]
+      apply ih cur
+      rcases hx with hx | hx
+      · rcases List.mem_cons.mp hx with rfl | hm
+        · exact Or.inr (h ▸ hj)
+        · exact Or.inl hm
+      · exact Or.inr hx
+    · simp only [routeRows,dif_neg h]
+      let next := (Equiv.swap i j).trans cur
+      have fixedI : next i = goal i := by
+        simp [next,Equiv.swap_apply_left,hj]
+      apply ih next
+      rcases hx with hx | hx
+      · rcases List.mem_cons.mp hx with rfl | hm
+        · exact Or.inr fixedI
+        · exact Or.inl hm
+      · by_cases hi : x = i
+        · subst x; exact Or.inr fixedI
+        · have hne : x ≠ j := by
+            intro eq
+            apply hi
+            apply goal.injective
+            exact hx.symm.trans (eq ▸ hj)
+          exact Or.inr (by
+            change cur (Equiv.swap i j x) = goal x
+            rw [Equiv.swap_apply_of_ne_of_ne hi hne,hx])
+
+theorem routeRows_bound {Q : ℕ} (goal : Equiv.Perm (Fin Q))
+    (is : List (Fin Q)) (cur : Equiv.Perm (Fin Q)) :
+    (routeRows goal is cur).1.length ≤ is.length := by
+  induction is generalizing cur with
+  | nil => simp [routeRows]
+  | cons i is ih =>
+    by_cases h : i = cur.symm (goal i)
+    · simp only [routeRows,dif_pos h,List.length_cons]
+      exact (ih cur).trans (Nat.le_succ _)
+    · simp only [routeRows,dif_neg h,List.length_cons]
+      exact Nat.succ_le_succ (ih _)
+
+def outputTrace (e : ℕ) : List (Gate (2^e)) :=
+  (routeRows (logicalPerm e) (List.finRange (2^e)) (Equiv.refl _)).1
+
+theorem outputTrace_exact (e W : ℕ) (T : Table (2^e) W) :
+    run (outputTrace e) T = pullRows (logicalPerm e) T := by
+  have h := routeRows_replay (W := W) (logicalPerm e)
+    (List.finRange (2^e)) (Equiv.refl _) T
+  have hp : (routeRows (logicalPerm e) (List.finRange (2^e)) (Equiv.refl _)).2 =
+      logicalPerm e := by
+    ext i
+    apply routeRows_fixed
+    exact Or.inl (by simp)
+  simpa [outputTrace,pullRows,hp] using h
+
+theorem outputTrace_bound (e : ℕ) : (outputTrace e).length ≤ 2^e := by
+  simpa [outputTrace,List.length_finRange] using
+    routeRows_bound (logicalPerm e) (List.finRange (2^e)) (Equiv.refl _)
+
+#print axioms routeRows_replay
+#print axioms routeRows_fixed
+#print axioms outputTrace_exact
+#print axioms outputTrace_bound
+
 -- Apply the recursive trace per column, retaining the physical row
 -- chart. Its natural-order receiver is now an actual swap realization.
 def addressedTable (a w : ℂ) (e : ℕ) (T : Table (2^e) W) : Table (2^e) W :=
@@ -109,11 +220,10 @@ theorem finite_fourier_realization (a w : ℂ) (e W : ℕ)
       ∀ T : Table (2^e) W,
         run (binaryGateTrace a w e ha hs hw ++ swaps) T =
           literalTable a w e T := by
-  obtain ⟨gs,hgs⟩ := logical_output_realization e W
-  refine ⟨gs,?_⟩
+  refine ⟨outputTrace e,?_⟩
   intro T
+  rw [run_append,outputTrace_exact]
   ext k j
-  rw [run_append,hgs]
   exact binaryGateTrace_fourier a w e ha hs hw ht T k j
 
 theorem finite_fourier_core_cost (a w : ℂ) (e W : ℕ)
