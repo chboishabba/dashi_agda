@@ -344,3 +344,11 @@ humourHistoricalVersionResolution = refl
 humourIndependentFormalisationCredit : String
 humourIndependentFormalisationCredit =
   "Johl Brown / DASHI: independent Corpus Loom, cross-paper synthesis, source-version reconciliation and formal extensions; original humour scholarship credited to Pabel, Brown and Pryce."
+
+
+-- Discovery index includes the separately marked related conference item;
+-- canonical fibre-version coverage excludes it pending exact lineage review.
+canonicalEducationCorpusBibliographicIndex : List PaperReference
+canonicalEducationCorpusBibliographicIndex =
+  appendPublications canonicalEducationCorpusPublicationIndex
+    (humourFrameworkRelatedCairnsPaper ∷ [])
