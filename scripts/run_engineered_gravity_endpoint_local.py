@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w92_adm_wall.py",
     "check_engineered_gravity_w91_reduced_generator.py",
     "check_engineered_gravity_w90_odd_generator.py",
     "check_engineered_gravity_w89_canonical_weld.py",
@@ -189,6 +190,7 @@ CORE=(
     "check_tov_polar_localization_sweep.py",
 )
 RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w92_adm_wall.py",
     "check_engineered_gravity_w91_reduced_generator.py",
     "check_engineered_gravity_w90_odd_generator.py",
     "check_engineered_gravity_w89_canonical_weld.py",
