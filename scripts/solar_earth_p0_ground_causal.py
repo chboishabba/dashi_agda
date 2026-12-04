@@ -94,6 +94,69 @@ def conductive_cells(cells,n):
     return M,H
 
 
+
+def spherical_edge_trace(vertices,edges,lmax,quadrature_order=8):
+    """Oriented spherical great-circle boundary voltage quadrature.
+    Unit-sphere path parameter: E=u/r and ds=r dtheta cancel.
+    Supplied edges must actually be the spherical surface of the
+    cochain mesh. No regional/global support proof from this trace.
+    """
+    from numpy.polynomial.legendre import leggauss
+    from solar_earth_p0_vector_trace import vector_basis
+    xyz=np.asarray(vertices,float);ij=np.asarray(edges)
+    if xyz.ndim!=2 or xyz.shape[1]!=3 or not np.isfinite(xyz).all() or np.any(np.linalg.norm(xyz,axis=1)<=0):
+        raise ValueError("surface coordinates")
+    if ij.ndim!=2 or ij.shape[1]!=2 or not np.issubdtype(ij.dtype,np.integer) or np.any(ij<0) or np.any(ij>=len(xyz)) or np.any(ij[:,0]==ij[:,1]):
+        raise ValueError("oriented edge")
+    if type(lmax)!=int or lmax<1 or type(quadrature_order)!=int or quadrature_order<2:raise ValueError("quadrature support")
+    xyz=xyz/np.linalg.norm(xyz,axis=1)[:,None]
+    nodes,weights=leggauss(quadrature_order);n=2*lmax*(lmax+2);T=np.zeros((len(ij),n))
+    for i,(a,b) in enumerate(ij):
+        p,q=xyz[a],xyz[b];theta=np.arccos(np.clip(p@q,-1.,1.))
+        if not 1e-10<theta<np.pi-1e-10:raise ValueError("unresolved edge geometry")
+        t=(q-np.cos(theta)*p)/np.sin(theta)
+        for z,w in zip((nodes+1)*theta/2,weights*theta/2):
+            x=np.cos(z)*p+np.sin(z)*t;dx=-np.sin(z)*p+np.cos(z)*t
+            T[i]+=w*(dx@vector_basis(x,lmax))
+    return T
+
+
+def assembled_response(base,n,ground_info,model,omega,ports):
+    """Full coupled causal pencil and ground-eliminated counterpart.
+    Both use IDENTICAL discretized atmosphere/ground matrices. The
+    continuum radial reference is not asserted equal to this pencil.
+    Ground interior source must be zero for this reduction.
+    """
+    from scipy.sparse import csr_matrix,diags
+    from scipy.sparse.linalg import splu
+    S,D,J=map(csr_matrix,base);P=csr_matrix(ports);N=S.shape[0]
+    ids=np.asarray(ground_info["ground_ids"],int);surface=ids[:n];ii=ids[n:]
+    if len(ids)!=len(model["S"]) or len(np.unique(ids))!=len(ids) or np.any(ids<0) or np.any(ids>=N) or P.shape[0]!=N:
+        raise ValueError("ground assembly support")
+    if len(ii) and np.linalg.norm(P[ii].data)>0:raise ValueError("interior ground drive needs affine reopening")
+    e=np.setdiff1d(np.arange(N),ii)
+    Q=(D-J+P@P.T+1j*omega*S).tocsc()
+    scale=diags(1/np.sqrt(S.diagonal()));A=(scale@Q@scale).tocsc();F=2*(scale@P).toarray()
+    full=scale@splu(A).solve(F)
+    # Eliminate only ground interior; retain its exact DtN coupling.
+    if len(ii):
+        Aei=A[e,:][:,ii];Aie=A[ii,:][:,e]
+        fac=splu(A[ii,:][:,ii].tocsc());V=fac.solve(Aie.toarray())
+        # Reference coarse test; dense Schur only for small fixtures.
+        Xe=np.linalg.solve(A[e,:][:,e].toarray()-Aei@V,F[e])
+        z=np.zeros_like(F);z[e]=Xe;z[ii]=-V@Xe
+        reopened=scale@z
+    else:reopened=full.copy()
+    _,Dg,_=validate(model,n);U=full[ids]
+    ground=U.conj().T@Dg@U;all_loss=full.conj().T@(D@full)
+    out=np.eye(P.shape[1])-P.T@full
+    h=lambda x:(x+x.conj().T)/2
+    return dict(relative_reopen_error=float(np.linalg.norm(full-reopened)/max(np.linalg.norm(full),1e-300)),
+                ground_loss=h(ground),other_loss=h(all_loss-ground),
+                work_error=float(np.linalg.norm(np.eye(len(out))-out.conj().T@out-all_loss)),
+                ground_surface_ids=surface,physical_admission=False)
+
+
 def selftest():
     from itertools import combinations
     edges=list(combinations(range(4),2));faces=list(combinations(range(4),3))
