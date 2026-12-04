@@ -763,6 +763,129 @@ theorem addressCompile_fourier (a w : ℂ) (e : ℕ) (v : ℕ → ℂ)
   rw [addressCompile_exact a e w id (fun _ _ h => h) v k hk]
   exact radixRow_exact a e w v ht k hk
 
+-- Inhabit the actual existing unitary gate record. The phase is a
+-- parameter, not an exact finite-alphabet hardware synthesis claim.
+def butterflyMatrix (a t : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
+  fun i j => if j = 0 then a else if i = 0 then a*t else -(a*t)
+
+theorem butterflyMatrix_left (a t : ℂ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (ht : star t*t = 1) :
+    (butterflyMatrix a t)ᴴ * butterflyMatrix a t = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j
+  · simpa [butterflyMatrix,Matrix.mul_apply,Matrix.conjTranspose_apply,
+      Fin.sum_univ_two,Matrix.one_apply,ha] using hs
+  · simp [butterflyMatrix,Matrix.mul_apply,Matrix.conjTranspose_apply,
+      Fin.sum_univ_two,Matrix.one_apply,ha]
+    <;> ring
+  · simp [butterflyMatrix,Matrix.mul_apply,Matrix.conjTranspose_apply,
+      Fin.sum_univ_two,Matrix.one_apply,ha,star_mul']
+    <;> ring
+  · simp only [butterflyMatrix,Matrix.mul_apply,Matrix.conjTranspose_apply,
+      Fin.sum_univ_two,Matrix.one_apply]
+    norm_num [ha,star_mul']
+    calc
+      star t * a * (a*t) + star t * a * (a*t) =
+          (star t*t)*(a*a+a*a) := by ring
+      _ = 1 := by rw [ht,hs,one_mul]
+
+theorem butterflyMatrix_right (a t : ℂ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (ht : star t*t = 1) :
+    butterflyMatrix a t * (butterflyMatrix a t)ᴴ = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [butterflyMatrix,Matrix.mul_apply,Matrix.conjTranspose_apply,
+      Fin.sum_univ_two,Matrix.one_apply,ha,star_mul'] <;>
+    first
+    | ring
+    | linear_combination hs + a*a*ht
+
+def butterflyGate {Q : ℕ} (i j : Fin Q) (apart : i ≠ j)
+    (a t : ℂ) (ha : star a = a) (hs : a*a+a*a = 1)
+    (ht : star t*t = 1) : Gate Q :=
+  ⟨i,j,apart,butterflyMatrix a t,
+    butterflyMatrix_left a t ha hs ht,
+    butterflyMatrix_right a t ha hs ht⟩
+
+theorem butterflyGate_action {Q W : ℕ} (i j : Fin Q) (apart : i ≠ j)
+    (a t : ℂ) (ha : star a = a) (hs : a*a+a*a = 1)
+    (ht : star t*t = 1) (T : Table Q W) (x : Fin Q) (k : Fin W) :
+    act (butterflyGate i j apart a t ha hs ht) T x k =
+      if x = i then a*(T i k+t*T j k)
+      else if x = j then a*(T i k-t*T j k) else T x k := by
+  by_cases hi : x = i
+  · subst x
+    simp [act,butterflyGate,outputPair,pairInput,butterflyMatrix,
+      Matrix.mulVec,dotProduct,Fin.sum_univ_two,apart] <;> ring
+  · by_cases hj : x = j
+    · subst x
+      simp [act,butterflyGate,outputPair,pairInput,butterflyMatrix,
+        Matrix.mulVec,dotProduct,Fin.sum_univ_two,Ne.symm apart] <;> ring
+    · simp [act,butterflyGate,hi,hj]
+
+theorem unitPhase_pow (w : ℂ) (h : star w*w = 1) (k : ℕ) :
+    star (w^k)*w^k = 1 := by
+  rw [star_pow,← mul_pow,h,one_pow]
+
+theorem addressCompile_unitPhase (e : ℕ) (w : ℂ) (addr : ℕ → ℕ)
+    (h : star w*w = 1) (g : AddressedButterfly)
+    (hg : g ∈ addressCompile e w addr) : star g.twiddle*g.twiddle = 1 := by
+  induction e generalizing w addr with
+  | zero => simp [addressCompile] at hg
+  | succ e ih =>
+    simp only [addressCompile,List.mem_append] at hg
+    rcases hg with (he | ho) | hc
+    · exact ih _ _ (unitPhase_pow w h 2) he
+    · exact ih _ _ (unitPhase_pow w h 2) ho
+    · obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hc
+      exact unitPhase_pow w h k
+
+theorem addressCompile_apart (e : ℕ) (w : ℂ) (addr : ℕ → ℕ)
+    (inj : Function.Injective addr) (g : AddressedButterfly)
+    (hg : g ∈ addressCompile e w addr) : g.left ≠ g.right := by
+  induction e generalizing w addr with
+  | zero => simp [addressCompile] at hg
+  | succ e ih =>
+    simp only [addressCompile,List.mem_append] at hg
+    rcases hg with (he | ho) | hc
+    · exact ih _ _ (fun i j eq => by have h := inj eq; omega) he
+    · exact ih _ _ (fun i j eq => by have h := inj eq; omega) ho
+    · obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hc
+      intro eq
+      have h := inj eq
+      change 2*logicalAddress e k = 2*logicalAddress e k+1 at h
+      omega
+
+-- Generic finite embedding of a checked addressed trace into the
+-- existing Gate library, preserving instruction order and count.
+def finiteAddressGate {Q : ℕ} (a : ℂ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (g : AddressedButterfly)
+    (hl : g.left < Q) (hr : g.right < Q) (hd : g.left ≠ g.right)
+    (ht : star g.twiddle*g.twiddle = 1) : Gate Q :=
+  butterflyGate ⟨g.left,hl⟩ ⟨g.right,hr⟩
+    (fun eq => hd (congrArg Fin.val eq)) a g.twiddle ha hs ht
+
+def finiteAddressTrace {Q : ℕ} (a : ℂ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (gs : List AddressedButterfly)
+    (valid : ∀ g ∈ gs, g.left < Q ∧ g.right < Q ∧
+      g.left ≠ g.right ∧ star g.twiddle*g.twiddle = 1) : List (Gate Q) :=
+  gs.attach.map fun g =>
+    let h := valid g.val g.property
+    finiteAddressGate a ha hs g.val h.1 h.2.1 h.2.2.1 h.2.2.2
+
+theorem finiteAddressTrace_count {Q : ℕ} (a : ℂ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (gs : List AddressedButterfly)
+    (valid : ∀ g ∈ gs, g.left < Q ∧ g.right < Q ∧
+      g.left ≠ g.right ∧ star g.twiddle*g.twiddle = 1) :
+    (finiteAddressTrace a ha hs gs valid).length = gs.length := by
+  simp [finiteAddressTrace]
+
+#print axioms butterflyMatrix_left
+#print axioms butterflyMatrix_right
+#print axioms butterflyGate_action
+#print axioms addressCompile_unitPhase
+#print axioms finiteAddressTrace_count
+
 #print axioms addressCompile_count
 #print axioms addressCompile_frame
 #print axioms addressCompile_fourier
