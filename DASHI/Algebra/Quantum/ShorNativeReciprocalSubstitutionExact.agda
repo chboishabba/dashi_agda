@@ -4,7 +4,7 @@ module DASHI.Algebra.Quantum.ShorNativeReciprocalSubstitutionExact where
 -- on the ACTUAL modulus, not from finite sampling of coefficient pairs.
 -- All evaluation and remainder operations stay in the same reduced list.
 open import DASHI.Core.Prelude
-open import Data.List.Base using (length; replicate; _++_; allFin)
+open import Data.List.Base using (length; replicate; _++_; allFin; map)
 open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Properties as RP
@@ -31,6 +31,8 @@ open import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact
 open import DASHI.Algebra.Quantum.ShorNativeNormalizedAuthorityExact using (Dimension)
 import DASHI.Algebra.Quantum.ShorNormalizedCharacterMatrixExact as M
 import DASHI.Physics.Closure.R2P227729BilinearCyclotomicPadCutExact as B
+import DASHI.Physics.Closure.R2P227729FourierObserverIncidenceExact as Pairs
+import Data.List.Relation.Binary.Permutation.Propositional as Perm
 import DASHI.Crypto.ShorFiniteVectorBornWeightsExact as W
 
 open import Data.Rational.Solver using (module +-*-Solver)
@@ -882,6 +884,81 @@ module AtDimension (n : Nat) where
             (conN 2 :*N n) :*N t :=N n :+N t :*N (conN 4 :*N n))
             refl (suc n) t)
           (cong (λ m → suc n + t * m) (sym D.fullOrderExact))
+
+    -- Literal CRT reindexing, on the same prefix fold. The remaining
+    -- permutation certificate is purely on natural residue indices;
+    -- it does not contain any coefficient or Fourier equality.
+    sumPerm : ∀ {I : Set} {xs ys : List I} → xs Perm.↭ ys →
+      ∀ f → K.sum xs f ≡ K.sum ys f
+    sumPerm Perm.refl f = refl
+    sumPerm (Perm.prep x h) f = cong (f x +R_) (sumPerm h f)
+    sumPerm (Perm.swap {ys = ys} x y h) f =
+      trans (cong (λ s → f x +R (f y +R s)) (sumPerm h f))
+        (trans (sym (D.addAssoc (f x) (f y) (K.sum ys f)))
+          (trans (cong (_+R K.sum ys f) (D.addComm (f x) (f y)))
+            (D.addAssoc (f y) (f x) (K.sum ys f))))
+    sumPerm (Perm.trans h j) f = trans (sumPerm h f) (sumPerm j f)
+
+    residue : Nat → Nat
+    residue x = DM._%_ x M₀ {{nonZero}}
+
+    squareModulo : ∀ x → square x ≡ square (residue x)
+    squareModulo x = trans (cong square (DM.m≡m%n+[m/n]*n x M₀))
+      (trans (cong P.rootPowerR (expand (residue x) (DM._/_ x M₀ {{nonZero}})))
+        (rootPeriod (residue x * residue x)
+          (2 * residue x * DM._/_ x M₀ {{nonZero}} +
+            DM._/_ x M₀ {{nonZero}} * DM._/_ x M₀ {{nonZero}} * M₀)))
+      where
+        expand : ∀ a k → (a + k * M₀) * (a + k * M₀) ≡
+          a * a + (2 * a * k + k * k * M₀) * M₀
+        expand a k = natSolve 3
+          (λ a k m → (a :+N k :*N m) :*N (a :+N k :*N m) :=N
+            a :*N a :+N (conN 2 :*N a :*N k :+N k :*N k :*N m) :*N m)
+          refl a k M₀
+
+    crtTerm : ∀ u t a b → M₀ ≡ u * oddOrder t →
+      square (residue (oddOrder t * a + u * b)) ≡
+        P.rootPowerR (oddOrder t * oddOrder t * (a * a)) *R
+        P.rootPowerR (u * u * (b * b))
+    crtTerm u t a b order = trans (sym (squareModulo (oddOrder t * a + u * b)))
+      (trans (cong P.rootPowerR exponent)
+        (trans (rootPeriod (oddOrder t * oddOrder t * (a * a) + u * u * (b * b)) (2 * a * b))
+          (D.ext (D.O.rootPowerAdd (oddOrder t * oddOrder t * (a * a)) (u * u * (b * b))))))
+      where
+        exponent : (oddOrder t * a + u * b) * (oddOrder t * a + u * b) ≡
+          oddOrder t * oddOrder t * (a * a) + u * u * (b * b) + (2 * a * b) * M₀
+        exponent = trans
+          (natSolve 4 (λ u v a b →
+            (v :*N a :+N u :*N b) :*N (v :*N a :+N u :*N b) :=N
+            v :*N v :*N (a :*N a) :+N u :*N u :*N (b :*N b) :+N
+              (conN 2 :*N a :*N b) :*N (u :*N v)) refl u (oddOrder t) a b)
+          (cong (λ m → oddOrder t * oddOrder t * (a * a) + u * u * (b * b) + (2 * a * b) * m)
+            (sym order))
+
+    crtRow : ∀ u t → Fin.Fin u → List Nat
+    crtRow u t a = map (λ b → residue (oddOrder t * Fin.toℕ a + u * Fin.toℕ b))
+      (allFin (oddOrder t))
+
+    crtIndices : Nat → Nat → List Nat
+    crtIndices u t = Pairs.concatMapL (crtRow u t) (allFin u)
+
+    crtPermutationSplit : ∀ u t → M₀ ≡ u * oddOrder t →
+      crtIndices u t Perm.↭ map Fin.toℕ (allFin M₀) →
+      fullH ≡ dyadicSum u t *R oddSum u t
+    crtPermutationSplit u t order perm =
+      trans (sym (K.sumMap Fin.toℕ (allFin M₀) square))
+        (trans (sumPerm (Perm.↭-sym perm) square)
+          (trans (B.sumAllConcatMap (M.ops D.authority) D.laws
+            (crtRow u t) (allFin u) square)
+            (trans (K.sumCong (allFin u) _ _ (λ a →
+              trans (K.sumMap (λ b → residue (oddOrder t * Fin.toℕ a + u * Fin.toℕ b))
+                (allFin (oddOrder t)) square)
+                (K.sumCong (allFin (oddOrder t)) _ _ (λ b →
+                  crtTerm u t (Fin.toℕ a) (Fin.toℕ b) order))))
+              (sym (B.sumAllDoubleProduct (M.ops D.authority) D.laws (allFin u)
+                (allFin (oddOrder t))
+                (λ a → P.rootPowerR (oddOrder t * oddOrder t * (Fin.toℕ a * Fin.toℕ a)))
+                (λ b → P.rootPowerR (u * u * (Fin.toℕ b * Fin.toℕ b))))))))
 
     -- All remaining phase arithmetic is local to the actual CRT
     -- factors, not a supplied equality of the final folded alpha.
