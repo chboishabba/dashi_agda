@@ -92,12 +92,12 @@ internalReopens n =
 twiceInjective : (a b : Lattice6) → twice a ≡ twice b → a ≡ b
 twiceInjective u@(lattice a b c d e f) v@(lattice j k l m n p) eq =
   latticeCong
-    (IP.*-cancelˡ-≡ (+ 2) a j (λ ()) (cong W.Lattice6.n0 eq))
-    (IP.*-cancelˡ-≡ (+ 2) b k (λ ()) (cong W.Lattice6.n1 eq))
-    (IP.*-cancelˡ-≡ (+ 2) c l (λ ()) (cong W.Lattice6.n2 eq))
-    (IP.*-cancelˡ-≡ (+ 2) d m (λ ()) (cong W.Lattice6.n3 eq))
-    (IP.*-cancelˡ-≡ (+ 2) e n (λ ()) (cong W.Lattice6.n4 eq))
-    (IP.*-cancelˡ-≡ (+ 2) f p (λ ()) (cong W.Lattice6.n5 eq))
+    (IP.*-cancelˡ-≡ (+ 2) a j (cong W.Lattice6.n0 eq))
+    (IP.*-cancelˡ-≡ (+ 2) b k (cong W.Lattice6.n1 eq))
+    (IP.*-cancelˡ-≡ (+ 2) c l (cong W.Lattice6.n2 eq))
+    (IP.*-cancelˡ-≡ (+ 2) d m (cong W.Lattice6.n3 eq))
+    (IP.*-cancelˡ-≡ (+ 2) e n (cong W.Lattice6.n4 eq))
+    (IP.*-cancelˡ-≡ (+ 2) f p (cong W.Lattice6.n5 eq))
 
 physicalInjective : (a b : Lattice6) → W.physical a ≡ W.physical b → a ≡ b
 physicalInjective a b h = twiceInjective a b

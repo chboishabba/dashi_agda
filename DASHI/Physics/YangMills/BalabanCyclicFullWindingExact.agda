@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.Physics.YangMills.BalabanCyclicFullWindingExact where
 
 -- Actual cyclic successor/predecessor, not a fresh modular carrier.
