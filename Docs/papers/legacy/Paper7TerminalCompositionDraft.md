@@ -433,3 +433,8 @@ The original [dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1
 ### Actual exceptional same-action and scale comparison — 4 December 2026
 
 [Literal cubic/unit theorem](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) now proves the same original Jordan product is reconstructed from the cubic and unit, and the original product determines cubic preservation through trace of multiplication and Newton identity. [Time-dependent positive comparison](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) extends the existing rational affine owner to actual trajectories with arbitrary initial states and moving supersolution. These are scoped source mathematics, not a common physical action or lane estimate. Native and physical attachment remain.
+
+
+### Actual source transport is not bare-retained reconstruction (4 December 2026)
+
+[Wilson thin-path source](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) proves under the stated schedule that a centered spectator mark loses almost all variance under optimal retained-only reconstruction. Same-source all-word transport requires actual mark factorization or conditional joint residual retention; it cannot identify original full state with bare thin Haar. Covariance loss in Loewner order supplies an explicit finite negative consumer, not a universal quantum or continuum result.
