@@ -219,6 +219,11 @@ module AtDimension (n : Nat) where
       module Prep = Oracle.Preparation D.laws (D.inversion matrix)
         Actual.Born.totalPreserved
 
+      reachableMassOne : ∀ tag → W.totalVectorWeight D.weights
+        (Prep.Reach.final (Prep.Reach.uniform tag)) ≡ one
+      reachableMassOne tag = trans (Prep.prefixMass (Prep.Reach.uniform tag))
+        (trans (Prep.uniformMass tag) uniformNorm)
+
 -- This supplies exact algebraic Gram and original oracle mass
 -- preservation for admitted orders. Real positivity, faithful sign
 -- interpretation, normalized division and event law remain separate.
