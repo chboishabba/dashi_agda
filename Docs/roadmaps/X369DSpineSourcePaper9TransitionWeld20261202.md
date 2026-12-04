@@ -119,3 +119,13 @@ LeechTransformer PR5 native HIP graph extension reuses actual fixed
 signed recurrence and full live history tiles. No separate Vulkan
 weight transfer or CPU model fallback; no claim of fused kernel or
 native acceptance before operator runs.
+
+## 4 Dec — 900 target tokens/s whole-update cut
+RevisionCut.reopen/reopenChanged/commonBoundary in 5a2840c8 reuse
+splitRun directly. Actual full state equality at unchanged prefix
+licenses suffix-only evaluation under a changed parameter revision.
+Native producers must preserve all complete boundaries, input bytes,
+parameter aliases and arithmetic order. LILA PR5 076f6620 implements
+this for native and registered source guard. Do not infer universal
+floating equality, physical throughput or nonlinear time parallelism.
+Agda kernel unrun; independent FP64 equation fixture 1024/1024.
