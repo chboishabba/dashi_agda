@@ -13,6 +13,7 @@ import time
 ROOT=Path(__file__).resolve().parents[1]
 REFERENCES=(
     'check_shor_native_general_cyclotomic.py',
+    'check_shor_native_all_order_family.py',
     'check_shor_gauss_folded.py',
     'check_cut60_reference_acceptance.py',
     'check_cut85_partial_close_regression.py',
