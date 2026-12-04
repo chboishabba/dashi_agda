@@ -27,11 +27,11 @@ function kernel(Mix,K,Miter){
 
  // Use the global selector projection as a whole-prefix acquisition
  // operator. Still independently verify a positive result via §111.
- function mergeGlobal(n,s,C,k,b,B,stats){
+ function mergeGlobal(n,s,C,k,b,B,stats,factor=false){
   ck(typeof k==='bigint'&&k>=0n&&k<(1n<<BigInt(n))&&(b===0||b===1),'literal update');
   if(K.standardAt(n,C,k,B)===b){stats.reused++;return {status:'MATCH',code:C}}
   stats.globalProbes=(stats.globalProbes??0)+1;
-  let z=K.solveGlobalMerge(n,s,C,k,b,B);
+  let z=(factor?K.solveFactorMerge:K.solveGlobalMerge)(n,s,C,k,b,B);
   stats.globalPeak=Math.max(stats.globalPeak??0,z.peak??0);
   if(z.status==='EMPTY')return {status:'EMPTY'};
   if(z.status!=='WITNESS')return {status:'UNKNOWN'};
@@ -42,9 +42,9 @@ function kernel(Mix,K,Miter){
   ck(m.status!=='DISAGREE','global projection disagreement');
   return m.status==='AGREE'?{status:'MATCH',code:p}:{status:'UNKNOWN'};
  }
- function mergeHybrid(n,s,C,k,b,B,stats){
+ function mergeHybrid(n,s,C,k,b,B,stats,factor=false){
   let A=new Mix.Work(Math.floor(B.left/2)),z;
-  try{z=mergeGlobal(n,s,C,k,b,A,stats)}
+  try{z=mergeGlobal(n,s,C,k,b,A,stats,factor)}
   catch(e){if(!(e instanceof Mix.Refusal)&&!(e instanceof RangeError))throw e;z={status:'UNKNOWN'}}
   finally{B.pay(A.cap-A.left)}
   if(z.status!=='UNKNOWN')return z;
@@ -59,7 +59,7 @@ function kernel(Mix,K,Miter){
   try{
    ck(Number.isSafeInteger(n)&&n>=1&&n<=256&&Number.isSafeInteger(s)&&s>=0,'bounds');
    for(;k<(1n<<BigInt(n));k++){
-    B.pay(1+n);let b=read(k),z=(mode==='global'?mergeGlobal:mode==='hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats);
+    B.pay(1+n);let b=read(k),z=(mode==='global'||mode==='factor'?mergeGlobal:mode==='hybrid'||mode==='factor-hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats,mode==='factor'||mode==='factor-hybrid');
     if(z.status==='EMPTY')return finish({status:'HIGH'});
     if(z.status!=='MATCH')return finish({status:'UNKNOWN'});
     C=z.code;
@@ -156,5 +156,36 @@ function globalCampaign(Mix,K,Miter){
  ck(P.run(2,1,()=>0,0,'hybrid').status==='UNKNOWN');
  return {comparisons,sourceChecks,low,high,unknown,globalProbes,rows};
 }
-module.exports={kernel,campaign,adversarialCampaign,globalCampaign,pointPair};
-if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
+
+function factorCampaign(Mix,K,Miter){
+ const P=kernel(Mix,K,Miter);let sourceChecks=0,merges=0,mergeCounts={},rows=[],refusals=[];
+ for(let n=1;n<=3;n++)for(let s=0;s<=1;s++)for(let k=0;k<1<<n;k++)for(let b=0;b<2;b++){
+  let old={gates:[],out:0},B=new Mix.Work(20000000),C=K.compileFactorMerge(n,s,old,BigInt(k),b,B),exists=false;
+  for(let seed=0n;seed<1n<<BigInt(C.A.inputs.length);seed++){
+   let x=C.A.extend(seed).x,p=C.A.decode(x),bad=seq(k).some(i=>K.standardAt(n,p,BigInt(i))!==K.standardAt(n,old,BigInt(i)));
+   ck(C.badAt(x)===bad,'actual factorized address quantifier');if(!bad&&K.standardAt(n,p,BigInt(k))===b)exists=true;sourceChecks++;
+  }
+  let z=K.solveFactorMerge(n,s,old,BigInt(k),b,B);
+  if(z.status==='UNKNOWN')refusals.push({n,s,k,b,exists,work:B.cap-B.left});
+  else ck((z.status==='WITNESS')===exists,'factor exact merge');
+  if(z.status==='WITNESS')ck(K.standardAt(n,z,BigInt(k))===b&&seq(k).every(i=>K.standardAt(n,z,BigInt(i))===K.standardAt(n,old,BigInt(i))));
+  merges++;mergeCounts[z.status]=(mergeCounts[z.status]??0)+1;
+ }
+ for(let n=1;n<=2;n++)for(let s=0;s<=1;s++){
+  let D=new Set(),N=1<<n;
+  function visit(G){for(let out=0;out<n+G.length;out++)D.add(String(K.standardReplay(n,{gates:G,out})));if(G.length===s)return;for(let a=0;a<n+G.length;a++)for(let b=0;b<n+G.length;b++)for(let op of [8,14,3])if(op!==3||a===b)visit([...G,[op,a,b]])}visit([]);
+  for(let mode of ['global','factor','factor-hybrid']){
+   let row={n,s,mode,low:0,high:0,unknown:0,work:0,peak:0};
+   for(let x=0n;x<1n<<BigInt(N);x++){
+    let q=P.run(n,s,i=>Number(x>>i&1n),2000000,mode),want=D.has(String(x));
+    if(q.status==='LOW'){ck(want&&K.standardReplay(n,q.code)===x);row.low++}else if(q.status==='HIGH'){ck(!want);row.high++}else row.unknown++;
+    ck(q.work<=2000000);row.work+=q.work;row.peak=Math.max(row.peak,q.stats.globalPeak??0);
+   }rows.push(row)
+  }
+ }
+ ck(P.run(2,1,()=>0,0,'factor-hybrid').status==='UNKNOWN');
+ return {sourceChecks,merges,mergeCounts,refusals,rows}
+}
+
+module.exports={kernel,campaign,adversarialCampaign,globalCampaign,factorCampaign,pointPair};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--factor'?factorCampaign(Mix,K,M):process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
