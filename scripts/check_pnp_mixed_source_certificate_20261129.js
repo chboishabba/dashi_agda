@@ -807,7 +807,7 @@ function projectionCampaign(){
    let plant=0n;for(let i=1;i<=n;i++)if(rnd(2))plant|=bit(i);
    let F=draw(n,plant);if(valid(F,0n)||valid(F,(1n<<BigInt(n))-1n)){t--;continue}
    let row={n,t,m:F.length};
-   for(let mode of ['quotient-joint','core-acquire']){
+   for(let mode of ['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk']){
     let q=unitGeometrySolve(n,F,2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
     row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'?q.stats:undefined};
    }rows.push(row)
@@ -946,6 +946,68 @@ function projectionCampaign(){
    return {status:'WITNESS',witness:String(x),work:cap-B.left,stats};
   }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
  }
+
+ // Bounded partial elimination followed by focused signed correction
+ // on the remaining affine flats themselves. No CNF parity expansion.
+ // A local probe flips all incident equation truth bits and hence
+ // changes a flat's defect by an exactly accounted make/break amount.
+ function flatWalk(n,F,free,B){
+  if(F.some(R=>!R.length))return null;
+  let I=seq(n+1).map(()=>[]),stats={flips:0,probes:0,restarts:0};
+  for(let j=0;j<F.length;j++)for(let k=0;k<F[j].length;k++){
+   let a=F[j][k][0];while(a){B.pay(n+1);let t=a&-a;I[t.toString(2).length].push([j,k]);a^=t}
+  }
+  let seed=460913;for(let R of F)for(let [a,b] of R){B.pay(n+1);seed=(Math.imul(seed^Number(a&0xffffffffn)^b,1664525)+1013904223)>>>0}
+  function rnd(k){B.pay();seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*k)}
+  for(let r=0;r<16;r++){
+   B.pay(1+n+F.length);stats.restarts++;let x=0n;for(let i of free){B.pay(n+1);if(r===1||r>1&&rnd(2))x|=bit(i)}
+   let val=F.map(R=>R.map(([a,b])=>{B.pay(n+1);return par(a&x)^b})),count=val.map(R=>R.reduce((a,b)=>a+b,0));
+   let bad=[],index=new Int32Array(F.length).fill(-1);
+   function add(j){index[j]=bad.length;bad.push(j)}
+   function del(j){let k=index[j],v=bad.pop();if(k<bad.length){bad[k]=v;index[v]=k}index[j]=-1}
+   for(let j=0;j<F.length;j++){B.pay();if(count[j]===0)add(j)}
+   for(let t=0;t<32*(n+F.length+1);t++){
+    B.pay();if(!bad.length)return {x,stats};
+    let j=bad[rnd(bad.length)],m=0n;for(let [a] of F[j]){B.pay(n+1);m|=a}
+    let cand=[],best=Infinity,D=new Map(),options=[];
+    while(m){B.pay(n+1);let a=m&-m,v=a.toString(2).length;m^=a;options.push(v);stats.probes++;
+     let changes=new Map();for(let [k,l] of I[v]){B.pay();changes.set(k,(changes.get(k)??0)+(val[k][l]?-1:1))}
+     let d=0;for(let [k,delta] of changes){B.pay();d+=Number(count[k]+delta===0)-Number(count[k]===0)}
+     D.set(v,[d,changes]);if(d<best){best=d;cand=[v]}else if(d===best)cand.push(v)
+    }
+    ck(cand.length,'nonconstant flat');let v=best>=0&&rnd(5)<2?options[rnd(options.length)]:cand[rnd(cand.length)],before=bad.length,[delta,changes]=D.get(v);
+    for(let [k,l] of I[v]){B.pay();val[k][l]^=1}
+    for(let [k,d] of changes){B.pay();let old=count[k];count[k]+=d;ck(count[k]>=0);if(old===0&&count[k]>0)del(k);if(old>0&&count[k]===0)add(k)}
+    x^=bit(v);B.pay(n+1);stats.flips++;ck(bad.length-before===delta,'flat signed delta')
+   }
+  }
+  return null
+ }
+ function flatCompletionWalk(n,input,cap){
+  let B=new Work(cap),stats={};
+  try{
+   let F=source(n,input,B),I=implicationChart(n,F,B);if(I.bad)return {status:'UNKNOWN',work:cap-B.left,stats};
+   let A=basis(n,extract(F,B).map(row).concat(I.rows),B);if(A.bad!==null)return {status:'UNKNOWN',work:cap-B.left,stats};
+   let forms=[],free=[];for(let i=1;i<=n;i++){let q=A.reduce(bit(i),0);forms.push(q);if(q[0]===bit(i)&&q[1]===0)free.push(i)}
+   let K=flatKernel(n,B),H=K.clean(F.map(c=>K.canon(c.map(l=>{let [a,b]=forms[Math.abs(l)-1];return [a,b^Number(l<0)]})))),trace=[];
+   // Only accept an actual non-growth contraction. Cheap count guard
+   // avoids the full dense pair projection; an unsuccessful probe is paid.
+   while(free.length&&!H.some(R=>!R.length)){
+    let C=new Map(free.map(i=>[i,0]));
+    for(let R of H){let m=0n;for(let [a] of R){B.pay(n+1);m|=a}while(m){B.pay(n+1);let t=m&-m,i=t.toString(2).length;m^=t;C.set(i,(C.get(i)??0)+1)}}
+    let v=free[0];for(let i of free){B.pay();if(C.get(i)<C.get(v))v=i}
+    if(C.get(v)>3)break;let z=K.step(H,v);if(z.F.length>H.length)break;
+    H=z.F;trace.push(z.trace);free=free.filter(i=>i!==v);B.pay(1+free.length)
+   }
+   stats={rank:A.rank,free:free.length,eliminated:trace.length,flats:H.length};
+   let q=flatWalk(n,H,free,B);if(!q)return {status:'UNKNOWN',work:cap-B.left,stats};
+   ck(K.accepts(H,q.x),'flat walk replay');let y=K.reopen(trace,q.x),x=0n;
+   for(let i=0;i<n;i++){B.pay(n+1);if(par(forms[i][0]&y)^forms[i][1])x|=bit(i+1)}
+   B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),'original flat walk reopen');
+   return {status:'WITNESS',witness:String(x),work:cap-B.left,stats:{...stats,...q.stats}};
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+ }
+
  function flatCampaign(){
   let seed=460369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},checks=0,unions=0,reopens=0,original=0,rows=[];
   for(let n=1;n<=6;n++)for(let t=0;t<50;t++){
@@ -988,6 +1050,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
  if(mode==='affine-flat')return affineFlatSolve(n,input,cap);
+ if(mode==='flat-walk')return flatCompletionWalk(n,input,cap);
  if(mode==='normal-flat')return affineFlatSolve(n,input,cap,true,true);
  if(mode==='core-acquire')return coreAcquire(n,input,cap);
  if(mode==='signed-core')return signedCoreWalk(n,input,cap);
@@ -1433,7 +1496,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
