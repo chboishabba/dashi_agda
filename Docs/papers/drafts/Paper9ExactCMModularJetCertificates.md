@@ -880,3 +880,10 @@ Preserve COMP6-8 and CM gates: minimal canonical form can be more costly
 than sufficient noncanonical carrier; test this separately for Monster/VOA
 orbit/action and FRACDASH reconstruction, do not infer equivalences.
 No CI initiated or Agda kernel receipt.
+
+
+## 2026-12-04 — Separate signed-coordinate transport (cross-programme supplement)
+
+The new [trialectic parity carry transport](../../../DASHI/Reasoning/TrialecticDashifineParityCarryExact.agda) is an exact local example of how an apparent equality of finite representatives differs from equality in the rational lift: 2s+3c recovers the original sum or difference. The [pointed J chart](../../../DASHI/Interop/NonaryJProjective13ChartExact.agda) uses J as a selected finite marked object, not the analytic modular function j. Neither construction changes the modular-polynomial slice, CM derivative certificate, cyclic norm computation, or complexity claims of Paper 9. A signed modular analytic same-object weld remains a separate proof.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.

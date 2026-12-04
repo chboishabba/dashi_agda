@@ -188,3 +188,10 @@ clayPromoted         = false
 
 These fields are checked by
 `Paper0SharedMarginGrammarConsolidationReceipt`.
+
+
+## 2026-12-04 — Shared margin grammar (cross-programme supplement)
+
+The native signed PG13 graph is a finite example with positive unavoidable residual: the source-written minimum is 5 and ground multiplicity 48, while the exact finite Metropolis model has detailed balance. This distinguishes residual lower bounds from failure of equilibrium or a universal absorption inequality. See [native graph](../../../DASHI/Unified/NativePG13FrustrationPartitionExact.agda) and [finite reference](../../../scripts/check_native_pg13_frustration.py). No universal margin or PDE theorem follows.
+
+Source-level additions from PR #1573; new native kernel acceptance has not been run. Historical statements and publication status are preserved.
