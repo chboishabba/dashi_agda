@@ -131,7 +131,19 @@ def selftest():
     z=exclusive_output_screen(dict(common_work_window_receipt="fixture",exclusive_output_scope_receipt="fixture",
         complete_charge_floor_receipt="fixture",useful_upper_J=None,charged_lower_J=5))
     assert z["net_upper_J"] is None and z["conditional_status"]=="UNKNOWN"
-    print("19 exact covariance/leakage/inventory/whole-funding/observation controls PASS")
+    c=dict(conditional_innovation_receipt="fixture",energy_frame_receipt="fixture",
+        complete_source_support_receipt="fixture",expected_restoration_scope_receipt="fixture",
+        innovation_history=[dict(count=3,inverse_storage_upper=[[2,1],[1,2]],
+                                  covariance_upper=[[3,1],[1,3]])],
+        expected_loss_and_extra_charge_floor_J=1,expected_net_target_J=20)
+    z=innovation_work_cap(c)
+    assert z["expected_natural_work_upper_J"]=="21" and z["expected_net_upper_J"]=="20"
+    assert z["conditional_expected_strict_target_excluded"]
+    c["innovation_history"][0]["covariance_upper"]=[[1,2],[2,1]]
+    try:innovation_work_cap(c)
+    except ValueError:pass
+    else:raise AssertionError("indefinite covariance admitted")
+    print("21 exact covariance/leakage/inventory/whole-funding/observation controls PASS")
 
 
 def restored_leakage_bound(case):
@@ -422,13 +434,59 @@ def exclusive_output_screen(case):
                 exact_for_supplied_rational_bounds=True)
 
 
+
+def innovation_work_cap(case):
+    """Expected natural work for additive, conditionally centered impulses.
+
+    p is canonical momentum, U=p^T M^{-1}p/2. At each impulse,
+    p -> p+xi, with M and p measurable before the impulse and M
+    unchanged during it. E[xi | history]=0; conditional covariance
+    and inverse storage metric are bounded ABOVE in PSD order by
+    the supplied rational matrices on every admitted history.
+    Hence E[delta U | history] <= tr(Minv_upper Cov_upper)/2.
+
+    This is NOT a pathwise bound, a colored/coherent forcing bound,
+    or a physical assertion that lightning obeys these assumptions.
+    Costs of changing M outside the kick stay in the controller ledger.
+    For a restored cycle with no other source, expected net useful
+    work is no greater than the summed expected natural injection,
+    less independently justified nonnegative loss/cost floors.
+    """
+    for key in ("conditional_innovation_receipt","energy_frame_receipt",
+                "complete_source_support_receipt","expected_restoration_scope_receipt"):
+        if not case.get(key):raise ValueError("unpaid "+key)
+    upper=Q(0);details=[]
+    if not case["innovation_history"]:raise ValueError("empty innovation support")
+    for row in case["innovation_history"]:
+        count=row["count"]
+        if type(count)!=int or count<=0:raise ValueError("positive integer kick count")
+        G=matrix(row["inverse_storage_upper"]);S=matrix(row["covariance_upper"])
+        if len(G)!=len(S):raise ValueError("different momentum frames")
+        cg,cs=ldl_psd(G),ldl_psd(S)
+        trace=sum((G[i][j]*S[j][i] for i in range(len(G)) for j in range(len(G))),Q(0))
+        if trace<0:raise ValueError("invalid PSD pairing")
+        bound=count*trace/2;upper+=bound
+        details.append(dict(count=count,expected_injection_upper_J=str(bound),
+            inverse_storage_certificate=cg,covariance_certificate=cs))
+    floor=rational(case.get("expected_loss_and_extra_charge_floor_J",0))
+    target=rational(case.get("expected_net_target_J",0))
+    if min(floor,target)<0:raise ValueError("nonnegative floor and target")
+    cap=upper-floor
+    return dict(expected_natural_work_upper_J=str(upper),expected_net_upper_J=str(cap),
+        conditional_expected_strict_target_excluded=cap<=target,
+        scope="CONDITIONAL_EXPECTATION_NOT_PATHWISE",details=details,
+        physical_admission=False,restoration_certified=False,
+        exact_for_supplied_rational_upper_matrices=True)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--input",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.selftest:selftest()
     else:
         if not a.input or not a.out:p.error("input and out")
         case=json.loads(a.input.read_text())
-        r=(fixed_source_history_cap(case) if "fixed_source_history" in case else
+        r=(innovation_work_cap(case) if "innovation_history" in case else
+           fixed_source_history_cap(case) if "fixed_source_history" in case else
            exclusive_output_screen(case) if "exclusive_output_scope_receipt" in case else
            restored_boundary_margin(case) if "matched_forcing_receipt" in case and "candidate" in case and "signed_natural_J" in case["candidate"] else
            wave_flux_fibre(case) if "signed_net_J" in case else
