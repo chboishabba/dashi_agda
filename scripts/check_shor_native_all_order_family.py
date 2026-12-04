@@ -15,8 +15,8 @@ def product(ps):
     out=ONE
     for p in reversed(ps):out=mul(p,out)
     return out
-def bezout(p,q,u,v):return add(mul(p,u),mul(q,v))
 
+def bezout(p,q,u,v):return add(mul(p,u),mul(q,v))
 
 def geometric(d,k):
     G,H=ZERO,ZERO
