@@ -47,7 +47,7 @@ def slab(B,sp,omega,d,yref):
         out.append(S)
     return np.array(out),g
 
-def network(S,external,U):
+def network(S,external,U,return_lift=False):
     """Connect internal ports by a unitary permutation/frame map a_i=U b_i.
     Retain unsupported ports externally; never replace them by zero or a load.
     External ports may be source, receiver, or unresolved, tagged by caller.
@@ -67,7 +67,7 @@ def network(S,external,U):
     T=(S@X)[external];G=X.conj().T@D@X
     residual=float(np.linalg.norm(np.eye(len(external))-T.conj().T@T-G))
     if residual>1e-7:raise ValueError('unresolved network ledger')
-    return T,G,residual
+    return (T,G,residual,X) if return_lift else (T,G,residual)
 
 def receiving(T,G,source,receiver,unresolved):
     """Matched receiver/unresolved reference terminations only; no incident waves

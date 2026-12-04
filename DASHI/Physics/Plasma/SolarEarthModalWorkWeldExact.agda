@@ -525,3 +525,46 @@ wholeUsefulDifference e0 e1 w0 w1 c0 c1 = R.solve-∀ e0 e1 w0 w1 c0 c1
 branchInternalWorkCancel : (a b i o : ℚ) →
   ((a + i) - (b + o)) + (o - i) ≡ a - b
 branchInternalWorkCancel a b i o = R.solve-∀ a b i o
+
+
+-- Common voltage-wave convention: b = e - a, i = a - b.
+-- e and i are normalized by reciprocal square roots of the SAME positive
+-- admittance. A sign flip of b preserves its square, but not feedback.
+voltageWaveWork : (a b : ℚ) →
+  (a + b) * (a - b) ≡ a * a - b * b
+voltageWaveWork a b = R.solve-∀ a b
+
+-- Exact all-coordinate RMS power lift, no restriction on list length.
+waveWorkSum : List (ℚ × ℚ) → ℚ
+waveWorkSum [] = 0ℚ
+waveWorkSum ((a , b) ∷ xs) = (a + b) * (a - b) + waveWorkSum xs
+
+waveNormDifference : List (ℚ × ℚ) → ℚ
+waveNormDifference [] = 0ℚ
+waveNormDifference ((a , b) ∷ xs) = (a * a - b * b) + waveNormDifference xs
+
+voltageWaveWorkAll : (xs : List (ℚ × ℚ)) →
+  waveWorkSum xs ≡ waveNormDifference xs
+voltageWaveWorkAll [] = refl
+voltageWaveWorkAll ((a , b) ∷ xs) =
+  cong₂ _+_ (voltageWaveWork a b) (voltageWaveWorkAll xs)
+
+-- A return perturbation changes the receiver amplitude, not independently
+-- its power. The mixed term is essential when the phase is coherent.
+receiverAmplitudeDifference : (v d : ℚ) →
+  (v + d) * (v + d) - v * v ≡ (v + v) * d + d * d
+receiverAmplitudeDifference v d = R.solve-∀ v d
+
+-- Common-source covariance moment dual: F = R + lambda H in each trace
+-- coordinate. Lifting over all entries and PSD pairing is separate.
+sourceMomentDualCoordinate : (r l h c : ℚ) →
+  (r + l * h) * c ≡ r * c + l * (h * c)
+sourceMomentDualCoordinate r l h c = R.solve-∀ r l h c
+
+-- Exact two-arm restored net identity, independent of boundary resolution.
+-- Each arm's source, useful work, all external charges and restoration
+-- must come from the same produced state.
+restoredNetDifference : (a b p q k l s t : ℚ) →
+  ((a - p - k - s) - (b - q - l - t))
+  ≡ (a - b) - (p - q) - (k - l) - (s - t)
+restoredNetDifference a b p q k l s t = R.solve-∀ a b p q k l s t
