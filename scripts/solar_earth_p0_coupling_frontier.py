@@ -139,6 +139,72 @@ def collective_control_ceiling(gain_lipschitz, duration, independent_cost, targe
 
 
 
+
+def static_catalogue_envelope(scenarios,weights,fractions,passive_indices,candidate_indices,
+                              cost_floor=0,target=0):
+    """Exact finite coarse envelope. Each scenario has the SAME list of
+    static geometries and route coordinates; fractions fixed across
+    geometries within the scenario, not selected after the result.
+    Weights are durations (seconds). Rows are powers (watts).
+
+    Best fixed passive comparator and perfect-information adaptive
+    candidate upper; latter relaxes every transition and observation
+    constraint. No dynamic-memory benefit included. A positive gap
+    is only a relaxation, not a realized controller. Missing scenarios
+    or route/geometry support cannot be silently filled.
+    """
+    from solar_earth_p0_covariance_certificate import rational
+    from fractions import Fraction as Q
+    w=list(map(rational,weights));C,h=map(rational,(cost_floor,target))
+    if not scenarios or len(w)!=len(scenarios) or min(w)<=0 or min(C,h)<0:
+        raise ValueError("scenario support")
+    if len(fractions)!=len(scenarios):raise ValueError("route support")
+    n=len(scenarios[0])
+    if not n or not passive_indices or not candidate_indices:
+        raise ValueError("nonempty catalogue and comparison")
+    for ix in (passive_indices,candidate_indices):
+        if len(set(ix))!=len(ix) or any(type(i)!=int or not 0<=i<n for i in ix):
+            raise ValueError("geometry index")
+    values=[];k=len(fractions[0])
+    for rows,f in zip(scenarios,fractions):
+        f=list(map(rational,f))
+        if not k or len(f)!=k or min(f)<0 or max(f)>1 or len(rows)!=n:
+            raise ValueError("common route/geometry support")
+        row=[]
+        for v in rows:
+            if len(v)!=k:raise ValueError("route dimensions")
+            v=list(map(rational,v))
+            if min(v)<0:raise ValueError("nonnegative route power required")
+            row.append(sum((a*b for a,b in zip(v,f)),Q(0)))
+        values.append(row)
+    fixed=[sum((dt*v[i] for dt,v in zip(w,values)),Q(0)) for i in range(n)]
+    best=max(fixed[i] for i in passive_indices)
+    optimistic=sum((dt*max(v[i] for i in candidate_indices) for dt,v in zip(w,values)),Q(0))
+    gap=optimistic-best-C
+    return dict(best_fixed_passive_J=str(best),
+                best_fixed_passive_indices=[i for i in passive_indices if fixed[i]==best],
+                adaptive_memoryless_upper_J=str(optimistic),
+                adaptive_increment_upper_J=str(gap),
+                required_additional_dynamic_benefit_J=str(max(Q(0),h-gap)),
+                memoryless_excluded_for_target=gap<h,
+                strict_positive_memoryless_excluded=gap<=0,
+                physical_admission=False,restoration_certified=False,
+                exact_for_supplied_catalogue=True)
+
+
+def static_route_dominance(rows):
+    """Pareto reduction for common nonnegative route fractions.
+    Weakly dominated rows can tie on zero-weight directions.
+    """
+    from solar_earth_p0_covariance_certificate import rational
+    rows=[list(map(rational,v)) for v in rows]
+    if not rows or not rows[0] or any(len(v)!=len(rows[0]) or min(v)<0 for v in rows):
+        raise ValueError("route support")
+    return [i for i,a in enumerate(rows) if not any(
+        all(x<=y for x,y in zip(a,b)) and any(x<y for x,y in zip(a,b))
+        for b in rows)]
+
+
 def source_receipt_frontier(root):
     """One whole coarse pass over the actual retained source/model receipts.
     No merging of distinct epochs or source scales into physical capacity.
@@ -169,6 +235,15 @@ def source_receipt_frontier(root):
         b=(lin["JH_Ped_GW"][i]-lin["JH_Ped_GW"][ref])*10**9
         rows.append(dict(conductance_S=s,wave_change_W=str(a),quasistatic_change_W=str(b),
                          hurdles=[matched_route_reverse(str(a),str(b),h) for h in (1000000,99000000)]))
+    route_rows=[[str(a*10**9),str(b*10**9)] for a,b in zip(lin["PF_Ped_GW"],lin["JH_Ped_GW"])]
+    # One second equivalent power comparison only, all four states
+    # assumed admissible passive comparators in this scoped relaxation.
+    static=dict(nondominated_indices=static_route_dominance(route_rows),
+                equal_fraction_all_static=static_catalogue_envelope([route_rows],[1],[[1,1]],
+                    list(range(4)),list(range(4)),1000000,1000000),
+                fixed_5S_only=static_catalogue_envelope([route_rows],[1],[[1,1]],
+                    [1],list(range(4)),1000000,1000000),
+                all_static_passive_admission_not_established=True)
     dc=DCColumn(250000,2e-12,1)
     # Explicit illustration: 1 s cycle-equivalent rates; actual periodic
     # restoration not established. No actual upper cap or cost bound.
@@ -179,6 +254,7 @@ def source_receipt_frontier(root):
                     natural_cap_J=None,route_cover_receipt="coarse W/B/N plus hybrid relaxation, not physical certificate",
                     routes=[dict(route_id=k,family=k,cap_J=None) for k in ("W","B","N","HYBRID")])])
     return dict(scope="COARSE_SCENARIOS_NOT_PHYSICAL_BOUND",source_scales=scale,lin_fixed_driver=rows,
+                static_catalogue=static,
                 fixed_column_area_km2={str(x):dc.needed_area_m2(x)/1e6 for x in (1,1000,1000000,100000000)},
                 illustrative_100fold=whole_funding(unknown),physical_admission=False)
 
@@ -208,6 +284,13 @@ def selftest():
     assert np.isclose(reverse_direction(.5,.5)["max_abs_detuning"],0);checks+=1
     q=matched_route_reverse(9,-1,2);assert q["edges"][0]["wave_threshold"]=="2/9" and q["edges"][1]["wave_threshold"]=="1/3";checks+=1
     q=collective_control_ceiling(8,1,1,3);assert np.isclose(q["increment_upper"],3);checks+=1
+    rows=[[9,1],[8,2],[7,1]]
+    assert static_route_dominance(rows)==[0,1];checks+=1
+    z=static_catalogue_envelope([rows],[1],[[1,1]],[0,1,2],[0,1,2],1,1)
+    assert z["adaptive_increment_upper_J"]=="-1" and z["required_additional_dynamic_benefit_J"]=="2";checks+=1
+    # Varying exogenous source can fund adaptation even without memory.
+    z=static_catalogue_envelope([[[10],[0]],[[0],[10]]],[1,1],[[1],[1]],[0,1],[0,1],0,1)
+    assert z["best_fixed_passive_J"]=="10" and z["adaptive_increment_upper_J"]=="10";checks+=1
     print(f'{checks}/{checks} conditional frontier checks PASS; witness residual {worst:.3g}')
 
 if __name__=='__main__':
