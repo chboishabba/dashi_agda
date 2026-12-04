@@ -49,3 +49,5 @@ import DASHI.Physics.QuantumSensors.QuadraticTightFrameTraceExact
 import DASHI.Physics.QuantumSensors.NVCayleyFullHamiltonianStepExact
 
 import DASHI.Physics.QuantumSensors.NVQuadraticThermalActionExact
+
+import DASHI.Physics.QuantumSensors.NVCollectiveThermalComplianceExact
