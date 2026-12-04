@@ -2034,6 +2034,38 @@ module AtDimension (n : Nat) where
     fromCoprimeCRT (twoPower (suc (suc e))) t order cp
       (FoldedMagnitude.dyadicPhaseUniform e t order) (oddLaw e t order)
 
+  -- Original execution uses binary Fourier order. The odd conductor
+  -- is then absent: the full Gauss sum is literally the dyadic factor.
+  -- This entry does not require CRT enumeration or odd-prime phase.
+  fromPowerTwo : ∀ e → suc n ≡ twoPower e → Admission
+  fromPowerTwo e dimension = fromPhase (FoldedMagnitude.foldPhase fullPhase)
+    where
+      open FoldedMagnitude
+      order : M₀ ≡ twoPower (suc (suc e)) * oddOrder zero
+      order = trans D.fullOrderExact
+        (trans (cong (4 *_) dimension)
+          (trans (sym (dyadicShape e))
+            (sym (*-identityʳ (twoPower (suc (suc e)))))))
+
+      sameOrder : M₀ ≡ twoPower (suc (suc e))
+      sameOrder = trans order (*-identityʳ _)
+
+      sameTerm : ∀ k → square k ≡ P.rootPowerR
+        (oddOrder zero * oddOrder zero * (k * k))
+      sameTerm k = cong P.rootPowerR (sym (*-identityˡ (k * k)))
+
+      sameSum : fullH ≡ dyadicSum (twoPower (suc (suc e))) zero
+      sameSum = trans (prefixCong M₀ _ _ sameTerm)
+        (cong (λ m → dyadicSum m zero) sameOrder)
+
+      sameRoot : dyadicPhaseRoot zero ≡ iRoot
+      sameRoot = cong P.rootPowerR (*-identityʳ (suc n))
+
+      fullPhase : fullH ≡ iRoot *R star fullH
+      fullPhase = trans sameSum
+        (trans (dyadicPhaseUniform e zero order)
+          (cong₂ _*R_ sameRoot (cong star (sym sameSum))))
+
   -- Independent local CRT acceptance, with actual permutation and
   -- local phase witnesses.  No check of final alpha reality, no
   -- matrix enumeration, and no assumed CRT split.  This is a finite
