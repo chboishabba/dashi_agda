@@ -63,6 +63,20 @@ def main():
     U,_,_=route_gate(U,[0],P,B,max_active=2)
     assert not U.active and len(U.terms)==1
     t,v=U.terms[0];assert (t.rows,t.phase,v[()])==(ts[0].rows,ts[0].phase,ts[0].c)
+    # Match the unchanged original physical observer before/after
+    # partial reclosure. Original pair coordinates are interleaved.
+    from check_cut84_residual import ResidualObserver
+    from check_cut73_root_ticket import walk
+    S=State.start(m,ts,B).gate([0],P,B).gate([3],P,B).gate([3],P,B)
+    U,_,closed=close_ready(S,B);assert closed==(3,) and U.active==(0,)
+    groups=tuple((i,i+m) for i in range(m))
+    A=ResidualObserver(S,groups,B);C=ResidualObserver(U,groups,B)
+    def read(p):
+        a,c=A.read(p),C.read(p);assert Q(a,A.scale)==Q(c,C.scale);return a
+    def advance(x):A.advance(x);C.advance(x)
+    N=read(());assert N>0
+    walk(2*m,N,N//2,read,advance);assert A.reads==C.reads==125
+    print('matched original physical observer:',A.reads,'reads; active modes',9**len(S.active),'->',9**len(U.active),'; retained terms',len(S.terms),'->',len(U.terms),flush=True)
     # A genuinely over-cap active residual must still refuse.
     S=State.start(m,ts,B).gate([0],P,B).gate([3],P,B)
     assert all(pair_leakage(S,B).values())
