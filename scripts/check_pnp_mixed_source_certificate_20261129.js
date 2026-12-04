@@ -807,7 +807,7 @@ function projectionCampaign(){
    let plant=0n;for(let i=1;i<=n;i++)if(rnd(2))plant|=bit(i);
    let F=draw(n,plant);if(valid(F,0n)||valid(F,(1n<<BigInt(n))-1n)){t--;continue}
    let row={n,t,m:F.length};
-   for(let mode of ['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio']){
+   for(let mode of ['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk']){
     let q=unitGeometrySolve(n,F,mode==='completion-portfolio'?6000000:2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
     row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'?q.stats:undefined};
    }rows.push(row)
@@ -1085,6 +1085,90 @@ function projectionCampaign(){
   return {pairChecks,projectionChecks,reopens,rows}
  }
 
+
+ // §47: exact min-sum elimination on a source-acquired independent
+ // coordinate block. Classical min-sum/bucket elimination (Dechter),
+ // focused make/break search (Selman/Kautz/Cohen). DASHI weld: retain
+ // competing port demands rather than materializing all resolvents.
+ function demandChart(n,input,B){
+  let F=source(n,input,B).filter(c=>!c.some(l=>c.includes(-l))),occ=seq(n+1).map(()=>[]),neigh=seq(n+1).map(()=>new Set());
+  for(let j=0;j<F.length;j++){let C=F[j];B.pay(1+C.length*C.length);for(let l of C){let v=Math.abs(l);occ[v].push(j);for(let q of C)if(Math.abs(q)!==v)neigh[v].add(Math.abs(q))}}
+  let order=seq(n).map(i=>i+1);B.pay(1+n*n);order.sort((a,b)=>neigh[a].size-neigh[b].size||occ[a].length-occ[b].length||a-b);
+  let pivot=new Uint8Array(n+1),blocked=new Uint8Array(n+1),P=[],free=[];
+  for(let v of order){B.pay();if(blocked[v])continue;pivot[v]=1;P.push(v);for(let u of neigh[v]){B.pay();blocked[u]=1}}
+  for(let i=1;i<=n;i++){B.pay();if(!pivot[i])free.push(i)}
+  let rows=[],inc=seq(n+1).map(()=>[]),groups=seq(n+1).map(()=>[]);
+  for(let j=0;j<F.length;j++){
+   let c=F[j],p=c.filter(l=>pivot[Math.abs(l)]);B.pay(1+c.length);ck(p.length<=1,'independent pivot source');
+   let l=p[0]??0,tail=c.filter(z=>z!==l);rows.push({v:Math.abs(l),sign:Number(l>0),tail});
+   groups[Math.abs(l)].push(j);for(let t of tail){B.pay();inc[Math.abs(t)].push([j,t>0])}
+  }
+  return {F,rows,inc,groups,P,free,pivot}
+ }
+ function demandState(C,x,B){
+  let count=new Int32Array(C.rows.length),dem=Array.from({length:C.groups.length},()=>[0,0]);
+  for(let j=0;j<C.rows.length;j++){let {v,sign,tail}=C.rows[j];B.pay(1+tail.length);count[j]=tail.reduce((s,l)=>s+Number(Boolean(x[Math.abs(l)])===(l>0)),0);if(!count[j])dem[v][sign]++}
+  const debt=(v,a,b)=>v===0?a+b:Math.min(a,b);
+  let E=0;for(let v=0;v<dem.length;v++){B.pay();E+=debt(v,...dem[v])}
+  function probe(i){
+   let D=new Map(),updates=[];
+   for(let [j,pos] of C.inc[i]){B.pay();let r=C.rows[j],old=count[j],next=old+(Boolean(x[i])===pos?-1:1);updates.push([j,next]);let d=Number(next===0)-Number(old===0);
+    if(d){if(!D.has(r.v))D.set(r.v,[0,0]);D.get(r.v)[r.sign]+=d}}
+   let delta=0;for(let [v,[a,b]] of D){B.pay();let [p,q]=dem[v];delta+=debt(v,p+a,q+b)-debt(v,p,q)}
+   return {i,D,updates,delta}
+  }
+  function apply(z){for(let [j,v] of z.updates){B.pay();count[j]=v}for(let [i,[a,b]] of z.D){B.pay();dem[i][0]+=a;dem[i][1]+=b;ck(dem[i].every(t=>t>=0))}x[z.i]^=1;E+=z.delta;ck(E>=0)}
+  function focus(rnd){
+   let G=[];for(let v=0;v<dem.length;v++){B.pay();if(debt(v,...dem[v]))G.push(v)}
+   if(!G.length)return [];
+   let v=G[rnd(G.length)],L=[],S=new Set();
+   // For a conflicting pivot, focus on a currently active demand from
+   // either side; one of those demands must be discharged by any repair.
+   for(let j of C.groups[v]){B.pay();if(!count[j])L.push(j)}
+   if(v){let side=rnd(2);L=L.filter(j=>{B.pay();return C.rows[j].sign===side})}
+   if(!L.length)return [];
+   let tail=C.rows[L[rnd(L.length)]].tail;for(let l of tail){B.pay();S.add(Math.abs(l))}
+   return [...S]
+  }
+  function reopen(){let y=0n;for(let i of C.free){B.pay(1+C.pivot.length);if(x[i])y|=bit(i)}for(let v of C.P){B.pay(1+C.pivot.length);if(dem[v][1]>dem[v][0])y|=bit(v)}return y}
+  return {count,dem,probe,apply,focus,reopen,energy:()=>E}
+ }
+ function demandWalk(n,input,cap,opts={}){
+  let B=new Work(cap),stats={pivots:0,free:0,flips:0,probes:0,restarts:0,best:null};
+  try{
+   let C=demandChart(n,input,B);stats.pivots=C.P.length;stats.free=C.free.length;
+   let seed=470369;for(let c of C.F)for(let l of c){B.pay();seed=(Math.imul(seed^l,1664525)+1013904223)>>>0}
+   function rnd(k){B.pay();return Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*k)}
+   for(let r=0;r<16;r++){
+    B.pay(1+n);stats.restarts++;let x=new Uint8Array(n+1);for(let v of C.free){B.pay();x[v]=r<2?r:rnd(2)}
+    let S=demandState(C,x,B);
+    for(let t=0;t<=32*(n+C.F.length+1);t++){
+     B.pay();let E=S.energy();stats.best=Math.min(stats.best??E,E);
+     if(!E){let y=S.reopen();B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,y),'literal demand reopening');return {status:'WITNESS',witness:String(y),work:cap-B.left,stats}}
+     if(t===32*(n+C.F.length+1))break;
+     let I=S.focus(rnd);if(!I.length){I=C.free;if(!I.length)break}
+     let Z=[],best=Infinity,choices=[];for(let i of I){let q=S.probe(i);stats.probes++;Z.push(q);if(q.delta<best){best=q.delta;choices=[q]}else if(q.delta===best)choices.push(q)}
+     let z=best>=0&&rnd(5)<2?Z[rnd(Z.length)]:choices[rnd(choices.length)];S.apply(z);stats.flips++;
+     if(opts.audit){let y=S.reopen();B.pay(1+n+C.F.reduce((s,c)=>s+1+c.length,0));ck(C.F.filter(c=>!valid([c],y)).length===S.energy(),'exact minimized original defect')}
+    }
+   }return {status:'UNKNOWN',work:cap-B.left,stats}
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+ }
+ function demandCampaign(){
+  let seed=47073,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),states=0,extensions=0,flips=0,cases=0;
+  for(let n=0;n<=7;n++)for(let t=0;t<36;t++){
+   let F=n?seq(rnd(4*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))):[[],[]].slice(0,rnd(3)),B=new Work(100000000),C=demandChart(n,F,B);
+   for(let a=0;a<2**C.free.length;a++){
+    let x=new Uint8Array(n+1);for(let j=0;j<C.free.length;j++)x[C.free[j]]=a>>j&1;
+    let S=demandState(C,x,B),best=Infinity;
+    for(let b=0;b<2**C.P.length;b++){let y=0n;for(let i of C.free)if(x[i])y|=bit(i);for(let j=0;j<C.P.length;j++)if(b>>j&1)y|=bit(C.P[j]);best=Math.min(best,F.filter(c=>!valid([c],y)).length);extensions++}
+    ck(S.energy()===best&&F.filter(c=>!valid([c],S.reopen())).length===best,'exact min-sum projection');states++;
+    for(let i of C.free){let old=S.energy(),q=S.probe(i);S.apply(q);let T=demandState(C,x,B);ck(T.energy()===S.energy()&&S.energy()===old+q.delta,'incremental demand update');S.apply(S.probe(i));ck(S.energy()===old);flips++}
+   }cases++
+  }
+  return {cases,states,extensions,flips}
+ }
+
  function completionPortfolio(n,input,cap){
   let B=new Work(cap),share=Math.floor(cap/3),attempts=[];
   for(let [name,fn] of [['core-acquire',coreAcquire],['quotient-joint',quotientJointSolve],['flat-walk',flatCompletionWalk]]){
@@ -1113,6 +1197,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='demand-walk')return demandWalk(n,input,cap);
  if(mode==='completion-portfolio')return completionPortfolio(n,input,cap);
  if(mode==='affine-flat')return affineFlatSolve(n,input,cap);
  if(mode==='flat-walk')return flatCompletionWalk(n,input,cap);
@@ -1561,7 +1646,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1590,7 +1675,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--quadratic-graph")console.log(JSON.stringify(module.exports.quadraticGraphCampaign()));
+  if(process.argv[2]==="--demand-campaign")console.log(JSON.stringify(module.exports.demandCampaign()));
+  else if(process.argv[2]==="--quadratic-graph")console.log(JSON.stringify(module.exports.quadraticGraphCampaign()));
   else if(process.argv[2]==="--flat-campaign")console.log(JSON.stringify(module.exports.flatCampaign()));
   else if(process.argv[2]==="--core-campaign")console.log(JSON.stringify(module.exports.coreCampaign()));
   else if(process.argv[2]==="--joint-campaign")console.log(JSON.stringify(module.exports.jointCampaign()));
