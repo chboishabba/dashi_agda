@@ -20,3 +20,7 @@ import DASHI.Physics.Closure.SignedFourierHistoryReopeningExact
 import DASHI.Interop.PointedJAndBellConsumerSeparationExact
 
 import DASHI.Physics.YangMills.KKWilsonCharacterFibreActionExact
+
+import DASHI.Programmes.DashifinePolynomialReflectionTransportExact
+import DASHI.Physics.QuantumSensors.NVOpticalActionMomentTransportExact
+import DASHI.Topology.TetrationalContextFutureLanguageExact
