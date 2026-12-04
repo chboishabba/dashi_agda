@@ -1019,4 +1019,50 @@ end CoherentRank
 #print axioms gram_kernel_exact
 #print axioms coherent_basis_transfer
 
+
+
+-- Cut87: exact chart reuse and source-local signed split transfer.
+-- The continuation inequalities refer to declared logical counters,
+-- not to a proven ordinary-machine cost model.
+section SharedCoherentAcquisition
+
+theorem outside_gram_reuse {T X : Type*} [Fintype X]
+    (f g : T → X → ℚ) (h : ∀ i x, f i x = g i x) (i j : T) :
+    (∑ x, f i x * f j x) = ∑ x, g i x * g j x := by
+  apply Finset.sum_congr rfl
+  intro x _
+  rw [h i x,h j x]
+
+-- Parent restriction to two complementary normal cosets is exact,
+-- including the original signed character on each coset.
+theorem signed_parent_split (f : ℚ) (b : Bool) :
+    f = (if b then f else 0) + (if b then 0 else f) := by
+  cases b <;> simp
+
+theorem local_coherent_transfer (v u w p l r s t : ℚ)
+    (h : p = s*l + t*r) :
+    v*p + u*l + w*r = (u+s*v)*l + (w+t*v)*r := by
+  rw [h]
+  ring
+
+-- The same fraction-free pivot row update applies to every RHS.
+-- This identity is not yet the full indexed bordered-minor proof.
+theorem fraction_free_rhs_linear (p a u v x y c d : ℚ) :
+    p*(c*u+d*v)-a*(c*x+d*y) =
+      c*(p*u-a*x)+d*(p*v-a*y) := by ring
+
+theorem continuation_admission_sound
+    (paid reduced upper lower original : ℕ)
+    (hred : reduced ≤ upper) (horig : lower ≤ original)
+    (hadmit : paid+upper < lower) :
+    paid+reduced < original := by omega
+
+end SharedCoherentAcquisition
+
+#print axioms outside_gram_reuse
+#print axioms signed_parent_split
+#print axioms local_coherent_transfer
+#print axioms fraction_free_rhs_linear
+#print axioms continuation_admission_sound
+
 end DASHI.PathCylinderControlledCutExact
