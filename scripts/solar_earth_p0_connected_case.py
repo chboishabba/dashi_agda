@@ -38,8 +38,14 @@ def build(geometry,arm,f):
     from solar_earth_p0_whole_closure import admittance_component
     from scipy.linalg import block_diag
     table=np.asarray(arm["table"],float)
-    if "ground_admittance_by_frequency" in arm:
-        if "ground_admittance" in arm:raise ValueError("ambiguous ground model")
+    ground_keys=("ground_cochain_model","ground_admittance_by_frequency","ground_admittance")
+    if sum(k in arm for k in ground_keys)>1:raise ValueError("ambiguous ground model")
+    if "ground_cochain_model" in arm:
+        from solar_earth_p0_ground_causal import response
+        gresp=response(arm["ground_cochain_model"],n//2,w)
+        ground=radial_ground(table,geometry["lmax"],f,geometry["step_m"],gresp["admittance"])
+        A=ground["admittance"];ground_kind="SAME_CAUSAL_GROUND_PENCIL"
+    elif "ground_admittance_by_frequency" in arm:
         records=[v for v in arm["ground_admittance_by_frequency"] if v["frequency_Hz"]==f]
         if len(records)!=1:raise ValueError("unpaid ground frequency support")
         z=records[0]
