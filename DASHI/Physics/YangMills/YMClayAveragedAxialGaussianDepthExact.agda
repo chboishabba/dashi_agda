@@ -55,3 +55,21 @@ directWilsonTraceComposition :
   directWilsonTrace ca cr (x * y)
     ≡ directWilsonTrace ca cr x + x * directWilsonTrace ca cr y
 directWilsonTraceComposition ca cr x y = Ring.solve-∀ ca cr x y
+
+
+-- Axial one-loop marginal transport in dimension four.  The actual
+-- quotient source proof removes the high physical alias through order two
+-- and the regular Ward identity removes the longitudinal aliases.
+-- This arithmetic is the surviving normalization, not a beta sign.
+dyadicMarginalTransport : ℚ → ℚ
+dyadicMarginalTransport gamma =
+  (+ 16 / 1) * ((+ 1 / 2) * (+ 1 / 2)) *
+    ((+ 1 / 2) * (+ 1 / 2)) * gamma
+
+dyadicMarginalTransportExact : ∀ gamma →
+  dyadicMarginalTransport gamma ≡ gamma
+dyadicMarginalTransportExact gamma = Ring.solve-∀ gamma
+
+adjacentMarginalAddition : ∀ old shell →
+  dyadicMarginalTransport old + shell ≡ old + shell
+adjacentMarginalAddition old shell = Ring.solve-∀ old shell
