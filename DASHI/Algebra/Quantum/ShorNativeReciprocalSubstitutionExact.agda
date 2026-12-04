@@ -10,6 +10,10 @@ open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Properties as RP
 open import Relation.Nullary using (yes; no)
 import Data.Fin.Base as Fin
+import Data.Fin.Properties as FinP
+import Data.Rational.Base as Rat
+import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as A
+open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (differenceAdd; predLe; natQ)
 import DASHI.Foundations.Base369Nat as B369
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
@@ -240,13 +244,13 @@ module AtDimension (n : Nat) where
   -- Divisor of a regular element is regular. The polynomial
   -- evaluation witness is consumed BEFORE descending substitution.
   regularDivisor : ∀ p f → DividesP p f → Regular (starList f) → Regular (starList p)
-  regularDivisor p f (q , h) rf x zero = rf x
+  regularDivisor p f (q , h) rf x hx = rf x
     (trans (cong (_*R x)
       (trans (starRespect f (mul p q)
         (λ t → trans (h t) (sym (evalMul t p q)))) (starMulRaw p q)))
       (trans (D.mulComm (starList p *R starList q) x)
         (trans (sym (D.mulAssoc x (starList p) (starList q)))
-          (trans (cong (_*R starList q) (trans (D.mulComm x (starList p)) zero))
+          (trans (cong (_*R starList q) (trans (D.mulComm x (starList p)) hx))
             (D.zeroLeft (starList q))))))
 
   properRegular : ∀ {k t} → BuiltThrough k t → k ≤ fourIndex n →
@@ -299,6 +303,188 @@ module AtDimension (n : Nat) where
       (starMulRaw (C.coefficients a) (C.coefficients b))
 
   module UniformStar = Descend modulusZeroUniform
+
+  -- Uniform conjugation and both original matrix orientations. The
+  -- only normalization input here is the actual folded alpha square
+  -- and reality; no independent character or matrix premise.
+  module S = UniformStar
+
+  reducedPower : ∀ k → C.reduce (rawPower k) ≡ P.rootPowerR k
+  reducedPower k = trans (D.ext (D.O.R.Reflection.reduceCongruent (D.O.powerWitness k)))
+    (D.ext (C.reduceFixed (P.rootPowerR k)))
+
+  starRootPower : ∀ k → star (P.rootPowerR k) ≡ power k
+  starRootPower k = trans (cong star (sym (reducedPower k)))
+    (trans (sym (S.starReduce (rawPower k))) (starPower k))
+
+  phase : Nat → Nat → C.Reduced
+  phase = E.forwardPhase
+
+  phaseSym : ∀ i j → phase i j ≡ phase j i
+  phaseSym i j = cong (λ k → P.rootPowerR (4 * k)) (*-comm i j)
+
+  phaseUnit : ∀ i j → star (phase i j) *R phase i j ≡ one
+  phaseUnit i j = trans (cong (_*R phase i j) (starRootPower (4 * (i * j))))
+    (reciprocalPower (4 * (i * j)))
+
+  -- Both exponents sum to an integral multiple of the SAME order.
+  complementExponent : ∀ i j → j ≤ suc n →
+    4 * (i * (suc n ∸ j)) + 4 * (i * j) ≡ i * D.fullOrder
+  complementExponent i j le =
+    trans (sym (*-distribˡ-+ 4 (i * (suc n ∸ j)) (i * j)))
+      (trans (cong (4 *_) (sym (*-distribˡ-+ i (suc n ∸ j) j)))
+        (trans (cong (λ t → 4 * (i * t)) (m∸n+n≡m le))
+          (trans (sym (*-assoc 4 i (suc n)))
+            (trans (cong (_* suc n) (*-comm 4 i))
+              (trans (*-assoc i 4 (suc n))
+                (cong (i *_) (sym D.fullOrderExact)))))))
+
+  inverseUnique : ∀ a b c → a *R c ≡ one → b *R c ≡ one → a ≡ b
+  inverseUnique a b c ha hb = trans (sym (D.mulRight a))
+    (trans (cong (a *R_) (sym hb))
+      (trans (sym (D.mulAssoc a b c))
+        (trans (cong (_*R c) (D.mulComm a b))
+          (trans (D.mulAssoc b a c)
+            (trans (cong (b *R_) ha) (D.mulRight b))))))
+
+  phaseConjugate : ∀ i j → j ≤ suc n → star (phase i j) ≡ phase i (suc n ∸ j)
+  phaseConjugate i j le = inverseUnique _ _ (phase i j) (phaseUnit i j)
+    (trans (sym (D.ext (D.O.rootPowerAdd (4 * (i * (suc n ∸ j))) (4 * (i * j)))))
+      (trans (cong P.rootPowerR (complementExponent i j le)) (D.rootMultiple i)))
+
+  phaseStep : ∀ k a d → phase k (a + d) ≡ phase k a *R phase k d
+  phaseStep k a d = trans (cong (λ t → P.rootPowerR (4 * t)) (*-distribˡ-+ k a d))
+    (trans (cong P.rootPowerR (*-distribˡ-+ 4 (k * a) (k * d)))
+      (D.ext (D.O.rootPowerAdd (4 * (k * a)) (4 * (k * d)))))
+
+  phaseStride : ∀ k d → phase k (suc d) ≡ P.rootPowerR (k * suc (fourIndex d))
+  phaseStride k d = cong P.rootPowerR
+    (trans (sym (*-assoc 4 k (suc d)))
+      (trans (cong (_* suc d) (*-comm 4 k))
+        (trans (*-assoc k 4 (suc d))
+          (cong (k *_) (*-suc 4 d)))))
+
+  strideSum : ∀ d → suc d ≤ n →
+    K.sum K.indices (λ k → phase (Fin.toℕ k) (suc d)) ≡ z
+  strideSum d le = trans (K.sumCong K.indices _ _ (λ k → phaseStride (Fin.toℕ k) d))
+    (D.characterZero d le)
+
+  starSum : ∀ {I : Set} (xs : List I) f →
+    star (K.sum xs f) ≡ K.sum xs (λ j → star (f j))
+  starSum [] f = S.starZero
+  starSum (j ∷ js) f = trans (S.starAdd (f j) (K.sum js f))
+    (cong (star (f j) +R_) (starSum js f))
+
+  pairTerm : Nat → Nat → Nat → C.Reduced
+  pairTerm i j k = star (phase k i) *R phase k j
+
+  pairSum : Nat → Nat → C.Reduced
+  pairSum i j = K.sum K.indices (λ k → pairTerm i j (Fin.toℕ k))
+
+  pairSame : ∀ i → pairSum i i ≡ K.sum K.indices (λ _ → one)
+  pairSame i = K.sumCong K.indices _ _ (λ k → phaseUnit (Fin.toℕ k) i)
+
+  pairForward : ∀ a d → suc d ≤ n → pairSum a (a + suc d) ≡ z
+  pairForward a d le = trans (K.sumCong K.indices _ _ term) (strideSum d le)
+    where
+      term : ∀ k → pairTerm a (a + suc d) (Fin.toℕ k) ≡ phase (Fin.toℕ k) (suc d)
+      term k = trans (cong (star (phase (Fin.toℕ k) a) *R_) (phaseStep (Fin.toℕ k) a (suc d)))
+        (trans (sym (D.mulAssoc (star (phase (Fin.toℕ k) a)) (phase (Fin.toℕ k) a)
+          (phase (Fin.toℕ k) (suc d))))
+          (trans (cong (_*R phase (Fin.toℕ k) (suc d)) (phaseUnit (Fin.toℕ k) a))
+            (D.mulLeft _)))
+
+  pairBackward : ∀ a d → suc d ≤ n → pairSum (a + suc d) a ≡ z
+  pairBackward a d le =
+    trans (K.sumCong K.indices _ _ term)
+      (trans (sym (starSum K.indices (λ k → phase (Fin.toℕ k) (suc d))))
+        (trans (cong star (strideSum d le)) S.starZero))
+    where
+      term : ∀ k → pairTerm (a + suc d) a (Fin.toℕ k) ≡ star (phase (Fin.toℕ k) (suc d))
+      term k = trans (cong (λ t → star t *R phase (Fin.toℕ k) a) (phaseStep (Fin.toℕ k) a (suc d)))
+        (trans (cong (_*R phase (Fin.toℕ k) a) (S.starMul (phase (Fin.toℕ k) a) (phase (Fin.toℕ k) (suc d))))
+          (trans (mulSwap (star (phase (Fin.toℕ k) a)) (star (phase (Fin.toℕ k) (suc d))) (phase (Fin.toℕ k) a))
+            (trans (cong (_*R star (phase (Fin.toℕ k) (suc d))) (phaseUnit (Fin.toℕ k) a))
+              (D.mulLeft _))))
+
+  pairApart : ∀ i j → i ≤ n → j ≤ n → ¬ (i ≡ j) → pairSum i j ≡ z
+  pairApart i j li lj ne with i <? j
+  ... | yes lt with j ∸ i in eq
+  ...   | zero = ⊥-elim (<⇒≱ lt (m∸n≡0⇒m≤n eq))
+  ...   | suc d = subst (λ b → pairSum i b ≡ z) (differenceAdd i j d lt eq)
+      (pairForward i d (≤-trans (subst (_≤ j) eq (m∸n≤m j i)) lj))
+  pairApart i j li lj ne | no ni with j <? i
+  ... | yes lt with i ∸ j in eq
+  ...   | zero = ⊥-elim (<⇒≱ lt (m∸n≡0⇒m≤n eq))
+  ...   | suc d = subst (λ a → pairSum a j ≡ z) (differenceAdd j i d lt eq)
+      (pairBackward j d (≤-trans (subst (_≤ i) eq (m∸n≤m i j)) li))
+  pairApart i j li lj ne | no ni | no nj = ⊥-elim (ne (≤-antisym (≮⇒≥ nj) (≮⇒≥ ni)))
+
+  leftRaw : ∀ i j k → D.Characters.leftPair i j k ≡ pairTerm (Fin.toℕ i) (Fin.toℕ j) (Fin.toℕ k)
+  leftRaw i j k = cong (_*R phase (Fin.toℕ k) (Fin.toℕ j))
+    (trans (sym (phaseConjugate (Fin.toℕ i) (Fin.toℕ k) (<⇒≤ (FinP.toℕ<n k))))
+      (cong star (phaseSym (Fin.toℕ i) (Fin.toℕ k))))
+
+  rightRaw : ∀ i j k → D.Characters.rightPair i j k ≡ pairTerm (Fin.toℕ j) (Fin.toℕ i) (Fin.toℕ k)
+  rightRaw i j k = trans (cong₂ _*R_ (phaseSym (Fin.toℕ i) (Fin.toℕ k))
+    (sym (phaseConjugate (Fin.toℕ k) (Fin.toℕ j) (<⇒≤ (FinP.toℕ<n j)))))
+      (D.mulComm _ _)
+
+  finBound : ∀ (i : Fin.Fin (suc n)) → Fin.toℕ i ≤ n
+  finBound i = predLe (FinP.toℕ<n i)
+
+  sumOnes : ∀ k → D.Characters.prefix k (λ _ → one) ≡ scalar (natQ k)
+  sumOnes zero = sym scalarZero
+  sumOnes (suc k) = trans (D.Characters.front k (λ _ → one))
+    (trans (cong (one +R_) (sumOnes k))
+      (trans (D.addComm one (scalar (natQ k))) (sym (scalarAdd (natQ k) 1ℚ))))
+
+  module Normalized (alphaSquare : C.mulR E.alphaR E.alphaR ≡ D.beta)
+    (alphaReal : star E.alphaR ≡ E.alphaR) where
+    norm : D.Characters.scale *R K.sum K.indices (λ _ → one) ≡ one
+    norm = trans (cong₂ _*R_ alphaSquare (sumOnes (suc n)))
+      (trans (sym (scalarMul _ (natQ (suc n))))
+        (cong scalar (RP.*-inverseˡ (natQ (suc n)) {{Rat.≢-nonZero D.nNonzero}})))
+
+    pairNormalized : ∀ i j → D.Characters.scale *R pairSum (Fin.toℕ i) (Fin.toℕ j)
+      ≡ K.select i j one
+    pairNormalized i j with FinP._≟_ i j
+    ... | yes refl = trans (cong (D.Characters.scale *R_) (pairSame (Fin.toℕ i)))
+      (trans norm (sym (D.Characters.selectSame i)))
+    ... | no ne = trans (cong (D.Characters.scale *R_)
+      (pairApart (Fin.toℕ i) (Fin.toℕ j) (finBound i) (finBound j)
+        (λ h → ne (FinP.toℕ-injective h))))
+      (trans (D.zeroRight _) (sym (D.Characters.selectApart i j ne)))
+
+    selectSym : ∀ i j → K.select i j one ≡ K.select j i one
+    selectSym i j with FinP._≟_ i j
+    ... | yes refl = refl
+    ... | no ne = trans (D.Characters.selectApart i j ne)
+      (sym (D.Characters.selectApart j i (λ h → ne (sym h))))
+
+    left : ∀ i j → K.product K.inverse K.forward i j ≡ K.select i j one
+    left i j = trans (D.Characters.productScale (A.inversePhase D.authority i)
+      (λ k → A.phase D.authority k j))
+      (trans (cong (D.Characters.scale *R_) (K.sumCong K.indices _ _ (leftRaw i j)))
+        (pairNormalized i j))
+
+    right : ∀ i j → K.product K.forward K.inverse i j ≡ K.select i j one
+    right i j = trans (D.Characters.productScale (A.phase D.authority i)
+      (λ k → A.inversePhase D.authority k j))
+      (trans (cong (D.Characters.scale *R_) (K.sumCong K.indices _ _ (rightRaw i j)))
+        (trans (pairNormalized j i) (selectSym j i)))
+
+    adjoint : ∀ i k → star (K.forward k i) ≡ K.inverse i k
+    adjoint i k = trans (S.starMul E.alphaR (phase (Fin.toℕ k) (Fin.toℕ i)))
+      (cong₂ _*R_ alphaReal
+        (trans (cong star (phaseSym (Fin.toℕ k) (Fin.toℕ i)))
+          (phaseConjugate (Fin.toℕ i) (Fin.toℕ k) (<⇒≤ (FinP.toℕ<n k)))))
+
+    -- Direct original admission: only actual scalar normalization and
+    -- nontriviality remain; no enumeration of any Fourier matrix.
+    admission : ¬ (one ≡ z) → D.Admission
+    admission nz = record { nontrivial = nz ; alphaSquare = alphaSquare
+      ; alphaReal = alphaReal ; left = left ; right = right ; adjoint = adjoint }
 
   record Admission : Set where
     field
