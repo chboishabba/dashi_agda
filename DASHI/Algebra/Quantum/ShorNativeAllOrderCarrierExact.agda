@@ -8,6 +8,8 @@ open import Data.Maybe.Base using (just)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Base as Rat
 import Data.Rational.Properties as RP
+open import Data.Nat.Base using (nonZero)
+import Data.Nat.DivMod as DM
 open import Data.Rational.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:*_; :-_; con; _:=_)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
@@ -157,6 +159,34 @@ module Order (n : Nat) where
       identity x = trans (rawPowerEval (i + j) x)
         (trans (powAdd x i j) (sym (trans (evalMul x (rawPower i) (rawPower j))
           (cong₂ _⊗_ (rawPowerEval i x) (rawPowerEval j x)))))
+
+-- Evaluate the literal folded producer, keeping the original modulus
+-- operation and finite sum order. This is the source polynomial used
+-- by the recovered positive-root Gauss theorem.
+foldedSum : Nat → Nat → ℚ → ℚ
+foldedSum m zero x = 0ℚ
+foldedSum m (suc a) x = foldedSum m a x ⊕
+  pow x (DM._%_ (a * a) (suc m) {{nonZero}})
+
+foldedSumEval : ∀ m a x → eval x (gaussFolded (suc m) a) ≡ foldedSum m a x
+foldedSumEval m zero x = refl
+foldedSumEval m (suc a) x =
+  trans (evalAdd x (gaussFolded (suc m) a)
+    (rawPower (DM._%_ (a * a) (suc m) {{nonZero}})))
+    (cong₂ _⊕_ (foldedSumEval m a x)
+      (rawPowerEval (DM._%_ (a * a) (suc m) {{nonZero}}) x))
+
+foldedInputEval : ∀ n x → eval x (normalizationFoldedInput n) ≡
+  (1ℚ ⊕ negR 1ℚ ⊗ pow x (suc n)) ⊗ foldedSum (fourIndex n) (2 * suc n) x
+foldedInputEval n x = trans (evalMul x
+  (add (1ℚ ∷ []) (neg (rawPower (suc n))))
+  (gaussFolded (fourOrder n) (2 * suc n)))
+  (cong₂ _⊗_
+    (trans (evalAdd x (1ℚ ∷ []) (neg (rawPower (suc n))))
+      (cong₂ _⊕_ (constantEval x 1ℚ)
+        (trans (evalScale x (negR 1ℚ) (rawPower (suc n)))
+          (cong (negR 1ℚ ⊗_) (rawPowerEval (suc n) x)))))
+    (foldedSumEval (fourIndex n) (2 * suc n) x))
 
 -- Order 4N is chosen from the ACTUAL inhabited native family. The
 -- same reduced list contains the folded normalization and the phases.
