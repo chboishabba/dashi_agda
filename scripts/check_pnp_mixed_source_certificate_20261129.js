@@ -1036,6 +1036,55 @@ function projectionCampaign(){
  // Fixed per-arm caps: retain the exact old policies at their old
  // allocation, then offer the complementary view. No claim of
  // equal-total-budget dominance or cap monotonicity for old modes.
+
+ // §46 reverse construction: exact projected forbidden-flat size
+ // can be superpolynomial even for an O(k^2)-gate lifted source.
+ // Standard quadratic Boolean graph (degree-two Veronese features).
+ // This is a representation-specific counting argument, not a general
+ // computational lower bound or an attribution to historical philosophy.
+ function quadraticGraphSource(k){
+  ck(Number.isSafeInteger(k)&&k>=2);
+  let pairs=[];for(let i=1;i<=k;i++)for(let j=i+1;j<=k;j++)pairs.push([i,j]);
+  let h=pairs.length,d=k+h,n=d+2*h,F=[],mismatch=[];
+  for(let a=0;a<h;a++){
+   let [i,j]=pairs[a],z=k+a+1,t=d+a+1,u=d+h+a+1;
+   // t = x_i AND x_j; u = z XOR t.
+   F.push([-t,i],[-t,j],[t,-i,-j]);
+   for(let b=0;b<4;b++){let p=b&1,q=b>>1;F.push([p?-z:z,q?-t:t,(p^q)?u:-u])}
+   mismatch.push(u)
+  }
+  F.push(mismatch);
+  function graph(x){let z=x;for(let a=0;a<h;a++){let [i,j]=pairs[a];if((x&bit(i))&&(x&bit(j)))z|=bit(k+a+1)}return z}
+  function extend(x){let y=x;
+   for(let a=0;a<h;a++){let [i,j]=pairs[a],p=Boolean(x&bit(i))&&Boolean(x&bit(j));if(p)y|=bit(d+a+1);if(p!==Boolean(x&bit(k+a+1)))y|=bit(d+h+a+1)}
+   return y
+  }
+  return {k,d,n,F,pairs,graph,extend}
+ }
+ function quadraticGraphCampaign(){
+  let pairChecks=0,projectionChecks=0,reopens=0,rows=[];
+  for(let k=2;k<=8;k++){
+   let Q=quadraticGraphSource(k),A=seq(1<<k).map(i=>Q.graph(BigInt(i))),D=new Set();
+   for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){
+    let key=String(A[i]^A[j]);ck(!D.has(key),'four distinct graph points cannot form affine plane');D.add(key);pairChecks++;
+   }
+   let row={k,coordinates:Q.d,sourceVariables:Q.n,sourceClauses:Q.F.length,graphPoints:A.length,minimumFlats:A.length/2,pairChecks:D.size};
+   if(k<=4){
+    // Literal functional gate projection, not an externally supplied graph.
+    let B=new Work(100000000),G=factorDAG(Q.n,B);
+    let z=G.project(Q.F.map(c=>G.any(c.map(l=>Math.sign(l)*(Math.abs(l)+1)))),seq(Q.n-Q.d).map(i=>Q.d+i+1));
+    for(let x=0n;x<1n<<BigInt(Q.d);x++){
+     let allowed=x!==Q.graph(x&((1n<<BigInt(k))-1n)),actual=z.factors.every(G.evaluator(x));
+     ck(actual===allowed&&valid(Q.F,Q.extend(x))===allowed,'literal projected graph complement');projectionChecks++;
+     if(allowed){let y=G.reopen(z,x);ck((y&((1n<<BigInt(Q.d))-1n))===x&&valid(Q.F,y),'original auxiliary reopening');reopens++}
+    }
+    row.projectionWork=B.cap-B.left;
+   }
+   rows.push(row)
+  }
+  return {pairChecks,projectionChecks,reopens,rows}
+ }
+
  function completionPortfolio(n,input,cap){
   let B=new Work(cap),share=Math.floor(cap/3),attempts=[];
   for(let [name,fn] of [['core-acquire',coreAcquire],['quotient-joint',quotientJointSolve],['flat-walk',flatCompletionWalk]]){
@@ -1512,7 +1561,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1541,7 +1590,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--flat-campaign")console.log(JSON.stringify(module.exports.flatCampaign()));
+  if(process.argv[2]==="--quadratic-graph")console.log(JSON.stringify(module.exports.quadraticGraphCampaign()));
+  else if(process.argv[2]==="--flat-campaign")console.log(JSON.stringify(module.exports.flatCampaign()));
   else if(process.argv[2]==="--core-campaign")console.log(JSON.stringify(module.exports.coreCampaign()));
   else if(process.argv[2]==="--joint-campaign")console.log(JSON.stringify(module.exports.jointCampaign()));
   else if(process.argv[2]==="--implication-campaign")console.log(JSON.stringify(module.exports.implicationCampaign()));
