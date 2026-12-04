@@ -1,0 +1,174 @@
+"""Original finite Shor table: clean pulse -> uniform -> row swap -> QFT -> event.
+Public small fixtures; not a cryptanalytic benchmark or hardware gate-cost claim.
+Reuses actual rational-list carrier and enclosure admission. Positive normalization
+is checked on that same carrier; no uniform odd-phase theorem is assumed here.
+"""
+from collections import Counter
+from fractions import Fraction as Q
+from math import gcd
+from time import perf_counter
+from check_whole_normalization import Carrier, Refusal, grid
+from check_shor_native_general_cyclotomic import build, scale
+
+class Meter:
+    def __init__(self, cap):
+        self.cap=cap; self.count=Counter(); self.max_bits=0
+    def pay(self, key, n=1):
+        if sum(self.count.values())+n>self.cap: raise Refusal("budget:"+key)
+        self.count[key]+=n
+    def inspect(self, a):
+        self.max_bits=max([self.max_bits]+[max(abs(x.numerator).bit_length(), x.denominator.bit_length()) for x in a])
+        return a
+
+def powmod_count(a,x,n,m):
+    y=1%n; a%=n
+    while x:
+        if x&1: m.pay("modular_product"); y=y*a%n
+        x>>=1
+        if x: m.pay("modular_product"); a=a*a%n
+    return y
+
+def add(C,m,a,b):
+    m.pay("coefficient_add"); return m.inspect(C.plus(a,b))
+
+def mul(C,m,a,b):
+    m.pay("coefficient_multiply"); return m.inspect(C.times(a,b))
+
+def root(C,m,k):
+    m.pay("root_lookup"); return C.root(k)
+
+def direct(C,m,table,sign=1):
+    n=C.n; w=len(table[0]); result=[]
+    for k in range(n):
+        row=[]
+        for j in range(w):
+            v=[]
+            for x in range(n):
+                v=add(C,m,v,mul(C,m,C.alpha,mul(C,m,root(C,m,4*sign*k*x),table[x][j])))
+            row.append(v)
+        result.append(row)
+    return result
+
+def radix(C,m,table,sign=1):
+    # Each recursive combine acts on two actual rows by the unitary
+    # diag(1,omega^k) then H. The permutation is an explicit even/odd
+    # addressing operation, not a claimed constant-time hardware gate.
+    n=C.n; w=len(table[0])
+    if n<2 or n&(n-1): raise Refusal("radix-two scope")
+    # 1/sqrt(2)=(zeta_8+zeta_8^-1)/2 in the original parent.
+    a=scale(add(C,m,root(C,m,C.M//8),root(C,m,-C.M//8)),Q(1,2))
+    m.pay("rational_scale"); m.inspect(a)
+    if C.star(a)!=a or C.times(a,a)!=[Q(1,2)]: raise Refusal("butterfly normalization")
+    def rec(T):
+        r=len(T)
+        if r==1:return T
+        m.pay("row_address",r)
+        E,O=rec(T[::2]),rec(T[1::2]); left=[]; right=[]
+        for k,(e,o) in enumerate(zip(E,O)):
+            phase=root(C,m,4*sign*(n//r)*k)
+            m.pay("two_level_butterfly")
+            l=[]; h=[]
+            for v,u in zip(e,o):
+                q=mul(C,m,phase,u)
+                m.pay("coefficient_negate"); neg=m.inspect(scale(q,-1))
+                l.append(mul(C,m,a,add(C,m,v,q)))
+                h.append(mul(C,m,a,add(C,m,v,neg)))
+            left.append(l);right.append(h)
+        return left+right
+    return rec(table)
+
+def oracle(C,m,table,base,modulus):
+    result=[]
+    for x,row in enumerate(table):
+        target=1+powmod_count(base,x,modulus,m)
+        m.pay("oracle_row_swap"); t=list(row); t[0],t[target]=t[target],t[0]
+        result.append(t)
+    return result
+
+def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
+    # The actual marginal is computed from the same table used by
+    # the primitive execution. Each cell is one finite entropy ticket.
+    if not 0<=bits<=12: raise Refusal("entropy scope")
+    weights=[]
+    for row in table:
+        w=[]
+        for a in row:
+            m.pay("coefficient_star"); b=m.inspect(C.star(a))
+            w=add(C,m,w,mul(C,m,b,a))
+        weights.append(w)
+    total=[]
+    for w in weights:total=add(C,m,total,w)
+    if total!=C.one: raise Refusal("original norm-one")
+    selected=[]
+    for k,w in enumerate(weights):
+        if predicate(k):selected=add(C,m,selected,w)
+    # Exact rational masses need no transcendental enclosure.
+    if all(len(w)<=1 for w in weights):
+        cuts=[Q(0)]
+        for w in weights:cuts.append(cuts[-1]+(w[0] if w else Q(0)))
+        if any(a>b for a,b in zip(cuts,cuts[1:])):raise Refusal("negative rational mass")
+        bounds=(cuts,cuts); level=0
+    else:
+        # Charge each attempted full-table enclosure, not only success.
+        from check_cut60_reference_acceptance import admit
+        for level in levels:
+            m.pay("enclosure_row",len(weights))
+            bounds=admit([C.real_ball(w,level) for w in weights],Q(1,64))
+            if bounds is not None:break
+        else:raise Refusal("precision budget")
+    D=1<<bits
+    m.pay("ticket_candidate_comparison_bound",D*len(weights))
+    outcomes=grid(bounds,D)
+    yes=sum(k is not None and predicate(k) for k in outcomes)
+    no=sum(k is not None and not predicate(k) for k in outcomes)
+    reject=outcomes.count(None)
+    assert yes+no+reject==D
+    # Accepted event cells are disjoint and enclosed in the actual
+    # ideal event. All uncertainty is charged to the refused cells.
+    # Independently check the event bracket when its algebraic value
+    # happens to be rational, even if individual masses are not.
+    if len(selected)<=1:
+        ideal=selected[0] if selected else Q(0)
+        assert Q(yes,D)<=ideal<=Q(yes+reject,D)
+    return weights,selected,tuple(outcomes),(yes,no,reject),level
+
+def execute(n,base,modulus,transform,table,cap=10**7,bits=6):
+    m=Meter(cap); stage="carrier"; start=perf_counter()
+    try:
+        # Shared canonical table acquisition is paid separately by main.
+        C=Carrier(n,table); m.pay("carrier_order",C.M)
+        C.positive((8,32,128,512)); m.pay("positive_level",C.positive_level)
+        stage="prepare"; pulse=[[[] for _ in range(modulus+1)] for _ in range(n)]
+        pulse[0][0]=C.one
+        U=transform(C,m,pulse)
+        assert U==[[C.alpha]+[[] for _ in range(modulus)] for _ in range(n)]
+        stage="oracle"; O=oracle(C,m,U,base,modulus)
+        stage="fourier"; F=transform(C,m,O)
+        stage="measurement"; E=event(C,m,F,lambda k:k%2==0,bits)
+        # Scope: same table and complete finite-ticket law, not recovery
+        # of private factors or an end-to-end hardware complexity claim.
+        return ("COMPLETE", (U,O,F,E), dict(m.count),m.max_bits,perf_counter()-start,None)
+    except Refusal as e:
+        return ("REFUSED",None,dict(m.count),m.max_bits,perf_counter()-start,(stage,str(e)))
+
+def main():
+    start=perf_counter(); table=build(32); acquisition=perf_counter()-start
+    print("shared canonical table build through 32 seconds",acquisition,flush=True)
+    for n,base,modulus in ((2,2,3),(4,2,5),(8,2,5),(8,2,7)):
+        a=execute(n,base,modulus,direct,table)
+        b=execute(n,base,modulus,radix,table)
+        assert a[0]==b[0]=="COMPLETE", (a[-1],b[-1])
+        assert a[1]==b[1]
+        for mode,r in (("literal",a),("radix2",b)):
+            print(n,base,modulus,mode,"counts",r[2],"max_observed_coefficient_bits",r[3],
+                  "seconds",r[4],"event accepted/non-event/refused",r[1][3][3],flush=True)
+        # Direct inverse and normalized butterfly inverse on the same
+        # actual final table, not a separate synthetic fixture.
+        C=Carrier(n,table); C.positive((8,32,128,512))
+        assert radix(C,Meter(10**7),a[1][2],-1)==a[1][1]
+        assert direct(C,Meter(10**7),a[1][2],-1)==a[1][1]
+    r=execute(4,2,5,radix,table,cap=0)
+    assert r[0]=="REFUSED" and r[1] is None
+    print("PASS original preparation/oracle/QFT/marginal/event law; inverse and budget refusal",flush=True)
+
+if __name__=="__main__":main()
