@@ -13,7 +13,7 @@ import Data.Nat.Properties as NP
 open import Data.Nat.Induction using (Acc; acc; <-wellFounded)
 open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Product using (_×_; _,_)
-open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
 open import Data.Nat.Tactic.RingSolver using (solve)
 import Data.Integer as Z
 import Data.Integer.Properties as ZP
@@ -75,10 +75,7 @@ rotate a c eq = cancel (a * a + a * c) _ _
 
 strictBelow : (a b k : Nat) → b ≡ a + suc k → a < b
 strictBelow a b k eq =
-  transport (trans eq (NP.+-suc a k))
-  where
-    transport : b ≡ suc (a + k) → a < b
-    transport refl = s≤s (NP.m≤m+n a k)
+  subst (a <_) (sym (trans eq (NP.+-suc a k))) (s≤s (NP.m≤m+n a k))
 
 naturalZeroAcc : (a b : Nat) → Acc _<_ b →
   a * a + a * b ≡ b * b → (a ≡ zero) × (b ≡ zero)
@@ -87,20 +84,11 @@ naturalZeroAcc zero (suc b) access ()
 naturalZeroAcc (suc a) zero access ()
 naturalZeroAcc (suc a) (suc b) (acc wf) eq with compare (suc a) (suc b)
 ... | aboveOrEqual k e = ⊥-elim (aboveImpossible b k
-  (replaceAbove e eq))
-  where
-    replaceAbove : ∀ {v : Nat} → suc a ≡ v →
-      suc a * suc a + suc a * suc b ≡ suc b * suc b →
-      v * v + v * suc b ≡ suc b * suc b
-    replaceAbove refl q = q
+  (subst (λ v → v * v + v * suc b ≡ suc b * suc b) e eq))
 ... | below k e with naturalZeroAcc (suc k) (suc a)
   (wf (strictBelow (suc a) (suc b) k e))
-  (rotate (suc a) (suc k) (replaceBelow e eq))
-  where
-    replaceBelow : ∀ {v : Nat} → suc b ≡ v →
-      suc a * suc a + suc a * suc b ≡ suc b * suc b →
-      suc a * suc a + suc a * v ≡ v * v
-    replaceBelow refl q = q
+  (rotate (suc a) (suc k)
+    (subst (λ v → suc a * suc a + suc a * v ≡ v * v) e eq))
 ...   | () , _
 
 naturalZero : (a b : Nat) →
@@ -139,12 +127,12 @@ negBoth a b = I.solve 2 (λ a b →
     ((⊝ b) ⊗ (⊝ b)),
    ((a ⊗ a) ⊕ (a ⊗ b)) ⊝ (b ⊗ b))) refl a b
 
-turnLeft : (a b : Z.ℤ) → norm (Z.- b) a ≡ Z.- norm a b
+turnLeft : (a b : Z.ℤ) → norm (Z.- b) a ≡ Z.- (norm a b)
 turnLeft a b = I.solve 2 (λ a b →
   ((((⊝ b) ⊗ (⊝ b)) ⊕ ((⊝ b) ⊗ a)) ⊝ (a ⊗ a),
     ⊝ (((a ⊗ a) ⊕ (a ⊗ b)) ⊝ (b ⊗ b)))) refl a b
 
-turnRight : (a b : Z.ℤ) → norm b (Z.- a) ≡ Z.- norm a b
+turnRight : (a b : Z.ℤ) → norm b (Z.- a) ≡ Z.- (norm a b)
 turnRight a b = I.solve 2 (λ a b →
   (((b ⊗ b) ⊕ (b ⊗ (⊝ a))) ⊝ ((⊝ a) ⊗ (⊝ a)),
     ⊝ (((a ⊗ a) ⊕ (a ⊗ b)) ⊝ (b ⊗ b)))) refl a b

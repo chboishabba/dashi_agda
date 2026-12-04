@@ -331,3 +331,5 @@ NVSevenLevelTaggedKrausPartitionExact retains the chronological path labels (sto
 
 ## B golden coefficient norm, constructive descent
 GoldenIntegerNormDescentExact uses original Z[phi] pair multiplication and conjugation. For naturals a,b with a²+ab=b², either both zero or b>a; b=a+c implies c²+ca=a² and a<b. Constructive accessibility descent on the second coordinate eliminates all positive solutions, no finite search or irrationality premise. Signed cases reduce by simultaneous negation and signed quarter turns, and source terms give p*conjugate(p)=(a²+ab-b²,0) and integer norm-zero iff the pair is zero. This removes the arithmetic part of Bishop faithfulness; actual eval zero/one, integer-star injectivity, faithful embedding, sign transport and bounded-window theorem remain analytical source welds. No kernel run; integer solver syntax, sign normalization and descent termination require native acceptance.
+
+Golden norm descent source audit: replace local dependent pattern transports with explicit subst in strictBelow and the two comparison branches; no new theorem premise or kernel execution.
