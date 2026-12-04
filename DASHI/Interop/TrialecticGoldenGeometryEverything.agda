@@ -79,3 +79,6 @@ import DASHI.Reasoning.TrialecticDashifineObservedTrajectoryExact
 
 import DASHI.Foundations.GoldenPhononPhasonBondGeometryExact
 import DASHI.Physics.QuantumSensors.GoldenCoupledConstitutiveRelaxationExact
+
+import DASHI.Foundations.GoldenPhasonProjectionAndSpringCancellationExact
+import DASHI.Physics.QuantumSensors.NVConstitutiveCovarianceReadoutExact
