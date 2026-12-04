@@ -290,6 +290,85 @@ theorem evaluate_bounded (d : ℤ) (hd : 0 ≤ d) (t : Tree)
   | join l r il ir =>
     exact bounded_merge d _ _ _ _ hd (il h.1) (ir h.2)
 
+-- Instantiate the resource envelope on every actual Machin ratio
+-- leaf, for any positive argument q, not just the two fixed examples.
+def ratioBudget (q n : ℕ) : ℤ := (2*(n:ℤ)+1)*(q:ℤ)^2
+
+theorem ratio_leaf_bound (q n k : ℕ) (hq : 0 < q) (hk : k < n) :
+    0 < (termRatio q k).2 ∧
+    (termRatio q k).2 ≤ ratioBudget q n ∧
+    |(termRatio q k).1| ≤ (termRatio q k).2 := by
+  have hq' : (1:ℤ) ≤ q := by exact_mod_cast hq
+  have hq2 : (q:ℤ) ≤ (q:ℤ)^2 := by nlinarith
+  have hn : (0:ℤ) ≤ n := by positivity
+  cases k with
+  | zero =>
+    simp only [termRatio,abs_one]
+    refine ⟨by positivity,?_,hq'⟩
+    unfold ratioBudget
+    nlinarith [mul_nonneg (show 0 ≤ 2*(n:ℤ) by positivity)
+      (sq_nonneg (q:ℤ))]
+  | succ k =>
+    have hk' : (k:ℤ)+1 ≤ n := by exact_mod_cast (show k+1 ≤ n by omega)
+    simp only [termRatio,abs_neg]
+    rw [abs_of_nonneg (by positivity : 0 ≤ 2*(k:ℤ)+1)]
+    refine ⟨by positivity,?_,?_⟩
+    · unfold ratioBudget
+      exact mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _)
+    · have hmul := mul_le_mul_of_nonneg_left
+        (show (1:ℤ) ≤ (q:ℤ)^2 by nlinarith) (show 0 ≤ 2*(k:ℤ)+3 by positivity)
+      linarith
+
+theorem serialTree_bounded (d : ℤ) (xs : List (ℤ × ℤ))
+    (h : ∀ x ∈ xs, 0 < x.2 ∧ x.2 ≤ d ∧ |x.1| ≤ x.2) :
+    BoundedLeaves d (serialTree xs) := by
+  induction xs with
+  | nil => trivial
+  | cons x xs ih =>
+    exact ⟨h x (by simp),ih (fun y hy => h y (by simp [hy]))⟩
+
+theorem balancedTree_bounded (d : ℤ) (f : ℕ) (xs : List (ℤ × ℤ))
+    (h : ∀ x ∈ xs, 0 < x.2 ∧ x.2 ≤ d ∧ |x.1| ≤ x.2) :
+    BoundedLeaves d (balancedTree f xs) := by
+  induction f generalizing xs with
+  | zero => exact serialTree_bounded d xs h
+  | succ f ih =>
+    cases xs with
+    | nil => trivial
+    | cons x xs =>
+      cases xs with
+      | nil => exact h x (by simp)
+      | cons y xs =>
+        let all := x::y::xs
+        change BoundedLeaves d (balancedTree f (all.take (all.length/2))) ∧
+          BoundedLeaves d (balancedTree f (all.drop (all.length/2)))
+        exact ⟨ih _ (fun z hz => h z (List.mem_of_mem_take hz)),
+          ih _ (fun z hz => h z (List.mem_of_mem_drop hz))⟩
+
+theorem ratios_length (t : Tree) : (ratios t).length = leafCount t := by
+  induction t with
+  | nil => rfl
+  | term => rfl
+  | join l r il ir => simp [ratios,leafCount,il,ir]
+
+theorem machinTree_count (q n : ℕ) : leafCount (machinTree q n) = n := by
+  rw [← ratios_length]
+  unfold machinTree
+  rw [balancedTree_ratios]
+  simp
+
+theorem machinTree_resource (q n : ℕ) (hq : 0 < q) :
+    Bounded (ratioBudget q n) n (evaluate (machinTree q n)) := by
+  have h : BoundedLeaves (ratioBudget q n) (machinTree q n) := by
+    unfold machinTree
+    apply balancedTree_bounded
+    intro x hx
+    obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hx
+    exact ratio_leaf_bound q n k hq (List.mem_range.mp hk)
+  have hb := evaluate_bounded (ratioBudget q n) (by unfold ratioBudget; positivity) _ h
+  simpa only [machinTree_count] using hb
+
+#print axioms machinTree_resource
 #print axioms evaluate_bounded
 #print axioms splitAtan_exact
 #print axioms evaluate_series
