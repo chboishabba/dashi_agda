@@ -170,3 +170,65 @@ photon : (p : NV.AxialNV) (t : H.Transverse) (τ : ℚ) →
   Reciprocal p t τ → State → O.OpticalDetector → ℚ
 photon p t τ r x det =
   O.expectedCount det (O.canonicalPopulation (modulusSquared (neutral (step p t τ r x))))
+
+
+-- Exact scalar normalization commutes with the entire source matrix.
+divideState : Cℚ → ℚ → State → State
+divideState det r m = build (λ i → divideDet det r (at m i))
+
+beforeDivide : (p : NV.AxialNV) (t : H.Transverse) (τ : ℚ)
+  (det : Cℚ) (r : ℚ) (m : State) (i : QutritBasis) →
+  at (before p t τ (divideState det r m)) i ≡
+  divideDet det r (at (before p t τ m) i)
+beforeDivide (NV.axial-nv d g b) (H.transverse u v e f) τ
+  (complex s vdet) r (state (complex a c) (complex j k) (complex l n)) ket0 =
+  cong₂ complex
+    (solve (d ∷ g ∷ b ∷ u ∷ v ∷ e ∷ f ∷ τ ∷ s ∷ vdet ∷ r ∷ a ∷ c ∷ j ∷ k ∷ l ∷ n ∷ []))
+    (solve (d ∷ g ∷ b ∷ u ∷ v ∷ e ∷ f ∷ τ ∷ s ∷ vdet ∷ r ∷ a ∷ c ∷ j ∷ k ∷ l ∷ n ∷ []))
+beforeDivide (NV.axial-nv d g b) (H.transverse u v e f) τ
+  (complex s vdet) r (state (complex a c) (complex j k) (complex l n)) ket1 =
+  cong₂ complex
+    (solve (d ∷ g ∷ b ∷ u ∷ v ∷ e ∷ f ∷ τ ∷ s ∷ vdet ∷ r ∷ a ∷ c ∷ j ∷ k ∷ l ∷ n ∷ []))
+    (solve (d ∷ g ∷ b ∷ u ∷ v ∷ e ∷ f ∷ τ ∷ s ∷ vdet ∷ r ∷ a ∷ c ∷ j ∷ k ∷ l ∷ n ∷ []))
+beforeDivide (NV.axial-nv d g b) (H.transverse u v e f) τ
+  (complex s vdet) r (state (complex a c) (complex j k) (complex l n)) ket2 =
+  cong₂ complex
+    (solve (d ∷ g ∷ b ∷ u ∷ v ∷ e ∷ f ∷ τ ∷ s ∷ vdet ∷ r ∷ a ∷ c ∷ j ∷ k ∷ l ∷ n ∷ []))
+    (solve (d ∷ g ∷ b ∷ u ∷ v ∷ e ∷ f ∷ τ ∷ s ∷ vdet ∷ r ∷ a ∷ c ∷ j ∷ k ∷ l ∷ n ∷ []))
+
+divideMul : (det : Cℚ) (r : ℚ) (z : Cℚ) →
+  r * modulusSquared det ≡ 1ℚ → divideDet det r (mul det z) ≡ z
+divideMul det@(complex a b) r z@(complex c d) h =
+  trans expand (trans (cong (λ q → scale q z) h)
+      (cong₂ complex (solve (c ∷ [])) (solve (d ∷ []))))
+  where
+  expand : divideDet det r (mul det z) ≡ scale (r * modulusSquared det) z
+  expand = cong₂ complex
+    (solve (a ∷ b ∷ c ∷ d ∷ r ∷ []))
+    (solve (a ∷ b ∷ c ∷ d ∷ r ∷ []))
+
+beforeMidpointAt : (p : NV.AxialNV) (t : H.Transverse) (τ : ℚ)
+  (r : Reciprocal p t τ) (x : State) (i : QutritBasis) →
+  at (before p t τ (midpoint p t τ r x)) i ≡ at x i
+beforeMidpointAt p t τ r x i =
+  trans (beforeDivide p t τ (denominator p t τ) (inv r) (midNumerator p t τ x) i)
+    (trans (cong (divideDet (denominator p t τ) (inv r)) (midNumeratorLaw p t τ x i))
+      (divideMul (denominator p t τ) (inv r) (at x i) (invLaw r)))
+
+stateEqual : (x y : State) → at x ket0 ≡ at y ket0 →
+  at x ket1 ≡ at y ket1 → at x ket2 ≡ at y ket2 → x ≡ y
+stateEqual (state a b c) (state .a .b .c) refl refl refl = refl
+
+beforeMidpoint : (p : NV.AxialNV) (t : H.Transverse) (τ : ℚ)
+  (r : Reciprocal p t τ) (x : State) → before p t τ (midpoint p t τ r x) ≡ x
+beforeMidpoint p t τ r x =
+  stateEqual (before p t τ (midpoint p t τ r x)) x
+    (beforeMidpointAt p t τ r x ket0)
+    (beforeMidpointAt p t τ r x ket1)
+    (beforeMidpointAt p t τ r x ket2)
+
+stepPreservesNorm : (p : NV.AxialNV) (t : H.Transverse) (τ : ℚ)
+  (r : Reciprocal p t τ) (x : State) → norm (step p t τ r x) ≡ norm x
+stepPreservesNorm p t τ r x =
+  trans (sym (normPreserved p t τ (midpoint p t τ r x)))
+    (cong norm (beforeMidpoint p t τ r x))

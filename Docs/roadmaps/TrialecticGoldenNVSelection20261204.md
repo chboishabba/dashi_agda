@@ -199,3 +199,5 @@ Priority remains same-source synthesis/physical transport, not closing the ledge
 - No kernel runs or CI. Source implementation only.
 
 - T09: NVCayleyFullHamiltonianStepExact uses the actual full complex NV spin-one Hamiltonian on arbitrary state vectors. Native midpoint norm identity, reverse endpoint identity, cyclic adjugate producer and three component equations A adj(A)x=det(A)x; explicit rational reciprocal and optical population consumer. This replaces the short-step Euler ray with an exactly norm-preserving Cayley midpoint discretization. Native denominator nonvanishing, normalized midpoint equation/step norm transport, convergence to the full exponential, physical pulse calibration and material action still separate. No kernel run.
+
+- T09 continuation: the actual determinant-normalized midpoint now satisfies the before equation and the actual computed step inherits exact norm preservation, conditional on the determinant reciprocal. No external midpoint assumption. Denominator inhabitation and continuous exponential limit remain native obligations.
