@@ -15,7 +15,7 @@ import Data.Rational.Base as Rat
 open import Data.Nat.Base using (nonZero)
 import Data.Nat.DivMod as DM
 import Data.Nat.Solver as NatSolver
-open NatSolver.+-*-Solver renaming (solve to natSolve; _:+_ to _:+N_; _:*_ to _:*N_; con to conN; _:=_ to _:=N_)
+open NatSolver.+-*-Solver using () renaming (solve to natSolve; _:+_ to _:+N_; _:*_ to _:*N_; con to conN; _:=_ to _:=N_)
 import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as A
 open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (differenceAdd; predLe; natQ)
 import DASHI.Foundations.Base369Nat as B369
@@ -36,6 +36,7 @@ open import DASHI.Algebra.Quantum.ShorNativeAllOrderCarrierExact using (rawPower
 open import DASHI.Algebra.Quantum.ShorNativeProperProductExact using (binomialEval; DividesP; headDivides)
 open import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact using (BuiltThrough; builtZero; builtNext)
 open import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact using (factorList; factorListEval)
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialDegreeExact using (trimNonzero)
 
 module AtDimension (n : Nat) where
   module D = Dimension n
@@ -838,6 +839,65 @@ module AtDimension (n : Nat) where
     admission nz = record { nontrivial = nz ; alphaSquare = alphaSquare
       ; alphaReal = alphaReal ; left = left ; right = right ; adjoint = adjoint }
 
+  -- Literal unreduced reciprocal substitution, for the faithful
+  -- mathematical receipt interpreter. This is NOT a new carrier.
+  reciprocalRaw : Poly → Poly
+  reciprocalRaw [] = []
+  reciprocalRaw (a ∷ as) =
+    add (shift (a ∷ []) (fourIndex n * length as)) (reciprocalRaw as)
+
+  reciprocalTerm : ∀ a k → C.reduce (shift (a ∷ []) k) ≡ scalar a *R P.rootPowerR k
+  reciprocalTerm a k = trans (reducedEval (shift (a ∷ []) k) (mul (a ∷ []) (rawPower k))
+    (λ x → trans (evalShift x (a ∷ []) k)
+      (trans (cong (eval x (a ∷ []) ⊗_) (sym (rawPowerEval k x)))
+        (sym (evalMul x (a ∷ []) (rawPower k))))))
+    (trans (reduceMul (a ∷ []) (rawPower k))
+      (cong (scalar a *R_) (reducedPower k)))
+
+  reciprocalRawExact : ∀ as → C.reduce (reciprocalRaw as) ≡ starList as
+  reciprocalRawExact [] = refl
+  reciprocalRawExact (a ∷ as) =
+    trans (reduceAdd (shift (a ∷ []) (fourIndex n * length as)) (reciprocalRaw as))
+      (cong₂ _+R_
+        (trans (reciprocalTerm a (fourIndex n * length as))
+          (cong (scalar a *R_)
+            (trans (cong P.rootPowerR (*-comm (fourIndex n) (length as)))
+              (sym (D.powerStride (fourIndex n) (length as))))))
+        (reciprocalRawExact as))
+
+  starReceipt : ∀ a → Σ Poly (λ q → ∀ x →
+    eval x (reciprocalRaw (C.coefficients a)) ≡
+      eval x (C.coefficients (star a)) ⊕ eval x C.p ⊗ eval x q)
+  starReceipt a with Q.reduction (reciprocalRaw (C.coefficients a))
+  ... | q , h = q , λ x → trans (h x)
+    (cong (_⊕ eval x C.p ⊗ eval x q)
+      (cong (eval x) (cong C.coefficients (reciprocalRawExact (C.coefficients a)))))
+
+  squareReceipt : ∀ a → Σ Poly (λ q → ∀ x →
+    eval x (C.coefficients a) ⊗ eval x (C.coefficients a) ≡
+      eval x (C.coefficients (a *R a)) ⊕ eval x C.p ⊗ eval x q)
+  squareReceipt a with Q.reduction (mul (C.coefficients a) (C.coefficients a))
+  ... | q , h = q , λ x → trans (sym (evalMul x (C.coefficients a) (C.coefficients a))) (h x)
+
+  nontrivialFromDegree : 0 < length D.O.ps → ¬ (one ≡ z)
+  nontrivialFromDegree positive eq = impossible
+    (trans (sym oneLiteral) (trans (cong C.coefficients eq) zeroLiteral))
+    where
+      oneSmall : C.Reduced
+      oneSmall = C.reduced (1ℚ ∷ []) (trimNonzero 1ℚ [] RP.1≢0) (s≤s positive)
+
+      oneLiteral : C.coefficients one ≡ 1ℚ ∷ []
+      oneLiteral = C.reduceFixed oneSmall
+
+      zeroSmall : C.Reduced
+      zeroSmall = C.reduced [] refl (s≤s z≤n)
+
+      zeroLiteral : C.coefficients z ≡ []
+      zeroLiteral = C.reduceFixed zeroSmall
+
+      impossible : 1ℚ ∷ [] ≡ [] → ⊥
+      impossible ()
+
   record Admission : Set where
     field
       matrix : D.Admission
@@ -858,13 +918,27 @@ module AtDimension (n : Nat) where
   -- The original production admission now checks only the scalar
   -- conditions; the all-index matrix and conjugation proofs are derived.
   -- This is still algebraic admission, not positive physical admission.
-  admit : Maybe Admission
-  admit with D.decReduced one z
+  admitByScalars : Maybe Admission
+  admitByScalars with D.decReduced one z
   ... | yes _ = nothing
   ... | no nz with D.decReduced (C.mulR E.alphaR E.alphaR) D.beta |
     D.decReduced (star E.alphaR) E.alphaR
   ...   | yes sq | yes real = just (fromScalar nz sq real)
   ...   | _ | _ = nothing
+
+  -- The magnitude theorem pays alphaSquare. Keep the older independent
+  -- scalar and matrix routes for acceptance; reality and nontriviality
+  -- are still checked, and physical positivity is a separate receiver.
+  admit : Maybe Admission
+  admit with D.decReduced one z
+  ... | yes _ = nothing
+  ... | no nz with D.decReduced (star E.alphaR) E.alphaR
+  ...   | yes real = just (fromScalar nz (FoldedMagnitude.alphaSquareOfReal real) real)
+  ...   | no _ = nothing
+
+  fromDegreeAndReal : 0 < length D.O.ps → star E.alphaR ≡ E.alphaR → Admission
+  fromDegreeAndReal degree real =
+    fromScalar (nontrivialFromDegree degree) (FoldedMagnitude.alphaSquareOfReal real) real
 
   module Accepted (h : Admission) where
     module S = Descend (Admission.modulusZero h)
