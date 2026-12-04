@@ -15,7 +15,6 @@ class Budget:
         self.left-=n;self.paid[tag]=self.paid.get(tag,0)+n
 
 
-
 def execute(m,terms,program,B,max_active=2,cap=256,optimized=True,closure="capacity"):
     """Finite supplied source program. Refusal never becomes a zero state."""
     if closure not in ("capacity","eager"):raise ValueError("closure policy")
