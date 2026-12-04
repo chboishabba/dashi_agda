@@ -11,6 +11,16 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w76_carrier_source.py",
+    "check_engineered_gravity_w77_excitation.py",
+    "check_engineered_gravity_w78_experimental_constraints.py",
+    "check_engineered_gravity_w79_experimental_geometry.py",
+    "check_engineered_gravity_w80_bilayer.py",
+    "check_engineered_gravity_w81_parity.py",
+    "check_engineered_gravity_w82_whole_physical.py",
+    "check_engineered_gravity_w83_source_selection.py",
+    "check_engineered_gravity_w84_active_exterior.py",
+    "check_engineered_gravity_w85_terminal_welds.py",
     "check_engineered_gravity_proof_dag.py",
     "check_engineered_gravity_boundary_packet_w2.py",
     "check_engineered_gravity_reciprocal_controller_ward.py",
@@ -171,6 +181,14 @@ CORE=(
     "check_tov_polar_ritz_search.py",
     "check_tov_polar_localization_sweep.py",
 )
+RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w80_bilayer.py",
+    "check_engineered_gravity_w81_parity.py",
+    "check_engineered_gravity_w82_whole_physical.py",
+    "check_engineered_gravity_w83_source_selection.py",
+    "check_engineered_gravity_w84_active_exterior.py",
+    "check_engineered_gravity_w85_terminal_welds.py",
+))
 DONORS=(
     "check_kk_radion_reduced_action.py",
     "check_kk_radion_spherical_match.py",
@@ -222,19 +240,28 @@ def main():
     for name in names:
         path=root/name; digest=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
         log=work/(name+".log")
+        receipt=work/(name+".receipt.json") if name in RECEIPT_CHECKS else None
         prev=records.get(name,{})
-        if args.resume and digest and prev.get("sha256")==digest and prev.get("status")=="PASS" and log.is_file() and hashlib.sha256(log.read_bytes()).hexdigest()==prev.get("log_sha256"):
+        receipt_ok=receipt is None or (receipt.is_file() and hashlib.sha256(receipt.read_bytes()).hexdigest()==prev.get("receipt_sha256"))
+        if args.resume and receipt_ok and digest and prev.get("sha256")==digest and prev.get("status")=="PASS" and log.is_file() and hashlib.sha256(log.read_bytes()).hexdigest()==prev.get("log_sha256"):
             print(name,"RESUMED PASS",flush=True);continue
         rec={"sha256":digest,"status":"BLOCKED" if digest is None else "RUNNING"}
         records[name]=rec;save()
         if digest is not None:
+            command=[sys.executable,str(path)]
+            if receipt is not None:
+                receipt.unlink(missing_ok=True)
+                command.extend(["--receipt",str(receipt)])
             with log.open("w") as out:
                 try:
-                    result=subprocess.run([sys.executable,str(path)],cwd=root,stdout=out,stderr=subprocess.STDOUT,timeout=args.timeout,env={**os.environ,"OPENBLAS_NUM_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
+                    result=subprocess.run(command,cwd=root,stdout=out,stderr=subprocess.STDOUT,timeout=args.timeout,env={**os.environ,"OPENBLAS_NUM_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
                     rec.update(status="PASS" if result.returncode==0 else "FAIL",exit_code=result.returncode)
                 except subprocess.TimeoutExpired: rec.update(status="TIMEOUT")
                 except OSError as exc: rec.update(status="BLOCKED",reason=str(exc))
             rec["log_sha256"]=hashlib.sha256(log.read_bytes()).hexdigest()
+            if receipt is not None and rec["status"]=="PASS":
+                if not receipt.is_file():rec.update(status="FAIL",reason="missing required receipt")
+                else:rec["receipt_sha256"]=hashlib.sha256(receipt.read_bytes()).hexdigest()
         save();print(name,rec["status"],flush=True)
         if rec["status"]!="PASS":failures.append(name)
     if failures: raise SystemExit("FAIL: "+", ".join(failures))
