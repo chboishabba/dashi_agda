@@ -12,6 +12,10 @@ open import Relation.Nullary using (yes; no)
 import Data.Fin.Base as Fin
 import Data.Fin.Properties as FinP
 import Data.Rational.Base as Rat
+open import Data.Nat.Base using (nonZero)
+import Data.Nat.DivMod as DM
+import Data.Nat.Solver as NatSolver
+open NatSolver.+-*-Solver renaming (solve to natSolve; _:+_ to _:+N_; _:*_ to _:*N_; con to conN; _:=_ to _:=N_)
 import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as A
 open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (differenceAdd; predLe; natQ)
 import DASHI.Foundations.Base369Nat as B369
@@ -438,6 +442,167 @@ module AtDimension (n : Nat) where
   sumOnes (suc k) = trans (D.Characters.front k (λ _ → one))
     (trans (cong (one +R_) (sumOnes k))
       (trans (D.addComm one (scalar (natQ k))) (sym (scalarAdd (natQ k) 1ℚ))))
+
+  -- The folded Gauss magnitude is a finite cyclic autocorrelation
+  -- theorem on the actual carrier, independent of its analytic sign.
+  module FoldedMagnitude where
+    L : Nat
+    L = 2 * suc n
+
+    M₀ : Nat
+    M₀ = D.fullOrder
+
+    halfIndex : Nat
+    halfIndex = n + 1 * suc n
+
+    twice : 2 * L ≡ M₀
+    twice = trans (sym (*-assoc 2 2 (suc n))) (sym D.fullOrderExact)
+
+    rootPeriod : ∀ a b → P.rootPowerR (a + b * M₀) ≡ P.rootPowerR a
+    rootPeriod a b = trans (D.ext (D.O.rootPowerAdd a (b * M₀)))
+      (trans (cong (P.rootPowerR a *R_) (D.rootMultiple b)) (D.mulRight _))
+
+    rootModulo : ∀ a → P.rootPowerR a ≡ P.rootPowerR (DM._%_ a M₀ {{nonZero}})
+    rootModulo a = trans (cong P.rootPowerR (DM.m≡m%n+[m/n]*n a M₀))
+      (rootPeriod (DM._%_ a M₀ {{nonZero}}) (DM._/_ a M₀ {{nonZero}}))
+
+    prefix : Nat → (Nat → C.Reduced) → C.Reduced
+    prefix = D.Characters.prefix
+
+    prefixCong : ∀ m f g → (∀ k → f k ≡ g k) → prefix m f ≡ prefix m g
+    prefixCong m f g eq = K.sumCong (allFin m) _ _ (λ k → eq (Fin.toℕ k))
+
+    shiftPrefix : ∀ f → (∀ a → f (a + L) ≡ f a) →
+      ∀ b → prefix L (λ a → f (a + b)) ≡ prefix L f
+    shiftPrefix f period zero = prefixCong L _ _ (λ a → cong f (+-identityʳ a))
+    shiftPrefix f period (suc b) =
+      trans (prefixCong L _ _ (λ a → cong f (+-suc a b)))
+        (trans (D.Characters.slide L (λ a → f (a + b))
+          (trans (cong f (+-comm L b)) (period b)))
+          (shiftPrefix f period b))
+
+    square : Nat → C.Reduced
+    square a = P.rootPowerR (a * a)
+
+    squarePeriod : ∀ a → square (a + L) ≡ square a
+    squarePeriod a = trans (cong P.rootPowerR exponent) (rootPeriod (a * a) (a + suc n))
+      where
+        exponent : (a + L) * (a + L) ≡ a * a + (a + suc n) * M₀
+        exponent = trans
+          (natSolve 2 (λ a b → (a :+N conN 2 :*N b) :*N (a :+N conN 2 :*N b) :=N
+            a :*N a :+N (a :+N b) :*N (conN 4 :*N b)) refl a (suc n))
+          (cong (λ m → a * a + (a + suc n) * m) (sym D.fullOrderExact))
+
+    squareUnit : ∀ a → star (square a) *R square a ≡ one
+    squareUnit a = trans (cong (_*R square a) (starRootPower (a * a)))
+      (reciprocalPower (a * a))
+
+    -- No modular permutation table: translating a periodic prefix by
+    -- b is exactly the original slide law. Then cancel the b-square.
+    shiftedTerm : ∀ a b → star (square b) *R square (a + b) ≡
+      square a *R P.rootPowerR (b * (2 * a))
+    shiftedTerm a b = trans (cong (star (square b) *R_)
+      (trans (cong P.rootPowerR exponent)
+        (trans (D.ext (D.O.rootPowerAdd (b * b) (a * a + b * (2 * a))))
+          (cong (square b *R_) (D.ext (D.O.rootPowerAdd (a * a) (b * (2 * a))))))))
+      (trans (sym (D.mulAssoc (star (square b)) (square b)
+        (square a *R P.rootPowerR (b * (2 * a)))))
+        (trans (cong (_*R (square a *R P.rootPowerR (b * (2 * a)))) (squareUnit b))
+          (D.mulLeft _)))
+      where
+        exponent : (a + b) * (a + b) ≡ b * b + (a * a + b * (2 * a))
+        exponent = natSolve 2 (λ a b → (a :+N b) :*N (a :+N b) :=N
+          b :*N b :+N (a :*N a :+N b :*N (conN 2 :*N a))) refl a b
+
+    stride : Nat → Nat
+    stride d = suc (1 + 2 * d)
+
+    strideExact : ∀ d → stride d ≡ 2 * suc d
+    strideExact d = sym (*-suc 2 d)
+
+    strideBound : ∀ d → suc d < L → stride d ≤ fourIndex n
+    strideBound d lt = predLe (≤-trans (s≤s (n≤1+n (stride d))) twiceBound)
+      where
+        shape : 2 * suc (suc d) ≡ suc (suc (stride d))
+        shape = trans (*-suc 2 (suc d)) (cong (2 +_) (sym (strideExact d)))
+
+        twiceBound : suc (suc (stride d)) ≤ M₀
+        twiceBound = subst (_≤ M₀) shape
+          (subst (2 * suc (suc d) ≤_) twice (*-monoʳ-≤ 2 lt))
+
+    strideCloses : ∀ d → D.Characters.power (P.rootPowerR (stride d)) L ≡ one
+    strideCloses d = trans (D.powerStride (stride d) L)
+      (trans (cong P.rootPowerR exponent) (D.rootMultiple (suc d)))
+      where
+        exponent : L * stride d ≡ suc d * M₀
+        exponent = trans (cong (L *_) (strideExact d))
+          (trans (natSolve 2 (λ a b → a :*N (conN 2 :*N b) :=N
+            b :*N (conN 2 :*N a)) refl L (suc d))
+            (cong (suc d *_) twice))
+
+    nonzeroStride : ∀ d → suc d < L →
+      prefix L (λ b → P.rootPowerR (b * (2 * suc d))) ≡ z
+    nonzeroStride d lt with D.O.differenceInverse (1 + 2 * d) (strideBound d lt)
+    ... | w , h = trans (prefixCong L _ _ (λ b →
+      trans (cong P.rootPowerR (cong (b *_) (sym (strideExact d))))
+        (sym (D.powerStride (stride d) b))))
+      (D.Characters.cycleZero L (P.rootPowerR (stride d)) w (strideCloses d) (D.ext h))
+
+    inner : Nat → C.Reduced
+    inner a = square a *R prefix L (λ b → P.rootPowerR (b * (2 * a)))
+
+    innerZero : ∀ d → suc d < L → inner (suc d) ≡ z
+    innerZero d lt = trans (cong (square (suc d) *R_) (nonzeroStride d lt)) (D.zeroRight _)
+
+    innerOrigin : inner zero ≡ scalar (natQ L)
+    innerOrigin = trans (D.mulLeft _)
+      (trans (prefixCong L _ _ (λ b → cong P.rootPowerR (*-zeroʳ b))) (sumOnes L))
+
+    collapse : prefix L inner ≡ scalar (natQ L)
+    collapse = trans (D.Characters.front halfIndex inner)
+      (trans (cong₂ _+R_ innerOrigin tailZero) (D.addRight _))
+      where
+        tailZero : prefix halfIndex (λ a → inner (suc a)) ≡ z
+        tailZero = trans (K.sumCong (allFin halfIndex) _ _
+          (λ k → innerZero (Fin.toℕ k) (s≤s (FinP.toℕ<n k))))
+          (B.sumAllZero (M.ops D.authority) D.laws (allFin halfIndex))
+
+    H : C.Reduced
+    H = prefix L square
+
+    -- |H|^2 = 2N. This uses only the uniform primitive difference
+    -- witnesses, square periodicity, Fubini and cyclic cancellation.
+    halfMagnitude : star H *R H ≡ scalar (natQ L)
+    halfMagnitude = trans (cong (_*R H) (starSum (allFin L) (λ k → square (Fin.toℕ k))))
+      (trans (B.sumAllDoubleProduct (M.ops D.authority) D.laws (allFin L) (allFin L)
+        (λ b → star (square (Fin.toℕ b))) (λ a → square (Fin.toℕ a)))
+        (trans (K.sumCong (allFin L) _ _ translate)
+          (trans (B.sumAllSwap (M.ops D.authority) D.laws (allFin L) (allFin L)
+            (λ b a → square (Fin.toℕ a) *R P.rootPowerR (Fin.toℕ b * (2 * Fin.toℕ a))))
+            (trans (K.sumCong (allFin L) _ _ (λ a →
+              B.sumAllScaleLeft (M.ops D.authority) D.laws (square (Fin.toℕ a))
+                (allFin L) (λ b → P.rootPowerR (Fin.toℕ b * (2 * Fin.toℕ a))))) collapse))))
+      where
+        translate : ∀ b → prefix L (λ a → star (square (Fin.toℕ b)) *R square a) ≡
+          prefix L (λ a → square a *R P.rootPowerR (Fin.toℕ b * (2 * a)))
+        translate b = trans (sym (shiftPrefix
+          (λ a → star (square (Fin.toℕ b)) *R square a)
+          (λ a → cong (star (square (Fin.toℕ b)) *R_) (squarePeriod a)) (Fin.toℕ b)))
+          (prefixCong L _ _ (λ a → shiftedTerm a (Fin.toℕ b)))
+
+    -- The literal original Gauss polynomial uses a modular square
+    -- exponent. Root periodicity identifies it with the very same H.
+    foldedReduce : ∀ a → C.reduce (gaussFolded M₀ a) ≡ prefix a square
+    foldedReduce zero = refl
+    foldedReduce (suc a) = trans (reduceAdd (gaussFolded M₀ a)
+      (rawPower (DM._%_ (a * a) M₀ {{nonZero}})))
+      (trans (cong₂ _+R_ (foldedReduce a)
+        (trans (reducedPower (DM._%_ (a * a) M₀ {{nonZero}})) (sym (rootModulo (a * a)))))
+        (sym (D.Characters.end a square)))
+
+    actualHalfMagnitude : star (C.reduce (gaussFolded M₀ L)) *R
+      C.reduce (gaussFolded M₀ L) ≡ scalar (natQ L)
+    actualHalfMagnitude = trans (cong₂ _*R_ (cong star (foldedReduce L)) (foldedReduce L)) halfMagnitude
 
   module Normalized (alphaSquare : C.mulR E.alphaR E.alphaR ≡ D.beta)
     (alphaReal : star E.alphaR ≡ E.alphaR) where
