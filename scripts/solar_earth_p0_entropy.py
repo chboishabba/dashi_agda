@@ -59,3 +59,29 @@ def deposit_heat(N,E,V,c,theta,ref,heat):
     u=energy(N,E,V,c,theta,ref);cap=c*N;share=heat[:,None]*cap/cap.sum(1)[:,None]
     dE=cap*np.log1p(share/u)
     return E+dE,dE
+
+
+def exchange_heat(N,E,V,c,theta,ref,heat):
+    """Explicit signed external heat per cell/species in this EOS chart.
+    Positive internal energy required. No actuator, reservoir or cost assumed.
+    Inverse of energy at fixed inventory, not an invented entropy sink.
+    """
+    u=energy(N,E,V,c,theta,ref);heat=np.asarray(heat,float)
+    if heat.shape!=u.shape or not np.isfinite(heat).all() or np.any(u+heat<=0):
+        raise ValueError('external heat outside EOS domain')
+    dE=c*N*np.log1p(heat/u)
+    return E+dE,dE
+
+
+def reverse_heat(N,E,target,V,c,theta,ref):
+    """Necessary and sufficient chart heat for fixed-N entropy target.
+    Does not assert attainable heat transfer, duration, or energy cost.
+    """
+    target=np.asarray(target,float)
+    if target.shape!=E.shape or not np.isfinite(target).all():
+        raise ValueError('entropy target support')
+    u=energy(N,E,V,c,theta,ref)
+    q=u*np.expm1((target-E)/(c*N))
+    if not np.isfinite(q).all() or np.any(u+q<=0):
+        raise ValueError('unresolved reverse heat')
+    return q
