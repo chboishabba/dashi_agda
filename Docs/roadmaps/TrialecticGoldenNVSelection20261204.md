@@ -180,3 +180,6 @@ Priority remains same-source synthesis/physical transport, not closing the ledge
 
 
 - T09: NVTransversePreparationExact consumes the actual full Hamiltonian column at m=0, computes the rational normalized Euler ray (I-iτH)|0>, both side moduli τ²(u²+v²), ray norm 1+2τ²(u²+v²), exact original optical expected count with supplied reciprocal, and cleared contrast transfer. This is a selected short-step preparation model, not exact unitary time evolution or a calibrated pulse. Transverse strain affects further steps but not this initial column. Read/write cursor projection definitions simplified for the preceding history implementation. No kernel run.
+
+
+- T14: QuadraticTightFrameCentroidExact derives the five centroid coordinates from weighted second moments using the actual NV quadratic probe tensors, exact per-axis homogeneous identities and arbitrary-list moment induction. Isotropic Gram entries and trace normalization are explicit premises. Tightness forces zero centroid, blocking independence of nonzero weights. The classical dimension/rank conclusion is six minimal for spanning positive tight frames; the generic native rank/cardinality bound and trace-normalization derivation remain to be wired. Rational unit-axis formalism, separate from exact golden irrational generator source. No kernel run.

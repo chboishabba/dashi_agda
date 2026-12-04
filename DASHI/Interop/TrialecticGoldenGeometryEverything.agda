@@ -35,3 +35,5 @@ import DASHI.Foundations.GoldenIcosahedralAxisActionExact
 import DASHI.Topology.TetrationalContextWriteTraceExact
 
 import DASHI.Physics.QuantumSensors.NVTransversePreparationExact
+
+import DASHI.Physics.QuantumSensors.QuadraticTightFrameCentroidExact
