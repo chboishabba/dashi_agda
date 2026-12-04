@@ -157,7 +157,9 @@ def selftest():
     from solar_earth_p0_material_path import periodic
     y=periodic(path,dt,incident,model,lambda q:0.,np.zeros((2,2)),1.,1.)
     assert z["resolved"] and np.isclose(z["receiver"],y["receiver"]) and np.isclose(z["natural"],y["natural"])
-    print("42 scalar/matrix and full-reference history controls PASS",flush=True)
+    cy=paired_gauge_reference_replay(models,path,dt,incident)
+    assert cy["resolved"] and np.isclose(cy["receiver"],z["receiver"]) and cy["numerical_work_comparison_only"]
+    print("43 scalar/matrix and full-reference history controls PASS",flush=True)
 
 def save(p,data):
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -195,6 +197,9 @@ def common_history_projection(models, frequencies, max_rank):
     if eig[-1]<=0:raise ValueError("empty snapshot energy")
     ix=np.flatnonzero(eig>eig[-1]*1e-12)[-max_rank:]
     Q=Z@V[:,ix]/np.sqrt(eig[ix])
+    # Re-orthogonalize the retained snapshot span in the same energy metric.
+    m=herm(Q.T@(S@Q));root=np.linalg.cholesky(m)
+    Q=np.linalg.solve(root,Q.T).T
     M=herm(Q.T@(S@Q));Jr=Q.T@(J@Q);Jr=(Jr-Jr.T)/2
     Kr=Q.T@P;Br=Q.T@B;R=herm(Br@Br.T)
     Dall=[herm(Q.T@(models[k][1]@Q)) for k in keys]
@@ -285,6 +290,87 @@ def full_reference_periodic(models,path,dt,incident,max_iterations=80):
     return work
 
 
+
+def cyclic_reference_replay(models,path,dt,incident,loss_threshold=0.,max_unknowns=100000):
+    """Bounded full sparse cyclic solve with numerical common-null gauge.
+
+    Remove only redundant coordinates of a candidate stationary subspace.
+    The zero-loss test is exact on the supplied numerical diagonal; the
+    SVD rank and gauge are NOT exact certificates. Positive threshold is
+    a separately labeled weak-loss sensitivity, never exact gauge.
+    Check ALL original cyclic equations after pinning, not just retained
+    rows. No damping or physical intervention model introduced.
+    """
+    from scipy.sparse import bmat
+    from scipy.linalg import qr
+    path,dt,a=map(lambda x:np.asarray(x,float),(path,dt,incident))
+    S,D,J,P,B=models["median"];N=S.shape[0];n=len(dt)
+    if n<2 or n*N>max_unknowns or path.shape!=(n+1,2) or a.shape!=(n,P.shape[1]) or not np.array_equal(path[0],path[-1]) or not all(np.isfinite(x).all() for x in (path,dt,a)) or np.any(dt<=0) or np.any(path<0) or np.any(path.sum(axis=1)>1) or not np.isfinite(loss_threshold) or loss_threshold<0:
+        raise ValueError("bounded cyclic reference support")
+    C=diags(1/np.sqrt(S.diagonal()))
+    M=(C@S@C).tocsc();Jr=(C@J@C).tocsc()
+    K=C@P;V=C@B;R=V@V.T;portloss=K@K.T
+    Ds=[(C@models[k][1]@C).tocsc() for k in ("median","day","night")]
+    loss=sum((H.diagonal() for H in Ds))+R.diagonal()+portloss.diagonal()
+    if np.any(loss<0):raise ValueError("negative common loss diagonal")
+    ix=np.flatnonzero(loss==0 if loss_threshold==0 else loss<loss_threshold)
+    W=np.empty((len(ix),0));gap=None;null_residual=0.;pins=np.array([],int)
+    if len(ix):
+        _,sv,vt=np.linalg.svd(Jr[:,ix].toarray(),full_matrices=False)
+        selected=sv<=1e-10*sv[0] if sv[0]>0 else np.ones(len(sv),bool)
+        W=vt[selected].T
+        if W.shape[1]:
+            null_residual=float(np.max(np.abs(Jr[:,ix]@W)))
+            gap=float(np.min(sv[~selected])) if np.any(~selected) else None
+            _,_,piv=qr(W.T,pivoting=True,mode="economic");pins=ix[piv[:W.shape[1]]]
+            # Check common source, load and dissipative compatibility,
+            # even if a rounded zero diagonal was misleading.
+            other=max(norm(X[:,ix]@W) for X in [*Ds,R,portloss])
+            if other>max(1e-12,loss_threshold*max(1,len(ix))):
+                raise ValueError("unpaid common stationary gauge")
+    blocks=[[None]*n for _ in range(n)];Hs=[]
+    for i,h in enumerate(dt):
+        q=(path[i]+path[i+1])/2
+        H=(1-q.sum())*Ds[0]+q[0]*Ds[1]+q[1]*Ds[2];A=Jr-H-R-portloss
+        blocks[i][i]=-(M+h*A/2);blocks[i][(i+1)%n]=(M-h*A/2);Hs.append(H)
+    L=bmat(blocks,format="csc");rhs=np.concatenate([2*h*(K@a[i]) for i,h in enumerate(dt)])
+    keep=np.setdiff1d(np.arange(n*N),pins)
+    y=np.zeros(n*N);y[keep]=splu(L[keep,:][:,keep].tocsc()).solve(rhs[keep])
+    Y=y.reshape(n,N)
+    if W.shape[1]:
+        # Canonical M-orthogonal representative of numerical gauge.
+        gauge=np.linalg.solve(W.T@(M[ix,:][:,ix]@W),W.T@(M[ix,:]@Y[0]))
+        Y[:,ix]-=(W@gauge)[None,:]
+    rr=L@y-rhs;relative=norm(rr)/max(norm(rhs),1e-300)
+    work=dict(incident=0.,outgoing=0.,natural=0.,environment=0.,receiver=0.)
+    for i,h in enumerate(dt):
+        x=(Y[i]+Y[(i+1)%n])/2;b=a[i]-K.T@x
+        incoming=float(h*(a[i]@a[i]));outgoing=float(h*(b@b))
+        work["incident"]+=incoming;work["outgoing"]+=outgoing
+        work["natural"]+=incoming-outgoing;work["environment"]+=float(h*x@(Hs[i]@x))
+        v=V.T@x;work["receiver"]+=float(h*(v@v))
+    work.update(storage=0.,residual=work["natural"]-work["environment"]-work["receiver"],
+        original_cyclic_relative_residual=relative,max_stored_energy=max(float(x@(M@x)/2) for x in Y),
+        numerical_stationary_count=W.shape[1],null_exchange_residual=null_residual,
+        loss_threshold=loss_threshold,next_singular_value=gap,
+        field_return_energy_norm=0.,physical_admission=False,restoration_certified=False)
+    if not all(np.isfinite(x) for k,x in work.items() if x is not None):
+        raise ValueError("nonfinite cyclic ledger")
+    work["work_residual_resolved"]=bool(relative<=1e-7 and abs(work["residual"])<=1e-7*max(1.,work["incident"]))
+    return work
+
+
+def paired_gauge_reference_replay(models,path,dt,incident):
+    """Work robustness, not certified field-state return or uniqueness."""
+    a=cyclic_reference_replay(models,path,dt,incident,0.)
+    b=cyclic_reference_replay(models,path,dt,incident,1e-250)
+    diff=max(abs(a[k]-b[k]) for k in ("natural","receiver","environment"))
+    ok=a["work_residual_resolved"] and b["work_residual_resolved"] and diff<=1e-7*max(1.,a["incident"])
+    return dict(**a,resolved=bool(ok),numerical_work_comparison_only=True,
+                weak_loss_sensitivity=b,gauge_work_difference=diff,
+                stored_field_conditioning_unresolved=True)
+
+
 def reference_history_search(models,case,checkpoint=None,resume=None):
     """Actual global REFERENCE matrix history search, no physical actuator.
 
@@ -313,6 +399,11 @@ def reference_history_search(models,case,checkpoint=None,resume=None):
         scenarios.append(dict(incident=a,model=model,potential=lambda q:0.,
             drag=np.zeros((2,2)),efficiency=1.,recovery=1.,other_cost=lambda path:0.))
     if resume is None:
+        gate=case.get("max_snapshot_operator_error")
+        if gate is not None and (not np.isfinite(gate) or gate<=0):raise ValueError("snapshot audit tolerance")
+        if gate is not None and max(max(x["receiver_operator_error"],x["admission_operator_error"]) for x in audit["spectral_audit"])>gate:
+            return dict(scope="ACTUAL_ASSEMBLED_REFERENCE_HISTORY_NOT_PHYSICAL_TRAJECTORY",case=case,projection=audit,
+                search=dict(status="UNRESOLVED_PROJECTION_ACCURACY"),full_replay=dict(status="NOT_RUN",rows=[]),physical_admission=False)
         z=joint_periodic_search(origin,basis.reshape(-1,2),[[0.,1.],[0.,1.]],
             [[0.,0.],[1.,0.],[0.,1.]],dt,scenarios,admit,
             seeds=([1.,0.],[0.,1.],[.5,.5]),max_evaluations=case["max_evaluations"])
@@ -338,9 +429,12 @@ def reference_history_search(models,case,checkpoint=None,resume=None):
             if any(row["scenario"]==i for row in result["full_replay"]["rows"]):continue
             print(json.dumps({"stage":"full_reference_replay","scenario":i,"total":len(scenarios)}),flush=True)
             try:
-                arms=[full_reference_periodic(models,np.tile(q,(steps+1,1)),dt,sc["incident"],
-                    case.get("max_full_iterations",80)) for q in ([0.,0.],[1.,0.],[0.,1.])]
-                candidate=full_reference_periodic(models,p,dt,sc["incident"],case.get("max_full_iterations",80))
+                def run(path):
+                    if case.get("full_solver")=="paired_cyclic":
+                        return paired_gauge_reference_replay(models,path,dt,sc["incident"])
+                    return full_reference_periodic(models,path,dt,sc["incident"],case.get("max_full_iterations",80))
+                arms=[run(np.tile(q,(steps+1,1))) for q in ([0.,0.],[1.,0.],[0.,1.])]
+                candidate=run(p)
                 ok=all(x["resolved"] for x in [*arms,candidate])
                 base=max(x["receiver"] for x in arms) if ok else None
                 row=dict(scenario=i,static=arms,candidate=candidate,resolved=ok,
@@ -353,7 +447,7 @@ def reference_history_search(models,case,checkpoint=None,resume=None):
         complete=all(row["resolved"] for row in rows)
         margin=min(row["incremental_zero_cost"] for row in rows) if complete else None
         action=z["best"]["reference_drag_action"]
-        result["full_replay"].update(status="NUMERICAL_REPLAY" if complete else "UNRESOLVED",
+        result["full_replay"].update(status=("NUMERICAL_WORK_COMPARISON_ONLY" if case.get("full_solver")=="paired_cyclic" else "NUMERICAL_REPLAY") if complete else "UNRESOLVED",
             robust_zero_cost_incremental_J=margin,
             break_even_identity_drag_scale=margin/action if margin is not None and margin>0 and action>0 else None,
             physical_admission=False,restoration_certified=False)
