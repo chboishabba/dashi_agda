@@ -99,7 +99,14 @@ def selftest():
     r=whole_funding(c);assert r["optimistic_access_upper_J"] is None and r["conditional_status"]=="UNKNOWN"
     c["best_passive_net_J"]=None
     assert whole_funding(c)["jointly_required_natural_J"] is None
-    print("10 exact covariance/leakage/inventory/whole-funding controls PASS")
+    r=wave_flux_fibre(dict(signed_net_J=[3,3],power_frame_receipt="fixture"))
+    assert r["incident_J"]==["3",None] and r["outgoing_J"]==["0",None]
+    r=wave_flux_fibre(dict(signed_net_J=[-2,3],sum_wave_norms_J=[5,7],power_frame_receipt="fixture"))
+    assert r["incident_J"]==["3/2","5"] and r["outgoing_J"]==["1","9/2"]
+    r=paired_response_margin(dict(baseline_model_J=90,candidate_model_J=110,common_scale=[1,1],
+        differential_error_J=[-2,2],incremental_cost_J=[3,4],target_J=10,paired_frame_receipt="fixture"))
+    assert r["incremental_J"]==["14","19"] and r["sufficient_relative_each_arm_error_radius"]=="3/100"
+    print("13 exact covariance/leakage/inventory/whole-funding/observation controls PASS")
 
 
 def restored_leakage_bound(case):
@@ -227,13 +234,68 @@ def whole_funding(case):
                 exact_for_supplied_rational_bounds=True)
 
 
+
+def wave_flux_fibre(case):
+    """Exact aggregate wave observation fibre for one declared common
+    power-normalized boundary and window. N=I-O, S=I+O, I,O>=0.
+    A signed Poynting integral N alone cannot upper-bound incident
+    energy. S must be separately calibrated in the SAME wave frame,
+    not an arbitrary E/B intensity or upstream flux proxy.
+    """
+    n0,n1=interval(case["signed_net_J"])
+    if not case.get("power_frame_receipt"):raise ValueError("unpaid wave frame")
+    s=case.get("sum_wave_norms_J")
+    s0,s1=(Q(0),None) if s is None else (
+        rational(s[0]),None if s[1] is None else rational(s[1]))
+    if s0<0 or (s1 is not None and s1<s0):raise ValueError("wave sum interval")
+    if s1 is not None:
+        n0=max(n0,-s1);n1=min(n1,s1)
+        if n0>n1:raise ValueError("inconsistent signed net and norm sum")
+    def directed(lo,hi):
+        return [str((max(s0,abs(lo))+lo)/2),None if s1 is None else str((s1+hi)/2)]
+    return dict(incident_J=directed(n0,n1),outgoing_J=directed(-n1,-n0),
+                feasible_net_J=list(map(str,(n0,n1))),
+                incident_upper_unresolved=s1 is None,
+                mode_covariance_identified=False,physical_admission=False,
+                exact_for_supplied_rational_moments=True)
+
+
+def paired_response_margin(case):
+    """Shared multiplicative model scale and independently bounded
+    *difference* error, not two independent source maxima.
+    P0/P1 represent like-for-like useful or transfer WORK (J).
+    A transfer-only comparison does not establish useful receiving.
+    """
+    if not case.get("paired_frame_receipt"):raise ValueError("unpaid paired frame")
+    p0,p1=map(rational,(case["baseline_model_J"],case["candidate_model_J"]))
+    if min(p0,p1)<0:raise ValueError("nonnegative work model")
+    a=interval(case["common_scale"]);e=interval(case["differential_error_J"])
+    c=interval(case["incremental_cost_J"]);target=rational(case["target_J"])
+    if min(a[0],c[0],target)<0:raise ValueError("nonnegative scale/cost/target")
+    d=p1-p0
+    lo,hi=product((d,d),a)
+    bounds=(lo+e[0]-c[1],hi+e[1]-c[0])
+    # Symmetric independent relative error diagnostic only: if both
+    # arm errors <= epsilon*p_j, their difference <= epsilon*(p0+p1).
+    # Strict positive target requires epsilon below this value when >0.
+    budget=lo-c[1]-target
+    return dict(incremental_J=list(map(str,bounds)),
+                sufficient_symmetric_difference_error_radius_J=str(budget) if budget>=0 else None,
+                sufficient_relative_each_arm_error_radius=str(budget/(p0+p1)) if budget>=0 and p0+p1>0 else None,
+                conditional_status="CONDITIONAL_ABOVE_TARGET" if bounds[0]>target else
+                "CONDITIONAL_EXCLUDED" if bounds[1]<=target else "UNKNOWN",
+                physical_admission=False,exact_for_supplied_rational_bounds=True)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--input",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.selftest:selftest()
     else:
         if not a.input or not a.out:p.error("input and out")
         case=json.loads(a.input.read_text())
-        r=(whole_funding(case) if "independent_boundaries" in case else
+        r=(wave_flux_fibre(case) if "signed_net_J" in case else
+           paired_response_margin(case) if "differential_error_J" in case else
+           whole_funding(case) if "independent_boundaries" in case else
            inventory_separation(case) if "inventory_map" in case else
            restored_leakage_bound(case) if "common_incident_J" in case else dual_bound(case));tmp=a.out.with_suffix(".tmp")
         tmp.write_text(json.dumps(r,indent=2)+"\n");tmp.replace(a.out)
