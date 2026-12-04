@@ -7,7 +7,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; suc)
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.List using (List; []; _∷_)
-open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym; subst)
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; -ℝ_; +-assoc; +-comm;
    +-identityˡ; +-identityʳ; *-distribˡ-+; negℝ-add)
@@ -20,6 +20,7 @@ import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as W
 import DASHI.Physics.YangMills.KKWilsonSharedPeriodicFibreExact as KK
 import DASHI.Physics.YangMills.KKWilsonSideFourSitePlaneSupportExact as S
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as B
+import DASHI.Physics.YangMills.BalabanRootedPolymerWordEntropyExact as Word
 
 open S using (Sector; boundary; positive; negative)
 
@@ -175,3 +176,79 @@ module _ {Matrix Complex : Set} {N : Nat}
           (-ℝ sectorAction negative beta eta U))
           (cong (_*ℝ Exp.expReal exponential (-ℝ sectorAction negative beta eta U))
             (expAdd (-ℝ sectorAction boundary beta eta U) (-ℝ sectorAction positive beta eta U)))))
+
+
+  -- Agreement on the actual link coordinates of one half plus its
+  -- boundary (or just boundary for the fixed-plane action).
+  record Agree (s : Sector) (U V : Links) : Set where
+    field
+      horizontalAgree : (y : Layer) → S.agree group s (horizontal U y) (horizontal V y)
+      verticalAgree : (y : Layer) (x : Site) →
+        S.allowed s (S.spatialSector (S.timeOf x)) ≡ true → vertical U y x ≡ vertical V y x
+  open Agree
+
+  wordMatches : (u : Horizontal) (x : Site) (ds : List Word.SignedAxis4) →
+    B.pathHolonomy (W.periodicSUNRealization theory 3 u (λ _ → SUN.sunIdentity theory)) x ds ≡
+    S.word group u x ds
+  wordMatches u x [] = refl
+  wordMatches u x (d ∷ ds) =
+    cong (mul (B.orientedLinkBase group u x d)) (wordMatches u (B.walkStep x d) ds)
+
+  horizontalLocal : (U V : Links) (y : Layer) (x : Site) (p : P.PositivePlane4) →
+    Agree (S.planeSector x p) U V →
+    horizontalMark U y (T.pair x p) ≡ horizontalMark V y (T.pair x p)
+  horizontalLocal U V y x p eq =
+    cong (λ z → 1ℝ -ℝ Trace.matrixWilsonValue traceData z)
+      (trans (wordMatches (horizontal U y) x (B.plaquetteBoundaryDirections p))
+        (trans (S.plaquetteLocal group (horizontal U y) (horizontal V y) x p (horizontalAgree eq y))
+          (sym (wordMatches (horizontal V y) x (B.plaquetteBoundaryDirections p)))))
+
+  mixedLocal : (U V : Links) (y : Layer) (x : Site) (a : T.Axis4) →
+    Agree (S.mixedSector x a) U V →
+    mixedMark U y x a ≡ mixedMark V y x a
+  mixedLocal U V y x a eq =
+    cong (λ z → 1ℝ -ℝ Trace.matrixWilsonValue traceData z)
+      (cong₂ (λ l r → mul l (inv r))
+        (cong₂ mul (horizontalAgree eq y (T.pair x a) h)
+          (verticalAgree eq y (B.positiveStep x a) v1))
+        (cong₂ mul (verticalAgree eq y x v0)
+          (horizontalAgree eq (K.next y) (T.pair x a) h)))
+    where
+      h : S.allowed (S.mixedSector x a) (S.bondSector (T.pair x a)) ≡ true
+      h = S.andLeft _ _ (S.mixedSupport x a)
+      v0 : S.allowed (S.mixedSector x a) (S.spatialSector (S.timeOf x)) ≡ true
+      v0 = S.andLeft _ _ (S.andRight _ _ (S.mixedSupport x a))
+      v1 : S.allowed (S.mixedSector x a) (S.spatialSector (S.timeOf (B.positiveStep x a))) ≡ true
+      v1 = S.andRight _ _ (S.andRight _ _ (S.mixedSupport x a))
+
+  keepLocal : (s t : Sector) (a b : ℝ) → (s ≡ t → a ≡ b) → keep s t a ≡ keep s t b
+  keepLocal boundary boundary a b eq = eq refl
+  keepLocal boundary positive a b eq = refl
+  keepLocal boundary negative a b eq = refl
+  keepLocal positive boundary a b eq = refl
+  keepLocal positive positive a b eq = eq refl
+  keepLocal positive negative a b eq = refl
+  keepLocal negative boundary a b eq = refl
+  keepLocal negative positive a b eq = refl
+  keepLocal negative negative a b eq = eq refl
+
+  horizontalPartLocal : (s : Sector) (U V : Links) (y : Layer) →
+    Agree s U V → horizontalPart s U y ≡ horizontalPart s V y
+  horizontalPartLocal s U V y eq =
+    W.realSumMapCong sites (λ x → W.realSumMapCong (P.ownedPeriodicPlaquettes x)
+      (λ { (T.pair z p) → keepLocal s (S.planeSector z p)
+        (horizontalMark U y (T.pair z p)) (horizontalMark V y (T.pair z p))
+        (λ h → horizontalLocal U V y z p (subst (λ t → Agree t U V) h eq)) }))
+
+  mixedPartLocal : (s : Sector) (U V : Links) (y : Layer) →
+    Agree s U V → mixedPart s U y ≡ mixedPart s V y
+  mixedPartLocal s U V y eq =
+    W.realSumMapCong mixedSites (λ x → W.realSumMapCong axes
+      (λ a → keepLocal s (S.mixedSector x a) (mixedMark U y x a) (mixedMark V y x a)
+        (λ h → mixedLocal U V y x a (subst (λ t → Agree t U V) h eq))))
+
+  actionLocal : (s : Sector) (beta eta : ℝ) (U V : Links) →
+    Agree s U V → sectorAction s beta eta U ≡ sectorAction s beta eta V
+  actionLocal s beta eta U V eq = W.realSumMapCong layers (λ y →
+    cong₂ _+ℝ_ (cong (beta *ℝ_) (horizontalPartLocal s U V y eq))
+      (cong (eta *ℝ_) (mixedPartLocal s U V y eq)))
