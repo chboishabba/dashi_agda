@@ -3,6 +3,7 @@ import ShorMachinIntegerSplitExact
 import ShorEnclosedMassCutExact
 import ShorCanonicalComplexCharacterExact
 import Mathlib.Analysis.Real.Pi.Leibniz
+import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.Exponential
@@ -748,6 +749,99 @@ theorem actual_real_power_budget (M : ℕ+) (n bits b j : ℕ)
   exact add_le_add (by simpa using mul_le_mul_of_nonneg_right
     (signedScale_bound M j) hr) (symmetric_tail_bound _ b ht)
 
+-- The concrete even-prefix Machin width. Use the actual denominator
+-- of each term, then relax only by positive denominator inequalities.
+theorem split_width_bound (b : ℕ) :
+    splitUpper b-splitLower b ≤ 4/(25:ℚ)^(2*b) := by
+  have hwidth : splitUpper b-splitLower b =
+      16*atanTerm 5 (2*b)+4*atanTerm 239 (2*b) := by
+    unfold splitUpper splitLower
+    ring
+  rw [hwidth]
+  have h5 : atanTerm 5 (2*b) ≤ (1/5:ℚ)/(25:ℚ)^(2*b) := by
+    unfold atanTerm
+    rw [show (-1:ℚ)^(2*b)=1 by simp,pow_succ,pow_mul]
+    norm_num
+    apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+    have hb : (0:ℚ) ≤ b := by positivity
+    push_cast
+    nlinarith [show (0:ℚ) ≤ (25:ℚ)^(2*b) by positivity,
+      mul_nonneg hb (show (0:ℚ) ≤ (25:ℚ)^(2*b) by positivity)]
+  have h239 : atanTerm 239 (2*b) ≤ (1/239:ℚ)/(25:ℚ)^(2*b) := by
+    unfold atanTerm
+    rw [show (-1:ℚ)^(2*b)=1 by simp,pow_succ,pow_mul]
+    norm_num
+    have hp : (25:ℚ)^(2*b) ≤ (57121:ℚ)^(2*b) := by
+      gcongr <;> norm_num
+    apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+    push_cast
+    nlinarith [mul_nonneg (show (0:ℚ) ≤ b by positivity)
+      (show (0:ℚ) ≤ (57121:ℚ)^(2*b) by positivity)]
+  calc
+    _ ≤ 16*((1/5:ℚ)/25^(2*b))+4*((1/239:ℚ)/25^(2*b)) := by linarith
+    _ ≤ 4/(25:ℚ)^(2*b) := by
+      rw [mul_div_assoc,mul_div_assoc,← add_div]
+      exact div_le_div_of_nonneg_right (by norm_num) (by positivity)
+
+-- Match pi_terms(k)=2*b and bits=max(24,b+8), where b is
+-- the positive bit length. The bound is uniform in the conductor.
+def precisionBits (b : ℕ) : ℕ := max 24 (b+8)
+
+theorem split_center_bound (b : ℕ) (hb : 1 ≤ b) :
+    |(splitPiBall b (precisionBits b)).center| ≤ 4 := by
+  have hw := split_width_bound b
+  have hp : (625:ℚ) ≤ (25:ℚ)^(2*b) := by
+    calc
+      (625:ℚ) = (25:ℚ)^2 := by norm_num
+      _ ≤ _ := by gcongr <;> omega
+  have hw' : splitUpper b-splitLower b ≤ (4/625:ℚ) :=
+    hw.trans (div_le_div_of_nonneg_left (by norm_num) (by norm_num) hp)
+  have hs := split_interval_sound b
+  have hc := dyadicMidpoint_error (splitLower b) (splitUpper b) (precisionBits b)
+  have hbits : (256:ℚ) ≤ (2:ℚ)^(precisionBits b) := by
+    calc
+      (256:ℚ) = (2:ℚ)^8 := by norm_num
+      _ ≤ _ := by gcongr; unfold precisionBits; omega
+  have hcr := hc.trans (div_le_div_of_nonneg_left (by norm_num) (by norm_num) hbits)
+  have hwidth : ((splitUpper b:ℝ)-(splitLower b:ℝ)) ≤ 4/625 := by exact_mod_cast hw'
+  have hcenter : |((dyadicMidpoint (splitLower b) (splitUpper b) (precisionBits b):ℚ):ℝ)-
+      ((splitLower b:ℝ)+(splitUpper b:ℝ))/2| ≤ 1/256 := by exact_mod_cast hcr
+  have hpi1 := Real.pi_gt_three
+  have hpi2 := Real.pi_lt_d2
+  change |dyadicMidpoint (splitLower b) (splitUpper b) (precisionBits b)| ≤ 4
+  apply abs_le.mpr
+  have hbound : -(4:ℝ) ≤ (dyadicMidpoint (splitLower b) (splitUpper b) (precisionBits b):ℝ) ∧
+      (dyadicMidpoint (splitLower b) (splitUpper b) (precisionBits b):ℝ) ≤ 4 := by
+    constructor <;> linarith [hs.1,hs.2,(abs_le.mp hcenter).1,(abs_le.mp hcenter).2]
+  exact ⟨by exact_mod_cast hbound.1,by exact_mod_cast hbound.2⟩
+
+theorem split_level_radius (b : ℕ) :
+    (splitPiBall b (precisionBits b)).radius ≤ 3/(2:ℚ)^b := by
+  have hp : (2:ℚ)^b ≤ (25:ℚ)^(2*b) := by
+    rw [pow_mul]
+    gcongr <;> norm_num
+  have hbits : (2:ℚ)^b ≤ (2:ℚ)^(precisionBits b) := by
+    gcongr
+    unfold precisionBits
+    omega
+  have h1 := div_le_div_of_nonneg_left (show (0:ℚ) ≤ 4 by norm_num) (by positivity) hp
+  have h2 := div_le_div_of_nonneg_left (show (0:ℚ) ≤ 1 by norm_num) (by positivity) hbits
+  have hw := split_width_bound b
+  have hr := splitPiBall_radius b (precisionBits b)
+  linarith
+
+-- A convenient uniform bound, slightly more conservative than the
+-- executable's 3/k allocation. All integer b>=1 are covered.
+theorem uniform_power_budget (M : ℕ+) (b j : ℕ) (hb : 1 ≤ b) :
+    Contains (realPowerBall M b (precisionBits b) (32+2*b) j) ((root M)^j).re ∧
+    (realPowerBall M b (precisionBits b) (32+2*b) j).radius ≤ 4/(2:ℚ)^b := by
+  have h := actual_real_power_budget M b (precisionBits b) b j (split_center_bound b hb)
+  have hp : (2:ℚ)^b ≤ (2:ℚ)^(2*b) := by gcongr <;> omega
+  have ht := div_le_div_of_nonneg_left (show (0:ℚ) ≤ 1 by norm_num) (by positivity) hp
+  exact ⟨h.1,by linarith [h.2,split_level_radius b]⟩
+
+#print axioms split_width_bound
+#print axioms uniform_power_budget
 #print axioms taylor_real_even
 #print axioms symmetric_tail_bound
 #print axioms actual_real_power_budget
