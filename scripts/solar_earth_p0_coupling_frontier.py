@@ -277,6 +277,30 @@ def source_receipt_frontier(root):
         precision.append(dict(hurdle_W=hurdle,
             differential_error_limit_W=z["sufficient_symmetric_difference_error_radius_J"],
             independent_relative_error_limit=z["sufficient_relative_each_arm_error_radius"]))
+    # Compact published aggregates only. The sign-separated flux
+    # statistics are NOT simultaneous wave norms, and are NOT passed
+    # to whole_funding as certified physical caps.
+    polar=json.loads((root/"polar_directional_budget_20261204.json").read_text())
+    if polar.get("scope")!="PUBLISHED_SIGN_SEPARATED_STATISTICAL_FLUX_NOT_SIMULTANEOUS_WAVE_NOR_CERTIFIED_ACCESS_CAP":
+        raise ValueError("unexpected Polar evidence scope")
+    fast={x["regime"]:x for x in polar["below_auroral_acceleration_region"]["rows"]}
+    compact=[]
+    for row in polar["rows"]:
+        i,o=Q(row["earthward_MW"]),Q(row["outward_MW"])
+        f=Q(fast[row["regime"]]["wave_MW"])
+        if min(i,o,f)<=0 or i<=o:raise ValueError("published budget support")
+        if i-o!=Q(row["net_MW"]):raise ValueError("published budget mismatch")
+        routes={"resolved_net_only":i-o,"resolved_outward_only":o,"separate_FAST_wave_only":f}
+        compact.append(dict(regime=row["regime"],resolved_down_MW=str(i),resolved_up_MW=str(o),
+            resolved_net_MW=str(i-o),resolved_absolute_flux_MW=str(i+o),
+            simultaneous_incident_upper_MW=None,physical_route_cap_MW=None,
+            # Explicitly nominal fixed budgets and optimistic unit efficiency.
+            # Targets illustrate the reverse contour, not user requirements.
+            nominal_exclusive_route_screens=[dict(route=k,nominal_budget_MW=str(b),
+                targets=[dict(hurdle_MW=h,minimum_useful_fraction=str(Q(h)/b),
+                    exceeds_nominal_budget=Q(h)>b)
+                    for h in (1,99,1000)],
+                nominal_one_percent_upper_MW=str(b/100)) for k,b in routes.items()]))
     dc=DCColumn(250000,2e-12,1)
     # Explicit illustration: 1 s cycle-equivalent rates; actual periodic
     # restoration not established. No actual upper cap or cost bound.
@@ -288,6 +312,9 @@ def source_receipt_frontier(root):
                     routes=[dict(route_id=k,family=k,cap_J=None) for k in ("W","B","N","HYBRID")])])
     return dict(scope="COARSE_SCENARIOS_NOT_PHYSICAL_BOUND",source_scales=scale,lin_fixed_driver=rows,
                 static_catalogue=static,
+                compact_directional_scenarios=compact,
+                full_dmsp_archive_required=False,
+                raw_satellite_replay_required_for_coarse_screen=False,
                 lin_transfer_contrast_precision=precision,
                 actual_paired_error_bound=None,
                 fixed_column_area_km2={str(x):dc.needed_area_m2(x)/1e6 for x in (1,1000,1000000,100000000)},
