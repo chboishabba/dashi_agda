@@ -658,6 +658,100 @@ theorem actual_real_projection (M : ℕ+) (n bits m : ℕ) (as : List ℚ)
 #print axioms projectReal_radius
 #print axioms actual_real_projection
 
+-- The real Taylor coordinate is exactly the finite cosine series
+-- used by the executable, with no discarded odd-order real term.
+def cosinePrefix (t : ℚ) : ℕ → ℚ
+  | 0 => 0
+  | k+1 => cosinePrefix t k + (-1:ℚ)^k*t^(2*k)/(2*k).factorial
+
+theorem gaussian_even_odd (t : ℚ) (k : ℕ) :
+    gpow (0,t) (2*k) = ((-1:ℚ)^k*t^(2*k),0) ∧
+    gpow (0,t) (2*k+1) = (0,(-1:ℚ)^k*t^(2*k+1)) := by
+  induction k with
+  | zero => norm_num [gpow,gmul]
+  | succ k ih =>
+    have he : 2*(k+1)=2*k+1+1 := by omega
+    constructor
+    · rw [he,gpow,ih.2]
+      simp [gmul,pow_succ,show 2*(k+1)=2*k+1+1 by omega]
+      ring
+    · have hn : gpow (0,t) (2*(k+1)) =
+          ((-1:ℚ)^(k+1)*t^(2*(k+1)),0) := by
+        rw [he,gpow,ih.2]
+        simp [gmul,pow_succ,show 2*(k+1)=2*k+1+1 by omega]
+        ring
+      rw [gpow,hn]
+      simp [gmul,pow_succ]
+
+theorem taylor_real_even (t : ℚ) (k : ℕ) :
+    (taylor t (2*k)).1 = cosinePrefix t k := by
+  induction k with
+  | zero => simp [taylor,cosinePrefix]
+  | succ k ih =>
+    change (∑ j ∈ range (2*(k+1)), (gpow (0,t) j).1 / j.factorial) = _
+    rw [show 2*(k+1)=2*k+1+1 by omega,Finset.sum_range_succ,
+      Finset.sum_range_succ,(gaussian_even_odd t k).1,
+      (gaussian_even_odd t k).2]
+    change (taylor t (2*k)).1 + _ + _ = _
+    rw [ih]
+    simp [cosinePrefix]
+
+-- Quantitative uniform tail on the symmetric chart. The base
+-- comparison is exact rational arithmetic; further steps use the
+-- existing recurrence, not a numerical fit to factorial growth.
+theorem symmetric_tail_bound (t : ℚ) (b : ℕ) (ht : |t| ≤ 4) :
+    tailError t (32+2*b) ≤ 1/(2:ℚ)^(2*b) := by
+  have hg : |t|/(32+1:ℕ) ≤ (1/2:ℚ) := by
+    norm_num
+    linarith
+  have hbase : tailError t 32 ≤ 1 := by
+    unfold tailError
+    calc
+      2*|t|^32/(32:ℕ).factorial ≤ 2*(4:ℚ)^32/(32:ℕ).factorial := by
+        gcongr
+      _ ≤ 1 := by norm_num [Nat.factorial]
+  exact (tailError_refine t 32 (2*b) hg).trans
+    (div_le_div_of_nonneg_right hbase (by positivity))
+
+theorem symmetric_guard (t : ℚ) (b : ℕ) (ht : |t| ≤ 4) :
+    |t|/(32+2*b+1:ℕ) ≤ (1/2:ℚ) := by
+  apply (div_le_iff₀ (by positivity : (0:ℚ)<(32+2*b+1:ℕ))).2
+  push_cast
+  have hb : (0:ℚ) ≤ b := by positivity
+  linarith
+
+-- A scalar multiple of the acquired pi center is never larger in
+-- magnitude than that center on the symmetric representative.
+theorem symmetric_center_bound (M : ℕ+) (n bits j : ℕ)
+    (hp : |(splitPiBall n bits).center| ≤ 4) :
+    |(splitAngle n bits (signedScale M j)).center| ≤ 4 := by
+  change |signedScale M j*(splitPiBall n bits).center| ≤ 4
+  rw [abs_mul]
+  calc
+    _ ≤ 1*|(splitPiBall n bits).center| :=
+      mul_le_mul_of_nonneg_right (signedScale_bound M j) (abs_nonneg _)
+    _ ≤ 4 := by simpa using hp
+
+theorem actual_real_power_budget (M : ℕ+) (n bits b j : ℕ)
+    (hp : |(splitPiBall n bits).center| ≤ 4) :
+    Contains (realPowerBall M n bits (32+2*b) j) ((root M)^j).re ∧
+    (realPowerBall M n bits (32+2*b) j).radius ≤
+      (splitPiBall n bits).radius+1/(2:ℚ)^(2*b) := by
+  have ht := symmetric_center_bound M n bits j hp
+  refine ⟨realPowerBall_sound M n bits (32+2*b) j
+    (symmetric_guard _ b ht),?_⟩
+  change (splitAngle n bits (signedScale M j)).radius +
+    tailError (splitAngle n bits (signedScale M j)).center (32+2*b) ≤ _
+  rw [splitAngle_radius]
+  have hr : 0 ≤ (splitPiBall n bits).radius := by
+    exact_mod_cast (abs_nonneg _).trans (splitPiBall_sound n bits)
+  exact add_le_add (by simpa using mul_le_mul_of_nonneg_right
+    (signedScale_bound M j) hr) (symmetric_tail_bound _ b ht)
+
+#print axioms taylor_real_even
+#print axioms symmetric_tail_bound
+#print axioms actual_real_power_budget
+
 theorem positive_square_normalization (N : ℕ+) (z : ℂ)
     (hsq : z^2 = 1 / (N : ℂ)) (hp : 0 < z.re) : z = alpha N := by
   have ha : 0 < (alpha N).re := by
