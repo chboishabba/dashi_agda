@@ -323,6 +323,45 @@ theorem canonical_original_joint_prefix (e : ℕ) (N : ℕ+)
           (transform N (permuteTarget (originalOracle N L base hL) (transform N T))) :=
   canonical_joint_prefix e (L+1) N hN (originalOracle N L base hL)
 
+-- Instantiate the deterministic compiled stages with the original
+-- clean target and native modular-residue addressing convention.
+def canonicalOriginalStages (e : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
+    (L base : ℕ) (hL : 0 < L) : Stages (2^e) (L+1) :=
+  binaryJointStages butterflyScale (root N)
+    butterflyScale_real butterflyScale_unit (canonicalRoot_unit N)
+    0 (fun i => residueSlot L base (toCanonicalIndex e N hN i).val hL)
+    (fun i eq => by
+      have h := congrArg Fin.val eq
+      change 0 = 1 + base^(toCanonicalIndex e N hN i).val % L at h
+      omega)
+
+theorem canonicalOriginalStages_exact (e : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
+    (L base : ℕ) (hL : 0 < L)
+    (T : Matrix (ZMod N) (Fin (L+1)) ℂ) :
+    jointRun (canonicalOriginalStages e N hN L base hL).trace
+      (readCanonical e (L+1) N hN T) =
+      readCanonical e (L+1) N hN
+        (transform N (permuteTarget (originalOracle N L base hL) (transform N T))) := by
+  rw [stages_exact]
+  unfold canonicalOriginalStages
+  rw [binaryJointStages_exact _ _ _ _ _ (canonicalHalfTurn e N hN)]
+  rw [readCanonical_fourier]
+  have hp : (fun i j => readCanonical e (L+1) N hN (transform N T) i
+      (Equiv.swap 0 (residueSlot L base (toCanonicalIndex e N hN i).val hL) j)) =
+      readCanonical e (L+1) N hN
+        (permuteTarget (originalOracle N L base hL) (transform N T)) := rfl
+  rw [hp,readCanonical_fourier]
+
+theorem canonicalOriginalStages_count (e : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
+    (L base : ℕ) (hL : 0 < L) :
+    (canonicalOriginalStages e N hN L base hL).trace.length =
+      2*((butterflyCount e+(outputTrace e).length)*(L+1))+2^e := by
+  unfold canonicalOriginalStages
+  exact binaryJointStages_count _ _ _ _ _ _ _ _
+
+#print axioms canonicalOriginalStages_exact
+#print axioms canonicalOriginalStages_count
+
 #print axioms canonical_joint_prefix
 #print axioms canonical_original_joint_prefix
 end JointCanonical
