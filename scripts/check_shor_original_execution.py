@@ -13,10 +13,11 @@ from check_shor_native_general_cyclotomic import build, scale
 
 class Meter:
     def __init__(self, cap):
-        self.cap=cap; self.count=Counter(); self.max_bits=0
+        self.cap=cap; self.count=Counter(); self.by_stage={}; self.stage='carrier'; self.max_bits=0
     def pay(self, key, n=1):
         if sum(self.count.values())+n>self.cap: raise Refusal("budget:"+key)
         self.count[key]+=n
+        self.by_stage.setdefault(self.stage,Counter())[key]+=n
     def inspect(self, a):
         self.max_bits=max([self.max_bits]+[max(abs(x.numerator).bit_length(), x.denominator.bit_length()) for x in a])
         return a
@@ -197,7 +198,7 @@ def replay_ticket(ticket_law,tape,m):
         if k is not None:return ("ACCEPTED",k,i+1)
     return ("REFUSED",None,len(tape))
 
-def execute(n,base,modulus,transform,table,cap=10**7,bits=6):
+def execute(n,base,modulus,transform,table,cap=10**7,bits=6,tape=None):
     m=Meter(cap); stage="carrier"; start=perf_counter()
     try:
         # Cold canonical family acquisition is measured by cold_execute.
@@ -209,27 +210,27 @@ def execute(n,base,modulus,transform,table,cap=10**7,bits=6):
                 C.positive_level=level
                 break
         else:raise Refusal("positive branch precision")
-        stage="prepare"; pulse=[[[] for _ in range(modulus+1)] for _ in range(n)]
+        m.stage=stage="prepare"; pulse=[[[] for _ in range(modulus+1)] for _ in range(n)]
         pulse[0][0]=C.one
         U=transform(C,m,pulse)
         assert U==[[C.alpha]+[[] for _ in range(modulus)] for _ in range(n)]
-        stage="oracle"; O=oracle(C,m,U,base,modulus)
-        stage="fourier"; F=transform(C,m,O)
-        stage="event-analysis"; recovery=recovery_event(n,base,modulus,m)
-        stage="measurement"; E=event(C,m,F,lambda k:recovery[k][1],bits)
-        stage="entropy"; sample=replay_ticket(E[2],(0, (1<<bits)-1),m)
+        m.stage=stage="oracle"; O=oracle(C,m,U,base,modulus)
+        m.stage=stage="fourier"; F=transform(C,m,O)
+        m.stage=stage="event-analysis"; recovery=recovery_event(n,base,modulus,m)
+        m.stage=stage="measurement"; E=event(C,m,F,lambda k:recovery[k][1],bits)
+        m.stage=stage="entropy"; sample=replay_ticket(E[2],tape if tape is not None else (0, (1<<bits)-1),m)
         # Actual sampled outcome is independently screened/verified;
         # the all-outcome event analysis is not used as an oracle.
-        stage="recovery"; recovered=None
+        m.stage=stage="recovery"; recovered=None
         if sample[0]=="ACCEPTED":
             c=order_candidate(sample[1],n,base,modulus,m)
             if verify_order(base,modulus,c,m):recovered=c
             assert (c,recovered is not None)==recovery[sample[1]]
         # Scope: same table and complete finite-ticket law, not recovery
         # of private factors or an end-to-end hardware complexity claim.
-        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), dict(m.count),m.max_bits,perf_counter()-start,None)
+        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), {"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()}},m.max_bits,perf_counter()-start,None)
     except Refusal as e:
-        return ("REFUSED",None,dict(m.count),m.max_bits,perf_counter()-start,(stage,str(e)))
+        return ("REFUSED",None,{"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()}},m.max_bits,perf_counter()-start,(stage,str(e)))
 
 def cold_execute(n,base,modulus,transform):
     # Both routes acquire the same order-specific canonical family,
@@ -276,6 +277,12 @@ def main():
     assert order_candidate(0,8,2,5,m) is None
     assert order_candidate(2,8,2,5,m)==4
     assert verify_order(2,5,4,m) and not verify_order(2,5,8,m)
+    # Fixed public replay fixture with a nonzero successful Fourier cell.
+    # A deterministic fixture is not a draw from a random source.
+    a=execute(8,2,5,direct,build(32),tape=(24,))
+    b=execute(8,2,5,radix,build(32),tape=(24,))
+    assert a[0]==b[0]=="COMPLETE" and a[1]==b[1]
+    assert a[1][4]==("ACCEPTED",2,1) and a[1][6]==4
     # Exercise actual finite tape failure independently from precision.
     assert replay_ticket((2,((1,2,3),)),(0,0),Meter(100))==("REFUSED",None,2)
     assert replay_ticket((2,((1,2,3),)),(0,1),Meter(100))==("ACCEPTED",3,2)
