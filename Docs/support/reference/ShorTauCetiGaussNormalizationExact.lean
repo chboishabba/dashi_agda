@@ -82,4 +82,44 @@ theorem foldedNormalization (N : ℕ) (h : 0 < N) :
 
 #print axioms foldedHalf_exact
 #print axioms foldedNormalization
+
+
+-- Whole-system R2: interpret the literal folded polynomial and its
+-- monic remainder at the SAME positive primitive enlarged root.
+-- This lives on the separate donor toolchain, not the native kernel.
+open Polynomial
+
+noncomputable def foldedInputPoly (N : ℕ) : ℚ[X] :=
+  (1-X^N) * ∑ a ∈ Finset.range (2*N), X^((a*a)%(4*N))
+
+theorem foldedInputPoly_eval (N : ℕ) :
+    (foldedInputPoly N).eval₂ (algebraMap ℚ ℂ) (enlargedRoot N) =
+      (1-enlargedRoot N^N)*foldedHalf N := by
+  simp [foldedInputPoly, foldedHalf, eval₂_mul, eval₂_sub, eval₂_sum, eval₂_pow]
+
+theorem enlargedRootPrimitive (N : ℕ) (h : 0 < N) :
+    IsPrimitiveRoot (enlargedRoot N) (4*N) := by
+  have hn : 4*N ≠ 0 := by omega
+  simpa [enlargedRoot, Nat.cast_mul] using Complex.isPrimitiveRoot_exp (4*N) hn
+
+theorem enlargedCycloRoot (N : ℕ) (h : 0 < N) :
+    (cyclotomic (4*N) ℚ).eval₂ (algebraMap ℚ ℂ) (enlargedRoot N) = 0 := by
+  rw [← Polynomial.eval_map, Polynomial.map_cyclotomic]
+  exact (enlargedRootPrimitive N h).isRoot_cyclotomic (by omega)
+
+noncomputable def foldedReducedPoly (N : ℕ) : ℚ[X] :=
+  foldedInputPoly N %ₘ cyclotomic (4*N) ℚ
+
+theorem foldedReducedNormalization (N : ℕ) (h : 0 < N) :
+    (foldedReducedPoly N).eval₂ (algebraMap ℚ ℂ) (enlargedRoot N) /
+      (2*(N : ℂ)) = 1/(Real.sqrt (N : ℝ) : ℂ) := by
+  unfold foldedReducedPoly
+  rw [eval₂_modByMonic_eq_self_of_root (enlargedCycloRoot N h),
+      foldedInputPoly_eval]
+  exact foldedNormalization N h
+
+#print axioms foldedInputPoly_eval
+#print axioms enlargedRootPrimitive
+#print axioms foldedReducedNormalization
+
 end DASHI.ShorTauCetiGaussNormalizationExact
