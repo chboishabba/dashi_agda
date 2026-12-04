@@ -212,7 +212,67 @@ def common_history_projection(models, frequencies, max_rank):
         dynamic_error_certified=False,physical_admission=False)
 
 
-def reference_history_search(models,case):
+
+def full_reference_periodic(models,path,dt,incident,max_iterations=80):
+    """Replay on original sparse causal geometry, not projected coordinates.
+    Fixed S,J,ports and convex D family paid by common_history_projection.
+    Normalized reference work only, zero-cost material chart. Numerical
+    periodic fixed point with residual check, not physical restoration.
+    """
+    from scipy.sparse.linalg import gmres
+    path,dt,a=map(lambda x:np.asarray(x,float),(path,dt,incident))
+    S,D,J,P,B=models["median"]
+    if path.shape!=(len(dt)+1,2) or a.shape!=(len(dt),P.shape[1]) or not np.array_equal(path[0],path[-1]) or not all(np.isfinite(x).all() for x in (path,dt,a)) or np.any(dt<=0) or np.any(path<0) or np.any(path.sum(axis=1)>1) or type(max_iterations)!=int or max_iterations<1:
+        raise ValueError("full reference support")
+    C=diags(1/np.sqrt(S.diagonal()))
+    M=(C@S@C).tocsc();Jr=(C@J@C).tocsc()
+    K=C@P;V=C@B;R=V@V.T;portloss=K@K.T
+    Ds=[(C@models[k][1]@C).tocsc() for k in ("median","day","night")]
+    factors=[];cached={}
+    for i,h in enumerate(dt):
+        q=(path[i]+path[i+1])/2;key=(float(h),*map(float,q))
+        if key not in cached:
+            H=(1-q.sum())*Ds[0]+q[0]*Ds[1]+q[1]*Ds[2]
+            A=Jr-H-R-portloss
+            cached[key]=(splu((M-h*A/2).tocsc()),(M+h*A/2).tocsr(),H)
+        factors.append(cached[key])
+    def advance(y,forced,ledger=False):
+        y=y.copy();start=y.copy()
+        work=dict(incident=0.,outgoing=0.,natural=0.,environment=0.,receiver=0.)
+        for i,(fac,right,H) in enumerate(factors):
+            h=dt[i];rhs=right@y
+            if forced:rhs=rhs+2*h*(K@a[i])
+            z=fac.solve(rhs)
+            if ledger:
+                x=(y+z)/2;b=a[i]-K.T@x
+                incoming=float(h*(a[i]@a[i]));outgoing=float(h*(b@b))
+                work["incident"]+=incoming;work["outgoing"]+=outgoing
+                work["natural"]+=incoming-outgoing
+                work["environment"]+=float(h*x@(H@x))
+                r=V.T@x;work["receiver"]+=float(h*(r@r))
+            y=z
+        if ledger:
+            work["storage"]=float((y@(M@y)-start@(M@start))/2)
+            work["residual"]=work["natural"]-work["environment"]-work["receiver"]-work["storage"]
+            work["field_return_energy_norm"]=float(np.sqrt(max(0.,(y-start)@(M@(y-start)))))
+            work["initial_energy_norm"]=float(np.sqrt(max(0.,start@(M@start))))
+            return work
+        return y
+    N=M.shape[0];offset=advance(np.zeros(N),True)
+    op=LinearOperator((N,N),matvec=lambda x:x-advance(x,False),dtype=float)
+    p,info=gmres(op,offset,rtol=1e-10,atol=1e-12,restart=min(30,N),
+                 maxiter=max_iterations,callback=lambda r:None,callback_type="legacy")
+    work=advance(p,True,True)
+    work["gmres_info"]=int(info)
+    work["resolved"]=bool(info==0 and all(np.isfinite(x).all() for x in (p,offset)) and
+        abs(work["residual"])<=1e-7*max(1.,work["incident"]) and
+        abs(work["storage"])<=1e-7*max(1.,work["incident"]) and
+        work["field_return_energy_norm"]<=1e-7*max(1.,work["initial_energy_norm"]))
+    work["physical_admission"]=False
+    return work
+
+
+def reference_history_search(models,case,checkpoint=None):
     """Actual global REFERENCE matrix history search, no physical actuator.
 
     One unit incident WORK per scenario, fixed artificial source columns,
@@ -248,10 +308,36 @@ def reference_history_search(models,case):
         z["best"]["reference_drag_action"]=drag_action
         z["best"]["break_even_identity_drag_scale"]=max(0.,margin)/drag_action if drag_action>0 and margin>0 else None
         z["best"]["positive_zero_cost_margin"]=margin>0
-    return dict(scope="ACTUAL_ASSEMBLED_REFERENCE_HISTORY_NOT_PHYSICAL_TRAJECTORY",
+    result=dict(scope="ACTUAL_ASSEMBLED_REFERENCE_HISTORY_NOT_PHYSICAL_TRAJECTORY",
                 projection=audit,search=z,case=case,unit_incident_work_per_scenario=1,
                 actual_source_covariance=None,actual_control_metric=None,
-                actual_restored_physical_trajectory=None,physical_admission=False)
+                actual_restored_physical_trajectory=None,physical_admission=False,
+                full_replay=dict(status="PENDING" if z.get("best") is not None else "NO_REDUCED_CANDIDATE",rows=[]))
+    if checkpoint is not None:checkpoint(result)
+    if z.get("best") is not None:
+        p=np.asarray(z["best"]["path"])
+        for i,sc in enumerate(scenarios):
+            try:
+                arms=[full_reference_periodic(models,np.tile(q,(steps+1,1)),dt,sc["incident"],
+                    case.get("max_full_iterations",80)) for q in ([0.,0.],[1.,0.],[0.,1.])]
+                candidate=full_reference_periodic(models,p,dt,sc["incident"],case.get("max_full_iterations",80))
+                ok=all(x["resolved"] for x in [*arms,candidate])
+                base=max(x["receiver"] for x in arms) if ok else None
+                row=dict(scenario=i,static=arms,candidate=candidate,resolved=ok,
+                         incremental_zero_cost=None if not ok else candidate["receiver"]-base)
+            except (ValueError,RuntimeError,np.linalg.LinAlgError) as e:
+                row=dict(scenario=i,resolved=False,reason=str(e))
+            result["full_replay"]["rows"].append(row)
+            if checkpoint is not None:checkpoint(result)
+        rows=result["full_replay"]["rows"]
+        complete=all(row["resolved"] for row in rows)
+        margin=min(row["incremental_zero_cost"] for row in rows) if complete else None
+        action=z["best"]["reference_drag_action"]
+        result["full_replay"].update(status="NUMERICAL_REPLAY" if complete else "UNRESOLVED",
+            robust_zero_cost_incremental_J=margin,
+            break_even_identity_drag_scale=margin/action if margin is not None and margin>0 and action>0 else None,
+            physical_admission=False,restoration_certified=False)
+    return result
 
 
 def main():
@@ -304,7 +390,10 @@ def main():
     data.update(states=N,angular_channels_per_boundary=n,return_labels=len(rows))
     if a.trajectory_case is not None:
         case=json.loads(a.trajectory_case.read_text())
-        result=reference_history_search(models,case)
+        def checkpoint(result):
+            result["input_hashes"]=hashes
+            save(a.out,result)
+        result=reference_history_search(models,case,checkpoint)
         result["input_hashes"]=hashes
         save(a.out,result)
         print(json.dumps({"scope":result["scope"],"status":result["search"]["status"]}),flush=True)
