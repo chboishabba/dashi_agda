@@ -132,6 +132,46 @@ def compile_wire_qft(n,sign=1):
     assert counts["H"]==e and counts["CP"]==e*(e-1)//2 and counts["SWAP"]==e//2
     return tuple(trace)
 
+def sqir_wire_chart(n):
+    # inQWIRE/SQIR examples/examples/QPE.v, blob
+    # 5be98119696c6f159b1b0cc8627eb6053e39b9a7.
+    # QFT: H 0, rotations from controls 1..n-1, recurse on
+    # shifted wires. SQIR wire 0 is most significant.
+    e=n.bit_length()-1
+    ops=[]
+    for i in range(e):
+        t=e-1-i
+        ops.append(("H",t,0,0))
+        for j in range(i+1,e):
+            ops.append(("CP",t,e-1-j,4*n//(1<<(j-i+1))))
+    # Reverse-qubits swaps are unordered pairs.
+    for i in range(e//2):
+        ops.append(("SWAP",i,e-1-i,0))
+    return tuple(ops)
+
+def public_wire_phase_check(n,trace):
+    # Check the path phase of the literal instruction list, on public
+    # basis paths only. After H, that wire's bit is the pre-reversal
+    # output bit; before H it remains the original input bit.
+    e=n.bit_length()-1; M=4*n
+    assert trace==sqir_wire_chart(n)
+    for x in range(n):
+        for y in range(n):
+            bits=[(x>>i)&1 for i in range(e)]
+            exp=0
+            for op,t,c,p in trace:
+                if op=="H":
+                    v=(y>>(e-1-t))&1
+                    exp+=M//2*bits[t]*v
+                    bits[t]=v
+                elif op=="CP":
+                    exp+=p*bits[t]*bits[c]
+                elif op=="SWAP":
+                    bits[t],bits[c]=bits[c],bits[t]
+                else:raise Refusal("unknown wire instruction")
+            assert sum(v<<i for i,v in enumerate(bits))==y
+            assert (exp-4*x*y)%M==0
+
 def replay_wire_qft(C,m,table,trace,reverse=False):
     # Explicit amplitude simulation of wire gates, separately charged
     # from logical wire instructions. Target fibres are spectators.
@@ -402,6 +442,7 @@ def main():
         # Independent wire-QFT model on the same original public
         # prefix tables, with inverse and every basis vector control.
         wire=compile_wire_qft(n)
+        public_wire_phase_check(n,wire)
         wm=Meter(10**7)
         assert replay_wire_qft(C,wm,a[1][1],wire)==a[1][2]
         assert replay_wire_qft(C,Meter(10**7),a[1][2],wire,reverse=True)==a[1][1]
