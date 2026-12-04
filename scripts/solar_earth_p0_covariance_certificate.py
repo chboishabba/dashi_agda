@@ -89,7 +89,9 @@ def selftest():
     r=restored_leakage_bound(dict(common_incident_J=[8,10],baseline=arm(6),candidate=arm(4)))
     assert r["absolute_J"]==["4","6"] and r["incremental_J"]==["2","2"]
     assert r["conditional_status"]=="CONDITIONAL_POSITIVE"
-    print("6 exact covariance/leakage controls PASS")
+    r=inventory_separation(dict(inventory_map=[[1],[-1]],target_delta=[2,-2],velocity_cap=[1],dual_direction=[1,-1]))
+    assert r["conditional_exclusion"] and r["strict_gap"]=="2"
+    print("7 exact covariance/leakage/inventory controls PASS")
 
 
 def restored_leakage_bound(case):
@@ -123,11 +125,32 @@ def restored_leakage_bound(case):
                 conditional_status=status,exact_for_supplied_intervals=True,
                 physical_admission=False,restoration_certified=False)
 
+
+def inventory_separation(case):
+    """Exact support-function certificate for d=A v, |v_j|<=cap_j.
+    A must be the actual rational inventory map dt*(G^T kron I)*W;
+    this routine does not certify that upstream physical map.
+    Donor constraints can only further restrict this outer box.
+    """
+    A=[[rational(x) for x in row] for row in case["inventory_map"]]
+    d=list(map(rational,case["target_delta"]))
+    cap=list(map(rational,case["velocity_cap"]))
+    lam=list(map(rational,case["dual_direction"]))
+    if not A or not cap or len(A)!=len(d) or len(lam)!=len(d) or any(len(row)!=len(cap) for row in A) or min(cap)<0:
+        raise ValueError("inventory separation support")
+    projection=sum((a*b for a,b in zip(lam,d)),Q(0))
+    upper=sum((cap[j]*abs(sum((lam[i]*A[i][j] for i in range(len(d))),Q(0))) for j in range(len(cap))),Q(0))
+    gap=abs(projection)-upper
+    return dict(projection=str(projection),support_upper=str(upper),strict_gap=str(gap),
+                conditional_exclusion=gap>0,exact_for_supplied_rational_map=True,physical_admission=False)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--input",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.selftest:selftest()
     else:
         if not a.input or not a.out:p.error("input and out")
         case=json.loads(a.input.read_text())
-        r=restored_leakage_bound(case) if "common_incident_J" in case else dual_bound(case);tmp=a.out.with_suffix(".tmp")
+        r=(inventory_separation(case) if "inventory_map" in case else
+           restored_leakage_bound(case) if "common_incident_J" in case else dual_bound(case));tmp=a.out.with_suffix(".tmp")
         tmp.write_text(json.dumps(r,indent=2)+"\n");tmp.replace(a.out)
