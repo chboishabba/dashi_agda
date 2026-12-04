@@ -239,7 +239,7 @@ nativeDegreeLaw k with selectedMonicDegree (suc k) (familyTable nativeTails k)
   trans (sym (cong (_+ nativeDegree k) (trans len (selectedDegreeExact (suc k) k))))
     (trans (sym degree) (trans (cong length tailsEq)
       (trans (LP.length-++ (replicate k 0ℚ))
-        (trans (cong (_+ 1) (LP.length-replicate k 0ℚ)) (+-comm k 1)))))
+        (trans (cong (_+ 1) (LP.length-replicate k {x = 0ℚ})) (+-comm k 1)))))
   where
     productEval : ∀ x → eval x (1ℚ ∷ rs) ≡ eval x (xnMinusOne (suc k))
     productEval x = trans (cong (eval x) (sym product))
