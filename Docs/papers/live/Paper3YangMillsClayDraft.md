@@ -257,6 +257,21 @@ The existing microscopic moment theorem gives a useful partial contact estimate.
 \]
 up to fixed logarithmic factors if the actual mixing satisfies the stated bounds. The complement and partial-diagonal OPE coefficients and Ward-compatible contact choices remain open.
 
+### 5.2.1 Actual microscopic Gaussian curvature tangent
+
+The original stationary-source exponential moments, exact compact-link Haar identities and literal covariant curl give a new local identification, in the weak-coupling limit **in lattice units**. Put \(g=\beta^{-1/2}\). Root each plaquette at a common origin using fixed finite lattice paths and let \(F_g\) be its Lie-projected anti-Hermitian part divided by \(g\). Every fixed contractible loop has chordal distance from the identity \(O_{L^p}(g)\), by the original plaquette moment and a finite square filling. Thus actual root-gauged links have this bound on fixed patches. The oriented plaquette product gives \(dF_g=O_{L^p}(g)\) on every fixed cube. For a finite-support link variation \(h\), use root-colour generators transported to the varied link along a path avoiding that link (zero Haar divergence). The original score is \(gD_hS=F_g(dh)+O_{L^p}(g)\), and \(gD_hF_g(f)=\langle dh,f\rangle+O_{L^p}(g)\) for fixed finite curvature test \(f\); derivatives of the rooted transport contribute only \(O_{L^p}(g)\) by the plaquette commutator. The exact Haar identity therefore fixes the limiting characteristic equation
+\[
+ \mathbb E[F(dh)e^{iF(f)}]=i\langle dh,f\rangle\mathbb E[e^{iF(f)}].
+\]
+Uniform local moments give subsequential finite-dimensional laws with \(dF=0\). The discrete heat/Hodge decomposition recovers all orientation- and colour-wise zero-sum tests from the exact Gaussian curl directions. Their covariance is the orthogonal \(\ell^2\) projection \(P\) onto the closure of the range of the discrete exterior derivative on one-forms. The only remaining possible sector is a spatially and temporally constant random two-form \(H\); it is not assumed independent of the Gaussian part. For each plane component, site reflection across an active axis reverses its sign. The original site RP at two opposite distant plaquettes then implies \(0\le-\mathbb E H_c^2\), since the Gaussian covariance and the cross correlations with the constant component decay (the latter form an \(\ell^2\) sequence by the covariance contraction). Thus \(H=0\). All local subsequential limits coincide: for every fixed compact simple group, as \(\beta\to\infty\) and all spatial side lengths diverge in lattice units, the stationary normalized rooted curvature converges jointly in law and polynomial moments to a centered Gaussian with covariance \(P\).
+
+This identifies an actual nonredundant magnetic comparator. With \(w_\mu(k)=4\sin^2(k_\mu/2)\), the limiting same-colour spatial-plane covariance at \(n\) temporal lattice steps is
+\[
+ C_{12}(n)=\int_{\mathbb T^4}e^{ink_0}
+ \frac{w_1+w_2}{\sum_\mu w_\mu}\frac{d^4 k}{(2\pi)^4}.
+\]
+It is positive and bounded below by \(c n^{-4}\) for large \(n\), by integrating the temporal resolvent and restricting the spatial momenta to order \(1/n\). Hence the connected squared-curvature covariance converges at each fixed \(n\) to \(2\dim(G)C_{12}(n)^2>0\). This also excludes a gap bounded away from zero in lattice units on the weak-coupling large-volume sequence. It does not give a positive lower bound in physical units. The proof takes the coupling limit at fixed lattice supports, and **does not** justify reversing that limit with \(n\sim t/a\), or identifying the resulting Gaussian tangent with the interacting continuum. Physical-scale normalization, running coupling, renormalized marked remainder, stress/OPE and separated noncollapse still have to be established on the selected trajectory. See [original stationary source, §10](../../physics/YMClayTerminalAllGroupUniformMarkedUV20261204.md), commit 6d3edb95; the exact finite incidence/Hodge check 17bf2c30 passes 9,366 assertions but is not a continuous-measure or kernel acceptance result.
+
 ### 5.3 Noncollapse and finite mass on the same system
 
 In the normalized free reference (linear connection covariance \(\delta_{\mu\nu}\delta_{ab}/(4\pi^2|x|^2)\)), the separated magnetic component has covariance
