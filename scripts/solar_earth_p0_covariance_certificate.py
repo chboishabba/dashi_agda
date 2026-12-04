@@ -83,11 +83,51 @@ def selftest():
     # Non-real Hermitian matrix with eigenvalues 0,2.
     case=dict(F=dict(real=[[1,0],[0,1]],imag=[[0,1],[-1,0]]),residual_eigen_interval=[0,2],energy_J=[1,1])
     r=dual_bound(case);assert r["lower_J"]=="0" and r["upper_J"]=="2"
-    print("5 exact covariance controls PASS")
+    keys=("outgoing","environment","parasitic","exported_heat","unrecovered_actuation","other_cost")
+    def arm(out):
+        return dict(leakage_J={k:[out,out] if k=="outgoing" else [0,0] for k in keys},storage_change_J=[0,0])
+    r=restored_leakage_bound(dict(common_incident_J=[8,10],baseline=arm(6),candidate=arm(4)))
+    assert r["absolute_J"]==["4","6"] and r["incremental_J"]==["2","2"]
+    assert r["conditional_status"]=="CONDITIONAL_POSITIVE"
+    print("6 exact covariance/leakage controls PASS")
+
+
+def restored_leakage_bound(case):
+    """Exact rational conditional terminal for a shared incident budget.
+    Given independently valid bounds on nonnegative leakages, not
+    numerical estimates masquerading as physical interval certificates.
+    All named partitions are required, and both storage differences must
+    be exactly zero in the supplied interval. This does not establish
+    full coordinate restoration or nonempty physical admissible support.
+    """
+    keys={"outgoing","environment","parasitic","exported_heat","unrecovered_actuation","other_cost"}
+    p=interval(case["common_incident_J"])
+    if p[0]<0:raise ValueError("nonnegative incident")
+    def arm(a):
+        if set(a["leakage_J"])!=keys:raise ValueError("complete leakage partition")
+        if interval(a["storage_change_J"])!=(Q(0),Q(0)):raise ValueError("not restored energy")
+        items=[interval(a["leakage_J"][k]) for k in sorted(keys)]
+        if any(a<0 for a,b in items):raise ValueError("nonnegative leakage")
+        return tuple(sum((a[i] for a in items),Q(0)) for i in (0,1))
+    a,b=arm(case["baseline"]),arm(case["candidate"])
+    absolute=(p[0]-b[1],p[1]-b[0])
+    incremental=(a[0]-b[1],a[1]-b[0])
+    status=("CONDITIONAL_POSITIVE" if min(absolute[0],incremental[0])>0
+            else "CONDITIONAL_EXCLUDED" if min(absolute[1],incremental[1])<=0
+            else "UNKNOWN")
+    # Necessary candidate leakage must be strictly below both caps.
+    return dict(absolute_J=list(map(str,absolute)),incremental_J=list(map(str,incremental)),
+                leakage_baseline_J=list(map(str,a)),leakage_candidate_J=list(map(str,b)),
+                necessary_leakage_strict_upper_J=str(min(p[1],a[1])),
+                sufficient_leakage_strict_upper_J=str(min(p[0],a[0])),
+                conditional_status=status,exact_for_supplied_intervals=True,
+                physical_admission=False,restoration_certified=False)
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--input",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.selftest:selftest()
     else:
         if not a.input or not a.out:p.error("input and out")
-        r=dual_bound(json.loads(a.input.read_text()));tmp=a.out.with_suffix(".tmp")
+        case=json.loads(a.input.read_text())
+        r=restored_leakage_bound(case) if "common_incident_J" in case else dual_bound(case);tmp=a.out.with_suffix(".tmp")
         tmp.write_text(json.dumps(r,indent=2)+"\n");tmp.replace(a.out)
