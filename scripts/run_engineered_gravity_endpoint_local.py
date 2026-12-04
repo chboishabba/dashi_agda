@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w89_canonical_weld.py",
     "check_engineered_gravity_w88_dipole.py",
     "check_engineered_gravity_w87_angular_coercivity.py",
     "check_engineered_gravity_w86_accessible_geometry.py",
@@ -186,6 +187,7 @@ CORE=(
     "check_tov_polar_localization_sweep.py",
 )
 RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w89_canonical_weld.py",
     "check_engineered_gravity_w88_dipole.py",
     "check_engineered_gravity_w87_angular_coercivity.py",
     "check_engineered_gravity_w86_accessible_geometry.py",
@@ -220,12 +222,30 @@ def main():
     p.add_argument("--resume",action="store_true")
     p.add_argument("--only",action="append",default=[])
     p.add_argument("--w69-archive",type=Path,help="Exact historical W69 ZIP; default is repository artifact path")
+    p.add_argument("--native-histories",action="store_true",help="Opt in to original G3/G4 finite captures and pinned downstream consumers")
     args=p.parse_args()
     if args.timeout<=0: raise ValueError("positive timeout required")
     root=Path(__file__).resolve().parent
     work=args.work.resolve(); work.mkdir(parents=True,exist_ok=True)
     ledger=work/"ledger.json"
-    names=CORE+(DONORS if args.donors else ())
+    # Native finite capture/receiver stages reuse literal W13.1/W86 owners.
+    # These are not continuum or physical acceptance. All required inputs and
+    # outputs are hash-bound; an analytic-only consumer cannot satisfy them.
+    native={}
+    if args.native_histories:
+        for lane in ("G3","G4"):
+            prefix="native_"+lane.lower()
+            meta=work/(prefix+".json"); raw=meta.with_suffix(".npz")
+            native[prefix+"_capture"]=("check_engineered_gravity_original_history_receiver.py",
+                ["--lane",lane,"--n","9","--R",".25","--steps","2","--dt",".002","--output",str(meta)],[],[meta,raw],[])
+            out=work/(prefix+"_subsidiary.json")
+            native[prefix+"_subsidiary"]=("check_engineered_gravity_subsidiary_history.py",
+                ["--history",str(meta),"--receipt",str(out)],[meta,raw],[out],[prefix+"_capture"])
+            if lane=="G4":
+                out=work/(prefix+"_exchange.npz")
+                native[prefix+"_exchange"]=("check_engineered_gravity_g4_history_exchange.py",
+                    [str(meta),"--output",str(out)],[meta,raw],[out],[prefix+"_capture"])
+    names=CORE+(DONORS if args.donors else ())+tuple(native)
     if len(names)!=len(set(names)):raise ValueError("duplicate checker registrations")
     if args.only:
         unknown=set(args.only)-set(names)
@@ -238,7 +258,8 @@ def main():
         return subprocess.check_output(["git",*cmd],cwd=repo,text=True).strip()
     identity={"head":git("rev-parse","HEAD"),"dirty":git("status","--porcelain","--untracked-files=no"),"python":sys.version,"timeout":args.timeout}
     archive=(args.w69_archive or repo/"Artifacts/engineered-gravity/W69_radial_replay_receipts.zip").resolve()
-    if "check_engineered_gravity_w88_dipole.py" in names:
+    archive_checks={"check_engineered_gravity_w88_dipole.py","check_engineered_gravity_w89_canonical_weld.py"}
+    if archive_checks.intersection(names):
         identity["w69_archive_sha256"]=hashlib.sha256(archive.read_bytes()).hexdigest() if archive.is_file() else None
     if args.resume and identity["dirty"]: raise SystemExit("resume requires clean tracked checkout")
     old=json.loads(ledger.read_text()) if args.resume and ledger.exists() else {}
@@ -250,24 +271,38 @@ def main():
         temp.replace(ledger)
     failures=[]
     for name in names:
-        path=root/name; digest=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+        owner,extra,inputs,outputs,deps=native.get(name,(name,[],[],[],[]))
+        path=root/owner; digest=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
+        def hashes(paths):
+            return {str(p):hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None for p in paths}
+        input_hashes=hashes(inputs); output_hashes=hashes(outputs)
+        native_ready=all(v is not None for v in input_hashes.values()) and all(records.get(dep,{}).get("status")=="PASS" for dep in deps if dep in names)
         log=work/(name+".log")
         receipt=work/(name+".receipt.json") if name in RECEIPT_CHECKS else None
         prev=records.get(name,{})
         receipt_ok=receipt is None or (receipt.is_file() and hashlib.sha256(receipt.read_bytes()).hexdigest()==prev.get("receipt_sha256"))
-        if args.resume and receipt_ok and digest and prev.get("sha256")==digest and prev.get("status")=="PASS" and log.is_file() and hashlib.sha256(log.read_bytes()).hexdigest()==prev.get("log_sha256"):
+        native_ok=(name not in native or (native_ready and prev.get("input_hashes")==input_hashes
+                    and prev.get("output_hashes")==output_hashes and all(v is not None for v in output_hashes.values())))
+        if args.resume and native_ok and receipt_ok and digest and prev.get("sha256")==digest and prev.get("status")=="PASS" and log.is_file() and hashlib.sha256(log.read_bytes()).hexdigest()==prev.get("log_sha256"):
             print(name,"RESUMED PASS",flush=True);continue
         rec={"sha256":digest,"status":"BLOCKED" if digest is None else "RUNNING"}
         records[name]=rec;save()
-        if name=="check_engineered_gravity_w88_dipole.py" and identity["w69_archive_sha256"] is None:
+        if name in native:
+            rec["input_hashes"]=input_hashes
+            rec["scope"]="finite original-owner history only"
+            if not native_ready:
+                rec.update(status="BLOCKED",reason="required native capture missing or selected upstream stage not PASS")
+                save();print(name,rec["status"],flush=True);failures.append(name);continue
+        if name in archive_checks and identity["w69_archive_sha256"] is None:
             rec.update(status="BLOCKED",reason="missing exact W69 replay archive")
             save();print(name,rec["status"],flush=True);failures.append(name);continue
         if digest is not None:
-            command=[sys.executable,str(path)]
+            command=[sys.executable,str(path)]+extra
+            for output in outputs:output.unlink(missing_ok=True)
             if receipt is not None:
                 receipt.unlink(missing_ok=True)
                 command.extend(["--receipt",str(receipt)])
-            if name=="check_engineered_gravity_w88_dipole.py":command.extend(["--archive",str(archive)])
+            if name in archive_checks:command.extend(["--archive",str(archive)])
             with log.open("w") as out:
                 try:
                     result=subprocess.run(command,cwd=root,stdout=out,stderr=subprocess.STDOUT,timeout=args.timeout,env={**os.environ,"OPENBLAS_NUM_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
@@ -275,11 +310,15 @@ def main():
                 except subprocess.TimeoutExpired: rec.update(status="TIMEOUT")
                 except OSError as exc: rec.update(status="BLOCKED",reason=str(exc))
             rec["log_sha256"]=hashlib.sha256(log.read_bytes()).hexdigest()
+            if name in native and rec["status"]=="PASS":
+                rec["output_hashes"]=hashes(outputs)
+                if any(v is None for v in rec["output_hashes"].values()):
+                    rec.update(status="FAIL",reason="missing required native stage output")
             if receipt is not None and rec["status"]=="PASS":
                 if not receipt.is_file():rec.update(status="FAIL",reason="missing required receipt")
                 else:rec["receipt_sha256"]=hashlib.sha256(receipt.read_bytes()).hexdigest()
         save();print(name,rec["status"],flush=True)
         if rec["status"]!="PASS":failures.append(name)
     if failures: raise SystemExit("FAIL: "+", ".join(failures))
-    print("PASS selected symbolic diagnostics; NOT physical or native certification")
+    print("PASS selected symbolic/finite owner stages; NOT physical or continuum certification")
 if __name__=="__main__": main()
