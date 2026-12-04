@@ -97,6 +97,7 @@ def original_table_controls(C,target_count,slots):
     # alpha^2=1/n, not the same two normalization multiplications.
     direct=[[scale(C.fold(C.root(4*k*x) for x in range(n) if slots[x]==j),Q(1,n)) for j in range(target_count+1)] for k in range(n)]
     assert u==direct
+    forward_receipts(C,s,u)
     masses=C.masses(u)
     assert C.fold(masses)==ONE
     _,cuts=C.cuts(masses,Q(1,4),(8,32,128,512))
@@ -163,6 +164,27 @@ def folded_receipt(C):
     assert raw==add(scale(alpha,2*n),mul(C.p,q))
 
 
+def forward_receipts(C,t,u):
+    for k,row in enumerate(u):
+        for j,out in enumerate(row):
+            raw=[]
+            for x in range(C.n):
+                term=mul(mul(C.alpha,ONE+[Q(0)]*(4*k*x)),t[x][j])
+                raw=add(raw,term)
+            q,r=divide(C.p,raw)
+            assert r==out and raw==add(out,mul(C.p,q))
+
+
+def scalar_receipts(C):
+    a=C.alpha;raw=[]
+    for k,c in enumerate(reversed(a)):
+        raw=add(raw,[c]+[Q(0)]*((C.M-1)*k))
+    q,r=divide(C.p,raw)
+    assert r==C.star(a)==a and raw==add(r,mul(C.p,q))
+    raw=mul(a,a);q,r=divide(C.p,raw)
+    assert r==[Q(1,C.n)] and raw==add(r,mul(C.p,q))
+
+
 def scalar_magnitude_checks(C):
     n=C.n;L=2*n;M=4*n
     H=C.fold(C.root(a*a) for a in range(L))
@@ -217,6 +239,7 @@ def main():
         m,a=matrix_checks(C);matrices+=m;adjoints+=a;stars+=conjugation_checks(C)
         orientations+=uniform_orientation_checks(C);folded_receipt(C)
         sh,st=scalar_magnitude_checks(C);shifted+=sh;strides+=st
+        scalar_receipts(C)
         for slots in ([1]*n,[1+(x%3) for x in range(n)]):
             e,y,z=original_table_controls(C,3,slots);entries+=e;accepted+=y;refused+=z
         # Inversion and adjoint do not identify the positive branch.
@@ -228,6 +251,7 @@ def main():
         else:raise AssertionError('negative normalization accepted')
         print('dimension',n,'PASS, negative branch refused',flush=True)
     assert accepted+refused==1024
+    print("RECEIPTS",entries,"literal forward entries;",16,"scalar receipts",flush=True)
     print("SCALAR CONTROLS",degrees,"degree recurrences;",shifted,"shifted terms;",strides,"cyclic sums;",8,"magnitude and nonreal-phase controls",flush=True)
     print('UNIFORM ROUTE CONTROLS',roots,'reciprocal binomial units;',prior,'predecessor factor units;',len(table),'modulus cancellations;',orientations,'phase pair triples;',8,'folded conservation receipts',flush=True)
     print('PASS',checks,'difference inverse/order/sum triples;',matrices,'matrix products;',adjoints,'adjoint entries;',stars,'basis conjugation comparisons;',entries,'literal amplitude entries;',accepted,'admitted;',refused,'refused',flush=True)
