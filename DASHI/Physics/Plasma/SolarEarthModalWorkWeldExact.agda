@@ -482,3 +482,19 @@ pathDensityExchange mu f dt = R.solve-∀ mu f dt
 pathDensityLedger : (e k u c l w : ℚ) →
   (e + k + l - w) + (u + c + w) ≡ e + k + u + c + l
 pathDensityLedger e k u c l w = R.solve-∀ e k u c l w
+
+
+-- Two packet kinetic variance, scaled by total mass and twice energy.
+-- Positive mass, division, all-packet sum and vector positivity are
+-- separate lifts. Avoid subtracting nearly equal kinetic stores.
+packetMixingVariance : (a b u v : ℚ) →
+  (a + b) * (a * u * u + b * v * v)
+    - (a * u + b * v) * (a * u + b * v)
+  ≡ a * b * (u - v) * (u - v)
+packetMixingVariance a b u v = R.solve-∀ a b u v
+
+-- Given an exact discrete thermodynamic chain rule, the two effort
+-- pairings cancel the reversible force work. No analytic EOS asserted.
+entropyPathExchange : (mu t dn ds : ℚ) →
+  (0ℚ - (mu * dn + t * ds)) + (mu * dn + t * ds) ≡ 0ℚ
+entropyPathExchange mu t dn ds = R.solve-∀ mu t dn ds
