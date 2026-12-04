@@ -93,6 +93,39 @@ def leverage_direction(gradient, drag, duration, radius=None):
                 physical_admission=False,local_only=True)
 
 
+
+def joint_leverage(model, state, tangents, bins, drag, reachable_basis, duration, radius=None):
+    """Pull original scattering gradients back to one reachable material chart.
+
+    One fixed source history, same state map, same feasible direction
+    across every bin. Basis columns are supplied by the existing material
+    constraints, NOT inferred physical reachability. Bins carry disjoint
+    work durations and power-normalized source columns. Numerical local
+    proposal only; candidate must undergo original reverse_history or
+    catalogue replay, restoration and independent cost checks.
+    """
+    from solar_earth_p0_source_backreaction import leverage
+    q=np.asarray(state,float);B=np.asarray(reachable_basis,float);G=np.asarray(drag,float)
+    if q.ndim!=1 or not len(q) or B.ndim!=2 or B.shape[0]!=len(q) or not B.shape[1] or G.shape!=(len(q),len(q)) or not all(np.isfinite(x).all() for x in (q,B,G)) or not np.allclose(G,G.T) or np.linalg.eigvalsh(G).min()<0 or len(tangents)!=len(q) or not bins:
+        raise ValueError("common material chart")
+    u=np.zeros_like(q);a=np.zeros_like(q);total=0.;ids=set()
+    base=model(q)
+    for row in bins:
+        key=row["support_id"];dt=float(row["duration_s"])
+        if not key or key in ids or not row.get("common_frame_receipt") or not np.isfinite(dt) or dt<=0:
+            raise ValueError("disjoint common source support")
+        ids.add(key);total+=dt
+        z=leverage(base,row["incident"],row["omega"],tangents,row["efficiency"])
+        u+=dt*z["useful_gradient"];a+=dt*z["admission_gradient"]
+    if not np.isclose(total,duration):raise ValueError("complete duration")
+    z=leverage_direction(B.T@u,B.T@G@B,duration,radius)
+    d=B@z["displacement"]
+    return dict(**{k:v for k,v in z.items() if k!="displacement"},
+                displacement=d,proposed_state=q+d,admission_linear_change_J=float(a@d),
+                useful_work_gradient=u,admission_work_gradient=a,
+                physical_reachability_certified=False,restoration_certified=False)
+
+
 def excursion_optimum(gain_W, duration_s, hurdle_J, drag_distance_squared=None):
     """Solve coarse held-state excursion, not an actual physical path.
     Constant driver; transition work benefit equals reference (zero
@@ -121,7 +154,8 @@ def excursion_optimum(gain_W, duration_s, hurdle_J, drag_distance_squared=None):
         else:
             t=min(T,2*np.sqrt(d2/g));loss=0. if d2==0 else 4*d2/t
             benefit=g*(T-t)-loss
-            result.update(transition_s=t,hold_s=T-t,drag_floor_J=loss,
+            needed=((2*np.sqrt(d2)+np.sqrt(4*d2+T*h))/T)**2
+            result.update(minimum_gain_W_for_hurdle=needed,transition_s=t,hold_s=T-t,drag_floor_J=loss,
                           excursion_margin_J=benefit-h,
                           best_with_no_excursion_J=max(0.,benefit),
                           target_possible_by_excursion=benefit>=h)
@@ -139,7 +173,7 @@ def model_catalogue_inverse(rows, fractions, reference, passive_indices, duratio
     T,h,c=map(float,(duration_s,target_increment_W,extra_cost_W))
     if P.ndim!=2 or not P.size or f.shape!=(P.shape[1],) or not np.isfinite(P).all() or not np.isfinite(f).all() or np.min(P)<0 or np.min(f)<0 or np.max(f)>1 or not np.isfinite([T,h,c]).all() or T<=0 or h<0 or c<0:
         raise ValueError("common route support")
-    if type(reference)!=int or not 0<=reference<len(P) or not passive_indices or any(type(i)!=int or not 0<=i<len(P) for i in passive_indices):
+    if type(reference)!=int or not 0<=reference<len(P) or reference not in passive_indices or any(type(i)!=int or not 0<=i<len(P) for i in passive_indices):
         raise ValueError("passive/reference scope")
     u=P@f;best=max(float(u[i]) for i in passive_indices)
     gap=max(0.,best-u[reference])
@@ -182,6 +216,11 @@ def selftest():
                 assert np.isclose(o['absolute'],cp['natural']-cp['environment']-cp['parasitic']-cp['drag']-(cp['charged']-cp['controller'])-cost); checks+=1
     z=leverage_direction([8.],[[1.]],1.)
     assert np.allclose(z["displacement"],[1.]) and np.isclose(z["linear_relaxed_increment_J"],4.);checks+=1
+    model=lambda q:tuple(np.array([[x]],float) for x in (1.,.4,0.,.6,.8+q[0]))
+    tangent=[tuple(np.array([[x]],float) for x in (0.,0.,0.,0.,1.))]
+    zz=joint_leverage(model,[0.],tangent,[dict(support_id="fixture",duration_s=1.,
+        common_frame_receipt="fixture",incident=[[1.]],omega=.5,efficiency=1.)],[[1.]],[[1.]],1.,.1)
+    assert np.linalg.norm(zz["displacement"])<=.1+1e-12 and zz["linear_relaxed_increment_J"]>=0;checks+=1
     z=excursion_optimum(16,2,16,1)
     assert z["max_drag_distance_squared"]==1 and np.isclose(z["excursion_margin_J"],0);checks+=1
     z=model_catalogue_inverse([[9,1],[8,1]],[1,1],1,[0,1],1,1,0)
