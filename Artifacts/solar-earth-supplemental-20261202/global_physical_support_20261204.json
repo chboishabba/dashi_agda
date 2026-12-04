@@ -1,0 +1,143 @@
+{
+  "scope": "EXECUTED_CONDITIONAL_PARTIAL_CLIMATOLOGY_NOT_EVENT_PHYSICAL_ADMISSION",
+  "source_geometry": "cached reconstructed 576 IGRF paths, 96 segments each",
+  "geometry_sha256": "ef8f2dbf3d38446835281cbf04231a72c4331be9a8f4a208d0bd0f3c84248bb7",
+  "audit_blob_local": "27ead338e3b8ae197714c4a5b823f761ba9e37f7",
+  "full_receipt_sha256": "a1bf516952af1ba0820f2860940fab695112a499299533559752a4d129f23c5a",
+  "donor_sha256": "9e41a130ce84a15f1c33ecce4b784ede12e56dc1d467f9d2fc6483d485602e5e",
+  "coefficient_sha256": "3af771fe4580840448d58f1bb8470fd2b93fee3aa5551fa62babfa897b69bbd7",
+  "paths": 576,
+  "candidate_model_paths": 263,
+  "complete_paths": 0,
+  "candidate_cells": 19262,
+  "total_cells": 55296,
+  "candidate_unweighted_length_fraction": 0.5914529888250549,
+  "quantiles": [
+    0,
+    0.5,
+    1
+  ],
+  "apex_RE": [
+    1.054698601589038,
+    1.4413367468659686,
+    3.896354059379373
+  ],
+  "light_time_s": [
+    0.006983788869378464,
+    0.036467310510676976,
+    0.18600889573424836
+  ],
+  "proton_gyro_min_Hz": [
+    7.358201338604433,
+    155.1924255776364,
+    474.7035622569802
+  ],
+  "oxygen_gyro_min_Hz": [
+    0.45988758366277704,
+    9.699526598602276,
+    29.668972641061263
+  ],
+  "partial_time_s": {
+    "H": [
+      1.8549084828794928,
+      6.711875231209501,
+      44.150736572053965
+    ],
+    "O": [
+      7.419118766129765,
+      26.846586372000765,
+      176.60035055410665
+    ]
+  },
+  "speed_m_s": {
+    "H": [
+      553135.6820687151,
+      10791291.438083757
+    ],
+    "O": [
+      138284.14118344596,
+      2699462.905519463
+    ]
+  },
+  "H_partial_to_full_light_ratio": [
+    47.40529709,
+    99.82278798,
+    237.35819944
+  ],
+  "screen_columns": [
+    "f_Hz",
+    "H_count",
+    "O_count"
+  ],
+  "screen_rows": [
+    [
+      0.01,
+      576,
+      576
+    ],
+    [
+      0.1,
+      576,
+      554
+    ],
+    [
+      1,
+      568,
+      280
+    ],
+    [
+      3,
+      531,
+      0
+    ],
+    [
+      5,
+      487,
+      0
+    ],
+    [
+      7.83,
+      408,
+      0
+    ],
+    [
+      10,
+      374,
+      0
+    ],
+    [
+      14.3,
+      304,
+      0
+    ],
+    [
+      20,
+      233,
+      0
+    ],
+    [
+      26,
+      175,
+      0
+    ],
+    [
+      32,
+      127,
+      0
+    ]
+  ],
+  "elapsed_s": 0.4887181789999886,
+  "physical_admission": false,
+  "full_path_time": null,
+  "observed_source_covariance": null,
+  "full_receipt_and_cached_geometry_not_committed": true,
+  "exact_native_replay": false,
+  "ci": false,
+  "limitations": [
+    "altitude and apex proxy only, not verified plasmapause or magnetic coordinate join",
+    "midpoint magnetic field and endpoint altitude screens, not interval bounds",
+    "pure H and O conditional cases not composition bounds",
+    "threshold 0.1 gyrofrequency is chosen screening criterion not universal validity theorem",
+    "arithmetic sampled path lengths not quadrature-weighted planetary area"
+  ]
+}
