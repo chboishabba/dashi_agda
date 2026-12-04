@@ -146,3 +146,55 @@ Native source body b5f33436 extends EXISTING BalabanP33EffectiveSchurGapStepExac
 ### Independent finite exact check
 
 b7568f84 scripts/check_ym_terminal_coarse_residual.py, committed blob cedfd3e38f3ba2b2d7a4ce74ef9c8df0cf7fcd27. Local timeout 90s PASS: actual finite Q8 gauge-integrated spatial four-edge cycle temporal-only slab (no spatial plaquettes), with the same convolution as the earlier exact temporal-sum comparator. Stationary law uniform, actual center-membership holonomy readout. Exact posterior minorization kappa=660736/711361; exact retained compression gap delta=2819200/2825761; denominator-cleared full floor gamma=465686732800/3946411646369. All principal minors of T, posterior conditional variance minus kappa times fibre variance, twice the actual transfer Dirichlet form minus posterior variance, and the final centered gap form were nonnegative (1020/1020 counted minors). Local test used the exact needed donor function definitions copied from the fetched existing script; new script blob read back matches local bytes. No continuum, continuous-group, or four-dimensional uniform constant asserted. No kernel or CI.
+
+
+## 8. Exact physical slab memory elimination and bidirectional gap criterion (GRQFT cross-weld)
+
+2026-12-04. Work on the actual original stationary Wilson physical gauge-invariant centered Hilbert space of §7, not a toy update rule, auxiliary Langevin generator, or a bare restart. Reuse BalabanDirectTransferSchurGapWeldExact, BalabanP33EffectiveSchurGapStepExact, BalabanP33ProjectionSchurCrossPollinationExact, and §7's exact conditional projection. The new source-facing route is an alternative to the conditional-posterior forgetting test, not another mandatory Clay terminal. Standard Schur/Feshbach and Mori–Zwanzig projection mathematics is prior art (Bach–Fröhlich–Sigal DOI 10.1006/aima.1998.1733; Lüscher DOI 10.1007/BF01614090). This is the specialization to the existing physical slab and its complete retained/residual algebra.
+
+Let T=P^b be the literal positive self-adjoint contraction at b a -> tau>0, acting on the centered Hilbert space. Write E for the orthogonal conditional projection on the actual physical retained algebra and F=I-E. These preserve the centered space. In the orthogonal splitting let
+    T = [[A,B],[B*,C]],  A=ETE, B=ETF, C=FTF,
+where identities in each formula mean identities on the indicated summand. T need not preserve the range of E. Starting from (p0,r0), the exact projected recurrence is
+    p_(n+1)=A p_n + B C^n r0 + sum_(j=0)^(n-1) B C^(n-1-j) B* p_j.
+Proof: r_(n+1)=B* p_n+C r_n; substitute its iterated formula into p_(n+1)=A p_n+B r_n. In particular E T² E-A²=BB*; exact retained semigroup at integer slab times holds iff B=0. Each memory operator M_k=B C^k B* is positive because C>=0. No independent resampling or assumed Markovian coarse evolution is allowed.
+
+### 8.1 Necessary and sufficient quantitative cut
+
+Assume I-C>=kappa I, 0<kappa<=1, on the COMPLETE centered residual space. Define K=(I-C)^(-1)B*, S=I-A-B(I-C)^(-1)B*. These use the actual physical T. For f=p+r,
+    <f,(I-T)f> = <p,Sp> + <r-Kp,(I-C)(r-Kp)>.
+This is the exact orthogonal completion of the quadratic form, by expanding the square. Thus S>=0 and <p,Sp>=inf_r <p+r,(I-T)(p+r)>. If the full gap form is >=gamma I, then I-C>=gamma I and S>=gamma I (take r=Kp); hence these conditions are necessary uniformly, not just sufficient. They do not require §7's stronger posterior contraction on X|C(X),Y.
+
+Conversely suppose S>=delta I with delta>0. Since T²<=T, its residual corner gives B*B<=C-C². Multiplication by (I-C)^(-1) on both sides and functional calculus yield K K*<=C(I-C)^(-1)<=((1-kappa)/kappa)I. Hence ||K||²<=(1-kappa)/kappa. Write z=r-Kp. Then
+    ||f||² <= (1+2||K||²)||p||² + 2||z||²,
+    <f,(I-T)f> >= delta||p||²+kappa||z||².
+A sufficient floor is
+    gamma=min(delta*kappa/(2-kappa), kappa/2).
+This is a single physical-slab estimate with no successive UV loss product. Uniform positive kappa,delta give a positive same-H physical gap by the already existing selected Gram passage, m>=-log(1-gamma)/tau. If the full cutoff slab has a common gap gamma, both input margins can be chosen >=gamma. Centered zero modes are excluded by this form; constants were removed before compression.
+
+### 8.2 Positive memory tail and finite certification target
+
+S=I-A-sum_(k>=0) M_k, convergent in operator norm if kappa>0. For N>=0,
+    0 <= sum_(k>=N) M_k
+       = B C^N (I-C)^(-1) B*
+       <= (1-kappa)^N B (I-C)^(-1) B*
+       <= (1-kappa)^N I.
+The last bound is S>=0 and A>=0, not an assumption of small off-diagonal coupling. Therefore it suffices to prove on the actual retained algebra
+    A + sum_(k=0)^(N-1) M_k <= (1-eta) I,
+    eta > (1-kappa)^N.
+Then delta=eta-(1-kappa)^N>0. Conversely if S>=delta I, every partial sum has margin at least delta, and N can be chosen to make the tail <delta/2, uniformly if kappa,delta are uniform. This turns the whole B cut into a finite number of complete-algebra positive-form estimates at a single physical resolution, once residual coercivity is derived. N is a physical slab-memory horizon, not an assertion of fixed finite lattice size or a test-list replacement.
+
+Negative control: A=C=1/2 and B=1/2 on two one-dimensional centered summands gives T positive, T²=T, separate retained/residual gaps 1/2, yet S=0 and full gap zero. Ignoring memory is unsound. B=0 yields the usual exact orthogonal split. A physical nontrivial local OS state is still required; these inequalities alone cannot establish existence/noncollapse.
+
+### 8.3 Metric/source transport and actual local law
+
+Master UnifiedEffectiveActionBoundary.JointMicroscopicState is only a flat/curved × vacuum/excited abstraction. Reuse GRQFTSourceNativeQFTRecoveryProvenanceExact, GRQFTR457SourceNativeRecoveryBindingExact, CommonEffectiveActionVariationExact and CMP119SingleSectorSharedSourceStressWeldExact; do not add a second recovery endpoint. PR #1460 fa0209cf has directional signature and Hodge source receipts, not an unconditional physical signature/OS proof. PR #1536 de3fefc9 and #1557 b734b9c7 retain original source authority. No universal Planck tick or fixed background physical preferred frame is introduced.
+
+The exact normalized local source transport from the existing §26 log-integral identity is as follows. In a fixed smooth transported chart, write w_h(X,y)>0 for the complete joint density (including metric-dependent reference and chart Jacobian) against fixed reference dX dy, Z_h(X)=int w_h dy, conditional E_X, and score L_h=D_h log w. Under justified differentiation under the finite-cutoff integral:
+    D_h log Z_h(X)=E_X L_h,
+    D_k D_h log Z_h(X)=E_X D_k L_h+Cov_X(L_h,L_k),
+    D_h E_X O_h=E_X D_h O_h+Cov_X(O_h,L_h).
+The normalized total expectation has the same formula with unconditional expectation. Iterated differentiation gives the complete marked cumulants; if a block map varies with the metric, transport it to fixed coordinates and retain its derivative in w and O, or explicitly differentiate its kernel. The curvature stress is the renormalized derivative of the SAME source; the vacuum normalization must be retained for the gravitational consumer even when it cancels in normalized YM correlations. No bare log density, ignoring the reference derivative, or independent stress source is allowed. These are standard score/log-integral identities, not new nonperturbative bounds.
+
+The source-side work is now explicit: (R02–06) derive the actual all-history connected interaction and metric/source derivative norm including new coarse, short and mixed exceptions; (R03–04/S05) evaluate the actual outer adjoint marginal and remainder and reverse calibrate; (R07/E) derive summable renormalized marked defects incl. metric-dependent chart and contact/mixing terms; (R08–09/B) obtain cutoff/volume-uniform residual coercivity and actual positive finite-memory retained margin above, OR the existing direct full marked decay/§7/Perron route; (C) local stress/Ward and noncollapse on the same OS H. Do not add GR recovery to the Clay premises. Separate gravity consumer needs actual diffeomorphism Ward identity and same-source metric backreaction, continuum Lorentzian recovery and controlled corrections. UV coercivity by itself does not bound B or the surviving retained law.
+
+Status: ordinary analytic proof written for exact operator/score reduction; no independent kernel, continuous Wilson integration, new physical constants or Clay/GRQFT promotion. Both Clay flags remain false.
