@@ -795,7 +795,7 @@ function projectionCampaign(){
   if(q.status==='WITNESS')return {...q,work:cap-B.left,arm:'signed-core'};
   let z=quotientJointSolve(n,input,B.left);B.pay(z.work);return {...z,work:cap-B.left,arm:'exact-residual',walk:q.stats,walkWork:q.work}
  }
- function coreCampaign(){
+ function coreCampaign(modes=['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk','binary-demand','switch-acquire']){
   let seed=4407,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},small=0,deltaChecks=0,rows=[];
   for(let n=1;n<=6;n++)for(let t=0;t<30;t++){
    let F=seq(rnd(3*n+1)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
@@ -807,7 +807,7 @@ function projectionCampaign(){
    let plant=0n;for(let i=1;i<=n;i++)if(rnd(2))plant|=bit(i);
    let F=draw(n,plant);if(valid(F,0n)||valid(F,(1n<<BigInt(n))-1n)){t--;continue}
    let row={n,t,m:F.length};
-   for(let mode of ['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk','binary-demand']){
+   for(let mode of modes){
     let q=unitGeometrySolve(n,F,mode==='completion-portfolio'?6000000:2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
     row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'?q.stats:undefined};
    }rows.push(row)
@@ -1134,16 +1134,16 @@ function projectionCampaign(){
   return {count,dem,probe,apply,focus,reopen,energy:()=>E}
  }
  function demandWalk(n,input,cap,opts={}){
-  let B=new Work(cap),stats={pivots:0,free:0,flips:0,probes:0,restarts:0,best:null};
+  let incumbent=null;let B=new Work(cap),stats={pivots:0,free:0,flips:0,probes:0,restarts:0,best:null};
   try{
    let C=demandChart(n,input,B);stats.pivots=C.P.length;stats.free=C.free.length;
    let seed=470369;for(let c of C.F)for(let l of c){B.pay();seed=(Math.imul(seed^l,1664525)+1013904223)>>>0}
    function rnd(k){B.pay();return Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*k)}
    for(let r=0;r<16;r++){
-    B.pay(1+n);stats.restarts++;let x=new Uint8Array(n+1);for(let v of C.free){B.pay();x[v]=r<2?r:rnd(2)}
+    B.pay(1+n);stats.restarts++;let x=new Uint8Array(n+1);for(let v of C.free){B.pay();x[v]=r===0&&opts.initial!==undefined?Number(Boolean(BigInt(opts.initial)&bit(v))):r<2?r:rnd(2)}
     let S=demandState(C,x,B);
     for(let t=0;t<=32*(n+C.F.length+1);t++){
-     B.pay();let E=S.energy();stats.best=Math.min(stats.best??E,E);
+     B.pay();let E=S.energy();if(opts.transfer&&(stats.best===null||E<stats.best))incumbent=String(S.reopen());stats.best=Math.min(stats.best??E,E);
      if(!E){let y=S.reopen();B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,y),'literal demand reopening');return {status:'WITNESS',witness:String(y),work:cap-B.left,stats}}
      if(t===32*(n+C.F.length+1))break;
      let I=S.focus(rnd);if(!I.length){I=C.free;if(!I.length)break}
@@ -1151,8 +1151,8 @@ function projectionCampaign(){
      let z=best>=0&&rnd(5)<2?Z[rnd(Z.length)]:choices[rnd(choices.length)];S.apply(z);stats.flips++;
      if(opts.audit){let y=S.reopen();B.pay(1+n+C.F.reduce((s,c)=>s+1+c.length,0));ck(C.F.filter(c=>!valid([c],y)).length===S.energy(),'exact minimized original defect')}
     }
-   }return {status:'UNKNOWN',work:cap-B.left,stats}
-  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+   }return {status:'UNKNOWN',work:cap-B.left,stats,...(opts.transfer?{incumbent}:{})}
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats,...(opts.transfer?{incumbent}:{})};throw e}
  }
  function demandCampaign(){
   let seed=47073,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),states=0,extensions=0,flips=0,cases=0;
@@ -1425,6 +1425,48 @@ function projectionCampaign(){
   return {checks,extensions,trap,charts}
  }
 
+
+ // Actual shared original-incumbent / learned-consequence controller.
+ // Each operator receives the same source language, augmented only
+ // by independently verified consequences. Logical work is additive.
+ function switchAcquire(n,input,cap){
+  let B=new Work(cap),stats={learned:0,rounds:0,forest:0,binary:0,best:null,arms:[]};
+  try{
+   let C=forestIngress(n,input,B),F=C.F,known=new Set(F.map(key)),V=1+n+input.reduce((s,c)=>s+1+c.length,0),seed=490369,best=0n,x=0n;
+   function rnd(k){B.pay();return Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*k)}
+   function score(y){B.pay(V);return C.F.filter(c=>!valid([c],y)).length}
+   function consider(y){let e=score(y);if(stats.best===null||e<stats.best){stats.best=e;best=y}return e}
+   function hit(y,arm){B.pay(V);ck(valid(input,y),'switch original witness');return {status:'WITNESS',witness:String(y),work:cap-B.left,stats,arm}}
+   function demand(budget,initial){
+    let q=demandWalk(n,F,budget,{transfer:true,initial:String(initial)});B.pay(q.work);stats.arms.push({kind:'demand',work:q.work,status:q.status});
+    if(q.status==='WITNESS')return {hit:BigInt(q.witness)};
+    if(q.incumbent!==null&&q.incumbent!==undefined){let y=BigInt(q.incumbent);consider(y);x=y}return {};
+   }
+   consider(x);let q=demand(Math.floor(B.left*3/5),x);if(q.hit!==undefined)return hit(q.hit,'demand');
+   for(let k=0;k<12&&B.left>1000;k++){
+    B.pay();stats.rounds++;
+    let order=seq(n).map(i=>i+1);for(let i=n-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
+    // Alternate the current augmented incumbent and original best.
+    if(k%2===0)x=best;
+    let z=binaryCompletion(n,F,x,order,B,true);stats.binary++;
+    if(z.y!==null)return hit(z.y,'binary');
+    let P=z.receipt;ck(verifyBinaryConflict(n,F,P,B)&&!valid([P.clause],x),'switch conflict replay');
+    let sig=key(P.clause);B.pay(1+P.clause.length);
+    if(!P.clause.length)return {status:'UNKNOWN',work:cap-B.left,stats}; // witness-only mode
+    if(!known.has(sig)&&P.clause.length<=16){F=F.concat([P.clause]);known.add(sig);stats.learned++}
+    // The forest completion is on the unchanged original occurrence
+    // objective. A learned clause is guidance, not an original defect.
+    let H=forestChart(C,order,B),w=forestMinimum(C,H,x,B);stats.forest++;x=w.y;consider(x);
+    if(!w.E)return hit(x,'forest');
+    // Discharge at least one literal of the current conflict if it
+    // still holds; this is an explicit potentially nonmonotone move.
+    if(!valid([P.clause],x)){B.pay(1+P.clause.length);x^=bit(Math.abs(P.clause[rnd(P.clause.length)]));consider(x)}
+    q=demand(Math.floor(B.left/Math.min(4,12-k)),x);if(q.hit!==undefined)return hit(q.hit,'learned-demand');
+   }
+   return {status:'UNKNOWN',work:cap-B.left,stats,incumbent:String(best)};
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+ }
+
  function completionPortfolio(n,input,cap){
   let B=new Work(cap),share=Math.floor(cap/3),attempts=[];
   for(let [name,fn] of [['core-acquire',coreAcquire],['quotient-joint',quotientJointSolve],['flat-walk',flatCompletionWalk]]){
@@ -1453,6 +1495,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='switch-acquire')return switchAcquire(n,input,cap);
  if(mode==='binary-demand')return binaryDemandWalk(n,input,cap);
  if(mode==='forest-walk')return forestWalk(n,input,cap);
  if(mode==='demand-walk')return demandWalk(n,input,cap);
@@ -1904,7 +1947,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
