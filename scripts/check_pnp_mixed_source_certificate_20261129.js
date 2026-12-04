@@ -807,7 +807,7 @@ function projectionCampaign(){
    let plant=0n;for(let i=1;i<=n;i++)if(rnd(2))plant|=bit(i);
    let F=draw(n,plant);if(valid(F,0n)||valid(F,(1n<<BigInt(n))-1n)){t--;continue}
    let row={n,t,m:F.length};
-   for(let mode of ['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk']){
+   for(let mode of ['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk']){
     let q=unitGeometrySolve(n,F,mode==='completion-portfolio'?6000000:2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
     row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'?q.stats:undefined};
    }rows.push(row)
@@ -1197,6 +1197,105 @@ function projectionCampaign(){
   }return {checks,extensions}
  }
 
+
+ // §48: actual independent conditional factor-tree completion.
+ // Classical tree-structured min-sum / very large neighbourhood
+ // search (Dechter 1999; Ahuja et al. 2002). DASHI integration:
+ // original incumbent transport across acquired complementary charts.
+ function forestIngress(n,input,B){
+  let F=source(n,input,B).filter(c=>!c.some(l=>c.includes(-l))),I=seq(n+1).map(()=>[]);
+  for(let j=0;j<F.length;j++)for(let l of F[j]){B.pay();I[Math.abs(l)].push(j)}
+  return {n,F,I}
+ }
+ function forestChart(C,order,B){
+  let {n,F,I}=C,parent=seq(n+1+F.length),sz=parent.map(()=>1),active=new Uint8Array(n+1),P=[];
+  B.pay(1+parent.length*2);
+  function root(v){while(parent[v]!==v){B.pay();v=parent[v]}B.pay();return v}
+  function join(a,b){a=root(a);b=root(b);ck(a!==b,'forest cycle');if(sz[a]<sz[b])[a,b]=[b,a];parent[b]=a;sz[a]+=sz[b];B.pay(2)}
+  for(let v of order){
+   B.pay();ck(v>=1&&v<=n&&!active[v],'chart order');let S=new Set(),ok=true;
+   for(let j of I[v]){let k=root(n+1+j);if(S.has(k)){ok=false;break}S.add(k)}
+   if(!ok)continue;active[v]=1;P.push(v);for(let j of I[v])join(v,n+1+j)
+  }
+  // Orient the actual induced bipartite forest once.
+  let adj=seq(parent.length).map(()=>[]),roots=[],traversal=[],par=parent.map(()=>-1);
+  B.pay(1+3*parent.length);
+  for(let v of P)for(let j of I[v]){B.pay(2);adj[v].push(n+1+j);adj[n+1+j].push(v)}
+  for(let v of P){B.pay();if(par[v]!==-1)continue;roots.push(v);par[v]=0;let stack=[v];
+   while(stack.length){let u=stack.pop();traversal.push(u);B.pay();for(let z of adj[u]){B.pay();if(z===par[u])continue;ck(par[z]===-1,'oriented forest');par[z]=u;stack.push(z)}}
+  }
+  return {active,P,roots,traversal,par,adj}
+ }
+ function forestMinimum(C,H,x,B){
+  let {n,F}=C,{active,P,roots,traversal,par,adj}=H,V=n+1+F.length,dp=seq(V).map(()=>[0,0]),choice=seq(V).map(()=>null),outside=0;
+  B.pay(1+3*V);
+  for(let j=0;j<F.length;j++){let u=n+1+j;if(adj[u].length)continue;B.pay(1+F[j].length);if(!valid([F[j]],x))outside++}
+  for(let k=traversal.length-1;k>=0;k--){
+   let u=traversal[k];B.pay();
+   if(u<=n){for(let v of adj[u])if(v!==par[u]){B.pay(2);dp[u][0]+=dp[v][0];dp[u][1]+=dp[v][1]}continue}
+   let c=F[u-n-1],p=par[u],sign=new Map(),fixed=false;
+   for(let l of c){B.pay();let v=Math.abs(l);if(active[v])sign.set(v,Number(l>0));else if(Boolean(x&bit(v))===(l>0))fixed=true}
+   let kids=adj[u].filter(v=>v!==p),base=0,baseSat=false,flip=null,delta=Infinity,bs=[];
+   for(let v of kids){B.pay();let [a,b]=dp[v],old=Number(Boolean(x&bit(v))),z=a===b?old:Number(b<a);bs.push(z);base+=dp[v][z];
+    if(z===sign.get(v))baseSat=true;
+    else {let d=dp[v][1-z]-dp[v][z];if(d<delta){delta=d;flip=bs.length-1}}
+   }
+   choice[u]=[];
+   for(let b=0;b<2;b++){B.pay(1+bs.length);let z=[...bs],e=base;
+    if(!fixed&&!baseSat&&b!==sign.get(p)){if(delta<1){z[flip]^=1;e+=delta}else e++}
+    choice[u][b]=z;dp[u][b]=e
+   }
+  }
+  let y=x,E=outside;
+  for(let v of roots){B.pay();let [a,b]=dp[v],z=a===b?Number(Boolean(x&bit(v))):Number(b<a);E+=dp[v][z];if(z)y|=bit(v);else y&=~bit(v)}
+  for(let u of traversal){B.pay();if(u<=n)continue;let b=Number(Boolean(y&bit(par[u]))),z=choice[u][b],k=0;
+   for(let v of adj[u])if(v!==par[u]){B.pay();if(z[k++])y|=bit(v);else y&=~bit(v)}
+  }
+  B.pay(1+n+C.F.reduce((s,c)=>s+1+c.length,0));ck(C.F.filter(c=>!valid([c],y)).length===E,'attained forest defect');
+  return {y,E}
+ }
+ function forestWalk(n,input,cap){
+  let B=new Work(cap),stats={charts:0,maxActive:0,best:null,strict:0,escapes:0};
+  try{
+   let C=forestIngress(n,input,B),seed=480369,V=1+n+input.reduce((s,c)=>s+1+c.length,0);
+   for(let c of C.F)for(let l of c){B.pay();seed=(Math.imul(seed^l,1664525)+1013904223)>>>0}
+   function rnd(k){B.pay();return Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*k)}
+   function energy(x){B.pay(V);return C.F.filter(c=>!valid([c],x))}
+   let best=null;
+   for(let r=0;r<8;r++){
+    let x=0n;for(let i=1;i<=n;i++){B.pay();if(r===1||r>1&&rnd(2))x|=bit(i)}
+    if(r>1&&best!==null&&r%2===0)x=best;
+    let bad=energy(x);
+    for(let t=0;t<8*(n+C.F.length+1);t++){
+     B.pay();if(stats.best===null||bad.length<stats.best){stats.best=bad.length;best=x}
+     if(!bad.length){B.pay(V);ck(valid(input,x));return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
+     let order=seq(n).map(i=>i+1);for(let i=n-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
+     // Put a literal of an actual violated clause first so the chart
+     // contains a current discrepancy. Others are source-independent.
+     let f=bad[rnd(bad.length)];if(!f.length)break;let v=Math.abs(f[rnd(f.length)]),j=order.indexOf(v);B.pay(n+1);[order[0],order[j]]=[order[j],order[0]];
+     let H=forestChart(C,order,B),q=forestMinimum(C,H,x,B);stats.charts++;stats.maxActive=Math.max(stats.maxActive,H.P.length);ck(q.E<=bad.length,'incumbent conditional upper');
+     if(q.E<bad.length)stats.strict++;
+     let old=bad.length;x=q.y;bad=energy(x);ck(bad.length===q.E);
+     if(!bad.length){B.pay(V);ck(valid(input,x));return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
+     if(q.E===old){let f=bad[rnd(bad.length)];if(!f.length)break;x^=bit(Math.abs(f[rnd(f.length)]));stats.escapes++;bad=energy(x)}
+    }
+   }
+   return {status:'UNKNOWN',work:cap-B.left,stats}
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+ }
+ function forestCampaign(){
+  let seed=4817,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,states=0,extensions=0,strict=0;
+  for(let n=1;n<=7;n++)for(let t=0;t<30;t++){
+   let F=seq(rnd(4*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B=new Work(100000000),C=forestIngress(n,F,B),order=seq(n).map(i=>i+1);
+   for(let i=n-1;i>0;i--){let j=rnd(i+1);[order[i],order[j]]=[order[j],order[i]]}
+   let H=forestChart(C,order,B),mask=H.P.reduce((s,v)=>s|bit(v),0n);
+   for(let x=0n;x<1n<<BigInt(n);x++){let q=forestMinimum(C,H,x,B),best=Infinity;
+    for(let p=0;p<2**H.P.length;p++){let y=x&~mask;for(let i=0;i<H.P.length;i++)if(p>>i&1)y|=bit(H.P[i]);best=Math.min(best,F.filter(c=>!valid([c],y)).length);extensions++}
+    ck(q.E===best&&((q.y^x)&~mask)===0n&&F.filter(c=>!valid([c],q.y)).length===best,'forest exact extension');strict+=Number(best<F.filter(c=>!valid([c],x)).length);states++
+   }cases++
+  }return {cases,states,extensions,strict}
+ }
+
  function completionPortfolio(n,input,cap){
   let B=new Work(cap),share=Math.floor(cap/3),attempts=[];
   for(let [name,fn] of [['core-acquire',coreAcquire],['quotient-joint',quotientJointSolve],['flat-walk',flatCompletionWalk]]){
@@ -1225,6 +1324,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='forest-walk')return forestWalk(n,input,cap);
  if(mode==='demand-walk')return demandWalk(n,input,cap);
  if(mode==='completion-portfolio')return completionPortfolio(n,input,cap);
  if(mode==='affine-flat')return affineFlatSolve(n,input,cap);
@@ -1674,7 +1774,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1703,7 +1803,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--demand-split")console.log(JSON.stringify(module.exports.demandSplitCampaign()));
+  if(process.argv[2]==="--forest-campaign")console.log(JSON.stringify(module.exports.forestCampaign()));
+  else if(process.argv[2]==="--demand-split")console.log(JSON.stringify(module.exports.demandSplitCampaign()));
   else if(process.argv[2]==="--demand-campaign")console.log(JSON.stringify(module.exports.demandCampaign()));
   else if(process.argv[2]==="--quadratic-graph")console.log(JSON.stringify(module.exports.quadraticGraphCampaign()));
   else if(process.argv[2]==="--flat-campaign")console.log(JSON.stringify(module.exports.flatCampaign()));
