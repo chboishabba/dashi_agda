@@ -24,14 +24,42 @@ function kernel(Mix,K,Miter){
    seen.add(String(i));B.pay(1+n);samples.push([i,v]);stats.discrepancies++;
   }
  }
- function run(n,s,read,cap){
+
+ // Use the global selector projection as a whole-prefix acquisition
+ // operator. Still independently verify a positive result via §111.
+ function mergeGlobal(n,s,C,k,b,B,stats){
+  ck(typeof k==='bigint'&&k>=0n&&k<(1n<<BigInt(n))&&(b===0||b===1),'literal update');
+  if(K.standardAt(n,C,k,B)===b){stats.reused++;return {status:'MATCH',code:C}}
+  stats.globalProbes=(stats.globalProbes??0)+1;
+  let z=K.solveGlobalMerge(n,s,C,k,b,B);
+  stats.globalPeak=Math.max(stats.globalPeak??0,z.peak??0);
+  if(z.status==='EMPTY')return {status:'EMPTY'};
+  if(z.status!=='WITNESS')return {status:'UNKNOWN'};
+  let p={gates:z.gates,out:z.out};
+  ck(K.standardAt(n,p,k,B)===b,'global incoming bit');
+  if(k===0n)return {status:'MATCH',code:p};
+  let m=Miter.solve(n,toB2(C),toB2(p),0n,k,B.left,'watched');B.pay(m.work);stats.miters++;
+  ck(m.status!=='DISAGREE','global projection disagreement');
+  return m.status==='AGREE'?{status:'MATCH',code:p}:{status:'UNKNOWN'};
+ }
+ function mergeHybrid(n,s,C,k,b,B,stats){
+  let A=new Mix.Work(Math.floor(B.left/2)),z;
+  try{z=mergeGlobal(n,s,C,k,b,A,stats)}
+  catch(e){if(!(e instanceof Mix.Refusal)&&!(e instanceof RangeError))throw e;z={status:'UNKNOWN'}}
+  finally{B.pay(A.cap-A.left)}
+  if(z.status!=='UNKNOWN')return z;
+  stats.globalFallbacks=(stats.globalFallbacks??0)+1;
+  return merge(n,s,C,k,b,B,stats);
+ }
+
+ function run(n,s,read,cap,mode='cegis'){
   const B=new Mix.Work(cap),stats={reused:0,probes:0,miters:0,discrepancies:0};
   let C={gates:[],out:0},k=0n;
   const finish=z=>({...z,consumed:String(k),work:cap-B.left,stats});
   try{
    ck(Number.isSafeInteger(n)&&n>=1&&n<=256&&Number.isSafeInteger(s)&&s>=0,'bounds');
    for(;k<(1n<<BigInt(n));k++){
-    B.pay(1+n);let b=read(k),z=merge(n,s,C,k,b,B,stats);
+    B.pay(1+n);let b=read(k),z=(mode==='global'?mergeGlobal:mode==='hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats);
     if(z.status==='EMPTY')return finish({status:'HIGH'});
     if(z.status!=='MATCH')return finish({status:'UNKNOWN'});
     C=z.code;
@@ -39,7 +67,7 @@ function kernel(Mix,K,Miter){
    return finish({status:'LOW',code:C});
   }catch(e){if(e instanceof Mix.Refusal||e instanceof RangeError)return finish({status:'UNKNOWN'});throw e}
  }
- return {merge,run}
+ return {merge,mergeGlobal,mergeHybrid,run}
 }
 function campaign(Mix,K,Miter){
  const P=kernel(Mix,K,Miter);let checks=0,low=0,high=0,unknown=0,stats={reused:0,probes:0,miters:0,discrepancies:0},rows=[];
@@ -96,5 +124,37 @@ function adversarialCampaign(Mix,K,Miter){
  }
  return rows;
 }
-module.exports={kernel,campaign,adversarialCampaign,pointPair};
-if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify({ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
+
+function globalCampaign(Mix,K,Miter){
+ const P=kernel(Mix,K,Miter),rows=[];
+ let comparisons=0,low=0,high=0,unknown=0,sourceChecks=0,globalProbes=0;
+ function inventory(n,s){let D=new Set();function visit(G){for(let out=0;out<n+G.length;out++)D.add(String(K.standardReplay(n,{gates:G,out})));if(G.length===s)return;for(let a=0;a<n+G.length;a++)for(let b=0;b<n+G.length;b++)for(let op of [8,14,3])if(op!==3||a===b)visit([...G,[op,a,b]])}visit([]);return D}
+ for(let n=1;n<=2;n++)for(let s=0;s<=1;s++){
+  let D=inventory(n,s),N=1<<n;
+  // Exact retained-selector equivalence on every small seed.
+  for(let k=0;k<N;k++)for(let b=0;b<2;b++){
+   let old={gates:[],out:0},B=new Mix.Work(2000000),C=K.compileGlobalMerge(n,s,old,BigInt(k),b,B);
+   for(let seed=0n;seed<(1n<<BigInt(C.A.inputs.length));seed++){
+    let x=C.A.extend(seed).x,p=C.A.decode(x);
+    let bad=seq(k).some(i=>K.standardAt(n,p,BigInt(i))!==K.standardAt(n,old,BigInt(i)));
+    ck(Mix.valid(C.bad.F,x)===bad,'symbolic quantified projection');sourceChecks++;
+   }
+  }
+  for(let mode of ['global','hybrid']){
+   let row={n,s,mode,cases:0,low:0,high:0,unknown:0,work:0,probes:0};
+   for(let x=0n;x<(1n<<BigInt(N));x++){
+    let z=P.run(n,s,i=>Number(x>>i&1n),2000000,mode),want=D.has(String(x));
+    if(z.status==='LOW'){ck(want&&K.standardReplay(n,z.code)===x);low++;row.low++}
+    else if(z.status==='HIGH'){ck(!want);high++;row.high++}
+    else {unknown++;row.unknown++}
+    ck(z.work<=2000000);comparisons++;row.cases++;row.work+=z.work;row.probes+=z.stats.globalProbes??0;
+   }
+   globalProbes+=row.probes;rows.push(row)
+  }
+ }
+ ck(P.run(2,1,()=>0,0,'global').status==='UNKNOWN');
+ ck(P.run(2,1,()=>0,0,'hybrid').status==='UNKNOWN');
+ return {comparisons,sourceChecks,low,high,unknown,globalProbes,rows};
+}
+module.exports={kernel,campaign,adversarialCampaign,globalCampaign,pointPair};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
