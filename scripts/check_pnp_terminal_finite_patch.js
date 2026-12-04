@@ -132,5 +132,36 @@ function nativeLayoutCampaign(){
  return {checks,hits,fallbacks,timeouts,late,peak,maxExtra}
 }
 
-module.exports={patch,run,campaign,patchOne,patchFinite,nativeLayoutCampaign};
-if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--native-layout'?nativeLayoutCampaign():campaign()));
+
+ // §48 independent phase receipt over the literal numeric patchOne.
+ // Stop at the actual resident initial control on mismatch, rather
+ // than merely checking equality of final outcomes.
+ function phaseReceipt(P,w,v,input){
+  let Q=patchOne(P,w,v).code,D=check(Q),tape=new Map([...input].map((b,i)=>[i,b==='1'?P.oneBit:P.zeroBit])),initial=new Map(tape),h=0,q=Q.initialState,t=0,L=w.length,W=v.length,old=P.stateCount;
+  const C=old+1,F=C+L+1,H=F+L+1,U=H+L+1,B=U+W+1,read=i=>tape.get(i)??P.blank;
+  function step(){let z=D.get(q+','+read(h));ck(z,'live patch phase');let [r,b,d]=z;tape.set(h,b);q=r;h+=d;t++}
+  function same(){let keys=new Set([...tape.keys(),...initial.keys()]);return [...keys].every(i=>read(i)===(initial.get(i)??P.blank))}
+  let i=0;while(i<L&&i<input.length&&w[i]===input[i]){ck(q===C+i&&h===i&&same(),'exact scan prefix');step();i++}
+  ck(q===C+i&&h===i&&t===i&&same(),'exact compare endpoint');step();
+  let hit=w===input;ck(q===(hit?H:F)+i&&h===i&&same(),'actual scan branch');
+  for(let j=i;j>0;j--){ck(q===(hit?H:F)+j&&h===j&&same(),'rewind phase');step()}
+  ck(h===0&&same(),'restored physical input');step();
+  if(!hit){ck(q===P.initialState&&h===0&&same()&&t===2*i+2,'actual fallback reset receipt');return {hit,steps:t,compared:i}}
+  ck(q===U&&h===0&&t===2*L+2,'writer entry');
+  for(let j=0;j<W;j++){ck(q===U+j&&h===j,'writer phase');for(let k=0;k<j;k++)ck(read(k)===(v[k]==='1'?P.oneBit:P.zeroBit),'written prefix');step()}
+  ck(q===U+W&&h===W);step();ck(q===B+W&&read(W)===P.blank,'literal delimiter');
+  for(let j=W;j>0;j--){ck(q===B+j&&h===j);step()}step();
+  ck(h===0&&q===Q.acceptingState&&!D.has(q+','+read(h))&&t===2*L+2*W+4,'actual hit count and quiescence');
+  for(let k=0;k<W;k++)ck(read(k)===(v[k]==='1'?P.oneBit:P.zeroBit),'final output');
+  ck(read(W)===P.blank);for(let k=W+1;k<input.length;k++)ck(read(k)===initial.get(k),'stale suffix untouched');
+  return {hit,steps:t,compared:i}
+ }
+ function phaseCampaign(){
+  let P={stateCount:3,symbolCount:5,blank:3,zeroBit:2,oneBit:4,initialState:1,acceptingState:2,rules:[[1,2,2,4,0],[1,4,2,2,0]]};
+  let words=n=>seq(1<<n).map(x=>n?x.toString(2).padStart(n,'0'):''),A=seq(6).flatMap(words),B=seq(4).flatMap(words),hits=0,misses=0,steps=0;
+  for(let w of A)for(let v of B)for(let input of A){let q=phaseReceipt(P,w,v,input);hits+=Number(q.hit);misses+=Number(!q.hit);steps+=q.steps}
+  return {hits,misses,steps}
+ }
+
+module.exports={phaseReceipt,phaseCampaign,patch,run,campaign,patchOne,patchFinite,nativeLayoutCampaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--phases'?phaseCampaign():process.argv[2]==='--native-layout'?nativeLayoutCampaign():campaign()));
