@@ -681,3 +681,39 @@ temporalNullPairEnergy : (m d : ℚ) →
   (m + d) * (m + d) + (m - d) * (m - d)
   ≡ (m * m + m * m) + (d * d + d * d)
 temporalNullPairEnergy m d = R.solve-∀ m d
+
+
+-- Static-envelope gap, all finite duration-weighted catalogue choices.
+-- Given nonnegative duration and pointwise nonnegative gap, summation
+-- yields a nonnegative total gap; this identity supplies the algebraic
+-- lift, with ordered positivity owned separately. No assertion of
+-- attainable static states, common forcing or memoryless physics.
+staticEnvelopeDuration : List (ℚ × ℚ) → ℚ
+staticEnvelopeDuration [] = 0ℚ
+staticEnvelopeDuration ((w , v) ∷ xs) = w + staticEnvelopeDuration xs
+
+staticEnvelopeWork : List (ℚ × ℚ) → ℚ
+staticEnvelopeWork [] = 0ℚ
+staticEnvelopeWork ((w , v) ∷ xs) = w * v + staticEnvelopeWork xs
+
+staticEnvelopeGap : ℚ → List (ℚ × ℚ) → ℚ
+staticEnvelopeGap m [] = 0ℚ
+staticEnvelopeGap m ((w , v) ∷ xs) = w * (m - v) + staticEnvelopeGap m xs
+
+staticEnvelopeSplit : (m : ℚ) (xs : List (ℚ × ℚ)) →
+  m * staticEnvelopeDuration xs - staticEnvelopeWork xs ≡ staticEnvelopeGap m xs
+staticEnvelopeSplit m [] = R.solve-∀ m
+staticEnvelopeSplit m ((w , v) ∷ xs) =
+  trans (step m w v (staticEnvelopeDuration xs) (staticEnvelopeWork xs))
+        (cong (λ z → w * (m - v) + z) (staticEnvelopeSplit m xs))
+  where
+  step : (m w v t p : ℚ) →
+    m * (w + t) - (w * v + p) ≡ w * (m - v) + (m * t - p)
+  step m w v t p = R.solve-∀ m w v t p
+
+-- Reverse decomposition for adaptation vs genuine dynamical benefit.
+-- b: best fixed passive work; a: ideal adaptive static work; d: dynamic
+-- excess above that ceiling; c: all extra charged work.
+adaptiveDynamicGap : (a b d c : ℚ) →
+  (a + d - c) - b ≡ (a - b - c) + d
+adaptiveDynamicGap a b d c = R.solve-∀ a b d c
