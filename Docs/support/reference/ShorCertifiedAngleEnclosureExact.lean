@@ -551,6 +551,110 @@ open DASHI.ShorDenseRootInterpretationExact
 open DASHI.ShorPolynomialReceiptWeldExact
 open Polynomial
 
+-- The actual Python observer uses the representative in [-M/2,M/2],
+-- not repeated rectangular multiplication of the primitive root.
+def signedIndex (M j : ℕ) : ℤ :=
+  let r := j % M
+  if 2*r ≤ M then (r:ℤ) else (r:ℤ)-(M:ℤ)
+
+def signedScale (M j : ℕ) : ℚ := 2*(signedIndex M j:ℚ)/(M:ℚ)
+
+theorem signedScale_bound (M : ℕ+) (j : ℕ) :
+    |signedScale M j| ≤ 1 := by
+  have hm : (0:ℚ) < (M:ℕ) := by positivity
+  have hr := Nat.mod_lt j M.pos
+  unfold signedScale signedIndex
+  split_ifs with h
+  · push_cast
+    rw [abs_div,abs_of_pos hm,abs_of_nonneg (by positivity)]
+    apply (div_le_iff₀ hm).2
+    simpa using (show (2:ℚ)*(j%(M:ℕ):ℚ) ≤ (M:ℕ) by exact_mod_cast h)
+  · push_cast
+    have hr' : (j%(M:ℕ):ℚ) ≤ (M:ℕ) := by exact_mod_cast hr.le
+    have h' : ((M:ℕ):ℚ) < 2*(j%(M:ℕ):ℚ) := by
+      exact_mod_cast (by omega : (M:ℕ) < 2*(j%(M:ℕ)))
+    rw [abs_div,abs_of_pos hm,abs_of_nonpos (by linarith)]
+    apply (div_le_iff₀ hm).2
+    linarith
+
+theorem signedScale_root (M : ℕ+) (j : ℕ) :
+    Complex.exp ((((signedScale M j:ℚ):ℝ)*Real.pi:ℝ):ℂ)*Complex.I) =
+      root M ^ j := by
+  have hm : (M:ℂ) ≠ 0 := by positivity
+  let r := j%(M:ℕ)
+  have hpow : root M ^ j = root M ^ r :=
+    pow_eq_pow_mod j (rootPrimitive M).pow_eq_one
+  rw [hpow]
+  unfold signedScale signedIndex
+  split_ifs with h
+  · unfold root
+    rw [← Complex.exp_natCast_mul]
+    congr 1
+    push_cast
+    dsimp [r]
+    field_simp <;> ring
+  · have he : ((((2*((r:ℤ)-(M:ℕ)):ℚ)/(M:ℚ):ℚ):ℝ)*Real.pi:ℝ):ℂ)*Complex.I =
+        (r:ℂ)*(2*(Real.pi:ℂ)*Complex.I/(M:ℂ))-
+          2*(Real.pi:ℂ)*Complex.I := by
+      push_cast
+      field_simp <;> ring
+    rw [he,sub_eq_add_neg,Complex.exp_add,Complex.exp_neg,
+      Complex.exp_two_pi_mul_I,inv_one,mul_one]
+    unfold root
+    rw [← Complex.exp_natCast_mul]
+
+-- The same real projection, with direct independent root-power
+-- balls and l1 weighting instead of interval Horner inflation.
+def realPowerBall (M : ℕ+) (n bits m j : ℕ) : Ball :=
+  (angleRect (splitAngle n bits (signedScale M j)) m).re
+
+theorem realPowerBall_sound (M : ℕ+) (n bits m j : ℕ)
+    (guard : |(splitAngle n bits (signedScale M j)).center|/(m+1:ℕ) ≤ 1/2) :
+    Contains (realPowerBall M n bits m j) ((root M)^j).re := by
+  have h := angleRect_sound (splitAngle n bits (signedScale M j)) m _
+    (splitAngle_sound n bits (signedScale M j)) guard
+  rw [signedScale_root M j] at h
+  exact h.1
+
+def projectReal (B : ℕ → Ball) : List ℚ → Ball
+  | [] => point 0
+  | a::as => plus (times (point a) (B as.length)) (projectReal B as)
+
+theorem projectReal_sound (z : ℂ) (B : ℕ → Ball)
+    (h : ∀ j, Contains (B j) (z^j).re) (as : List ℚ) :
+    Contains (projectReal B as) (complexEval z as).re := by
+  induction as with
+  | nil => simp [projectReal,complexEval,Contains,point]
+  | cons a as ih =>
+    have ha := times_sound (point_sound a) (h as.length)
+    have hs := plus_sound ha ih
+    simpa [projectReal,complexEval,Complex.add_re,Complex.mul_re] using hs
+
+def coefficientL1 : List ℚ → ℚ
+  | [] => 0
+  | a::as => |a|+coefficientL1 as
+
+theorem projectReal_radius (B : ℕ → Ball) (eta : ℚ)
+    (h : ∀ j, (B j).radius ≤ eta) (as : List ℚ) :
+    (projectReal B as).radius ≤ coefficientL1 as*eta := by
+  induction as with
+  | nil => simp [projectReal,point,coefficientL1]
+  | cons a as ih =>
+    simp only [projectReal,coefficientL1,plus,times,point,
+      mul_zero,zero_mul,add_zero,zero_add]
+    rw [add_mul]
+    exact add_le_add (mul_le_mul_of_nonneg_left (h _) (abs_nonneg _)) ih
+
+theorem actual_real_projection (M : ℕ+) (n bits m : ℕ) (as : List ℚ)
+    (guard : ∀ j, |(splitAngle n bits (signedScale M j)).center|/(m+1:ℕ) ≤ 1/2) :
+    Contains (projectReal (realPowerBall M n bits m) as) (complexEval (root M) as).re :=
+  projectReal_sound _ _ (fun j => realPowerBall_sound M n bits m j (guard j)) as
+
+#print axioms signedScale_root
+#print axioms projectReal_sound
+#print axioms projectReal_radius
+#print axioms actual_real_projection
+
 theorem positive_square_normalization (N : ℕ+) (z : ℂ)
     (hsq : z^2 = 1 / (N : ℂ)) (hp : 0 < z.re) : z = alpha N := by
   have ha : 0 < (alpha N).re := by
