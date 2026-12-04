@@ -150,7 +150,50 @@ class Phase:
         return self.stats
 
 
+def uniform_recurrence_controls():
+    # Independent exact check of the exponent identities in the native
+    # dyadic and odd-square proofs, including composite odd factors.
+    from sympy import Poly, cyclotomic_poly, Symbol, ZZ
+    x = Symbol('x')
+    checks = Counter()
+    for d in range(1, 13):
+        for h in range(1, 6):
+            M = 16*d*h; L = M//2
+            for c in range(1, 12, 2):
+                t = (c-1)//2
+                for k in range(8*d):
+                    assert h*c*(2*(4*d+k))**2-h*c*(2*k)**2 == c*(2*k+4*d)*M
+                    assert h*c*(2*(k+8*d)+1)**2-h*c*(2*k+1)**2 == c*(2*(2*k+1)+16*d)*M
+                    assert h*c*(2*(k+2*d)+1)**2-h*c*(2*k+1)**2 == L+(t+c*(k+d))*M
+                    checks['dyadic_integer_identities'] += 3
+    for p in (3, 5, 7, 9, 15):
+        for d in range(1, 4):
+            for h in (1, 2):
+                M = p*p*d*h; step = p*d
+                phi = Poly(cyclotomic_poly(M, x), x, domain=ZZ)
+                for c in (1, 2, 4, 5):
+                    if gcd(p, c) != 1:
+                        continue
+                    for r in range(step):
+                        a = 2*c*r*step*h
+                        assert (a % M == 0) == (r % p == 0)
+                        for j in range(p):
+                            assert h*c*(j*step+r)**2 == h*c*r*r+j*a+c*j*j*d*M
+                            checks['odd_block_integer_identities'] += 1
+                    lhs = Counter(h*c*k*k % M for k in range(p*p*d))
+                    rhs = Counter((p*p*h*c*k*k) % M for k in range(d))
+                    diff = lhs.copy(); diff.subtract({k:p*v for k,v in rhs.items()})
+                    raw = Poly.from_dict({(k,):v for k,v in diff.items() if v}, x, domain=ZZ)
+                    assert raw.rem(phi).is_zero
+                    checks['odd_literal_polynomial_recurrences'] += 1
+                    if p in (9, 15):
+                        checks['composite_square_factor_cases'] += 1
+    print('RECURRENCE', dict(checks), flush=True)
+    return checks
+
+
 def main():
+    uniform_recurrence_controls()
     table,_=construct(32)
     degree=build(128)
     assert all(table[k]==degree[k] for k in table)
