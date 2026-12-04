@@ -24,6 +24,7 @@ REFERENCES=(
     'check_cut88_basis_components_regression.py',
     'check_whole_normalization.py',
     'check_whole_retained_execution.py',
+    'check_shor_original_execution.py',
 )
 NATIVE=(
     'DASHI/Crypto/UnifiedBoundedRecoveryValidation.agda',
