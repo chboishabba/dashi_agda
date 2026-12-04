@@ -60,8 +60,20 @@ liftLastEdge =
   Native.antipodePreservesOriginalPathAdjacency PG.edgeFacePMAxisX
 
 -- A same-axis, different-sign consumer collision at the endpoints.
-axisReadout : Cube.Ternary27Point → DataMaybe
-axisReadout = PG.encode
+axisReadout : Cube.Ternary27Point → Maybe PG.Axis13
+axisReadout p with PG.encode p
+... | nothing = nothing
+... | just (a , b) = just a
+
+orientationCollision : D.ConsumerNonDescentWitness axisReadout PG.encode
+orientationCollision = D.consumerNonDescentWitness
+  (PG.representative PG.axisX)
+  (Native.antipode (PG.representative PG.axisX))
+  refl (λ ())
+
+axisCannotSupplyOrientation : D.FactorsThrough axisReadout PG.encode → ⊥
+axisCannotSupplyOrientation =
+  D.nonDescentWitnessBlocksFactorization orientationCollision
 
 
 -- Extend original signed-axis imaginary action to the entire nine-sheet.
