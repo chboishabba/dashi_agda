@@ -64,3 +64,6 @@ import DASHI.Physics.QuantumSensors.NVCayleyTotalReciprocalExact
 
 import DASHI.Physics.YangMills.BalabanCyclicFullWindingExact
 import DASHI.Foundations.GoldenCutProjectLatticeReopeningExact
+
+import DASHI.Geometry.SignedCoordinationCurvatureMinimumExact
+import DASHI.Physics.QuantumSensors.NVSevenLevelCoherentJumpLiftExact
