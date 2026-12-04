@@ -792,13 +792,16 @@ theorem butterflyMatrix_left (a t : ℂ) (ha : star a = a)
 theorem butterflyMatrix_right (a t : ℂ) (ha : star a = a)
     (hs : a*a+a*a = 1) (ht : star t*t = 1) :
     butterflyMatrix a t * (butterflyMatrix a t)ᴴ = 1 := by
+  have hprod : a*t*(star t*a) = a*a := by
+    calc
+      a*t*(star t*a) = a*a*(star t*t) := by ring
+      _ = a*a := by rw [ht,mul_one]
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [butterflyMatrix,Matrix.mul_apply,Matrix.conjTranspose_apply,
-      Fin.sum_univ_two,Matrix.one_apply,ha,star_mul'] <;>
-    first
-    | ring
-    | linear_combination hs + a*a*ht
+      Fin.sum_univ_two,Matrix.one_apply,ha,star_mul',hprod,hs] <;>
+    first | ring | linear_combination hs + a*a*ht |
+      linear_combination a*a*ht | linear_combination -(a*a)*ht
 
 def butterflyGate {Q : ℕ} (i j : Fin Q) (apart : i ≠ j)
     (a t : ℂ) (ha : star a = a) (hs : a*a+a*a = 1)
@@ -869,16 +872,98 @@ def finiteAddressTrace {Q : ℕ} (a : ℂ) (ha : star a = a)
     (hs : a*a+a*a = 1) (gs : List AddressedButterfly)
     (valid : ∀ g ∈ gs, g.left < Q ∧ g.right < Q ∧
       g.left ≠ g.right ∧ star g.twiddle*g.twiddle = 1) : List (Gate Q) :=
-  gs.attach.map fun g =>
-    let h := valid g.val g.property
-    finiteAddressGate a ha hs g.val h.1 h.2.1 h.2.2.1 h.2.2.2
+  match gs with
+  | [] => []
+  | g::rest =>
+    let h := valid g (by simp)
+    finiteAddressGate a ha hs g h.1 h.2.1 h.2.2.1 h.2.2.2 ::
+      finiteAddressTrace a ha hs rest (fun t ht => valid t (by simp [ht]))
 
 theorem finiteAddressTrace_count {Q : ℕ} (a : ℂ) (ha : star a = a)
     (hs : a*a+a*a = 1) (gs : List AddressedButterfly)
     (valid : ∀ g ∈ gs, g.left < Q ∧ g.right < Q ∧
       g.left ≠ g.right ∧ star g.twiddle*g.twiddle = 1) :
     (finiteAddressTrace a ha hs gs valid).length = gs.length := by
-  simp [finiteAddressTrace]
+  induction gs with
+  | nil => rfl
+  | cons g gs ih => simp [finiteAddressTrace,ih]
+
+-- A frame-valid finite embedding need not know anything about
+-- Fourier arithmetic. The scalar interpreter commutes with each
+-- actual unitary Gate on every column, hence with the whole list.
+theorem addressGate_read {Q W : ℕ} (a : ℂ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (g : AddressedButterfly)
+    (hl : g.left < Q) (hr : g.right < Q) (hd : g.left ≠ g.right)
+    (ht : star g.twiddle*g.twiddle = 1) (T : Table Q W) (v : ℕ → ℂ)
+    (k : Fin W) (read : ∀ i : Fin Q, T i k = v i.val) (x : Fin Q) :
+    act (finiteAddressGate a ha hs g hl hr hd ht) T x k =
+      addressAct a g v x.val := by
+  unfold finiteAddressGate
+  rw [butterflyGate_action]
+  by_cases h : x.val = g.left
+  · have hx : x = (⟨g.left,hl⟩ : Fin Q) := Fin.ext h
+    simp [hx,addressAct,read]
+  · have hx : x ≠ (⟨g.left,hl⟩ : Fin Q) :=
+      fun eq => h (congrArg Fin.val eq)
+    by_cases h' : x.val = g.right
+    · have hy : x = (⟨g.right,hr⟩ : Fin Q) := Fin.ext h'
+      simp [hx,hy,addressAct,read,Ne.symm hd]
+    · have hy : x ≠ (⟨g.right,hr⟩ : Fin Q) :=
+        fun eq => h' (congrArg Fin.val eq)
+      simp [hx,hy,addressAct,h,h',read]
+
+theorem finiteAddressTrace_read {Q W : ℕ} (a : ℂ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (gs : List AddressedButterfly)
+    (valid : ∀ g ∈ gs, g.left < Q ∧ g.right < Q ∧
+      g.left ≠ g.right ∧ star g.twiddle*g.twiddle = 1)
+    (T : Table Q W) (v : ℕ → ℂ) (k : Fin W)
+    (read : ∀ i : Fin Q, T i k = v i.val) (x : Fin Q) :
+    run (finiteAddressTrace a ha hs gs valid) T x k =
+      addressRun a gs v x.val := by
+  induction gs generalizing T v with
+  | nil => exact read x
+  | cons g gs ih =>
+    let h := valid g (by simp)
+    change run (finiteAddressTrace a ha hs gs (fun t ht => valid t (by simp [ht])))
+      (act (finiteAddressGate a ha hs g h.1 h.2.1 h.2.2.1 h.2.2.2) T) x k =
+        addressRun a gs (addressAct a g v) x.val
+    apply ih
+    intro i
+    exact addressGate_read a ha hs g h.1 h.2.1 h.2.2.1 h.2.2.2 T v k read i
+
+theorem binaryTrace_valid (e : ℕ) (w : ℂ) (hw : star w*w = 1)
+    (g : AddressedButterfly) (hg : g ∈ addressCompile e w id) :
+    g.left < 2^e ∧ g.right < 2^e ∧ g.left ≠ g.right ∧
+      star g.twiddle*g.twiddle = 1 := by
+  obtain ⟨⟨i,hi,ei⟩,⟨j,hj,ej⟩⟩ := addressCompile_support e w id g hg
+  exact ⟨ei.symm ▸ hi,ej.symm ▸ hj,
+    addressCompile_apart e w id (fun _ _ h => h) g hg,
+    addressCompile_unitPhase e w id hw g hg⟩
+
+def binaryGateTrace (a w : ℂ) (e : ℕ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (hw : star w*w = 1) : List (Gate (2^e)) :=
+  finiteAddressTrace a ha hs (addressCompile e w id) (binaryTrace_valid e w hw)
+
+theorem binaryGateTrace_count (a w : ℂ) (e : ℕ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (hw : star w*w = 1) :
+    (binaryGateTrace a w e ha hs hw).length = butterflyCount e := by
+  rw [binaryGateTrace,finiteAddressTrace_count,addressCompile_count]
+
+theorem binaryGateTrace_fourier (a w : ℂ) (e : ℕ) (ha : star a = a)
+    (hs : a*a+a*a = 1) (hw : star w*w = 1) (ht : HalfTurn e w)
+    (T : Table (2^e) W) (k : Fin (2^e)) (j : Fin W) :
+    run (binaryGateTrace a w e ha hs hw) T
+      ⟨logicalAddress e k.val,logicalAddress_bound e k.val k.isLt⟩ j =
+        literalTable a w e T k j := by
+  let v : ℕ → ℂ := fun i => if hi : i < 2^e then T ⟨i,hi⟩ j else 0
+  have hv : ∀ i : Fin (2^e), T i j = v i.val := by
+    intro i
+    simp [v,i.isLt]
+  rw [binaryGateTrace,finiteAddressTrace_read a ha hs _ _ T v j hv]
+  exact addressCompile_fourier a w e v ht k.val k.isLt
+
+#print axioms finiteAddressTrace_read
+#print axioms binaryGateTrace_fourier
 
 #print axioms butterflyMatrix_left
 #print axioms butterflyMatrix_right
