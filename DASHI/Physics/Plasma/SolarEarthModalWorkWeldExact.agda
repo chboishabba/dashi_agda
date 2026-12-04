@@ -437,3 +437,28 @@ pathDriftInternalHeat : (field0 field1 heat0 heat1 loss work : ℚ) →
   ≡ (field1 - field0) + (heat1 - heat0) + loss
 pathDriftInternalHeat field0 field1 heat0 heat1 loss work =
   R.solve-∀ field0 field1 heat0 heat1 loss work
+
+
+-- Inertial path force and current use one bilinear pairing. Summation
+-- over the same field/velocity coordinates gives skew block exchange;
+-- traceAdjointAllCoordinates supplies the finite-row owner.
+pathInertialExchange : (x b v : ℚ) →
+  (0ℚ - x * b * v) + v * (b * x) ≡ 0ℚ
+pathInertialExchange x b v = R.solve-∀ x b v
+
+-- Scalar midpoint kinetic difference with frozen mass, scaled by two.
+pathInertialMidpoint : (m x y : ℚ) →
+  m * y * y - m * x * x ≡ (x + y) * (m * (y - x))
+pathInertialMidpoint m x y = R.solve-∀ m x y
+
+-- Drift reduction of a single positive drag coordinate, without division:
+-- d*v=f and force/flux pairing imply the same quadratic work.
+pathStaticDragWork : (d v : ℚ) → (d * v) * v ≡ d * (v * v)
+pathStaticDragWork d v = R.solve-∀ d v
+
+-- Momentum remap retains kinetic energy by depositing mixing heat.
+-- The nonnegative mixing result itself requires the positive mass and
+-- convexity lift (not proved by this rational cancellation identity).
+pathInertialRemapLedger : (k0 k1 u0 u1 h : ℚ) →
+  (k1 - k0) + (u1 - u0 - h) ≡ (k1 + u1) - (k0 + u0) - h
+pathInertialRemapLedger k0 k1 u0 u1 h = R.solve-∀ k0 k1 u0 u1 h
