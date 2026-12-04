@@ -238,9 +238,13 @@ def restored_work_search(common,arm,incident,dt,velocity_origin,velocity_basis,
             balance=max(abs(result["energy_balance_J"]),abs(result["leakage_identity_error_J"]),
                         abs(result["max_step_energy_error"]))/scale
             if not np.isfinite(balance):raise ValueError("nonfinite work residual")
-            eligible=closure<=1 and balance<=1e-7
+            gauss=float(result["max_gauss_error"])/tol[names.index("boundary_charge")]
+            entropy_balance=abs(float(result["entropy_balance"]))/tol[names.index("entropy")]
+            if not np.isfinite([gauss,entropy_balance]).all():raise ValueError("nonfinite charge/entropy ledger")
+            eligible=closure<=1 and balance<=1e-7 and gauss<=1 and entropy_balance<=1
             score=float(net[0]) if inc is None else min(float(net[0]),inc[0])
             item=dict(coefficients=c.tolist(),scaled_return=closure,work_relative_residual=balance,
+                      scaled_gauss_error=gauss,scaled_entropy_balance=entropy_balance,
                       eligible_numerical_return=bool(eligible),net_J=net.tolist(),incremental_J=inc,
                       score=score,forward=result,reverse=z,zero_reference=replay["baseline"],
                       matched_work_contrast=replay["matched_work_contrast"])
