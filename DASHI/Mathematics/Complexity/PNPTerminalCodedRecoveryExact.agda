@@ -11,6 +11,8 @@ module DASHI.Mathematics.Complexity.PNPTerminalCodedRecoveryExact where
 open import DASHI.Core.Prelude
 open import Data.Maybe.Base using (Maybe; nothing; just)
 import Data.Fin.Base as Fin
+open import Data.Nat.Base using (_∸_)
+import DASHI.Mathematics.Complexity.CodedFiniteStandardModeSumExact as Mode
 open import Relation.Nullary using (Dec; yes; no)
 import Data.Nat.Properties as NP
 import Data.List.Base as L
@@ -585,3 +587,150 @@ executeOutputLengthBound p f fuel eq
     (readOutputLengthBound p (finish h) eq)
     (NP.≤-trans (Growth.standardRunSpanBound (execution h))
       (NP.+-mono-≤ (initialSpanBound p f) (fits h)))
+
+
+------------------------------------------------------------------------
+-- Section44. Actual single-exception finite code constructor.
+-- Reuse the finite local table compiler in CodedFiniteStandardMachineExact.
+-- The resident code is never replaced by a new mathematical interpreter.
+-- A finite list of exceptions is compiled by iterating this constructor.
+------------------------------------------------------------------------
+
+private
+  splitMode : ∀ {m n : Nat} → Fin.Fin (m + n) → Fin.Fin m ⊎ Fin.Fin n
+  splitMode {zero} i = inj₂ i
+  splitMode {suc m} Fin.zero = inj₁ Fin.zero
+  splitMode {suc m} (Fin.suc i) with splitMode {m} i
+  ... | inj₁ q = inj₁ (Fin.suc q)
+  ... | inj₂ q = inj₂ q
+
+  bitAt : List Bool → Nat → Maybe Bool
+  bitAt [] i = nothing
+  bitAt (b ∷ bs) zero = just b
+  bitAt (b ∷ bs) (suc i) = bitAt bs i
+
+-- Literal finite state layout:
+-- resident | accept | check[0..L] | fail rewind[0..L] |
+-- hit rewind[0..L] | writer[0..W] | output rewind[0..W].
+-- Only the exception word and output determine these finite blocks.
+patchOneMachine : (p : SearchCode) (word output : Leaves.Word) →
+  TM.StandardSingleTapeMachine
+    (Fin.Fin (Code.stateCount (program p) +
+      suc (suc (L.length word) + (suc (L.length word) +
+        (suc (L.length word) + (suc (L.length output) + suc (L.length output)))))))
+    (Fin.Fin (Code.symbolCount (program p)))
+patchOneMachine p word output = record
+  { TM.blank = Code.blank (program p)
+  ; TM.initialState = Mode.embedRight (Fin.suc Fin.zero)
+  ; TM.acceptingState = Mode.embedRight Fin.zero
+  ; TM.transition = step
+  }
+  where
+    len = L.length word
+    outLen = L.length output
+    oldCount = Code.stateCount (program p)
+    extra = suc (suc len + (suc len + (suc len + (suc outLen + suc outLen))))
+    Q = Fin.Fin (oldCount + extra)
+    A = Fin.Fin (Code.symbolCount (program p))
+    T = TM.StandardTransition Q A
+
+    checkBase = 1
+    failBase = checkBase + suc len
+    hitBase = failBase + suc len
+    writeBase = hitBase + suc len
+    backBase = writeBase + suc outLen
+
+    accept : Q
+    accept = Mode.embedRight Fin.zero
+
+    resident : Fin.Fin oldCount → Q
+    resident = Mode.embedLeft
+
+    jump : Nat → A → Local.Direction → Maybe T
+    jump j a d with NP._≤?_ (suc j) extra
+    ... | no _ = nothing
+    ... | yes h = just (TM.standard-transition
+      (Mode.embedRight (Fin.fromℕ< h)) a d)
+
+    encodeBit : Bool → A
+    encodeBit false = zeroBit p
+    encodeBit true = oneBit p
+
+    checkPhase : Nat → A → Maybe T
+    checkPhase i a with bitAt word i
+    ... | nothing with Code.finEqual a (Code.blank (program p))
+    ...   | true = jump (hitBase + i) a Local.stayPut
+    ...   | false = jump (failBase + i) a Local.stayPut
+    checkPhase i a | just b with Code.finEqual a (encodeBit b)
+    ... | true = jump (checkBase + suc i) a Local.moveRight
+    ... | false = jump (failBase + i) a Local.stayPut
+
+    failPhase : Nat → A → Maybe T
+    failPhase zero a = just (TM.standard-transition
+      (resident (Code.initialState (program p))) a Local.stayPut)
+    failPhase (suc i) a = jump (failBase + i) a Local.moveLeft
+
+    hitPhase : Nat → A → Maybe T
+    hitPhase zero a = jump writeBase a Local.stayPut
+    hitPhase (suc i) a = jump (hitBase + i) a Local.moveLeft
+
+    writePhase : Nat → A → Maybe T
+    writePhase i a with bitAt output i
+    ... | nothing = jump (backBase + outLen) (Code.blank (program p)) Local.stayPut
+    ... | just b = jump (writeBase + suc i) (encodeBit b) Local.moveRight
+
+    backPhase : Nat → A → Maybe T
+    backPhase zero a = just (TM.standard-transition accept a Local.stayPut)
+    backPhase (suc i) a = jump (backBase + i) a Local.moveLeft
+
+    -- All phase indices below come from a literal finite block. The
+    -- checked jump rejects any out-of-range static target rather than
+    -- trusting a host integer or partial cast.
+    fresh : Fin.Fin extra → A → Maybe T
+    fresh Fin.zero a = nothing
+    fresh (Fin.suc j) a with splitMode {m = suc len} j
+    ... | inj₁ i = checkPhase (Fin.toℕ i) a
+    ... | inj₂ j₁ with splitMode {m = suc len} j₁
+    ...   | inj₁ i = failPhase (Fin.toℕ i) a
+    ...   | inj₂ j₂ with splitMode {m = suc len} j₂
+    ...     | inj₁ i = hitPhase (Fin.toℕ i) a
+    ...     | inj₂ j₃ with splitMode {m = suc outLen} j₃
+    ...       | inj₁ i = writePhase (Fin.toℕ i) a
+    ...       | inj₂ i = backPhase (Fin.toℕ i) a
+
+    old : Fin.Fin oldCount → A → Maybe T
+    old q a with TM.transition (machine p) q a
+    ... | just t = just (TM.standard-transition
+      (resident (TM.targetState t)) (TM.writeSymbol t) (TM.direction t))
+    ... | nothing with Code.finEqual q (Code.acceptingState (program p))
+    ...   | true = just (TM.standard-transition accept a Local.stayPut)
+    ...   | false = nothing
+
+    step : Q → A → Maybe T
+    step q a with splitMode {m = oldCount} q
+    ... | inj₁ oldQ = old oldQ a
+    ... | inj₂ newQ = fresh newQ a
+
+patchOne : SearchCode → Leaves.Word → Leaves.Word → SearchCode
+patchOne p w v = record
+  { program = Code.compileFiniteStandard (patchOneMachine p w v)
+  ; zeroBit = zeroBit p
+  ; oneBit = oneBit p
+  ; distinctBits = distinctBits p
+  ; zeroNotBlank = zeroNotBlank p
+  ; oneNotBlank = oneNotBlank p
+  }
+
+patchFinite : SearchCode → List (Leaves.Word × Leaves.Word) → SearchCode
+patchFinite p [] = p
+patchFinite p ((w , v) ∷ rest) = patchOne (patchFinite p rest) w v
+
+-- Native compilation preserves the literal local transition at every
+-- key, including absent transitions (quiescence). The remaining
+-- run-level finite-patch receipt must prove actual scan/rewind/write
+-- phases and fallback same-run with the original source and clock.
+patchOneTransitionExact : (p : SearchCode) (w v : Leaves.Word) →
+  ∀ q a → TM.transition (machine (patchOne p w v)) q a ≡
+    TM.transition (patchOneMachine p w v) q a
+patchOneTransitionExact p w v = Code.compiledTransitionExact (patchOneMachine p w v)
+
