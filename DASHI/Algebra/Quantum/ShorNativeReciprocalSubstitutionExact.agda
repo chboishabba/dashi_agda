@@ -604,6 +604,193 @@ module AtDimension (n : Nat) where
       C.reduce (gaussFolded M₀ L) ≡ scalar (natQ L)
     actualHalfMagnitude = trans (cong₂ _*R_ (cong star (foldedReduce L)) (foldedReduce L)) halfMagnitude
 
+    -- Transport the magnitude through the actual (1-X^N)/(2N)
+    -- normalization, rather than normalizing an independent Gauss sum.
+    iRoot : C.Reduced
+    iRoot = P.rootPowerR (suc n)
+
+    halfRoot : C.Reduced
+    halfRoot = P.rootPowerR L
+
+    iSquare : iRoot *R iRoot ≡ halfRoot
+    iSquare = trans (sym (D.ext (D.O.rootPowerAdd (suc n) (suc n))))
+      (cong P.rootPowerR (cong (suc n +_) (sym (*-identityˡ (suc n)))))
+
+    halfCloses : halfRoot *R halfRoot ≡ one
+    halfCloses = trans (sym (D.ext (D.O.rootPowerAdd L L)))
+      (trans (cong P.rootPowerR (trans (cong (L +_) (sym (*-identityˡ L))) twice))
+        (D.ext D.O.rootCycle))
+
+    halfBound : L ≤ fourIndex n
+    halfBound = predLe (subst (suc L ≤_) twice
+      (subst (_≤ 2 * L) (trans (+-suc L zero) (cong suc (+-identityʳ L)))
+        (subst (L + 1 ≤_) (sym twiceSum) (+-monoʳ-≤ L (s≤s z≤n)))))
+      where
+        twiceSum : 2 * L ≡ L + L
+        twiceSum = cong (L +_) (*-identityˡ L)
+
+    halfInverse : Σ C.Reduced (λ w → w *R halfRoot ≡ w +R one)
+    halfInverse with D.O.differenceInverse halfIndex halfBound
+    ... | w , h = w , D.ext h
+
+    halfPlusOne : halfRoot +R one ≡ z
+    halfPlusOne with halfInverse
+    ... | w , h = D.Characters.fixedZero halfRoot w (halfRoot +R one) h
+      (trans (D.distribL halfRoot halfRoot one)
+        (trans (cong₂ _+R_ halfCloses (D.mulRight halfRoot))
+          (D.addComm one halfRoot)))
+
+    iUnit : star iRoot *R iRoot ≡ one
+    iUnit = trans (cong (_*R iRoot) (starRootPower (suc n))) (reciprocalPower (suc n))
+
+    iRegular : Regular iRoot
+    iRegular x h = trans (sym (D.mulLeft x))
+      (trans (cong (_*R x) (sym iUnit))
+        (trans (D.mulAssoc (star iRoot) iRoot x)
+          (trans (cong (star iRoot *R_) h) (D.zeroRight _))))
+
+    iStarPlus : star iRoot +R iRoot ≡ z
+    iStarPlus = iRegular (star iRoot +R iRoot)
+      (trans (D.mulComm iRoot (star iRoot +R iRoot))
+        (trans (D.distribR (star iRoot) iRoot iRoot)
+          (trans (cong₂ _+R_ iUnit iSquare)
+            (trans (D.addComm one halfRoot) halfPlusOne))))
+
+    starScalar : ∀ a → star (scalar a) ≡ scalar a
+    starScalar a = trans (sym (S.starReduce (a ∷ [])))
+      (trans (cong (_+R z) (D.mulRight (scalar a))) (D.addRight (scalar a)))
+
+    factorRaw : Poly
+    factorRaw = add (1ℚ ∷ []) (neg (rawPower (suc n)))
+
+    factor : C.Reduced
+    factor = C.reduce factorRaw
+
+    factorPlus : factor +R iRoot ≡ one
+    factorPlus = trans (cong (factor +R_) (sym (reducedPower (suc n))))
+      (trans (sym (reduceAdd factorRaw (rawPower (suc n))))
+        (reducedEval (add factorRaw (rawPower (suc n))) (1ℚ ∷ []) identity))
+      where
+        identity : ∀ x → eval x (add factorRaw (rawPower (suc n))) ≡ eval x (1ℚ ∷ [])
+        identity x rewrite evalAdd x factorRaw (rawPower (suc n)) |
+          evalAdd x (1ℚ ∷ []) (neg (rawPower (suc n))) |
+          evalScale x (negR 1ℚ) (rawPower (suc n)) =
+          solve 2 (λ a b → a :+ con (negR 1ℚ) :* b :+ b := a)
+            refl (eval x (1ℚ ∷ [])) (eval x (rawPower (suc n)))
+
+    starFactorPlus : star factor +R star iRoot ≡ one
+    starFactorPlus = trans (sym (S.starAdd factor iRoot))
+      (trans (cong star factorPlus) (starScalar 1ℚ))
+
+    starFactor : star factor ≡ one +R iRoot
+    starFactor = D.cancel (star iRoot) _ _
+      (trans (D.addComm (star iRoot) (star factor))
+        (trans starFactorPlus (sym other)))
+      where
+        other : star iRoot +R (one +R iRoot) ≡ one
+        other = trans (sym (D.addAssoc (star iRoot) one iRoot))
+          (trans (cong (_+R iRoot) (D.addComm (star iRoot) one))
+            (trans (D.addAssoc one (star iRoot) iRoot)
+              (trans (cong (one +R_) iStarPlus) (D.addRight one))))
+
+    iFactor : iRoot *R factor ≡ iRoot +R one
+    iFactor = D.cancel halfRoot _ _ (trans first (sym second))
+      where
+        first : halfRoot +R (iRoot *R factor) ≡ iRoot
+        first = trans (cong (_+R (iRoot *R factor)) (sym iSquare))
+          (trans (D.addComm (iRoot *R iRoot) (iRoot *R factor))
+            (trans (sym (D.distribL iRoot factor iRoot))
+              (trans (cong (iRoot *R_) factorPlus) (D.mulRight iRoot))))
+
+        second : halfRoot +R (iRoot +R one) ≡ iRoot
+        second = trans (sym (D.addAssoc halfRoot iRoot one))
+          (trans (cong (_+R one) (D.addComm halfRoot iRoot))
+            (trans (D.addAssoc iRoot halfRoot one)
+              (trans (cong (iRoot +R_) halfPlusOne) (D.addRight iRoot))))
+
+    twoQ : ℚ
+    twoQ = 1ℚ ⊕ 1ℚ
+
+    factorNorm : star factor *R factor ≡ scalar twoQ
+    factorNorm = trans (cong (_*R factor) starFactor)
+      (trans (D.distribR one iRoot factor)
+        (trans (cong₂ _+R_ (D.mulLeft factor) iFactor)
+          (trans (sym (D.addAssoc factor iRoot one))
+            (trans (cong (_+R one) factorPlus) (sym (scalarAdd 1ℚ 1ℚ))))))
+
+    reduceScale : ∀ a p → C.reduce (scale a p) ≡ scalar a *R C.reduce p
+    reduceScale a p = trans (reducedEval (scale a p) (mul (a ∷ []) p) identity)
+      (reduceMul (a ∷ []) p)
+      where
+        identity : ∀ x → eval x (scale a p) ≡ eval x (mul (a ∷ []) p)
+        identity x = trans (evalScale x a p)
+          (trans (cong (_⊗ eval x p) (sym (constantEval x a)))
+            (sym (evalMul x (a ∷ []) p)))
+
+    alphaParts : E.alphaR ≡ scalar E.inverseDenominator *R (factor *R H)
+    alphaParts = trans (reduceScale E.inverseDenominator (C.coefficients E.foldedR))
+      (cong (scalar E.inverseDenominator *R_)
+        (trans (D.ext (C.reduceFixed E.foldedR))
+          (trans (reduceMul factorRaw (gaussFolded M₀ L))
+            (cong (factor *R_) (foldedReduce L)))))
+
+    natQAdd : ∀ a b → natQ (a + b) ≡ natQ a ⊕ natQ b
+    natQAdd zero b = sym (RP.+-identityˡ (natQ b))
+    natQAdd (suc a) b = trans (cong (_⊕ 1ℚ) (natQAdd a b))
+      (solve 2 (λ a b → (a :+ b) :+ con 1ℚ := (a :+ con 1ℚ) :+ b)
+        refl (natQ a) (natQ b))
+
+    doubleQ : twoQ ⊗ natQ (suc n) ≡ E.denominator
+    doubleQ = trans (solve 1 (λ x → (con 1ℚ :+ con 1ℚ) :* x := x :+ x)
+      refl (natQ (suc n)))
+      (trans (sym (natQAdd (suc n) (suc n)))
+        (cong natQ (cong (suc n +_) (sym (*-identityˡ (suc n))))))
+
+    magnitudeRat : ℚ
+    magnitudeRat = (E.inverseDenominator ⊗ E.inverseDenominator) ⊗ (twoQ ⊗ E.denominator)
+
+    magnitudeRatExact : magnitudeRat ⊗ natQ (suc n) ≡ 1ℚ
+    magnitudeRatExact = trans
+      (solve 4 (λ v t d x → (v :* v) :* (t :* d) :* x :=
+        (v :* d) :* (v :* (t :* x))) refl E.inverseDenominator twoQ
+        E.denominator (natQ (suc n)))
+      (trans (cong (λ a → (E.inverseDenominator ⊗ E.denominator) ⊗
+          (E.inverseDenominator ⊗ a)) doubleQ)
+        (trans (cong₂ _⊗_ inv inv) (RP.*-identityˡ 1ℚ)))
+      where
+        inv = RP.*-inverseˡ E.denominator {{Rat.≢-nonZero E.denominatorNonzero}}
+
+    alphaNormScalar : star E.alphaR *R E.alphaR ≡ scalar magnitudeRat
+    alphaNormScalar = trans (cong₂ _*R_ (cong star alphaParts) alphaParts)
+      (trans (cong (_*R (scalar E.inverseDenominator *R (factor *R H)))
+        (trans (S.starMul (scalar E.inverseDenominator) (factor *R H))
+          (cong₂ _*R_ (starScalar E.inverseDenominator) (S.starMul factor H))))
+        (trans (B.productShuffle4 (M.ops D.authority) D.laws
+          (scalar E.inverseDenominator) (star factor *R star H)
+          (scalar E.inverseDenominator) (factor *R H))
+          (trans (cong (λ a → a *R ((star factor *R star H) *R (factor *R H)))
+            (sym (scalarMul E.inverseDenominator E.inverseDenominator)))
+            (trans (cong (scalar (E.inverseDenominator ⊗ E.inverseDenominator) *R_)
+              (trans (B.productShuffle4 (M.ops D.authority) D.laws
+                (star factor) (star H) factor H)
+                (trans (cong₂ _*R_ factorNorm halfMagnitude)
+                  (sym (scalarMul twoQ E.denominator)))))
+              (sym (scalarMul (E.inverseDenominator ⊗ E.inverseDenominator)
+                (twoQ ⊗ E.denominator)))))))
+
+    -- All-order magnitude on the actual normalization. Reality is
+    -- now the sole remaining scalar equality, plus nontriviality.
+    alphaNorm : star E.alphaR *R E.alphaR ≡ D.beta
+    alphaNorm = inverseUnique _ _ (scalar (natQ (suc n)))
+      (trans (cong (_*R scalar (natQ (suc n))) alphaNormScalar)
+        (trans (sym (scalarMul magnitudeRat (natQ (suc n)))) (cong scalar magnitudeRatExact)))
+      (trans (sym (scalarMul _ (natQ (suc n))))
+        (cong scalar (RP.*-inverseˡ (natQ (suc n)) {{Rat.≢-nonZero D.nNonzero}})))
+
+    alphaSquareOfReal : star E.alphaR ≡ E.alphaR →
+      E.alphaR *R E.alphaR ≡ D.beta
+    alphaSquareOfReal real = trans (cong (_*R E.alphaR) (sym real)) alphaNorm
+
   module Normalized (alphaSquare : C.mulR E.alphaR E.alphaR ≡ D.beta)
     (alphaReal : star E.alphaR ≡ E.alphaR) where
     norm : D.Characters.scale *R K.sum K.indices (λ _ → one) ≡ one
