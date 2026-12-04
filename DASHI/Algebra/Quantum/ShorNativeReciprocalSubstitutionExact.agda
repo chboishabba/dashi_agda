@@ -22,6 +22,8 @@ open import Data.Nat.Base using (nonZero)
 import Data.Nat.DivMod as DM
 import Data.Nat.Divisibility as Div
 import Data.Nat.Coprimality as Cp
+import Data.Nat.Induction as NI
+open import Induction.WellFounded using (Acc; acc)
 import Data.Nat.Solver as NatSolver
 open NatSolver.+-*-Solver using () renaming (solve to natSolve; _:+_ to _:+N_; _:*_ to _:*N_; con to conN; _:=_ to _:=N_)
 import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as A
@@ -91,6 +93,67 @@ coprimeScaledInjective d c a b cp aBound bBound eq =
         (Cp.coprime-divisor cp
           (subst (Div._∣_ (suc d)) (sym (*-distribˡ-∸ c x y))
             (modDifferenceDivides d (c * x) (c * y) same)))
+
+-- Positive conductor decomposition. Structural parity first, then
+-- well-founded descent only on the strictly smaller even half.
+twoPower : Nat → Nat
+twoPower zero = 1
+twoPower (suc e) = 2 * twoPower e
+
+parityWitness : ∀ m → (Σ Nat (λ k → m ≡ 2 * k)) ⊎
+  (Σ Nat (λ k → m ≡ suc (2 * k)))
+parityWitness zero = inj₁ (zero , refl)
+parityWitness (suc zero) = inj₂ (zero , refl)
+parityWitness (suc (suc m)) with parityWitness m
+... | inj₁ (k , eq) = inj₁ (suc k ,
+    trans (cong (λ x → suc (suc x)) eq) (sym (*-suc 2 k)))
+... | inj₂ (k , eq) = inj₂ (suc k ,
+    trans (cong (λ x → suc (suc x)) eq) (cong suc (sym (*-suc 2 k))))
+
+oddCoprimeTwo : ∀ t → Cp.Coprime (suc (2 * t)) 2
+oddCoprimeTwo zero = Cp.1-coprimeTo 2
+oddCoprimeTwo (suc t) =
+  subst (λ q → Cp.Coprime q 2)
+    (cong suc (sym (*-suc 2 t)))
+    (Cp.coprime-+ (oddCoprimeTwo t))
+
+coprimeDouble : ∀ u q → Cp.Coprime 2 q → Cp.Coprime u q →
+  Cp.Coprime (2 * u) q
+coprimeDouble u q twoCP uCP {d} (dDouble , dq) =
+  uCP (Cp.coprime-divisor dTwo dDouble , dq)
+  where
+    dTwo : Cp.Coprime d 2
+    dTwo (kd , kTwo) = twoCP (kTwo , Div.∣-trans kd dq)
+
+powerCoprimeOdd : ∀ e t → Cp.Coprime (twoPower e) (suc (2 * t))
+powerCoprimeOdd zero t = Cp.1-coprimeTo (suc (2 * t))
+powerCoprimeOdd (suc e) t =
+  coprimeDouble (twoPower e) (suc (2 * t))
+    (Cp.sym (oddCoprimeTwo t)) (powerCoprimeOdd e t)
+
+record PositiveConductor (m : Nat) : Set where
+  constructor conductor
+  field
+    exponent oddIndex : Nat
+    factorization : m ≡ twoPower exponent * suc (2 * oddIndex)
+
+positiveConductorAcc : ∀ m → Acc _<_ m → 0 < m → PositiveConductor m
+positiveConductorAcc zero access ()
+positiveConductorAcc (suc m) (acc smaller) positive
+  with parityWitness (suc m)
+... | inj₂ (t , eq) = conductor zero t
+    (trans eq (sym (*-identityˡ (suc (2 * t)))))
+... | inj₁ (zero , ())
+... | inj₁ (suc k , eq) with positiveConductorAcc (suc k)
+    (smaller (subst (suc k <_) (sym eq)
+      (subst (suc k <_) (sym (cong (suc k +_) (*-identityˡ (suc k))))
+        (m<m+n (suc k) (s≤s z≤n))))) (s≤s z≤n)
+...   | conductor e t fact = conductor (suc e) t
+      (trans eq (trans (cong (2 *_) fact)
+        (sym (*-assoc 2 (twoPower e) (suc (2 * t))))))
+
+positiveConductor : ∀ m → 0 < m → PositiveConductor m
+positiveConductor m = positiveConductorAcc m (NI.<-wellFounded m)
 
 module AtDimension (n : Nat) where
   module D = Dimension n
@@ -909,6 +972,23 @@ module AtDimension (n : Nat) where
     -- this transport uses no field inversion or positive-root premise.
     oddOrder : Nat → Nat
     oddOrder t = suc (2 * t)
+
+    -- Start at N, so the dyadic conductor is at least 4.
+    record EnlargedConductor : Set where
+      constructor enlarged
+      field
+        exponent oddIndex : Nat
+        order : M₀ ≡ twoPower (suc (suc exponent)) * oddOrder oddIndex
+        coprime : Cp.Coprime (twoPower (suc (suc exponent))) (oddOrder oddIndex)
+
+    enlargedConductor : EnlargedConductor
+    enlargedConductor with positiveConductor (suc n) (s≤s z≤n)
+    ... | conductor e t fact = enlarged e t
+      (trans D.fullOrderExact
+        (trans (cong (4 *_) fact)
+          (trans (sym (*-assoc 4 (twoPower e) (oddOrder t)))
+            (cong (_* oddOrder t) (*-assoc 2 2 (twoPower e))))))
+      (powerCoprimeOdd (suc (suc e)) t)
 
     dyadicSum : Nat → Nat → C.Reduced
     dyadicSum u t = prefix u (λ a → P.rootPowerR (oddOrder t * oddOrder t * (a * a)))
