@@ -57,3 +57,5 @@ import DASHI.Physics.YangMills.KKWilsonSharedPeriodicFibreExact
 import DASHI.Physics.QuantumSensors.NVJointAxialTensorReadoutExact
 
 import DASHI.Physics.QuantumSensors.NVExcitedDoubletInvariantExact
+
+import DASHI.Physics.QuantumSensors.NVFiveLevelSourceSteadyAndHistoryExact

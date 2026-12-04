@@ -349,3 +349,99 @@ module _
   flatEqualsEffective source beta eta =
     trans (flatNested baseCount (upperCount + verticalCount) source _)
       (productCong baseCount source _ _ (λ b → flatNested upperCount verticalCount source _))
+
+
+  -- Retain the literal fifth-direction path, not a product of traces.
+  -- The endpoint is computed from the same periodic successor.
+  endpoint : Nat → Layer → Layer
+  endpoint zero y = y
+  endpoint (suc m) y = endpoint m (next y)
+
+  verticalWord : Links → Site → Nat → Layer → Link
+  verticalWord U x zero y = Bond.identity group
+  verticalWord U x (suc m) y =
+    mul (vertical U y x) (verticalWord U x m (next y))
+
+  verticalWordGauge : (U : Links) (g : Gauge) (x : Site) (m : Nat) (y : Layer) →
+    verticalWord (transform U g) x m y ≡
+    transport (g y x) (verticalWord U x m y) (g (endpoint m y) x)
+  verticalWordGauge U g x zero y = Bond.conjugateIdentity group (g y x)
+  verticalWordGauge U g x (suc m) y =
+    trans (cong (mul (transport (g y x) (vertical U y x) (g (next y) x)))
+      (verticalWordGauge U g x m (next y)))
+      (Bond.composeGaugeSegments group (g y x) (g (next y) x)
+        (g (endpoint m (next y)) x) (vertical U y x)
+        (verticalWord U x m (next y)))
+
+  winding : Links → Site → Layer → Link
+  winding U x y = verticalWord U x (suc k) y
+
+  -- Explicit closure is kept as a lemma obligation on the actual
+  -- cyclic-index successor, not assumed for an arbitrary path length.
+  closedWordTrace : (U : Links) (g : Gauge) (x : Site) (m : Nat) (y : Layer) →
+    endpoint m y ≡ y →
+    Trace.matrixWilsonValue traceData (verticalWord (transform U g) x m y) ≡
+    Trace.matrixWilsonValue traceData (verticalWord U x m y)
+  closedWordTrace U g x m y closed =
+    trans (cong (Trace.matrixWilsonValue traceData) (verticalWordGauge U g x m y))
+      (trans (cong (λ z → Trace.matrixWilsonValue traceData
+        (transport (g y x) (verticalWord U x m y) (g z x))) closed)
+        (Trace.sunTraceConjugationInvariant traceData (g y x) (verticalWord U x m y)))
+
+  -- Lift the partition-only theorem to arbitrary fine marks, including
+  -- products, spatially separated Wilson loops and winding words. The
+  -- marked source is never identified with a product of its marginals.
+  markedDensity : ℝ → ℝ → (Links → ℝ) → Links → ℝ
+  markedDensity beta eta mark U = mark U *ℝ gibbs beta eta U
+
+  markedEffective : Haar.OneLinkProductHaar Link → ℝ → ℝ →
+    (Links → ℝ) → Horizontal → ℝ
+  markedEffective source beta eta mark base =
+    fibreHaar source (λ f → markedDensity beta eta mark (assemble base f))
+
+  markedFlat : ℝ → ℝ → (Links → ℝ) →
+    Vec.Vec Link (baseCount + (upperCount + verticalCount)) → ℝ
+  markedFlat beta eta mark = flatTerm baseCount
+    (λ b → flatTerm upperCount (λ u v →
+      markedDensity beta eta mark
+        (assemble (Codec.decodeOriginalBonds (suc n) b) (decodeFibre u v))))
+
+  markedFlatEqualsEffective : (source : Haar.OneLinkProductHaar Link)
+    (beta eta : ℝ) (mark : Links → ℝ) →
+    Haar.productIntegral source (markedFlat beta eta mark) ≡
+    baseHaar source (markedEffective source beta eta mark)
+  markedFlatEqualsEffective source beta eta mark =
+    trans (flatNested baseCount (upperCount + verticalCount) source _)
+      (productCong baseCount source _ _
+        (λ b → flatNested upperCount verticalCount source _))
+
+  mixedMark : Links → ℝ
+  mixedMark U = W.realSumMap (Torus.allCyclicIndices (suc k)) (mixedDeficit U)
+
+  horizontalMark : Links → ℝ
+  horizontalMark U = W.realSumMap (Torus.allCyclicIndices (suc k))
+    (λ y → W.periodicSUNWilsonAction theory traceData n 1ℝ (horizontal U y))
+
+  pairMark : (Links → ℝ) → (Links → ℝ) → Links → ℝ
+  pairMark a b U = a U *ℝ b U
+
+  -- These are unnormalized moments of the very same interacting source.
+  -- A logarithmic derivative additionally needs differentiation under
+  -- integral and positive normalization; no such assumption is hidden.
+  mixedFirstMoment : Haar.OneLinkProductHaar Link → ℝ → ℝ → Horizontal → ℝ
+  mixedFirstMoment source beta eta = markedEffective source beta eta mixedMark
+
+  mixedSecondMoment : Haar.OneLinkProductHaar Link → ℝ → ℝ → Horizontal → ℝ
+  mixedSecondMoment source beta eta =
+    markedEffective source beta eta (pairMark mixedMark mixedMark)
+
+  horizontalMixedMoment : Haar.OneLinkProductHaar Link → ℝ → ℝ → Horizontal → ℝ
+  horizontalMixedMoment source beta eta =
+    markedEffective source beta eta (pairMark horizontalMark mixedMark)
+
+  windingTrace : Site → Layer → Links → ℝ
+  windingTrace x y U = Trace.matrixWilsonValue traceData (winding U x y)
+
+  windingMoment : Haar.OneLinkProductHaar Link → ℝ → ℝ → Site → Layer → Horizontal → ℝ
+  windingMoment source beta eta x y =
+    markedEffective source beta eta (windingTrace x y)
