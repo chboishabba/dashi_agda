@@ -65,7 +65,7 @@ def main():
         for pair in (False,True):
             B=Budget(200000);status='UNKNOWN'
             try:
-                y=solve(n,(),F,B,separator=True,pair=pair)
+                y=solve(n,(),F,B,separator=True,pair=pair,guard=False)
                 if y is not None and verify_source(n,(),F,y,B):
                     B.pay('ternary_normal_bypass');status='WITNESS'
             except Exhausted:pass

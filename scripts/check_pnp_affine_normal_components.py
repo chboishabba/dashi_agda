@@ -208,7 +208,7 @@ def pair_separator(n,F,B,limit=8):
     return None
 
 
-def solve(n,rows,F,B,preflight=True,separator=True,pair=True):
+def solve(n,rows,F,B,preflight=True,separator=True,pair=True,guard=True):
     """Exact answer internally if cap suffices, otherwise raises Exhausted. Cache only completed results."""
     B.pay('input',n+len(rows)+sum(len(G)+1 for G in F)+1)
     memo={}
@@ -250,6 +250,14 @@ def solve(n,rows,F,B,preflight=True,separator=True,pair=True):
                             return x
                     return None
                 if pair:
+                    if guard:
+                        from check_pnp_guarded_binary_boundary import guarded_boundary_point
+                        cap=B.left//2;L=Budget(cap);x=None
+                        try:x=guarded_boundary_point(n,F,L)
+                        except Exhausted:pass
+                        B.pay('guarded_boundary_work',min(cap,cap-L.left))
+                        if x is not None:
+                            B.pay('guarded_boundary_exit');return x
                     J=pair_separator(len(I),H,B)
                     if J is not None:
                         for t in range(4):
