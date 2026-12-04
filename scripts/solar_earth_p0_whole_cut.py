@@ -200,17 +200,33 @@ def aligned(windows,samples,trace):
         raise ValueError("overlapping source support")
     if np.any(windows[:,1]<=windows[:,0]) or np.any(windows[1:,0]<windows[:-1,1]):
         raise ValueError("overlapping target support")
-    F=[]; ids=[]
+    F=[]; ids=[]; within=[]; piecewise=[]
     for a,b in windows:
         weights=np.maximum(0,np.minimum(b,intervals[:,1])-np.maximum(a,intervals[:,0]))
         if not np.isclose(weights.sum(),b-a,rtol=0,atol=1e-8): raise ValueError("source gap")
         ix=np.flatnonzero(weights)
         vectors=finite([rows[i]["vector"] for i in ix])
-        F.append(P@(weights[ix]@vectors/(b-a)))
+        projected=vectors@P.T
+        mean=weights[ix]@projected/(b-a)
+        F.append(mean)
+        # Exact-in-algebra variance split of the declared piecewise-constant
+        # reference samples. No sub-sample energy inferred from averaged data.
+        residual=projected-mean
+        within.append(residual.T@(weights[ix,None]*residual))
+        piecewise.append(projected.T@(weights[ix,None]*projected))
         ids.append([rows[i]["source_id"] for i in ix])
     F=np.asarray(F); w=np.diff(windows,axis=1).ravel(); w=w/w.sum()
     mean=w@F; X=F-mean
+    dt=np.diff(windows,axis=1).ravel()
+    resolved=F.T@(dt[:,None]*F)
+    unresolved=sum(within)
+    reference=sum(piecewise)
+    if not np.allclose(reference,resolved+unresolved,rtol=1e-9,atol=1e-12*max(np.linalg.norm(reference),1e-300)):
+        raise ValueError("unresolved temporal moment split")
     return dict(force=F,mean=mean,covariance=X.T@(w[:,None]*X),
+                resolved_energy_second_moment=resolved,within_window_reference_moment=unresolved,
+                piecewise_reference_energy_second_moment=reference,
+                physical_subsample_covariance=None,physical_source_admission=False,
                 sources=ids,statistical_confidence_certified=False)
 
 # W7-W8. Frozen material per arm, same natural source and integration
@@ -296,6 +312,9 @@ def compare(case):
                 calibrated_rows=cal,regional_heating=region,
                 paper_reproduction=paper_heating(case["paper_cells"]) if "paper_cells" in case else None,
                 source_covariance=source["covariance"],source_ids=source["sources"],
+                resolved_energy_second_moment=source["resolved_energy_second_moment"],
+                within_window_reference_moment=source["within_window_reference_moment"],
+                physical_subsample_covariance=None,
                 decision="INDETERMINATE",physical_admission=False)
 
 def family(scenarios):
