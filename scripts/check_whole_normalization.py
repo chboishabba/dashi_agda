@@ -22,8 +22,18 @@ def leibniz_pi_ball(k):
 def pi_terms(k):
     if type(k) is not int or k<1:raise Refusal("positive precision level")
     # Equal argument lengths, using the existing Machin error <=4/25^n.
-    # With n=bit_length(k), this is <=1/k even for k=1.
-    return k.bit_length()
+    # With n=2*bit_length(k), this is <=1/k and matches the
+    # even-prefix interval theorem in ShorCertifiedAngleEnclosureExact.
+    return 2*k.bit_length()
+
+def pi_split_size_bound(k):
+    # For either donor argument q<=239, each term denominator is
+    # <= (2*n+1)*239^2. Every segment has at most n ratios with
+    # magnitude <=1. Its integer merge triple satisfies |P|<=Q,
+    # |T|<=n*Q, and Q <= ((2*n+1)*239^2)^n.
+    # Bound on stored integer bit lengths, not measured peak RSS.
+    n=pi_terms(k)
+    return n*((2*n+1)*239**2).bit_length()+n.bit_length()+1
 
 def pi_ball(k):
     # Reuse Paper 9's exact integer binary-splitting and alternating
