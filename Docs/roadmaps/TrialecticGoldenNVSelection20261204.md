@@ -35,3 +35,90 @@ This selects golden geometry for an E-optimal equal-noise quadratic observation 
 - P1 path measure: reversible vs driven fine rates with same coarse generator, preserve path orientation and entropy production. Source weights and physical time required.
 
 Proof leads development; development leads run. No product-runtime implementation or claims of Agda/Lean acceptance, physical calibration, universal TOE completion, or Clay solution.
+
+
+
+## 2026-12-04 — whole-thread weld audit, not just reference-file retention
+
+Acceptance labels: OWNER = recovered original typed owner; SOURCE = new proof source on this branch, kernel not run; EXACT = independent executed finite/symbolic reference (not a native kernel); OPEN = actual same-object transport or physical hypothesis outstanding. These labels can coexist. This ledger covers the discussion, not a claim that every manuscript was reread in full. All mathematics is classical where indicated; DASHI owns its independently written adapters. JMD/Ibrahim, Griess, McKay/Conway–Norton, Serre/Terras, Frank, Hales, standard crystallographic/quantum/YM/string sources retain attribution.
+
+### Finite geometry, sign, phase, J and consumers
+
+| Cut | Actual existing donor / prior art | Concrete obligation / result | Status |
+|---|---|---|---|
+| G01 | Foundations/BalancedTernaryAntipodalOrbitExact; BalancedTernaryAntipodal369OrbitHierarchyExact | T² 9→5, T³ 27→14; nonzero 4 and 13; general Burnside formula (3^n+1)/2 | OWNER + EXACT; general parametric proof audit |
+| G02 | Foundations/BalancedTernaryAntipodalResidualCodecExact | Dependent centre unit vs two oriented residuals; full 27 round trip; do not identify argument opposition with antipode | OWNER |
+| G03 | Moonshine/OggSSPP2BalancedTernaryPuncturedPlaneExact; Mathematics/Symmetry/Punctured27NineSheetBridgeExact | Radial 8→4 via z²; 26=9+8+9, nonzero projective chart | OWNER; analytic radial transport OPEN |
+| G04 | Unified/HyperfabricPunctured27Projective13OrientationExact | Actual Axis13, 26↔13×Bool, 3+6+4; native graph distinct from PG incidence; odd-cycle orientation holonomy | OWNER |
+| G05 | Biology/NonaryCompletionPhaseQuotientExact; D4IrrepFiniteFrickeEquivariantExact; Moonshine/JInvariant369C6TenRankWeightTwelveCrossPollinationExact | Ten 9+1=5×2, reallocation C6×5↔C3×10 already owned. Native complement d0↔j9 not centre d4↔j9; do not silently identify charts | OWNER |
+| G06 | Interop/NonaryJProjective13ChartExact (new); Foundations/JPlusOneMarkedUnitExtension; actual Axis13 | J=10 plus three marked directions ↔ PG13, x=1 affine 9; j9 selected axisY, not canonical. One unit 10+1=11; tryte 27 values vs three marked slots. | SOURCE; action transport OPEN |
+| G07 | Foundations/AllOnesPadicThresholdBoundary; Mathematics/Symmetry/DiamondTernary111AxisBridgeExact | 13=(111)_3; positional value vs vector (+++); max balanced n-word=(3^n−1)/2 | OWNER + EXACT |
+| G08 | Wikimedia/IbrahimMonsterFiveOrbitD4KernelCharacterExact; scripts/check_369_five_orbit_coefficient.py | rank5/4 even/odd, 3A1+B1+B2; D4-invariant refinements of antipodal quotient 5,7,9; no regular C5 geometry follows | OWNER + EXACT |
+| G09 | ComputerScience/BalancedTernaryC2C3DihedralCodecBridgeExact; Moonshine/JInvariantColourWheelNineSheetPantsGluingExact | C3×C2=C6 vs C3⋊C2=S3; six nonzero seam labels; real C6 spectrum 0,1,1,3,3,4 = 1+2+3 | OWNER + EXACT; action-preserving five-mode transport OPEN |
+| G10 | Physics/YangMills/YMClayVoyagerImaginaryC3DimensionBidiExact; Physics/ShiftUnitaryLikeConstraint | J²=−I, J⁴=I, nine 1+4+4; 9→5→3; 3D axial half-turn ≠ full antipode; classical compatible complex structure from h,ω | OWNER; analytic domain/physical form derivation OPEN |
+| G11 | Codec/IndexedCubeProperFrameExact; Foundations/RecursiveRadixHypervoxel; Docs/Dialectic27ThreeColourCubePantsGluingMaxCut20261028.md | 27/729/19683; whole rotations vs face twists; pairwise red seams compatible while palette holonomy nontrivial; SU2/SO3 central sign not ternary sign | OWNER; explicit cross-consumer lift OPEN |
+| G12 | Core/ConsumerDescentMinimalObserverExact; Core/IntersectionalNonFactorability; ComputerScience/WrongTypeAdmissibleAdequacyCrossPollinationExact | Minimal sufficient antipodal observer =5 via indicator separation; support-only sign collision; distinguish present/future/admissibility/resource mismatch | OWNER + mathematical proof; native consumer instantiation OPEN |
+| G13 | Analysis/RHGRHIndexedZeroZetaPhaseResidualWeldExact; RHGRHIndexedZeroZetaTransitionSquareExact | scalar zero vs phase 1, ζ/ζ², observed zero, reflection, index and residual; cancellation 1+ζ+ζ²=0 | OWNER |
+| G14 | Docs/physics/YMClayP0CentreSignWaveSameOSOwnersGeometryAudit20261123.md | doubled centre lift J/P, Hκ=JL9P+κ(I−JP), extra eigenmode b; P b=0; native physical same-OS H not assumed | OWNER/recorded reference; source weld OPEN |
+| G15 | Docs/papers/R2P2ThreeModeBinaryTernaryNSAliasingMaxCut.md | real Fourier 9=1+2×4, 27=1+2×13; signed convolution collision (+x,+x) vs (−x,+x) | OWNER; exact transform/consumer link audit |
+| G16 | Foundations/JPlusOneMarkedUnitExtension; Moonshine/JInvariantJCoarseFineElevenTritChartShiftExact | marked +1, 10j+j=11j vs 196883+1=196884; T×T^10≃T²×T^9, 243×81; not semantic identity | OWNER |
+| G17 | Moonshine/Monster196884FibreInterferenceExact; Base369Monster3BMultiplicityTenByNineBidiExact | 196884=10×3^9+6×9; C3 trace54 gives 65610 Reg+54 trivial for restricted representation, not Monster submodule identification | OWNER + EXACT arithmetic; same-object intertwiner OPEN |
+| G18 | Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md; existing ζ filters and cyclotomic norm | cyclic norm coefficient filter; modular j vs stage J; j=0 Eisenstein, j=1728 Gaussian; orientation residual not analytic j equality proof | OWNER; signed modular chart transport OPEN |
+| G19 | Docs/archive/domain-notes/MusicalSymmetryMDL.md; DASHI/Music/MusicalSymmetryDynamicsCore.agda | perfect fifth 3:2; C12=C3×C4, exact comma 531441/524288; pentatonic fifth chain; distinct equal temperament and just intonation | OWNER; phase-operator/pentatonic weld OPEN |
+
+### Trialectic, exceptional geometry, golden dynamics and NV
+
+| Cut | Owner | Obligation / result | Status |
+|---|---|---|---|
+| T01 | Reasoning/DialecticXYInteractionZTransportExact; Trialectic369DyadicLocalComplementFactorizationExact | 27 comparison/interaction cube; T9≃T4×T5; AB complement literal AC,BC,CA,CB,CC | OWNER |
+| T02 | Reasoning/TrialecticKernel5ReflectionCodecExact | (AC±CA)/2,(BC±CB)/2,CC; 243↔27×9, reversible finite F3 reflection | SOURCE + EXACT 243 |
+| T03 | Reasoning/TrialecticGlobalReflectionRechartExact | global T9↔T6×T3, local 3+1 plus complement 3+2; transpose commutes with C3 relabel and full inverse | SOURCE + EXACT exhaustive 19683 each of six assertions |
+| T04 | Original dashifine 26_dashi_idk.py; 26_hepdata_mdl_fejer_closestpoint_signature.py; two trajectory CSVs | mask P diag(1,0,1,0,1), Fejér exact by orthogonal projection, 153/156 strict residual nonincrease and 156/156 tolerance; full norm 123/156 | OWNER/previous execution; actual data-to-T02 map OPEN |
+| T05 | Moonshine/Griess1990OriginalKernel5M81243240ChartExact; Reasoning/T5E8RelativeComplementCandidateExact | T5≃M81×T as sets, 243=3+240=3+24+216; E8 root count not action | OWNER + EXACT; recover existing Griess/E8 no-go and same action before new proof |
+| T06 | Moonshine/GoldenRatioBalancedTernaryFRACTRANModularPathExact; GoldenRatioBalancedFRACTRANNormOneInvariantExact | signed shears UL=[[2,1],[1,1]], eigenvalues φ²,φ⁻²; normalized contraction φ⁻⁴; inverse retains path | OWNER + EXACT; actual synthesis-rate selection OPEN |
+| T07 | Foundations/IcosahedralSO3RestrictionJ0To35Exact | 3,3' golden conjugates; V2 spin angular momentum restricts to I5; cubic E_g⊕T2g vs A5 irreducible; selected D5 reflection not invariant under C5 over F3 (Φ5 irreducible) | OWNER + EXACT; actual matrix intertwiner OPEN |
+| T08 | Mathematics/Symmetry/DiamondTernary111AxisBridgeExact; DiamondNVFourAxisPermutationExact | 8→4 NV axes, signed vector tight frame sum nnᵀ=4I/3, inverse | OWNER + EXACT |
+| T09 | Physics/QuantumSensors/NVSpinOneAxialExact; Algebra/Quantum/NVSpinOneC3HamiltonianObstructionExact | H=D(I−nnᵀ), traceless −D Q_n; Q=Sym²₀ dimension5; four NV lines rank3, diagonal kernel2; spin label cycle does not preserve Sz² | OWNER + EXACT; spin/strain/readout full consumer OPEN |
+| T10 | Same native Axis13 | axial 3 supplies missing rank2; four body diagonal lines rank3; weighted 7/13 line isotropic reconstruction | EXACT; native tensor formalisation OPEN |
+| T11 | Golden 20-vertex deformation (classical dodecahedron coordinates) | 8 unchanged cube corners +12 golden face diagonals; 20 vertices,12 faces,30 edges; 10 unoriented dodeca axes plus 3 axial =13; not same ten-state phase carrier | EXACT; preserve chosen incidence/action not native edges |
+| T12 | scripts/check_golden_quadratic_selector.py | six face diagonal lines deform to golden equiangular axes; globally optimal λ_min=4/5, Gram zero+five; 60% gain | EXACT; native real frame proof OPEN |
+| T13 | Moonshine/GoldenRatioQuadraticObserverGapExact (new) imports original norm-one | S=p²+q², a=pq, S²=5a²+2a+1; gap=4(2a+1)/(5S²), strict gain along source macro; no fitted selector parameter | SOURCE numerator + EXACT 100 iterations and symbolic factor; rational order/limit kernel proof OPEN |
+| T14 | classical frame identity sum of squares of Frobenius ON basis of Sym²₀(R³)=5I/3; Q_n²=Q_n/3+2I/9 | any positive-weight tight quadratic frame forces sum w Q_n=0; spanning requires at least six directions; golden six attains bound; five insufficient for tightness, not injectivity | proof in text below + EXACT algebra; native proof OPEN |
+
+### Curvature, causal geometry, dynamics, physical source and manuscript consumers
+
+| Cut | Owner / prior art | Obligation / result | Status |
+|---|---|---|---|
+| P01 | classical angle defect, discrete Gauss–Bonnet, Hales honeycomb, Frank tetrahedral frustration | pentagonal sector defect π/5; cone radius 9r/10, height sqrt(19)r/10; sphere 4π; five tetrahedra minimize local angular mismatch, six planar closure | mathematical proof / earlier reference; native geometry consumer OPEN |
+| P02 | classical (2,3,n) triangle groups; Foundations/PolyhedralFiniteRestrictionInstancesExact | Δ=π(1/n−1/6); n=5 A5 spherical, n=6 flat; crystallographic trace restriction; do not confuse C60 and A5 | OWNER + classical proof |
+| P03 | curvature residual r=6−degree | sum r=6χ, sum r²≥6|χ|; sphere equality iff 12 degree5, rest degree6 when feasible; icosa refinement V=10m²+2; local target cancels at fixed V,χ | EXACT earlier reference; actual elasticity action OPEN |
+| P04 | PhysicsClosureSpine; DashifineSignatureFamilyKKYMOriginalSourceAudit20261118.md | distinguish (5,0) contraction metric and Lorentz causal metric; all 18 finite signatures, null counts; timelike cone two components iff q=1 nondegenerate p,q>0 | OWNER + EXACT; same-source metric selection OPEN |
+| P05 | Emergent31HistoryQuantumYMKKSpeculativeSteelman20261103.md; TSFVKKSameMetricTransportExact; TSFVKKSameArrowQuadraticMetricWeldExact | classical YM g² dimension 4−D plus one time gives (3,1) conditional; KK positive fibres (4,1),(5,1),(9,1), Schur congruence and g4⁻²=V/gD²; Wilson a^(4−D) at fixed coefficient | OWNER + EXACT; actual marginality and continuum source OPEN |
+| P06 | OCT369P037KKNonAbelianYMSourceGeometrySpectralSteelman20261122.md | original continuous SU3 slab Haar integration, induced δβ0=β1η⁴/104976 at selected order; retain fibre, not delete | OWNER/recorded 96 checks; actual compactified source and same OS Hamiltonian OPEN |
+| P07 | Biology/QuasiperiodicInternalSpaceBoundaryExact; classical cut-and-project | A=M(φ),B=M(1−φ), ABᵀ=0, normalized rank3+3; rational kernels zero, bounded window excludes period. Distinguish quasicrystal internal space from physical compact dimension | OWNER + EXACT; actual acceptance window/Delone tiling and A5 equivariance OPEN |
+| P08 | String369QuinticE6C3ChiralIndexMaxCut20261118.md; String369TianYauThreeFamilyE6ZetaSquareMaxCut20261118.md | quintic CY3: 5 homogeneous complex coords, degree5, real6; Tian-Yau C3 quotient χ=−6, Hodge6,9, conditional standard embedding family index3; 3+6 spatial | OWNER; same microscopic action and vacuum selection OPEN |
+| P09 | Foundations/Base369Ternary27AdmissibilityPathDynamicsExact; stabilizer holonomy owners | original path opens I→I,S→I,S,C; 18-state unit-rate graph H=DᵀD, rank17; coarse commuting J/P | OWNER + EXACT selected rates; original physical weight/clock OPEN |
+| P10 | Biology/Physical/FiniteFluctuationRelationExact; TSFVFiltrationArrowLorentzBridgeExact | same coarse generator, reversible vs 2:1 driven fine C3, σ=ln2/3 vs 0; path likelihood ratio, classical two-boundary conditioning not quantum amplitudes | OWNER + EXACT; physical rate derivation OPEN |
+| P11 | finite Ising ring / Metropolis | five frustrated ground states10 vs six2; exact partition polynomials and detailed balance; frustration does not force nonequilibrium; equilibrium fibre free energy exact conditional Gibbs pushforward | EXACT earlier reference; actual global physical measure OPEN |
+| P12 | BalabanClayTransferHamiltonianGapSeparationExact; YangMillsDirectSourceOSReconstructedSpectrumH3Exact | source-weighted incidence D_U†WD_U vs actual positive transfer −log(T_a)/a; distinguish dissipative generator from quantum Hamiltonian | OWNER; same-source action and OS reconstruction OPEN |
+| P13 | Physics/Chemistry/AtomicPeriodicTable369GenerativeExact; AtomicPeriodicTable369MagneticC3PhysicalRealizationExact | p3×spin2, d5×spin2, f7×spin2; m0 has phase1 not zero scalar; real Hamiltonian/shell/valence chemistry not derived from count | OWNER; full source action OPEN |
+| P14 | Geology/SaltGeochemistryExact; Biology/Levin/PatternMemoryCore; Visual/ColourPerceptionDASHI | salt phase transport, latent pattern repair, CMYKA/27 opponent residual; separate application consumers, not same physical Hamiltonian | OWNER; selected typed cross-consumer mapping OPEN |
+| P15 | Paper 1 projection-defect; Paper 3 YM; Paper 9 exact CM; Paper 10 signed cyclotomic; original manuscript portfolio | route each theorem to actual manuscript claim, keep local/executed/conditional separation; no paper acceptance by numerical analogy | OPEN manuscript-by-manuscript audit |
+
+### New exact selection and minimality proofs
+
+For six golden lines on Sym²₀(R³), the existing frame eigenvalues are d(t),o(t). Along the original signed FRACTRAN macro (p,q)→(2p+q,p+q) starting at (2,1), p²−pq−q²=1. Put t=p/q. Since p>q>0 and t²−t−1=1/q²>0, t>φ. The score is o(t)=4t²/(1+t²)², and t strictly decreases to φ: t−(2t+1)/(t+1)=(t²−t−1)/(t+1)>0; the macro preserves the norm-one relation and q grows unbounded. Since o decreases strictly for t>1, the score increases strictly to 4/5. Exact rational gap is 4(2pq+1)/(5(p²+q²)²). The native Nat proof pays the gap numerator; rational/real order proof remains kernel-open. Exact factor of the cross-multiplied score gain is 4(2p²−q²)(p²−pq−q²)(p²+3pq+q²)(2p²+2pq+q²). All positive on this path. No fitted λ or t chosen independently.
+
+For any weighted tight frame F=α I on the 5D traceless symmetric tensors, let W=sum w_i. Trace yields α=2W/15. Take Frobenius ON basis E_a; direct matrix multiplication gives sum_a E_a²=5I/3. The linear contraction of the tight frame tensor gives sum w_i Q_i²=(5α/3)I=(2W/9)I. But Q_i²=Q_i/3+2I/9, so sum w_i Q_i=0. Since w_i>0, this is a nonzero relation; spanning 5D therefore needs at least six vectors. The golden six attain the bound. This establishes six as the minimal number for *isotropic tight observation*, not for generic reconstruction. The scalar mode of the full symmetric tensor is recovered by averaging the six measurements. No energy law is claimed.
+
+### New implementation receipt
+
+- TrialecticGlobalReflectionRechartExact: source-written constructive inverse and cyclic/reflection commuting laws; 6×19683 exact finite checks in independent reference.
+- NonaryJProjective13ChartExact: source-written two-sided actual Axis13 chart, original J mark and +1 source; selected affine/infinity chart explicitly noncanonical.
+- GoldenRatioQuadraticObserverGapExact: source-written Nat polynomial identity using the original norm-one owner, no new postulate; rational/analytic lifting pending.
+- scripts/check_trialectic_global_golden_transport.py and Artifacts/trialectic_geometry/trialectic_global_golden_transport_receipt.json: 118502 PASS on local SymPy 1.14, including 100 exact norm-one path iterations. Initial gap expression missed the second norm factor; corrected before final run. GitHub blobs match executed local bytes (2ec84a723a332defaa2431517304598e0f6281a0, f76902f4a0a73f3b0b95fe3a775c944ef1309c77).
+- No Agda or Lean toolchain in current environment, no CI. Native modules are source-written pending kernel acceptance. No claim of universal physical energy selection or terminal physics theorem.
+
+### Controlling next work
+
+Priority is actual same-source consumer welds, not additional count matching: (1) kernel-check the new adapters together; (2) pay T13 rational/order theorem and T14 native tensor proof using existing frame and rational owners; (3) weld T02/T03 to actual original synthesis update and HEPData coordinate meaning (not a merely chosen orthogonal chart); (4) pay NV full spin-strain optical measurement and same physical action; (5) actual A5/golden cut-project action, string internal and YM/KK Haar/OS consumers; (6) revisit E8 and Monster same-object no-gos and all manuscript destinations. Track all cuts until paid or explicitly disproven; don't mark the whole thread implemented merely because reference scripts were committed.
