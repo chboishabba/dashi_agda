@@ -71,5 +71,44 @@ def check_actual():
             print('depth',depth,'p',p,'physical high/p^3',abs(hi)/p**3,'low defect',abs(lo-1/(1+np.exp(1j*p/2))),'actual alias defect',err,flush=True)
     print('PASS actual two-depth physical transverse quotient aliases',count,flush=True)
 
+def exact_irrelevant_transport():
+    """Actual dyadic alias weights and finite inverse-stiffness perturbations.
+
+    Exact rational scalar axial checks, and full 4D multiplier weight bounds.
+    Not an interacting action or continuous momentum integration test.
+    """
+    from fractions import Fraction as Q
+    from itertools import product
+    from math import prod
+    count=0
+    for cs in product((Q(-3,5),Q(0),Q(3,5),Q(1)),repeat=4):
+        rows=[(prod((1+s*c)/2 for s,c in zip(signs,cs)),signs)
+              for signs in product((-1,1),repeat=4)]
+        assert sum(a for a,_ in rows)==1;count+=1
+        for i in range(4):
+            assert 0<=sum(4*a*(1+s[i]*cs[i])/2 for a,s in rows)<=4;count+=1
+    for L,c in product((1,2,4,8,16,32),(Q(0),Q(1,5),Q(3,5),Q(4,5),Q(99,100))):
+        w=(2-2*c,2+2*c); wout=4*(1-c*c)
+        alpha=(1-Q(1,L*L))/6
+        C=[1/z-alpha for z in w]; multipliers=(2+2*c,2-2*c)
+        C_out=sum(m*x for m,x in zip(multipliers,C))/16
+        assert C_out==1/wout-(1-Q(1,4*L*L))/6;count+=1
+        for e in product((Q(-1,64),Q(0),Q(1,64)),repeat=2):
+            assert min(x+y for x,y in zip(C,e))>0;count+=1
+            pert=sum(m*(x+y) for m,x,y in zip(multipliers,C,e))/16
+            d=pert-C_out
+            assert abs(d)<=max(map(abs,e))/4;count+=1
+            # Compare the derivative of the constrained minimum with the
+            # inverse-covariance derivative. Squared physical alias amplitudes.
+            a2=[m*x*x/(256*C_out*C_out) for m,x in zip(multipliers,C)]
+            I=[-y/(x*x) for x,y in zip(C,e)]
+            derivative=16*sum(a*b for a,b in zip(a2,I))
+            assert -C_out*C_out*derivative==d;count+=1
+            if e[0]==e[1]:
+                assert d==e[0]/4;count+=1
+    print('PASS exact native dyadic irrelevant transport',count,flush=True)
+    return count
+
+
 if __name__=='__main__':
-    check_paths();check_actual();exact()
+    check_paths();check_actual();exact();exact_irrelevant_transport()
