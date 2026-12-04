@@ -5,14 +5,18 @@ No numerical continuous Haar integration or physical gap certificate.
 from fractions import Fraction as Q
 from itertools import product, combinations
 from collections import Counter
+from math import prod
 
 
 def step(x, i, L):
-    return tuple((v+(j==i))%L for j,v in enumerate(x))
+    return tuple((v+(j==i))%L[j] for j,v in enumerate(x))
 
 
 def geometry(L):
-    sites=list(product(range(L),repeat=4)); V=L**4; n=0
+    L=(L,)*4 if isinstance(L,int) else tuple(L)
+    assert len(L)==4 and all(x>=4 and x%2==0 for x in L)
+    sites=list(product(*(range(s) for s in L))); V=prod(L); n=0
+    Vsp=prod(L[1:])
     # A maximal tree: change the highest nonzero coordinate toward zero.
     tree=set()
     for x in sites[1:]:
@@ -22,8 +26,8 @@ def geometry(L):
     assert 4*V-len(tree)==3*V+1; n+=1
     # Peeling temporal plaquettes: final-slice spatial link is unique.
     rows=[]
-    for t in range(L-1):
-        for y in product(range(L),repeat=3):
+    for t in range(L[0]-1):
+        for y in product(*(range(s) for s in L[1:])):
             x=(t,)+y
             for i in range(1,4):
                 rows.append(((x,i),(step(x,0,L),i)))
@@ -31,7 +35,9 @@ def geometry(L):
     for row in reversed(rows):
         assert counts[row[1]]==1; n+=1
         for z in row:counts[z]-=1
-    assert len(rows)==3*(L-1)*L**3; n+=1
+    assert len(rows)==3*(L[0]-1)*Vsp; n+=1
+    assert (3*V+1)-len(rows)==3*Vsp+1; n+=1
+    assert Q(3*Vsp+1,V)<=Q(4,L[0]); n+=1
     # Actual reflected plaquette classes: 24 colors, multiplicity four.
     for i,j in combinations(range(4),2):
         other=[k for k in range(4) if k not in (i,j)]
@@ -39,10 +45,24 @@ def geometry(L):
             c=Counter()
             for x in sites:
                 y=list(x)
-                for k,b in zip(other,s):y[k]=(y[k]+(b-y[k])%2)%L
+                for k,b in zip(other,s):
+                    y[k]=(y[k]+(b-y[k])%2)%L[k]
+                    assert y[k] in (x[k],(x[k]+1)%L[k]); n+=1
                 c[tuple(y)]+=1
             assert len(c)==V//4 and set(c.values())=={4}; n+=1
             for y in c: assert all(y[k]%2==b for k,b in zip(other,s));n+=1
+    # Time and all spatial site reflections: actual plaquettes never cross
+    # the two closed-half interiors. Tangential boundary links are shared.
+    for axis in range(4):
+        for plane in (0,1):
+            def half(x,i):
+                u=(x[axis]-plane)%L[axis]
+                if i!=axis and u in (0,L[axis]//2):return 0
+                return 1 if u<L[axis]//2 else -1
+            for x in sites:
+                for i,j in combinations(range(4),2):
+                    signs={half(x,i),half(step(x,i,L),j),half(step(x,j,L),i),half(x,j)}
+                    assert not {1,-1}<=signs; n+=1
     return n
 
 
@@ -70,5 +90,6 @@ def constants():
 
 
 if __name__=='__main__':
-    g=sum(geometry(L) for L in (4,6,8)); c=constants()
-    print('geometry',g,'constants',c,'PASS',g+c,'exact checks')
+    for L in (4,6,8,(8,4,4,4),(16,4,8,4),(4,8,4,16)):
+        print('geometry',L,'PASS',geometry(L),'exact checks',flush=True)
+    print('constants PASS',constants(),'exact checks',flush=True)
