@@ -518,3 +518,10 @@ wholeUsefulDifference : (e0 e1 w0 w1 c0 c1 : ℚ) →
   (e1 * w1 - c1) - (e0 * w0 - c0)
   ≡ (e1 * w1 - e0 * w0) - (c1 - c0)
 wholeUsefulDifference e0 e1 w0 w1 c0 c1 = R.solve-∀ e0 e1 w0 w1 c0 c1
+
+
+-- Internal power cancellation on the same linked wave coordinates.
+-- Unitary coordinate lift, positivity and matrix sums remain separate.
+branchInternalWorkCancel : (a b i o : ℚ) →
+  ((a + i) - (b + o)) + (o - i) ≡ a - b
+branchInternalWorkCancel a b i o = R.solve-∀ a b i o
