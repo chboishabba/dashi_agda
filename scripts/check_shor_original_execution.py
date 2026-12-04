@@ -51,33 +51,68 @@ def direct(C,m,table,sign=1):
         result.append(row)
     return result
 
-def radix(C,m,table,sign=1):
-    # Each recursive combine acts on two actual rows by the unitary
-    # diag(1,omega^k) then H. The permutation is an explicit even/odd
-    # addressing operation, not a claimed constant-time hardware gate.
-    n=C.n; w=len(table[0])
-    if n<2 or n&(n-1): raise Refusal("radix-two scope")
-    # 1/sqrt(2)=(zeta_8+zeta_8^-1)/2 in the original parent.
+def compile_radix(n,sign,m):
+    if n<2 or n&(n-1):raise Refusal("radix-two scope")
+    trace=[]
+    def rec(ids):
+        r=len(ids)
+        if r==1:return ids
+        m.pay("row_address",r)
+        E,O=rec(ids[::2]),rec(ids[1::2])
+        for k,(i,j) in enumerate(zip(E,O)):
+            m.pay("trace_instruction")
+            trace.append(("butterfly",i,j,4*sign*(n//r)*k))
+        return E+O
+    order=rec(list(range(n)))
+    # Convert logical output order to the original physical row order
+    # using explicit transpositions, not an uncharged gather.
+    at=list(range(n)); where=list(range(n))
+    for k,src in enumerate(order):
+        m.pay("output_address")
+        j=where[src]
+        if j!=k:
+            m.pay("trace_instruction")
+            trace.append(("swap",k,j,0))
+            x,y=at[k],at[j]
+            at[k],at[j]=y,x
+            where[x],where[y]=j,k
+    assert at==order
+    assert sum(t[0]=="butterfly" for t in trace)==n*(n.bit_length()-1)//2
+    return tuple(trace)
+
+def replay_radix(C,m,table,trace,reverse=False):
+    n=C.n
     a=scale(add(C,m,root(C,m,C.M//8),root(C,m,-C.M//8)),Q(1,2))
     m.pay("rational_scale"); m.inspect(a)
-    if C.star(a)!=a or C.times(a,a)!=[Q(1,2)]: raise Refusal("butterfly normalization")
-    def rec(T):
-        r=len(T)
-        if r==1:return T
-        m.pay("row_address",r)
-        E,O=rec(T[::2]),rec(T[1::2]); left=[]; right=[]
-        for k,(e,o) in enumerate(zip(E,O)):
-            phase=root(C,m,4*sign*(n//r)*k)
+    m.pay("butterfly_normalization_check")
+    if C.star(a)!=a or C.times(a,a)!=[Q(1,2)]:raise Refusal("butterfly normalization")
+    rows=[list(row) for row in table]
+    for op,i,j,exponent in reversed(trace) if reverse else trace:
+        if not 0<=i<n or not 0<=j<n or i==j:raise Refusal("invalid trace address")
+        if op=="swap":
+            m.pay("output_row_swap"); rows[i],rows[j]=rows[j],rows[i]
+        elif op=="butterfly":
             m.pay("two_level_butterfly")
-            l=[]; h=[]
-            for v,u in zip(e,o):
-                q=mul(C,m,phase,u)
-                m.pay("coefficient_negate"); neg=m.inspect(scale(q,-1))
-                l.append(mul(C,m,a,add(C,m,v,q)))
-                h.append(mul(C,m,a,add(C,m,v,neg)))
-            left.append(l);right.append(h)
-        return left+right
-    return rec(table)
+            phase=root(C,m,-exponent if reverse else exponent)
+            left=[]; right=[]
+            for v,u in zip(rows[i],rows[j]):
+                if reverse:
+                    # (H diag(1,w))^* = diag(1,w^-1) H.
+                    m.pay("coefficient_negate"); neg=m.inspect(scale(u,-1))
+                    left.append(mul(C,m,a,add(C,m,v,u)))
+                    right.append(mul(C,m,phase,mul(C,m,a,add(C,m,v,neg))))
+                else:
+                    q=mul(C,m,phase,u)
+                    m.pay("coefficient_negate"); neg=m.inspect(scale(q,-1))
+                    left.append(mul(C,m,a,add(C,m,v,q)))
+                    right.append(mul(C,m,a,add(C,m,v,neg)))
+            rows[i],rows[j]=left,right
+        else:raise Refusal("unknown trace instruction")
+    return rows
+
+def radix(C,m,table,sign=1):
+    trace=compile_radix(C.n,sign,m)
+    return replay_radix(C,m,table,trace)
 
 def oracle(C,m,table,base,modulus):
     result=[]
@@ -271,6 +306,8 @@ def main():
         table=build(4*n); C=Carrier(n,table); C.positive((8,32,128,512))
         assert radix(C,Meter(10**7),a[1][2],-1)==a[1][1]
         assert direct(C,Meter(10**7),a[1][2],-1)==a[1][1]
+        trace=compile_radix(n,1,Meter(10**7))
+        assert replay_radix(C,Meter(10**7),a[1][2],trace,reverse=True)==a[1][1]
     # Explicit known public controls; no trusted order supplied to
     # either execution. Zero outcome is not a successful period.
     m=Meter(10**7)
