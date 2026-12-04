@@ -155,5 +155,55 @@ theorem family_evaluation (n : ℕ) (x : ℚ) :
 #print axioms proper_indices
 #print axioms family_identity
 #print axioms family_evaluation
+
+-- Whole-system closure: the original descending predecessor-table
+-- recurrence, in the existing mathematical polynomial interpretation.
+-- Unlike a supplied family, replayBuild actually computes each new
+-- entry from the preceding entries by the existing consumeFactors.
+def referenceTable : ℕ → List (ℕ × ℚ[X])
+  | 0 => []
+  | n+1 => (n+1, cyclotomic (n+1) ℚ) :: referenceTable n
+
+def tableFactors (n : ℕ) : List (ℕ × ℚ[X]) → List ℚ[X]
+  | [] => []
+  | (d,p) :: ds => if d ∣ n then p :: tableFactors n ds else tableFactors n ds
+
+theorem tableFactors_exact (n k : ℕ) :
+    tableFactors n (referenceTable k) =
+      (selected n k).map (fun d => cyclotomic d ℚ) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    by_cases h : k+1 ∣ n <;> simp [referenceTable,tableFactors,selected,h,ih]
+
+def replayBuild : ℕ → Option (List (ℕ × ℚ[X]))
+  | 0 => some []
+  | n+1 => do
+      let prev ← replayBuild n
+      let p ← consumeFactors (tableFactors (n+1) prev) (X^(n+1)-1)
+      pure ((n+1,p)::prev)
+
+theorem replayBuild_exact (n : ℕ) :
+    replayBuild n = some (referenceTable n) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have hf : (tableFactors (n+1) (referenceTable n)).prod =
+        ∏ d ∈ (n+1).divisors.erase (n+1), cyclotomic d ℚ := by
+      rw [tableFactors_exact]
+      change priorProduct (n+1) n = _
+      simpa using priorProduct_exact (n+1) (by omega)
+    have hm : ∀ p ∈ tableFactors (n+1) (referenceTable n), p.Monic := by
+      rw [tableFactors_exact]
+      intro p hp
+      obtain ⟨d,_,rfl⟩ := List.mem_map.mp hp
+      exact cyclotomic.monic _ _
+    have he := recurrence_receipt (n+1) (by omega)
+      (tableFactors (n+1) (referenceTable n)) hm hf
+    simp [replayBuild,ih,he,referenceTable]
+
+#print axioms replayBuild_exact
+
+
 end
 end DASHI.ShorDenseFactorFamilyExact
