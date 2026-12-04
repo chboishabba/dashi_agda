@@ -106,3 +106,5 @@ import DASHI.Physics.QuantumSensors.NVSevenLevelTaggedKrausPartitionExact
 import DASHI.Foundations.GoldenIntegerNormDescentExact
 
 import DASHI.Foundations.GoldenBishopFaithfulnessExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelUniformResetExcessExact
