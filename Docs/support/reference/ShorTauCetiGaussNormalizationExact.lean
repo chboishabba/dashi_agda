@@ -122,4 +122,32 @@ theorem foldedReducedNormalization (N : ℕ) (h : 0 < N) :
 #print axioms enlargedRootPrimitive
 #print axioms foldedReducedNormalization
 
+
+
+-- Consume the actual scaled-alpha conservation equation. No premise
+-- about the sign, square, or reality of a is used: the original
+-- folded positive-root Gauss evaluation supplies all three.
+theorem foldedReceiptNormalization (N : ℕ) (h : 0 < N)
+    (a q : ℚ[X])
+    (receipt : foldedInputPoly N =
+      C (2*(N : ℚ))*a + cyclotomic (4*N) ℚ*q) :
+    a.eval₂ (algebraMap ℚ ℂ) (enlargedRoot N) =
+      1/(Real.sqrt (N : ℝ) : ℂ) := by
+  have he := congrArg (fun p : ℚ[X] =>
+    p.eval₂ (algebraMap ℚ ℂ) (enlargedRoot N)) receipt
+  rw [foldedInputPoly_eval, eval₂_add, eval₂_mul, eval₂_C, eval₂_mul,
+      enlargedCycloRoot N h, zero_mul, add_zero] at he
+  have hscale : algebraMap ℚ ℂ (2*(N : ℚ)) = 2*(N : ℂ) := by push_cast; norm_num
+  rw [hscale] at he
+  have hd : 2*(N : ℂ) ≠ 0 := mul_ne_zero (by norm_num) (Nat.cast_ne_zero.mpr h.ne')
+  calc
+    a.eval₂ (algebraMap ℚ ℂ) (enlargedRoot N) =
+        (1-enlargedRoot N^N)*foldedHalf N/(2*(N : ℂ)) := by
+          apply (eq_div_iff hd).2
+          rw [mul_comm]
+          exact he.symm
+    _ = _ := foldedNormalization N h
+
+#print axioms foldedReceiptNormalization
+
 end DASHI.ShorTauCetiGaussNormalizationExact
