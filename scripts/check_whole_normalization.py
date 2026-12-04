@@ -14,7 +14,8 @@ def pi_ball(k):
     # Existing certified Leibniz lower sum and next-term error. Round the
     # center outward with an extra exact rational error to limit bit size.
     p=4*sum((Q((-1)**j,2*j+1) for j in range(2*k)),Q(0))
-    c=Q(p*2**24//1,2**24)
+    scale_bits=max(24,k.bit_length()+8)
+    c=Q(p*2**scale_bits//1,2**scale_bits)
     return c,Q(4,4*k+1)+abs(p-c)
 
 class Carrier:
@@ -40,7 +41,9 @@ class Carrier:
         for b in xs:a=self.plus(a,b)
         return a
     def star(self,a):return self.fold(scale(self.root(-j),x) for j,x in enumerate(reversed(a)) if x)
-    def real_ball(self,a,k,m=32):
+    def real_ball(self,a,k,m=None):
+        if type(k) is not int or k<=0:raise Refusal('positive precision level')
+        if m is None:m=32+2*k.bit_length()
         if self.star(a)!=a:raise Refusal('nonreal mass')
         if (k,m) not in self.cache:
             pi,e=pi_ball(k);B=[]
