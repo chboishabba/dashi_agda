@@ -13,3 +13,5 @@ import DASHI.Unified.NativePG13FrustrationPartitionExact
 import DASHI.Interop.IndexedZeroHistoryLanguageExact
 import DASHI.Reasoning.DialecticPaletteStableSectionsExact
 import DASHI.Reasoning.TrialecticReflectionSynthesisTransportExact
+
+import DASHI.Physics.QuantumSensors.NVGoldenQuadraticActionExact
