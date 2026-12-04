@@ -622,3 +622,42 @@ entropyRestoredBalance s p e eq =
   cancel : (s p : ℚ) → s - (s + p) ≡ 0ℚ - p
   cancel s p = R.solve-∀ s p
 
+
+
+-- Reverse midpoint material row: the required generalized force is
+-- determined by the desired midpoint on the actual evolution, not a
+-- second independent state update. dt/inverse mass and vector lifts
+-- are owned by the actual assembled system.
+reverseMidpointForce : (m v v0 a h f : ℚ) →
+  f ≡ m * (v - v0) - a - h →
+  m * (v - v0) ≡ a + h + f
+reverseMidpointForce m v v0 a h f eq =
+  trans (expand m v v0 a h)
+    (cong (λ z → a + h + z) (sym eq))
+  where
+  expand : (m v v0 a h : ℚ) →
+    m * (v - v0) ≡ a + h + (m * (v - v0) - a - h)
+  expand m v v0 a h = R.solve-∀ m v v0 a h
+
+-- The incident work is the SAME common positive incoming wave norm.
+-- Signed natural = incident - outgoing. Positive heat injection and
+-- signed actuator work are charged once; heat export and unrecovered
+-- mechanical work are the residual costs.
+restoredLeakageIdentity :
+  (i o d p qin qout w lost c : ℚ) →
+  (((i - o) + (qin - qout) + w - d - p) - qin - (w + lost) - c)
+  ≡ i - (o + d + p + qout + lost + c)
+restoredLeakageIdentity i o d p qin qout w lost c =
+  R.solve-∀ i o d p qin qout w lost c
+
+-- Both arms share the incident budget, so it cancels identically in
+-- the incremental work. Neither common history nor restoration
+-- is inferred from the algebraic identity.
+sharedIncidentLeakageDifference : (i l0 l1 : ℚ) →
+  (i - l1) - (i - l0) ≡ l0 - l1
+sharedIncidentLeakageDifference i l0 l1 = R.solve-∀ i l0 l1
+
+-- Charge recovery never pays more than the supplied signed work
+-- when an independently justified nonnegative unrecovered gap is used.
+actuatorChargeGap : (w l : ℚ) → (w + l) - w ≡ l
+actuatorChargeGap w l = R.solve-∀ w l
