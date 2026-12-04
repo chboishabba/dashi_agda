@@ -3,7 +3,7 @@ Frequency reference and time-domain restoration are distinct products.
 No physical admission from a supplied receipt or numerical sign.
 """
 import numpy as np
-from solar_earth_p0_tensor_interface import open_shell,tensor_slab,assemble_faces
+from solar_earth_p0_tensor_interface import tensor_slab,assemble_faces
 from solar_earth_p0_whole_closure import H,norm,return_envelope,decision,moment_bounds,interval
 from solar_earth_p0_receiver_geometry import ports,causal_admittance
 from solar_earth_p0_material_path import check,replay
@@ -65,7 +65,7 @@ def spectral_case(case):
     bins=[];used=[];reverse=[]
     for b in case["bins"]:
         t0,t1=map(float,b["utc_seconds"]);f0,f1=map(float,b["frequency_band_Hz"]);f=float(b["frequency_Hz"])
-        if not np.isfinite([t0,t1,f0,f1,f]).all() or not t0<t1 or not 0<=f0<=f<f1:
+        if not np.isfinite([t0,t1,f0,f1,f]).all() or not t0<t1 or not 0<=f0<=f<f1 and f>0:
             raise ValueError("bin support")
         # Conservative: overlapping time/frequency support rejected even
         # if source IDs differ, unless a future orthogonal partition pays it.
@@ -134,10 +134,16 @@ def history_case(dt,arms,energy,moments=(),multipliers=None,channels=1,source_su
     incident history subspace, NOT chosen separately for each arm.
     """
     if len(arms)!=2:raise ValueError("paired history")
+    if not arms[0].get("state_frame_receipt") or arms[0]["state_frame_receipt"]!=arms[1].get("state_frame_receipt"):
+        raise ValueError("unpaid common state frame")
+    if not arms[0].get("source_frame_receipt") or arms[0]["source_frame_receipt"]!=arms[1].get("source_frame_receipt"):
+        raise ValueError("unpaid common history frame")
+    if not np.array_equal(np.asarray(arms[0]["path_model"]["path"])[0],np.asarray(arms[1]["path_model"]["path"])[0]):
+        raise ValueError("different initial material coordinates")
     lifts=[history_lift(dt=dt,channels=channels,**a["path_model"]) for a in arms]
     d=len(dt)*channels
     U=np.eye(d) if source_support is None else np.asarray(source_support,float)
-    if U.ndim!=2 or U.shape[0]!=d or not U.shape[1] or not np.allclose(U.T@U,np.eye(U.shape[1])):
+    if U.ndim!=2 or U.shape[0]!=d or not U.shape[1] or not np.isfinite(U).all() or not np.allclose(U.T@U,np.eye(U.shape[1])):
         raise ValueError("source subspace")
     def pull(F):return H(U.T@F@U)
     def bounds(F):return moment_bounds(pull(F),energy,moments,multipliers)
@@ -164,13 +170,23 @@ def history_case(dt,arms,energy,moments=(),multipliers=None,channels=1,source_su
         costs.append((lo,hi))
         restore.append(norm(l["terminal"]@U))
     a,z=lifts;c0,c1=costs
+    # Reverse necessary compatibility: a single history must return both
+    # arms. Compute a numerical candidate joint kernel, never substitute it
+    # for independently observed source support or certify rank by tolerance.
+    joint=np.vstack([a["terminal"]@U,z["terminal"]@U])
+    _,sing,Vh=np.linalg.svd(joint,full_matrices=True)
+    rank=int(np.sum(sing>max(joint.shape)*np.finfo(float).eps*(sing[0] if len(sing) else 0)))
+    kernel=Vh[rank:].T
+    restore_candidate=dict(rank_estimate=rank,nullity_estimate=kernel.shape[1],
+                           residual=norm(joint@kernel),basis_in_source_support=kernel.tolist(),
+                           rank_certified=False)
     p,q=bounds(z["useful"]);i,j=bounds(z["useful"]-a["useful"])
     ab=(p-c1[1],q-c1[0]);inc=(i-c1[1]+c0[0],j-c1[0]+c0[1])
     # Numeric residual is not restoration certification. No external
     # material/neutral storage omitted from the physical claim.
     status="CONDITIONAL_EXCLUDED" if min(ab[1],inc[1])<=0 else "UNRESOLVED"
     return dict(absolute_J=ab,incremental_J=inc,controller_and_other_cost_J=costs,
-                terminal_map_norm=restore,status=status,physical_net="UNKNOWN",
+                terminal_map_norm=restore,joint_return_candidate=restore_candidate,status=status,physical_net="UNKNOWN",
                 physical_admission=False,restoration_certified=False)
 
 
@@ -190,7 +206,7 @@ def selftest():
     assert np.isclose(y@z["useful"]@y,r["useful"])
     c=[float((y@F@y).real)+v for F,v in z["controls"]]
     assert np.isclose(sum(max(x,0)-.3*max(-x,0) for x in c),r["charged"])
-    out=history_case(dt,[dict(path_model=kw,other_cost_J=[0,0])]*2,[float(y@y)]*2,
+    out=history_case(dt,[dict(path_model=kw,other_cost_J=[0,0],state_frame_receipt='fixture',source_frame_receipt='fixture')]*2,[float(y@y)]*2,
                      source_support=(y/np.linalg.norm(y))[:,None])
     assert out["physical_net"]=="UNKNOWN" and not out["restoration_certified"]
     assert out["absolute_J"][0]-1e-10<=r["net_diagnostic"]<=out["absolute_J"][1]+1e-10
