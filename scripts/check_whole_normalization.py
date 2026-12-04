@@ -35,11 +35,11 @@ def pi_split_size_bound(k):
     n=pi_terms(k)
     return n*((2*n+1)*239**2).bit_length()+n.bit_length()+1
 
-def pi_ball(k):
+def pi_ball(k,observe=None):
     # Reuse Paper 9's exact integer binary-splitting and alternating
     # interval producer, preserving the old level interface.
     n=pi_terms(k)
-    lo,hi=enclosure(MACHIN,(n,n))
+    lo,hi=enclosure(MACHIN,(n,n),observe)
     assert 0<=lo<=hi<=4
     assert hi-lo<=Q(4,25**n)
     bits=max(24,k.bit_length()+8)
@@ -48,6 +48,46 @@ def pi_ball(k):
     radius=max(c-lo,hi-c)
     assert radius<=Q(1,k)+Q(1,2**bits)
     return c,radius
+
+class PiSplitAudit:
+    """Actual donor node/operand receipts; schoolbook proxy, not runtime."""
+    def __init__(self,k):
+        self.n=pi_terms(k)
+        self.bound=pi_split_size_bound(k)
+        self.leaves=self.merges=self.max_node_bits=self.max_temp_bits=0
+        self.schoolbook_mul_bit_products=self.add_bit_columns=0
+
+    @staticmethod
+    def bits(x):
+        return max(1,abs(x).bit_length())
+
+    def __call__(self,q,a,b,node,children):
+        p,d,t=node
+        length=b-a
+        assert 0<=a<b<=self.n and q in (5,239)
+        assert d>0 and abs(p)<=d and abs(t)<=length*d
+        assert d<=((2*self.n+1)*q*q)**length
+        size=max(map(self.bits,node))
+        assert size<=self.bound
+        self.max_node_bits=max(self.max_node_bits,size)
+        if not children:
+            assert length==1
+            self.leaves+=1
+            return
+        self.merges+=1
+        (pl,ql,tl),(pr,qr,tr)=children
+        # Four literal multiplications and one addition. Charge operand
+        # bit products (schoolbook proxy) and upper bounds on result bits;
+        # Python bigint dispatch and Fraction/gcd are separate costs.
+        pairs=((pl,pr),(ql,qr),(tl,qr),(pl,tr))
+        sizes=[self.bits(x)+self.bits(y) for x,y in pairs]
+        self.schoolbook_mul_bit_products+=sum(self.bits(x)*self.bits(y) for x,y in pairs)
+        self.add_bit_columns+=max(sizes[2:])+1
+        self.max_temp_bits=max(self.max_temp_bits,*sizes,max(sizes[2:])+1)
+
+    def finish(self):
+        assert self.leaves==2*self.n and self.merges==2*(self.n-1)
+        return dict(vars(self))
 
 def coefficient_l1(rows):
     return sum((abs(x) for row in rows for x in row),Q(0))
@@ -85,7 +125,7 @@ class Carrier:
         for a in range(2*n):H=add(H,self.root(a*a))
         self.alpha=self.times(scale(add(self.one,scale(self.root(n),-1)),Q(1,2*n)),H)
         if self.star(self.alpha)!=self.alpha or self.times(self.alpha,self.alpha)!=[Q(1,n)]:raise Refusal('normalization algebra')
-        self.cache={};self.positive_level=None
+        self.cache={};self.precision_receipts={};self.positive_level=None
     def reduce(self,a):
         d=divide(self.p,a)
         if d is None:raise Refusal('monic reduction')
@@ -103,7 +143,9 @@ class Carrier:
         if m is None:m=32+2*k.bit_length()
         if self.star(a)!=a:raise Refusal('nonreal mass')
         if (k,m) not in self.cache:
-            pi,e=pi_ball(k);B=[]
+            audit=PiSplitAudit(k)
+            pi,e=pi_ball(k,audit);B=[]
+            self.precision_receipts[k,m]=audit.finish()
             assert 0<=pi<=4
             bound=root_radius_bound(k,m) if m>=32+2*k.bit_length() else None
             for j in range(self.M):
@@ -153,7 +195,10 @@ def precision_controls():
     # donor; no synthesized replacement for its merge output.
     for k in (1,2,8,32,128,512,2048,1<<32,1<<64):
         n=pi_terms(k)
-        c,r=pi_ball(k)
+        audit=PiSplitAudit(k)
+        c,r=pi_ball(k,audit)
+        receipt=audit.finish()
+        assert receipt['max_node_bits']<=receipt['bound']
         for q in (5,239):
             p,d,t=split(q,0,n)
             assert d>0 and Q(t,d)==atan_naive(q,n)
