@@ -143,12 +143,34 @@ def reopen(n,basis,y):
     R=canon((a,(y>>i)&1) for i,a in enumerate(basis));assert R is not None
     return chart(n,R)[0]
 
-def solve(n,rows,F,B):
+def solve(n,rows,F,B,preflight=True):
     """Exact answer internally if cap suffices, otherwise raises Exhausted. Cache only completed results."""
     B.pay('input',n+len(rows)+sum(len(G)+1 for G in F)+1)
     memo={}
     def go(n,F):
         B.pay('node',1+n+sum(len(G)+1 for G in F))
+        # Recover actual source geometry before acquiring unrelated cofaces.
+        if preflight and len(F)>32:
+            if () in F:return None
+            if satisfies(0,(),F):return 0
+            units=tuple((G[0][0],G[0][1]^1) for G in F if len(G)==1)
+            if units:
+                q=restrict(n,units,F,B)
+                if q is None:return None
+                u,V,H=q;y=go(len(V),H)
+                if y is None:return None
+                x=lift(u,V,y);assert satisfies(x,(),F)
+                return x
+            basis,parts=split(n,F,B)
+            if len(parts)>1 or len(basis)<n:
+                y=0
+                for I,H in parts:
+                    v=go(len(I),H)
+                    if v is None:return None
+                    y^=sum(((v>>j)&1)<<i for j,i in enumerate(I))
+                x=reopen(n,basis,y);assert satisfies(x,(),F)
+                B.pay('component_preflight')
+                return x
         F=simplify(F,B);key=(n,F)
         if key in memo:B.pay('cache_hit');return memo[key]
         if () in F:x=None
