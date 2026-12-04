@@ -99,6 +99,39 @@ theorem addressed_output_exact (a w : ℂ) (e W : ℕ)
   exact addressCompile_fourier a w e
     (fun i => if hi : i < 2^e then T ⟨i,hi⟩ j else 0) ht k.val k.isLt
 
+-- Explicit finite Gate trace from the existing compiler, followed
+-- by the existing output permutation theorem. The Fourier part has
+-- the derived exact length; the swap witness is separately counted.
+theorem finite_fourier_realization (a w : ℂ) (e W : ℕ)
+    (ha : star a = a) (hs : a*a+a*a = 1) (hw : star w*w = 1)
+    (ht : HalfTurn e w) :
+    ∃ swaps : List (Gate (2^e)),
+      ∀ T : Table (2^e) W,
+        run (binaryGateTrace a w e ha hs hw ++ swaps) T =
+          literalTable a w e T := by
+  obtain ⟨gs,hgs⟩ := logical_output_realization e W
+  refine ⟨gs,?_⟩
+  intro T
+  ext k j
+  rw [run_append,hgs]
+  exact binaryGateTrace_fourier a w e ha hs hw ht T k j
+
+theorem finite_fourier_core_cost (a w : ℂ) (e W : ℕ)
+    (ha : star a = a) (hs : a*a+a*a = 1) (hw : star w*w = 1)
+    (T : Table (2^e) W) :
+    (classicalRun (binaryGateTrace a w e ha hs hw) T).2.1 =
+      butterflyCount e * (W*2) ∧
+    (classicalRun (binaryGateTrace a w e ha hs hw) T).2.2 =
+      butterflyCount e * (W*4) := by
+  rw [trace_adds,trace_muls,binaryGateTrace_count]
+  exact ⟨rfl,rfl⟩
+
+-- The generic Gate evaluator uses four products; the shared-twiddle
+-- reference uses three. These are distinct implementations of one
+-- operator and must not be conflated in resource receipts.
+#print axioms finite_fourier_realization
+#print axioms finite_fourier_core_cost
+
 #print axioms logicalFin_injective
 #print axioms logical_output_realization
 #print axioms addressed_output_exact
