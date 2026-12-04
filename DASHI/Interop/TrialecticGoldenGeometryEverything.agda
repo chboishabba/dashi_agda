@@ -76,3 +76,6 @@ import DASHI.Physics.YangMills.KKWilsonSideFourOriginalTimeReflectionExact
 import DASHI.Foundations.GoldenBishopCoefficientEmbeddingExact
 
 import DASHI.Reasoning.TrialecticDashifineObservedTrajectoryExact
+
+import DASHI.Foundations.GoldenPhononPhasonBondGeometryExact
+import DASHI.Physics.QuantumSensors.GoldenCoupledConstitutiveRelaxationExact
