@@ -58,7 +58,7 @@ save s (query a) = receipt (Q.address s) a (Q.table s a)
 save s (write a v) = receipt (Q.address s) a (Q.table s a)
 
 reopen : ∀ {h} → Q.CursorState h → Receipt h → Q.CursorState h
-reopen s (receipt old a v) = Q.cursor (put (Q.table s) a v) old
+reopen s r = Q.cursor (put (Q.table s) (editedAddress r) (oldValue r)) (previousCursor r)
 
 reopenCursor : ∀ {h} (s : Q.CursorState h) (a : Action h) →
   Q.address (reopen (step s a) (save s a)) ≡ Q.address s

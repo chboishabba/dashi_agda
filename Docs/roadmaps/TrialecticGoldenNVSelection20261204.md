@@ -177,3 +177,6 @@ Priority remains same-source synthesis/physical transport, not closing the ledge
 
 
 - G22: TetrationalContextWriteTraceExact extends the prior actual address cursor with state-changing writes, journalling old trit and cursor, single-step and arbitrary-word pointwise reversal, congruence and bidirectional read/write future-language characterization. No enumeration, no function extensionality, no claim that all physical tower actions have this read/write semantics. Source-written.
+
+
+- T09: NVTransversePreparationExact consumes the actual full Hamiltonian column at m=0, computes the rational normalized Euler ray (I-iτH)|0>, both side moduli τ²(u²+v²), ray norm 1+2τ²(u²+v²), exact original optical expected count with supplied reciprocal, and cleared contrast transfer. This is a selected short-step preparation model, not exact unitary time evolution or a calibrated pulse. Transverse strain affects further steps but not this initial column. Read/write cursor projection definitions simplified for the preceding history implementation. No kernel run.

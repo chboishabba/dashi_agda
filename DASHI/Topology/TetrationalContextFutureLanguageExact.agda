@@ -34,7 +34,7 @@ read : ∀ {h} → CursorState h → Trit.Trit
 read s = table s (address s)
 
 select : ∀ {h} → CursorState h → Address h → CursorState h
-select (cursor t a) b = cursor t b
+select s b = cursor (table s) b
 
 system : (h : Nat) → D.DependentActionSystem (CursorState h) (Address h)
 system h = record
