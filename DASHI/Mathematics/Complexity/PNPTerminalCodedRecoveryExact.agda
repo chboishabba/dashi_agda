@@ -431,7 +431,8 @@ quiescentBlankTail p {x} {y} eq halt
   with BlankTail.stateEq eq | BlankTail.scannedEq eq
 ... | refl | refl with TM.transition (machine p) (TM.state x) (TM.scanned x)
 ...   | nothing = refl
-...   | just _ = halt
+...   | just _ with halt
+...     | ()
 
 -- No additional execution steps are introduced by materializing blanks.
 -- Transport exactly the actual run, preserve quiescence, and reopen the
