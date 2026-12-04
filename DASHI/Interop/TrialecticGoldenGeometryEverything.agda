@@ -69,3 +69,5 @@ import DASHI.Geometry.SignedCoordinationCurvatureMinimumExact
 import DASHI.Physics.QuantumSensors.NVSevenLevelCoherentJumpLiftExact
 
 import DASHI.Foundations.GoldenIcosahedralSectorMixingExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelRationalChannelExact

@@ -8,8 +8,9 @@ module DASHI.Physics.YangMills.KKWilsonSharedPeriodicFibreExact where
 -- Wilson, Haar, Kaluza/Klein, Balaban retain source attribution.
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans)
-open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; -ℝ_)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym; subst)
+import DASHI.Foundations.RealAnalysisAxioms as RealAnalysisAxioms
+open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _/ℝ_; -ℝ_; _<ℝ_; _≤ℝ_; *-assoc; *-distribˡ-+; mulOneʳ; mulNonnegative; strictToNonnegative)
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as W
@@ -24,6 +25,9 @@ import DASHI.Physics.YangMills.BalabanClayGate4PeriodicOrientedLinkCovarianceExa
 import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
 import DASHI.Physics.YangMills.BalabanFiniteEnumerationDistinctExact as Unique
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
+import DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact as Ordered
+import DASHI.Physics.YangMills.YMClayOriginalWilsonAffineMarkedPartitionExact as Affine
+import DASHI.Physics.YangMills.NormalizedTwoSourceConnectedCumulantExact as Cumulant
 import Data.Vec.Base as Vec
 open import Data.Product using (_×_; _,_)
 
@@ -498,3 +502,134 @@ module _
     (verticalOp : Vertical → Vertical) (f : Horizontal → ℝ) (U : Links) →
     pull f (layerwise baseOp verticalOp U) ≡ pull (λ b → f (baseOp b)) U
   markLayerwise baseOp verticalOp f U = refl
+
+
+  -- Same selected product Haar, strict positivity of the actual
+  -- coupled partition follows from the original exponential authority.
+  fibreStrictPositive : (source : Haar.OneLinkProductHaar Link)
+    (strict : Ordered.OneLinkStrictlyPositiveIntegration source)
+    (term : Fibre → ℝ) → (∀ f → 0ℝ <ℝ term f) →
+    0ℝ <ℝ fibreHaar source term
+  fibreStrictPositive source strict term pos =
+    Ordered.productIntegralStrictlyPositive source strict _
+      (λ u → Ordered.productIntegralStrictlyPositive source strict _
+        (λ v → pos (decodeFibre u v)))
+
+  effectiveDensityPositive : (source : Haar.OneLinkProductHaar Link)
+    (strict : Ordered.OneLinkStrictlyPositiveIntegration source)
+    (beta eta : ℝ) (base : Horizontal) →
+    0ℝ <ℝ actualEffectiveDensity source beta eta base
+  effectiveDensityPositive source strict beta eta base =
+    fibreStrictPositive source strict _ (λ f →
+      Exp.expPositive exponential (-ℝ action beta eta (assemble base f)))
+
+  effectivePartitionPositive : (source : Haar.OneLinkProductHaar Link)
+    (strict : Ordered.OneLinkStrictlyPositiveIntegration source)
+    (beta eta : ℝ) → 0ℝ <ℝ actualEffectivePartition source beta eta
+  effectivePartitionPositive source strict beta eta =
+    Ordered.productIntegralStrictlyPositive source strict _
+      (λ b → effectiveDensityPositive source strict beta eta
+        (Codec.decodeOriginalBonds (suc n) b))
+
+  fibreAdd : (source : Haar.OneLinkProductHaar Link)
+    (ordered : Ordered.OneLinkOrderedHaarAlgebra source)
+    (f g : Fibre → ℝ) → fibreHaar source (λ x → f x +ℝ g x) ≡
+    fibreHaar source f +ℝ fibreHaar source g
+  fibreAdd source ordered f g =
+    trans (productCong upperCount source _ _ (λ u →
+      Ordered.productIntegralAdd source ordered
+        (λ v → f (decodeFibre u v)) (λ v → g (decodeFibre u v))))
+      (Ordered.productIntegralAdd source ordered _ _)
+
+  fibreScale : (source : Haar.OneLinkProductHaar Link)
+    (ordered : Ordered.OneLinkOrderedHaarAlgebra source)
+    (s : ℝ) (f : Fibre → ℝ) → fibreHaar source (λ x → s *ℝ f x) ≡
+    s *ℝ fibreHaar source f
+  fibreScale source ordered s f =
+    trans (productCong upperCount source _ _ (λ u →
+      Ordered.productIntegralScale source ordered s (λ v → f (decodeFibre u v))))
+      (Ordered.productIntegralScale source ordered s _)
+
+  fibreCong : (source : Haar.OneLinkProductHaar Link)
+    (f g : Fibre → ℝ) → (∀ x → f x ≡ g x) →
+    fibreHaar source f ≡ fibreHaar source g
+  fibreCong source f g eq = productCong upperCount source _ _
+    (λ u → productCong verticalCount source _ _ (λ v → eq (decodeFibre u v)))
+
+  markedUnit : (source : Haar.OneLinkProductHaar Link) (beta eta : ℝ)
+    (base : Horizontal) →
+    markedEffective source beta eta (λ _ → 1ℝ) base ≡
+    actualEffectiveDensity source beta eta base
+  markedUnit source beta eta base = fibreCong source _ _
+    (λ f → trans (RealAnalysisAxioms.*-comm 1ℝ (gibbs beta eta (assemble base f)))
+      (mulOneʳ (gibbs beta eta (assemble base f))))
+
+  markedAdd : (source : Haar.OneLinkProductHaar Link)
+    (ordered : Ordered.OneLinkOrderedHaarAlgebra source)
+    (beta eta : ℝ) (base : Horizontal) (f g : Links → ℝ) →
+    markedEffective source beta eta (λ U → f U +ℝ g U) base ≡
+    markedEffective source beta eta f base +ℝ markedEffective source beta eta g base
+  markedAdd source ordered beta eta base f g =
+    trans (fibreCong source _ _ (λ x →
+      RealAnalysisAxioms.*-distribʳ-+ (f (assemble base x)) (g (assemble base x))
+        (gibbs beta eta (assemble base x))))
+      (fibreAdd source ordered _ _)
+
+  markedScale : (source : Haar.OneLinkProductHaar Link)
+    (ordered : Ordered.OneLinkOrderedHaarAlgebra source)
+    (beta eta s : ℝ) (base : Horizontal) (f : Links → ℝ) →
+    markedEffective source beta eta (λ U → s *ℝ f U) base ≡
+    s *ℝ markedEffective source beta eta f base
+  markedScale source ordered beta eta s base f =
+    trans (fibreCong source _ _ (λ x →
+      *-assoc s (f (assemble base x)) (gibbs beta eta (assemble base x))))
+      (fibreScale source ordered s _)
+
+  -- Actual affine marked partition on the full interacting fibre.
+  affineMarked : Haar.OneLinkProductHaar Link → ℝ → ℝ → Horizontal →
+    (Links → ℝ) → (Links → ℝ) → ℝ → ℝ → ℝ
+  affineMarked source beta eta base f g s t =
+    markedEffective source beta eta
+      (λ U → (1ℝ +ℝ s *ℝ f U) *ℝ (1ℝ +ℝ t *ℝ g U)) base
+
+  affinePolynomial : (source : Haar.OneLinkProductHaar Link)
+    (ordered : Ordered.OneLinkOrderedHaarAlgebra source)
+    (beta eta : ℝ) (base : Horizontal) (f g : Links → ℝ) (s t : ℝ) →
+    affineMarked source beta eta base f g s t ≡
+    (actualEffectiveDensity source beta eta base +ℝ s *ℝ markedEffective source beta eta f base)
+    +ℝ (t *ℝ markedEffective source beta eta g base
+      +ℝ (s *ℝ t) *ℝ markedEffective source beta eta (pairMark f g) base)
+  affinePolynomial source ordered beta eta base f g s t =
+    trans (fibreCong source _ _ (λ x → cong (λ m → m *ℝ gibbs beta eta (assemble base x))
+      (Affine.affineFactorExpansion s t (f (assemble base x)) (g (assemble base x)))))
+      (trans (markedAdd source ordered beta eta base _ _)
+        (cong₂ _+ℝ_
+          (trans (markedAdd source ordered beta eta base _ _)
+            (cong₂ _+ℝ_ (markedUnit source beta eta base)
+              (markedScale source ordered beta eta s base f)))
+          (trans (markedAdd source ordered beta eta base _ _)
+            (cong₂ _+ℝ_ (markedScale source ordered beta eta t base g)
+              (markedScale source ordered beta eta (s *ℝ t) base (pairMark f g))))))
+
+  normalizedMoment : Haar.OneLinkProductHaar Link → ℝ → ℝ → Horizontal →
+    (Links → ℝ) → ℝ
+  normalizedMoment source beta eta base f =
+    markedEffective source beta eta f base /ℝ actualEffectiveDensity source beta eta base
+
+  actualMomentAlgebra : Haar.OneLinkProductHaar Link → ℝ → ℝ → Horizontal →
+    Cumulant.TwoSourceMomentAlgebra (Links → ℝ) ℝ
+  actualMomentAlgebra source beta eta base = record
+    { subtract = _-ℝ_
+    ; multiply = _*ℝ_
+    ; productObservable = pairMark
+    ; expectation = normalizedMoment source beta eta base
+    }
+
+  connectedMoment : Haar.OneLinkProductHaar Link → ℝ → ℝ → Horizontal →
+    (Links → ℝ) → (Links → ℝ) → ℝ
+  connectedMoment source beta eta base =
+    Cumulant.connectedCovariance (actualMomentAlgebra source beta eta base)
+
+  -- Exact affine coefficients are now actual integrated quantities.
+  -- Exponential source differentiation and log quotient rules on the
+  -- continuous Haar test class remain analytic, not refl assertions.
