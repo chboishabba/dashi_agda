@@ -180,7 +180,8 @@ function replayIngress(n,input,z,B){
  // Exact global existential projection (Davis--Putnam). Retained
  // coordinates keep their literal IDs. Every eliminated pivot has a
  // reverse extension, not merely an entailed residual clause set.
-function projectCNF(n,input,eliminate,B){
+function projectCNF(n,input,eliminate,B,maxPairs=Infinity){
+ ck(maxPairs===Infinity||(Number.isSafeInteger(maxPairs)&&maxPairs>=0),'projection bound');
  let F=source(n,input,B),left=new Set(eliminate),trace=[],peak=0;
  ck(left.size===eliminate.length&&eliminate.every(v=>Number.isSafeInteger(v)&&v>0&&v<=n),"projection coordinates");
  function clean(rows){
@@ -195,7 +196,7 @@ function projectCNF(n,input,eliminate,B){
   for(let c of F){B.pay(1+c.length);for(let l of c){let q=counts.get(Math.abs(l));if(q)q[Number(l<0)]++}}
   let v=null,best=Infinity;
   for(let [i,[p,q]] of counts){B.pay();let score=p*q;if(score<best||(score===best&&i<v)){v=i;best=score}}
-  ck(v!==null);left.delete(v);
+  ck(v!==null);if(best>maxPairs)break;left.delete(v);
   let P=[],Q=[],R=[];
   for(let c of F){B.pay(1+c.length);if(c.includes(v))P.push(c.filter(l=>l!==v));else if(c.includes(-v))Q.push(c.filter(l=>l!==-v));else R.push(c)}
   // Charge pairs before allocating their resolvents. Deduplication and
@@ -222,8 +223,40 @@ function projectionSolve(n,input,cap){
 }
 
 
+
+ // Bound projection acquisition before committing to an expensive
+ // pivot. If a hard residual remains, the actual watched consumer
+ // solves that same exact projected source and the witness is reopened.
+ // The 32-pair ceiling is a policy parameter, not a complexity theorem.
+function projectionHybridSolve(n,input,cap){
+ const B=new Work(cap),A=new Work(Math.floor(cap/3)),order=seq(n).map(i=>i+1);
+ let z=null;
+ try{z=projectCNF(n,input,order,A,32)}
+ catch(e){if(!(e instanceof Refusal)&&!(e instanceof RangeError))throw e}
+ finally{B.pay(A.cap-A.left)}
+ if(z===null){
+  let q=unitGeometrySolve(n,input,B.left,'watched');B.pay(q.work);
+  return {...q,work:cap-B.left,stats:{...q.stats,projectionFallback:true}};
+ }
+ const stats={peak:z.peak,pivots:z.trace.length,remaining:z.F.length};
+ try{
+  if(z.F.length===1&&!z.F[0].length)return {status:'EMPTY',receipt:{kind:'projection-hybrid-empty'},work:cap-B.left,stats};
+  if(z.F.length===0){let x=reopenProjection(n,input,z,0n,B);return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
+  let q=unitGeometrySolve(n,z.F,Math.floor(B.left/2),'watched');B.pay(q.work);
+  if(q.status==='EMPTY'){
+   ck(verifyUnit(n,z.F,q.receipt,B),'projected residual replay');
+   return {status:'EMPTY',receipt:{kind:'projection-hybrid-empty',inner:q.receipt},work:cap-B.left,stats};
+  }
+  if(q.status==='WITNESS'){
+   let x=reopenProjection(n,input,z,BigInt(q.witness),B);
+   return {status:'WITNESS',witness:String(x),work:cap-B.left,stats};
+  }
+  return {status:'UNKNOWN',work:cap-B.left,stats};
+ }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+}
+
 function projectionCampaign(){
- let seed=39,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},cases=0,checks=0,sat=0,empty=0;
+ let seed=39,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},cases=0,checks=0,sat=0,empty=0,hybrid=0;
  for(let n=1;n<=6;n++)for(let t=0;t<36;t++){
   let F=seq(rnd(10)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
   let elim=seq(n).map(i=>i+1).filter(()=>rnd(2)),B=new Work(1000000),z=projectCNF(n,F,elim,B),mask=elim.reduce((m,i)=>m|(1<<i-1),0);
@@ -235,13 +268,16 @@ function projectionCampaign(){
   let q=projectionSolve(n,F,1000000),truth=seq(1<<n).some(i=>valid(F,BigInt(i)));
   ck(q.status===(truth?'WITNESS':'EMPTY'),'complete projection');
   if(truth)sat++;else{empty++;ck(verifyUnit(n,F,q.receipt,new Work(1000000)),'empty replay')}cases++;
+  let h=projectionHybridSolve(n,F,1000000);ck(h.status===(truth?'WITNESS':'EMPTY'),'hybrid exact');
+  if(truth)ck(valid(F,BigInt(h.witness)));else ck(verifyUnit(n,F,h.receipt,new Work(1000000)));hybrid++;
  }
  ck(projectionSolve(1,[[1]],0).status==='UNKNOWN');
- return {cases,checks,sat,empty};
+ return {cases,checks,sat,empty,hybrid};
 }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
  if(mode==='projection')return projectionSolve(n,input,cap);
+ if(mode==='projection-hybrid')return projectionHybridSolve(n,input,cap);
  const B=new Work(cap);let stage="unit_acquisition",stats={};
  try{
   const z=unitIngress(n,input,B);stats={units:z.trace.length,n:z.n??null,m:z.F?.length??null};
@@ -300,6 +336,10 @@ function unitChart(n,input,cap,sparse=false){
 function verifyUnit(n,input,P,B){
  if(!P)return false;
  if(P.kind==="projection-empty"){let z=projectCNF(n,input,seq(n).map(i=>i+1),B);return z.F.length===1&&!z.F[0].length}
+ if(P.kind==="projection-hybrid-empty"){
+  let z=projectCNF(n,input,seq(n).map(i=>i+1),B,32);
+  return z.F.length===1&&!z.F[0].length||!!P.inner&&P.inner.kind!=="projection-hybrid-empty"&&P.inner.kind!=="projection-empty"&&verifyUnit(n,z.F,P.inner,B);
+ }
  if(P.kind==="unit-ingress")return replayIngress(n,input,P,B)?.empty===true;
  if(P.kind!=="unit-then-mixed")return false;
  let r=replayIngress(n,input,P.ingress,B);return !!r&&!r.empty&&verify(P.ingress.n,P.ingress.F,P.inner,B)
@@ -663,7 +703,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {projectionCampaign,projectCNF,reopenProjection,projectionSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
