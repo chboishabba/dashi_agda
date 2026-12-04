@@ -71,3 +71,6 @@ import DASHI.Physics.QuantumSensors.NVSevenLevelCoherentJumpLiftExact
 import DASHI.Foundations.GoldenIcosahedralSectorMixingExact
 
 import DASHI.Physics.QuantumSensors.NVSevenLevelRationalChannelExact
+
+import DASHI.Physics.YangMills.KKWilsonSideFourOriginalTimeReflectionExact
+import DASHI.Foundations.GoldenBishopCoefficientEmbeddingExact
