@@ -37,7 +37,7 @@ record State : Set where
   constructor state
   field
     plus neutral minus : Cℚ
-open State
+open State public
 
 at : State → QutritBasis → Cℚ
 at s ket0 = plus s

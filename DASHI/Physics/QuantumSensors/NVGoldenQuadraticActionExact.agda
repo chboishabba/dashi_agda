@@ -33,7 +33,7 @@ record Transverse : Set where
   constructor transverse
   field
     u v e f : ℚ
-open Transverse
+open Transverse public
 
 realEntry : NV.AxialNV → Transverse → B.QutritBasis → B.QutritBasis → ℚ
 realEntry p t B.ket0 B.ket0 = NV.matrixEntry p B.ket0 B.ket0

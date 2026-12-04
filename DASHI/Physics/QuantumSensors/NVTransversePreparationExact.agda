@@ -20,7 +20,7 @@ record Cℚ : Set where
   constructor complex
   field
     real imag : ℚ
-open Cℚ
+open Cℚ public
 
 modulusSquared : Cℚ → ℚ
 modulusSquared (complex a b) = H.square a + H.square b
