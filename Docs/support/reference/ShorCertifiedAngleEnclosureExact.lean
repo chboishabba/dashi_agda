@@ -1,4 +1,5 @@
 import ShorRationalEnclosureAlgebraExact
+import ShorMachinIntegerSplitExact
 import ShorEnclosedMassCutExact
 import ShorCanonicalComplexCharacterExact
 import Mathlib.Analysis.Real.Pi.Leibniz
@@ -107,6 +108,122 @@ theorem machin_interval_width (n : ℕ) :
 
 #print axioms machin_interval_sound
 #print axioms machin_interval_width
+
+-- The literal integer producer now feeds the same real interval.
+-- Both rational endpoints use exactly the same even prefix and next
+-- term as Paper 9's atan_bounds/enclosure implementation.
+open DASHI.ShorMachinIntegerSplitExact
+
+def splitLower (n : ℕ) : ℚ :=
+  16*splitAtan 5 (2*n)-4*(splitAtan 239 (2*n)+atanTerm 239 (2*n))
+
+def splitUpper (n : ℕ) : ℚ :=
+  16*(splitAtan 5 (2*n)+atanTerm 5 (2*n))-4*splitAtan 239 (2*n)
+
+theorem atanTerm_cast (q k : ℕ) (hq : 0 < q) :
+    (atanTerm q k : ℝ) = (-1:ℝ)^k * atanMag (1/(q:ℝ)) k := by
+  have hn : (q:ℝ) ≠ 0 := by positivity
+  unfold atanTerm atanMag
+  push_cast
+  rw [div_pow,one_pow]
+  field_simp <;> ring
+
+theorem splitAtan_cast (q n : ℕ) (hq : 0 < q) :
+    (splitAtan q n : ℝ) = atanPrefix (1/(q:ℝ)) n := by
+  rw [splitAtan_exact q n hq]
+  push_cast
+  unfold atanPrefix
+  apply Finset.sum_congr rfl
+  intro i _
+  exact atanTerm_cast q i hq
+
+theorem split_interval_exact (n : ℕ) :
+    (splitLower n : ℝ) = machinLower n ∧
+    (splitUpper n : ℝ) = machinUpper n := by
+  have evenTerm (q : ℕ) (hq : 0 < q) :
+      (atanTerm q (2*n):ℝ) = atanMag (1/(q:ℝ)) (2*n) := by
+    rw [atanTerm_cast q (2*n) hq,show (-1:ℝ)^(2*n)=1 by simp,one_mul]
+  constructor
+  · unfold splitLower machinLower
+    push_cast
+    rw [splitAtan_cast 5 _ (by decide),splitAtan_cast 239 _ (by decide),
+      evenTerm 239 (by decide)]
+    norm_num
+  · unfold splitUpper machinUpper
+    push_cast
+    rw [splitAtan_cast 5 _ (by decide),splitAtan_cast 239 _ (by decide),
+      evenTerm 5 (by decide)]
+    norm_num
+
+theorem split_interval_sound (n : ℕ) :
+    (splitLower n : ℝ) ≤ Real.pi ∧ Real.pi ≤ (splitUpper n : ℝ) := by
+  rw [(split_interval_exact n).1,(split_interval_exact n).2]
+  exact machin_interval_sound n
+
+-- Exact outward rounding receiver; the actual Python center
+-- is a dyadic floor of the midpoint. No nearest rounding or
+-- transcendental evaluation is trusted at this boundary.
+def outwardBall (lo hi center : ℚ) : Ball :=
+  ⟨center,max (center-lo) (hi-center)⟩
+
+theorem outwardBall_sound (lo hi center : ℚ) (x : ℝ)
+    (hl : (lo:ℝ) ≤ x) (hu : x ≤ (hi:ℝ)) :
+    Contains (outwardBall lo hi center) x := by
+  unfold Contains outwardBall
+  push_cast
+  apply abs_le.mpr
+  constructor
+  · linarith [le_max_left ((center:ℝ)-lo) ((hi:ℝ)-center)]
+  · linarith [le_max_right ((center:ℝ)-lo) ((hi:ℝ)-center)]
+
+theorem outwardBall_radius (lo hi center eta : ℚ)
+    (h : |center-(lo+hi)/2| ≤ eta) :
+    (outwardBall lo hi center).radius ≤ (hi-lo)/2+eta := by
+  unfold outwardBall
+  apply max_le
+  · linarith [(abs_le.mp h).2]
+  · linarith [(abs_le.mp h).1]
+
+def dyadicMidpoint (lo hi : ℚ) (bits : ℕ) : ℚ :=
+  (⌊((lo+hi)/2)*2^bits⌋ : ℤ) / (2:ℚ)^bits
+
+theorem dyadicMidpoint_error (lo hi : ℚ) (bits : ℕ) :
+    |dyadicMidpoint lo hi bits-(lo+hi)/2| ≤ 1/(2:ℚ)^bits := by
+  let s : ℚ := (2:ℚ)^bits
+  have hs : 0 < s := by dsimp [s]; positivity
+  let y : ℚ := ((lo+hi)/2)*s
+  have h₁ : (⌊y⌋ : ℚ) ≤ y := Int.floor_le y
+  have h₂ : y < (⌊y⌋ : ℚ)+1 := Int.lt_floor_add_one y
+  change |(⌊y⌋:ℚ)/s-(lo+hi)/2| ≤ 1/s
+  have hy : y/s = (lo+hi)/2 := by
+    dsimp [y]
+    field_simp
+  have hle : (⌊y⌋:ℚ)/s ≤ y/s :=
+    (div_le_div_iff_of_pos_right hs).2 h₁
+  have hlt : y/s < ((⌊y⌋:ℚ)+1)/s :=
+    (div_lt_div_iff_of_pos_right hs).2 h₂
+  rw [hy] at hle hlt
+  rw [add_div] at hlt
+  have hpos : 0 ≤ (1:ℚ)/s := by positivity
+  apply abs_le.mpr
+  constructor <;> linarith
+
+def splitPiBall (n bits : ℕ) : Ball :=
+  outwardBall (splitLower n) (splitUpper n)
+    (dyadicMidpoint (splitLower n) (splitUpper n) bits)
+
+theorem splitPiBall_sound (n bits : ℕ) :
+    Contains (splitPiBall n bits) Real.pi :=
+  outwardBall_sound _ _ _ _ (split_interval_sound n).1 (split_interval_sound n).2
+
+theorem splitPiBall_radius (n bits : ℕ) :
+    (splitPiBall n bits).radius ≤
+      (splitUpper n-splitLower n)/2+1/(2:ℚ)^bits :=
+  outwardBall_radius _ _ _ _ (dyadicMidpoint_error _ _ _)
+
+#print axioms split_interval_sound
+#print axioms splitPiBall_sound
+#print axioms splitPiBall_radius
 
 -- Gaussian rational pairs for finite Taylor polynomials.
 abbrev GQ := ℚ × ℚ
