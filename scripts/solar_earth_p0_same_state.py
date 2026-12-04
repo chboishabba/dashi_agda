@@ -53,6 +53,62 @@ def frozen_transfer(args, wave, omega, retain=None, potential=None):
                 outward_enclosure=False,entropy_linearization=False)
 
 
+
+def frozen_inventory_leverage(args,wave,omega,source_columns,directions):
+    """Actual inventory pullback of the frozen inertial source response.
+
+    M,A are affine in inventory on this fixed geometry/collision chart;
+    B(N), Mv(N), Hv(N), Jv(N) are built by advance, not free tensors.
+    Common external incident and receiver factors remain fixed.
+    Directions conserve each species total, not a claim of dynamic
+    reachability or Gauss-compatible endpoint. No entropy linearization.
+    """
+    N=np.asarray(args[6],float);directions=np.asarray(directions,float)
+    a=np.asarray(source_columns,complex)
+    if not np.isfinite(omega) or omega<=0 or directions.ndim!=3 or directions.shape[1:]!=N.shape or not len(directions) or not np.isfinite(directions).all() or not np.isfinite(a).all() or a.ndim!=2:
+        raise ValueError("inventory direction support")
+    z=advance(*args,wave=wave,frozen_only=True)
+    M,A=z["M"],z["A"];n=z["n"];d=M.shape[0]
+    P=vstack([z["source"],csr_matrix((d-n,z["source"].shape[1]))],format="csr")
+    R=block_diag([z["receiver"],csr_matrix((d-n,d-n))],format="csr")
+    if a.shape[0]!=P.shape[1] or not a.shape[1]:raise ValueError("common source columns")
+    scale=diags(1/np.sqrt(M.diagonal()))
+    Q=(scale@(1j*omega*M-A)@scale).tocsc()
+    fac=splu(Q);F=2*(scale@P)@a
+    X=fac.solve(F);x=scale@X;b=a-P.T@x
+    zu=fac.solve(scale@(R@x),trans="H")
+    zn=fac.solve(scale@(P@b),trans="H")
+    eta=float(wave["eta"]);rows=[]
+    for dn in directions:
+        if np.max(abs(dn.sum(axis=0)))>1e-12*max(1.,np.sum(abs(dn))):
+            raise ValueError("species total not conserved")
+        nz=abs(dn)>0
+        if not np.any(nz):
+            rows.append(dict(natural=0.,useful=0.,receiver=0.,affine_error=0.));continue
+        h=min(1.,float(np.min(N[nz]/abs(dn[nz])))/4)
+        if h<=0:raise ValueError("positive inventory support")
+        arms=[]
+        for sign in (-1,1):
+            t=list(args);t[6]=N+sign*h*dn
+            arms.append(advance(*t,wave=wave,frozen_only=True))
+        lo,hi=arms
+        dM=(hi["M"]-lo["M"])/(2*h);dA=(hi["A"]-lo["A"])/(2*h)
+        def snorm(x):return float(np.linalg.norm(x.data))
+        err=max(snorm(hi["M"]+lo["M"]-2*M)/max(snorm(M),1e-300),
+                snorm(hi["A"]+lo["A"]-2*A)/max(snorm(A),1e-300))
+        if err>1e-10:raise ValueError("nonaffine inventory pencil")
+        rhs=scale@((dA-1j*omega*dM)@x)
+        recv=float(2*np.vdot(zu,rhs).real)
+        natural=float(2*np.vdot(zn,rhs).real)
+        rows.append(dict(natural=natural,receiver=recv,useful=eta*recv,
+                         affine_error=err,inventory_step=h))
+    return dict(rows=rows,base_natural=float(np.vdot(a,a).real-np.vdot(b,b).real),
+                base_receiver=float(np.vdot(x,R@x).real),
+                base_residual=norm(Q@X-F)/max(norm(F),1e-300),
+                physical_admission=False,reachability_certified=False,
+                scope="FROZEN_ACTUAL_INVENTORY_PENCIL_NOT_RESTORED_HISTORY")
+
+
 def initial_store(base,x,N,P,U,E,mass,formation,volumes,eos):
     c,theta,ref=eos
     return float(.5*x@(base[0]@x)+kinetic(N,P,mass).sum()+U.sum()+
@@ -173,6 +229,15 @@ def selftest():
     g=frozen_transfer(args,wave,200.,retain=np.arange(n))
     assert np.allclose(f["receiver"],g["receiver"],atol=1e-12)
     assert np.allclose(f["X"],g["X"],rtol=1e-7,atol=1e-10)
+    dn=np.zeros_like(N);dn[0,0]=dn[0,1]=1.;dn[1,0]=dn[1,1]=-1.
+    z=frozen_inventory_leverage(args,wave,200.,np.array([[1.]]),[dn])
+    eps=1e-3
+    out=[]
+    for sign in (-1,1):
+        tmp=list(args);tmp[6]=N+sign*eps*dn
+        out.append(frozen_transfer(tuple(tmp),wave,200.))
+    expected=float((out[1]["receiver"][0,0]-out[0]["receiver"][0,0]).real/(2*eps))
+    assert np.isclose(z["rows"][0]["receiver"],expected,rtol=1e-5,atol=1e-12)
     tgt=E-.001;heat=reverse_heat(N,E,tgt,vol,*eos)
     back,_=exchange_heat(N,E,vol,*eos,heat);assert np.allclose(back,tgt)
     common=dict(base=base,K=K,L=L,G=G,C=C,x=x,N=N,momentum=P,U=U,other=other,entropy=E,mass=m,charge=q,
