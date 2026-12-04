@@ -1429,6 +1429,29 @@ function projectionCampaign(){
  // Actual shared original-incumbent / learned-consequence controller.
  // Each operator receives the same source language, augmented only
  // by independently verified consequences. Logical work is additive.
+
+ // Reverse: fixed boundary conflict can have arbitrarily wide
+ // minimum support even when the lifted source is literal 3-CNF
+ // and the conditioned relation is binary. Functional auxiliary
+ // retention is a bypass; no lower bound on arbitrary learning.
+ function wideBoundarySource(k){
+  let F=[[-(k+1)]];for(let i=1;i<=k;i++){let p=k+i,q=k+i+1;F.push([-p,q],[-i,q],[p,i,-q])}F.push([2*k+1]);
+  function extend(x){let y=x,b=false;for(let i=1;i<=k;i++){b=b||Boolean(x&bit(i));if(b)y|=bit(k+i+1)}return y}
+  return {n:2*k+1,F,extend}
+ }
+ function wideBoundaryCampaign(){
+  let cases=0,extensions=0,rows=[];
+  for(let k=1;k<=64;k++){
+   let Q=wideBoundarySource(k),B=new Work(100000000),G=[],orig=[];
+   for(let j=0;j<Q.F.length;j++){let c=Q.F[j];B.pay(1+c.length);if(c.some(l=>l<0&&Math.abs(l)<=k))continue;G.push(c.filter(l=>Math.abs(l)>k));orig.push(j)}
+   let I=implicationChart(Q.n,G,B);ck(I.bad&&I.conflict,'actual binary obstruction');
+   let P=binaryConflict(Q.F,G,orig,I.conflict,B);ck(verifyBinaryConflict(Q.n,Q.F,P,B)&&key(P.clause)===key(seq(k).map(i=>i+1)),'full boundary necessary');
+   for(let i=1;i<=k;i++){let y=Q.extend(bit(i));ck(valid(Q.F,y)&&!valid([P.clause.filter(l=>l!==i)],y),'each boundary literal indispensable');extensions++}
+   if(k<=12)for(let x=0n;x<1n<<BigInt(k);x++){ck(valid(Q.F,Q.extend(x))===(x!==0n));cases++}
+   if([4,8,16,32,64].includes(k))rows.push({k,variables:Q.n,clauses:Q.F.length,learned:P.clause.length,steps:P.paths.reduce((s,p)=>s+p.length,0),work:B.cap-B.left})
+  }return {cases,extensions,rows}
+ }
+
  function switchAcquire(n,input,cap){
   let B=new Work(cap),stats={learned:0,rounds:0,forest:0,binary:0,best:null,arms:[]};
   try{
@@ -1947,7 +1970,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1976,7 +1999,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--switching-campaign")console.log(JSON.stringify(module.exports.switchingCampaign()));
+  if(process.argv[2]==="--wide-boundary")console.log(JSON.stringify(module.exports.wideBoundaryCampaign()));
+  else if(process.argv[2]==="--switching-campaign")console.log(JSON.stringify(module.exports.switchingCampaign()));
   else if(process.argv[2]==="--binary-completion")console.log(JSON.stringify(module.exports.binaryCompletionCampaign()));
   else if(process.argv[2]==="--forest-campaign")console.log(JSON.stringify(module.exports.forestCampaign()));
   else if(process.argv[2]==="--demand-split")console.log(JSON.stringify(module.exports.demandSplitCampaign()));
