@@ -6,7 +6,7 @@ module DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact where
 open import DASHI.Core.Prelude
 open import Data.List.Base using (length; replicate; _++_)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
-open import Data.Maybe.Base using (just)
+open import Data.Maybe.Base using (just; nothing)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicCanonicalCarrierExact using (ReducedMonic)
 import Data.Rational.Properties as RP
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
@@ -74,3 +74,39 @@ module FoldedNormalization (tails : Nat → Poly)
         just (R.coefficients (R.reduce (normalizationFoldedInput n)) , 2 * suc n)
       exact rewrite B.cyclotomicExact (fourIndex n) |
                     R.reduceExact (normalizationFoldedInput n) = refl
+
+
+-- Whole-system closure: extract exact finite recurrence evidence from
+-- the ORIGINAL successful build, without assuming the global family.
+-- Each node owns its previous table, actual division receipt and the
+-- all-rational evaluation identity of that very step.
+data BuiltThrough : Nat → Table → Set where
+  builtZero : BuiltThrough zero []
+  builtNext : ∀ {n prev phi} → BuiltThrough n prev →
+    removeProperDivisors (suc n) prev (xnMinusOne (suc n)) ≡ just phi →
+    (∀ x → factorProduct (suc n) prev x ⊗ eval x phi ≡
+      eval x (xnMinusOne (suc n))) →
+    BuiltThrough (suc n) ((suc n , phi) ∷ prev)
+
+buildTrace : ∀ n t → build n ≡ just t → BuiltThrough n t
+buildTrace zero .[] refl = builtZero
+buildTrace (suc n) t h with build n in prevEq
+... | nothing = ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just t → ⊥
+    impossible ()
+... | just prev with removeProperDivisors (suc n) prev (xnMinusOne (suc n)) in stepEq
+...   | nothing = ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just t → ⊥
+    impossible ()
+...   | just phi with h
+...     | refl = builtNext (buildTrace n prev prevEq) stepEq
+          (properDivisorConservation (suc n) prev (xnMinusOne (suc n)) phi stepEq)
+
+traceBuild : ∀ {n t} → BuiltThrough n t → build n ≡ just t
+traceBuild builtZero = refl
+traceBuild (builtNext prev stepEq conserved) rewrite traceBuild prev | stepEq = refl
+
+-- This finite receipt is a two-way replay, NOT a proof that build n
+-- succeeds for every n. SelectedFamilyLaw remains the all-order debt.
