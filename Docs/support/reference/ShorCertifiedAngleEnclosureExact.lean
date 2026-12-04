@@ -2,6 +2,7 @@ import ShorRationalEnclosureAlgebraExact
 import ShorEnclosedMassCutExact
 import ShorCanonicalComplexCharacterExact
 import Mathlib.Analysis.Real.Pi.Leibniz
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Complex.Exponential
 
@@ -45,6 +46,67 @@ theorem piBall_sound (k : ℕ) : Contains (piBall k) Real.pi := by
   rw [hterm] at hhi
   apply abs_le.mpr
   constructor <;> linarith [hlo,hhi,show 0 ≤ (4 : ℝ)/(4*(k : ℝ)+1) by positivity]
+
+-- Existing Paper 9 Machin finite-sum geometry. The analytic identity
+-- and convergence are owned by the pinned Mathlib revision, not by
+-- a numerical fit to pi. This proves the interval used by the donor;
+-- equality with its integer merge implementation is a separate weld.
+def atanMag (x : ℝ) (i : ℕ) : ℝ := x^(2*i+1)/(2*i+1 : ℕ)
+
+def atanPrefix (x : ℝ) (n : ℕ) : ℝ :=
+  ∑ i ∈ range n, (-1 : ℝ)^i * atanMag x i
+
+theorem atanMag_antitone (x : ℝ) (hx : 0 ≤ x) (hx1 : x ≤ 1) :
+    Antitone (atanMag x) := by
+  intro i j hij
+  have hp : x^(2*j+1) ≤ x^(2*i+1) :=
+    pow_le_pow_right_of_le_one hx hx1 (by omega)
+  have hd : (2*i+1 : ℕ) ≤ 2*j+1 := by omega
+  unfold atanMag
+  calc
+    x^(2*j+1)/(2*j+1 : ℕ) ≤ x^(2*i+1)/(2*j+1 : ℕ) :=
+      div_le_div_of_nonneg_right hp (by positivity)
+    _ ≤ x^(2*i+1)/(2*i+1 : ℕ) := by
+      apply div_le_div_of_nonneg_left (by positivity) (by positivity)
+      exact_mod_cast hd
+
+theorem atan_even_bounds (x : ℝ) (hx : 0 ≤ x) (hx1 : x < 1) (n : ℕ) :
+    atanPrefix x (2*n) ≤ Real.arctan x ∧
+      Real.arctan x ≤ atanPrefix x (2*n)+atanMag x (2*n) := by
+  have hn : ‖x‖ < 1 := by simpa [Real.norm_eq_abs,abs_of_nonneg hx] using hx1
+  have ht : Tendsto (atanPrefix x) atTop (nhds (Real.arctan x)) := by
+    have h := (Real.hasSum_arctan hn).tendsto_sum_nat
+    simpa [atanPrefix,atanMag,mul_div_assoc] using h
+  have hm := atanMag_antitone x hx hx1.le
+  refine ⟨hm.alternating_series_le_tendsto ht n,?_⟩
+  have hu := hm.tendsto_le_alternating_series ht n
+  simpa [atanPrefix,Finset.sum_range_succ,show (-1:ℝ)^(2*n)=1 by simp] using hu
+
+def machinLower (n : ℕ) : ℝ :=
+  16*atanPrefix (1/5) (2*n) -
+    4*(atanPrefix (1/239) (2*n)+atanMag (1/239) (2*n))
+
+def machinUpper (n : ℕ) : ℝ :=
+  16*(atanPrefix (1/5) (2*n)+atanMag (1/5) (2*n)) -
+    4*atanPrefix (1/239) (2*n)
+
+theorem machin_interval_sound (n : ℕ) :
+    machinLower n ≤ Real.pi ∧ Real.pi ≤ machinUpper n := by
+  have h5 := atan_even_bounds (1/5) (by norm_num) (by norm_num) n
+  have h239 := atan_even_bounds (1/239) (by norm_num) (by norm_num) n
+  have hpi := Real.four_mul_arctan_inv_5_sub_arctan_inv_239
+  unfold machinLower machinUpper
+  simp only [one_div] at h5 h239 ⊢
+  constructor <;> linarith [h5.1,h5.2,h239.1,h239.2,hpi]
+
+theorem machin_interval_width (n : ℕ) :
+    machinUpper n-machinLower n =
+      16*atanMag (1/5) (2*n)+4*atanMag (1/239) (2*n) := by
+  unfold machinUpper machinLower
+  ring
+
+#print axioms machin_interval_sound
+#print axioms machin_interval_width
 
 -- Gaussian rational pairs for finite Taylor polynomials.
 abbrev GQ := ℚ × ℚ
