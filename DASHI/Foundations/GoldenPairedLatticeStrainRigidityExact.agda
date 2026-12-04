@@ -15,6 +15,9 @@ import DASHI.Foundations.GoldenIcosahedralAxisActionExact as A
 import DASHI.Foundations.GoldenIcosahedralCutProjectActionExact as C
 import DASHI.Foundations.GoldenPhononPhasonBondGeometryExact as B
 import DASHI.Foundations.GoldenPhasonProjectionAndSpringCancellationExact as F
+import DASHI.Foundations.GoldenWindowPairedBondWitnessExact as V
+import DASHI.Foundations.GoldenCutProjectWindowPhasonExact as W
+open import Relation.Binary.PropositionalEquality using (cong₂)
 open A using (P; V3; M3; Line; l0; l1; l2; l3; l4; l5)
 
 data Mode : Set where
@@ -907,3 +910,20 @@ pairedEnergyExact wzz = refl
 -- These are harmonic strain observables on the parent lattice, not
 -- a window-filtered bond inventory. The actual occupancy, coefficients
 -- and independent interaction potential remain a physical source cut.
+
+
+-- The selected strain observations now have literal endpoint
+-- realizations in the SAME fixed acceptance window.
+actualExtension : Mode → V.Sign → Line → Line → P
+actualExtension m s i j =
+  extension (eBasis m) (wBasis m)
+    (A.subV (W.physical (V.end (V.witness s i j))) (W.physical (V.start (V.witness s i j))))
+    (A.subV (W.internal (V.end (V.witness s i j))) (W.internal (V.start (V.witness s i j))))
+
+actualPlus : (m : Mode) (i j : Line) → actualExtension m V.sum i j ≡ pairPlus m i j
+actualPlus m i j = cong₂ (extension (eBasis m) (wBasis m))
+  (V.physicalDisplacement V.sum i j) (V.internalDisplacement V.sum i j)
+
+actualMinus : (m : Mode) (i j : Line) → actualExtension m V.difference i j ≡ pairMinus m i j
+actualMinus m i j = cong₂ (extension (eBasis m) (wBasis m))
+  (V.physicalDisplacement V.difference i j) (V.internalDisplacement V.difference i j)
