@@ -221,6 +221,25 @@ function projectionSolve(n,input,cap){
  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:"UNKNOWN",work:cap-B.left};throw e}
 }
 
+
+function projectionCampaign(){
+ let seed=39,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},cases=0,checks=0,sat=0,empty=0;
+ for(let n=1;n<=6;n++)for(let t=0;t<36;t++){
+  let F=seq(rnd(10)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
+  let elim=seq(n).map(i=>i+1).filter(()=>rnd(2)),B=new Work(1000000),z=projectCNF(n,F,elim,B),mask=elim.reduce((m,i)=>m|(1<<i-1),0);
+  for(let x=0;x<1<<n;x++)if(!(x&mask)){
+   let expected=false;for(let y=0;y<1<<n;y++)if((y&~mask)===x&&valid(F,BigInt(y))){expected=true;break}
+   ck(valid(z.F,BigInt(x))===expected,'projection pointwise');
+   if(expected)ck(valid(F,reopenProjection(n,F,z,BigInt(x),B)),'reverse witness');checks++;
+  }
+  let q=projectionSolve(n,F,1000000),truth=seq(1<<n).some(i=>valid(F,BigInt(i)));
+  ck(q.status===(truth?'WITNESS':'EMPTY'),'complete projection');
+  if(truth)sat++;else{empty++;ck(verifyUnit(n,F,q.receipt,new Work(1000000)),'empty replay')}cases++;
+ }
+ ck(projectionSolve(1,[[1]],0).status==='UNKNOWN');
+ return {cases,checks,sat,empty};
+}
+
 function unitGeometrySolve(n,input,cap,mode="compact"){
  if(mode==='projection')return projectionSolve(n,input,cap);
  const B=new Work(cap);let stage="unit_acquisition",stats={};
@@ -644,7 +663,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {projectCNF,reopenProjection,projectionSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {projectionCampaign,projectCNF,reopenProjection,projectionSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -673,7 +692,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--solve-unit-learned"||process.argv[2]==="--solve-unit-watched"||process.argv[2]==="--solve-unit-sparse"||process.argv[2]==="--verify-unit"||process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
+  if(process.argv[2]==="--projection-campaign")console.log(JSON.stringify(module.exports.projectionCampaign()));
+  else if(process.argv[2]==="--solve-unit-learned"||process.argv[2]==="--solve-unit-watched"||process.argv[2]==="--solve-unit-sparse"||process.argv[2]==="--verify-unit"||process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
    const q=JSON.parse(require("fs").readFileSync(0,"utf8")),K=module.exports;
    if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
    if(process.argv[2]==="--solve-unit-learned")console.log(JSON.stringify(K.unitGeometrySolve(q.n,q.F,q.cap,"learned")));
