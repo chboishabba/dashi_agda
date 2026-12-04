@@ -77,7 +77,7 @@ def guarded_boundary_point(n,F,B,local_cap=10,port_cap=6):
             x=sum(((t>>j)&1)<<i for j,i in enumerate(I));B.pay('guard_cross',1+len(A))
             if not satisfies(x,(),(A,)):C.append(tuple((i,1^((t>>j)&1)) for j,i in enumerate(I)))
     if max(map(len,ports.values()),default=0)>port_cap:return None
-    receipts=[];bank={}
+    receipts=[];bank={};relations=[]
     for key,I in groups.items():
         d=len(I);J={i:j for j,i in enumerate(I)};P=sorted(ports[key]);p=[J[i] for i in P]
         A0=[]
@@ -109,16 +109,17 @@ def guarded_boundary_point(n,F,B,local_cap=10,port_cap=6):
                 table.setdefault(v,x)
             E=binary_relation(len(p),table,B)
             bank[sig]=E,table
-        if E is None or not table:return None
-        C.extend(tuple((P[i],b) for i,b in c) for c in E);receipts.append((I,P,table))
+        if not table:return None
+        relations.append((P,table,E));receipts.append((I,P,table))
     # Reindex only acquired ports for the actual implication consumer.
     P=sorted({i for I,Q,t in receipts for i in Q});index={i:j for j,i in enumerate(P)}
-    y=implication_point(len(P),[tuple((index[i],b) for i,b in c) for c in C],B)
+    from check_pnp_guarded_relation_consumer import consumer_point
+    y=consumer_point(len(P),[tuple((index[i],b) for i,b in c) for c in C],[(tuple(index[i] for i in Q),T,E) for Q,T,E in relations],B)
     if y is None:return None
     x=0
     for I,Q,T in receipts:
         B.pay('guard_reopen',1+len(I)+len(Q));v=sum(((y>>index[i])&1)<<j for j,i in enumerate(Q));z=T[v]
         x|=sum(((z>>j)&1)<<i for j,i in enumerate(I))
-    assert satisfies(x,(),F)
+    if not satisfies(x,(),F):return None
     B.pay('guard_admission')
     return x
