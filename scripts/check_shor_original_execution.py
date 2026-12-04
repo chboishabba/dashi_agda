@@ -5,7 +5,7 @@ is checked on that same carrier; no uniform odd-phase theorem is assumed here.
 """
 from collections import Counter
 from fractions import Fraction as Q
-from math import gcd
+from math import gcd, ceil, floor
 from time import perf_counter
 import tracemalloc
 from check_whole_normalization import Carrier, Refusal, grid
@@ -117,6 +117,26 @@ def recovery_event(n,base,modulus,m):
     return tuple((c,verify_order(base,modulus,c,m))
         for k in range(n) for c in (order_candidate(k,n,base,modulus,m),))
 
+def accepted_intervals(bounds,D,m):
+    # The certified cell condition is ceil(D*upper_cut[i]) <= u
+    # < floor(D*lower_cut[i+1]); discard empty intervals.
+    lo,hi=bounds
+    intervals=[]; end=0
+    for i in range(len(lo)-1):
+        m.pay("interval_count")
+        a=max(0,ceil(D*hi[i])); b=min(D,floor(D*lo[i+1]))
+        if a<b:
+            if a<end:raise Refusal("overlapping certified intervals")
+            intervals.append((a,b,i)); end=b
+    return tuple(intervals)
+
+def observe_ticket(intervals,D,u,m):
+    if type(u) is not int or not 0<=u<D:raise Refusal("invalid entropy ticket")
+    for a,b,k in intervals:
+        m.pay("ticket_interval_test")
+        if a<=u<b:return k
+    return None
+
 def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
     # The actual marginal is computed from the same table used by
     # the primitive execution. Each cell is one finite entropy ticket.
@@ -149,11 +169,10 @@ def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
             if bounds is not None:break
         else:raise Refusal("precision budget")
     D=1<<bits
-    m.pay("ticket_candidate_comparison_bound",D*len(weights))
-    outcomes=grid(bounds,D)
-    yes=sum(k is not None and predicate(k) for k in outcomes)
-    no=sum(k is not None and not predicate(k) for k in outcomes)
-    reject=outcomes.count(None)
+    intervals=accepted_intervals(bounds,D,m)
+    yes=sum(b-a for a,b,k in intervals if predicate(k))
+    no=sum(b-a for a,b,k in intervals if not predicate(k))
+    reject=D-yes-no
     assert yes+no+reject==D
     # Accepted event cells are disjoint and enclosed in the actual
     # ideal event. All uncertainty is charged to the refused cells.
@@ -162,19 +181,19 @@ def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
     if len(selected)<=1:
         ideal=selected[0] if selected else Q(0)
         assert Q(yes,D)<=ideal<=Q(yes+reject,D)
-    return weights,selected,tuple(outcomes),(yes,no,reject),level
+    return weights,selected,(D,intervals),(yes,no,reject),level,bounds
 
-def replay_ticket(outcomes,tape,m):
+def replay_ticket(ticket_law,tape,m):
     # Explicit finite entropy input, not an invented random outcome.
     # The per-attempt law is uniform only for uniform independent tickets.
-    D=len(outcomes)
+    D,intervals=ticket_law
     if D==0 or D&(D-1):raise Refusal("ticket radix")
     bits=D.bit_length()-1
     for i,u in enumerate(tape):
         if type(u) is not int or not 0<=u<D:raise Refusal("invalid entropy ticket")
         m.pay("entropy_bits",bits)
         m.pay("ticket_attempt")
-        k=outcomes[u]
+        k=observe_ticket(intervals,D,u,m)
         if k is not None:return ("ACCEPTED",k,i+1)
     return ("REFUSED",None,len(tape))
 
@@ -237,6 +256,11 @@ def main():
         b,bcost=cold_execute(n,base,modulus,radix)
         assert a[0]==b[0]=="COMPLETE", (a[-1],b[-1])
         assert a[1]==b[1]
+        # Independent exhaustive audit is outside cold execution.
+        E=a[1][3]; D,intervals=E[2]
+        audit=Meter(10**7)
+        assert [observe_ticket(intervals,D,u,audit) for u in range(D)]==grid(E[5],D)
+        print("independent grid audit",D,"cells",dict(audit.count),flush=True)
         for mode,r,cost in (("literal",a,acost),("radix2",b,bcost)):
             print(n,base,modulus,mode,"counts",r[2],"max_observed_coefficient_bits",r[3],
                   "execution_seconds",r[4],"cold_resources",cost,
@@ -253,8 +277,8 @@ def main():
     assert order_candidate(2,8,2,5,m)==4
     assert verify_order(2,5,4,m) and not verify_order(2,5,8,m)
     # Exercise actual finite tape failure independently from precision.
-    assert replay_ticket((None,3),(0,0),Meter(100))==("REFUSED",None,2)
-    assert replay_ticket((None,3),(0,1),Meter(100))==("ACCEPTED",3,2)
+    assert replay_ticket((2,((1,2,3),)),(0,0),Meter(100))==("REFUSED",None,2)
+    assert replay_ticket((2,((1,2,3),)),(0,1),Meter(100))==("ACCEPTED",3,2)
     r=execute(4,2,5,radix,build(16),cap=0)
     assert r[0]=="REFUSED" and r[1] is None
     print("PASS original preparation/oracle/QFT/marginal/event law; inverse and budget refusal",flush=True)
