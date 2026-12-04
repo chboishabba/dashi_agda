@@ -30,6 +30,7 @@ import DASHI.Mathematics.Complexity.ConcreteTapeStandardRunExact as Run
 import DASHI.Mathematics.Complexity.StandardMachineSpanGrowthExact as Growth
 import DASHI.Mathematics.Complexity.StructuralStandardMachineSimulationExact as Span
 import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as Local
+import DASHI.Mathematics.Complexity.ConcreteTapeCanonicalCellBitsExact as Canonical
 import DASHI.Mathematics.Complexity.ConcreteTapeInputInitialRowExact as TapeInput
 import DASHI.Mathematics.Complexity.StandardBlankTailBisimulationExact as BlankTail
 import DASHI.Mathematics.Complexity.GuardedStandardStartBlankTailExact as GuardStart
@@ -859,3 +860,84 @@ patchSmall p cutoff = patchFinite p (finiteExceptionEntries cutoff)
 -- receipt on verified entries, fallback reset and final quiescent link,
 -- plus the finite constant overhead folded into the polynomial clock.
 -- No existential table or witness is a runtime parameter.
+
+
+------------------------------------------------------------------------
+-- §46: actual finite exception coverage, not existence of an uncompiled
+-- table. Reuse the original strict parser and original verifier.
+------------------------------------------------------------------------
+
+private
+  patchMemberMap : ∀ {A B : Set} (f : A → B) {a : A} {xs : List A} →
+    Canonical.Member a xs → Canonical.Member (f a) (L.map f xs)
+  patchMemberMap f Canonical.here = Canonical.here
+  patchMemberMap f (Canonical.there h) =
+    Canonical.there (patchMemberMap f h)
+
+  patchMemberLeft : ∀ {A : Set} {a : A} {xs ys : List A} →
+    Canonical.Member a xs → Canonical.Member a (L._++_ xs ys)
+  patchMemberLeft Canonical.here = Canonical.here
+  patchMemberLeft (Canonical.there h) =
+    Canonical.there (patchMemberLeft h)
+
+  patchMemberRight : ∀ {A : Set} {a : A} (xs : List A) {ys : List A} →
+    Canonical.Member a ys → Canonical.Member a (L._++_ xs ys)
+  patchMemberRight [] h = h
+  patchMemberRight (x ∷ xs) h = Canonical.there (patchMemberRight xs h)
+
+wordsAtMostComplete : (n : Nat) (w : Leaves.Word) →
+  L.length w ≤ n → Canonical.Member w (wordsAtMost n)
+wordsAtMostComplete zero [] h = Canonical.here
+wordsAtMostComplete zero (b ∷ bs) ()
+wordsAtMostComplete (suc n) [] h = Canonical.here
+wordsAtMostComplete (suc n) (false ∷ w) (s≤s h) =
+  Canonical.there (patchMemberLeft
+    (patchMemberMap (λ u → false ∷ u) (wordsAtMostComplete n w h)))
+wordsAtMostComplete (suc n) (true ∷ w) (s≤s h) =
+  Canonical.there (patchMemberRight (L.map (λ u → false ∷ u) (wordsAtMost n))
+    (patchMemberMap (λ u → true ∷ u) (wordsAtMostComplete n w h)))
+
+verifiedExceptionComplete : (f : Leaves.Source) → Cook.Satisfiable f →
+  Σ Leaves.Word (λ v → Leaves.Valid f v ×
+    (verifiedException (Binary.encodeFormulaBits f) ≡
+      just (Binary.encodeFormulaBits f , v)))
+verifiedExceptionComplete f sat
+  rewrite Strict.strictCookFormulaRoundTrip f
+  with decideSat f
+... | no bad = ⊥-elim (bad sat)
+... | yes witness with K.cookSatisfiableToCompact f witness
+...   | v , proof with Leaves.check f v
+...     | no bad = ⊥-elim (bad proof)
+...     | yes accepted = v , accepted , refl
+
+verifiedExceptionsMember : {w : Leaves.Word} {ws : List Leaves.Word}
+  {e : Leaves.Word × Leaves.Word} →
+  Canonical.Member w ws → verifiedException w ≡ just e →
+  Canonical.Member e (verifiedExceptions ws)
+verifiedExceptionsMember Canonical.here eq rewrite eq = Canonical.here
+verifiedExceptionsMember {ws = a ∷ as} (Canonical.there h) eq
+  with verifiedException a
+... | nothing = verifiedExceptionsMember h eq
+... | just other = Canonical.there (verifiedExceptionsMember h eq)
+
+private
+  binaryListLengthExact : ∀ {A : Set} (xs : List A) →
+    L.length xs ≡ Binary.listLength xs
+  binaryListLengthExact [] = refl
+  binaryListLengthExact (x ∷ xs) = cong suc (binaryListLengthExact xs)
+
+finiteExceptionEntriesComplete : (n : Nat) (f : Leaves.Source) →
+  Leaves.grade f ≤ n → Cook.Satisfiable f →
+  Σ Leaves.Word (λ v → Leaves.Valid f v ×
+    Canonical.Member (Binary.encodeFormulaBits f , v)
+      (finiteExceptionEntries (suc n)))
+finiteExceptionEntriesComplete n f fits sat with verifiedExceptionComplete f sat
+... | v , valid , entry =
+  v , valid , verifiedExceptionsMember
+    (wordsAtMostComplete n (Binary.encodeFormulaBits f)
+      (subst (λ k → k ≤ n)
+        (sym (binaryListLengthExact (Binary.encodeFormulaBits f))) fits))
+    entry
+
+-- This closes the finite table *coverage* seam. Actual patch hit and
+-- miss phase-run receipts still need the scan/rewind/write/accept proof.
