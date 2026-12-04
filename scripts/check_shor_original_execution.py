@@ -132,12 +132,32 @@ def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
         assert Q(yes,D)<=ideal<=Q(yes+reject,D)
     return weights,selected,tuple(outcomes),(yes,no,reject),level
 
+def replay_ticket(outcomes,tape,m):
+    # Explicit finite entropy input, not an invented random outcome.
+    # The per-attempt law is uniform only for uniform independent tickets.
+    D=len(outcomes)
+    if D==0 or D&(D-1):raise Refusal("ticket radix")
+    bits=D.bit_length()-1
+    for i,u in enumerate(tape):
+        if type(u) is not int or not 0<=u<D:raise Refusal("invalid entropy ticket")
+        m.pay("entropy_bits",bits)
+        m.pay("ticket_attempt")
+        k=outcomes[u]
+        if k is not None:return ("ACCEPTED",k,i+1)
+    return ("REFUSED",None,len(tape))
+
 def execute(n,base,modulus,transform,table,cap=10**7,bits=6):
     m=Meter(cap); stage="carrier"; start=perf_counter()
     try:
         # Shared canonical table acquisition is paid separately by main.
-        C=Carrier(n,table); m.pay("carrier_order",C.M)
-        C.positive((8,32,128,512)); m.pay("positive_level",C.positive_level)
+        m.pay("carrier_order",4*n); C=Carrier(n,table)
+        for level in (8,32,128,512):
+            m.pay("positive_enclosure_attempt")
+            c,e=C.real_ball(C.alpha,level)
+            if c-e>0:
+                C.positive_level=level
+                break
+        else:raise Refusal("positive branch precision")
         stage="prepare"; pulse=[[[] for _ in range(modulus+1)] for _ in range(n)]
         pulse[0][0]=C.one
         U=transform(C,m,pulse)
@@ -145,9 +165,10 @@ def execute(n,base,modulus,transform,table,cap=10**7,bits=6):
         stage="oracle"; O=oracle(C,m,U,base,modulus)
         stage="fourier"; F=transform(C,m,O)
         stage="measurement"; E=event(C,m,F,lambda k:k%2==0,bits)
+        stage="entropy"; sample=replay_ticket(E[2],(0, (1<<bits)-1),m)
         # Scope: same table and complete finite-ticket law, not recovery
         # of private factors or an end-to-end hardware complexity claim.
-        return ("COMPLETE", (U,O,F,E), dict(m.count),m.max_bits,perf_counter()-start,None)
+        return ("COMPLETE", (U,O,F,E,sample), dict(m.count),m.max_bits,perf_counter()-start,None)
     except Refusal as e:
         return ("REFUSED",None,dict(m.count),m.max_bits,perf_counter()-start,(stage,str(e)))
 
@@ -167,6 +188,9 @@ def main():
         C=Carrier(n,table); C.positive((8,32,128,512))
         assert radix(C,Meter(10**7),a[1][2],-1)==a[1][1]
         assert direct(C,Meter(10**7),a[1][2],-1)==a[1][1]
+    # Exercise actual finite tape failure independently from precision.
+    assert replay_ticket((None,3),(0,0),Meter(100))==("REFUSED",None,2)
+    assert replay_ticket((None,3),(0,1),Meter(100))==("ACCEPTED",3,2)
     r=execute(4,2,5,radix,table,cap=0)
     assert r[0]=="REFUSED" and r[1] is None
     print("PASS original preparation/oracle/QFT/marginal/event law; inverse and budget refusal",flush=True)
