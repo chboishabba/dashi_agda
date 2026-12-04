@@ -17,6 +17,7 @@ def product(ps):
     return out
 def bezout(p,q,u,v):return add(mul(p,u),mul(q,v))
 
+
 def geometric(d,k):
     G,H=ZERO,ZERO
     for j in range(k):
