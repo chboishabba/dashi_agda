@@ -98,7 +98,21 @@ def receive(obj):
     def star(poly):
         return sum((Poly(c*X**((-power[0])%M),X,domain=QQ)
                     for power,c in poly.terms()),zero).rem(p)
-    weights=[sum(((star(c)*c).rem(p) for c in row),zero).rem(p) for row in F]
+    # Match reciprocalRaw's literal exponent (M-1)*j. It is not
+    # the shorter modular-exponent representative used by star().
+    def reciprocal_raw(poly):
+        return sum((Poly(c*X**((M-1)*power[0]),X,domain=QQ)
+                    for power,c in poly.terms()),zero)
+    raw_masses=[sum((reciprocal_raw(c)*c for c in row),zero) for row in F]
+    reductions=[raw.div(p) for raw in raw_masses]
+    quotients=[z[0] for z in reductions]
+    weights=[z[1] for z in reductions]
+    for raw,quotient,weight,row in zip(raw_masses,quotients,weights,F):
+        require(raw==weight+p*quotient,"row mass quotient conservation")
+        require(weight.degree()<p.degree(),"row mass degree")
+        require(weight==sum(((star(c)*c).rem(p) for c in row),zero).rem(p),
+                "independent reciprocal chart")
+    # Derived by receiver, not represented as native exported fields.
     total=sum(weights,zero).rem(p)
     require(total==one,"same final table unit mass")
     # Reopen the decoded final coefficients in the existing certified
@@ -125,24 +139,42 @@ def receive(obj):
     require(sample[0]=="ACCEPTED" and recovery[sample[1]][1],"successful public replay")
     print("native event",key,E[3],"sample",sample,"checked order",recovery[sample[1]][0],
           "logical observer costs",dict(m.count),flush=True)
-    return key,count
+    def wire(poly):
+        return [[c.numerator,c.denominator] for c in coefficients(poly)]
+    derived={"dimensions":[q,w],"base":base,
+             "modulus":wire(p),"mass_raw":[wire(z) for z in raw_masses],
+             "mass_reduced":[wire(z) for z in weights],
+             "mass_quotients":[wire(z) for z in quotients]}
+    return key,count,derived
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("receipt",type=Path)
+    ap.add_argument("--derived-mass-receipt",type=Path)
     args=ap.parse_args()
     require(args.receipt.stat().st_size<=MAX_BYTES,"receipt size")
     raw=args.receipt.read_bytes()
     data=json.loads(raw,object_pairs_hook=unique_object,
                     parse_constant=lambda _: (_ for _ in ()).throw(ValueError("nonfinite")))
     require(type(data) is list and len(data)==len(CASES),"fixture count")
-    seen=set();count=0
+    seen=set();count=0;derived=[]
     for obj in data:
-        key,n=receive(obj)
+        key,n,row_receipt=receive(obj)
+        derived.append(row_receipt)
         require(key not in seen,"duplicate fixture")
         seen.add(key);count+=n
         print("verified actual native receipt",key,n,"forward entries",flush=True)
     require(seen==CASES,"fixture coverage")
+    if args.derived_mass_receipt is not None:
+        require(args.derived_mass_receipt.resolve()!=args.receipt.resolve(),
+                "derived receipt must not overwrite native source")
+        payload={"schema":"dashi-shor-derived-mass-v1",
+                 "native_sha256":sha256(raw).hexdigest(),"fixtures":derived}
+        # Refuse replacement of any existing file. Exact input digest
+        # binds this derived artifact to the consumed native bytes.
+        with args.derived_mass_receipt.open("x") as f:
+            json.dump(payload,f,separators=(",",":"))
+            f.write("\n")
     print("PASS native receipt polynomial conservation and chart",count,
           "entries sha256",sha256(raw).hexdigest(),flush=True)
 
