@@ -17,7 +17,7 @@ def summarize(values):
     return dict(min=min(values), median=median(values), max=max(values),
                 mean=mean(values), observed_integral=sum(values)*60)
 
-def replay(path=SOURCE):
+def replay(path=SOURCE, retain_minutes=False):
     raw = path.read_bytes()
     sha = hashlib.sha256(raw).hexdigest()
     if sha != SHA256:
@@ -49,19 +49,21 @@ def replay(path=SOURCE):
         s = ((1-bz/bt)/2)**2 if bt else 0.
         flux = .5*MP*n*1e6*(v*1000)**3
         scale = 4*math.pi*v*1000*1e-18*(7*RE)**2/MU*s
-        rows.append(dict(speed_km_s=v, density_cm3=n, B_nT=b, Bz_nT=bz,
+        rows.append(dict(minute_utc=minute, speed_km_s=v, density_cm3=n, B_nT=b, Bz_nT=bz,
             proton_kinetic_W_m2=flux, incident_10RE_W=flux*math.pi*(10*RE)**2,
             epsilon_total_B_W=scale*b*b, epsilon_transverse_B_W=scale*bt*bt))
     if not rows:
         raise ValueError("No joint coverage")
-    stats = {k:summarize([row[k] for row in rows]) for k in rows[0]}
+    stats = {k:summarize([row[k] for row in rows]) for k in rows[0] if k!="minute_utc"}
     # Only integrate powers over admitted minutes. No imputation.
     for k in stats:
         if not k.endswith("_W"):
             stats[k].pop("observed_integral")
-    return dict(status="SOURCE_PROXY_ONLY", sha256=sha, window_utc="2017-12-18T02:30/06:00",
+    out=dict(status="SOURCE_PROXY_ONLY", sha256=sha, window_utc="2017-12-18T02:30/06:00",
                 expected_minutes=210, valid_minutes=len(rows), excluded_minutes=excluded,
                 stats=stats, material_physical_admission=False, receiver_admission=False)
+    if retain_minutes: out["valid_rows"]=rows
+    return out
 
 def max_load(voc, rs, competing_g):
     """Conditional fixed-Thevenin source plus competing passive shunt.
