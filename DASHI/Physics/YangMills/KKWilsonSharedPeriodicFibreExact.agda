@@ -6,7 +6,7 @@ module DASHI.Physics.YangMills.KKWilsonSharedPeriodicFibreExact where
 -- vertical links are shared by all mixed plaquettes incident on them.
 -- No temporal gauge fixing removes the cyclic vertical holonomy.
 -- Wilson, Haar, Kaluza/Klein, Balaban retain source attribution.
-open import Agda.Builtin.Nat using (Nat; suc)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans)
 open import DASHI.Foundations.RealAnalysisAxioms using (ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; -ℝ_)
@@ -20,6 +20,11 @@ import DASHI.Physics.YangMills.BalabanClayT2PeriodicBlockPolymerCarrierExact as 
 import DASHI.Physics.YangMills.BalabanClayT2PeriodicAdjacencyBFSExact as Adj
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicOrientedLinkCovarianceExact as Cov
+import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
+import DASHI.Physics.YangMills.BalabanFiniteEnumerationDistinctExact as Unique
+import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
+import Data.Vec.Base as Vec
+open import Data.Product using (_×_; _,_)
 
 module _
   {Matrix Complex : Set} {N : Nat}
@@ -198,3 +203,149 @@ module _
   -- kernels. Integration order and Haar instantiation remain explicit.
   effectivePartition : ((Horizontal → ℝ) → ℝ) → ((Fibre → ℝ) → ℝ) → ℝ → ℝ → ℝ
   effectivePartition outer inner beta eta = outer (effectiveDensity inner beta eta)
+
+
+  -- Actual finite coordinate enumeration for all shared links.
+  -- The existing generic finite codec supplies both directions.
+  UpperLabel : Set
+  UpperLabel = Torus.Product (Torus.CyclicIndex k) (Torus.PositiveBond (suc n))
+
+  VerticalLabel : Set
+  VerticalLabel = Torus.Product Layer Site
+
+  upperFinite : Torus.FiniteEnumeration UpperLabel
+  upperFinite = Torus.productFinite (Torus.cyclicIndexFinite k)
+    (Codec.originalPositiveBondFinite (suc n))
+
+  verticalFinite : Torus.FiniteEnumeration VerticalLabel
+  verticalFinite = Torus.productFinite (Torus.cyclicIndexFinite (suc k))
+    (W.periodicSUNSites n)
+
+  upperDistinct : Unique.DuplicateFree (Torus.elements upperFinite)
+  upperDistinct = Unique.cartesianDuplicateFree
+    (Unique.allCyclicIndicesDuplicateFree k)
+    (Codec.originalPositiveBondDistinct (suc n))
+
+  verticalDistinct : Unique.DuplicateFree (Torus.elements verticalFinite)
+  verticalDistinct = Unique.cartesianDuplicateFree
+    (Unique.allCyclicIndicesDuplicateFree (suc k))
+    (Codec.originalSiteDistinct (suc n))
+
+  UpperVec : Set
+  UpperVec = Vec.Vec Link (Codec.listLength (Torus.elements upperFinite))
+
+  VerticalVec : Set
+  VerticalVec = Vec.Vec Link (Codec.listLength (Torus.elements verticalFinite))
+
+  encodeUpper : Fibre → UpperVec
+  encodeUpper f = Codec.encodeField upperFinite
+    (λ { (Torus.pair y b) → remaining f y b })
+
+  encodeVertical : Fibre → VerticalVec
+  encodeVertical f = Codec.encodeField verticalFinite
+    (λ { (Torus.pair y x) → allVertical f y x })
+
+  decodeFibre : UpperVec → VerticalVec → Fibre
+  decodeFibre u v = fibre
+    (λ y b → Codec.decodeField upperFinite u (Torus.pair y b))
+    (λ y x → Codec.decodeField verticalFinite v (Torus.pair y x))
+
+  decodeUpperAt : (f : Fibre) (y : Torus.CyclicIndex k) (b : Torus.PositiveBond (suc n)) →
+    remaining (decodeFibre (encodeUpper f) (encodeVertical f)) y b ≡ remaining f y b
+  decodeUpperAt f y b = Codec.decodeEncodeAt upperFinite
+    (λ { (Torus.pair z c) → remaining f z c }) (Torus.pair y b)
+
+  decodeVerticalAt : (f : Fibre) (y : Layer) (x : Site) →
+    allVertical (decodeFibre (encodeUpper f) (encodeVertical f)) y x ≡ allVertical f y x
+  decodeVerticalAt f y x = Codec.decodeEncodeAt verticalFinite
+    (λ { (Torus.pair z s) → allVertical f z s }) (Torus.pair y x)
+
+  upperRound : (u : UpperVec) (v : VerticalVec) → encodeUpper (decodeFibre u v) ≡ u
+  upperRound u v =
+    trans (Codec.encodeFieldPointwise upperFinite _ _
+      (λ { (Torus.pair y b) → refl }))
+      (Codec.encodeDecodeExactly upperFinite upperDistinct u)
+
+  verticalVectorRound : (u : UpperVec) (v : VerticalVec) →
+    encodeVertical (decodeFibre u v) ≡ v
+  verticalVectorRound u v =
+    trans (Codec.encodeFieldPointwise verticalFinite _ _
+      (λ { (Torus.pair y x) → refl }))
+      (Codec.encodeDecodeExactly verticalFinite verticalDistinct v)
+
+  -- Only the original one-link Haar is supplied. Every other integral
+  -- here is the original recursively constructed finite product.
+  fibreHaar : Haar.OneLinkProductHaar Link → (Fibre → ℝ) → ℝ
+  fibreHaar source term = Haar.productIntegral source
+    (λ u → Haar.productIntegral source (λ v → term (decodeFibre u v)))
+
+  baseHaar : Haar.OneLinkProductHaar Link → (Horizontal → ℝ) → ℝ
+  baseHaar source term =
+    Haar.productIntegral source (λ v → term (Codec.decodeOriginalBonds (suc n) v))
+
+  actualEffectiveDensity : Haar.OneLinkProductHaar Link → ℝ → ℝ → Horizontal → ℝ
+  actualEffectiveDensity source = effectiveDensity (fibreHaar source)
+
+  actualEffectivePartition : Haar.OneLinkProductHaar Link → ℝ → ℝ → ℝ
+  actualEffectivePartition source = effectivePartition (baseHaar source) (fibreHaar source)
+
+  -- A flat product split theorem in the same native Haar order.
+  -- No second Haar law and no exchange of noncommuting matrix factors.
+  unpack : (m : Nat) {j : Nat} → Vec.Vec Link (m + j) →
+    Vec.Vec Link m × Vec.Vec Link j
+  unpack zero xs = Vec.[] , xs
+  unpack (suc m) (x Vec.∷ xs) with unpack m xs
+  ... | a , b = (x Vec.∷ a) , b
+
+  flatTerm : (m : Nat) {j : Nat} →
+    (Vec.Vec Link m → Vec.Vec Link j → ℝ) → Vec.Vec Link (m + j) → ℝ
+  flatTerm m f xs with unpack m xs
+  ... | a , b = f a b
+
+  productCong : (l : Nat) (source : Haar.OneLinkProductHaar Link)
+    (u v : Vec.Vec Link l → ℝ) → (∀ xs → u xs ≡ v xs) →
+    Haar.productIntegral source u ≡ Haar.productIntegral source v
+  productCong zero source u v eq = eq Vec.[]
+  productCong (suc l) source u v eq =
+    Haar.integrateCongruent source _ _
+      (λ x → productCong l source (λ xs → u (x Vec.∷ xs))
+        (λ xs → v (x Vec.∷ xs)) (λ xs → eq (x Vec.∷ xs)))
+
+  flatHeadAt : (m j : Nat) (f : Vec.Vec Link (suc m) → Vec.Vec Link j → ℝ)
+    (x : Link) (xs : Vec.Vec Link (m + j)) →
+    flatTerm (suc m) f (x Vec.∷ xs) ≡ flatTerm m (λ a b → f (x Vec.∷ a) b) xs
+  flatHeadAt m j f x xs with unpack m xs
+  ... | a , b = refl
+
+  flatNested : (m j : Nat) (source : Haar.OneLinkProductHaar Link)
+    (f : Vec.Vec Link m → Vec.Vec Link j → ℝ) →
+    Haar.productIntegral source (flatTerm m f) ≡
+    Haar.productIntegral source (λ a → Haar.productIntegral source (f a))
+  flatNested zero j source f = productCong j source _ _ (λ xs → refl)
+  flatNested (suc m) j source f =
+    Haar.integrateCongruent source _ _
+      (λ x → trans
+        (productCong (m + j) source _ _ (flatHeadAt m j f x))
+        (flatNested m j source (λ a b → f (x Vec.∷ a) b)))
+
+  -- Literal full flat field ordering: base horizontal, upper horizontal,
+  -- then all vertical bonds including wraparound. The exact partition
+  -- is equal to the nested induced effective partition.
+  baseCount upperCount verticalCount : Nat
+  baseCount = Codec.originalPositiveBondCount (suc n)
+  upperCount = Codec.listLength (Torus.elements upperFinite)
+  verticalCount = Codec.listLength (Torus.elements verticalFinite)
+
+  flatDensity : ℝ → ℝ → Vec.Vec Link (baseCount + (upperCount + verticalCount)) → ℝ
+  flatDensity beta eta = flatTerm baseCount
+    (λ b → flatTerm upperCount (λ u v →
+      gibbs beta eta (assemble (Codec.decodeOriginalBonds (suc n) b) (decodeFibre u v))))
+
+  actualFlatPartition : Haar.OneLinkProductHaar Link → ℝ → ℝ → ℝ
+  actualFlatPartition source beta eta = Haar.productIntegral source (flatDensity beta eta)
+
+  flatEqualsEffective : (source : Haar.OneLinkProductHaar Link) (beta eta : ℝ) →
+    actualFlatPartition source beta eta ≡ actualEffectivePartition source beta eta
+  flatEqualsEffective source beta eta =
+    trans (flatNested baseCount (upperCount + verticalCount) source _)
+      (productCong baseCount source _ _ (λ b → flatNested upperCount verticalCount source _))
