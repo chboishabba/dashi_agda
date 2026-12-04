@@ -8,7 +8,7 @@ from fractions import Fraction as Q
 from math import gcd, ceil, floor
 from time import perf_counter
 import tracemalloc
-from check_whole_normalization import Carrier, Refusal, grid, precision_plan, pi_terms
+from check_whole_normalization import Carrier, Refusal, grid, precision_plan, pi_terms, pi_split_size_bound
 from check_shor_native_general_cyclotomic import build, scale
 
 class Meter:
@@ -114,6 +114,57 @@ def radix(C,m,table,sign=1):
     trace=compile_radix(C.n,sign,m)
     return replay_radix(C,m,table,trace)
 
+def compile_wire_qft(n,sign=1):
+    # Exact parameterized H / controlled-phase / wire-swap library.
+    # LSB wire 0; positive Fourier convention. This is a register
+    # circuit schedule, not a fixed finite-alphabet hardware cost.
+    if n<2 or n&(n-1) or sign not in (-1,1):
+        raise Refusal("wire QFT scope")
+    e=n.bit_length()-1
+    trace=[]
+    for t in range(e-1,-1,-1):
+        trace.append(("H",t,0,0))
+        for c in range(t-1,-1,-1):
+            trace.append(("CP",t,c,sign*4*n//(1<<(t-c+1))))
+    for i in range(e//2):
+        trace.append(("SWAP",i,e-1-i,0))
+    counts=Counter(g[0] for g in trace)
+    assert counts["H"]==e and counts["CP"]==e*(e-1)//2 and counts["SWAP"]==e//2
+    return tuple(trace)
+
+def replay_wire_qft(C,m,table,trace,reverse=False):
+    # Explicit amplitude simulation of wire gates, separately charged
+    # from logical wire instructions. Target fibres are spectators.
+    rows=[list(row) for row in table]
+    a=scale(add(C,m,root(C,m,C.M//8),root(C,m,-C.M//8)),Q(1,2))
+    if C.star(a)!=a or C.times(a,a)!=[Q(1,2)]:raise Refusal("wire H normalization")
+    for op,t,c,exp in reversed(trace) if reverse else trace:
+        m.pay("wire_"+op)
+        if op=="H":
+            for i in range(C.n):
+                if i&(1<<t):continue
+                j=i|(1<<t)
+                left=[];right=[]
+                for v,u in zip(rows[i],rows[j]):
+                    left.append(mul(C,m,a,add(C,m,v,u)))
+                    m.pay("coefficient_negate")
+                    right.append(mul(C,m,a,add(C,m,v,m.inspect(scale(u,-1)))))
+                rows[i],rows[j]=left,right
+        elif op=="CP":
+            phase=root(C,m,-exp if reverse else exp)
+            mask=(1<<t)|(1<<c)
+            for i in range(C.n):
+                if i&mask==mask:
+                    rows[i]=[mul(C,m,phase,v) for v in rows[i]]
+        elif op=="SWAP":
+            for i in range(C.n):
+                if not i&(1<<t) and i&(1<<c):
+                    j=i^((1<<t)|(1<<c))
+                    m.pay("wire_simulated_row_swap")
+                    rows[i],rows[j]=rows[j],rows[i]
+        else:raise Refusal("wire instruction")
+    return rows
+
 def oracle(C,m,table,base,modulus):
     result=[]
     for x,row in enumerate(table):
@@ -198,6 +249,7 @@ def charged_real_ball(C,m,a,k):
         n=pi_terms(k)
         m.pay("pi_series_terms",2*n)
         m.pay("pi_binary_split_merges",2*max(0,n-1))
+        m.max_pi_split_bits_bound=max(getattr(m,"max_pi_split_bits_bound",0),pi_split_size_bound(k))
         m.pay("cosine_series_terms",C.M*(order//2))
         m.pay("root_enclosure_rows",C.M)
     m.pay("enclosure_coefficients",len(a))
@@ -302,7 +354,7 @@ def execute(n,base,modulus,transform,table,cap=10**7,bits=6,tape=None):
             assert (c,recovered is not None)==recovery[sample[1]]
         # Scope: same table and complete finite-ticket law, not recovery
         # of private factors or an end-to-end hardware complexity claim.
-        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), {"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()}},m.max_bits,perf_counter()-start,None)
+        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), {"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()},"pi_split_integer_bits_bound":getattr(m,"max_pi_split_bits_bound",0)},m.max_bits,perf_counter()-start,None)
     except Refusal as e:
         return ("REFUSED",None,{"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()}},m.max_bits,perf_counter()-start,(stage,str(e)))
 
@@ -347,6 +399,17 @@ def main():
         assert direct(C,Meter(10**7),a[1][2],-1)==a[1][1]
         trace=compile_radix(n,1,Meter(10**7))
         assert replay_radix(C,Meter(10**7),a[1][2],trace,reverse=True)==a[1][1]
+        # Independent wire-QFT model on the same original public
+        # prefix tables, with inverse and every basis vector control.
+        wire=compile_wire_qft(n)
+        wm=Meter(10**7)
+        assert replay_wire_qft(C,wm,a[1][1],wire)==a[1][2]
+        assert replay_wire_qft(C,Meter(10**7),a[1][2],wire,reverse=True)==a[1][1]
+        for x in range(n):
+            basis=[[C.one if k==x else []] for k in range(n)]
+            assert replay_wire_qft(C,Meter(10**7),basis,wire)==direct(C,Meter(10**7),basis)
+        print("public wire QFT control",n,"gate counts",dict(Counter(g[0] for g in wire)),
+              "simulated costs",dict(wm.count),flush=True)
     # Explicit known public controls; no trusted order supplied to
     # either execution. Zero outcome is not a successful period.
     m=Meter(10**7)
