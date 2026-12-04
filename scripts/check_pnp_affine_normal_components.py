@@ -178,7 +178,37 @@ def articulation(n,F,B):
     return None if best is None else best[1]
 
 
-def solve(n,rows,F,B,preflight=True,separator=True):
+def pair_separator(n,F,B,limit=8):
+    """Bounded candidate pair acquisition; exact balanced cut check."""
+    if n<4:return None
+    N=n+len(F);B.pay('pair_graph',1+N)
+    G=[[] for _ in range(N)];neighbors=[0]*n
+    for i,A in enumerate(F,n):
+        mask=0
+        for a,b in A:mask|=a;B.pay('pair_row')
+        for j in bits(mask):
+            B.pay('pair_edge');G[j].append(i);G[i].append(j);neighbors[j]|=mask
+    B.pay('pair_order',n*max(1,n.bit_length()))
+    order=sorted(range(n),key=lambda j:(-neighbors[j].bit_count(),j))[:limit]
+    bound=1+2*N+sum(map(len,G))
+    for u,v in combinations(order,2):
+        if bound>B.left//2:return None
+        B.pay('pair_probe');seen={u,v};worst=0
+        for j in range(n):
+            B.pay('pair_start')
+            if j in seen:continue
+            seen.add(j);todo=[j];size=0
+            while todo:
+                w=todo.pop();B.pay('pair_visit');size+=int(w<n)
+                for t in G[w]:
+                    B.pay('pair_arc')
+                    if t not in seen:seen.add(t);todo.append(t)
+            worst=max(worst,size)
+        if 3*worst<=2*(n-2):return u,v
+    return None
+
+
+def solve(n,rows,F,B,preflight=True,separator=True,pair=True):
     """Exact answer internally if cap suffices, otherwise raises Exhausted. Cache only completed results."""
     B.pay('input',n+len(rows)+sum(len(G)+1 for G in F)+1)
     memo={}
@@ -219,6 +249,18 @@ def solve(n,rows,F,B,preflight=True,separator=True):
                             x=lift(u,V,y);assert satisfies(x,(),F)
                             return x
                     return None
+                if pair:
+                    J=pair_separator(len(I),H,B)
+                    if J is not None:
+                        for t in range(4):
+                            B.pay('pair_branch')
+                            rows=tuple((basis[I[j]],(t>>i)&1) for i,j in enumerate(J))
+                            u,V,G=restrict(n,rows,F,B)
+                            y=go(len(V),G)
+                            if y is not None:
+                                x=lift(u,V,y);assert satisfies(x,(),F)
+                                return x
+                        return None
         F=simplify(F,B);key=(n,F)
         if key in memo:B.pay('cache_hit');return memo[key]
         if () in F:x=None
