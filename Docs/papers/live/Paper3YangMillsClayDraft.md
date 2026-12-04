@@ -1,10 +1,323 @@
-# Paper 3 Draft: Yang–Mills Mass-Gap Reduction on the Literal Wilson Family
+# Paper 3: Four-dimensional quantum Yang–Mills existence, mass gap and local fields from the literal Wilson family
 
-Author: Johl Brown
-Date: `2026-09-17`
-Version: `draft 3 — source-native 20 November 2026 reconciliation`
-Status: live analytic manuscript draft; Clay-facing candidate preprint; non-promoting
+Author: Johl Brown  
+Originally initiated: 2026-09-17  
+Version: draft 4 — 2026-12-04, terminal A/B/C reconciliation  
+Status: conditional constructive manuscript and source-written partial results; not a solution of the Clay problem.  
+Source snapshot: #1557 at 9081b308ae65fab067299d364cd38adac7fdb94a; master at 57e509d29202b85cbea10964911bd100fa818d81.
 
+## Abstract
+
+We study the construction of a nontrivial four-dimensional quantum Yang–Mills theory for every compact simple gauge group from a single normalized Wilson lattice family. Three terminal objectives govern the work: (A) existence of the renormalized continuum Schwinger theory and its Osterwalder–Schrader reconstruction; (B) a positive finite physical mass threshold on its reconstructed vacuum-orthogonal Hilbert space; and (C) identification of the local quantum curvature algebra, short-distance asymptotic freedom, operator products and stress tensor, with nontriviality on that same system. We distinguish actual finite-source results, analytic implications under stated hypotheses, and open continuum estimates.
+
+The current mathematical construction includes literal Wilson/Haar transport, the positive gauge-projected Wilson transfer kernel, an all-group microscopic exponential moment estimate on the specified reflection-compatible cutoff schedule, marked curvature and metric insertions, and quantitative bounds on shrinking coincidence regions of ordered Schwinger tests. A direct physical-time spectral argument transfers a uniform fixed-physical-duration contraction, or suitable dense-core connected decay, to the same OS Hamiltonian. A conditional coarse/residual comparison requires only a retained compression gap and residual conditional forgetting at one physical scale; it does not assume exact coarse Markov dynamics or a separate microscopic worst-case contraction. The free separated curvature comparator supplies an explicit positive lower budget for the required interacting short-distance matching. The regular RG construction supplies further source-specific Gaussian, whitening, Laurent and generated quantum identities, including exact finite-depth axial one-loop marginal transport, but not the required uniform interacting source estimates.
+
+The missing steps are a physically calibrated common history with uniform renormalized joint-test bounds and convergence, actual uniform physical decay, and actual local quantum matching including mixing and contact identities. All three terminal objectives remain open. The paper is a conditional reduction plus partial mathematical source results, not a claim of unconditional continuum existence, a physical mass-gap value, or completed kernel verification.
+
+## 1. Problem and conventions
+
+We follow Jaffe and Witten, [Quantum Yang–Mills Theory](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf), §§3–5, especially printed pp. 6–7. Their problem concerns pure quantum gauge theory on \(\mathbb R^4\), every compact simple gauge group, an accepted axiomatic QFT, local gauge-invariant curvature and covariant-derivative operators with the predicted short-distance structure, and a strictly positive finite mass threshold. Isolated one-particle states, confinement, other matter theories and arbitrary four-manifolds are not additional completion targets.
+
+Fix a compact connected simple \(G\) with its actual global form (including central quotients), Lie algebra \(\mathfrak g\), and a faithful finite-dimensional unitary representation \(\rho\) of dimension \(d_\rho\). Use the invariant positive metric
+\[
+(X,Y)=-d_\rho^{-1}\operatorname{Re}\operatorname{tr}(d\rho(X)d\rho(Y)).
+\]
+An orthonormal Lie basis defines the structure constants and the adjoint Casimir \(C_A\) in this metric. Other customary trace normalizations rescale the coupling and \(C_A\) together. No numerical SU(2) or SU(3) Casimir is silently substituted in a different metric. Constants in the estimates may depend on \(G,\rho\); they may not deteriorate with cutoff or volume. A Lie algebra classification alone is not construction of all global group carriers.
+
+### 1.1 Classical Yang–Mills equations
+
+Use an unrescaled connection \(A=A_\mu dx^\mu\) in Euclidean signature. With \(D_A=d+[A,\cdot]\),
+\[
+F=dA+A\wedge A,\qquad
+F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu+[A_\mu,A_\nu].
+\]
+Under \(h:\mathbb R^4\to G\), \(A^h=hAh^{-1}-(dh)h^{-1}\), \(F^h=hFh^{-1}\). The Bianchi identity is \(D_AF=0\). The pure Euclidean action in these component conventions is
+\[
+S_E(A)=\frac{1}{4g^2}\int_{\mathbb R^4}\sum_{\mu,\nu=0}^3(F_{\mu\nu},F_{\mu\nu})\,d^4x.
+\]
+Its classical Euler–Lagrange equation is \(D_A^*F=0\), equivalently \(D_\mu F_{\mu\nu}=0\) in flat coordinates (up to the conventional sign of the adjoint). These are the nonlinear classical equations, not an assertion of the operator equation without contact terms in the quantum theory.
+
+The corresponding formal canonical Lorentzian Hamiltonian, with \(B_i=\tfrac12\epsilon_{ijk}F_{jk}\), electric field \(E_i=F_{0i}\) and momentum \(\Pi_i=E_i/g^2\), has classical energy
+\[
+H_{\rm cl}=\int_{\mathbb R^3}
+\left[\frac{g^2}{2}\sum_i(\Pi_i,\Pi_i)+\frac{1}{2g^2}\sum_i(B_i,B_i)\right]d^3x,\qquad
+\sum_iD_i\Pi_i=0.
+\]
+The Gauss constraint selects gauge-invariant physical observables/states. This is a formulation of the classical theory, not a rigorous definition of the continuum quantum Hamiltonian by an ill-defined product of fields. The latter is constructed from physical Euclidean translations in §4 below, with vacuum energy subtracted. In particular no bare mass term for the connection is inserted to obtain the gap.
+
+### 1.2 Literal lattice quantization
+
+On a finite periodic four-dimensional lattice with physical spacing \(a\) and side lengths \(aL_\mu\), let \(U_{x,\mu}\in G\) be positive oriented links, with opposite orientation represented by the inverse, and
+\[
+U_{x,\mu\nu}=U_{x,\mu}U_{x+a\hat\mu,\nu}
+             U_{x+a\hat\nu,\mu}^{-1}U_{x,\nu}^{-1},\qquad
+s(u)=1-\frac{\operatorname{Re}\operatorname{tr}\rho(u)}{d_\rho}.
+\]
+The original Wilson measure is
+\[
+ S_{a,L,\beta}(U)=\beta\sum_{x,\mu<\nu}s(U_{x,\mu\nu}),\quad
+ Z_{a,L,\beta}=\int e^{-S_{a,L,\beta}}\,dH^{\otimes E},\quad
+ d\mu_{a,L,\beta}=Z_{a,L,\beta}^{-1}e^{-S_{a,L,\beta}}\,dH^{\otimes E}.
+\]
+Here \(dH\) is normalized continuous Haar on the actual group and \(E\) is the finite positive-link set. For lattice gauge transformations \(U_{xy}\mapsto h_xU_{xy}h_y^{-1}\), the plaquette changes by conjugation and the measure is invariant. For smooth connection holonomies, \(s(U_{x,\mu\nu})=\frac12 a^4(F_{\mu\nu},F_{\mu\nu})+o(a^4)\) locally; the Riemann-sum action matches the convention above with \(\beta=1/g_0^2\). This smooth classical limit is not quantum convergence. The bare parameter \(\beta\) is distinct from the running-coupling beta function.
+
+The physical trajectory to construct is \(a\downarrow0\), all physical side lengths \(aL_\mu\to\infty\), with a tuned \(\beta(a)\) and fixed nonzero physical reference scale. The bare-to-renormalized coupling relation and local field mixing must be derived on this same trajectory. A weak-coupling limit taken at fixed lattice size, a finite subgroup in place of continuous Haar, and unrelated sequences for the local fields and transfer are not sufficient.
+
+## 2. The full mass-gap equation and its equivalent physical descriptions
+
+On the sought reconstructed physical Hilbert space \(\mathcal H_G\), let \(H_G=H_G^*\ge0\) be the generator of Euclidean time translation, \(\|\Omega_G\|=1\), \(H_G\Omega_G=0\). Write \(\mathcal H_{G,0}=\Omega_G^\perp\), and require the vacuum to exhaust the zero-energy sector. The mass threshold is
+\[
+\boxed{
+0<m_G=\inf\sigma(H_G|_{\mathcal H_{G,0}})
+=\inf_{\substack{\psi\in\mathcal H_{G,0}\cap D(H_G^{1/2})\\\psi\ne0}}
+\frac{\|H_G^{1/2}\psi\|^2}{\|\psi\|^2}<\infty.
+}\tag{MG}
+\]
+Equivalently \(\sigma(H_G)\subseteq\{0\}\cup[m_G,\infty)\) with a simple vacuum. This stronger vacuum-complement formulation implements the spectral gap together with the usual unique-vacuum/clustering requirement. The infimum need not be an isolated eigenvalue. The nonzero complement and finite threshold must be demonstrated rather than inferred from an empty spectrum. In units \(\hbar=c=1\) this is a physical energy or mass, not a bare dimensionless lattice parameter.
+
+For \(T_G(t)=e^{-tH_G}\), the spectral theorem gives, exactly for every \(t>0\),
+\[
+q_G(t)=\|T_G(t)|_{\mathcal H_{G,0}}\|=e^{-tm_G},
+\qquad
+m_G=-t^{-1}\log q_G(t).
+\tag{MG-T}
+\]
+For a centered vector \(\psi\) formed from a local positive-time observable,
+\[
+C_\psi(t)=\langle\psi,e^{-tH_G}\psi\rangle
+=\int_{[0,\infty)}e^{-tE}\,d\nu_\psi(E),
+\quad
+m_\psi=-\lim_{t\to\infty}t^{-1}\log C_\psi(t)
+=\inf\operatorname{supp}\nu_\psi
+\]
+when \(\psi\ne0\). Indeed the spectral measure has no mass below its support infimum, and every interval immediately above that infimum with positive measure gives the matching lower exponential bound. The full mass is the infimum of these spectral thresholds over a dense centered linear test core, not the effective mass of an arbitrarily chosen plaquette. An upper bound \(C_\psi(t)\le c_\psi e^{-mt}\) for every core vector, with common \(m>0\) and finite per-vector prefactor, excludes \([0,m)\) on the entire complement by spectral positivity and density. It is enough to prove this direct continuum route; a uniform lattice operator norm is one sufficient alternative, not a necessary axiom for every construction.
+
+The finite counterpart on the literal physical transfer \(T_a\) normalized by its largest eigenvalue is
+\[
+H_a=-a^{-1}\log T_a,\quad
+\Delta_a=\inf\sigma(H_a|_{\Omega_a^\perp}),\quad
+1-\|T_a|_{\Omega_a^\perp}\|=1-e^{-a\Delta_a}.
+\tag{MG-a}
+\]
+The logarithm is on the injective physical sector at positive coupling; null/nonphysical sectors are not assigned finite energies. The historical finite form \(a^{-1}(I-T_a)\) is a different operator, with gap \(a^{-1}(1-e^{-a\Delta_a})\), not identically \(H_a\). On the small-step window \(0\le a\Delta_a\le1\), the transfer defect is at least \(a\Delta_a/2\); the older Sprint128 comparison with \(a m_{\rm eff}(a)/4\) additionally requires the actual spectral lower bound \(\Delta_a\ge m_{\rm eff}(a)/2\). Recorded receipt flags or a single correlator effective mass cannot establish that premise.
+
+For the selected fixed physical slab \(b_a a\to\tau>0\), it is sufficient to show
+\[
+\|T_a^{b_a}|_{\Omega_a^\perp}\|\le q<1
+\quad\Longrightarrow\quad
+\Delta_a\ge-\frac{\log q}{b_a a}.
+\tag{MG-slab}
+\]
+The selected reflection/time Gram forms then carry the bound to the same continuum operator, not to a separate phenomenological or stochastic generator.
+
+## 3. Terminal A — continuum existence and OS
+
+### 3.1 Joint renormalized observables, not a formal path integral
+
+The target is a common collection of multilinear Schwinger distributions for the local gauge-invariant curvature polynomials and their covariant derivatives. With renormalized marks \(O_{\alpha,a}\) (including the actual operator mixing and identity/contact subtractions), the finite ordered joint functional is
+\[
+ S_{a,n}(f)=a^{4n}\sum_{x_1,\ldots,x_n}
+ f(x_1,\ldots,x_n)
+ \mathbb E_{\mu_{a,L,\beta(a)}}\prod_{j=1}^n O_{\alpha_j,a}(x_j).
+\]
+The desired selected limit is \(S_n(f)=\lim_{a\to0}S_{a,n}(f)\) with the chosen volume growth and identical renormalization for all joint tests, not a separate limit for each unrelated field. For ordered noncoincident tests use the OS II space of Schwartz functions flat on coincidence diagonals. A sufficient source route is joint seminorm bounds of order linear in \(n\), with factorial growth \(A^n(n!)^B\) appropriate to the OS II reconstruction theorem, and convergence on countable dense joint test families; uniform bounds extend the selected limits. Contact extensions and their Ward/OPE consistency are a C obligation on the same theory. One may instead establish sufficient compactness with the required distributional bounds; full-sequence uniqueness and total-variation convergence of microscopic probability measures are not required for this selected existence construction.
+
+The actual normalized difference between a fine pushed-forward density \(K\) and coarse density \(W\), with masses \(Z_f,Z_b>0\) on the same carrier, is
+\[
+ \mathbb E_K F-\mathbb E_W F
+ =\frac{\int F(Z_bK-Z_fW)}{Z_b Z_f}.
+\]
+The signed numerator annihilates constants, and the marked variant transports joint fine/coarse insertions rather than multiplying projected means. The selected refinement proof needs summable bounds on these actual normalized marked defects, or the alternative compactness route. The existing F19 product-Haar reindexings retain spectators and the common denominator. Neither a bare restart at each scale nor a generic limit for every scalar sequence is permitted.
+
+### 3.2 Source estimates already established in ordinary mathematics
+
+For each actual fixed group, reflection-compatible even periodic \(L^4\) with \(L\ge4\), \(\beta\ge2\) and bounded \(\log\beta/L\), the tree-gauge lower partition bound and temporal-plaquette peeling upper bound give a uniform volume-normalized ratio of \(Z(\beta/2)/Z(\beta)\). Sparse chessboard dissemination over 24 classes yields, for distinct plaquettes in any finite set \(A\),
+\[
+ \mathbb E\exp\!\left(\theta\beta\sum_{p\in A}s(U_p)\right)
+ \le\exp(J_G|A|/24),\qquad \theta=1/192 .
+\]
+Here \(J_G\) is the schedule-dependent finite constant in the original proof. This controls microscopic marks on the full periodic law, including exceptional configurations; it does not establish the required physical coupling trajectory or arbitrary fixed-boundary slab estimates. The proof also yields uniform two-sided coupling-normalized elementary variance, integrated-link force moments and a suppressed connecting exceptional-event contribution, not physical clustering of the entire law.
+
+Use the Lie projection of the oriented anti-Hermitian plaquette part multiplied by \(\sqrt\beta\), and its signed clover average. Covariant lattice differences use literal parallel transport. A fixed invariant polynomial of \(r\) such curvature factors with \(d\) total covariant differences has engineering dimension \(D_\alpha=2r+d\). The unscaled microscopic polynomial \(M_\alpha\) obeys \(\|M_\alpha\|_p\le C_\alpha p^{r/2}\) for \(p\ge1\) by the exponential moment, isometric transport and Hölder. A fixed finite list of these marks gives uniform mixed moments \(A^n(n!)^B\), including repeated positions. Renormalized physical marks additionally carry engineering factors and actual mixing; the latter is not supplied by this estimate.
+
+For total engineering dimension \(D=\sum D_{\alpha_i}\), take the union of all pairwise collision windows of radius \(\ell=\sqrt a\) in fixed physical units. On flat-diagonal tests a Taylor remainder of order \(k=2D\) (at least one) supplies \(\ell^k\), while the weighted lattice pair count supplies \((\ell+a)^4\). Thus the inner part is bounded by
+\[
+ |S_{a,n}^{\rm inner}(f)|\le A^n(n!)^{B'}a^2\|f\|_{k,s}
+\]
+in the bare engineering normalization, with joint Schwartz weights and \(k=O(n)\) for a fixed finite mark list. Fixed logarithmic mixing powers, if actually justified, cost factorial growth and reduce the displayed power at most to \(O(a)\). This argument includes all overlapping collisions without independence. The complement, particularly separations between \(\sqrt a\) and a fixed physical radius, still requires actual uniform mesoscopic estimates. The microscopic moment proof alone cannot supply them.
+
+A necessary correction to an earlier sufficient route is that a classical positive random-distribution law with all ordinary moments for every composite field need not exist. Already the centered free dimension-four squared-curvature observable has coincident classical variance of order at least \(a^{-4}\) under the relevant lattice normalization. Ordered Schwinger distributions and local contact extensions, not unproved classical composite tightness, are the target.
+
+### 3.3 Reflection, Euclidean symmetry and reconstruction
+
+The actual finite Wilson reflection proof is based on the same site/link reflections, Haar product and positive-time algebra as the source. On a finite linear combination \(F\) of admitted positive-time test polynomials, reflection positivity is \(\langle F,F\rangle_{\rm OS}=S((\Theta F)F)\ge0\), with complex conjugation/adjoints and all cross terms. Selected convergence of the complete reflected Gram entries preserves this inequality. One takes the null quotient and Hilbert completion; physical time translations descend to a strongly continuous self-adjoint contraction semigroup, giving its unique nonnegative generator \(H_G\). Time/reflection/support maps and regularity must be proved for the actual selected theory. This pre-gap reconstruction must not assume the very OS clustering/gap to be proved.
+
+The lattice hypercubic group has 384 elements and is not dense in \(O(4)\). Rotation restoration uses exact reindexing to an oriented mesh plus an actual vanishing orientation discrepancy for the joint renormalized tests; finite hypercubic covariance alone cannot supply continuum Euclidean covariance. The source must also establish the OS regularity and linear-growth conditions, permutation and field-index covariance, and the relevant locality/analytic-continuation reconstruction. After B, vacuum clustering on this same system supplies the remaining cluster requirement (or it can be established independently without assuming the gap).
+
+**A remains open:** calibrated physical trajectory, uniform renormalized bounds on the complement of the inner windows, selected infinite-volume convergence, full Euclidean covariance and actual reconstruction. The finite identities and selected-limit compilers are available; their physical input is not yet inhabited.
+
+## 4. Terminal B — same-system physical decay
+
+### 4.1 Exact physical Wilson transfer
+
+On the full finite spatial boundary \(X=G^{E_{\rm sp}}\) with product Haar \(dm\), write \(M(x)=\exp[-\beta S_{\rm sp}(x)/2]\), where \(S_{\rm sp}\) sums spatial plaquette deficits. Integrate the actual temporal links \(g_v\) at every spatial vertex:
+\[
+ K(x,y)=M(x)M(y)\int
+ \prod_v dH(g_v)\prod_{e:v\to w}
+ \exp[-\beta s(x_e g_w y_e^{-1}g_v^{-1})].
+\tag{K}
+\]
+The two spatial half-actions reproduce the original Wilson action when slabs are composed. Haar Fubini on the periodic temporal direction gives \(Z_N=\operatorname{Tr}K^N\) for \(N\ge2\), with actual multi-time mark insertions in that same product. The kernel equals \(M C P_g M\) for the product link convolution \(C\) with weight \(e^{-\beta s}\) and orthogonal gauge averaging \(P_g\). The positive tensor expansion of \(e^{\beta\operatorname{Re}\operatorname{tr}\rho(x)\rho(y)^*/d_\rho}\) proves positivity; faithfulness and Stone–Weierstrass give injectivity on the gauge-invariant sector when \(\beta>0\). The kernel is continuous, symmetric and strictly pointwise positive. Compact positive-kernel Perron theory gives a simple largest eigenvalue \(\lambda_0>0\) and positive normalized ground state \(h\). The Markov conjugate is
+\[
+ T_a=K/\lambda_0,\quad
+ \pi(dx)=h(x)^2dm(x),\qquad
+ P(x,dy)=\frac{K(x,y)h(y)}{\lambda_0h(x)}\,dm(y).
+\]
+The stationary two-boundary law at a slab of \(b\) steps is \(\pi(dx)P^b(x,dy)\); \(P^b\) is unitarily equivalent to \(T_a^b\). The physical transfer and temporal trace removal arguments are in the source proofs below. They are not a uniform cutoff gap. A fixed finite-volume Perron eigenvalue separation need not survive \(a\downarrow0\) or increasing spatial volume.
+
+### 4.2 Coarse/residual comparison at one physical scale
+
+On this exact stationary pair \((X,Y)\), work with centered physical boundary functions, and abbreviate the \(b\)-step ground-state conjugated transfer by \(T=P^b\). Let \(P_c=\mathbb E[\cdot\mid C(X)]\) for an actual gauge-invariant coarse boundary readout at a fixed physical scale. Write \(p=P_cf,\ r=f-p\), and
+\[
+\mathcal D(f)=\langle f,(I-T)f\rangle=\tfrac12\mathbb E|f(X)-f(Y)|^2.
+\]
+Two sufficient source inequalities are
+\[
+ \mathcal D(p)\ge\delta\|p\|^2,\qquad
+ \|\mathbb E[r(X)\mid C(X),Y]\|^2\le(1-\kappa)\|r\|^2
+\]
+for every centered retained vector and every residual vector respectively, with common cutoff- and volume-independent \(\delta,\kappa>0\). Conditional variance gives \(2\mathcal D(f)\ge\kappa\|r\|^2\) since \(f(Y)\) is measurable given \((C(X),Y)\); the triangle inequality of \((I-T)^{1/2}\) and \(0\le T\le I\) give \(\delta\|p\|^2\le2(\mathcal D(f)+\|r\|^2)\). Orthogonality and elimination of the residual energy then prove
+\[
+ \boxed{\mathcal D(f)\ge\gamma\|f\|^2,\qquad
+ \gamma=\frac{\kappa\delta}{2\kappa+2\delta+4},\qquad
+ m_G\ge-\tau^{-1}\log(1-\gamma).}
+\]
+The last implication additionally requires the selected continuum Gram passage of (MG-slab). No exact coarse Markov lumpability or commuting projection is assumed. This replaces a possible repeated ultraviolet loss or separately small off-diagonal hypothesis by a comparison on one physical slab. The two actual uniform source bounds remain to be proved. Posterior minorization of the actual fibre law is one stronger sufficient condition for residual forgetting; it is not required if a direct averaged quadratic form estimate suffices.
+
+### 4.3 Other sufficient routes and same-H closure
+
+The alternative weighted Perron comparison uses actual within-boundary and cross-boundary influence majorants \(A,D\) of \(-\log K_b\). If a positive vector \(w\) and common \(0<q<1\) satisfy \((A+2D)w\le qw\), the half-cylinder comparison gives a centered physical transfer norm at most \(q\). No volume-independent ratio of weights is needed for the finite spectral argument. Boundary-score differentiation of the literal slab uses
+\[
+ \partial_s\partial_t(-\log K_b)
+ =\mathbb E[\partial_s\partial_t S_b]
+  -\operatorname{Cov}(\partial_sS_b,\partial_tS_b).
+\]
+The direct mixed term vanishes for opposite boundaries at \(b\ge2\); within-boundary direct interactions remain. Uniform bounds on these actual quantities are open. They cannot be inferred from periodic microscopic moments or a regular-only Hessian.
+
+Alternatively one can use the full selected dense local connected-correlation route in §2, without proving a uniform full-slice density defect, Mosco recovery or a separate finite-Hamiltonian limit. On the selected continuum OS Hilbert space the physical-time quadratic form inequality \(\langle\psi,e^{-\tau H_G}\psi\rangle\le q\|\psi\|^2\) on a dense centered span extends by continuity. A nonzero spectral projection onto \([0,r]\), \(r<-\log q/\tau\), would contradict the spectral lower bound \(e^{-\tau r}>q\). This excludes all subgap spectrum including extra zero vectors, rather than just rationally indexed exact eigenmodes. The direct route uses this same reconstructed \(H_G\). Only one sufficient physical decay route is needed.
+
+**B remains open:** actual uniform fixed-physical-duration decay (or direct dense-core physical decay) on the complete original selected law, and its selected same-H application. The finite transfer, comparison and spectral implications have been supplied, but not the uniform nonperturbative physical hypothesis.
+
+## 5. Terminal C — local quantum Yang–Mills, AF/OPE and nontriviality
+
+### 5.1 Local fields and stress
+
+The local algebra is generated by renormalized gauge-invariant invariant-tensor contractions of \(F\) and its covariant derivatives, not by a gauge-dependent potential mass. Operators of a fixed engineering dimension may mix with symmetry-allowed operators of that or lower dimension, including the identity. The quantum field correspondence is thus by renormalized operator spaces and their physical normalization, not a canonical one-to-one assignment of each bare polynomial.
+
+For the classical convention above the flat-space stress expression, with the conventional physical stress sign, is
+\[
+ T_{\mu\nu}^{\rm cl}=\frac1{g^2}\left[
+ \sum_\lambda(F_{\mu\lambda},F_{\nu\lambda})
+ -\frac14\delta_{\mu\nu}\sum_{\lambda,\sigma}(F_{\lambda\sigma},F_{\lambda\sigma})\right].
+\]
+The original rooted plaquette Gram, signed clover and all ten metric variations construct finite lattice sources for this tensor (account for the sign/factor convention of metric differentiation of \(S_E\)). Their classical trace is zero. Their quantum counterparts require actual metric-source renormalization, identity/improvement/contact mixing and translation Ward identities. In the selected theory, divergence insertions vanish away from contacts and reproduce the prescribed transformation of the other inserted operators at contacts. The expected pure-gauge trace anomaly is proportional to the running beta function times the renormalized action density (in the unrescaled field convention the conventional coefficient is \(\beta_{\rm RG}(g)/(2g^3)\) multiplying the summed \(F^2\), with the chosen stress convention). Neither the bare trace identity nor integrated-link Haar integration by parts is a proof of this quantum anomaly. The normalized marked generating functional differentiations must use the same original law, including insertion derivatives and connected action derivatives.
+
+### 5.2 Asymptotic freedom and the operator product
+
+Define a physically normalized running coupling \(g_R(\mu)\). In a consistent invariant-metric perturbative convention, pure YM predicts
+\[
+ \mu\,\frac{dg_R}{d\mu}=-b_0g_R^3+O(g_R^5),
+ \qquad b_0=\frac{11C_A}{48\pi^2}>0 .
+\]
+Consequently the leading asymptotically free inverse-coupling change for a dyadic flow toward the ultraviolet is \(2b_0\log 2\) (the opposite sign toward the infrared). This is the matching target, not a result established by the finite determinant samples. A physical reference condition and all normalization factors, constraint/measure contributions and higher-order error must be paid on the actual generated history. The dimensional scale suggested by the leading equation, \(\Lambda\sim\mu\exp[-1/(2b_0g_R(\mu)^2)]\) up to higher-order factors, is not itself a proof that the physical spectral mass \(m_G\) is positive or a determination of \(m_G/\Lambda\).
+
+For renormalized local fields one seeks the short-distance expansion
+\[
+ O_\alpha(x)O_\beta(y)\sim
+ \sum_\gamma C_{\alpha\beta}^{\ \ \gamma}(x-y;\mu,g_R)\,O_\gamma(y)
+\]
+in the appropriate distributional test topology with controlled remainder and the prescribed perturbative singularities. This requires partial-diagonal subcluster bounds, normalization/mixing, and compatible local contact prescriptions, not just computing a one-loop running coefficient. The classical Yang–Mills equations give the gauge-covariant starting identities; the quantum Ward/Schwinger–Dyson identities include contact terms.
+
+The existing microscopic moment theorem gives a useful partial contact estimate. For \(n\ge2\) dimension-four marks, the total diagonal has relative dimension \(4(n-1)\). Taylor subtraction through total degree four removes the canonical superficial degree of divergence at that diagonal; this does not assert the actual interacting scaling degree or all required partial-diagonal extensions. In the innermost window of radius \(\ell_n=a^{1-1/(8n+2)}\), the Taylor remainder and relative lattice count give
+\[
+ a^{-4n}\ell_n^{4n+1}=a^{1/2},
+\]
+up to fixed logarithmic factors if the actual mixing satisfies the stated bounds. The complement and partial-diagonal OPE coefficients and Ward-compatible contact choices remain open.
+
+### 5.3 Noncollapse and finite mass on the same system
+
+In the normalized free reference (linear connection covariance \(\delta_{\mu\nu}\delta_{ab}/(4\pi^2|x|^2)\)), the separated magnetic component has covariance
+\[
+ C_{12}(x)=\frac{|x|^2-2(x_1^2+x_2^2)}{\pi^2|x|^6}.
+\]
+For \(O=\sum_{a=1}^{\dim G}:F_{12}^aF_{12}^a:\), Wick contraction gives \(2\dim G\,C_{12}(x)^2\). Choose a smooth nonnegative unit-integral test \(f_t\) in the positive-time box centered at \((t/2,0,0,0)\) of coordinate radius \(t/16\). The support-wide elementary bound gives
+\[
+ S_{\rm free,c}(\theta f_t,f_t)\ge\frac{\dim G}{8\pi^4t^8}.
+\]
+For the actual renormalized mark, a positive normalization \(c(t)\) and an actual interacting matching error at most \(c(t)^2\dim G/(16\pi^4t^8)\) suffice to obtain the strictly positive reflected norm \(c(t)^2\dim G/(16\pi^4t^8)\). Disjoint reflected supports make this insensitive to contact distributions. This is a concrete sufficient lower budget for the required AF correspondence, not an interacting lower bound already proved.
+
+Given that nonzero centered vector \(\psi\), strong continuity gives \(C_\psi(s)>0\) for sufficiently small \(s>0\); B and the spectral theorem imply
+\[
+ 0<m_G\le s^{-1}\log(C_\psi(0)/C_\psi(s))<\infty .
+\]
+The stronger same-system Gaussian/Maxwell reductio uses the actual all-distance field-level free Ward implication: a massless curvature Wick autocorrelation decays polynomially, incompatible with B's common exponential decay. Arbitrary composite non-Gaussian moments or the free short-distance comparator alone do not prove an interacting continuum theory. The physical local identification and nonzero centered state must belong to the exact reconstructed theory.
+
+**C remains open:** actual renormalized operator mixing, AF short-distance matching and remainder, partial-diagonal OPE/contact structure, stress/Ward/anomaly identities and separated interacting noncollapse on the same system.
+
+## 6. Shared source machinery — subordinate to A/B/C
+
+The generated source rather than a bare restart is the controlling object. At each step the constrained saddle \(v_*(Q)\), actual relative Hessian \(H(Q)\), and normalized Haar correction determine the regular contribution
+\[
+ \Gamma_\beta(Q)=\beta s(Q,v_*(Q))+\tfrac12\log\det H(Q)
+ -\log j(Q,v_*(Q))+C_\beta+O(\beta^{-1})
+\]
+on the stated regular finite-chart domain. The remainder and domain must be justified uniformly for the chosen history; the formula is not a global large-field expansion.
+
+The repository's actual averaged tree-coordinate chart gives triangular stationary elimination and orthogonal flat curvature shells at arbitrary finite depth. At the flat axial reference the transverse symbol is \(K_L(p)=w(p)/(1-(1-L^{-2})w(p)/6)\), \(w(p)=4\sin^2(p/2)\), for blocking scale \(L\); the full averaged matrix admits a common complex strip with \(O(L^{-2})\) classical convergence. The regular one-loop Hessian of the jointly composed chart must retain cross-shell bubble terms and direct Haar/constraint terms. The actual gauge Ward and axial alias calculations prove that the previous infinite-volume regular \(p^2\) coefficient transports at each fixed finite depth with factor \(16(1/2)^2(1/2)^2=1\); thus \(\gamma_j=\gamma_{j-1}+\gamma_j^{\rm outer}\) in the specified coefficient convention. The direct representation drift is \(D_L=(C_A-6C_R)(1-L^{-4})/48\) in the native normalization of the integrated proof, not by itself the common adjoint coefficient. The remaining generated outer increment, its common physical normalization, and uniform higher-order/interaction bounds are unpaid. The finite-depth identity does not exchange the depth and momentum limits or imply a universal asymptotically free sign.
+
+The localized whitening \(H^{-1/2}=\pi^{-1}\int_0^\infty t^{-1/2}(H+tI)^{-1}dt\) provides the normalized regular fluctuation chart. Actual Laurent symbols, signed trace completion, exact rational sign-node evaluations, local complex preconditioner certificates and constant-term inverse trace tails are available. Constant coefficient extraction integrates finite Laurent products exactly; the nonpolynomial inverse tail and actual vertex errors still require quantitative control. None of these methods is an independent Clay terminal. Uniform generated nonflat interaction and exceptional activity bounds, all-order marked renormalization, and the surviving physical coarse law are the shared source debts; prove only the estimates actually consumed by A/B/C.
+
+## 7. Current source results and verification boundary
+
+The following is a source-linked synopsis of the active programme, not a claim of a complete historical or transitive audit.
+
+| Source proof | Mathematical content retained | Boundary |
+|---|---|---|
+| [All-group microscopic Wilson moments](../../physics/YMClayTerminalAllGroupUniformMarkedUV20261204.md) | Partition exponent matching, 24-class chessboard bound, microscopic force and variance, connecting bad-event contribution | Periodic schedule; no full physical decay or renormalized field limit |
+| [Ordered Schwinger and averaged locality](../../physics/YMClayAveragedWeightedLocalityOrderedSchwinger20261204.md) | Full flat-symbol strip, correct ordered distribution target, all-degree microscopic polynomial marks, inner coincidence and contact bounds | Complementary mesoscopic bounds, actual mixing and convergence remain |
+| [Selected convergence and full action](../../physics/YMClaySelectedConvergenceFullActionFiniteModeWeld20261203.md) | Real selected limits, rotation obstruction and action-defect passage | Actual interacting orientation defect and OS inputs remain |
+| [Metric source and half-cylinder](../../physics/YMClayTerminalMetricSourceHalfCylinder20261204.md) | All ten original metric variations and literal slab boundary derivative comparison | Quantum stress and uniform physical influence still open |
+| [Actual slab, same H and curvature](../../physics/YMClayTerminalSlabSameHCurvature20261204.md) | Positive original Wilson transfer, trace removal, spectral comparison, separated curvature floor and coarse/residual pullback | Uniform physical source estimates and matching unpaid |
+| [Weighted Perron weld](../../physics/YMClayTerminalWeightedPerronWeld20261204.md) | Positive weighted influence to physical slab spectral bound | Actual cutoff-uniform row bound open; alternative, not mandatory |
+| [Generated all-depth action and quantum geometry](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md) | Actual finite-depth stationary and trace identities, axial marginal transport, signed/whitened Laurent enclosure | Uniform interacting source and common adjoint increment open |
+| [Native regular whitened polymer source](../../physics/YMClayNativeWhitenedPolymerSourceAndReblockingRepair20261203.md) | Actual localized regular fluctuation expansion and corrected reblocking | Uniform nonflat/exceptional iteration not established |
+| [Generated interaction physical endpoint](../../physics/YMClayNativeGeneratedInteractionPhysicalEndpointCut20261202.md) | All-sector collar comparison and weighted localization under explicit perturbation hypotheses | Actual invariant generated class and physical coarse reference unpaid |
+
+Recorded local finite regressions include 50,083 exact geometry/algebra assertions for the microscopic moment construction (c088956a), 25,945 for metric/slab geometry (aae4396a), 2,119 for slab/curvature and product-transfer comparators (17560c9b), and 1,020 principal-minor checks for the finite temporal-only Q8 coarse/residual comparator (b7568f84). These are distinct finite checks, not additive evidence of a continuum proof. The recorded exact rational first-shell external \(p^2\) nodes \(883/3072\) and \(581971/592704\) and the signed two-depth numerical trace replay are diagnostics of the actual regular integrands, not an integrated beta sign. Execution records and source hashes are in the linked source proofs. Source-written Agda proof bodies are not asserted to be newly kernel-accepted.
+
+The existing endpoint YangMillsDirectSourceOSLiteralClayMaxCutExact.literalClaySolution has three physical input families: compactSimpleDirectSource, localSameFamily, nontrivialSameSystem. The real same-H selected donor YangMillsClayCMP119RealSameOSH3Exact ties the spectrum to H2's reconstructed Hamiltonian, but legacy total-limit authorities and rational-energy spectrum representations are not faithful general real spectral constructions. Use actual selected real/complex Schwinger and Hilbert semantics, rational bounds only as enclosures, and audit the full trust cone. Older Boolean receipts and paper theorem interfaces are status surfaces, not construction of their physical premises.
+
+### 7.1 Exactly three remaining terminal outcomes
+
+| Terminal | What is available | Decisive remaining payment |
+|---|---|---|
+| A — Existence | Literal source, marked transport, microscopic/inner estimates, selected Gram/reconstruction | Actual renormalized complementary joint-test estimates, convergence and Euclidean/OS theory |
+| B — Mass gap | Literal positive slab, coarse/residual and weighted comparisons, dense spectral passage | Common positive physical decay on the complete source and selected same-H transport |
+| C — Local QFT | Bare curvature/metric sources, AF transport, inner contact estimate, separated reference floor | Actual local renormalized AF/OPE/stress/Ward matching and noncollapse |
+
+The endpoint is the simultaneous inhabitance of A/B/C for each actual compact simple group, with one physical system and one real Hamiltonian per group, then faithful literal compiler instantiation and kernel/trust acceptance. The [terminal roadmap](../../roadmaps/YMClayABSameHPhysicalCompletionCut20261202.md) and [remaining lemma ledger](../../roadmaps/YMClayTerminalRemainingLemmaLedger20261204.md) govern the selected route. Their sublabels are dependencies and alternative sufficient methods, not additional terminal outcomes. All three terminals and both Clay flags remain open/false. No new mathematical proof or runtime execution is asserted by this manuscript reconciliation.
+
+### 7.2 Literature and provenance
+
+Primary sources retained: Jaffe–Witten, Quantum Yang–Mills Theory (Clay problem description); Wilson, Confinement of Quarks, Phys. Rev. D 10 (1974) 2445, DOI 10.1103/PhysRevD.10.2445; Osterwalder–Schrader, CMP 31 (1973) 83–112 and CMP 42 (1975) 281–305, DOI 10.1007/BF01645738 and 10.1007/BF01608978; Lüscher, CMP 54 (1977) 283–292, DOI 10.1007/BF01614090; Osterwalder–Seiler, Ann. Phys. 110 (1978) 440–471, DOI 10.1016/0003-4916(78)90039-8; Bałaban, CMP 109 (1987), CMP 116 (1988), CMP 119 (1988), CMP 122 (1989), with the equation-level provenance retained in the technical supplement and source owners. Magnen–Rivasseau–Sénéor, Phys. Lett. B 290 (1992), DOI 10.1016/0370-2693(92)91433-A, is a fixed-infrared-cutoff construction, not an all-group infinite-volume gap. Original authors retain mathematical attribution; DASHI contributions are the independently authored source constructions, corrections, compositions and checks identified in the source proofs.
+
+The frozen CMS Drell–Yan comparison (HEPData ins2079374 tables 43/44) is retained as a separate empirical supplement, not pure YM evidence for A/B/C. The DASHIfine whitening/reflection geometry from #1573 is a method donor only. No numerical mass prediction is promoted. The source comparison also retains the relevant November histories on #1536 (head de3fefc95db00da086c2320f371b601fe0e32c13), #1444 (269a096daf445b6b6eafab8f6a6a9c414c04119b) and #1544 (c87b36b2a818da39f238acb180bada9b1d4bada1); their distinct manuscript versions and detailed historical derivations are not silently treated as accepted physical inputs.
+
+---
+
+## Historical technical supplement — September to November 2026
+
+The full earlier manuscript material follows for provenance and reproducibility, including the original F1/F3/F4 route, local chart and CMP equation-level developments, CMS contact, and the original formal support/verification boundaries. These are historical sufficient constructions and status snapshots. The preceding December terminal account supersedes their priority lists and any suggestion that F1/F3/F4, a rational continuum scalar carrier, full composite classical tightness or a separate graph/Mosco recovery theorem are mandatory for the direct OS route. Original section numbers in this supplement are retained for references. No historical proof text has been discarded; the entry source is permanently available at the source snapshot above. Historical receipt tags must not override the current physical and kernel acceptance boundary.
 
 > **30 October 2026 cross-route corrigendum.** This paper establishes the
 > **strong F1/F3/F4 finite-gap/recovery route** and its conditional compiler
@@ -78,7 +391,7 @@ Status: live analytic manuscript draft; Clay-facing candidate preprint; non-prom
 > independently authored DASHI compositions, not new published source lemmas.
 
 
-## Abstract
+### Historical abstract (November 2026)
 
 We develop source-native reductions of the four-dimensional Yang–Mills
 mass-gap problem on the original Wilson–Gibbs family. Two sufficient routes
@@ -124,7 +437,7 @@ completion. The older frozen CMS Drell–Yan comparison remains a bounded
 empirical contact, independent of the proof. No new exact-head Agda
 acceptance is asserted for the November 20 source additions.
 
-## 1. Current theorem grammar
+### 1. Current theorem grammar
 
 The previous draft organized the continuum burden around a single `H3a` trace-norm transfer theorem. That formulation was useful as a sufficient route, but the newer literal transfer-operator analysis is both weaker and more exact. The current theorem grammar is
 
@@ -150,7 +463,7 @@ F1 + F3 + F4
 
 No auxiliary Hamiltonian is inserted into this endpoint.
 
-### 1.1 Claim boundary
+#### 1.1 Claim boundary
 
 The paper does **not** claim that the physical inhabitants of `F1`, `F3`, and `F4` have all been constructed. It claims that the surrounding compiler architecture has been reduced far enough that these are now the surviving physical payments.
 
@@ -166,7 +479,7 @@ source theorem authority
 
 A citation does not manufacture a theorem term; a theorem compiler does not manufacture its physical hypothesis; and an empirical fit does not become a constructive continuum proof.
 
-## 2. Literal finite Wilson theory
+### 2. Literal finite Wilson theory
 
 The finite starting object is the literal four-dimensional SU(2) Wilson/Gibbs family, with gauge-invariant physical Hilbert carrier, normalized vacuum, transfer form, and finite Hamiltonian. In the Lean donor formalization the rescaled energy form is
 
@@ -185,7 +498,7 @@ Here `P0` and `P1` are the two slice embeddings of the same Wilson–Gibbs measu
 
 There are also fixed-spacing sufficient gap theorems. They are useful non-vacuity checks, but a fixed-spacing strong-coupling condition is not the continuum problem: the physical trajectory simultaneously changes lattice spacing, coupling and volume. The continuum burden is therefore not the existence of *some* finite gap, but a positive physical gap scale that survives the selected `a -> 0`, `beta(a) -> infinity`, volume-growth trajectory.
 
-## 3. F1: the interacting transfer defect
+### 3. F1: the interacting transfer defect
 
 The most economical surviving finite-side physical target is
 
@@ -208,15 +521,15 @@ The second inequality is the important sharpening. The continuum argument does *
 
 The stronger old uniform-`c` formulation remains sufficient but is not the primitive target.
 
-### 3.1 Three normal forms for F1
+#### 3.1 Three normal forms for F1
 
 The literal transfer analysis exposes three useful ways to pay the same finite-side debt.
 
-#### A. Direct transfer defect
+##### A. Direct transfer defect
 
 Prove the two-slice bound for every vacuum-orthogonal state and the per-step defect inequality directly. This is the closest form to the final Hamiltonian gap compiler.
 
-#### B. State-uniform truncated correlation
+##### B. State-uniform truncated correlation
 
 For a vacuum-orthogonal state the disconnected product of one-slice expectations vanishes. Therefore a bound on the connected two-slice correlation supplies the same transfer estimate:
 
@@ -229,7 +542,7 @@ For a vacuum-orthogonal state the disconnected product of one-slice expectations
 
 This is formalized in `RequestProject/YangMills/Lattice/CorrelationCriterion.lean` as `decorrelation_of_truncated_correlation`.
 
-#### C. Uniform joint-slice density mixing
+##### C. Uniform joint-slice density mixing
 
 A stronger sufficient condition is to identify the two-slice joint law relative to the product of its marginals:
 
@@ -242,11 +555,11 @@ Then every vacuum-orthogonal `L^2` state satisfies the decorrelation estimate wi
 
 This third form is attractive because it removes operators from the physical input and presents `F1` as a classical mixing statement about the literal Wilson measure. It is also deliberately strong. Polymer convergence or pairwise local-observable clustering cannot be silently relabelled as this full `L^infty` density defect.
 
-### 3.2 Zero coupling and non-vacuity
+#### 3.2 Zero coupling and non-vacuity
 
 At zero coupling the two slices factor and the decorrelation constant is zero, uniformly in volume. This establishes that volume growth alone is not the obstruction. The unresolved issue is the interacting continuum trajectory, not the logical consistency of the transfer criterion.
 
-## 4. What the native KP/Ursell machinery already gives
+### 4. What the native KP/Ursell machinery already gives
 
 The repository already contains substantial constructive machinery around polymer counting and connected correlations.
 
@@ -273,7 +586,7 @@ The latter is an operator-norm statement over the full physical `L^2` vacuum com
 
 Until one of these is paid, pairwise Ursell decay is not promoted to `F1`.
 
-## 5. Bałaban RG and the complete-density same-object route
+### 5. Bałaban RG and the complete-density same-object route
 
 The source picture is now sharper than in the previous draft. Three Bałaban papers play distinct roles:
 
@@ -285,7 +598,7 @@ The current Agda lane no longer treats the source RG flow as a parallel trajecto
 
 `Balaban1989BetaHistoryToCanonicalCompleteDensityExact` then makes the running coupling of the canonical repository state definitionally the same beta-history coupling. This removes a significant same-object ambiguity: the beta estimate and the imported complete-density theorem now concern the same trajectory coordinate.
 
-### 5.1 Exact source ceiling of the 1989 theorem
+#### 5.1 Exact source ceiling of the 1989 theorem
 
 The repository imports Bałaban 1989 Theorem 1 conservatively. Under sufficiently small positive effective couplings, the effective densities remain in the Section-2 density class and satisfy the Section-2 conditions and bounds. The source owner also records the important caveat immediately following that theorem: the stronger result removing the effective-coupling-smallness assumption relied on a lengthy second-order perturbative calculation whose proof was not published there. The formalization therefore does not import that stronger statement.
 
@@ -303,7 +616,7 @@ same beta-driven CMP119/CMP122 complete-density state
 
 A proof that the Section-2 bounds control precisely this density ratio would be high-value. A source citation that only establishes local polymer convergence or selected correlation decay is not enough.
 
-### 5.2 CMP116 alternate route
+#### 5.2 CMP116 alternate route
 
 A second non-dominated path reaches the finite gap through selected source localization rather than full-slice mixing. The canonical source-native cut uses R338/R339:
 
@@ -317,7 +630,7 @@ CanonicalCommonDomainCMP116Source
 
 The lower-level R346 selected-spectral route removes arbitrary source-root/source-distance presentation, but still requires literal selected differentiated localization and the equality between selected physical support distance and Euclidean time. This remains a genuine alternate F1 producer; neither route is currently identified with the full-slice mixing route.
 
-### 5.3 Constructive native SU(2) chart and same-object averaging
+#### 5.3 Constructive native SU(2) chart and same-object averaging
 
 Let \(Y\) be a pure quaternion, \(X=\operatorname{ad}_Y=2[Y]_\times\)
 and \(w=4\|Y\|^2\). Quaternion multiplication gives \(X^3=-wX\).
@@ -388,7 +701,7 @@ at four unit quaternions and four truncations, including zero. Earlier
 These finite executions validate the specified identities and enclosures,
 not all contour admissions of a physical minimizer.
 
-### 5.4 Source-normalized constrained Gaussian determinant
+#### 5.4 Source-normalized constrained Gaussian determinant
 
 Bałaban CMP109 §2, equations (2.10)–(2.13), first linearizes the nonlinear
 fluctuation average and then eliminates the selected pivot coordinates
@@ -473,7 +786,7 @@ derivations; no attribution to a new proof of Bałaban's published
 variational theorem or to an unobserved kernel result is made.
 
 
-## 5.5. Source-semantic chart and full finite Path13 jet
+### 5.5. Source-semantic chart and full finite Path13 jet
 
 The squared-chord bound is now attached directly to the rational quaternion path, without a rational operator-norm representation. For positive radii \(a,b\), the identity
 \[
@@ -505,7 +818,7 @@ A separate nontrivial constant commuting rational link fixture has identity plaq
 
 Executable sources: scripts/check_ym_path13_full_mixed_jet.py, scripts/check_ym_path13_full_q_matrix.py, scripts/check_ym_path13_chart_source_semantics.py. All three executed locally with exact arithmetic (integer arrays guarded against overflow). Agda source additions are not kernel-verified.
 
-### 5.6 Full finite bordered trace and arbitrary-volume flat base
+#### 5.6 Full finite bordered trace and arbitrary-volume flat base
 
 The full side-13 Hessian is now assembled from the six original positive Wilson plaquettes in the left chart \(\exp(h)U\), plus the chosen covariant divergence quadratic form \(\frac12\|D_Uh\|^2\). Background variations are the same ordered test paths used in Section 5.5. All 84 local stencil blocks satisfy mixed-jet transpose relations; at the flat point \(A_0\) is exactly the componentwise periodic scalar Laplacian. This is an explicitly specified finite quadratic form, not a claim that the complete CMP109 operator or its density has been identified.
 
@@ -549,7 +862,7 @@ For coarse momentum \(k\), fine aliases \(p=(k+2\pi a)/13\), \(a\in\{0,\ldots,12
 
 **Variational carrier boundary.** The native constructor now supplies the actual point and outer chart witnesses from the existing selected inverse-link radius, via the Bishop square-reflection and finite sum owners. It is source-written, not kernel-verified. General physical variational attachment cannot assume closure of rational unit quaternions under the necessary root operations. For example the small rational unit \(q=(1073741823+65536i)/1073741825\) has chord-square \(4/1073741825\) but no rational thirteenth root. Any root commutes with \(q\), hence has the same complex axis. A primitive rational complex unit \((a+ib)/d\) has odd denominator; for any prime dividing \(d\), both coordinates are nonzero modulo that prime and \((a+ib)^2\equiv2a(a+ib)\) modulo it. Thus the reduced common denominator of the thirteenth power is \(d^{13}\), whereas the displayed denominator lies strictly between \(4^{13}\) and \(5^{13}\). The exact witness is checked in check_ym_path13_rational_root_obstruction.py. This refutes rational-root closure in the constant sector, not existence of a general nonconstant rational minimizer. It motivates a setoid-real physical background carrier or an exact density/limit theorem; selecting an arbitrary rational minimizer is not a valid replacement for Bałaban's variational theorem.
 
-## 20 November 2026 — exact symbolic moment normalization and source-native IR audit
+### 20 November 2026 — exact symbolic moment normalization and source-native IR audit
 
 Local SymPy execution of scripts/check_ym_moment_szz_weld_20261120.py passed: 25 assertions (including nine factorial scalings and nine positive Taylor bounds). This is mathematical regression evidence, not Agda elaboration or actual Wilson continuum acceptance.
 
@@ -561,21 +874,21 @@ R444/R445 -> R559: BalabanRationalRealConnectedCovarianceExact provides a scalar
 
 Status: SYMBOLIC_PASS / SOURCE_WRITTEN / KERNEL_PENDING. No E1/D1/D2/N1/G1 promotion. Next: find actual real marked activity inputs and source-valid active crossover. Maintain Paper 3 and both roadmaps with each implementation.
 
-### 20 November 2026 — normalized native-real bounded-observable route
+#### 20 November 2026 — normalized native-real bounded-observable route
 
 Historical round identifiers (R444, R559, etc.) are provenance, not independent proof phases. Prefer the normalized original Wilson owners in PR #1444. Extended YMClayOriginalWilsonFiniteNumeratorOrderExact with originalWilsonNumeratorConstant and originalWilsonNormalizedBelowConstant, using existing source Haar scale, positivity, and partition lemmas. Given pointwise nonnegative slack to a constant B and ordered division cancellation, E_n(test)<=B on the actual original Wilson family. For a bounded word |F|<=b and lambda>0, choose test=exp(lambda |F|), B=exp(lambda b); pointwise exponential monotonicity supplies the slack. For a sum of m bounded nonnegative insertions this gives exp(lambda b m), without rational-to-real measure substitution. This elementary bound does not provide a useful rare-event exponent if b grows at the same rate as the bad-field threshold, nor does it establish moments for unbounded renormalized fields. Original signed Wilson word and three-moment cutoff owners already exist; do not duplicate them.
 
 Local SymPy regression scripts/check_ym_native_real_bounded_moments.py executed 333 exact rational assertions on a positive polynomial-weight fixture (not the physical exponential Haar measure). The earlier factorial/SZZ regression formulas were also locally replayed (25 assertions in the full prior script, not the previously reported 26). Native constant bound source-written, kernel pending; no physical endpoint promoted. Next locate actual normalized blocked-energy mark envelope and source-uniform nontrivial moment costs, then active-window/terminal curvature receipts. Preserve original-source distinctions and attribution.
 
-### 20 November — sparse microscopic Wilson energy / chessboard reduction
+#### 20 November — sparse microscopic Wilson energy / chessboard reduction
 
 New source-specific analytic note: Docs/physics/YMClayOriginalWilsonSparseChessboard20261120.md. Reuse the original Wilson pressure, site-plane Haar factorization and standard chessboard inequality (Biskup arXiv:math-ph/0610025, Theorem 5.8). Closed unit cubes: 24 orientation/transverse parity classes, each dissemination marks V/4 plaquettes four times. For theta<=1/96, joint moment E exp(theta beta sum_A d_p)<=exp(C(beta)|A|/4), hence sparse plaquette event rate beta epsilon/96-C(beta)/4. Frustrated links use six witness choices and four-link multiplicity; mixed contours use partition union, then existing rooted animal entropy. This is an analytic microscopic UV bound, with standard chessboard input, on even reflection-compatible SU2 tori; no fixed-physical-block/nonlinear renormalized moment, IR, or Clay endpoint promotion. Local SymPy exact combinatorial regression executed: 3 period fixtures, 72 orbit classes, incidence, one symbolic rate identity and 999 ceiling checks. Agda kernel pending; next identify native site-plane all-direction chessboard weld and true blocked-energy source. Historical rounds are provenance only.
 
-### 20 November — original aligned blocked surface moment transport and scale obstruction
+#### 20 November — original aligned blocked surface moment transport and scale obstruction
 
 See Docs/physics/YMClayOriginalWilsonBlockedSurfaceEnergy20261120.md. The existing straight native holonomy map yields d_coarse <= b^2 sum_surface d_fine; aligned coarse faces have disjoint fine plaquette labels. Via the previous microscopic chessboard bound (conditional on its closed-cube applicability), the actual pushforward satisfies E exp(theta beta/b^2 sum_A d_coarse)<=exp(C(beta)b^2|A|/4) for theta<=1/96. Existing canonical F19 marked expectation owns the selected b=2 effective measure attachment. The resulting rate beta eps/(96 b^2)-C(beta)b^2/4 is useful only when beta eps>24 C(beta)b^4. Exact commuting rational SU2 patch control shows fine deficits O(b^-4) can produce order-one coarse holonomy. Therefore deterministic transport alone cannot pay fixed-physical-scale moments. Reuse existing nonlinear/source-localized marked CMP116 estimates and actual chargeSumBelowRootedTail, not bare coarse substitution or a new compiler. Earlier 19 November BIDI chessboard note already owns a related direct mixed-defect bound; credit both. Local executed regression: 120 noncommuting fixtures, 4 periodic incidence fixtures, 5 flux controls, 1 symbolic rate identity. Analytic finite-scale result, native formalization and physical-source verification pending; no Clay gate promoted.
 
-### 20 November — constructor correction: literal Path13, not straight F19 holonomy
+#### 20 November — constructor correction: literal Path13, not straight F19 holonomy
 
 The straight-boundary estimate in YMClayOriginalWilsonBlockedSurfaceEnergy20261120.md applies to native ordered path blocking only. It is NOT a bound on the nonlinear CMP98 Eqs.(119)-(121) averaging operation; a side-13 square fixture is not a Path13 test. The actual owners are BalabanCMP98Path13BishopNativeSourceExact, BalabanCMP98Path13PrintedRoleSourceFamilyExact, BalabanCMP98Equation119TwoCarrierSelectedBondExact (assembledEquation120QSource), BalabanPath13RadiusOperatorDefectRouteExact, and BalabanCMP98Path13RelativeContourPrincipalImageExact. The latter already supplies the literal 74-factor contour budget 37/1024 conditional on the selected fine-link radius; do not rebuild it. NativeGeometry selects the background via BackgroundFieldVariationalTheorem, whose original fine-constraint/action identification and small-field admission remain explicit. Do not substitute the F19 straight map for that constraint.
 
@@ -583,7 +896,7 @@ Exact separation at identity: a fine axial link at axial offset zero but nonzero
 
 Next use actual selected variational background, complete Eq120 derivative and actual contour support/defect operators to inspect the nonflat operator budget and nonlinear RG marked activity. Do not promote the earlier straight surface transport to physical CMP116. This packet is a source/geometry correction and exact finite check, not a physical moment or spectral theorem; no Agda acceptance claimed.
 
-## 6. F3: the physical embedded continuum limit
+### 6. F3: the physical embedded continuum limit
 
 The old common-carrier obligation has been recut into the correct place. Embeddings are data of `F3`, because the physical graph/Mosco limit is defined along them.
 
@@ -601,7 +914,7 @@ The repository already contains generic recovery machinery, including `BalabanVa
 
 This distinction is essential. An abstract direct-sum carrier always exists, but its canonical embeddings need not approximate any nonzero common limit. The relevant embeddings are therefore part of the physical continuum construction, not a bookkeeping nuisance.
 
-## 7. F4: Yang–Mills = Osterwalder–Schrader evolution
+### 7. F4: Yang–Mills = Osterwalder–Schrader evolution
 
 The final same-object theorem is
 
@@ -615,7 +928,7 @@ Once this equality is available, the existing common-core/generator uniqueness m
 
 The present closed-world repository audit finds the generic compiler but no physical inhabitant of the decisive common-core action/evolution equality. `F4` therefore remains explicit.
 
-## 8. Continuum mass-gap assembly
+### 8. Continuum mass-gap assembly
 
 The current assembly theorem should be read schematically as follows.
 
@@ -629,7 +942,7 @@ The current assembly theorem should be read schematically as follows.
 
 This theorem is conditional until the three physical premises are inhabited. It is not weakened by stating those premises explicitly; rather, the purpose of the current proof search is to make them as small, literal, and non-duplicative as possible.
 
-## 9. Bounded empirical contact with CMS Drell–Yan data
+### 9. Bounded empirical contact with CMS Drell–Yan data
 
 The proof frontier above should be distinguished from an older empirical-contact lane that is already present in the repository.
 
@@ -660,7 +973,9 @@ whole canonical theory spine proved               false
 
 The empirical and constructive axes can therefore be reported together without confusing validation with proof.
 
-## 10. Current proof-search priorities (20 November 2026)
+### 10. Current proof-search priorities (20 November 2026)
+
+**Historical priority list, superseded by the A/B/C terminal account above.**
 
 The shortest source-first path is R578 / direct R333, not the stronger
 F1/F3/F4 route treated in Sections 3, 6 and 7. Reuse the existing
@@ -688,7 +1003,7 @@ acceptance criteria; inspect actual typed inputs and reuse later
 inhabitants rather than starting over. No new unconditional endpoint
 receipt has been recovered in the present audit.
 
-## 11. Formal support and governance
+### 11. Formal support and governance
 
 The primary focused status surfaces for the 2026-09-17 recut are:
 
@@ -708,7 +1023,7 @@ The exact residual brief is `Docs/support/reference/YMAristotleNextRoundExactRes
 
 The paper-facing theorem-variable manifests remain formal-support indices rather than proof substitutes. No terminal `Proved`, `SubmissionReady`, Clay-approval, or external-acceptance status is inferred from a receipt, imported authority, empirical fit, or source-written branch state.
 
-## Appendix A. Claim boundary table
+### Appendix A. Claim boundary table
 
 The table below retains the stronger historical F1/F3/F4 sufficient route. It is not the current minimum cut; see Section 10 for direct-source acceptance and Sections 5.3–5.4 for the new local implementations.
 
@@ -725,7 +1040,7 @@ The table below retains the stronger historical F1/F3/F4 sufficient route. It is
 | F4 | common-core/generator compiler | actual YM=OS physical evolution equality |
 | CMS t43/t44 | frozen bounded empirical contact, `chi2/dof=2.1565191176` | no promotion to F1/F3/F4 or whole-theory proof |
 
-## Appendix B. Verification boundary
+### Appendix B. Verification boundary
 
 The Lean worker receipts and Agda source state are tracked separately. A completion claim requires fresh exact-head evidence:
 
@@ -735,9 +1050,9 @@ The Lean worker receipts and Agda source state are tracked separately. A complet
 4. headline theorem axioms are audited;
 5. the exact remaining hypotheses are displayed.
 
-If any of `F1`, `F3`, or `F4` remains a hypothesis, this manuscript must remain a conditional reduction rather than an unconditional Clay solution.
+For the historical F1/F3/F4 route, unpaid premises keep that route conditional. The direct selected-source route need not establish those stronger alternative premises; the manuscript remains conditional because A/B/C are not yet inhabited.
 
-### 20 November — 369 / 13 / relative j geometry reconciliation
+#### 20 November — 369 / 13 / relative j geometry reconciliation
 
 Use the actual same-carrier Path13 four-axis martingale theorem (BalabanPath13FourAxisPhysicalPoincareExact), already present, not the older AllPhysicalFibresPoincare note's outstanding martingale status. It applies the 1/18 fibre floor and conditional-expectation orthogonality on 4*13^3=8788 literal fibres. The SU2 state has (4*3)*13^4=342732 coordinates. Reuse the axis average and detail operators for factorized flat calculations: P=ones(13)/13, H=I-P, ranks 1 and 12. Tensor products give transverse ranks by detail count 1,36,432,1728 and four-axis ranks 1,48,864,6912,20736; ordered martingale ranks 26364,2028,156,12 plus constant 1. These are exact scalar carrier decompositions, not nonlinear Hessian diagonalization or gauge/constraint ranks.
 
@@ -747,11 +1062,11 @@ DASHI/Foundations/JPlusOneScaleBridge.agda gives 10+1 local j-unit extension and
 
 Local executed SymPy script scripts/check_ym_path13_369_factorisation.py: exact representative codec/strata, rational projector laws, tensor ranks and relative scale arithmetic PASS. No new physical theorem or kernel claim. Next audit actual nonflat contour incidence using transverse factorization and existing source path operators, retaining mixed terms; reuse conditional-expectation and hyperfabric local/seam reconstruction rather than equating carriers. Historical rounds provenance only. Paper 3 and both roadmaps synchronized.
 
-### 20 November — literal nonlinear contour incidence, reuse existing martingale
+#### 20 November — literal nonlinear contour incidence, reuse existing martingale
 
 Do not recreate Martingale or Poincare: BalabanNormalizedFourAxisMartingaleExact and BalabanPath13FourAxisPhysicalPoincareExact already own the same-carrier variance and scalar 1/18 floor. Read actual ordered signed-axis path executable check_ym_path13_full_mixed_jet.py: Eq120 includes correction average(Ad_C r_plus - r_minus)/13, not solely the differential of exp(mean log relative) C. The finite contour incidence counts the actual ordered connector, translated connector, crossing and central segment, using positive-bond labels for inverse traversal. For connector direction d=0..3, prior axes fixed and later axes zero, multiplicity on axial edge k is (6-k)13^(3-d) for k=0..5 and (k+7)13^(3-d) for k=-6..-1. Each connector total 4*42*13^3. Full unsigned contour row mean 674/13, not worst-case 74. Folding by fine residue mod 13 sums across all translated coarse rows on an arbitrary compatible periodic multiblock lattice; max column mean 10310/2197, per-axis raw maxima 134030,36686,29198,28622. At most eight unwrapped row-offset incidences per fine bond (periodic identifications can only merge rows). These are unsigned contour counts before signed cancellation, inner/outer log derivatives or the separate Eq120 correction. They are not Hessian overlap (plaquette incidence) or a perturbation norm bound. Use weighted Schur with actual operator coefficients and subtraction of flat terms; do not substitute 8 directly into LocalHessianRadiusBudget, whose 1/32 reference floor also requires matching the moving kernel. Existing 1/57 multiblock constrained bound is not automatically 1/32. Local Python/SymPy executed scripts/check_ym_path13_contour_incidence.py: PASS with above exact output. Next reconcile the actual coefficient defect and moving-constraint norm, retaining all mixed detail sectors; no new martingale or physical gate promotion. Paper and both roadmaps synchronized.
 
-### 20 November — signed Eq120 coefficient defect: conservative radius audit
+#### 20 November — signed Eq120 coefficient defect: conservative radius audit
 
 Use the actual Eq120 source (BalabanCMP98Equation119TwoCarrierSelectedBondExact), NOT unsigned contour incidence alone. In left trivialization let M=U V, P=C W, R=M P^-1, y=log R, Y=avg y; D=dexp(Y), J=inv-dexp(y), E=Ad_exp(Y). Denote path velocities r_U,r_V,r_C,r_W, and adjoint operators by Ad. The exact Eq120 (including its translated-connector correction) is 1/13 times avg[(DJ-I)r_U + DJ Ad_U r_V + (I-DJ Ad_R) Ad_C r_W + (E-DJ Ad_R)r_C]. At flat field only r_V survives. This is a source-level analytic rewrite of the existing printed calculus, not a new averaging map. Requires the selected principal chart and ordinary SU2 left differential semantics; verify normalization on the physical background before formal promotion.
 
@@ -759,14 +1074,14 @@ For unit quaternion link chord <= e, e<=1/2048, relative contour chord <=74e; ||
 
 Exact occurrence class column maxima U,W,V,C = 52728,52728,13,28561. Sum weighted folded columns before maximizing, divide by 13*N (N=13^4). Row bound (168/13*(a+b)+13*(c+h))/13. Weighted Schur squared defect for coarse norm N times unweighted coarse norm = N*row*col. Locally executed scripts/check_ym_path13_signed_defect_budget.py: squared upper bounds 1349.0930479433102 at e=1/2048; 1.2739903923858924 at 1/65536; 0.004971707998158777 at 1/1048576. Compare flat squared smallest singular value 57/169 in matching normalized coarse norm. At e=2^-20 the bound proves surjectivity persistence under these assumptions, but does not establish physical admissibility of that radius or moving-kernel Hessian coercivity. At e=1/2048 the sufficient Schur estimate fails, not the actual operator. Next recover sharper source-localized/covariant coefficients or admissible smaller radius and match constrained Hessian reference/variation. Existing martingale unchanged. Local arithmetic execution only; no Agda or physical gate promotion.
 
-### 20 November — geometry correction: selected one-block constraint, native radius, constant section
+#### 20 November — geometry correction: selected one-block constraint, native radius, constant section
 
 Supersedes the interpretation of the previous multiblock Schur diagnostic as the source-native radius test. BalabanPath13BackgroundGaugeAdjointDefectExact.SelectedInverseLinkRadius13 has squared Euclidean quaternion chord <=4 rho^2, rho=1/8192, so e=1/4096, NOT 1/2048. BalabanPath13RadiusOperatorDefectRouteExact derives 1/2048 as quaternion L1 and representation-dependent operator majorant; do not treat it as the source chord or apply a second adjoint inflation to that majorant. NativeGeometry in BalabanCMP98Path13BishopNativeSourceExact uses R192.path13PeriodicIndex, the side-13 periodic site carrier; Path13PositiveBond is site x axis, not one row per coarse block of an arbitrary multiblock torus. At identity the entire all-site Q repeats the directional mean, rank 12, whereas any one selected center with four direction rows has codomain R^12. Do not demand all-site surjectivity, or infer which subset defines the original variational constraint without the existing fine-constraint identification.
 
 On the selected one-center twelve-row constraint, let S extend a coarse Lie vector as constant in space for each bond direction, with max of the four Euclidean color norms on both sides (fine max over sites and directions). Q0 S=I by the existing wrapped directional mean. Use the previously derived signed Eq120 row budget on this section, with the actual e=1/4096: ||Q S-I|| <= R_e=501336717/1379256320 <1. Neumann yields a right inverse S(QS)^-1, max-norm bound 1379256320/877919603 <8/5; no factor 13^4 from estimating arbitrary fine-domain perturbations is needed for this sufficient surjectivity test. This analytic argument is conditional on the printed left differential and the selected chart/radius and actual row identification; it is not a proof of combined gauge/averaging constraint surjectivity or moving-kernel coercivity. It does not establish the arbitrary multiblock extension, where a block-constant section has a different Q0S. No changed radius, no new martingale, no physical gate promotion. Locally executed exact script scripts/check_ym_path13_selected_constraint.py PASS (radius, wrapped stencil, rank, row budget and Neumann bound). Next identify the selected actual constraint and gauge-compatible section and compare its energy norm; reuse existing constrained Hessian owners. Do not call the prior sufficient estimate failure a physical obstruction.
 
 
-### 20 November — reduced joint constraint: gauge-projected constant section at native radius
+#### 20 November — reduced joint constraint: gauge-projected constant section at native radius
 
 Reuse BalabanPath13PreconditionedAverageGaugeOrthogonalityExact, BalabanCMP109L13ConstraintRowPreconditionerExact, BalabanPath13BackgroundGaugeConstraintMatrixExact and BalabanPath13SelectedBackgroundGaugeAdjointFloorExact. The existing BalabanPath13PreconditionedSelectedCombinedFloorExact is for normalized flat averaging plus the actual selected background gauge, NOT full nonlinear Eq120. Its reduced gauge carrier is the flat mean-zero multiplier space; here G is the covariant divergence compressed to that reduced codomain, not all gauge rows. With A=169 Q (selected twelve rows), Sbar=S/169, A0 Sbar=I, Sbar is Euclidean isometry, G0 Sbar=0. Existing gauge adjoint floor f=130991/3145728 and defect coefficient delta=9/1048576 imply ||G Sbar||_2<=sqrt(delta) and ||G^*(GG^*)^-1||_2<=1/sqrt(f). Thus P_G=I-G^*(GG^*)^-1 G satisfies ||(P_G-I)Sbar||_2<=sqrt(delta/f)<1/69. This finite-dimensional inference uses the existing reduced gauge floor, not a new gauge law.
 
@@ -777,12 +1092,12 @@ Define J=P_G Sbar (A P_G Sbar)^-1, so A J=I and G J=0, inverse coarse max-norm f
 Local execution of scripts/check_ym_path13_joint_projected_section.py succeeded with exact K, r, bound above and rational assertions K<256, delta/f<1/69^2, bound<7/8. Paper 3 and both roadmaps synchronized.
 
 
-### 20 November — paired periodic Eq120 cancellation and conditional moving-kernel bare Wilson floor
+#### 20 November — paired periodic Eq120 cancellation and conditional moving-kernel bare Wilson floor
 
 See Docs/physics/YMClayPath13PairedMovingKernel20261120.md. Actual one-block wrap makes W=U and RC=UVU^-1, allowing paired connector bound p=26e(2+j), and the offset-independent central velocity permits quadratic average coefficient h via J Ad_R=J+ad_y. Exact local SymPy enumeration scripts/check_ym_path13_paired_defect.py gives normalized squared defect K~0.248064 (previous 227.54), constant max-section bound r~0.0883121 at unchanged e=1/4096. Existing martingale/Poincare and constant section give on actual selected A h=0: mean/detail norm ratio squared <=K/(1-2r)^2, scalar periodic difference floor fD>1/25. Existing reduced background gauge defect delta and flat periodic Hodge then give bare flat curl floor fD-delta on joint kernel. Literal unweighted quaternion Wilson left-exponential second variation deviates by <=96e via four-factor telescope, four-edge Cauchy and six plaquette incidence. Thus conditional ambient bare Wilson Hessian floor fD-delta-96e~0.0172270>1/64 on selected reduced joint kernel. This does NOT identify actual variational constrained Hessian including multiplier/constraint curvature, effective action terms, full gauge reduction or multiblock source. Recover original stationary constraint-curvature/second variation weld and actual selected chart/radius; side-four tangent projector is not a Path13 instance. No new martingale, no radius reduction, no Agda kernel or Clay gate promotion. Executed exact local arithmetic and incidence, not numerical Hessian. Paper and both roadmaps synchronized.
 
 
-### 20 November — source coordinates, stationary constraint curvature and raw gauge discriminator
+#### 20 November — source coordinates, stationary constraint curvature and raw gauge discriminator
 
 Actual existing CMP109 source owner BalabanCMP109FixedConstraintCoordinateGaussianExact records the nonlinear Q(B') linearization before delta(Q B'), and fixed-coordinate quadratic C(U)^* A(U) C(U). Do not add an independent second variation penalty after adopting a source A that already includes it; nor identify A with ambient Wilson Hessian without proof. Existing BalabanSelectedVariationKKTMultiplierExact, BalabanSelectedVariationSignConventionExact, BalabanPublishedCriticalToSelectedKKTAnnihilatorExact, and BalabanCMP109QRConstraintAnnihilatorReductionExact are first-variation algebra (several literal side-four). They do not supply a Path13 second-jet identity. BalabanClayGate4BackgroundFieldVariationalTheoremExact retains FineConstraint/FineRegularGauge/action as abstract fields.
 
@@ -792,7 +1107,7 @@ Important actual native geometry negative control: constant rational SU2 link q=
 
 Locally executed scripts/check_ym_constraint_curvature.py with Python/SymPy: chain rule/sign, gauge multiplier discriminator, native-radius constant residual and inherited allowance comparisons PASS. No numerical physical second jet, no Agda acceptance. Next actual producer: recover nonlinear fluctuation coordinate change from CMP109 §2 (and CMP102 variational constraint), identify its second jet and multiplier action on same selected Path13 source; verify actual gauge condition, then pay signed curvature allowance or show source A already contains it. Do not promote inherited ambient floor to full variational Hessian. Roadmaps and Paper 3 synchronized.
 
-### 20 November — literal CMP109 reconstruction and CMP99 corrected Gaussian source recut
+#### 20 November — literal CMP109 reconstruction and CMP99 corrected Gaussian source recut
 
 Recovered local text extracts CMP109 (1987), pp.265–268, eqs. (2.6)–(2.12), and CMP99(3) background propagators (1985), pp.421,428, eqs. (3.127)–(3.129), (3.155)–(3.158). These are OCR working extracts, not page-verified authoritative transcriptions. CMP102 UV-stability 3D extract is the wrong paper; actual CMP102 variational paper not in extract packet per README. Do not claim direct inspection of it.
 
@@ -805,7 +1120,7 @@ Native flat one-block comparison only: selected Q0 per-link coefficient 1/13^4; 
 Locally executed scripts/check_ym_cmp109_reconstruction_jet.py (SymPy exact polynomial model): implicit two-jet identity, two-level fine-lift correction chain rule, tangent counterexample, native-flat pivot normalization and inherited allowance PASS. Initial assertion required expansion of both polynomial sides; corrected and rerun. Not a physical evaluation of D^(2), H_1 or J. Inherited ambient allowance 146885123507709280708194373/91687345185165225945115656192 remains conditional, no new physical Hessian floor. Next recover actual CMP102 Sec C/G and Eq171 plus CMP99(3) definitions and verify the same-source H_1, D^(2), J and A^(k) against the already published coercivity and local smallness estimates. No new martingale, no radius change, no Agda kernel or Clay gate promotion. Paper and both roadmaps synchronized.
 
 
-### 20 November — primary PDF verified CMP99 corrected quadratic; existing authority reuse
+#### 20 November — primary PDF verified CMP99 corrected quadratic; existing authority reuse
 
 User supplied balaban1985.pdf (CMP99(3), 389–434) and balaban1985a.pdf (CMP102, 255–275, 3D UV stability, NOT CMP102 277–309 variational paper). Visually verified printed CMP99 pp.421 and 428, equations (3.127)–(3.129), (3.155)–(3.158); CMP102 3D pp.260–261 eqs. (17)–(22) confirm separate source reconstruction and negative quadratic J pairing, not a 4D stability theorem.
 
@@ -813,7 +1128,7 @@ Critical constructor correction: CMP99 pp.393–394 (3.18)–(3.23) defines Q' a
 
 Existing owners inspected at 4013691e: BalabanPublishedAnalyticAuthorities already has theorem1BackgroundUniqueModuloGauge and propagator bounds; BalabanExactPublishedCarrierMatching owns exact lattice/field/gauge action/operator/Green/norm/domain/smallness matching, not an inhabitant; BalabanCMP99EliminatedPivotDerivativeExact owns algebra of pivot derivative, actual coefficient and source Q' derivative conditional (avoid confusion with site averaging Q' above). BalabanCMP109FixedConstraintCoordinateGaussianExact and BalabanCMP109DirectBetaSourceRegression own fixed-coordinate downstream algebra. No new adapter necessary. Actual remaining source match: transported site average Q', R and Pi, inner and outer quadratic jets and J, same Delta_k and axial/free carrier, normalized scales and (3.35),(3.36) with small M alpha0. Previous conditional one-block bare Wilson floor remains auxiliary, not source Gaussian floor. Do not reopen martingale or finite KKT algebra. Missing CMP102 variational PDF still needed for direct verification of eq171/174, not for verifying CMP99 corrected quadratic. This round source audit only, no new SymPy execution or Agda kernel result. Paper and both roadmaps synchronized.
 
-### 20 November — CMP99 transported site average and exact projector reuse
+#### 20 November — CMP99 transported site average and exact projector reuse
 
 At 16c50551 inspected BalabanCMP109RootedLoopAverageCompatibilityExact, BalabanClayGate4PrimaryAveragingLocalityExact, BalabanSelectedBackgroundGaugeConstraintMatrixExact, BalabanSelectedFlatGaugeRegularizedGreenExact. Reuse canonical rooted path transport and covariant gradient/divergence algebra, locality composition and finite KKT projection. Flat Green donor explicitly side-four, not the source nonflat G'. No complete same-object multiscale CMP99 instance located in targeted search.
 
@@ -821,20 +1136,20 @@ CMP99(3) original supplied PDF printed pp.393–394 eqs.3.18–3.25: Q' is site-
 
 Eq.3.25 R=I-W^*(WW^*)^-1 W, W=Q'G', G'=(L_U+Q'^*aQ')^-1. Existing rectangular KKT algebra: R self-adjoint idempotent, Q'G'R=0, L_U G'R=R. Pi=I-D_U G' R D_U^* satisfies R D_U^* Pi=0, Pi²=Pi; not asserting orthogonal Pi. Image R=L_U ker Q' since G' maps ker W onto ker Q' and inverse penalty vanishes there. Local exact SymPy script scripts/check_ym_cmp99_site_projector.py genuinely executed: rational nonflat 3-site cycle fixture verifies all identities, R differs from I-N Q'^*Q', and exact side13 scalar budget comparisons PASS. Fixture not full physical Path13 execution; analytic side13 bound conditional. Actual multiscale transported Q', Dirichlet domain and weighted adjoints, source smallness, corrected G1/H1/Delta_k and axial/free carrier still need same-object matching. No published theorem application or Agda kernel acceptance claimed. Paper and both roadmaps synchronized.
 
-### 20 November — weighted multiscale CMP99 site average, same-source domain cut
+#### 20 November — weighted multiscale CMP99 site average, same-source domain cut
 
 At head 812fb281 recovered BalabanPropagatorSourceLedger.md (historical CMP102 variational PDF filename 220_2005_Article_BF01229381.pdf, not locally recovered in this turn), BalabanCMP98MultiscaleAveragingDerivativeRound126Exact, BalabanClayGate4FiniteWeightedAdjointFubiniExact, BalabanClayGate4FiniteWeightedAdjointFormulaExact, BalabanClayGate4PhysicalWeightedL2NormalizationExact, BalabanClayGate4PrimaryQkWeightedSchurExact, BalabanMarkedHessianPublishedDecayBoundaryExact and BalabanCMP109DirectBetaSourceRegression. Weighted formula is existing finite algebra; physical weight inputs explicitly conditional. PrimaryQkWeightedSchur concerns bond derivative, not automatically site Q'. Marked Hessian source owner already credits CMP99 Theorem 3.14/(3.154), CMP109 (4.35)-(4.37),(5.10), CMP116 localization; do not reopen marked decay shape. PositivePatchCorrection is a downstream beta patch interface, NOT a corrected G1 producer.
 
 Using CMP99 (3.18)-(3.24) site average and physical site metric: for complete disjoint B^j(y), N_j=L^(jd), ell_j=L^j eta, fine weight eta^d, coarse ell_j^d, each transport T_yx orthogonal. Weighted adjoint of Q'_j has block T_yx^* since ell_j^d/(eta^d N_j)=1. Thus Q'_j Q'_j^*=I on complete disjoint block cover, and compositions are weighted coisometries. Mixed-level complete disjoint cover retains this identity; no independent 169 row preconditioning in physical weighted metric. Do not confuse site volume with penalty (3.24), which uses a_j ell_j^(d-2), hence multiplier a_j/ell_j^2 relative to site metric. Recurrence a_(j+1)=a a_j/(a L^-2+a_j), a_1=a, implies 1/a_j=(1/a) sum_{m=0}^{j-1} L^(-2m) for j>=1 (a_0=a separately). Local script scripts/check_ym_cmp99_weighted_site.py executed PASS: rational nested site average fixture, weighted adjoint composition, mixed-level disjoint cover and truncated-support negative control, five penalty recurrence checks. Not full physical domain sequence, no uniform Green claim. Actual CMP99 nested domains and complete-block support under Dirichlet restriction still need verification; overlapping or truncated blocks are not automatically coisometries. Next use exact source domain membership and penalty normalization in G', R, Pi, then attach corrected G1/H1/Delta_k (including subtraction aI and curvature); no new generic adapter, martingale or independent marked decay theorem. Missing variational PDF still blocks independent Eq171/174 verification. No Agda kernel or Clay gate promotion. Paper and both roadmaps synchronized.
 
-### 20 November — CMP99 Dirichlet compression and exact penalty-subtracted lift energy
+#### 20 November — CMP99 Dirichlet compression and exact penalty-subtracted lift energy
 
 At 06a93ad5 inspected BalabanCubeEdgeDomains, BalabanCMP116DomainSpecificSupportGeometryRound447Exact, BalabanClayGate4CMP109BlockConventionSeparationExact, BalabanClayT3OperatorSchurComplementExact, BalabanBulkPropagatorAnalyticInhabitation. Existing localization closed-cube/tree geometry and Schur algebra are reusable; no evidence that the concrete CMP99 nested site-domain sequence is already instantiated. BulkPropagatorAnalyticInhabitation is an input record, not an inhabitant. CMP96 extract fetch at Docs/support/reference/balaban-source-extracts/cmp96-propagators-ii.txt returned 404. CMP99 extract (3.18)-(3.25) explicitly uses characteristic compression on enlarged Omega0 and scale-indexed Q' rows. Its (3.35),(3.36) are local gauge-chart bounds on A, first and second derivatives at physical scale L^j eta, with sufficiently small M alpha0, not a single link chord bound. Do not identify the periodic selected radius with all these hypotheses. Actual nested blocks and support alignment remain to be verified against CMP96 (2.1)-(2.4); prior CMP99 PDF verified as above.
 
 For zero extension E_Omega and correct weighted adjoint, actual Dirichlet scalar compression L_Omega=E^* D_U^*D_U E=(D_U E)^*(D_U E), retaining crossing bonds. Deleting crossing bonds changes the energy. For complete supported transported block rows, earlier weighted coisometry remains valid; for truncation use the compressed row map Q E and its true adjoint, not an assumed identity Gram. Source penalty is B=diag(a_j/ell_j²) in site metric. On finite spaces with full-row-rank Q and positive definite K=F+Q^* B Q, set G=K^-1, M=QGQ^*, H=GQ^*M^-1. Then QH=I and H^* F H=M^-1-B, since H^* K H=M^-1. This standard constrained minimization/Schur algebra isolates Eq3.156's penalty subtraction exactly; no second subtraction or coercivity claim follows from G positivity alone. Same identity applies to corrected source G1 when F includes actual inner curvature and gauge contributions, with outer curvature separately as printed. It does not identify the site Q' with bond Q, or construct physical G1. Local scripts/check_ym_cmp99_dirichlet_lift.py genuinely executed PASS: scalar six-site ambient cycle, four-site Dirichlet compression, explicit missing boundary diagonal, mixed complete block weighted adjoint, source R projector identities and penalty-subtracted H lift identity. Fixture is not physical 4D CMP99 domain. Next recover actual CMP96 nested domain definition and instantiate source transported Q' and Q on that carrier; use actual correction and published hypotheses before applying positivity. No new generic adapter, radius reduction, Agda acceptance or Clay promotion. Paper 3 and both roadmaps synchronized.
 
 
-### 20 November — both missing primary PDFs recovered; CMP96/CMP102 exact source recut
+#### 20 November — both missing primary PDFs recovered; CMP96/CMP102 exact source recut
 
 Recovered both originals from user's prior uploads: 10.1007@BF01240221.pdf (CMP96 223–250) and 220_2005_Article_BF01229381.pdf (CMP102 277–309). No further upload required. CMP96 printed p224 visually verified, p225 text read; CMP102 pp279,305–306 visually verified. CMP96 (2.1)–(2.4) nests Omega_j=B^j(Omega_j^(j)), coarse domains unions of big blocks, scale-normalized distance between successive boundaries > RM, lifted shells cover lattice with exterior Lambda0=Omega1^c and B^0 identity. Site domains extend to bonds with at least one endpoint inside; do not use induced interior-edge deletion. Empty shells/whole-lattice initial domains permitted. Need exact coarse lattice shell subtraction/support alignment per source, not raw subtraction of differently indexed coarse sites. CMP96 (2.7) gauge parameters zero in exterior and Q'_j lambda=0 on selected shells; (2.11) supplies scale-weighted Laplacian floor on this kernel; (2.14)–(2.17) regularized penalty and projector. Do not reopen scalar martingale or Schur algebra.
 
@@ -842,14 +1157,14 @@ CMP102 Theorem1 pp279 (9),(10) supplies actual minimal-orbit gauge-chart regular
 
 Inspected ScaledFilteredEstimateExact (scale algebra), GradedLocalCompatibilitySystemExact (abstract local compatibility), BalabanP33WreathBlockSpinCrossPollinationExact (prototype explicitly not gauge/RG), and P10SourceFaithfulActivityContract (P10P11WeightedRelativeDomainCarrier, actual nested relative-domain interface with terminal ownership, not concrete source instance). Prefer existing source domain interface with scale-indexed block expansion, separation and incident-bond geometry. Next identify concrete selected RG domains, original coarse smallness and source minimizer with CMP102 Theorem1 and CMP96 domain hypotheses; then apply existing BalabanExactPublishedCarrierMatching to corrected G1/H1/Delta_k. No new generic adapter, no new SymPy run this source-only round, no Agda or physical gate promotion. Both PDF access blockers resolved; source matching remains open.
 
-### 20 November — CMP102 Eq. (7) plaquette owner and source norm reconciliation
+#### 20 November — CMP102 Eq. (7) plaquette owner and source norm reconciliation
 
 Supersedes broad "missing plaquette" and "missing gauge representative" labels in preceding history. Existing BalabanPeriodicPlaquetteHolonomy supplies six oriented positive planes and endpoint covariance; BalabanSU2RationalWilsonLargeFieldGapExact already proves unitChordalEqualsTwiceTraceDeficit, and BalabanClayGate4LiteralPeriodicPlaquetteHolonomyGaugeExact proves conjugationPreservesChordalDistanceSq. No new plaquette or chord theorem needed. YMClaySUNSideFourBlockedWilsonGaugeExact supplies coarse plaquette consumer for straight 2-link blocking, NOT nonlinear CMP98 averaging. CMP102 printed pp277–278 (1),(7) visually checked: on interface replace missing bond with one-step averaged finer V, with actual endpoints and ordering; source plaquettes include at least one corner in shell. CMP98 extract pp19–21 (15),(17)–(19) defines nonlinear exp(mean log relative contour) times central holonomy and distinguishes normalized trace norm from operator norm. In SU2 quaternion matrix coordinates M=P-I, M* M=||P-I||_quat² I; thus operator norm and normalized Hilbert-Schmidt norm both equal quaternion chord, and unit norm gives chord²=2(1-ReTr_normalized P). Local SymPy script scripts/check_ym_cmp102_plaquette_norm.py actually executed PASS for symbolic M* M and polynomial deficit identity. This supplies exact normalization, not an estimate of actual mixed-scale plaquette deficit. Eq7 equivalent to per-source-plaquette deficit < epsilon1²/2 in this convention; total action or fine-link radius alone not same hypothesis.
 
 BalabanCMP98Path13BishopNativeSourceExact owns relativeUnit, principalLog, outerYFrom and actual differential route; use same nonlinear group average, not straight-path blocking. Need concrete source boundary endpoint membership and group-valued reconstruction on actual mixed-scale V; targeted default-branch searches did not locate completed same-object interface, not proof of absence. BalabanRootedCoarseAnchoredOrbitSectionRound194Exact and BalabanFinitePhysicalGaugeQuotientCarrierRound196Exact supply rooted based orbit representative uniqueness and preservation of selected average under existing gauge action/root restriction inputs. Source CMP102 Eq4 fixes all mixed-scale coarse sites, so single-root section must not be assumed to preserve multi-anchor condition; use actual compatible section/quotient. BalabanCMP98SelectedPhysicalUnitCarrierErasureBridgeExact is rational-to-rational group word erasure; YMClayOriginalRationalSU2BishopUnitaryWeldExact explicitly only forward embedding into Bishop unit group, not surjective. Retain actual physical minimizer in real carrier; rational fixtures do not establish existence of rational representative. Path13 specialization's selectedBackgroundIsPath13 and selectedBondGroupIsPath13Link already refl once source instance supplied. BackgroundFieldVariationalTheorem.backgroundUnique literal equality requires identified gauge section, not just published unique critical orbit. No new generic adapter, no radius shrink, no Agda or Clay gate promotion. Next actual work: concrete mixed-scale shell V boundary link input using same CMP98 nonlinear group average, actual per-plaquette Eq7 witness and physical minimizer carrier specialization. Prior source authority remains unchanged.
 
 
-### 2026-11-20 — CMP102 constructor-first root-free boundary reconstruction
+#### 2026-11-20 — CMP102 constructor-first root-free boundary reconstruction
 
 Mandatory attribution rule: on apparent errors, audit actual constructor, carrier,
 coordinate normalization, multiplication order, path endpoints, scale and gauge
@@ -892,7 +1207,7 @@ section, real minimizer and propagator remain OPEN. No radius shrink,
 new kernel acceptance, CI or Clay endpoint promotion.
 
 
-### 2026-11-20 — CMP102 Eq(7) and Bishop donor reconciliation
+#### 2026-11-20 — CMP102 Eq(7) and Bishop donor reconciliation
 
 Exact donor heads inspected: #1478 fb374e50e59a98e2b8a1eee215c77428c5728b68,
 #1529 0626c465c2721525f432bfef57d96f02d24fbe3d,
@@ -931,7 +1246,7 @@ Root-free analytic weld remains open; no new kernel acceptance, CI, radius
 reduction or Clay promotion. Constructor/geometry audit before changing math.
 
 
-### 2026-11-20 — reuse CMP99/CMP102/Cauchy and literal small-field complement
+#### 2026-11-20 — reuse CMP99/CMP102/Cauchy and literal small-field complement
 
 At e746c117 the actual BalabanClayGate4LiteralWilsonLargeFieldPredicateExact
 defines LargePlaquette as threshold² <= literalChordalDistanceSq of the
@@ -972,7 +1287,7 @@ links. This audit does not assert new formal complement code, donor transplant,
 kernel acceptance, radius reduction, CI or physical gate closure.
 
 
-### 2026-11-20 — literal rational small-field complement implemented
+#### 2026-11-20 — literal rational small-field complement implemented
 
 In BalabanClayGate4LiteralWilsonLargeFieldPredicateExact, add SmallPlaquette,
 notLargeImpliesSmall, smallImpliesNotLarge, goodBlockOwnedPlaquetteSmall,
@@ -986,7 +1301,7 @@ and scaleAdjustedThreshold identification remain open. Source-written,
 Agda kernel pending; no CI or physical gate promotion.
 
 
-### 2026-11-20 — literal bad-component complement weld
+#### 2026-11-20 — literal bad-component complement weld
 
 Source commit 4303ce641148: BalabanClayGate4LiteralWilsonLargeFieldPredicateExact
 now exposes OutsideWilsonComponents, outsideWilsonComponentsImpliesGood,
@@ -1009,7 +1324,7 @@ propagator remain open. Source-written only; exact-head Agda pending,
 no CI and no physical gate promotion.
 
 
-### 2026-11-20 — enlarged-component complement and boundary support
+#### 2026-11-20 — enlarged-component complement and boundary support
 
 BalabanClayGate4RBoundarySupportExtractionExact now defines
 OutsideAllWilsonEnlargements on the original Wilson bad components and
@@ -1028,7 +1343,7 @@ No new analytic assumptions, reduced radii, or physical gate promotion.
 Agda kernel and CI not run.
 
 
-### 2026-11-20 — finite periodic regular-domain producer
+#### 2026-11-20 — finite periodic regular-domain producer
 
 The existing RBoundarySupportExtraction owner now contains PeriodicRegularProducer.
 BadSeedWithin combines original Wilson badness and bounded reach on the original
@@ -1049,7 +1364,7 @@ holonomy remain separate. Source-written, kernel pending; no CI, radius
 reduction, or physical gate promotion.
 
 
-### 2026-11-20 — native root-free quaternion specialization
+#### 2026-11-20 — native root-free quaternion specialization
 
 BalabanCMP98Path13BishopNativeSourceExact now constructs quaternionW from
 the unscaled native Lie vector, proves quaternionWQuarterAdjoint and
@@ -1066,7 +1381,7 @@ preceding-scale domain and mixed-scale incidence remain OPEN.
 No radius reduction or new analytic authority. Source-written; kernel pending.
 
 
-### 2026-11-20 — CMP102 complementary factorial coefficient reconciliation
+#### 2026-11-20 — CMP102 complementary factorial coefficient reconciliation
 
 Pinned donor: PR #1529 8fd6176551c643e72700a1410fb32d9b69e0480f, DASHI/Foundations/BishopFiniteEvenOddSeriesReindexExact.agda (originalBishopFiniteEvenOddSumReindex). Its only repository-module dependency, BalabanClayGate4BishopHalfRadiusRealEstimatesExact, has identical blob e5a4cf2f871fb4ce2892ed7a0183257b331b5848 on both branches. Transfer the donor unchanged. PR #1478 is merged; do not assume its complete dependency closure is present on this older YM branch. The local BishopExponentialBinomialCoefficientExact already supplies embeddedInverseFactorialProductBinomial and expConvolutionTermBinomial; prefer these real owners to importing the complex capstone.
 
@@ -1077,7 +1392,7 @@ Shared Paper 9 observation: multiplication by t in R[t]/(t^2-z) has matrix [[0,z
 Acceptance: unchanged parity donor source transfer only; signed specialization, shifted Cauchy limit, native quaternion unit norm, chord, exponential identification and actual physical CMP102 domain attachment OPEN. No kernel/CI acceptance or Clay promotion; original physical radius retained.
 
 
-### 2026-11-20 — CMP102 signed finite convolution specialization
+#### 2026-11-20 — CMP102 signed finite convolution specialization
 
 New source-written owner: DASHI/Foundations/BishopSignedFactorialConvolutionExact.agda.
 It reuses finiteExponentialCauchyCoefficient, expTermCongruent, expTermZeroAtPositive, finSumIsSeriesOf and originalBishopFiniteEvenOddSumReindex. signedPositiveDegreeZero specializes at (1,-1); inclusiveParity retains the final endpoint; signedInclusiveEvenDegreeZero joins these on the original Bishop sum. Existing vendor/Bishop and DASHI donor attribution retained. No new carrier, axiom, radius division or representation-specific Monster dependency.
@@ -1087,7 +1402,7 @@ Independent local Python Fraction regression: 128 inclusive parity checks, 128 o
 For the actual signed shifted aSeries/bSeries, the next Agda cut must identify every parity summand with the original shifted factorial coefficient, including degree zero and the two boundary terms, then transport through the same-series Cauchy limits. The bracket coefficient is (-1)^(n+1) times the inclusive signed convolution at degree 2n+2. Shifted Agda identity, analytic normalization, native unit norm/chord, alternating bound and physical CMP102 attachment remain OPEN. Agda executable unavailable locally; no kernel or CI acceptance. No Clay promotion.
 
 
-### 2026-11-20 — CMP102 original positive-coefficient endpoint cut
+#### 2026-11-20 — CMP102 original positive-coefficient endpoint cut
 
 Actual root-free series owner: BalabanCMP109BishopRootFreeSeriesExact, with positive aCoefficient(n)=1/(2n+2)! and bCoefficient(n)=1/(2n+3)!; term c X n carries X=-w_q. Added aBelowOneHalf by specializing the existing alternatingLimitBelowFirst on the same limit; aNonnegative already exists. No radius change.
 
@@ -1097,7 +1412,7 @@ Local independent Python Fraction reference executed: 128 even boundary/interior
 
 NEXT: prove the actual signedEvenRow ~= evenPart and signedOddRow ~= -oddPart, including natural complementary indices, and attach existing convergence to the original coefficient polynomials. Analytic G=0, unit quaternion, chord and physical CMP102 remain OPEN. Agda executable not found locally, so all new theorem bodies are source-written only; no CI or Clay promotion.
 
-### 2026-11-23 — CMP102 signed-row index weld and sign-bearing W4 lock
+#### 2026-11-23 — CMP102 signed-row index weld and sign-bearing W4 lock
 
 The rank-1 finite algebra weld was discharged in the exact rational reference `scripts/check_ym_cmp102_signed_row_witness_20261123.py`: 128/128 complementary-index partitions, 128/128 `signedEvenRow = evenPart`, 128/128 `signedOddRow = -oddPart`, 128/128 inclusive row cancellations and 128/128 shifted-bracket zeros. The universal reindex is elementary: for `m=2(n+1)`, even positions are the two `1/m!` endpoints plus `r=1..n` interior terms `1/((2r)!(2m-2r)!)` matching `a(r-1)a(n-r)`, while odd positions are the two `1/(m-1)!` endpoints plus `r=1..n-1` interior terms `-1/((2r+1)!(m-2r-1)!)` matching `-b(r-1)b(n-r-1)`; the `n=0` singleton odd row is the remaining endpoint. This is an exact finite-weld reference, not an Agda kernel receipt and not the analytic/physical CMP102 attachment.
 
