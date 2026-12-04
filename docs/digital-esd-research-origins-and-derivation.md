@@ -193,3 +193,8 @@ No final supported/narrowed/split/merged/defeated label is paid merely by an Agd
 Seven *source papers* in PR #341 =/= seven *principles*. Nine registry papers =/= nine independent empirical studies. Six EfS themes =/= complete EfS pedagogy. A source/case entry =/= reviewed source. Similar pathways =/= same learning mechanism. Same observed behaviour =/= same motive/agency. Collaboration email =/= publication permission. Source-written Agda =/= exact-head typecheck =/= empirical finding.
 
 **Research honesty criterion:** a collaborator with no DASHI background should be able to reconstruct every asserted inferential step from a named source, attributed relationship and explicit unpaid obligation, and should encounter an explicit **unknown** rather than an invented bridge.
+
+
+## 4 December 2026 — subsequent publication, not a rewritten derivation
+
+Pabel, Brown and Pryce's published humour article (DOI 10.24059/olj.v30i4.5276) provides a subsequent source version for the original humour fibre. The independent Corpus Loom, cross-paper derivation, seven candidate transferable principles and DASHI formal extensions are credited to Johl Brown / DASHI. Source authors retain their original scholarship and collaborative manuscript contributions remain separately attributable. See [publication reconciliation](digital-esd-humour-publication-reconciliation-20261204.md); historical exact-source snapshots and original support incidences are preserved.
