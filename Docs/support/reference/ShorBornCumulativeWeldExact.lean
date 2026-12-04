@@ -103,7 +103,7 @@ theorem literalTable_canonical (e W : ℕ) (N : ℕ+)
           rw [ZMod.val_mul]
           simp only [equiv, Equiv.trans_apply]
           change root N ^ ((k.val*i.val) % (N : ℕ)) = _
-          exact pow_eq_pow_mod (k.val*i.val) (rootPrimitive N).pow_eq_one
+          exact (pow_eq_pow_mod (k.val*i.val) (rootPrimitive N).pow_eq_one).symm
         rw [hchar]
         ring
 
@@ -233,6 +233,22 @@ theorem radix_original_observation (e W : ℕ) (N : ℕ+)
   apply tsum_congr
   intro k
   simp only [bornPMF_apply, hEq]
+
+-- No supplied normalization or half-turn witness at this entry.
+theorem canonical_radix_original_observation (e W : ℕ) (N : ℕ+)
+    (hN : (N : ℕ) = 2^e) (p : ZMod N → Fin W ≃ Fin W)
+    (T : Matrix (ZMod N) (Fin W) ℂ) (hT : 0 < totalMass T)
+    (event : ZMod N → Bool) :
+    let original := transform N (permuteTarget p (transform N T))
+    let compiled := radixCanonical e W N hN butterflyScale
+      (permuteTarget p (radixCanonical e W N hN butterflyScale T))
+    ∃ hO : 0 < totalMass original, ∃ hC : 0 < totalMass compiled,
+      compiled = original ∧ weights compiled = weights original ∧
+      eventLaw compiled hC event = eventLaw original hO event :=
+  radix_original_observation e W N hN butterflyScale
+    (butterflyScale_power e N hN) (canonicalHalfTurn e N hN) p T hT event
+
+#print axioms canonical_radix_original_observation
 
 #print axioms literalTable_canonical
 #print axioms radixCanonical_exact
