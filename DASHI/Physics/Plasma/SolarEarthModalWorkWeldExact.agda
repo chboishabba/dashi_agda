@@ -661,3 +661,23 @@ sharedIncidentLeakageDifference i l0 l1 = R.solve-∀ i l0 l1
 -- when an independently justified nonnegative unrecovered gap is used.
 actuatorChargeGap : (w l : ℚ) → (w + l) - w ≡ l
 actuatorChargeGap w l = R.solve-∀ w l
+
+
+-- Coarse temporal averaging removes a nonnegative within-bin moment.
+-- Centered first moment must vanish on the SAME weighted sample support.
+-- This is the scalar coordinate expansion, not an assertion that the
+-- instrument resolves sub-sample or aliased natural-source power.
+temporalMomentSplit : (w m x : ℚ) →
+  w * x * x ≡ w * m * m + (w * (x - m) * (x - m) + (w + w) * m * (x - m))
+temporalMomentSplit w m x = R.solve-∀ w m x
+
+-- Two fields with identical mean on a bin can have arbitrary variance.
+-- This exact pair is a nullspace of the equal-duration averaging map.
+temporalMeanNullPair : (m d : ℚ) →
+  (m + d) + (m - d) ≡ m + m
+temporalMeanNullPair m d = R.solve-∀ m d
+
+temporalNullPairEnergy : (m d : ℚ) →
+  (m + d) * (m + d) + (m - d) * (m - d)
+  ≡ (m * m + m * m) + (d * d + d * d)
+temporalNullPairEnergy m d = R.solve-∀ m d
