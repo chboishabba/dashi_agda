@@ -63,6 +63,41 @@ def radial(table,lmax,f,step,upper_gap=True):
     return A
 
 
+
+
+def radial_ground(table,lmax,f,step,ground_admittance,upper_gap=False):
+    """Open the actual lower radial face and close by a supplied coupled
+    ground admittance in the SAME spherical tangent harmonic coordinates.
+    Ground loss remains environmental; not a receiving port.
+    No physical ground model inferred from the reference atmosphere.
+    """
+    mm=modes(lmax);n=2*len(mm);nb=3 if upper_gap else 2
+    Y=np.asarray(ground_admittance,complex)
+    if Y.shape!=(n,n) or not np.isfinite(Y).all():
+        raise ValueError("ground harmonic support")
+    H=lambda A:(A+A.conj().T)/2
+    if np.linalg.eigvalsh(H(Y)).min() < -1e-10*max(np.linalg.norm(Y,2),1e-300):
+        raise ValueError("nonpassive ground")
+    A=np.zeros(((nb+1)*n,(nb+1)*n),complex)
+    gap=np.array([[98.,-300.,-300.,-300.],[150.,-300.,-300.,-300.]])
+    for j,(l,m) in enumerate(mm+mm):
+        for k,(t,lo,hi) in enumerate(((table,0.,60000.),(table,60000.,98000.),(gap,98000.,150000.))[:nb]):
+            B=(layer(t,'median',f,l,step,low=lo,high=hi,spherical=True) if j<len(mm) else te_layer(t,f,l,step,lo,hi))[0]
+            ix=[k*n+j,(k+1)*n+j];A[np.ix_(ix,ix)]+=B
+    Q=A.copy();Q[:n,:n]+=Y
+    if np.linalg.cond(Q[:n,:n])>1e12:raise ValueError("unresolved ground Schur inverse")
+    X=-np.linalg.solve(Q[:n,:n],Q[:n,n:])
+    U=np.vstack((X,np.eye(nb*n)))
+    effective=Q[n:,n:]+Q[n:,:n]@X
+    environmental=H(U.conj().T@H(A)@U)
+    ground=H(X.conj().T@H(Y)@X)
+    residual=np.linalg.norm(H(effective)-environmental-ground)/max(np.linalg.norm(H(effective)),1e-300)
+    if residual>1e-7:raise ValueError("unresolved ground work lift")
+    return dict(admittance=effective,ground_trace=X,ground_loss=ground,
+                atmosphere_loss=environmental,work_residual=float(residual),
+                physical_admission=False,continuum_certified=False)
+
+
 def solve(rows,table,lmax,step):
     Y,q=magnetic(rows,lmax,1.);n=len(Y);half=n//2;Ar=radial(table,lmax,7.83,step);A=Ar.copy();A[-n:,-n:]+=Y
     P=np.zeros((3*n,2));P[0,0]=1.;P[2*n,1]=1.;incident=np.array([1.,.3j]);x=np.linalg.solve(A+P@P.T,2*P@incident);out=incident-P.T@x
