@@ -7,7 +7,7 @@ from itertools import product
 from check_shor_native_general_cyclotomic import build,divide,add,mul,scale
 from check_cut60_reference_acceptance import admit
 from check_shor_native_all_order_family import construct
-from check_bishop_fast_pi_binary_split import MACHIN, enclosure
+from check_bishop_fast_pi_binary_split import MACHIN, enclosure, split, atan_naive
 
 class Refusal(Exception): pass
 
@@ -148,7 +148,28 @@ def grid(cuts,D):
     return out
 
 
+def precision_controls():
+    # Independent finite sum checks on the actual imported integer
+    # donor; no synthesized replacement for its merge output.
+    for k in (1,2,8,32,128,512,2048,1<<32,1<<64):
+        n=pi_terms(k)
+        c,r=pi_ball(k)
+        for q in (5,239):
+            p,d,t=split(q,0,n)
+            assert d>0 and Q(t,d)==atan_naive(q,n)
+            assert abs(p)<=d and abs(t)<=n*d
+            assert max(abs(p).bit_length(),d.bit_length(),abs(t).bit_length())<=pi_split_size_bound(k)
+        lo,hi=enclosure(MACHIN,(n,n))
+        assert c-r<=lo<=hi<=c+r
+        assert r<=Q(1,k)+Q(1,2**max(24,k.bit_length()+8))
+        if k<=512:
+            old,err=leibniz_pi_ball(k)
+            assert old-err<=c+r and c-r<=old+err
+        assert root_radius_bound(k,32+2*k.bit_length())<=Q(3,k)
+    print("PASS finite donor merge, outward interval, and root radius controls",flush=True)
+
 def main():
+    precision_controls()
     from sympy import Poly,QQ,Symbol,cyclotomic_poly
     z=Symbol('z');table,family_counts=construct(32)
     assert table==build(32)
