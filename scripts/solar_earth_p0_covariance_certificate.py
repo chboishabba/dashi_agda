@@ -106,7 +106,21 @@ def selftest():
     r=paired_response_margin(dict(baseline_model_J=90,candidate_model_J=110,common_scale=[1,1],
         differential_error_J=[-2,2],incremental_cost_J=[3,4],target_J=10,paired_frame_receipt="fixture"))
     assert r["incremental_J"]==["14","19"] and r["sufficient_relative_each_arm_error_radius"]=="3/100"
-    print("13 exact covariance/leakage/inventory/whole-funding/observation controls PASS")
+    c=dict(matched_forcing_receipt="fixture",common_boundary_receipt="fixture",
+        complete_work_partition_receipt="fixture",full_state_restoration_receipt="fixture",
+        best_passive_scope_receipt="fixture",best_passive_net_J=[3,4],
+        candidate=dict(signed_natural_J=[10,10],delivered_controller_J=[1,1],
+            useful_J=[8,8],nonuseful_J=[3,3],additional_external_cost_J=[1,1],
+            total_external_charge_J=[2,2],storage_change_J=[0,0]))
+    z=restored_boundary_margin(c)
+    assert z["absolute_J"]==["6","6"] and z["incremental_J"]==["2","3"] and z["conditional_status"]=="CONDITIONAL_ABOVE_TARGETS"
+    c["best_passive_net_J"]=None
+    assert restored_boundary_margin(c)["conditional_status"]=="UNKNOWN"
+    c["candidate"]["useful_J"]=[9,9]
+    try:restored_boundary_margin(c)
+    except ValueError:pass
+    else:raise AssertionError("inconsistent natural work ledger admitted")
+    print("16 exact covariance/leakage/inventory/whole-funding/observation controls PASS")
 
 
 def restored_leakage_bound(case):
@@ -287,13 +301,71 @@ def paired_response_margin(case):
                 physical_admission=False,exact_for_supplied_rational_bounds=True)
 
 
+
+def restored_boundary_margin(case):
+    """Direct whole-cycle evidence route, without identifying L,R,C separately.
+
+    Natural work is SIGNED on the complete independent source boundary;
+    outgoing natural flux is already subtracted there. Other energy inputs
+    must be in the controller ledger, not silently counted as natural.
+    A measured candidate need not reconstruct directional covariance or
+    the adaptive upper envelope. The comparison still needs a justified
+    best-passive bound and full-state restoration, not scalar return.
+    All supplied intervals are conditional rational evidence, not
+    authenticated here. An exclusion is for the supplied scope only.
+    """
+    for key in ("matched_forcing_receipt","common_boundary_receipt",
+                "complete_work_partition_receipt","full_state_restoration_receipt"):
+        if not case.get(key):raise ValueError("unpaid "+key)
+    def minus(a,b):return a[0]-b[1],a[1]-b[0]
+    def plus(a,b):return a[0]+b[0],a[1]+b[1]
+    def meet(a,b):
+        c=max(a[0],b[0]),min(a[1],b[1])
+        if c[0]>c[1]:raise ValueError("incompatible whole-cycle work intervals")
+        return c
+    def nonnegative(x):
+        a=interval(x)
+        if a[0]<0:raise ValueError("negative loss or useful output")
+        return a
+    a=case["candidate"]
+    if interval(a["storage_change_J"])!=(Q(0),Q(0)):raise ValueError("not restored energy")
+    natural=interval(a["signed_natural_J"]);delivered=interval(a["delivered_controller_J"])
+    useful=nonnegative(a["useful_J"]);loss=nonnegative(a["nonuseful_J"])
+    extra=nonnegative(a["additional_external_cost_J"])
+    charged=interval(a["total_external_charge_J"])
+    # Independently metered quantities must agree with the original
+    # restored first-law and external-charge partitions.
+    useful=meet(useful,minus(plus(natural,delivered),loss))
+    charged=meet(charged,plus(delivered,extra))
+    net=meet(minus(useful,charged),minus(minus(natural,loss),extra))
+    base=case.get("best_passive_net_J")
+    inc=None if base is None else minus(net,interval(base))
+    if base is not None and not case.get("best_passive_scope_receipt"):
+        raise ValueError("unpaid best passive comparison")
+    absolute_target=rational(case.get("absolute_target_J",0))
+    incremental_target=rational(case.get("incremental_target_J",0))
+    if min(absolute_target,incremental_target)<0:raise ValueError("negative target")
+    excluded=net[1]<=absolute_target or (inc is not None and inc[1]<=incremental_target)
+    positive=inc is not None and net[0]>absolute_target and inc[0]>incremental_target
+    return dict(absolute_J=list(map(str,net)),
+                incremental_J=None if inc is None else list(map(str,inc)),
+                consistent_useful_J=list(map(str,useful)),
+                consistent_total_charge_J=list(map(str,charged)),
+                conditional_status="CONDITIONAL_ABOVE_TARGETS" if positive else
+                    "CONDITIONAL_EXCLUDED" if excluded else "UNKNOWN",
+                best_passive_unresolved=base is None,
+                physical_admission=False,restoration_certified=False,
+                exact_for_supplied_rational_intervals=True)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--input",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.selftest:selftest()
     else:
         if not a.input or not a.out:p.error("input and out")
         case=json.loads(a.input.read_text())
-        r=(wave_flux_fibre(case) if "signed_net_J" in case else
+        r=(restored_boundary_margin(case) if "matched_forcing_receipt" in case and "candidate" in case and "signed_natural_J" in case["candidate"] else
+           wave_flux_fibre(case) if "signed_net_J" in case else
            paired_response_margin(case) if "differential_error_J" in case else
            whole_funding(case) if "independent_boundaries" in case else
            inventory_separation(case) if "inventory_map" in case else
