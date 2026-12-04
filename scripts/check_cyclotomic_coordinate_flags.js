@@ -134,6 +134,9 @@ function coordinateFlags(api, hnfApi) {
     const G=[[4n,2n],[2n,10n]],Z=[[-1n,0n],[0n,-1n]];
     const w=build(G,Z,1);ck(w.status==="certified");ck(w.dets.join(",")==="4,36");
     ck(build(G,Z,1,0).status==="budget_exhausted");
+    // A semistable hexagonal lattice cannot be certified by a strict rank-one flag.
+    // Its first length square is 4, whereas the projected length square is 3.
+    ck(build([[4n,2n],[2n,4n]],Z,1).status==="decreasing_slope");
     // In a dense action chart coordinate closure can force a larger SCC.
     ck(components([[0n,1n],[1n,1n]]).map(x=>x.length).join(",")==="2");
     return {fixtures,certified,status,checks,probes};
