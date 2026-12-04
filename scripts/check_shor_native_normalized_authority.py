@@ -104,12 +104,73 @@ def original_table_controls(C,target_count,slots):
     return n*(target_count+1),sum(x is not None for x in g),sum(x is None for x in g)
 
 
+
+def uniform_reciprocal_checks(table):
+    """Replay cancellation of the actual predecessor product at inverse root."""
+    roots=prior_factors=0
+    for M,p in table.items():
+        def times(a,b):return reduced(p,mul(a,b))
+        def root(k):return reduced(p,ONE+[Q(0)]*(k%M))
+        def star(a):
+            out=[]
+            for k,c in enumerate(reversed(a)):out=add(out,scale(root(-k),c))
+            return out
+        assert star(binomial(M))==[]
+        P=ONE;U=ONE
+        for d in range(1,M):
+            w=difference_inverse(table,M,d)
+            assert times(root(-d),root(d))==ONE
+            # From w*(z^d-1)=1, the inverse of z^(-d)-1 is -(w+1).
+            b=star(binomial(d));v=scale(add(w,ONE),-1)
+            assert times(b,v)==ONE;roots+=1
+            if M%d==0:
+                q,r=divide(table[d],binomial(d));assert not r
+                a=star(table[d]);u=times(star(q),v)
+                assert times(a,u)==ONE
+                P=times(P,a);U=times(U,u);prior_factors+=1
+        assert times(P,U)==ONE
+        assert times(P,star(p))==star(binomial(M))
+        assert times(U,times(P,star(p)))==star(p)==[]
+    return roots,prior_factors
+
+
+def uniform_orientation_checks(C):
+    n=C.n;phase=lambda i,j:C.root(4*i*j)
+    count=0
+    for i in range(n):
+        for j in range(n):
+            terms=[]
+            for k in range(n):
+                left=C.times(phase(i,n-k),phase(k,j))
+                right=C.times(phase(i,k),phase(k,n-j))
+                a=C.times(C.star(phase(k,i)),phase(k,j))
+                b=C.times(C.star(phase(k,j)),phase(k,i))
+                assert left==a and right==b
+                assert a==phase(k,j-i) and b==phase(k,i-j)
+                terms.append(a);count+=1
+            assert C.fold(terms)==([Q(n)] if i==j else [])
+    return count
+
+
+def folded_receipt(C):
+    n=C.n;M=4*n;H=[]
+    for a in range(2*n):H=add(H,ONE+[Q(0)]*((a*a)%M))
+    raw=mul(add(ONE,scale(ONE+[Q(0)]*n,-1)),H)
+    u,f=divide(C.p,raw)
+    v,alpha=divide(C.p,scale(f,Q(1,2*n)))
+    q=add(u,scale(v,2*n))
+    assert alpha==C.alpha
+    assert raw==add(scale(alpha,2*n),mul(C.p,q))
+
+
 def main():
     table,_=construct(32);checks=phase_checks(table)
+    roots,prior=uniform_reciprocal_checks(table);orientations=0
     matrices=adjoints=stars=entries=accepted=refused=0
     for n in range(1,9):
         C=Carrier(n,table);C.positive((8,32,128,512))
         m,a=matrix_checks(C);matrices+=m;adjoints+=a;stars+=conjugation_checks(C)
+        orientations+=uniform_orientation_checks(C);folded_receipt(C)
         for slots in ([1]*n,[1+(x%3) for x in range(n)]):
             e,y,z=original_table_controls(C,3,slots);entries+=e;accepted+=y;refused+=z
         # Inversion and adjoint do not identify the positive branch.
@@ -121,5 +182,6 @@ def main():
         else:raise AssertionError('negative normalization accepted')
         print('dimension',n,'PASS, negative branch refused',flush=True)
     assert accepted+refused==1024
+    print('UNIFORM ROUTE CONTROLS',roots,'reciprocal binomial units;',prior,'predecessor factor units;',len(table),'modulus cancellations;',orientations,'phase pair triples;',8,'folded conservation receipts',flush=True)
     print('PASS',checks,'difference inverse/order/sum triples;',matrices,'matrix products;',adjoints,'adjoint entries;',stars,'basis conjugation comparisons;',entries,'literal amplitude entries;',accepted,'admitted;',refused,'refused',flush=True)
 if __name__=='__main__':main()
