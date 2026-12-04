@@ -816,6 +816,130 @@ function projectionCampaign(){
   return {small,deltaChecks,rows}
  }
 
+
+ // §46: complement/glue directly in forbidden affine-flat coordinates.
+ // Linear clauses / affine resolution: Beame & Sun, SAT 2026,
+ // DOI 10.4230/LIPIcs.SAT.2026.5; arXiv:2605.15002v2.
+ // Bucket elimination: Dechter 1999. DASHI integration with existing
+ // source extraction, SCC, signed chart and original reopening.
+ function flatKernel(n,B){
+  const pay=()=>B.pay(n+1),sig=R=>{B.pay(1+R.length*(n+1));return R.map(([a,b])=>a+':'+b).join(',')};
+  function canon(R){
+   let M=new Map();
+   for(let [a,b] of R){
+    pay();while(a){pay();let k=a.toString(2).length;if(!M.has(k)){M.set(k,[a,b]);break}
+     let [u,v]=M.get(k);a^=u;b^=v}
+    if(!a&&b)return null;
+   }
+   let ks=[...M.keys()].sort((a,b)=>a-b);B.pay(1+ks.length*ks.length);
+   for(let i=0;i<ks.length;i++)for(let j=i+1;j<ks.length;j++){
+    pay();let [a,b]=M.get(ks[j]);if(a&bit(ks[i])){let [u,v]=M.get(ks[i]);M.set(ks[j],[a^u,b^v])}
+   }
+   return ks.map(k=>M.get(k));
+  }
+  function holds(R,x){return R.every(([a,b])=>{pay();return par(a&x)===b})}
+  // Union of two distinct parallel affine cosets is one affine flat
+  // over GF(2). Pair the differing right hand sides, then drop one row.
+  function clean(F,merge=true){
+   let D=new Map();
+   for(let R of F){B.pay();if(R===null)continue;if(!R.length)return [[]];D.set(sig(R),R)}
+   if(!merge)return [...D.values()];
+   while(true){
+    let groups=new Map(),changed=false;
+    for(let [k,R] of D){B.pay(1+R.length*(n+1));let s=R.map(r=>String(r[0])).join(','),q=groups.get(s);
+     if(!q){groups.set(s,[k,R]);continue}
+     let [j,S]=q,p=R.findIndex((r,i)=>r[1]!==S[i][1]);ck(p>=0,'distinct cosets');
+     let T=canon(R.flatMap(([a,b],i)=>i===p?[]:[[a^(b!==S[i][1]?R[p][0]:0n),b^(b!==S[i][1]?R[p][1]:0)]]));
+     ck(T!==null&&T.length===R.length-1,'parallel union');D.delete(k);D.delete(j);if(!T.length)return [[]];D.set(sig(T),T);changed=true;break;
+    }if(!changed)return [...D.values()];
+   }
+  }
+  // Forbidden pivot bit is e(x); tail is an affine support not using v.
+  function split(R,v){
+   let p=R.findIndex(([a])=>{pay();return Boolean(a&bit(v))});
+   if(p<0)return null;
+   let [a,b]=R[p],tail=R.flatMap(([u,w],i)=>{pay();return i===p?[]:[[u&bit(v)?u^a:u,u&bit(v)?w^b:w]]});
+   return {tail,a:a^bit(v),b};
+  }
+  function step(F,v,merge=true){
+   let A=[],rest=[];
+   for(let R of F){B.pay();let z=split(R,v);if(z)A.push(z);else rest.push(R)}
+   // Both pivot values forbidden iff two active supports prescribe
+   // opposite forbidden bits. The third (disagreement) row is essential.
+   let pairs=0;
+   for(let i=0;i<A.length;i++)for(let j=i+1;j<A.length;j++){
+    B.pay();let P=A[i],Q=A[j];pairs++;
+    let R=canon([...P.tail,...Q.tail,[P.a^Q.a,1^P.b^Q.b]]);
+    if(R!==null)rest.push(R);
+   }
+   return {F:clean(rest,merge),trace:{v,A},pairs}
+  }
+  function reopen(trace,x){
+   for(let i=trace.length-1;i>=0;i--){
+    let {v,A}=trace[i],forbidden=null;
+    for(let P of A){B.pay();if(holds(P.tail,x)){pay();let b=par(P.a&x)^P.b;ck(forbidden===null||forbidden===b,'both pivot bits forbidden');forbidden=b}}
+    x&=~bit(v);if(forbidden===0)x|=bit(v);pay();
+   }return x
+  }
+  const accepts=(F,x)=>!F.some(R=>holds(R,x));
+  function project(F,free,adaptive=true,merge=true){
+   F=clean(F,merge);let trace=[],pairs=0,peak=F.length,peakRows=F.reduce((s,r)=>s+r.length,0);
+   while(free.length&&!F.some(r=>!r.length)){
+    let v=free[0];if(adaptive){
+     let C=new Map(free.map(i=>[i,0]));
+     for(let R of F){let m=0n;for(let [a] of R){pay();m|=a}while(m){pay();let t=m&-m,k=t.toString(2).length;if(C.has(k))C.set(k,C.get(k)+1);m^=t}}
+     for(let i of free){B.pay();if(C.get(i)<C.get(v))v=i}
+    }
+    free=free.filter(i=>i!==v);B.pay(1+free.length);
+    let z=step(F,v,merge);F=z.F;trace.push(z.trace);pairs+=z.pairs;peak=Math.max(peak,F.length);peakRows=Math.max(peakRows,F.reduce((s,r)=>s+r.length,0));
+   }
+   return {F,trace,pairs,peak,peakRows}
+  }
+  return {canon,clean,step,reopen,accepts,project}
+ }
+ function affineFlatSolve(n,input,cap,adaptive=true){
+  let B=new Work(cap),stats={};
+  try{
+   let F=source(n,input,B),I=implicationChart(n,F,B),kind='affine-flat-empty';
+   if(I.bad)return {status:'EMPTY',receipt:{kind,adaptive},work:cap-B.left,stats};
+   if(I.binary){B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,I.x));return {status:'WITNESS',witness:String(I.x),work:cap-B.left,stats}}
+   let R=extract(F,B),A=basis(n,R.map(row).concat(I.rows),B),K=flatKernel(n,B);
+   if(A.bad!==null)return {status:'EMPTY',receipt:{kind,adaptive},work:cap-B.left,stats};
+   let forms=[],free=[];
+   for(let i=1;i<=n;i++){let q=A.reduce(bit(i),0);forms.push(q);if(q[0]===bit(i)&&q[1]===0)free.push(i)}
+   let H=F.map(c=>K.canon(c.map(l=>{let [a,b]=forms[Math.abs(l)-1];return [a,b^Number(l<0)]})));
+   let z=K.project(H,free,adaptive);stats={rank:A.rank,free:free.length,pairs:z.pairs,peak:z.peak,peakRows:z.peakRows};
+   if(!K.accepts(z.F,0n))return {status:'EMPTY',receipt:{kind,adaptive},work:cap-B.left,stats};
+   let y=K.reopen(z.trace,0n),x=0n;
+   for(let i=0;i<n;i++){B.pay(n+1);if(par(forms[i][0]&y)^forms[i][1])x|=bit(i+1)}
+   B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),'literal affine-flat reopen');
+   return {status:'WITNESS',witness:String(x),work:cap-B.left,stats};
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+ }
+ function flatCampaign(){
+  let seed=460369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},checks=0,unions=0,reopens=0,original=0,rows=[];
+  for(let n=1;n<=6;n++)for(let t=0;t<50;t++){
+   let B=new Work(100000000),K=flatKernel(n,B),F=seq(rnd(9)).map(()=>K.canon(seq(rnd(4)).map(()=>[BigInt(rnd(1<<n)),rnd(2)]))).filter(x=>x!==null),v=1+rnd(n),C=K.clean(F);
+   let z=K.step(C,v);
+   for(let x=0n;x<1n<<BigInt(n);x++){
+    ck(K.accepts(F,x)===K.accepts(C,x),'parallel union equivalence');unions++;
+    let l=x&~bit(v),h=l|bit(v),want=K.accepts(F,l)||K.accepts(F,h);
+    ck(K.accepts(z.F,l)===want,'exact projected complement');checks++;
+    if(want){let y=K.reopen([z.trace],l);ck(K.accepts(F,y)&&((y^l)&~bit(v))===0n,'exact reverse');reopens++}
+   }
+   let Q=seq(rnd(4*n+1)).map(()=>seq(1+rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),q=affineFlatSolve(n,Q,10000000),truth=seq(1<<n).some(x=>valid(Q,BigInt(x)));
+   ck(q.status===(truth?'WITNESS':'EMPTY'),'original classification');
+   if(truth)ck(valid(Q,BigInt(q.witness)));else ck(verifyUnit(n,Q,q.receipt,new Work(10000000)),'original empty replay');original++;
+  }
+  // Direct XNF long parallel cosets: clauses can stay linear rather
+  // than expand into exponentially many ordinary clauses.
+  for(let n of [8,16,32,64]){
+   let B=new Work(100000000),K=flatKernel(n,B),m=(1n<<BigInt(n))-1n,F=[K.canon([[m,0],[1n,0]]),K.canon([[m,0],[1n,1]])],C=K.clean(F);
+   ck(C.length===1&&C[0].length===1&&C[0][0][0]===m&&C[0][0][1]===0,'parity completion');rows.push({n,flats:C.length,rank:C[0].length,work:B.cap-B.left})
+  }
+  return {checks,unions,reopens,original,rows}
+ }
+
 function globalAcquire(n,input,cap,frontierFirst=false){
   let B=new Work(cap),attempts=[],modes=frontierFirst?['implication-factor','frontier','affine-factor','projection-hybrid','geometry','learned']:['affine-factor','projection-hybrid','geometry','learned'];
   for(let j=0;j<modes.length;j++){
@@ -833,6 +957,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='affine-flat')return affineFlatSolve(n,input,cap);
  if(mode==='core-acquire')return coreAcquire(n,input,cap);
  if(mode==='signed-core')return signedCoreWalk(n,input,cap);
  if(mode==='quotient-joint')return quotientJointSolve(n,input,cap);
@@ -903,6 +1028,7 @@ function unitChart(n,input,cap,sparse=false){
 }
 function verifyUnit(n,input,P,B){
  if(!P)return false;
+ if(P.kind==='affine-flat-empty'){let q=affineFlatSolve(n,input,B.left,P.adaptive!==false);B.pay(q.work);return q.status==='EMPTY'}
  if(P.kind==="majority-joint-empty"){let z=majorityGuardQuotient(n,input,B);return !!z&&!!P.inner&&P.inner.kind!=="majority-joint-empty"&&verifyUnit(z.n,z.F,P.inner,B)}
  if(P.kind==="joint-empty"){let z=jointNormalize(n,input,B);return z.terminal==="EMPTY"||z.terminal==="RESIDUAL"&&!!P.inner&&P.inner.kind!=="joint-empty"&&verifyUnit(n,z.F,P.inner,B)}
  if(P.kind==="no-growth-empty"||P.kind==="frontier-empty"){let z=noGrowthProject(n,input,B,P.kind==="frontier-empty");return z.F.length===1&&!z.F[0].length||!!P.inner&&P.inner.kind==="affine-factor-empty"&&verifyUnit(n,z.F,P.inner,B)}
@@ -1276,7 +1402,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1305,7 +1431,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--core-campaign")console.log(JSON.stringify(module.exports.coreCampaign()));
+  if(process.argv[2]==="--flat-campaign")console.log(JSON.stringify(module.exports.flatCampaign()));
+  else if(process.argv[2]==="--core-campaign")console.log(JSON.stringify(module.exports.coreCampaign()));
   else if(process.argv[2]==="--joint-campaign")console.log(JSON.stringify(module.exports.jointCampaign()));
   else if(process.argv[2]==="--implication-campaign")console.log(JSON.stringify(module.exports.implicationCampaign()));
   else if(process.argv[2]==="--frontier-campaign")console.log(JSON.stringify(module.exports.frontierCampaign()));
