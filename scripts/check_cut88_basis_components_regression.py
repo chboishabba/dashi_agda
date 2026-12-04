@@ -9,7 +9,7 @@ from check_cut86_coherent_rank import _plan,_replay
 from check_cut86_coherent_rank_regression import Budget
 from check_cut87_shared_gram import ChartGram,factor_plan,Demand
 from check_cut87_shared_gram_regression import fixture,work
-from check_cut88_basis_components import bordered,select_basis,components,ComponentObserver
+from check_cut88_basis_components import bordered,select_basis,components,ComponentObserver,select_component_observer
 from check_cut73_root_ticket import walk
 
 
@@ -54,8 +54,14 @@ def main():
     X=Budget();Y=Budget();assert components(S,B)[0]==((4,),(0,))
     assert match(S,lambda groups,M:ComponentObserver(S,groups,M),X,Y)==125
     print('depth62 component original/new total',work(X),work(Y),'inverse',X.paid['active_inverse'],Y.paid['active_inverse'],flush=True)
+    X=Budget();Y=Budget();decision=[]
+    def chosen(groups,M):
+        O,d=select_component_observer(S,groups,M,10000);decision.append(d);return O
+    assert match(S,chosen,X,Y)==125 and decision[0][0]=='components' and work(Y)<work(X)
+    print('charged component selection',decision[0],work(X),work(Y),flush=True)
     T=State(3,(2,0),[(Term(1),{(0,1,0,1):Q(1),(1,0,1,0):Q(-2)})],B);assert components(T,B)[0]==((2,0),)
     assert match(T,lambda groups,M:ComponentObserver(T,groups,M),B,B)==13
+    X=Budget();O,d=select_component_observer(T,tuple((i,i+3) for i in range(3)),X,10000);assert d[0]=='bypass'
     try:components(S,Budget(0))
     except Refusal:pass
     else:raise AssertionError('budget')
