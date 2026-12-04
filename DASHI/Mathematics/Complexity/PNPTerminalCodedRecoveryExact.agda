@@ -27,6 +27,8 @@ import DASHI.Mathematics.Complexity.CodedStandardPolynomialDeciderExact as Input
 import DASHI.Mathematics.Complexity.CodedStandardCanonicalInputExact as Start
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardRunExact as Run
 import DASHI.Mathematics.Complexity.StandardBlankTailBisimulationExact as BlankTail
+import DASHI.Mathematics.Complexity.GuardedStandardStartBlankTailExact as GuardStart
+import DASHI.Mathematics.Complexity.ConcreteTapeStandardLanguageEquivalenceExact as Language
 import DASHI.Mathematics.Complexity.PNPTerminalConsumerLeavesExact as Leaves
 import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
 import DASHI.Mathematics.Complexity.PNotEqualsNPClayCoreExact as Clay
@@ -451,3 +453,46 @@ transportWitnessHalt p fuel eq h
   record { steps = steps h ; finish = end ; fits = fits h
          ; execution = run ; quiescent = quiescentBlankTail p rel (quiescent h) }
   , refl , readOutputBlankTail p rel
+
+-- Actual canonical Cook source, rather than an arbitrary pair of
+-- configurations. Materialize a finite guard margin at the SAME fuel.
+guardedWitnessStart : (p : SearchCode) (f : Leaves.Source) (fuel : Nat) →
+  TM.StandardConfiguration (machine p)
+guardedWitnessStart p f fuel =
+  Language.guardedStandardStart
+    (Input.formulaInput (program p) (zeroBit p) (oneBit p) f) fuel
+
+canonicalGuardedWitnessEq : (p : SearchCode) (f : Leaves.Source) (fuel : Nat) →
+  BlankTail.ConfigurationBlankTailEq (initial p f) (guardedWitnessStart p f fuel)
+canonicalGuardedWitnessEq p f fuel =
+  GuardStart.guardedStandardStartBlankTailEq
+    (Input.formulaInput (program p) (zeroBit p) (oneBit p) f) fuel
+
+reverseWitnessEq : (p : SearchCode)
+  {x y : TM.StandardConfiguration (machine p)} →
+  BlankTail.ConfigurationBlankTailEq x y →
+  BlankTail.ConfigurationBlankTailEq y x
+reverseWitnessEq p eq = record
+  { BlankTail.stateEq = sym (BlankTail.stateEq eq)
+  ; BlankTail.scannedEq = sym (BlankTail.scannedEq eq)
+  ; BlankTail.leftEq = BlankTail.listBlankTailEqSym (BlankTail.leftEq eq)
+  ; BlankTail.rightEq = BlankTail.listBlankTailEqSym (BlankTail.rightEq eq) }
+
+canonicalToGuardedWitnessHalt : (p : SearchCode) (f : Leaves.Source) (fuel : Nat) →
+  (h : HaltReceipt (machine p) fuel (initial p f)) →
+  Σ (HaltReceipt (machine p) fuel (guardedWitnessStart p f fuel)) (λ h′ →
+    (steps h′ ≡ steps h) × (execute p fuel f ≡ readOutput p (finish h′)))
+canonicalToGuardedWitnessHalt p f fuel h
+  with transportWitnessHalt p fuel (canonicalGuardedWitnessEq p f fuel) h
+... | h′ , count , out =
+  h′ , count , trans (executeExact p fuel f (execution h) (quiescent h) (fits h)) out
+
+guardedToCanonicalWitnessHalt : (p : SearchCode) (f : Leaves.Source) (fuel : Nat) →
+  (h : HaltReceipt (machine p) fuel (guardedWitnessStart p f fuel)) →
+  Σ (HaltReceipt (machine p) fuel (initial p f)) (λ h′ →
+    (steps h′ ≡ steps h) × (execute p fuel f ≡ readOutput p (finish h)))
+guardedToCanonicalWitnessHalt p f fuel h
+  with transportWitnessHalt p fuel
+    (reverseWitnessEq p (canonicalGuardedWitnessEq p f fuel)) h
+... | h′ , count , out =
+  h′ , count , trans (executeExact p fuel f (execution h′) (quiescent h′) (fits h′)) (sym out)
