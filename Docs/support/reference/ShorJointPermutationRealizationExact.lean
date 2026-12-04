@@ -134,7 +134,7 @@ theorem routeRows_fixed {Q : ℕ} (goal : Equiv.Perm (Fin Q))
       apply ih cur
       rcases hx with hx | hx
       · rcases List.mem_cons.mp hx with rfl | hm
-        · exact Or.inr (h ▸ hj)
+        · exact Or.inr ((congrArg cur h).trans hj)
         · exact Or.inl hm
       · exact Or.inr hx
     · simp only [routeRows,dif_neg h]
@@ -152,7 +152,7 @@ theorem routeRows_fixed {Q : ℕ} (goal : Equiv.Perm (Fin Q))
             intro eq
             apply hi
             apply goal.injective
-            exact hx.symm.trans (eq ▸ hj)
+            exact hx.symm.trans ((congrArg cur eq).trans hj)
           exact Or.inr (by
             change cur (Equiv.swap i j x) = goal x
             rw [Equiv.swap_apply_of_ne_of_ne hi hne,hx])
@@ -490,6 +490,47 @@ theorem joint_clean_prefix {e W : ℕ} (a w : ℂ)
   intro T
   unfold Stages.execute
   rw [hf,hf,actualOracleTrace_exact]
+
+-- The final trace is now an actual constructor, not merely an
+-- existential circuit. All costs below use its literal list length.
+def binaryJointStages {e W : ℕ} (a w : ℂ)
+    (ha : star a = a) (hs : a*a+a*a = 1) (hw : star w*w = 1)
+    (clean : Fin W) (target : Fin (2^e) → Fin W)
+    (apart : ∀ i, clean ≠ target i) : Stages (2^e) W :=
+  let ft := liftRows (W := W)
+    (binaryGateTrace a w e ha hs hw ++ outputTrace e)
+  ⟨ft,actualOracleTrace clean target apart,ft⟩
+
+theorem binaryJointStages_exact {e W : ℕ} (a w : ℂ)
+    (ha : star a = a) (hs : a*a+a*a = 1) (hw : star w*w = 1)
+    (ht : HalfTurn e w) (clean : Fin W) (target : Fin (2^e) → Fin W)
+    (apart : ∀ i, clean ≠ target i) (T : Table (2^e) W) :
+    (binaryJointStages a w ha hs hw clean target apart).execute T =
+      literalTable a w e
+        (fun i j => literalTable a w e T i (Equiv.swap clean (target i) j)) := by
+  have hf : ∀ U : Table (2^e) W,
+      jointRun (liftRows (W := W)
+        (binaryGateTrace a w e ha hs hw ++ outputTrace e)) U =
+        literalTable a w e U := by
+    intro U
+    rw [liftRows_exact,run_append,outputTrace_exact]
+    ext k j
+    exact binaryGateTrace_fourier a w e ha hs hw ht U k j
+  unfold binaryJointStages Stages.execute
+  rw [hf,hf,actualOracleTrace_exact]
+
+theorem binaryJointStages_count {e W : ℕ} (a w : ℂ)
+    (ha : star a = a) (hs : a*a+a*a = 1) (hw : star w*w = 1)
+    (clean : Fin W) (target : Fin (2^e) → Fin W)
+    (apart : ∀ i, clean ≠ target i) :
+    (binaryJointStages a w ha hs hw clean target apart).trace.length =
+      2*((butterflyCount e+(outputTrace e).length)*W)+2^e := by
+  simp only [binaryJointStages,Stages.trace,List.length_append,
+    liftRows_count,binaryGateTrace_count,actualOracleTrace_count]
+  ring
+
+#print axioms binaryJointStages_exact
+#print axioms binaryJointStages_count
 
 #print axioms actualOracleTrace_exact
 #print axioms actualOracleTrace_count
