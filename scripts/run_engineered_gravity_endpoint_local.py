@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w95_validated_normal.py",
+    "check_engineered_gravity_w95_source_compatibility.py",
     "check_engineered_gravity_w94_joint_boundary.py",
     "check_engineered_gravity_w93_f8_normal.py",
     "check_engineered_gravity_w92_adm_wall.py",
@@ -192,6 +194,8 @@ CORE=(
     "check_tov_polar_localization_sweep.py",
 )
 RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w95_validated_normal.py",
+    "check_engineered_gravity_w95_source_compatibility.py",
     "check_engineered_gravity_w94_joint_boundary.py",
     "check_engineered_gravity_w93_f8_normal.py",
     "check_engineered_gravity_w92_adm_wall.py",
@@ -233,6 +237,7 @@ def main():
     p.add_argument("--only",action="append",default=[])
     p.add_argument("--w69-archive",type=Path,help="Exact historical W69 ZIP; default is repository artifact path")
     p.add_argument("--native-histories",action="store_true",help="Opt in to original G3/G4 finite captures and pinned downstream consumers")
+    p.add_argument("--f8-source",type=Path,help="Original complete source.npz for independent W95 source-side receiver (otherwise controls only)")
     args=p.parse_args()
     if args.timeout<=0: raise ValueError("positive timeout required")
     root=Path(__file__).resolve().parent
@@ -271,6 +276,10 @@ def main():
     archive_checks={"check_engineered_gravity_w88_dipole.py","check_engineered_gravity_w89_canonical_weld.py"}
     if archive_checks.intersection(names):
         identity["w69_archive_sha256"]=hashlib.sha256(archive.read_bytes()).hexdigest() if archive.is_file() else None
+    if args.f8_source is not None:
+        source=args.f8_source.resolve()
+        if not source.is_file():raise SystemExit("missing original F8 source packet")
+        identity["f8_source_sha256"]=hashlib.sha256(source.read_bytes()).hexdigest()
     if args.resume and identity["dirty"]: raise SystemExit("resume requires clean tracked checkout")
     old=json.loads(ledger.read_text()) if args.resume and ledger.exists() else {}
     if old and old.get("identity")!=identity: raise SystemExit("stale ledger identity; use new work directory")
@@ -313,6 +322,9 @@ def main():
                 receipt.unlink(missing_ok=True)
                 command.extend(["--receipt",str(receipt)])
             if name in archive_checks:command.extend(["--archive",str(archive)])
+            if name=="check_engineered_gravity_w95_source_compatibility.py":
+                rec["scope"]="source-only diagnostics" if args.f8_source is not None else "manufactured controls only; actual F8 source not supplied"
+                if args.f8_source is not None:command.extend(["--source",str(source)])
             if name=="check_engineered_gravity_w94_joint_boundary.py":
                 # Consume the exact committed historical W93 receipt, not a
                 # fresh machine-dependent floating point root locator result.
