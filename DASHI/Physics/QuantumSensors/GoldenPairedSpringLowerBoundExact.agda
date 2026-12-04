@@ -11,6 +11,15 @@ import Data.Rational.Properties as R
 open import Relation.Binary.PropositionalEquality using (subst; sym; trans)
 import DASHI.Physics.QuantumSensors.NVGoldenQuadraticActionExact as H
 import DASHI.Physics.YangMills.BalabanRationalLDLCertificate as LDL
+open import Relation.Nullary using (yes; no)
+open import Data.Empty using (⊥-elim)
+open import Agda.Builtin.Equality using (refl)
+
+-- Explicit rational comparison reduces on the original literal two.
+twoNN : 0ℚ ≤ H.two
+twoNN with R._≤?_ 0ℚ H.two
+... | yes p = p
+... | no n = ⊥-elim (n (R.<⇒≤ (R.positive⁻¹ H.two)))
 
 gap : (x y : ℚ) →
   H.two * (H.square x + H.square y) - H.square (x - y) ≡ H.square (x + y)
@@ -29,7 +38,7 @@ weightedGapNonnegative k l x y lNN gapNN =
     (subst (λ z → z ≤ H.two * (k - l) * H.square x + l * H.square (x + y))
       (R.+-identityˡ 0ℚ)
       (R.+-mono-≤
-        (R.0≤*0≤ (R.0≤*0≤ (R.nonNegative⁻¹ H.two) gapNN) (LDL.squareNonnegative x))
+        (R.0≤*0≤ (R.0≤*0≤ twoNN gapNN) (LDL.squareNonnegative x))
         (R.0≤*0≤ lNN (LDL.squareNonnegative (x + y)))))
 
 -- Universal minimum-weight comparison, allowing different coefficients
