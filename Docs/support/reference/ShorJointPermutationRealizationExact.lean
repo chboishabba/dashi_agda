@@ -60,6 +60,49 @@ theorem permutation_realization {Q W : ℕ} (p : Equiv.Perm (Fin Q)) :
     rw [hgs, swapGate_action]
     rfl
 
+-- The logical output addresses of the actual recursive compiler
+-- are a finite permutation, not an independently supplied shuffle.
+def logicalFin (e : ℕ) (k : Fin (2^e)) : Fin (2^e) :=
+  ⟨logicalAddress e k.val, logicalAddress_bound e k.val k.isLt⟩
+
+theorem logicalFin_injective (e : ℕ) : Function.Injective (logicalFin e) := by
+  intro i j h
+  apply Fin.ext
+  exact logicalAddress_injective e i.val j.val i.isLt j.isLt (congrArg Fin.val h)
+
+def logicalPerm (e : ℕ) : Equiv.Perm (Fin (2^e)) :=
+  Equiv.ofBijective (logicalFin e)
+    ⟨logicalFin_injective e, Finite.surjective_of_injective (logicalFin e) (logicalFin_injective e)⟩
+
+-- Reuse the existing finite transposition realization, rather than
+-- postulating the address gather as an elementary operator.
+theorem logical_output_realization (e W : ℕ) :
+    ∃ gs : List (Gate (2^e)), ∀ (T : Table (2^e) W) k j,
+      run gs T k j = T (logicalFin e k) j := by
+  exact permutation_realization (W := W) (logicalPerm e)
+
+-- Apply the recursive trace per column, retaining the physical row
+-- chart. Its natural-order receiver is now an actual swap realization.
+def addressedTable (a w : ℂ) (e : ℕ) (T : Table (2^e) W) : Table (2^e) W :=
+  fun i j => addressRun a (addressCompile e w id)
+    (fun k => if hk : k < 2^e then T ⟨k,hk⟩ j else 0) i.val
+
+theorem addressed_output_exact (a w : ℂ) (e W : ℕ)
+    (ht : HalfTurn e w) :
+    ∃ gs : List (Gate (2^e)), ∀ T : Table (2^e) W,
+      run gs (addressedTable a w e T) = literalTable a w e T := by
+  obtain ⟨gs,hgs⟩ := logical_output_realization e W
+  refine ⟨gs,?_⟩
+  intro T
+  ext k j
+  rw [hgs]
+  exact addressCompile_fourier a w e
+    (fun i => if hi : i < 2^e then T ⟨i,hi⟩ j else 0) ht k.val k.isLt
+
+#print axioms logicalFin_injective
+#print axioms logical_output_realization
+#print axioms addressed_output_exact
+
 -- The joint coordinate chart makes the preceding theorem available to
 -- permutations of full finite tables. This is a finite linear-algebra
 -- result; no particular algorithmic or physical cost is inferred.
