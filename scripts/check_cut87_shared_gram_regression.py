@@ -23,6 +23,17 @@ def route(S,B):
     return Q(N,O.scale),p,Q(lo,O.scale),Q(w,O.scale)
 
 
+def matched_route(S,U,B0,B1):
+    m=S.m;groups=tuple((i,i+m) for i in range(m))
+    A=ResidualObserver(S,groups,B0);C=ResidualObserver(U,groups,B1)
+    def read(p):
+        a,c=A.read(p),C.read(p);assert Q(a,A.scale)==Q(c,C.scale);return a
+    def advance(x):A.advance(x);C.advance(x)
+    N=read(());assert N>0
+    walk(2*m,N,N//2,read,advance);assert A.reads==C.reads==1+4*m
+    return A.reads
+
+
 def main():
     B=Budget();rng=Random(87);checks=ranks=overlaps=0;old_cost=new_cost=0
     for m in (1,2,3):
@@ -70,9 +81,9 @@ def main():
     assert new.paid['rank_overlap']==6*31**3
     print('combined leakage+rank old/new logical',work(old),work(new),'overlap acquisitions 12 -> 6',flush=True)
     # Matched actual root-ticket routes, not an estimate used as acceptance.
-    o=Budget();u=Budget();assert route(S,o)==route(U,u)
+    o=Budget();u=Budget();assert matched_route(S,U,o,u)==125
     lo,hi=bounds(S,C,Demand(observations=1));assert lo<=work(o)<=hi
-    Ulocal,_=local_reduce(S,B);V=ChartGram(Ulocal,B);lo,hi=bounds(Ulocal,V,Demand(observations=1));z=Budget();assert route(S,B)==route(Ulocal,z);assert lo<=work(z)<=hi
+    Ulocal,_=local_reduce(S,B);V=ChartGram(Ulocal,B);lo,hi=bounds(Ulocal,V,Demand(observations=1));z=Budget();assert matched_route(S,Ulocal,B,z)==125;assert lo<=work(z)<=hi
     print('matched depth62 physical route; logical original/factor/local',work(o),work(u),work(z),flush=True)
     # Zero probe and finite cap preserve the original state.
     for cap in (0,100):
@@ -104,6 +115,9 @@ def main():
     m=9;r=m-1;S=State(m,(0,),[(Term(r),{(2,2):Q(1)}),(Term(r,(),1),{(0,1):Q(1)}),(Term(r,[(1,0)]),{(1,0):Q(2)})],B)
     X=Budget();C=ChartGram(S,X);C.matrix(S,X)
     U,V,d=select(S,X,Demand(leakage=100),probe_cap=10000,C=C);assert d[0]=='factor' and len(U.terms)==2
-    print('general factor selection',d,flush=True)
-    print('PASS',checks,'spectral comparisons;',ranks,'rank checks;',overlaps,'pair norms; shared chart invalidation; 2 matched depth62 routes',flush=True)
+    E=Budget();F=Budget();before=work(X)
+    for _ in range(100):assert C.leakage(S,E)==V.leakage(U,F)
+    assert work(E)==d[2] and work(F)==d[4] and d[1]+d[5]+work(F)<work(E)
+    print('general factor selection',d,'executed continuation original/reduced',work(E),work(F),flush=True)
+    print('PASS',checks,'spectral comparisons;',ranks,'rank checks;',overlaps,'pair norms; shared chart invalidation; 250 matched depth62 mass reads',flush=True)
 if __name__=='__main__':main()
