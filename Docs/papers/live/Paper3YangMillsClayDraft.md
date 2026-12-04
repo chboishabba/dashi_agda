@@ -4,7 +4,7 @@ Author: Johl Brown
 Originally initiated: 2026-09-17  
 Version: draft 5 — 2026-12-04, actual conditional marked transport and reflection geometry  
 Status: conditional constructive manuscript and source-written partial results; not a solution of the Clay problem.  
-Source snapshot: #1557 at ac45a52df91709df5096034c2438896c546fe854 (includes the latest source proof); cross-programme donor #1573 at fb6e971cbda852ee14f2c8b7eee102a6f22e6807; original master audit at 57e509d29202b85cbea10964911bd100fa818d81.
+Source snapshot: #1557 at d28475681b63507c9324f8c01de38b6d36d8e272 (includes the latest source proof); cross-programme donor #1573 at fb6e971cbda852ee14f2c8b7eee102a6f22e6807; original master audit at 57e509d29202b85cbea10964911bd100fa818d81.
 
 ## Abstract
 
@@ -392,6 +392,16 @@ Combining it with the full-law score expansion of §6.2 yields a volume-uniform 
  \le C'_p g^{1/3}.
 \]
 The side lengths must exceed a fixed multiple of the logarithmic comparison radius and obey the original moment schedule. Analogous near/far estimates control the first-step composite relative covariance comparison, retaining the actual mixed retained–relative term. See [the full original source proof, §27](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md), commit ac45a52d. This is a row sum of integrated local norms, not an operator bound uniform over configurations or a globally convex action. Its extension to the next generated action requires actual scale-local coercivity, sparse witnesses and conditional estimates in the generated law; it is not the global oscillation or analytic activity norm already required by the invariant-class proof. Nor is the raw power of \(g\) summable over the physical trajectory. The actual marginal normalization, irrelevant contraction, exceptional connected control, physical retained-law decay, and renormalized local-field limit remain open. No physical A/B/C conclusion is asserted.
+
+### 6.4 Exact incoming quadratic irrelevant contraction
+
+For the actual translated averaged linear quotient, write \(C=K^{-1}\) on nonzero transverse modes. At block factor \(m\), the exact native Gaussian covariance transport is
+\[
+ C'(p)=m^{-4}\sum_{k\mapsto p}P_p M(k)C(k)M(k)^*P_p .
+\]
+Here \(M_i=m h h_i\), \(h_i=m^{-1}\sum_{s=0}^{m-1}e^{isk_i}\), \(h=\prod_i h_i\), and \(\sum_{\rm aliases}|h|^2=1\), \(|h_i|\le1\). The exact operator bound on bounded differences is \(\|C'_a-C'_b\|_\infty\le m^{-2}\|C_a-C_b\|_\infty\), with no inverse of the longitudinal or harmonic modes. The existing infinite-depth Gaussian covariance \(C_\infty\) is a fixed point by the actual nested quotient composition. Thus a scalar marginal \(z^{-1}C_\infty\) is preserved, and a bounded covariance difference contracts by \(1/4\) at the actual dyadic step. A bounded difference corresponds to an \(O(w^2)\) stiffness correction for stiffnesses comparable to the Wilson quadratic form. This norm does not itself give position-space exponential locality or a nonlinear action norm.
+
+For the actual previous regular one-loop quadratic term \(\Gamma_j\), stationary pullback equals differentiation of this same covariance map: \(\dot C_j=-C_j\Gamma_j C_j\). On the actual axial transverse diagonal, fixed-depth regular Ward and even analyticity give \(\Gamma_j(t)=\gamma_j t^2+O(t^4)\). Subtract \(\gamma_j K_j\); \(I_j=\Gamma_j-\gamma_jK_j\) on that channel then has finite norm \(r_j=\sup_{t\ne0}|I_j(t)/K_j(t)^2|\). The incoming \(r_j\) contracts by \(1/4\), while the scalar marginal is transported unchanged. Adding the actual new outer-shell term yields \(r_{j+1}\le r_j/4+f_{j+1}\), with \(f_{j+1}\) the corresponding norm of the new outer irrelevant term. Hence previous quadratic errors are geometrically discounted, not added with a depth factor. Uniform control of the actual new forcing is still required. The full matrix result needs an actual bounded covariance difference after marginal subtraction; axial symmetry alone does not prove full nonlinear hypercubic covariance. In particular the random integrated Hessian in §6.3 is not a Gaussian covariance and cannot be substituted in this identity. This does not establish the nonlinear irrelevant/exceptional class, the actual running coefficient or any positive physical gap. See [source proof §28](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md), commit 2f4d05cc; the new exact alias regression passed 2,210 rational assertions. Perfect free gauge action blocking is prior art (Bietenholz–Wiese, hep-lat/9510026). All A/B/C terminals remain open.
 
 ## 7. Current source results and verification boundary
 
