@@ -22,9 +22,9 @@ module DASHI.Mathematics.NumberTheory.FiniteWeightedReindexExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
-open import Agda.Builtin.Nat using (Nat; _+_)
+open import Agda.Builtin.Nat using (Nat; suc; _+_)
 open import Data.Empty using (⊥; ⊥-elim)
-open import Data.List.Base using (map)
+open import Data.List.Base using (map; length)
 open import Data.List.Membership.Propositional using (_∈_; _∉_)
 import Data.List.Relation.Unary.All as All
 import Data.List.Relation.Unary.AllPairs.Core as AllPairs
@@ -342,3 +342,40 @@ permutationDecision eq? (x ∷ xs) ys with memberDecision eq? x ys
                            (Perm.↭-sym (removeAtPermutation member)))
 ...   | no absent = no (λ p → absent
       (PermP.drop-∷ (Perm.trans p (removeAtPermutation member))))
+
+
+------------------------------------------------------------------------
+-- Constructive finite injection plus equal cardinality yields an exact
+-- enumeration permutation. No search or target uniqueness hypothesis.
+removeAtLength :
+  ∀ {A : Set} {x : A} {xs : List A} (selected : x ∈ xs) →
+  length xs ≡ suc (length (removeAt selected))
+removeAtLength (Any.here refl) = refl
+removeAtLength (Any.there selected) = cong suc (removeAtLength selected)
+
+subsetSameLengthToPermutation :
+  ∀ {A : Set} {xs ys : List A} →
+  Unique.Unique xs → length xs ≡ length ys →
+  (∀ {z} → z ∈ xs → z ∈ ys) →
+  xs Perm.↭ ys
+subsetSameLengthToPermutation {xs = []} {ys = []} unique count forward =
+  Perm.refl
+subsetSameLengthToPermutation {xs = []} {ys = y ∷ ys} unique () forward
+subsetSameLengthToPermutation {xs = x ∷ xs} {ys = []} unique () forward
+subsetSameLengthToPermutation {xs = x ∷ xs} {ys = y ∷ ys}
+    (AllPairs._∷_ fresh rest) count forward =
+  let
+    selected : x ∈ (y ∷ ys)
+    selected = forward (Any.here refl)
+
+    tailCount : length xs ≡ length (removeAt selected)
+    tailCount = NatP.suc-injective (trans count (removeAtLength selected))
+
+    tailForward : ∀ {z} → z ∈ xs → z ∈ removeAt selected
+    tailForward member =
+      otherMemberSurvivesRemoval selected (forward (Any.there member))
+        (λ equality → All.lookup fresh member (sym equality))
+  in
+  Perm.trans
+    (Perm.prep x (subsetSameLengthToPermutation rest tailCount tailForward))
+    (Perm.↭-sym (removeAtPermutation selected))
