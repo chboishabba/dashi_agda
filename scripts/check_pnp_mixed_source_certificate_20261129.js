@@ -586,12 +586,15 @@ function projectionCampaign(){
  function subsumeSource(n,input,B){
   let F=source(n,input,B),D=new Map();
   for(let c of F){B.pay(1+c.length);let S=new Set(c);if(!c.some(l=>S.has(-l)))D.set(key(c),c)}
-  let rows=[...D.values()].sort((a,b)=>a.length-b.length),kept=[],sets=[];
-  B.pay(1+rows.length*rows.length);
+  let rows=[...D.values()].sort((a,b)=>a.length-b.length),kept=[],index=new Map();
+  B.pay(1+rows.length*Math.ceil(Math.log2(2+rows.length)));
   for(let c of rows){
-   let S=new Set(c),drop=false;
-   for(let p of kept){B.pay(1+p.length);if(p.every(l=>S.has(l))){drop=true;break}}
-   if(!drop){kept.push(c);sets.push(S)}
+   let S=new Set(c),drop=index.has('');B.pay(1+c.length);
+   // A nonempty subsumer must contain one literal of c. Index each
+   // retained clause only by its first literal; every actual candidate
+   // is inspected once, not all pairs of unrelated clauses.
+   for(let l of c){if(drop)break;for(let p of index.get(l)??[]){B.pay(1+p.length);if(p.every(v=>S.has(v))){drop=true;break}}}
+   if(!drop){kept.push(c);let l=c[0]??'';if(!index.has(l))index.set(l,[]);index.get(l).push(c)}
   }
   return kept
  }
