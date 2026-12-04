@@ -22,10 +22,9 @@ open import DASHI.Algebra.Quantum.ShorReducedMonicPowerReceiptExact using (Power
 
 open import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact using (BuiltThrough; buildTrace)
 open import DASHI.Algebra.Quantum.ShorNativeProperProductExact using
-  (ApartP; apartProduct; selectedPolys; selectedProduct; productP)
+  (ApartP; apartProduct; selectedPolys; selectedProduct; productP; binomialEval)
 open import DASHI.Algebra.Quantum.ShorNativeAllOrderFamilyExact using
   (allNewApart; filterAllApart; completeAt)
-open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (binomialEval)
 
 module Family = Build (fromSelectedFamily nativeTails nativeLaw)
 
