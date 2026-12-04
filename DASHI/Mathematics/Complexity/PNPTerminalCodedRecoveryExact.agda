@@ -1031,3 +1031,90 @@ patchAcceptOutput p w v (TM.standard-configuration ls q a rs) refl
 -- Same live run + exact one-step final accepting link, without
 -- changing output ABI. This is the suffix of the mismatch path.
 -- Native prefix scan/rewind and hit writer remain separate.
+
+
+------------------------------------------------------------------------
+-- §47: exact literal writer readout, including arbitrary stale suffix.
+-- The first blank written after the output is the ABI delimiter.
+------------------------------------------------------------------------
+
+private
+  finUnequal : ∀ {n : Nat} {x y : Fin.Fin n} →
+    (x ≡ y → ⊥) → Code.finEqual x y ≡ false
+  finUnequal {x = x} {y = y} ne with Code.finEqual x y in eq
+  ... | false = refl
+  ... | true = ⊥-elim (ne (Code.finEqualSound eq))
+
+  patchWordSymbols : (p : SearchCode) → Leaves.Word →
+    List (Fin.Fin (Code.symbolCount (program p)))
+  patchWordSymbols p [] = []
+  patchWordSymbols p (false ∷ bs) = zeroBit p ∷ patchWordSymbols p bs
+  patchWordSymbols p (true ∷ bs) = oneBit p ∷ patchWordSymbols p bs
+
+decodeWrittenWord : (p : SearchCode) (v : Leaves.Word)
+  (stale : List (Fin.Fin (Code.symbolCount (program p)))) →
+  decode p (L._++_ (patchWordSymbols p v)
+    (Code.blank (program p) ∷ stale)) ≡ just v
+decodeWrittenWord p [] stale
+  rewrite Code.finEqualRefl (Code.blank (program p)) = refl
+decodeWrittenWord p (false ∷ bs) stale
+  rewrite finUnequal (zeroNotBlank p)
+        | Code.finEqualRefl (zeroBit p)
+        | decodeWrittenWord p bs stale = refl
+decodeWrittenWord p (true ∷ bs) stale
+  rewrite finUnequal (oneNotBlank p)
+        | finUnequal (λ eq → distinctBits p (sym eq))
+        | Code.finEqualRefl (oneBit p)
+        | decodeWrittenWord p bs stale = refl
+
+-- Concatenate exact counts, using the same standard-run carrier.
+private
+  patchRunAppend : ∀ {State Symbol : Set}
+    {m : TM.StandardSingleTapeMachine State Symbol}
+    {a b : Nat} {x y z : TM.StandardConfiguration m} →
+    Run.StandardExactRun m a x y →
+    Run.StandardExactRun m b y z →
+    Run.StandardExactRun m (a + b) x z
+  patchRunAppend Run.standardRunDone suffix = suffix
+  patchRunAppend (Run.standardRunStep edge rest) suffix =
+    Run.standardRunStep edge (patchRunAppend rest suffix)
+
+-- Complete the accepting suffix of a fallback, now including its
+-- actual additional transition, genuine halt and output.
+patchResidentAcceptRun : (p : SearchCode) (w v : Leaves.Word) →
+  ∀ {k} {start end : TM.StandardConfiguration (machine p)} →
+  Run.StandardExactRun (machine p) k start end →
+  TM.state end ≡ Code.acceptingState (program p) →
+  TM.transition (machine p) (TM.state end) (TM.scanned end) ≡ nothing →
+  Run.StandardExactRun (machine (patchOne p w v)) (k + suc zero)
+    (patchConfig p w v start) (patchAcceptConfig p w v end)
+patchResidentAcceptRun p w v {end = end} actual accepted absent =
+  patchRunAppend (patchResidentRun p w v actual)
+    (Run.standardRunStep (patchAcceptStep p w v end accepted absent)
+      Run.standardRunDone)
+
+-- The remaining prefix-reset receipt is an actual run (not an
+-- extensional assertion of reset). Once supplied, the complete
+-- fallback is now a literal execute equality at the exact total clock.
+patchFallbackAcceptExecute : (p : SearchCode) (w v : Leaves.Word)
+  (f : Leaves.Source) {h k fuel : Nat}
+  {end : TM.StandardConfiguration (machine p)} →
+  Run.StandardExactRun (machine (patchOne p w v)) h
+    (initial (patchOne p w v) f) (patchConfig p w v (initial p f)) →
+  Run.StandardExactRun (machine p) k (initial p f) end →
+  TM.state end ≡ Code.acceptingState (program p) →
+  TM.transition (machine p) (TM.state end) (TM.scanned end) ≡ nothing →
+  h + (k + suc zero) ≤ fuel →
+  execute (patchOne p w v) fuel f ≡ readOutput p end
+patchFallbackAcceptExecute p w v f {end = end}
+    reset actual accepted absent fits =
+  trans
+    (executeExact (patchOne p w v) _ f
+      (patchRunAppend reset
+        (patchResidentAcceptRun p w v actual accepted absent))
+      (patchAcceptQuiescent p w v end) fits)
+    (patchAcceptOutput p w v end accepted)
+
+-- Exact reset may differ in explicit trailing blank representation:
+-- use the existing StandardBlankTailBisimulationExact before applying
+-- the suffix, rather than assuming identical split-tape lists.
