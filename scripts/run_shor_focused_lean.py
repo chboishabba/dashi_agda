@@ -19,7 +19,8 @@ UPSTREAM='0c3e98c144796f99534f372b4aba977e6b76ee19'
 MATHLIB='20bc12820422504f9e52ee6caebf8182a9015336'
 TOOLCHAIN='leanprover/lean4:v4.34.0-rc1'
 TARGETS=('ShorCertifiedAngleEnclosureExact','ShorJointPermutationRealizationExact',
-         'ShorBornCumulativeWeldExact','ShorWireFourierPhaseExact')
+         'ShorBornCumulativeWeldExact','ShorWireFourierPhaseExact',
+         'ShorNativeMassProjectionExact')
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
