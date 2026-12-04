@@ -31,3 +31,5 @@ import DASHI.Geology.HaliteReactionExtentConsumerExact
 import DASHI.Biology.Levin.PatternMemoryInterventionConsumerExact
 
 import DASHI.Foundations.GoldenIcosahedralAxisActionExact
+
+import DASHI.Topology.TetrationalContextWriteTraceExact

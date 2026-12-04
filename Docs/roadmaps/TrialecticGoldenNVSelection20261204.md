@@ -174,3 +174,6 @@ Priority remains same-source synthesis/physical transport, not closing the ledge
 
 
 - T07/T12: GoldenIcosahedralAxisActionExact implements actual Z[phi] matrices with half-scaled rotation R and coordinate-cycle B, exact R^5=B^3=(RB)^2=I, original I3/I3Prime character traces, signed six-axis generator lifts, induced rank-two tensor action on all six native golden lines and all 36 Gram entries. This is a generator intertwiner, not an assertion that the native ternary adjacency is A5 invariant. Full representation equivalence/irreducibility, general weighted minimality and physical action still separate. Source-written only.
+
+
+- G22: TetrationalContextWriteTraceExact extends the prior actual address cursor with state-changing writes, journalling old trit and cursor, single-step and arbitrary-word pointwise reversal, congruence and bidirectional read/write future-language characterization. No enumeration, no function extensionality, no claim that all physical tower actions have this read/write semantics. Source-written.
