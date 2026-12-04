@@ -597,5 +597,10 @@
     "section": 11,
     "scope": "Actual stationary normalized curvature fixed-degree moments in radius floor(g^-1/38), error O(g^(1/19)), dyadic spatial sides >1600 M^7; actual separated energy relative matching for n->infinity with n<=g^-1/200. Not fixed-physical-distance matching, physical lower gap, continuum Schwinger convergence or full AF/OPE/stress.",
     "verification": "Ordinary-mathematical source proof written; independent review and formalization pending, no new numerical or kernel execution."
+  },
+  "latestLocalConditionalTransport": {
+    "proof": "d0f0baeccd45d77eb200bbf05694866a8341c5fd",
+    "paper": "c20f5ba1e1cdf7b5ce01f47dcc1d294f738ce744",
+    "scope": "Fixed finite local original thin F19 subfibre with complement paths. Actual full-law conditional polynomial moment error O(g) in Lp of exterior, mixed quadratic transport, microscopic conditional variance floor; no scale-uniform physical bound or terminal promotion."
   }
 }
