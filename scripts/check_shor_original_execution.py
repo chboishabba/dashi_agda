@@ -8,7 +8,7 @@ from fractions import Fraction as Q
 from math import gcd, ceil, floor
 from time import perf_counter
 import tracemalloc
-from check_whole_normalization import Carrier, Refusal, grid
+from check_whole_normalization import Carrier, Refusal, grid, precision_plan
 from check_shor_native_general_cyclotomic import build, scale
 
 class Meter:
@@ -188,6 +188,20 @@ def unit_mass_bounds(balls,eps):
     lo[-1]=hi[-1]=Q(1)
     return lo,hi
 
+def charged_real_ball(C,m,a,k):
+    # The cache key matches the actual Carrier.real_ball default.
+    # Charge full table acquisition on a miss, including the pi
+    # producer and all root cosine Taylor terms. A cache hit still
+    # pays coefficient projection and reality check.
+    order=32+2*k.bit_length()
+    if (k,order) not in C.cache:
+        m.pay("pi_series_terms",2*k)
+        m.pay("cosine_series_terms",C.M*(order//2))
+        m.pay("root_enclosure_rows",C.M)
+    m.pay("enclosure_coefficients",len(a))
+    m.pay("enclosure_reality_check")
+    return C.real_ball(a,k,order)
+
 def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
     # The actual marginal is computed from the same table used by
     # the primitive execution. Each cell is one finite entropy ticket.
@@ -213,9 +227,18 @@ def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
         bounds=(cuts,cuts); level=0
     else:
         # Charge each attempted full-table enclosure, not only success.
-        for level in levels:
+        # Reverse-solved sufficient endpoint; retain the existing
+        # cheaper adaptive attempts even when the conservative bound
+        # exceeds the caller's cap. No unbounded refinement.
+        if not levels or any(k<1 for k in levels):raise Refusal("precision levels")
+        try:
+            planned,_,_=precision_plan(weights,Q(1,64),max(levels))
+            attempts=sorted(set(levels+(planned,)))
+        except Refusal:
+            attempts=levels
+        for level in attempts:
             m.pay("enclosure_row",len(weights))
-            bounds=unit_mass_bounds([C.real_ball(w,level) for w in weights],Q(1,64))
+            bounds=unit_mass_bounds([charged_real_ball(C,m,w,level) for w in weights],Q(1,64))
             if bounds is not None:break
         else:raise Refusal("precision budget")
     D=1<<bits
@@ -254,7 +277,7 @@ def execute(n,base,modulus,transform,table,cap=10**7,bits=6,tape=None):
         m.pay("carrier_order",4*n); C=Carrier(n,table)
         for level in (8,32,128,512):
             m.pay("positive_enclosure_attempt")
-            c,e=C.real_ball(C.alpha,level)
+            c,e=charged_real_ball(C,m,C.alpha,level)
             if c-e>0:
                 C.positive_level=level
                 break
