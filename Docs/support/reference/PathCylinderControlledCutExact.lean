@@ -799,4 +799,84 @@ end GuardedOrientation
 #print axioms signed_pull_diagonal
 #print axioms diagonal_phase_cut
 
+
+
+-- Cut83: literal local physical restriction and leakage, expressed
+-- with the left inverse of the existing encoded spectral embedding.
+section RationalMixing
+variable {P I : Type*} [Fintype P] [Fintype I] [DecidableEq P] [DecidableEq I]
+
+def logicalRestriction (A : Matrix P P ℚ) (E : Matrix P I ℚ)
+    (D : Matrix I P ℚ) : Matrix I I ℚ := D * (A * E)
+
+def encodedLeakage (A : Matrix P P ℚ) (E : Matrix P I ℚ)
+    (D : Matrix I P ℚ) : Matrix P I ℚ :=
+  A * E - E * logicalRestriction A E D
+
+theorem leakage_zero_iff (A : Matrix P P ℚ) (E : Matrix P I ℚ)
+    (D : Matrix I P ℚ) :
+    encodedLeakage A E D = 0 ↔ A * E = E * logicalRestriction A E D := by
+  unfold encodedLeakage
+  exact sub_eq_zero
+
+theorem leakage_left_inverse_zero (A : Matrix P P ℚ) (E : Matrix P I ℚ)
+    (D : Matrix I P ℚ) (h : D * E = 1) :
+    D * encodedLeakage A E D = 0 := by
+  unfold encodedLeakage logicalRestriction
+  rw [Matrix.mul_sub, ← Matrix.mul_assoc D E, h, Matrix.one_mul, sub_self]
+
+def liftEncoded (G : Matrix I I ℚ) (E : Matrix P I ℚ)
+    (D : Matrix I P ℚ) : Matrix P P ℚ :=
+  1 + E * (G - 1) * D
+
+theorem lift_encoded_exact (G : Matrix I I ℚ) (E : Matrix P I ℚ)
+    (D : Matrix I P ℚ) (h : D * E = 1) :
+    liftEncoded G E D * E = E * G := by
+  unfold liftEncoded
+  rw [Matrix.add_mul, Matrix.one_mul, Matrix.mul_assoc (E * (G - 1)) D E,
+    h, Matrix.mul_one, Matrix.mul_sub, Matrix.mul_one]
+  abel
+
+theorem lift_encoded_restriction (G : Matrix I I ℚ) (E : Matrix P I ℚ)
+    (D : Matrix I P ℚ) (h : D * E = 1) :
+    logicalRestriction (liftEncoded G E D) E D = G := by
+  unfold logicalRestriction
+  rw [lift_encoded_exact G E D h, ← Matrix.mul_assoc, h, Matrix.one_mul]
+
+def pullGram (G K : Matrix I I ℚ) : Matrix I I ℚ := G.transpose * K * G
+
+theorem pull_gram_composition (G H K : Matrix I I ℚ) :
+    pullGram (H * G) K = pullGram G (pullGram H K) := by
+  unfold pullGram
+  rw [Matrix.transpose_mul]
+  simp only [Matrix.mul_assoc]
+
+-- Exact terminal consumer cut, on the complete acquired active block.
+theorem pull_gram_cut (G H K : Matrix I I ℚ)
+    (h : pullGram G (pullGram H K) = pullGram H K) :
+    pullGram (H * G) K = pullGram H K := by
+  rw [pull_gram_composition,h]
+
+-- One-bit Walsh operator reconstruction, in original orientation order.
+-- Tensor characters give the multi-bit formula; the full indexed
+-- tensor induction and actual Pauli coefficient producer remain separate.
+theorem rational_bit_matrix_decomposition (a b c d : ℚ) :
+    (!![a,b;c,d] : Matrix (Fin 2) (Fin 2) ℚ) =
+      ((a+d)/2) • (!![1,0;0,1] : Matrix (Fin 2) (Fin 2) ℚ) +
+      ((a-d)/2) • (!![1,0;0,-1] : Matrix (Fin 2) (Fin 2) ℚ) +
+      ((b+c)/2) • (!![0,1;1,0] : Matrix (Fin 2) (Fin 2) ℚ) +
+      ((c-b)/2) • (!![0,-1;1,0] : Matrix (Fin 2) (Fin 2) ℚ) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp <;> ring
+
+end RationalMixing
+
+#print axioms leakage_zero_iff
+#print axioms leakage_left_inverse_zero
+#print axioms lift_encoded_exact
+#print axioms lift_encoded_restriction
+#print axioms pull_gram_composition
+#print axioms pull_gram_cut
+#print axioms rational_bit_matrix_decomposition
+
 end DASHI.PathCylinderControlledCutExact
