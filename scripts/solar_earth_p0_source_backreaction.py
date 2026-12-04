@@ -40,6 +40,45 @@ def compare(base,candidate,a,omega,efficiency,incremental_cost_W):
                 decision='INDETERMINATE',physical_admission=False)
 
 
+
+def leverage(base, a, omega, tangents, efficiency=1.):
+    """Differentiate actual common-source scattering/receiver work.
+
+    Tangents are derivatives of the SAME state_map(q) producing M,H,J,R,K,
+    not independently selectable changes to the five operators. One
+    adjoint per objective; fixed external incident history and frequency.
+    Returns local power gradients, not a global nonlinear bound or
+    physical reachability. Receiver efficiency held fixed.
+    """
+    if not np.isfinite(efficiency) or not 0<=efficiency<=1:
+        raise ValueError("receiver efficiency")
+    M,H,J,R,K=map(lambda x:np.asarray(x,complex),base)
+    a=np.asarray(a,complex)
+    z=solve(M,H,J,R,K,a,omega)
+    A=H-J+1j*omega*M+R+K@K.conj().T
+    X=2*np.linalg.solve(A,K@a); b=a-K.conj().T@X
+    # dU=2 Re <R X,dX> + <X,dR X>.
+    # dA_nat=2 Re <K b,dX> + 2 Re <b,dK* X>.
+    zu=np.linalg.solve(A.conj().T,R@X)
+    zn=np.linalg.solve(A.conj().T,K@b)
+    useful=[];natural=[];loss=[]
+    for tangent in tangents:
+        dM,dH,dJ,dR,dK=map(lambda x:np.asarray(x,complex),tangent)
+        if any(x.shape!=y.shape or not np.isfinite(x).all() for x,y in zip(
+                (dM,dH,dJ,dR,dK),(M,H,J,R,K))):
+            raise ValueError("common material tangent")
+        if any(not np.allclose(x,x.conj().T) for x in (dM,dH,dR)) or not np.allclose(dJ,-dJ.conj().T):
+            raise ValueError("energy tangent symmetry")
+        dA=dH-dJ+1j*omega*dM+dR+dK@K.conj().T+K@dK.conj().T
+        rhs=2*dK@a-dA@X
+        receiver=float((2*np.vdot(zu,rhs)+np.vdot(X,dR@X)).real)
+        admitted=float(2*(np.vdot(zn,rhs)+np.vdot(b,dK.conj().T@X)).real)
+        useful.append(efficiency*receiver);natural.append(admitted);loss.append(admitted-receiver)
+    return dict(useful_gradient=np.asarray(useful),admission_gradient=np.asarray(natural),
+                environmental_gradient=np.asarray(loss),base=z,physical_admission=False,
+                derivative_scope="LOCAL_FIXED_INCIDENCE_COMMON_STATE_TANGENTS")
+
+
 def selftest():
     rng=np.random.default_rng(369); checks=0; worst=0.
     for _ in range(64):
@@ -63,6 +102,13 @@ def selftest():
         h,r=.3,.7; k2=np.hypot(h+r,detuning)
         p=lambda g:4*g*r/((h+r+g)**2+detuning**2)
         assert p(k2)>=max(p(k2*.99),p(k2*1.01)); checks+=1
+    base=tuple(np.array([[x]],complex) for x in (1.,.4,0.,.6,.8))
+    tangent=tuple(np.array([[x]],complex) for x in (.1,.2,0.,-.1,.3))
+    a=np.ones((1,1));w=.5;eps=1e-5
+    q=leverage(base,a,w,[tangent],.7)
+    b,c=[solve(*(tuple(x+sign*eps*y for x,y in zip(base,tangent))),a,w) for sign in (-1,1)]
+    assert np.isclose(q["admission_gradient"][0],(c["admitted"]-b["admitted"])/(2*eps),rtol=1e-6);checks+=1
+    assert np.isclose(q["useful_gradient"][0],.7*(c["receiver"]-b["receiver"])/(2*eps),rtol=1e-6);checks+=1
     print(f'{checks}/{checks} synthetic scattering controls PASS; max residual {worst:.3g}')
 
 if __name__=='__main__': selftest()
