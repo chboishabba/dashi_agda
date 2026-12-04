@@ -285,6 +285,106 @@ theorem joint_fourier_prefix {e W : ℕ} (a w : ℂ)
   ext i j
   exact ho _ i j
 
+-- Concrete row-local oracle: one joint transposition per exponent
+-- address, with disjoint support across rows. This is an addressed
+-- library count, not an elementary arithmetic/quantum gate count.
+def oracleGate {Q W : ℕ} (clean : Fin W) (target : Fin Q → Fin W)
+    (apart : ∀ i, clean ≠ target i) (i : Fin Q) : Gate (Q*W) :=
+  swapGate (jointIndex (i,clean)) (jointIndex (i,target i))
+    (fun eq => apart i (congrArg Prod.snd (jointIndex.injective eq)))
+
+theorem oracleGate_action {Q W : ℕ} (clean : Fin W) (target : Fin Q → Fin W)
+    (apart : ∀ i, clean ≠ target i) (i : Fin Q)
+    (T : Table Q W) (x : Fin Q) (j : Fin W) :
+    jointRun [oracleGate clean target apart i] T x j =
+      if x = i then T x (Equiv.swap clean (target x) j) else T x j := by
+  change act (oracleGate clean target apart i) (flatten T)
+    (jointIndex (x,j)) 0 = _
+  unfold oracleGate
+  rw [swapGate_action]
+  by_cases hx : x = i
+  · subst x
+    by_cases hj : j = clean
+    · subst j
+      simp [flatten,Equiv.swap_apply_left]
+    · by_cases hk : j = target i
+      · subst j
+        simp [flatten,Equiv.swap_apply_right]
+      · have h1 : jointIndex (i,j) ≠ jointIndex (i,clean) :=
+          fun eq => hj (congrArg Prod.snd (jointIndex.injective eq))
+        have h2 : jointIndex (i,j) ≠ jointIndex (i,target i) :=
+          fun eq => hk (congrArg Prod.snd (jointIndex.injective eq))
+        simp [flatten,Equiv.swap_apply_of_ne_of_ne h1 h2,
+          Equiv.swap_apply_of_ne_of_ne hj hk]
+  · have h1 : jointIndex (x,j) ≠ jointIndex (i,clean) :=
+      fun eq => hx (congrArg Prod.fst (jointIndex.injective eq))
+    have h2 : jointIndex (x,j) ≠ jointIndex (i,target i) :=
+      fun eq => hx (congrArg Prod.fst (jointIndex.injective eq))
+    simp [hx,flatten,Equiv.swap_apply_of_ne_of_ne h1 h2]
+
+def oracleSweep {Q W : ℕ} (clean : Fin W) (target : Fin Q → Fin W)
+    (apart : ∀ i, clean ≠ target i) (is : List (Fin Q)) :
+    List (Gate (Q*W)) := is.map (oracleGate clean target apart)
+
+theorem oracleSweep_action {Q W : ℕ} (clean : Fin W) (target : Fin Q → Fin W)
+    (apart : ∀ i, clean ≠ target i) (is : List (Fin Q)) (nd : is.Nodup)
+    (T : Table Q W) (x : Fin Q) (j : Fin W) :
+    jointRun (oracleSweep clean target apart is) T x j =
+      if x ∈ is then T x (Equiv.swap clean (target x) j) else T x j := by
+  induction is generalizing T with
+  | nil => simp [oracleSweep,jointRun,run,unflatten_flatten]
+  | cons i is ih =>
+    have hn := List.nodup_cons.mp nd
+    change jointRun ([oracleGate clean target apart i] ++
+      oracleSweep clean target apart is) T x j = _
+    rw [joint_append,ih hn.2]
+    by_cases hx : x ∈ is
+    · have hne : x ≠ i := fun eq => hn.1 (eq ▸ hx)
+      simp [hx,hne,oracleGate_action]
+    · simp [hx,oracleGate_action,List.mem_cons]
+
+def actualOracleTrace {Q W : ℕ} (clean : Fin W) (target : Fin Q → Fin W)
+    (apart : ∀ i, clean ≠ target i) : List (Gate (Q*W)) :=
+  oracleSweep clean target apart (List.finRange Q)
+
+theorem actualOracleTrace_exact {Q W : ℕ} (clean : Fin W)
+    (target : Fin Q → Fin W) (apart : ∀ i, clean ≠ target i)
+    (T : Table Q W) :
+    jointRun (actualOracleTrace clean target apart) T =
+      fun i j => T i (Equiv.swap clean (target i) j) := by
+  ext i j
+  rw [actualOracleTrace,oracleSweep_action clean target apart _
+    (List.nodup_finRange Q)]
+  simp
+
+theorem actualOracleTrace_count {Q W : ℕ} (clean : Fin W)
+    (target : Fin Q → Fin W) (apart : ∀ i, clean ≠ target i) :
+    (actualOracleTrace clean target apart).length = Q := by
+  simp [actualOracleTrace,oracleSweep,List.length_finRange]
+
+-- Full staged trace with a literal oracle, not an existential
+-- oracle witness. Only the output Fourier reorder is existential.
+theorem joint_clean_prefix {e W : ℕ} (a w : ℂ)
+    (ha : star a = a) (hs : a*a+a*a = 1) (hw : star w*w = 1)
+    (ht : HalfTurn e w) (clean : Fin W) (target : Fin (2^e) → Fin W)
+    (apart : ∀ i, clean ≠ target i) :
+    ∃ s : Stages (2^e) W, s.interaction = actualOracleTrace clean target apart ∧
+      ∀ T : Table (2^e) W,
+      s.execute T = literalTable a w e
+        (fun i j => literalTable a w e T i (Equiv.swap clean (target i) j)) := by
+  obtain ⟨swaps,hF⟩ := finite_fourier_realization a w e W ha hs hw ht
+  let ft := liftRows (W := W) (binaryGateTrace a w e ha hs hw ++ swaps)
+  have hf : ∀ T : Table (2^e) W, jointRun ft T = literalTable a w e T :=
+    fun T => (liftRows_exact _ T).trans (hF T)
+  refine ⟨⟨ft,actualOracleTrace clean target apart,ft⟩,rfl,?_⟩
+  intro T
+  unfold Stages.execute
+  rw [hf,hf,actualOracleTrace_exact]
+
+#print axioms actualOracleTrace_exact
+#print axioms actualOracleTrace_count
+#print axioms joint_clean_prefix
+
 #print axioms liftColumn_action
 #print axioms liftRows_exact
 #print axioms liftRows_count
