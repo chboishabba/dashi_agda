@@ -234,7 +234,7 @@ def source_receipt_frontier(root):
     import json,math
     from pathlib import Path
     from decimal import Decimal
-    from solar_earth_p0_covariance_certificate import whole_funding,paired_response_margin
+    from solar_earth_p0_covariance_certificate import whole_funding,paired_response_margin,fixed_source_history_cap,exclusive_output_screen
     from check_smith_filsinger_earth_admittance_access import DCColumn
     root=Path(root)
     event=json.loads((root/"event_joint_support_20171218_20261204.json").read_text())
@@ -301,6 +301,34 @@ def source_receipt_frontier(root):
                     exceeds_nominal_budget=Q(h)>b)
                     for h in (1,99,1000)],
                 nominal_one_percent_upper_MW=str(b/100)) for k,b in routes.items()]))
+    conversion=json.loads((root/"planetary_conversion_comparators_20261204.json").read_text())
+    if conversion["scope"]!="PUBLISHED_CONVERSION_COMPARATORS_NOT_PLANETARY_PHYSICAL_ADMISSION":
+        raise ValueError("conversion receipt scope")
+    biased=[]
+    for row in conversion["fixed_biased_source"]["rows"]:
+        v,i=Q(row["V"]),Q(row["Isc"])
+        if min(v,i)<=0:raise ValueError("fixed source comparator")
+        # One second equivalent: exact conditional model, not measured
+        # physical work or an actual restored cycle.
+        z=fixed_source_history_cap(dict(fixed_source_law_receipt=row["scope"],
+            time_support_receipt="constant nominal model, 1 second equivalent",
+            fixed_source_history=[dict(duration_s=1,open_voltage_V=[str(v),str(v)],
+                source_resistance_ohm=[str(v/i),str(v/i)])],required_natural_J=99000000))
+        biased.append(dict(id=row["id"],conditional_screen=z,
+            required_Isc_A_for_99MW=str(Q(4*99000000)/v)))
+    moore=conversion["controlled_response"]["moore2007"]
+    # Published conversion ratio is a reference power ratio, not a
+    # metered whole-cycle efficiency. The screen is explicitly conditional
+    # on complete useful output and net charge on the same work window.
+    ratio=Q(str(moore["published_ratio"][1]))
+    narrow=exclusive_output_screen(dict(common_work_window_receipt="unit reference driver energy; assume ratio also bounds work",
+        exclusive_output_scope_receipt="only the reported generated-wave route, perfect collection",
+        complete_charge_floor_receipt="assume one unit net external charge, no additional credit",
+        useful_upper_J=str(ratio),charged_lower_J=1))
+    conversion_screen=dict(fixed_biased_models=biased,
+        narrow_controlled_wave_route_normalized=narrow,
+        published_ratio_not_matched_cycle=True,actual_complete_charge_floor_J=None,
+        actual_natural_work_J=None,actual_receiver_work_J=None)
     dc=DCColumn(250000,2e-12,1)
     # Explicit illustration: 1 s cycle-equivalent rates; actual periodic
     # restoration not established. No actual upper cap or cost bound.
@@ -313,6 +341,7 @@ def source_receipt_frontier(root):
     return dict(scope="COARSE_SCENARIOS_NOT_PHYSICAL_BOUND",source_scales=scale,lin_fixed_driver=rows,
                 static_catalogue=static,
                 compact_directional_scenarios=compact,
+                conversion_comparators=conversion_screen,
                 full_dmsp_archive_required=False,
                 raw_satellite_replay_required_for_coarse_screen=False,
                 lin_transfer_contrast_precision=precision,
