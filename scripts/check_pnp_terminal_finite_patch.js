@@ -86,5 +86,51 @@ function campaign(){
  ck(run(Q.code,'00',100).out===run(P,'00',100).out,'quiescent original link');
  return {checks,overwrites,preserved,timeouts,maxStates,explicitFreshLink:true}
 }
-module.exports={patch,run,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign()));
+
+ // Section44 native patchOneMachine's numeric phase layout. Compile
+ // every finite key; no host callback remains in the returned code.
+function patchOne(P,w,v){
+ let D=check(P);ck(/^[01]*$/.test(w)&&/^[01]*$/.test(v));
+ let L=w.length,W=v.length,old=P.stateCount,C=1,F=C+L+1,H=F+L+1,U=H+L+1,B=U+W+1,E=B+W+1;
+ let accept=old,stateCount=old+E;
+ const enc=b=>b==='1'?P.oneBit:P.zeroBit;
+ function rule(q,a){
+  if(q<old){let r=D.get(q+','+a);return r??(q===P.acceptingState?[accept,a,0]:null)}
+  let j=q-old;
+  const jump=(k,b,d)=>{ck(k>=0&&k<E,'static native jump');return [old+k,b,d]};
+  if(j===0)return null;
+  if(j<F){let i=j-C;return i===L?jump((a===P.blank?H:F)+i,a,0):a===enc(w[i])?jump(C+i+1,a,1):jump(F+i,a,0)}
+  if(j<H){let i=j-F;return i?jump(F+i-1,a,-1):[P.initialState,a,0]}
+  if(j<U){let i=j-H;return i?jump(H+i-1,a,-1):jump(U,a,0)}
+  if(j<B){let i=j-U;return i===W?jump(B+W,P.blank,0):jump(U+i+1,enc(v[i]),1)}
+  let i=j-B;return i?jump(B+i-1,a,-1):[accept,a,0]
+ }
+ let rules=[];for(let q of seq(stateCount))for(let a of seq(P.symbolCount)){let r=rule(q,a);if(r)rules.push([q,a,...r])}
+ let code={...P,stateCount,initialState:old+C,acceptingState:accept,rules};check(code);
+ return {code,overhead:2*L+2*W+5}
+}
+function patchFinite(P,E){
+ let code=P,overhead=0;for(let i=E.length-1;i>=0;i--){let q=patchOne(code,...E[i]);code=q.code;overhead+=q.overhead}
+ return {code,overhead}
+}
+function nativeLayoutCampaign(){
+ let seed=4401,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},checks=0,hits=0,fallbacks=0,timeouts=0,late=0,peak=0,maxExtra=0;
+ const words=n=>seq(1<<n).map(i=>n?i.toString(2).padStart(n,'0'):'');
+ for(let j=0;j<90;j++){
+  const P={stateCount:4,symbolCount:4,blank:2,zeroBit:0,oneBit:1,initialState:0,acceptingState:1,rules:[]};
+  for(let q of seq(4))for(let a of seq(4))if(rnd(4)!==0)P.rules.push([q,a,rnd(4),rnd(4),rnd(3)-1]);
+  let E=[];for(let n=0;n<4;n++)for(let w of words(n))if(rnd(4)===0){let v=words(rnd(7));E.push([w,v[rnd(v.length)]])}
+  let Q=patchFinite(P,E),D=new Map(E);peak=Math.max(peak,Q.code.stateCount);
+  for(let n=0;n<=6;n++)for(let w of words(n)){
+   let x=run(P,w,40),y=run(Q.code,w,40+Q.overhead);
+   if(D.has(w)){ck(y.halt&&y.out===D.get(w)&&y.t<=Q.overhead,'native exception');hits++}
+   else if(x.halt){ck(y.halt&&y.out===x.out&&y.t>=x.t&&y.t<=x.t+Q.overhead,'native resident');fallbacks++;maxExtra=Math.max(maxExtra,y.t-x.t)}
+   else {timeouts++;if(y.halt){let z=run(P,w,40+Q.overhead);ck(z.halt&&z.out===y.out&&y.t>=z.t&&y.t<=z.t+Q.overhead,'later actual halt');late++}}
+   checks++
+  }
+ }
+ return {checks,hits,fallbacks,timeouts,late,peak,maxExtra}
+}
+
+module.exports={patch,run,campaign,patchOne,patchFinite,nativeLayoutCampaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--native-layout'?nativeLayoutCampaign():campaign()));
