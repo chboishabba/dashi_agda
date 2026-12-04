@@ -159,7 +159,8 @@
       "statement": "Actual good/regular two-support connected marked decay on the original selected full source, or an equivalent physical transfer/Poincare estimate; include surviving coarse law.",
       "owner": "R467.literalSelectedCMP116Localization; R320; Perron slab alternative",
       "route": "shared",
-      "terminalAdvance20261204": "Same-slab retained compression/residual conditional-variance comparison alternative written; uniform actual delta,kappa or direct full-source decay open."
+      "terminalAdvance20261204": "Same-slab retained compression/residual conditional-variance comparison alternative written; uniform actual delta,kappa or direct full-source decay open.",
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
     },
     {
       "id": "B02",
@@ -176,7 +177,8 @@
       "statement": "Uniform physical-distance calibration: one m_G>0 and per-test finite amplitudes independent of a,L for all dense centered local tests, or a fixed physical slab contraction q<1.",
       "owner": "R467.sourceEnvelopeBelowPhysicalClusteringEnvelope; R342/R344; selected Gram defect closure",
       "route": "shared",
-      "terminalAdvance20261204": "One physical-cut gap gamma=kappa delta/(2kappa+2delta+4); both source bounds and same continuum passage unpaid."
+      "terminalAdvance20261204": "One physical-cut gap gamma=kappa delta/(2kappa+2delta+4); both source bounds and same continuum passage unpaid.",
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
     },
     {
       "id": "B04",
@@ -210,7 +212,8 @@
       "owner": "R75 nuclear continuity; characteristic modulus; terminal UV moments",
       "route": "shared",
       "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
-      "terminalAdvance20261204": "Inner collision union on S_0 controls a^2 with order O(n) and factorial growth; physical complement, full distributional seminorm and normalization open."
+      "terminalAdvance20261204": "Inner collision union on S_0 controls a^2 with order O(n) and factorial growth; physical complement, full distributional seminorm and normalization open.",
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
     },
     {
       "id": "E03",
@@ -220,7 +223,8 @@
       "owner": "BalabanClayT5LpUniformIntegrabilityExact; R109; marked shell",
       "route": "shared",
       "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
-      "terminalAdvance20261204": "Uniform all-order microscopic polynomial moments for fixed finite bare mark family; not full renormalized mixed moment/OS growth."
+      "terminalAdvance20261204": "Uniform all-order microscopic polynomial moments for fixed finite bare mark family; not full renormalized mixed moment/OS growth.",
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
     },
     {
       "id": "E04",
@@ -229,7 +233,8 @@
       "statement": "Actual selected refinement convergence or tight subsequential compactness on a common countable dense family; if using Cauchy route, summable signed normalized marked defects including observable transport.",
       "owner": "YMClayE1OriginalDyadicRefinementSourceExact; ActualVariableCutoffCylinderFamily.originalWilsonConverges",
       "route": "shared",
-      "terminalAdvance20261204": "Inner coincidence sector vanishes on ordered Schwartz tests, separated/mesoscopic uniform bound and actual selected convergence remain open."
+      "terminalAdvance20261204": "Inner coincidence sector vanishes on ordered Schwartz tests, separated/mesoscopic uniform bound and actual selected convergence remain open.",
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
     },
     {
       "id": "E05",
@@ -304,7 +309,8 @@
       "statement": "Gauge-invariant differential curvature polynomial algebra and covariant derivatives as actual renormalized local quantum fields, with mixing by dimension/symmetry and physical normalization.",
       "owner": "Goal1CanonicalCSource; R427; finite oriented metric Gram",
       "route": "shared",
-      "terminalAdvance20261204": "Gauge invariant bare curvature/covariant difference tensor construction, actual quantum renormalized identification open."
+      "terminalAdvance20261204": "Gauge invariant bare curvature/covariant difference tensor construction, actual quantum renormalized identification open.",
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
     },
     {
       "id": "C02",
@@ -329,7 +335,8 @@
       "statement": "Physical OPE remainder bound in actual local test/distribution topology, with short-distance power/log control to required order.",
       "owner": "Goal1CanonicalCSource.physicalOPERemainder; R427 C2",
       "route": "shared",
-      "terminalAdvance20261204": "Innermost total diagonal Taylor remainder for dimension-four marks O(a^1/2) up to logs after degree-four subtraction; partial diagonals and actual physical OPE coefficients and remainder open."
+      "terminalAdvance20261204": "Innermost total diagonal Taylor remainder for dimension-four marks O(a^1/2) up to logs after degree-four subtraction; partial diagonals and actual physical OPE coefficients and remainder open.",
+      "redundantWardAdvance20261204": "Original-Haar exact local contact-null sector on compact flat-diagonal tests; physical local operator identification and contact coefficients remain open."
     },
     {
       "id": "C05",
@@ -517,14 +524,15 @@
       "statement": "Prove uniform rho(A+2D)<1 at b a→tau (or actual stationary Poincare lower bound). Only one alternative required; translation quotient and weighted algebra already exist.",
       "owner": "P33 weighted row; Gielis edge; physical cube checker",
       "route": "alternative",
-      "terminalAdvance20261204": "Alternative direct physical retained-compression and aggregate residual-forgetting bound; no extra required route. Exact finite Q8 comparison passes, not uniform physical proof."
+      "terminalAdvance20261204": "Alternative direct physical retained-compression and aggregate residual-forgetting bound; no extra required route. Exact finite Q8 comparison passes, not uniform physical proof.",
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
     }
   ],
   "completionFlags": {
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
   },
-  "latestSourceAudit": "7c78ffdc77f221794af6754e0e8b8d2f894571a9",
+  "latestSourceAudit": "8d038a015eaeaa35a4d71389b15d0b337a889a1b",
   "latestSourceProof": "Docs/physics/YMClayAveragedWeightedLocalityOrderedSchwinger20261204.md",
   "controllingTerminals": {
     "A": "Actual selected renormalized joint Schwinger existence and OS",
@@ -544,5 +552,17 @@
     "b5f33436f621820db59967149910003c1373abee",
     "faa076f53cba6daf2bd25edf49550fc6801a1f84",
     "62c7a153eed0c7f4d868d759210486b5d0b7079e"
-  ]
+  ],
+  "latestStationarySourceProof": {
+    "commit": "4ea9e95e2b7038d61ad92486a722046f08734fb5",
+    "path": "Docs/physics/YMClayTerminalAllGroupUniformMarkedUV20261204.md",
+    "section": 9,
+    "scope": "Actual finite-spatial-volume stationary Wilson cylinder on admitted dyadic spatial sizes; group-dependent microscopic exponential moments uniform in beta and volume. No continuum or physical gap promotion."
+  },
+  "latestStationaryGeometry": {
+    "commit": "349bba06d41a9646f34286bb708812846f646a87",
+    "blob": "f9058cc507512a65616721073fafd6ca28846501",
+    "checks": 1074112,
+    "execution": "local timeout 90s PASS; finite geometry and rational constants only"
+  }
 }
