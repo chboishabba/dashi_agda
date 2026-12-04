@@ -7,11 +7,12 @@ open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Sigma using (_,_)
 open import Data.Vec.Base using (Vec; []; _∷_)
-open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym)
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _/ℝ_; _≤ℝ_; _<ℝ_;
    *-assoc; *-comm; *-distribʳ-+; mulOneʳ; mulNonnegative;
-   strictToNonnegative; divℝ-nonnegative)
+   strictToNonnegative; divℝ-nonnegative; subAddCancel; subAddDistributes;
+   subSelf; +-identityʳ; +-comm; subAddCancelMiddle)
 import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.CompactLieAnalyticPackage as A
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as P
@@ -209,3 +210,147 @@ module _
   markSame : (beta eta : ℝ) (f : Links → ℝ) →
     Nested.flat (K.markedDensity beta eta f) ≡ marked beta eta f
   markSame beta eta f = refl
+
+
+  -- The admitted, real analogue of the existing finite rational
+  -- BalabanFiniteRGTotalCovarianceExact. Retain BOTH terms; the
+  -- relative covariance does not bound the retained covariance.
+  -- Work with denominator-cleared moments to avoid any division
+  -- identity at zero or a new total observable algebra.
+  module Conditional (beta eta : ℝ) where
+    FibreVec = Vec Link (upperCount + verticalCount)
+
+    fibreWeight : BaseVec → FibreVec → ℝ
+    fibreWeight = Nested.fibreFlat (K.gibbs beta eta)
+
+    fibreMark : (Links → ℝ) → BaseVec → FibreVec → ℝ
+    fibreMark f = Nested.fibreFlat (K.markedDensity beta eta f)
+
+    weightAdmission : Set
+    weightAdmission = ∀ b → H.ProductAdmitted (upperCount + verticalCount) (fibreWeight b)
+
+    markAdmission : (Links → ℝ) → Set
+    markAdmission f = ∀ b → H.ProductAdmitted (upperCount + verticalCount) (fibreMark f b)
+
+    mass : weightAdmission → BaseVec → ℝ
+    mass p b = H.admittedIntegral (upperCount + verticalCount) (fibreWeight b) (p b)
+
+    moment : (f : Links → ℝ) → markAdmission f → BaseVec → ℝ
+    moment f p b = H.admittedIntegral (upperCount + verticalCount) (fibreMark f b) (p b)
+
+    fibrePositive : (b : BaseVec) (v : FibreVec) → 0ℝ <ℝ fibreWeight b v
+    fibrePositive b v with K.unpack upperCount v
+    ... | u , w = Exp.expPositive exponential _
+
+    massPositive : H.OneStrictlyPositive → (p : weightAdmission) →
+      (b : BaseVec) → 0ℝ <ℝ mass p b
+    massPositive strict p b =
+      H.admittedStrictlyPositive strict (upperCount + verticalCount) _ (p b) (fibrePositive b)
+
+    mean : weightAdmission → (f : Links → ℝ) → markAdmission f → BaseVec → ℝ
+    mean pw f pf b = moment f pf b /ℝ mass pw b
+
+    baseIntegral : (f : BaseVec → ℝ) → H.ProductAdmitted baseCount f → ℝ
+    baseIntegral = H.admittedIntegral baseCount
+
+    massTransport : H.OneExtensional →
+      (p : weightAdmission) (pw : FullAdmission (weight beta eta)) →
+      (po : H.ProductAdmitted baseCount (mass p)) →
+      partition beta eta pw ≡ baseIntegral (mass p) po
+    massTransport ext p pw po =
+      S.splitIntegral ext baseCount (upperCount + verticalCount)
+        (weight beta eta) fibreWeight pw p po (flatAppend fibreWeight)
+
+    momentTransport : H.OneExtensional → (f : Links → ℝ)
+      (p : markAdmission f) (pf : FullAdmission (marked beta eta f)) →
+      (po : H.ProductAdmitted baseCount (moment f p)) →
+      numerator beta eta f pf ≡ baseIntegral (moment f p) po
+    momentTransport ext f p pf po =
+      S.splitIntegral ext baseCount (upperCount + verticalCount)
+        (marked beta eta f) (fibreMark f) pf p po (flatAppend (fibreMark f))
+
+    -- Division is only used on strictly positive actual fibre mass.
+    -- State the needed real field cancellation law at the boundary:
+    -- RealAnalysisAxioms does not provide a lawful field division
+    -- cancellation theorem. Do not silently use its division symbol.
+    PositiveDivisionCancel : Set
+    PositiveDivisionCancel = ∀ x y → 0ℝ <ℝ y → y *ℝ (x /ℝ y) ≡ x
+
+    meanTransport : H.OneExtensional → H.OneStrictlyPositive → PositiveDivisionCancel →
+      (p : weightAdmission) (f : Links → ℝ)
+      (q : markAdmission f) (pf : FullAdmission (marked beta eta f))
+      (po : H.ProductAdmitted baseCount (moment f q))
+      (pm : H.ProductAdmitted baseCount (λ b → mass p b *ℝ mean p f q b)) →
+      numerator beta eta f pf ≡ baseIntegral (λ b → mass p b *ℝ mean p f q b) pm
+    meanTransport ext strict cancel p f q pf po pm =
+      trans (momentTransport ext f q pf po)
+        (H.admittedCongruent ext baseCount _ _ po pm
+          (λ b → sym (cancel (moment f q b) (mass p b) (massPositive strict p b))))
+
+    module Joint (pw : weightAdmission)
+      (f g : Links → ℝ) (pf : markAdmission f) (pg : markAdmission g)
+      (pj : markAdmission (K.pairMark f g)) where
+
+      -- Marginal weight times product of actual conditional means.
+      retained : BaseVec → ℝ
+      retained b = mass pw b *ℝ (mean pw f pf b *ℝ mean pw g pg b)
+
+      -- Weighted conditional covariance, defined without a second
+      -- independently normalized conditional law.
+      relative : BaseVec → ℝ
+      relative b = moment (K.pairMark f g) pj b -ℝ retained b
+
+      jointSplit : H.OneExtensional → H.OneAdd →
+        (pfull : FullAdmission (marked beta eta (K.pairMark f g)))
+        (po : H.ProductAdmitted baseCount (moment (K.pairMark f g) pj))
+        (pr : H.ProductAdmitted baseCount retained)
+        (pe : H.ProductAdmitted baseCount relative) →
+        numerator beta eta (K.pairMark f g) pfull ≡
+        baseIntegral retained pr +ℝ baseIntegral relative pe
+      jointSplit ext add pfull po pr pe =
+        trans (momentTransport ext (K.pairMark f g) pj pfull po)
+          (H.admittedAdd add baseCount _ _ _ pr pe po (λ b →
+            sym (trans (+-comm (retained b) (relative b))
+              (subAddCancel (moment (K.pairMark f g) pj b) (retained b)))))
+
+      -- Denominator-cleared covariance identity:
+      -- Z² Cov(F,G) = Z² Cov(retained means) + Z² E[relative covariance].
+      -- Under positive division cancellation above, the marginals
+      -- really are the conditional means on the same original law.
+      covarianceSplit : H.OneExtensional → H.OneAdd →
+        (pfull : FullAdmission (marked beta eta (K.pairMark f g)))
+        (po : H.ProductAdmitted baseCount (moment (K.pairMark f g) pj))
+        (pr : H.ProductAdmitted baseCount retained)
+        (pe : H.ProductAdmitted baseCount relative)
+        (Z nf ng : ℝ) →
+        numerator beta eta (K.pairMark f g) pfull *ℝ Z -ℝ nf *ℝ ng ≡
+        (baseIntegral retained pr *ℝ Z -ℝ nf *ℝ ng) +ℝ baseIntegral relative pe *ℝ Z
+      covarianceSplit ext add pfull po pr pe Z nf ng =
+        trans (cong (λ x → x *ℝ Z -ℝ nf *ℝ ng) (jointSplit ext add pfull po pr pe))
+          (trans (cong (λ x → x -ℝ nf *ℝ ng)
+            (*-distribʳ-+ (baseIntegral retained pr) (baseIntegral relative pe) Z))
+            (trans (cong (λ x → (baseIntegral retained pr *ℝ Z +ℝ baseIntegral relative pe *ℝ Z) -ℝ x)
+              (sym (+-identityʳ (nf *ℝ ng))))
+              (trans (subAddDistributes (baseIntegral retained pr *ℝ Z)
+                (baseIntegral relative pe *ℝ Z) (nf *ℝ ng) 0ℝ)
+                (cong ((baseIntegral retained pr *ℝ Z -ℝ nf *ℝ ng) +ℝ_)
+                  (subZero (baseIntegral relative pe *ℝ Z))))))
+        where
+          subZero : ∀ x → x -ℝ 0ℝ ≡ x
+          subZero x = trans (sym (+-identityʳ (x -ℝ 0ℝ))) (subAddCancel x 0ℝ)
+
+      actualCovarianceSplit : H.OneExtensional → H.OneAdd →
+        (pZ : FullAdmission (weight beta eta))
+        (pF : FullAdmission (marked beta eta f)) (pG : FullAdmission (marked beta eta g))
+        (pfull : FullAdmission (marked beta eta (K.pairMark f g)))
+        (po : H.ProductAdmitted baseCount (moment (K.pairMark f g) pj))
+        (pr : H.ProductAdmitted baseCount retained)
+        (pe : H.ProductAdmitted baseCount relative) →
+        numerator beta eta (K.pairMark f g) pfull *ℝ partition beta eta pZ
+          -ℝ numerator beta eta f pF *ℝ numerator beta eta g pG ≡
+        (baseIntegral retained pr *ℝ partition beta eta pZ
+          -ℝ numerator beta eta f pF *ℝ numerator beta eta g pG)
+          +ℝ baseIntegral relative pe *ℝ partition beta eta pZ
+      actualCovarianceSplit ext add pZ pF pG pfull po pr pe =
+        covarianceSplit ext add pfull po pr pe (partition beta eta pZ)
+          (numerator beta eta f pF) (numerator beta eta g pG)
