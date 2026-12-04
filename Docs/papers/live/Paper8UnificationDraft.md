@@ -613,3 +613,8 @@ The [Paper 2 AZ–BC development](https://github.com/chboishabba/dashi_agda/blob
 ### Same-object exceptional symmetry and trajectory comparison — 4 December 2026
 
 [Actual cubic/unit stabilizer](https://github.com/chboishabba/dashi_agda/blob/e4f46adbc5ae30ca5464c7f905a0e8673be563a8/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) proves Aut(J)=Stab_Isom(N)(e) by the literal trace, adjoint and Newton relations over characteristic zero. This is independent of root-count diagnostics and does not identify the physical gauge group or positive rational form. [Actual arbitrary-trajectory affine supersolution proof](https://github.com/chboishabba/dashi_agda/blob/8305ec34f6ece00d273267fb8d21da7b1f8fab6b/DASHI/Physics/YangMills/BalabanFiniteWeightedInfluencePowerExact.agda) supplies time-dependent finite rational comparison, not physical PDE cancellation or continuum quotient. Native acceptance pending.
+
+
+### Coarse residual necessity on actual Wilson law (4 December 2026)
+
+[Thin-path Hilbert consumer](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) makes the retained/fibre distinction quantitative: Cov(E[F|W]) <=min(1,a_B)^2 Cov(F), a_B=2delta_B/(1-delta_B) on actual joint probability law, and a_B->0 on the stated schedule. This is not a failure of exact source transport: full conditional residuals retain the missing covariance. No physical PDE nullity or quotient identification inferred.
