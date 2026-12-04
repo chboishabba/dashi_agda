@@ -33,11 +33,17 @@ def build(geometry,arm,f):
         R,Y=receiver_metric(arm["receiver"],w,n)
     # open_shell incorporates R only; retain the reactive load on the
     # actual admittance rather than discarding it.
-    from solar_earth_p0_vector_trace import radial
+    from solar_earth_p0_vector_trace import radial,radial_ground
     from solar_earth_p0_tensor_interface import spherical_trace
     from solar_earth_p0_whole_closure import admittance_component
     from scipy.linalg import block_diag
-    A=radial(np.asarray(arm["table"],float),geometry["lmax"],f,geometry["step_m"],upper_gap=False)
+    table=np.asarray(arm["table"],float)
+    if "ground_admittance" in arm:
+        ground=radial_ground(table,geometry["lmax"],f,geometry["step_m"],arm["ground_admittance"])
+        A=ground["admittance"]
+    else:
+        ground=None
+        A=radial(table,geometry["lmax"],f,geometry["step_m"],upper_gap=False)
     C,ps=spherical_trace(geometry["patches"],geometry["lmax"],2,[60000.,98000.])
     shell=dict(**admittance_component(A+Y,C,block_diag(*[p["Yref"] for p in ps]),R),ports=ps)
     components=[shell]
@@ -54,7 +60,9 @@ def build(geometry,arm,f):
             raise ValueError("variable-area slab not paid")
         z=tensor_slab(m["B_T"],m["species"],Q,w,g["length_m"],g["Yref"])
         components.append(dict(z,ports=g["ports"]))
-    return assemble_faces(components,geometry["links"])
+    out=assemble_faces(components,geometry["links"])
+    out["ground_boundary"]="SUPPLIED_ADMITTANCE" if ground is not None else "PEC_REFERENCE"
+    return out
 
 
 def spectral_case(case):
@@ -88,7 +96,8 @@ def spectral_case(case):
         cap=float(np.linalg.eigvalsh(cand["eta"]*l1["upper"]-base["eta"]*l0["lower"]).max())
         reverse.append(dict(support_id=b["support_id"],increment_gain_cap=cap,
                             absolute_gain_cap=float(np.linalg.eigvalsh(cand["eta"]*l1["upper"]).max()),
-                            baseline_return=l0["status"],candidate_return=l1["status"]))
+                            baseline_return=l0["status"],candidate_return=l1["status"],
+                            baseline_ground=a["ground_boundary"],candidate_ground=z["ground_boundary"]))
     out=decision(bins,base["cost_J"],cand["cost_J"])
     out.update(reverse=reverse,reference_only=True,restoration_certified=False,
                bin_frequency_error_included=False,source_measure_certified=False)
