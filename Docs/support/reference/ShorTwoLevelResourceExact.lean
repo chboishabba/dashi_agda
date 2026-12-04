@@ -429,6 +429,121 @@ theorem fourier_butterfly_high (m k : ℕ) (w a b : ℂ) (v : ℕ → ℂ)
   rw [he, ho]
   ring
 
+-- Complete recursive normalized butterfly expression. The depth, not
+-- an opaque supplied gate trace, determines the actual child calls.
+-- Inputs outside [0,2^depth) are not read. Output equality is claimed
+-- only inside that interval.
+def radixRow (a : ℂ) : ℕ → ℂ → (ℕ → ℂ) → ℕ → ℂ
+  | 0, _, v, _ => v 0
+  | e+1, w, v, k =>
+    let m := 2^e
+    let j := if k < m then k else k-m
+    let E := radixRow a e (w^2) (fun i => v (2*i)) j
+    let O := radixRow a e (w^2) (fun i => v (2*i+1)) j
+    if k < m then a * (E + w^j * O) else a * (E - w^j * O)
+
+def HalfTurn : ℕ → ℂ → Prop
+  | 0, _ => True
+  | e+1, w => w^(2^e) = -1
+
+theorem halfTurn_child (e : ℕ) (w : ℂ) (h : HalfTurn (e+1) w) :
+    HalfTurn e (w^2) := by
+  cases e with
+  | zero => trivial
+  | succ e =>
+    change (w^2)^(2^e) = -1
+    change w^(2^(e+1)) = -1 at h
+    rw [← pow_mul, show 2 * 2^e = 2^(e+1) by rw [pow_succ]; ring]
+    exact h
+
+theorem radixRow_exact (a : ℂ) (e : ℕ) (w : ℂ) (v : ℕ → ℂ)
+    (h : HalfTurn e w) (k : ℕ) (hk : k < 2^e) :
+    radixRow a e w v k = fourierRow (2^e) w (a^e) v k := by
+  induction e generalizing w v k with
+  | zero => simp [radixRow, fourierRow]
+  | succ e ih =>
+    have hc := halfTurn_child e w h
+    have hpow : 2^(e+1) = 2 * 2^e := by rw [pow_succ]; ring
+    by_cases hlo : k < 2^e
+    · simp only [radixRow, if_pos hlo]
+      rw [ih _ _ hc _ hlo, ih _ _ hc _ hlo, hpow,
+        show a^(e+1) = a * a^e by rw [pow_succ]; ring]
+      exact (fourier_butterfly_low (2^e) k w a (a^e) v).symm
+    · have hj : k-2^e < 2^e := by rw [hpow] at hk; omega
+      have eq : k-2^e+2^e = k := by omega
+      simp only [radixRow, if_neg hlo]
+      rw [ih _ _ hc _ hj, ih _ _ hc _ hj, hpow,
+        show a^(e+1) = a * a^e by rw [pow_succ]; ring]
+      change w^(2^e) = -1 at h
+      simpa only [eq] using
+        (fourier_butterfly_high (2^e) (k-2^e) w a (a^e) v h).symm
+
+-- The executed table shares each lower transform across both outputs.
+-- This recurrence counts the actual two-row combine schedule, rather
+-- than the duplicated expression tree of an isolated output row.
+def butterflyCount : ℕ → ℕ
+  | 0 => 0
+  | e+1 => 2 * butterflyCount e + 2^e
+
+theorem butterflyCount_double (e : ℕ) :
+    2 * butterflyCount e = e * 2^e := by
+  induction e with
+  | zero => simp [butterflyCount]
+  | succ e ih =>
+    rw [butterflyCount, pow_succ]
+    calc
+      2 * (2 * butterflyCount e + 2^e) =
+          2 * (2 * butterflyCount e) + 2 * 2^e := by ring
+      _ = (e+1) * (2^e*2) := by rw [ih]; ring
+
+-- The specialized pair evaluator shares the twiddle product. It uses
+-- two additions/subtractions and three products per target column;
+-- subtraction/negation is accounted separately in the reference.
+def sharedPair (a tw x y : ℂ) : ℂ × ℂ :=
+  let t := tw*y
+  (a*(x+t), a*(x-t))
+
+theorem sharedPair_exact (a tw x y : ℂ) :
+    sharedPair a tw x y = (a*(x+tw*y), a*(x-tw*y)) := rfl
+
+def radixCoreAdds (e W : ℕ) : ℕ := 2*W*butterflyCount e
+def radixCoreMuls (e W : ℕ) : ℕ := 3*W*butterflyCount e
+
+theorem radixCoreAdds_exact (e W : ℕ) :
+    radixCoreAdds e W = W*e*2^e := by
+  unfold radixCoreAdds
+  calc
+    2*W*butterflyCount e = W*(2*butterflyCount e) := by ring
+    _ = W*e*2^e := by rw [butterflyCount_double]; ring
+
+theorem radixCoreMuls_exact (e W : ℕ) :
+    2*radixCoreMuls e W = 3*W*e*2^e := by
+  unfold radixCoreMuls
+  calc
+    2*(3*W*butterflyCount e) = 3*W*(2*butterflyCount e) := by ring
+    _ = 3*W*e*2^e := by rw [butterflyCount_double]; ring
+
+-- Every table column is evaluated by the very same recursion. The
+-- equality is pointwise on the original finite index range, not on
+-- a projection or a separately normalized output distribution.
+def radixTable (a w : ℂ) (e : ℕ) (T : Table (2^e) W) : Table (2^e) W :=
+  fun k j => radixRow a e w (fun i => if hi : i < 2^e then T ⟨i,hi⟩ j else 0) k.val
+
+def literalTable (a w : ℂ) (e : ℕ) (T : Table (2^e) W) : Table (2^e) W :=
+  fun k j => fourierRow (2^e) w (a^e)
+    (fun i => if hi : i < 2^e then T ⟨i,hi⟩ j else 0) k.val
+
+theorem radixTable_exact (a w : ℂ) (e : ℕ) (T : Table (2^e) W)
+    (h : HalfTurn e w) : radixTable a w e T = literalTable a w e T := by
+  ext k j
+  exact radixRow_exact a e w _ h k.val k.isLt
+
+#print axioms radixRow_exact
+#print axioms radixTable_exact
+#print axioms butterflyCount_double
+#print axioms radixCoreAdds_exact
+#print axioms radixCoreMuls_exact
+
 #print axioms sum_even_odd
 #print axioms fourier_butterfly_low
 #print axioms fourier_butterfly_high
