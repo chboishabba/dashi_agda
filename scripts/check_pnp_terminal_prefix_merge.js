@@ -62,5 +62,39 @@ function campaign(Mix,K,Miter){
  ck(P.run(2,1,()=>0,0).status==='UNKNOWN');
  return {checks,low,high,unknown,stats,rows,sparse:{n:128,variables:C.nv,clauses:C.F.length,work:1000000-B.left}}
 }
-module.exports={kernel,campaign};
-if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(campaign(Mix,K,M)))}
+
+ // Section38: adversarial but legal exact sample selector. The true
+ // table is a singleton at the last address; each wrong candidate
+ // adds exactly one fresh prefix point. The actual compact miter
+ // must return that point. Not a lower bound on the watched selector.
+function pointPair(n,k,j=null){
+ let gates=[],add=(op,a,b)=>{gates.push([op,a,b]);return n+gates.length-1};
+ function point(i){let out=null;for(let b=0;b<n;b++){
+  let v=(i>>BigInt(b)&1n)?b:add(3,b,b);
+  out=out===null?v:add(8,out,v);
+ }return out}
+ let out=point(k);if(j!==null)out=add(14,out,point(j));
+ return {gates,out};
+}
+function adversarialCampaign(Mix,K,Miter){
+ let rows=[];
+ for(let n=2;n<=5;n++){
+  const N=1n<<BigInt(n),k=N-1n,s=3*n,old={gates:[[3,0,0],[8,0,n]],out:n+1};
+  const forced={...K,solveSamples(n0,s0,samples,B){
+   ck(n0===n&&s0===s);let used=new Set(samples.map(([i])=>String(i))),j=0n;
+   while(j<k&&used.has(String(j))){B.pay();j++}
+   const p=pointPair(n,k,j<k?j:null);ck(p.gates.length<=s);
+   for(let [i,b] of samples)ck(K.standardAt(n,p,i,B)===b,'valid adversarial sample candidate');
+   return {status:'WITNESS',...p};
+  }};
+  const P=kernel(Mix,forced,Miter),B=new Mix.Work(100000000);
+  const stats={reused:0,probes:0,miters:0,discrepancies:0};
+  const z=P.merge(n,s,old,k,1,B,stats);
+  ck(z.status==='MATCH'&&stats.discrepancies===Number(k)&&stats.probes===Number(N),'tight refinement count');
+  ck(K.standardReplay(n,z.code)===(1n<<k),'original singleton');
+  rows.push({n,s,discrepancies:stats.discrepancies,probes:stats.probes,work:100000000-B.left});
+ }
+ return rows;
+}
+module.exports={kernel,campaign,adversarialCampaign,pointPair};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify({ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
