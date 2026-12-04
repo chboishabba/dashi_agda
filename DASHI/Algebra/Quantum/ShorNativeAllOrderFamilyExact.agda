@@ -10,6 +10,7 @@ open import Data.Rational.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
 open import Relation.Nullary using (yes; no)
 open import Data.List.Base using (length; replicate; _++_)
+import Data.List.Properties as LP
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisorIndexExact using (soundDivides; completeDivides)
@@ -237,7 +238,8 @@ nativeDegreeLaw k with selectedMonicDegree (suc k) (familyTable nativeTails k)
 ...   | rs , product , degree =
   trans (sym (cong (_+ nativeDegree k) (trans len (selectedDegreeExact (suc k) k))))
     (trans (sym degree) (trans (cong length tailsEq)
-      (trans (padLength k (negR 1ℚ ∷ [])) (+-comm k 1))))
+      (trans (LP.length-++ (replicate k 0ℚ))
+        (trans (cong (_+ 1) (LP.length-replicate k 0ℚ)) (+-comm k 1)))))
   where
     productEval : ∀ x → eval x (1ℚ ∷ rs) ≡ eval x (xnMinusOne (suc k))
     productEval x = trans (cong (eval x) (sym product))
