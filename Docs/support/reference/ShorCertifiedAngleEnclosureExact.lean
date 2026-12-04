@@ -578,7 +578,7 @@ theorem signedScale_bound (M : ℕ+) (j : ℕ) :
     linarith
 
 theorem signedScale_root (M : ℕ+) (j : ℕ) :
-    Complex.exp ((((signedScale M j:ℚ):ℝ)*Real.pi:ℝ):ℂ)*Complex.I) =
+    Complex.exp ((signedScale M j : ℂ)*(Real.pi:ℂ)*Complex.I) =
       root M ^ j := by
   have hm : (M:ℂ) ≠ 0 := by positivity
   let r := j%(M:ℕ)
@@ -593,11 +593,11 @@ theorem signedScale_root (M : ℕ+) (j : ℕ) :
     push_cast
     dsimp [r]
     field_simp <;> ring
-  · have he : ((((2*((r:ℤ)-(M:ℕ)):ℚ)/(M:ℚ):ℚ):ℝ)*Real.pi:ℝ):ℂ)*Complex.I =
+  · have he : (2*((r:ℂ)-(M:ℂ))/(M:ℂ))*(Real.pi:ℂ)*Complex.I =
         (r:ℂ)*(2*(Real.pi:ℂ)*Complex.I/(M:ℂ))-
           2*(Real.pi:ℂ)*Complex.I := by
-      push_cast
       field_simp <;> ring
+    push_cast
     rw [he,sub_eq_add_neg,Complex.exp_add,Complex.exp_neg,
       Complex.exp_two_pi_mul_I,inv_one,mul_one]
     unfold root
@@ -613,7 +613,10 @@ theorem realPowerBall_sound (M : ℕ+) (n bits m j : ℕ)
     Contains (realPowerBall M n bits m j) ((root M)^j).re := by
   have h := angleRect_sound (splitAngle n bits (signedScale M j)) m _
     (splitAngle_sound n bits (signedScale M j)) guard
-  rw [signedScale_root M j] at h
+  have he : Complex.exp ((((signedScale M j : ℝ)*Real.pi : ℝ):ℂ)*Complex.I) =
+      root M ^ j := by
+    simpa only [Complex.ofReal_mul,Complex.ofReal_ratCast] using signedScale_root M j
+  rw [he] at h
   exact h.1
 
 def projectReal (B : ℕ → Ball) : List ℚ → Ball
