@@ -620,8 +620,8 @@ patchOneMachine : (p : SearchCode) (word output : Leaves.Word) →
     (Fin.Fin (Code.symbolCount (program p)))
 patchOneMachine p word output = record
   { TM.blank = Code.blank (program p)
-  ; TM.initialState = Mode.embedRight {m = Code.stateCount (program p)} (Fin.suc Fin.zero)
-  ; TM.acceptingState = Mode.embedRight {m = Code.stateCount (program p)} Fin.zero
+  ; TM.initialState = Mode.embedRight {m = oldCount} {n = extra} (Fin.suc Fin.zero)
+  ; TM.acceptingState = Mode.embedRight {m = oldCount} {n = extra} Fin.zero
   ; TM.transition = step
   }
   where
@@ -748,6 +748,8 @@ patchResident : (p : SearchCode) (w v : Leaves.Word) →
   Fin.Fin (Code.stateCount (program p)) →
   Fin.Fin (Code.stateCount (program (patchOne p w v)))
 patchResident p w v = Mode.embedLeft {m = Code.stateCount (program p)}
+  {n = suc (suc (L.length w) + (suc (L.length w) +
+    (suc (L.length w) + (suc (L.length v) + suc (L.length v)))))}
 
 patchConfig : (p : SearchCode) (w v : Leaves.Word) →
   TM.StandardConfiguration (machine p) →
