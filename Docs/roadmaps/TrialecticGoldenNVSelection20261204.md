@@ -183,3 +183,7 @@ Priority remains same-source synthesis/physical transport, not closing the ledge
 
 
 - T14: QuadraticTightFrameCentroidExact derives the five centroid coordinates from weighted second moments using the actual NV quadratic probe tensors, exact per-axis homogeneous identities and arbitrary-list moment induction. Isotropic Gram entries and trace normalization are explicit premises. Tightness forces zero centroid, blocking independence of nonzero weights. The classical dimension/rank conclusion is six minimal for spanning positive tight frames; the generic native rank/cardinality bound and trace-normalization derivation remain to be wired. Rational unit-axis formalism, separate from exact golden irrational generator source. No kernel run.
+
+
+- P07/T07: GoldenIcosahedralCutProjectActionExact reuses actual six-axis signed action and its Galois conjugate. Both physical/internal Gram matrices are scalar, both cross Grams vanish, and the signed lattice generators act compatibly on both 3-spaces. Internal fifth character is original I3Prime. Window/Delone proofs and physical compactification are separate.
+- P06/P08: KKWilsonPeriodicCharacterCompositionExact serially composes the actual P0.39 coefficient for any positive number of slabs, and closes at identity using chi_R(e)=dim_R. Exact coefficient, transfer eigenvalue and d_R² multiplicity identity. Restricted same-irrep serial model; not full periodic interacting plaquette integral, nor the same OS reconstructed Hamiltonian. Source-written, no kernel run.
