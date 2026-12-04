@@ -29,3 +29,5 @@ import DASHI.Music.MusicalFifthAtomicChargeTransportExact
 import DASHI.Visual.CMYKADeviceResidualTransportExact
 import DASHI.Geology.HaliteReactionExtentConsumerExact
 import DASHI.Biology.Levin.PatternMemoryInterventionConsumerExact
+
+import DASHI.Foundations.GoldenIcosahedralAxisActionExact
