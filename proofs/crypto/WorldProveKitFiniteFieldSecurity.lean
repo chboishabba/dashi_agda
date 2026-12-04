@@ -154,4 +154,20 @@ theorem ChallengeTree.charged_scaled_le {q k : ℕ} (t : ChallengeTree q k)
 -- acceptance traverses a charged edge (first discrepancy corrected),
 -- and actual fresh challenge sampling must be established. Conditional
 -- theorem, not Fiat–Shamir or WHIR soundness.
+-- Classical Johnson incidence inequality in a conservative list-size
+-- form. n = code length, d = max pairwise agreement, t = minimum
+-- agreement to received word, L = candidate list size.
+-- The moment inequality is supplied by counting pairwise intersections
+-- and Cauchy-Schwarz; those finite incidence premises are not yet wired.
+theorem johnson_list_budget (n d t L : ℝ)
+    (hL : 0 < L) (gap : 0 < t^2 - n*d)
+    (moment : (L*t)^2 ≤ n*(L*n + L*(L-1)*d)) :
+    L ≤ n*(n-d)/(t^2-n*d) := by
+  apply (le_div_iff₀ gap).2
+  have hmul : L * (L*(t^2-n*d)) ≤ L * (n*(n-d)) := by
+    nlinarith only [moment]
+  exact le_of_mul_le_mul_left hmul hL
+
+-- This list-size bound is ordinary RS geometry, not the stronger WHIR
+-- correlated agreement theorem and not a deployment parameter receipt.
 end WorldProveKit
