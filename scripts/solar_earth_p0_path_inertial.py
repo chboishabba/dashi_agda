@@ -5,7 +5,7 @@ from scipy.sparse.linalg import splu
 from solar_earth_p0_path_current import weak_check
 from solar_earth_p0_multifluid import cell
 from solar_earth_p0_conservative_transport import step, kinetic
-from solar_earth_p0_entropy import energy as eos_energy, midpoint as entropy_midpoint, deposit_heat
+from solar_earth_p0_entropy import energy as eos_energy, midpoint as entropy_midpoint, deposit_heat, exchange_heat
 
 
 def velocity_trace(N,volumes,G,tails,heads,area):
@@ -26,7 +26,7 @@ def velocity_trace(N,volumes,G,tails,heads,area):
     return coo_matrix((w,(i,j)),shape=(ne*k,nv*k*3)).tocsr()
 
 
-def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False):
+def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None,wave=None,frozen_only=False,external_heat=None):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
     Optional quadratic density energy, separate from advected thermal storage.
     No physical equation of state, reactions, or external actuation.
@@ -67,6 +67,7 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
     x0=np.r_[x,(P/(N[:,:,None]*mass[None,:,None])).ravel()]
     nvel=nv*k*3; Z=None; mu0=None; alpha=None; ref=None
     entropy_data=None
+    if external_heat is not None and entropy is None: raise ValueError('external heat needs EOS chart')
     if entropy is not None:
         if potential is not None or np.any(U!=0): raise ValueError('duplicate internal energy')
         E,c,theta,dref=map(lambda a:np.asarray(a,float),entropy)
@@ -113,15 +114,20 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
         compression=float(.5*((mu1+mu0)/alpha.ravel())@(mu1-mu0))
         thermo_work=float(-dt*(mid[n+nvel:]@(Z@v)))
         density_error=float(np.linalg.norm(mu1-y[n+nvel:]))
+    heat_external=0.;entropy_external=0.
     if entropy is not None:
         # No lumped thermal pool in this branch. Remap only contributes mixing heat.
         mix=tr['U'];E1,ds=deposit_heat(tr['N'],Eadv,volumes,c,theta,dref,heat+mix)
+        before_external=eos_energy(tr['N'],E1,volumes,c,theta,dref)
+        if external_heat is not None:
+            E1,dext=exchange_heat(tr['N'],E1,volumes,c,theta,dref,external_heat)
+            heat_external=float(np.sum(external_heat));entropy_external=float(dext.sum())
         e1=eos_energy(tr['N'],E1,volumes,c,theta,dref);thermal=float(np.sum(e1-e0));thermo_work=entropy_data['work']
-        entropy_data.update(entropy=E1,entropy_production=float(ds.sum()),entropy_advection_error=float(np.sum(Eadv-E)),internal_energy=e1,internal_change=thermal,heat_payment_error=float(np.sum(e1-eos_energy(tr['N'],Eadv,volumes,c,theta,dref))-np.sum(heat+mix)))
+        entropy_data.update(entropy=E1,entropy_production=float(ds.sum()),entropy_advection_error=float(np.sum(Eadv-E)),internal_energy=e1,internal_change=thermal,heat_payment_error=float(np.sum(before_external-eos_energy(tr['N'],Eadv,volumes,c,theta,dref))-np.sum(heat+mix)),external_heat_J=heat_external,external_entropy=entropy_external,external_heat_error=float(np.sum(e1-before_external)-heat_external))
         tr['U']=np.zeros_like(U)
     natural=0.;receiver=0.;useful=0.;outgoing=None
     if wave is not None:
         outgoing=incident-Pw.T@xm
         natural=float(dt*(incident@incident-outgoing@outgoing))
         receiver=float(dt*(xm@(Rw@xm)));useful=eta*receiver
-    return dict(natural_J=natural,receiver_J=receiver,useful_J=useful,parasitic_J=receiver-useful,outgoing=outgoing,entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression+receiver-natural),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False)
+    return dict(external_heat_J=heat_external,external_entropy=entropy_external,natural_J=natural,receiver_J=receiver,useful_J=useful,parasitic_J=receiver-useful,outgoing=outgoing,entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression+receiver-natural-heat_external),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False)
