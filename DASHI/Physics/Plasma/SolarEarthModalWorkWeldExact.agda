@@ -4,8 +4,9 @@ module DASHI.Physics.Plasma.SolarEarthModalWorkWeldExact where
 -- a physical source, positivity, complex matrix diagonalisation or stability.
 -- Ring solver donor: SmithFilsingerLocalCayleyMidpointExact.
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_)
-open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
+open import Data.Rational.Base as Rat using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; _≤_)
+import Data.Rational.Properties as QP
+open import Relation.Binary.PropositionalEquality using (cong; trans; sym; subst)
 import Data.Rational.Tactic.RingSolver as R
 
 -- Scaled available-work identity: no division or hidden nonzero premise.
@@ -717,3 +718,51 @@ staticEnvelopeSplit m ((w , v) ∷ xs) =
 adaptiveDynamicGap : (a b d c : ℚ) →
   (a + d - c) - b ≡ (a - b - c) + d
 adaptiveDynamicGap a b d c = R.solve-∀ a b d c
+
+
+-- Ordered lift of the actual existing duration-weighted envelope.
+-- Standard library order operations reused from the master owner
+-- NSTriadKNRationalOrderedFiniteL2 (positive multiplication and addition).
+-- No claim that the supplied maximum covers physically attainable states.
+StaticEnvelopeAdmitted : ℚ → List (ℚ × ℚ) → Set
+StaticEnvelopeAdmitted m [] = 0ℚ ≤ 0ℚ
+StaticEnvelopeAdmitted m ((w , v) ∷ xs) =
+  (0ℚ ≤ w) × ((v ≤ m) × StaticEnvelopeAdmitted m xs)
+
+staticEnvelopeBound : (m : ℚ) (xs : List (ℚ × ℚ)) →
+  StaticEnvelopeAdmitted m xs →
+  staticEnvelopeWork xs ≤ m * staticEnvelopeDuration xs
+staticEnvelopeBound m [] ok =
+  subst (λ upper → 0ℚ ≤ upper)
+    (sym (QP.*-zeroʳ m)) QP.≤-refl
+staticEnvelopeBound m ((w , v) ∷ xs) (wn , (vm , rest)) =
+  let
+    instance
+      wNN = Rat.nonNegative wn
+    point : w * v ≤ w * m
+    point = QP.*-monoˡ-≤-nonNeg w vm
+    expand : (m w t : ℚ) → m * (w + t) ≡ w * m + m * t
+    expand m w t = R.solve-∀ m w t
+  in subst (λ upper → staticEnvelopeWork ((w , v) ∷ xs) ≤ upper)
+    (sym (expand m w (staticEnvelopeDuration xs)))
+    (QP.+-mono-≤ point (staticEnvelopeBound m xs rest))
+
+-- The sum and difference identify aggregate directed work, not the
+-- directional source covariance. No inverse normalization inferred.
+waveMomentIncomingTwice : (i o : ℚ) →
+  (i + o) + (i - o) ≡ i + i
+waveMomentIncomingTwice i o = R.solve-∀ i o
+
+waveMomentOutgoingTwice : (i o : ℚ) →
+  (i + o) - (i - o) ≡ o + o
+waveMomentOutgoingTwice i o = R.solve-∀ i o
+
+-- Counterpropagating paired work can change without changing net flux.
+waveNetUnobservableCommon : (i o k : ℚ) →
+  (i + k) - (o + k) ≡ i - o
+waveNetUnobservableCommon i o k = R.solve-∀ i o k
+
+-- A shared model error scale multiplies the contrast, not the sum.
+pairedCommonScaleDifference : (a p0 p1 e0 e1 : ℚ) →
+  (a * p1 + e1) - (a * p0 + e0) ≡ a * (p1 - p0) + (e1 - e0)
+pairedCommonScaleDifference a p0 p1 e0 e1 = R.solve-∀ a p0 p1 e0 e1
