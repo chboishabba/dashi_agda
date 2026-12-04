@@ -57,12 +57,24 @@ def tube_cell(d,W,speed_m_s):
     J=np.zeros((6,6));J[:2,4:]=-np.eye(2);J[2:4,4:]=np.eye(2);J=J-J.T
     return S,D,J
 
-def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S,material_cell=None):
+def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S,material_cell=None,ground_model=None,return_ground=False):
     material_rows=[]; gradients=[]
     speeds,_=flight_profile(rows,speed_m_s)
     mm=modes(lmax);n=2*len(mm);a=Assembly(3*n);ground=(np.array([],int),np.array([],float));unit=lambda i:(np.array([i]),np.ones(1))
+    ground_rows=None;ground_ids=np.array([],int)
+    if ground_model is not None:
+        from solar_earth_p0_ground_causal import validate
+        Sg,Dg,Jg=validate(ground_model,n)
+        # The first n ground coordinates are literally the atmosphere
+        # lower tangential electric effort, not an independent drive.
+        ground_rows=a.free(n)
+        internal=a.free(len(Sg)-n)
+        ground_ids=np.r_[[r[0][0] for r in ground_rows],[r[0][0] for r in internal]].astype(int)
+        a.add(Sg,Dg,Jg,ground_rows+internal)
+    elif return_ground:
+        raise ValueError("no ground realization to return")
     for j,(l,m) in enumerate(mm+mm):
-        prev=ground
+        prev=ground if ground_rows is None else ground_rows[j]
         for p,(lo,hi) in enumerate(((0.,60000.),(60000.,98000.),(98000.,150000.))):
             count=int(round((hi-lo)/step));d=(hi-lo)/count;nodes=[prev]+a.free(count-1)+[unit(p*n+j)]
             for i in range(count):
@@ -86,6 +98,9 @@ def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S,material_cell=None
         for i,(d,W) in enumerate(zip(row['ds'],row['metric']*row['weight'])):
             a.add(*tube_cell(d,W,speed[i]),nodes[i]+nodes[i+1]+a.free(2))
     result=a.finish(),n
+    if return_ground:
+        if material_cell is not None:raise ValueError('use ground_model with existing material return ABI, or inspect ground separately')
+        return (*result,dict(ground_ids=ground_ids,ground_surface_ids=ground_ids[:n]))
     if material_cell is None: return result
     if len(material_rows)!=n: raise ValueError("unresolved upper radial cell")
     ii=[];jj=[];vv=[]
