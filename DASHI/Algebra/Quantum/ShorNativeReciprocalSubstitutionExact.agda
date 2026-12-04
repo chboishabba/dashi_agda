@@ -2091,6 +2091,108 @@ module AtDimension (n : Nat) where
   fromDegreeAndReal degree real =
     fromScalar (nontrivialFromDegree degree) (FoldedMagnitude.alphaSquareOfReal real) real
 
+  -- Keep the native square and the reduction of its specified constant
+  -- together. No external interpreter may replace the reduced beta by
+  -- an unrelated literal without checking this second conservation law.
+  betaInput : Poly
+  betaInput = (Rat.1/_ (natQ (suc n)) {{Rat.≢-nonZero D.nNonzero}}) ∷ []
+
+  betaReceipt : Σ Poly (λ q → ∀ x →
+    eval x betaInput ≡ eval x (C.coefficients D.beta) ⊕ eval x C.p ⊗ eval x q)
+  betaReceipt = Q.reduction betaInput
+
+  admittedSquareReceipt : (h : Admission) → Σ Poly (λ q → ∀ x →
+    eval x (C.coefficients E.alphaR) ⊗ eval x (C.coefficients E.alphaR) ≡
+    eval x (C.coefficients D.beta) ⊕ eval x C.p ⊗ eval x q)
+  admittedSquareReceipt h with squareReceipt E.alphaR
+  ... | q , eq = q , λ x → trans (eq x)
+    (cong (_⊕ eval x C.p ⊗ eval x q)
+      (cong (eval x) (cong C.coefficients
+        (D.Admission.alphaSquare (Admission.matrix h)))))
+
+  -- Ordered table projection: one entry at each actual Fin index,
+  -- retaining the raw expression as well as its reduced quotient.
+  -- The executable projection erases the proof but not any data.
+  record ForwardCell {T : Nat}
+    (t : V.AmplitudeTable C.Reduced (suc n) T)
+    (k : Fin.Fin (suc n)) (j : Fin.Fin (suc T)) : Set where
+    field
+      quotient : Poly
+      conservation : ∀ x →
+        eval x (rawTableForward t k j) ≡
+        eval x (C.coefficients
+          (V.tableLookup (V.vectorForwardTable D.authority t) k j))
+        ⊕ eval x C.p ⊗ eval x quotient
+
+  makeCell : ∀ {T} (t : V.AmplitudeTable C.Reduced (suc n) T) k j →
+    ForwardCell t k j
+  makeCell t k j with forwardReceipt t k j
+  ... | q , eq = record { quotient = q ; conservation = eq }
+
+  tableCoefficients : ∀ {T} → V.AmplitudeTable C.Reduced (suc n) T →
+    List (List Poly)
+  tableCoefficients {T} t = map (λ k → map
+    (λ j → C.coefficients (V.tableLookup t k j)) (allFin (suc T)))
+    (allFin (suc n))
+
+  tableQuotients : ∀ {T} → V.AmplitudeTable C.Reduced (suc n) T →
+    List (List Poly)
+  tableQuotients {T} t = map (λ k → map
+    (λ j → ForwardCell.quotient (makeCell t k j)) (allFin (suc T)))
+    (allFin (suc n))
+
+  tableRaw : ∀ {T} → V.AmplitudeTable C.Reduced (suc n) T →
+    List (List Poly)
+  tableRaw {T} t = map (λ k → map (rawTableForward t k)
+    (allFin (suc T))) (allFin (suc n))
+
+  -- Whole prefix witness on the actual native Vec tables. Data is
+  -- produced in the original Fin order, with the literal oracle
+  -- target index retained separately for the receiving interpreter.
+  module WholeReceipt {T : Nat} (h : Admission)
+    (qNZ : B369.NonZero (suc n)) (tNZ : B369.NonZero T)
+    (base : Nat) (input : V.AmplitudeTable C.Reduced (suc n) T) where
+
+    prep = V.vectorForwardTable D.authority input
+    interacted = V.vectorOracleTable qNZ tNZ base D.authority prep
+    output = V.vectorForwardTable D.authority interacted
+
+    preparationCell : ∀ k j → ForwardCell input k j
+    preparationCell = makeCell input
+
+    outputCell : ∀ k j → ForwardCell interacted k j
+    outputCell = makeCell interacted
+
+    oracleIndex : List (List Nat)
+    oracleIndex = map (λ k → map (λ j → Fin.toℕ
+      (V.oracleTargetIndex qNZ tNZ base k j)) (allFin (suc T)))
+      (allFin (suc n))
+
+    -- This is an ordered typed payload, not yet a wire-format
+    -- specification or authenticated cross-kernel serialization.
+    record Payload : Set where
+      field
+        modulus alpha betaConstant betaReduced alphaSquareQ betaQ : Poly
+        initial prepared oracleTable finalTable : List (List Poly)
+        preparationRaw preparationQ finalRaw finalQ : List (List Poly)
+        targetIndices : List (List Nat)
+
+    payload : Payload
+    payload = record
+      { modulus = C.p ; alpha = C.coefficients E.alphaR
+      ; betaConstant = betaInput ; betaReduced = C.coefficients D.beta
+      ; alphaSquareQ = fst (admittedSquareReceipt h)
+      ; betaQ = fst betaReceipt
+      ; initial = tableCoefficients input
+      ; prepared = tableCoefficients prep
+      ; oracleTable = tableCoefficients interacted
+      ; finalTable = tableCoefficients output
+      ; preparationRaw = tableRaw input
+      ; preparationQ = tableQuotients input
+      ; finalRaw = tableRaw interacted
+      ; finalQ = tableQuotients interacted
+      ; targetIndices = oracleIndex }
+
   module Accepted (h : Admission) where
     module S = Descend (Admission.modulusZero h)
     matrix = Admission.matrix h
