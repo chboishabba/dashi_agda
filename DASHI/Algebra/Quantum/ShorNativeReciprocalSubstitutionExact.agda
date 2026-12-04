@@ -18,6 +18,7 @@ open import Relation.Nullary using (Dec; yes; no)
 import Data.Fin.Base as Fin
 import Data.Fin.Properties as FinP
 import Data.Rational.Base as Rat
+import Agda.Builtin.Int
 open import Data.Nat.Base using (nonZero)
 import Data.Nat.DivMod as DM
 import Data.Nat.Divisibility as Div
@@ -2192,6 +2193,18 @@ module AtDimension (n : Nat) where
       ; finalRaw = tableRaw interacted
       ; finalQ = tableQuotients interacted
       ; targetIndices = oracleIndex }
+
+  -- Wire-neutral integer representation. Agda's actual rational
+  -- numerator and positive denominator are retained without float
+  -- conversion. The decoder/transport is an independent boundary.
+  rationalWire : ℚ → Σ Agda.Builtin.Int.Int (λ _ → Nat)
+  rationalWire x = Rat.↥ x , Rat.↧ₙ x
+
+  polynomialWire : Poly → List (Σ Agda.Builtin.Int.Int (λ _ → Nat))
+  polynomialWire = map rationalWire
+
+  tableWire : List (List Poly) → List (List (List (Σ Agda.Builtin.Int.Int (λ _ → Nat))))
+  tableWire = map (map polynomialWire)
 
   module Accepted (h : Admission) where
     module S = Descend (Admission.modulusZero h)
