@@ -86,3 +86,5 @@ import DASHI.Physics.QuantumSensors.NVConstitutiveCovarianceReadoutExact
 import DASHI.Physics.QuantumSensors.GoldenRelaxedSelectionExact
 
 import DASHI.Foundations.GoldenPairedLatticeStrainRigidityExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelAncillaryGramChannelExact
