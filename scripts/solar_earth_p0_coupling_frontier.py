@@ -376,6 +376,36 @@ def source_receipt_frontier(root):
         actual_natural_injection_W=None,actual_receiver_work_J=None,
         measured_peak_not_paired_with_q=True,
         source_scope="toy 1 Hz equipartition field scale, not a physical cap")
+    # Actual retained Lin table, solved jointly over its declared
+    # static states and an explicit restored-excursion relaxation.
+    # No manufactured drag metric, actuator, or passive availability.
+    from solar_earth_p0_path_frontier import model_catalogue_inverse
+    joint_receipt=json.loads((root/"planetary_joint_excursion_20261204.json").read_text())
+    if joint_receipt["scope"]!="LIN_ACTUAL_STATIC_MODEL_ROWS_SOLVED_CONDITIONAL_JOINT_EXCURSION_NOT_PHYSICAL_CONTROL":
+        raise ValueError("joint excursion receipt scope")
+    original=np.array([[float(a),float(b)] for a,b in route_rows])
+    retained=np.array([[x["wave_W"],x["quasistatic_W"]] for x in joint_receipt["rows"]])
+    if original.shape!=retained.shape or not np.allclose(original,retained,rtol=1e-14,atol=1e-5):
+        raise ValueError("joint receipt differs from original Lin rows")
+    joint=[]
+    for scenario in joint_receipt["scenarios"]:
+        fraction=scenario["fraction"]
+        if scenario["passive_scope"] not in ("5S_only","all_static"):
+            raise ValueError("passive comparator")
+        passive=[1] if scenario["passive_scope"]=="5S_only" else list(range(len(original)))
+        # 1s equivalent cycle: distance squared / T² reported in W;
+        # not a physical 1s control trajectory.
+        z=model_catalogue_inverse(original,[fraction,fraction],1,passive,1.,
+            scenario["target_increment_W"],scenario["extra_charge_W"])
+        for c,w in zip(z["candidates"],scenario["candidates"]):
+            if c["ideal_zero_drag_target_possible"]!=w["zero_drag_possible"]:
+                raise ValueError("joint inverse replay mismatch")
+            if c["max_drag_distance_squared"] is not None and not np.isclose(
+                c["max_drag_distance_squared"],w["drag_metric_distance_squared_per_T_squared_upper_W"],rtol=1e-12,atol=1e-5):
+                raise ValueError("joint budget replay mismatch")
+        joint.append(dict(fraction=fraction,passive_scope=scenario["passive_scope"],
+            target_increment_W=scenario["target_increment_W"],extra_charge_W=scenario["extra_charge_W"],
+            inverse=z))
     dc=DCColumn(250000,2e-12,1)
     # Explicit illustration: 1 s cycle-equivalent rates; actual periodic
     # restoration not established. No actual upper cap or cost bound.
@@ -390,6 +420,8 @@ def source_receipt_frontier(root):
                 compact_directional_scenarios=compact,
                 conversion_comparators=conversion_screen,
                 resonance_response=resonance_screen,
+                joint_excursion_inverse=joint,
+                actual_joint_mechanism_witness=None,
                 full_dmsp_archive_required=False,
                 raw_satellite_replay_required_for_coarse_screen=False,
                 lin_transfer_contrast_precision=precision,
