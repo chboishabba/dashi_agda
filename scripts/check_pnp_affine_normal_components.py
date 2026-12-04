@@ -143,7 +143,42 @@ def reopen(n,basis,y):
     R=canon((a,(y>>i)&1) for i,a in enumerate(basis));assert R is not None
     return chart(n,R)[0]
 
-def solve(n,rows,F,B,preflight=True):
+def articulation(n,F,B):
+    """One balanced variable articulation in the actual normal/flat incidence graph."""
+    N=n+len(F);B.pay('separator_graph',1+N)
+    G=[[] for _ in range(N)]
+    for i,A in enumerate(F,n):
+        mask=0
+        for a,b in A:mask|=a;B.pay('separator_row')
+        for j in bits(mask):
+            B.pay('separator_edge');G[j].append(i);G[i].append(j)
+    if not n:return None
+    tin=[-1]*N;low=[0]*N;parent=[-1]*N;size=[0]*N
+    sep=[0]*N;largest=[0]*N;timer=1
+    tin[0]=low[0]=0;size[0]=1;stack=[(0,iter(G[0]))]
+    while stack:
+        u,it=stack[-1]
+        v=next(it,None);B.pay('separator_dfs')
+        if v is not None:
+            if v==parent[u]:continue
+            if tin[v]>=0:low[u]=min(low[u],tin[v]);continue
+            parent[v]=u;tin[v]=low[v]=timer;timer+=1
+            size[v]=int(v<n);stack.append((v,iter(G[v])))
+        else:
+            stack.pop();p=parent[u]
+            if p>=0:
+                size[p]+=size[u];low[p]=min(low[p],low[u])
+                if low[u]>=tin[p]:sep[p]+=size[u];largest[p]=max(largest[p],size[u])
+    assert timer==N
+    best=None
+    for j in range(n):
+        B.pay('separator_select')
+        worst=max(largest[j],n-1-sep[j])
+        if worst<n-1 and (best is None or (worst,j)<best):best=(worst,j)
+    return None if best is None else best[1]
+
+
+def solve(n,rows,F,B,preflight=True,separator=True):
     """Exact answer internally if cap suffices, otherwise raises Exhausted. Cache only completed results."""
     B.pay('input',n+len(rows)+sum(len(G)+1 for G in F)+1)
     memo={}
@@ -171,6 +206,19 @@ def solve(n,rows,F,B,preflight=True):
                 x=reopen(n,basis,y);assert satisfies(x,(),F)
                 B.pay('component_preflight')
                 return x
+            if separator:
+                I,H=parts[0]
+                j=articulation(len(I),H,B)
+                if j is not None:
+                    a=basis[I[j]]
+                    for b in (0,1):
+                        B.pay('separator_branch')
+                        u,V,G=restrict(n,((a,b),),F,B)
+                        y=go(len(V),G)
+                        if y is not None:
+                            x=lift(u,V,y);assert satisfies(x,(),F)
+                            return x
+                    return None
         F=simplify(F,B);key=(n,F)
         if key in memo:B.pay('cache_hit');return memo[key]
         if () in F:x=None
