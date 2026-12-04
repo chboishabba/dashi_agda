@@ -633,5 +633,11 @@
     "proof": "a65fb3630c68620324695999436b23c709b2d43e",
     "paper": "01fa5d739d3ea60901708594a13ab405d1addfed",
     "scope": "Actual full first nonlinear averaged fibre conditional polynomial moments with deterministic localized score tests; actual first generated local rescaled covariant Hessian approaches flat Schur K_1 in integrated Lp, O(g) for fixed local tests. Volume uniform on stated rectangles/sides, not all-scale or weighted operator bound. No physical terminal promotion."
+  },
+  "latestWeightedAveragedSource": {
+    "proof": "ac45a52df91709df5096034c2438896c546fe854",
+    "paper": "72653e079d46094757ff3ca1a9ad1544d78b4a27",
+    "scope": "All-group full first averaged-fibre annealed relative covariance localization via original sparse witness/shared-retained replica bound and existing holed/halo proof. Weighted row of local integrated Lp rescaled generated Hessian differences <= C g^(1/3) under stated cutoff schedule. Not global operator bound or all-scale interaction stability, physical decay, continuum or local-field closure.",
+    "verification": "Ordinary mathematical source proof written; uses prior source-written analytical donors; no new execution or kernel acceptance."
   }
 }
