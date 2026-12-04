@@ -242,7 +242,13 @@ function kernel(Mix){
  }
  function solveFactorMerge(n,s,old,k,b,B){
   let C=compileFactorMerge(n,s,old,k,b,B),stats={peak:C.bad.peak,badClauses:C.encodedClauses,projectedChoices:C.projectedChoices};
-  let z=Mix.unitGeometrySolve(C.nv,C.F,Math.floor(B.left/2),'watched');B.pay(z.work);
+  // Preserve the original fast watched route. If it refuses, use the
+  // already exact projection-hybrid consumer on the SAME selector CNF.
+  let z=Mix.unitGeometrySolve(C.nv,C.F,Math.floor(B.left/4),'watched');B.pay(z.work);
+  if(z.status==='UNKNOWN'){
+   stats.residualFallback=true;
+   z=Mix.unitGeometrySolve(C.nv,C.F,Math.floor(B.left/2),'projection-hybrid');B.pay(z.work);
+  }
   if(z.status==='EMPTY'){ck(Mix.verifyUnit(C.nv,C.F,z.receipt,B),'factor merge empty replay');return {status:'EMPTY',...stats}}
   if(z.status!=='WITNESS')return {status:'UNKNOWN',...stats};
   let x=BigInt(z.witness);B.pay(1+C.nv+C.F.reduce((a,c)=>a+1+c.length,0));ck(Mix.valid(C.F,x)&&!C.badAt(x),'factor selector');
