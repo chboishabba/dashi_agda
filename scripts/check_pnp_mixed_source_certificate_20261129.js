@@ -741,6 +741,81 @@ function projectionCampaign(){
   }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,chart:true};throw e}
  }
 
+
+ // Direct original nonlinear-core witness acquisition. Classical focused
+ // WalkSAT/GSAT make-break geometry with deterministic fixed restarts.
+ // Every candidate probe and changed occurrence is charged; no
+ // failure to find a witness is treated as a refutation.
+ function signedCoreWalk(n,input,cap,opts={}){
+  let B=new Work(cap),stats={flips:0,probes:0,restarts:0,best:null,deltaChecks:0,noise:0};
+  try{
+   let F=source(n,input,B).filter(c=>!c.some(l=>c.includes(-l)));
+   if(F.some(c=>!c.length))return {status:'UNKNOWN',work:cap-B.left,stats};
+   let occ=seq(n+1).map(()=>[]),V=1+n+F.reduce((s,c)=>s+1+c.length,0);
+   for(let j=0;j<F.length;j++)for(let l of F[j]){B.pay();occ[Math.abs(l)].push([j,l>0])}
+   // Seed is fixed from original literal source, not a witness.
+   let state=440369;for(let c of F)for(let l of c){B.pay();state=(Math.imul(state^l,1664525)+1013904223)>>>0}
+   function rnd(k){B.pay();state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(state/4294967296*k)}
+   let starts=8,limit=16*(n+F.length+1);
+   for(let r=0;r<starts;r++){
+    B.pay(1+n+F.length);stats.restarts++;
+    let x=new Uint8Array(n+1);
+    for(let i=1;i<=n;i++)x[i]=r<2?r:rnd(2);
+    let count=new Int32Array(F.length),bad=[],index=new Int32Array(F.length).fill(-1);
+    function add(j){ck(index[j]===-1);index[j]=bad.length;bad.push(j)}
+    function del(j){let k=index[j];ck(k>=0);let t=bad.pop();if(k<bad.length){bad[k]=t;index[t]=k}index[j]=-1}
+    for(let j=0;j<F.length;j++){B.pay(1+F[j].length);for(let l of F[j])if(Boolean(x[Math.abs(l)])===(l>0))count[j]++;if(count[j]===0)add(j)}
+    for(let t=0;t<=limit;t++){
+     B.pay();stats.best=Math.min(stats.best??bad.length,bad.length);
+     if(!bad.length){
+      let w=0n;for(let i=1;i<=n;i++){B.pay(1+n);if(x[i])w|=bit(i)}
+      B.pay(V);ck(valid(input,w),'original signed walk witness');
+      return {status:'WITNESS',witness:String(w),work:cap-B.left,stats}
+     }
+     if(t===limit)break;
+     let C=F[bad[rnd(bad.length)]],cands=[],best=Infinity,deltaMap=new Map();
+     for(let l of C){let i=Math.abs(l),d=0;stats.probes++;B.pay();
+      for(let [j,pos] of occ[i]){B.pay();let old=count[j],next=old+(Boolean(x[i])===pos?-1:1);d+=Number(next===0)-Number(old===0)}
+      deltaMap.set(i,d);if(d<best){best=d;cands=[i]}else if(d===best)cands.push(i)
+     }
+     let escape=best>=0&&rnd(5)<2,v=escape?Math.abs(C[rnd(C.length)]):cands[rnd(cands.length)];
+     if(escape)stats.noise++;let before=bad.length;
+     for(let [j,pos] of occ[v]){B.pay();let old=count[j],next=old+(Boolean(x[v])===pos?-1:1);ck(next>=0);count[j]=next;
+      if(old===0&&next>0)del(j);if(old>0&&next===0)add(j)}
+     x[v]^=1;stats.flips++;ck(bad.length-before===deltaMap.get(v),'exact signed defect delta');stats.deltaChecks++;
+     // Expensive independent replay enabled only in retained controls.
+     if(opts.audit){for(let j=0;j<F.length;j++){B.pay(1+F[j].length);let k=F[j].filter(l=>Boolean(x[Math.abs(l)])===(l>0)).length;ck(k===count[j]&&(index[j]>=0)===(k===0),'independent occurrence replay')}}
+    }
+   }
+   return {status:'UNKNOWN',work:cap-B.left,stats};
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+ }
+ function coreAcquire(n,input,cap){
+  let B=new Work(cap),A=new Work(Math.floor(cap/4)),q=signedCoreWalk(n,input,A.left);A.pay(q.work);B.pay(A.cap-A.left);
+  if(q.status==='WITNESS')return {...q,work:cap-B.left,arm:'signed-core'};
+  let z=quotientJointSolve(n,input,B.left);B.pay(z.work);return {...z,work:cap-B.left,arm:'exact-residual',walk:q.stats,walkWork:q.work}
+ }
+ function coreCampaign(){
+  let seed=4407,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},small=0,deltaChecks=0,rows=[];
+  for(let n=1;n<=6;n++)for(let t=0;t<30;t++){
+   let F=seq(rnd(3*n+1)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
+   let q=signedCoreWalk(n,F,2000000,{audit:true});ck(q.status==='UNKNOWN'||q.status==='WITNESS'&&valid(F,BigInt(q.witness)));
+   deltaChecks+=q.stats.deltaChecks;small++
+  }
+  const draw=(n,plant)=>seq(Math.round(4.26*n)).map(()=>{let I=new Set();while(I.size<3)I.add(1+rnd(n));let c=[...I].map(i=>rnd(2)?i:-i);if(plant!==null&&!valid([c],plant))c[rnd(3)]*=-1;return c});
+  for(let n of [16,24,32,48,64,96])for(let t=0;t<4;t++){
+   let plant=0n;for(let i=1;i<=n;i++)if(rnd(2))plant|=bit(i);
+   let F=draw(n,plant);if(valid(F,0n)||valid(F,(1n<<BigInt(n))-1n)){t--;continue}
+   let row={n,t,m:F.length};
+   for(let mode of ['quotient-joint','core-acquire']){
+    let q=unitGeometrySolve(n,F,2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
+    row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'?q.stats:undefined};
+   }rows.push(row)
+  }
+  ck(signedCoreWalk(1,[[1]],0).status==='UNKNOWN');
+  return {small,deltaChecks,rows}
+ }
+
 function globalAcquire(n,input,cap,frontierFirst=false){
   let B=new Work(cap),attempts=[],modes=frontierFirst?['implication-factor','frontier','affine-factor','projection-hybrid','geometry','learned']:['affine-factor','projection-hybrid','geometry','learned'];
   for(let j=0;j<modes.length;j++){
@@ -758,6 +833,8 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='core-acquire')return coreAcquire(n,input,cap);
+ if(mode==='signed-core')return signedCoreWalk(n,input,cap);
  if(mode==='quotient-joint')return quotientJointSolve(n,input,cap);
  if(mode==='joint-acquire')return jointSolve(n,input,cap);
  if(mode==='frontier-acquire')return globalAcquire(n,input,cap,true);
@@ -1199,7 +1276,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1228,7 +1305,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--joint-campaign")console.log(JSON.stringify(module.exports.jointCampaign()));
+  if(process.argv[2]==="--core-campaign")console.log(JSON.stringify(module.exports.coreCampaign()));
+  else if(process.argv[2]==="--joint-campaign")console.log(JSON.stringify(module.exports.jointCampaign()));
   else if(process.argv[2]==="--implication-campaign")console.log(JSON.stringify(module.exports.implicationCampaign()));
   else if(process.argv[2]==="--frontier-campaign")console.log(JSON.stringify(module.exports.frontierCampaign()));
   else if(process.argv[2]==="--no-growth-campaign")console.log(JSON.stringify(module.exports.noGrowthCampaign()));
