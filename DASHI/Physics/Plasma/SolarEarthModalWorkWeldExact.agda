@@ -498,3 +498,23 @@ packetMixingVariance a b u v = R.solve-∀ a b u v
 entropyPathExchange : (mu t dn ds : ℚ) →
   (0ℚ - (mu * dn + t * ds)) + (mu * dn + t * ds) ≡ 0ℚ
 entropyPathExchange mu t dn ds = R.solve-∀ mu t dn ds
+
+
+-- Whole-system two-arm comparison: the same incident budget is retained.
+-- This is a rational ledger identity; matrix PSD and physical source
+-- covariance admission are separate lifts, not asserted here.
+wholeSameIncidentLedger : (a b0 b1 d0 d1 l0 l1 : ℚ) →
+  ((a - b1 - d1 - l1) - (a - b0 - d0 - l0))
+  ≡ (b0 - b1) + (d0 - d1) + (l0 - l1)
+wholeSameIncidentLedger a b0 b1 d0 d1 l0 l1 =
+  R.solve-∀ a b0 b1 d0 d1 l0 l1
+
+wholeCovarianceDifference : (a b c d w v : ℚ) →
+  (w * c + v * d) - (w * a + v * b)
+  ≡ w * (c - a) + v * (d - b)
+wholeCovarianceDifference a b c d w v = R.solve-∀ a b c d w v
+
+wholeUsefulDifference : (e0 e1 w0 w1 c0 c1 : ℚ) →
+  (e1 * w1 - c1) - (e0 * w0 - c0)
+  ≡ (e1 * w1 - e0 * w0) - (c1 - c0)
+wholeUsefulDifference e0 e1 w0 w1 c0 c1 = R.solve-∀ e0 e1 w0 w1 c0 c1
