@@ -267,3 +267,77 @@ The diagonal of the Fourier curvature projection at a single oriented plaquette 
     beta E_stat s(U_p) -> dim G/4,
     Var_stat(beta s(U_p)) -> dim G/8.
 This supplies actual leading microscopic normalization and the sharp limiting local energy variance instead of only the two-sided section 5 envelope. The separated fixed-lattice-n energy covariance limit is (dim G)/2 times C_12(n)^2 by 10.5. It does not set a physical reference scale or establish the running coupling or renormalized curvature-squared continuum field. In the same way a normalized local energy variance is not a fixed-physical-support OS lower norm; that remaining C estimate must be derived on the interacting selected physical trajectory.
+
+
+## 11. Quantitative growing-distance curvature matching on the actual law
+
+2026-12-04. Continue the actual stationary curvature proof of section 10 rather than assume a Gaussian approximation. This gives a genuine growing-lattice-distance, relative separated local energy estimate for C. It does not reach a fixed physical separation on the logarithmic bare-coupling trajectory. Reopened section 9–10, the actual ordered Schwinger and slab sources, and checked master 57e509d2, #1536 de3fefc9, #1444 269a096d (including its Hodge-basis changed path), #1544 c87b36b2, #1573 f0c935c1 for competing source owners. No physical matching theorem was recovered by this targeted audit. No alternative terminal is introduced.
+
+### 11.1 Quantified local score and curvature defects
+
+Use g=beta^(-1/2), the fixed group and metric of section 10, and the actual stationary cylinder. All estimates below are for each fixed moment order p>=1; constants may depend on the group, p and fixed test count but not on g, the growing box radius L, or spatial volume. Take integer L>=2 and all spatial sides greater than 20L. Choose shortest coordinate-order root paths in the lifted box of radius 2L, length <=8L. A loop made by comparing two such paths (including one adjacent edge or a bounded detour) fills by <=C L² elementary squares: commute signed coordinate steps to sorted order, cancelling inverse pairs, with at most the square of word length swaps. All intermediate paths fit in a box of radius CL; the side assumption can be enlarged by a fixed factor if needed to avoid wrap. Section 9 and the unitary product triangle give the chordal Lp bound C_p g L² for each such loop, with no rare-event restriction. Root-gauged link increments obey this same bound. Since unitary matrices have bounded norm, expansion of the four-factor product about I, orthogonal Lie projection and Holder give
+    ||F_g(p)-d A_g(p)||_p <= C_p g L^4,
+    ||d F_g(cube)||_p <= C_p g L^4.
+The second estimate uses literal d d=0. Products of three or four increments need only the two-factor estimate with remaining bounded factors. These deliberately coarse bounds avoid any assertion of smallness of a field on the whole box.
+
+For a finitely supported real one-form h with support in the box of radius L, take the divergence-zero variations of 10.2 using a root path to the initial vertex avoiding the varied link (a bounded detour suffices for a coordinate-order path). For each such link there are exactly six incident plaquettes. The adjoint-transport differences in the score are bounded by C_p g L², using the loop estimate and the uniform higher moment of F_g. Summing weighted variations proves
+    ||g D_h S - F_g(dh)||_p <= C_p g L² ||h||_1.       (11.1)
+For a finite two-form j in the same enlarged box, the direct marked derivative has at most four incident edges per plaquette; transport errors at a fixed plaquette are bounded by C_p g L² times the sum of their |h_e|. Variation of its rooted path produces a commutator with the plaquette and is bounded by C_p g times the sum of |h_e| on the path (at most a fixed multiplicity per edge). With the coarse absolute sums,
+    ||g D_h F_g(j) - <dh,j>||_p
+         <= C_p g L² ||h||_1 ||j||_1.                 (11.2)
+The commutator uses the normalized mark bound, not a derivative estimate on a gauge-fixed measure. Both identities are on the original Haar measure, with stationary passage at each fixed cutoff as in 10.2. They remain valid for g-dependent deterministic h,j within the stated bounds.
+
+### 11.2 Quantitative Hodge reopening in one box
+
+Let M>=2 be integer, L=4M^7, T=M^6, and consider any real finitely supported two-form f in the radius 3M box, with zero coefficient sum separately for each orientation and colour and ||f||_1<=K (K fixed). Require all spatial sides >100L, a conservative embedding assumption. The discrete heat semigroup Q_t=e^(-t Delta) is a positive product random-walk convolution on Z^4. Its shift estimate is
+    ||Q_t(delta_x-delta_y)||_1 <= C min(1, |x-y|_1 / sqrt(t))   (t>=1).
+For completeness, couple one-dimensional continuous-time symmetric walks independently until they meet, then run them together. Their difference before meeting is a symmetric nearest-neighbour walk of rate 4. Conditional on the Poisson number N of jumps, the reflection principle for the discrete simple walk gives survival probability bounded by C min(1,d/sqrt(N+1)) when initial separation d>=1: the difference of the killed and unrestricted transition sums is at most 2d+2 central binomial masses, each <=C/sqrt(N+1). Split N below half its mean (exponentially small Poisson tail) and above it. Coupling bounds the l1 distance by twice this survival probability. Telescope over four coordinates; d=0 is exact equality. Thus ||Q_T f||_1<=C_K M/sqrt(T)=C_K M^-2 by the zero-sum property.
+
+As in 10.3 set h_T=int_0^T d* Q_t f dt and k_T=int_0^T d Q_t f dt, so
+    f=d h_T+d* k_T+Q_T f,  ||h_T||_1+||k_T||_1<=C_K T.
+Truncate h_T,k_T on the cube of radius L (h,k). Each coefficient of their integrands is a finite signed sum of one-step shifts of the heat kernel convolved with f. A walk at time t has mean square displacement 8t; by Markov, starting within 3M+1 its probability outside the cube of radius L is <=C t/L² (or use C(t+M²)/L²). Hence the discarded l1 mass is <=C_K (T²+TM²)/L²<=C_K M^-2. The same bound applies after the bounded l1 operator d or d*. All these are estimates on deterministic cochains on the infinite lattice, which are truncated before embedding in the actual cylinder. Consequently the exact Hodge identity, (11.1)'s curvature defect preceding it and the uniform pointwise F_g moment imply
+    ||F_g(f)-F_g(dh)||_p <= C_(p,K)(M^-2+g L^4 T)
+                          <= C_(p,K)(M^-2+g M^34).    (11.3)
+Here F_g(d* k)=<dF_g,k> on the actual finite supported cochains, so its bound is C_p g L^4 ||k||_1. No periodic Hodge inverse, gauge pole or actual nonlinear measure is replaced by a Gaussian law.
+
+Write X=F_g(dh), v=||dh||_2². The exact Fourier Hodge projection gives d h_T=(I-Q_T)P f. Hence ||dh-P f||_2<=C_K M^-2 by ||Q_T f||_2<=||Q_T f||_1 and the truncation estimate. In particular v is uniformly bounded. Exact normalized Haar integration by parts gives for every integer m>=2,
+    E X^m=(m-1)v E X^(m-2)
+          +(m-1)E[E_d X^(m-2)]-E[E_s X^(m-1)],
+    E X=-E E_s,
+where E_s=g D_h S-X, E_d=g D_h X-v. Equations (11.1)–(11.2) and ||dh||_1<=C_K T give
+    ||E_s||_p<=C_(p,K) g M^20, ||E_d||_p<=C_(p,K) g M^26.
+For even m>=2, Holder bounds the two error terms by their L^(m/2),L^m norms times ||X||_m^(m-2),||X||_m^(m-1), respectively (for m=2 the first is L1). The leading term is <=(m-1)v ||X||_m^(m-2). If g M^34<=1 this quadratic inequality after division by ||X||_m^(m-2) proves uniform moments of X for every fixed even m; the zero case is immediate. For m=2 it also gives the sharper bound
+    ||X||_2<= C_K (||f||_2+M^-2+sqrt(g M^26)+g M^20).
+Use these uniform moments in the recurrence at every fixed order to compare with the real centered Gaussian of variance v, including odd moments. Induction gives errors O_(m,K)(g M^26) if g M^34<=1. The replacement of v by ||P f||² costs O_K(M^-2), and (11.3) with Holder replaces X by F_g(f) at cost O_(m,K)(M^-2+g M^34). Thus for zero-sum tests of bounded l1 norm the full fixed-order moment error is bounded by C_(m,K)(M^-2+g M^34). Joint estimates follow by real polarization for finitely many tests; no large-order uniform growth is claimed here.
+
+### 11.3 Quantitative removal of the constant sector
+
+Choose M=floor(g^(-1/38)) for sufficiently small g so M>=2. Then g M^34<=M^-4, sqrt(g M^26)<=M^-6, and all the preceding errors are O(M^-2). Fix a plane/colour component c. Let f0 be the unit-mass average of that component over [0,M-1]^4 and H_M=F_g(f0). Let f+ be the analogous normalized M^4-plaquette average in the positive half of a site reflection across an active axis of c, with that coordinate from M to 2M-1. Let f- be the positively oriented reflected average, including the shift of the base vertex after orientation reversal. Both f+-f0 and f--f0 have zero sums, l1 norm <=2, l2 norm <=2 M^-2 and support in radius 3M. The sharper second-moment estimate and (11.3) prove
+    ||F_g(f+)-H_M||_2 + ||F_g(f-)-H_M||_2 <= C M^-2.
+For the RP test, choose all root paths in the closed positive half (coordinate-order monotone paths suffice). The literal reflection changes sign for c; its root paths and basepoint conjugations differ from the chosen reflected paths by loops with <=C M² square moves. Therefore the actual reflected mark is -F_g(f-)+E with ||E||_2<=C g M². This uses the uniform higher moments and the average's unit l1 mass. Original site RP on the stationary law gives
+    0 <= E[F_g(f+)(-F_g(f-)+E)].
+Put both averages equal to H_M plus their L2-small errors and absorb E in the second error. With epsilon=C(M^-2+g M²) and h=||H_M||_2, we get h²<=2 epsilon h+epsilon², hence h<= (1+sqrt(2))epsilon=O(M^-2). This is a quantitative bound, without assuming clustering or independent harmonic fluctuations. It applies in every plane/colour. Uniform higher moments of H_M follow by the pointwise moment bound and the unit l1 mass. For comparison of products, use one L2 error factor and bounded higher moments of all remaining factors via Holder; no need to interpolate H_M to a high norm.
+
+For any fixed number of individual plaquette components supported within radius M, subtract the corresponding f0 from each unit test. These zero-sum tests satisfy 11.2. Their Gaussian covariances differ from those of the original unit tests by O(M^-2), because ||P||<=1 and ||f0||_2=M^-2. Joint moment comparison by polarization, the above L2 bound on H_M, and the uniform higher moments prove, for each fixed total polynomial degree r,
+    |E_stat product of r actual normalized rooted curvature components
+       - E_Gauss product of the corresponding infinite-lattice components|
+        <= C_r M^-2 <= C'_r g^(1/19).                 (11.4)
+The colour frame at the origin is common. Constants are independent of the positions within the admitted growing window. For the scalar plaquette energy no transport convention enters. Equation (11.4) is a quantitative extension of the earlier fixed-support theorem, with deliberately conservative polynomial range. It assumes large spatial sides >400 M^7, not arbitrary relative rates as in section 10. It does not claim a uniform error at every physical scale.
+
+### 11.4 Actual separated relative energy matching
+
+Take the original normalized spatial magnetic plaquette energies Y_g=beta s(U_p) at time 0 and its translate by n lattice steps. The orthogonal chord estimate of 10.6 gives Y_g=||F_g||²/2+O_Lp(g²) uniformly in p's position. From (11.4) at degrees 2 and 4 and the uniform moments,
+    Cov_stat(Y_g(0),Y_g(n)) = (dim G)/2 C_12(n)^2 + O_G(g^(1/19))
+for 1<=n<=M. This is a bound on the full actual nonredundant local covariance, not just an exceptional or regular contribution.
+
+The temporal resolvent representation of 10.5 gives the precise continuum free coefficient: n^4 C_12(n)->1/pi². Indeed rescale k_sp=u/n. Then n²(w_1+w_2)->u_1²+u_2², n sqrt(A(A+4))->2|u|, r(A)^n->exp(-|u|). For |k_i|<=pi, A is comparable to |k|², and arcosh(1+A/2) is bounded below by c sqrt(A) on A in [0,12]. The rescaled integrand extended by zero is bounded by C |u| exp(-c|u|), integrable on R³. Dominated convergence gives integral (u_1²+u_2²)/(2|u|) exp(-|u|) d³u/(2pi)^3=1/pi² (angular average 2/3 and radial integral 3!=6).
+
+Therefore for ANY n(g)->infinity with n(g)<=g^(-1/200) and the stated spatial-volume condition,
+    n(g)^8 Cov_stat(Y_g(0),Y_g(n(g))) -> dim(G)/(2 pi^4).
+The relative error from the actual source comparison is O(g^(1/19-8/200))=O(g^(6/475)), besides the free lattice-to-continuum error. In particular this is strictly positive at these separated growing distances for small g. It supplies an actual quantitative UV matching window for the local gauge-invariant energy mark. It does not establish the full joint renormalized distributions or the running-coupling/metric normalization on a physical trajectory. The upper consequence for the original full lattice-unit transfer gap, by the variance bound and spectral theorem, is Delta_lat<= (8 log n+C)/n at n=floor(g^(-1/200)), not a physical lower gap.
+
+### 11.5 Reverse physical comparison and exact remaining payment
+
+On the anticipated asymptotically free trajectory beta(a) of logarithmic order, g(a)^(-1/200) is only a power of log(1/a). The physical size a g(a)^(-1/200) tends to zero. A fixed physical separation t instead requires n~t/a, exponentially large in beta(a). The uniform absolute estimate (11.4) cannot be extended by counting longer paths: that loses the required marginal and coarse interaction transport. The quantitative result establishes a real nonredundant local matching window and precisely identifies where a genuinely scale-local renormalized estimate must replace the bare loop-area estimate. No assertion of AF beyond this shrinking UV window, no physical noncollapse at fixed t, no full A, B or C closure. To win Clay the remaining common source estimate must control the renormalized marked history through the physical scale, including the surviving coarse collective correlations and local mixing. Existing actual regular shell and exceptional bounds are donors, but the generated uniform interacting invariant class and physical coarse reference cannot be assumed from them. Do not turn further optimization of the exponent 1/200 into a separate objective.
+
+Current literature rechecked: Clay's official page still lists YM unsolved; Chatterjee arXiv:2401.10507 constructs a massive Gaussian SU(2) Yang–Mills-Higgs scaling limit under different matter content and rapid coupling scaling, not pure YM at logarithmic coupling. The recent one-cube criterion (Hexagon 2610.00341, October 2026) retains a weak-coupling physical-scale estimate as a hypothesis. Neither provides our missing proof. Standard heat/Hodge and Gaussian integration-by-parts methods retain attribution; no general priority claim. This section is an ordinary-mathematical source proof, pending independent scrutiny, not a new executed or kernel-checked theorem. No CI, no postulates or Clay promotion.
