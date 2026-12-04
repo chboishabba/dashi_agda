@@ -111,4 +111,47 @@ theorem finite_failure_budget {Ω : Type*} [DecidableEq Ω] {k : ℕ}
 -- correlated-agreement / Johnson proximity theorem, which is separate.
 -- This also does not establish degree certificates for actual prover
 -- messages, QROM, commitment binding, or transcript soundness.
+-- A tree whose q outgoing edges correspond to fresh uniform challenges.
+-- A node labels the bad outgoing edges; labels may vary arbitrarily with
+-- the entire preceding history. The type fixes the number of rounds.
+inductive ChallengeTree (q : ℕ) : ℕ → Type
+  | leaf : ChallengeTree q 0
+  | node {k : ℕ} (bad : Finset (Fin q))
+      (next : Fin q → ChallengeTree q k) : ChallengeTree q (k+1)
+
+def ChallengeTree.bounded {q : ℕ} (d : ℕ) :
+    {k : ℕ} → ChallengeTree q k → Prop
+  | _, .leaf => True
+  | _, .node bad next => bad.card ≤ d ∧ ∀ i, (next i).bounded d
+
+-- Count paths with multiplicity of full suffix, charging a bad edge
+-- even if a prior or later edge is also bad. This is a union-bound
+-- numerator, not the exact number of distinct accepting paths.
+def ChallengeTree.charged {q : ℕ} :
+    {k : ℕ} → ChallengeTree q k → ℕ
+  | _, .leaf => 0
+  | k+1, .node bad next => bad.card * q^k + ∑ i : Fin q, (next i).charged
+
+-- Exact adaptive tree bound, in scaled integer form avoiding division
+-- by q or subtraction in the zero-depth case.
+theorem ChallengeTree.charged_scaled_le {q k : ℕ} (t : ChallengeTree q k)
+    (d : ℕ) (h : t.bounded d) : q * t.charged ≤ k * d * q^k := by
+  induction t with
+  | leaf => simp [ChallengeTree.charged]
+  | @node k bad next ih =>
+    change bad.card ≤ d ∧ ∀ i, (next i).bounded d at h
+    have hs : (∑ i : Fin q, q * (next i).charged) ≤
+        ∑ _i : Fin q, k * d * q^k :=
+      Finset.sum_le_sum (fun i _ => ih i (h.2 i))
+    have hb : q * (bad.card * q^k) ≤ q * (d * q^k) :=
+      Nat.mul_le_mul_left q (Nat.mul_le_mul_right (q^k) h.1)
+    simp only [ChallengeTree.charged, Nat.mul_add, Finset.mul_sum]
+    calc
+      _ ≤ q * (d * q^k) + ∑ _i : Fin q, k * d * q^k := Nat.add_le_add hb hs
+      _ = (k+1) * d * q^(k+1) := by simp [pow_succ]; ring
+
+-- A separate combinatorial/semantic map must show that every false
+-- acceptance traverses a charged edge (first discrepancy corrected),
+-- and actual fresh challenge sampling must be established. Conditional
+-- theorem, not Fiat–Shamir or WHIR soundness.
 end WorldProveKit
