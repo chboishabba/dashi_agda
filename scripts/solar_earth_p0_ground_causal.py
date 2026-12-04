@@ -129,6 +129,8 @@ def assembled_response(base,n,ground_info,model,omega,ports):
     """
     from scipy.sparse import csr_matrix,diags
     from scipy.sparse.linalg import splu
+    if not np.isfinite(omega) or omega<=0:raise ValueError("ground frequency")
+    validate(model,n)
     S,D,J=map(csr_matrix,base);P=csr_matrix(ports);N=S.shape[0]
     ids=np.asarray(ground_info["ground_ids"],int);surface=ids[:n];ii=ids[n:]
     if len(ids)!=len(model["S"]) or len(np.unique(ids))!=len(ids) or np.any(ids<0) or np.any(ids>=N) or P.shape[0]!=N:
@@ -172,5 +174,18 @@ def selftest():
         assert z["work_residual"]<1e-10 and z["interior_residual"]<1e-10
         assert np.linalg.eigvalsh(z["dissipation"]).min()>=-1e-10
         assert np.allclose(m["lift"][[0,1,2],:2],m["trace"])
+    from solar_earth_p0_causal_vector import assemble
+    from scipy.sparse import csr_matrix
+    # 6 spherical tangent modes at lmax=1, manufactured ground trace.
+    ground=from_cochains(np.eye(6),np.eye(6),np.zeros((6,6)),np.eye(4),C,D,G,np.arange(6),np.eye(6),"manufactured full boundary")
+    table=np.array([[0.,-10.,-10.,-10.],[98.,-5.,-5.,-5.]])
+    base,n,info=assemble([],table,1,2000.,ground_model=ground,return_ground=True)
+    ports=csr_matrix(([1.],([0],[0])),shape=(base[0].shape[0],1))
+    z=assembled_response(base,n,info,ground,2*np.pi*7.83,ports)
+    assert z["relative_reopen_error"]<1e-7 and z["work_error"]<1e-7
+    assert np.linalg.eigvalsh(z["ground_loss"]).min()>=-1e-10
+    xyz=np.array([[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]])
+    T=spherical_edge_trace(xyz,[[0,1],[1,0]],1)
+    assert np.allclose(T[0],-T[1],atol=1e-12)
     print("causal ground cochain controls PASS (manufactured only)")
 if __name__=="__main__":selftest()
