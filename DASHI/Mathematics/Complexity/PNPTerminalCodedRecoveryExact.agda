@@ -26,6 +26,10 @@ import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as TM
 import DASHI.Mathematics.Complexity.CodedStandardPolynomialDeciderExact as Input
 import DASHI.Mathematics.Complexity.CodedStandardCanonicalInputExact as Start
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardRunExact as Run
+import DASHI.Mathematics.Complexity.StandardMachineSpanGrowthExact as Growth
+import DASHI.Mathematics.Complexity.StructuralStandardMachineSimulationExact as Span
+import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as Local
+import DASHI.Mathematics.Complexity.ConcreteTapeInputInitialRowExact as TapeInput
 import DASHI.Mathematics.Complexity.StandardBlankTailBisimulationExact as BlankTail
 import DASHI.Mathematics.Complexity.GuardedStandardStartBlankTailExact as GuardStart
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardLanguageEquivalenceExact as Language
@@ -496,3 +500,88 @@ guardedToCanonicalWitnessHalt p f fuel h
     (reverseWitnessEq p (canonicalGuardedWitnessEq p f fuel)) h
 ... | h′ , count , out =
   h′ , count , trans (executeExact p fuel f (execution h′) (quiescent h′) (fits h′)) (sym out)
+
+------------------------------------------------------------------------
+-- Section42: actual output length, charged by original input and actual
+-- machine steps, not a free arbitrary word. Reuse existing span growth.
+------------------------------------------------------------------------
+
+prependLengthBound : (b : Bool) (n : Nat) {z : Maybe Leaves.Word}
+  {w : Leaves.Word} →
+  (∀ v → z ≡ just v → L.length v ≤ n) →
+  prepend b z ≡ just w → L.length w ≤ suc n
+prependLengthBound b n {nothing} bound ()
+prependLengthBound b n {just v} bound refl =
+  s≤s (bound v refl)
+
+decodeLengthBound : (p : SearchCode)
+  (xs : List (Fin.Fin (Code.symbolCount (program p))))
+  {w : Leaves.Word} →
+  decode p xs ≡ just w → L.length w ≤ Span.listLength xs
+decodeLengthBound p [] refl = z≤n
+decodeLengthBound p (a ∷ as) eq
+  with Code.finEqual a (Code.blank (program p))
+... | true with eq
+...   | refl = z≤n
+... | false with Code.finEqual a (zeroBit p)
+...   | true = prependLengthBound false (Span.listLength as)
+        (λ v e → decodeLengthBound p as e) eq
+...   | false with Code.finEqual a (oneBit p)
+...     | true = prependLengthBound true (Span.listLength as)
+          (λ v e → decodeLengthBound p as e) eq
+...     | false with eq
+...       | ()
+
+rightInSum : (a b : Nat) → b ≤ a + b
+rightInSum zero b = NP.≤-refl
+rightInSum (suc a) b =
+  NP.≤-trans (rightInSum a b) (NP.n≤1+n (a + b))
+
+readOutputLengthBound : (p : SearchCode)
+  (conf : TM.StandardConfiguration (machine p)) {w : Leaves.Word} →
+  readOutput p conf ≡ just w → L.length w ≤ Span.configurationSpan conf
+readOutputLengthBound p conf eq
+  with Code.finEqual (TM.state conf) (Code.acceptingState (program p))
+... | false with eq
+...   | ()
+... | true = NP.≤-trans
+    (decodeLengthBound p (TM.scanned conf ∷ TM.right conf) eq)
+    (rightInSum (Span.listLength (TM.left conf))
+      (suc (Span.listLength (TM.right conf))))
+
+spanLengthBinary : ∀ {A : Set} (xs : List A) →
+  Span.listLength xs ≡ Binary.listLength xs
+spanLengthBinary [] = refl
+spanLengthBinary (x ∷ xs) = cong suc (spanLengthBinary xs)
+
+canonicalStartSpanBound : ∀ {m : Local.ConcreteTapeMachine}
+  (xs : TapeInput.InputWord m) →
+  Span.configurationSpan (Start.canonicalStandardStart {machine = m} xs)
+  ≤ suc (Binary.listLength xs)
+canonicalStartSpanBound [] = NP.≤-refl
+canonicalStartSpanBound (x ∷ xs) rewrite spanLengthBinary xs =
+  NP.n≤1+n _
+
+initialSpanBound : (p : SearchCode) (f : Leaves.Source) →
+  Span.configurationSpan (initial p f) ≤ suc (Leaves.grade f)
+initialSpanBound p f =
+  subst (λ n → Span.configurationSpan (initial p f) ≤ suc n)
+    (Input.formulaInputLengthExact (program p) (zeroBit p) (oneBit p) f)
+    (canonicalStartSpanBound
+      (Input.formulaInput (program p) (zeroBit p) (oneBit p) f))
+
+-- The raw output cannot be longer than represented input span plus
+-- the actual run length. This covers invalid but syntactically binary
+-- outputs too; original verification still required independently.
+executeOutputLengthBound : (p : SearchCode) (f : Leaves.Source)
+  (fuel : Nat) {w : Leaves.Word} →
+  execute p fuel f ≡ just w →
+  L.length w ≤ suc (Leaves.grade f) + fuel
+executeOutputLengthBound p f fuel eq
+  with boundedHalt (machine p) fuel (initial p f)
+... | nothing with eq
+...   | ()
+... | just h = NP.≤-trans
+    (readOutputLengthBound p (finish h) eq)
+    (NP.≤-trans (Growth.standardRunSpanBound (execution h))
+      (NP.+-mono-≤ (initialSpanBound p f) (fits h)))
