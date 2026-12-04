@@ -416,3 +416,17 @@ canonicalHumourEpistemicAgencyHyperfabricBridge =
     universalPositiveReceptionImpossible
     humourDisagreementCorridorIsLive
     "The earlier humour framework is preserved as a useful teacher-side projection, then governed by the later voice/agency distinction and the existing situated OEF hypervoxel. Feedback alone has no constitutive-governance constructor; flat audience descriptors embed strictly into a richer intersectional carrier; a 3Cs-visible positive surface can be dynamically safe for one consumer while a long-term equity consumer has an explicit quotient defect; respondent renormalisation is not cohort completeness; aggregate positive reception is not universal reception; and teacher/student disagreement remains an epistemically live dialectical corridor rather than noise."
+
+
+-- Publication provides source-side support for the research question, not
+-- empirical validation of the independent DASHI governance countermodels.
+publishedAgencyResearchDirection : Humour.PublishedResearchProposal
+publishedAgencyResearchDirection = Humour.learnerCoResearch
+
+publishedAgencyDirectionIsFutureResearch :
+  publishedAgencyResearchDirection ≡ Humour.learnerCoResearch
+publishedAgencyDirectionIsFutureResearch = refl
+
+publishedAgencyAttributionBoundary : String
+publishedAgencyAttributionBoundary =
+  "Pabel/Brown/Pryce 2026 pp. 15-17 propose learner co-validation and accessibility research. Johl Brown / DASHI owns the independent constitutive-governance, intersectional carrier and dynamic quotient constructions; these are not source findings."
