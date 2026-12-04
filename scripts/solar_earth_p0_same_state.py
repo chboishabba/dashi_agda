@@ -81,6 +81,10 @@ def paired_history(common, arms, incident, dt):
         V=csr_matrix(arm["receiver_factor"]);R=V@V.T
         Qheat=np.asarray(arm["heat_schedule"],float)
         if Qheat.shape!=(len(dt),*E.shape) or not np.isfinite(Qheat).all():raise ValueError("explicit heat support")
+        force=np.asarray(arm.get("material_force_schedule",np.zeros((len(dt),*P.shape))),float)
+        if force.shape!=(len(dt),*P.shape) or not np.isfinite(force).all():raise ValueError("explicit material force schedule")
+        recovery=float(arm.get("material_recovery",0.))
+        if not np.isfinite(recovery) or not 0<=recovery<=1:raise ValueError("material recovery")
         eta=float(arm["eta"])
         # Explicit independent cost lower/upper; includes pump,
         # maintenance, heat handling and all other external charges.
@@ -88,13 +92,14 @@ def paired_history(common, arms, incident, dt):
         if set(costs)!={"pump","maintenance","heat_handling","other"}:raise ValueError("cost partition")
         bounds=np.array(list(costs.values()),float)
         if bounds.shape!=(4,2) or np.any(bounds[:,0]<0) or np.any(bounds[:,0]>bounds[:,1]) or not np.isfinite(bounds).all():raise ValueError("cost interval")
-        sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss"),0.)
-        prod=0.;max_energy=0.;max_gauss=0.;rows=[]
+        sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss","signed_material_work_J"),0.)
+        prod=0.;max_energy=0.;max_gauss=0.;rows=[];actuator_charge=0.
         for j,h in enumerate(dt):
             wave=dict(P=Pwave,R=R,receiver_factor=V,incident=a[j],eta=eta)
             z=advance(base,K,L,G,C,x,N,P,U,m,q,form,el,vol,ta,tb,area,B,nu,h,o,
-                      entropy=(E,*eos),wave=wave,external_heat=Qheat[j])
+                      entropy=(E,*eos),wave=wave,external_heat=Qheat[j],material_force=force[j])
             for k in sums:sums[k]+=z[k]
+            w=z["signed_material_work_J"];actuator_charge+=max(w,0)-recovery*max(-w,0)
             t=z["entropy_data"];prod+=t["entropy_production"]
             max_energy=max(max_energy,abs(z["energy_error"]));max_gauss=max(max_gauss,z["gauss_error"])
             x,N,P,U,o=[z[k] for k in ("state","N","P","U","other")];E=t["entropy"]
@@ -110,10 +115,11 @@ def paired_history(common, arms, incident, dt):
         supplied_energy=float(np.maximum(Qheat,0).sum())
         # Charge at least positive injected thermal energy; heat handling
         # interval must represent additional expenditure, no export credit.
-        c=bounds.sum(axis=0)+supplied_energy
+        c=bounds.sum(axis=0)+supplied_energy+actuator_charge
         net=(sums["useful_J"]-c[1],sums["useful_J"]-c[0])
         results.append(dict(**sums,net_diagnostic_J=net,external_cost_J=c.tolist(),
-                    energy_balance_J=finish-start+sums["receiver_J"]+sums["loss"]-sums["natural_J"]-sums["external_heat_J"],
+                    material_actuator_charge_J=actuator_charge,
+                    energy_balance_J=finish-start+sums["receiver_J"]+sums["loss"]-sums["natural_J"]-sums["external_heat_J"]-sums["signed_material_work_J"],
                     max_step_energy_error=max_energy,max_gauss_error=max_gauss,
                     entropy_balance=float(E.sum()-E0.sum()-prod-sums["external_entropy"]),
                     entropy_production=prod,restoration_residuals=residuals,
