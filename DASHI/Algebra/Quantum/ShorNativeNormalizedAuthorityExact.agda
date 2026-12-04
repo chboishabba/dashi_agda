@@ -21,6 +21,7 @@ import DASHI.Algebra.Quantum.ShorNormalizedCharacterMatrixExact as M
 import DASHI.Algebra.Quantum.ShorCyclicCharacterResolutionExact as R
 import DASHI.Algebra.Quantum.ShorFiniteVectorAmplitudeRegisterExact as V
 import DASHI.Algebra.Quantum.ShorNativeColumnGramExact as Gram
+import DASHI.Algebra.Quantum.ShorCyclicCharacterCancellationExact as CC
 import DASHI.Physics.Closure.R2P227729BilinearCyclotomicPadCutExact as B
 import DASHI.Crypto.ShorFiniteVectorBornWeightsExact as W
 import DASHI.Crypto.ShorNativeOracleMassExact as OM
@@ -126,6 +127,51 @@ module Dimension (n : Nat) where
     }
 
   module K = M.Algebra authority laws mulLeft
+
+  module Characters = CC.Algebra authority laws mulLeft cancel
+
+  powerStride : ∀ k t → Characters.power (P.rootPowerR k) t ≡ P.rootPowerR (t * k)
+  powerStride k zero = refl
+  powerStride k (suc t) = trans (cong (C.mulR (P.rootPowerR k)) (powerStride k t))
+    (sym (ext (O.rootPowerAdd k (t * k))))
+
+  fullOrder : Nat
+  fullOrder = suc (fourIndex n)
+
+  fullOrderExact : fullOrder ≡ 4 * suc n
+  fullOrderExact = sym (*-suc 4 n)
+
+  rootMultiple : ∀ t → P.rootPowerR (t * fullOrder) ≡ C.oneR
+  rootMultiple zero = refl
+  rootMultiple (suc t) = trans (ext (O.rootPowerAdd fullOrder (t * fullOrder)))
+    (trans (cong₂ C.mulR (ext O.rootCycle) (rootMultiple t)) (mulLeft C.oneR))
+
+  smallerStride : ∀ d → suc d ≤ n → suc (fourIndex d) ≤ fourIndex n
+  smallerStride d le = ≤-trans
+    (subst (_≤ (4 * n)) (sym (*-suc 4 d)) (*-monoʳ-≤ 4 le))
+    (m≤n+m (4 * n) 3)
+
+  strideMultiple : ∀ d → (suc n) * suc (fourIndex d) ≡ suc d * fullOrder
+  strideMultiple d = trans (cong (suc n *_) (sym (*-suc 4 d)))
+    (trans (sym (*-assoc (suc n) 4 (suc d)))
+      (trans (cong (_* suc d) (*-comm (suc n) 4))
+        (trans (*-comm (4 * suc n) (suc d))
+          (cong (suc d *_) (sym fullOrderExact)))))
+  -- Uniform algebraic cancellation for every nonzero phase stride
+  -- d+1 < N, on the actual enlarged order-4N carrier.
+  strideCloses : ∀ d → Characters.power (P.rootPowerR (suc (fourIndex d))) (suc n) ≡ C.oneR
+  strideCloses d = trans (powerStride (suc (fourIndex d)) (suc n))
+    (trans (cong P.rootPowerR (strideMultiple d)) (rootMultiple (suc d)))
+
+  characterZero : ∀ d → suc d ≤ n →
+    Characters.prefix (suc n) (λ k → P.rootPowerR (k * suc (fourIndex d))) ≡ C.zeroR
+  characterZero d le with O.differenceInverse (fourIndex d) (smallerStride d le)
+  ... | w , h = trans
+    (Characters.K.sumCong Characters.K.indices _ _
+      (λ k → sym (powerStride (suc (fourIndex d)) (Fin.toℕ k))))
+    (Characters.cycleZero (suc n) (P.rootPowerR (suc (fourIndex d))) w
+      (strideCloses d) (ext h))
+
 
   -- Actual substitution X -> X^(4N-1) on reduced coefficients.
   -- The arbitrary-input homomorphism law is not a finite matrix test.
