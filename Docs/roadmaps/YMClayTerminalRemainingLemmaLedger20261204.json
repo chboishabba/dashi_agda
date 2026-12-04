@@ -27,7 +27,8 @@
       "kind": "W",
       "statement": "Actual admitted continuous Haar algebra: integration of continuous tests, Fubini, full support, bilateral translations/inversion, finite product and real scalar order.",
       "owner": "CompactLieAnalyticPackage.NormalizedHaarTheory; YMClayFiniteProductHaarPermutationExact.AdmittedHaarProduct",
-      "route": "shared"
+      "route": "shared",
+      "admittedHaarDonor20261204": "Rechecked #1573 7e70c681 admitted-domain complex site-square and #1557 original admitted Haar reuse; no all-functions total integration or kernel promotion."
     },
     {
       "id": "S03",
@@ -59,7 +60,8 @@
       "kind": "W",
       "statement": "Finite complex RP on literal decoded site/link reflections, strict positive-time supports and transported adjoints; attach existing analytic half-square and link feature proof to actual all-word family.",
       "owner": "YMClayOriginalWilsonNativeOSPullbackExact; #1535; admitted complex RP proof",
-      "route": "shared"
+      "route": "shared",
+      "admittedHaarDonor20261204": "Rechecked #1573 7e70c681 admitted-domain complex site-square and #1557 original admitted Haar reuse; no all-functions total integration or kernel promotion."
     },
     {
       "id": "S07",
@@ -123,7 +125,8 @@
       "kind": "M",
       "statement": "Actual outer compact/white/local exceptional and mixed-boundary activity estimates including regulator, normalized mass, and reinjection; local bad events cannot be discarded from a two-mark correlation.",
       "owner": "BalabanCMP122Equation1100SharedSlackExact; CMP119/CMP122 R operation; native mesoscopic shell",
-      "route": "shared"
+      "route": "shared",
+      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open."
     },
     {
       "id": "R07",
@@ -134,7 +137,8 @@
       "route": "shared",
       "partial20261204": "Conditional Gaussian polynomial connected locality proved; actual interacting marked bounds open.",
       "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
-      "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open."
+      "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open.",
+      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open."
     },
     {
       "id": "R08",
@@ -167,9 +171,10 @@
       "id": "B02",
       "group": "B",
       "kind": "M",
-      "statement": "Source-specific comparison of the restricted/good law with the actual full marked source, with local/mixed exceptional corrections and physically decaying error. Connecting bad-event estimate already proved only for periodic law.",
+      "statement": "Source-specific comparison of regular/exceptional full marked source, including short/mixed corrections and physically decaying error. Original stationary long connecting defect estimates and inherited event all-depth signed-budget comparison established in source; actual generated local/coarse activity open.",
       "owner": "YMClayOriginalWilsonContinuousA2BridgeExact; OriginalSmallLargePhysicalSource; terminal UV moments",
-      "route": "shared"
+      "route": "shared",
+      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open."
     },
     {
       "id": "B03",
@@ -283,7 +288,8 @@
       "kind": "W",
       "statement": "OS2 complex reflection positivity of every actual positive-time finite Gram after selected convergence; same finite original form and test pullback.",
       "owner": "YMClayE1VariableCutoffCylinderLimitExact; admitted RP",
-      "route": "shared"
+      "route": "shared",
+      "admittedHaarDonor20261204": "Rechecked #1573 7e70c681 admitted-domain complex site-square and #1557 original admitted Haar reuse; no all-functions total integration or kernel promotion."
     },
     {
       "id": "E10",
@@ -449,7 +455,8 @@
       "kind": "A",
       "statement": "Audit actual edited modules and their transitive trust cone; remove/justify impossible total limits, arbitrary nonzero division positivity, placeholder analytic/group/semantic authorities, including no circular OS4.",
       "owner": "RealAnalysisAxioms; BalabanNormalizedCylinderExpectationLimitExact; selected E1",
-      "route": "shared"
+      "route": "shared",
+      "admittedHaarDonor20261204": "Rechecked #1573 7e70c681 admitted-domain complex site-square and #1557 original admitted Haar reuse; no all-functions total integration or kernel promotion."
     },
     {
       "id": "V02",
@@ -547,7 +554,7 @@
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
   },
-  "latestSourceAudit": "b9d0378e2a7c61bad94bc4be19b78fccd7fdfbd5",
+  "latestSourceAudit": "c9e83eaf9a529932c579a19328d83fca5a790817",
   "latestSourceProof": "Docs/physics/YMClayAveragedWeightedLocalityOrderedSchwinger20261204.md",
   "controllingTerminals": {
     "A": "Actual selected renormalized joint Schwinger existence and OS",
@@ -646,5 +653,14 @@
     "regression": "471ed58979cbbccfae6d425635b2c53f33276c2f",
     "checks": 2210,
     "scope": "Exact native dyadic Gaussian inverse-stiffness contraction 1/4 on bounded differences; actual incoming regular axial quadratic one-loop irrelevant correction contracts at each finite depth. Actual outer forcing, full nonlinear/exceptional source, physical normalization, convergence and retained-law decay remain open."
+  },
+  "latestInheritedDefectHistory": {
+    "proof": "80a187c2ddd33d33b0de059507adf782051aa456",
+    "extension": "e28dc43c448befa4e71cf7c3f7598ed539656c48",
+    "paper": "62fd357c1a98b35e75feb4ae9daa00c37b136134",
+    "regression": "1f16d881e653f3c252d2bc3efa9e25d25fe3ede7",
+    "blob": "2efa247d1ea56d0a78397289d73427f7793f0da0",
+    "checks": 28201,
+    "scope": "Original inherited long-event exact full-history conditional normalization and total absolute signed shell budget change without depth multiplier; local short/mixed and generated coarse defect activity, nonlinear invariant and physical retained decay remain open."
   }
 }
