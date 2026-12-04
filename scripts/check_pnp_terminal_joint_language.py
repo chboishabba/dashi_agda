@@ -59,8 +59,11 @@ def test_source():
             assert B.stats['guard_affine_exit' if kind=='affine' else 'guard_horn_exit']==1
     P=(0,1,2);S={1,2,4,7};E=binary_relation(3,S,Budget(10000));C=[((i,0),(j,0)) for i,j in ((0,1),(0,2),(1,2))]
     assert {x for x in S if holds(C,x)}=={1,2,4}
-    assert consumer_point(3,C,[(P,S,E)],Budget(100000)) is None
-    print('mixed language refusal PASS')
+    assert consumer_point(3,C,[(P,S,E)],Budget(100000),rechart=False) is None
+    assert consumer_point(3,C,[(P,S,E)],Budget(100000)) in {1,2,4}
+    S={1,2,3,4,5,6};E=binary_relation(3,S,Budget(10000))
+    assert consumer_point(3,[],[(P,S,E)],Budget(100000)) is None
+    print('mixed language reopening and full-rank refusal PASS')
 
 def clone_source(n,F):
     """Each 3-CNF clause gets three occurrence coordinates; equality bridges."""
