@@ -995,7 +995,7 @@ module AtDimension (n : Nat) where
       localGauss (4 * d) (4 * h) (suc (2 * t)) +R
       localGauss (4 * d) (4 * h) (suc (2 * t))
     dyadicRecurrence d h t order =
-      trans (cong (λ m → localGauss m h c) (sym (*-assoc 2 8 d)))
+      trans (cong (λ m → localGauss m h c) (*-assoc 2 8 d))
         (trans (parityPrefix (8 * d) term)
           (trans (cong₂ _+R_ evenSum oddSumZero)
             (D.addRight _)))
@@ -1040,7 +1040,7 @@ module AtDimension (n : Nat) where
 
         halfOrder : L ≡ (8 * d) * h
         halfOrder = *-cancelˡ-≡ L ((8 * d) * h) 2
-          (trans twice (trans order (sym (*-assoc 2 (8 * d) h))))
+          (trans twice (trans order (trans (cong (_* h) (*-assoc 2 8 d)) (*-assoc 2 (8 * d) h))))
         -- root exponent shift by 8*d in the parity coordinate is a
         -- whole parent period. Shift by 2*d is a half-turn.
         oddPeriod : ∀ k → od (k + 8 * d) ≡ od k
@@ -1169,7 +1169,7 @@ module AtDimension (n : Nat) where
         term x = P.rootPowerR (h * c * (x * x))
         halfOrder : L ≡ 4 * h
         halfOrder = *-cancelˡ-≡ L (4 * h) 2
-          (trans twice (trans order (sym (*-assoc 2 4 h))))
+          (trans twice (trans order (*-assoc 2 4 h)))
         zeroTerm : P.rootPowerR (h * c * 0) ≡ one
         zeroTerm = cong P.rootPowerR (*-zeroʳ (h * c))
         oneTerm : P.rootPowerR (h * c * 1) ≡ a
@@ -1332,6 +1332,32 @@ module AtDimension (n : Nat) where
 
     dyadicPhaseRoot : Nat → C.Reduced
     dyadicPhaseRoot t = P.rootPowerR (suc n * oddOrder t)
+
+    -- Specialize the uniform local theorem to the original CRT
+    -- dyadic factor (h=q, c=q), including its literal phase exponent.
+    dyadicShape : ∀ e → twoPower (suc (suc e)) ≡ 4 * twoPower e
+    dyadicShape e = sym (*-assoc 2 2 (twoPower e))
+
+    dyadicPhaseUniform : ∀ e t →
+      M₀ ≡ twoPower (suc (suc e)) * oddOrder t →
+      dyadicSum (twoPower (suc (suc e))) t ≡
+      dyadicPhaseRoot t *R star (dyadicSum (twoPower (suc (suc e))) t)
+    dyadicPhaseUniform e t order =
+      sym (trans (cong₂ _*R_ phase (cong star sameSum))
+        (trans (dyadicPhaseLocal e q t orderLocal) (sym sameSum)))
+      where
+        q = oddOrder t
+        u = twoPower (suc (suc e))
+        d = twoPower e
+        sameSum : dyadicSum u t ≡ localGauss (4 * d) q q
+        sameSum = cong (λ m → localGauss m q q) (dyadicShape e)
+        orderLocal : M₀ ≡ (4 * d) * q
+        orderLocal = trans order (cong (_* q) (dyadicShape e))
+        nFactor : suc n ≡ d * q
+        nFactor = *-cancelˡ-≡ (suc n) (d * q) 4
+          (trans (sym D.fullOrderExact) (trans orderLocal (*-assoc 4 d q)))
+        phase : dyadicPhaseRoot t ≡ P.rootPowerR ((d * q) * q)
+        phase = cong P.rootPowerR (cong (_* q) nFactor)
 
     oddPhaseRoot : Nat → C.Reduced
     oddPhaseRoot t = P.rootPowerR (L * t)
@@ -1826,6 +1852,19 @@ module AtDimension (n : Nat) where
     Admission
   fromCoprimeCRT u t order cp =
     fromCRT u t (FoldedMagnitude.crtSplitUniform u t order cp)
+
+  -- The conductor decomposition, coprimality, CRT factorization and
+  -- full dyadic phase are produced internally. Only the odd phase
+  -- remains in this uniform original admission entry.
+  fromOddPhase : (∀ e t →
+    FoldedMagnitude.M₀ ≡ twoPower (suc (suc e)) * FoldedMagnitude.oddOrder t →
+    FoldedMagnitude.oddSum (twoPower (suc (suc e))) t ≡
+    FoldedMagnitude.oddPhaseRoot t *R
+      star (FoldedMagnitude.oddSum (twoPower (suc (suc e))) t)) → Admission
+  fromOddPhase oddLaw with FoldedMagnitude.enlargedConductor
+  ... | FoldedMagnitude.enlarged e t order cp =
+    fromCoprimeCRT (twoPower (suc (suc e))) t order cp
+      (FoldedMagnitude.dyadicPhaseUniform e t order) (oddLaw e t order)
 
   -- Independent local CRT acceptance, with actual permutation and
   -- local phase witnesses.  No check of final alpha reality, no
