@@ -8,7 +8,7 @@ open import Data.List.Base using (length; replicate; _++_; allFin; map)
 open import Data.Maybe.Base using (Maybe; just; nothing)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Properties as RP
-open import Relation.Nullary using (yes; no)
+open import Relation.Nullary using (Dec; yes; no)
 import Data.Fin.Base as Fin
 import Data.Fin.Properties as FinP
 import Data.Rational.Base as Rat
@@ -33,6 +33,7 @@ import DASHI.Algebra.Quantum.ShorNormalizedCharacterMatrixExact as M
 import DASHI.Physics.Closure.R2P227729BilinearCyclotomicPadCutExact as B
 import DASHI.Physics.Closure.R2P227729FourierObserverIncidenceExact as Pairs
 import Data.List.Relation.Binary.Permutation.Propositional as Perm
+import DASHI.Mathematics.NumberTheory.FiniteWeightedReindexExact as Reindex
 import DASHI.Crypto.ShorFiniteVectorBornWeightsExact as W
 
 open import Data.Rational.Solver using (module +-*-Solver)
@@ -960,6 +961,15 @@ module AtDimension (n : Nat) where
                 (λ a → P.rootPowerR (oddOrder t * oddOrder t * (Fin.toℕ a * Fin.toℕ a)))
                 (λ b → P.rootPowerR (u * u * (Fin.toℕ b * Fin.toℕ b))))))))
 
+    -- Exact finite proof producer for the literal CRT address map.
+    -- This is a decision, not the universal coprime CRT theorem:
+    -- the latter should eventually replace the finite search here.
+    crtPermutation? : ∀ u t → Dec
+      (crtIndices u t Perm.↭ map Fin.toℕ (allFin M₀))
+    crtPermutation? u t =
+      Reindex.permutationDecision _≟_ (crtIndices u t)
+        (map Fin.toℕ (allFin M₀))
+
     -- All remaining phase arithmetic is local to the actual CRT
     -- factors, not a supplied equality of the final folded alpha.
     fromCRTPhase : ∀ u t →
@@ -1202,6 +1212,21 @@ module AtDimension (n : Nat) where
     Admission
   fromCRT u t split dyadic odd =
     fromPhase (FoldedMagnitude.fromCRTPhase u t split dyadic odd)
+
+  -- Independent local CRT acceptance, with actual permutation and
+  -- local phase witnesses.  No check of final alpha reality, no
+  -- matrix enumeration, and no assumed CRT split.  This is a finite
+  -- acceptance path only; keep the uniform arithmetic proof debt.
+  admitByLocalCRT : ∀ u t → FoldedMagnitude.M₀ ≡ u * FoldedMagnitude.oddOrder t →
+    Maybe Admission
+  admitByLocalCRT u t order with FoldedMagnitude.crtPermutation? u t |
+    D.decReduced (FoldedMagnitude.dyadicSum u t)
+      (FoldedMagnitude.dyadicPhaseRoot t *R star (FoldedMagnitude.dyadicSum u t)) |
+    D.decReduced (FoldedMagnitude.oddSum u t)
+      (FoldedMagnitude.oddPhaseRoot t *R star (FoldedMagnitude.oddSum u t))
+  ... | yes perm | yes dyadic | yes odd =
+    just (fromCRT u t (FoldedMagnitude.crtPermutationSplit u t order perm) dyadic odd)
+  ... | _ | _ | _ = nothing
 
   admit : Maybe Admission
   admit with D.decReduced (star E.alphaR) E.alphaR
