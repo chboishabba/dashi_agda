@@ -122,11 +122,11 @@ function guardedAutarkyCampaign(Mix){
   ck(z.trace.length===0,'dense raw admission obstruction');
   for(let x of [0n,H.seed,lift(n,plant)|(7n<<BigInt(3*n))])ck(Mix.valid(G,x)===Mix.valid(H.F,x));
   let q=Mix.jointNormalize(H.n,H.F,new Mix.Work(100000000));
-  rows.push({n,t,clauses:H.F.length,normalized:G.length,width:z.width,rawPivots:z.trace.length,normalizedResidual:q.F.length,terminal:q.terminal});
+  let report={n,t,clauses:H.F.length,normalized:G.length,width:z.width,rawPivots:z.trace.length,normalizedResidual:q.F.length,terminal:q.terminal,arms:{}};rows.push(report);
   for(let mode of ['frontier-acquire','joint-acquire','quotient-joint']){
    let p=Mix.unitGeometrySolve(H.n,H.F,10000000,mode);
    ck(p.status!=='EMPTY','planted original source');if(p.status==='WITNESS')ck(Mix.valid(H.F,BigInt(p.witness))&&Mix.valid(F,pull(n,BigInt(p.witness))));
-   counts[mode]??={WITNESS:0,UNKNOWN:0};counts[mode][p.status]++;sum[mode]=(sum[mode]??0)+p.work
+   report.arms[mode]={status:p.status,work:p.work,stats:p.stats,chart:p.chart};counts[mode]??={WITNESS:0,UNKNOWN:0};counts[mode][p.status]++;sum[mode]=(sum[mode]??0)+p.work
   }
  }
  return {cases,words,autarkies,nonempty,neighbourhood,rows,counts,sum}
