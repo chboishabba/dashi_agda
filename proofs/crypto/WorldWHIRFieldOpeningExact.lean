@@ -43,7 +43,7 @@ theorem base_mul (x y : F) : mul (base x) (base y) = base (x*y) := by
   ext <;> simp [mul, base]
 
 theorem base_add (x y : F) : add (base x) (base y) = base (x+y) := by
-  rfl
+  ext <;> simp [add, base]
 
 theorem base_injective : Function.Injective (base : F → Cubic F) := by
   intro x y h
