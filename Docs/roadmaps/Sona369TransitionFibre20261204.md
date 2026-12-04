@@ -74,3 +74,6 @@ Next: actual situated source schema and independently governed annotation; nativ
 
 ### S11.3 — N02 hunter/dog/owner
 Source text and reproduced figure inspected; two explicitly named point alignments for three narrative actors. Portable event/precedence fixture, original owner imports, finite temporal and triadic marginal controls executed locally, proof source committed. No inferred cultural interpretation or counterfactual outcome. See documented fixture ledger; next active native Rust event owner attachment, actual drawing trace and independent acceptance, N03–N06 and cross-story calibration. No kernel or LILA training run.
+
+### S11.4 — N03/N04 recurrence and directional reciprocity
+Source text/labels recovered; portable fixtures, non-descent source and finite local controls committed. Native chronology/event-discovery test source in [SLR PR #84](https://github.com/chboishabba/slr/pull/84); Rust execution, source-byte admission, active branch integration, periodic/event-triggered representation, actual geometry trace and LILA calibration outstanding. Next N11 report vs event, N05–N06 actual geometry transcription, then independent cross-story observer transfer. See documented fixture ledger; no kernel, native run or CI claimed.
