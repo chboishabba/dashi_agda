@@ -33,6 +33,7 @@ import Data.List.Relation.Binary.Permutation.Propositional as Perm
 import Data.List.Relation.Binary.Permutation.Propositional.Properties as PermP
 open import Data.List.Relation.Unary.Any as Any using ()
 import Data.Nat.Properties as NatP
+open import Relation.Nullary using (Dec; yes; no)
 open import Relation.Binary.PropositionalEquality using
   (_≢_; cong; subst; sym; trans)
 
@@ -307,3 +308,37 @@ uniqueMembershipEquivalenceToPermutation
   Perm.trans
     (Perm.prep x tailPermutation)
     (Perm.↭-sym (removeAtPermutation selected))
+
+
+------------------------------------------------------------------------
+-- Constructive finite permutation decision.  Uses the same removal
+-- operation and proof-relevant permutation as the uniform reindexing
+-- theorem above.  The negative branch cancels a selected occurrence,
+-- not just its weight or cardinality.
+
+memberDecision :
+  ∀ {A : Set} →
+  ((x y : A) → Dec (x ≡ y)) →
+  (x : A) (xs : List A) → Dec (x ∈ xs)
+memberDecision eq? x [] = no (λ ())
+memberDecision eq? x (y ∷ ys) with eq? x y
+... | yes eq = yes (Any.here eq)
+... | no apart with memberDecision eq? x ys
+...   | yes member = yes (Any.there member)
+...   | no absent = no (λ { (Any.here eq) → apart eq
+                           ; (Any.there member) → absent member })
+
+permutationDecision :
+  ∀ {A : Set} →
+  ((x y : A) → Dec (x ≡ y)) →
+  (xs ys : List A) → Dec (xs Perm.↭ ys)
+permutationDecision eq? [] [] = yes Perm.refl
+permutationDecision eq? [] (y ∷ ys) =
+  no (λ p → PermP.¬x∷xs↭[] (Perm.↭-sym p))
+permutationDecision eq? (x ∷ xs) ys with memberDecision eq? x ys
+... | no absent = no (λ p → absent (PermP.∈-resp-↭ p (Any.here refl)))
+... | yes member with permutationDecision eq? xs (removeAt member)
+...   | yes tail = yes (Perm.trans (Perm.prep x tail)
+                           (Perm.↭-sym (removeAtPermutation member)))
+...   | no absent = no (λ p → absent
+      (PermP.drop-∷ (Perm.trans p (removeAtPermutation member))))
