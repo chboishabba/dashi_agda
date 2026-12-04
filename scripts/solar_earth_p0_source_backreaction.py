@@ -4,15 +4,16 @@ Fixed external incidence, variable internal source admission. Not physical Earth
 import numpy as np
 
 
-def solve(M,H,J,R,K,a,omega):
+def solve(M,H,J,R,K,a,omega,allow_roundoff=False):
     M,H,J,R,K,a=map(lambda x:np.asarray(x,complex),(M,H,J,R,K,a))
     n=len(M)
     if not all(np.isfinite(x).all() for x in (M,H,J,R,K,a)) or not np.isfinite(omega):
         raise ValueError('nonfinite')
     if any(x.shape!=(n,n) for x in (M,H,J,R)) or K.ndim!=2 or K.shape[0]!=n or a.ndim!=2 or a.shape[0]!=K.shape[1]:
         raise ValueError('coordinate mismatch')
+    from solar_earth_p0_material_path import numerical_psd
     for x in (M,H,R):
-        if not np.allclose(x,x.conj().T) or np.linalg.eigvalsh(x).min()<0:
+        if not np.allclose(x,x.conj().T) or not numerical_psd(x,allow_roundoff):
             raise ValueError('nonpassive metric')
     if np.linalg.eigvalsh(M).min()<=0 or not np.allclose(J,-J.conj().T):
         raise ValueError('storage/exchange')
