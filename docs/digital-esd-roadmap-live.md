@@ -1802,3 +1802,8 @@ The rows name **proposed new or strengthened proof/verification targets**. They 
 **Unpaid and not to be faked:** case→exact Alice principle-row witness and publication source spans; EfS-first transitive-import independence and **human** independent coding; canonicalBraid's two paper-specific provenance sides (not broad module strings), including preserving the mutual-refinement/convergence distinction; nonempty observed same-source audit records; reviewed admission and study claim ceilings; feedback-as-revisable-signal direct additional-source challenge (although an earlier EfS comparison challenges feedback); unresolved more-than-human ecological requirement; longitudinal/material/institutional consequences; full external database/SLR execution; and signed-off retrospective/prospective manuscript examples.
 
 **Scientific boundary:** the print does not constitute new paper evidence, a complete kernel-certified theorem graph, authority to rewrite the original authors, or group manuscript approval. Maintain the established source-attribution and same-object rules. Digital-ESD remains outside Fleet/TOE; shared JMD/meta-introspector material is reference-only and separately attributed.
+
+
+### 4 December — published humour source reconciliation
+
+See [source-index update and acceptance roadmap](digital-esd-humour-publication-reconciliation-20261204.md). The existing seven-principle derivation (Johl Brown / DASHI) and nine-fibre identity are retained; the journal publication is indexed through the original humour fibre. Formal source written; local kernel verification and independent source-span admission pending. No collaborative manuscript change or empirical promotion.
