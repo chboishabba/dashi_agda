@@ -169,6 +169,127 @@ theorem joint_append {Q W : ℕ} (as bs : List (Gate (Q*W))) (T : Table Q W) :
     jointRun (as ++ bs) T = jointRun bs (jointRun as T) := by
   simp only [jointRun, run_append, flatten_unflatten]
 
+-- A row operator acts separately on every target fibre. Lift it
+-- into the existing joint coordinate chart, not a new tensor model.
+def liftColumn {Q W : ℕ} (g : Gate Q) (k : Fin W) : Gate (Q*W) where
+  i := jointIndex (g.i,k)
+  j := jointIndex (g.j,k)
+  apart := fun eq => g.apart (congrArg Prod.fst (jointIndex.injective eq))
+  u := g.u
+  unitaryLeft := g.unitaryLeft
+  unitaryRight := g.unitaryRight
+
+theorem liftColumn_action {Q W : ℕ} (g : Gate Q) (k : Fin W)
+    (T : Table Q W) (i : Fin Q) (l : Fin W) :
+    jointRun [liftColumn g k] T i l =
+      if l = k then act g T i l else T i l := by
+  by_cases hl : l = k
+  · subst l
+    by_cases hi : i = g.i
+    · subst i
+      simp [jointRun,run,unflatten,flatten,liftColumn,act,outputPair,pairInput,
+        g.apart,Ne.symm g.apart]
+    · by_cases hj : i = g.j
+      · subst i
+        simp [jointRun,run,unflatten,flatten,liftColumn,act,outputPair,pairInput,
+          g.apart,Ne.symm g.apart]
+      · simp [jointRun,run,unflatten,flatten,liftColumn,act,hi,hj]
+  · have h1 : jointIndex (i,l) ≠ jointIndex (g.i,k) :=
+      fun eq => hl (congrArg Prod.snd (jointIndex.injective eq))
+    have h2 : jointIndex (i,l) ≠ jointIndex (g.j,k) :=
+      fun eq => hl (congrArg Prod.snd (jointIndex.injective eq))
+    simp [jointRun,run,unflatten,flatten,liftColumn,act,h1,h2,hl]
+
+def columnSweep {Q W : ℕ} (g : Gate Q) (ks : List (Fin W)) :
+    List (Gate (Q*W)) := ks.map (liftColumn g)
+
+-- Exact disjoint-fibre replay, with every column visited once.
+theorem columnSweep_action {Q W : ℕ} (g : Gate Q) (ks : List (Fin W))
+    (nd : ks.Nodup) (T : Table Q W) (i : Fin Q) (l : Fin W) :
+    jointRun (columnSweep g ks) T i l =
+      if l ∈ ks then act g T i l else T i l := by
+  induction ks generalizing T with
+  | nil => simp [columnSweep,jointRun,run,unflatten_flatten]
+  | cons k ks ih =>
+    have hn := List.nodup_cons.mp nd
+    let U := jointRun [liftColumn g k] T
+    have hU : ∀ x y, U x y = if y = k then act g T x y else T x y :=
+      liftColumn_action g k T
+    change jointRun ([liftColumn g k] ++ columnSweep g ks) T i l = _
+    rw [joint_append,ih hn.2]
+    change (if l ∈ ks then act g U i l else U i l) = _
+    by_cases hl : l ∈ ks
+    · have hne : l ≠ k := fun eq => hn.1 (eq ▸ hl)
+      have hrow : ∀ x, U x l = T x l := by intro x; simp [hU,hne]
+      have ha : act g U i l = act g T i l := by
+        unfold act outputPair pairInput
+        simp only [hrow]
+      simp [hl,ha]
+    · simp [hl,hU,List.mem_cons]
+
+def liftRow {Q W : ℕ} (g : Gate Q) : List (Gate (Q*W)) :=
+  columnSweep g (List.finRange W)
+
+theorem liftRow_exact {Q W : ℕ} (g : Gate Q) (T : Table Q W) :
+    jointRun (liftRow g) T = act g T := by
+  ext i j
+  rw [liftRow,columnSweep_action g _ (List.nodup_finRange W)]
+  simp
+
+def liftRows {Q W : ℕ} (gs : List (Gate Q)) : List (Gate (Q*W)) :=
+  gs.flatMap liftRow
+
+theorem liftRows_exact {Q W : ℕ} (gs : List (Gate Q)) (T : Table Q W) :
+    jointRun (liftRows gs) T = run gs T := by
+  induction gs generalizing T with
+  | nil => exact unflatten_flatten T
+  | cons g gs ih =>
+    change jointRun (liftRow g ++ liftRows gs) T = run gs (act g T)
+    rw [joint_append,liftRow_exact,ih]
+
+theorem liftRows_count {Q W : ℕ} (gs : List (Gate Q)) :
+    (liftRows (W := W) gs).length = gs.length*W := by
+  induction gs with
+  | nil => simp [liftRows]
+  | cons g gs ih =>
+    simp [liftRows,liftRow,columnSweep,List.length_finRange] at *
+    omega
+
+-- Row-local permutation, already used by the original native oracle.
+def targetPermutation {Q W : ℕ} (p : Fin Q → Equiv.Perm (Fin W)) :
+    Equiv.Perm (Fin Q × Fin W) where
+  toFun x := (x.1,p x.1 x.2)
+  invFun x := (x.1,(p x.1).symm x.2)
+  left_inv x := by simp
+  right_inv x := by simp
+
+-- Complete joint-library prefix on the same original finite table.
+-- The row permutation and oracle witnesses are still existential;
+-- their actual instruction-list lengths are retained, not assumed.
+theorem joint_fourier_prefix {e W : ℕ} (a w : ℂ)
+    (ha : star a = a) (hs : a*a+a*a = 1) (hw : star w*w = 1)
+    (ht : HalfTurn e w) (p : Fin (2^e) → Equiv.Perm (Fin W)) :
+    ∃ s : Stages (2^e) W, ∀ T : Table (2^e) W,
+      s.execute T = literalTable a w e
+        (fun i j => literalTable a w e T i (p i j)) := by
+  obtain ⟨swaps,hF⟩ := finite_fourier_realization a w e W ha hs hw ht
+  let ft := liftRows (W := W) (binaryGateTrace a w e ha hs hw ++ swaps)
+  have hf : ∀ T : Table (2^e) W, jointRun ft T = literalTable a w e T :=
+    fun T => (liftRows_exact _ T).trans (hF T)
+  obtain ⟨oracle,ho⟩ := joint_permutation_realization (targetPermutation p)
+  refine ⟨⟨ft,oracle,ft⟩,?_⟩
+  intro T
+  unfold Stages.execute
+  rw [hf,hf]
+  congr 1
+  ext i j
+  exact ho _ i j
+
+#print axioms liftColumn_action
+#print axioms liftRows_exact
+#print axioms liftRows_count
+#print axioms joint_fourier_prefix
+
 theorem stages_exact {Q W : ℕ} (s : Stages Q W) (T : Table Q W) :
     jointRun s.trace T = s.execute T := by
   simp [Stages.trace, Stages.execute, joint_append]
