@@ -42,3 +42,6 @@ import DASHI.Foundations.GoldenIcosahedralCutProjectActionExact
 import DASHI.Physics.YangMills.KKWilsonPeriodicCharacterCompositionExact
 
 import DASHI.Reasoning.TrialecticDashifineParityCarryExact
+
+import DASHI.Foundations.GoldenCutProjectWindowPhasonExact
+import DASHI.Physics.QuantumSensors.QuadraticTightFrameTraceExact
