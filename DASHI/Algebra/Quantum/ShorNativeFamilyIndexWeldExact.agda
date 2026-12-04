@@ -13,6 +13,7 @@ open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
 open import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact using (constantEval)
 open import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialDegreeExact using (trimNonzero)
 
 -- Zero-based indices into tails. Order and filter are literally those
 -- of familyTable (k contains the polynomial of order k+1).
@@ -110,3 +111,104 @@ traceBuild (builtNext prev stepEq conserved) rewrite traceBuild prev | stepEq = 
 
 -- This finite receipt is a two-way replay, NOT a proof that build n
 -- succeeds for every n. SelectedFamilyLaw remains the all-order debt.
+
+
+traceMonic : ∀ {n t} → BuiltThrough n t → MonicTable t
+traceMonic builtZero = emptyTable
+traceMonic (builtNext {n} {prev} {phi} old stepEq conserved)
+  with removeMonic (suc n) prev (replicate n 0ℚ ++ (negR 1ℚ ∷ [])) phi
+    (traceMonic old) stepEq
+... | ps , refl = monicEntry (suc n) ps prev (traceMonic old)
+
+traceHead : ∀ {n t} → BuiltThrough (suc n) t →
+  Σ Poly (λ ps → cyclotomic (suc n) ≡ just (1ℚ ∷ ps))
+traceHead (builtNext {n} {prev} {phi} old stepEq conserved)
+  with removeMonic (suc n) prev (replicate n 0ℚ ++ (negR 1ℚ ∷ [])) phi
+    (traceMonic old) stepEq
+... | ps , refl rewrite traceBuild old | stepEq = ps , refl
+
+headBuild : ∀ n prev p → build n ≡ just prev →
+  cyclotomic (suc n) ≡ just p → build (suc n) ≡ just ((suc n , p) ∷ prev)
+headBuild n prev p h c rewrite h
+  with removeProperDivisors (suc n) prev (xnMinusOne (suc n))
+... | nothing = ⊥-elim (impossible c)
+  where
+    impossible : nothing ≡ just p → ⊥
+    impossible ()
+... | just q with c
+...   | refl = refl
+
+buildStep : ∀ n prev p → build n ≡ just prev →
+  build (suc n) ≡ just ((suc n , p) ∷ prev) →
+  removeProperDivisors (suc n) prev (xnMinusOne (suc n)) ≡ just p
+buildStep n prev p h b rewrite h
+  with removeProperDivisors (suc n) prev (xnMinusOne (suc n))
+... | nothing = ⊥-elim (impossible b)
+  where
+    impossible : nothing ≡ just ((suc n , p) ∷ prev) → ⊥
+    impossible ()
+... | just q with b
+...   | refl = refl
+
+-- Totality of the literal native algorithm is enough; no independent
+-- monicity, indexing or all-x evaluation family must be supplied.
+BuildTotal : Set
+BuildTotal = ∀ n → Σ Table (λ t → build n ≡ just t)
+
+module FromTotal (total : BuildTotal) where
+  headReceipt : ∀ n → Σ Poly (λ ps → cyclotomic (suc n) ≡ just (1ℚ ∷ ps))
+  headReceipt n with total (suc n)
+  ... | t , h = traceHead (buildTrace (suc n) t h)
+
+  tails : Nat → Poly
+  tails n = fst (headReceipt n)
+
+  headExact : ∀ n → cyclotomic (suc n) ≡ just (1ℚ ∷ tails n)
+  headExact n = snd (headReceipt n)
+
+  tableExact : ∀ n → build n ≡ just (familyTable tails n)
+  tableExact zero = refl
+  tableExact (suc n) = headBuild n (familyTable tails n) (1ℚ ∷ tails n)
+    (tableExact n) (headExact n)
+
+  stepExact : ∀ n → removeProperDivisors (suc n) (familyTable tails n)
+    (xnMinusOne (suc n)) ≡ just (1ℚ ∷ tails n)
+  stepExact n = buildStep n (familyTable tails n) (1ℚ ∷ tails n)
+    (tableExact n) (tableExact (suc n))
+
+  law : SelectedFamilyLaw tails
+  law n x = trans (sym (xnEval n x))
+    (trans (sym (properDivisorConservation (suc n) (familyTable tails n)
+      (xnMinusOne (suc n)) (1ℚ ∷ tails n) (stepExact n) x))
+      (cong (_⊗ eval x (1ℚ ∷ tails n)) (factorSelected tails (suc n) n x)))
+
+-- Exact equivalence with the ORIGINAL all-order family debt.
+totalFamily : BuildTotal → Σ (Nat → Poly) SelectedFamilyLaw
+totalFamily t = T.tails , T.law
+  where module T = FromTotal t
+
+familyTotal : Σ (Nat → Poly) SelectedFamilyLaw → BuildTotal
+familyTotal (tails , law) n = familyTable tails n , B.buildExact n
+  where module B = Build (fromSelectedFamily tails law)
+
+-- The shortest remaining mathematical payment is just the proper
+-- product divisibility at each already-successful predecessor table.
+-- It does not assume that the requested division itself succeeds.
+ProductTotal : Set
+ProductTotal = ∀ n prev → BuiltThrough n prev →
+  Σ Poly (λ q → ∀ x → eval x (xnMinusOne (suc n)) ≡
+    factorProduct (suc n) prev x ⊗ eval x q)
+
+productTotalBuild : ProductTotal → BuildTotal
+productTotalBuild pay zero = [] , refl
+productTotalBuild pay (suc n) with productTotalBuild pay n
+... | prev , h with pay n prev (buildTrace n prev h)
+...   | q , equation = (suc n , trim q) ∷ prev , step
+  where
+    receipt : removeProperDivisors (suc n) prev (xnMinusOne (suc n)) ≡ just (trim q)
+    receipt = consumeExact (suc n) prev (xnMinusOne (suc n)) q
+      (traceMonic (buildTrace n prev h))
+      (trimNonzero 1ℚ (replicate n 0ℚ ++ (negR 1ℚ ∷ [])) RP.1≢0) equation
+
+    step : build (suc n) ≡ just ((suc n , trim q) ∷ prev)
+    step rewrite h | receipt = refl
