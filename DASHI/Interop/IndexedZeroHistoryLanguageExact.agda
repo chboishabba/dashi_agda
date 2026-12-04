@@ -48,8 +48,8 @@ runProof (tick ∷ xs) f = R.executesCons (admit f) (runProof xs (S.advanceOne f
 
 runUnique : ∀ {xs f g} → R.Executes system xs f g → run xs f ≡ g
 runUnique R.executesNil = refl
-runUnique (R.executesCons {action = tick} a rest) =
-  trans (cong (run _) (D.postcondition a)) (runUnique rest)
+runUnique (R.executesCons {action = tick} {actions = xs} a rest) =
+  trans (cong (run xs) (D.postcondition a)) (runUnique rest)
 
 runStable : ∀ {A : Set} (o : Frame → A) →
   ((f : Frame) → o (S.advanceOne f) ≡ o f) →
@@ -88,14 +88,15 @@ sameZeroAllHistories : (xs : List Tick) →
   Z.observedZero (run xs Z.balancedObservedZeroWithZeta) ≡
   Z.observedZero (run xs Z.balancedObservedZeroWithZetaSquared)
 sameZeroAllHistories xs =
-  trans (runStable Z.observedZero zeroStable xs _) (sym (runStable Z.observedZero zeroStable xs _))
+  trans (runStable Z.observedZero zeroStable xs Z.balancedObservedZeroWithZeta)
+    (sym (runStable Z.observedZero zeroStable xs Z.balancedObservedZeroWithZetaSquared))
 
 differentPhaseAllHistories : (xs : List Tick) →
   Z.mode (run xs Z.balancedObservedZeroWithZeta) ≡
   Z.mode (run xs Z.balancedObservedZeroWithZetaSquared) → ⊥
 differentPhaseAllHistories xs h = distinct
-  (trans (sym (runStable Z.mode phaseStable xs _))
-    (trans h (runStable Z.mode phaseStable xs _)))
+  (trans (sym (runStable Z.mode phaseStable xs Z.balancedObservedZeroWithZeta))
+    (trans h (runStable Z.mode phaseStable xs Z.balancedObservedZeroWithZetaSquared)))
   where
   distinct : Z.zetaMode ≡ Z.zetaSquaredMode → ⊥
   distinct ()

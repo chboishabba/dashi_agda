@@ -8,24 +8,24 @@ open import Agda.Builtin.Nat using (Nat; zero; suc; _+_)
 open import Agda.Builtin.Equality using (_≡_; refl)
 import Data.List.Base as L
 open import Data.Vec.Base using (Vec; []; _∷_; lookup)
-open import Data.Fin.Base renaming (zero to fz; suc to fs)
+open import Data.Fin.Base using (Fin) renaming (zero to fz; suc to fs)
 import DASHI.Unified.HyperfabricPunctured27Projective13OrientationExact as PG
 import DASHI.Foundations.Base369Ternary27HypervoxelFabricGeometryExact as Cube
 
 index : PG.Axis13 → Fin 13
 index PG.axisZ = fz
-index PG.faceYZpm = (fs fz)
-index PG.axisY = ((fs fs fz))
-index PG.faceYZpp = (((fs fs fs fz)))
-index PG.cornerPMM = ((((fs fs fs fs fz))))
-index PG.faceXYpm = (((((fs fs fs fs fs fz)))))
-index PG.cornerPMP = ((((((fs fs fs fs fs fs fz))))))
-index PG.faceXZpm = (((((((fs fs fs fs fs fs fs fz)))))))
-index PG.axisX = ((((((((fs fs fs fs fs fs fs fs fz))))))))
-index PG.faceXZpp = (((((((((fs fs fs fs fs fs fs fs fs fz)))))))))
-index PG.cornerPPM = ((((((((((fs fs fs fs fs fs fs fs fs fs fz))))))))))
-index PG.faceXYpp = (((((((((((fs fs fs fs fs fs fs fs fs fs fs fz)))))))))))
-index PG.cornerPPP = ((((((((((((fs fs fs fs fs fs fs fs fs fs fs fs fz))))))))))))
+index PG.faceYZpm = fs (fz)
+index PG.axisY = fs (fs (fz))
+index PG.faceYZpp = fs (fs (fs (fz)))
+index PG.cornerPMM = fs (fs (fs (fs (fz))))
+index PG.faceXYpm = fs (fs (fs (fs (fs (fz)))))
+index PG.cornerPMP = fs (fs (fs (fs (fs (fs (fz))))))
+index PG.faceXZpm = fs (fs (fs (fs (fs (fs (fs (fz)))))))
+index PG.axisX = fs (fs (fs (fs (fs (fs (fs (fs (fz))))))))
+index PG.faceXZpp = fs (fs (fs (fs (fs (fs (fs (fs (fs (fz)))))))))
+index PG.cornerPPM = fs (fs (fs (fs (fs (fs (fs (fs (fs (fs (fz))))))))))
+index PG.faceXYpp = fs (fs (fs (fs (fs (fs (fs (fs (fs (fs (fs (fz)))))))))))
+index PG.cornerPPP = fs (fs (fs (fs (fs (fs (fs (fs (fs (fs (fs (fs (fz))))))))))))
 
 axisCode : PG.Axis13 → Nat
 axisCode PG.axisZ = 0
@@ -489,9 +489,9 @@ allSound : (n : Nat) (p : Vec Bool n → Bool) →
   allBits n p ≡ true → (s : Vec Bool n) → p s ≡ true
 allSound zero p h [] = h
 allSound (suc n) p h (false ∷ xs) =
-  allSound n (λ ys → p (false ∷ ys)) (andLeft _ _ h) xs
+  allSound n (λ ys → p (false ∷ ys)) (andLeft (allBits n (λ ys → p (false ∷ ys))) (allBits n (λ ys → p (true ∷ ys))) h) xs
 allSound (suc n) p h (true ∷ xs) =
-  allSound n (λ ys → p (true ∷ ys)) (andRight _ _ h) xs
+  allSound n (λ ys → p (true ∷ ys)) (andRight (allBits n (λ ys → p (false ∷ ys))) (allBits n (λ ys → p (true ∷ ys))) h) xs
 
 atLeastFive : Nat → Bool
 atLeastFive 0 = false
