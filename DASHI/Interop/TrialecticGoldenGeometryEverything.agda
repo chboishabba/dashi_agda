@@ -108,3 +108,5 @@ import DASHI.Foundations.GoldenIntegerNormDescentExact
 import DASHI.Foundations.GoldenBishopFaithfulnessExact
 
 import DASHI.Physics.QuantumSensors.NVSevenLevelUniformResetExcessExact
+
+import DASHI.Mathematics.Algebra.RationalAlbertCubicUnitRecoveryExact
