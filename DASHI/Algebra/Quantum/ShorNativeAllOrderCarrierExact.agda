@@ -191,6 +191,40 @@ module Enlarged (n : Nat) where
     just (C.coefficients alphaR)
   alphaExact = C.reduceExact (scale inverseDenominator (C.coefficients foldedR))
 
+  -- Literal source-to-alpha conservation receipt. A mathematical
+  -- interpreter can consume this equation on the actual coefficients,
+  -- without taking a supplied alpha or changing the normalization.
+  alphaReceipt : Σ Poly (λ q → ∀ x →
+    eval x (normalizationFoldedInput n) ≡
+      denominator ⊗ eval x (C.coefficients alphaR) ⊕ eval x C.p ⊗ eval x q)
+  alphaReceipt with O.Q.reduction (normalizationFoldedInput n) |
+    O.Q.reduction (scale inverseDenominator (C.coefficients foldedR))
+  ... | u , hu | v , hv = add u (scale denominator v) , λ x →
+    trans (hu x)
+      (trans (cong (_⊕ eval x C.p ⊗ eval x u)
+        (trans (recover x) (cong (denominator ⊗_) (hv x))))
+        (trans (solve 5 (λ d a p u v →
+          d :* (a :+ p :* v) :+ p :* u :=
+          d :* a :+ p :* (u :+ d :* v)) refl
+          denominator (eval x (C.coefficients alphaR)) (eval x C.p)
+          (eval x u) (eval x v))
+          (cong (denominator ⊗ eval x (C.coefficients alphaR) ⊕_)
+            (cong (eval x C.p ⊗_)
+              (sym (trans (evalAdd x u (scale denominator v))
+                (cong (eval x u ⊕_) (evalScale x denominator v))))))))
+    where
+      inverseProduct : denominator ⊗ inverseDenominator ≡ 1ℚ
+      inverseProduct = trans (RP.*-comm denominator inverseDenominator)
+        (RP.*-inverseˡ denominator {{Rat.≢-nonZero denominatorNonzero}})
+
+      recover : ∀ x → eval x (C.coefficients foldedR) ≡
+        denominator ⊗ eval x (scale inverseDenominator (C.coefficients foldedR))
+      recover x = sym (trans (cong (denominator ⊗_)
+        (evalScale x inverseDenominator (C.coefficients foldedR)))
+        (trans (sym (RP.*-assoc denominator inverseDenominator _))
+          (trans (cong (_⊗ eval x (C.coefficients foldedR)) inverseProduct)
+            (RP.*-identityˡ _))))
+
   forwardPhase : Nat → Nat → C.Reduced
   forwardPhase i j = P.rootPowerR (4 * (i * j))
 
