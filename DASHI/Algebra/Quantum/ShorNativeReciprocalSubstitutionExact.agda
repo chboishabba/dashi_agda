@@ -17,6 +17,8 @@ import Data.Nat.DivMod as DM
 import Data.Nat.Solver as NatSolver
 open NatSolver.+-*-Solver using () renaming (solve to natSolve; _:+_ to _:+N_; _:*_ to _:*N_; con to conN; _:=_ to _:=N_)
 import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as A
+import DASHI.Algebra.Quantum.ShorFiniteVectorAmplitudeRegisterExact as V
+import DASHI.Algebra.Quantum.ShorCyclicCharacterResolutionExact as R
 open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (differenceAdd; predLe; natQ)
 import DASHI.Foundations.Base369Nat as B369
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
@@ -878,6 +880,57 @@ module AtDimension (n : Nat) where
       eval x (C.coefficients (a *R a)) ⊕ eval x C.p ⊗ eval x q)
   squareReceipt a with Q.reduction (mul (C.coefficients a) (C.coefficients a))
   ... | q , h = q , λ x → trans (sym (evalMul x (C.coefficients a) (C.coefficients a))) (h x)
+
+  -- The actual native forward table, not an independently supplied
+  -- complex table, exports a conservation receipt for each entry.
+  rawForwardTerm : ∀ (v : Fin.Fin (suc n) → C.Reduced) (k x : Fin.Fin (suc n)) → Poly
+  rawForwardTerm v k x = mul (mul (C.coefficients E.alphaR)
+    (rawPower (4 * (Fin.toℕ k * Fin.toℕ x)))) (C.coefficients (v x))
+
+  rawForwardTermExact : ∀ v k x → C.reduce (rawForwardTerm v k x) ≡ K.forward k x *R v x
+  rawForwardTermExact v k x =
+    trans (reduceMul (mul (C.coefficients E.alphaR)
+      (rawPower (4 * (Fin.toℕ k * Fin.toℕ x)))) (C.coefficients (v x)))
+      (cong₂ _*R_
+        (trans (reduceMul (C.coefficients E.alphaR)
+          (rawPower (4 * (Fin.toℕ k * Fin.toℕ x))))
+          (cong₂ _*R_ (D.ext (C.reduceFixed E.alphaR))
+            (reducedPower (4 * (Fin.toℕ k * Fin.toℕ x)))))
+        (D.ext (C.reduceFixed (v x))))
+
+  rawForwardSum : ∀ (v : Fin.Fin (suc n) → C.Reduced) (k : Fin.Fin (suc n)) →
+    List (Fin.Fin (suc n)) → Poly
+  rawForwardSum v k [] = []
+  rawForwardSum v k (x ∷ xs) = add (rawForwardTerm v k x) (rawForwardSum v k xs)
+
+  rawForwardSumExact : ∀ v k xs →
+    C.reduce (rawForwardSum v k xs) ≡ K.sum xs (λ x → K.forward k x *R v x)
+  rawForwardSumExact v k [] = refl
+  rawForwardSumExact v k (x ∷ xs) =
+    trans (reduceAdd (rawForwardTerm v k x) (rawForwardSum v k xs))
+      (cong₂ _+R_ (rawForwardTermExact v k x) (rawForwardSumExact v k xs))
+
+  rawTableForward : ∀ {T} → V.AmplitudeTable C.Reduced (suc n) T →
+    Fin.Fin (suc n) → Fin.Fin (suc T) → Poly
+  rawTableForward table k j = rawForwardSum (λ x → V.tableLookup table x j) k K.indices
+
+  rawTableForwardExact : ∀ {T} (table : V.AmplitudeTable C.Reduced (suc n) T) k j →
+    C.reduce (rawTableForward table k j) ≡
+      V.tableLookup (V.vectorForwardTable D.authority table) k j
+  rawTableForwardExact table k j =
+    trans (rawForwardSumExact (λ x → V.tableLookup table x j) k K.indices)
+      (trans (sym (K.forwardExact (λ x → V.tableLookup table x j) k))
+        (sym (R.vectorForwardLookup D.authority table k j)))
+
+  forwardReceipt : ∀ {T} (table : V.AmplitudeTable C.Reduced (suc n) T) k j →
+    Σ Poly (λ q → ∀ x →
+      eval x (rawTableForward table k j) ≡
+      eval x (C.coefficients (V.tableLookup (V.vectorForwardTable D.authority table) k j))
+        ⊕ eval x C.p ⊗ eval x q)
+  forwardReceipt table k j with Q.reduction (rawTableForward table k j)
+  ... | q , h = q , λ x → trans (h x)
+    (cong (_⊕ eval x C.p ⊗ eval x q)
+      (cong (eval x) (cong C.coefficients (rawTableForwardExact table k j))))
 
   nontrivialFromDegree : 0 < length D.O.ps → ¬ (one ≡ z)
   nontrivialFromDegree positive eq = impossible
