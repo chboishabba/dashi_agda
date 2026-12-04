@@ -64,3 +64,103 @@ treeCorrect (join l r) x =
 
 -- A selected draft remains provisional; Verify.Commit.sound is the
 -- existing independent target-prefix acceptance gate.
+
+
+-- Live source streaming is a different use of ordered composition from
+-- the finite frozen DSpine candidate table above. Retain the full
+-- recurrent state, including any independent source/version indices.
+-- The input may carry a weight revision; no frozen history premise.
+import DASHI.Cognition.PNF.X369InputIndexedFutureConsumerExact as Future
+
+module LiveStream {Input State Output : Set}
+  (step : Input → State → State)
+  (observe : Input → State → Output) where
+
+  advance : List Input → State → State
+  advance [] s = s
+  advance (u ∷ us) s = advance us (step u s)
+
+  advanceAppend : (xs ys : List Input) (s : State) →
+    advance (xs ++ ys) s ≡ advance ys (advance xs s)
+  advanceAppend [] ys s = refl
+  advanceAppend (u ∷ us) ys s = advanceAppend us ys (step u s)
+
+  traceAppend : (xs ys : List Input) (s : State) →
+    Future.trace step observe (xs ++ ys) s ≡
+    (Future.trace step observe xs s ++
+     Future.trace step observe ys (advance xs s))
+  traceAppend [] ys s = refl
+  traceAppend (u ∷ us) ys s =
+    cong (λ tail → observe u s ∷ tail) (traceAppend us ys (step u s))
+
+  flattenChunks : List (List Input) → List Input
+  flattenChunks [] = []
+  flattenChunks (xs ∷ xss) = xs ++ flattenChunks xss
+
+  runChunks : List (List Input) → State → State
+  runChunks [] s = s
+  runChunks (xs ∷ xss) s = runChunks xss (advance xs s)
+
+  readChunks : List (List Input) → State → List Output
+  readChunks [] s = []
+  readChunks (xs ∷ xss) s =
+    Future.trace step observe xs s ++ readChunks xss (advance xs s)
+
+  chunkEndpoint : (xss : List (List Input)) (s : State) →
+    runChunks xss s ≡ advance (flattenChunks xss) s
+  chunkEndpoint [] s = refl
+  chunkEndpoint (xs ∷ xss) s =
+    trans (chunkEndpoint xss (advance xs s))
+      (sym (advanceAppend xs (flattenChunks xss) s))
+
+  chunkReadouts : (xss : List (List Input)) (s : State) →
+    readChunks xss s ≡ Future.trace step observe (flattenChunks xss) s
+  chunkReadouts [] s = refl
+  chunkReadouts (xs ∷ xss) s =
+    trans (cong (λ tail → Future.trace step observe xs s ++ tail)
+      (chunkReadouts xss (advance xs s)))
+      (sym (traceAppend xs (flattenChunks xss) s))
+
+-- Guarded original route reweight: the expert successor is a function
+-- of activation, complete history, and ordered selected route, NOT the
+-- mixture weights. Only the route head changes. This is a source-specific
+-- hypothesis, not an arbitrary nonlinear state compression claim.
+module GuardedRoute {Input History Route : Set}
+  (route₀ route₁ : Input → History → Route)
+  (transport : Input → History → Route → History) where
+
+  step₀ step₁ : Input → History → History
+  step₀ u h = transport u h (route₀ u h)
+  step₁ u h = transport u h (route₁ u h)
+
+  module S₀ = LiveStream step₀ route₀
+  module S₁ = LiveStream step₁ route₁
+
+  stepSame : (u : Input) (h : History) →
+    route₀ u h ≡ route₁ u h → step₀ u h ≡ step₁ u h
+  stepSame u h e = cong (transport u h) e
+
+  data SameTrace : List Input → History → Set where
+    done : ∀ {h} → SameTrace [] h
+    keep : ∀ {u us h} → route₀ u h ≡ route₁ u h →
+      SameTrace us (step₀ u h) → SameTrace (u ∷ us) h
+
+  guardedEndpoint : ∀ {us h} → SameTrace us h →
+    S₁.advance us h ≡ S₀.advance us h
+  guardedEndpoint done = refl
+  guardedEndpoint (keep {u} {us} {h} e rest) =
+    trans (cong (S₁.advance us) (sym (stepSame u h e)))
+      (guardedEndpoint rest)
+
+  guardedTrace : ∀ {us h} → SameTrace us h →
+    Future.trace step₁ route₁ us h ≡ Future.trace step₀ route₀ us h
+  guardedTrace done = refl
+  guardedTrace (keep {u} {us} {h} e rest) =
+    trans (cong (λ tail → route₁ u h ∷ tail)
+      (cong (Future.trace step₁ route₁ us) (sym (stepSame u h e))))
+      (Future.cong₂ _∷_ (sym e) (guardedTrace rest))
+
+-- These are source-written ideal-state proofs. Native graph capture,
+-- changed GEMM layouts, exact floating guards and output ownership remain
+-- separate executed acceptance. Composition does not imply a compact
+-- representation of arbitrary live nonlinear transition functions.
