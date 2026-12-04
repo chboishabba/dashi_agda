@@ -194,3 +194,55 @@ module RevisionCut {A : Set} where
 -- splitRun. Native alias/parameter revision identity, input identity,
 -- surviving storage and source operation order are the actual producers
 -- of its premise; observed floating arithmetic is admitted separately.
+
+
+-- Consumer cut from #1559 ConsumerExecutionPlanExact and
+-- ModularHyperfabricCertifiedConsumerCutExact: the terminal is an
+-- independently witnessed improvement, not reconstruction of a Hessian
+-- or a global best candidate. A refused/unvisited candidate is unknown.
+module VerifiedProposalCut {A : Set} (Accept : A → Set) where
+  open import Agda.Builtin.Maybe using (Maybe; just; nothing)
+  open import Agda.Builtin.Nat using (Nat; zero; suc)
+  open import Data.Nat.Base using (_≤_; z≤n; s≤s)
+
+  data Outcome : Set where
+    unresolved : Outcome
+    found : (a : A) → Accept a → Outcome
+
+  module Search (check : (a : A) → Maybe (Accept a)) where
+    seek : List A → Outcome
+    seek [] = unresolved
+    seek (a ∷ as) with check a
+    ... | just witness = found a witness
+    ... | nothing = seek as
+
+    visited : List A → Nat
+    visited [] = zero
+    visited (a ∷ as) with check a
+    ... | just witness = suc zero
+    ... | nothing = suc (visited as)
+
+    size : List A → Nat
+    size [] = zero
+    size (_ ∷ as) = suc (size as)
+
+    bounded : (as : List A) → visited as ≤ size as
+    bounded [] = z≤n
+    bounded (a ∷ as) with check a
+    ... | just witness = s≤s z≤n
+    ... | nothing = s≤s (bounded as)
+
+    -- Exact stopping law: extending the candidate list after a witnessed
+    -- success cannot alter this first-success consumer. Not a theorem
+    -- that the omitted candidates are worse, or about physical costs.
+    firstSuccessStable : (as bs : List A) (a : A) (w : Accept a) →
+      seek as ≡ found a w → seek (as ++ bs) ≡ found a w
+    firstSuccessStable [] bs a w ()
+    firstSuccessStable (x ∷ xs) bs a w eq with check x
+    ... | just witness = eq
+    ... | nothing = firstSuccessStable xs bs a w eq
+
+-- Native implementation separately pays source objective/route/sign
+-- witnesses, deterministic two-candidate cap, source byte ownership and
+-- rollback. This proof neither produces those witnesses nor solves the
+-- global nonlinear optimization problem.
