@@ -18,7 +18,8 @@ SOURCE=ROOT/'Docs/support/reference'
 UPSTREAM='0c3e98c144796f99534f372b4aba977e6b76ee19'
 MATHLIB='20bc12820422504f9e52ee6caebf8182a9015336'
 TOOLCHAIN='leanprover/lean4:v4.34.0-rc1'
-TARGETS=('ShorCertifiedAngleEnclosureExact','ShorJointPermutationRealizationExact')
+TARGETS=('ShorCertifiedAngleEnclosureExact','ShorJointPermutationRealizationExact',
+         'ShorBornCumulativeWeldExact','ShorWireFourierPhaseExact')
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -59,6 +60,7 @@ def main():
                    help='existing checkout of adelic-spectral-zeta')
     p.add_argument('--checkpoint',type=Path,required=True)
     p.add_argument('--plan',action='store_true')
+    p.add_argument('--resume',action='store_true')
     a=p.parse_args()
     order=source_order()
     up=a.upstream.resolve();project=up/'formalization'
@@ -95,15 +97,26 @@ def main():
     inherited=command(['lake','env','printenv','LEAN_PATH'],project)
     dest.parent.mkdir(parents=True,exist_ok=True)
     build=dest.with_name(dest.stem+'.olean')
-    need(not dest.exists() and not build.exists(),'choose fresh checkpoint/build path')
-    build.mkdir()
+    if a.resume:
+        need(dest.is_file() and build.is_dir(),'resume requires existing checkpoint and build')
+    else:
+        need(not dest.exists() and not build.exists(),'choose fresh checkpoint/build path')
+        build.mkdir()
+    dependency_artifacts=[project/'.lake/build/lib/lean/MathlibUpstream/Analysis/DFT.olean',
+        project/'.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean']
     identity={'head':git(ROOT,'rev-parse','HEAD'),'upstream':UPSTREAM,
-              'manifest_sha256':sha(manifest),'lean':lean,
+              'manifest_sha256':sha(manifest),'lean':lean,'upstream_path':str(up),
+              'dependency_entry_hashes':{str(p):sha(p) for p in dependency_artifacts},
               'module_sha256':{n:sha(SOURCE/(n+'.lean')) for n in order}}
-    receipt={'identity':identity,'stages':{},'status':'INCOMPLETE'}
+    if a.resume:
+        receipt=json.loads(dest.read_text())
+        need(receipt['identity']==identity,'checkpoint identity mismatch')
+    else:
+        receipt={'identity':identity,'stages':{},'status':'INCOMPLETE'}
     env=os.environ.copy()
     # Lake paths can be relative to project; preserve that cwd.
     env['LEAN_PATH']=str(build)+os.pathsep+inherited
+    retained=a.resume
     for i,name in enumerate(order,1):
         path=SOURCE/(name+'.lean')
         log=dest.with_name(dest.stem+f'.{i}.log')
@@ -111,7 +124,18 @@ def main():
              '-o',str(build/(name+'.olean')),str(path)]
         # lake env sets its own LEAN_PATH, so invoke env inside it.
         cmd=['lake','env','env','LEAN_PATH='+env['LEAN_PATH']]+cmd[2:]
+        artifact=build/(name+'.olean')
+        old=receipt['stages'].get(name,{})
+        if retained and old.get('status')=='PASS' and artifact.is_file() and log.is_file() and \
+                sha(artifact)==old.get('olean_sha256') and sha(log)==old.get('log_sha256'):
+            print(f'{i}/{len(order)} {name}: retained PASS',flush=True)
+            continue
+        # A failed or changed predecessor invalidates all later local
+        # stages, even when their individual logs still exist.
+        retained=False
+        artifact.unlink(missing_ok=True)
         start=time.monotonic()
+        receipt['status']='INCOMPLETE'
         receipt['stages'][name]={'status':'RUNNING'};save(dest,receipt)
         print(f'{i}/{len(order)} {name}: start',flush=True)
         with log.open('wb') as f:
@@ -126,7 +150,8 @@ def main():
              re.search(r'uses .sorry.|sorryAx',log.read_text(errors='replace'))):
             status='FAIL'
         receipt['stages'][name]={'status':status,'exit':rc,'seconds':time.monotonic()-start,
-            'log':str(log),'log_sha256':sha(log)}
+            'log':str(log),'log_sha256':sha(log),
+            'olean_sha256':sha(artifact) if status=='PASS' else None}
         save(dest,receipt);print(name,status,flush=True)
         if status!='PASS':return 1
     need(git(ROOT,'rev-parse','HEAD')==identity['head'],'source changed')
@@ -135,6 +160,8 @@ def main():
          'module changed')
     need(git(up,'rev-parse','HEAD')==UPSTREAM and sha(manifest)==identity['manifest_sha256'],
          'upstream changed')
+    need(all(sha(Path(p))==h for p,h in identity['dependency_entry_hashes'].items()),
+         'dependency entry artifact changed')
     receipt['status']='FOCUSED_LEAN_PASS';save(dest,receipt)
     print(receipt['status'],flush=True)
     return 0
