@@ -2147,6 +2147,18 @@ module AtDimension (n : Nat) where
   tableRaw {T} t = map (λ k → map (rawTableForward t k)
     (allFin (suc T))) (allFin (suc n))
 
+  -- Wire-neutral integer representation. Agda's actual rational
+  -- numerator and positive denominator are retained without float
+  -- conversion. The decoder/transport is an independent boundary.
+  rationalWire : ℚ → Σ Agda.Builtin.Int.Int (λ _ → Nat)
+  rationalWire x = Rat.↥ x , Rat.↧ₙ x
+
+  polynomialWire : Poly → List (Σ Agda.Builtin.Int.Int (λ _ → Nat))
+  polynomialWire = map rationalWire
+
+  tableWire : List (List Poly) → List (List (List (Σ Agda.Builtin.Int.Int (λ _ → Nat))))
+  tableWire = map (map polynomialWire)
+
   -- Whole prefix witness on the actual native Vec tables. Data is
   -- produced in the original Fin order, with the literal oracle
   -- target index retained separately for the receiving interpreter.
@@ -2194,17 +2206,28 @@ module AtDimension (n : Nat) where
       ; finalQ = tableQuotients interacted
       ; targetIndices = oracleIndex }
 
-  -- Wire-neutral integer representation. Agda's actual rational
-  -- numerator and positive denominator are retained without float
-  -- conversion. The decoder/transport is an independent boundary.
-  rationalWire : ℚ → Σ Agda.Builtin.Int.Int (λ _ → Nat)
-  rationalWire x = Rat.↥ x , Rat.↧ₙ x
+    -- Fixed field order for the wire-neutral integer payload.
+    -- Group lengths are respectively 6 scalars, 8 tables, one chart.
+    -- Shape, field order and dimension are not inferred from a hash.
+    wireScalars : List (List (Σ Agda.Builtin.Int.Int (λ _ → Nat)))
+    wireScalars = map polynomialWire
+      (Payload.modulus payload ∷ Payload.alpha payload ∷
+       Payload.betaConstant payload ∷ Payload.betaReduced payload ∷
+       Payload.alphaSquareQ payload ∷ Payload.betaQ payload ∷ [])
 
-  polynomialWire : Poly → List (Σ Agda.Builtin.Int.Int (λ _ → Nat))
-  polynomialWire = map rationalWire
+    wireTables : List (List (List (List (Σ Agda.Builtin.Int.Int (λ _ → Nat)))))
+    wireTables = map tableWire
+      (Payload.initial payload ∷ Payload.prepared payload ∷
+       Payload.oracleTable payload ∷ Payload.finalTable payload ∷
+       Payload.preparationRaw payload ∷ Payload.preparationQ payload ∷
+       Payload.finalRaw payload ∷ Payload.finalQ payload ∷ [])
 
-  tableWire : List (List Poly) → List (List (List (Σ Agda.Builtin.Int.Int (λ _ → Nat))))
-  tableWire = map (map polynomialWire)
+    wireDimensions : List Nat
+    wireDimensions = suc n ∷ suc T ∷ []
+
+    wireOracle : List (List Nat)
+    wireOracle = Payload.targetIndices payload
+
 
   module Accepted (h : Admission) where
     module S = Descend (Admission.modulusZero h)
