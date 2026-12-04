@@ -65,7 +65,7 @@ def spectral_case(case):
     bins=[];used=[];reverse=[]
     for b in case["bins"]:
         t0,t1=map(float,b["utc_seconds"]);f0,f1=map(float,b["frequency_band_Hz"]);f=float(b["frequency_Hz"])
-        if not np.isfinite([t0,t1,f0,f1,f]).all() or not t0<t1 or not 0<=f0<=f<f1 and f>0:
+        if not np.isfinite([t0,t1,f0,f1,f]).all() or not t0<t1 or not (0<=f0<=f<f1 and f>0):
             raise ValueError("bin support")
         # Conservative: overlapping time/frequency support rejected even
         # if source IDs differ, unless a future orthogonal partition pays it.
@@ -102,7 +102,7 @@ def history_lift(path,dt,model,potential,drag,eta,recovery,channels):
     Time dependence couples bins: no independent frequency approximation.
     """
     q=np.asarray(path,float);dt=np.asarray(dt,float);drag=np.asarray(drag,float)
-    if q.ndim!=2 or len(q)!=len(dt)+1 or not len(dt) or np.any(dt<=0) or not np.isfinite(dt).all():
+    if q.ndim!=2 or dt.ndim!=1 or len(q)!=len(dt)+1 or not len(dt) or np.any(dt<=0) or not np.isfinite(dt).all() or not np.isfinite(q).all():
         raise ValueError("history support")
     if not np.array_equal(q[0],q[-1]):raise ValueError("material coordinates not returned")
     if drag.shape!=(q.shape[1],)*2 or not np.isfinite(drag).all() or not np.allclose(drag,drag.T) or np.linalg.eigvalsh(drag).min()<0:
