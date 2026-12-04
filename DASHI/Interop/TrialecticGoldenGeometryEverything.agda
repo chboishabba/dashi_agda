@@ -114,3 +114,5 @@ import DASHI.Mathematics.Algebra.RationalAlbertCubicUnitRecoveryExact
 import DASHI.Physics.YangMills.KKWilsonSitePlaneActionRegroupExact
 
 import DASHI.Foundations.GoldenBishopWindowEscapeExact
+
+import DASHI.Physics.YangMills.KKAdmittedSharedPeriodicFibreExact
