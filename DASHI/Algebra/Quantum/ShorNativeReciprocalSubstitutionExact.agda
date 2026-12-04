@@ -795,6 +795,113 @@ module AtDimension (n : Nat) where
       E.alphaR *R E.alphaR ≡ D.beta
     alphaSquareOfReal real = trans (cong (_*R E.alphaR) (sym real)) alphaNorm
 
+    -- Full-to-folded phase transport, before any analytic sign choice.
+    -- Reuse the actual prefix fold and square periodicity, rather
+    -- than introducing a second Gauss carrier.
+    prefixPlus : ∀ a b f → prefix (a + b) f ≡
+      prefix a f +R prefix b (λ k → f (a + k))
+    prefixPlus a zero f = trans
+      (cong (λ k → prefix k f) (+-identityʳ a))
+      (sym (D.addRight (prefix a f)))
+    prefixPlus a (suc b) f = trans
+      (cong (λ k → prefix k f) (+-suc a b))
+      (trans (D.Characters.end (a + b) f)
+        (trans (cong (_+R f (a + b)) (prefixPlus a b f))
+          (trans (D.addAssoc (prefix a f) (prefix b (λ k → f (a + k))) (f (a + b)))
+            (cong (prefix a f +R_) (sym (D.Characters.end b (λ k → f (a + k))))))))
+
+    fullH : C.Reduced
+    fullH = prefix M₀ square
+
+    fullIsDouble : fullH ≡ H +R H
+    fullIsDouble = trans (cong (λ k → prefix k square)
+      (trans (sym twice) (cong (L +_) (*-identityˡ L))))
+      (trans (prefixPlus L L square)
+        (cong (H +R_) (prefixCong L _ _ (λ a →
+          trans (cong square (+-comm L a)) (squarePeriod a)))))
+
+    doubleScale : ∀ a → a +R a ≡ scalar twoQ *R a
+    doubleScale a = trans (cong₂ _+R_ (sym (D.mulLeft a)) (sym (D.mulLeft a)))
+      (trans (sym (D.distribR one one a)) (cong (_*R a) (sym (scalarAdd 1ℚ 1ℚ))))
+
+    twoNZ : ¬ (twoQ ≡ 0ℚ)
+    twoNZ h = RP.<⇒≢ (natQPositive 1) (sym h)
+
+    halfQ : ℚ
+    halfQ = Rat.1/_ twoQ {{Rat.≢-nonZero twoNZ}}
+
+    halfUnit : scalar halfQ *R scalar twoQ ≡ one
+    halfUnit = trans (sym (scalarMul halfQ twoQ))
+      (cong scalar (RP.*-inverseˡ twoQ {{Rat.≢-nonZero twoNZ}}))
+
+    doubleCancel : ∀ a b → a +R a ≡ b +R b → a ≡ b
+    doubleCancel a b h = trans (sym (undo a))
+      (trans (cong (scalar halfQ *R_)
+        (trans (sym (doubleScale a)) (trans h (doubleScale b)))) (undo b))
+      where
+        undo : ∀ x → scalar halfQ *R (scalar twoQ *R x) ≡ x
+        undo x = trans (sym (D.mulAssoc (scalar halfQ) (scalar twoQ) x))
+          (trans (cong (_*R x) halfUnit) (D.mulLeft x))
+
+    foldPhase : fullH ≡ iRoot *R star fullH → H ≡ iRoot *R star H
+    foldPhase full = doubleCancel H (iRoot *R star H)
+      (trans (sym fullIsDouble)
+        (trans full
+          (trans (cong (λ x → iRoot *R star x) fullIsDouble)
+            (trans (cong (iRoot *R_) (S.starAdd H H))
+              (D.distribL iRoot (star H) (star H))))))
+
+    -- Classical CRT phase geometry. With odd q=2t+1, the dyadic
+    -- factor has phase i^q and the odd factor has phase (-1)^t.
+    -- Their product is i. The arithmetic reindexing/prime-power
+    -- producers must establish the three actual equations below;
+    -- this transport uses no field inversion or positive-root premise.
+    oddOrder : Nat → Nat
+    oddOrder t = suc (2 * t)
+
+    dyadicSum : Nat → Nat → C.Reduced
+    dyadicSum u t = prefix u (λ a → P.rootPowerR (oddOrder t * oddOrder t * (a * a)))
+
+    oddSum : Nat → Nat → C.Reduced
+    oddSum u t = prefix (oddOrder t) (λ b → P.rootPowerR (u * u * (b * b)))
+
+    dyadicPhaseRoot : Nat → C.Reduced
+    dyadicPhaseRoot t = P.rootPowerR (suc n * oddOrder t)
+
+    oddPhaseRoot : Nat → C.Reduced
+    oddPhaseRoot t = P.rootPowerR (L * t)
+
+    phaseRoots : ∀ t → dyadicPhaseRoot t *R oddPhaseRoot t ≡ iRoot
+    phaseRoots t = trans (sym (D.ext (D.O.rootPowerAdd
+      (suc n * oddOrder t) (L * t))))
+      (trans (cong P.rootPowerR exponent) (rootPeriod (suc n) t))
+      where
+        exponent : suc n * oddOrder t + L * t ≡ suc n + t * M₀
+        exponent = trans
+          (natSolve 2 (λ n t → n :*N (conN 1 :+N conN 2 :*N t) :+N
+            (conN 2 :*N n) :*N t :=N n :+N t :*N (conN 4 :*N n))
+            refl (suc n) t)
+          (cong (λ m → suc n + t * m) (sym D.fullOrderExact))
+
+    -- All remaining phase arithmetic is local to the actual CRT
+    -- factors, not a supplied equality of the final folded alpha.
+    fromCRTPhase : ∀ u t →
+      fullH ≡ dyadicSum u t *R oddSum u t →
+      dyadicSum u t ≡ dyadicPhaseRoot t *R star (dyadicSum u t) →
+      oddSum u t ≡ oddPhaseRoot t *R star (oddSum u t) →
+      H ≡ iRoot *R star H
+    fromCRTPhase u t split evenPhase oddPhase = foldPhase full
+      where
+        full : fullH ≡ iRoot *R star fullH
+        full = trans split
+          (trans (cong₂ _*R_ evenPhase oddPhase)
+            (trans (B.productShuffle4 (M.ops D.authority) D.laws
+              (dyadicPhaseRoot t) (star (dyadicSum u t))
+              (oddPhaseRoot t) (star (oddSum u t)))
+              (trans (cong₂ _*R_ (phaseRoots t)
+                (sym (S.starMul (dyadicSum u t) (oddSum u t))))
+                (cong (λ a → iRoot *R star a) (sym split)))))
+
     -- The exact remaining phase relation has no positivity/sign
     -- premise. Transport it through the ORIGINAL folded alpha.
     alphaRealOfPhase : H ≡ iRoot *R star H → star E.alphaR ≡ E.alphaR
@@ -1010,6 +1117,14 @@ module AtDimension (n : Nat) where
     (FoldedMagnitude.alphaSquareOfReal real) real
     where
       real = FoldedMagnitude.alphaRealOfPhase phase
+
+  fromCRT : ∀ u t →
+    FoldedMagnitude.fullH ≡ FoldedMagnitude.dyadicSum u t *R FoldedMagnitude.oddSum u t →
+    FoldedMagnitude.dyadicSum u t ≡ FoldedMagnitude.dyadicPhaseRoot t *R star (FoldedMagnitude.dyadicSum u t) →
+    FoldedMagnitude.oddSum u t ≡ FoldedMagnitude.oddPhaseRoot t *R star (FoldedMagnitude.oddSum u t) →
+    Admission
+  fromCRT u t split dyadic odd =
+    fromPhase (FoldedMagnitude.fromCRTPhase u t split dyadic odd)
 
   admit : Maybe Admission
   admit with D.decReduced (star E.alphaR) E.alphaR
