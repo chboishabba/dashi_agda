@@ -325,6 +325,35 @@ theorem angleRect_sound (a : Ball) (m : ℕ) (t : ℝ)
       _ ≤ (a.radius : ℝ)+(tailError a.center m : ℝ) :=
         add_le_add (hsin.trans ha) hci
 
+-- The executable uses a signed angle representative and scales the
+-- same certified pi ball. A scalar point has zero radius, so the
+-- angle radius is exactly |scale| times the acquired pi radius.
+def splitAngle (n bits : ℕ) (scale : ℚ) : Ball :=
+  times (point scale) (splitPiBall n bits)
+
+theorem splitAngle_sound (n bits : ℕ) (scale : ℚ) :
+    Contains (splitAngle n bits scale) ((scale:ℝ)*Real.pi) :=
+  times_sound (point_sound scale) (splitPiBall_sound n bits)
+
+theorem splitAngle_radius (n bits : ℕ) (scale : ℚ) :
+    (splitAngle n bits scale).radius = |scale|*(splitPiBall n bits).radius := by
+  simp [splitAngle,times,point]
+
+def splitAngleRect (n bits m : ℕ) (scale : ℚ) : Option Rect :=
+  if |(splitAngle n bits scale).center|/(m+1:ℕ) ≤ 1/2 then
+    some (angleRect (splitAngle n bits scale) m)
+  else none
+
+theorem splitAngleRect_sound (n bits m : ℕ) (scale : ℚ) (r : Rect)
+    (h : splitAngleRect n bits m scale = some r) :
+    r.sound (Complex.exp ((((scale:ℝ)*Real.pi:ℝ):ℂ)*Complex.I)) := by
+  -- The parentheses in the desired exponential retain i times angle.
+  unfold splitAngleRect at h
+  split_ifs at h with hg
+  · cases h
+    exact angleRect_sound _ _ _ (splitAngle_sound n bits scale) hg
+  · contradiction
+
 -- Public n-th root of unity, positive orientation. Rational input
 -- guard/refusal is explicit, rather than a claimed arbitrary precision
 -- oracle. This is a numerical baseline, not a gate synthesis.
@@ -367,6 +396,19 @@ theorem actual_root_sound (N : ℕ+) (k m : ℕ) (r : Rect)
   have he := rootRect_sound (N : ℕ) k m r h
   unfold root
   convert he using 1 <;> push_cast <;> ring
+
+-- Canonical root now consumes the actual finite split and rounded pi
+-- producer. The old Leibniz root receiver stays as a baseline.
+theorem actual_split_root_sound (N : ℕ+) (n bits m : ℕ) (r : Rect)
+    (h : splitAngleRect n bits m (2/(N:ℚ)) = some r) :
+    r.sound (root N) := by
+  have he := splitAngleRect_sound n bits m (2/(N:ℚ)) r h
+  unfold root
+  convert he using 1 <;> push_cast <;> ring
+
+#print axioms splitAngle_sound
+#print axioms splitAngleRect_sound
+#print axioms actual_split_root_sound
 
 def alphaBracket (n k : ℕ) : Bracket :=
   sqrtRefine (1/(n : ℚ)) k ⟨0,1⟩
