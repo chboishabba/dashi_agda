@@ -10,7 +10,7 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym)
 open import Data.Nat.Base using (_≤_)
 open import Data.Nat.Tactic.RingSolver renaming (solve to natSolve)
-open import Data.List.Base using (length)
+open import Data.List.Base using (length; _++_; map)
 open import Agda.Builtin.Bool using (Bool; true; false)
 import Data.Nat.Properties as N
 open import Data.Product using (_×_; _,_)
@@ -207,7 +207,7 @@ degreeLocal 3 = refl
 degreeLocal 4 = refl
 degreeLocal 5 = refl
 degreeLocal 6 = refl
-degreeLocal (suc (suc (suc (suc (suc (suc (suc n))))))) = refl
+degreeLocal (suc (suc (suc (suc (suc (suc (suc n))))))) = cong (λ k → suc (suc (suc (suc (suc (suc (suc k))))))) (N.+-identityʳ n)
 
 defects : List Nat → List Defect
 defects [] = []
@@ -339,8 +339,61 @@ incidenceAt 0 icosahedron ∷
   incidenceAt 10 icosahedron ∷
   incidenceAt 11 icosahedron ∷ []
 
+-- Count actual unordered edges rather than assigning the classical 30
+-- by hand. Each candidate pair occurs zero or two times in the face list.
+record VertexPair : Set where
+  constructor edge
+  field
+    u v : Nat
+open VertexPair
+
+vertexPairs : List Nat → List VertexPair
+vertexPairs [] = []
+vertexPairs (x ∷ xs) = map (edge x) xs ++ vertexPairs xs
+
+vertices : List Nat
+vertices = 0 ∷ 1 ∷ 2 ∷ 3 ∷ 4 ∷ 5 ∷ 6 ∷ 7 ∷ 8 ∷ 9 ∷ 10 ∷ 11 ∷ []
+
+or and : Bool → Bool → Bool
+or true _ = true
+or false b = b
+and true b = b
+and false _ = false
+
+contains : Nat → Face → Bool
+contains v (face a b c) = or (v == a) (or (v == b) (v == c))
+
+edgeIncidence : VertexPair → List Face → Nat
+edgeIncidence q [] = 0
+edgeIncidence q (f ∷ fs) =
+  bit (and (contains (u q) f) (contains (v q) f)) + edgeIncidence q fs
+
+nonzero : Nat → Nat
+nonzero zero = 0
+nonzero (suc _) = 1
+
+distinctEdgeCount : List VertexPair → List Face → Nat
+distinctEdgeCount [] fs = 0
+distinctEdgeCount (q ∷ qs) fs =
+  nonzero (edgeIncidence q fs) + distinctEdgeCount qs fs
+
+pairedEdges : List VertexPair → List Face → Bool
+pairedEdges [] fs = true
+pairedEdges (q ∷ qs) fs =
+  and (or (edgeIncidence q fs == 0) (edgeIncidence q fs == 2))
+      (pairedEdges qs fs)
+
+icosahedronEdges : Nat
+icosahedronEdges = distinctEdgeCount (vertexPairs vertices) icosahedron
+
+literalEdgeCount : icosahedronEdges ≡ 30
+literalEdgeCount = refl
+
+literalEdgesPaired : pairedEdges (vertexPairs vertices) icosahedron ≡ true
+literalEdgesPaired = refl
+
 literalIcosahedron : ClosedSphereCounts
-literalIcosahedron = sphereCounts icosahedronDegrees 30 (length icosahedron) refl refl refl
+literalIcosahedron = sphereCounts icosahedronDegrees icosahedronEdges (length icosahedron) refl refl refl
 
 literalIcosahedronMinimum : energy (defects (degrees literalIcosahedron)) ≡ 12
 literalIcosahedronMinimum = refl

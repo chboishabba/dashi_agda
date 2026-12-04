@@ -67,3 +67,5 @@ import DASHI.Foundations.GoldenCutProjectLatticeReopeningExact
 
 import DASHI.Geometry.SignedCoordinationCurvatureMinimumExact
 import DASHI.Physics.QuantumSensors.NVSevenLevelCoherentJumpLiftExact
+
+import DASHI.Foundations.GoldenIcosahedralSectorMixingExact
