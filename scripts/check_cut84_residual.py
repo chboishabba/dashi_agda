@@ -34,6 +34,7 @@ def overlap(a,b):
     return c*(1<<(a.m-len(rows))) if key[2]==0 else Q(0)
 
 def encoded(e):return all((a,b) in ((0,1),(1,0)) for a,b in zip(e[::2],e[1::2]))
+
 def physical(v,k):
     return {x:sum(w*prod(inv(b,c) for b,c in zip(e,x)) for e,w in v.items()) for x in sites(2*k)}
 
