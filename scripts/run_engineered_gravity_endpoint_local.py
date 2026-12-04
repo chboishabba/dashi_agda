@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w88_dipole.py",
     "check_engineered_gravity_w87_angular_coercivity.py",
     "check_engineered_gravity_w86_accessible_geometry.py",
     "check_engineered_gravity_subsidiary_history.py",
@@ -185,6 +186,7 @@ CORE=(
     "check_tov_polar_localization_sweep.py",
 )
 RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w88_dipole.py",
     "check_engineered_gravity_w87_angular_coercivity.py",
     "check_engineered_gravity_w86_accessible_geometry.py",
     "check_engineered_gravity_subsidiary_history.py",
@@ -217,6 +219,7 @@ def main():
     p.add_argument("--work",type=Path,default=Path(".local-engineered-gravity"))
     p.add_argument("--resume",action="store_true")
     p.add_argument("--only",action="append",default=[])
+    p.add_argument("--w69-archive",type=Path,help="Exact historical W69 ZIP; default is repository artifact path")
     args=p.parse_args()
     if args.timeout<=0: raise ValueError("positive timeout required")
     root=Path(__file__).resolve().parent
@@ -234,6 +237,9 @@ def main():
     def git(*cmd):
         return subprocess.check_output(["git",*cmd],cwd=repo,text=True).strip()
     identity={"head":git("rev-parse","HEAD"),"dirty":git("status","--porcelain","--untracked-files=no"),"python":sys.version,"timeout":args.timeout}
+    archive=(args.w69_archive or repo/"Artifacts/engineered-gravity/W69_radial_replay_receipts.zip").resolve()
+    if "check_engineered_gravity_w88_dipole.py" in names:
+        identity["w69_archive_sha256"]=hashlib.sha256(archive.read_bytes()).hexdigest() if archive.is_file() else None
     if args.resume and identity["dirty"]: raise SystemExit("resume requires clean tracked checkout")
     old=json.loads(ledger.read_text()) if args.resume and ledger.exists() else {}
     if old and old.get("identity")!=identity: raise SystemExit("stale ledger identity; use new work directory")
@@ -253,11 +259,15 @@ def main():
             print(name,"RESUMED PASS",flush=True);continue
         rec={"sha256":digest,"status":"BLOCKED" if digest is None else "RUNNING"}
         records[name]=rec;save()
+        if name=="check_engineered_gravity_w88_dipole.py" and identity["w69_archive_sha256"] is None:
+            rec.update(status="BLOCKED",reason="missing exact W69 replay archive")
+            save();print(name,rec["status"],flush=True);failures.append(name);continue
         if digest is not None:
             command=[sys.executable,str(path)]
             if receipt is not None:
                 receipt.unlink(missing_ok=True)
                 command.extend(["--receipt",str(receipt)])
+            if name=="check_engineered_gravity_w88_dipole.py":command.extend(["--archive",str(archive)])
             with log.open("w") as out:
                 try:
                     result=subprocess.run(command,cwd=root,stdout=out,stderr=subprocess.STDOUT,timeout=args.timeout,env={**os.environ,"OPENBLAS_NUM_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
