@@ -4,7 +4,7 @@ from math import lcm,prod
 from itertools import product
 from check_cut84_residual import State,Refusal,ResidualObserver,PairTrellis,Cache,sites,physical,gram
 from check_cut86_coherent_rank import key,Receipt,_replay
-from check_cut87_shared_gram import ChartGram,bounds,Probe,key_cost,local_reduce
+from check_cut87_shared_gram import ChartGram,bounds,Probe,Demand,local_reduce
 
 
 def bordered(S,H,B,order=None):
@@ -82,6 +82,7 @@ def split_vector(v,k,i,B):
 
 def components(S,B):
     """Common singleton splits, exactly verified on every coherent term."""
+    B.pay('active_split_input',1+len(S.active)+sum(1+len(v) for t,v in S.terms))
     J=list(S.active);vs=[dict(v) for t,v in S.terms];parts=[];banks=[]
     i=0
     while len(J)>1 and i<len(J):
@@ -96,8 +97,10 @@ def components(S,B):
 class ComponentObserver(ResidualObserver):
     """Same physical mass/read/advance owner, independently masked active blocks."""
     def __init__(self,S,groups,B):
+        self._init(S,groups,B,components(S,B))
+    def _init(self,S,groups,B,plan):
         assert sorted(j for g in groups for j in g)==list(range(2*S.m))
-        parts,banks=components(S,B);self.parts=parts
+        parts,banks=plan;self.parts=parts
         self.d=2*S.m;self.p=();self.reads=self.updates=self.divisions=0;self.B=B;self.peak=1;self.work=0
         r=len(S.outside);n=len(S.terms);self.scale=6**(2*r);fs=[];sites_by=[]
         for J,bank in zip(parts,banks):
@@ -124,3 +127,26 @@ class ComponentObserver(ResidualObserver):
         self.state=[]
         for tab in self.tables:
             vals=[t[p] for t,p in zip(tab,self.masks)];self.state.append((sum(v==0 for v in vals),prod(v for v in vals if v)))
+
+
+def select_component_observer(S,groups,B,probe_cap):
+    """One fixed nonzero-root ticket route; reserve the original before probing.
+    Identical outside chart and original physical route imply identical outside
+    trellis calls and product/readout charges. Compare only active work.
+    """
+    if type(probe_cap) is not int or probe_cap<0:raise ValueError('probe cap')
+    start=B.left;C=ChartGram(S,B);_,reserve=bounds(S,C,Demand(observations=1),B)
+    n=len(S.terms);k=len(S.active);p=n*(n+1)//2;a=9**k
+    low=n*a*a*(2*k+1)+p*a*(2*k+1)
+    pre=start-B.left;P=Probe(B,min(probe_cap,max(0,B.left-reserve),max(0,low-pre-1)))
+    if P.left:
+        try:
+            plan=components(S,P);parts,_=plan
+            P.pay('component_bounds',1+len(parts))
+            upper=sum(n*81**len(J)*(2*len(J)+1)+(1+12*len(J))*p*9**len(J)*(2*len(J)+1) for J in parts)
+        except Refusal:pass
+        else:
+            if len(parts)>1 and pre+P.spent+upper<low:
+                O=ComponentObserver.__new__(ComponentObserver);O._init(S,groups,B,plan)
+                return O,('components',pre+P.spent,low,upper)
+    return ResidualObserver(S,groups,B),('bypass',pre+P.spent,low,None)
