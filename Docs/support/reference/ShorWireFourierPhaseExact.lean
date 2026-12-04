@@ -1,4 +1,5 @@
 import Mathlib
+import ShorBornCumulativeWeldExact
 
 /-!
 Finite phase geometry of the existing parameterized wire QFT.
@@ -549,6 +550,37 @@ theorem indexedWire_exact (e : ℕ) (a w : ℂ) (h : WireRoot e w)
   change reverseValue e ((reverseEquiv e).symm y)=y.val at hy
   rw [hy]
   rfl
+
+section Canonical
+open DASHI.ShorTwoLevelResourceExact
+open DASHI.ShorCanonicalComplexCharacterExact
+open DASHI.ShorBornCumulativeWeldExact
+
+theorem wireRoot_of_halfTurn (e : ℕ) (w : ℂ) (h : HalfTurn e w) :
+    WireRoot e w := by cases e <;> exact h
+
+theorem indexedWire_literal (e W : ℕ) (a w : ℂ) (h : WireRoot e w)
+    (T : Table (2^e) W) (i : Fin (2^e)) (j : Fin W) :
+    indexedWire e a w (fun k => T k j) i = literalTable a w e T i j := by
+  rw [indexedWire_exact e a w h]
+  unfold literalTable fourierRow
+  rw [Finset.mul_sum,Fin.sum_univ_eq_sum_range]
+  apply Finset.sum_congr rfl
+  intro k hk
+  simp only [Finset.mem_range] at hk
+  simp [hk,Nat.mul_comm,mul_assoc]
+
+-- Reuse the existing canonical character and normalization theorems,
+-- rather than prove a second DFT interpretation of the bit chart.
+theorem canonicalWire_exact (e W : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
+    (T : Matrix (ZMod N) (Fin W) ℂ) (i : Fin (2^e)) (j : Fin W) :
+    indexedWire e butterflyScale (root N) (fun k => readCanonical e W N hN T k j) i =
+      readCanonical e W N hN (transform N T) i j := by
+  rw [indexedWire_literal e W _ _ (wireRoot_of_halfTurn e _ (canonicalHalfTurn e N hN))]
+  exact congrFun (congrFun (readCanonical_fourier e W N hN T) i) j
+
+#print axioms canonicalWire_exact
+end Canonical
 
 #print axioms wordEquiv
 #print axioms reverseEquiv
