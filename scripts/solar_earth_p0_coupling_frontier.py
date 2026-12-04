@@ -141,7 +141,7 @@ def collective_control_ceiling(gain_lipschitz, duration, independent_cost, targe
 
 
 def static_catalogue_envelope(scenarios,weights,fractions,passive_indices,candidate_indices,
-                              cost_floor=0,target=0):
+                              cost_floor=0,target=0,dynamic_bound=None):
     """Exact finite coarse envelope. Each scenario has the SAME list of
     static geometries and route coordinates; fractions fixed across
     geometries within the scenario, not selected after the result.
@@ -181,6 +181,26 @@ def static_catalogue_envelope(scenarios,weights,fractions,passive_indices,candid
     best=max(fixed[i] for i in passive_indices)
     optimistic=sum((dt*max(v[i] for i in candidate_indices) for dt,v in zip(w,values)),Q(0))
     gap=optimistic-best-C
+    # Do not treat a static response secant as a dynamical sensitivity.
+    # With an independently bounded NOVEL benefit L*s above the ideal
+    # adaptive memoryless work and constant drag-metric restoration cost
+    # >=4*s^2/T, the following is an exact rational upper relaxation.
+    dynamic=None
+    if dynamic_bound is not None:
+        L=rational(dynamic_bound["novel_gain_lipschitz"])
+        radius=dynamic_bound.get("reachable_radius")
+        radius=None if radius is None else rational(radius)
+        T=sum(w,Q(0))
+        if L<0 or (radius is not None and radius<0) or not dynamic_bound.get("bound_receipt"):
+            raise ValueError("unpaid novel dynamic sensitivity")
+        s=L*T/8
+        if radius is not None:s=min(s,radius)
+        extra=L*s-4*s*s/T
+        dynamic=dict(best_relaxed_radius=str(s),novel_benefit_after_drag_upper_J=str(extra),
+                     full_increment_upper_J=str(gap+extra),
+                     conditional_excluded_for_target=gap+extra<h,
+                     conditional_strict_positive_excluded=gap+extra<=0,
+                     bound_receipt=dynamic_bound["bound_receipt"])
     return dict(best_fixed_passive_J=str(best),
                 best_fixed_passive_indices=[i for i in passive_indices if fixed[i]==best],
                 adaptive_memoryless_upper_J=str(optimistic),
@@ -189,7 +209,7 @@ def static_catalogue_envelope(scenarios,weights,fractions,passive_indices,candid
                 memoryless_excluded_for_target=gap<h,
                 strict_positive_memoryless_excluded=gap<=0,
                 physical_admission=False,restoration_certified=False,
-                exact_for_supplied_catalogue=True)
+                dynamic_bound=dynamic,exact_for_supplied_catalogue=True)
 
 
 def static_route_dominance(rows):
@@ -288,6 +308,9 @@ def selftest():
     assert static_route_dominance(rows)==[0,1];checks+=1
     z=static_catalogue_envelope([rows],[1],[[1,1]],[0,1,2],[0,1,2],1,1)
     assert z["adaptive_increment_upper_J"]=="-1" and z["required_additional_dynamic_benefit_J"]=="2";checks+=1
+    z=static_catalogue_envelope([rows],[1],[[1,1]],[0,1,2],[0,1,2],1,3,
+        dict(novel_gain_lipschitz=8,reachable_radius=None,bound_receipt="manufactured"))
+    assert z["dynamic_bound"]["full_increment_upper_J"]=="3";checks+=1
     # Varying exogenous source can fund adaptation even without memory.
     z=static_catalogue_envelope([[[10],[0]],[[0],[10]]],[1,1],[[1],[1]],[0,1],[0,1],0,1)
     assert z["best_fixed_passive_J"]=="10" and z["adaptive_increment_upper_J"]=="10";checks+=1
