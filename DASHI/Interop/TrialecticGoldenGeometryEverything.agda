@@ -45,3 +45,5 @@ import DASHI.Reasoning.TrialecticDashifineParityCarryExact
 
 import DASHI.Foundations.GoldenCutProjectWindowPhasonExact
 import DASHI.Physics.QuantumSensors.QuadraticTightFrameTraceExact
+
+import DASHI.Physics.QuantumSensors.NVCayleyFullHamiltonianStepExact
