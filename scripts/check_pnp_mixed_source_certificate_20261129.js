@@ -307,16 +307,17 @@ function factorProjectionCampaign(){
  // Signed no-growth projection: every non-tautological cross-polarity
  // resolvent is one of its two tails. This is DP-simplicial elimination
  // (Ordyniak--Paulusma--Szeider), not a claim all sources admit such an order.
- function noGrowthProject(n,input,B){
+ function noGrowthProject(n,input,B,frontier=false){
   let F=source(n,input,B),trace=[],stages=[],left=new Set(seq(n).map(i=>i+1));
   function clean(rows){let D=new Map();for(let c of rows){B.pay(1+c.length);let d=norm(c),S=new Set(d);if(d.some(l=>S.has(-l)))continue;D.set(key(d),d);if(!d.length)return [[]]}return [...D.values()]}
-  F=clean(F);const initial=F.reduce((a,c)=>a+1+c.length,0);
+  F=clean(F);const initial=F.reduce((a,c)=>a+1+c.length,0),L=1+n+initial,width=Math.floor(Math.log2(L));
   while(left.size&&!(F.length===1&&!F[0].length)){
-   let before=B.left,W=left.size+1,selected=null;
+   let before=B.left,W=left.size+1,selected=null,best=null;
    // Scan all candidate pivots, including their failed admission tests.
    for(let v of left){
     B.pay();let P=[],Q=[],R=[];
     for(let c of F){B.pay(1+c.length);if(c.includes(v))P.push(c.filter(l=>l!==v));else if(c.includes(-v))Q.push(c.filter(l=>l!==-v));else R.push(c)}
+    if(frontier){let scope=[...new Set(P.concat(Q).flat().map(Math.abs))].sort((a,b)=>a-b);B.pay(1+P.reduce((a,c)=>a+c.length+1,0)+Q.reduce((a,c)=>a+c.length+1,0));if(scope.length<=width&&(!best||scope.length<best.scope.length))best={v,P,Q,R,scope}}
     let D=new Map(),ok=true;
     outer:for(let p of P)for(let q of Q){
      B.pay(1+p.length+q.length);let S=new Set(p),T=new Set(q);
@@ -325,26 +326,38 @@ function factorProjectionCampaign(){
      if(d===null){ok=false;break outer}
      D.set(key(d),d)
     }
-    if(ok){selected={v,P,Q,R:[...R,...D.values()]};break}
+    if(ok){selected={v,P,Q,R:[...R,...D.values()],kind:'no-growth'};break}
+   }
+   if(!selected&&best){
+    let {v,P,Q,R,scope}=best,rows=2**scope.length;
+    // Exact local compatibility truth table. A forbidden row is one
+    // canonical clause. No new variables and at most 2^width rows.
+    for(let j=0;j<rows;j++){
+     B.pay(1+n+scope.length);let x=0n;for(let i=0;i<scope.length;i++)if(BigInt(j)>>BigInt(i)&1n)x|=bit(scope[i]);
+     const holds=c=>{B.pay(1+c.length);return valid([c],x)};
+     if(!P.every(holds)&&!Q.every(holds)){B.pay(1+scope.length);R.push(scope.map((v,i)=>BigInt(j)>>BigInt(i)&1n?-v:v))}
+    }
+    selected={v,P,Q,R,kind:'scope',width:scope.length}
    }
    if(!selected){stages.push({W,next:W,work:before-B.left,refused:true});break}
    let {v,P,Q,R}=selected,oldVolume=F.reduce((a,c)=>a+1+c.length,0);
    B.pay(1+P.length+Q.length);trace.push({v,P,Q});left.delete(v);F=clean(R);
-   let volume=F.reduce((a,c)=>a+1+c.length,0);ck(volume<=oldVolume&&volume<=initial,'no growth');
-   stages.push({W,next:W-1,work:before-B.left,volume});
+   let volume=F.reduce((a,c)=>a+1+c.length,0);ck(selected.kind==='no-growth'?volume<=oldVolume:volume<=oldVolume+L*(width+1),'local volume bound');
+   ck(volume<=initial+n*L*(width+1),'aggregate volume bound');
+   stages.push({W,next:W-1,work:before-B.left,volume,kind:selected.kind,width:selected.width});
   }
-  return {F,trace,stages,initial,remaining:left.size}
+  return {F,trace,stages,initial,width,remaining:left.size}
  }
- function noGrowthSolve(n,input,cap){
+ function noGrowthSolve(n,input,cap,frontier=false){
   let B=new Work(cap),stats={};
   try{
-   let z=noGrowthProject(n,input,B);stats={initial:z.initial,remaining:z.remaining,pivots:z.trace.length,stages:z.stages};
-   if(z.F.length===1&&!z.F[0].length)return {status:'EMPTY',receipt:{kind:'no-growth-empty'},work:cap-B.left,stats};
+   let z=noGrowthProject(n,input,B,frontier),kind=frontier?'frontier-empty':'no-growth-empty';stats={initial:z.initial,width:z.width,remaining:z.remaining,pivots:z.trace.length,stages:z.stages};
+   if(z.F.length===1&&!z.F[0].length)return {status:'EMPTY',receipt:{kind},work:cap-B.left,stats};
    if(z.F.length===0){let x=reopenProjection(n,input,z,0n,B);return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
    // Transfer the actual reduced source, not an independent restart.
    let q=affineFactorSolve(n,z.F,Math.floor(B.left/2));B.pay(q.work);stats.residual=q.status;
    if(q.status==='WITNESS'){let x=reopenProjection(n,input,z,BigInt(q.witness),B);return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
-   if(q.status==='EMPTY'&&verifyUnit(n,z.F,q.receipt,B))return {status:'EMPTY',receipt:{kind:'no-growth-empty',inner:q.receipt},work:cap-B.left,stats};
+   if(q.status==='EMPTY'&&verifyUnit(n,z.F,q.receipt,B))return {status:'EMPTY',receipt:{kind,inner:q.receipt},work:cap-B.left,stats};
    return {status:'UNKNOWN',work:cap-B.left,stats}
   }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
  }
@@ -375,6 +388,35 @@ function factorProjectionCampaign(){
   ck(q.status==='WITNESS'&&valid(F,BigInt(q.witness)));
   ck(noGrowthSolve(1,[[1]],0).status==='UNKNOWN');
   return {cases,checks,empty,stopped,chains,cycle:{status:q.status,work:q.work}}
+ }
+
+
+ function frontierCampaign(){
+  let seed=4291,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},cases=0,checks=0,empty=0,scopeSteps=0,rows=[];
+  for(let n=2;n<=7;n++)for(let j=0;j<40;j++){
+   let F=seq(3*n).map(()=>seq(2+rnd(2)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
+   let B=new Work(5000000),z=noGrowthProject(n,F,B,true),mask=z.trace.reduce((a,t)=>a|bit(t.v),0n);
+   for(let x=0n;x<1n<<BigInt(n);x++)if(!(x&mask)){
+    let yes=false;for(let y=0n;y<1n<<BigInt(n);y++)if((y&~mask)===x&&valid(F,y)){yes=true;break}
+    ck(valid(z.F,x)===yes);if(yes)ck(valid(F,reopenProjection(n,F,z,x,B)));checks++
+   }
+   scopeSteps+=z.stages.filter(t=>t.kind==='scope').length;
+   let q=noGrowthSolve(n,F,5000000,true),truth=seq(1<<n).some(i=>valid(F,BigInt(i)));ck(q.status===(truth?'WITNESS':'EMPTY'));
+   if(truth)ck(valid(F,BigInt(q.witness)));else{empty++;ck(verifyUnit(n,F,q.receipt,new Work(5000000)))}
+   cases++;
+  }
+  // Unbounded cycles have no initial DP-simplicial pivot; local scope
+  // projection closes each active two-neighbour compatibility exactly.
+  for(let n of [8,16,32,64,128]){
+   let F=seq(n).map(i=>[i+1,-((i+1)%n+1)]);
+   let q=noGrowthSolve(n,F,10000000,true);ck(q.status==='WITNESS'&&valid(F,BigInt(q.witness))&&q.stats.remaining===0);
+   rows.push({n,work:q.work,scopeSteps:q.stats.stages.filter(t=>t.kind==='scope').length})
+  }
+  // Complete cyclic tournament: explicit obstruction to BOTH local
+  // admissions, not to SAT itself (all-zero and all-one are witnesses).
+  let n=17,F=[];for(let i=0;i<n;i++)for(let d=1;d<=(n-1)/2;d++)F.push([i+1,-((i+d)%n+1)]);
+  let z=noGrowthProject(n,F,new Work(10000000),true);ck(z.trace.length===0&&z.stages.at(-1).refused&&valid(F,0n));
+  return {cases,checks,empty,scopeSteps,rows,obstruction:{n,clauses:F.length,width:z.width,actualScope:n-1,pivots:z.trace.length,work:z.stages[0].work}}
  }
 
 function projectCNF(n,input,eliminate,B,maxPairs=Infinity){
@@ -493,6 +535,7 @@ function projectionCampaign(){
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
  if(mode==='global-acquire')return globalAcquire(n,input,cap);
+ if(mode==='frontier')return noGrowthSolve(n,input,cap,true);
  if(mode==='no-growth')return noGrowthSolve(n,input,cap);
  if(mode==='affine-factor')return affineFactorSolve(n,input,cap);
  if(mode==='factor-projection')return factorProjectionSolve(n,input,cap);
@@ -555,7 +598,7 @@ function unitChart(n,input,cap,sparse=false){
 }
 function verifyUnit(n,input,P,B){
  if(!P)return false;
- if(P.kind==="no-growth-empty"){let z=noGrowthProject(n,input,B);return z.F.length===1&&!z.F[0].length||!!P.inner&&P.inner.kind==="affine-factor-empty"&&verifyUnit(n,z.F,P.inner,B)}
+ if(P.kind==="no-growth-empty"||P.kind==="frontier-empty"){let z=noGrowthProject(n,input,B,P.kind==="frontier-empty");return z.F.length===1&&!z.F[0].length||!!P.inner&&P.inner.kind==="affine-factor-empty"&&verifyUnit(n,z.F,P.inner,B)}
  if(P.kind==="affine-factor-empty"){let q=affineFactorSolve(n,input,B.left);B.pay(q.work);return q.status==="EMPTY"}
  if(P.kind==="factor-projection-empty"){let q=factorProjectionSolve(n,input,B.left);B.pay(q.work);return q.status==="EMPTY"}
  if(P.kind==="projection-empty"){let z=projectCNF(n,input,seq(n).map(i=>i+1),B);return z.F.length===1&&!z.F[0].length}
@@ -926,7 +969,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -955,7 +998,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--no-growth-campaign")console.log(JSON.stringify(module.exports.noGrowthCampaign()));
+  if(process.argv[2]==="--frontier-campaign")console.log(JSON.stringify(module.exports.frontierCampaign()));
+  else if(process.argv[2]==="--no-growth-campaign")console.log(JSON.stringify(module.exports.noGrowthCampaign()));
   else if(process.argv[2]==="--affine-factor-campaign")console.log(JSON.stringify(module.exports.affineFactorCampaign()));
   else if(process.argv[2]==="--factor-projection-campaign")console.log(JSON.stringify(module.exports.factorProjectionCampaign()));
   else if(process.argv[2]==="--projection-campaign")console.log(JSON.stringify(module.exports.projectionCampaign()));
