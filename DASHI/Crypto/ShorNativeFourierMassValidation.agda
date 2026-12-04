@@ -28,3 +28,7 @@ import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact
 -- Unconditional native family proof source and actual enlarged carrier.
 import DASHI.Algebra.Quantum.ShorNativeAllOrderFamilyExact
 import DASHI.Algebra.Quantum.ShorNativeAllOrderCarrierExact
+
+-- Same-carrier finite matrix admission and reciprocal substitution.
+import DASHI.Algebra.Quantum.ShorNativeNormalizedAuthorityExact
+import DASHI.Algebra.Quantum.ShorNativeReciprocalSubstitutionExact
