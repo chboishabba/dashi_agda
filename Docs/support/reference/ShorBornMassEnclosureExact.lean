@@ -84,6 +84,41 @@ theorem normalized_certified (raw : List ℝ) (s : ℝ) (b : RawBounds)
     have hi' : i ≤ raw.length := by simpa using hi
     linarith [hlo i hi', width i hi']
 
+-- The actual native reachable state already has total mass one.
+-- Reverse from the required cut tolerance rather than paying a second
+-- denominator enclosure. This generic unit-mass consumer also applies
+-- to any directly certified list of normalized Born weights.
+def unitCuts (b : RawBounds) : Cuts := ⟨b.lower,b.upper⟩
+
+theorem unitCuts_certified (ws : List ℝ) (b : RawBounds)
+    (eps : ℝ) (he : 0 ≤ eps)
+    (lo : ∀ i ≤ ws.length, (b.lower i : ℝ) ≤ cut ws i)
+    (hi : ∀ i ≤ ws.length, cut ws i ≤ (b.upper i : ℝ))
+    (width : ∀ i ≤ ws.length, (b.upper i : ℝ)-(b.lower i : ℝ) ≤ eps) :
+    Certified ws (unitCuts b) eps := by
+  refine ⟨he,lo,hi,?_,?_⟩
+  · intro i h
+    change cut ws i - eps ≤ (b.lower i : ℝ)
+    linarith [hi i h,width i h]
+  · intro i h
+    change (b.upper i : ℝ) ≤ cut ws i + eps
+    linarith [lo i h,width i h]
+
+-- A local absolute error allocation sufficient for all prefix cuts.
+-- It is intentionally independent of the sign of enclosure centers.
+theorem uniform_prefix_error (n : ℕ) (eps radius : ℝ)
+    (h : 2*(n:ℝ)*radius ≤ eps) (hr : 0 ≤ radius)
+    (i : ℕ) (hi : i ≤ n) :
+    2*(i:ℝ)*radius ≤ eps := by
+  have hh : (i:ℝ) ≤ (n:ℝ) := by exact_mod_cast hi
+  calc
+    2*(i:ℝ)*radius ≤ 2*(n:ℝ)*radius :=
+      mul_le_mul_of_nonneg_right (by linarith) hr
+    _ ≤ eps := h
+
+#print axioms unitCuts_certified
+#print axioms uniform_prefix_error
+
 section Born
 variable {Target : Type*} [Fintype Target]
 
