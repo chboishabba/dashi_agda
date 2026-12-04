@@ -568,3 +568,21 @@ restoredNetDifference : (a b p q k l s t : ℚ) →
   ((a - p - k - s) - (b - q - l - t))
   ≡ (a - b) - (p - q) - (k - l) - (s - t)
 restoredNetDifference a b p q k l s t = R.solve-∀ a b p q k l s t
+
+
+-- Longitudinal elimination: pair with the reopened coordinate. If the
+-- longitudinal current is zero, its work term disappears; the remaining
+-- tensor work is the SAME transverse contraction, not a fitted scalar.
+longitudinalWorkSplit : (ex ey ez jx jy jz : ℚ) →
+  ex * jx + ey * jy + ez * jz ≡ (ex * jx + ey * jy) + ez * jz
+longitudinalWorkSplit ex ey ez jx jy jz = R.solve-∀ ex ey ez jx jy jz
+
+longitudinalZeroWork : (ex ey ez jx jy : ℚ) →
+  ex * jx + ey * jy + ez * 0ℚ ≡ ex * jx + ey * jy
+longitudinalZeroWork ex ey ez jx jy = R.solve-∀ ex ey ez jx jy
+
+-- Physical face metric: both wave effort and flow scaled by same sqrt
+-- area. Its square must be the independently owned SI area.
+faceMetricWork : (r e i : ℚ) →
+  (r * e) * (r * i) ≡ (r * r) * (e * i)
+faceMetricWork r e i = R.solve-∀ r e i

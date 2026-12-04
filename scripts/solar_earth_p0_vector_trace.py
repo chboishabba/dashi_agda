@@ -52,10 +52,10 @@ def magnetic(rows,lmax,omega):
     return Y,(N,S,a,b,W,ds,z,gamma)
 
 
-def radial(table,lmax,f,step):
-    mm=modes(lmax);n=2*len(mm);A=np.zeros((3*n,3*n),complex);gap=np.array([[98.,-300.,-300.,-300.],[150.,-300.,-300.,-300.]])
+def radial(table,lmax,f,step,upper_gap=True):
+    mm=modes(lmax);n=2*len(mm);nb=3 if upper_gap else 2;A=np.zeros((nb*n,nb*n),complex);gap=np.array([[98.,-300.,-300.,-300.],[150.,-300.,-300.,-300.]])
     for j,(l,m) in enumerate(mm+mm):
-        for k,(t,lo,hi) in enumerate(((table,0.,60000.),(table,60000.,98000.),(gap,98000.,150000.))):
+        for k,(t,lo,hi) in enumerate(((table,0.,60000.),(table,60000.,98000.),(gap,98000.,150000.))[:nb]):
             B=(layer(t,'median',f,l,step,low=lo,high=hi,spherical=True) if j<len(mm) else te_layer(t,f,l,step,lo,hi))[0]
             if k==0:A[j,j]+=B[1,1]
             else:
