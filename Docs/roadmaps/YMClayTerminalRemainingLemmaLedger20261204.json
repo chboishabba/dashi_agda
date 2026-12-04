@@ -623,5 +623,10 @@
         "tolerant": 156
       }
     }
+  },
+  "latestThinReadoutObstruction": {
+    "proof": "7b3e50009096e737dcd5563bca042c85b7f8db9e",
+    "paper": "19b8142e27934a0358c92d6c57d0a86934e66de9",
+    "scope": "Original straight thin coarse chains conditional density near Haar exponentially in L/beta; conditional projection of fixed local original polynomial marks and compact smeared joint tests collapses for physical chain lengths on logarithmic coupling with polynomially many chains. Not full original Gram collapse or physical gap. Select existing averaged geometry; interacting physical estimates remain open."
   }
 }
