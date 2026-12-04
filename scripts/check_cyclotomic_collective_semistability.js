@@ -55,10 +55,11 @@ function collective(api,hnf,coordinate) {
       return ranks.every((j,i)=>hnf.verifyHNF(order.slice(0,j).map(k=>w.reduction.U.map(row=>row[k])),w.rows[i]));
     }catch{return false}
   }
-  function build(G,Z,n,limit=10000) {
+  function build(G,Z,n,limit=10000,suppliedReduction=null) {
     if(!hnf.validAction(G,Z,n))return {status:"invalid_action"};
-    const reduction=api.reduce(G,limit);
+    const reduction=suppliedReduction??api.reduce(G,limit);
     if(reduction.status!=="reduced")return {status:reduction.status};
+    if(!api.verify(G,reduction))return {status:"invalid_reduction"};
     const bs=blocks(G,Z,n,reduction);
     if(!bs)return {status:"no_collective_certificate"};
     const {order,ranks}=stages(bs),rows=ranks.map(j=>hnf.rowHNF(order.slice(0,j).map(k=>reduction.U.map(row=>row[k]))));
