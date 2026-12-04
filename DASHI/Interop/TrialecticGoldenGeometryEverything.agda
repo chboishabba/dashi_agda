@@ -8,3 +8,8 @@ import DASHI.Interop.NonaryJProjective13ChartExact
 import DASHI.Moonshine.GoldenRatioQuadraticObserverGapExact
 
 import DASHI.Interop.IndexedZeroPuncturedQuarterTurnConsumerExact
+
+import DASHI.Unified.NativePG13FrustrationPartitionExact
+import DASHI.Interop.IndexedZeroHistoryLanguageExact
+import DASHI.Reasoning.DialecticPaletteStableSectionsExact
+import DASHI.Reasoning.TrialecticReflectionSynthesisTransportExact
