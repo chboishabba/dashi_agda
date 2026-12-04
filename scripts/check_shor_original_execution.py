@@ -7,6 +7,7 @@ from collections import Counter
 from fractions import Fraction as Q
 from math import gcd
 from time import perf_counter
+import tracemalloc
 from check_whole_normalization import Carrier, Refusal, grid
 from check_shor_native_general_cyclotomic import build, scale
 
@@ -172,26 +173,44 @@ def execute(n,base,modulus,transform,table,cap=10**7,bits=6):
     except Refusal as e:
         return ("REFUSED",None,dict(m.count),m.max_bits,perf_counter()-start,(stage,str(e)))
 
+def cold_execute(n,base,modulus,transform):
+    # Both routes acquire the same order-specific canonical family,
+    # independently. Wall and Python allocation peaks include acquisition,
+    # carrier normalization, preparation, oracle, Fourier and observation.
+    # tracemalloc is instrumentation overhead, not hardware memory.
+    tracemalloc.start()
+    start=perf_counter()
+    try:
+        table=build(4*n)
+        acquisition=perf_counter()-start
+        result=execute(n,base,modulus,transform,table)
+        elapsed=perf_counter()-start
+        _,peak=tracemalloc.get_traced_memory()
+        return result,dict(acquisition_seconds=acquisition,
+                           instrumented_total_seconds=elapsed,
+                           peak_python_traced_bytes=peak)
+    finally:
+        tracemalloc.stop()
+
 def main():
-    start=perf_counter(); table=build(32); acquisition=perf_counter()-start
-    print("shared canonical table build through 32 seconds",acquisition,flush=True)
     for n,base,modulus in ((2,2,3),(4,2,5),(8,2,5),(8,2,7)):
-        a=execute(n,base,modulus,direct,table)
-        b=execute(n,base,modulus,radix,table)
+        a,acost=cold_execute(n,base,modulus,direct)
+        b,bcost=cold_execute(n,base,modulus,radix)
         assert a[0]==b[0]=="COMPLETE", (a[-1],b[-1])
         assert a[1]==b[1]
-        for mode,r in (("literal",a),("radix2",b)):
+        for mode,r,cost in (("literal",a,acost),("radix2",b,bcost)):
             print(n,base,modulus,mode,"counts",r[2],"max_observed_coefficient_bits",r[3],
-                  "seconds",r[4],"event accepted/non-event/refused",r[1][3][3],flush=True)
+                  "execution_seconds",r[4],"cold_resources",cost,
+                  "event accepted/non-event/refused",r[1][3][3],"entropy",r[1][4],flush=True)
         # Direct inverse and normalized butterfly inverse on the same
         # actual final table, not a separate synthetic fixture.
-        C=Carrier(n,table); C.positive((8,32,128,512))
+        table=build(4*n); C=Carrier(n,table); C.positive((8,32,128,512))
         assert radix(C,Meter(10**7),a[1][2],-1)==a[1][1]
         assert direct(C,Meter(10**7),a[1][2],-1)==a[1][1]
     # Exercise actual finite tape failure independently from precision.
     assert replay_ticket((None,3),(0,0),Meter(100))==("REFUSED",None,2)
     assert replay_ticket((None,3),(0,1),Meter(100))==("ACCEPTED",3,2)
-    r=execute(4,2,5,radix,table,cap=0)
+    r=execute(4,2,5,radix,build(16),cap=0)
     assert r[0]=="REFUSED" and r[1] is None
     print("PASS original preparation/oracle/QFT/marginal/event law; inverse and budget refusal",flush=True)
 
