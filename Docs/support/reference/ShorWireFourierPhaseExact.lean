@@ -13,6 +13,7 @@ literal flat SWAP replay and cross-kernel import remain separate.
 -/
 namespace DASHI.ShorWireFourierPhaseExact
 open Finset
+noncomputable section
 
 def bitValue (e : ℕ) (b : ℕ → ℕ) : ℕ :=
   ∑ i ∈ range e, b i * 2^i
@@ -248,9 +249,59 @@ theorem wireRun_basis (e : ℕ) (a w : ℂ) (h : WireRoot e w)
         2^(e+1)*(bval (head x)*reverseValue e (tail y)) := by
       simp only [wordValue,reverseValue,pow_succ]
       ring
-    rw [hexp,pow_add,pow_mul,hz,one_pow,mul_one,pow_add,pow_add,pow_succ a]
+    have hperiod : w^(2^(e+1)*(bval (head x)*reverseValue e (tail y))) = 1 := by
+      rw [pow_mul,hz,one_pow]
+    rw [hexp,pow_add _ _ (2^(e+1)*(bval (head x)*reverseValue e (tail y))),
+      hperiod,mul_one,pow_add,pow_add,pow_succ a]
     ring
 
+theorem wireRun_zero (e : ℕ) (a w : ℂ) :
+    wireRun e a w (fun _ => 0) = fun _ => 0 := by
+  have h := wireRun_smul e a w 0 (fun _ => 0)
+  simpa only [zero_mul] using h
+
+theorem wireRun_sum (e : ℕ) (a w : ℂ) (s : Finset (Word e))
+    (v : Word e → State e) :
+    wireRun e a w (fun y => ∑ x ∈ s, v x y) =
+      fun y => ∑ x ∈ s, wireRun e a w (v x) y := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using wireRun_zero e a w
+  | @insert x s hx ih =>
+    simp only [Finset.sum_insert hx]
+    rw [wireRun_add,ih]
+
+theorem basis_expansion (e : ℕ) (v : State e) :
+    (fun y => ∑ x : Word e, v x*basis x y) = v := by
+  classical
+  funext y
+  rw [Finset.sum_eq_single y]
+  · simp [basis]
+  · intro x _ hx
+    simp [basis,Ne.symm hx]
+  · simp
+
+-- All finite states, not just individual basis controls. Output is
+-- indexed by reverseValue because the circuit's final wire reversal
+-- is represented as a readout chart rather than a physical SWAP list.
+theorem wireRun_fourier (e : ℕ) (a w : ℂ) (h : WireRoot e w)
+    (v : State e) (y : Word e) :
+    wireRun e a w v y =
+      ∑ x : Word e, a^e*w^(wordValue e x*reverseValue e y)*v x := by
+  classical
+  calc
+    _ = wireRun e a w (fun z => ∑ x : Word e, v x*basis x z) y := by
+      rw [basis_expansion]
+    _ = ∑ x : Word e, wireRun e a w (fun z => v x*basis x z) y := by
+      exact congrFun (wireRun_sum e a w Finset.univ
+        (fun x z => v x*basis x z)) y
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro x _
+      rw [wireRun_smul,wireRun_basis e a w h]
+      ring
+
+#print axioms wireRun_fourier
 #print axioms cascade_exact
 #print axioms wire_basis_step
 #print axioms wireRun_basis
@@ -258,4 +309,5 @@ theorem wireRun_basis (e : ℕ) (a w : ℂ) (h : WireRoot e w)
 #print axioms highPhase_zero
 #print axioms phase_product
 #print axioms wirePhase_product
+end
 end DASHI.ShorWireFourierPhaseExact
