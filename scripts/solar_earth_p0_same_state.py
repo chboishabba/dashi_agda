@@ -150,6 +150,7 @@ def paired_history(common, arms, incident, dt):
         if bounds.shape!=(4,2) or np.any(bounds[:,0]<0) or np.any(bounds[:,0]>bounds[:,1]) or not np.isfinite(bounds).all():raise ValueError("cost interval")
         sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss","signed_material_work_J"),0.)
         prod=0.;max_energy=0.;max_gauss=0.;rows=[];actuator_charge=0.;outgoing_energy=0.;unrecovered=0.
+        max_inventory_excursion=0.;max_momentum_excursion=0.
         for j,h in enumerate(dt):
             wave=dict(P=Pwave,R=R,receiver_factor=V,incident=a[j],eta=eta)
             z=advance(base,K,L,G,C,x,N,P,U,m,q,form,el,vol,ta,tb,area,B,nu,h,o,
@@ -164,7 +165,11 @@ def paired_history(common, arms, incident, dt):
             t=z["entropy_data"];prod+=t["entropy_production"]
             max_energy=max(max_energy,abs(z["energy_error"]));max_gauss=max(max_gauss,z["gauss_error"])
             x,N,P,U,o=[z[k] for k in ("state","N","P","U","other")];E=t["entropy"]
+            max_inventory_excursion=max(max_inventory_excursion,float(np.linalg.norm(N-N0)))
+            max_momentum_excursion=max(max_momentum_excursion,float(np.linalg.norm(P-P0)))
             rows.append(dict(step=j,energy_error=z["energy_error"],gauss_error=z["gauss_error"],
+                             natural_J=z["natural_J"],useful_J=z["useful_J"],loss_J=z["loss"],
+                             signed_material_work_J=z["signed_material_work_J"],external_heat_J=z["external_heat_J"],
                              entropy_production=t["entropy_production"],external_entropy=t["external_entropy"]))
         finish=initial_store(base,x,N,P,U,E,m,form,vol,eos)
         # Each returned coordinate remains visible; not replace by a single
@@ -186,6 +191,7 @@ def paired_history(common, arms, incident, dt):
                     max_step_energy_error=max_energy,max_gauss_error=max_gauss,
                     entropy_balance=float(E.sum()-E0.sum()-prod-sums["external_entropy"]),
                     entropy_production=prod,restoration_residuals=residuals,
+                    max_inventory_excursion=max_inventory_excursion,max_momentum_excursion=max_momentum_excursion,
                     reverse_heat_at_final_inventory_J=req.tolist(),
                     required_entropy_export_if_restored=prod,
                     numerical_closed_entropy_obstruction_indicator=bool(not np.any(Qheat) and prod>0),
@@ -201,7 +207,10 @@ def paired_history(common, arms, incident, dt):
         result["leakage_identity_error_J"]=float(np.max(np.abs(np.asarray(ledger)-result["net_diagnostic_J"])))
     lo=z["net_diagnostic_J"][0]-b["net_diagnostic_J"][1]
     hi=z["net_diagnostic_J"][1]-b["net_diagnostic_J"][0]
+    contrast={k:float(z[k]-b[k]) for k in ("natural_J","receiver_J","useful_J","loss",
+        "parasitic_J","exported_heat_J","unrecovered_material_work_J","storage_change_J")}
     return dict(baseline=b,candidate=z,absolute_J=z["net_diagnostic_J"],incremental_J=(lo,hi),
+                matched_work_contrast=contrast,
                 incident_reference_energy_J=float(np.sum(dt[:,None]*a*a)),
                 decision="UNKNOWN",physical_admission=False,restoration_certified=False,
                 source_admission=False,outward_enclosure=False)
