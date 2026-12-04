@@ -31,7 +31,7 @@ function kernel(Mix,K,Miter){
   ck(typeof k==='bigint'&&k>=0n&&k<(1n<<BigInt(n))&&(b===0||b===1),'literal update');
   if(K.standardAt(n,C,k,B)===b){stats.reused++;return {status:'MATCH',code:C}}
   stats.globalProbes=(stats.globalProbes??0)+1;
-  let z=(factor?K.solveFactorMerge:K.solveGlobalMerge)(n,s,C,k,b,B);
+  let z=(factor==='affine'?K.solveAffineFactorMerge:factor?K.solveFactorMerge:K.solveGlobalMerge)(n,s,C,k,b,B);
   stats.globalPeak=Math.max(stats.globalPeak??0,z.peak??0);
   if(z.status==='EMPTY')return {status:'EMPTY'};
   if(z.status!=='WITNESS')return {status:'UNKNOWN'};
@@ -94,7 +94,7 @@ function kernel(Mix,K,Miter){
   try{
    ck(Number.isSafeInteger(n)&&n>=1&&n<=256&&Number.isSafeInteger(s)&&s>=0,'bounds');
    for(;k<(1n<<BigInt(n));k++){
-    B.pay(1+n);let b=read(k),z=(mode==='patch-factor'?mergePatchFactor:mode==='global'||mode==='factor'?mergeGlobal:mode==='hybrid'||mode==='factor-hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats,mode==='factor'||mode==='factor-hybrid');
+    B.pay(1+n);let b=read(k),z=(mode==='patch-factor'?mergePatchFactor:mode==='global'||mode==='factor'||mode==='affine-factor'?mergeGlobal:mode==='hybrid'||mode==='factor-hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats,mode==='affine-factor'?'affine':mode==='factor'||mode==='factor-hybrid');
     if(z.status==='EMPTY')return finish({status:'HIGH'});
     if(z.status!=='MATCH')return finish({status:'UNKNOWN'});
     C=z.code;
@@ -253,5 +253,20 @@ function patchCampaign(Mix,K,Miter){
  return {patches,checks,refused,rows,counts,accepted}
 }
 
-module.exports={kernel,campaign,adversarialCampaign,globalCampaign,factorCampaign,patchCampaign,pointPair};
-if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--patch'?patchCampaign(Mix,K,M):process.argv[2]==='--factor'?factorCampaign(Mix,K,M):process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
+
+function affineFactorCampaign(Mix,K,Miter){
+ let P=kernel(Mix,K,Miter),counts={LOW:0,HIGH:0,UNKNOWN:0},work=0,rows=[];
+ for(let n=1;n<=2;n++)for(let s=0;s<=1;s++){
+  let D=new Set();function visit(G){for(let out=0;out<n+G.length;out++)D.add(String(K.standardReplay(n,{gates:G,out})));if(G.length===s)return;for(let a=0;a<n+G.length;a++)for(let b=0;b<n+G.length;b++)for(let op of [8,14,3])if(op!==3||a===b)visit([...G,[op,a,b]])}visit([]);
+  for(let x=0n;x<1n<<BigInt(1<<n);x++){
+   let q=P.run(n,s,i=>Number(x>>i&1n),2000000,'affine-factor');counts[q.status]++;work+=q.work;
+   if(q.status==='LOW')ck(D.has(String(x))&&K.standardReplay(n,q.code)===x,'literal LOW');
+   if(q.status==='HIGH')ck(!D.has(String(x)),'literal HIGH');
+   rows.push({n,s,x:String(x),status:q.status,work:q.work});
+  }
+ }
+ return {counts,work,rows}
+}
+
+module.exports={affineFactorCampaign,kernel,campaign,adversarialCampaign,globalCampaign,factorCampaign,patchCampaign,pointPair};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--affine-factor'?affineFactorCampaign(Mix,K,M):process.argv[2]==='--patch'?patchCampaign(Mix,K,M):process.argv[2]==='--factor'?factorCampaign(Mix,K,M):process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
