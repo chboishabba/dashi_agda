@@ -294,7 +294,12 @@ def charged_real_ball(C,m,a,k):
         m.pay("root_enclosure_rows",C.M)
     m.pay("enclosure_coefficients",len(a))
     m.pay("enclosure_reality_check")
-    return C.real_ball(a,k,order)
+    miss=(k,order) not in C.cache
+    result=C.real_ball(a,k,order)
+    if miss:
+        receipt=C.precision_receipts[k,order]
+        m.pi_split_receipts=getattr(m,'pi_split_receipts',[])+[dict(level=k,**receipt)]
+    return result
 
 def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
     # The actual marginal is computed from the same table used by
@@ -394,7 +399,7 @@ def execute(n,base,modulus,transform,table,cap=10**7,bits=6,tape=None):
             assert (c,recovered is not None)==recovery[sample[1]]
         # Scope: same table and complete finite-ticket law, not recovery
         # of private factors or an end-to-end hardware complexity claim.
-        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), {"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()},"pi_split_integer_bits_bound":getattr(m,"max_pi_split_bits_bound",0)},m.max_bits,perf_counter()-start,None)
+        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), {"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()},"pi_split_integer_bits_bound":getattr(m,"max_pi_split_bits_bound",0),"pi_split_operand_receipts":getattr(m,"pi_split_receipts",[])},m.max_bits,perf_counter()-start,None)
     except Refusal as e:
         return ("REFUSED",None,{"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()}},m.max_bits,perf_counter()-start,(stage,str(e)))
 
