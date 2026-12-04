@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.Reasoning.TrialecticKernel5ReflectionCodecExact where
 
 -- DASHI: exact F3 reflection chart of the original AB complement.
