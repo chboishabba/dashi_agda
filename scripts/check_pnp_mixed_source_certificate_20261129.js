@@ -671,6 +671,62 @@ function projectionCampaign(){
   ck(jointSolve(1,[[1]],0).status==='UNKNOWN');return {cases,autarkyChecks,empty,stages}
  }
 
+
+ // Reuse the Section36/38 majority generator and Section56 local
+ // gadget-discovery principle. Candidate chart = contiguous triples,
+ // last triple is selector. NEVER trust that shape: verify every local
+ // fibre on the actual grouped clauses, including all live selector
+ // orientations. A failed chart is not a decision.
+ function majorityGuardQuotient(n,input,B){
+  B.pay();if(n<6||n%3)return null;
+  let m=n/3-1,s=3*m+1,pins=[[s,s+1],[s,s+2],[s+1,s+2]];
+  let F=source(n,input,B),keys=new Set(F.map(key));
+  if(!pins.every(p=>keys.has(key(norm(p)))))return null;
+  let G=new Map();
+  for(let c of F){
+   B.pay(1+c.length);
+   let ids=[...new Set(c.filter(l=>Math.abs(l)<s).map(l=>Math.floor((Math.abs(l)-1)/3)))].sort((a,b)=>a-b);
+   if(ids.length>3)return null;
+   let k=ids.join(','),g=G.get(k);if(!g){g={ids,clauses:[],seen:new Set()};G.set(k,g)}
+   let h=key(c);if(!g.seen.has(h)){g.seen.add(h);g.clauses.push(c)}
+  }
+  let residual=[],checks=0;
+  for(let {ids,clauses:C} of G.values()){
+   let values=new Map();
+   for(let p=0;p<1<<(3*ids.length);p++){
+    let x=0n,y=0;
+    for(let j=0;j<ids.length;j++){let t=p>>(3*j)&7;x|=BigInt(t)<<BigInt(3*ids[j]);if(t===3||t===5||t===6||t===7)y|=1<<j}
+    for(let z of [3,5,6,7]){
+     B.pay(1+n+ids.length);let v=x|(BigInt(z)<<BigInt(3*m)),ok=true;
+     for(let c of C){B.pay(1+c.length);if(!valid([c],v)){ok=false;break}}
+     if(values.has(y)&&values.get(y)!==ok)return null;
+     values.set(y,ok);checks++
+    }
+   }
+   for(let [y,ok] of values)if(!ok){B.pay(1+ids.length);residual.push(ids.map((i,j)=>y>>j&1?-i-1:i+1))}
+  }
+  return {n:m,F:residual,checks,groups:G.size}
+ }
+ function majorityGuardReopen(n,input,z,y,B){
+  let x=7n<<BigInt(3*z.n);
+  for(let i=0;i<z.n;i++){B.pay(1+n);if(y&bit(i+1))x|=7n<<BigInt(3*i)}
+  B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),'majority chart original witness');return x
+ }
+ function quotientJointSolve(n,input,cap){
+  let B=new Work(cap),A=new Work(Math.floor(cap/3)),z=null;
+  try{z=majorityGuardQuotient(n,input,A)}
+  catch(e){if(!(e instanceof Refusal)&&!(e instanceof RangeError))throw e}
+  finally{B.pay(A.cap-A.left)}
+  if(!z){let q=jointSolve(n,input,B.left);B.pay(q.work);return {...q,work:cap-B.left,chart:false}}
+  try{
+   let q=jointSolve(z.n,z.F,Math.floor(B.left/2));B.pay(q.work);
+   let stats={chart:true,original:n,reduced:z.n,groups:z.groups,checks:z.checks,reducedClauses:z.F.length};
+   if(q.status==='WITNESS'){let x=majorityGuardReopen(n,input,z,BigInt(q.witness),B);return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
+   if(q.status==='EMPTY'&&verifyUnit(z.n,z.F,q.receipt,B))return {status:'EMPTY',receipt:{kind:'majority-joint-empty',inner:q.receipt},work:cap-B.left,stats};
+   return {status:'UNKNOWN',work:cap-B.left,stats}
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,chart:true};throw e}
+ }
+
 function globalAcquire(n,input,cap,frontierFirst=false){
   let B=new Work(cap),attempts=[],modes=frontierFirst?['implication-factor','frontier','affine-factor','projection-hybrid','geometry','learned']:['affine-factor','projection-hybrid','geometry','learned'];
   for(let j=0;j<modes.length;j++){
@@ -688,6 +744,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='quotient-joint')return quotientJointSolve(n,input,cap);
  if(mode==='joint-acquire')return jointSolve(n,input,cap);
  if(mode==='frontier-acquire')return globalAcquire(n,input,cap,true);
  if(mode==='global-acquire')return globalAcquire(n,input,cap);
@@ -755,6 +812,7 @@ function unitChart(n,input,cap,sparse=false){
 }
 function verifyUnit(n,input,P,B){
  if(!P)return false;
+ if(P.kind==="majority-joint-empty"){let z=majorityGuardQuotient(n,input,B);return !!z&&!!P.inner&&P.inner.kind!=="majority-joint-empty"&&verifyUnit(z.n,z.F,P.inner,B)}
  if(P.kind==="joint-empty"){let z=jointNormalize(n,input,B);return z.terminal==="EMPTY"||z.terminal==="RESIDUAL"&&!!P.inner&&P.inner.kind!=="joint-empty"&&verifyUnit(n,z.F,P.inner,B)}
  if(P.kind==="no-growth-empty"||P.kind==="frontier-empty"){let z=noGrowthProject(n,input,B,P.kind==="frontier-empty");return z.F.length===1&&!z.F[0].length||!!P.inner&&P.inner.kind==="affine-factor-empty"&&verifyUnit(n,z.F,P.inner,B)}
  if(P.kind==="affine-factor-empty"||P.kind==="implication-factor-empty"){let q=affineFactorSolve(n,input,B.left,P.kind==="implication-factor-empty");B.pay(q.work);return q.status==="EMPTY"}
@@ -1127,7 +1185,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
