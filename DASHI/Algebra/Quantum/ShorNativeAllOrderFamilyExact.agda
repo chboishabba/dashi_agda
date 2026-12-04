@@ -9,12 +9,14 @@ import Data.Rational.Properties as RP
 open import Data.Rational.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
 open import Relation.Nullary using (yes; no)
-open import Data.List.Base using (replicate; _++_)
+open import Data.List.Base using (length; replicate; _++_)
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
 open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisorIndexExact using (soundDivides; completeDivides)
-open import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact using (constantEval)
-open import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact using (monicCancel; factorList; factorListEval)
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact using (constantEval; evalExtensional)
+open import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact using (monicCancel; factorList; factorListEval; familyTable; familyMonic;
+    selectedDegree; selectedMonicDegree; monicMulDegree)
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialDegreeExact using (trimNonzero)
 open import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact
 open import DASHI.Algebra.Quantum.ShorNativeProperProductExact
 open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact
@@ -208,3 +210,87 @@ module Normalization = FoldedNormalization nativeTails nativeLaw
 nativeFoldedTotal : ∀ n → Σ Poly (λ r →
   normalizationNumeratorFolded (suc n) ≡ just (r , 2 * suc n))
 nativeFoldedTotal = Normalization.foldedTotal
+
+
+-- A degree recurrence on the literal native family, not a degree
+-- assumption attached to the quotient carrier.
+nativeDegree : Nat → Nat
+nativeDegree k = length (nativeTails k)
+
+degreePrefix : (Nat → Nat) → Nat → Nat → Nat
+degreePrefix f N zero = zero
+degreePrefix f N (suc k) with divides (suc k) N
+... | false = degreePrefix f N k
+... | true = f k + degreePrefix f N k
+
+selectedDegreeExact : ∀ N k →
+  selectedDegree N (familyTable nativeTails k) ≡ degreePrefix nativeDegree N k
+selectedDegreeExact N zero = refl
+selectedDegreeExact N (suc k) with divides (suc k) N
+... | false = selectedDegreeExact N k
+... | true = cong (nativeDegree k +_) (selectedDegreeExact N k)
+
+nativeDegreeLaw : ∀ k → degreePrefix nativeDegree (suc k) k + nativeDegree k ≡ suc k
+nativeDegreeLaw k with selectedMonicDegree (suc k) (familyTable nativeTails k)
+  (familyMonic nativeTails k)
+... | ps , eq , len with monicMulDegree ps (nativeTails k)
+...   | rs , product , degree =
+  trans (sym (cong (_+ nativeDegree k) (trans len (selectedDegreeExact (suc k) k))))
+    (trans (sym degree) (trans (cong length tailsEq)
+      (trans (padLength k (negR 1ℚ ∷ [])) (+-comm k 1))))
+  where
+    productEval : ∀ x → eval x (1ℚ ∷ rs) ≡ eval x (xnMinusOne (suc k))
+    productEval x = trans (cong (eval x) (sym product))
+      (trans (evalMul x (1ℚ ∷ ps) (1ℚ ∷ nativeTails k))
+        (trans (cong (_⊗ eval x (1ℚ ∷ nativeTails k))
+          (trans (cong (eval x) (sym eq))
+            (trans (factorListEval (suc k) (familyTable nativeTails k) x)
+              (factorSelected nativeTails (suc k) k x))))
+          (trans (sym (nativeLaw k x)) (sym (xnEval k x)))))
+
+    literal : 1ℚ ∷ rs ≡ xnMinusOne (suc k)
+    literal = trans (sym (trimNonzero 1ℚ rs RP.1≢0))
+      (trans (evalExtensional (1ℚ ∷ rs) (xnMinusOne (suc k)) productEval)
+        (trimNonzero 1ℚ _ RP.1≢0))
+
+    tailsEq : rs ≡ replicate k 0ℚ ++ (negR 1ℚ ∷ [])
+    tailsEq = tailEq literal
+      where
+        tailEq : ∀ {as bs : Poly} → 1ℚ ∷ as ≡ 1ℚ ∷ bs → as ≡ bs
+        tailEq refl = refl
+
+-- Any arithmetic sequence satisfying the divisor-count recurrence
+-- must be exactly the degree sequence. This proof is native and
+-- requires no positivity or cyclotomic degree theorem as a premise.
+DegreeLaw : (Nat → Nat) → Set
+DegreeLaw f = ∀ k → degreePrefix f (suc k) k + f k ≡ suc k
+
+module DegreeUniqueness (f : Nat → Nat) (law : DegreeLaw f) where
+  Agree : Nat → Set
+  Agree zero = ⊤
+  Agree (suc k) = (nativeDegree k ≡ f k) × Agree k
+
+  prefixAgree : ∀ N k → Agree k →
+    degreePrefix nativeDegree N k ≡ degreePrefix f N k
+  prefixAgree N zero h = refl
+  prefixAgree N (suc k) (eq , h) with divides (suc k) N
+  ... | false = prefixAgree N k h
+  ... | true = cong₂ _+_ eq (prefixAgree N k h)
+
+  agree : ∀ k → Agree k
+  agree zero = tt
+  agree (suc k) = head , agree k
+    where
+      head : nativeDegree k ≡ f k
+      head = +-cancelˡ-≡ (degreePrefix f (suc k) k)
+        (trans (cong (_+ nativeDegree k) (sym (prefixAgree (suc k) k (agree k))))
+          (trans (nativeDegreeLaw k) (sym (law k))))
+
+  exact : ∀ k → nativeDegree k ≡ f k
+  exact k = fst (agree (suc k))
+
+  positive : (∀ k → 0 < f k) → ∀ k → 0 < nativeDegree k
+  positive pos k = subst (0 <_) (sym (exact k)) (pos k)
+
+-- Remaining arithmetic payment: the positive divisor-count sequence
+-- (Euler totient, including order one) inhabits DegreeLaw in Agda.
