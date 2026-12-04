@@ -24,3 +24,8 @@ import DASHI.Physics.YangMills.KKWilsonCharacterFibreActionExact
 import DASHI.Programmes.DashifinePolynomialReflectionTransportExact
 import DASHI.Physics.QuantumSensors.NVOpticalActionMomentTransportExact
 import DASHI.Topology.TetrationalContextFutureLanguageExact
+
+import DASHI.Music.MusicalFifthAtomicChargeTransportExact
+import DASHI.Visual.CMYKADeviceResidualTransportExact
+import DASHI.Geology.HaliteReactionExtentConsumerExact
+import DASHI.Biology.Levin.PatternMemoryInterventionConsumerExact
