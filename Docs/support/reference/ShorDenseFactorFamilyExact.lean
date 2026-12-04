@@ -205,5 +205,66 @@ theorem replayBuild_exact (n : ℕ) :
 #print axioms replayBuild_exact
 
 
+
+-- Uniform representation uniqueness: a literal native-style family
+-- of monic rational lists with the original all-x recurrence cannot
+-- denote a different cyclotomic modulus. This is a theorem on the
+-- mathematical interpretation, not a cross-kernel proof import.
+def suppliedPrior (f : ℕ → List ℚ) (n k : ℕ) : ℚ[X] :=
+  ((selected n k).map (fun d => encode (1 :: f (d-1)))).prod
+
+def SuppliedLaw (f : ℕ → List ℚ) : Prop :=
+  ∀ n (x : ℚ), x^(n+1)-1 =
+    (suppliedPrior f (n+1) n).eval x * evaluate x (1 :: f n)
+
+theorem suppliedPrior_congr (f : ℕ → List ℚ) (n k : ℕ)
+    (h : ∀ d < k, encode (1 :: f d) = cyclotomic (d+1) ℚ) :
+    suppliedPrior f n k = priorProduct n k := by
+  unfold suppliedPrior priorProduct
+  congr 1
+  apply List.map_congr_left
+  intro d hd
+  obtain ⟨hp,hk,_⟩ := (selected_mem n k d).1 hd
+  have hl : d-1 < k := by omega
+  have he : d-1+1 = d := by omega
+  simpa only [he] using h (d-1) hl
+
+theorem priorProduct_ne_zero (n k : ℕ) : priorProduct n k ≠ 0 := by
+  unfold priorProduct
+  generalize selected n k = ds
+  induction ds with
+  | nil => simp
+  | cons d ds ih =>
+    simp only [List.map_cons,List.prod_cons]
+    exact mul_ne_zero (cyclotomic.monic d ℚ).ne_zero ih
+
+theorem suppliedFamily_encoding (f : ℕ → List ℚ)
+    (h : SuppliedLaw f) (n : ℕ) :
+    encode (1 :: f n) = cyclotomic (n+1) ℚ := by
+  induction n using Nat.strong_induction_on with
+  | h n ih =>
+    have hp := suppliedPrior_congr f (n+1) n ih
+    have hf : (X^(n+1)-1 : ℚ[X]) =
+        suppliedPrior f (n+1) n * encode (1 :: f n) := by
+      apply Polynomial.funext
+      intro x
+      simpa only [eval_sub,eval_pow,eval_X,eval_one,eval_mul,encode_eval] using h n x
+    rw [hp] at hf
+    have hg := family_identity n
+    rw [tails_encoding] at hg
+    exact mul_left_cancel₀ (priorProduct_ne_zero (n+1) n) (hf.symm.trans hg)
+
+theorem suppliedFamily_literal (f : ℕ → List ℚ)
+    (h : SuppliedLaw f) (n : ℕ) : f n = tails n := by
+  have he : encode (1 :: f n) = encode (1 :: tails n) :=
+    (suppliedFamily_encoding f h n).trans (tails_encoding n).symm
+  have hl := trimmed_encode_injective (1 :: f n) (1 :: tails n)
+    (by simp [Trimmed]) (by simp [Trimmed]) he
+  exact (List.cons.inj hl).2
+
+#print axioms suppliedFamily_encoding
+#print axioms suppliedFamily_literal
+
+
 end
 end DASHI.ShorDenseFactorFamilyExact
