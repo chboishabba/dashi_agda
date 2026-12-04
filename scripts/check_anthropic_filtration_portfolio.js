@@ -45,7 +45,7 @@ function portfolio(api,hnf,coordinate,collective) {
     if(!verify(G,Z,n,w))throw Error("portfolio verification failed");
     return w;
   }
-  function campaign(chart){
+  function campaign(chart,factories){
     const id=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>BigInt(i===j)));
     const tr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
     const mm=(A,B)=>A.map(r=>tr(B).map(c=>r.reduce((s,x,i)=>s+x*c[i],0n)));
@@ -57,7 +57,8 @@ function portfolio(api,hnf,coordinate,collective) {
     const ck=x=>{if(!x)throw Error("assertion "+checks);checks++};
     // Count actual reducer invocations, not inferred inner arithmetic costs.
     const tracked={...api,reduce:(...args)=>{reductions++;return api.reduce(...args)}};
-    const p=portfolio(tracked,hnf,coordinate,collective);
+    const th=factories.hnf(tracked),tc=factories.coordinate(tracked,th),tl=factories.collective(tracked,th,tc);
+    const p=portfolio(tracked,th,tc,tl);
     function fixture(G0,Z0,n,expected,tag,hidden=true){
       const r=G0.length,B=id(r),V=id(r);
       if(hidden&&r>1)for(let t=0;t<5;t++){
@@ -90,14 +91,14 @@ function portfolio(api,hnf,coordinate,collective) {
       const I=id(n),scale=(A,w)=>A.map(row=>row.map(x=>x*w)),weights=t%2?[2n,2n,5n]:[1n,3n,5n],r=3*n;
       const expected=[[],...weights.flatMap((w,i)=>i===2||weights[i+1]!==w?[seq((i+1)*n)]:[])];
       fixture(diag(weights.map(w=>scale(I,w))),diag(weights.map(()=>shift(n))),n,expected,"orthogonal");
-      const G=diag(weights.map(w=>scale(I,4n*w))),Z=diag(weights.map(()=>shift(n))),F=id(r);
+      const Z=diag(weights.map(()=>shift(n))),F=id(r);
       for(let i=0;i<n;i++){F[i][n+i]=0n;F[i][2*n+i]=1n}
       // Nonintegral shear: multiply all diagonal source coordinates by two.
       for(let i=0;i<r;i++)F[i][i]=2n;
       fixture(mm(mm(tr(F),diag(weights.map(w=>scale(I,w)))),F),Z,n,expected,"projected");
     }
     for(const [kind,r] of [["A",2],["A",5],["D",4],["E",8]])for(let t=0;t<3;t++){
-      fixture(chart.canonical(kind,r).map(row=>row.map(BigInt)),shift(1).length===1?id(r).map(row=>row.map(x=>-x)):null,1,[[],seq(r)],kind+r);
+      fixture(chart.canonical(kind,r).map(row=>row.map(BigInt)),id(r).map(row=>row.map(x=>-x)),1,[[],seq(r)],kind+r);
     }
     for(let t=0;t<4;t++)fixture([[4n,2n,0n],[2n,4n,0n],[0n,0n,5n]],id(3).map(row=>row.map(x=>-x)),1,[[],[0,1],[0,1,2]],"mixed");
     fixture([[5n,2n],[2n,5n]],diag([shift(1),shift(1)]),1,null,"refusal",false);
@@ -112,6 +113,7 @@ if(require.main===module){
   const hnf=require("./check_hyperfabric_module_filtration.js")(api);
   const coordinate=require("./check_cyclotomic_coordinate_flags.js")(api,hnf);
   const collective=require("./check_cyclotomic_collective_semistability.js")(api,hnf,coordinate);
-  console.log(JSON.stringify(portfolio(api,hnf,coordinate,collective).campaign(require("./check_hyperfabric_structured_gram_charts.js")())));
+  const factories={hnf:require("./check_hyperfabric_module_filtration.js"),coordinate:require("./check_cyclotomic_coordinate_flags.js"),collective:require("./check_cyclotomic_collective_semistability.js")};
+  console.log(JSON.stringify(portfolio(api,hnf,coordinate,collective).campaign(require("./check_hyperfabric_structured_gram_charts.js")(),factories)));
 }
 module.exports=portfolio;
