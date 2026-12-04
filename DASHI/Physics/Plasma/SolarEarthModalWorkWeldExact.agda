@@ -396,3 +396,27 @@ materialRemapLedger : (n l h k u c r a z : ℚ) →
   (n - l - h - k) + (h - u - c) + (r - a - z)
   ≡ n + r - l - ((k + a) + (u + z) + c)
 materialRemapLedger n l h k u c r a z = R.solve-∀ n l h k u c r a z
+
+
+-- Finite path composition in the scalar-potential chart. The continuous
+-- line-integral / gradient identity supplies each edge difference.
+pathPotentialWork : ℚ → List ℚ → ℚ → ℚ
+pathPotentialWork a [] b = b - a
+pathPotentialWork a (v ∷ vs) b = (v - a) + pathPotentialWork v vs b
+
+pathPotentialRegroup : (a v b : ℚ) →
+  (v - a) + (b - v) ≡ b - a
+pathPotentialRegroup a v b = R.solve-∀ a v b
+
+pathPotentialTelescopes : (a : ℚ) (vs : List ℚ) (b : ℚ) →
+  pathPotentialWork a vs b ≡ b - a
+pathPotentialTelescopes a [] b = R.solve-∀ a b
+pathPotentialTelescopes a (v ∷ vs) b =
+  trans (cong (λ t → (v - a) + t) (pathPotentialTelescopes v vs b))
+    (pathPotentialRegroup a v b)
+
+-- Weak Gauss convention: grad psi is the electric test field;
+-- integration by parts deposits minus psi times material charge.
+pathChargeSign : (a b q : ℚ) →
+  (0ℚ - (b - a) * q) ≡ (0ℚ - b) * q - (0ℚ - a) * q
+pathChargeSign a b q = R.solve-∀ a b q
