@@ -1258,6 +1258,169 @@ module AtDimension (n : Nat) where
             (d :*N (conN 4 :*N h)) :*N c) refl d h c)))
           (dyadicPhaseLocal e (4 * h) t lowerOrder)
 
+    -- Exact product-index reindexing and primitive cyclic cancellation
+    -- for the odd conductor reduction. These reuse the original
+    -- finite-sum algebra rather than a second character evaluator.
+    prefixBlocks : ∀ a b f → prefix (a * b) f ≡
+      prefix a (λ j → prefix b (λ r → f (j * b + r)))
+    prefixBlocks zero b f = refl
+    prefixBlocks (suc a) b f =
+      trans (cong (λ m → prefix m f) (+-comm b (a * b)))
+        (trans (prefixPlus (a * b) b f)
+          (trans (cong (_+R prefix b (λ r → f (a * b + r)))
+            (prefixBlocks a b f))
+            (sym (D.Characters.end a (λ j → prefix b (λ r → f (j * b + r)))))))
+
+    prefixSwap : ∀ a b f → prefix a (λ j → prefix b (f j)) ≡
+      prefix b (λ r → prefix a (λ j → f j r))
+    prefixSwap a b f =
+      B.sumAllSwap (M.ops D.authority) D.laws (allFin a) (allFin b)
+        (λ j r → f (Fin.toℕ j) (Fin.toℕ r))
+
+    rootCycleZero : ∀ p a k → p * a ≡ k * M₀ →
+      ¬ (DM._%_ a M₀ {{nonZero}} ≡ zero) →
+      prefix p (λ j → P.rootPowerR (j * a)) ≡ z
+    rootCycleZero p a k closed apart with DM._%_ a M₀ {{nonZero}} in remEq
+    ... | zero = ⊥-elim (apart remEq)
+    ... | suc r with D.O.differenceInverse r
+      (predLe (subst (_< M₀) remEq (DM.m%n<n a M₀)))
+    ...   | w , inv =
+      trans (prefixCong p _ _ (λ j → sym (D.powerStride a j)))
+        (D.Characters.cycleZero p (P.rootPowerR a) w
+          (trans (D.powerStride a p)
+            (trans (cong P.rootPowerR closed) (D.rootMultiple k)))
+          (trans (cong (w *R_) (trans (rootModulo a) (cong P.rootPowerR remEq)))
+            (D.ext inv)))
+
+    -- For any positive odd p and coefficient coprime to p, the
+    -- classical prime-power reduction works even when p is composite:
+    -- G(p²d,h,c)=p G(d,p²h,c). No primality or sign oracle is used.
+    oddSquareReduction : ∀ t d′ h′ c →
+      M₀ ≡ (suc (2 * t) * (suc (2 * t) * suc d′)) * suc h′ →
+      Cp.Coprime (suc (2 * t)) c →
+      localGauss (suc (2 * t) * (suc (2 * t) * suc d′)) (suc h′) c ≡
+      scalar (natQ (suc (2 * t))) *R
+        localGauss (suc d′) ((suc (2 * t) * suc (2 * t)) * suc h′) c
+    oddSquareReduction t d′ h′ c order cp =
+      trans (prefixBlocks p step term)
+        (trans (prefixSwap p step (λ j r → term (j * step + r)))
+          (trans (prefixCong step _ _ innerFactor)
+            (trans (cong (λ m → prefix m inner) (*-comm p d))
+              (trans (prefixBlocks d p inner)
+                (trans (prefixCong d _ _ blockCollapse)
+                  (sym (scalePrefix d (scalar (natQ p)) lowerTerm)))))))
+      where
+        p = suc (2 * t)
+        d = suc d′
+        h = suc h′
+        step = p * d
+        term : Nat → C.Reduced
+        term r = P.rootPowerR (h * c * (r * r))
+        lowerTerm : Nat → C.Reduced
+        lowerTerm r = P.rootPowerR (((p * p) * h) * c * (r * r))
+        stride : Nat → Nat
+        stride r = (2 * c * r) * (step * h)
+
+        termFactor : ∀ j r → term (j * step + r) ≡
+          term r *R P.rootPowerR (j * stride r)
+        termFactor j r = trans (cong P.rootPowerR exponent)
+          (trans (rootPeriod (h * c * (r * r) + j * stride r) (c * j * j * d))
+            (rootProduct (h * c * (r * r)) (j * stride r)))
+          where
+            exponent : h * c * ((j * step + r) * (j * step + r)) ≡
+              h * c * (r * r) + j * stride r + (c * j * j * d) * M₀
+            exponent = trans
+              (natSolve 6 (λ p d h c j r →
+                h :*N c :*N ((j :*N (p :*N d) :+N r) :*N (j :*N (p :*N d) :+N r)) :=N
+                h :*N c :*N (r :*N r) :+N
+                j :*N ((conN 2 :*N c :*N r) :*N ((p :*N d) :*N h)) :+N
+                (c :*N j :*N j :*N d) :*N ((p :*N (p :*N d)) :*N h))
+                refl p d h c j r)
+              (cong (λ m → h * c * (r * r) + j * stride r + (c * j * j * d) * m)
+                (sym order))
+
+        inner : Nat → C.Reduced
+        inner r = term r *R prefix p (λ j → P.rootPowerR (j * stride r))
+
+        innerFactor : ∀ r → prefix p (λ j → term (j * step + r)) ≡ inner r
+        innerFactor r =
+          trans (prefixCong p _ _ (λ j → termFactor j r))
+            (sym (scalePrefix p (term r) (λ j → P.rootPowerR (j * stride r))))
+
+        orderFactor : M₀ ≡ p * (step * h)
+        orderFactor = trans order (*-assoc p step h)
+
+        cycleCloses : ∀ r → p * stride r ≡ (2 * c * r) * M₀
+        cycleCloses r = trans
+          (natSolve 3 (λ p a b → p :*N (a :*N b) :=N a :*N (p :*N b))
+            refl p (2 * c * r) (step * h))
+          (cong (2 * c * r *_) (sym orderFactor))
+
+        cpTwoC : Cp.Coprime p (2 * c)
+        cpTwoC = Cp.sym (coprimeDouble c p
+          (Cp.sym (oddCoprimeTwo t)) (Cp.sym cp))
+
+        strideDividesBack : ∀ r → Div._∣_ M₀ (stride r) → Div._∣_ p r
+        strideDividesBack r div = Cp.coprime-divisor cpTwoC
+          (Div.*-cancelʳ-∣ (step * h)
+            (subst (λ m → Div._∣_ m (stride r)) orderFactor div))
+
+        innerZero : ∀ r → ¬ (Div._∣_ p r) → inner r ≡ z
+        innerZero r notDivides =
+          trans (cong (term r *R_)
+            (rootCycleZero p (stride r) (2 * c * r) (cycleCloses r)
+              (λ eq → notDivides (strideDividesBack r
+                (Div.m%n≡0⇒n∣m (stride r) M₀ eq)))))
+            (D.zeroRight _)
+
+        innerMultiple : ∀ k → inner (k * p) ≡ scalar (natQ p) *R lowerTerm k
+        innerMultiple k =
+          trans (cong₂ _*R_ termExact (trans
+            (prefixCong p _ _ rootOne) (sumOnes p)))
+            (D.mulComm (lowerTerm k) (scalar (natQ p)))
+          where
+            termExact : term (k * p) ≡ lowerTerm k
+            termExact = cong P.rootPowerR
+              (natSolve 4 (λ k p h c →
+                h :*N c :*N ((k :*N p) :*N (k :*N p)) :=N
+                ((p :*N p) :*N h) :*N c :*N (k :*N k)) refl k p h c)
+
+            strideExact : stride (k * p) ≡ (2 * c * k) * M₀
+            strideExact = trans
+              (natSolve 4 (λ c k p b →
+                (conN 2 :*N c :*N (k :*N p)) :*N b :=N
+                (conN 2 :*N c :*N k) :*N (p :*N b)) refl c k p (step * h))
+              (cong (2 * c * k *_) (sym orderFactor))
+
+            rootOne : ∀ j → P.rootPowerR (j * stride (k * p)) ≡ one
+            rootOne j = trans (cong P.rootPowerR
+              (trans (cong (j *_) strideExact) (sym (*-assoc j (2 * c * k) M₀))))
+              (D.rootMultiple (j * (2 * c * k)))
+
+        blockApart : ∀ k b → suc b < p → ¬ (Div._∣_ p (k * p + suc b))
+        blockApart k b bound div =
+          impossible (trans (sym (DM.m<n⇒m%n≡m bound))
+            (trans (sym (DM.[m+kn]%n≡m%n (suc b) k p))
+              (trans (cong (λ x → DM._%_ x p {{nonZero}}) (+-comm (suc b) (k * p)))
+                (Div.n∣m⇒m%n≡0 (k * p + suc b) p div))))
+          where
+            impossible : suc b ≡ zero → ⊥
+            impossible ()
+
+        blockCollapse : ∀ k → prefix p (λ b → inner (k * p + b)) ≡
+          scalar (natQ p) *R lowerTerm k
+        blockCollapse k =
+          trans (D.Characters.front (2 * t) (λ b → inner (k * p + b)))
+            (trans (cong₂ _+R_
+              (trans (cong inner (+-identityʳ (k * p))) (innerMultiple k)) tail)
+              (D.addRight _))
+          where
+            tail : prefix (2 * t) (λ b → inner (k * p + suc b)) ≡ z
+            tail = trans (K.sumCong (allFin (2 * t)) _ _
+              (λ b → innerZero (k * p + suc (Fin.toℕ b))
+                (blockApart k (Fin.toℕ b) (s≤s (FinP.toℕ<n b)))))
+              (B.sumAllZero (M.ops D.authority) D.laws (allFin (2 * t)))
+
     fullH : C.Reduced
     fullH = prefix M₀ square
 
