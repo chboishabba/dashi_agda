@@ -200,6 +200,45 @@ theorem clippedUnit_certified (bs : List Ball) (ws : List ℝ)
     (fun i _ => (bounds i).1) (fun i _ => (bounds i).2.1)
     (fun i _ => (bounds i).2.2)
 
+open DASHI.ShorGridLawCouplingExact
+open scoped ENNReal
+
+-- Quantitative observer law for the actual constructed cumulative
+-- cuts. The original event predicate is arbitrary. This bounds
+-- observer loss, not the intrinsic success probability of the task.
+theorem clippedUnit_event_budget (bs : List Ball) (ws : List ℝ)
+    (h : List.Forall₂ Contains bs ws)
+    (hw : ∀ w ∈ ws, 0 ≤ w) (hn : ws.sum=1)
+    (eps delta : ℝ) (he : 0 ≤ eps) (pay : 2*(totalRadius bs:ℝ) ≤ eps)
+    (d : ℕ) [NeZero d]
+    (precision : 4*((ws.length:ℝ)+1)*eps ≤ delta)
+    (grid : 4*((ws.length:ℝ)+1)/(d:ℝ) ≤ delta)
+    (pred : ℕ → Bool) :
+    let c := unitCuts (clippedUnitBounds bs)
+    gridLaw ws.length c d none ≤ ENNReal.ofReal delta ∧
+    uniformUnit (gridPredicateEvent ws.length c d pred) ≤
+      uniformUnit (originalPredicateEvent ws pred) ∧
+    uniformUnit (originalPredicateEvent ws pred) ≤
+      uniformUnit (gridPredicateEvent ws.length c d pred)+ENNReal.ofReal delta := by
+  dsimp
+  let c := unitCuts (clippedUnitBounds bs)
+  have hc := clippedUnit_certified bs ws h hw hn eps he pay
+  have hd : (0:ℝ) < d := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne d)
+  have hb : 2*((ws.length:ℝ)+1)*(eps+1/(d:ℝ)) ≤ delta := by
+    have eq : 2*((ws.length:ℝ)+1)*(eps+1/(d:ℝ)) =
+      (4*((ws.length:ℝ)+1)*eps+4*((ws.length:ℝ)+1)/(d:ℝ))/2 := by ring
+    rw [eq]
+    linarith
+  have hr : gridLaw ws.length c d none ≤ ENNReal.ofReal delta := by
+    apply (refusal_law_bound ws hw hn c eps hc d).trans
+    apply ENNReal.ofReal_le_ofReal
+    push_cast
+    exact hb
+  have hev := predicate_mass_bracket ws hw hn c eps hc d pred
+  exact ⟨hr,hev.1,hev.2.trans (add_le_add_left hr _)⟩
+
+#print axioms clippedUnit_event_budget
+
 #print axioms prefixBall_sound
 #print axioms prefixBall_radius_le
 #print axioms clippedUnit_certified
