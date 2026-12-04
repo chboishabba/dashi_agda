@@ -152,6 +152,108 @@ def save(p,data):
     tmp=p.with_suffix(p.suffix+".tmp")
     tmp.write_text(json.dumps(data,indent=2,allow_nan=False)+"\n");tmp.replace(p)
 
+
+def common_history_projection(models, frequencies, max_rank):
+    """Common Galerkin energy chart from the EXISTING assembled reference.
+
+    Profile alternatives differ only in D. Retain original S,J,P,B and
+    one basis for every state and source history. A convex D interpolation
+    is a mathematical reference family, NOT physical control reachability.
+    Frequency snapshots propose a reduced basis; no dynamic error bound.
+    """
+    if len(models)!=3 or not frequencies or type(max_rank)!=int or max_rank<1:
+        raise ValueError("three profile references and rank")
+    keys=("median","day","night")
+    S,D,J,P,B=models[keys[0]]
+    def same(A,B):
+        if A.shape!=B.shape:return False
+        X=(A-B).tocoo()
+        return not X.nnz or np.max(np.abs(X.data))==0
+    snapshots=[]
+    for key in keys:
+        s,d,j,p,b=models[key]
+        if not all(same(a,z) for a,z in ((S,s),(J,j),(P,p),(B,b))):
+            raise ValueError("profile changes other than dissipation")
+        for f in frequencies:
+            x=transfer(s,d,j,p,b,f)["X"]
+            snapshots.extend((x.real,x.imag))
+    Z=np.column_stack(snapshots)
+    gram=herm(Z.T@(S@Z))
+    eig,V=np.linalg.eigh(gram)
+    if eig[-1]<=0:raise ValueError("empty snapshot energy")
+    ix=np.flatnonzero(eig>eig[-1]*1e-12)[-max_rank:]
+    Q=Z@V[:,ix]/np.sqrt(eig[ix])
+    M=herm(Q.T@(S@Q));Jr=Q.T@(J@Q);Jr=(Jr-Jr.T)/2
+    Kr=Q.T@P;Br=Q.T@B;R=herm(Br@Br.T)
+    Dall=[herm(Q.T@(models[k][1]@Q)) for k in keys]
+    from solar_earth_p0_material_path import check
+    # Fail closed on unresolved numerical energy metric: never add
+    # artificial damping or receiver power to pass a factorization.
+    for Dk in Dall:check(M,Dk,Jr,R,Kr)
+    def admissible(q):
+        q=np.asarray(q,float)
+        return q.shape==(2,) and np.isfinite(q).all() and np.min(q)>=0 and np.sum(q)<=1
+    def model(q):
+        if not admissible(q):raise ValueError("reference simplex")
+        return M,(1-q.sum())*Dall[0]+q[0]*Dall[1]+q[1]*Dall[2],Jr,R,Kr
+    # Frequency accuracy of the same reduction: compare full and
+    # projected receiver/admission operators, not just retained energy.
+    audit=[]
+    from solar_earth_p0_source_backreaction import solve
+    for k,q in zip(keys,(np.zeros(2),np.array([1.,0.]),np.array([0.,1.]))):
+        for f in frequencies:
+            full=transfer(*models[k],f)
+            zz=solve(*model(q),np.eye(P.shape[1]),2*np.pi*f)
+            audit.append(dict(profile=k,f_Hz=f,
+                receiver_operator_error=norm(zz["transfer"]-full["receiver"]),
+                admission_operator_error=norm(np.eye(P.shape[1])-zz["scattering"].conj().T@zz["scattering"]-full["admitted"])))
+    return model,admissible,dict(rank=len(ix),full_states=S.shape[0],
+        energy_orthogonality_error=norm(M-np.eye(len(ix))),spectral_audit=audit,
+        dynamic_error_certified=False,physical_admission=False)
+
+
+def reference_history_search(models,case):
+    """Actual global REFERENCE matrix history search, no physical actuator.
+
+    One unit incident WORK per scenario, fixed artificial source columns,
+    no inference of planetary input power or controller expenditure.
+    Solve zero-cost relaxation first, report break-even reference
+    drag scale for returned path. No physical trajectory inferred.
+    """
+    from solar_earth_p0_path_frontier import joint_periodic_search
+    f=float(case["reference_frequency_Hz"]);steps=case["steps"]
+    if not np.isfinite(f) or f<=0 or type(steps)!=int or steps<8:
+        raise ValueError("reference history support")
+    model,admit,audit=common_history_projection(models,case["snapshot_frequencies_Hz"],case["rank"])
+    n=models["median"][3].shape[1];T=1/f;dt=np.full(steps,T/steps)
+    # Dimensionless closed reference simplex basis, not an intervention
+    # schedule in calibrated atmosphere coordinates.
+    u=np.sin(np.pi*np.arange(steps+1)/steps)**2;u[0]=u[-1]=0
+    origin=np.zeros((steps+1,2));basis=np.zeros((steps+1,2,2))
+    basis[:,0,0]=u;basis[:,1,1]=u
+    scenarios=[]
+    for channel in case["reference_source_columns"]:
+        if type(channel)!=int or not 0<=channel<n:raise ValueError("reference channel")
+        a=np.zeros((steps,n));a[:,channel]=np.cos(2*np.pi*(np.arange(steps)+.5)/steps)
+        a/=np.sqrt(dt@np.sum(a*a,axis=1))
+        scenarios.append(dict(incident=a,model=model,potential=lambda q:0.,
+            drag=np.zeros((2,2)),efficiency=1.,recovery=1.,other_cost=lambda path:0.))
+    z=joint_periodic_search(origin,basis.reshape(-1,2),[[0.,1.],[0.,1.]],
+        [[0.,0.],[1.,0.],[0.,1.]],dt,scenarios,admit,
+        seeds=([1.,0.],[0.,1.],[.5,.5]),max_evaluations=case["max_evaluations"])
+    if z.get("best") is not None:
+        p=np.asarray(z["best"]["path"])
+        drag_action=float(np.sum(np.sum(np.diff(p,axis=0)**2,axis=1)/dt))
+        margin=min(a["incremental"] for a in z["best"]["arms"])
+        z["best"]["reference_drag_action"]=drag_action
+        z["best"]["break_even_identity_drag_scale"]=max(0.,margin)/drag_action if drag_action>0 and margin>0 else None
+        z["best"]["positive_zero_cost_margin"]=margin>0
+    return dict(scope="ACTUAL_ASSEMBLED_REFERENCE_HISTORY_NOT_PHYSICAL_TRAJECTORY",
+                projection=audit,search=z,case=case,unit_incident_work_per_scenario=1,
+                actual_source_covariance=None,actual_control_metric=None,
+                actual_restored_physical_trajectory=None,physical_admission=False)
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--selftest",action="store_true")
@@ -161,6 +263,7 @@ def main():
     p.add_argument("--nlon",type=int,default=12)
     p.add_argument("--frequencies",nargs="+",type=float,default=[.01,.1,1.,5.,7.83,10.,14.3,20.,26.,32.])
     p.add_argument("--pole-count",type=int,default=0)
+    p.add_argument("--trajectory-case",type=Path,help="optional normalized reference history search")
     a=p.parse_args()
     if a.selftest: selftest();return
     if not all((a.input,a.profile,a.out)) or min(a.lmax,a.segments,a.nlat,a.nlon)<1 or a.step<=0 or a.step>38000 or a.pole_count<0:
@@ -182,6 +285,7 @@ def main():
               "reference c line speed and impedance","unit artificial source and receiver ports",
               "no observed external wave covariance or reachability","no full restored cycle"])
     if a.out.exists():
+        if a.trajectory_case is not None:raise ValueError("trajectory output already exists; retain prior result")
         old=json.loads(a.out.read_text())
         if old["config"]!=config: raise ValueError("checkpoint configuration differs")
         data=old
@@ -198,6 +302,13 @@ def main():
         N=S.shape[0];P=ports(N,np.r_[0:n,2*n:3*n]);B=ports(N,np.arange(n,2*n))
         models[name]=(S,D,J,P,B)
     data.update(states=N,angular_channels_per_boundary=n,return_labels=len(rows))
+    if a.trajectory_case is not None:
+        case=json.loads(a.trajectory_case.read_text())
+        result=reference_history_search(models,case)
+        result["input_hashes"]=hashes
+        save(a.out,result)
+        print(json.dumps({"scope":result["scope"],"status":result["search"]["status"]}),flush=True)
+        return
     for f in a.frequencies:
         if any(row["f_Hz"]==f for row in data["rows"]):continue
         row=dict(f_Hz=f,profiles={},comparisons={}); sol={}
