@@ -104,3 +104,5 @@ import DASHI.Physics.YangMills.KKSitePlaneProductHaarSquareExact
 import DASHI.Physics.QuantumSensors.NVSevenLevelTaggedKrausPartitionExact
 
 import DASHI.Foundations.GoldenIntegerNormDescentExact
+
+import DASHI.Foundations.GoldenBishopFaithfulnessExact

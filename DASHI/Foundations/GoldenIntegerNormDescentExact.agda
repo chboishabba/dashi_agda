@@ -81,7 +81,10 @@ naturalZeroAcc : (a b : Nat) → Acc _<_ b →
   a * a + a * b ≡ b * b → (a ≡ zero) × (b ≡ zero)
 naturalZeroAcc zero zero access eq = refl , refl
 naturalZeroAcc zero (suc b) access ()
-naturalZeroAcc (suc a) zero access ()
+naturalZeroAcc (suc a) zero access eq rewrite NP.*-zeroʳ a | NP.+-identityʳ (suc a * suc a) = positiveImpossible eq
+  where
+    positiveImpossible : suc a * suc a ≡ zero → (suc a ≡ zero) × (zero ≡ zero)
+    positiveImpossible ()
 naturalZeroAcc (suc a) (suc b) (acc wf) eq with compare (suc a) (suc b)
 ... | aboveOrEqual k e = ⊥-elim (aboveImpossible b k
   (subst (λ v → v * v + v * suc b ≡ suc b * suc b) e eq))
