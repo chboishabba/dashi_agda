@@ -104,12 +104,13 @@ evidenceMatrix = Matrix.observerMatrix3
   refusalAndSubstitution noViewClaim noViewClaim
   sharedMeat ownsDogRelation noViewClaim
 
--- A contextual response can change the proposal while preserving its source.
--- This classifies a proposed analytic response, not Kawa's inferred psychology.
-substituteResponse : Response.ResponseKind
-substituteResponse = Response.alternativeExplanation
+-- A substitute proposal is not itself an explanation. The existing model
+-- reopening coordinate is reused as a proposed analytic diagnostic only;
+-- this does not classify the utterance exhaustively or infer psychology.
+analyticModelResponse : Response.ResponseKind
+analyticModelResponse = Response.alternativeExplanation
 
-substituteDiagnostic : Response.responseReopens substituteResponse ≡ Outcome.reopenModel
+substituteDiagnostic : Response.responseReopens analyticModelResponse ≡ Outcome.reopenModel
 substituteDiagnostic = refl
 
 -- Preserve original trialectic non-descent and material-revision boundaries,
@@ -128,3 +129,60 @@ sourceDependency = Dep.attributedDependency gerdesHunter target Dep.evidenceRole
 traditionDependency : Dep.AttributedDependency
 traditionDependency = Dep.attributedDependency Rabbit.tradition target
   Dep.historicalMotivationRole true "Original cultural ownership stays with Sona communities"
+
+-- Executed parity control lifted into finite proof source. Synthetic joint
+-- episodes, not the fable. Pair marginals discard episode identifiers.
+record Episode : Set where
+  constructor episode
+  field h d o : Bool
+open Episode public
+
+evenEpisodes oddEpisodes : List Episode
+evenEpisodes = episode false false false ∷ episode false true true ∷
+  episode true false true ∷ episode true true false ∷ []
+oddEpisodes = episode false false true ∷ episode false true false ∷
+  episode true false false ∷ episode true true true ∷ []
+
+eqBool : Bool → Bool → Bool
+eqBool false false = true
+eqBool true true = true
+eqBool _ _ = false
+
+andBool : Bool → Bool → Bool
+andBool true x = x
+andBool false _ = false
+
+countWhere : (Episode → Bool) → List Episode → Nat
+countWhere p [] = 0
+countWhere p (x ∷ xs) with p x
+... | true = suc (countWhere p xs)
+... | false = countWhere p xs
+
+pairCount : (Episode → Bool) → (Episode → Bool) →
+  Bool → Bool → List Episode → Nat
+pairCount p q x y =
+  countWhere (λ e → andBool (eqBool (p e) x) (eqBool (q e) y))
+
+hdSame : (x y : Bool) → pairCount h d x y evenEpisodes ≡ pairCount h d x y oddEpisodes
+hdSame false false = refl
+hdSame false true = refl
+hdSame true false = refl
+hdSame true true = refl
+
+doSame : (x y : Bool) → pairCount d o x y evenEpisodes ≡ pairCount d o x y oddEpisodes
+doSame false false = refl
+doSame false true = refl
+doSame true false = refl
+doSame true true = refl
+
+ohSame : (x y : Bool) → pairCount o h x y evenEpisodes ≡ pairCount o h x y oddEpisodes
+ohSame false false = refl
+ohSame false true = refl
+ohSame true false = refl
+ohSame true true = refl
+
+allThree : Episode → Bool
+allThree e = andBool (h e) (andBool (d e) (o e))
+
+jointEventDiffers : countWhere allThree evenEpisodes ≡ countWhere allThree oddEpisodes → ⊥
+jointEventDiffers ()
