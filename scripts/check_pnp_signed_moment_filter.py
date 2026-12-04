@@ -3,7 +3,7 @@ from fractions import Fraction
 from math import lcm
 from random import Random
 from check_pnp_affine_normal_components import (canon, chart, lift, restrict,
-    simplify, satisfies, split, reopen, Budget, Exhausted)
+    simplify, satisfies, split, reopen, Budget, Exhausted, solve as normal_solve)
 from check_pnp_adaptive_signed_escape import add, point
 from check_pnp_partial_quotient import gated, mass, positive_point, solve as partial
 
@@ -595,7 +595,25 @@ def direct(n,required,F,cap,width=256,degree=4,coherent=False,ternary=False):
 
 
 def solve(n,required,F,cap,width=256,degree=4,coherent=False,ternary=False):
+    # Existing source-normal recursive solver is a budgeted bypass, not
+    # a universal polynomial-time claim. Preserve a remaining portfolio.
+    pre=Budget(0)
+    if ternary and len(F)>32 and cap>0:
+        reservation=2*cap//3;pre=Budget(reservation)
+        try:
+            y=normal_solve(n,required,F,pre)
+            if y is not None:
+                pre.pay('ternary_normal_original_verify',
+                    max(1,n*(1+len(required)+sum(len(G)+1 for G in F))))
+                assert satisfies(y,required,F)
+                pre.pay('ternary_normal_bypass')
+                return y,pre.stats,True
+        except (Exhausted,RecursionError):pass
+        # A failed attempted charge can exceed the reservation, but the
+        # operation itself did not execute. Reserve no more than the cap.
+        cap-=min(reservation,reservation-pre.left)
     share=cap//2;x,s,done=direct(n,required,F,share,width,degree,coherent,ternary)
+    s.update(pre.stats)
     if done:return x,s,done
     def consume(n,M,H,B,w):
         q=coherent_point(n,M,H,B,min(w,width)) if coherent else None

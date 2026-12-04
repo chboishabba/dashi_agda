@@ -1,5 +1,6 @@
 """Exact normal-space component witness solver; bounded, never claims UNSAT externally."""
 from itertools import combinations
+from heapq import heappush,heappop
 from random import Random
 from collections import Counter
 
@@ -52,7 +53,7 @@ def restrict(n,rows,F,B):
         B.pay('restrict')
     return u,V,tuple(sorted(set(out)))
 
-def simplify(F,B):
+def simplify_scan(F,B):
     """Union of forbidden flats: subsumption and parallel siblings only."""
     S=set(F)
     while True:
@@ -67,6 +68,41 @@ def simplify(F,B):
                 H=canon((u^a,v^b) if v!=C[i][1] else (u,v) for i,(u,v) in enumerate(A) if i!=j)
                 S.remove(A);S.remove(C);S.add(H);break
         else:return tuple(sorted(S))
+
+def simplify_indexed(F,B):
+    """Original greedy order, no repeated tests of unchanged pairs."""
+    S=set(F);pending=[]
+    if () in S:return ((),)
+    def offer(A,C):
+        if C<A:A,C=C,A
+        B.pay('coface')
+        P,Q=(C,A) if len(A)>len(C) else (A,C)
+        if canon(P+Q)==Q:
+            heappush(pending,(A,C,Q,None));return
+        if tuple(a for a,b in P)==tuple(a for a,b in Q):
+            j=next(i for i,(a,b) in enumerate(P) if b!=Q[i][1]);a,b=P[j]
+            H=canon((u^a,v^b) if v!=Q[i][1] else (u,v) for i,(u,v) in enumerate(P) if i!=j)
+            heappush(pending,(A,C,None,H))
+    for A,C in combinations(sorted(S),2):offer(A,C)
+    while pending:
+        B.pay('coface_queue');A,C,remove,H=heappop(pending)
+        if A not in S or C not in S:continue
+        if remove is not None:S.remove(remove);continue
+        S.remove(A);S.remove(C)
+        if H==():return ((),)
+        if H not in S:
+            for P in sorted(S):offer(P,H)
+            S.add(H)
+    return tuple(sorted(S))
+
+
+def simplify(F,B):
+    # Preserve cheap early exits on small/tight-budget inputs.
+    S=tuple(sorted(set(F)));m=len(S)
+    if m>32 and m*(m-1)//2<=B.left:
+        return simplify_indexed(S,B)
+    return simplify_scan(S,B)
+
 
 def split(n,F,B):
     """Independent normal basis; each forbidden flat connects its coordinate supports."""
