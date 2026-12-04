@@ -26,7 +26,7 @@ class Carrier:
         for a in range(2*n):H=add(H,self.root(a*a))
         self.alpha=self.times(scale(add(self.one,scale(self.root(n),-1)),Q(1,2*n)),H)
         if self.star(self.alpha)!=self.alpha or self.times(self.alpha,self.alpha)!=[Q(1,n)]:raise Refusal('normalization algebra')
-        self.cache={}
+        self.cache={};self.positive_level=None
     def reduce(self,a):
         d=divide(self.p,a)
         if d is None:raise Refusal('monic reduction')
@@ -41,7 +41,7 @@ class Carrier:
     def star(self,a):return self.fold(scale(self.root(-j),x) for j,x in enumerate(reversed(a)) if x)
     def real_ball(self,a,k,m=32):
         if self.star(a)!=a:raise Refusal('nonreal mass')
-        if k not in self.cache:
+        if (k,m) not in self.cache:
             pi,e=pi_ball(k);B=[]
             for j in range(self.M):
                 # Symmetric representative keeps |angle| <= pi.
@@ -50,17 +50,18 @@ class Carrier:
                 if abs(t)/ (m+1)>Q(1,2):raise Refusal('Taylor tail guard')
                 c=sum(((-1)**(i//2)*t**i/factorial(i) for i in range(0,m,2)),Q(0))
                 B.append((c,radius+2*abs(t)**m/factorial(m)))
-            self.cache[k]=B
-        B=self.cache[k];c=e=Q(0)
+            self.cache[k,m]=B
+        B=self.cache[k,m];c=e=Q(0)
         for j,x in enumerate(reversed(a)):
             u,v=B[j%self.M];c+=x*u;e+=abs(x)*v
         return c,e
     def positive(self,levels):
         for k in levels:
             c,e=self.real_ball(self.alpha,k)
-            if c-e>0:return k
+            if c-e>0:self.positive_level=k;return k
         raise Refusal('positive branch precision')
     def transform(self,t,sign):
+        if self.positive_level is None:raise Refusal('uncertified positive normalization')
         assert len(t)==self.n and t and all(len(row)==len(t[0]) for row in t)
         return [[self.times(self.alpha,self.fold(self.times(self.root(4*sign*k*x),t[x][j]) for x in range(self.n))) for j in range(len(t[0]))] for k in range(self.n)]
     def gram(self,t):
@@ -87,7 +88,12 @@ def main():
     z=Symbol('z');table=build(32);levels=(8,32,128,512);checks=0;cells=accepted=refused=0
     for n in range(1,9):
         C=Carrier(n,table);assert C.p==[Q(c) for c in Poly(cyclotomic_poly(4*n,z),z,domain=QQ).all_coeffs()]
-        k=C.positive(levels);assert C.root(4*n)==C.one;checks+=4
+        try:C.transform([[C.one] for _ in range(n)],1)
+        except Refusal:pass
+        else:raise AssertionError('unpaid sign')
+        k=C.positive(levels)
+        assert C.reduce([Q(1)]+[Q(0)]*(4*n))==C.one
+        assert all(C.root(j)!=C.one for j in range(1,4*n));checks+=4
         # The SAME coefficients are passed through a public row-local
         # permutation, Fourier map, Gram and original cumulative admission.
         for width in (1,2):
