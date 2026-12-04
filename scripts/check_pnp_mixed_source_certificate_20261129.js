@@ -580,7 +580,95 @@ function projectionCampaign(){
 
  // One ordinary finite budget, multiple actual original-source exits.
  // No failed arm's work is forgotten, and no refusal means EMPTY.
- function globalAcquire(n,input,cap,frontierFirst=false){
+ 
+ // Source-preserving subsumption: retain a smaller original clause,
+ // never replace it with a guessed semantic consequence.
+ function subsumeSource(n,input,B){
+  let F=source(n,input,B),D=new Map();
+  for(let c of F){B.pay(1+c.length);let S=new Set(c);if(!c.some(l=>S.has(-l)))D.set(key(c),c)}
+  let rows=[...D.values()].sort((a,b)=>a.length-b.length),kept=[],sets=[];
+  B.pay(1+rows.length*rows.length);
+  for(let c of rows){
+   let S=new Set(c),drop=false;
+   for(let p of kept){B.pay(1+p.length);if(p.every(l=>S.has(l))){drop=true;break}}
+   if(!drop){kept.push(c);sets.push(S)}
+  }
+  return kept
+ }
+ // Maximal autarky contained in a fixed orientation. Every touched
+ // clause with no retained true literal forces ALL its domain variables
+ // out of any compatible autarky. No existential assignment is guessed.
+ function orientedAutarky(n,F,seed,B){
+  let live=new Set(F.flat().map(Math.abs));B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));
+  let changed=true;
+  while(changed){changed=false;
+   for(let c of F){B.pay(1+c.length);if(c.some(l=>live.has(Math.abs(l))&&Boolean(seed&bit(Math.abs(l)))===(l>0)))continue;
+    for(let l of c)if(live.delete(Math.abs(l)))changed=true
+   }
+  }
+  let fixed=[...live].sort((a,b)=>a-b).map(i=>[i-1,Number(Boolean(seed&bit(i)))]),residual=[];
+  for(let c of F){B.pay(1+c.length);let touch=c.some(l=>live.has(Math.abs(l)));
+   if(touch)ck(c.some(l=>live.has(Math.abs(l))&&Boolean(seed&bit(Math.abs(l)))===(l>0)),'original autarky');
+   else residual.push(c)}
+  return {fixed,residual}
+ }
+ function jointNormalize(n,input,B){
+  // Existing Section103 donor, with the actual current SCC implementation
+  // as its binary gauge decision consumer.
+  let donor=require('./check_pnp_section103_gauge_autarky_20261202.js')({valid,Refusal},{
+   solve(n,F,depth,B){let I=implicationChart(n,F,B);return I.bad?{status:'EMPTY'}:{status:'WITNESS',witness:String(I.x)}}});
+  let F=subsumeSource(n,input,B),trace=[],before=F.length;
+  if(F.some(c=>!c.length))return {F,trace,before,terminal:'EMPTY'};
+  let M=donor.matching(n,F,B);trace.push(M.fixed);F=M.residual;
+  // First use existing actual SCC orientation, then its complement.
+  let I=implicationChart(n,F,B);
+  if(I.bad)return {F,trace,before,terminal:'EMPTY'};
+  for(let seed of [I.x,((1n<<BigInt(n))-1n)^I.x]){
+   let A=orientedAutarky(n,F,seed,B);trace.push(A.fixed);F=A.residual;
+  }
+  if(!F.length)return {F,trace,before,terminal:'WITNESS',x:0n};
+  let H=donor.gauge(n,F,B);
+  if(H.status==='WITNESS')return {F,trace,before,terminal:'WITNESS',x:BigInt(H.witness)};
+  if(H.status==='HORN_EMPTY')return {F,trace,before,terminal:'EMPTY'};
+  ck(H.status==='NONHORN','gauge status');
+  return {F,trace,before,terminal:'RESIDUAL'}
+ }
+ function jointReopen(n,input,z,x,B){
+  for(let i=z.trace.length-1;i>=0;i--)for(let [j,b] of z.trace[i]){B.pay(1+n);x=b?x|bit(j+1):x&~bit(j+1)}
+  B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),'joint original reopen');return x
+ }
+ function jointSolve(n,input,cap){
+  let B=new Work(cap),stats={};
+  try{
+   let z=jointNormalize(n,input,B);stats={normalized:z.before,remaining:z.F.length,fixed:z.trace.reduce((s,t)=>s+t.length,0),terminal:z.terminal};
+   if(z.terminal==='EMPTY')return {status:'EMPTY',receipt:{kind:'joint-empty'},work:cap-B.left,stats};
+   if(z.terminal==='WITNESS'){let x=jointReopen(n,input,z,z.x,B);return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
+   let q=globalAcquire(n,z.F,B.left-Math.floor(B.left/4),true);B.pay(q.work);
+   if(q.status==='WITNESS'){let x=jointReopen(n,input,z,BigInt(q.witness),B);return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
+   if(q.status==='EMPTY')return {status:'EMPTY',receipt:{kind:'joint-empty',inner:q.receipt},work:cap-B.left,stats};
+   return {status:'UNKNOWN',work:cap-B.left,stats}
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+ }
+ function jointCampaign(){
+  let seed=4321,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},cases=0,autarkyChecks=0,empty=0,stages={};
+  for(let n=1;n<=7;n++)for(let t=0;t<48;t++){
+   let F=seq(rnd(3*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
+   let word=BigInt(rnd(1<<n)),B=new Work(10000000),A=orientedAutarky(n,F,word,B),got=new Set(A.fixed.map(([i])=>i+1)),used=new Set(F.flat().map(Math.abs));
+   for(let m=0;m<1<<n;m++){
+    let D=seq(n).map(i=>i+1).filter(i=>m>>(i-1)&1&&used.has(i)),S=new Set(D);
+    if(F.every(c=>!c.some(l=>S.has(Math.abs(l)))||c.some(l=>S.has(Math.abs(l))&&Boolean(word&bit(Math.abs(l)))===(l>0)))){
+     ck(D.every(i=>got.has(i)),'maximal oriented autarky');autarkyChecks++;
+    }
+   }
+   let q=jointSolve(n,F,10000000),truth=seq(1<<n).some(i=>valid(F,BigInt(i)));
+   ck(q.status===(truth?'WITNESS':'EMPTY'),'joint complete fixture');
+   if(truth)ck(valid(F,BigInt(q.witness)));else{empty++;ck(verifyUnit(n,F,q.receipt,new Work(10000000)))}
+   stages[q.stats.terminal]=(stages[q.stats.terminal]??0)+1;cases++
+  }
+  ck(jointSolve(1,[[1]],0).status==='UNKNOWN');return {cases,autarkyChecks,empty,stages}
+ }
+
+function globalAcquire(n,input,cap,frontierFirst=false){
   let B=new Work(cap),attempts=[],modes=frontierFirst?['implication-factor','frontier','affine-factor','projection-hybrid','geometry','learned']:['affine-factor','projection-hybrid','geometry','learned'];
   for(let j=0;j<modes.length;j++){
    let mode=modes[j],share=Math.floor(B.left/(modes.length-j)),A=new Work(share),q;
@@ -597,6 +685,7 @@ function projectionCampaign(){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='joint-acquire')return jointSolve(n,input,cap);
  if(mode==='frontier-acquire')return globalAcquire(n,input,cap,true);
  if(mode==='global-acquire')return globalAcquire(n,input,cap);
  if(mode==='frontier')return noGrowthSolve(n,input,cap,true);
@@ -663,6 +752,7 @@ function unitChart(n,input,cap,sparse=false){
 }
 function verifyUnit(n,input,P,B){
  if(!P)return false;
+ if(P.kind==="joint-empty"){let z=jointNormalize(n,input,B);return z.terminal==="EMPTY"||z.terminal==="RESIDUAL"&&!!P.inner&&P.inner.kind!=="joint-empty"&&verifyUnit(n,z.F,P.inner,B)}
  if(P.kind==="no-growth-empty"||P.kind==="frontier-empty"){let z=noGrowthProject(n,input,B,P.kind==="frontier-empty");return z.F.length===1&&!z.F[0].length||!!P.inner&&P.inner.kind==="affine-factor-empty"&&verifyUnit(n,z.F,P.inner,B)}
  if(P.kind==="affine-factor-empty"||P.kind==="implication-factor-empty"){let q=affineFactorSolve(n,input,B.left,P.kind==="implication-factor-empty");B.pay(q.work);return q.status==="EMPTY"}
  if(P.kind==="factor-projection-empty"){let q=factorProjectionSolve(n,input,B.left);B.pay(q.work);return q.status==="EMPTY"}
@@ -1034,7 +1124,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1063,7 +1153,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--implication-campaign")console.log(JSON.stringify(module.exports.implicationCampaign()));
+  if(process.argv[2]==="--joint-campaign")console.log(JSON.stringify(module.exports.jointCampaign()));
+  else if(process.argv[2]==="--implication-campaign")console.log(JSON.stringify(module.exports.implicationCampaign()));
   else if(process.argv[2]==="--frontier-campaign")console.log(JSON.stringify(module.exports.frontierCampaign()));
   else if(process.argv[2]==="--no-growth-campaign")console.log(JSON.stringify(module.exports.noGrowthCampaign()));
   else if(process.argv[2]==="--affine-factor-campaign")console.log(JSON.stringify(module.exports.affineFactorCampaign()));
