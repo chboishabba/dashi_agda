@@ -310,7 +310,7 @@ function factorProjectionCampaign(){
  function noGrowthProject(n,input,B,frontier=false){
   let F=source(n,input,B),trace=[],stages=[],left=new Set(seq(n).map(i=>i+1));
   function clean(rows){let D=new Map();for(let c of rows){B.pay(1+c.length);let d=norm(c),S=new Set(d);if(d.some(l=>S.has(-l)))continue;D.set(key(d),d);if(!d.length)return [[]]}return [...D.values()]}
-  F=clean(F);const initial=F.reduce((a,c)=>a+1+c.length,0),L=1+n+initial,width=Math.floor(Math.log2(L));
+  F=clean(F);const initial=F.reduce((a,c)=>a+1+c.length,0),L=1+n+initial;ck(Number.isSafeInteger(L),'original normalized grade');let width=0;while(2**(width+1)<=L){B.pay();width++}
   while(left.size&&!(F.length===1&&!F[0].length)){
    let before=B.left,W=left.size+1,selected=null,best=null;
    // Scan all candidate pivots, including their failed admission tests.
@@ -517,8 +517,8 @@ function projectionCampaign(){
 
  // One ordinary finite budget, multiple actual original-source exits.
  // No failed arm's work is forgotten, and no refusal means EMPTY.
- function globalAcquire(n,input,cap){
-  let B=new Work(cap),attempts=[],modes=['affine-factor','projection-hybrid','geometry','learned'];
+ function globalAcquire(n,input,cap,frontierFirst=false){
+  let B=new Work(cap),attempts=[],modes=frontierFirst?['frontier','affine-factor','projection-hybrid','geometry','learned']:['affine-factor','projection-hybrid','geometry','learned'];
   for(let j=0;j<modes.length;j++){
    let mode=modes[j],share=Math.floor(B.left/(modes.length-j)),A=new Work(share),q;
    try{
@@ -534,6 +534,7 @@ function projectionCampaign(){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='frontier-acquire')return globalAcquire(n,input,cap,true);
  if(mode==='global-acquire')return globalAcquire(n,input,cap);
  if(mode==='frontier')return noGrowthSolve(n,input,cap,true);
  if(mode==='no-growth')return noGrowthSolve(n,input,cap);
