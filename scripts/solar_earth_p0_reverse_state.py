@@ -205,9 +205,9 @@ def restored_work_search(common,arm,incident,dt,velocity_origin,velocity_basis,
     # Only terminal entropy return is requested, not intermediate free resets.
     targets=[None]*(len(dt)-1)+[E]
     zero=dict(arm,material_force_schedule=np.zeros_like(origin),heat_schedule=np.zeros_like(Qmax))
-    cache={};best=None;nearest=None;failures=0
+    cache={};best=None;nearest=None;best_natural=None;failures=0
     def evaluate(c):
-        nonlocal best,nearest,failures
+        nonlocal best,nearest,best_natural,failures
         c=np.asarray(c,float)
         if c.shape!=(B.shape[1],) or not np.isfinite(c).all() or np.any(c<box[:,0]) or np.any(c>box[:,1]):return None
         key=tuple(c)
@@ -242,9 +242,11 @@ def restored_work_search(common,arm,incident,dt,velocity_origin,velocity_basis,
             score=float(net[0]) if inc is None else min(float(net[0]),inc[0])
             item=dict(coefficients=c.tolist(),scaled_return=closure,work_relative_residual=balance,
                       eligible_numerical_return=bool(eligible),net_J=net.tolist(),incremental_J=inc,
-                      score=score,forward=result,reverse=z,zero_reference=replay["baseline"])
+                      score=score,forward=result,reverse=z,zero_reference=replay["baseline"],
+                      matched_work_contrast=replay["matched_work_contrast"])
             if nearest is None or (closure,-score)<(nearest["scaled_return"],-nearest["score"]):nearest=item
             if eligible and (best is None or score>best["score"]):best=item
+            if eligible and (best_natural is None or item["matched_work_contrast"]["natural_J"]>best_natural["matched_work_contrast"]["natural_J"]):best_natural=item
         except (ValueError,RuntimeError,np.linalg.LinAlgError,FloatingPointError) as exc:
             failures+=1;item=dict(failure=str(exc))
         cache[key]=item
@@ -261,7 +263,8 @@ def restored_work_search(common,arm,incident,dt,velocity_origin,velocity_basis,
         now=best if best is not None else nearest
         if now is old or len(cache)==before:stride/=2
     return dict(status="NUMERICAL_RESTORED_CANDIDATE" if best is not None else "NO_EVALUATED_RESTORED_CANDIDATE",
-                best=best,nearest_return=nearest,evaluations=len(cache),failed_evaluations=failures,
+                best=best,nearest_return=nearest,best_admission_diagnostic=best_natural,
+                evaluations=len(cache),failed_evaluations=failures,
                 best_passive_unresolved=passive is None,
                 positive_joint_reference=bool(best is not None and passive is not None and best["score"]>0),
                 search_complete=False,physical_admission=False,restoration_certified=False)
