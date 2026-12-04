@@ -65,3 +65,8 @@ import DASHI.Geometry.SSP369CylinderIntegerScaleExact
 
 -- Cut79: original binary-in-ternary fixed-shell spectral chart.
 import DASHI.Geometry.SSP369BinarySpectralFibreExact
+
+-- Whole-system closure: check actual native recurrence and normalization receiver.
+import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact
+import DASHI.Crypto.ShorNativeNormalizationMassAssemblyExact
+import DASHI.Crypto.ShorNativeFourierMassValidation
