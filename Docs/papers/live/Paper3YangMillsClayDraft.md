@@ -4,7 +4,7 @@ Author: Johl Brown
 Originally initiated: 2026-09-17  
 Version: draft 5 — 2026-12-04, actual conditional marked transport and reflection geometry  
 Status: conditional constructive manuscript and source-written partial results; not a solution of the Clay problem.  
-Source snapshot: #1557 at a65fb3630c68620324695999436b23c709b2d43e (includes the latest source proof); cross-programme donor #1573 at fb6e971cbda852ee14f2c8b7eee102a6f22e6807; original master audit at 57e509d29202b85cbea10964911bd100fa818d81.
+Source snapshot: #1557 at ac45a52df91709df5096034c2438896c546fe854 (includes the latest source proof); cross-programme donor #1573 at fb6e971cbda852ee14f2c8b7eee102a6f22e6807; original master audit at 57e509d29202b85cbea10964911bd100fa818d81.
 
 ## Abstract
 
@@ -376,6 +376,22 @@ The conditional relative-coordinate moments now identify its leading rescaled lo
 \le C_{p,k,l}g,\qquad K_1=D^*D-B^*H^{-1}B .
 \]
 This estimate is uniform in total volume for fixed local tests and sufficiently large sides; it does not bound the entire nonlinear Hessian in operator norm or establish a distance-weighted row bound. It is on the true integrated first generated action, not merely its classical saddle. See [the full original-law proof §26](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md), commit a65fb363. At subsequent scales the exact score identity still applies but its input is the actual generated action; neither its error nor its analytic interaction class is known to remain uniform. The \(O(g)\) local bound alone is not summable along the full running-coupling history and cannot prove physical decay. Renormalized marked convergence, actual marginal/running normalization, full exceptional/regular activity estimates and surviving coarse-law decay remain open. The original reflected Gram must be transported as a joint fine test; separate reflection positivity of an arbitrary averaged coarse readout is not required if original positive-time support and all original Gram entries are retained. Do not assert reflection equivariance or boundary measurability of the native cutoff mean without proving it.
+
+### 6.3 All-group annealed relative localization and weighted generated Hessian
+
+For the actual full averaged first fibre, the original finite relative-link path fillings and coarse plaquette witness yield a sparse bad-root bound \(p_\beta^{|S|}\), \(p_\beta\le Ce^{-c\beta}\), from the original rectangular Wilson exponential moments. For two replicas sharing the actual retained \(Q\), Cauchy–Schwarz on the joint replica space gives a union bound \((2\sqrt{p_\beta})^{|S|}\) without asserting unconditional independence. This supplies the sparse-root input to the existing arbitrary-holed good-box and defect-halo orientation localization proof for each fixed compact simple group. With the actual inverse Haar pivot included in the conditional action, the connected two-mark estimate on the complete fibre is
+\[
+ \mathbb E_Q|\operatorname{Cov}(F_X,G_Y\mid Q)|\le C_{FG}e^{-\lambda d(X,Y)}
+\]
+for bounded local marks with uniform first derivative caps. Polynomial coupling-dependent caps are handled by rescaling and \(L^p\) interpolation. This is an annealed relative-fibre estimate, not a worst-exterior or retained-law decay theorem.
+
+Combining it with the full-law score expansion of §6.2 yields a volume-uniform distance-weighted comparison of the actual first generated Hessian to the finite periodic flat Schur matrix. In the locally paired root frames, set \(E_{ij}=g^2\operatorname{Hess} S_1[e_i,e_j]-(K_1)_{ij}\). For each fixed \(1\le p<\infty\), the far bound is \(C_p g^{-2} e^{-\lambda_p d(i,j)}\). The localized score comparison on nearby supports has error bounded by \(C_p(1+d(i,j))^{12}(g+e^{-cR})\) when the root box embeds. With \(R\) and the near/far split proportional to \(\log(1/g)\), and a sufficiently small \(\mu>0\), this gives
+\[
+ \sup_i\sum_j e^{\mu d(i,j)}\|E_{ij}\|_{L^p(Q)}
+ \le C_p g^{1/2}(1+\log(1/g))^{16}
+ \le C'_p g^{1/3}.
+\]
+The side lengths must exceed a fixed multiple of the logarithmic comparison radius and obey the original moment schedule. Analogous near/far estimates control the first-step composite relative covariance comparison, retaining the actual mixed retained–relative term. See [the full original source proof, §27](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md), commit ac45a52d. This is a row sum of integrated local norms, not an operator bound uniform over configurations or a globally convex action. Its extension to the next generated action requires actual scale-local coercivity, sparse witnesses and conditional estimates in the generated law; it is not the global oscillation or analytic activity norm already required by the invariant-class proof. Nor is the raw power of \(g\) summable over the physical trajectory. The actual marginal normalization, irrelevant contraction, exceptional connected control, physical retained-law decay, and renormalized local-field limit remain open. No physical A/B/C conclusion is asserted.
 
 ## 7. Current source results and verification boundary
 
