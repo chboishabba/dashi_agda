@@ -1,0 +1,208 @@
+# Paper 11 — Global Compatibility, Constructive Recovery and Computational Resource Bounds
+
+**Subtitle:** A geometric investigation of P versus NP  
+**Author:** Johl Brown (research direction; agent-assisted manuscript assembly, attribution below)  
+**Date:** 4 December 2026 — first integrated working manuscript  
+**Status:** Independent complexity-theory research draft, not a solution of P versus NP, not submitted or peer reviewed. Native source-writing, finite execution and kernel acceptance are separate.  
+**Suggested classification:** cs.CC; secondary cs.LO, cs.SC.  
+**Proof owners:** Agda [#1548](https://github.com/chboishabba/dashi_agda/pull/1548) at dc71b2203cf0413f2510e97f069182bfab37f82d; Lean [#119](https://github.com/chboishabba/dashi_lean4/pull/119) at d7852d78ad9dfa847310a0b4778855a03abd193d.  
+**Controlling research ledger:** [Terminal C/H/S, sections 1–39](../../roadmaps/PNPTerminalThreeLeavesConsumerExact20261203.md).
+
+## Abstract
+
+We study the resource cost of obtaining globally compatible finite witnesses, distinguishing their representation, acquisition, verification and reconstruction. On original Boolean satisfiability sources, exact signed and affine fibres, finite constraint projection and reverse reconstruction yield constructive recovery procedures. A selector reduction and majority substitution show that arbitrary satisfiability persists even with a known single violated clause and a full-dimensional satisfying-set affine hull. For the complete minimum circuit size problem, an exact bounded-circuit prefix recurrence permits global synthesis by eliminating symbolic disagreement addresses; a small-circuit family exhibits a worst-case linear-in-table refinement sequence for unrestricted counterexample-guided candidate choice. Neither explicit projection growth nor candidate-specific refinement supplies an algorithm-independent time lower bound. We formulate competing uniform recovery and inhabited-miss statements and a sufficient near-linear one-work-tape MCSP hitting route to separation, calibrated to published hardness magnification. We connect existing path-indexed resource accounting and recoverable quotient constructions to actual coded execution. Exact finite reference campaigns and source-written native proofs are distinguished from universal resource claims. The decisive unresolved problem is affordable global acquisition or an unconditional obstruction to it. No P=NP or P≠NP result is asserted.
+
+## 1. Original problem and the controlling statements
+
+Let F be a finite ordered CNF, with explicit variable inventory of size n, and V(F,w) the original polynomial-time Boolean assignment verifier. Write Sat(F) iff there exists a witness w with V(F,w)=1. Use an ordinary deterministic finite program with a fixed binary input encoding. The standard classes P and NP are defined by polynomial-time deterministic decision and polynomially bounded certificates with polynomial-time verification, respectively. Cook–Levin gives the standard completeness of SAT; all results below use conventional finite-bit models, not a physical or quantum hypothesis.
+
+The executable Agda source uses the canonical Cook binary formula codec; the Lean ordered-CNF reference uses the grade n+sum_c(1+|c|). These are not literally identical ABIs. Polynomial translation is valid for explicit inventories and conventional encodings, but the native source/encoding cost transport is an explicit obligation. In particular the grade must not treat a huge binary maximum variable ID as an explicitly listed inventory.
+
+For a fixed code e, coefficient c and degree d, let T(F)=c(1+|F|)^d. Let B_e(F) be the bit obtained by independently checking the output of the actual run up to T(F). Timeout, invalid output and malformed output have B_e(F)=0, not a proof of unsatisfiability. Soundness is B_e(F)=1 implies Sat(F).
+
+The controlling statements are:
+
+* C (constructive recovery): there exist one fixed e,c,d such that for every inhabited F, B_e(F)=1.
+* TailC: the same property restricted to all inputs of grade at least one fixed L.
+* S (unrestricted separation): for every fixed e,c,d,L there exists an inhabited literal original F with |F|>=L and B_e(F)=0.
+* H is defined on complete truth tables in §7.
+
+Proposition 1. S refutes C. Classically S is equivalent to not TailC, by quantifier negation. If the actual code family admits finite patching, TailC implies C: the bounded-grade original words are finite, so append their exceptional verified outputs to a fixed code. This is a finite program and a constant overhead in the asymptotic polynomial bound, after proving its parsing and execution. Consequently C iff not S under that model closure.
+
+Proof. Apply S to the particular code, polynomial and any cutoff supplied by C. The classical dual follows by expanding TailC. The finite patch construction is on original syntax, not a presumed canonical normal form. Conversely C trivially implies TailC. A finite patch exists mathematically in an ordinary programming model; its native same-code constructor and runtime are not yet accepted in the repository.
+
+With an ordinary complete cost model, C implies SAT in P by bounded execution plus polynomial verification, and SAT in P implies C by standard self-reduction: successively test one polarity of each variable under the already chosen prefix, retain an inhabited branch, and output the completed assignment. This uses at most n+1 polynomial calls on polynomial-sized original restrictions. Compiling this strategy into the exact repository code ABI remains distinct from its textbook proof. Thus the competing C/S outcomes are intended to meet the ordinary P versus NP question, not redefine it.
+
+Source: [Agda actual coded recovery](https://github.com/chboishabba/dashi_agda/blob/dc71b2203cf0413f2510e97f069182bfab37f82d/DASHI/Mathematics/Complexity/PNPTerminalCodedRecoveryExact.agda), [Lean terminal leaves](https://github.com/chboishabba/dashi_lean4/blob/d7852d78ad9dfa847310a0b4778855a03abd193d/Welds/PNPTerminalConsumerLeavesExact.lean).
+
+## 2. Source-preserving reductions and actual cost
+
+The Cook–Levin and Karp reduction network supplies classical completeness, not a separation. Our formal work uses original ordered words and witness maps, including repeated labels and invalid-input cases. Existing literal finite-tape execution, canonical source start, finite code syntax and exact quiescent-run receipts give the required starting model. A source-level macro transition is not a unit bit operation.
+
+The Karp-21 N21 verifier serves as a concrete resource-audit example, not as a premise for SAT hardness. For a positive gamma payload length k the literal token length is l=2k+1 and the constructed positive parser costs 2k+2<=2l transitions. Summing token-stage work over a stream does not include work-tape resets, copying, graph history, ledger operations or threshold comparison. Its existing [F3/F4 physical compilation contract](../../roadmaps/Karp21N21PhysicalF3F4CompileWeld20261114.md) distinguishes physical parsing, same-original simulation and whole-heap/time bounds. The repository source does not yet establish all of those for the complete N21 machine. This is exactly the distinction required when counting C or H.
+
+The [original source-attribution policy](../../SourceAttributionPolicy.md) governs the distinction between JMD source constructions, DASHI extensions, Brown's research direction and agent-assisted integration. Classical SAT and machine-theoretic results are attributed to the literature, not to this programme.
+
+## 3. Signed carriers and consumer-relative recovery
+
+A Boolean source can be viewed as a finite intersection of allowed local relations, or equivalently the complement of its forbidden clause flats. Signed ternary support charts distinguish absent, positive and negative components; a support projection alone loses orientation. For the balanced-trit carrier, the fibre over a support of size k has 2^k elements, giving 3^n=sum_k binom(n,k)2^k. This elementary identity describes a representation, not an algorithm. The original source and the witness pullback must remain fixed through any chart change.
+
+An affine subsystem over F2 admits Gaussian elimination and constructive back-substitution. For an arbitrary nonempty local allowed relation A, its affine hull a+span(A-a) contains every allowed point; intersecting such affine consequences globally is sound. The residual nonlinear constraints must still be evaluated on the free coordinates. A full affine hull does not imply that every point is allowed.
+
+Let q:X→Q be a retained view and t:X→Y an exact consumer. A factor t=g∘q exists set-theoretically on im(q) exactly when q(x)=q(y) implies t(x)=t(y). The proof defines g on each image fibre, using the equality condition for well-definedness; the reverse is immediate. No computable or polynomial g follows merely from this condition. For the verified success bit B_e itself, soundness and a fixed unsatisfiable anchor show that a satisfying miss collides with an unsatisfiable source at bit 0 while the true SAT bits differ. Completeness of B_e is therefore equivalent to consumer sufficiency for SAT on that particular oriented bit. It does not follow for arbitrary richer views and says nothing about the cost of obtaining a sufficient view.
+
+Existing owners: [ConsumerDescentMinimalObserverExact](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Core/ConsumerDescentMinimalObserverExact.agda), [EfficientRecoverableQuotientExact](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Core/EfficientRecoverableQuotientExact.agda). The latter separates quotient, receipt-construction, receipt-length and reopening bounds. Its WitnessRecoverableQuotient record requires verified reopening for every input of its instance type; for SAT it cannot be instantiated on arbitrary unsatisfiable formulas with that requirement. An inhabited-domain version cannot obtain the hidden witness as a free input. Use the original bounded optional output and independent verifier instead.
+
+## 4. One-defect full-hull reverse test
+
+Proposition 2 (activation reduction). Given any CNF F(x), let G(x,z)=z AND all clauses (not z OR c(x)). For every x, the state (x,0) violates exactly one clause occurrence. Its violation count is
+
+    E_G(x,z) = 1[z=0] + 1[z=1] E_F(x).
+
+A strict decrease from this state has zero defects, hence gives a satisfying original x. Conversely any satisfying x extends with z=1. The construction has polynomial size. Thus an affordable strict-debt repair algorithm on every inhabited source of this form would already solve arbitrary SAT search. This is a reduction, not a time lower bound.
+
+Proposition 3 (simultaneous full hull). For original 3-CNF, replace each variable by the majority of three fresh coordinates. Every signed majority literal is a conjunction of three two-literal clauses, so distribute each original width-three disjunction to at most 27 width-six clauses; repeat a short clause's last literal if needed. Empty clauses are directly unsatisfiable. The majority pullback is pointwise exact. For any satisfying original word, its uniform triple lift and every single-coordinate neighbour satisfy the lifted source. The differences span the full lifted F2 space.
+
+Now replace the activation selector in Proposition 2 by another majority triple. Write its positive pairs as P={(a,b),(a,c),(b,c)}. Add the three positive pair clauses, and for every lifted payload clause d and pair p add (not p_1 OR not p_2 OR d). This is exactly Maj(a,b,c) AND (not Maj(a,b,c) OR lifted-F). Choose the payload all zero and a selector with exactly one bit equal to 1. Every guarded clause holds and precisely one positive pair fails. An original witness lifts with selector 111, whose entire one-coordinate neighbourhood remains satisfying. Thus the new source on 3n+3 variables, with at most 3+81m clauses of width at most eight, simultaneously has a known one-defect seed and, when inhabited, full satisfying-set affine hull.
+
+Consequences: neither low integral residual, unrestricted-radius move existence, nor global affine rank alone pays the cost of acquiring a strictly improving move. A different costed potential or global solver is not ruled out. Source-written native activation reduction and executable majority extension: [terminal leaves Lean](https://github.com/chboishabba/dashi_lean4/blob/d7852d78ad9dfa847310a0b4778855a03abd193d/Welds/PNPTerminalConsumerLeavesExact.lean), [full-hull reference](../../../scripts/check_pnp_terminal_full_hull.js). Full-hull native proof still pending.
+
+## 5. Exact global compatibility and constructive reopening
+
+Proposition 4 (Davis–Putnam elimination). Partition non-tautological clauses at a pivot z as R(x), positive tails P_i(x) and negative tails Q_j(x). Then
+
+    exists z [R AND all_i(z OR P_i) AND all_j(not z OR Q_j)]
+      iff R AND all_(i,j)(P_i OR Q_j)
+      iff R AND ((all_i P_i) OR (all_j Q_j)).
+
+Proof. A satisfying z=0 forces every P_i, while z=1 forces every Q_j. Conversely if all P_i hold choose z=0; otherwise a failed P_i forces all Q_j under the pairwise condition, so choose z=1. The factorized identity follows from the same argument, including empty tail lists. This is classical existential elimination; its role here is an exact BIDI compatibility/reopening operator.
+
+Repeated projection permits reverse reconstruction, retaining the pivot and its two tail inventories. A verified residual witness extends to the original formula. Exact projected emptiness excludes an original witness. Deleting tautologies and duplicates preserves truth but not original input identity or grade. A budget refusal is UNKNOWN.
+
+The factorized form avoids materializing the p*q resolvents at a single pivot if a circuit consumer can retain it. It does NOT imply that repeated projection has polynomial-size factors: the next pivot can occur on both sides of nonlinear shared expressions, and each cofactor or existential substitution can grow the circuit. Any proposal to keep a succinct expression must charge its subsequent acquisition and reopening. A compact parity chain projected onto n visible bits already gives a CNF-format barrier: a non-tautological implied clause must fix all n bits, since a proper partial assignment extends to either parity. Thus 2^(n-1) full clauses are necessary to express that parity in CNF with no auxiliary variables, whereas one affine equation suffices. Representation switching is necessary for that example, not a universal solution.
+
+The actual mixed source now has complete finite projection and a bounded projection/watched hybrid. Minimum positive-negative incidence product chooses the next pivot. The hybrid stops at a raw-pair ceiling and reserves a share for the remaining exact source; it can return UNKNOWN. The source is [mixed certificate owner](../../../scripts/check_pnp_mixed_source_certificate_20261129.js), and the native proof body is [pivotProjection_exact](https://github.com/chboishabba/dashi_lean4/blob/d7852d78ad9dfa847310a0b4778855a03abd193d/Welds/PNPFrontierResolutionExact.lean). Neither the new factorized observation nor native one-pivot proof has been separately kernel certified. No generic elimination format is made a mandatory terminal.
+
+## 6. C1 — the aggregate acquisition theorem
+
+Paper 0's ordinary scalar comparison gives a precise reusable constraint on any source-conditioned recovery policy. Let L be original bit length. At actual acquisition stages j, let W_j be nonnegative remaining integral potential, and let w_j be the charged work including failed probes, normalization, witness maps and verification. Suppose the policy maintains original witness existence, has a verified exit at W=0, and has a uniform computable initial W_0<=2^b(L) for a polynomial b. If on every nonterminal stage it proves
+
+    W_(j+1) <= (1-1/p(L)) W_j
+
+for a fixed polynomial p>=1, then at most ceil(p(L)(b(L)+1) ln 2)+1 stages suffice. Indeed W_j<=W_0 exp(-j/p); eventually W_j<1 and integrality forces zero. If each complete stage costs <=q(L) for a fixed polynomial q, total cost is polynomial. A more general charge-sensitive condition W_(j+1)<=exp(-w_j/P(L))W_j gives total work O(P(L)(1+log W_0)) provided the final-stage charge is bounded separately and no unpaid or zero-progress acquisition loops occur. This is the finite cumulative budget argument, not a proof of its hypotheses for SAT.
+
+The missing theorem is existence of one actual policy satisfying the above conditions (or another all-in polynomial bound) on ALL inhabited original sources, without hidden witnesses or source-dependent exponents. Use affine exits, exact component separation, signed contractions, collective corrections and nonlinear projection as alternative producers, not as mandatory sequential stages. An initial logarithmic description bound alone is not a bound on the operations required to reduce it. Explicit projection requires charging total literal volume before deduplication, pivot search, retained clauses and reverse receipt storage. A bounded-pair pivot stop controls this part only; the remaining watched residual can still be arbitrary SAT. The one-defect test in §4 makes the last-stage acquisition premise especially clear.
+
+Paper 0 gives the cumulative-budget proof, Paper 9 gives resource accounting and Paper 8 gives consumer-relative sufficiency. None supplies the missing uniform C1 hypothesis.
+
+## 7. H1 — complete-language MCSP and exact prefix recurrence
+
+Let n>=1, N=2^n, s=floor(2^(mu*n)). Define Low(n,s,x) iff an acyclic standard AND/OR/NOT circuit on n input bits, with at most s gates and no free constant wires, computes every bit of the original N-bit table x. Fix canonical address ordering. The original H machine has fixed finite control, one one-way read-only input tape and a two-way read/write work tape. Its clock is floor(c*N^(101/100)). Failure is timeout, rejection of Low, or acceptance of not-Low.
+
+HAt(mu): for every fixed machine M, positive integer coefficient c and length cutoff L, there exists n>=L and a literal original x of length 2^n with Failure.
+
+H: there exists delta>0 such that HAt(mu) holds for every 0<mu<=delta. This neighbourhood is essential to the present calibration: a statement for all positive mu is false since for mu>1 every truth table eventually has a circuit below the threshold by the elementary DNF bound. There is no assumed monotonicity of lower bounds across exact size thresholds.
+
+For a retained legal size-s circuit C that agrees with x on [0,k), define
+
+    MergeFits(C,k,b,D) :=
+        legal(D) and size(D)<=s
+        and forall i<k, D(i)=C(i)
+        and D(k)=b.
+
+Proposition 5. Under the prior-prefix invariant, this is equivalent to D agreeing with x on [0,k+1). A valid merge preserves that invariant; an empty merge implies the whole table is high. At k=N, the invariant is exactly Low. The proof is equality on the two disjoint sets i<k and i=k. This is exact across the full original language, not a planted-family recognizer. Native recurrence and exhaustive reference are in the Lean terminal owner. Exhaustive search is not a polynomial merge.
+
+### 7.1 Sample refinement and its exact scope
+
+CEGIS selects a circuit fitting retained samples, then finds a mismatch in the old prefix via a compact symbolic miter. Each mismatch adds a previously unseen address; exact sample UNSAT proves no merge exists. Refusal is UNKNOWN. At most k mismatches occur.
+
+Proposition 6. Let k=N-1, old C be zero, target be the singleton 1_{i=k}. Its circuit has n-1 AND gates. Each alternative D_j=1_{i=k} OR 1_{i=j}, j<k, uses at most 3n-1 gates. A legal adversarial sample selector can return an alternative at every unsampled j, causing N-1 refinements. Rebuilding explicit samples then has quadratic cumulative sample volume. The same family fits s for every fixed mu>0 at large n. This proves a worst-case permitted strategy trace, NOT a lower bound on the ordinary watched selector, let alone all machines. A singleton patch can immediately solve this example. Section69's older B2 patch is a donor, not an identification of B2 gate cost with the standard basis.
+
+### 7.2 Global acquisition of selectors
+
+Let S be selector bits for the padded legal standard circuit family, a an original address and u gate auxiliaries. Build D(S,a,u) for a<k and disagreement of the candidate with the retained circuit. Using the shared selector IDs, Bad(S)=exists a,u D(S,a,u) is its exact projection. With A(S,v) the incoming bit constraint, the merge existence is
+
+    exists S,v [ A(S,v) AND NOT Bad(S) ].
+
+This is an explicit quantifier-elimination route: eliminate the existential counterexample coordinates before negation. It retains the correct quantifier order and can avoid mandatory one-address-at-a-time refinement. If Bad is represented as a CNF, its negation is the disjunction of falsified clauses, encoded by fresh selector-local certificate bits. An empty Bad conjunction makes all selectors bad, an empty Bad clause makes none bad. Positive global merge output is checked by the original miter; empty decisions rely on exact transformation and residual UNSAT replay. The route may be expensive, and current bounded results show greater logical work on some small controls. No universal improvement is inferred.
+
+Actual [standard selector compiler](../../../scripts/check_pnp_section103_full_circuit_hit_20261202.js), [miter](../../../scripts/check_pnp_section111_compact_miter_20261203.js), [complete prefix runner](../../../scripts/check_pnp_terminal_prefix_merge.js). Native all-selector compiler and quantifier projection proof remain unpaid.
+
+## 8. Actual execution, lower bounds and magnification
+
+A correct ordinary machine must distinguish every low/high pair it accepts or rejects, including adversarial input order and all three failure arms. Exact same-configuration prefix and work-cut splices constrain candidate histories; previous roadmap sections prove finite crossing lemmas and scoped counting controls. However, a collision in a reduced observation does not imply collision of the full machine configuration. A pure read-count or one-cut information lower bound cannot on its own give an unbounded ratio to N^1.01. A known periodic/labelled promise family admits ordinary efficient recognizers; hardness of a restricted representation does not establish complete-language H.
+
+McKay–Murray–Williams and Cheraghchi–Hirahara–Myrisiotis–Yoshida (CHMY) give the relevant external hardness magnification calibration. CHMY's one-work-tape lower bounds at larger thresholds are not a proof at the arbitrarily small threshold needed here. The repository's conditional opposing construction under P=NP uses PH collapse: the compact merge predicate is a polynomially described exists-forall circuit question in n+s, so a fixed polynomial-time decision procedure and bit-by-bit selector recovery exist under that assumption. On the original stream, retain one circuit, archive input if needed to find the length, use local scratch and perform the exact update at each bit. For a fixed total polynomial exponent d, choosing sufficiently small positive rational mu makes N*poly(n+s) fit the near-linear exponent, if the claimed physical implementation and archive movement costs are included in d. The published transfer is a mathematical donor; native same-model, basis, cutoff and arithmetic transport are still unpaid. The conditional algorithm is not forced to use either explicit CNF projection or the adversarial CEGIS trace.
+
+Therefore H plus calibrated transfer implies not C (and classically S after finite patch). To establish H1 requires a failure against every fixed candidate at the calibrated threshold, not an expensive trace of a chosen solver. H2 requires the actual native ordinary-machine and magnification transfer.
+
+## 9. S1 — direct inhabited misses and diagonal limits
+
+The Agda coded search owner enumerates literal canonical words up to a given bound, checks original inhabitation by finite SAT, replays the SAME fixed code at its original clock and verifies the original output. findMissWithin is an exact bounded producer. A successful receipt directly supplies the pointwise S witness; bounded exhaustion supplies no global absence claim. Increasing the bound does not prove totality. S is precisely the universal existence of a successful bound (with lower cutoff retained).
+
+Existing exact quiescent replay proves successes persist under a larger clock and misses transport to smaller clocks for the same code and source. A timeout of a meta-level miss search is not a witness against the source machine. Section35–36's literal own-Cook and nonstuttering full-scan virtual same-budget diagonal attempts are blocked by their actual budget inequalities; they cannot be revived merely by renaming a succinct formula. A genuinely different diagonal requires a proved semantic compression with all-in actual cost and cannot assume its own unknown opposite answer. No universal inhabited miss or H inhabitant is presently supplied.
+
+## 10. Reuse from the manuscript family and all-in resource contract
+
+The following owners are dependencies, not analogical claims or new premises about physics:
+
+| Donor | Actual reusable mathematical part | Boundary |
+|---|---|---|
+| [Paper 0](https://github.com/chboishabba/dashi_agda/blob/80274fc1e6f6f299fb33a30b2847c5dab7f51dbb/Docs/papers/legacy/Paper0SubmissionDraft.md) | Cumulative additive and exponential comparison | Does not supply SAT gain |
+| [Paper 7](https://github.com/chboishabba/dashi_agda/blob/80274fc1e6f6f299fb33a30b2847c5dab7f51dbb/Docs/papers/legacy/Paper7TerminalCompositionDraft.md) | Explicit premise-to-terminal composition | No new computational premise |
+| [Paper 8](https://github.com/chboishabba/dashi_agda/blob/80274fc1e6f6f299fb33a30b2847c5dab7f51dbb/Docs/papers/live/Paper8UnificationDraft.md) | Consumer factorization and fixed-operator transport | Arbitrary SAT is not fixed linear evolution |
+| [Paper 9 §10](https://github.com/chboishabba/dashi_agda/blob/80274fc1e6f6f299fb33a30b2847c5dab7f51dbb/Docs/papers/drafts/Paper9ExactCMModularJetCertificates.md) | Sum/peak cost, exact receipt construction/reopening, signed factorized execution | Slot count is not bit complexity |
+| [Paper 10](https://github.com/chboishabba/dashi_agda/blob/80274fc1e6f6f299fb33a30b2847c5dab7f51dbb/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) | Lossless signed fibres, exact chart transport | Finite linear intertwiners do not solve nonlinear compatibility |
+| [Hyperfabric universal history](../../roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md) | Actual local-step simulation and productive finite observations | Universality does not imply efficiency or divergence decidability |
+
+The actual [FibreProgramComplexityExact](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/ComputerScience/FibreProgramComplexityExact.agda) defines transitionCount, path sum, peak and head-travel consumers, not an existing polynomial bound on arbitrary paths. [EfficientRecoverableQuotientExact](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Core/EfficientRecoverableQuotientExact.agda) explicitly separates quotient, receipt length, receipt acquisition and reopening. A suitable cost audit for each actual policy run is:
+
+    total work = ingress + all acquisition attempts + all transformations
+               + all receipt writes/reads + witness reconstruction
+               + independent verification + output/serialization.
+
+Also measure peak live original/working data, scratch, copies, stack, coefficient bit lengths and literal head movement. All integer operations must be charged by operand size. No precomputed chart, unknown witness, SAT oracle, arbitrary precision arithmetic, exponential parallel processors or native proof normalization is a free ordinary-machine primitive. Source/semantic correctness and physical implementation require same-original simulation. For C2 polynomial overhead is sufficient; for H2 near-linear exponent preservation needs the stronger explicit calibration.
+
+## 11. Evidence and reproducibility
+
+The following are reported executed finite controls in pinned source ledger §§36–39, not fresh executions by this editorial revision. No extrapolation to asymptotic bounds.
+
+| Campaign | Reported exact scope |
+|---|---|
+| Majority lift | 112,320 pointwise checks; 3,484 neighbourhood controls; watched 23/24 verified, 1 UNKNOWN |
+| Single-debt full-hull | 112,128 pointwise checks, 1,689 neighbourhoods, 72 known one-defect seeds |
+| Global CNF projection | 216 finite sources, 1,057 retained-coordinate checks, 85 WITNESS, 131 EMPTY; 216 hybrid classifications |
+| Global symbolic merge | 564 selector-specific projection checks; 80 complete classifications across two modes, 22 LOW, 58 HIGH, no UNKNOWN |
+| Adversarial CEGIS | n=2..5, forced 3,7,15,31 refinements, correct original singleton returned |
+
+Run from the proof-owner repository, after checking source revisions, using the existing local Node reference commands:
+
+    node scripts/check_pnp_terminal_full_hull.js
+    node scripts/check_pnp_mixed_source_certificate_20261129.js --projection-campaign
+    node scripts/check_pnp_terminal_prefix_merge.js --global
+
+Ordinary CEGIS/adversarial campaign is the same prefix script without --global. These are exact finite JS references, not ordinary-tape timing benchmarks. Reproduce locally with the established checkpoint/timeout policy. Agda and Lean source-written proof bodies require their pinned native kernels and axiom/dependency audit; no CI or kernel is invoked by manuscript editing. Negative results involving projected emptiness require faithful projection plus replay, not merely a solver status.
+
+## 12. Remaining theorem inventory and conclusion
+
+| Terminal payment | Exact remaining theorem |
+|---|---|
+| C1 | One uniform globally acquiring policy on every inhabited original with polynomial all-in work, or direct verified polynomial witness acquisition |
+| C2/shared | Actual finite-code compilation, same original encoding/output/verification, polynomial physical cost and finite patch/model closure |
+| H1 | Universal actual-machine hitting at calibrated small thresholds, surviving all opposing complete-language strategies |
+| H2 | Native ordinary-machine model, basis, clock and published magnification transport |
+| S1 | Universal original inhabited misses or calibrated H with S transfer |
+
+C and S are competing outcomes; H is sufficient for separation under its transfer, not a third required simultaneous inhabitant. No fourth research endpoint is introduced. This manuscript contains classical constructions, exact integrations, restricted obstructions and explicit open universal hypotheses. The original P versus NP question remains unresolved. The next proof work must either construct the actual uniform global acquisition bound or derive an algorithm-independent actual computation obstruction. More conditional receivers and finite tests alone cannot close it.
+
+### References and attribution
+
+1. S. A. Cook, The complexity of theorem-proving procedures, STOC 1971, DOI [10.1145/800157.805047](https://doi.org/10.1145/800157.805047).
+2. R. M. Karp, Reducibility among combinatorial problems, 1972, DOI [10.1007/978-1-4684-2001-2_9](https://doi.org/10.1007/978-1-4684-2001-2_9). L. A. Levin, Universal sequential search problems, 1973, Math-Net.Ru ppi914.
+3. M. Davis and H. Putnam, A computing procedure for quantification theory, JACM 7(3), 1960; N. Eén and A. Biere, Effective preprocessing in SAT through variable and clause elimination, SAT 2005, [author resource](https://cca.informatik.uni-freiburg.de/bounded-variable-elimination/).
+4. S. Arora and B. Barak, Computational Complexity: A Modern Approach, 2009, DOI [10.1017/CBO9780511804090](https://doi.org/10.1017/CBO9780511804090).
+5. D. McKay, C. Murray and R. Williams, Weak lower bounds on resource-bounded compression imply strong separations of complexity classes, STOC 2019, DOI [10.1145/3313276.3316396](https://doi.org/10.1145/3313276.3316396).
+6. M. Cheraghchi, S. Hirahara, D. Myrisiotis and Y. Yoshida, One-tape Turing machine and branching program lower bounds for MCSP, STACS 2021, DOI [10.4230/LIPIcs.STACS.2021.23](https://doi.org/10.4230/LIPIcs.STACS.2021.23); ECCC TR20-103 rev. 1.
+7. S. Hirahara, NP-hardness of learning programs and partial MCSP, FOCS 2022, [ECCC TR22-119](https://eccc.weizmann.ac.il/report/2022/119/). Randomized partial-MCSP reductions do not establish deterministic complete-language H.
+8. Existing DASHI/JMD proof-source provenance and individual manuscript ledgers, as linked above. Prior art for signed support, observer factorization, variable elimination, CEGIS, classical machine models and affine elimination is retained in their original source owners. Novelty of the combined integration requires independent literature review. No claim that these established mathematical operations originated in DASHI.
+
