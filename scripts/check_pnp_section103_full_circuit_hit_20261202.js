@@ -2,10 +2,11 @@
 function kernel(Mix){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"endpoint")};
  function compile(M,q,n,s,T,B,terminal=false,alphabet=3,query='low-failure',target=null){
-  ck([q,n,s,T,alphabet].every(Number.isSafeInteger)&&q>0&&n>0&&n<=12&&s>=0&&T>=0&&alphabet>=3);
+  ck([q,n,s,T,alphabet].every(Number.isSafeInteger)&&q>0&&n>0&&n<=(query==='samples'?256:12)&&s>=0&&T>=0&&alphabet>=3);
   const N=2**n,F=[[-1]],nodes=[null,null],memo=new Map(),inputs=[],zero=1,one=-1,offset=terminal?0:2,free=terminal&&(query==='accept'||query==='timeout');
-  ck(!terminal||['low-failure','membership','accept','timeout'].includes(query),'query');
+  ck(!terminal||['low-failure','membership','accept','timeout','samples'].includes(query),'query');
   if(query==='membership')ck(terminal&&T===0&&typeof target==='bigint'&&target>=0n&&target<(1n<<BigInt(N)),'membership target');
+  if(query==='samples')ck(terminal&&T===0&&Array.isArray(target)&&target.every(z=>Array.isArray(z)&&z.length===2&&typeof z[0]==='bigint'&&z[0]>=0n&&z[0]<(1n<<BigInt(n))&&(z[1]===0||z[1]===1)),'sample target');
   function add(c){B.pay(1+c.length);F.push(c)}
   function alloc(z){B.pay();nodes.push(z);return nodes.length-1}
   function input(){let x=alloc(null);inputs.push(x);return x}
@@ -15,7 +16,7 @@ function kernel(Mix){
   function choice(k){return seq(Math.ceil(Math.log2(k))).map(input)}
   function select(L,S){if(!S.length)return L[0];let A=L.concat(seq(2**S.length-L.length).map(()=>L.at(-1)));for(let x of S){let C=[];for(let j=0;j<A.length;j+=2)C.push(mux(x,A[j],A[j+1]));A=C}return A[0]}
   const choices=seq(free?0:s).map(i=>({a:choice(n+offset+i),b:choice(n+offset+i),op:seq(terminal?2:4).map(input)})),out=free?[]:choice(n+offset+s);
-  let words=free?seq(N).map(input):seq(N).map(i=>{let V=[...(terminal?[]:[zero,one]),...seq(n).map(j=>i>>j&1?one:zero)];for(let c of choices){let a=select(V,c.a),b=select(V,c.b);V.push(terminal?select([and(a,b),or(a,b),-a],c.op):select(c.op,[b,a]))}return select(V,out)});
+  let words=free?seq(N).map(input):(query==='samples'?target.map(z=>z[0]):seq(N).map(BigInt)).map(i=>{B.pay(1+n);let V=[...(terminal?[]:[zero,one]),...seq(n).map(j=>i>>BigInt(j)&1n?one:zero)];for(let c of choices){let a=select(V,c.a),b=select(V,c.b);V.push(terminal?select([and(a,b),or(a,b),-a],c.op):select(c.op,[b,a]))}return select(V,out)});
   let Q=new Map([["0,0,0",{h:0,p:0,s:0,w:one}]]),V=new Map(),R=zero,A=zero;
   const blank=()=>seq(alphabet).map(i=>i===2?one:zero);
   for(let t=0;t<T&&Q.size;t++){
@@ -33,11 +34,11 @@ function kernel(Mix){
    for(let [h,v] of H){let C=V.get(h)??blank();V.set(h,C.map((a,i)=>or(and(a,-v),W.get(h)[i])))}
    Q=next;
   }
-  if(!terminal)add([R]);else if(query==='low-failure')add([-A]);else if(query==='accept')add([A]);else if(query==='timeout'){add([-A]);add([-R])}else for(let i=0;i<N;i++)add([target>>BigInt(i)&1n?words[i]:-words[i]]);
+  if(!terminal)add([R]);else if(query==='low-failure')add([-A]);else if(query==='accept')add([A]);else if(query==='timeout'){add([-A]);add([-R])}else if(query==='samples')for(let i=0;i<target.length;i++)add([target[i][1]?words[i]:-words[i]]);else for(let i=0;i<N;i++)add([target>>BigInt(i)&1n?words[i]:-words[i]]);
   const nv=nodes.length-1;
   function get(x,z){return Number((x>>BigInt(Math.abs(z)-1))&1n)===Number(z>0)}
   function extend(seed){let x=0n;for(let j=0;j<inputs.length;j++)if(seed>>BigInt(j)&1n)x|=1n<<BigInt(inputs[j]-1);for(let j=2;j<nodes.length;j++){let a=nodes[j];if(a&&a.every(z=>get(x,z)))x|=1n<<BigInt(j-1)}return terminal?{x,reject:get(x,R),accept:get(x,A),timeout:!get(x,R)&&!get(x,A),bad:!get(x,A)}:{x,reject:get(x,R)}}
-  function decode(x){if(free)return {word:String(words.reduce((a,z,i)=>a|(BigInt(get(x,z))<<BigInt(i)),0n))};function num(S){return S.reduce((a,v,i)=>a+(get(x,v)?2**i:0),0)}let gates=choices.map((c,i)=>{let a=Math.min(num(c.a),n+offset-1+i),b=Math.min(num(c.b),n+offset-1+i),op=terminal?[8,14,3,3][num(c.op)]:num(c.op);return [op,a,terminal&&op===3?a:b]}),o=Math.min(num(out),n+offset-1+s),word=words.reduce((a,z,i)=>a|(BigInt(get(x,z))<<BigInt(i)),0n);return {gates,out:o,word:String(word)}}
+  function decode(x){if(free)return {word:String(words.reduce((a,z,i)=>a|(BigInt(get(x,z))<<BigInt(i)),0n))};function num(S){return S.reduce((a,v,i)=>a+(get(x,v)?2**i:0),0)}let gates=choices.map((c,i)=>{let a=Math.min(num(c.a),n+offset-1+i),b=Math.min(num(c.b),n+offset-1+i),op=terminal?[8,14,3,3][num(c.op)]:num(c.op);return [op,a,terminal&&op===3?a:b]}),o=Math.min(num(out),n+offset-1+s),word=words.reduce((a,z,i)=>a|(BigInt(get(x,z))<<BigInt(i)),0n);return query==='samples'?{gates,out:o,sampleWord:String(word)}:{gates,out:o,word:String(word)}}
   function encode(p){if(free){let w=BigInt(p.word);ck(w>=0n&&w<(1n<<BigInt(N)));return w}ck(p.gates.length<=s&&p.out>=0&&p.out<n+offset+p.gates.length,"code size");let seed=0n,j=0;
    function put(v,w){ck(Number.isSafeInteger(v)&&v>=0&&v<2**w,"code field");seed|=BigInt(v)<<BigInt(j);j+=w}
    for(let i=0;i<s;i++){let [op,a,b]=p.gates[i]??[terminal?8:0,0,0];ck(a>=0&&a<n+offset+i&&b>=0&&b<n+offset+i);if(terminal)ck(op===8||op===14||(op===3&&a===b),"standard gate");put(a,choices[i].a.length);put(b,choices[i].b.length);put(terminal?[8,14,3].indexOf(op):op,terminal?2:4)}
@@ -47,7 +48,14 @@ function kernel(Mix){
  function recover(C,M,tape,N,T,cap){let z=Mix.unitGeometrySolve(C.nv,C.F,cap,"watched");if(z.status==="EMPTY"){try{let B=new Mix.Work(cap);ck(Mix.verifyUnit(C.nv,C.F,z.receipt,B),"independent empty replay");return {status:"EMPTY",work:z.work,replay:cap-B.left}}catch(e){if(e instanceof Mix.Refusal)return {status:"UNKNOWN",reason:"replay cap",work:z.work};throw e}}if(z.status!=="WITNESS")return {status:z.status,work:z.work??null};let x=BigInt(z.witness);ck(Mix.valid(C.F,x),"original CNF");let p=C.decode(x),n=Math.log2(N),word=0n;for(let j=0;j<N;j++){let V=[0,1,...seq(n).map(i=>j>>i&1)];for(let [op,a,b] of p.gates){ck(a<V.length&&b<V.length&&a>=0&&b>=0&&op>=0&&op<16);V.push(op>>(2*V[a]+V[b])&1)}if(V[p.out])word|=1n<<BigInt(j)}ck(String(word)===p.word,"independent B2 replay");ck(tape.run(M,i=>Number(BigInt(p.word)>>BigInt(i)&1n),N,T).rows.at(-1)[3]===-2,"literal reject");return {status:"WITNESS",...p,work:z.work??null}}
  // Literal terminal replay independent of symbolic transition DAG.
  function terminalRun(M,n,w,T,B=null){let p=0,h=0,q=0,V=new Map();for(let t=0;t<T&&q>=0;t++){if(B)B.pay();let [r,a,d,c]=M.step(q,V.get(h)??2,p<2**n?Number(w>>BigInt(p)&1n):2);V.set(h,a);h+=d;p+=Number(c&&p<2**n);q=r}return q===-1?'accept':q===-2?'reject':'timeout'}
- function standardReplay(n,C,B=null){let word=0n;for(let i=0;i<2**n;i++){if(B)B.pay(1+n+C.gates.length);let V=seq(n).map(j=>i>>j&1);for(let [op,a,b] of C.gates){ck(Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=0&&b>=0&&a<V.length&&b<V.length&&(op===8||op===14||(op===3&&a===b)),"original standard gate");V.push(op>>(2*V[a]+V[b])&1)}ck(Number.isSafeInteger(C.out)&&C.out>=0&&C.out<V.length);word|=BigInt(V[C.out])<<BigInt(i)}return word}
+ function standardAt(n,C,address,B=null){
+  ck(Number.isSafeInteger(n)&&n>0&&n<=256&&typeof address==='bigint'&&address>=0n&&address<(1n<<BigInt(n)),'address');
+  if(B)B.pay(1+n+C.gates.length);
+  let V=seq(n).map(j=>Number(address>>BigInt(j)&1n));
+  for(let [op,a,b] of C.gates){ck(Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=0&&b>=0&&a<V.length&&b<V.length&&(op===8||op===14||(op===3&&a===b)),'original standard gate');V.push(op>>(2*V[a]+V[b])&1)}
+  ck(Number.isSafeInteger(C.out)&&C.out>=0&&C.out<V.length);return V[C.out]
+ }
+ function standardReplay(n,C,B=null){ck(n<=12,'literal full table diagnostic bound');let w=0n;for(let i=0;i<2**n;i++)w|=BigInt(standardAt(n,C,BigInt(i),B))<<BigInt(i);return w}
  // Bind the exact source to an immutable literal transition table.
  const bound=new WeakMap();
  function snapshot(M,q,alphabet,B){
@@ -72,7 +80,9 @@ function kernel(Mix){
   }
   if(z.status!=='WITNESS')return {status:'UNKNOWN'};
   let x=BigInt(z.witness);B.pay(1+C.nv+F.reduce((a,c)=>a+1+c.length,0));ck(Mix.valid(F,x),'original CNF');
-  let p=C.decode(x),w=BigInt(p.word),{M,n,s,T,query,target}=spec;
+  let p=C.decode(x),{M,n,s,T,query,target}=spec;
+  if(query==='samples'){ck(p.gates.length<=s,'gate cap');for(let [i,b] of target)ck(standardAt(n,p,i,B)===b,'literal sample replay');return {status:'WITNESS',gates:p.gates,out:p.out}}
+  let w=BigInt(p.word);
   if(query==='membership'||query==='low-failure'){
    ck(p.gates.length<=s&&standardReplay(n,p,B)===w,'independent standard replay');
    if(query==='membership'){ck(w===target,'membership target');return {status:'WITNESS',...p}}
@@ -165,7 +175,13 @@ function kernel(Mix){
    empty(C,P.accepted,blocks);return done('VERIFIED')
   }catch(e){if(e instanceof Mix.Refusal||e instanceof RangeError)return done('UNKNOWN');return done('REJECTED')}
  }
- return {compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay}
+ function compileSamples(n,s,samples,B){
+  B.pay(1+samples.length);
+  const target=Object.freeze(samples.map(z=>Object.freeze([...z])));
+  return compileBound(null,1,n,s,0,B,3,'samples',target)
+ }
+ function solveSamples(n,s,samples,B){return solveBound(compileSamples(n,s,samples,B),B)}
+ return {compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
