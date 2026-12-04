@@ -72,6 +72,88 @@ def catalogue(paths,dt,scenarios):
                 physical_admission=False,decision='INDETERMINATE')
 
 
+
+def leverage_direction(gradient, drag, duration, radius=None):
+    """Coarse local joint work optimum g*d - 4*d^T G*d/T.
+    Gradient is the cycle WORK gradient (not instantaneous power).
+    Only strict positive drag metric admitted; reopen free/null directions.
+    Use the actual material coordinate tangent and replay full history.
+    """
+    g,G=np.asarray(gradient,float),np.asarray(drag,float)
+    if g.ndim!=1 or not len(g) or G.shape!=(len(g),len(g)) or not all(np.isfinite(x).all() for x in (g,G)) or not np.allclose(G,G.T) or np.linalg.eigvalsh(G).min()<=0 or not np.isfinite(duration) or duration<=0:
+        raise ValueError("positive common drag metric and duration required")
+    z=np.linalg.solve(G,g);L=float(np.sqrt(max(0.,g@z)))
+    d=duration*z/8
+    if radius is not None:
+        if not np.isfinite(radius) or radius<0:raise ValueError("reachable radius")
+        if L*duration/8>radius:d=z*(radius/L)
+    work=float(g@d);loss=drag_floor(d,G,duration)
+    return dict(displacement=d,dual_sensitivity=L,linear_benefit_J=work,
+                drag_floor_J=loss,linear_relaxed_increment_J=work-loss,
+                physical_admission=False,local_only=True)
+
+
+def excursion_optimum(gain_W, duration_s, hurdle_J, drag_distance_squared=None):
+    """Solve coarse held-state excursion, not an actual physical path.
+    Constant driver; transition work benefit equals reference (zero
+    increment); holding gives gain_W; equal straight outward/return
+    segments minimize constant-metric drag 4*d²/t. No hidden extra work:
+    hurdle includes passive gap, target, and ALL non-drag incremental
+    costs. If omitted d², return inverse budget, not a chosen actuator.
+    No assertion of physical reachability, speed or transition response.
+    """
+    g,T,h=map(float,(gain_W,duration_s,hurdle_J))
+    if not np.isfinite([g,T,h]).all() or T<=0 or h<0:
+        raise ValueError("excursion scope")
+    can=g>0 and g*T>=h
+    cap=(g*T-h)**2/(16*g) if can else None
+    result=dict(gain_W=g,duration_s=T,hurdle_J=h,
+                max_drag_distance_squared=cap,
+                normalized_drag_budget=None if cap is None else cap/(g*T*T),
+                ideal_zero_drag_target_possible=can,
+                physical_admission=False,restoration_certified=False)
+    if drag_distance_squared is not None:
+        d2=float(drag_distance_squared)
+        if not np.isfinite(d2) or d2<0:raise ValueError("drag distance squared")
+        if g<=0:
+            result.update(transition_s=None,hold_s=None,excursion_margin_J=None,
+                          best_with_no_excursion_J=0.,target_possible_by_excursion=False)
+        else:
+            t=min(T,2*np.sqrt(d2/g));loss=0. if d2==0 else 4*d2/t
+            benefit=g*(T-t)-loss
+            result.update(transition_s=t,hold_s=T-t,drag_floor_J=loss,
+                          excursion_margin_J=benefit-h,
+                          best_with_no_excursion_J=max(0.,benefit),
+                          target_possible_by_excursion=benefit>=h)
+    return result
+
+
+def model_catalogue_inverse(rows, fractions, reference, passive_indices, duration_s,
+                            target_increment_W, extra_cost_W):
+    """One fixed external driver, one common receiver fraction vector.
+    Rows are modeled route powers, not receiver power measurements.
+    Compare every state to reference AND best declared passive state.
+    No interpolation or inferred physical actuator distance.
+    """
+    P,f=np.asarray(rows,float),np.asarray(fractions,float)
+    T,h,c=map(float,(duration_s,target_increment_W,extra_cost_W))
+    if P.ndim!=2 or not P.size or f.shape!=(P.shape[1],) or not np.isfinite(P).all() or not np.isfinite(f).all() or np.min(P)<0 or np.min(f)<0 or np.max(f)>1 or not np.isfinite([T,h,c]).all() or T<=0 or h<0 or c<0:
+        raise ValueError("common route support")
+    if type(reference)!=int or not 0<=reference<len(P) or not passive_indices or any(type(i)!=int or not 0<=i<len(P) for i in passive_indices):
+        raise ValueError("passive/reference scope")
+    u=P@f;best=max(float(u[i]) for i in passive_indices)
+    gap=max(0.,best-u[reference])
+    hurdle=T*(gap+h+c)
+    candidates=[]
+    for j,g in enumerate(u-u[reference]):
+        z=excursion_optimum(g,T,hurdle)
+        candidates.append(dict(index=j,useful_reference_W=float(u[reference]),
+                               candidate_held_useful_W=float(u[j]),**z))
+    return dict(passive_best_W=best,passive_gap_W=float(gap),reference_index=reference,
+                candidates=candidates,physical_admission=False,
+                actual_drag_and_reachability_unresolved=True)
+
+
 def selftest():
     rng=np.random.default_rng(369); checks=0
     for _ in range(16):
@@ -98,6 +180,12 @@ def selftest():
                 assert o['absolute']<=o['restored_ceiling']['net_upper']+1e-10; checks+=1
                 cp=o['candidate_periodic']; cost=scenarios[o['scenario']]['other_costs'][r['index']]
                 assert np.isclose(o['absolute'],cp['natural']-cp['environment']-cp['parasitic']-cp['drag']-(cp['charged']-cp['controller'])-cost); checks+=1
+    z=leverage_direction([8.],[[1.]],1.)
+    assert np.allclose(z["displacement"],[1.]) and np.isclose(z["linear_relaxed_increment_J"],4.);checks+=1
+    z=excursion_optimum(16,2,16,1)
+    assert z["max_drag_distance_squared"]==1 and np.isclose(z["excursion_margin_J"],0);checks+=1
+    z=model_catalogue_inverse([[9,1],[8,1]],[1,1],1,[0,1],1,1,0)
+    assert not any(a["ideal_zero_drag_target_possible"] for a in z["candidates"]);checks+=1
     print(f'{checks}/{checks} conditional catalogue controls PASS')
 
 if __name__=='__main__': selftest()
