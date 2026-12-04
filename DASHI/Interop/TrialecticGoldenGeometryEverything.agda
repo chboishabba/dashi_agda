@@ -61,3 +61,6 @@ import DASHI.Physics.QuantumSensors.NVExcitedDoubletInvariantExact
 import DASHI.Physics.QuantumSensors.NVFiveLevelSourceSteadyAndHistoryExact
 
 import DASHI.Physics.QuantumSensors.NVCayleyTotalReciprocalExact
+
+import DASHI.Physics.YangMills.BalabanCyclicFullWindingExact
+import DASHI.Foundations.GoldenCutProjectLatticeReopeningExact

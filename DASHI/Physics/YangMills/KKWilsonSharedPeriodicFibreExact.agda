@@ -18,6 +18,7 @@ import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as E
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.BalabanClayT2PeriodicBlockPolymerCarrierExact as P
 import DASHI.Physics.YangMills.BalabanClayT2PeriodicAdjacencyBFSExact as Adj
+import DASHI.Physics.YangMills.BalabanCyclicFullWindingExact as Cycle
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicBondPathBianchiExact as Bond
 import DASHI.Physics.YangMills.BalabanClayGate4PeriodicOrientedLinkCovarianceExact as Cov
 import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
@@ -445,3 +446,55 @@ module _
   windingMoment : Haar.OneLinkProductHaar Link → ℝ → ℝ → Site → Layer → Horizontal → ℝ
   windingMoment source beta eta x y =
     markedEffective source beta eta (windingTrace x y)
+
+
+  endpointMatchesWalk : (m : Nat) (y : Layer) → endpoint m y ≡ Cycle.walk m y
+  endpointMatchesWalk zero y = refl
+  endpointMatchesWalk (suc m) y = endpointMatchesWalk m (next y)
+
+  windingCloses : (y : Layer) → endpoint (suc k) y ≡ y
+  windingCloses y = trans (endpointMatchesWalk (suc k) y) (Cycle.fullPeriod y)
+
+  windingTraceGauge : (U : Links) (g : Gauge) (x : Site) (y : Layer) →
+    windingTrace x y (transform U g) ≡ windingTrace x y U
+  windingTraceGauge U g x y = closedWordTrace U g x (suc k) y (windingCloses y)
+
+  -- Exact marked OS numerator on the actual retained base. No
+  -- factorization of the fine density; no assertion of fine cyclicity.
+  retain : Links → Horizontal
+  retain U = horizontal U Torus.zeroᵢ
+
+  pull : (Horizontal → ℝ) → Links → ℝ
+  pull f U = f (retain U)
+
+  retainedReflectedMark : (Horizontal → Horizontal) →
+    (Horizontal → ℝ) → (Horizontal → ℝ) → Links → ℝ
+  retainedReflectedMark theta f g U = f (theta (retain U)) *ℝ g (retain U)
+
+  retainedReflectedNumerator : Haar.OneLinkProductHaar Link → ℝ → ℝ →
+    (Horizontal → Horizontal) → (Horizontal → ℝ) → (Horizontal → ℝ) → ℝ
+  retainedReflectedNumerator source beta eta theta f g =
+    baseHaar source (markedEffective source beta eta (retainedReflectedMark theta f g))
+
+  retainedReflectedEqualsFine : (source : Haar.OneLinkProductHaar Link)
+    (beta eta : ℝ) (theta : Horizontal → Horizontal) (f g : Horizontal → ℝ) →
+    Haar.productIntegral source (markedFlat beta eta (retainedReflectedMark theta f g)) ≡
+    retainedReflectedNumerator source beta eta theta f g
+  retainedReflectedEqualsFine source beta eta theta f g =
+    markedFlatEqualsEffective source beta eta (retainedReflectedMark theta f g)
+
+  -- If the original physical time/reflection operator acts layerwise
+  -- this is its literal pullback square on every real retained mark.
+  layerwise : (Horizontal → Horizontal) → (Vertical → Vertical) → Links → Links
+  layerwise baseOp verticalOp U =
+    links (λ y → baseOp (horizontal U y)) (verticalOp (vertical U))
+
+  retainLayerwise : (baseOp : Horizontal → Horizontal)
+    (verticalOp : Vertical → Vertical) (U : Links) →
+    retain (layerwise baseOp verticalOp U) ≡ baseOp (retain U)
+  retainLayerwise baseOp verticalOp U = refl
+
+  markLayerwise : (baseOp : Horizontal → Horizontal)
+    (verticalOp : Vertical → Vertical) (f : Horizontal → ℝ) (U : Links) →
+    pull f (layerwise baseOp verticalOp U) ≡ pull (λ b → f (baseOp b)) U
+  markLayerwise baseOp verticalOp f U = refl
