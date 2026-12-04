@@ -2,6 +2,7 @@
 Public small finite fixtures; not a native kernel or resource acceptance.
 """
 from fractions import Fraction as Q
+from random import Random
 from check_shor_native_all_order_family import construct,common,geometric,product,binomial,bezout,ONE
 from check_shor_native_general_cyclotomic import add,mul,scale,divide
 from check_whole_normalization import Carrier,grid,Refusal
@@ -68,6 +69,16 @@ def conjugation_checks(C):
             assert C.star(C.times(a,b))==C.times(C.star(a),C.star(b))
             assert C.star(add(a,b))==add(C.star(a),C.star(b))
             checks+=2
+    rng=Random(2026+C.n)
+    for _ in range(12):
+        a=C.reduce([Q(rng.randrange(-4,5),3) for _ in range(2*len(C.p))])
+        b=C.reduce([Q(rng.randrange(-4,5),5) for _ in range(len(C.p))])
+        q=[Q(rng.randrange(-3,4),7) for _ in range(3)]
+        assert C.star(add(a,mul(C.p,q)))==C.star(a)
+        assert C.star(C.times(a,b))==C.times(C.star(a),C.star(b))
+        assert C.star(add(a,b))==add(C.star(a),C.star(b))
+        assert C.star(C.star(a))==a
+        checks+=4
     return checks
 
 
@@ -101,7 +112,14 @@ def main():
         m,a=matrix_checks(C);matrices+=m;adjoints+=a;stars+=conjugation_checks(C)
         for slots in ([1]*n,[1+(x%3) for x in range(n)]):
             e,y,z=original_table_controls(C,3,slots);entries+=e;accepted+=y;refused+=z
-        print('dimension',n,'PASS',flush=True)
+        # Inversion and adjoint do not identify the positive branch.
+        # Both signs give identical normalized matrix products.
+        C.alpha=scale(C.alpha,-1);C.positive_level=None
+        matrix_checks(C)
+        try:C.positive((8,))
+        except Refusal:pass
+        else:raise AssertionError('negative normalization accepted')
+        print('dimension',n,'PASS, negative branch refused',flush=True)
     assert accepted+refused==1024
     print('PASS',checks,'difference inverse/order/sum triples;',matrices,'matrix products;',adjoints,'adjoint entries;',stars,'basis conjugation comparisons;',entries,'literal amplitude entries;',accepted,'admitted;',refused,'refused',flush=True)
 if __name__=='__main__':main()
