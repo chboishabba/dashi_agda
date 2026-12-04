@@ -1,0 +1,1280 @@
+module DASHI.Algebra.Quantum.ShorNativeReciprocalSubstitutionExact where
+
+-- Prove the arbitrary-input conjugation laws from a finite certificate
+-- on the ACTUAL modulus, not from finite sampling of coefficient pairs.
+-- All evaluation and remainder operations stay in the same reduced list.
+open import DASHI.Core.Prelude
+open import Data.List.Base using (length; replicate; _++_; allFin; map)
+open import Data.Maybe.Base using (Maybe; just; nothing)
+open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
+import Data.Rational.Properties as RP
+open import Relation.Nullary using (Dec; yes; no)
+import Data.Fin.Base as Fin
+import Data.Fin.Properties as FinP
+import Data.Rational.Base as Rat
+open import Data.Nat.Base using (nonZero)
+import Data.Nat.DivMod as DM
+import Data.Nat.Solver as NatSolver
+open NatSolver.+-*-Solver using () renaming (solve to natSolve; _:+_ to _:+N_; _:*_ to _:*N_; con to conN; _:=_ to _:=N_)
+import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as A
+import DASHI.Algebra.Quantum.ShorNativeDegreePositiveExact as Degree
+import DASHI.Algebra.Quantum.ShorFiniteVectorAmplitudeRegisterExact as V
+import DASHI.Algebra.Quantum.ShorCyclicCharacterResolutionExact as R
+open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (differenceAdd; predLe; natQ)
+import DASHI.Foundations.Base369Nat as B369
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicReductionExact
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicEvaluationExact
+open import DASHI.Algebra.Quantum.ShorGeneralCyclotomicDivisionProofExact
+  using (zipLength; scaleLength; shiftLength)
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialExtensionalityExact
+  using (constantEval; evalExtensional)
+open import DASHI.Algebra.Quantum.ShorNativeNormalizedAuthorityExact using (Dimension)
+import DASHI.Algebra.Quantum.ShorNormalizedCharacterMatrixExact as M
+import DASHI.Physics.Closure.R2P227729BilinearCyclotomicPadCutExact as B
+import DASHI.Physics.Closure.R2P227729FourierObserverIncidenceExact as Pairs
+import Data.List.Relation.Binary.Permutation.Propositional as Perm
+import DASHI.Mathematics.NumberTheory.FiniteWeightedReindexExact as Reindex
+import DASHI.Crypto.ShorFiniteVectorBornWeightsExact as W
+
+open import Data.Rational.Solver using (module +-*-Solver)
+open +-*-Solver using (solve; _:+_; _:*_; con; _:=_)
+open import DASHI.Algebra.Quantum.ShorNativeAllOrderCarrierExact using (rawPower; rawPowerEval)
+open import DASHI.Algebra.Quantum.ShorNativeProperProductExact using (binomialEval; DividesP; headDivides)
+open import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact using (BuiltThrough; builtZero; builtNext)
+open import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact using (factorList; factorListEval)
+open import DASHI.Algebra.Quantum.ShorRationalPolynomialDegreeExact using (trimNonzero)
+
+module AtDimension (n : Nat) where
+  module D = Dimension n
+  module C = D.C
+  module P = D.P
+  module Q = D.Q
+  module K = D.K
+  module E = D.E
+  open D using (starList; star)
+
+  infixl 6 _+R_
+  infixl 7 _*R_
+  _+R_ = C.addR
+  _*R_ = C.mulR
+  z = C.zeroR
+  one = C.oneR
+  power = P.powerR D.reciprocal
+
+  reducedEval : ∀ a b → (∀ x → eval x a ≡ eval x b) → C.reduce a ≡ C.reduce b
+  reducedEval a b h = D.ext (D.O.R.Reflection.reduceCongruent (Q.fromEvaluation a b h))
+
+  reduceAdd : ∀ a b → C.reduce (add a b) ≡ C.reduce a +R C.reduce b
+  reduceAdd a b = D.reflect
+    (Q.trans~ (Q.sym~ (Q.reduction (add a b)))
+      (Q.trans~ (Q.add~ (Q.reduction a) (Q.reduction b))
+        (Q.reduction (add (C.coefficients (C.reduce a)) (C.coefficients (C.reduce b))))))
+
+  reduceMul : ∀ a b → C.reduce (mul a b) ≡ C.reduce a *R C.reduce b
+  reduceMul a b = D.reflect
+    (Q.trans~ (Q.sym~ (Q.reduction (mul a b)))
+      (Q.trans~ (Q.mul~ (Q.reduction a) (Q.reduction b))
+        (Q.reduction (mul (C.coefficients (C.reduce a)) (C.coefficients (C.reduce b))))))
+
+  scalar : ℚ → C.Reduced
+  scalar a = C.reduce (a ∷ [])
+
+  scalarZero : scalar 0ℚ ≡ z
+  scalarZero = reducedEval (0ℚ ∷ []) [] (λ x → constantEval x 0ℚ)
+
+  scalarAdd : ∀ a b → scalar (a ⊕ b) ≡ scalar a +R scalar b
+  scalarAdd a b = trans (reducedEval ((a ⊕ b) ∷ []) (add (a ∷ []) (b ∷ []))
+    (λ x → trans (constantEval x (a ⊕ b))
+      (sym (trans (evalAdd x (a ∷ []) (b ∷ []))
+        (cong₂ _⊕_ (constantEval x a) (constantEval x b))))))
+    (reduceAdd (a ∷ []) (b ∷ []))
+
+  scalarMul : ∀ a b → scalar (a ⊗ b) ≡ scalar a *R scalar b
+  scalarMul a b = trans (reducedEval ((a ⊗ b) ∷ []) (mul (a ∷ []) (b ∷ []))
+    (λ x → trans (constantEval x (a ⊗ b))
+      (sym (trans (evalMul x (a ∷ []) (b ∷ []))
+        (cong₂ _⊗_ (constantEval x a) (constantEval x b))))))
+    (reduceMul (a ∷ []) (b ∷ []))
+
+  powerAdd : ∀ a b → power (a + b) ≡ power a *R power b
+  powerAdd zero b = sym (D.mulLeft (power b))
+  powerAdd (suc a) b = trans (cong (D.reciprocal *R_) (powerAdd a b))
+    (sym (D.mulAssoc D.reciprocal (power a) (power b)))
+
+  leadingZero : ∀ as → starList (0ℚ ∷ as) ≡ starList as
+  leadingZero as rewrite scalarZero | D.zeroLeft (power (length as)) = D.addLeft (starList as)
+
+  starTrim : ∀ as → starList (trim as) ≡ starList as
+  starTrim [] = refl
+  starTrim (a ∷ as) with RP._≟_ a 0ℚ
+  ... | yes refl = trans (starTrim as) (sym (leadingZero as))
+  ... | no _ = refl
+
+  starPad : ∀ k as → starList (replicate k 0ℚ ++ as) ≡ starList as
+  starPad zero as = refl
+  starPad (suc k) as = trans (leadingZero (replicate k 0ℚ ++ as)) (starPad k as)
+
+  starZip : ∀ as bs → length as ≡ length bs →
+    starList (zipAdd as bs) ≡ starList as +R starList bs
+  starZip [] [] h = sym (D.addLeft z)
+  starZip [] (_ ∷ _) ()
+  starZip (_ ∷ _) [] ()
+  starZip (a ∷ as) (b ∷ bs) h rewrite zipLength as bs (suc-injective h)
+    | scalarAdd a b | starZip as bs (suc-injective h) | sym (suc-injective h) =
+    trans (cong (_+R (starList as +R starList bs))
+      (D.distribR (scalar a) (scalar b) (power (length as))))
+      (B.sumShuffle4 (M.ops D.authority) D.laws
+        (scalar a *R power (length as)) (scalar b *R power (length as))
+        (starList as) (starList bs))
+
+  starAddRaw : ∀ as bs → starList (add as bs) ≡ starList as +R starList bs
+  starAddRaw as bs = trans (starTrim (zipAdd pa pb))
+    (trans (starZip pa pb (padsEqual as bs))
+      (cong₂ _+R_ (starPad (length bs ∸ length as) as) (starPad (length as ∸ length bs) bs)))
+    where
+      pa = replicate (length bs ∸ length as) 0ℚ ++ as
+      pb = replicate (length as ∸ length bs) 0ℚ ++ bs
+
+  starScale : ∀ a as → starList (scale a as) ≡ scalar a *R starList as
+  starScale a [] = sym (D.zeroRight (scalar a))
+  starScale a (b ∷ bs) rewrite scaleLength a bs | scalarMul a b | starScale a bs =
+    trans (cong (_+R (scalar a *R starList bs))
+      (D.mulAssoc (scalar a) (scalar b) (power (length bs))))
+      (sym (D.distribL (scalar a) (scalar b *R power (length bs)) (starList bs)))
+
+  starZeros : ∀ k → starList (replicate k 0ℚ) ≡ z
+  starZeros zero = refl
+  starZeros (suc k) = trans (leadingZero (replicate k 0ℚ)) (starZeros k)
+
+  starShift : ∀ as k → starList (shift as k) ≡ starList as *R power k
+  starShift [] k = trans (starZeros k) (sym (D.zeroLeft (power k)))
+  starShift (a ∷ as) k rewrite shiftLength as k | powerAdd (length as) k | starShift as k =
+    trans (cong (_+R (starList as *R power k))
+      (sym (D.mulAssoc (scalar a) (power (length as)) (power k))))
+      (sym (D.distribR (scalar a *R power (length as)) (starList as) (power k)))
+
+  mulSwap : ∀ a b c → (a *R b) *R c ≡ (a *R c) *R b
+  mulSwap a b c = trans (D.mulAssoc a b c)
+    (trans (cong (a *R_) (D.mulComm b c)) (sym (D.mulAssoc a c b)))
+
+  starMulRaw : ∀ as bs → starList (mul as bs) ≡ starList as *R starList bs
+  starMulRaw [] bs = sym (D.zeroLeft (starList bs))
+  starMulRaw (a ∷ as) bs = trans (starAddRaw (shift (scale a bs) (length as)) (mul as bs))
+    (trans (cong₂ _+R_
+      (trans (starShift (scale a bs) (length as))
+        (cong (_*R power (length as)) (starScale a bs)))
+      (starMulRaw as bs))
+      (trans (cong (_+R (starList as *R starList bs))
+        (mulSwap (scalar a) (starList bs) (power (length as))))
+        (sym (D.distribR (scalar a *R power (length as)) (starList as) (starList bs)))))
+
+  -- All-rational polynomial equality reflects to literal trim equality.
+  -- This lets the reciprocal substitution consume actual quotient
+  -- witnesses without evaluating at a rational approximation of a root.
+  starRespect : ∀ a b → (∀ x → eval x a ≡ eval x b) → starList a ≡ starList b
+  starRespect a b h = trans (sym (starTrim a))
+    (trans (cong starList (evalExtensional a b h)) (starTrim b))
+
+  -- Uniform reciprocal-modulus vanishing. We only require regularity
+  -- of the proper factors at the reciprocal root, not a field law.
+  starOne : starList (1ℚ ∷ []) ≡ one
+  starOne = trans (cong (_+R z) (D.mulRight one)) (D.addRight one)
+
+  starPower : ∀ k → starList (rawPower k) ≡ power k
+  starPower k = trans (starShift (1ℚ ∷ []) k)
+    (trans (cong (_*R power k) starOne) (D.mulLeft (power k)))
+
+  starBinomialPlus : ∀ k → starList (xnMinusOne k) +R one ≡ power k
+  starBinomialPlus k = trans (cong (starList (xnMinusOne k) +R_) (sym starOne))
+    (trans (sym (starAddRaw (xnMinusOne k) (1ℚ ∷ [])))
+      (trans (starRespect (add (xnMinusOne k) (1ℚ ∷ [])) (rawPower k) identity)
+        (starPower k)))
+    where
+      identity : ∀ x → eval x (add (xnMinusOne k) (1ℚ ∷ [])) ≡ eval x (rawPower k)
+      identity x rewrite evalAdd x (xnMinusOne k) (1ℚ ∷ [])
+        | binomialEval k x | constantEval x 1ℚ | rawPowerEval k x =
+        solve 1 (λ t → t :+ con (negR 1ℚ) :+ con 1ℚ := t) refl (pow x k)
+
+  reciprocalRoot : D.reciprocal *R C.rootR ≡ one
+  reciprocalRoot = trans (cong (D.reciprocal *R_) (sym (D.mulRight C.rootR)))
+    (trans (sym (D.ext (D.O.rootPowerAdd (fourIndex n) 1)))
+      (trans (cong P.rootPowerR (+-comm (fourIndex n) 1))
+        (D.ext D.O.rootCycle)))
+
+  reciprocalPower : ∀ k → power k *R P.rootPowerR k ≡ one
+  reciprocalPower zero = D.mulRight one
+  reciprocalPower (suc k) =
+    trans (B.productShuffle4 (M.ops D.authority) D.laws
+      D.reciprocal (power k) C.rootR (P.rootPowerR k))
+      (trans (cong₂ _*R_ reciprocalRoot (reciprocalPower k)) (D.mulRight one))
+
+  fullReciprocal : power D.fullOrder ≡ one
+  fullReciprocal = trans (sym (D.mulRight (power D.fullOrder)))
+    (trans (cong (power D.fullOrder *R_) (sym (D.ext D.O.rootCycle)))
+      (reciprocalPower D.fullOrder))
+
+  fullBinomialZero : starList (xnMinusOne D.fullOrder) ≡ z
+  fullBinomialZero = D.cancel one _ _
+    (trans (D.addComm one (starList (xnMinusOne D.fullOrder)))
+      (trans (starBinomialPlus D.fullOrder)
+        (trans fullReciprocal (sym (D.addRight one)))))
+
+  Regular : C.Reduced → Set
+  Regular a = ∀ x → a *R x ≡ z → x ≡ z
+
+  regularOne : Regular one
+  regularOne x h = trans (sym (D.mulLeft x)) h
+
+  regularMul : ∀ a b → Regular a → Regular b → Regular (a *R b)
+  regularMul a b ra rb x h = rb x (ra (b *R x)
+    (trans (sym (D.mulAssoc a b x)) h))
+
+  -- From (r^k-1)x=0 obtain r^k x=x, then z^k x=x, and use
+  -- the original positive-root difference inverse to conclude x=0.
+  smallerRegular : ∀ k → suc k ≤ fourIndex n →
+    Regular (starList (xnMinusOne (suc k)))
+  smallerRegular k le x h with D.O.differenceInverse k le
+  ... | w , witness = D.Characters.fixedZero (P.rootPowerR (suc k)) w x
+    (D.ext witness) positiveFixed
+    where
+      b = starList (xnMinusOne (suc k))
+      r = power (suc k)
+      t = P.rootPowerR (suc k)
+
+      reciprocalFixed : r *R x ≡ x
+      reciprocalFixed = trans (cong (_*R x) (sym (starBinomialPlus (suc k))))
+        (trans (D.distribR b one x)
+          (trans (cong₂ _+R_ h (D.mulLeft x)) (D.addLeft x)))
+
+      positiveFixed : t *R x ≡ x
+      positiveFixed = trans (cong (t *R_) (sym reciprocalFixed))
+        (trans (sym (D.mulAssoc t r x))
+          (trans (cong (_*R x)
+            (trans (D.mulComm t r) (reciprocalPower (suc k)))) (D.mulLeft x)))
+
+  -- Divisor of a regular element is regular. The polynomial
+  -- evaluation witness is consumed BEFORE descending substitution.
+  regularDivisor : ∀ p f → DividesP p f → Regular (starList f) → Regular (starList p)
+  regularDivisor p f (q , h) rf x hx = rf x
+    (trans (cong (_*R x)
+      (trans (starRespect f (mul p q)
+        (λ t → trans (h t) (sym (evalMul t p q)))) (starMulRaw p q)))
+      (trans (D.mulComm (starList p *R starList q) x)
+        (trans (sym (D.mulAssoc x (starList p) (starList q)))
+          (trans (cong (_*R starList q) (trans (D.mulComm x (starList p)) hx))
+            (D.zeroLeft (starList q))))))
+
+  properRegular : ∀ {k t} → BuiltThrough k t → k ≤ fourIndex n →
+    Regular (starList (factorList D.fullOrder t))
+  properRegular builtZero le x h = regularOne x
+    (trans (cong (_*R x) (sym starOne)) h)
+  properRegular (builtNext {d} {prev} {phi} old step conserved) le
+    with divides (suc d) D.fullOrder
+  ... | false = properRegular old (≤-trans (n≤1+n d) le)
+  ... | true = transport (starMulRaw phi (factorList D.fullOrder prev))
+    (regularMul (starList phi) (starList (factorList D.fullOrder prev))
+      (regularDivisor phi (xnMinusOne (suc d)) (headDivides d prev phi conserved)
+        (smallerRegular d le))
+      (properRegular old (≤-trans (n≤1+n d) le)))
+    where
+      transport : ∀ {a b} → a ≡ b → Regular b → Regular a
+      transport refl h = h
+
+  modulusZeroUniform : starList C.p ≡ z
+  modulusZeroUniform = properRegular D.O.previousTrace ≤-refl (starList C.p)
+    (trans (sym (starMulRaw (factorList D.fullOrder D.O.previous) C.p))
+      (trans (starRespect (mul (factorList D.fullOrder D.O.previous) C.p)
+        (xnMinusOne D.fullOrder)
+        (λ x → trans (evalMul x (factorList D.fullOrder D.O.previous) C.p)
+          (trans (cong (_⊗ eval x C.p) (factorListEval D.fullOrder D.O.previous x))
+            (D.O.conserved x)))) fullBinomialZero))
+
+  module Descend (modulusZero : starList C.p ≡ z) where
+    starReduce : ∀ a → starList a ≡ star (C.reduce a)
+    starReduce a with Q.reduction a
+    ... | q , h = trans (starRespect a (add (C.coefficients (C.reduce a)) (mul C.p q))
+      (λ x → trans (h x)
+        (sym (trans (evalAdd x (C.coefficients (C.reduce a)) (mul C.p q))
+          (cong (eval x (C.coefficients (C.reduce a)) ⊕_) (evalMul x C.p q))))))
+      (trans (starAddRaw (C.coefficients (C.reduce a)) (mul C.p q))
+        (trans (cong (star (C.reduce a) +R_)
+          (trans (starMulRaw C.p q)
+            (trans (cong (_*R starList q) modulusZero) (D.zeroLeft (starList q)))))
+          (D.addRight (star (C.reduce a)))))
+
+    starZero : star z ≡ z
+    starZero = sym (starReduce [])
+
+    starAdd : ∀ a b → star (a +R b) ≡ star a +R star b
+    starAdd a b = trans (sym (starReduce (add (C.coefficients a) (C.coefficients b))))
+      (starAddRaw (C.coefficients a) (C.coefficients b))
+
+    starMul : ∀ a b → star (a *R b) ≡ star a *R star b
+    starMul a b = trans (sym (starReduce (mul (C.coefficients a) (C.coefficients b))))
+      (starMulRaw (C.coefficients a) (C.coefficients b))
+
+  module UniformStar = Descend modulusZeroUniform
+
+  -- Uniform conjugation and both original matrix orientations. The
+  -- only normalization input here is the actual folded alpha square
+  -- and reality; no independent character or matrix premise.
+  module S = UniformStar
+
+  reducedPower : ∀ k → C.reduce (rawPower k) ≡ P.rootPowerR k
+  reducedPower k = trans (D.ext (D.O.R.Reflection.reduceCongruent (D.O.powerWitness k)))
+    (D.ext (C.reduceFixed (P.rootPowerR k)))
+
+  starRootPower : ∀ k → star (P.rootPowerR k) ≡ power k
+  starRootPower k = trans (cong star (sym (reducedPower k)))
+    (trans (sym (S.starReduce (rawPower k))) (starPower k))
+
+  phase : Nat → Nat → C.Reduced
+  phase = E.forwardPhase
+
+  phaseSym : ∀ i j → phase i j ≡ phase j i
+  phaseSym i j = cong (λ k → P.rootPowerR (4 * k)) (*-comm i j)
+
+  phaseUnit : ∀ i j → star (phase i j) *R phase i j ≡ one
+  phaseUnit i j = trans (cong (_*R phase i j) (starRootPower (4 * (i * j))))
+    (reciprocalPower (4 * (i * j)))
+
+  -- Both exponents sum to an integral multiple of the SAME order.
+  complementExponent : ∀ i j → j ≤ suc n →
+    4 * (i * (suc n ∸ j)) + 4 * (i * j) ≡ i * D.fullOrder
+  complementExponent i j le =
+    trans (sym (*-distribˡ-+ 4 (i * (suc n ∸ j)) (i * j)))
+      (trans (cong (4 *_) (sym (*-distribˡ-+ i (suc n ∸ j) j)))
+        (trans (cong (λ t → 4 * (i * t)) (m∸n+n≡m le))
+          (trans (sym (*-assoc 4 i (suc n)))
+            (trans (cong (_* suc n) (*-comm 4 i))
+              (trans (*-assoc i 4 (suc n))
+                (cong (i *_) (sym D.fullOrderExact)))))))
+
+  inverseUnique : ∀ a b c → a *R c ≡ one → b *R c ≡ one → a ≡ b
+  inverseUnique a b c ha hb = trans (sym (D.mulRight a))
+    (trans (cong (a *R_) (sym hb))
+      (trans (sym (D.mulAssoc a b c))
+        (trans (cong (_*R c) (D.mulComm a b))
+          (trans (D.mulAssoc b a c)
+            (trans (cong (b *R_) ha) (D.mulRight b))))))
+
+  phaseConjugate : ∀ i j → j ≤ suc n → star (phase i j) ≡ phase i (suc n ∸ j)
+  phaseConjugate i j le = inverseUnique _ _ (phase i j) (phaseUnit i j)
+    (trans (sym (D.ext (D.O.rootPowerAdd (4 * (i * (suc n ∸ j))) (4 * (i * j)))))
+      (trans (cong P.rootPowerR (complementExponent i j le)) (D.rootMultiple i)))
+
+  phaseStep : ∀ k a d → phase k (a + d) ≡ phase k a *R phase k d
+  phaseStep k a d = trans (cong (λ t → P.rootPowerR (4 * t)) (*-distribˡ-+ k a d))
+    (trans (cong P.rootPowerR (*-distribˡ-+ 4 (k * a) (k * d)))
+      (D.ext (D.O.rootPowerAdd (4 * (k * a)) (4 * (k * d)))))
+
+  phaseStride : ∀ k d → phase k (suc d) ≡ P.rootPowerR (k * suc (fourIndex d))
+  phaseStride k d = cong P.rootPowerR
+    (trans (sym (*-assoc 4 k (suc d)))
+      (trans (cong (_* suc d) (*-comm 4 k))
+        (trans (*-assoc k 4 (suc d))
+          (cong (k *_) (*-suc 4 d)))))
+
+  strideSum : ∀ d → suc d ≤ n →
+    K.sum K.indices (λ k → phase (Fin.toℕ k) (suc d)) ≡ z
+  strideSum d le = trans (K.sumCong K.indices _ _ (λ k → phaseStride (Fin.toℕ k) d))
+    (D.characterZero d le)
+
+  starSum : ∀ {I : Set} (xs : List I) f →
+    star (K.sum xs f) ≡ K.sum xs (λ j → star (f j))
+  starSum [] f = S.starZero
+  starSum (j ∷ js) f = trans (S.starAdd (f j) (K.sum js f))
+    (cong (star (f j) +R_) (starSum js f))
+
+  pairTerm : Nat → Nat → Nat → C.Reduced
+  pairTerm i j k = star (phase k i) *R phase k j
+
+  pairSum : Nat → Nat → C.Reduced
+  pairSum i j = K.sum K.indices (λ k → pairTerm i j (Fin.toℕ k))
+
+  pairSame : ∀ i → pairSum i i ≡ K.sum K.indices (λ _ → one)
+  pairSame i = K.sumCong K.indices _ _ (λ k → phaseUnit (Fin.toℕ k) i)
+
+  pairForward : ∀ a d → suc d ≤ n → pairSum a (a + suc d) ≡ z
+  pairForward a d le = trans (K.sumCong K.indices _ _ term) (strideSum d le)
+    where
+      term : ∀ k → pairTerm a (a + suc d) (Fin.toℕ k) ≡ phase (Fin.toℕ k) (suc d)
+      term k = trans (cong (star (phase (Fin.toℕ k) a) *R_) (phaseStep (Fin.toℕ k) a (suc d)))
+        (trans (sym (D.mulAssoc (star (phase (Fin.toℕ k) a)) (phase (Fin.toℕ k) a)
+          (phase (Fin.toℕ k) (suc d))))
+          (trans (cong (_*R phase (Fin.toℕ k) (suc d)) (phaseUnit (Fin.toℕ k) a))
+            (D.mulLeft _)))
+
+  pairBackward : ∀ a d → suc d ≤ n → pairSum (a + suc d) a ≡ z
+  pairBackward a d le =
+    trans (K.sumCong K.indices _ _ term)
+      (trans (sym (starSum K.indices (λ k → phase (Fin.toℕ k) (suc d))))
+        (trans (cong star (strideSum d le)) S.starZero))
+    where
+      term : ∀ k → pairTerm (a + suc d) a (Fin.toℕ k) ≡ star (phase (Fin.toℕ k) (suc d))
+      term k = trans (cong (λ t → star t *R phase (Fin.toℕ k) a) (phaseStep (Fin.toℕ k) a (suc d)))
+        (trans (cong (_*R phase (Fin.toℕ k) a) (S.starMul (phase (Fin.toℕ k) a) (phase (Fin.toℕ k) (suc d))))
+          (trans (mulSwap (star (phase (Fin.toℕ k) a)) (star (phase (Fin.toℕ k) (suc d))) (phase (Fin.toℕ k) a))
+            (trans (cong (_*R star (phase (Fin.toℕ k) (suc d))) (phaseUnit (Fin.toℕ k) a))
+              (D.mulLeft _))))
+
+  pairApart : ∀ i j → i ≤ n → j ≤ n → ¬ (i ≡ j) → pairSum i j ≡ z
+  pairApart i j li lj ne with i <? j
+  ... | yes lt with j ∸ i in eq
+  ...   | zero = ⊥-elim (<⇒≱ lt (m∸n≡0⇒m≤n eq))
+  ...   | suc d = subst (λ b → pairSum i b ≡ z) (differenceAdd i j d lt eq)
+      (pairForward i d (≤-trans (subst (_≤ j) eq (m∸n≤m j i)) lj))
+  pairApart i j li lj ne | no ni with j <? i
+  ... | yes lt with i ∸ j in eq
+  ...   | zero = ⊥-elim (<⇒≱ lt (m∸n≡0⇒m≤n eq))
+  ...   | suc d = subst (λ a → pairSum a j ≡ z) (differenceAdd j i d lt eq)
+      (pairBackward j d (≤-trans (subst (_≤ i) eq (m∸n≤m i j)) li))
+  pairApart i j li lj ne | no ni | no nj = ⊥-elim (ne (≤-antisym (≮⇒≥ nj) (≮⇒≥ ni)))
+
+  leftRaw : ∀ i j k → D.Characters.leftPair i j k ≡ pairTerm (Fin.toℕ i) (Fin.toℕ j) (Fin.toℕ k)
+  leftRaw i j k = cong (_*R phase (Fin.toℕ k) (Fin.toℕ j))
+    (trans (sym (phaseConjugate (Fin.toℕ i) (Fin.toℕ k) (<⇒≤ (FinP.toℕ<n k))))
+      (cong star (phaseSym (Fin.toℕ i) (Fin.toℕ k))))
+
+  rightRaw : ∀ i j k → D.Characters.rightPair i j k ≡ pairTerm (Fin.toℕ j) (Fin.toℕ i) (Fin.toℕ k)
+  rightRaw i j k = trans (cong₂ _*R_ (phaseSym (Fin.toℕ i) (Fin.toℕ k))
+    (sym (phaseConjugate (Fin.toℕ k) (Fin.toℕ j) (<⇒≤ (FinP.toℕ<n j)))))
+      (D.mulComm _ _)
+
+  finBound : ∀ (i : Fin.Fin (suc n)) → Fin.toℕ i ≤ n
+  finBound i = predLe (FinP.toℕ<n i)
+
+  sumOnes : ∀ k → D.Characters.prefix k (λ _ → one) ≡ scalar (natQ k)
+  sumOnes zero = sym scalarZero
+  sumOnes (suc k) = trans (D.Characters.front k (λ _ → one))
+    (trans (cong (one +R_) (sumOnes k))
+      (trans (D.addComm one (scalar (natQ k))) (sym (scalarAdd (natQ k) 1ℚ))))
+
+  -- The folded Gauss magnitude is a finite cyclic autocorrelation
+  -- theorem on the actual carrier, independent of its analytic sign.
+  module FoldedMagnitude where
+    L : Nat
+    L = 2 * suc n
+
+    M₀ : Nat
+    M₀ = D.fullOrder
+
+    halfIndex : Nat
+    halfIndex = n + 1 * suc n
+
+    twice : 2 * L ≡ M₀
+    twice = trans (sym (*-assoc 2 2 (suc n))) (sym D.fullOrderExact)
+
+    rootPeriod : ∀ a b → P.rootPowerR (a + b * M₀) ≡ P.rootPowerR a
+    rootPeriod a b = trans (D.ext (D.O.rootPowerAdd a (b * M₀)))
+      (trans (cong (P.rootPowerR a *R_) (D.rootMultiple b)) (D.mulRight _))
+
+    rootModulo : ∀ a → P.rootPowerR a ≡ P.rootPowerR (DM._%_ a M₀ {{nonZero}})
+    rootModulo a = trans (cong P.rootPowerR (DM.m≡m%n+[m/n]*n a M₀))
+      (rootPeriod (DM._%_ a M₀ {{nonZero}}) (DM._/_ a M₀ {{nonZero}}))
+
+    prefix : Nat → (Nat → C.Reduced) → C.Reduced
+    prefix = D.Characters.prefix
+
+    prefixCong : ∀ m f g → (∀ k → f k ≡ g k) → prefix m f ≡ prefix m g
+    prefixCong m f g eq = K.sumCong (allFin m) _ _ (λ k → eq (Fin.toℕ k))
+
+    shiftPrefix : ∀ f → (∀ a → f (a + L) ≡ f a) →
+      ∀ b → prefix L (λ a → f (a + b)) ≡ prefix L f
+    shiftPrefix f period zero = prefixCong L _ _ (λ a → cong f (+-identityʳ a))
+    shiftPrefix f period (suc b) =
+      trans (prefixCong L _ _ (λ a → cong f (+-suc a b)))
+        (trans (D.Characters.slide L (λ a → f (a + b))
+          (trans (cong f (+-comm L b)) (period b)))
+          (shiftPrefix f period b))
+
+    square : Nat → C.Reduced
+    square a = P.rootPowerR (a * a)
+
+    squarePeriod : ∀ a → square (a + L) ≡ square a
+    squarePeriod a = trans (cong P.rootPowerR exponent) (rootPeriod (a * a) (a + suc n))
+      where
+        exponent : (a + L) * (a + L) ≡ a * a + (a + suc n) * M₀
+        exponent = trans
+          (natSolve 2 (λ a b → (a :+N conN 2 :*N b) :*N (a :+N conN 2 :*N b) :=N
+            a :*N a :+N (a :+N b) :*N (conN 4 :*N b)) refl a (suc n))
+          (cong (λ m → a * a + (a + suc n) * m) (sym D.fullOrderExact))
+
+    squareUnit : ∀ a → star (square a) *R square a ≡ one
+    squareUnit a = trans (cong (_*R square a) (starRootPower (a * a)))
+      (reciprocalPower (a * a))
+
+    -- No modular permutation table: translating a periodic prefix by
+    -- b is exactly the original slide law. Then cancel the b-square.
+    shiftedTerm : ∀ a b → star (square b) *R square (a + b) ≡
+      square a *R P.rootPowerR (b * (2 * a))
+    shiftedTerm a b = trans (cong (star (square b) *R_)
+      (trans (cong P.rootPowerR exponent)
+        (trans (D.ext (D.O.rootPowerAdd (b * b) (a * a + b * (2 * a))))
+          (cong (square b *R_) (D.ext (D.O.rootPowerAdd (a * a) (b * (2 * a))))))))
+      (trans (sym (D.mulAssoc (star (square b)) (square b)
+        (square a *R P.rootPowerR (b * (2 * a)))))
+        (trans (cong (_*R (square a *R P.rootPowerR (b * (2 * a)))) (squareUnit b))
+          (D.mulLeft _)))
+      where
+        exponent : (a + b) * (a + b) ≡ b * b + (a * a + b * (2 * a))
+        exponent = natSolve 2 (λ a b → (a :+N b) :*N (a :+N b) :=N
+          b :*N b :+N (a :*N a :+N b :*N (conN 2 :*N a))) refl a b
+
+    stride : Nat → Nat
+    stride d = suc (1 + 2 * d)
+
+    strideExact : ∀ d → stride d ≡ 2 * suc d
+    strideExact d = sym (*-suc 2 d)
+
+    strideBound : ∀ d → suc d < L → stride d ≤ fourIndex n
+    strideBound d lt = predLe (≤-trans (s≤s (n≤1+n (stride d))) twiceBound)
+      where
+        shape : 2 * suc (suc d) ≡ suc (suc (stride d))
+        shape = trans (*-suc 2 (suc d)) (cong (2 +_) (sym (strideExact d)))
+
+        twiceBound : suc (suc (stride d)) ≤ M₀
+        twiceBound = subst (_≤ M₀) shape
+          (subst (2 * suc (suc d) ≤_) twice (*-monoʳ-≤ 2 lt))
+
+    strideCloses : ∀ d → D.Characters.power (P.rootPowerR (stride d)) L ≡ one
+    strideCloses d = trans (D.powerStride (stride d) L)
+      (trans (cong P.rootPowerR exponent) (D.rootMultiple (suc d)))
+      where
+        exponent : L * stride d ≡ suc d * M₀
+        exponent = trans (cong (L *_) (strideExact d))
+          (trans (natSolve 2 (λ a b → a :*N (conN 2 :*N b) :=N
+            b :*N (conN 2 :*N a)) refl L (suc d))
+            (cong (suc d *_) twice))
+
+    nonzeroStride : ∀ d → suc d < L →
+      prefix L (λ b → P.rootPowerR (b * (2 * suc d))) ≡ z
+    nonzeroStride d lt with D.O.differenceInverse (1 + 2 * d) (strideBound d lt)
+    ... | w , h = trans (prefixCong L _ _ (λ b →
+      trans (cong P.rootPowerR (cong (b *_) (sym (strideExact d))))
+        (sym (D.powerStride (stride d) b))))
+      (D.Characters.cycleZero L (P.rootPowerR (stride d)) w (strideCloses d) (D.ext h))
+
+    inner : Nat → C.Reduced
+    inner a = square a *R prefix L (λ b → P.rootPowerR (b * (2 * a)))
+
+    innerZero : ∀ d → suc d < L → inner (suc d) ≡ z
+    innerZero d lt = trans (cong (square (suc d) *R_) (nonzeroStride d lt)) (D.zeroRight _)
+
+    innerOrigin : inner zero ≡ scalar (natQ L)
+    innerOrigin = trans (D.mulLeft _)
+      (trans (prefixCong L _ _ (λ b → cong P.rootPowerR (*-zeroʳ b))) (sumOnes L))
+
+    collapse : prefix L inner ≡ scalar (natQ L)
+    collapse = trans (D.Characters.front halfIndex inner)
+      (trans (cong₂ _+R_ innerOrigin tailZero) (D.addRight _))
+      where
+        tailZero : prefix halfIndex (λ a → inner (suc a)) ≡ z
+        tailZero = trans (K.sumCong (allFin halfIndex) _ _
+          (λ k → innerZero (Fin.toℕ k) (s≤s (FinP.toℕ<n k))))
+          (B.sumAllZero (M.ops D.authority) D.laws (allFin halfIndex))
+
+    H : C.Reduced
+    H = prefix L square
+
+    -- |H|^2 = 2N. This uses only the uniform primitive difference
+    -- witnesses, square periodicity, Fubini and cyclic cancellation.
+    halfMagnitude : star H *R H ≡ scalar (natQ L)
+    halfMagnitude = trans (cong (_*R H) (starSum (allFin L) (λ k → square (Fin.toℕ k))))
+      (trans (B.sumAllDoubleProduct (M.ops D.authority) D.laws (allFin L) (allFin L)
+        (λ b → star (square (Fin.toℕ b))) (λ a → square (Fin.toℕ a)))
+        (trans (K.sumCong (allFin L) _ _ translate)
+          (trans (B.sumAllSwap (M.ops D.authority) D.laws (allFin L) (allFin L)
+            (λ b a → square (Fin.toℕ a) *R P.rootPowerR (Fin.toℕ b * (2 * Fin.toℕ a))))
+            (trans (K.sumCong (allFin L) _ _ (λ a →
+              B.sumAllScaleLeft (M.ops D.authority) D.laws (square (Fin.toℕ a))
+                (allFin L) (λ b → P.rootPowerR (Fin.toℕ b * (2 * Fin.toℕ a))))) collapse))))
+      where
+        translate : ∀ b → prefix L (λ a → star (square (Fin.toℕ b)) *R square a) ≡
+          prefix L (λ a → square a *R P.rootPowerR (Fin.toℕ b * (2 * a)))
+        translate b = trans (sym (shiftPrefix
+          (λ a → star (square (Fin.toℕ b)) *R square a)
+          (λ a → cong (star (square (Fin.toℕ b)) *R_) (squarePeriod a)) (Fin.toℕ b)))
+          (prefixCong L _ _ (λ a → shiftedTerm a (Fin.toℕ b)))
+
+    -- The literal original Gauss polynomial uses a modular square
+    -- exponent. Root periodicity identifies it with the very same H.
+    foldedReduce : ∀ a → C.reduce (gaussFolded M₀ a) ≡ prefix a square
+    foldedReduce zero = refl
+    foldedReduce (suc a) = trans (reduceAdd (gaussFolded M₀ a)
+      (rawPower (DM._%_ (a * a) M₀ {{nonZero}})))
+      (trans (cong₂ _+R_ (foldedReduce a)
+        (trans (reducedPower (DM._%_ (a * a) M₀ {{nonZero}})) (sym (rootModulo (a * a)))))
+        (sym (D.Characters.end a square)))
+
+    actualHalfMagnitude : star (C.reduce (gaussFolded M₀ L)) *R
+      C.reduce (gaussFolded M₀ L) ≡ scalar (natQ L)
+    actualHalfMagnitude = trans (cong₂ _*R_ (cong star (foldedReduce L)) (foldedReduce L)) halfMagnitude
+
+    -- Transport the magnitude through the actual (1-X^N)/(2N)
+    -- normalization, rather than normalizing an independent Gauss sum.
+    iRoot : C.Reduced
+    iRoot = P.rootPowerR (suc n)
+
+    halfRoot : C.Reduced
+    halfRoot = P.rootPowerR L
+
+    iSquare : iRoot *R iRoot ≡ halfRoot
+    iSquare = trans (sym (D.ext (D.O.rootPowerAdd (suc n) (suc n))))
+      (cong P.rootPowerR (cong (suc n +_) (sym (*-identityˡ (suc n)))))
+
+    halfCloses : halfRoot *R halfRoot ≡ one
+    halfCloses = trans (sym (D.ext (D.O.rootPowerAdd L L)))
+      (trans (cong P.rootPowerR (trans (cong (L +_) (sym (*-identityˡ L))) twice))
+        (D.ext D.O.rootCycle))
+
+    halfBound : L ≤ fourIndex n
+    halfBound = predLe (subst (suc L ≤_) twice
+      (subst (_≤ 2 * L) (trans (+-suc L zero) (cong suc (+-identityʳ L)))
+        (subst (L + 1 ≤_) (sym twiceSum) (+-monoʳ-≤ L (s≤s z≤n)))))
+      where
+        twiceSum : 2 * L ≡ L + L
+        twiceSum = cong (L +_) (*-identityˡ L)
+
+    halfInverse : Σ C.Reduced (λ w → w *R halfRoot ≡ w +R one)
+    halfInverse with D.O.differenceInverse halfIndex halfBound
+    ... | w , h = w , D.ext h
+
+    halfPlusOne : halfRoot +R one ≡ z
+    halfPlusOne with halfInverse
+    ... | w , h = D.Characters.fixedZero halfRoot w (halfRoot +R one) h
+      (trans (D.distribL halfRoot halfRoot one)
+        (trans (cong₂ _+R_ halfCloses (D.mulRight halfRoot))
+          (D.addComm one halfRoot)))
+
+    iUnit : star iRoot *R iRoot ≡ one
+    iUnit = trans (cong (_*R iRoot) (starRootPower (suc n))) (reciprocalPower (suc n))
+
+    iRegular : Regular iRoot
+    iRegular x h = trans (sym (D.mulLeft x))
+      (trans (cong (_*R x) (sym iUnit))
+        (trans (D.mulAssoc (star iRoot) iRoot x)
+          (trans (cong (star iRoot *R_) h) (D.zeroRight _))))
+
+    iStarPlus : star iRoot +R iRoot ≡ z
+    iStarPlus = iRegular (star iRoot +R iRoot)
+      (trans (D.mulComm iRoot (star iRoot +R iRoot))
+        (trans (D.distribR (star iRoot) iRoot iRoot)
+          (trans (cong₂ _+R_ iUnit iSquare)
+            (trans (D.addComm one halfRoot) halfPlusOne))))
+
+    starScalar : ∀ a → star (scalar a) ≡ scalar a
+    starScalar a = trans (sym (S.starReduce (a ∷ [])))
+      (trans (cong (_+R z) (D.mulRight (scalar a))) (D.addRight (scalar a)))
+
+    factorRaw : Poly
+    factorRaw = add (1ℚ ∷ []) (neg (rawPower (suc n)))
+
+    factor : C.Reduced
+    factor = C.reduce factorRaw
+
+    factorPlus : factor +R iRoot ≡ one
+    factorPlus = trans (cong (factor +R_) (sym (reducedPower (suc n))))
+      (trans (sym (reduceAdd factorRaw (rawPower (suc n))))
+        (reducedEval (add factorRaw (rawPower (suc n))) (1ℚ ∷ []) identity))
+      where
+        identity : ∀ x → eval x (add factorRaw (rawPower (suc n))) ≡ eval x (1ℚ ∷ [])
+        identity x rewrite evalAdd x factorRaw (rawPower (suc n)) |
+          evalAdd x (1ℚ ∷ []) (neg (rawPower (suc n))) |
+          evalScale x (negR 1ℚ) (rawPower (suc n)) =
+          solve 2 (λ a b → a :+ con (negR 1ℚ) :* b :+ b := a)
+            refl (eval x (1ℚ ∷ [])) (eval x (rawPower (suc n)))
+
+    starFactorPlus : star factor +R star iRoot ≡ one
+    starFactorPlus = trans (sym (S.starAdd factor iRoot))
+      (trans (cong star factorPlus) (starScalar 1ℚ))
+
+    starFactor : star factor ≡ one +R iRoot
+    starFactor = D.cancel (star iRoot) _ _
+      (trans (D.addComm (star iRoot) (star factor))
+        (trans starFactorPlus (sym other)))
+      where
+        other : star iRoot +R (one +R iRoot) ≡ one
+        other = trans (sym (D.addAssoc (star iRoot) one iRoot))
+          (trans (cong (_+R iRoot) (D.addComm (star iRoot) one))
+            (trans (D.addAssoc one (star iRoot) iRoot)
+              (trans (cong (one +R_) iStarPlus) (D.addRight one))))
+
+    iFactor : iRoot *R factor ≡ iRoot +R one
+    iFactor = D.cancel halfRoot _ _ (trans first (sym second))
+      where
+        first : halfRoot +R (iRoot *R factor) ≡ iRoot
+        first = trans (cong (_+R (iRoot *R factor)) (sym iSquare))
+          (trans (D.addComm (iRoot *R iRoot) (iRoot *R factor))
+            (trans (sym (D.distribL iRoot factor iRoot))
+              (trans (cong (iRoot *R_) factorPlus) (D.mulRight iRoot))))
+
+        second : halfRoot +R (iRoot +R one) ≡ iRoot
+        second = trans (sym (D.addAssoc halfRoot iRoot one))
+          (trans (cong (_+R one) (D.addComm halfRoot iRoot))
+            (trans (D.addAssoc iRoot halfRoot one)
+              (trans (cong (iRoot +R_) halfPlusOne) (D.addRight iRoot))))
+
+    twoQ : ℚ
+    twoQ = 1ℚ ⊕ 1ℚ
+
+    factorNorm : star factor *R factor ≡ scalar twoQ
+    factorNorm = trans (cong (_*R factor) starFactor)
+      (trans (D.distribR one iRoot factor)
+        (trans (cong₂ _+R_ (D.mulLeft factor) iFactor)
+          (trans (sym (D.addAssoc factor iRoot one))
+            (trans (cong (_+R one) factorPlus) (sym (scalarAdd 1ℚ 1ℚ))))))
+
+    reduceScale : ∀ a p → C.reduce (scale a p) ≡ scalar a *R C.reduce p
+    reduceScale a p = trans (reducedEval (scale a p) (mul (a ∷ []) p) identity)
+      (reduceMul (a ∷ []) p)
+      where
+        identity : ∀ x → eval x (scale a p) ≡ eval x (mul (a ∷ []) p)
+        identity x = trans (evalScale x a p)
+          (trans (cong (_⊗ eval x p) (sym (constantEval x a)))
+            (sym (evalMul x (a ∷ []) p)))
+
+    alphaParts : E.alphaR ≡ scalar E.inverseDenominator *R (factor *R H)
+    alphaParts = trans (reduceScale E.inverseDenominator (C.coefficients E.foldedR))
+      (cong (scalar E.inverseDenominator *R_)
+        (trans (D.ext (C.reduceFixed E.foldedR))
+          (trans (reduceMul factorRaw (gaussFolded M₀ L))
+            (cong (factor *R_) (foldedReduce L)))))
+
+    natQAdd : ∀ a b → natQ (a + b) ≡ natQ a ⊕ natQ b
+    natQAdd zero b = sym (RP.+-identityˡ (natQ b))
+    natQAdd (suc a) b = trans (cong (_⊕ 1ℚ) (natQAdd a b))
+      (solve 2 (λ a b → (a :+ b) :+ con 1ℚ := (a :+ con 1ℚ) :+ b)
+        refl (natQ a) (natQ b))
+
+    doubleQ : twoQ ⊗ natQ (suc n) ≡ E.denominator
+    doubleQ = trans (solve 1 (λ x → (con 1ℚ :+ con 1ℚ) :* x := x :+ x)
+      refl (natQ (suc n)))
+      (trans (sym (natQAdd (suc n) (suc n)))
+        (cong natQ (cong (suc n +_) (sym (*-identityˡ (suc n))))))
+
+    magnitudeRat : ℚ
+    magnitudeRat = (E.inverseDenominator ⊗ E.inverseDenominator) ⊗ (twoQ ⊗ E.denominator)
+
+    magnitudeRatExact : magnitudeRat ⊗ natQ (suc n) ≡ 1ℚ
+    magnitudeRatExact = trans
+      (solve 4 (λ v t d x → (v :* v) :* (t :* d) :* x :=
+        (v :* d) :* (v :* (t :* x))) refl E.inverseDenominator twoQ
+        E.denominator (natQ (suc n)))
+      (trans (cong (λ a → (E.inverseDenominator ⊗ E.denominator) ⊗
+          (E.inverseDenominator ⊗ a)) doubleQ)
+        (trans (cong₂ _⊗_ inv inv) (RP.*-identityˡ 1ℚ)))
+      where
+        inv = RP.*-inverseˡ E.denominator {{Rat.≢-nonZero E.denominatorNonzero}}
+
+    alphaNormScalar : star E.alphaR *R E.alphaR ≡ scalar magnitudeRat
+    alphaNormScalar = trans (cong₂ _*R_ (cong star alphaParts) alphaParts)
+      (trans (cong (_*R (scalar E.inverseDenominator *R (factor *R H)))
+        (trans (S.starMul (scalar E.inverseDenominator) (factor *R H))
+          (cong₂ _*R_ (starScalar E.inverseDenominator) (S.starMul factor H))))
+        (trans (B.productShuffle4 (M.ops D.authority) D.laws
+          (scalar E.inverseDenominator) (star factor *R star H)
+          (scalar E.inverseDenominator) (factor *R H))
+          (trans (cong (λ a → a *R ((star factor *R star H) *R (factor *R H)))
+            (sym (scalarMul E.inverseDenominator E.inverseDenominator)))
+            (trans (cong (scalar (E.inverseDenominator ⊗ E.inverseDenominator) *R_)
+              (trans (B.productShuffle4 (M.ops D.authority) D.laws
+                (star factor) (star H) factor H)
+                (trans (cong₂ _*R_ factorNorm halfMagnitude)
+                  (sym (scalarMul twoQ E.denominator)))))
+              (sym (scalarMul (E.inverseDenominator ⊗ E.inverseDenominator)
+                (twoQ ⊗ E.denominator)))))))
+
+    -- All-order magnitude on the actual normalization. Reality is
+    -- now the sole remaining scalar equality, plus nontriviality.
+    alphaNorm : star E.alphaR *R E.alphaR ≡ D.beta
+    alphaNorm = inverseUnique _ _ (scalar (natQ (suc n)))
+      (trans (cong (_*R scalar (natQ (suc n))) alphaNormScalar)
+        (trans (sym (scalarMul magnitudeRat (natQ (suc n)))) (cong scalar magnitudeRatExact)))
+      (trans (sym (scalarMul _ (natQ (suc n))))
+        (cong scalar (RP.*-inverseˡ (natQ (suc n)) {{Rat.≢-nonZero D.nNonzero}})))
+
+    alphaSquareOfReal : star E.alphaR ≡ E.alphaR →
+      E.alphaR *R E.alphaR ≡ D.beta
+    alphaSquareOfReal real = trans (cong (_*R E.alphaR) (sym real)) alphaNorm
+
+    -- Full-to-folded phase transport, before any analytic sign choice.
+    -- Reuse the actual prefix fold and square periodicity, rather
+    -- than introducing a second Gauss carrier.
+    prefixPlus : ∀ a b f → prefix (a + b) f ≡
+      prefix a f +R prefix b (λ k → f (a + k))
+    prefixPlus a zero f = trans
+      (cong (λ k → prefix k f) (+-identityʳ a))
+      (sym (D.addRight (prefix a f)))
+    prefixPlus a (suc b) f = trans
+      (cong (λ k → prefix k f) (+-suc a b))
+      (trans (D.Characters.end (a + b) f)
+        (trans (cong (_+R f (a + b)) (prefixPlus a b f))
+          (trans (D.addAssoc (prefix a f) (prefix b (λ k → f (a + k))) (f (a + b)))
+            (cong (prefix a f +R_) (sym (D.Characters.end b (λ k → f (a + k))))))))
+
+    fullH : C.Reduced
+    fullH = prefix M₀ square
+
+    fullIsDouble : fullH ≡ H +R H
+    fullIsDouble = trans (cong (λ k → prefix k square)
+      (trans (sym twice) (cong (L +_) (*-identityˡ L))))
+      (trans (prefixPlus L L square)
+        (cong (H +R_) (prefixCong L _ _ (λ a →
+          trans (cong square (+-comm L a)) (squarePeriod a)))))
+
+    doubleScale : ∀ a → a +R a ≡ scalar twoQ *R a
+    doubleScale a = trans (cong₂ _+R_ (sym (D.mulLeft a)) (sym (D.mulLeft a)))
+      (trans (sym (D.distribR one one a)) (cong (_*R a) (sym (scalarAdd 1ℚ 1ℚ))))
+
+    twoNZ : ¬ (twoQ ≡ 0ℚ)
+    twoNZ h = RP.<⇒≢ (natQPositive 1) (sym h)
+
+    halfQ : ℚ
+    halfQ = Rat.1/_ twoQ {{Rat.≢-nonZero twoNZ}}
+
+    halfUnit : scalar halfQ *R scalar twoQ ≡ one
+    halfUnit = trans (sym (scalarMul halfQ twoQ))
+      (cong scalar (RP.*-inverseˡ twoQ {{Rat.≢-nonZero twoNZ}}))
+
+    doubleCancel : ∀ a b → a +R a ≡ b +R b → a ≡ b
+    doubleCancel a b h = trans (sym (undo a))
+      (trans (cong (scalar halfQ *R_)
+        (trans (sym (doubleScale a)) (trans h (doubleScale b)))) (undo b))
+      where
+        undo : ∀ x → scalar halfQ *R (scalar twoQ *R x) ≡ x
+        undo x = trans (sym (D.mulAssoc (scalar halfQ) (scalar twoQ) x))
+          (trans (cong (_*R x) halfUnit) (D.mulLeft x))
+
+    foldPhase : fullH ≡ iRoot *R star fullH → H ≡ iRoot *R star H
+    foldPhase full = doubleCancel H (iRoot *R star H)
+      (trans (sym fullIsDouble)
+        (trans full
+          (trans (cong (λ x → iRoot *R star x) fullIsDouble)
+            (trans (cong (iRoot *R_) (S.starAdd H H))
+              (D.distribL iRoot (star H) (star H))))))
+
+    -- Classical CRT phase geometry. With odd q=2t+1, the dyadic
+    -- factor has phase i^q and the odd factor has phase (-1)^t.
+    -- Their product is i. The arithmetic reindexing/prime-power
+    -- producers must establish the three actual equations below;
+    -- this transport uses no field inversion or positive-root premise.
+    oddOrder : Nat → Nat
+    oddOrder t = suc (2 * t)
+
+    dyadicSum : Nat → Nat → C.Reduced
+    dyadicSum u t = prefix u (λ a → P.rootPowerR (oddOrder t * oddOrder t * (a * a)))
+
+    oddSum : Nat → Nat → C.Reduced
+    oddSum u t = prefix (oddOrder t) (λ b → P.rootPowerR (u * u * (b * b)))
+
+    dyadicPhaseRoot : Nat → C.Reduced
+    dyadicPhaseRoot t = P.rootPowerR (suc n * oddOrder t)
+
+    oddPhaseRoot : Nat → C.Reduced
+    oddPhaseRoot t = P.rootPowerR (L * t)
+
+    phaseRoots : ∀ t → dyadicPhaseRoot t *R oddPhaseRoot t ≡ iRoot
+    phaseRoots t = trans (sym (D.ext (D.O.rootPowerAdd
+      (suc n * oddOrder t) (L * t))))
+      (trans (cong P.rootPowerR exponent) (rootPeriod (suc n) t))
+      where
+        exponent : suc n * oddOrder t + L * t ≡ suc n + t * M₀
+        exponent = trans
+          (natSolve 2 (λ n t → n :*N (conN 1 :+N conN 2 :*N t) :+N
+            (conN 2 :*N n) :*N t :=N n :+N t :*N (conN 4 :*N n))
+            refl (suc n) t)
+          (cong (λ m → suc n + t * m) (sym D.fullOrderExact))
+
+    -- Literal CRT reindexing, on the same prefix fold. The remaining
+    -- permutation certificate is purely on natural residue indices;
+    -- it does not contain any coefficient or Fourier equality.
+    sumPerm : ∀ {I : Set} {xs ys : List I} → xs Perm.↭ ys →
+      ∀ f → K.sum xs f ≡ K.sum ys f
+    sumPerm Perm.refl f = refl
+    sumPerm (Perm.prep x h) f = cong (f x +R_) (sumPerm h f)
+    sumPerm (Perm.swap {ys = ys} x y h) f =
+      trans (cong (λ s → f x +R (f y +R s)) (sumPerm h f))
+        (trans (sym (D.addAssoc (f x) (f y) (K.sum ys f)))
+          (trans (cong (_+R K.sum ys f) (D.addComm (f x) (f y)))
+            (D.addAssoc (f y) (f x) (K.sum ys f))))
+    sumPerm (Perm.trans h j) f = trans (sumPerm h f) (sumPerm j f)
+
+    residue : Nat → Nat
+    residue x = DM._%_ x M₀ {{nonZero}}
+
+    squareModulo : ∀ x → square x ≡ square (residue x)
+    squareModulo x = trans (cong square (DM.m≡m%n+[m/n]*n x M₀))
+      (trans (cong P.rootPowerR (expand (residue x) (DM._/_ x M₀ {{nonZero}})))
+        (rootPeriod (residue x * residue x)
+          (2 * residue x * DM._/_ x M₀ {{nonZero}} +
+            DM._/_ x M₀ {{nonZero}} * DM._/_ x M₀ {{nonZero}} * M₀)))
+      where
+        expand : ∀ a k → (a + k * M₀) * (a + k * M₀) ≡
+          a * a + (2 * a * k + k * k * M₀) * M₀
+        expand a k = natSolve 3
+          (λ a k m → (a :+N k :*N m) :*N (a :+N k :*N m) :=N
+            a :*N a :+N (conN 2 :*N a :*N k :+N k :*N k :*N m) :*N m)
+          refl a k M₀
+
+    crtTerm : ∀ u t a b → M₀ ≡ u * oddOrder t →
+      square (residue (oddOrder t * a + u * b)) ≡
+        P.rootPowerR (oddOrder t * oddOrder t * (a * a)) *R
+        P.rootPowerR (u * u * (b * b))
+    crtTerm u t a b order = trans (sym (squareModulo (oddOrder t * a + u * b)))
+      (trans (cong P.rootPowerR exponent)
+        (trans (rootPeriod (oddOrder t * oddOrder t * (a * a) + u * u * (b * b)) (2 * a * b))
+          (D.ext (D.O.rootPowerAdd (oddOrder t * oddOrder t * (a * a)) (u * u * (b * b))))))
+      where
+        exponent : (oddOrder t * a + u * b) * (oddOrder t * a + u * b) ≡
+          oddOrder t * oddOrder t * (a * a) + u * u * (b * b) + (2 * a * b) * M₀
+        exponent = trans
+          (natSolve 4 (λ u v a b →
+            (v :*N a :+N u :*N b) :*N (v :*N a :+N u :*N b) :=N
+            v :*N v :*N (a :*N a) :+N u :*N u :*N (b :*N b) :+N
+              (conN 2 :*N a :*N b) :*N (u :*N v)) refl u (oddOrder t) a b)
+          (cong (λ m → oddOrder t * oddOrder t * (a * a) + u * u * (b * b) + (2 * a * b) * m)
+            (sym order))
+
+    crtRow : ∀ u t → Fin.Fin u → List Nat
+    crtRow u t a = map (λ b → residue (oddOrder t * Fin.toℕ a + u * Fin.toℕ b))
+      (allFin (oddOrder t))
+
+    crtIndices : Nat → Nat → List Nat
+    crtIndices u t = Pairs.concatMapL (crtRow u t) (allFin u)
+
+    crtPermutationSplit : ∀ u t → M₀ ≡ u * oddOrder t →
+      crtIndices u t Perm.↭ map Fin.toℕ (allFin M₀) →
+      fullH ≡ dyadicSum u t *R oddSum u t
+    crtPermutationSplit u t order perm =
+      trans (sym (K.sumMap Fin.toℕ (allFin M₀) square))
+        (trans (sumPerm (Perm.↭-sym perm) square)
+          (trans (B.sumAllConcatMap (M.ops D.authority) D.laws
+            (crtRow u t) (allFin u) square)
+            (trans (K.sumCong (allFin u) _ _ (λ a →
+              trans (K.sumMap (λ b → residue (oddOrder t * Fin.toℕ a + u * Fin.toℕ b))
+                (allFin (oddOrder t)) square)
+                (K.sumCong (allFin (oddOrder t)) _ _ (λ b →
+                  crtTerm u t (Fin.toℕ a) (Fin.toℕ b) order))))
+              (sym (B.sumAllDoubleProduct (M.ops D.authority) D.laws (allFin u)
+                (allFin (oddOrder t))
+                (λ a → P.rootPowerR (oddOrder t * oddOrder t * (Fin.toℕ a * Fin.toℕ a)))
+                (λ b → P.rootPowerR (u * u * (Fin.toℕ b * Fin.toℕ b))))))))
+
+    -- Exact finite proof producer for the literal CRT address map.
+    -- This is a decision, not the universal coprime CRT theorem:
+    -- the latter should eventually replace the finite search here.
+    crtPermutation? : ∀ u t → Dec
+      (crtIndices u t Perm.↭ map Fin.toℕ (allFin M₀))
+    crtPermutation? u t =
+      Reindex.permutationDecision _≟_ (crtIndices u t)
+        (map Fin.toℕ (allFin M₀))
+
+    -- All remaining phase arithmetic is local to the actual CRT
+    -- factors, not a supplied equality of the final folded alpha.
+    fromCRTPhase : ∀ u t →
+      fullH ≡ dyadicSum u t *R oddSum u t →
+      dyadicSum u t ≡ dyadicPhaseRoot t *R star (dyadicSum u t) →
+      oddSum u t ≡ oddPhaseRoot t *R star (oddSum u t) →
+      H ≡ iRoot *R star H
+    fromCRTPhase u t split evenPhase oddPhase = foldPhase full
+      where
+        full : fullH ≡ iRoot *R star fullH
+        full = trans split
+          (trans (cong₂ _*R_ evenPhase oddPhase)
+            (trans (B.productShuffle4 (M.ops D.authority) D.laws
+              (dyadicPhaseRoot t) (star (dyadicSum u t))
+              (oddPhaseRoot t) (star (oddSum u t)))
+              (trans (cong₂ _*R_ (phaseRoots t)
+                (sym (S.starMul (dyadicSum u t) (oddSum u t))))
+                (cong (λ a → iRoot *R star a) (sym split)))))
+
+    -- The exact remaining phase relation has no positivity/sign
+    -- premise. Transport it through the ORIGINAL folded alpha.
+    alphaRealOfPhase : H ≡ iRoot *R star H → star E.alphaR ≡ E.alphaR
+    alphaRealOfPhase phase = finish (trans (cong star alphaParts)
+      (trans (S.starMul (scalar E.inverseDenominator) (factor *R H))
+        (trans (cong₂ _*R_ (starScalar E.inverseDenominator) (S.starMul factor H))
+          (cong (scalar E.inverseDenominator *R_)
+            (trans (cong (_*R star H) starFactor)
+              (trans (cong (_*R star H)
+                (trans (D.addComm one iRoot) (sym iFactor)))
+                (trans (cong (_*R star H) (D.mulComm iRoot factor))
+                  (trans (D.mulAssoc factor iRoot (star H))
+                    (cong (factor *R_) (sym phase)))))))))
+      )
+      where
+        finish : star E.alphaR ≡ scalar E.inverseDenominator *R (factor *R H) →
+          star E.alphaR ≡ E.alphaR
+        finish h = trans h (sym alphaParts)
+
+  module Normalized (alphaSquare : C.mulR E.alphaR E.alphaR ≡ D.beta)
+    (alphaReal : star E.alphaR ≡ E.alphaR) where
+    norm : D.Characters.scale *R K.sum K.indices (λ _ → one) ≡ one
+    norm = trans (cong₂ _*R_ alphaSquare (sumOnes (suc n)))
+      (trans (sym (scalarMul _ (natQ (suc n))))
+        (cong scalar (RP.*-inverseˡ (natQ (suc n)) {{Rat.≢-nonZero D.nNonzero}})))
+
+    pairNormalized : ∀ i j → D.Characters.scale *R pairSum (Fin.toℕ i) (Fin.toℕ j)
+      ≡ K.select i j one
+    pairNormalized i j with FinP._≟_ i j
+    ... | yes refl = trans (cong (D.Characters.scale *R_) (pairSame (Fin.toℕ i)))
+      (trans norm (sym (D.Characters.selectSame i)))
+    ... | no ne = trans (cong (D.Characters.scale *R_)
+      (pairApart (Fin.toℕ i) (Fin.toℕ j) (finBound i) (finBound j)
+        (λ h → ne (FinP.toℕ-injective h))))
+      (trans (D.zeroRight _) (sym (D.Characters.selectApart i j ne)))
+
+    selectSym : ∀ i j → K.select i j one ≡ K.select j i one
+    selectSym i j with FinP._≟_ i j
+    ... | yes refl = refl
+    ... | no ne = trans (D.Characters.selectApart i j ne)
+      (sym (D.Characters.selectApart j i (λ h → ne (sym h))))
+
+    left : ∀ i j → K.product K.inverse K.forward i j ≡ K.select i j one
+    left i j = trans (D.Characters.productScale (A.inversePhase D.authority i)
+      (λ k → A.phase D.authority k j))
+      (trans (cong (D.Characters.scale *R_) (K.sumCong K.indices _ _ (leftRaw i j)))
+        (pairNormalized i j))
+
+    right : ∀ i j → K.product K.forward K.inverse i j ≡ K.select i j one
+    right i j = trans (D.Characters.productScale (A.phase D.authority i)
+      (λ k → A.inversePhase D.authority k j))
+      (trans (cong (D.Characters.scale *R_) (K.sumCong K.indices _ _ (rightRaw i j)))
+        (trans (pairNormalized j i) (selectSym j i)))
+
+    adjoint : ∀ i k → star (K.forward k i) ≡ K.inverse i k
+    adjoint i k = trans (S.starMul E.alphaR (phase (Fin.toℕ k) (Fin.toℕ i)))
+      (cong₂ _*R_ alphaReal
+        (trans (cong star (phaseSym (Fin.toℕ k) (Fin.toℕ i)))
+          (phaseConjugate (Fin.toℕ i) (Fin.toℕ k) (<⇒≤ (FinP.toℕ<n k)))))
+
+    -- Direct original admission: only actual scalar normalization and
+    -- nontriviality remain; no enumeration of any Fourier matrix.
+    admission : ¬ (one ≡ z) → D.Admission
+    admission nz = record { nontrivial = nz ; alphaSquare = alphaSquare
+      ; alphaReal = alphaReal ; left = left ; right = right ; adjoint = adjoint }
+
+  -- Literal unreduced reciprocal substitution, for the faithful
+  -- mathematical receipt interpreter. This is NOT a new carrier.
+  reciprocalRaw : Poly → Poly
+  reciprocalRaw [] = []
+  reciprocalRaw (a ∷ as) =
+    add (shift (a ∷ []) (fourIndex n * length as)) (reciprocalRaw as)
+
+  reciprocalTerm : ∀ a k → C.reduce (shift (a ∷ []) k) ≡ scalar a *R P.rootPowerR k
+  reciprocalTerm a k = trans (reducedEval (shift (a ∷ []) k) (mul (a ∷ []) (rawPower k))
+    (λ x → trans (evalShift x (a ∷ []) k)
+      (trans (cong (eval x (a ∷ []) ⊗_) (sym (rawPowerEval k x)))
+        (sym (evalMul x (a ∷ []) (rawPower k))))))
+    (trans (reduceMul (a ∷ []) (rawPower k))
+      (cong (scalar a *R_) (reducedPower k)))
+
+  reciprocalRawExact : ∀ as → C.reduce (reciprocalRaw as) ≡ starList as
+  reciprocalRawExact [] = refl
+  reciprocalRawExact (a ∷ as) =
+    trans (reduceAdd (shift (a ∷ []) (fourIndex n * length as)) (reciprocalRaw as))
+      (cong₂ _+R_
+        (trans (reciprocalTerm a (fourIndex n * length as))
+          (cong (scalar a *R_)
+            (trans (cong P.rootPowerR (*-comm (fourIndex n) (length as)))
+              (sym (D.powerStride (fourIndex n) (length as))))))
+        (reciprocalRawExact as))
+
+  starReceipt : ∀ a → Σ Poly (λ q → ∀ x →
+    eval x (reciprocalRaw (C.coefficients a)) ≡
+      eval x (C.coefficients (star a)) ⊕ eval x C.p ⊗ eval x q)
+  starReceipt a with Q.reduction (reciprocalRaw (C.coefficients a))
+  ... | q , h = q , λ x → trans (h x)
+    (cong (_⊕ eval x C.p ⊗ eval x q)
+      (cong (eval x) (cong C.coefficients (reciprocalRawExact (C.coefficients a)))))
+
+  squareReceipt : ∀ a → Σ Poly (λ q → ∀ x →
+    eval x (C.coefficients a) ⊗ eval x (C.coefficients a) ≡
+      eval x (C.coefficients (a *R a)) ⊕ eval x C.p ⊗ eval x q)
+  squareReceipt a with Q.reduction (mul (C.coefficients a) (C.coefficients a))
+  ... | q , h = q , λ x → trans (sym (evalMul x (C.coefficients a) (C.coefficients a))) (h x)
+
+  -- The actual native forward table, not an independently supplied
+  -- complex table, exports a conservation receipt for each entry.
+  rawForwardTerm : ∀ (v : Fin.Fin (suc n) → C.Reduced) (k x : Fin.Fin (suc n)) → Poly
+  rawForwardTerm v k x = mul (mul (C.coefficients E.alphaR)
+    (rawPower (4 * (Fin.toℕ k * Fin.toℕ x)))) (C.coefficients (v x))
+
+  rawForwardTermExact : ∀ v k x → C.reduce (rawForwardTerm v k x) ≡ K.forward k x *R v x
+  rawForwardTermExact v k x =
+    trans (reduceMul (mul (C.coefficients E.alphaR)
+      (rawPower (4 * (Fin.toℕ k * Fin.toℕ x)))) (C.coefficients (v x)))
+      (cong₂ _*R_
+        (trans (reduceMul (C.coefficients E.alphaR)
+          (rawPower (4 * (Fin.toℕ k * Fin.toℕ x))))
+          (cong₂ _*R_ (D.ext (C.reduceFixed E.alphaR))
+            (reducedPower (4 * (Fin.toℕ k * Fin.toℕ x)))))
+        (D.ext (C.reduceFixed (v x))))
+
+  rawForwardSum : ∀ (v : Fin.Fin (suc n) → C.Reduced) (k : Fin.Fin (suc n)) →
+    List (Fin.Fin (suc n)) → Poly
+  rawForwardSum v k [] = []
+  rawForwardSum v k (x ∷ xs) = add (rawForwardTerm v k x) (rawForwardSum v k xs)
+
+  rawForwardSumExact : ∀ v k xs →
+    C.reduce (rawForwardSum v k xs) ≡ K.sum xs (λ x → K.forward k x *R v x)
+  rawForwardSumExact v k [] = refl
+  rawForwardSumExact v k (x ∷ xs) =
+    trans (reduceAdd (rawForwardTerm v k x) (rawForwardSum v k xs))
+      (cong₂ _+R_ (rawForwardTermExact v k x) (rawForwardSumExact v k xs))
+
+  rawTableForward : ∀ {T} → V.AmplitudeTable C.Reduced (suc n) T →
+    Fin.Fin (suc n) → Fin.Fin (suc T) → Poly
+  rawTableForward table k j = rawForwardSum (λ x → V.tableLookup table x j) k K.indices
+
+  rawTableForwardExact : ∀ {T} (table : V.AmplitudeTable C.Reduced (suc n) T) k j →
+    C.reduce (rawTableForward table k j) ≡
+      V.tableLookup (V.vectorForwardTable D.authority table) k j
+  rawTableForwardExact table k j =
+    trans (rawForwardSumExact (λ x → V.tableLookup table x j) k K.indices)
+      (trans (sym (K.forwardExact (λ x → V.tableLookup table x j) k))
+        (sym (R.vectorForwardLookup D.authority table k j)))
+
+  forwardReceipt : ∀ {T} (table : V.AmplitudeTable C.Reduced (suc n) T) k j →
+    Σ Poly (λ q → ∀ x →
+      eval x (rawTableForward table k j) ≡
+      eval x (C.coefficients (V.tableLookup (V.vectorForwardTable D.authority table) k j))
+        ⊕ eval x C.p ⊗ eval x q)
+  forwardReceipt table k j with Q.reduction (rawTableForward table k j)
+  ... | q , h = q , λ x → trans (h x)
+    (cong (_⊕ eval x C.p ⊗ eval x q)
+      (cong (eval x) (cong C.coefficients (rawTableForwardExact table k j))))
+
+  nontrivialFromDegree : 0 < length D.O.ps → ¬ (one ≡ z)
+  nontrivialFromDegree positive eq = impossible
+    (trans (sym oneLiteral) (trans (cong C.coefficients eq) zeroLiteral))
+    where
+      oneSmall : C.Reduced
+      oneSmall = C.reduced (1ℚ ∷ []) (trimNonzero 1ℚ [] RP.1≢0) (s≤s positive)
+
+      oneLiteral : C.coefficients one ≡ 1ℚ ∷ []
+      oneLiteral = C.reduceFixed oneSmall
+
+      zeroSmall : C.Reduced
+      zeroSmall = C.reduced [] refl (s≤s z≤n)
+
+      zeroLiteral : C.coefficients z ≡ []
+      zeroLiteral = C.reduceFixed zeroSmall
+
+      impossible : 1ℚ ∷ [] ≡ [] → ⊥
+      impossible ()
+
+  record Admission : Set where
+    field
+      matrix : D.Admission
+      modulusZero : starList C.p ≡ z
+
+  fromScalar : ¬ (one ≡ z) →
+    C.mulR E.alphaR E.alphaR ≡ D.beta → star E.alphaR ≡ E.alphaR → Admission
+  fromScalar nz sq real = record
+    { matrix = Normalized.admission sq real nz
+    ; modulusZero = modulusZeroUniform }
+
+  -- Retain the exhaustive independent matrix checker as a reference.
+  admitByMatrices : Maybe Admission
+  admitByMatrices with D.admit
+  ... | just h = just (record { matrix = h ; modulusZero = modulusZeroUniform })
+  ... | nothing = nothing
+
+  -- The original production admission now checks only the scalar
+  -- conditions; the all-index matrix and conjugation proofs are derived.
+  -- This is still algebraic admission, not positive physical admission.
+  admitByScalars : Maybe Admission
+  admitByScalars with D.decReduced one z
+  ... | yes _ = nothing
+  ... | no nz with D.decReduced (C.mulR E.alphaR E.alphaR) D.beta |
+    D.decReduced (star E.alphaR) E.alphaR
+  ...   | yes sq | yes real = just (fromScalar nz sq real)
+  ...   | _ | _ = nothing
+
+  -- The magnitude theorem pays alphaSquare. Keep the older independent
+  -- scalar and matrix routes for acceptance; reality and nontriviality
+  -- are still checked, and physical positivity is a separate receiver.
+  nontrivialUniform : ¬ (one ≡ z)
+  nontrivialUniform = nontrivialFromDegree (Degree.degreePositive (fourIndex n))
+
+  fromPhase : FoldedMagnitude.H ≡ FoldedMagnitude.iRoot *R star FoldedMagnitude.H → Admission
+  fromPhase phase = fromScalar nontrivialUniform
+    (FoldedMagnitude.alphaSquareOfReal real) real
+    where
+      real = FoldedMagnitude.alphaRealOfPhase phase
+
+  fromCRT : ∀ u t →
+    FoldedMagnitude.fullH ≡ FoldedMagnitude.dyadicSum u t *R FoldedMagnitude.oddSum u t →
+    FoldedMagnitude.dyadicSum u t ≡ FoldedMagnitude.dyadicPhaseRoot t *R star (FoldedMagnitude.dyadicSum u t) →
+    FoldedMagnitude.oddSum u t ≡ FoldedMagnitude.oddPhaseRoot t *R star (FoldedMagnitude.oddSum u t) →
+    Admission
+  fromCRT u t split dyadic odd =
+    fromPhase (FoldedMagnitude.fromCRTPhase u t split dyadic odd)
+
+  -- Independent local CRT acceptance, with actual permutation and
+  -- local phase witnesses.  No check of final alpha reality, no
+  -- matrix enumeration, and no assumed CRT split.  This is a finite
+  -- acceptance path only; keep the uniform arithmetic proof debt.
+  admitByLocalCRT : ∀ u t → FoldedMagnitude.M₀ ≡ u * FoldedMagnitude.oddOrder t →
+    Maybe Admission
+  admitByLocalCRT u t order with FoldedMagnitude.crtPermutation? u t |
+    D.decReduced (FoldedMagnitude.dyadicSum u t)
+      (FoldedMagnitude.dyadicPhaseRoot t *R star (FoldedMagnitude.dyadicSum u t)) |
+    D.decReduced (FoldedMagnitude.oddSum u t)
+      (FoldedMagnitude.oddPhaseRoot t *R star (FoldedMagnitude.oddSum u t))
+  ... | yes perm | yes dyadic | yes odd =
+    just (fromCRT u t (FoldedMagnitude.crtPermutationSplit u t order perm) dyadic odd)
+  ... | _ | _ | _ = nothing
+
+  admit : Maybe Admission
+  admit with D.decReduced (star E.alphaR) E.alphaR
+  ... | yes real = just (fromScalar nontrivialUniform
+    (FoldedMagnitude.alphaSquareOfReal real) real)
+  ... | no _ = nothing
+
+  fromDegreeAndReal : 0 < length D.O.ps → star E.alphaR ≡ E.alphaR → Admission
+  fromDegreeAndReal degree real =
+    fromScalar (nontrivialFromDegree degree) (FoldedMagnitude.alphaSquareOfReal real) real
+
+  module Accepted (h : Admission) where
+    module S = Descend (Admission.modulusZero h)
+    matrix = Admission.matrix h
+    module Actual = D.WithStar matrix S.starZero S.starAdd S.starMul
+
+    forwardZeroColumn : ∀ k → K.forward k Fin.zero ≡ E.alphaR
+    forwardZeroColumn k rewrite *-zeroʳ (Fin.toℕ k) = D.mulRight E.alphaR
+
+    inverseZeroRow : ∀ k → K.inverse Fin.zero k ≡ E.alphaR
+    inverseZeroRow k = D.mulRight E.alphaR
+
+    weightSum : ∀ {I : Set} (xs : List I) (f : I → C.Reduced) →
+      W.sumWeights D.weights f xs ≡ K.sum xs f
+    weightSum [] f = refl
+    weightSum (x ∷ xs) f = cong (f x +R_) (weightSum xs f)
+
+    -- The same normalized matrix diagonal pays the ORIGINAL uniform
+    -- preparation's total algebraic mass, not an independent mass law.
+    uniformNorm : W.sumWeights D.weights
+      (λ _ → W.normSquared D.weights E.alphaR) (allFin (suc n)) ≡ one
+    uniformNorm = trans (weightSum (allFin (suc n)) _)
+      (trans (K.sumCong K.indices _ _ (λ k →
+        trans (cong (_*R E.alphaR) (D.Admission.alphaReal matrix))
+          (sym (cong₂ _*R_ (inverseZeroRow k) (forwardZeroColumn k)))))
+        (D.Admission.left matrix Fin.zero Fin.zero))
+
+    module Reachable {N} (qNZ : B369.NonZero (suc n))
+      (nNZ : B369.NonZero N) (base : Nat) where
+      module Oracle = D.Mass.Oracle qNZ nNZ base
+      module Prep = Oracle.Preparation D.laws (D.inversion matrix)
+        Actual.Born.totalPreserved
+
+      reachableMassOne : ∀ tag → W.totalVectorWeight D.weights
+        (Prep.Reach.final (Prep.Reach.uniform tag)) ≡ one
+      reachableMassOne tag = trans (Prep.prefixMass (Prep.Reach.uniform tag))
+        (trans (Prep.uniformMass tag) uniformNorm)
+
+-- This supplies exact algebraic Gram and original oracle mass
+-- preservation for admitted orders. Real positivity, faithful sign
+-- interpretation, normalized division and event law remain separate.

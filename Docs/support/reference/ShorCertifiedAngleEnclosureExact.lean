@@ -1,0 +1,324 @@
+import ShorRationalEnclosureAlgebraExact
+import ShorEnclosedMassCutExact
+import ShorCanonicalComplexCharacterExact
+import Mathlib.Analysis.Real.Pi.Leibniz
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+import Mathlib.Analysis.Complex.Exponential
+
+/-! Generic certified numerical enclosure of exp(i*t) for real angles.
+Use a deliberately simple Leibniz baseline for pi; not an efficiency
+claim. All finite centers and error radii are rational computations.
+The convergence and error theorems are mathematical Lean proof bodies.
+-/
+namespace DASHI.ShorCertifiedAngleEnclosureExact
+open DASHI.ShorRationalEnclosureAlgebraExact
+open scoped BigOperators
+open Finset Filter
+
+def piLower (k : ℕ) : ℚ :=
+  4 * ∑ j ∈ range (2*k), (-1 : ℚ)^j / (2*j+1 : ℕ)
+
+def piError (k : ℕ) : ℚ := 4 / (4*k+1 : ℕ)
+def piBall (k : ℕ) : Ball := ⟨piLower k,piError k⟩
+
+theorem piBall_sound (k : ℕ) : Contains (piBall k) Real.pi := by
+  let f : ℕ → ℝ := fun j => 1 / (2*j+1 : ℕ)
+  have hmono : Antitone f := by
+    intro a b hab
+    unfold f
+    apply one_div_le_one_div_of_le
+    · positivity
+    · exact_mod_cast (show 2*a+1 ≤ 2*b+1 by omega)
+  have hlim : Tendsto (fun n => ∑ j ∈ range n, (-1 : ℝ)^j * f j)
+      atTop (nhds (Real.pi/4)) := by
+    simpa only [f, mul_one_div, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+      using Real.tendsto_sum_pi_div_four
+  have hlo := hmono.alternating_series_le_tendsto hlim k
+  have hhi := hmono.tendsto_le_alternating_series hlim k
+  rw [sum_range_succ] at hhi
+  have he : (-1 : ℝ)^(2*k) = 1 := by simp
+  rw [he,one_mul] at hhi
+  unfold Contains piBall piLower piError
+  push_cast
+  simp only [f, mul_one_div, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one] at hlo hhi
+  have hterm : (2 * (2 * (k : ℝ)) + 1) = 4 * (k : ℝ) + 1 := by ring
+  rw [hterm] at hhi
+  apply abs_le.mpr
+  constructor <;> linarith [hlo,hhi,show 0 ≤ (4 : ℝ)/(4*(k : ℝ)+1) by positivity]
+
+-- Gaussian rational pairs for finite Taylor polynomials.
+abbrev GQ := ℚ × ℚ
+
+def gmul (a b : GQ) : GQ :=
+  (a.1*b.1-a.2*b.2,a.1*b.2+a.2*b.1)
+
+def gpow (a : GQ) : ℕ → GQ
+  | 0 => (1,0)
+  | n+1 => gmul (gpow a n) a
+
+def gval (a : GQ) : ℂ := ⟨(a.1 : ℝ),(a.2 : ℝ)⟩
+
+theorem gval_mul (a b : GQ) : gval (gmul a b) = gval a * gval b := by
+  apply Complex.ext <;> simp [gval,gmul,Complex.mul_re,Complex.mul_im]
+
+theorem gval_pow (a : GQ) (n : ℕ) : gval (gpow a n) = gval a ^ n := by
+  induction n with
+  | zero => apply Complex.ext <;> norm_num [gpow,gval]
+  | succ n ih => simp [gpow,gval_mul,ih,pow_succ]
+
+def taylor (t : ℚ) (m : ℕ) : GQ :=
+  (∑ j ∈ range m, (gpow (0,t) j).1 / j.factorial,
+   ∑ j ∈ range m, (gpow (0,t) j).2 / j.factorial)
+
+theorem taylor_eval (t : ℚ) (m : ℕ) :
+    gval (taylor t m) = ∑ j ∈ range m, ((t : ℂ)*Complex.I)^j / j.factorial := by
+  have he : gval (0,t) = (t : ℂ)*Complex.I := by
+    apply Complex.ext <;> simp [gval,Complex.mul_re,Complex.mul_im]
+  have hterm (j : ℕ) :
+      gval ((gpow (0,t) j).1 / j.factorial,
+        (gpow (0,t) j).2 / j.factorial) =
+      ((t : ℂ)*Complex.I)^j / j.factorial := by
+    rw [← he, ← gval_pow]
+    apply Complex.ext <;> simp [gval,Complex.div_natCast]
+  apply Complex.ext
+  · simp only [gval,taylor, Rat.cast_sum,Complex.re_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    exact congrArg Complex.re (hterm j)
+  · simp only [gval,taylor,Rat.cast_sum,Complex.im_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    exact congrArg Complex.im (hterm j)
+
+def tailError (t : ℚ) (m : ℕ) : ℚ := 2 * |t|^m / m.factorial
+
+def angleRect (a : Ball) (m : ℕ) : Rect :=
+  let c := taylor a.center m
+  let e := a.radius + tailError a.center m
+  ⟨⟨c.1,e⟩,⟨c.2,e⟩⟩
+
+-- The Taylor tail guard is a decidable rational inequality. The
+-- Lipschitz angle term is charged independently of truncation.
+theorem angleRect_sound (a : Ball) (m : ℕ) (t : ℝ)
+    (ha : Contains a t) (guard : |a.center| / (m+1 : ℕ) ≤ 1/2) :
+    (angleRect a m).sound (Complex.exp ((t : ℂ)*Complex.I)) := by
+  have hnorm : ‖(a.center : ℂ)*Complex.I‖ = |(a.center : ℝ)| := by
+    simp [norm_mul,Complex.norm_ratCast]
+  have hg : ‖(a.center : ℂ)*Complex.I‖ / (m.succ : ℝ) ≤ 1/2 := by
+    rw [hnorm]
+    exact_mod_cast guard
+  have he := Complex.exp_bound' (n := m) hg
+  rw [← taylor_eval, hnorm] at he
+  have ht : ‖Complex.exp ((a.center : ℂ)*Complex.I) -
+      gval (taylor a.center m)‖ ≤ (tailError a.center m : ℝ) := by
+    unfold tailError
+    push_cast
+    convert he using 1 <;> ring
+  have hre := (Complex.abs_re_le_norm _).trans ht
+  have him := (Complex.abs_im_le_norm _).trans ht
+  simp only [Complex.sub_re,Complex.sub_im,gval] at hre him
+  have hcos := Real.abs_cos_sub_cos_le t (a.center : ℝ)
+  have hsin := Real.abs_sin_sub_sin_le t (a.center : ℝ)
+  unfold Rect.sound angleRect Contains
+  push_cast
+  rw [Complex.exp_ofReal_mul_I_re,Complex.exp_ofReal_mul_I_im]
+  have hcr : |Real.cos (a.center : ℝ) - ((taylor a.center m).1 : ℝ)| ≤
+      (tailError a.center m : ℝ) := by
+    simpa only [← Complex.ofReal_ratCast,Complex.exp_ofReal_mul_I_re] using hre
+  have hci : |Real.sin (a.center : ℝ) - ((taylor a.center m).2 : ℝ)| ≤
+      (tailError a.center m : ℝ) := by
+    simpa only [← Complex.ofReal_ratCast,Complex.exp_ofReal_mul_I_im] using him
+  constructor
+  · calc
+      |Real.cos t - ((taylor a.center m).1 : ℝ)| ≤
+          |Real.cos t - Real.cos (a.center : ℝ)| +
+          |Real.cos (a.center : ℝ) - ((taylor a.center m).1 : ℝ)| := by
+        convert abs_add_le (Real.cos t - Real.cos (a.center : ℝ))
+          (Real.cos (a.center : ℝ) - ((taylor a.center m).1 : ℝ)) using 1 <;> ring
+      _ ≤ (a.radius : ℝ)+(tailError a.center m : ℝ) :=
+        add_le_add (hcos.trans ha) hcr
+  · calc
+      |Real.sin t - ((taylor a.center m).2 : ℝ)| ≤
+          |Real.sin t - Real.sin (a.center : ℝ)| +
+          |Real.sin (a.center : ℝ) - ((taylor a.center m).2 : ℝ)| := by
+        convert abs_add_le (Real.sin t - Real.sin (a.center : ℝ))
+          (Real.sin (a.center : ℝ) - ((taylor a.center m).2 : ℝ)) using 1 <;> ring
+      _ ≤ (a.radius : ℝ)+(tailError a.center m : ℝ) :=
+        add_le_add (hsin.trans ha) hci
+
+-- Public n-th root of unity, positive orientation. Rational input
+-- guard/refusal is explicit, rather than a claimed arbitrary precision
+-- oracle. This is a numerical baseline, not a gate synthesis.
+def rootAngle (n k : ℕ) : Ball := times (point (2/(n : ℚ))) (piBall k)
+
+theorem rootAngle_sound (n k : ℕ) :
+    Contains (rootAngle n k) (2*Real.pi/(n : ℝ)) := by
+  have h := times_sound (point_sound (2/(n : ℚ))) (piBall_sound k)
+  convert h using 1
+  push_cast
+  ring
+
+def rootRect (n k m : ℕ) : Option Rect :=
+  if n = 0 ∨ ¬ |(rootAngle n k).center| / (m+1 : ℕ) ≤ 1/2 then none
+  else some (angleRect (rootAngle n k) m)
+
+theorem rootRect_sound (n k m : ℕ) (r : Rect) (h : rootRect n k m = some r) :
+    r.sound (Complex.exp (((2*Real.pi/(n : ℝ) : ℝ) : ℂ)*Complex.I)) := by
+  unfold rootRect at h
+  split_ifs at h with hg
+  · contradiction
+  · have hguard : |(rootAngle n k).center| / (m+1 : ℕ) ≤ 1/2 := by
+      push_neg at hg
+      exact hg.2
+    cases h
+    exact angleRect_sound _ _ _ (rootAngle_sound n k) hguard
+
+#print axioms piBall_sound
+#print axioms angleRect_sound
+#print axioms rootRect_sound
+
+
+open DASHI.ShorCanonicalComplexCharacterExact
+open DASHI.ShorEnclosedMassCutExact
+
+-- Match the original positive primitive root, not just some solution
+-- of the cyclotomic equation or a root with unspecified orientation.
+theorem actual_root_sound (N : ℕ+) (k m : ℕ) (r : Rect)
+    (h : rootRect (N : ℕ) k m = some r) : r.sound (root N) := by
+  have he := rootRect_sound (N : ℕ) k m r h
+  unfold root
+  convert he using 1 <;> push_cast <;> ring
+
+def alphaBracket (n k : ℕ) : Bracket :=
+  sqrtRefine (1/(n : ℚ)) k ⟨0,1⟩
+
+def alphaBall (n k : ℕ) : Ball := bracketBall (alphaBracket n k)
+
+theorem alphaBall_sound (n k : ℕ) (hn : 0 < n) :
+    Contains (alphaBall n k) (Real.sqrt (1/(n : ℝ))) := by
+  have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
+  have hn1 : (1:ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
+  have hr : (0:ℚ) ≤ 1/(n : ℚ) := by positivity
+  have hs : SqrtSound (1/(n : ℚ)) ⟨0,1⟩ := by
+    change (0:ℝ) ≤ 0 ∧ (0:ℝ) ≤ Real.sqrt (((1/(n : ℚ)) : ℚ) : ℝ) ∧
+      Real.sqrt (((1/(n : ℚ)) : ℚ) : ℝ) ≤ 1
+    simp only [Rat.cast_div,Rat.cast_one,Rat.cast_natCast]
+    refine ⟨le_rfl,Real.sqrt_nonneg _,?_⟩
+    calc
+      Real.sqrt (1/(n : ℝ)) ≤ Real.sqrt 1 := Real.sqrt_le_sqrt
+        ((div_le_iff₀ hn').2 (by simpa using hn1))
+      _ = 1 := Real.sqrt_one
+  have hb := sqrtBall_sound _ _ (sqrtRefine_sound _ hr _ hs k)
+  simpa [alphaBall,alphaBracket] using hb
+
+theorem alphaBracket_width (n k : ℕ) :
+    (alphaBracket n k).hi-(alphaBracket n k).lo = 1/2^k := by
+  simpa [alphaBracket] using sqrtRefine_width (1/(n : ℚ)) ⟨0,1⟩ k
+
+theorem actual_alpha_sound (N : ℕ+) (k : ℕ) :
+    (Rect.mk (alphaBall (N : ℕ) k) (point 0)).sound (alpha N) := by
+  have h := alphaBall_sound (N : ℕ) k N.pos
+  have he : alpha N = (Real.sqrt (1/(N : ℝ)) : ℂ) := by
+    simp [alpha,one_div,Real.sqrt_inv]
+  rw [he]
+  exact ⟨by simpa using h, by simp [Contains,point]⟩
+
+#print axioms actual_root_sound
+#print axioms actual_alpha_sound
+#print axioms alphaBracket_width
+
+
+
+-- Generic paid numerical refinement after an admitted Taylor index.
+-- This is a scalar arithmetic error bound, not a bit-cost theorem.
+theorem tailError_step (t : ℚ) (m : ℕ) :
+    tailError t (m+1) = tailError t m * (|t| / (m+1 : ℕ)) := by
+  unfold tailError
+  rw [pow_succ,Nat.factorial_succ,Nat.cast_mul]
+  have hf : (m.factorial : ℚ) ≠ 0 := by positivity
+  have hm : ((m+1 : ℕ) : ℚ) ≠ 0 := by positivity
+  field_simp [hf,hm] <;> ring
+
+theorem guard_monotone (t : ℚ) (m n : ℕ) (hmn : m ≤ n)
+    (guard : |t| / (m+1 : ℕ) ≤ 1/2) :
+    |t| / (n+1 : ℕ) ≤ 1/2 := by
+  have hm : 0 < ((m+1 : ℕ) : ℚ) := by positivity
+  have hn : 0 < ((n+1 : ℕ) : ℚ) := by positivity
+  have hmn' : ((m+1 : ℕ) : ℚ) ≤ ((n+1 : ℕ) : ℚ) := by exact_mod_cast (Nat.succ_le_succ hmn)
+  apply (div_le_iff₀ hn).2
+  exact ((div_le_iff₀ hm).1 guard).trans
+    (mul_le_mul_of_nonneg_left hmn' (by norm_num))
+
+theorem tailError_refine (t : ℚ) (m k : ℕ)
+    (guard : |t| / (m+1 : ℕ) ≤ 1/2) :
+    tailError t (m+k) ≤ tailError t m / 2^k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have hg := guard_monotone t m (m+k) (by omega) guard
+    have hp : 0 ≤ tailError t (m+k) := by unfold tailError; positivity
+    calc
+      tailError t (m+(k+1)) = tailError t (m+k) *
+          (|t| / (m+k+1 : ℕ)) := by
+        rw [← Nat.add_assoc,tailError_step]
+      _ ≤ tailError t (m+k) * (1/2) := mul_le_mul_of_nonneg_left hg hp
+      _ ≤ (tailError t m / 2^k) * (1/2) :=
+        mul_le_mul_of_nonneg_right ih (by norm_num)
+      _ = tailError t m / 2^(k+1) := by
+        rw [pow_succ,← div_div]
+        ring
+
+-- Same angle input, larger index: the existing root acquisition
+-- guard remains admitted. Numerical angle uncertainty is separate.
+theorem root_guard_refine (n k m j : ℕ) (hn : n ≠ 0)
+    (guard : |(rootAngle n k).center| / (m+1 : ℕ) ≤ 1/2) :
+    rootRect n k (m+j) = some (angleRect (rootAngle n k) (m+j)) := by
+  have hg := guard_monotone _ m (m+j) (by omega) guard
+  simp [rootRect,hn,hg]
+
+#print axioms tailError_refine
+#print axioms root_guard_refine
+
+
+
+-- Whole-system R2: positive branch from an actual represented square
+-- and a sound enclosure. This alternative does not need to import
+-- the separate TauCeti toolchain for each admitted finite receipt.
+open DASHI.ShorDenseRootInterpretationExact
+open DASHI.ShorPolynomialReceiptWeldExact
+open Polynomial
+
+theorem positive_square_normalization (N : ℕ+) (z : ℂ)
+    (hsq : z^2 = 1 / (N : ℂ)) (hp : 0 < z.re) : z = alpha N := by
+  have ha : 0 < (alpha N).re := by
+    have he : alpha N = (Real.sqrt (1/(N : ℝ)) : ℂ) := by
+      simp [alpha, one_div, Real.sqrt_inv]
+    rw [he]
+    exact Real.sqrt_pos.2 (by positivity)
+  have he : (z-alpha N)*(z+alpha N)=0 := by
+    rw [← alphaSquared N] at hsq
+    linear_combination hsq
+  rcases mul_eq_zero.mp he with h | h
+  · exact sub_eq_zero.mp h
+  · have hr := congrArg Complex.re h
+    simp only [Complex.add_re, Complex.zero_re] at hr
+    linarith
+
+theorem positive_list_normalization (N M : ℕ+) (as : List ℚ)
+    (hsq : (encode as ^ 2) %ₘ cyclo M = C (1/(N : ℚ)))
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r as).re : ℝ)) :
+    complexEval (root M) as = alpha N := by
+  have he := root_interpretation (cyclo M) (encode as ^ 2)
+    (root M) (cycloRootEval M)
+  rw [hsq, eval₂_C, eval₂_pow, complexEval_encode] at he
+  have hball := (enclose_sound hr as).1
+  rw [same_list_eval] at hball
+  apply positive_square_normalization N
+  · simpa using he.symm
+  · exact hp.trans_le (endpoints hball).1
+
+#print axioms positive_square_normalization
+#print axioms positive_list_normalization
+
+end DASHI.ShorCertifiedAngleEnclosureExact
