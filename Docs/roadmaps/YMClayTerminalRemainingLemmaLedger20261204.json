@@ -602,5 +602,26 @@
     "proof": "d0f0baeccd45d77eb200bbf05694866a8341c5fd",
     "paper": "c20f5ba1e1cdf7b5ce01f47dcc1d294f738ce744",
     "scope": "Fixed finite local original thin F19 subfibre with complement paths. Actual full-law conditional polynomial moment error O(g) in Lp of exterior, mixed quadratic transport, microscopic conditional variance floor; no scale-uniform physical bound or terminal promotion."
+  },
+  "latestReflectionJointMarkWeld": {
+    "proof": "ca19c32b0738837a510af9b09ece37334b5094a1",
+    "paper": "e31a865b5fdaa92b02acc6fc5cf4dfb6327ab8d9",
+    "donorPR": 1573,
+    "donorHead": "fb6e971cbda852ee14f2c8b7eee102a6f22e6807",
+    "scope": "Actual finite original Wilson reflected Gram via joint boundary amplitudes and PSD retained/residual split; no physical convergence, decay or noncollapse promotion.",
+    "decimalAudit": {
+      "five": {
+        "odd": 60,
+        "full": 43,
+        "transitions": 60,
+        "tolerant": 60
+      },
+      "extended": {
+        "odd": 153,
+        "full": 123,
+        "transitions": 156,
+        "tolerant": 156
+      }
+    }
   }
 }
