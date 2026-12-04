@@ -37,6 +37,28 @@ theorem verify_transport (L : ModuleLattice)
   simp only
   rw [same]
 
+/-- Literal upstream output constructor for the trivial transformed-rank
+branch. No external geometric receipt or canonicality premise is needed. -/
+noncomputable def rankOneOutput (L : ModuleLattice) : L.Output :=
+  L.plain ([L.valid.under ⊥, L.valid.under ⊤], [])
+
+theorem rankOneOutput_verified (L : ModuleLattice)
+    (hδ : overRank L.query.r L.query.n = 1) :
+    L.Verify (rankOneOutput L) := by
+  unfold rankOneOutput
+  apply L.verify_plain
+  simp [FiltQuery.Valid.Verify, LatData.Verify, hδ]
+
+theorem rankOneOutput_certificate (L : ModuleLattice)
+    (hδ : overRank L.query.r L.query.n = 1) :
+    IsWrittenFiltration L (rankOneOutput L).1 ∧
+      IsCertificateFor verifier verifyConst L (rankOneOutput L).1
+        (rankOneOutput L).2 := by
+  have v := rankOneOutput_verified L hδ
+  refine ⟨⟨L.isHNF_plain _, v.hasFiltration⟩, ?_⟩
+  exact ⟨by simp [rankOneOutput, ModuleLattice.plain],
+    named_isVerify.accepts ⟨L, rankOneOutput L⟩ v⟩
+
 /-- Genuine empty-certificate branch of Construction 24.6. The row receipt
 must already be canonical; the rank guard is on the transformed lattice. -/
 theorem rank_one_receipt_verify (L : ModuleLattice)
@@ -108,6 +130,7 @@ end
 
 #print axioms named_isVerify
 #print axioms verify_transport
+#print axioms rankOneOutput_certificate
 #print axioms rank_one_receipt_certificate
 #print axioms claims_receipt_certificate
 end DASHI.AnthropicActualCertificateWeldExact
