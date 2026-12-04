@@ -924,6 +924,173 @@ module AtDimension (n : Nat) where
           (trans (D.addAssoc (prefix a f) (prefix b (λ k → f (a + k))) (f (a + b)))
             (cong (prefix a f +R_) (sym (D.Characters.end b (λ k → f (a + k))))))))
 
+    -- Split the literal prefix into parity fibres.  No cardinality
+    -- or floating point approximation is used in the quadratic sum.
+    addShuffle : ∀ a b c d → (a +R b) +R (c +R d) ≡
+      (a +R c) +R (b +R d)
+    addShuffle a b c d = trans (D.addAssoc a b (c +R d))
+      (trans (cong (a +R_) (sym (D.addAssoc b c d)))
+        (trans (cong (λ x → a +R (x +R d)) (D.addComm b c))
+          (trans (cong (a +R_) (D.addAssoc c b d))
+            (sym (D.addAssoc a c (b +R d))))))
+
+    parityPrefix : ∀ m f → prefix (2 * m) f ≡
+      prefix m (λ k → f (2 * k)) +R
+      prefix m (λ k → f (suc (2 * k)))
+    parityPrefix zero f = sym (D.addRight z)
+    parityPrefix (suc m) f =
+      trans (cong (λ k → prefix k f) (*-suc 2 m))
+        (trans (D.Characters.end (suc (2 * m)) f)
+          (trans (cong (_+R f (suc (2 * m))) (D.Characters.end (2 * m) f))
+            (trans (D.addAssoc (prefix (2 * m) f) (f (2 * m)) (f (suc (2 * m))))
+              (trans (cong (_+R (f (2 * m) +R f (suc (2 * m)))) (parityPrefix m f))
+                (trans (addShuffle _ _ _ _)
+                  (cong₂ _+R_
+                    (sym (D.Characters.end m (λ k → f (2 * k))))
+                    (sym (D.Characters.end m (λ k → f (suc (2 * k))))))))))
+
+    scalePrefix : ∀ m r f →
+      r *R prefix m f ≡ prefix m (λ k → r *R f k)
+    scalePrefix m r f =
+      sym (B.sumAllScaleLeft (M.ops D.authority) D.laws r (allFin m)
+        (λ k → f (Fin.toℕ k)))
+
+    shiftAnyPrefix : ∀ m f → (∀ a → f (a + m) ≡ f a) →
+      ∀ b → prefix m (λ a → f (a + b)) ≡ prefix m f
+    shiftAnyPrefix m f period zero =
+      prefixCong m _ _ (λ a → cong f (+-identityʳ a))
+    shiftAnyPrefix m f period (suc b) =
+      trans (prefixCong m _ _ (λ a → cong f (+-suc a b)))
+        (trans (D.Characters.slide m (λ a → f (a + b))
+          (trans (cong f (+-comm m b)) (period b)))
+          (shiftAnyPrefix m f period b))
+
+    rootProduct : ∀ a b →
+      P.rootPowerR (a + b) ≡ P.rootPowerR a *R P.rootPowerR b
+    rootProduct a b = D.ext (D.O.rootPowerAdd a b)
+
+    -- Reflection through a prescribed phase, using the original
+    -- reciprocal involution and unit, not a new complex carrier.
+    rootReflection : ∀ a b →
+      P.rootPowerR (a + b) *R star (P.rootPowerR a) ≡ P.rootPowerR b
+    rootReflection a b =
+      trans (cong (_*R star (P.rootPowerR a)) (rootProduct a b))
+        (trans (cong (_*R star (P.rootPowerR a))
+          (D.mulComm (P.rootPowerR a) (P.rootPowerR b)))
+          (trans (D.mulAssoc (P.rootPowerR b) (P.rootPowerR a) (star (P.rootPowerR a)))
+            (trans (cong (P.rootPowerR b *R_)
+              (trans (D.mulComm (P.rootPowerR a) (star (P.rootPowerR a)))
+                (trans (cong (_*R P.rootPowerR a) (starRootPower a)) (reciprocalPower a))))
+              (D.mulRight _))))
+
+    -- Generic local conductor in the original parent: root^(h*c*x²).
+    localGauss : Nat → Nat → Nat → C.Reduced
+    localGauss m h c = prefix m (λ x → P.rootPowerR (h * c * (x * x)))
+
+    -- Two-step dyadic recurrence, uniformly for every 16*d conductor.
+    -- h is the exact parent-to-local stride, c is odd. The proof
+    -- keeps the full original local sum and uses parity fibres.
+    dyadicRecurrence : ∀ d h t → M₀ ≡ (16 * d) * h →
+      localGauss (16 * d) h (suc (2 * t)) ≡
+      localGauss (4 * d) (4 * h) (suc (2 * t)) +R
+      localGauss (4 * d) (4 * h) (suc (2 * t))
+    dyadicRecurrence d h t order =
+      trans (cong (λ m → localGauss m h c) (sym (*-assoc 2 8 d)))
+        (trans (parityPrefix (8 * d) term)
+          (trans (cong₂ _+R_ evenSum oddSumZero)
+            (D.addRight _)))
+      where
+        c = suc (2 * t)
+        term : Nat → C.Reduced
+        term x = P.rootPowerR (h * c * (x * x))
+        ev : Nat → C.Reduced
+        ev k = term (2 * k)
+        od : Nat → C.Reduced
+        od k = term (suc (2 * k))
+
+        evenTerm : ∀ k → ev k ≡ P.rootPowerR ((4 * h) * c * (k * k))
+        evenTerm k = cong P.rootPowerR
+          (natSolve 3 (λ h c k → h :*N c :*N ((conN 2 :*N k) :*N (conN 2 :*N k)) :=N
+            conN 4 :*N h :*N c :*N (k :*N k)) refl h c k)
+
+        evenPeriod : ∀ k → ev (4 * d + k) ≡ ev k
+        evenPeriod k = trans (cong P.rootPowerR ex)
+          (rootPeriod (h * c * ((2 * k) * (2 * k))) (c * (2 * k + 4 * d)))
+          where
+            ex : h * c * ((2 * (4 * d + k)) * (2 * (4 * d + k))) ≡
+              h * c * ((2 * k) * (2 * k)) + (c * (2 * k + 4 * d)) * M₀
+            ex = trans
+              (natSolve 4 (λ d h c k →
+                h :*N c :*N ((conN 2 :*N (conN 4 :*N d :+N k)) :*N
+                              (conN 2 :*N (conN 4 :*N d :+N k))) :=N
+                h :*N c :*N ((conN 2 :*N k) :*N (conN 2 :*N k)) :+N
+                (c :*N (conN 2 :*N k :+N conN 4 :*N d)) :*N
+                  ((conN 16 :*N d) :*N h)) refl d h c k)
+              (cong (λ m → h * c * ((2 * k) * (2 * k)) + (c * (2 * k + 4 * d)) * m)
+                (sym order))
+
+        evenSum : prefix (8 * d) ev ≡
+          localGauss (4 * d) (4 * h) c +R localGauss (4 * d) (4 * h) c
+        evenSum = trans (cong (λ m → prefix m ev)
+          (natSolve 1 (λ d → conN 8 :*N d :=N conN 4 :*N d :+N conN 4 :*N d) refl d))
+          (trans (prefixPlus (4 * d) (4 * d) ev)
+            (cong₂ _+R_
+              (prefixCong (4 * d) _ _ evenTerm)
+              (prefixCong (4 * d) _ _ (λ k → trans (evenPeriod k) (evenTerm k)))))
+
+        halfOrder : L ≡ (8 * d) * h
+        halfOrder = *-cancelˡ-≡ 1
+          (trans twice (trans order (sym (*-assoc 2 (8 * d) h))))
+        -- root exponent shift by 8*d in the parity coordinate is a
+        -- whole parent period. Shift by 2*d is a half-turn.
+        oddPeriod : ∀ k → od (k + 8 * d) ≡ od k
+        oddPeriod k = trans (cong P.rootPowerR ex)
+          (rootPeriod (h * c * (suc (2 * k) * suc (2 * k)))
+            (c * (2 * suc (2 * k) + 16 * d)))
+          where
+            ex : h * c * (suc (2 * (k + 8 * d)) * suc (2 * (k + 8 * d))) ≡
+              h * c * (suc (2 * k) * suc (2 * k)) +
+              (c * (2 * suc (2 * k) + 16 * d)) * M₀
+            ex = trans
+              (natSolve 4 (λ d h c k →
+                h :*N c :*N ((conN 1 :+N conN 2 :*N (k :+N conN 8 :*N d)) :*N
+                             (conN 1 :+N conN 2 :*N (k :+N conN 8 :*N d))) :=N
+                h :*N c :*N ((conN 1 :+N conN 2 :*N k) :*N (conN 1 :+N conN 2 :*N k)) :+N
+                (c :*N (conN 2 :*N (conN 1 :+N conN 2 :*N k) :+N conN 16 :*N d)) :*N
+                  ((conN 16 :*N d) :*N h)) refl d h c k)
+              (cong (λ m → h * c * (suc (2 * k) * suc (2 * k)) +
+                (c * (2 * suc (2 * k) + 16 * d)) * m) (sym order))
+
+        oddHalfTurn : ∀ k → od (k + 2 * d) ≡ halfRoot *R od k
+        oddHalfTurn k = trans (cong P.rootPowerR ex)
+          (trans (rootPeriod (L + h * c * (suc (2 * k) * suc (2 * k)))
+            (t + c * (k + d)))
+            (rootProduct L (h * c * (suc (2 * k) * suc (2 * k)))))
+          where
+            ex : h * c * (suc (2 * (k + 2 * d)) * suc (2 * (k + 2 * d))) ≡
+              L + h * c * (suc (2 * k) * suc (2 * k)) + (t + c * (k + d)) * M₀
+            ex = trans
+              (natSolve 4 (λ d h t k →
+                h :*N (conN 1 :+N conN 2 :*N t) :*N
+                  ((conN 1 :+N conN 2 :*N (k :+N conN 2 :*N d)) :*N
+                   (conN 1 :+N conN 2 :*N (k :+N conN 2 :*N d))) :=N
+                (conN 8 :*N d :*N h) :+N
+                h :*N (conN 1 :+N conN 2 :*N t) :*N
+                  ((conN 1 :+N conN 2 :*N k) :*N (conN 1 :+N conN 2 :*N k)) :+N
+                (t :+N (conN 1 :+N conN 2 :*N t) :*N (k :+N d)) :*N
+                  ((conN 16 :*N d) :*N h)) refl d h t k)
+              (cong₂ (λ l m → l + h * c * (suc (2 * k) * suc (2 * k)) +
+                (t + c * (k + d)) * m) (sym halfOrder) (sym order))
+
+        fixed : halfRoot *R prefix (8 * d) od ≡ prefix (8 * d) od
+        fixed = trans (scalePrefix (8 * d) halfRoot od)
+          (trans (prefixCong (8 * d) _ _ (λ k → sym (oddHalfTurn k)))
+            (shiftAnyPrefix (8 * d) od oddPeriod (2 * d)))
+
+        oddSumZero : prefix (8 * d) od ≡ z
+        oddSumZero with halfInverse
+        ... | w , inv = D.Characters.fixedZero halfRoot w (prefix (8 * d) od) inv fixed
+
     fullH : C.Reduced
     fullH = prefix M₀ square
 
