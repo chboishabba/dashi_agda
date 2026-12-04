@@ -84,7 +84,7 @@
       "statement": "Uniform actual regular domain along that history: constrained minimum, Hessian relative perturbation and inverse/locality under generated interactions, including nonflat backgrounds.",
       "owner": "W45 constraint reaction; BalabanRelativeHessianCoercivity; averaged inverse",
       "route": "shared",
-      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open."
+      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open."
     },
     {
       "id": "R03",
@@ -92,7 +92,8 @@
       "kind": "M",
       "statement": "Actual normalized running marginal including all adjoint, constraint, measure, gauge/FP (where used) and representation matching terms, with correct finite log-block units.",
       "owner": "BalabanYM4SourceNormalizedCouplingRecurrenceExact; native determinant and common mean marginal",
-      "route": "shared"
+      "route": "shared",
+      "partial20261204": "Actual full finite averaged native bare Wilson one-loop vertices/Hessian and compact-simple colour reduction, weighted locality and low-p moment formula; infinite-volume certified sign, coupling matching and actual generated-history remainder open."
     },
     {
       "id": "R04",
@@ -109,7 +110,7 @@
       "statement": "Uniform generated irrelevant interaction norm and strict contraction/reblocking with reserved support and analytic radii, not just single regular chart.",
       "owner": "NativeWhitenedPolymerSourceAndReblockingRepair; published UV core",
       "route": "shared",
-      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open."
+      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open."
     },
     {
       "id": "R06",
@@ -126,7 +127,8 @@
       "statement": "Uniform all-order supported renormalized marked source norms (including coincident products/contact derivatives), with actual operator mixing, transport and repeated history.",
       "owner": "BalabanSharedMarkedAnalyticShellExact; R467; total cumulance",
       "route": "shared",
-      "partial20261204": "Conditional Gaussian polynomial connected locality proved; actual interacting marked bounds open."
+      "partial20261204": "Conditional Gaussian polynomial connected locality proved; actual interacting marked bounds open.",
+      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open."
     },
     {
       "id": "R08",
@@ -198,7 +200,8 @@
       "kind": "M",
       "statement": "Establish cutoff-uniform ordered noncoincident joint Schwinger distribution seminorm estimates, with renormalized contact extensions where needed; ordinary full classical composite second moment is not mandatory.",
       "owner": "R75 nuclear continuity; characteristic modulus; terminal UV moments",
-      "route": "shared"
+      "route": "shared",
+      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open."
     },
     {
       "id": "E03",
@@ -206,7 +209,8 @@
       "kind": "M",
       "statement": "Establish uniform mixed Schwinger distribution estimates with order/support growth sufficient for OS II E0' (linear seminorm order, factorial constants), and appropriate UI where genuine random-variable moment route is used.",
       "owner": "BalabanClayT5LpUniformIntegrabilityExact; R109; marked shell",
-      "route": "shared"
+      "route": "shared",
+      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open."
     },
     {
       "id": "E04",
@@ -230,7 +234,8 @@
       "kind": "W",
       "statement": "Construct the common selected Schwinger distributions by joint test equicontinuity and diagonal convergence; a characteristic functional/distributional measure is optional on suitable genuine classical field subalgebra, not required for every composite.",
       "owner": "BalabanCharacteristicNuclearContinuityTransportExact; R75",
-      "route": "shared"
+      "route": "shared",
+      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open."
     },
     {
       "id": "E07",
@@ -238,7 +243,8 @@
       "kind": "M",
       "statement": "Prove OS II E0' distributional regularity and linear order/factorial growth on coincidence-flat joint test space, plus required renormalized contact extensions.",
       "owner": "YangMillsFinitePhysicalMeasureContinuumOS2Exact; selected marked regularity",
-      "route": "shared"
+      "route": "shared",
+      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open."
     },
     {
       "id": "E08",
@@ -472,7 +478,8 @@
       "kind": "M",
       "statement": "Compute/enclose single common adjoint low-momentum coefficient with remainder; explicit/implicit mean difference at quadratic order already eliminated.",
       "owner": "native determinant jets; section 7 whole-cut mean transport",
-      "route": "alternative"
+      "route": "alternative",
+      "partial20261204": "Actual full finite averaged native bare Wilson one-loop vertices/Hessian and compact-simple colour reduction, weighted locality and low-p moment formula; infinite-volume certified sign, coupling matching and actual generated-history remainder open."
     },
     {
       "id": "N03",
@@ -503,6 +510,6 @@
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
   },
-  "latestSourceAudit": "7818c8af983b75687c624047fbce2d61f55e3a49",
-  "latestSourceProof": "Docs/physics/YMClayAveragedWeightedLocalityOrderedSchwinger20261204.md"
+  "latestSourceAudit": "1263a43edbb9c56820cd876a0c4d34e46f4fd30d",
+  "latestSourceProof": "Docs/physics/YMClayAveragedFullLoopSchwingerWeld20261204.md"
 }
