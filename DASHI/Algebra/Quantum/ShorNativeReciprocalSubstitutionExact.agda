@@ -1039,7 +1039,7 @@ module AtDimension (n : Nat) where
               (prefixCong (4 * d) _ _ (λ k → trans (evenPeriod k) (evenTerm k)))))
 
         halfOrder : L ≡ (8 * d) * h
-        halfOrder = *-cancelˡ-≡ 1
+        halfOrder = *-cancelˡ-≡ L ((8 * d) * h) 2
           (trans twice (trans order (sym (*-assoc 2 (8 * d) h))))
         -- root exponent shift by 8*d in the parity coordinate is a
         -- whole parent period. Shift by 2*d is a half-turn.
@@ -1090,6 +1090,173 @@ module AtDimension (n : Nat) where
         oddSumZero : prefix (8 * d) od ≡ z
         oddSumZero with halfInverse
         ... | w , inv = D.Characters.fixedZero halfRoot w (prefix (8 * d) od) inv fixed
+
+    -- Small bases are literal coefficient sums, not numerical tests.
+    prefixTwo : ∀ f → prefix 2 f ≡ f 0 +R f 1
+    prefixTwo f = cong (f 0 +R_) (D.addRight (f 1))
+
+    prefixFour : ∀ f → prefix 4 f ≡
+      (f 0 +R f 1) +R (f 2 +R f 3)
+    prefixFour f = trans (prefixPlus 2 2 f)
+      (cong₂ _+R_ (prefixTwo f) (prefixTwo (λ k → f (2 + k))))
+
+    phaseAdd : ∀ r a b → r *R star a ≡ a → r *R star b ≡ b →
+      r *R star (a +R b) ≡ a +R b
+    phaseAdd r a b pa pb =
+      trans (cong (r *R_) (S.starAdd a b))
+        (trans (D.distribL r (star a) (star b)) (cong₂ _+R_ pa pb))
+
+    -- A local square residue identity lifts directly to the parent.
+    localSquareResidue : ∀ m h c x y k → M₀ ≡ m * h →
+      x * x ≡ y + k * m →
+      P.rootPowerR (h * c * (x * x)) ≡ P.rootPowerR (h * c * y)
+    localSquareResidue m h c x y k order eq =
+      trans (cong P.rootPowerR
+        (trans (cong (h * c *_) eq)
+          (trans (natSolve 5 (λ h c y k m →
+            h :*N c :*N (y :+N k :*N m) :=N
+            h :*N c :*N y :+N (c :*N k) :*N (m :*N h))
+            refl h c y k m)
+            (cong (λ p → h * c * y + (c * k) * p) (sym order)))))
+        (rootPeriod (h * c * y) (c * k))
+
+    dyadicBase4 : ∀ h c → M₀ ≡ 4 * h →
+      localGauss 4 h c ≡
+      (one +R P.rootPowerR (h * c)) +R (one +R P.rootPowerR (h * c))
+    dyadicBase4 h c order =
+      trans (prefixFour term) (cong₂ _+R_ (cong₂ _+R_ at0 at1)
+        (cong₂ _+R_ at2 at3))
+      where
+        term : Nat → C.Reduced
+        term x = P.rootPowerR (h * c * (x * x))
+        at0 : term 0 ≡ one
+        at0 = cong P.rootPowerR (*-zeroʳ (h * c))
+        at1 : term 1 ≡ P.rootPowerR (h * c)
+        at1 = cong P.rootPowerR (*-identityʳ (h * c))
+        at2 : term 2 ≡ one
+        at2 = trans (localSquareResidue 4 h c 2 0 1 order refl) at0
+        at3 : term 3 ≡ P.rootPowerR (h * c)
+        at3 = trans (localSquareResidue 4 h c 3 1 2 order refl) at1
+
+    dyadicPhase4 : ∀ h c → M₀ ≡ 4 * h →
+      P.rootPowerR (h * c) *R star (localGauss 4 h c) ≡ localGauss 4 h c
+    dyadicPhase4 h c order =
+      trans (cong (r *R_) (cong star base))
+        (trans (phaseAdd r (one +R r) (one +R r) pairPhase pairPhase)
+          (sym base))
+      where
+        r = P.rootPowerR (h * c)
+        base = dyadicBase4 h c order
+        pairPhase : r *R star (one +R r) ≡ one +R r
+        pairPhase = trans (cong (r *R_) (S.starAdd one r))
+          (trans (D.distribL r (star one) (star r))
+            (trans (cong₂ _+R_ (rootReflection 0 (h * c))
+              (trans (cong (_*R star r) (cong P.rootPowerR (sym (+-identityʳ (h * c)))))
+                (rootReflection (h * c) 0)))
+              (D.addComm r one)))
+
+    dyadicBase8 : ∀ h t → M₀ ≡ 8 * h →
+      localGauss 8 h (suc (2 * t)) ≡
+      (P.rootPowerR (h * suc (2 * t)) +R P.rootPowerR (h * suc (2 * t))) +R
+      (P.rootPowerR (h * suc (2 * t)) +R P.rootPowerR (h * suc (2 * t)))
+    dyadicBase8 h t order =
+      trans (parityPrefix 4 term)
+        (trans (cong₂ _+R_ evenZero oddFour) (trans (D.addComm z _) (D.addRight _)))
+      where
+        c = suc (2 * t)
+        a = P.rootPowerR (h * c)
+        term : Nat → C.Reduced
+        term x = P.rootPowerR (h * c * (x * x))
+        halfOrder : L ≡ 4 * h
+        halfOrder = *-cancelˡ-≡ L (4 * h) 2
+          (trans twice (trans order (sym (*-assoc 2 4 h))))
+        zeroTerm : P.rootPowerR (h * c * 0) ≡ one
+        zeroTerm = cong P.rootPowerR (*-zeroʳ (h * c))
+        oneTerm : P.rootPowerR (h * c * 1) ≡ a
+        oneTerm = cong P.rootPowerR (*-identityʳ (h * c))
+        halfTerm : P.rootPowerR (h * c * 4) ≡ halfRoot
+        halfTerm = trans (cong P.rootPowerR ex) (rootPeriod L t)
+          where
+            ex : h * c * 4 ≡ L + t * M₀
+            ex = trans (natSolve 2 (λ h t →
+              h :*N (conN 1 :+N conN 2 :*N t) :*N conN 4 :=N
+              conN 4 :*N h :+N t :*N (conN 8 :*N h)) refl h t)
+              (cong₂ (λ l m → l + t * m) (sym halfOrder) (sym order))
+        evenZero : prefix 4 (λ k → term (2 * k)) ≡ z
+        evenZero = trans (prefixFour (λ k → term (2 * k)))
+          (trans (cong₂ _+R_
+            (cong₂ _+R_ zeroTerm (trans
+              (localSquareResidue 8 h c 2 4 0 order refl) halfTerm))
+            (cong₂ _+R_ (trans
+              (localSquareResidue 8 h c 4 0 2 order refl) zeroTerm)
+              (trans (localSquareResidue 8 h c 6 4 4 order refl) halfTerm)))
+            (trans (cong₂ _+R_ (trans (D.addComm one halfRoot) halfPlusOne)
+              (trans (D.addComm one halfRoot) halfPlusOne)) (D.addRight z)))
+        oddFour : prefix 4 (λ k → term (suc (2 * k))) ≡
+          (a +R a) +R (a +R a)
+        oddFour = trans (prefixFour (λ k → term (suc (2 * k))))
+          (cong₂ _+R_
+            (cong₂ _+R_ oneTerm (trans
+              (localSquareResidue 8 h c 3 1 1 order refl) oneTerm))
+            (cong₂ _+R_ (trans
+              (localSquareResidue 8 h c 5 1 3 order refl) oneTerm)
+              (trans (localSquareResidue 8 h c 7 1 6 order refl) oneTerm)))
+
+    dyadicPhase8 : ∀ h t → M₀ ≡ 8 * h →
+      P.rootPowerR ((2 * h) * suc (2 * t)) *R
+        star (localGauss 8 h (suc (2 * t))) ≡ localGauss 8 h (suc (2 * t))
+    dyadicPhase8 h t order =
+      trans (cong (phaseR *R_) (cong star base))
+        (trans (phaseAdd phaseR (r +R r) (r +R r) pairPhase pairPhase) (sym base))
+      where
+        c = suc (2 * t)
+        r = P.rootPowerR (h * c)
+        phaseR = P.rootPowerR ((2 * h) * c)
+        base = dyadicBase8 h t order
+        rootPhase : phaseR *R star r ≡ r
+        rootPhase = trans (cong (_*R star r) (cong P.rootPowerR
+          (natSolve 2 (λ h c → (conN 2 :*N h) :*N c :=N
+            h :*N c :+N h :*N c) refl h c)))
+          (rootReflection (h * c) (h * c))
+        pairPhase = phaseAdd phaseR r r rootPhase rootPhase
+
+    -- Uniform dyadic phase for all powers >=4, at the same parent.
+    dyadicPhaseLocal : ∀ e h t → M₀ ≡ (4 * twoPower e) * h →
+      P.rootPowerR ((twoPower e * h) * suc (2 * t)) *R
+        star (localGauss (4 * twoPower e) h (suc (2 * t))) ≡
+      localGauss (4 * twoPower e) h (suc (2 * t))
+    dyadicPhaseLocal zero h t order =
+      subst (λ x → P.rootPowerR (x * suc (2 * t)) *R
+        star (localGauss 4 h (suc (2 * t))) ≡ localGauss 4 h (suc (2 * t)))
+        (sym (*-identityˡ h)) (dyadicPhase4 h (suc (2 * t)) order)
+    dyadicPhaseLocal (suc zero) h t order = dyadicPhase8 h t order
+    dyadicPhaseLocal (suc (suc e)) h t order =
+      trans (cong (r *R_) (cong star reduce))
+        (trans (phaseAdd r lower lower lowerPhase lowerPhase) (sym reduce))
+      where
+        d = twoPower e
+        c = suc (2 * t)
+        m = 4 * twoPower (suc (suc e))
+        r = P.rootPowerR ((twoPower (suc (suc e)) * h) * c)
+        lower = localGauss (4 * d) (4 * h) c
+        shape : m ≡ 16 * d
+        shape = natSolve 1 (λ d → conN 4 :*N (conN 2 :*N (conN 2 :*N d)) :=N
+          conN 16 :*N d) refl d
+        order16 : M₀ ≡ (16 * d) * h
+        order16 = trans order (cong (_* h) shape)
+        lowerOrder : M₀ ≡ (4 * d) * (4 * h)
+        lowerOrder = trans order16
+          (natSolve 2 (λ d h → (conN 16 :*N d) :*N h :=N
+            (conN 4 :*N d) :*N (conN 4 :*N h)) refl d h)
+        reduce : localGauss m h c ≡ lower +R lower
+        reduce = trans (cong (λ k → localGauss k h c) shape)
+          (dyadicRecurrence d h t order16)
+        lowerPhase : r *R star lower ≡ lower
+        lowerPhase = trans (cong (_*R star lower) (cong P.rootPowerR
+          (natSolve 3 (λ d h c →
+            ((conN 2 :*N (conN 2 :*N d)) :*N h) :*N c :=N
+            (d :*N (conN 4 :*N h)) :*N c) refl d h c)))
+          (dyadicPhaseLocal e (4 * h) t lowerOrder)
 
     fullH : C.Reduced
     fullH = prefix M₀ square
