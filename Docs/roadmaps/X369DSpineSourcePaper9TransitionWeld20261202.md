@@ -84,3 +84,38 @@ Rejected draft branches do not mutate committed state. Native GPU
 parity and measured end-to-end timing (including map construction)
 are required; no speed claim from scan span. Ordinary benchmark quality
 unchanged as acceptance criterion. No separate required learner.
+
+
+## 4 Dec — live stream, not frozen-map speedup
+
+Upstream rechecked at Tencent/DSpine 75cade7ab0307fc2daac8eda95337705226b217e.
+sglang_dspine/kernels/dspine.py _serial_chain is an actual Triton
+device-side serial chain over frozen candidate tables; the README
+registers CUDA graph decode. Released training source SpecForge PR1038
+830545f68cbf808b1c68df30080e21f59df4c8f6, training/backend.py,
+training/controller.py: actual loss.backward and optimizer.step.
+Do not call the original DSpine training forward-only. Distinguish
+the DASHI frozen-map parallel scan from upstream device-side serial
+execution and from live full-state recurrent streaming.
+
+7c6b3104 extends existing X369DSpineTransitionCompositionExact owner:
+LiveStream.advanceAppend / traceAppend / chunkEndpoint / chunkReadouts
+for arbitrary input-indexed transitions and full state. Inputs may
+carry weight revision; history is not frozen. GuardedRoute.stepSame,
+guardedEndpoint, guardedTrace: unchanged ordered route choices on the
+original retained histories imply identical history evolution when the
+actual transport is independent of mixture weight. This is not an
+arbitrary compression or a parallel-depth claim; retain full state or
+satisfy the existing input-indexed future consumer squares.
+Agda kernel not run. Native floating operation shape and graph
+execution parity remain distinct acceptance obligations.
+
+DASHICORE master ef186990e61d8c60cf85017467fcf7a3027bc2be
+gpu_vulkan_dispatcher.py dispatch_batched, device-local buffers,
+barriers and submit/fence; spv/comp/gemv_or_rollout.comp one affine
+transition shader. Reuse execution contract, not a false claim that
+this shader already implements LILA nonlinear recurrence.
+LeechTransformer PR5 native HIP graph extension reuses actual fixed
+signed recurrence and full live history tiles. No separate Vulkan
+weight transfer or CPU model fallback; no claim of fused kernel or
+native acceptance before operator runs.
