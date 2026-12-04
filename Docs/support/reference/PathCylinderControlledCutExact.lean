@@ -1065,4 +1065,50 @@ end SharedCoherentAcquisition
 #print axioms fraction_free_rhs_linear
 #print axioms continuation_admission_sound
 
+
+
+-- Cut88: a sparse rank-one witness must cover the entire original
+-- flattening, including zero entries outside its Cartesian support.
+section WitnessedActiveComponents
+
+theorem active_factor_exact {I J : Type*}
+    (f : I → J → ℚ) (u : I → ℚ) (v : J → ℚ)
+    (inside : I → J → Prop)
+    (hinside : ∀ i j, inside i j → f i j = u i * v j)
+    (houtside : ∀ i j, ¬ inside i j → f i j = 0 ∧ u i * v j = 0) :
+    ∀ i j, f i j = u i * v j := by
+  classical
+  intro i j
+  by_cases h : inside i j
+  · exact hinside i j h
+  · exact (houtside i j h).1.trans (houtside i j h).2.symm
+
+-- Retain coherent cross terms; factor each pairwise inner product,
+-- not the square of a single independent-component probability.
+theorem active_cross_gram_factor {I J : Type*} [Fintype I] [Fintype J]
+    (a b : I → ℚ) (c d : J → ℚ) :
+    (∑ z : I × J, (a z.1 * c z.2) * (b z.1 * d z.2)) =
+      (∑ i, a i * b i) * (∑ j, c j * d j) := by
+  rw [Fintype.sum_prod_type, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j _
+  ring
+
+-- If the same outside and route charges are paid by both observers,
+-- a strict active-side saving is a strict total saving.
+theorem active_component_admission
+    (paid reduced upper lower original common : ℕ)
+    (hred : reduced ≤ upper) (horig : lower ≤ original)
+    (h : paid+upper < lower) :
+    paid+reduced+common < original+common := by omega
+
+end WitnessedActiveComponents
+
+#print axioms active_factor_exact
+#print axioms active_cross_gram_factor
+#print axioms active_component_admission
+
 end DASHI.PathCylinderControlledCutExact
