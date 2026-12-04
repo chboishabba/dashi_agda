@@ -48,10 +48,27 @@ def main():
     # Depth 62: keep one leaking pair while a second pair becomes safe.
     m=31;ts=[Term(m,[(3,0)],4,Q(2,3))];S=State.start(m,ts,B)
     S,_,_=route_gate(S,[0],P,B,max_active=2);assert S.active==(0,)
-    S,_,_=route_gate(S,[2],P,B,max_active=2)
-    S,_,_=route_gate(S,[2],P,B,max_active=2);assert S.active==(0,)
+    S,_,_=route_gate(S,[3],P,B,max_active=2);assert S.active==(0,3)
+    S,_,_=route_gate(S,[3],P,B,max_active=2);assert S.active==(0,)
     S,_,_=route_gate(S,[0],P,B,max_active=2);assert S.active==() and len(S.terms)==1
     t,v=S.terms[0];assert t.rows==ts[0].rows and t.phase==ts[0].phase and v[()]==ts[0].c
+    # Pre-opening guard: one real leaked pair plus one safely opened pair
+    # exhaust the active cap. A third requested pair is admitted only
+    # after the safe pair is certified and returned to the outside chart.
+    S=State.start(m,ts,B).gate([0],P,B).open(2,B)
+    assert S.active==(0,2)
+    U,_,_=route_gate(S,[3],P,B,max_active=2)
+    assert 2 not in U.active and 0 in U.active
+    U,_,_=route_gate(U,[3],P,B,max_active=2)
+    U,_,_=route_gate(U,[0],P,B,max_active=2)
+    assert not U.active and len(U.terms)==1
+    t,v=U.terms[0];assert (t.rows,t.phase,v[()])==(ts[0].rows,ts[0].phase,ts[0].c)
+    # A genuinely over-cap active residual must still refuse.
+    S=State.start(m,ts,B).gate([0],P,B).gate([3],P,B)
+    assert all(pair_leakage(S,B).values())
+    try:route_gate(S,[4],P,B,max_active=2)
+    except Refusal:pass
+    else:raise AssertionError('unsafe active cap')
     try:close_ready(T,Budget(0))
     except Refusal:pass
     else:raise AssertionError('budget')
