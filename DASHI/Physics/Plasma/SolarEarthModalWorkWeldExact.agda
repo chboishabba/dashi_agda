@@ -420,3 +420,20 @@ pathPotentialTelescopes a (v ∷ vs) b =
 pathChargeSign : (a b q : ℚ) →
   (0ℚ - (b - a) * q) ≡ (0ℚ - b) * q - (0ℚ - a) * q
 pathChargeSign a b q = R.solve-∀ a b q
+
+
+-- Passive path drift: number transfer is dt * beta * q * V.
+-- Its field work is the same signed charge transfer times path voltage.
+-- Nonnegative dt and beta, ordered sum, and physical mobility are
+-- independent hypotheses, not asserted by the polynomial identity.
+pathDriftWork : (dt beta q v : ℚ) →
+  (dt * beta * q * v) * q * v ≡ dt * beta * (q * v) * (q * v)
+pathDriftWork dt beta q v = R.solve-∀ dt beta q v
+
+-- Heat receives the same work removed from field storage, so it is
+-- internal exchange rather than a second external loss.
+pathDriftInternalHeat : (field0 field1 heat0 heat1 loss work : ℚ) →
+  (field1 - field0 + loss + work) + (heat1 - heat0 - work)
+  ≡ (field1 - field0) + (heat1 - heat0) + loss
+pathDriftInternalHeat field0 field1 heat0 heat1 loss work =
+  R.solve-∀ field0 field1 heat0 heat1 loss work
