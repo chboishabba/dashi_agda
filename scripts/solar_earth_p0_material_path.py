@@ -5,7 +5,14 @@ No planetary reachability, actuator realization or physical calibration claimed.
 import numpy as np
 
 
-def check(M,H,J,R,K):
+def numerical_psd(A,allow_roundoff=False):
+    """Opt-in numerical Gram roundoff; never an exact PSD certificate."""
+    d=np.linalg.eigvalsh(A)
+    tol=64*np.finfo(float).eps*len(d)*max(abs(d)) if allow_roundoff else 0.
+    return bool(d.min()>=-tol)
+
+
+def check(M,H,J,R,K,allow_roundoff=False):
     M,H,J,R,K=map(lambda a:np.asarray(a,float),(M,H,J,R,K))
     n=len(M)
     if not n or any(a.shape!=(n,n) for a in (M,H,J,R)) or K.ndim!=2 or K.shape[0]!=n or not K.shape[1]:
@@ -13,7 +20,7 @@ def check(M,H,J,R,K):
     if not all(np.isfinite(a).all() for a in (M,H,J,R,K)):
         raise ValueError('nonfinite geometry')
     for a in (M,H,R):
-        if not np.allclose(a,a.T) or np.linalg.eigvalsh(a).min()<0:
+        if not np.allclose(a,a.T) or not numerical_psd(a,allow_roundoff):
             raise ValueError('passive metric required')
     if np.linalg.eigvalsh(M).min()<=0 or not np.allclose(J,-J.T):
         raise ValueError('storage/exchange geometry')
@@ -23,8 +30,9 @@ def check(M,H,J,R,K):
 def midpoint_pencil(q0,q1,dt,model):
     """One native canonical midpoint row, shared by replay and periodic shooting."""
     if not np.isfinite(dt) or dt<=0:raise ValueError("positive duration")
-    M0,*_=check(*model(q0)); M1,*_=check(*model(q1))
-    M,H,J,R,K=check(*model((q0+q1)/2))
+    rounded=getattr(model,'reference_gram_roundoff',False)
+    M0,*_=check(*model(q0),allow_roundoff=rounded); M1,*_=check(*model(q1),allow_roundoff=rounded)
+    M,H,J,R,K=check(*model((q0+q1)/2),allow_roundoff=rounded)
     if M0.shape!=M.shape or M1.shape!=M.shape:raise ValueError("common coordinates")
     N0,N1=np.linalg.inv(M0),np.linalg.inv(M1); N=(N0+N1)/2
     A=J-H-R-K@K.T
@@ -98,7 +106,7 @@ def periodic(path,dt,incident,model,potential,drag,efficiency=1.,recovery=0.):
     if path.ndim!=2 or len(path)<2 or dt.shape!=(len(path)-1,) or incident.ndim!=2 or len(incident)!=len(dt) or not all(np.isfinite(x).all() for x in (path,dt,incident)) or np.any(dt<=0):
         raise ValueError("periodic support")
     if not np.array_equal(path[0],path[-1]): raise ValueError('material not returned')
-    M,*_=check(*model(path[0])); n=len(M)
+    M,*_=check(*model(path[0]),allow_roundoff=getattr(model,'reference_gram_roundoff',False)); n=len(M)
     # Compose the exact same affine midpoint rows once, not n+1 separate
     # full ledger replays. Charge/recovery is evaluated on the final orbit.
     F=np.eye(n);offset=np.zeros(n)
