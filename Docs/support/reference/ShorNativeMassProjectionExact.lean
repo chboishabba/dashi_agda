@@ -133,6 +133,51 @@ theorem nativeMass_event_budget (M N : ℕ+) (t : Matrix (ZMod N) Target (List �
     (by simpa [ws,weights_length] using precision)
     (by simpa [ws,weights_length] using grid) pred
 
+-- Whole original two-Fourier prefix, on the same native payload.
+-- The only unit premise is on the input, not on the derived output
+-- or the independently supplied mass coefficients.
+theorem originalNative_event_budget (M N : ℕ+)
+    (order : (M:ℕ)=4*(N:ℕ))
+    (a beta aq bq : List ℚ)
+    (hsq : encode a*encode a=encode beta+encode (modulusList M)*encode aq)
+    (hbq : encode [1/(N:ℚ)]=encode beta+encode (modulusList M)*encode bq)
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r a).re:ℝ))
+    (p : ZMod N → Target ≃ Target)
+    (input prep pq out oq : Matrix (ZMod N) Target (List ℚ))
+    (hprep : ∀ i j, forwardRaw a input i j =
+      encode (prep i j)+encode (modulusList M)*encode (pq i j))
+    (hout : ∀ i j, forwardRaw a (fun k l => prep k (p k l)) i j =
+      encode (out i j)+encode (modulusList M)*encode (oq i j))
+    (hin : totalMass (representedTable M N input)=1)
+    (m q : ZMod N → List ℚ)
+    (hm : ∀ i, rowMassRaw M N out i =
+      encode (m i)+encode (modulusList M)*encode (q i))
+    (b : ℕ) (hb : 1 ≤ b) (eps delta : ℝ) (he : 0 ≤ eps)
+    (pay : 8*(massL1 (massLists N m):ℝ) ≤ eps*(2:ℝ)^b)
+    (d : ℕ) [NeZero d]
+    (precision : 4*((N:ℝ)+1)*eps ≤ delta)
+    (grid : 4*((N:ℝ)+1)/(d:ℝ) ≤ delta)
+    (pred : ℕ → Bool) :
+    let original := transform N
+      (permuteTarget p (transform N (representedTable M N input)))
+    let ws := weights original
+    let c := unitCuts (clippedUnitBounds (massBalls M b (massLists N m)))
+    gridLaw ws.length c d none ≤ ENNReal.ofReal delta ∧
+      uniformUnit (gridPredicateEvent ws.length c d pred) ≤
+        uniformUnit (originalPredicateEvent ws pred) ∧
+      uniformUnit (originalPredicateEvent ws pred) ≤
+        uniformUnit (gridPredicateEvent ws.length c d pred)+ENNReal.ofReal delta := by
+  dsimp
+  have h := whole_native_payload M N order a beta aq bq hsq hbq r hr hp p
+    input prep pq out oq hprep hout
+  have hunit : totalMass (representedTable M N out)=1 := by
+    rw [h,totalMassPreserved,permuteTarget_mass,totalMassPreserved,hin]
+  rw [← h]
+  exact nativeMass_event_budget M N out m q hm hunit b hb eps delta he pay d
+    precision grid pred
+
+#print axioms originalNative_event_budget
 #print axioms rowMass_receipt
 #print axioms massBalls_radius
 #print axioms nativeMass_event_budget
