@@ -86,3 +86,8 @@ Remaining ordered P0: (1) native same-point affine formula proof using original 
 ## Scope correction — Anthropic cryptography is controlling P0
 
 User correction: the actual task is the Anthropic lattice comparison, not completion of elliptic torsion. This branch and Lean #130 are supporting donors. The controlling crypto lane is existing #1559, canonical CryptoWholeSystemCompletion20261202.md at commit 0341745c761bba5b21e27c576f3b63e5b801cc01 (https://github.com/chboishabba/dashi_agda/commit/0341745c761bba5b21e27c576f3b63e5b801cc01). It recovers the original named Anthropic baseline, structured E8/Leech endpoints, and extends to actual power-of-two cyclotomic projected-flag certificates. No requirement to complete this branch before the Anthropic lane. Reuse only exact relevant signed residual/metric/quotient owners; retain distinction between Eisenstein prime-three and external power-of-two ring. Prior W3/W4/W7 etc are donor research, not global P0 gates.
+
+
+## JMD Vesper finite geometry companion
+
+See [JMDVesperFiniteGeometryWeld20261204.md](JMDVesperFiniteGeometryWeld20261204.md). This extends the original Vesper finite-field scenes without replacing the existing Weierstrass or ramified nine-point owners. Executed finite quotient, Frobenius, directed 2-isogeny and characteristic-31 fibres; universal kernel admission separate.
