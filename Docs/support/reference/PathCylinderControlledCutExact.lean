@@ -941,4 +941,45 @@ end ConditionalResidual
 #print axioms weighted_residual_zero_iff
 #print axioms conditional_reclose
 
+
+
+-- Cut85: independent exact leakage witnesses authorize simultaneous
+-- reclosure. The masks are spectral labels of the actual active pairs,
+-- not physical observation masks or estimated consumer importance.
+section PartialEncodedClosure
+
+theorem partial_mask_zero {E X : Type*} [Fintype E] [Fintype X]
+    (w : E → ℚ) (f : E → X → ℚ) (bad : E → Bool)
+    (hw : ∀ e, 0 < w e)
+    (h : (∑ z : E × X, w z.1 *
+      (if bad z.1 then f z.1 z.2 else 0)^2) = 0) :
+    ∀ e x, bad e = true → f e x = 0 := by
+  intro e x he
+  have hz := conditional_reclose w
+    (fun e x => if bad e then f e x else 0) hw h e x
+  simpa [he] using hz
+
+-- Simultaneous projection drops only the union of independently
+-- certified zero supports. Overlapping masks need not be disjoint:
+-- their positive residual norms are not added as if they were debts.
+theorem simultaneous_mask_projection_exact {J E X : Type*}
+    [Fintype E] [Fintype X] [DecidableEq J]
+    (closed : Finset J) (w : E → ℚ) (f : E → X → ℚ)
+    (bad : J → E → Bool) (hw : ∀ e, 0 < w e)
+    (h : ∀ j ∈ closed, (∑ z : E × X, w z.1 *
+      (if bad j z.1 then f z.1 z.2 else 0)^2) = 0) :
+    ∀ e x, (if ∃ j ∈ closed, bad j e = true then 0 else f e x) = f e x := by
+  classical
+  intro e x
+  by_cases he : ∃ j ∈ closed, bad j e = true
+  · obtain ⟨j,hj,hbad⟩ := he
+    have hz := partial_mask_zero w f (bad j) hw (h j hj) e x hbad
+    simp [hz]
+  · simp [he]
+
+end PartialEncodedClosure
+
+#print axioms partial_mask_zero
+#print axioms simultaneous_mask_projection_exact
+
 end DASHI.PathCylinderControlledCutExact
