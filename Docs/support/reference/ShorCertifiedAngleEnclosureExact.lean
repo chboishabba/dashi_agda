@@ -334,6 +334,29 @@ theorem positive_square_receipt (N M : ℕ+) (as q : List ℚ)
   · simpa [pow_two] using he.symm
   · exact hp.trans_le (endpoints hball).1
 
+-- Native payload retains the reduced beta and its own reduction
+-- quotient. Consume both conservation identities at the actual root,
+-- without asking the native producer to synthesize another quotient.
+theorem positive_two_square_receipts (N M : ℕ+) (as beta aq bq : List ℚ)
+    (hsq : encode as * encode as =
+      encode beta + encode (modulusList M)*encode aq)
+    (hb : encode [1/(N : ℚ)] =
+      encode beta + encode (modulusList M)*encode bq)
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r as).re : ℝ)) :
+    complexEval (root M) as = alpha N := by
+  have he := conserved_root_eval M _ _ _ hsq
+  have hbeta := conserved_root_eval M _ _ _ hb
+  rw [eval₂_mul,complexEval_encode] at he
+  rw [← complexEval_encode,constant_root_eval] at hbeta
+  have hball := (enclose_sound hr as).1
+  rw [same_list_eval] at hball
+  apply positive_square_normalization N
+  · simpa [pow_two] using he.symm.trans hbeta.symm
+  · exact hp.trans_le (endpoints hball).1
+
+#print axioms positive_two_square_receipts
+
 section WholeReceipt
 open DASHI.ShorBornCumulativeWeldExact
 open DASHI.ShorGridLawCouplingExact
@@ -402,6 +425,63 @@ theorem whole_original_event (M N : ℕ+)
   obtain ⟨hm,hc⟩ := acceptRepresentedTable_sound M N r hr out eps c accepted
   exact predicate_mass_bracket _ (weights_nonnegative _ hm)
     (weights_normalized _ hm) c (eps : ℝ) hc d pred
+
+-- Receiver for the actual native payload: both square quotients,
+-- both Fourier quotients, and the original oracle permutation.
+theorem whole_native_payload (M N : ℕ+)
+    (order : (M : ℕ) = 4*(N : ℕ))
+    (a beta aq bq : List ℚ)
+    (hsq : encode a * encode a = encode beta + encode (modulusList M)*encode aq)
+    (hb : encode [1/(N : ℚ)] = encode beta + encode (modulusList M)*encode bq)
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r a).re : ℝ))
+    (p : ZMod N → Target ≃ Target)
+    (input prep pq out oq : Matrix (ZMod N) Target (List ℚ))
+    (prepReceipt : ∀ i j, forwardRaw a input i j =
+      encode (prep i j) + encode (modulusList M)*encode (pq i j))
+    (outReceipt : ∀ i j, forwardRaw a (fun k l => prep k (p k l)) i j =
+      encode (out i j) + encode (modulusList M)*encode (oq i j)) :
+    representedTable M N out =
+      transform N (permuteTarget p (transform N (representedTable M N input))) := by
+  have ha := positive_two_square_receipts N M a beta aq bq hsq hb r hr hp
+  have hprep := forward_table_correspondence M N order a ha input prep pq prepReceipt
+  have hout := forward_table_correspondence M N order a ha
+    (fun k l => prep k (p k l)) out oq outReceipt
+  rw [hout]
+  have hperm : representedTable M N (fun k l => prep k (p k l)) =
+      permuteTarget p (representedTable M N prep) := rfl
+  rw [hperm,hprep]
+
+theorem whole_native_payload_event (M N : ℕ+)
+    (order : (M : ℕ) = 4*(N : ℕ))
+    (a beta aq bq : List ℚ)
+    (hsq : encode a * encode a = encode beta + encode (modulusList M)*encode aq)
+    (hb : encode [1/(N : ℚ)] = encode beta + encode (modulusList M)*encode bq)
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r a).re : ℝ))
+    (p : ZMod N → Target ≃ Target)
+    (input prep pq out oq : Matrix (ZMod N) Target (List ℚ))
+    (prepReceipt : ∀ i j, forwardRaw a input i j =
+      encode (prep i j) + encode (modulusList M)*encode (pq i j))
+    (outReceipt : ∀ i j, forwardRaw a (fun k l => prep k (p k l)) i j =
+      encode (out i j) + encode (modulusList M)*encode (oq i j))
+    (eps : ℚ) (c : Cuts) (accepted : acceptRepresentedTable r out eps = some c)
+    (d : ℕ) [NeZero d] (pred : ℕ → Bool) :
+    let original := transform N (permuteTarget p (transform N (representedTable M N input)))
+    let ws := weights original
+    uniformUnit (gridPredicateEvent ws.length c d pred) ≤
+      uniformUnit (originalPredicateEvent ws pred) ∧
+    uniformUnit (originalPredicateEvent ws pred) ≤
+      uniformUnit (gridPredicateEvent ws.length c d pred) + gridLaw ws.length c d none := by
+  dsimp
+  rw [← whole_native_payload M N order a beta aq bq hsq hb r hr hp p
+    input prep pq out oq prepReceipt outReceipt]
+  obtain ⟨hm,hc⟩ := acceptRepresentedTable_sound M N r hr out eps c accepted
+  exact predicate_mass_bracket _ (weights_nonnegative _ hm)
+    (weights_normalized _ hm) c (eps : ℝ) hc d pred
+
+#print axioms whole_native_payload
+#print axioms whole_native_payload_event
 
 end WholeReceipt
 
