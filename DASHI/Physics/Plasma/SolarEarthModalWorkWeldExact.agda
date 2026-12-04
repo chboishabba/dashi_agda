@@ -766,3 +766,20 @@ waveNetUnobservableCommon i o k = R.solve-∀ i o k
 pairedCommonScaleDifference : (a p0 p1 e0 e1 : ℚ) →
   (a * p1 + e1) - (a * p0 + e0) ≡ a * (p1 - p0) + (e1 - e0)
 pairedCommonScaleDifference a p0 p1 e0 e1 = R.solve-∀ a p0 p1 e0 e1
+
+
+-- Innovation energy change, scaled by two. The linear term vanishes
+-- in conditional expectation ONLY under a predictable pre-kick state
+-- and inverse storage metric, and conditionally centered impulses.
+-- Matrix/conditional expectation and physical covariance premises
+-- are external to this scalar ring identity.
+innovationEnergySplit : (g p x : ℚ) →
+  g * (p + x) * (p + x) - g * p * p
+  ≡ (g * p * x + g * p * x) + g * x * x
+innovationEnergySplit g p x = R.solve-∀ g p x
+
+-- Cross-metric entry; sum over the original common momentum frame.
+innovationEnergyCross : (g p q x y : ℚ) →
+  g * (p + x) * (q + y) - g * p * q
+  ≡ g * p * y + g * x * q + g * x * y
+innovationEnergyCross g p q x y = R.solve-∀ g p q x y
