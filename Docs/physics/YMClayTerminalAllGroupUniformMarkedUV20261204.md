@@ -254,3 +254,16 @@ Native algebra proof c228301c is written in the existing discrete curl owner; no
 ### Independent finite algebra check
 
 17bf2c30 scripts/check_ym_terminal_curvature_tangent.py, local timeout 90s PASS: 9366 exact assertions (1 symbolic cube Bianchi, 149 exact complex-rational Fourier/Hodge projection checks including zero-mode distinction, 9216 actual oriented plaquette reflection incidences on 4x6x4x4). Executed local blob c07232df3bef39657b10e626e13e286d401753b8 matches repository readback. Finite algebra only: not a numerical test of the continuous stationary Wilson law, its weak-coupling limit or a mass gap. Agda proof body c228301c pending kernel; no CI.
+
+
+### 10.6 Actual leading microscopic action and energy-mark normalization
+
+The original Wilson deficit has the same tangent, not just the Lie-projected mark. For U in the faithful embedded group, the real orthogonal projection onto the embedded Lie algebra maps rho(U)-I to Proj_Lie antiHerm(rho(U)). The orthogonal remainder is bounded in matrix norm by C_G ||rho(U)-I||²: near the identity this is Taylor expansion in the embedded exponential chart, and on the compact complement the chord norm has a positive minimum by faithfulness. Orthogonality gives the exact identity
+    2 beta s(U_p)-||F_g(p)||²
+      =g^-2 ||(I-Proj_Lie)(rho(U_p)-I)||² >=0,
+where root conjugation is isometric and preserves the projection. By the actual stationary moment bound, the right side is O_Lp(g²) for each fixed p>=1 (moment order). Thus no cutoff of bad plaquettes is needed to replace the normalized microscopic energy by half the squared limiting Lie curvature.
+
+The diagonal of the Fourier curvature projection at a single oriented plaquette is 1/2 per colour: hypercubic symmetry makes the six orientation integrals equal, and their sum is the almost-everywhere rank 3. Distinct colours are independent in the centered Gaussian tangent with this metric. Consequently on every weak-coupling, diverging spatial-volume sequence of 10.1, the scalar beta s(U_p) converges in law and every fixed polynomial moment to (1/4) chi-square_(dim G). In particular
+    beta E_stat s(U_p) -> dim G/4,
+    Var_stat(beta s(U_p)) -> dim G/8.
+This supplies actual leading microscopic normalization and the sharp limiting local energy variance instead of only the two-sided section 5 envelope. The separated fixed-lattice-n energy covariance limit is (dim G)/2 times C_12(n)^2 by 10.5. It does not set a physical reference scale or establish the running coupling or renormalized curvature-squared continuum field. In the same way a normalized local energy variance is not a fixed-physical-support OS lower norm; that remaining C estimate must be derived on the interacting selected physical trajectory.
