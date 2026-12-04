@@ -234,7 +234,7 @@ def source_receipt_frontier(root):
     import json,math
     from pathlib import Path
     from decimal import Decimal
-    from solar_earth_p0_covariance_certificate import whole_funding
+    from solar_earth_p0_covariance_certificate import whole_funding,paired_response_margin
     from check_smith_filsinger_earth_admittance_access import DCColumn
     root=Path(root)
     event=json.loads((root/"event_joint_support_20171218_20261204.json").read_text())
@@ -264,6 +264,19 @@ def source_receipt_frontier(root):
                 fixed_5S_only=static_catalogue_envelope([route_rows],[1],[[1,1]],
                     [1],list(range(4)),1000000,1000000),
                 all_static_passive_admission_not_established=True)
+    # Decision precision required for the 3S/5S transfer contrast.
+    # Perfect nominal common scale and zero nominal error are illustrative,
+    # NOT inferred error bounds from Cosgrove or DMSP validation.
+    from fractions import Fraction as Q
+    p0=sum(map(Q,route_rows[1]));p1=sum(map(Q,route_rows[0]))
+    precision=[]
+    for hurdle in (0,1000000,99000000):
+        z=paired_response_margin(dict(baseline_model_J=str(p0),candidate_model_J=str(p1),
+            common_scale=[1,1],differential_error_J=[0,0],incremental_cost_J=[0,0],
+            target_J=hurdle,paired_frame_receipt="Lin fixed-driving static transfer comparison, 1s equivalent"))
+        precision.append(dict(hurdle_W=hurdle,
+            differential_error_limit_W=z["sufficient_symmetric_difference_error_radius_J"],
+            independent_relative_error_limit=z["sufficient_relative_each_arm_error_radius"]))
     dc=DCColumn(250000,2e-12,1)
     # Explicit illustration: 1 s cycle-equivalent rates; actual periodic
     # restoration not established. No actual upper cap or cost bound.
@@ -275,6 +288,8 @@ def source_receipt_frontier(root):
                     routes=[dict(route_id=k,family=k,cap_J=None) for k in ("W","B","N","HYBRID")])])
     return dict(scope="COARSE_SCENARIOS_NOT_PHYSICAL_BOUND",source_scales=scale,lin_fixed_driver=rows,
                 static_catalogue=static,
+                lin_transfer_contrast_precision=precision,
+                actual_paired_error_bound=None,
                 fixed_column_area_km2={str(x):dc.needed_area_m2(x)/1e6 for x in (1,1000,1000000,100000000)},
                 illustrative_100fold=whole_funding(unknown),physical_admission=False)
 
