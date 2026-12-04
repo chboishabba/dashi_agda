@@ -20,6 +20,13 @@ open import DASHI.Algebra.Quantum.ShorNativeAllOrderFamilyExact using (nativeTai
 open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (natQ; natQPositive)
 open import DASHI.Algebra.Quantum.ShorReducedMonicPowerReceiptExact using (Power)
 
+open import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact using (BuiltThrough; buildTrace)
+open import DASHI.Algebra.Quantum.ShorNativeProperProductExact using
+  (ApartP; apartProduct; selectedPolys; selectedProduct; productP)
+open import DASHI.Algebra.Quantum.ShorNativeAllOrderFamilyExact using
+  (allNewApart; filterAllApart; completeAt)
+open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (binomialEval)
+
 module Family = Build (fromSelectedFamily nativeTails nativeLaw)
 
 rawPower : Nat → Poly
@@ -78,6 +85,80 @@ module Order (n : Nat) where
   rootCycle = R.unique (P.rootPowerR (suc n)) C.oneR
     (Q.trans~ (Q.sym~ (powerWitness (suc n))) (Q.trans~ rootRelation (Q.reduction (1ℚ ∷ []))))
 
+  -- Every smaller positive binomial is a product of earlier actual
+  -- factors. The native pairwise apartness induction pays its inverse
+  -- difference in the quotient; no arbitrary field inverse is needed.
+  previous : Table
+  previous = familyTable nativeTails n
+
+  previousTrace : BuiltThrough n previous
+  previousTrace = buildTrace n previous (Family.buildExact n)
+
+  conserved : ∀ x → factorProduct (suc n) previous x ⊗ eval x C.p ≡
+    eval x (xnMinusOne (suc n))
+  conserved = properDivisorConservation (suc n) previous
+    (xnMinusOne (suc n)) C.p (Family.stepExact n)
+
+  smallerApart : ∀ k → suc k ≤ n → ApartP C.p (xnMinusOne (suc k))
+  smallerApart k le with apartProduct C.p (selectedPolys (suc k) previous)
+    (filterAllApart (suc k) C.p previous
+      (allNewApart n previous C.p previousTrace conserved previousTrace ≤-refl))
+  ... | u , v , h = u , v , λ x →
+    trans (cong (eval x C.p ⊗ eval x u ⊕_)
+      (cong (_⊗ eval x v)
+        (sym (trans (selectedProduct (suc k) previous x)
+          (completeAt k previousTrace le x))))) (h x)
+
+  differenceWitness : ∀ k → suc k ≤ n → Σ Poly (λ v →
+    Q._~_ (mul v (rawPower (suc k))) (add v (1ℚ ∷ [])))
+  differenceWitness k le with smallerApart k le
+  ... | u , v , h = v , neg u , λ x →
+    trans (evalMul x v (rawPower (suc k)))
+      (trans (cong (eval x v ⊗_) (rawPowerEval (suc k) x))
+        (trans (solve 4 (λ a b z u → b :* z :=
+          (b :+ (a :* u :+ (z :+ con (negR 1ℚ)) :* b)) :+
+          a :* (con (negR 1ℚ) :* u))
+          refl (eval x C.p) (eval x v) (pow x (suc k)) (eval x u))
+          (trans (cong₂ _⊕_
+            (cong (eval x v ⊕_)
+              (trans (cong (eval x C.p ⊗ eval x u ⊕_)
+                (cong (_⊗ eval x v) (sym (binomialEval (suc k) x))))
+                (h x)))
+            (cong (eval x C.p ⊗_) (sym (evalScale x (negR 1ℚ) u))))
+            (cong (_⊕ eval x C.p ⊗ eval x (neg u))
+              (sym (trans (evalAdd x v (1ℚ ∷ []))
+                (cong (eval x v ⊕_) (constantEval x 1ℚ))))))))
+
+  differenceInverse : ∀ k → suc k ≤ n → Σ C.Reduced (λ w →
+    C._≈_ (C.mulR w (P.rootPowerR (suc k))) (C.addR w C.oneR))
+  differenceInverse k le with differenceWitness k le
+  ... | v , h = C.reduce v , R.unique
+    (C.mulR (C.reduce v) (P.rootPowerR (suc k)))
+    (C.addR (C.reduce v) C.oneR)
+    (Q.trans~ (Q.sym~ (Q.reduction (mul (C.coefficients (C.reduce v))
+      (C.coefficients (P.rootPowerR (suc k))))))
+      (Q.trans~ (Q.sym~ (Q.mul~ (Q.reduction v) (powerWitness (suc k))))
+        (Q.trans~ h
+          (Q.trans~ (Q.add~ (Q.reduction v) (Q.reduction (1ℚ ∷ [])))
+            (Q.reduction (add (C.coefficients (C.reduce v))
+              (C.coefficients C.oneR)))))))
+
+  rootPowerAdd : ∀ i j → C._≈_
+    (P.rootPowerR (i + j)) (C.mulR (P.rootPowerR i) (P.rootPowerR j))
+  rootPowerAdd i j = R.unique (P.rootPowerR (i + j))
+    (C.mulR (P.rootPowerR i) (P.rootPowerR j))
+    (Q.trans~ (Q.sym~ (powerWitness (i + j)))
+      (Q.trans~ (Q.fromEvaluation (rawPower (i + j))
+        (mul (rawPower i) (rawPower j)) identity)
+        (Q.trans~ (Q.mul~ (powerWitness i) (powerWitness j))
+          (Q.reduction (mul (C.coefficients (P.rootPowerR i))
+            (C.coefficients (P.rootPowerR j)))))))
+    where
+      identity : ∀ x → eval x (rawPower (i + j)) ≡ eval x (mul (rawPower i) (rawPower j))
+      identity x = trans (rawPowerEval (i + j) x)
+        (trans (powAdd x i j) (sym (trans (evalMul x (rawPower i) (rawPower j))
+          (cong₂ _⊗_ (rawPowerEval i x) (rawPowerEval j x)))))
+
 -- Order 4N is chosen from the ACTUAL inhabited native family. The
 -- same reduced list contains the folded normalization and the phases.
 module Enlarged (n : Nat) where
@@ -118,5 +199,5 @@ module Enlarged (n : Nat) where
     just (C.coefficients (forwardPhase i j))
   forwardPhaseExact i j = P.rootPowerExact (4 * (i * j))
 
-  -- Remaining R2/R3: faithful positive primitive root, alpha square,
+  -- Remaining R2/R3: nontriviality and faithful positive root, alpha square,
   -- conjugation and norm interpretation, and original event receiver.
