@@ -75,7 +75,8 @@
       "kind": "M",
       "statement": "Generated effective action decomposition on a single actual history: extract vacuum, gauge-invariant marginal and irrelevant/remainder terms, with exact normalization; never restart from bare Wilson.",
       "owner": "BalabanCMP119Equation218FactorizedFunctionalDensityExact; native F19 full marked marginal",
-      "route": "shared"
+      "route": "shared",
+      "generatedHistory20261204": "Exact nested regular stationary classical cubic/quartic and one-loop Schur/Haar transport; implement actual repeated generated kernels, prove uniform nonlinear and outer estimates."
     },
     {
       "id": "R02",
@@ -84,7 +85,8 @@
       "statement": "Uniform actual regular domain along that history: constrained minimum, Hessian relative perturbation and inverse/locality under generated interactions, including nonflat backgrounds.",
       "owner": "W45 constraint reaction; BalabanRelativeHessianCoercivity; averaged inverse",
       "route": "shared",
-      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open."
+      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open.",
+      "generatedHistory20261204": "Exact nested regular stationary classical cubic/quartic and one-loop Schur/Haar transport; implement actual repeated generated kernels, prove uniform nonlinear and outer estimates."
     },
     {
       "id": "R03",
@@ -93,7 +95,7 @@
       "statement": "Actual normalized running marginal including all adjoint, constraint, measure, gauge/FP (where used) and representation matching terms, with correct finite log-block units.",
       "owner": "BalabanYM4SourceNormalizedCouplingRecurrenceExact; native determinant and common mean marginal",
       "route": "shared",
-      "partial20261204": "Actual full finite averaged native bare Wilson one-loop vertices/Hessian and compact-simple colour reduction, weighted locality and low-p moment formula; infinite-volume certified sign, coupling matching and actual generated-history remainder open."
+      "partial20261204": "Actual bare averaged low-p local Bloch diagnostics, exact cumulative direct trace D_L=(CA-6 CR)(1-L^-4)/48 and summable adjacent drift; generated-history adjoint coefficient/enclosure and normalized remainder open."
     },
     {
       "id": "R04",
@@ -110,7 +112,8 @@
       "statement": "Uniform generated irrelevant interaction norm and strict contraction/reblocking with reserved support and analytic radii, not just single regular chart.",
       "owner": "NativeWhitenedPolymerSourceAndReblockingRepair; published UV core",
       "route": "shared",
-      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open."
+      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open.",
+      "generatedHistory20261204": "Exact nested regular stationary classical cubic/quartic and one-loop Schur/Haar transport; implement actual repeated generated kernels, prove uniform nonlinear and outer estimates."
     },
     {
       "id": "R06",
@@ -128,7 +131,8 @@
       "owner": "BalabanSharedMarkedAnalyticShellExact; R467; total cumulance",
       "route": "shared",
       "partial20261204": "Conditional Gaussian polynomial connected locality proved; actual interacting marked bounds open.",
-      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open."
+      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
+      "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open."
     },
     {
       "id": "R08",
@@ -136,7 +140,8 @@
       "kind": "M",
       "statement": "Control surviving coarse measure and complement contributions, not only conditional fluctuation cumulants; same normalized all-mark reconstruction.",
       "owner": "YMClayNativeEffectiveRefinementCenteredSourceExact; total covariance/cumulance",
-      "route": "shared"
+      "route": "shared",
+      "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open."
     },
     {
       "id": "R09",
@@ -479,7 +484,7 @@
       "statement": "Compute/enclose single common adjoint low-momentum coefficient with remainder; explicit/implicit mean difference at quadratic order already eliminated.",
       "owner": "native determinant jets; section 7 whole-cut mean transport",
       "route": "alternative",
-      "partial20261204": "Actual full finite averaged native bare Wilson one-loop vertices/Hessian and compact-simple colour reduction, weighted locality and low-p moment formula; infinite-volume certified sign, coupling matching and actual generated-history remainder open."
+      "partial20261204": "Actual bare averaged low-p local Bloch diagnostics, exact cumulative direct trace D_L=(CA-6 CR)(1-L^-4)/48 and summable adjacent drift; generated-history adjoint coefficient/enclosure and normalized remainder open."
     },
     {
       "id": "N03",
@@ -510,6 +515,6 @@
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
   },
-  "latestSourceAudit": "1263a43edbb9c56820cd876a0c4d34e46f4fd30d",
-  "latestSourceProof": "Docs/physics/YMClayAveragedFullLoopSchwingerWeld20261204.md"
+  "latestSourceAudit": "7b1814f80c00253ceee614f65a30d78e0f5aa161",
+  "latestSourceProof": "Docs/physics/YMClayGeneratedHistoryBlochMarginal20261204.md"
 }
