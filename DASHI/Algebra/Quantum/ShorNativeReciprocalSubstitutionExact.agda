@@ -491,10 +491,28 @@ module AtDimension (n : Nat) where
       matrix : D.Admission
       modulusZero : starList C.p ≡ z
 
-  admit : Maybe Admission
-  admit with D.admit
+  fromScalar : ¬ (one ≡ z) →
+    C.mulR E.alphaR E.alphaR ≡ D.beta → star E.alphaR ≡ E.alphaR → Admission
+  fromScalar nz sq real = record
+    { matrix = Normalized.admission sq real nz
+    ; modulusZero = modulusZeroUniform }
+
+  -- Retain the exhaustive independent matrix checker as a reference.
+  admitByMatrices : Maybe Admission
+  admitByMatrices with D.admit
   ... | just h = just (record { matrix = h ; modulusZero = modulusZeroUniform })
   ... | nothing = nothing
+
+  -- The original production admission now checks only the scalar
+  -- conditions; the all-index matrix and conjugation proofs are derived.
+  -- This is still algebraic admission, not positive physical admission.
+  admit : Maybe Admission
+  admit with D.decReduced one z
+  ... | yes _ = nothing
+  ... | no nz with D.decReduced (C.mulR E.alphaR E.alphaR) D.beta |
+    D.decReduced (star E.alphaR) E.alphaR
+  ...   | yes sq | yes real = just (fromScalar nz sq real)
+  ...   | _ | _ = nothing
 
   module Accepted (h : Admission) where
     module S = Descend (Admission.modulusZero h)
