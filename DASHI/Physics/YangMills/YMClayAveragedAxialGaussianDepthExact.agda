@@ -28,3 +28,30 @@ axialTaylorFromInverseCorrection :
   ∀ x →
   axialTaylorFourth x ≡ axialInverseCorrection x - (+ 1 / 12)
 axialTaylorFromInverseCorrection x = Ring.solve-∀ x
+
+
+-- All-depth curvature trace on the actual averaged quotient: x = L^-4.
+-- The analytic geometric proof identifies the mean conditional variance.
+-- This arithmetic only concerns the normalized projector trace, not
+-- a physical interacting variance or a source-free beta coefficient.
+curvatureTraceMean : ℚ → ℚ
+curvatureTraceMean x = (+ 1 / 2) * (1ℚ - x)
+
+curvatureTraceIncrement : ℚ → ℚ → ℚ
+curvatureTraceIncrement x y = x * curvatureTraceMean y
+
+curvatureTraceComposition :
+  ∀ x y →
+  curvatureTraceMean (x * y)
+    ≡ curvatureTraceMean x + curvatureTraceIncrement x y
+curvatureTraceComposition x y = Ring.solve-∀ x y
+
+directWilsonTrace : ℚ → ℚ → ℚ → ℚ
+directWilsonTrace ca cr x =
+  (+ 1 / 48) * (ca - (+ 6 / 1) * cr) * (1ℚ - x)
+
+directWilsonTraceComposition :
+  ∀ ca cr x y →
+  directWilsonTrace ca cr (x * y)
+    ≡ directWilsonTrace ca cr x + x * directWilsonTrace ca cr y
+directWilsonTraceComposition ca cr x y = Ring.solve-∀ ca cr x y
