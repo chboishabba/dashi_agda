@@ -91,7 +91,15 @@ def selftest():
     assert r["conditional_status"]=="CONDITIONAL_POSITIVE"
     r=inventory_separation(dict(inventory_map=[[1],[-1]],target_delta=[2,-2],velocity_cap=[1],dual_direction=[1,-1]))
     assert r["conditional_exclusion"] and r["strict_gap"]=="2"
-    print("7 exact covariance/leakage/inventory controls PASS")
+    c=dict(delivered_controller_J=[1,1],nonuseful_J=[2,2],additional_external_cost_J=[1,1],best_passive_net_J=[3,3],target_net_J=[1,1],target_increment_J=[1,1],gross_gain=100,
+           independent_boundaries=[dict(boundary_id="one",natural_cap_J=100,route_cover_receipt="fixture",routes=[dict(route_id="w",family="W",cap_J=80),dict(route_id="n",family="N",cap_J=80)])])
+    r=whole_funding(c);assert r["optimistic_access_upper_J"]=="100" and r["known_target_required_natural_J"]==["101","101"] and r["conditional_status"]=="CONDITIONAL_EXCLUDED"
+    c["independent_boundaries"][0]["natural_cap_J"]=None
+    c["independent_boundaries"][0]["routes"][0]["cap_J"]=None
+    r=whole_funding(c);assert r["optimistic_access_upper_J"] is None and r["conditional_status"]=="UNKNOWN"
+    c["best_passive_net_J"]=None
+    assert whole_funding(c)["jointly_required_natural_J"] is None
+    print("10 exact covariance/leakage/inventory/whole-funding controls PASS")
 
 
 def restored_leakage_bound(case):
@@ -145,12 +153,87 @@ def inventory_separation(case):
                 conditional_exclusion=gap>0,exact_for_supplied_rational_map=True,physical_admission=False)
 
 
+
+def whole_funding(case):
+    """Coarse W/B/N terminal, exact rational for supplied physical bounds.
+
+    One interval per independent natural boundary, not one per mechanism.
+    W/B/N may share the same budget; route ceilings are an optimistic
+    nonnegative allocation relaxation. Null upper means unresolved,
+    not zero. Signed natural work may be negative in actual arms.
+    All units are work over a common restored cycle.
+    """
+    def nonnegative(x):
+        a,b=interval(x)
+        if a<0:raise ValueError("negative cost or target")
+        return a,b
+    W=nonnegative(case["delivered_controller_J"])
+    D=nonnegative(case["nonuseful_J"])
+    K=nonnegative(case["additional_external_cost_J"])
+    base=interval(case["best_passive_net_J"]) if case["best_passive_net_J"] is not None else None
+    target=nonnegative(case["target_net_J"])
+    inc=nonnegative(case["target_increment_J"])
+    gain=rational(case["gross_gain"])
+    if gain<1 or W[0]<=0:raise ValueError("positive controller and gain >= 1")
+    # A >= D+K+target, A >= D+K+base+increment,
+    # A >= D+(gain-1)*W, jointly on the SAME candidate.
+    absolute=tuple(D[i]+K[i]+target[i] for i in (0,1))
+    incremental=None if base is None else tuple(D[i]+K[i]+base[i]+inc[i] for i in (0,1))
+    gross=tuple(D[i]+(gain-1)*W[i] for i in (0,1))
+    req=tuple(max(absolute[i],gross[i],incremental[i] if incremental else absolute[i]) for i in (0,1))
+    roots=case["independent_boundaries"]
+    if not roots:raise ValueError("empty physical boundary")
+    if len(roots)>1 and not case.get("disjoint_boundary_receipt"):raise ValueError("unpaid disjoint source scope")
+    seen=set();route_ids=set();upper=Q(0);details=[]
+    for root in roots:
+        key=root["boundary_id"]
+        if not key or key in seen:raise ValueError("duplicate natural budget")
+        seen.add(key)
+        cap=None if root["natural_cap_J"] is None else rational(root["natural_cap_J"])
+        if cap is not None and cap<0:raise ValueError("negative source cap")
+        routes=root["routes"]
+        if not routes:raise ValueError("empty routes")
+        if not root.get("route_cover_receipt"):raise ValueError("unpaid complete route cover")
+        caps=[]
+        for route in routes:
+            rid=route["route_id"]
+            if not rid or rid in route_ids or route["family"] not in ("W","B","N","HYBRID"):
+                raise ValueError("route identity")
+            route_ids.add(rid)
+            c=None if route["cap_J"] is None else rational(route["cap_J"])
+            if c is not None and c<0:raise ValueError("negative route cap")
+            caps.append(c)
+        total=None if any(c is None for c in caps) else sum(caps,Q(0))
+        choices=[x for x in (cap,total) if x is not None]
+        local=min(choices) if choices else None
+        upper=None if upper is None or local is None else upper+local
+        details.append(dict(boundary_id=key,optimistic_access_upper_J=None if local is None else str(local)))
+    # Even independent cost extrema give only a relaxation; they need not
+    # be jointly attainable. A failed outer relaxation excludes, a passed
+    # relaxation does NOT supply a candidate or a guaranteed lower bound.
+    excl=upper is not None and upper<req[0]
+    def show(x):return None if x is None else list(map(str,x))
+    return dict(required_natural_absolute_J=show(absolute),
+                required_natural_increment_J=show(incremental),
+                required_natural_gross_gain_J=show(gross),
+                jointly_required_natural_J=show(req) if base is not None else None,
+                known_target_required_natural_J=show(req),
+                optimistic_access_upper_J=None if upper is None else str(upper),
+                net_upper_J=None if upper is None else str(upper-D[0]-K[0]),
+                boundary_details=details,
+                conditional_status="CONDITIONAL_EXCLUDED" if excl else "UNKNOWN",
+                actual_best_passive_unresolved=base is None,
+                physical_admission=False,restoration_certified=False,
+                exact_for_supplied_rational_bounds=True)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--input",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.selftest:selftest()
     else:
         if not a.input or not a.out:p.error("input and out")
         case=json.loads(a.input.read_text())
-        r=(inventory_separation(case) if "inventory_map" in case else
+        r=(whole_funding(case) if "independent_boundaries" in case else
+           inventory_separation(case) if "inventory_map" in case else
            restored_leakage_bound(case) if "common_incident_J" in case else dual_bound(case));tmp=a.out.with_suffix(".tmp")
         tmp.write_text(json.dumps(r,indent=2)+"\n");tmp.replace(a.out)
