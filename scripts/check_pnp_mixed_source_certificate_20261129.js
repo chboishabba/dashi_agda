@@ -398,7 +398,27 @@ function projectionCampaign(){
  return {cases,checks,sat,empty,hybrid};
 }
 
+
+ // One ordinary finite budget, multiple actual original-source exits.
+ // No failed arm's work is forgotten, and no refusal means EMPTY.
+ function globalAcquire(n,input,cap){
+  let B=new Work(cap),attempts=[],modes=['affine-factor','projection-hybrid','geometry','learned'];
+  for(let j=0;j<modes.length;j++){
+   let mode=modes[j],share=Math.floor(B.left/(modes.length-j)),A=new Work(share),q;
+   try{
+    q=unitGeometrySolve(n,input,Math.floor(A.left/2),mode);A.pay(q.work);
+    if(q.status==='WITNESS'){A.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,BigInt(q.witness)),'global original witness')}
+    if(q.status==='EMPTY'&&!verifyUnit(n,input,q.receipt,A))q={status:'UNKNOWN'};
+   }catch(e){if(!(e instanceof Refusal)&&!(e instanceof RangeError))throw e;q={status:'UNKNOWN'}}
+   finally{B.pay(share-A.left)}
+   attempts.push({mode,status:q.status,work:share-A.left});
+   if(q.status!=='UNKNOWN')return {...q,attempts,work:cap-B.left};
+  }
+  return {status:'UNKNOWN',attempts,work:cap-B.left}
+ }
+
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='global-acquire')return globalAcquire(n,input,cap);
  if(mode==='affine-factor')return affineFactorSolve(n,input,cap);
  if(mode==='factor-projection')return factorProjectionSolve(n,input,cap);
  if(mode==='projection')return projectionSolve(n,input,cap);
@@ -830,7 +850,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
