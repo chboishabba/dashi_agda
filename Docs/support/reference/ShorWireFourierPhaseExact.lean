@@ -301,6 +301,125 @@ theorem wireRun_fourier (e : ℕ) (a w : ℂ) (h : WireRoot e w)
       rw [wireRun_smul,wireRun_basis e a w h]
       ring
 
+-- Flatten the recursive evaluator into the actual sequence of
+-- parameterized Hadamard and controlled-phase operators. The
+-- terminal reversal is still the reversed output chart, not a
+-- synthesized physical SWAP list.
+abbrev WireOperator (e : ℕ) := State e → State e
+
+def replay {e : ℕ} : List (WireOperator e) → State e → State e
+  | [], v => v
+  | g::gs, v => replay gs (g v)
+
+theorem replay_append {e : ℕ} (gs hs : List (WireOperator e)) (v : State e) :
+    replay (gs++hs) v = replay hs (replay gs v) := by
+  induction gs generalizing v with
+  | nil => rfl
+  | cons g gs ih => exact ih (g v)
+
+def hadamardHead {e : ℕ} (a : ℂ) : WireOperator (e+1) :=
+  fun v y => hEntry a (head y) false*v (cons false (tail y))+
+    hEntry a (head y) true*v (cons true (tail y))
+
+def liftTail {e : ℕ} (g : WireOperator e) : WireOperator (e+1) :=
+  fun v y => g (fun z => v (cons (head y) z)) (tail y)
+
+-- A phase leaf retains a head-output bit and one untouched input
+-- bit. Recursive lifting drops only the intervening control wires.
+abbrev PhaseLeaf (e : ℕ) := Bool → Word e → ℂ
+
+def phaseLeaves : (e : ℕ) → ℂ → List (PhaseLeaf e)
+  | 0, _ => []
+  | e+1, w =>
+    (fun b x => w^(bval b*bval (head x)*2^e)) ::
+      (phaseLeaves e w).map (fun p b x => p b (tail x))
+
+def phaseOp {e : ℕ} (p : PhaseLeaf e) : WireOperator (e+1) :=
+  fun v y => p (head y) (tail y)*v y
+
+theorem phaseLeaves_count (e : ℕ) (w : ℂ) :
+    (phaseLeaves e w).length = e := by
+  induction e with
+  | zero => rfl
+  | succ e ih => simp [phaseLeaves,ih]
+
+theorem phaseLeaves_product (e : ℕ) (w : ℂ) (b : Bool) (x : Word e) :
+    ((phaseLeaves e w).map (fun p => p b x)).prod = cascade e w b x := by
+  induction e with
+  | zero => simp [phaseLeaves,cascade]
+  | succ e ih => simp [phaseLeaves,List.map_map,Function.comp_def,cascade,ih]
+
+theorem replay_phases {e : ℕ} (ps : List (PhaseLeaf e))
+    (v : State (e+1)) (y : Word (e+1)) :
+    replay (ps.map phaseOp) v y =
+      (ps.map (fun p => p (head y) (tail y))).prod*v y := by
+  induction ps generalizing v with
+  | nil => simp [replay]
+  | cons p ps ih =>
+    simp only [List.map_cons,replay,ih,phaseOp,List.prod_cons]
+    ring
+
+theorem headTrace_exact (e : ℕ) (a w : ℂ) (v : State (e+1)) :
+    replay (hadamardHead a :: (phaseLeaves e w).map phaseOp) v =
+      headStage a w v := by
+  funext y
+  change replay ((phaseLeaves e w).map phaseOp) (hadamardHead a v) y = _
+  rw [replay_phases,phaseLeaves_product]
+  rfl
+
+theorem replay_liftTail {e : ℕ} (gs : List (WireOperator e))
+    (v : State (e+1)) (y : Word (e+1)) :
+    replay (gs.map liftTail) v y =
+      replay gs (fun z => v (cons (head y) z)) (tail y) := by
+  induction gs generalizing v with
+  | nil => simp [replay]
+  | cons g gs ih =>
+    simp only [List.map_cons,replay,ih,liftTail,head_cons,tail_cons]
+
+def wireTrace : (e : ℕ) → ℂ → ℂ → List (WireOperator e)
+  | 0, _, _ => []
+  | e+1, a, w =>
+    (hadamardHead a :: (phaseLeaves e w).map phaseOp) ++
+      (wireTrace e a (w^2)).map liftTail
+
+theorem wireTrace_exact (e : ℕ) (a w : ℂ) (v : State e) :
+    replay (wireTrace e a w) v = wireRun e a w v := by
+  induction e generalizing w with
+  | zero => rfl
+  | succ e ih =>
+    funext y
+    rw [wireTrace,replay_append,headTrace_exact,replay_liftTail,ih]
+    rfl
+
+def wireCoreCount : ℕ → ℕ
+  | 0 => 0
+  | e+1 => 1+e+wireCoreCount e
+
+theorem wireTrace_count (e : ℕ) (a w : ℂ) :
+    (wireTrace e a w).length = wireCoreCount e := by
+  induction e generalizing w with
+  | zero => rfl
+  | succ e ih =>
+    simp [wireTrace,phaseLeaves_count,wireCoreCount,ih]
+    omega
+
+theorem wireCoreCount_twice (e : ℕ) : 2*wireCoreCount e=e*(e+1) := by
+  induction e with
+  | zero => rfl
+  | succ e ih =>
+    rw [wireCoreCount]
+    nlinarith
+
+theorem wireTrace_fourier (e : ℕ) (a w : ℂ) (h : WireRoot e w)
+    (v : State e) (y : Word e) :
+    replay (wireTrace e a w) v y =
+      ∑ x : Word e, a^e*w^(wordValue e x*reverseValue e y)*v x := by
+  rw [wireTrace_exact,wireRun_fourier e a w h]
+
+#print axioms wireTrace_exact
+#print axioms wireTrace_count
+#print axioms wireTrace_fourier
+
 #print axioms wireRun_fourier
 #print axioms cascade_exact
 #print axioms wire_basis_step
