@@ -99,8 +99,11 @@ def paired_history(common, arms, incident, dt):
             z=advance(base,K,L,G,C,x,N,P,U,m,q,form,el,vol,ta,tb,area,B,nu,h,o,
                       entropy=(E,*eos),wave=wave,external_heat=Qheat[j],material_force=force[j])
             for k in sums:sums[k]+=z[k]
-            w=z["signed_material_work_J"];actuator_charge+=max(w,0)-recovery*max(-w,0)
-            unrecovered+=(1-recovery)*max(-w,0)
+            w=z["material_work_by_species_J"]
+            # No free cross-channel recovery through an unspecified bus.
+            positive=float(np.maximum(w,0).sum());negative=float(np.maximum(-w,0).sum())
+            actuator_charge+=positive-recovery*negative
+            unrecovered+=(1-recovery)*negative
             outgoing_energy+=float(h*(z["outgoing"]@z["outgoing"]))
             t=z["entropy_data"];prod+=t["entropy_production"]
             max_energy=max(max_energy,abs(z["energy_error"]));max_gauss=max(max_gauss,z["gauss_error"])
@@ -181,6 +184,7 @@ def selftest():
     for a in (z["baseline"],z["candidate"]):
         assert abs(a["energy_balance_J"])<1e-10
         assert abs(a["entropy_balance"])<1e-9
+        assert abs(a["leakage_identity_error_J"])<1e-10
     print("same-state frozen/Schur/entropy receiving controls PASS (manufactured)")
 
 
