@@ -68,6 +68,16 @@ def restrict_physical(A,E,B):
 
 def zero(A):return not any(x for row in A for x in row)
 
+class Leakage(Refusal):
+    def __init__(self,G,L):
+        super().__init__('physical encoded-subspace leakage');self.logical=G;self.residual=L
+
+def admit_physical(terms,axes,A,B,max_terms=256,max_pieces=4096):
+    k=len(axes);B.pay('embedding_acquisition',9**k*2**k*(k+1))
+    E=embedding(k);G,L=restrict_physical(A,E,B)
+    if not zero(L):raise Leakage(G,L)
+    return mix(terms,axes,G,B,max_terms,max_pieces)
+
 def consumer_cut(gates,grams,B):
     """Bounded already-acquired common active block; no global oracle."""
     keep=[];removed=[];K=list(grams)
@@ -107,6 +117,12 @@ def main():
     # A real orthogonal physical permutation may leak as well.
     P=list(eye(9));P[0],P[4]=P[4],P[0];P=tuple(P)
     assert mul(transpose(P),P)==eye(9) and not zero(restrict_physical(P,E,B)[1])
+    t0=Term(1);out,_=admit_physical([t0],[0],A,B)
+    assert [sum(t.value(x) for t in out) for x in range(2)]==direct([t0],[0],R)
+    for bad in (leak,P):
+        try:admit_physical([t0],[0],bad,B)
+        except Leakage as e:assert not zero(e.residual)
+        else:raise AssertionError('leakage admission')
     # Phase invisible to the middle left pin before mixing, not after.
     K=((Q(2),Q(0)),(Q(0),Q(0)));Z=((Q(1),Q(0)),(Q(0),Q(-1)))
     assert consumer_cut([Z],[K],B)[1]==(0,)
@@ -115,6 +131,22 @@ def main():
     f=((Q(1),),(Q(1),));a=mul(R,f);b=mul(mul(R,Z),f)
     assert mul(mul(transpose(a),K),a)==((Q(2,25),),)
     assert mul(mul(transpose(b),K),b)==((Q(98,25),),)
+    # Matched backward pulls under general local mixing. Every omitted
+    # gate must preserve all terminal quadratic forms, not one state.
+    pulls=0
+    for n in (2,4):
+        for _ in range(30):
+            gs=[tuple(tuple(Q(rng.randrange(-2,3),3) for j in range(n)) for i in range(n)) for j in range(3)]
+            gs.insert(rng.randrange(4),scale(eye(n),-1));gs.insert(rng.randrange(5),eye(n))
+            ks=[eye(n),tuple(tuple(Q(i==j==0) for j in range(n)) for i in range(n))]
+            keep,removed,pulled=consumer_cut(gs,ks,B);assert len(removed)>=2
+            def total(ids):
+                A=eye(n)
+                for j in ids:A=mul(gs[j],A)
+                return A
+            a,b=total(range(len(gs))),total(keep)
+            for k,p in zip(ks,pulled):
+                assert mul(mul(transpose(a),k),a)==p==mul(mul(transpose(b),k),b);pulls+=1
     # 31 logical pairs; rotations on one correlated bit, then inverse.
     m=31;t=Term(m,[(3,0)],4,Q(2,3));ts=[t];peak=1
     for _ in range(20):
@@ -147,5 +179,5 @@ def main():
         z=T.read(p);assert Q(z,T.scale)==exact(p);return z
     p,lo,w,_=walk(2*m,N,N//2,read,T.advance);assert Q(w,T.scale)==exact(p) and T.reads==125
     print('depth62 mixed observation:',len(ts),'affine terms,',len(f),'dual products,',T.reads,'matched reads',flush=True)
-    print('PASS',matrices,'rational local matrices,',checks,'exact amplitudes; lift/leakage, phase revival, 20 inverse closes; peak terms',peak,flush=True)
+    print('PASS',matrices,'rational local matrices,',checks,'exact amplitudes;',pulls,'backward Gram comparisons; lift/leakage, phase revival, 20 inverse closes; peak terms',peak,flush=True)
 if __name__=='__main__':main()
