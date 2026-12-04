@@ -9,6 +9,9 @@ import json
 from math import gcd
 from pathlib import Path
 from sympy import Poly, QQ, Symbol, cyclotomic_poly
+from check_shor_original_execution import Meter, recovery_event, event, replay_ticket
+from check_whole_normalization import Carrier
+from check_shor_native_general_cyclotomic import build
 
 X=Symbol("X")
 CASES={(2,4,2),(4,6,2),(8,6,2)}
@@ -95,8 +98,33 @@ def receive(obj):
     def star(poly):
         return sum((Poly(c*X**((-power[0])%M),X,domain=QQ)
                     for power,c in poly.terms()),zero).rem(p)
-    total=sum(((star(c)*c).rem(p) for row in F for c in row),zero).rem(p)
+    weights=[sum(((star(c)*c).rem(p) for c in row),zero).rem(p) for row in F]
+    total=sum(weights,zero).rem(p)
     require(total==one,"same final table unit mass")
+    # Reopen the decoded final coefficients in the existing certified
+    # event receiver, not a separately generated final table. Compare
+    # every marginal with the independent SymPy polynomial result.
+    def coefficients(poly):
+        return [] if poly.is_zero else [Fraction(c) for c in poly.all_coeffs()]
+    C=Carrier(q,build(4*q))
+    require(C.p==coefficients(p) and C.alpha==coefficients(a),"receiver carrier identity")
+    C.positive((8,32,128,512))
+    m=Meter(10**7)
+    recovery=recovery_event(q,base,w-1,m)
+    E=event(C,m,[[coefficients(c) for c in row] for row in F],
+            lambda k:recovery[k][1])
+    require(E[0]==[coefficients(z) for z in weights],"same native marginal")
+    selected=sum((z for k,z in enumerate(weights) if recovery[k][1]),zero).rem(p)
+    require(E[1]==coefficients(selected),"same verified-order event")
+    # In these fixed public cases the ideal event has mass exactly 1/2.
+    # Ticket is a deterministic replay control, not random entropy.
+    require(selected==Poly(Fraction(1,2),X,domain=QQ),"public event control")
+    require(E[3]==(32,32,0),"public ticket partition")
+    ticket=48 if q==2 else 24
+    sample=replay_ticket(E[2],(ticket,),m)
+    require(sample[0]=="ACCEPTED" and recovery[sample[1]][1],"successful public replay")
+    print("native event",key,E[3],"sample",sample,"checked order",recovery[sample[1]][0],
+          "logical observer costs",dict(m.count),flush=True)
     return key,count
 
 def main():
