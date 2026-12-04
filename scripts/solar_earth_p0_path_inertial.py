@@ -5,6 +5,7 @@ from scipy.sparse.linalg import splu
 from solar_earth_p0_path_current import weak_check
 from solar_earth_p0_multifluid import cell
 from solar_earth_p0_conservative_transport import step, kinetic
+from solar_earth_p0_entropy import energy as eos_energy, midpoint as entropy_midpoint, deposit_heat
 
 
 def velocity_trace(N,volumes,G,tails,heads,area):
@@ -25,7 +26,7 @@ def velocity_trace(N,volumes,G,tails,heads,area):
     return coo_matrix((w,(i,j)),shape=(ne*k,nv*k*3)).tocsr()
 
 
-def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None):
+def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None,entropy=None):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
     Optional quadratic density energy, separate from advected thermal storage.
     No physical equation of state, reactions, or external actuation.
@@ -47,6 +48,12 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
     M=block_diag((S,Mv),format='csr');A=bmat([[J-D,-B],[B.T,Jv-Hv]],format='csr')
     x0=np.r_[x,(P/(N[:,:,None]*mass[None,:,None])).ravel()]
     nvel=nv*k*3; Z=None; mu0=None; alpha=None; ref=None
+    entropy_data=None
+    if entropy is not None:
+        if potential is not None or np.any(U!=0): raise ValueError('duplicate internal energy')
+        E,c,theta,dref=map(lambda a:np.asarray(a,float),entropy)
+        if E.shape!=N.shape or any(a.shape!=(k,) for a in (c,theta,dref)) or not all(np.isfinite(a).all() for a in (E,c,theta,dref)) or any(np.any(a<=0) for a in (c,theta,dref)): raise ValueError('entropy support')
+        e0=eos_energy(N,E,volumes,c,theta,dref)
     if potential is not None:
         ref,alpha=map(lambda a:np.asarray(a,float),potential)
         if ref.shape!=N.shape or alpha.shape!=N.shape or not np.isfinite(ref).all() or not np.isfinite(alpha).all() or np.any(ref<=0) or np.any(alpha<=0): raise ValueError('positive density potential')
@@ -56,13 +63,17 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
         mu0=(alpha*(N-ref)).ravel();M=block_diag((M,diags(1/alpha.ravel())),format='csr')
         A=bmat([[J-D,-B,None],[B.T,Jv-Hv,-Z.T],[None,Z,csr_matrix((nv*k,nv*k))]],format='csr')
         x0=np.r_[x0,mu0]
-    scale=diags(1/np.sqrt(M.diagonal()));Ms=(scale@M@scale).tocsc();As=(scale@A@scale).tocsc();z=x0/scale.diagonal()
-    y=scale@splu((Ms-dt*As/2).tocsc()).solve((Ms+dt*As/2)@z);mid=(x0+y)/2;v=mid[n:n+nvel];xm=mid[:n]
+    if entropy is not None:
+        y,Eadv,entropy_data=entropy_midpoint(M,A,x0,n,W,G,N,E,volumes,c,theta,dref,dt)
+        mid=(x0+y)/2;v=mid[n:n+nvel];xm=mid[:n]
+    else:
+        scale=diags(1/np.sqrt(M.diagonal()));Ms=(scale@M@scale).tocsc();As=(scale@A@scale).tocsc();z=x0/scale.diagonal()
+        y=scale@splu((Ms-dt*As/2).tocsc()).solve((Ms+dt*As/2)@z);mid=(x0+y)/2;v=mid[n:n+nvel];xm=mid[:n]
     F=dt*(W@v).reshape(ne,k);current=L@(F@charge)/dt
     heat=np.array([dt*(v[3*k*i:3*k*(i+1)]@blocks[1][i]@v[3*k*i:3*k*(i+1)]) for i in range(nv)])
     if np.any(heat< -1e-12*max(np.max(abs(heat)),1e-300)): raise ValueError('negative drag heat')
     Pmid=N[:,:,None]*mass[None,:,None]*y[n:n+nvel].reshape(nv,k,3)
-    tr=step(N,Pmid,U+heat,mass,charge,formation,elements,G,F,np.zeros((k,0)),np.zeros((nv,0)),np.zeros_like(P),np.zeros(nv))
+    tr=step(N,Pmid,U+heat if entropy is None else U,mass,charge,formation,elements,G,F,np.zeros((k,0)),np.zeros((nv,0)),np.zeros_like(P),np.zeros(nv),stable_mix=entropy is not None)
     if np.any(tr['N']<=0): raise ValueError('reopen depleted species')
     other1=other-dt*(K.T@(D@xm));gauss=K.T@(S@(y[:n]-x))-C@((tr['N']-N)@charge)-(other1-other)
     field=.5*(y[:n]@(S@y[:n])-x@(S@x));kin=float(np.sum(kinetic(tr['N'],tr['P'],mass)-kinetic(N,P,mass)));thermal=float(np.sum(tr['U']-U));chemical=float(np.sum((tr['N']-N)@formation));loss=dt*(xm@(D@xm))
@@ -75,4 +86,10 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
         compression=float(.5*((mu1+mu0)/alpha.ravel())@(mu1-mu0))
         thermo_work=float(-dt*(mid[n+nvel:]@(Z@v)))
         density_error=float(np.linalg.norm(mu1-y[n+nvel:]))
-    return dict(compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False)
+    if entropy is not None:
+        # No lumped thermal pool in this branch. Remap only contributes mixing heat.
+        mix=tr['U'];E1,ds=deposit_heat(tr['N'],Eadv,volumes,c,theta,dref,heat+mix)
+        e1=eos_energy(tr['N'],E1,volumes,c,theta,dref);thermal=float(np.sum(e1-e0));thermo_work=entropy_data['work']
+        entropy_data.update(entropy=E1,entropy_production=float(ds.sum()),entropy_advection_error=float(np.sum(Eadv-E)),internal_energy=e1,internal_change=thermal,heat_payment_error=float(np.sum(e1-eos_energy(tr['N'],Eadv,volumes,c,theta,dref))-np.sum(heat+mix)))
+        tr['U']=np.zeros_like(U)
+    return dict(entropy_data=entropy_data,compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False)
