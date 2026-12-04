@@ -21,6 +21,7 @@ def inventory_fibre(G,W,N,target,dt,velocity_limit):
     if target.shape!=N.shape or np.any(N<=0) or np.any(target<=0) or dt<=0 or not np.isfinite(dt) or not np.isfinite(cap).all() or np.any(cap<0):
         raise ValueError("inventory support")
     if not np.isfinite(N).all() or not np.isfinite(target).all() or W.shape!=(nf,3*nv*k) or G.shape!=(ne,nv):raise ValueError("flux chart")
+    if not np.array_equal(G,np.sign(G)) or np.any((G==1).sum(axis=1)!=1) or np.any((G==-1).sum(axis=1)!=1):raise ValueError('oriented graph')
     from scipy.sparse import hstack,vstack,eye,coo_matrix
     Z=kron(csr_matrix(G.T),eye(k),format="csr")
     # f+ - f- = dt W v; inventory increment = Z(f+-f-)
@@ -99,18 +100,45 @@ def reverse_history(args, waves, dt, entropy, velocities, entropy_targets=None):
     targets=[None]*len(dt) if entropy_targets is None else entropy_targets
     if len(targets)!=len(dt):raise ValueError("entropy target schedule")
     a=list(args);E,*eos=entropy
-    start=[np.array(a[i],copy=True) for i in (5,6,7,8,19)]+[np.array(E,copy=True)]
+    start=[np.array(a[i],copy=True) for i in (5,6,7,8,20)]+[np.array(E,copy=True)]
     forces=[];heats=[];checks=[]
     for j,h in enumerate(dt):
-        a[18]=float(h)
+        a[19]=float(h)
         z=reverse_step(tuple(a),waves[j],(E,*eos),velocities[j],targets[j])
         v=z["result"]
-        for i,key in zip((5,6,7,8,19),("state","N","P","U","other")):a[i]=v[key]
+        for i,key in zip((5,6,7,8,20),("state","N","P","U","other")):a[i]=v[key]
         E=v["entropy_data"]["entropy"]
         forces.append(z["force"]);heats.append(z["heat"])
         checks.append({k:z[k] for k in ("midpoint_replay_relative","field_replay_error","inventory_replay_error")})
-    end=[a[i] for i in (5,6,7,8,19)]+[E]
+    end=[a[i] for i in (5,6,7,8,20)]+[E]
     residual={k:float(np.linalg.norm(x-y)) for k,x,y in zip(
         ("field","inventory","momentum","thermal_pool","boundary_charge","entropy"),end,start)}
     return dict(material_force_schedule=np.asarray(forces),heat_schedule=np.asarray(heats),
                 restoration_residuals=residual,replay_checks=checks,physically_admitted=False)
+
+
+def selftest():
+    from check_path_inertial import graph,fixture
+    from solar_earth_p0_path_current import chart
+    rows,S,J,K=fixture(1);n=len(S);vertices,edges,ta,tb=graph()
+    L,G,C0,C1=chart(rows,1,vertices,edges,n);C=np.r_[C0,C1];nv=len(vertices)
+    N=np.full((nv,3),10.);E=N*.01;m=np.array([1.,2.,3.])*1e-8
+    q=np.array([-1.,1.,0.])*1e-4;el=np.array([[1,0,1],[0,1,1]])
+    vol=np.ones(nv);area=np.ones(len(edges));B=np.tile([0.,0.,1e-5],(nv,1));nu=np.full((nv,2),1e4)
+    eos=(np.full(3,1.5),np.full(3,1e-8),np.full(3,10.));dt=1e-5
+    args=((S,np.zeros_like(S),J),K,L,G,C,np.zeros(n),N,np.zeros((nv,3,3)),np.zeros(nv),m,q,np.zeros(3),el,vol,ta,tb,area,B,nu,dt,np.zeros(K.shape[1]))
+    W=velocity_trace(N,vol,G,ta,tb,area)
+    f=inventory_fibre(G,W,N,N,dt,1.)
+    assert f["status"]=="INVENTORY_CANDIDATE" and f["residual"]<1e-10
+    assert inventory_fibre(G,W,N,N+1,dt,1.)["status"]!="INVENTORY_CANDIDATE"
+    V=csr_matrix((n,1));wave=dict(P=V,R=V@V.T,receiver_factor=V,incident=np.zeros(1),eta=1.)
+    v=np.zeros((nv,3,3));z=reverse_step(args,wave,(E,*eos),v,entropy_target=E)
+    assert z["midpoint_replay_relative"]<1e-6 or np.linalg.norm(z["result"]["midpoint_velocity"])<1e-12
+    assert np.allclose(z["result"]["N"],N) and np.allclose(z["result"]["entropy_data"]["entropy"],E)
+    h=reverse_history(args,[wave,wave],[dt,dt],(E,*eos),[v,v],[E,E])
+    assert h["material_force_schedule"].shape==(2,nv,3,3)
+    assert h["restoration_residuals"]["inventory"]<1e-10
+    print("reverse state controls PASS (manufactured, not physical admission)")
+
+
+if __name__=="__main__":selftest()
