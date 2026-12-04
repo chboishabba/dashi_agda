@@ -83,7 +83,8 @@
       "kind": "M",
       "statement": "Uniform actual regular domain along that history: constrained minimum, Hessian relative perturbation and inverse/locality under generated interactions, including nonflat backgrounds.",
       "owner": "W45 constraint reaction; BalabanRelativeHessianCoercivity; averaged inverse",
-      "route": "shared"
+      "route": "shared",
+      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open."
     },
     {
       "id": "R03",
@@ -107,7 +108,8 @@
       "kind": "M",
       "statement": "Uniform generated irrelevant interaction norm and strict contraction/reblocking with reserved support and analytic radii, not just single regular chart.",
       "owner": "NativeWhitenedPolymerSourceAndReblockingRepair; published UV core",
-      "route": "shared"
+      "route": "shared",
+      "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open."
     },
     {
       "id": "R06",
@@ -123,7 +125,8 @@
       "kind": "M",
       "statement": "Uniform all-order supported renormalized marked source norms (including coincident products/contact derivatives), with actual operator mixing, transport and repeated history.",
       "owner": "BalabanSharedMarkedAnalyticShellExact; R467; total cumulance",
-      "route": "shared"
+      "route": "shared",
+      "partial20261204": "Conditional Gaussian polynomial connected locality proved; actual interacting marked bounds open."
     },
     {
       "id": "R08",
@@ -193,7 +196,7 @@
       "id": "E02",
       "group": "E",
       "kind": "M",
-      "statement": "Uniform distributional second-moment seminorm bounds for each renormalized field (not microscopic beta*s); control short-distance singularities and contact subtractions.",
+      "statement": "Establish cutoff-uniform ordered noncoincident joint Schwinger distribution seminorm estimates, with renormalized contact extensions where needed; ordinary full classical composite second moment is not mandatory.",
       "owner": "R75 nuclear continuity; characteristic modulus; terminal UV moments",
       "route": "shared"
     },
@@ -201,7 +204,7 @@
       "id": "E03",
       "group": "E",
       "kind": "M",
-      "statement": "Uniform higher mixed moments and uniform integrability with order/support growth sufficient for actual OS regularity/reconstruction; bounded microscopic moments alone insufficient.",
+      "statement": "Establish uniform mixed Schwinger distribution estimates with order/support growth sufficient for OS II E0' (linear seminorm order, factorial constants), and appropriate UI where genuine random-variable moment route is used.",
       "owner": "BalabanClayT5LpUniformIntegrabilityExact; R109; marked shell",
       "route": "shared"
     },
@@ -225,7 +228,7 @@
       "id": "E06",
       "group": "E",
       "kind": "W",
-      "statement": "Construct common joint characteristic functional / distributional law from actual selected convergence and nuclear modulus; all mixed moments belong to it.",
+      "statement": "Construct the common selected Schwinger distributions by joint test equicontinuity and diagonal convergence; a characteristic functional/distributional measure is optional on suitable genuine classical field subalgebra, not required for every composite.",
       "owner": "BalabanCharacteristicNuclearContinuityTransportExact; R75",
       "route": "shared"
     },
@@ -233,7 +236,7 @@
       "id": "E07",
       "group": "E",
       "kind": "M",
-      "statement": "OS0 distributional regularity and OS growth hypothesis appropriate to cited reconstruction theorem, including coincident-point extensions.",
+      "statement": "Prove OS II E0' distributional regularity and linear order/factorial growth on coincidence-flat joint test space, plus required renormalized contact extensions.",
       "owner": "YangMillsFinitePhysicalMeasureContinuumOS2Exact; selected marked regularity",
       "route": "shared"
     },
@@ -379,7 +382,8 @@
       "kind": "W",
       "statement": "Instantiate literal semantics with actual measures, distributional field predicates, Hilbert/Hamiltonian, positive support and gauge predicates; no arbitrary Set labels or reflexive semantic oracle.",
       "owner": "YangMillsClayLiteralTopDownConstructionExact; SEM.P01-P03",
-      "route": "shared"
+      "route": "shared",
+      "partial20261204": "Actual real/complex selected ordered Schwinger distribution semantics; do not require joint classical probability law for dimension-four composite fields."
     },
     {
       "id": "H05",
@@ -387,7 +391,8 @@
       "kind": "W",
       "statement": "Migrate literal endpoint from rational-only/total-limit consumers to actual selected real/complex OS system; retain rational envelope bounds only.",
       "owner": "YangMillsDirectSourceOSRationalContinuumH2Exact; R302; selected E1",
-      "route": "shared"
+      "route": "shared",
+      "partial20261204": "Actual real/complex selected ordered Schwinger distribution semantics; do not require joint classical probability law for dimension-four composite fields."
     },
     {
       "id": "H06",
@@ -497,5 +502,7 @@
   "completionFlags": {
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
-  }
+  },
+  "latestSourceAudit": "7818c8af983b75687c624047fbce2d61f55e3a49",
+  "latestSourceProof": "Docs/physics/YMClayAveragedWeightedLocalityOrderedSchwinger20261204.md"
 }
