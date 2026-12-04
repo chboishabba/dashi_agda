@@ -4,10 +4,10 @@ module DASHI.Cognition.PNF.X369SparseAttentionResidualExact where
 -- SubQ SSA is a comparator, not a disclosed implementation.
 -- Exact rational mass ledger; no assertion that exp or FP are rational.
 open import DASHI.Core.Prelude using (Nat; _≡_; refl; cong; sym; trans; subst)
-open import Data.Rational.Base using (ℚ; _+_; _*_; _-_; _≤_; 0ℚ; nonNegative)
+open import Data.Rational.Base using (ℚ; _+_; _*_; _-_; _≤_; 0ℚ; 1ℚ; nonNegative)
 import Data.Rational.Properties as RP
 open import Data.Rational.Solver using (module +-*-Solver)
-open +-*-Solver using (solve; _:+_; _:*_; _:-_; _:=_)
+open +-*-Solver using (solve; con; _:+_; _:*_; _:-_; _:=_)
 import DASHI.Foundations.RecursiveRadixHypervoxel as H
 import DASHI.Cognition.PNF.X369SelectiveDebtCutExact as Debt
 import DASHI.Core.ConsumerIndexedResidualRefinementExact as Consumer
@@ -62,3 +62,45 @@ mixtureResidual a b dense kept omitted h =
 -- identify the Nat accounting unit with an analytic mass bound.
 -- Consumer.ConsumerSufficient is exact, not epsilon-equivalence.
 -- Both imports mark the relevant separate authority boundaries.
+
+
+-- Coordinatewise covariance of a normalized retained/omitted mixture.
+-- a,b are mixed second moments; v,w and k,l the two first moments.
+-- Substitution of score directional derivatives for k,l gives the
+-- complete directional quotient rule, including shared parameters.
+covarianceMix : ∀ d a b v w k l →
+  (1ℚ - d) * a + d * b -
+    (((1ℚ - d) * v + d * w) * ((1ℚ - d) * k + d * l))
+  ≡ (1ℚ - d) * (a - v * k) + d * (b - w * l) +
+    ((d * (1ℚ - d)) * ((v - w) * (k - l)))
+covarianceMix d a b v w k l =
+  solve 7 (λ d a b v w k l →
+    ((con 1ℚ :- d) :* a :+ d :* b) :-
+      (((con 1ℚ :- d) :* v :+ d :* w) :* ((con 1ℚ :- d) :* k :+ d :* l))
+    := (con 1ℚ :- d) :* (a :- v :* k) :+ d :* (b :- w :* l) :+
+      ((d :* (con 1ℚ :- d)) :* ((v :- w) :* (k :- l))))
+    refl d a b v w k l
+
+-- Reverse solve: the retained covariance plus the signed residual is
+-- exactly the dense consumer, not merely an independent approximation.
+covarianceResidualReopen : ∀ d cr co cross →
+  cr + (d * (co - cr) + d * (1ℚ - d) * cross)
+  ≡ (1ℚ - d) * cr + d * co + d * (1ℚ - d) * cross
+covarianceResidualReopen d cr co cross =
+  solve 4 (λ d cr co cross →
+    cr :+ (d :* (co :- cr) :+ d :* (con 1ℚ :- d) :* cross) :=
+    (con 1ℚ :- d) :* cr :+ d :* co :+ d :* (con 1ℚ :- d) :* cross)
+    refl d cr co cross
+
+-- Shared directional value moment plus score covariance: omission
+-- is one signed residual, with no assumption of independent banks.
+directionalResidualReopen : ∀ d vr vo cr co cross →
+  (vr + cr) + (d * (vo - vr) + d * (co - cr) + d * (1ℚ - d) * cross)
+  ≡ ((1ℚ - d) * vr + d * vo) +
+    ((1ℚ - d) * cr + d * co + d * (1ℚ - d) * cross)
+directionalResidualReopen d vr vo cr co cross =
+  solve 6 (λ d vr vo cr co cross →
+    (vr :+ cr) :+ (d :* (vo :- vr) :+ d :* (co :- cr) :+ d :* (con 1ℚ :- d) :* cross)
+    := ((con 1ℚ :- d) :* vr :+ d :* vo) :+
+       ((con 1ℚ :- d) :* cr :+ d :* co :+ d :* (con 1ℚ :- d) :* cross))
+    refl d vr vo cr co cross
