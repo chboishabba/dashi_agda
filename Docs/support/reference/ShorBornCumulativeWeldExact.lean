@@ -1,5 +1,7 @@
 import ShorCanonicalComplexCharacterExact
 import ShorFiniteTicketMeasurementExact
+import ShorTwoLevelResourceExact
+import ShorGridLawCouplingExact
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.List.OfFn
 
@@ -63,6 +65,133 @@ theorem no_refusal_on_unit {N : ℕ+} (T : Matrix (ZMod N) Target ℂ)
     ∃ i, chooseReal (weights T) u = some i :=
   normalized_no_refusal (weights T) (weights_nonnegative T h)
     (weights_normalized T h) hu
+
+-- The radix recursion is connected to the canonical character source
+-- by literal index conversion. The positive scale identity and
+-- half-turn remain explicit at this general entry, not hidden in a
+-- supplied Fourier-map equality.
+open DASHI.ShorTwoLevelResourceExact in
+theorem literalTable_canonical (e W : ℕ) (N : ℕ+)
+    (hN : (N : ℕ) = 2^e) (a : ℂ) (ha : a^e = alpha N)
+    (T : Matrix (ZMod N) (Fin W) ℂ) (k : Fin (2^e)) (j : Fin W) :
+    literalTable a (root N) e
+      (fun i l => T (ZMod.finEquiv N (Fin.cast hN.symm i)) l) k j =
+    transform N T (ZMod.finEquiv N (Fin.cast hN.symm k)) j := by
+  classical
+  unfold literalTable fourierRow transform
+  rw [ha, Matrix.mul_apply, Finset.mul_sum]
+  let equiv : Fin (2^e) ≃ ZMod N :=
+    (Fin.castIso hN.symm).trans (ZMod.finEquiv N).toEquiv
+  calc
+    (∑ i in Finset.range (2^e),
+      alpha N * (root N ^ (k.val*i) *
+        (if hi : i < 2^e then T (ZMod.finEquiv N (Fin.cast hN.symm ⟨i,hi⟩)) j else 0))) =
+      ∑ i : Fin (2^e), alpha N * (root N ^ (k.val*i.val) * T (equiv i) j) := by
+        rw [Fin.sum_univ_eq_sum_range]
+        apply Finset.sum_congr rfl
+        intro i hi
+        simp [Finset.mem_range.mp hi, equiv]
+    _ = ∑ i : ZMod N,
+        dftMatrix (root N) (rootPrimitive N) (equiv k) i * T i j := by
+        apply Fintype.sum_equiv equiv
+        intro i
+        rw [literalEntry]
+        change alpha N * (root N ^ (k.val*i.val) * T (equiv i) j) =
+          alpha N * character N (equiv k * equiv i) * T (equiv i) j
+        have hchar : character N (equiv k * equiv i) = root N ^ (k.val*i.val) := by
+          change root N ^ (equiv k * equiv i).val = _
+          rw [ZMod.val_mul]
+          simp only [equiv, Equiv.trans_apply]
+          change root N ^ ((k.val*i.val) % (N : ℕ)) = _
+          exact pow_eq_pow_mod (k.val*i.val) (rootPrimitive N).pow_eq_one
+        rw [hchar]
+        ring
+
+-- Row and target addressing remain on the full original state.
+-- No assumption of a pre-normalized probability table is introduced.
+open DASHI.ShorTwoLevelResourceExact in
+def radixCanonical (e W : ℕ) (N : ℕ+) (hN : (N : ℕ) = 2^e)
+    (a : ℂ) (T : Matrix (ZMod N) (Fin W) ℂ) :
+    Matrix (ZMod N) (Fin W) ℂ :=
+  fun k j => radixTable a (root N) e
+    (fun i l => T (ZMod.finEquiv N (Fin.cast hN.symm i)) l)
+    (Fin.cast hN ((ZMod.finEquiv N).symm k)) j
+
+open DASHI.ShorTwoLevelResourceExact in
+theorem radixCanonical_exact (e W : ℕ) (N : ℕ+) (hN : (N : ℕ) = 2^e)
+    (a : ℂ) (ha : a^e = alpha N) (ht : HalfTurn e (root N))
+    (T : Matrix (ZMod N) (Fin W) ℂ) :
+    radixCanonical e W N hN a T = transform N T := by
+  ext k j
+  unfold radixCanonical
+  rw [radixTable_exact _ _ _ _ ht]
+  simpa using literalTable_canonical e W N hN a ha T
+    (Fin.cast hN ((ZMod.finEquiv N).symm k)) j
+
+-- Original row-local target permutation. Its mass proof does not
+-- depend on the representation of modular exponentiation.
+def permuteTarget {N : ℕ+} (p : ZMod N → Target ≃ Target)
+    (T : Matrix (ZMod N) Target ℂ) : Matrix (ZMod N) Target ℂ :=
+  fun i j => T i (p i j)
+
+theorem permuteTarget_mass {N : ℕ+} (p : ZMod N → Target ≃ Target)
+    (T : Matrix (ZMod N) Target ℂ) :
+    totalMass (permuteTarget p T) = totalMass T := by
+  unfold totalMass
+  apply Finset.sum_congr rfl
+  intro i _
+  unfold rowMass permuteTarget
+  exact Fintype.sum_equiv (p i) _ _ (fun _ => rfl)
+
+-- The actual clean-target oracle is a transposition, not a target
+-- overwrite. The caller supplies the already computed residue index.
+def cleanSwap {N : ℕ+} (clean : Target) (target : ZMod N → Target)
+    [DecidableEq Target] : ZMod N → Target ≃ Target :=
+  fun i => Equiv.swap clean (target i)
+
+theorem cleanSwap_mass {N : ℕ+} [DecidableEq Target]
+    (clean : Target) (target : ZMod N → Target)
+    (T : Matrix (ZMod N) Target ℂ) :
+    totalMass (permuteTarget (cleanSwap clean target) T) = totalMass T :=
+  permuteTarget_mass _ _
+
+-- A single execution endpoint transports all consumers: exact
+-- cumulative selection, finite grid/refusal law, and arbitrary event
+-- predicates (including the actual order-verification predicate).
+open DASHI.ShorTwoLevelResourceExact in
+theorem radix_original_observation (e W : ℕ) (N : ℕ+)
+    (hN : (N : ℕ) = 2^e) (a : ℂ) (ha : a^e = alpha N)
+    (ht : HalfTurn e (root N)) (p : ZMod N → Fin W ≃ Fin W)
+    (T : Matrix (ZMod N) (Fin W) ℂ) (hT : 0 < totalMass T)
+    (event : ZMod N → Bool) :
+    let original := transform N (permuteTarget p (transform N T))
+    let compiled := radixCanonical e W N hN a
+      (permuteTarget p (radixCanonical e W N hN a T))
+    ∃ hO : 0 < totalMass original, ∃ hC : 0 < totalMass compiled,
+      compiled = original ∧ weights compiled = weights original ∧
+      eventLaw compiled hC event = eventLaw original hO event := by
+  dsimp
+  have hO : 0 < totalMass (transform N (permuteTarget p (transform N T))) := by
+    rwa [totalMassPreserved, permuteTarget_mass, totalMassPreserved]
+  have hEq := radixCanonical_exact e W N hN a ha ht
+    (permuteTarget p (radixCanonical e W N hN a T))
+  rw [radixCanonical_exact e W N hN a ha ht T] at hEq
+  have hC : 0 < totalMass (radixCanonical e W N hN a
+      (permuteTarget p (radixCanonical e W N hN a T))) := by
+    rwa [hEq]
+  refine ⟨hO,hC,hEq,congrArg weights hEq,?_⟩
+  -- Eliminate the two positive-mass receipts by proof irrelevance.
+  apply PMF.ext
+  intro b
+  simp only [eventLaw, PMF.map_apply]
+  apply tsum_congr
+  intro k
+  simp only [bornPMF_apply, hEq]
+
+#print axioms literalTable_canonical
+#print axioms radixCanonical_exact
+#print axioms permuteTarget_mass
+#print axioms radix_original_observation
 
 #print axioms weights_normalized
 #print axioms outcome_mass
