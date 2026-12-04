@@ -795,7 +795,7 @@ function projectionCampaign(){
   if(q.status==='WITNESS')return {...q,work:cap-B.left,arm:'signed-core'};
   let z=quotientJointSolve(n,input,B.left);B.pay(z.work);return {...z,work:cap-B.left,arm:'exact-residual',walk:q.stats,walkWork:q.work}
  }
- function coreCampaign(modes=['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk','binary-demand','switch-acquire']){
+ function coreCampaign(modes=['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk','binary-demand','switch-acquire','switch-no-learn']){
   let seed=4407,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},small=0,deltaChecks=0,rows=[];
   for(let n=1;n<=6;n++)for(let t=0;t<30;t++){
    let F=seq(rnd(3*n+1)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
@@ -809,7 +809,7 @@ function projectionCampaign(){
    let row={n,t,m:F.length};
    for(let mode of modes){
     let q=unitGeometrySolve(n,F,mode==='completion-portfolio'?6000000:2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
-    row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'?q.stats:undefined};
+    row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'||mode.startsWith('switch-')?q.stats:undefined};
    }rows.push(row)
   }
   ck(signedCoreWalk(1,[[1]],0).status==='UNKNOWN');
@@ -1452,7 +1452,7 @@ function projectionCampaign(){
   }return {cases,extensions,rows}
  }
 
- function switchAcquire(n,input,cap){
+ function switchAcquire(n,input,cap,retain=true){
   let B=new Work(cap),stats={learned:0,rounds:0,forest:0,binary:0,best:null,arms:[]};
   try{
    let C=forestIngress(n,input,B),F=C.F,known=new Set(F.map(key)),V=1+n+input.reduce((s,c)=>s+1+c.length,0),seed=490369,best=0n,x=0n;
@@ -1476,7 +1476,7 @@ function projectionCampaign(){
     let P=z.receipt;ck(verifyBinaryConflict(n,F,P,B)&&!valid([P.clause],x),'switch conflict replay');
     let sig=key(P.clause);B.pay(1+P.clause.length);
     if(!P.clause.length)return {status:'UNKNOWN',work:cap-B.left,stats}; // witness-only mode
-    if(!known.has(sig)&&P.clause.length<=16){F=F.concat([P.clause]);known.add(sig);stats.learned++}
+    if(retain&&!known.has(sig)&&P.clause.length<=16){F=F.concat([P.clause]);known.add(sig);stats.learned++}
     // The forest completion is on the unchanged original occurrence
     // objective. A learned clause is guidance, not an original defect.
     let H=forestChart(C,order,B),w=forestMinimum(C,H,x,B);stats.forest++;x=w.y;consider(x);
@@ -1518,6 +1518,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='switch-no-learn')return switchAcquire(n,input,cap,false);
  if(mode==='switch-acquire')return switchAcquire(n,input,cap);
  if(mode==='binary-demand')return binaryDemandWalk(n,input,cap);
  if(mode==='forest-walk')return forestWalk(n,input,cap);
