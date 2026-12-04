@@ -11,7 +11,6 @@ module DASHI.Mathematics.Complexity.PNPTerminalCodedRecoveryExact where
 open import DASHI.Core.Prelude
 open import Data.Maybe.Base using (Maybe; nothing; just)
 import Data.Fin.Base as Fin
-open import Data.Nat.Base using (_∸_)
 import DASHI.Mathematics.Complexity.CodedFiniteStandardModeSumExact as Mode
 open import Relation.Nullary using (Dec; yes; no)
 import Data.Nat.Properties as NP
@@ -621,8 +620,8 @@ patchOneMachine : (p : SearchCode) (word output : Leaves.Word) →
     (Fin.Fin (Code.symbolCount (program p)))
 patchOneMachine p word output = record
   { TM.blank = Code.blank (program p)
-  ; TM.initialState = Mode.embedRight (Fin.suc Fin.zero)
-  ; TM.acceptingState = Mode.embedRight Fin.zero
+  ; TM.initialState = Mode.embedRight {m = Code.stateCount (program p)} (Fin.suc Fin.zero)
+  ; TM.acceptingState = Mode.embedRight {m = Code.stateCount (program p)} Fin.zero
   ; TM.transition = step
   }
   where
@@ -641,16 +640,16 @@ patchOneMachine p word output = record
     backBase = writeBase + suc outLen
 
     accept : Q
-    accept = Mode.embedRight Fin.zero
+    accept = Mode.embedRight {m = oldCount} {n = extra} Fin.zero
 
     resident : Fin.Fin oldCount → Q
-    resident = Mode.embedLeft
+    resident = Mode.embedLeft {m = oldCount} {n = extra}
 
     jump : Nat → A → Local.Direction → Maybe T
     jump j a d with NP._≤?_ (suc j) extra
     ... | no _ = nothing
     ... | yes h = just (TM.standard-transition
-      (Mode.embedRight (Fin.fromℕ< h)) a d)
+      (Mode.embedRight {m = oldCount} {n = extra} (Fin.fromℕ< h)) a d)
 
     encodeBit : Bool → A
     encodeBit false = zeroBit p
@@ -734,3 +733,85 @@ patchOneTransitionExact : (p : SearchCode) (w v : Leaves.Word) →
     TM.transition (patchOneMachine p w v) q a
 patchOneTransitionExact p w v = Code.compiledTransitionExact (patchOneMachine p w v)
 
+
+
+-- Same literal resident control and tape transport; no added transition
+-- occurs during the old live run, only scan/rewind and final accept link.
+private
+  splitLeftExact : ∀ {m n : Nat} (q : Fin.Fin m) →
+    splitMode {m} {n} (Mode.embedLeft {m} {n} q) ≡ inj₁ q
+  splitLeftExact {zero} ()
+  splitLeftExact {suc m} Fin.zero = refl
+  splitLeftExact {suc m} (Fin.suc q) rewrite splitLeftExact {m} q = refl
+
+patchResident : (p : SearchCode) (w v : Leaves.Word) →
+  Fin.Fin (Code.stateCount (program p)) →
+  Fin.Fin (Code.stateCount (program (patchOne p w v)))
+patchResident p w v = Mode.embedLeft {m = Code.stateCount (program p)}
+
+patchConfig : (p : SearchCode) (w v : Leaves.Word) →
+  TM.StandardConfiguration (machine p) →
+  TM.StandardConfiguration (machine (patchOne p w v))
+patchConfig p w v c = TM.standard-configuration
+  (TM.left c) (patchResident p w v (TM.state c)) (TM.scanned c) (TM.right c)
+
+patchLiveTransition : (p : SearchCode) (w v : Leaves.Word) →
+  (q : Fin.Fin (Code.stateCount (program p))) →
+  (a : Fin.Fin (Code.symbolCount (program p))) →
+  (t : TM.StandardTransition
+    (Fin.Fin (Code.stateCount (program p)))
+    (Fin.Fin (Code.symbolCount (program p)))) →
+  TM.transition (machine p) q a ≡ just t →
+  TM.transition (machine (patchOne p w v)) (patchResident p w v q) a ≡
+    just (TM.standard-transition (patchResident p w v (TM.targetState t))
+      (TM.writeSymbol t) (TM.direction t))
+patchLiveTransition p w v q a t eq
+  rewrite patchOneTransitionExact p w v (patchResident p w v q) a
+        | splitLeftExact q | eq = refl
+
+patchApplyExact : (p : SearchCode) (w v : Leaves.Word) →
+  (c : TM.StandardConfiguration (machine p)) →
+  (t : TM.StandardTransition
+    (Fin.Fin (Code.stateCount (program p)))
+    (Fin.Fin (Code.symbolCount (program p)))) →
+  TM.standardApplyTransition (machine (patchOne p w v)) (patchConfig p w v c)
+    (TM.standard-transition (patchResident p w v (TM.targetState t))
+      (TM.writeSymbol t) (TM.direction t))
+  ≡ patchConfig p w v (TM.standardApplyTransition (machine p) c t)
+patchApplyExact p w v (TM.standard-configuration [] q a rs)
+    (TM.standard-transition z b Local.moveLeft) = refl
+patchApplyExact p w v (TM.standard-configuration (l ∷ ls) q a rs)
+    (TM.standard-transition z b Local.moveLeft) = refl
+patchApplyExact p w v (TM.standard-configuration ls q a rs)
+    (TM.standard-transition z b Local.stayPut) = refl
+patchApplyExact p w v (TM.standard-configuration ls q a [])
+    (TM.standard-transition z b Local.moveRight) = refl
+patchApplyExact p w v (TM.standard-configuration ls q a (r ∷ rs))
+    (TM.standard-transition z b Local.moveRight) = refl
+
+patchLiveStep : (p : SearchCode) (w v : Leaves.Word) →
+  {c d : TM.StandardConfiguration (machine p)} →
+  TM.standardNext (machine p) c ≡ just d →
+  TM.standardNext (machine (patchOne p w v)) (patchConfig p w v c)
+    ≡ just (patchConfig p w v d)
+patchLiveStep p w v {c} {d} edge
+  with TM.transition (machine p) (TM.state c) (TM.scanned c) in eq
+... | nothing with edge
+...   | ()
+patchLiveStep p w v {c} {d} edge | just t with edge
+... | refl
+  rewrite patchLiveTransition p w v (TM.state c) (TM.scanned c) t eq
+        | patchApplyExact p w v c t = refl
+
+patchResidentRun : (p : SearchCode) (w v : Leaves.Word) →
+  ∀ {k} {c d : TM.StandardConfiguration (machine p)} →
+  Run.StandardExactRun (machine p) k c d →
+  Run.StandardExactRun (machine (patchOne p w v)) k
+    (patchConfig p w v c) (patchConfig p w v d)
+patchResidentRun p w v Run.standardRunDone = Run.standardRunDone
+patchResidentRun p w v (Run.standardRunStep edge rest) =
+  Run.standardRunStep (patchLiveStep p w v edge) (patchResidentRun p w v rest)
+
+-- Remaining native receipt: actual prefix scan/rewind/write run counts,
+-- accepting-link quiescence and same-output, and their finite-list fold.
+-- Do not infer those from the resident run theorem alone.
