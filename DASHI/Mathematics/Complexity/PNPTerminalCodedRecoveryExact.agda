@@ -817,3 +817,45 @@ patchResidentRun p w v (Run.standardRunStep edge rest) =
 -- Remaining native receipt: actual prefix scan/rewind/write run counts,
 -- accepting-link quiescence and same-output, and their finite-list fold.
 -- Do not infer those from the resident run theorem alone.
+
+
+------------------------------------------------------------------------
+-- Acquire the finite patch entries from the original literal words.
+-- Exhaustive SAT is permitted here ONLY at the fixed finite cutoff:
+-- it constructs a constant finite program, not a polynomial SAT solver.
+------------------------------------------------------------------------
+
+wordsAtMost : Nat → List Leaves.Word
+wordsAtMost zero = [] ∷ []
+wordsAtMost (suc n) =
+  [] ∷ (L._++_ (L.map (λ w → false ∷ w) (wordsAtMost n))
+               (L.map (λ w → true ∷ w) (wordsAtMost n)))
+
+verifiedException : Leaves.Word → Maybe (Leaves.Word × Leaves.Word)
+verifiedException w with Strict.strictDecodeCookFormulaBits w
+... | nothing = nothing
+... | just f with decideSat f
+...   | no _ = nothing
+...   | yes sat with K.cookSatisfiableToCompact f sat
+...     | v , properties with Leaves.check f v
+...       | no _ = nothing
+...       | yes _ = just (w , v)
+
+verifiedExceptions : List Leaves.Word → List (Leaves.Word × Leaves.Word)
+verifiedExceptions [] = []
+verifiedExceptions (w ∷ ws) with verifiedException w
+... | nothing = verifiedExceptions ws
+... | just entry = entry ∷ verifiedExceptions ws
+
+finiteExceptionEntries : Nat → List (Leaves.Word × Leaves.Word)
+finiteExceptionEntries zero = []
+finiteExceptionEntries (suc n) = verifiedExceptions (wordsAtMost n)
+
+patchSmall : SearchCode → Nat → SearchCode
+patchSmall p cutoff = patchFinite p (finiteExceptionEntries cutoff)
+
+-- The exact proof obligations for TailC -> C now concern this actual
+-- generated program: bounded word coverage, successful scan/writer
+-- receipt on verified entries, fallback reset and final quiescent link,
+-- plus the finite constant overhead folded into the polynomial clock.
+-- No existential table or witness is a runtime parameter.
