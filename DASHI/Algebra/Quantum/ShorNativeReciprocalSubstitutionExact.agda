@@ -14,6 +14,8 @@ import Data.Fin.Properties as FinP
 import Data.Rational.Base as Rat
 open import Data.Nat.Base using (nonZero)
 import Data.Nat.DivMod as DM
+import Data.Nat.Divisibility as Div
+import Data.Nat.Coprimality as Cp
 import Data.Nat.Solver as NatSolver
 open NatSolver.+-*-Solver using () renaming (solve to natSolve; _:+_ to _:+N_; _:*_ to _:*N_; con to conN; _:=_ to _:=N_)
 import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as A
@@ -43,6 +45,46 @@ open import DASHI.Algebra.Quantum.ShorNativeProperProductExact using (binomialEv
 open import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact using (BuiltThrough; builtZero; builtNext)
 open import DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact using (factorList; factorListEval)
 open import DASHI.Algebra.Quantum.ShorRationalPolynomialDegreeExact using (trimNonzero)
+
+-- Uniform bounded modular cancellation, using the actual Nat
+-- remainder and Euclid's coprime-divisor lemma (no residue oracle).
+modAt : Nat → Nat → Nat
+modAt d x = DM._%_ x (suc d) {{nonZero}}
+
+quotAt : Nat → Nat → Nat
+quotAt d x = DM._/_ x (suc d) {{nonZero}}
+
+modDifferenceDivides : ∀ d x y → modAt d x ≡ modAt d y →
+  Div._∣_ (suc d) (x ∸ y)
+modDifferenceDivides d x y eq =
+  Div.divides (quotAt d x ∸ quotAt d y)
+    (trans (cong₂ _∸_ (DM.m≡m%n+[m/n]*n x (suc d))
+                        (DM.m≡m%n+[m/n]*n y (suc d)))
+      (trans (cong (λ r → (modAt d x + quotAt d x * suc d) ∸
+                         (r + quotAt d y * suc d)) (sym eq))
+        (trans ([m+n]∸[m+o]≡n∸o (modAt d x)
+                  (quotAt d x * suc d) (quotAt d y * suc d))
+          (sym (*-distribʳ-∸ (suc d) (quotAt d x) (quotAt d y))))))
+
+boundedDivisorZero : ∀ d x → x < suc d → Div._∣_ (suc d) x → x ≡ zero
+boundedDivisorZero d zero lt h = refl
+boundedDivisorZero d (suc x) lt h =
+  ⊥-elim (<⇒≱ lt (Div.∣⇒≤ h))
+
+coprimeScaledInjective : ∀ d c a b → Cp.Coprime (suc d) c →
+  a < suc d → b < suc d →
+  modAt d (c * a) ≡ modAt d (c * b) → a ≡ b
+coprimeScaledInjective d c a b cp aBound bBound eq =
+  ≤-antisym (m∸n≡0⇒m≤n (oneWay a b aBound eq))
+            (m∸n≡0⇒m≤n (oneWay b a bBound (sym eq)))
+  where
+    oneWay : ∀ x y → x < suc d →
+      modAt d (c * x) ≡ modAt d (c * y) → x ∸ y ≡ zero
+    oneWay x y bound same =
+      boundedDivisorZero d (x ∸ y) (≤-<-trans (m∸n≤m x y) bound)
+        (Cp.coprime-divisor cp
+          (subst (Div._∣_ (suc d)) (sym (*-distribˡ-∸ c x y))
+            (modDifferenceDivides d (c * x) (c * y) same)))
 
 module AtDimension (n : Nat) where
   module D = Dimension n
@@ -935,6 +977,48 @@ module AtDimension (n : Nat) where
               (conN 2 :*N a :*N b) :*N (u :*N v)) refl u (oddOrder t) a b)
           (cong (λ m → oddOrder t * oddOrder t * (a * a) + u * u * (b * b) + (2 * a * b) * m)
             (sym order))
+
+    -- Uniform injectivity of the ORIGINAL CRT residue map on the
+    -- two bounded coordinates.  The parent reduction is transported
+    -- to each divisor, then the other factor cancels by coprimality.
+    crtCoordinatesInjective : ∀ u t →
+      M₀ ≡ u * oddOrder t → Cp.Coprime u (oddOrder t) →
+      (a a′ : Fin.Fin u) (b b′ : Fin.Fin (oddOrder t)) →
+      residue (oddOrder t * Fin.toℕ a + u * Fin.toℕ b) ≡
+      residue (oddOrder t * Fin.toℕ a′ + u * Fin.toℕ b′) →
+      (a ≡ a′) × (b ≡ b′)
+    crtCoordinatesInjective zero t order cp ()
+    crtCoordinatesInjective (suc u) t order cp a a′ b b′ eq =
+      FinP.toℕ-injective
+        (coprimeScaledInjective u v (Fin.toℕ a) (Fin.toℕ a′) cp
+          (FinP.toℕ<n a) (FinP.toℕ<n a′)
+          (trans (sym (leftProjection (Fin.toℕ a) (Fin.toℕ b)))
+            (trans (cong (modAt u) eq)
+              (leftProjection (Fin.toℕ a′) (Fin.toℕ b′))))) ,
+      FinP.toℕ-injective
+        (coprimeScaledInjective (2 * t) (suc u) (Fin.toℕ b) (Fin.toℕ b′)
+          (Cp.sym cp) (FinP.toℕ<n b) (FinP.toℕ<n b′)
+          (trans (sym (rightProjection (Fin.toℕ a) (Fin.toℕ b)))
+            (trans (cong (modAt (2 * t)) eq)
+              (rightProjection (Fin.toℕ a′) (Fin.toℕ b′)))))
+      where
+        v = oddOrder t
+        leftProjection : ∀ x y → modAt u (residue (v * x + suc u * y)) ≡
+          modAt u (v * x)
+        leftProjection x y = trans
+          (DM.m∣n⇒o%n%m≡o%m (suc u) M₀ (v * x + suc u * y)
+            (Div.divides v (trans order (*-comm (suc u) v))))
+          (trans (cong (modAt u) (cong (v * x +_) (*-comm (suc u) y)))
+            (DM.[m+kn]%n≡m%n (v * x) y (suc u)))
+
+        rightProjection : ∀ x y → modAt (2 * t) (residue (v * x + suc u * y)) ≡
+          modAt (2 * t) (suc u * y)
+        rightProjection x y = trans
+          (DM.m∣n⇒o%n%m≡o%m v M₀ (v * x + suc u * y)
+            (Div.divides (suc u) order))
+          (trans (cong (modAt (2 * t)) (+-comm (v * x) (suc u * y)))
+            (trans (cong (modAt (2 * t)) (cong (suc u * y +_) (*-comm v x)))
+              (DM.[m+kn]%n≡m%n (suc u * y) x v)))
 
     crtRow : ∀ u t → Fin.Fin u → List Nat
     crtRow u t a = map (λ b → residue (oddOrder t * Fin.toℕ a + u * Fin.toℕ b))
