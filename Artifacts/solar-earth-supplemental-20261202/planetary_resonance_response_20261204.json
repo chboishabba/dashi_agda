@@ -1,0 +1,95 @@
+{
+  "scope": "OBSERVED_NATURAL_RESONANCE_RESPONSE_AND_CONDITIONAL_FIXED_INNOVATION_CLASS_NOT_PHYSICAL_ACCESS",
+  "source_head": "0bf3e38de05513d7d87c3e29b5be65a79eed15ed",
+  "source": {
+    "doi": "10.3389/feart.2021.689127",
+    "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.689127/full",
+    "figure": 7,
+    "table": 4,
+    "events_utc": [
+      "2011-06-14",
+      "2011-06-23"
+    ],
+    "q_enhancement_percent": [
+      10,
+      30
+    ],
+    "intensity_enhancement_percent": [
+      50,
+      100
+    ],
+    "scope": "Q at Hornsund and intensity at Syowa, not paired same mode energy-normalized ratios; natural forcing differs; no controller cost"
+  },
+  "long_term": {
+    "vernadsky_first_mode_intensity_enhancement_percent": [
+      40,
+      60
+    ],
+    "estimated_q_contribution_percent": [
+      25,
+      30
+    ],
+    "estimated_height_contribution_percent": [
+      15,
+      30
+    ],
+    "estimated_magnetic_height_reduction_percent": 10,
+    "q_ratio_reference": [
+      1.12,
+      1.15
+    ],
+    "scope": "published interpretation, not independent intervals to combine"
+  },
+  "fixed_innovation_peak_model": [
+    {
+      "q_ratio": 1.12,
+      "peak_ratio": 1.2544000000000002,
+      "integrated_energy_ratio": 1.12,
+      "loss_rate_ratio": 0.8928571428571428,
+      "replenishment_ratio": 1
+    },
+    {
+      "q_ratio": 1.15,
+      "peak_ratio": 1.3224999999999998,
+      "integrated_energy_ratio": 1.15,
+      "loss_rate_ratio": 0.8695652173913044,
+      "replenishment_ratio": 1
+    },
+    {
+      "q_ratio": 1.1,
+      "peak_ratio": 1.2100000000000002,
+      "integrated_energy_ratio": 1.1,
+      "loss_rate_ratio": 0.9090909090909091,
+      "replenishment_ratio": 1
+    },
+    {
+      "q_ratio": 1.3,
+      "peak_ratio": 1.6900000000000002,
+      "integrated_energy_ratio": 1.3,
+      "loss_rate_ratio": 0.7692307692307692,
+      "replenishment_ratio": 1
+    }
+  ],
+  "uniform_cavity_reference": {
+    "source_donor": "scripts/tesla_tower_emitter_maxcut.py",
+    "field_donor": "scripts/smith_schumann_field_source_scale.py",
+    "field_reference_doi": "10.1088/0004-637X/750/1/85",
+    "assumed_effective_height_m": 80000,
+    "f_Hz": 7.83,
+    "Q": 5,
+    "assumed_characteristic_rms_E_V_m": 0.0003,
+    "assumed_bandwidth_Hz": 1,
+    "volume_m3": 40805157752783060000,
+    "stored_J": 32.51668774266658,
+    "replenishment_W": 319.94691472205324,
+    "energy_lifetime_s": 0.10163150899865603,
+    "required_multiplier_for_99MW": 309426.33119623625,
+    "scope": "toy uniform equipartition volume from master, 1Hz representative field not measured integrated global energy; not upper/lower physical bound or actual source covariance; fixed replenishment scenario only"
+  },
+  "actual_natural_work": null,
+  "actual_innovation_covariance": null,
+  "actual_useful_work": null,
+  "actual_restoration_cost": null,
+  "physical_admission": false,
+  "bulk_data_required": false
+}
