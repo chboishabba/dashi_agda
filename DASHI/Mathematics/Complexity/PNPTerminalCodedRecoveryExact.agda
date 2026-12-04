@@ -327,3 +327,58 @@ successful-bounds-to-S :
 successful-bounds-to-S produce e c k lower
   with produce e c k lower
 ... | upper , (m , fits) , replay = m
+
+------------------------------------------------------------------------
+-- Section37: actual successful execution is stable under a larger
+-- clock, by replay of the SAME quiescent run. This is not padded
+-- execution, a simulation of another code, or a claim of C or S.
+-- Failed observations are contravariant in the actual budget.
+------------------------------------------------------------------------
+
+boundedHaltWiden : ∀ {State Symbol : Set}
+  (m : TM.StandardSingleTapeMachine State Symbol)
+  {t u : Nat} {start : TM.StandardConfiguration m} →
+  (h : HaltReceipt m t start) → t ≤ u →
+  Σ (HaltReceipt m u start) (λ h′ →
+    (boundedHalt m u start ≡ just h′) × (finish h′ ≡ finish h))
+boundedHaltWiden m h larger =
+  boundedHaltComplete m (execution h) (quiescent h)
+    (NP.≤-trans (fits h) larger)
+
+verifiedWiden : (p : SearchCode) (f : Leaves.Source) (t u : Nat) →
+  t ≤ u → Leaves.verify f (execute p t f) ≡ true →
+  Leaves.verify f (execute p u f) ≡ true
+verifiedWiden p f t u larger with boundedHalt (machine p) t (initial p f)
+... | nothing = λ ()
+... | just h = λ good →
+  trans (cong (Leaves.verify f)
+    (executeExact p u f (execution h) (quiescent h)
+      (NP.≤-trans (fits h) larger))) good
+
+verifiedMissNarrow : (p : SearchCode) (f : Leaves.Source) (t u : Nat) →
+  t ≤ u → Leaves.verify f (execute p u f) ≡ false →
+  Leaves.verify f (execute p t f) ≡ false
+verifiedMissNarrow p f t u larger miss
+  with Leaves.verify f (execute p t f) in eq
+... | false = refl
+... | true = ⊥-elim (falseNeTrue
+    (trans (sym miss) (verifiedWiden p f t u larger eq)))
+
+-- Native same-program clock transport for the existing C/S terminals.
+-- Arithmetic comparison is explicit on the ORIGINAL encoded grade.
+completeClockWiden : (p : SearchCode) (c k c′ k′ : Nat) →
+  (∀ f → Clock.formulaPolynomialBudget c k f ≤
+         Clock.formulaPolynomialBudget c′ k′ f) →
+  Terminal.Complete p c k → Terminal.Complete p c′ k′
+completeClockWiden p c k c′ k′ larger complete f sat =
+  verifiedWiden p f (Clock.formulaPolynomialBudget c k f)
+    (Clock.formulaPolynomialBudget c′ k′ f) (larger f) (complete f sat)
+
+missClockNarrow : (p : SearchCode) (c k c′ k′ lower : Nat) →
+  (∀ f → Clock.formulaPolynomialBudget c k f ≤
+         Clock.formulaPolynomialBudget c′ k′ f) →
+  Terminal.Miss p c′ k′ lower → Terminal.Miss p c k lower
+missClockNarrow p c k c′ k′ lower larger (f , big , sat , miss) =
+  f , big , sat ,
+  verifiedMissNarrow p f (Clock.formulaPolynomialBudget c k f)
+    (Clock.formulaPolynomialBudget c′ k′ f) (larger f) miss
