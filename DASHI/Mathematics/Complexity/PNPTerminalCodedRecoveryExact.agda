@@ -26,6 +26,7 @@ import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as TM
 import DASHI.Mathematics.Complexity.CodedStandardPolynomialDeciderExact as Input
 import DASHI.Mathematics.Complexity.CodedStandardCanonicalInputExact as Start
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardRunExact as Run
+import DASHI.Mathematics.Complexity.StandardBlankTailBisimulationExact as BlankTail
 import DASHI.Mathematics.Complexity.PNPTerminalConsumerLeavesExact as Leaves
 import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
 import DASHI.Mathematics.Complexity.PNotEqualsNPClayCoreExact as Clay
@@ -382,3 +383,70 @@ missClockNarrow p c k c′ k′ lower larger (f , big , sat , miss) =
   f , big , sat ,
   verifiedMissNarrow p f (Clock.formulaPolynomialBudget c k f)
     (Clock.formulaPolynomialBudget c′ k′ f) (larger f) miss
+
+------------------------------------------------------------------------
+-- Same actual witness output under the EXISTING blank-tail bisimulation.
+-- This pays the output ABI extension of the guarded decision compiler;
+-- it does not compile an arbitrary search policy or finite exception trie.
+------------------------------------------------------------------------
+
+decodeBlankTail : (p : SearchCode)
+  {xs ys : List (Fin.Fin (Code.symbolCount (program p)))} →
+  BlankTail.ListBlankTailEq (Code.blank (program p)) xs ys →
+  decode p xs ≡ decode p ys
+decodeBlankTail p {[]} {[]} eq = refl
+decodeBlankTail p {[]} {y ∷ ys} eq
+  rewrite sym (eq zero) | Code.finEqualRefl (Code.blank (program p)) = refl
+decodeBlankTail p {x ∷ xs} {[]} eq
+  rewrite eq zero | Code.finEqualRefl (Code.blank (program p)) = refl
+decodeBlankTail p {x ∷ xs} {y ∷ ys} eq
+  with eq zero
+... | refl with Code.finEqual x (Code.blank (program p))
+...   | true = refl
+...   | false with Code.finEqual x (zeroBit p)
+...     | true = cong (prepend false)
+            (decodeBlankTail p {xs} {ys} (λ i → eq (suc i)))
+...     | false with Code.finEqual x (oneBit p)
+...       | true = cong (prepend true)
+              (decodeBlankTail p {xs} {ys} (λ i → eq (suc i)))
+...       | false = refl
+
+readOutputBlankTail : (p : SearchCode)
+  {x y : TM.StandardConfiguration (machine p)} →
+  BlankTail.ConfigurationBlankTailEq x y →
+  readOutput p x ≡ readOutput p y
+readOutputBlankTail p {x} {y} eq
+  with BlankTail.stateEq eq | BlankTail.scannedEq eq
+... | refl | refl with Code.finEqual (TM.state x) (Code.acceptingState (program p))
+...   | false = refl
+...   | true = decodeBlankTail p
+        (BlankTail.consPreservesBlankTailEq (BlankTail.rightEq eq))
+
+quiescentBlankTail : (p : SearchCode)
+  {x y : TM.StandardConfiguration (machine p)} →
+  BlankTail.ConfigurationBlankTailEq x y →
+  TM.standardNext (machine p) x ≡ nothing →
+  TM.standardNext (machine p) y ≡ nothing
+quiescentBlankTail p {x} {y} eq halt
+  with BlankTail.stateEq eq | BlankTail.scannedEq eq
+... | refl | refl with TM.transition (machine p) (TM.state x) (TM.scanned x)
+...   | nothing = refl
+...   | just _ = halt
+
+-- No additional execution steps are introduced by materializing blanks.
+-- Transport exactly the actual run, preserve quiescence, and reopen the
+-- same output under the SAME fuel. Reuse boundedHaltComplete, not a new
+-- guarded evaluator.
+transportWitnessHalt : (p : SearchCode) (fuel : Nat)
+  {x y : TM.StandardConfiguration (machine p)} →
+  BlankTail.ConfigurationBlankTailEq x y →
+  (h : HaltReceipt (machine p) fuel x) →
+  Σ (HaltReceipt (machine p) fuel y) (λ h′ →
+    (steps h′ ≡ steps h) ×
+    (readOutput p (finish h) ≡ readOutput p (finish h′)))
+transportWitnessHalt p fuel eq h
+  with BlankTail.transportExactRunAcrossBlankTailEq eq (execution h)
+... | end , run , rel =
+  record { steps = steps h ; finish = end ; fits = fits h
+         ; execution = run ; quiescent = quiescentBlankTail p rel (quiescent h) }
+  , refl , readOutputBlankTail p rel
