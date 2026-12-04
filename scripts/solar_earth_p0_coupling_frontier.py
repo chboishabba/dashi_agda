@@ -77,6 +77,67 @@ def covariance_cap(Q,q,rank):
     return float(q*d[::-1][:rank].sum())
 
 
+
+def reverse_direction(required_fraction, receiver_share):
+    """Inverse of the existing unrestricted direction relaxation.
+    No fit to a physical source covariance or common broadband load.
+    """
+    q,r=map(float,(required_fraction,receiver_share))
+    if not np.isfinite([q,r]).all() or not 0<q<=1 or not 0<=r<=1:
+        raise ValueError("fraction support")
+    if r<q:return dict(conditional_excluded=True,max_abs_detuning=None)
+    return dict(conditional_excluded=False,
+                max_abs_detuning=float(np.sqrt(max(0.,(2*r/q-1)**2-1))),
+                physical_admission=False,interval_certified=False)
+
+
+def matched_route_reverse(delta_wave,delta_quasistatic,hurdle):
+    """Exact coarse two-route half-plane from SAME exogenous drive.
+    Supplied changes are signed, and useful fractions are held equal
+    ACROSS arms for each route, not assumed equal between routes.
+    Positive result is only an optimistic fixed-fraction sensitivity.
+    """
+    from solar_earth_p0_covariance_certificate import rational
+    a,b,h=map(rational,(delta_wave,delta_quasistatic,hurdle))
+    if h<0:raise ValueError("nonnegative hurdle")
+    upper=max(a,0)+max(b,0)
+    # At any selected quasistatic useful fraction q_D, solve
+    # a*q_W >= h-b*q_D, or reverse the inequality if a<0.
+    edge=[]
+    for d in (0,1):
+        c=h-b*d
+        edge.append(dict(quasistatic_fraction=d,wave_threshold=None if a==0 else str(c/a),
+                         sense=">=" if a>0 else "<=" if a<0 else "all" if c<=0 else "none"))
+    return dict(max_increment_before_cost=str(upper),hurdle=str(h),
+                conditional_excluded=upper<h,edges=edge,
+                equal_fraction_threshold=str(h/(a+b)) if a+b>0 else None,
+                physical_admission=False,restoration_certified=False)
+
+
+def collective_control_ceiling(gain_lipschitz, duration, independent_cost, target_increment,
+                               max_displacement=None):
+    """A whole-history outer bound, NOT a physical actuator cost model.
+    Assumes constant PSD drag metric, stationary reference, full return,
+    no other uncharged gain: combined admission-minus-nondrag-loss and
+    other cost improvement <= L * maximal drag-metric displacement.
+    Existing material_path.drag_floor gives loss >= 4*d^2/T.
+    Gain envelope L*d - 4*d^2/T - C. Exact algebra via original
+    availableWorkScaled completion; floats here are diagnostics only.
+    """
+    L,T,C,h=map(float,(gain_lipschitz,duration,independent_cost,target_increment))
+    if not np.isfinite([L,T,C,h]).all() or L<0 or T<=0 or C<0 or h<0:
+        raise ValueError("control envelope")
+    d=L*T/8
+    if max_displacement is not None:
+        cap=float(max_displacement)
+        if not np.isfinite(cap) or cap<0:raise ValueError("reachable radius")
+        d=min(d,cap)
+    upper=L*d-4*d*d/T-C
+    return dict(best_relaxed_displacement=d,increment_upper=upper,
+                necessary_lipschitz_without_radius=float(np.sqrt(16*(C+h)/T)),
+                conditional_excluded=upper<h,physical_admission=False,interval_certified=False)
+
+
 def selftest():
     rng=np.random.default_rng(369); checks=0; worst=0.
     for _ in range(64):
@@ -99,6 +160,10 @@ def selftest():
     # Degenerate top face: a coherent superposition cancels detuning.
     o=frontier(np.eye(2)*.3,np.eye(2)*.7,np.diag([-4.,4.]))
     assert np.isclose(o['lower'],.7) and np.isclose(o['upper'],.7); checks+=1
+    assert reverse_direction(.5,.4)["conditional_excluded"];checks+=1
+    assert np.isclose(reverse_direction(.5,.5)["max_abs_detuning"],0);checks+=1
+    q=matched_route_reverse(9,-1,2);assert q["edges"][0]["wave_threshold"]=="2/9" and q["edges"][1]["wave_threshold"]=="1/3";checks+=1
+    q=collective_control_ceiling(8,1,1,3);assert np.isclose(q["increment_upper"],3);checks+=1
     print(f'{checks}/{checks} conditional frontier checks PASS; witness residual {worst:.3g}')
 
 if __name__=='__main__': selftest()
