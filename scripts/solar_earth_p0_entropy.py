@@ -25,7 +25,7 @@ def gradient(N,E,V,c,theta,ref,dN,dE):
     return mu+corr*dN,t+corr*dE,delta
 
 
-def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt):
+def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,external_force=None):
     """Frozen centered specific entropy trace; exact work to nonlinear tolerance.
     Not an entropy-stable continuum discretization. Reject failed iteration.
     """
@@ -35,6 +35,11 @@ def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt):
     Zs=kron(csr_matrix(G.T),csr_matrix(np.eye(k)),format='csr')@diags(sedge.ravel())@W
     scale=diags(1/np.sqrt(M.diagonal()));Ms=(scale@M@scale).tocsc();As=(scale@A@scale).tocsc();z=x0/scale.diagonal()
     fac=splu((Ms-dt*As/2).tocsc());rhs=(Ms+dt*As/2)@z
+    if external_force is not None:
+        external_force=np.asarray(external_force,float)
+        if external_force.shape!=x0.shape or not np.isfinite(external_force).all():
+            raise ValueError('external force support')
+        rhs+=dt*(scale@external_force)
     dn=np.zeros_like(N);de=dn.copy()
     for iteration in range(50):
         mu,t,delta=gradient(N,E,V,c,theta,ref,dn,de)
