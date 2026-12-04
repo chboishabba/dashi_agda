@@ -3,7 +3,7 @@ module DASHI.Physics.Plasma.SolarEarthModalWorkWeldExact where
 -- Scalar rational coordinate polynomial owners. These do not assert
 -- a physical source, positivity, complex matrix diagonalisation or stability.
 -- Ring solver donor: SmithFilsingerLocalCayleyMidpointExact.
-open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_)
 open import Relation.Binary.PropositionalEquality using (cong; trans; sym)
 import Data.Rational.Tactic.RingSolver as R
