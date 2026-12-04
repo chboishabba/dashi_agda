@@ -196,3 +196,7 @@ corpusPublicationIndex = Sources.canonicalEducationCorpusPublicationIndex
 corpusHumourPublicationVersions : List Sources.PaperReference
 corpusHumourPublicationVersions =
   Sources.paperPublicationVersions Sources.humourFrameworkPaper
+
+
+corpusBibliographicIndex : List Sources.PaperReference
+corpusBibliographicIndex = Sources.canonicalEducationCorpusBibliographicIndex
