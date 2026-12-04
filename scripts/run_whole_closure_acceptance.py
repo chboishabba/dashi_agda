@@ -68,13 +68,17 @@ def plan(scope,dest=None):
         mod='DASHI/Crypto/ShorNativeReceiptExport.agda'
         exe=build/'ShorNativeReceiptExport'
         raw=dest.with_name(dest.stem+'.stage-3.log')
+        derived=dest.with_name(dest.stem+'.mass.json')
+        certificate=dest.with_name(dest.stem+'.certificate.lean')
         return [
             ('native-receipt-kernel',['agda','-l','dashi-agda',mod]),
             ('native-receipt-compile',['agda','-l','dashi-agda','--compile',
                                       '--compile-dir='+str(build),mod]),
             ('native-receipt-export',[str(exe)]),
             ('native-receipt-independent-check',[sys.executable,
-                 'scripts/check_shor_native_receipt.py',str(raw)])]
+                 'scripts/check_shor_native_receipt.py',str(raw),'--derived-mass-receipt',str(derived)]),
+            ('native-receipt-lean-source',[sys.executable,
+                 'scripts/emit_shor_native_lean_certificate.py',str(raw),str(derived),str(certificate)])]
     return [(p,['agda','-l','dashi-agda',p]) for p in NATIVE]
 
 
@@ -163,6 +167,17 @@ def main():
                 if not raw.is_file() or file_hash(raw)!=export['log_sha256']:
                     receipt['stages'][name]={'status':'BLOCKED','reason':'native export identity mismatch'}
                     save(dest,receipt);return 1
+            if name=='native-receipt-independent-check':
+                dest.with_name(dest.stem+'.mass.json').unlink(missing_ok=True)
+            if name=='native-receipt-lean-source':
+                raw=Path(receipt['stages']['native-receipt-export']['log'])
+                mass=dest.with_name(dest.stem+'.mass.json')
+                expected=receipt['stages']['native-receipt-independent-check'].get('mass_sha256')
+                if (not raw.is_file() or file_hash(raw)!=receipt['stages']['native-receipt-export']['log_sha256']
+                    or not mass.is_file() or file_hash(mass)!=expected):
+                    receipt['stages'][name]={'status':'BLOCKED','reason':'receipt identity mismatch'}
+                    save(dest,receipt);return 1
+                dest.with_name(dest.stem+'.certificate.lean').unlink(missing_ok=True)
         code,status=run_stage(cmd,log)
         receipt['stages'][name]={'status':status,'exit':code,'wall_seconds':time.monotonic()-start,
                                  'log':str(log),'log_sha256':file_hash(log)}
@@ -172,6 +187,14 @@ def main():
                 status='BLOCKED';receipt['stages'][name]['status']=status
             else:
                 receipt['stages'][name]['executable_sha256']=file_hash(exe)
+        if a.scope=='native-receipt' and status=='PASS':
+            outputs={'native-receipt-independent-check':('mass_sha256','.mass.json'),
+                     'native-receipt-lean-source':('certificate_sha256','.certificate.lean')}
+            if name in outputs:
+                field,suffix=outputs[name];output=dest.with_name(dest.stem+suffix)
+                if not output.is_file():
+                    status='BLOCKED';receipt['stages'][name]['status']=status
+                else:receipt['stages'][name][field]=file_hash(output)
         save(dest,receipt);print(f'{i}/{len(steps)} {name}: {status}',flush=True)
         if status!='PASS':return 1
     if fingerprint(a.scope)!= {k:v for k,v in record.items() if k!='steps'}:
