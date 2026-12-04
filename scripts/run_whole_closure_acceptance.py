@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import platform
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -84,6 +85,31 @@ def save(path,receipt):
     tmp.replace(path)
 
 
+def file_hash(path):
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda:f.read(1024*1024),b''):h.update(block)
+    return h.hexdigest()
+
+def run_stage(cmd,log):
+    # Terminate the entire local compiler process group on timeout,
+    # including GHC children. A timeout never becomes acceptance.
+    with log.open('wb') as f:
+        try:
+            with subprocess.Popen(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,
+                                  start_new_session=True) as proc:
+                try:
+                    code=proc.wait(timeout=90)
+                    return code,'PASS' if code==0 else 'FAIL'
+                except subprocess.TimeoutExpired:
+                    try:os.killpg(proc.pid,signal.SIGKILL)
+                    except ProcessLookupError:pass
+                    proc.wait()
+                    return None,'TIMEOUT'
+        except OSError as e:
+            f.write(str(e).encode())
+            return None,'BLOCKED'
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--scope',choices=('reference','agda','native-receipt'),default='reference')
@@ -117,25 +143,35 @@ def main():
         previous=receipt['stages'].get(name,{})
         if a.scope=='reference' and previous.get('status')=='PASS':
             f=Path(previous['log'])
-            if f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==previous['log_sha256']:
+            if f.is_file() and file_hash(f)==previous['log_sha256']:
                 print(f'{i}/{len(steps)} {name}: retained PASS',flush=True);continue
         print(f'{i}/{len(steps)} {name}: start',flush=True)
         log=dest.with_name(dest.stem+f'.stage-{i}.log');start=time.monotonic()
         receipt['status']='INCOMPLETE';receipt['stages'][name]={'status':'RUNNING'};save(dest,receipt)
-        with log.open('wb') as f:
-            try:
-                run=subprocess.run(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,timeout=90,check=False)
-                code=run.returncode;status='PASS' if code==0 else 'FAIL'
-            except subprocess.TimeoutExpired:code=None;status='TIMEOUT'
-            except OSError as e:f.write(str(e).encode());code=None;status='BLOCKED'
+        if a.scope=='native-receipt':
+            exe=dest.with_name(dest.stem+'.native-build')/'ShorNativeReceiptExport'
+            if name=='native-receipt-compile':
+                exe.unlink(missing_ok=True)
+            if name=='native-receipt-export':
+                expected=receipt['stages']['native-receipt-compile'].get('executable_sha256')
+                if not exe.is_file() or file_hash(exe)!=expected:
+                    receipt['stages'][name]={'status':'BLOCKED','reason':'compiled executable identity mismatch'}
+                    save(dest,receipt);return 1
+            if name=='native-receipt-independent-check':
+                export=receipt['stages']['native-receipt-export']
+                raw=Path(export['log'])
+                if not raw.is_file() or file_hash(raw)!=export['log_sha256']:
+                    receipt['stages'][name]={'status':'BLOCKED','reason':'native export identity mismatch'}
+                    save(dest,receipt);return 1
+        code,status=run_stage(cmd,log)
         receipt['stages'][name]={'status':status,'exit':code,'wall_seconds':time.monotonic()-start,
-                                 'log':str(log),'log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()}
+                                 'log':str(log),'log_sha256':file_hash(log)}
         if a.scope=='native-receipt' and name=='native-receipt-compile' and status=='PASS':
             exe=dest.with_name(dest.stem+'.native-build')/'ShorNativeReceiptExport'
             if not exe.is_file():
                 status='BLOCKED';receipt['stages'][name]['status']=status
             else:
-                receipt['stages'][name]['executable_sha256']=hashlib.sha256(exe.read_bytes()).hexdigest()
+                receipt['stages'][name]['executable_sha256']=file_hash(exe)
         save(dest,receipt);print(f'{i}/{len(steps)} {name}: {status}',flush=True)
         if status!='PASS':return 1
     if fingerprint(a.scope)!= {k:v for k,v in record.items() if k!='steps'}:
