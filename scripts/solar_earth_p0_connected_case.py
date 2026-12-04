@@ -28,9 +28,9 @@ def build(geometry,arm,f):
     n=4*geometry["lmax"]*(geometry["lmax"]+2)
     w=2*np.pi*f
     if arm.get("receiver") is None:
-        R=np.zeros((n,n));Y=R
+        R=np.zeros((n,n));Yreceiver=R
     else:
-        R,Y=receiver_metric(arm["receiver"],w,n)
+        R,Yreceiver=receiver_metric(arm["receiver"],w,n)
     # open_shell incorporates R only; retain the reactive load on the
     # actual admittance rather than discarding it.
     from solar_earth_p0_vector_trace import radial,radial_ground
@@ -44,8 +44,8 @@ def build(geometry,arm,f):
         if len(records)!=1:raise ValueError("unpaid ground frequency support")
         z=records[0]
         if not z.get("model_receipt"):raise ValueError("ground model provenance")
-        Y=np.asarray(z["real"],float)+1j*np.asarray(z["imag"],float)
-        ground=radial_ground(table,geometry["lmax"],f,geometry["step_m"],Y)
+        Yground=np.asarray(z["real"],float)+1j*np.asarray(z["imag"],float)
+        ground=radial_ground(table,geometry["lmax"],f,geometry["step_m"],Yground)
         A=ground["admittance"];ground_kind="SUPPLIED_FREQUENCY_ADMITTANCE"
     elif "ground_admittance" in arm:
         ground=radial_ground(table,geometry["lmax"],f,geometry["step_m"],arm["ground_admittance"])
@@ -54,7 +54,7 @@ def build(geometry,arm,f):
         ground=None
         A=radial(table,geometry["lmax"],f,geometry["step_m"],upper_gap=False)
     C,ps=spherical_trace(geometry["patches"],geometry["lmax"],2,[60000.,98000.])
-    shell=dict(**admittance_component(A+Y,C,block_diag(*[p["Yref"] for p in ps]),R),ports=ps)
+    shell=dict(**admittance_component(A+Yreceiver,C,block_diag(*[p["Yref"] for p in ps]),R),ports=ps)
     components=[shell]
     if len(geometry["branches"])!=len(arm["branch_material"]):raise ValueError("branch material coverage")
     for g,m in zip(geometry["branches"],arm["branch_material"]):
