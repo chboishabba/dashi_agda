@@ -276,6 +276,48 @@ theorem root_guard_refine (n k m j : ℕ) (hn : n ≠ 0)
   have hg := guard_monotone _ m (m+j) (by omega) guard
   simp [rootRect,hn,hg]
 
+-- Reverse the global observation budget into a single bound on each
+-- root-power enclosure. A coefficient list's l1 mass is an explicit
+-- acquisition quantity, not a uniform constant independent of input.
+theorem radius_sum_bound {I : Type*} (is : Finset I)
+    (coeff rad : I → ℝ) (eta : ℝ)
+    (h : ∀ i ∈ is, rad i ≤ eta) :
+    (∑ i ∈ is, |coeff i|*rad i) ≤
+      eta * ∑ i ∈ is, |coeff i| := by
+  rw [Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i hi
+  calc
+    |coeff i|*rad i ≤ |coeff i|*eta :=
+      mul_le_mul_of_nonneg_left (h i hi) (abs_nonneg _)
+    _ = eta*|coeff i| := mul_comm _ _
+
+theorem allocated_radius (S k eps R : ℝ)
+    (hk : 0 < k) (hS : 0 ≤ S)
+    (hR : R ≤ 3*S/k) (pay : 6*S ≤ eps*k) :
+    2*R ≤ eps := by
+  have h : 6*S/k ≤ eps := (div_le_iff₀ hk).2 pay
+  calc
+    2*R ≤ 2*(3*S/k) := mul_le_mul_of_nonneg_left hR (by norm_num)
+    _ = 6*S/k := by ring
+    _ ≤ eps := h
+
+-- Refusal budget allocation: the two terms are each paid, rather
+-- than presuming a zero-refusal numerical receiver.
+theorem allocated_refusal (Q D : ℕ) (eps delta : ℝ)
+    (hD : 0 < (D:ℝ))
+    (he : 4*((Q:ℝ)+1)*eps ≤ delta)
+    (hg : 4*((Q:ℝ)+1)/D ≤ delta) :
+    2*((Q:ℝ)+1)*(eps+1/D) ≤ delta := by
+  have eq : 2*((Q:ℝ)+1)*(eps+1/D) =
+      (4*((Q:ℝ)+1)*eps+4*((Q:ℝ)+1)/D)/2 := by ring
+  rw [eq]
+  linarith
+
+#print axioms radius_sum_bound
+#print axioms allocated_radius
+#print axioms allocated_refusal
+
 #print axioms tailError_refine
 #print axioms root_guard_refine
 
@@ -331,7 +373,7 @@ theorem positive_square_receipt (N M : ℕ+) (as q : List ℚ)
   have hball := (enclose_sound hr as).1
   rw [same_list_eval] at hball
   apply positive_square_normalization N
-  · simpa [pow_two] using he.symm
+  · simpa [pow_two] using he
   · exact hp.trans_le (endpoints hball).1
 
 -- Native payload retains the reduced beta and its own reduction
@@ -348,11 +390,11 @@ theorem positive_two_square_receipts (N M : ℕ+) (as beta aq bq : List ℚ)
   have he := conserved_root_eval M _ _ _ hsq
   have hbeta := conserved_root_eval M _ _ _ hb
   rw [eval₂_mul,complexEval_encode] at he
-  rw [← complexEval_encode,constant_root_eval] at hbeta
+  rw [complexEval_encode,constant_root_eval] at hbeta
   have hball := (enclose_sound hr as).1
   rw [same_list_eval] at hball
   apply positive_square_normalization N
-  · simpa [pow_two] using he.symm.trans hbeta.symm
+  · simpa [pow_two] using he.trans hbeta.symm
   · exact hp.trans_le (endpoints hball).1
 
 #print axioms positive_two_square_receipts
