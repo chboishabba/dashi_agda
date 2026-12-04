@@ -279,4 +279,46 @@ theorem root_guard_refine (n k m j : ℕ) (hn : n ≠ 0)
 #print axioms tailError_refine
 #print axioms root_guard_refine
 
+
+
+-- Whole-system R2: positive branch from an actual represented square
+-- and a sound enclosure. This alternative does not need to import
+-- the separate TauCeti toolchain for each admitted finite receipt.
+open DASHI.ShorDenseRootInterpretationExact
+open DASHI.ShorPolynomialReceiptWeldExact
+open Polynomial
+
+theorem positive_square_normalization (N : ℕ+) (z : ℂ)
+    (hsq : z^2 = 1 / (N : ℂ)) (hp : 0 < z.re) : z = alpha N := by
+  have ha : 0 < (alpha N).re := by
+    have he : alpha N = (Real.sqrt (1/(N : ℝ)) : ℂ) := by
+      simp [alpha, one_div, Real.sqrt_inv]
+    rw [he]
+    exact Real.sqrt_pos.2 (by positivity)
+  have he : (z-alpha N)*(z+alpha N)=0 := by
+    rw [← alphaSquared N] at hsq
+    linear_combination hsq
+  rcases mul_eq_zero.mp he with h | h
+  · exact sub_eq_zero.mp h
+  · have hr := congrArg Complex.re h
+    simp only [Complex.add_re, Complex.zero_re] at hr
+    linarith
+
+theorem positive_list_normalization (N M : ℕ+) (as : List ℚ)
+    (hsq : (encode as ^ 2) %ₘ cyclo M = C (1/(N : ℚ)))
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r as).re : ℝ)) :
+    complexEval (root M) as = alpha N := by
+  have he := root_interpretation (cyclo M) (encode as ^ 2)
+    (root M) (cycloRootEval M)
+  rw [hsq, eval₂_C, eval₂_pow, complexEval_encode] at he
+  have hball := (enclose_sound hr as).1
+  rw [same_list_eval] at hball
+  apply positive_square_normalization N
+  · simpa using he.symm
+  · exact hp.trans_le (endpoints hball).1
+
+#print axioms positive_square_normalization
+#print axioms positive_list_normalization
+
 end DASHI.ShorCertifiedAngleEnclosureExact
