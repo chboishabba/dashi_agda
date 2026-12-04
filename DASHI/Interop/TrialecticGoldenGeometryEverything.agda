@@ -74,3 +74,5 @@ import DASHI.Physics.QuantumSensors.NVSevenLevelRationalChannelExact
 
 import DASHI.Physics.YangMills.KKWilsonSideFourOriginalTimeReflectionExact
 import DASHI.Foundations.GoldenBishopCoefficientEmbeddingExact
+
+import DASHI.Reasoning.TrialecticDashifineObservedTrajectoryExact
