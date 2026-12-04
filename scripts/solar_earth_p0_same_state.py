@@ -19,6 +19,7 @@ def frozen_transfer(args, wave, omega, retain=None, potential=None):
     Frozen inventory/coefficients; not linearization of nonlinear entropy.
     """
     if not np.isfinite(omega) or omega<=0:raise ValueError("positive frequency")
+    if wave is None:raise ValueError('explicit source and receiver ports')
     z=advance(*args,wave=wave,potential=potential,frozen_only=True)
     M,A=z["M"],z["A"];n=z["n"];N=M.shape[0]
     P=vstack([z["source"],csr_matrix((N-n,z["source"].shape[1]))],format="csr")
@@ -87,7 +88,6 @@ def paired_history(common, arms, incident, dt):
         if set(costs)!={"pump","maintenance","heat_handling","other"}:raise ValueError("cost partition")
         bounds=np.array(list(costs.values()),float)
         if bounds.shape!=(4,2) or np.any(bounds[:,0]<0) or np.any(bounds[:,0]>bounds[:,1]) or not np.isfinite(bounds).all():raise ValueError("cost interval")
-        if bounds[2,0] < 0:raise ValueError("heat handling")
         sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss"),0.)
         prod=0.;max_energy=0.;max_gauss=0.;rows=[]
         for j,h in enumerate(dt):
@@ -119,12 +119,13 @@ def paired_history(common, arms, incident, dt):
                     entropy_production=prod,restoration_residuals=residuals,
                     reverse_heat_at_final_inventory_J=req.tolist(),
                     required_entropy_export_if_restored=prod,
-                    exact_closed_entropy_obstruction_conditional=bool(not np.any(Qheat) and prod>0),
+                    numerical_closed_entropy_obstruction_indicator=bool(not np.any(Qheat) and prod>0),
                     rows=rows))
     b,z=results
     lo=z["net_diagnostic_J"][0]-b["net_diagnostic_J"][1]
     hi=z["net_diagnostic_J"][1]-b["net_diagnostic_J"][0]
     return dict(baseline=b,candidate=z,absolute_J=z["net_diagnostic_J"],incremental_J=(lo,hi),
+                incident_reference_energy_J=float(np.sum(dt[:,None]*a*a)),
                 decision="UNKNOWN",physical_admission=False,restoration_certified=False,
                 source_admission=False,outward_enclosure=False)
 
