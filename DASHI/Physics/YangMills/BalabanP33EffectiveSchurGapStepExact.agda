@@ -45,7 +45,7 @@ module DASHI.Physics.YangMills.BalabanP33EffectiveSchurGapStepExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Rational.Base as ℚ using
-  (ℚ; _+_; _-_; -_; _≤_)
+  (ℚ; 0ℚ; _+_; _-_; _*_; -_; _≤_; NonNegative)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
 open import Relation.Binary.PropositionalEquality using (subst; sym)
@@ -188,3 +188,70 @@ physicalCoarseFineCouplingLossLevel = conditional
 
 physicalEffectiveRemainderLossLevel : ProofLevel
 physicalEffectiveRemainderLossLevel = conditional
+
+
+------------------------------------------------------------------------
+-- Physical slab, conditional-variance pullback at ONE physical scale.
+-- The ordinary-math proof uses the actual positive Wilson transfer and
+-- its stationary two-boundary law.  No exact Markov lumpability assumed.
+-- p,r are the orthogonal retained and residual squared norms of f.
+-- e is its actual Dirichlet energy, not an auxiliary heat-bath energy.
+-- k*r <= 2*e comes from conditional residual forgetting;
+-- d*p <= 2*(e+r) comes from the compressed coarse gap and positivity.
+-- The following denominator-cleared bound admits rational envelopes on
+-- real forms; this arithmetic alone does not prove either source bound.
+------------------------------------------------------------------------
+
+scaleNonnegativeLeft : ∀ {x y} c → 0ℚ ≤ c → x ≤ y →
+  c * x ≤ c * y
+scaleNonnegativeLeft {x} {y} c cn xy =
+  let
+    instance
+      cNN : NonNegative c
+      cNN = ℚ.nonNegative cn
+    scaled : x * c ≤ y * c
+    scaled = ℚP.*-monoʳ-≤-nonNeg c xy
+  in subst (λ lower → lower ≤ c * y) (ℚRing.solve-∀ x c)
+       (subst (λ upper → x * c ≤ upper) (ℚRing.solve-∀ y c) scaled)
+
+physicalCoarseResidualEnergyBound :
+  ∀ k d p r e →
+  0ℚ ≤ k → 0ℚ ≤ d →
+  k * r ≤ Pullback.two * e →
+  d * p ≤ Pullback.two * (e + r) →
+  (k * d) * (p + r) ≤
+    (Pullback.two * k + Pullback.two * d
+      + Pullback.two * Pullback.two) * e
+physicalCoarseResidualEnergyBound k d p r e kn dn residual coarse =
+  let
+    a : k * (d * p) ≤ k * (Pullback.two * (e + r))
+    a = scaleNonnegativeLeft k kn coarse
+    b : d * (k * r) ≤ d * (Pullback.two * e)
+    b = scaleNonnegativeLeft d dn residual
+    sumBound : k * (d * p) + d * (k * r) ≤
+      k * (Pullback.two * (e + r)) + d * (Pullback.two * e)
+    sumBound = ℚP.+-mono-≤ a b
+    middle : (k * d) * (p + r) ≤
+      (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (k * r)
+    middle = subst
+      (λ lower → lower ≤ (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (k * r))
+      (ℚRing.solve-∀ k d p r)
+      (subst
+        (λ upper → k * (d * p) + d * (k * r) ≤ upper)
+        (ℚRing.solve-∀ k d e r)
+        sumBound)
+    twoNN : 0ℚ ≤ Pullback.two
+    twoNN = ℚP.nonNegative⁻¹ Pullback.two
+    tailBound : (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (k * r) ≤
+      (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (Pullback.two * e)
+    tailBound = ℚP.+-mono-≤ ℚP.≤-refl
+      (scaleNonnegativeLeft Pullback.two twoNN residual)
+  in ℚP.≤-trans middle
+    (subst
+      (λ upper → (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (k * r) ≤ upper)
+      (ℚRing.solve-∀ k d e) tailBound)
