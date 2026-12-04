@@ -1,4 +1,5 @@
 import ShorBornCumulativeWeldExact
+import ShorRationalEnclosureAlgebraExact
 import ShorGridLawCouplingExact
 import Mathlib
 
@@ -115,6 +116,93 @@ theorem uniform_prefix_error (n : ℕ) (eps radius : ℝ)
     2*(i:ℝ)*radius ≤ 2*(n:ℝ)*radius :=
       mul_le_mul_of_nonneg_right (by linarith) hr
     _ ≤ eps := h
+
+-- Direct unit-weight observer: build the same cumulative centers and
+-- radii as unit_mass_bounds, including clipping and exact final cut.
+open DASHI.ShorRationalEnclosureAlgebraExact
+
+def prefixBall : List Ball → ℕ → Ball
+  | [], _ => point 0
+  | _::_, 0 => point 0
+  | b::bs, i+1 => plus b (prefixBall bs i)
+
+def totalRadius : List Ball → ℚ
+  | [] => 0
+  | b::bs => b.radius+totalRadius bs
+
+theorem prefixBall_sound (bs : List Ball) (ws : List ℝ)
+    (h : List.Forall₂ Contains bs ws) (i : ℕ) :
+    Contains (prefixBall bs i) (cut ws i) := by
+  induction h generalizing i with
+  | nil => simp [prefixBall,cut,Contains,point]
+  | cons hb ht ih =>
+    cases i with
+    | zero => simp [prefixBall,cut,Contains,point]
+    | succ i => exact plus_sound hb (ih i)
+
+theorem prefixBall_radius_le (bs : List Ball) (ws : List ℝ)
+    (h : List.Forall₂ Contains bs ws) (i : ℕ) :
+    (prefixBall bs i).radius ≤ totalRadius bs := by
+  induction h generalizing i with
+  | nil => simp [prefixBall,point,totalRadius]
+  | @cons b w bs ws hb ht ih =>
+    have hr : 0 ≤ b.radius := by
+      exact_mod_cast (abs_nonneg _).trans hb
+    cases i with
+    | zero =>
+      have ht0 : 0 ≤ totalRadius bs := by
+        have hzero := ih 0
+        cases bs <;> simpa [prefixBall,point] using hzero
+      simp [prefixBall,point,totalRadius]
+      exact add_nonneg hr ht0
+    | succ i =>
+      simp only [prefixBall,plus,totalRadius]
+      exact add_le_add_left (ih i) _
+
+theorem cut_at_length (ws : List ℝ) : cut ws ws.length = ws.sum := by
+  induction ws with
+  | nil => rfl
+  | cons w ws ih => simp [cut,ih]
+
+def clippedUnitBounds (bs : List Ball) : RawBounds :=
+  ⟨fun i => if i=bs.length then 1 else
+      max 0 ((prefixBall bs i).center-(prefixBall bs i).radius),
+   fun i => if i=bs.length then 1 else
+      min 1 ((prefixBall bs i).center+(prefixBall bs i).radius),
+   1,1⟩
+
+theorem clippedUnit_certified (bs : List Ball) (ws : List ℝ)
+    (h : List.Forall₂ Contains bs ws)
+    (hw : ∀ w ∈ ws, 0 ≤ w) (hn : ws.sum=1)
+    (eps : ℝ) (he : 0 ≤ eps) (pay : 2*(totalRadius bs:ℝ) ≤ eps) :
+    Certified ws (unitCuts (clippedUnitBounds bs)) eps := by
+  have hl : bs.length=ws.length := h.length_eq
+  have hend : cut ws bs.length=1 := by rw [hl,cut_at_length,hn]
+  have bounds (i : ℕ) :
+      ((clippedUnitBounds bs).lower i:ℝ) ≤ cut ws i ∧
+      cut ws i ≤ ((clippedUnitBounds bs).upper i:ℝ) ∧
+      ((clippedUnitBounds bs).upper i:ℝ)-((clippedUnitBounds bs).lower i:ℝ) ≤ eps := by
+    by_cases hi : i=bs.length
+    · subst i
+      simp [clippedUnitBounds,hend,he]
+    · have hs := abs_le.mp (prefixBall_sound bs ws h i)
+      have hr : ((prefixBall bs i).radius:ℝ) ≤ (totalRadius bs:ℝ) := by
+        exact_mod_cast prefixBall_radius_le bs ws h i
+      simp only [clippedUnitBounds,if_neg hi,Rat.cast_max,Rat.cast_min,
+        Rat.cast_zero,Rat.cast_one,Rat.cast_sub,Rat.cast_add]
+      refine ⟨max_le (cut_nonnegative ws hw i) (by linarith [hs.1]),
+        le_min (by simpa [hn] using cut_le_sum ws hw i) (by linarith [hs.2]),?_⟩
+      linarith [min_le_right (1:ℝ)
+        ((prefixBall bs i).center+(prefixBall bs i).radius),
+        le_max_right (0:ℝ)
+          ((prefixBall bs i).center-(prefixBall bs i).radius)]
+  exact unitCuts_certified ws _ eps he
+    (fun i _ => (bounds i).1) (fun i _ => (bounds i).2.1)
+    (fun i _ => (bounds i).2.2)
+
+#print axioms prefixBall_sound
+#print axioms prefixBall_radius_le
+#print axioms clippedUnit_certified
 
 #print axioms unitCuts_certified
 #print axioms uniform_prefix_error
