@@ -44,8 +44,9 @@ module DASHI.Physics.YangMills.BalabanP33EffectiveSchurGapStepExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Rational.Base as ℚ using
-  (ℚ; 0ℚ; _+_; _-_; _*_; -_; _≤_; NonNegative)
+  (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; -_; _≤_; NonNegative)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
 open import Relation.Binary.PropositionalEquality using (subst; sym)
@@ -255,3 +256,73 @@ physicalCoarseResidualEnergyBound k d p r e kn dn residual coarse =
       (λ upper → (Pullback.two * k + Pullback.two * d) * e
         + Pullback.two * (k * r) ≤ upper)
       (ℚRing.solve-∀ k d e) tailBound)
+
+
+------------------------------------------------------------------------
+-- Same physical slab power amplification: denominator-cleared scalar
+-- inequality, one count = one physical microscopic time step, NOT RG depth.
+-- Real operator inverse monotonicity and actual Wilson source are separate.
+------------------------------------------------------------------------
+
+slabPowerCount : Nat → ℚ
+slabPowerCount zero = 1ℚ
+slabPowerCount (suc n) = slabPowerCount n + 1ℚ
+
+slabPowerDeficit : Nat → ℚ → ℚ
+slabPowerDeficit zero x = x
+slabPowerDeficit (suc n) x =
+  x + (1ℚ - x) * slabPowerDeficit n x
+
+slabPowerDeficitNN : ∀ n x → 0ℚ ≤ x → x ≤ 1ℚ →
+  0ℚ ≤ slabPowerDeficit n x
+slabPowerDeficitNN zero x xn xu = xn
+slabPowerDeficitNN (suc n) x xn xu =
+  let
+    scaled : (1ℚ - x) * 0ℚ ≤ (1ℚ - x) * slabPowerDeficit n x
+    scaled = scaleNonnegativeLeft (1ℚ - x)
+      (Pullback.differenceNonnegative xu)
+      (slabPowerDeficitNN n x xn xu)
+    term : 0ℚ ≤ (1ℚ - x) * slabPowerDeficit n x
+    term = subst (λ lower → lower ≤ (1ℚ - x) * slabPowerDeficit n x)
+      (ℚRing.solve-∀ x) scaled
+  in subst (λ lower → lower ≤ slabPowerDeficit (suc n) x)
+       (ℚP.+-identityˡ 0ℚ) (ℚP.+-mono-≤ xn term)
+
+slabPowerAmplificationStep : ∀ n x t →
+  0ℚ ≤ x → x ≤ 1ℚ → 0ℚ ≤ t →
+  n * x ≤ (1ℚ + (n - 1ℚ) * x) * t →
+  (n + 1ℚ) * x ≤ (1ℚ + n * x) * (x + (1ℚ - x) * t)
+slabPowerAmplificationStep n x t xn xu tn prior =
+  let
+    xt : 0ℚ ≤ x * t
+    xt = subst (λ lower → lower ≤ x * t)
+      (ℚRing.solve-∀ x) (scaleNonnegativeLeft x xn tn)
+    extended : n * x ≤ (1ℚ + n * x) * t
+    extended = subst (λ lower → lower ≤ (1ℚ + n * x) * t)
+      (ℚRing.solve-∀ n x)
+      (subst (λ upper → n * x + 0ℚ ≤ upper)
+        (ℚRing.solve-∀ n x t) (ℚP.+-mono-≤ prior xt))
+    scaled : (1ℚ - x) * (n * x) ≤ (1ℚ - x) * ((1ℚ + n * x) * t)
+    scaled = scaleNonnegativeLeft (1ℚ - x)
+      (Pullback.differenceNonnegative xu) extended
+    summed :
+      (1ℚ - x) * (n * x) + (1ℚ + n * x) * x
+      ≤ (1ℚ - x) * ((1ℚ + n * x) * t) + (1ℚ + n * x) * x
+    summed = ℚP.+-mono-≤ scaled ℚP.≤-refl
+  in subst (λ lower → lower ≤ (1ℚ + n * x) * (x + (1ℚ - x) * t))
+       (ℚRing.solve-∀ n x)
+       (subst
+         (λ upper → (1ℚ - x) * (n * x) + (1ℚ + n * x) * x ≤ upper)
+         (ℚRing.solve-∀ n x t) summed)
+
+slabPowerAmplification : ∀ n x → 0ℚ ≤ x → x ≤ 1ℚ →
+  slabPowerCount n * x
+  ≤ (1ℚ + (slabPowerCount n - 1ℚ) * x) * slabPowerDeficit n x
+slabPowerAmplification zero x xn xu =
+  subst (λ upper → 1ℚ * x ≤ upper) (ℚRing.solve-∀ x) ℚP.≤-refl
+slabPowerAmplification (suc n) x xn xu =
+  subst (λ upper → slabPowerCount (suc n) * x ≤ upper)
+    (ℚRing.solve-∀ (slabPowerCount n) x (slabPowerDeficit n x))
+    (slabPowerAmplificationStep (slabPowerCount n) x (slabPowerDeficit n x)
+      xn xu (slabPowerDeficitNN n x xn xu)
+      (slabPowerAmplification n x xn xu))
