@@ -61,10 +61,11 @@ function coordinateFlags(api, hnfApi) {
       return groups.every((j,i)=>hnfApi.verifyHNF(w.order.slice(0,j).map(k=>U.map(row=>row[k])),w.rows[i]));
     }catch{return false}
   }
-  function build(G,Z,n,limit=10000) {
+  function build(G,Z,n,limit=10000,suppliedReduction=null) {
     if(!hnfApi.validAction(G,Z,n))return {status:"invalid_action"};
-    const reduction=api.reduce(G,limit);
+    const reduction=suppliedReduction??api.reduce(G,limit);
     if(reduction.status!=="reduced")return {status:reduction.status};
+    if(!api.verify(G,reduction))return {status:"invalid_reduction"};
     const {H,U,V}=reduction,A=mm(mm(V,Z),U);
     const blocks=components(A);
     if(blocks.some(b=>b.length!==n))return {status:"noncoordinate_flag",blocks:blocks.map(b=>b.length)};
