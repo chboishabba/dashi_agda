@@ -330,3 +330,96 @@ blankTailBisimulationBoundary =
 -- receipt payment is therefore only the concrete theorem that the canonical
 -- input and `guardedStandardStart(input,T)` are related by this equivalence.
 ------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------
+-- §48: exact read-only scan/rewind tape geometry on the actual split
+-- tape. Changing finite control is explicit; a scan across implicit
+-- blank may materialize one blank, which is not a different tape.
+------------------------------------------------------------------------
+
+restate :
+  ∀ {State Symbol : Set}
+    {m : Standard.StandardSingleTapeMachine State Symbol} →
+  State → Standard.StandardConfiguration m →
+  Standard.StandardConfiguration m
+restate q (Standard.standard-configuration ls _ a rs) =
+  Standard.standard-configuration ls q a rs
+
+readOnlyRight :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol) →
+  State → Standard.StandardConfiguration m →
+  Standard.StandardConfiguration m
+readOnlyRight m q c = Standard.standardApplyTransition m c
+  (Standard.standard-transition q (Standard.scanned c) Local.moveRight)
+
+readOnlyLeft :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol) →
+  State → Standard.StandardConfiguration m →
+  Standard.StandardConfiguration m
+readOnlyLeft m q c = Standard.standardApplyTransition m c
+  (Standard.standard-transition q (Standard.scanned c) Local.moveLeft)
+
+readRightLeft :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol)
+    (q r : State) (c : Standard.StandardConfiguration m) →
+  ConfigurationBlankTailEq
+    (readOnlyLeft m r (readOnlyRight m q c)) (restate r c)
+readRightLeft m q r (Standard.standard-configuration ls s a []) = record
+  { stateEq = refl ; scannedEq = refl
+  ; leftEq = listBlankTailEqRefl (Standard.blank m) ls
+  ; rightEq = blankSingleton
+  }
+  where
+    blankSingleton : ListBlankTailEq (Standard.blank m)
+      (Standard.blank m ∷ []) []
+    blankSingleton zero = refl
+    blankSingleton (suc i) = refl
+readRightLeft m q r (Standard.standard-configuration ls s a (b ∷ bs)) =
+  configurationBlankTailEqRefl (Standard.standard-configuration ls r a (b ∷ bs))
+
+readLeftRight :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol)
+    (q r : State) (c : Standard.StandardConfiguration m) →
+  ConfigurationBlankTailEq
+    (readOnlyRight m r (readOnlyLeft m q c)) (restate r c)
+readLeftRight m q r (Standard.standard-configuration [] s a rs) = record
+  { stateEq = refl ; scannedEq = refl
+  ; leftEq = blankSingleton
+  ; rightEq = listBlankTailEqRefl (Standard.blank m) rs
+  }
+  where
+    blankSingleton : ListBlankTailEq (Standard.blank m)
+      (Standard.blank m ∷ []) []
+    blankSingleton zero = refl
+    blankSingleton (suc i) = refl
+readLeftRight m q r (Standard.standard-configuration (b ∷ bs) s a rs) =
+  configurationBlankTailEqRefl (Standard.standard-configuration (b ∷ bs) r a rs)
+
+-- Same literal move and tape observation when represented by different
+-- explicit blank tails.
+readOnlyLeftCongruence :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol)
+    (q : State) {c d : Standard.StandardConfiguration m} →
+  ConfigurationBlankTailEq c d →
+  ConfigurationBlankTailEq (readOnlyLeft m q c) (readOnlyLeft m q d)
+readOnlyLeftCongruence m q {c} {d} eq
+  with scannedEq eq
+... | refl = standardApplyTransitionPreservesBlankTailEq m eq
+  (Standard.standard-transition q (Standard.scanned c) Local.moveLeft)
+
+readOnlyRightCongruence :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol)
+    (q : State) {c d : Standard.StandardConfiguration m} →
+  ConfigurationBlankTailEq c d →
+  ConfigurationBlankTailEq (readOnlyRight m q c) (readOnlyRight m q d)
+readOnlyRightCongruence m q {c} {d} eq
+  with scannedEq eq
+... | refl = standardApplyTransitionPreservesBlankTailEq m eq
+  (Standard.standard-transition q (Standard.scanned c) Local.moveRight)
