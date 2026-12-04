@@ -17,7 +17,7 @@ function kernel(Mix){
   function select(L,S){if(!S.length)return L[0];let A=L.concat(seq(2**S.length-L.length).map(()=>L.at(-1)));for(let x of S){let C=[];for(let j=0;j<A.length;j+=2)C.push(mux(x,A[j],A[j+1]));A=C}return A[0]}
   const choices=seq(free?0:s).map(i=>({a:choice(n+offset+i),b:choice(n+offset+i),op:seq(terminal?2:4).map(input)})),out=free?[]:choice(n+offset+s);
   const selectorInputs=inputs.slice();
-  const symbolic=query==='symbolic-merge';
+  const symbolic=query==='symbolic-merge';let badRoot=null;
   if(symbolic)ck(terminal&&T===0&&target&&typeof target.k==='bigint'&&target.k>=0n&&target.k<(1n<<BigInt(n)),'symbolic prefix');
   function circuitAt(V){for(let c of choices){let a=select(V,c.a),b=select(V,c.b);V.push(terminal?select([and(a,b),or(a,b),-a],c.op):select(c.op,[b,a]))}return select(V,out)}
   let address=symbolic?seq(n).map(input):null;
@@ -45,7 +45,7 @@ function kernel(Mix){
    for(let [op,a,b] of old.gates){B.pay();ck(Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=0&&b>=0&&a<V.length&&b<V.length&&(op===8||op===14||(op===3&&a===b)),'old standard gate');V.push(op===8?and(V[a],V[b]):op===14?or(V[a],V[b]):-V[a])}
    ck(Number.isSafeInteger(old.out)&&old.out>=0&&old.out<V.length,'old output');
    let less=zero;for(let i=0;i<n;i++){B.pay();less=target.k>>BigInt(i)&1n?or(-address[i],less):and(-address[i],less)}
-   add([less]);add([V[old.out],words[0]]);add([-V[old.out],-words[0]]);
+   badRoot=and(less,and(or(V[old.out],words[0]),or(-V[old.out],-words[0])));add([badRoot]);
   }else if(query==='samples')for(let i=0;i<target.length;i++)add([target[i][1]?words[i]:-words[i]]);else for(let i=0;i<N;i++)add([target>>BigInt(i)&1n?words[i]:-words[i]]);
   const nv=nodes.length-1;
   function get(x,z){return Number((x>>BigInt(Math.abs(z)-1))&1n)===Number(z>0)}
@@ -55,7 +55,7 @@ function kernel(Mix){
    function put(v,w){ck(Number.isSafeInteger(v)&&v>=0&&v<2**w,"code field");seed|=BigInt(v)<<BigInt(j);j+=w}
    for(let i=0;i<s;i++){let [op,a,b]=p.gates[i]??[terminal?8:0,0,0];ck(a>=0&&a<n+offset+i&&b>=0&&b<n+offset+i);if(terminal)ck(op===8||op===14||(op===3&&a===b),"standard gate");put(a,choices[i].a.length);put(b,choices[i].b.length);put(terminal?[8,14,3].indexOf(op):op,terminal?2:4)}
    put(p.out,out.length);ck(j===inputs.length);return seed}
-  return {F,nv,inputs,selectorInputs,address,extend,decode,encode,work:B.cap-B.left};
+  return {F,nv,inputs,selectorInputs,address,nodes,badRoot,extend,decode,encode,work:B.cap-B.left};
  }
  function recover(C,M,tape,N,T,cap){let z=Mix.unitGeometrySolve(C.nv,C.F,cap,"watched");if(z.status==="EMPTY"){try{let B=new Mix.Work(cap);ck(Mix.verifyUnit(C.nv,C.F,z.receipt,B),"independent empty replay");return {status:"EMPTY",work:z.work,replay:cap-B.left}}catch(e){if(e instanceof Mix.Refusal)return {status:"UNKNOWN",reason:"replay cap",work:z.work};throw e}}if(z.status!=="WITNESS")return {status:z.status,work:z.work??null};let x=BigInt(z.witness);ck(Mix.valid(C.F,x),"original CNF");let p=C.decode(x),n=Math.log2(N),word=0n;for(let j=0;j<N;j++){let V=[0,1,...seq(n).map(i=>j>>i&1)];for(let [op,a,b] of p.gates){ck(a<V.length&&b<V.length&&a>=0&&b>=0&&op>=0&&op<16);V.push(op>>(2*V[a]+V[b])&1)}if(V[p.out])word|=1n<<BigInt(j)}ck(String(word)===p.word,"independent B2 replay");ck(tape.run(M,i=>Number(BigInt(p.word)>>BigInt(i)&1n),N,T).rows.at(-1)[3]===-2,"literal reject");return {status:"WITNESS",...p,work:z.work??null}}
  // Literal terminal replay independent of symbolic transition DAG.
@@ -223,7 +223,34 @@ function kernel(Mix){
   ck(p.gates.length<=s&&standardAt(n,p,k,B)===b,'global incoming bit');
   return {status:'WITNESS',gates:p.gates,out:p.out,peak:C.bad.peak,badClauses:C.bad.F.length};
  }
- return {compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge}
+
+ // Functional gate auxiliaries are determined by selectors and address.
+ // Project the address bits only, then encode reachable retained gates.
+ function compileFactorMerge(n,s,old,k,b,B){
+  const A=compileSamples(n,s,[[k,b]],B),D=compile(null,1,n,s,0,B,true,3,'symbolic-merge',{old,k});
+  ck(A.inputs.length===D.selectorInputs.length&&A.inputs.every((v,i)=>v===D.selectorInputs[i]),'shared selectors');
+  const G=Mix.factorDAG(D.inputs.length,B),map=new Map([[1,1]]);
+  for(let i=0;i<D.inputs.length;i++){B.pay();map.set(D.inputs[i],i+2)}
+  function convert(l){B.pay();let i=Math.abs(l),z=map.get(i);if(z===undefined){let q=D.nodes[i];ck(q,'undefined original gate');z=G.and(convert(q[0]),convert(q[1]));map.set(i,z)}return l>0?z:-z}
+  const root=convert(D.badRoot),q=A.inputs.length,order=seq(n).map(i=>q+i+1);
+  ck(D.address.length===n&&D.address.every((v,i)=>v===D.inputs[q+i]),'actual address choice order');
+  const bad=G.project([root],order),badRoot=G.all(bad.factors);
+  const enc=G.emit([-badRoot],A.inputs,1,A.nv);
+  let F=A.F.concat(enc.F,enc.roots.map(l=>[l]));B.pay(1+A.F.length+enc.F.length+enc.roots.length);
+  function badAt(x){let seed=0n;for(let i=0;i<q;i++){B.pay();if(x>>BigInt(A.inputs[i]-1)&1n)seed|=1n<<BigInt(i)}return G.evaluator(seed)(badRoot)}
+  return {A,D,bad,badAt,F,nv:enc.nv,encodedClauses:enc.F.length,projectedChoices:n}
+ }
+ function solveFactorMerge(n,s,old,k,b,B){
+  let C=compileFactorMerge(n,s,old,k,b,B),stats={peak:C.bad.peak,badClauses:C.encodedClauses,projectedChoices:C.projectedChoices};
+  let z=Mix.unitGeometrySolve(C.nv,C.F,Math.floor(B.left/2),'watched');B.pay(z.work);
+  if(z.status==='EMPTY'){ck(Mix.verifyUnit(C.nv,C.F,z.receipt,B),'factor merge empty replay');return {status:'EMPTY',...stats}}
+  if(z.status!=='WITNESS')return {status:'UNKNOWN',...stats};
+  let x=BigInt(z.witness);B.pay(1+C.nv+C.F.reduce((a,c)=>a+1+c.length,0));ck(Mix.valid(C.F,x)&&!C.badAt(x),'factor selector');
+  let p=C.A.decode(x);ck(p.gates.length<=s&&standardAt(n,p,k,B)===b,'factor original bit');
+  return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
+ }
+
+ return {compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
