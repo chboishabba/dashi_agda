@@ -8,7 +8,7 @@ from fractions import Fraction as Q
 from math import gcd, ceil, floor
 from time import perf_counter
 import tracemalloc
-from check_whole_normalization import Carrier, Refusal, grid, precision_plan
+from check_whole_normalization import Carrier, Refusal, grid, precision_plan, pi_terms
 from check_shor_native_general_cyclotomic import build, scale
 
 class Meter:
@@ -195,7 +195,9 @@ def charged_real_ball(C,m,a,k):
     # pays coefficient projection and reality check.
     order=32+2*k.bit_length()
     if (k,order) not in C.cache:
-        m.pay("pi_series_terms",2*k)
+        n=pi_terms(k)
+        m.pay("pi_series_terms",2*n)
+        m.pay("pi_binary_split_merges",2*max(0,n-1))
         m.pay("cosine_series_terms",C.M*(order//2))
         m.pay("root_enclosure_rows",C.M)
     m.pay("enclosure_coefficients",len(a))
