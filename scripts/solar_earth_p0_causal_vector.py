@@ -98,17 +98,16 @@ def assemble(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S,material_cell=None
         for i,(d,W) in enumerate(zip(row['ds'],row['metric']*row['weight'])):
             a.add(*tube_cell(d,W,speed[i]),nodes[i]+nodes[i+1]+a.free(2))
     result=a.finish(),n
-    if return_ground:
-        if material_cell is not None:raise ValueError('use ground_model with existing material return ABI, or inspect ground separately')
-        return (*result,dict(ground_ids=ground_ids,ground_surface_ids=ground_ids[:n]))
-    if material_cell is None: return result
+    ground_info=dict(ground_ids=ground_ids,ground_surface_ids=ground_ids[:n])
+    if material_cell is None:
+        return (*result,ground_info) if return_ground else result
     if len(material_rows)!=n: raise ValueError("unresolved upper radial cell")
     ii=[];jj=[];vv=[]
     for j,(u,w0,w1,a0,a1) in enumerate(gradients):
         ii.extend((u,w0,w1));jj.extend((j,j,j));vv.extend((1.,a0,a1))
     grad=coo_matrix((vv,(ii,jj)),shape=(result[0][0].shape[0],len(gradients))).tocsr()
     if np.linalg.norm((result[0][2]@grad).data)>1e-10: raise ValueError("non-null radial gradient")
-    return (*result,material_rows,grad)
+    return (*result,material_rows,grad,ground_info) if return_ground else (*result,material_rows,grad)
 
 def run(rows,table,lmax,step,speed_m_s=SPEED_CEILING_M_S):
     speeds,times=flight_profile(rows,speed_m_s)
