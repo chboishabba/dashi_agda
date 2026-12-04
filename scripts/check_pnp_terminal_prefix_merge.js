@@ -52,6 +52,41 @@ function kernel(Mix,K,Miter){
   return merge(n,s,C,k,b,B,stats);
  }
 
+
+ // The actual standard AND/OR/NOT basis, NOT the older B2 XOR budget.
+ // Rebuild only live old gates, then set the single incoming bit.
+ function pointPatch(n,s,C,k,b,B){
+  ck(Number.isSafeInteger(n)&&n>=1&&typeof k==='bigint'&&k>=0n&&k<(1n<<BigInt(n))&&(b===0||b===1),'point patch input');
+  ck(C.gates.length<=s,'old gate cap');
+  let gates=[],map=new Map(),memo=new Map();
+  function emit(op,a,d){
+   B.pay(4);if((op===8||op===14)&&a===d)return a;
+   if(op===3){let q=gates[a-n];if(q&&q[0]===3)return q[1];d=a}
+   else if(a>d)[a,d]=[d,a];
+   let key=[op,a,d].join(','),v=memo.get(key);if(v!==undefined)return v;
+   v=n+gates.length;gates.push([op,a,d]);memo.set(key,v);return v
+  }
+  function copy(i){
+   B.pay();ck(Number.isSafeInteger(i)&&i>=0&&i<n+C.gates.length,'old wire');if(i<n)return i;
+   if(map.has(i))return map.get(i);
+   let [op,a,d]=C.gates[i-n];ck((op===8||op===14||op===3&&a===d)&&a>=0&&d>=0&&a<i&&d<i,'old standard code');
+   let z=emit(op,copy(a),copy(d));map.set(i,z);return z
+  }
+  let old=copy(C.out),live=gates.length,mask=null;
+  for(let i=0;i<n;i++){B.pay(1+n);let x=k>>BigInt(i)&1n?i:emit(3,i,i);mask=mask===null?x:emit(8,mask,x)}
+  let out=b?emit(14,old,mask):emit(8,old,emit(3,mask,mask));
+  ck(gates.length<=live+2*n+1,'standard point patch gate count');
+  if(gates.length>s)return null;
+  let p={gates,out};ck(K.standardAt(n,p,k,B)===b,'patch incoming bit');return p
+ }
+ function mergePatchFactor(n,s,C,k,b,B,stats){
+  if(K.standardAt(n,C,k,B)===b){stats.reused++;return {status:'MATCH',code:C}}
+  stats.patchAttempts=(stats.patchAttempts??0)+1;
+  let p=pointPatch(n,s,C,k,b,B);
+  if(p){stats.patchAccepted=(stats.patchAccepted??0)+1;return {status:'MATCH',code:p}}
+  return mergeHybrid(n,s,C,k,b,B,stats,true)
+ }
+
  function run(n,s,read,cap,mode='cegis'){
   const B=new Mix.Work(cap),stats={reused:0,probes:0,miters:0,discrepancies:0};
   let C={gates:[],out:0},k=0n;
@@ -59,7 +94,7 @@ function kernel(Mix,K,Miter){
   try{
    ck(Number.isSafeInteger(n)&&n>=1&&n<=256&&Number.isSafeInteger(s)&&s>=0,'bounds');
    for(;k<(1n<<BigInt(n));k++){
-    B.pay(1+n);let b=read(k),z=(mode==='global'||mode==='factor'?mergeGlobal:mode==='hybrid'||mode==='factor-hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats,mode==='factor'||mode==='factor-hybrid');
+    B.pay(1+n);let b=read(k),z=(mode==='patch-factor'?mergePatchFactor:mode==='global'||mode==='factor'?mergeGlobal:mode==='hybrid'||mode==='factor-hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats,mode==='factor'||mode==='factor-hybrid');
     if(z.status==='EMPTY')return finish({status:'HIGH'});
     if(z.status!=='MATCH')return finish({status:'UNKNOWN'});
     C=z.code;
@@ -67,7 +102,7 @@ function kernel(Mix,K,Miter){
    return finish({status:'LOW',code:C});
   }catch(e){if(e instanceof Mix.Refusal||e instanceof RangeError)return finish({status:'UNKNOWN'});throw e}
  }
- return {merge,mergeGlobal,mergeHybrid,run}
+ return {merge,mergeGlobal,mergeHybrid,pointPatch,mergePatchFactor,run}
 }
 function campaign(Mix,K,Miter){
  const P=kernel(Mix,K,Miter);let checks=0,low=0,high=0,unknown=0,stats={reused:0,probes:0,miters:0,discrepancies:0},rows=[];
@@ -187,5 +222,36 @@ function factorCampaign(Mix,K,Miter){
  return {sourceChecks,merges,mergeCounts,refusals,rows}
 }
 
-module.exports={kernel,campaign,adversarialCampaign,globalCampaign,factorCampaign,pointPair};
-if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--factor'?factorCampaign(Mix,K,M):process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
+
+function patchCampaign(Mix,K,Miter){
+ const P=kernel(Mix,K,Miter);let patches=0,checks=0,refused=0,rows=[];
+ for(let n=1;n<=4;n++){
+  let codes=[...seq(n).map(out=>({gates:[],out}))];
+  for(let a=0;a<n;a++)for(let b=0;b<n;b++)for(let op of [8,14,3])if(op!==3||a===b)codes.push({gates:[[op,a,b]],out:n});
+  for(let C of codes)for(let k=0;k<1<<n;k++)for(let b=0;b<2;b++){
+   let B=new Mix.Work(1000000),p=P.pointPatch(n,C.gates.length+2*n+1,C,BigInt(k),b,B);ck(p);
+   for(let i=0;i<1<<n;i++){ck(K.standardAt(n,p,BigInt(i))===(i===k?b:K.standardAt(n,C,BigInt(i))));checks++}
+   patches++;if(!P.pointPatch(n,C.gates.length,C,BigInt(k),b,B))refused++;
+  }
+ }
+ // The exact §38 opponent family: zero prefix, last singleton.
+ for(let n=2;n<=10;n++){
+  let C={gates:[[3,0,0],[8,0,n]],out:n+1},k=(1n<<BigInt(n))-1n,s=3*n-1,B=new Mix.Work(1000000),stats={reused:0};
+  let q=P.mergePatchFactor(n,s,C,k,1,B,stats);ck(q.status==='MATCH'&&stats.patchAccepted===1);
+  for(let i=0n;i<=k;i++)ck(K.standardAt(n,q.code,i)===(i===k?1:0));
+  rows.push({n,gateCap:s,gates:q.code.gates.length,work:B.cap-B.left})
+ }
+ // All small original words with the actual complete prefix consumer.
+ let counts={LOW:0,HIGH:0,UNKNOWN:0},accepted=0;
+ for(let n=1;n<=2;n++)for(let s=0;s<=1;s++){
+  let D=new Set(),N=1<<n;function visit(G){for(let out=0;out<n+G.length;out++)D.add(String(K.standardReplay(n,{gates:G,out})));if(G.length===s)return;for(let a=0;a<n+G.length;a++)for(let b=0;b<n+G.length;b++)for(let op of [8,14,3])if(op!==3||a===b)visit([...G,[op,a,b]])}visit([]);
+  for(let x=0n;x<1n<<BigInt(N);x++){
+   let z=P.run(n,s,i=>Number(x>>i&1n),2000000,'patch-factor');counts[z.status]++;accepted+=z.stats.patchAccepted??0;
+   if(z.status==='LOW')ck(D.has(String(x))&&K.standardReplay(n,z.code)===x);else if(z.status==='HIGH')ck(!D.has(String(x)));
+  }
+ }
+ return {patches,checks,refused,rows,counts,accepted}
+}
+
+module.exports={kernel,campaign,adversarialCampaign,globalCampaign,factorCampaign,patchCampaign,pointPair};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--patch'?patchCampaign(Mix,K,M):process.argv[2]==='--factor'?factorCampaign(Mix,K,M):process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
