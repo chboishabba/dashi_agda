@@ -416,6 +416,144 @@ theorem wireTrace_fourier (e : ℕ) (a w : ℂ) (h : WireRoot e w)
       ∑ x : Word e, a^e*w^(wordValue e x*reverseValue e y)*v x := by
   rw [wireTrace_exact,wireRun_fourier e a w h]
 
+-- Explicit finite input and reversed-output address charts.
+-- No cardinality-only existence assumption is needed: every
+-- address is constructed recursively by quotient/remainder.
+theorem wordValue_bound (e : ℕ) (x : Word e) :
+    wordValue e x < 2^e := by
+  induction e with
+  | zero => simp [wordValue]
+  | succ e ih =>
+    have ht := ih (tail x)
+    rw [wordValue,pow_succ]
+    cases h : head x <;> simp [bval,h] <;> omega
+
+theorem reverseValue_bound (e : ℕ) (x : Word e) :
+    reverseValue e x < 2^e := by
+  induction e with
+  | zero => simp [reverseValue]
+  | succ e ih =>
+    have ht := ih (tail x)
+    rw [reverseValue,pow_succ]
+    cases h : head x <;> simp [bval,h] <;> omega
+
+def wordIndex (e : ℕ) (x : Word e) : Fin (2^e) :=
+  ⟨wordValue e x,wordValue_bound e x⟩
+
+def reverseIndex (e : ℕ) (x : Word e) : Fin (2^e) :=
+  ⟨reverseValue e x,reverseValue_bound e x⟩
+
+theorem wordValue_injective (e : ℕ) : Function.Injective (wordValue e) := by
+  induction e with
+  | zero => intro x y _; exact Subsingleton.elim _ _
+  | succ e ih =>
+    intro x y h
+    have hx := wordValue_bound e (tail x)
+    have hy := wordValue_bound e (tail y)
+    have ht : wordValue e (tail x)=wordValue e (tail y) := by
+      rw [wordValue,wordValue] at h
+      cases h1 : head x <;> cases h2 : head y <;>
+        simp [bval,h1,h2] at h <;> omega
+    have hh : head x=head y := by
+      rw [wordValue,wordValue,ht] at h
+      have hp : 0 < (2:ℕ)^e := by positivity
+      cases h1 : head x <;> cases h2 : head y <;>
+        simp [bval,h1,h2] at h ⊢ <;> omega
+    calc
+      x = cons (head x) (tail x) := (cons_head_tail x).symm
+      _ = cons (head y) (tail y) := by rw [hh,ih ht]
+      _ = y := cons_head_tail y
+
+theorem reverseValue_injective (e : ℕ) : Function.Injective (reverseValue e) := by
+  induction e with
+  | zero => intro x y _; exact Subsingleton.elim _ _
+  | succ e ih =>
+    intro x y h
+    have ht : reverseValue e (tail x)=reverseValue e (tail y) := by
+      rw [reverseValue,reverseValue] at h
+      cases h1 : head x <;> cases h2 : head y <;>
+        simp [bval,h1,h2] at h <;> omega
+    have hh : head x=head y := by
+      rw [reverseValue,reverseValue,ht] at h
+      cases h1 : head x <;> cases h2 : head y <;>
+        simp [bval,h1,h2] at h ⊢
+    calc
+      x = cons (head x) (tail x) := (cons_head_tail x).symm
+      _ = cons (head y) (tail y) := by rw [hh,ih ht]
+      _ = y := cons_head_tail y
+
+theorem wordValue_surj (e k : ℕ) (hk : k<2^e) :
+    ∃ x : Word e, wordValue e x=k := by
+  induction e generalizing k with
+  | zero =>
+    have h : k=0 := by norm_num at hk; omega
+    exact ⟨fun _ => false,by simp [wordValue,h]⟩
+  | succ e ih =>
+    rw [pow_succ] at hk
+    by_cases h : k<2^e
+    · obtain ⟨x,hx⟩ := ih k h
+      exact ⟨cons false x,by simp [wordValue,bval,hx]⟩
+    · obtain ⟨x,hx⟩ := ih (k-2^e) (by omega)
+      refine ⟨cons true x,?_⟩
+      simp [wordValue,bval,hx]
+      omega
+
+theorem reverseValue_surj (e k : ℕ) (hk : k<2^e) :
+    ∃ x : Word e, reverseValue e x=k := by
+  induction e generalizing k with
+  | zero =>
+    have h : k=0 := by simpa using hk
+    exact ⟨fun _ => false,by simp [reverseValue,h]⟩
+  | succ e ih =>
+    rw [pow_succ] at hk
+    obtain ⟨x,hx⟩ := ih (k/2) (by omega)
+    by_cases h : k%2=0
+    · refine ⟨cons false x,?_⟩
+      simp [reverseValue,bval,hx]
+      omega
+    · refine ⟨cons true x,?_⟩
+      simp [reverseValue,bval,hx]
+      omega
+
+noncomputable def wordEquiv (e : ℕ) : Word e ≃ Fin (2^e) :=
+  Equiv.ofBijective (wordIndex e)
+    ⟨fun x y h => wordValue_injective e (congrArg Fin.val h),
+      fun k => by
+        obtain ⟨x,hx⟩ := wordValue_surj e k.val k.isLt
+        exact ⟨x,Fin.ext hx⟩⟩
+
+noncomputable def reverseEquiv (e : ℕ) : Word e ≃ Fin (2^e) :=
+  Equiv.ofBijective (reverseIndex e)
+    ⟨fun x y h => reverseValue_injective e (congrArg Fin.val h),
+      fun k => by
+        obtain ⟨x,hx⟩ := reverseValue_surj e k.val k.isLt
+        exact ⟨x,Fin.ext hx⟩⟩
+
+-- All-state finite-index DFT correspondence, with the reversal
+-- paid by the explicit bijection. A separate physical SWAP trace
+-- can realize this chart; no cost of that trace is asserted here.
+def indexedWire (e : ℕ) (a w : ℂ) (v : Fin (2^e) → ℂ)
+    (y : Fin (2^e)) : ℂ :=
+  replay (wireTrace e a w) (fun x => v (wordEquiv e x))
+    ((reverseEquiv e).symm y)
+
+theorem indexedWire_exact (e : ℕ) (a w : ℂ) (h : WireRoot e w)
+    (v : Fin (2^e) → ℂ) (y : Fin (2^e)) :
+    indexedWire e a w v y =
+      ∑ x : Fin (2^e), a^e*w^(x.val*y.val)*v x := by
+  unfold indexedWire
+  rw [wireTrace_fourier e a w h]
+  apply Fintype.sum_equiv (wordEquiv e)
+  intro x
+  have hy := congrArg Fin.val ((reverseEquiv e).apply_symm_apply y)
+  change reverseValue e ((reverseEquiv e).symm y)=y.val at hy
+  rw [hy]
+  rfl
+
+#print axioms wordEquiv
+#print axioms reverseEquiv
+#print axioms indexedWire_exact
+
 #print axioms wireTrace_exact
 #print axioms wireTrace_count
 #print axioms wireTrace_fourier
