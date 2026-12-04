@@ -45,7 +45,7 @@
       "transfer": {
         "majorant": 33.34698363504945,
         "tail": 5.420165060346402e-10,
-        "round_and_interval": 0.0008415047207472379,
+        "round_and_interval": 0.0008415047207472392,
         "frame_norm": 29.329450811088407
       },
       "frame_inverse": {
