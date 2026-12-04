@@ -208,3 +208,94 @@ module _ (i : G.Interval) where
   -- channel theorem: show equality of selected tagged tree to the
   -- factored list on all ancillary blocks, then trace-norm contraction
   -- of the resulting CP remainder. No continuum claim here.
+
+
+  -- Cross-ancillary version of actual hold-factor extraction.
+  -- Every selected path acts on both amplitudes with the SAME weight.
+  factor : Route → ℚ
+  factor (pump b) = K.stay (G.rates i) (G.jumpTime i) shelf
+  factor (isc b) = H.square (K.stay (G.rates i) (G.jumpTime i) shelf)
+  factor (return b) = 1ℚ
+
+  spikeScale : (q : ℚ) (z : Q.Cℚ) (j : Level) →
+    F.spike shelf (C.scale q z) j ≡ C.scale q (F.spike shelf z j)
+  spikeScale q (Q.complex a b) j = cong₂ Q.complex
+    (solve (K.same shelf j ∷ q ∷ a ∷ []))
+    (solve (K.same shelf j ∷ q ∷ b ∷ []))
+
+  combineScale : (q t : ℚ) (z : Q.Cℚ) →
+    C.scale q (C.scale t z) ≡ C.scale (q * t) z
+  combineScale q t (Q.complex a b) = cong₂ Q.complex
+    (solve (q ∷ t ∷ a ∷ [])) (solve (q ∷ t ∷ b ∷ []))
+
+  actualVectorFactor : (r : Route) (x : G.Vector) (j : Level) →
+    R.pathVector i (path r) x j ≡ C.scale (factor r) (vector r x j)
+  actualVectorFactor (pump b) x j =
+    trans (F.groundVector i b x j) (spikeScale (factor (pump b)) (amplitude (pump b) x) j)
+  actualVectorFactor (isc b) x j =
+    trans (F.excitedVector i b x j)
+      (trans (cong (λ z → F.spike shelf z j)
+        (combineScale (K.stay (G.rates i) (G.jumpTime i) shelf)
+          (K.stay (G.rates i) (G.jumpTime i) shelf) (amplitude (isc b) x)))
+        (spikeScale (factor (isc b)) (amplitude (isc b) x) j))
+  actualVectorFactor (return b) x j =
+    trans (F.returnVector i b x j) (sym (F.scaleOne (vector (return b) x j)))
+
+  weightFactor : (r : Route) →
+    R.pathWeight i (path r) * H.square (factor r) ≡ coefficient r
+  weightFactor (pump b) = solve
+    (K.weight (G.rates i) (G.jumpTime i) (F.ground b) (F.level (F.excited b)) ∷
+     K.weight (G.rates i) (G.jumpTime i) (F.level (F.excited b)) shelf ∷
+     K.stay (G.rates i) (G.jumpTime i) shelf ∷ [])
+  weightFactor (isc b) = solve
+    (K.weight (G.rates i) (G.jumpTime i) (F.level (F.excited b)) shelf ∷
+     K.stay (G.rates i) (G.jumpTime i) shelf ∷ [])
+  weightFactor (return b) = solve
+    (K.weight (G.rates i) (G.jumpTime i) shelf gz ∷
+     K.weight (G.rates i) (G.jumpTime i) (F.ground b) (F.level (F.excited b)) ∷
+     K.weight (G.rates i) (G.jumpTime i) (F.level (F.excited b)) shelf ∷ [])
+
+  crossWeight : (w q : ℚ) (a b : Q.Cℚ) →
+    C.scale w (C.mul (C.scale q a) (C.conjugate (C.scale q b))) ≡
+    C.scale (w * H.square q) (C.mul a (C.conjugate b))
+  crossWeight w q (Q.complex a b) (Q.complex c d) =
+    cong₂ Q.complex (solve (w ∷ q ∷ a ∷ b ∷ c ∷ d ∷ []))
+      (solve (w ∷ q ∷ a ∷ b ∷ c ∷ d ∷ []))
+
+  actualPathBlock : (r : Route) (x y : G.Vector) (j k : Level) →
+    C.scale (R.pathWeight i (path r))
+      (G.cross (R.pathVector i (path r) x) (R.pathVector i (path r) y) j k) ≡
+    C.scale (coefficient r) (G.cross (vector r x) (vector r y) j k)
+  actualPathBlock r x y j k =
+    trans (cong (C.scale (R.pathWeight i (path r)))
+      (cong₂ C.mul (actualVectorFactor r x j)
+        (cong C.conjugate (actualVectorFactor r y k))))
+      (trans (crossWeight (R.pathWeight i (path r)) (factor r) (vector r x j) (vector r y k))
+        (cong (λ q → C.scale q (G.cross (vector r x) (vector r y) j k)) (weightFactor r)))
+
+  actualListBlock : List Route → G.Vector → G.Vector → Level → Level → Q.Cℚ
+  actualListBlock [] x y j k = T.zeroC
+  actualListBlock (r ∷ rs) x y j k = C.add
+    (C.scale (R.pathWeight i (path r))
+      (G.cross (R.pathVector i (path r) x) (R.pathVector i (path r) y) j k))
+    (actualListBlock rs x y j k)
+
+  listBlockExact : ∀ {A} (b : R.PositiveRoutes i) (rs : List Route)
+    (x : A → G.Vector) (a c : A) (j k : Level) →
+    actualListBlock rs (x a) (x c) j k ≡
+    G.block (sum coefficient (coefficientNN b) rs x) a c j k
+  listBlockExact b [] x a c j k = sym (T.zeroScale _)
+  listBlockExact b (r ∷ rs) x a c j k =
+    cong₂ C.add (actualPathBlock r (x a) (x c) j k) (listBlockExact b rs x a c j k)
+
+  actualFactoredBlock : ∀ {A} (b : R.PositiveRoutes i)
+    (x : A → G.Vector) (a c : A) (j k : Level) →
+    actualListBlock routes (x a) (x c) j k ≡ G.block (factoredGram b x) a c j k
+  actualFactoredBlock b = listBlockExact b routes
+
+  actualListPositiveSplit : ∀ {A} (b : R.PositiveRoutes i)
+    (x : A → G.Vector) (a c : A) (j k : Level) →
+    C.add (G.block (uniformGram b x) a c j k)
+      (G.block (excessGram b x) a c j k) ≡ actualListBlock routes (x a) (x c) j k
+  actualListPositiveSplit b x a c j k =
+    trans (positiveSplit b x a c j k) (sym (actualFactoredBlock b x a c j k))
