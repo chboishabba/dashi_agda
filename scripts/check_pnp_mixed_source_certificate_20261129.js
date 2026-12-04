@@ -682,8 +682,22 @@ function projectionCampaign(){
   let m=n/3-1,s=3*m+1,pins=[[s,s+1],[s,s+2],[s+1,s+2]];
   let F=source(n,input,B),keys=new Set(F.map(key));
   if(!pins.every(p=>keys.has(key(norm(p)))))return null;
-  let G=new Map();
+  // A clause containing a positive pin is already entailed. For the
+  // remaining guarded clauses, recognize COMPLETE negative-pair copies
+  // of a common payload tail. Each live selector has an active pair;
+  // the full copy family is therefore equivalent to its unguarded tail.
+  let tails=new Map(),fast=true;
   for(let c of F){
+   B.pay(1+c.length);let S=new Set(c);
+   if(pins.some(p=>p.every(l=>S.has(l)))||c.some(l=>S.has(-l)))continue;
+   let guards=c.filter(l=>Math.abs(l)>=s),tail=c.filter(l=>Math.abs(l)<s);
+   let id=pins.findIndex(p=>guards.length===2&&p.every(l=>guards.includes(-l)));
+   if(id<0){fast=false;break}
+   let k=key(tail),q=tails.get(k)??{tail,mask:0};q.mask|=1<<id;tails.set(k,q)
+  }
+  fast=fast&&[...tails.values()].every(q=>q.mask===7);
+  let G=new Map();
+  for(let c of fast?[...tails.values()].map(q=>q.tail):F){
    B.pay(1+c.length);
    let ids=[...new Set(c.filter(l=>Math.abs(l)<s).map(l=>Math.floor((Math.abs(l)-1)/3)))].sort((a,b)=>a-b);
    if(ids.length>3)return null;
@@ -696,7 +710,7 @@ function projectionCampaign(){
    for(let p=0;p<1<<(3*ids.length);p++){
     let x=0n,y=0;
     for(let j=0;j<ids.length;j++){let t=p>>(3*j)&7;x|=BigInt(t)<<BigInt(3*ids[j]);if(t===3||t===5||t===6||t===7)y|=1<<j}
-    for(let z of [3,5,6,7]){
+    for(let z of fast?[7]:[3,5,6,7]){
      B.pay(1+n+ids.length);let v=x|(BigInt(z)<<BigInt(3*m)),ok=true;
      for(let c of C){B.pay(1+c.length);if(!valid([c],v)){ok=false;break}}
      if(values.has(y)&&values.get(y)!==ok)return null;
@@ -705,7 +719,7 @@ function projectionCampaign(){
    }
    for(let [y,ok] of values)if(!ok){B.pay(1+ids.length);residual.push(ids.map((i,j)=>y>>j&1?-i-1:i+1))}
   }
-  return {n:m,F:residual,checks,groups:G.size}
+  return {n:m,F:residual,checks,groups:G.size,fast}
  }
  function majorityGuardReopen(n,input,z,y,B){
   let x=7n<<BigInt(3*z.n);
@@ -720,7 +734,7 @@ function projectionCampaign(){
   if(!z){let q=jointSolve(n,input,B.left);B.pay(q.work);return {...q,work:cap-B.left,chart:false}}
   try{
    let q=jointSolve(z.n,z.F,Math.floor(B.left/2));B.pay(q.work);
-   let stats={chart:true,original:n,reduced:z.n,groups:z.groups,checks:z.checks,reducedClauses:z.F.length};
+   let stats={chart:true,original:n,reduced:z.n,groups:z.groups,checks:z.checks,reducedClauses:z.F.length,fast:z.fast};
    if(q.status==='WITNESS'){let x=majorityGuardReopen(n,input,z,BigInt(q.witness),B);return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
    if(q.status==='EMPTY'&&verifyUnit(z.n,z.F,q.receipt,B))return {status:'EMPTY',receipt:{kind:'majority-joint-empty',inner:q.receipt},work:cap-B.left,stats};
    return {status:'UNKNOWN',work:cap-B.left,stats}
