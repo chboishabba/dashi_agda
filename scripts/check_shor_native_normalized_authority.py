@@ -163,14 +163,60 @@ def folded_receipt(C):
     assert raw==add(scale(alpha,2*n),mul(C.p,q))
 
 
+def scalar_magnitude_checks(C):
+    n=C.n;L=2*n;M=4*n
+    H=C.fold(C.root(a*a) for a in range(L))
+    raw=[]
+    for a in range(L):raw=add(raw,ONE+[Q(0)]*((a*a)%M))
+    assert C.reduce(raw)==H
+    shifted=0
+    for b in range(L):
+        f=lambda a:C.times(C.star(C.root(b*b)),C.root(a*a))
+        assert C.fold(f(a+b) for a in range(L))==C.fold(f(a) for a in range(L))
+        for a in range(L):
+            assert C.root((a+L)**2)==C.root(a*a)
+            assert f(a+b)==C.times(C.root(a*a),C.root(2*a*b))
+            shifted+=1
+    corr=[]
+    for a in range(L):
+        s=C.fold(C.root(2*a*b) for b in range(L))
+        assert s==([Q(L)] if a==0 else [])
+        corr.append(C.times(C.root(a*a),s))
+    assert C.fold(corr)==C.times(C.star(H),H)==[Q(L)]
+    i=C.root(n);factor=add(ONE,scale(i,-1))
+    assert C.times(i,i)==[Q(-1)]
+    assert C.times(C.star(factor),factor)==[Q(2)]
+    alpha=C.times(scale(factor,Q(1,L)),H)
+    assert alpha==C.alpha
+    assert C.times(C.star(alpha),alpha)==[Q(1,n)]
+    # Magnitude alone cannot determine reality: quarter-turn alpha.
+    rotated=C.times(i,alpha)
+    assert C.times(C.star(rotated),rotated)==[Q(1,n)]
+    assert C.star(rotated)!=rotated
+    assert C.times(rotated,rotated)==[Q(-1,n)]
+    return shifted,L
+
+
+def degree_recurrence_checks(table):
+    from math import gcd
+    for m,p in table.items():
+        d=len(p)-1
+        prior=sum(len(q)-1 for k,q in table.items() if k<m and m%k==0)
+        assert prior+d==m
+        assert d==sum(gcd(k,m)==1 for k in range(1,m+1))>0
+    return len(table)
+
+
 def main():
     table,_=construct(32);checks=phase_checks(table)
     roots,prior=uniform_reciprocal_checks(table);orientations=0
+    degrees=degree_recurrence_checks(table);shifted=strides=0
     matrices=adjoints=stars=entries=accepted=refused=0
     for n in range(1,9):
         C=Carrier(n,table);C.positive((8,32,128,512))
         m,a=matrix_checks(C);matrices+=m;adjoints+=a;stars+=conjugation_checks(C)
         orientations+=uniform_orientation_checks(C);folded_receipt(C)
+        sh,st=scalar_magnitude_checks(C);shifted+=sh;strides+=st
         for slots in ([1]*n,[1+(x%3) for x in range(n)]):
             e,y,z=original_table_controls(C,3,slots);entries+=e;accepted+=y;refused+=z
         # Inversion and adjoint do not identify the positive branch.
@@ -182,6 +228,7 @@ def main():
         else:raise AssertionError('negative normalization accepted')
         print('dimension',n,'PASS, negative branch refused',flush=True)
     assert accepted+refused==1024
+    print("SCALAR CONTROLS",degrees,"degree recurrences;",shifted,"shifted terms;",strides,"cyclic sums;",8,"magnitude and nonreal-phase controls",flush=True)
     print('UNIFORM ROUTE CONTROLS',roots,'reciprocal binomial units;',prior,'predecessor factor units;',len(table),'modulus cancellations;',orientations,'phase pair triples;',8,'folded conservation receipts',flush=True)
     print('PASS',checks,'difference inverse/order/sum triples;',matrices,'matrix products;',adjoints,'adjoint entries;',stars,'basis conjugation comparisons;',entries,'literal amplitude entries;',accepted,'admitted;',refused,'refused',flush=True)
 if __name__=='__main__':main()
