@@ -126,5 +126,26 @@ def main():
     try:mix([t],[0],R,Budget(10**8),max_pieces=1)
     except Refusal:pass
     else:raise AssertionError('live cap')
+    # Feed actual mixed terms into the existing dual/product observer.
+    from check_cut81_chart_portfolio import expand
+    from check_cut79_binary_fibre import BinaryFibre
+    from check_cut73_root_ticket import walk
+    ts,_=mix([t],[0],R,Budget(10**8));f=expand(ts,'dual')
+    groups=tuple((i,i+m) for i in range(m));T=BinaryFibre(groups,[k for k,c in f],[c for k,c in f])
+    r=(1,0,-1)
+    def exact(p):
+        masks=[tuple(p[j] if j<len(p) else None for j in g) for g in groups]
+        def local(mask):
+            return [(x,y) for x,y in product(range(3),repeat=2) if all(a is None or a==b for a,b in zip(mask,(x,y)))]
+        # Direct two-logical-bit inverse after the rotation on equality support.
+        v=sum(sum(R[a][b]*r[(x,y)[1-a]]*r[(z,w)[1-b]] for a,b in product((0,1),repeat=2))**2 for (x,y),(z,w) in product(local(masks[0]),local(masks[1])))
+        for j in range(2,m):
+            v*=sum((r[y]+(-1 if j==2 else 1)*r[x])**2 for x,y in local(masks[j]))
+        return Q(v)*Q(2,3)**2/6**(2*m)
+    N=T.read(());assert Q(N,T.scale)==exact(())
+    def read(p):
+        z=T.read(p);assert Q(z,T.scale)==exact(p);return z
+    p,lo,w,_=walk(2*m,N,N//2,read,T.advance);assert Q(w,T.scale)==exact(p) and T.reads==125
+    print('depth62 mixed observation:',len(ts),'affine terms,',len(f),'dual products,',T.reads,'matched reads',flush=True)
     print('PASS',matrices,'rational local matrices,',checks,'exact amplitudes; lift/leakage, phase revival, 20 inverse closes; peak terms',peak,flush=True)
 if __name__=='__main__':main()
