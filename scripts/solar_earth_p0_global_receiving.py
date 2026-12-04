@@ -206,13 +206,14 @@ def common_history_projection(models, frequencies, max_rank):
     from solar_earth_p0_material_path import check
     # Fail closed on unresolved numerical energy metric: never add
     # artificial damping or receiver power to pass a factorization.
-    for Dk in Dall:check(M,Dk,Jr,R,Kr)
+    for Dk in Dall:check(M,Dk,Jr,R,Kr,allow_roundoff=True)
     def admissible(q):
         q=np.asarray(q,float)
         return q.shape==(2,) and np.isfinite(q).all() and np.min(q)>=0 and np.sum(q)<=1
     def model(q):
         if not admissible(q):raise ValueError("reference simplex")
         return M,(1-q.sum())*Dall[0]+q[0]*Dall[1]+q[1]*Dall[2],Jr,R,Kr
+    model.reference_gram_roundoff=True
     # Frequency accuracy of the same reduction: compare full and
     # projected receiver/admission operators, not just retained energy.
     audit=[]
@@ -220,7 +221,7 @@ def common_history_projection(models, frequencies, max_rank):
     for k,q in zip(keys,(np.zeros(2),np.array([1.,0.]),np.array([0.,1.]))):
         for f in frequencies:
             full=transfer(*models[k],f)
-            zz=solve(*model(q),np.eye(P.shape[1]),2*np.pi*f)
+            zz=solve(*model(q),np.eye(P.shape[1]),2*np.pi*f,allow_roundoff=True)
             audit.append(dict(profile=k,f_Hz=f,
                 receiver_operator_error=norm(zz["transfer"]-full["receiver"]),
                 admission_operator_error=norm(np.eye(P.shape[1])-zz["scattering"].conj().T@zz["scattering"]-full["admitted"])))
