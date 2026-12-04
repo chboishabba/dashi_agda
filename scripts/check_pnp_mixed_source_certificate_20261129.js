@@ -275,7 +275,7 @@ function replayIngress(n,input,z,B){
   }
   let x=0n,rows=[],groups=new Map();
   for(let i=0;i<n;i++){
-   B.pay(1+n);let p=comp[2*i+1],q=comp[2*i];if(p===q)return {bad:true};
+   B.pay(1+n);let p=comp[2*i+1],q=comp[2*i];if(p===q)return {bad:true,conflict:i+1};
    if(p>q)x|=bit(i+1);
    let key=[Math.min(p,q),Math.max(p,q)].join(','),old=groups.get(key),phase=Number(p>q);
    if(old){rows.push([bit(old.i)|bit(i+1),old.phase^phase])}else groups.set(key,{i:i+1,phase})
@@ -1300,7 +1300,7 @@ function projectionCampaign(){
  // Conditional binary exit: pin a source-acquired deletion set, then
  // solve the *whole* remaining binary relation, including cyclic pieces.
  // A contradictory conditional slice is not an original refutation.
- function binaryCompletion(n,F,x,order,B){
+ function binaryCompletion(n,F,x,order,B,learn=false){
   let pin=new Uint8Array(n+1),rank=new Int32Array(n+1);for(let i=0;i<order.length;i++){B.pay();rank[order[i]]=i}
   let pinned=0;
   for(let c of F){
@@ -1313,19 +1313,69 @@ function projectionCampaign(){
     if(Boolean(x&bit(Math.abs(l)))===(l>0))break;u.splice(j,1)
    }
   }
-  let G=[];
-  for(let c of F){B.pay(1+c.length);if(c.some(l=>pin[Math.abs(l)]&&Boolean(x&bit(Math.abs(l)))===(l>0)))continue;let t=c.filter(l=>!pin[Math.abs(l)]);ck(t.length<=2,'conditional binary');G.push(t)}
+  let G=[],orig=[];
+  for(let j=0;j<F.length;j++){let c=F[j];B.pay(1+c.length);if(c.some(l=>pin[Math.abs(l)]&&Boolean(x&bit(Math.abs(l)))===(l>0)))continue;let t=c.filter(l=>!pin[Math.abs(l)]);ck(t.length<=2,'conditional binary');G.push(t);orig.push(j)}
   // Compact original active variables: SCC need not allocate a row for
   // variables that disappeared from the conditioned relation.
   let ids=[],idx=new Map();for(let c of G)for(let l of c){B.pay();let v=Math.abs(l);if(!idx.has(v)){ids.push(v);idx.set(v,ids.length)}}
   let H=G.map(c=>c.map(l=>Math.sign(l)*idx.get(Math.abs(l))));B.pay(1+G.reduce((s,c)=>s+c.length,0));
   let I=implicationChart(ids.length,H,B);
-  if(I.bad)return {y:null,pin,pinned};
+  if(I.bad){let receipt=learn?binaryConflict(F,G,orig,I.conflict?ids[I.conflict-1]:0,B):null;return {y:null,pin,pinned,receipt}}
   ck(I.binary);let y=x;
   for(let j=0;j<ids.length;j++){B.pay(1+n);let v=ids[j];if(I.x&bit(j+1))y|=bit(v);else y&=~bit(v)}
   B.pay(1+n+F.reduce((s,c)=>s+1+c.length,0));ck(valid(F,y),'binary original reopening');
   return {y,pin,pinned}
  }
+
+ // §49: turn a failed conditional binary exit into a reusable,
+ // independently checked consequence of the original relation.
+ // Prior art: learning-sensitive backdoors (Dilkina/Gomes/Sabharwal)
+ // and CDCL/SLS cooperation. No claim of universal short learning.
+ function binaryConflict(F,G,orig,v,B){
+  if(!v){let j=G.findIndex(c=>{B.pay();return !c.length});ck(j>=0);return {empty:orig[j],clause:[...F[orig[j]]]}}
+  let A=new Map();
+  for(let i=0;i<G.length;i++){let c=G[i];B.pay(1+c.length);ck(c.length>=1&&c.length<=2);let p=c[0],q=c.at(-1);
+   for(let [u,w] of [[-p,q],[-q,p]]){B.pay();if(!A.has(u))A.set(u,[]);A.get(u).push({u,w,j:orig[i]})}}
+  function path(s,t){
+   let Q=[s],prev=new Map([[s,null]]);
+   for(let k=0;k<Q.length&&!prev.has(t);k++)for(let e of A.get(Q[k])??[]){B.pay();if(!prev.has(e.w)){prev.set(e.w,e);Q.push(e.w)}}
+   ck(prev.has(t),'actual contradictory SCC path');let E=[];for(let z=t;z!==s;){B.pay();let e=prev.get(z);E.push(e);z=e.u}return E.reverse()
+  }
+  let paths=[path(v,-v),path(-v,v)],L=new Set();
+  for(let P of paths)for(let e of P)for(let l of F[e.j]){B.pay();if(l!==-e.u&&l!==e.w)L.add(l)}
+  B.pay(1+L.size*L.size);return {v,paths,clause:norm([...L])}
+ }
+ function verifyBinaryConflict(n,F,P,B){
+  if(!P||!Array.isArray(P.clause))return false;
+  let C=P.clause,S=new Set(C),used=new Set();
+  B.pay(1+C.length);if(S.size!==C.length||C.some(l=>!Number.isSafeInteger(l)||!l||Math.abs(l)>n||S.has(-l)))return false;
+  function clause(j){return Number.isSafeInteger(j)&&j>=0&&j<F.length?F[j]:null}
+  if('empty' in P){let c=clause(P.empty);if(!c)return false;B.pay(1+c.length);return c.every(l=>S.has(l))}
+  if(!Number.isSafeInteger(P.v)||P.v<1||P.v>n||!Array.isArray(P.paths)||P.paths.length!==2)return false;
+  for(let k=0;k<2;k++){
+   let s=k?-P.v:P.v,t=-s,E=P.paths[k];if(!Array.isArray(E)||!E.length||E.length>2*n)return false;
+   for(let e of E){B.pay();if(!e||e.u!==s||!Number.isSafeInteger(e.w)||!e.w||Math.abs(e.w)>n)return false;let c=clause(e.j);if(!c)return false;
+    B.pay(1+c.length);if(!c.includes(-e.u)||!c.includes(e.w))return false;
+    for(let l of c)if(l!==-e.u&&l!==e.w){if(!S.has(l))return false;used.add(l)}s=e.w
+   }if(s!==t)return false
+  }
+  return used.size===S.size
+ }
+ function switchingCampaign(){
+  let seed=4917,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,conflicts=0,nontrivial=0,models=0,invalid=0;
+  for(let n=1;n<=6;n++)for(let t=0;t<40;t++){
+   let F=seq(rnd(4*n+1)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B=new Work(100000000),C=forestIngress(n,F,B),order=seq(n).map(i=>i+1);
+   for(let x=0n;x<1n<<BigInt(n);x++){
+    let q=binaryCompletion(n,C.F,x,order,B,true);cases++;
+    if(q.y!==null){ck(valid(F,q.y));continue}
+    let P=q.receipt;ck(verifyBinaryConflict(n,C.F,P,B)&&!valid([P.clause],x),'failed slice consequence');conflicts++;nontrivial+=Number(P.clause.length>0);
+    for(let y=0n;y<1n<<BigInt(n);y++)if(valid(F,y)){ck(valid([P.clause],y),'original model preserved');models++}
+    if(P.paths){let R={...P,paths:[P.paths[0].slice(1),P.paths[1]]};ck(!verifyBinaryConflict(n,C.F,R,B),'truncated path refused');invalid++}
+   }
+  }
+  return {cases,conflicts,nontrivial,models,invalid}
+ }
+
  function binaryDemandWalk(n,input,cap){
   // Preserve the successful prior deterministic demand arm unchanged
   // at a separately declared allocation; this arm is an alternate mode.
@@ -1854,7 +1904,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1883,7 +1933,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--binary-completion")console.log(JSON.stringify(module.exports.binaryCompletionCampaign()));
+  if(process.argv[2]==="--switching-campaign")console.log(JSON.stringify(module.exports.switchingCampaign()));
+  else if(process.argv[2]==="--binary-completion")console.log(JSON.stringify(module.exports.binaryCompletionCampaign()));
   else if(process.argv[2]==="--forest-campaign")console.log(JSON.stringify(module.exports.forestCampaign()));
   else if(process.argv[2]==="--demand-split")console.log(JSON.stringify(module.exports.demandSplitCampaign()));
   else if(process.argv[2]==="--demand-campaign")console.log(JSON.stringify(module.exports.demandCampaign()));
