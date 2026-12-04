@@ -358,6 +358,81 @@ theorem jointClassical_exact (gs : List (Gate (Q*W))) (T : Table Q W) :
   unfold jointClassical jointRun
   simp [trace_exact, trace_adds, trace_muls]
 
+-- Original Fourier source, split into literal even/odd input indices.
+-- Cooley--Tukey factorization, not an assertion that a whole transform
+-- is one hardware primitive. These identities hold for every column.
+theorem sum_even_odd (m : ℕ) (f : ℕ → ℂ) :
+    (∑ i in Finset.range (2*m), f i) =
+      (∑ i in Finset.range m, f (2*i)) +
+      (∑ i in Finset.range m, f (2*i+1)) := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [show 2*(m+1) = (2*m+1)+1 by omega,
+      Finset.sum_range_succ, Finset.sum_range_succ, ih]
+    rw [Finset.sum_range_succ, Finset.sum_range_succ]
+    ring
+
+def fourierRow (m : ℕ) (w a : ℂ) (v : ℕ → ℂ) (k : ℕ) : ℂ :=
+  a * ∑ i in Finset.range m, w^(k*i)*v i
+
+-- A normalized butterfly of the two actual lower-order rows.
+theorem fourier_butterfly_low (m k : ℕ) (w a b : ℂ) (v : ℕ → ℂ) :
+    fourierRow (2*m) w (a*b) v k =
+      a * (fourierRow m (w^2) b (fun i => v (2*i)) k +
+        w^k * fourierRow m (w^2) b (fun i => v (2*i+1)) k) := by
+  unfold fourierRow
+  rw [sum_even_odd]
+  have he : (∑ i in Finset.range m, w^(k*(2*i))*v (2*i)) =
+      ∑ i in Finset.range m, (w^2)^(k*i)*v (2*i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [← pow_mul]
+    congr 2
+    ring
+  have ho : (∑ i in Finset.range m, w^(k*(2*i+1))*v (2*i+1)) =
+      w^k * ∑ i in Finset.range m, (w^2)^(k*i)*v (2*i+1) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [← mul_assoc, ← pow_mul, ← pow_add]
+    congr 2
+    ring
+  rw [he, ho]
+  ring
+
+theorem fourier_butterfly_high (m k : ℕ) (w a b : ℂ) (v : ℕ → ℂ)
+    (half : w^m = -1) :
+    fourierRow (2*m) w (a*b) v (k+m) =
+      a * (fourierRow m (w^2) b (fun i => v (2*i)) k -
+        w^k * fourierRow m (w^2) b (fun i => v (2*i+1)) k) := by
+  unfold fourierRow
+  rw [sum_even_odd]
+  have whole : w^(m+m) = 1 := by rw [pow_add, half]; norm_num
+  have he : (∑ i in Finset.range m, w^((k+m)*(2*i))*v (2*i)) =
+      ∑ i in Finset.range m, (w^2)^(k*i)*v (2*i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [show (k+m)*(2*i) = k*(2*i)+(m+m)*i by ring,
+      pow_add, pow_mul w (m+m) i, whole, one_pow, mul_one, ← pow_mul]
+    congr 2
+    ring
+  have ho : (∑ i in Finset.range m, w^((k+m)*(2*i+1))*v (2*i+1)) =
+      -(w^k * ∑ i in Finset.range m, (w^2)^(k*i)*v (2*i+1)) := by
+    rw [Finset.mul_sum, ← Finset.sum_neg_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [show (k+m)*(2*i+1) = k*(2*i+1)+(m+m)*i+m by ring,
+      pow_add, pow_add, pow_mul w (m+m) i, whole, one_pow, mul_one, half,
+      show k*(2*i+1) = k+2*(k*i) by ring, pow_add, pow_mul w 2 (k*i)]
+    ring
+  rw [he, ho]
+  ring
+
+#print axioms sum_even_odd
+#print axioms fourier_butterfly_low
+#print axioms fourier_butterfly_high
+
 #print axioms cannot_create_target_column
 #print axioms jointReverse
 #print axioms jointClassical_exact
