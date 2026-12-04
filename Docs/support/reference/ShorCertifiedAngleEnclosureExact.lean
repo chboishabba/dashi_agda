@@ -318,6 +318,97 @@ theorem positive_list_normalization (N M : ℕ+) (as : List ℚ)
   · simpa using he.symm
   · exact hp.trans_le (endpoints hball).1
 
+-- Reuse the actual reduced-list conservation receipt rather than
+-- requiring a separately asserted modByMonic result or analytic sign.
+theorem positive_square_receipt (N M : ℕ+) (as q : List ℚ)
+    (hsq : encode as * encode as =
+      encode [1/(N : ℚ)] + encode (modulusList M)*encode q)
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r as).re : ℝ)) :
+    complexEval (root M) as = alpha N := by
+  have he := conserved_root_eval M _ _ _ hsq
+  rw [eval₂_mul, complexEval_encode, constant_root_eval] at he
+  have hball := (enclose_sound hr as).1
+  rw [same_list_eval] at hball
+  apply positive_square_normalization N
+  · simpa [pow_two] using he.symm
+  · exact hp.trans_le (endpoints hball).1
+
+section WholeReceipt
+open DASHI.ShorBornCumulativeWeldExact
+open DASHI.ShorGridLawCouplingExact
+open DASHI.ShorCertifiedIntervalObservationExact
+open DASHI.ShorFiniteTicketMeasurementExact
+open scoped ENNReal BigOperators
+variable {Target : Type*} [Fintype Target]
+
+-- Original two Fourier stages and the SAME row-local target chart.
+-- Both reduced outputs and their polynomial quotients are retained.
+-- The receipt boundary is explicit: no cross-kernel equality cast.
+theorem whole_original_receipts (M N : ℕ+)
+    (order : (M : ℕ) = 4*(N : ℕ))
+    (a aq : List ℚ)
+    (hsq : encode a * encode a =
+      encode [1/(N : ℚ)] + encode (modulusList M)*encode aq)
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r a).re : ℝ))
+    (p : ZMod N → Target ≃ Target)
+    (input prep pq out oq : Matrix (ZMod N) Target (List ℚ))
+    (prepReceipt : ∀ i j, forwardRaw a input i j =
+      encode (prep i j) + encode (modulusList M)*encode (pq i j))
+    (outReceipt : ∀ i j, forwardRaw a (fun k l => prep k (p k l)) i j =
+      encode (out i j) + encode (modulusList M)*encode (oq i j)) :
+    representedTable M N out =
+      transform N (permuteTarget p (transform N (representedTable M N input))) := by
+  have ha := positive_square_receipt N M a aq hsq r hr hp
+  have hprep := forward_table_correspondence M N order a ha input prep pq prepReceipt
+  have hout := forward_table_correspondence M N order a ha
+    (fun k l => prep k (p k l)) out oq outReceipt
+  rw [hout]
+  have hperm : representedTable M N (fun k l => prep k (p k l)) =
+      permuteTarget p (representedTable M N prep) := rfl
+  rw [hperm,hprep]
+
+-- Consume those exact same receipts at the arbitrary-event endpoint.
+-- A single refusal allowance covers the entire event, not one copy
+-- for each successful outcome. Positivity/precision are admitted by
+-- the existing finite enclosure producer.
+theorem whole_original_event (M N : ℕ+)
+    (order : (M : ℕ) = 4*(N : ℕ))
+    (a aq : List ℚ)
+    (hsq : encode a * encode a =
+      encode [1/(N : ℚ)] + encode (modulusList M)*encode aq)
+    (r : Rect) (hr : r.sound (root M))
+    (hp : 0 < (lower (enclose r a).re : ℝ))
+    (p : ZMod N → Target ≃ Target)
+    (input prep pq out oq : Matrix (ZMod N) Target (List ℚ))
+    (prepReceipt : ∀ i j, forwardRaw a input i j =
+      encode (prep i j) + encode (modulusList M)*encode (pq i j))
+    (outReceipt : ∀ i j, forwardRaw a (fun k l => prep k (p k l)) i j =
+      encode (out i j) + encode (modulusList M)*encode (oq i j))
+    (eps : ℚ) (c : Cuts) (accepted : acceptRepresentedTable r out eps = some c)
+    (d : ℕ) [NeZero d] (pred : ℕ → Bool) :
+    let original := transform N
+      (permuteTarget p (transform N (representedTable M N input)))
+    let ws := weights original
+    uniformUnit (gridPredicateEvent ws.length c d pred) ≤
+      uniformUnit (originalPredicateEvent ws pred) ∧
+    uniformUnit (originalPredicateEvent ws pred) ≤
+      uniformUnit (gridPredicateEvent ws.length c d pred) +
+        gridLaw ws.length c d none := by
+  dsimp
+  rw [← whole_original_receipts M N order a aq hsq r hr hp p
+    input prep pq out oq prepReceipt outReceipt]
+  obtain ⟨hm,hc⟩ := acceptRepresentedTable_sound M N r hr out eps c accepted
+  exact predicate_mass_bracket _ (weights_nonnegative _ hm)
+    (weights_normalized _ hm) c (eps : ℝ) hc d pred
+
+end WholeReceipt
+
+#print axioms positive_square_receipt
+#print axioms whole_original_receipts
+#print axioms whole_original_event
+
 #print axioms positive_square_normalization
 #print axioms positive_list_normalization
 
