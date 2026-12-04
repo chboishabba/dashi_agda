@@ -93,13 +93,15 @@ def paired_history(common, arms, incident, dt):
         bounds=np.array(list(costs.values()),float)
         if bounds.shape!=(4,2) or np.any(bounds[:,0]<0) or np.any(bounds[:,0]>bounds[:,1]) or not np.isfinite(bounds).all():raise ValueError("cost interval")
         sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss","signed_material_work_J"),0.)
-        prod=0.;max_energy=0.;max_gauss=0.;rows=[];actuator_charge=0.
+        prod=0.;max_energy=0.;max_gauss=0.;rows=[];actuator_charge=0.;outgoing_energy=0.;unrecovered=0.
         for j,h in enumerate(dt):
             wave=dict(P=Pwave,R=R,receiver_factor=V,incident=a[j],eta=eta)
             z=advance(base,K,L,G,C,x,N,P,U,m,q,form,el,vol,ta,tb,area,B,nu,h,o,
                       entropy=(E,*eos),wave=wave,external_heat=Qheat[j],material_force=force[j])
             for k in sums:sums[k]+=z[k]
             w=z["signed_material_work_J"];actuator_charge+=max(w,0)-recovery*max(-w,0)
+            unrecovered+=(1-recovery)*max(-w,0)
+            outgoing_energy+=float(h*(z["outgoing"]@z["outgoing"]))
             t=z["entropy_data"];prod+=t["entropy_production"]
             max_energy=max(max_energy,abs(z["energy_error"]));max_gauss=max(max_gauss,z["gauss_error"])
             x,N,P,U,o=[z[k] for k in ("state","N","P","U","other")];E=t["entropy"]
@@ -118,7 +120,9 @@ def paired_history(common, arms, incident, dt):
         c=bounds.sum(axis=0)+supplied_energy+actuator_charge
         net=(sums["useful_J"]-c[1],sums["useful_J"]-c[0])
         results.append(dict(**sums,net_diagnostic_J=net,external_cost_J=c.tolist(),
-                    material_actuator_charge_J=actuator_charge,
+                    material_actuator_charge_J=actuator_charge, outgoing_energy_J=outgoing_energy,
+                    unrecovered_material_work_J=unrecovered, exported_heat_J=float(np.maximum(-Qheat,0).sum()),
+                    independent_cost_J=bounds.sum(axis=0).tolist(),storage_change_J=finish-start,
                     energy_balance_J=finish-start+sums["receiver_J"]+sums["loss"]-sums["natural_J"]-sums["external_heat_J"]-sums["signed_material_work_J"],
                     max_step_energy_error=max_energy,max_gauss_error=max_gauss,
                     entropy_balance=float(E.sum()-E0.sum()-prod-sums["external_entropy"]),
@@ -128,6 +132,14 @@ def paired_history(common, arms, incident, dt):
                     numerical_closed_entropy_obstruction_indicator=bool(not np.any(Qheat) and prod>0),
                     rows=rows))
     b,z=results
+    incident_energy=float(np.sum(dt[:,None]*a*a))
+    for result in results:
+        leak=result["outgoing_energy_J"]+result["loss"]+result["parasitic_J"]+result["exported_heat_J"]+result["unrecovered_material_work_J"]
+        # Retain storage difference until actual restoration. Same incident
+        # energy in both arms; difference of leakage is the restored contrast.
+        ledger=[incident_energy-leak-result["storage_change_J"]-c for c in result["independent_cost_J"][::-1]]
+        result["leakage_net_J"]=ledger
+        result["leakage_identity_error_J"]=float(np.max(np.abs(np.asarray(ledger)-result["net_diagnostic_J"])))
     lo=z["net_diagnostic_J"][0]-b["net_diagnostic_J"][1]
     hi=z["net_diagnostic_J"][1]-b["net_diagnostic_J"][0]
     return dict(baseline=b,candidate=z,absolute_J=z["net_diagnostic_J"],incremental_J=(lo,hi),
