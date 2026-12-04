@@ -1,0 +1,291 @@
+{
+  "scope": "LOCAL_RECONSTRUCTED_REFERENCE_CORE_EXECUTION_NOT_EXACT_HEAD_NATIVE_OR_PHYSICAL",
+  "source_head": "08c6747b14dab70eee8d994852df86e3870cb1cb",
+  "inputs": {
+    "profile_git_blob": "2c2a78dd99f18eec06f6d72725b488615eb585d9",
+    "profile_hash_matched": true,
+    "coeff_source_blob": "e44c9f2822a8fa9034b1745c1cf2d0cc5166e018",
+    "coeff_count": 195,
+    "coeff_fnv64_binary64_le": "c004d68a079ed60e",
+    "coefficient_checksum_matched": true
+  },
+  "configuration": {
+    "lmax": 1,
+    "radial_step_m": 10000,
+    "segments": 24,
+    "nlat": 3,
+    "nlon": 12,
+    "states": 3699,
+    "source_channels": 12,
+    "source_columns": [
+      0,
+      6
+    ],
+    "unit_incident_work_per_scenario": 1,
+    "reference_frequency_Hz": 1,
+    "steps": 16,
+    "reference_chart": "convex dissipation only, zero cost, common closed reference history",
+    "maximum_flux_error": 4.967492528429318e-8
+  },
+  "projection": [
+    {
+      "rank": 4,
+      "max_receiver_operator_error": 0.8248680876615666,
+      "max_admission_operator_error": 1.9955724108163966,
+      "coeff": [
+        0,
+        0
+      ],
+      "robust_score": 0
+    },
+    {
+      "rank": 32,
+      "max_receiver_operator_error": 0.6198998056505749,
+      "max_admission_operator_error": 1.006026936734309,
+      "coeff": [
+        0,
+        1
+      ],
+      "robust_score": -0.12172231478001327
+    },
+    {
+      "rank": 120,
+      "max_receiver_operator_error": 0.0000013471379991936534,
+      "max_admission_operator_error": 0.00002077025250585788,
+      "energy_orthogonality_error": 0.0001131635950855793,
+      "coeff": [
+        0,
+        0
+      ],
+      "robust_score": 0,
+      "valid_distinct_evaluations": 20
+    }
+  ],
+  "original_periodic_GMRES": {
+    "info": [
+      80,
+      80
+    ],
+    "energy_return_norm": [
+      0.000013018011307387604,
+      0.000009982562296042737
+    ],
+    "resolved": false
+  },
+  "cyclic_unpinned_LU": "Factor is exactly singular",
+  "cyclic_zero_loss_gauge": {
+    "numerical_stationary_count": 90,
+    "next_singular_value": 19.83971929558149,
+    "max_J_null_residual": 1.3342216220735281e-11,
+    "arms": 46,
+    "max_absolute_work_residual": 9.875683778344177e-9,
+    "max_relative_original_cyclic_residual": 6.428020949630633e-9,
+    "max_stored_energy": 874527073017.3683,
+    "warning": "extremely large weakly constrained state storage; work residual alone insufficient"
+  },
+  "near_null_sensitivity": {
+    "loss_diagonal_threshold": 1e-250,
+    "numerical_stationary_count": 102,
+    "next_singular_value": 19.83971929558148,
+    "max_J_null_residual": 2.227119163195921e-11,
+    "arms": 46,
+    "max_stored_energy": 51.225943104514315,
+    "max_absolute_work_residual": 3.171216461303472e-9,
+    "max_relative_original_cyclic_residual": 8.835573433215813e-9,
+    "max_receiver_difference_between_gauges": 8.833057982965409e-11,
+    "max_natural_difference_between_gauges": 6.474927483068882e-9,
+    "scope": "sensitivity diagnostic; additionally constrained near-null directions, original equations checked but not exact gauge proof"
+  },
+  "static_receiver_work": [
+    [
+      0.41211791364894146,
+      0.00030054437817546574
+    ],
+    [
+      2.227774410733422e-11,
+      7.90259962621998e-10
+    ],
+    [
+      0.09827013189561257,
+      0.0002588190203950398
+    ]
+  ],
+  "static_natural_work": [
+    [
+      0.8923174070053129,
+      0.052503083527576495
+    ],
+    [
+      0.15431563314078925,
+      0.051737497955073736
+    ],
+    [
+      0.9683792415929849,
+      0.0526159125377917
+    ]
+  ],
+  "full_zero_cost_robust_margins": [
+    {
+      "coefficients": [
+        0,
+        0
+      ],
+      "incremental_margin_J": 0
+    },
+    {
+      "coefficients": [
+        0.5,
+        0.5
+      ],
+      "incremental_margin_J": -0.4117608416189794
+    },
+    {
+      "coefficients": [
+        1,
+        0
+      ],
+      "incremental_margin_J": -0.4120221433570301
+    },
+    {
+      "coefficients": [
+        0,
+        1
+      ],
+      "incremental_margin_J": -0.12476597862254857
+    },
+    {
+      "coefficients": [
+        0.25,
+        0
+      ],
+      "incremental_margin_J": -0.41084983675466735
+    },
+    {
+      "coefficients": [
+        0,
+        0.25
+      ],
+      "incremental_margin_J": -0.023493474253529545
+    },
+    {
+      "coefficients": [
+        0.125,
+        0
+      ],
+      "incremental_margin_J": -0.40784618459654026
+    },
+    {
+      "coefficients": [
+        0,
+        0.125
+      ],
+      "incremental_margin_J": -0.011968639770062073
+    },
+    {
+      "coefficients": [
+        0.0625,
+        0
+      ],
+      "incremental_margin_J": -0.3991653265918988
+    },
+    {
+      "coefficients": [
+        0,
+        0.0625
+      ],
+      "incremental_margin_J": -0.006049319902321437
+    },
+    {
+      "coefficients": [
+        0.03125,
+        0
+      ],
+      "incremental_margin_J": -0.3809931461440728
+    },
+    {
+      "coefficients": [
+        0,
+        0.03125
+      ],
+      "incremental_margin_J": -0.0030419978822222027
+    },
+    {
+      "coefficients": [
+        0.015625,
+        0
+      ],
+      "incremental_margin_J": -0.35428887315367175
+    },
+    {
+      "coefficients": [
+        0,
+        0.015625
+      ],
+      "incremental_margin_J": -0.0015254647859190285
+    },
+    {
+      "coefficients": [
+        0.0078125,
+        0
+      ],
+      "incremental_margin_J": -0.32261490892370803
+    },
+    {
+      "coefficients": [
+        0,
+        0.0078125
+      ],
+      "incremental_margin_J": -0.0007638650298256167
+    },
+    {
+      "coefficients": [
+        0.00390625,
+        0
+      ],
+      "incremental_margin_J": -0.2872246075524969
+    },
+    {
+      "coefficients": [
+        0,
+        0.00390625
+      ],
+      "incremental_margin_J": -0.0003822176820655887
+    },
+    {
+      "coefficients": [
+        0.001953125,
+        0
+      ],
+      "incremental_margin_J": -0.24667083453321226
+    },
+    {
+      "coefficients": [
+        0,
+        0.001953125
+      ],
+      "incremental_margin_J": -0.00019118038297261108
+    }
+  ],
+  "best_nonconstant": {
+    "coefficients": [
+      0,
+      0.001953125
+    ],
+    "receiver": [
+      0.41192673326596885,
+      0.0003004372560097852
+    ],
+    "natural": [
+      0.8922578888856775,
+      0.052503048169663925
+    ],
+    "robust_margin": -0.00019118038297261108
+  },
+  "verdict": "NO_POSITIVE_EVALUATED_REFERENCE_TRAJECTORY_NOT_GLOBAL_EXCLUSION",
+  "actual_physical_source_covariance": null,
+  "actual_reachability_and_cost": null,
+  "physical_admission": false,
+  "exact_head_native_execution": false,
+  "ci": false,
+  "execution": "local CPU NumPy/SciPy/Numba reconstructed IGRF, causal assembly, common projection, bounded trajectory search and full sparse cyclic equations; direct analytic harmonic static comparator cross-check; not exact file execution or continuous error certificate; source code retrieval via connector, local DNS unavailable; numeric receipt transcribed"
+}
