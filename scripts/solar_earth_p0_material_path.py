@@ -20,6 +20,19 @@ def check(M,H,J,R,K):
     return M,H,J,R,K
 
 
+def midpoint_pencil(q0,q1,dt,model):
+    """One native canonical midpoint row, shared by replay and periodic shooting."""
+    if not np.isfinite(dt) or dt<=0:raise ValueError("positive duration")
+    M0,*_=check(*model(q0)); M1,*_=check(*model(q1))
+    M,H,J,R,K=check(*model((q0+q1)/2))
+    if M0.shape!=M.shape or M1.shape!=M.shape:raise ValueError("common coordinates")
+    N0,N1=np.linalg.inv(M0),np.linalg.inv(M1); N=(N0+N1)/2
+    A=J-H-R-K@K.T
+    left=np.eye(len(M))-dt*A@N/2
+    right=np.eye(len(M))+dt*A@N/2
+    return N0,N1,N,H,R,K,left,right
+
+
 def step(p,q0,q1,dt,a,model,potential,drag,efficiency=1.,recovery=0.):
     # Canonical storage coordinate p=M(q)x; the state-dependent inverse
     # metric is part of the energy. The material path is prescribed, not solved.
@@ -30,14 +43,9 @@ def step(p,q0,q1,dt,a,model,potential,drag,efficiency=1.,recovery=0.):
         raise ValueError('time/efficiency')
     if not np.allclose(drag,drag.T) or np.linalg.eigvalsh(drag).min()<0:
         raise ValueError('drag metric')
-    M0,*_=check(*model(q0)); M1,*_=check(*model(q1))
-    M,H,J,R,K=check(*model((q0+q1)/2))
-    n=len(M)
-    if p.shape!=(n,) or a.shape!=(K.shape[1],) or M0.shape!=M.shape or M1.shape!=M.shape:
-        raise ValueError('common coordinates')
-    N0,N1=np.linalg.inv(M0),np.linalg.inv(M1); N=(N0+N1)/2
-    A=J-H-R-K@K.T
-    p1=np.linalg.solve(np.eye(n)-dt*A@N/2,(np.eye(n)+dt*A@N/2)@p+2*dt*K@a)
+    N0,N1,N,H,R,K,left,right=midpoint_pencil(q0,q1,dt,model)
+    if p.shape!=(len(N),) or a.shape!=(K.shape[1],):raise ValueError('common coordinates')
+    p1=np.linalg.solve(left,right@p+2*dt*K@a)
     x=N@((p+p1)/2); b=a-K.T@x
     natural=dt*(a@a-b@b); env=dt*x@H@x; receiver=dt*x@R@x
     dN=N1-N0
@@ -86,12 +94,19 @@ def periodic(path,dt,incident,model,potential,drag,efficiency=1.,recovery=0.):
     Distinct schedules generally have distinct initial field states; not a
     matched finite-event comparison or a certificate of physical repeatability.
     """
-    path=np.asarray(path,float)
+    path,dt,incident=map(lambda a:np.asarray(a,float),(path,dt,incident))
+    if path.ndim!=2 or len(path)<2 or dt.shape!=(len(path)-1,) or incident.ndim!=2 or len(incident)!=len(dt) or not all(np.isfinite(x).all() for x in (path,dt,incident)) or np.any(dt<=0):
+        raise ValueError("periodic support")
     if not np.array_equal(path[0],path[-1]): raise ValueError('material not returned')
     M,*_=check(*model(path[0])); n=len(M)
-    def go(p,a): return replay(p,path,dt,a,model,potential,drag,efficiency,recovery)['p']
-    offset=go(np.zeros(n),incident)
-    F=np.column_stack([go(e,np.zeros_like(incident)) for e in np.eye(n)])
+    # Compose the exact same affine midpoint rows once, not n+1 separate
+    # full ledger replays. Charge/recovery is evaluated on the final orbit.
+    F=np.eye(n);offset=np.zeros(n)
+    for i,h in enumerate(dt):
+        *_,K,left,right=midpoint_pencil(path[i],path[i+1],h,model)
+        if F.shape!=left.shape or incident[i].shape!=(K.shape[1],):raise ValueError("common periodic frame")
+        z=np.linalg.solve(left,np.column_stack((right@F,right@offset+2*h*K@incident[i])))
+        F,offset=z[:,:n],z[:,n]
     d,V=np.linalg.eigh(M); root=(V*np.sqrt(d))@V.T; invroot=(V/np.sqrt(d))@V.T
     contraction=float(np.linalg.norm(invroot@F@root,2))
     if contraction>=1: raise ValueError('storage-metric contraction not established')
@@ -125,6 +140,7 @@ def selftest():
         assert out['material_return_norm']==0; checks+=1
         assert np.isclose(out['controller'],out['parametric']+out['drag']); checks+=1
         z=periodic(path,dt,incident,model,U,drag,.7,.4)
+        assert np.allclose(replay(z['initial_p'],path,dt,incident,model,U,drag,.7,.4)['p'],z['initial_p']);checks+=1
         assert z['field_return_norm']<1e-10 and abs(z['storage'])<1e-10; checks+=1
         assert abs(z['natural']+z['controller']-z['environment']-z['receiver']-z['drag'])<1e-10; checks+=1
         assert z['contraction']<1; checks+=1
