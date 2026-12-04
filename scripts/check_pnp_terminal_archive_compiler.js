@@ -74,9 +74,10 @@ function compile(P){
  }
  return {states,symbols,rules,step(q,w,a){return rules[q][3*w+a]}}
 }
-function run(M,word,cap=10000000){
+function run(M,word,cap=10000000,observe=null){
  let tape=new Map(),head=0,cursor=0,q=0,t=0,visits={},peak=0,shifts=0,maxScratch=0,scratch=0;
  while(q>=0&&t<cap){
+  if(observe)observe({t,q,head,cursor,tape,M});
   let p=M.states[q][0];visits[p]=(visits[p]??0)+1;
   let [z,w,d,take]=M.step(q,tape.get(head)??2,cursor<word.length?word[cursor]:2);
   let old=M.symbols[tape.get(head)??2][2],now=M.symbols[w][2];scratch+=Number(now!=='_')-Number(old!=='_');maxScratch=Math.max(maxScratch,scratch);if(p==='clearOldL')shifts++;if(w===2)tape.delete(head);else tape.set(head,w);
@@ -138,5 +139,44 @@ function campaign(){
  }
  return {states:M.states.length,symbols:M.symbols.length,tinyStates:U.states.length,tinySymbols:U.symbols.length,checks,tiny,low,rows}
 }
-module.exports={compile,run,sweepProgram,tinyMCSP,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign()));
+
+ // §48 actual phase receipts over the numeric finite transition table.
+ // Counts refer to real tape steps, not host execution time.
+ function phaseCampaign(){
+  let M=compile(sweepProgram()),rows=[],passChecks=0,shiftChecks=0;
+  for(let n=0;n<=10;n++){
+   let N=2**n,word=seq(N).map(i=>(i^(i>>2))&1),previous='',pass=null,shift=null,init=null,passes=0,shifts=0;
+   const z=run(M,word,10000000,({t,q,head,cursor,tape})=>{
+    let phase=M.states[q][0],at=i=>M.symbols[tape.get(i)??2];
+    if(phase==='pass'&&previous!=='pass'){
+     let live=seq(N).map(i=>at(i+1)[1]);pass={t,live};
+     ck(head===1&&cursor===N,'actual pass entry');
+    }
+    if(previous==='pass'&&phase!=='pass'){
+     let k=0;for(let i=0;i<N;i++){let b=pass.live[i];ck(at(i+1)[1]===(b?(k++%2):0),'actual alternating live mask');ck(at(i+1)[0]===String(word[i]),'pass preserved archive')}
+     ck(t-pass.t===N+1&&k===2**(n-passes),'pass length and live count');passes++;passChecks++;
+    }
+    if(phase==='init'&&previous!=='init'){
+     ck(head===1&&cursor===N&&at(0)[2]==='L'&&at(n+1)[2]==='R');
+     for(let i=1;i<=n;i++)ck(at(i)[2]==='U','actual unary length');
+     ck(t===(2*n+4)*N+n*n+5*n+7,'exact archive initialization clock');init=t;
+    }
+    if(phase==='findR'&&previous!=='findR'){
+     let L=head;while(at(L)[2]!=='L'){L--;ck(L>=0)}let R=head;while(at(R)[2]!=='R'){R++;ck(R-L<=n+5)}
+     shift={t,h:head,L,R,old:seq(R-L+1).map(i=>at(L+i)[2])};
+    }
+    if(phase==='read'&&previous==='afterL'){
+     let {t:start,h,L,R,old}=shift;ck(head===L+2&&at(L)[2]==='_','relocated left marker');
+     for(let i=0;i<old.length;i++)ck(at(L+1+i)[2]===old[i],'exact relative scratch readback');
+     for(let i=L;i<=R+1;i++){let a=i===0?'<':i===N+1?'>':i>N+1?'_':String(word[i-1]);ck(at(i)[0]===a,'shift preserved archive')}
+     ck(t-start===R-h+3*(R-L)+4,'exact shift clock');shifts++;shiftChecks++;
+    }
+    previous=phase;
+   });
+   ck(z.answer===true&&init!==null&&passes===n+1&&shifts===N,'phase coverage');rows.push({n,N,init,passes,shifts,steps:z.steps});
+  }
+  return {passChecks,shiftChecks,rows}
+ }
+
+module.exports={phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--phases'?phaseCampaign():campaign()));
