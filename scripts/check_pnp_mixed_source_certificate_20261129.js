@@ -250,26 +250,89 @@ function replayIngress(n,input,z,B){
  // Existing source-extracted affine equations become exact coordinate
  // maps BEFORE nonlinear factor projection. No truth-table expansion of
  // parity; every original assignment is reconstructed through the chart.
- function affineFactorSolve(n,input,cap){
+ 
+ // Port the existing guarded_binary_boundary implication_point SCC
+ // producer to literal signed clauses; also retain all binary-subgraph
+ // equivalences as exact affine consequences on MIXED sources.
+ function implicationChart(n,F,B){
+  B.pay(1+2*n);let A=seq(2*n).map(()=>[]),R=seq(2*n).map(()=>[]),binary=true;
+  const idx=l=>2*(Math.abs(l)-1)+Number(l>0);
+  for(let c of F){
+   B.pay(1+c.length);if(!c.length)return {bad:true};
+   if(c.length>2){binary=false;continue}
+   let a=idx(c[0]),b=idx(c.at(-1));
+   for(let [u,v] of [[a^1,b],[b^1,a]]){B.pay();A[u].push(v);R[v].push(u)}
+  }
+  let seen=new Set(),order=[];
+  for(let u=0;u<A.length;u++){
+   B.pay();if(seen.has(u))continue;seen.add(u);let Q=[[u,0]];
+   while(Q.length){B.pay();let p=Q.at(-1),[v,i]=p;if(i===A[v].length){Q.pop();order.push(v);continue}let w=A[v][p[1]++];if(!seen.has(w)){seen.add(w);Q.push([w,0])}}
+  }
+  let comp=seq(A.length).map(()=>-1),k=0;
+  for(let j=order.length-1;j>=0;j--){
+   B.pay();let u=order[j];if(comp[u]>=0)continue;comp[u]=k;let Q=[u];
+   while(Q.length){B.pay();let v=Q.pop();for(let w of R[v]){B.pay();if(comp[w]<0){comp[w]=k;Q.push(w)}}}k++
+  }
+  let x=0n,rows=[],groups=new Map();
+  for(let i=0;i<n;i++){
+   B.pay(1+n);let p=comp[2*i+1],q=comp[2*i];if(p===q)return {bad:true};
+   if(p>q)x|=bit(i+1);
+   let key=[Math.min(p,q),Math.max(p,q)].join(','),old=groups.get(key),phase=Number(p>q);
+   if(old){rows.push([bit(old.i)|bit(i+1),old.phase^phase])}else groups.set(key,{i:i+1,phase})
+  }
+  return {bad:false,binary,x,rows,components:k}
+ }
+
+function affineFactorSolve(n,input,cap,implications=false){
   let B=new Work(cap),stats={};
   try{
-   let F=source(n,input,B),R=extract(F,B),A=basis(n,R.map(row),B,true);
-   stats={affineRows:R.length,rank:A.rank};
-   if(A.bad!==null)return {status:'EMPTY',receipt:{kind:'affine-factor-empty'},work:cap-B.left,stats};
+   let F=source(n,input,B),kind=implications?'implication-factor-empty':'affine-factor-empty',I=implications?implicationChart(n,F,B):null;
+   if(I?.bad)return {status:'EMPTY',receipt:{kind},work:cap-B.left,stats:{implicationContradiction:true}};
+   if(I?.binary){B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,I.x),'literal SCC witness');return {status:'WITNESS',witness:String(I.x),work:cap-B.left,stats:{binary:true,components:I.components,implicationRows:I.rows.length}}}
+   let R=extract(F,B),A=basis(n,R.map(row).concat(I?.rows??[]),B,true);
+   stats={affineRows:R.length,rank:A.rank,implicationRows:I?.rows.length??0};
+   if(A.bad!==null)return {status:'EMPTY',receipt:{kind},work:cap-B.left,stats};
    let G=factorDAG(n,B),forms=[],free=[];
    // Free original coordinates are precisely those reducing to themselves.
    for(let i=1;i<=n;i++){let [m,b]=A.reduce(bit(i),0);if(m===bit(i)&&b===0)free.push(i);
     let v=b?-1:1;while(m){B.pay(1+n);let t=m&-m,j=t.toString(2).length,u=j+1;v=G.or(G.and(v,-u),G.and(-v,u));m^=t}forms.push(v)}
    let factors=F.map(c=>G.any(c.map(l=>l>0?forms[l-1]:-forms[-l-1])));
    let z=G.project(factors,free),ev=G.evaluator(0n);stats.free=free.length;stats.peak=z.peak;
-   if(!z.factors.every(ev))return {status:'EMPTY',receipt:{kind:'affine-factor-empty'},work:cap-B.left,stats};
+   if(!z.factors.every(ev))return {status:'EMPTY',receipt:{kind},work:cap-B.left,stats};
    let seed=G.reopen(z,0n),read=G.evaluator(seed),x=0n;
    for(let i=0;i<n;i++){B.pay(1+n);if(read(forms[i]))x|=bit(i+1)}
    B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),'affine factor original witness');
    return {status:'WITNESS',witness:String(x),work:cap-B.left,stats};
   }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
  }
- function affineFactorCampaign(){
+ 
+ function implicationCampaign(){
+  let seed=424242,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},cases=0,checks=0,empty=0,rows=[];
+  for(let n=1;n<=8;n++)for(let t=0;t<50;t++){
+   let F=seq(rnd(3*n+1)).map(()=>seq(1+rnd(t%2?3:2)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
+   let B=new Work(5000000),I=implicationChart(n,F,B);
+   for(let x=0n;x<1n<<BigInt(n);x++)if(valid(F,x)){
+    ck(!I.bad&&I.rows.every(([m,b])=>par(m&x)===b),'SCC affine consequence');checks++
+   }
+   let q=affineFactorSolve(n,F,5000000,true),truth=seq(1<<n).some(i=>valid(F,BigInt(i)));
+   ck(q.status===(truth?'WITNESS':'EMPTY'),'SCC factor classification');
+   if(truth)ck(valid(F,BigInt(q.witness)));else{empty++;ck(verifyUnit(n,F,q.receipt,new Work(5000000)))}cases++;
+  }
+  for(let n of [17,33,65,129]){
+   let F=[];for(let i=0;i<n;i++)for(let d=1;d<=(n-1)/2;d++)F.push([i+1,-((i+d)%n+1)]);
+   let q=affineFactorSolve(n,F,100000000,true);ck(q.status==='WITNESS'&&valid(F,BigInt(q.witness))&&q.stats.implicationRows===n-1);
+   // Keep the actual cyclic source and append a genuinely nonlinear
+   // constraint on three new coordinates, not a pre-supplied witness.
+   let G=F.concat([[n+1,n+2,n+3],[-n,n+1,n+2]]);
+   let p=affineFactorSolve(n+3,G,100000000,true);
+   ck(p.status==='WITNESS'&&valid(G,BigInt(p.witness))&&p.stats.implicationRows===n-1&&p.stats.free===4);
+   rows.push({n,binaryWork:q.work,mixedWork:p.work,rank:p.stats.rank,free:p.stats.free})
+  }
+  ck(affineFactorSolve(1,[[1]],0,true).status==='UNKNOWN');
+  return {cases,checks,empty,rows}
+ }
+
+function affineFactorCampaign(){
   let seed=412369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},cases=0,empty=0,sat=0,work=0;
   for(let n=1;n<=8;n++)for(let j=0;j<48;j++){
    let F=seq(rnd(9)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
@@ -518,7 +581,7 @@ function projectionCampaign(){
  // One ordinary finite budget, multiple actual original-source exits.
  // No failed arm's work is forgotten, and no refusal means EMPTY.
  function globalAcquire(n,input,cap,frontierFirst=false){
-  let B=new Work(cap),attempts=[],modes=frontierFirst?['frontier','affine-factor','projection-hybrid','geometry','learned']:['affine-factor','projection-hybrid','geometry','learned'];
+  let B=new Work(cap),attempts=[],modes=frontierFirst?['implication-factor','frontier','affine-factor','projection-hybrid','geometry','learned']:['affine-factor','projection-hybrid','geometry','learned'];
   for(let j=0;j<modes.length;j++){
    let mode=modes[j],share=Math.floor(B.left/(modes.length-j)),A=new Work(share),q;
    try{
@@ -538,6 +601,7 @@ function unitGeometrySolve(n,input,cap,mode="compact"){
  if(mode==='global-acquire')return globalAcquire(n,input,cap);
  if(mode==='frontier')return noGrowthSolve(n,input,cap,true);
  if(mode==='no-growth')return noGrowthSolve(n,input,cap);
+ if(mode==='implication-factor')return affineFactorSolve(n,input,cap,true);
  if(mode==='affine-factor')return affineFactorSolve(n,input,cap);
  if(mode==='factor-projection')return factorProjectionSolve(n,input,cap);
  if(mode==='projection')return projectionSolve(n,input,cap);
@@ -600,7 +664,7 @@ function unitChart(n,input,cap,sparse=false){
 function verifyUnit(n,input,P,B){
  if(!P)return false;
  if(P.kind==="no-growth-empty"||P.kind==="frontier-empty"){let z=noGrowthProject(n,input,B,P.kind==="frontier-empty");return z.F.length===1&&!z.F[0].length||!!P.inner&&P.inner.kind==="affine-factor-empty"&&verifyUnit(n,z.F,P.inner,B)}
- if(P.kind==="affine-factor-empty"){let q=affineFactorSolve(n,input,B.left);B.pay(q.work);return q.status==="EMPTY"}
+ if(P.kind==="affine-factor-empty"||P.kind==="implication-factor-empty"){let q=affineFactorSolve(n,input,B.left,P.kind==="implication-factor-empty");B.pay(q.work);return q.status==="EMPTY"}
  if(P.kind==="factor-projection-empty"){let q=factorProjectionSolve(n,input,B.left);B.pay(q.work);return q.status==="EMPTY"}
  if(P.kind==="projection-empty"){let z=projectCNF(n,input,seq(n).map(i=>i+1),B);return z.F.length===1&&!z.F[0].length}
  if(P.kind==="projection-hybrid-empty"){
@@ -970,7 +1034,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -999,7 +1063,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--frontier-campaign")console.log(JSON.stringify(module.exports.frontierCampaign()));
+  if(process.argv[2]==="--implication-campaign")console.log(JSON.stringify(module.exports.implicationCampaign()));
+  else if(process.argv[2]==="--frontier-campaign")console.log(JSON.stringify(module.exports.frontierCampaign()));
   else if(process.argv[2]==="--no-growth-campaign")console.log(JSON.stringify(module.exports.noGrowthCampaign()));
   else if(process.argv[2]==="--affine-factor-campaign")console.log(JSON.stringify(module.exports.affineFactorCampaign()));
   else if(process.argv[2]==="--factor-projection-campaign")console.log(JSON.stringify(module.exports.factorProjectionCampaign()));
