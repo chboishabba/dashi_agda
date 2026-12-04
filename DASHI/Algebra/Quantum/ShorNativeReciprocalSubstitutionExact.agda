@@ -1683,11 +1683,16 @@ module AtDimension (n : Nat) where
     lengthAllFin (suc k) =
       cong suc (trans (LP.length-map Fin.suc (allFin k)) (lengthAllFin k))
 
+    appendLength : ∀ {A : Set} (as bs : List A) →
+      length (as ++ bs) ≡ length as + length bs
+    appendLength [] bs = refl
+    appendLength (a ∷ as) bs = cong suc (appendLength as bs)
+
     lengthPairs : ∀ {A B : Set} (as : List A) (bs : List B) →
       length (cartesianProductWith _,_ as bs) ≡ length as * length bs
     lengthPairs [] bs = refl
     lengthPairs (a ∷ as) bs =
-      trans (LP.length-++ (map (λ b → a , b) bs) (cartesianProductWith _,_ as bs))
+      trans (appendLength (map (λ b → a , b) bs) (cartesianProductWith _,_ as bs))
         (cong₂ _+_ (LP.length-map (λ b → a , b) bs) (lengthPairs as bs))
 
     crtPermutationUniform : ∀ u t →
