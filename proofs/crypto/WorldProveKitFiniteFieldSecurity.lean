@@ -39,7 +39,7 @@ theorem agreement_bound (S : Finset F) (a b : Polynomial F) (h : a ≠ b) :
 theorem agreement_distance_partition (S : Finset F) (a b : Polynomial F) :
     (agreement S a b).card + distance S a b = S.card := by
   unfold agreement distance
-  exact Finset.card_filter_add_card_filter_not (fun x => a.eval x = b.eval x) S
+  exact Finset.card_filter_add_card_filter_not (s := S) (fun x => a.eval x = b.eval x)
 
 -- d is an upper bound on the degree of the nonzero difference. Using
 -- this form also handles the zero polynomial without degree conventions.
