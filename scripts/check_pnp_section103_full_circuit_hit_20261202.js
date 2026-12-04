@@ -330,7 +330,19 @@ function kernel(Mix){
   return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
  }
 
- return {solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
+ function solveDemandFactorMerge(n,s,old,k,b,B){
+  let C=compileFactorMerge(n,s,old,k,b,B),stats={peak:C.bad.peak,badClauses:C.encodedClauses,projectedChoices:C.projectedChoices};
+  let z=Mix.unitGeometrySolve(C.nv,C.F,Math.floor(B.left/8),'demand-walk');B.pay(z.work);
+  stats.demandHit=z.status==='WITNESS';
+  if(z.status!=='WITNESS'){z=Mix.unitGeometrySolve(C.nv,C.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
+  if(z.status==='EMPTY'){ck(Mix.verifyUnit(C.nv,C.F,z.receipt,B),'demand selector exact fallback replay');return {status:'EMPTY',...stats}}
+  if(z.status!=='WITNESS')return {status:'UNKNOWN',...stats};
+  let x=BigInt(z.witness);B.pay(1+C.nv+C.F.reduce((a,c)=>a+1+c.length,0));ck(Mix.valid(C.F,x)&&!C.badAt(x),'demand factor selector');
+  let p=C.A.decode(x);ck(p.gates.length<=s&&standardAt(n,p,k,B)===b,'original standard bit');
+  return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
+ }
+
+ return {solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
