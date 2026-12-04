@@ -279,4 +279,85 @@ end RepresentedTable
 #print axioms acceptRepresentedTable_sound
 #print axioms acceptRepresentedTable_refusal_bound
 
+
+
+-- The literal native forward-entry receipts identify the SAME original
+-- DFT and hence its event law, not merely some represented table.
+section ForwardReceipt
+open Polynomial
+open DASHI.ShorPolynomialReceiptWeldExact
+open DASHI.ShorCanonicalComplexCharacterExact
+open DASHI.ShorBornCumulativeWeldExact
+open scoped BigOperators
+variable {Target : Type*} [Fintype Target]
+
+theorem enlarged_root_fourth (M N : ℕ+) (order : (M : ℕ) = 4*(N : ℕ)) :
+    root M ^ 4 = root N := by
+  unfold root
+  rw [← Complex.exp_natCast_mul]
+  congr 1
+  have he : (M : ℂ) = 4*(N : ℂ) := by exact_mod_cast order
+  have hn : (N : ℂ) ≠ 0 := by exact_mod_cast N.ne_zero
+  rw [he]
+  norm_num
+  field_simp [hn] <;> ring
+
+theorem forward_phase_eval (M N : ℕ+) (order : (M : ℕ) = 4*(N : ℕ))
+    (i k : ZMod N) :
+    ((X : ℚ[X])^(4*(i.val*k.val))).eval₂ (algebraMap ℚ ℂ) (root M) =
+      character N (i*k) := by
+  rw [eval₂_pow,eval₂_X,pow_mul,enlarged_root_fourth M N order]
+  change root N ^ (i.val*k.val) = root N ^ (i*k).val
+  rw [ZMod.val_mul]
+  exact pow_eq_pow_mod (i.val*k.val) (rootPrimitive N).pow_eq_one
+
+-- Raw expression is the native rawForwardSum under the same Fin/ZMod
+-- index transport. It includes the actual alpha list and input lists.
+noncomputable def forwardRaw {N : ℕ+} (a : List ℚ)
+    (t : Matrix (ZMod N) Target (List ℚ)) (i : ZMod N) (j : Target) : ℚ[X] :=
+  ∑ k : ZMod N, encode a * X^(4*(i.val*k.val)) * encode (t k j)
+
+theorem forwardRaw_eval (M N : ℕ+) (order : (M : ℕ) = 4*(N : ℕ))
+    (a : List ℚ) (ha : complexEval (root M) a = alpha N)
+    (t : Matrix (ZMod N) Target (List ℚ)) (i : ZMod N) (j : Target) :
+    (forwardRaw a t i j).eval₂ (algebraMap ℚ ℂ) (root M) =
+      transform N (representedTable M N t) i j := by
+  simp only [forwardRaw,eval₂_sum,eval₂_mul,complexEval_encode,
+    eval₂_pow,eval₂_X,ha,transform,Matrix.mul_apply,literalEntry,representedTable]
+  apply Finset.sum_congr rfl
+  intro k _
+  have hp := forward_phase_eval M N order i k
+  rw [eval₂_pow,eval₂_X] at hp
+  rw [hp]
+
+theorem forward_table_correspondence (M N : ℕ+) (order : (M : ℕ) = 4*(N : ℕ))
+    (a : List ℚ) (ha : complexEval (root M) a = alpha N)
+    (t out quotient : Matrix (ZMod N) Target (List ℚ))
+    (receipt : ∀ i j, forwardRaw a t i j =
+      encode (out i j) + encode (modulusList M)*encode (quotient i j)) :
+    representedTable M N out = transform N (representedTable M N t) := by
+  ext i j
+  exact (conserved_root_eval M _ _ _ (receipt i j)).symm.trans
+    (forwardRaw_eval M N order a ha t i j)
+
+-- Terminal theorem on the ORIGINAL physical Fourier transform.
+-- The native source supplies receipts, the analytic positive alpha
+-- theorem supplies ha, and the root rectangle supplies hr.
+theorem accept_forward_receipts_sound (M N : ℕ+) (order : (M : ℕ) = 4*(N : ℕ))
+    (a : List ℚ) (ha : complexEval (root M) a = alpha N)
+    (t out quotient : Matrix (ZMod N) Target (List ℚ))
+    (receipt : ∀ i j, forwardRaw a t i j =
+      encode (out i j) + encode (modulusList M)*encode (quotient i j))
+    (r : Rect) (hr : r.sound (root M)) (eps : ℚ) (c : Cuts)
+    (accepted : acceptRepresentedTable r out eps = some c) :
+    0 < totalMass (transform N (representedTable M N t)) ∧
+      Certified (weights (transform N (representedTable M N t))) c (eps : ℝ) := by
+  rw [← forward_table_correspondence M N order a ha t out quotient receipt]
+  exact acceptRepresentedTable_sound M N r hr out eps c accepted
+
+end ForwardReceipt
+
+#print axioms forward_table_correspondence
+#print axioms accept_forward_receipts_sound
+
 end DASHI.ShorEnclosedMassCutExact
