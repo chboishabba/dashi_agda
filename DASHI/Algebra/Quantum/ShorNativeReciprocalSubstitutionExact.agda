@@ -947,7 +947,7 @@ module AtDimension (n : Nat) where
                 (trans (addShuffle _ _ _ _)
                   (cong₂ _+R_
                     (sym (D.Characters.end m (λ k → f (2 * k))))
-                    (sym (D.Characters.end m (λ k → f (suc (2 * k))))))))))
+                    (sym (D.Characters.end m (λ k → f (suc (2 * k)))))))))))
 
     scalePrefix : ∀ m r f →
       r *R prefix m f ≡ prefix m (λ k → r *R f k)
