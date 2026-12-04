@@ -6,6 +6,7 @@ from math import factorial
 from itertools import product
 from check_shor_native_general_cyclotomic import build,divide,add,mul,scale
 from check_cut60_reference_acceptance import admit
+from check_shor_native_all_order_family import construct
 
 class Refusal(Exception): pass
 
@@ -85,7 +86,10 @@ def grid(cuts,D):
 
 def main():
     from sympy import Poly,QQ,Symbol,cyclotomic_poly
-    z=Symbol('z');table=build(32);levels=(8,32,128,512);checks=0;cells=accepted=refused=0
+    z=Symbol('z');table,family_counts=construct(32)
+    assert table==build(32)
+    print('same-family witness counts',family_counts,flush=True)
+    levels=(8,32,128,512);checks=0;cells=accepted=refused=0
     for n in range(1,9):
         C=Carrier(n,table);assert C.p==[Q(c) for c in Poly(cyclotomic_poly(4*n,z),z,domain=QQ).all_coeffs()]
         try:C.transform([[C.one] for _ in range(n)],1)
