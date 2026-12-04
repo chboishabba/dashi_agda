@@ -586,3 +586,39 @@ longitudinalZeroWork ex ey ez jx jy = R.solve-∀ ex ey ez jx jy
 faceMetricWork : (r e i : ℚ) →
   (r * e) * (r * i) ≡ (r * r) * (e * i)
 faceMetricWork r e i = R.solve-∀ r e i
+
+
+-- Actual external wave forcing and its matched damping must use the
+-- same midpoint effort. The internal material/receiver terms are not
+-- independently optimized or counted as extra natural-source energy.
+waveMidpointSource : (a k x : ℚ) →
+  x * ((k * a + k * a) - k * k * x)
+  ≡ a * a - (a - k * x) * (a - k * x)
+waveMidpointSource a k x = R.solve-∀ a k x
+
+-- A signed heat exchange is a boundary input, not an internal drag
+-- loss. Same-window energy balance retains it independently of natural
+-- EM input and useful/parasitic receiver output.
+externalHeatLedger : (s n h r d : ℚ) →
+  ((s + r + d) - n) - h ≡ (s + r + d) - (n + h)
+externalHeatLedger s n h r d = R.solve-∀ s n h r d
+
+-- Entropy production and external exchange telescope on the same
+-- history, with no fictitious sink. A positive production requires a
+-- compensating negative external entropy flow at exact restoration.
+entropyStepRegroup : (a b c : ℚ) →
+  (b - a) + (c - b) ≡ c - a
+entropyStepRegroup a b c = R.solve-∀ a b c
+
+entropyRestoredBalance : (s p e : ℚ) →
+  s ≡ s + (p + e) → e ≡ 0ℚ - p
+entropyRestoredBalance s p e eq =
+  trans (expand s p e)
+    (trans (cong (λ t → t - (s + p)) (sym eq))
+      (cancel s p))
+  where
+  expand : (s p e : ℚ) → e ≡ (s + (p + e)) - (s + p)
+  expand s p e = R.solve-∀ s p e
+  cancel : (s p : ℚ) → s - (s + p) ≡ 0ℚ - p
+  cancel s p = R.solve-∀ s p
+
