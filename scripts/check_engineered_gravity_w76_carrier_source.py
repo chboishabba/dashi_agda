@@ -53,6 +53,20 @@ def main():
             c=[Q(i,20),Q(j0,20),Q(20-i-j0,20)]
             chi=max(1-2*x for x in c)
             assert Q(1,3)<=chi<=1;checks+=1
+    # Optional DEC support bound: E >= T+(1+chi)*B (electric energy only adds cost).
+    chi=s.symbols('chi',positive=True)
+    coeff=2/f-4*(1+chi)/3
+    support_lower=s.simplify(active.subs({E:T+(1+chi)*B,D:0}))
+    assert s.simplify(support_lower-(4*T/3+2*T/(3*f)-coeff*B))==0
+    necessary=f*(1+2*f)/(2*v2*(3-2*f*(1+chi)))
+    assert s.simplify(support_lower.subs(B,2*v2*necessary*T/f))==0
+    # W66/W69 normalized density and speed in a FLAT reference comparator only.
+    flat_eps=Q('.012508')/4
+    assert flat_eps==Q('.003127')
+    assert 2*Q('.05')*flat_eps/Q('.1')==flat_eps
+    assert flat_eps<Q('.1')/(6*Q('.05'))
+    assert necessary.subs({f:Q('.1'),v2:Q('.05'),chi:Q(1,3)})==Q(18,41)
+    assert necessary.subs({f:Q('.1'),v2:Q('.05'),chi:1})==Q(6,13)
     # Necessary epsilon for outward massless monopole, even optimistically T<=E.
     rows=[]
     for ff,ss in product(map(Q,['1','.1','.01','.001']),map(Q,['.05','.25','1'])):
