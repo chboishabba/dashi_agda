@@ -18,6 +18,32 @@ def pi_ball(k):
     c=Q(p*2**scale_bits//1,2**scale_bits)
     return c,Q(4,4*k+1)+abs(p-c)
 
+def coefficient_l1(rows):
+    return sum((abs(x) for row in rows for x in row),Q(0))
+
+def precision_plan(rows,eps,max_level):
+    # For k>=1 the symmetric cosine table uses |t|<=4, angle
+    # radius <=1/k+1/(256*k), and m=32+2*bit_length(k).
+    # Since 2*4^32/32!<1 and each extra tail term contracts
+    # by <=1/2, its Taylor tail is <=1/k.
+    # Thus every root-power real radius is <=3/k.
+    # This is deliberately a sufficient, not minimal, allocation.
+    if eps<=0 or max_level<1:raise Refusal("precision allocation")
+    S=coefficient_l1(rows)
+    q=6*S/eps
+    k=max(1,(q.numerator+q.denominator-1)//q.denominator)
+    if k>max_level:raise Refusal("precision allocation exceeds level cap")
+    m=32+2*k.bit_length()
+    return k,m,S
+
+def root_radius_bound(k,m):
+    if k<1 or m<32+2*k.bit_length():raise Refusal("precision shape")
+    angle=Q(4,4*k+1)+Q(1,2**max(24,k.bit_length()+8))
+    tail=Q(2*4**m,factorial(m))
+    bound=angle+tail
+    assert bound<=Q(3,k)
+    return bound
+
 class Carrier:
     def __init__(self,n,table):
         if type(n) is not int or n<=0:raise Refusal('positive order')
@@ -47,13 +73,17 @@ class Carrier:
         if self.star(a)!=a:raise Refusal('nonreal mass')
         if (k,m) not in self.cache:
             pi,e=pi_ball(k);B=[]
+            assert 0<=pi<=4
+            bound=root_radius_bound(k,m) if m>=32+2*k.bit_length() else None
             for j in range(self.M):
                 # Symmetric representative keeps |angle| <= pi.
                 j=j if 2*j<=self.M else j-self.M
                 t=2*pi*j/self.M;radius=2*e*abs(j)/self.M
                 if abs(t)/ (m+1)>Q(1,2):raise Refusal('Taylor tail guard')
                 c=sum(((-1)**(i//2)*t**i/factorial(i) for i in range(0,m,2)),Q(0))
-                B.append((c,radius+2*abs(t)**m/factorial(m)))
+                r=radius+2*abs(t)**m/factorial(m)
+                if bound is not None:assert r<=bound
+                B.append((c,r))
             self.cache[k,m]=B
         B=self.cache[k,m];c=e=Q(0)
         for j,x in enumerate(reversed(a)):
