@@ -941,3 +941,93 @@ finiteExceptionEntriesComplete n f fits sat with verifiedExceptionComplete f sat
 
 -- This closes the finite table *coverage* seam. Actual patch hit and
 -- miss phase-run receipts still need the scan/rewind/write/accept proof.
+
+
+------------------------------------------------------------------------
+-- Actual terminal links. The resident code may visit its accepting
+-- state before halting: only the absent-transition accepting key is
+-- linked. Rejecting quiescent keys remain absent.
+------------------------------------------------------------------------
+
+private
+  splitRightExact : ∀ {m n : Nat} (q : Fin.Fin n) →
+    splitMode {m} {n} (Mode.embedRight {m} {n} q) ≡ inj₂ q
+  splitRightExact {zero} q = refl
+  splitRightExact {suc m} q rewrite splitRightExact {m} q = refl
+
+patchAcceptConfig : (p : SearchCode) (w v : Leaves.Word) →
+  TM.StandardConfiguration (machine p) →
+  TM.StandardConfiguration (machine (patchOne p w v))
+patchAcceptConfig p w v c = TM.standard-configuration
+  (TM.left c) (Code.acceptingState (program (patchOne p w v)))
+  (TM.scanned c) (TM.right c)
+
+patchAcceptTransition : (p : SearchCode) (w v : Leaves.Word) →
+  (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine p) (Code.acceptingState (program p)) a ≡ nothing →
+  TM.transition (machine (patchOne p w v))
+    (patchResident p w v (Code.acceptingState (program p))) a ≡
+      just (TM.standard-transition
+        (Code.acceptingState (program (patchOne p w v))) a Local.stayPut)
+patchAcceptTransition p w v a absent
+  rewrite patchOneTransitionExact p w v
+    (patchResident p w v (Code.acceptingState (program p))) a
+        | splitLeftExact (Code.acceptingState (program p))
+        | absent | Code.finEqualRefl (Code.acceptingState (program p)) = refl
+
+patchAcceptQuiescent : (p : SearchCode) (w v : Leaves.Word) →
+  (c : TM.StandardConfiguration (machine p)) →
+  TM.standardNext (machine (patchOne p w v)) (patchAcceptConfig p w v c)
+    ≡ nothing
+patchAcceptQuiescent p w v (TM.standard-configuration ls q a rs)
+  rewrite patchOneTransitionExact p w v
+    (Code.acceptingState (program (patchOne p w v))) a
+        | splitRightExact {m = Code.stateCount (program p)} Fin.zero = refl
+
+patchAcceptStep : (p : SearchCode) (w v : Leaves.Word) →
+  (c : TM.StandardConfiguration (machine p)) →
+  TM.state c ≡ Code.acceptingState (program p) →
+  TM.transition (machine p) (TM.state c) (TM.scanned c) ≡ nothing →
+  TM.standardNext (machine (patchOne p w v)) (patchConfig p w v c)
+    ≡ just (patchAcceptConfig p w v c)
+patchAcceptStep p w v (TM.standard-configuration ls q a rs) refl absent
+  rewrite patchAcceptTransition p w v a absent = refl
+
+patchRejectQuiescent : (p : SearchCode) (w v : Leaves.Word) →
+  (c : TM.StandardConfiguration (machine p)) →
+  (TM.state c ≡ Code.acceptingState (program p) → ⊥) →
+  TM.transition (machine p) (TM.state c) (TM.scanned c) ≡ nothing →
+  TM.standardNext (machine (patchOne p w v)) (patchConfig p w v c) ≡ nothing
+patchRejectQuiescent p w v (TM.standard-configuration ls q a rs) different absent
+  rewrite patchOneTransitionExact p w v (patchResident p w v q) a
+        | splitLeftExact q | absent
+  with Code.finEqual q (Code.acceptingState (program p)) in eq
+... | false = refl
+... | true = ⊥-elim (different (Code.finEqualSound eq))
+
+patchDecodeSame : (p : SearchCode) (w v : Leaves.Word) →
+  (xs : List (Fin.Fin (Code.symbolCount (program p)))) →
+  decode (patchOne p w v) xs ≡ decode p xs
+patchDecodeSame p w v [] = refl
+patchDecodeSame p w v (a ∷ as)
+  with Code.finEqual a (Code.blank (program p))
+... | true = refl
+... | false with Code.finEqual a (zeroBit p)
+...   | true = cong (prepend false) (patchDecodeSame p w v as)
+...   | false with Code.finEqual a (oneBit p)
+...     | true = cong (prepend true) (patchDecodeSame p w v as)
+...     | false = refl
+
+patchAcceptOutput : (p : SearchCode) (w v : Leaves.Word) →
+  (c : TM.StandardConfiguration (machine p)) →
+  TM.state c ≡ Code.acceptingState (program p) →
+  readOutput (patchOne p w v) (patchAcceptConfig p w v c) ≡
+    readOutput p c
+patchAcceptOutput p w v (TM.standard-configuration ls q a rs) refl
+  rewrite Code.finEqualRefl (Code.acceptingState (program p))
+        | Code.finEqualRefl (Code.acceptingState (program (patchOne p w v))) =
+    patchDecodeSame p w v (a ∷ rs)
+
+-- Same live run + exact one-step final accepting link, without
+-- changing output ABI. This is the suffix of the mismatch path.
+-- Native prefix scan/rewind and hit writer remain separate.
