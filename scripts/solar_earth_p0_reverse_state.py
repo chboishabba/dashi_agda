@@ -117,6 +117,54 @@ def reverse_history(args, waves, dt, entropy, velocities, entropy_targets=None):
                 restoration_residuals=residual,replay_checks=checks,physically_admitted=False)
 
 
+
+
+def shoot_restoration(args,waves,dt,entropy,velocity_origin,velocity_basis,
+                      coefficient_bounds,coordinate_scales,entropy_targets=None,max_evaluations=40):
+    """Coarse full-history shooting on a supplied geometry basis.
+    Every evaluation solves the entire target trajectory on the
+    actual nonlinear owner. Never optimize the incident source.
+    Componentwise positive coordinate scales define the residual metric.
+    Finite numerical candidate search, no global feasibility guarantee.
+    """
+    from scipy.optimize import least_squares
+    dt=np.asarray(dt,float);origin=np.asarray(velocity_origin,float);basis=np.asarray(velocity_basis,float)
+    shape=(len(dt),*np.asarray(args[7]).shape)
+    if origin.shape!=shape or basis.ndim!=2 or basis.shape[0]!=origin.size or not basis.shape[1]:
+        raise ValueError("history geometry")
+    if not np.isfinite(origin).all() or not np.isfinite(basis).all():raise ValueError("finite history geometry")
+    bounds=np.asarray(coefficient_bounds,float)
+    if bounds.shape!=(basis.shape[1],2) or not np.isfinite(bounds).all() or np.any(bounds[:,0]>=bounds[:,1]):
+        raise ValueError("finite coefficient box")
+    names=("field","inventory","momentum","thermal_pool","boundary_charge","entropy")
+    scale=np.asarray([coordinate_scales[k] for k in names],float)
+    if not np.isfinite(scale).all() or np.any(scale<=0) or type(max_evaluations)!=int or max_evaluations<=0:
+        raise ValueError("residual scales or budget")
+    def produce(c):
+        velocities=(origin.ravel()+basis@c).reshape(shape)
+        return reverse_history(args,waves,dt,entropy,velocities,entropy_targets)
+    best=None;failures=0
+    def residual(c):
+        nonlocal best,failures
+        try:
+            z=produce(c)
+            r=np.array([z["restoration_residuals"][k] for k in names])/scale
+            if not np.isfinite(r).all():raise ValueError("nonfinite endpoint")
+            if best is None or np.linalg.norm(r)<best[0]:best=(float(np.linalg.norm(r)),np.array(c),z)
+            return r
+        except (ValueError,RuntimeError,np.linalg.LinAlgError,FloatingPointError):
+            failures+=1
+            # A failed evaluation is not an infeasibility certificate.
+            return np.full(len(names),1e12)
+    start=(bounds[:,0]+bounds[:,1])/2
+    sol=least_squares(residual,start,bounds=(bounds[:,0],bounds[:,1]),max_nfev=max_evaluations)
+    if best is None:return dict(status="NO_NUMERICAL_CANDIDATE",failed_evaluations=failures,physical_admission=False)
+    score,c,z=best
+    return dict(status="NUMERICAL_CANDIDATE",coefficients=c,scaled_restoration_residual=score,
+                optimizer_status=int(sol.status),failed_evaluations=failures,
+                history=z,physical_admission=False,restoration_certified=False)
+
+
 def selftest():
     from check_path_inertial import graph,fixture
     from solar_earth_p0_path_current import chart
