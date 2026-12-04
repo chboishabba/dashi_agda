@@ -879,4 +879,66 @@ end RationalMixing
 #print axioms pull_gram_cut
 #print axioms rational_bit_matrix_decomposition
 
+
+
+-- Cut84: complete conditional leakage, not the square of a marginal.
+-- Active spectral columns and outside affine functions retain coherent
+-- cross terms even when their canonical keys differ.
+section ConditionalResidual
+
+theorem conditional_residual_square {T X : Type*}
+    [Fintype T] [Fintype X]
+    (v : T → ℚ) (f : T → X → ℚ) :
+    (∑ x, (∑ a, v a * f a x)^2) =
+      ∑ a, ∑ b, v a * v b * (∑ x, f a x * f b x) := by
+  simp only [pow_two, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro a _
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro b _
+  apply Finset.sum_congr rfl
+  intro x _
+  ring
+
+-- Positive inverse-row norms turn the exact coherent residual Gram
+-- into a state-relative admission, including cancellations across
+-- different retained affine keys.
+theorem weighted_residual_zero_iff {I : Type*} [Fintype I]
+    (w f : I → ℚ) (hw : ∀ i, 0 < w i) :
+    (∑ i, w i * f i ^ 2) = 0 ↔ ∀ i, f i = 0 := by
+  classical
+  constructor
+  · intro h i
+    have hi : w i * f i ^ 2 ≤ ∑ j, w j * f j ^ 2 :=
+      Finset.single_le_sum
+        (fun j _ => mul_nonneg (le_of_lt (hw j)) (sq_nonneg (f j)))
+        (Finset.mem_univ i)
+    rw [h] at hi
+    by_contra hn
+    have hp : 0 < w i * f i ^ 2 :=
+      mul_pos (hw i) (sq_pos_of_ne_zero hn)
+    exact (not_lt_of_ge hi) hp
+  · intro h
+    simp [h]
+
+-- Reclosing is justified by vanishing at every outside condition,
+-- not by vanishing of the unconditioned sum of amplitudes.
+theorem conditional_reclose {E X : Type*} [Fintype E] [Fintype X]
+    (w : E → ℚ) (f : E → X → ℚ) (hw : ∀ e, 0 < w e)
+    (h : (∑ z : E × X, w z.1 * f z.1 z.2 ^ 2) = 0) :
+    ∀ e x, f e x = 0 := by
+  have hz := (weighted_residual_zero_iff
+    (fun z : E × X => w z.1) (fun z : E × X => f z.1 z.2)
+    (fun z => hw z.1)).mp h
+  intro e x
+  exact hz (e,x)
+
+end ConditionalResidual
+
+#print axioms conditional_residual_square
+#print axioms weighted_residual_zero_iff
+#print axioms conditional_reclose
+
 end DASHI.PathCylinderControlledCutExact
