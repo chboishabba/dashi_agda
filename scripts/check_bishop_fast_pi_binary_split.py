@@ -22,28 +22,39 @@ def term_ratio(k, q):
         return 1, q
     return -(2*k-1), (2*k+1)*q*q
 
-def split(q, a, b):
-    """(P,Q,T): P/Q product of term ratios, T/Q relative prefix sum."""
+def split(q, a, b, observe=None):
+    """(P,Q,T): P/Q product of term ratios, T/Q relative prefix sum.
+    Optional observer sees actual operands and result in postorder.
+    It does not participate in the arithmetic or modify the result.
+    """
+    children = ()
     if a >= b:
-        return 1, 1, 0
-    if b-a == 1:
+        node = (1, 1, 0)
+    elif b-a == 1:
         p, d = term_ratio(a, q)
-        return p, d, p
-    m = (a+b)//2
-    p1, q1, t1 = split(q, a, m)
-    p2, q2, t2 = split(q, m, b)
-    return p1*p2, q1*q2, t1*q2+p1*t2
+        node = (p, d, p)
+    else:
+        m = (a+b)//2
+        left = split(q, a, m, observe)
+        right = split(q, m, b, observe)
+        p1, q1, t1 = left
+        p2, q2, t2 = right
+        node = (p1*p2, q1*q2, t1*q2+p1*t2)
+        children = (left, right)
+    if observe is not None:
+        observe(q, a, b, node, children)
+    return node
 
-def atan_split(q, n):
-    _, d, t = split(q, 0, n)
+def atan_split(q, n, observe=None):
+    _, d, t = split(q, 0, n, observe)
     return Fraction(t, d)
 
 def atan_naive(q, n):
     return sum((Fraction((-1)**k, (2*k+1)*q**(2*k+1))
                 for k in range(n)), Fraction(0))
 
-def atan_bounds(q, n):
-    s = atan_split(q, n)
+def atan_bounds(q, n, observe=None):
+    s = atan_split(q, n, observe)
     next_term = Fraction((-1)**n, (2*n+1)*q**(2*n+1))
     return min(s, s+next_term), max(s, s+next_term)
 
@@ -59,10 +70,10 @@ def schedule(formula, digits):
         ns.append(n)
     return ns
 
-def enclosure(formula, ns):
+def enclosure(formula, ns, observe=None):
     lower = upper = Fraction(0)
     for (c, q), n in zip(formula, ns):
-        lo, hi = atan_bounds(q, n)
+        lo, hi = atan_bounds(q, n, observe)
         if c >= 0:
             lower += c*lo
             upper += c*hi
