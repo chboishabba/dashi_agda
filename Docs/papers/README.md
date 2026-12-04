@@ -148,3 +148,8 @@ Clay claim flags, or generated satellite index is intended. Exact local
 SymPy/integer reproduction, complexity review, prior-art comparison and
 additional CM cases are required before submission; native kernel claims
 remain separate.
+
+
+## Independent working manuscript — Paper 11 (4 December 2026)
+
+- [Paper 11 — Global Compatibility, Constructive Recovery and Computational Resource Bounds](https://github.com/chboishabba/dashi_agda/blob/c90e0ab829cc0663544ef8504fc47e132239ec6c/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md), a geometric investigation of P versus NP, owned by Agda #1548 and Lean #119. Draft only; no terminal theorem or kernel promotion. See the publication roadmap and controlling C/H/S ledger. The owner branch holds the canonical manuscript; do not create a divergent duplicate. Existing three-core submission and rendering priorities unchanged.
