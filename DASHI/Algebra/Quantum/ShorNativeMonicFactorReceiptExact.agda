@@ -283,3 +283,34 @@ removeMonic n ((d , 1ℚ ∷ ps) ∷ ds) rs q (monicEntry .d .ps .ds mt) h
     impossible ()
 ...   | just v with exactMonicQuotient ps rs v he
 ...     | vs , refl = removeMonic n ds vs q mt h
+
+
+-- The degree of the ACTUAL proper-factor list is the sum of the
+-- degrees of its selected monic factors. Constants count as degree 0.
+-- This separates the arithmetic divisor-count theorem from polynomial
+-- multiplication and does not assume a positive degree for any factor.
+selectedDegree : Nat → Table → Nat
+selectedDegree n [] = zero
+selectedDegree n ((d , p) ∷ ds) with divides d n
+... | false = selectedDegree n ds
+... | true = pred (length p) + selectedDegree n ds
+
+monicMulDegree : ∀ as bs → Σ Poly (λ cs →
+  (mul (1ℚ ∷ as) (1ℚ ∷ bs) ≡ 1ℚ ∷ cs) ×
+  (length cs ≡ length as + length bs))
+monicMulDegree as bs with mulLeading 1ℚ as 1ℚ bs RP.1≢0 RP.1≢0
+... | cs , eq , len = cs ,
+  trans eq (cong (_∷ cs) (RP.*-identityˡ 1ℚ)) ,
+  trans len (+-comm (length bs) (length as))
+
+selectedMonicDegree : ∀ n ds → MonicTable ds →
+  Σ Poly (λ cs → (factorList n ds ≡ 1ℚ ∷ cs) ×
+    (length cs ≡ selectedDegree n ds))
+selectedMonicDegree n [] emptyTable = [] , refl , refl
+selectedMonicDegree n ((d , 1ℚ ∷ ps) ∷ ds) (monicEntry .d .ps .ds mt)
+  with divides d n | selectedMonicDegree n ds mt
+... | false | cs , eq , len = cs , eq , len
+... | true | cs , eq , len with monicMulDegree ps cs
+...   | rs , product , degree = rs ,
+  trans (cong (mul (1ℚ ∷ ps)) eq) product ,
+  trans degree (cong (length ps +_) len)
