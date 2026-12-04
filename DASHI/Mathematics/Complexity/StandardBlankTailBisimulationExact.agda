@@ -423,3 +423,67 @@ readOnlyRightCongruence m q {c} {d} eq
   with scannedEq eq
 ... | refl = standardApplyTransitionPreservesBlankTailEq m eq
   (Standard.standard-transition q (Standard.scanned c) Local.moveRight)
+
+
+------------------------------------------------------------------------
+-- §49: arbitrary-length read-only scan and reverse scan. This is the
+-- physical tape weld for patch compare/reset; the actual finite
+-- controller still has to supply its phase transition receipts.
+------------------------------------------------------------------------
+
+configurationBlankTailEqTrans :
+  ∀ {State Symbol : Set}
+    {m : Standard.StandardSingleTapeMachine State Symbol}
+    {a b c : Standard.StandardConfiguration m} →
+  ConfigurationBlankTailEq a b →
+  ConfigurationBlankTailEq b c →
+  ConfigurationBlankTailEq a c
+configurationBlankTailEqTrans e f = record
+  { stateEq = trans (stateEq e) (stateEq f)
+  ; scannedEq = trans (scannedEq e) (scannedEq f)
+  ; leftEq = λ i → trans (leftEq e i) (leftEq f i)
+  ; rightEq = λ i → trans (rightEq e i) (rightEq f i)
+  }
+
+readOnlyLeftRestate :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol)
+    (q r : State) (c : Standard.StandardConfiguration m) →
+  readOnlyLeft m r (restate q c) ≡ readOnlyLeft m r c
+readOnlyLeftRestate m q r (Standard.standard-configuration [] s a rs) = refl
+readOnlyLeftRestate m q r (Standard.standard-configuration (b ∷ bs) s a rs) = refl
+
+scanRight :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol) →
+  State → Nat → Standard.StandardConfiguration m →
+  Standard.StandardConfiguration m
+scanRight m q zero c = restate q c
+scanRight m q (suc k) c = scanRight m q k (readOnlyRight m q c)
+
+rewindLeft :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol) →
+  State → Nat → Standard.StandardConfiguration m →
+  Standard.StandardConfiguration m
+rewindLeft m r zero c = restate r c
+rewindLeft m r (suc k) c = readOnlyLeft m r (rewindLeft m r k c)
+
+scanRewindPhysical :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol)
+    (q r : State) (k : Nat) (c : Standard.StandardConfiguration m) →
+  ConfigurationBlankTailEq
+    (rewindLeft m r k (scanRight m q k c)) (restate r c)
+scanRewindPhysical m q r zero (Standard.standard-configuration ls s a rs) =
+  configurationBlankTailEqRefl (Standard.standard-configuration ls r a rs)
+scanRewindPhysical m q r (suc k) c =
+  configurationBlankTailEqTrans
+    (readOnlyLeftCongruence m r
+      (scanRewindPhysical m q r k (readOnlyRight m q c)))
+    restore
+  where
+    restore : ConfigurationBlankTailEq
+      (readOnlyLeft m r (restate r (readOnlyRight m q c))) (restate r c)
+    restore rewrite readOnlyLeftRestate m r r (readOnlyRight m q c) =
+      readRightLeft m q r c
