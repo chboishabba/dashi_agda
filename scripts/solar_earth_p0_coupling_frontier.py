@@ -225,6 +225,30 @@ def static_route_dominance(rows):
         for b in rows)]
 
 
+
+def modal_replenishment_ratio(peak_ratio,frequency_ratio,quality_ratio,energy_metric_ratio):
+    """Exact conditional ratio for an isolated Lorentzian mode.
+
+    Peak is calibrated PSD, not RMS amplitude. FWHM=f/Q, integrated
+    area proportional to peak*FWHM, energy proportional to area in
+    the declared observation-to-global-energy metric, loss rate=2*pi*f/Q.
+    The result is a stationary natural replenishment contrast ONLY
+    if all injection/dissipation accounted in the compared unloaded modes.
+    Never combine peak/Q from different observation geometries as if paired.
+    """
+    from solar_earth_p0_covariance_certificate import rational,interval,product
+    p,f,q,k=map(interval,(peak_ratio,frequency_ratio,quality_ratio,energy_metric_ratio))
+    if p[0]<0 or min(f[0],q[0],k[0])<=0:raise ValueError("positive mode frame")
+    width=(f[0]/q[1],f[1]/q[0])
+    integrated=product(p,width)
+    energy=product(k,integrated)
+    power=product(energy,width)
+    return dict(integrated_spectral_area_ratio=list(map(str,integrated)),
+                stored_energy_ratio=list(map(str,energy)),
+                replenishment_ratio=list(map(str,power)),
+                physical_admission=False,exact_for_supplied_lorentzian_ratios=True)
+
+
 def source_receipt_frontier(root):
     """One whole coarse pass over the actual retained source/model receipts.
     No merging of distinct epochs or source scales into physical capacity.
@@ -329,6 +353,29 @@ def source_receipt_frontier(root):
         narrow_controlled_wave_route_normalized=narrow,
         published_ratio_not_matched_cycle=True,actual_complete_charge_floor_J=None,
         actual_natural_work_J=None,actual_receiver_work_J=None)
+    # Existing master cavity-energy owner: invert its input-power map.
+    from tesla_tower_emitter_maxcut import cavity_mode_budget
+    from smith_schumann_field_source_scale import E as nominal_E
+    resonance=json.loads((root/"planetary_resonance_response_20261204.json").read_text())
+    if resonance["scope"]!="OBSERVED_NATURAL_RESONANCE_RESPONSE_AND_CONDITIONAL_FIXED_INNOVATION_CLASS_NOT_PHYSICAL_ACCESS":
+        raise ValueError("resonance receipt scope")
+    reference=resonance["uniform_cavity_reference"]
+    unit=cavity_mode_budget(input_w=1,coupling=1,q=reference["Q"],
+        frequency_hz=reference["f_Hz"],effective_height_m=reference["assumed_effective_height_m"])
+    nominal_power=(nominal_E/unit["characteristic_field_rms_v_m"])**2
+    # Paired ideal fixed-innovation Lorentzian example only, NOT
+    # combining non-coincident observed peak and Q at different stations.
+    response=[]
+    for row in resonance["fixed_innovation_peak_model"]:
+        q=Q(str(row["q_ratio"]))
+        response.append(dict(q_ratio=str(q),diagnostic=modal_replenishment_ratio(
+            [str(q*q)]*2,[1,1],[str(q)]*2,[1,1])))
+    resonance_screen=dict(uniform_reference_replenishment_W=nominal_power,
+        uniform_reference_required_multiplier_for_99MW=99e6/nominal_power,
+        fixed_innovation_reference=response,actual_global_mode_energy_J=None,
+        actual_natural_injection_W=None,actual_receiver_work_J=None,
+        measured_peak_not_paired_with_q=True,
+        source_scope="toy 1 Hz equipartition field scale, not a physical cap")
     dc=DCColumn(250000,2e-12,1)
     # Explicit illustration: 1 s cycle-equivalent rates; actual periodic
     # restoration not established. No actual upper cap or cost bound.
@@ -342,6 +389,7 @@ def source_receipt_frontier(root):
                 static_catalogue=static,
                 compact_directional_scenarios=compact,
                 conversion_comparators=conversion_screen,
+                resonance_response=resonance_screen,
                 full_dmsp_archive_required=False,
                 raw_satellite_replay_required_for_coarse_screen=False,
                 lin_transfer_contrast_precision=precision,
@@ -385,6 +433,8 @@ def selftest():
     # Varying exogenous source can fund adaptation even without memory.
     z=static_catalogue_envelope([[[10],[0]],[[0],[10]]],[1,1],[[1],[1]],[0,1],[0,1],0,1)
     assert z["best_fixed_passive_J"]=="10" and z["adaptive_increment_upper_J"]=="10";checks+=1
+    z=modal_replenishment_ratio(["9/4","9/4"],[1,1],["3/2","3/2"],[1,1])
+    assert z["stored_energy_ratio"]==["3/2","3/2"] and z["replenishment_ratio"]==["1","1"];checks+=1
     print(f'{checks}/{checks} conditional frontier checks PASS; witness residual {worst:.3g}')
 
 if __name__=='__main__':
