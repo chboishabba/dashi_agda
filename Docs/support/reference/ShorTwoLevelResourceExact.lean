@@ -538,6 +538,235 @@ theorem radixTable_exact (a w : ℂ) (e : ℕ) (T : Table (2^e) W)
   ext k j
   exact radixRow_exact a e w _ h k.val k.isLt
 
+-- Address geometry used by the concrete reference compiler:
+-- child even/odd embeddings, disjoint pair sweep, logical output
+-- address. Natural addresses here permit the frame theorem to be
+-- stated independently of the ambient target width.
+structure AddressedButterfly where
+  left right : ℕ
+  twiddle : ℂ
+
+def addressAct (a : ℂ) (g : AddressedButterfly) (v : ℕ → ℂ) : ℕ → ℂ :=
+  fun x => if x = g.left then a*(v g.left + g.twiddle*v g.right)
+    else if x = g.right then a*(v g.left - g.twiddle*v g.right)
+    else v x
+
+def addressRun (a : ℂ) : List AddressedButterfly → (ℕ → ℂ) → ℕ → ℂ
+  | [], v => v
+  | g::gs, v => addressRun a gs (addressAct a g v)
+
+theorem addressRun_append (a : ℂ) (gs hs : List AddressedButterfly)
+    (v : ℕ → ℂ) :
+    addressRun a (gs++hs) v = addressRun a hs (addressRun a gs v) := by
+  induction gs generalizing v with
+  | nil => rfl
+  | cons g gs ih => exact ih _
+
+theorem addressRun_frame (a : ℂ) (gs : List AddressedButterfly)
+    (v : ℕ → ℂ) (x : ℕ)
+    (h : ∀ g ∈ gs, x ≠ g.left ∧ x ≠ g.right) :
+    addressRun a gs v x = v x := by
+  induction gs generalizing v with
+  | nil => rfl
+  | cons g gs ih =>
+    change addressRun a gs (addressAct a g v) x = v x
+    rw [ih _ (fun t ht => h t (by simp [ht]))]
+    have hg := h g (by simp)
+    simp [addressAct,hg.1,hg.2]
+
+-- An actual disjoint sweep, not a simultaneous update postulate.
+theorem sweep_pair (a : ℂ) (is : List ℕ) (g : ℕ → AddressedButterfly)
+    (nd : is.Nodup) (sep : ∀ i ∈ is, ∀ j ∈ is, i ≠ j →
+      (g i).left ≠ (g j).left ∧ (g i).left ≠ (g j).right ∧
+      (g i).right ≠ (g j).left ∧ (g i).right ≠ (g j).right)
+    (apart : ∀ i ∈ is, (g i).left ≠ (g i).right)
+    (v : ℕ → ℂ) (k : ℕ) (hk : k ∈ is) :
+    addressRun a (is.map g) v (g k).left =
+      a*(v (g k).left + (g k).twiddle*v (g k).right) ∧
+    addressRun a (is.map g) v (g k).right =
+      a*(v (g k).left - (g k).twiddle*v (g k).right) := by
+  induction is generalizing v with
+  | nil => simp at hk
+  | cons i is ih =>
+    have ni := List.nodup_cons.mp nd
+    have si : ∀ j ∈ is, i ≠ j := fun j hj eq => ni.1 (eq ▸ hj)
+    rcases List.mem_cons.mp hk with eq | hk
+    · subst k
+      have frameL : ∀ t ∈ is.map g, (g i).left ≠ t.left ∧ (g i).left ≠ t.right := by
+        intro t ht
+        obtain ⟨j,hj,rfl⟩ := List.mem_map.mp ht
+        exact ⟨(sep i (by simp) j (by simp [hj]) (si j hj)).1,
+          (sep i (by simp) j (by simp [hj]) (si j hj)).2.1⟩
+      have frameR : ∀ t ∈ is.map g, (g i).right ≠ t.left ∧ (g i).right ≠ t.right := by
+        intro t ht
+        obtain ⟨j,hj,rfl⟩ := List.mem_map.mp ht
+        exact (sep i (by simp) j (by simp [hj]) (si j hj)).2.2
+      simp only [List.map_cons,addressRun]
+      rw [addressRun_frame a _ _ _ frameL, addressRun_frame a _ _ _ frameR]
+      simp [addressAct,Ne.symm (apart i (by simp))]
+    · have hp := ih ni.2 (fun j hj l hl ne => sep j (by simp [hj]) l (by simp [hl]) ne)
+        (fun j hj => apart j (by simp [hj])) (addressAct a (g i) v) hk
+      have hsep := sep k (by simp [hk]) i (by simp) (Ne.symm (si k hk))
+      simpa [addressAct,hsep.1,hsep.2.1,hsep.2.2.1,hsep.2.2.2,addressRun] using hp
+
+def logicalAddress : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | e+1, k => if k < 2^e then 2*logicalAddress e k
+      else 2*logicalAddress e (k-2^e)+1
+
+theorem logicalAddress_bound (e k : ℕ) (hk : k < 2^e) :
+    logicalAddress e k < 2^e := by
+  induction e generalizing k with
+  | zero => simp [logicalAddress]
+  | succ e ih =>
+    rw [pow_succ] at hk ⊢
+    by_cases h : k < 2^e
+    · simp only [logicalAddress,if_pos h]
+      have := ih k h
+      omega
+    · simp only [logicalAddress,if_neg h]
+      have := ih (k-2^e) (by omega)
+      omega
+
+theorem logicalAddress_injective (e k l : ℕ) (hk : k < 2^e)
+    (hl : l < 2^e) (h : logicalAddress e k = logicalAddress e l) : k = l := by
+  induction e generalizing k l with
+  | zero => simp at hk hl; omega
+  | succ e ih =>
+    rw [pow_succ] at hk hl
+    by_cases hk' : k < 2^e <;> by_cases hl' : l < 2^e
+    · simp only [logicalAddress,if_pos hk',if_pos hl'] at h
+      exact ih k l hk' hl' (by omega)
+    · simp only [logicalAddress,if_pos hk',if_neg hl'] at h
+      omega
+    · simp only [logicalAddress,if_neg hk',if_pos hl'] at h
+      omega
+    · simp only [logicalAddress,if_neg hk',if_neg hl'] at h
+      have he := ih (k-2^e) (l-2^e) (by omega) (by omega) (by omega)
+      omega
+
+def addressPair (e : ℕ) (w : ℂ) (addr : ℕ → ℕ) (k : ℕ) : AddressedButterfly :=
+  ⟨addr (2*logicalAddress e k), addr (2*logicalAddress e k+1), w^k⟩
+
+def addressCompile : ℕ → ℂ → (ℕ → ℕ) → List AddressedButterfly
+  | 0, _, _ => []
+  | e+1, w, addr =>
+    addressCompile e (w^2) (fun i => addr (2*i)) ++
+    addressCompile e (w^2) (fun i => addr (2*i+1)) ++
+    (List.range (2^e)).map (addressPair e w addr)
+
+theorem addressCompile_count (e : ℕ) (w : ℂ) (addr : ℕ → ℕ) :
+    (addressCompile e w addr).length = butterflyCount e := by
+  induction e generalizing w addr with
+  | zero => rfl
+  | succ e ih =>
+    simp [addressCompile,butterflyCount,ih,List.length_range]
+    omega
+
+-- Both addresses of every instruction lie in the original chart.
+theorem addressCompile_support (e : ℕ) (w : ℂ) (addr : ℕ → ℕ)
+    (g : AddressedButterfly) (hg : g ∈ addressCompile e w addr) :
+    (∃ i < 2^e, g.left = addr i) ∧ (∃ i < 2^e, g.right = addr i) := by
+  induction e generalizing w addr with
+  | zero => simp [addressCompile] at hg
+  | succ e ih =>
+    simp only [addressCompile,List.mem_append] at hg
+    rw [pow_succ]
+    rcases hg with (he | ho) | hc
+    · obtain ⟨⟨i,hi,hgi⟩,⟨j,hj,hgj⟩⟩ := ih _ _ he
+      exact ⟨⟨2*i,by omega,hgi⟩,⟨2*j,by omega,hgj⟩⟩
+    · obtain ⟨⟨i,hi,hgi⟩,⟨j,hj,hgj⟩⟩ := ih _ _ ho
+      exact ⟨⟨2*i+1,by omega,hgi⟩,⟨2*j+1,by omega,hgj⟩⟩
+    · obtain ⟨k,hk,rfl⟩ := List.mem_map.mp hc
+      have h := logicalAddress_bound e k (List.mem_range.mp hk)
+      exact ⟨⟨2*logicalAddress e k,by omega,rfl⟩,
+        ⟨2*logicalAddress e k+1,by omega,rfl⟩⟩
+
+theorem addressCompile_frame (a : ℂ) (e : ℕ) (w : ℂ) (addr : ℕ → ℕ)
+    (v : ℕ → ℂ) (x : ℕ) (hx : ∀ i < 2^e, x ≠ addr i) :
+    addressRun a (addressCompile e w addr) v x = v x := by
+  apply addressRun_frame
+  intro g hg
+  obtain ⟨⟨i,hi,ei⟩,⟨j,hj,ej⟩⟩ := addressCompile_support e w addr g hg
+  exact ⟨ei ▸ hx i hi,ej ▸ hx j hj⟩
+
+-- Full recursive trace correspondence, for every input in every
+-- injective ambient chart. The output address is explicit; it is
+-- not silently identified with natural Fourier output order.
+theorem addressCompile_exact (a : ℂ) (e : ℕ) (w : ℂ) (addr : ℕ → ℕ)
+    (inj : Function.Injective addr) (v : ℕ → ℂ) (k : ℕ) (hk : k < 2^e) :
+    addressRun a (addressCompile e w addr) v (addr (logicalAddress e k)) =
+      radixRow a e w (fun i => v (addr i)) k := by
+  induction e generalizing w addr v k with
+  | zero => rfl
+  | succ e ih =>
+    let m := 2^e
+    let ev : ℕ → ℕ := fun i => addr (2*i)
+    let od : ℕ → ℕ := fun i => addr (2*i+1)
+    let E := addressRun a (addressCompile e (w^2) ev) v
+    let O := addressRun a (addressCompile e (w^2) od) E
+    have ie : Function.Injective ev := fun i j eq => by
+      have h := inj eq; omega
+    have io : Function.Injective od := fun i j eq => by
+      have h := inj eq; omega
+    have eo : ∀ i j, ev i ≠ od j := fun i j eq => by
+      have h := inj eq; omega
+    have Eexact : ∀ j < m, O (ev (logicalAddress e j)) =
+        radixRow a e (w^2) (fun i => v (ev i)) j := by
+      intro j hj
+      change addressRun a (addressCompile e (w^2) od) E _ = _
+      rw [addressCompile_frame a e (w^2) od E _ (fun i _ => eo _ i)]
+      exact ih _ _ ie _ _ hj
+    have Oexact : ∀ j < m, O (od (logicalAddress e j)) =
+        radixRow a e (w^2) (fun i => v (od i)) j := by
+      intro j hj
+      change addressRun a (addressCompile e (w^2) od) E _ = _
+      rw [ih _ _ io _ _ hj]
+      congr 1
+      funext i
+      exact addressCompile_frame a e (w^2) ev v (od i) (fun l _ => Ne.symm (eo l i))
+    have apart : ∀ j ∈ List.range m,
+        (addressPair e w addr j).left ≠ (addressPair e w addr j).right :=
+      fun j _ => eo _ _
+    have sep : ∀ i ∈ List.range m, ∀ j ∈ List.range m, i ≠ j →
+        (addressPair e w addr i).left ≠ (addressPair e w addr j).left ∧
+        (addressPair e w addr i).left ≠ (addressPair e w addr j).right ∧
+        (addressPair e w addr i).right ≠ (addressPair e w addr j).left ∧
+        (addressPair e w addr i).right ≠ (addressPair e w addr j).right := by
+      intro i hi j hj ne
+      have hrev : logicalAddress e i ≠ logicalAddress e j := fun eq =>
+        ne (logicalAddress_injective e i j (List.mem_range.mp hi) (List.mem_range.mp hj) eq)
+      refine ⟨?_,eo _ _,Ne.symm (eo _ _),?_⟩ <;>
+        intro eq <;> apply hrev <;> have h := inj eq <;> omega
+    rw [pow_succ] at hk
+    by_cases h : k < m
+    · have hp := sweep_pair a (List.range m) (addressPair e w addr)
+        (List.nodup_range) sep apart O k (List.mem_range.mpr h)
+      simp only [addressCompile,addressRun_append,logicalAddress,if_pos h,radixRow]
+      change addressRun a ((List.range m).map (addressPair e w addr)) O
+        (ev (logicalAddress e k)) = _
+      rw [hp.1,Eexact k h,Oexact k h]
+      rfl
+    · have hj : k-m < m := by dsimp [m] at *; omega
+      have hp := sweep_pair a (List.range m) (addressPair e w addr)
+        (List.nodup_range) sep apart O (k-m) (List.mem_range.mpr hj)
+      simp only [addressCompile,addressRun_append,logicalAddress,if_neg h,radixRow]
+      change addressRun a ((List.range m).map (addressPair e w addr)) O
+        (od (logicalAddress e (k-m))) = _
+      rw [hp.2,Eexact _ hj,Oexact _ hj]
+      rfl
+
+theorem addressCompile_fourier (a w : ℂ) (e : ℕ) (v : ℕ → ℂ)
+    (ht : HalfTurn e w) (k : ℕ) (hk : k < 2^e) :
+    addressRun a (addressCompile e w id) v (logicalAddress e k) =
+      fourierRow (2^e) w (a^e) v k := by
+  rw [addressCompile_exact a e w id (fun _ _ h => h) v k hk]
+  exact radixRow_exact a e w v ht k hk
+
+#print axioms addressCompile_count
+#print axioms addressCompile_frame
+#print axioms addressCompile_fourier
+
 #print axioms radixRow_exact
 #print axioms radixTable_exact
 #print axioms butterflyCount_double
