@@ -111,10 +111,12 @@ def reverse_history(args, waves, dt, entropy, velocities, entropy_targets=None):
         forces.append(z["force"]);heats.append(z["heat"])
         checks.append({k:z[k] for k in ("midpoint_replay_relative","field_replay_error","inventory_replay_error")})
     end=[a[i] for i in (5,6,7,8,20)]+[E]
-    residual={k:float(np.linalg.norm(x-y)) for k,x,y in zip(
-        ("field","inventory","momentum","thermal_pool","boundary_charge","entropy"),end,start)}
+    names=("field","inventory","momentum","thermal_pool","boundary_charge","entropy")
+    differences={k:np.asarray(x)-np.asarray(y) for k,x,y in zip(names,end,start)}
+    residual={k:float(np.linalg.norm(d)) for k,d in differences.items()}
     return dict(material_force_schedule=np.asarray(forces),heat_schedule=np.asarray(heats),
-                restoration_residuals=residual,replay_checks=checks,physically_admitted=False)
+                restoration_residuals=residual,restoration_differences=differences,
+                replay_checks=checks,physically_admitted=False)
 
 
 
@@ -165,6 +167,106 @@ def shoot_restoration(args,waves,dt,entropy,velocity_origin,velocity_basis,
                 history=z,physical_admission=False,restoration_certified=False)
 
 
+
+def restored_work_search(common,arm,incident,dt,velocity_origin,velocity_basis,
+                         coefficient_bounds,coordinate_tolerances,force_limit,
+                         heat_limit,best_passive_net_J=None,seeds=(),max_evaluations=40):
+    """Finite joint search in the ACTUAL nonlinear reverse material chart.
+
+    Fixed independent incident samples, same initial state and receiver.
+    For each coefficient vector, infer forces/heat using reverse_history,
+    then independently forward-replay those schedules using same_state.
+    All six return coordinates are constrained separately; finite search
+    and tolerance are numerical only. No physical reachability from a
+    supplied coefficient chart or force/heat box is inferred.
+    best_passive_net_J is an independently justified interval over the
+    entire declared passive class, not a single weak reference.
+    """
+    from solar_earth_p0_same_state import paired_history
+    a,dt,origin,B,box=map(lambda x:np.asarray(x,float),
+                         (incident,dt,velocity_origin,velocity_basis,coefficient_bounds))
+    P=np.asarray(common["momentum"],float); E=np.asarray(common["entropy"],float)
+    names=("field","inventory","momentum","thermal_pool","boundary_charge","entropy")
+    tol=np.array([coordinate_tolerances[k] for k in names],float)
+    if dt.ndim!=1 or not len(dt) or a.ndim!=2 or len(a)!=len(dt) or origin.shape!=(len(dt),*P.shape) or B.ndim!=2 or B.shape[0]!=origin.size or not B.shape[1] or box.shape!=(B.shape[1],2) or not all(np.isfinite(x).all() for x in (a,dt,origin,B,box,tol)) or np.any(dt<=0) or np.any(tol<=0) or np.any(box[:,0]>box[:,1]) or type(max_evaluations)!=int or max_evaluations<1:
+        raise ValueError("whole history chart and separate return tolerances")
+    Fmax=np.broadcast_to(np.asarray(force_limit,float),origin.shape)
+    Qmax=np.broadcast_to(np.asarray(heat_limit,float),(len(dt),*E.shape))
+    if not np.isfinite(Fmax).all() or not np.isfinite(Qmax).all() or np.any(Fmax<0) or np.any(Qmax<0):
+        raise ValueError("explicit finite force and heat support")
+    passive=None if best_passive_net_J is None else np.asarray(best_passive_net_J,float)
+    if passive is not None and (passive.shape!=(2,) or not np.isfinite(passive).all() or passive[0]>passive[1]):
+        raise ValueError("best passive interval")
+    fields=("base","K","L","G","C","x","N","momentum","U","mass","charge","formation",
+            "elements","volumes","tails","heads","area","fields","nu")
+    args=tuple(common[k] for k in fields)+(float(dt[0]),common["other"])
+    V=csr_matrix(arm["receiver_factor"]);Pw=csr_matrix(common["source_ports"])
+    waves=[dict(P=Pw,R=V@V.T,receiver_factor=V,incident=row,eta=arm["eta"]) for row in a]
+    # Only terminal entropy return is requested, not intermediate free resets.
+    targets=[None]*(len(dt)-1)+[E]
+    zero=dict(arm,material_force_schedule=np.zeros_like(origin),heat_schedule=np.zeros_like(Qmax))
+    cache={};best=None;nearest=None;failures=0
+    def evaluate(c):
+        nonlocal best,nearest,failures
+        c=np.asarray(c,float)
+        if c.shape!=(B.shape[1],) or not np.isfinite(c).all() or np.any(c<box[:,0]) or np.any(c>box[:,1]):return None
+        key=tuple(c)
+        if key in cache:return cache[key]
+        if len(cache)>=max_evaluations:return None
+        try:
+            vel=(origin.ravel()+B@c).reshape(origin.shape)
+            z=reverse_history(args,waves,dt,(E,*common["eos"]),vel,targets)
+            F=z["material_force_schedule"];Q=z["heat_schedule"]
+            # Force and heat must both fit the supplied support. Exceeding
+            # it is not a proof of physical infeasibility of another path.
+            if np.any(abs(F)>Fmax) or np.any(abs(Q)>Qmax):raise ValueError("outside supplied actuator support")
+            candidate=dict(arm,material_force_schedule=F,heat_schedule=Q)
+            replay=paired_history(common,[zero,candidate],a,dt)
+            result=replay["candidate"]
+            r=np.array([result["restoration_residuals"][k] for k in names])/tol
+            reverse_r=np.array([z["restoration_residuals"][k] for k in names])/tol
+            if not np.isfinite(r).all() or not np.isfinite(reverse_r).all():
+                raise ValueError("nonfinite restoration")
+            closure=max(float(np.max(r)),float(np.max(reverse_r)))
+            net=np.array(result["net_diagnostic_J"],float)
+            if not np.isfinite(net).all():raise ValueError("nonfinite net")
+            inc=None if passive is None else [float(net[0]-passive[1]),float(net[1]-passive[0])]
+            # Ledger scale includes independently metered work, not only
+            # the possibly tiny net difference.
+            scale=max(abs(result["natural_J"]),abs(result["receiver_J"]),
+                      abs(result["signed_material_work_J"]),abs(result["external_heat_J"]),1e-30)
+            balance=max(abs(result["energy_balance_J"]),abs(result["leakage_identity_error_J"]),
+                        abs(result["max_step_energy_error"]))/scale
+            if not np.isfinite(balance):raise ValueError("nonfinite work residual")
+            eligible=closure<=1 and balance<=1e-7
+            score=float(net[0]) if inc is None else min(float(net[0]),inc[0])
+            item=dict(coefficients=c.tolist(),scaled_return=closure,work_relative_residual=balance,
+                      eligible_numerical_return=bool(eligible),net_J=net.tolist(),incremental_J=inc,
+                      score=score,forward=result,reverse=z,zero_reference=replay["baseline"])
+            if nearest is None or (closure,-score)<(nearest["scaled_return"],-nearest["score"]):nearest=item
+            if eligible and (best is None or score>best["score"]):best=item
+        except (ValueError,RuntimeError,np.linalg.LinAlgError,FloatingPointError) as exc:
+            failures+=1;item=dict(failure=str(exc))
+        cache[key]=item
+        return item
+    center=np.clip(np.zeros(len(box)),box[:,0],box[:,1])
+    for c in (center,box.mean(axis=1),*seeds):evaluate(c)
+    stride=(box[:,1]-box[:,0])/4
+    while len(cache)<max_evaluations and np.max(stride)>1e-10:
+        before=len(cache);old=best if best is not None else nearest
+        c=center.copy() if old is None else np.array(old["coefficients"])
+        for j in range(len(c)):
+            for sign in (-1,1):
+                d=c.copy();d[j]=np.clip(d[j]+sign*stride[j],*box[j]);evaluate(d)
+        now=best if best is not None else nearest
+        if now is old or len(cache)==before:stride/=2
+    return dict(status="NUMERICAL_RESTORED_CANDIDATE" if best is not None else "NO_EVALUATED_RESTORED_CANDIDATE",
+                best=best,nearest_return=nearest,evaluations=len(cache),failed_evaluations=failures,
+                best_passive_unresolved=passive is None,
+                positive_joint_reference=bool(best is not None and passive is not None and best["score"]>0),
+                search_complete=False,physical_admission=False,restoration_certified=False)
+
+
 def selftest():
     from check_path_inertial import graph,fixture
     from solar_earth_p0_path_current import chart
@@ -186,7 +288,17 @@ def selftest():
     h=reverse_history(args,[wave,wave],[dt,dt],(E,*eos),[v,v],[E,E])
     assert h["material_force_schedule"].shape==(2,nv,3,3)
     assert h["restoration_residuals"]["inventory"]<1e-10
-    print("reverse state controls PASS (manufactured, not physical admission)")
+    common=dict(zip(("base","K","L","G","C","x","N","momentum","U","mass","charge","formation",
+        "elements","volumes","tails","heads","area","fields","nu"),args[:19]))
+    common.update(other=args[20],entropy=E,eos=eos,source_ports=V,
+        source_frame_receipt="fixture",state_frame_receipt="fixture")
+    arm=dict(receiver_factor=V,eta=1.,cost_J={k:[0.,0.] for k in
+        ("pump","maintenance","heat_handling","other")})
+    zz=restored_work_search(common,arm,np.zeros((2,1)),[dt,dt],np.zeros((2,*v.shape)),
+        np.zeros((2*v.size,1)),[[0.,0.]],{k:1e-8 for k in h["restoration_residuals"]},
+        1.,1.,max_evaluations=1)
+    assert zz["evaluations"]==1 and not zz["positive_joint_reference"] and zz["best_passive_unresolved"]
+    print("reverse state and whole-work search controls PASS (manufactured, not physical admission)")
 
 
 if __name__=="__main__":selftest()
