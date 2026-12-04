@@ -7,11 +7,15 @@ from check_cut82_guarded_orientation import cofaces
 
 def pair_leakage(S,B):
     """One coherent overlap acquisition per term pair, all active masks."""
+    return _pair_leakage(S,B)
+
+
+def _pair_leakage(S,B,H=None):
     k=len(S.active);r=len(S.outside);z=[Q(0)]*k
     for i,(a,v) in enumerate(S.terms):
         for j,(b,w) in enumerate(S.terms[i:],i):
-            B.pay('pair_leakage_gram',(r+1)**3+len(v)*(3*k+1))
-            c=(1 if i==j else 2)*overlap(a,b)/6**r
+            B.pay('pair_leakage_gram',(0 if H is not None else (r+1)**3)+len(v)*(3*k+1))
+            c=(1 if i==j else 2)*(overlap(a,b) if H is None else H[i][j])/6**r
             if not c:continue
             for e,x in v.items():
                 y=w.get(e,0)
@@ -29,7 +33,10 @@ def close_ready(S,B,cap=256,keep=()):
     Nonzero pairs remain active. A fresh certificate is computed on S;
     no externally supplied or stale mass can authorize a projection.
     """
-    masses=pair_leakage(S,B)
+    return _close_from_masses(S,B,pair_leakage(S,B),cap,keep)
+
+
+def _close_from_masses(S,B,masses,cap=256,keep=()):
     closed=tuple(j for j in S.active if masses[j]==0 and j not in keep)
     if not closed:return S,masses,closed
     active=tuple(j for j in S.active if j not in closed)
