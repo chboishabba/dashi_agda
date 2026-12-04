@@ -1,6 +1,6 @@
 """Compatible finite inertial path transport; manufactured reference, no physical admission."""
 import numpy as np
-from scipy.sparse import csr_matrix, coo_matrix, block_diag, bmat, diags
+from scipy.sparse import csr_matrix, coo_matrix, block_diag, bmat, diags, kron
 from scipy.sparse.linalg import splu
 from solar_earth_p0_path_current import weak_check
 from solar_earth_p0_multifluid import cell
@@ -25,9 +25,10 @@ def velocity_trace(N,volumes,G,tails,heads,area):
     return coo_matrix((w,(i,j)),shape=(ne*k,nv*k*3)).tocsr()
 
 
-def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other):
+def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,heads,area,fields,nu,dt,other,potential=None):
     """Frozen midpoint Lorentz/drag then donor-positive momentum remap.
-    No pressure, reactions, physical face calibration, or external actuation.
+    Optional quadratic density energy, separate from advected thermal storage.
+    No physical equation of state, reactions, or external actuation.
     """
     S,D,J=map(csr_matrix,base);K,L=map(csr_matrix,(K,L));G,C,x,N,P,U,mass,charge,formation,elements,volumes,fields,nu,other=map(lambda a:np.asarray(a,float),(G,C,x,N,P,U,mass,charge,formation,elements,volumes,fields,nu,other))
     nv,k=N.shape;n=len(x);ne=len(G)
@@ -45,16 +46,33 @@ def advance(base,K,L,G,C,x,N,P,U,mass,charge,formation,elements,volumes,tails,he
     Mv,Hv,Jv=[block_diag(a,format='csr') for a in blocks]
     M=block_diag((S,Mv),format='csr');A=bmat([[J-D,-B],[B.T,Jv-Hv]],format='csr')
     x0=np.r_[x,(P/(N[:,:,None]*mass[None,:,None])).ravel()]
+    nvel=nv*k*3; Z=None; mu0=None; alpha=None; ref=None
+    if potential is not None:
+        ref,alpha=map(lambda a:np.asarray(a,float),potential)
+        if ref.shape!=N.shape or alpha.shape!=N.shape or not np.isfinite(ref).all() or not np.isfinite(alpha).all() or np.any(ref<=0) or np.any(alpha<=0): raise ValueError('positive density potential')
+        # mu = alpha*(N-ref); separate compressive store Uc = sum(mu²/alpha)/2.
+        # Z v = dN/dt; its transpose supplies the pressure-like force.
+        Z=kron(csr_matrix(G.T),csr_matrix(np.eye(k)),format='csr')@W
+        mu0=(alpha*(N-ref)).ravel();M=block_diag((M,diags(1/alpha.ravel())),format='csr')
+        A=bmat([[J-D,-B,None],[B.T,Jv-Hv,-Z.T],[None,Z,csr_matrix((nv*k,nv*k))]],format='csr')
+        x0=np.r_[x0,mu0]
     scale=diags(1/np.sqrt(M.diagonal()));Ms=(scale@M@scale).tocsc();As=(scale@A@scale).tocsc();z=x0/scale.diagonal()
-    y=scale@splu((Ms-dt*As/2).tocsc()).solve((Ms+dt*As/2)@z);mid=(x0+y)/2;v=mid[n:];xm=mid[:n]
+    y=scale@splu((Ms-dt*As/2).tocsc()).solve((Ms+dt*As/2)@z);mid=(x0+y)/2;v=mid[n:n+nvel];xm=mid[:n]
     F=dt*(W@v).reshape(ne,k);current=L@(F@charge)/dt
     heat=np.array([dt*(v[3*k*i:3*k*(i+1)]@blocks[1][i]@v[3*k*i:3*k*(i+1)]) for i in range(nv)])
     if np.any(heat< -1e-12*max(np.max(abs(heat)),1e-300)): raise ValueError('negative drag heat')
-    Pmid=N[:,:,None]*mass[None,:,None]*y[n:].reshape(nv,k,3)
+    Pmid=N[:,:,None]*mass[None,:,None]*y[n:n+nvel].reshape(nv,k,3)
     tr=step(N,Pmid,U+heat,mass,charge,formation,elements,G,F,np.zeros((k,0)),np.zeros((nv,0)),np.zeros_like(P),np.zeros(nv))
     if np.any(tr['N']<=0): raise ValueError('reopen depleted species')
     other1=other-dt*(K.T@(D@xm));gauss=K.T@(S@(y[:n]-x))-C@((tr['N']-N)@charge)-(other1-other)
     field=.5*(y[:n]@(S@y[:n])-x@(S@x));kin=float(np.sum(kinetic(tr['N'],tr['P'],mass)-kinetic(N,P,mass)));thermal=float(np.sum(tr['U']-U));chemical=float(np.sum((tr['N']-N)@formation));loss=dt*(xm@(D@xm))
     work=float(dt*(xm@current));force_work=float(dt*(v@(B.T@xm)))
-    frozen_kin=.5*(y[n:]@(Mv@y[n:])-x0[n:]@(Mv@x0[n:]))
-    return dict(state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss),frozen_material_error=float(frozen_kin+heat.sum()-work),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False)
+    frozen_kin=.5*(y[n:n+nvel]@(Mv@y[n:n+nvel])-x0[n:n+nvel]@(Mv@x0[n:n+nvel]))
+    compression=0.;thermo_work=0.;density_error=0.
+    if potential is not None:
+        mu1=(alpha*(tr['N']-ref)).ravel()
+        # Actual remapped inventories, not just the auxiliary state.
+        compression=float(.5*((mu1+mu0)/alpha.ravel())@(mu1-mu0))
+        thermo_work=float(-dt*(mid[n+nvel:]@(Z@v)))
+        density_error=float(np.linalg.norm(mu1-y[n+nvel:]))
+    return dict(compression_change=compression,thermo_work=thermo_work,density_error=density_error,state=y[:n],N=tr['N'],P=tr['P'],U=tr['U'],other=other1,transfer=F,work=work,force_work=force_work,drag_heat=float(heat.sum()),mixing_heat=float(tr['mixing_heat'].sum()),field_change=float(field),kinetic_change=kin,thermal_change=thermal,chemical_change=chemical,loss=float(loss),energy_error=float(field+kin+thermal+chemical+loss+compression),frozen_material_error=float(frozen_kin+heat.sum()-work-thermo_work),gauss_error=float(np.linalg.norm(gauss)),current_error=float(np.linalg.norm(current-B@v)),momentum_remap_error=float(np.linalg.norm(tr['P'].sum(axis=0)-Pmid.sum(axis=0))),physical_admission=False)
