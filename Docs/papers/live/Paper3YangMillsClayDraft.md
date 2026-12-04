@@ -4,7 +4,7 @@ Author: Johl Brown
 Originally initiated: 2026-09-17  
 Version: draft 5 — 2026-12-04, actual conditional marked transport and reflection geometry  
 Status: conditional constructive manuscript and source-written partial results; not a solution of the Clay problem.  
-Source snapshot: #1557 at ca19c32b0738837a510af9b09ece37334b5094a1 (includes the latest source proof); cross-programme donor #1573 at fb6e971cbda852ee14f2c8b7eee102a6f22e6807; original master audit at 57e509d29202b85cbea10964911bd100fa818d81.
+Source snapshot: #1557 at 7b3e50009096e737dcd5563bca042c85b7f8db9e (includes the latest source proof); cross-programme donor #1573 at fb6e971cbda852ee14f2c8b7eee102a6f22e6807; original master audit at 57e509d29202b85cbea10964911bd100fa818d81.
 
 ## Abstract
 
@@ -341,6 +341,21 @@ The repository's actual averaged tree-coordinate chart gives triangular stationa
 
 The localized whitening \(H^{-1/2}=\pi^{-1}\int_0^\infty t^{-1/2}(H+tI)^{-1}dt\) provides the normalized regular fluctuation chart. Actual Laurent symbols, signed trace completion, exact rational sign-node evaluations, local complex preconditioner certificates and constant-term inverse trace tails are available. Constant coefficient extraction integrates finite Laurent products exactly; the nonpolynomial inverse tail and actual vertex errors still require quantitative control. None of these methods is an independent Clay terminal. Uniform generated nonflat interaction and exceptional activity bounds, all-order marked renormalization, and the surviving physical coarse law are the shared source debts; prove only the estimates actually consumed by A/B/C.
 
+### 6.1 Physical retained geometry: thin products cannot substitute for the averaged field
+
+The exact thin F19 product-Haar rechart is valuable for joint marked identities, but its unrenormalized retained link products alone lose the required physical information. This can be quantified on the full original interacting Wilson measure, without a Gaussian approximation. For a straight simple chain of \(L\) fine links \(U_j\), freeze all other fine links and write \(W=\prod_j U_j\), \(P_{j-1}=\prod_{i<j}U_i\). The triangular Haar-preserving flow \(U_j(t)=P_{j-1}^{-1}\exp(tX/L)P_{j-1}U_j\) transports \(W\) to \(\exp(tX)W\). Each original plaquette contains at most one such link. Consequently the actual action along the flow obeys \(|S''|\le6\beta\|X\|^2/L\), and for the exact integrated chain density \(z(W)\) the negative log satisfies
+\[
+ (-\log z)''=\mathbb E[S'']-\operatorname{Var}(S')\le6\beta\|X\|^2/L.
+\]
+Integrating along a shortest geodesic from its global minimum gives \(\operatorname{osc}(-\log z)\le3\beta D_G^2/L\), where \(D_G\) is the diameter in the fixed group metric. This bound is uniform in the frozen exterior. Divide a long chain into chunks of length \(K=\max(1,\lceil3\beta D_G^2/\log2\rceil)\). Conditional on all links outside the chain, the chunk products are independent because no plaquette contains two chain links. Each chunk density is between \(1/2\) and \(2\) relative to Haar. Expanding each as half Haar plus half a probability density bounded by three shows the conditional whole-chain density differs uniformly from Haar by at most \(2^{1-h}\) when \(h\) full chunks are left free, even with other chain factors frozen.
+
+For \(N\) edge-disjoint thin coarse chains of length at least \(L\), condition additionally on the at most \(r\) fine links supporting an original fixed local mark \(F\). Discard at most \(r\) chunks per chain. Let \(\epsilon=2^{1+r-\lfloor L/K\rfloor}\), \(l=(1-\epsilon)^N\), \(u=(1+\epsilon)^N\) when \(\epsilon<1\). Sequential conditional densities and Bayes give the actual projection bound
+\[
+ \|\mathbb E[F\mid W_1,\ldots,W_N]-\mathbb E F\|_\infty
+ \le (u/l-1)\mathbb E|F|.
+\]
+On a logarithmic bare-coupling trajectory and fixed nonzero physical chain length, \(L\asymp a^{-1}\), the error is superpolynomial in \(a\) for polynomially bounded \(N\). For compact smeared fixed-degree original local polynomial marks this estimate applies termwise, including polynomial engineering rescalings and bounded logarithmic mixing. In particular the centered retained reflected Gram of §3.3 for these marks tends to zero if the boundary readout consists solely of such thin products. The full reflected norm may survive in the residual; a nearly Haar thin coarse law is not a gap of the full theory. This quantifies the existing thin-path degeneracy warning and selects the already available translated volume-averaged geometry for the physical marked history. It is consistent with Wilson-line perimeter renormalization (Monahan, Phys. Rev. D 97, 054507 (2018)); it is not a result for smeared or implicit nonlinear averaged links. Their actual uniform interacting bounds, physical noncollapse and decay remain open. See [the full original-law proof §25](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md), commit 7b3e5000.
+
 ## 7. Current source results and verification boundary
 
 The following is a source-linked synopsis of the active programme, not a claim of a complete historical or transitive audit.
@@ -353,7 +368,7 @@ The following is a source-linked synopsis of the active programme, not a claim o
 | [Metric source and half-cylinder](../../physics/YMClayTerminalMetricSourceHalfCylinder20261204.md) | All ten original metric variations and literal slab boundary derivative comparison | Quantum stress and uniform physical influence still open |
 | [Actual slab, same H and curvature](../../physics/YMClayTerminalSlabSameHCurvature20261204.md) | Positive original Wilson transfer, trace removal, spectral comparison, separated curvature floor and coarse/residual pullback | Uniform physical source estimates and matching unpaid |
 | [Weighted Perron weld](../../physics/YMClayTerminalWeightedPerronWeld20261204.md) | Positive weighted influence to physical slab spectral bound | Actual cutoff-uniform row bound open; alternative, not mandatory |
-| [Generated all-depth action and quantum geometry](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md) | Actual finite-depth identities, conditional full-law local composite transport, reflected retained/residual Gram, axial marginal and Laurent geometry | Uniform marked physical history, common adjoint increment and surviving coarse law open |
+| [Generated all-depth action and quantum geometry](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md) | Actual finite-depth identities, conditional full-law local composite transport, reflected retained/residual Gram, axial marginal and Laurent geometry | Thin unrenormalized readout collapse quantified; actual averaged marked physical history, common adjoint increment and surviving coarse law open |
 | [Native regular whitened polymer source](../../physics/YMClayNativeWhitenedPolymerSourceAndReblockingRepair20261203.md) | Actual localized regular fluctuation expansion and corrected reblocking | Uniform nonflat/exceptional iteration not established |
 | [Generated interaction physical endpoint](../../physics/YMClayNativeGeneratedInteractionPhysicalEndpointCut20261202.md) | All-sector collar comparison and weighted localization under explicit perturbation hypotheses | Actual invariant generated class and physical coarse reference unpaid |
 
