@@ -38,5 +38,35 @@ function campaign(Mix){
  }
  return {cases,words,points,inhabited,watchedWitnesses:random,watchedCases:rows.length,rows}
 }
-module.exports={liftSource,pull,lift,campaign};
-if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_mixed_source_certificate_20261129.js'))));
+
+ // Section38: guard the actual majority-lifted source by a new
+ // majority switch. Seed 001 (low bit set) violates exactly one pin.
+function oneDebtSource(n,F){
+ const H=liftSource(n,F),a=H.n+1,b=a+1,c=a+2,P=[[a,b],[a,c],[b,c]];
+ return {n:H.n+3,F:[...P,...H.F.flatMap(d=>P.map(p=>[...p.map(v=>-v),...d]))],
+   seed:1n<<BigInt(H.n),pin:P};
+}
+function oneDebtCampaign(Mix){
+ let cases=0,words=0,neighbourhood=0,seeds=0,seed=3801;
+ const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)};
+ for(let n=1;n<=3;n++)for(let t=0;t<24;t++){
+  const F=seq(rnd(6)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
+  const H=oneDebtSource(n,F);
+  ck(H.F.filter(c=>!Mix.valid([c],H.seed)).length===1,'exactly one original clause occurrence');
+  seeds++;
+  for(let y=0n;y<(1n<<BigInt(H.n));y++){
+   const a=Mix.valid(H.F,y),x=pull(n,y),z=pull(n+1,y)>>BigInt(n)&1n;
+   ck(a===(z===1n&&Mix.valid(F,x)),'one-debt original pullback');words++;
+  }
+  for(let x=0n;x<(1n<<BigInt(n));x++)if(Mix.valid(F,x)){
+   const y=lift(n,x)|(7n<<BigInt(3*n));ck(Mix.valid(H.F,y));neighbourhood++;
+   for(let i=0;i<H.n;i++){
+    const q=y^(1n<<BigInt(i));ck(Mix.valid(H.F,q)&&pull(n,q)===x,'full hull at zero defect');neighbourhood++;
+   }
+  }
+  cases++;
+ }
+ return {cases,words,neighbourhood,seeds};
+}
+module.exports={liftSource,pull,lift,campaign,oneDebtSource,oneDebtCampaign};
+if(require.main===module)console.log(JSON.stringify({majority:campaign(require('./check_pnp_mixed_source_certificate_20261129.js')),oneDebt:oneDebtCampaign(require('./check_pnp_mixed_source_certificate_20261129.js'))}));
