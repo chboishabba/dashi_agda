@@ -547,7 +547,7 @@
     "YangMillsClaySolved": false,
     "clayYangMillsPromoted": false
   },
-  "latestSourceAudit": "272023c53a3166c37fbb90f850cbddbd9db5dd93",
+  "latestSourceAudit": "b9d0378e2a7c61bad94bc4be19b78fccd7fdfbd5",
   "latestSourceProof": "Docs/physics/YMClayAveragedWeightedLocalityOrderedSchwinger20261204.md",
   "controllingTerminals": {
     "A": "Actual selected renormalized joint Schwinger existence and OS",
@@ -628,5 +628,10 @@
     "proof": "7b3e50009096e737dcd5563bca042c85b7f8db9e",
     "paper": "19b8142e27934a0358c92d6c57d0a86934e66de9",
     "scope": "Original straight thin coarse chains conditional density near Haar exponentially in L/beta; conditional projection of fixed local original polynomial marks and compact smeared joint tests collapses for physical chain lengths on logarithmic coupling with polynomially many chains. Not full original Gram collapse or physical gap. Select existing averaged geometry; interacting physical estimates remain open."
+  },
+  "latestFullAveragedFibre": {
+    "proof": "a65fb3630c68620324695999436b23c709b2d43e",
+    "paper": "01fa5d739d3ea60901708594a13ab405d1addfed",
+    "scope": "Actual full first nonlinear averaged fibre conditional polynomial moments with deterministic localized score tests; actual first generated local rescaled covariant Hessian approaches flat Schur K_1 in integrated Lp, O(g) for fixed local tests. Volume uniform on stated rectangles/sides, not all-scale or weighted operator bound. No physical terminal promotion."
   }
 }
