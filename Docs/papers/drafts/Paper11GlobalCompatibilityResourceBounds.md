@@ -91,6 +91,17 @@ Paper 0's ordinary scalar comparison gives a precise reusable constraint on any 
 
 for a fixed polynomial p>=1, then at most ceil(p(L)(b(L)+1) ln 2)+1 stages suffice. Indeed W_j<=W_0 exp(-j/p); eventually W_j<1 and integrality forces zero. If each complete stage costs <=q(L) for a fixed polynomial q, total cost is polynomial. A more general charge-sensitive condition W_(j+1)<=exp(-w_j/P(L))W_j gives total work O(P(L)(1+log W_0)) provided the final-stage charge is bounded separately and no unpaid or zero-progress acquisition loops occur. This is the finite cumulative budget argument, not a proof of its hypotheses for SAT.
 
+**Charge-sensitive discrete budget (including the final stage).** A useful exact alternative avoids real-valued termination thresholds. Suppose W_j are positive integers until the verified zero exit, every acquisition stage has integer charge w_j>=1, and the complete stage charge satisfies
+
+    w_j * W_j <= P(L) * (W_j - W_(j+1)).
+
+Then the potential decreases strictly and the run terminates. For every stage, including the last,
+
+    w_j <= P(L) * (W_j-W_(j+1))/W_j
+        <= P(L) * sum_(r=W_(j+1)+1)^W_j (1/r).
+
+The intervals of integers telescope without overlap, hence the whole acquisition costs at most P(L) H_(W_0) <= P(L)(1+ln W_0). If log W_0 is polynomial in L, this is polynomial. This criterion charges the actual acquisition effort, not just the number of accepted corrections, and pays the last correction as well. It is an elementary consequence of cumulative comparison, not a claim that the existing SAT policy obeys the inequality. The single-debt reduction tests precisely its final-stage premise. A partial stage that refuses or fails must either be counted in the eventual successful stage or explicitly charged to another justified potential; it cannot be erased.
+
 The missing theorem is existence of one actual policy satisfying the above conditions (or another all-in polynomial bound) on ALL inhabited original sources, without hidden witnesses or source-dependent exponents. Use affine exits, exact component separation, signed contractions, collective corrections and nonlinear projection as alternative producers, not as mandatory sequential stages. An initial logarithmic description bound alone is not a bound on the operations required to reduce it. Explicit projection requires charging total literal volume before deduplication, pivot search, retained clauses and reverse receipt storage. A bounded-pair pivot stop controls this part only; the remaining watched residual can still be arbitrary SAT. The one-defect test in §4 makes the last-stage acquisition premise especially clear.
 
 Paper 0 gives the cumulative-budget proof, Paper 9 gives resource accounting and Paper 8 gives consumer-relative sufficiency. None supplies the missing uniform C1 hypothesis.
@@ -155,7 +166,7 @@ The following owners are dependencies, not analogical claims or new premises abo
 | [Paper 10](https://github.com/chboishabba/dashi_agda/blob/80274fc1e6f6f299fb33a30b2847c5dab7f51dbb/Docs/papers/drafts/Paper10SignedCyclotomicMonsterDraft.md) | Lossless signed fibres, exact chart transport | Finite linear intertwiners do not solve nonlinear compatibility |
 | [Hyperfabric universal history](../../roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md) | Actual local-step simulation and productive finite observations | Universality does not imply efficiency or divergence decidability |
 
-The actual [FibreProgramComplexityExact](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/ComputerScience/FibreProgramComplexityExact.agda) defines transitionCount, path sum, peak and head-travel consumers, not an existing polynomial bound on arbitrary paths. [EfficientRecoverableQuotientExact](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Core/EfficientRecoverableQuotientExact.agda) explicitly separates quotient, receipt length, receipt acquisition and reopening. A suitable cost audit for each actual policy run is:
+The actual [FibreProgramComplexityExact](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/ComputerScience/FibreProgramComplexityExact.agda) defines pathTransitionCount, path sum, peak and head-travel consumers, not an existing polynomial bound on arbitrary paths. [EfficientRecoverableQuotientExact](https://github.com/chboishabba/dashi_agda/blob/master/DASHI/Core/EfficientRecoverableQuotientExact.agda) explicitly separates quotient, receipt length, receipt acquisition and reopening. A suitable cost audit for each actual policy run is:
 
     total work = ingress + all acquisition attempts + all transformations
                + all receipt writes/reads + witness reconstruction
