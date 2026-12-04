@@ -41,7 +41,7 @@ for i,j in ((0,1),(0,2),(1,2)):
     b=s.zeros(3); b[i,j]=b[j,i]=1/s.sqrt(2); B.append(b)
 ck('quadratic_basis_square_sum',sum((b*b for b in B),s.zeros(3))==s.Rational(5,3)*s.eye(3))
 x,y,z=s.symbols('x y z', real=True)
-nn=s.Matrix([x,y,z]); P=nn*nn.T/nn.dot(nn); Q=P-s.eye(3)/3
+n=s.Matrix([x,y,z]); P=n*n.T/n.dot(n); Q=P-s.eye(3)/3
 ck('axis_tensor_square_identity',(Q*Q-Q/3-2*s.eye(3)/9).applyfunc(s.simplify)==s.zeros(3))
 # Existing Fibonacci macro on positive pairs, exact rational observer eigenvalues.
 p,q=s.symbols('p q', positive=True)
