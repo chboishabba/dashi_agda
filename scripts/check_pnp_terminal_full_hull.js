@@ -85,5 +85,52 @@ function globalAcquisitionCampaign(Mix){
  }
  return {counts,sum,rows};
 }
-module.exports={liftSource,pull,lift,campaign,oneDebtSource,oneDebtCampaign,globalAcquisitionCampaign};
-if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv[2]==='--global-acquisition'?globalAcquisitionCampaign(Mix):{majority:campaign(Mix),oneDebt:oneDebtCampaign(Mix)}))}
+
+ // Redundant selector guards couple every nonempty original autarky
+ // to an actual witness, but do not change the full-hull language.
+function guardedAutarkySource(n,F,dense=false){
+ let H=oneDebtSource(n,F),m=3*n,extra=[];
+ for(let p of H.pin){
+  for(let i=1;i<=m;i++)for(let l of [i,-i])extra.push([...p,l]);
+  if(dense)for(let i=1;i<=m;i++)for(let j=i+1;j<=m;j++)for(let u of [i,-i])for(let v of [j,-j])extra.push([...p,u,v]);
+ }
+ return {...H,F:H.F.concat(extra),base:H.F,extra:extra.length}
+}
+function guardedAutarkyCampaign(Mix){
+ let cases=0,words=0,autarkies=0,nonempty=0,neighbourhood=0,rows=[],counts={},sum={},seed=4303;
+ const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)};
+ for(let n=1;n<=2;n++)for(let t=0;t<8;t++){
+  let F=seq(1+rnd(4)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),H=guardedAutarkySource(n,F,true);
+  for(let y=0n;y<1n<<BigInt(H.n);y++){
+   ck(Mix.valid(H.F,y)===Mix.valid(H.base,y),'redundant guard semantic equivalence');words++;
+   let A=Mix.orientedAutarky(H.n,H.F,y,new Mix.Work(1000000));autarkies++;
+   if(A.fixed.length){
+    let x=0n;for(let [i,b] of A.fixed)if(b)x|=1n<<BigInt(i);
+    ck(Mix.valid(F,pull(n,x)),'autarky yields literal original witness');nonempty++;
+   }
+  }
+  for(let x=0n;x<1n<<BigInt(n);x++)if(Mix.valid(F,x)){
+   let y=lift(n,x)|(7n<<BigInt(3*n));for(let i=-1;i<H.n;i++){let z=i<0?y:y^(1n<<BigInt(i));ck(Mix.valid(H.F,z));neighbourhood++}
+  }
+  cases++
+ }
+ for(let n of [4,5,6])for(let t=0;t<2;t++){
+  let plant=BigInt(rnd(1<<n)),F=seq(3*n).map(()=>{let ids=[];while(ids.length<3){let i=1+rnd(n);if(!ids.includes(i))ids.push(i)}
+   let c=ids.map(i=>rnd(2)?i:-i);if(!Mix.valid([c],plant))c[0]=-c[0];return c});
+  let H=guardedAutarkySource(n,F,true),B=new Mix.Work(100000000),G=Mix.subsumeSource(H.n,H.F,B);
+  let z=Mix.noGrowthProject(H.n,H.F,new Mix.Work(100000000),true);
+  ck(z.trace.length===0,'dense raw admission obstruction');
+  for(let x of [0n,H.seed,lift(n,plant)|(7n<<BigInt(3*n))])ck(Mix.valid(G,x)===Mix.valid(H.F,x));
+  let q=Mix.jointNormalize(H.n,H.F,new Mix.Work(100000000));
+  rows.push({n,t,clauses:H.F.length,normalized:G.length,width:z.width,rawPivots:z.trace.length,normalizedResidual:q.F.length,terminal:q.terminal});
+  for(let mode of ['frontier-acquire','joint-acquire']){
+   let p=Mix.unitGeometrySolve(H.n,H.F,10000000,mode);
+   ck(p.status!=='EMPTY','planted original source');if(p.status==='WITNESS')ck(Mix.valid(H.F,BigInt(p.witness))&&Mix.valid(F,pull(n,BigInt(p.witness))));
+   counts[mode]??={WITNESS:0,UNKNOWN:0};counts[mode][p.status]++;sum[mode]=(sum[mode]??0)+p.work
+  }
+ }
+ return {cases,words,autarkies,nonempty,neighbourhood,rows,counts,sum}
+}
+
+module.exports={guardedAutarkySource,guardedAutarkyCampaign,liftSource,pull,lift,campaign,oneDebtSource,oneDebtCampaign,globalAcquisitionCampaign};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv[2]==='--guarded-autarky'?guardedAutarkyCampaign(Mix):process.argv[2]==='--global-acquisition'?globalAcquisitionCampaign(Mix):{majority:campaign(Mix),oneDebt:oneDebtCampaign(Mix)}))}
