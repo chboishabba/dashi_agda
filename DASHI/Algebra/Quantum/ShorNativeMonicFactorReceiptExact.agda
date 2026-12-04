@@ -6,7 +6,7 @@ module DASHI.Algebra.Quantum.ShorNativeMonicFactorReceiptExact where
 -- the native representation is a separate remaining obligation.
 open import DASHI.Core.Prelude
 open import Data.List.Base using (length)
-open import Data.Maybe.Base using (just)
+open import Data.Maybe.Base using (just; nothing)
 open import Data.Rational.Base using (ℚ; 0ℚ; 1ℚ)
 import Data.Rational.Properties as RP
 open import Data.Rational.Solver using (module +-*-Solver)
@@ -206,3 +206,80 @@ module Build (family : NativeFactorizationFamily) where
 
   cyclotomicExact : ∀ n → cyclotomic (suc n) ≡ just (1ℚ ∷ tails n)
   cyclotomicExact n rewrite buildExact (suc n) = refl
+
+
+-- Whole-system R1: monicity is an OUTPUT of successful original
+-- divisions, rather than a separate premise on the resulting family.
+headOrZero : Poly → ℚ
+headOrZero [] = 0ℚ
+headOrZero (a ∷ as) = a
+
+monicQuotientEval : ∀ ps rs q →
+  (∀ x → eval x (1ℚ ∷ ps) ⊗ eval x q ≡ eval x (1ℚ ∷ rs)) →
+  Σ Poly (λ qs → trim q ≡ 1ℚ ∷ qs)
+monicQuotientEval ps rs q h with trim q in tq
+... | [] = ⊥-elim (RP.1≢0 (zeroHeadAll 1ℚ rs zeroEval))
+  where
+    zeroEval : ∀ x → eval x (1ℚ ∷ rs) ≡ 0ℚ
+    zeroEval x = trans (sym (h x))
+      (trans (cong (eval x (1ℚ ∷ ps) ⊗_)
+        (trans (sym (evalTrim x q)) (cong (eval x) tq)))
+        (RP.*-zeroʳ _))
+... | a ∷ as with mulLeading 1ℚ ps a as RP.1≢0
+  (canonicalHead a as (subst Canonical tq (trimIdempotent q)))
+...   | cs , prodEq , prodLen = as , cong (_∷ as) headOne
+  where
+    productEval : ∀ x → eval x (mul (1ℚ ∷ ps) (a ∷ as)) ≡ eval x (1ℚ ∷ rs)
+    productEval x = trans (evalMul x (1ℚ ∷ ps) (a ∷ as))
+      (trans (cong (eval x (1ℚ ∷ ps) ⊗_)
+        (trans (sym (cong (eval x) tq)) (evalTrim x q))) (h x))
+
+    canonicalProduct : trim ((1ℚ ⊗ a) ∷ cs) ≡ (1ℚ ⊗ a) ∷ cs
+    canonicalProduct = trimNonzero _ _ (nonzeroProduct 1ℚ a RP.1≢0
+      (canonicalHead a as (subst Canonical tq (trimIdempotent q))))
+
+    literalProduct : (1ℚ ⊗ a) ∷ cs ≡ 1ℚ ∷ rs
+    literalProduct = trans (sym canonicalProduct)
+      (trans (cong trim (sym prodEq))
+        (trans (evalExtensional (mul (1ℚ ∷ ps) (a ∷ as)) (1ℚ ∷ rs) productEval)
+          (trimNonzero 1ℚ rs RP.1≢0)))
+
+    headOne : a ≡ 1ℚ
+    headOne = trans (sym (RP.*-identityˡ a)) (cong headOrZero literalProduct)
+
+exactMonicCanonical : ∀ ps r q →
+  exactQuotient (1ℚ ∷ ps) r ≡ just q → Canonical q
+exactMonicCanonical ps r q h with divide (1ℚ ∷ ps) r in hd
+... | nothing = ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just q → ⊥
+    impossible ()
+... | just (division u []) with h
+...   | refl = ExactMonic.divideCanonical ps r (division u []) hd
+exactMonicCanonical ps r q h | just (division u (a ∷ as)) =
+  ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just q → ⊥
+    impossible ()
+
+exactMonicQuotient : ∀ ps rs q →
+  exactQuotient (1ℚ ∷ ps) (1ℚ ∷ rs) ≡ just q →
+  Σ Poly (λ qs → q ≡ 1ℚ ∷ qs)
+exactMonicQuotient ps rs q h with monicQuotientEval ps rs q
+  (exactQuotientEval (1ℚ ∷ ps) (1ℚ ∷ rs) q h)
+... | qs , eq = qs , trans (sym (exactMonicCanonical ps (1ℚ ∷ rs) q h)) eq
+
+removeMonic : ∀ n ds rs q → MonicTable ds →
+  removeProperDivisors n ds (1ℚ ∷ rs) ≡ just q →
+  Σ Poly (λ qs → q ≡ 1ℚ ∷ qs)
+removeMonic n [] rs .(1ℚ ∷ rs) emptyTable refl = rs , refl
+removeMonic n ((d , 1ℚ ∷ ps) ∷ ds) rs q (monicEntry .d .ps .ds mt) h
+  with divides d n
+... | false = removeMonic n ds rs q mt h
+... | true with exactQuotient (1ℚ ∷ ps) (1ℚ ∷ rs) in he
+...   | nothing = ⊥-elim (impossible h)
+  where
+    impossible : nothing ≡ just q → ⊥
+    impossible ()
+...   | just v with exactMonicQuotient ps rs v he
+...     | vs , refl = removeMonic n ds vs q mt h
