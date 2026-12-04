@@ -62,15 +62,18 @@ def main():
     p.add_argument('--checkpoint',type=Path,required=True)
     p.add_argument('--plan',action='store_true')
     p.add_argument('--resume',action='store_true')
+    p.add_argument('--native-checkpoint',type=Path,
+                   help='completed local native-receipt acceptance checkpoint at the same HEAD')
     a=p.parse_args()
     order=source_order()
     up=a.upstream.resolve();project=up/'formalization'
     dest=a.checkpoint.resolve()
     need(ROOT not in dest.parents and up not in dest.parents,
          'checkpoint must be outside source and upstream trees')
+    native=a.native_checkpoint.resolve() if a.native_checkpoint else None
     if a.plan:
         print(json.dumps({'upstream':UPSTREAM,'mathlib':MATHLIB,'toolchain':TOOLCHAIN,
-                          'modules':order,'timeout_seconds':90},indent=2));return
+                          'modules':order,'native_certificate':str(native) if native else None,'timeout_seconds':90},indent=2));return
     need(shutil.which('lake') is not None,'lake unavailable')
     need(git(ROOT,'status','--porcelain','--untracked-files=all')=='','DASHI tree not clean')
     need(git(up,'rev-parse','HEAD')==UPSTREAM,'upstream revision mismatch')
@@ -103,12 +106,48 @@ def main():
     else:
         need(not dest.exists() and not build.exists(),'choose fresh checkpoint/build path')
         build.mkdir()
+    # Never accept arbitrary user-provided Lean source. Regenerate the
+    # fixed template from the exact accepted public native bytes.
+    generated=None
+    native_identity=None
+    if native is not None:
+        need(native.is_file(),'native checkpoint missing')
+        nr=json.loads(native.read_text())
+        ni=nr['identity']
+        need(nr['status']=='SELECTED_NATIVE-RECEIPT_PASS' and
+             ni['scope']=='native-receipt' and ni['head']==git(ROOT,'rev-parse','HEAD'),
+             'native checkpoint scope/head/status mismatch')
+        stages=nr['stages']
+        names=('native-receipt-kernel','native-receipt-compile','native-receipt-export',
+               'native-receipt-independent-check','native-receipt-lean-source')
+        for name in names:
+            entry=stages[name]
+            need(entry['status']=='PASS' and sha(Path(entry['log']))==entry['log_sha256'],
+                 'native stage mismatch '+name)
+        raw=native.with_name(native.stem+'.stage-3.log')
+        mass=native.with_name(native.stem+'.mass.json')
+        certificate=native.with_name(native.stem+'.certificate.lean')
+        need(sha(raw)==stages[names[2]]['log_sha256'] and
+             sha(mass)==stages[names[3]]['mass_sha256'] and
+             sha(certificate)==stages[names[4]]['certificate_sha256'],
+             'native artifact mismatch')
+        generated=build/'ShorNativeConcreteCertificate.lean'
+        scratch=build/'ShorNativeConcreteCertificate.tmp'
+        scratch.unlink(missing_ok=True)
+        import sys
+        subprocess.run([sys.executable,str(ROOT/'scripts/emit_shor_native_lean_certificate.py'),
+                        str(raw),str(mass),str(scratch)],cwd=ROOT,check=True,timeout=90)
+        need(sha(scratch)==sha(certificate),'regenerated certificate differs')
+        scratch.replace(generated)
+        native_identity={'checkpoint_sha256':sha(native),'native_sha256':sha(raw),
+                         'mass_sha256':sha(mass),'certificate_sha256':sha(generated)}
     dependency_artifacts=[project/'.lake/build/lib/lean/MathlibUpstream/Analysis/DFT.olean',
         project/'.lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean']
     identity={'head':git(ROOT,'rev-parse','HEAD'),'upstream':UPSTREAM,
               'manifest_sha256':sha(manifest),'lean':lean,'upstream_path':str(up),
               'dependency_entry_hashes':{str(p):sha(p) for p in dependency_artifacts},
-              'module_sha256':{n:sha(SOURCE/(n+'.lean')) for n in order}}
+              'module_sha256':{n:sha(SOURCE/(n+'.lean')) for n in order},
+              'native':native_identity}
     if a.resume:
         receipt=json.loads(dest.read_text())
         need(receipt['identity']==identity,'checkpoint identity mismatch')
@@ -118,10 +157,11 @@ def main():
     # Lake paths can be relative to project; preserve that cwd.
     env['LEAN_PATH']=str(build)+os.pathsep+inherited
     retained=a.resume
-    for i,name in enumerate(order,1):
-        path=SOURCE/(name+'.lean')
+    modules=[(n,SOURCE/(n+'.lean'),SOURCE) for n in order]
+    if generated is not None:modules.append(('ShorNativeConcreteCertificate',generated,build))
+    for i,(name,path,source_root) in enumerate(modules,1):
         log=dest.with_name(dest.stem+f'.{i}.log')
-        cmd=['lake','env','lean','--root='+str(SOURCE),
+        cmd=['lake','env','lean','--root='+str(source_root),
              '-o',str(build/(name+'.olean')),str(path)]
         # lake env sets its own LEAN_PATH, so invoke env inside it.
         cmd=['lake','env','env','LEAN_PATH='+env['LEAN_PATH']]+cmd[2:]
@@ -129,7 +169,7 @@ def main():
         old=receipt['stages'].get(name,{})
         if retained and old.get('status')=='PASS' and artifact.is_file() and log.is_file() and \
                 sha(artifact)==old.get('olean_sha256') and sha(log)==old.get('log_sha256'):
-            print(f'{i}/{len(order)} {name}: retained PASS',flush=True)
+            print(f'{i}/{len(modules)} {name}: retained PASS',flush=True)
             continue
         # A failed or changed predecessor invalidates all later local
         # stages, even when their individual logs still exist.
@@ -163,7 +203,12 @@ def main():
          'upstream changed')
     need(all(sha(Path(p))==h for p,h in identity['dependency_entry_hashes'].items()),
          'dependency entry artifact changed')
-    receipt['status']='FOCUSED_LEAN_PASS';save(dest,receipt)
+    if native_identity is not None:
+        need(sha(native)==native_identity['checkpoint_sha256'] and
+             sha(raw)==native_identity['native_sha256'] and sha(mass)==native_identity['mass_sha256'] and
+             sha(generated)==native_identity['certificate_sha256'],'native inputs changed')
+    receipt['status']='FOCUSED_LEAN_NATIVE_CERTIFICATE_PASS' if native_identity else 'FOCUSED_LEAN_PASS'
+    save(dest,receipt)
     print(receipt['status'],flush=True)
     return 0
 
