@@ -1,6 +1,8 @@
 import ShorCanonicalComplexCharacterExact
 import ShorFiniteTicketMeasurementExact
 import ShorTwoLevelResourceExact
+import ShorJointPermutationRealizationExact
+import ShorDenseRootInterpretationExact
 import ShorGridLawCouplingExact
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Data.List.OfFn
@@ -247,6 +249,83 @@ theorem canonical_radix_original_observation (e W : ℕ) (N : ℕ+)
       eventLaw compiled hC event = eventLaw original hO event :=
   radix_original_observation e W N hN butterflyScale
     (butterflyScale_power e N hN) (canonicalHalfTurn e N hN) p T hT event
+
+-- The canonical scale and root instantiate the finite unitary library
+-- without an extra phase or normalization witness.
+theorem butterflyScale_real : star butterflyScale = butterflyScale := by
+  exact alphaReal (2 : ℕ+)
+
+theorem butterflyScale_unit : butterflyScale*butterflyScale +
+    butterflyScale*butterflyScale = 1 := by
+  have h := alphaSquared (2 : ℕ+)
+  change butterflyScale^2 = 1/(2:ℂ) at h
+  rw [pow_two] at h
+  linear_combination 2*h
+
+theorem canonicalRoot_unit (N : ℕ+) : star (root N)*root N = 1 := by
+  rw [DASHI.ShorDenseRootInterpretationExact.root_star_power,
+    ← pow_succ, show (N:ℕ)-1+1 = (N:ℕ) by have h := N.pos; omega,
+    (rootPrimitive N).pow_eq_one]
+
+section JointCanonical
+open DASHI.ShorTwoLevelResourceExact
+open DASHI.ShorJointPermutationRealizationExact
+
+def toCanonicalIndex (e : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e) :
+    Fin (2^e) → ZMod N := fun i => ZMod.finEquiv N (Fin.cast hN.symm i)
+
+def readCanonical (e W : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
+    (T : Matrix (ZMod N) (Fin W) ℂ) : Table (2^e) W :=
+  fun i j => T (toCanonicalIndex e N hN i) j
+
+theorem readCanonical_fourier (e W : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
+    (T : Matrix (ZMod N) (Fin W) ℂ) :
+    literalTable butterflyScale (root N) e (readCanonical e W N hN T) =
+      readCanonical e W N hN (transform N T) := by
+  ext i j
+  exact literalTable_canonical e W N hN butterflyScale
+    (butterflyScale_power e N hN) T i j
+
+-- One canonical joint trace for both Fourier stages and the actual
+-- row-local permutation. No whole Fourier map as a primitive.
+theorem canonical_joint_prefix (e W : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
+    (p : ZMod N → Equiv.Perm (Fin W)) :
+    ∃ s : Stages (2^e) W, ∀ T : Matrix (ZMod N) (Fin W) ℂ,
+      jointRun s.trace (readCanonical e W N hN T) =
+        readCanonical e W N hN
+          (transform N (permuteTarget p (transform N T))) := by
+  obtain ⟨s,h⟩ := joint_fourier_prefix (e := e) (W := W) butterflyScale (root N)
+    butterflyScale_real butterflyScale_unit (canonicalRoot_unit N)
+    (canonicalHalfTurn e N hN) (fun i => p (toCanonicalIndex e N hN i))
+  refine ⟨s,?_⟩
+  intro T
+  rw [stages_exact,h,readCanonical_fourier]
+  have hperm : (fun i j => readCanonical e W N hN (transform N T) i
+      (p (toCanonicalIndex e N hN i) j)) =
+      readCanonical e W N hN (permuteTarget p (transform N T)) := rfl
+  rw [hperm,readCanonical_fourier]
+
+-- The original clean-slot convention is 0 <-> 1+(base^x mod L).
+-- This is a semantic Nat expression, not a claim that exponentiation
+-- or the row-controlled swap costs one elementary physical gate.
+def residueSlot (L base x : ℕ) (hL : 0 < L) : Fin (L+1) :=
+  ⟨1+base^x % L,by have h := Nat.mod_lt (base^x) hL; omega⟩
+
+def originalOracle (N : ℕ+) (L base : ℕ) (hL : 0 < L) :
+    ZMod N → Equiv.Perm (Fin (L+1)) :=
+  fun x => Equiv.swap 0 (residueSlot L base x.val hL)
+
+theorem canonical_original_joint_prefix (e : ℕ) (N : ℕ+)
+    (hN : (N:ℕ)=2^e) (L base : ℕ) (hL : 0 < L) :
+    ∃ s : Stages (2^e) (L+1), ∀ T : Matrix (ZMod N) (Fin (L+1)) ℂ,
+      jointRun s.trace (readCanonical e (L+1) N hN T) =
+        readCanonical e (L+1) N hN
+          (transform N (permuteTarget (originalOracle N L base hL) (transform N T))) :=
+  canonical_joint_prefix e (L+1) N hN (originalOracle N L base hL)
+
+#print axioms canonical_joint_prefix
+#print axioms canonical_original_joint_prefix
+end JointCanonical
 
 #print axioms canonical_radix_original_observation
 
