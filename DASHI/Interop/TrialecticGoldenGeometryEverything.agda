@@ -6,3 +6,5 @@ import DASHI.Reasoning.TrialecticKernel5ReflectionCodecExact
 import DASHI.Reasoning.TrialecticGlobalReflectionRechartExact
 import DASHI.Interop.NonaryJProjective13ChartExact
 import DASHI.Moonshine.GoldenRatioQuadraticObserverGapExact
+
+import DASHI.Interop.IndexedZeroPuncturedQuarterTurnConsumerExact
