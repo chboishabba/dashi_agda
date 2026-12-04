@@ -81,7 +81,7 @@ theorem literalTable_canonical (e W : ℕ) (N : ℕ+)
   unfold literalTable fourierRow transform
   rw [ha, Matrix.mul_apply, Finset.mul_sum]
   let equiv : Fin (2^e) ≃ ZMod N :=
-    (Fin.castIso hN.symm).trans (ZMod.finEquiv N).toEquiv
+    (Equiv.cast (congrArg Fin hN.symm)).trans (ZMod.finEquiv N).toEquiv
   calc
     (∑ i in Finset.range (2^e),
       alpha N * (root N ^ (k.val*i) *
@@ -106,6 +106,50 @@ theorem literalTable_canonical (e W : ℕ) (N : ℕ+)
           exact pow_eq_pow_mod (k.val*i.val) (rootPrimitive N).pow_eq_one
         rw [hchar]
         ring
+
+-- For the canonical primitive root the half-turn follows from the
+-- exact root order: its square is one, but it is not one.
+open DASHI.ShorTwoLevelResourceExact in
+theorem canonicalHalfTurn (e : ℕ) (N : ℕ+) (hN : (N : ℕ) = 2^e) :
+    HalfTurn e (root N) := by
+  cases e with
+  | zero => trivial
+  | succ e =>
+    change root N ^ (2^e) = -1
+    have hp : 0 < (2:ℕ)^e := by positivity
+    have hm : (2:ℕ)^e < (N : ℕ) := by
+      rw [hN, pow_succ]
+      omega
+    have hn := (rootPrimitive N).pow_ne_one_of_pos_of_lt hp hm
+    have hs : (root N ^ (2^e))^2 = 1 := by
+      rw [← pow_mul, ← pow_succ, ← hN]
+      exact (rootPrimitive N).pow_eq_one
+    have hz : (root N ^ (2^e)-1)*(root N ^ (2^e)+1) = 0 := by
+      linear_combination hs
+    rcases mul_eq_zero.mp hz with h | h
+    · exact (hn (sub_eq_zero.mp h)).elim
+    · linear_combination h
+
+-- Positive normalization: real square roots multiply over nonnegative
+-- inputs, so the same fixed butterfly scale realizes alpha at every
+-- power of two. This does not use a supplied normalized matrix.
+theorem sqrt_two_power (e : ℕ) :
+    Real.sqrt ((2:ℝ)^e) = (Real.sqrt 2)^e := by
+  induction e with
+  | zero => simp
+  | succ e ih =>
+    rw [pow_succ, Real.sqrt_mul (by positivity), ih, pow_succ]
+
+def butterflyScale : ℂ := 1 / (Real.sqrt 2 : ℂ)
+
+theorem butterflyScale_power (e : ℕ) (N : ℕ+) (hN : (N : ℕ) = 2^e) :
+    butterflyScale^e = alpha N := by
+  unfold butterflyScale alpha
+  rw [div_pow, one_pow]
+  have hn : (N : ℝ) = (2:ℝ)^e := by
+    exact_mod_cast hN
+  rw [show Real.sqrt (N:ℝ) = (Real.sqrt 2)^e by rw [hn, sqrt_two_power]]
+  norm_cast
 
 -- Row and target addressing remain on the full original state.
 -- No assumption of a pre-normalized probability table is introduced.
@@ -173,9 +217,11 @@ theorem radix_original_observation (e W : ℕ) (N : ℕ+)
   dsimp
   have hO : 0 < totalMass (transform N (permuteTarget p (transform N T))) := by
     rwa [totalMassPreserved, permuteTarget_mass, totalMassPreserved]
-  have hEq := radixCanonical_exact e W N hN a ha ht
-    (permuteTarget p (radixCanonical e W N hN a T))
-  rw [radixCanonical_exact e W N hN a ha ht T] at hEq
+  have hEq : radixCanonical e W N hN a
+      (permuteTarget p (radixCanonical e W N hN a T)) =
+      transform N (permuteTarget p (transform N T)) := by
+    rw [radixCanonical_exact e W N hN a ha ht,
+      radixCanonical_exact e W N hN a ha ht T]
   have hC : 0 < totalMass (radixCanonical e W N hN a
       (permuteTarget p (radixCanonical e W N hN a T))) := by
     rwa [hEq]
