@@ -462,3 +462,23 @@ pathStaticDragWork d v = R.solve-∀ d v
 pathInertialRemapLedger : (k0 k1 u0 u1 h : ℚ) →
   (k1 - k0) + (u1 - u0 - h) ≡ (k1 + u1) - (k0 + u0) - h
 pathInertialRemapLedger k0 k1 u0 u1 h = R.solve-∀ k0 k1 u0 u1 h
+
+
+-- Quadratic density-energy store, scaled by two.  Reference inventory r
+-- is fixed during transport; alpha is the declared positive stiffness.
+pathDensityDiscreteGradient : (a r n0 n1 : ℚ) →
+  a * (n1 - r) * (n1 - r) - a * (n0 - r) * (n0 - r)
+  ≡ (a * (n1 - r) + a * (n0 - r)) * (n1 - n0)
+pathDensityDiscreteGradient a r n0 n1 = R.solve-∀ a r n0 n1
+
+-- Thermodynamic work is the negative of the storage increment when the
+-- same flux supplies the discrete-gradient pairing. The identity is
+-- independent of the quadratic choice if the chain rule is supplied.
+pathDensityExchange : (mu f dt : ℚ) →
+  (0ℚ - dt * mu * f) + mu * (dt * f) ≡ 0ℚ
+pathDensityExchange mu f dt = R.solve-∀ mu f dt
+
+-- Internal heat and density stores must not be counted twice.
+pathDensityLedger : (e k u c l w : ℚ) →
+  (e + k + l - w) + (u + c + w) ≡ e + k + u + c + l
+pathDensityLedger e k u c l w = R.solve-∀ e k u c l w
