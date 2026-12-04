@@ -17,6 +17,7 @@ import Data.Nat.DivMod as DM
 import Data.Nat.Solver as NatSolver
 open NatSolver.+-*-Solver using () renaming (solve to natSolve; _:+_ to _:+N_; _:*_ to _:*N_; con to conN; _:=_ to _:=N_)
 import DASHI.Algebra.Quantum.ShorCyclicPhaseAmplitudeQFTExact as A
+import DASHI.Algebra.Quantum.ShorNativeDegreePositiveExact as Degree
 import DASHI.Algebra.Quantum.ShorFiniteVectorAmplitudeRegisterExact as V
 import DASHI.Algebra.Quantum.ShorCyclicCharacterResolutionExact as R
 open import DASHI.Algebra.Quantum.ShorNativeBinomialApartExact using (differenceAdd; predLe; natQ)
@@ -794,6 +795,25 @@ module AtDimension (n : Nat) where
       E.alphaR *R E.alphaR ≡ D.beta
     alphaSquareOfReal real = trans (cong (_*R E.alphaR) (sym real)) alphaNorm
 
+    -- The exact remaining phase relation has no positivity/sign
+    -- premise. Transport it through the ORIGINAL folded alpha.
+    alphaRealOfPhase : H ≡ iRoot *R star H → star E.alphaR ≡ E.alphaR
+    alphaRealOfPhase phase = finish (trans (cong star alphaParts)
+      (trans (S.starMul (scalar E.inverseDenominator) (factor *R H))
+        (trans (cong₂ _*R_ (starScalar E.inverseDenominator) (S.starMul factor H))
+          (cong (scalar E.inverseDenominator *R_)
+            (trans (cong (_*R star H) starFactor)
+              (trans (cong (_*R star H)
+                (trans (D.addComm one iRoot) (sym iFactor)))
+                (trans (cong (_*R star H) (D.mulComm iRoot factor))
+                  (trans (D.mulAssoc factor iRoot (star H))
+                    (cong (factor *R_) (sym phase)))))))))
+      )
+      where
+        finish : star E.alphaR ≡ scalar E.inverseDenominator *R (factor *R H) →
+          star E.alphaR ≡ E.alphaR
+        finish h = trans h (sym alphaParts)
+
   module Normalized (alphaSquare : C.mulR E.alphaR E.alphaR ≡ D.beta)
     (alphaReal : star E.alphaR ≡ E.alphaR) where
     norm : D.Characters.scale *R K.sum K.indices (λ _ → one) ≡ one
@@ -982,12 +1002,20 @@ module AtDimension (n : Nat) where
   -- The magnitude theorem pays alphaSquare. Keep the older independent
   -- scalar and matrix routes for acceptance; reality and nontriviality
   -- are still checked, and physical positivity is a separate receiver.
+  nontrivialUniform : ¬ (one ≡ z)
+  nontrivialUniform = nontrivialFromDegree (Degree.degreePositive (fourIndex n))
+
+  fromPhase : FoldedMagnitude.H ≡ FoldedMagnitude.iRoot *R star FoldedMagnitude.H → Admission
+  fromPhase phase = fromScalar nontrivialUniform
+    (FoldedMagnitude.alphaSquareOfReal real) real
+    where
+      real = FoldedMagnitude.alphaRealOfPhase phase
+
   admit : Maybe Admission
-  admit with D.decReduced one z
-  ... | yes _ = nothing
-  ... | no nz with D.decReduced (star E.alphaR) E.alphaR
-  ...   | yes real = just (fromScalar nz (FoldedMagnitude.alphaSquareOfReal real) real)
-  ...   | no _ = nothing
+  admit with D.decReduced (star E.alphaR) E.alphaR
+  ... | yes real = just (fromScalar nontrivialUniform
+    (FoldedMagnitude.alphaSquareOfReal real) real)
+  ... | no _ = nothing
 
   fromDegreeAndReal : 0 < length D.O.ps → star E.alphaR ≡ E.alphaR → Admission
   fromDegreeAndReal degree real =
