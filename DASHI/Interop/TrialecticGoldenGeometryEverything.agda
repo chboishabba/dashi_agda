@@ -59,3 +59,5 @@ import DASHI.Physics.QuantumSensors.NVJointAxialTensorReadoutExact
 import DASHI.Physics.QuantumSensors.NVExcitedDoubletInvariantExact
 
 import DASHI.Physics.QuantumSensors.NVFiveLevelSourceSteadyAndHistoryExact
+
+import DASHI.Physics.QuantumSensors.NVCayleyTotalReciprocalExact
