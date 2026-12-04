@@ -164,3 +164,33 @@ module GuardedRoute {Input History Route : Set}
 -- changed GEMM layouts, exact floating guards and output ownership remain
 -- separate executed acceptance. Composition does not imply a compact
 -- representation of arbitrary live nonlinear transition functions.
+
+
+-- Resident layer revision: retain a complete actual boundary, not a
+-- hash, projection or a frozen history approximation. An independently
+-- admitted boundary equality discharges the whole affected suffix.
+module RevisionCut {A : Set} where
+  reopen : (prefix suffix : List (A → A)) (x h : A) →
+    run prefix x ≡ h →
+    run (prefix ++ suffix) x ≡ run suffix h
+  reopen prefix suffix x h e =
+    trans (splitRun prefix suffix x) (cong (run suffix) e)
+
+  reopenChanged : (prefix oldSuffix newSuffix : List (A → A)) (x h : A) →
+    run prefix x ≡ h →
+    run (prefix ++ oldSuffix) x ≡ run oldSuffix h →
+    run (prefix ++ newSuffix) x ≡ run newSuffix h
+  reopenChanged prefix oldSuffix newSuffix x h e _ =
+    reopen prefix newSuffix x h e
+
+  commonBoundary : (prefix₀ prefix₁ suffix : List (A → A)) (x₀ x₁ : A) →
+    run prefix₀ x₀ ≡ run prefix₁ x₁ →
+    run (prefix₀ ++ suffix) x₀ ≡ run (prefix₁ ++ suffix) x₁
+  commonBoundary prefix₀ prefix₁ suffix x₀ x₁ e =
+    trans (splitRun prefix₀ suffix x₀)
+      (trans (cong (run suffix) e) (sym (splitRun prefix₁ suffix x₁)))
+
+-- This theorem is the literal reusable layer-boundary consumer of
+-- splitRun. Native alias/parameter revision identity, input identity,
+-- surviving storage and source operation order are the actual producers
+-- of its premise; observed floating arithmetic is admitted separately.
