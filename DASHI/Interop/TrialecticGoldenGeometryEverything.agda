@@ -95,3 +95,5 @@ import DASHI.Foundations.GoldenWindowPairedBondWitnessExact
 import DASHI.Physics.QuantumSensors.GoldenPairedSpringLowerBoundExact
 
 import DASHI.Physics.QuantumSensors.NVSevenLevelDensityActionExact
+
+import DASHI.Physics.QuantumSensors.NVSevenLevelShelfPathFactorizationExact
