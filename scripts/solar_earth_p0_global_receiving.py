@@ -145,7 +145,19 @@ def selftest():
     w=covariance_work(a,C)
     assert np.isclose(w["receiver"]+w["environment"],w["admitted"])
     assert w["admitted"]<=w["incident"]+1e-8
-    print("40 scalar/matrix assertions PASS",flush=True)
+    # Exact common-rank reference: same full and projected scalar history.
+    P=B=ports(1,[0]);S=csr_matrix([[1.]]);J=csr_matrix((1,1))
+    models={k:(S,csr_matrix([[d]]),J,P,B) for k,d in
+            zip(("median","day","night"),(.3,.6,.9))}
+    model,admit,audit=common_history_projection(models,[1.],1)
+    assert audit["rank"]==1 and max(x["receiver_operator_error"] for x in audit["spectral_audit"])<1e-10
+    path=np.array([[0.,0.],[.1,.1],[0.,0.]])
+    dt=np.array([.5,.5]);incident=np.ones((2,1))
+    z=full_reference_periodic(models,path,dt,incident)
+    from solar_earth_p0_material_path import periodic
+    y=periodic(path,dt,incident,model,lambda q:0.,np.zeros((2,2)),1.,1.)
+    assert z["resolved"] and np.isclose(z["receiver"],y["receiver"]) and np.isclose(z["natural"],y["natural"])
+    print("42 scalar/matrix and full-reference history controls PASS",flush=True)
 
 def save(p,data):
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -268,11 +280,12 @@ def full_reference_periodic(models,path,dt,incident,max_iterations=80):
         abs(work["residual"])<=1e-7*max(1.,work["incident"]) and
         abs(work["storage"])<=1e-7*max(1.,work["incident"]) and
         work["field_return_energy_norm"]<=1e-7*max(1.,work["initial_energy_norm"]))
+    if not all(np.isfinite(x) for x in work.values()):raise ValueError("nonfinite full replay ledger")
     work["physical_admission"]=False
     return work
 
 
-def reference_history_search(models,case,checkpoint=None):
+def reference_history_search(models,case,checkpoint=None,resume=None):
     """Actual global REFERENCE matrix history search, no physical actuator.
 
     One unit incident WORK per scenario, fixed artificial source columns,
@@ -282,9 +295,10 @@ def reference_history_search(models,case,checkpoint=None):
     """
     from solar_earth_p0_path_frontier import joint_periodic_search
     f=float(case["reference_frequency_Hz"]);steps=case["steps"]
-    if not np.isfinite(f) or f<=0 or type(steps)!=int or steps<8:
+    channels=case["reference_source_columns"]
+    if case.get("scope")!="NORMALIZED_GLOBAL_REFERENCE_ONLY_NOT_PHYSICAL_CONTROL" or not np.isfinite(f) or f<=0 or type(steps)!=int or steps<8 or not channels or len(set(channels))!=len(channels):
         raise ValueError("reference history support")
-    model,admit,audit=common_history_projection(models,case["snapshot_frequencies_Hz"],case["rank"])
+    model,admit,audit=common_history_projection(models,case["snapshot_frequencies_Hz"],case["rank"]) if resume is None else (None,None,resume["projection"])
     n=models["median"][3].shape[1];T=1/f;dt=np.full(steps,T/steps)
     # Dimensionless closed reference simplex basis, not an intervention
     # schedule in calibrated atmosphere coordinates.
@@ -298,25 +312,31 @@ def reference_history_search(models,case,checkpoint=None):
         a/=np.sqrt(dt@np.sum(a*a,axis=1))
         scenarios.append(dict(incident=a,model=model,potential=lambda q:0.,
             drag=np.zeros((2,2)),efficiency=1.,recovery=1.,other_cost=lambda path:0.))
-    z=joint_periodic_search(origin,basis.reshape(-1,2),[[0.,1.],[0.,1.]],
-        [[0.,0.],[1.,0.],[0.,1.]],dt,scenarios,admit,
-        seeds=([1.,0.],[0.,1.],[.5,.5]),max_evaluations=case["max_evaluations"])
-    if z.get("best") is not None:
-        p=np.asarray(z["best"]["path"])
-        drag_action=float(np.sum(np.sum(np.diff(p,axis=0)**2,axis=1)/dt))
-        margin=min(a["incremental"] for a in z["best"]["arms"])
-        z["best"]["reference_drag_action"]=drag_action
-        z["best"]["break_even_identity_drag_scale"]=max(0.,margin)/drag_action if drag_action>0 and margin>0 else None
-        z["best"]["positive_zero_cost_margin"]=margin>0
-    result=dict(scope="ACTUAL_ASSEMBLED_REFERENCE_HISTORY_NOT_PHYSICAL_TRAJECTORY",
-                projection=audit,search=z,case=case,unit_incident_work_per_scenario=1,
-                actual_source_covariance=None,actual_control_metric=None,
-                actual_restored_physical_trajectory=None,physical_admission=False,
-                full_replay=dict(status="PENDING" if z.get("best") is not None else "NO_REDUCED_CANDIDATE",rows=[]))
+    if resume is None:
+        z=joint_periodic_search(origin,basis.reshape(-1,2),[[0.,1.],[0.,1.]],
+            [[0.,0.],[1.,0.],[0.,1.]],dt,scenarios,admit,
+            seeds=([1.,0.],[0.,1.],[.5,.5]),max_evaluations=case["max_evaluations"])
+        if z.get("best") is not None:
+            p=np.asarray(z["best"]["path"])
+            drag_action=float(np.sum(np.sum(np.diff(p,axis=0)**2,axis=1)/dt))
+            margin=min(a["incremental"] for a in z["best"]["arms"])
+            z["best"]["reference_drag_action"]=drag_action
+            z["best"]["break_even_identity_drag_scale"]=margin/drag_action if drag_action>0 and margin>0 else None
+            z["best"]["positive_zero_cost_margin"]=margin>0
+        result=dict(scope="ACTUAL_ASSEMBLED_REFERENCE_HISTORY_NOT_PHYSICAL_TRAJECTORY",
+                    projection=audit,search=z,case=case,unit_incident_work_per_scenario=1,
+                    actual_source_covariance=None,actual_control_metric=None,
+                    actual_restored_physical_trajectory=None,physical_admission=False,
+                    full_replay=dict(status="PENDING" if z.get("best") is not None else "NO_REDUCED_CANDIDATE",rows=[]))
+    else:
+        if resume.get("case")!=case:raise ValueError("trajectory case differs")
+        result=resume;z=result["search"]
     if checkpoint is not None:checkpoint(result)
     if z.get("best") is not None:
         p=np.asarray(z["best"]["path"])
         for i,sc in enumerate(scenarios):
+            if any(row["scenario"]==i for row in result["full_replay"]["rows"]):continue
+            print(json.dumps({"stage":"full_reference_replay","scenario":i,"total":len(scenarios)}),flush=True)
             try:
                 arms=[full_reference_periodic(models,np.tile(q,(steps+1,1)),dt,sc["incident"],
                     case.get("max_full_iterations",80)) for q in ([0.,0.],[1.,0.],[0.,1.])]
@@ -370,11 +390,16 @@ def main():
               limitations=["restricted IGRF return band","PEC ground","near-vacuum 98–150 km",
               "reference c line speed and impedance","unit artificial source and receiver ports",
               "no observed external wave covariance or reachability","no full restored cycle"])
+    resume=None
+    if a.trajectory_case is not None:
+        hashes[str(a.trajectory_case)]=hashlib.sha256(a.trajectory_case.read_bytes()).hexdigest()
+        for name in ("solar_earth_p0_path_frontier.py","solar_earth_p0_material_path.py","solar_earth_p0_source_backreaction.py","solar_earth_p0_boundary_weld.py"):
+            hashes[name]=hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
     if a.out.exists():
-        if a.trajectory_case is not None:raise ValueError("trajectory output already exists; retain prior result")
         old=json.loads(a.out.read_text())
-        if old["config"]!=config: raise ValueError("checkpoint configuration differs")
-        data=old
+        if old.get("config")!=config: raise ValueError("checkpoint configuration differs")
+        if a.trajectory_case is None:data=old
+        else:resume=old
     inp=json.loads(a.input.read_text());table=np.loadtxt(a.profile,delimiter=",",skiprows=1)
     rows=samples(inp["coeffs"] if isinstance(inp,dict) else inp,a.nlat,a.nlon,a.segments)
     _,times=flight_profile(rows,SPEED_CEILING_M_S)
@@ -391,10 +416,10 @@ def main():
     if a.trajectory_case is not None:
         case=json.loads(a.trajectory_case.read_text())
         def checkpoint(result):
-            result["input_hashes"]=hashes
+            result["input_hashes"]=hashes;result["config"]=config
             save(a.out,result)
-        result=reference_history_search(models,case,checkpoint)
-        result["input_hashes"]=hashes
+        result=reference_history_search(models,case,checkpoint,resume)
+        result["input_hashes"]=hashes;result["config"]=config
         save(a.out,result)
         print(json.dumps({"scope":result["scope"],"status":result["search"]["status"]}),flush=True)
         return
