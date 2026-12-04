@@ -160,6 +160,19 @@ module GuardedRoute {Input History Route : Set}
       (cong (Future.trace step₁ route₁ us) (sym (stepSame u h e))))
       (Future.cong₂ _∷_ (sym e) (guardedTrace rest))
 
+  -- The observation may use the revised mixture weights. Evaluate it
+  -- against the retained original incoming histories, not the original
+  -- output; route equality alone does not imply output equality.
+  reweightedTrace : ∀ {Output : Set}
+    (observe₁ : Input → History → Output) {us h} →
+    SameTrace us h →
+    Future.trace step₁ observe₁ us h ≡ Future.trace step₀ observe₁ us h
+  reweightedTrace observe₁ done = refl
+  reweightedTrace observe₁ (keep {u} {us} {h} e rest) =
+    cong (λ tail → observe₁ u h ∷ tail)
+      (trans (cong (Future.trace step₁ observe₁ us) (sym (stepSame u h e)))
+        (reweightedTrace observe₁ rest))
+
 -- These are source-written ideal-state proofs. Native graph capture,
 -- changed GEMM layouts, exact floating guards and output ownership remain
 -- separate executed acceptance. Composition does not imply a compact
