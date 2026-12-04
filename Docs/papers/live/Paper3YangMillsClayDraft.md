@@ -282,6 +282,24 @@ For the original local energy \(Y_g=\beta s(U_p)\), the chord remainder and the 
 \]
 This is actual nonredundant separated local UV matching on a growing lattice-distance window, not merely a finite-node comparator. It also gives an upper bound of order \((\log n)/n\) for the lattice-unit mass at this \(n\), not a physical lower gap. The window is only polynomial in \(1/g\); on the anticipated logarithmic \(\beta(a)\) trajectory its physical size tends to zero. The fixed-physical-distance \(n\sim t/a\) matching, local operator normalization/mixing, and common physical continuum and decay estimates are still unpaid. No claim of complete AF, C, A or B. This is source-written ordinary mathematics pending independent review, not a new kernel or numerical integration receipt.
 
+### 5.2.3 Actual conditional local marked transport
+
+The exact original thin F19 disjoint-pair Haar reparametrization supplies a full-law local relative comparison. On any fixed finite selected subfibre whose removed active edges leave paths connecting all required endpoints to a common root, freeze the retained pair products and other fibre coordinates, giving \(\mathcal C\). Root transports are frozen along the relative variations. For a pair, inverse right translation of the first link and left translation of the second preserve their product exactly. Whiten the finite relative curl Gram so \(u_i=dh_i\) are orthonormal and put \(X_i=F_g(u_i)\). The original stationary moment bound and literal compact-link variation give \(gD_iS=X_i+O_{L^p}(g)\), \(gD_i X_j=\delta_{ij}+O_{L^p}(g)\). Conditional Haar integration by parts and induction on polynomial degree therefore yield
+\[
+ \|\mathbb E[X^\alpha\mid\mathcal C]-\mathbb E[Z^\alpha]\|_p
+ \le C_{p,\alpha}g
+\]
+for a standard Gaussian vector \(Z\) of relative rank. Constants depend on fixed local geometry, degree and group, not on total volume or coupling. This is an integrated conditional estimate on the full actual law, not a worst-exterior or regular-only statement.
+
+For original curvature slots the actual frozen fibre reference gives a \(\mathcal C\)-measurable mean \(\mu\), and the relative Gram gives covariance \(R\). The normalized original energy marks consequently have
+\[
+ \mathbb E[Y_X\mid\mathcal C]
+ =\tfrac12(\|\mu_X\|^2+\operatorname{tr}R_{XX})+O_{L^p}(g),\qquad
+ \operatorname{Cov}(Y_X,Y_Y\mid\mathcal C)
+ =\mu_X^\top R_{XY}\mu_Y+\tfrac12\|R_{XY}\|_{\rm HS}^2+O_{L^p}(g).
+\]
+For one axial pair, the relative Gram per colour is 12; a plaquette incident to just one pair link has \(R_{XX}=I/12\). Its expected conditional normalized energy variance has a strictly positive microscopic floor \(\dim G/576\) at sufficiently weak coupling. The mixed term and retained covariance must be preserved. This is neither a physical separated norm nor B. See [all-depth source proof §23](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md), commit d0f0baec. This result applies to a fixed local subfibre of the original thin Haar map, not automatically the nonlinear averaged map or a generated action at every scale. Uniform scale-local marked errors, physical coarse-law decay, and full renormalized continuum matching remain unpaid.
+
 ### 5.3 Noncollapse and finite mass on the same system
 
 In the normalized free reference (linear connection covariance \(\delta_{\mu\nu}\delta_{ab}/(4\pi^2|x|^2)\)), the separated magnetic component has covariance
