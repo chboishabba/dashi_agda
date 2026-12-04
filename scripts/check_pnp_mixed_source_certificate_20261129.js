@@ -1169,6 +1169,34 @@ function projectionCampaign(){
   return {cases,states,extensions,flips}
  }
 
+
+ // §47 reverse weld: an arbitrary original width<=3 clause survives
+ // exact min-sum projection. Split it across a private pivot; either
+ // both tails are false (minimum defect 1), or there is a zero choice.
+ function demandSplitSource(n,F){
+  let H=[],P=[];
+  for(let j=0;j<F.length;j++){
+   let C=F[j];ck(C.length<=3,'original width');let v=n+j+1,k=Math.floor(C.length/2);
+   H.push([...C.slice(0,k),v],[...C.slice(k),-v]);P.push(v)
+  }
+  function extend(x){let y=x;for(let j=0;j<F.length;j++){
+   let C=F[j],k=Math.floor(C.length/2);
+   if(!valid([C.slice(0,k)],x))y|=bit(P[j])
+  }return y}
+  return {n:n+F.length,F:H,pivots:P,extend}
+ }
+ function demandSplitCampaign(){
+  let seed=4717,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),checks=0,extensions=0;
+  for(let n=1;n<=5;n++)for(let t=0;t<30;t++){
+   let F=seq(rnd(6)).map(()=>seq(rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),Q=demandSplitSource(n,F);
+   for(let x=0n;x<1n<<BigInt(n);x++){
+    let defect=F.filter(c=>!valid([c],x)).length,best=Infinity;
+    for(let y=0n;y<1n<<BigInt(F.length);y++){best=Math.min(best,Q.F.filter(c=>!valid([c],x|(y<<BigInt(n)))).length);extensions++}
+    ck(best===defect&&Q.F.filter(c=>!valid([c],Q.extend(x))).length===best,'arbitrary source exact demand residual');checks++
+   }
+  }return {checks,extensions}
+ }
+
  function completionPortfolio(n,input,cap){
   let B=new Work(cap),share=Math.floor(cap/3),attempts=[];
   for(let [name,fn] of [['core-acquire',coreAcquire],['quotient-joint',quotientJointSolve],['flat-walk',flatCompletionWalk]]){
@@ -1646,7 +1674,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -1675,7 +1703,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--demand-campaign")console.log(JSON.stringify(module.exports.demandCampaign()));
+  if(process.argv[2]==="--demand-split")console.log(JSON.stringify(module.exports.demandSplitCampaign()));
+  else if(process.argv[2]==="--demand-campaign")console.log(JSON.stringify(module.exports.demandCampaign()));
   else if(process.argv[2]==="--quadratic-graph")console.log(JSON.stringify(module.exports.quadraticGraphCampaign()));
   else if(process.argv[2]==="--flat-campaign")console.log(JSON.stringify(module.exports.flatCampaign()));
   else if(process.argv[2]==="--core-campaign")console.log(JSON.stringify(module.exports.coreCampaign()));
