@@ -302,3 +302,28 @@ compiledDecisionGivesC satP p c k compiled =
       (cong (Leaves.verify f)
         (trans (compiled f) (Compact.candidateOutputComplete satP f sat)))
       (Compact.candidateBitsComplete satP f sat)
+
+
+-- Exact successful finite-search receipt for the EXISTING S finder.
+-- This does not assert that such a bound exists for every code.
+SuccessfulBound : SearchCode → Nat → Nat → Nat → Set
+SuccessfulBound e c k lower =
+  Σ Nat (λ upper →
+    Σ (Σ (Terminal.Miss e c k lower)
+      (λ m → Leaves.grade (proj₁ m) ≤ upper))
+      (λ r → findMissWithin e c k lower upper ≡ yes r))
+
+S-to-successful-bound : S → ∀ e c k lower → SuccessfulBound e c k lower
+S-to-successful-bound separate e c k lower
+  with separate e c k lower
+... | f , large , sat , miss
+  with findMissWithin e c k lower (Leaves.grade f) in eq
+...   | yes r = Leaves.grade f , r , eq
+...   | no exhausted = ⊥-elim
+    (exhausted ((f , large , sat , miss) , NP.≤-refl))
+
+successful-bounds-to-S :
+  (∀ e c k lower → SuccessfulBound e c k lower) → S
+successful-bounds-to-S produce e c k lower
+  with produce e c k lower
+... | upper , (m , fits) , replay = m

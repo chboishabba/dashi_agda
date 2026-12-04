@@ -1,0 +1,90 @@
+// Literal finite-state patch for the SearchCode output convention.
+// JS reference of CodedFiniteStandardTM/standardNext, not kernel transport.
+const ck=(v,m)=>{if(!v)throw Error(m||'finite patch')};
+const seq=n=>Array.from({length:n},(_,i)=>i);
+function check(P){
+ ck(Number.isSafeInteger(P.stateCount)&&P.stateCount>0&&Number.isSafeInteger(P.symbolCount)&&P.symbolCount>=3);
+ ck([P.blank,P.zeroBit,P.oneBit].every(a=>Number.isInteger(a)&&a>=0&&a<P.symbolCount)&&new Set([P.blank,P.zeroBit,P.oneBit]).size===3);
+ ck([P.initialState,P.acceptingState].every(q=>Number.isInteger(q)&&q>=0&&q<P.stateCount));
+ let D=new Map();
+ for(let r of P.rules){
+  ck(r.length===5&&r.every(Number.isInteger));let [q,a,z,b,d]=r;
+  ck(q>=0&&q<P.stateCount&&z>=0&&z<P.stateCount&&a>=0&&a<P.symbolCount&&b>=0&&b<P.symbolCount&&[-1,0,1].includes(d));
+  const k=q+','+a;ck(!D.has(k),'dispatch not unique');D.set(k,[z,b,d]);
+ }
+ return D
+}
+function patch(P,L,entries){
+ const resident=check(P);ck(Number.isSafeInteger(L)&&L>=0);
+ const table=new Map();
+ for(let [w,v] of entries){ck(typeof w==='string'&&typeof v==='string'&&/^[01]*$/.test(w)&&/^[01]*$/.test(v)&&w.length<L&&!table.has(w));table.set(w,v)}
+ let stateCount=P.stateCount,rules=P.rules.map(r=>[...r]);const fresh=()=>stateCount++;
+ const accept=fresh(),prefix=new Map([['',fresh()]]),rewinds=new Map(),writers=new Map();
+ for(let w of table.keys())for(let i=1;i<=w.length;i++){let u=w.slice(0,i);if(!prefix.has(u))prefix.set(u,fresh())}
+ function add(q,a,z,b,d){rules.push([q,a,z,b,d])}
+ function all(q,fn){for(let a of seq(P.symbolCount)){let [z,b,d]=fn(a);add(q,a,z,b,d)}}
+ // Only quiescent old accepting keys get an identity link.
+ for(let a of seq(P.symbolCount))if(!resident.has(P.acceptingState+','+a))add(P.acceptingState,a,accept,a,0);
+ function rewind(d,target){
+  const key=d+','+target;if(rewinds.has(key))return rewinds.get(key);
+  let q=fresh();rewinds.set(key,q);if(d===0)all(q,a=>[target,a,0]);
+  else {let z=rewind(d-1,target);all(q,a=>[z,a,-1])}
+  return q
+ }
+ function writer(v){
+  if(writers.has(v))return writers.get(v);
+  const qs=seq(v.length+1).map(fresh);writers.set(v,qs[0]);
+  for(let i=0;i<v.length;i++)all(qs[i],a=>[qs[i+1],v[i]==='1'?P.oneBit:P.zeroBit,1]);
+  const back=rewind(v.length,accept);all(qs[v.length],a=>[back,P.blank,0]);
+  return qs[0]
+ }
+ for(let [u,q] of prefix){
+  const fallback=rewind(u.length,P.initialState);
+  for(let a of seq(P.symbolCount)){
+   if(a===P.blank&&table.has(u)){add(q,a,rewind(u.length,writer(table.get(u))),a,0);continue}
+   const b=a===P.zeroBit?'0':a===P.oneBit?'1':null;
+   if(b!==null&&prefix.has(u+b)){add(q,a,prefix.get(u+b),a,1);continue}
+   add(q,a,fallback,a,0)
+  }
+ }
+ const result={...P,stateCount,initialState:prefix.get(''),acceptingState:accept,rules};
+ check(result);
+ const W=Math.max(0,...[...table.values()].map(v=>v.length));
+ return {code:result,overhead:2*L+2*W+8}
+}
+function run(P,w,T){
+ const D=check(P),tape=new Map([...w].map((b,i)=>[i,b==='1'?P.oneBit:P.zeroBit]));
+ let q=P.initialState,h=0,t=0,read=i=>tape.get(i)??P.blank;
+ while(true){
+  const z=D.get(q+','+read(h));
+  if(!z){let out=null;if(q===P.acceptingState){out='';for(let i=h;;i++){let a=read(i);if(a===P.blank)break;if(a!==P.zeroBit&&a!==P.oneBit){out=null;break}out+=a===P.oneBit?'1':'0'}}return {t,out,halt:true}}
+  if(t===T)return {t,out:null,halt:false};
+  const [r,b,d]=z;tape.set(h,b);q=r;h+=d;t++;
+ }
+}
+function campaign(){
+ let seed=3411,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
+ const words=n=>seq(1<<n).map(x=>n?x.toString(2).padStart(n,'0'):'');
+ let checks=0,overwrites=0,preserved=0,timeouts=0,maxStates=0;
+ for(let j=0;j<120;j++){
+  const P={stateCount:4,symbolCount:4,blank:2,zeroBit:0,oneBit:1,initialState:0,acceptingState:1,rules:[]};
+  for(let q of seq(4))for(let a of seq(4))if(rnd(4)!==0)P.rules.push([q,a,rnd(4),rnd(4),rnd(3)-1]);
+  const L=1+rnd(5),E=[];
+  for(let n=0;n<L;n++)for(let w of words(n))if(rnd(3)===0){const v=words(rnd(7));E.push([w,v[rnd(v.length)]])}
+  const Q=patch(P,L,E),D=new Map(E);maxStates=Math.max(maxStates,Q.code.stateCount);
+  for(let n=0;n<=6;n++)for(let w of words(n)){
+   const x=run(P,w,40),y=run(Q.code,w,40+Q.overhead);
+   if(D.has(w)){ck(y.halt&&y.out===D.get(w)&&y.t<=Q.overhead,'patched ABI');overwrites++}
+   else if(x.halt){ck(y.halt&&y.out===x.out&&y.t<=x.t+Q.overhead,'fallback ABI');preserved++}
+   else timeouts++;
+   checks++
+  }
+ }
+ const P={stateCount:2,symbolCount:3,blank:2,zeroBit:0,oneBit:1,initialState:0,acceptingState:1,rules:[[0,0,1,0,0],[1,0,1,1,0]]};
+ const Q=patch(P,2,[['0','101'],['','']]);ck(run(Q.code,'0',100).out==='101'&&run(Q.code,'',100).out==='');
+ ck(Q.code.rules.some(r=>r.join(',')==='1,0,1,1,0'),'resident accepting key overwritten');
+ ck(run(Q.code,'00',100).out===run(P,'00',100).out,'quiescent original link');
+ return {checks,overwrites,preserved,timeouts,maxStates,explicitFreshLink:true}
+}
+module.exports={patch,run,campaign};
+if(require.main===module)console.log(JSON.stringify(campaign()));
