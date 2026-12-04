@@ -223,4 +223,60 @@ end Acceptance
 #print axioms acceptTable_sound
 #print axioms acceptTable_refusal_bound
 
+
+
+-- Whole-system closure: the numerical event receiver takes the literal
+-- represented amplitude lists themselves. The complex table is defined
+-- by their evaluation, not an independently supplied amplitude witness.
+section RepresentedTable
+open DASHI.ShorCanonicalComplexCharacterExact
+open DASHI.ShorBornCumulativeWeldExact
+open DASHI.ShorGridLawCouplingExact
+open scoped ENNReal
+variable {Target : Type*} [Fintype Target]
+
+noncomputable def representedTable (M N : ℕ+)
+    (t : Matrix (ZMod N) Target (List ℚ)) :
+    Matrix (ZMod N) Target ℂ :=
+  fun i j => complexEval (root M) (t i j)
+
+def representedRects {N : ℕ+} (r : Rect)
+    (t : Matrix (ZMod N) Target (List ℚ)) :
+    Matrix (ZMod N) Target Rect :=
+  fun i j => enclose r (t i j)
+
+theorem representedRects_sound (M N : ℕ+) (r : Rect)
+    (hr : r.sound (root M)) (t : Matrix (ZMod N) Target (List ℚ)) :
+    ∀ i j, (representedRects r t i j).sound (representedTable M N t i j) := by
+  intro i j
+  simpa only [representedRects, representedTable, same_list_eval] using
+    enclose_sound hr (t i j)
+
+def acceptRepresentedTable {N : ℕ+} (r : Rect)
+    (t : Matrix (ZMod N) Target (List ℚ)) (eps : ℚ) : Option Cuts :=
+  acceptTable (representedRects r t) eps
+
+theorem acceptRepresentedTable_sound (M N : ℕ+) (r : Rect)
+    (hr : r.sound (root M)) (t : Matrix (ZMod N) Target (List ℚ))
+    (eps : ℚ) (c : Cuts) (h : acceptRepresentedTable r t eps = some c) :
+    0 < totalMass (representedTable M N t) ∧
+      Certified (weights (representedTable M N t)) c (eps : ℝ) :=
+  acceptTable_sound (representedRects r t) (representedTable M N t)
+    (representedRects_sound M N r hr t) eps c h
+
+theorem acceptRepresentedTable_refusal_bound (M N : ℕ+) (r : Rect)
+    (hr : r.sound (root M)) (t : Matrix (ZMod N) Target (List ℚ))
+    (eps : ℚ) (c : Cuts) (h : acceptRepresentedTable r t eps = some c)
+    (d : ℕ) [NeZero d] :
+    gridLaw (N : ℕ) c d none ≤
+      ENNReal.ofReal (2*((N : ℕ)+1 : ℕ)*((eps : ℝ)+1/(d : ℝ))) :=
+  acceptTable_refusal_bound (representedRects r t) (representedTable M N t)
+    (representedRects_sound M N r hr t) eps c h d
+
+end RepresentedTable
+
+#print axioms representedRects_sound
+#print axioms acceptRepresentedTable_sound
+#print axioms acceptRepresentedTable_refusal_bound
+
 end DASHI.ShorEnclosedMassCutExact
