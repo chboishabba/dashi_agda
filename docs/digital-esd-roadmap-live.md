@@ -1807,3 +1807,8 @@ The rows name **proposed new or strengthened proof/verification targets**. They 
 ### 4 December — published humour source reconciliation
 
 See [source-index update and acceptance roadmap](digital-esd-humour-publication-reconciliation-20261204.md). The existing seven-principle derivation (Johl Brown / DASHI) and nine-fibre identity are retained; the journal publication is indexed through the original humour fibre. Formal source written; local kernel verification and independent source-span admission pending. No collaborative manuscript change or empirical promotion.
+
+
+### 5 December — generative geometry beneath the seven principles
+
+[Actual incidence audit and generative residual roadmap](digital-esd-principle-generative-geometry-20261205.md). Existing open-axis world, source-paid hyperedges, same-world PNF/action and consumer-refinement machinery remain canonical. Executed 512 source-column, 128 constraint-column and 16 scaling-column subset comparisons; three scaling classes, six minimum four-source fingerprints and one minimum four-constraint fingerprint. These distinguish authored labels, not empirically established mechanisms. Exact Agda proof terms written, local verification and reviewed source-world instances outstanding. Preserve original seven, Johl Brown/DASHI attribution, independent EfS challenges and manuscript ownership.
