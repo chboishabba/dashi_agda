@@ -123,7 +123,7 @@ function guardedAutarkyCampaign(Mix){
   for(let x of [0n,H.seed,lift(n,plant)|(7n<<BigInt(3*n))])ck(Mix.valid(G,x)===Mix.valid(H.F,x));
   let q=Mix.jointNormalize(H.n,H.F,new Mix.Work(100000000));
   rows.push({n,t,clauses:H.F.length,normalized:G.length,width:z.width,rawPivots:z.trace.length,normalizedResidual:q.F.length,terminal:q.terminal});
-  for(let mode of ['frontier-acquire','joint-acquire']){
+  for(let mode of ['frontier-acquire','joint-acquire','quotient-joint']){
    let p=Mix.unitGeometrySolve(H.n,H.F,10000000,mode);
    ck(p.status!=='EMPTY','planted original source');if(p.status==='WITNESS')ck(Mix.valid(H.F,BigInt(p.witness))&&Mix.valid(F,pull(n,BigInt(p.witness))));
    counts[mode]??={WITNESS:0,UNKNOWN:0};counts[mode][p.status]++;sum[mode]=(sum[mode]??0)+p.work
@@ -132,5 +132,19 @@ function guardedAutarkyCampaign(Mix){
  return {cases,words,autarkies,nonempty,neighbourhood,rows,counts,sum}
 }
 
-module.exports={guardedAutarkySource,guardedAutarkyCampaign,liftSource,pull,lift,campaign,oneDebtSource,oneDebtCampaign,globalAcquisitionCampaign};
-if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv[2]==='--guarded-autarky'?guardedAutarkyCampaign(Mix):process.argv[2]==='--global-acquisition'?globalAcquisitionCampaign(Mix):{majority:campaign(Mix),oneDebt:oneDebtCampaign(Mix)}))}
+
+function quotientGuardCampaign(Mix){
+ let seed=43,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},checks=0,cases=0;
+ for(let n=1;n<=3;n++)for(let j=0;j<12;j++){
+  let F=seq(1+rnd(5)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),z=guardedAutarkySource(n,F,true),Q=Mix.majorityGuardQuotient(z.n,z.F,new Mix.Work(10000000));ck(Q);
+  for(let x=0n;x<1n<<BigInt(n);x++){ck(Mix.valid(F,x)===Mix.valid(Q.F,x));checks++}
+  let p=Mix.quotientJointSolve(z.n,z.F,10000000);
+  if(p.status==='EMPTY')ck(Mix.verifyUnit(z.n,z.F,p.receipt,new Mix.Work(10000000)));
+  else{ck(p.status==='WITNESS'&&Mix.valid(F,pull(n,BigInt(p.witness))))}cases++;
+ }
+ let q=guardedAutarkySource(2,[[1,2]],false);q.F.push([1]);ck(Mix.majorityGuardQuotient(q.n,q.F,new Mix.Work(10000000))===null,'nonconstant fibre rejected');
+ return {checks,cases}
+}
+
+module.exports={quotientGuardCampaign,guardedAutarkySource,guardedAutarkyCampaign,liftSource,pull,lift,campaign,oneDebtSource,oneDebtCampaign,globalAcquisitionCampaign};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(process.argv[2]==='--quotient-guard'?quotientGuardCampaign(Mix):process.argv[2]==='--guarded-autarky'?guardedAutarkyCampaign(Mix):process.argv[2]==='--global-acquisition'?globalAcquisitionCampaign(Mix):{majority:campaign(Mix),oneDebt:oneDebtCampaign(Mix)}))}
