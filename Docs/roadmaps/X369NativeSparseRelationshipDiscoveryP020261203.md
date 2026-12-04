@@ -90,3 +90,27 @@ to run until formalization and native implementation are complete.
 
 ## 4 December — controlling language phase / TinyStories shared experimental receiver
 See [current whole-network P0 and runnable corpus/training/CNS contracts](https://github.com/chboishabba/LeechTransformer/blob/99d914051e817f681ed43a12c8921507d0d833a3/docs/X369_P0_READY_TO_USE_20261129.md). Sustained native TinyStories and formal-language learning primary, actual pretrained operator inheritance parallel, compression supporting. Do not require physical body acceptance or TOE completion for ordinary LILA training. Existing admitted corpus + warm geometric preparation 4d271813/e5d9833a/04c61fce/17beb51d, same native tokenizer, fresh optimizer registration for new corpus. SubQ-inspired source radix decode d5780fa4, constant-work logical forest payload cc9e593a (no per-token full historical tensor enumeration); regression 446777f0. Inference only, exact source fallback counted, bounded segmented context, not proprietary SSA or unconditional linear/FP-certified claim. CNS language assay b1b2f533/97d83e70/d24cf022, same token ID mapping and original group split, independent LILA evaluator 48c609c6 and existing reverse recipient/supervisor, CE-only frozen/trainable and matched/shifted teacher keys. No physical fly prerequisite; actual source compact carrier, actual language corpus and native training still required. This is a new source integration and bounded campaign preparation, not actual TinyStories/full CNS competence, full source tests or GPU acceptance. Prior source registrations immutable. No CI.
+
+
+## 4 December — integrated forward/reverse learning maximum cut
+Controlling native ledger: [LeechTransformer #5, 1b7fd272](https://github.com/chboishabba/LeechTransformer/blob/1b7fd272844fd5a6ac4f2d2676e17fa0138f19ea/docs/X369_P0_READY_TO_USE_20261129.md).
+Golden sparse owner 5802d7e adds covarianceMix, covarianceResidualReopen,
+directionalResidualReopen; Lean #128 e4c77cc/f73789b adds normed real
+directionalCreditBound, creditBudget, reverseErrorStep and certifiedDescent.
+For arbitrary actual parameter tangent, dot y=E[dot v]+Cov(v,dot s).
+Exact residual decomposes conditional value/score means plus signed
+between-bank outer product; bound (2D+6VS)*delta. No independent-bank
+assumption. Existing master ConsumerIndexedResidualRefinementExact
+collision necessity and native RecursiveRadixHypervoxel are reused,
+#1559 dcf492ef factorPairShell/contractExact/observeAdmitted/routeQueriesExact
+donors retain cross terms; no dependency on unmerged branch imported.
+Remaining exact lemmas: finite positive normalized sum derivative,
+finite weighted mean/variance and vector Cauchy covariance producer,
+native pulled-query/read_values source chain and shared-use pullback,
+layer amplification, directed score/mass/credit rounding and disjoint
+actual frontier coverage. Reverse budget is explicit; cap/fallback
+counted. Source-written not kernel accepted. Native fixed-cut live
+autograd, coupled signed secant and Muon controls integrated in #5.
+3072/3072 local FP64 reference checks, not full native/Agda acceptance.
+Existing checkpoint exact reopen and consumer collision separate
+immutability from logical carry count. No CI, no new GPU measurement.
