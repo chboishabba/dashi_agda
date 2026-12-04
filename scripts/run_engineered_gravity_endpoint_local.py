@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w94_joint_boundary.py",
     "check_engineered_gravity_w93_f8_normal.py",
     "check_engineered_gravity_w92_adm_wall.py",
     "check_engineered_gravity_w91_reduced_generator.py",
@@ -191,6 +192,7 @@ CORE=(
     "check_tov_polar_localization_sweep.py",
 )
 RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w94_joint_boundary.py",
     "check_engineered_gravity_w93_f8_normal.py",
     "check_engineered_gravity_w92_adm_wall.py",
     "check_engineered_gravity_w91_reduced_generator.py",
@@ -311,6 +313,23 @@ def main():
                 receipt.unlink(missing_ok=True)
                 command.extend(["--receipt",str(receipt)])
             if name in archive_checks:command.extend(["--archive",str(archive)])
+            if name=="check_engineered_gravity_w94_joint_boundary.py":
+                # Consume the exact committed historical W93 receipt, not a
+                # fresh machine-dependent floating point root locator result.
+                import base64,gzip
+                src=repo/"Artifacts/engineered-gravity/w93_f8_normal_local_receipt_20261204.json.gz.b64"
+                seed=work/"w93-retained-seed.json"
+                try:
+                    raw=gzip.decompress(base64.b64decode(src.read_bytes(),validate=False))
+                    if hashlib.sha256(raw).hexdigest()!="530ddf4691ca83bcd4f24819e67bccf2633e8cac0c672f0f929bf7cc642fe55a":
+                        raise ValueError("W93 retained seed hash mismatch")
+                    seed.write_bytes(raw)
+                    rec["seed_sha256"]=hashlib.sha256(raw).hexdigest()
+                    command.extend(["--w93-receipt",str(seed)])
+                except (OSError,ValueError,EOFError) as exc:
+                    rec.update(status="BLOCKED",reason=str(exc))
+                    save();print(name,rec["status"],flush=True);failures.append(name);continue
+
             with log.open("w") as out:
                 try:
                     result=subprocess.run(command,cwd=root,stdout=out,stderr=subprocess.STDOUT,timeout=args.timeout,env={**os.environ,"OPENBLAS_NUM_THREADS":"1","PYTHONDONTWRITEBYTECODE":"1"})
