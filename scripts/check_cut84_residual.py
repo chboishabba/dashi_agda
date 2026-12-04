@@ -83,6 +83,16 @@ class State:
             z={e:w for p,u in D.terms for (s,e),w in u.items() if w}
             out.append((t,z))
         return State(self.m,S.active,out,B,cap)
+    def multiplier(self,h,B,cap=256):
+        # Every unopened encoded pair still contributes exactly shell 1.
+        r=len(self.outside);d=2*len(self.active);out=[]
+        B.pay('residual_shell_multiplier',sum(len(v)*(d+1) for t,v in self.terms))
+        for t,v in self.terms:
+            D=Dynamic.__new__(Dynamic);D.d=d;D.active=list(range(d));D.peak_terms=1
+            D.terms=[({}, {(0,e):w for e,w in v.items()})]
+            D.multiplier(lambda s:Q(h(r+s)))
+            out.append((t,{e:w for p,u in D.terms for (s,e),w in u.items() if w}))
+        return State(self.m,self.active,out,B,cap)
     def leakage_mass(self,B):
         # Orthogonal path inverse rows, with original norms. Outside
         # affine overlap is the sum over every identical outside word.
@@ -213,12 +223,24 @@ def main():
     def read(p):
         z=T.read(p);assert Q(z,T.scale)==exact(p);return z
     p,lo,w,_=walk(2*m,N,N//2,read,T.advance);assert T.reads==125 and Q(w,T.scale)==exact(p)
-    out,mass=S.gate([0],A,B).close(B);assert mass==0 and len(out)==1 and (out[0].rows,out[0].phase,out[0].c)==(t.rows,t.phase,t.c)
+    # Actual global shell action after leakage, with unopened shell offset.
+    h=lambda s:Q((-1)**s,s+1)
+    U=S.multiplier(h,B);J=ResidualObserver(U,groups,B)
+    # Independent local matrix in the literal physical path basis.
+    F=tuple(tuple(prod(V[b][c] for b,c in zip(e,x)) for x in es) for e in es)
+    I=tuple(tuple(prod(inv(b,c) for b,c in zip(e,x)) for e in es) for x in es)
+    H=tuple(tuple(Q(i==j)*h(m-1+sum((0,1,3)[b] for b in e)) for j in range(9)) for i,e in enumerate(es))
+    AE=mul(mul(mul(I,H),F),AE)
+    N=J.read(());assert Q(N,J.scale)==exact(())
+    def read2(p):
+        z=J.read(p);assert Q(z,J.scale)==exact(p);return z
+    p,lo,w,_=walk(2*m,N,N//2,read2,J.advance);assert J.reads==125 and Q(w,J.scale)==exact(p)
+    out,mass=U.multiplier(lambda s:1/h(s),B).gate([0],A,B).close(B);assert mass==0 and len(out)==1 and (out[0].rows,out[0].phase,out[0].c)==(t.rows,t.phase,t.c)
     try:S.gate([1],A,B,max_active=1)
     except Refusal:pass
     else:raise AssertionError('active cap')
     try:S.close(Budget(0))
     except Refusal:pass
     else:raise AssertionError('budget')
-    print('PASS',checks,'prefixes',overlaps,'signed overlaps',routes,'tickets',closes,'inverse closes; depth62',T.reads,'reads,',len(S.terms),'outside terms,',len(S.active),'active pairs; remaining logical budget',B.left,flush=True)
+    print('PASS',checks,'prefixes',overlaps,'signed overlaps',routes,'tickets',closes,'inverse closes; depth62',T.reads+J.reads,'reads,',len(S.terms),'outside terms,',len(S.active),'active pairs; remaining logical budget',B.left,flush=True)
 if __name__=='__main__':main()
