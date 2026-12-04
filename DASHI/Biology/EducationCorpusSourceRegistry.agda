@@ -316,9 +316,17 @@ humourDraftProvenance =
   "Supplied manuscript/draft underlies the historical seven-consideration encoding; exact manuscript-to-publication text identity is not asserted."
 
 paperPublicationVersions : PaperReference → List PaperReference
-paperPublicationVersions p with primStringEquality (paperKey p) (paperKey humourFrameworkPaper)
-... | true = humourFrameworkVersions
-... | false = p ∷ []
+paperPublicationVersions p with primStringEquality (paperKey p) (paperKey humourFrameworkPaper) | primStringEquality (paperKey p) (paperKey humourFrameworkPublishedPaper)
+... | true | _ = humourFrameworkVersions
+... | false | true = humourFrameworkVersions
+... | false | false = p ∷ []
+
+-- Reverse resolution is defined on registered keys, not inferred from
+-- similarity of arbitrary paper titles or from a common author list.
+paperFibreAnchor : PaperReference → PaperReference
+paperFibreAnchor p with primStringEquality (paperKey p) (paperKey humourFrameworkPublishedPaper)
+... | true = humourFrameworkPaper
+... | false = p
 
 appendPublications : List PaperReference → List PaperReference → List PaperReference
 appendPublications [] ys = ys
@@ -352,3 +360,11 @@ canonicalEducationCorpusBibliographicIndex : List PaperReference
 canonicalEducationCorpusBibliographicIndex =
   appendPublications canonicalEducationCorpusPublicationIndex
     (humourFrameworkRelatedCairnsPaper ∷ [])
+
+humourPublishedVersionResolution :
+  paperPublicationVersions humourFrameworkPublishedPaper ≡ humourFrameworkVersions
+humourPublishedVersionResolution = refl
+
+humourPublishedReverseAnchor :
+  paperFibreAnchor humourFrameworkPublishedPaper ≡ humourFrameworkPaper
+humourPublishedReverseAnchor = refl
