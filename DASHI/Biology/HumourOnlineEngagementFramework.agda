@@ -129,3 +129,88 @@ canonicalHumourFrameworkSourceSurface =
     false refl
     true refl
     "Source-bound emerging framework: researchers co-construct seven practical considerations for online humour; students are primarily modelled as audience and feedback sources, with student humour contribution mentioned and student perspectives proposed as future work. No later epistemic-agency, intersectional-hyperfabric or dynamic-safety claim is retrofitted into the source paper."
+
+
+------------------------------------------------------------------------
+-- Published Table 2 (pp. 9-10) reconciliation; independent DASHI encoding.
+-- Source: Sources.humourFrameworkPublishedPaper, DOI 10.24059/olj.v30i4.5276.
+-- The correspondence concerns the seven ordered consideration categories,
+-- not equality of the entire supplied draft and journal text.
+------------------------------------------------------------------------
+
+data PublishedTable2Row : Set where
+  c1 c2 c3 c4 c5 c6 c7 : PublishedTable2Row
+
+publishedToConsideration : PublishedTable2Row → HumourConsideration
+publishedToConsideration c1 = rationaleConsideration
+publishedToConsideration c2 = presenterConsideration
+publishedToConsideration c3 = audienceContextConsideration
+publishedToConsideration c4 = contentConsideration
+publishedToConsideration c5 = technicalSkillsConsideration
+publishedToConsideration c6 = humourTypeConsideration
+publishedToConsideration c7 = feedbackConsideration
+
+considerationToPublished : HumourConsideration → PublishedTable2Row
+considerationToPublished rationaleConsideration = c1
+considerationToPublished presenterConsideration = c2
+considerationToPublished audienceContextConsideration = c3
+considerationToPublished contentConsideration = c4
+considerationToPublished technicalSkillsConsideration = c5
+considerationToPublished humourTypeConsideration = c6
+considerationToPublished feedbackConsideration = c7
+
+publishedRoundTrip : (r : PublishedTable2Row) →
+  considerationToPublished (publishedToConsideration r) ≡ r
+publishedRoundTrip c1 = refl
+publishedRoundTrip c2 = refl
+publishedRoundTrip c3 = refl
+publishedRoundTrip c4 = refl
+publishedRoundTrip c5 = refl
+publishedRoundTrip c6 = refl
+publishedRoundTrip c7 = refl
+
+historicalRoundTrip : (c : HumourConsideration) →
+  publishedToConsideration (considerationToPublished c) ≡ c
+historicalRoundTrip rationaleConsideration = refl
+historicalRoundTrip presenterConsideration = refl
+historicalRoundTrip audienceContextConsideration = refl
+historicalRoundTrip contentConsideration = refl
+historicalRoundTrip technicalSkillsConsideration = refl
+historicalRoundTrip humourTypeConsideration = refl
+historicalRoundTrip feedbackConsideration = refl
+
+publishedTable2Rows : List PublishedTable2Row
+publishedTable2Rows = c1 ∷ c2 ∷ c3 ∷ c4 ∷ c5 ∷ c6 ∷ c7 ∷ []
+
+decodePublishedRows : List PublishedTable2Row → List HumourConsideration
+decodePublishedRows [] = []
+decodePublishedRows (r ∷ rs) = publishedToConsideration r ∷ decodePublishedRows rs
+
+publishedOrderPreserved :
+  decodePublishedRows publishedTable2Rows ≡ canonicalHumourConsiderations
+publishedOrderPreserved = refl
+
+data PublishedMethodStage : Set where
+  narrativeReview thematicClustering criticalSynthesis
+    contextualInterpretation frameworkDevelopment : PublishedMethodStage
+
+publishedMethodStages : List PublishedMethodStage
+publishedMethodStages =
+  narrativeReview ∷ thematicClustering ∷ criticalSynthesis ∷
+  contextualInterpretation ∷ frameworkDevelopment ∷ []
+
+data PublishedResearchProposal : Set where
+  learnerCoResearch inclusiveDesign neurodiverseScaffolding
+    formalFrameworkValidation : PublishedResearchProposal
+
+publishedFutureResearch : List PublishedResearchProposal
+publishedFutureResearch =
+  learnerCoResearch ∷ inclusiveDesign ∷ neurodiverseScaffolding ∷
+  formalFrameworkValidation ∷ []
+
+publishedFrameworkPaper : Sources.PaperReference
+publishedFrameworkPaper = Sources.humourFrameworkPublishedPaper
+
+publishedSourceBoundary : String
+publishedSourceBoundary =
+  "Figure 1 p. 7 describes revisiting themes; Table 2 pp. 9-10 specifies the considerations; pp. 15-17 propose student-inclusive validation; p. 18 declares no primary participant data. The framework is conceptual and not formally tested."
