@@ -1,0 +1,28 @@
+{
+  "scope": "EXTRACTED_TRANSFER_CONTROLS_NOT_FULL_MODULE_OR_EARTH_EXECUTION",
+  "commit": "9db7f098ed17feb0f7f4f460673d5051f95daddd",
+  "checks_passed": 38,
+  "checks_total": 38,
+  "max_ledger_error": 2.220446049250313e-16,
+  "execution": "Local CPU, copied transfer/ports/bounds/difference core and scalar/matrix controls; equivalent source text, not verified full repository blob execution",
+  "physical_admission": false,
+  "full_global_run": false,
+  "agda_kernel": false,
+  "scalar_reference_0_01_Hz": [
+    {
+      "loss": 0,
+      "receiver_fraction": 0.9990140126903602,
+      "admitted_fraction": 0.9990140126903602
+    },
+    {
+      "loss": 0.5,
+      "receiver_fraction": 0.6395959961946263,
+      "admitted_fraction": 0.9593939942919396
+    },
+    {
+      "loss": 2,
+      "receiver_fraction": 0.24993833018890915,
+      "admitted_fraction": 0.7498149905667275
+    }
+  ]
+}

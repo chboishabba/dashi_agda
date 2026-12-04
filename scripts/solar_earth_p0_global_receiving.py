@@ -49,6 +49,24 @@ def bounds(G):
     e=np.linalg.eigvalsh(herm(G))
     return [float(e[0]),float(e[-1])]
 
+def encode_matrix(x):
+    return {"real":x.real.tolist(),"imag":x.imag.tolist()}
+
+def covariance_work(matrices,C):
+    """Evaluate a supplied, independently supported covariance in the same
+    power-wave coordinates. No inference of covariance from scalar drivers.
+    The caller owns source provenance and spectral normalization.
+    """
+    C=np.asarray(C,complex)
+    if C.shape!=matrices["receiver"].shape or not np.isfinite(C).all():
+        raise ValueError("covariance coordinates")
+    scale=max(norm(C),1e-300)
+    if norm(C-C.conj().T)>1e-10*scale or min(np.linalg.eigvalsh(herm(C)))<-1e-10*scale:
+        raise ValueError("non-PSD covariance")
+    out={k:float(np.trace(matrices[k]@C).real) for k in ("receiver","environment","admitted")}
+    out["incident"]=float(np.trace(C).real)
+    return out
+
 def summarize(t,n):
     # Unit-trace isotropic incident covariance, separately on each boundary.
     # Not observed source spectra or physical watts.
@@ -59,6 +77,7 @@ def summarize(t,n):
                       "numerical_range":bounds(t[k][sl,sl])}
                    for k in ("environment","receiver","admitted")}
     out["residual"]=t["residual"];out["ledger"]=t["ledger"]
+    out["matrices"]={k:encode_matrix(t[k]) for k in ("receiver","environment","admitted","scattering")}
     return out
 
 def field_atlas(X,n,lmax):
@@ -122,7 +141,11 @@ def selftest():
     a=transfer(S,D,J,P,B,.5)
     assert bounds(a["receiver"])[1]<=1+1e-8
     assert difference(a,a,1)["joint"]["numerical_delta_range"]==[0.,0.]
-    print("38 scalar/matrix assertions PASS",flush=True)
+    C=np.array([[1.,.3j],[-.3j,2.]])
+    w=covariance_work(a,C)
+    assert np.isclose(w["receiver"]+w["environment"],w["admitted"])
+    assert w["admitted"]<=w["incident"]+1e-8
+    print("40 scalar/matrix assertions PASS",flush=True)
 
 def save(p,data):
     p.parent.mkdir(parents=True,exist_ok=True)
@@ -148,6 +171,7 @@ def main():
     owners=[Path(__file__),Path(__file__).with_name("solar_earth_p0_causal_vector.py"),
             Path(__file__).with_name("solar_earth_p0_integrated_trace.py"),
             Path(__file__).with_name("solar_earth_p0_vector_trace.py")]
+    owners.extend(Path(__file__).with_name(name) for name in ("solar_earth_p0_igrf_mapping.py","solar_earth_p0_mapped_transport.py","elf_layer_ports.py"))
     hashes.update({str(x.name):hashlib.sha256(x.read_bytes()).hexdigest() for x in owners})
     config=dict(hashes=hashes,lmax=a.lmax,step=a.step,segments=a.segments,nlat=a.nlat,nlon=a.nlon,
                 frequencies=a.frequencies,pole_count=a.pole_count)
