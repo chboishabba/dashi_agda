@@ -30,8 +30,8 @@ import DASHI.Reasoning.TrialecticSetEffectiveDescentExact as Descent
 -- predications, not equated to SSP trits, Buddhist catuṣkoṭi,
 -- epistemic uncertainty, or Hegelian negation.
 data SevenMode : Set where
-  affirmation denial sequentialBoth inexpressible
-    affirmationInexpressible denialInexpressible allThree : SevenMode
+  affirmation denial sequentialBoth inexpressible : SevenMode
+  affirmationInexpressible denialInexpressible allThree : SevenMode
 
 record RegisterMask : Set where
   constructor mask
@@ -97,7 +97,7 @@ noRecoveryAfterForgetting recover round =
 -- Two different contexts can carry opposite values without inconsistency.
 sameContextNoOpposite : {Context : Set} (p : Context → Bool) (c : Context) →
   p c ≡ true → p c ≡ false → ⊥
-sameContextNoOpposite p c yes no = impossible (trans (sym yes) no)
+sameContextNoOpposite p c positive negative = impossible (trans (sym positive) negative)
   where
     impossible : true ≡ false → ⊥
     impossible ()
