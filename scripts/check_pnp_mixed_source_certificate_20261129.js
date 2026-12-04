@@ -751,7 +751,7 @@ function projectionCampaign(){
   try{
    let F=source(n,input,B).filter(c=>!c.some(l=>c.includes(-l)));
    if(F.some(c=>!c.length))return {status:'UNKNOWN',work:cap-B.left,stats};
-   let occ=seq(n+1).map(()=>[]),V=1+n+F.reduce((s,c)=>s+1+c.length,0);
+   let occ=seq(n+1).map(()=>[]),V=1+n+input.reduce((s,c)=>s+1+c.length,0);
    for(let j=0;j<F.length;j++)for(let l of F[j]){B.pay();occ[Math.abs(l)].push([j,l>0])}
    // Seed is fixed from original literal source, not a witness.
    let state=440369;for(let c of F)for(let l of c){B.pay();state=(Math.imul(state^l,1664525)+1013904223)>>>0}
