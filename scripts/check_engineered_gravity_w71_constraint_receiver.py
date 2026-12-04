@@ -48,6 +48,11 @@ def main():
     u,beta,qp,Qfield=s.symbols('u beta qp Qfield',real=True)
     zeta=-(u+beta*Qfield)/(nup+beta*qp)
     assert s.cancel(u+nup*zeta-beta*(u*qp-nup*Qfield)/(nup+beta*qp))==0
+    # W53 ordinary neutral matter follows Jordan metric exp(-2*q/sqrt(6))*g.
+    gamma=s.sqrt(6)/6; Qp=s.symbols('Qp',real=True)
+    jordan=s.exp(x*gamma*Qfield*Y)*s.sqrt(F0/(1+x*H*Y))*(nup-gamma*qp+x*(up-gamma*Qp)*Y)
+    assert s.simplify(s.diff(jordan,x).subs(x,0)-s.sqrt(F0)*(up-gamma*Qp+(gamma*Qfield-H/2)*(nup-gamma*qp))*Y)==0
+    assert s.cancel(u-gamma*Qfield+(nup-gamma*qp)*zeta-(beta+gamma)*(u*qp-nup*Qfield)/(nup+beta*qp))==0
     # W65 common surface mass box, W64 qprime enclosure; p=0 at edge.
     ml,mh=Q('.000073'),Q('.000076'); ql,qh=Q('.001198856221592'),Q('.001198873478480')
     Fmin=1-2*mh; Vs=Q('.0403')*Q('.001')**2/2
@@ -60,7 +65,12 @@ def main():
     print('PASS fixed-covector conformal derivative; Hamiltonian floor .995, ell=2 relative floor .9998')
     print('PASS momentum source dual bounds .32 kinetic + .06 scalar (norm conventions in proof)')
     print('PASS fixed-event observer variation and conservative surface acceleration envelope')
-    print('same-compactness surface 1g radius bracket (m)',float(lo),float(hi))
+    print('Einstein-frame comparator surface 1g radius bracket (m)',float(lo),float(hi))
+    # Jordan circumferential radius R_J=exp(-qe/sqrt(6))*R_E.
+    gl,gh=Q('.4082'),Q('.4083'); assert gl**2<Q(1,6)<gh**2
+    jl=alo+Fmin*ql*gl; jh=ahi+qh*gh
+    assert jl>Q('.000562') and jh<Q('.000567')
+    print('Jordan-frame same-compactness surface 1g radius bracket (m)',float(Q('.000562')*c*c/g),float(Q('.000567')*c*c/g))
     print('ordinary 1g monopole mass at 1m (kg)',float(g/G))
     print('OPEN full angular accessible Hessian, source preparation, actual KK scale and physical receiver')
 
