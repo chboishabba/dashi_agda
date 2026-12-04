@@ -30,3 +30,7 @@ Dataset: https://doi.org/10.6084/m9.figshare.32677068.v1 ; NLM catalogue https:/
 5. Compare calibrated receiver models on a controlled source with known field and noise; no extrapolated remote person-sensing claim.
 
 No Agda kernel run or CI; source authored, native acceptance pending.
+
+## Transverse strain negative control
+
+NVExcitedDoubletInvariantExact consumes the existing complex Hamiltonian entries, restricting u=v=0 (no coupling to m_s=0). The excited-doublet trace is 2D, determinant D²-(gamma B)²-e²-f², and discriminant 4[(gamma B)²+e²+f²]. Pure axial magnetic splitting and pure transverse strain of the same magnitude have identical characteristic polynomials, though eigenvectors and optical response can differ. The ideal odd/even branch law therefore cannot be applied to arbitrary mixed eigenlines. This is a native algebraic negative control, not a calibrated device result.

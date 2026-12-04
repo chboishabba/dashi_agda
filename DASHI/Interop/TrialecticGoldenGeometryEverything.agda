@@ -55,3 +55,5 @@ import DASHI.Physics.QuantumSensors.NVCollectiveThermalComplianceExact
 import DASHI.Physics.YangMills.KKWilsonSharedPeriodicFibreExact
 
 import DASHI.Physics.QuantumSensors.NVJointAxialTensorReadoutExact
+
+import DASHI.Physics.QuantumSensors.NVExcitedDoubletInvariantExact

@@ -213,3 +213,5 @@ Priority remains same-source synthesis/physical transport, not closing the ledge
 
 ### MCG laboratory receiver integration
 - NVJointAxialTensorReadoutExact: actual original axial labelled frequencies, tensor shared-shift model, both inverse branch readouts, full two-channel covariance transformation and common/antisymmetric negative controls. See Docs/physics/NVMCGJointReceiverCalibration20261204.md for source-linked calibration contract and inaccessible Figshare payload. Actual transverse readout, covariance acquisition and empirical calibration remain open. Source-written only, no CI or kernel run.
+
+- NVExcitedDoubletInvariantExact: original transverse complex excited block with u=v=0; native trace/determinant/discriminant and explicit magnetic-versus-strain spectral collision. The ideal paired-branch formula is not promoted to arbitrary mixed eigenstates. Laboratory calibration only; native acceptance pending.
