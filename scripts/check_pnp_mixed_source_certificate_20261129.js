@@ -180,6 +180,85 @@ function replayIngress(n,input,z,B){
  // Exact global existential projection (Davis--Putnam). Retained
  // coordinates keep their literal IDs. Every eliminated pivot has a
  // reverse extension, not merely an entailed residual clause set.
+
+ // Signed AND-DAG projection on original coordinates; only choice
+ // variables are eliminated, never definitional gate auxiliaries.
+ function factorDAG(n,B){
+  ck(Number.isSafeInteger(n)&&n>=0,'factor DAG arity');
+  B.pay(1+n);let nodes=[null,null,...seq(n).map(()=>null)],support=[0n,0n,...seq(n).map(i=>bit(i+1))],memo=new Map();
+  const has=(a,v)=>Boolean(support[Math.abs(a)]&bit(v));
+  function and(a,b){
+   B.pay();if(a===1||b===1||a===-b)return 1;if(a===-1||a===b)return b;if(b===-1)return a;
+   function absorbs(a,b){let q=nodes[Math.abs(b)];if(!q)return null;
+    if(b>0){if(q.includes(a))return b;if(q.includes(-a))return 1}
+    else {if(q.includes(-a))return a;if(q.includes(a))return and(a,-q.find(x=>x!==a))}
+    return null}
+   let z=absorbs(a,b);if(z!==null)return z;z=absorbs(b,a);if(z!==null)return z;
+   if(a>b)[a,b]=[b,a];let k=a+','+b;if(memo.has(k))return memo.get(k);
+   let id=nodes.length;B.pay(1+n);nodes.push([a,b]);support.push(support[Math.abs(a)]|support[Math.abs(b)]);memo.set(k,id);return id
+  }
+  const or=(a,b)=>-and(-a,-b),all=L=>L.reduce(and,-1),any=L=>L.reduce(or,1);
+  function cofactor(root,v,b,cache){
+   B.pay();if(!has(root,v))return root;
+   let id=Math.abs(root),z=cache.get(id);
+   if(z===undefined){let q=nodes[id];z=q?and(cofactor(q[0],v,b,cache),cofactor(q[1],v,b,cache)):b?-1:1;cache.set(id,z)}
+   return root>0?z:-z
+  }
+  function project(factors,order){
+   let trace=[],peak=nodes.length-1,seen=new Set();
+   for(let v of order){
+    ck(Number.isSafeInteger(v)&&v>=1&&v<=n&&!seen.has(v),'factor pivot');seen.add(v);
+    let active=[],rest=[];for(let f of factors){B.pay(1+n);(has(f,v)?active:rest).push(f)}
+    let lowCache=new Map(),highCache=new Map();
+    let lo=all(active.map(f=>cofactor(f,v,false,lowCache))),hi=all(active.map(f=>cofactor(f,v,true,highCache)));
+    let merged=or(lo,hi);if(merged!==-1)rest.push(merged);
+    B.pay(1+rest.length);trace.push({v,lo,hi});factors=rest;peak=Math.max(peak,nodes.length-1);
+    if(factors.includes(1)){factors=[1];break}
+   }
+   return {factors,trace,peak}
+  }
+  function evaluator(x){
+   const cache=new Map([[1,false]]);
+   function ev(a){B.pay();let id=Math.abs(a);if(!cache.has(id)){let q=nodes[id];cache.set(id,q?(ev(q[0])&&ev(q[1])):Boolean(x&bit(id-1)))}return cache.get(id)===(a>0)}
+   return ev
+  }
+  function reopen(z,x){
+   ck(z.factors.every(evaluator(x)),'retained factor witness');
+   for(let i=z.trace.length-1;i>=0;i--){let {v,lo,hi}=z.trace[i],ev=evaluator(x);
+    if(ev(lo))x&=~bit(v);else{ck(ev(hi),'factor extension');x|=bit(v)}B.pay(1+n)}
+   return x
+  }
+  function emit(factors,inputIds,zero,first){
+   let nv=first,F=[],map=new Map([[1,zero]]);
+   function lit(a){B.pay();let id=Math.abs(a),z=map.get(id);if(z===undefined){let q=nodes[id];if(!q){z=inputIds[id-2];ck(Number.isSafeInteger(z)&&z>0,'uneliminated input')}
+    else{let u=lit(q[0]),v=lit(q[1]);z=++nv;B.pay(10);F.push([-z,u],[-z,v],[z,-u,-v])}map.set(id,z)}return a>0?z:-z}
+   let roots=factors.map(lit);return {F,nv,roots}
+  }
+  return {nodes,support,and,or,all,any,project,evaluator,reopen,emit}
+ }
+ function factorProjectionSolve(n,input,cap){
+  let B=new Work(cap);
+  try{
+   let F=source(n,input,B),G=factorDAG(n,B),factors=F.map(c=>G.any(c.map(l=>Math.sign(l)*(Math.abs(l)+1))));
+   let z=G.project(factors,seq(n).map(i=>i+1)),ev=G.evaluator(0n);
+   if(!z.factors.every(ev))return {status:'EMPTY',receipt:{kind:'factor-projection-empty'},work:cap-B.left,stats:{peak:z.peak}};
+   let x=G.reopen(z,0n);B.pay(1+n+input.reduce((s,c)=>s+1+c.length,0));ck(valid(input,x),'original factor witness');
+   return {status:'WITNESS',witness:String(x),work:cap-B.left,stats:{peak:z.peak}};
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left};throw e}
+ }
+ function factorProjectionCampaign(){
+  let seed=41,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/2**32*n)},cases=0,checks=0,empty=0;
+  for(let n=1;n<=7;n++)for(let t=0;t<50;t++){
+   let F=seq(rnd(14)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));let B=new Work(2000000),G=factorDAG(n,B),fac=F.map(c=>G.any(c.map(l=>Math.sign(l)*(Math.abs(l)+1)))),elim=seq(n).map(i=>i+1).filter(()=>rnd(2)),z=G.project(fac,elim),mask=elim.reduce((m,i)=>m|(1<<i-1),0);
+   for(let x=0;x<1<<n;x++)if(!(x&mask)){let expected=false;for(let y=0;y<1<<n;y++)if((y&~mask)===x&&valid(F,BigInt(y))){expected=true;break}
+    ck(z.factors.every(G.evaluator(BigInt(x)))===expected,'factor projection');
+    if(expected)ck(valid(F,G.reopen(z,BigInt(x))),'factor reopen');checks++}
+   let q=factorProjectionSolve(n,F,2000000),truth=seq(1<<n).some(i=>valid(F,BigInt(i)));ck(q.status===(truth?'WITNESS':'EMPTY'),'factor solve');
+   if(!truth){empty++;ck(verifyUnit(n,F,q.receipt,new Work(2000000)),'factor replay')}cases++;
+  }
+  ck(factorProjectionSolve(1,[[1]],0).status==='UNKNOWN');return {cases,checks,empty}
+ }
+
 function projectCNF(n,input,eliminate,B,maxPairs=Infinity){
  ck(maxPairs===Infinity||(Number.isSafeInteger(maxPairs)&&maxPairs>=0),'projection bound');
  let F=source(n,input,B),left=new Set(eliminate),trace=[],peak=0;
@@ -276,6 +355,7 @@ function projectionCampaign(){
 }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='factor-projection')return factorProjectionSolve(n,input,cap);
  if(mode==='projection')return projectionSolve(n,input,cap);
  if(mode==='projection-hybrid')return projectionHybridSolve(n,input,cap);
  const B=new Work(cap);let stage="unit_acquisition",stats={};
@@ -335,6 +415,7 @@ function unitChart(n,input,cap,sparse=false){
 }
 function verifyUnit(n,input,P,B){
  if(!P)return false;
+ if(P.kind==="factor-projection-empty"){let q=factorProjectionSolve(n,input,B.left);B.pay(q.work);return q.status==="EMPTY"}
  if(P.kind==="projection-empty"){let z=projectCNF(n,input,seq(n).map(i=>i+1),B);return z.F.length===1&&!z.F[0].length}
  if(P.kind==="projection-hybrid-empty"){
   let z=projectCNF(n,input,seq(n).map(i=>i+1),B,32);
@@ -703,7 +784,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -732,7 +813,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--projection-campaign")console.log(JSON.stringify(module.exports.projectionCampaign()));
+  if(process.argv[2]==="--factor-projection-campaign")console.log(JSON.stringify(module.exports.factorProjectionCampaign()));
+  else if(process.argv[2]==="--projection-campaign")console.log(JSON.stringify(module.exports.projectionCampaign()));
   else if(process.argv[2]==="--solve-unit-learned"||process.argv[2]==="--solve-unit-watched"||process.argv[2]==="--solve-unit-sparse"||process.argv[2]==="--verify-unit"||process.argv[2]==="--solve"||process.argv[2]==="--solve-compact"||process.argv[2]==="--solve-geometry"||process.argv[2]==="--verify"||process.argv[2]==="--support-envelope"){
    const q=JSON.parse(require("fs").readFileSync(0,"utf8")),K=module.exports;
    if(!Number.isSafeInteger(q.cap)||q.cap<0)throw Error("invalid cap");
