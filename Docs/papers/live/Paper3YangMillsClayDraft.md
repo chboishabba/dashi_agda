@@ -4,7 +4,7 @@ Author: Johl Brown
 Originally initiated: 2026-09-17  
 Version: draft 5 — 2026-12-04, actual conditional marked transport and reflection geometry  
 Status: conditional constructive manuscript and source-written partial results; not a solution of the Clay problem.  
-Source snapshot: #1557 at 7b3e50009096e737dcd5563bca042c85b7f8db9e (includes the latest source proof); cross-programme donor #1573 at fb6e971cbda852ee14f2c8b7eee102a6f22e6807; original master audit at 57e509d29202b85cbea10964911bd100fa818d81.
+Source snapshot: #1557 at a65fb3630c68620324695999436b23c709b2d43e (includes the latest source proof); cross-programme donor #1573 at fb6e971cbda852ee14f2c8b7eee102a6f22e6807; original master audit at 57e509d29202b85cbea10964911bd100fa818d81.
 
 ## Abstract
 
@@ -356,6 +356,27 @@ For \(N\) edge-disjoint thin coarse chains of length at least \(L\), condition a
 \]
 On a logarithmic bare-coupling trajectory and fixed nonzero physical chain length, \(L\asymp a^{-1}\), the error is superpolynomial in \(a\) for polynomially bounded \(N\). For compact smeared fixed-degree original local polynomial marks this estimate applies termwise, including polynomial engineering rescalings and bounded logarithmic mixing. In particular the centered retained reflected Gram of §3.3 for these marks tends to zero if the boundary readout consists solely of such thin products. The full reflected norm may survive in the residual; a nearly Haar thin coarse law is not a gap of the full theory. This quantifies the existing thin-path degeneracy warning and selects the already available translated volume-averaged geometry for the physical marked history. It is consistent with Wilson-line perimeter renormalization (Monahan, Phys. Rev. D 97, 054507 (2018)); it is not a result for smeared or implicit nonlinear averaged links. Their actual uniform interacting bounds, physical noncollapse and decay remain open. See [the full original-law proof §25](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md), commit 7b3e5000.
 
+### 6.2 Actual full averaged-fibre moment comparison and first generated action
+
+The nonlinear implicit averaged chart of §6.1 is a globally regularized Haar reparametrization, with its actual positive local inverse pivot density \(j(Q,V)\). On the original periodic Wilson rectangles with the stationary moment budget, write \(S_{\mathrm{ch}}=g^{-2}s(U(Q,V))-\log j\), \(S_1(Q)=-\log\int e^{-S_{\mathrm{ch}}}dH(V)\). In Q-dependent root frames frozen along relative variations, the full-law path estimates give the normalized chord variables \(v,q\) with uniformly bounded local relative moments and polynomial-in-distance coarse-coordinate moments. At the first-step flat reference write the linear curvature as \(Av+Dq\), \(H=A^*A\), \(B=A^*D\). The actual relative Gram has the uniform positive spectral bounds of §6, so its inverse is exponentially localized. For deterministic localized relative tests \(h\) the actual Haar score obeys
+\[
+gD_h^v S_{\mathrm{ch}}=\langle h,Hv+Bq\rangle+O_{L^p}(g).
+\]
+The estimate uses bounded weighted test norms and local Taylor remainders on the full compact chart, including the smooth rough fallback. Conditional Haar integration by parts on the *entire* fibre gives Gaussian polynomial moments to \(O(g)\) in \(L^p\) of the actual retained law, with covariance \(\langle h_i,Hh_j\rangle\). Taking \(h_f=H^{-1}A^*f\) for a fixed original local curvature test, truncating only this deterministic test at radius \(R\asymp\log(1/g)\), gives a retained mean and relative Gaussian moment comparison with covariance \(AH^{-1}A^*\) and integrated error \(O(g)\). The actual energy mark conditional mean and covariance retain both the mixed term and pure relative trace term of §5.2.3. This is a full-law estimate, not regular-sector truncation of the measure.
+
+For the *actual generated* negative log density, take local coarse tangent directions \(k,l\) frozen at the point of evaluation in the chosen root frames. The product-group covariant Hessian obeys the exact identity
+\[
+\operatorname{Hess} S_1[k,l]
+=\mathbb E[\operatorname{Hess} S_{\mathrm{ch}}[k,l]\mid Q]
+-\operatorname{Cov}(D_kS_{\mathrm{ch}},D_lS_{\mathrm{ch}}\mid Q).
+\]
+The conditional relative-coordinate moments now identify its leading rescaled local Hessian:
+\[
+\left\|g^2\operatorname{Hess} S_1[k,l]-\langle k,K_1l\rangle\right\|_{L^p(Q)}
+\le C_{p,k,l}g,\qquad K_1=D^*D-B^*H^{-1}B .
+\]
+This estimate is uniform in total volume for fixed local tests and sufficiently large sides; it does not bound the entire nonlinear Hessian in operator norm or establish a distance-weighted row bound. It is on the true integrated first generated action, not merely its classical saddle. See [the full original-law proof §26](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md), commit a65fb363. At subsequent scales the exact score identity still applies but its input is the actual generated action; neither its error nor its analytic interaction class is known to remain uniform. The \(O(g)\) local bound alone is not summable along the full running-coupling history and cannot prove physical decay. Renormalized marked convergence, actual marginal/running normalization, full exceptional/regular activity estimates and surviving coarse-law decay remain open. The original reflected Gram must be transported as a joint fine test; separate reflection positivity of an arbitrary averaged coarse readout is not required if original positive-time support and all original Gram entries are retained. Do not assert reflection equivariance or boundary measurability of the native cutoff mean without proving it.
+
 ## 7. Current source results and verification boundary
 
 The following is a source-linked synopsis of the active programme, not a claim of a complete historical or transitive audit.
@@ -368,7 +389,7 @@ The following is a source-linked synopsis of the active programme, not a claim o
 | [Metric source and half-cylinder](../../physics/YMClayTerminalMetricSourceHalfCylinder20261204.md) | All ten original metric variations and literal slab boundary derivative comparison | Quantum stress and uniform physical influence still open |
 | [Actual slab, same H and curvature](../../physics/YMClayTerminalSlabSameHCurvature20261204.md) | Positive original Wilson transfer, trace removal, spectral comparison, separated curvature floor and coarse/residual pullback | Uniform physical source estimates and matching unpaid |
 | [Weighted Perron weld](../../physics/YMClayTerminalWeightedPerronWeld20261204.md) | Positive weighted influence to physical slab spectral bound | Actual cutoff-uniform row bound open; alternative, not mandatory |
-| [Generated all-depth action and quantum geometry](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md) | Actual finite-depth identities, conditional full-law local composite transport, reflected retained/residual Gram, axial marginal and Laurent geometry | Thin unrenormalized readout collapse quantified; actual averaged marked physical history, common adjoint increment and surviving coarse law open |
+| [Generated all-depth action and quantum geometry](../../physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md) | Actual finite-depth identities, conditional full-law local composite transport, reflected retained/residual Gram, axial marginal and Laurent geometry | Thin-readout collapse quantified; actual full averaged first-fibre moments and generated local Schur Hessian proved in source; uniform physical history and surviving coarse law open |
 | [Native regular whitened polymer source](../../physics/YMClayNativeWhitenedPolymerSourceAndReblockingRepair20261203.md) | Actual localized regular fluctuation expansion and corrected reblocking | Uniform nonflat/exceptional iteration not established |
 | [Generated interaction physical endpoint](../../physics/YMClayNativeGeneratedInteractionPhysicalEndpointCut20261202.md) | All-sector collar comparison and weighted localization under explicit perturbation hypotheses | Actual invariant generated class and physical coarse reference unpaid |
 
