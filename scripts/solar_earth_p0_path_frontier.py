@@ -6,11 +6,11 @@ from solar_earth_p0_material_path import replay, periodic, drag_floor
 
 
 def coupled_model(state_map, reference_admittance):
-    from solar_earth_p0_boundary_weld import assemble, poynting_interface, wave_port
+    from solar_earth_p0_boundary_weld import assemble, inward_poynting_interface, wave_port
     Y=np.array(reference_admittance,float,copy=True)
     def model(q):
         i,e,faces,C=state_map(q)
-        L=poynting_interface(faces,len(i[0]),len(e[0]))
+        L=inward_poynting_interface(faces,len(i[0]),len(e[0]))
         K=wave_port(C,Y)
         return assemble(i,e,L,K)
     return model
@@ -188,6 +188,94 @@ def model_catalogue_inverse(rows, fractions, reference, passive_indices, duratio
                 actual_drag_and_reachability_unresolved=True)
 
 
+
+def joint_periodic_search(origin,basis,bounds,static_states,dt,scenarios,admissible,
+                          seeds=(),max_evaluations=60,return_tolerance=1e-8):
+    """Whole closed-path search with one shared history across source scenarios.
+
+    origin/basis live in one material chart; the basis and admissible
+    predicate are supplied by the owning state model. Each scenario
+    carries the SAME fixed natural incident samples for every arm.
+    Per-scenario best static net is a conservative comparator, not the
+    globally best shared fixed design. No missing static solve discarded.
+    Numerical periodic orbits can have different initial field states;
+    no same-initial finite-event or physical restoration is implied.
+    """
+    origin,B,box,dt=map(lambda x:np.asarray(x,float),(origin,basis,bounds,dt))
+    if origin.ndim!=2 or len(origin)<2 or B.ndim!=2 or B.shape[0]!=origin.size or not B.shape[1] or box.shape!=(B.shape[1],2) or dt.shape!=(len(origin)-1,) or not all(np.isfinite(x).all() for x in (origin,B,box,dt)) or np.any(dt<=0) or np.any(box[:,0]>box[:,1]):
+        raise ValueError("closed path chart")
+    k=B.shape[1]; BB=B.reshape(*origin.shape,k)
+    if not np.array_equal(origin[0],origin[-1]) or np.any(BB[0]!=0) or np.any(BB[-1]!=0):
+        raise ValueError("fixed common material endpoints")
+    if not scenarios or not static_states or type(max_evaluations)!=int or max_evaluations<1 or not np.isfinite(return_tolerance) or return_tolerance<=0:
+        raise ValueError("comparison or evaluation budget")
+    def run(path,s):
+        if not all(admissible(q) for q in path):raise ValueError("outside supplied chart")
+        z=periodic(path,dt,s["incident"],s["model"],s["potential"],s["drag"],
+                   s["efficiency"],s["recovery"])
+        cost=float(s["other_cost"](path))
+        if not np.isfinite(cost) or cost<0:raise ValueError("independent charges")
+        scale=max(1.,abs(z["natural"]),abs(z["controller"]),abs(z["receiver"]))
+        pscale=max(1.,float(np.linalg.norm(z["initial_p"])))
+        if z["field_return_norm"]>return_tolerance*pscale or abs(z["storage"])>return_tolerance*scale or abs(z["residual"])>return_tolerance*scale:
+            raise ValueError("numerically unresolved return or work ledger")
+        return dict(net=float(z["net_diagnostic"]-cost),additional_cost=cost,
+                    **{key:float(z[key]) for key in ("natural","receiver","useful","environment",
+                       "parasitic","drag","controller","charged","storage","residual","contraction",
+                       "field_return_norm","material_return_norm")})
+    baselines=[]
+    for s in scenarios:
+        outcomes=[]
+        for state in static_states:
+            q=np.asarray(state,float)
+            if q.shape!=origin[0].shape:raise ValueError("static chart")
+            try:outcomes.append(run(np.tile(q,(len(origin),1)),s))
+            except (ValueError,np.linalg.LinAlgError,RuntimeError) as e:
+                return dict(status="UNRESOLVED_STATIC_COMPARATOR",reason=str(e),
+                            physical_admission=False,restoration_certified=False)
+        j=int(np.argmax([x["net"] for x in outcomes]))
+        baselines.append(dict(best_index=j,best_net=outcomes[j]["net"],outcomes=outcomes))
+    cache={};best=None;failed=0
+    def evaluate(c):
+        nonlocal best,failed
+        c=np.asarray(c,float)
+        if c.shape!=(k,) or not np.isfinite(c).all() or np.any(c<box[:,0]) or np.any(c>box[:,1]):
+            return None
+        key=tuple(c)
+        if key in cache:return cache[key]
+        if len(cache)>=max_evaluations:return None
+        path=origin+(B@c).reshape(origin.shape)
+        try:
+            arms=[]
+            for s,b in zip(scenarios,baselines):
+                z=run(path,s);z["incremental"]=z["net"]-b["best_net"];arms.append(z)
+            score=min(min(x["net"],x["incremental"]) for x in arms)
+            item=dict(coefficients=c.tolist(),path=path.tolist(),arms=arms,score=score)
+            if best is None or score>best["score"]:best=item
+        except (ValueError,np.linalg.LinAlgError,RuntimeError,FloatingPointError):
+            failed+=1;item=None
+        cache[key]=item
+        return item
+    center=np.clip(np.zeros(k),box[:,0],box[:,1])
+    for c in [center,(box[:,0]+box[:,1])/2,*seeds]:evaluate(c)
+    # Deterministic bounded pattern search; entire trajectory evaluated,
+    # never choose a separate control for each source scenario.
+    stride=(box[:,1]-box[:,0])/4
+    while len(cache)<max_evaluations and np.max(stride)>1e-8:
+        before=len(cache);previous=None if best is None else best["score"]
+        c=center.copy() if best is None else np.array(best["coefficients"])
+        for j in range(k):
+            for sign in (-1,1):
+                trial=c.copy();trial[j]=np.clip(trial[j]+sign*stride[j],*box[j])
+                evaluate(trial)
+        if best is None or previous is not None and best["score"]<=previous:stride/=2
+        if len(cache)==before:stride/=2
+    return dict(status="NUMERICAL_REFERENCE_CANDIDATE" if best is not None else "NO_NUMERICAL_CANDIDATE",
+                best=best,static_comparators=baselines,evaluations=len(cache),failed_evaluations=failed,
+                search_complete=False,physical_admission=False,restoration_certified=False,
+                comparison="ASYMPTOTIC_PERIODIC_NOT_SAME_INITIAL_EVENT")
+
+
 def selftest():
     rng=np.random.default_rng(369); checks=0
     for _ in range(16):
@@ -225,6 +313,13 @@ def selftest():
     assert z["max_drag_distance_squared"]==1 and np.isclose(z["excursion_margin_J"],0);checks+=1
     z=model_catalogue_inverse([[9,1],[8,1]],[1,1],1,[0,1],1,1,0)
     assert not any(a["ideal_zero_drag_target_possible"] for a in z["candidates"]);checks+=1
+    origin=np.zeros((3,1));bb=np.array([[0.],[1.],[0.]])
+    fixture=dict(model=model,incident=np.ones((2,1)),potential=lambda q:0.,drag=np.eye(1)*.01,
+                 efficiency=1.,recovery=1.,other_cost=lambda path:0.)
+    z=joint_periodic_search(origin,bb,[[0.,.2]],[[0.],[.2]],[.5,.5],[fixture],
+                            lambda q:0<=q[0]<=.2,max_evaluations=8)
+    assert z["best"] is not None and z["evaluations"]<=8 and not z["search_complete"];checks+=1
+    assert np.isclose(z["best"]["arms"][0]["incremental"],z["best"]["arms"][0]["net"]-z["static_comparators"][0]["best_net"]);checks+=1
     print(f'{checks}/{checks} conditional catalogue controls PASS')
 
 if __name__=='__main__': selftest()
