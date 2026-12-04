@@ -120,7 +120,18 @@ def selftest():
     try:restored_boundary_margin(c)
     except ValueError:pass
     else:raise AssertionError("inconsistent natural work ledger admitted")
-    print("16 exact covariance/leakage/inventory/whole-funding/observation controls PASS")
+    z=fixed_source_history_cap(dict(fixed_source_law_receipt="fixture",time_support_receipt="fixture",
+        fixed_source_history=[dict(duration_s=2,open_voltage_V=[-4,-3],source_resistance_ohm=[2,3]),
+                              dict(duration_s=1,open_voltage_V=[1,2],source_resistance_ohm=[1,2])],
+        required_natural_J=6))
+    assert z["available_work_upper_J"]=="5" and z["conditional_excluded"]
+    z=exclusive_output_screen(dict(common_work_window_receipt="fixture",exclusive_output_scope_receipt="fixture",
+        complete_charge_floor_receipt="fixture",useful_upper_J=4,charged_lower_J=5))
+    assert z["net_upper_J"]=="-1" and z["conditional_status"]=="CONDITIONAL_EXCLUDED"
+    z=exclusive_output_screen(dict(common_work_window_receipt="fixture",exclusive_output_scope_receipt="fixture",
+        complete_charge_floor_receipt="fixture",useful_upper_J=None,charged_lower_J=5))
+    assert z["net_upper_J"] is None and z["conditional_status"]=="UNKNOWN"
+    print("19 exact covariance/leakage/inventory/whole-funding/observation controls PASS")
 
 
 def restored_leakage_bound(case):
@@ -358,13 +369,68 @@ def restored_boundary_margin(case):
                 exact_for_supplied_rational_intervals=True)
 
 
+
+def fixed_source_history_cap(case):
+    """Whole arbitrary-current bound from master fixed-source square.
+
+    Each row is a duration and independently enclosed Thevenin emf
+    and strictly positive resistance over that whole bin, independent
+    of chosen current/control. Valid for signed arbitrary current,
+    including active switching. No source dynamics changed. If source
+    return, other input, or support is unresolved, this is not a
+    whole-system physical verdict. Fractions, exact decimal strings.
+    """
+    for key in ("fixed_source_law_receipt","time_support_receipt"):
+        if not case.get(key):raise ValueError("unpaid "+key)
+    if not case["fixed_source_history"]:raise ValueError("empty source history")
+    upper=Q(0);seconds=Q(0)
+    for row in case["fixed_source_history"]:
+        dt=rational(row["duration_s"]);v=interval(row["open_voltage_V"])
+        r=interval(row["source_resistance_ohm"])
+        if dt<=0 or r[0]<=0:raise ValueError("positive duration/resistance")
+        seconds+=dt;upper+=dt*max(abs(v[0]),abs(v[1]))**2/(4*r[0])
+    h=rational(case["required_natural_J"])
+    if h<0:raise ValueError("nonnegative target")
+    return dict(available_work_upper_J=str(upper),duration_s=str(seconds),
+                mean_available_power_upper_W=str(upper/seconds),
+                required_natural_J=str(h),conditional_excluded=h>upper,
+                conditional_strict_target_excluded=h>=upper,
+                physical_admission=False,restoration_certified=False,
+                exact_for_supplied_rational_bounds=True)
+
+
+def exclusive_output_screen(case):
+    """One-sided absolute net exclusion without full state reconstruction.
+
+    Only when the independently bounded output port exhausts useful
+    output for the declared candidate class and the charged driver is
+    an unavoidable lower bound on TOTAL net external charges (after
+    any valid recovery credit). Unknown upper/lower stays unknown.
+    This is necessary even before a restoration or source-attribution
+    proof; a passed screen never promotes physical feasibility.
+    """
+    for key in ("common_work_window_receipt","exclusive_output_scope_receipt","complete_charge_floor_receipt"):
+        if not case.get(key):raise ValueError("unpaid "+key)
+    u=case["useful_upper_J"];c=case["charged_lower_J"]
+    u=None if u is None else rational(u);c=None if c is None else rational(c)
+    h=rational(case.get("strict_net_target_J",0))
+    if (u is not None and u<0) or h<0:raise ValueError("nonnegative output/target")
+    cap=None if u is None or c is None else u-c
+    return dict(net_upper_J=None if cap is None else str(cap),
+                conditional_status="CONDITIONAL_EXCLUDED" if cap is not None and cap<=h else "UNKNOWN",
+                physical_admission=False,restoration_certified=False,
+                exact_for_supplied_rational_bounds=True)
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--input",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.selftest:selftest()
     else:
         if not a.input or not a.out:p.error("input and out")
         case=json.loads(a.input.read_text())
-        r=(restored_boundary_margin(case) if "matched_forcing_receipt" in case and "candidate" in case and "signed_natural_J" in case["candidate"] else
+        r=(fixed_source_history_cap(case) if "fixed_source_history" in case else
+           exclusive_output_screen(case) if "exclusive_output_scope_receipt" in case else
+           restored_boundary_margin(case) if "matched_forcing_receipt" in case and "candidate" in case and "signed_natural_J" in case["candidate"] else
            wave_flux_fibre(case) if "signed_net_J" in case else
            paired_response_margin(case) if "differential_error_J" in case else
            whole_funding(case) if "independent_boundaries" in case else
