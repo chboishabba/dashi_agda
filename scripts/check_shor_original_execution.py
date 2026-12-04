@@ -86,6 +86,37 @@ def oracle(C,m,table,base,modulus):
         result.append(t)
     return result
 
+def order_candidate(k,n,base,modulus,m):
+    # Literal mirror of ShorContinuedFractionCandidateExact:
+    # Euclidean coefficients, convergent denominators, first period.
+    x,y=k,n; qm2,qm1=1,0
+    while y:
+        m.pay("euclidean_divmod")
+        q,r=divmod(x,y); x,y=y,r
+        m.pay("convergent_update")
+        qm2,qm1=qm1,q*qm1+qm2
+        if qm1>0 and powmod_count(base,qm1,modulus,m)==1:
+            return qm1
+    return None
+
+def verify_order(base,modulus,candidate,m):
+    # Mirror ExactOrderCertificate's period equation and exclusion of
+    # every smaller positive period. This deliberately charges the
+    # full minimality scan; it is NOT a polynomial-bit-cost claim.
+    if candidate is None or candidate<=0:return False
+    m.pay("period_verify")
+    if powmod_count(base,candidate,modulus,m)!=1:return False
+    for r in range(1,candidate):
+        m.pay("earlier_period_check")
+        if powmod_count(base,r,modulus,m)==1:return False
+    return True
+
+def recovery_event(n,base,modulus,m):
+    # Analysis of the complete outcome law, not a cost-free
+    # precomputed true order. No supplied period or factor.
+    return tuple((c,verify_order(base,modulus,c,m))
+        for k in range(n) for c in (order_candidate(k,n,base,modulus,m),))
+
 def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
     # The actual marginal is computed from the same table used by
     # the primitive execution. Each cell is one finite entropy ticket.
@@ -150,7 +181,7 @@ def replay_ticket(outcomes,tape,m):
 def execute(n,base,modulus,transform,table,cap=10**7,bits=6):
     m=Meter(cap); stage="carrier"; start=perf_counter()
     try:
-        # Shared canonical table acquisition is paid separately by main.
+        # Cold canonical family acquisition is measured by cold_execute.
         m.pay("carrier_order",4*n); C=Carrier(n,table)
         for level in (8,32,128,512):
             m.pay("positive_enclosure_attempt")
@@ -165,11 +196,19 @@ def execute(n,base,modulus,transform,table,cap=10**7,bits=6):
         assert U==[[C.alpha]+[[] for _ in range(modulus)] for _ in range(n)]
         stage="oracle"; O=oracle(C,m,U,base,modulus)
         stage="fourier"; F=transform(C,m,O)
-        stage="measurement"; E=event(C,m,F,lambda k:k%2==0,bits)
+        stage="event-analysis"; recovery=recovery_event(n,base,modulus,m)
+        stage="measurement"; E=event(C,m,F,lambda k:recovery[k][1],bits)
         stage="entropy"; sample=replay_ticket(E[2],(0, (1<<bits)-1),m)
+        # Actual sampled outcome is independently screened/verified;
+        # the all-outcome event analysis is not used as an oracle.
+        stage="recovery"; recovered=None
+        if sample[0]=="ACCEPTED":
+            c=order_candidate(sample[1],n,base,modulus,m)
+            if verify_order(base,modulus,c,m):recovered=c
+            assert (c,recovered is not None)==recovery[sample[1]]
         # Scope: same table and complete finite-ticket law, not recovery
         # of private factors or an end-to-end hardware complexity claim.
-        return ("COMPLETE", (U,O,F,E,sample), dict(m.count),m.max_bits,perf_counter()-start,None)
+        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), dict(m.count),m.max_bits,perf_counter()-start,None)
     except Refusal as e:
         return ("REFUSED",None,dict(m.count),m.max_bits,perf_counter()-start,(stage,str(e)))
 
@@ -201,12 +240,18 @@ def main():
         for mode,r,cost in (("literal",a,acost),("radix2",b,bcost)):
             print(n,base,modulus,mode,"counts",r[2],"max_observed_coefficient_bits",r[3],
                   "execution_seconds",r[4],"cold_resources",cost,
-                  "event accepted/non-event/refused",r[1][3][3],"entropy",r[1][4],flush=True)
+                  "event accepted/non-event/refused",r[1][3][3],"entropy",r[1][4],"verified_order",r[1][6],flush=True)
         # Direct inverse and normalized butterfly inverse on the same
         # actual final table, not a separate synthetic fixture.
         table=build(4*n); C=Carrier(n,table); C.positive((8,32,128,512))
         assert radix(C,Meter(10**7),a[1][2],-1)==a[1][1]
         assert direct(C,Meter(10**7),a[1][2],-1)==a[1][1]
+    # Explicit known public controls; no trusted order supplied to
+    # either execution. Zero outcome is not a successful period.
+    m=Meter(10**7)
+    assert order_candidate(0,8,2,5,m) is None
+    assert order_candidate(2,8,2,5,m)==4
+    assert verify_order(2,5,4,m) and not verify_order(2,5,8,m)
     # Exercise actual finite tape failure independently from precision.
     assert replay_ticket((None,3),(0,0),Meter(100))==("REFUSED",None,2)
     assert replay_ticket((None,3),(0,1),Meter(100))==("ACCEPTED",3,2)
