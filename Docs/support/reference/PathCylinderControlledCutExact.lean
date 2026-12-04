@@ -982,4 +982,41 @@ end PartialEncodedClosure
 #print axioms partial_mask_zero
 #print axioms simultaneous_mask_projection_exact
 
+
+
+-- Cut86: exact dependency certificates on the full outside functions,
+-- not merely current consumer rows or a numerical rank estimate.
+section CoherentRank
+
+theorem gram_kernel_exact {T X : Type*} [Fintype T] [Fintype X]
+    (c : T → ℚ) (f : T → X → ℚ)
+    (h : (∑ a, ∑ b, c a * c b * (∑ x, f a x * f b x)) = 0) :
+    ∀ x, ∑ a, c a * f a x = 0 := by
+  have hz : (∑ x, (1:ℚ) * (∑ a, c a * f a x)^2) = 0 := by
+    simp only [one_mul]
+    rw [conditional_residual_square c f, h]
+  exact (weighted_residual_zero_iff (fun _ : X => (1:ℚ))
+    (fun x => ∑ a, c a * f a x) (fun _ => by norm_num)).mp hz
+
+theorem coherent_basis_transfer {T I E X : Type*}
+    [Fintype T] [Fintype I]
+    (v : T → E → ℚ) (f : T → X → ℚ)
+    (g : I → X → ℚ) (c : I → T → ℚ)
+    (h : ∀ a x, f a x = ∑ i, c i a * g i x) :
+    ∀ e x, (∑ a, v a e * f a x) =
+      ∑ i, (∑ a, c i a * v a e) * g i x := by
+  intro e x
+  simp only [h, Finset.mul_sum, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro a _
+  ring
+
+end CoherentRank
+
+#print axioms gram_kernel_exact
+#print axioms coherent_basis_transfer
+
 end DASHI.PathCylinderControlledCutExact
