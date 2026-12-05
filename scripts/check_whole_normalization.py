@@ -121,28 +121,29 @@ def root_radius_bound(k,m):
     return bound
 
 class Carrier:
-    def __init__(self,n,table):
+    def __init__(self,n,table,observe=None):
+        self.observe=observe
         if type(n) is not int or n<=0:raise Refusal('positive order')
         self.n=n;self.M=4*n;self.p=table[self.M];self.one=[Q(1)]
         if not self.p or self.p[0]!=1:raise Refusal('monic modulus')
         self.roots=[self.reduce([Q(1)]+[Q(0)]*j) for j in range(self.M)]
         H=[]
-        for a in range(2*n):H=add(H,self.root(a*a))
-        self.alpha=self.times(scale(add(self.one,scale(self.root(n),-1)),Q(1,2*n)),H)
+        for a in range(2*n):H=self.plus(H,self.root(a*a))
+        self.alpha=self.times(scale(self.plus(self.one,scale(self.root(n),-1,self.observe)),Q(1,2*n),self.observe),H)
         if self.star(self.alpha)!=self.alpha or self.times(self.alpha,self.alpha)!=[Q(1,n)]:raise Refusal('normalization algebra')
         self.cache={};self.precision_receipts={};self.positive_level=None
     def reduce(self,a):
-        d=divide(self.p,a)
+        d=divide(self.p,a,self.observe)
         if d is None:raise Refusal('monic reduction')
         q,r=d;return r
     def root(self,j):return self.roots[j%self.M]
-    def plus(self,a,b):return add(a,b)
-    def times(self,a,b):return self.reduce(mul(a,b))
+    def plus(self,a,b):return add(a,b,self.observe)
+    def times(self,a,b):return self.reduce(mul(a,b,self.observe))
     def fold(self,xs):
         a=[]
         for b in xs:a=self.plus(a,b)
         return a
-    def star(self,a):return self.fold(scale(self.root(-j),x) for j,x in enumerate(reversed(a)) if x)
+    def star(self,a):return self.fold(scale(self.root(-j),x,self.observe) for j,x in enumerate(reversed(a)) if x)
     def real_ball(self,a,k,m=None):
         if type(k) is not int or k<=0:raise Refusal('positive precision level')
         if m is None:m=32+2*k.bit_length()
