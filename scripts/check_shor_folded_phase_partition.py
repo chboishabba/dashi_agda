@@ -192,7 +192,50 @@ def uniform_recurrence_controls():
     return checks
 
 
+def local_crt_phase_controls():
+    # Independent exact checks of LocalCRT.split and phase-index
+    # composition. No analytic evaluation and no supplied phase signs.
+    stats=Counter()
+    for a in range(1,16,2):
+        for b in range(1,16,2):
+            if gcd(a,b)!=1: continue
+            m=a*b
+            assert sorted((b*i+a*j)%m for i in range(a) for j in range(b))==list(range(m))
+            stats['local_crt_bijections']+=1
+            for h in (4,8,12):
+                M=m*h; L=M//2
+                u=(a-1)//2; v=(b-1)//2
+                assert (L*(u+v+2*u*v)-L*u-L*v)%M==0
+                for c in (0,1,2,3,5):
+                    A=Counter(h*c*i*i%M for i in range(m))
+                    B=Counter((b*h)*(b*c)*i*i%M for i in range(a))
+                    C=Counter((a*h)*(a*c)*j*j%M for j in range(b))
+                    out=Counter()
+                    for i,ni in B.items():
+                        for j,nj in C.items(): out[(i+j)%M]+=ni*nj
+                    assert A==out
+                    stats['local_crt_histograms']+=1
+    for p in range(1,20,2):
+        for d in range(1,20,2):
+            t=(p-1)//2; s=(d-1)//2
+            idx=s+2*t*(t+1)*d
+            assert 2*idx+1==p*p*d and idx%2==s%2
+            stats['odd_square_phase_indices']+=1
+    # The remaining uniform prime theorem has these explicit finite
+    # histogram controls; they are not a proof of the general theorem.
+    for p in (3,5,7,11,13,17,19,23,29,31):
+        for c in range(1,p):
+            A=Counter(c*i*i%p for i in range(p))
+            B=Counter(-c*i*i%p for i in range(p))
+            if p%4==1: assert A==B
+            else: assert A+B==Counter({i:2 for i in range(p)})
+            stats['prime_histograms']+=1
+    print('LOCAL CRT/PHASE',dict(stats),flush=True)
+    return stats
+
+
 def main():
+    local_crt_phase_controls()
     uniform_recurrence_controls()
     table,_=construct(32)
     degree=build(128)
