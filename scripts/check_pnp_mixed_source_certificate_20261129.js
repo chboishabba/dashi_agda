@@ -1206,6 +1206,14 @@ function projectionCampaign(){
      if(t===32*(n+C.F.length+1))break;
      let I=S.focus(rnd);if(!I.length){I=C.free;if(!I.length)break}
      let Z=[],best=Infinity,choices=[];for(let i of I){let q=S.probe(i);stats.probes++;Z.push(q);if(q.delta<best){best=q.delta;choices=[q]}else if(q.delta===best)choices.push(q)}
+     if(opts.walsh&&best>=0&&t%8===0){
+      // Use source incidence, not a global spectral oracle. Current focus
+      // plus other free coordinates in the same original pivot groups.
+      let J=new Set(I.slice(0,5));for(let i of I){for(let [j] of C.inc[i]){let v=C.rows[j].v;for(let k of C.groups[v])for(let l of C.rows[k].tail){B.pay();if(J.size<5)J.add(Math.abs(l))}if(J.size>=5)break}if(J.size>=5)break}
+      let q=demandWalshBlock(C,x,S,[...J],B);stats.walshBlocks=(stats.walshBlocks??0)+1;
+      if(q.E[q.best]<E){let U=[...J];for(let j=0;j<U.length;j++)if(x[U[j]]!==(q.best>>j&1)){S.apply(S.probe(U[j]));stats.flips++}
+       ck(S.energy()===q.E[q.best],'spectral block exact application');stats.walshHits=(stats.walshHits??0)+1;continue}
+     }
      let z=best>=0&&rnd(5)<2?Z[rnd(Z.length)]:choices[rnd(choices.length)];S.apply(z);stats.flips++;
      if(opts.audit){let y=S.reopen();B.pay(1+n+C.F.reduce((s,c)=>s+1+c.length,0));ck(C.F.filter(c=>!valid([c],y)).length===S.energy(),'exact minimized original defect')}
     }
@@ -1810,6 +1818,7 @@ function unitGeometrySolve(n,input,cap,mode="compact"){
  if(mode==='switch-acquire')return switchAcquire(n,input,cap);
  if(mode==='binary-demand')return binaryDemandWalk(n,input,cap);
  if(mode==='forest-walk')return forestWalk(n,input,cap);
+ if(mode==='demand-walsh')return demandWalk(n,input,cap,{walsh:true});
  if(mode==='demand-walk')return demandWalk(n,input,cap);
  if(mode==='completion-portfolio')return completionPortfolio(n,input,cap);
  if(mode==='affine-flat')return affineFlatSolve(n,input,cap);
