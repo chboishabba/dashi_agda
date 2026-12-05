@@ -1188,7 +1188,16 @@ function projectionCampaign(){
   // powers, but opposite unique witnesses and opposite signed gains.
   let phase=[];for(let l of [1,-1]){let B=new Work(10000),F=[[l]],C=demandChart(1,F,B);let vals=[0n,1n].map(y=>Number(!valid(F,y)));phase.push({literal:l,values:vals,walsh:[vals[0]+vals[1],vals[0]-vals[1]]})}
   ck(phase[0].walsh.every((a,i)=>a*a===phase[1].walsh[i]**2)&&phase[0].values[0]!==phase[1].values[0]);
-  return {cases,points,improved,strictBeyondSingles,phase}
+  // Reverse: an easy literal source with n+1 defect frequencies,
+  // but every frequency of its zero-indicator is nonzero.
+  let reverse=[];
+  for(let n=1;n<=12;n++){
+   let L=2**n,F=seq(n).map(i=>[i+1]),d=seq(L).map(i=>F.filter(c=>!valid([c],BigInt(i))).length),z=d.map(e=>Number(e===0));
+   function W(a){a=a.slice();for(let h=1;h<L;h*=2)for(let i=0;i<L;i+=2*h)for(let j=i;j<i+h;j++){let p=a[j],q=a[j+h];a[j]=p+q;a[j+h]=p-q}return a}
+   let A=W(d),Z=W(z);ck(A.filter(v=>v!==0).length===n+1&&Z.every(v=>Math.abs(v)===1),'unit source spectral expansion');
+   reverse.push({n,defectSupport:n+1,indicatorSupport:L})
+  }
+  return {cases,points,improved,strictBeyondSingles,phase,reverse}
  }
 
  function demandWalk(n,input,cap,opts={}){
