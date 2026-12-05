@@ -178,5 +178,48 @@ function campaign(){
   return {passChecks,shiftChecks,rows}
  }
 
-module.exports={phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
-if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--phases'?phaseCampaign():campaign()));
+
+// §58: uniform fixed program for standard gate budget 0.
+// Payload D{alive}{addressBit}; little-endian counter and candidates
+// share the same n cells. No finite inventory depending on n.
+function projectionMCSP(){
+ const states=['init','c00','c01','c10','c11'],data=['D00','D01','D10','D11'];
+ return {states,data,init:'init',update:'c10',delta(q,s,b){
+  if(q==='init')return s==='U'?['init','D10',1]:s==='_'?['done','_',0]:['reject',s,0];
+  if(s==='_')return [q[2]==='1'?'done':'reject','_',0];
+  if(!data.includes(s)||b===2)return ['reject',s,0];
+  const carry=Number(q[1]),seen=Number(q[2]),alive=Number(s[1]),address=Number(s[2]);
+  const a=alive&&address===b?1:0, v=address^carry, c=address&carry, z=seen|a;
+  return ['c'+c+z,'D'+a+v,1]
+ }}
+}
+function projectionCampaign(){
+ let M=compile(projectionMCSP()),checks=0,low=0,abiChecks=0,rows=[];
+ function check(n,word){
+  const N=2**n;ck(word.length===N);
+  let candidate=seq(n).map(i=>i),k=0,started=false;
+  const z=run(M,word,10000000,({q,head,cursor,tape})=>{
+   if(M.states[q][0]!=='read')return;
+   if(!started){started=true;k=0}else k++;
+   ck(head===k+1&&cursor===N,'projection archive head');
+   const at=i=>M.symbols[tape.get(i)??2];
+   ck(at(head-1)[2]==='L'&&at(head+n)[2]==='_'&&at(head+n+1)[2]==='R','projection scratch ABI');
+   if(k>0)candidate=candidate.filter(i=>((k-1)>>i&1)===word[k-1]);
+   for(let i=0;i<n;i++){ck(at(head+i)[2]==='D'+Number(candidate.includes(i))+((k>>i)&1),'exact prefix projection survivor and address');abiChecks++}
+  });
+  let expected=seq(n).some(i=>word.every((v,k)=>v===(k>>i&1)));
+  ck(z.answer===expected,'original projection language');ck(z.steps<= (2*n+4)*N+n*n+5*n+7+3+n+2+n+1+N*(5*n+20)+1,'projection polynomial physical clock');
+  checks++;low+=Number(expected);return z
+ }
+ for(let n=1;n<=4;n++)for(let x=0;x<2**(2**n);x++){
+   let w=seq(2**n).map(i=>(x>>i)&1);check(n,w)
+ }
+ for(let n=5;n<=12;n++){
+  let z=check(n,seq(2**n).map(i=>i>>(n-1)&1));rows.push({n,N:2**n,steps:z.steps,maxScratch:z.maxScratch});
+  check(n,seq(2**n).map(()=>0));check(n,seq(2**n).map(i=>i===(2**n)-1?1:i&1))
+ }
+ return {states:M.states.length,symbols:M.symbols.length,checks,low,abiChecks,rows}
+}
+
+module.exports={projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
