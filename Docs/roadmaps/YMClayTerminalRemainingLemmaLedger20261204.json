@@ -139,7 +139,8 @@
       "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
       "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open.",
       "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open.",
-      "physicalOpenBridgeAdvance20261205": "Fixed J,n connected conditional bridge row with exponential support-tree length; not the common all-order renormalized physical markedAnalyticShell. Actual physical operator mixing/contact and retained norms open."
+      "physicalOpenBridgeAdvance20261205": "Fixed J,n connected conditional bridge row with exponential support-tree length; not the common all-order renormalized physical markedAnalyticShell. Actual physical operator mixing/contact and retained norms open.",
+      "orderedContinuumAdvance20261205": "New fixed-J joint Schwinger difference bound on S_0, not uniform physical retained all-order norm."
     },
     {
       "id": "R08",
@@ -149,7 +150,8 @@
       "owner": "YMClayNativeEffectiveRefinementCenteredSourceExact; total covariance/cumulance",
       "route": "shared",
       "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open.",
-      "physicalOpenBridgeAdvance20261205": "Exact total covariance splits eliminated full 4D relative histories from surviving actual retained path; no Markov or product coarse law assumed."
+      "physicalOpenBridgeAdvance20261205": "Exact total covariance splits eliminated full 4D relative histories from surviving actual retained path; no Markov or product coarse law assumed.",
+      "orderedContinuumAdvance20261205": "Actual joint moment telescopes to retained conditional-mean product; retained physical growth and decay remain open."
     },
     {
       "id": "R09",
@@ -218,7 +220,8 @@
       "kind": "M",
       "statement": "Construct renormalized local smeared fields and fixed physical test transport across cutoffs; specify subtraction/contact terms and operator mixing (shared with C).",
       "owner": "R427/R437; original metric source; selected cylinder realization",
-      "route": "shared"
+      "route": "shared",
+      "orderedContinuumAdvance20261205": "Actual finite local signed-permutation tensor prescription and mixing intertwiner projection; actual physical normalization, operator mixing, subtractions/contact coefficients and noncollapse unproved. Stationary-cylinder means need not be H4 invariant."
     },
     {
       "id": "E02",
@@ -229,7 +232,8 @@
       "route": "shared",
       "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
       "terminalAdvance20261204": "Inner collision union on S_0 controls a^2 with order O(n) and factorial growth; physical complement, full distributional seminorm and normalization open.",
-      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
+      "orderedContinuumAdvance20261205": "Full original joint moment minus actual retained conditional-mean product estimated on S_0 at every fixed J by a C_(J,n) seminorm of order dn+1; includes intermediate and inner collision distances. Retained physical bounds and global tails remain."
     },
     {
       "id": "E03",
@@ -242,7 +246,8 @@
       "terminalAdvance20261204": "Uniform all-order microscopic polynomial moments for fixed finite bare mark family; not full renormalized mixed moment/OS growth.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
-      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
+      "orderedContinuumAdvance20261205": "Fixed-J support-count halo bookkeeping yields eliminated error A_J^n(n!)^(d+1) with linear test order, subject to analytic donor validation. At growing J only fixed-order vanishing claimed. Uniform retained OS growth and physical marks open."
     },
     {
       "id": "E04",
@@ -254,7 +259,8 @@
       "terminalAdvance20261204": "Inner coincidence sector vanishes on ordered Schwartz tests, separated/mesoscopic uniform bound and actual selected convergence remain open.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
-      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
+      "orderedContinuumAdvance20261205": "Conditional common countable dense diagonal on retained bounded family; original joint test limits equal retained by vanishing error. No uniqueness or full Cauchy needed."
     },
     {
       "id": "E05",
@@ -262,7 +268,8 @@
       "kind": "M",
       "statement": "Infinite spatial-volume compatibility/limit and temporal trace removal on the same family; selected diagonal allowed, no unnecessary full sequence uniqueness.",
       "owner": "BalabanInfiniteVolumeContinuumLimits; terminal slab trace-tail proof",
-      "route": "shared"
+      "route": "shared",
+      "orderedContinuumAdvance20261205": "Use same actual stationary transfer with equal spatial sides and growing central test windows. No H4 finite cylinder symmetry; full retained thermodynamic tail control and physical selected schedule remain open."
     },
     {
       "id": "E06",
@@ -271,7 +278,8 @@
       "statement": "Construct the common selected Schwinger distributions by joint test equicontinuity and diagonal convergence; a characteristic functional/distributional measure is optional on suitable genuine classical field subalgebra, not required for every composite.",
       "owner": "BalabanCharacteristicNuclearContinuityTransportExact; R75",
       "route": "shared",
-      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open."
+      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
+      "orderedContinuumAdvance20261205": "Actual conditional-mean-product joint functional reduction; common subsequence and distributional extension follow from retained bounds. No classical composite measure asserted."
     },
     {
       "id": "E07",
@@ -280,7 +288,8 @@
       "statement": "Prove OS II E0' distributional regularity and linear order/factorial growth on coincidence-flat joint test space, plus required renormalized contact extensions.",
       "owner": "YangMillsFinitePhysicalMeasureContinuumOS2Exact; selected marked regularity",
       "route": "shared",
-      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open."
+      "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
+      "orderedContinuumAdvance20261205": "Eliminated S_0 contribution bound includes mesoscopic and all coincidence sectors. Retained physical growth, contact terms and OS II hypotheses remain."
     },
     {
       "id": "E08",
@@ -288,7 +297,8 @@
       "kind": "M",
       "statement": "OS1 full interacting Euclidean covariance under continuous translations and rotations, not only hypercubic symmetry; restore anisotropy/contact transformation of tensor fields.",
       "owner": "YMClaySelectedConvergenceFullActionFiniteModeWeld20261203",
-      "route": "shared"
+      "route": "shared",
+      "orderedContinuumAdvance20261205": "Translations restored from exact lattice symmetry and uniform joint test continuity. One genuine time-space rotation R_* (cos 3/5,sin 4/5), its spatial conjugates and continuity suffice; actual interacting defect including indices and subtractions open."
     },
     {
       "id": "E09",
@@ -297,7 +307,8 @@
       "statement": "OS2 complex reflection positivity of every actual positive-time finite Gram after selected convergence; same finite original form and test pullback.",
       "owner": "YMClayE1VariableCutoffCylinderLimitExact; admitted RP",
       "route": "shared",
-      "admittedHaarDonor20261204": "Rechecked #1573 7e70c681 admitted-domain complex site-square and #1557 original admitted Haar reuse; no all-functions total integration or kernel promotion."
+      "admittedHaarDonor20261204": "Rechecked #1573 7e70c681 admitted-domain complex site-square and #1557 original admitted Haar reuse; no all-functions total integration or kernel promotion.",
+      "orderedContinuumAdvance20261205": "Conditional passage of actual reflected mixed-order S_0 Gram entries preserves complex RP; actual dense test embedding and uniform joint source needed."
     },
     {
       "id": "E10",
@@ -305,7 +316,8 @@
       "kind": "W",
       "statement": "OS3 permutation/hermiticity and field-index covariance on actual mixed Schwinger functions; symmetric joint source derivatives with renormalized contact convention.",
       "owner": "same selected joint generating functional; OS receivers",
-      "route": "shared"
+      "route": "shared",
+      "orderedContinuumAdvance20261205": "Exact finite tensor mark prescription, permutation symmetry on actual mixed limits and correct adjoints; actual physical tensor and contact identification open."
     },
     {
       "id": "E11",
@@ -313,7 +325,8 @@
       "kind": "W",
       "statement": "Pre-gap OS reconstruction: quotient nulls, completion, dense local positive-time domain, strongly continuous contraction semigroup and real self-adjoint generator; no assumed OS4 gap.",
       "owner": "YangMillsClayCMP119CorePhysicalH5Exact; BalabanOSReconstructionMassGapProduction",
-      "route": "shared"
+      "route": "shared",
+      "orderedContinuumAdvance20261205": "Same-H pre-gap null quotient, contraction and strong continuity proved from original stationary transfer and selected joint test convergence; not an inhabited physical continuum."
     },
     {
       "id": "E12",
@@ -321,7 +334,8 @@
       "kind": "W",
       "statement": "OS4 clustering / vacuum uniqueness after actual same-H gap and Euclidean covariance, and resulting local relativistic Wightman reconstruction with spectrum and locality.",
       "owner": "existing OS reconstruction and dense-core gap consumers",
-      "route": "shared"
+      "route": "shared",
+      "orderedContinuumAdvance20261205": "Full OS II reconstruction still needs actual retained growth, E(4), same-H clustering/uniqueness and local QFT identification."
     },
     {
       "id": "C01",
@@ -413,7 +427,8 @@
       "kind": "W",
       "statement": "Physical finite slab or marked-time correlation identification with reconstructed semigroup on dense centered local span, no auxiliary Langevin H.",
       "owner": "terminal Wilson K=MCP_gM; R281; R445",
-      "route": "shared"
+      "route": "shared",
+      "orderedContinuumAdvance20261205": "Use original T_a^b on actual stationary Gram, physical time b a/c and continuous translated tests; conditional same-H semigroup proof."
     },
     {
       "id": "H02",
@@ -438,7 +453,8 @@
       "statement": "Instantiate literal semantics with actual measures, distributional field predicates, Hilbert/Hamiltonian, positive support and gauge predicates; no arbitrary Set labels or reflexive semantic oracle.",
       "owner": "YangMillsClayLiteralTopDownConstructionExact; SEM.P01-P03",
       "route": "shared",
-      "partial20261204": "Actual real/complex selected ordered Schwinger distribution semantics; do not require joint classical probability law for dimension-four composite fields."
+      "partial20261204": "Actual real/complex selected ordered Schwinger distribution semantics; do not require joint classical probability law for dimension-four composite fields.",
+      "orderedContinuumAdvance20261205": "Use actual ordered Schwinger distributions and real/complex Gram, not universal classical composite measure."
     },
     {
       "id": "H05",
@@ -447,7 +463,8 @@
       "statement": "Migrate literal endpoint from rational-only/total-limit consumers to actual selected real/complex OS system; retain rational envelope bounds only.",
       "owner": "YangMillsDirectSourceOSRationalContinuumH2Exact; R302; selected E1",
       "route": "shared",
-      "partial20261204": "Actual real/complex selected ordered Schwinger distribution semantics; do not require joint classical probability law for dimension-four composite fields."
+      "partial20261204": "Actual real/complex selected ordered Schwinger distribution semantics; do not require joint classical probability law for dimension-four composite fields.",
+      "orderedContinuumAdvance20261205": "Retain relational selected convergence; native admitted semantics and transitive kernel acceptance remain."
     },
     {
       "id": "H06",
@@ -740,5 +757,13 @@
     "exactLocalAssertions": 132772,
     "analyticScope": "Source-written ordinary proofs using existing halo/Neumann donors; no independent analytic validation, continuous Haar integration, or kernel receipt.",
     "remaining": "Actual common retained physical exponent on selected dense OS family or complete stationary collective residual and retained Schur floors; S05/R03–04 and A/C remain open."
+  },
+  "latestOrderedContinuumAdvance": {
+    "sourceCommit": "a207b8e041c0a2db8ca68729ee6fcfda3629596e",
+    "paperCommit": "7fecf32527ff717795ec6d4f7f5bbc9c232193c6",
+    "regressionCommit": "ce1152b62b7f14a44203cacbecc30af1a1fb8fd3",
+    "regressionBlob": "bbed834b10bafb15005ac9881924f45728c8acc0",
+    "exactLocalAssertions": 4079,
+    "remaining": "Actual physical mixing, retained uniform joint bounds and tails, one actual interacting time-space rotation defect, selected OS realization and B/C; ordinary source-written analytic proof and donor hypotheses, no kernel receipt."
   }
 }
