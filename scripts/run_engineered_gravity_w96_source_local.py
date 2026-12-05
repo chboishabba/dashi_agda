@@ -9,6 +9,7 @@ import numpy as np
 
 OWNER="check_f8_original_retarded_all_sector.py"
 RECEIVER="check_engineered_gravity_w95_source_compatibility.py"
+JET="check_engineered_gravity_w97_source_stress_jet.py"
 OWNER_BLOB="02de72db39ea27abb598d0f586399f9d1ce3e839"
 
 def git_blob(path):
@@ -41,7 +42,7 @@ def main():
  # Original default finite source parameters, one explicitly targeted mode with
  # the original default propagation direction. No interpolation/model change.
  source=work/"source.npz";shared=work/"shared-history.npz";out=work/"w96-source-gate.json";diag=work/"w95-source-receiver.json"
- spec=dict(owner_blob=OWNER_BLOB,receiver_blob=git_blob(root/RECEIVER),K=40.,cells=128,nh=6,nodes=2,end=1.05,normal_cells=8,source_times=5,mode_k=32.,direction=[1.,2.,3.])
+ spec=dict(owner_blob=OWNER_BLOB,receiver_blob=git_blob(root/RECEIVER),jet_blob=git_blob(root/JET),K=40.,cells=128,nh=6,nodes=2,end=1.05,normal_cells=8,source_times=5,mode_k=32.,direction=[1.,2.,3.])
  ledger=dict(spec=spec,status="capture_pending",source_admission=False,derivative_enclosure=False,physical_admission=False)
  if out.exists():
   old=json.loads(out.read_text())
@@ -87,6 +88,18 @@ def main():
  assert hashlib.sha256(source.read_bytes()).hexdigest()==digest,"source changed during replay"
  assert not d["source_admission"]
  ledger.update(status="independent_diagnostics_complete",receiver_receipt_sha256=hashlib.sha256(diag.read_bytes()).hexdigest(),ward_max=actual["ward_max"],israel_max=actual["israel_max"],raw_bianchi_max=actual["raw_bianchi_max"],reduced_source_seam_max=actual["reduced_source_seam_max"])
+ atomic(out,ledger)
+ jet=work/"w97-source-stress-jet.json";jet.unlink(missing_ok=True)
+ sh=hashlib.sha256(shared.read_bytes()).hexdigest()
+ code=run([sys.executable,str(root/JET),"--receipt",str(jet),"--source",str(source),"--shared",str(shared)],root,work/"stress-jet.log",a.timeout)
+ ledger["stress_jet_code"]=code
+ if code!=0:
+  ledger["status"]="stress_jet_timeout" if code==124 else "stress_jet_refused";atomic(out,ledger);raise SystemExit(code)
+ d=json.loads(jet.read_text());actual=d["actual"]
+ assert actual is not None and actual["source_sha256"]==digest and actual["shared_sha256"]==sh and actual["identity"]==ledger["identity"]
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==digest and hashlib.sha256(shared.read_bytes()).hexdigest()==sh
+ assert not d["source_admission"]
+ ledger.update(status="independent_diagnostics_and_finite_stress_jet_complete",stress_jet_receipt_sha256=hashlib.sha256(jet.read_bytes()).hexdigest(),finite_stress_jet=True)
  atomic(out,ledger)
  print(json.dumps(ledger,indent=2),flush=True)
 if __name__=="__main__":main()
