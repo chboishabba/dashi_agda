@@ -1,0 +1,67 @@
+{
+  "source_commit": "b83dfe4aaab857f0dd27810f7fecf77132621de9",
+  "source_git_blobs": {
+    "check_tov_original_full_moving_trace.py": "4d404e0879cbc14018ecb68915919c635c592cf2",
+    "check_tov_original_radial_history.py": "3ce93aa4a12b17d7f3edf15f3f8c3316f7659a9b",
+    "check_tov_repaired_compatible_initial_data.py": "58400eb66a9620b3f9806688a1901d895fe40c57"
+  },
+  "execution": "Local source copies verified byte-identical via git hash-object; no checkout or CI; 90 second timeout per run",
+  "commands": [
+    "timeout 90 python check_tov_original_full_moving_trace.py --n 128 --steps 2 --dt .0001 --output coarse.json",
+    "same coarse command with coarse2.json",
+    "timeout 90 python check_tov_original_full_moving_trace.py --n 256 --steps 4 --dt .00005 --output fine.json"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0
+  ],
+  "coarse_replay_output_and_log_byte_identical": true,
+  "exact_and_numeric_controls_executed": true,
+  "max_absolute_residuals": {
+    "coarse": {
+      "n": 128,
+      "steps": 2,
+      "dt": 0.0001,
+      "trajectories": 6,
+      "samples": 18,
+      "output_sha256": "72bc1718434cd39ebedbbf64ebfa63694f674120e6d72a41dae43a82d27458cb",
+      "mass_drift": 1.940180655024548e-12,
+      "mass_dot": 9.701336911783747e-9,
+      "mass_dot_derivative_defect": 3.0439025091903747e-13,
+      "f_t_defect": 1.940259622792203e-8,
+      "wall_trace": 2.3129088644324725e-9,
+      "label_defect": 1.297068763506104e-8,
+      "clock_sq": 3.882005827904322e-12,
+      "K_tau": 6.271277455671687e-10,
+      "K_angle": 1.9666490658210023e-12,
+      "K_tau_literal": 2.019398537278505e-12,
+      "conditional_pressure": 2.487436968423472e-11
+    },
+    "fine": {
+      "n": 256,
+      "steps": 4,
+      "dt": 0.00005,
+      "trajectories": 6,
+      "samples": 30,
+      "output_sha256": "6855930ad49facff6690bcca414093a8f8d8836a05ac2ba805806e8776fbfaa9",
+      "mass_drift": 4.835749856102467e-13,
+      "mass_dot": 2.417976478405229e-9,
+      "mass_dot_derivative_defect": 5.86862351132644e-13,
+      "f_t_defect": 4.8359336165529e-9,
+      "wall_trace": 6.855020995288896e-10,
+      "label_defect": 3.2426727969436797e-9,
+      "clock_sq": 9.67559365960824e-13,
+      "K_tau": 1.5630631164387232e-10,
+      "K_angle": 4.901634653720066e-13,
+      "K_tau_literal": 5.033196082138147e-13,
+      "conditional_pressure": 6.199727549036888e-12
+    }
+  },
+  "physical_paid": false,
+  "scope": "finite original short radial trajectories, both actions and signed velocities; no global exact Cauchy, full matching, physical shell or formal kernel acceptance; not a convergence theorem; generated raw histories not committed",
+  "receipt_accepted": true,
+  "verification_status": "INDEPENDENT_W16_LOCAL_REPLAY_BYTE_IDENTICAL",
+  "correction": "Previous W13.4 marked unverified pending replay. W16 actually re-executed pinned source at both resolutions and reproduced the recorded output hashes exactly. Finite scope unchanged.",
+  "w16_replay": "Artifacts/engineered-gravity/w16_original_constraint_local_receipt_20261202.json"
+}

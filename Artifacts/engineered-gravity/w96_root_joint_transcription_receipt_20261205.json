@@ -1,0 +1,47 @@
+{
+  "scope": "local transcription; not literal committed checker or original-owner replay",
+  "t": 1,
+  "k": 32,
+  "outer": "incoming",
+  "normal_order": 144,
+  "arithmetic": "IEEE binary64 and mpmath.iv, conditional",
+  "local_transcription_sha256": {
+    "w95_slice": "af535b63c2412f23473c032a52a84155a519629ffda716b44a95289c086e2587",
+    "w96": "e26f67fcff5904608ecb99c256806b77abc2a573b617fce61cb14e0fe0168482"
+  },
+  "first_refusal": {
+    "gamma": 9.094947017729282e-13,
+    "radius": 1e-7,
+    "root_defect": 0.012078215128415845,
+    "root_residual": 0.000010522793517114395,
+    "root_margin": 0.000010524001338627239,
+    "root_certified": false,
+    "joint_defect": 0.026310714964089932
+  },
+  "second": {
+    "gamma": 1.1368683772161603e-13,
+    "z": [
+      0.4884243946168486,
+      18.29849298709585
+    ],
+    "radius": 0.000002,
+    "normal_order": 144,
+    "tail": 2.0502874668563645e-14,
+    "point_error": 4.331740615016689e-8,
+    "box_error": 0.0063488751265976286,
+    "derivative_error": 0.001581777261583742,
+    "root_defect": 0.24116346484618217,
+    "root_residual": 0.0000013161406478902062,
+    "root_margin": 0.0000017984675775825707,
+    "root_certified": true,
+    "joint_defect": 0.5256443872238706,
+    "joint_inverse_bound": 174.53848475328022,
+    "frame_defect": 0.0002104254953428087,
+    "frame_inverse_bound": 0.14904619279809428,
+    "positive_real": true
+  },
+  "literal_committed_checker_executed": false,
+  "actual_source_history": false,
+  "variable_time_estimate": false,
+  "physical_admission": false
+}
