@@ -901,5 +901,19 @@
       "path": "scripts/check_ym_radial_contact.py"
     },
     "verification": "Source-written analytic extension of §41; exact finite rational regression, no continuous Wilson integration, Agda or CI."
+  },
+  "latestLocalGaugePatchQuantumResponse": {
+    "base": "9b425dd397fcd3aa96d7a1c7f75fa48222707d00",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §46",
+    "shellOwner": "Docs/physics/YMClayCMP116ReuseNativeMesoscopicShell20261203.md §9",
+    "scope": "Actual first-step annealed rough-exterior local patch gluing and full compact quantum response after rowwise classical subtraction. Fixed order weighted Lp, not global integrable classical action, signed coefficient, uniform running or all-order activity regulator. Inherits good-box and joined domain analytical inputs. Actual physical retained decay and A/C open.",
+    "regression": {
+      "checks": 31777,
+      "wallSeconds": 1.43,
+      "blob": "e1fc60ff2568575ad97229d3473c0b72822f2b32",
+      "path": "scripts/check_ym_local_gauge_patch.py"
+    },
+    "verification": "Local exact finite quaternion/rational comparator; no continuous Wilson integration, actual halo validation, computation of quantum coefficient, Agda or CI.",
+    "concurrentPreserved": "1eb52ed6c9b31f1bf5eaab533d3284ba2122d319"
   }
 }
