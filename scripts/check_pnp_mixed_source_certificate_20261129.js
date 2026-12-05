@@ -809,7 +809,11 @@ function projectionCampaign(){
    let row={n,t,m:F.length};
    for(let mode of modes){
     let q=unitGeometrySolve(n,F,mode==='completion-portfolio'?6000000:2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
-    if(mode.startsWith('switch-factored'))ck(replayFactoredLedger(n,F,q.proofLedger,new Work(100000000))!==null,'whole ledger replay');
+    if(mode.startsWith('switch-factored')){
+     let A=new Work(100000000),B=new Work(100000000),old=replayFactoredLedger(n,F,q.proofLedger,A),compact=replayCompactLedger(n,F,q.proofLedger,B);
+     ck(old&&compact&&JSON.stringify(old)===JSON.stringify(compact),'whole ledger compact replay');
+     q.stats.ledgerReplay={expanded:A.cap-A.left,compact:B.cap-B.left}
+    }
     row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'||mode.startsWith('switch-')?q.stats:undefined};
    }rows.push(row)
   }
