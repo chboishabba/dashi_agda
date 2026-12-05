@@ -15,6 +15,8 @@ open DASHI.ShorEnclosedMassCutExact
 open DASHI.ShorCertifiedAngleEnclosureExact
 open DASHI.ShorRationalEnclosureAlgebraExact
 open DASHI.ShorGridLawCouplingExact
+open DASHI.ShorCertifiedIntervalObservationExact
+open DASHI.ShorFiniteTicketMeasurementExact
 open scoped BigOperators ENNReal
 noncomputable section
 variable {Target : Type*} [Fintype Target]
@@ -212,7 +214,7 @@ theorem observation_budgets_exist (N : ℕ+) (S delta : ℝ)
   refine ⟨b,2^d,eps,hb,by positivity,he,?_,?_,?_⟩
   · exact (div_le_iff₀ he).1 hpay
   · change c*(delta/c) ≤ delta
-    rw [mul_div_cancel₀ _ hc.ne']
+    field_simp [hc.ne'] <;> ring
   · change c/((2^d:ℕ):ℝ) ≤ delta
     push_cast
     apply (div_le_iff₀ hD).2
@@ -228,8 +230,9 @@ theorem nativeMass_event_exists (M N : ℕ+) (t : Matrix (ZMod N) Target (List �
       encode (m i)+encode (modulusList M)*encode (q i))
     (hunit : totalMass (representedTable M N t)=1)
     (delta : ℝ) (hd : 0 < delta) :
-    ∃ b d : ℕ, ∃ c : DASHI.ShorFiniteTicketMeasurementExact.Cuts,
-      0 < d ∧ c = unitCuts (clippedUnitBounds (massBalls M b (massLists N m))) ∧
+    ∃ b d : ℕ, ∃ hd' : 0 < d, ∃ c : Cuts,
+      letI : NeZero d := ⟨Nat.ne_of_gt hd'⟩
+      c = unitCuts (clippedUnitBounds (massBalls M b (massLists N m))) ∧
       ∀ pred : ℕ → Bool,
         let ws := weights (representedTable M N t)
         gridLaw ws.length c d none ≤ ENNReal.ofReal delta ∧
@@ -240,7 +243,7 @@ theorem nativeMass_event_exists (M N : ℕ+) (t : Matrix (ZMod N) Target (List �
   obtain ⟨b,d,eps,hb,hd',he,pay,hprec,hgrid⟩ :=
     observation_budgets_exist N (massL1 (massLists N m):ℝ) delta hd
   letI : NeZero d := ⟨Nat.ne_of_gt hd'⟩
-  refine ⟨b,d,_,hd',rfl,?_⟩
+  refine ⟨b,d,hd',_,rfl,?_⟩
   intro pred
   exact nativeMass_event_budget M N t m q h hunit b hb eps delta he.le pay d hprec hgrid pred
 
