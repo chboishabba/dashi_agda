@@ -1,0 +1,33 @@
+# DASHI extension-aware Fourier P0 (2026-12-05)
+
+Base master 57e509d29202b85cbea10964911bd100fa818d81. Original target: competitive full arbitrary-length FFT in dashiCORE/SPIR-V, and independent end-to-end spectral and exact integer multiplication acceptance. No measured speedup, no CI or kernel claim.
+
+## Owners and scope
+
+Reuse DASHI/Algebra/TriadicFiniteArithmetic.agda and TriadicDepthOneCharacters.agda; DASHI/Analysis/NonArchimedeanOddCharacterDFTSourceReuseExact.agda; DASHI/Physics/Closure/NSTriadKNLuoFiniteFourierInversionFromResolutionExact.agda; scripts/toe_cyclotomic_butterfly.py and toe_cyclotomic_hom_batch.py; scripts/check_hyperfabric_9d_source_walk_signed_corner_fourier_20261123.py; scripts/check_monster27_voa_cube_full_spectral_chart.py; Paper 10 sections 8–10. Original work: classical finite abelian character theory, Cooley–Tukey (1965), Good (1958)/Thomas, Rader (1968), Bluestein (1970), Rabiner–Schafer–Rader chirp-Z (1969). No novelty claim for these identities. PRs #1466, #1407, #1546, #1545 are separate donors, not dependencies. Source review of those PR metadata is not full branch audit.
+
+## Mathematical source: extension and conductor
+
+For a finite abelian exact sequence H -> G -> Q, choose a section s and write g=s(a)+b. The cocycle kappa(a,c)=s(a)+s(c)-s(a+c) is in H. For any character eta of H, extend eta to G (finite abelian characters extend into the complex circle). Set t_eta(a)=eta_tilde(s(a)). Then t_eta(a)t_eta(c)=eta(kappa(a,c))t_eta(a+c). All characters of G are uniquely chi∘projection times eta_tilde, by restriction and quotient descent. Substituting in the character sum proves F_G = F_Q after diagonal conjugate(t_eta) after F_H, with explicit indexing. Inverse reverses the steps, divides by |G| for unnormalized Fourier. A section change s'=s+u shifts b'=b-u and t'=t eta(u), so the phase product is invariant. Over finite fields require the relevant exact-order roots and invertible carrier size; do not infer general extension of field-valued characters without checking.
+
+Cyclic receiver: N=pm, x=a+mb, k=pk'+r. Then z^(kx)= (z^m)^(rb) z^(ra) (z^p)^(k'a). This gives the explicit selected-fibre recursion, including r=0 coarse branch. In coprime CRT coordinates x=a e_m+b e_n, e_m=n inv(n,m), e_n=m inv(m,n), e_m e_n=0 modulo N and e_i^2=e_i. Factor the kernel with local roots z^e_m and z^e_n. Both input/output addresses use the CRT idempotents.
+
+For N=p^d and E_r the conditional average on residue modulo p^r, a character k is fixed by E_r iff p^(d-r) divides k; otherwise its fibre sum is zero by the geometric series. Thus F E_r F^-1 is the exact low-conductor mask, F(E_r-E_(r-1))F^-1 the exact detail mask. This proves equality of subspaces, not equality of every basis, physical Laplacian, or Monster representation. Wave evolution must transport the original operator by conjugation. Arbitrary sparse selections need explicit consumer dependency; no blanket sublinear FFT claim.
+
+Rader: for prime length p and generator g, map input a_j=x_(g^-j) and kernel b_j=z^(g^j). Their cyclic convolution gives output at g^k after adding x_0. Chirp-Z: W=w^2, a_j=x_j A^-j w^(j^2), b_l=w^(-l^2), output w^(k^2)(a*b)_k. Embed l=1-N,...,M-1 modulo L>=N+M-1, so no alias in the requested outputs. Bluestein is the A=1, W=primitive-N-root instance. Existing Paper 10 quadratic chirps are tensor-field donors, not the same arbitrary cyclic instance.
+
+## Executable tranche
+
+scripts/dashi_extension_fourier_reference.py is a finite-prime-field reference. It implements arbitrary mixed-radix recursion, selected fibres, C3 modular leaf, CRT, Rader, chirp-Z and conductor masks. Tests use independent dense DFT and fail-closed invalid cases. Prime leaves use direct DFT unless an explicit alternate algorithm is selected. This is deliberately not a second production tensor implementation: the existing Paper 10 butterfly is the tensor owner. Its exact cyclotomic-to-modular instance must be compared directly in the next test. No exact-head test receipt yet.
+
+## Controlling ledger
+
+| Package | Current source | Remaining decisive payment |
+|---|---|---|
+| G1 extension | Written character, rechart, conductor and CRT derivations; exact reference | Generic Agda proofs instantiated from existing owners; exact-head acceptance |
+| G2 scalar | Modular root checks; prior Eisenstein owner | Recursive cyclotomic root address lowering; FP32/FP64 error and phase recurrence, NTT modulus/CRT/carry bounds |
+| G3 operator | Reference cyclic/CRT/Rader/CZT, selected branches | Actual donor parity, optimized plan DAG and costed prime fallback; real/antipodal and multidimensional transforms; original NS dealiased convolution, wave operator and enriched Monster carrier transports |
+| G4 native | Prior dashiCORE and fastest-pi donor references | Inspect native integration, Rust/SPIR-V implementation, resident buffers, wave64/occupancy/LDS plans |
+| G5 acceptance | Independent dense comparator source | Same output/order/precision as VkFFT; separately report full FFT, structured consumers, setup, traffic, GPU timing and end-to-end pi throughput with exact products |
+
+Proof leads development leads local run. Never treat a source-written receipt or finite test as general proof. Never identify C_(3^d), C3^d, open cube, physical Fourier lattice or Monster module by cardinality. No GPU execution or physical promotion in this tranche.
