@@ -2129,3 +2129,153 @@ patchWriterAcceptReadout p w v c =
       (patchWriteStateAt p w v Fin.zero)
       (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v) c)))
     (patchPhysicalWriterOutput p w v (patchWriteStateAt p w v Fin.zero) c)
+
+
+------------------------------------------------------------------------
+-- §56: successful check/rewind/writer/rewind/accept composition.
+------------------------------------------------------------------------
+private
+  checkEndState : (p : SearchCode) (w v s : Leaves.Word)
+    (e : Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth w))
+    (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+    TM.state (checkEnd p w v s e c) ≡ patchHitStateAt p w v (e (lastWordPhase s))
+  checkEndState p w v [] e c = phaseStayState _ _ _ c
+  checkEndState p w v (b ∷ bs) e c =
+    checkEndState p w v bs (λ i → e (Fin.suc i))
+      (phaseRight (machine (patchOne p w v))
+        (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) (TM.scanned c) c)
+
+  patchWordTape : (p : SearchCode) (w v : Leaves.Word) →
+    Fin.Fin (Code.stateCount (program (patchOne p w v))) →
+    List (Fin.Fin (Code.symbolCount (program p))) → Leaves.Word →
+    TM.StandardConfiguration (machine (patchOne p w v))
+  patchWordTape p w v q ls [] =
+    TM.standard-configuration ls q (Code.blank (program p)) []
+  patchWordTape p w v q ls (b ∷ bs) =
+    TM.standard-configuration ls q (patchSymbol p b) (patchWordSymbols p bs)
+
+  wordTapeAdvance : (p : SearchCode) (w v : Leaves.Word)
+    (q r : Fin.Fin (Code.stateCount (program (patchOne p w v))))
+    (ls : List (Fin.Fin (Code.symbolCount (program p)))) (b : Bool) (s : Leaves.Word) →
+    phaseRight (machine (patchOne p w v)) r (patchSymbol p b)
+      (patchWordTape p w v q ls (b ∷ s)) ≡
+    patchWordTape p w v r (patchSymbol p b ∷ ls) s
+  wordTapeAdvance p w v q r ls b [] = refl
+  wordTapeAdvance p w v q r ls b (false ∷ s) = refl
+  wordTapeAdvance p w v q r ls b (true ∷ s) = refl
+
+  wordTapeReads : (p : SearchCode) (w v s : Leaves.Word)
+    (e : Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth w))
+    (q : Fin.Fin (Code.stateCount (program (patchOne p w v))))
+    (ls : List (Fin.Fin (Code.symbolCount (program p)))) →
+    CheckReads p w v s e (patchWordTape p w v q ls s)
+  wordTapeReads p w v [] e q ls = refl
+  wordTapeReads p w v (b ∷ bs) e q ls
+    rewrite wordTapeAdvance p w v q
+      (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) ls b bs =
+    refl , wordTapeReads p w v bs (λ i → e (Fin.suc i))
+      (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) (patchSymbol p b ∷ ls)
+
+  patchInputSymbols : (p : SearchCode) (s : Leaves.Word) →
+    Input.mapFormulaBits (zeroBit p) (oneBit p) s ≡ patchWordSymbols p s
+  patchInputSymbols p [] = refl
+  patchInputSymbols p (false ∷ bs) = cong (λ xs → zeroBit p ∷ xs) (patchInputSymbols p bs)
+  patchInputSymbols p (true ∷ bs) = cong (λ xs → oneBit p ∷ xs) (patchInputSymbols p bs)
+
+  patchInitialTape : (p : SearchCode) (w v : Leaves.Word) (f : Leaves.Source) →
+    initial (patchOne p w v) f ≡
+    patchWordTape p w v (patchCheckStateAt p w v Fin.zero) [] (Binary.encodeFormulaBits f)
+  patchInitialTape p w v f with Binary.encodeFormulaBits f
+  ... | [] = refl
+  ... | false ∷ bs rewrite patchInputSymbols p bs = refl
+  ... | true ∷ bs rewrite patchInputSymbols p bs = refl
+
+  wordTapeState : (p : SearchCode) (w v s : Leaves.Word)
+    (q : Fin.Fin (Code.stateCount (program (patchOne p w v))))
+    (ls : List (Fin.Fin (Code.symbolCount (program p)))) →
+    TM.state (patchWordTape p w v q ls s) ≡ q
+  wordTapeState p w v [] q ls = refl
+  wordTapeState p w v (b ∷ bs) q ls = refl
+
+  hitWriterStart : (p : SearchCode) (w v : Leaves.Word) →
+    TM.StandardConfiguration (machine (patchOne p w v)) →
+    TM.StandardConfiguration (machine (patchOne p w v))
+  hitWriterStart p w v c =
+    phaseConfig (patchWriteStateAt p w v Fin.zero)
+      (phaseRewindEnd (machine (patchOne p w v))
+        (patchHitStateAt p w v Fin.zero) (L.length w)
+        (checkEnd p w v w (λ i → i) c))
+
+  hitFinish : (p : SearchCode) (w v : Leaves.Word) →
+    TM.StandardConfiguration (machine (patchOne p w v)) →
+    TM.StandardConfiguration (machine (patchOne p w v))
+  hitFinish p w v c =
+    BlankTail.writtenConfig (machine (patchOne p w v))
+      (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v)
+      (hitWriterStart p w v c)
+
+patchWholeHitRun : (p : SearchCode) (w v : Leaves.Word)
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  TM.state c ≡ patchCheckStateAt p w v Fin.zero →
+  CheckReads p w v w (λ i → i) c →
+  Run.StandardExactRun (machine (patchOne p w v))
+    (suc (L.length w) + (L.length w + (suc zero +
+      (suc (L.length v) + (L.length v + suc zero)))))
+    c (hitFinish p w v c)
+patchWholeHitRun p w v c state reads =
+  patchRunAppend (patchCheckFullRun p w v c state reads)
+    (patchRunAppend rewind
+      (patchRunAppend enter (patchWriterAcceptRun p w v start (phaseConfigState _ _))))
+  where
+    m = machine (patchOne p w v)
+    middle = checkEnd p w v w (λ i → i) c
+    hitZero = patchHitStateAt p w v Fin.zero
+    backEnd = phaseRewindEnd m hitZero (L.length w) middle
+    start = hitWriterStart p w v c
+    rewind : Run.StandardExactRun m (L.length w) middle backEnd
+    rewind rewrite sym (lastWordPhaseIndex w) =
+      subst (λ start′ → Run.StandardExactRun m (Fin.toℕ (lastWordPhase w)) start′
+        (phaseRewindEnd m hitZero (Fin.toℕ (lastWordPhase w)) middle))
+        (phaseConfigAt (patchHitStateAt p w v (lastWordPhase w)) middle
+          (checkEndState p w v w (λ i → i) c))
+        (patchHitRewindRun p w v (lastWordPhase w) middle)
+    edge : TM.standardNext m backEnd ≡ just start
+    edge rewrite phaseRewindState m hitZero (L.length w) middle
+      | patchHitZeroTransition p w v (TM.scanned backEnd)
+      | phaseStayRead m (patchWriteStateAt p w v Fin.zero) backEnd = refl
+    enter : Run.StandardExactRun m (suc zero) backEnd start
+    enter = Run.standardRunStep edge Run.standardRunDone
+
+patchWholeHitQuiescent : (p : SearchCode) (w v : Leaves.Word)
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  TM.standardNext (machine (patchOne p w v)) (hitFinish p w v c) ≡ nothing
+patchWholeHitQuiescent p w v c
+  rewrite writerFinalState p w v (Code.acceptingState (program (patchOne p w v)))
+      (patchWordSymbols p v) (hitWriterStart p w v c)
+        | patchOneTransitionExact p w v (Code.acceptingState (program (patchOne p w v)))
+            (TM.scanned (hitFinish p w v c))
+        | splitRightExact {m = Code.stateCount (program p)} Fin.zero = refl
+
+patchMatchedExecute : (p : SearchCode) (w v : Leaves.Word)
+  (f : Leaves.Source) (t : Nat) →
+  Binary.encodeFormulaBits f ≡ w →
+  (suc (L.length w) + (L.length w + (suc zero +
+    (suc (L.length v) + (L.length v + suc zero))))) ≤ t →
+  execute (patchOne p w v) t f ≡ just v
+patchMatchedExecute p w v f t key fits =
+  trans (executeExact (patchOne p w v) t f actual
+    (patchWholeHitQuiescent p w v (initial (patchOne p w v) f)) fits)
+    (patchWriterAcceptReadout p w v (hitWriterStart p w v (initial (patchOne p w v) f)))
+  where
+    c = initial (patchOne p w v) f
+    tape = patchWordTape p w v (patchCheckStateAt p w v Fin.zero) [] w
+    tapeExact : c ≡ tape
+    tapeExact = trans (patchInitialTape p w v f)
+      (cong (patchWordTape p w v (patchCheckStateAt p w v Fin.zero) []) key)
+    state : TM.state c ≡ patchCheckStateAt p w v Fin.zero
+    state = trans (cong TM.state tapeExact)
+      (wordTapeState p w v w (patchCheckStateAt p w v Fin.zero) [])
+    reads : CheckReads p w v w (λ i → i) c
+    reads = subst (CheckReads p w v w (λ i → i)) (sym tapeExact)
+      (wordTapeReads p w v w (λ i → i) (patchCheckStateAt p w v Fin.zero) [])
+    actual = patchWholeHitRun p w v c state reads
