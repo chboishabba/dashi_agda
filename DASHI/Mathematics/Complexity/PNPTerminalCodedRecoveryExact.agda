@@ -1972,3 +1972,160 @@ patchWriterFullRun : (p : SearchCode) (w v : Leaves.Word)
     c (writerEnd p w v v (λ i → i) c)
 patchWriterFullRun p w v c state =
   scheduledWriter p w v v (λ i → i) c (identitySchedule v) state
+
+
+------------------------------------------------------------------------
+-- §56: connect the actual scheduled writer to the physical output ABI.
+-- All equalities below are on the same split-tape machine.
+------------------------------------------------------------------------
+private
+  phaseConfigAt : ∀ {State Symbol : Set}
+    {m : TM.StandardSingleTapeMachine State Symbol} (q : State)
+    (c : TM.StandardConfiguration m) →
+    TM.state c ≡ q → phaseConfig q c ≡ c
+  phaseConfigAt q (TM.standard-configuration ls s a rs) refl = refl
+
+  phaseConfigState : ∀ {State Symbol : Set}
+    {m : TM.StandardSingleTapeMachine State Symbol} (q : State)
+    (c : TM.StandardConfiguration m) → TM.state (phaseConfig q c) ≡ q
+  phaseConfigState q (TM.standard-configuration ls s a rs) = refl
+
+  phaseStayState : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q : State) (a : Symbol)
+    (c : TM.StandardConfiguration m) → TM.state (phaseStay m q a c) ≡ q
+  phaseStayState m q a (TM.standard-configuration ls s b rs) = refl
+
+  phaseRewindState : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    TM.state (phaseRewindEnd m q k c) ≡ q
+  phaseRewindState m q zero c = phaseConfigState q c
+  phaseRewindState m q (suc k) c = phaseRewindState m q k (phaseLeft m q c)
+
+  rewindLeftNext : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    BlankTail.rewindLeft m q k (BlankTail.readOnlyLeft m q c) ≡
+      BlankTail.readOnlyLeft m q (BlankTail.rewindLeft m q k c)
+  rewindLeftNext m q zero (TM.standard-configuration [] s a rs) = refl
+  rewindLeftNext m q zero (TM.standard-configuration (l ∷ ls) s a rs) = refl
+  rewindLeftNext m q (suc k) c
+    rewrite rewindLeftNext m q k c = refl
+
+  phaseRewindPhysical : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    phaseRewindEnd m q k c ≡ BlankTail.rewindLeft m q k c
+  phaseRewindPhysical m q zero (TM.standard-configuration ls s a rs) = refl
+  phaseRewindPhysical m q (suc k) c =
+    trans (phaseRewindPhysical m q k (phaseLeft m q c))
+      (rewindLeftNext m q k c)
+
+  writerEndState : (p : SearchCode) (w v s : Leaves.Word)
+    (e : Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth v))
+    (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+    TM.state (writerEnd p w v s e c) ≡
+      patchBackStateAt p w v (lastWordPhase v)
+  writerEndState p w v [] e c = phaseStayState _ _ _ c
+  writerEndState p w v (b ∷ bs) e c =
+    writerEndState p w v bs (λ i → e (Fin.suc i))
+      (phaseRight (machine (patchOne p w v))
+        (patchWriteStateAt p w v (e (Fin.suc Fin.zero))) (patchSymbol p b) c)
+
+  writtenCons : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (a : Symbol) (bs : List Symbol) (c : TM.StandardConfiguration m) →
+    BlankTail.readOnlyLeft m q (BlankTail.writtenConfig m q bs
+      (phaseRight m r a c)) ≡ BlankTail.writtenConfig m q (a ∷ bs) c
+  writtenCons m q r a [] (TM.standard-configuration ls s b []) = refl
+  writtenCons m q r a [] (TM.standard-configuration ls s b (x ∷ xs)) = refl
+  writtenCons m q r a (b ∷ bs) (TM.standard-configuration ls s c []) = refl
+  writtenCons m q r a (b ∷ bs) (TM.standard-configuration ls s c (x ∷ xs)) = refl
+
+  phaseSymbolsCons : (p : SearchCode) (b : Bool) (bs : Leaves.Word) →
+    patchWordSymbols p (b ∷ bs) ≡ patchSymbol p b ∷ patchWordSymbols p bs
+  phaseSymbolsCons p false bs = refl
+  phaseSymbolsCons p true bs = refl
+
+  writerPhysical : (p : SearchCode) (w v s : Leaves.Word)
+    (e : Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth v))
+    (q : Fin.Fin (Code.stateCount (program (patchOne p w v))))
+    (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+    BlankTail.rewindLeft (machine (patchOne p w v)) q (L.length s)
+      (writerEnd p w v s e c) ≡
+    BlankTail.writtenConfig (machine (patchOne p w v)) q (patchWordSymbols p s) c
+  writerPhysical p w v [] e q (TM.standard-configuration ls s a rs) = refl
+  writerPhysical p w v (b ∷ bs) e q c
+    rewrite writerPhysical p w v bs (λ i → e (Fin.suc i)) q
+      (phaseRight (machine (patchOne p w v))
+        (patchWriteStateAt p w v (e (Fin.suc Fin.zero))) (patchSymbol p b) c)
+      | phaseSymbolsCons p b bs =
+    writtenCons (machine (patchOne p w v)) q
+      (patchWriteStateAt p w v (e (Fin.suc Fin.zero))) (patchSymbol p b)
+      (patchWordSymbols p bs) c
+
+  phaseRewindRetarget : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    phaseConfig q (phaseRewindEnd m r k c) ≡ phaseRewindEnd m q k c
+  phaseRewindRetarget m q r zero (TM.standard-configuration ls s a rs) = refl
+  phaseRewindRetarget m q r (suc k) c =
+    trans (phaseRewindRetarget m q r k (phaseLeft m r c))
+      (phaseRewindTarget m q r k c)
+
+  phaseStayRead : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q : State)
+    (c : TM.StandardConfiguration m) →
+    phaseStay m q (TM.scanned c) c ≡ phaseConfig q c
+  phaseStayRead m q (TM.standard-configuration ls s a rs) = refl
+
+-- The writer, actual output rewind and accepting link are now one run.
+patchWriterAcceptRun : (p : SearchCode) (w v : Leaves.Word)
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  TM.state c ≡ patchWriteStateAt p w v Fin.zero →
+  Run.StandardExactRun (machine (patchOne p w v))
+    (suc (L.length v) + (L.length v + suc zero)) c
+    (BlankTail.writtenConfig (machine (patchOne p w v))
+      (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v) c)
+patchWriterAcceptRun p w v c state =
+  patchRunAppend (patchWriterFullRun p w v c state)
+    (subst (λ endpoint → Run.StandardExactRun m (L.length v + suc zero) middle endpoint)
+      physical (patchRunAppend rewind acceptRun))
+  where
+    m = machine (patchOne p w v)
+    accepting = Code.acceptingState (program (patchOne p w v))
+    middle = writerEnd p w v v (λ i → i) c
+    backZero = patchBackStateAt p w v Fin.zero
+    backEnd = phaseRewindEnd m backZero (L.length v) middle
+    finish = phaseConfig accepting backEnd
+    rewind : Run.StandardExactRun m (L.length v) middle backEnd
+    rewind rewrite sym (lastWordPhaseIndex v) =
+      subst (λ start → Run.StandardExactRun m (Fin.toℕ (lastWordPhase v)) start
+        (phaseRewindEnd m backZero (Fin.toℕ (lastWordPhase v)) middle))
+        (phaseConfigAt (patchBackStateAt p w v (lastWordPhase v)) middle
+          (writerEndState p w v v (λ i → i) c))
+        (patchBackRewindRun p w v (lastWordPhase v) middle)
+    acceptEdge : TM.standardNext m backEnd ≡ just finish
+    acceptEdge rewrite phaseRewindState m backZero (L.length v) middle
+      | patchBackZeroTransition p w v (TM.scanned backEnd)
+      | phaseStayRead m accepting backEnd = refl
+    acceptRun : Run.StandardExactRun m (suc zero) backEnd finish
+    acceptRun = Run.standardRunStep acceptEdge Run.standardRunDone
+    physical : finish ≡ BlankTail.writtenConfig m accepting (patchWordSymbols p v) c
+    physical =
+      trans (phaseRewindRetarget m accepting backZero (L.length v) middle)
+        (trans (phaseRewindPhysical m accepting (L.length v) middle)
+          (writerPhysical p w v v (λ i → i) accepting c))
+
+patchWriterAcceptReadout : (p : SearchCode) (w v : Leaves.Word)
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  readOutput (patchOne p w v)
+    (BlankTail.writtenConfig (machine (patchOne p w v))
+      (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v) c)
+    ≡ just v
+patchWriterAcceptReadout p w v c =
+  trans (sym (cong (readOutput (patchOne p w v))
+    (BlankTail.writeRewindPhysical (machine (patchOne p w v))
+      (patchWriteStateAt p w v Fin.zero)
+      (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v) c)))
+    (patchPhysicalWriterOutput p w v (patchWriteStateAt p w v Fin.zero) c)
