@@ -811,5 +811,17 @@
       "path": "scripts/check_ym_replica_parity_projection.py"
     },
     "verification": "Executed local finite rational/F2 algebra only; no continuous Wilson integration, kernel or CI."
+  },
+  "latestRegularWhitenedReplicaBackbone": {
+    "base": "a60c353364fdeacd9d9a7789566d904f9b252b8a",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §39",
+    "nativeOwner": "Docs/physics/YMClayNativeWhitenedPolymerSourceAndReblockingRepair20261203.md §10",
+    "scope": "Actual shared-Q normalized regular white subintegral all pair and higher signed coefficients O(g p^3), activation localization. Full compact reintegration, generated running regular Hessian, actual marginal and surviving retained physical decay still open; preserve slab §23 negative control.",
+    "regression": {
+      "checks": 13259,
+      "blob": "bcc0e4feed3320b1f01292a83fc0248bfc9aa875",
+      "path": "scripts/check_ym_whitened_replica_backbone.py"
+    },
+    "verification": "Executed finite rational comparator and algebra; ordinary analytical proof pending independent review/kernel. No continuous integration or CI."
   }
 }
