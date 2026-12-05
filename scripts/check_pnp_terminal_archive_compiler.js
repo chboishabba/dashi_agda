@@ -399,20 +399,15 @@ function cookCNFLocal(){
   switch(q){
    case 'setup':return s==='E'?go('putZ',s,1):go(q,s,1);
    case 'putZ':return s==='_'?go('home','Z',-1):bad();
-   case 'home':return s==='B'?go('firstC',s,1):go(q,s,-1);
-   case 'firstC':return s==='C'?go('countC',s,1):s==='E'?tok(4,'finish'):bad();
-   case 'countC':return s==='C'?tok(6,'nextC'):s==='E'?go('rewind',s,-1):go(q,s,1);
-   case 'nextC':return go('countC',s,1);
-   case 'rewind':return s==='B'?go('clause',s,1):go(q,s,-1);
-   case 'clause':return s==='E'?go('done'):s==='C'?go('firstLit',s,1):bad();
-   case 'firstLit':return s==='+'||s==='-'?go('countLit',s,1):s==='C'||s==='E'?tok(3,'clause'):bad();
-   case 'countLit':return s==='+'||s==='-'?tok(7,'nextLit'):s==='C'||s==='E'?go('backClause',s,-1):go(q,s,1);
-   case 'nextLit':return go('countLit',s,1);
-   case 'backClause':return s==='C'?go('literal',s,1):go(q,s,-1);
+   // Existing FixedWidthCNFToCookFormulaExact: foldr AND true,
+   // foldr OR false, including every terminal constant.
+   case 'home':return s==='B'?go('clause',s,1):go(q,s,-1);
+   case 'clause':return s==='C'?tok(6,'beginClause'):s==='E'?tok(4,'finish'):bad();
+   case 'beginClause':return go('literal',s,1);
    case 'literal':
-    if(s==='-')return emit('101010','varNext');
-    if(s==='+')return tok(2,'varNext');
-    if(s==='C'||s==='E')return go('clause');
+    if(s==='-')return emit('111101010','varNext');
+    if(s==='+')return emit('111010','varNext');
+    if(s==='C'||s==='E')return tok(3,'clause');
     return bad();
    case 'varNext':return go('varUnary',s,1);
    case 'varUnary':return s==='u'?tok(1,'varNext'):s==='v'?tok(0,'litNext'):bad();
@@ -430,6 +425,18 @@ function cookCNFLocal(){
  }
  return {states,data,entry,rules,delta:(q,s)=>rules.get(q+'|'+s)}
 }
+// Independent structural reference for the existing Agda
+// FixedWidthCNFToCookFormulaExact and CookFormulaPrefix/Binary codec.
+// Build AST first, then serialize prefix tokens. Not the local machine.
+function originalCookFoldBits(F){
+ const lit=l=>l<0?[5,[2,Math.abs(l)-1]]:[2,l-1];
+ const formula=F.reduceRight((r,c)=>[6,c.reduceRight((s,l)=>[7,lit(l),s],[3]),r],[4]);
+ const bits=[],tok=t=>bits.push(t>>2&1,t>>1&1,t&1);
+ function emit(f){tok(f[0]);if(f[0]===2){for(let j=0;j<f[1];j++)tok(1);tok(0)}
+  else if(f[0]===5)emit(f[1]);else if(f[0]===6||f[0]===7){emit(f[1]);emit(f[2])}}
+ emit(formula);return bits
+}
+
 function cookCNFPhysicalCampaign(){
  const P=cookCNFLocal(),rows=[],rng0=61371;let seed=rng0,checks=0,bitChecks=0,maxSteps=0;
  const rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
@@ -437,15 +444,7 @@ function cookCNFPhysicalCampaign(){
   let src=['B'];for(let c of F){src.push('C');for(let l of c)src.push(l>0?'+':'-',...seq(Math.abs(l)-1).map(()=> 'u'),'v')}src.push('E');
   let expected=[];
   const tok=t=>expected.push(t>>2&1,t>>1&1,t&1);
-  if(!F.length)tok(4);
-  else{
-   for(let i=1;i<F.length;i++)tok(6);
-   for(let c of F){
-    if(!c.length){tok(3);continue}
-    for(let i=1;i<c.length;i++)tok(7);
-    for(let l of c){if(l<0)tok(5);tok(2);for(let j=1;j<Math.abs(l);j++)tok(1);tok(0)}
-   }
-  }
+  expected.push(...originalCookFoldBits(F));
   let tape=new Map(src.map((x,i)=>[i,x])),h=0,q=P.entry,t=0;
   while(q!=='done'&&q!=='reject'){
    ck(h>=0&&t<100000000,'physical encoder bound');let z=P.delta(q,tape.get(h)??'_');ck(z);q=z[0];tape.set(h,z[1]);h+=z[2];t++
@@ -597,14 +596,8 @@ function canonicalStandardCallCampaign(){
   for(let z=0;z<20;z++){
    let F=seq(rnd(4)).map(()=>seq(rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(3)))),src=['B'],bits=[];
    const tok=t=>bits.push(t>>2&1,t>>1&1,t&1);
-   if(!F.length)tok(4);
-   for(let j=1;j<F.length;j++)tok(6);
-   for(let clause of F){src.push('C');
-    if(!clause.length)tok(3);
-    for(let j=1;j<clause.length;j++)tok(7);
-    for(let l of clause){src.push(l>0?'+':'-',...seq(Math.abs(l)-1).map(()=> 'u'),'v');
-     if(l<0)tok(5);tok(2);for(let j=1;j<Math.abs(l);j++)tok(1);tok(0)}
-   }src.push('E');
+   for(let clause of F){src.push('C');for(let l of clause)src.push(l>0?'+':'-',...seq(Math.abs(l)-1).map(()=> 'u'),'v')}src.push('E');
+   bits.push(...originalCookFoldBits(F));
    let T=c*(bits.length+1)**d,S=new Map(src.map((x,i)=>[i,x])),h=0,st=P.entry,steps=0,last='',phase={enc:0,clk:0,pack:0,core:0},extentSeen=0;
    while(!st.startsWith('done')){
     ck(h>=0&&steps<10000000,'composed finite pipeline');let p=st.split(':')[0];phase[p==='enc'||p==='clk'||p==='core'?p:'pack']++;extentSeen=Math.max(extentSeen,h);let z=P.delta(st,S.get(h)??'_');ck(z);last=st+' @'+h+' '+(S.get(h)??'_');st=z[0];S.set(h,z[1]);h+=z[2];steps++
@@ -630,5 +623,5 @@ function canonicalStandardCallCampaign(){
  return {checks,bitChecks,counts,maxSteps,maxPhase,maxExtent,rows}
 }
 
-module.exports={canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+module.exports={originalCookFoldBits,canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
 if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--canonical-standard-call'?canonicalStandardCallCampaign():process.argv[2]==='--polynomial-clock'?polynomialClockCampaign():process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
