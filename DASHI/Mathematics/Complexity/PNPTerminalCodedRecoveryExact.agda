@@ -1118,3 +1118,65 @@ patchFallbackAcceptExecute p w v f {end = end}
 -- Exact reset may differ in explicit trailing blank representation:
 -- use the existing StandardBlankTailBisimulationExact before applying
 -- the suffix, rather than assuming identical split-tape lists.
+
+
+------------------------------------------------------------------------
+-- §50: actual reset endpoint modulo the existing physical tape
+-- quotient, then transport the complete resident accepting suffix.
+-- No extra transitions or output changes for explicit blank margins.
+------------------------------------------------------------------------
+
+patchFallbackAcceptExecuteModulo : (p : SearchCode) (w v : Leaves.Word)
+  (f : Leaves.Source) {h k fuel : Nat}
+  {resetEnd : TM.StandardConfiguration (machine (patchOne p w v))}
+  {end : TM.StandardConfiguration (machine p)} →
+  Run.StandardExactRun (machine (patchOne p w v)) h
+    (initial (patchOne p w v) f) resetEnd →
+  BlankTail.ConfigurationBlankTailEq (patchConfig p w v (initial p f)) resetEnd →
+  Run.StandardExactRun (machine p) k (initial p f) end →
+  TM.state end ≡ Code.acceptingState (program p) →
+  TM.transition (machine p) (TM.state end) (TM.scanned end) ≡ nothing →
+  h + (k + suc zero) ≤ fuel →
+  execute (patchOne p w v) fuel f ≡ readOutput p end
+patchFallbackAcceptExecuteModulo p w v f {end = end}
+    reset physical actual accepted absent fits
+  with BlankTail.transportExactRunAcrossBlankTailEq physical
+    (patchResidentAcceptRun p w v actual accepted absent)
+... | finish′ , suffix , finishEq =
+  trans
+    (executeExact (patchOne p w v) _ f
+      (patchRunAppend reset suffix)
+      (quiescentBlankTail (patchOne p w v) finishEq
+        (patchAcceptQuiescent p w v end)) fits)
+    (trans (sym (readOutputBlankTail (patchOne p w v) finishEq))
+      (patchAcceptOutput p w v end accepted))
+
+private
+  writerFinalState : (p : SearchCode) (w v : Leaves.Word) →
+    (q : Fin.Fin (Code.stateCount (program (patchOne p w v)))) →
+    (bs : List (Fin.Fin (Code.symbolCount (program p)))) →
+    (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+    TM.state (BlankTail.writtenConfig (machine (patchOne p w v)) q bs c) ≡ q
+  writerFinalState p w v q [] (TM.standard-configuration ls s a rs) = refl
+  writerFinalState p w v q (b ∷ bs) (TM.standard-configuration ls s a rs) = refl
+
+-- Actual fixed output ABI on the physical write/rewind construction.
+-- The remaining controller proof must establish the scheduled finite
+-- phase transitions, including final quiescence, as an exact run.
+patchPhysicalWriterOutput : (p : SearchCode) (w v : Leaves.Word) →
+  (q : Fin.Fin (Code.stateCount (program (patchOne p w v)))) →
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  readOutput (patchOne p w v)
+    (BlankTail.writeRewind (machine (patchOne p w v)) q
+      (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v) c)
+    ≡ just v
+patchPhysicalWriterOutput p w v q c
+  rewrite BlankTail.writeRewindPhysical (machine (patchOne p w v)) q
+    (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v) c
+        | writerFinalState p w v (Code.acceptingState (program (patchOne p w v)))
+            (patchWordSymbols p v) c
+        | Code.finEqualRefl (Code.acceptingState (program (patchOne p w v)))
+        | BlankTail.writtenPrefix (machine (patchOne p w v))
+            (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v) c =
+  trans (patchDecodeSame p w v _)
+    (decodeWrittenWord p v (BlankTail.dropWritten (patchWordSymbols p v) (TM.right c)))
