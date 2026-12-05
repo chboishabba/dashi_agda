@@ -1926,6 +1926,125 @@ module AtDimension (n : Nat) where
                     (λ x → term (b * h) (b * c) (Fin.toℕ x))
                     (λ y → term (a * h) (a * c) (Fin.toℕ y))))))))
 
+    -- Odd local phase composition, in the actual half-turn chart.
+    -- The two odd factors have sign indices u,v. Their product
+    -- index is u+v+2uv; the extra even term contributes a full period.
+    oddProductIndex : Nat → Nat → Nat
+    oddProductIndex u v = u + v + 2 * u * v
+
+    oddProductOrder : ∀ u v → oddOrder u * oddOrder v ≡
+      oddOrder (oddProductIndex u v)
+    oddProductOrder u v = natSolve 2 (λ u v →
+      (conN 1 :+N conN 2 :*N u) :*N (conN 1 :+N conN 2 :*N v) :=N
+      conN 1 :+N conN 2 :*N (u :+N v :+N conN 2 :*N u :*N v))
+      refl u v
+
+    oddPhaseEvenShift : ∀ t k → oddPhaseRoot (t + 2 * k) ≡ oddPhaseRoot t
+    oddPhaseEvenShift t k = trans (cong P.rootPowerR exponent)
+      (rootPeriod (L * t) k)
+      where
+        exponent : L * (t + 2 * k) ≡ L * t + k * M₀
+        exponent = trans (natSolve 3 (λ l t k →
+          l :*N (t :+N conN 2 :*N k) :=N
+          l :*N t :+N k :*N (conN 2 :*N l)) refl L t k)
+          (cong (λ m → L * t + k * m) twice)
+
+    oddPhaseProduct : ∀ u v → oddPhaseRoot u *R oddPhaseRoot v ≡
+      oddPhaseRoot (oddProductIndex u v)
+    oddPhaseProduct u v =
+      trans (sym (rootProduct (L * u) (L * v)))
+        (trans (cong P.rootPowerR (sym (*-distribˡ-+ L u v)))
+          (sym (trans (cong oddPhaseRoot
+            (cong (u + v +_) (*-assoc 2 u v)))
+            (oddPhaseEvenShift (u + v) (u * v)))))
+
+    -- These two closure operations are on the same reduced carrier.
+    -- They never inspect a positive analytic square-root branch.
+    phaseProduct : ∀ r s x y →
+      x ≡ r *R star x → y ≡ s *R star y →
+      x *R y ≡ (r *R s) *R star (x *R y)
+    phaseProduct r s x y px py =
+      trans (cong₂ _*R_ px py)
+        (trans (B.productShuffle4 (M.ops D.authority) D.laws
+          r (star x) s (star y))
+          (cong ((r *R s) *R_) (sym (S.starMul x y))))
+
+    phaseScale : ∀ q r x → x ≡ r *R star x →
+      scalar q *R x ≡ r *R star (scalar q *R x)
+    phaseScale q r x px =
+      trans (cong (scalar q *R_) px)
+        (trans (sym (D.mulAssoc (scalar q) r (star x)))
+          (trans (cong (_*R star x) (D.mulComm (scalar q) r))
+            (trans (D.mulAssoc r (scalar q) (star x))
+              (cong (r *R_)
+                (sym (trans (S.starMul (scalar q) x)
+                  (cong (_*R star x) (starScalar q))))))))
+
+    localOddCRTPhase : ∀ u v h c →
+      M₀ ≡ (oddOrder u * oddOrder v) * h →
+      Cp.Coprime (oddOrder u) (oddOrder v) →
+      localGauss (oddOrder u) (oddOrder v * h) (oddOrder v * c) ≡
+        oddPhaseRoot u *R star (localGauss (oddOrder u) (oddOrder v * h) (oddOrder v * c)) →
+      localGauss (oddOrder v) (oddOrder u * h) (oddOrder u * c) ≡
+        oddPhaseRoot v *R star (localGauss (oddOrder v) (oddOrder u * h) (oddOrder u * c)) →
+      localGauss (oddOrder u * oddOrder v) h c ≡
+        oddPhaseRoot (oddProductIndex u v) *R
+          star (localGauss (oddOrder u * oddOrder v) h c)
+    localOddCRTPhase u v h c order cp left right =
+      trans split (trans (phaseProduct (oddPhaseRoot u) (oddPhaseRoot v) x y left right)
+        (trans (cong (_*R star (x *R y)) (oddPhaseProduct u v))
+          (cong (λ z′ → oddPhaseRoot (oddProductIndex u v) *R star z′) (sym split))))
+      where
+        module CRT = LocalCRT (2 * u) (2 * v) cp
+        x = localGauss (oddOrder u) (oddOrder v * h) (oddOrder v * c)
+        y = localGauss (oddOrder v) (oddOrder u * h) (oddOrder u * c)
+        split = CRT.split h c order
+
+    -- Removing an odd square does not change the phase index modulo
+    -- two: (2t+1)^2(2s+1) = 2(s+2t(t+1)(2s+1))+1.
+    oddSquareIndex : Nat → Nat → Nat
+    oddSquareIndex t s = s + 2 * (t * suc t * oddOrder s)
+
+    oddSquareOrder : ∀ t s →
+      oddOrder t * (oddOrder t * oddOrder s) ≡ oddOrder (oddSquareIndex t s)
+    oddSquareOrder t s = natSolve 2 (λ t s →
+      (conN 1 :+N conN 2 :*N t) :*N
+        ((conN 1 :+N conN 2 :*N t) :*N (conN 1 :+N conN 2 :*N s)) :=N
+      conN 1 :+N conN 2 :*N (s :+N conN 2 :*N
+        (t :*N (t :+N conN 1) :*N (conN 1 :+N conN 2 :*N s))))
+      refl t s
+
+    localOddSquarePhase : ∀ t s h′ c →
+      M₀ ≡ (oddOrder t * (oddOrder t * oddOrder s)) * suc h′ →
+      Cp.Coprime (oddOrder t) c →
+      localGauss (oddOrder s) ((oddOrder t * oddOrder t) * suc h′) c ≡
+        oddPhaseRoot s *R star
+          (localGauss (oddOrder s) ((oddOrder t * oddOrder t) * suc h′) c) →
+      localGauss (oddOrder t * (oddOrder t * oddOrder s)) (suc h′) c ≡
+        oddPhaseRoot (oddSquareIndex t s) *R
+          star (localGauss (oddOrder t * (oddOrder t * oddOrder s)) (suc h′) c)
+    localOddSquarePhase t s h′ c order cp lower =
+      trans reduction
+        (trans (phaseScale (natQ (oddOrder t)) (oddPhaseRoot s) y lower)
+          (trans (cong (_*R star (scalar (natQ (oddOrder t)) *R y))
+            (sym (oddPhaseEvenShift s (t * suc t * oddOrder s))))
+            (cong (λ z′ → oddPhaseRoot (oddSquareIndex t s) *R star z′) (sym reduction))))
+      where
+        y = localGauss (oddOrder s) ((oddOrder t * oddOrder t) * suc h′) c
+        reduction = oddSquareReduction t (2 * s) h′ c order cp
+
+    localOddOnePhase : ∀ h c → localGauss 1 h c ≡
+      oddPhaseRoot zero *R star (localGauss 1 h c)
+    localOddOnePhase h c =
+      trans base (sym (trans (cong₂ _*R_ phaseZero (cong star base))
+        (trans (D.mulLeft (star one)) (starScalar 1ℚ))))
+      where
+        base : localGauss 1 h c ≡ one
+        base = trans (D.Characters.end zero (λ x → P.rootPowerR (h * c * (x * x))))
+          (trans (D.addLeft _) (cong P.rootPowerR (*-zeroʳ (h * c))))
+        phaseZero : oddPhaseRoot zero ≡ one
+        phaseZero = cong P.rootPowerR (*-zeroʳ L)
+
     -- Exact finite proof producer for the literal CRT address map.
     -- Independent finite decision; the uniform coprime path above
     -- does not rely on this search.
