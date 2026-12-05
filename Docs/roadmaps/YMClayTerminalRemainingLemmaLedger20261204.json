@@ -668,5 +668,18 @@
     "base": "ace38d7f046cb5b7f34372e43bfcd3b813db54cf",
     "scope": "Exact derivative of entire signed covariance history, depth-free L4/L2 score norm; actual regional fractional Wilson couplings under original exponential moments and selected short original rare-event L4 square-root correction. R03/R06/R07 subestimates only; spatial connected activity, actual outer marginal, nonlinear invariant, renormalized physical convergence, surviving decay and C remain open.",
     "verification": "Ordinary mathematical source proof written; no new kernel/CI or independent analytic acceptance."
+  },
+  "latestNonlinearPosteriorAndPhysicalBridge": {
+    "base": "370b09c6907cac9788ce144b4a8fba76d69b1a96",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §32",
+    "physicalOwner": "Docs/physics/YMClayTerminalSlabSameHCurvature20261204.md §12",
+    "scope": "All-depth posterior original sparse labels; actual first averaged subgaussian joint scores and fixed-order connected conditional jets; actual stationary parallel bridge form bounded by physical transfer without volume weighting. R06/R07 and B subestimates only; full nonlinear invariant, marginal calibration, collective residual and retained Schur margins, physical convergence and C remain open.",
+    "regression": {
+      "checks": 4230,
+      "blob": "3eea8fd16fb76b1e45858938c4f1736055136bf8",
+      "path": "scripts/check_ym_posterior_bridge_weld.py"
+    },
+    "verification": "Local finite exact algebra only; no continuous integration, kernel or CI.",
+    "concurrentDonor": "3e240b4d1eaa92f92ff50b4309d3beb3b46e1e9e"
   }
 }
