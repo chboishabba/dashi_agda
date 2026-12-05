@@ -158,5 +158,25 @@
       "bracketAdjoint": -0.004350238953563984
     }
   ],
-  "acceptance": "Exact coefficientwise rational inverse and winding bounds; FFT only proposes dyadic rational P. Local committed radius-4 generator executed; radius-3 first executed before adding support assertion. All four source blobs verified (radius 4 uses exact committed blob). Integer dot sums <2^53 and int64 accumulation guarded under exact IEEE binary64 integer arithmetic. Correction radius has unevaluated constant-term center. Winding bound applies to exact large grid; M48 and rigorous rounding not executed. Diagnostic M2/6/8/10/12 only. No first-shell sign certificate, generated shell or kernel acceptance."
+  "acceptance": "Exact coefficientwise rational inverse and winding bounds; FFT only proposes dyadic rational P. Local committed radius-4 generator executed; radius-3 first executed before adding support assertion. All four source blobs verified (radius 4 uses exact committed blob). Integer dot sums <2^53 and int64 accumulation guarded under exact IEEE binary64 integer arithmetic. Correction radius has unevaluated constant-term center. Winding bound applies to exact large grid; M48 and rigorous rounding not executed. Diagnostic M2/6/8/10/12 only. No first-shell sign certificate, generated shell or kernel acceptance.",
+  "currentArtifactRetention": {
+    "artifacts": [
+      {
+        "path": "Artifacts/ym-laurent/20261205/localized_receipt_r4.json",
+        "commit": "d914ffdc1bb75da4815539f88a706721f12ec90c",
+        "blob": "021418b50f6551ba6037172e40117032e68834fe"
+      },
+      {
+        "path": "Artifacts/ym-laurent/20261205/corrected_budget_r4.json",
+        "commit": "ebf06300251acc3ab76e15e13f7216c9b58db3ac",
+        "blob": "694c0cd35d78bfafdd10b5c240a5450ad34026b0"
+      },
+      {
+        "path": "Artifacts/ym-laurent/20261205/winding_budget.json",
+        "commit": "f450429cebdcabb12b297cff9fdf9aacc517a4c7",
+        "blob": "f72a81c43e9bccaa9f116311e7e55eba5d71f601"
+      }
+    ],
+    "status": "All three original executed JSON byte streams committed, verified readback. Original binary NPZ not committed; raw binary inaccessible through file connector; generator and hash retained."
+  }
 }
