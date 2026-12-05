@@ -1282,7 +1282,7 @@ function projectionCampaign(){
       // Use source incidence, not a global spectral oracle. Current focus
       // plus other free coordinates in the same original pivot groups.
       let J=new Set(I.slice(0,5));for(let i of I){for(let [j] of C.inc[i]){let v=C.rows[j].v;for(let k of C.groups[v])for(let l of C.rows[k].tail){B.pay();if(J.size<5)J.add(Math.abs(l))}if(J.size>=5)break}if(J.size>=5)break}
-      let q=demandWalshBlock(C,x,S,[...J],B);stats.walshBlocks=(stats.walshBlocks??0)+1;
+      let q=opts.selectBlock?demandSelectedBlock(C,x,S,[...J],B):demandWalshBlock(C,x,S,[...J],B);stats.walshBlocks=(stats.walshBlocks??0)+1;
       if(q.E[q.best]<E){let U=[...J];for(let j=0;j<U.length;j++)if(x[U[j]]!==(q.best>>j&1)){S.apply(S.probe(U[j]));stats.flips++}
        ck(S.energy()===q.E[q.best],'spectral block exact application');stats.walshHits=(stats.walshHits??0)+1;continue}
      }
@@ -1890,6 +1890,7 @@ function unitGeometrySolve(n,input,cap,mode="compact"){
  if(mode==='switch-acquire')return switchAcquire(n,input,cap);
  if(mode==='binary-demand')return binaryDemandWalk(n,input,cap);
  if(mode==='forest-walk')return forestWalk(n,input,cap);
+ if(mode==='demand-selected')return demandWalk(n,input,cap,{walsh:true,selectBlock:true});
  if(mode==='demand-walsh')return demandWalk(n,input,cap,{walsh:true});
  if(mode==='demand-walk')return demandWalk(n,input,cap);
  if(mode==='completion-portfolio')return completionPortfolio(n,input,cap);
