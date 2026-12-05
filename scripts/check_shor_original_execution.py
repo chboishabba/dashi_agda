@@ -220,6 +220,51 @@ def public_wire_phase_check(n,trace):
             assert sum(v<<i for i,v in enumerate(bits))==y
             assert (exp-4*x*y)%M==0
 
+def swap_wire_rows(rows,t,c,pay):
+    # Same literal in-place operation as the wire SWAP branch.
+    # Require a complete binary chart and distinct in-range addresses.
+    n=len(rows)
+    if n<2 or n&(n-1) or not 0<=t<n.bit_length()-1 or not 0<=c<n.bit_length()-1 or t==c:
+        raise Refusal("wire swap address")
+    mask=(1<<t)|(1<<c)
+    for i in range(n):
+        if not i&(1<<t) and i&(1<<c):
+            j=i^mask
+            pay("wire_simulated_row_swap")
+            rows[i],rows[j]=rows[j],rows[i]
+
+def word_reversal(i,e):
+    # Independent coordinate pullback, not an in-place SWAP replay.
+    return sum(((i>>t)&1)<<(e-1-t) for t in range(e))
+
+def public_terminal_swap_check(n,trace,table=None):
+    # Compare the actual mutating row operation with a pointwise
+    # coordinate pullback. Distinct row labels detect all permutations;
+    # the supplied native table separately checks the actual data path.
+    if n not in (2,4,8) or trace!=compile_wire_qft(n):
+        raise Refusal("public terminal control scope")
+    e=n.bit_length()-1
+    swaps=[(t,c) for op,t,c,p in trace if op=="SWAP"]
+    for values in ([tuple([i]) for i in range(n)],table):
+        if values is None:continue
+        rows=list(values);m=Meter(1000)
+        for t,c in swaps:
+            before=list(rows)
+            swap_wire_rows(rows,t,c,m.pay)
+            # Explicit bit coordinate exchange, calculated separately
+            # from the xor mask used by the mutating implementation.
+            def pull(i):
+                bits=[(i>>j)&1 for j in range(e)]
+                bits[t],bits[c]=bits[c],bits[t]
+                return sum(b<<j for j,b in enumerate(bits))
+            assert rows==[before[pull(i)] for i in range(n)]
+        assert rows==[values[word_reversal(i,e)] for i in range(n)]
+        assert m.count["wire_simulated_row_swap"]==len(swaps)*n//4
+        for t,c in reversed(swaps):
+            swap_wire_rows(rows,t,c,m.pay)
+        assert rows==list(values)
+    return tuple(word_reversal(i,e) for i in range(n))
+
 def replay_wire_qft(C,m,table,trace,reverse=False):
     # Explicit amplitude simulation of wire gates, separately charged
     # from logical wire instructions. Target fibres are spectators.
@@ -245,11 +290,7 @@ def replay_wire_qft(C,m,table,trace,reverse=False):
                 if i&mask==mask:
                     rows[i]=[mul(C,m,phase,v) for v in rows[i]]
         elif op=="SWAP":
-            for i in range(C.n):
-                if not i&(1<<t) and i&(1<<c):
-                    j=i^((1<<t)|(1<<c))
-                    m.pay("wire_simulated_row_swap")
-                    rows[i],rows[j]=rows[j],rows[i]
+            swap_wire_rows(rows,t,c,m.pay)
         else:raise Refusal("wire instruction")
     return rows
 
@@ -502,6 +543,7 @@ def main():
         # prefix tables, with inverse and every basis vector control.
         wire=compile_wire_qft(n)
         public_wire_phase_check(n,wire)
+        public_terminal_swap_check(n,wire,a[1][2])
         wm=Meter(10**7)
         assert replay_wire_qft(C,wm,a[1][1],wire)==a[1][2]
         assert replay_wire_qft(C,Meter(10**7),a[1][2],wire,reverse=True)==a[1][1]
