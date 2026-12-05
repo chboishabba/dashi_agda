@@ -1816,3 +1816,159 @@ patchHitRewindRun : (p : SearchCode) (w v : Leaves.Word)
 patchHitRewindRun p w v i c =
   scheduledRewind (machine (patchOne p w v)) (patchHitStateAt p w v)
     (patchHitPredTransition p w v) (Fin.toℕ i) i refl c
+
+
+------------------------------------------------------------------------
+-- §55: structurally scheduled literal check and writer runs. A suffix
+-- uses the original finite word cursor via its injective offset map.
+-- No arithmetic phase jump or invented transition is used.
+------------------------------------------------------------------------
+
+private
+  mapWordPhase : ∀ {n m} → (Fin.Fin (suc n) → Fin.Fin (suc m)) →
+    WordPhase n → WordPhase m
+  mapWordPhase e wordEnd = wordEnd
+  mapWordPhase e (wordBit b j) = wordBit b (e j)
+
+  WordSchedule : (w s : Leaves.Word) →
+    (Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth w)) → Set
+  WordSchedule w s e = ∀ i →
+    readWordPhase w (e i) ≡ mapWordPhase e (readWordPhase s i)
+
+  identitySchedule : (w : Leaves.Word) → WordSchedule w w (λ i → i)
+  identitySchedule w i with readWordPhase w i
+  ... | wordEnd = refl
+  ... | wordBit b j = refl
+
+  tailSchedule : (w s : Leaves.Word) (b : Bool)
+    (e : Fin.Fin (phaseWidth (b ∷ s)) → Fin.Fin (phaseWidth w)) →
+    WordSchedule w (b ∷ s) e →
+    WordSchedule w s (λ i → e (Fin.suc i))
+  tailSchedule w s b e schedule i with readWordPhase s i | schedule (Fin.suc i)
+  ... | wordEnd | exact = exact
+  ... | wordBit c j | exact = exact
+
+  phaseRight : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) →
+    State → Symbol → TM.StandardConfiguration m → TM.StandardConfiguration m
+  phaseRight m q a c = TM.standardApplyTransition m c
+    (TM.standard-transition q a Local.moveRight)
+
+  phaseRightState : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q : State) (a : Symbol)
+    (c : TM.StandardConfiguration m) →
+    TM.state (phaseRight m q a c) ≡ q
+  phaseRightState m q a (TM.standard-configuration ls s b []) = refl
+  phaseRightState m q a (TM.standard-configuration ls s b (r ∷ rs)) = refl
+
+  phaseStay : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) →
+    State → Symbol → TM.StandardConfiguration m → TM.StandardConfiguration m
+  phaseStay m q a c = TM.standardApplyTransition m c
+    (TM.standard-transition q a Local.stayPut)
+
+  checkEnd : (p : SearchCode) (w v s : Leaves.Word) →
+    (Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth w)) →
+    TM.StandardConfiguration (machine (patchOne p w v)) →
+    TM.StandardConfiguration (machine (patchOne p w v))
+  checkEnd p w v [] e c =
+    phaseStay (machine (patchOne p w v)) (patchHitStateAt p w v (e Fin.zero))
+      (TM.scanned c) c
+  checkEnd p w v (b ∷ bs) e c =
+    checkEnd p w v bs (λ i → e (Fin.suc i))
+      (phaseRight (machine (patchOne p w v))
+        (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) (TM.scanned c) c)
+
+  CheckReads : (p : SearchCode) (w v s : Leaves.Word) →
+    (Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth w)) →
+    TM.StandardConfiguration (machine (patchOne p w v)) → Set
+  CheckReads p w v [] e c = TM.scanned c ≡ Code.blank (program p)
+  CheckReads p w v (b ∷ bs) e c =
+    (TM.scanned c ≡ patchSymbol p b) ×
+    CheckReads p w v bs (λ i → e (Fin.suc i))
+      (phaseRight (machine (patchOne p w v))
+        (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) (TM.scanned c) c)
+
+  scheduledCheck : (p : SearchCode) (w v s : Leaves.Word)
+    (e : Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth w))
+    (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+    WordSchedule w s e →
+    TM.state c ≡ patchCheckStateAt p w v (e Fin.zero) →
+    CheckReads p w v s e c →
+    Run.StandardExactRun (machine (patchOne p w v)) (suc (L.length s))
+      c (checkEnd p w v s e c)
+  scheduledCheck p w v [] e c schedule state read =
+    Run.standardRunStep edge Run.standardRunDone
+    where
+      edge : TM.standardNext (machine (patchOne p w v)) c ≡
+        just (checkEnd p w v [] e c)
+      edge rewrite state | patchCheckTransition p w v (e Fin.zero) (TM.scanned c)
+        | schedule Fin.zero | read | Code.finEqualRefl (Code.blank (program p)) = refl
+  scheduledCheck p w v (b ∷ bs) e c schedule state (read , rest) =
+    Run.standardRunStep edge
+      (scheduledCheck p w v bs (λ i → e (Fin.suc i)) next
+        (tailSchedule w bs b e schedule)
+        (phaseRightState (machine (patchOne p w v))
+          (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) (TM.scanned c) c) rest)
+    where
+      next = phaseRight (machine (patchOne p w v))
+        (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) (TM.scanned c) c
+      edge : TM.standardNext (machine (patchOne p w v)) c ≡ just next
+      edge rewrite state | patchCheckTransition p w v (e Fin.zero) (TM.scanned c)
+        | schedule Fin.zero | read | Code.finEqualRefl (patchSymbol p b) = refl
+
+  writerEnd : (p : SearchCode) (w v s : Leaves.Word) →
+    (Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth v)) →
+    TM.StandardConfiguration (machine (patchOne p w v)) →
+    TM.StandardConfiguration (machine (patchOne p w v))
+  writerEnd p w v [] e c =
+    phaseStay (machine (patchOne p w v))
+      (patchBackStateAt p w v (lastWordPhase v)) (Code.blank (program p)) c
+  writerEnd p w v (b ∷ bs) e c =
+    writerEnd p w v bs (λ i → e (Fin.suc i))
+      (phaseRight (machine (patchOne p w v))
+        (patchWriteStateAt p w v (e (Fin.suc Fin.zero))) (patchSymbol p b) c)
+
+  scheduledWriter : (p : SearchCode) (w v s : Leaves.Word)
+    (e : Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth v))
+    (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+    WordSchedule v s e →
+    TM.state c ≡ patchWriteStateAt p w v (e Fin.zero) →
+    Run.StandardExactRun (machine (patchOne p w v)) (suc (L.length s))
+      c (writerEnd p w v s e c)
+  scheduledWriter p w v [] e c schedule state =
+    Run.standardRunStep edge Run.standardRunDone
+    where
+      edge : TM.standardNext (machine (patchOne p w v)) c ≡
+        just (writerEnd p w v [] e c)
+      edge rewrite state | patchWriteTransition p w v (e Fin.zero) (TM.scanned c)
+        | schedule Fin.zero = refl
+  scheduledWriter p w v (b ∷ bs) e c schedule state =
+    Run.standardRunStep edge
+      (scheduledWriter p w v bs (λ i → e (Fin.suc i)) next
+        (tailSchedule v bs b e schedule)
+        (phaseRightState (machine (patchOne p w v))
+          (patchWriteStateAt p w v (e (Fin.suc Fin.zero))) (patchSymbol p b) c))
+    where
+      next = phaseRight (machine (patchOne p w v))
+        (patchWriteStateAt p w v (e (Fin.suc Fin.zero))) (patchSymbol p b) c
+      edge : TM.standardNext (machine (patchOne p w v)) c ≡ just next
+      edge rewrite state | patchWriteTransition p w v (e Fin.zero) (TM.scanned c)
+        | schedule Fin.zero = refl
+
+patchCheckFullRun : (p : SearchCode) (w v : Leaves.Word)
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  TM.state c ≡ patchCheckStateAt p w v Fin.zero →
+  CheckReads p w v w (λ i → i) c →
+  Run.StandardExactRun (machine (patchOne p w v)) (suc (L.length w))
+    c (checkEnd p w v w (λ i → i) c)
+patchCheckFullRun p w v c state reads =
+  scheduledCheck p w v w (λ i → i) c (identitySchedule w) state reads
+
+patchWriterFullRun : (p : SearchCode) (w v : Leaves.Word)
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  TM.state c ≡ patchWriteStateAt p w v Fin.zero →
+  Run.StandardExactRun (machine (patchOne p w v)) (suc (L.length v))
+    c (writerEnd p w v v (λ i → i) c)
+patchWriterFullRun p w v c state =
+  scheduledWriter p w v v (λ i → i) c (identitySchedule v) state
