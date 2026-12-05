@@ -134,7 +134,7 @@ theorem weighted_phase (hodd : p%2=1) (f : ZMod p → ℂ)
     norm_num
     have h := weighted_odd p hodd h3 f
     simp only [two_nsmul,Finset.sum_add_distrib,hzero,add_zero] at h
-    exact eq_neg_of_add_eq_zero_left h
+    linear_combination h
 
 #print axioms reflected_even
 #print axioms reflected_odd
