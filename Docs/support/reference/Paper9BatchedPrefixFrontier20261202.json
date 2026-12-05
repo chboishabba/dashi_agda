@@ -1,0 +1,83 @@
+{
+  "schema": "paper9-batched-prefix-frontier-v1",
+  "entry_head": "c8929486c78f6cbf6d405844a403e57b42f9d377",
+  "tested_blobs": {
+    "scripts/pi_p0_stable_prefix_forest.hpp": "e196aa6e2645855525cb0283749cad9724b1b924",
+    "scripts/pi_p0_checked_batch_join.hpp": "5bf2c3972ae3565a86336904759acda7b086379a",
+    "scripts/check_pi_batched_prefix_forest.cpp": "00ff9beb08266196884664da60e2d814f93015d4",
+    "scripts/pi_p0_valuation_midpoint.hpp": "c3b4b90bf351e3916cac6f0994c556d3e06d2acb",
+    "scripts/pi_p0_canonical_trace_cache.hpp": "54385dfde94797b77b27af42b53f20acd3d2a429",
+    "scripts/pi_p0_valuation_trace_dag.hpp": "b86386e896a3f0dc52ab063e695d52cedc304503",
+    "scripts/pi_gpu/pi_gpu_ntt_exact.hpp": "f58c7d04f2b14de5ed8c941cbd4d35eaf44900c9",
+    "scripts/pi_gpu/check_pi_gpu_integer_fibres.cpp": "fb800197225cc06059649c4f2a4be8288939b842"
+  },
+  "reference_scope": "Exact tested header and referee blobs verified by git hash-object; local reduced translation unit uses literal original split and independent trace reference helpers copied from connector source. Full original include graph not compiled.",
+  "environment": {
+    "compiler": "GCC Debian 14.2.0-19",
+    "gmp": "6.3.0",
+    "flags": "-O3 -std=c++17 -pthread -Wall -Wextra -lgmpxx -lgmp -lcrypto",
+    "sanitizer_flags": "-O1 -g -std=c++17 -pthread -fsanitize=address,undefined -fno-omit-frame-pointer"
+  },
+  "schedule": [
+    513,
+    1024,
+    1089,
+    1089,
+    1025,
+    2049,
+    4097
+  ],
+  "budgets": [
+    0,
+    65536,
+    16777216
+  ],
+  "append_modes": [
+    false,
+    true
+  ],
+  "batch_upper_joins": 4,
+  "native": {
+    "exit": 0,
+    "exact_roots": 42,
+    "canonical_traces": 42,
+    "identical_recursive_plans": 42,
+    "actual_plan_reopens": 42,
+    "occurrence_and_operand_bit_accounting": 42,
+    "reused_merge_occurrences": 24050,
+    "scheduled_merge_occurrences": 65274,
+    "new_upper_joins": 215,
+    "word_products": 860,
+    "batches": 159,
+    "refusals": 2,
+    "repeat_without_dispatch": true
+  },
+  "sanitizer": {
+    "exit": 0,
+    "roots": 42,
+    "traces": 42,
+    "reused": 24050,
+    "upper_joins": 215,
+    "products": 860,
+    "batches": 159,
+    "refusals": 2
+  },
+  "corrected_defect": "Initial batched append root was eligible for interval cache in addition to last-root slot; original recursive append only retains last-root slot. Matched admission policy now preserves exact reuse counts and plan.",
+  "source_written": {
+    "gpu_forest_session": true,
+    "original_strict_floor_provider": true,
+    "immutable_publisher": true,
+    "matched_hardware_campaign": true,
+    "formal_frontier": true
+  },
+  "not_executed": [
+    "full original certificate translation unit",
+    "Vulkan host compilation",
+    "shader validation",
+    "GPU execution",
+    "GPU forest immutable publication campaign",
+    "Agda kernel",
+    "CI"
+  ],
+  "notes": "No new measured acceleration or world-record claim. CPU NTT is correctness referee. Retention payload excludes transient candidates, current root reference outside retained allowance, actual RSS and GPU buffers."
+}

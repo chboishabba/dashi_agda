@@ -1,0 +1,5437 @@
+{
+  "schema": "paper9-conditioned-return-energy-v1",
+  "checks": 452188,
+  "source": {
+    "cross": 8,
+    "carries": 8160,
+    "windows": 24456
+  },
+  "orbitCounts": [
+    1,
+    2,
+    5,
+    21,
+    153
+  ],
+  "reference": {
+    "checks": 6669,
+    "rows": [
+      {
+        "m": 1,
+        "h": 1,
+        "intervals": 100,
+        "matching": 10,
+        "wordMin": 1,
+        "wordMax": 1
+      },
+      {
+        "m": 1,
+        "h": 2,
+        "intervals": 1000,
+        "matching": 100,
+        "wordMin": 10,
+        "wordMax": 10
+      },
+      {
+        "m": 1,
+        "h": 3,
+        "intervals": 10000,
+        "matching": 1000,
+        "wordMin": 100,
+        "wordMax": 100
+      },
+      {
+        "m": 2,
+        "h": 1,
+        "intervals": 1000,
+        "matching": 10,
+        "wordMin": 0,
+        "wordMax": 1
+      },
+      {
+        "m": 2,
+        "h": 2,
+        "intervals": 10000,
+        "matching": 100,
+        "wordMin": 1,
+        "wordMax": 1
+      },
+      {
+        "m": 2,
+        "h": 3,
+        "intervals": 100000,
+        "matching": 1000,
+        "wordMin": 10,
+        "wordMax": 10
+      },
+      {
+        "m": 3,
+        "h": 1,
+        "intervals": 10000,
+        "matching": 10,
+        "wordMin": 0,
+        "wordMax": 1
+      },
+      {
+        "m": 3,
+        "h": 2,
+        "intervals": 100000,
+        "matching": 100,
+        "wordMin": 0,
+        "wordMax": 1
+      },
+      {
+        "m": 3,
+        "h": 3,
+        "intervals": 1000000,
+        "matching": 1000,
+        "wordMin": 1,
+        "wordMax": 1
+      }
+    ]
+  },
+  "rows": [
+    {
+      "L": 32,
+      "m": 1,
+      "N": 32,
+      "U": 22,
+      "checks": 321,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "2880",
+          "scalarMaxEnergy": "512",
+          "maxNegativeMass": "31",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "2880",
+              "withinEnergyNumerator": "288000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "31",
+              "maxSplitDeficit": "31"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "32",
+          "oneSidedUpperUnmatched": "31",
+          "aggregateUpper": 9,
+          "scalarUpper": 4,
+          "oneSidedUpper": 0.96875,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "11080",
+          "scalarMaxEnergy": "2572",
+          "maxNegativeMass": "118",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "11080",
+              "withinEnergyNumerator": "1108000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "118",
+              "maxSplitDeficit": "118"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "32",
+          "oneSidedUpperUnmatched": "29",
+          "aggregateUpper": 4.615462082432809,
+          "scalarUpper": 2.3440104022006816,
+          "oneSidedUpper": 0.90625,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "37680",
+          "scalarMaxEnergy": "11672",
+          "maxNegativeMass": "397",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "37680",
+              "withinEnergyNumerator": "3768000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "397",
+              "maxSplitDeficit": "397"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "32",
+          "oneSidedUpperUnmatched": "24",
+          "aggregateUpper": 2.4657876312809512,
+          "scalarUpper": 1.4466104813548204,
+          "oneSidedUpper": 0.75,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 32,
+      "m": 2,
+      "N": 31,
+      "U": 31,
+      "checks": 2301,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "306900",
+          "scalarMaxEnergy": "19631",
+          "maxNegativeMass": "31",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "10110",
+              "withinEnergyNumerator": "900000",
+              "betweenEnergyNumerator": "111000",
+              "denominator": "100",
+              "maxDirectDeficit": "31",
+              "maxSplitDeficit": "40"
+            },
+            {
+              "size": 90,
+              "energy": "296790",
+              "withinEnergyNumerator": "2403000000",
+              "betweenEnergyNumerator": "999000",
+              "denominator": "8100",
+              "maxDirectDeficit": "31",
+              "maxSplitDeficit": "35"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "31",
+          "oneSidedUpperUnmatched": "31",
+          "aggregateUpper": 99,
+          "scalarUpper": 25.164619300043643,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "1192400",
+          "scalarMaxEnergy": "74276",
+          "maxNegativeMass": "124",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "41560",
+              "withinEnergyNumerator": "3600000",
+              "betweenEnergyNumerator": "556000",
+              "denominator": "100",
+              "maxDirectDeficit": "124",
+              "maxSplitDeficit": "148"
+            },
+            {
+              "size": 90,
+              "energy": "1150840",
+              "withinEnergyNumerator": "9316800000",
+              "betweenEnergyNumerator": "5004000",
+              "denominator": "8100",
+              "maxDirectDeficit": "124",
+              "maxSplitDeficit": "136"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "31",
+          "oneSidedUpperUnmatched": "31",
+          "aggregateUpper": 51.091229537876536,
+          "scalarUpper": 12.815690987374461,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "4562400",
+          "scalarMaxEnergy": "393376",
+          "maxNegativeMass": "496",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "181760",
+              "withinEnergyNumerator": "14400000",
+              "betweenEnergyNumerator": "3776000",
+              "denominator": "100",
+              "maxDirectDeficit": "496",
+              "maxSplitDeficit": "499"
+            },
+            {
+              "size": 90,
+              "energy": "4380640",
+              "withinEnergyNumerator": "35449200000",
+              "betweenEnergyNumerator": "33984000",
+              "denominator": "8100",
+              "maxDirectDeficit": "496",
+              "maxSplitDeficit": "534"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "31",
+          "oneSidedUpperUnmatched": "31",
+          "aggregateUpper": 29.061064338008276,
+          "scalarUpper": 8.576323796634792,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 32,
+      "m": 3,
+      "N": 30,
+      "U": 30,
+      "checks": 22107,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "29970000",
+          "scalarMaxEnergy": "998030",
+          "maxNegativeMass": "30",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "300",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "30000",
+              "denominator": "100",
+              "maxDirectDeficit": "30",
+              "maxSplitDeficit": "30"
+            },
+            {
+              "size": 90,
+              "energy": "1000700",
+              "withinEnergyNumerator": "8010000000",
+              "betweenEnergyNumerator": "95670000",
+              "denominator": "8100",
+              "maxDirectDeficit": "30",
+              "maxSplitDeficit": "41"
+            },
+            {
+              "size": 90,
+              "energy": "5990700",
+              "withinEnergyNumerator": "48060000000",
+              "betweenEnergyNumerator": "464670000",
+              "denominator": "8100",
+              "maxDirectDeficit": "30",
+              "maxSplitDeficit": "91"
+            },
+            {
+              "size": 90,
+              "energy": "1000700",
+              "withinEnergyNumerator": "8010000000",
+              "betweenEnergyNumerator": "95670000",
+              "denominator": "8100",
+              "maxDirectDeficit": "30",
+              "maxSplitDeficit": "41"
+            },
+            {
+              "size": 720,
+              "energy": "21977600",
+              "withinEnergyNumerator": "11388960000000",
+              "betweenEnergyNumerator": "4227840000",
+              "denominator": "518400",
+              "maxDirectDeficit": "30",
+              "maxSplitDeficit": "39"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "30",
+          "oneSidedUpperUnmatched": "30",
+          "aggregateUpper": 999,
+          "scalarUpper": 182.39426160564008,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "119540000",
+          "scalarMaxEnergy": "3980460",
+          "maxNegativeMass": "120",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "4600",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "460000",
+              "denominator": "100",
+              "maxDirectDeficit": "120",
+              "maxSplitDeficit": "120"
+            },
+            {
+              "size": 90,
+              "energy": "4009400",
+              "withinEnergyNumerator": "32040000000",
+              "betweenEnergyNumerator": "436140000",
+              "denominator": "8100",
+              "maxDirectDeficit": "120",
+              "maxSplitDeficit": "149"
+            },
+            {
+              "size": 90,
+              "energy": "23861400",
+              "withinEnergyNumerator": "192060000000",
+              "betweenEnergyNumerator": "1217340000",
+              "denominator": "8100",
+              "maxDirectDeficit": "120",
+              "maxSplitDeficit": "301"
+            },
+            {
+              "size": 90,
+              "energy": "4009400",
+              "withinEnergyNumerator": "32040000000",
+              "betweenEnergyNumerator": "436140000",
+              "denominator": "8100",
+              "maxDirectDeficit": "120",
+              "maxSplitDeficit": "149"
+            },
+            {
+              "size": 720,
+              "energy": "87655200",
+              "withinEnergyNumerator": "45426240000000",
+              "betweenEnergyNumerator": "14215680000",
+              "denominator": "518400",
+              "maxDirectDeficit": "120",
+              "maxSplitDeficit": "135"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "30",
+          "oneSidedUpperUnmatched": "30",
+          "aggregateUpper": 523.1365858932063,
+          "scalarUpper": 95.50857291363953,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "473680000",
+          "scalarMaxEnergy": "15734320",
+          "maxNegativeMass": "480",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "63200",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "6320000",
+              "denominator": "100",
+              "maxDirectDeficit": "480",
+              "maxSplitDeficit": "480"
+            },
+            {
+              "size": 90,
+              "energy": "16146800",
+              "withinEnergyNumerator": "128160000000",
+              "betweenEnergyNumerator": "2629080000",
+              "denominator": "8100",
+              "maxDirectDeficit": "480",
+              "maxSplitDeficit": "491"
+            },
+            {
+              "size": 90,
+              "energy": "93970800",
+              "withinEnergyNumerator": "752220000000",
+              "betweenEnergyNumerator": "8943480000",
+              "denominator": "8100",
+              "maxDirectDeficit": "480",
+              "maxSplitDeficit": "1082"
+            },
+            {
+              "size": 90,
+              "energy": "16128800",
+              "withinEnergyNumerator": "128160000000",
+              "betweenEnergyNumerator": "2483280000",
+              "denominator": "8100",
+              "maxDirectDeficit": "480",
+              "maxSplitDeficit": "487"
+            },
+            {
+              "size": 720,
+              "energy": "347370400",
+              "withinEnergyNumerator": "180056160000000",
+              "betweenEnergyNumerator": "20655360000",
+              "denominator": "518400",
+              "maxDirectDeficit": "480",
+              "maxSplitDeficit": "506"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "30",
+          "oneSidedUpperUnmatched": "30",
+          "aggregateUpper": 304.0116928261148,
+          "scalarUpper": 55.435632719398086,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "m": 1,
+      "N": 64,
+      "U": 34,
+      "checks": 539,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "5760",
+          "scalarMaxEnergy": "944",
+          "maxNegativeMass": "61",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "5760",
+              "withinEnergyNumerator": "576000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "61",
+              "maxSplitDeficit": "61"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "64",
+          "oneSidedUpperUnmatched": "61",
+          "aggregateUpper": 9,
+          "scalarUpper": 3.840572873934304,
+          "oneSidedUpper": 0.953125,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "22560",
+          "scalarMaxEnergy": "3704",
+          "maxNegativeMass": "208",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "22560",
+              "withinEnergyNumerator": "2256000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "208",
+              "maxSplitDeficit": "208"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "64",
+          "oneSidedUpperUnmatched": "52",
+          "aggregateUpper": 4.556047449201445,
+          "scalarUpper": 1.9459555914929045,
+          "oneSidedUpper": 0.8125,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "72760",
+          "scalarMaxEnergy": "15224",
+          "maxNegativeMass": "593",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "72760",
+              "withinEnergyNumerator": "7276000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "593",
+              "maxSplitDeficit": "593"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "54",
+          "oneSidedUpperUnmatched": "37",
+          "aggregateUpper": 2.221166879347025,
+          "scalarUpper": 1.0709716549211428,
+          "oneSidedUpper": 0.578125,
+          "pairOnlyUpper": 0.84375
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "284560",
+          "scalarMaxEnergy": "101304",
+          "maxNegativeMass": "2191",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "284560",
+              "withinEnergyNumerator": "28456000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "2191",
+              "maxSplitDeficit": "2191"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "54",
+          "oneSidedUpperUnmatched": "34",
+          "aggregateUpper": 1.3923553673849551,
+          "scalarUpper": 0.8756997171744569,
+          "oneSidedUpper": 0.53125,
+          "pairOnlyUpper": 0.84375
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "m": 2,
+      "N": 63,
+      "U": 63,
+      "checks": 2397,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "623700",
+          "scalarMaxEnergy": "29463",
+          "maxNegativeMass": "63",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "39830",
+              "withinEnergyNumerator": "3600000",
+              "betweenEnergyNumerator": "383000",
+              "denominator": "100",
+              "maxDirectDeficit": "63",
+              "maxSplitDeficit": "99"
+            },
+            {
+              "size": 90,
+              "energy": "583870",
+              "withinEnergyNumerator": "4725900000",
+              "betweenEnergyNumerator": "3447000",
+              "denominator": "8100",
+              "maxDirectDeficit": "63",
+              "maxSplitDeficit": "70"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "63",
+          "oneSidedUpperUnmatched": "63",
+          "aggregateUpper": 99,
+          "scalarUpper": 21.625602111078123,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "2441200",
+          "scalarMaxEnergy": "131388",
+          "maxNegativeMass": "252",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "157080",
+              "withinEnergyNumerator": "14400000",
+              "betweenEnergyNumerator": "1308000",
+              "denominator": "100",
+              "maxDirectDeficit": "252",
+              "maxSplitDeficit": "348"
+            },
+            {
+              "size": 90,
+              "energy": "2284120",
+              "withinEnergyNumerator": "18489600000",
+              "betweenEnergyNumerator": "11772000",
+              "denominator": "8100",
+              "maxDirectDeficit": "252",
+              "maxSplitDeficit": "273"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "63",
+          "oneSidedUpperUnmatched": "63",
+          "aggregateUpper": 50.117650698777034,
+          "scalarUpper": 11.685553225885856,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "9123200",
+          "scalarMaxEnergy": "601768",
+          "maxNegativeMass": "1008",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "596080",
+              "withinEnergyNumerator": "55000000",
+              "betweenEnergyNumerator": "4608000",
+              "denominator": "100",
+              "maxDirectDeficit": "1008",
+              "maxSplitDeficit": "1075"
+            },
+            {
+              "size": 90,
+              "energy": "8527120",
+              "withinEnergyNumerator": "69028200000",
+              "betweenEnergyNumerator": "41472000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1008",
+              "maxSplitDeficit": "1057"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "63",
+          "oneSidedUpperUnmatched": "63",
+          "aggregateUpper": 26.331643362632548,
+          "scalarUpper": 6.796750285017529,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "m": 3,
+      "N": 62,
+      "U": 62,
+      "checks": 22203,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "61938000",
+          "scalarMaxEnergy": "1996062",
+          "maxNegativeMass": "62",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "620",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "62000",
+              "denominator": "100",
+              "maxDirectDeficit": "62",
+              "maxSplitDeficit": "62"
+            },
+            {
+              "size": 90,
+              "energy": "3997580",
+              "withinEnergyNumerator": "32040000000",
+              "betweenEnergyNumerator": "340398000",
+              "denominator": "8100",
+              "maxDirectDeficit": "62",
+              "maxSplitDeficit": "103"
+            },
+            {
+              "size": 90,
+              "energy": "7989580",
+              "withinEnergyNumerator": "64080000000",
+              "betweenEnergyNumerator": "635598000",
+              "denominator": "8100",
+              "maxDirectDeficit": "62",
+              "maxSplitDeficit": "143"
+            },
+            {
+              "size": 90,
+              "energy": "3997580",
+              "withinEnergyNumerator": "32040000000",
+              "betweenEnergyNumerator": "340398000",
+              "denominator": "8100",
+              "maxDirectDeficit": "62",
+              "maxSplitDeficit": "103"
+            },
+            {
+              "size": 720,
+              "energy": "45952640",
+              "withinEnergyNumerator": "23813280000000",
+              "betweenEnergyNumerator": "8568576000",
+              "denominator": "518400",
+              "maxDirectDeficit": "62",
+              "maxSplitDeficit": "80"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "62",
+          "oneSidedUpperUnmatched": "62",
+          "aggregateUpper": 999,
+          "scalarUpper": 179.4283934807888,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "247028000",
+          "scalarMaxEnergy": "7942972",
+          "maxNegativeMass": "248",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "9720",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "972000",
+              "denominator": "100",
+              "maxDirectDeficit": "248",
+              "maxSplitDeficit": "248"
+            },
+            {
+              "size": 90,
+              "energy": "15959480",
+              "withinEnergyNumerator": "128160000000",
+              "betweenEnergyNumerator": "1111788000",
+              "denominator": "8100",
+              "maxDirectDeficit": "248",
+              "maxSplitDeficit": "362"
+            },
+            {
+              "size": 90,
+              "energy": "31843480",
+              "withinEnergyNumerator": "256140000000",
+              "betweenEnergyNumerator": "1792188000",
+              "denominator": "8100",
+              "maxDirectDeficit": "248",
+              "maxSplitDeficit": "486"
+            },
+            {
+              "size": 90,
+              "energy": "15959480",
+              "withinEnergyNumerator": "128160000000",
+              "betweenEnergyNumerator": "1111788000",
+              "denominator": "8100",
+              "maxDirectDeficit": "248",
+              "maxSplitDeficit": "362"
+            },
+            {
+              "size": 720,
+              "energy": "183255840",
+              "withinEnergyNumerator": "94957920000000",
+              "betweenEnergyNumerator": "41907456000",
+              "denominator": "518400",
+              "maxDirectDeficit": "248",
+              "maxSplitDeficit": "287"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "62",
+          "oneSidedUpperUnmatched": "62",
+          "aggregateUpper": 510.6940908307725,
+          "scalarUpper": 91.62131343438736,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "977488000",
+          "scalarMaxEnergy": "31356512",
+          "maxNegativeMass": "992",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "145120",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "14512000",
+              "denominator": "100",
+              "maxDirectDeficit": "992",
+              "maxSplitDeficit": "992"
+            },
+            {
+              "size": 90,
+              "energy": "63414080",
+              "withinEnergyNumerator": "510300000000",
+              "betweenEnergyNumerator": "3354048000",
+              "denominator": "8100",
+              "maxDirectDeficit": "992",
+              "maxSplitDeficit": "1102"
+            },
+            {
+              "size": 90,
+              "energy": "125654080",
+              "withinEnergyNumerator": "1008360000000",
+              "betweenEnergyNumerator": "9438048000",
+              "denominator": "8100",
+              "maxDirectDeficit": "992",
+              "maxSplitDeficit": "1585"
+            },
+            {
+              "size": 90,
+              "energy": "63390080",
+              "withinEnergyNumerator": "510300000000",
+              "betweenEnergyNumerator": "3159648000",
+              "denominator": "8100",
+              "maxDirectDeficit": "992",
+              "maxSplitDeficit": "1095"
+            },
+            {
+              "size": 720,
+              "energy": "724884640",
+              "withinEnergyNumerator": "375729120000000",
+              "betweenEnergyNumerator": "51077376000",
+              "denominator": "518400",
+              "maxDirectDeficit": "992",
+              "maxSplitDeficit": "1051"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "62",
+          "oneSidedUpperUnmatched": "62",
+          "aggregateUpper": 276.42171161621076,
+          "scalarUpper": 49.53333439393174,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "m": 1,
+      "N": 128,
+      "U": 38,
+      "checks": 795,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "11520",
+          "scalarMaxEnergy": "1488",
+          "maxNegativeMass": "119",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "11520",
+              "withinEnergyNumerator": "1152000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "119",
+              "maxSplitDeficit": "119"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "128",
+          "oneSidedUpperUnmatched": "119",
+          "aggregateUpper": 9,
+          "scalarUpper": 3.409545424246464,
+          "oneSidedUpper": 0.9296875,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "42320",
+          "scalarMaxEnergy": "5628",
+          "maxNegativeMass": "382",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "42320",
+              "withinEnergyNumerator": "4232000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "382",
+              "maxSplitDeficit": "382"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "128",
+          "oneSidedUpperUnmatched": "95",
+          "aggregateUpper": 4.362744413595572,
+          "scalarUpper": 1.6770373351934693,
+          "oneSidedUpper": 0.7421875,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "137920",
+          "scalarMaxEnergy": "18288",
+          "maxNegativeMass": "920",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "137920",
+              "withinEnergyNumerator": "13792000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "920",
+              "maxSplitDeficit": "920"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "118",
+          "oneSidedUpperUnmatched": "57",
+          "aggregateUpper": 2.0571830881816964,
+          "scalarUpper": 0.7896255146391489,
+          "oneSidedUpper": 0.4453125,
+          "pairOnlyUpper": 0.921875
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "519120",
+          "scalarMaxEnergy": "95108",
+          "maxNegativeMass": "2824",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "519120",
+              "withinEnergyNumerator": "51912000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "2824",
+              "maxSplitDeficit": "2824"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "118",
+          "oneSidedUpperUnmatched": "44",
+          "aggregateUpper": 1.1531395701906766,
+          "scalarUpper": 0.5202777633298126,
+          "oneSidedUpper": 0.34375,
+          "pairOnlyUpper": 0.921875
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "m": 2,
+      "N": 127,
+      "U": 127,
+      "checks": 3405,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "1257300",
+          "scalarMaxEnergy": "39327",
+          "maxNegativeMass": "127",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "79670",
+              "withinEnergyNumerator": "7200000",
+              "betweenEnergyNumerator": "767000",
+              "denominator": "100",
+              "maxDirectDeficit": "127",
+              "maxSplitDeficit": "199"
+            },
+            {
+              "size": 90,
+              "energy": "1177630",
+              "withinEnergyNumerator": "9531900000",
+              "betweenEnergyNumerator": "6903000",
+              "denominator": "8100",
+              "maxDirectDeficit": "127",
+              "maxSplitDeficit": "141"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "127",
+          "oneSidedUpperUnmatched": "127",
+          "aggregateUpper": 99,
+          "scalarUpper": 17.597199132897106,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "4918800",
+          "scalarMaxEnergy": "169212",
+          "maxNegativeMass": "508",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "314720",
+              "withinEnergyNumerator": "28800000",
+              "betweenEnergyNumerator": "2672000",
+              "denominator": "100",
+              "maxDirectDeficit": "508",
+              "maxSplitDeficit": "701"
+            },
+            {
+              "size": 90,
+              "energy": "4604080",
+              "withinEnergyNumerator": "37269000000",
+              "betweenEnergyNumerator": "24048000",
+              "denominator": "8100",
+              "maxDirectDeficit": "508",
+              "maxSplitDeficit": "551"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "127",
+          "oneSidedUpperUnmatched": "127",
+          "aggregateUpper": 49.528496354562414,
+          "scalarUpper": 9.23258985775015,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "19084800",
+          "scalarMaxEnergy": "1026352",
+          "maxNegativeMass": "2032",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1203120",
+              "withinEnergyNumerator": "110800000",
+              "betweenEnergyNumerator": "9512000",
+              "denominator": "100",
+              "maxDirectDeficit": "2032",
+              "maxSplitDeficit": "2163"
+            },
+            {
+              "size": 90,
+              "energy": "17881680",
+              "withinEnergyNumerator": "144756000000",
+              "betweenEnergyNumerator": "85608000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2032",
+              "maxSplitDeficit": "2131"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "127",
+          "oneSidedUpperUnmatched": "127",
+          "aggregateUpper": 25.49070649378387,
+          "scalarUpper": 5.9411242491564416,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "74496800",
+          "scalarMaxEnergy": "3937232",
+          "maxNegativeMass": "8128",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "4558120",
+              "withinEnergyNumerator": "389600000",
+              "betweenEnergyNumerator": "66212000",
+              "denominator": "100",
+              "maxDirectDeficit": "8128",
+              "maxSplitDeficit": "8201"
+            },
+            {
+              "size": 90,
+              "energy": "69938680",
+              "withinEnergyNumerator": "565907400000",
+              "betweenEnergyNumerator": "595908000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8128",
+              "maxSplitDeficit": "8471"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "127",
+          "oneSidedUpperUnmatched": "127",
+          "aggregateUpper": 14.56396115386767,
+          "scalarUpper": 3.365027429300421,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "m": 3,
+      "N": 126,
+      "U": 126,
+      "checks": 29513,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "125874000",
+          "scalarMaxEnergy": "1996126",
+          "maxNegativeMass": "126",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1260",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "126000",
+              "denominator": "100",
+              "maxDirectDeficit": "126",
+              "maxSplitDeficit": "126"
+            },
+            {
+              "size": 90,
+              "energy": "7995340",
+              "withinEnergyNumerator": "64080000000",
+              "betweenEnergyNumerator": "682254000",
+              "denominator": "8100",
+              "maxDirectDeficit": "126",
+              "maxSplitDeficit": "207"
+            },
+            {
+              "size": 90,
+              "energy": "9991340",
+              "withinEnergyNumerator": "80100000000",
+              "betweenEnergyNumerator": "829854000",
+              "denominator": "8100",
+              "maxDirectDeficit": "126",
+              "maxSplitDeficit": "228"
+            },
+            {
+              "size": 90,
+              "energy": "7995340",
+              "withinEnergyNumerator": "64080000000",
+              "betweenEnergyNumerator": "682254000",
+              "denominator": "8100",
+              "maxDirectDeficit": "126",
+              "maxSplitDeficit": "207"
+            },
+            {
+              "size": 720,
+              "energy": "99890720",
+              "withinEnergyNumerator": "51768000000000",
+              "betweenEnergyNumerator": "15349248000",
+              "denominator": "518400",
+              "maxDirectDeficit": "126",
+              "maxSplitDeficit": "165"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "126",
+          "oneSidedUpperUnmatched": "126",
+          "aggregateUpper": 999,
+          "scalarUpper": 125.86607899378546,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "502004000",
+          "scalarMaxEnergy": "7937996",
+          "maxNegativeMass": "504",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "19960",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "1996000",
+              "denominator": "100",
+              "maxDirectDeficit": "504",
+              "maxSplitDeficit": "504"
+            },
+            {
+              "size": 90,
+              "energy": "31929640",
+              "withinEnergyNumerator": "256320000000",
+              "betweenEnergyNumerator": "2310084000",
+              "denominator": "8100",
+              "maxDirectDeficit": "504",
+              "maxSplitDeficit": "735"
+            },
+            {
+              "size": 90,
+              "energy": "39871640",
+              "withinEnergyNumerator": "320220000000",
+              "betweenEnergyNumerator": "2740284000",
+              "denominator": "8100",
+              "maxDirectDeficit": "504",
+              "maxSplitDeficit": "799"
+            },
+            {
+              "size": 90,
+              "energy": "31925640",
+              "withinEnergyNumerator": "256320000000",
+              "betweenEnergyNumerator": "2277684000",
+              "denominator": "8100",
+              "maxDirectDeficit": "504",
+              "maxSplitDeficit": "733"
+            },
+            {
+              "size": 720,
+              "energy": "398257120",
+              "withinEnergyNumerator": "206373600000000",
+              "betweenEnergyNumerator": "82891008000",
+              "denominator": "518400",
+              "maxDirectDeficit": "504",
+              "maxSplitDeficit": "603"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "126",
+          "oneSidedUpperUnmatched": "126",
+          "aggregateUpper": 504.6620547859888,
+          "scalarUpper": 63.49210949899127,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "2015104000",
+          "scalarMaxEnergy": "49006896",
+          "maxNegativeMass": "2016",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "308960",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "30896000",
+              "denominator": "100",
+              "maxDirectDeficit": "2016",
+              "maxSplitDeficit": "2016"
+            },
+            {
+              "size": 90,
+              "energy": "126936640",
+              "withinEnergyNumerator": "1021320000000",
+              "betweenEnergyNumerator": "6866784000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2016",
+              "maxSplitDeficit": "2219"
+            },
+            {
+              "size": 90,
+              "energy": "157996640",
+              "withinEnergyNumerator": "1263060000000",
+              "betweenEnergyNumerator": "16712784000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2016",
+              "maxSplitDeficit": "2650"
+            },
+            {
+              "size": 90,
+              "energy": "126896640",
+              "withinEnergyNumerator": "1021320000000",
+              "betweenEnergyNumerator": "6542784000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2016",
+              "maxSplitDeficit": "2205"
+            },
+            {
+              "size": 720,
+              "energy": "1602965120",
+              "withinEnergyNumerator": "830684160000000",
+              "betweenEnergyNumerator": "292958208000",
+              "denominator": "518400",
+              "maxDirectDeficit": "2016",
+              "maxSplitDeficit": "2256"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "126",
+          "oneSidedUpperUnmatched": "126",
+          "aggregateUpper": 264.27160676632883,
+          "scalarUpper": 41.233255637468794,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "7897264000",
+          "scalarMaxEnergy": "226518736",
+          "maxNegativeMass": "8064",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "4287360",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "428736000",
+              "denominator": "100",
+              "maxDirectDeficit": "8064",
+              "maxSplitDeficit": "8064"
+            },
+            {
+              "size": 90,
+              "energy": "496210240",
+              "withinEnergyNumerator": "3984840000000",
+              "betweenEnergyNumerator": "34462944000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8064",
+              "maxSplitDeficit": "8191"
+            },
+            {
+              "size": 90,
+              "energy": "617454240",
+              "withinEnergyNumerator": "4897980000000",
+              "betweenEnergyNumerator": "103399344000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8064",
+              "maxSplitDeficit": "9870"
+            },
+            {
+              "size": 90,
+              "energy": "496082240",
+              "withinEnergyNumerator": "3984840000000",
+              "betweenEnergyNumerator": "33426144000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8064",
+              "maxSplitDeficit": "8170"
+            },
+            {
+              "size": 720,
+              "energy": "6283229920",
+              "withinEnergyNumerator": "3254546880000000",
+              "betweenEnergyNumerator": "2679510528000",
+              "denominator": "518400",
+              "maxDirectDeficit": "8064",
+              "maxSplitDeficit": "8907"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "126",
+          "oneSidedUpperUnmatched": "126",
+          "aggregateUpper": 151.42635039065667,
+          "scalarUpper": 25.65856994615147,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "m": 1,
+      "N": 256,
+      "U": 86,
+      "checks": 1573,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "23040",
+          "scalarMaxEnergy": "2816",
+          "maxNegativeMass": "239",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "23040",
+              "withinEnergyNumerator": "2304000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "239",
+              "maxSplitDeficit": "239"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "256",
+          "oneSidedUpperUnmatched": "239",
+          "aggregateUpper": 9,
+          "scalarUpper": 3.3166247903554,
+          "oneSidedUpper": 0.93359375,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "87440",
+          "scalarMaxEnergy": "10356",
+          "maxNegativeMass": "760",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "87440",
+              "withinEnergyNumerator": "8744000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "760",
+              "maxSplitDeficit": "760"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "236",
+          "oneSidedUpperUnmatched": "190",
+          "aggregateUpper": 4.408859454213949,
+          "scalarUpper": 1.5993589547572207,
+          "oneSidedUpper": 0.7421875,
+          "pairOnlyUpper": 0.921875
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "285840",
+          "scalarMaxEnergy": "39736",
+          "maxNegativeMass": "1750",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "285840",
+              "withinEnergyNumerator": "28584000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "1750",
+              "maxSplitDeficit": "1750"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "226",
+          "oneSidedUpperUnmatched": "109",
+          "aggregateUpper": 2.0384846888087162,
+          "scalarUpper": 0.8011554123011488,
+          "oneSidedUpper": 0.42578125,
+          "pairOnlyUpper": 0.8828125
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "994840",
+          "scalarMaxEnergy": "140976",
+          "maxNegativeMass": "5550",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "994840",
+              "withinEnergyNumerator": "99484000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "5550",
+              "maxSplitDeficit": "5550"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "216",
+          "oneSidedUpperUnmatched": "86",
+          "aggregateUpper": 1.0315096051563568,
+          "scalarUpper": 0.4093058899063064,
+          "oneSidedUpper": 0.3359375,
+          "pairOnlyUpper": 0.84375
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "4071240",
+          "scalarMaxEnergy": "1353216",
+          "maxNegativeMass": "22062",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "4071240",
+              "withinEnergyNumerator": "407124000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "22062",
+              "maxSplitDeficit": "22062"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "216",
+          "oneSidedUpperUnmatched": "86",
+          "aggregateUpper": 0.6602602113598456,
+          "scalarUpper": 0.40124910942763137,
+          "oneSidedUpper": 0.3359375,
+          "pairOnlyUpper": 0.84375
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "m": 2,
+      "N": 255,
+      "U": 255,
+      "checks": 3917,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "2524500",
+          "scalarMaxEnergy": "78655",
+          "maxNegativeMass": "255",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "227950",
+              "withinEnergyNumerator": "20700000",
+              "betweenEnergyNumerator": "2095000",
+              "denominator": "100",
+              "maxDirectDeficit": "255",
+              "maxSplitDeficit": "462"
+            },
+            {
+              "size": 90,
+              "energy": "2296550",
+              "withinEnergyNumerator": "18583200000",
+              "betweenEnergyNumerator": "18855000",
+              "denominator": "8100",
+              "maxDirectDeficit": "255",
+              "maxSplitDeficit": "281"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "255",
+          "oneSidedUpperUnmatched": "255",
+          "aggregateUpper": 99,
+          "scalarUpper": 17.562772571327024,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "9974000",
+          "scalarMaxEnergy": "298460",
+          "maxNegativeMass": "1020",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1007000",
+              "withinEnergyNumerator": "92600000",
+              "betweenEnergyNumerator": "8100000",
+              "denominator": "100",
+              "maxDirectDeficit": "1020",
+              "maxSplitDeficit": "1616"
+            },
+            {
+              "size": 90,
+              "energy": "8967000",
+              "withinEnergyNumerator": "72559800000",
+              "betweenEnergyNumerator": "72900000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1020",
+              "maxSplitDeficit": "1098"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "255",
+          "oneSidedUpperUnmatched": "255",
+          "aggregateUpper": 49.48367666266689,
+          "scalarUpper": 8.603055973760638,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "38268000",
+          "scalarMaxEnergy": "1167920",
+          "maxNegativeMass": "4080",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "3761600",
+              "withinEnergyNumerator": "342800000",
+              "betweenEnergyNumerator": "33360000",
+              "denominator": "100",
+              "maxDirectDeficit": "4080",
+              "maxSplitDeficit": "5110"
+            },
+            {
+              "size": 90,
+              "energy": "34506400",
+              "withinEnergyNumerator": "279201600000",
+              "betweenEnergyNumerator": "300240000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4080",
+              "maxSplitDeficit": "4239"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "255",
+          "oneSidedUpperUnmatched": "255",
+          "aggregateUpper": 24.7888967708163,
+          "scalarUpper": 4.3523946397754445,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "152488000",
+          "scalarMaxEnergy": "6282920",
+          "maxNegativeMass": "16320",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "15602600",
+              "withinEnergyNumerator": "1413000000",
+              "betweenEnergyNumerator": "147260000",
+              "denominator": "100",
+              "maxDirectDeficit": "16320",
+              "maxSplitDeficit": "18459"
+            },
+            {
+              "size": 90,
+              "energy": "136885400",
+              "withinEnergyNumerator": "1107446400000",
+              "betweenEnergyNumerator": "1325340000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16320",
+              "maxSplitDeficit": "16736"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "255",
+          "oneSidedUpperUnmatched": "255",
+          "aggregateUpper": 13.425449553664603,
+          "scalarUpper": 2.7388873523344097,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "m": 3,
+      "N": 254,
+      "U": 254,
+      "checks": 30025,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "253746000",
+          "scalarMaxEnergy": "2994254",
+          "maxNegativeMass": "254",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1998540",
+              "withinEnergyNumerator": "180000000",
+              "betweenEnergyNumerator": "19854000",
+              "denominator": "100",
+              "maxDirectDeficit": "254",
+              "maxSplitDeficit": "452"
+            },
+            {
+              "size": 90,
+              "energy": "20980860",
+              "withinEnergyNumerator": "168210000000",
+              "betweenEnergyNumerator": "1734966000",
+              "denominator": "8100",
+              "maxDirectDeficit": "254",
+              "maxSplitDeficit": "467"
+            },
+            {
+              "size": 90,
+              "energy": "14992860",
+              "withinEnergyNumerator": "120150000000",
+              "betweenEnergyNumerator": "1292166000",
+              "denominator": "8100",
+              "maxDirectDeficit": "254",
+              "maxSplitDeficit": "406"
+            },
+            {
+              "size": 90,
+              "energy": "20980860",
+              "withinEnergyNumerator": "168210000000",
+              "betweenEnergyNumerator": "1734966000",
+              "denominator": "8100",
+              "maxDirectDeficit": "254",
+              "maxSplitDeficit": "467"
+            },
+            {
+              "size": 720,
+              "energy": "194792880",
+              "withinEnergyNumerator": "100947600000000",
+              "betweenEnergyNumerator": "33028992000",
+              "denominator": "518400",
+              "maxDirectDeficit": "254",
+              "maxSplitDeficit": "330"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "254",
+          "oneSidedUpperUnmatched": "254",
+          "aggregateUpper": 999,
+          "scalarUpper": 108.57440570780551,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "1011956000",
+          "scalarMaxEnergy": "11908044",
+          "maxNegativeMass": "1016",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "7976440",
+              "withinEnergyNumerator": "720000000",
+              "betweenEnergyNumerator": "77644000",
+              "denominator": "100",
+              "maxDirectDeficit": "1016",
+              "maxSplitDeficit": "1784"
+            },
+            {
+              "size": 90,
+              "energy": "83691960",
+              "withinEnergyNumerator": "672120000000",
+              "betweenEnergyNumerator": "5784876000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1016",
+              "maxSplitDeficit": "1630"
+            },
+            {
+              "size": 90,
+              "energy": "59895960",
+              "withinEnergyNumerator": "480420000000",
+              "betweenEnergyNumerator": "4737276000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1016",
+              "maxSplitDeficit": "1453"
+            },
+            {
+              "size": 90,
+              "energy": "83691960",
+              "withinEnergyNumerator": "671940000000",
+              "betweenEnergyNumerator": "5964876000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1016",
+              "maxSplitDeficit": "1634"
+            },
+            {
+              "size": 720,
+              "energy": "776699680",
+              "withinEnergyNumerator": "402446880000000",
+              "betweenEnergyNumerator": "194234112000",
+              "denominator": "518400",
+              "maxDirectDeficit": "1016",
+              "maxSplitDeficit": "1208"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "254",
+          "oneSidedUpperUnmatched": "254",
+          "aggregateUpper": 501.6911184609328,
+          "scalarUpper": 54.449396315280836,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "4042336000",
+          "scalarMaxEnergy": "56527664",
+          "maxNegativeMass": "4064",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "31612640",
+              "withinEnergyNumerator": "2880000000",
+              "betweenEnergyNumerator": "281264000",
+              "denominator": "100",
+              "maxDirectDeficit": "4064",
+              "maxSplitDeficit": "6752"
+            },
+            {
+              "size": 90,
+              "energy": "330977760",
+              "withinEnergyNumerator": "2657160000000",
+              "betweenEnergyNumerator": "23759856000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4064",
+              "maxSplitDeficit": "5120"
+            },
+            {
+              "size": 90,
+              "energy": "238455760",
+              "withinEnergyNumerator": "1901520000000",
+              "betweenEnergyNumerator": "29971656000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4064",
+              "maxSplitDeficit": "4785"
+            },
+            {
+              "size": 90,
+              "energy": "330977760",
+              "withinEnergyNumerator": "2657340000000",
+              "betweenEnergyNumerator": "23579856000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4064",
+              "maxSplitDeficit": "5116"
+            },
+            {
+              "size": 720,
+              "energy": "3110312080",
+              "withinEnergyNumerator": "1611604800000000",
+              "betweenEnergyNumerator": "780982272000",
+              "denominator": "518400",
+              "maxDirectDeficit": "4064",
+              "maxSplitDeficit": "4512"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "254",
+          "oneSidedUpperUnmatched": "254",
+          "aggregateUpper": 256.46103434725086,
+          "scalarUpper": 30.342611747004003,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "16242976000",
+          "scalarMaxEnergy": "281307024",
+          "maxNegativeMass": "16256",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "121146240",
+              "withinEnergyNumerator": "10720000000",
+              "betweenEnergyNumerator": "1394624000",
+              "denominator": "100",
+              "maxDirectDeficit": "16256",
+              "maxSplitDeficit": "23424"
+            },
+            {
+              "size": 90,
+              "energy": "1344334160",
+              "withinEnergyNumerator": "10806660000000",
+              "betweenEnergyNumerator": "82446696000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16256",
+              "maxSplitDeficit": "18092"
+            },
+            {
+              "size": 90,
+              "energy": "942628160",
+              "withinEnergyNumerator": "7391340000000",
+              "betweenEnergyNumerator": "243948096000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16256",
+              "maxSplitDeficit": "18068"
+            },
+            {
+              "size": 90,
+              "energy": "1354268160",
+              "withinEnergyNumerator": "10888740000000",
+              "betweenEnergyNumerator": "80832096000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16256",
+              "maxSplitDeficit": "18070"
+            },
+            {
+              "size": 720,
+              "energy": "12480599280",
+              "withinEnergyNumerator": "6466258080000000",
+              "betweenEnergyNumerator": "3684586752000",
+              "denominator": "518400",
+              "maxDirectDeficit": "16256",
+              "maxSplitDeficit": "17489"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "254",
+          "oneSidedUpperUnmatched": "254",
+          "aggregateUpper": 139.5183996163443,
+          "scalarUpper": 18.3698761645577,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "m": 1,
+      "N": 512,
+      "U": 142,
+      "checks": 2853,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "46080",
+          "scalarMaxEnergy": "5232",
+          "maxNegativeMass": "475",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "46080",
+              "withinEnergyNumerator": "4608000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "475",
+              "maxSplitDeficit": "475"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "512",
+          "oneSidedUpperUnmatched": "475",
+          "aggregateUpper": 9,
+          "scalarUpper": 3.1966779631361053,
+          "oneSidedUpper": 0.927734375,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "176880",
+          "scalarMaxEnergy": "22232",
+          "maxNegativeMass": "1484",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "176880",
+              "withinEnergyNumerator": "17688000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "1484",
+              "maxSplitDeficit": "1484"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "482",
+          "oneSidedUpperUnmatched": "371",
+          "aggregateUpper": 4.4211401446723,
+          "scalarUpper": 1.6522011841939097,
+          "oneSidedUpper": 0.724609375,
+          "pairOnlyUpper": 0.94140625
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "637680",
+          "scalarMaxEnergy": "100912",
+          "maxNegativeMass": "3478",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "637680",
+              "withinEnergyNumerator": "63768000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "3478",
+              "maxSplitDeficit": "3478"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "452",
+          "oneSidedUpperUnmatched": "217",
+          "aggregateUpper": 2.1229414505739443,
+          "scalarUpper": 0.8901983209450596,
+          "oneSidedUpper": 0.423828125,
+          "pairOnlyUpper": 0.8828125
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "2234480",
+          "scalarMaxEnergy": "323612",
+          "maxNegativeMass": "10107",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "2234480",
+              "withinEnergyNumerator": "223448000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "10107",
+              "maxSplitDeficit": "10107"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "442",
+          "oneSidedUpperUnmatched": "157",
+          "aggregateUpper": 1.0377517585760172,
+          "scalarUpper": 0.41629030445647774,
+          "oneSidedUpper": 0.306640625,
+          "pairOnlyUpper": 0.86328125
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "8855680",
+          "scalarMaxEnergy": "2841952",
+          "maxNegativeMass": "37226",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "8855680",
+              "withinEnergyNumerator": "885568000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "37226",
+              "maxSplitDeficit": "37226"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "442",
+          "oneSidedUpperUnmatched": "145",
+          "aggregateUpper": 0.5965130755971073,
+          "scalarUpper": 0.35620181245072974,
+          "oneSidedUpper": 0.283203125,
+          "pairOnlyUpper": 0.86328125
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "m": 2,
+      "N": 511,
+      "U": 511,
+      "checks": 6093,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "5058900",
+          "scalarMaxEnergy": "118111",
+          "maxNegativeMass": "511",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "485310",
+              "withinEnergyNumerator": "44100000",
+              "betweenEnergyNumerator": "4431000",
+              "denominator": "100",
+              "maxDirectDeficit": "511",
+              "maxSplitDeficit": "952"
+            },
+            {
+              "size": 90,
+              "energy": "4573590",
+              "withinEnergyNumerator": "37006200000",
+              "betweenEnergyNumerator": "39879000",
+              "denominator": "8100",
+              "maxDirectDeficit": "511",
+              "maxSplitDeficit": "563"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "511",
+          "oneSidedUpperUnmatched": "511",
+          "aggregateUpper": 99,
+          "scalarUpper": 15.203190004119856,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "19964400",
+          "scalarMaxEnergy": "449756",
+          "maxNegativeMass": "2044",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "2005960",
+              "withinEnergyNumerator": "184600000",
+              "betweenEnergyNumerator": "15996000",
+              "denominator": "100",
+              "maxDirectDeficit": "2044",
+              "maxSplitDeficit": "3302"
+            },
+            {
+              "size": 90,
+              "energy": "17958440",
+              "withinEnergyNumerator": "145319400000",
+              "betweenEnergyNumerator": "143964000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2044",
+              "maxSplitDeficit": "2194"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "511",
+          "oneSidedUpperUnmatched": "511",
+          "aggregateUpper": 49.31129371211499,
+          "scalarUpper": 7.438564804666504,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "79674400",
+          "scalarMaxEnergy": "1886856",
+          "maxNegativeMass": "8176",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "8028560",
+              "withinEnergyNumerator": "738000000",
+              "betweenEnergyNumerator": "64856000",
+              "denominator": "100",
+              "maxDirectDeficit": "8176",
+              "maxSplitDeficit": "10424"
+            },
+            {
+              "size": 90,
+              "energy": "71645840",
+              "withinEnergyNumerator": "579747600000",
+              "betweenEnergyNumerator": "583704000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8176",
+              "maxSplitDeficit": "8464"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "511",
+          "oneSidedUpperUnmatched": "511",
+          "aggregateUpper": 24.913169763699468,
+          "scalarUpper": 3.853198369867789,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "317090400",
+          "scalarMaxEnergy": "9149896",
+          "maxNegativeMass": "32704",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "34208960",
+              "withinEnergyNumerator": "3222400000",
+              "betweenEnergyNumerator": "198496000",
+              "denominator": "100",
+              "maxDirectDeficit": "32704",
+              "maxSplitDeficit": "36502"
+            },
+            {
+              "size": 90,
+              "energy": "282881440",
+              "withinEnergyNumerator": "2289553200000",
+              "betweenEnergyNumerator": "1786464000",
+              "denominator": "8100",
+              "maxDirectDeficit": "32704",
+              "maxSplitDeficit": "33276"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "511",
+          "oneSidedUpperUnmatched": "511",
+          "aggregateUpper": 12.979686896817727,
+          "scalarUpper": 2.215966297654796,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "1311222400",
+          "scalarMaxEnergy": "73707376",
+          "maxNegativeMass": "130816",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "151855560",
+              "withinEnergyNumerator": "14800000000",
+              "betweenEnergyNumerator": "385556000",
+              "denominator": "100",
+              "maxDirectDeficit": "130816",
+              "maxSplitDeficit": "135155"
+            },
+            {
+              "size": 90,
+              "energy": "1159366840",
+              "withinEnergyNumerator": "9387401400000",
+              "betweenEnergyNumerator": "3470004000",
+              "denominator": "8100",
+              "maxDirectDeficit": "130816",
+              "maxSplitDeficit": "131896"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "511",
+          "oneSidedUpperUnmatched": "511",
+          "aggregateUpper": 7.622708225134992,
+          "scalarUpper": 1.8163895497846394,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "m": 3,
+      "N": 510,
+      "U": 510,
+      "checks": 38503,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "509490000",
+          "scalarMaxEnergy": "3992510",
+          "maxNegativeMass": "510",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "2001100",
+              "withinEnergyNumerator": "180000000",
+              "betweenEnergyNumerator": "20110000",
+              "denominator": "100",
+              "maxDirectDeficit": "510",
+              "maxSplitDeficit": "708"
+            },
+            {
+              "size": 90,
+              "energy": "45953900",
+              "withinEnergyNumerator": "368460000000",
+              "betweenEnergyNumerator": "3766590000",
+              "denominator": "8100",
+              "maxDirectDeficit": "510",
+              "maxSplitDeficit": "976"
+            },
+            {
+              "size": 90,
+              "energy": "33977900",
+              "withinEnergyNumerator": "272340000000",
+              "betweenEnergyNumerator": "2880990000",
+              "denominator": "8100",
+              "maxDirectDeficit": "510",
+              "maxSplitDeficit": "854"
+            },
+            {
+              "size": 90,
+              "energy": "46951900",
+              "withinEnergyNumerator": "376470000000",
+              "betweenEnergyNumerator": "3840390000",
+              "denominator": "8100",
+              "maxDirectDeficit": "510",
+              "maxSplitDeficit": "986"
+            },
+            {
+              "size": 720,
+              "energy": "380605200",
+              "withinEnergyNumerator": "197236080000000",
+              "betweenEnergyNumerator": "69655680000",
+              "denominator": "518400",
+              "maxDirectDeficit": "510",
+              "maxSplitDeficit": "659"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "510",
+          "oneSidedUpperUnmatched": "510",
+          "aggregateUpper": 999,
+          "scalarUpper": 88.4785340090587,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "2035860000",
+          "scalarMaxEnergy": "15880140",
+          "maxNegativeMass": "2040",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "8017400",
+              "withinEnergyNumerator": "720000000",
+              "betweenEnergyNumerator": "81740000",
+              "denominator": "100",
+              "maxDirectDeficit": "2040",
+              "maxSplitDeficit": "2808"
+            },
+            {
+              "size": 90,
+              "energy": "183260600",
+              "withinEnergyNumerator": "1471680000000",
+              "betweenEnergyNumerator": "12730860000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2040",
+              "maxSplitDeficit": "3397"
+            },
+            {
+              "size": 90,
+              "energy": "135656600",
+              "withinEnergyNumerator": "1087020000000",
+              "betweenEnergyNumerator": "11798460000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2040",
+              "maxSplitDeficit": "3058"
+            },
+            {
+              "size": 90,
+              "energy": "187240600",
+              "withinEnergyNumerator": "1503540000000",
+              "betweenEnergyNumerator": "13108860000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2040",
+              "maxSplitDeficit": "3435"
+            },
+            {
+              "size": 720,
+              "energy": "1521684800",
+              "withinEnergyNumerator": "788456160000000",
+              "betweenEnergyNumerator": "385240320000",
+              "denominator": "518400",
+              "maxDirectDeficit": "2040",
+              "maxSplitDeficit": "2384"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "510",
+          "oneSidedUpperUnmatched": "510",
+          "aggregateUpper": 500.708788233427,
+          "scalarUpper": 44.24413191986662,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "8194800000",
+          "scalarMaxEnergy": "74081200",
+          "maxNegativeMass": "8160",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "32268000",
+              "withinEnergyNumerator": "2880000000",
+              "betweenEnergyNumerator": "346800000",
+              "denominator": "100",
+              "maxDirectDeficit": "8160",
+              "maxSplitDeficit": "10848"
+            },
+            {
+              "size": 90,
+              "energy": "782304000",
+              "withinEnergyNumerator": "6286680000000",
+              "betweenEnergyNumerator": "49982400000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8160",
+              "maxSplitDeficit": "10644"
+            },
+            {
+              "size": 90,
+              "energy": "538556000",
+              "withinEnergyNumerator": "4299840000000",
+              "betweenEnergyNumerator": "62463600000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8160",
+              "maxSplitDeficit": "9944"
+            },
+            {
+              "size": 90,
+              "energy": "751992000",
+              "withinEnergyNumerator": "6038820000000",
+              "betweenEnergyNumerator": "52315200000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8160",
+              "maxSplitDeficit": "10795"
+            },
+            {
+              "size": 720,
+              "energy": "6089680000",
+              "withinEnergyNumerator": "3155499360000000",
+              "betweenEnergyNumerator": "1390752000000",
+              "denominator": "518400",
+              "maxDirectDeficit": "8160",
+              "maxSplitDeficit": "8887"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "510",
+          "oneSidedUpperUnmatched": "510",
+          "aggregateUpper": 254.06299676594392,
+          "scalarUpper": 24.168154982409156,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "33046400000",
+          "scalarMaxEnergy": "405425600",
+          "maxNegativeMass": "32640",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "131632000",
+              "withinEnergyNumerator": "10720000000",
+              "betweenEnergyNumerator": "2443200000",
+              "denominator": "100",
+              "maxDirectDeficit": "32640",
+              "maxSplitDeficit": "39808"
+            },
+            {
+              "size": 90,
+              "energy": "3241694000",
+              "withinEnergyNumerator": "26141220000000",
+              "betweenEnergyNumerator": "116501400000",
+              "denominator": "8100",
+              "maxDirectDeficit": "32640",
+              "maxSplitDeficit": "36659"
+            },
+            {
+              "size": 90,
+              "energy": "2102090000",
+              "withinEnergyNumerator": "16704180000000",
+              "betweenEnergyNumerator": "322749000000",
+              "denominator": "8100",
+              "maxDirectDeficit": "32640",
+              "maxSplitDeficit": "35075"
+            },
+            {
+              "size": 90,
+              "energy": "3111246000",
+              "withinEnergyNumerator": "25072200000000",
+              "betweenEnergyNumerator": "128892600000",
+              "denominator": "8100",
+              "maxDirectDeficit": "32640",
+              "maxSplitDeficit": "37292"
+            },
+            {
+              "size": 720,
+              "energy": "24459738000",
+              "withinEnergyNumerator": "12674737440000000",
+              "betweenEnergyNumerator": "5190739200000",
+              "denominator": "518400",
+              "maxDirectDeficit": "32640",
+              "maxSplitDeficit": "34319"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "510",
+          "oneSidedUpperUnmatched": "510",
+          "aggregateUpper": 133.2514619986728,
+          "scalarUpper": 14.7666759644258,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "132472960000",
+          "scalarMaxEnergy": "1837463040",
+          "maxNegativeMass": "130560",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "545198400",
+              "withinEnergyNumerator": "41440000000",
+              "betweenEnergyNumerator": "13079840000",
+              "denominator": "100",
+              "maxDirectDeficit": "130560",
+              "maxSplitDeficit": "130836"
+            },
+            {
+              "size": 90,
+              "energy": "13669839600",
+              "withinEnergyNumerator": "110455560000000",
+              "betweenEnergyNumerator": "270140760000",
+              "denominator": "8100",
+              "maxDirectDeficit": "130560",
+              "maxSplitDeficit": "137842"
+            },
+            {
+              "size": 90,
+              "energy": "8381891600",
+              "withinEnergyNumerator": "65692080000000",
+              "betweenEnergyNumerator": "2201241960000",
+              "denominator": "8100",
+              "maxDirectDeficit": "130560",
+              "maxSplitDeficit": "132587"
+            },
+            {
+              "size": 90,
+              "energy": "12844581600",
+              "withinEnergyNumerator": "103699620000000",
+              "betweenEnergyNumerator": "341490960000",
+              "denominator": "8100",
+              "maxDirectDeficit": "130560",
+              "maxSplitDeficit": "140412"
+            },
+            {
+              "size": 720,
+              "energy": "97031448800",
+              "withinEnergyNumerator": "50276652480000000",
+              "betweenEnergyNumerator": "24450577920000",
+              "denominator": "518400",
+              "maxDirectDeficit": "130560",
+              "maxSplitDeficit": "135794"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "510",
+          "oneSidedUpperUnmatched": "510",
+          "aggregateUpper": 77.06673151488825,
+          "scalarUpper": 9.080920680438288,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "m": 1,
+      "N": 1024,
+      "U": 84,
+      "checks": 5477,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "92160",
+          "scalarMaxEnergy": "10384",
+          "maxNegativeMass": "930",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "92160",
+              "withinEnergyNumerator": "9216000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "930",
+              "maxSplitDeficit": "930"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1024",
+          "oneSidedUpperUnmatched": "930",
+          "aggregateUpper": 9,
+          "scalarUpper": 3.184434800714249,
+          "oneSidedUpper": 0.908203125,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "360760",
+          "scalarMaxEnergy": "42664",
+          "maxNegativeMass": "2791",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "360760",
+              "withinEnergyNumerator": "36076000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "2791",
+              "maxSplitDeficit": "2791"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "944",
+          "oneSidedUpperUnmatched": "697",
+          "aggregateUpper": 4.458160685229701,
+          "scalarUpper": 1.616054709452651,
+          "oneSidedUpper": 0.6806640625,
+          "pairOnlyUpper": 0.921875
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "1393160",
+          "scalarMaxEnergy": "191224",
+          "maxNegativeMass": "6184",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1393160",
+              "withinEnergyNumerator": "139316000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "6184",
+              "maxSplitDeficit": "6184"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "904",
+          "oneSidedUpperUnmatched": "386",
+          "aggregateUpper": 2.2029750955594305,
+          "scalarUpper": 0.8603180479348154,
+          "oneSidedUpper": 0.376953125,
+          "pairOnlyUpper": 0.8828125
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "5220160",
+          "scalarMaxEnergy": "892864",
+          "maxNegativeMass": "14846",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "5220160",
+              "withinEnergyNumerator": "522016000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "14846",
+              "maxSplitDeficit": "14846"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "844",
+          "oneSidedUpperUnmatched": "231",
+          "aggregateUpper": 1.0904305324315442,
+          "scalarUpper": 0.47536532319817537,
+          "oneSidedUpper": 0.2255859375,
+          "pairOnlyUpper": 0.82421875
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "19396960",
+          "scalarMaxEnergy": "4769204",
+          "maxNegativeMass": "38411",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "19396960",
+              "withinEnergyNumerator": "1939696000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "38411",
+              "maxSplitDeficit": "38411"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "824",
+          "oneSidedUpperUnmatched": "150",
+          "aggregateUpper": 0.5700112669575882,
+          "scalarUpper": 0.2979327875723214,
+          "oneSidedUpper": 0.146484375,
+          "pairOnlyUpper": 0.8046875
+        },
+        {
+          "H": 1024,
+          "aggregateEnergy": "60207160",
+          "scalarMaxEnergy": "17688504",
+          "maxNegativeMass": "112418",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "60207160",
+              "withinEnergyNumerator": "6020716000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "112418",
+              "maxSplitDeficit": "112418"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "864",
+          "oneSidedUpperUnmatched": "109",
+          "aggregateUpper": 0.3176174346394558,
+          "scalarUpper": 0.18146988337485118,
+          "oneSidedUpper": 0.1064453125,
+          "pairOnlyUpper": 0.84375
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "m": 2,
+      "N": 1023,
+      "U": 623,
+      "checks": 8653,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "10127700",
+          "scalarMaxEnergy": "177423",
+          "maxNegativeMass": "1019",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "980430",
+              "withinEnergyNumerator": "89100000",
+              "betweenEnergyNumerator": "8943000",
+              "denominator": "100",
+              "maxDirectDeficit": "1017",
+              "maxSplitDeficit": "1854"
+            },
+            {
+              "size": 90,
+              "energy": "9147270",
+              "withinEnergyNumerator": "74012400000",
+              "betweenEnergyNumerator": "80487000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1019",
+              "maxSplitDeficit": "1122"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1023",
+          "oneSidedUpperUnmatched": "1019",
+          "aggregateUpper": 99,
+          "scalarUpper": 13.169434976311926,
+          "oneSidedUpper": 0.9960899315738025,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "40465200",
+          "scalarMaxEnergy": "821148",
+          "maxNegativeMass": "4028",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "4527880",
+              "withinEnergyNumerator": "416800000",
+              "betweenEnergyNumerator": "35988000",
+              "denominator": "100",
+              "maxDirectDeficit": "4008",
+              "maxSplitDeficit": "6400"
+            },
+            {
+              "size": 90,
+              "energy": "35937320",
+              "withinEnergyNumerator": "290768400000",
+              "betweenEnergyNumerator": "323892000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4028",
+              "maxSplitDeficit": "4328"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1023",
+          "oneSidedUpperUnmatched": "1007",
+          "aggregateUpper": 49.544619598792984,
+          "scalarUpper": 7.093307301312934,
+          "oneSidedUpper": 0.9843597262952102,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "163487200",
+          "scalarMaxEnergy": "4577328",
+          "maxNegativeMass": "15344",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "19800480",
+              "withinEnergyNumerator": "1840400000",
+              "betweenEnergyNumerator": "139648000",
+              "denominator": "100",
+              "maxDirectDeficit": "15072",
+              "maxSplitDeficit": "19127"
+            },
+            {
+              "size": 90,
+              "energy": "143686720",
+              "withinEnergyNumerator": "1162605600000",
+              "betweenEnergyNumerator": "1256832000",
+              "denominator": "8100",
+              "maxDirectDeficit": "15344",
+              "maxSplitDeficit": "15915"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1023",
+          "oneSidedUpperUnmatched": "959",
+          "aggregateUpper": 25.04162661117781,
+          "scalarUpper": 4.211231124367092,
+          "oneSidedUpper": 0.9374389051808406,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "649975200",
+          "scalarMaxEnergy": "26573648",
+          "maxNegativeMass": "51986",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "83243480",
+              "withinEnergyNumerator": "7887200000",
+              "betweenEnergyNumerator": "437148000",
+              "denominator": "100",
+              "maxDirectDeficit": "46546",
+              "maxSplitDeficit": "54840"
+            },
+            {
+              "size": 90,
+              "energy": "566731720",
+              "withinEnergyNumerator": "4586592600000",
+              "betweenEnergyNumerator": "3934332000",
+              "denominator": "8100",
+              "maxDirectDeficit": "51986",
+              "maxSplitDeficit": "52971"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1023",
+          "oneSidedUpperUnmatched": "812",
+          "aggregateUpper": 12.768071187434266,
+          "scalarUpper": 2.594686510047206,
+          "oneSidedUpper": 0.793743890518084,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "2565659200",
+          "scalarMaxEnergy": "88907008",
+          "maxNegativeMass": "159488",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "298386880",
+              "withinEnergyNumerator": "28723600000",
+              "betweenEnergyNumerator": "1115088000",
+              "denominator": "100",
+              "maxDirectDeficit": "129712",
+              "maxSplitDeficit": "141572"
+            },
+            {
+              "size": 90,
+              "energy": "2267272320",
+              "withinEnergyNumerator": "18354870000000",
+              "betweenEnergyNumerator": "10035792000",
+              "denominator": "8100",
+              "maxDirectDeficit": "159488",
+              "maxSplitDeficit": "161658"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "923",
+          "oneSidedUpperUnmatched": "623",
+          "aggregateUpper": 6.879658949421517,
+          "scalarUpper": 1.287116404356305,
+          "oneSidedUpper": 0.6089931573802542,
+          "pairOnlyUpper": 0.9022482893450635
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "m": 3,
+      "N": 1022,
+      "U": 1022,
+      "checks": 41063,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "1020978000",
+          "scalarMaxEnergy": "4991022",
+          "maxNegativeMass": "1022",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "8992220",
+              "withinEnergyNumerator": "810000000",
+              "betweenEnergyNumerator": "89222000",
+              "denominator": "100",
+              "maxDirectDeficit": "1022",
+              "maxSplitDeficit": "1913"
+            },
+            {
+              "size": 90,
+              "energy": "88913980",
+              "withinEnergyNumerator": "712890000000",
+              "betweenEnergyNumerator": "7313238000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1022",
+              "maxSplitDeficit": "1922"
+            },
+            {
+              "size": 90,
+              "energy": "79931980",
+              "withinEnergyNumerator": "640800000000",
+              "betweenEnergyNumerator": "6649038000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1022",
+              "maxSplitDeficit": "1831"
+            },
+            {
+              "size": 90,
+              "energy": "89911980",
+              "withinEnergyNumerator": "720900000000",
+              "betweenEnergyNumerator": "7387038000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1022",
+              "maxSplitDeficit": "1932"
+            },
+            {
+              "size": 720,
+              "energy": "753227840",
+              "withinEnergyNumerator": "390330720000000",
+              "betweenEnergyNumerator": "142592256000",
+              "denominator": "518400",
+              "maxDirectDeficit": "1022",
+              "maxSplitDeficit": "1316"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1022",
+          "oneSidedUpperUnmatched": "1022",
+          "aggregateUpper": 999,
+          "scalarUpper": 69.88263854674065,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "4103668000",
+          "scalarMaxEnergy": "43888332",
+          "maxNegativeMass": "4088",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "63875320",
+              "withinEnergyNumerator": "5760000000",
+              "betweenEnergyNumerator": "627532000",
+              "denominator": "100",
+              "maxDirectDeficit": "4088",
+              "maxSplitDeficit": "7580"
+            },
+            {
+              "size": 90,
+              "energy": "354621880",
+              "withinEnergyNumerator": "2847960000000",
+              "betweenEnergyNumerator": "24477228000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4088",
+              "maxSplitDeficit": "6700"
+            },
+            {
+              "size": 90,
+              "energy": "318921880",
+              "withinEnergyNumerator": "2556540000000",
+              "betweenEnergyNumerator": "26727228000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4088",
+              "maxSplitDeficit": "6506"
+            },
+            {
+              "size": 90,
+              "energy": "358601880",
+              "withinEnergyNumerator": "2879640000000",
+              "betweenEnergyNumerator": "25035228000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4088",
+              "maxSplitDeficit": "6742"
+            },
+            {
+              "size": 720,
+              "energy": "3007647040",
+              "withinEnergyNumerator": "1558350720000000",
+              "betweenEnergyNumerator": "813505536000",
+              "denominator": "518400",
+              "maxDirectDeficit": "4088",
+              "maxSplitDeficit": "4761"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1022",
+          "oneSidedUpperUnmatched": "1022",
+          "aggregateUpper": 501.44106656224386,
+          "scalarUpper": 51.88306012180208,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "16619728000",
+          "scalarMaxEnergy": "234212272",
+          "maxNegativeMass": "16352",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "313994720",
+              "withinEnergyNumerator": "28440000000",
+              "betweenEnergyNumerator": "2959472000",
+              "denominator": "100",
+              "maxDirectDeficit": "16352",
+              "maxSplitDeficit": "29168"
+            },
+            {
+              "size": 90,
+              "energy": "1495856480",
+              "withinEnergyNumerator": "12027600000000",
+              "betweenEnergyNumerator": "88837488000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16352",
+              "maxSplitDeficit": "20802"
+            },
+            {
+              "size": 90,
+              "energy": "1262900480",
+              "withinEnergyNumerator": "10116540000000",
+              "betweenEnergyNumerator": "112953888000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16352",
+              "maxSplitDeficit": "20625"
+            },
+            {
+              "size": 90,
+              "energy": "1467584480",
+              "withinEnergyNumerator": "11798460000000",
+              "betweenEnergyNumerator": "88974288000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16352",
+              "maxSplitDeficit": "20881"
+            },
+            {
+              "size": 720,
+              "energy": "12079391840",
+              "withinEnergyNumerator": "6258947040000000",
+              "betweenEnergyNumerator": "3009689856000",
+              "denominator": "518400",
+              "maxDirectDeficit": "16352",
+              "maxSplitDeficit": "17730"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1022",
+          "oneSidedUpperUnmatched": "1022",
+          "aggregateUpper": 253.75417696143543,
+          "scalarUpper": 30.138617257337827,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "67161248000",
+          "scalarMaxEnergy": "975330752",
+          "maxNegativeMass": "65408",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1291859520",
+              "withinEnergyNumerator": "118360000000",
+              "betweenEnergyNumerator": "10825952000",
+              "denominator": "100",
+              "maxDirectDeficit": "65408",
+              "maxSplitDeficit": "101100"
+            },
+            {
+              "size": 90,
+              "energy": "6144325680",
+              "withinEnergyNumerator": "49520700000000",
+              "betweenEnergyNumerator": "248338008000",
+              "denominator": "8100",
+              "maxDirectDeficit": "65408",
+              "maxSplitDeficit": "72300"
+            },
+            {
+              "size": 90,
+              "energy": "5123751680",
+              "withinEnergyNumerator": "41011560000000",
+              "betweenEnergyNumerator": "490828608000",
+              "denominator": "8100",
+              "maxDirectDeficit": "65408",
+              "maxSplitDeficit": "72221"
+            },
+            {
+              "size": 90,
+              "energy": "6060163680",
+              "withinEnergyNumerator": "48851100000000",
+              "betweenEnergyNumerator": "236225808000",
+              "denominator": "8100",
+              "maxDirectDeficit": "65408",
+              "maxSplitDeficit": "72433"
+            },
+            {
+              "size": 720,
+              "energy": "48541147440",
+              "withinEnergyNumerator": "25153449120000000",
+              "betweenEnergyNumerator": "10281712896000",
+              "denominator": "518400",
+              "maxDirectDeficit": "65408",
+              "maxSplitDeficit": "68381"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1022",
+          "oneSidedUpperUnmatched": "1022",
+          "aggregateUpper": 130.4446050714428,
+          "scalarUpper": 15.72750957065858,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "267102528000",
+          "scalarMaxEnergy": "3613097472",
+          "maxNegativeMass": "261632",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "4865942720",
+              "withinEnergyNumerator": "451640000000",
+              "betweenEnergyNumerator": "34954272000",
+              "denominator": "100",
+              "maxDirectDeficit": "261632",
+              "maxSplitDeficit": "330318"
+            },
+            {
+              "size": 90,
+              "energy": "24664474480",
+              "withinEnergyNumerator": "199214460000000",
+              "betweenEnergyNumerator": "567783288000",
+              "denominator": "8100",
+              "maxDirectDeficit": "261632",
+              "maxSplitDeficit": "270333"
+            },
+            {
+              "size": 90,
+              "energy": "21089392480",
+              "withinEnergyNumerator": "168253380000000",
+              "betweenEnergyNumerator": "2570699088000",
+              "denominator": "8100",
+              "maxDirectDeficit": "261632",
+              "maxSplitDeficit": "270205"
+            },
+            {
+              "size": 90,
+              "energy": "24537550480",
+              "withinEnergyNumerator": "198193860000000",
+              "betweenEnergyNumerator": "560298888000",
+              "denominator": "8100",
+              "maxDirectDeficit": "261632",
+              "maxSplitDeficit": "271636"
+            },
+            {
+              "size": 720,
+              "energy": "191945167840",
+              "withinEnergyNumerator": "99463373280000000",
+              "betweenEnergyNumerator": "41001728256000",
+              "denominator": "518400",
+              "maxDirectDeficit": "261632",
+              "maxSplitDeficit": "269841"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1022",
+          "oneSidedUpperUnmatched": "1022",
+          "aggregateUpper": 70.55476194185607,
+          "scalarUpper": 8.21002399581243,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "m": 1,
+      "N": 2048,
+      "U": 188,
+      "checks": 10597,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "184320",
+          "scalarMaxEnergy": "19568",
+          "maxNegativeMass": "1862",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "184320",
+              "withinEnergyNumerator": "18432000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "1862",
+              "maxSplitDeficit": "1862"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2048",
+          "oneSidedUpperUnmatched": "1862",
+          "aggregateUpper": 9,
+          "scalarUpper": 3.0910657547195597,
+          "oneSidedUpper": 0.9091796875,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "733920",
+          "scalarMaxEnergy": "78488",
+          "maxNegativeMass": "5586",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "733920",
+              "withinEnergyNumerator": "73392000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "5586",
+              "maxSplitDeficit": "5586"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1878",
+          "oneSidedUpperUnmatched": "1396",
+          "aggregateUpper": 4.4930215608600355,
+          "scalarUpper": 1.5487970683386343,
+          "oneSidedUpper": 0.681640625,
+          "pairOnlyUpper": 0.9169921875
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "2926120",
+          "scalarMaxEnergy": "371448",
+          "maxNegativeMass": "11768",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "2926120",
+              "withinEnergyNumerator": "292612000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "11768",
+              "maxSplitDeficit": "11768"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1828",
+          "oneSidedUpperUnmatched": "735",
+          "aggregateUpper": 2.2494016015516745,
+          "scalarUpper": 0.8447898576429371,
+          "oneSidedUpper": 0.35888671875,
+          "pairOnlyUpper": 0.892578125
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "11084320",
+          "scalarMaxEnergy": "1585768",
+          "maxNegativeMass": "25416",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "11084320",
+              "withinEnergyNumerator": "1108432000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "25416",
+              "maxSplitDeficit": "25416"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1618",
+          "oneSidedUpperUnmatched": "397",
+          "aggregateUpper": 1.107158943782279,
+          "scalarUpper": 0.44142204178353306,
+          "oneSidedUpper": 0.19384765625,
+          "pairOnlyUpper": 0.7900390625
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "39364320",
+          "scalarMaxEnergy": "6119628",
+          "maxNegativeMass": "55932",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "39364320",
+              "withinEnergyNumerator": "3936432000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "55932",
+              "maxSplitDeficit": "55932"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1158",
+          "oneSidedUpperUnmatched": "218",
+          "aggregateUpper": 0.5448157861905392,
+          "scalarUpper": 0.2264329178031972,
+          "oneSidedUpper": 0.1064453125,
+          "pairOnlyUpper": 0.5654296875
+        },
+        {
+          "H": 1024,
+          "aggregateEnergy": "140122520",
+          "scalarMaxEnergy": "25532088",
+          "maxNegativeMass": "193129",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "140122520",
+              "withinEnergyNumerator": "14012252000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "193129",
+              "maxSplitDeficit": "193129"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1788",
+          "oneSidedUpperUnmatched": "188",
+          "aggregateUpper": 0.29674623915773507,
+          "scalarUpper": 0.13352210350317067,
+          "oneSidedUpper": 0.091796875,
+          "pairOnlyUpper": 0.873046875
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "m": 2,
+      "N": 2047,
+      "U": 847,
+      "checks": 14378,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "20265300",
+          "scalarMaxEnergy": "305847",
+          "maxNegativeMass": "2035",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1921670",
+              "withinEnergyNumerator": "174600000",
+              "betweenEnergyNumerator": "17567000",
+              "denominator": "100",
+              "maxDirectDeficit": "2031",
+              "maxSplitDeficit": "3633"
+            },
+            {
+              "size": 90,
+              "energy": "18343630",
+              "withinEnergyNumerator": "148425300000",
+              "betweenEnergyNumerator": "158103000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2035",
+              "maxSplitDeficit": "2240"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2047",
+          "oneSidedUpperUnmatched": "2035",
+          "aggregateUpper": 99,
+          "scalarUpper": 12.223432852459382,
+          "oneSidedUpper": 0.9941377625793845,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "81166800",
+          "scalarMaxEnergy": "1213532",
+          "maxNegativeMass": "7996",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "8726520",
+              "withinEnergyNumerator": "804200000",
+              "betweenEnergyNumerator": "68452000",
+              "denominator": "100",
+              "maxDirectDeficit": "7952",
+              "maxSplitDeficit": "12504"
+            },
+            {
+              "size": 90,
+              "energy": "72440280",
+              "withinEnergyNumerator": "586150200000",
+              "betweenEnergyNumerator": "616068000",
+              "denominator": "8100",
+              "maxDirectDeficit": "7996",
+              "maxSplitDeficit": "8598"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2047",
+          "oneSidedUpperUnmatched": "1999",
+          "aggregateUpper": 49.568514736007266,
+          "scalarUpper": 6.091506514103349,
+          "oneSidedUpper": 0.9765510503175379,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "328452800",
+          "scalarMaxEnergy": "6167472",
+          "maxNegativeMass": "29712",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "36566920",
+              "withinEnergyNumerator": "3391000000",
+              "betweenEnergyNumerator": "265692000",
+              "denominator": "100",
+              "maxDirectDeficit": "29264",
+              "maxSplitDeficit": "36150"
+            },
+            {
+              "size": 90,
+              "energy": "291885880",
+              "withinEnergyNumerator": "2361884400000",
+              "betweenEnergyNumerator": "2391228000",
+              "denominator": "8100",
+              "maxDirectDeficit": "29712",
+              "maxSplitDeficit": "30919"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2047",
+          "oneSidedUpperUnmatched": "1857",
+          "aggregateUpper": 25.001184594825826,
+          "scalarUpper": 3.4431829443791937,
+          "oneSidedUpper": 0.907181240840254,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "1292284800",
+          "scalarMaxEnergy": "33583152",
+          "maxNegativeMass": "90880",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "151655320",
+              "withinEnergyNumerator": "14436000000",
+              "betweenEnergyNumerator": "729532000",
+              "denominator": "100",
+              "maxDirectDeficit": "84570",
+              "maxSplitDeficit": "98610"
+            },
+            {
+              "size": 90,
+              "energy": "1140629480",
+              "withinEnergyNumerator": "9232533000000",
+              "betweenEnergyNumerator": "6565788000",
+              "denominator": "8100",
+              "maxDirectDeficit": "90880",
+              "maxSplitDeficit": "93143"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2047",
+          "oneSidedUpperUnmatched": "1420",
+          "aggregateUpper": 12.54122981807734,
+          "scalarUpper": 2.0319084600559436,
+          "oneSidedUpper": 0.6936980947728383,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "5026652800",
+          "scalarMaxEnergy": "114007272",
+          "maxNegativeMass": "275873",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "514400320",
+              "withinEnergyNumerator": "49265800000",
+              "betweenEnergyNumerator": "2174232000",
+              "denominator": "100",
+              "maxDirectDeficit": "179799",
+              "maxSplitDeficit": "209484"
+            },
+            {
+              "size": 90,
+              "energy": "4512252480",
+              "withinEnergyNumerator": "36529677000000",
+              "betweenEnergyNumerator": "19568088000",
+              "denominator": "8100",
+              "maxDirectDeficit": "275873",
+              "maxSplitDeficit": "281312"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1947",
+          "oneSidedUpperUnmatched": "1077",
+          "aggregateUpper": 6.458800843937806,
+          "scalarUpper": 0.9775998552798841,
+          "oneSidedUpper": 0.5261358085002442,
+          "pairOnlyUpper": 0.9511480214948705
+        },
+        {
+          "H": 1024,
+          "aggregateEnergy": "19234272800",
+          "scalarMaxEnergy": "656339872",
+          "maxNegativeMass": "872534",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1626847120",
+              "withinEnergyNumerator": "156883600000",
+              "betweenEnergyNumerator": "5801112000",
+              "denominator": "100",
+              "maxDirectDeficit": "590247",
+              "maxSplitDeficit": "636710"
+            },
+            {
+              "size": 90,
+              "energy": "17607425680",
+              "withinEnergyNumerator": "142567938000000",
+              "betweenEnergyNumerator": "52210008000",
+              "denominator": "8100",
+              "maxDirectDeficit": "872534",
+              "maxSplitDeficit": "884340"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1947",
+          "oneSidedUpperUnmatched": "852",
+          "aggregateUpper": 3.6475971811446533,
+          "scalarUpper": 0.6771981803014425,
+          "oneSidedUpper": 0.41621885686370297,
+          "pairOnlyUpper": 0.9511480214948705
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "m": 3,
+      "N": 2046,
+      "U": 2046,
+      "checks": 52191,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "2043954000",
+          "scalarMaxEnergy": "7986046",
+          "maxNegativeMass": "2046",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "16986460",
+              "withinEnergyNumerator": "1530000000",
+              "betweenEnergyNumerator": "168646000",
+              "denominator": "100",
+              "maxDirectDeficit": "2046",
+              "maxSplitDeficit": "3729"
+            },
+            {
+              "size": 90,
+              "energy": "176830140",
+              "withinEnergyNumerator": "1417770000000",
+              "betweenEnergyNumerator": "14554134000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2046",
+              "maxSplitDeficit": "3836"
+            },
+            {
+              "size": 90,
+              "energy": "189804140",
+              "withinEnergyNumerator": "1521900000000",
+              "betweenEnergyNumerator": "15513534000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2046",
+              "maxSplitDeficit": "3968"
+            },
+            {
+              "size": 90,
+              "energy": "176830140",
+              "withinEnergyNumerator": "1417770000000",
+              "betweenEnergyNumerator": "14554134000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2046",
+              "maxSplitDeficit": "3836"
+            },
+            {
+              "size": 720,
+              "energy": "1483503120",
+              "withinEnergyNumerator": "768754800000000",
+              "betweenEnergyNumerator": "293217408000",
+              "denominator": "518400",
+              "maxDirectDeficit": "2046",
+              "maxSplitDeficit": "2624"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2046",
+          "oneSidedUpperUnmatched": "2046",
+          "aggregateUpper": 999,
+          "scalarUpper": 62.475981699730525,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "8189284000",
+          "scalarMaxEnergy": "43904716",
+          "maxNegativeMass": "8184",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "101783160",
+              "withinEnergyNumerator": "9180000000",
+              "betweenEnergyNumerator": "998316000",
+              "denominator": "100",
+              "maxDirectDeficit": "8184",
+              "maxSplitDeficit": "14760"
+            },
+            {
+              "size": 90,
+              "energy": "705280440",
+              "withinEnergyNumerator": "5664420000000",
+              "betweenEnergyNumerator": "48351564000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8184",
+              "maxSplitDeficit": "13367"
+            },
+            {
+              "size": 90,
+              "energy": "756876440",
+              "withinEnergyNumerator": "6068700000000",
+              "betweenEnergyNumerator": "61999164000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8184",
+              "maxSplitDeficit": "13991"
+            },
+            {
+              "size": 90,
+              "energy": "705280440",
+              "withinEnergyNumerator": "5664060000000",
+              "betweenEnergyNumerator": "48711564000",
+              "denominator": "8100",
+              "maxDirectDeficit": "8184",
+              "maxSplitDeficit": "13375"
+            },
+            {
+              "size": 720,
+              "energy": "5920063520",
+              "withinEnergyNumerator": "3067355520000000",
+              "betweenEnergyNumerator": "1605408768000",
+              "denominator": "518400",
+              "maxDirectDeficit": "8184",
+              "maxSplitDeficit": "9454"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2046",
+          "oneSidedUpperUnmatched": "2046",
+          "aggregateUpper": 500.27761281543513,
+          "scalarUpper": 36.648900050215836,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "32871584000",
+          "scalarMaxEnergy": "234474416",
+          "maxNegativeMass": "32736",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "470520160",
+              "withinEnergyNumerator": "42360000000",
+              "betweenEnergyNumerator": "4692016000",
+              "denominator": "100",
+              "maxDirectDeficit": "32736",
+              "maxSplitDeficit": "56672"
+            },
+            {
+              "size": 90,
+              "energy": "2898555440",
+              "withinEnergyNumerator": "23298300000000",
+              "betweenEnergyNumerator": "179999064000",
+              "denominator": "8100",
+              "maxDirectDeficit": "32736",
+              "maxSplitDeficit": "41557"
+            },
+            {
+              "size": 90,
+              "energy": "3002113440",
+              "withinEnergyNumerator": "24070500000000",
+              "betweenEnergyNumerator": "246618864000",
+              "denominator": "8100",
+              "maxDirectDeficit": "32736",
+              "maxSplitDeficit": "44307"
+            },
+            {
+              "size": 90,
+              "energy": "2838523440",
+              "withinEnergyNumerator": "22812120000000",
+              "betweenEnergyNumerator": "179919864000",
+              "denominator": "8100",
+              "maxDirectDeficit": "32736",
+              "maxSplitDeficit": "41549"
+            },
+            {
+              "size": 720,
+              "energy": "23661871520",
+              "withinEnergyNumerator": "12260476800000000",
+              "betweenEnergyNumerator": "5837395968000",
+              "denominator": "518400",
+              "maxDirectDeficit": "32736",
+              "maxSplitDeficit": "35165"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2046",
+          "oneSidedUpperUnmatched": "2046",
+          "aggregateUpper": 251.30807531036993,
+          "scalarUpper": 21.235432726384786,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "131626944000",
+          "scalarMaxEnergy": "979525056",
+          "maxNegativeMass": "130944",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1905666560",
+              "withinEnergyNumerator": "173020000000",
+              "betweenEnergyNumerator": "17546656000",
+              "denominator": "100",
+              "maxDirectDeficit": "130944",
+              "maxSplitDeficit": "194112"
+            },
+            {
+              "size": 90,
+              "energy": "11918371040",
+              "withinEnergyNumerator": "96097500000000",
+              "betweenEnergyNumerator": "441305424000",
+              "denominator": "8100",
+              "maxDirectDeficit": "130944",
+              "maxSplitDeficit": "142518"
+            },
+            {
+              "size": 90,
+              "energy": "11927011040",
+              "withinEnergyNumerator": "95468760000000",
+              "betweenEnergyNumerator": "1140029424000",
+              "denominator": "8100",
+              "maxDirectDeficit": "130944",
+              "maxSplitDeficit": "155991"
+            },
+            {
+              "size": 90,
+              "energy": "11376275040",
+              "withinEnergyNumerator": "91704060000000",
+              "betweenEnergyNumerator": "443767824000",
+              "denominator": "8100",
+              "maxDirectDeficit": "130944",
+              "maxSplitDeficit": "142576"
+            },
+            {
+              "size": 720,
+              "energy": "94499620320",
+              "withinEnergyNumerator": "48967814880000000",
+              "betweenEnergyNumerator": "20788293888000",
+              "denominator": "518400",
+              "maxDirectDeficit": "130944",
+              "maxSplitDeficit": "135844"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2046",
+          "oneSidedUpperUnmatched": "2046",
+          "aggregateUpper": 127.1767814485476,
+          "scalarUpper": 10.976413551580373,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "525927664000",
+          "scalarMaxEnergy": "3680206336",
+          "maxNegativeMass": "523776",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "7281453360",
+              "withinEnergyNumerator": "668540000000",
+              "betweenEnergyNumerator": "59605336000",
+              "denominator": "100",
+              "maxDirectDeficit": "523776",
+              "maxSplitDeficit": "641180"
+            },
+            {
+              "size": 90,
+              "energy": "46596196240",
+              "withinEnergyNumerator": "376392420000000",
+              "betweenEnergyNumerator": "1036769544000",
+              "denominator": "8100",
+              "maxDirectDeficit": "523776",
+              "maxSplitDeficit": "536825"
+            },
+            {
+              "size": 90,
+              "energy": "48229074240",
+              "withinEnergyNumerator": "383876640000000",
+              "betweenEnergyNumerator": "6778861344000",
+              "denominator": "8100",
+              "maxDirectDeficit": "523776",
+              "maxSplitDeficit": "588653"
+            },
+            {
+              "size": 90,
+              "energy": "45802574240",
+              "withinEnergyNumerator": "369964260000000",
+              "betweenEnergyNumerator": "1036591344000",
+              "denominator": "8100",
+              "maxDirectDeficit": "523776",
+              "maxSplitDeficit": "536807"
+            },
+            {
+              "size": 720,
+              "energy": "378018365920",
+              "withinEnergyNumerator": "195876822240000000",
+              "betweenEnergyNumerator": "87898652928000",
+              "denominator": "518400",
+              "maxDirectDeficit": "523776",
+              "maxSplitDeficit": "535839"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2046",
+          "oneSidedUpperUnmatched": "2046",
+          "aggregateUpper": 66.38324322184093,
+          "scalarUpper": 5.555828087211821,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 1024,
+          "aggregateEnergy": "2095705104000",
+          "scalarMaxEnergy": "18066526896",
+          "maxNegativeMass": "2095104",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "24716806960",
+              "withinEnergyNumerator": "2377860000000",
+              "betweenEnergyNumerator": "93820696000",
+              "denominator": "100",
+              "maxDirectDeficit": "2095104",
+              "maxSplitDeficit": "2142674"
+            },
+            {
+              "size": 90,
+              "energy": "184557170640",
+              "withinEnergyNumerator": "1492270380000000",
+              "betweenEnergyNumerator": "2642702184000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2095104",
+              "maxSplitDeficit": "2099094"
+            },
+            {
+              "size": 90,
+              "energy": "200899634640",
+              "withinEnergyNumerator": "1590926760000000",
+              "betweenEnergyNumerator": "36360280584000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2095104",
+              "maxSplitDeficit": "2292827"
+            },
+            {
+              "size": 90,
+              "energy": "190486324640",
+              "withinEnergyNumerator": "1540266480000000",
+              "betweenEnergyNumerator": "2672749584000",
+              "denominator": "8100",
+              "maxDirectDeficit": "2095104",
+              "maxSplitDeficit": "2099103"
+            },
+            {
+              "size": 720,
+              "energy": "1495045167120",
+              "withinEnergyNumerator": "774659144160000000",
+              "betweenEnergyNumerator": "372270475008000",
+              "denominator": "518400",
+              "maxDirectDeficit": "2095104",
+              "maxSplitDeficit": "2126735"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "2046",
+          "oneSidedUpperUnmatched": "2046",
+          "aggregateUpper": 38.2596231384136,
+          "scalarUpper": 3.5541045091153447,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "m": 1,
+      "N": 4096,
+      "U": 376,
+      "checks": 20901,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "368640",
+          "scalarMaxEnergy": "39216",
+          "maxNegativeMass": "3724",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "368640",
+              "withinEnergyNumerator": "36864000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "3724",
+              "maxSplitDeficit": "3724"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4096",
+          "oneSidedUpperUnmatched": "3724",
+          "aggregateUpper": 9,
+          "scalarUpper": 3.0942234486216407,
+          "oneSidedUpper": 0.9091796875,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "1456040",
+          "scalarMaxEnergy": "156916",
+          "maxNegativeMass": "11132",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1456040",
+              "withinEnergyNumerator": "145604000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "11132",
+              "maxSplitDeficit": "11132"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3716",
+          "oneSidedUpperUnmatched": "2783",
+          "aggregateUpper": 4.473288697083938,
+          "scalarUpper": 1.5479346941937409,
+          "oneSidedUpper": 0.679443359375,
+          "pairOnlyUpper": 0.9072265625
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "5843640",
+          "scalarMaxEnergy": "678256",
+          "maxNegativeMass": "23232",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "5843640",
+              "withinEnergyNumerator": "584364000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "23232",
+              "maxSplitDeficit": "23232"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3676",
+          "oneSidedUpperUnmatched": "1452",
+          "aggregateUpper": 2.243658675764943,
+          "scalarUpper": 0.8057320329142121,
+          "oneSidedUpper": 0.3544921875,
+          "pairOnlyUpper": 0.8974609375
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "23969040",
+          "scalarMaxEnergy": "3034396",
+          "maxNegativeMass": "52231",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "23969040",
+              "withinEnergyNumerator": "2396904000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "52231",
+              "maxSplitDeficit": "52231"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3226",
+          "oneSidedUpperUnmatched": "816",
+          "aggregateUpper": 1.1426181359804877,
+          "scalarUpper": 0.42853931081013774,
+          "oneSidedUpper": 0.19921875,
+          "pairOnlyUpper": 0.78759765625
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "101266640",
+          "scalarMaxEnergy": "15633116",
+          "maxNegativeMass": "133154",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "101266640",
+              "withinEnergyNumerator": "10126664000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "133154",
+              "maxSplitDeficit": "133154"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1796",
+          "oneSidedUpperUnmatched": "520",
+          "aggregateUpper": 0.600549878315064,
+          "scalarUpper": 0.24872383398852457,
+          "oneSidedUpper": 0.126953125,
+          "pairOnlyUpper": 0.4384765625
+        },
+        {
+          "H": 1024,
+          "aggregateEnergy": "463953440",
+          "scalarMaxEnergy": "103514076",
+          "maxNegativeMass": "407385",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "463953440",
+              "withinEnergyNumerator": "46395344000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "407385",
+              "maxSplitDeficit": "407385"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3156",
+          "oneSidedUpperUnmatched": "397",
+          "aggregateUpper": 0.34857088933021313,
+          "scalarUpper": 0.1735530958638146,
+          "oneSidedUpper": 0.096923828125,
+          "pairOnlyUpper": 0.7705078125
+        },
+        {
+          "H": 4096,
+          "aggregateEnergy": "1930208040",
+          "scalarMaxEnergy": "465906576",
+          "maxNegativeMass": "1548508",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1930208040",
+              "withinEnergyNumerator": "193020804000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "1548508",
+              "maxSplitDeficit": "1548508"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3626",
+          "oneSidedUpperUnmatched": "378",
+          "aggregateUpper": 0.22483912261723907,
+          "scalarUpper": 0.11643887136139597,
+          "oneSidedUpper": 0.09228515625,
+          "pairOnlyUpper": 0.88525390625
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "m": 2,
+      "N": 4095,
+      "U": 1395,
+      "checks": 24618,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "40540500",
+          "scalarMaxEnergy": "582295",
+          "maxNegativeMass": "4068",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "3706150",
+              "withinEnergyNumerator": "336600000",
+              "betweenEnergyNumerator": "34015000",
+              "denominator": "100",
+              "maxDirectDeficit": "4067",
+              "maxSplitDeficit": "7181"
+            },
+            {
+              "size": 90,
+              "energy": "36834350",
+              "withinEnergyNumerator": "298052100000",
+              "betweenEnergyNumerator": "306135000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4068",
+              "maxSplitDeficit": "4479"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4095",
+          "oneSidedUpperUnmatched": "4068",
+          "aggregateUpper": 99,
+          "scalarUpper": 11.924620798859022,
+          "oneSidedUpper": 0.9934065934065934,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "161930000",
+          "scalarMaxEnergy": "2256700",
+          "maxNegativeMass": "15968",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "16658400",
+              "withinEnergyNumerator": "1531200000",
+              "betweenEnergyNumerator": "134640000",
+              "denominator": "100",
+              "maxDirectDeficit": "15968",
+              "maxSplitDeficit": "24761"
+            },
+            {
+              "size": 90,
+              "energy": "145271600",
+              "withinEnergyNumerator": "1175488200000",
+              "betweenEnergyNumerator": "1211760000",
+              "denominator": "8100",
+              "maxDirectDeficit": "15948",
+              "maxSplitDeficit": "17171"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4095",
+          "oneSidedUpperUnmatched": "3992",
+          "aggregateUpper": 49.482693866762325,
+          "scalarUpper": 5.870958277829883,
+          "oneSidedUpper": 0.9748473748473748,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "651584000",
+          "scalarMaxEnergy": "9696560",
+          "maxNegativeMass": "59248",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "69019000",
+              "withinEnergyNumerator": "6373800000",
+              "betweenEnergyNumerator": "528100000",
+              "denominator": "100",
+              "maxDirectDeficit": "59248",
+              "maxSplitDeficit": "72782"
+            },
+            {
+              "size": 90,
+              "energy": "582565000",
+              "withinEnergyNumerator": "4714023600000",
+              "betweenEnergyNumerator": "4752900000",
+              "denominator": "8100",
+              "maxDirectDeficit": "58720",
+              "maxSplitDeficit": "61126"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3995",
+          "oneSidedUpperUnmatched": "3703",
+          "aggregateUpper": 24.851340804832464,
+          "scalarUpper": 3.046883624842765,
+          "oneSidedUpper": 0.9042735042735043,
+          "pairOnlyUpper": 0.9755799755799756
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "2619504000",
+          "scalarMaxEnergy": "46061360",
+          "maxNegativeMass": "175582",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "289038000",
+              "withinEnergyNumerator": "27127000000",
+              "betweenEnergyNumerator": "1776800000",
+              "denominator": "100",
+              "maxDirectDeficit": "175582",
+              "maxSplitDeficit": "200504"
+            },
+            {
+              "size": 90,
+              "energy": "2330466000",
+              "withinEnergyNumerator": "18860783400000",
+              "betweenEnergyNumerator": "15991200000",
+              "denominator": "8100",
+              "maxDirectDeficit": "169024",
+              "maxSplitDeficit": "173418"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3995",
+          "oneSidedUpperUnmatched": "2743",
+          "aggregateUpper": 12.529550552419932,
+          "scalarUpper": 1.6698472311228993,
+          "oneSidedUpper": 0.6698412698412698,
+          "pairOnlyUpper": 0.9755799755799756
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "10710960000",
+          "scalarMaxEnergy": "233977200",
+          "maxNegativeMass": "449292",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1197512200",
+              "withinEnergyNumerator": "111699600000",
+              "betweenEnergyNumerator": "8051620000",
+              "denominator": "100",
+              "maxDirectDeficit": "413469",
+              "maxSplitDeficit": "454918"
+            },
+            {
+              "size": 90,
+              "energy": "9513447800",
+              "withinEnergyNumerator": "76986462600000",
+              "betweenEnergyNumerator": "72464580000",
+              "denominator": "8100",
+              "maxDirectDeficit": "449292",
+              "maxSplitDeficit": "460274"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3895",
+          "oneSidedUpperUnmatched": "1755",
+          "aggregateUpper": 6.478620681862948,
+          "scalarUpper": 0.9623599187368819,
+          "oneSidedUpper": 0.42857142857142855,
+          "pairOnlyUpper": 0.9511599511599511
+        },
+        {
+          "H": 1024,
+          "aggregateEnergy": "44204288000",
+          "scalarMaxEnergy": "1338187320",
+          "maxNegativeMass": "1444545",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "4779737000",
+              "withinEnergyNumerator": "422363600000",
+              "betweenEnergyNumerator": "55610100000",
+              "denominator": "100",
+              "maxDirectDeficit": "1342160",
+              "maxSplitDeficit": "1378323"
+            },
+            {
+              "size": 90,
+              "energy": "39424551000",
+              "withinEnergyNumerator": "318838372200000",
+              "betweenEnergyNumerator": "500490900000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1444545",
+              "maxSplitDeficit": "1483462"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "3895",
+          "oneSidedUpperUnmatched": "1410",
+          "aggregateUpper": 3.568996115103058,
+          "scalarUpper": 0.6241007913231446,
+          "oneSidedUpper": 0.3443223443223443,
+          "pairOnlyUpper": 0.9511599511599511
+        }
+      ]
+    },
+    {
+      "L": 4096,
+      "m": 3,
+      "N": 4094,
+      "U": 4094,
+      "checks": 62431,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "4089906000",
+          "scalarMaxEnergy": "11980094",
+          "maxNegativeMass": "4094",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "32974940",
+              "withinEnergyNumerator": "2970000000",
+              "betweenEnergyNumerator": "327494000",
+              "denominator": "100",
+              "maxDirectDeficit": "4094",
+              "maxSplitDeficit": "7361"
+            },
+            {
+              "size": 90,
+              "energy": "340686460",
+              "withinEnergyNumerator": "2731410000000",
+              "betweenEnergyNumerator": "28150326000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4094",
+              "maxSplitDeficit": "7542"
+            },
+            {
+              "size": 90,
+              "energy": "368630460",
+              "withinEnergyNumerator": "2955690000000",
+              "betweenEnergyNumerator": "30216726000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4094",
+              "maxSplitDeficit": "7825"
+            },
+            {
+              "size": 90,
+              "energy": "340686460",
+              "withinEnergyNumerator": "2731410000000",
+              "betweenEnergyNumerator": "28150326000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4094",
+              "maxSplitDeficit": "7542"
+            },
+            {
+              "size": 720,
+              "energy": "3006927680",
+              "withinEnergyNumerator": "1558216800000000",
+              "betweenEnergyNumerator": "574509312000",
+              "denominator": "518400",
+              "maxDirectDeficit": "4094",
+              "maxSplitDeficit": "5265"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4094",
+          "oneSidedUpperUnmatched": "4094",
+          "aggregateUpper": 999,
+          "scalarUpper": 54.09488398071625,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "16350516000",
+          "scalarMaxEnergy": "47905484",
+          "maxNegativeMass": "16376",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "165598840",
+              "withinEnergyNumerator": "14940000000",
+              "betweenEnergyNumerator": "1619884000",
+              "denominator": "100",
+              "maxDirectDeficit": "16376",
+              "maxSplitDeficit": "29096"
+            },
+            {
+              "size": 90,
+              "energy": "1360987560",
+              "withinEnergyNumerator": "10927800000000",
+              "betweenEnergyNumerator": "96199236000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16376",
+              "maxSplitDeficit": "26391"
+            },
+            {
+              "size": 90,
+              "energy": "1470097560",
+              "withinEnergyNumerator": "11788920000000",
+              "betweenEnergyNumerator": "118870236000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16376",
+              "maxSplitDeficit": "27594"
+            },
+            {
+              "size": 90,
+              "energy": "1358983560",
+              "withinEnergyNumerator": "10911420000000",
+              "betweenEnergyNumerator": "96346836000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16376",
+              "maxSplitDeficit": "26393"
+            },
+            {
+              "size": 720,
+              "energy": "11994848480",
+              "withinEnergyNumerator": "6214934880000000",
+              "betweenEnergyNumerator": "3194572032000",
+              "denominator": "518400",
+              "maxDirectDeficit": "16376",
+              "maxSplitDeficit": "19008"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4094",
+          "oneSidedUpperUnmatched": "4094",
+          "aggregateUpper": 499.5438629654599,
+          "scalarUpper": 27.053145511229896,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "65485296000",
+          "scalarMaxEnergy": "250486704",
+          "maxNegativeMass": "65504",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "723571040",
+              "withinEnergyNumerator": "65240000000",
+              "betweenEnergyNumerator": "7117104000",
+              "denominator": "100",
+              "maxDirectDeficit": "65504",
+              "maxSplitDeficit": "111072"
+            },
+            {
+              "size": 90,
+              "energy": "5557821360",
+              "withinEnergyNumerator": "44654400000000",
+              "betweenEnergyNumerator": "363953016000",
+              "denominator": "8100",
+              "maxDirectDeficit": "65504",
+              "maxSplitDeficit": "82140"
+            },
+            {
+              "size": 90,
+              "energy": "5845621360",
+              "withinEnergyNumerator": "46884780000000",
+              "betweenEnergyNumerator": "464753016000",
+              "denominator": "8100",
+              "maxDirectDeficit": "65504",
+              "maxSplitDeficit": "86807"
+            },
+            {
+              "size": 90,
+              "energy": "5451793360",
+              "withinEnergyNumerator": "43795620000000",
+              "betweenEnergyNumerator": "363906216000",
+              "denominator": "8100",
+              "maxDirectDeficit": "65504",
+              "maxSplitDeficit": "82142"
+            },
+            {
+              "size": 720,
+              "energy": "47906488880",
+              "withinEnergyNumerator": "24821756640000000",
+              "betweenEnergyNumerator": "12967195392000",
+              "denominator": "518400",
+              "maxDirectDeficit": "65504",
+              "maxSplitDeficit": "71079"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4094",
+          "oneSidedUpperUnmatched": "4094",
+          "aggregateUpper": 250.29656598127153,
+          "scalarUpper": 15.487901884830826,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "262270336000",
+          "scalarMaxEnergy": "1043721664",
+          "maxNegativeMass": "262016",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "2896480640",
+              "withinEnergyNumerator": "261720000000",
+              "betweenEnergyNumerator": "27928064000",
+              "denominator": "100",
+              "maxDirectDeficit": "262016",
+              "maxSplitDeficit": "377600"
+            },
+            {
+              "size": 90,
+              "energy": "22575855760",
+              "withinEnergyNumerator": "181728540000000",
+              "betweenEnergyNumerator": "1135891656000",
+              "denominator": "8100",
+              "maxDirectDeficit": "262016",
+              "maxSplitDeficit": "284458"
+            },
+            {
+              "size": 90,
+              "energy": "23493715760",
+              "withinEnergyNumerator": "188321220000000",
+              "betweenEnergyNumerator": "1977877656000",
+              "denominator": "8100",
+              "maxDirectDeficit": "262016",
+              "maxSplitDeficit": "304736"
+            },
+            {
+              "size": 90,
+              "energy": "21771687760",
+              "withinEnergyNumerator": "175210920000000",
+              "betweenEnergyNumerator": "1139750856000",
+              "denominator": "8100",
+              "maxDirectDeficit": "262016",
+              "maxSplitDeficit": "284499"
+            },
+            {
+              "size": 720,
+              "energy": "191532596080",
+              "withinEnergyNumerator": "99238913280000000",
+              "betweenEnergyNumerator": "51584527872000",
+              "denominator": "518400",
+              "maxDirectDeficit": "262016",
+              "maxSplitDeficit": "274389"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4094",
+          "oneSidedUpperUnmatched": "4094",
+          "aggregateUpper": 125.95619435469861,
+          "scalarUpper": 7.949769724651441,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "1053511936000",
+          "scalarMaxEnergy": "4933238064",
+          "maxNegativeMass": "1048064",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "11447176640",
+              "withinEnergyNumerator": "1053220000000",
+              "betweenEnergyNumerator": "91497664000",
+              "denominator": "100",
+              "maxDirectDeficit": "1048064",
+              "maxSplitDeficit": "1213134"
+            },
+            {
+              "size": 90,
+              "energy": "89788435760",
+              "withinEnergyNumerator": "722511360000000",
+              "betweenEnergyNumerator": "4774969656000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1048064",
+              "maxSplitDeficit": "1075589"
+            },
+            {
+              "size": 90,
+              "energy": "96919277760",
+              "withinEnergyNumerator": "774879660000000",
+              "betweenEnergyNumerator": "10166489856000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1048064",
+              "maxSplitDeficit": "1145386"
+            },
+            {
+              "size": 90,
+              "energy": "87942369760",
+              "withinEnergyNumerator": "707577660000000",
+              "betweenEnergyNumerator": "4755535056000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1048064",
+              "maxSplitDeficit": "1075366"
+            },
+            {
+              "size": 720,
+              "energy": "767414676080",
+              "withinEnergyNumerator": "397562529600000000",
+              "betweenEnergyNumerator": "265238479872000",
+              "denominator": "518400",
+              "maxDirectDeficit": "1048064",
+              "maxSplitDeficit": "1082482"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4094",
+          "oneSidedUpperUnmatched": "4094",
+          "aggregateUpper": 64.55195125516983,
+          "scalarUpper": 4.41949795304025,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 1024,
+          "aggregateEnergy": "4197049456000",
+          "scalarMaxEnergy": "37122024544",
+          "maxNegativeMass": "4192256",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "47215041440",
+              "withinEnergyNumerator": "4498360000000",
+              "betweenEnergyNumerator": "223144144000",
+              "denominator": "100",
+              "maxDirectDeficit": "4192256",
+              "maxSplitDeficit": "4241418"
+            },
+            {
+              "size": 90,
+              "energy": "360599186960",
+              "withinEnergyNumerator": "2885372100000000",
+              "betweenEnergyNumerator": "35481314376000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4192256",
+              "maxSplitDeficit": "4216756"
+            },
+            {
+              "size": 90,
+              "energy": "433790912960",
+              "withinEnergyNumerator": "3456867780000000",
+              "betweenEnergyNumerator": "56838614976000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4192256",
+              "maxSplitDeficit": "4467890"
+            },
+            {
+              "size": 90,
+              "energy": "364301988960",
+              "withinEnergyNumerator": "2915424720000000",
+              "betweenEnergyNumerator": "35421390576000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4192256",
+              "maxSplitDeficit": "4216026"
+            },
+            {
+              "size": 720,
+              "energy": "2991142325680",
+              "withinEnergyNumerator": "1548791650080000000",
+              "betweenEnergyNumerator": "1816531552512000",
+              "denominator": "518400",
+              "maxDirectDeficit": "4192256",
+              "maxSplitDeficit": "4297805"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "4094",
+          "oneSidedUpperUnmatched": "4094",
+          "aggregateUpper": 34.939340326516806,
+          "scalarUpper": 3.287575537838032,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "kind": "zero",
+      "m": 2,
+      "N": 1024,
+      "U": 1024,
+      "checks": 3731,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "10137600",
+          "scalarMaxEnergy": "10036224",
+          "maxNegativeMass": "1024",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "10045440",
+              "withinEnergyNumerator": "921600000",
+              "betweenEnergyNumerator": "82944000",
+              "denominator": "100",
+              "maxDirectDeficit": "1024",
+              "maxSplitDeficit": "10240"
+            },
+            {
+              "size": 90,
+              "energy": "92160",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "746496000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1024",
+              "maxSplitDeficit": "1024"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1024",
+          "oneSidedUpperUnmatched": "1024",
+          "aggregateUpper": 99,
+          "scalarUpper": 99,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "162003600",
+          "scalarMaxEnergy": "160383564",
+          "maxNegativeMass": "4096",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "160530840",
+              "withinEnergyNumerator": "14727600000",
+              "betweenEnergyNumerator": "1325484000",
+              "denominator": "100",
+              "maxDirectDeficit": "4096",
+              "maxSplitDeficit": "40960"
+            },
+            {
+              "size": 90,
+              "energy": "1472760",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "11929356000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4096",
+              "maxSplitDeficit": "4096"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1024",
+          "oneSidedUpperUnmatched": "1024",
+          "aggregateUpper": 99.08438173976748,
+          "scalarUpper": 99.08438173976748,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "2581761600",
+          "scalarMaxEnergy": "2555943984",
+          "maxNegativeMass": "16384",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "2558291040",
+              "withinEnergyNumerator": "234705600000",
+              "betweenEnergyNumerator": "21123504000",
+              "denominator": "100",
+              "maxDirectDeficit": "16384",
+              "maxSplitDeficit": "163840"
+            },
+            {
+              "size": 90,
+              "energy": "23470560",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "190111536000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16384",
+              "maxSplitDeficit": "16384"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1024",
+          "oneSidedUpperUnmatched": "1024",
+          "aggregateUpper": 99.46344568111734,
+          "scalarUpper": 99.46344568111734,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "40658745600",
+          "scalarMaxEnergy": "40252158144",
+          "maxNegativeMass": "65536",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "40289120640",
+              "withinEnergyNumerator": "3696249600000",
+              "betweenEnergyNumerator": "332662464000",
+              "denominator": "100",
+              "maxDirectDeficit": "65536",
+              "maxSplitDeficit": "655360"
+            },
+            {
+              "size": 90,
+              "energy": "369624960",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "2993962176000",
+              "denominator": "8100",
+              "maxDirectDeficit": "65536",
+              "maxSplitDeficit": "65536"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1024",
+          "oneSidedUpperUnmatched": "1024",
+          "aggregateUpper": 100.9321272513303,
+          "scalarUpper": 100.9321272513303,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "609013785600",
+          "scalarMaxEnergy": "602923647744",
+          "maxNegativeMass": "262144",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "603477296640",
+              "withinEnergyNumerator": "55364889600000",
+              "betweenEnergyNumerator": "4982840064000",
+              "denominator": "100",
+              "maxDirectDeficit": "262144",
+              "maxSplitDeficit": "2621440"
+            },
+            {
+              "size": 90,
+              "energy": "5536488960",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "44845560576000",
+              "denominator": "8100",
+              "maxDirectDeficit": "262144",
+              "maxSplitDeficit": "262144"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1024",
+          "oneSidedUpperUnmatched": "1024",
+          "aggregateUpper": 105.93183838893201,
+          "scalarUpper": 105.93183838893201,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 1024,
+          "aggregateEnergy": "7086699417600",
+          "scalarMaxEnergy": "7015832423424",
+          "maxNegativeMass": "1048576",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "7022274877440",
+              "withinEnergyNumerator": "644245401600000",
+              "betweenEnergyNumerator": "57982086144000",
+              "denominator": "100",
+              "maxDirectDeficit": "1048576",
+              "maxSplitDeficit": "10485760"
+            },
+            {
+              "size": 90,
+              "energy": "64424540160",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "521838775296000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1048576",
+              "maxSplitDeficit": "1048576"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1024",
+          "oneSidedUpperUnmatched": "1024",
+          "aggregateUpper": 114.28746811829525,
+          "scalarUpper": 114.28746811829525,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    },
+    {
+      "kind": "clustered",
+      "m": 1,
+      "N": 1000,
+      "U": 0,
+      "checks": 331,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "90000",
+          "scalarMaxEnergy": "9000",
+          "maxNegativeMass": "900",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "90000",
+              "withinEnergyNumerator": "9000000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "900",
+              "maxSplitDeficit": "900"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "900",
+          "aggregateUpper": 9,
+          "scalarUpper": 3,
+          "oneSidedUpper": 0.9,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "1420200",
+          "scalarMaxEnergy": "142180",
+          "maxNegativeMass": "3594",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1420200",
+              "withinEnergyNumerator": "142020000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "3594",
+              "maxSplitDeficit": "3594"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "10",
+          "oneSidedUpperUnmatched": "898",
+          "aggregateUpper": 8.951307655867941,
+          "scalarUpper": 2.9854495055183903,
+          "oneSidedUpper": 0.898,
+          "pairOnlyUpper": 0.01
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "21693600",
+          "scalarMaxEnergy": "2180240",
+          "maxNegativeMass": "14286",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "21693600",
+              "withinEnergyNumerator": "2169360000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "14286",
+              "maxSplitDeficit": "14286"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "10",
+          "oneSidedUpperUnmatched": "892",
+          "aggregateUpper": 8.798327166996009,
+          "scalarUpper": 2.940120905252027,
+          "oneSidedUpper": 0.892,
+          "pairOnlyUpper": 0.01
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "282153600",
+          "scalarMaxEnergy": "28914240",
+          "maxNegativeMass": "55758",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "282153600",
+              "withinEnergyNumerator": "28215360000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "55758",
+              "maxSplitDeficit": "55758"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "10",
+          "oneSidedUpperUnmatched": "871",
+          "aggregateUpper": 8.118031102698177,
+          "scalarUpper": 2.739318616805099,
+          "oneSidedUpper": 0.871,
+          "pairOnlyUpper": 0.01
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "1627263200",
+          "scalarMaxEnergy": "194810680",
+          "maxNegativeMass": "200910",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "1627263200",
+              "withinEnergyNumerator": "162726320000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "200910",
+              "maxSplitDeficit": "200910"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "10",
+          "oneSidedUpperUnmatched": "784",
+          "aggregateUpper": 5.295805836163718,
+          "scalarUpper": 1.9314713865131279,
+          "oneSidedUpper": 0.784,
+          "pairOnlyUpper": 0.01
+        }
+      ]
+    },
+    {
+      "kind": "interleaved",
+      "m": 1,
+      "N": 1000,
+      "U": 0,
+      "checks": 331,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "90000",
+          "scalarMaxEnergy": "9000",
+          "maxNegativeMass": "900",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "90000",
+              "withinEnergyNumerator": "9000000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "900",
+              "maxSplitDeficit": "900"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "900",
+          "aggregateUpper": 9,
+          "scalarUpper": 3,
+          "oneSidedUpper": 0.9,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "240200",
+          "scalarMaxEnergy": "24100",
+          "maxNegativeMass": "2406",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "240200",
+              "withinEnergyNumerator": "24020000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "2406",
+              "maxSplitDeficit": "2406"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "601",
+          "aggregateUpper": 3.6812747452479013,
+          "scalarUpper": 1.2291333328813436,
+          "oneSidedUpper": 0.601,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "241600",
+          "scalarMaxEnergy": "24560",
+          "maxNegativeMass": "2436",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "241600",
+              "withinEnergyNumerator": "24160000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "2436",
+              "maxSplitDeficit": "2436"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "10",
+          "oneSidedUpperUnmatched": "152",
+          "aggregateUpper": 0.9285018174457172,
+          "scalarUpper": 0.31205217913034994,
+          "oneSidedUpper": 0.152,
+          "pairOnlyUpper": 0.01
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "245600",
+          "scalarMaxEnergy": "26080",
+          "maxNegativeMass": "2532",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "245600",
+              "withinEnergyNumerator": "24560000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "2532",
+              "maxSplitDeficit": "2532"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "10",
+          "oneSidedUpperUnmatched": "39",
+          "aggregateUpper": 0.23950914159223652,
+          "scalarUpper": 0.08226980194761623,
+          "oneSidedUpper": 0.039,
+          "pairOnlyUpper": 0.01
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "263200",
+          "scalarMaxEnergy": "32480",
+          "maxNegativeMass": "2940",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "263200",
+              "withinEnergyNumerator": "26320000",
+              "betweenEnergyNumerator": "0",
+              "denominator": "100",
+              "maxDirectDeficit": "2940",
+              "maxSplitDeficit": "2940"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "10",
+          "oneSidedUpperUnmatched": "11",
+          "aggregateUpper": 0.06735131736775365,
+          "scalarUpper": 0.02493962436126996,
+          "oneSidedUpper": 0.011,
+          "pairOnlyUpper": 0.01
+        }
+      ]
+    },
+    {
+      "kind": "periodic-order2",
+      "m": 2,
+      "N": 1000,
+      "U": 0,
+      "checks": 3126,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "9900000",
+          "scalarMaxEnergy": "99000",
+          "maxNegativeMass": "990",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "990000",
+              "withinEnergyNumerator": "90000000",
+              "betweenEnergyNumerator": "9000000",
+              "denominator": "100",
+              "maxDirectDeficit": "990",
+              "maxSplitDeficit": "1800"
+            },
+            {
+              "size": 90,
+              "energy": "8910000",
+              "withinEnergyNumerator": "72090000000",
+              "betweenEnergyNumerator": "81000000",
+              "denominator": "8100",
+              "maxDirectDeficit": "990",
+              "maxSplitDeficit": "1089"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "990",
+          "aggregateUpper": 99,
+          "scalarUpper": 9.9498743710662,
+          "oneSidedUpper": 0.99,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "38402000",
+          "scalarMaxEnergy": "385180",
+          "maxNegativeMass": "3846",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "3841600",
+              "withinEnergyNumerator": "352400000",
+              "betweenEnergyNumerator": "31760000",
+              "denominator": "100",
+              "maxDirectDeficit": "3846",
+              "maxSplitDeficit": "6161"
+            },
+            {
+              "size": 90,
+              "energy": "34560400",
+              "withinEnergyNumerator": "279653400000",
+              "betweenEnergyNumerator": "285840000",
+              "denominator": "8100",
+              "maxDirectDeficit": "3846",
+              "maxSplitDeficit": "4188"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "961",
+          "aggregateUpper": 48.81856328539381,
+          "scalarUpper": 4.913855029404103,
+          "oneSidedUpper": 0.961,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "134536000",
+          "scalarMaxEnergy": "1366640",
+          "maxNegativeMass": "13560",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "13492600",
+              "withinEnergyNumerator": "1250600000",
+              "betweenEnergyNumerator": "98660000",
+              "denominator": "100",
+              "maxDirectDeficit": "13560",
+              "maxSplitDeficit": "18470"
+            },
+            {
+              "size": 90,
+              "energy": "121043400",
+              "withinEnergyNumerator": "979563600000",
+              "betweenEnergyNumerator": "887940000",
+              "denominator": "8100",
+              "maxDirectDeficit": "13560",
+              "maxSplitDeficit": "14317"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "847",
+          "aggregateUpper": 22.979992962629474,
+          "scalarUpper": 2.327770191084163,
+          "oneSidedUpper": 0.847,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "239136000",
+          "scalarMaxEnergy": "2619840",
+          "maxNegativeMass": "25056",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "24419800",
+              "withinEnergyNumerator": "2222600000",
+              "betweenEnergyNumerator": "219380000",
+              "denominator": "100",
+              "maxDirectDeficit": "25056",
+              "maxSplitDeficit": "35218"
+            },
+            {
+              "size": 90,
+              "energy": "214716200",
+              "withinEnergyNumerator": "1737226800000",
+              "betweenEnergyNumerator": "1974420000",
+              "denominator": "8100",
+              "maxDirectDeficit": "25056",
+              "maxSplitDeficit": "26442"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "391",
+          "aggregateUpper": 7.838387614211547,
+          "scalarUpper": 0.8245633787799456,
+          "oneSidedUpper": 0.391,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "269632000",
+          "scalarMaxEnergy": "3534080",
+          "maxNegativeMass": "31152",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "28791000",
+              "withinEnergyNumerator": "2602800000",
+              "betweenEnergyNumerator": "276300000",
+              "denominator": "100",
+              "maxDirectDeficit": "31152",
+              "maxSplitDeficit": "40024"
+            },
+            {
+              "size": 90,
+              "energy": "240841000",
+              "withinEnergyNumerator": "1948325400000",
+              "betweenEnergyNumerator": "2486700000",
+              "denominator": "8100",
+              "maxDirectDeficit": "31152",
+              "maxSplitDeficit": "32898"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "100",
+          "oneSidedUpperUnmatched": "121",
+          "aggregateUpper": 2.2609200824311824,
+          "scalarUpper": 0.2601477569935017,
+          "oneSidedUpper": 0.121,
+          "pairOnlyUpper": 0.1
+        }
+      ]
+    },
+    {
+      "kind": "periodic-order2",
+      "m": 3,
+      "N": 1000,
+      "U": 1000,
+      "checks": 31041,
+      "rows": [
+        {
+          "H": 1,
+          "aggregateEnergy": "999000000",
+          "scalarMaxEnergy": "9981000",
+          "maxNegativeMass": "1000",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "10000",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "1000000",
+              "denominator": "100",
+              "maxDirectDeficit": "1000",
+              "maxSplitDeficit": "1000"
+            },
+            {
+              "size": 90,
+              "energy": "99890000",
+              "withinEnergyNumerator": "801000000000",
+              "betweenEnergyNumerator": "8109000000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1000",
+              "maxSplitDeficit": "2012"
+            },
+            {
+              "size": 90,
+              "energy": "359370000",
+              "withinEnergyNumerator": "2883600000000",
+              "betweenEnergyNumerator": "27297000000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1000",
+              "maxSplitDeficit": "4640"
+            },
+            {
+              "size": 90,
+              "energy": "99890000",
+              "withinEnergyNumerator": "801000000000",
+              "betweenEnergyNumerator": "8109000000",
+              "denominator": "8100",
+              "maxDirectDeficit": "1000",
+              "maxSplitDeficit": "2012"
+            },
+            {
+              "size": 720,
+              "energy": "439840000",
+              "withinEnergyNumerator": "227779200000000",
+              "betweenEnergyNumerator": "233856000000",
+              "denominator": "518400",
+              "maxDirectDeficit": "1000",
+              "maxSplitDeficit": "1172"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "1000",
+          "aggregateUpper": 999,
+          "scalarUpper": 99.90495483208028,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 4,
+          "aggregateEnergy": "3984020000",
+          "scalarMaxEnergy": "39707980",
+          "maxNegativeMass": "4000",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "159800",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "15980000",
+              "denominator": "100",
+              "maxDirectDeficit": "4000",
+              "maxSplitDeficit": "4000"
+            },
+            {
+              "size": 90,
+              "energy": "398256200",
+              "withinEnergyNumerator": "3197160000000",
+              "betweenEnergyNumerator": "28715220000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4000",
+              "maxSplitDeficit": "7006"
+            },
+            {
+              "size": 90,
+              "energy": "1429924200",
+              "withinEnergyNumerator": "11433600000000",
+              "betweenEnergyNumerator": "148786020000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4000",
+              "maxSplitDeficit": "16483"
+            },
+            {
+              "size": 90,
+              "energy": "398252200",
+              "withinEnergyNumerator": "3196800000000",
+              "betweenEnergyNumerator": "29042820000",
+              "denominator": "8100",
+              "maxDirectDeficit": "4000",
+              "maxSplitDeficit": "7011"
+            },
+            {
+              "size": 720,
+              "energy": "1757427600",
+              "withinEnergyNumerator": "909864000000000",
+              "betweenEnergyNumerator": "1186467840000",
+              "denominator": "518400",
+              "maxDirectDeficit": "4000",
+              "maxSplitDeficit": "4012"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "1000",
+          "aggregateUpper": 499.49825374694757,
+          "scalarUpper": 49.89182293973632,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 16,
+          "aggregateEnergy": "15745360000",
+          "scalarMaxEnergy": "155374640",
+          "maxNegativeMass": "16000",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "2546400",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "254640000",
+              "denominator": "100",
+              "maxDirectDeficit": "16000",
+              "maxSplitDeficit": "16000"
+            },
+            {
+              "size": 90,
+              "energy": "1572379600",
+              "withinEnergyNumerator": "12645540000000",
+              "betweenEnergyNumerator": "90734760000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16000",
+              "maxSplitDeficit": "21211"
+            },
+            {
+              "size": 90,
+              "energy": "5599299600",
+              "withinEnergyNumerator": "43536240000000",
+              "betweenEnergyNumerator": "1818086760000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16000",
+              "maxSplitDeficit": "64030"
+            },
+            {
+              "size": 90,
+              "energy": "1572313600",
+              "withinEnergyNumerator": "12639600000000",
+              "betweenEnergyNumerator": "96140160000",
+              "denominator": "8100",
+              "maxDirectDeficit": "16000",
+              "maxSplitDeficit": "21315"
+            },
+            {
+              "size": 720,
+              "energy": "6998820800",
+              "withinEnergyNumerator": "3613178880000000",
+              "betweenEnergyNumerator": "15009822720000",
+              "denominator": "518400",
+              "maxDirectDeficit": "16000",
+              "maxSplitDeficit": "16000"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "1000",
+          "aggregateUpper": 249.7307836357234,
+          "scalarUpper": 24.820075952996195,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 64,
+          "aggregateEnergy": "59991360000",
+          "scalarMaxEnergy": "566120640",
+          "maxNegativeMass": "64000",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "40086400",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "4008640000",
+              "denominator": "100",
+              "maxDirectDeficit": "64000",
+              "maxSplitDeficit": "64000"
+            },
+            {
+              "size": 90,
+              "energy": "5964111600",
+              "withinEnergyNumerator": "48080340000000",
+              "betweenEnergyNumerator": "228963960000",
+              "denominator": "8100",
+              "maxDirectDeficit": "64000",
+              "maxSplitDeficit": "75703"
+            },
+            {
+              "size": 90,
+              "energy": "20510007600",
+              "withinEnergyNumerator": "139379040000000",
+              "betweenEnergyNumerator": "26752021560000",
+              "denominator": "8100",
+              "maxDirectDeficit": "64000",
+              "maxSplitDeficit": "256030"
+            },
+            {
+              "size": 90,
+              "energy": "5963669600",
+              "withinEnergyNumerator": "48040560000000",
+              "betweenEnergyNumerator": "265163760000",
+              "denominator": "8100",
+              "maxDirectDeficit": "64000",
+              "maxSplitDeficit": "76289"
+            },
+            {
+              "size": 720,
+              "energy": "27513484800",
+              "withinEnergyNumerator": "14036483520000000",
+              "betweenEnergyNumerator": "226507000320000",
+              "denominator": "518400",
+              "maxDirectDeficit": "64000",
+              "maxSplitDeficit": "64000"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "1000",
+          "aggregateUpper": 124.71358286120291,
+          "scalarUpper": 12.121075398995131,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        },
+        {
+          "H": 256,
+          "aggregateEnergy": "566456320000",
+          "scalarMaxEnergy": "5133447680",
+          "maxNegativeMass": "256000",
+          "orbits": [
+            {
+              "size": 10,
+              "energy": "599436800",
+              "withinEnergyNumerator": "0",
+              "betweenEnergyNumerator": "59943680000",
+              "denominator": "100",
+              "maxDirectDeficit": "256000",
+              "maxSplitDeficit": "256000"
+            },
+            {
+              "size": 90,
+              "energy": "56064473200",
+              "withinEnergyNumerator": "453350520000000",
+              "betweenEnergyNumerator": "771712920000",
+              "denominator": "8100",
+              "maxDirectDeficit": "256000",
+              "maxSplitDeficit": "285458"
+            },
+            {
+              "size": 90,
+              "energy": "187723307200",
+              "withinEnergyNumerator": "1126343160000000",
+              "betweenEnergyNumerator": "394215628320000",
+              "denominator": "8100",
+              "maxDirectDeficit": "256000",
+              "maxSplitDeficit": "1024030"
+            },
+            {
+              "size": 90,
+              "energy": "56062783200",
+              "withinEnergyNumerator": "453198420000000",
+              "betweenEnergyNumerator": "910123920000",
+              "denominator": "8100",
+              "maxDirectDeficit": "256000",
+              "maxSplitDeficit": "287037"
+            },
+            {
+              "size": 720,
+              "energy": "266006319600",
+              "withinEnergyNumerator": "134516255040000000",
+              "betweenEnergyNumerator": "3381421040640000",
+              "denominator": "518400",
+              "maxDirectDeficit": "256000",
+              "maxSplitDeficit": "256000"
+            }
+          ],
+          "pairOnlyUpperUnmatched": "1000",
+          "oneSidedUpperUnmatched": "1000",
+          "aggregateUpper": 104.09931098925439,
+          "scalarUpper": 9.914857291821578,
+          "oneSidedUpper": 1,
+          "pairOnlyUpper": 1
+        }
+      ]
+    }
+  ],
+  "normalityProved": false,
+  "kernelChecked": false,
+  "sourceOwnerBlob": "fb680848ea29464304cfdc7d54a6b020a50eaaba",
+  "priorOrbitOwnerBlob": "275b60e6ddfc72cec9f0203efa40346ada1476c0",
+  "priorLagReceiptBlob": "85da0cd585fb71bd85325470bdb6c9f5190c55b5",
+  "execution": "Exact fetched source and additive orbit callback executed in JS runtime. All integer certificate comparisons exact; floating point square roots presentation only."
+}

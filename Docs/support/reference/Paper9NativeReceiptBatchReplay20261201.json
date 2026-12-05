@@ -1,0 +1,24 @@
+{
+  "schema": "paper9-native-batch-replay-acceptance-v1",
+  "source_blobs": {
+    "bridge": "a13f0ae4c7c118b1bee80f1ae1a284f92fcfb2f8",
+    "test": "fd85ebb59e79ec1f735a0a7af3e8d9b17908a28b",
+    "existing_replay": "3022b5b97da8357cb2b8ad5c3aa7d7165dc70999",
+    "native_adapter": "9f0d444f2b0a271df64de20ec324e357b888f9e2"
+  },
+  "native_receipts": 7,
+  "direct_prefix_checks": 35,
+  "generated_floor_bodies": 9,
+  "negative_controls": 24,
+  "depths": [
+    0,
+    1,
+    16,
+    100,
+    1024,
+    4096,
+    10000
+  ],
+  "kernel_checked": false,
+  "full_candidate_campaign_executed": false
+}

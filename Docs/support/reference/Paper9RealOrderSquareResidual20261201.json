@@ -1,0 +1,148 @@
+{
+  "schema": "paper9-real-order-square-residual-v1",
+  "checks": 85891,
+  "rows": [
+    {
+      "L": 32,
+      "stats": [
+        {
+          "n": 2,
+          "sharedPrefixDepths": 28,
+          "forcedTwoDigitWords": 26,
+          "unresolvedTwoDigitWords": 5,
+          "deepAdmitted": false
+        },
+        {
+          "n": 4,
+          "sharedPrefixDepths": 33,
+          "forcedTwoDigitWords": 31,
+          "unresolvedTwoDigitWords": 0,
+          "deepAdmitted": true
+        }
+      ]
+    },
+    {
+      "L": 64,
+      "stats": [
+        {
+          "n": 3,
+          "sharedPrefixDepths": 42,
+          "forcedTwoDigitWords": 40,
+          "unresolvedTwoDigitWords": 23,
+          "deepAdmitted": false
+        },
+        {
+          "n": 6,
+          "sharedPrefixDepths": 65,
+          "forcedTwoDigitWords": 63,
+          "unresolvedTwoDigitWords": 0,
+          "deepAdmitted": true
+        }
+      ]
+    },
+    {
+      "L": 128,
+      "stats": [
+        {
+          "n": 5,
+          "sharedPrefixDepths": 70,
+          "forcedTwoDigitWords": 68,
+          "unresolvedTwoDigitWords": 59,
+          "deepAdmitted": false
+        },
+        {
+          "n": 11,
+          "sharedPrefixDepths": 129,
+          "forcedTwoDigitWords": 127,
+          "unresolvedTwoDigitWords": 0,
+          "deepAdmitted": true
+        }
+      ]
+    },
+    {
+      "L": 256,
+      "stats": [
+        {
+          "n": 10,
+          "sharedPrefixDepths": 142,
+          "forcedTwoDigitWords": 140,
+          "unresolvedTwoDigitWords": 115,
+          "deepAdmitted": false
+        },
+        {
+          "n": 20,
+          "sharedPrefixDepths": 257,
+          "forcedTwoDigitWords": 255,
+          "unresolvedTwoDigitWords": 0,
+          "deepAdmitted": true
+        }
+      ]
+    },
+    {
+      "L": 512,
+      "stats": [
+        {
+          "n": 19,
+          "sharedPrefixDepths": 269,
+          "forcedTwoDigitWords": 267,
+          "unresolvedTwoDigitWords": 244,
+          "deepAdmitted": false
+        },
+        {
+          "n": 38,
+          "sharedPrefixDepths": 513,
+          "forcedTwoDigitWords": 511,
+          "unresolvedTwoDigitWords": 0,
+          "deepAdmitted": true
+        }
+      ]
+    },
+    {
+      "L": 1024,
+      "stats": [
+        {
+          "n": 37,
+          "sharedPrefixDepths": 524,
+          "forcedTwoDigitWords": 522,
+          "unresolvedTwoDigitWords": 501,
+          "deepAdmitted": false
+        },
+        {
+          "n": 75,
+          "sharedPrefixDepths": 1025,
+          "forcedTwoDigitWords": 1023,
+          "unresolvedTwoDigitWords": 0,
+          "deepAdmitted": true
+        }
+      ]
+    },
+    {
+      "L": 2048,
+      "stats": [
+        {
+          "n": 74,
+          "sharedPrefixDepths": 1050,
+          "forcedTwoDigitWords": 1048,
+          "unresolvedTwoDigitWords": 999,
+          "deepAdmitted": false
+        },
+        {
+          "n": 148,
+          "sharedPrefixDepths": 2049,
+          "forcedTwoDigitWords": 2047,
+          "unresolvedTwoDigitWords": 0,
+          "deepAdmitted": true
+        }
+      ]
+    }
+  ],
+  "source": {
+    "cross": 8,
+    "carries": 8160,
+    "windows": 24456
+  },
+  "normalityProved": false,
+  "kernelChecked": false,
+  "sourceOwnerBlob": "89d04ba6a0b7f8e50503b448f0cc7acd808807e8",
+  "execution": "Exact original source BigInt diagnostic, no native kernel or physical benchmark."
+}
