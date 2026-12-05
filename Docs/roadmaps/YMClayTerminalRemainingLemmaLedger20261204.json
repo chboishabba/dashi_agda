@@ -92,7 +92,8 @@
       "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open.",
       "generatedHistory20261204": "Exact nested regular stationary classical cubic/quartic and one-loop Schur/Haar transport; implement actual repeated generated kernels, prove uniform nonlinear and outer estimates.",
       "fourierPhysicalOrientationAdvance20261205": "Concurrent WholeCut §36 actual fixed-order local generated Hessian/jet comparison through J<=eta log beta; no physical all-depth coercivity.",
-      "compactConditionalRadialAdvance20261205": "Actual full compact conditional Haar score identity gives localized finite-dimensional Wasserstein law comparison (40.3–40.4) and fixed-J near-flat local minimum/positive Hessian on actual chart (41.2), not uniform physical-depth generated inverse."
+      "compactConditionalRadialAdvance20261205": "Actual full compact conditional Haar score identity gives localized finite-dimensional Wasserstein law comparison (40.3–40.4) and fixed-J near-flat local minimum/positive Hessian on actual chart (41.2), not uniform physical-depth generated inverse.",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "R03",
@@ -131,7 +132,8 @@
       "owner": "BalabanCMP122Equation1100SharedSlackExact; CMP119/CMP122 R operation; native mesoscopic shell",
       "route": "shared",
       "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open.",
-      "compactConditionalRadialAdvance20261205": "Actual all-group conditional radial law weighted TV O_J(beta^-1), exceptional witnesses and joint defect product <=(C_J/beta)^|S| on one actual color (41.1–41.3); concurrent §42 outer mask release fixed-order on smooth Q. Intermediate white/log, rough Q, and full cross-color generated activities open."
+      "compactConditionalRadialAdvance20261205": "Actual all-group conditional radial law weighted TV O_J(beta^-1), exceptional witnesses and joint defect product <=(C_J/beta)^|S| on one actual color (41.1–41.3); concurrent §42 outer mask release fixed-order on smooth Q. Intermediate white/log, rough Q, and full cross-color generated activities open.",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "R07",
@@ -147,7 +149,8 @@
       "physicalOpenBridgeAdvance20261205": "Fixed J,n connected conditional bridge row with exponential support-tree length; not the common all-order renormalized physical markedAnalyticShell. Actual physical operator mixing/contact and retained norms open.",
       "orderedContinuumAdvance20261205": "New fixed-J joint Schwinger difference bound on S_0, not uniform physical retained all-order norm.",
       "fourierPhysicalOrientationAdvance20261205": "Exact twirled retained joint test functional and nested spatial Fourier covariance budget; no common all-order renormalized physical activity norm.",
-      "compactConditionalRadialAdvance20261205": "All Lipschitz and normalized finite threshold probes in full compact relative law; localized inverse covariance and retained-weight comparison; radial energy conditional moment errors O_J(beta^-1 n! theta^-n). Not a common physical renormalized joint/contact norm."
+      "compactConditionalRadialAdvance20261205": "All Lipschitz and normalized finite threshold probes in full compact relative law; localized inverse covariance and retained-weight comparison; radial energy conditional moment errors O_J(beta^-1 n! theta^-n). Not a common physical renormalized joint/contact norm.",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "R08",
@@ -237,7 +240,8 @@
       "route": "shared",
       "orderedContinuumAdvance20261205": "Actual finite local signed-permutation tensor prescription and mixing intertwiner projection; actual physical normalization, operator mixing, subtractions/contact coefficients and noncollapse unproved. Stationary-cylinder means need not be H4 invariant.",
       "fourierPhysicalOrientationAdvance20261205": "Exact signed local common-mesh mark transport incl tensor indices and subtractions for stated polynomial cap; not physical normalization or operator mixing.",
-      "compactConditionalRadialAdvance20261205": "Local conditional d_g/2 fluctuation subtraction for literal patch energies; patch overlap and random exterior minima prohibit identifying it with physical normalization, global vacuum or trace anomaly."
+      "compactConditionalRadialAdvance20261205": "Local conditional d_g/2 fluctuation subtraction for literal patch energies; patch overlap and random exterior minima prohibit identifying it with physical normalization, global vacuum or trace anomaly.",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "E02",
@@ -251,7 +255,8 @@
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
       "orderedContinuumAdvance20261205": "Full original joint moment minus actual retained conditional-mean product estimated on S_0 at every fixed J by a C_(J,n) seminorm of order dn+1; includes intermediate and inner collision distances. Retained physical bounds and global tails remain.",
       "fourierPhysicalOrientationAdvance20261205": "Actual fixed-depth spatial twirled retained Fourier covariance PSD dominated by original, nested PSD detail budget; original joint growth still open, ordinary variance may diverge.",
-      "compactConditionalRadialAdvance20261205": "Actual local conditional joint radial law defects jointly sparse on one color; retained joint physical bounds and tails open."
+      "compactConditionalRadialAdvance20261205": "Actual local conditional joint radial law defects jointly sparse on one color; retained joint physical bounds and tails open.",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "E03",
@@ -267,7 +272,8 @@
       "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
       "orderedContinuumAdvance20261205": "Fixed-J support-count halo bookkeeping yields eliminated error A_J^n(n!)^(d+1) with linear test order, subject to analytic donor validation. At growing J only fixed-order vanishing claimed. Uniform retained OS growth and physical marks open.",
       "fourierPhysicalOrientationAdvance20261205": "Total-degree common-mesh test reproduction gives O(a) transport error with derivative order dn+1 and original factorial moment exponent; not full retained growth.",
-      "compactConditionalRadialAdvance20261205": "Conditional radial moment errors have factorial bound and local full compact probability comparison; not OS II growth of actual surviving physical field."
+      "compactConditionalRadialAdvance20261205": "Conditional radial moment errors have factorial bound and local full compact probability comparison; not OS II growth of actual surviving physical field.",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "E04",
@@ -370,7 +376,8 @@
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
       "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
-      "compactConditionalRadialAdvance20261205": "Actual local conditional energy normalization and full compact law comparison, not physical renormalized curvature/stress operator mixing, Ward/AF/OPE or noncollapse."
+      "compactConditionalRadialAdvance20261205": "Actual local conditional energy normalization and full compact law comparison, not physical renormalized curvature/stress operator mixing, Ward/AF/OPE or noncollapse.",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "C02",
@@ -380,7 +387,8 @@
       "owner": "R437 C3; common adjoint marginal; compact simple normalization",
       "route": "shared",
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
-      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "C03",
@@ -408,7 +416,8 @@
       "kind": "M",
       "statement": "Renormalized stress insertion from actual metric derivative, improvement/contact/identity mixing and local translation Ward identity; same completed continuum family.",
       "owner": "Round105/109; R427 C4; ten original metric marks",
-      "route": "shared"
+      "route": "shared",
+      "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid."
     },
     {
       "id": "C06",
@@ -1061,5 +1070,29 @@
       "sha256": "6781e3131160397ce84061bf36cdb0c48dc416925a1b39c213fdd3cec7f36b83"
     },
     "grid54": "Checkpoint source bytes now committed; original M2 and M48 not newly executed in this tranche."
+  },
+  "latestGrowingPrefixContactQuotient": {
+    "entry": "9ea0a82e6da1952f491a73aa4520a81a2ae57535",
+    "source": "Docs/physics/YMClayLocalRadialContactGeneratedWeld20261205.md",
+    "sourceCommit": "abe9b2ad10714f55ad2a84f70d8877666c9e1d84",
+    "paperCommit": "b6da40b435fd118d0f4f86764ed6ce09813ffd9e",
+    "regressionCommit": "6c3b5354f4a0245f34ed74b697b710d5da846703",
+    "regressionBlob": "92e69c7d30cba9321445597b3be119692b703b5d",
+    "receiptCommit": "b0eab0946e85ac9127077b26decfc251635c25b6",
+    "receiptBlob": "a2b15af2ecc7823862c647f4ce901fde8d36faaa",
+    "verification": "687 exact local synthetic rational controls PASS; no analytic replay/kernel",
+    "scope": "all finite J leading relative overlap Gram floor d_g C^-2J/2; X_J norm and column l1 <=C^J; original compact radial/pair good-reference prefix J<=eta log beta at fixed orders; exact separated contact invariance and flat-test engineering-scale difference C_n^J poly(beta) a^-D (2^J a)^(4+k)",
+    "remaining": "actual all-scale mixed physical tangent and normalization, nonlinear generated invariant, physical joint growth/orientation, same-H decay, partial diagonal Ward/OPE/noncollapse, native admission"
+  },
+  "latestExternalSameFamilyReaudit": {
+    "source": "yang-mills-group/OpenAI-YM-20261028",
+    "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "publicWilsonBlob": "ccf44de9da2ff0010c02be77deff03e447a720bc",
+    "review": "yang-mills-group/YM",
+    "reviewCommit": "55ba9fc36293b3f4d52c6b1f813169a0be76ee98",
+    "acceptanceSpecBlob": "c8ba61da441bd8052877d789d2f67de78a4cccd6",
+    "combinedAcceptanceBlob": "2b22d1c94ca5b21fdfaae89e97e6c05ad7096af9",
+    "scope": "existing master intake; literal normalized trace finite law formula, one selected witness and phase average not selected phase equality; separate scalar OS and same-system Ward/trace review; no local kernel, no mass gap",
+    "remaining": "choose donor family or native route; exact same representation/coordinate/scale and marked test transport, phase selection and same H. Need actual physical decay on the chosen family; no assumption uniqueness of continuum limit."
   }
 }
