@@ -22,12 +22,12 @@ theorem rp_deriv (m : ℕ) (t : ℝ) :
     intro y hy
     rcases lt_or_gt_of_ne hy with hneg | hpos
     · have he : rp (m+2) =ᶠ[𝓝 y] (fun _ : ℝ => (0 : ℝ)) := by
-        filter_upwards [gt_mem_nhds hneg] with z hz
+        filter_upwards [Iio_mem_nhds hneg] with z hz
         simp [rp, max_eq_right hz.le]
       have h := (hasDerivAt_const y (0 : ℝ)).congr_of_eventuallyEq he
       simpa [rp, max_eq_right hneg.le] using h
     · have he : rp (m+2) =ᶠ[𝓝 y] (fun z : ℝ => z^(m+2)) := by
-        filter_upwards [lt_mem_nhds hpos] with z hz
+        filter_upwards [Ioi_mem_nhds hpos] with z hz
         simp [rp, max_eq_left hz.le]
       have h := ((hasDerivAt_id y).pow (m+2)).congr_of_eventuallyEq he
       simpa [rp, max_eq_left hpos.le] using h
@@ -178,5 +178,53 @@ theorem twisted_boundary_norm {q : ℕ} [NeZero q]
       (χ.norm_le_one _) ArithmeticFunction.vonMangoldt_nonneg
     _ ≤ Real.log n := by simpa using (ArithmeticFunction.vonMangoldt_le_log (n := n))
     _ ≤ _ := Real.log_le_log hnpos (by exact_mod_cast hle)
+
+
+/-! The literal forward and conjugate-reflected Weil prime term, with the
+same coefficient, square-root weight, and angular logarithmic chart
+as zeta23 ThmE/EFLitChi. No analytic assumption is needed for this identity. -/
+noncomputable def weilPrimeTerm {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x h n : ℕ) : ℂ :=
+  ((Λ n / Real.sqrt n : ℝ) : ℂ) *
+    (χ (n : ZMod q) * cutoffTest x h (Real.log n) +
+      (starRingEnd ℂ) (χ (n : ZMod q)) * cutoffTest x h (-Real.log n))
+
+theorem weilPrimeTerm_eq {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x h n : ℕ) (hh : 0 < h) :
+    weilPrimeTerm χ x h n = (weight x h n : ℂ) * twistedCoeff χ n := by
+  by_cases hn : 2 ≤ n
+  · have hnR : (0 : ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+    have hs : (Real.sqrt n : ℂ) ≠ 0 := by
+      exact_mod_cast (Real.sqrt_pos.2 hnR).ne'
+    unfold weilPrimeTerm twistedCoeff
+    rw [cutoffTest_log_nat hh hn,
+      cutoffTest_reflected_nat x h n (by omega)]
+    push_cast
+    simp only [mul_zero, add_zero]
+    field_simp [hs] <;> ring
+  · have hn' : n = 0 ∨ n = 1 := by omega
+    rcases hn' with rfl | rfl <;> simp [weilPrimeTerm, twistedCoeff]
+
+theorem weilPrimeSum_eq_smooth {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x h : ℕ) (hh : 0 < h) :
+    (∑' n : ℕ, weilPrimeTerm χ x h n) = smooth (twistedCoeff χ) x h := by
+  classical
+  have hf : ∀ n ∉ Finset.range (x+h+1), weilPrimeTerm χ x h n = 0 := by
+    intro n hn
+    have hlt : x+h < n := by
+      have := Finset.notMem_range.mp hn
+      omega
+    rw [weilPrimeTerm_eq χ x h n hh, weight_outside hlt]
+    simp
+  rw [tsum_eq_sum hf]
+  unfold smooth
+  exact Finset.sum_congr rfl (fun n _ => weilPrimeTerm_eq χ x h n hh)
+
+theorem weilPrimeSum_sharp_error {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x h : ℕ) (hh : 0 < h) :
+    ‖(∑' n : ℕ, weilPrimeTerm χ x h n) - sharp (twistedCoeff χ) x‖ ≤
+      (h : ℝ) * Real.log (x+h : ℕ) := by
+  rw [weilPrimeSum_eq_smooth χ x h hh]
+  exact twisted_boundary_norm χ x h
 
 end Dashi.GRHSharpCutoffExact
