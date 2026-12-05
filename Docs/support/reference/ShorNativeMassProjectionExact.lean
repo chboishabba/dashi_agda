@@ -177,6 +177,76 @@ theorem originalNative_event_budget (M N : ℕ+)
   exact nativeMass_event_budget M N out m q hm hunit b hb eps delta he pay d
     precision grid pred
 
+-- Uniform mathematical budget existence for every finite coefficient
+-- list and every positive requested observer loss. This does not
+-- assert that the current fixed-cap Python public controls admit it.
+theorem dyadic_budget_exists (x : ℝ) : ∃ b : ℕ, 1 ≤ b ∧ x ≤ (2:ℝ)^b := by
+  obtain ⟨n,hn⟩ := exists_nat_gt x
+  have hp : ∀ k : ℕ, (k:ℝ)+1 ≤ (2:ℝ)^k := by
+    intro k
+    induction k with
+    | zero => norm_num
+    | succ k ih =>
+      rw [pow_succ,Nat.cast_succ]
+      have hk : (0:ℝ) ≤ k := by positivity
+      linarith
+  refine ⟨n+1,by omega,?_⟩
+  have h := hp (n+1)
+  push_cast at h
+  linarith
+
+theorem observation_budgets_exist (N : ℕ+) (S delta : ℝ)
+    (hd : 0 < delta) :
+    ∃ b d : ℕ, ∃ eps : ℝ,
+      1 ≤ b ∧ 0 < d ∧ 0 < eps ∧
+      8*S ≤ eps*(2:ℝ)^b ∧
+      4*((N:ℝ)+1)*eps ≤ delta ∧
+      4*((N:ℝ)+1)/(d:ℝ) ≤ delta := by
+  let c : ℝ := 4*((N:ℝ)+1)
+  have hc : 0 < c := by dsimp [c]; positivity
+  let eps : ℝ := delta/c
+  have he : 0 < eps := div_pos hd hc
+  obtain ⟨b,hb,hpay⟩ := dyadic_budget_exists (8*S/eps)
+  obtain ⟨d,hd1,hgrid⟩ := dyadic_budget_exists (c/delta)
+  have hD : 0 < (2:ℝ)^d := by positivity
+  refine ⟨b,2^d,eps,hb,by positivity,he,?_,?_,?_⟩
+  · exact (div_le_iff₀ he).1 hpay
+  · change c*(delta/c) ≤ delta
+    rw [mul_div_cancel₀ _ hc.ne']
+  · change c/((2^d:ℕ):ℝ) ≤ delta
+    push_cast
+    apply (div_le_iff₀ hD).2
+    have h := (div_le_iff₀ hd).1 hgrid
+    linarith
+
+-- The precision existence theorem has a concrete cut and dyadic
+-- grid for each finite native mass receipt. No successful-task
+-- predicate or lower bound on its intrinsic ideal mass is assumed.
+theorem nativeMass_event_exists (M N : ℕ+) (t : Matrix (ZMod N) Target (List ℚ))
+    (m q : ZMod N → List ℚ)
+    (h : ∀ i, rowMassRaw M N t i =
+      encode (m i)+encode (modulusList M)*encode (q i))
+    (hunit : totalMass (representedTable M N t)=1)
+    (delta : ℝ) (hd : 0 < delta) :
+    ∃ b d : ℕ, ∃ c : DASHI.ShorFiniteTicketMeasurementExact.Cuts,
+      0 < d ∧ c = unitCuts (clippedUnitBounds (massBalls M b (massLists N m))) ∧
+      ∀ pred : ℕ → Bool,
+        let ws := weights (representedTable M N t)
+        gridLaw ws.length c d none ≤ ENNReal.ofReal delta ∧
+        uniformUnit (gridPredicateEvent ws.length c d pred) ≤
+          uniformUnit (originalPredicateEvent ws pred) ∧
+        uniformUnit (originalPredicateEvent ws pred) ≤
+          uniformUnit (gridPredicateEvent ws.length c d pred)+ENNReal.ofReal delta := by
+  obtain ⟨b,d,eps,hb,hd',he,pay,hprec,hgrid⟩ :=
+    observation_budgets_exist N (massL1 (massLists N m):ℝ) delta hd
+  letI : NeZero d := ⟨Nat.ne_of_gt hd'⟩
+  refine ⟨b,d,_,hd',rfl,?_⟩
+  intro pred
+  exact nativeMass_event_budget M N t m q h hunit b hb eps delta he.le pay d hprec hgrid pred
+
+#print axioms observation_budgets_exist
+#print axioms nativeMass_event_exists
+
 #print axioms originalNative_event_budget
 #print axioms rowMass_receipt
 #print axioms massBalls_radius
