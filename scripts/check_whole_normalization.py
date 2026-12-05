@@ -4,7 +4,7 @@ Public finite tables only. Not a native kernel or original task/resource run.
 from fractions import Fraction as Q
 from math import factorial
 from itertools import product
-from check_shor_native_general_cyclotomic import build,divide,add,mul,scale
+from check_shor_native_general_cyclotomic import build,divide,add,mul,scale,rational_op
 from check_cut60_reference_acceptance import admit
 from check_shor_native_all_order_family import construct
 from check_bishop_fast_pi_binary_split import MACHIN, enclosure, split, atan_naive
@@ -35,7 +35,7 @@ def pi_split_size_bound(k):
     n=pi_terms(k)
     return n*((2*n+1)*239**2).bit_length()+n.bit_length()+1
 
-def pi_ball(k,observe=None):
+def pi_ball(k,observe=None,rational_observe=None):
     # Reuse Paper 9's exact integer binary-splitting and alternating
     # interval producer, preserving the old level interface.
     n=pi_terms(k)
@@ -43,9 +43,10 @@ def pi_ball(k,observe=None):
     assert 0<=lo<=hi<=4
     assert hi-lo<=Q(4,25**n)
     bits=max(24,k.bit_length()+8)
-    mid=(lo+hi)/2
-    c=Q(mid*2**bits//1,2**bits)
-    radius=max(c-lo,hi-c)
+    op=lambda tag,x,y:rational_op(tag,x,y,rational_observe)
+    mid=op("div",op("add",lo,hi),2)
+    c=op("div",op("mul",mid,2**bits)//1,2**bits)
+    radius=max(op("sub",c,lo),op("sub",hi,c))
     assert radius<=Q(1,k)+Q(1,2**bits)
     return c,radius
 
@@ -150,23 +151,31 @@ class Carrier:
         if self.star(a)!=a:raise Refusal('nonreal mass')
         if (k,m) not in self.cache:
             audit=PiSplitAudit(k)
-            pi,e=pi_ball(k,audit);B=[]
+            pi,e=pi_ball(k,audit,self.observe);B=[]
+            op=lambda tag,x,y:rational_op(tag,x,y,self.observe)
             self.precision_receipts[k,m]=audit.finish()
             assert 0<=pi<=4
             bound=root_radius_bound(k,m) if m>=32+2*k.bit_length() else None
             for j in range(self.M):
                 # Symmetric representative keeps |angle| <= pi.
                 j=j if 2*j<=self.M else j-self.M
-                t=2*pi*j/self.M;radius=2*e*abs(j)/self.M
-                if abs(t)/ (m+1)>Q(1,2):raise Refusal('Taylor tail guard')
-                c=sum(((-1)**(i//2)*t**i/factorial(i) for i in range(0,m,2)),Q(0))
-                r=radius+2*abs(t)**m/factorial(m)
+                t=op("div",op("mul",op("mul",2,pi),j),self.M)
+                radius=op("div",op("mul",op("mul",2,e),abs(j)),self.M)
+                if op("div",abs(t),m+1)>Q(1,2):raise Refusal('Taylor tail guard')
+                c=Q(0)
+                for i in range(0,m,2):
+                    term=op("div",op("mul",(-1)**(i//2),op("pow",t,i)),factorial(i))
+                    c=op("add",c,term)
+                r=op("add",radius,op("div",op("mul",2,op("pow",abs(t),m)),factorial(m)))
                 if bound is not None:assert r<=bound
                 B.append((c,r))
             self.cache[k,m]=B
         B=self.cache[k,m];c=e=Q(0)
+        op=lambda tag,x,y:rational_op(tag,x,y,self.observe)
         for j,x in enumerate(reversed(a)):
-            u,v=B[j%self.M];c+=x*u;e+=abs(x)*v
+            u,v=B[j%self.M]
+            c=op("add",c,op("mul",x,u))
+            e=op("add",e,op("mul",abs(x),v))
         return c,e
     def positive(self,levels):
         for k in levels:
