@@ -24,6 +24,8 @@ struct ResidentNTTGroups {
  void enableHierarchicalCarry(const std::array<const char*,2>& spv){
   for(auto& l:lanes)l->enableHierarchicalCarry(spv);
  }
+ void enableFusedCarry(const char* spv){for(auto& l:lanes)l->enableFusedCarry(spv);}
+ size_t fusedCarryProducts()const{size_t n=0;for(const auto& l:lanes)n+=l->fusedCarryProducts;return n;}
  // All shapes admitted before starting the first lane. Preserve original
  // output slots even when lane completion order differs.
  std::vector<Words> runBounded(const std::vector<Operand>& in){

@@ -120,16 +120,20 @@ int main(int argc,char** argv){try{
    gpu.enableDeviceCRT(shaderPaths);
    auto block=path("limb_carry_block_u32"),offset=path("limb_carry_offset_u32");
    gpu.enableHierarchicalCarry({block.c_str(),offset.c_str()});
+   if(const char* raw=std::getenv("PAPER9_GPU_FUSED_CARRY")){
+    need(std::string(raw)=="0"||std::string(raw)=="1");
+    if(std::string(raw)=="1"){auto emit=path("limb_carry_emit_blocks_u32");gpu.enableFusedCarry(emit.c_str());}
+   }
   }
   if(forest)produceForest(h,gpu,valuation.c_str(),cutoffCap,budget,depths,directory,session?nullptr:argv[2],session?nullptr:argv[3],admission,resume,resume?argv[4]:nullptr);
   else paper9_gpu_tree::certifyDigits(h,gpu,valuation.c_str(),digits,joins,argv[2],argv[3],cutoffCap,admission);
   };
   if(groups==1){
    ResidentNTT gpu(h,cap,shaders);execute(gpu);
-   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" fused_dispatches="<<gpu.fusedDispatches<<" device_crt_products="<<gpu.deviceCRTProducts<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes<<" groups=1\n";
+   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" fused_dispatches="<<gpu.fusedDispatches<<" fused_carry_products="<<gpu.fusedCarryProducts<<" device_crt_products="<<gpu.deviceCRTProducts<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes<<" groups=1\n";
   }else{
    ResidentNTTGroups gpu(h,cap,shaders,groups);execute(gpu);
-   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.submissions()<<" fused_dispatches="<<gpu.fusedDispatches()<<" device_crt_products="<<gpu.deviceCRTProducts()<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches()<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes()<<" groups="<<groups<<" group_waves="<<gpu.waves<<" active_groups="<<gpu.activeGroups<<"\n";
+   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.submissions()<<" fused_dispatches="<<gpu.fusedDispatches()<<" fused_carry_products="<<gpu.fusedCarryProducts()<<" device_crt_products="<<gpu.deviceCRTProducts()<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches()<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes()<<" groups="<<groups<<" group_waves="<<gpu.waves<<" active_groups="<<gpu.activeGroups<<"\n";
   }
  }else{
   std::array<std::string,9> names{valuation,path("limb_partial_u32"),path("limb_reduce_u32"),path("limb_carry_init_u32"),path("limb_carry_scan_u32"),path("limb_carry_emit_u32"),path("limb_carry_block_u32"),path("limb_carry_offset_u32"),path("limb_refusal_u32")};

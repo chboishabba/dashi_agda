@@ -15,7 +15,8 @@ struct ResidentNTT {
  VkQueue queue;
  U cap;
  GPUAdmission admission=GPUAdmission::exhaustive;
- bool deviceCRT=false,hierarchicalCarry=false,blocked=false,fusedStages=false;
+ bool deviceCRT=false,hierarchicalCarry=false,blocked=false,fusedStages=false,fusedCarry=false;
+ size_t fusedCarryProducts=0;
  size_t fusedDispatches=0;
  size_t blockedPartials=0,blockedBatches=0;
  size_t carryPrefixDispatches=0;
@@ -34,8 +35,8 @@ struct ResidentNTT {
   gpu.buffer(Pool::Upload,size_t(4)*cap,true);gpu.buffer(Pool::Download,size_t(2)*cap,true);
   for(auto& b:gpu.b)storageBytes+=b.bytes;
   auto d=h.device;
-  VkDescriptorPoolSize ps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,48};
-  VkDescriptorPoolCreateInfo dp{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};dp.maxSets=18;dp.poolSizeCount=1;dp.pPoolSizes=&ps;
+  VkDescriptorPoolSize ps{VK_DESCRIPTOR_TYPE_STORAGE_BUFFER,54};
+  VkDescriptorPoolCreateInfo dp{VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO};dp.maxSets=20;dp.poolSizeCount=1;dp.pPoolSizes=&ps;
   vkcheck(vkCreateDescriptorPool(d,&dp,nullptr,&gpu.pool),"NTT descriptor pool");
   gpu.pipeline(0,spv[0],{Pool::A},2);
   gpu.pipeline(1,spv[0],{Pool::Boperand},2);
@@ -84,6 +85,13 @@ struct ResidentNTT {
   storageBytes=0;for(auto& b:gpu.b)storageBytes+=b.bytes;
   hierarchicalCarry=true;
  }
+ // The final full-width offset is not needed by the original digit consumer.
+ void enableFusedCarry(const char* spv){
+  need(hierarchicalCarry&&!fusedCarry);
+  gpu.pipeline(18,spv,{Pool::Local,Pool::Summary,Pool::Result},1);
+  gpu.pipeline(19,spv,{Pool::Local,Pool::Prefix,Pool::Result},1);
+  fusedCarry=true;
+ }
  void recordCRT(const paper9_ntt::Shape& s,size_t base,bool injectRefusal=false){
   using namespace paper9_ntt;
   U words=static_cast<U>(s.words),cols=words+2;
@@ -94,7 +102,7 @@ struct ResidentNTT {
   if(injectRefusal){vkCmdFillBuffer(gpu.cb,gpu.b[Pool::Coeff].b,12,4,8);gpu.between();}
   gpu.dispatch(6,{s.n/2},(s.n/2+63)/64);++dispatches;
   gpu.dispatch(7,{words},(cols+63)/64);++dispatches;
-  bool local=false;
+  bool local=false,emitted=false;
   if(hierarchicalCarry){
    U blocks=(cols+255)/256,supers=(blocks+255)/256;
    auto prefix=[&](size_t idx,U count,U groups){gpu.dispatch(idx,{count},groups);++dispatches;++carryPrefixDispatches;};
@@ -104,8 +112,11 @@ struct ResidentNTT {
     if(supers>1){
      prefix(14,supers,1);
      prefix(15,blocks,(blocks+63)/64);
-     prefix(16,cols,(cols+63)/64);
-    }else prefix(17,cols,(cols+63)/64);
+    }
+    if(fusedCarry){
+     gpu.dispatch(supers>1?18:19,{cols},(cols+63)/64);++dispatches;++fusedCarryProducts;
+     emitted=true;
+    }else prefix(supers>1?16:17,cols,(cols+63)/64);
     local=false;
    }
   }else{
@@ -113,7 +124,7 @@ struct ResidentNTT {
     gpu.dispatch(local?9:8,{cols,stride},(cols+63)/64);++dispatches;++carryPrefixDispatches;local=!local;
    }
   }
-  gpu.dispatch(local?11:10,{cols},(cols+63)/64);++dispatches;
+  if(!emitted){gpu.dispatch(local?11:10,{cols},(cols+63)/64);++dispatches;}
   gpu.copy(Pool::Result,Pool::Download,0,base,words+3);
   gpu.copy(Pool::Status,Pool::Download,0,base+words+3,1);gpu.between();
  }

@@ -19,7 +19,7 @@ timeout 90s python3 check_pi_gpu_literal_shader.py --cxx "$cxx"
 timeout 90s python3 check_pi_gpu_literal_hierarchy.py
 timeout 90s python3 check_pi_gpu_ntt_crt_group.py
 timeout 90s python3 check_pi_gpu_ntt_hierarchical_carry.py
-shaders=(valuation_join_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32 limb_refusal_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32)
+shaders=(valuation_join_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32 limb_refusal_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32 limb_carry_emit_blocks_u32)
 args=()
 for shader in "${shaders[@]}"; do
  timeout 90s glslangValidator -V --target-env vulkan1.1 "$shader.comp" -o "$work/$shader.spv"
@@ -30,4 +30,4 @@ done
 timeout 90s "$cxx" -O2 -std=c++17 -Wall -Wextra -Wno-missing-field-initializers -pthread check_pi_gpu_ntt_resident.cpp -lvulkan -lgmpxx -lgmp -lcrypto -o "$work/ntt"
 timeout 90s "$work/ntt" "${args[@]:0:4}" "${1:-0}" "${2:-4096}"
 timeout 90s "$work/ntt" "${args[@]:0:4}" "${1:-0}" "${2:-4096}" "${args[@]:4:5}"
-timeout 90s "$work/ntt" "${args[@]:0:4}" "${1:-0}" "${2:-4096}" "${args[@]:4:7}"
+timeout 90s "$work/ntt" "${args[@]:0:4}" "${1:-0}" "${2:-4096}" "${args[@]:4:8}"

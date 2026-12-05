@@ -32,7 +32,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='p9-hierarchy-') as d:
         d = pathlib.Path(d)
         (d/'hierarchy_shaders.hpp').write_text(block_source(root/'limb_carry_block_u32.comp') +
-            ''.join(translate(root/(name+'.comp')) for name in ('limb_carry_offset_u32','limb_carry_init_u32','limb_carry_emit_u32')))
+            ''.join(translate(root/(name+'.comp')) for name in ('limb_carry_offset_u32','limb_carry_init_u32','limb_carry_emit_u32','limb_carry_emit_blocks_u32')))
         subprocess.run(['g++','-O2','-std=c++17','-Wall','-Wextra','-Werror','-Wno-unused-but-set-variable',
                         '-I'+str(d),str(root/'check_pi_gpu_literal_hierarchy.cpp'),'-o',str(d/'check')],check=True,timeout=90)
         subprocess.run([str(d/'check')],check=True,timeout=90)

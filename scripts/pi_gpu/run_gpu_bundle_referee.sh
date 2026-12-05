@@ -31,7 +31,7 @@ for mode in "${modes[@]}"; do
  seen_modes[$mode]=1
 done
 [[ -v 'seen_modes[reduced]' ]] || exit 2
-shaders=(valuation_join_u32 limb_partial_u32 limb_reduce_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32 limb_refusal_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32)
+shaders=(valuation_join_u32 limb_partial_u32 limb_reduce_u32 limb_carry_init_u32 limb_carry_scan_u32 limb_carry_emit_u32 limb_carry_block_u32 limb_carry_offset_u32 limb_refusal_u32 limb_ntt_reverse_u32 limb_ntt_butterfly_u32 limb_ntt_product_u32 limb_ntt_crt_group_u32 limb_carry_emit_blocks_u32)
 for shader in "${shaders[@]}"; do
  timeout 90s glslangValidator -V --target-env vulkan1.1 "$shader.comp" -o "$work/$shader.spv"
  timeout 90s spirv-val --target-env vulkan1.1 "$work/$shader.spv"
@@ -46,7 +46,7 @@ fi
 # Bind the schedule, binary/shader bytes, verifier (including trace reader),
 # selected device, driver configuration and boot. No stale timing reuse.
 fingerprint=$( (
- printf '%s\n' "$PAPER9_GPU_DEVICE" "${PAPER9_GPU_MAX_WORDS:-4096}" "${PAPER9_GPU_MAX_CUTOFF:-256}" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${PAPER9_GPU_FUSED_NTT:-0}" "${PAPER9_REPLAY_AUDIT_COARSENING:-0}" "${PAPER9_REPLAY_AUDIT_CUTS:-0}" "${PAPER9_REPLAY_ENDPOINT_MODE:-direct}" "$format" "${PAPER9_PRODUCER_ENDPOINT_MODE-auto}" "${PAPER9_REPLAY_PROFILE:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}" "$reps" "${depths[*]}" "${modes[*]}" "$engine"
+ printf '%s\n' "$PAPER9_GPU_DEVICE" "${PAPER9_GPU_MAX_WORDS:-4096}" "${PAPER9_GPU_MAX_CUTOFF:-256}" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${PAPER9_GPU_FUSED_NTT:-0}" "${PAPER9_GPU_FUSED_CARRY:-0}" "${PAPER9_REPLAY_AUDIT_COARSENING:-0}" "${PAPER9_REPLAY_AUDIT_CUTS:-0}" "${PAPER9_REPLAY_ENDPOINT_MODE:-direct}" "$format" "${PAPER9_PRODUCER_ENDPOINT_MODE-auto}" "${PAPER9_REPLAY_PROFILE:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}" "$reps" "${depths[*]}" "${modes[*]}" "$engine"
  cat /proc/sys/kernel/random/boot_id
  sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py ../paper9_native_replay.cpp ../pi_p0_factorized_endpoint.hpp ../paper9_native_receipt_format.hpp ../paper9_native_replay_residual.hpp ../paper9_native_replay_cut.hpp run_gpu_bundle_referee.sh | awk '{print $1}'
  if [[ "$engine" == native ]]; then sha256sum "$work/replay" | awk '{print $1}'; fi

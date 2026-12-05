@@ -1,0 +1,16 @@
+#version 450
+// Fused original carry offset and emission. Prefix of earlier blocks
+// acts on the RIGHT; only preceding local carry is needed for each word.
+// Original independent CRT refusal reduction remains authoritative.
+layout(local_size_x=64) in;
+layout(std430,set=0,binding=0) readonly buffer Local { uvec4 localPrefix[]; };
+layout(std430,set=0,binding=1) readonly buffer Summary { uvec4 blockPrefix[]; };
+layout(std430,set=0,binding=2) writeonly buffer Out { uint words[]; };
+layout(push_constant) uniform PC { uint n; } pc;
+void main(){
+ uint i=gl_GlobalInvocationID.x;if(i>=pc.n)return;
+ uint b=i/256u,c=b==0u?0u:blockPrefix[b-1u].y;
+ if(i%256u!=0u)c=localPrefix[i-1u][1u+c];
+ words[i]=localPrefix[i].x+c;
+ if(i==pc.n-1u)words[pc.n]=blockPrefix[b].y;
+}

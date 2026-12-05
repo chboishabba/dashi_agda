@@ -10,7 +10,7 @@ struct ResidentProducts {
  struct Buffer {VkBuffer b{};VkDeviceMemory m{};VkDeviceSize bytes{};};
  struct Pipeline {VkShaderModule shader{};VkDescriptorSetLayout layout{};
    VkPipelineLayout pl{};VkPipeline pipe{};VkDescriptorSet set{};};
- Host& h; std::array<Buffer,BufferCount> b{};std::array<Pipeline,18> stages{};
+ Host& h; std::array<Buffer,BufferCount> b{};std::array<Pipeline,20> stages{};
  VkDescriptorPool pool{};VkCommandPool commands{};VkCommandBuffer cb{};VkFence fence{};
  bool ready=false; size_t submissions=0;double submitMs=0;
  explicit ResidentProducts(Host& host):h(host){}
