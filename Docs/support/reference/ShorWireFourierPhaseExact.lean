@@ -449,6 +449,7 @@ theorem controls_phase (n : ℕ) (w : ℂ) :
   | succ n ih =>
     simp only [controls,phaseLeaves,List.map_cons,List.map_map,Function.comp_def,controlPhase]
     have h := congrArg (List.map (fun p : PhaseLeaf n => fun b (x : Word (n+1)) => p b (tail x))) ih
+    congr 1
     simpa only [List.map_map,Function.comp_def,controlPhase] using h
 
 inductive WireInstruction : ℕ → Type where
@@ -475,8 +476,12 @@ theorem compileInstructions_semantics (n : ℕ) (a w : ℂ) :
       List.map_map,Function.comp_def,instructionOp]
     have hc := congrArg (List.map (fun p : PhaseLeaf n => phaseOp p)) (controls_phase n w)
     have ht := congrArg (List.map (fun g : WireOperator n => liftTail g)) (ih (w^2))
-    have hc' := by simpa only [List.map_map,Function.comp_def] using hc
-    have ht' := by simpa only [List.map_map,Function.comp_def] using ht
+    have hc' : (controls n).map (fun c => phaseOp (controlPhase c w)) =
+        (phaseLeaves n w).map phaseOp := by
+      simpa only [List.map_map,Function.comp_def] using hc
+    have ht' : (compileInstructions n).map (fun g => liftTail (instructionOp a g (w^2))) =
+        (wireTrace n a (w^2)).map liftTail := by
+      simpa only [List.map_map,Function.comp_def] using ht
     rw [hc',ht']
 
 -- Explicit LSB addresses plus exponent relative to the original
@@ -542,8 +547,13 @@ theorem addressTrace_flat (n : ℕ) : addressTrace n = flatCore n := by
         AddressTag.CP n (controlAddress c) (2^controlAddress c)) (controls n) =
         List.map (fun c => AddressTag.CP n c (2^c)) (List.range n).reverse := by
       simpa only [List.map_map,Function.comp_def] using hc
+    have htail : (compileInstructions n).map
+        (fun g => raiseExponent (addressTag g)) = (flatCore n).map raiseExponent := by
+      simpa only [List.map_map,Function.comp_def] using ht
     rw [hcp]
-    simpa only [List.map_map,Function.comp_def,raiseExponent] using ht
+    change AddressTag.H n :: _ ++ (compileInstructions n).map
+        (fun g => raiseExponent (addressTag g)) = _
+    rw [htail]
 
 -- These are the literal addresses of the terminal swaps. The
 -- executable checks their action independently for every public word;
