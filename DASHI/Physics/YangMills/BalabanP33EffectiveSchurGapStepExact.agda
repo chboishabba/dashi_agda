@@ -326,3 +326,16 @@ slabPowerAmplification (suc n) x xn xu =
     (slabPowerAmplificationStep (slabPowerCount n) x (slabPowerDeficit n x)
       xn xu (slabPowerDeficitNN n x xn xu)
       (slabPowerAmplification n x xn xu))
+
+
+------------------------------------------------------------------------
+-- Collective temporal channel: two-term Cauchy-Schwarz slack.
+-- x = norm(f-Pf), y = sqrt(conditional output variance), s² = H.
+-- This exact scalar identity is used only with separately proved real
+-- stationary/input and conditional/output form bounds (physical slab §11).
+------------------------------------------------------------------------
+
+collectiveTemporalCauchySlack : ∀ s x y →
+  (1ℚ + s * s) * (x * x + y * y) - (x + s * y) * (x + s * y)
+  ≡ (s * x - y) * (s * x - y)
+collectiveTemporalCauchySlack = ℚRing.solve-∀

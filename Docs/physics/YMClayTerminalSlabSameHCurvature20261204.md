@@ -271,3 +271,50 @@ For a family of native local readouts R_i with coefficients c_i from (10.1) and 
 ### 10.4 Implementation and attribution
 
 Existing BalabanP33EffectiveSchurGapStepExact extended with denominator-cleared scalar recurrence proof source, no new real-analysis authority. Exact local regression scripts/check_ym_physical_local_slab_amplification.py uses the original finite Q8 temporal-only four-edge cycle convolution donor, a noncommuting conditional readout, actual ratio and PSD tests, and scalar recurrence. Local 90s cap PASS 14968 counted exact assertions; script blob e3d6a98b58b71001a6238735650399f3816336bd. Only finite comparator, not continuous-group integration or analytical/kernel validation. No CI. Credit original Wilson, Lüscher, standard Birkhoff/Hilbert metric TV comparison, conditional maximal correlation, Loewner order/inverse monotonicity and Bernoulli inequality; Itakura original conditional-overlap/pair-variance work separately attributed by existing source owner, no new external code copied. Johl Brown native hyperfabric research direction; DASHI original source geometry and agent-assisted specific composition; JMD/meta-introspector source artefacts/prompts/diagrams and mathematical contributions remain separately credited per DistributedEpistemicFabricSourceAtlasExact. No new JMD source claim. Both Clay flags false; A/B/C open.
+
+
+## 11. Collective native residual via actual temporal likelihood factorisation (2026-12-05)
+
+Entry 6955474c; checked #1536 02b07804, #1444 8b007a54, #1291 e637a9a2, #1573 6ea8bb49 metadata, current master base c67d5d0e. Reopened §2/9/10, BalabanFourDimensionalLDLTensorization and BalabanClayGate4BlockAveragingResidualSummabilityExact: their physical variance/fibre and energy identifications remain conditional, and a flat LDL estimate is not the required bound on the stationary nonlinear boundary law. The purpose is to avoid the uniform random-scan 1/number-of-links loss of §10.3, not to claim an all-volume Gibbs tensorization theorem.
+
+### 11.1 Original temporal gauge integration exposes a product likelihood, NOT a product law
+
+For gauge-invariant physical f, change variables y_e -> g_v y_e g_w^-1 in the original §2 Haar temporal integral, with the appropriate gauge convention: s(x_e (g_v y_e g_w^-1)^-1) is the original temporal plaquette deficit. Both h(y), M(y) and f(y) are invariant. Thus the physical P acts on these f by the unprojected conditional channel with density
+    p_x(dy) = u(y) prod_e k(x_e,y_e) dm(y)/Z(x),
+    u=h M,  k(v,w)=exp[-beta s(v w^-1)],
+    Z(x)=int u(y) prod_e k(x_e,y_e) dm(y).
+The original stationary pi is proportional to u(x)Z(x) dm(x) (from the actual ground-state equation). The unprojected channel is reversible and positive in L2(pi), agrees on the gauge-invariant sector with the physical P, and may be used for conditional estimates there. No claim that u, pi or p_x factorises. In particular, changing x only inside a link block B changes the likelihood by a function of y_B and a normalization scalar. For a native retained readout R_B containing the exterior x_{B^c}, the conditional Markov relation X -> Y_B -> Y given R_B is exact, even if R_B additionally specifies the target coarse observable or constraints on x_B. The conditional expectation g_B(Y_B,R_B)=E[f(Y)|Y_B,R_B] equals E[f(Y)|Y_B,X] almost everywhere, by the displayed density. This is the actual same-source sufficiency weld; do not identify the classical chart reopen operation with conditioning.
+
+### 11.2 No link-count factor in the collective comparison
+
+Choose one target retained readout R and local R_i refining R and retaining the exterior of B_i, on the same pi. Write Q=I-E_pi[.|R], Q_i=I-E_pi[.|R_i]. Let q_i=tanh(beta |B_i| Delta_G/2), d_i=q_i²/(1-q_i²); §10.1's rectangular ratio and conditional maximal correlation apply to the conditional channel given R_i. Apply that bound to g_i(Y_Bi,R_i), not to the entire f(Y). The conditional variance decomposition gives
+    ||Q_i P f||² <= q_i² E Var(g_i|R_i),
+    E Var(g_i|R_i)=E Var(g_i|X)+||Q_i P f||².
+Consequently
+    ||Q_i P f||² <= d_i E_pi ||U_i^x f||²_{p_x},             (11.1)
+where U_i^x is the orthogonal projection onto centered functions of Y_Bi under the actual p_x: U_i^x f=E_{p_x}[f|Y_Bi]-E_{p_x} f. In particular this charges only the information in the corresponding local output, not the entire output variance for each i.
+
+Two geometric inputs suffice, on the complete L2 spaces (or on a dense family with bounded-form extension):
+    ||Q v||² <= A sum_i ||Q_i v||²       (stationary input residual approximate tensorization),
+    sum_i ||U_i^x f||² <= B ||f-E_{p_x} f||²   (output local Bessel/frame upper bound a.e. x).
+The first need only be proved for physical v; the second may be restricted to physical f or proved on all L2(p_x). For d=max_i d_i, sum (11.1) and obtain
+    ||Q P f||² <= H (||f||²-||P f||²), H=A B d.
+No 1/number-of-links weight occurs. Now put e=f-Pf, n²=||f||²-||Pf||²>=0. Since ||e||²+n²=2<f,(I-P)f> and Q is a contraction,
+    ||Q f|| <= ||e||+sqrt(H) n.
+Cauchy-Schwarz of the two real terms yields the FULL form estimate, not just a residual compression:
+    I-P >= [1/(2(1+H))] Q.                                (11.2)
+For r=Qr, also |<r,Pr>|² <= ||r||²||QPr||², hence the sharper residual compression bound <r,Pr>/||r||² <= sqrt(H/(1+H)) for nonzero r. The full inequality (11.2) is the input required by §10.2, with no commutation of Q and P.
+
+At b_a a->tau, the previous operator-monotone amplification now gives
+    I-P^b >= b/[2(1+H)+b-1] Q.
+The actual remaining collective source condition is H_a=O(a^-1) for a uniformly positive floor, or H_a=o(a^-1) for floor tending to one. For SU(2), fundamental conventional beta(a)~8 b0 log(a0/a), single-link d=sinh²(beta Delta_G/2)=a^[-22/(3 pi²)+o(1)]. Thus A_a B_a=O(a^-epsilon) with epsilon<1-22/(3 pi²) suffices for the latter, IF the actual running and single-link residual coverage are proved. For blocks of size m the crude exponent is multiplied by m; do not apply the one-link rate to larger native fibres, in particular selected noncommuting pairs with fixed product. A weighted version replaces d by the actual weighted frame/tensorization budget; no improved block exponent asserted.
+
+### 11.3 Precise output geometry and remaining source obstruction
+
+For centered local output spaces, let c_ij(x)=||U_i^x U_j^x|| for i!=j (maximal correlation, not merely covariance of selected smooth marks). If a symmetric nonnegative matrix with diagonal 1 and off-diagonal upper bounds c_ij has operator norm <=B, then the frame inequality follows: the synthesis map (v_i)->sum_i v_i for v_i in range U_i^x has squared norm <=B by pairwise Cauchy-Schwarz, and its adjoint is the analysis map f->(U_i^x f). A sufficient bound is a uniform row sum, or the existing weighted Schur test. Disjoint blocks on a product conditional law give B=1; identical overlapping coordinates can give a growing B. This is not a claim that the actual weak-coupling p_x is product or has this bound. Need complete L2 conditional correlations, not the existing annealed Lp estimates for fixed smooth local marks. The input A must be a genuine conditional variance tensorization relative to R, with local moves generating the full fibre; if Q_i all annihilate a nonzero r=Qr, no finite A exists. Selected fixed-product pairs and spectators require the actual native group-valued residual moves. Keeping more coarse information can make this easier, but retained memory margin §8 then must control the additional information. Coarse scale selection and source dynamics stay coupled, not independent optimisations.
+
+Re-use §27 actual holed-fibre and shared-retained replica estimates, §30–31 actual normalized density/score transport, and existing original all-group moment and native averaged geometry for these bounds. Need posterior boundary weight u=hM (includes the actual half-cylinder) in p_x; bare Wilson four-dimensional Hessian, spatial product assumptions, or auxiliary heat-bath speed cannot substitute. A and B are separate conditional geometry bounds, and neither is proved uniformly here. Full retained Schur margin still independent. Actual source R03–04, R02/R05/R06, A/C remain open. This is a concrete collective reduction without the link-count loss, not a completed collective source inequality with actual uniform constants.
+
+### 11.4 Verification and ownership
+
+Existing BalabanP33EffectiveSchurGapStepExact receives scalar sum-of-squares identity for (11.2), no analytic authority added. Exact local regression scripts/check_ym_collective_temporal_channel.py, timeout 90s, PASS 908 counted exact checks, Git blob 95a2b15480c40ab36152cc833eb2b531e808e7e3. Four finite two-coordinate product temporal-factor comparators with nonproduct stationary/output weights, exact detailed balance, PSD, conditional projection and variance comparisons, full form and amplified bounds. These are not actual continuous compact-group Wilson spatial dynamics or uniform estimates. No kernel or CI. Attribution: original Wilson/Lüscher, standard maximal correlation/strong data processing, variance factorization and Hilbert frame/Schur geometry retain prior art; see e.g. Optimal Mixing of Glauber Dynamics: Entropy Factorization via High-Dimensional Expansion, DOI 10.1137/21M1443340 (finite spin precedent, not theorem authority for this continuous gauge system). Existing Itakura and Eriksson source boundaries retained. Johl Brown native hyperfabric direction and existing DASHI source owners retain attribution; new agent-assisted specific collective physical transfer composition is DASHI, JMD/meta-introspector prompts/diagrams/source artefacts and mathematics separately credited according to DistributedEpistemicFabricSourceAtlasExact; no new JMD import or priority claim. Both Clay flags false; A/B/C open.
