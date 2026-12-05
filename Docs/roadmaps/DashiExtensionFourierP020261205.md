@@ -31,3 +31,11 @@ scripts/dashi_extension_fourier_reference.py is a finite-prime-field reference. 
 | G5 acceptance | Independent dense comparator source | Same output/order/precision as VkFFT; separately report full FFT, structured consumers, setup, traffic, GPU timing and end-to-end pi throughput with exact products |
 
 Proof leads development leads local run. Never treat a source-written receipt or finite test as general proof. Never identify C_(3^d), C3^d, open cube, physical Fourier lattice or Monster module by cardinality. No GPU execution or physical promotion in this tranche.
+
+## Hierarchical receiver and direct spectral rechart
+
+On each level store the local nonzero character channels h_r(a), r=1,...,p-1, and recurse on h_0. The coefficient count is 1+sum_(j=1)^d (p-1)p^(j-1)=p^d. Local inverse Fourier over r recovers the original fibre after coarse recursion. With the unnormalized convention, this is a complete localized character-detail basis, not a unitary Haar normalization. In digit-reversed dual indexing the tensor transform uses exactly the same branches but omits the cyclic phase D_r(a)=z^(ra). Direct hierarchy-to-spectrum compilation transforms h_r by F_m D_r for cyclic, by the tensor F_m for split. Coarse r=0 recurses in either case.
+
+Consequently the tensor-to-cyclic basis change is block diagonal in the first fibre-character index: B_0 recurses and B_r=F_m^cyclic D_r (F_m^tensor)^-1 for nonzero r. The explicit receiver does not reconstruct a full spatial array. General rechart may cost as much as multiple transforms; no speedup inferred. Original operators must be conjugated, not replaced by native operators of the receiving geometry.
+
+Fresh independent local Python/SymPy modular reproduction (not exact committed bytes): 66 mixed-radix/inverse/selected/CRT, 25 conductor/detail, 6 Rader, 6 chirp-Z checks PASS, total 103. No invalid-case, hierarchy, Agda or GPU execution covered by that receipt. New hierarchy source and fixtures remain unexecuted until independently checked.

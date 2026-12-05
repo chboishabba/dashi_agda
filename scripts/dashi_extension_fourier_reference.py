@@ -239,5 +239,126 @@ def run_checks():
     print("PASS",checks,"exact finite-field checks; no Agda/GPU/performance claim")
 
 
+def _hierarchy(x,z,p,q):
+    """One coarse sum plus localized nonzero character details, recursively."""
+    n=len(x)
+    if n==1:
+        return (x[0]%q,())
+    m=n//p
+    root=pow(z,m,q)
+    local=tuple(tuple(sum(x[a+m*b]*pow(root,r*b,q) for b in range(p))%q
+                      for a in range(m)) for r in range(p))
+    return (_hierarchy(local[0],pow(z,p,q),p,q),local[1:])
+
+
+def _depth(n,p):
+    if n<1 or p<2 or prime_factors(p)!=[p]:
+        raise ValueError("prime-power carrier required")
+    d=0
+    while n%p==0:
+        n//=p
+        d+=1
+    if n!=1:
+        raise ValueError("prime-power carrier required")
+    return d
+
+
+def hierarchy(x,z,p,q):
+    _depth(len(x),p)
+    check_root(z,len(x),q)
+    return _hierarchy(x,z,p,q)
+
+
+def hierarchy_inverse(h,z,n,p,q):
+    _depth(n,p)
+    check_root(z,n,q)
+    if n==1:
+        return [h[0]%q]
+    m=n//p
+    local=[hierarchy_inverse(h[0],pow(z,p,q),m,p,q)]+list(h[1])
+    root=pow(z,m,q)
+    inv=pow(p,-1,q)
+    return [inv*sum(local[r][a]*pow(root,-r*b,q) for r in range(p))%q
+            for b in range(p) for a in range(m)]
+
+
+def tensor_fft(x,z,p,q):
+    """Digit-reversed dual indexing: output low digit pairs with input high digit."""
+    n=len(x)
+    _depth(n,p)
+    check_root(z,n,q)
+    if n==1:
+        return [x[0]%q]
+    m=n//p
+    root=pow(z,m,q)
+    out=[0]*n
+    for r in range(p):
+        h=[sum(x[a+m*b]*pow(root,r*b,q) for b in range(p))%q for a in range(m)]
+        for k,v in enumerate(tensor_fft(h,pow(z,p,q),p,q)):
+            out[p*k+r]=v
+    return out
+
+
+def hierarchy_spectrum(h,z,n,p,q,cyclic=True):
+    """Convert directly to cyclic or tensor spectrum, without spatial reconstruction."""
+    _depth(n,p)
+    check_root(z,n,q)
+    if n==1:
+        return [h[0]%q]
+    m=n//p
+    root_m=pow(z,p,q)
+    out=[0]*n
+    out[::p]=hierarchy_spectrum(h[0],root_m,m,p,q,cyclic)
+    for r,local in enumerate(h[1],1):
+        if cyclic:
+            row=fft([v*pow(z,r*a,q)%q for a,v in enumerate(local)],root_m,q)
+        else:
+            row=tensor_fft(local,root_m,p,q)
+        out[r::p]=row
+    return out
+
+
+def tensor_to_cyclic(xhat,z,p,q):
+    """Blockwise B=F_cyclic F_tensor^-1; no full spatial reconstruction."""
+    n=len(xhat)
+    _depth(n,p)
+    check_root(z,n,q)
+    if n==1:
+        return list(xhat)
+    m=n//p
+    root_m=pow(z,p,q)
+    out=[0]*n
+    out[::p]=tensor_to_cyclic(xhat[::p],root_m,p,q)
+    # With digit-reversed dual indexing the tensor kernel is symmetric.
+    for r in range(1,p):
+        local=[v*pow(m,-1,q)%q for v in tensor_fft(xhat[r::p],pow(root_m,-1,q),p,q)]
+        out[r::p]=fft([v*pow(z,r*a,q)%q for a,v in enumerate(local)],root_m,q)
+    return out
+
+
+def check_hierarchy():
+    rng=Random(369)
+    count=0
+    for p,d,q,g in ((2,4,97,5),(3,3,109,6),(5,2,101,2)):
+        n=p**d
+        z=pow(g,(q-1)//n,q)
+        check_root(z,n,q)
+        for x in ([int(i==1) for i in range(n)],[rng.randrange(q) for _ in range(n)]):
+            h=hierarchy(x,z,p,q)
+            c=fft(x,z,q)
+            t=tensor_fft(x,z,p,q)
+            assert hierarchy_inverse(h,z,n,p,q)==x
+            assert hierarchy_spectrum(h,z,n,p,q)==c
+            assert hierarchy_spectrum(h,z,n,p,q,False)==t
+            assert tensor_to_cyclic(t,z,p,q)==c
+            count+=4
+        # Delta at 1 exposes cyclic/tensor inequivalence for d>=2.
+        x=[int(i==1) for i in range(n)]
+        assert fft(x,z,q)!=tensor_fft(x,z,p,q)
+        count+=1
+    print("PASS",count,"hierarchy/rechart checks")
+
+
 if __name__=="__main__":
     run_checks()
+    check_hierarchy()
