@@ -448,8 +448,8 @@ theorem controls_phase (n : ℕ) (w : ℂ) :
   | zero => rfl
   | succ n ih =>
     simp only [controls,phaseLeaves,List.map_cons,List.map_map,Function.comp_def,controlPhase]
-    rw [← ih,List.map_map]
-    rfl
+    have h := congrArg (List.map (fun p : PhaseLeaf n => fun b (x : Word (n+1)) => p b (tail x))) ih
+    simpa only [List.map_map,Function.comp_def,controlPhase] using h
 
 inductive WireInstruction : ℕ → Type where
   | H (n : ℕ) : WireInstruction (n+1)
@@ -473,8 +473,11 @@ theorem compileInstructions_semantics (n : ℕ) (a w : ℂ) :
   | succ n ih =>
     simp only [compileInstructions,wireTrace,List.map_append,List.map_cons,
       List.map_map,Function.comp_def,instructionOp]
-    rw [← controls_phase n w, List.map_map, ← ih (w^2), List.map_map]
-    rfl
+    have hc := congrArg (List.map (fun p : PhaseLeaf n => phaseOp p)) (controls_phase n w)
+    have ht := congrArg (List.map (fun g : WireOperator n => liftTail g)) (ih (w^2))
+    have hc' := by simpa only [List.map_map,Function.comp_def] using hc
+    have ht' := by simpa only [List.map_map,Function.comp_def] using ht
+    rw [hc',ht']
 
 -- Explicit LSB addresses plus exponent relative to the original
 -- Fourier root. No type-erasing function object crosses this ABI.
@@ -505,6 +508,54 @@ theorem instructionReplay_fourier (n : ℕ) (a w : ℂ) (h : WireRoot n w)
       ∑ x : Word n, a^n*w^(wordValue n x*reverseValue n y)*v x := by
   rw [compileInstructions_semantics,wireTrace_fourier n a w h]
 
+-- Independent flat recurrence in the source's LSB address chart.
+-- At outer depth n+1 the head row visits controls n-1..0.
+-- Each lower depth doubles the exponent in the original root chart.
+def raiseExponent : AddressTag → AddressTag
+  | .H t => .H t
+  | .CP t c p => .CP t c (2*p)
+
+def flatCore : ℕ → List AddressTag
+  | 0 => []
+  | n+1 => .H n :: ((List.range n).reverse.map
+      (fun c => AddressTag.CP n c (2^c))) ++
+      (flatCore n).map raiseExponent
+
+theorem controls_addresses (n : ℕ) :
+    (controls n).map controlAddress = (List.range n).reverse := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp [controls,controlAddress,List.map_map,Function.comp_def,ih,List.range_succ]
+
+theorem addressTrace_flat (n : ℕ) : addressTrace n = flatCore n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have hc := congrArg (List.map (fun c => AddressTag.CP n c (2^c)))
+      (controls_addresses n)
+    have ht := congrArg (List.map raiseExponent) ih
+    unfold addressTrace at ht ⊢
+    simp only [compileInstructions,List.map_append,List.map_cons,List.map_map,
+      Function.comp_def,flatCore,addressTag]
+    have hcp : List.map (fun c : Control n =>
+        AddressTag.CP n (controlAddress c) (2^controlAddress c)) (controls n) =
+        List.map (fun c => AddressTag.CP n c (2^c)) (List.range n).reverse := by
+      simpa only [List.map_map,Function.comp_def] using hc
+    rw [hcp]
+    simpa only [List.map_map,Function.comp_def,raiseExponent] using ht
+
+-- These are the literal addresses of the terminal swaps. The
+-- executable checks their action independently for every public word;
+-- all-depth permutation/readout equivalence remains a separate goal.
+def reversalAddresses (n : ℕ) : List (ℕ × ℕ) :=
+  (List.range (n/2)).map (fun i => (i,n-1-i))
+
+theorem reversalAddresses_count (n : ℕ) :
+    (reversalAddresses n).length=n/2 := by simp [reversalAddresses]
+
+#print axioms addressTrace_flat
+#print axioms reversalAddresses_count
 #print axioms compileInstructions_semantics
 #print axioms instructionReplay_fourier
 #print axioms addressTrace_count
