@@ -1,0 +1,17 @@
+{
+  "controls": 4,
+  "outer_normalized_determinant": "1",
+  "outer_map_frobenius_squared": "283/48",
+  "inner_reflection_isometry": true,
+  "inner_weights": [
+    4,
+    1
+  ],
+  "outer_weights": [
+    "1",
+    "307/24"
+  ],
+  "uniform_in_k": false,
+  "coupled_native_execution": false,
+  "physical_admission": false
+}
