@@ -221,5 +221,98 @@ function projectionCampaign(){
  return {states:M.states.length,symbols:M.symbols.length,checks,low,abiChecks,rows}
 }
 
-module.exports={projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
-if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
+
+/* §61: finite scratch-local simulator for a supplied FIXED standard
+   two-way tape table. The caller prepares a home cell, paired +/- i
+   virtual symbols, a single virtual head and a unary exact clock.
+   No virtual address, clock integer or tape access is an instruction.
+   Missing rule is distinct from a nonaccepting state at full clock. */
+function standardScratchCore(M){
+ const {states:q,alphabet:a,blank,initial,accept}=M;
+ ck(Number.isInteger(q)&&q>0&&Number.isInteger(a)&&a>0);
+ ck([initial,accept].every(v=>Number.isInteger(v)&&v>=0&&v<q)&&Number.isInteger(blank)&&blank>=0&&blank<a);
+ const table=seq(q).map(i=>seq(a).map(j=>{
+  const z=M.step(i,j);if(z===null)return null;
+  ck(Array.isArray(z)&&z.length===3&&Number.isInteger(z[0])&&z[0]>=0&&z[0]<q&&Number.isInteger(z[1])&&z[1]>=0&&z[1]<a&&[-1,0,1].includes(z[2]));return [...z]
+ }));
+ const H=(v,h)=>'H:'+v+':'+h,P=(v,w,h,c)=>'P:'+v+':'+w+':'+h+':'+c;
+ const data=[];
+ for(let v=0;v<a;v++){for(let h=0;h<2;h++)data.push(H(v,h));for(let w=0;w<a;w++)for(let h=0;h<3;h++)for(let c=0;c<3;c++)data.push(P(v,w,h,c))}
+ const states=['exitA','exitN','exitI'];
+ for(let i=0;i<q;i++)for(let phase of ['home','clock','search','seek','apply','markP','markN'])states.push(phase+':'+i);
+ function parse(s){
+  if(s==='_')return ['P',blank,blank,0,0];
+  const z=s.split(':');return [z[0],...z.slice(1).map(Number)]
+ }
+ function delta(state,s,b){
+  if(state.startsWith('exit'))return ['done',s,0];
+  let [phase,st]=state.split(':'),i=Number(st),z=parse(s),home=z[0]==='H',p=z[0]==='P';
+  const go=(phase,j=i,w=s,d=0)=>[phase+':'+j,w,d];
+  const fail=()=>['exitI',s,0];
+  if(!home&&!p)return fail();
+  if(phase==='home')return home?go('clock',i,s,1):go('home',i,s,-1);
+  if(phase==='clock'){
+   if(!p)return fail();let [_,v,w,h,c]=z;
+   if(c===2)return go('clock',i,s,1);
+   if(c===1)return go('seek',i,P(v,w,h,2),-1);
+   return [i===accept?'exitA':'exitN',s,0]
+  }
+  if(phase==='seek')return home?go('search'):go('seek',i,s,-1);
+  if(phase==='search'){
+   if(home?z[2]!==0:z[3]!==0)return go('apply');
+   return go('search',i,s,1)
+  }
+  if(phase==='markP'||phase==='markN'){
+   if(home)return go('home',i,H(z[1],1));
+   return go('home',i,P(z[1],z[2],phase==='markP'?1:2,z[4]))
+  }
+  if(phase==='apply'){
+   let side=home?0:z[3]===1?1:-1,v=home?z[1]:side===1?z[1]:z[2],t=table[i][v];if(!t)return fail();
+   let [j,w,d]=t;
+   const write=h=>home?H(w,h):P(side===1?w:z[1],side===-1?w:z[2],h,z[4]);
+   if(d===0)return go('home',j,write(home?1:z[3]));
+   if(home)return go(d===1?'markP':'markN',j,write(0),1);
+   return go(side===1?'markP':'markN',j,write(0),side*d)
+  }
+  return fail()
+ }
+ return {states,data,entry:'home:'+initial,delta,H,P,parse,table}
+}
+function standardScratchCampaign(){
+ let seed=61369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),checks=0,cellChecks=0,maxSteps=0,counts={exitA:0,exitN:0,exitI:0};
+ for(let tr=0;tr<32;tr++){
+  let a=3,q=3,tab=seq(q).map(()=>seq(a).map(()=>rnd(6)===0?null:[rnd(q),rnd(a),rnd(3)-1]));
+  let M={states:q,alphabet:a,blank:2,initial:rnd(q),accept:rnd(q),step:(i,j)=>tab[i][j]},C=standardScratchCore(M);
+  // Materialize finite local transition table before executing.
+  let alphabet=['_',...C.data],rows=new Map();
+  for(let st of C.states)for(let v of alphabet)rows.set(st+'|'+v,C.delta(st,v,2));
+  for(let L=0;L<=5;L++)for(let T=0;T<=8;T++){
+   let word=seq(L).map(()=>rnd(2)),tape=new Map(word.map((v,i)=>[i,v])),i=M.initial,h=0,done=true,executed=0;
+   for(let t=0;t<T;t++){let z=tab[i][tape.get(h)??2];if(z===null){done=false;break}i=z[0];tape.set(h,z[1]);h+=z[2];executed++}
+   let want=!done?'exitI':i===M.accept?'exitA':'exitN';
+   let S=new Map([[0,C.H(word[0]??2,1)]]),extent=Math.max(L-1,T,0);
+   for(let j=1;j<=extent;j++)S.set(j,C.P(word[j]??2,2,0,j<=T?1:0));
+   let p=0,st=C.entry,steps=0;
+   while(!st.startsWith('exit')){
+    ck(p>=0&&steps<100000,'local one-sided finite clock');
+    let z=rows.get(st+'|'+(S.get(p)??'_'));ck(z,'literal core table');
+    S.set(p,z[1]);p+=z[2];st=z[0];steps++
+   }
+   ck(st===want,'exact standard clock outcome');
+   let actualHead=null,used=0;
+   for(let j=0;j<=extent+1;j++){
+    let z=C.parse(S.get(j)??'_');
+    if(j===0){ck(z[1]===(tape.get(0)??2));if(z[2])actualHead=0;cellChecks++}
+    else{ck(z[1]===(tape.get(j)??2)&&z[2]===(tape.get(-j)??2),'paired tape readout');
+     if(z[3]){ck(actualHead===null,'unique virtual head');actualHead=z[3]===1?j:-j}used+=Number(z[4]===2);cellChecks+=2}
+   }
+   ck(actualHead===h&&used===executed+Number(!done),'head and consumed clock');
+   ck(steps<= (T+1)*(6*(extent+2)+8),'paid physical local sweep');
+   counts[st]++;checks++;maxSteps=Math.max(maxSteps,steps)
+  }
+ }
+ return {checks,cellChecks,counts,maxSteps}
+}
+
+module.exports={standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
