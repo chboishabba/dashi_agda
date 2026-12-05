@@ -1349,3 +1349,75 @@ patchFoldMember paid p ((w , u) ∷ es) (soundCons entry tail) f v t good
   (Canonical.there h) =
   PatchStepPaid.paidPreserve paid (patchFinite p es) w u f
     (patchFoldFuel es t) entry (patchFoldMember paid p es tail f v t good h)
+
+
+-- Soundness of the *actual* enumerated table, not an assumed table
+-- of successful semantic outputs. First recover its original key.
+verifiedExceptionKey : (w u v : Leaves.Word) →
+  verifiedException w ≡ just (u , v) → u ≡ w
+verifiedExceptionKey w u v eq
+  with Strict.strictDecodeCookFormulaBits w
+... | nothing with eq
+...   | ()
+verifiedExceptionKey w u v eq | just f with decideSat f
+... | no bad with eq
+...   | ()
+verifiedExceptionKey w u v eq | just f | yes sat
+  with K.cookSatisfiableToCompact f sat
+... | z , proof with Leaves.check f z
+...   | no bad with eq
+...     | ()
+verifiedExceptionKey w u v eq | just f | yes sat | z , proof | yes good
+  with eq
+... | refl = refl
+
+verifiedExceptionSourceValid : (f : Leaves.Source) (v : Leaves.Word) →
+  verifiedException (Binary.encodeFormulaBits f) ≡
+    just (Binary.encodeFormulaBits f , v) → Leaves.Valid f v
+verifiedExceptionSourceValid f v eq
+  rewrite Strict.strictCookFormulaRoundTrip f
+  with decideSat f
+... | no bad with eq
+...   | ()
+verifiedExceptionSourceValid f v eq | yes sat
+  with K.cookSatisfiableToCompact f sat
+... | z , proof with Leaves.check f z
+...   | no bad with eq
+...     | ()
+verifiedExceptionSourceValid f v eq | yes sat | z , proof | yes good
+  with eq
+... | refl = good
+
+verifiedExceptionEntrySound : (w u v : Leaves.Word) →
+  verifiedException w ≡ just (u , v) → EntrySound (u , v)
+verifiedExceptionEntrySound w u v eq f key
+  with verifiedExceptionKey w u v eq
+... | refl with key
+...   | refl = verifiedExceptionSourceValid f v eq
+
+verifiedExceptionsSound : (ws : List Leaves.Word) →
+  EntriesSound (verifiedExceptions ws)
+verifiedExceptionsSound [] = soundNil
+verifiedExceptionsSound (w ∷ ws) with verifiedException w in eq
+... | nothing = verifiedExceptionsSound ws
+... | just (u , v) =
+  soundCons (verifiedExceptionEntrySound w u v eq)
+    (verifiedExceptionsSound ws)
+
+finiteExceptionEntriesSound : (n : Nat) →
+  EntriesSound (finiteExceptionEntries n)
+finiteExceptionEntriesSound zero = soundNil
+finiteExceptionEntriesSound (suc n) = verifiedExceptionsSound (wordsAtMost n)
+
+-- With the local scheduled patch receipts, the ACTUAL generated
+-- finite exception code covers every original inhabited short word.
+patchSmallVerified : (paid : PatchStepPaid) (p : SearchCode)
+  (n t : Nat) (f : Leaves.Source) →
+  Leaves.grade f ≤ n → Cook.Satisfiable f →
+  Leaves.verify f (execute (patchSmall p (suc n))
+    (patchFoldFuel (finiteExceptionEntries (suc n)) t) f) ≡ true
+patchSmallVerified paid p n t f fits sat
+  with finiteExceptionEntriesComplete n f fits sat
+... | v , good , member =
+  patchFoldMember paid p (finiteExceptionEntries (suc n))
+    (finiteExceptionEntriesSound (suc n)) f v t good member
