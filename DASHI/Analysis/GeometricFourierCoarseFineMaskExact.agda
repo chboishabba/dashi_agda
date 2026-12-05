@@ -1,4 +1,3 @@
-{-# OPTIONS --safe #-}
 module DASHI.Analysis.GeometricFourierCoarseFineMaskExact where
 
 -- Consumer-relative fibre sums, with literal reopening rather than
