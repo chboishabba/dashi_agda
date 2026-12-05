@@ -681,5 +681,19 @@
     },
     "verification": "Local finite exact algebra only; no continuous integration, kernel or CI.",
     "concurrentDonor": "3e240b4d1eaa92f92ff50b4309d3beb3b46e1e9e"
+  },
+  "latestSmallNonlinearJetsSpatialBoundary": {
+    "base": "8ed019eedfa02fdef3d250f0921e1c2481ae3b49",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §33",
+    "chartOwner": "Docs/physics/YMClayNativeThinHolonomyObstructionAveragedCarrierRepair20261202.md §11",
+    "physicalOwner": "Docs/physics/YMClayTerminalSlabSameHCurvature20261204.md §§14–15",
+    "scope": "Actual first-step fixed-order n>=3 integrated connected derivative row small O(beta^-1/4) via full conditional Gaussian cancellation; actual compact spatial-only native averaged boundary chart and volume-independent direct curvature finite-depth C_1^J(1+beta). Full all-depth invariant, physical Poincare/elliptic and retained Schur, actual marginal/running and A/C open.",
+    "regression": {
+      "checks": 7600,
+      "blob": "76bb004b9ec86b4835c0b80436b64482ef1de1ae",
+      "path": "scripts/check_ym_spatial_average_nonlinear_jets.py"
+    },
+    "verification": "Executed local finite exact algebra; ordinary source proofs pending independent review and kernel, no CI.",
+    "concurrentDonor": "9879b7aea43cca64b1800212bf2c7e494213fc88"
   }
 }
