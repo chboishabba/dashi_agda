@@ -795,7 +795,7 @@ function projectionCampaign(){
   if(q.status==='WITNESS')return {...q,work:cap-B.left,arm:'signed-core'};
   let z=quotientJointSolve(n,input,B.left);B.pay(z.work);return {...z,work:cap-B.left,arm:'exact-residual',walk:q.stats,walkWork:q.work}
  }
- function coreCampaign(modes=['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk','binary-demand','switch-acquire','switch-no-learn']){
+ function coreCampaign(modes=['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk','binary-demand','switch-acquire','switch-no-learn','switch-factored']){
   let seed=4407,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},small=0,deltaChecks=0,rows=[];
   for(let n=1;n<=6;n++)for(let t=0;t<30;t++){
    let F=seq(rnd(3*n+1)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
@@ -809,6 +809,7 @@ function projectionCampaign(){
    let row={n,t,m:F.length};
    for(let mode of modes){
     let q=unitGeometrySolve(n,F,mode==='completion-portfolio'?6000000:2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
+    if(mode==='switch-factored')ck(replayFactoredLedger(n,F,q.proofLedger,new Work(100000000))!==null,'whole ledger replay');
     row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'||mode.startsWith('switch-')?q.stats:undefined};
    }rows.push(row)
   }
@@ -1452,14 +1453,102 @@ function projectionCampaign(){
   }return {cases,extensions,rows}
  }
 
+
+ // §50: guarded implication paths as balanced proof DAGs. Leaves name
+ // actual prefix clauses; join nodes retain only backward node references.
+ // Materialized short views may be fed to the existing demand/SCC owners.
+ // The wide root is retained as provenance, not assumed bounded width.
+ function factorConflict(P,B){
+  if(!P.paths)return null;
+  let nodes=[];
+  function build(E,a,b){
+   B.pay();
+   if(b-a===1){nodes.push({...E[a]});return nodes.length-1}
+   let m=a+Math.floor((b-a)/2),left=build(E,a,m),right=build(E,m,b);
+   nodes.push({left,right});return nodes.length-1
+  }
+  let roots=P.paths.map(E=>build(E,0,E.length));
+  return {nodes,roots};
+ }
+ // Independent replay: no SCC decision or producer-supplied guard trusted.
+ // Prefix F is immutable during a replay. Forward/cyclic references refuse.
+ function replayFactoredConflict(n,F,D,B){
+  if(!D||!Array.isArray(D.nodes)||!Array.isArray(D.roots)||D.roots.length!==2)return null;
+  let V=[],lit=l=>Number.isSafeInteger(l)&&l!==0&&Math.abs(l)<=n;
+  function index(j,i){return Number.isSafeInteger(j)&&j>=0&&j<i}
+  for(let i=0;i<D.nodes.length;i++){
+   B.pay();let a=D.nodes[i],u,w,g;if(!a||typeof a!=='object')return null;
+   if('j' in a){
+    if(!lit(a.u)||!lit(a.w)||!index(a.j,F.length)||'left' in a||'right' in a)return null;
+    u=a.u;w=a.w;let c=F[a.j];B.pay(1+c.length);
+    if(!c.includes(-u)||!c.includes(w))return null;
+    g=c.filter(l=>l!==-u&&l!==w)
+   }else{
+    if(!index(a.left,i)||!index(a.right,i))return null;
+    let p=V[a.left],q=V[a.right];if(p.w!==q.u)return null;
+    u=p.u;w=q.w;B.pay(1+p.g.length+q.g.length);g=p.g.concat(q.g)
+   }
+   B.pay(1+g.length*g.length);g=norm(g);
+   let clause=norm([-u,w,...g]);B.pay(1+clause.length*clause.length);
+   V.push({u,w,g,clause})
+  }
+  let [a,b]=D.roots;if(!index(a,V.length)||!index(b,V.length))return null;
+  let p=V[a],q=V[b];if(p.u!==-p.w||q.u!==p.w||q.w!==p.u)return null;
+  B.pay(1+(p.g.length+q.g.length)**2);
+  return {root:norm(p.g.concat(q.g)),views:V.map(v=>v.clause)}
+ }
+ // A ledger refers to the immutable normalized original source and
+ // previously checked appended views, never a caller-supplied augmented F.
+ function replayFactoredLedger(n,input,ledger,B){
+  if(!Array.isArray(ledger))return null;
+  let F=forestIngress(n,input,B).F;
+  for(let entry of ledger){
+   B.pay();if(!entry||!Array.isArray(entry.selected))return null;
+   let v=replayFactoredConflict(n,F,entry.proof,B);if(!v)return null;
+   let additions=[],used=new Set();
+   for(let j of entry.selected){
+    B.pay();if(!Number.isSafeInteger(j)||j < -1||j>=v.views.length||used.has(j))return null;
+    used.add(j);let c=j===-1?v.root:v.views[j];B.pay(1+c.length);additions.push(c)
+   }
+   F=F.concat(additions)
+  }return F
+ }
+ function factoredCampaign(){
+  let seed=50369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
+  let cases=0,views=0,models=0,tamper=0,wide=[];
+  for(let n=1;n<=6;n++)for(let t=0;t<32;t++){
+   let F=seq(rnd(4*n+1)).map(()=>seq(1+rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B=new Work(100000000),C=forestIngress(n,F,B);
+   for(let x=0n;x<1n<<BigInt(n);x++){
+    let q=binaryCompletion(n,C.F,x,seq(n).map(i=>i+1),B,true);
+    if(q.y!==null||!q.receipt.paths)continue;
+    let P=q.receipt,D=factorConflict(P,B),v=replayFactoredConflict(n,C.F,D,B);
+    ck(v&&key(v.root)===key(P.clause),'factored root exact');cases++;views+=v.views.length;
+    let selected=v.views.map((_,j)=>j).concat([-1]),G=replayFactoredLedger(n,F,[{proof:D,selected}],B);ck(G);
+    for(let y=0n;y<1n<<BigInt(n);y++){ck(valid(F,y)===valid(G,y),'factored original language');models++}
+    let T={...D,nodes:D.nodes.concat([{left:D.nodes.length,right:0}])};
+    ck(!replayFactoredConflict(n,C.F,T,B),'forward reference rejected');tamper++;
+    let U={...D,roots:[D.roots[0],D.roots[0]]};ck(!replayFactoredConflict(n,C.F,U,B),'invalid opposing roots');tamper++;
+   }
+  }
+  for(let k of [4,16,32,64,128]){
+   let Q=wideBoundarySource(k),B=new Work(100000000),G=[],orig=[];
+   for(let j=0;j<Q.F.length;j++){let c=Q.F[j];B.pay(1+c.length);if(c.some(l=>l<0&&Math.abs(l)<=k))continue;G.push(c.filter(l=>Math.abs(l)>k));orig.push(j)}
+   let I=implicationChart(Q.n,G,B),P=binaryConflict(Q.F,G,orig,I.conflict,B),D=factorConflict(P,B),v=replayFactoredConflict(Q.n,Q.F,D,B);
+   ck(v&&v.root.length===k);let narrow=v.views.filter((c,j)=>!('j' in D.nodes[j])&&c.length<=16&&!c.some(l=>c.includes(-l)));
+   ck(narrow.length>0);for(let i=1;i<=k;i++)ck(valid(narrow,Q.extend(bit(i))),'wide narrow views preserve original extensions');
+   wide.push({k,root:v.root.length,nodes:D.nodes.length,narrow:narrow.length,work:B.cap-B.left})
+  }return {cases,views,models,tamper,wide}
+ }
+
  function switchAcquire(n,input,cap,retain=true){
-  let B=new Work(cap),stats={learned:0,rounds:0,forest:0,binary:0,best:null,arms:[]};
+  let B=new Work(cap),stats={learned:0,rounds:0,forest:0,binary:0,best:null,arms:[]},proofLedger=[];
+  const factored=retain==='factored',proofResult=()=>factored?{proofLedger}:{};
   try{
    let C=forestIngress(n,input,B),F=C.F,known=new Set(F.map(key)),V=1+n+input.reduce((s,c)=>s+1+c.length,0),seed=490369,best=0n,x=0n;
    function rnd(k){B.pay();return Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*k)}
    function score(y){B.pay(V);return C.F.filter(c=>!valid([c],y)).length}
    function consider(y){let e=score(y);if(stats.best===null||e<stats.best){stats.best=e;best=y}return e}
-   function hit(y,arm){B.pay(V);ck(valid(input,y),'switch original witness');return {status:'WITNESS',witness:String(y),work:cap-B.left,stats,arm}}
+   function hit(y,arm){B.pay(V);ck(valid(input,y),'switch original witness');return {status:'WITNESS',witness:String(y),work:cap-B.left,stats,arm,...proofResult()}}
    function demand(budget,initial){
     let q=demandWalk(n,F,budget,{transfer:true,initial:String(initial)});B.pay(q.work);stats.arms.push({kind:'demand',work:q.work,status:q.status});
     if(q.status==='WITNESS')return {hit:BigInt(q.witness)};
@@ -1475,8 +1564,23 @@ function projectionCampaign(){
     if(z.y!==null)return hit(z.y,'binary');
     let P=z.receipt;ck(verifyBinaryConflict(n,F,P,B)&&!valid([P.clause],x),'switch conflict replay');
     let sig=key(P.clause);B.pay(1+P.clause.length);
-    if(!P.clause.length)return {status:'UNKNOWN',work:cap-B.left,stats}; // witness-only mode
-    if(retain&&!known.has(sig)&&P.clause.length<=16){F=F.concat([P.clause]);known.add(sig);stats.learned++}
+    if(!P.clause.length)return {status:'UNKNOWN',work:cap-B.left,stats,...proofResult()}; // witness-only mode
+    if(factored&&P.paths){
+     let proof=factorConflict(P,B),v=replayFactoredConflict(n,F,proof,B);ck(v&&key(v.root)===sig,'factored root replay');
+     let selected=[],additions=[],staged=new Set();
+     // Root first if narrow; all internal narrow non-tautological views.
+     for(let j of [-1,...v.views.map((_,i)=>i)]){
+      B.pay();if(j>=0&&'j' in proof.nodes[j])continue;
+      let c=j===-1?v.root:v.views[j];B.pay(1+c.length*c.length);let h=key(c);
+      if(!c.length||c.length>16||c.some(l=>c.includes(-l))||known.has(h)||staged.has(h))continue;
+      staged.add(h);selected.push(j);additions.push(c)
+     }
+     // Commit only after the entire batch was paid and replayed.
+     B.pay(1+F.length+additions.length);
+     F=F.concat(additions);for(let h of staged)known.add(h);
+     proofLedger.push({proof,selected});stats.learned+=additions.length;
+     stats.factored=(stats.factored??0)+1;stats.wideRoots=(stats.wideRoots??0)+Number(v.root.length>16)
+    }else if(!factored&&retain&&!known.has(sig)&&P.clause.length<=16){F=F.concat([P.clause]);known.add(sig);stats.learned++}
     // The forest completion is on the unchanged original occurrence
     // objective. A learned clause is guidance, not an original defect.
     let H=forestChart(C,order,B),w=forestMinimum(C,H,x,B);stats.forest++;x=w.y;consider(x);
@@ -1486,8 +1590,8 @@ function projectionCampaign(){
     if(!valid([P.clause],x)){B.pay(1+P.clause.length);x^=bit(Math.abs(P.clause[rnd(P.clause.length)]));consider(x)}
     q=demand(Math.floor(B.left/Math.min(4,12-k)),x);if(q.hit!==undefined)return hit(q.hit,'learned-demand');
    }
-   return {status:'UNKNOWN',work:cap-B.left,stats,incumbent:String(best)};
-  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+   return {status:'UNKNOWN',work:cap-B.left,stats,incumbent:String(best),...proofResult()};
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats,...proofResult()};throw e}
  }
 
  function completionPortfolio(n,input,cap){
@@ -1518,6 +1622,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='switch-factored')return switchAcquire(n,input,cap,'factored');
  if(mode==='switch-no-learn')return switchAcquire(n,input,cap,false);
  if(mode==='switch-acquire')return switchAcquire(n,input,cap);
  if(mode==='binary-demand')return binaryDemandWalk(n,input,cap);
@@ -1971,7 +2076,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {wideBoundarySource,wideBoundaryCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,factoredCampaign,replayFactoredLedger,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -2000,7 +2105,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--wide-boundary")console.log(JSON.stringify(module.exports.wideBoundaryCampaign()));
+  if(process.argv[2]==="--factored-campaign")console.log(JSON.stringify(module.exports.factoredCampaign()));
+  else if(process.argv[2]==="--wide-boundary")console.log(JSON.stringify(module.exports.wideBoundaryCampaign()));
   else if(process.argv[2]==="--switching-campaign")console.log(JSON.stringify(module.exports.switchingCampaign()));
   else if(process.argv[2]==="--binary-completion")console.log(JSON.stringify(module.exports.binaryCompletionCampaign()));
   else if(process.argv[2]==="--forest-campaign")console.log(JSON.stringify(module.exports.forestCampaign()));
