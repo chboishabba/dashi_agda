@@ -7,12 +7,13 @@
     "removed": 650,
     "deficient": 179,
     "conditional": 335,
+    "rejected": 1279,
     "stars": [
       {
         "n": 9,
         "k": 4,
         "density": "1/2^4",
-        "local": 15286,
+        "local": 17234,
         "global": "UNKNOWN",
         "stats": {
           "nodes": 0,
@@ -32,7 +33,7 @@
         "n": 17,
         "k": 8,
         "density": "1/2^8",
-        "local": 60000,
+        "local": 67252,
         "global": "UNKNOWN",
         "stats": {
           "nodes": 0,
@@ -52,7 +53,7 @@
         "n": 33,
         "k": 16,
         "density": "1/2^16",
-        "local": 272708,
+        "local": 300648,
         "global": "UNKNOWN",
         "stats": {
           "nodes": 0,
@@ -72,7 +73,7 @@
         "n": 65,
         "k": 32,
         "density": "1/2^32",
-        "local": 1434956,
+        "local": 1544592,
         "global": "UNKNOWN",
         "stats": {
           "nodes": 0,
@@ -94,7 +95,7 @@
     "sums": {
       "conditional-normal": {
         "witness": 0,
-        "work": 47997801
+        "work": 47998337
       },
       "switch-factored-wide": {
         "witness": 22,
@@ -108,7 +109,7 @@
         "m": 68,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999998
+          "work": 1999991
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -140,7 +141,7 @@
         "m": 68,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999996
+          "work": 1999992
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -172,7 +173,7 @@
         "m": 68,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999994
+          "work": 1999997
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -204,7 +205,7 @@
         "m": 68,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999955
+          "work": 1999999
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -236,7 +237,7 @@
         "m": 102,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999987
+          "work": 1999989
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -268,7 +269,7 @@
         "m": 102,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999986
+          "work": 1999997
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -300,7 +301,7 @@
         "m": 102,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999985
+          "work": 1999996
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -332,7 +333,7 @@
         "m": 102,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999998
+          "work": 1999997
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -364,7 +365,7 @@
         "m": 136,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999951
+          "work": 1999983
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -396,7 +397,7 @@
         "m": 136,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999973
+          "work": 1999967
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -428,7 +429,7 @@
         "m": 136,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999978
+          "work": 1999984
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -460,7 +461,7 @@
         "m": 136,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999982
+          "work": 1999973
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -492,7 +493,7 @@
         "m": 204,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999472
+          "work": 1999941
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -524,7 +525,7 @@
         "m": 204,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999746
+          "work": 2000000
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -556,7 +557,7 @@
         "m": 204,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999437
+          "work": 1999952
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -588,7 +589,7 @@
         "m": 204,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999848
+          "work": 2000000
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -632,7 +633,7 @@
         "m": 273,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999944
+          "work": 1999951
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -664,7 +665,7 @@
         "m": 273,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999971
+          "work": 1999756
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -696,7 +697,7 @@
         "m": 273,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999956
+          "work": 1999909
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -745,7 +746,7 @@
         "m": 273,
         "conditional-normal": {
           "status": "UNKNOWN",
-          "work": 1999986
+          "work": 1999305
         },
         "switch-factored-wide": {
           "status": "WITNESS",
@@ -993,5 +994,5 @@
       }
     ]
   },
-  "scope": "Fetched JS in V8. Rado exchange adapted from check_pnp_normal_transversal.py. Separator heuristic bounded depth 3; all misses UNKNOWN. Logical charges, not physical time."
+  "scope": "Fetched JS in V8, independent source-bound transversal receiver; logical work, not physical time. Previous pre-replay results retained in parent commit."
 }
