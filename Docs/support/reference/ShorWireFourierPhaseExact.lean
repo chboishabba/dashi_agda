@@ -417,6 +417,98 @@ theorem wireTrace_fourier (e : ℕ) (a w : ℂ) (h : WireRoot e w)
       ∑ x : Word e, a^e*w^(wordValue e x*reverseValue e y)*v x := by
   rw [wireTrace_exact,wireRun_fourier e a w h]
 
+-- Typed instruction reification, following the Blaze Kept -> typed
+-- graph donor's explicit operands and source origins. No Blaze
+-- compilation or arbitrary Rust/body admission is asserted here.
+inductive Control : ℕ → Type where
+  | here (n : ℕ) : Control (n+1)
+  | there {n : ℕ} : Control n → Control (n+1)
+
+def controls : (n : ℕ) → List (Control n)
+  | 0 => []
+  | n+1 => Control.here n :: (controls n).map Control.there
+
+def controlAddress : {n : ℕ} → Control n → ℕ
+  | _, .here n => n
+  | _, .there c => controlAddress c
+
+def controlPhase : {n : ℕ} → Control n → ℂ → PhaseLeaf n
+  | _, .here n, w => fun b x => w^(bval b*bval (head x)*2^n)
+  | _, .there c, w => fun b x => controlPhase c w b (tail x)
+
+theorem controlAddress_bound {n : ℕ} (c : Control n) :
+    controlAddress c < n := by
+  induction c with
+  | here n => simp [controlAddress]
+  | there c ih => exact Nat.lt.step ih
+
+theorem controls_phase (n : ℕ) (w : ℂ) :
+    (controls n).map (fun c => controlPhase c w) = phaseLeaves n w := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [controls,phaseLeaves,List.map_cons,List.map_map,Function.comp_def,controlPhase]
+    rw [← ih,List.map_map]
+    rfl
+
+inductive WireInstruction : ℕ → Type where
+  | H (n : ℕ) : WireInstruction (n+1)
+  | CP {n : ℕ} : Control n → WireInstruction (n+1)
+  | under {n : ℕ} : WireInstruction n → WireInstruction (n+1)
+
+def instructionOp (a : ℂ) : {n : ℕ} → WireInstruction n → ℂ → WireOperator n
+  | _, .H _, _ => hadamardHead a
+  | _, .CP c, w => phaseOp (controlPhase c w)
+  | _, .under g, w => liftTail (instructionOp a g (w^2))
+
+def compileInstructions : (n : ℕ) → List (WireInstruction n)
+  | 0 => []
+  | n+1 => (WireInstruction.H n :: (controls n).map WireInstruction.CP) ++
+      (compileInstructions n).map WireInstruction.under
+
+theorem compileInstructions_semantics (n : ℕ) (a w : ℂ) :
+    (compileInstructions n).map (fun g => instructionOp a g w) = wireTrace n a w := by
+  induction n generalizing w with
+  | zero => rfl
+  | succ n ih =>
+    simp only [compileInstructions,wireTrace,List.map_append,List.map_cons,
+      List.map_map,Function.comp_def,instructionOp]
+    rw [← controls_phase n w, List.map_map, ← ih (w^2), List.map_map]
+    rfl
+
+-- Explicit LSB addresses plus exponent relative to the original
+-- Fourier root. No type-erasing function object crosses this ABI.
+inductive AddressTag where
+  | H (target : ℕ)
+  | CP (target control exponent : ℕ)
+  deriving DecidableEq, Repr
+
+def addressTag : {n : ℕ} → WireInstruction n → AddressTag
+  | _, .H n => .H n
+  | _, @WireInstruction.CP n c => .CP n (controlAddress c) (2^controlAddress c)
+  | _, .under g =>
+    match addressTag g with
+    | .H t => .H t
+    | .CP t c p => .CP t c (2*p)
+
+def addressTrace (n : ℕ) : List AddressTag :=
+  (compileInstructions n).map addressTag
+
+theorem addressTrace_count (n : ℕ) :
+    (addressTrace n).length = wireCoreCount n := by
+  have h := congrArg List.length (compileInstructions_semantics n 1 1)
+  simpa [addressTrace,wireTrace_count] using h
+
+theorem instructionReplay_fourier (n : ℕ) (a w : ℂ) (h : WireRoot n w)
+    (v : State n) (y : Word n) :
+    replay ((compileInstructions n).map (fun g => instructionOp a g w)) v y =
+      ∑ x : Word n, a^n*w^(wordValue n x*reverseValue n y)*v x := by
+  rw [compileInstructions_semantics,wireTrace_fourier n a w h]
+
+#print axioms compileInstructions_semantics
+#print axioms instructionReplay_fourier
+#print axioms addressTrace_count
+
 -- Explicit finite input and reversed-output address charts.
 -- No cardinality-only existence assumption is needed: every
 -- address is constructed recursively by quotient/remainder.
