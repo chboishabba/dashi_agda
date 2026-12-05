@@ -1283,3 +1283,69 @@ patchBackZeroRun : (p : SearchCode) (w v : Leaves.Word)
 patchBackZeroRun p w v (TM.standard-configuration ls q a rs)
   rewrite patchBackZeroTransition p w v a =
     Run.standardRunStep refl Run.standardRunDone
+
+
+------------------------------------------------------------------------
+-- §53: finite exception fold on the actual coded patchFinite program.
+-- The clock surcharge is constant per literal entry. The two remaining
+-- local premises are explicitly the paid hit and preservation (including
+-- mismatch reset) of the scheduled patchOne execution.
+------------------------------------------------------------------------
+
+patchEntryCharge : Leaves.Word → Leaves.Word → Nat
+patchEntryCharge w v =
+  L.length w + L.length w + L.length v + L.length v + 5
+
+patchFoldFuel : List (Leaves.Word × Leaves.Word) → Nat → Nat
+patchFoldFuel [] t = t
+patchFoldFuel ((w , v) ∷ es) t =
+  patchFoldFuel es t + patchEntryCharge w v
+
+EntrySound : Leaves.Word × Leaves.Word → Set
+EntrySound (w , v) = (f : Leaves.Source) →
+  Binary.encodeFormulaBits f ≡ w → Leaves.Valid f v
+
+data EntriesSound : List (Leaves.Word × Leaves.Word) → Set where
+  soundNil : EntriesSound []
+  soundCons : ∀ {e es} → EntrySound e → EntriesSound es →
+    EntriesSound (e ∷ es)
+
+-- Local obligations remain indexed by the actual program, input, fuel
+-- and original verifier. No assumption of an arbitrary output function.
+record PatchStepPaid : Set where
+  field
+    paidHit : (p : SearchCode) (w v : Leaves.Word)
+      (f : Leaves.Source) (t : Nat) →
+      Binary.encodeFormulaBits f ≡ w → Leaves.Valid f v →
+      Leaves.verify f (execute (patchOne p w v)
+        (t + patchEntryCharge w v) f) ≡ true
+    paidPreserve : (p : SearchCode) (w v : Leaves.Word)
+      (f : Leaves.Source) (t : Nat) → EntrySound (w , v) →
+      Leaves.verify f (execute p t f) ≡ true →
+      Leaves.verify f (execute (patchOne p w v)
+        (t + patchEntryCharge w v) f) ≡ true
+
+patchFoldPreserve : (paid : PatchStepPaid) (p : SearchCode)
+  (es : List (Leaves.Word × Leaves.Word)) →
+  EntriesSound es → (f : Leaves.Source) (t : Nat) →
+  Leaves.verify f (execute p t f) ≡ true →
+  Leaves.verify f (execute (patchFinite p es)
+    (patchFoldFuel es t) f) ≡ true
+patchFoldPreserve paid p [] soundNil f t good = good
+patchFoldPreserve paid p ((w , v) ∷ es) (soundCons entry tail) f t good =
+  PatchStepPaid.paidPreserve paid (patchFinite p es) w v f
+    (patchFoldFuel es t) entry (patchFoldPreserve paid p es tail f t good)
+
+patchFoldMember : (paid : PatchStepPaid) (p : SearchCode)
+  (es : List (Leaves.Word × Leaves.Word)) →
+  EntriesSound es → (f : Leaves.Source) (v : Leaves.Word) (t : Nat) →
+  Leaves.Valid f v →
+  Canonical.Member (Binary.encodeFormulaBits f , v) es →
+  Leaves.verify f (execute (patchFinite p es)
+    (patchFoldFuel es t) f) ≡ true
+patchFoldMember paid p _ (soundCons entry tail) f v t good Canonical.here =
+  PatchStepPaid.paidHit paid _ (Binary.encodeFormulaBits f) v f _ refl good
+patchFoldMember paid p ((w , u) ∷ es) (soundCons entry tail) f v t good
+  (Canonical.there h) =
+  PatchStepPaid.paidPreserve paid (patchFinite p es) w u f
+    (patchFoldFuel es t) entry (patchFoldMember paid p es tail f v t good h)
