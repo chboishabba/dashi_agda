@@ -123,6 +123,36 @@ def selftest(integration=False):
     print('PASS',chains,'ambient chains;',negative,'refusals;',modal,'inverse groups; integration=',integration)
 
 
+def same_object_test(integration=False):
+    # One ambient complex, actual mapped chain columns, common synthetic source.
+    G,C,g,c,H,E,F,V,T,D=fixture(3,3); n=len(G)
+    s=np.zeros(len(c),int); s[0]=1; zero=np.zeros_like(s)
+    cols=[]; spans=[]
+    for k,(sf,w) in enumerate(((s,[0,0]),(zero,[1,0]),(zero,[0,1]))):
+        spec,b=ambient_spec(G,C,g,c,H,E,F,V,T,sf,w,str(k))
+        if integration:
+            bb,_=ambient_port(G,C,['unused']*G.shape[1],g,c,H,E,F,V,T,sf,w,str(k))
+            assert np.array_equal(bb[:,0],b)
+        cols.append(np.asarray(b,float)); spans.append(spec['surface'])
+    B=np.column_stack(cols); S=np.column_stack(spans)
+    assert np.array_equal(C.T@S,B) and not np.any(G.T@B)
+    p=E@D[:,0]; P=(p/np.linalg.norm(p))[:,None]
+    M=np.eye(n); loss=np.eye(n); J=np.zeros((n,n)); omega=.7
+    a=np.ones((1,1),complex); A=loss-J+P@P.T+1j*omega*M; drive=2*P@a
+    z=reverse_one_port(A,B,drive)
+    base=reverse_one_port(A,B[:,:1],drive)
+    period=reverse_one_port(A,B[:,1:2],drive)
+    assert np.isclose(base['work'],0) and 0<period['work']<=z['work']+1e-10
+    assert np.allclose(C.T@S@z['coeff'],z['port'])
+    if integration:
+        from solar_earth_p0_receiver_geometry import compare
+        for r in (base,period,z):
+            y=compare(M,loss,J,P,r['port'][:,None],a,omega,np.array([[r['admittance']]]))
+            assert np.isclose(y['load_input'],r['work']) and abs(y['residual'])<1e-9
+    print('same-object synthetic work:',base['work'],period['work'],z['work'])
+
+
 if __name__=='__main__':
     import sys
     selftest('--integration' in sys.argv)
+    same_object_test('--integration' in sys.argv)
