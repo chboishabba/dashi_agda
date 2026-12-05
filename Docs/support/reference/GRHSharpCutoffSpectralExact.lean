@@ -10,7 +10,7 @@ finite window proof follows Zeta23.Tail.LocalCount.ofWindowCount.
 The global quantitative infinite sum is a subsequent obligation. -/
 noncomputable section
 namespace Dashi.GRHSharpCutoffExact
-open Complex Set MeasureTheory Zeta23 Zeta23.ThmE
+open Complex Set MeasureTheory Zeta23 Zeta23.ThmE Zeta23.ThmE.GammaChi
 open scoped BigOperators
 
 -- Preserve q dependence rather than replacing it by a q-dependent A0.
@@ -180,5 +180,49 @@ theorem muq_outer_bound {κ q : ℕ} (hκ : κ ≤ 1) (hq : 1 ≤ q)
     _ ≤ 20/(2*Real.pi)+(Real.log q+Real.log |t|+|Real.log (2*Real.pi)|)/(2*Real.pi) :=
       add_le_add (hst.trans he) hmodel
     _ = _ := by ring
+
+
+
+-- Inner Gamma interval. The lower bound at zero and the actual monotone
+-- even density reduce the entire core to the already owned endpoint 1.
+theorem muq_core_bound {κ q : ℕ} (hκ : κ ≤ 1) (hq : 1 ≤ q)
+    (t : ℝ) (ht : |t| ≤ 1) :
+    |muq κ q t| ≤ 1 + (Real.log q +
+      |Real.log (2*Real.pi)| + 20)/(2*Real.pi) := by
+  have he : muq κ q t = muq κ q |t| := by
+    rcases le_or_gt 0 t with h | h
+    · rw [abs_of_nonneg h]
+    · rw [abs_of_neg h, GammaChi.muq_even hκ]
+  have hlo : (-1:ℝ) ≤ muq κ q t :=
+    (GammaChi.neg_one_lt_muq_zero hκ hq).le.trans (GammaChi.muq_zero_le hκ t)
+  have hhi : muq κ q t ≤ muq κ q 1 := by
+    rw [he]
+    exact GammaChi.muq_monotoneOn hκ (Set.mem_Ici.mpr (abs_nonneg t))
+      (Set.mem_Ici.mpr (by norm_num)) ht
+  have h1 := muq_outer_bound hκ hq 1 (by norm_num)
+  simp only [abs_one, Real.log_one, add_zero] at h1
+  have hqlog : 0 ≤ Real.log q := Real.log_nonneg (by exact_mod_cast hq)
+  have hB : 0 ≤ (Real.log q+|Real.log (2*Real.pi)|+20)/(2*Real.pi) := by positivity
+  apply abs_le.mpr
+  constructor
+  · linarith
+  · linarith [hhi.trans ((le_abs_self _).trans h1)]
+
+-- A single logarithmic majorant covers the actual density on all ℝ.
+theorem muq_global_log_bound {κ q : ℕ} (hκ : κ ≤ 1) (hq : 1 ≤ q)
+    (t : ℝ) :
+    |muq κ q t| ≤ (Real.log q + |Real.log (2*Real.pi)| + 20 +
+      2*Real.pi + Real.log (max 1 |t|))/(2*Real.pi) := by
+  have hp : 0 < 2*Real.pi := by positivity
+  by_cases ht : |t| ≤ 1
+  · rw [max_eq_left ht, Real.log_one, add_zero]
+    have h := muq_core_bound hκ hq t ht
+    convert h using 1
+    field_simp [hp.ne'] <;> ring
+  · have h : 1 ≤ |t| := by linarith
+    rw [max_eq_right h]
+    apply (muq_outer_bound hκ hq t h).trans
+    apply (div_le_div_iff_of_pos_right hp).2
+    linarith
 
 end Dashi.GRHSharpCutoffExact
