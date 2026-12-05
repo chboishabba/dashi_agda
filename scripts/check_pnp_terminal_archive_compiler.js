@@ -460,5 +460,69 @@ function cookCNFPhysicalCampaign(){
  return {states:P.states.length,alphabet:P.data.length+1,checks,bitChecks,maxSteps,rows}
 }
 
-module.exports={cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
-if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
+
+/* Fixed size-only unary clock emitter c*(L+1)^d. The d digits
+   are marker tracks over the existing L+1 source positions
+   (B and each bit); coefficient and degree are CODE constants.
+   No unbounded arithmetic in a local instruction. */
+function polynomialClockLocal(c,d){
+ ck(Number.isSafeInteger(c)&&c>0&&Number.isSafeInteger(d)&&d>=0&&d<=8,'diagnostic code size');
+ const width=2**d,full=width-1,tag=(s,m)=>s+':'+m;
+ const data=['E','Z','U'];for(let s of ['B','0','1'])for(let m=0;m<width;m++)data.push(tag(s,m));
+ const parse=s=>s.includes(':')?[s[0],Number(s.slice(2))]:[s,0];
+ const entry='init';
+ function delta(q,s){
+  let [v,m]=parse(s);const go=(q,w=s,j=0)=>[q,w,j],bad=()=>go('reject');
+  let [p,j0]=q.split(':'),j=Number(j0);
+  switch(p){
+   case 'init':return v==='B'?go('setup',tag('B',full),1):bad();
+   case 'setup':return s==='E'?go('putZ',s,1):go(q,s,1);
+   case 'putZ':return s==='_'?go('emit:0','Z'):bad();
+   case 'emit':
+    return s==='Z'?go(j+1===c?'newZ':'emit:'+(j+1),'U',1):
+      s==='_'?go(j+1===c?'newZ':'emit:'+(j+1),'U',1):go(q,s,1);
+   case 'newZ':return go('back','Z',-1);
+   case 'back':return v==='B'?go(d===0?'done':'digit:0'):go(q,s,-1);
+   case 'digit':
+    if(v==='E')return bad();
+    return (m&(1<<j))?go('advance:'+j,tag(v,m^(1<<j)),1):go(q,s,1);
+   case 'advance':
+    return v==='E'?go('carry:'+j,s,-1):go('startEmit',tag(v,m|(1<<j)),-1);
+   case 'carry':
+    if(v!=='B')return go(q,s,-1);
+    return go(j+1===d?'done':'digit:'+(j+1),tag(v,m|(1<<j)));
+   case 'startEmit':return s==='Z'?go('emit:0'):go(q,s,1);
+   default:return bad()
+  }
+ }
+ const states=[entry],seen=new Set(states),rules=new Map();
+ for(let i=0;i<states.length;i++)for(let s of ['_',...data]){
+  let z=delta(states[i],s);
+  if(z[0]!=='done'&&z[0]!=='reject'&&!seen.has(z[0])){seen.add(z[0]);states.push(z[0])}
+  rules.set(states[i]+'|'+s,z)
+ }
+ return {states,data,entry,tag,delta:(q,s)=>rules.get(q+'|'+s)}
+}
+function polynomialClockCampaign(){
+ let checks=0,markers=0,rows=[];
+ for(let c of [1,2,3])for(let d=0;d<=3;d++){
+  let P=polynomialClockLocal(c,d);
+  for(let L=0;L<=8;L++){
+   let word=seq(L).map(i=>String(i%2)),S=new Map([[0,P.tag('B',0)],...word.map((v,i)=>[i+1,P.tag(v,0)]),[L+1,'E']]);
+   let h=0,q=P.entry,t=0,T=c*(L+1)**d;
+   while(q!=='done'&&q!=='reject'){
+    ck(h>=0&&t<100000000,'physical clock emitter bound');let z=P.delta(q,S.get(h)??'_');ck(z);q=z[0];S.set(h,z[1]);h+=z[2];t++
+   }
+   ck(q==='done'&&h===0,'clock full odometer return');
+   ck(S.get(0)===P.tag('B',2**d-1)&&word.every((v,i)=>S.get(i+1)===P.tag(v,0)),'clock source and wrap invariant');
+   for(let i=0;i<T;i++)ck(S.get(L+2+i)==='U','literal unary clock');
+   ck(S.get(L+2+T)==='Z','exact clock delimiter');
+   ck(t<=20*(d+1)*(L+T+2)*(T+1),'clock physical bound');checks++;markers+=T;
+   if(c===3&&d===3)rows.push({L,T,steps:t,states:P.states.length,alphabet:P.data.length+1})
+  }
+ }
+ return {checks,markers,rows}
+}
+
+module.exports={polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--polynomial-clock'?polynomialClockCampaign():process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
