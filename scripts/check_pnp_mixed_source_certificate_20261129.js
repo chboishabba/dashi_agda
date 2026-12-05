@@ -1755,6 +1755,24 @@ function projectionCampaign(){
    for(;;){B.pay();chosen.set(j,row);let p=prev.get(j);if(p===null)break;[j,row]=p}
   }
  }
+
+ // Independent sufficient receipt for optimum partial transversal
+ // and sound deficient-core reopening. No exchange trace is trusted.
+ function verifyNormalTransversal(n,H,T,B){
+  if(!T||!(T.chosen instanceof Map)||!(T.R instanceof Set))return false;
+  let A=[],U=[],S=0;
+  for(let j of T.R){B.pay();if(!Number.isSafeInteger(j)||j<0||j>=H.length)return false;
+   for(let [a] of H[j]){B.pay(n+1);U.push([a,0])}}
+  for(let [j,row] of T.chosen){B.pay();
+   if(!Number.isSafeInteger(j)||j<0||j>=H.length||!Array.isArray(row)||row.length!==2||typeof row[0]!=='bigint'||!row[0])return false;
+   if(!H[j].some(([a,b])=>{B.pay(n+1);return a===row[0]&&b===row[1]}))return false;
+   A.push([row[0],0]);S+=Number(T.R.has(j))
+  }
+  for(let j=0;j<H.length;j++){B.pay();if(!T.R.has(j)&&!T.chosen.has(j))return false}
+  let E=basis(n,A,B),V=basis(n,U,B);
+  return E.rank===A.length&&V.rank===S&&V.rank===T.rank&&T.R.size-V.rank===H.length-A.length
+ }
+
  function transversalReopen(n,H,T,x,B){
   let K=flatKernel(n,B),R=[...T.R],P=[];
   for(let j of R)for(let [a] of H[j]){B.pay(n+1);P.push([a,par(a&x)])}
@@ -1765,7 +1783,9 @@ function projectionCampaign(){
  function transversalKernel(n,H,B,consume,stats){
   const K=flatKernel(n,B);H=K.clean(H);
   if(H.some(R=>!R.length))return null;
-  let T=normalTransversal(n,H,B),core=[...T.R].map(j=>H[j]);
+  let T=normalTransversal(n,H,B);
+  ck(verifyNormalTransversal(n,H,T,B),'independent transversal receipt');
+  let core=[...T.R].map(j=>H[j]);
   stats.transversalCalls=(stats.transversalCalls||0)+1;
   stats.transversalRank=(stats.transversalRank||0)+T.chosen.size;
   stats.removedFlats=(stats.removedFlats||0)+H.length-core.length;
@@ -1802,10 +1822,15 @@ function projectionCampaign(){
   },stats)
  }
  function transversalCampaign(){
-  let seed=57369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,subsets=0,reopens=0,witnesses=0,removed=0,deficient=0,conditional=0;
+  let seed=57369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,subsets=0,reopens=0,witnesses=0,removed=0,deficient=0,conditional=0,rejected=0;
   for(let n=1;n<=7;n++)for(let t=0;t<64;t++){
    let B=new Work(100000000),K=flatKernel(n,B),H=seq(rnd(9)).map(()=>K.canon(seq(1+rnd(3)).map(()=>[BigInt(rnd(1<<n)),rnd(2)]))).filter(R=>R!==null);
    let T=normalTransversal(n,H,B),max=0;
+   ck(verifyNormalTransversal(n,H,T,B),'independent control receipt');
+   ck(!verifyNormalTransversal(n,H,{...T,rank:T.rank+1},B),'bad rank');rejected++;
+   ck(!verifyNormalTransversal(n,H,{...T,R:new Set([...T.R,H.length])},B),'bad index');rejected++;
+   if(T.chosen.size){let bad=new Map(T.chosen),j=[...bad.keys()][0];bad.set(j,[0n,0]);
+     ck(!verifyNormalTransversal(n,H,{...T,chosen:bad},B),'bad representative');rejected++}
    for(let mask=0;mask<(1<<H.length);mask++){
     let J=H.filter((_,i)=>mask>>i&1),U=basis(n,J.flatMap(R=>R.map(([a])=>[a,0])),B);max=Math.max(max,J.length-U.rank);subsets++
    }
@@ -1831,7 +1856,7 @@ function projectionCampaign(){
    let global=affineDensityAcquire(n,F,20000000,2,true);
    stars.push({n,k,density:'1/2^'+k,local:local.work,global:global.status,stats:local.stats})
   }
-  return {cases,subsets,reopens,witnesses,removed,deficient,conditional,stars}
+  return {cases,subsets,reopens,witnesses,removed,deficient,conditional,rejected,stars}
  }
 
  function densityCampaign(){
