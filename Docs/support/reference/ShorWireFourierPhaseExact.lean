@@ -976,7 +976,7 @@ def terminalReplay (n : ℕ) : (k : ℕ) → 2*k≤n → WireOperator n
 theorem terminalReplay_prefix (n k : ℕ) (hk : 2*k≤n)
     (v : State n) (x : Word n) :
     terminalReplay n k hk v x = v (prefixWord n k hk x) := by
-  induction k with
+  induction k generalizing x with
   | zero => rfl
   | succ k ih =>
     rw [terminalReplay,ih (by omega)]
