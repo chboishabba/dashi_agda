@@ -708,5 +708,18 @@
     },
     "verification": "Executed local finite exact algebra; ordinary proof sources pending independent review and kernel; no CI.",
     "concurrentDonor": "b14da4bf97ef0e4a834e5ead672f0b415ff03b46"
+  },
+  "latestMixedLevelGeneratedDefectsAndBridgeObstruction": {
+    "base": "ba78bc871c4e6c66fc4f3b326f955fd490795e74",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §35",
+    "physicalOwner": "Docs/physics/YMClayTerminalSlabSameHCurvature20261204.md §18",
+    "scope": "Actual mixed-level coarse curvature and relative-link sparse witness control through J <= (1-epsilon) log_A beta, no J factor per root; actual fundamental SU(N>=5) conditional bridge central wells disprove coupling-independent uniform local Poincare extension. Full generated interaction invariant, running, nonlinear residual and retained physical decay and A/C remain open. Concurrent physical §18 owns the stronger exact all-group conditional refresh capacity and central-well obstruction; no duplicate proof section added.",
+    "regression": {
+      "checks": 5249,
+      "blob": "c55c49219a51a81aa0586893dcdfcc7baedd11d4",
+      "path": "scripts/check_ym_mixed_level_defects.py"
+    },
+    "verification": "Local finite comparator and exact symbolic algebra only; ordinary analytical proofs pending independent review/kernel; no CI.",
+    "concurrentPhysicalDonor": "a0709a759441c041edbba87dcab48851d0852bd5"
   }
 }
