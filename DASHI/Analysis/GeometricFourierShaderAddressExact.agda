@@ -3,7 +3,9 @@ module DASHI.Analysis.GeometricFourierShaderAddressExact where
 -- Original quotient constructors, literal linear addresses, and signed
 -- character pairing. Do not import a second group law for Smith ranks.
 open import DASHI.Core.Prelude
-open import Data.Nat.DivMod using (_%_; _/_; m%n<n; m≡m%n+[m/n]*n)
+open import Data.Nat.DivMod using (_%_; _/_; m%n<n; m≡m%n+[m/n]*n;
+  +-distrib-/-∣ʳ; m<n⇒m/n≡0; m*n/n≡m; [m+kn]%n≡m%n; m<n⇒m%n≡m)
+open import Data.Nat.Divisibility using (divides)
 open import Data.Nat.Solver using (module +-*-Solver)
 open +-*-Solver using () renaming (solve to nsolve; con to ncon; _:+_ to _n+_; _:*_ to _n*_; _:=_ to _n=_)
 import Data.Integer as Z
@@ -18,8 +20,24 @@ import DASHI.Analysis.GeometricFourierFibreCacheExact as FC
 address : Nat → Nat → Nat → Nat
 address d y z = y + z * suc d
 
--- Reuse the actual Euclidean codec (already in master).
-import DASHI.Foundations.BishopPiDecimalSourceCarryExact as E
+-- Same stdlib Euclidean codec as the original Paper9 branch owner,
+-- without an import across two unmerged branches. No new axiom.
+module E where
+  quot rem : Nat → Nat → Nat
+  quot a d = a / suc d
+  rem a d = a % suc d
+
+  decompose : ∀ a d → a ≡ rem a d + quot a d * suc d
+  decompose a d = m≡m%n+[m/n]*n a (suc d)
+
+  readQuot : ∀ q r d → r < suc d → quot (r + q * suc d) d ≡ q
+  readQuot q r d bound
+    rewrite +-distrib-/-∣ʳ r (divides q refl)
+          | m<n⇒m/n≡0 bound | m*n/n≡m q (suc d) = refl
+
+  readRem : ∀ q r d → r < suc d → rem (r + q * suc d) d ≡ r
+  readRem q r d bound =
+    trans ([m+kn]%n≡m%n r q (suc d)) (m<n⇒m%n≡m bound)
 
 relativeRead : ∀ d y z → y < suc d →
   (E.rem (address d y z) d ≡ y) × (E.quot (address d y z) d ≡ z)
@@ -40,7 +58,7 @@ relativeBound : ∀ d y z S → y < suc d → z < S → address d y z < S * suc 
 relativeBound d y z S yb zb =
   <-≤-trans (+-mono-<-≤ yb ≤-refl)
     (subst (_≤ S * suc d) (sym (nsolve 2 (λ z q → (ncon 1 n+ z) n* q n= q n+ z n* q) refl z (suc d)))
-      (*-monoʳ-≤ (suc d) zb))
+      (*-monoˡ-≤ (suc d) zb))
 
 -- Literal packed lane and workgroup partition are the same chart:
 -- slot=part+parts*label, then lane+lanes*slot.
