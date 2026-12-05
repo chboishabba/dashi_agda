@@ -1519,3 +1519,114 @@ patchBackPredTransition p w v i a
         | splitRightExact {m = phaseWidth w}
             (Mode.embedRight {m = phaseWidth v} {n = phaseWidth v} (Fin.suc i))
         | splitRightExact {m = phaseWidth v} {n = phaseWidth v} (Fin.suc i) = refl
+
+
+-- The literal scheduled rewind run, by natural index with a finite
+-- slot witness. This avoids recursion on a nonstructural weakened Fin.
+private
+  weakenPhaseIndex : ∀ {n : Nat} (i : Fin.Fin n) →
+    Fin.toℕ (weakenPhase i) ≡ Fin.toℕ i
+  weakenPhaseIndex {zero} ()
+  weakenPhaseIndex {suc n} Fin.zero = refl
+  weakenPhaseIndex {suc n} (Fin.suc i) = cong suc (weakenPhaseIndex i)
+
+  phaseConfig : ∀ {State Symbol : Set}
+    {m : TM.StandardSingleTapeMachine State Symbol} →
+    State → TM.StandardConfiguration m → TM.StandardConfiguration m
+  phaseConfig q c = TM.standard-configuration
+    (TM.left c) q (TM.scanned c) (TM.right c)
+
+  phaseLeft : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) →
+    State → TM.StandardConfiguration m → TM.StandardConfiguration m
+  phaseLeft m q c = TM.standardApplyTransition m c
+    (TM.standard-transition q (TM.scanned c) Local.moveLeft)
+
+  phaseRewindEnd : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q : State) →
+    Nat → TM.StandardConfiguration m → TM.StandardConfiguration m
+  phaseRewindEnd m q zero c = phaseConfig q c
+  phaseRewindEnd m q (suc k) c = phaseRewindEnd m q k (phaseLeft m q c)
+
+  phaseLeftRestate : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (c : TM.StandardConfiguration m) →
+    phaseLeft m q (phaseConfig r c) ≡ phaseLeft m q c
+  phaseLeftRestate m q r (TM.standard-configuration [] s a rs) = refl
+  phaseLeftRestate m q r (TM.standard-configuration (l ∷ ls) s a rs) = refl
+
+  phaseRewindRestate : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    phaseRewindEnd m q k (phaseConfig r c) ≡ phaseRewindEnd m q k c
+  phaseRewindRestate m q r zero c = refl
+  phaseRewindRestate m q r (suc k) c
+    rewrite phaseLeftRestate m q r c = refl
+
+  phaseLeftTarget : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (c : TM.StandardConfiguration m) →
+    phaseConfig q (phaseLeft m r c) ≡ phaseLeft m q c
+  phaseLeftTarget m q r (TM.standard-configuration [] s a rs) = refl
+  phaseLeftTarget m q r (TM.standard-configuration (l ∷ ls) s a rs) = refl
+
+  phaseRewindTarget : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    phaseRewindEnd m q k (phaseLeft m r c) ≡
+      phaseRewindEnd m q k (phaseLeft m q c)
+  phaseRewindTarget m q r k c =
+    trans (sym (phaseRewindRestate m q q k (phaseLeft m r c)))
+      (cong (phaseRewindEnd m q k) (phaseLeftTarget m q r c))
+
+  scheduledRewind : ∀ {State Symbol : Set} {n : Nat}
+    (m : TM.StandardSingleTapeMachine State Symbol)
+    (slot : Fin.Fin (suc n) → State) →
+    (∀ (i : Fin.Fin n) a →
+      TM.transition m (slot (Fin.suc i)) a ≡
+      just (TM.standard-transition (slot (weakenPhase i)) a Local.moveLeft)) →
+    (k : Nat) (i : Fin.Fin (suc n)) → Fin.toℕ i ≡ k →
+    (c : TM.StandardConfiguration m) →
+    Run.StandardExactRun m k (phaseConfig (slot i) c)
+      (phaseRewindEnd m (slot Fin.zero) k c)
+  scheduledRewind m slot pred zero Fin.zero eq c = Run.standardRunDone
+  scheduledRewind m slot pred zero (Fin.suc i) () c
+  scheduledRewind m slot pred (suc k) Fin.zero () c
+  scheduledRewind m slot pred (suc k) (Fin.suc i) eq c =
+    Run.standardRunStep edge
+      (subst (λ end → Run.StandardExactRun m k
+        (phaseConfig (slot (weakenPhase i)) next) end)
+        (phaseRewindTarget m (slot Fin.zero) (slot (weakenPhase i)) k c)
+        (scheduledRewind m slot pred k (weakenPhase i)
+          (trans (weakenPhaseIndex i) (sucInjective eq)) next))
+    where
+      sucInjective : ∀ {a b : Nat} → suc a ≡ suc b → a ≡ b
+      sucInjective refl = refl
+      next = phaseLeft m (slot (weakenPhase i)) c
+      edge : TM.standardNext m (phaseConfig (slot (Fin.suc i)) c) ≡
+        just (phaseConfig (slot (weakenPhase i)) next)
+      edge rewrite pred i (TM.scanned c)
+                 | phaseLeftRestate m (slot (weakenPhase i)) (slot (Fin.suc i)) c
+                 | phaseLeftTarget m (slot (weakenPhase i)) (slot (weakenPhase i)) c = refl
+
+patchFailRewindRun : (p : SearchCode) (w v : Leaves.Word)
+  (i : Fin.Fin (phaseWidth w))
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  Run.StandardExactRun (machine (patchOne p w v)) (Fin.toℕ i)
+    (phaseConfig (patchFailStateAt p w v i) c)
+    (phaseRewindEnd (machine (patchOne p w v))
+      (patchFailStateAt p w v Fin.zero) (Fin.toℕ i) c)
+patchFailRewindRun p w v i c =
+  scheduledRewind (machine (patchOne p w v)) (patchFailStateAt p w v)
+    (patchFailPredTransition p w v) (Fin.toℕ i) i refl c
+
+patchBackRewindRun : (p : SearchCode) (w v : Leaves.Word)
+  (i : Fin.Fin (phaseWidth v))
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  Run.StandardExactRun (machine (patchOne p w v)) (Fin.toℕ i)
+    (phaseConfig (patchBackStateAt p w v i) c)
+    (phaseRewindEnd (machine (patchOne p w v))
+      (patchBackStateAt p w v Fin.zero) (Fin.toℕ i) c)
+patchBackRewindRun p w v i c =
+  scheduledRewind (machine (patchOne p w v)) (patchBackStateAt p w v)
+    (patchBackPredTransition p w v) (Fin.toℕ i) i refl c
