@@ -2443,6 +2443,35 @@ module AtDimension (n : Nat) where
       ∀ t → OddLocalLaw t
     oddLawFromPrime primeBase t = oddLawAcc primeBase t (NI.<-wellFounded t)
 
+    -- The universal residual premise is now a PURE Nat-list
+    -- permutation theorem, independent of any reduced-ring object.
+    oddLawFromHistogram : (∀ t → Prime.Prime (oddOrder t) →
+      PrimeHistogram.Histogram t) → ∀ t → OddLocalLaw t
+    oddLawFromHistogram hist = oddLawFromPrime (λ t pr h c order cp →
+      PrimeHistogram.phase t (hist t pr) h c (primeOddLarge t pr) order cp)
+
+    -- Executable finite proof search along the SAME decreasing
+    -- decomposition. Failure is explicit, and no phase equality
+    -- is decided by inspecting a floating-point root.
+    oddLawMaybeAcc : ∀ t → Acc _<_ t → Maybe (OddLocalLaw t)
+    oddLawMaybeAcc t (acc smaller) with oddStep t
+    ... | unitStep refl = just (λ h c order cp → localOddOnePhase h c)
+    ... | primeStep pr with PrimeHistogram.histogram? t
+    ...   | nothing = nothing
+    ...   | just hist = just (λ h c order cp →
+      PrimeHistogram.phase t hist h c (primeOddLarge t pr) order cp)
+    oddLawMaybeAcc t (acc smaller) | squareStep u v vt eq
+      with oddLawMaybeAcc v (smaller vt)
+    ... | nothing = nothing
+    ... | just lower = just (oddLawSquare t u v eq lower)
+    oddLawMaybeAcc t (acc smaller) | coprimeStep u v ut vt cp eq
+      with oddLawMaybeAcc u (smaller ut) | oddLawMaybeAcc v (smaller vt)
+    ... | just left | just right = just (oddLawSplit t u v eq cp left right)
+    ... | _ | _ = nothing
+
+    oddLawMaybe : ∀ t → Maybe (OddLocalLaw t)
+    oddLawMaybe t = oddLawMaybeAcc t (NI.<-wellFounded t)
+
     -- Exact finite proof producer for the literal CRT address map.
     -- Independent finite decision; the uniform coprime path above
     -- does not rely on this search.
@@ -2738,6 +2767,22 @@ module AtDimension (n : Nat) where
   fromOddPrimeBase : (∀ t → Prime.Prime (FoldedMagnitude.oddOrder t) →
     FoldedMagnitude.OddLocalLaw t) → Admission
   fromOddPrimeBase base = fromOddLocalLaw (FoldedMagnitude.oddLawFromPrime base)
+
+  fromOddPrimeHistogram : (∀ t → Prime.Prime (FoldedMagnitude.oddOrder t) →
+    FoldedMagnitude.PrimeHistogram.Histogram t) → Admission
+  fromOddPrimeHistogram hist = fromOddLocalLaw (FoldedMagnitude.oddLawFromHistogram hist)
+
+  -- Concrete finite admission route. This is intentionally Maybe:
+  -- correctness of success does not assert totality for all primes.
+  admissionFromHistogram? : Maybe Admission
+  admissionFromHistogram? with FoldedMagnitude.enlargedConductor
+  ... | FoldedMagnitude.enlarged e t order cp
+    with FoldedMagnitude.oddLawMaybe t
+  ...   | nothing = nothing
+  ...   | just law = just (fromCoprimeCRT (twoPower (suc (suc e))) t order cp
+      (FoldedMagnitude.dyadicPhaseUniform e t order)
+      (law (twoPower (suc (suc e))) (twoPower (suc (suc e)))
+        (trans order (*-comm _ _)) (Cp.sym cp)))
 
   -- Original execution uses binary Fourier order. The odd conductor
   -- is then absent: the full Gauss sum is literally the dyadic factor.
