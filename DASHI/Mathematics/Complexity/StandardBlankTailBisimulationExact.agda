@@ -18,6 +18,7 @@ open import Data.Empty using (⊥; ⊥-elim)
 open import Data.Product using (_×_; _,_; Σ)
 open import Relation.Binary.PropositionalEquality using (sym; trans)
 
+import Data.List.Base as L
 import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as Local
 import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as Standard
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardRunExact as Run
@@ -487,3 +488,67 @@ scanRewindPhysical m q r (suc k) c =
       (readOnlyLeft m r (restate r (readOnlyRight m q c))) (restate r c)
     restore rewrite readOnlyLeftRestate m r r (readOnlyRight m q c) =
       readRightLeft m q r c
+
+
+------------------------------------------------------------------------
+-- §50: the physical write-right, delimiter-write, rewind geometry.
+-- Unlike read-only scan/rewind, this changes precisely the output prefix.
+-- The actual finite controller supplies its varying phase-state labels;
+-- the tape geometry here uses only the selected standard transitions.
+------------------------------------------------------------------------
+
+dropWritten : ∀ {Symbol : Set} → List Symbol → List Symbol → List Symbol
+dropWritten [] rs = rs
+dropWritten (b ∷ bs) [] = dropWritten bs []
+dropWritten (b ∷ bs) (r ∷ rs) = dropWritten bs rs
+
+writeRewind :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol) →
+  State → State → List Symbol → Standard.StandardConfiguration m →
+  Standard.StandardConfiguration m
+writeRewind m q r [] c =
+  Standard.standardApplyTransition m c
+    (Standard.standard-transition r (Standard.blank m) Local.stayPut)
+writeRewind m q r (b ∷ bs) c =
+  readOnlyLeft m r
+    (writeRewind m q r bs
+      (Standard.standardApplyTransition m c
+        (Standard.standard-transition q b Local.moveRight)))
+
+writtenConfig :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol) →
+  State → List Symbol → Standard.StandardConfiguration m →
+  Standard.StandardConfiguration m
+writtenConfig m r [] (Standard.standard-configuration ls s a rs) =
+  Standard.standard-configuration ls r (Standard.blank m) rs
+writtenConfig m r (b ∷ bs) (Standard.standard-configuration ls s a rs) =
+  Standard.standard-configuration ls r b
+    (L._++_ bs (Standard.blank m ∷ dropWritten (b ∷ bs) rs))
+
+writeRewindPhysical :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol)
+    (q r : State) (bs : List Symbol) (c : Standard.StandardConfiguration m) →
+  writeRewind m q r bs c ≡ writtenConfig m r bs c
+writeRewindPhysical m q r [] (Standard.standard-configuration ls s a rs) = refl
+writeRewindPhysical m q r (b ∷ []) (Standard.standard-configuration ls s a []) = refl
+writeRewindPhysical m q r (b ∷ []) (Standard.standard-configuration ls s a (x ∷ xs)) = refl
+writeRewindPhysical m q r (b ∷ d ∷ ds) (Standard.standard-configuration ls s a [])
+  rewrite writeRewindPhysical m q r (d ∷ ds)
+    (Standard.standard-configuration (b ∷ ls) q (Standard.blank m) []) = refl
+writeRewindPhysical m q r (b ∷ d ∷ ds) (Standard.standard-configuration ls s a (x ∷ xs))
+  rewrite writeRewindPhysical m q r (d ∷ ds)
+    (Standard.standard-configuration (b ∷ ls) q x xs) = refl
+
+-- Exact geometry of the finite output, including a stale suffix.
+writtenPrefix :
+  ∀ {State Symbol : Set}
+    (m : Standard.StandardSingleTapeMachine State Symbol)
+    (r : State) (bs : List Symbol) (c : Standard.StandardConfiguration m) →
+  (Standard.scanned (writtenConfig m r bs c) ∷
+    Standard.right (writtenConfig m r bs c)) ≡
+  L._++_ bs (Standard.blank m ∷ dropWritten bs (Standard.right c))
+writtenPrefix m r [] (Standard.standard-configuration ls s a rs) = refl
+writtenPrefix m r (b ∷ bs) (Standard.standard-configuration ls s a rs) = refl
