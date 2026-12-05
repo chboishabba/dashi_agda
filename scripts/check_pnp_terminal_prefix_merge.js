@@ -87,6 +87,19 @@ function kernel(Mix,K,Miter){
   return mergeHybrid(n,s,C,k,b,B,stats,true)
  }
 
+
+ // §59: use the retained quantified query in the actual original
+ // prefix lifecycle. Finite reference only; no polynomial oracle.
+ function mergeQuantified(n,s,C,k,b,B,stats){
+  if(K.standardAt(n,C,k,B)===b){stats.reused++;return {status:'MATCH',code:C}}
+  const Q=K.compileQuantifiedMerge(n,s,C,k,b,B);
+  const z=K.quantifiedSelfReduce(Q,K.quantifiedReference,B);
+  stats.quantifiedCalls=(stats.quantifiedCalls??0)+z.calls;
+  if(z.status!=='WITNESS')return {status:z.status};
+  ck(K.standardAt(n,z.code,k,B)===b,'original incoming bit');
+  return {status:'MATCH',code:z.code}
+ }
+
  function run(n,s,read,cap,mode='cegis'){
   const B=new Mix.Work(cap),stats={reused:0,probes:0,miters:0,discrepancies:0};
   let C={gates:[],out:0},k=0n;
@@ -94,7 +107,7 @@ function kernel(Mix,K,Miter){
   try{
    ck(Number.isSafeInteger(n)&&n>=1&&n<=256&&Number.isSafeInteger(s)&&s>=0,'bounds');
    for(;k<(1n<<BigInt(n));k++){
-    B.pay(1+n);let b=read(k),z=(mode==='patch-factor'?mergePatchFactor:mode==='global'||mode==='factor'||mode==='affine-factor'||mode==='demand-factor'?mergeGlobal:mode==='hybrid'||mode==='factor-hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats,mode==='demand-factor'?'demand':mode==='affine-factor'?'affine':mode==='factor'||mode==='factor-hybrid');
+    B.pay(1+n);let b=read(k),z=(mode==='quantified-reference'?mergeQuantified:mode==='patch-factor'?mergePatchFactor:mode==='global'||mode==='factor'||mode==='affine-factor'||mode==='demand-factor'?mergeGlobal:mode==='hybrid'||mode==='factor-hybrid'?mergeHybrid:merge)(n,s,C,k,b,B,stats,mode==='demand-factor'?'demand':mode==='affine-factor'?'affine':mode==='factor'||mode==='factor-hybrid');
     if(z.status==='EMPTY')return finish({status:'HIGH'});
     if(z.status!=='MATCH')return finish({status:'UNKNOWN'});
     C=z.code;
@@ -102,7 +115,7 @@ function kernel(Mix,K,Miter){
    return finish({status:'LOW',code:C});
   }catch(e){if(e instanceof Mix.Refusal||e instanceof RangeError)return finish({status:'UNKNOWN'});throw e}
  }
- return {merge,mergeGlobal,mergeHybrid,pointPatch,mergePatchFactor,run}
+ return {mergeQuantified,merge,mergeGlobal,mergeHybrid,pointPatch,mergePatchFactor,run}
 }
 function campaign(Mix,K,Miter){
  const P=kernel(Mix,K,Miter);let checks=0,low=0,high=0,unknown=0,stats={reused:0,probes:0,miters:0,discrepancies:0},rows=[];
@@ -268,5 +281,25 @@ function affineFactorCampaign(Mix,K,Miter,mode='affine-factor'){
  return {counts,work,rows}
 }
 
-module.exports={affineFactorCampaign,kernel,campaign,adversarialCampaign,globalCampaign,factorCampaign,patchCampaign,pointPair};
-if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--demand-factor'?affineFactorCampaign(Mix,K,M,'demand-factor'):process.argv[2]==='--affine-factor'?affineFactorCampaign(Mix,K,M):process.argv[2]==='--patch'?patchCampaign(Mix,K,M):process.argv[2]==='--factor'?factorCampaign(Mix,K,M):process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
+
+function quantifiedStreamCampaign(Mix,K){
+ const P=kernel(Mix,K,null),counts={LOW:0,HIGH:0,UNKNOWN:0},rows=[];
+ let calls=0;
+ for(let n=1;n<=2;n++)for(let s=0;s<=1;s++){
+  const D=new Set();
+  function visit(G){for(let out=0;out<n+G.length;out++)D.add(String(K.standardReplay(n,{gates:G,out})));if(G.length===s)return;
+   for(let a=0;a<n+G.length;a++)for(let b=0;b<n+G.length;b++)for(let op of [8,14,3])if(op!==3||a===b)visit([...G,[op,a,b]])}
+  visit([]);
+  for(let x=0n;x<1n<<BigInt(1<<n);x++){
+   let z=P.run(n,s,i=>Number(x>>i&1n),100000000,'quantified-reference');
+   ck(z.status!=='UNKNOWN'&&(z.status==='LOW')===D.has(String(x)),'original stream complete reference');
+   if(z.status==='LOW')ck(K.standardReplay(n,z.code)===x);
+   counts[z.status]++;calls+=z.stats.quantifiedCalls??0;rows.push({n,s,x:String(x),status:z.status,work:z.work});
+  }
+ }
+ ck(P.run(2,1,()=>0,0,'quantified-reference').status==='UNKNOWN');
+ return {counts,calls,rows}
+}
+
+module.exports={quantifiedStreamCampaign,affineFactorCampaign,kernel,campaign,adversarialCampaign,globalCampaign,factorCampaign,patchCampaign,pointPair};
+if(require.main===module){const Mix=require('./check_pnp_mixed_source_certificate_20261129.js'),K=require('./check_pnp_section103_full_circuit_hit_20261202.js')(Mix),M=require('./check_pnp_section111_compact_miter_20261203.js').kernel(Mix);console.log(JSON.stringify(process.argv[2]==='--quantified'?quantifiedStreamCampaign(Mix,K):process.argv[2]==='--demand-factor'?affineFactorCampaign(Mix,K,M,'demand-factor'):process.argv[2]==='--affine-factor'?affineFactorCampaign(Mix,K,M):process.argv[2]==='--patch'?patchCampaign(Mix,K,M):process.argv[2]==='--factor'?factorCampaign(Mix,K,M):process.argv[2]==='--global'?globalCampaign(Mix,K,M):{ordinary:campaign(Mix,K,M),adversarial:adversarialCampaign(Mix,K,M)}))}
