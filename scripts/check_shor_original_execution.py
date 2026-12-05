@@ -22,6 +22,44 @@ class Meter:
         self.max_bits=max([self.max_bits]+[max(abs(x.numerator).bit_length(), x.denominator.bit_length()) for x in a])
         return a
 
+class RationalOperandAudit:
+    """Per-operation integer-size envelope of ordinary rational arithmetic.
+
+    Counts actual Python Fraction operands and results; models an
+    independent unreduced cross-product plus classical gcd, NOT the
+    implementation's optimized internal dispatch or measured bit cost.
+    """
+    def __init__(self,stage):
+        self.stage=stage
+        self.rows={}
+    @staticmethod
+    def bits(x):
+        return max(1,abs(x).bit_length())
+    def __call__(self,op,x,y,z):
+        row=self.rows.setdefault(self.stage(),Counter())
+        a,b,c,d=map(self.bits,(x.numerator,x.denominator,y.numerator,y.denominator))
+        if op=='add':
+            p=max(a+d,c+b)+1
+            q=b+d
+            work=a*d+c*b+b*d+p
+        elif op=='mul':
+            p=a+c;q=b+d
+            work=a*c+b*d
+        else:raise AssertionError("unknown rational operand operation")
+        B=max(p,q)
+        actual=max(self.bits(z.numerator),self.bits(z.denominator))
+        assert actual<=B
+        row[op]+=1
+        row['schoolbook_cross_product_proxy']+=work
+        # Classical Euclid halves the larger operand within two
+        # divisions; use a conservative (2B+2) division count.
+        # B² is a digit-operation proxy, not a calibrated instruction count.
+        row['classical_gcd_division_bit_proxy']+=(2*B+2)*B*B
+        row['max_unreduced_bits']=max(row['max_unreduced_bits'],B)
+        row['max_result_bits']=max(row['max_result_bits'],actual)
+    def report(self):
+        return {k:dict(v) for k,v in self.rows.items()}
+
 def powmod_count(a,x,n,m):
     y=1%n; a%=n
     while x:
@@ -371,9 +409,10 @@ def replay_ticket(ticket_law,tape,m):
 
 def execute(n,base,modulus,transform,table,cap=10**7,bits=6,tape=None):
     m=Meter(cap); stage="carrier"; start=perf_counter()
+    rational_audit=RationalOperandAudit(lambda:m.stage)
     try:
         # Cold canonical family acquisition is measured by cold_execute.
-        m.pay("carrier_order",4*n); C=Carrier(n,table)
+        m.pay("carrier_order",4*n); C=Carrier(n,table,rational_audit)
         for level in (8,32,128,512):
             m.pay("positive_enclosure_attempt")
             c,e=charged_real_ball(C,m,C.alpha,level)
@@ -399,9 +438,9 @@ def execute(n,base,modulus,transform,table,cap=10**7,bits=6,tape=None):
             assert (c,recovered is not None)==recovery[sample[1]]
         # Scope: same table and complete finite-ticket law, not recovery
         # of private factors or an end-to-end hardware complexity claim.
-        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), {"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()},"pi_split_integer_bits_bound":getattr(m,"max_pi_split_bits_bound",0),"pi_split_operand_receipts":getattr(m,"pi_split_receipts",[])},m.max_bits,perf_counter()-start,None)
+        return ("COMPLETE", (U,O,F,E,sample,recovery,recovered), {"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()},"pi_split_integer_bits_bound":getattr(m,"max_pi_split_bits_bound",0),"pi_split_operand_receipts":getattr(m,"pi_split_receipts",[]),"rational_operand_receipts":rational_audit.report()},m.max_bits,perf_counter()-start,None)
     except Refusal as e:
-        return ("REFUSED",None,{"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()}},m.max_bits,perf_counter()-start,(stage,str(e)))
+        return ("REFUSED",None,{"total":dict(m.count),"stages":{k:dict(v) for k,v in m.by_stage.items()},"rational_operand_receipts":rational_audit.report()},m.max_bits,perf_counter()-start,(stage,str(e)))
 
 def cold_execute(n,base,modulus,transform):
     # Both routes acquire the same order-specific canonical family,
@@ -411,14 +450,16 @@ def cold_execute(n,base,modulus,transform):
     tracemalloc.start()
     start=perf_counter()
     try:
-        table=build(4*n)
+        family_audit=RationalOperandAudit(lambda:'family')
+        table=build(4*n,family_audit)
         acquisition=perf_counter()-start
         result=execute(n,base,modulus,transform,table)
         elapsed=perf_counter()-start
         _,peak=tracemalloc.get_traced_memory()
         return result,dict(acquisition_seconds=acquisition,
                            instrumented_total_seconds=elapsed,
-                           peak_python_traced_bytes=peak)
+                           peak_python_traced_bytes=peak,
+                           family_rational_operand_receipts=family_audit.report())
     finally:
         tracemalloc.stop()
 
