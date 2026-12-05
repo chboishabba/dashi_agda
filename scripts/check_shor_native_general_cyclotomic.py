@@ -12,7 +12,14 @@ def trim(a):
 
 
 def rational_op(op,x,y,observe=None):
-    z=x+y if op=='add' else x*y
+    if op=='add':z=x+y
+    elif op=='sub':z=x-y
+    elif op=='mul':z=x*y
+    elif op=='div':z=F(x)/F(y)
+    elif op=='pow':
+        if type(y) is not int or y<0:raise ValueError("nonnegative integer power")
+        z=F(x)**y
+    else:raise ValueError("unknown rational operation")
     if observe is not None:observe(op,F(x),F(y),F(z))
     return z
 
