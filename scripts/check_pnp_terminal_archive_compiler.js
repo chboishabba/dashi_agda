@@ -524,5 +524,107 @@ function polynomialClockCampaign(){
  return {checks,markers,rows}
 }
 
-module.exports={polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
-if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--polynomial-clock'?polynomialClockCampaign():process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
+
+/* Composed literal call pipeline: ordered CNF -> canonical Cook bits ->
+   size-only clock -> paired standard scratch frame -> actual code.
+   The result is a three-way receipt, NOT a general SAT decider. */
+function canonicalStandardCall(M,c,d){
+ const E=cookCNFLocal(),K=polynomialClockLocal(c,d),C=standardScratchCore(M);
+ const data=[...new Set([...E.data,...K.data,...C.data,'I0','I1','X','J'])],entry='enc:'+E.entry;
+ const outcomes=['doneA','doneN','doneI'];
+ function delta(q,s){
+  const go=(q,w=s,j=0)=>[q,w,j],bad=()=>go('doneI');
+  if(q.startsWith('enc:')){
+   let z=E.delta(q.slice(4),s);if(!z||z[0]==='reject')return bad();
+   if(z[0]==='done')return go('tagBits',K.tag('B',0),1);
+   return go('enc:'+z[0],z[1],z[2])
+  }
+  if(q.startsWith('clk:')){
+   let z=K.delta(q.slice(4),s);if(!z||z[0]==='reject')return bad();
+   if(z[0]==='done')return go('packHome',z[1],1);
+   return go('clk:'+z[0],z[1],z[2])
+  }
+  if(q.startsWith('core:')){
+   let st=q.slice(5);if(st.startsWith('exit'))return go('done'+st.at(-1));
+   let z=C.delta(st,s,2);return go('core:'+z[0],z[1],z[2])
+  }
+  let [p,bit,flag]=q.split(':'),v=Number(bit),clock=Number(flag);
+  switch(p){
+   case 'tagBits':return s==='Z'?go('tagReturn','E',-1):s==='0'||s==='1'?go(q,K.tag(s,0),1):bad();
+   case 'tagReturn':return s===K.tag('B',0)?go('clk:'+K.entry):go(q,s,-1);
+   case 'packHome':
+    if(s==='E')return go('homeEmit:'+M.blank,s,1);
+    if(s===K.tag('0',0)||s===K.tag('1',0))return go('homeEmit:'+s[0],'I'+s[0],1);
+    return bad();
+   case 'homeEmit':return s==='Z'?go('homeWrite:'+v,s,1):go(q,s,1);
+   case 'homeWrite':return go('initJ',C.H(v,1),1);
+   case 'initJ':return go('packBack','J',-1);
+   case 'packBack':return s===K.tag('B',2**d-1)?go('readBit',s,1):go(q,s,-1);
+   case 'readBit':
+    if(s==='I0'||s==='I1')return go(q,s,1);
+    if(s==='E')return go('readClock:'+M.blank+':0',s,1);
+    if(s===K.tag('0',0)||s===K.tag('1',0))return go('seekClock:'+s[0]+':1','I'+s[0],1);
+    return bad();
+   case 'seekClock':return s==='E'?go('readClock:'+v+':1',s,1):go(q,s,1);
+   case 'readClock':
+    if(s==='X')return go(q,s,1);
+    if(s==='U')return go('pairEmit:'+v+':1','X',1);
+    if(s==='Z')return clock?go('pairEmit:'+v+':0',s,1):go('clearJ',s,1);
+    return bad();
+   case 'pairEmit':return s==='J'?go('newJ',C.P(v,M.blank,0,clock),1):go(q,s,1);
+   case 'newJ':return go('packBack','J',-1);
+   case 'clearJ':return s==='J'?go('findHome','_',-1):go(q,s,1);
+   case 'findHome':return C.parse(s)[0]==='H'?go('core:'+C.entry):go(q,s,-1);
+   default:return bad()
+  }
+ }
+ const states=[entry],seen=new Set(states),rules=new Map();
+ for(let i=0;i<states.length;i++)for(let s of ['_',...data]){
+  let z=delta(states[i],s);
+  if(!outcomes.includes(z[0])&&!seen.has(z[0])){seen.add(z[0]);states.push(z[0])}
+  rules.set(states[i]+'|'+s,z)
+ }
+ return {states,data,entry,rules,core:C,clock:K,delta:(q,s)=>rules.get(q+'|'+s)}
+}
+function canonicalStandardCallCampaign(){
+ let seed=61399,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),checks=0,bitChecks=0,counts={doneA:0,doneN:0,doneI:0},maxSteps=0,rows=[];
+ for(let k=0;k<8;k++){
+  const q=3,a=3,tab=seq(q).map(()=>seq(a).map(()=>rnd(5)===0?null:[rnd(q),rnd(a),rnd(3)-1]));
+  const M={states:q,alphabet:a,blank:2,initial:rnd(q),accept:rnd(q),step:(i,j)=>tab[i][j]};
+  let c=1+k%2,d=k%2,P=canonicalStandardCall(M,c,d);
+  for(let z=0;z<20;z++){
+   let F=seq(rnd(4)).map(()=>seq(rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(3)))),src=['B'],bits=[];
+   const tok=t=>bits.push(t>>2&1,t>>1&1,t&1);
+   if(!F.length)tok(4);
+   for(let j=1;j<F.length;j++)tok(6);
+   for(let clause of F){src.push('C');
+    if(!clause.length)tok(3);
+    for(let j=1;j<clause.length;j++)tok(7);
+    for(let l of clause){src.push(l>0?'+':'-',...seq(Math.abs(l)-1).map(()=> 'u'),'v');
+     if(l<0)tok(5);tok(2);for(let j=1;j<Math.abs(l);j++)tok(1);tok(0)}
+   }src.push('E');
+   let T=c*(bits.length+1)**d,S=new Map(src.map((x,i)=>[i,x])),h=0,st=P.entry,steps=0,last='';
+   while(!st.startsWith('done')){
+    ck(h>=0&&steps<10000000,'composed finite pipeline');let z=P.delta(st,S.get(h)??'_');ck(z);last=st+' @'+h+' '+(S.get(h)??'_');st=z[0];S.set(h,z[1]);h+=z[2];steps++
+   }
+   let t=new Map(bits.map((v,i)=>[i,v])),p=0,v=M.initial,done=true;
+   for(let i=0;i<T;i++){let z=tab[v][t.get(p)??2];if(z===null){done=false;break}v=z[0];t.set(p,z[1]);p+=z[2]}
+   let want=!done?'doneI':v===M.accept?'doneA':'doneN';
+   ck(st===want,'actual canonical standard call '+JSON.stringify({k,z,F,T,st,want,last}));
+   const start=src.length-1;ck(src.slice(0,-1).every((x,i)=>S.get(i)===x),'original occurrence frame unchanged');
+   ck(bits.every((b,i)=>S.get(start+1+i)==='I'+b),'actual canonical word preserved');
+   let home=start+bits.length+T+3;ck(P.core.parse(S.get(home))[0]==='H','paired frame address');
+   let head=null,extent=Math.max(bits.length-1,T);
+   for(let j=0;j<=extent;j++){let a=P.core.parse(S.get(home+j)??'_');
+    if(j===0){ck(a[1]===(t.get(0)??2));if(a[2])head=0}
+    else{ck(a[1]===(t.get(j)??2)&&a[2]===(t.get(-j)??2),'actual paired run');if(a[3])head=a[3]===1?j:-j}
+   }
+   ck(head===p,'actual virtual head');checks++;bitChecks+=bits.length;counts[st]++;maxSteps=Math.max(maxSteps,steps)
+  }
+  rows.push({states:P.states.length,alphabet:P.data.length+1,c,d})
+ }
+ return {checks,bitChecks,counts,maxSteps,rows}
+}
+
+module.exports={canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--canonical-standard-call'?canonicalStandardCallCampaign():process.argv[2]==='--polynomial-clock'?polynomialClockCampaign():process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
