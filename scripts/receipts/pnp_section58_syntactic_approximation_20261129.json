@@ -1,0 +1,496 @@
+{
+  "sourceCommit": "aaa3edd85417167afc966ae49271fd51e6cc2229",
+  "execution": "exact JS function body in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "exactORPointCounts": 90,
+    "circuits": 9,
+    "samples": 432,
+    "pointChecks": 193536,
+    "wrongPoints": 55187,
+    "verifiedWitnesses": 202,
+    "approxFalseWitnesses": 213,
+    "zeroApproximants": 5,
+    "refused": 12,
+    "rows": [
+      {
+        "n": 6,
+        "d": 1,
+        "nonlinear": 6,
+        "degreeDepth": 1,
+        "truthMass": 32,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 0,
+            "pointChecks": 768,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 12,
+            "bad": 0,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 0,
+            "pointChecks": 768,
+            "maxDegree": 1,
+            "degreeUpper": 2,
+            "accepted": 12,
+            "bad": 0,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 0,
+            "pointChecks": 768,
+            "maxDegree": 1,
+            "degreeUpper": 4,
+            "accepted": 12,
+            "bad": 0,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 0,
+            "pointChecks": 768,
+            "maxDegree": 1,
+            "degreeUpper": 6,
+            "accepted": 12,
+            "bad": 0,
+            "zeros": 0,
+            "refused": 0
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "d": 2,
+        "nonlinear": 12,
+        "degreeDepth": 2,
+        "truthMass": 26,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 374,
+            "pointChecks": 768,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 1,
+            "bad": 9,
+            "zeros": 2,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 368,
+            "pointChecks": 768,
+            "maxDegree": 4,
+            "degreeUpper": 4,
+            "accepted": 2,
+            "bad": 10,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 188,
+            "pointChecks": 768,
+            "maxDegree": 5,
+            "degreeUpper": 6,
+            "accepted": 6,
+            "bad": 6,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 28,
+            "pointChecks": 768,
+            "maxDegree": 5,
+            "degreeUpper": 6,
+            "accepted": 10,
+            "bad": 2,
+            "zeros": 0,
+            "refused": 0
+          }
+        ]
+      },
+      {
+        "n": 6,
+        "d": 3,
+        "nonlinear": 18,
+        "degreeDepth": 3,
+        "truthMass": 35,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 398,
+            "pointChecks": 768,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 1,
+            "bad": 10,
+            "zeros": 1,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 402,
+            "pointChecks": 768,
+            "maxDegree": 6,
+            "degreeUpper": 6,
+            "accepted": 2,
+            "bad": 10,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 235,
+            "pointChecks": 768,
+            "maxDegree": 6,
+            "degreeUpper": 6,
+            "accepted": 8,
+            "bad": 4,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 27,
+            "pointChecks": 768,
+            "maxDegree": 6,
+            "degreeUpper": 6,
+            "accepted": 10,
+            "bad": 2,
+            "zeros": 0,
+            "refused": 0
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "d": 1,
+        "nonlinear": 8,
+        "degreeDepth": 1,
+        "truthMass": 64,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 1536,
+            "pointChecks": 3072,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 0,
+            "bad": 12,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 1184,
+            "pointChecks": 3072,
+            "maxDegree": 2,
+            "degreeUpper": 2,
+            "accepted": 0,
+            "bad": 12,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 256,
+            "pointChecks": 3072,
+            "maxDegree": 4,
+            "degreeUpper": 4,
+            "accepted": 8,
+            "bad": 4,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 0,
+            "pointChecks": 3072,
+            "maxDegree": 4,
+            "degreeUpper": 8,
+            "accepted": 12,
+            "bad": 0,
+            "zeros": 0,
+            "refused": 0
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "d": 2,
+        "nonlinear": 16,
+        "degreeDepth": 2,
+        "truthMass": 106,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 1454,
+            "pointChecks": 3072,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 2,
+            "bad": 10,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 1456,
+            "pointChecks": 3072,
+            "maxDegree": 4,
+            "degreeUpper": 4,
+            "accepted": 0,
+            "bad": 12,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 688,
+            "pointChecks": 3072,
+            "maxDegree": 7,
+            "degreeUpper": 8,
+            "accepted": 3,
+            "bad": 9,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 28,
+            "pointChecks": 3072,
+            "maxDegree": 7,
+            "degreeUpper": 8,
+            "accepted": 10,
+            "bad": 2,
+            "zeros": 0,
+            "refused": 0
+          }
+        ]
+      },
+      {
+        "n": 8,
+        "d": 3,
+        "nonlinear": 24,
+        "degreeDepth": 3,
+        "truthMass": 136,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 1564,
+            "pointChecks": 3072,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 2,
+            "bad": 8,
+            "zeros": 2,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 1519,
+            "pointChecks": 3072,
+            "maxDegree": 8,
+            "degreeUpper": 8,
+            "accepted": 5,
+            "bad": 7,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 881,
+            "pointChecks": 3072,
+            "maxDegree": 8,
+            "degreeUpper": 8,
+            "accepted": 8,
+            "bad": 4,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 86,
+            "pointChecks": 3072,
+            "maxDegree": 7,
+            "degreeUpper": 8,
+            "accepted": 12,
+            "bad": 0,
+            "zeros": 0,
+            "refused": 0
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "d": 1,
+        "nonlinear": 10,
+        "degreeDepth": 1,
+        "truthMass": 64,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 6400,
+            "pointChecks": 12288,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 0,
+            "bad": 12,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 4096,
+            "pointChecks": 12288,
+            "maxDegree": 2,
+            "degreeUpper": 2,
+            "accepted": 0,
+            "bad": 12,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 1216,
+            "pointChecks": 12288,
+            "maxDegree": 4,
+            "degreeUpper": 4,
+            "accepted": 4,
+            "bad": 8,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 128,
+            "pointChecks": 12288,
+            "maxDegree": 4,
+            "degreeUpper": 8,
+            "accepted": 10,
+            "bad": 2,
+            "zeros": 0,
+            "refused": 0
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "d": 2,
+        "nonlinear": 20,
+        "degreeDepth": 2,
+        "truthMass": 552,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 6144,
+            "pointChecks": 12288,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 3,
+            "bad": 9,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 5768,
+            "pointChecks": 12288,
+            "maxDegree": 4,
+            "degreeUpper": 4,
+            "accepted": 3,
+            "bad": 9,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 2448,
+            "pointChecks": 12288,
+            "maxDegree": 9,
+            "degreeUpper": 10,
+            "accepted": 6,
+            "bad": 6,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 160,
+            "pointChecks": 12288,
+            "maxDegree": 8,
+            "degreeUpper": 10,
+            "accepted": 12,
+            "bad": 0,
+            "zeros": 0,
+            "refused": 0
+          }
+        ]
+      },
+      {
+        "n": 10,
+        "d": 3,
+        "nonlinear": 30,
+        "degreeDepth": 3,
+        "truthMass": 497,
+        "samples": [
+          {
+            "r": 1,
+            "pointErrors": 6058,
+            "pointChecks": 12288,
+            "maxDegree": 1,
+            "degreeUpper": 1,
+            "accepted": 5,
+            "bad": 7,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 2,
+            "pointErrors": 6034,
+            "pointChecks": 12288,
+            "maxDegree": 7,
+            "degreeUpper": 8,
+            "accepted": 3,
+            "bad": 9,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 4,
+            "pointErrors": 3715,
+            "pointChecks": 12288,
+            "maxDegree": 10,
+            "degreeUpper": 10,
+            "accepted": 6,
+            "bad": 6,
+            "zeros": 0,
+            "refused": 0
+          },
+          {
+            "r": 8,
+            "pointErrors": 348,
+            "pointChecks": 12288,
+            "maxDegree": 0,
+            "degreeUpper": 10,
+            "accepted": 0,
+            "bad": 0,
+            "zeros": 0,
+            "refused": 12
+          }
+        ]
+      }
+    ]
+  },
+  "scope": "classical randomized gatewise F2 approximation; seeded empirical sampling, exhaustive local OR error counts; witness-only admission, no deterministic counting speedup or UNSAT conclusion"
+}

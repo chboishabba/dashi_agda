@@ -1,0 +1,47 @@
+{
+  "runs": 96,
+  "checks": 432,
+  "contradictions": 0,
+  "rows": [
+    {
+      "k": 9,
+      "n": 81,
+      "clauses": 171,
+      "requiredDepthLower": 2,
+      "testedDepth": 1,
+      "live": 24,
+      "maxAssigned": 5,
+      "constantOneWitness": true
+    },
+    {
+      "k": 18,
+      "n": 324,
+      "clauses": 720,
+      "requiredDepthLower": 3,
+      "testedDepth": 2,
+      "live": 24,
+      "maxAssigned": 10,
+      "constantOneWitness": true
+    },
+    {
+      "k": 36,
+      "n": 1296,
+      "clauses": 2952,
+      "requiredDepthLower": 6,
+      "testedDepth": 5,
+      "live": 24,
+      "maxAssigned": 23,
+      "constantOneWitness": true
+    },
+    {
+      "k": 72,
+      "n": 5184,
+      "clauses": 11952,
+      "requiredDepthLower": 11,
+      "testedDepth": 10,
+      "live": 24,
+      "maxAssigned": 42,
+      "constantOneWitness": true
+    }
+  ]
+}

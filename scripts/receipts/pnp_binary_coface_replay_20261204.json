@@ -1,0 +1,235 @@
+{
+  "entry": "635cbed2c5f0a50886fa01723c53459018c601a8",
+  "scope": "Locally executed reconstructed excerpts of original donor and solver; combined committed regression not executed. 300000 logical correction cap; source simplification separately charged with 2000000 cap. Raw routes executed with complementary reduction only; reduced routes with both complementary and primal exit. Not complete portfolio or ordinary clock.",
+  "first": {
+    "source": "local-gate-mcsp-2-1",
+    "n": 10,
+    "stage": 6,
+    "psi": [
+      [
+        [],
+        "1"
+      ],
+      [
+        [
+          [
+            64,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            16,
+            0
+          ]
+        ],
+        "-1"
+      ],
+      [
+        [
+          [
+            48,
+            0
+          ]
+        ],
+        "-1"
+      ],
+      [
+        [
+          [
+            32,
+            0
+          ],
+          [
+            16,
+            1
+          ]
+        ],
+        "-1"
+      ]
+    ],
+    "reduced": [
+      [
+        [
+          [
+            64,
+            0
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            16,
+            0
+          ]
+        ],
+        "1"
+      ]
+    ],
+    "point_checks": 1024,
+    "reduction_work": 645
+  },
+  "signed_controls": {
+    "points": 13748,
+    "slots_saved": 327
+  },
+  "raw_columns": [
+    "n",
+    "gates",
+    "width",
+    "status",
+    "stages",
+    "correction_work",
+    "witness"
+  ],
+  "raw": [
+    [
+      2,
+      1,
+      4,
+      "WITNESS",
+      13,
+      59007,
+      545
+    ],
+    [
+      2,
+      1,
+      8,
+      "WITNESS",
+      13,
+      58996,
+      545
+    ],
+    [
+      3,
+      1,
+      4,
+      "BUDGET",
+      3,
+      300217,
+      null
+    ],
+    [
+      3,
+      1,
+      8,
+      "BUDGET",
+      3,
+      300217,
+      null
+    ],
+    [
+      2,
+      2,
+      4,
+      "BUDGET",
+      3,
+      300236,
+      null
+    ],
+    [
+      2,
+      2,
+      8,
+      "BUDGET",
+      3,
+      300236,
+      null
+    ]
+  ],
+  "reduced_columns": [
+    "n",
+    "gates",
+    "width",
+    "status",
+    "stages",
+    "source_work",
+    "correction_work",
+    "witness",
+    "primal_admission"
+  ],
+  "reduced": [
+    [
+      2,
+      1,
+      4,
+      "WITNESS",
+      9,
+      8480,
+      6639,
+      546,
+      0
+    ],
+    [
+      2,
+      1,
+      8,
+      "WITNESS",
+      9,
+      8480,
+      6639,
+      546,
+      0
+    ],
+    [
+      3,
+      1,
+      4,
+      "WITNESS",
+      14,
+      617922,
+      242885,
+      35009,
+      1
+    ],
+    [
+      3,
+      1,
+      8,
+      "WITNESS",
+      22,
+      617922,
+      268550,
+      35009,
+      0
+    ],
+    [
+      2,
+      2,
+      4,
+      "BUDGET",
+      4,
+      1274005,
+      300127,
+      null,
+      0
+    ],
+    [
+      2,
+      2,
+      8,
+      "BUDGET",
+      6,
+      1274005,
+      300056,
+      null,
+      0
+    ]
+  ],
+  "primal": {
+    "source": "simplified local-gate-mcsp-3-1",
+    "variables": 16,
+    "rank": 10,
+    "nullity": 6,
+    "points": 64,
+    "support_points_independent_dense_diagnostic": 56,
+    "points_tested": 2,
+    "witness": 35009,
+    "energy": "-15",
+    "previous_complement_only_work": 221924
+  }
+}

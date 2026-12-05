@@ -18,6 +18,11 @@ open import Agda.Builtin.Maybe using (Maybe; just)
 open import Agda.Builtin.Nat using (Nat; zero; suc; _+_; _*_)
 open import Data.Empty using (⊥)
 open import Data.Nat.Base using (_≤_)
+open import Data.Unit using (⊤; tt)
+open import Data.Product using (_×_; proj₁; proj₂)
+import Data.Nat.Properties as NatP
+import DASHI.Mathematics.Complexity.ConcreteTapeCookLevinBitCodeWidthLowerExact as CookWidth
+import DASHI.Mathematics.Complexity.ConcreteTapeInputInitialRowExact as Input
 
 import DASHI.Mathematics.Complexity.CookLevinCircuitGCTBoundary as Cook
 import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
@@ -495,3 +500,93 @@ virtualSourceOfCompilation compilation =
 --   4. close the total target clock to the SAME budget used by own Cook formula;
 --   5. reuse existing Cook iff / opposite-decision failure plumbing.
 ------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------
+-- A non-stuttering virtual simulation cannot hide a full input scan.
+-- This is a scoped no-go for a step-faithful compiler, not a lower
+-- bound for all semantic algorithms. Zero-step simulation is not
+-- forbidden by the base receipt; the positive-cost law is explicit.
+------------------------------------------------------------------------
+
+positiveVirtualRun :
+  ∀ {SourceState SourceSymbol sourceMachine description targetPresentation generator
+      sourceSteps sourceStart sourceFinish targetStart targetFinish}
+    {sourceRun : Run.StandardExactRun
+      sourceMachine sourceSteps sourceStart sourceFinish} →
+  VirtualRunSimulation
+    {SourceState} {SourceSymbol} {sourceMachine}
+    description {targetPresentation} generator
+    sourceRun targetStart targetFinish → Set
+positiveVirtualRun virtualRunDone = ⊤
+positiveVirtualRun (virtualRunStep step rest) =
+  (suc zero ≤ virtualStepTotal step) × positiveVirtualRun rest
+
+virtualSourceStepsBelowTarget :
+  ∀ {SourceState SourceSymbol sourceMachine description targetPresentation generator
+      sourceSteps sourceStart sourceFinish targetStart targetFinish}
+    {sourceRun : Run.StandardExactRun
+      sourceMachine sourceSteps sourceStart sourceFinish}
+    (simulation : VirtualRunSimulation
+      {SourceState} {SourceSymbol} {sourceMachine}
+      description {targetPresentation} generator
+      sourceRun targetStart targetFinish) →
+  positiveVirtualRun simulation →
+  sourceSteps ≤ virtualRunTargetSteps simulation
+virtualSourceStepsBelowTarget virtualRunDone positive = NatP.≤-refl _
+virtualSourceStepsBelowTarget (virtualRunStep step rest) positive =
+  NatP.+-mono-≤ (proj₁ positive)
+    (virtualSourceStepsBelowTarget rest (proj₂ positive))
+
+virtualFullScanForcesZeroBudget :
+  ∀ {cost : PR.PolynomialCostModel Cook.BooleanFormula}
+    {candidate : Direct.PolynomialSATDeciderCandidate cost}
+    {clocked : Clocked.PolynomiallyClockedStandardCandidate candidate}
+    (compilation : VirtualSelfQuotationCompilation clocked) →
+  Binary.formulaBitCodeLength (Opposite.fixedCookFormula (fixedOfVirtualCompilation compilation))
+    ≤ Candidate.exactSteps (Clocked.standard clocked)
+        (Opposite.fixedCookFormula (fixedOfVirtualCompilation compilation)) →
+  positiveVirtualRun (candidateSimulation compilation) →
+  virtualRunTargetSteps (candidateSimulation compilation)
+    ≤ Opposite.steps (fixedOfVirtualCompilation compilation) →
+  Opposite.steps (fixedOfVirtualCompilation compilation) ≡ zero
+virtualFullScanForcesZeroBudget compilation scan positive fits =
+  LiteralBudget.doubleLeSelfForcesZero (Opposite.steps fixed)
+    (NatP.≤-trans doubleBelowWidth
+      (NatP.≤-trans widthBelowBits
+        (NatP.≤-trans scan
+          (NatP.≤-trans
+            (virtualSourceStepsBelowTarget (candidateSimulation compilation) positive)
+            fits))))
+  where
+    fixed = fixedOfVirtualCompilation compilation
+
+    doubleBelowWidth :
+      2 * Opposite.steps fixed ≤
+        Input.initialInputCellCount (Opposite.input fixed) + 2 * Opposite.steps fixed
+    doubleBelowWidth =
+      NatP.m≤n+m (2 * Opposite.steps fixed)
+        (Input.initialInputCellCount (Opposite.input fixed))
+
+    widthBelowBits :
+      Input.initialInputCellCount (Opposite.input fixed) + 2 * Opposite.steps fixed
+      ≤ Binary.formulaBitCodeLength (Opposite.fixedCookFormula fixed)
+    widthBelowBits = CookWidth.guardedColsBelowCookFormulaBitCode
+      (Opposite.stateCoverage fixed) (Opposite.symbolCoverage fixed)
+      (Opposite.nonemptyRules fixed) (Opposite.input fixed) (Opposite.steps fixed)
+
+virtualFullScanPositiveBudgetImpossible :
+  ∀ {cost : PR.PolynomialCostModel Cook.BooleanFormula}
+    {candidate : Direct.PolynomialSATDeciderCandidate cost}
+    {clocked : Clocked.PolynomiallyClockedStandardCandidate candidate}
+    (compilation : VirtualSelfQuotationCompilation clocked) →
+  Binary.formulaBitCodeLength (Opposite.fixedCookFormula (fixedOfVirtualCompilation compilation))
+    ≤ Candidate.exactSteps (Clocked.standard clocked)
+        (Opposite.fixedCookFormula (fixedOfVirtualCompilation compilation)) →
+  positiveVirtualRun (candidateSimulation compilation) →
+  virtualRunTargetSteps (candidateSimulation compilation)
+    ≤ Opposite.steps (fixedOfVirtualCompilation compilation) →
+  suc zero ≤ Opposite.steps (fixedOfVirtualCompilation compilation) → ⊥
+virtualFullScanPositiveBudgetImpossible compilation scan positive fits nonzero
+  rewrite virtualFullScanForcesZeroBudget compilation scan positive fits =
+  LiteralBudget.noSucLeSelf zero nonzero

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-05",
+  "source": "1a250013376ea5e7e7c49691ac20cf1b5bd39179",
+  "execution": "V8 local finite transition table; no Agda or Lean kernel, no CI",
+  "valid": 410,
+  "invalid": 8041,
+  "comparedBits": 66354,
+  "composed": 24,
+  "states": 39,
+  "alphabet": 15,
+  "maxSteps": 41042336,
+  "rows": [
+    {
+      "n": 8,
+      "donorBits": 145,
+      "frameCells": 114,
+      "steps": 30736
+    },
+    {
+      "n": 16,
+      "donorBits": 417,
+      "frameCells": 354,
+      "steps": 273280
+    },
+    {
+      "n": 32,
+      "donorBits": 1345,
+      "frameCells": 1218,
+      "steps": 3097824
+    },
+    {
+      "n": 64,
+      "donorBits": 4737,
+      "frameCells": 4482,
+      "steps": 41042336
+    }
+  ]
+}

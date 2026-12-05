@@ -1,0 +1,202 @@
+{
+  "z3": "4.13.3.0",
+  "timeout_ms": 500,
+  "cases": [
+    {
+      "id": "factor_15",
+      "n": 106,
+      "m": 408,
+      "fingerprint": "d9e6cececc47e20a",
+      "expected": "sat",
+      "z3": {
+        "status": "sat",
+        "ms": 24.44,
+        "witness": "7667262555786924000037408171",
+        "factors": [
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "id": "factor_17",
+      "n": 106,
+      "m": 408,
+      "fingerprint": "c3236921d82acbf6",
+      "expected": "unsat",
+      "z3": {
+        "status": "unsat",
+        "ms": 5.353,
+        "witness": null
+      }
+    },
+    {
+      "id": "factor_21",
+      "n": 106,
+      "m": 408,
+      "fingerprint": "5358e49511e5ccb9",
+      "expected": "sat",
+      "z3": {
+        "status": "sat",
+        "ms": 5.321,
+        "witness": "208206295365907269865458208187",
+        "factors": [
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "id": "factor_35",
+      "n": 185,
+      "m": 719,
+      "fingerprint": "3c666fad1e7f463a",
+      "expected": "sat",
+      "z3": {
+        "status": "sat",
+        "ms": 6.908,
+        "witness": "4489737445428321805462167557602190107402873252638295",
+        "factors": [
+          7,
+          5
+        ]
+      }
+    },
+    {
+      "id": "factor_37",
+      "n": 185,
+      "m": 719,
+      "fingerprint": "7237fb3699a04466",
+      "expected": "unsat",
+      "z3": {
+        "status": "unsat",
+        "ms": 6.135,
+        "witness": null
+      }
+    },
+    {
+      "id": "factor_77",
+      "n": 286,
+      "m": 1118,
+      "fingerprint": "1832cb990e984631",
+      "expected": "sat",
+      "z3": {
+        "status": "sat",
+        "ms": 5.488,
+        "witness": "355724493211321622047976715787432147244793390927626058233148770117527086798420327",
+        "factors": [
+          7,
+          11
+        ]
+      }
+    },
+    {
+      "id": "factor_83",
+      "n": 286,
+      "m": 1118,
+      "fingerprint": "26d7596407eed41f",
+      "expected": "unsat",
+      "z3": {
+        "status": "unsat",
+        "ms": 4.16,
+        "witness": null
+      }
+    },
+    {
+      "id": "bitphp_1_0",
+      "n": 2,
+      "m": 2,
+      "fingerprint": "85b1644d8037bf79",
+      "expected": "sat",
+      "z3": {
+        "status": "sat",
+        "ms": 1.1,
+        "witness": "1"
+      }
+    },
+    {
+      "id": "bitphp_1_1",
+      "n": 3,
+      "m": 6,
+      "fingerprint": "3ec542c6ad5e0012",
+      "expected": "unsat",
+      "z3": {
+        "status": "unsat",
+        "ms": 1.049,
+        "witness": null
+      }
+    },
+    {
+      "id": "bitphp_2_0",
+      "n": 8,
+      "m": 24,
+      "fingerprint": "f5b349d7e0ce57f3",
+      "expected": "sat",
+      "z3": {
+        "status": "sat",
+        "ms": 1.267,
+        "witness": "27"
+      }
+    },
+    {
+      "id": "bitphp_2_1",
+      "n": 10,
+      "m": 40,
+      "fingerprint": "342f512c90a066b0",
+      "expected": "unsat",
+      "z3": {
+        "status": "unsat",
+        "ms": 1.375,
+        "witness": null
+      }
+    },
+    {
+      "id": "bitphp_3_0",
+      "n": 24,
+      "m": 224,
+      "fingerprint": "da9521e73f5bf379",
+      "expected": "sat",
+      "z3": {
+        "status": "sat",
+        "ms": 2.287,
+        "witness": "573286"
+      }
+    },
+    {
+      "id": "bitphp_3_1",
+      "n": 27,
+      "m": 288,
+      "fingerprint": "de5a577607501f52",
+      "expected": "unsat",
+      "z3": {
+        "status": "unsat",
+        "ms": 34.015,
+        "witness": null
+      }
+    },
+    {
+      "id": "bitphp_4_0",
+      "n": 64,
+      "m": 1920,
+      "fingerprint": "add5548d474501f5",
+      "expected": "sat",
+      "z3": {
+        "status": "sat",
+        "ms": 10.636,
+        "witness": "82811323920845775"
+      }
+    },
+    {
+      "id": "bitphp_4_1",
+      "n": 68,
+      "m": 2176,
+      "fingerprint": "d132428a70ed5411",
+      "expected": "unsat",
+      "z3": {
+        "status": "unknown",
+        "ms": 508.681,
+        "witness": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,1628 @@
+{
+  "sourceCommit": "79b4140110cf00cb0e41a201fa5bc428fbb5a0cb",
+  "sourceBlob": "f469512b383cff1ae6b26304d505005f7041a34d",
+  "execution": "exact JS function bodies in tool runtime",
+  "status": "PASS",
+  "stats": {
+    "idempotentOperations": 61,
+    "cloneReceipts": [
+      {
+        "f": 128,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 130,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 132,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 134,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 136,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 138,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 140,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 142,
+        "target": 232,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 240,
+            "op": "projection",
+            "i": 2
+          },
+          {
+            "table": 142,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              240
+            ]
+          },
+          {
+            "table": 232,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              142
+            ]
+          }
+        ]
+      },
+      {
+        "f": 144,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 146,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 148,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 150,
+        "target": 150,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 240,
+            "op": "projection",
+            "i": 2
+          },
+          {
+            "table": 150,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              240
+            ]
+          }
+        ]
+      },
+      {
+        "f": 152,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 154,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 156,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 158,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              238
+            ]
+          }
+        ]
+      },
+      {
+        "f": 160,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 162,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 164,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 166,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 168,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 172,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 174,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 176,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 178,
+        "target": 232,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 240,
+            "op": "projection",
+            "i": 2
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 142,
+            "op": "compose",
+            "args": [
+              204,
+              240,
+              170
+            ]
+          },
+          {
+            "table": 232,
+            "op": "compose",
+            "args": [
+              204,
+              142,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 180,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 182,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              238,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 184,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 186,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 188,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 190,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 192,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 194,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 196,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 198,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 200,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 202,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 206,
+        "target": 238,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 208,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 210,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 212,
+        "target": 232,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 240,
+            "op": "projection",
+            "i": 2
+          },
+          {
+            "table": 178,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              240
+            ]
+          },
+          {
+            "table": 232,
+            "op": "compose",
+            "args": [
+              178,
+              170,
+              240
+            ]
+          }
+        ]
+      },
+      {
+        "f": 214,
+        "target": 136,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              238,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 216,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 218,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 220,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 222,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 224,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 226,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 228,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 230,
+        "target": 136,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 136,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 232,
+        "target": 232,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 240,
+            "op": "projection",
+            "i": 2
+          },
+          {
+            "table": 232,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              240
+            ]
+          }
+        ]
+      },
+      {
+        "f": 234,
+        "target": 238,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 236,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 238,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 242,
+        "target": 238,
+        "lines": [
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              204,
+              170,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 244,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 246,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              204,
+              170
+            ]
+          }
+        ]
+      },
+      {
+        "f": 248,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 250,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 252,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      },
+      {
+        "f": 254,
+        "target": 238,
+        "lines": [
+          {
+            "table": 170,
+            "op": "projection",
+            "i": 0
+          },
+          {
+            "table": 204,
+            "op": "projection",
+            "i": 1
+          },
+          {
+            "table": 238,
+            "op": "compose",
+            "args": [
+              170,
+              170,
+              204
+            ]
+          }
+        ]
+      }
+    ],
+    "singleLanguages": 255,
+    "hardSingles": 15,
+    "mixedLanguages": 128,
+    "hardMixed": 64,
+    "templates": 79,
+    "templatePoints": 20224,
+    "reductions": 96,
+    "sourceAssignments": 2436,
+    "extensions": 1427,
+    "reverseExtensions": 9,
+    "maxTemplateClauses": 621,
+    "hardEmptyControl": 2
+  },
+  "scope": "finite ternary idempotent clone certificates, canonical pp exact-one gadgets, shared pin orientation, 3CNF-to-positive-exact-one reduction; source witness extensions; no general SAT speedup"
+}

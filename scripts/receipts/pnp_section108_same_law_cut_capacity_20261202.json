@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "committed JS bodies executed in V8 module shim; exact integer entropy comparisons, no native kernel or asymptotic lower bound",
+  "source_commit": "fa2a0f199aa6862a3c0479b40f273fd65c80141d",
+  "blobs": [
+    "3dac15fdf65f286af4bf1d7e7e769584ddd26955",
+    "7fa87acbbf058b3845e73d0307a1e249fea24bca",
+    "e5b1c65cfe85d7220ffe1f6e6531b550e826ac46"
+  ],
+  "machines": 34,
+  "cutChecks": 816,
+  "fibres": 2208,
+  "replays": 54240,
+  "conflicts": 767,
+  "positive": 8,
+  "commonLawChecks": 34,
+  "correctMCSP": 6,
+  "negative": 3,
+  "rows": [
+    {
+      "N": 4,
+      "name": "pair",
+      "accept": 4,
+      "I": 2,
+      "H": 2,
+      "averageCross": 4,
+      "averageTime": 5
+    },
+    {
+      "N": 6,
+      "name": "pair",
+      "accept": 8,
+      "I": 3,
+      "H": 3,
+      "averageCross": 6,
+      "averageTime": 7
+    },
+    {
+      "N": 8,
+      "name": "pair",
+      "accept": 16,
+      "I": 4,
+      "H": 4,
+      "averageCross": 8,
+      "averageTime": 9
+    }
+  ]
+}
