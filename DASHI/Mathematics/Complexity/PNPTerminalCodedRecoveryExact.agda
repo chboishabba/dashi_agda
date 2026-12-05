@@ -1667,3 +1667,152 @@ patchBackRewindRun : (p : SearchCode) (w v : Leaves.Word)
 patchBackRewindRun p w v i c =
   scheduledRewind (machine (patchOne p w v)) (patchBackStateAt p w v)
     (patchBackPredTransition p w v) (Fin.toℕ i) i refl c
+
+
+------------------------------------------------------------------------
+-- §55: literal check/hit/write transitions on the bounded word cursor.
+------------------------------------------------------------------------
+
+private
+  phaseBit : ∀ {n} → WordPhase n → Maybe Bool
+  phaseBit wordEnd = nothing
+  phaseBit (wordBit b j) = just b
+
+  phaseBitExact : (w : Leaves.Word) (i : Fin.Fin (phaseWidth w)) →
+    phaseBit (readWordPhase w i) ≡ bitAt w (Fin.toℕ i)
+  phaseBitExact [] Fin.zero = refl
+  phaseBitExact [] (Fin.suc ())
+  phaseBitExact (b ∷ bs) Fin.zero = refl
+  phaseBitExact (b ∷ bs) (Fin.suc i) with readWordPhase bs i | phaseBitExact bs i
+  ... | wordEnd | eq = eq
+  ... | wordBit c j | eq = eq
+
+  lastWordPhaseIndex : (w : Leaves.Word) →
+    Fin.toℕ (lastWordPhase w) ≡ L.length w
+  lastWordPhaseIndex [] = refl
+  lastWordPhaseIndex (b ∷ bs) = cong suc (lastWordPhaseIndex bs)
+
+patchCheckStateAt patchHitStateAt : (p : SearchCode) (w v : Leaves.Word) →
+  Fin.Fin (phaseWidth w) → Fin.Fin (Code.stateCount (program (patchOne p w v)))
+patchCheckStateAt p w v i = Mode.embedRight
+  {m = Code.stateCount (program p)} {n = patchExtra w v}
+  (checkIndex {L.length w} {L.length v} i)
+patchHitStateAt p w v i = Mode.embedRight
+  {m = Code.stateCount (program p)} {n = patchExtra w v}
+  (hitIndex {L.length w} {L.length v} i)
+
+patchWriteStateAt : (p : SearchCode) (w v : Leaves.Word) →
+  Fin.Fin (phaseWidth v) → Fin.Fin (Code.stateCount (program (patchOne p w v)))
+patchWriteStateAt p w v i = Mode.embedRight
+  {m = Code.stateCount (program p)} {n = patchExtra w v}
+  (writeIndex {L.length w} {L.length v} i)
+
+private
+  patchSymbol : (p : SearchCode) → Bool → Fin.Fin (Code.symbolCount (program p))
+  patchSymbol p false = zeroBit p
+  patchSymbol p true = oneBit p
+
+  checkSlotSpec : (p : SearchCode) (w v : Leaves.Word)
+    (i : Fin.Fin (phaseWidth w)) (a : Fin.Fin (Code.symbolCount (program p))) →
+    Maybe (TM.StandardTransition
+      (Fin.Fin (Code.stateCount (program (patchOne p w v))))
+      (Fin.Fin (Code.symbolCount (program p))))
+  checkSlotSpec p w v i a with readWordPhase w i
+  ... | wordEnd with Code.finEqual a (Code.blank (program p))
+  ...   | true = just (TM.standard-transition (patchHitStateAt p w v i) a Local.stayPut)
+  ...   | false = just (TM.standard-transition (patchFailStateAt p w v i) a Local.stayPut)
+  checkSlotSpec p w v i a | wordBit b j with Code.finEqual a (patchSymbol p b)
+  ... | true = just (TM.standard-transition (patchCheckStateAt p w v j) a Local.moveRight)
+  ... | false = just (TM.standard-transition (patchFailStateAt p w v i) a Local.stayPut)
+
+  writeSlotSpec : (p : SearchCode) (w v : Leaves.Word)
+    (i : Fin.Fin (phaseWidth v)) →
+    Maybe (TM.StandardTransition
+      (Fin.Fin (Code.stateCount (program (patchOne p w v))))
+      (Fin.Fin (Code.symbolCount (program p))))
+  writeSlotSpec p w v i with readWordPhase v i
+  ... | wordEnd = just (TM.standard-transition
+    (patchBackStateAt p w v (lastWordPhase v)) (Code.blank (program p)) Local.stayPut)
+  ... | wordBit b j = just (TM.standard-transition
+    (patchWriteStateAt p w v j) (patchSymbol p b) Local.moveRight)
+
+patchCheckTransition : (p : SearchCode) (w v : Leaves.Word)
+  (i : Fin.Fin (phaseWidth w)) (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine (patchOne p w v)) (patchCheckStateAt p w v i) a ≡
+    checkSlotSpec p w v i a
+patchCheckTransition p w v i a
+  rewrite patchOneTransitionExact p w v (patchCheckStateAt p w v i) a
+        | splitRightExact {m = Code.stateCount (program p)}
+            (checkIndex {L.length w} {L.length v} i)
+        | splitLeftExact {m = phaseWidth w}
+            {n = phaseWidth w + (phaseWidth w + (phaseWidth v + phaseWidth v))} i = refl
+
+patchHitPredTransition : (p : SearchCode) (w v : Leaves.Word)
+  (i : Fin.Fin (L.length w)) (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine (patchOne p w v)) (patchHitStateAt p w v (Fin.suc i)) a ≡
+    just (TM.standard-transition (patchHitStateAt p w v (weakenPhase i))
+      a Local.moveLeft)
+patchHitPredTransition p w v i a
+  rewrite patchOneTransitionExact p w v (patchHitStateAt p w v (Fin.suc i)) a
+        | splitRightExact {m = Code.stateCount (program p)}
+            (hitIndex {L.length w} {L.length v} (Fin.suc i))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth w}
+              {n = phaseWidth w + (phaseWidth v + phaseWidth v)}
+              (Mode.embedLeft {m = phaseWidth w}
+                {n = phaseWidth v + phaseWidth v} (Fin.suc i)))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedLeft {m = phaseWidth w}
+              {n = phaseWidth v + phaseWidth v} (Fin.suc i))
+        | splitLeftExact {m = phaseWidth w} {n = phaseWidth v + phaseWidth v} (Fin.suc i) = refl
+
+patchHitZeroTransition : (p : SearchCode) (w v : Leaves.Word)
+  (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine (patchOne p w v)) (patchHitStateAt p w v Fin.zero) a ≡
+    just (TM.standard-transition (patchWriteStateAt p w v Fin.zero) a Local.stayPut)
+patchHitZeroTransition p w v a
+  rewrite patchOneTransitionExact p w v (patchHitStateAt p w v Fin.zero) a
+        | splitRightExact {m = Code.stateCount (program p)}
+            (hitIndex {L.length w} {L.length v} Fin.zero)
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth w}
+              {n = phaseWidth w + (phaseWidth v + phaseWidth v)}
+              (Mode.embedLeft {m = phaseWidth w}
+                {n = phaseWidth v + phaseWidth v} Fin.zero))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedLeft {m = phaseWidth w}
+              {n = phaseWidth v + phaseWidth v} Fin.zero)
+        | splitLeftExact {m = phaseWidth w} {n = phaseWidth v + phaseWidth v} Fin.zero = refl
+
+patchWriteTransition : (p : SearchCode) (w v : Leaves.Word)
+  (i : Fin.Fin (phaseWidth v)) (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine (patchOne p w v)) (patchWriteStateAt p w v i) a ≡
+    writeSlotSpec p w v i
+patchWriteTransition p w v i a
+  rewrite patchOneTransitionExact p w v (patchWriteStateAt p w v i) a
+        | splitRightExact {m = Code.stateCount (program p)}
+            (writeIndex {L.length w} {L.length v} i)
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth w}
+              {n = phaseWidth w + (phaseWidth v + phaseWidth v)}
+              (Mode.embedRight {m = phaseWidth w}
+                {n = phaseWidth v + phaseWidth v}
+                (Mode.embedLeft {m = phaseWidth v} {n = phaseWidth v} i)))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth w}
+              {n = phaseWidth v + phaseWidth v}
+              (Mode.embedLeft {m = phaseWidth v} {n = phaseWidth v} i))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedLeft {m = phaseWidth v} {n = phaseWidth v} i)
+        | splitLeftExact {m = phaseWidth v} {n = phaseWidth v} i = refl
+
+patchHitRewindRun : (p : SearchCode) (w v : Leaves.Word)
+  (i : Fin.Fin (phaseWidth w))
+  (c : TM.StandardConfiguration (machine (patchOne p w v))) →
+  Run.StandardExactRun (machine (patchOne p w v)) (Fin.toℕ i)
+    (phaseConfig (patchHitStateAt p w v i) c)
+    (phaseRewindEnd (machine (patchOne p w v))
+      (patchHitStateAt p w v Fin.zero) (Fin.toℕ i) c)
+patchHitRewindRun p w v i c =
+  scheduledRewind (machine (patchOne p w v)) (patchHitStateAt p w v)
+    (patchHitPredTransition p w v) (Fin.toℕ i) i refl c
