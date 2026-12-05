@@ -14,6 +14,7 @@ timeout 90s "$cxx" -O3 -std=c++17 -Wall -Wextra check_pi_gpu_ntt_batch.cpp -lgmp
 timeout 90s "$work/batch"
 timeout 90s python3 check_pi_gpu_ntt_spectral_model.py
 timeout 90s python3 check_pi_gpu_ntt_stage_model.py
+timeout 90s python3 check_pi_gpu_fused_literal.py
 timeout 90s python3 check_pi_gpu_literal_shader.py --cxx "$cxx"
 timeout 90s python3 check_pi_gpu_literal_hierarchy.py
 timeout 90s python3 check_pi_gpu_ntt_crt_group.py
