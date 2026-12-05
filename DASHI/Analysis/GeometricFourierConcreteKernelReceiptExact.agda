@@ -108,11 +108,34 @@ equalLabelKernel c x y x′ y′ eq =
   backward c (A.sub x′ x) (A.sub y′ y)
     (latticePoint (T.Difference.u diff) (T.Difference.v diff)
       (trans (cong (λ t → A.sub t x) (T.Difference.dx diff))
-        (solve 4 (λ x s v wD → (x :+ s :* v :+ wD) :+ con A.minusOne :* x := s :* v :+ wD)
-          refl x (shear c) (T.Difference.v diff) (T.Difference.u diff * K.positive (d c))))
+        (solve 5 (λ x s v w d → (x :+ s :* v :+ w :* d) :+ con A.minusOne :* x := s :* v :+ d :* w)
+          refl x (shear c) (T.Difference.v diff) (T.Difference.u diff) (K.positive (d c))))
       (trans (cong (λ t → A.sub t y) (T.Difference.dy diff))
         (solve 3 (λ y v m → (y :+ v :* m) :+ con A.minusOne :* y := m :* v)
           refl y (T.Difference.v diff) (K.positive (m c)))))
   where
   diff = T.sameRepDifference (T.project (d c) (m c) (shear c) x y)
                               (T.project (d c) (m c) (shear c) x′ y′) eq
+
+-- Converse: congruence of the difference implies equal quotient labels.
+kernelEqualLabel : ∀ {n A₀ B₀} (c : Receipt n A₀ B₀) x y x′ y′ →
+  Congruence n A₀ B₀ (A.sub x′ x) (A.sub y′ y) →
+  T.representative (T.project (d c) (m c) (shear c) x y) ≡
+  T.representative (T.project (d c) (m c) (shear c) x′ y′)
+kernelEqualLabel c x y x′ y′ eq with forward c (A.sub x′ x) (A.sub y′ y) eq
+... | latticePoint w z ie je =
+  trans (T.shiftInvariant (d c) (m c) (shear c) x y w z)
+    (cong₂ (λ a b → T.representative (T.project (d c) (m c) (shear c) a b)) xe ye)
+  where
+  xe : x + shear c * z + w * K.positive (d c) ≡ x′
+  xe = trans
+    (solve 5 (λ x s z w d → x :+ s :* z :+ w :* d := x :+ (s :* z :+ d :* w))
+      refl x (shear c) z w (K.positive (d c)))
+    (trans (cong (λ a → x + a) (sym ie))
+      (solve 2 (λ x y → x :+ (y :+ con A.minusOne :* x) := y) refl x x′))
+  ye : y + z * K.positive (m c) ≡ y′
+  ye = trans
+    (solve 3 (λ y z m → y :+ z :* m := y :+ m :* z)
+      refl y z (K.positive (m c)))
+    (trans (cong (λ a → y + a) (sym je))
+      (solve 2 (λ x y → x :+ (y :+ con A.minusOne :* x) := y) refl y y′))
