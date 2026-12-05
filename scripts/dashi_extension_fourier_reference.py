@@ -151,8 +151,10 @@ def chirp_z(x,A,w,m,L,conv_root,q):
 def conductor_projection(x,p,r,q):
     """Conditional expectation onto residue classes mod p^r."""
     n=len(x)
+    if p<2 or r<0:
+        raise ValueError("incompatible filtration")
     m=p**r
-    if not n or m>n or n%m or p<2 or r<0:
+    if not n or m>n or n%m:
         raise ValueError("incompatible filtration")
     # Reject carriers other than a power of p.
     v=n
@@ -167,8 +169,7 @@ def conductor_projection(x,p,r,q):
 
 def run_checks():
     rng=Random(369)
-    # q=1 mod lcm(2*13, 2*19, 2*27, 2*25, 2*7, 64, 60).
-    # Instead select a small prime separately per fixture, no fixed giant field.
+    # Select a small compatible prime separately per fixture.
     def field(order):
         q=order+1
         while prime_factors(q)!=[q]:
@@ -224,6 +225,9 @@ def run_checks():
         got=chirp_z(x,A,w,m,L,pow(z,order//L,q),q)
         assert got==[sum(v*pow(A,-j,q)*pow(w,2*j*k,q) for j,v in enumerate(x))%q for k in range(m)]
         checks+=1
+        if n==m:
+            assert chirp_z(x,1,w,n,L,pow(z,order//L,q),q)==direct(x,w*w%q,q)
+            checks+=1
     # Refuse root, padding and generator errors rather than silently substitute.
     q,z=field(12)
     for attempt in (lambda:fft([1]*3,1,q),
@@ -359,6 +363,31 @@ def check_hierarchy():
     print("PASS",count,"hierarchy/rechart checks")
 
 
+def check_original_tensor_donor():
+    # Actual original Paper 10 butterfly; this test deliberately requires it.
+    from toe_cyclotomic_butterfly import butterfly
+    rng=Random(19683)
+    q=109
+    n=27
+    z=pow(6,(q-1)//n,q)
+    omega=pow(z,n//3,q)
+    def reverse_digits(k,d):
+        out=0
+        for _ in range(d):
+            out=3*out+k%3
+            k//=3
+        return out
+    x=[(rng.randrange(-4,5),rng.randrange(-4,5)) for _ in range(n)]
+    old=butterfly(x,3)
+    reduced=[(a+omega*b)%q for a,b in x]
+    expected=[(old[reverse_digits(k,3)][0]+omega*old[reverse_digits(k,3)][1])%q
+              for k in range(n)]
+    assert tensor_fft(reduced,z,3,q)==expected
+    assert tensor_to_cyclic(expected,z,3,q)==direct(reduced,z,q)
+    print("PASS original Paper 10 tensor donor parity and cyclic rechart")
+
+
 if __name__=="__main__":
     run_checks()
     check_hierarchy()
+    check_original_tensor_donor()
