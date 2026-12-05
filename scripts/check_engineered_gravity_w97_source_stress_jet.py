@@ -54,8 +54,8 @@ def bump_jet(t):
     T=scalar(t);B=iv.sqrt(1+T*T);asinh=lambda x:iv.ln(x+iv.sqrt(1+x*x))
     if t==1.:return iv.mpf(0),iv.mpf(0)
     x=2*(asinh(T)-B/T-asinh(iv.mpf(1))+iv.sqrt(2))/scalar(.065)-1
-    if float(x.b)<=-1 or float(x.a)>=1:return iv.mpf(0),iv.mpf(0)
-    if not (float(x.a)>-1 and float(x.b)<1):raise ValueError('support seam needs separate interval subdivision')
+    if x.b<=-1 or x.a>=1:return iv.mpf(0),iv.mpf(0)
+    if not (x.a>-1 and x.b<1):raise ValueError('support seam needs separate interval subdivision')
     P=iv.exp(1-1/(1-x*x));Pt=P*(-2*x/(1-x*x)**2)*2*B/(T*T*scalar(.065))
     return P,Pt
 
@@ -65,6 +65,26 @@ def stress(t,H,Hd,G,Gd,P,Pd):
     T=arr(np.zeros((4,4)));D=T.copy();I=arr(np.eye(3));T[0,0]=-df+d;D[0,0]=-dd+dt
     T[1:,1:]=I*(df/3+d)-H@P;D[1:,1:]=I*(dd/3+dt)-Hd@P-H@Pd
     return T,D
+
+def complex_arr(x):
+    a=np.asarray(x);return np.array([iv.mpc(scalar(complex(v).real),scalar(complex(v).imag)) for v in a.flat],object).reshape(a.shape)
+
+def compatibility(t,k,T,Tt,C,R,Kknown,Gknown,cross):
+    """Original W95 signed residual, with the independent interval T,Tt.
+    Captured geometry and prescribed forcing are fixed rounded values here.
+    """
+    b=1/t;beta=iv.sqrt(1+b*b);D=np.diag([iv.mpf(1),t,t,t]);Di=np.diag([iv.mpf(1),b,b,b]);Dt=np.diag([0,1,1,1]);Dit=np.diag([0,-b*b,-b*b,-b*b]);Tc=Di@T@D
+    Tct=Dit@T@D+Di@Tt@D+Di@T@Dt;T0=np.diag([-beta]+[-beta+b*b/(3*beta)]*3)
+    G0=arr(np.zeros((4,4,4)))
+    for i in range(1,4):G0[0,i,i]=t;G0[i,0,i]=G0[i,i,0]=b
+    def cs(G,A):return np.array([sum(G[a,a,c]*A[c,j]-G[c,a,j]*A[a,c] for a in range(4) for c in range(4)) for j in range(4)],object)
+    C,R,Kknown,Gknown,cross=map(complex_arr,(C,R,Kknown,Gknown,cross))
+    ward=Tct[0]+Tc[3]*(iv.j*scalar(k))+cs(G0,Tc)+cs(Gknown,T0)+cross-D@R
+    israel=C+D@Kknown@Di+T*3-arr(np.eye(4))*np.trace(T)
+    return ward,israel
+
+def enc_complex(a):
+    return dict(real=np.array([interval_bounds(x.real) for x in a.flat]).reshape(a.shape+(2,)).tolist(),imag=np.array([interval_bounds(x.imag) for x in a.flat]).reshape(a.shape+(2,)).tolist())
 
 def fixture():
     from scipy.interpolate import CubicSpline
@@ -82,7 +102,13 @@ def fixture():
     z=scalar(1.25);M=arr(np.array(m,float));Q=arr(np.array(q,float));a,b=stress(z,M*z**2,M*(2*z),Q*z,Q,Q*z**3,Q*(3*z**2))
     for i,j in np.ndindex((4,4)):
         want=S.diff(expected[i,j],t).subs(t,S.Rational(5,4));lo,hi=interval_bounds(b[i,j]);assert lo<=float(want)<=hi
-    return checks+1
+    checks+=1
+    zero=np.zeros((4,4));cross=np.array([1.,2.,3.,4.]);R=cross/np.array([1.,1.25,1.25,1.25]);T=arr(zero)
+    W,J=compatibility(z,0,T,T,zero,R,zero,np.zeros((4,4,4)),cross)
+    assert max(abs(float(v.real.mid)) for v in W)<1e-14
+    W,J=compatibility(z,0,T,T,np.eye(4),R+np.array([1,0,0,0]),zero,np.zeros((4,4,4)),cross)
+    assert interval_bounds(W[0].real)[1]<-.99 and interval_bounds(J[0,0].real)[0]>.99
+    return checks+2
 
 def replay(source,shared):
     import check_f8_original_retarded_all_sector as owner
@@ -117,7 +143,8 @@ def replay(source,shared):
                     H,Hd,_,_=field(np.array([0.,0.,k]));T[1:,1:]-=H*mu;D[1:,1:]-=Hd*mu
                 def enc(a):return np.array([interval_bounds(x) for x in a.flat]).reshape(a.shape+(2,)).tolist()
                 mid=np.array([float(x.mid) for x in T.flat]).reshape(4,4);diff=float(np.max(abs(mid-data['T'][i,j])))
-                rows.append(dict(t=float(t),k=float(k),side=side,T=enc(T),Tt=enc(D),rounded_packet_value_discrepancy=diff))
+                W,J=compatibility(tt,k,T,D,*[data[name][i,j] for name in ('C','R','wall_extrinsic','wall_intrinsic_connection','wall_matter_cross')])
+                rows.append(dict(t=float(t),k=float(k),side=side,T=enc(T),Tt=enc(D),ward=enc_complex(W),israel=enc_complex(J),rounded_packet_value_discrepancy=diff))
     return dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),shared_sha256=hashlib.sha256(shared.read_bytes()).hexdigest(),identity=str(data['identity']),rows=rows,scope='interval time jet of finite stored representation with fixed rounded spatial constants; no continuum or native solver error enclosure')
 
 def main():
