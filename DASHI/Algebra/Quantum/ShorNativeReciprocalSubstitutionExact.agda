@@ -2321,6 +2321,22 @@ module AtDimension (n : Nat) where
     fromCoprimeCRT (twoPower (suc (suc e))) t order cp
       (FoldedMagnitude.dyadicPhaseUniform e t order) (oddLaw e t order)
 
+  -- The remaining general odd law is now independent of the outer
+  -- dyadic conductor. Its coefficient is coprime to the local order.
+  -- LocalCRT.split and localOddSquarePhase provide its recursive
+  -- cases; the odd-prime histogram base remains a genuine obligation.
+  fromOddLocalLaw : (∀ t h c →
+    FoldedMagnitude.M₀ ≡ FoldedMagnitude.oddOrder t * h →
+    Cp.Coprime (FoldedMagnitude.oddOrder t) c →
+    FoldedMagnitude.localGauss (FoldedMagnitude.oddOrder t) h c ≡
+    FoldedMagnitude.oddPhaseRoot t *R
+      star (FoldedMagnitude.localGauss (FoldedMagnitude.oddOrder t) h c)) →
+    Admission
+  fromOddLocalLaw oddLaw = fromOddPhase (λ e t order →
+    oddLaw t (twoPower (suc (suc e))) (twoPower (suc (suc e)))
+      (trans order (*-comm _ _))
+      (Cp.sym (powerCoprimeOdd (suc (suc e)) t)))
+
   -- Original execution uses binary Fourier order. The odd conductor
   -- is then absent: the full Gauss sum is literally the dyadic factor.
   -- This entry does not require CRT enumeration or odd-prime phase.
