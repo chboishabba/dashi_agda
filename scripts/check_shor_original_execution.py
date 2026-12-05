@@ -9,7 +9,7 @@ from math import gcd, ceil, floor
 from time import perf_counter
 import tracemalloc
 from check_whole_normalization import Carrier, Refusal, grid, precision_plan, pi_terms, pi_split_size_bound
-from check_shor_native_general_cyclotomic import build, scale
+from check_shor_native_general_cyclotomic import build, scale, rational_op
 
 class Meter:
     def __init__(self, cap):
@@ -38,13 +38,23 @@ class RationalOperandAudit:
     def __call__(self,op,x,y,z):
         row=self.rows.setdefault(self.stage(),Counter())
         a,b,c,d=map(self.bits,(x.numerator,x.denominator,y.numerator,y.denominator))
-        if op=='add':
+        if op in ('add','sub'):
             p=max(a+d,c+b)+1
             q=b+d
             work=a*d+c*b+b*d+p
         elif op=='mul':
             p=a+c;q=b+d
             work=a*c+b*d
+        elif op=='div':
+            assert y!=0
+            p=a+d;q=b+c
+            work=a*d+b*c
+        elif op=='pow':
+            assert y.denominator==1 and y>=0
+            k=y.numerator
+            p=max(1,a*k);q=max(1,b*k)
+            # Conservative separate binary-power multiplication proxy.
+            work=(2*k.bit_length()+1)*max(p,q)**2
         else:raise AssertionError("unknown rational operand operation")
         B=max(p,q)
         actual=max(self.bits(z.numerator),self.bits(z.denominator))
@@ -120,7 +130,7 @@ def compile_radix(n,sign,m):
 
 def replay_radix(C,m,table,trace,reverse=False):
     n=C.n
-    a=scale(add(C,m,root(C,m,C.M//8),root(C,m,-C.M//8)),Q(1,2))
+    a=scale(add(C,m,root(C,m,C.M//8),root(C,m,-C.M//8)),Q(1,2),C.observe)
     m.pay("rational_scale"); m.inspect(a)
     m.pay("butterfly_normalization_check")
     if C.star(a)!=a or C.times(a,a)!=[Q(1,2)]:raise Refusal("butterfly normalization")
@@ -136,12 +146,12 @@ def replay_radix(C,m,table,trace,reverse=False):
             for v,u in zip(rows[i],rows[j]):
                 if reverse:
                     # (H diag(1,w))^* = diag(1,w^-1) H.
-                    m.pay("coefficient_negate"); neg=m.inspect(scale(u,-1))
+                    m.pay("coefficient_negate"); neg=m.inspect(scale(u,-1,C.observe))
                     left.append(mul(C,m,a,add(C,m,v,u)))
                     right.append(mul(C,m,phase,mul(C,m,a,add(C,m,v,neg))))
                 else:
                     q=mul(C,m,phase,u)
-                    m.pay("coefficient_negate"); neg=m.inspect(scale(q,-1))
+                    m.pay("coefficient_negate"); neg=m.inspect(scale(q,-1,C.observe))
                     left.append(mul(C,m,a,add(C,m,v,q)))
                     right.append(mul(C,m,a,add(C,m,v,neg)))
             rows[i],rows[j]=left,right
@@ -214,7 +224,7 @@ def replay_wire_qft(C,m,table,trace,reverse=False):
     # Explicit amplitude simulation of wire gates, separately charged
     # from logical wire instructions. Target fibres are spectators.
     rows=[list(row) for row in table]
-    a=scale(add(C,m,root(C,m,C.M//8),root(C,m,-C.M//8)),Q(1,2))
+    a=scale(add(C,m,root(C,m,C.M//8),root(C,m,-C.M//8)),Q(1,2),C.observe)
     if C.star(a)!=a or C.times(a,a)!=[Q(1,2)]:raise Refusal("wire H normalization")
     for op,t,c,exp in reversed(trace) if reverse else trace:
         m.pay("wire_"+op)
@@ -226,7 +236,7 @@ def replay_wire_qft(C,m,table,trace,reverse=False):
                 for v,u in zip(rows[i],rows[j]):
                     left.append(mul(C,m,a,add(C,m,v,u)))
                     m.pay("coefficient_negate")
-                    right.append(mul(C,m,a,add(C,m,v,m.inspect(scale(u,-1)))))
+                    right.append(mul(C,m,a,add(C,m,v,m.inspect(scale(u,-1,C.observe)))))
                 rows[i],rows[j]=left,right
         elif op=="CP":
             phase=root(C,m,-exp if reverse else exp)
@@ -302,16 +312,19 @@ def observe_ticket(intervals,D,u,m):
         if a<=u<b:return k
     return None
 
-def unit_mass_bounds(balls,eps):
+def unit_mass_bounds(balls,eps,observe=None):
     # The original table has already passed exact total=one.
     # Each cumulative error is at most the total absolute radius.
     # Clipping to [0,1] preserves soundness for nonnegative unit weights.
     if eps<0 or any(r<0 for _,r in balls):return None
-    if 2*sum(r for _,r in balls)>eps:return None
+    op=lambda tag,x,y:rational_op(tag,x,y,observe)
+    total=Q(0)
+    for _,r in balls:total=op("add",total,r)
+    if op("mul",2,total)>eps:return None
     lo=[Q(0)];hi=[Q(0)];c=Q(0);r=Q(0)
     for center,radius in balls:
-        c+=center;r+=radius
-        lo.append(max(Q(0),c-r));hi.append(min(Q(1),c+r))
+        c=op("add",c,center);r=op("add",r,radius)
+        lo.append(max(Q(0),op("sub",c,r)));hi.append(min(Q(1),op("add",c,r)))
         if lo[-1]>hi[-1]:return None
     if not lo[-1]<=1<=hi[-1]:return None
     lo[-1]=hi[-1]=Q(1)
@@ -359,7 +372,7 @@ def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
     # Exact rational masses need no transcendental enclosure.
     if all(len(w)<=1 for w in weights):
         cuts=[Q(0)]
-        for w in weights:cuts.append(cuts[-1]+(w[0] if w else Q(0)))
+        for w in weights:cuts.append(rational_op('add',cuts[-1],w[0] if w else Q(0),C.observe))
         if any(a>b for a,b in zip(cuts,cuts[1:])):raise Refusal("negative rational mass")
         bounds=(cuts,cuts); level=0
     else:
@@ -375,7 +388,7 @@ def event(C,m,table,predicate,bits=6,levels=(8,32,128,512)):
             attempts=levels
         for level in attempts:
             m.pay("enclosure_row",len(weights))
-            bounds=unit_mass_bounds([charged_real_ball(C,m,w,level) for w in weights],Q(1,64))
+            bounds=unit_mass_bounds([charged_real_ball(C,m,w,level) for w in weights],Q(1,64),C.observe)
             if bounds is not None:break
         else:raise Refusal("precision budget")
     D=1<<bits
