@@ -360,4 +360,157 @@ theorem publicCount_pos_of_ep_estimate (q a x : ℕ) [NeZero q]
   publicCount_pos_of_margin q a x (by omega) (epError q x) hEP.le hmargin
 
 
+
+/-! Same-character finite corrections: consume the actual conductor and
+nonunit behavior, not a hypothesized imprimitive character chart. -/
+
+noncomputable def charPsi {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℕ) : ℂ :=
+  twistedWeight χ x (fun n => (Λ n : ℂ))
+
+noncomputable def primitivePsi {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℕ) : ℂ :=
+  ∑ n ∈ Finset.range (x+1), (Λ n : ℂ) *
+    χ.primitiveCharacter (n : ZMod χ.conductor)
+
+-- This is the same Mathlib analytic L-function, including the exceptional
+-- principal pole. The conductor is positive because the level is positive.
+theorem primitive_euler_factors {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) {s : ℂ}
+    (hs : χ.primitiveCharacter ≠ 1 ∨ s ≠ 1) :
+    χ.LFunction s = χ.primitiveCharacter.LFunction s *
+      ∏ p ∈ q.primeFactors, (1 - χ.primitiveCharacter p * (p : ℂ)^(-s)) := by
+  letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero (NeZero.ne q)⟩
+  have h := DirichletCharacter.LFunction_changeLevel
+    χ.conductor_dvd_level χ.primitiveCharacter hs
+  rw [DirichletCharacter.changeLevel_primitiveCharacter] at h
+  exact h
+
+theorem primitive_coeff {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (n : ℕ) :
+    χ (n : ZMod q) =
+      if IsUnit (n : ZMod q) then χ.primitiveCharacter (n : ZMod χ.conductor)
+      else 0 := by
+  classical
+  by_cases h : IsUnit (n : ZMod q)
+  · rw [if_pos h]
+    obtain ⟨u,hu⟩ := h
+    have hc : (ZMod.cast (u : ZMod q) : ZMod χ.conductor) = (n : ZMod χ.conductor) := by
+      rw [hu, ZMod.cast_natCast χ.conductor_dvd_level]
+    calc
+      χ (n : ZMod q) =
+          (DirichletCharacter.changeLevel χ.conductor_dvd_level χ.primitiveCharacter)
+            (n : ZMod q) := by
+              rw [DirichletCharacter.changeLevel_primitiveCharacter]
+      _ = χ.primitiveCharacter (ZMod.cast (u : ZMod q)) := by
+            rw [← hu]
+            exact DirichletCharacter.changeLevel_eq_cast_of_dvd
+              χ.primitiveCharacter χ.conductor_dvd_level u
+      _ = _ := by rw [hc]
+  · rw [if_neg h, χ.map_nonunit h]
+
+theorem primitive_difference {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℕ) :
+    primitivePsi χ x - charPsi χ x =
+      ∑ n ∈ Finset.range (x+1),
+        if IsUnit (n : ZMod q) then 0
+        else (Λ n : ℂ) * χ.primitiveCharacter (n : ZMod χ.conductor) := by
+  classical
+  unfold primitivePsi charPsi twistedWeight
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro n _
+  rw [primitive_coeff χ n]
+  split_ifs <;> ring
+
+-- Actual mass of missing Euler factors. The finite sum below is not
+-- the desired explicit scalar log(q)*log(x) bound yet.
+theorem primitive_difference_norm {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℕ) :
+    ‖primitivePsi χ x - charPsi χ x‖ ≤
+      ∑ n ∈ Finset.range (x+1), if IsUnit (n : ZMod q) then 0 else Λ n := by
+  classical
+  rw [primitive_difference]
+  apply le_trans (norm_sum_le _ _)
+  apply Finset.sum_le_sum
+  intro n _
+  by_cases hn : IsUnit (n : ZMod q)
+  · simp [hn]
+  · simp only [if_neg hn, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg]
+    simpa only [mul_one] using
+      mul_le_mul_of_nonneg_left
+        (χ.primitiveCharacter.norm_le_one (n : ZMod χ.conductor))
+        (ArithmeticFunction.vonMangoldt_nonneg (n := n))
+
+-- Endpoint weight for an integer cutoff: the usual half-jump convention.
+noncomputable def charPsiHalf {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℕ) : ℂ :=
+  charPsi χ x - (Λ x : ℂ) * χ (x : ZMod q) / 2
+
+theorem charPsi_half_jump {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℕ) :
+    ‖charPsi χ x - charPsiHalf χ x‖ ≤ Real.log x / 2 := by
+  have hterm : ‖(Λ x : ℂ) * χ (x : ZMod q)‖ ≤ Real.log x := by
+    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg]
+    exact (by simpa only [mul_one] using
+      mul_le_mul_of_nonneg_left (χ.norm_le_one (x : ZMod q))
+        (ArithmeticFunction.vonMangoldt_nonneg (n := x))).trans
+      (ArithmeticFunction.vonMangoldt_le_log x)
+  unfold charPsiHalf
+  rw [sub_sub_cancel, norm_div]
+  norm_num
+  linarith
+
+noncomputable def principalTerm {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (x : ℕ) : ℂ :=
+  if χ = 1 then (x : ℂ) else 0
+
+-- All-character error assembly on the actual unit-group dual. The
+-- per-character analytic estimates remain explicit hypotheses.
+theorem character_error_assembly {q : ℕ} [NeZero q]
+    (a : ZMod q) (ha : IsUnit a) (x : ℕ)
+    (E : DirichletCharacter ℂ q → ℝ)
+    (hE : ∀ χ, ‖charPsi χ x - principalTerm χ x‖ ≤ E χ) :
+    |psi a x - (x : ℝ) / (q.totient : ℝ)| ≤
+      (∑ χ : DirichletCharacter ℂ q, E χ) / (q.totient : ℝ) := by
+  classical
+  have hai : IsUnit a⁻¹ := by
+    obtain ⟨u,rfl⟩ := ha
+    rw [ZMod.inv_coe_unit]
+    exact (u⁻¹).isUnit
+  have hp : (∑ χ : DirichletCharacter ℂ q, χ a⁻¹ * principalTerm χ x) =
+      (x : ℂ) := by
+    simp [principalTerm, mul_ite, MulChar.one_apply hai]
+  have heq : (∑ χ : DirichletCharacter ℂ q,
+      χ a⁻¹ * (charPsi χ x - principalTerm χ x)) =
+      (q.totient : ℂ) * (psi a x : ℂ) - (x : ℂ) := by
+    simp only [mul_sub, Finset.sum_sub_distrib]
+    rw [show (∑ χ : DirichletCharacter ℂ q, χ a⁻¹ * charPsi χ x) =
+      (q.totient : ℂ) * (psi a x : ℂ) from psi_projection a ha x, hp]
+  have hn : ‖(q.totient : ℂ) * (psi a x : ℂ) - (x : ℂ)‖ ≤
+      ∑ χ : DirichletCharacter ℂ q, E χ := by
+    rw [← heq]
+    apply le_trans (norm_sum_le _ _)
+    apply Finset.sum_le_sum
+    intro χ _
+    rw [norm_mul]
+    exact (by simpa only [one_mul] using
+      mul_le_mul_of_nonneg_right (χ.norm_le_one a⁻¹)
+        (norm_nonneg (charPsi χ x - principalTerm χ x))).trans (hE χ)
+  have hq : 0 < (q.totient : ℝ) := by
+    exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
+  have hc : (q.totient : ℂ) * (psi a x : ℂ) - (x : ℂ) =
+      (((q.totient : ℝ) * psi a x - (x : ℝ) : ℝ) : ℂ) := by
+    push_cast
+    rfl
+  rw [hc, Complex.norm_real, Real.norm_eq_abs] at hn
+  have hf : (q.totient : ℝ) * psi a x - (x : ℝ) =
+      (q.totient : ℝ) * (psi a x - (x : ℝ) / (q.totient : ℝ)) := by
+    field_simp
+  rw [hf, abs_mul, abs_of_pos hq] at hn
+  exact (le_div_iff₀ hq).mpr (by simpa [mul_comm] using hn)
+
+
 end Dashi.GRHDirichletWeightedPrimeExact
