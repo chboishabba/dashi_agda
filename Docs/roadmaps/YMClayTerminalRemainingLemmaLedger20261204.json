@@ -945,5 +945,37 @@
     "remaining": "Physical curvature/stress mixing, normalization and exterior marks, actual uniform running and physical joint growth, interacting orientation, gap and separated noncollapse. Preserve §49 actual Laurent residual certificates; actual vertices/solves and adjacent signed marginal unpaid.",
     "c3": "originalNativeMirrorFullFiniteGramC3FromAdjointTrace already attaches native closed labels and density given matrix-adjoint trace and bilateral Haar; actual admitted semantics, support/RP and changing-cutoff same-OS remain.",
     "verification": "Analytic proof source written at fixed J; exact flat Hessian and Wick finite replay only; no nonlinear continuous integral, Agda or CI."
+  },
+  "latestExactFirstShellMarginalSignGrid": {
+    "base": "14c27682a3eb497aa78f36d1e3c65a25b578d6a6",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §51",
+    "scope": "Actual complete 16-node M=2 first-shell rational p² quadrature, paired-column quartic contraction, independent full Ward and direct trace grid. Not certified infinite-volume sign, generated L>2 or uniform running.",
+    "result": {
+      "total": "-1486855541/10160640000",
+      "tadpole": "265213/143360",
+      "bubble": "-6380726729/2540160000",
+      "haar": "33/64",
+      "constantWard": "7499/15680",
+      "direct": "-25/128",
+      "wholeDirectSubtractedPerCA": "497644459/81285120000",
+      "representationOnlySubtractedPerCA": "2085244459/81285120000"
+    },
+    "executed": {
+      "denseNodes": 6,
+      "pairedAdditionalNodes": 10,
+      "pairedOverlapReplays": 2,
+      "safeSumReplay": 1,
+      "independentWardNodes": 16,
+      "receiptAssertions": 98,
+      "notes": "Local connector-source method transcriptions, checkpointed 90s batches; full checkout replay pending. No CI/Agda or continuous Wilson integration.",
+      "blobs": {
+        "scripts/check_ym_marginal_paired.py": "b5ed1c1819f906c6555f03849d5d98fae82a653f",
+        "scripts/check_ym_flat_holonomy_ward.py": "2e3a1b860c7e7f731e0ec7f9235954681978502c",
+        "scripts/check_ym_marginal_receipts.py": "e405705818e9b049b7a83ad2993f8627b9a0ca19",
+        "Docs/physics/receipts/YMClayFirstShellM2ExactLoop20261205.json": "83248ae13a92bef2319e39197c71c45c6eba5b69",
+        "Docs/physics/receipts/YMClayFirstShellM2ExactWard20261205.json": "15e0338d16cd4253e9c996cbe4fa55b8ee38f556"
+      }
+    },
+    "remaining": "Actual Laurent vertex and solve-jet producer to §49 certificate, directed full integral, adjacent generated outer-shell coefficient with summable drift, uniform nonlinear running and regulator. Physical retained decay and A/C open."
   }
 }
