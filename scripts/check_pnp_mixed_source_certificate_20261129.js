@@ -1661,7 +1661,8 @@ function projectionCampaign(){
    let H=F.map(c=>K.canon(c.map(l=>A.reduce(bit(Math.abs(l)),Number(l<0))))).filter(R=>R!==null);
    let D=denominator===null?BigInt(1+n+F.reduce((a,c)=>a+1+c.length,0)):BigInt(denominator);
    ck(D>=1n);let y;
-   if(components){
+   if(components==='conditional')y=conditionalNormalKernel(n,H,B,D,stats);
+   else if(components){
     let q=flatNormalProject(n,H,B,true,(d,F,C)=>affineDensityKernel(d,F,C,D,stats));
     stats.components=q.components;stats.normalRank=q.rank;
     if(q.empty||q.refused)return {status:'UNKNOWN',work:cap-B.left,stats};
@@ -1720,6 +1721,117 @@ function projectionCampaign(){
    rows.push({n,k,density:'1/2^'+k,components:local.stats.components,localWork:local.work,globalStatus:global.status,globalWork:global.work})
   }
   return rows
+ }
+
+
+ // §57: reuse the Rado exchange/deficient-core geometry from
+ // check_pnp_normal_transversal.py. Representatives are original rows;
+ // the whole support need not be materialized. An exhausted core
+ // consumer refuses, never certifies global emptiness.
+ function normalTransversal(n,H,B){
+  const chosen=new Map();
+  for(;;){
+   const ids=[...chosen.keys()].sort((a,b)=>a-b),E=basis(n,ids.map(j=>[chosen.get(j)[0],0]),B);
+   ck(E.rank===ids.length,'independent transversal');
+   const prev=new Map(),Q=[];
+   for(let j=0;j<H.length;j++){B.pay();if(!chosen.has(j)){prev.set(j,null);Q.push(j)}}
+   let terminal=null;
+   for(let h=0;h<Q.length&&!terminal;h++){
+    let j=Q[h];
+    for(let row of H[j]){
+     B.pay();let q=E.query(row[0]);
+     if(q===null){terminal=[j,row];break}
+     let mask=q[1];while(mask){B.pay(ids.length+1);let t=mask&-mask,i=ids[t.toString(2).length-1];mask^=t;
+      if(!prev.has(i)){prev.set(i,[j,row]);Q.push(i)}}
+    }
+   }
+   if(!terminal){
+    let R=new Set(prev.keys()),U=basis(n,[...R].flatMap(j=>H[j].map(([a])=>[a,0])),B);
+    ck(R.size-U.rank===H.length-chosen.size,'maximal deficient core');
+    ck([...R].filter(j=>chosen.has(j)).length===U.rank,'core normal span saturated');
+    return {chosen,R,rank:U.rank}
+   }
+   let [j,row]=terminal;
+   for(;;){B.pay();chosen.set(j,row);let p=prev.get(j);if(p===null)break;[j,row]=p}
+  }
+ }
+ function transversalReopen(n,H,T,x,B){
+  let K=flatKernel(n,B),R=[...T.R],P=[];
+  for(let j of R)for(let [a] of H[j]){B.pay(n+1);P.push([a,par(a&x)])}
+  for(let j=0;j<H.length;j++){B.pay();if(!T.R.has(j)){let [a,b]=T.chosen.get(j);P.push([a,1^b])}}
+  let A=basis(n,P,B);ck(A.bad===null,'independent outside representatives');let y=A.model();
+  ck(K.accepts(H,y),'transversal original reopen');return y
+ }
+ function transversalKernel(n,H,B,consume,stats){
+  const K=flatKernel(n,B);H=K.clean(H);
+  if(H.some(R=>!R.length))return null;
+  let T=normalTransversal(n,H,B),core=[...T.R].map(j=>H[j]);
+  stats.transversalCalls=(stats.transversalCalls||0)+1;
+  stats.transversalRank=(stats.transversalRank||0)+T.chosen.size;
+  stats.removedFlats=(stats.removedFlats||0)+H.length-core.length;
+  stats.maxCore=Math.max(stats.maxCore||0,core.length);
+  let x=core.length?consume(n,core,B):0n;
+  if(x===null)return null;
+  ck(K.accepts(core,x),'core receiver witness');
+  return transversalReopen(n,H,T,x,B)
+ }
+ // Condition on a selected intrinsic normal coordinate. Candidate
+ // ordering is only a heuristic; both values are tried. The separator
+ // branch is exact even when density refuses. No failed arm is UNSAT.
+ function conditionalNormalKernel(n,H,B,D,stats,depth=0){
+  const K=flatKernel(n,B);
+  return transversalKernel(n,H,B,(d,G,C)=>{
+   let z=flatNormalProject(d,G,C,true,(rank,F,E,ids)=>{
+    if(!F.length)return 0n;
+    if(depth>=3||ids.length<=3)return affineDensityKernel(rank,F,E,D,stats);
+    let degree=new Map(ids.map(i=>[i,0]));
+    for(let R of F){let mask=0n;for(let [a] of R){E.pay(rank+1);mask|=a}
+     for(let i of ids){E.pay();if(mask&bit(i))degree.set(i,degree.get(i)+1)}}
+    let v=ids[0];for(let i of ids){E.pay();if(degree.get(i)>degree.get(v))v=i}
+    stats.separatorTrials=(stats.separatorTrials||0)+1;
+    let J=flatKernel(rank,E);
+    for(let b of [0,1]){
+     let P=basis(rank,[[bit(v),b]],E),R=F.map(R=>J.canon(R.map(([a,c])=>P.reduce(a,c)))).filter(R=>R!==null);
+     if(R.some(R=>!R.length))continue;
+     let y=conditionalNormalKernel(rank,R,E,D,stats,depth+1);
+     if(y!==null){let x=(y&~bit(v))|(b?bit(v):0n);ck(J.accepts(F,x),'conditional normal reopen');return x}
+    }
+    return null
+   });
+   return z.empty||z.refused?null:z.x
+  },stats)
+ }
+ function transversalCampaign(){
+  let seed=57369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,subsets=0,reopens=0,witnesses=0,removed=0,deficient=0,conditional=0;
+  for(let n=1;n<=7;n++)for(let t=0;t<64;t++){
+   let B=new Work(100000000),K=flatKernel(n,B),H=seq(rnd(9)).map(()=>K.canon(seq(1+rnd(3)).map(()=>[BigInt(rnd(1<<n)),rnd(2)]))).filter(R=>R!==null);
+   let T=normalTransversal(n,H,B),max=0;
+   for(let mask=0;mask<(1<<H.length);mask++){
+    let J=H.filter((_,i)=>mask>>i&1),U=basis(n,J.flatMap(R=>R.map(([a])=>[a,0])),B);max=Math.max(max,J.length-U.rank);subsets++
+   }
+   ck(max===H.length-T.chosen.size,'exhaustive Rado deficiency');
+   let R=[...T.R].map(j=>H[j]),count=0;
+   for(let x=0n;x<1n<<BigInt(n);x++){
+    if(K.accepts(R,x)){let y=transversalReopen(n,H,T,x,B);
+     for(let S of R)for(let [a] of S)ck(par(a&x)===par(a&y),'core observation unchanged');reopens++}
+    count+=Number(K.accepts(H,x))
+   }
+   let st={nodes:0,depth:0,maxRank:0,cuts:0,branches:0};
+   let x=conditionalNormalKernel(n,H,B,16n,st);
+   if(x!==null){ck(K.accepts(H,x));witnesses++}
+   if(count*16>=2**n){ck(x!==null,'small conditional promised');conditional++}
+   cases++;removed+=H.length-T.R.size;deficient+=Number(T.R.size>0);
+  }
+  let stars=[];
+  for(let k of [4,8,16,32]){
+   let n=2*k+1,F=[];
+   for(let j=0;j<k;j++){let x=2*j+2,z=x+1;F.push([-1,-x,z],[1,-z],[x,-z])}
+   let local=affineDensityAcquire(n,F,20000000,2,'conditional');
+   ck(local.status==='WITNESS','connected AND star');
+   let global=affineDensityAcquire(n,F,20000000,2,true);
+   stars.push({n,k,density:'1/2^'+k,local:local.work,global:global.status,stats:local.stats})
+  }
+  return {cases,subsets,reopens,witnesses,removed,deficient,conditional,stars}
  }
 
  function densityCampaign(){
@@ -2134,6 +2246,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='conditional-normal')return affineDensityAcquire(n,input,cap,null,'conditional');
  if(mode==='component-density')return affineDensityAcquire(n,input,cap,null,true);
  if(mode==='affine-density')return affineDensityAcquire(n,input,cap);
  if(mode==='density-acquire')return densityAcquire(n,input,cap);
@@ -2594,7 +2707,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,transversalCampaign,componentDensityCampaign,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -2625,6 +2738,7 @@ if(typeof module!=="undefined"){
  if(require.main===module){
   if(process.argv[2]==="--conflict-cylinder")console.log(JSON.stringify(module.exports.cylinderCampaign()));
   else if(process.argv[2]==="--selected-block")console.log(JSON.stringify(module.exports.selectionCampaign()));
+  else if(process.argv[2]==="--transversal-campaign")console.log(JSON.stringify(module.exports.transversalCampaign()));
   else if(process.argv[2]==="--walsh-block")console.log(JSON.stringify(module.exports.walshBlockCampaign()));
   else if(process.argv[2]==="--compact-replay")console.log(JSON.stringify(module.exports.compactReplayCampaign()));
   else if(process.argv[2]==="--exponential-guard")console.log(JSON.stringify(module.exports.exponentialGuardCampaign()));
