@@ -18,7 +18,7 @@ def add(a,b): return tuple(x+y for x,y in zip(a,b))
 def sub(a,b): return tuple(x-y for x,y in zip(a,b))
 def clean(a): return {k:v for k,v in a.items() if v}
 
-def actual_gram():
+def actual_rows():
     # Same relative edge selection and lifted 1/16 average as original owners.
     sites=list(product(range(2),repeat=4)); edges=[(x,i) for x in sites for i in axes]
     ids={e:i for i,e in enumerate(edges)}
@@ -52,6 +52,10 @@ def actual_gram():
                 for (j,r),v in U[e].items():a[j,add(d,r)]+=sign*v
             A.append(clean(a))
     assert len(A)==96
+    return A
+
+def actual_gram():
+    A=actual_rows()
     H=defaultdict(int)
     for a in A:
         for (i,r),v in a.items():
