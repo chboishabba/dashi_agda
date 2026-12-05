@@ -112,5 +112,11 @@
       "141411044248740243596837404897389284071767396657/17592186044416000000000000000"
     ]
   },
-  "acceptance": "Exact integer/rational actual first-shell coefficient generation, node replay, off-sign Ward and directed integral enclosures conditional on existing uniform stiffness lower bound. Enclosures far too wide for sign. No generated mixed-shell attachment beyond first shell, no higher-order running, continuous Wilson integration, Agda or CI. A/B/C open."
+  "acceptance": "Exact integer/rational actual first-shell coefficient generation, node replay, off-sign Ward and directed integral enclosures conditional on existing uniform stiffness lower bound. Enclosures far too wide for sign. No generated mixed-shell attachment beyond first shell, no higher-order running, continuous Wilson integration, Agda or CI. A/B/C open.",
+  "currentArtifactRetention": {
+    "artifact": "Artifacts/ym-laurent/20261205/vertices.json",
+    "commit": "72979c5f382a2be2b800fd18d6e55e1f3338df44",
+    "blob": "01c11bcb571ef8eafc67dbe66e641279304fee28",
+    "status": "Original complete checkpoint now committed; matching readback. §54 actual grid execution remains pending."
+  }
 }
