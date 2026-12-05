@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w98_coupled_characteristic.py",
+    "check_engineered_gravity_w98_bulk_source_jet.py",
     "check_engineered_gravity_w97_outer_subsidiary.py",
     "check_engineered_gravity_w97_source_stress_jet.py",
     "check_engineered_gravity_w96_root_joint.py",
@@ -197,6 +199,8 @@ CORE=(
     "check_tov_polar_localization_sweep.py",
 )
 RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w98_coupled_characteristic.py",
+    "check_engineered_gravity_w98_bulk_source_jet.py",
     "check_engineered_gravity_w97_outer_subsidiary.py",
     "check_engineered_gravity_w97_source_stress_jet.py",
     "check_engineered_gravity_w96_root_joint.py",
