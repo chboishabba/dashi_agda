@@ -27,6 +27,68 @@
           -1
         ]
       }
+    ],
+    "reverse": [
+      {
+        "n": 1,
+        "defectSupport": 2,
+        "indicatorSupport": 2
+      },
+      {
+        "n": 2,
+        "defectSupport": 3,
+        "indicatorSupport": 4
+      },
+      {
+        "n": 3,
+        "defectSupport": 4,
+        "indicatorSupport": 8
+      },
+      {
+        "n": 4,
+        "defectSupport": 5,
+        "indicatorSupport": 16
+      },
+      {
+        "n": 5,
+        "defectSupport": 6,
+        "indicatorSupport": 32
+      },
+      {
+        "n": 6,
+        "defectSupport": 7,
+        "indicatorSupport": 64
+      },
+      {
+        "n": 7,
+        "defectSupport": 8,
+        "indicatorSupport": 128
+      },
+      {
+        "n": 8,
+        "defectSupport": 9,
+        "indicatorSupport": 256
+      },
+      {
+        "n": 9,
+        "defectSupport": 10,
+        "indicatorSupport": 512
+      },
+      {
+        "n": 10,
+        "defectSupport": 11,
+        "indicatorSupport": 1024
+      },
+      {
+        "n": 11,
+        "defectSupport": 12,
+        "indicatorSupport": 2048
+      },
+      {
+        "n": 12,
+        "defectSupport": 13,
+        "indicatorSupport": 4096
+      }
     ]
   },
   "matched": {
