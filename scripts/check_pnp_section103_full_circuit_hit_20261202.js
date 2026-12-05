@@ -256,6 +256,85 @@ function kernel(Mix){
  // Global exact acquisition: project the existential counterexample
  // address and all gate auxiliaries out of the symbolic miter. The
  // retained CNF describes BAD selectors, not good selectors.
+
+ // §59: keep the existing compact symbolic mismatch DAG quantified.
+ // E selectors, A original address bits, E functional auxiliaries.
+ // No elimination of the address into an expanded selector support.
+ function compileQuantifiedMerge(n,s,old,k,b,B){
+  const A=compileSamples(n,s,[[k,b]],B),D=compile(null,1,n,s,0,B,true,3,'symbolic-merge',{old,k});
+  ck(A.inputs.length===D.selectorInputs.length&&A.inputs.every((v,i)=>v===D.selectorInputs[i]),'shared selectors');
+  ck(D.F.at(-1).length===1&&D.F.at(-1)[0]===D.badRoot,'actual mismatch assertion');
+  let nv=A.nv,keep=new Set(A.inputs),map=new Map(D.selectorInputs.map((v,i)=>[v,A.inputs[i]]));
+  for(let v=1;v<=D.nv;v++){B.pay();if(!map.has(v))map.set(v,++nv)}
+  let F=A.F.map(c=>{B.pay(1+c.length);return [...c]});
+  const rename=l=>Math.sign(l)*map.get(Math.abs(l));
+  for(let c of D.F.slice(0,-1)){B.pay(1+c.length);F.push(c.map(rename))}
+  F.push([-rename(D.badRoot)]);B.pay(2);
+  let universal=D.address.map(v=>map.get(v)),U=new Set(universal),aux=[];
+  for(let v=1;v<=nv;v++){B.pay();if(!keep.has(v)&&!U.has(v))aux.push(v)}
+  function matrixWitness(seed,address){
+   let x=A.extend(seed).x,y=D.extend(seed|(address<<BigInt(A.inputs.length))).x;
+   for(let [v,w] of map){B.pay(nv+1);if(y&(1n<<BigInt(v-1)))x|=1n<<BigInt(w-1)}
+   return x
+  }
+  return {A,D,F,nv,selectors:[...A.inputs],universal,aux,matrixWitness};
+ }
+ // Finite reference for the quantified decision receiver. UNKNOWN is
+ // propagated by the shared Work meter, not treated as a negative.
+ // A collapse-conditional fixed polynomial decision machine replaces
+ // this enumeration; the query and self-reduction stay unchanged.
+ function quantifiedReference(Q,prefix,B){
+  const q=Q.selectors.length,N=1n<<BigInt(Q.universal.length);
+  ck(prefix.length<=q&&prefix.every(b=>b===0||b===1));
+  let p=prefix.reduce((a,b,i)=>a|(BigInt(b)<<BigInt(i)),0n);
+  for(let tail=0n;tail<1n<<BigInt(q-prefix.length);tail++){
+   B.pay(1+q);let seed=p|(tail<<BigInt(prefix.length)),ok=true;
+   for(let address=0n;address<N;address++){
+    B.pay(1+Q.nv+Q.F.reduce((a,c)=>a+1+c.length,0));
+    if(!Mix.valid(Q.F,Q.matrixWitness(seed,address))){ok=false;break}
+   }
+   if(ok)return true;
+  }
+  return false
+ }
+ function quantifiedSelfReduce(Q,decide,B){
+  let prefix=[],calls=1;B.pay();let first=decide(Q,prefix,B);
+  if(first===null)return {status:'UNKNOWN',calls};
+  if(!first)return {status:'EMPTY',calls};
+  for(let i=0;i<Q.selectors.length;i++){
+   B.pay(2+prefix.length);calls++;
+   let yes=decide(Q,prefix.concat(0),B);
+   if(yes===null)return {status:'UNKNOWN',calls};
+   prefix.push(yes?0:1);
+  }
+  let seed=prefix.reduce((a,b,i)=>a|(BigInt(b)<<BigInt(i)),0n);
+  B.pay(1+Q.A.nv);return {status:'WITNESS',calls,seed:String(seed),code:Q.A.decode(Q.A.extend(seed).x)}
+ }
+ function quantifiedCampaign(){
+  let matrices=0,checks=0,queries=0,low=0,high=0,scales=[];
+  for(let n=1;n<=3;n++)for(let s=0;s<=1;s++)for(let k=0;k<2**n;k++)for(let b=0;b<2;b++){
+   let old={gates:[],out:0},B=new Mix.Work(100000000),Q=compileQuantifiedMerge(n,s,old,BigInt(k),b,B),exists=false;
+   for(let seed=0n;seed<1n<<BigInt(Q.selectors.length);seed++){
+    let code=Q.A.decode(Q.A.extend(seed).x),good=true;
+    for(let i=0;i<2**n;i++){
+     let expected=standardAt(n,code,BigInt(k))===b&&(i>=k||standardAt(n,code,BigInt(i))===standardAt(n,old,BigInt(i)));
+     let x=Q.matrixWitness(seed,BigInt(i));ck(Mix.valid(Q.F,x)===expected,'quantified matrix original semantics');
+     good&&=expected;checks++;
+    }exists||=good;
+   }
+   let z=quantifiedSelfReduce(Q,quantifiedReference,B);queries+=z.calls;
+   ck((z.status==='WITNESS')===exists,'quantified exact finite self reduction');
+   if(exists){low++;ck(standardAt(n,z.code,BigInt(k))===b&&seq(k).every(i=>standardAt(n,z.code,BigInt(i))===standardAt(n,old,BigInt(i))))}else high++;
+   matrices++;
+  }
+  for(let n of [8,16,32,64,128,256]){
+   let B=new Mix.Work(100000000),Q=compileQuantifiedMerge(n,2,{gates:[],out:0},(1n<<BigInt(n))-1n,1,B);
+   ck(Q.universal.length===n&&new Set([...Q.selectors,...Q.universal,...Q.aux]).size===Q.nv);
+   scales.push({n,s:2,nv:Q.nv,clauses:Q.F.length,selectors:Q.selectors.length,universal:Q.universal.length,work:B.cap-B.left})
+  }
+  return {matrices,checks,queries,low,high,scales}
+ }
+
  function compileGlobalMerge(n,s,old,k,b,B){
   const A=compileSamples(n,s,[[k,b]],B);
   const D=compile(null,1,n,s,0,B,true,3,'symbolic-merge',{old,k});
@@ -342,7 +421,7 @@ function kernel(Mix){
   return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
  }
 
- return {solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
+ return {compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
