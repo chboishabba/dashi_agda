@@ -70,3 +70,6 @@ import DASHI.Geometry.SSP369BinarySpectralFibreExact
 import DASHI.Algebra.Quantum.ShorNativeFamilyIndexWeldExact
 import DASHI.Crypto.ShorNativeNormalizationMassAssemblyExact
 import DASHI.Crypto.ShorNativeFourierMassValidation
+
+-- Public prime arithmetic receiver for the separately admitted GRH consequences.
+import DASHI.Crypto.GRHPublicPrimeConsumerExact
