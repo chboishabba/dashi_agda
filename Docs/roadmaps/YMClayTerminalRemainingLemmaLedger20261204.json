@@ -765,5 +765,16 @@
     "regressionBlob": "bbed834b10bafb15005ac9881924f45728c8acc0",
     "exactLocalAssertions": 4079,
     "remaining": "Actual physical mixing, retained uniform joint bounds and tails, one actual interacting time-space rotation defect, selected OS realization and B/C; ordinary source-written analytic proof and donor hypotheses, no kernel receipt."
+  },
+  "latestFullDepthScoreCancellation": {
+    "base": "d66b7472267803a7a3dec358f92666cba55abed0",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §36",
+    "scope": "Actual full original J-step compact conditional Gaussian moment cancellation, local normalized higher jets and Hessian error C^J g(1+diam)^M; growing prefix partial unweighted root row, fixed-J weighted row using existing halo. No uniform growing-depth distant rate or full coupled invariant. Preserve concurrent direct marked elimination; surviving actual retained decay open, collective Schur an alternative.",
+    "regression": {
+      "checks": 732,
+      "blob": "956e1b2d03a535e466dde4c994f286b6d6007537",
+      "path": "scripts/check_ym_full_depth_score_budget.py"
+    },
+    "verification": "Local finite exact comparators, first run float bug corrected. Ordinary source proof pending independent analytic review/kernel; no CI."
   }
 }
