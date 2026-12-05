@@ -564,6 +564,98 @@ def reversalAddresses (n : ℕ) : List (ℕ × ℕ) :=
 theorem reversalAddresses_count (n : ℕ) :
     (reversalAddresses n).length=n/2 := by simp [reversalAddresses]
 
+-- Direct address interpreter: unlike the typed compiler it uses
+-- only a natural LSB wire address and the literal root exponent.
+-- Out-of-domain addresses are not an admitted instruction.
+def bitAt : (n : ℕ) → Word n → ℕ → Bool
+  | 0, _, _ => false
+  | n+1, x, t => if t=n then head x else bitAt n (tail x) t
+
+def hadamardAt (a : ℂ) : (n : ℕ) → ℕ → WireOperator n
+  | 0, _ => id
+  | n+1, t => if t=n then hadamardHead a else liftTail (hadamardAt a n t)
+
+def TagValid (n : ℕ) : AddressTag → Prop
+  | .H t => t<n
+  | .CP t c _ => c<t ∧ t<n
+
+def tagOp (n : ℕ) (a w : ℂ) : AddressTag → WireOperator n
+  | .H t => hadamardAt a n t
+  | .CP t c p => fun v x =>
+      w^(p*bval (bitAt n x t)*bval (bitAt n x c))*v x
+
+theorem addressTag_valid {n : ℕ} (g : WireInstruction n) :
+    TagValid n (addressTag g) := by
+  induction g with
+  | H n => simp [TagValid,addressTag]
+  | CP c => exact ⟨controlAddress_bound c,Nat.lt_succ_self _⟩
+  | under g ih =>
+    cases h : addressTag g with
+    | H t =>
+      simp [TagValid,addressTag,h] at ih ⊢
+      omega
+    | CP t c p =>
+      simp [TagValid,addressTag,h] at ih ⊢
+      omega
+
+theorem controlPhase_address {n : ℕ} (c : Control n) (w : ℂ)
+    (b : Bool) (x : Word n) :
+    controlPhase c w b x =
+      w^(2^controlAddress c*bval b*bval (bitAt n x (controlAddress c))) := by
+  induction c generalizing x with
+  | here n =>
+    simp [controlPhase,controlAddress,bitAt]
+    congr 1
+    ring
+  | @there n c ih =>
+    have hne : controlAddress c ≠ n := Nat.ne_of_lt (controlAddress_bound c)
+    simp only [controlPhase,controlAddress,bitAt,if_neg hne]
+    exact ih (tail x)
+
+theorem tagOp_raise (n : ℕ) (a w : ℂ) (g : AddressTag)
+    (h : TagValid n g) :
+    tagOp (n+1) a w (raiseExponent g) =
+      liftTail (tagOp n a (w^2) g) := by
+  cases g with
+  | H t =>
+    have ht : t<n := h
+    simp [raiseExponent,tagOp,hadamardAt,Nat.ne_of_lt ht]
+  | CP t c p =>
+    obtain ⟨hc,ht⟩ := h
+    have hcn : c<n := hc.trans ht
+    funext v x
+    simp only [raiseExponent,tagOp,liftTail,bitAt,
+      if_neg (Nat.ne_of_lt ht),if_neg (Nat.ne_of_lt hcn),cons_head_tail]
+    rw [← pow_mul]
+    congr 2
+    ring
+
+theorem tagOp_instruction (a : ℂ) {n : ℕ} (g : WireInstruction n) (w : ℂ) :
+    tagOp n a w (addressTag g) = instructionOp a g w := by
+  induction g generalizing w with
+  | H n => simp [addressTag,tagOp,hadamardAt,instructionOp]
+  | CP c =>
+    funext v x
+    have hc := controlAddress_bound c
+    simp only [addressTag,tagOp,instructionOp,phaseOp,bitAt,if_pos rfl,
+      if_neg (Nat.ne_of_lt hc)]
+    rw [controlPhase_address c w (head x) (tail x)]
+  | under g ih =>
+    change tagOp _ a w (raiseExponent (addressTag g)) = _
+    rw [tagOp_raise _ _ _ _ (addressTag_valid g),ih]
+    rfl
+
+theorem addressReplay_fourier (n : ℕ) (a w : ℂ) (h : WireRoot n w)
+    (v : State n) (y : Word n) :
+    replay ((addressTrace n).map (tagOp n a w)) v y =
+      ∑ x : Word n, a^n*w^(wordValue n x*reverseValue n y)*v x := by
+  simp only [addressTrace,List.map_map,Function.comp_def,tagOp_instruction]
+  exact instructionReplay_fourier n a w h v y
+
+#print axioms addressTag_valid
+#print axioms tagOp_instruction
+#print axioms addressReplay_fourier
+
 #print axioms addressTrace_flat
 #print axioms reversalAddresses_count
 #print axioms compileInstructions_semantics
