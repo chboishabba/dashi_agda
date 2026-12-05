@@ -372,5 +372,93 @@ function standardScratchArchiveCampaign(){
  return {states:A.states.length,symbols:A.symbols.length,calls,rows}
 }
 
-module.exports={standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
-if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
+
+/* Fixed physical encoder of ordered CNF into the ORIGINAL Cook
+   prefix binary word. Input frame B (C ([+-] u* v)*)* E.
+   Every source mark, scan, bit write and return is a local step.
+   Output between E and Z. Empty CNF and empty clause are explicit. */
+function cookCNFLocal(){
+ const src=['B','C','+','-','u','v','E'],marked=src.map(x=>'m'+x);
+ const data=[...src,...marked,'0','1','Z'],entry='setup';
+ function delta(q,s){
+  const go=(q,w=s,d=0)=>[q,w,d],bad=()=>go('reject');
+  const emit=(bits,next)=>go('out:'+bits+':'+next,'m'+s,1);
+  const tok=(t,next)=>emit(t.toString(2).padStart(3,'0'),next);
+  if(q.startsWith('out:')){
+   const [_,bits,next]=q.split(':');
+   return s==='Z'?go('write:'+bits+':'+next):go(q,s,1)
+  }
+  if(q.startsWith('write:')){
+   const [_,bits,next]=q.split(':');
+   return bits.length?go('write:'+bits.slice(1)+':'+next,bits[0],1):go('back:'+next,'Z',-1)
+  }
+  if(q.startsWith('back:')){
+   const next=q.slice(5);
+   return marked.includes(s)?go(next,s.slice(1)):go(q,s,-1)
+  }
+  switch(q){
+   case 'setup':return s==='E'?go('putZ',s,1):go(q,s,1);
+   case 'putZ':return s==='_'?go('home','Z',-1):bad();
+   case 'home':return s==='B'?go('firstC',s,1):go(q,s,-1);
+   case 'firstC':return s==='C'?go('countC',s,1):s==='E'?tok(4,'finish'):bad();
+   case 'countC':return s==='C'?tok(6,'nextC'):s==='E'?go('rewind',s,-1):go(q,s,1);
+   case 'nextC':return go('countC',s,1);
+   case 'rewind':return s==='B'?go('clause',s,1):go(q,s,-1);
+   case 'clause':return s==='E'?go('done'):s==='C'?go('firstLit',s,1):bad();
+   case 'firstLit':return s==='+'||s==='-'?go('countLit',s,1):s==='C'||s==='E'?tok(3,'clause'):bad();
+   case 'countLit':return s==='+'||s==='-'?tok(7,'nextLit'):s==='C'||s==='E'?go('backClause',s,-1):go(q,s,1);
+   case 'nextLit':return go('countLit',s,1);
+   case 'backClause':return s==='C'?go('literal',s,1):go(q,s,-1);
+   case 'literal':
+    if(s==='-')return emit('101010','varNext');
+    if(s==='+')return tok(2,'varNext');
+    if(s==='C'||s==='E')return go('clause');
+    return bad();
+   case 'varNext':return go('varUnary',s,1);
+   case 'varUnary':return s==='u'?tok(1,'varNext'):s==='v'?tok(0,'litNext'):bad();
+   case 'litNext':return go('literal',s,1);
+   case 'finish':return go('done');
+   default:return bad()
+  }
+ }
+ // Enumerate reachable finite control for every symbol before any run.
+ const states=[entry],seen=new Set(states),rules=new Map();
+ for(let i=0;i<states.length;i++)for(let s of ['_',...data]){
+  const z=delta(states[i],s);
+  if(z[0]!=='done'&&z[0]!=='reject'&&!seen.has(z[0])){seen.add(z[0]);states.push(z[0])}
+  rules.set(states[i]+'|'+s,z)
+ }
+ return {states,data,entry,rules,delta:(q,s)=>rules.get(q+'|'+s)}
+}
+function cookCNFPhysicalCampaign(){
+ const P=cookCNFLocal(),rows=[],rng0=61371;let seed=rng0,checks=0,bitChecks=0,maxSteps=0;
+ const rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
+ function check(F){
+  let src=['B'];for(let c of F){src.push('C');for(let l of c)src.push(l>0?'+':'-',...seq(Math.abs(l)-1).map(()=> 'u'),'v')}src.push('E');
+  let expected=[];
+  const tok=t=>expected.push(t>>2&1,t>>1&1,t&1);
+  if(!F.length)tok(4);
+  else{
+   for(let i=1;i<F.length;i++)tok(6);
+   for(let c of F){
+    if(!c.length){tok(3);continue}
+    for(let i=1;i<c.length;i++)tok(7);
+    for(let l of c){if(l<0)tok(5);tok(2);for(let j=1;j<Math.abs(l);j++)tok(1);tok(0)}
+   }
+  }
+  let tape=new Map(src.map((x,i)=>[i,x])),h=0,q=P.entry,t=0;
+  while(q!=='done'&&q!=='reject'){
+   ck(h>=0&&t<100000000,'physical encoder bound');let z=P.delta(q,tape.get(h)??'_');ck(z);q=z[0];tape.set(h,z[1]);h+=z[2];t++
+  }
+  ck(q==='done'&&src.every((x,i)=>tape.get(i)===x),'source preserved');
+  ck(expected.every((b,i)=>tape.get(src.length+i)===String(b))&&tape.get(src.length+expected.length)==='Z','canonical physical bits');
+  ck(t<=12*(src.length+expected.length+1)*(expected.length+src.length+1),'quadratic physical encoder bound');
+  checks++;bitChecks+=expected.length;maxSteps=Math.max(maxSteps,t);return {sourceCells:src.length,bits:expected.length,steps:t}
+ }
+ for(let i=0;i<256;i++)check(seq(rnd(7)).map(()=>seq(rnd(5)).map(()=> (rnd(2)?1:-1)*(1+rnd(8)))));
+ for(let n of [8,16,32,64])rows.push(check(seq(n).map(i=>[i+1,-(i+1),1])));
+ return {states:P.states.length,alphabet:P.data.length+1,checks,bitChecks,maxSteps,rows}
+}
+
+module.exports={cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
