@@ -3,8 +3,8 @@ function kernel(Mix){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"endpoint")};
  function compile(M,q,n,s,T,B,terminal=false,alphabet=3,query='low-failure',target=null){
   ck([q,n,s,T,alphabet].every(Number.isSafeInteger)&&q>0&&n>0&&n<=((query==='samples'||query==='symbolic-merge')?256:12)&&s>=0&&T>=0&&alphabet>=3);
-  const template=terminal&&query==='template-reject',N=template?target.bits.length:2**n,F=[[-1]],nodes=[null,null],memo=new Map(),inputs=[],zero=1,one=-1,offset=terminal?0:2,free=terminal&&(query==='accept'||query==='timeout'||template);
-  ck(!terminal||['low-failure','membership','accept','timeout','samples','symbolic-merge','template-reject'].includes(query),'query');
+  const standardClock=terminal&&query==='template-clock-nonaccept',template=terminal&&(query==='template-reject'||standardClock),N=template?target.bits.length:2**n,F=[[-1]],nodes=[null,null],memo=new Map(),inputs=[],zero=1,one=-1,offset=terminal?0:2,free=terminal&&(query==='accept'||query==='timeout'||template);
+  ck(!terminal||['low-failure','membership','accept','timeout','samples','symbolic-merge','template-reject','template-clock-nonaccept'].includes(query),'query');
   if(query==='membership')ck(terminal&&T===0&&typeof target==='bigint'&&target>=0n&&target<(1n<<BigInt(N)),'membership target');
   if(query==='samples')ck(terminal&&T===0&&Array.isArray(target)&&target.every(z=>Array.isArray(z)&&z.length===2&&typeof z[0]==='bigint'&&z[0]>=0n&&z[0]<(1n<<BigInt(n))&&(z[1]===0||z[1]===1)),'sample target');
   function add(c){B.pay(1+c.length);F.push(c)}
@@ -25,15 +25,22 @@ function kernel(Mix){
   const templateLit=v=>typeof v==='number'?(v?one:zero):(v.neg?-holes[v.i]:holes[v.i]);
   if(template)ck(Number.isSafeInteger(target.width)&&target.width>=0&&target.bits.every(v=>v===0||v===1||v&&Number.isSafeInteger(v.i)&&v.i>=0&&v.i<target.width&&typeof v.neg==='boolean'),'template word');
   let words=template?target.bits.map(templateLit):symbolic?[circuitAt(address.slice())]:free?seq(N).map(input):(query==='samples'?target.map(z=>z[0]):seq(N).map(BigInt)).map(i=>{B.pay(1+n);let V=[...(terminal?[]:[zero,one]),...seq(n).map(j=>i>>BigInt(j)&1n?one:zero)];for(let c of choices){let a=select(V,c.a),b=select(V,c.b);V.push(terminal?select([and(a,b),or(a,b),-a],c.op):select(c.op,[b,a]))}return select(V,out)});
-  let Q=new Map([["0,0,0",{h:0,p:0,s:0,w:one}]]),V=new Map(),R=zero,A=zero;
-  const blank=()=>seq(alphabet).map(i=>i===2?one:zero);
+  let Q=new Map([["0,0,0",{h:0,p:0,s:standardClock?target.initial:0,w:one}]]),V=new Map(),R=zero,A=zero;
+  const blank=()=>seq(alphabet).map(i=>i===(standardClock?target.blank:2)?one:zero);
+  if(standardClock){
+   ck([target.blank,target.zero,target.one].every(i=>Number.isInteger(i)&&i>=0&&i<alphabet)&&new Set([target.blank,target.zero,target.one]).size===3&&[target.initial,target.accept].every(i=>Number.isInteger(i)&&i>=0&&i<q),'canonical standard ABI');
+   for(let h=0;h<words.length;h++){B.pay(alphabet+1);V.set(h,seq(alphabet).map(i=>i===target.zero?-words[h]:i===target.one?words[h]:zero))}
+  }
   for(let t=0;t<T&&Q.size;t++){
    let next=new Map(),H=new Map(),W=new Map();
    for(let {h,p,s,w} of Q.values()){
     B.pay();if(w===zero)continue;H.set(h,or(H.get(h)??zero,w));if(!W.has(h))W.set(h,seq(alphabet).map(()=>zero));
-    let read=(terminal||M.read(s))&&p<N,D=read?[-words[p],words[p],zero]:[zero,zero,one],C=V.get(h)??blank();
+    let read=!standardClock&&(terminal||M.read(s))&&p<N,D=read?[-words[p],words[p],zero]:[zero,zero,one],C=V.get(h)??blank();
     for(let v=0;v<alphabet;v++)for(let i=0;i<3;i++){let f=all([w,C[v],D[i]]);if(f===zero)continue;
-     let z=M.step(s,v,i);ck(Array.isArray(z)&&z.length===(terminal?4:3)&&Number.isInteger(z[0])&&z[0]>=-2&&z[0]<q&&Number.isInteger(z[1])&&z[1]>=0&&z[1]<alphabet&&[-1,0,1].includes(z[2])&&(!terminal||typeof z[3]==='boolean'),"total transition table");
+     let z=M.step(s,v,i);
+     if(standardClock&&z===null)continue;
+     if(standardClock)ck(Array.isArray(z)&&z[0]>=0&&z[3]===false,'standard partial rule');
+     ck(Array.isArray(z)&&z.length===(terminal?4:3)&&Number.isInteger(z[0])&&z[0]>=-2&&z[0]<q&&Number.isInteger(z[1])&&z[1]>=0&&z[1]<alphabet&&[-1,0,1].includes(z[2])&&(!terminal||typeof z[3]==='boolean'),"total transition table");
      let [r,a,j,take]=z;W.get(h)[a]=or(W.get(h)[a],f);if(r===-2){R=or(R,f);continue}if(r===-1){if(terminal)A=or(A,f);continue}
      let k=terminal?h+j:Math.max(0,h+j),u=p+Number(terminal?(take&&p<N):read),id=[k,u,r].join(",");ck(Math.abs(k)<=T);
      next.set(id,{h:k,p:u,s:r,w:or(next.get(id)?.w??zero,f)});
@@ -42,7 +49,7 @@ function kernel(Mix){
    for(let [h,v] of H){let C=V.get(h)??blank();V.set(h,C.map((a,i)=>or(and(a,-v),W.get(h)[i])))}
    Q=next;
   }
-  if(!terminal)add([R]);else if(query==='low-failure')add([-A]);else if(query==='accept')add([A]);else if(template)add([R]);else if(query==='timeout'){add([-A]);add([-R])}else if(symbolic){
+  if(standardClock){for(let z of Q.values())if(z.s!==target.accept)R=or(R,z.w);add([R])}else if(!terminal)add([R]);else if(query==='low-failure')add([-A]);else if(query==='accept')add([A]);else if(template)add([R]);else if(query==='timeout'){add([-A]);add([-R])}else if(symbolic){
    let V=address.slice(),old=target.old;
    ck(old&&Array.isArray(old.gates)&&old.gates.length<=s,'old circuit');
    for(let [op,a,b] of old.gates){B.pay();ck(Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>=0&&b>=0&&a<V.length&&b<V.length&&(op===8||op===14||(op===3&&a===b)),'old standard gate');V.push(op===8?and(V[a],V[b]):op===14?or(V[a],V[b]):-V[a])}
@@ -299,6 +306,45 @@ function kernel(Mix){
  // finite SAT decision table on the canonical mismatch input template.
  // Correctness/totality at supplied clock is required externally;
  // timeout never counts as rejection.
+
+ // Exact size-clock observation of the existing standard input-bearing
+ // decider (preloaded canonical word, partial rule table). A missing
+ // transition is an incomplete run, NOT an observed false decision.
+ function compileStandardNestedOuter(Q,M,q,alphabet,T,abi,B){
+  const W={...mismatchCookTemplate(Q,B),...abi};
+  const table=seq(q).map(i=>seq(alphabet).map(a=>{
+   B.pay();let z=M.step(i,a);
+   if(z===null)return null;
+   ck(Array.isArray(z)&&z.length===3&&Number.isInteger(z[0])&&z[0]>=0&&z[0]<q&&Number.isInteger(z[1])&&z[1]>=0&&z[1]<alphabet&&[-1,0,1].includes(z[2]),'standard rule table');
+   return [...z,false]
+  }));
+  const D=compile({step:(i,a)=>table[i][a]},q,1,0,T,B,true,alphabet,'template-clock-nonaccept',W);
+  let nv=Q.A.nv,map=new Map(D.inputs.map((v,i)=>[v,Q.A.inputs[i]])),F=Q.A.F.map(c=>[...c]);
+  ck(D.inputs.length===Q.A.inputs.length,'standard selector interface');
+  for(let v=1;v<=D.nv;v++){B.pay();if(!map.has(v))map.set(v,++nv)}
+  for(let c of D.F){B.pay(1+c.length);F.push(c.map(l=>Math.sign(l)*map.get(Math.abs(l))))}
+  return {F,nv,selectors:Q.A.inputs,W,tableau:D,map}
+ }
+ function standardTemplateCampaign(){
+  let B=new Mix.Work(100000000),checks=0,counts={accept:0,nonaccept:0,incomplete:0},seed=60369;
+  const rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
+  const W={width:3,bits:[{i:0,neg:false},1,{i:1,neg:true},0,{i:2,neg:false}],blank:2,zero:0,one:1,initial:1,accept:2};
+  for(let trial=0;trial<24;trial++){
+   let M=seq(3).map(()=>seq(3).map(()=>rnd(5)===0?null:[rnd(3),rnd(3),rnd(3)-1,false]));
+   for(let T=0;T<=8;T++){
+    let Z=compile({step:(q,a)=>M[q][a]},3,1,0,T,B,true,3,'template-clock-nonaccept',W);
+    for(let x=0n;x<8n;x++){
+     const bits=materializeTemplate(W,x,B),tape=new Map(bits.map((b,i)=>[i,b])),initial=W.initial;let h=0,q=initial,done=true;
+     for(let t=0;t<T;t++){let z=M[q][tape.get(h)??W.blank];if(z===null){done=false;break}q=z[0];tape.set(h,z[1]);h+=z[2]}
+     const outcome=!done?'incomplete':q===W.accept?'accept':'nonaccept';
+     ck(Mix.valid(Z.F,Z.extend(x).x)===(outcome==='nonaccept'),'standard exact-clock symbolic replay');
+     counts[outcome]++;checks++
+    }
+   }
+  }
+  return {checks,counts}
+ }
+
  function compileNestedOuter(Q,M,q,alphabet,T,B){
   const W=mismatchCookTemplate(Q,B);
   const D=compile(snapshot(M,q,alphabet,B),q,1,0,T,B,true,alphabet,'template-reject',W);
@@ -585,7 +631,7 @@ function kernel(Mix){
   return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
  }
 
- return {nestedDecisionReference,nestedOuterCampaign,templateClockCampaign,solveNestedOuter,mismatchCookTemplate,materializeTemplate,innerMismatch,compileNestedOuter,nestedCampaign,compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
+ return {compileStandardNestedOuter,standardTemplateCampaign,nestedDecisionReference,nestedOuterCampaign,templateClockCampaign,solveNestedOuter,mismatchCookTemplate,materializeTemplate,innerMismatch,compileNestedOuter,nestedCampaign,compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
