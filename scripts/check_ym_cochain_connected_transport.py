@@ -82,7 +82,41 @@ def run():
                 diff[(x+shift)//m]+=F(1,m);diff[x//m]-=F(1,m)
             assert sum(abs(v) for v in diff.values())==F(2*shift,m);checks+=1
             assert sum(diff.values())==0;checks+=1
-    return {'checks':checks,'status':'PASS','scope':'exact additive cochain rows, curl commutation, composition, residue variation and rooted scaling'}
+    # Direct signed 4D two-point residual transport via independent tensor
+    # contraction (not just exponent arithmetic). The shift is in axis k.
+    for m in range(2,9):
+        N=4*m
+        for k in range(4):
+            # curvature in plane 01; row factor includes actual face sum.
+            rows=[]
+            for j in range(4):
+                c=Counter()
+                for u in range(m):
+                    for t in range(m if j<2 else 1):
+                        c[(u+t)%N]+=F(1,m)
+                rows.append(c)
+            def corr(j,r):
+                c=rows[j]
+                return [sum(w*c[(x+r-m*b)%N] for x,w in c.items()) for b in range(4)]
+            other=prod(sum(corr(j,0)) for j in range(4) if j!=k)
+            base=corr(k,0)
+            assert other*sum(base)==1;checks+=1
+            for r in range(-m,m+1):
+                dif=[a-b for a,b in zip(corr(k,r),base)]
+                assert sum(dif)==0;checks+=1
+                assert other*sum(abs(v) for v in dif)<=2*min(F(1),F(abs(r),m));checks+=1
+                if k>=2:
+                    assert other*sum(abs(v) for v in dif)==2*F(abs(r),m);checks+=1
+            # Direct n-leg delta kernel, rooted sums via the 4D tensor factors.
+            for n in [3,4,5]:
+                total=F(1)
+                for j,c in enumerate(rows):
+                    # independent sum over all coarse relative labels
+                    total*=sum(sum(w*prod(c[(x-m*b)%N] for b in bs)
+                                    for x,w in c.items())
+                               for bs in product(range(4),repeat=n-1))
+                assert total==F(m)**(4-2*n);checks+=1
+    return {'checks':checks,'status':'PASS','scope':'exact additive cochain rows, curl commutation, composition, residue variation, rooted scaling and direct signed tensor contractions'}
 
 if __name__=='__main__':
     print(json.dumps(run(),sort_keys=True))
