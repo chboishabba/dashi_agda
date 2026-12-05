@@ -695,5 +695,18 @@
     },
     "verification": "Executed local finite exact algebra; ordinary source proofs pending independent review and kernel, no CI.",
     "concurrentDonor": "9879b7aea43cca64b1800212bf2c7e494213fc88"
+  },
+  "latestOriginal369HistoryAndPhysicalSectorWeld": {
+    "base": "e7b9390786f8801b67df289135c6ef66762fd6d6",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §34",
+    "physicalOwner": "Docs/physics/YMClayTerminalSlabSameHCurvature20261204.md §17",
+    "scope": "Depth-maximal common-level inherited posterior sparse and rooted connected-event bound, including actual regional tilts; exact original six-colour stationary physical bridge and C3 isotypic/same-H Schur decomposition. R06 and B subestimates only; actual complete generated invariant, marginal/running, nonlinear collective residual, retained margin, physical marked convergence and C remain open.",
+    "regression": {
+      "checks": 25908,
+      "blob": "75853ede7e956aed2b11ba3bc4340016f60402d0",
+      "path": "scripts/check_ym_369_history_colour.py"
+    },
+    "verification": "Executed local finite exact algebra; ordinary proof sources pending independent review and kernel; no CI.",
+    "concurrentDonor": "b14da4bf97ef0e4a834e5ead672f0b415ff03b46"
   }
 }
