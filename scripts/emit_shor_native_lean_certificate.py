@@ -35,12 +35,8 @@ def fixture(obj,derived):
     # Conservative fixed public check budgets. Do not select an event
     # predicate by running a recovery search: the theorem is universal.
     S=sum((abs(coefficient(c)) for row in masses for c in row),Fraction())
-    eps=Fraction(1,64)
-    depth=max(1,(max(1,(8*S/eps).__ceil__())).bit_length())
     D=4096
-    delta=Fraction(1,4)
-    require(4*(n+1)*eps<=delta if n<=3 else True,"budget")
-    # Smaller cut tolerance for n=4,8 ensures delta allocation.
+    # Common fixed public loss budget; scale cut tolerance by row count.
     eps=Fraction(1,128*(n+1))
     depth=max(1,max(1,(8*S/eps).__ceil__()).bit_length())
     delta=Fraction(1,16)
@@ -154,6 +150,8 @@ open DASHI.ShorCertifiedAngleEnclosureExact
 open DASHI.ShorRationalEnclosureAlgebraExact
 open DASHI.ShorNativeMassProjectionExact
 open DASHI.ShorGridLawCouplingExact
+open DASHI.ShorCertifiedIntervalObservationExact
+open DASHI.ShorFiniteTicketMeasurementExact
 open scoped BigOperators ENNReal
 noncomputable section
 theorem sum_zmod_fin (N : ℕ+) {A : Type*} [AddCommMonoid A] (f : ZMod N → A) :
