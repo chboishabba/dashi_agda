@@ -1180,3 +1180,106 @@ patchPhysicalWriterOutput p w v q c
             (Code.acceptingState (program (patchOne p w v))) (patchWordSymbols p v) c =
   trans (patchDecodeSame p w v _)
     (decodeWrittenWord p v (BlankTail.dropWritten (patchWordSymbols p v) (TM.right c)))
+
+
+------------------------------------------------------------------------
+-- §51: literal zero-index exits of the scheduled finite phase table.
+-- Unlike a physical movement alone, these name the actual encoded
+-- control slots and use compiledTransitionExact at that slot.
+------------------------------------------------------------------------
+
+private
+  phaseWidth : Leaves.Word → Nat
+  phaseWidth w = suc (L.length w)
+
+  patchExtra : Leaves.Word → Leaves.Word → Nat
+  patchExtra w v = suc (phaseWidth w + (phaseWidth w +
+    (phaseWidth w + (phaseWidth v + phaseWidth v))))
+
+  failZeroSlot : (w v : Leaves.Word) → Fin.Fin (patchExtra w v)
+  failZeroSlot w v = Fin.suc
+    (Mode.embedRight {m = phaseWidth w}
+      {n = phaseWidth w + (phaseWidth w + (phaseWidth v + phaseWidth v))}
+      (Mode.embedLeft {m = phaseWidth w}
+        {n = phaseWidth w + (phaseWidth v + phaseWidth v)} Fin.zero))
+
+  backZeroSlot : (w v : Leaves.Word) → Fin.Fin (patchExtra w v)
+  backZeroSlot w v = Fin.suc
+    (Mode.embedRight {m = phaseWidth w}
+      {n = phaseWidth w + (phaseWidth w + (phaseWidth v + phaseWidth v))}
+      (Mode.embedRight {m = phaseWidth w}
+        {n = phaseWidth w + (phaseWidth v + phaseWidth v)}
+        (Mode.embedRight {m = phaseWidth w}
+          {n = phaseWidth v + phaseWidth v}
+          (Mode.embedRight {m = phaseWidth v}
+            {n = phaseWidth v} Fin.zero))))
+
+patchFailZeroState : (p : SearchCode) (w v : Leaves.Word) →
+  Fin.Fin (Code.stateCount (program (patchOne p w v)))
+patchFailZeroState p w v = Mode.embedRight
+  {m = Code.stateCount (program p)} {n = patchExtra w v} (failZeroSlot w v)
+
+patchBackZeroState : (p : SearchCode) (w v : Leaves.Word) →
+  Fin.Fin (Code.stateCount (program (patchOne p w v)))
+patchBackZeroState p w v = Mode.embedRight
+  {m = Code.stateCount (program p)} {n = patchExtra w v} (backZeroSlot w v)
+
+patchFailZeroTransition : (p : SearchCode) (w v : Leaves.Word)
+  (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine (patchOne p w v)) (patchFailZeroState p w v) a ≡
+    just (TM.standard-transition
+      (patchResident p w v (Code.initialState (program p))) a Local.stayPut)
+patchFailZeroTransition p w v a
+  rewrite patchOneTransitionExact p w v (patchFailZeroState p w v) a
+        | splitRightExact {m = Code.stateCount (program p)} (failZeroSlot w v)
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedLeft {m = phaseWidth w}
+              {n = phaseWidth w + (phaseWidth v + phaseWidth v)} Fin.zero)
+        | splitLeftExact {m = phaseWidth w}
+            {n = phaseWidth w + (phaseWidth v + phaseWidth v)} Fin.zero = refl
+
+patchBackZeroTransition : (p : SearchCode) (w v : Leaves.Word)
+  (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine (patchOne p w v)) (patchBackZeroState p w v) a ≡
+    just (TM.standard-transition
+      (Code.acceptingState (program (patchOne p w v))) a Local.stayPut)
+patchBackZeroTransition p w v a
+  rewrite patchOneTransitionExact p w v (patchBackZeroState p w v) a
+        | splitRightExact {m = Code.stateCount (program p)} (backZeroSlot w v)
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth w}
+              {n = phaseWidth w + (phaseWidth v + phaseWidth v)}
+              (Mode.embedRight {m = phaseWidth w}
+                {n = phaseWidth v + phaseWidth v}
+                (Mode.embedRight {m = phaseWidth v} {n = phaseWidth v} Fin.zero)))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth w}
+              {n = phaseWidth v + phaseWidth v}
+              (Mode.embedRight {m = phaseWidth v} {n = phaseWidth v} Fin.zero))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth v} {n = phaseWidth v} Fin.zero)
+        | splitRightExact {m = phaseWidth v} {n = phaseWidth v} Fin.zero = refl
+
+-- The actual final rewind transition preserves all physical tape
+-- coordinates. These endpoints can be used as the last step of the
+-- full fail and hit rewind induction, rather than assuming control.
+patchFailZeroRun : (p : SearchCode) (w v : Leaves.Word)
+  (c : TM.StandardConfiguration (machine p)) →
+  TM.state c ≡ Code.initialState (program p) →
+  Run.StandardExactRun (machine (patchOne p w v)) (suc zero)
+    (TM.standard-configuration (TM.left c) (patchFailZeroState p w v)
+      (TM.scanned c) (TM.right c))
+    (patchConfig p w v c)
+patchFailZeroRun p w v (TM.standard-configuration ls q a rs) refl
+  rewrite patchFailZeroTransition p w v a =
+    Run.standardRunStep refl Run.standardRunDone
+
+patchBackZeroRun : (p : SearchCode) (w v : Leaves.Word)
+  (c : TM.StandardConfiguration (machine p)) →
+  Run.StandardExactRun (machine (patchOne p w v)) (suc zero)
+    (TM.standard-configuration (TM.left c) (patchBackZeroState p w v)
+      (TM.scanned c) (TM.right c))
+    (patchAcceptConfig p w v c)
+patchBackZeroRun p w v (TM.standard-configuration ls q a rs)
+  rewrite patchBackZeroTransition p w v a =
+    Run.standardRunStep refl Run.standardRunDone
