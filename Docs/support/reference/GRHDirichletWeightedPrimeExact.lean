@@ -1,4 +1,5 @@
 import Mathlib
+import GRHNativePublicCountExact
 
 /-!
 Finite Dirichlet projection and actual von Mangoldt prime-only consumer.
@@ -331,35 +332,6 @@ theorem residual_le_sqrt_log_one {q : ℕ} [NeZero q] (a : ZMod q)
       Real.sqrt_nonneg (x : ℝ), show (0 : ℝ) ≤ (x.sqrt : ℝ) by positivity]
   exact (residual_le_nat_sqrt_log a x hx).trans
     (mul_le_mul_of_nonneg_right hreal (Real.log_nonneg (by exact_mod_cast hx)))
-
--- Exact same residue predicate, including nonunit residues and modulus 1.
-theorem nat_residue_iff (q a n : ℕ) :
-    (a : ZMod q) = (n : ZMod q) ↔ n % q = a % q := by
-  rw [ZMod.natCast_eq_natCast_iff']
-  exact eq_comm
-
-def publicCount (q a : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | x+1 => (if (x+1).Prime ∧ (x+1) % q = a % q then 1 else 0) +
-      publicCount q a x
-
-theorem publicCount_eq_sum (q a x : ℕ) :
-    publicCount q a x =
-      ∑ n ∈ Finset.range (x+1), if n.Prime ∧ n % q = a % q then 1 else 0 := by
-  induction x with
-  | zero => simp [publicCount]
-  | succ x ih =>
-    rw [publicCount, Finset.sum_range_succ, ih]
-    exact Nat.add_comm _ _
-
-theorem publicCount_eq_selected (q a x : ℕ) :
-    publicCount q a x =
-      ((Finset.range (x+1)).filter (fun n => n.Prime ∧
-        (a : ZMod q) = (n : ZMod q))).card := by
-  rw [publicCount_eq_sum, Finset.card_eq_sum_ones, Finset.sum_filter]
-  apply Finset.sum_congr rfl
-  intro n _
-  rw [nat_residue_iff]
 
 theorem publicCount_pos_of_margin (q a x : ℕ) [NeZero q] (hx : 1 ≤ x)
     (E : ℝ)
