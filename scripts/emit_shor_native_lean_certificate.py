@@ -10,7 +10,7 @@ from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from check_shor_native_receipt import CASES, MAX_BYTES, unique_object, require, coefficient, receive
-from check_shor_original_execution import compile_wire_qft, public_wire_phase_check
+from check_shor_original_execution import compile_wire_qft, public_wire_phase_check, public_terminal_swap_check
 
 def rat(pair):
     x=coefficient(pair)
@@ -56,6 +56,7 @@ def fixture(obj,derived):
     # not a second compiler used to construct the proof witness.
     trace=compile_wire_qft(n)
     public_wire_phase_check(n,trace)
+    public_terminal_swap_check(n,trace,F)
     core=[];swaps=[]
     for op,t,c,power in trace:
         if op=="H":core.append(f"AddressTag.H {t}")
@@ -85,6 +86,13 @@ def literalSwaps : List (ℕ × ℕ) := {swap_literal}
 theorem coreMatchesTyped : literalCore = addressTrace {e} := by decide
 
 theorem swapsMatchAddresses : literalSwaps = reversalAddresses {e} := by decide
+
+theorem swapsActExactly (i : ℕ) (hi : i < {e}) :
+    replayAddressPairs literalSwaps i = {e}-1-i := by
+  rw [swapsMatchAddresses]
+  exact reversalAddresses_action {e} i hi
+
+#print axioms swapsActExactly
 
 #print axioms coreMatchesTyped
 #print axioms swapsMatchAddresses
