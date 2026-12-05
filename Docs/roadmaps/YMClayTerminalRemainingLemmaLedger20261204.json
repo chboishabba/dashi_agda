@@ -1018,5 +1018,48 @@
     "scope": "Fixed-depth leading actual energy-innovation versus eleven raw metric/energy marks, mixed kernel tr(P_r W_m)/2, exact first-shell 45x11 B rank10, X=M^-1 B, all separated correlations unchanged. Finite-source fibre divergence solve and pullback preserving original retained partition and transported marks, mixed second variation including overlap and Jacobian.",
     "remaining": "Noncontact physical normalization, mixing beyond quadratic family, scalar anomaly, uniform Poisson/flow if used for running estimates, actual surviving physical joint growth/tails and orientation, physical AF/OPE/Ward and same-H decay/noncollapse. A3/A5 existing conditional consumers. UV actual directed grid and generated running remain.",
     "verification": "19419 exact local rational assertions; 13793 entrywise H matches; scripts exact blobs; row owner functions locally transcribed. No nonlinear continuous Wilson or Poisson computation, Agda or CI."
+  },
+  "latestAntipodalMetricFrame": {
+    "entry": "251132808c0f1fae0601a4c014de84fd511867b5",
+    "sourceCommit": "ccffd0cbf7c0223deac80585b7717919a53e5a9c",
+    "paperCommit": "62dc00cf21fa87650031e00e0f37efff008fa3c2",
+    "scriptCommit": "c178e62094800151bffc08b17433948f0d0a6e78",
+    "receiptCommit": "ec44db2c16087a78c5d01ca69ee51dccef7da832",
+    "scope": "Canonical five antipodal plane classes -> six planes, twelve normalized D4 projective directions -> exact ten-component symmetric tensor frame, E*E(T)=T+tr(T)I/2. Actual contact matrices rechart without rank loss. Selected rotation mixes diagonal triplet and off-diagonal sextet with 24/25, exact normalization commutator. Directional joint functional comparison equivalent on same five-coset original law, no actual interacting estimate.",
+    "verification": "1856 exact local checks, original script/readback blob matched after blank line correction; exact receipt committed. No Agda/CI or physical endpoint claim.",
+    "remaining": "Physical noncontact normalization/trace anomaly, actual joint growth/tails, actual interacting orientation difference, physical decay, AF/OPE/Ward/noncollapse. Preserve same-H conditional consumers."
+  },
+  "retainedGeneratedArtifacts": {
+    "metric": {
+      "path": "Artifacts/ym-metric/20261205/metric_contact.json",
+      "commit": "f292db32502e9ac68aec32fcb63d573a69dd7c06",
+      "blob": "378e2fd08b96ce2281777b856751e4d122662b2c"
+    },
+    "vertices": {
+      "path": "Artifacts/ym-laurent/20261205/vertices.json",
+      "commit": "72979c5f382a2be2b800fd18d6e55e1f3338df44",
+      "blob": "01c11bcb571ef8eafc67dbe66e641279304fee28"
+    },
+    "inverseReceipt": {
+      "path": "Artifacts/ym-laurent/20261205/localized_receipt_r4.json",
+      "commit": "d914ffdc1bb75da4815539f88a706721f12ec90c",
+      "blob": "021418b50f6551ba6037172e40117032e68834fe"
+    },
+    "correction": {
+      "path": "Artifacts/ym-laurent/20261205/corrected_budget_r4.json",
+      "commit": "ebf06300251acc3ab76e15e13f7216c9b58db3ac",
+      "blob": "694c0cd35d78bfafdd10b5c240a5450ad34026b0"
+    },
+    "winding": {
+      "path": "Artifacts/ym-laurent/20261205/winding_budget.json",
+      "commit": "f450429cebdcabb12b297cff9fdf9aacc517a4c7",
+      "blob": "f72a81c43e9bccaa9f116311e7e55eba5d71f601"
+    },
+    "binaryNPZ": {
+      "status": "NOT committed: connector cannot read raw binary attachment",
+      "blob": "b4fc03888996ffe703a5abbc761f7337c32dce77",
+      "sha256": "6781e3131160397ce84061bf36cdb0c48dc416925a1b39c213fdd3cec7f36b83"
+    },
+    "grid54": "Checkpoint source bytes now committed; original M2 and M48 not newly executed in this tranche."
   }
 }
