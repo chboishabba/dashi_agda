@@ -138,7 +138,8 @@
       "partial20261204": "Conditional Gaussian polynomial connected locality proved; actual interacting marked bounds open.",
       "schwingerWeld20261204": "Reuse R65/R73/R127/R129/T5; explicit connected-tree-to-ordered-joint-test E0' growth bound; actual renormalized interacting estimates open.",
       "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open.",
-      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open."
+      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open.",
+      "physicalOpenBridgeAdvance20261205": "Fixed J,n connected conditional bridge row with exponential support-tree length; not the common all-order renormalized physical markedAnalyticShell. Actual physical operator mixing/contact and retained norms open."
     },
     {
       "id": "R08",
@@ -147,7 +148,8 @@
       "statement": "Control surviving coarse measure and complement contributions, not only conditional fluctuation cumulants; same normalized all-mark reconstruction.",
       "owner": "YMClayNativeEffectiveRefinementCenteredSourceExact; total covariance/cumulance",
       "route": "shared",
-      "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open."
+      "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open.",
+      "physicalOpenBridgeAdvance20261205": "Exact total covariance splits eliminated full 4D relative histories from surviving actual retained path; no Markov or product coarse law assumed."
     },
     {
       "id": "R09",
@@ -155,7 +157,8 @@
       "kind": "M",
       "statement": "Actual finite-to-physical terminal reference/crossover estimate at fixed positive physical length, including intermediate coupling if using a strong-coupling reference; no assumed overlap.",
       "owner": "BalabanSZZActiveWindowOverlapNecessaryExact; YMClayNativeGeneratedInteractionPhysicalEndpointCut",
-      "route": "shared"
+      "route": "shared",
+      "physicalOpenBridgeAdvance20261205": "Fixed-depth and mesoscopic direct-marked proof does not give fixed positive physical spacing or reference overlap; tuned physical interaction and crossover remain open."
     },
     {
       "id": "B01",
@@ -165,7 +168,8 @@
       "owner": "R467.literalSelectedCMP116Localization; R320; Perron slab alternative",
       "route": "shared",
       "terminalAdvance20261204": "Same-slab retained compression/residual conditional-variance comparison alternative written; uniform actual delta,kappa or direct full-source decay open.",
-      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
+      "physicalOpenBridgeAdvance20261205": "Actual original stationary slab §§19–20: all-sector annealed conditional smooth marked covariance decay at arbitrary temporal length and fixed J, using full open 4D hierarchy and existing halo proof. Surviving conditional-mean decay open."
     },
     {
       "id": "B02",
@@ -174,7 +178,8 @@
       "statement": "Source-specific comparison of regular/exceptional full marked source, including short/mixed corrections and physically decaying error. Original stationary long connecting defect estimates and inherited event all-depth signed-budget comparison established in source; actual generated local/coarse activity open.",
       "owner": "YMClayOriginalWilsonContinuousA2BridgeExact; OriginalSmallLargePhysicalSource; terminal UV moments",
       "route": "shared",
-      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open."
+      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open.",
+      "physicalOpenBridgeAdvance20261205": "Local original plaquette witnesses for actual fixed-J full relative extraction and reference roughness, shared-retained replica sparse bound, full halo cancellation; fixed-J residual physical marked contribution vanishes on stated candidate schedule. All-scale generated activities and retained law open."
     },
     {
       "id": "B03",
@@ -186,7 +191,8 @@
       "terminalAdvance20261204": "One physical-cut gap gamma=kappa delta/(2kappa+2delta+4); both source bounds and same continuum passage unpaid.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
-      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
+      "physicalOpenBridgeAdvance20261205": "Actual candidate physical time b a/c and mesoscopic diagonal J(a)→infinity, 2^J(a)a→0; no calibrated beta or fixed physical coarse gap. One common physical exponent of actual retained conditional-mean correlations remains unproved."
     },
     {
       "id": "B04",
@@ -194,7 +200,8 @@
       "kind": "W",
       "statement": "All required multi-mark/dense-word extension and physical support separation, including real/imaginary tests, reflection and translations. A single two-plaquette covariance is insufficient.",
       "owner": "BalabanClayDenseCoreSpectralGapExact; total cumulance; selected complex Gram",
-      "route": "shared"
+      "route": "shared",
+      "physicalOpenBridgeAdvance20261205": "Fixed-order conditional connected tree bounds on full original bridge, and polynomially bounded finite local test sums; actual renormalized dense OS family identification and convergence remain open."
     },
     {
       "id": "B05",
@@ -202,7 +209,8 @@
       "kind": "W",
       "statement": "Pass actual source bound to selected continuum on same physical clock with vanishing periodic/finite-cutoff defects; exclude zero-energy complement as well.",
       "owner": "YMClayE1D1NativeSelectedCovarianceLimitExact; selectedPhysicalTimeGramDefectClosed",
-      "route": "shared"
+      "route": "shared",
+      "physicalOpenBridgeAdvance20261205": "Use existing selected same-H Gram and spectral extraction after actual retained conditional-mean decay; no new spectral endpoint or uniform continuum claim."
     },
     {
       "id": "E01",
@@ -537,7 +545,8 @@
       "kind": "M",
       "statement": "Actual physical composed slab rectangular within-layer and cross-layer influence majorants (including fixed-boundary marks and direct action terms), not periodic moments.",
       "owner": "terminal weighted Perron weld; CMP116 boundary-score identity",
-      "route": "alternative"
+      "route": "alternative",
+      "physicalOpenBridgeAdvance20261205": "Literal original endpoint mixed log K^b score split with actual C_J: eliminated term suppressed uniformly in temporal length at fixed J, retained response and within-boundary influences open."
     },
     {
       "id": "Q02",
@@ -547,7 +556,8 @@
       "owner": "P33 weighted row; Gielis edge; physical cube checker",
       "route": "alternative",
       "terminalAdvance20261204": "Alternative direct physical retained-compression and aggregate residual-forgetting bound; no extra required route. Exact finite Q8 comparison passes, not uniform physical proof.",
-      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open."
+      "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
+      "physicalOpenBridgeAdvance20261205": "Alternative actual six-colour bridge and refresh capacity; SU3/SU5 refute uniform all-group differential local Poincare extension. Complete collective L2 residual and retained Schur floors remain alternative open, not mandatory for direct marked route."
     }
   ],
   "completionFlags": {
@@ -721,5 +731,14 @@
     },
     "verification": "Local finite comparator and exact symbolic algebra only; ordinary analytical proofs pending independent review/kernel; no CI.",
     "concurrentPhysicalDonor": "a0709a759441c041edbba87dcab48851d0852bd5"
+  },
+  "latestPhysicalOpenBridge": {
+    "sourceCommit": "616d1f1931a6152b410e8905e36faf1f4df9bceb",
+    "paperCommit": "1f20570bd2dd0c388c0425fb6c135c49db01e2e6",
+    "spatialBridgeRegression": "ec84ccfe2f1364e6ee3429b056fcc20ceca14fbe",
+    "openChartRegression": "2dbf2e9e81322c5ab5e6697bbe67f98b3dcc6c58",
+    "exactLocalAssertions": 132772,
+    "analyticScope": "Source-written ordinary proofs using existing halo/Neumann donors; no independent analytic validation, continuous Haar integration, or kernel receipt.",
+    "remaining": "Actual common retained physical exponent on selected dense OS family or complete stationary collective residual and retained Schur floors; S05/R03–04 and A/C remain open."
   }
 }
