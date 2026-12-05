@@ -12,6 +12,12 @@ export PAPER9_GPU_SHADER_DIR="$work"
 export PAPER9_GPU_DEVICE="${2:-0}"
 read -r -a depths <<< "${PAPER9_GPU_BUNDLE_DEPTHS:-32 128 512}"
 read -r -a modes <<< "${PAPER9_GPU_BUNDLE_MODES:-reduced gpu_schoolbook gpu_ntt gpu_ntt_device gpu_schoolbook_replay gpu_ntt_replay gpu_ntt_device_replay}"
+matrix=${PAPER9_GPU_BUNDLE_FUSION_MATRIX:-0}
+[[ "$matrix" == 0 || "$matrix" == 1 ]] || exit 2
+if [[ "$matrix" == 1 ]]; then
+ [[ ! -v PAPER9_GPU_BUNDLE_MODES ]] || { echo 'matrix owns arm selection' >&2; exit 2; }
+ modes=(reduced gpu_ntt_device_replay+f00 gpu_ntt_device_replay+f10 gpu_ntt_device_replay+f01 gpu_ntt_device_replay+f11)
+fi
 reps=${PAPER9_GPU_BUNDLE_REPS:-1}
 engine=${PAPER9_GPU_REPLAY_ENGINE:-python}
 [[ "$engine" == python || "$engine" == native ]] || exit 2
@@ -26,7 +32,7 @@ for d in "${depths[@]}"; do
  seen_depths[$d]=1
 done
 for mode in "${modes[@]}"; do
- case "$mode" in reduced|gpu_schoolbook|gpu_ntt|gpu_ntt_device|gpu_schoolbook_replay|gpu_ntt_replay|gpu_ntt_device_replay) ;; *) exit 2;; esac
+ case "$mode" in reduced|gpu_schoolbook|gpu_ntt|gpu_ntt_device|gpu_schoolbook_replay|gpu_ntt_replay|gpu_ntt_device_replay) ;; gpu_ntt_device_replay+f[01][01]) [[ "$matrix" == 1 ]] || exit 2;; *) exit 2;; esac
  [[ ! -v 'seen_modes[$mode]' ]] || exit 2
  seen_modes[$mode]=1
 done
@@ -58,9 +64,17 @@ for d in "${depths[@]}"; do
  for ((rep=0;rep<reps;rep++)); do
   # Rotate order to reduce systematic first-arm effects.
   for ((j=0;j<${#modes[@]};j++)); do
-   mode=${modes[$(((j+rep)%${#modes[@]}))]}
+   arm=${modes[$(((j+rep)%${#modes[@]}))]}
+   mode=${arm%%+*}
+   fused_ntt=${PAPER9_GPU_FUSED_NTT:-0}; fused_carry=${PAPER9_GPU_FUSED_CARRY:-0}
+   if [[ "$matrix" == 1 ]]; then
+    fused_ntt=0; fused_carry=0
+    if [[ "$arm" == *+f?? ]]; then
+     suffix=${arm##*+f}; fused_ntt=${suffix:0:1}; fused_carry=${suffix:1:1}
+    fi
+   fi
    binary="$work/gpu"; [[ "$mode" != reduced ]] || binary="$work/gmp"
-   result="$checkpoint/$d-$rep-$mode.json"
+   result="$checkpoint/$d-$rep-$arm.json"
    if [[ -f "$result" ]]; then
     timeout -k 5s 85s python3 - "$result" "$root" "$mode" "$d" "$engine" "$work" <<'PY'
 import json,pathlib,sys
@@ -76,11 +90,11 @@ if not (manifest==row["manifest"] and manifest["mode"]==mode and manifest["depth
 PY
    else
     # Producer and verifier share this bounded process group.
-    timeout -k 5s 85s env PAPER9_CAMPAIGN_GROUP=1 python3 ../paper9_gmp_proof_bundle.py --binary "$binary" --root "$root" --depths 0 16 "$d" --mode "$mode" --timeout 80 "${replay_args[@]}" > "$result.tmp"
+    timeout -k 5s 85s env PAPER9_CAMPAIGN_GROUP=1 PAPER9_GPU_FUSED_NTT="$fused_ntt" PAPER9_GPU_FUSED_CARRY="$fused_carry" python3 ../paper9_gmp_proof_bundle.py --binary "$binary" --root "$root" --depths 0 16 "$d" --mode "$mode" --timeout 80 "${replay_args[@]}" > "$result.tmp"
     mv -- "$result.tmp" "$result"
    fi
    i=$((i+1)); elapsed=$((SECONDS-started)); ((elapsed>0)) || elapsed=1
-   printf 'GPU_BUNDLE_PROGRESS completed=%d total=%d mode=%s digits=%s rep=%d elapsed_s=%d rate_per_min=%d eta_s=%d\n' "$i" "$total" "$mode" "$d" "$rep" "$elapsed" "$((60*i/elapsed))" "$((elapsed*(total-i)/i))"
+   printf 'GPU_BUNDLE_PROGRESS completed=%d total=%d mode=%s digits=%s rep=%d elapsed_s=%d rate_per_min=%d eta_s=%d\n' "$i" "$total" "$arm" "$d" "$rep" "$elapsed" "$((60*i/elapsed))" "$((elapsed*(total-i)/i))"
   done
  done
  # Compare all literal member hashes, every occurrence. Report producer,
@@ -94,6 +108,16 @@ allrows=[x for group in rows.values() for x in group]
 if not all(x["manifest"]["files"]==allrows[0]["manifest"]["files"] for x in allrows): raise ValueError("literal receipt/trace/prefix mismatch")
 if not all(x["manifest"]["kernel_checked"] is False for x in allrows): raise ValueError("unexpected kernel status")
 for m,group in rows.items():
+    if "+f" in m:
+        n,c=map(int,m.rsplit("+f",1)[1])
+        for row in group:
+            records=[line for line in row["stdout"].splitlines() if line.startswith("GPU_CANDIDATE ")]
+            if len(records)!=1:raise ValueError("missing fusion producer receipt")
+            fields=dict(word.split("=",1) for word in records[0].split()[1:])
+            nd,cp=int(fields["fused_dispatches"]),int(fields["fused_carry_products"])
+            if nd<0 or cp<0 or (not n and nd) or (not c and cp):
+                raise ValueError("fusion control mismatch")
+            print("GPU_FUSION_ACTIVITY",json.dumps(dict(arm=m,digits=int(d),ntt_dispatches=nd,carry_products=cp)),flush=True)
     keys=("produce_seconds","replay_seconds","publication_seconds","total_seconds","producer_peak_rss_kib")
     med={k:statistics.median(x[k] for x in group) for k in keys}
     print("GPU_BUNDLE_METRICS",json.dumps(dict(digits=int(d),mode=m,reps=reps,replay_engine=group[0]["replay_engine"],**med),sort_keys=True),flush=True)
