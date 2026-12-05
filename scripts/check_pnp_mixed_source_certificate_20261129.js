@@ -1513,6 +1513,87 @@ function projectionCampaign(){
    F=F.concat(additions)
   }return F
  }
+
+ // §51: proof DAG replay in the original signed coordinate chart.
+ // Store two bit planes per node; do not expand unselected clauses.
+ // Pay n+1 per mask operation (conservative logical bit charge, not
+ // a physical JS runtime bound). Source index checking stays independent.
+ function replayFactoredCompact(n,F,D,B){
+  if(!D||!Array.isArray(D.nodes)||!Array.isArray(D.roots)||D.roots.length!==2)return null;
+  let V=[],lit=l=>Number.isSafeInteger(l)&&l!==0&&Math.abs(l)<=n;
+  const index=(j,i)=>Number.isSafeInteger(j)&&j>=0&&j<i,unit=n+1;
+  function addLit(p,m,l){B.pay(unit);return l>0?[p|bit(l),m]:[p,m|bit(-l)]}
+  function decode(p,m){let c=[];B.pay(unit);for(let i=1;i<=n;i++){B.pay(unit);let b=bit(i);if(m&b)c.push(-i);if(p&b)c.push(i)}B.pay(1+c.length*c.length);return norm(c)}
+  for(let i=0;i<D.nodes.length;i++){
+   B.pay();let a=D.nodes[i],u,w,p=0n,m=0n;if(!a||typeof a!=='object')return null;
+   if('j' in a){
+    if(!lit(a.u)||!lit(a.w)||!index(a.j,F.length)||'left' in a||'right' in a)return null;
+    u=a.u;w=a.w;let c=F[a.j];B.pay(1+c.length);
+    if(!c.includes(-u)||!c.includes(w))return null;
+    for(let l of c){if(!lit(l))return null;if(l!==-u&&l!==w)[p,m]=addLit(p,m,l)}
+   }else{
+    if(!index(a.left,i)||!index(a.right,i))return null;
+    let x=V[a.left],y=V[a.right];if(x.w!==y.u)return null;
+    u=x.u;w=y.w;B.pay(2*unit);p=x.p|y.p;m=x.m|y.m
+   }
+   V.push({u,w,p,m})
+  }
+  let [a,b]=D.roots;if(!index(a,V.length)||!index(b,V.length))return null;
+  let x=V[a],y=V[b];if(x.u!==-x.w||y.u!==x.w||y.w!==x.u)return null;
+  B.pay(2*unit);let rootP=x.p|y.p,rootM=x.m|y.m;
+  function view(j){
+   if(j===-1)return decode(rootP,rootM);
+   if(!index(j,V.length))return null;
+   let {u,w,p,m}=V[j];[p,m]=addLit(p,m,-u);[p,m]=addLit(p,m,w);
+   return decode(p,m)
+  }
+  return {size:V.length,view}
+ }
+ // Independent compact ledger consumer uses immutable source prefix;
+ // only selected views cross the materialization boundary.
+ function replayCompactLedger(n,input,ledger,B){
+  if(!Array.isArray(ledger))return null;
+  let F=forestIngress(n,input,B).F;
+  for(let entry of ledger){
+   B.pay();if(!entry||!Array.isArray(entry.selected))return null;
+   let v=replayFactoredCompact(n,F,entry.proof,B);if(!v)return null;
+   let used=new Set(),additions=[];
+   for(let j of entry.selected){
+    B.pay();if(!Number.isSafeInteger(j)||j< -1||j>=v.size||used.has(j))return null;
+    used.add(j);let c=v.view(j);B.pay(1+c.length);additions.push(c)
+   }
+   B.pay(1+F.length+additions.length);F=F.concat(additions)
+  }
+  return F
+ }
+ function compactReplayCampaign(){
+  let seed=51369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
+  let cases=0,views=0,ledgers=0,tamper=0,rows=[];
+  for(let n=1;n<=6;n++)for(let t=0;t<24;t++){
+   let F=seq(rnd(4*n+1)).map(()=>seq(1+rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B=new Work(100000000),C=forestIngress(n,F,B);
+   for(let x=0n;x<1n<<BigInt(n);x++){
+    let q=binaryCompletion(n,C.F,x,seq(n).map(i=>i+1),B,true);if(q.y!==null||!q.receipt.paths)continue;
+    let D=factorConflict(q.receipt,B),a=replayFactoredConflict(n,C.F,D,B),b=replayFactoredCompact(n,C.F,D,B);
+    ck(a&&b&&key(a.root)===key(b.view(-1)));cases++;
+    for(let j=0;j<b.size;j++){ck(key(a.views[j])===key(b.view(j)));views++}
+    let L=[{proof:D,selected:[-1]}],old=replayFactoredLedger(n,F,L,B),fresh=replayCompactLedger(n,F,L,B);
+    ck(old&&fresh&&JSON.stringify(old)===JSON.stringify(fresh));ledgers++;
+    ck(!replayFactoredCompact(n,C.F,{...D,nodes:D.nodes.concat([{left:D.nodes.length,right:0}])},B));tamper++;
+    ck(!replayCompactLedger(n,F,[{proof:D,selected:[-1,-1]}],B));tamper++
+   }
+  }
+  for(let k of [4,16,32,64,128,256]){
+   let Q=wideBoundarySource(k),B=new Work(100000000),G=[],orig=[];
+   for(let j=0;j<Q.F.length;j++){let c=Q.F[j];if(c.some(l=>l<0&&Math.abs(l)<=k))continue;G.push(c.filter(l=>Math.abs(l)>k));orig.push(j)}
+   let I=implicationChart(Q.n,G,B),D=factorConflict(binaryConflict(Q.F,G,orig,I.conflict,B),B);
+   let A=new Work(100000000),C=new Work(100000000);
+   let a=replayFactoredConflict(Q.n,Q.F,D,A),b=replayFactoredCompact(Q.n,Q.F,D,C);
+   ck(a&&b&&key(a.root)===key(b.view(-1)));
+   rows.push({k,nodes:D.nodes.length,oldLogical:A.cap-A.left,compactLogical:C.cap-C.left,decodedViews:1})
+  }
+  return {cases,views,ledgers,tamper,rows}
+ }
+
  function factoredCampaign(){
   let seed=50369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
   let cases=0,views=0,models=0,tamper=0,wide=[];
@@ -2121,7 +2202,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {wideBoundarySource,wideBoundaryCampaign,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -2150,7 +2231,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--exponential-guard")console.log(JSON.stringify(module.exports.exponentialGuardCampaign()));
+  if(process.argv[2]==="--compact-replay")console.log(JSON.stringify(module.exports.compactReplayCampaign()));
+  else if(process.argv[2]==="--exponential-guard")console.log(JSON.stringify(module.exports.exponentialGuardCampaign()));
   else if(process.argv[2]==="--factored-campaign")console.log(JSON.stringify(module.exports.factoredCampaign()));
   else if(process.argv[2]==="--wide-boundary")console.log(JSON.stringify(module.exports.wideBoundaryCampaign()));
   else if(process.argv[2]==="--switching-campaign")console.log(JSON.stringify(module.exports.switchingCampaign()));
