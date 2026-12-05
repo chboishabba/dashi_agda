@@ -40,3 +40,5 @@ G1 generic extension/Smith dual transport, finite stage dependency/coverage, for
 ## Executed receipt
 
 Local Git blob hashes matched recursive CRT source c41d6e3e3d527ba3d7bb3231ddfe74d890ba164e and harness 7a9707d79b2010b65491ee360f32a4888cf725d8. Local timeout 90 python check_dashi_recursive_crt.py PASS 69,545 comparisons (including deep 19683 shifts and signed two-prime result). Independent mounted Python: 944,784 SWAR dot comparisons, 3,140 Rader outputs max absolute error 9.306821551596822e-14, 7,076 Good-Thomas outputs max absolute error 6.28539212249071e-14, 368 exact Montgomery product outputs, 368 exact image restores. Not execution of shader/Agda/Rust bytes. Other new source harnesses unexecuted; no Rust, GLSL, Agda or Vulkan runtime in mounted environment. No speed claims.
+
+Final native evidence follow-up: dashiCORE #5 deaa38321423eaeb1740468d8b1b3b25a8deeb5c retains the independently executed arithmetic screen as check_dashi_whole_independent.py (local Git blob d6f668539f9cada6404371c654e23fa4dfb8ed50; connector blob d6f668539f9cada6404371c654e23fa4dfb8ed50). No additional native execution or acceptance implied.
