@@ -977,5 +977,15 @@
       }
     },
     "remaining": "Actual Laurent vertex and solve-jet producer to §49 certificate, directed full integral, adjacent generated outer-shell coefficient with summable drift, uniform nonlinear running and regulator. Physical retained decay and A/C open."
+  },
+  "latestActualLaurentCertificate": {
+    "entry": "484f2aa990a7f8c0c28ba2496f72ee063b13c7b9",
+    "sourceCommit": "14d1b6a05a74a4f100f41fff2666a37f3876c078",
+    "paperCommit": "0fc01bd82fe05501455741947b11d5d564349b8a",
+    "receiptCommit": "0f6c76c6d619005682b7b96e5ae5ef3389ff5240",
+    "receipt": "Docs/physics/receipts/YMClayFirstShellLaurentCertificate20261205.json",
+    "scope": "Actual first-shell rational Laurent BCH cubic/quartic source, all 45 columns, shifted stiffness, complete signed residual enclosure. All 16 exact p² sign node totals and three quarter-turn constant Ward nodes match. Matrix proposal reduces certified radius from 1.9707114470591283e19 to 8.038287219775398e18, no useful sign.",
+    "remaining": "Use actual matrix polynomial or preconditioned residual approximation and relative derivative bounds to get useful directed sign interval; extend actual mixed-shell generated vertices and propagated rational source errors, adjacent common adjoint increment and uniform running. A/B/C physical estimates remain open.",
+    "verification": "Local exact algebra with checkpointed 90s batches; full generated checkpoint not committed, receipt hash and reproducible code committed; producer readback sum-axis syntax difference corrected and first cubic block replayed; other executed script blobs match. Scalar receiver check used literal fetched function bodies transcribed locally, not full owner blob. No Agda/CI."
   }
 }
