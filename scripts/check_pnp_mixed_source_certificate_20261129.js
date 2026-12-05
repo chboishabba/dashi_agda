@@ -1138,6 +1138,59 @@ function projectionCampaign(){
   function reopen(){let y=0n;for(let i of C.free){B.pay(1+C.pivot.length);if(x[i])y|=bit(i)}for(let v of C.P){B.pay(1+C.pivot.length);if(dem[v][1]>dem[v][0])y|=bit(v)}return y}
   return {count,dem,probe,apply,focus,reopen,energy:()=>E}
  }
+
+ // §52: tensor Walsh on an actual conditional demand block.
+ // All groups use the same physical free-coordinate chart. Preserve
+ // signed coefficients, not power; min is applied AFTER inversion.
+ // C3 donor geometry: separable transforms, inverse and phase retention;
+ // here the literal Boolean domain is (C2)^b, not C3 or C_(2^b).
+ function demandWalshBlock(C,x,S,I,B){
+  ck(I.length<=8&&new Set(I).size===I.length&&I.every(i=>C.free.includes(i)),'block chart');
+  let b=I.length,L=2**b,loc=new Map(I.map((i,j)=>[i,j])),groups=new Set();
+  for(let i of I)for(let [j] of C.inc[i]){B.pay();groups.add(C.rows[j].v)}
+  let E=Array(L).fill(S.energy()),original=0;
+  B.pay(1+L);
+  const debt=(v,a,b)=>v?Math.min(a,b):a+b;
+  for(let v of groups){
+   let A=[Array(L).fill(0),Array(L).fill(0)];B.pay(2*L);
+   original+=debt(v,...S.dem[v]);
+   for(let j of C.groups[v]){
+    let {sign,tail}=C.rows[j],terms=[],ok=true;
+    for(let l of tail){B.pay();let i=Math.abs(l);if(loc.has(i))terms.push([loc.get(i),Number(l>0)]);else if(Boolean(x[i])===(l>0)){ok=false;break}}
+    if(!ok)continue;
+    let scale=L/2**terms.length,coef=[[0,scale]];
+    for(let [i,positive] of terms){B.pay(coef.length);coef=coef.concat(coef.map(([a,c])=>[a|1<<i,positive?c:-c]))}
+    for(let [a,c] of coef){B.pay();A[sign][a]+=c}
+   }
+   // Unnormalized inverse Walsh, exact integer butterflies. A_j/L
+   // is the actual signed coefficient; all outputs divide by L.
+   for(let a of A)for(let h=1;h<L;h*=2)for(let i=0;i<L;i+=2*h)for(let j=i;j<i+h;j++){
+    B.pay(2);let p=a[j],q=a[j+h];a[j]=p+q;a[j+h]=p-q
+   }
+   for(let i=0;i<L;i++){B.pay();ck(A[0][i]%L===0&&A[1][i]%L===0&&A[0][i]>=0&&A[1][i]>=0,'exact signed demand inversion');E[i]+=debt(v,A[0][i]/L,A[1][i]/L)}
+  }
+  for(let i=0;i<L;i++){B.pay();E[i]-=original}
+  let current=I.reduce((a,i,j)=>a|(x[i]<<j),0);ck(E[current]===S.energy(),'same original minimized defect');
+  let best=current;for(let i=0;i<L;i++){B.pay();if(E[i]<E[best])best=i}
+  return {E,best,current,groups:groups.size}
+ }
+ function walshBlockCampaign(){
+  let seed=52369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,points=0,improved=0,strictBeyondSingles=0;
+  for(let n=1;n<=8;n++)for(let t=0;t<48;t++){
+   let F=seq(rnd(4*n+1)).map(()=>seq(1+rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B=new Work(100000000),C=demandChart(n,F,B),x=new Uint8Array(n+1);
+   for(let i of C.free)x[i]=rnd(2);
+   let S=demandState(C,x,B),I=C.free.slice(0,Math.min(5,C.free.length)),q=demandWalshBlock(C,x,S,I,B);
+   cases++;if(q.E[q.best]<S.energy()){improved++;if(I.every(i=>S.probe(i).delta>=0))strictBeyondSingles++}
+   for(let a=0;a<q.E.length;a++){let y=x.slice();for(let j=0;j<I.length;j++)y[I[j]]=a>>j&1;
+    let Z=demandState(C,y,B);ck(q.E[a]===Z.energy()&&C.F.filter(c=>!valid([c],Z.reopen())).length===q.E[a],'literal block reopening');points++}
+  }
+  // Phase-blind obstruction: [x] and [not x] have equal Walsh
+  // powers, but opposite unique witnesses and opposite signed gains.
+  let phase=[];for(let l of [1,-1]){let B=new Work(10000),F=[[l]],C=demandChart(1,F,B);let vals=[0n,1n].map(y=>Number(!valid(F,y)));phase.push({literal:l,values:vals,walsh:[vals[0]+vals[1],vals[0]-vals[1]]})}
+  ck(phase[0].walsh.every((a,i)=>a*a===phase[1].walsh[i]**2)&&phase[0].values[0]!==phase[1].values[0]);
+  return {cases,points,improved,strictBeyondSingles,phase}
+ }
+
  function demandWalk(n,input,cap,opts={}){
   let incumbent=null;let B=new Work(cap),stats={pivots:0,free:0,flips:0,probes:0,restarts:0,best:null};
   try{
@@ -2206,7 +2259,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {wideBoundarySource,wideBoundaryCampaign,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -2235,7 +2288,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--compact-replay")console.log(JSON.stringify(module.exports.compactReplayCampaign()));
+  if(process.argv[2]==="--walsh-block")console.log(JSON.stringify(module.exports.walshBlockCampaign()));
+  else if(process.argv[2]==="--compact-replay")console.log(JSON.stringify(module.exports.compactReplayCampaign()));
   else if(process.argv[2]==="--exponential-guard")console.log(JSON.stringify(module.exports.exponentialGuardCampaign()));
   else if(process.argv[2]==="--factored-campaign")console.log(JSON.stringify(module.exports.factoredCampaign()));
   else if(process.argv[2]==="--wide-boundary")console.log(JSON.stringify(module.exports.wideBoundaryCampaign()));
