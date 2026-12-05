@@ -1174,6 +1174,69 @@ function projectionCampaign(){
   let best=current;for(let i=0;i<L;i++){B.pay();if(E[i]<E[best])best=i}
   return {E,best,current,groups:groups.size}
  }
+
+ // §53: one conditional consumer, two representations. The Gray
+ // traversal uses the existing exact demand updates. On refusal it
+ // touches only a private copy, never the live caller state.
+ function demandGrayBlock(C,x,S,I,B){
+  ck(I.length<=8&&new Set(I).size===I.length&&I.every(i=>C.free.includes(i)),'block chart');
+  let L=2**I.length,y=x.slice(),T=demandState(C,y,B),E=Array(L),current=I.reduce((a,i,j)=>a|(x[i]<<j),0);
+  B.pay(1+y.length+L);ck(T.energy()===S.energy());E[current]=T.energy();
+  // Reflected Gray coordinates flip 2^(b-1-j) times. Cheapest
+  // incidence goes first; tie uses original coordinate index.
+  let order=I.map((v,j)=>({v,j,w:C.inc[v].length}));B.pay(1+I.length**2);
+  order.sort((a,b)=>a.w-b.w||a.v-b.v);
+  let prev=0,mask=current;
+  for(let k=1;k<L;k++){
+   let gray=k^(k>>1),diff=gray^prev,j=31-Math.clz32(diff),a=order[j];
+   B.pay();T.apply(T.probe(a.v));mask^=1<<a.j;E[mask]=T.energy();prev=gray
+  }
+  let best=current;for(let k=0;k<L;k++){B.pay();if(E[k]<E[best])best=k}
+  return {E,best,current}
+ }
+ // Upper bounds for the two explicit logical meters, including
+ // private state reconstruction and coordinate sorting. Not actual
+ // machine-bit bounds. The selector itself is metered separately.
+ function demandBlockCeilings(C,I,B){
+  let b=I.length,L=2**b,G=new Set(),inc=0;
+  for(let i of I)for(let [j] of C.inc[i]){B.pay();inc++;G.add(C.rows[j].v)}
+  let init=C.groups.length;for(let r of C.rows){B.pay();init+=1+r.tail.length}
+  let weights=I.map(v=>C.inc[v].length);B.pay(1+b*b);weights.sort((a,b)=>a-b);
+  // Probe <=2d, apply <=2d; one loop unit per Gray step.
+  let gray=init+1+C.groups.length+L+1+b*b+L+(L-1);
+  for(let j=0;j<b;j++)gray+=4*weights[j]*2**(b-1-j);
+  let walsh=inc+1+L+2*L;
+  for(let v of G){
+   walsh+=2*L+2*b*L+L;
+   for(let j of C.groups[v]){
+    let t=C.rows[j].tail;B.pay(1+t.length);
+    let k=t.filter(l=>I.includes(Math.abs(l))).length;
+    walsh+=t.length+2*2**k-1
+   }
+  }
+  return {gray,walsh}
+ }
+ function demandSelectedBlock(C,x,S,I,B){
+  let ceilings=demandBlockCeilings(C,I,B),mode=ceilings.gray<=ceilings.walsh?'gray':'walsh',before=B.left;
+  let q=mode==='gray'?demandGrayBlock(C,x,S,I,B):demandWalshBlock(C,x,S,I,B);
+  ck(before-B.left<=ceilings[mode],'actual selected block bounded');
+  return {...q,mode,ceilings,blockWork:before-B.left}
+ }
+ function selectionCampaign(){
+  let seed=53369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,points=0,gray=0,walsh=0,grayWork=0,walshWork=0,selectedWork=0,selectorWork=0,refusals=0;
+  for(let n=1;n<=10;n++)for(let t=0;t<48;t++){
+   let F=seq(rnd(5*n+1)).map(()=>seq(1+rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B=new Work(100000000),C=demandChart(n,F,B),x=new Uint8Array(n+1);
+   for(let i of C.free)x[i]=rnd(2);
+   let S=demandState(C,x,B),I=C.free.slice(0,Math.min(7,C.free.length)),A=new Work(100000000),W=new Work(100000000),Q=new Work(100000000);
+   let a=demandGrayBlock(C,x,S,I,A),w=demandWalshBlock(C,x,S,I,W),q=demandSelectedBlock(C,x,S,I,Q);
+   ck(JSON.stringify(a.E)===JSON.stringify(w.E)&&JSON.stringify(q.E)===JSON.stringify(a.E),'same exact conditional language');
+   ck(A.cap-A.left<=q.ceilings.gray&&W.cap-W.left<=q.ceilings.walsh,'both arm ceilings');
+   cases++;points+=a.E.length;gray+=Number(q.mode==='gray');walsh+=Number(q.mode==='walsh');grayWork+=A.cap-A.left;walshWork+=W.cap-W.left;selectedWork+=q.blockWork;selectorWork+=Q.cap-Q.left-q.blockWork;
+   let old=x.slice(),e=S.energy();try{demandGrayBlock(C,x,S,I,new Work(0));ck(false)}catch(err){ck(err instanceof Refusal);refusals++}ck(JSON.stringify(x)===JSON.stringify(old)&&S.energy()===e,'transactional refusal')
+  }
+  return {cases,points,gray,walsh,grayWork,walshWork,selectedWork,selectorWork,refusals}
+ }
+
  function walshBlockCampaign(){
   let seed=52369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,points=0,improved=0,strictBeyondSingles=0;
   for(let n=1;n<=8;n++)for(let t=0;t<48;t++){
@@ -2277,7 +2340,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {wideBoundarySource,wideBoundaryCampaign,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -2306,7 +2369,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--walsh-block")console.log(JSON.stringify(module.exports.walshBlockCampaign()));
+  if(process.argv[2]==="--selected-block")console.log(JSON.stringify(module.exports.selectionCampaign()));
+  else if(process.argv[2]==="--walsh-block")console.log(JSON.stringify(module.exports.walshBlockCampaign()));
   else if(process.argv[2]==="--compact-replay")console.log(JSON.stringify(module.exports.compactReplayCampaign()));
   else if(process.argv[2]==="--exponential-guard")console.log(JSON.stringify(module.exports.exponentialGuardCampaign()));
   else if(process.argv[2]==="--factored-campaign")console.log(JSON.stringify(module.exports.factoredCampaign()));
