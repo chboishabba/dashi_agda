@@ -516,4 +516,185 @@ theorem character_error_assembly {q : ℕ} [NeZero q]
   exact (le_div_iff₀ hq).mpr (by simpa [mul_comm] using hn)
 
 
+
+/-! Exact missing Euler mass. Unlike properSupport, this includes exponent one.
+The arithmetic owner is Nat.minFac, and the exponent chart is Nat.log.
+No analytic or zero-location hypothesis is required. -/
+
+noncomputable def missingSupport (q x : ℕ) : Finset ℕ := by
+  classical
+  exact (Finset.range (x+1)).filter
+    (fun n => ¬ IsUnit (n : ZMod q) ∧ IsPrimePow n)
+
+noncomputable def missingFibre (q x p : ℕ) : Finset ℕ :=
+  (missingSupport q x).filter (fun n => n.minFac = p)
+
+theorem missing_mass_support (q x : ℕ) :
+    (∑ n ∈ Finset.range (x+1), if IsUnit (n : ZMod q) then 0 else Λ n) =
+      ∑ n ∈ missingSupport q x, Λ n := by
+  classical
+  unfold missingSupport
+  rw [Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro n _
+  by_cases hu : IsUnit (n : ZMod q)
+  · simp [hu]
+  · by_cases hp : IsPrimePow n
+    · simp [hu, hp]
+    · simp [hu, hp, ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr hp]
+
+theorem missing_owner {q x n : ℕ} [NeZero q]
+    (hn : n ∈ missingSupport q x) :
+    ∃ k : ℕ, 0 < k ∧ n.minFac ∈ q.primeFactors ∧
+      n = n.minFac ^ k ∧ n ≤ x := by
+  classical
+  have hm := Finset.mem_filter.mp (show n ∈
+    (Finset.range (x+1)).filter (fun n => ¬ IsUnit (n : ZMod q) ∧ IsPrimePow n)
+    from hn)
+  have hle := Nat.le_of_lt_succ (Finset.mem_range.mp hm.1)
+  obtain ⟨p,k,hp,hk,rfl⟩ := isPrimePow_nat_iff.mp hm.2.2
+  have hd : p ∣ q := by
+    by_contra hd
+    have hu : IsUnit (p : ZMod q) := (ZMod.isUnit_prime_iff_not_dvd hp).2 hd
+    exact hm.2.1 (by simpa only [Nat.cast_pow] using hu.pow k)
+  rw [hp.pow_minFac hk.ne']
+  exact ⟨k,hk,hp.mem_primeFactors hd (NeZero.ne q),rfl,hle⟩
+
+theorem missing_fibre_spec {q x p n : ℕ} [NeZero q]
+    (hn : n ∈ missingFibre q x p) :
+    ∃ k : ℕ, 0 < k ∧ n = p^k ∧ p^k ≤ x := by
+  classical
+  have h := Finset.mem_filter.mp (show n ∈ (missingSupport q x).filter
+    (fun n => n.minFac = p) from hn)
+  obtain ⟨k,hk,_,heq,hle⟩ := missing_owner h.1
+  rw [h.2] at heq
+  exact ⟨k,hk,heq,heq ▸ hle⟩
+
+theorem missing_pow_mem {q x p k : ℕ} [NeZero q]
+    (hp : p ∈ q.primeFactors) (hk : 0 < k) (hle : p^k ≤ x) :
+    p^k ∈ missingFibre q x p := by
+  classical
+  have hprime := (Nat.mem_primeFactors.mp hp).1
+  have hd := (Nat.mem_primeFactors.mp hp).2.1
+  have hnu : ¬ IsUnit ((p^k : ℕ) : ZMod q) := by
+    intro hu
+    have hc := (ZMod.isUnit_iff_coprime (p^k) q).1 hu
+    have hg : p ∣ Nat.gcd (p^k) q := Nat.dvd_gcd (dvd_pow_self p hk.ne') hd
+    rw [Nat.coprime_iff_gcd_eq_one.mp hc] at hg
+    exact hprime.not_dvd_one hg
+  apply Finset.mem_filter.mpr
+  refine ⟨?_, hprime.pow_minFac hk.ne'⟩
+  unfold missingSupport
+  exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hle),
+    hnu, isPrimePow_nat_iff.mpr ⟨p,k,hprime,hk,rfl⟩⟩
+
+theorem missing_fibre_card {q x p : ℕ} [NeZero q]
+    (hx : 1 ≤ x) (hp : p ∈ q.primeFactors) :
+    (missingFibre q x p).card = Nat.log p x := by
+  classical
+  have hprime := (Nat.mem_primeFactors.mp hp).1
+  have hcard : (Finset.Icc 1 (Nat.log p x)).card = Nat.log p x := by simp
+  rw [← hcard]
+  apply le_antisymm
+  · apply Finset.card_le_card_of_injOn (Nat.log p)
+    · intro n hn
+      obtain ⟨k,hk,heq,hle⟩ := missing_fibre_spec hn
+      change Nat.log p n ∈ Finset.Icc 1 (Nat.log p x)
+      rw [heq, Nat.log_pow hprime.one_lt]
+      exact Finset.mem_Icc.mpr ⟨hk, Nat.le_log_of_pow_le hprime.one_lt hle⟩
+    · intro n hn m hm heq
+      obtain ⟨j,_,hj,_⟩ := missing_fibre_spec hn
+      obtain ⟨k,_,hk,_⟩ := missing_fibre_spec hm
+      rw [hj,hk,Nat.log_pow hprime.one_lt,Nat.log_pow hprime.one_lt] at heq
+      rw [hj,hk,heq]
+  · apply Finset.card_le_card_of_injOn (fun k : ℕ => p^k)
+    · intro k hk
+      have hi := Finset.mem_Icc.mp hk
+      exact missing_pow_mem hp hi.1 (Nat.pow_le_of_le_log (by omega : x ≠ 0) hi.2)
+    · intro j _ k _ heq
+      have hlog := congrArg (Nat.log p) heq
+      simpa only [Nat.log_pow hprime.one_lt] using hlog
+
+theorem missing_fibre_mass {q x p : ℕ} [NeZero q]
+    (hx : 1 ≤ x) (hp : p ∈ q.primeFactors) :
+    (∑ n ∈ missingFibre q x p, Λ n) =
+      (Nat.log p x : ℝ) * Real.log p := by
+  classical
+  have hprime := (Nat.mem_primeFactors.mp hp).1
+  calc
+    _ = ∑ _n ∈ missingFibre q x p, Real.log (p : ℝ) := by
+      apply Finset.sum_congr rfl
+      intro n hn
+      obtain ⟨k,hk,heq,_⟩ := missing_fibre_spec hn
+      rw [heq, ArithmeticFunction.vonMangoldt_apply_pow hk.ne',
+        ArithmeticFunction.vonMangoldt_apply_prime hprime]
+    _ = _ := by simp [nsmul_eq_mul, missing_fibre_card hx hp]
+
+theorem missing_mass_exact {q x : ℕ} [NeZero q] (hx : 1 ≤ x) :
+    (∑ n ∈ Finset.range (x+1), if IsUnit (n : ZMod q) then 0 else Λ n) =
+      ∑ p ∈ q.primeFactors, (Nat.log p x : ℝ) * Real.log p := by
+  classical
+  rw [missing_mass_support]
+  have hm : ∀ n ∈ missingSupport q x, n.minFac ∈ q.primeFactors := by
+    intro n hn
+    obtain ⟨_,_,hp,_,_⟩ := missing_owner hn
+    exact hp
+  rw [← Finset.sum_fiberwise_of_maps_to (t := q.primeFactors)
+    (g := Nat.minFac) hm (fun n => Λ n)]
+  apply Finset.sum_congr rfl
+  intro p hp
+  exact missing_fibre_mass hx hp
+
+theorem missing_mass_le_card_log {q x : ℕ} [NeZero q] (hx : 1 ≤ x) :
+    (∑ n ∈ Finset.range (x+1), if IsUnit (n : ZMod q) then 0 else Λ n) ≤
+      (q.primeFactors.card : ℝ) * Real.log x := by
+  classical
+  rw [missing_mass_exact hx]
+  calc
+    _ ≤ ∑ _p ∈ q.primeFactors, Real.log (x : ℝ) := by
+      apply Finset.sum_le_sum
+      intro p hp
+      rw [← Real.log_pow]
+      apply Real.log_le_log
+      · have hprime := (Nat.mem_primeFactors.mp hp).1
+        have hp0 : (0 : ℝ) < p := by exact_mod_cast hprime.pos
+        positivity
+      · exact_mod_cast Nat.pow_log_le_self p (by omega : x ≠ 0)
+    _ = _ := by simp [nsmul_eq_mul]
+
+theorem primeFactors_card_log_two (q : ℕ) [NeZero q] :
+    (q.primeFactors.card : ℝ) * Real.log 2 ≤ Real.log q := by
+  classical
+  have hq : 0 < q := Nat.pos_of_ne_zero (NeZero.ne q)
+  have hp : ∀ p ∈ q.primeFactors, 0 < (p : ℝ) := by
+    intro p hm
+    exact_mod_cast (Nat.mem_primeFactors.mp hm).1.pos
+  have hprod : (∏ p ∈ q.primeFactors, p) ≤ q :=
+    Nat.le_of_dvd hq (Nat.prod_primeFactors_dvd q)
+  have hprodR : (∏ p ∈ q.primeFactors, (p : ℝ)) ≤ (q : ℝ) := by
+    exact_mod_cast hprod
+  calc
+    _ = ∑ _p ∈ q.primeFactors, Real.log 2 := by simp [nsmul_eq_mul]
+    _ ≤ ∑ p ∈ q.primeFactors, Real.log (p : ℝ) := by
+      apply Finset.sum_le_sum
+      intro p hm
+      apply Real.log_le_log (by norm_num)
+      exact_mod_cast (Nat.mem_primeFactors.mp hm).1.two_le
+    _ = Real.log (∏ p ∈ q.primeFactors, (p : ℝ)) :=
+      (Real.log_prod (fun p hm => (hp p hm).ne')).symm
+    _ ≤ Real.log q := Real.log_le_log (Finset.prod_pos hp) hprodR
+
+theorem primitive_difference_le_scalar {q x : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hx : 1 ≤ x) :
+    ‖primitivePsi χ x - charPsi χ x‖ ≤
+      Real.log q * Real.log x / Real.log 2 := by
+  have h2 : 0 < Real.log (2 : ℝ) := Real.log_pos (by norm_num)
+  have hl : 0 ≤ Real.log (x : ℝ) := Real.log_nonneg (by exact_mod_cast hx)
+  apply (primitive_difference_norm χ x).trans
+  apply (missing_mass_le_card_log (q := q) hx).trans
+  apply (le_div_iff₀ h2).2
+  calc
+    _ = ((q.primeFactors.card : ℝ) * Real.log 2) * Real.log x := by ring
+    _ ≤ _ := mul_le_mul_of_nonneg_right (primeFactors_card_log_two q) hl
+
 end Dashi.GRHDirichletWeightedPrimeExact
