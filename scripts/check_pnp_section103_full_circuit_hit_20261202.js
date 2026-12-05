@@ -308,6 +308,48 @@ function kernel(Mix){
   for(let c of D.F){B.pay(1+c.length);F.push(c.map(l=>Math.sign(l)*map.get(Math.abs(l))))}
   return {F,nv,selectors:Q.A.inputs,W,tableau:D,map}
  }
+
+ // A bounded outer witness query can be consumed by the same original
+ // checked SAT owner. The inner machine's exactness at T is a caller
+ // proof obligation. A concrete candidate additionally gets a paid
+ // independent inner mismatch replay before it is promoted.
+ function solveNestedOuter(Q,M,q,alphabet,T,B,prefix=[]){
+  const Z=compileNestedOuter(Q,M,q,alphabet,T,B);
+  ck(prefix.length<=Z.selectors.length&&prefix.every(b=>b===0||b===1),'selector prefix');
+  const F=Z.F.concat(prefix.map((b,i)=>[b?Z.selectors[i]:-Z.selectors[i]]));
+  B.pay(1+prefix.length);
+  let z=Mix.unitGeometrySolve(Z.nv,F,Math.floor(B.left/2),'watched');B.pay(z.work);
+  if(z.status==='EMPTY'){
+   ck(Mix.verifyUnit(Z.nv,F,z.receipt,B),'outer empty receipt');
+   // Only a proof of inner total correctness justifies interpreting
+   // this conditional negative as absence of a true merge.
+   return {status:'TABLEAU_EMPTY'}
+  }
+  if(z.status!=='WITNESS')return {status:'UNKNOWN'};
+  let x=BigInt(z.witness),seed=0n;B.pay(1+Z.nv+F.reduce((a,c)=>a+1+c.length,0));
+  ck(Mix.valid(F,x),'actual outer source witness');
+  for(let i=0;i<Z.selectors.length;i++){B.pay(Z.nv+1);if(x>>BigInt(Z.selectors[i]-1)&1n)seed|=1n<<BigInt(i)}
+  const inner=innerMismatch(Q,seed,B);
+  if(inner!==false)return {status:'UNKNOWN',reason:inner===true?'inner machine false rejection':'independent replay refused'};
+  return {status:'WITNESS',seed:String(seed),code:Q.A.decode(x)}
+ }
+ function templateClockCampaign(){
+  let B=new Mix.Work(10000000),checks=0,counts={reject:0,accept:0,timeout:0};
+  const M={step(q,w,a){return a===2?[q?-2:-1,w,0,false]:[q^a,w,0,true]}};
+  const W={width:2,bits:[{i:0,neg:false},1,{i:1,neg:true},0,{i:0,neg:false}]};
+  for(let T=0;T<=W.bits.length+2;T++){
+   let Z=compile(snapshot(M,2,3,B),2,1,0,T,B,true,3,'template-reject',W);
+   for(let seed=0n;seed<4n;seed++){
+    let bits=materializeTemplate(W,seed,B),want=T>bits.length?bits.reduce((a,b)=>a^b,0)?'reject':'accept':'timeout';
+    let x=Z.extend(seed).x;
+    ck(Mix.valid(Z.F,x)===(want==='reject'),'literal template rejection at exact clock');
+    ck(Z.decode(x).seed===String(seed),'template selector readback');
+    counts[want]++;checks++
+   }
+  }
+  return {checks,counts}
+ }
+
  function nestedCampaign(){
   let checks=0,innerChecks=0,words=0,tableaux=0,templates=[];
   function evaluateCook(bits,x){
@@ -503,7 +545,7 @@ function kernel(Mix){
   return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
  }
 
- return {mismatchCookTemplate,materializeTemplate,innerMismatch,compileNestedOuter,nestedCampaign,compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
+ return {templateClockCampaign,solveNestedOuter,mismatchCookTemplate,materializeTemplate,innerMismatch,compileNestedOuter,nestedCampaign,compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
