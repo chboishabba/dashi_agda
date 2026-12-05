@@ -1499,6 +1499,44 @@ function projectionCampaign(){
   }
   return used.size===S.size
  }
+
+ // §54: a checked opposing-path conflict removes its entire forbidden
+ // cylinder, not merely the observed incumbent. Keep every first-true
+ // child as disjoint original-coordinate pin prefixes. No feasibility
+ // oracle or inference from a refused producer.
+ function conflictCylinder(n,F,P,pins,B){
+  if(!verifyBinaryConflict(n,F,P,B))return null;
+  let A=new Map();
+  for(let l of pins){B.pay();if(!Number.isSafeInteger(l)||!l||Math.abs(l)>n||A.has(Math.abs(l)))return null;A.set(Math.abs(l),l)}
+  let free=[];
+  for(let l of P.clause){B.pay();let t=A.get(Math.abs(l));if(t===l)return {children:[pins.slice()],removed:0n,free:0};if(t===undefined)free.push(l)}
+  // Charge original coordinate masks and all materialized prefix cells.
+  let d=n-A.size,k=free.length;B.pay(1+n);
+  let removed=1n<<BigInt(d-k),children=[],prefix=pins.slice();
+  for(let l of free){B.pay(2+prefix.length);children.push(prefix.concat([l]));prefix.push(-l)}
+  return {children,removed,free:k}
+ }
+ function cylinderCampaign(){
+  let seed=54369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,points=0,models=0,removed=0n,children=0,refused=0,nontrivial=0;
+  for(let n=1;n<=7;n++)for(let t=0;t<32;t++){
+   let F=seq(rnd(4*n+1)).map(()=>seq(1+rnd(4)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),B=new Work(100000000),C=forestIngress(n,F,B);
+   for(let a=0n;a<1n<<BigInt(n);a++){
+    let q=binaryCompletion(n,C.F,a,seq(n).map(i=>i+1),B,true);if(q.y!==null)continue;
+    let pins=[];for(let i=1;i<=n;i++)if(rnd(3)===0)pins.push(a&bit(i)?i:-i);
+    let z=conflictCylinder(n,C.F,q.receipt,pins,B);ck(z);let count=0n,holds=(p,x)=>p.every(l=>valid([[l]],x));
+    for(let x=0n;x<1n<<BigInt(n);x++){
+     let active=holds(pins,x),passes=valid([q.receipt.clause],x),hits=z.children.filter(p=>holds(p,x)).length;
+     ck(hits===Number(active&&passes),'disjoint exact original cylinder refinement');
+     if(active&&!passes)count++;
+     if(active&&valid(F,x)){ck(hits===1);models++}points++
+    }
+    ck(count===z.removed);cases++;children+=z.children.length;removed+=count;nontrivial+=Number(z.free>1);
+    if(q.receipt.paths){let bad={...q.receipt,paths:[[],q.receipt.paths[1]]};ck(conflictCylinder(n,C.F,bad,pins,B)===null);refused++}
+   }
+  }
+  return {cases,points,models,children,removed:String(removed),nontrivial,refused}
+ }
+
  function switchingCampaign(){
   let seed=4917,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,conflicts=0,nontrivial=0,models=0,invalid=0;
   for(let n=1;n<=6;n++)for(let t=0;t<40;t++){
@@ -2341,7 +2379,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -2370,7 +2408,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--selected-block")console.log(JSON.stringify(module.exports.selectionCampaign()));
+  if(process.argv[2]==="--conflict-cylinder")console.log(JSON.stringify(module.exports.cylinderCampaign()));
+  else if(process.argv[2]==="--selected-block")console.log(JSON.stringify(module.exports.selectionCampaign()));
   else if(process.argv[2]==="--walsh-block")console.log(JSON.stringify(module.exports.walshBlockCampaign()));
   else if(process.argv[2]==="--compact-replay")console.log(JSON.stringify(module.exports.compactReplayCampaign()));
   else if(process.argv[2]==="--exponential-guard")console.log(JSON.stringify(module.exports.exponentialGuardCampaign()));
