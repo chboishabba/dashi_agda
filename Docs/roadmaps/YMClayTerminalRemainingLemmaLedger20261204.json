@@ -1009,5 +1009,14 @@
     "positiveAdjointIncludingDirectGridLowerThreshold": "-695979/2000000",
     "remaining": "Actual source regeneration and directed grid run; generated nonconstant mixed-shell source, adjacent increment and uniform running; physical A/B/C open",
     "signCertified": false
+  },
+  "latestMetricContactProjection": {
+    "entry": "b68cdecb576cf85d376aab4bbc9da60c8b6456c0",
+    "sourceCommit": "53440ab29241c0a02481b6b8ed5950b73fa34f8b",
+    "paperCommit": "fc3c596bdd255fee180774538aa59849cc530e81",
+    "receiptCommit": "dc9389c6a44d7d996bfbbf7df1c348822de00b43",
+    "scope": "Fixed-depth leading actual energy-innovation versus eleven raw metric/energy marks, mixed kernel tr(P_r W_m)/2, exact first-shell 45x11 B rank10, X=M^-1 B, all separated correlations unchanged. Finite-source fibre divergence solve and pullback preserving original retained partition and transported marks, mixed second variation including overlap and Jacobian.",
+    "remaining": "Noncontact physical normalization, mixing beyond quadratic family, scalar anomaly, uniform Poisson/flow if used for running estimates, actual surviving physical joint growth/tails and orientation, physical AF/OPE/Ward and same-H decay/noncollapse. A3/A5 existing conditional consumers. UV actual directed grid and generated running remain.",
+    "verification": "19419 exact local rational assertions; 13793 entrywise H matches; scripts exact blobs; row owner functions locally transcribed. No nonlinear continuous Wilson or Poisson computation, Agda or CI."
   }
 }
