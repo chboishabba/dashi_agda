@@ -8,7 +8,7 @@ from fractions import Fraction as Q
 from itertools import product, combinations, combinations_with_replacement
 from collections import defaultdict
 from pathlib import Path
-import argparse,json
+import argparse,json,hashlib
 import sympy as S
 
 planes=list(combinations(axes,2))
@@ -36,9 +36,14 @@ def marks(v,x):
     assert sum(T[m] for m,(i,j) in enumerate(metrics) if i==j)==0
     return [total]+T
 
-def run(output):
+def run(output,checkpoint=None):
     rows=actual_rows();H=actual_gram();n=45;checks=0
     assert len(H)==13793 and len({k for i,j,k in H})==33;checks+=2
+    if checkpoint:
+        raw=Path(checkpoint).read_bytes()
+        assert hashlib.sha256(raw).hexdigest()=="bfd4e182f2b923b9b371454cea36f0b988ddffff8e038eac0f0807136bc36eb3"
+        old={(i,j,tuple(k[1:])):Q(x) for k,m in json.loads(raw)["H"] for i,row in enumerate(m) for j,x in enumerate(row) if Q(x)}
+        assert H==old;checks+=len(H)+1
     V=[{} for _ in range(n)]
     for (x,(i,j)),a in zip(product(product(range(2),repeat=4),planes),rows):
         for (r,d),v in a.items():
@@ -72,6 +77,7 @@ def run(output):
     trace=S.Matrix([0]+[int(i==j) for i,j in metrics]);assert B*trace==S.zeros(n,1);checks+=n
     assert X*trace==S.zeros(n,1);checks+=n
     assert removed*trace==S.zeros(11,1);checks+=11
+    assert B.rank()==10;checks+=1
     result={'scope':'Leading fixed-first-shell mixed contact Gram, per Lie dimension. Not the renormalized physical stress.',
             'columns':['energy']+[f'T{i}{j}' for i,j in metrics], 'checks':checks,
             'contact_rank':n,'mixed_rank':B.rank(),'local_rows':len(local),
@@ -84,4 +90,4 @@ def run(output):
     print('removed diagonal', [float(removed[i,i]) for i in range(11)],flush=True)
     print('energy removed exact',removed[0,0],flush=True)
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('output');a=p.parse_args();run(a.output)
+    p=argparse.ArgumentParser();p.add_argument('output');p.add_argument('--checkpoint');a=p.parse_args();run(a.output,a.checkpoint)
