@@ -1051,6 +1051,15 @@ theorem canonicalWire_exact (e W : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
   rw [indexedWire_literal e W _ _ (wireRoot_of_halfTurn e _ (canonicalHalfTurn e N hN))]
   exact congrFun (congrFun (readCanonical_fourier e W N hN T) i) j
 
+theorem sequentialCanonicalWire_exact (e W : ℕ) (N : ℕ+) (hN : (N:ℕ)=2^e)
+    (T : Matrix (ZMod N) (Fin W) ℂ) (i : Fin (2^e)) (j : Fin W) :
+    sequentialAddressWire e butterflyScale (root N)
+      (fun k => readCanonical e W N hN T k j) i =
+      readCanonical e W N hN (transform N T) i j := by
+  rw [sequentialAddressWire_exact]
+  exact canonicalWire_exact e W N hN T i j
+
+#print axioms sequentialCanonicalWire_exact
 #print axioms canonicalWire_exact
 end Canonical
 
