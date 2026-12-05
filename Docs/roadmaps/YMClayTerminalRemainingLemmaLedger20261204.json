@@ -915,5 +915,19 @@
     },
     "verification": "Local exact finite quaternion/rational comparator; no continuous Wilson integration, actual halo validation, computation of quantum coefficient, Agda or CI.",
     "concurrentPreserved": "1eb52ed6c9b31f1bf5eaab533d3284ba2122d319"
+  },
+  "latestLocalScalarGluing": {
+    "entry": "dd85afb347b02b1b02d8af195328729c6ccda01d",
+    "sourceCommit": "ba6eebad0e9ce4c8b33a69f8243021ca2fc8e5b4",
+    "paperCommit": "59c07bc2d6a5f9218fa1160c5ad95825b458581c",
+    "scope": "Globally smooth gauge-invariant first-step classical and quantum comparison scalars with actual smooth curvature cutoff derivatives, canonical local gauge paths, anchor logdet and local Haar/pivot grouping. Actual annealed fixed-order weighted jet remainder O(g² log³(1/g))+stretched exponential on admitted first-step source, conditional on prior analytic estimates. Exact finite gauge Ward, not physical stress Ward or globally integrable exact rough saddle.",
+    "remaining": "Actual marginal evaluation and uniform running remainder, analytic rough generated regulator, physical local mixing, joint growth/tails, interacting orientation, surviving physical decay and separated noncollapse.",
+    "regression": {
+      "commit": "b88f43b2e988b968929a878a941ca675d0e0d84c",
+      "blob": "ddcd1a88133aca1e98d677251aaa8f0238aaba41",
+      "checks": 5474,
+      "path": "scripts/check_ym_local_scalar_gluing.py"
+    },
+    "verification": "Source-written proof conditional on existing analytic donors; exact finite comparator matched readback and rerun after one blank-line difference. No continuous Wilson integration, Agda or CI."
   }
 }
