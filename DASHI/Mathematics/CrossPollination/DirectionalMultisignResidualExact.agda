@@ -16,6 +16,7 @@ import Data.Rational.Tactic.RingSolver as Q
 import DASHI.Biology.EisensteinNineRingInterferenceExact as E
 import DASHI.Biology.EisensteinThreeSixSymmetryExact as Phase
 import DASHI.Core.CoarseFineRelativeFibreExact as F
+import DASHI.Core.ResidualAlgebraTransportExact as Transport
 
 zero : E.Eisenstein
 zero = E.eisenstein 0ℚ 0ℚ
@@ -70,6 +71,8 @@ reopening = F.coarseFineReopening
   E.Eisenstein E.Eisenstein coarse residual E.add
   (λ x → reopenSub x (coarse x))
 
+module T = Transport.Transport reopening
+
 Encoded : Set
 Encoded = E.Eisenstein × E.Eisenstein
 
@@ -87,7 +90,7 @@ encodeSeparates = F.coarseFineObserverSeparating reopening
 
 lift : (E.Eisenstein → E.Eisenstein → E.Eisenstein) →
   Encoded → Encoded → Encoded
-lift op x y = encode (op (decode x) (decode y))
+lift = T.lift2
 
 finePlus fineTimes : Encoded → Encoded → Encoded
 finePlus = lift E.add
@@ -132,10 +135,7 @@ distrib (E.eisenstein a b) (E.eisenstein c d) (E.eisenstein e f) =
 liftAssoc : ∀ op →
   (∀ x y z → op (op x y) z ≡ op x (op y z)) →
   ∀ x y z → lift op (lift op x y) z ≡ lift op x (lift op y z)
-liftAssoc op law x y z
-  rewrite decodeEncode (op (decode x) (decode y))
-        | decodeEncode (op (decode y) (decode z))
-        | law (decode x) (decode y) (decode z) = refl
+liftAssoc = T.associative
 
 finePlusAssoc : ∀ x y z → finePlus (finePlus x y) z ≡ finePlus x (finePlus y z)
 finePlusAssoc = liftAssoc E.add addAssoc
@@ -145,11 +145,7 @@ fineTimesAssoc = liftAssoc E.multiply mulAssoc
 
 fineDistrib : ∀ x y z →
   fineTimes x (finePlus y z) ≡ finePlus (fineTimes x y) (fineTimes x z)
-fineDistrib x y z
-  rewrite decodeEncode (E.add (decode y) (decode z))
-        | decodeEncode (E.multiply (decode x) (decode y))
-        | decodeEncode (E.multiply (decode x) (decode z))
-        | distrib (decode x) (decode y) (decode z) = refl
+fineDistrib = T.leftDistributive E.add E.multiply distrib
 
 coarsePlus : E.Eisenstein → E.Eisenstein → E.Eisenstein
 coarsePlus x y = coarse (E.add x y)

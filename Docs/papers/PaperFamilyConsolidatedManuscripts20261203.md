@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## Residual algebra transport — 6 December 2026
+
+[Theorem note](ResidualAlgebraTransportTheorem20261206.md): classical congruence/transport priority, exact two-observation antipodal completion, native generic law consumer, and independent exact regression. Paper 8 and Paper 10 consume the same theorem. Kernel and general native ordered parity remain open.
+
 ## Directional arithmetic worked example — 6 December 2026
 
 [Papers 8 and 10 cross-reference](DirectionalArithmeticResidualWeld20261206.md) an exact three-sign observation, translation collision, residual-preserving arithmetic and integral common-mode pullback. Existing Fourier #1576 and Eisenstein #1570 remain separate source owners. This adds a small native arithmetic consumer and an independent regression to the portfolio branch; no branch merge, new paper number, actual reel parity, kernel acceptance, Monster or physical promotion.

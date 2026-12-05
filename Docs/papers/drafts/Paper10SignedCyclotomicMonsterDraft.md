@@ -10,6 +10,10 @@ We investigate exact signed polarization transport for nontrivial central charac
 
 ## Main results and proof dependencies
 
+### Antipodal directional recovery and valid pair carrier (6 December)
+
+[Residual algebra transport theorem](../ResidualAlgebraTransportTheorem20261206.md) shows x=C(x)-C(-x) on the ordered Eisenstein chart. Its exact encoded image consists of two nonnegative ray values with distinct directions when both are nonzero; negation exchanges them. The original common-mode S remains independent and the classical cyclotomic Milnor pullback retains its mod-3 constraint. This is not an intrinsic ordered observer on a ramified residue ring and does not change the original tensor/Monster source claims.
+
 ### Directional observation and integral cyclotomic pullback (6 December)
 
 The [worked directional residual example](../DirectionalArithmeticResidualWeld20261206.md) relates the three-ray multisign observation to the existing signed coefficient carrier without confusing cyclic, tensor or ramified arithmetic. For the common-mode chart (a,b,c)->(S=a+b+c,A=a-c,B=b-c), the integral image is S=A+B mod 3 and the inverse has numerators S+2A-B, S-A+2B, S-A-B divided exactly by 3. Consequently Z[C3] is the ring pullback Z x_(F3) Z[omega], and likewise over Z3; the CRT product split is not valid at the ramified prime. This uses the existing Fourier #1576 chart and #1570 signed-digit owners by reference. The separate directional observer loses a mixed-ray residual, restored by the existing Paper 8 coarse/fine kernel. No identification of actual Monster actions or new character results is implied. The arithmetic consumer source is written, independent finite tests executed, kernel acceptance remains.
