@@ -2677,8 +2677,7 @@ private
     rewrite NP.+-identityʳ c | NP.+-identityʳ (c * p) = NP.≤-refl
   absorbClockConstant c (suc q) p pos
     rewrite NP.+-suc c q | NP.+-suc (c * p) q =
-    NP.≤-trans (s≤s (absorbClockConstant c q p pos))
-      (NP.+-mono-≤ pos NP.≤-refl)
+    NP.+-mono-≤ pos (absorbClockConstant c q p pos)
 
 patchFoldClockBound : (es : List (Leaves.Word × Leaves.Word))
   (c k : Nat) (f : Leaves.Source) →
