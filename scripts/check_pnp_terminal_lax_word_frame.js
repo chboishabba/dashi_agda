@@ -38,7 +38,9 @@ function laxFrameLocal(){
    case 'sign':return s==='0'||s==='1'?go('clause',s,1):bad();
    case 'checkEnd':return go('end',s,1);
    case 'end':return s==='E'?go('outputHome',s,1):bad();
-   case 'outputHome':return s==='B'?go('done'):bad();
+   case 'outputHome':return s==='B'?go('clearCursor',s,1):bad();
+   case 'clearCursor':return s==='Z'?go('returnOutput','_',-1):s==='_'?bad():go(q,s,1);
+   case 'returnOutput':return s==='B'?go('done'):s==='_'?bad():go(q,s,-1);
    default:return bad();
   }
  }
@@ -77,9 +79,8 @@ function runFrame(P,w){
  if(q==='reject')return {q,steps};
  const home=w.length+2;ck(h===home,'output head');
  ck(t.get(0)==='B'&&t.get(w.length+1)==='E'&&w.every((v,i)=>t.get(i+1)===String(v)),'donor retained');
- const frame=[];for(let i=home;t.get(i)!=='Z';i++){ck(i<=extent,'output delimiter');frame.push(t.get(i))}
- // Clear only the temporary output cursor, not the original donor word.
- t.delete(home+frame.length);
+ const frame=[];for(let i=home;(t.get(i)??'_')!=='_';i++){ck(i<=extent,'output delimiter');frame.push(t.get(i))}
+ ck(frame.at(-1)==='E'&&t.get(home+frame.length)==='_','local cursor cleared');
  return {q,steps,extent,home,frame,t};
 }
 function campaign(){
