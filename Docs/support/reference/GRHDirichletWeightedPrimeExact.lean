@@ -454,10 +454,11 @@ theorem charPsi_half_jump {q : ℕ} [NeZero q]
   have hterm : ‖(Λ x : ℂ) * χ (x : ZMod q)‖ ≤ Real.log x := by
     rw [norm_mul, Complex.norm_real, Real.norm_eq_abs,
       abs_of_nonneg ArithmeticFunction.vonMangoldt_nonneg]
-    exact (by simpa only [mul_one] using
-      mul_le_mul_of_nonneg_left (χ.norm_le_one (x : ZMod q))
-        (ArithmeticFunction.vonMangoldt_nonneg (n := x))).trans
-      (ArithmeticFunction.vonMangoldt_le_log x)
+    have hmul : Λ x * ‖χ (x : ZMod q)‖ ≤ Λ x := by
+      simpa only [mul_one] using
+        mul_le_mul_of_nonneg_left (χ.norm_le_one (x : ZMod q))
+          (ArithmeticFunction.vonMangoldt_nonneg (n := x))
+    exact hmul.trans ArithmeticFunction.vonMangoldt_le_log
   unfold charPsiHalf
   rw [sub_sub_cancel, norm_div]
   norm_num
@@ -496,19 +497,21 @@ theorem character_error_assembly {q : ℕ} [NeZero q]
     apply Finset.sum_le_sum
     intro χ _
     rw [norm_mul]
-    exact (by simpa only [one_mul] using
-      mul_le_mul_of_nonneg_right (χ.norm_le_one a⁻¹)
-        (norm_nonneg (charPsi χ x - principalTerm χ x))).trans (hE χ)
+    have hmul : ‖χ a⁻¹‖ * ‖charPsi χ x - principalTerm χ x‖ ≤
+        ‖charPsi χ x - principalTerm χ x‖ := by
+      simpa only [one_mul] using
+        mul_le_mul_of_nonneg_right (χ.norm_le_one a⁻¹)
+          (norm_nonneg (charPsi χ x - principalTerm χ x))
+    exact hmul.trans (hE χ)
   have hq : 0 < (q.totient : ℝ) := by
     exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))
   have hc : (q.totient : ℂ) * (psi a x : ℂ) - (x : ℂ) =
       (((q.totient : ℝ) * psi a x - (x : ℝ) : ℝ) : ℂ) := by
-    push_cast
-    rfl
+    push_cast <;> rfl
   rw [hc, Complex.norm_real, Real.norm_eq_abs] at hn
   have hf : (q.totient : ℝ) * psi a x - (x : ℝ) =
       (q.totient : ℝ) * (psi a x - (x : ℝ) / (q.totient : ℝ)) := by
-    field_simp
+    field_simp <;> ring
   rw [hf, abs_mul, abs_of_pos hq] at hn
   exact (le_div_iff₀ hq).mpr (by simpa [mul_comm] using hn)
 
