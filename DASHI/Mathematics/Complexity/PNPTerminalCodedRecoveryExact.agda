@@ -2645,3 +2645,94 @@ patchStepPaidCandidate : PatchStepPaid
 patchStepPaidCandidate = record
   { paidHit = patchPaidHit
   ; paidPreserve = patchPaidPreserve }
+
+
+------------------------------------------------------------------------
+-- §57: absorb the actual finite exception surcharge into the original
+-- canonical polynomial clock. No change to the exponent or grade.
+------------------------------------------------------------------------
+
+patchFoldFuelAdd : (es : List (Leaves.Word × Leaves.Word)) (t : Nat) →
+  patchFoldFuel es t ≡ t + patchFoldFuel es zero
+patchFoldFuelAdd [] t = sym (NP.+-identityʳ t)
+patchFoldFuelAdd ((w , v) ∷ es) t
+  rewrite patchFoldFuelAdd es t
+        | NP.+-assoc t (patchFoldFuel es zero) (patchEntryCharge w v) = refl
+
+private
+  leftInSum : (a b : Nat) → a ≤ a + b
+  leftInSum a b =
+    subst (λ u → a ≤ u) (NP.+-comm b a) (rightInSum b a)
+
+  positiveClockPower : (b k : Nat) → suc zero ≤ Clock.natPower (suc b) k
+  positiveClockPower b zero = NP.≤-refl
+  positiveClockPower b (suc k) =
+    NP.≤-trans (positiveClockPower b k)
+      (leftInSum (Clock.natPower (suc b) k)
+        (b * Clock.natPower (suc b) k))
+
+  absorbClockConstant : (c q p : Nat) → suc zero ≤ p →
+    c * p + q ≤ (c + q) * p
+  absorbClockConstant c zero p pos
+    rewrite NP.+-identityʳ c | NP.+-identityʳ (c * p) = NP.≤-refl
+  absorbClockConstant c (suc q) p pos
+    rewrite NP.+-suc c q | NP.+-suc (c * p) q =
+    NP.≤-trans (s≤s (absorbClockConstant c q p pos))
+      (NP.+-mono-≤ pos NP.≤-refl)
+
+patchFoldClockBound : (es : List (Leaves.Word × Leaves.Word))
+  (c k : Nat) (f : Leaves.Source) →
+  patchFoldFuel es (Clock.formulaPolynomialBudget c k f) ≤
+  Clock.formulaPolynomialBudget (c + patchFoldFuel es zero) k f
+patchFoldClockBound es c k f
+  rewrite patchFoldFuelAdd es (Clock.formulaPolynomialBudget c k f) =
+    absorbClockConstant c (patchFoldFuel es zero)
+      (Clock.natPower (suc (Leaves.grade f)) k)
+      (positiveClockPower (Leaves.grade f) k)
+
+CodedTailComplete : SearchCode → Nat → Nat → Nat → Set
+CodedTailComplete p c k lower =
+  ∀ f → lower ≤ Leaves.grade f → Cook.Satisfiable f →
+    Terminal.observed p c k f ≡ true
+
+-- Actual finite patch fold applied to both short inputs and the
+-- successful tail. Only the pre-existing tail recovery premise remains.
+patchTailComplete : (paid : PatchStepPaid) (p : SearchCode)
+  (c k n : Nat) → CodedTailComplete p c k n →
+  Terminal.Complete (patchSmall p (suc n))
+    (c + patchFoldFuel (finiteExceptionEntries (suc n)) zero) k
+patchTailComplete paid p c k n tail f sat
+  with NP.≤-total (Leaves.grade f) n
+... | inj₁ small =
+  verifiedWiden (patchSmall p (suc n)) f
+    (patchFoldFuel (finiteExceptionEntries (suc n))
+      (Clock.formulaPolynomialBudget c k f))
+    (Clock.formulaPolynomialBudget
+      (c + patchFoldFuel (finiteExceptionEntries (suc n)) zero) k f)
+    (patchFoldClockBound (finiteExceptionEntries (suc n)) c k f)
+    (patchSmallVerified paid p n (Clock.formulaPolynomialBudget c k f) f small sat)
+... | inj₂ large =
+  verifiedWiden (patchSmall p (suc n)) f
+    (patchFoldFuel (finiteExceptionEntries (suc n))
+      (Clock.formulaPolynomialBudget c k f))
+    (Clock.formulaPolynomialBudget
+      (c + patchFoldFuel (finiteExceptionEntries (suc n)) zero) k f)
+    (patchFoldClockBound (finiteExceptionEntries (suc n)) c k f)
+    (patchFoldPreserve paid p (finiteExceptionEntries (suc n))
+      (finiteExceptionEntriesSound (suc n)) f
+      (Clock.formulaPolynomialBudget c k f) (tail f large sat))
+
+CodedTailC : Set
+CodedTailC = Σ SearchCode (λ p → Σ Nat (λ c → Σ Nat (λ k →
+  Σ Nat (CodedTailComplete p c k))))
+
+codedTailToC : PatchStepPaid → CodedTailC → C
+codedTailToC paid (p , c , k , n , tail) =
+  patchSmall p (suc n) ,
+  (c + patchFoldFuel (finiteExceptionEntries (suc n)) zero) ,
+  k , patchTailComplete paid p c k n tail
+
+-- The actual source-written single-patch candidate, not an additional
+-- caller oracle. Kernel acceptance remains a separate receipt.
+codedTailToCCandidate : CodedTailC → C
+codedTailToCCandidate = codedTailToC patchStepPaidCandidate
