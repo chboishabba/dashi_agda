@@ -109,3 +109,32 @@ witnessCountNonzero q a (suc (suc x))
 -- An external analytic theorem must separately prove that premise for
 -- this literal predicate, modulus, residue and cutoff. In particular
 -- positive von Mangoldt mass can consist solely of proper prime powers.
+
+------------------------------------------------------------------------
+-- Shared arithmetic recurrence; the Lean publicCount uses exactly this
+-- selected-prime indicator and starts at zero (1 is nonprime).
+-- The stdlib remainder and Base369Nat are both mod-helper at suc q.
+------------------------------------------------------------------------
+
+import Data.Nat.DivMod as Div
+open import Agda.Builtin.Nat using (_+_)
+
+nativeRemainderAgreement : (q n : Nat) →
+  n % suc q ≡ Div._%_ n (suc q)
+nativeRemainderAgreement q n = refl
+
+publicCountRecurrence : (q a n : Nat) →
+  publicPrimeCount q a (suc (suc n)) ≡
+    P.primeIndicator (publicPredicate q a) (suc (suc n))
+    + publicPrimeCount q a (suc n)
+publicCountRecurrence q a = P.primeCountStep (publicPredicate q a)
+
+publicCountSelectedStep : (q a n : Nat) →
+  PublicPrimeAt q a (suc (suc n)) →
+  publicPrimeCount q a (suc (suc n)) ≡ suc (publicPrimeCount q a (suc n))
+publicCountSelectedStep q a = P.primeCountAtPrime (publicPredicate q a)
+
+publicCountRejectedStep : (q a n : Nat) →
+  (PublicPrimeAt q a (suc (suc n)) → ⊥) →
+  publicPrimeCount q a (suc (suc n)) ≡ publicPrimeCount q a (suc n)
+publicCountRejectedStep q a = P.primeCountAtNonprime (publicPredicate q a)

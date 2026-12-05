@@ -181,4 +181,211 @@ theorem prime_exists_of_ep_estimate {q : ℕ} [NeZero q] (a : ZMod q) (x : ℕ)
     ∃ p : ℕ, p ≤ x ∧ p.Prime ∧ a = (p : ZMod q) :=
   prime_exists_of_margin a x (epError q x) hEP.le hmargin
 
+
+/-! Coarse unconditional residual and coefficient-one refinement. -/
+
+theorem residual_le_global {q : ℕ} [NeZero q] (a : ZMod q) (x : ℕ) :
+    residual a x ≤ Chebyshev.psi (x : ℝ) - Chebyshev.theta (x : ℝ) := by
+  classical
+  rw [Chebyshev.psi_sub_theta_eq_sum_not_prime]
+  unfold residual
+  apply Finset.sum_le_sum_of_subset_of_nonneg
+  · intro n hn
+    have h := Finset.mem_filter.mp (show n ∈ (Finset.range (x+1)).filter
+      (fun n => a = (n : ZMod q) ∧ ¬ n.Prime ∧ IsPrimePow n) from hn)
+    have hnpos : 0 < n := by
+      by_contra hh
+      have hz : n = 0 := by omega
+      subst n
+      exact not_isPrimePow_zero h.2.2.2
+    simp only [Finset.mem_filter, Finset.mem_Ioc, Nat.floor_natCast]
+    exact ⟨⟨hnpos, Nat.le_of_lt_succ (Finset.mem_range.mp h.1)⟩, h.2.2.1⟩
+  · intro n _ _
+    exact ArithmeticFunction.vonMangoldt_nonneg
+
+theorem residual_le_sqrt_log_two {q : ℕ} [NeZero q] (a : ZMod q)
+    (x : ℕ) (hx : 1 ≤ x) :
+    residual a x ≤ 2 * Real.sqrt (x : ℝ) * Real.log (x : ℝ) := by
+  exact (residual_le_global a x).trans
+    ((le_abs_self _).trans (Chebyshev.abs_psi_sub_theta_le_sqrt_mul_log
+      (by exact_mod_cast hx)))
+
+-- Actual owner extraction; unique base is the original minFac.
+theorem proper_owner {q : ℕ} [NeZero q] {a : ZMod q} {x n : ℕ}
+    (hn : n ∈ properSupport a x) :
+    ∃ k : ℕ, 2 ≤ k ∧ n.minFac.Prime ∧ n = n.minFac ^ k ∧ n ≤ x := by
+  classical
+  have hm := Finset.mem_filter.mp (show n ∈ (Finset.range (x+1)).filter
+    (fun n => a = (n : ZMod q) ∧ ¬ n.Prime ∧ IsPrimePow n) from hn)
+  have hnle := Nat.le_of_lt_succ (Finset.mem_range.mp hm.1)
+  rcases hm.2.2.2 with ⟨p, k, hp, hk, rfl⟩
+  have hp' : p.Prime := hp.nat_prime
+  have hk2 : 2 ≤ k := by
+    by_contra h
+    have hk1 : k = 1 := by omega
+    exact hm.2.2.1 (by simpa [hk1] using hp')
+  rw [hp'.pow_minFac (by omega)]
+  exact ⟨k, hk2, hp', rfl, hnle⟩
+
+noncomputable def ownerFibre {q : ℕ} [NeZero q]
+    (a : ZMod q) (x p : ℕ) : Finset ℕ :=
+  (properSupport a x).filter (fun n => n.minFac = p)
+
+theorem owner_mem_sqrt {q : ℕ} [NeZero q] {a : ZMod q} {x n : ℕ}
+    (hn : n ∈ properSupport a x) :
+    n.minFac ∈ Finset.Icc 1 x.sqrt := by
+  obtain ⟨k,hk,hp,heq,hle⟩ := proper_owner hn
+  apply Finset.mem_Icc.mpr
+  exact ⟨hp.one_le, Nat.le_sqrt'.mpr
+    ((Nat.pow_le_pow_right hp.pos hk).trans (heq ▸ hle))⟩
+
+theorem owner_fibre_le_log {q : ℕ} [NeZero q] {a : ZMod q} {x p : ℕ}
+    (hx : 1 ≤ x) (hp : p.Prime) :
+    (ownerFibre a x p).card ≤ Nat.log p x := by
+  classical
+  have hspec : ∀ n ∈ ownerFibre a x p,
+      ∃ k : ℕ, 2 ≤ k ∧ n = p^k ∧ p^k ≤ x := by
+    intro n hn
+    have h := Finset.mem_filter.mp (show n ∈ (properSupport a x).filter
+      (fun n => n.minFac = p) from hn)
+    obtain ⟨k,hk,_,heq,hle⟩ := proper_owner h.1
+    rw [h.2] at heq
+    exact ⟨k,hk,heq,heq ▸ hle⟩
+  have hc : (ownerFibre a x p).card ≤ (Finset.Icc 1 (Nat.log p x)).card := by
+    apply Finset.card_le_card_of_injOn (Nat.log p)
+    · intro n hn
+      obtain ⟨k,hk,heq,hle⟩ := hspec n hn
+      change Nat.log p n ∈ Finset.Icc 1 (Nat.log p x)
+      rw [heq, Nat.log_pow hp.one_lt]
+      exact Finset.mem_Icc.mpr ⟨by omega, Nat.le_log_of_pow_le hp.one_lt hle⟩
+    · intro n hn m hm heq
+      obtain ⟨j,_,hj,_⟩ := hspec n hn
+      obtain ⟨k,_,hk,_⟩ := hspec m hm
+      rw [hj, hk, Nat.log_pow hp.one_lt, Nat.log_pow hp.one_lt] at heq
+      rw [hj, hk, heq]
+  simpa using hc
+
+theorem owner_fibre_mass_le_log {q : ℕ} [NeZero q] (a : ZMod q)
+    (x p : ℕ) (hx : 1 ≤ x) :
+    (∑ n ∈ ownerFibre a x p, Λ n) ≤ Real.log (x : ℝ) := by
+  classical
+  by_cases hp : p.Prime
+  · have hconst : (∑ n ∈ ownerFibre a x p, Λ n) =
+        ((ownerFibre a x p).card : ℝ) * Real.log (p : ℝ) := by
+      calc
+        _ = ∑ _n ∈ ownerFibre a x p, Real.log (p : ℝ) := by
+          apply Finset.sum_congr rfl
+          intro n hn
+          have h := Finset.mem_filter.mp (show n ∈ (properSupport a x).filter
+            (fun n => n.minFac = p) from hn)
+          obtain ⟨k,hk,_,heq,_⟩ := proper_owner h.1
+          rw [h.2] at heq
+          rw [heq, ArithmeticFunction.vonMangoldt_apply_pow (by omega),
+            ArithmeticFunction.vonMangoldt_apply_prime hp]
+        _ = _ := by simp [nsmul_eq_mul]
+    rw [hconst]
+    have hlogp : 0 ≤ Real.log (p : ℝ) :=
+      Real.log_nonneg (by exact_mod_cast hp.one_le)
+    have hcard : ((ownerFibre a x p).card : ℝ) ≤ (Nat.log p x : ℝ) := by
+      exact_mod_cast owner_fibre_le_log hx hp
+    calc
+      _ ≤ (Nat.log p x : ℝ) * Real.log (p : ℝ) :=
+        mul_le_mul_of_nonneg_right hcard hlogp
+      _ = Real.log ((p : ℝ) ^ Nat.log p x) := (Real.log_pow _ _).symm
+      _ ≤ Real.log (x : ℝ) := by
+        apply Real.log_le_log (by positivity)
+        exact_mod_cast Nat.pow_log_le_self p (by omega : x ≠ 0)
+  · have hempty : ownerFibre a x p = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro n hn
+      have h := Finset.mem_filter.mp (show n ∈ (properSupport a x).filter
+        (fun n => n.minFac = p) from hn)
+      obtain ⟨_,_,hp',_,_⟩ := proper_owner h.1
+      exact hp (h.2 ▸ hp')
+    rw [hempty, Finset.sum_empty]
+    exact Real.log_nonneg (by exact_mod_cast hx)
+
+-- Group by base prime (not by exponent); each base contributes at most log x.
+theorem residual_le_nat_sqrt_log {q : ℕ} [NeZero q] (a : ZMod q)
+    (x : ℕ) (hx : 1 ≤ x) :
+    residual a x ≤ (x.sqrt : ℝ) * Real.log (x : ℝ) := by
+  classical
+  unfold residual
+  rw [← Finset.sum_fiberwise_of_maps_to
+      (t := Finset.Icc 1 x.sqrt) (g := Nat.minFac)
+      (fun n hn => owner_mem_sqrt hn) (fun n => Λ n)]
+  calc
+    _ ≤ ∑ _p ∈ Finset.Icc 1 x.sqrt, Real.log (x : ℝ) := by
+      apply Finset.sum_le_sum
+      intro p _
+      exact owner_fibre_mass_le_log a x p hx
+    _ = _ := by simp [nsmul_eq_mul]
+
+theorem residual_le_sqrt_log_one {q : ℕ} [NeZero q] (a : ZMod q)
+    (x : ℕ) (hx : 1 ≤ x) :
+    residual a x ≤ Real.sqrt (x : ℝ) * Real.log (x : ℝ) := by
+  have hsq : (x.sqrt : ℝ) ^ 2 ≤ (x : ℝ) := by
+    exact_mod_cast Nat.sqrt_le' x
+  have hreal : (x.sqrt : ℝ) ≤ Real.sqrt (x : ℝ) := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ x by positivity),
+      Real.sqrt_nonneg (x : ℝ), show (0 : ℝ) ≤ (x.sqrt : ℝ) by positivity]
+  exact (residual_le_nat_sqrt_log a x hx).trans
+    (mul_le_mul_of_nonneg_right hreal (Real.log_nonneg (by exact_mod_cast hx)))
+
+-- Exact same residue predicate, including nonunit residues and modulus 1.
+theorem nat_residue_iff (q a n : ℕ) :
+    (a : ZMod q) = (n : ZMod q) ↔ n % q = a % q := by
+  rw [ZMod.natCast_eq_natCast_iff']
+  exact eq_comm
+
+def publicCount (q a : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | x+1 => (if (x+1).Prime ∧ (x+1) % q = a % q then 1 else 0) +
+      publicCount q a x
+
+theorem publicCount_eq_sum (q a x : ℕ) :
+    publicCount q a x =
+      ∑ n ∈ Finset.range (x+1), if n.Prime ∧ n % q = a % q then 1 else 0 := by
+  induction x with
+  | zero => simp [publicCount]
+  | succ x ih =>
+    rw [publicCount, Finset.sum_range_succ, ih]
+    exact Nat.add_comm _ _
+
+theorem publicCount_eq_selected (q a x : ℕ) :
+    publicCount q a x =
+      ((Finset.range (x+1)).filter (fun n => n.Prime ∧
+        (a : ZMod q) = (n : ZMod q))).card := by
+  rw [publicCount_eq_sum, Finset.card_eq_sum_ones, Finset.sum_filter]
+  apply Finset.sum_congr rfl
+  intro n _
+  rw [nat_residue_iff]
+
+theorem publicCount_pos_of_margin (q a x : ℕ) [NeZero q] (hx : 1 ≤ x)
+    (E : ℝ)
+    (herr : |psi (a : ZMod q) x - (x : ℝ) / (q.totient : ℝ)| ≤ E)
+    (hmargin : E + Real.sqrt (x : ℝ) * Real.log (x : ℝ) <
+      (x : ℝ) / (q.totient : ℝ)) :
+    0 < publicCount q a x := by
+  have hpos : 0 < theta (a : ZMod q) x := by
+    have hlow := (abs_le.mp herr).1
+    have hs := prime_power_split (a : ZMod q) x
+    have ht := residual_le_sqrt_log_one (a : ZMod q) x hx
+    linarith
+  obtain ⟨p,hp,hprime,hres⟩ := prime_exists_of_theta_pos _ _ hpos
+  rw [publicCount_eq_selected]
+  exact Finset.card_pos.mpr ⟨p, Finset.mem_filter.mpr
+    ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hp), hprime, hres⟩⟩
+
+-- No universal search-cost or private-key claims: only the literal finite
+-- count and analytic error premise enter the consumer.
+theorem publicCount_pos_of_ep_estimate (q a x : ℕ) [NeZero q]
+    (hq : 3 ≤ q) (hx : 2 ≤ x) (ha : IsUnit (a : ZMod q))
+    (hEP : |psi (a : ZMod q) x - (x : ℝ) / (q.totient : ℝ)| < epError q x)
+    (hmargin : epError q x + Real.sqrt (x : ℝ) * Real.log (x : ℝ) <
+      (x : ℝ) / (q.totient : ℝ)) :
+    0 < publicCount q a x :=
+  publicCount_pos_of_margin q a x (by omega) (epError q x) hEP.le hmargin
+
+
 end Dashi.GRHDirichletWeightedPrimeExact
