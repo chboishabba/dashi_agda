@@ -36,6 +36,7 @@ import DASHI.Mathematics.Complexity.StandardBlankTailBisimulationExact as BlankT
 import DASHI.Mathematics.Complexity.GuardedStandardStartBlankTailExact as GuardStart
 import DASHI.Mathematics.Complexity.ConcreteTapeStandardLanguageEquivalenceExact as Language
 import DASHI.Mathematics.Complexity.PNPTerminalConsumerLeavesExact as Leaves
+import DASHI.Mathematics.Complexity.Karp21CookExecutableFiniteVerifierBidiExact as OriginalVerifier
 import DASHI.Mathematics.Complexity.PolynomialReductionExact as PR
 import DASHI.Mathematics.Complexity.PNotEqualsNPClayCoreExact as Clay
 import DASHI.Mathematics.Complexity.PNotEqualsNPDirectSATLowerBoundExact as Direct
@@ -1355,9 +1356,13 @@ patchBackZeroRun p w v (TM.standard-configuration ls q a rs)
 -- mismatch reset) of the scheduled patchOne execution.
 ------------------------------------------------------------------------
 
+patchHitSteps : Leaves.Word → Leaves.Word → Nat
+patchHitSteps w v = suc (L.length w) + (L.length w + (suc zero +
+    (suc (L.length v) + (L.length v + suc zero))))
+
+-- Same 2|w|+2|v|+5 surcharge, expressed in actual phase order.
 patchEntryCharge : Leaves.Word → Leaves.Word → Nat
-patchEntryCharge w v =
-  L.length w + L.length w + L.length v + L.length v + 5
+patchEntryCharge w v = suc (patchHitSteps w v)
 
 patchFoldFuel : List (Leaves.Word × Leaves.Word) → Nat → Nat
 patchFoldFuel [] t = t
@@ -2279,3 +2284,19 @@ patchMatchedExecute p w v f t key fits =
     reads = subst (CheckReads p w v w (λ i → i)) (sym tapeExact)
       (wordTapeReads p w v w (λ i → i) (patchCheckStateAt p w v Fin.zero) [])
     actual = patchWholeHitRun p w v c state reads
+
+
+-- §56: inhabit the successful-hit field of the paid patch contract.
+-- The preservation field is deliberately separate: a nonmatching
+-- canonical input must complete the literal reset, not be assumed.
+patchPaidHit : (p : SearchCode) (w v : Leaves.Word)
+  (f : Leaves.Source) (t : Nat) →
+  Binary.encodeFormulaBits f ≡ w → Leaves.Valid f v →
+  Leaves.verify f (execute (patchOne p w v)
+    (t + patchEntryCharge w v) f) ≡ true
+patchPaidHit p w v f t key valid =
+  trans (cong (Leaves.verify f)
+    (patchMatchedExecute p w v f (t + patchEntryCharge w v) key
+      (NP.≤-trans (NP.n≤1+n (patchHitSteps w v))
+        (rightInSum t (patchEntryCharge w v)))))
+    (OriginalVerifier.verifyCompactCookBitsComplete f v valid)
