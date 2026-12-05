@@ -929,5 +929,21 @@
       "path": "scripts/check_ym_local_scalar_gluing.py"
     },
     "verification": "Source-written proof conditional on existing analytic donors; exact finite comparator matched readback and rerun after one blank-line difference. No continuous Wilson integration, Agda or CI."
+  },
+  "latestCrossColourContact": {
+    "entry": "72b4dc777489d4201069d3ef05097a22c738c0f2",
+    "sourceCommit": "cd3f60f90ece2382907df6200431880a3a1582a7",
+    "paperCommit": "1acefd803d3924ef39415a793cd3d411b17a044b",
+    "scope": "Actual fixed-J one-coordinate conditional energy innovations. Exact nonadjacent orthogonality, local two-coordinate compact Laplace comparator, normalized precision contact K_rs=tr(C_rs C_sr)/2, joint Wick fluctuation moments across all colours via connected occurrence count. Actual first-shell rational 45-type contact matrix full rank, sum 12827003/392040 per Lie dimension.",
+    "regression": {
+      "commit": "47733ee2677f234ff93e012f03dfc1b73004b4a4",
+      "blob": "b8bd1e558773851fabef4fad1c20f354450202d2",
+      "checks": 29882,
+      "path": "scripts/check_ym_cross_color_contact.py",
+      "optionalEntrywiseOwnerComparison": "not run; exact standalone incidence replay matches pinned original moments"
+    },
+    "remaining": "Physical curvature/stress mixing, normalization and exterior marks, actual uniform running and physical joint growth, interacting orientation, gap and separated noncollapse. Preserve §49 actual Laurent residual certificates; actual vertices/solves and adjacent signed marginal unpaid.",
+    "c3": "originalNativeMirrorFullFiniteGramC3FromAdjointTrace already attaches native closed labels and density given matrix-adjoint trace and bilateral Haar; actual admitted semantics, support/RP and changing-cutoff same-OS remain.",
+    "verification": "Analytic proof source written at fixed J; exact flat Hessian and Wick finite replay only; no nonlinear continuous integral, Agda or CI."
   }
 }
