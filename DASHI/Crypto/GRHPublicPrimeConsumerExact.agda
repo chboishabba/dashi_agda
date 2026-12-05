@@ -138,3 +138,39 @@ publicCountRejectedStep : (q a n : Nat) →
   (PublicPrimeAt q a (suc (suc n)) → ⊥) →
   publicPrimeCount q a (suc (suc n)) ≡ publicPrimeCount q a (suc n)
 publicCountRejectedStep q a = P.primeCountAtNonprime (publicPredicate q a)
+
+
+------------------------------------------------------------------------
+-- Public RSA exponent, same native counter. This is a public arithmetic
+-- parameter check; it is NOT a generator for RSA private primes, a source
+-- of random key material, or a producer of factors of publicModulus.
+------------------------------------------------------------------------
+
+import DASHI.Crypto.RSAArithmeticCore as RSA
+
+rsaExponentClassCount : RSA.RSAPublicState → Nat → Nat → Nat
+rsaExponentClassCount (RSA.mkRSAPublicState _ _ zero _ _) a x = zero
+rsaExponentClassCount (RSA.mkRSAPublicState _ _ (suc q) _ _) a x =
+  publicPrimeCount q a x
+
+RSAExponentClassPrime : RSA.RSAPublicState → Nat → Nat → Set
+RSAExponentClassPrime (RSA.mkRSAPublicState _ _ zero _ _) a x = ⊥
+RSAExponentClassPrime (RSA.mkRSAPublicState _ _ (suc q) _ _) a x =
+  BoundedPublicPrime q a x
+
+-- Consume the actual public exponent, not a detached modulus chosen by a
+-- caller. Zero exponent is refused; positive exponent alone is not a key
+-- validity assertion.
+rsaExponentClassHasWitness : (s : RSA.RSAPublicState) (a x : Nat) →
+  (rsaExponentClassCount s a x ≡ zero → ⊥) →
+  RSAExponentClassPrime s a x
+rsaExponentClassHasWitness (RSA.mkRSAPublicState _ _ zero _ _) a x h =
+  ⊥-elim (h refl)
+rsaExponentClassHasWitness (RSA.mkRSAPublicState _ _ (suc q) _ _) a x h =
+  countHasWitness q a x h
+
+rsaExponentClassWitnessNonzero : (s : RSA.RSAPublicState) (a x : Nat) →
+  RSAExponentClassPrime s a x → rsaExponentClassCount s a x ≡ zero → ⊥
+rsaExponentClassWitnessNonzero (RSA.mkRSAPublicState _ _ zero _ _) a x ()
+rsaExponentClassWitnessNonzero (RSA.mkRSAPublicState _ _ (suc q) _ _) a x w =
+  witnessCountNonzero q a x w

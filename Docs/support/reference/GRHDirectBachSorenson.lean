@@ -1,6 +1,7 @@
 import Main
 import BachSorenson.Two.Main
 import GRHNativePublicCountExact
+import GRHRSAPublicExponentExact
 
 /-! External proof consumer: Bach–Sorenson (1996), senamakel formalization.
 Use only in the separately materialized, pinned Lean 4.36 environment.
@@ -32,5 +33,18 @@ theorem modulus_one (a x : ℕ) (hx : 2 ≤ x) :
 #print axioms least_prime
 #print axioms public_count
 #print axioms modulus_one
+
+
+-- Direct public arithmetic endpoint. This theorem is not a key generator:
+-- in particular the least prime may be small, and no distribution is paid.
+theorem public_exponent_compatible (e a b x : ℕ)
+    (he : 2 ≤ e) (ha : 1 ≤ a) (hcop : a.Coprime e)
+    (hinv : (a-1)*b ≡ 1 [MOD e])
+    (hx : 2 * ((e : ℝ) * Real.log e)^2 ≤ (x : ℝ)+1) :
+    ∃ p : ℕ, p ≤ x ∧ p.Prime ∧ p % e = a % e ∧ (p-1).Coprime e :=
+  exponent_compatible_count_witness e a b x ha hinv
+    (public_count e a x he hcop hx)
+
+#print axioms public_exponent_compatible
 
 end Dashi.GRHDirectBachSorenson
