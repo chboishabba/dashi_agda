@@ -55,5 +55,11 @@
     "checks": 3168,
     "fixtures": 96
   },
-  "acceptance": "19419 exact local rational assertions, capped 90s per script, executed source blobs match committed. Actual Laurent Gram entrywise checkpoint comparison. No nonlinear continuous conditional Poisson solve, Agda kernel, CI, physical growth, physical rotation, gap or continuum promotion."
+  "acceptance": "19419 exact local rational assertions, capped 90s per script, executed source blobs match committed. Actual Laurent Gram entrywise checkpoint comparison. No nonlinear continuous conditional Poisson solve, Agda kernel, CI, physical growth, physical rotation, gap or continuum promotion.",
+  "currentArtifactRetention": {
+    "artifact": "Artifacts/ym-metric/20261205/metric_contact.json",
+    "commit": "f292db32502e9ac68aec32fcb63d573a69dd7c06",
+    "blob": "378e2fd08b96ce2281777b856751e4d122662b2c",
+    "status": "Original executed bytes now committed; matching readback."
+  }
 }
