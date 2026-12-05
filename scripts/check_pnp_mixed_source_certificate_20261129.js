@@ -795,7 +795,7 @@ function projectionCampaign(){
   if(q.status==='WITNESS')return {...q,work:cap-B.left,arm:'signed-core'};
   let z=quotientJointSolve(n,input,B.left);B.pay(z.work);return {...z,work:cap-B.left,arm:'exact-residual',walk:q.stats,walkWork:q.work}
  }
- function coreCampaign(modes=['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk','binary-demand','switch-acquire','switch-no-learn','switch-factored']){
+ function coreCampaign(modes=['quotient-joint','core-acquire','affine-flat','normal-flat','flat-walk','completion-portfolio','demand-walk','forest-walk','binary-demand','switch-acquire','switch-no-learn','switch-factored','switch-factored-wide']){
   let seed=4407,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},small=0,deltaChecks=0,rows=[];
   for(let n=1;n<=6;n++)for(let t=0;t<30;t++){
    let F=seq(rnd(3*n+1)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n))));
@@ -809,7 +809,7 @@ function projectionCampaign(){
    let row={n,t,m:F.length};
    for(let mode of modes){
     let q=unitGeometrySolve(n,F,mode==='completion-portfolio'?6000000:2000000,mode);ck(q.status!=='EMPTY');if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
-    if(mode==='switch-factored')ck(replayFactoredLedger(n,F,q.proofLedger,new Work(100000000))!==null,'whole ledger replay');
+    if(mode.startsWith('switch-factored'))ck(replayFactoredLedger(n,F,q.proofLedger,new Work(100000000))!==null,'whole ledger replay');
     row[mode]={status:q.status,work:q.work,arm:q.arm,stats:q.arm==='signed-core'||mode.startsWith('switch-')?q.stats:undefined};
    }rows.push(row)
   }
@@ -1540,9 +1540,53 @@ function projectionCampaign(){
   }return {cases,views,models,tamper,wide}
  }
 
+
+ // §50 reverse: a linear lifted source, exponentially many indispensable
+ // projected clauses. Guard alternatives on each implication edge.
+ function exponentialGuardSource(k){
+  let F=[[2*k+1]],v=2*k+1;
+  for(let i=1;i<=k;i++){F.push([-v,v+1,i],[-v,v+1,k+i]);v++}
+  F.push([-v]);
+  function extend(x){
+   // y_i true until the first pair with both guards true, then false.
+   let y=x,live=true;y|=bit(2*k+1);
+   for(let i=1;i<=k;i++){live=live&&!(Boolean(x&bit(i))&&Boolean(x&bit(k+i)));if(live)y|=bit(2*k+i+1)}
+   return y
+  }
+  return {n:3*k+1,F,extend}
+ }
+ function exponentialGuardCampaign(){
+  let rows=[],pointChecks=0,privateChecks=0,roots=0;
+  for(let k=1;k<=8;k++){
+   let Q=exponentialGuardSource(k),B=new Work(100000000),clauses=[],proofs=[];
+   for(let t=0;t<1<<k;t++){
+    let G=[Q.F[0]],orig=[0],chosen=[];
+    for(let i=1;i<=k;i++){let j=2*i-1+((t>>(i-1))&1);G.push(Q.F[j].slice(0,2));orig.push(j);chosen.push(((t>>(i-1))&1)?k+i:i)}
+    G.push(Q.F.at(-1));orig.push(Q.F.length-1);
+    let I=implicationChart(Q.n,G,B);ck(I.bad&&I.conflict,'selected guarded path contradiction');
+    let P=binaryConflict(Q.F,G,orig,I.conflict,B),D=factorConflict(P,B),V=replayFactoredConflict(Q.n,Q.F,D,B);
+    ck(V&&key(V.root)===key(chosen)&&verifyBinaryConflict(Q.n,Q.F,P,B),'each selected root exact');
+    clauses.push(V.root);proofs.push(D.nodes.length);roots++;
+   }
+   ck(new Set(clauses.map(key)).size===1<<k,'distinct roots');
+   for(let t=0;t<clauses.length;t++){
+    // Exactly one false guard in each pair: falsifies exactly its root.
+    let x=(1n<<BigInt(2*k))-1n;for(let l of clauses[t])x&=~bit(l);
+    ck(!valid(Q.F,Q.extend(x)),'private forbidden assignment');
+    for(let j=0;j<clauses.length;j++){ck(valid([clauses[j]],x)===(j!==t),'private root');privateChecks++}
+   }
+   if(k<=6)for(let x=0n;x<1n<<BigInt(2*k);x++){
+    let projected=seq(k).some(i=>Boolean(x&bit(i+1))&&Boolean(x&bit(k+i+1)));
+    ck(valid(Q.F,Q.extend(x))===projected&&valid(clauses,x)===projected,'projection exact');pointChecks++
+   }
+   rows.push({k,variables:Q.n,clauses:Q.F.length,roots:clauses.length,maxNodes:Math.max(...proofs),work:B.cap-B.left})
+  }
+  return {rows,pointChecks,privateChecks,roots}
+ }
+
  function switchAcquire(n,input,cap,retain=true){
   let B=new Work(cap),stats={learned:0,rounds:0,forest:0,binary:0,best:null,arms:[]},proofLedger=[];
-  const factored=retain==='factored',proofResult=()=>factored?{proofLedger}:{};
+  const factored=retain==='factored'||retain==='factored-wide',wideOnly=retain==='factored-wide',proofResult=()=>factored?{proofLedger}:{};
   try{
    let C=forestIngress(n,input,B),F=C.F,known=new Set(F.map(key)),V=1+n+input.reduce((s,c)=>s+1+c.length,0),seed=490369,best=0n,x=0n;
    function rnd(k){B.pay();return Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*k)}
@@ -1570,7 +1614,7 @@ function projectionCampaign(){
      let selected=[],additions=[],staged=new Set();
      // Root first if narrow; all internal narrow non-tautological views.
      for(let j of [-1,...v.views.map((_,i)=>i)]){
-      B.pay();if(j>=0&&'j' in proof.nodes[j])continue;
+      B.pay();if(j>=0&&('j' in proof.nodes[j]||wideOnly&&v.root.length<=16))continue;
       let c=j===-1?v.root:v.views[j];B.pay(1+c.length*c.length);let h=key(c);
       if(!c.length||c.length>16||c.some(l=>c.includes(-l))||known.has(h)||staged.has(h))continue;
       staged.add(h);selected.push(j);additions.push(c)
@@ -1622,6 +1666,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='switch-factored-wide')return switchAcquire(n,input,cap,'factored-wide');
  if(mode==='switch-factored')return switchAcquire(n,input,cap,'factored');
  if(mode==='switch-no-learn')return switchAcquire(n,input,cap,false);
  if(mode==='switch-acquire')return switchAcquire(n,input,cap);
@@ -2076,7 +2121,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {wideBoundarySource,wideBoundaryCampaign,factoredCampaign,replayFactoredLedger,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
@@ -2105,7 +2150,8 @@ return {status:"PASS",counts:C,scope:"bounded mixed affine/Hall/clause/split and
 if(typeof module!=="undefined"){
  module.exports=mixedKernel();
  if(require.main===module){
-  if(process.argv[2]==="--factored-campaign")console.log(JSON.stringify(module.exports.factoredCampaign()));
+  if(process.argv[2]==="--exponential-guard")console.log(JSON.stringify(module.exports.exponentialGuardCampaign()));
+  else if(process.argv[2]==="--factored-campaign")console.log(JSON.stringify(module.exports.factoredCampaign()));
   else if(process.argv[2]==="--wide-boundary")console.log(JSON.stringify(module.exports.wideBoundaryCampaign()));
   else if(process.argv[2]==="--switching-campaign")console.log(JSON.stringify(module.exports.switchingCampaign()));
   else if(process.argv[2]==="--binary-completion")console.log(JSON.stringify(module.exports.binaryCompletionCampaign()));
