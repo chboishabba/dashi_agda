@@ -2049,6 +2049,191 @@ module AtDimension (n : Nat) where
         phaseZero : oddPhaseRoot zero ≡ one
         phaseZero = cong P.rootPowerR (*-zeroʳ L)
 
+    -- Literal positive and negative square-residue multisets.
+    -- The uniform odd-prime theorem is an arithmetic statement on
+    -- these lists, independent of h,c and the parent carrier.
+    module PrimeHistogram (t : Nat) where
+      p = oddOrder t
+      residues : List Nat
+      residues = map Fin.toℕ (allFin p)
+
+      plusIndex : Nat → Nat
+      plusIndex x = modAt (2 * t) (x * x)
+
+      minusIndex : Nat → Nat
+      minusIndex x = modAt (2 * t) ((2 * t) * (x * x))
+
+      positive negative : List Nat
+      positive = map plusIndex residues
+      negative = map minusIndex residues
+
+      EvenHistogram : Set
+      EvenHistogram = positive Perm.↭ negative
+
+      OddHistogram : Set
+      OddHistogram = (positive ++ negative) Perm.↭ (residues ++ residues)
+
+      evenHistogram? : Dec EvenHistogram
+      evenHistogram? = Reindex.permutationDecision _≟_ positive negative
+
+      oddHistogram? : Dec OddHistogram
+      oddHistogram? = Reindex.permutationDecision _≟_
+        (positive ++ negative) (residues ++ residues)
+
+      -- The finite decider refuses rather than asserting a missing
+      -- universal prime theorem. No equality of carrier values is
+      -- supplied by the certificate.
+      data Histogram : Set where
+        evenH : ∀ k → t ≡ 2 * k → EvenHistogram → Histogram
+        oddH : ∀ k → t ≡ suc (2 * k) → OddHistogram → Histogram
+
+      histogram? : Maybe Histogram
+      histogram? with parityWitness t
+      ... | inj₁ (k , eq) with evenHistogram?
+      ...   | yes perm = just (evenH k eq perm)
+      ...   | no _ = nothing
+      histogram? | inj₂ (k , eq) with oddHistogram?
+      ...   | yes perm = just (oddH k eq perm)
+      ...   | no _ = nothing
+
+      sumAppend : ∀ (xs ys : List Nat) f →
+        K.sum (xs ++ ys) f ≡ K.sum xs f +R K.sum ys f
+      sumAppend [] ys f = sym (D.addLeft (K.sum ys f))
+      sumAppend (x ∷ xs) ys f =
+        trans (cong (f x +R_) (sumAppend xs ys f))
+          (sym (D.addAssoc (f x) (K.sum xs f) (K.sum ys f)))
+
+      weight : Nat → Nat → Nat → C.Reduced
+      weight h c r = P.rootPowerR (h * c * r)
+
+      weightModulo : ∀ h c r → M₀ ≡ p * h →
+        weight h c r ≡ weight h c (modAt (2 * t) r)
+      weightModulo h c r order =
+        trans (cong (weight h c) (DM.m≡m%n+[m/n]*n r p))
+          (trans (cong P.rootPowerR exponent)
+            (rootPeriod (h * c * rr) (c * k)))
+        where
+          rr = modAt (2 * t) r
+          k = quotAt (2 * t) r
+          exponent : h * c * (rr + k * p) ≡ h * c * rr + (c * k) * M₀
+          exponent = trans (natSolve 5 (λ h c rr k p →
+            h :*N c :*N (rr :+N k :*N p) :=N
+            h :*N c :*N rr :+N (c :*N k) :*N (p :*N h))
+            refl h c rr k p)
+            (cong (λ m → h * c * rr + (c * k) * m) (sym order))
+
+      reflectedTerm : ∀ h c x → M₀ ≡ p * h →
+        star (weight h c (x * x)) ≡ weight h c ((2 * t) * (x * x))
+      reflectedTerm h c x order =
+        trans (sym (D.mulLeft (star (weight h c (x * x)))))
+          (trans (cong (_*R star (weight h c (x * x))) (sym cycle))
+            (rootReflection (h * c * (x * x)) (h * c * ((2 * t) * (x * x)))))
+        where
+          cycle : P.rootPowerR
+            (h * c * (x * x) + h * c * ((2 * t) * (x * x))) ≡ one
+          cycle = trans (cong P.rootPowerR exponent)
+            (D.rootMultiple (c * (x * x)))
+          exponent : h * c * (x * x) + h * c * ((2 * t) * (x * x)) ≡
+            (c * (x * x)) * M₀
+          exponent = trans (natSolve 4 (λ h c t x →
+            h :*N c :*N (x :*N x) :+N h :*N c :*N ((conN 2 :*N t) :*N (x :*N x)) :=N
+            (c :*N (x :*N x)) :*N ((conN 1 :+N conN 2 :*N t) :*N h))
+            refl h c t x)
+            (cong ((c * (x * x)) *_) (sym order))
+
+      positiveSum : ∀ h c → M₀ ≡ p * h →
+        localGauss p h c ≡ K.sum positive (weight h c)
+      positiveSum h c order =
+        trans (prefixCong p _ _ (λ x → weightModulo h c (x * x) order))
+          (trans (sym (K.sumMap Fin.toℕ (allFin p)
+            (λ x → weight h c (plusIndex x))))
+            (sym (K.sumMap plusIndex residues (weight h c))))
+
+      negativeSum : ∀ h c → M₀ ≡ p * h →
+        star (localGauss p h c) ≡ K.sum negative (weight h c)
+      negativeSum h c order =
+        trans (starSum (allFin p) (λ k → weight h c (Fin.toℕ k * Fin.toℕ k)))
+          (trans (K.sumCong (allFin p) _ _ (λ k →
+            trans (reflectedTerm h c (Fin.toℕ k) order)
+              (weightModulo h c ((2 * t) * (Fin.toℕ k * Fin.toℕ k)) order)))
+            (trans (sym (K.sumMap Fin.toℕ (allFin p)
+              (λ x → weight h c (minusIndex x))))
+              (sym (K.sumMap minusIndex residues (weight h c)))))
+
+      evenSum : ∀ h c → M₀ ≡ p * h → EvenHistogram →
+        localGauss p h c ≡ star (localGauss p h c)
+      evenSum h c order perm = trans (positiveSum h c order)
+        (trans (sumPerm perm (weight h c)) (sym (negativeSum h c order)))
+
+      complementarySum : ∀ h c → M₀ ≡ p * h → OddHistogram →
+        localGauss p h c +R star (localGauss p h c) ≡
+        K.sum residues (weight h c) +R K.sum residues (weight h c)
+      complementarySum h c order perm =
+        trans (cong₂ _+R_ (positiveSum h c order) (negativeSum h c order))
+          (trans (sym (sumAppend positive negative (weight h c)))
+            (trans (sumPerm perm (weight h c))
+              (sumAppend residues residues (weight h c))))
+
+      -- Cycle cancellation for the actual coefficient, not a
+      -- supplied zero of an arbitrary complex character.
+      cycleZero : ∀ h c → 1 < p → M₀ ≡ p * h → Cp.Coprime p c →
+        K.sum residues (weight h c) ≡ z
+      cycleZero zero c large order cp with trans order (*-zeroʳ p)
+      ... | ()
+      cycleZero h@(suc h′) c large order cp =
+        trans (K.sumMap Fin.toℕ (allFin p) (weight h c))
+          (trans (prefixCong p _ _ (λ j → cong P.rootPowerR (*-comm (h * c) j)))
+            (rootCycleZero p (h * c) c closed apart))
+        where
+          closed : p * (h * c) ≡ c * M₀
+          closed = trans (natSolve 3 (λ p h c →
+            p :*N (h :*N c) :=N c :*N (p :*N h)) refl p h c)
+            (cong (c *_) (sym order))
+          apart : ¬ (DM._%_ (h * c) M₀ {{nonZero}} ≡ zero)
+          apart eq = <-irrefl (sym (cp (Div.∣-refl , dividesC))) large
+            where
+              dividesC : Div._∣_ p c
+              dividesC = Div.*-cancelʳ-∣ h
+                (subst (λ x → Div._∣_ (p * h) x) (*-comm h c)
+                  (subst (λ m → Div._∣_ m (h * c)) order
+                    (Div.m%n≡0⇒n∣m (h * c) M₀ eq)))
+
+      antiSum : ∀ h c → 1 < p → M₀ ≡ p * h → Cp.Coprime p c →
+        OddHistogram → localGauss p h c ≡ halfRoot *R star (localGauss p h c)
+      antiSum h c large order cp perm =
+        D.cancel (star g) g (halfRoot *R star g)
+          (trans (D.addComm (star g) g)
+            (trans total (sym other)))
+        where
+          g = localGauss p h c
+          total : g +R star g ≡ z
+          total = trans (complementarySum h c order perm)
+            (trans (cong₂ _+R_ (cycleZero h c large order cp)
+              (cycleZero h c large order cp)) (D.addLeft z))
+          other : star g +R (halfRoot *R star g) ≡ z
+          other = trans (cong₂ _+R_ (sym (D.mulLeft (star g))) refl)
+            (trans (sym (D.distribR one halfRoot (star g)))
+              (trans (cong (_*R star g) (trans (D.addComm one halfRoot) halfPlusOne))
+                (D.zeroLeft (star g))))
+
+      phase : Histogram → ∀ h c → 1 < p → M₀ ≡ p * h → Cp.Coprime p c →
+        localGauss p h c ≡ oddPhaseRoot t *R star (localGauss p h c)
+      phase (evenH k eq perm) h c large order cp =
+        trans (evenSum h c order perm)
+          (trans (sym (D.mulLeft (star (localGauss p h c))))
+            (cong (_*R star (localGauss p h c)) (sym phaseOne)))
+        where
+          phaseOne : oddPhaseRoot t ≡ one
+          phaseOne = trans (cong oddPhaseRoot eq)
+            (trans (oddPhaseEvenShift zero k) (cong P.rootPowerR (*-zeroʳ L)))
+      phase (oddH k eq perm) h c large order cp =
+        trans (antiSum h c large order cp perm)
+          (cong (_*R star (localGauss p h c)) (sym phaseHalf))
+        where
+          phaseHalf : oddPhaseRoot t ≡ halfRoot
+          phaseHalf = trans (cong oddPhaseRoot eq)
+            (trans (oddPhaseEvenShift 1 k) (cong P.rootPowerR (*-identityʳ L)))
+
     -- Small prime-divisor selector extracted from the existing
     -- master-side HyperfabricFreshPrimeAtlasExact.primeFactor
     -- (blob 689993b2fbf4a761e1ad0fc4d8aedf16825b7b57).
