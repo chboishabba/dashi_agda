@@ -997,5 +997,17 @@
     "scope": "Actual first-shell rational radius-four Laurent inverse, uniform residual epsilon=45363667/536870912, relative H_j P caps, shifted factored correction q8 error radius 1.1079008200855667e-7 about unevaluated exact CT center. Directional weighted Wiener winding M48 error <=0.0035727796010177632. Float grids M2/6/8/10/12 executed; not certified sign.",
     "remaining": "Directed arithmetic enclosure of exact M48 mean or exact variational CT; generated mixed-shell attachment, actual adjacent normalized adjoint coefficient and uniform interacting running, physical A/B/C. No assumption of all-depth spectral floor.",
     "verification": "Exact integer convolution with guarded binary64 integer dot products, rational bounds, proposal FFT only. Executed radius-four source and budget/winding/diagnostic blobs match. No exact large-grid rounding, Agda or CI."
+  },
+  "latestVerifiedGridArithmetic": {
+    "entry": "b68cdecb576cf85d376aab4bbc9da60c8b6456c0",
+    "sourceCommit": "88ddcc4a255ccecdf4cc2193377598e92ed03520",
+    "implementationCommit": "11cd821e9f9c869cf38cbc93f7d69452af08e01d",
+    "blob": "6a26cc0cfd03d23327d50020935da28265706d4d",
+    "verification": "Local py_compile and exact noncommuting 2x2 selftest, root controls M2/4/48 PASS; actual checkpoint unavailable, M2/M48 unexecuted",
+    "windingCap": "3573/1000000",
+    "negativePureBracketGridUpperThreshold": "-397771/2000000",
+    "positiveAdjointIncludingDirectGridLowerThreshold": "-695979/2000000",
+    "remaining": "Actual source regeneration and directed grid run; generated nonconstant mixed-shell source, adjacent increment and uniform running; physical A/B/C open",
+    "signCertified": false
   }
 }
