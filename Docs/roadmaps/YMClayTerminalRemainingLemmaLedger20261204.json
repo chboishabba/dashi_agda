@@ -886,5 +886,20 @@
       "path": "scripts/check_ym_intermediate_convex_extension.py"
     },
     "verification": "Executed local finite exact algebra only; no reflected diffusion execution, continuous Wilson integration, independent analytic proof acceptance, Agda or CI."
+  },
+  "latestConditionalRadialContact": {
+    "entry": "ac2add5d55a835feeb1ba87310fa6fd6fd369ced",
+    "sourceCommit": "b90c0d5383cd4321e5517586cb7035d1854e101e",
+    "paperCommit": "85fa5faa98d35b05fa901c0760be20ce55c9c943",
+    "source": "Whole-cut §45",
+    "scope": "Fixed-J actual full compact color radial signed gamma tilt with explicit Haar/Jacobian Laplace coefficient, weighted error O(beta^-2) and joint error budget; exact conditional exterior subtraction and one-color contact kernel; normalized conditional characteristic and fixed-order joint moments. Not physical operator contact mixing, cross-color independence, or C6 separated noncollapse.",
+    "remaining": "Running regular/outer invariant and calibrated marginal, rough-Q and all-order norm; actual renormalized surviving exterior joint moments, interacting orientation discrepancy, local mixing, separated noncollapse and physical retained decay. §44 already joins smooth-chart intermediate domain at fixed derivative order.",
+    "regression": {
+      "commit": "9b425dd397fcd3aa96d7a1c7f75fa48222707d00",
+      "blob": "8c0565582d3a49b6bcf43ba7e01f008d0fe8c750",
+      "checks": 5664,
+      "path": "scripts/check_ym_radial_contact.py"
+    },
+    "verification": "Source-written analytic extension of §41; exact finite rational regression, no continuous Wilson integration, Agda or CI."
   }
 }
