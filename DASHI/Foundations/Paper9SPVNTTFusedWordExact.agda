@@ -51,10 +51,10 @@ exclusive h q q′ s s′ j j′ jb j′b sb s′b eq =
   trans (sym (readSide h q s j jb sb)) (trans (cong (sideOf h) eq) (readSide h q′ s′ j′ j′b s′b)) ,
   trans (sym (readTwiddle h q s j jb)) (trans (cong (twiddleOf h) eq) (readTwiddle h q′ s′ j′ j′b))
 
--- The next stage's atlas is at (2h-1), previous at (h-1).
--- State the positive/predecessor version without truncated subtraction.
-atlasNext : ∀ base h → base + h + suc h ≡ base + (h + suc h)
-atlasNext base h = +-assoc base h (suc h)
+-- Atlas base is laneOffset + (halfStage-1), with h the predecessor.
+-- The next slice begins exactly one positive halfStage later.
+atlasNext : ∀ laneOffset h → (laneOffset + h) + suc h ≡ laneOffset + (h + suc h)
+atlasNext laneOffset h = +-assoc laneOffset h (suc h)
 
 module Lane (pPred ni k ri : Nat) (prime : Prime (suc (suc pPred)))
   (inverseWord : ni * suc (suc pPred) + 1 ≡ k * L.R)

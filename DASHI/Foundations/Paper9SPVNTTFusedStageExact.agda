@@ -131,7 +131,7 @@ module Stage (pPred : Nat) (prime : Prime (suc (suc pPred))) where
     hi : Nat → Nat → Set
     hi q j = g (W.secondSlot (half2 h) q j) ≡ sub (m (W.firstSlot (half2 h) q j)) (tw w j (m (W.secondSlot (half2 h) q j)))
 
-    l0 : ∀ prefix j → j < suc h → lo (B.high prefix) j
+    l0 : ∀ (prefix : B.Bits d) j → j < suc h → lo (B.high prefix) j
     l0 prefix j jb =
       trans (cong g (second0 h (B.high prefix) j))
         (trans (write0 stores prefix j jb)
@@ -139,7 +139,7 @@ module Stage (pPred : Nat) (prime : Prime (suc (suc pPred))) where
             (trans (cong m (second0 h (B.high prefix) j)) (read0 h child f (B.high prefix) j jb))
             (cong (tw w j) (trans (cong m (second2 h (B.high prefix) j)) (read2 h child f (B.high prefix) j jb))))))
 
-    l1 : ∀ prefix j → j < suc h → lo (B.high prefix) (suc h + j)
+    l1 : ∀ (prefix : B.Bits d) j → j < suc h → lo (B.high prefix) (suc h + j)
     l1 prefix j jb =
       trans (cong g (second1 h (B.high prefix) j))
         (trans (write1 stores prefix j jb)
@@ -147,7 +147,7 @@ module Stage (pPred : Nat) (prime : Prime (suc (suc pPred))) where
             (trans (cong m (second1 h (B.high prefix) j)) (read1 h child f (B.high prefix) j jb))
             (cong (tw w (suc h + j)) (trans (cong m (second3 h (B.high prefix) j)) (read3 h child f (B.high prefix) j jb))))))
 
-    h0 : ∀ prefix j → j < suc h → hi (B.high prefix) j
+    h0 : ∀ (prefix : B.Bits d) j → j < suc h → hi (B.high prefix) j
     h0 prefix j jb =
       trans (cong g (second2 h (B.high prefix) j))
         (trans (write2 stores prefix j jb)
@@ -155,7 +155,7 @@ module Stage (pPred : Nat) (prime : Prime (suc (suc pPred))) where
             (trans (cong m (second0 h (B.high prefix) j)) (read0 h child f (B.high prefix) j jb))
             (cong (tw w j) (trans (cong m (second2 h (B.high prefix) j)) (read2 h child f (B.high prefix) j jb))))))
 
-    h1 : ∀ prefix j → j < suc h → hi (B.high prefix) (suc h + j)
+    h1 : ∀ (prefix : B.Bits d) j → j < suc h → hi (B.high prefix) (suc h + j)
     h1 prefix j jb =
       trans (cong g (second3 h (B.high prefix) j))
         (trans (write3 stores prefix j jb)
@@ -163,13 +163,13 @@ module Stage (pPred : Nat) (prime : Prime (suc (suc pPred))) where
             (trans (cong m (second1 h (B.high prefix) j)) (read1 h child f (B.high prefix) j jb))
             (cong (tw w (suc h + j)) (trans (cong m (second3 h (B.high prefix) j)) (read3 h child f (B.high prefix) j jb))))))
 
-    low : ∀ prefix j → j < suc (half2 h) → lo (B.high prefix) j
+    low : ∀ (prefix : B.Bits d) j → j < suc (half2 h) → lo (B.high prefix) j
     low prefix j jb with j <? suc h
     ... | yes small = l0 prefix j small
     ... | no large = subst (lo (B.high prefix)) (m+[n∸m]≡n (≮⇒≥ large))
       (l1 prefix (j ∸ suc h) (upperBound h j (≮⇒≥ large) jb))
 
-    high : ∀ prefix j → j < suc (half2 h) → hi (B.high prefix) j
+    high : ∀ (prefix : B.Bits d) j → j < suc (half2 h) → hi (B.high prefix) j
     high prefix j jb with j <? suc h
     ... | yes small = h0 prefix j small
     ... | no large = subst (hi (B.high prefix)) (m+[n∸m]≡n (≮⇒≥ large))
