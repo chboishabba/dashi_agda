@@ -91,7 +91,8 @@
       "route": "shared",
       "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open.",
       "generatedHistory20261204": "Exact nested regular stationary classical cubic/quartic and one-loop Schur/Haar transport; implement actual repeated generated kernels, prove uniform nonlinear and outer estimates.",
-      "fourierPhysicalOrientationAdvance20261205": "Concurrent WholeCut §36 actual fixed-order local generated Hessian/jet comparison through J<=eta log beta; no physical all-depth coercivity."
+      "fourierPhysicalOrientationAdvance20261205": "Concurrent WholeCut §36 actual fixed-order local generated Hessian/jet comparison through J<=eta log beta; no physical all-depth coercivity.",
+      "compactConditionalRadialAdvance20261205": "Actual full compact conditional Haar score identity gives localized finite-dimensional Wasserstein law comparison (40.3–40.4) and fixed-J near-flat local minimum/positive Hessian on actual chart (41.2), not uniform physical-depth generated inverse."
     },
     {
       "id": "R03",
@@ -119,7 +120,8 @@
       "route": "shared",
       "partial20261204": "All-depth full 4D flat Gaussian weighted locality/drift and constrained inverse/whitening proved in YMClayAveragedWeightedLocalityOrderedSchwinger20261204; actual nonlinear generated estimate open. Actual flat one-loop weighted quadratic kernel/locality also proved; nonlinear generated norm open.",
       "generatedHistory20261204": "Exact nested regular stationary classical cubic/quartic and one-loop Schur/Haar transport; implement actual repeated generated kernels, prove uniform nonlinear and outer estimates.",
-      "fourierPhysicalOrientationAdvance20261205": "Concurrent fixed-order partial unweighted local row smallness through growing UV prefix, full weighted distant row fixed-J only."
+      "fourierPhysicalOrientationAdvance20261205": "Concurrent fixed-order partial unweighted local row smallness through growing UV prefix, full weighted distant row fixed-J only.",
+      "compactConditionalRadialAdvance20261205": "Full compact localized packet law O(beta^-1/4) on controlled growing UV prefix; regular whitened all-pair Walsh rows in concurrent §39; common all-scale generated nonlinear contraction still open."
     },
     {
       "id": "R06",
@@ -128,7 +130,8 @@
       "statement": "Actual outer compact/white/local exceptional and mixed-boundary activity estimates including regulator, normalized mass, and reinjection; local bad events cannot be discarded from a two-mark correlation.",
       "owner": "BalabanCMP122Equation1100SharedSlackExact; CMP119/CMP122 R operation; native mesoscopic shell",
       "route": "shared",
-      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open."
+      "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open.",
+      "compactConditionalRadialAdvance20261205": "Actual all-group conditional radial law weighted TV O_J(beta^-1), exceptional witnesses and joint defect product <=(C_J/beta)^|S| on one actual color (41.1–41.3); concurrent §42 outer mask release fixed-order on smooth Q. Intermediate white/log, rough Q, and full cross-color generated activities open."
     },
     {
       "id": "R07",
@@ -143,7 +146,8 @@
       "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open.",
       "physicalOpenBridgeAdvance20261205": "Fixed J,n connected conditional bridge row with exponential support-tree length; not the common all-order renormalized physical markedAnalyticShell. Actual physical operator mixing/contact and retained norms open.",
       "orderedContinuumAdvance20261205": "New fixed-J joint Schwinger difference bound on S_0, not uniform physical retained all-order norm.",
-      "fourierPhysicalOrientationAdvance20261205": "Exact twirled retained joint test functional and nested spatial Fourier covariance budget; no common all-order renormalized physical activity norm."
+      "fourierPhysicalOrientationAdvance20261205": "Exact twirled retained joint test functional and nested spatial Fourier covariance budget; no common all-order renormalized physical activity norm.",
+      "compactConditionalRadialAdvance20261205": "All Lipschitz and normalized finite threshold probes in full compact relative law; localized inverse covariance and retained-weight comparison; radial energy conditional moment errors O_J(beta^-1 n! theta^-n). Not a common physical renormalized joint/contact norm."
     },
     {
       "id": "R08",
@@ -155,7 +159,8 @@
       "generatedHistory20261204": "Actual same-source regular marked saddle Schur transport, integrated and surviving parts retained; interacting renormalized ordered Schwinger estimates open.",
       "physicalOpenBridgeAdvance20261205": "Exact total covariance splits eliminated full 4D relative histories from surviving actual retained path; no Markov or product coarse law assumed.",
       "orderedContinuumAdvance20261205": "Actual joint moment telescopes to retained conditional-mean product; retained physical growth and decay remain open.",
-      "fourierPhysicalOrientationAdvance20261205": "Exact original stationary spatial momentum PSD split and nested conditional detail, no temporal decay implication."
+      "fourierPhysicalOrientationAdvance20261205": "Exact original stationary spatial momentum PSD split and nested conditional detail, no temporal decay implication.",
+      "compactConditionalRadialAdvance20261205": "Actual conditional patch energy E[beta E_r|exterior]=D_r+d_g/2+O_J(beta^-1), distinct same-color covariance Cov(D_r,D_s)+O_J(beta^-1), with actual random exterior minima D_r. Their coupling and retained physical correlations remain open."
     },
     {
       "id": "R09",
@@ -164,7 +169,8 @@
       "statement": "Actual finite-to-physical terminal reference/crossover estimate at fixed positive physical length, including intermediate coupling if using a strong-coupling reference; no assumed overlap.",
       "owner": "BalabanSZZActiveWindowOverlapNecessaryExact; YMClayNativeGeneratedInteractionPhysicalEndpointCut",
       "route": "shared",
-      "physicalOpenBridgeAdvance20261205": "Fixed-depth and mesoscopic direct-marked proof does not give fixed positive physical spacing or reference overlap; tuned physical interaction and crossover remain open."
+      "physicalOpenBridgeAdvance20261205": "Fixed-depth and mesoscopic direct-marked proof does not give fixed positive physical spacing or reference overlap; tuned physical interaction and crossover remain open.",
+      "compactConditionalRadialAdvance20261205": "Conditional law constants fixed-J and prefix J<=eta log beta do not reach physical resolution on logarithmic bare running. Concurrent anisotropic plaquette band is finite-cutoff response, not physical crossover."
     },
     {
       "id": "B01",
@@ -175,7 +181,8 @@
       "route": "shared",
       "terminalAdvance20261204": "Same-slab retained compression/residual conditional-variance comparison alternative written; uniform actual delta,kappa or direct full-source decay open.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
-      "physicalOpenBridgeAdvance20261205": "Actual original stationary slab §§19–20: all-sector annealed conditional smooth marked covariance decay at arbitrary temporal length and fixed J, using full open 4D hierarchy and existing halo proof. Surviving conditional-mean decay open."
+      "physicalOpenBridgeAdvance20261205": "Actual original stationary slab §§19–20: all-sector annealed conditional smooth marked covariance decay at arbitrary temporal length and fixed J, using full open 4D hierarchy and existing halo proof. Surviving conditional-mean decay open.",
+      "compactConditionalRadialAdvance20261205": "Actual local relative comparison and exact regular whitened backbone do not yield low-p retained physical decay; concurrent slab §23 actual averaged Gaussian retained normalized covariance tends to I."
     },
     {
       "id": "B02",
@@ -185,7 +192,8 @@
       "owner": "YMClayOriginalWilsonContinuousA2BridgeExact; OriginalSmallLargePhysicalSource; terminal UV moments",
       "route": "shared",
       "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open.",
-      "physicalOpenBridgeAdvance20261205": "Local original plaquette witnesses for actual fixed-J full relative extraction and reference roughness, shared-retained replica sparse bound, full halo cancellation; fixed-J residual physical marked contribution vanishes on stated candidate schedule. All-scale generated activities and retained law open."
+      "physicalOpenBridgeAdvance20261205": "Local original plaquette witnesses for actual fixed-J full relative extraction and reference roughness, shared-retained replica sparse bound, full halo cancellation; fixed-J residual physical marked contribution vanishes on stated candidate schedule. All-scale generated activities and retained law open.",
+      "compactConditionalRadialAdvance20261205": "All-sector radial errors and local compact score comparisons, plus concurrent outer mask release conditional on smooth Q, advance actual eliminated estimates; full mixed/retained activity still open."
     },
     {
       "id": "B03",
@@ -199,7 +207,8 @@
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
       "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
       "physicalOpenBridgeAdvance20261205": "Actual candidate physical time b a/c and mesoscopic diagonal J(a)→infinity, 2^J(a)a→0; no calibrated beta or fixed physical coarse gap. One common physical exponent of actual retained conditional-mean correlations remains unproved.",
-      "fourierPhysicalOrientationAdvance20261205": "No gap from ordinary covariance PSD or spatial spectral sectors; actual retained same-H physical decay remains."
+      "fourierPhysicalOrientationAdvance20261205": "No gap from ordinary covariance PSD or spatial spectral sectors; actual retained same-H physical decay remains.",
+      "compactConditionalRadialAdvance20261205": "Concurrent slab §§23–24 actual odd physical transfer and anisotropic SU2 plaquette band response; second-order negative gap correction at s=0 cannot be extrapolated to isotropic running. One common physical exponent remains open."
     },
     {
       "id": "B04",
@@ -227,7 +236,8 @@
       "owner": "R427/R437; original metric source; selected cylinder realization",
       "route": "shared",
       "orderedContinuumAdvance20261205": "Actual finite local signed-permutation tensor prescription and mixing intertwiner projection; actual physical normalization, operator mixing, subtractions/contact coefficients and noncollapse unproved. Stationary-cylinder means need not be H4 invariant.",
-      "fourierPhysicalOrientationAdvance20261205": "Exact signed local common-mesh mark transport incl tensor indices and subtractions for stated polynomial cap; not physical normalization or operator mixing."
+      "fourierPhysicalOrientationAdvance20261205": "Exact signed local common-mesh mark transport incl tensor indices and subtractions for stated polynomial cap; not physical normalization or operator mixing.",
+      "compactConditionalRadialAdvance20261205": "Local conditional d_g/2 fluctuation subtraction for literal patch energies; patch overlap and random exterior minima prohibit identifying it with physical normalization, global vacuum or trace anomaly."
     },
     {
       "id": "E02",
@@ -240,7 +250,8 @@
       "terminalAdvance20261204": "Inner collision union on S_0 controls a^2 with order O(n) and factorial growth; physical complement, full distributional seminorm and normalization open.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
       "orderedContinuumAdvance20261205": "Full original joint moment minus actual retained conditional-mean product estimated on S_0 at every fixed J by a C_(J,n) seminorm of order dn+1; includes intermediate and inner collision distances. Retained physical bounds and global tails remain.",
-      "fourierPhysicalOrientationAdvance20261205": "Actual fixed-depth spatial twirled retained Fourier covariance PSD dominated by original, nested PSD detail budget; original joint growth still open, ordinary variance may diverge."
+      "fourierPhysicalOrientationAdvance20261205": "Actual fixed-depth spatial twirled retained Fourier covariance PSD dominated by original, nested PSD detail budget; original joint growth still open, ordinary variance may diverge.",
+      "compactConditionalRadialAdvance20261205": "Actual local conditional joint radial law defects jointly sparse on one color; retained joint physical bounds and tails open."
     },
     {
       "id": "E03",
@@ -255,7 +266,8 @@
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
       "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
       "orderedContinuumAdvance20261205": "Fixed-J support-count halo bookkeeping yields eliminated error A_J^n(n!)^(d+1) with linear test order, subject to analytic donor validation. At growing J only fixed-order vanishing claimed. Uniform retained OS growth and physical marks open.",
-      "fourierPhysicalOrientationAdvance20261205": "Total-degree common-mesh test reproduction gives O(a) transport error with derivative order dn+1 and original factorial moment exponent; not full retained growth."
+      "fourierPhysicalOrientationAdvance20261205": "Total-degree common-mesh test reproduction gives O(a) transport error with derivative order dn+1 and original factorial moment exponent; not full retained growth.",
+      "compactConditionalRadialAdvance20261205": "Conditional radial moment errors have factorial bound and local full compact probability comparison; not OS II growth of actual surviving physical field."
     },
     {
       "id": "E04",
@@ -307,7 +319,8 @@
       "owner": "YMClaySelectedConvergenceFullActionFiniteModeWeld20261203",
       "route": "shared",
       "orderedContinuumAdvance20261205": "Translations restored from exact lattice symmetry and uniform joint test continuity. One genuine time-space rotation R_* (cos 3/5,sin 4/5), its spatial conjugates and continuity suffice; actual interacting defect including indices and subtractions open.",
-      "fourierPhysicalOrientationAdvance20261205": "Actual R_* coincidence mesh index 5, all original/rotated cosets and reciprocal phases, mesh/test error O(a) on polynomial mark class. Actual interacting common-mesh discrepancy incl tensor and subtraction still open."
+      "fourierPhysicalOrientationAdvance20261205": "Actual R_* coincidence mesh index 5, all original/rotated cosets and reciprocal phases, mesh/test error O(a) on polynomial mark class. Actual interacting common-mesh discrepancy incl tensor and subtraction still open.",
+      "compactConditionalRadialAdvance20261205": "Finite reciprocal packet comparisons are covariant under unitary basis transport; interacting discrepancy of actual two oriented physical laws on common five-coset mesh remains open."
     },
     {
       "id": "E09",
@@ -356,7 +369,8 @@
       "terminalAdvance20261204": "Gauge invariant bare curvature/covariant difference tensor construction, actual quantum renormalized identification open.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
-      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
+      "compactConditionalRadialAdvance20261205": "Actual local conditional energy normalization and full compact law comparison, not physical renormalized curvature/stress operator mixing, Ward/AF/OPE or noncollapse."
     },
     {
       "id": "C02",
@@ -572,7 +586,8 @@
       "statement": "Actual physical composed slab rectangular within-layer and cross-layer influence majorants (including fixed-boundary marks and direct action terms), not periodic moments.",
       "owner": "terminal weighted Perron weld; CMP116 boundary-score identity",
       "route": "alternative",
-      "physicalOpenBridgeAdvance20261205": "Literal original endpoint mixed log K^b score split with actual C_J: eliminated term suppressed uniformly in temporal length at fixed J, retained response and within-boundary influences open."
+      "physicalOpenBridgeAdvance20261205": "Literal original endpoint mixed log K^b score split with actual C_J: eliminated term suppressed uniformly in temporal length at fixed J, retained response and within-boundary influences open.",
+      "compactConditionalRadialAdvance20261205": "Exact concurrent all-group spatial/temporal eigenvalue response of the physical transfer in source couplings; actual energy/occupation excess bounds and physical scale calibration open."
     },
     {
       "id": "Q02",
@@ -583,7 +598,8 @@
       "route": "alternative",
       "terminalAdvance20261204": "Alternative direct physical retained-compression and aggregate residual-forgetting bound; no extra required route. Exact finite Q8 comparison passes, not uniform physical proof.",
       "stationarySourceAdvance20261204": "Rectangular pressure/closed-cube moment proof passes to the actual stationary Wilson transfer law at fixed cutoff, with constants independent of coupling and spatial volume. Long connecting exceptional contributions negligible above a log^2(1/a) for polynomial marks. Nonredundant physical estimates remain open.",
-      "physicalOpenBridgeAdvance20261205": "Alternative actual six-colour bridge and refresh capacity; SU3/SU5 refute uniform all-group differential local Poincare extension. Complete collective L2 residual and retained Schur floors remain alternative open, not mandatory for direct marked route."
+      "physicalOpenBridgeAdvance20261205": "Alternative actual six-colour bridge and refresh capacity; SU3/SU5 refute uniform all-group differential local Poincare extension. Complete collective L2 residual and retained Schur floors remain alternative open, not mandatory for direct marked route.",
+      "compactConditionalRadialAdvance20261205": "Complete actual exchange-odd transfer criterion and anisotropic calibration are available; no physical uniform slab contraction or alternative collective Schur floors supplied."
     }
   ],
   "completionFlags": {
@@ -838,5 +854,24 @@
     },
     "verification": "Executed local exact rational comparator; no continuous Wilson integration, independent analytic halo acceptance, Agda or CI.",
     "concurrentPreserved": "919d3ee889390f5632e2991f44fe7c191d66ebf8"
+  },
+  "latestCompactConditionalRadialAdvance": {
+    "sourceCommits": [
+      "cec9b3d4ed60f4b58bf4430291dc07857138dff2",
+      "919d3ee889390f5632e2991f44fe7c191d66ebf8",
+      "dd750c45edc2bf3da86156bf00aab91e8d0f6d97"
+    ],
+    "paperCommit": "91e30b52c10e501a628b43e7ea5078fae90d6758",
+    "regressionCommits": [
+      "62c291360a5d1f25e803084e394fe9ffcc777109",
+      "17312e3daeb655797fcf9599a9bce796b6d41419"
+    ],
+    "regressionBlobs": [
+      "bed46ee551b393732856eec246e50dda791ac9a9",
+      "2e72a1a9566fa63ca7d94c05e4c0aa8c64d5ad26"
+    ],
+    "exactLocalAssertions": 8120,
+    "numericalOneFactorChecks": 44,
+    "remaining": "Actual physical-depth coupled generated invariant and calibrated running, surviving nonlinear exterior/retained joint growth and common physical decay, interacting orientation and physical mark matching. Ordinary analytic source proofs; no full Wilson integration or Agda."
   }
 }
