@@ -345,3 +345,76 @@ On a fixed conditioned bridge colour, the one-link averaging projections E_e com
 For the selected native physical coarse projection E0 on the original stationary boundary, the remaining B collective source comparison can now be sought in the actual form sum_I (I-K_I) >= 2s ell_a (I-E0) with liminf b_a ell_a>0. Unlike a volume-normalized random single-link scan, the weights of the actual simultaneous colours are fixed. To derive such a comparison must control the dependence on both latent time boundaries, the native retained readout and regular/exceptional geometry of the middle slice. Product factorization after conditioning does NOT prove a gap for the marginal pi, or a full residual lower bound. Conditioning additionally on an arbitrary native nonlinear coarse readout can destroy the colour product structure; no such assumption here. The retained Schur margin or direct dense-test decay remains independently open. The complete physical same-H source and clock stay unchanged.
 
 The useful link to the UV estimate is that local middle-slice factors and source scores are literal Wilson staples with the same full original joint law. The exact first nonlinear averaged chart and §32 posterior sparse labels/conditional covariance can be used for the bridge comparison only after proving the requisite conditional estimates on this actual two-sided law; do not infer them merely from the original annealed Lp result. This provides a concrete volume-free form to estimate rather than another endpoint compiler. Attribution: original Wilson transfer and Lüscher, conditional variance, product ANOVA/Hoeffding decomposition and standard graph colouring; DASHI native geometry and original source owners retained, JMD/meta-introspector provenance distinct. Ordinary source proof, no new physical gap, no kernel or CI. All A/B/C remain open.
+
+
+## 13. Actual stationary native fibre curvature and differential temporal response (2026-12-05)
+
+Entry bfaff5c6. Reopened §11 likelihood, concurrent §12 original two-sided parallel-colour bridge, the nonlinear averaged repair §10 and all-depth §32, original R445/F19 fixed-coarse fibre source, and existing BalabanFourDimensionalLDLTensorization / BlockAveragingResidualSummability owners. Do not duplicate the parallel bridge, substitute a heat-bath gap, or treat selected smooth marked clustering as an L2 maximal-correlation theorem. This alternative to §11 uses the actual temporal score and a scalar fibre elliptic estimate, bypassing the full local-output Bessel bound. All estimates below are for the same physical stationary Wilson source, not a new stochastic time.
+
+### 13.1 Stationary conditional action: exact missing-curvature identity
+
+In the gauge-invariant sector use the unprojected channel of §11, with k(x,y)=exp[-beta sum_e s(x_e y_e^-1)], Z(x)=int h(y) M(y) k(x,y) dm(y), h(x)=M(x)Z(x)/lambda0. Thus pi=h² dm, not an independently chosen boundary action. For a genuine native product fibre chart x=Psi(w,r), inverse Haar Jacobian J(w,r)>0, condition on the retained w. With respect to product Haar on r the stationary potential up to w-dependent constants is
+    V_w(r)=beta S_sp(Psi(w,r))-2 log Z(Psi(w,r))-log J(w,r).
+Use the product bi-invariant metric (q_rho=-Re tr(d rho(A)d rho(B))/dim rho on each compact simple group), with covariant derivatives along the actual fibre; alternatively a specified Riemannian product chart with the reference-volume Jacobian included. No change of the physical coarse observable by replacing its chart with an unrelated one.
+
+For fixed x and native residual direction v, define the real temporal score L_v(y)=D_v log k(Psi(w,r),y). Define the positive covariance tensor Sigma_x(v,v')=Cov_{p_x}(L_v,L_v'). Smoothness and differentiation at each finite compact cutoff follow from the actual smooth positive kernel/ground-state equation; the derivatives of h(y) are not needed in these x derivatives. For any actual f(Y) in L2(pi), the original physical Pf has smooth derivatives by the compact finite-cutoff kernel and positive h; the same conditional score identity extends from bounded marks:
+    D_v Pf(x)=Cov_{p_x}(f,L_v).
+The stationary fibre Hessian is exactly
+    Hess V_w = C_w - 2 Sigma_x,
+    C_w = beta Hess(S_sp o Psi) - 2 E_{p_x} Hess(log k o Psi) - Hess log J.       (13.1)
+This is the actual direct-versus-hidden curvature identity (standard log-integral/conditional score or missing-information identity). It includes the ground state exactly; no pointwise assumption that the physical generated action is convex. Covariance positivity implies Hess V_w <= C_w, not the reverse. If one has a genuine lower Hessian bound on a regular domain it also controls Sigma there. Smooth f here means Pf, not a restriction of the test domain to smooth output f.
+
+### 13.2 Actual all-group direct form bound on original spatial native pairs
+
+Take the spatial boundary at even periodic side >=4. Use the spatial restriction of the original even-origin disjoint axial two-link pair chart: each W=U0 U1, V=U1, U0=W V^-1, plus EVERY remaining spatial spectator. No temporal links are spuriously included among boundary variables. This is an actual compact product fibre over the thin W; J=1 by Haar translation/inversion. On each fibre geodesic, a spectator velocity appears once and a pair velocity twice in the original links. Both occurrences are unitary left/right translations of the same speed (Ad invariance); reversed links preserve speed. Thus for original link velocities A_e,
+    sum_e ||A_e||_rho² <= 2 ||v||².
+For a spatial plaquette trace, two derivatives along this geodesic produce four diagonal and all ordered cross terms of the four link generators (with inverses/signs where appropriate). By unitary invariance of normalized Hilbert-Schmidt norm and trace Cauchy-Schwarz, each term is bounded by the product of the corresponding generator norms. Therefore
+    |D_v² s(U_p)| <= (sum_(e in p) ||A_e||_rho)² <= 4 sum_(e in p)||A_e||_rho².
+Each original positive spatial link is in exactly four spatial plaquettes in 3D. Each temporal likelihood factor has only one input link and satisfies |D_v² log k_e|<=beta||A_e||², uniformly in y. Consequently the original stationary direct form obeys the literal, volume-independent bound
+    |C_w(v,v)| <= (16+2) beta sum_e||A_e||_rho² <= 36 beta ||v||².             (13.2)
+For the raw full product coordinates the bound is 18 beta instead. This holds for every actual faithful unitary representation with its own q_rho metric and every boundary field, not just near the identity, and uses the complete interacting ground-state channel through (13.1). It does not prove uniform convexity of V_w. Thin holonomy has the existing all-depth physical information-collapse obstruction; no use of this thin target as sufficient continuum readout is allowed.
+
+For a genuine local averaged boundary chart, the identical (13.1) applies, and a cutoff/volume-independent upper norm C_w<=C_G(1+beta)I follows IF the inverse-chart first/second derivative stencils have bounded incidence, uniform local derivative bounds, and the log-Jacobian Hessian has bounded row norm (sum fixed-stencil quadratic estimates). The 4D averaged chart §10 has fixed single-step local bounds but cannot be identified with the spatial-only physical boundary readout without the actual support/chart attachment. Multiple-scale inverse bounds and boundary-compatible averaged map remain to be supplied; no depth-uniform 36 or C_G claim for those maps.
+
+### 13.3 Exact integrated Fisher estimate on the full original fixed-W conditional law
+
+Take a constant left-invariant velocity on the actual product group fibre. Its directional derivative D has zero divergence for product Haar and its flow is a geodesic. Integration by parts against exp(-V_w) gives for real smooth phi
+    E_w[phi² D² V_w]
+      = E_w[phi²(D V_w)² - 2 phi(D phi)D V_w]
+      >= -E_w[(D phi)²].
+Combine (13.1)-(13.2):
+    E_w[phi² Sigma_x(v,v)] <= 18 beta ||v||² E_w phi² + (1/2) E_w[(D phi)²]. (13.3)
+This is an actual localized, weighted quadratic-form estimate, valid at every fixed thin W and independent of volume. In particular phi=1 gives E_w Sigma_x <=18 beta I as a matrix inequality (constant directions identified by the left-invariant frame). It improves the crude beta² score-variance scaling in integrated fixed directions and does not require positivity of the stationary Hessian or pointwise ground-state derivative control. For a general Haar product fibre with bounded direct form C_w<=C I replace 18 beta by C/2. No interchange of expectation and operator norm, or multiplying the unweighted integrated estimate by a correlated arbitrary noise/test amplitude. Vector fields of variable direction require their own derivative/connection terms. Rare-event smallness in the original law alone does not bound an L2 operator tested on functions concentrated on those events.
+
+### 13.4 Reverse solve the collective physical gap through the fibre Poisson form
+
+At fixed w let L_w=Delta_r - grad V_w dot grad be the reversible elliptic operator on the actual compact product conditional law, with no identification of its time with physical time. It is only a device for solving the native residual form. Put v=Pf-E_w Pf, and solve -L_w g=v with E_w g=0. At each finite cutoff on the connected compact fibre the smooth strictly positive density supplies the usual finite elliptic solution; apply real/imaginary parts for complex tests. No uniform estimate follows merely from finite existence.
+
+By weighted integration by parts and the actual derivative identity,
+    ||v||_w² = E_w <grad g,grad Pf>
+             = E_w Cov_{p_x}(f,L_(grad g)).
+Use complex conjugation on grad g for the Hermitian version. Cauchy-Schwarz first on p_x then on E_w gives
+    ||v||_w^4 <= E_w Var_{p_x}(f) * E_w Sigma_x(grad g,grad g).              (13.4)
+This is a complete-L2 output estimate using only the temporal score tensor, not the operator norm of every local observable covariance block.
+
+Use the integrated weighted Bochner identity on the actual compact fibre (no boundary):
+    ||L_w g||_w² = E_w [||Hess g||_HS²+(Ric+Hess V_w)(grad g,grad g)].
+By (13.1) it gives the exact identity
+    2 E_w Sigma_x(grad g,grad g)
+      = E_w [(C_w+Ric)(grad g,grad g)+||Hess g||_HS²] - ||v||_w².          (13.5)
+Thus a sufficient actual fibre estimate is a scalar conditional Poincare constant lambda_a>0 and a conditional elliptic Hessian estimate K_a:
+    ||grad g||_w² <= lambda_a^-1 ||v||_w²,
+    E_w ||Hess g||_HS² <= K_a ||v||_w².
+These need only be on the actual conditional Poisson solutions of v=QPf (or a proven larger dense class); they need not hold on all arbitrary vector fields. The first follows from the actual conditional Poincare lower rate lambda_a. For the product bi-invariant group metric Ric<=R_G I with R_G independent of number of factors. With (13.2) one obtains the sufficient positive upper budget
+    H_a = (1/2)[(36 beta+R_G)/lambda_a + K_a],
+or C replacing 36 beta on an admitted averaged physical fibre. Dropping the negative ||v||² in (13.5) is conservative. Divide (13.4) by ||v||² when nonzero, integrate w, and use actual stationary reversibility to obtain
+    ||Q P f||² <= H_a (||f||²-||Pf||²).
+Hence the previous §11.2 form and §10.2 amplification apply:
+    I-P^b >= b Q/[2(1+H_a)+b-1].
+If H_a=o(a^-1), ba->tau>0, the complete specified residual compression tends to zero. This bypasses exponential beta*m*Delta_G penalties and both A/B of §11: on an actual running beta=O(log(1/a)) schedule, even a fixed lambda_a bounded below and a polylogarithmic elliptic K_a suffice. More generally (beta+1)/lambda_a+K_a=o(a^-1). All groups share the structure; representation-dependent constants retained. This is a sufficient analytic cut, not a uniform lambda_a or K_a proof. If a globally valid curvature lower bound Hess V_w+Ric>=-k_a I is separately obtained, Bochner gives K_a<=1+k_a/lambda_a, but no such favorable global bound is asserted. Compact product geometry precludes globally strict positive Hess V_w for a nonconstant smooth potential; do not use Euclidean convex-chart Brascamp-Lieb globally. The direct stationary fibre Poincare and elliptic form, including capacity/transition control between regular and exceptional domains, now are the concrete mathematical payment. A low-probability exceptional region may still carry slow normalized test functions.
+
+Connect to the actual existing §27 regular/holed-domain Hessian comparison and §32 score-square sparse labels, not just their annealed fixed-mark estimates. The needed extension concerns conditional Poincare and second derivatives of the actual stationary conditional Poisson problem, with all exceptional components, on the *informative* boundary-compatible native readout. The retained memory-corrected physical margin, actual nonlinear generated invariant and outer running, marked convergence and local C remain open. The alternative §12 collective parallel bridge may bypass this elliptic route; do not require both. No additional Clay endpoint, no new physical stochastic law.
+
+### 13.5 Execution and attribution
+
+Local 90-second-capped regression scripts/check_ym_native_temporal_fisher.py actually executed: 3776 exact integer quaternion tangent/pair/incidence checks PASS, git blob 9a9764d581366eba765376bb89fe91875c124506. Checks SU(2) trace derivatives at Q8 points, mixed left/right and inverse signs, genuine noncommutative fixed-product pair and original 3D spatial link incidence. The full continuous group and weighted Bochner proof are ordinary written analysis, not verified by the comparator; no continuous Haar integration, kernel or CI. Attribution: Wilson/Luscher physical transfer, standard Louis missing-information/log-integral identity (T.A. Louis 1982, J. Roy. Stat. Soc. B 44, 226-233), weighted Bochner identity and conditional elliptic/Poincare prior art, original DASHI native pair/averaged-fibre/score owners; Johl Brown native hyperfabric direction, agent-assisted specific source composition, and separately attributed JMD/meta-introspector work per DistributedEpistemicFabricSourceAtlasExact. No external code copied or novel priority/legal ownership adjudication. A/B/C open, both Clay flags false.
