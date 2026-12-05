@@ -899,6 +899,8 @@ theorem swappedWord_readout (n : ℕ) (x : Word n) :
   rw [swappedWord_eq,wordValue_sum,reverseValue_sum]
   apply Fintype.sum_equiv Fin.revPerm
   intro i
+  change bval (x i.rev)*2^(n-1-i.val) = bval (x i.rev)*2^i.rev.val
+  congr 2
   rfl
 
 theorem swappedWord_involutive (n : ℕ) (x : Word n) :
@@ -907,6 +909,37 @@ theorem swappedWord_involutive (n : ℕ) (x : Word n) :
   funext i
   rw [swappedWord_eq]
   simp
+
+-- Reopen the original output word through the existing canonical
+-- input chart; the terminal permutation supplies exactly the
+-- reverse output chart previously used by indexedWire.
+theorem reverseEquiv_swap (n : ℕ) (x : Word n) :
+    reverseEquiv n (swappedWord n x) = wordEquiv n x := by
+  apply Fin.ext
+  change reverseValue n (swappedWord n x) = wordValue n x
+  rw [← swappedWord_readout n (swappedWord n x),swappedWord_involutive]
+
+theorem reverseEquiv_symm_swap (n : ℕ) (y : Fin (2^n)) :
+    (reverseEquiv n).symm y = swappedWord n ((wordEquiv n).symm y) := by
+  apply (reverseEquiv n).injective
+  rw [Equiv.apply_symm_apply,reverseEquiv_swap,Equiv.apply_symm_apply]
+
+def addressWireWithTerminal (n : ℕ) (a w : ℂ) (v : Fin (2^n) → ℂ)
+    (y : Fin (2^n)) : ℂ :=
+  replay ((addressTrace n).map (tagOp n a w))
+    (fun x => v (wordEquiv n x)) (swappedWord n ((wordEquiv n).symm y))
+
+theorem addressWireWithTerminal_exact (n : ℕ) (a w : ℂ)
+    (v : Fin (2^n) → ℂ) (y : Fin (2^n)) :
+    addressWireWithTerminal n a w v y = indexedWire n a w v y := by
+  unfold addressWireWithTerminal indexedWire
+  rw [reverseEquiv_symm_swap]
+  have h : (addressTrace n).map (tagOp n a w) = wireTrace n a w := by
+    simp only [addressTrace,List.map_map,Function.comp_def,tagOp_instruction,
+      compileInstructions_semantics]
+  rw [h]
+
+#print axioms addressWireWithTerminal_exact
 
 #print axioms swappedWord_readout
 #print axioms swappedWord_involutive
