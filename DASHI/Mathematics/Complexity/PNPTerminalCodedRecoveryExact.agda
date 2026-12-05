@@ -609,6 +609,13 @@ private
   bitAt (b ∷ bs) zero = just b
   bitAt (b ∷ bs) (suc i) = bitAt bs i
 
+-- A predecessor phase remains in its original finite block.
+private
+  weakenPhase : ∀ {n : Nat} → Fin.Fin n → Fin.Fin (suc n)
+  weakenPhase {zero} ()
+  weakenPhase {suc n} Fin.zero = Fin.zero
+  weakenPhase {suc n} (Fin.suc i) = Fin.suc (weakenPhase i)
+
 -- Literal finite state layout:
 -- resident | accept | check[0..L] | fail rewind[0..L] |
 -- hit rewind[0..L] | writer[0..W] | output rewind[0..W].
@@ -665,10 +672,18 @@ patchOneMachine p word output = record
     ... | true = jump (checkBase + suc i) a Local.moveRight
     ... | false = jump (failBase + i) a Local.stayPut
 
-    failPhase : Nat → A → Maybe T
-    failPhase zero a = just (TM.standard-transition
+    failState : Fin.Fin (suc len) → Q
+    failState i = Mode.embedRight {m = oldCount} {n = extra}
+      (Fin.suc (Mode.embedRight {m = suc len}
+        {n = suc len + (suc len + (suc outLen + suc outLen))}
+        (Mode.embedLeft {m = suc len}
+          {n = suc len + (suc outLen + suc outLen)} i)))
+
+    failPhase : Fin.Fin (suc len) → A → Maybe T
+    failPhase Fin.zero a = just (TM.standard-transition
       (resident (Code.initialState (program p))) a Local.stayPut)
-    failPhase (suc i) a = jump (failBase + i) a Local.moveLeft
+    failPhase (Fin.suc i) a = just (TM.standard-transition
+      (failState (weakenPhase i)) a Local.moveLeft)
 
     hitPhase : Nat → A → Maybe T
     hitPhase zero a = jump writeBase a Local.stayPut
@@ -679,9 +694,20 @@ patchOneMachine p word output = record
     ... | nothing = jump (backBase + outLen) (Code.blank (program p)) Local.stayPut
     ... | just b = jump (writeBase + suc i) (encodeBit b) Local.moveRight
 
-    backPhase : Nat → A → Maybe T
-    backPhase zero a = just (TM.standard-transition accept a Local.stayPut)
-    backPhase (suc i) a = jump (backBase + i) a Local.moveLeft
+    backState : Fin.Fin (suc outLen) → Q
+    backState i = Mode.embedRight {m = oldCount} {n = extra}
+      (Fin.suc (Mode.embedRight {m = suc len}
+        {n = suc len + (suc len + (suc outLen + suc outLen))}
+        (Mode.embedRight {m = suc len}
+          {n = suc len + (suc outLen + suc outLen)}
+          (Mode.embedRight {m = suc len}
+            {n = suc outLen + suc outLen}
+            (Mode.embedRight {m = suc outLen} {n = suc outLen} i)))))
+
+    backPhase : Fin.Fin (suc outLen) → A → Maybe T
+    backPhase Fin.zero a = just (TM.standard-transition accept a Local.stayPut)
+    backPhase (Fin.suc i) a = just (TM.standard-transition
+      (backState (weakenPhase i)) a Local.moveLeft)
 
     -- All phase indices below come from a literal finite block. The
     -- checked jump rejects any out-of-range static target rather than
@@ -691,12 +717,12 @@ patchOneMachine p word output = record
     fresh (Fin.suc j) a with splitMode {m = suc len} j
     ... | inj₁ i = checkPhase (Fin.toℕ i) a
     ... | inj₂ j₁ with splitMode {m = suc len} j₁
-    ...   | inj₁ i = failPhase (Fin.toℕ i) a
+    ...   | inj₁ i = failPhase i a
     ...   | inj₂ j₂ with splitMode {m = suc len} j₂
     ...     | inj₁ i = hitPhase (Fin.toℕ i) a
     ...     | inj₂ j₃ with splitMode {m = suc outLen} j₃
     ...       | inj₁ i = writePhase (Fin.toℕ i) a
-    ...       | inj₂ i = backPhase (Fin.toℕ i) a
+    ...       | inj₂ i = backPhase i a
 
     old : Fin.Fin oldCount → A → Maybe T
     old q a with TM.transition (machine p) q a
@@ -1421,3 +1447,75 @@ patchSmallVerified paid p n t f fits sat
 ... | v , good , member =
   patchFoldMember paid p (finiteExceptionEntries (suc n))
     (finiteExceptionEntriesSound (suc n)) f v t good member
+
+
+------------------------------------------------------------------------
+-- §54: actual rewind transitions use bounded predecessor slots, not
+-- a Nat jump followed by a checked cast. The zero exits are unchanged.
+------------------------------------------------------------------------
+private
+  failSlotAt : (w v : Leaves.Word) → Fin.Fin (phaseWidth w) →
+    Fin.Fin (patchExtra w v)
+  failSlotAt w v i = Fin.suc
+    (Mode.embedRight {m = phaseWidth w}
+      {n = phaseWidth w + (phaseWidth w + (phaseWidth v + phaseWidth v))}
+      (Mode.embedLeft {m = phaseWidth w}
+        {n = phaseWidth w + (phaseWidth v + phaseWidth v)} i))
+
+  backSlotAt : (w v : Leaves.Word) → Fin.Fin (phaseWidth v) →
+    Fin.Fin (patchExtra w v)
+  backSlotAt w v i = Fin.suc
+    (Mode.embedRight {m = phaseWidth w}
+      {n = phaseWidth w + (phaseWidth w + (phaseWidth v + phaseWidth v))}
+      (Mode.embedRight {m = phaseWidth w}
+        {n = phaseWidth w + (phaseWidth v + phaseWidth v)}
+        (Mode.embedRight {m = phaseWidth w}
+          {n = phaseWidth v + phaseWidth v}
+          (Mode.embedRight {m = phaseWidth v}
+            {n = phaseWidth v} i))))
+
+patchFailStateAt : (p : SearchCode) (w v : Leaves.Word) →
+  Fin.Fin (phaseWidth w) → Fin.Fin (Code.stateCount (program (patchOne p w v)))
+patchFailStateAt p w v i = Mode.embedRight
+  {m = Code.stateCount (program p)} {n = patchExtra w v} (failSlotAt w v i)
+
+patchBackStateAt : (p : SearchCode) (w v : Leaves.Word) →
+  Fin.Fin (phaseWidth v) → Fin.Fin (Code.stateCount (program (patchOne p w v)))
+patchBackStateAt p w v i = Mode.embedRight
+  {m = Code.stateCount (program p)} {n = patchExtra w v} (backSlotAt w v i)
+
+patchFailPredTransition : (p : SearchCode) (w v : Leaves.Word)
+  (i : Fin.Fin (L.length w)) (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine (patchOne p w v)) (patchFailStateAt p w v (Fin.suc i)) a ≡
+    just (TM.standard-transition (patchFailStateAt p w v (weakenPhase i))
+      a Local.moveLeft)
+patchFailPredTransition p w v i a
+  rewrite patchOneTransitionExact p w v (patchFailStateAt p w v (Fin.suc i)) a
+        | splitRightExact {m = Code.stateCount (program p)} (failSlotAt w v (Fin.suc i))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedLeft {m = phaseWidth w}
+              {n = phaseWidth w + (phaseWidth v + phaseWidth v)} (Fin.suc i))
+        | splitLeftExact {m = phaseWidth w}
+            {n = phaseWidth w + (phaseWidth v + phaseWidth v)} (Fin.suc i) = refl
+
+patchBackPredTransition : (p : SearchCode) (w v : Leaves.Word)
+  (i : Fin.Fin (L.length v)) (a : Fin.Fin (Code.symbolCount (program p))) →
+  TM.transition (machine (patchOne p w v)) (patchBackStateAt p w v (Fin.suc i)) a ≡
+    just (TM.standard-transition (patchBackStateAt p w v (weakenPhase i))
+      a Local.moveLeft)
+patchBackPredTransition p w v i a
+  rewrite patchOneTransitionExact p w v (patchBackStateAt p w v (Fin.suc i)) a
+        | splitRightExact {m = Code.stateCount (program p)} (backSlotAt w v (Fin.suc i))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth w}
+              {n = phaseWidth w + (phaseWidth v + phaseWidth v)}
+              (Mode.embedRight {m = phaseWidth w}
+                {n = phaseWidth v + phaseWidth v}
+                (Mode.embedRight {m = phaseWidth v} {n = phaseWidth v} (Fin.suc i))))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth w}
+              {n = phaseWidth v + phaseWidth v}
+              (Mode.embedRight {m = phaseWidth v} {n = phaseWidth v} (Fin.suc i)))
+        | splitRightExact {m = phaseWidth w}
+            (Mode.embedRight {m = phaseWidth v} {n = phaseWidth v} (Fin.suc i))
+        | splitRightExact {m = phaseWidth v} {n = phaseWidth v} (Fin.suc i) = refl
