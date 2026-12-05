@@ -1140,5 +1140,13 @@
     "scope": "Exact weighted divergence Gram for fixed-origin radial family; all-coordinate dimG/8 floor on paid growing original prefix; actual first-generated A1 joint second-shell Hessian/relative moments give dimG/8 floor and weighted mixed derivative with original conditional energy/metric marks, localized all-momentum inverse. Reuses existing adapted §7 orthogonal shell/source owner. Does not pay A2 generated marginal Hessian or full physical joint locality.",
     "verification": "2658 exact rational Gaussian, marginal score and sliding-box controls PASS; executed and committed blobs match; no actual continuous integration or Agda/CI.",
     "remaining": "Actual A_2 and later weighted generated Hessian/score, common running signed marginal, repeated regular/exceptional contraction and all-order physical marked norms; physical same-H B/phase selection, local normalization/AF/OPE/Ward and noncollapse; admitted native complex algebra if using native route."
+  },
+  "latestJointMarkedRestart": {
+    "proof": "0a78014ede6a450b0c622e16390684751d6070f9",
+    "script": "17115f33848097df81c8efc6aa981bde044424e0",
+    "receipt": "3ff615036b9051604dbbce4b68ea7f2afac4d6fe",
+    "scope": "Explicit A2 fixed-depth Hessian consequence of §36, third-shell radial Gram and all-momentum projection, fixed-order joint conditional marked derivatives and single radial insertion locality",
+    "remaining": "Uniform normalized repeated contraction and exceptional norms, signed generated marginal, all-order marked and physical slab/phase/source attachment; no Clay promotion",
+    "verification": "120 exact local rational comparators PASS, script blob matched; analytic fixed-depth halo inputs not independently replayed"
   }
 }
