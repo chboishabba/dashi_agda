@@ -2300,3 +2300,202 @@ patchPaidHit p w v f t key valid =
       (NP.≤-trans (NP.n≤1+n (patchHitSteps w v))
         (rightInSum t (patchEntryCharge w v)))))
     (OriginalVerifier.verifyCompactCookBitsComplete f v valid)
+
+
+------------------------------------------------------------------------
+-- §56: literal first-mismatch scan. Every preceding transition is a
+-- read-only right move; the mismatch is a stay-put into fail rewind.
+------------------------------------------------------------------------
+private
+  phaseRightRestate : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (c : TM.StandardConfiguration m) →
+    BlankTail.readOnlyRight m q (phaseConfig r c) ≡ BlankTail.readOnlyRight m q c
+  phaseRightRestate m q r (TM.standard-configuration ls s a []) = refl
+  phaseRightRestate m q r (TM.standard-configuration ls s a (b ∷ bs)) = refl
+
+  scanRightRestate : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    BlankTail.scanRight m q k (phaseConfig r c) ≡ BlankTail.scanRight m q k c
+  scanRightRestate m q r zero (TM.standard-configuration ls s a rs) = refl
+  scanRightRestate m q r (suc k) c
+    rewrite phaseRightRestate m q r c = refl
+
+  phaseRightTarget : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (c : TM.StandardConfiguration m) →
+    phaseConfig q (BlankTail.readOnlyRight m r c) ≡ BlankTail.readOnlyRight m q c
+  phaseRightTarget m q r (TM.standard-configuration ls s a []) = refl
+  phaseRightTarget m q r (TM.standard-configuration ls s a (b ∷ bs)) = refl
+
+  scanRightTarget : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q r : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    BlankTail.scanRight m q k (BlankTail.readOnlyRight m r c) ≡
+      BlankTail.scanRight m q k (BlankTail.readOnlyRight m q c)
+  scanRightTarget m q r k c =
+    trans (sym (scanRightRestate m q q k (BlankTail.readOnlyRight m r c)))
+      (cong (BlankTail.scanRight m q k) (phaseRightTarget m q r c))
+
+  scanRightState : ∀ {State Symbol : Set}
+    (m : TM.StandardSingleTapeMachine State Symbol) (q : State)
+    (k : Nat) (c : TM.StandardConfiguration m) →
+    TM.state (BlankTail.scanRight m q k c) ≡ q
+  scanRightState m q zero (TM.standard-configuration ls s a rs) = refl
+  scanRightState m q (suc k) c = scanRightState m q k (BlankTail.readOnlyRight m q c)
+
+  failScanConfig : (p : SearchCode) (w v : Leaves.Word) →
+    Fin.Fin (phaseWidth w) → Nat →
+    TM.StandardConfiguration (machine (patchOne p w v)) →
+    TM.StandardConfiguration (machine (patchOne p w v))
+  failScanConfig p w v i k c =
+    BlankTail.scanRight (machine (patchOne p w v)) (patchFailStateAt p w v i) k c
+
+  record FailScanReceipt (p : SearchCode) (w v : Leaves.Word)
+      (c : TM.StandardConfiguration (machine (patchOne p w v)))
+      (base max : Nat) : Set where
+    field
+      failChecked : Nat
+      failIndexWitness : Fin.Fin (phaseWidth w)
+      failIndexExact : Fin.toℕ failIndexWitness ≡ base + failChecked
+      failCheckedBound : failChecked ≤ max
+      failScanRun : Run.StandardExactRun (machine (patchOne p w v))
+        (suc failChecked) c (failScanConfig p w v failIndexWitness failChecked c)
+  open FailScanReceipt
+
+  failAtCurrent : (p : SearchCode) (w v : Leaves.Word)
+    (i : Fin.Fin (phaseWidth w)) (c : TM.StandardConfiguration (machine (patchOne p w v)))
+    (base max : Nat) →
+    Fin.toℕ i ≡ base + zero →
+    TM.state c ≡ patchCheckStateAt p w v i →
+    checkSlotSpec p w v i (TM.scanned c) ≡
+      just (TM.standard-transition (patchFailStateAt p w v i) (TM.scanned c) Local.stayPut) →
+    FailScanReceipt p w v c base max
+  failAtCurrent p w v i c base max index state bad = record
+    { failChecked = zero ; failIndexWitness = i ; failIndexExact = index
+    ; failCheckedBound = z≤n ; failScanRun = Run.standardRunStep edge Run.standardRunDone }
+    where
+      edge : TM.standardNext (machine (patchOne p w v)) c ≡
+        just (failScanConfig p w v i zero c)
+      edge rewrite state | patchCheckTransition p w v i (TM.scanned c)
+        | bad | phaseStayRead (machine (patchOne p w v)) (patchFailStateAt p w v i) c
+        = cong just (restateSame c)
+        where
+          restateSame : (d : TM.StandardConfiguration (machine (patchOne p w v))) →
+            phaseConfig (patchFailStateAt p w v i) d ≡
+              BlankTail.restate (patchFailStateAt p w v i) d
+          restateSame (TM.standard-configuration ls s a rs) = refl
+
+  prependFailScan : (p : SearchCode) (w v : Leaves.Word)
+    (c : TM.StandardConfiguration (machine (patchOne p w v)))
+    (r : Fin.Fin (Code.stateCount (program (patchOne p w v))))
+    (base max : Nat) →
+    TM.standardNext (machine (patchOne p w v)) c ≡
+      just (BlankTail.readOnlyRight (machine (patchOne p w v)) r c) →
+    FailScanReceipt p w v (BlankTail.readOnlyRight (machine (patchOne p w v)) r c)
+      (suc base) max →
+    FailScanReceipt p w v c base (suc max)
+  prependFailScan p w v c r base max edge receipt = record
+    { failChecked = suc k ; failIndexWitness = i
+    ; failIndexExact = trans (failIndexExact receipt) (sym (NP.+-suc base k))
+    ; failCheckedBound = s≤s (failCheckedBound receipt)
+    ; failScanRun = Run.standardRunStep edge
+        (subst (λ end → Run.StandardExactRun m (suc k)
+          (BlankTail.readOnlyRight m r c) end)
+          (scanRightTarget m (patchFailStateAt p w v i) r k c)
+          (failScanRun receipt)) }
+    where
+      m = machine (patchOne p w v)
+      k = failChecked receipt
+      i = failIndexWitness receipt
+
+  scheduledFail : (p : SearchCode) (w v s : Leaves.Word)
+    (e : Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth w))
+    (c : TM.StandardConfiguration (machine (patchOne p w v))) (base : Nat) →
+    WordSchedule w s e →
+    (∀ i → Fin.toℕ (e i) ≡ base + Fin.toℕ i) →
+    TM.state c ≡ patchCheckStateAt p w v (e Fin.zero) →
+    (CheckReads p w v s e c → ⊥) →
+    FailScanReceipt p w v c base (L.length s)
+  scheduledFail p w v [] e c base schedule offset state missing
+    with Code.finEqual (TM.scanned c) (Code.blank (program p)) in eq
+  ... | true = ⊥-elim (missing (Code.finEqualSound eq))
+  ... | false = failAtCurrent p w v (e Fin.zero) c base zero
+    (offset Fin.zero) state bad
+    where
+      bad : checkSlotSpec p w v (e Fin.zero) (TM.scanned c) ≡
+        just (TM.standard-transition (patchFailStateAt p w v (e Fin.zero))
+          (TM.scanned c) Local.stayPut)
+      bad rewrite schedule Fin.zero | eq = refl
+  scheduledFail p w v (b ∷ bs) e c base schedule offset state missing
+    with Code.finEqual (TM.scanned c) (patchSymbol p b) in eq
+  ... | false = failAtCurrent p w v (e Fin.zero) c base (suc (L.length bs))
+    (offset Fin.zero) state bad
+    where
+      bad : checkSlotSpec p w v (e Fin.zero) (TM.scanned c) ≡
+        just (TM.standard-transition (patchFailStateAt p w v (e Fin.zero))
+          (TM.scanned c) Local.stayPut)
+      bad rewrite schedule Fin.zero | eq = refl
+  ... | true = prependFailScan p w v c r base (L.length bs) edge
+    (scheduledFail p w v bs (λ i → e (Fin.suc i)) next (suc base)
+      (tailSchedule w bs b e schedule) nextOffset
+      (phaseRightState m r (TM.scanned c) c)
+      (λ rest → missing (Code.finEqualSound eq , rest)))
+    where
+      m = machine (patchOne p w v)
+      r = patchCheckStateAt p w v (e (Fin.suc Fin.zero))
+      next = BlankTail.readOnlyRight m r c
+      nextOffset : ∀ i → Fin.toℕ (e (Fin.suc i)) ≡ suc base + Fin.toℕ i
+      nextOffset i = trans (offset (Fin.suc i)) (NP.+-suc base (Fin.toℕ i))
+      edge : TM.standardNext m c ≡ just next
+      edge rewrite state | patchCheckTransition p w v (e Fin.zero) (TM.scanned c)
+        | schedule Fin.zero | eq = refl
+
+  patchSymbolInjective : (p : SearchCode) (b c : Bool) →
+    patchSymbol p b ≡ patchSymbol p c → b ≡ c
+  patchSymbolInjective p false false eq = refl
+  patchSymbolInjective p true true eq = refl
+  patchSymbolInjective p false true eq = ⊥-elim (distinctBits p eq)
+  patchSymbolInjective p true false eq = ⊥-elim (distinctBits p (sym eq))
+
+  patchSymbolNotBlank : (p : SearchCode) (b : Bool) →
+    patchSymbol p b ≡ Code.blank (program p) → ⊥
+  patchSymbolNotBlank p false = zeroNotBlank p
+  patchSymbolNotBlank p true = oneNotBlank p
+
+  wordTapeReadsExact : (p : SearchCode) (w v s t : Leaves.Word)
+    (e : Fin.Fin (phaseWidth s) → Fin.Fin (phaseWidth w))
+    (q : Fin.Fin (Code.stateCount (program (patchOne p w v))))
+    (ls : List (Fin.Fin (Code.symbolCount (program p)))) →
+    CheckReads p w v s e (patchWordTape p w v q ls t) → s ≡ t
+  wordTapeReadsExact p w v [] [] e q ls reads = refl
+  wordTapeReadsExact p w v [] (b ∷ bs) e q ls read =
+    ⊥-elim (patchSymbolNotBlank p b read)
+  wordTapeReadsExact p w v (b ∷ bs) [] e q ls (read , rest) =
+    ⊥-elim (patchSymbolNotBlank p b (sym read))
+  wordTapeReadsExact p w v (b ∷ bs) (c ∷ cs) e q ls (read , rest)
+    with patchSymbolInjective p c b read
+  ... | refl
+    rewrite wordTapeAdvance p w v q
+      (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) ls b cs
+    = cong (λ u → b ∷ u)
+        (wordTapeReadsExact p w v bs cs (λ i → e (Fin.suc i))
+          (patchCheckStateAt p w v (e (Fin.suc Fin.zero))) (patchSymbol p b ∷ ls) rest)
+
+patchCanonicalFailScan : (p : SearchCode) (w v : Leaves.Word) (f : Leaves.Source) →
+  (Binary.encodeFormulaBits f ≡ w → ⊥) →
+  FailScanReceipt p w v (initial (patchOne p w v) f) zero (L.length w)
+patchCanonicalFailScan p w v f different =
+  scheduledFail p w v w (λ i → i) c zero (identitySchedule w)
+    (λ i → refl) state missing
+  where
+    c = initial (patchOne p w v) f
+    eq = patchInitialTape p w v f
+    state : TM.state c ≡ patchCheckStateAt p w v Fin.zero
+    state = trans (cong TM.state eq)
+      (wordTapeState p w v (Binary.encodeFormulaBits f) (patchCheckStateAt p w v Fin.zero) [])
+    missing : CheckReads p w v w (λ i → i) c → ⊥
+    missing reads = different (sym (wordTapeReadsExact p w v w
+      (Binary.encodeFormulaBits f) (λ i → i) (patchCheckStateAt p w v Fin.zero) []
+      (subst (CheckReads p w v w (λ i → i)) eq reads)))
