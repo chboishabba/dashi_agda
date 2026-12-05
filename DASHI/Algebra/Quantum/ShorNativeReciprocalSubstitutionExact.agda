@@ -1759,6 +1759,173 @@ module AtDimension (n : Nat) where
     crtSplitUniform u t order cp =
       crtPermutationSplit u t order (crtPermutationUniform u t order cp)
 
+    -- Generalize the existing outer CRT reindexing to ANY positive
+    -- coprime local factors. The residue permutation is on the local
+    -- conductor a*b; its coefficient interpretation still uses the
+    -- original parent root with stride h. This is needed recursively
+    -- in the odd conductor, not another cyclotomic carrier.
+    module LocalCRT (u v : Nat) (cp : Cp.Coprime (suc u) (suc v)) where
+      a = suc u
+      b = suc v
+      m = a * b
+
+      localResidue : Nat → Nat
+      localResidue x = DM._%_ x m {{nonZero}}
+
+      addr : Fin.Fin a × Fin.Fin b → Nat
+      addr (x , y) = localResidue (b * Fin.toℕ x + a * Fin.toℕ y)
+
+      leftProjection : ∀ x y → modAt u (localResidue (b * x + a * y)) ≡
+        modAt u (b * x)
+      leftProjection x y = trans
+        (DM.m∣n⇒o%n%m≡o%m a m (b * x + a * y)
+          (Div.divides b (*-comm a b)))
+        (trans (cong (modAt u) (cong (b * x +_) (*-comm a y)))
+          (DM.[m+kn]%n≡m%n (b * x) y a))
+
+      rightProjection : ∀ x y → modAt v (localResidue (b * x + a * y)) ≡
+        modAt v (a * y)
+      rightProjection x y = trans
+        (DM.m∣n⇒o%n%m≡o%m b m (b * x + a * y)
+          (Div.divides a refl))
+        (trans (cong (modAt v) (+-comm (b * x) (a * y)))
+          (trans (cong (modAt v) (cong (a * y +_) (*-comm b x)))
+            (DM.[m+kn]%n≡m%n (a * y) x b)))
+
+      injective : ∀ {x y} → addr x ≡ addr y → x ≡ y
+      injective {(x , y)} {(x′ , y′)} eq =
+        cong₂ _,_
+          (FinP.toℕ-injective (coprimeScaledInjective u b
+            (Fin.toℕ x) (Fin.toℕ x′) cp
+            (FinP.toℕ<n x) (FinP.toℕ<n x′)
+            (trans (sym (leftProjection _ _))
+              (trans (cong (modAt u) eq) (leftProjection _ _)))))
+          (FinP.toℕ-injective (coprimeScaledInjective v a
+            (Fin.toℕ y) (Fin.toℕ y′) (Cp.sym cp)
+            (FinP.toℕ<n y) (FinP.toℕ<n y′)
+            (trans (sym (rightProjection _ _))
+              (trans (cong (modAt v) eq) (rightProjection _ _)))))
+
+      pairs : List (Fin.Fin a × Fin.Fin b)
+      pairs = cartesianProductWith _,_ (allFin a) (allFin b)
+
+      pairsUnique : Unique.Unique pairs
+      pairsUnique = UniqueP.cartesianProductWith⁺ _,_
+        (λ { refl → refl , refl }) (UniqueP.allFin⁺ a) (UniqueP.allFin⁺ b)
+
+      target : List Nat
+      target = map Fin.toℕ (allFin m)
+
+      bound : ∀ {z} (ps : List (Fin.Fin a × Fin.Fin b)) →
+        z ∈ map addr ps → z < m
+      bound [] ()
+      bound ((x , y) ∷ ps) (Any.here eq) =
+        subst (λ k → k < m) (sym eq)
+          (DM.m%n<n (b * Fin.toℕ x + a * Fin.toℕ y) m)
+      bound (p ∷ ps) (Any.there member) = bound ps member
+
+      count : length (map addr pairs) ≡ length target
+      count = trans (LP.length-map addr pairs)
+        (trans (lengthPairs (allFin a) (allFin b))
+          (trans (cong₂ _*_ (lengthAllFin a) (lengthAllFin b))
+            (sym (trans (LP.length-map Fin.toℕ (allFin m)) (lengthAllFin m)))))
+
+      permutation : map addr pairs Perm.↭ target
+      permutation = Reindex.subsetSameLengthToPermutation
+        (UniqueP.map⁺ injective pairsUnique) count
+        (λ member → subst (λ k → k ∈ target) (FinP.toℕ-fromℕ< (bound pairs member))
+          (MemP.∈-map⁺ Fin.toℕ (MemP.∈-allFin (Fin.fromℕ< (bound pairs member)))))
+
+      -- The proof view of the Cartesian enumeration has exactly
+      -- the original nested row order, so sum transport is literal.
+      row : Fin.Fin a → List Nat
+      row x = map (λ y → addr (x , y)) (allFin b)
+
+      rowsExact : ∀ (xs : List (Fin.Fin a)) →
+        Pairs.concatMapL row xs ≡
+          map addr (cartesianProductWith _,_ xs (allFin b))
+      rowsExact [] = refl
+      rowsExact (x ∷ xs) = trans (appendExact _ _)
+        (trans (cong₂ _++_ (rowExact x (allFin b)) (rowsExact xs))
+          (sym (LP.map-++ addr (map (λ y → x , y) (allFin b))
+            (cartesianProductWith _,_ xs (allFin b)))))
+        where
+          appendExact : ∀ (ls rs : List Nat) → Pairs._++L_ ls rs ≡ ls ++ rs
+          appendExact [] rs = refl
+          appendExact (j ∷ js) rs = cong (j ∷_) (appendExact js rs)
+          rowExact : ∀ i (ys : List (Fin.Fin b)) →
+            map (λ y → addr (i , y)) ys ≡ map addr (map (λ y → i , y) ys)
+          rowExact i [] = refl
+          rowExact i (j ∷ js) = cong (addr (i , j) ∷_) (rowExact i js)
+
+      term : Nat → Nat → Nat → C.Reduced
+      term h c x = P.rootPowerR (h * c * (x * x))
+
+      moduloTerm : ∀ h c x → M₀ ≡ m * h →
+        term h c x ≡ term h c (localResidue x)
+      moduloTerm h c x order =
+        trans (cong (term h c) (DM.m≡m%n+[m/n]*n x m))
+          (trans (cong P.rootPowerR exponent)
+            (rootPeriod (h * c * (r * r)) (c * (2 * r * k + k * k * m))))
+        where
+          r = localResidue x
+          k = DM._/_ x m {{nonZero}}
+          exponent : h * c * ((r + k * m) * (r + k * m)) ≡
+            h * c * (r * r) + (c * (2 * r * k + k * k * m)) * M₀
+          exponent = trans
+            (natSolve 5 (λ h c r k m →
+              h :*N c :*N ((r :+N k :*N m) :*N (r :+N k :*N m)) :=N
+              h :*N c :*N (r :*N r) :+N
+                (c :*N (conN 2 :*N r :*N k :+N k :*N k :*N m)) :*N (m :*N h))
+              refl h c r k m)
+            (cong (λ z′ → h * c * (r * r) +
+              (c * (2 * r * k + k * k * m)) * z′) (sym order))
+
+      splitTerm : ∀ h c x y → M₀ ≡ m * h →
+        term h c (localResidue (b * x + a * y)) ≡
+          term (b * h) (b * c) x *R term (a * h) (a * c) y
+      splitTerm h c x y order =
+        trans (sym (moduloTerm h c (b * x + a * y) order))
+          (trans (cong P.rootPowerR exponent)
+            (trans (rootPeriod
+              ((b * h) * (b * c) * (x * x) + (a * h) * (a * c) * (y * y))
+              (2 * c * x * y))
+              (rootProduct ((b * h) * (b * c) * (x * x))
+                ((a * h) * (a * c) * (y * y)))))
+        where
+          exponent : h * c * ((b * x + a * y) * (b * x + a * y)) ≡
+            (b * h) * (b * c) * (x * x) + (a * h) * (a * c) * (y * y) +
+              (2 * c * x * y) * M₀
+          exponent = trans
+            (natSolve 6 (λ a b h c x y →
+              h :*N c :*N ((b :*N x :+N a :*N y) :*N (b :*N x :+N a :*N y)) :=N
+              (b :*N h) :*N (b :*N c) :*N (x :*N x) :+N
+              (a :*N h) :*N (a :*N c) :*N (y :*N y) :+N
+              (conN 2 :*N c :*N x :*N y) :*N ((a :*N b) :*N h))
+              refl a b h c x y)
+            (cong (λ z′ → (b * h) * (b * c) * (x * x) +
+              (a * h) * (a * c) * (y * y) + (2 * c * x * y) * z′) (sym order))
+
+      -- Uniform local coprime Gauss product. The stride and the
+      -- coefficient are both transported, including cross-term period.
+      split : ∀ h c → M₀ ≡ m * h →
+        localGauss m h c ≡
+          localGauss a (b * h) (b * c) *R localGauss b (a * h) (a * c)
+      split h c order =
+        trans (sym (K.sumMap Fin.toℕ (allFin m) (term h c)))
+          (trans (sumPerm (Perm.↭-sym permutation) (term h c))
+            (trans (cong (λ xs → K.sum xs (term h c)) (sym (rowsExact (allFin a))))
+              (trans (B.sumAllConcatMap (M.ops D.authority) D.laws
+                row (allFin a) (term h c))
+                (trans (K.sumCong (allFin a) _ _ (λ x →
+                  trans (K.sumMap (λ y → addr (x , y)) (allFin b) (term h c))
+                    (K.sumCong (allFin b) _ _ (λ y →
+                      splitTerm h c (Fin.toℕ x) (Fin.toℕ y) order))))
+                  (sym (B.sumAllDoubleProduct (M.ops D.authority) D.laws
+                    (allFin a) (allFin b)
+                    (λ x → term (b * h) (b * c) (Fin.toℕ x))
+                    (λ y → term (a * h) (a * c) (Fin.toℕ y))))))))
+
     -- Exact finite proof producer for the literal CRT address map.
     -- Independent finite decision; the uniform coprime path above
     -- does not rely on this search.
