@@ -616,6 +616,60 @@ private
   weakenPhase {suc n} Fin.zero = Fin.zero
   weakenPhase {suc n} (Fin.suc i) = Fin.suc (weakenPhase i)
 
+
+-- The finite word cursor exposes either a delimiter or a bit together
+-- with its *already bounded* successor. No dynamic cast/jump remains.
+private
+  data WordPhase (n : Nat) : Set where
+    wordEnd : WordPhase n
+    wordBit : Bool → Fin.Fin (suc n) → WordPhase n
+
+  readWordPhase : (w : List Bool) → Fin.Fin (suc (L.length w)) →
+    WordPhase (L.length w)
+  readWordPhase [] Fin.zero = wordEnd
+  readWordPhase [] (Fin.suc ())
+  readWordPhase (b ∷ bs) Fin.zero = wordBit b (Fin.suc Fin.zero)
+  readWordPhase (b ∷ bs) (Fin.suc i) with readWordPhase bs i
+  ... | wordEnd = wordEnd
+  ... | wordBit c j = wordBit c (Fin.suc j)
+
+  lastWordPhase : (w : List Bool) → Fin.Fin (suc (L.length w))
+  lastWordPhase [] = Fin.zero
+  lastWordPhase (b ∷ bs) = Fin.suc (lastWordPhase bs)
+
+  typedExtra : Nat → Nat → Nat
+  typedExtra n m = suc (suc n + (suc n + (suc n + (suc m + suc m))))
+
+  checkIndex : ∀ {n m} → Fin.Fin (suc n) → Fin.Fin (typedExtra n m)
+  checkIndex {n} {m} i = Fin.suc
+    (Mode.embedLeft {m = suc n} {n = suc n + (suc n + (suc m + suc m))} i)
+
+  failIndex : ∀ {n m} → Fin.Fin (suc n) → Fin.Fin (typedExtra n m)
+  failIndex {n} {m} i = Fin.suc
+    (Mode.embedRight {m = suc n} {n = suc n + (suc n + (suc m + suc m))}
+      (Mode.embedLeft {m = suc n} {n = suc n + (suc m + suc m)} i))
+
+  hitIndex : ∀ {n m} → Fin.Fin (suc n) → Fin.Fin (typedExtra n m)
+  hitIndex {n} {m} i = Fin.suc
+    (Mode.embedRight {m = suc n} {n = suc n + (suc n + (suc m + suc m))}
+      (Mode.embedRight {m = suc n} {n = suc n + (suc m + suc m)}
+        (Mode.embedLeft {m = suc n} {n = suc m + suc m} i)))
+
+  writeIndex : ∀ {n m} → Fin.Fin (suc m) → Fin.Fin (typedExtra n m)
+  writeIndex {n} {m} i = Fin.suc
+    (Mode.embedRight {m = suc n} {n = suc n + (suc n + (suc m + suc m))}
+      (Mode.embedRight {m = suc n} {n = suc n + (suc m + suc m)}
+        (Mode.embedRight {m = suc n} {n = suc m + suc m}
+          (Mode.embedLeft {m = suc m} {n = suc m} i))))
+
+  backIndex : ∀ {n m} → Fin.Fin (suc m) → Fin.Fin (typedExtra n m)
+  backIndex {n} {m} i = Fin.suc
+    (Mode.embedRight {m = suc n} {n = suc n + (suc n + (suc m + suc m))}
+      (Mode.embedRight {m = suc n} {n = suc n + (suc m + suc m)}
+        (Mode.embedRight {m = suc n} {n = suc m + suc m}
+          (Mode.embedRight {m = suc m} {n = suc m} i))))
+
+
 -- Literal finite state layout:
 -- resident | accept | check[0..L] | fail rewind[0..L] |
 -- hit rewind[0..L] | writer[0..W] | output rewind[0..W].
@@ -641,43 +695,36 @@ patchOneMachine p word output = record
     A = Fin.Fin (Code.symbolCount (program p))
     T = TM.StandardTransition Q A
 
-    checkBase = 1
-    failBase = checkBase + suc len
-    hitBase = failBase + suc len
-    writeBase = hitBase + suc len
-    backBase = writeBase + suc outLen
-
     accept : Q
     accept = Mode.embedRight {m = oldCount} {n = extra} Fin.zero
 
     resident : Fin.Fin oldCount → Q
     resident = Mode.embedLeft {m = oldCount} {n = extra}
 
-    jump : Nat → A → Local.Direction → Maybe T
-    jump j a d with NP._≤?_ (suc j) extra
-    ... | no _ = nothing
-    ... | yes h = just (TM.standard-transition
-      (Mode.embedRight {m = oldCount} {n = extra} (Fin.fromℕ< h)) a d)
+    freshState : Fin.Fin extra → Q
+    freshState = Mode.embedRight {m = oldCount} {n = extra}
+
+    checkState failState hitState : Fin.Fin (suc len) → Q
+    checkState i = freshState (checkIndex {len} {outLen} i)
+    failState i = freshState (failIndex {len} {outLen} i)
+    hitState i = freshState (hitIndex {len} {outLen} i)
+
+    writeState backState : Fin.Fin (suc outLen) → Q
+    writeState i = freshState (writeIndex {len} {outLen} i)
+    backState i = freshState (backIndex {len} {outLen} i)
 
     encodeBit : Bool → A
     encodeBit false = zeroBit p
     encodeBit true = oneBit p
 
-    checkPhase : Nat → A → Maybe T
-    checkPhase i a with bitAt word i
-    ... | nothing with Code.finEqual a (Code.blank (program p))
-    ...   | true = jump (hitBase + i) a Local.stayPut
-    ...   | false = jump (failBase + i) a Local.stayPut
-    checkPhase i a | just b with Code.finEqual a (encodeBit b)
-    ... | true = jump (checkBase + suc i) a Local.moveRight
-    ... | false = jump (failBase + i) a Local.stayPut
-
-    failState : Fin.Fin (suc len) → Q
-    failState i = Mode.embedRight {m = oldCount} {n = extra}
-      (Fin.suc (Mode.embedRight {m = suc len}
-        {n = suc len + (suc len + (suc outLen + suc outLen))}
-        (Mode.embedLeft {m = suc len}
-          {n = suc len + (suc outLen + suc outLen)} i)))
+    checkPhase : Fin.Fin (suc len) → A → Maybe T
+    checkPhase i a with readWordPhase word i
+    ... | wordEnd with Code.finEqual a (Code.blank (program p))
+    ...   | true = just (TM.standard-transition (hitState i) a Local.stayPut)
+    ...   | false = just (TM.standard-transition (failState i) a Local.stayPut)
+    checkPhase i a | wordBit b next with Code.finEqual a (encodeBit b)
+    ... | true = just (TM.standard-transition (checkState next) a Local.moveRight)
+    ... | false = just (TM.standard-transition (failState i) a Local.stayPut)
 
     failPhase : Fin.Fin (suc len) → A → Maybe T
     failPhase Fin.zero a = just (TM.standard-transition
@@ -685,43 +732,33 @@ patchOneMachine p word output = record
     failPhase (Fin.suc i) a = just (TM.standard-transition
       (failState (weakenPhase i)) a Local.moveLeft)
 
-    hitPhase : Nat → A → Maybe T
-    hitPhase zero a = jump writeBase a Local.stayPut
-    hitPhase (suc i) a = jump (hitBase + i) a Local.moveLeft
+    hitPhase : Fin.Fin (suc len) → A → Maybe T
+    hitPhase Fin.zero a = just (TM.standard-transition (writeState Fin.zero) a Local.stayPut)
+    hitPhase (Fin.suc i) a = just (TM.standard-transition
+      (hitState (weakenPhase i)) a Local.moveLeft)
 
-    writePhase : Nat → A → Maybe T
-    writePhase i a with bitAt output i
-    ... | nothing = jump (backBase + outLen) (Code.blank (program p)) Local.stayPut
-    ... | just b = jump (writeBase + suc i) (encodeBit b) Local.moveRight
-
-    backState : Fin.Fin (suc outLen) → Q
-    backState i = Mode.embedRight {m = oldCount} {n = extra}
-      (Fin.suc (Mode.embedRight {m = suc len}
-        {n = suc len + (suc len + (suc outLen + suc outLen))}
-        (Mode.embedRight {m = suc len}
-          {n = suc len + (suc outLen + suc outLen)}
-          (Mode.embedRight {m = suc len}
-            {n = suc outLen + suc outLen}
-            (Mode.embedRight {m = suc outLen} {n = suc outLen} i)))))
+    writePhase : Fin.Fin (suc outLen) → A → Maybe T
+    writePhase i a with readWordPhase output i
+    ... | wordEnd = just (TM.standard-transition (backState (lastWordPhase output))
+      (Code.blank (program p)) Local.stayPut)
+    ... | wordBit b next = just (TM.standard-transition (writeState next)
+      (encodeBit b) Local.moveRight)
 
     backPhase : Fin.Fin (suc outLen) → A → Maybe T
     backPhase Fin.zero a = just (TM.standard-transition accept a Local.stayPut)
     backPhase (Fin.suc i) a = just (TM.standard-transition
       (backState (weakenPhase i)) a Local.moveLeft)
 
-    -- All phase indices below come from a literal finite block. The
-    -- checked jump rejects any out-of-range static target rather than
-    -- trusting a host integer or partial cast.
     fresh : Fin.Fin extra → A → Maybe T
     fresh Fin.zero a = nothing
     fresh (Fin.suc j) a with splitMode {m = suc len} j
-    ... | inj₁ i = checkPhase (Fin.toℕ i) a
+    ... | inj₁ i = checkPhase i a
     ... | inj₂ j₁ with splitMode {m = suc len} j₁
     ...   | inj₁ i = failPhase i a
     ...   | inj₂ j₂ with splitMode {m = suc len} j₂
-    ...     | inj₁ i = hitPhase (Fin.toℕ i) a
+    ...     | inj₁ i = hitPhase i a
     ...     | inj₂ j₃ with splitMode {m = suc outLen} j₃
-    ...       | inj₁ i = writePhase (Fin.toℕ i) a
+    ...       | inj₁ i = writePhase i a
     ...       | inj₂ i = backPhase i a
 
     old : Fin.Fin oldCount → A → Maybe T
