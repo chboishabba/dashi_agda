@@ -98,3 +98,10 @@ module Lane (pPred ni k : Nat)
 module Lane0 = Lane 998244352 998244351 232013824 refl (from-yes (2 * 998244353 ≤? R))
 
 module Lane1 = Lane 1004535808 1004535807 234947584 refl (from-yes (2 * 1004535809 ≤? R))
+
+-- General DASHI Fourier lanes: same literal Montgomery word theorem.
+-- No additional primality premise is needed for canonical word reduction.
+module Lane1811939329 = Lane 1811939328 1811939327 764411904 refl (from-yes (2 * 1811939329 ≤? R))
+module Lane2013265921 = Lane 2013265920 2013265919 943718400 refl (from-yes (2 * 2013265921 ≤? R))
+module Lane483729409 = Lane 483729408 3637846015 409719791 refl (from-yes (2 * 483729409 ≤? R))
+module Lane1088391169 = Lane 1088391168 144672767 36661644 refl (from-yes (2 * 1088391169 ≤? R))
