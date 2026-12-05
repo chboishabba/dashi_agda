@@ -116,9 +116,7 @@ shaderDigits (suc n) p =
 
 digitCons : ∀ n p → D.digits (suc n) p ≡
   proj₁ (D.split p) ∷ D.digits n (proj₂ (D.split p))
-digitCons n p with D.split p
-... | t , tail with D.decode n tail
-... | ds , rest = refl
+digitCons n p = refl
 
 sucInjective : ∀ {n m : Nat} → suc n ≡ suc m → n ≡ m
 sucInjective refl = refl

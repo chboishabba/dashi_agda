@@ -91,9 +91,9 @@ splitReopen t (x , y) = cong₂ _,_ te (cong₂ _,_ xe ye)
 -- bidirectional chart at every depth. No loss of the relative fine tail.
 decode : (n : Nat) → Pair → Vec Digit n × Pair
 decode zero p = [] , p
-decode (suc n) p with split p
-... | t , q with decode n q
-... | ds , tail = (t ∷ ds) , tail
+decode (suc n) p =
+  (proj₁ (split p) ∷ proj₁ (decode n (proj₂ (split p)))) ,
+  proj₂ (decode n (proj₂ (split p)))
 
 encode : ∀ {n} → Vec Digit n → Pair → Pair
 encode [] tail = tail
@@ -107,15 +107,9 @@ decodeEncode (t ∷ ds) tail rewrite splitReopen t (encode ds tail)
 
 encodeDecode : ∀ n p → encode (proj₁ (decode n p)) (proj₂ (decode n p)) ≡ p
 encodeDecode zero p = refl
-encodeDecode (suc n) p with split p in eq
-... | t , q with decode n q in eq′
-... | ds , tail =
-  trans (cong (reopen t) recursive)
-    (trans (cong (λ v → reopen (proj₁ v) (proj₂ v)) (sym eq)) (reopenSplit p))
-  where
-  recursive : encode ds tail ≡ q
-  recursive = trans (cong (λ v → encode (proj₁ v) (proj₂ v)) (sym eq′))
-                    (encodeDecode n q)
+encodeDecode (suc n) p =
+  trans (cong (reopen (proj₁ (split p))) (encodeDecode n (proj₂ (split p))))
+    (reopenSplit p)
 
 power : Nat → Pair → Pair
 power zero p = p
@@ -135,9 +129,9 @@ stepAdd t (x , y) (u , v) = cong₂ _,_
 tailShift : ∀ {n} (ds : Vec Digit n) tail q →
   encode ds (add tail q) ≡ add (encode ds tail) (power n q)
 tailShift [] tail q = refl
-tailShift (t ∷ ds) tail q =
+tailShift {suc n} (t ∷ ds) tail q =
   trans (cong (reopen t) (tailShift ds tail q))
-    (stepAdd t (encode ds tail) (power _ q))
+    (stepAdd t (encode ds tail) (power n q))
 
 digits : (n : Nat) → Pair → Vec Digit n
 digits n p = proj₁ (decode n p)

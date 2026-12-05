@@ -3,11 +3,10 @@ module DASHI.Analysis.GeometricFourierSmithKernelStepExact where
 -- A checked local kernel receipt transported through the original triangular
 -- basis. Each accepted character intersects, rather than replaces, the
 -- previous kernel. The normalized shear carry is retained explicitly.
-open import Agda.Builtin.Equality using (_≡_)
+open import Agda.Builtin.Equality using (_≡_; refl)
 open import Data.Integer using (ℤ; _+_; _*_)
 open import Data.Product using (_×_; _,_; Σ)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
-open import Agda.Builtin.Equality using (refl)
 open import Data.Integer.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; con; _:+_; _:*_; _:=_)
 import DASHI.Analysis.GeometricFourierPackedAlgebraExact as A
