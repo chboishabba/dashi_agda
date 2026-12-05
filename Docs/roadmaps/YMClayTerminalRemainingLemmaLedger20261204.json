@@ -94,7 +94,8 @@
       "fourierPhysicalOrientationAdvance20261205": "Concurrent WholeCut §36 actual fixed-order local generated Hessian/jet comparison through J<=eta log beta; no physical all-depth coercivity.",
       "compactConditionalRadialAdvance20261205": "Actual full compact conditional Haar score identity gives localized finite-dimensional Wasserstein law comparison (40.3–40.4) and fixed-J near-flat local minimum/positive Hessian on actual chart (41.2), not uniform physical-depth generated inverse.",
       "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid.",
-      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant."
+      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant.",
+      "horizontalMarkedJets20261205": "WholeCut §56 exact full-chart horizontal source translation gives sharper fixed-depth higher jets and high-derivative joint marked gains, plus actual multi-root score upper tails; radial §9 already paid the explicit A2 and third-shell/joint locality consequences. Uniform running invariant and physical marked activity norms remain open."
     },
     {
       "id": "R03",
@@ -124,7 +125,8 @@
       "generatedHistory20261204": "Exact nested regular stationary classical cubic/quartic and one-loop Schur/Haar transport; implement actual repeated generated kernels, prove uniform nonlinear and outer estimates.",
       "fourierPhysicalOrientationAdvance20261205": "Concurrent fixed-order partial unweighted local row smallness through growing UV prefix, full weighted distant row fixed-J only.",
       "compactConditionalRadialAdvance20261205": "Full compact localized packet law O(beta^-1/4) on controlled growing UV prefix; regular whitened all-pair Walsh rows in concurrent §39; common all-scale generated nonlinear contraction still open.",
-      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant."
+      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant.",
+      "horizontalMarkedJets20261205": "WholeCut §56 exact full-chart horizontal source translation gives sharper fixed-depth higher jets and high-derivative joint marked gains, plus actual multi-root score upper tails; radial §9 already paid the explicit A2 and third-shell/joint locality consequences. Uniform running invariant and physical marked activity norms remain open."
     },
     {
       "id": "R06",
@@ -136,7 +138,8 @@
       "inheritedExceptionalHistoryAdvance20261204": "Original sparse long-event comparison controls complete signed shell covariance budget uniformly in depth, including normalized marked moment errors. Preserve all short/mixed components; new coarse rough activity and physical norms open.",
       "compactConditionalRadialAdvance20261205": "Actual all-group conditional radial law weighted TV O_J(beta^-1), exceptional witnesses and joint defect product <=(C_J/beta)^|S| on one actual color (41.1–41.3); concurrent §42 outer mask release fixed-order on smooth Q. Intermediate white/log, rough Q, and full cross-color generated activities open.",
       "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid.",
-      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant."
+      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant.",
+      "horizontalMarkedJets20261205": "WholeCut §56 exact full-chart horizontal source translation gives sharper fixed-depth higher jets and high-derivative joint marked gains, plus actual multi-root score upper tails; radial §9 already paid the explicit A2 and third-shell/joint locality consequences. Uniform running invariant and physical marked activity norms remain open."
     },
     {
       "id": "R07",
@@ -154,7 +157,8 @@
       "fourierPhysicalOrientationAdvance20261205": "Exact twirled retained joint test functional and nested spatial Fourier covariance budget; no common all-order renormalized physical activity norm.",
       "compactConditionalRadialAdvance20261205": "All Lipschitz and normalized finite threshold probes in full compact relative law; localized inverse covariance and retained-weight comparison; radial energy conditional moment errors O_J(beta^-1 n! theta^-n). Not a common physical renormalized joint/contact norm.",
       "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid.",
-      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant."
+      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant.",
+      "horizontalMarkedJets20261205": "WholeCut §56 exact full-chart horizontal source translation gives sharper fixed-depth higher jets and high-derivative joint marked gains, plus actual multi-root score upper tails; radial §9 already paid the explicit A2 and third-shell/joint locality consequences. Uniform running invariant and physical marked activity norms remain open."
     },
     {
       "id": "R08",
@@ -1148,5 +1152,17 @@
     "scope": "Explicit A2 fixed-depth Hessian consequence of §36, third-shell radial Gram and all-momentum projection, fixed-order joint conditional marked derivatives and single radial insertion locality",
     "remaining": "Uniform normalized repeated contraction and exceptional norms, signed generated marginal, all-order marked and physical slab/phase/source attachment; no Clay promotion",
     "verification": "120 exact local rational comparators PASS, script blob matched; analytic fixed-depth halo inputs not independently replayed"
+  },
+  "latestSchurHorizontalMarkedJets": {
+    "entry": "99bca49ccb15b004068620c6ec66622069a74fef",
+    "proof": "494cbe2834c1927945badc9cfa4c1640972bce62",
+    "paper": "d17203971578a651b2991a9321ef35a1b56628f6",
+    "script": "0c2bdb3ca776a517677d5123be3a45f08925f708",
+    "scriptBlob": "24dad7b740c19c1a5f809c25ddd485ceca29b1c5",
+    "receipt": "e162839ca37639e2760428cf6da4a3bbc3e0d658",
+    "receiptBlob": "be302a317a2fab014d6f41aff14f70efd206f159",
+    "scope": "Actual fixed-J original complete-fibre Schur-horizontal Haar translation: centered direct action blocks gain g^max(1,l-1), weighted action jet error O(g^(min(n-1,ceil(n/2))-1/2)), high-retained-derivative joint quadratic-leading marked rows O(g^(ceil((n-2m)/2)-1/2)) for n>2m, actual jointly sparse generated squared-score/local Hessian upper tails. Reuses concurrent radial §9 actual A2 weighted Hessian, third-shell contact Gram, fixed-order joint marked rows and single contact insertion. No new claim on their independent closure.",
+    "verification": "502477 exact local rational/formal-jet and combinatorial power-count assertions PASS; four rational Gaussian comparators; script and receipt hashes match readback. First zero-score missing coefficient control corrected and rerun. No continuous Wilson integration, verification of analytic halo donors, kernel or CI.",
+    "remaining": "Common scale-normalized rather than fixed-J regular/exceptional bounds, actual signed adjacent marginal and uniform remainder, common all-order renormalized marked norms and short/mixed generated activities, surviving physical A/B/C and reviewed same-system donor attachment."
   }
 }
