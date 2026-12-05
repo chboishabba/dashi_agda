@@ -23,6 +23,10 @@ open import Data.Nat.Base using (nonZero)
 import Data.Nat.DivMod as DM
 import Data.Nat.Divisibility as Div
 import Data.Nat.Coprimality as Cp
+import Data.Nat.Primality as Prime
+import Data.Nat.Primality.Factorisation as Fact
+import Data.Nat.ListAction as Prod
+import Data.List.Relation.Unary.All as All
 import Data.Nat.Induction as NI
 open import Induction.WellFounded using (Acc; acc)
 import Data.Nat.Solver as NatSolver
@@ -2045,6 +2049,215 @@ module AtDimension (n : Nat) where
         phaseZero : oddPhaseRoot zero ≡ one
         phaseZero = cong P.rootPowerR (*-zeroʳ L)
 
+    -- Small prime-divisor selector extracted from the existing
+    -- master-side HyperfabricFreshPrimeAtlasExact.primeFactor
+    -- (blob 689993b2fbf4a761e1ad0fc4d8aedf16825b7b57).
+    -- The original stdlib factorisation is the producer. We avoid
+    -- importing the unrelated compiler/atlas dependency chain.
+    primeDivisor : (m : Nat) → 1 < m →
+      Σ Nat (λ p → Prime.Prime p × Div._∣_ p m)
+    primeDivisor zero ()
+    primeDivisor (suc zero) ()
+    primeDivisor m@(suc (suc k)) large =
+      choose (Fact.PrimeFactorisation.factors fac)
+        (Fact.PrimeFactorisation.isFactorisation fac)
+        (Fact.PrimeFactorisation.factorsPrime fac)
+      where
+        fac : Fact.PrimeFactorisation m
+        fac = Fact.factorise m
+
+        choose : (xs : List Nat) → m ≡ Prod.product xs →
+          All.All Prime.Prime xs → Σ Nat (λ p → Prime.Prime p × Div._∣_ p m)
+        choose [] () All.[]
+        choose (p ∷ ps) eq (All._∷_ pr prs) =
+          p , pr , subst (Div._∣_ p) (sym eq) (Div.m∣m*n (Prod.product ps))
+
+    oddLarge : ∀ t → 1 < oddOrder (suc t)
+    oddLarge t = s≤s (s≤s z≤n)
+
+    primeOddLarge : ∀ t → Prime.Prime (oddOrder t) → 1 < oddOrder t
+    primeOddLarge zero pr = ⊥-elim (Prime.¬prime[1] pr)
+    primeOddLarge (suc t) pr = oddLarge t
+
+    oddOrderInjective : ∀ u v → oddOrder u ≡ oddOrder v → u ≡ v
+    oddOrderInjective u v eq = *-cancelˡ-≡ u v 2 (suc-injective eq)
+
+    oddIndexStrict : ∀ u v → oddOrder u < oddOrder v → u < v
+    oddIndexStrict u v (s≤s lt) = *-cancelˡ-< 2 u v lt
+
+    -- A factor of an odd positive number cannot have an even
+    -- parity witness. This pays both nonzero factors, including
+    -- the unit case, without a primality or factoring oracle.
+    oddFactorIndex : ∀ t a b → oddOrder t ≡ a * b →
+      Σ Nat (λ u → a ≡ oddOrder u)
+    oddFactorIndex t a b eq with parityWitness a
+    ... | inj₂ odd = odd
+    ... | inj₁ (k , even) = ⊥-elim (twoNotOne (oddCoprimeTwo t
+        (Div.divides (k * b) evenProduct , Div.∣-refl)))
+      where
+        twoNotOne : 2 ≡ 1 → ⊥
+        twoNotOne ()
+        evenProduct : oddOrder t ≡ (k * b) * 2
+        evenProduct = trans eq (trans (cong (_* b) even)
+          (trans (*-assoc 2 k b) (*-comm 2 (k * b))))
+
+    leftSmaller : ∀ t u v → oddOrder t ≡ oddOrder u * oddOrder v →
+      1 < oddOrder v → u < t
+    leftSmaller t u v eq hv =
+      oddIndexStrict u t (subst (oddOrder u <_) (sym eq)
+        (m<m*n (oddOrder u) (oddOrder v) hv))
+
+    rightSmaller : ∀ t u v → oddOrder t ≡ oddOrder u * oddOrder v →
+      1 < oddOrder u → v < t
+    rightSmaller t u v eq hu =
+      leftSmaller t v u (trans eq (*-comm (oddOrder u) (oddOrder v))) hu
+
+    primeApartCoprime : ∀ p r → Prime.Prime p → ¬ (Div._∣_ p r) →
+      Cp.Coprime p r
+    primeApartCoprime p r pr apart (dp , dr) with Prime.prime⇒irreducible pr dp
+    ... | inj₁ one = one
+    ... | inj₂ refl = ⊥-elim (apart dr)
+
+    -- This is the actual decreasing case selector, not an assumed
+    -- decomposition. Every recursive child carries a smaller index.
+    data OddStep (t : Nat) : Set where
+      unitStep : t ≡ zero → OddStep t
+      primeStep : Prime.Prime (oddOrder t) → OddStep t
+      squareStep : ∀ u v → v < t →
+        oddOrder t ≡ oddOrder u * (oddOrder u * oddOrder v) → OddStep t
+      coprimeStep : ∀ u v → u < t → v < t →
+        Cp.Coprime (oddOrder u) (oddOrder v) →
+        oddOrder t ≡ oddOrder u * oddOrder v → OddStep t
+
+    stepFromOddFactors : ∀ t u v → Prime.Prime (oddOrder u) →
+      oddOrder t ≡ oddOrder u * oddOrder v → OddStep t
+    stepFromOddFactors t u zero pr eq =
+      primeStep (subst Prime.Prime
+        (sym (trans eq (*-identityʳ (oddOrder u)))) pr)
+    stepFromOddFactors t u v@(suc v′) pr eq
+      with Div._∣?_ (oddOrder u) (oddOrder v)
+    ... | no apart = coprimeStep u v
+        (leftSmaller t u v eq (oddLarge v′))
+        (rightSmaller t u v eq (primeOddLarge u pr))
+        (primeApartCoprime (oddOrder u) (oddOrder v) pr apart) eq
+    ... | yes (Div.divides d deq) with oddFactorIndex v d (oddOrder u) deq
+    ...   | w , weq = squareStep u w
+          (<-trans (rightSmaller v u w lower (primeOddLarge u pr))
+            (rightSmaller t u v eq (primeOddLarge u pr)))
+          (trans eq (cong (oddOrder u *_) lower))
+      where
+        lower : oddOrder v ≡ oddOrder u * oddOrder w
+        lower = trans deq (trans (*-comm d (oddOrder u))
+          (cong (oddOrder u *_) weq))
+
+    stepFromFactors : ∀ t p r → Prime.Prime p →
+      oddOrder t ≡ p * r → OddStep t
+    stepFromFactors t p r pr eq
+      with oddFactorIndex t p r eq | oddFactorIndex t r p (trans eq (*-comm p r))
+    ... | u , pu | v , rv =
+      stepFromOddFactors t u v (subst Prime.Prime pu pr)
+        (trans eq (cong₂ _*_ pu rv))
+
+    oddStep : ∀ t → OddStep t
+    oddStep zero = unitStep refl
+    oddStep (suc t) with primeDivisor (oddOrder (suc t)) (oddLarge t)
+    ... | p , pr , Div.divides r eq =
+      stepFromFactors (suc t) p r pr (trans eq (*-comm r p))
+
+    factorCoprimeLeft : ∀ a b c → Cp.Coprime (a * b) c → Cp.Coprime a c
+    factorCoprimeLeft a b c cp (da , dc) = cp (Div.∣m⇒∣m*n b da , dc)
+
+    factorCoprimeRight : ∀ a b c → Cp.Coprime (a * b) c → Cp.Coprime b c
+    factorCoprimeRight a b c cp (db , dc) = cp (Div.∣n⇒∣m*n a db , dc)
+
+    coprimeProductRight : ∀ a b c → Cp.Coprime a b → Cp.Coprime a c →
+      Cp.Coprime a (b * c)
+    coprimeProductRight a b c ab ac {d} (da , dbc) =
+      ac (da , Cp.coprime-divisor db dbc)
+      where
+        db : Cp.Coprime d b
+        db (kd , kb) = ab (Div.∣-trans kd da , kb)
+
+    -- Close the decreasing recursion using the actual local phase
+    -- composition above. Only the uniform prime BASE is an input.
+    OddLocalLaw : Nat → Set
+    OddLocalLaw t = ∀ h c → M₀ ≡ oddOrder t * h →
+      Cp.Coprime (oddOrder t) c →
+      localGauss (oddOrder t) h c ≡
+        oddPhaseRoot t *R star (localGauss (oddOrder t) h c)
+
+    oddLawSplit : ∀ t u v → oddOrder t ≡ oddOrder u * oddOrder v →
+      Cp.Coprime (oddOrder u) (oddOrder v) →
+      OddLocalLaw u → OddLocalLaw v → OddLocalLaw t
+    oddLawSplit t u v eq ab left right h c order cp =
+      trans sameG (trans local
+        (cong₂ _*R_ (cong oddPhaseRoot (sym sameIndex))
+          (cong star (sym sameG))))
+      where
+        a = oddOrder u
+        b = oddOrder v
+        productOrder : M₀ ≡ (a * b) * h
+        productOrder = trans order (cong (_* h) eq)
+        productCP : Cp.Coprime (a * b) c
+        productCP = subst (λ m → Cp.Coprime m c) eq cp
+        sameG : localGauss (oddOrder t) h c ≡ localGauss (a * b) h c
+        sameG = cong (λ m → localGauss m h c) eq
+        sameIndex : t ≡ oddProductIndex u v
+        sameIndex = oddOrderInjective t _ (trans eq (oddProductOrder u v))
+        local : localGauss (a * b) h c ≡
+          oddPhaseRoot (oddProductIndex u v) *R star (localGauss (a * b) h c)
+        local = localOddCRTPhase u v h c productOrder ab
+          (left (b * h) (b * c) (trans productOrder (*-assoc a b h))
+            (coprimeProductRight a b c ab (factorCoprimeLeft a b c productCP)))
+          (right (a * h) (a * c)
+            (trans productOrder (trans (cong (_* h) (*-comm a b)) (*-assoc b a h)))
+            (coprimeProductRight b a c (Cp.sym ab) (factorCoprimeRight a b c productCP)))
+
+    oddLawSquare : ∀ t u v → oddOrder t ≡ oddOrder u * (oddOrder u * oddOrder v) →
+      OddLocalLaw v → OddLocalLaw t
+    oddLawSquare t u v eq lower zero c order cp
+      with trans order (*-zeroʳ (oddOrder t))
+    ... | ()
+    oddLawSquare t u v eq lower (suc h′) c order cp =
+      trans sameG (trans local
+        (cong₂ _*R_ (cong oddPhaseRoot (sym sameIndex))
+          (cong star (sym sameG))))
+      where
+        a = oddOrder u
+        b = oddOrder v
+        h = suc h′
+        productOrder : M₀ ≡ (a * (a * b)) * h
+        productOrder = trans order (cong (_* h) eq)
+        productCP : Cp.Coprime (a * (a * b)) c
+        productCP = subst (λ m → Cp.Coprime m c) eq cp
+        sameG : localGauss (oddOrder t) h c ≡ localGauss (a * (a * b)) h c
+        sameG = cong (λ m → localGauss m h c) eq
+        sameIndex : t ≡ oddSquareIndex u v
+        sameIndex = oddOrderInjective t _ (trans eq (oddSquareOrder u v))
+        lowerOrder : M₀ ≡ b * ((a * a) * h)
+        lowerOrder = trans productOrder (natSolve 3 (λ a b h →
+          (a :*N (a :*N b)) :*N h :=N b :*N ((a :*N a) :*N h)) refl a b h)
+        local : localGauss (a * (a * b)) h c ≡
+          oddPhaseRoot (oddSquareIndex u v) *R star (localGauss (a * (a * b)) h c)
+        local = localOddSquarePhase u v h′ c productOrder
+          (factorCoprimeLeft a (a * b) c productCP)
+          (lower ((a * a) * h) c lowerOrder
+            (factorCoprimeRight a b c (factorCoprimeRight a (a * b) c productCP)))
+
+    oddLawAcc : (∀ t → Prime.Prime (oddOrder t) → OddLocalLaw t) →
+      ∀ t → Acc _<_ t → OddLocalLaw t
+    oddLawAcc primeBase t (acc smaller) with oddStep t
+    ... | unitStep refl = λ h c order cp → localOddOnePhase h c
+    ... | primeStep pr = primeBase t pr
+    ... | squareStep u v vt eq = oddLawSquare t u v eq
+      (oddLawAcc primeBase v (smaller vt))
+    ... | coprimeStep u v ut vt cp eq = oddLawSplit t u v eq cp
+      (oddLawAcc primeBase u (smaller ut)) (oddLawAcc primeBase v (smaller vt))
+
+    oddLawFromPrime : (∀ t → Prime.Prime (oddOrder t) → OddLocalLaw t) →
+      ∀ t → OddLocalLaw t
+    oddLawFromPrime primeBase t = oddLawAcc primeBase t (NI.<-wellFounded t)
+
     -- Exact finite proof producer for the literal CRT address map.
     -- Independent finite decision; the uniform coprime path above
     -- does not rely on this search.
@@ -2336,6 +2549,10 @@ module AtDimension (n : Nat) where
     oddLaw t (twoPower (suc (suc e))) (twoPower (suc (suc e)))
       (trans order (*-comm _ _))
       (Cp.sym (powerCoprimeOdd (suc (suc e)) t)))
+
+  fromOddPrimeBase : (∀ t → Prime.Prime (FoldedMagnitude.oddOrder t) →
+    FoldedMagnitude.OddLocalLaw t) → Admission
+  fromOddPrimeBase base = fromOddLocalLaw (FoldedMagnitude.oddLawFromPrime base)
 
   -- Original execution uses binary Fourier order. The odd conductor
   -- is then absent: the full Gauss sum is literally the dyadic factor.
