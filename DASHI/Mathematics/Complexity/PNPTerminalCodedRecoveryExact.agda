@@ -2499,3 +2499,149 @@ patchCanonicalFailScan p w v f different =
     missing reads = different (sym (wordTapeReadsExact p w v w
       (Binary.encodeFormulaBits f) (λ i → i) (patchCheckStateAt p w v Fin.zero) []
       (subst (CheckReads p w v w (λ i → i)) eq reads)))
+
+
+------------------------------------------------------------------------
+-- §56: mismatch reset is a physical run with the original input
+-- restored modulo implicit blank tails. Preserve a successful resident
+-- execution, including its additional literal accepting link.
+------------------------------------------------------------------------
+private
+  blankTailSym : ∀ {State Symbol : Set}
+    {m : TM.StandardSingleTapeMachine State Symbol}
+    {c d : TM.StandardConfiguration m} →
+    BlankTail.ConfigurationBlankTailEq c d → BlankTail.ConfigurationBlankTailEq d c
+  blankTailSym h = record
+    { stateEq = sym (BlankTail.stateEq h)
+    ; scannedEq = sym (BlankTail.scannedEq h)
+    ; leftEq = λ i → sym (BlankTail.leftEq h i)
+    ; rightEq = λ i → sym (BlankTail.rightEq h i) }
+
+  patchResetInitial : (p : SearchCode) (w v : Leaves.Word) (f : Leaves.Source) →
+    BlankTail.restate (patchResident p w v (Code.initialState (program p)))
+      (initial (patchOne p w v) f) ≡ patchConfig p w v (initial p f)
+  patchResetInitial p w v f with Binary.encodeFormulaBits f
+  ... | [] = refl
+  ... | false ∷ bs = refl
+  ... | true ∷ bs = refl
+
+  wordDec : (s t : Leaves.Word) → Dec (s ≡ t)
+  wordDec [] [] = yes refl
+  wordDec [] (b ∷ bs) = no (λ ())
+  wordDec (b ∷ bs) [] = no (λ ())
+  wordDec (false ∷ bs) (true ∷ cs) = no (λ ())
+  wordDec (true ∷ bs) (false ∷ cs) = no (λ ())
+  wordDec (false ∷ bs) (false ∷ cs) with wordDec bs cs
+  ... | yes refl = yes refl
+  ... | no ne = no (λ { refl → ne refl })
+  wordDec (true ∷ bs) (true ∷ cs) with wordDec bs cs
+  ... | yes refl = yes refl
+  ... | no ne = no (λ { refl → ne refl })
+
+  record ResetReceipt (p : SearchCode) (w v : Leaves.Word) (f : Leaves.Source) : Set where
+    field
+      resetSteps : Nat
+      resetEndpoint : TM.StandardConfiguration (machine (patchOne p w v))
+      resetBound : suc resetSteps ≤ patchEntryCharge w v
+      resetExecution : Run.StandardExactRun (machine (patchOne p w v)) resetSteps
+        (initial (patchOne p w v) f) resetEndpoint
+      resetPhysical : BlankTail.ConfigurationBlankTailEq
+        (patchConfig p w v (initial p f)) resetEndpoint
+  open ResetReceipt
+
+patchMismatchReset : (p : SearchCode) (w v : Leaves.Word) (f : Leaves.Source) →
+  (Binary.encodeFormulaBits f ≡ w → ⊥) → ResetReceipt p w v f
+patchMismatchReset p w v f ne = record
+  { resetSteps = suc k + (k + suc zero)
+  ; resetEndpoint = finish
+  ; resetBound = s≤s charge
+  ; resetExecution = patchRunAppend (failScanRun receipt) (patchRunAppend rewind exit)
+  ; resetPhysical = blankTailSym
+      (subst (BlankTail.ConfigurationBlankTailEq finish)
+        (patchResetInitial p w v f) restore) }
+  where
+    m = machine (patchOne p w v)
+    c = initial (patchOne p w v) f
+    receipt = patchCanonicalFailScan p w v f ne
+    k = failChecked receipt
+    i = failIndexWitness receipt
+    fail = patchFailStateAt p w v i
+    failZero = patchFailStateAt p w v Fin.zero
+    resident = patchResident p w v (Code.initialState (program p))
+    scan = failScanConfig p w v i k c
+    back = phaseRewindEnd m failZero k scan
+    finish = phaseConfig resident back
+    rewind : Run.StandardExactRun m k scan back
+    rewind = subst (λ start → Run.StandardExactRun m k start back)
+      (phaseConfigAt fail scan (scanRightState m fail k c))
+      (scheduledRewind m (patchFailStateAt p w v)
+        (patchFailPredTransition p w v) k i (failIndexExact receipt) scan)
+    edge : TM.standardNext m back ≡ just finish
+    edge rewrite phaseRewindState m failZero k scan
+      | patchFailZeroTransition p w v (TM.scanned back)
+      | phaseStayRead m resident back = refl
+    exit : Run.StandardExactRun m (suc zero) back finish
+    exit = Run.standardRunStep edge Run.standardRunDone
+    restore : BlankTail.ConfigurationBlankTailEq finish (BlankTail.restate resident c)
+    restore rewrite phaseRewindRetarget m resident failZero k scan
+      | phaseRewindPhysical m resident k scan =
+      BlankTail.scanRewindPhysical m fail resident k c
+    charge : suc k + (k + suc zero) ≤ patchHitSteps w v
+    charge = NP.+-mono-≤ (s≤s (failCheckedBound receipt))
+      (NP.+-mono-≤ (failCheckedBound receipt) (s≤s z≤n))
+
+private
+  successfulAcceptState : (p : SearchCode) (f : Leaves.Source)
+    (c : TM.StandardConfiguration (machine p)) →
+    Leaves.verify f (readOutput p c) ≡ true →
+    TM.state c ≡ Code.acceptingState (program p)
+  successfulAcceptState p f c good
+    with Code.finEqual (TM.state c) (Code.acceptingState (program p)) in eq
+  ... | true = Code.finEqualSound eq
+  ... | false = ⊥-elim (falseNeTrue good)
+
+  quiescentAbsent : (p : SearchCode)
+    (c : TM.StandardConfiguration (machine p)) →
+    TM.standardNext (machine p) c ≡ nothing →
+    TM.transition (machine p) (TM.state c) (TM.scanned c) ≡ nothing
+  quiescentAbsent p c halt with TM.transition (machine p) (TM.state c) (TM.scanned c)
+  ... | nothing = refl
+  ... | just t with halt
+  ...   | ()
+
+  fallbackCharge : (h k t charge : Nat) →
+    suc h ≤ charge → k ≤ t → h + (k + suc zero) ≤ t + charge
+  fallbackCharge h k t charge hb kb
+    rewrite NP.+-comm k (suc zero)
+          | sym (NP.+-assoc h (suc zero) k)
+          | NP.+-suc h zero | NP.+-identityʳ h
+          | NP.+-comm t charge =
+    NP.+-mono-≤ hb kb
+
+patchPaidPreserve : (p : SearchCode) (w v : Leaves.Word)
+  (f : Leaves.Source) (t : Nat) → EntrySound (w , v) →
+  Leaves.verify f (execute p t f) ≡ true →
+  Leaves.verify f (execute (patchOne p w v)
+    (t + patchEntryCharge w v) f) ≡ true
+patchPaidPreserve p w v f t sound good with wordDec (Binary.encodeFormulaBits f) w
+... | yes key = patchPaidHit p w v f t key (sound f key)
+... | no ne with boundedHalt (machine p) t (initial p f)
+...   | nothing = ⊥-elim (falseNeTrue good)
+...   | just h = trans
+    (cong (Leaves.verify f)
+      (patchFallbackAcceptExecuteModulo p w v f
+        (resetExecution reset) (resetPhysical reset) (execution h)
+        (successfulAcceptState p f (finish h) good)
+        (quiescentAbsent p (finish h) (quiescent h))
+        (fallbackCharge (resetSteps reset) (steps h) t (patchEntryCharge w v)
+          (resetBound reset) (fits h))))
+    good
+  where
+    reset = patchMismatchReset p w v f ne
+
+-- Literal implementation of BOTH fields, not a caller-supplied oracle.
+-- Native elaboration and regressions must still accept this body.
+patchStepPaidCandidate : PatchStepPaid
+patchStepPaidCandidate = record
+  { paidHit = patchPaidHit
+  ; paidPreserve = patchPaidPreserve }
