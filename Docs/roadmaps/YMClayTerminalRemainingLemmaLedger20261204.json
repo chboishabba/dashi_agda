@@ -799,5 +799,17 @@
     ],
     "exactLocalAssertions": 10891,
     "remaining": "Actual physical mark matching, actual retained joint bounds and common physical decay, actual five-coset interacting orientation comparison. No continuous integration or Agda."
+  },
+  "latestReplicaParityProjection": {
+    "base": "7461e69afb343be9378e7f9a95f6bffedeb36a9e",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §38",
+    "physicalOwner": "Docs/physics/YMClayTerminalSlabSameHCurvature20261204.md §22",
+    "scope": "Actual activated parity rank and affine character selection, exact relative elimination and local marked covariance rank event. Low-order backbone/physical rate and actual generated contraction remain open. Preserve existing translated spectral tower.",
+    "regression": {
+      "checks": 9573,
+      "blob": "cec16d627bafa74ebd57962a843632a2803d8aa5",
+      "path": "scripts/check_ym_replica_parity_projection.py"
+    },
+    "verification": "Executed local finite rational/F2 algebra only; no continuous Wilson integration, kernel or CI."
   }
 }
