@@ -16,6 +16,9 @@ roots=(
  Paper9SPVNTTWordWeldExact
  Paper9SPVNTTLiteralMontgomeryExact
  Paper9SPVNTTFlatStageExact
+ Paper9SPVNTTFusedWordExact
+ Paper9SPVNTTFusedStageExact
+ Paper9SPVFusedCarryEmitExact
  Paper9SPVNTTConvolutionCarryExact
  Paper9SPVNTTConcreteCRTExact
  Paper9SPVFixedWidthExact
