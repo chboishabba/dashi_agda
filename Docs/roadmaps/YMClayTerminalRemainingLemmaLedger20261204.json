@@ -873,5 +873,18 @@
     "exactLocalAssertions": 8120,
     "numericalOneFactorChecks": 44,
     "remaining": "Actual physical-depth coupled generated invariant and calibrated running, surviving nonlinear exterior/retained joint growth and common physical decay, interacting orientation and physical mark matching. Ordinary analytic source proofs; no full Wilson integration or Agda."
+  },
+  "latestIntermediateConvexDomainWeld": {
+    "base": "3beb7e8618f5e2dd8d98951821e95261910a892d",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §44",
+    "shellOwner": "Docs/physics/YMClayCMP116ReuseNativeMesoscopicShell20261203.md §8",
+    "scope": "Actual intermediate P-white to fixed-log pressure and fixed-order connected marked/jet comparison via common strongly convex extension on small global analytic coarse chart. Combine existing inner and outer bounds at fixed order, not common all-order absolute norm, rough Q or repeated running. Preserve §43/slab §25; physical retained gap and A/C open.",
+    "regression": {
+      "checks": 3754,
+      "wallSeconds": 1.25,
+      "blob": "4ffb13693c9e8345908f0004fdd0f7d9a6aacf6a",
+      "path": "scripts/check_ym_intermediate_convex_extension.py"
+    },
+    "verification": "Executed local finite exact algebra only; no reflected diffusion execution, continuous Wilson integration, independent analytic proof acceptance, Agda or CI."
   }
 }
