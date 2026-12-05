@@ -234,7 +234,60 @@ def local_crt_phase_controls():
     return stats
 
 
+def prime_histogram_and_descent_controls():
+    # Finite independent controls of the mathematical selector and
+    # weighted residue identities; no kernel acceptance or task run.
+    from math import isqrt
+    def prime(n):
+        return n>=2 and all(n%d for d in range(2,isqrt(n)+1))
+    counts=Counter()
+    def odd_step(q):
+        assert q>0 and q%2
+        if q==1:
+            return ('one',)
+        p=next(d for d in range(2,q+1) if q%d==0)
+        assert prime(p) and p%2
+        r=q//p
+        if r==1:
+            return ('prime',p)
+        assert r%2 and p<q and r<q
+        if r%p==0:
+            d=r//p
+            assert q==p*p*d and 0<d<q and d%2
+            return ('square',p,d)
+        assert q==p*r and gcd(p,r)==1
+        return ('crt',p,r)
+    def parity_tree(q):
+        step=odd_step(q);counts[step[0]+'_nodes']+=1
+        if step[0]=='one': s=1
+        elif step[0]=='prime': s=(-1)**((step[1]-1)//2)
+        elif step[0]=='square': s=parity_tree(step[2])
+        else:s=parity_tree(step[1])*parity_tree(step[2])
+        assert s==(-1)**((q-1)//2)
+        return s
+    for q in range(1,512,2):
+        parity_tree(q);counts['odd_roots']+=1
+    for p in range(3,98,2):
+        if not prime(p): continue
+        for c in range(1,p):
+            a=Counter(c*x*x%p for x in range(p))
+            b=Counter(-c*x*x%p for x in range(p))
+            if p%4==1: assert a==b
+            else: assert a+b==Counter({r:2 for r in range(p)})
+            counts['histograms']+=1
+            counts['residue_bins']+=p
+            for f in (lambda r:r*r-3*r+7,lambda r:(-1)**r*(r+1),lambda r:int(r==0)):
+                pos=sum(f(c*x*x%p) for x in range(p))
+                neg=sum(f(-c*x*x%p) for x in range(p))
+                if p%4==1: assert pos==neg
+                else: assert pos+neg==2*sum(f(r) for r in range(p))
+                counts['weighted_identities']+=1
+    print('PRIME HISTOGRAM / DESCENT',dict(counts),flush=True)
+    return counts
+
+
 def main():
+    prime_histogram_and_descent_controls()
     local_crt_phase_controls()
     uniform_recurrence_controls()
     table,_=construct(32)
