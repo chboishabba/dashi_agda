@@ -823,5 +823,20 @@
       "path": "scripts/check_ym_whitened_replica_backbone.py"
     },
     "verification": "Executed finite rational comparator and algebra; ordinary analytical proof pending independent review/kernel. No continuous integration or CI."
+  },
+  "latestOuterCompactMaskRelease": {
+    "base": "c433c6035bf3cffdfb3ba5065c63c0e6bd135e82",
+    "uvOwner": "Docs/physics/YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md §42",
+    "shellOwner": "Docs/physics/YMClayCMP116ReuseNativeMesoscopicShell20261203.md §7",
+    "scope": "Actual fixed-buffer masked conditional compact tail and fixed-order connected cutoff release on globally sufficiently smooth Q, conditional on previous halo analysis. Intermediate nonlocal P-white to fixed-log, rough Q, full running/marginal and all-order exceptional activity, physical retained decay and A/C open.",
+    "regression": {
+      "checks": 12165,
+      "wallSeconds": 4.488,
+      "blob": "3c5577bd7bbd20bce4d17f62e0420bb7dd7214bd",
+      "path": "scripts/check_ym_compact_mask_release.py",
+      "initialLargerSweep": "exceeded time cap; reduced deterministic fixtures"
+    },
+    "verification": "Executed local exact rational comparator; no continuous Wilson integration, independent analytic halo acceptance, Agda or CI.",
+    "concurrentPreserved": "919d3ee889390f5632e2991f44fe7c191d66ebf8"
   }
 }
