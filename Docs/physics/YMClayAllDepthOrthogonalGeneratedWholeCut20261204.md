@@ -1639,3 +1639,80 @@ For the fixed log product D of §44 choose its radius sufficiently smaller than 
 The new local exterior-forcing/joint-mask bound is independent of the reflected diffusion and provides a useful stronger sparse input than the unmasked white tail. Use it only where the original source supplies the positive regular Hessian and small centered saddle force (or explicitly on the comparison extension). It does not yet attach these estimates to rough compact Q on the full actual coarse marginal. §44 plus §42 give the source-written full fixed-order intermediate/outer comparison on the admitted small global chart, not arbitrary rough backgrounds, common all-order activity or uniform repeated running. Need actual patch matching across rough retained sectors, complete generated action/Hessian defects and signed marginal, physical calibration. The integrated vacuum-subtracted spectral loss of slab §25 is NOT paid by (45.1)-(45.2); no claim about arbitrary normalized low-energy eigenfunctions or the original isotropic retained physical gap. Preserve alternative actual direct marked B route; A/C remain open. No new Clay endpoint.
 
 Local executed scripts/check_ym_intermediate_white_release.py under timeout 90s: 5141 exact rational/integer assertions PASS; git blob 1ad10acf68cef1146adac5fc226d3d57572ddf1e. Finite weighted conjugation/drift, product radial flux, multi-root weights, frozen exterior force and exact mask ratios/marked normalization/sandwich algebra comparators. Exhaustive drift signs at n=4, deterministic reduced larger fixtures; no numerical continuous Wilson integration, verification of the analytic Hessian/coupling donors or Agda/kernel acceptance. Standard weighted integration by parts, Young/Chernoff, strong log-concavity and transport-entropy mathematics (see Saumard and Wellner, Stat. Surv. 8 (2014), 45–114, https://doi.org/10.1214/14-SS107; transport inequalities in Cordero-Erausquin, Can. J. Math. 69 (2017), 481–501, https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/transport-inequalities-for-logconcave-measures-quantitative-forms-and-applications/BCCE2404AC32E487B83BDA065B0A1AA0). Original Wilson/Bałaban, native constrained localization/whitening and DASHI geometry, Johl Brown research direction and separate JMD/meta-introspector provenance retained. No CI; both Clay flags false.
+
+
+## 45. Actual local radial coefficient and conditional contact-field subtraction (2026-12-05)
+
+Continuation of §41 on the SAME complete compact fixed-depth native chart, one actual dependency color I and all of its exterior B_I retained. This uses the actual group conditional amplitude including the inverse chart Jacobian and Haar, not an auxiliary Gaussian measure. Entry #1557 ac2add5d55a835feeb1ba87310fa6fd6fd369ced (master comparison 57e509d29202b85cbea10964911bd100fa818d81, 515 ahead/179 behind); #1573 6ea8bb49ec255d6011b0069773d2234443f115cf; #1536 e9b203967c414ea28309f8153aa50bf3fe99d2f1; #1444 2234a5dc848b97005f30ac486c2291f889b49b14. The supplied §38 parity/§23 exchange-odd/§39 white-backbone/§42 compact-release notes were read. Seven newer commits include §44, which already joins P-white to fixed-log on the admitted small global chart at fixed derivative order; do not reopen that seam or promote it to rough-Q/all-order running. Standard local Laplace/Morse, gamma moments, conditional cumulants and triangular-array characteristic-function arguments used below are prior mathematics.
+
+### 45.1 Actual exterior-dependent first correction, including local measure normalization
+
+At fixed J,G on §41's compact good-exterior family, retain its true minimum M_r(e), exact Morse coordinate E_r-M_r=|y|²/2 and positive actual density amplitude a_r(y;e) in a common Euclidean ball. The smooth chart and fixed-J source give uniform C4 bounds there, shrinking the ball if needed. Write d=dim G, alpha=d/2, a0=a_r(0;e), and
+    b_r(e)=Delta_y a_r(0;e)/(d a0).
+Here Delta is the Euclidean Laplacian in these actual energy-normal coordinates. By spherical symmetry the linear and cubic Taylor terms integrate to zero and the spherical average satisfies
+    bar_a(s;e)/a0=1+b_r(e) s²/2+O_J(s⁴).
+Thus with T_r=beta(E_r-M_r), the unnormalized local radial law has gamma weight times 1+b_r t/beta+O_J(t²/beta²) on t<beta r0²/2. The entire original compact complement and the omitted gamma tail are exponentially small relative to the leading beta^-alpha mass in each fixed weighted variation norm e^(theta t), 0<=theta<1. Dividing by the same positive normalization gives
+    Z_r=e^(-beta M_r) (2 pi/beta)^alpha a0
+          [1+alpha b_r/beta+O_J(beta^-2)].
+The coordinate volume convention is the same as §41, i.e. Haar/Jacobian density is included in a0. In particular the coefficient alpha b_r=Delta a_r(0)/(2 a0) is an actual conditional Laplace correction. A change of Morse parametrization cannot change its value because it is the asymptotic coefficient of the same integral with the same leading mass.
+
+As a signed-measure expansion (the first-order approximation need not itself be positive on the entire half-line),
+    int e^(theta t) |d Law(T_r|e)
+       - [1+(b_r/beta)(t-alpha)] d Gamma_alpha(t)| <= C_(J,theta) beta^-2.   (45.1)
+Define b_r=0 on the complement of the admitted good-exterior family, a bounded measurable choice; do not assume smooth differentiation of this piecewise definition. The actual bad-exterior witness and joint exponential moments of §41.4 yield the same O_(J,p)(beta^-2) weighted variation error in Lp on the original exterior law (choose theta for p). The proof is the identical Hölder estimate on the bad event, where the error is bounded by the actual conditional exponential moment plus the gamma moment. Furthermore for S distinct in one color, (45.1)'s errors epsilon'_r satisfy
+    E prod_(r in S) epsilon'_r <= (C_J/beta²)^|S|.
+Indeed expand over bad subsets, use the true conditional product identity for the exponential-moment factors and the actual distinct-root witness bound as in (41.3). This is an improvement after extracting the explicit correction, not independence of the exterior or a whole-action regulator.
+
+In any fixed smooth local coordinate x centered at the minimum with energy Hessian H and amplitude h(x), the same first Laplace coefficient is
+    alpha b_r = E_{Y~N(0,H^-1)}[
+        D²h[Y,Y]/(2h(0))
+      - (Dh[Y]/h(0)) D³E[Y,Y,Y]/6
+      - D⁴E[Y,Y,Y,Y]/24
+      + (D³E[Y,Y,Y])²/72 ].
+This follows by x=beta^-1/2 Y, Taylor expansion of both actual amplitude and exponential and parity integration; identify the coefficient by the Morse expansion above. For rigor split at |Y|<=beta^epsilon with any sufficiently small fixed epsilon, use the uniform positive local Hessian for Gaussian domination and Taylor remainder, and bound its complement exponentially. All derivatives are at the actual minimum and include the local Haar and inverse-chart factors. This is a local conditional cubic/quartic/Jacobian matching identity, NOT a summable global adjoint running coefficient: overlapping conditional patches and their surviving minimum terms forbid such a sum.
+
+### 45.2 Actual corrected normalized moments and exterior fields
+
+For every fixed k>=1, gamma moments and (45.1) give
+    E[T_r^k|B_I]=(alpha)_k [1+k b_r/beta]+O_(J,p,k)(beta^-2) in Lp.
+Here (alpha)_k is the rising factorial. Conditional cumulants are finite polynomials of these moments. Equivalently their first correction is the Taylor coefficient of alpha b_r t/[beta(1-t)] in the logarithm of the gamma generating function. Holder at higher fixed p justifies every product remainder, hence
+    kappa_k(T_r|B_I)=alpha (k-1)! + alpha b_r k!/beta
+                                      + O_(J,p,k)(beta^-2).   (45.2)
+In particular let U_r=E[beta E_r|B_I] (the EXACT conditional mean), xi_r=beta E_r-U_r. Then
+    U_r=D_r+alpha+alpha b_r/beta+O_(J,p)(beta^-2),
+    E[xi_r|B_I]=0,
+    E[xi_r²|B_I]=alpha+2alpha b_r/beta+O_(J,p)(beta^-2).
+For r!=s in this color their conditional innovations have zero conditional cross-covariance. For any exterior measurable L,
+    Cov(beta E_r,L)=Cov(U_r,L),
+and for distinct r,s,
+    Cov(beta E_r,beta E_s)=Cov(U_r,U_s)
+      =Cov(D_r+alpha b_r/beta,D_s+alpha b_s/beta)
+          +O_J(beta^-2).
+This equality uses actual uniform D_r moments, not boundedness of all normalized coarse fields. It moves the first physical mixing candidate into the surviving exterior mark explicitly. No assumption of cancellation of b_r or D_r.
+
+### 45.3 Exact contact subtraction and normalized local fluctuation limit
+
+For fixed J and one actual color, deterministic real coefficients c_r with finite support define X_c=sum_r c_r xi_r. Exact conditional independence and centering give
+    E[X_c|B_I]=0,
+    E[X_c X_d|B_I]=sum_r c_r d_r Var(T_r|B_I).
+The complete uncentered patch-energy covariance for two coefficient lists is therefore the covariance of their actual exterior means plus this expected diagonal term. In particular the diagonal contribution is alpha sum c_r d_r + (2alpha/beta)sum c_r d_r E b_r plus an error <=C_J beta^-2 sum |c_r d_r|. This is an actual finite contact kernel for this one conditional color, not a physical curvature OPE coefficient across colors.
+
+For any finite list of test coefficient vectors, reduce joint characteristic functions to a real linear combination c. Assume along the selected cutoffs at fixed J that beta->infinity, sum c_r² is bounded, max |c_r|->0 and sum c_r²->v. This needs no relation between lattice volume and beta. By the exact conditional product, the absolute error of E[exp(i X_c)|B_I] versus exp[-alpha sum c_r²/2] is bounded in L1 by
+    C_J [ beta^-1 sum c_r² + sum |c_r|³ + sum c_r^4 ].
+To prove: Taylor exp(i c_r xi_r) through the second term using conditional mean zero, with conditional remainder <= |c_r|³ E[|xi_r|³|B_I]/6. Compare to exp(-alpha c_r²/2), whose second-order scalar remainder in c_r² is <=C c_r^4. Telescope the products of the characteristic factors and the deterministic Gaussian factors, both of modulus <=1. Take expectation and use the actual uniform third moments and (45.2)'s variance. The estimate tends to zero. Therefore for EVERY exterior measurable H with |H|<=1, possibly cutoff dependent,
+    |E[H exp(i X_c)]-E[H] exp(-alpha v/2)| ->0.   (45.3)
+No limiting exterior law is assumed. This is conditional characteristic-function factorization at the chosen one-color fluctuation normalization.
+
+There is also fixed-order conditional moment convergence in Lp, including joint moments of a fixed list of X_c. For any block of order k>=2 in the moment partition expansion, exact conditional independence gives its conditional cumulant as sum_r (prod of its coefficients at r) kappa_k(xi_r|B_I). Its Lp bound for k>=3 is C_(J,k,p) times (max_{r,l}|c_r^(l)|)^(k-2) times the product of the l² norms of two of the coefficient lists. First cumulants vanish exactly; second cumulants differ from alpha times the discrete scalar products by O_(J,p)(beta^-1) times their l² norms. Holder for the finitely many partition products then gives Gaussian Wick moments in Lp if the discrete scalar products converge. Pair with actual exterior tests of bounded conjugate moment. This is independent conditional-contact noise at the chosen normalization, not a proof of tightness or Gaussianity of the original physical field.
+
+Example on a periodic color with fixed density rho_I per coarse lattice site at spacing h=2^J a: for smooth compactly supported scalar f use c_r=h² f(x_r) in four physical dimensions, with coordinate/type multiplicity incorporated in rho_I. The Riemann-sum limit of sum c_r d_r is rho_I int f(x)g(x) d⁴x. Thus the normalized innovation limit has covariance alpha rho_I delta(x-y). On nonperiodic colors use only the exact discrete formula unless the empirical density limit is proved. The same scalar contact law for two oriented periodic meshes follows if their weights/densities have the same Riemann limit; this does not compare their interacting exterior measures, tensor-valued physical marks or their renormalized contact coefficients.
+
+### 45.4 Terminal consequence and explicit noncollapse firewall
+
+The precise one-color fluctuation subtraction and its first local coefficient advance A1/C1/C2 and the contact part of A2/A4. They are an actual local identification at fixed depth, not all-depth physical operator mixing. At engineering dimension four, the unscaled patch-energy smearing has coefficients of order one per site and a divergent innovation covariance; the h² normalization above is a fluctuation normalization, not the desired renormalized curvature normalization. Replacing the exact conditional U_r by alpha or by its finite asymptotic approximation in a macroscopic sum is unjustified: coherent exterior errors can scale with the number of sites. Subtract the exact conditional expectation first. Distinct colors have different exterior sigma algebras and are not a joint independent product; neither sum their local vacuum coefficients nor their contact kernels without the actual overlap/mixing identities.
+
+In particular this Gaussian contact limit has zero reflected covariance on strictly positive-time tests with disjoint reflected supports. It is OS-null there, even though its coincident Euclidean variance is positive. It cannot be the fixed-separated-support C6 noncollapse witness, or supply a positive physical B margin. The surviving physical mark must come from the actual exterior/retained interaction or another genuinely noncontact component; the previous free-separated-comparator matching target remains meaningful only at fixed positive physical separation. The exact exchange-odd slab spectrum and §39 regular relative smallness are separate from that problem. For the isotropic physical gap, §25's all-group temporal-only anchor and exact signed excitation response still require a uniform integrated loss bound (or the original direct marked decay route); neither a local Gamma law nor the smooth-chart domain comparison implies it.
+
+Revised P0: retain §44's now-joined fixed-order smooth-chart domain result; establish common running regular/exceptional regulator including rough Q, actual outer adjoint marginal and calibrated physical history. On that same history derive renormalized mixing/contact matrices, mesoscopic and separated exterior marked bounds, actual two-orientation joint discrepancy and fixed-physical noncollapse, plus one sufficient surviving physical decay theorem. No new terminal receiver; use Goal1CanonicalCSource, selected E1/OS, same-H gap and existing Ward/Maxwell owners. No all-order running or Clay completion asserted.
+
+Local exact regression scripts/check_ym_radial_contact.py, commit 9b425dd397fcd3aa96d7a1c7f75fa48222707d00: 5664/5664 rational assertions PASS under timeout 90s, executed/readback blob 8c0565582d3a49b6bcf43ba7e01f008d0fe8c750. Checks first-order normalized gamma moment/cumulant coefficients through order 16 and dimensions 1–32, and exact centered conditional product contact/mixed-moment identities for finite rational exterior-dependent Bernoulli comparators. Not continuous Wilson integration, verification of the analytic §41/44 hypotheses, numerical physical continuum limit or Agda kernel acceptance. No CI or master modifications.
