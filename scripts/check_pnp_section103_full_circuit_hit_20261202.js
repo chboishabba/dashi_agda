@@ -350,6 +350,46 @@ function kernel(Mix){
   return {checks,counts}
  }
 
+
+ // Independent finite nested decision reference: enumerate selectors
+ // only, ask the checked original SAT receiver for a mismatch.
+ function nestedDecisionReference(Q,prefix,B){
+  const q=Q.selectors.length;ck(prefix.length<=q&&prefix.every(b=>b===0||b===1));
+  let p=prefix.reduce((a,b,i)=>a|(BigInt(b)<<BigInt(i)),0n),unknown=false;
+  for(let t=0n;t<1n<<BigInt(q-prefix.length);t++){
+   B.pay(1+q+Q.A.nv+Q.A.F.reduce((a,c)=>a+1+c.length,0));
+   let seed=p|(t<<BigInt(prefix.length));
+   if(!Mix.valid(Q.A.F,Q.A.extend(seed).x))continue;
+   let z=innerMismatch(Q,seed,B);
+   if(z===false)return true;
+   if(z===null)unknown=true;
+  }
+  return unknown?null:false
+ }
+ function nestedOuterCampaign(){
+  const reject={step(q,w,a){return [-2,w,0,false]}},accept={step(q,w,a){return [-1,w,0,false]}};
+  const cases=[
+   {n:1,k:0,b:0,M:reject,T:1,want:'WITNESS'},
+   {n:1,k:0,b:0,M:accept,T:1,want:'TABLEAU_EMPTY'},
+   {n:1,k:0,b:0,M:reject,T:0,want:'TABLEAU_EMPTY'},
+   {n:2,k:2,b:1,M:reject,T:1,want:'UNKNOWN'}
+  ],rows=[];
+  for(let z of cases){
+   let B=new Mix.Work(100000000),Q=compileQuantifiedMerge(z.n,0,{gates:[],out:0},BigInt(z.k),z.b,B);
+   let a=solveNestedOuter(Q,z.M,1,3,z.T,B);
+   ck(a.status===z.want,'outer source refusal and replay '+JSON.stringify(a));rows.push({n:z.n,k:z.k,b:z.b,T:z.T,status:a.status,reason:a.reason??null})
+  }
+  let queries=0,checks=0,low=0,high=0;
+  for(let n=1;n<=2;n++)for(let s=0;s<=1;s++)for(let k=0;k<2**n;k++)for(let b=0;b<2;b++){
+   let B=new Mix.Work(100000000),Q=compileQuantifiedMerge(n,s,{gates:[],out:0},BigInt(k),b,B);
+   let expected=quantifiedReference(Q,[],B),z=quantifiedSelfReduce(Q,nestedDecisionReference,B);
+   ck(z.status!=='UNKNOWN'&&(z.status==='WITNESS')===expected,'nested inner SAT reference');
+   if(expected){ck(standardAt(n,z.code,BigInt(k))===b&&seq(k).every(i=>standardAt(n,z.code,BigInt(i))===standardAt(n,{gates:[],out:0},BigInt(i))));low++}else high++;
+   queries+=z.calls;checks++
+  }
+  return {checks,queries,low,high,rows}
+ }
+
  function nestedCampaign(){
   let checks=0,innerChecks=0,words=0,tableaux=0,templates=[];
   function evaluateCook(bits,x){
@@ -545,7 +585,7 @@ function kernel(Mix){
   return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
  }
 
- return {templateClockCampaign,solveNestedOuter,mismatchCookTemplate,materializeTemplate,innerMismatch,compileNestedOuter,nestedCampaign,compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
+ return {nestedDecisionReference,nestedOuterCampaign,templateClockCampaign,solveNestedOuter,mismatchCookTemplate,materializeTemplate,innerMismatch,compileNestedOuter,nestedCampaign,compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
