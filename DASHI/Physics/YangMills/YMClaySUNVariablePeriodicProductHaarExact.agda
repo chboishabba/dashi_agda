@@ -23,6 +23,7 @@ module DASHI.Physics.YangMills.YMClaySUNVariablePeriodicProductHaarExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; suc)
 open import Data.Vec.Base using (Vec; []; _∷_)
+import Data.Product.Base as Pair
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans; sym; subst)
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; -ℝ_; _≤ℝ_; _<ℝ_; _/ℝ_; mulOneʳ; mulNonnegative; divℝ-nonnegative; strictToNonnegative;
@@ -318,6 +319,79 @@ module AdmittedGroupWilson
 
 
 
+
+
+  -- Bundle I: vector-valued test coordinates use the SAME original
+  -- admitted Wilson weight and positive unit partition. No legacy
+  -- total-function Haar authority, arbitrary divide, or new measure.
+  vectorWeightedMark : (Vec Carrier linkCount → ℝ) → Vec Carrier linkCount → ℝ
+  vectorWeightedMark F v = weight v *ℝ F v
+
+  vectorExpectation :
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (F : Vec Carrier linkCount → ℝ) →
+    H.ProductAdmitted linkCount (vectorWeightedMark F) → ℝ
+  vectorExpectation denominator F admitted =
+    H.admittedIntegral linkCount (vectorWeightedMark F) admitted /ℝ
+      partition denominator
+
+  vectorExpectationIsDecoded :
+    H.OneExtensional →
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (F : Variable.GroupPeriodicLinks groupHere n → ℝ) →
+    (pv : H.ProductAdmitted linkCount
+      (vectorWeightedMark (λ v → F (Codec.decodeOriginalBonds (suc n) v)))) →
+    (pf : H.ProductAdmitted linkCount (weightedMark F)) →
+    vectorExpectation denominator (λ v → F (Codec.decodeOriginalBonds (suc n) v)) pv
+    ≡ expectation denominator F pf
+  vectorExpectationIsDecoded ext denominator F pv pf =
+    cong (λ mass → mass /ℝ partition denominator)
+      (H.admittedCongruent ext linkCount _ _ pv pf (λ v → refl))
+
+  -- The actual original weighted permutation, with each intermediate
+  -- integrand admitted. The reindexing and density law must concern this
+  -- literal source (e.g. original native spatial C3), not product Haar
+  -- alone. Pullback proof is evaluated on the actual positive-link vector.
+  admittedVectorExpectationReindex :
+    H.OneExtensional → H.OneSwap →
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (p : Product.LinkPermutation linkCount) →
+    (rotate : Vec Carrier linkCount → Vec Carrier linkCount) →
+    (∀ v → Product.permuteLinks p v ≡ rotate v) →
+    (∀ v → weight (rotate v) ≡ weight v) →
+    (F : Vec Carrier linkCount → ℝ) →
+    (pf : H.ProductAdmitted linkCount (vectorWeightedMark F)) →
+    (pr : H.ProductAdmitted linkCount (vectorWeightedMark (λ v → F (rotate v)))) →
+    (pp : H.ProductAdmitted linkCount
+      (λ v → vectorWeightedMark F (Product.permuteLinks p v))) →
+    H.PermutationAdmission p (vectorWeightedMark F) pf
+      (λ v → vectorWeightedMark F (Product.permuteLinks p v)) pp →
+    vectorExpectation denominator (λ v → F (rotate v)) pr
+    ≡ vectorExpectation denominator F pf
+  admittedVectorExpectationReindex ext swap denominator p rotate matches density F pf pr pp perm =
+    cong (λ mass → mass /ℝ partition denominator)
+      (trans
+        (H.admittedCongruent ext linkCount _ _ pr pp
+          (λ v → trans
+            (cong (λ w → w *ℝ F (rotate v)) (sym (density v)))
+            (cong (vectorWeightedMark F) (sym (matches v)))))
+        (H.admittedPermutationInvariant ext swap perm))
+
+  -- A complex-valued cylinder is represented by its real and imaginary
+  -- components. This is not a real-valued basis plus complex coefficients.
+  -- Admission of both components is explicit; the denominator is shared.
+  -- The actual complex field algebra and RP square inequality remain
+  -- separate semantics, not inferred from this pair representation.
+  complexVectorExpectation :
+    (denominator : H.ProductAdmitted linkCount weight) →
+    (F : Vec Carrier linkCount → Pair._×_ ℝ ℝ) →
+    H.ProductAdmitted linkCount (vectorWeightedMark (λ v → Pair.proj₁ (F v))) →
+    H.ProductAdmitted linkCount (vectorWeightedMark (λ v → Pair.proj₂ (F v))) →
+    Pair._×_ ℝ ℝ
+  complexVectorExpectation denominator F pre pim =
+    Pair._,_
+      (vectorExpectation denominator (λ v → Pair.proj₁ (F v)) pre)
+      (vectorExpectation denominator (λ v → Pair.proj₂ (F v)) pim)
 
   -- The admitted gauge law uses precisely the safe original bond-vector
   -- codec. The group association convention is the only transport.
