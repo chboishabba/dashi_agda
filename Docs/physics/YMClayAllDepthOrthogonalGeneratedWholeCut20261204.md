@@ -915,3 +915,24 @@ Consequently beta_J=b_J/I_rho and g_bare²=1/b_J have the correct logarithmic UV
 ### 32.4 Genuine remaining coupled payment
 
 R01 now has the exact full compact finite-depth saddle decomposition (32.1) and local nonlinear response (32.5) on the actual generated history. R02 retains actual first weighted Hessian and fixed-depth regular chart; uniform-in-depth nonflat conditional coercivity/inverse/locality remains. R03 retains actual all-depth regular coefficient transport and exact representation term; the full compact finite-volume regular asymptotic is now justified on a fixed identity germ, but the common outer adjoint low-p interval and normalized finite-history coefficient are not enclosed. R04/physical S05 no separate shooting contraction or arbitrary endpoint range assumption is required after actual (32.6); the uniform signed decrement/remainder is still unpaid. R05 actual full-history local fractional-source Hessian and quadratic remainder now bounded, but strict contraction of the projected full generated irrelevant interaction in its spatial regulator, including actual new forcing, remains. R06 actual compact saddle complement at fixed J,M and integrated conditional exceptional-event response obtained; uniform all-depth new coarse/short/mixed connected activity majorant remains. The native admitted source owner now has actual vector normalized permutation and complex component expectations (d592c314f3fbe4def71f78c904b87c6ce9f9c0e3); no total-function Haar used there. Actual standard real/complex/Haar realization, full physical RP attachment and Agda kernel remain separate. No new generic invariant compiler, no fabricated constants, no master change/merge/CI, no Clay promotion.
+
+
+### 32.5 Exact depth-free relative-entropy cost of local source changes, including the full residual (R05/R06)
+
+In the same actual fractional-source ball, put psi(t)=log E_mu exp(-t V_h) and nu=mu_h. Standard logarithmic moment differentiation gives psi''(t)=Var_(mu_th)(V_h)>=0. Equation (32.4) applied also to the trivial sigma field gives psi''(t)<=B_p ||h||_1². With natural-log entropy,
+    D(nu||mu)=psi'(1)-psi(1)=int_0^1 t psi''(t)dt,
+    D(mu||nu)=psi(1)-psi'(0)=int_0^1 (1-t) psi''(t)dt.
+Both are <=(B_p/2)||h||_1². These are finite original Wilson laws, not separate conditional approximations; for any finite cutoff the strictly positive exponential tilt makes both directions well-defined.
+
+Write mu_j,nu_j for the actual retained marginals on X_j. For the genuine full chart Phi_j, the conditional distributions of ALL auxiliary coordinates y_j at fixed z=U_(j+1) exist by the same positive fibre densities. The exact factorization of the joint density ratio into its retained ratio and conditional ratio gives the chain rule
+    D(nu_j||mu_j)=D(nu_(j+1)||mu_(j+1))
+       + E_(nu_(j+1)) D(nu_j(dy|z)||mu_j(dy|z)).
+The entire relative-entropy budget telescopes without a J factor, including the terminal coarse entropy:
+    D(nu_J||mu_J)
+      + sum_j E_(nu_(j+1)) D(nu_j(dy|z)||mu_j(dy|z))
+       = D(nu||mu) <= (B_p/2)||h||_1².
+The reverse identity swaps mu and nu. Thus by Pinsker (TV is half the L1 distance, natural logs), sum of the expected squared conditional TV changes of the actual full fibre laws, plus squared terminal TV, is <=(B_p/4)||h||_1² in each direction with the corresponding conditioning measure. Every original spectator is in that conditional law. This is a new all-depth normalization bound under an actual local original fractional change, not a global oscillation cap or absolute connected spatial polymer sum. It allows many orthogonal/conditional smallness payments without charging the whole regional perturbation at every blocking level. To use as part of the full R06 spatial rooted norm still need new rough-event joint sparsity and the actual spatial localization of each defect insertion. It does not imply uniform physical decay or strict contraction of all retained perturbations. Standard relative-entropy chain rule and Pinsker inequality are prior art.
+
+The chi-square version is also direct: ||w-1||_2<=exp(K H/theta) K^(1/4) M_4 H for w=dnu/dmu, H<=theta/4, using ||exp(-V)-1||_2<=||V||_4||exp(|V|)||_4 and variance minimization by the mean; Jensen bounds the normalizing partition. With d_j=E_mu[w|H_j], nested conditional projections give
+    ||w-1||_2²=||d_J-1||_2²+sum_(j=0)^(J-1)||d_j-d_(j+1)||_2²
+if H_0 contains the full fine readout. This exact normalized-density budget has no uniform pointwise cap on w, hence includes the fractional regional tilts whose original action oscillation can grow with beta. It complements §30's absolute signed covariance comparison, which used a different bounded-density hypothesis. No extra physical assumption inferred.
