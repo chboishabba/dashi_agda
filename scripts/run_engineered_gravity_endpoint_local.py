@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 CORE=(
+    "check_engineered_gravity_w97_outer_subsidiary.py",
+    "check_engineered_gravity_w97_source_stress_jet.py",
     "check_engineered_gravity_w96_root_joint.py",
     "check_engineered_gravity_w95_validated_normal.py",
     "check_engineered_gravity_w95_source_compatibility.py",
@@ -195,6 +197,8 @@ CORE=(
     "check_tov_polar_localization_sweep.py",
 )
 RECEIPT_CHECKS=frozenset((
+    "check_engineered_gravity_w97_outer_subsidiary.py",
+    "check_engineered_gravity_w97_source_stress_jet.py",
     "check_engineered_gravity_w96_root_joint.py",
     "check_engineered_gravity_w95_validated_normal.py",
     "check_engineered_gravity_w95_source_compatibility.py",
@@ -324,6 +328,7 @@ def main():
                 receipt.unlink(missing_ok=True)
                 command.extend(["--receipt",str(receipt)])
             if name in archive_checks:command.extend(["--archive",str(archive)])
+            if name=="check_engineered_gravity_w97_outer_subsidiary.py":command.append("--owner")
             if name=="check_engineered_gravity_w95_source_compatibility.py":
                 rec["scope"]="source-only diagnostics" if args.f8_source is not None else "manufactured controls only; actual F8 source not supplied"
                 if args.f8_source is not None:command.extend(["--source",str(source)])
