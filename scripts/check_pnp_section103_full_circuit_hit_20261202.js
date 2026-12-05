@@ -325,6 +325,20 @@ function kernel(Mix){
   for(let c of D.F){B.pay(1+c.length);F.push(c.map(l=>Math.sign(l)*map.get(Math.abs(l))))}
   return {F,nv,selectors:Q.A.inputs,W,tableau:D,map}
  }
+
+ function standardNestedOuterCampaign(){
+  const abi={blank:2,zero:0,one:1,initial:0,accept:1},
+   reject={step(q,a){return [0,a,0]}},accept={step(q,a){return [1,a,0]}},missing={step(){return null}};
+  const rows=[];
+  for(let z of [{n:1,k:0,b:0,M:reject,want:'WITNESS'},{n:1,k:0,b:0,M:accept,want:'TABLEAU_EMPTY'},
+      {n:1,k:0,b:0,M:missing,want:'TABLEAU_EMPTY'},{n:2,k:2,b:1,M:reject,want:'UNKNOWN'}]){
+   let B=new Mix.Work(100000000),Q=compileQuantifiedMerge(z.n,0,{gates:[],out:0},BigInt(z.k),z.b,B);
+   let q=solveStandardNestedOuter(Q,z.M,2,3,1,abi,B);
+   ck(q.status===z.want,'standard outer candidate receiver');rows.push({n:z.n,k:z.k,b:z.b,status:q.status,reason:q.reason??null})
+  }
+  return rows
+ }
+
  function standardTemplateCampaign(){
   let B=new Mix.Work(100000000),checks=0,counts={accept:0,nonaccept:0,incomplete:0},seed=60369;
   const rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n);
@@ -360,7 +374,12 @@ function kernel(Mix){
  // proof obligation. A concrete candidate additionally gets a paid
  // independent inner mismatch replay before it is promoted.
  function solveNestedOuter(Q,M,q,alphabet,T,B,prefix=[]){
-  const Z=compileNestedOuter(Q,M,q,alphabet,T,B);
+  return solveOuterTableau(Q,compileNestedOuter(Q,M,q,alphabet,T,B),B,prefix)
+ }
+ function solveStandardNestedOuter(Q,M,q,alphabet,T,abi,B,prefix=[]){
+  return solveOuterTableau(Q,compileStandardNestedOuter(Q,M,q,alphabet,T,abi,B),B,prefix)
+ }
+ function solveOuterTableau(Q,Z,B,prefix){
   ck(prefix.length<=Z.selectors.length&&prefix.every(b=>b===0||b===1),'selector prefix');
   const F=Z.F.concat(prefix.map((b,i)=>[b?Z.selectors[i]:-Z.selectors[i]]));
   B.pay(1+prefix.length);
@@ -631,7 +650,7 @@ function kernel(Mix){
   return {status:'WITNESS',gates:p.gates,out:p.out,...stats}
  }
 
- return {compileStandardNestedOuter,standardTemplateCampaign,nestedDecisionReference,nestedOuterCampaign,templateClockCampaign,solveNestedOuter,mismatchCookTemplate,materializeTemplate,innerMismatch,compileNestedOuter,nestedCampaign,compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
+ return {solveStandardNestedOuter,standardNestedOuterCampaign,compileStandardNestedOuter,standardTemplateCampaign,nestedDecisionReference,nestedOuterCampaign,templateClockCampaign,solveNestedOuter,mismatchCookTemplate,materializeTemplate,innerMismatch,compileNestedOuter,nestedCampaign,compileQuantifiedMerge,quantifiedReference,quantifiedSelfReduce,quantifiedCampaign,solveDemandFactorMerge,solveAffineFactorMerge,calibrationCampaign,calibratedNumbers,calibratedFailure,verifyCalibratedFailure,floorRoot,compile,recover,compileTerminal,recoverTerminal,recoverFailure,verifyFailure,terminalRun,standardReplay,standardAt,compileSamples,solveSamples,compileGlobalMerge,solveGlobalMerge,compileFactorMerge,solveFactorMerge}
 }
 function campaign(K,Mix,tape,enumK){
  const seq=n=>Array.from({length:n},(_,i)=>i),ck=(x,m)=>{if(!x)throw Error(m||"campaign")};let seed=103369,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)},tables=0,descriptions=0,coverage=0,solver=[],maxVariables=0,maxClauses=0;
