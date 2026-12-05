@@ -314,5 +314,63 @@ function standardScratchCampaign(){
  return {checks,cellChecks,counts,maxSteps}
 }
 
-module.exports={standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
-if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
+
+ // Actual archive integration: repeated standard-machine invocation
+ // on a scratch frame of n unary clock cells. The fixed control below
+ // resets the frame from each incoming bit and preserves the receipt
+ // separately from the caller's verdict. This is a simulator control,
+ // not a general MCSP routine.
+function standardScratchArchiveProgram(M){
+ const C=standardScratchCore(M),a=M.alphabet,blank=M.blank;
+ ck(a>=3&&blank===2);
+ const receipts=['RA','RN','RI'];
+ const states=[...C.states,'initHome','initClock','initFinish','prepare','reset','return','receiptA','receiptN','receiptI'];
+ return {states,data:[...C.data,...receipts],init:'initHome',update:'prepare',core:C,delta(q,s,b){
+  if(q==='initHome')return ['initClock',C.H(blank,1),1];
+  if(q==='initClock'){
+   if(s==='U')return ['initClock',C.P(blank,blank,0,1),1];
+   if(s==='_')return ['initFinish',C.P(blank,blank,0,1),1];
+   return ['reject',s,0]
+  }
+  if(q==='initFinish')return ['done','_',0];
+  if(q==='prepare')return ['reset',C.H(b,1),1];
+  if(q==='reset'){
+   if(s==='_')return ['return',s,-1];
+   let z=C.parse(s);if(z[0]!=='P')return ['reject',s,0];
+   return ['reset',C.P(blank,blank,0,1),1]
+  }
+  if(q==='return')return C.parse(s)[0]==='H'?[C.entry,s,0]:['return',s,-1];
+  if(q.startsWith('exit'))return ['receipt'+q.at(-1),s,0];
+  if(q.startsWith('receipt')){
+   if(C.parse(s)[0]==='H')return ['done','R'+q.at(-1),0];
+   return [q,s,-1]
+  }
+  return C.delta(q,s,b)
+ }}
+}
+function standardScratchArchiveCampaign(){
+ // A fixed table that visits both halves and rewrites the origin.
+ const M={states:3,alphabet:3,blank:2,initial:0,accept:1,step(q,a){
+  if(q===0)return [a===0?1:2,a,-1];
+  if(q===1)return [1,1,1];
+  if(q===2)return [2,0,1]
+ }},P=standardScratchArchiveProgram(M),A=compile(P);
+ let rows=[],calls=0;
+ for(let n=1;n<=7;n++){
+  let word=seq(2**n).map(i=>i%2),reads=0;
+  let z=run(A,word,10000000,({q,head,tape})=>{
+   if(A.states[q][0]!=='read')return;
+   if(reads>0){
+    const actual=A.symbols[tape.get(head)??2][2],want=word[reads-1]===0?'RA':'RN';
+    ck(actual===want,'repeated scratch result after relocation');calls++;
+   }
+   reads++
+  });
+  ck(z.answer===true&&reads===word.length+1,'all archive subcalls returned');
+  rows.push({n,N:word.length,steps:z.steps,maxScratch:z.maxScratch,calls:reads-1})
+ }
+ return {states:A.states.length,symbols:A.symbols.length,calls,rows}
+}
+
+module.exports={standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
