@@ -939,6 +939,85 @@ theorem addressWireWithTerminal_exact (n : ℕ) (a w : ℂ)
       compileInstructions_semantics]
   rw [h]
 
+-- Sequential amplitude-state replay of the actual terminal pair
+-- swaps. Each operation pulls back exactly two word coordinates.
+-- The prefix commutation theorem pays the order of composition;
+-- an arbitrary list of swaps need not commute.
+theorem swapAddress_bound (n a b x : ℕ)
+    (ha : a<n) (hb : b<n) (hx : x<n) :
+    swapAddress a b x<n := by
+  unfold swapAddress
+  split_ifs <;> omega
+
+theorem swapPrefix_commute (n k x : ℕ) (hk : 2*(k+1)≤n) (hx : x<n) :
+    swapPrefix n k (swapAddress k (n-1-k) x) =
+      swapAddress k (n-1-k) (swapPrefix n k x) := by
+  have h0 : k<n := by omega
+  have h1 : n-1-k<n := by omega
+  rw [swapPrefix_exact n k _ (by omega) (swapAddress_bound n _ _ _ h0 h1 hx),
+      swapPrefix_exact n k x (by omega) hx]
+  unfold swapAddress
+  split_ifs <;> omega
+
+def pairSwapWord (n a b : ℕ) (ha : a<n) (hb : b<n) (x : Word n) : Word n :=
+  fun i => x ⟨swapAddress a b i.val,swapAddress_bound n a b i.val ha hb i.isLt⟩
+
+def prefixWord (n k : ℕ) (hk : 2*k≤n) (x : Word n) : Word n :=
+  fun i => x ⟨swapPrefix n k i.val,by
+    rw [swapPrefix_exact n k i.val hk i.isLt]
+    split_ifs <;> omega⟩
+
+def terminalReplay (n : ℕ) : (k : ℕ) → 2*k≤n → WireOperator n
+  | 0, _ => id
+  | k+1, hk => fun v x =>
+      terminalReplay n k (by omega) v
+        (pairSwapWord n k (n-1-k) (by omega) (by omega) x)
+
+theorem terminalReplay_prefix (n k : ℕ) (hk : 2*k≤n)
+    (v : State n) (x : Word n) :
+    terminalReplay n k hk v x = v (prefixWord n k hk x) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [terminalReplay,ih (by omega)]
+    congr 1
+    funext i
+    unfold prefixWord pairSwapWord
+    congr 1
+    apply Fin.ext
+    change swapAddress k (n-1-k) (swapPrefix n k i.val) =
+      swapPrefix n (k+1) i.val
+    rfl
+
+theorem terminalReplay_exact (n : ℕ) (v : State n) (x : Word n) :
+    terminalReplay n (n/2) (by omega) v x = v (swappedWord n x) := by
+  rw [terminalReplay_prefix]
+  congr 1
+  funext i
+  unfold prefixWord swappedWord
+  congr 1
+  apply Fin.ext
+  rw [reversalAddresses_action n i.val i.isLt,swapPrefix_full n i.val i.isLt]
+
+-- The complete sequential semantic replay, including terminal
+-- swaps, uses the ordinary input chart for its final readout.
+def sequentialAddressWire (n : ℕ) (a w : ℂ) (v : Fin (2^n) → ℂ)
+    (y : Fin (2^n)) : ℂ :=
+  terminalReplay n (n/2) (by omega)
+    (replay ((addressTrace n).map (tagOp n a w))
+      (fun x => v (wordEquiv n x))) ((wordEquiv n).symm y)
+
+theorem sequentialAddressWire_exact (n : ℕ) (a w : ℂ)
+    (v : Fin (2^n) → ℂ) (y : Fin (2^n)) :
+    sequentialAddressWire n a w v y = indexedWire n a w v y := by
+  unfold sequentialAddressWire
+  rw [terminalReplay_exact]
+  exact addressWireWithTerminal_exact n a w v y
+
+#print axioms terminalReplay_prefix
+#print axioms terminalReplay_exact
+#print axioms sequentialAddressWire_exact
+
 #print axioms addressWireWithTerminal_exact
 
 #print axioms swappedWord_readout
