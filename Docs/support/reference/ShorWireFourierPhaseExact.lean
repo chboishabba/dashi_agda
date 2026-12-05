@@ -657,6 +657,63 @@ theorem addressReplay_fourier (n : ℕ) (a w : ℂ) (h : WireRoot n w)
 #print axioms addressReplay_fourier
 
 #print axioms addressTrace_flat
+-- Axis-permutation geometry: the C3 cube donor already separates
+-- tensor transforms from involutive axis transposition. Here the
+-- same separation pays the arbitrary-length terminal address chart,
+-- without identifying the C3 product group with a cyclic 2^n group.
+def swapAddress (a b x : ℕ) : ℕ :=
+  if x=a then b else if x=b then a else x
+
+def swapPrefix (n : ℕ) : ℕ → ℕ → ℕ
+  | 0, x => x
+  | k+1, x => swapAddress k (n-1-k) (swapPrefix n k x)
+
+theorem swapPrefix_exact (n k x : ℕ) (hk : 2*k ≤ n) (hx : x<n) :
+    swapPrefix n k x =
+      if x<k ∨ n-k≤x then n-1-x else x := by
+  induction k with
+  | zero => simp [swapPrefix,not_le_of_gt hx]
+  | succ k ih =>
+    rw [swapPrefix,ih (by omega)]
+    unfold swapAddress
+    split_ifs <;> omega
+
+theorem swapPrefix_full (n x : ℕ) (hx : x<n) :
+    swapPrefix n (n/2) x = n-1-x := by
+  rw [swapPrefix_exact n (n/2) x (by omega) hx]
+  split_ifs <;> omega
+
+def replayAddressPairs (pairs : List (ℕ × ℕ)) (x : ℕ) : ℕ :=
+  pairs.foldl (fun i p => swapAddress p.1 p.2 i) x
+
+theorem replayAddressPrefix (n k x : ℕ) :
+    replayAddressPairs ((List.range k).map (fun i => (i,n-1-i))) x =
+      swapPrefix n k x := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    simp only [List.range_succ,List.map_append,List.map_cons,List.map_nil,
+      replayAddressPairs,List.foldl_append,List.foldl_cons,List.foldl_nil]
+    change swapAddress k (n-1-k)
+      (replayAddressPairs ((List.range k).map (fun i => (i,n-1-i))) x) = _
+    rw [ih]
+    rfl
+
+theorem reversalAddresses_action (n x : ℕ) (hx : x<n) :
+    replayAddressPairs (reversalAddresses n) x = n-1-x := by
+  rw [reversalAddresses,replayAddressPrefix,swapPrefix_full n x hx]
+
+theorem reversalAddresses_involutive (n x : ℕ) (hx : x<n) :
+    replayAddressPairs (reversalAddresses n)
+      (replayAddressPairs (reversalAddresses n) x) = x := by
+  rw [reversalAddresses_action n x hx,
+    reversalAddresses_action n (n-1-x) (by omega)]
+  omega
+
+#print axioms swapPrefix_exact
+#print axioms reversalAddresses_action
+#print axioms reversalAddresses_involutive
+
 #print axioms reversalAddresses_count
 #print axioms compileInstructions_semantics
 #print axioms instructionReplay_fourier
