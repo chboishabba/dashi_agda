@@ -53,7 +53,7 @@ module DASHI.Physics.YangMills.BalabanTopDownStrictContractionBudgetExact where
 open import Agda.Builtin.Equality using (_≡_)
 open import Data.Integer.Base using (+_)
 open import Data.Rational.Base as ℚ using
-  (ℚ; 0ℚ; 1ℚ; _+_; _*_; _≤_; _<_; _/_)
+  (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; _≤_; _<_; _/_)
 import Data.Rational.Properties as ℚP
 open ℚP using (_<?_)
 import Data.Rational.Tactic.RingSolver as ℚRing
@@ -161,3 +161,93 @@ physicalSameNormSmallBelowHalfLevel = conditional
 
 physicalSameNormLargeStrictlyBelowHalfLevel : ProofLevel
 physicalSameNormLargeStrictlyBelowHalfLevel = conditional
+
+
+------------------------------------------------------------------------
+-- Retained/relative feedback on the actual corrected norm, rather than
+-- requiring each block independently to be a contraction in the old norm.
+-- Classical two-by-two positive majorant / nonsingular M-matrix identity.
+-- This is the explicit adjugate weight, including zero cross-couplings.
+-- The actual four operator caps must come from the selected RG derivative.
+------------------------------------------------------------------------
+
+retainedWeight relativeWeight feedbackMargin : ℚ → ℚ → ℚ → ℚ → ℚ
+retainedWeight a b c d = 1ℚ - d + b
+relativeWeight a b c d = 1ℚ - a + c
+feedbackMargin a b c d = (1ℚ - a) * (1ℚ - d) - b * c
+
+retainedFeedbackBalance : ∀ a b c d →
+  (a * retainedWeight a b c d + b * relativeWeight a b c d)
+    + feedbackMargin a b c d ≡ retainedWeight a b c d
+retainedFeedbackBalance = ℚRing.solve-∀
+
+relativeFeedbackBalance : ∀ a b c d →
+  (c * retainedWeight a b c d + d * relativeWeight a b c d)
+    + feedbackMargin a b c d ≡ relativeWeight a b c d
+relativeFeedbackBalance = ℚRing.solve-∀
+
+-- Each component has the SAME additive headroom, without any division
+-- or a positive cross-coupling hypothesis.
+strictFromPositiveFeedbackMargin : ∀ row weight margin →
+  row + margin ≡ weight → 0ℚ < margin → row < weight
+strictFromPositiveFeedbackMargin row weight margin balance positive =
+  subst (λ upper → row < upper) balance
+    (subst (λ lower → lower < row + margin) (ℚP.+-identityʳ row)
+      (ℚP.+-mono-≤-< ℚP.≤-refl positive))
+
+retainedFeedbackRowStrict : ∀ a b c d →
+  0ℚ < feedbackMargin a b c d →
+  a * retainedWeight a b c d + b * relativeWeight a b c d
+    < retainedWeight a b c d
+retainedFeedbackRowStrict a b c d positive =
+  strictFromPositiveFeedbackMargin _ _ _
+    (retainedFeedbackBalance a b c d) positive
+
+relativeFeedbackRowStrict : ∀ a b c d →
+  0ℚ < feedbackMargin a b c d →
+  c * retainedWeight a b c d + d * relativeWeight a b c d
+    < relativeWeight a b c d
+relativeFeedbackRowStrict a b c d positive =
+  strictFromPositiveFeedbackMargin _ _ _
+    (relativeFeedbackBalance a b c d) positive
+
+-- Scale the same weights to obtain the exact componentwise invariant
+-- radius budget. Nonlinear corrections and exceptional reinjection must
+-- fit the actual radius*margin on both components.
+retainedRadiusBalance : ∀ a b c d radius →
+  (a * (radius * retainedWeight a b c d)
+    + b * (radius * relativeWeight a b c d))
+    + radius * feedbackMargin a b c d
+    ≡ radius * retainedWeight a b c d
+retainedRadiusBalance = ℚRing.solve-∀
+
+relativeRadiusBalance : ∀ a b c d radius →
+  (c * (radius * retainedWeight a b c d)
+    + d * (radius * relativeWeight a b c d))
+    + radius * feedbackMargin a b c d
+    ≡ radius * relativeWeight a b c d
+relativeRadiusBalance = ℚRing.solve-∀
+
+retainedRadiusFits : ∀ a b c d radius injection →
+  injection ≤ radius * feedbackMargin a b c d →
+  a * (radius * retainedWeight a b c d)
+    + b * (radius * relativeWeight a b c d) + injection
+    ≤ radius * retainedWeight a b c d
+retainedRadiusFits a b c d radius injection bound =
+  subst (λ upper →
+      a * (radius * retainedWeight a b c d)
+        + b * (radius * relativeWeight a b c d) + injection ≤ upper)
+    (retainedRadiusBalance a b c d radius)
+    (ℚP.+-mono-≤ ℚP.≤-refl bound)
+
+relativeRadiusFits : ∀ a b c d radius injection →
+  injection ≤ radius * feedbackMargin a b c d →
+  c * (radius * retainedWeight a b c d)
+    + d * (radius * relativeWeight a b c d) + injection
+    ≤ radius * relativeWeight a b c d
+relativeRadiusFits a b c d radius injection bound =
+  subst (λ upper →
+      c * (radius * retainedWeight a b c d)
+        + d * (radius * relativeWeight a b c d) + injection ≤ upper)
+    (relativeRadiusBalance a b c d radius)
+    (ℚP.+-mono-≤ ℚP.≤-refl bound)

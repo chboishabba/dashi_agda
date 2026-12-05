@@ -49,14 +49,11 @@ SUNPeriodicGauge :
 SUNPeriodicGauge theory n =
   Bond.PeriodicSiteGauge n (SUN.SUNMatrixElement theory)
 
-periodicSUNLinkGroup :
-  ∀ {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex) →
-  Bond.ExactLinkGroup (SUN.SUNMatrixElement theory)
-periodicSUNLinkGroup theory =
-  let group : Core.Group (SUN.SUNMatrixElement theory)
-      group = SUN.sunMatrixGroup theory
-  in record
+-- The original signed-link algebra is group-parametric.
+periodicGroupLinkGroup :
+  ∀ {Carrier : Set} → Core.Group Carrier → Bond.ExactLinkGroup Carrier
+periodicGroupLinkGroup group =
+  record
     { identity = Core.identity group
     ; multiply = Core.multiply group
     ; inverse = Core.inverse group
@@ -68,6 +65,13 @@ periodicSUNLinkGroup theory =
     ; inverseProduct = λ x y → sym (Inner.inverseProduct group x y)
     ; inverseInverse = Derived.inverseInvolutive group
     }
+
+
+periodicSUNLinkGroup :
+  ∀ {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex) →
+  Bond.ExactLinkGroup (SUN.SUNMatrixElement theory)
+periodicSUNLinkGroup theory = periodicGroupLinkGroup (SUN.sunMatrixGroup theory)
 
 periodicSUNRealization :
   ∀ {Matrix Complex : Set} {N : Nat}

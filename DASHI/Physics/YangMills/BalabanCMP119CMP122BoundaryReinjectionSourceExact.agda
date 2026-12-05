@@ -40,6 +40,7 @@ module DASHI.Physics.YangMills.BalabanCMP119CMP122BoundaryReinjectionSourceExact
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.List using (List)
+open import Data.List.Membership.Propositional using (_∈_)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 
@@ -53,13 +54,17 @@ record CMP119BoundaryTermClass
     GaugeInvariant : BoundaryTerm → Set
     ExponentiallyLocalized : Scale → Polymer → BoundaryTerm → Set
 
+    -- Only the listed physical B-terms have the source estimates.
     analyticOnInductiveDomain : ∀ scale polymer term →
+      term ∈ boundaryTerms scale polymer →
       AnalyticOn term (domain scale polymer)
 
     gaugeInvariant : ∀ scale polymer term →
+      term ∈ boundaryTerms scale polymer →
       GaugeInvariant term
 
     exponentiallyLocalized : ∀ scale polymer term →
+      term ∈ boundaryTerms scale polymer →
       ExponentiallyLocalized scale polymer term
 
 open CMP119BoundaryTermClass public
@@ -79,7 +84,50 @@ record CMP122BoundaryReinjectionStep
     generatedTermsAdmissible : ∀ scale polymer →
       GeneratedTermsAdmissible scale polymer (generated scale polymer)
 
+    -- Actual generated list must belong to the next source B-list, with
+    -- polymer indexing the SELECTED OUTPUT support. This is the literal
+    -- reinjection dictionary, not an independent admissibility predicate.
+    generatedTermInNextBoundary : ∀ scale polymer term →
+      term ∈ generated scale polymer →
+      term ∈ boundaryTerms sourceClass (nextScale scale) polymer
+
 open CMP122BoundaryReinjectionStep public
+
+generatedBoundaryTermAnalytic :
+  ∀ {Scale Polymer BoundaryTerm AnalyticDomain : Set}
+    {sourceClass : CMP119BoundaryTermClass
+      Scale Polymer BoundaryTerm AnalyticDomain}
+    (step : CMP122BoundaryReinjectionStep sourceClass)
+    scale polymer term →
+  term ∈ generated step scale polymer →
+  AnalyticOn sourceClass term (domain sourceClass (nextScale step scale) polymer)
+generatedBoundaryTermAnalytic {sourceClass = sourceClass} step scale polymer term listed =
+  analyticOnInductiveDomain sourceClass (nextScale step scale) polymer term
+    (generatedTermInNextBoundary step scale polymer term listed)
+
+generatedBoundaryTermGaugeInvariant :
+  ∀ {Scale Polymer BoundaryTerm AnalyticDomain : Set}
+    {sourceClass : CMP119BoundaryTermClass
+      Scale Polymer BoundaryTerm AnalyticDomain}
+    (step : CMP122BoundaryReinjectionStep sourceClass)
+    scale polymer term →
+  term ∈ generated step scale polymer →
+  GaugeInvariant sourceClass term
+generatedBoundaryTermGaugeInvariant {sourceClass = sourceClass} step scale polymer term listed =
+  gaugeInvariant sourceClass (nextScale step scale) polymer term
+    (generatedTermInNextBoundary step scale polymer term listed)
+
+generatedBoundaryTermLocalized :
+  ∀ {Scale Polymer BoundaryTerm AnalyticDomain : Set}
+    {sourceClass : CMP119BoundaryTermClass
+      Scale Polymer BoundaryTerm AnalyticDomain}
+    (step : CMP122BoundaryReinjectionStep sourceClass)
+    scale polymer term →
+  term ∈ generated step scale polymer →
+  ExponentiallyLocalized sourceClass (nextScale step scale) polymer term
+generatedBoundaryTermLocalized {sourceClass = sourceClass} step scale polymer term listed =
+  exponentiallyLocalized sourceClass (nextScale step scale) polymer term
+    (generatedTermInNextBoundary step scale polymer term listed)
 
 cmp119BoundaryAnalyticityAndDecayLevel : ProofLevel
 cmp119BoundaryAnalyticityAndDecayLevel = standardImported

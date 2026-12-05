@@ -24,12 +24,16 @@ module DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Sigma using (Σ; _,_)
+open import Data.Empty using (⊥)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Vec.Base using (Vec; []; _∷_)
-open import Relation.Binary.PropositionalEquality using (trans)
+open import Relation.Binary.PropositionalEquality using (trans; sym; subst)
 
 open import DASHI.Foundations.RealAnalysisAxioms using
-  (ℝ; 0ℝ; _+ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_)
+  (ℝ; 0ℝ; _+ℝ_; _-ℝ_; _*ℝ_; _≤ℝ_; _<ℝ_;
+   subNonnegative; subAddCancel; +-comm; +-identityʳ; +-mono-≤;
+   ≤ℝ-refl; ≤ℝ-trans; notLeOfLt)
 
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
 
@@ -154,3 +158,52 @@ productIntegralStrictlyPositive {n = suc n}
         source strict
         (λ tail → observable (link ∷ tail))
         (λ tail → pointwise (link ∷ tail)))
+
+
+------------------------------------------------------------------------
+-- NO-GO for the unrestricted legacy total functional as physical Haar.
+-- A compact positive-dimensional Lie group has disjoint open supports
+-- of continuous nonnegative bumps b_i, each Haar integral one. Their
+-- pointwise sum f is finite at each point but has infinite integral.
+-- Finite sums dominate any prescribed real integral threshold while
+-- lying below f. Positive linearity on ALL functions would assign f a
+-- finite real greater than every threshold, contradiction.
+-- See actual-group RP proof note for the explicit mathematical witnesses.
+-- This source lemma does not assume total Haar or add a new real axiom.
+------------------------------------------------------------------------
+oneIntegralMonotone :
+  ∀ {Link : Set} {source : Product.OneLinkProductHaar Link}
+    (laws : OneLinkOrderedHaarAlgebra source)
+    (left right : Link → ℝ) →
+    (∀ x → left x ≤ℝ right x) →
+    Product.integrateOne source left ≤ℝ Product.integrateOne source right
+oneIntegralMonotone {source = source} laws left right below =
+  let
+    difference = λ x → right x -ℝ left x
+    a = Product.integrateOne source left
+    b = Product.integrateOne source difference
+    bNN = onePositive laws difference (λ x → subNonnegative (below x))
+    sumEq = trans (sym (oneAdd laws left difference))
+      (Product.integrateCongruent source _ _
+        (λ x → trans (+-comm (left x) (difference x))
+          (subAddCancel (right x) (left x))))
+  in subst (λ upper → a ≤ℝ upper) sumEq
+    (subst (λ lower → lower ≤ℝ a +ℝ b) (+-identityʳ a)
+      (+-mono-≤ ≤ℝ-refl bNN))
+
+noTotalPositiveHaarExtension :
+  ∀ {Link : Set} {source : Product.OneLinkProductHaar Link}
+    (laws : OneLinkOrderedHaarAlgebra source)
+    (majorant : Link → ℝ)
+    (tests : Nat → Link → ℝ)
+    (lower : Nat → ℝ) →
+    (∀ n x → tests n x ≤ℝ majorant x) →
+    (∀ n → lower n ≤ℝ Product.integrateOne source (tests n)) →
+    (∀ R → Σ Nat (λ n → R <ℝ lower n)) →
+    ⊥
+noTotalPositiveHaarExtension {source = source} laws majorant tests lower
+    dominated lowerIntegral escapes with escapes (Product.integrateOne source majorant)
+... | n , strict =
+  notLeOfLt strict
+    (≤ℝ-trans (lowerIntegral n)
+      (oneIntegralMonotone laws (tests n) majorant (dominated n)))

@@ -34,6 +34,11 @@ module DASHI.Physics.YangMills.YMClayNativeC3AdjacentSortProgramExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 import Data.Vec.Base as Vec
+open import Agda.Builtin.List using (List; []; _∷_)
+open import Data.Empty using (⊥; ⊥-elim)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; subst; trans)
+import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
+import DASHI.Physics.YangMills.BalabanFiniteEnumerationDistinctExact as Unique
 
 import DASHI.Physics.YangMills.BalabanPeriodicTorus4Carrier as Torus
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
@@ -131,3 +136,109 @@ constructedNativeC3AllVectors :
 constructedNativeC3AllVectors proof values =
   Single.singleVectorC3ImpliesAllVectors
     (constructedNativeC3Certificate proof) values
+
+------------------------------------------------------------------------
+-- Generic proof-directed extension of the existing adjacent bubble sort.
+-- Reuse actual enumeration membership instead of an unproved search.
+-- Same fixHead/swapHead language; no additional measure assumption.
+-- Original DASHI Haar and codec owners retained.
+------------------------------------------------------------------------
+
+labelsOf : ∀ {A : Set} {n} → Vec.Vec A n → List A
+labelsOf Vec.[] = []
+labelsOf (x Vec.∷ xs) = x ∷ labelsOf xs
+
+labelsOfListValues : ∀ {A : Set} (xs : List A) →
+  labelsOf (Codec.listValues xs (λ x → x)) ≡ xs
+labelsOfListValues [] = refl
+labelsOfListValues (x ∷ xs) = cong (x ∷_) (labelsOfListValues xs)
+
+labelsOfCast : ∀ {A : Set} {n m} (eq : n ≡ m) (xs : Vec.Vec A n) →
+  labelsOf (subst (Vec.Vec A) eq xs) ≡ labelsOf xs
+labelsOfCast refl xs = refl
+
+pullMember : ∀ {A : Set} {n} {x : A} (source : Vec.Vec A n) →
+  x Torus.∈ labelsOf source → Product.LinkPermutation n
+pullMember Vec.[] ()
+pullMember (h Vec.∷ tail) Torus.here = Product.identity
+pullMember (h Vec.∷ Vec.[]) (Torus.there ())
+pullMember (h Vec.∷ (j Vec.∷ tail)) (Torus.there member) =
+  Product.compose Product.swapHead
+    (Product.fixHead (pullMember (j Vec.∷ tail) member))
+
+pullMemberHead : ∀ {A : Set} {n} {x : A}
+    (source : Vec.Vec A (suc n)) (member : x Torus.∈ labelsOf source) →
+  Vec.head (Product.permuteLinks (pullMember source member) source) ≡ x
+pullMemberHead (h Vec.∷ tail) Torus.here = refl
+pullMemberHead (h Vec.∷ Vec.[]) (Torus.there ())
+pullMemberHead (h Vec.∷ (j Vec.∷ tail)) (Torus.there member)
+  with Product.permuteLinks (pullMember (j Vec.∷ tail) member) (j Vec.∷ tail)
+     | pullMemberHead (j Vec.∷ tail) member
+... | h' Vec.∷ tail' | eq = eq
+
+permuteMemberForward : ∀ {A : Set} {n} {x : A}
+    (program : Product.LinkPermutation n) (source : Vec.Vec A n) →
+  x Torus.∈ labelsOf source →
+  x Torus.∈ labelsOf (Product.permuteLinks program source)
+permuteMemberForward Product.identity source member = member
+permuteMemberForward (Product.compose p q) source member =
+  permuteMemberForward p (Product.permuteLinks q source)
+    (permuteMemberForward q source member)
+permuteMemberForward (Product.fixHead p) (h Vec.∷ tail) Torus.here = Torus.here
+permuteMemberForward (Product.fixHead p) (h Vec.∷ tail) (Torus.there member) =
+  Torus.there (permuteMemberForward p tail member)
+permuteMemberForward Product.swapHead (h Vec.∷ (j Vec.∷ tail)) Torus.here =
+  Torus.there Torus.here
+permuteMemberForward Product.swapHead (h Vec.∷ (j Vec.∷ tail)) (Torus.there Torus.here) =
+  Torus.here
+permuteMemberForward Product.swapHead (h Vec.∷ (j Vec.∷ tail))
+    (Torus.there (Torus.there member)) = Torus.there (Torus.there member)
+
+dropDifferentHead : ∀ {A : Set} {n} {x : A} (source : Vec.Vec A (suc n)) →
+  (x ≡ Vec.head source → ⊥) → x Torus.∈ labelsOf source →
+  x Torus.∈ labelsOf (Vec.tail source)
+dropDifferentHead (h Vec.∷ tail) notHead Torus.here = ⊥-elim (notHead refl)
+dropDifferentHead (h Vec.∷ tail) notHead (Torus.there member) = member
+
+fixHeadActs : ∀ {A : Set} {n} (p : Product.LinkPermutation n)
+    (v : Vec.Vec A (suc n)) →
+  Product.permuteLinks (Product.fixHead p) v ≡
+    Vec.head v Vec.∷ Product.permuteLinks p (Vec.tail v)
+fixHeadActs p (h Vec.∷ tail) = refl
+
+record CertifiedReordering {A : Set} {n}
+    (source target : Vec.Vec A n) : Set where
+  field
+    reorderProgram : Product.LinkPermutation n
+    reorderExact : Product.permuteLinks reorderProgram source ≡ target
+open CertifiedReordering public
+
+-- Equal lengths, target distinctness, and target membership inclusion
+-- suffice. Source distinctness is not an additional premise.
+certifiedReorder : ∀ {A : Set} {n}
+    (target source : Vec.Vec A n) →
+  Unique.DuplicateFree (labelsOf target) →
+  (∀ {x} → x Torus.∈ labelsOf target → x Torus.∈ labelsOf source) →
+  CertifiedReordering source target
+certifiedReorder Vec.[] Vec.[] Unique.[]-free included =
+  record { reorderProgram = Product.identity ; reorderExact = refl }
+certifiedReorder (desired Vec.∷ wantedTail) source
+    (Unique._∷-free_ absent distinctTail) included =
+  let
+    selected = included Torus.here
+    bubble = pullMember source selected
+    moved = Product.permuteLinks bubble source
+    firstExact = pullMemberHead source selected
+    tailIncluded : ∀ {x} → x Torus.∈ labelsOf wantedTail →
+      x Torus.∈ labelsOf (Vec.tail moved)
+    tailIncluded member = dropDifferentHead moved
+      (λ eq → absent (subst (λ z → z Torus.∈ labelsOf wantedTail)
+        (trans eq firstExact) member))
+      (permuteMemberForward bubble source (included (Torus.there member)))
+    continuation = certifiedReorder wantedTail (Vec.tail moved)
+      distinctTail tailIncluded
+  in record
+    { reorderProgram = Product.compose (Product.fixHead (reorderProgram continuation)) bubble
+    ; reorderExact = trans (fixHeadActs (reorderProgram continuation) moved)
+        (cong₂ Vec._∷_ firstExact (reorderExact continuation))
+    }

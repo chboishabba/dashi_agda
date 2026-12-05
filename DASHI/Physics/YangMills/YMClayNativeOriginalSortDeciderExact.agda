@@ -27,6 +27,7 @@ import DASHI.Physics.YangMills.YMClayNativeOriginalSortMembershipCorrectExact as
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Product
 import DASHI.Physics.YangMills.YMClayNativeSideFourPairSpectatorSortProgramExact as Pairs
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 
 -- The native finite Bond membership is DECIDABLE using exactly the old
 -- originalBondDecide, with constructive negative evidence.
@@ -101,30 +102,39 @@ originalC3CanonicalFromBoolean closed =
   Proof.originalSortToTargetCorrect
     (proofFromYes originalC3SelectableDecision closed)
 
+module GroupDecide
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+  where
+
+  originalPairSelectableDecision :
+    (lengthCheck : Pairs.GroupSort.originalPairSpectatorLengthGoal groupHere) →
+    Torus.Dec (Proof.AllSelectable
+      (Pairs.GroupSort.originalPairSpectatorTargetVector groupHere lengthCheck)
+      Single.canonicalLabelVector)
+  originalPairSelectableDecision lengthCheck =
+    decideAllSelectable
+      (Pairs.GroupSort.originalPairSpectatorTargetVector groupHere lengthCheck)
+      Single.canonicalLabelVector
+
+  originalPairSelectableBooleanGoal :
+    (lengthCheck : Pairs.GroupSort.originalPairSpectatorLengthGoal groupHere) → Set
+  originalPairSelectableBooleanGoal lengthCheck =
+    isYes (originalPairSelectableDecision lengthCheck) ≡ true
+
+  originalPairCanonicalFromBoolean :
+    (lengthCheck : Pairs.GroupSort.originalPairSpectatorLengthGoal groupHere) →
+    originalPairSelectableBooleanGoal lengthCheck →
+    Pairs.GroupSort.originalPairSpectatorCanonicalLabelGoal groupHere lengthCheck
+  originalPairCanonicalFromBoolean lengthCheck closed =
+    Proof.originalSortToTargetCorrect
+      (proofFromYes (originalPairSelectableDecision lengthCheck) closed)
+
+
+-- Original geometry is identical for the historical matrix carrier.
 module _
     {Matrix Complex : Set} {N : Nat}
     (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
   where
 
-  originalPairSelectableDecision :
-    (lengthCheck : Pairs.originalPairSpectatorLengthGoal theory) →
-    Torus.Dec (Proof.AllSelectable
-      (Pairs.originalPairSpectatorTargetVector theory lengthCheck)
-      Single.canonicalLabelVector)
-  originalPairSelectableDecision lengthCheck =
-    decideAllSelectable
-      (Pairs.originalPairSpectatorTargetVector theory lengthCheck)
-      Single.canonicalLabelVector
-
-  originalPairSelectableBooleanGoal :
-    (lengthCheck : Pairs.originalPairSpectatorLengthGoal theory) → Set
-  originalPairSelectableBooleanGoal lengthCheck =
-    isYes (originalPairSelectableDecision lengthCheck) ≡ true
-
-  originalPairCanonicalFromBoolean :
-    (lengthCheck : Pairs.originalPairSpectatorLengthGoal theory) →
-    originalPairSelectableBooleanGoal lengthCheck →
-    Pairs.originalPairSpectatorCanonicalLabelGoal theory lengthCheck
-  originalPairCanonicalFromBoolean lengthCheck closed =
-    Proof.originalSortToTargetCorrect
-      (proofFromYes (originalPairSelectableDecision lengthCheck) closed)
+  open GroupDecide (SUN.sunMatrixGroup theory) public

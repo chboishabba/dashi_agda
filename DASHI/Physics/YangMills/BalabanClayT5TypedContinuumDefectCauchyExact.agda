@@ -28,11 +28,12 @@ module DASHI.Physics.YangMills.BalabanClayT5TypedContinuumDefectCauchyExact wher
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Nat.Base using (_+_)
-open import Data.Nat.Properties using (+-comm)
+open import Data.Nat.Properties using (+-comm; +-suc; +-identityʳ)
 open import Data.Rational.Base as ℚ using
   (ℚ; 0ℚ; _+_; _-_; _≤_; ∣_∣)
 import Data.Rational.Properties as ℚP
-open import Relation.Binary.PropositionalEquality using (subst; sym)
+open import Relation.Binary.PropositionalEquality using (subst; sym; trans; cong)
+import Data.Rational.Tactic.RingSolver as Ring
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Analysis.CanonicalRationalMetric as Metric
@@ -77,6 +78,84 @@ open TypedContinuumDefectCauchyData public
 ------------------------------------------------------------------------
 -- Absolute finite defect sum.
 ------------------------------------------------------------------------
+
+-- Do not ask the source to prove every finite signed telescope again.
+-- Its actual adjacent expectation difference determines the defect; the
+-- only quantitative input is the absolute bound on that same difference.
+actualAdjacentDefect :
+  ∀ {Observable : Set} →
+  (Nat → Observable → ℚ) → Nat → Observable → ℚ
+actualAdjacentDefect E cutoff observable =
+  E cutoff observable - E (suc cutoff) observable
+
+actualAdjacentDefectTelescopes :
+  ∀ {Observable : Set} (E : Nat → Observable → ℚ) start count observable →
+  E start observable - E (advance start count) observable
+  ≡ Sum.defectPartial (λ cutoff → actualAdjacentDefect E cutoff observable) start count
+actualAdjacentDefectTelescopes E start zero observable
+  rewrite +-identityʳ start = Ring.solve-∀ (E start observable)
+actualAdjacentDefectTelescopes E start (suc count) observable
+  rewrite +-suc start count =
+  trans
+    (Ring.solve-∀ (E start observable) (E (suc start) observable)
+      (E (advance (suc start) count) observable))
+    (cong (λ rest → actualAdjacentDefect E start observable + rest)
+      (actualAdjacentDefectTelescopes E (suc start) count observable))
+
+typedContinuumDefectFromActualAdjacent :
+  ∀ {Observable : Set} (E : Nat → Observable → ℚ) →
+  (∀ cutoff observable →
+    ∣ actualAdjacentDefect E cutoff observable ∣ ≤ Tail.rootedShellTail cutoff) →
+  TypedContinuumDefectCauchyData Observable
+typedContinuumDefectFromActualAdjacent E absoluteBound = record
+  { expectation = E
+  ; oneStepDefect = actualAdjacentDefect E
+  ; oneStepDefectAbsoluteBound = absoluteBound
+  ; telescopingExpectationDifferenceExact = actualAdjacentDefectTelescopes E
+  }
+
+-- A non-dyadic actual RG estimate may be paid by the existing decreasing
+-- source coordinate (e.g. the squared-coupling reciprocal plus regulator).
+-- This is the same expectation telescope, NOT an assumption of a geometric
+-- tail for an asymptotically free g² clock.
+rationalSelfDifferenceZero : ∀ x → x - x ≡ 0ℚ
+rationalSelfDifferenceZero = Ring.solve-∀
+
+expectationDifferencePaidByCoordinate :
+  ∀ {Observable : Set} (E : Nat → Observable → ℚ)
+    (coordinate : Nat → Observable → ℚ) →
+  (∀ cutoff observable →
+    ∣ actualAdjacentDefect E cutoff observable ∣ + coordinate (suc cutoff) observable
+    ≤ coordinate cutoff observable) →
+  ∀ start count observable →
+  ∣ E start observable - E (advance start count) observable ∣
+    + coordinate (advance start count) observable ≤ coordinate start observable
+expectationDifferencePaidByCoordinate E coordinate step start zero observable
+  rewrite +-identityʳ start
+        | rationalSelfDifferenceZero (E start observable)
+        | Metric.absZeroℚ
+        | ℚP.+-identityˡ (coordinate start observable) = ℚP.≤-refl
+expectationDifferencePaidByCoordinate E coordinate step start (suc count) observable
+  rewrite +-suc start count =
+  let
+    first = ∣ actualAdjacentDefect E start observable ∣
+    next = suc start
+    endpoint = advance next count
+    rest = ∣ E next observable - E endpoint observable ∣
+    tail = coordinate endpoint observable
+    triangle = Metric.absDifferenceTriangle
+      (E start observable) (E next observable) (E endpoint observable)
+    associated : (first + rest) + tail ≡ first + (rest + tail)
+    associated = ℚP.+-assoc first rest tail
+    tailPaid = expectationDifferencePaidByCoordinate E coordinate step next count observable
+    summed : first + (rest + tail) ≤ first + coordinate next observable
+    summed = ℚP.+-mono-≤ ℚP.≤-refl tailPaid
+  in
+  ℚP.≤-trans
+    (subst (λ bound →
+      ∣ E start observable - E endpoint observable ∣ + tail ≤ bound)
+      associated (ℚP.+-mono-≤ triangle ℚP.≤-refl))
+    (ℚP.≤-trans summed (step start observable))
 
 absoluteDefectPartialBelowFiniteDyadicTail :
   ∀ {Observable} →

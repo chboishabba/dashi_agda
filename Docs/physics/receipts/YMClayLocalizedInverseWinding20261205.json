@@ -1,0 +1,182 @@
+{
+  "entry": "09d49bf5d105f2335370a9d4cd1e6eb467f7ccef",
+  "checkpointSHA256": "bfd4e182f2b923b9b371454cea36f0b988ddffff8e038eac0f0807136bc36eb3",
+  "scripts": [
+    {
+      "path": "scripts/check_ym_localized_inverse.py",
+      "commit": "fd7930995547b8fff543c2fce987b7fbda8421ca",
+      "blob": "a58ca0e1bd5de7e26189709064ddf26530309ee1"
+    },
+    {
+      "path": "scripts/check_ym_corrected_loop_budget.py",
+      "commit": "51d270602b43389f01dd1decfe19bc0a6bb4414b",
+      "blob": "bccf6df529de4e02f7c6a915eb0fa1e25a3619d4"
+    },
+    {
+      "path": "scripts/check_ym_winding_budget.py",
+      "commit": "c6cf08a5123e4846d19080ff1f50602817ebe86f",
+      "blob": "cd8e5c3a4ca46eca18714a93962ff0b7807f3997"
+    },
+    {
+      "path": "scripts/check_ym_actual_loop_grid.py",
+      "commit": "180d7448d0e6ac14b8beccbab5ee5ea775980879",
+      "blob": "d2175edee91542ac5964a2463fdc6eef7395e112"
+    }
+  ],
+  "localized": [
+    {
+      "radius": 3,
+      "grid": 8,
+      "denominator": 16777216,
+      "blocks": 2401,
+      "residualBlocks": 6321,
+      "integerDotAbsCap": 434706835860,
+      "epsilon": "201847475/536870912",
+      "residualShiftCaps": [
+        "201847475/536870912",
+        "9210925/16777216",
+        "865800789/1073741824"
+      ],
+      "residualShiftL2Squared": [
+        "52355539384637/576460752303423488",
+        "127399164661743/288230376151711744",
+        "1871250490409943/1152921504606846976"
+      ],
+      "relative": [
+        "31685064625/223348958",
+        "466973786/6569087"
+      ],
+      "inverseCap": "5593761920/47860491"
+    },
+    {
+      "radius": 4,
+      "grid": 10,
+      "denominator": 16777216,
+      "blocks": 6561,
+      "residualBlocks": 14337,
+      "integerDotAbsCap": 434706711120,
+      "epsilon": "45363667/536870912",
+      "residualShiftCaps": [
+        "45363667/536870912",
+        "81287995/536870912",
+        "282480701/1073741824"
+      ],
+      "residualShiftL2Squared": [
+        "179396554653/72057594037927936",
+        "2688368008303/144115188075855872",
+        "61817509617619/576460752303423488"
+      ],
+      "relative": [
+        "95100712103/983014490",
+        "19063648797/393205796"
+      ],
+      "inverseCap": "39214119488/491507245",
+      "proposalNPZSHA256": "6781e3131160397ce84061bf36cdb0c48dc416925a1b39c213fdd3cec7f36b83"
+    }
+  ],
+  "bubbleL2Upper": [
+    "3589894671157/200000000000",
+    "3694490692181/500000000000",
+    "2316267913239/1000000000000"
+  ],
+  "C2SchurCap": "6525/256",
+  "signedRadiusFormula": "[(e1+a1 e0)^2+2e0e2+a2 e0²+Ccap*48*eps^(2q-2)*R2]/2, e_j=48*((2s0+s0²)b_j+(1+s0)sum_{i<j} b_i s_{j-i}), s0=eps^q, s1=q eps^(q-1)r1, s2=q eps^(q-1)r2+binom(q,2)eps^(q-2)r1²",
+  "correctedBudgetsApprox": [
+    {
+      "radius": 3,
+      "q": 20,
+      "error": 3.7857697015451836e-7
+    },
+    {
+      "radius": 4,
+      "q": 4,
+      "error": 39.4729110330708
+    },
+    {
+      "radius": 4,
+      "q": 8,
+      "error": 1.1079008200855667e-7
+    },
+    {
+      "radius": 4,
+      "q": 12,
+      "error": 3.112666027071235e-16
+    }
+  ],
+  "winding": {
+    "M48Exact": "8492287943730300774417957119551915810627355169171182857356903589029406247543986984008850942040282980207075147119751929152589158272525234400456833035/2376941455137937261488294978239463823653598758826191033339896557691795596086898751096024950260312042689693168318679877528914067124525955325239601659904",
+    "weight": 2,
+    "weightedResidualCaps": [
+      "698635271/1073741824",
+      "690124085/1073741824",
+      "334634535/536870912",
+      "637978085/1073741824"
+    ],
+    "approx": [
+      {
+        "M": 32,
+        "error": 234.14568393230013
+      },
+      {
+        "M": 40,
+        "error": 0.9146315778605474
+      },
+      {
+        "M": 48,
+        "error": 0.0035727796010177632
+      },
+      {
+        "M": 56,
+        "error": 0.000013956170316475638
+      },
+      {
+        "M": 64,
+        "error": 5.451629029873296e-8
+      }
+    ]
+  },
+  "floatDiagnostics": [
+    {
+      "M": 2,
+      "total": -0.1463348313688888
+    },
+    {
+      "M": 6,
+      "total": -0.22987577856877017
+    },
+    {
+      "M": 8,
+      "total": -0.23010269066828326
+    },
+    {
+      "M": 10,
+      "total": -0.23011391611475962
+    },
+    {
+      "M": 12,
+      "total": -0.23011441162851187,
+      "bracketAdjoint": -0.004350238953563984
+    }
+  ],
+  "acceptance": "Exact coefficientwise rational inverse and winding bounds; FFT only proposes dyadic rational P. Local committed radius-4 generator executed; radius-3 first executed before adding support assertion. All four source blobs verified (radius 4 uses exact committed blob). Integer dot sums <2^53 and int64 accumulation guarded under exact IEEE binary64 integer arithmetic. Correction radius has unevaluated constant-term center. Winding bound applies to exact large grid; M48 and rigorous rounding not executed. Diagnostic M2/6/8/10/12 only. No first-shell sign certificate, generated shell or kernel acceptance.",
+  "currentArtifactRetention": {
+    "artifacts": [
+      {
+        "path": "Artifacts/ym-laurent/20261205/localized_receipt_r4.json",
+        "commit": "d914ffdc1bb75da4815539f88a706721f12ec90c",
+        "blob": "021418b50f6551ba6037172e40117032e68834fe"
+      },
+      {
+        "path": "Artifacts/ym-laurent/20261205/corrected_budget_r4.json",
+        "commit": "ebf06300251acc3ab76e15e13f7216c9b58db3ac",
+        "blob": "694c0cd35d78bfafdd10b5c240a5450ad34026b0"
+      },
+      {
+        "path": "Artifacts/ym-laurent/20261205/winding_budget.json",
+        "commit": "f450429cebdcabb12b297cff9fdf9aacc517a4c7",
+        "blob": "f72a81c43e9bccaa9f116311e7e55eba5d71f601"
+      }
+    ],
+    "status": "All three original executed JSON byte streams committed, verified readback. Original binary NPZ not committed; raw binary inaccessible through file connector; generator and hash retained."
+  }
+}

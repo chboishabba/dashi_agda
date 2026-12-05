@@ -40,6 +40,7 @@ import Data.Vec.Base as Vec
 open import Relation.Binary.PropositionalEquality using (subst)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
 import DASHI.Physics.YangMills.YMClaySUNPeriodicWilsonDensityCoreExact as Density
 import DASHI.Physics.YangMills.YMClayNativePositiveBondEnumerationVectorExact as Codec
 import DASHI.Physics.YangMills.YMClayNativeSideFourPairDistinctCertificateExact as Pairs
@@ -65,15 +66,15 @@ append : ∀ {A : Set} → List A → List A → List A
 append [] ys = ys
 append (item ∷ rest) ys = item ∷ append rest ys
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+module GroupSort
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
   where
 
   selectedOriginalFineBonds : List Bond
   selectedOriginalFineBonds =
     Pairs.selectedFinePairLabels
-      (Density.periodicSUNLinkGroup theory)
+      (Density.periodicGroupLinkGroup groupHere)
       Pairs.originalCoarseBondLabels
 
   -- The F16 predicate is a Boolean computation over the ORIGINAL
@@ -128,3 +129,12 @@ module _
   -- are the exact remaining *finite* geometric bridge to the F19
   -- weighted effective density on the literal 1024-link decoder.
   -- Do not collapse them to a Python receipt or a source-local refl.
+
+
+-- Original geometry is identical for the historical matrix carrier.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+  where
+
+  open GroupSort (SUN.sunMatrixGroup theory) public

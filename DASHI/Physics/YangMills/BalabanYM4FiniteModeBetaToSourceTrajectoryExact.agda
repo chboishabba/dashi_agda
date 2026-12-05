@@ -31,15 +31,17 @@ module DASHI.Physics.YangMills.BalabanYM4FiniteModeBetaToSourceTrajectoryExact w
 
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat using (Nat; suc)
-open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; _+_; _*_; _≤_)
+open import Data.Rational.Base as ℚ using (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; _≤_)
 import Data.Rational.Properties as ℚP
-open import Relation.Binary.PropositionalEquality using (subst; sym)
+open import Relation.Binary.PropositionalEquality using (subst; sym; trans; cong)
+import Data.Rational.Tactic.RingSolver as ℚRing
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanP33RationalQuaternionNormSquaredExact as Norm
 import DASHI.Physics.YangMills.BalabanYM4FiniteModeBetaLowerRemainderExact as Local
 import DASHI.Physics.YangMills.BalabanYM4SourceNormalizedCouplingRecurrenceExact as Flow
 import DASHI.Physics.YangMills.BalabanYM4SourceCouplingSmallnessPropagationExact as Source
+import DASHI.Physics.YangMills.YMClayPhysicalRGDriftToUniformInfluenceExact as Drift
 
 record FiniteModeBetaTrajectoryData
     (trajectory : Flow.SourceNormalizedCouplingTrajectory)
@@ -82,13 +84,23 @@ halfGaussianLowerNonnegative dataSet step =
     (ℚP.nonNegative⁻¹ Local.half)
     (gaussianLowerNonnegative dataSet step)
 
-sourceBetaNonnegativeFromFiniteModes :
+-- Keep the actual lower bound, rather than discard it to nonnegativity.
+-- This is valid on an individual selected edge. A common positive floor
+-- may be supplied on ACTIVE edges only; do not require it beyond the
+-- finite terminal scale.
+sourceBetaLowerFromFiniteModes :
   ∀ {trajectory Mode Atom}
-    (dataSet : FiniteModeBetaTrajectoryData trajectory Mode Atom) step →
-  0ℚ ≤ Flow.beta trajectory (suc step)
-sourceBetaNonnegativeFromFiniteModes {trajectory} dataSet step =
-  let
-    localLower = Local.betaSplitLowerAfterQuarticAbsorption
+    (dataSet : FiniteModeBetaTrajectoryData trajectory Mode Atom)
+    step →
+  Local.half * Local.computedGaussianLower (gaussianAt dataSet step)
+  ≤ Flow.beta trajectory (suc step)
+sourceBetaLowerFromFiniteModes {trajectory} dataSet step =
+  subst
+    (λ upper →
+      Local.half * Local.computedGaussianLower (gaussianAt dataSet step)
+      ≤ upper)
+    (sym (sourceBetaSplitExact dataSet step))
+    (Local.betaSplitLowerAfterQuarticAbsorption
       (gaussianAt dataSet step)
       (interactionAt dataSet step)
       (gamma dataSet step)
@@ -96,15 +108,33 @@ sourceBetaNonnegativeFromFiniteModes {trajectory} dataSet step =
       (gammaNonnegative dataSet step)
       (interactionCouplingBelowGamma dataSet step)
       (interactionCoefficientTotalNonnegative dataSet step)
-      (quarticAbsorption dataSet step)
+      (quarticAbsorption dataSet step))
 
-    zeroToHalf = halfGaussianLowerNonnegative dataSet step
-    zeroToSplit = ℚP.≤-trans zeroToHalf localLower
-  in
-  subst
-    (λ upper → 0ℚ ≤ upper)
-    (sym (sourceBetaSplitExact dataSet step))
-    zeroToSplit
+-- Exact source clock orientation: this is the fine-to-coarse inverse
+-- coupling difference, not the negative coarse action correction.
+sourceInverseCouplingEdgeFromFiniteModes :
+  ∀ {trajectory Mode Atom}
+    (dataSet : FiniteModeBetaTrajectoryData trajectory Mode Atom)
+    step floor →
+  floor ≤ Local.half * Local.computedGaussianLower (gaussianAt dataSet step) →
+  floor ≤ Flow.inverseCoupling trajectory step
+    - Flow.inverseCoupling trajectory (suc step)
+sourceInverseCouplingEdgeFromFiniteModes {trajectory} dataSet step floor below =
+  subst (λ upper → floor ≤ upper)
+    (sym (trans
+      (cong (λ value → value - Flow.inverseCoupling trajectory (suc step))
+        (Flow.sourceRecurrence trajectory step))
+      (ℚRing.solve-∀ (Flow.inverseCoupling trajectory (suc step))
+        (Flow.beta trajectory (suc step)))))
+    (ℚP.≤-trans below (sourceBetaLowerFromFiniteModes dataSet step))
+
+sourceBetaNonnegativeFromFiniteModes :
+  ∀ {trajectory Mode Atom}
+    (dataSet : FiniteModeBetaTrajectoryData trajectory Mode Atom) step →
+  0ℚ ≤ Flow.beta trajectory (suc step)
+sourceBetaNonnegativeFromFiniteModes dataSet step =
+  ℚP.≤-trans (halfGaussianLowerNonnegative dataSet step)
+    (sourceBetaLowerFromFiniteModes dataSet step)
 
 finiteModesAsNonnegativeBetaTrajectory :
   ∀ {trajectory Mode Atom} →
@@ -122,3 +152,23 @@ yM4FiniteModeBetaToSourceTrajectoryLevel = machineChecked
 -- global beta-positivity field is accepted by this producer.
 yM4LiteralFiniteModeSourceSplitInstantiationLevel : ProofLevel
 yM4LiteralFiniteModeSourceSplitInstantiationLevel = conditional
+
+-- One direct selected CMP109 edge feeds the existing reverse-UV drift
+-- inequality. No separately chosen beta, or a second coupling trajectory.
+-- w,z are the actual squared couplings on fine/coarse active endpoints.
+finiteModeReciprocalUVQuarticPaidByDrop :
+  ∀ {trajectory Mode Atom}
+    (dataSet : FiniteModeBetaTrajectoryData trajectory Mode Atom)
+    step w z floor →
+  0ℚ ≤ w → 0ℚ ≤ z → 0ℚ ≤ floor → w ≤ z →
+  Flow.inverseCoupling trajectory step * w ≡ 1ℚ →
+  Flow.inverseCoupling trajectory (suc step) * z ≡ 1ℚ →
+  floor ≤ Local.half * Local.computedGaussianLower (gaussianAt dataSet step) →
+  floor * (w * w) + w ≤ z
+finiteModeReciprocalUVQuarticPaidByDrop {trajectory} dataSet step w z floor
+    wNN zNN floorNN wz uw vz lower =
+  Drift.reciprocalUVQuarticPaidByDrop
+    (Flow.inverseCoupling trajectory step)
+    (Flow.inverseCoupling trajectory (suc step))
+    w z floor wNN zNN floorNN wz uw vz
+    (sourceInverseCouplingEdgeFromFiniteModes dataSet step floor lower)
