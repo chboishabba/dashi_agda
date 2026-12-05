@@ -1103,5 +1103,14 @@
     "owner": "YMClayOriginalC3FullFiniteComplexCoefficientGramBidiExact.originalNativeMirrorFullFiniteGramC3FromAdjointTrace",
     "support": "YMClayNativeSideFourC3VectorWeldExact.forwardPreservesPositiveHalfDependence",
     "scope": "Algebraic canonical labels and native density derived from adjoint trace/Haar; actual physical complex admission, same reflection, cutoff and same-H remain. No kernel."
+  },
+  "latestFiniteBetaContactProjection": {
+    "entry": "add29e9dbaa2382242a9a32878b5eb63fb66b518",
+    "sourceCommit": "115830fa6e2311112d259f4e8f23587cbcc6ca41",
+    "scriptCommit": "82dfd9c3fd806bf08a6df512bb5adc42b94ee91b",
+    "scriptBlob": "47e7141a36ccae88ae61b459e370adc123a7c450",
+    "scope": "Source-written exact finite-beta zero-frequency contact projection for xi or radial W on sufficiently small J<=eta log beta prefix, local Gram and coefficient errors <=C^J g^alpha; original source flow exact with frozen coefficients; no physical orthogonality or full RG depth",
+    "verification": "264 local exact finite Gaussian and perturbation assertions PASS, blob matched; actual continuous finite-beta matrices not evaluated",
+    "remaining": "Physical noncontact normalization, joint growth, orientation, decay/noncollapse; directed M48, actual generated adjacent coefficient, repeated running/rough regulator; no Agda/CI"
   }
 }
