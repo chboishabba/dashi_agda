@@ -1594,6 +1594,101 @@ function projectionCampaign(){
    return {status:'UNKNOWN',reason:'density-bounded search exhausted',work:cap-B.left,stats,cuts};
   }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',reason:'budget',work:cap-B.left,stats,cuts};throw e}
  }
+
+ // §56: relative-density bypass for actual affine forbidden flats.
+ // A direct sum of normal spaces gives independent events, even when
+ // every flat uses the same original coordinate support.
+ function affineDensityKernel(n,H,B,D,stats){
+  let K=flatKernel(n,B);
+  function go(G,depth){
+   B.pay();stats.nodes++;stats.depth=Math.max(stats.depth,depth);
+   if(!G.length)return 0n;
+   if(G.some(R=>{B.pay();return !R.length}))return null;
+   let k=Math.max(...G.map(R=>R.length));B.pay(G.length);
+   if(k===1){
+    let A=basis(n,G.map(R=>[R[0][0],1^R[0][1]]),B);
+    return A.bad===null?A.model():null
+   }
+   let L=[],num=1n,den=1n;
+   B.pay(1+G.length*Math.ceil(Math.log2(G.length+1)));
+   for(let R of [...G].sort((a,b)=>a.length-b.length)){
+    let T=L.concat(R.map(([a])=>[a,0])),A=basis(n,T,B);
+    if(A.rank!==T.length)continue;
+    L=T;let p=1n<<BigInt(R.length);
+    B.pay(1+num.toString(2).length+den.toString(2).length+D.toString(2).length+R.length);
+    num*=p-1n;den*=p;
+    if(num*D<den){stats.cuts++;return null}
+   }
+   stats.maxRank=Math.max(stats.maxRank,L.length);
+   // Each rejected normal space has nonzero intersection with
+   // the accumulated span; selected ones are contained in it.
+   let zero=basis(n,L,B);
+   for(let R of G){let J=K.canon(R.map(([a,b])=>zero.reduce(a,b)));
+    ck(J===null||J.length<R.length,'maximal direct-sum rank drop')}
+   let count=1n<<BigInt(L.length);
+   for(let v=0n;v<count;v++){
+    B.pay(1+L.length*(n+1));stats.branches++;
+    let P=basis(n,L.map(([a],i)=>[a,Number(Boolean(v&bit(i+1)))]),B);
+    ck(P.bad===null&&P.rank===L.length,'all cover values inhabited');
+    let J=[];
+    for(let R of G){B.pay(1+R.length);let T=K.canon(R.map(([a,b])=>P.reduce(a,b)));
+     if(T!==null){ck(T.length<R.length);J.push(T)}}
+    let y=go(J,depth+1);
+    if(y!==null){
+     let x=0n;for(let i=1;i<=n;i++){B.pay(n+1);let [a,b]=P.reduce(bit(i),0);if(par(a&y)^b)x|=bit(i)}
+     ck(K.accepts(G,x),'affine density reopen');return x
+    }
+   }
+   return null
+  }
+  return go(H,0)
+ }
+ function affineDensityAcquire(n,input,cap,denominator=null){
+  let B=new Work(cap),stats={nodes:0,depth:0,maxRank:0,cuts:0,branches:0,sourceRank:0};
+  try{
+   let F=source(n,input,B),I=implicationChart(n,F,B);
+   if(I.bad)return {status:'UNKNOWN',work:cap-B.left,stats};
+   let A=basis(n,extract(F,B).map(row).concat(I.rows),B),K=flatKernel(n,B);
+   if(A.bad!==null)return {status:'UNKNOWN',work:cap-B.left,stats};
+   stats.sourceRank=A.rank;
+   let H=F.map(c=>K.canon(c.map(l=>A.reduce(bit(Math.abs(l)),Number(l<0))))).filter(R=>R!==null);
+   let D=denominator===null?BigInt(1+n+F.reduce((a,c)=>a+1+c.length,0)):BigInt(denominator);
+   ck(D>=1n);let y=affineDensityKernel(n,H,B,D,stats);
+   if(y===null)return {status:'UNKNOWN',work:cap-B.left,stats};
+   let x=0n;for(let i=1;i<=n;i++){B.pay(n+1);let [a,b]=A.reduce(bit(i),0);if(par(a&y)^b)x|=bit(i)}
+   B.pay(1+n+input.reduce((a,c)=>a+1+c.length,0));ck(valid(input,x),'original affine density witness');
+   return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}
+  }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
+ }
+ function affineDensityCampaign(){
+  let seed=56369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,points=0,promised=0,witnesses=0,cuts=0,branches=0,sourceCases=0,sourcePromises=0;
+  for(let n=1;n<=8;n++)for(let t=0;t<48;t++){
+   let B=new Work(100000000),K=flatKernel(n,B),H=seq(rnd(3*n+1)).map(()=>K.canon(seq(1+rnd(3)).map(()=>[BigInt(rnd(1<<n)),rnd(2)]))).filter(R=>R!==null),D=BigInt(1+rnd(16)),count=0;
+   for(let x=0n;x<1n<<BigInt(n);x++){count+=Number(K.accepts(H,x));points++}
+   let stats={nodes:0,depth:0,maxRank:0,cuts:0,branches:0},y=affineDensityKernel(n,H,B,D,stats);
+   if(BigInt(count)*D>=1n<<BigInt(n)){promised++;ck(y!==null,'affine density promised')}
+   if(y!==null){ck(K.accepts(H,y));witnesses++}
+   cases++;cuts+=stats.cuts;branches+=stats.branches;
+   let F=seq(rnd(4*n+1)).map(()=>seq(1+rnd(3)).map(()=> (rnd(2)?1:-1)*(1+rnd(n)))),A=new Work(100000000),G=source(n,F,A),I=implicationChart(n,G,A);
+   if(I.bad)continue;let R=basis(n,extract(G,A).map(row).concat(I.rows),A);if(R.bad!==null)continue;
+   let cnt=0,ambient=0;for(let x=0n;x<1n<<BigInt(n);x++){
+    let ok=seq(n).every(j=>{let [a,b]=R.reduce(bit(j+1),0);return (par(a&x)^b)===Number(Boolean(x&bit(j+1)))});
+    if(ok){ambient++;cnt+=Number(valid(F,x))}else ck(!valid(F,x),'extracted chart retains models')
+   }
+   ck(ambient===2**(n-R.rank));let q=affineDensityAcquire(n,F,100000000,D);sourceCases++;
+   if(BigInt(cnt)*D>=BigInt(ambient)){sourcePromises++;ck(q.status==='WITNESS','relative source density promised')}
+   if(q.status==='WITNESS')ck(valid(F,BigInt(q.witness)));
+  }
+  // Sparse original ambient, dense relative affine carrier: z_i=x_i XOR x_(i+1)
+  let lifts=[];
+  for(let k of [4,8,16,32,64]){
+   let n=2*k,F=[];for(let i=1;i<=k;i++)F.push(...clauses([i,i%k+1,k+i],0));
+   F.push([1,2,3]);let q=affineDensityAcquire(n,F,20000000,2);
+   ck(q.status==='WITNESS'&&q.stats.sourceRank===k);lifts.push({n,rank:k,relativeDensity:'7/8',ambientDensity:'7/2^'+(k+3),work:q.work})
+  }
+  return {cases,points,promised,witnesses,cuts,branches,sourceCases,sourcePromises,lifts}
+ }
+
  function densityCampaign(){
   let seed=55369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)*n),cases=0,promised=0,witnesses=0,negative=0,points=0,cuts=0,branches=0,maxCover=0;
   for(let n=1;n<=8;n++)for(let t=0;t<80;t++){
@@ -2006,6 +2101,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
  }
 
 function unitGeometrySolve(n,input,cap,mode="compact"){
+ if(mode==='affine-density')return affineDensityAcquire(n,input,cap);
  if(mode==='density-acquire')return densityAcquire(n,input,cap);
  if(mode==='switch-factored-wide')return switchAcquire(n,input,cap,'factored-wide');
  if(mode==='switch-factored')return switchAcquire(n,input,cap,'factored');
@@ -2464,7 +2560,7 @@ function geometricSolve(n,input,cap,maxDegree=2,mode='raw'){
 function php(h,p,masked,enabled=false){let n=p*h,F=seq(p).map(i=>seq(h).map(j=>i*h+j+1));for(let j=1;j<=h;j++)for(let i=0;i<p;i++)for(let k=i+1;k<p;k++)F.push([-i*h-j,-k*h-j]);if(masked)for(let i=0;i<p;i++){let z=++n,a=++n,b=++n;F[i].push(z);F.push(...clauses([a,b],1),...clauses([z,a,b],enabled&&i===0?0:1))}return {n,F}}
 function factor(w,N){let n=2*w,F=[];const gate=(xs,fn)=>{let o=++n;for(let v=0;v<1<<xs.length;v++){let b=seq(xs.length).map(i=>v>>i&1);F.push([...xs.map((x,i)=>b[i]?-x:x),fn(...b)?o:-o])}return o},and=(a,b)=>gate([a,b],(x,y)=>x&y),xor=(a,b)=>gate([a,b],(x,y)=>x^y),or=(a,b)=>gate([a,b],(x,y)=>x|y);let zero=++n;F.push([-zero]);let S=seq(2*w).map(()=>zero);
 for(let j=0;j<w;j++){let row=seq(2*w).map(i=>i>=j&&i<j+w?and(i-j+1,w+j+1):zero),carry=zero,T=[];for(let i=0;i<2*w;i++){let a=S[i],b=row[i],t=xor(a,b);T.push(xor(t,carry));carry=or(and(a,b),and(carry,t))}S=T;F.push([-carry])}for(let i=0;i<2*w;i++)F.push([(BigInt(N)>>BigInt(i))&1n?S[i]:-S[i]]);F.push(seq(w-1).map(i=>i+2),seq(w-1).map(i=>w+i+2));return {n,F}}
-return {wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
+return {wideBoundarySource,wideBoundaryCampaign,selectionCampaign,demandSelectedBlock,walshBlockCampaign,demandWalshBlock,compactReplayCampaign,replayCompactLedger,factoredCampaign,replayFactoredLedger,exponentialGuardCampaign,switchAcquire,binaryConflict,verifyBinaryConflict,affineDensityCampaign,affineDensityAcquire,densityCampaign,densityAcquire,cylinderCampaign,conflictCylinder,switchingCampaign,binaryCompletion,binaryDemandWalk,binaryCompletionCampaign,completionTrap,forestIngress,forestChart,forestMinimum,forestWalk,forestCampaign,demandSplitSource,demandSplitCampaign,demandChart,demandState,demandWalk,demandCampaign,quadraticGraphSource,quadraticGraphCampaign,completionPortfolio,flatCompletionWalk,flatNormalProject,flatKernel,affineFlatSolve,flatCampaign,signedCoreWalk,coreAcquire,coreCampaign,majorityGuardQuotient,majorityGuardReopen,quotientJointSolve,jointNormalize,jointReopen,jointSolve,jointCampaign,orientedAutarky,subsumeSource,implicationCampaign,implicationChart,frontierCampaign,noGrowthProject,noGrowthSolve,noGrowthCampaign,globalAcquire,affineFactorSolve,affineFactorCampaign,factorDAG,factorProjectionSolve,factorProjectionCampaign,projectionCampaign,projectCNF,reopenProjection,projectionSolve,projectionHybridSolve,solve,watchedSolve,compactSolve,unitGeometrySolve,unitChart,unitIngress,replayIngress,verifyUnit,sparseResidualChart,residualChart,enclosureSolve,geometricSolve,indexedMoments,spectralMoments,boundaryMoments,dualEnvelope,dualVerify,verify,Work,Refusal,php,factor,clauses,valid,seq};
 }
 function mixedCampaign(){
 const {solve,verify,Work,php,factor,clauses,valid,seq}=mixedKernel();
