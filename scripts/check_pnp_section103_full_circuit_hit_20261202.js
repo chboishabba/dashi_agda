@@ -278,14 +278,12 @@ function kernel(Mix){
   const tok=t=>{B.pay(3);tokens.push(t>>2&1,t>>1&1,t&1)};
   const variable=v=>{tok(2);for(let i=1;i<v;i++)tok(1);tok(0)};
   const lit=l=>{if(l<0)tok(5);variable(Math.abs(l))};
-  const clause=c=>{if(!c.length){tok(3);return}for(let j=1;j<c.length;j++)tok(7);for(let l of c)lit(l)};
+  const clause=c=>{for(let l of c){tok(7);lit(l)}tok(3)}; // original foldr OR false
   const hole=(i,neg)=>{B.pay(3);tokens.push({i,neg},{i,neg:!neg},{i,neg:!neg})}; // 3 false=011, 4 true=100
   const pin=(v,i)=>{tok(7);tok(6);variable(v);hole(i,false);tok(6);tok(5);variable(v);hole(i,true)};
-  const count=D.F.length+pins.size;
-  for(let i=1;i<count;i++)tok(6);
-  for(let c of D.F)clause(c);
-  for(let [v,i] of pins)pin(v,i);
-  if(!count)tok(4);
+  for(let c of D.F){tok(6);clause(c)}
+  for(let [v,i] of pins){tok(6);pin(v,i)}
+  tok(4); // original foldr AND true; pins are explicit BooleanFormula expressions
   return {bits:tokens,width:pins.size}
  }
  function materializeTemplate(T,seed,B){
@@ -455,6 +453,20 @@ function kernel(Mix){
   return {checks,queries,low,high,rows}
  }
 
+ // Independent AST construction for literal same-object syntax check:
+ // original FixedWidthCNFToCookFormulaExact plus explicit Boolean
+ // pin expressions. In particular not the shorter unit-clause codec.
+ function originalMismatchBits(Q,seed){
+  const V=v=>[2,v-1],lit=l=>l<0?[5,V(-l)]:V(l);
+  const clauses=Q.D.F.map(c=>c.reduceRight((s,l)=>[7,lit(l),s],[3]));
+  Q.D.selectorInputs.forEach((v,i)=>{let b=Boolean(seed>>BigInt(i)&1n);
+   clauses.push([7,[6,V(v),[b?4:3]],[6,[5,V(v)],[b?3:4]]])});
+  const root=clauses.reduceRight((s,c)=>[6,c,s],[4]),bits=[];
+  const tok=t=>bits.push(t>>2&1,t>>1&1,t&1);
+  function encode(f){tok(f[0]);if(f[0]===2){for(let i=0;i<f[1];i++)tok(1);tok(0)}
+   else if(f[0]===5)encode(f[1]);else if(f[0]===6||f[0]===7){encode(f[1]);encode(f[2])}}
+  encode(root);return bits
+ }
  function nestedCampaign(){
   let checks=0,innerChecks=0,words=0,tableaux=0,templates=[];
   function evaluateCook(bits,x){
@@ -466,6 +478,7 @@ function kernel(Mix){
    let B=new Mix.Work(100000000),Q=compileQuantifiedMerge(n,s,{gates:[],out:0},BigInt(k),b,B),W=mismatchCookTemplate(Q,B);
    for(let seed=0n;seed<1n<<BigInt(W.width);seed++){
     let bits=materializeTemplate(W,seed,B),bad=false;words++;
+    ck(bits.join('')===originalMismatchBits(Q,seed).join(''),'original fold and explicit pin syntax exact');
     for(let i=0;i<2**n;i++){
      let y=Q.D.extend(seed|(BigInt(i)<<BigInt(W.width))).x,truth=Mix.valid(Q.D.F,y);
      ck(evaluateCook(bits,y)===truth,'canonical mismatch word');checks++;bad||=truth
