@@ -1164,5 +1164,13 @@
     "scope": "Actual fixed-J original complete-fibre Schur-horizontal Haar translation: centered direct action blocks gain g^max(1,l-1), weighted action jet error O(g^(min(n-1,ceil(n/2))-1/2)), high-retained-derivative joint quadratic-leading marked rows O(g^(ceil((n-2m)/2)-1/2)) for n>2m, actual jointly sparse generated squared-score/local Hessian upper tails. Reuses concurrent radial §9 actual A2 weighted Hessian, third-shell contact Gram, fixed-order joint marked rows and single contact insertion. No new claim on their independent closure.",
     "verification": "502477 exact local rational/formal-jet and combinatorial power-count assertions PASS; four rational Gaussian comparators; script and receipt hashes match readback. First zero-score missing coefficient control corrected and rerun. No continuous Wilson integration, verification of analytic halo donors, kernel or CI.",
     "remaining": "Common scale-normalized rather than fixed-J regular/exceptional bounds, actual signed adjacent marginal and uniform remainder, common all-order renormalized marked norms and short/mixed generated activities, surviving physical A/B/C and reviewed same-system donor attachment."
+  },
+  "latestTerminalPhaseIncrement": {
+    "proof": "8566af417b8e45818649c366013bd78fce31139b",
+    "script": "841d9a9cccacc5da122064fdc6856a851a5bfe42",
+    "receipt": "efad75c190bc36f36bc21e85ce33a846ba313f69",
+    "scope": "Recovered actual same-F every-phase reconstruction, selected actor, unique zero energy, common dense words, polynomial physical decay and plateau-free conditional gap implication; actual donor compact word increments O(t^-3)",
+    "remaining": "A reviewed donor mathematical existence but native source/kernel bridge open; B actual common exponential periodic Wilson decrement on dense words; C reviewed scoped identification, broader physical native correspondence open; no Clay promotion",
+    "verification": "2245 exact local spectral comparator assertions PASS, script blob matched; actual Wilson exponential estimate not executed or proved"
   }
 }
