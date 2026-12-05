@@ -10,6 +10,11 @@ We investigate exact signed polarization transport for nontrivial central charac
 
 ## Main results and proof dependencies
 
+### Directional observation and integral cyclotomic pullback (6 December)
+
+The [worked directional residual example](../DirectionalArithmeticResidualWeld20261206.md) relates the three-ray multisign observation to the existing signed coefficient carrier without confusing cyclic, tensor or ramified arithmetic. For the common-mode chart (a,b,c)->(S=a+b+c,A=a-c,B=b-c), the integral image is S=A+B mod 3 and the inverse has numerators S+2A-B, S-A+2B, S-A-B divided exactly by 3. Consequently Z[C3] is the ring pullback Z x_(F3) Z[omega], and likewise over Z3; the CRT product split is not valid at the ramified prime. This uses the existing Fourier #1576 chart and #1570 signed-digit owners by reference. The separate directional observer loses a mixed-ray residual, restored by the existing Paper 8 coarse/fine kernel. No identification of actual Monster actions or new character results is implied. The arithmetic consumer source is written, independent finite tests executed, kernel acceptance remains.
+
+
 ### Full normalizer source recovery: three distinct levels of the theorem (3 December)
 
 The actual original [GAP source result](https://github.com/chboishabba/dashi_agda/blob/ab583022e81b604556348648c221e5c39cd7d607/Docs/physics/Monster3BGAPSelectedDualSymSquare12To90Endpoint20261124.md) reports both stages completed (GAP 4.16dev, CTblLib 1.3.11, MAIN_AND_FUSION_SOURCE_MATCHED), run 20261124T043102Z-3955713. The original selected 12 rows are Irr153/154, selected nonfaithful 78 rows Irr79/80; main rows 327/253 descend to MN3B146/109 with multiplicity one. The full-class test selects the dual symmetric square of the same 12 phase, not the faithful-78 candidate. The raw original 41,490-byte main JSON and fusion JSON have reported SHA256s in that source report; they were not available for independent byte readback here. Distinguish source selection reported complete from raw receipt custody outstanding; do not schedule a second character search.

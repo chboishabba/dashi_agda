@@ -10,6 +10,11 @@ We present controlled closure, conditional quotient/inner-product recovery and s
 
 ## Main results and proof dependencies
 
+### Directional arithmetic: coarse-zero ambiguity (6 December)
+
+A worked consumer of the existing coarse/fine reopening is given in [Directional arithmetic residual weld](../DirectionalArithmeticResidualWeld20261206.md), with the three-sign specialization of Aliaga-Rojas et al. (arXiv:2512.05421v1, Defs. 3.12 and 3.16). In Q(omega), sort a representative (a,b,0) and retain the largest-minus-middle component along the dominant phase. Distinct rays then reproduce the published magnitude-subtraction rule. The coarse collision C(1+omega)=C(0)=0 separates after translation by omega^2; thus addition cannot descend to this observer. Retain x-C(x) to reopen exactly; on the image of the complete encoding, addition and multiplication inherit the original ring laws. This is a scoped arithmetic counterexample and repair, not physical UCT nullity or a claim about an untranscribed reel. See Paper 10 for the common-mode pullback and ramified/tensor boundaries. Native proof source written, kernel pending.
+
+
 ### Controlled reconstruction and non-descent
 For the centered symmetric polynomial two-slice observation, ker O=xy(x−y)² Q[x+y,xy]. Compatible observations admit a section, but higher branch jets can depend on the retained residual. The signed Hopf normal-jet example has an analogous loss mechanism, not the same physical carrier. Preserve source, indexed observation and complement; a finite bijection is not automatically equivariant or physically identical.
 

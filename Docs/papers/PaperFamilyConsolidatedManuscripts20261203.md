@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## Directional arithmetic worked example — 6 December 2026
+
+[Papers 8 and 10 cross-reference](DirectionalArithmeticResidualWeld20261206.md) an exact three-sign observation, translation collision, residual-preserving arithmetic and integral common-mode pullback. Existing Fourier #1576 and Eisenstein #1570 remain separate source owners. This adds a small native arithmetic consumer and an independent regression to the portfolio branch; no branch merge, new paper number, actual reel parity, kernel acceptance, Monster or physical promotion.
+
 ## Current TOE manuscript identity and source reconciliation — 3 December 2026
 
 The historical integrated manuscript is **DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures**, subtitle *Ultrametric Carrier Geometry, Projection-Defect Semantics, and Mechanized Closure Frontiers*, at [PaperDraftWorkingFolder/Paper1_Manuscript.md](drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md). Its workspace README preserves the earlier working title *A Fail-Closed Constructive TOE Architecture With Typed Obstruction Semantics*. The historical Paper 1 name is NOT current numbered Paper 1 (Navier–Stokes). The original integrated Markdown, TeX, bibliography, source/claim ledgers and section drafts remain a distinct historical manuscript lineage, not a new numbered Paper 11 or an additional live submission by editorial fiat. Paper 7 is terminal composition; Paper 8 is the live narrower closure grammar/JvN unification manuscript. Track all three explicitly.
