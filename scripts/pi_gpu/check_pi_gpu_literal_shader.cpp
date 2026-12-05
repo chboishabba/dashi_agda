@@ -29,21 +29,35 @@ static void dispatch(uint n,void(*invoke)()){
 }
 static uint bits(uint n){uint b=0;for(;n>1;n>>=1)++b;return b;}
 static uint rev(uint a,uint b){return b?bitfieldReverse(a)>>(32-b):0;}
-static size_t coordinates=0;
+static size_t coordinates=0,fusedCoordinates=0;
+static bool fusedMode=false;
 static W transform(W v,uint p,bool inv){
  using namespace limb_ntt_reverse_u32;
  uint n=uint(v.size());W original=v;a=v;pc={n,bits(n)};dispatch(n,invoke);v=a;
  for(uint i=0;i<n;++i)need(v[i]==original[rev(i,bits(n))]);
  namespace B=limb_ntt_butterfly_u32;
- for(uint h=1;h<n;h*=2){uint root=powmod(3,(p-1)/(2*h),p);if(inv)root=powmod(root,p-2,p);
-  B::a=v;B::w.assign(h+7,0);for(uint j=0;j<h;++j)B::w[7+j]=enc(powmod(root,j,p),p);
-  B::pc={n,h,p,ni(p),7};dispatch(n/2,B::invoke);v=B::a;
+ for(uint h=1;h<n;){
+  bool fused=fusedMode&&h<=n/4;
+  uint root=powmod(3,(p-1)/(2*h),p);if(inv)root=powmod(root,p-2,p);
+  B::a=v;B::w.assign((fused?3*h:h)+7,0);for(uint j=0;j<h;++j)B::w[7+j]=enc(powmod(root,j,p),p);
+  uint length=2*h;
+  if(fused){
+   // Match exact consecutive atlas slices, compare literal two original dispatches.
+   uint q=powmod(3,(p-1)/(4*h),p);if(inv)q=powmod(q,p-2,p);
+   for(uint j=0;j<2*h;++j)B::w[7+h+j]=enc(powmod(q,j,p),p);
+   B::pc={n,h,p,ni(p),7};dispatch(n/2,B::invoke);
+   B::pc={n,2*h,p,ni(p),7+h};dispatch(n/2,B::invoke);W control=B::a;
+   B::a=v;B::pc={n,h|0x80000000u,p,ni(p),7};dispatch(n/4,B::invoke);
+   need(B::a==control);fusedCoordinates+=n;root=q;length*=2;
+  }else{B::pc={n,h,p,ni(p),7};dispatch(n/2,B::invoke);}
+  v=B::a;
   // Independent ordinary modular DFT of original strided input.
-  uint length=2*h,stride=n/length;
+  uint stride=n/length;
   for(uint q=0;q<stride;++q)for(uint k=0;k<length;++k){uint z=0,w=1,step=powmod(root,k,p),off=rev(q,bits(stride));
    for(uint j=0;j<length;++j){z=uint((uint64_t(z)+mul(original[off+stride*j],w,p))%p);w=mul(w,step,p);}
    need(v[q*length+k]==z);++coordinates;
   }
+  h*=fused?4:2;
  }
  return v;
 }
@@ -87,5 +101,5 @@ static void product(const W& a,const W& b){
  corrupt(0,uint((bound+1)%p0),uint((bound+1)%p1),4);
  C::coefficient.back().w=8;need(status(C::coefficient)==8);++refusals;
 }
-int main(){std::mt19937 rng(369);for(uint t=0;t<120;++t){W a(1+rng()%17),b(1+rng()%19);for(auto& x:a)x=t%3==0?UINT32_MAX:t%3==1?0:rng();for(auto& x:b)x=t%3==0?UINT32_MAX:t%3==1?0:rng();product(a,b);}
- std::cout<<"P9_LITERAL_SHADER_PASS products=120 stage_coordinates="<<coordinates<<" coefficient_slots="<<coeffs<<" carry_columns="<<carryColumns<<" padded_groups="<<paddedGroups<<" refusals="<<refusals<<"\n";}
+int main(){std::mt19937 rng(369);for(uint t=0;t<120;++t){W a(1+rng()%17),b(1+rng()%19);for(auto& x:a)x=t%3==0?UINT32_MAX:t%3==1?0:rng();for(auto& x:b)x=t%3==0?UINT32_MAX:t%3==1?0:rng();fusedMode=false;product(a,b);fusedMode=true;product(a,b);}
+ std::cout<<"P9_LITERAL_SHADER_PASS products=240 fused_coordinates="<<fusedCoordinates<<" stage_coordinates="<<coordinates<<" coefficient_slots="<<coeffs<<" carry_columns="<<carryColumns<<" padded_groups="<<paddedGroups<<" refusals="<<refusals<<"\n";}

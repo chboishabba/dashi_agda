@@ -32,6 +32,7 @@ int main(int argc,char** argv){try{
   auto expected=paper9_ntt::packShapes(shapes,cap).size();
   auto out=gpu.run(inputs);
   need(gpu.gpu.submissions-beforeBatch==expected);
+  gpu.fusedStages=true;auto fused=gpu.run(inputs);need(fused==out&&gpu.fusedDispatches>0);gpu.fusedStages=false;
   for(size_t i=0;i<inputs.size();++i){
    auto& xy=inputs[i];auto& w=out[i];need(w==paper9_ntt::product(xy.first,xy.second));words+=w.size();++count;
   }
@@ -39,7 +40,7 @@ int main(int argc,char** argv){try{
  }
  // Force a blocked product past the device's bounded transform capacity.
  // Include a second ordered result and all-max overlap carries.
- gpu.blocked=true;
+ gpu.blocked=true;gpu.fusedStages=true;
  std::vector<ResidentNTT::Operand> blockedInputs{{Words(cap/2+1,UINT32_MAX),Words(3,UINT32_MAX)},{{7},{9}}};
  auto blockOut=gpu.run(blockedInputs);
  for(size_t i=0;i<blockOut.size();++i)need(readWords(blockOut[i].data(),blockOut[i].size())==
@@ -49,7 +50,7 @@ int main(int argc,char** argv){try{
   ResidentNTTGroups parallel(h,cap,spv,groups);
   if(argc>=12)parallel.enableDeviceCRT({argv[7],argv[8],argv[9],argv[10],argv[11]});
   if(argc==14)parallel.enableHierarchicalCarry({argv[12],argv[13]});
-  parallel.blocked=true;
+  parallel.blocked=true;parallel.fusedStages=true;
   auto outputs=parallel.run(blockedInputs);need(outputs==blockOut);
   need(parallel.activeGroups>parallel.waves);
   auto before=parallel.submissions();bool invalid=false;
@@ -78,7 +79,7 @@ int main(int argc,char** argv){try{
   for(unsigned d:{32u,128u,512u})paper9_gpu_tree::certifyDigits(h,gpu,argv[1],d,joins);
  }
  std::cout<<"NTT_DEVICE_PASS products="<<count<<" words="<<words<<" joins="<<joins<<" submissions="<<gpu.gpu.submissions
- <<" hierarchical_carry="<<gpu.hierarchicalCarry<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" device_crt="<<gpu.deviceCRT<<" device_crt_products="<<gpu.deviceCRTProducts<<" valuation_pool_allocations="<<v.allocations<<" chunks="<<gpu.chunks<<" transforms="<<gpu.transforms<<" dispatches="<<gpu.dispatches<<" allocated_payload="<<gpu.storageBytes
+ <<" fused_dispatches="<<gpu.fusedDispatches<<" hierarchical_carry="<<gpu.hierarchicalCarry<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" device_crt="<<gpu.deviceCRT<<" device_crt_products="<<gpu.deviceCRTProducts<<" valuation_pool_allocations="<<v.allocations<<" chunks="<<gpu.chunks<<" transforms="<<gpu.transforms<<" dispatches="<<gpu.dispatches<<" allocated_payload="<<gpu.storageBytes
  <<" atlas_setup_ms="<<gpu.atlasSetupMs<<" encode_ms="<<gpu.encodeMs<<" transfer_submit_ms="<<gpu.transferSubmitMs<<" crt_ms="<<gpu.crtMs<<" refusal=1 recovery=1\n";
  return 0;
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}}

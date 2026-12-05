@@ -15,7 +15,8 @@ struct ResidentNTT {
  VkQueue queue;
  U cap;
  GPUAdmission admission=GPUAdmission::exhaustive;
- bool deviceCRT=false,hierarchicalCarry=false,blocked=false;
+ bool deviceCRT=false,hierarchicalCarry=false,blocked=false,fusedStages=false;
+ size_t fusedDispatches=0;
  size_t blockedPartials=0,blockedBatches=0;
  size_t carryPrefixDispatches=0;
  size_t deviceCRTProducts=0;
@@ -141,16 +142,23 @@ struct ResidentNTT {
   U bits=0;for(U v=n;v>1;v>>=1)++bits;
   auto dispatch=[&](size_t idx,std::initializer_list<U> pc,U gx){gpu.dispatch(idx,pc,gx);++dispatches;};
   dispatch(0,{n,bits},(n+63)/64);dispatch(1,{n,bits},(n+63)/64);
-  for(U half=1;half<n;half*=2){
-   U base=twiddleBase(cap,p,false,half);
-   dispatch(2,{n,half,p,m.negativeInverse,base},(n/2+63)/64);dispatch(3,{n,half,p,m.negativeInverse,base},(n/2+63)/64);
-  }
+  auto stages=[&](bool inverse){
+   for(U half=1;half<n;){
+    U base=twiddleBase(cap,p,inverse,half);
+    bool fused=fusedStages&&half<=n/4;
+    U word=half|(fused?0x80000000u:0u);
+    U gx=((fused?n/4:n/2)+63)/64;
+    if(fused)need(twiddleBase(cap,p,inverse,2*half)==base+half);
+    dispatch(2,{n,word,p,m.negativeInverse,base},gx);
+    if(!inverse)dispatch(3,{n,word,p,m.negativeInverse,base},gx);
+    if(fused)fusedDispatches+=inverse?1:2;
+    half*=fused?4:2;
+   }
+  };
+  stages(false);
   dispatch(4,{n,p,m.negativeInverse,0,0},(n+63)/64);
   dispatch(0,{n,bits},(n+63)/64);
-  for(U half=1;half<n;half*=2){
-   U base=twiddleBase(cap,p,true,half);
-   dispatch(2,{n,half,p,m.negativeInverse,base},(n/2+63)/64);
-  }
+  stages(true);
   // Ordinary inverse length both normalizes and decodes Montgomery words.
   dispatch(4,{n,p,m.negativeInverse,1,powmod(n,p-2,p)},(n+63)/64);
   if(deviceCRT){if(p==p0){gpu.copy(Pool::A,Pool::Spare,0,0,n);gpu.between();}}

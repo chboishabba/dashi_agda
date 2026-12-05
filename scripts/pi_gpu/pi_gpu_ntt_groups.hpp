@@ -11,7 +11,7 @@ struct ResidentNTTGroups {
  static constexpr size_t batchCap=ResidentNTT::batchCap;
  std::vector<std::unique_ptr<ResidentNTT>> lanes;
  U cap;
- bool blocked=false;
+ bool blocked=false,fusedStages=false;
  GPUAdmission admission=GPUAdmission::exhaustive;
  size_t waves=0,activeGroups=0,blockedPartials=0,blockedBatches=0;
  explicit ResidentNTTGroups(Host& h,U capacity,const std::array<const char*,3>& spv,unsigned count):cap(capacity){
@@ -46,7 +46,7 @@ struct ResidentNTTGroups {
   std::vector<std::future<std::vector<Words>>> futures(lanes.size());
   size_t active=0;
   for(size_t j=0;j<lanes.size();++j)if(!batches[j].empty()){
-   lanes[j]->admission=admission;
+   lanes[j]->admission=admission;lanes[j]->fusedStages=fusedStages;
    futures[j]=std::async(std::launch::async,[&,j]{return lanes[j]->runBounded(batches[j]);});
    ++active;
   }
@@ -75,6 +75,7 @@ struct ResidentNTTGroups {
          readWords(in[i].first.data(),in[i].first.size())*readWords(in[i].second.data(),in[i].second.size()));
   blockedPartials+=stats.partials;blockedBatches+=stats.batches;return out;
  }
+ size_t fusedDispatches()const{size_t n=0;for(const auto& l:lanes)n+=l->fusedDispatches;return n;}
  size_t submissions()const{size_t n=0;for(const auto& l:lanes)n+=l->gpu.submissions;return n;}
  size_t deviceCRTProducts()const{size_t n=0;for(const auto& l:lanes)n+=l->deviceCRTProducts;return n;}
  size_t carryPrefixDispatches()const{size_t n=0;for(const auto& l:lanes)n+=l->carryPrefixDispatches;return n;}

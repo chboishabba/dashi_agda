@@ -36,7 +36,7 @@ fi
 # Separate checkpointed jobs: saved summaries always reopen and replay
 # the immutable proof members before skipping a job.
 fingerprint=$( (
- printf '%s\n' "gpu-forest-v4 cutoff=2048 words=4096 device=$PAPER9_GPU_DEVICE engine=$engine replay_cache=$replay_cache" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${PAPER9_REPLAY_AUDIT_COARSENING:-0}" "${PAPER9_REPLAY_AUDIT_CUTS:-0}" "${PAPER9_REPLAY_ENDPOINT_MODE:-direct}" "$format" "${PAPER9_PRODUCER_ENDPOINT_MODE-auto}" "${PAPER9_REPLAY_PROFILE:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}"
+ printf '%s\n' "gpu-forest-v4 cutoff=2048 words=4096 device=$PAPER9_GPU_DEVICE engine=$engine replay_cache=$replay_cache" "${PAPER9_GPU_NTT_GROUPS:-1}" "${PAPER9_GPU_BLOCKED_NTT:-0}" "${PAPER9_GPU_FUSED_NTT:-0}" "${PAPER9_REPLAY_AUDIT_COARSENING:-0}" "${PAPER9_REPLAY_AUDIT_CUTS:-0}" "${PAPER9_REPLAY_ENDPOINT_MODE:-direct}" "$format" "${PAPER9_PRODUCER_ENDPOINT_MODE-auto}" "${PAPER9_REPLAY_PROFILE:-0}" "${VK_ICD_FILENAMES:-}" "${VK_DRIVER_FILES:-}"
  cat /proc/sys/kernel/random/boot_id
  sha256sum "$work/gpu" "$work/gmp" "$work"/*.spv ../paper9_gmp_proof_bundle.py ../paper9_native_receipt_to_agda.py ../check_paper9_gmp_certificate_receipt.py ../paper9_gmp_trace_to_lean.py ../paper9_native_replay.cpp ../pi_p0_factorized_endpoint.hpp ../paper9_native_receipt_format.hpp ../paper9_native_replay_residual.hpp ../paper9_native_replay_cut.hpp ../paper9_native_replay_cache.hpp run_gpu_forest_referee.sh | awk '{print $1}'
  if [[ "$engine" == native ]]; then sha256sum "$work/replay" | awk '{print $1}'; fi

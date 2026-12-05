@@ -111,6 +111,7 @@ int main(int argc,char** argv){try{
   // Keep the single-lane original path by default; opt-in queues use
   // the same source recurrence and blocked product chart.
   auto execute=[&](auto& gpu){gpu.admission=admission;
+  if(const char* raw=std::getenv("PAPER9_GPU_FUSED_NTT")){need(std::string(raw)=="0"||std::string(raw)=="1");gpu.fusedStages=std::string(raw)=="1";}
   const char* blockMode=std::getenv("PAPER9_GPU_BLOCKED_NTT");
   if(blockMode){need(std::string(blockMode)=="0"||std::string(blockMode)=="1");gpu.blocked=std::string(blockMode)=="1";}
   if(deviceCRT){
@@ -125,10 +126,10 @@ int main(int argc,char** argv){try{
   };
   if(groups==1){
    ResidentNTT gpu(h,cap,shaders);execute(gpu);
-   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" device_crt_products="<<gpu.deviceCRTProducts<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes<<" groups=1\n";
+   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.gpu.submissions<<" fused_dispatches="<<gpu.fusedDispatches<<" device_crt_products="<<gpu.deviceCRTProducts<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes<<" groups=1\n";
   }else{
    ResidentNTTGroups gpu(h,cap,shaders,groups);execute(gpu);
-   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.submissions()<<" device_crt_products="<<gpu.deviceCRTProducts()<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches()<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes()<<" groups="<<groups<<" group_waves="<<gpu.waves<<" active_groups="<<gpu.activeGroups<<"\n";
+   std::cout<<"GPU_CANDIDATE backend=ntt joins="<<joins<<" submissions="<<gpu.submissions()<<" fused_dispatches="<<gpu.fusedDispatches()<<" device_crt_products="<<gpu.deviceCRTProducts()<<" carry_prefix_dispatches="<<gpu.carryPrefixDispatches()<<" blocked_partials="<<gpu.blockedPartials<<" blocked_batches="<<gpu.blockedBatches<<" payload_bytes="<<gpu.storageBytes()<<" groups="<<groups<<" group_waves="<<gpu.waves<<" active_groups="<<gpu.activeGroups<<"\n";
   }
  }else{
   std::array<std::string,9> names{valuation,path("limb_partial_u32"),path("limb_reduce_u32"),path("limb_carry_init_u32"),path("limb_carry_scan_u32"),path("limb_carry_emit_u32"),path("limb_carry_block_u32"),path("limb_carry_offset_u32"),path("limb_refusal_u32")};
