@@ -853,6 +853,64 @@ theorem indexedWire_exact (e : ℕ) (a w : ℂ) (h : WireRoot e w)
   rw [hy]
   rfl
 
+-- Same permutation acting on words, not merely a list of swapped
+-- addresses. The permutation is pulled back to the amplitude chart.
+def swappedWord (n : ℕ) (x : Word n) : Word n :=
+  fun i => x ⟨replayAddressPairs (reversalAddresses n) i.val,by
+    rw [reversalAddresses_action n i.val i.isLt]
+    omega⟩
+
+theorem swappedWord_eq (n : ℕ) (x : Word n) :
+    swappedWord n x = fun i => x i.rev := by
+  funext i
+  unfold swappedWord
+  congr 1
+  apply Fin.ext
+  exact reversalAddresses_action n i.val i.isLt
+
+theorem wordValue_sum (n : ℕ) (x : Word n) :
+    wordValue n x = ∑ i : Fin n, bval (x i)*2^(n-1-i.val) := by
+  induction n with
+  | zero => simp [wordValue]
+  | succ n ih =>
+    rw [wordValue,Fin.sum_univ_succ,ih]
+    simp only [head,tail,Fin.val_zero,Fin.val_succ]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    congr 2
+    omega
+
+theorem reverseValue_sum (n : ℕ) (x : Word n) :
+    reverseValue n x = ∑ i : Fin n, bval (x i)*2^i.val := by
+  induction n with
+  | zero => simp [reverseValue]
+  | succ n ih =>
+    rw [reverseValue,Fin.sum_univ_succ,ih,Finset.mul_sum]
+    simp only [head,tail,Fin.val_zero,Fin.val_succ,pow_zero,mul_one]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [pow_succ]
+    ring
+
+theorem swappedWord_readout (n : ℕ) (x : Word n) :
+    wordValue n (swappedWord n x) = reverseValue n x := by
+  rw [swappedWord_eq,wordValue_sum,reverseValue_sum]
+  apply Fintype.sum_equiv Fin.revPerm
+  intro i
+  rfl
+
+theorem swappedWord_involutive (n : ℕ) (x : Word n) :
+    swappedWord n (swappedWord n x) = x := by
+  rw [swappedWord_eq]
+  funext i
+  rw [swappedWord_eq]
+  simp
+
+#print axioms swappedWord_readout
+#print axioms swappedWord_involutive
+
 section Canonical
 open DASHI.ShorTwoLevelResourceExact
 open DASHI.ShorCanonicalComplexCharacterExact
