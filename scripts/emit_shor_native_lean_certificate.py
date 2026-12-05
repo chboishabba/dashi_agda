@@ -10,6 +10,7 @@ from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 from check_shor_native_receipt import CASES, MAX_BYTES, unique_object, require, coefficient, receive
+from check_shor_original_execution import compile_wire_qft, public_wire_phase_check
 
 def rat(pair):
     x=coefficient(pair)
@@ -51,6 +52,20 @@ def fixture(obj,derived):
     mats="\n".join(mat(name,data) for name,data in
                    (("input",T),("prep",U),("out",F),("prepQ",pq),("outQ",oq)))
     targets=[row[0] for row in obj["oracle"]]
+    # Concrete serialization of the existing public compiler output,
+    # not a second compiler used to construct the proof witness.
+    trace=compile_wire_qft(n)
+    public_wire_phase_check(n,trace)
+    core=[];swaps=[]
+    for op,t,c,power in trace:
+        if op=="H":core.append(f"AddressTag.H {t}")
+        elif op=="CP":
+            require(power%4==0,"enlarged root exponent")
+            core.append(f"AddressTag.CP {t} {c} {power//4}")
+        elif op=="SWAP":swaps.append(f"({t}, {c})")
+        else:raise ValueError("wire tag")
+    core_literal="["+", ".join(core)+"]"
+    swap_literal="["+", ".join(swaps)+"]"
     et=f"({eps.numerator}/{eps.denominator}:ℝ)"
     dt=f"({delta.numerator}/{delta.denominator}:ℝ)"
     # All concrete finite equalities are goals checked by Lean. Ring
@@ -64,6 +79,16 @@ def M : ℕ+ := {M}
 {mats}
 {vec("mass",masses)}
 {vec("massQ",mquot)}
+def literalCore : List AddressTag := {core_literal}
+def literalSwaps : List (ℕ × ℕ) := {swap_literal}
+
+theorem coreMatchesTyped : literalCore = addressTrace {e} := by decide
+
+theorem swapsMatchAddresses : literalSwaps = reversalAddresses {e} := by decide
+
+#print axioms coreMatchesTyped
+#print axioms swapsMatchAddresses
+
 def chartData : List (Fin {w}) := {targets}
 def chart (i : ZMod N) : Fin {w} ≃ Fin {w} :=
   Equiv.swap 0 (chartData.getD i.val 0)
@@ -139,6 +164,7 @@ end Fixture{n}
 """
 
 HEADER="""import ShorNativeMassProjectionExact
+import ShorWireFourierPhaseExact
 open Polynomial
 open DASHI.ShorPolynomialReceiptWeldExact
 open DASHI.ShorDenseRootInterpretationExact
@@ -149,6 +175,7 @@ open DASHI.ShorEnclosedMassCutExact
 open DASHI.ShorCertifiedAngleEnclosureExact
 open DASHI.ShorRationalEnclosureAlgebraExact
 open DASHI.ShorNativeMassProjectionExact
+open DASHI.ShorWireFourierPhaseExact
 open DASHI.ShorGridLawCouplingExact
 open DASHI.ShorCertifiedIntervalObservationExact
 open DASHI.ShorFiniteTicketMeasurementExact
