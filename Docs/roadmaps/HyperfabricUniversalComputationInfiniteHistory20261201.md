@@ -710,3 +710,13 @@ typed CFG FRACTRAN compiler still rejects `call` and `ret` with
 existing unbounded tape/checkpoint semantics to the valuation CFG state while
 preserving atomic source-step receipts; a bounded register-stack substitute
 would not satisfy this gate.
+
+A first valuation-only continuation prototype was tested and rejected before
+promotion. It encoded each call frame with repeated unit transfers implementing
+`S -> 3S+d` on a single counter. Even one small frame exceeded the 100,000
+internal microstep budget before reaching the callee. This is a failed
+representation/efficiency experiment, not evidence that the typed call/return
+semantics are impossible in FRACTRAN. The next weld needs a compact digit or
+paired-prime tape primitive (or an equivalent source-level tape encoding) with
+exact priority, atomic source-step boundaries, checkpoint reopening, and
+tamper-refusable receipts. No call/return FRACTRAN acceptance is claimed.
