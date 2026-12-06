@@ -179,3 +179,26 @@ foreignCapsuleCannotJoin unequal eq _ = unequal eq
 -- This is scope correspondence, not a proof of source completeness or
 -- of truth. Actual transaction provenance, replay and independent
 -- verification are external obligations at the native boundary.
+
+
+-- SMII operator-tree replay is a scoped digital parent-surgery check.
+-- Existing materialization and backend evaluation owners supply the
+-- witness; no numerical or physical validity is inferred here.
+record PanelReplayCoordinate : Set where
+  constructor panelReplayCoordinate
+  field panelReceiptDigest meshDigest seamDigest panelRef treeRef : String
+
+record MeasuredPanelReplay (c : PanelReplayCoordinate) : Set where
+  constructor measuredPanelReplay
+  field actualReceiptDigest : String
+
+transportPanelReplay : ∀ {a b : PanelReplayCoordinate} →
+  a ≡ b → MeasuredPanelReplay a → MeasuredPanelReplay b
+transportPanelReplay refl r = r
+
+foreignPanelReplayCannotTransfer : ∀ {a b : PanelReplayCoordinate} →
+  (a ≡ b → ⊥) → a ≡ b → MeasuredPanelReplay a → ⊥
+foreignPanelReplayCannotTransfer unequal eq _ = unequal eq
+
+-- A replay receipt alone supplies neither manufactured assembly nor
+-- physical wear/ROM/deployment evidence.
