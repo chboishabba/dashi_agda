@@ -435,3 +435,100 @@ sideFourPlaquetteSameNativeWilsonTrace :
 sideFourPlaquetteSameNativeWilsonTrace theory traceData links p =
   cong (Trace.matrixWilsonValue traceData)
     (sideFourPlaquetteSameNativeHolonomy theory links p)
+
+
+------------------------------------------------------------------------
+-- P.16: literal calibrated matrix-entry polynomial on the original
+-- positive bond field. Sparse coefficient data and representation/entry
+-- operations must come from the ACTUAL donor; no finite rational surrogate
+-- or invented complex integration authority. Repeated slots are retained.
+------------------------------------------------------------------------
+
+module CalibratedEntryReadout
+    {Carrier Matrix Complex : Set}
+    (groupHere : Core.Group Carrier)
+    (n d : Nat)
+    (representation : Carrier → Matrix)
+    (entry : Matrix → Torus.CyclicIndex d → Torus.CyclicIndex d → Complex)
+    (zeroC oneC : Complex)
+    (addC mulC : Complex → Complex → Complex)
+    (starC : Complex → Complex)
+    where
+
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Agda.Builtin.Unit using (⊤; tt)
+  open import Data.Product using (_×_; proj₁; proj₂)
+
+  record EntrySlot : Set where
+    field
+      bond : Torus.PositiveBond (suc n)
+      row column : Torus.CyclicIndex d
+      conjugated : Bool
+
+  open EntrySlot
+
+  value : GroupPeriodicLinks groupHere n → EntrySlot → Complex
+  value links slot with conjugated slot
+  ... | false = entry (representation (links (bond slot)))
+                      (row slot) (column slot)
+  ... | true = starC (entry (representation (links (bond slot)))
+                           (row slot) (column slot))
+
+  valueCong : ∀ (u v : GroupPeriodicLinks groupHere n) slot →
+    u (bond slot) ≡ v (bond slot) → value u slot ≡ value v slot
+  valueCong u v slot equal with conjugated slot
+  ... | false = cong (λ g → entry (representation g)
+                                  (row slot) (column slot)) equal
+  ... | true = cong (λ g → starC (entry (representation g)
+                                         (row slot) (column slot))) equal
+
+  factorsValue : GroupPeriodicLinks groupHere n → List EntrySlot → Complex
+  factorsValue u [] = oneC
+  factorsValue u (slot ∷ rest) = mulC (value u slot) (factorsValue u rest)
+
+  record Monomial : Set where
+    field
+      coefficient : Complex
+      factors : List EntrySlot
+
+  open Monomial
+
+  polynomialValue : GroupPeriodicLinks groupHere n → List Monomial → Complex
+  polynomialValue u [] = zeroC
+  polynomialValue u (m ∷ rest) =
+    addC (mulC (coefficient m) (factorsValue u (factors m)))
+         (polynomialValue u rest)
+
+  FactorsAgree : GroupPeriodicLinks groupHere n →
+                 GroupPeriodicLinks groupHere n → List EntrySlot → Set
+  FactorsAgree u v [] = ⊤
+  FactorsAgree u v (slot ∷ rest) =
+    (u (bond slot) ≡ v (bond slot)) × FactorsAgree u v rest
+
+  PolynomialAgrees : GroupPeriodicLinks groupHere n →
+                     GroupPeriodicLinks groupHere n → List Monomial → Set
+  PolynomialAgrees u v [] = ⊤
+  PolynomialAgrees u v (m ∷ rest) =
+    FactorsAgree u v (factors m) × PolynomialAgrees u v rest
+
+  factorsValueCong : ∀ u v slots →
+    FactorsAgree u v slots → factorsValue u slots ≡ factorsValue v slots
+  factorsValueCong u v [] equal = refl
+  factorsValueCong u v (slot ∷ rest) equal =
+    cong₂ mulC (valueCong u v slot (proj₁ equal))
+      (factorsValueCong u v rest (proj₂ equal))
+
+  polynomialValueCong : ∀ u v terms →
+    PolynomialAgrees u v terms →
+    polynomialValue u terms ≡ polynomialValue v terms
+  polynomialValueCong u v [] equal = refl
+  polynomialValueCong u v (m ∷ rest) equal =
+    cong₂ addC
+      (cong (mulC (coefficient m))
+        (factorsValueCong u v (factors m) (proj₁ equal)))
+      (polynomialValueCong u v rest (proj₂ equal))
+
+-- Actual donor coefficients, group representation, complex scalar laws,
+-- polynomial export agreement, gauge covariance and admitted Haar/OS
+-- remain separate. This is a source-written finite evaluation/support
+-- implementation, not an assertion of cross-prover or continuum acceptance.
