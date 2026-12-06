@@ -674,3 +674,27 @@ record manifest digest
 `4f4430c5d79769cc4c910dc3786a7d7c74992a8b4948fc734b33989076028cbe`.
 The next direct-hook run changes only that assertion-polarity match; no array
 acceptance is promoted until its native CFG receipt and replay pass.
+
+The r16 direct-hook run then passed that gate. The pinned host Cargo build and
+native exporter completed successfully with `HF_DONE_V1 7 1 0`: the actual
+`hf_memory_array` BodyRef was emitted directly as a `cfg` projection, while
+the other six bodies remained preserved refusals. Its fixture digest is
+`bd6121d5db04d1bdf6b4b8800f5408ffa38cd08f81d6b79dd628262865927403` and its
+record-manifest digest is
+`b8744df81cb3bddd35ddaf530f1b0857fdc9fad132d3c754cc10a535b430dc4c`.
+
+The downloaded r16 record was independently validated and replayed by the
+native typed-CFG runner for inputs `[0,0]`, `[1,2]`, `[42,7]`, and `[127,128]`.
+All four outputs matched the independent reference (`0`, `3`, `49`, `255`),
+with six source rows and positive FRACTRAN microclocks `60`, `114`, `1250`,
+and `5154`. The specialized receipt is
+`blaze-memory-array-direct-20261206-r16/array-replay/receipt.json`.
+
+This closes the one-slot fixed-address array gate in the native BodyRef hook,
+not general array semantics. The generic multi-fixture checker intentionally
+reports the unrelated identity/literal/branch/loop names as absent from this
+profile; that is not a failed array replay. Remaining P0 semantic coverage is
+general array lengths and proven indices, borrow/lifetime guards, and
+unbounded calls/returns through the tape/continuation construction. The
+compiler self-execution/self-hosting path, Paper 9 acceleration, and Agda
+kernel acceptance remain downstream and unclaimed.
