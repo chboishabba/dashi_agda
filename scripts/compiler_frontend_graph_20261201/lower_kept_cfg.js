@@ -44,6 +44,7 @@ function lower(body,table){
  const R=locals.length,parsed=new Map(),totalRef={value:0};
  const local=s=>{let i=small(s,R-1);return i};
  function operand(s){
+  let field=s.match(/^copy _([0-9]+)\.0:t\d+$/);if(field){const li=local(field[1]);return {reg:li,move:false,constant:false};}
   let m=s.match(/^(copy|move) _(\d+)$/);if(m){const li=local(m[2]);u8(localTypes[li]);return {reg:li,move:m[1]==="move",constant:false};}
   m=s.match(/^const c(\d+)$/);need(m&&constants.length,"operand");return {reg:R+small(m[1],constants.length-1),move:false,constant:true};
  }
@@ -54,7 +55,13 @@ function lower(body,table){
    if((m=s.match(/^(?:live|dead) _(\d+)$/)))r={op:"nop",reads:[]};
    else if((m=s.match(/^fakeread _(\d+)$/)))r={op:"read",reads:[{reg:local(m[1]),move:false,constant:false}]};
    else if((m=s.match(/^_(\d+) = tuple t\d+\(\)$/)))r={op:"nop",reads:[]};
-   else if((m=s.match(/^_(\d+) = add\((.+), (.+)\)$/)))r={op:"add",dst:local(m[1]),reads:[operand(m[2]),operand(m[3])]};
+   else if((m=s.match(/^_(\d+) = (checked )?add\((.+), (.+)\)$/))){
+    if(m[2])need(lines.some(x=>/^assert copy _\d+\.1:t\d+ == false, overflow_add\(copy _\d+, copy _\d+\) then bb\d+ unwind continue$/.test(x.s)),"checked add assertion");
+    r={op:"add",dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
+   }
+   else if((m=s.match(/^assert copy _(\d+)\.1:t\d+ == false, overflow_add\(copy _(\d+), copy _(\d+)\) then bb(\d+) unwind continue$/))){
+    local(m[1]);u8(localTypes[local(m[2])]);u8(localTypes[local(m[3])]);r={op:"goto",targets:[small(m[4],blocks.size-1)],reads:[]};
+   }
    else if((m=s.match(/^_(\d+) = (.+)$/)))r={op:"copy",dst:local(m[1]),reads:[operand(m[2])]};
    else if((m=s.match(/^goto bb(\d+)$/)))r={op:"goto",targets:[small(m[1],blocks.size-1)],reads:[]};
    else if((m=s.match(/^switch (.+) \[0 -> bb(\d+)\] else bb(\d+)$/)))r={op:"branchZero",targets:[small(m[2],blocks.size-1),small(m[3],blocks.size-1)],reads:[operand(m[1])]};
