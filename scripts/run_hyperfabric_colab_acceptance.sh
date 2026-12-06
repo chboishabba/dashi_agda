@@ -41,7 +41,7 @@ printf '%s\n' "$stdlib_rev" > "$out/stdlib-head"
 # This is exactly the package exported by the pinned repo flake, not
 # agda-with-dashi-deps. Existing Nix store objects are reused normally.
 rc=0
-timeout --kill-after=10s "${build_seconds}s" nix build --no-write-lock-file --no-link --print-out-paths --max-jobs 2 --cores 2 .#agda29-parallel > "$out/agda-store-path" 2> "$out/nix-build.log" || rc=$?
+timeout --kill-after=10s "${build_seconds}s" nix build --no-update-lock-file --no-write-lock-file --no-link --print-out-paths --max-jobs 2 --cores 2 .#agda29-parallel > "$out/agda-store-path" 2> "$out/nix-build.log" || rc=$?
 printf '%s\n' "$rc" > "$out/nix-build.rc"
 cat "$out/nix-build.log"
 [[ $rc == 0 ]] || exit "$rc"
@@ -86,7 +86,9 @@ for t in "${targets[@]}"; do
     [[ $rc == 0 ]] || failed=1
 done
 # Source and toolchain identities are checked again before publishing.
-[[ $(git rev-parse HEAD) == "$expected" ]] && git diff --quiet HEAD -- && sha256sum --check "$out/target-source.sha256"
+[[ $(git rev-parse HEAD) == "$expected" ]] || { echo "source head changed" >&2; exit 2; }
+git diff --quiet HEAD -- || { echo "tracked source changed" >&2; exit 2; }
+sha256sum --check "$out/target-source.sha256"
 (
  cd "$out"
  sha256sum source-head build-input-blobs nix-version stdlib-head agda-store-path agda-version agda-bin.sha256 policy targets target-source.sha256 results.tsv *.worker.log > SHA256SUMS
