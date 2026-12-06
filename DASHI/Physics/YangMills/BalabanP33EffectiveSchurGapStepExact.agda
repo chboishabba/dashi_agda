@@ -339,3 +339,41 @@ collectiveTemporalCauchySlack : ∀ s x y →
   (1ℚ + s * s) * (x * x + y * y) - (x + s * y) * (x + s * y)
   ≡ (s * x - y) * (s * x - y)
 collectiveTemporalCauchySlack = ℚRing.solve-∀
+
+
+------------------------------------------------------------------------
+-- Retained finite physical window (P.15). Denominator-cleared part only.
+-- p = ||E f||², low = ||Pi_low E f||², w = retained window quadratic form.
+-- nPlus is the real/rational envelope of N+1 for ONE physical observation
+-- window (not UV blocking depth). The spectral projection and actual
+-- two-boundary form estimates are separate analytic obligations.
+------------------------------------------------------------------------
+
+physicalRetainedWindowLower :
+  ∀ k nPlus p low w →
+  0ℚ ≤ nPlus →
+  k * p ≤ Pullback.two * low →
+  nPlus * low ≤ Pullback.two * w →
+  (k * nPlus) * p ≤ (Pullback.two * Pullback.two) * w
+physicalRetainedWindowLower k nPlus p low w nn overlap window =
+  let
+    a : nPlus * (k * p) ≤ nPlus * (Pullback.two * low)
+    a = scaleNonnegativeLeft nPlus nn overlap
+    a' : (k * nPlus) * p ≤ Pullback.two * (nPlus * low)
+    a' = subst
+      (λ lower → lower ≤ Pullback.two * (nPlus * low))
+      (ℚRing.solve-∀ nPlus k p)
+      (subst
+        (λ upper → nPlus * (k * p) ≤ upper)
+        (ℚRing.solve-∀ nPlus low) a)
+    b : Pullback.two * (nPlus * low) ≤ Pullback.two * (Pullback.two * w)
+    b = scaleNonnegativeLeft Pullback.two
+      (ℚP.nonNegative⁻¹ Pullback.two) window
+    b' : Pullback.two * (nPlus * low) ≤ (Pullback.two * Pullback.two) * w
+    b' = subst
+      (λ upper → Pullback.two * (nPlus * low) ≤ upper)
+      (ℚRing.solve-∀ w) b
+  in ℚP.≤-trans a' b'
+
+-- Written scalar proof, pending exact-head Agda acceptance. No physical
+-- retained window bound, uniform residual floor, or continuum claim here.
