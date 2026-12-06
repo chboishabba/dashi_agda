@@ -2,13 +2,17 @@
 
 Author: Johl Brown
 
-Revised 3 December 2026. Live conditional manuscript; no theorem promotion.
+Revised 6 December 2026 (portfolio cross-reference to advanced draft 7). Live conditional manuscript; no theorem promotion.
 
 ## Abstract
 
-We give conditional mass-gap reductions for the original interacting four-dimensional Wilson family. Nonlinear marked T, active RG history, covariance and reciprocal quartic telescope feed selected physical expectation and pre-gap OS compilers. The diagonal measure is literally the selected finite-volume measure; staged tails, reflected Gram closure, same-family R425 recovery and scalar R278 transport are available without a total scalar limit. The unrestricted positive additive total limit contradicts ordinary finite-support limits. Actual printed-Q measures, certified active-edge marginal floor, regular/exceptional decay, full-action restoration, physical A/B and nontrivial same-H continuum across compact simple groups remain required.
+We give conditional mass-gap reductions for the original interacting four-dimensional Wilson family. Nonlinear marked T, active RG history, covariance and reciprocal quartic telescope feed selected physical expectation and pre-gap OS compilers. The diagonal measure is literally the selected finite-volume measure; staged tails, reflected Gram closure, same-family R425 recovery and scalar R278 transport are available without a total scalar limit. The unrestricted positive additive total limit contradicts ordinary finite-support limits. Actual printed-Q measures, certified active-edge marginal floor, regular/exceptional decay and full-action restoration remain proof-bearing on the independent native route. The reviewed-donor route has the narrower frontier stated below.
 
 ## Main results and proof dependencies
+
+### Current route-specific theorem status — 6 December (P.19)
+
+The 6 December P.19 audit of the advanced [Paper 3 draft 7 on #1557](https://github.com/chboishabba/dashi_agda/blob/9d676ba156d5c8baf9bd7d8669dca2fd2ae04962/Docs/papers/live/Paper3YangMillsClayDraft.md) supersedes the older global A/B/C ledger. The independent native construction remains conditional, but the reviewed October OpenAI donor provides existence on its own selected Wightman actor, registered local fields, translation Ward, positive leading trace and source OPE. Apply the existing review OPECheck.from_source to the actual Accepted.source hierarchy's Properties.ope without rechoosing the witness; [P.19 Lean source](https://github.com/chboishabba/dashi_agda/commit/ece8f7d029df2ed254f29536f1e1c42bd02367f7), not kernel-replayed. On that adopted witness the principal new Clay mathematical endpoint is B, a positive physical gap on its actual H; common-phase P.3/P.45 is sufficient, not mandatory. Native source interpretation, selected extended Gram and local field/domain/contact transport and stronger matching remain separate. Do not attribute the donor theorem to DASHI, equate independent actors, or claim a Clay solution. The original construction below remains a separate native route and historical proof record.
 
 ### Scope of inherited mathematical tools — 6 December
 
@@ -20,7 +24,7 @@ Route S requires actual original Wilson marked clustering in physical units, com
 ### Original joint density and connected covariance
 For the actual interacting joint J with marginals A,B and total Z, set C=ZJ−AB. Its two marginal integrals vanish; consequently Z² Cov(F,G)=∫C(x,y)(F(x)−c)(G(y)−d) for independent centers. This identity already exists. Prove uniform physical decay of the actual centered integral, including coarse covariance, rather than a new generic identity. For printed Q and chart W, D=QW⁻¹ gives DW=Q, not Q=W. Keep actual full marked source, constraint/Jacobian and common denominator.
 
-### Exact frontier
+### Exact frontier — independent native route
 Instantiate existing literal four-mass T and active history; complete generated classical trajectory and normalized adjoint marginal; reuse CMP116/CMP122 and the published nonlinear RG core for regular/exceptional contraction in a common regulator; attach physical reference, clock and A/B, then existing continuum/OS/same-H/nontriviality receivers. The reported 33,595 and 7,418 finite surrogate checks are not full Wilson Haar or physical source acceptance. Latest [YM roadmap](https://github.com/chboishabba/dashi_agda/blob/5e4d6bdd94aacb894c516922d0adbe004fa8e94e/Docs/roadmaps/ClayYMProofRoadmap.md).
 
 ### Selected physical convergence and pre-gap recovery
