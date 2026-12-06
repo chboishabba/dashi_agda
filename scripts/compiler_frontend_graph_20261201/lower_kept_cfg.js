@@ -1,0 +1,79 @@
+// Strict subset of Blaze D119's actual printed, verified Kept BodyRef.
+// The raw record and its type table remain the authority; this readout is
+// admitted only within the captured manifest. No parser of arbitrary Rust.
+const {validate}=require("./cfg_wire");
+const need=(b,m)=>{if(!b)throw Error(m)};
+function lower(body,table){
+ need(typeof body==="string"&&body.length<=1048576&&typeof table==="string"&&table.length<=1048576,"body bounds");
+ const types=new Map(),locals=[],localTypes=[],constants=[],blocks=new Map();
+ for(const l of table.split(/\r?\n/)){
+  if(!l.trim())continue;
+  let m=l.match(/^t(\d+) (.+)$/);
+  if(m){need(!types.has(+m[1]),"duplicate type");types.set(+m[1],m[2]==="Uint(U8)");continue}
+  need(/^l\d+ .+$/.test(l),"type table row");
+ }
+ let current=null,args=0,header=false;
+ const small=(s,cap)=>{let n=Number(s);need(Number.isSafeInteger(n)&&n>=0&&n<=cap,"index bound");return n};
+ function type(id){let k=types.get(small(id,1000000));need(k!==undefined,"unknown type")}
+ function u8(id){need(types.get(small(id,1000000))===true,"not a resolved u8 type")}
+ for(const raw of body.split(/\r?\n/)){
+  if(!raw.trim())continue;
+  let m=raw.match(/^bb(\d+):$/);
+  if(m){let id=small(m[1],1023);need(!blocks.has(id),"duplicate block");current=[];blocks.set(id,current);continue}
+  if(current!==null){
+   m=raw.match(/^  (.+?)(?: @(\d+)\.\.(\d+))?$/);need(m&&!m[1].includes(" ; "),"statement or lifetime annotation");
+   current.push({s:m[1],origin:m[2]===undefined?"unspanned":m[2]+".."+m[3]});continue;
+  }
+  if(/^types t\d+ l\d+$/.test(raw)){need(!header&&!locals.length,"type header order");header=true;continue}
+  if(/^tylists(?: t\d+)+$/.test(raw)){need(header&&!locals.length,"type lists order");continue}
+  m=raw.match(/^ty t(\d+) = (.+)$/);
+  if(m){need(header&&!locals.length,"overlay order");let i=small(m[1],1000000);need(!types.has(i),"overlay collision");types.set(i,m[2]==="u8");continue}
+  m=raw.match(/^local _(\d+): t(\d+) (return|arg \d+|binding pat\d+|temp e\d+ value)(?: mut)?$/);
+  if(m){need(+m[1]===locals.length&&locals.length<256,"local order");type(m[2]);
+   let kind=m[3];if(!locals.length)need(kind==="return","return local");
+   else if(kind.startsWith("arg ")){need(locals.length===args+1&&kind==="arg "+args,"argument order");args++}
+   else need(kind!=="return","second return");
+   locals.push(kind);localTypes.push(+m[2]);continue;
+  }
+  m=raw.match(/^const c(\d+) = scalar 0x([0-9a-f]+): t(\d+)$/);
+  if(m){need(+m[1]===constants.length&&constants.length<256&&m[2].length<=2,"constant row");u8(m[3]);constants.push(parseInt(m[2],16));continue}
+  throw Error("unsupported declaration: "+raw);
+ }
+ need(locals.length&&blocks.size&&blocks.has(0),"missing body");
+ for(let i=0;i<blocks.size;i++)need(blocks.has(i),"block numbering");
+ const R=locals.length,parsed=new Map(),totalRef={value:0};
+ const local=s=>{let i=small(s,R-1);return i};
+ function operand(s){
+  let m=s.match(/^(copy|move) _(\d+)$/);if(m){const li=local(m[2]);u8(localTypes[li]);return {reg:li,move:m[1]==="move",constant:false};}
+  m=s.match(/^const c(\d+)$/);need(m&&constants.length,"operand");return {reg:R+small(m[1],constants.length-1),move:false,constant:true};
+ }
+ for(const [id,lines] of blocks){
+  need(lines.length>0,"empty block");let rs=[];
+  for(let i=0;i<lines.length;i++){
+   need(++totalRef.value<=4096,"statement cap");const {s,origin}=lines[i];let m,r;const o="blaze:bb"+id+":"+i+"@"+origin;
+   if((m=s.match(/^(?:live|dead) _(\d+)$/)))r={op:"nop",reads:[]};
+   else if((m=s.match(/^fakeread _(\d+)$/)))r={op:"read",reads:[{reg:local(m[1]),move:false,constant:false}]};
+   else if((m=s.match(/^_(\d+) = tuple t\d+\(\)$/)))r={op:"nop",reads:[]};
+   else if((m=s.match(/^_(\d+) = add\((.+), (.+)\)$/)))r={op:"add",dst:local(m[1]),reads:[operand(m[2]),operand(m[3])]};
+   else if((m=s.match(/^_(\d+) = (.+)$/)))r={op:"copy",dst:local(m[1]),reads:[operand(m[2])]};
+   else if((m=s.match(/^goto bb(\d+)$/)))r={op:"goto",targets:[small(m[1],blocks.size-1)],reads:[]};
+   else if((m=s.match(/^switch (.+) \[0 -> bb(\d+)\] else bb(\d+)$/)))r={op:"branchZero",targets:[small(m[2],blocks.size-1),small(m[3],blocks.size-1)],reads:[operand(m[1])]};
+   else if(s==="unreachable")r={op:"halt",targets:[],reads:[]};
+   else if(s==="return")r={op:"halt",targets:[],reads:[{reg:0,move:false,constant:false}]};
+   else throw Error("unsupported statement: "+s);
+   need(Boolean(r.targets)===(i===lines.length-1),"terminator position");rs.push({...r,origin:o});
+  }parsed.set(id,rs);
+ }
+ const reachable=new Set([0]),pred=Array.from({length:blocks.size},()=>[]);for(const [id,rs] of parsed)for(const t of rs.at(-1).targets)pred[t].push(id);
+ const queue=[0];for(let k=0;k<queue.length;k++)for(const t of parsed.get(queue[k]).at(-1).targets)if(!reachable.has(t)){reachable.add(t);queue.push(t)}
+ const initial=new Set(Array.from({length:args},(_,i)=>i+1)),all=new Set(Array.from({length:R},(_,i)=>i));let ins=Array.from({length:blocks.size},()=>new Set(all)),outs=Array.from({length:blocks.size},()=>new Set(all));
+ function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="add")state.add(r.dst)}return state}
+ const eq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));let changed=true,rounds=0;while(changed){need(++rounds<=R*blocks.size+2,"init fixed-point bound");changed=false;for(let i=0;i<blocks.size;i++){if(!reachable.has(i))continue;let incoming=pred[i].filter(p=>reachable.has(p)).map(p=>outs[p]);if(i===0)incoming.push(initial);need(incoming.length,"no incoming");let entry=new Set([...all].filter(x=>incoming.every(s=>s.has(x))));let exit=transfer(i,entry,false);if(!eq(ins[i],entry)||!eq(outs[i],exit))changed=true;ins[i]=entry;outs[i]=exit}}
+ for(const i of reachable)transfer(i,ins[i],true);
+ const starts=[];let cursor=constants.length;for(let i=0;i<blocks.size;i++){starts[i]=cursor;cursor+=parsed.get(i).length}
+ const rows=[],origins=[];const edge=(target=0,phi=[])=>({target,phi});const row=(op,dst=0,a=0,b=0,literal=0,yes=edge(),no=edge())=>({op,dst,a,b,literal,yes,no});
+ for(let i=0;i<constants.length;i++){rows.push(row("constant",R+i,0,0,constants[i],edge(i+1)));origins.push("blaze:constant:"+i)}
+ for(let i=0;i<blocks.size;i++)for(const r of parsed.get(i)){let next=edge(rows.length+1),x=r.reads[0]?.reg,y=r.reads[1]?.reg,out;switch(r.op){case "nop":case "read":out=row("jump",0,0,0,0,next);break;case "copy":out=row("jump",0,0,0,0,edge(next.target,[[r.dst,x]]));break;case "add":out=row("add",r.dst,x,y,0,next);break;case "goto":out=row("jump",0,0,0,0,edge(starts[r.targets[0]]));break;case "branchZero":out=row("branchZero",0,x,0,0,edge(starts[r.targets[0]]),edge(starts[r.targets[1]]));break;case "halt":out=row("halt");break;default:throw Error("unreachable lowering")}rows.push(out);origins.push(r.origin)}
+ return validate({registers:R+constants.length,memory:0,args,entry:0,rows,origins});
+}
+module.exports={lower};
