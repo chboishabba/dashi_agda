@@ -203,7 +203,7 @@ theorem public_count_of_sharp_budget (hs : PrincipalSource) :
         2 ≤ b → 2 ≤ x →
         (∑ χ : DirichletCharacter ℂ q, allCharacterBudget A₀ b x χ)/(q.totient:ℝ)
           + Real.sqrt (x:ℝ)*Real.log x < (x:ℝ)/(q.totient:ℝ) →
-        0 < Dashi.GRHNativePublicCountExact.publicCount q a x := by
+        0 < Dashi.GRHDirichletWeightedPrimeExact.publicCount q a x := by
   obtain ⟨A₀,hA,hprog⟩ := progression_sharp_estimate hs
   refine ⟨A₀,hA,?_⟩
   intro q a x b _ ha hz hb hx hm
