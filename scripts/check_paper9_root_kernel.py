@@ -19,11 +19,22 @@ def sha(data):
 def source_for(c,name):
     p,n,iv=c["field"],c["order"],c["inverse"]
     source=render(p,n,iv,module=name)
+    inverse=pow(c["root"],-1,p);norm=pow(n,-1,p)
     # The actual arbitrary-period convolution consumer receives the
     # certified proper-divisor exclusion, not a substitute Boolean.
     source+=f"""
 proper : C.P.ProperDivisorWords {n} root
 proper = C.properWords factorList root excluded
+
+inverseRoot normalizer : F.Residue
+inverseRoot = F.decode {inverse}
+normalizer = F.decode {norm}
+
+inverseCorrect : F.mulR root inverseRoot ≡ F.oneR
+inverseCorrect = F.ext refl
+
+normalized : F.mulR normalizer (N.sum {n} (λ _ → F.oneR)) ≡ F.oneR
+normalized = trans (cong (F.mulR normalizer) (F.ones {n})) (F.ext refl)
 
 kernel : ∀ norm v t i j →
   F.mulR root v ≡ F.oneR →
@@ -41,6 +52,18 @@ convolution : ∀ m l norm v f g t →
   N.sum m (λ i → N.sum l (λ j → F.mulR (N.indicator (i + j) t) (F.mulR (f i) (g j))))
 convolution m l norm v f g t inv normal tb shape =
   C.P.convolution {n-1} m l norm root v f g t full proper inv normal tb shape
+
+nativeKernel : ∀ t i j →
+  t < {n} → i + j < {n} →
+  N.kernel {n} normalizer root inverseRoot t i j ≡ N.indicator (i + j) t
+nativeKernel t i j = kernel normalizer inverseRoot t i j inverseCorrect normalized
+
+nativeConvolution : ∀ m l f g t →
+  t < {n} → m + l ≤ suc {n} →
+  N.inverseProduct {n} m l normalizer root inverseRoot f g t ≡
+  N.sum m (λ i → N.sum l (λ j → F.mulR (N.indicator (i + j) t) (F.mulR (f i) (g j))))
+nativeConvolution m l f g t =
+  convolution m l normalizer inverseRoot f g t inverseCorrect normalized
 """
     return source
 
