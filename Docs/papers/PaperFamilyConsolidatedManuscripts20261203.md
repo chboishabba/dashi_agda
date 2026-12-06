@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## Attributed directional completeness — 6 December 2026
+
+[Source crosswalk and antipodal-five theorem](DirectionalCompletenessSourceCrosswalk20261206.md) integrates original Basrak, Golden/von Eitzen, multisign v3, Almeida/Goulet-Ouellet/Klima and Giacobazzi/Ranzato/Scozzari attribution. Original FactorsThrough and SSP orbit owners reused. Exact local finite checks, native written only, all-magnitude/native topology outstanding.
+
 ## Residual algebra transport — 6 December 2026
 
 [Theorem note](ResidualAlgebraTransportTheorem20261206.md): classical congruence/transport priority, exact two-observation antipodal completion, native generic law consumer, and independent exact regression. Paper 8 and Paper 10 consume the same theorem. Kernel and general native ordered parity remain open.

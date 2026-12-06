@@ -10,6 +10,10 @@ We present controlled closure, conditional quotient/inner-product recovery and s
 
 ## Main results and proof dependencies
 
+### Source-identified completeness and contextual repair (6 December)
+
+[Directional completeness crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md) attributes the spider rule to Basrak Eq.(4), the PolySign presentation to Golden/von Eitzen, and the multisign extension to Aliaga-Rojas et al. v3. The existing FactorsThrough inquiry now receives constructive saturation-completeness equivalence (sectioned observation) and contextual fibre tests. GRS pointwise partition completeness is identified, not their entire lattice or fixpoint theory. The unrestricted involution shell can preserve singleton reconstruction while losing relational set correlations. The original Stone syntactic congruence is the intersection of fibre tests; the topological clopen criterion remains separately scoped. Native source written, kernel pending.
+
 ### Residual-preserving algebraic transport (6 December)
 
 [General theorem and contextual minimality](../ResidualAlgebraTransportTheorem20261206.md): an exact coarse/residual decoder transports every finitary algebra identity to the valid encoded image. Coarse-only operations descend iff observation equality is a congruence. The classical syntactic congruence is the largest congruence contained in this equality, obtained by testing all unary polynomial contexts. The native consumer reuses the existing reopening and sufficiency owners. The three-ray example has the sharper exact identity x=C(x)-C(-x): retaining a single additional antipodal observation recovers the entire directional state, and no negation-compatible lossy quotient of the original observer exists. This is a scoped information-order theorem, not a bit-optimal or physical result. See the note for proof, classical attribution and acceptance boundaries.

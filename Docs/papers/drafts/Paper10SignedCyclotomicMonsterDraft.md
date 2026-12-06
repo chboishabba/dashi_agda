@@ -10,6 +10,10 @@ We investigate exact signed polarization transport for nontrivial central charac
 
 ## Main results and proof dependencies
 
+### Binary support, PolySign and the original antipodal five (6 December)
+
+[Directional completeness crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md) identifies the selected rational PolySign chart and Basrak/multisign observer under explicit original attribution. On the selected nine-state integral lift the ordered pair (C(x),C(-x)) is injective, unordered equality is exactly the existing five antipodal classes, and binary coordinate support factors through five to four. A single nonzero marked translation of the antipodal observer separates all remaining orientation collisions in the odd-order additive group. These are distinct from arbitrary p-adic ordering, P5 and D4 representation counts. No Monster promotion. Native finite source written, independent finite regression executed; kernel pending.
+
 ### Antipodal directional recovery and valid pair carrier (6 December)
 
 [Residual algebra transport theorem](../ResidualAlgebraTransportTheorem20261206.md) shows x=C(x)-C(-x) on the ordered Eisenstein chart. Its exact encoded image consists of two nonnegative ray values with distinct directions when both are nonzero; negation exchanges them. The original common-mode S remains independent and the classical cyclotomic Milnor pullback retains its mod-3 constraint. This is not an intrinsic ordered observer on a ramified residue ring and does not change the original tensor/Monster source claims.
