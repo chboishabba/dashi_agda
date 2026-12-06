@@ -106,3 +106,45 @@ reopenPathExact (p ∷ ps) =
 
 -- This proves exact discrete address readback, not injectivity of a
 -- physical surface embedding, global registration, or garment acceptance.
+
+-- The local residual uses two tangent coefficients and a signed normal
+-- coefficient. Swapping the ordered face vertices swaps tangents and
+-- reverses the normal. This is an exact rechart involution on its code.
+data SignedMagnitude : Set where
+  positive negative : Nat → SignedMagnitude
+
+negateCode : SignedMagnitude → SignedMagnitude
+negateCode (positive n) = negative n
+negateCode (negative n) = positive n
+
+negateTwice : (x : SignedMagnitude) → negateCode (negateCode x) ≡ x
+negateTwice (positive n) = refl
+negateTwice (negative n) = refl
+
+record LocalResidual : Set where
+  constructor localResidual
+  field
+    tangentA tangentB normal : SignedMagnitude
+
+reverseResidual : LocalResidual → LocalResidual
+reverseResidual (localResidual u v h) = localResidual v u (negateCode h)
+
+reverseResidualTwice : (r : LocalResidual) →
+  reverseResidual (reverseResidual r) ≡ r
+reverseResidualTwice (localResidual u v h) =
+  cong (localResidual u v) (negateTwice h)
+
+record LocatedMaterialPoint : Set where
+  constructor locatedMaterialPoint
+  field
+    address : MaterialPoint
+    residual : LocalResidual
+
+reverseLocated : LocatedMaterialPoint → LocatedMaterialPoint
+reverseLocated (locatedMaterialPoint p r) =
+  locatedMaterialPoint (reverseChart p) (reverseResidual r)
+
+reverseLocatedTwice : (p : LocatedMaterialPoint) →
+  reverseLocated (reverseLocated p) ≡ p
+reverseLocatedTwice (locatedMaterialPoint p r) =
+  cong₂ locatedMaterialPoint (reverseChartTwice p) (reverseResidualTwice r)
