@@ -131,6 +131,7 @@ theorem transitionCoord_bounds {a h u : ℝ} (ha : 0 < a) (hh : 0 < h)
     0 ≤ transitionCoord a h u ∧ transitionCoord a h u ≤ 1 := by
   have hv : a ≤ Real.exp u := (Real.log_le_iff_le_exp ha).mp hu.1
   have hw : Real.exp u ≤ a+h := (Real.le_log_iff_exp_le (by linarith : 0 < a+h)).mp hu.2
+  unfold transitionCoord
   exact ⟨div_nonneg (by linarith) hh.le,(div_le_iff₀ hh).2 (by linarith)⟩
 
 theorem transitionSlope_support {a h : ℝ} (ha : 0 < a) (hh : 0 < h) :
