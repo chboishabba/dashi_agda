@@ -20,6 +20,8 @@ import Base369 as Base
 import DASHI.Foundations.Base369TriTruthField as F3
 import DASHI.Cognition.RecursiveFibreTower as Tower
 import DASHI.Reasoning.TernaryComparisonSynthesisExact as Synthesis
+import DASHI.Reasoning.TernarySynthesisLogicQualificationExact as Logic
+import DASHI.Foundations.DialecticCubieTetralemmaExact as Tetra
 import DASHI.Reasoning.TrialecticBoundaryFaceNonfactorabilityExact as Face
 import DASHI.Reasoning.TrialecticThreeCellHyperformSynthesisExact as Cell
 import DASHI.Reasoning.TypedHyperfabricPantsGluingBridgeExact as Pants
@@ -332,169 +334,100 @@ Possible : T → Edge → Synthesis.Comparison9 → Set
 Possible s e xy = Σ Synthesis.SynthesisChoice27
   (λ x → Relation s x × (edge e x ≡ xy))
 
+-- Arbitrary-arity analogue: every (k-1)-coordinate projection of
+-- every sum class in T^k is full. Fill the missing coordinate using
+-- the original field inverse. This is not inferred from the 27-cell count.
+sumT : ∀ {n} → Vec T n → T
+sumT [] = F3.triZero
+sumT (x ∷ xs) = F3.triAdd x (sumT xs)
+
+missing : T → T → T
+missing a s = F3.triAdd (F3.triNeg a) s
+
+missingExact : ∀ a s → F3.triAdd a (missing a s) ≡ s
+missingExact a s =
+  trans (F3.triAdd-assoc a (F3.triNeg a) s)
+    (trans (cong (λ z → F3.triAdd z s) (F3.triAdd-inverseʳ a))
+           (F3.triAdd-identityˡ s))
+
+fill : ∀ {n} → Fin.Fin (suc n) → T → Vec T n → Vec T (suc n)
+fill Fin.zero s xs = missing (sumT xs) s ∷ xs
+fill {suc n} (Fin.suc i) s (x ∷ xs) =
+  x ∷ fill i (missing x s) xs
+
+omit : ∀ {n} → Fin.Fin (suc n) → Vec T (suc n) → Vec T n
+omit Fin.zero (x ∷ xs) = xs
+omit {suc n} (Fin.suc i) (x ∷ xs) = x ∷ omit i xs
+
+fillSum : ∀ {n} (i : Fin.Fin (suc n)) s (xs : Vec T n) →
+  sumT (fill i s xs) ≡ s
+fillSum Fin.zero s xs =
+  trans (F3.triAdd-comm (missing (sumT xs) s) (sumT xs))
+        (missingExact (sumT xs) s)
+fillSum {suc n} (Fin.suc i) s (x ∷ xs) =
+  trans (cong (F3.triAdd x) (fillSum i (missing x s) xs))
+        (missingExact x s)
+
+fillOmit : ∀ {n} (i : Fin.Fin (suc n)) s (xs : Vec T n) →
+  omit i (fill i s xs) ≡ xs
+fillOmit Fin.zero s xs = refl
+fillOmit {suc n} (Fin.suc i) s (x ∷ xs) =
+  cong (x ∷_) (fillOmit i (missing x s) xs)
+
+sumClassCompletesEveryOmission :
+  ∀ {n} (i : Fin.Fin (suc n)) s (xs : Vec T n) →
+  Σ (Vec T (suc n)) (λ ys → (sumT ys ≡ s) × (omit i ys ≡ xs))
+sumClassCompletesEveryOmission i s xs =
+  fill i s xs , (fillSum i s xs , fillOmit i s xs)
+
+toSynthesis : Vec T 3 → Synthesis.SynthesisChoice27
+toSynthesis (a ∷ b ∷ c ∷ []) = Synthesis.makeSynthesisChoice a b c
+
+sum3Vector : ∀ v → sum3 (toSynthesis v) ≡ sumT v
+sum3Vector (a ∷ b ∷ c ∷ [])
+  rewrite F3.triAdd-identityʳ c = sym (F3.triAdd-assoc a b c)
+
+idxAB idxBC idxCA : Fin.Fin 3
+idxAB = Fin.suc (Fin.suc Fin.zero)
+idxBC = Fin.zero
+idxCA = Fin.suc Fin.zero
+
+pairFromVector : Vec T 2 → Synthesis.Comparison9
+pairFromVector (a ∷ b ∷ []) = a , b
+
+reversePair : Synthesis.Comparison9 → Synthesis.Comparison9
+reversePair (a , b) = b , a
+
+abEdgeOmit : ∀ v → edge ab (toSynthesis v) ≡ pairFromVector (omit idxAB v)
+abEdgeOmit (a ∷ b ∷ c ∷ []) = refl
+
+bcEdgeOmit : ∀ v → edge bc (toSynthesis v) ≡ pairFromVector (omit idxBC v)
+bcEdgeOmit (a ∷ b ∷ c ∷ []) = refl
+
+caEdgeOmit : ∀ v → edge ca (toSynthesis v) ≡ reversePair (pairFromVector (omit idxCA v))
+caEdgeOmit (a ∷ b ∷ c ∷ []) = refl
+
+-- The original 27-cell consumer now uses the arbitrary-arity theorem.
 completeEdge : ∀ s e xy → Possible s e xy
-completeEdge Base.tri-low ab (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-low ab (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-high , (refl , refl)
-completeEdge Base.tri-low ab (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low ab (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-low ab (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low ab (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-low ab (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low ab (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-low ab (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-high , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low bc (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-high , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-low ca (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid ab (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid bc (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-high , (refl , refl)
-completeEdge Base.tri-mid ca (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-high , (refl , refl)
-completeEdge Base.tri-high ab (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-high , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high bc (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-low , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-high Base.tri-low , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-low , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-mid Base.tri-low , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-low , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-low Base.tri-low , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-mid , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-mid Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-mid , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-low Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-mid , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-high Base.tri-mid , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-high , Base.tri-low) =
-  Synthesis.makeSynthesisChoice Base.tri-low Base.tri-low Base.tri-high , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-high , Base.tri-mid) =
-  Synthesis.makeSynthesisChoice Base.tri-mid Base.tri-high Base.tri-high , (refl , refl)
-completeEdge Base.tri-high ca (Base.tri-high , Base.tri-high) =
-  Synthesis.makeSynthesisChoice Base.tri-high Base.tri-mid Base.tri-high , (refl , refl)
+completeEdge s ab (a , b) =
+  let xs = a ∷ b ∷ []
+      v = fill idxAB s xs
+  in toSynthesis v ,
+    (trans (sum3Vector v) (fillSum idxAB s xs) ,
+     trans (abEdgeOmit v) (cong pairFromVector (fillOmit idxAB s xs)))
+completeEdge s bc (b , c) =
+  let xs = b ∷ c ∷ []
+      v = fill idxBC s xs
+  in toSynthesis v ,
+    (trans (sum3Vector v) (fillSum idxBC s xs) ,
+     trans (bcEdgeOmit v) (cong pairFromVector (fillOmit idxBC s xs)))
+completeEdge s ca (c , a) =
+  let xs = a ∷ c ∷ []
+      v = fill idxCA s xs
+  in toSynthesis v ,
+    (trans (sum3Vector v) (fillSum idxCA s xs) ,
+     trans (caEdgeOmit v)
+       (cong (λ w → reversePair (pairFromVector w)) (fillOmit idxCA s xs)))
 
 sameEdgeShadows : ∀ s t e xy → Possible s e xy → Possible t e xy
 sameEdgeShadows s t e xy _ = completeEdge t e xy
@@ -521,3 +454,17 @@ originalStructuredNonDescent = Cell.structuredThreeCellBoundaryDoesNotDetermineF
 originalSeam :
   Pants.seamInterface Pants.canonicalPantsGluing ≡ Boundary.outerInnerMatch
 originalSeam = Pants.canonicalPantsGluingReusesExactInterfaceMatch
+
+-- The original logical qualification has a genuinely different retained
+-- residual. Arithmetic F3 labels do not identify both/neither support.
+bothAndNeitherShareSynthesis : ∀ c →
+  Logic.synthesisCarrier (Logic.bothSupportedQualification c) ≡
+  Logic.synthesisCarrier (Logic.neitherEstablishedQualification c)
+bothAndNeitherShareSynthesis c = refl
+
+bothNotNeither : Tetra.bothSupported ≡ Tetra.neitherEstablished → ⊥
+bothNotNeither ()
+
+qualifiedStatesDistinct : ∀ c →
+  Logic.bothSupportedQualification c ≡ Logic.neitherEstablishedQualification c → ⊥
+qualifiedStatesDistinct c eq = bothNotNeither (cong Logic.tetralemmaPosition eq)

@@ -10,6 +10,10 @@ We present controlled closure, conditional quotient/inner-product recovery and s
 
 ## Main results and proof dependencies
 
+### Arbitrary-base residuals and joint relation recovery (6 December)
+
+[Higher-base and relational theorem note](../PolySignArbitraryBase369RelationalResidual20261206.md) now proves arbitrary-length anchored and adjacent-gap recovery and native common-mode quotient product congruence, using original three-sign local antipodal charts. Existing Base369TriTruthField supplies a finite all-arity polynomial operator compiler. GRS involution-shell maximality and separating joint recovery have membership-level proof bodies, with an actual false cross combination. On original 27-cell syntheses, all dyadic projections of each F3 sum-class are full yet the joint relation differs; native arbitrary-arity omission completion extends the obstruction. This consumes existing trialectic attached face, structured non-descent and pants InterfaceMatch sources. No generic semantic gluing, analytic operator universality, full Stone topology or kernel promotion.
+
 ### Source-identified completeness and contextual repair (6 December)
 
 [Directional completeness crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md) attributes the spider rule to Basrak Eq.(4), the PolySign presentation to Golden/von Eitzen, and the multisign extension to Aliaga-Rojas et al. v3. The existing FactorsThrough inquiry now receives constructive saturation-completeness equivalence (sectioned observation) and contextual fibre tests. GRS pointwise partition completeness is identified, not their entire lattice or fixpoint theory. The unrestricted involution shell can preserve singleton reconstruction while losing relational set correlations. The original Stone syntactic congruence is the intersection of fibre tests; the topological clopen criterion remains separately scoped. Native source written, kernel pending.

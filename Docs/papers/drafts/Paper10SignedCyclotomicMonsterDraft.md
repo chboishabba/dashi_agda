@@ -10,6 +10,10 @@ We investigate exact signed polarization transport for nontrivial central charac
 
 ## Main results and proof dependencies
 
+### Higher-base PolySign charts and factorisation (6 December)
+
+[Arbitrary-base residual rechart](../PolySignArbitraryBase369RelationalResidual20261206.md) uses n-1 anchored differences or labelled adjacent gaps, and ceil((n-1)/2) original local antipodal Eisenstein charts. Actual cyclic convolution is transported, not replaced by a blockwise Eisenstein product; both common-mode shift proofs and source three-sign parity are written. For n=ab, s_ab=s_a*s_b(t^a), the factors split over Q and retain their integral common quotient mod (s_a,b) at ramified primes. Mixed-radix address carry is explicit and distinct from product group CRT. Existing Fourier, signed ramified, tetration and primorial owners retain their distinct identities. Classical attribution and acceptance boundaries remain.
+
 ### Binary support, PolySign and the original antipodal five (6 December)
 
 [Directional completeness crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md) identifies the selected rational PolySign chart and Basrak/multisign observer under explicit original attribution. On the selected nine-state integral lift the ordered pair (C(x),C(-x)) is injective, unordered equality is exactly the existing five antipodal classes, and binary coordinate support factors through five to four. A single nonzero marked translation of the antipodal observer separates all remaining orientation collisions in the odd-order additive group. These are distinct from arbitrary p-adic ordering, P5 and D4 representation counts. No Monster promotion. Native finite source written, independent finite regression executed; kernel pending.

@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## Arbitrary-base residual arithmetic and relational gluing — 6 December 2026
+
+[Higher-base proof note](PolySignArbitraryBase369RelationalResidual20261206.md): arbitrary-length quotient chart/kernel, gap and local antipodal reopening, cyclic product descent, finite all-arity operator compiler, GRS joint-vs-marginal shell, and native arbitrary-arity proper-projection obstruction. Original binary/ternary, trialectic, pants, tetration and factorisation owners retained. Independent exact local checker, no native kernel or analytic/topological promotion.
+
 ## Attributed directional completeness — 6 December 2026
 
 [Source crosswalk and antipodal-five theorem](DirectionalCompletenessSourceCrosswalk20261206.md) integrates original Basrak, Golden/von Eitzen, multisign v3, Almeida/Goulet-Ouellet/Klima and Giacobazzi/Ranzato/Scozzari attribution. Original FactorsThrough and SSP orbit owners reused. Exact local finite checks, native written only, all-magnitude/native topology outstanding.
