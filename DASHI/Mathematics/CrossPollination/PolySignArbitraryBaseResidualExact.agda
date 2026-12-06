@@ -211,22 +211,197 @@ prefixFrom a (b ∷ bs) = a ∷ prefixFrom b bs
 rotateRight : ∀ {n} → Vec ℚ (suc n) → Vec ℚ (suc n)
 rotateRight (a ∷ xs) = lastFrom a xs ∷ prefixFrom a xs
 
-convolveInto : ∀ {m n} → Vec ℚ m → Vec ℚ (suc n) → Vec ℚ (suc n)
-convolveInto {n = n} [] ys = zeros (suc n)
-convolveInto (a ∷ xs) ys =
-  addVec (scaleVec a ys) (convolveInto xs (rotateRight ys))
+-- Row k has entries y_(k-i). Starting at (y0,y[n-1],...,y1),
+-- a right rotation advances k by one. This direct coefficient definition
+-- makes both diagonal-shift laws structural at arbitrary length.
+snoc : ∀ {n} → Vec ℚ n → ℚ → Vec ℚ (suc n)
+snoc [] a = a ∷ []
+snoc (x ∷ xs) a = x ∷ snoc xs a
+
+reverse : ∀ {n} → Vec ℚ n → Vec ℚ n
+reverse [] = []
+reverse (x ∷ xs) = snoc (reverse xs) x
+
+rowZero : ∀ {n} → Vec ℚ (suc n) → Vec ℚ (suc n)
+rowZero (y ∷ ys) = y ∷ reverse ys
+
+sum : ∀ {n} → Vec ℚ n → ℚ
+sum [] = 0ℚ
+sum (x ∷ xs) = x + sum xs
+
+dot : ∀ {n} → Vec ℚ n → Vec ℚ n → ℚ
+dot [] [] = 0ℚ
+dot (x ∷ xs) (y ∷ ys) = x * y + dot xs ys
+
+rows : ∀ {n} → (m : Nat) → Vec ℚ (suc n) → Vec ℚ (suc n) → Vec ℚ m
+rows zero xs row = []
+rows (suc m) xs row = dot xs row ∷ rows m xs (rotateRight row)
 
 rawMul : ∀ {n} → Vec ℚ (suc n) → Vec ℚ (suc n) → Vec ℚ (suc n)
-rawMul = convolveInto
+rawMul {n} xs ys = rows (suc n) xs (rowZero ys)
+
+snocShift : ∀ {n} t (xs : Vec ℚ n) a →
+  snoc (shift t xs) (a + t) ≡ shift t (snoc xs a)
+snocShift t [] a = refl
+snocShift t (x ∷ xs) a = cong ((x + t) ∷_) (snocShift t xs a)
+
+reverseShift : ∀ {n} t (xs : Vec ℚ n) →
+  reverse (shift t xs) ≡ shift t (reverse xs)
+reverseShift t [] = refl
+reverseShift t (x ∷ xs) =
+  trans (cong (λ z → snoc z (x + t)) (reverseShift t xs))
+        (snocShift t (reverse xs) x)
+
+rowZeroShift : ∀ {n} t (xs : Vec ℚ (suc n)) →
+  rowZero (shift t xs) ≡ shift t (rowZero xs)
+rowZeroShift t (x ∷ xs) = cong ((x + t) ∷_) (reverseShift t xs)
+
+lastShift : ∀ {n} a t (xs : Vec ℚ n) →
+  lastFrom (a + t) (shift t xs) ≡ lastFrom a xs + t
+lastShift a t [] = refl
+lastShift a t (b ∷ bs) = lastShift b t bs
+
+prefixShift : ∀ {n} a t (xs : Vec ℚ n) →
+  prefixFrom (a + t) (shift t xs) ≡ shift t (prefixFrom a xs)
+prefixShift a t [] = refl
+prefixShift a t (b ∷ bs) = cong ((a + t) ∷_) (prefixShift b t bs)
+
+rotateShift : ∀ {n} t (xs : Vec ℚ (suc n)) →
+  rotateRight (shift t xs) ≡ shift t (rotateRight xs)
+rotateShift t (a ∷ xs) =
+  cong₂ _∷_ (lastShift a t xs) (prefixShift a t xs)
+
+sumBase : ∀ (a : ℚ) → 0ℚ + a ≡ a + 0ℚ
+sumBase = Solver.solve-∀
+
+sumReassoc : ∀ (a b c : ℚ) → (a + b) + c ≡ a + (b + c)
+sumReassoc = Solver.solve-∀
+
+sumCommute : ∀ (a b : ℚ) → a + b ≡ b + a
+sumCommute = Solver.solve-∀
+
+prefixLastSum : ∀ {n} a (xs : Vec ℚ n) →
+  sum (prefixFrom a xs) + lastFrom a xs ≡ a + sum xs
+prefixLastSum a [] = sumBase a
+prefixLastSum a (b ∷ bs) =
+  trans (sumReassoc a (sum (prefixFrom b bs)) (lastFrom b bs))
+        (cong (a +_) (prefixLastSum b bs))
+
+sumRotate : ∀ {n} (xs : Vec ℚ (suc n)) →
+  sum (rotateRight xs) ≡ sum xs
+sumRotate (a ∷ xs) =
+  trans (sumCommute (lastFrom a xs) (sum (prefixFrom a xs)))
+        (prefixLastSum a xs)
+
+dotBase : ∀ (t : ℚ) → 0ℚ ≡ 0ℚ + t * 0ℚ
+dotBase = Solver.solve-∀
+
+dotLeftScalar : ∀ (a b d t s : ℚ) →
+  (a + t) * b + (d + t * s) ≡ (a * b + d) + t * (b + s)
+dotLeftScalar = Solver.solve-∀
+
+dotRightScalar : ∀ (a b d t s : ℚ) →
+  a * (b + t) + (d + t * s) ≡ (a * b + d) + t * (a + s)
+dotRightScalar = Solver.solve-∀
+
+dotShiftLeft : ∀ {n} t (xs ys : Vec ℚ n) →
+  dot (shift t xs) ys ≡ dot xs ys + t * sum ys
+dotShiftLeft t [] [] = dotBase t
+dotShiftLeft t (a ∷ as) (b ∷ bs) =
+  trans (cong (((a + t) * b) +_) (dotShiftLeft t as bs))
+        (dotLeftScalar a b (dot as bs) t (sum bs))
+
+dotShiftRight : ∀ {n} t (xs ys : Vec ℚ n) →
+  dot xs (shift t ys) ≡ dot xs ys + t * sum xs
+dotShiftRight t [] [] = dotBase t
+dotShiftRight t (a ∷ as) (b ∷ bs) =
+  trans (cong ((a * (b + t)) +_) (dotShiftRight t as bs))
+        (dotRightScalar a b (dot as bs) t (sum as))
+
+rowsShiftLeft : ∀ {n} m t (xs row : Vec ℚ (suc n)) →
+  rows m (shift t xs) row ≡ shift (t * sum row) (rows m xs row)
+rowsShiftLeft zero t xs row = refl
+rowsShiftLeft (suc m) t xs row =
+  cong₂ _∷_ (dotShiftLeft t xs row)
+    (trans (rowsShiftLeft m t xs (rotateRight row))
+      (cong (λ s → shift (t * s) (rows m xs (rotateRight row))) (sumRotate row)))
+
+rowsShiftRight : ∀ {n} m t (xs row : Vec ℚ (suc n)) →
+  rows m xs (shift t row) ≡ shift (t * sum xs) (rows m xs row)
+rowsShiftRight zero t xs row = refl
+rowsShiftRight (suc m) t xs row =
+  cong₂ _∷_ (dotShiftRight t xs row)
+    (trans (cong (rows m xs) (rotateShift t row))
+           (rowsShiftRight m t xs (rotateRight row)))
+
+rawMulShiftLeft : ∀ {n} t (xs ys : Vec ℚ (suc n)) →
+  rawMul (shift t xs) ys ≡ shift (t * sum (rowZero ys)) (rawMul xs ys)
+rawMulShiftLeft {n} t xs ys = rowsShiftLeft (suc n) t xs (rowZero ys)
+
+rawMulShiftRight : ∀ {n} t (xs ys : Vec ℚ (suc n)) →
+  rawMul xs (shift t ys) ≡ shift (t * sum xs) (rawMul xs ys)
+rawMulShiftRight {n} t xs ys =
+  trans (cong (rows (suc n) xs) (rowZeroShift t ys))
+        (rowsShiftRight (suc n) t xs (rowZero ys))
+
+chartMulShiftLeft : ∀ {n} t (xs ys : Vec ℚ (suc n)) →
+  chart (rawMul (shift t xs) ys) ≡ chart (rawMul xs ys)
+chartMulShiftLeft t xs ys =
+  trans (cong chart (rawMulShiftLeft t xs ys))
+        (chartShift (t * sum (rowZero ys)) (rawMul xs ys))
+
+chartMulShiftRight : ∀ {n} t (xs ys : Vec ℚ (suc n)) →
+  chart (rawMul xs (shift t ys)) ≡ chart (rawMul xs ys)
+chartMulShiftRight t xs ys =
+  trans (cong chart (rawMulShiftRight t xs ys))
+        (chartShift (t * sum xs) (rawMul xs ys))
+
+chartMulShiftBoth : ∀ {n} t s (xs ys : Vec ℚ (suc n)) →
+  chart (rawMul (shift t xs) (shift s ys)) ≡ chart (rawMul xs ys)
+chartMulShiftBoth t s xs ys =
+  trans (chartMulShiftLeft t xs (shift s ys)) (chartMulShiftRight s xs ys)
+
+-- Full congruence on the original diagonal-translation equivalence, not
+-- merely equality for canonical representatives.
+chartMulCongruence : ∀ {n} (a b c d : ℚ) (xs ys us vs : Vec ℚ n) →
+  chart (a ∷ xs) ≡ chart (b ∷ ys) →
+  chart (c ∷ us) ≡ chart (d ∷ vs) →
+  chart (rawMul (a ∷ xs) (c ∷ us)) ≡ chart (rawMul (b ∷ ys) (d ∷ vs))
+chartMulCongruence a b c d xs ys us vs ex ey =
+  trans (sym (chartMulShiftBoth (b - a) (d - c) (a ∷ xs) (c ∷ us)))
+    (cong chart (cong₂ rawMul
+      (chartKernel a b xs ys ex) (chartKernel c d us vs ey)))
+
+differenceAddScalar : ∀ (x y a b : ℚ) →
+  (x + y) - (a + b) ≡ (x - a) + (y - b)
+differenceAddScalar = Solver.solve-∀
+
+differenceAdd : ∀ {n} a b (xs ys : Vec ℚ n) →
+  differences (a + b) (addVec xs ys) ≡ addVec (differences a xs) (differences b ys)
+differenceAdd a b [] [] = refl
+differenceAdd a b (x ∷ xs) (y ∷ ys) =
+  cong₂ _∷_ (differenceAddScalar x y a b) (differenceAdd a b xs ys)
+
+chartAdd : ∀ {n} (xs ys : Vec ℚ (suc n)) →
+  chart (addVec xs ys) ≡ addVec (chart xs) (chart ys)
+chartAdd (a ∷ xs) (b ∷ ys) = differenceAdd a b xs ys
+
 
 normalMul : ∀ {n} → Vec ℚ n → Vec ℚ n → Vec ℚ n
 normalMul x y = chart (rawMul (section x) (section y))
 
+normalMulRawParity : ∀ {n} (xs ys : Vec ℚ (suc n)) →
+  normalMul (chart xs) (chart ys) ≡ chart (rawMul xs ys)
+normalMulRawParity (a ∷ xs) (b ∷ ys) =
+  chartMulCongruence 0ℚ a 0ℚ b
+    (chart (a ∷ xs)) xs (chart (b ∷ ys)) ys
+    (sectionExact (chart (a ∷ xs))) (sectionExact (chart (b ∷ ys)))
+
 encodedMul : ∀ {n} → Code n → Code n → Code n
-encodedMul x y = encode (normalMul (decode x) (decode y))
+encodedMul {n} x y = encode (normalMul (decode {n} x) (decode {n} y))
 
 encodedMulReadback : ∀ {n} (x y : Vec ℚ n) →
-  decode (encodedMul (encode x) (encode y)) ≡ normalMul x y
+  decode (encodedMul {n} (encode x) (encode y)) ≡ normalMul x y
 encodedMulReadback x y
   rewrite decodeEncode x | decodeEncode y = decodeEncode (normalMul x y)
 
@@ -255,7 +430,7 @@ rawMulThree : ∀ x y →
 rawMulThree (Triple.triple a b c) (Triple.triple d e f) =
   cong₂ _∷_ (mulThreeR a b c d e f)
     (cong₂ _∷_ (mulThreeW a b c d e f)
-      (cong (_∷ []) (mulThreeC a b c d e f)))
+      (cong (λ z → z ∷ []) (mulThreeC a b c d e f)))
 
 -- Reconcile first-anchor (b-a,c-a) to the original last-anchor (a-c,b-c).
 firstToLast : Vec ℚ 2 → E.Eisenstein
@@ -271,7 +446,7 @@ threeChartCompatible : ∀ x → firstToLast (chart (tripleVec x)) ≡ Source.ch
 threeChartCompatible (Triple.triple a b c) =
   D.ext (firstToLastR a c) (firstToLastW a b c)
 
--- Native quotient multiplication congruence for arbitrary length is a
--- separate proof gate: the prose proof uses const convolution = const sum.
--- The implemented normalized product is total, not a claim of kernel-certified
--- ring laws for every n.
+-- The arbitrary-length diagonal-shift and quotient-operation congruence
+-- proof bodies are now written above. Generic raw cyclic associativity and
+-- the native full ring instance remain separate from this transport; the
+-- mathematical quotient-ring identification is classical. Kernel pending.
