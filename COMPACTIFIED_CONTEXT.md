@@ -8035,3 +8035,8 @@ reported as just an unproved equality. Full NS/Clay objective remains active.
   calls/returns, self-execution, self-hosting, and Agda kernel acceptance are
   still open. Six captured bodies remain refused by the deliberately narrow
   projection.
+- 2026-12-06 follow-up: actual Blaze `hf_memory_array` was retained as body
+  `0006`; a separate one-slot indexed-array raw-body adapter passed four native
+  CFG/FRACTRAN replays. This is not yet Rust exporter promotion: the original
+  projection remains refused until loans, bounds, and indexed-place provenance
+  are represented in the verified manifest path.

@@ -13,6 +13,15 @@
   address memory, calls/returns, self-execution, self-hosting, and Agda kernel
   acceptance remain open.
 
+## 2026-12-06 — observed Blaze indexed-array body adapter
+
+- Captured the real one-slot `u8` array body, including bounds checks,
+  indexed loads/stores, and checked addition.
+- Added a fail-closed raw-body adapter and independently replayed it through
+  the typed CFG and native FRACTRAN runner for four inputs.
+- Kept the Rust exporter projection refusal explicit; general array promotion,
+  borrow/lifetime handling, calls/returns, and kernel acceptance remain open.
+
 ## 2026-09-11 — Yang–Mills Path-13 elaboration profiling and RingSolver analysis
 
 - Completed directional energy contraction profiling (`ym-path13-directional`)

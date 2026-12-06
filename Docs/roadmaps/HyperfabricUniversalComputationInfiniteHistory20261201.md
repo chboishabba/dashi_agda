@@ -608,3 +608,23 @@ unbounded calls/returns through the existing tape/continuation owners. Six
 other captured bodies remain deliberately refused and are adapter-expansion
 evidence. Compiler self-execution, self-hosting, Paper 9 acceleration, and
 Agda kernel acceptance remain downstream and unclaimed.
+
+### 2026-12-06 — fixed-address array body adapter
+
+An actual Blaze `hf_memory_array` body was captured and retained with its
+verified record, type table, and refusal reason. Blaze lowered the one-slot
+array into six CFG blocks containing `repeat`, `len`, bounds assertions,
+indexed loads/stores, checked addition, and the corresponding tuple result.
+
+The Rust exporter correctly refused this body under its scalar projection. A
+separate fail-closed raw-body adapter now lowers exactly this one-slot `u8`
+array shape to one fixed memory address and was independently replayed through
+the typed CFG interpreter and native FRACTRAN runner for four inputs. The
+receipt is `blaze-memory-array-integration-20261206/receipt.json`, with 47
+source rows and positive microclocks 284, 374, 2062, and 8438.
+
+This is progress toward fixed-address memory, not yet promotion of the Rust
+exporter's graph projection or general array/borrow support. The next weld is
+to promote this observed adapter into the verified exporter/manifest path,
+then generalize array lengths, dynamic proven indices, borrow/lifetime guards,
+and calls/returns without weakening refusal boundaries.

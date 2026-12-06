@@ -1,0 +1,13 @@
+{
+  "schema": "hf-blaze-memory-array-v1",
+  "upstream": "a14f976814a6226ccea6475b91c1468d6374d732",
+  "body": "0006",
+  "projection": "refused_raw_body_adapter",
+  "checks": [
+    { "input": [0, 0], "want": 0, "source_steps": 47, "microclock": 284, "segments": 47 },
+    { "input": [1, 2], "want": 3, "source_steps": 47, "microclock": 374, "segments": 47 },
+    { "input": [42, 7], "want": 49, "source_steps": 47, "microclock": 2062, "segments": 47 },
+    { "input": [127, 128], "want": 255, "source_steps": 47, "microclock": 8438, "segments": 47 }
+  ],
+  "accepted": true
+}

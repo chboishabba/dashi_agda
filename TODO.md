@@ -17316,6 +17316,11 @@ Cleanup
   addition body. Receipt: `blaze-memory-integration-20261206`.
 - [ ] Admit fixed-address memory operations with provenance and borrow/lifetime
   guards; do not conflate these with mutable locals.
+- [x] Demonstrate the observed one-slot `u8` array body through a separate
+  fail-closed raw-body adapter, preserving the Rust exporter refusal until its
+  graph projection is promoted. Receipt: `blaze-memory-array-integration-20261206`.
+- [ ] Promote the one-slot array adapter into the Rust exporter/manifest path
+  with exact loans, bounds, and indexed-place provenance checks.
 - [ ] Admit general typed CFG operations, including wider checked/wrapping
   arithmetic and effects, while preserving source priority and phi semantics.
 - [ ] Compile calls and returns through an unbounded stack/tape continuation,
