@@ -115,7 +115,7 @@ def initial_store(base,x,N,P,U,E,mass,formation,volumes,eos):
                  energy(N,E,volumes,c,theta,ref).sum()+np.sum(N@formation))
 
 
-def paired_history(common, arms, incident, dt):
+def paired_history(common, arms, incident, dt, retain_history=False):
     """One fixed physical/reference chart and shared incident history.
     Loads fixed within each arm. Heat exchange is an explicit prescribed
     schedule, not a physically validated actuator. No implicit entropy sink.
@@ -151,6 +151,13 @@ def paired_history(common, arms, incident, dt):
         sums=dict.fromkeys(("natural_J","receiver_J","useful_J","parasitic_J","external_heat_J","external_entropy","loss","signed_material_work_J"),0.)
         prod=0.;max_energy=0.;max_gauss=0.;rows=[];actuator_charge=0.;outgoing_energy=0.;unrecovered=0.
         max_inventory_excursion=0.;max_momentum_excursion=0.
+        history=[]
+        def snapshot(t):
+            return dict(time_s=float(t),field=x.copy().tolist(),inventory=N.copy().tolist(),
+                        momentum=P.copy().tolist(),thermal_pool=U.copy().tolist(),
+                        boundary_charge=o.copy().tolist(),entropy=E.copy().tolist())
+        if retain_history:history.append(snapshot(0.))
+        elapsed=0.
         for j,h in enumerate(dt):
             wave=dict(P=Pwave,R=R,receiver_factor=V,incident=a[j],eta=eta)
             z=advance(base,K,L,G,C,x,N,P,U,m,q,form,el,vol,ta,tb,area,B,nu,h,o,
@@ -165,6 +172,14 @@ def paired_history(common, arms, incident, dt):
             t=z["entropy_data"];prod+=t["entropy_production"]
             max_energy=max(max_energy,abs(z["energy_error"]));max_gauss=max(max_gauss,z["gauss_error"])
             x,N,P,U,o=[z[k] for k in ("state","N","P","U","other")];E=t["entropy"]
+            elapsed+=h
+            if retain_history:
+                frame=snapshot(elapsed)
+                frame.update(incident=a[j].tolist(),outgoing=np.asarray(z["outgoing"]).tolist(),
+                    natural_J=float(z["natural_J"]),receiver_J=float(z["receiver_J"]),
+                    loss_J=float(z["loss"]),material_work_J=float(z["signed_material_work_J"]),
+                    external_heat_J=float(z["external_heat_J"]))
+                history.append(frame)
             max_inventory_excursion=max(max_inventory_excursion,float(np.linalg.norm(N-N0)))
             max_momentum_excursion=max(max_momentum_excursion,float(np.linalg.norm(P-P0)))
             rows.append(dict(step=j,energy_error=z["energy_error"],gauss_error=z["gauss_error"],
@@ -195,7 +210,7 @@ def paired_history(common, arms, incident, dt):
                     reverse_heat_at_final_inventory_J=req.tolist(),
                     required_entropy_export_if_restored=prod,
                     numerical_closed_entropy_obstruction_indicator=bool(not np.any(Qheat) and prod>0),
-                    rows=rows))
+                    rows=rows,**({'history':history} if retain_history else {})))
     b,z=results
     incident_energy=float(np.sum(dt[:,None]*a*a))
     for result in results:
@@ -214,6 +229,56 @@ def paired_history(common, arms, incident, dt):
                 incident_reference_energy_J=float(np.sum(dt[:,None]*a*a)),
                 decision="UNKNOWN",physical_admission=False,restoration_certified=False,
                 source_admission=False,outward_enclosure=False)
+
+
+
+def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J):
+    """Replay supplied reference controls, never infer physical actuation.
+
+    Same initial state, receiver, operator chart, natural incident history.
+    No free resets. The source-off port remains connected (zero incident).
+    Force/heat are existing material controls, not an invented RF pump.
+    Independent external costs for pump-off are supplied, not prorated.
+    All contrasts are finite-history diagnostics including storage change.
+    """
+    a=np.asarray(incident,float);dt=np.asarray(dt,float)
+    if dt.ndim!=1 or not len(dt) or type(pump_off_step)!=int or not 0<pump_off_step<len(dt):
+        raise ValueError("interior pump-off index")
+    force=np.asarray(arm["material_force_schedule"],float)
+    heat=np.asarray(arm["heat_schedule"],float)
+    if force.shape!=(len(dt),*np.shape(common["momentum"])) or heat.shape!=(len(dt),*np.shape(common["entropy"])):
+        raise ValueError("full control schedules")
+    zero=dict(arm,material_force_schedule=np.zeros_like(force),heat_schedule=np.zeros_like(heat))
+    # Non-pump charges are not silently removed from control arms.
+    # Pump cost alone is absent in zero-control arms.
+    zero["cost_J"]=dict(arm["cost_J"],pump=[0.,0.])
+    f=force.copy();q=heat.copy();f[pump_off_step:]=0.;q[pump_off_step:]=0.
+    off=dict(arm,material_force_schedule=f,heat_schedule=q,cost_J=off_cost_J)
+    ab=paired_history(common,[zero,arm],np.zeros_like(a),dt,retain_history=True)
+    cd=paired_history(common,[zero,arm],a,dt,retain_history=True)
+    ef=paired_history(common,[zero,off],a,dt,retain_history=True)
+    arms=dict(neither=ab["baseline"],controller_only=ab["candidate"],
+              natural_only=cd["baseline"],both=cd["candidate"],pump_off=ef["candidate"])
+    if ef["baseline"]["history"]!=arms["natural_only"]["history"]:
+        raise ValueError("common baseline replay mismatch")
+    A,B,C,D=(arms[k] for k in ("neither","natural_only","controller_only","both"))
+    names=("field","inventory","momentum","thermal_pool","boundary_charge","entropy")
+    residuals=[]
+    for frames in zip(*(x["history"] for x in (A,B,C,D))):
+        residuals.append(dict(time_s=frames[0]["time_s"],**{
+            k:(np.asarray(frames[3][k])-np.asarray(frames[1][k])
+               -np.asarray(frames[2][k])+np.asarray(frames[0][k])).tolist() for k in names}))
+    keys=("natural_J","receiver_J","useful_J","loss","signed_material_work_J",
+          "external_heat_J","storage_change_J")
+    return dict(scope="MATCHED_NONLINEAR_REFERENCE_HISTORY_NOT_PHYSICAL_ADMISSION",
+        source_frame_receipt=common["source_frame_receipt"],state_frame_receipt=common["state_frame_receipt"],
+        pump_off_step=pump_off_step,arms=arms,interaction_history=residuals,
+        interaction_work={k:D[k]-B[k]-C[k]+A[k] for k in keys},
+        natural_increment_J=D["natural_J"]-B["natural_J"],
+        useful_increment_J=D["useful_J"]-B["useful_J"],
+        net_increment_interval_J=cd["incremental_J"],
+        physical_admission=False,restoration_certified=False,
+        best_passive_certified=False,decision="UNKNOWN")
 
 
 def selftest():
@@ -259,7 +324,17 @@ def selftest():
         assert abs(a["energy_balance_J"])<1e-10
         assert abs(a["entropy_balance"])<1e-9
         assert abs(a["leakage_identity_error_J"])<1e-10
-    print("same-state frozen/Schur/entropy receiving controls PASS (manufactured)")
+    force=np.zeros((2,*P.shape));force[0,0,0,0]=1e-10
+    active=dict(arm,material_force_schedule=force)
+    z=matched_pumping_history(common,active,[[.01],[.02]],[1e-5,1e-5],1,arm["cost_J"])
+    assert len(z["arms"])==5 and len(z["interaction_history"])==3
+    for a in z["arms"].values():
+        assert len(a["history"])==3
+        assert a["history"][0]["field"]==x.tolist()
+        assert abs(a["energy_balance_J"])<1e-10
+    assert z["arms"]["both"]["history"]==z["arms"]["pump_off"]["history"]
+    assert not z["physical_admission"] and not z["restoration_certified"]
+    print("same-state frozen/Schur/entropy receiving and five-arm controls PASS (manufactured)")
 
 
 if __name__=="__main__":selftest()
