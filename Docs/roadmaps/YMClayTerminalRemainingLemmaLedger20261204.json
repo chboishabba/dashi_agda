@@ -1367,7 +1367,7 @@
       "39d8be4c3585aa15fab4c9b1c7cee26097ceba3d",
       "64f61b4c0909d76c043b0130dfcad6715044ec31"
     ],
-    "donor": "820ba68880b2c228830ab798a387e807efe07",
+    "donor": "820ba68880b2c228830ab798a387e807213efe07",
     "script": "82f94ef2525cf31fa876ed93eb547aa1be8a801f",
     "scriptBlob": "ae34f0da5511feca46628c42b01a8a5c77c8988d",
     "scope": "All-word calibrated native/donor source proofs; same-period reflected covariance pays reference normalization; relative spectral measure recovered in actual ordered limits; plateau removed by actual P3.",
@@ -1378,6 +1378,7 @@
     },
     "verification": "26640 locally executed exact rational assertions PASS; readback blob matches. No continuous Wilson integration, kernel or CI.",
     "clayExistenceNativeComplete": false,
-    "clayMassGapComplete": false
+    "clayMassGapComplete": false,
+    "donorSignedGeometry": "363996a47f9ab97e8f4fdba0c97a85f40a2fe227"
   }
 }
