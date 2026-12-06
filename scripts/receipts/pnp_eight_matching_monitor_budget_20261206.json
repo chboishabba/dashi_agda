@@ -1,0 +1,13 @@
+{
+  "source_commit": "2da8c09fc3463bda74df674d360b86e82cbf7530",
+  "execution": "V8 exact integer finite controls; no tensor solver, PRG or kernel acceptance",
+  "entries": 256,
+  "modChecks": 1024,
+  "matchings": 24,
+  "targetSupport": 16,
+  "maxOverlap": 4,
+  "cutChecks": 254,
+  "minCut": 4,
+  "signedChecks": 4096,
+  "positiveChecks": 4096
+}
