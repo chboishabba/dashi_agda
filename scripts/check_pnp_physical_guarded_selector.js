@@ -60,14 +60,14 @@ function campaign(archive,K,Mix,T){
     if(q===accept||q===reject)return [q,a,0];
     if(a===2)return null;
     if(q<7)return [2*q+1+a,a,1]; // first three bits
-    if(q<15){let w=2*(q-7)+a;if(broken&&w===4)return null;
+    if(q<15){let w=2*(q-7)+a;if(broken&&w===8)return null;
      let e0=w>>3&1,b0=w>>2&1,e1=w>>1&1,b1=w&1;
      let yes=false;for(let z=0;z<4;z++)if((relation>>z&1)&&(!e0||b0===(z>>1&1))&&(!e1||b1===(z&1)))yes=true;
      return [yes?accept:reject,a,0]}
     return null
    }}
  }
- let cases=0,yes=0,no=0,unknown=0,maxSteps=0,maxRules=0,calls=0,outerChecks=0,outerBits=0,outerClauses=0;
+ let cases=0,yes=0,no=0,unknown=0,maxSteps=0,maxRules=0,calls=0,outerChecks=0,outerBits=0,outerClauses=0,frameChecks=0;
  for(let relation=0;relation<16;relation++){
   let M=oracle(relation),C=archive.canonicalStandardCall(M,4,0),P=T.templateMachine(C,0),S=selectorMachine(P);
   // Frame contains the literal four-bit template for the oracle.
@@ -85,6 +85,8 @@ function campaign(archive,K,Mix,T){
  }
  // Missing rule at first query (all flags zero) must stop UNKNOWN.
  {const M={states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(){return null}},C=archive.canonicalStandardCall(M,1,0),S=selectorMachine(T.templateMachine(C,0)),W={width:2,bits:[{i:0,neg:false}]},raw=T.frame(W,0n),tape=new Map(raw.map((s,i)=>[i,s+"@"+(i===1?"U":"-")]));let q=S.entry,h=0,t=0;while(!["UNKNOWN","FAULT","EMPTY","WITNESS"].includes(q)){ck(t++<100000,"invalid cap");let z=S.rules.get(q+"|"+(tape.get(h)??"_@-"));ck(z,"invalid local table");tape.set(h,z[1]);q=z[0];h+=z[2]}ck(q==="UNKNOWN","invalid never NO");unknown++}
+ // Initial feasible, then the first zero trial returns INVALID.
+ {const M=oracle(15,true),C=archive.canonicalStandardCall(M,4,0),S=selectorMachine(T.templateMachine(C,0)),W={width:4,bits:Array.from({length:4},(_,i)=>({i,neg:false}))},raw=T.frame(W,0n),tape=new Map(raw.map((s,i)=>[i,s+"@"+(i===1||i===3?"U":"-")]));let q=S.entry,h=0,t=0;while(!["UNKNOWN","FAULT","EMPTY","WITNESS"].includes(q)){ck(t++<100000,"trial invalid cap");let z=S.rules.get(q+"|"+(tape.get(h)??"_@-"));ck(z,"trial invalid local table");tape.set(h,z[1]);q=z[0];h+=z[2]}ck(q==="UNKNOWN"&&tape.get(1)==="T/v1@T"&&tape.get(2)==="T/v0@-"&&tape.get(3)==="T/v0@U","trial invalid cannot choose one");unknown++}
  // Actual original nested outer matrices, retaining exact source.
  // Test guarded template semantics on concrete tableau assignments and
  // all mask/value combinations. Host reference only, no physical SAT.
@@ -96,6 +98,9 @@ function campaign(archive,K,Mix,T){
  for(let n=1;n<=2;n++){
   const B=new Mix.Work(100000000),Q=K.compileQuantifiedMerge(n,0,{gates:[],out:0},0n,0,B),M={step(q,a){return [0,a,0]}},abi={blank:2,zero:0,one:1,initial:0,accept:1};
   const Z=K.compileStandardNestedOuter(Q,M,2,3,1,abi,B),W=outerTemplate(Z);outerBits+=W.bits.length;outerClauses+=Z.F.length;
+  const q=Z.selectors.length,base=3+Z.F.reduce((a,c)=>a+6+c.reduce((t,l)=>t+3*(Math.abs(l)+2)+3*Number(l<0),0),0);
+  ck(W.bits.length===base+Z.selectors.reduce((a,v)=>a+6*v+33,0),"exact guarded word length");
+  ck(T.frame(W,0n).length===W.bits.length+9*q*q+8*q+3,"exact physical frame length");frameChecks++;
   for(let seed=0n;seed<1n<<BigInt(Z.selectors.length);seed++){
    let x=Q.A.extend(seed).x,y=Z.tableau.extend(seed).x;
    for(const [v,w] of Z.map)if(y>>BigInt(v-1)&1n)x|=1n<<BigInt(w-1);
@@ -105,7 +110,7 @@ function campaign(archive,K,Mix,T){
    }
   }
  }
- return {cases,yes,no,unknown,calls,maxSteps,maxRules,outerChecks,outerBits,outerClauses}
+ return {cases,yes,no,unknown,calls,maxSteps,maxRules,outerChecks,outerBits,outerClauses,frameChecks}
 }
 module.exports={outerTemplate,selectorMachine,campaign};
 if(require.main===module){const M=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(campaign(require('./check_pnp_terminal_archive_compiler.js'),require('./check_pnp_section103_full_circuit_hit_20261202.js')(M),M,require('./check_pnp_physical_mismatch_template.js'))))}
