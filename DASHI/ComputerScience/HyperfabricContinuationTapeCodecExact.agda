@@ -182,3 +182,121 @@ module Restore (Registers Edge : Set)
     resume q ≡ just edge → writeResult result saved live ≡ just rs →
     restore result live (frame q saved ∷ fs) ≡ just (edge , (rs , fs))
   popExact result q live saved fs edge rs e w rewrite e | w = refl
+
+-- Prefix-local pop: the source register arity bounds only the NEW frame,
+-- never the number of older frames. Unlike parse, this reader does not
+-- inspect the continuation suffix. A finite program owns the arity.
+liftDigit : (B.Positive → B.Positive) →
+  Maybe (B.Counter × List Tag) → Maybe (B.Counter × List Tag)
+liftDigit f (just (B.positive p , ts)) = just (B.positive (f p) , ts)
+liftDigit f _ = nothing
+
+readWord : List Tag → Maybe (B.Counter × List Tag)
+readWord [] = nothing
+readWord (one ∷ ts) = just (B.positive B.one , ts)
+readWord (emptyWord ∷ ts) = just (B.empty , ts)
+readWord (minus ∷ ts) = liftDigit B.minusDigit (readWord ts)
+readWord (zeroDigit ∷ ts) = liftDigit B.zeroDigit (readWord ts)
+readWord (plus ∷ ts) = liftDigit B.plusDigit (readWord ts)
+readWord (_ ∷ _) = nothing
+
+readPositiveExact : (p : B.Positive) (ts : List Tag) →
+  readWord (emitPositive p ts) ≡ just (B.positive p , ts)
+readPositiveExact B.one ts = refl
+readPositiveExact (B.minusDigit p) ts rewrite readPositiveExact p ts = refl
+readPositiveExact (B.zeroDigit p) ts rewrite readPositiveExact p ts = refl
+readPositiveExact (B.plusDigit p) ts rewrite readPositiveExact p ts = refl
+
+readWordExact : (w : B.Counter) (ts : List Tag) →
+  readWord (emitWord w ts) ≡ just (w , ts)
+readWordExact B.empty ts = refl
+readWordExact (B.positive p) ts = readPositiveExact p ts
+
+size : ∀ {A : Set} → List A → Nat
+size [] = zero
+size (x ∷ xs) = suc (size xs)
+
+readRegs : Nat → List Tag → Maybe (List B.Counter × List Tag)
+readRegs zero (nilWords ∷ ts) = just ([] , ts)
+readRegs (suc n) (consWords ∷ ts) with readWord ts
+... | nothing = nothing
+... | just (w , tail) with readRegs n tail
+...   | nothing = nothing
+...   | just (ws , rest) = just (w ∷ ws , rest)
+readRegs _ _ = nothing
+
+readRegsExact : (ws : List B.Counter) (ts : List Tag) →
+  readRegs (size ws) (emitWords ws ts) ≡ just (ws , ts)
+readRegsExact [] ts = refl
+readRegsExact (w ∷ ws) ts rewrite readWordExact w (emitWords ws ts)
+  | readRegsExact ws ts = refl
+
+pop : Nat → List Tag → Maybe (SiteFrame × List Tag)
+pop n (consFrame ∷ ts) with readWord ts
+... | nothing = nothing
+... | just (q , tail) with readRegs n tail
+...   | nothing = nothing
+...   | just (ws , rest) = just (frame q ws , rest)
+pop n _ = nothing
+
+popPush : (q : B.Counter) (ws : List B.Counter) (tail : List Tag) →
+  pop (size ws) (consFrame ∷ emitWord q (emitWords ws tail))
+  ≡ just (frame q ws , tail)
+popPush q ws tail rewrite readWordExact q (emitWords ws tail)
+  | readRegsExact ws tail = refl
+
+popStack : (q : B.Counter) (ws : List B.Counter) (fs : List SiteFrame) →
+  pop (size ws) (emitFrames (frame q ws ∷ fs) [])
+  ≡ just (frame q ws , emitFrames fs [])
+popStack q ws fs = popPush q ws (emitFrames fs [])
+
+popEmpty : (n : Nat) → pop n (emitFrames [] []) ≡ nothing
+popEmpty n = refl
+
+-- Difference-list composition: a new frame is a compact prefix, and
+-- the old immutable continuation remains byte-for-byte unchanged.
+append : ∀ {A : Set} → List A → List A → List A
+append [] ys = ys
+append (x ∷ xs) ys = x ∷ append xs ys
+
+positiveAppend : (p : B.Positive) (xs ys : List Tag) →
+  emitPositive p (append xs ys) ≡ append (emitPositive p xs) ys
+positiveAppend B.one xs ys = refl
+positiveAppend (B.minusDigit p) xs ys rewrite positiveAppend p xs ys = refl
+positiveAppend (B.zeroDigit p) xs ys rewrite positiveAppend p xs ys = refl
+positiveAppend (B.plusDigit p) xs ys rewrite positiveAppend p xs ys = refl
+
+wordAppend : (w : B.Counter) (xs ys : List Tag) →
+  emitWord w (append xs ys) ≡ append (emitWord w xs) ys
+wordAppend B.empty xs ys = refl
+wordAppend (B.positive p) xs ys = positiveAppend p xs ys
+
+wordsAppend : (ws : List B.Counter) (xs ys : List Tag) →
+  emitWords ws (append xs ys) ≡ append (emitWords ws xs) ys
+wordsAppend [] xs ys = refl
+wordsAppend (w ∷ ws) xs ys rewrite wordsAppend ws xs ys
+  | wordAppend w (emitWords ws xs) ys = refl
+
+prefix : SiteFrame → List Tag
+prefix (frame q ws) = consFrame ∷ emitWord q (emitWords ws [])
+
+pushPrefix : (q : B.Counter) (ws : List B.Counter) (fs : List SiteFrame) →
+  emitFrames (frame q ws ∷ fs) [] ≡ append (prefix (frame q ws)) (emitFrames fs [])
+pushPrefix q ws fs rewrite wordsAppend ws [] (emitFrames fs [])
+  | wordAppend q (emitWords ws []) (emitFrames fs []) = refl
+
+packAppend : (xs ys : List Tag) → pack (append xs ys) ≡ append (pack xs) (pack ys)
+packAppend [] ys = refl
+packAppend (one ∷ xs) ys rewrite packAppend xs ys = refl
+packAppend (minus ∷ xs) ys rewrite packAppend xs ys = refl
+packAppend (zeroDigit ∷ xs) ys rewrite packAppend xs ys = refl
+packAppend (plus ∷ xs) ys rewrite packAppend xs ys = refl
+packAppend (emptyWord ∷ xs) ys rewrite packAppend xs ys = refl
+packAppend (nilWords ∷ xs) ys rewrite packAppend xs ys = refl
+packAppend (consWords ∷ xs) ys rewrite packAppend xs ys = refl
+packAppend (nilFrames ∷ xs) ys rewrite packAppend xs ys = refl
+packAppend (consFrame ∷ xs) ys rewrite packAppend xs ys = refl
+
+pushTape : (q : B.Counter) (ws : List B.Counter) (fs : List SiteFrame) →
+  encode (frame q ws ∷ fs) ≡ append (pack (prefix (frame q ws))) (encode fs)
+pushTape q ws fs rewrite pushPrefix q ws fs = packAppend (prefix (frame q ws)) (emitFrames fs [])
