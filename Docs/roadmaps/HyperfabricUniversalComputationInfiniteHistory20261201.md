@@ -639,3 +639,13 @@ addition to legacy DAG `graph` and explicit `refused` records. Typed-CFG
 records are serialized as `cfg.json` and pass the canonical register/memory/
 edge/phi validator; malformed CFGs remain refused. This is transport
 groundwork only until a Rust Blaze hook emits the tag from a verified body.
+
+The direct Rust `BodyRef` array-hook attempt was then executed against the
+same pinned upstream body and clean host patch. Its host Cargo build and
+exporter test completed successfully (`HF_DONE_V1 7 0 0`), but the observed
+`hf_memory_array` record remained refused as `array bounds count`; the body has
+three lowered bounds assertions, while this experimental hook still required
+four. This is a semantic admission mismatch in the narrow hook, not a host
+build or Blaze frontend failure. The attempt is retained remotely under
+`blaze-memory-array-cfg-capture-20261206-r11`; the committed post-capture
+promotion remains the accepted array boundary until the hook is corrected.
