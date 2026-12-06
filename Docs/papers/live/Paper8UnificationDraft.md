@@ -12,7 +12,7 @@ We give a constructive account of observation, residual reconstruction and condi
 
 ### Mathematical reconstruction and non-descent
 
-The main theorem sequence in Section 2.0 below is self-contained: valid-image algebra transport; partition and contextual completeness; exact antipodal observation; arbitrary-base recharting; joint versus marginal witnesses; finite operator, spectral and coherent-depth transport. See the [directional research note](../ResidualDirectionalArithmeticManuscript20261206.md) for attributed derivations and [source crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md), [higher-base note](../PolySignArbitraryBase369RelationalResidual20261206.md) and [wave/infinite-depth note](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) for detailed source provenance. This is the mathematical architecture, not a physical UCT nullity proof.
+The main theorem sequence in Section 2.0 below is self-contained: valid-image algebra transport; partition and contextual completeness; exact antipodal observation; arbitrary-base recharting; joint versus marginal witnesses; finite operator, spectral and coherent-depth transport. See the [typeset theorem-and-proof source](../ResidualDirectionalArithmeticManuscript20261206.tex) and the [directional research note](../ResidualDirectionalArithmeticManuscript20261206.md) for attributed derivations and [source crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md), [higher-base note](../PolySignArbitraryBase369RelationalResidual20261206.md) and [wave/infinite-depth note](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) for detailed source provenance. This is the mathematical architecture, not a physical UCT nullity proof.
 
 ### Controlled reconstruction and non-descent
 For the centered symmetric polynomial two-slice observation, ker O=xy(x−y)² Q[x+y,xy]. Compatible observations admit a section, but higher branch jets can depend on the retained residual. The signed Hopf normal-jet example has an analogous loss mechanism, not the same physical carrier. Preserve source, indexed observation and complement; a finite bijection is not automatically equivariant or physically identical.
@@ -217,7 +217,9 @@ For an admitted unary context f, define rho_C(X)=C^{-1}(C[X]). The partition-com
 
 Take K=Q or R, omega²+omega+1=0, and P₃(K)=K[t]/(1+t+t²). For a labelled triple modulo common shifts, define C(x) as the largest-minus-middle coefficient gap along the maximal ray; ties at the top give zero. Subtract the middle coefficient from all three: the remaining coordinates are a nonnegative maximum gap and a nonpositive minimum gap. Hence
 
-$x=C(x)-C(-x).$
+$
+x=C(x)-C(-x).
+$
 
 On individual rays, C(x+y) gives the same-ray magnitude sum or different-ray magnitude subtraction retaining the dominant phase, exactly the selected Basrak/multisign rule. But C(1+omega)=C(0)=0 and C(1+omega+omega²)=0 differs from C(omega²)=omega². Thus addition does not descend. The ordered antipodal pair reopens the state and negation exchanges its coordinates; any refinement sufficient for both observations is injective. On the original balanced nine-state lift, unordered pair equality identifies precisely x and -x (five classes), while binary support further reduces to four classes; a one-ray observer with four outputs is not that same quotient. This does not imply binary encodings in general are lossy.
 
