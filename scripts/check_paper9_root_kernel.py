@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Bounded local Agda acceptance of the original Paper 9 root certificates.
+
+The generator is not trusted by this gate. Each emitted proof is checked by
+Agda together with its existing imports. No CI, no proof fallback.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+from paper9_root_certificate import catalog, render, MODULE
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def source_for(c,name):
+    p,n,iv=c["field"],c["order"],c["inverse"]
+    source=render(p,n,iv,module=name)
+    # The actual arbitrary-period convolution consumer receives the
+    # certified proper-divisor exclusion, not a substitute Boolean.
+    source+=f"""
+proper : C.P.ProperDivisorWords {n} root
+proper = C.properWords factorList root excluded
+
+kernel : ∀ norm v t i j →
+  F.mulR root v ≡ F.oneR →
+  F.mulR norm (N.sum {n} (λ _ → F.oneR)) ≡ F.oneR →
+  t < {n} → i + j < {n} →
+  N.kernel {n} norm root v t i j ≡ N.indicator (i + j) t
+kernel norm v t i j inv normal tb sb =
+  C.P.kernel {n-1} norm root v t i j full proper inv normal tb sb
+
+convolution : ∀ m l norm v f g t →
+  F.mulR root v ≡ F.oneR →
+  F.mulR norm (N.sum {n} (λ _ → F.oneR)) ≡ F.oneR →
+  t < {n} → m + l ≤ suc {n} →
+  N.inverseProduct {n} m l norm root v f g t ≡
+  N.sum m (λ i → N.sum l (λ j → F.mulR (N.indicator (i + j) t) (F.mulR (f i) (g j))))
+convolution m l norm v f g t inv normal tb shape =
+  C.P.convolution {n-1} m l norm root v f g t full proper inv normal tb shape
+"""
+    return source
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--agda",default="agda")
+    ap.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
+    ap.add_argument("--include",action="append",default=[],type=Path)
+    ap.add_argument("--field",type=int)
+    ap.add_argument("--order",type=int)
+    ap.add_argument("--direction",choices=("forward","inverse","both"),default="both")
+    ap.add_argument("--timeout",type=int,default=90)
+    ap.add_argument("--emit-only",action="store_true")
+    args=ap.parse_args()
+    if not 1<=args.timeout<=90:ap.error("timeout must be in 1..90 seconds")
+    root=args.root.resolve()
+    if not (root/"DASHI/Core/Prelude.agda").is_file():ap.error("invalid Paper 9 checkout")
+    entries=[c for c in catalog() if (args.field is None or c["field"]==args.field)
+             and (args.order is None or c["order"]==args.order)
+             and (args.direction=="both" or c["inverse"]==(args.direction=="inverse"))]
+    if not entries:ap.error("empty certificate selection")
+    compiler=shutil.which(args.agda)
+    if not args.emit_only and compiler is None:raise SystemExit("BLOCKED missing Agda")
+    version=None if args.emit_only else subprocess.check_output([compiler,"--version"],text=True,timeout=90).strip()
+    print(json.dumps(dict(status="BEGIN",selected=len(entries),compiler=version,
+                          emit_only=args.emit_only)),flush=True)
+    with tempfile.TemporaryDirectory(prefix="paper9-root-kernel-") as tmp:
+        base=Path(tmp)
+        checked=0
+        for c in entries:
+            name=MODULE+f".P{c['field']}N{c['order']}"+("Inverse" if c["inverse"] else "Forward")
+            source=source_for(c,name).encode("utf-8")
+            path=base.joinpath(*name.split(".")).with_suffix(".agda")
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_bytes(source)
+            rec=dict(field=c["field"],order=c["order"],inverse=c["inverse"],source_sha256=sha(source))
+            if not args.emit_only:
+                cmd=[compiler,"-i",str(root),"-i",str(base)]
+                for inc in args.include:cmd.extend(("-i",str(inc.resolve())))
+                try:
+                    run=subprocess.run(cmd+[str(path)],cwd=root,timeout=args.timeout,
+                        stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+                except subprocess.TimeoutExpired:
+                    print(json.dumps(dict(rec,status="TIMEOUT")),flush=True)
+                    raise SystemExit(1)
+                if run.returncode:
+                    print(json.dumps(dict(rec,status="REFUSED",output=run.stdout)),flush=True)
+                    raise SystemExit(run.returncode)
+                checked+=1
+            print(json.dumps(dict(rec,status="EMITTED" if args.emit_only else "KERNEL_CHECKED")),flush=True)
+    print(json.dumps(dict(status="EMIT_ONLY" if args.emit_only else "PASS_KERNEL_SELECTED",
+                          selected=len(entries),kernel_checked=checked,full_catalog=checked==974)),flush=True)
+
+if __name__=="__main__":main()
