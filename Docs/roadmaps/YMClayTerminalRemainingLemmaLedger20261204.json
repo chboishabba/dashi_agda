@@ -1303,5 +1303,14 @@
     "scope": "Actual Haar-preserving two-copy local chord swap, exact mark charge and pair action mismatch via bounded original plaquette fillings. Existing all-set joint moment gives E exp(t sum D_j)<=exp(2JM K) for disjoint crossing-row switches with witness union <=M K and multiplicity b, t=theta/(C_m b). Integrated product attenuation <=tanh(R/2)^(s K)+exp[-(tR-2JM)K], no independent refresh assumption.",
     "verification": "8164 local exact rational assertions PASS under 90s, committed/readback blob matched. Finite Q8 and joint orbit budget comparators; no continuous Wilson integration or kernel replay.",
     "remaining": "Actual physical charged switch packing, uniform witness complexity or adequate scale-dependent exponent and selected mark norms, or alternative direct physical slab theorem. A reviewed donor/native selected correspondence and C gap-independent charge form/native metric dictionary and acceptance remain separate. Both Clay flags false."
+  },
+  "latestLocalChargedSwap": {
+    "proof": "56c206b43ef54908041ee1ff630b0b39bfda4bd7",
+    "script": "8a5f7f34a8367fc3cbe581918586815988c3f139",
+    "scriptBlob": "7a9b1ec41700e4d9522add2cd210c04d634573ca",
+    "receipt": "6feb077aff5070b974177a9d516f384c80b3d097",
+    "scope": "Actual fixed-patch charged tree-coordinate swap, exponential cost moments, same-physical-transfer marked Dirichlet margin and joint sparse costs",
+    "remaining": "Actual uniform complete physical form or common exponential decrement, retained long-wavelength modes, growing support and charged propagation, native A/C dictionary and selected limits/kernel. No gap claimed.",
+    "verification": "11846 local exact comparator assertions PASS; blob matched; no continuous Wilson integration or kernel."
   }
 }
