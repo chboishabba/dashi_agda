@@ -1,0 +1,251 @@
+import GRHSharpCutoffInfiniteExact
+import GRHEPScalarExact
+import Mathlib.MeasureTheory.Integral.Bochner.Set
+import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+
+/-! EP Lemmas 17/30: boundary-retaining finite Abel receiver on actual
+zeta23 zero carriers. The sharp count input is EP Theorem 15 (Bennett,
+Martin, O'Bryant and Rechnitzer, Corollary 1.2); it is not obtained from
+the weaker existing local-window count. Original zeta23 and Mathlib
+attribution retained. DASHI owns this finite receiver and transport.
+Source proof candidates, not kernel receipts. -/
+noncomputable section
+namespace Dashi.GRHEPBoundedHeightExact
+open MeasureTheory Set Complex Zeta23 Zeta23.ThmE
+open scoped BigOperators
+
+-- A closed symmetric window matters: the original half-open
+-- ZeroConfig.window (-U) U would lose the negative endpoint.
+def closedHeightZeros (Z : ZeroConfig) (U : ℝ) : Finset ℂ := by
+  classical
+  exact (Z.finite_window (-U-1) U).toFinset.filter (fun ρ => |ρ.im| ≤ U)
+
+theorem mem_closedHeightZeros {Z : ZeroConfig} {U : ℝ} {ρ : ℂ} :
+    ρ ∈ closedHeightZeros Z U ↔ ρ ∈ Z.carrier ∧ |ρ.im| ≤ U := by
+  classical
+  unfold closedHeightZeros
+  rw [Finset.mem_filter,Set.Finite.mem_toFinset]
+  change (ρ ∈ Z.carrier ∧ -U-1 < ρ.im ∧ ρ.im ≤ U) ∧ |ρ.im| ≤ U ↔ _
+  constructor
+  · rintro ⟨⟨hρ,_,_⟩,h⟩
+    exact ⟨hρ,h⟩
+  · rintro ⟨hρ,h⟩
+    have H := abs_le.mp h
+    exact ⟨⟨hρ,by linarith [H.1],H.2⟩,h⟩
+
+def cumulative {ι : Type*} (s : Finset ι) (height mass : ι → ℝ) (t : ℝ) : ℝ :=
+  ∑ i ∈ s, if height i ≤ t then mass i else 0
+
+def closedCount (Z : ZeroConfig) (U : ℝ) : ℝ :=
+  ∑ ρ ∈ closedHeightZeros Z U, (Z.mult ρ : ℝ)
+
+theorem cumulative_closedCount (Z : ZeroConfig) {t U : ℝ} (ht : t ≤ U) :
+    cumulative (closedHeightZeros Z U) (fun ρ => |ρ.im|)
+      (fun ρ => (Z.mult ρ:ℝ)) t = closedCount Z t := by
+  classical
+  unfold cumulative closedCount
+  rw [← Finset.sum_filter]
+  congr 1
+  ext ρ
+  simp only [Finset.mem_filter,mem_closedHeightZeros]
+  exact ⟨fun h => ⟨h.1.1,h.2⟩,fun h => ⟨⟨h.1,h.2.trans ht⟩,h.2⟩⟩
+
+theorem inverse_square_integral {a U : ℝ} (ha : 0 < a) (hU : a ≤ U) :
+    (∫ t in Icc a U, 1/t^2) = 1/a-1/U := by
+  rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hU]
+  have hne : ∀ t ∈ Icc a U, t ≠ 0 := fun t ht => (ha.trans_le ht.1).ne'
+  have hi : ContinuousOn (fun t : ℝ => 1/t^2) (Icc a U) :=
+    continuousOn_const.div (continuousOn_id.pow 2) (fun t ht => pow_ne_zero _ (hne t ht))
+  have H := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun t : ℝ => -t⁻¹) (f' := fun t => 1/t^2) (a := a) (b := U)
+    (fun t ht => by
+      rw [uIcc_of_le hU] at ht
+      simpa [one_div] using (hasDerivAt_inv (hne t ht)).neg)
+    (hi.intervalIntegrable_of_Icc hU)
+  rw [H]
+  simp [one_div]
+  ring
+
+theorem cumulative_integrable {ι : Type*} (s : Finset ι)
+    (height mass : ι → ℝ) {a U : ℝ} (ha : 0 < a) :
+    IntegrableOn (fun t => cumulative s height mass t / t^2) (Icc a U) := by
+  classical
+  have hi : ContinuousOn (fun t : ℝ => 1/t^2) (Icc a U) :=
+    continuousOn_const.div (continuousOn_id.pow 2)
+      (fun t ht => pow_ne_zero _ (ha.trans_le ht.1).ne')
+  have hg := hi.integrableOn_compact isCompact_Icc
+  have hterm : ∀ i ∈ s, IntegrableOn
+      ((Ici (height i)).indicator (fun t => mass i*(1/t^2))) (Icc a U) := by
+    intro i hi
+    exact (hg.const_mul (mass i)).indicator measurableSet_Ici
+  have H := integrable_finset_sum s hterm
+  have he : (fun t => cumulative s height mass t / t^2) =
+      fun t => ∑ i ∈ s, (Ici (height i)).indicator (fun t => mass i*(1/t^2)) t := by
+    funext t
+    unfold cumulative
+    rw [div_eq_mul_inv,Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases h : height i ≤ t <;> simp [Set.indicator,Set.mem_Ici,h,one_div]
+  rw [he]
+  exact H
+
+-- The clipped inverse is the actual finite layer-cake receiver. In
+-- particular zero ordinates and multiplicities need no special limit.
+theorem clipped_inverse_identity {ι : Type*} (s : Finset ι)
+    (height mass : ι → ℝ) {a U : ℝ} (ha : 0 < a) (hU : a ≤ U)
+    (hs : ∀ i ∈ s, height i ≤ U) :
+    (∑ i ∈ s, mass i / max a (height i)) =
+      cumulative s height mass U / U +
+        ∫ t in Icc a U, cumulative s height mass t / t^2 := by
+  classical
+  have hU0 : 0 < U := ha.trans_le hU
+  have hi : ContinuousOn (fun t : ℝ => 1/t^2) (Icc a U) :=
+    continuousOn_const.div (continuousOn_id.pow 2)
+      (fun t ht => pow_ne_zero _ (ha.trans_le ht.1).ne')
+  have hg := hi.integrableOn_compact isCompact_Icc
+  have hterm : ∀ i ∈ s, IntegrableOn
+      ((Ici (height i)).indicator (fun t => mass i*(1/t^2))) (Icc a U) := by
+    intro i hi
+    exact (hg.const_mul (mass i)).indicator measurableSet_Ici
+  have he : (fun t => cumulative s height mass t / t^2) =
+      fun t => ∑ i ∈ s, (Ici (height i)).indicator (fun t => mass i*(1/t^2)) t := by
+    funext t
+    unfold cumulative
+    rw [div_eq_mul_inv,Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases h : height i ≤ t <;> simp [Set.indicator,Set.mem_Ici,h,one_div]
+  have hc : cumulative s height mass U = ∑ i ∈ s, mass i := by
+    unfold cumulative
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [if_pos (hs i hi)]
+  rw [hc,he,integral_finset_sum s hterm,div_eq_mul_inv,Finset.sum_mul,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hmax : max a (height i) ≤ U := max_le hU (hs i hi)
+  have hmax0 : 0 < max a (height i) := ha.trans_le (le_max_left _ _)
+  have hset : Icc a U ∩ Ici (height i) = Icc (max a (height i)) U := by
+    ext t
+    simp only [Set.mem_inter_iff,Set.mem_Icc,Set.mem_Ici,max_le_iff]
+    tauto
+  rw [setIntegral_indicator measurableSet_Ici,hset,integral_const_mul,
+    inverse_square_integral hmax0 hmax]
+  ring
+
+-- Generic boundary charge; with a=5/7 and c=2 this is exactly 3/5,
+-- not the independent central upper bound 2.
+theorem central_outer_identity {ι : Type*} (s : Finset ι)
+    (height mass : ι → ℝ) {a U c : ℝ} (ha : 0 < a) (hU : a ≤ U)
+    (hs : ∀ i ∈ s, height i ≤ U) :
+    (∑ i ∈ s, if height i ≤ a then c*mass i else mass i/height i) =
+      (c-1/a)*cumulative s height mass a +
+      cumulative s height mass U/U +
+      ∫ t in Icc a U, cumulative s height mass t/t^2 := by
+  rw [← add_assoc,← clipped_inverse_identity s height mass ha hU hs]
+  unfold cumulative
+  rw [Finset.mul_sum,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  by_cases h : height i ≤ a
+  · rw [if_pos h,if_pos h,max_eq_left h]
+    ring
+  · rw [if_neg h,if_neg h,max_eq_right (le_of_not_ge h)]
+    ring
+
+theorem critical_line_power_norm {x : ℝ} (hx : 0 < x) {ρ : ℂ}
+    (hρ : ρ.re = 1/2) :
+    ‖(x:ℂ)^ρ‖ = Real.sqrt x := by
+  rw [Complex.cpow_def_of_ne_zero (by exact_mod_cast hx.ne') ρ,
+    ← Complex.ofReal_log hx.le,Complex.norm_exp]
+  have he : (((Real.log x:ℝ):ℂ)*ρ).re = Real.log x/2 := by
+    simp [Complex.mul_re,hρ]
+    ring
+  rw [he,← Real.log_sqrt hx.le,Real.exp_log (Real.sqrt_pos.2 hx)]
+
+-- A literal complex zero family, not an invented replacement of its
+-- ordinates. Multiplicity remains the original analytic multiplicity.
+theorem boundedHeight_zero_norm (Z : ZeroConfig) {x U : ℝ}
+    (hx : 0 < x) (hU : (5/7:ℝ) ≤ U)
+    (hline : ∀ ρ ∈ Z.carrier, ρ.re = 1/2) :
+    ‖∑ ρ ∈ closedHeightZeros Z U, (Z.mult ρ:ℂ)*((x:ℂ)^ρ/ρ)‖ ≤
+      Real.sqrt x*((3/5:ℝ)*closedCount Z (5/7)+closedCount Z U/U+
+        ∫ t in Icc (5/7:ℝ) U, closedCount Z t/t^2) := by
+  classical
+  let s := closedHeightZeros Z U
+  let height := fun ρ : ℂ => |ρ.im|
+  let mass := fun ρ : ℂ => (Z.mult ρ:ℝ)
+  have hs : ∀ ρ ∈ s, height ρ ≤ U := fun ρ hρ => (mem_closedHeightZeros.mp hρ).2
+  have hterm : ∀ ρ ∈ s,
+      ‖(Z.mult ρ:ℂ)*((x:ℂ)^ρ/ρ)‖ ≤
+        Real.sqrt x*(if height ρ ≤ 5/7 then 2*mass ρ else mass ρ/height ρ) := by
+    intro ρ hρ
+    have hl := hline ρ (mem_closedHeightZeros.mp hρ).1
+    have hn : (1/2:ℝ) ≤ ‖ρ‖ := by
+      have H := Complex.abs_re_le_norm ρ
+      rw [hl,abs_of_nonneg (by norm_num : (0:ℝ) ≤ 1/2)] at H
+      exact H
+    have hn0 : 0 < ‖ρ‖ := by linarith
+    rw [norm_mul,norm_div,critical_line_power_norm hx hl,Complex.norm_natCast]
+    have hm : 0 ≤ mass ρ := by dsimp [mass]; positivity
+    change mass ρ*(Real.sqrt x/‖ρ‖) ≤ _
+    by_cases h : height ρ ≤ 5/7
+    · rw [if_pos h]
+      have H := div_le_div_of_nonneg_left (Real.sqrt_nonneg x) (by norm_num : (0:ℝ)<1/2) hn
+      calc
+        _ ≤ mass ρ*(Real.sqrt x/(1/2:ℝ)) := mul_le_mul_of_nonneg_left H hm
+        _ = _ := by ring
+    · rw [if_neg h]
+      have hh : 0 < height ρ := by linarith
+      have H := div_le_div_of_nonneg_left (Real.sqrt_nonneg x) hh (Complex.abs_im_le_norm ρ)
+      calc
+        _ ≤ mass ρ*(Real.sqrt x/height ρ) := mul_le_mul_of_nonneg_left H hm
+        _ = _ := by ring
+  calc
+    _ ≤ ∑ ρ ∈ s, ‖(Z.mult ρ:ℂ)*((x:ℂ)^ρ/ρ)‖ := norm_sum_le _ _
+    _ ≤ ∑ ρ ∈ s, Real.sqrt x*(if height ρ ≤ 5/7 then 2*mass ρ else mass ρ/height ρ) :=
+      Finset.sum_le_sum hterm
+    _ = _ := by
+      rw [← Finset.mul_sum,central_outer_identity s height mass (by norm_num) hU hs]
+      norm_num
+      rw [cumulative_closedCount Z hU,cumulative_closedCount Z le_rfl]
+      congr 1
+      apply setIntegral_congr_fun measurableSet_Icc
+      intro t ht
+      rw [cumulative_closedCount Z ht.2]
+
+-- The sharp external zero-count input, stated on the same closed carrier.
+def epCountEnvelope (q : ℕ) (t : ℝ) : ℝ :=
+  t/Real.pi*Real.log ((q:ℝ)*t/(2*Real.pi*Real.exp 1))+
+    0.247*Real.log ((q:ℝ)*t/(2*Real.pi))+6.894
+
+def EPCountSource (Z : ZeroConfig) (q : ℕ) : Prop :=
+  ∀ t : ℝ, 5/7 ≤ t → closedCount Z t ≤ epCountEnvelope q t
+
+-- Final envelope transfer: this consumes the actual missing count
+-- authority explicitly. It does not deduce EP 15 from the local count.
+theorem boundedHeight_of_epCount (Z : ZeroConfig) (q : ℕ) {x U : ℝ}
+    (hx : 0 < x) (hU : (5/7:ℝ) ≤ U)
+    (hline : ∀ ρ ∈ Z.carrier, ρ.re = 1/2)
+    (hcount : EPCountSource Z q)
+    (hi : IntegrableOn (fun t => epCountEnvelope q t/t^2) (Icc (5/7:ℝ) U)) :
+    ‖∑ ρ ∈ closedHeightZeros Z U, (Z.mult ρ:ℂ)*((x:ℂ)^ρ/ρ)‖ ≤
+      Real.sqrt x*((3/5:ℝ)*epCountEnvelope q (5/7)+epCountEnvelope q U/U+
+        ∫ t in Icc (5/7:ℝ) U, epCountEnvelope q t/t^2) := by
+  have hU0 : 0 < U := by linarith
+  have hI := cumulative_integrable (closedHeightZeros Z U)
+    (fun ρ => |ρ.im|) (fun ρ => (Z.mult ρ:ℝ)) (by norm_num : (0:ℝ)<5/7)
+  have hIc : IntegrableOn (fun t => closedCount Z t/t^2) (Icc (5/7:ℝ) U) := by
+    apply hI.congr
+    filter_upwards [ae_restrict_mem measurableSet_Icc] with t ht
+    rw [cumulative_closedCount Z ht.2]
+  have hInt := setIntegral_mono_on hIc hi measurableSet_Icc
+    (fun t ht => div_le_div_of_nonneg_right (hcount t ht.1) (sq_nonneg t))
+  apply (boundedHeight_zero_norm Z hx hU hline).trans
+  apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg x)
+  exact add_le_add (add_le_add
+    (mul_le_mul_of_nonneg_left (hcount (5/7) le_rfl) (by norm_num))
+    (div_le_div_of_nonneg_right (hcount U hU) hU0.le)) hInt
+
+end Dashi.GRHEPBoundedHeightExact
