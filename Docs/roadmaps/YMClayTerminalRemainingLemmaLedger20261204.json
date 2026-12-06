@@ -174,7 +174,8 @@
       "physicalOpenBridgeAdvance20261205": "Exact total covariance splits eliminated full 4D relative histories from surviving actual retained path; no Markov or product coarse law assumed.",
       "orderedContinuumAdvance20261205": "Actual joint moment telescopes to retained conditional-mean product; retained physical growth and decay remain open.",
       "fourierPhysicalOrientationAdvance20261205": "Exact original stationary spatial momentum PSD split and nested conditional detail, no temporal decay implication.",
-      "compactConditionalRadialAdvance20261205": "Actual conditional patch energy E[beta E_r|exterior]=D_r+d_g/2+O_J(beta^-1), distinct same-color covariance Cov(D_r,D_s)+O_J(beta^-1), with actual random exterior minima D_r. Their coupling and retained physical correlations remain open."
+      "compactConditionalRadialAdvance20261205": "Actual conditional patch energy E[beta E_r|exterior]=D_r+d_g/2+O_J(beta^-1), distinct same-color covariance Cov(D_r,D_s)+O_J(beta^-1), with actual random exterior minima D_r. Their coupling and retained physical correlations remain open.",
+      "conservedStressCharge20261206": "P.5 supplies gap-independent global stress translation matrix-element limit on precise donor, via mu00(0<E<=u)<=Cu^6 and explicit dyadic vacuum averaging. Native metric dictionary and same-family physical B remain unpaid."
     },
     {
       "id": "R09",
@@ -184,7 +185,8 @@
       "owner": "BalabanSZZActiveWindowOverlapNecessaryExact; YMClayNativeGeneratedInteractionPhysicalEndpointCut",
       "route": "shared",
       "physicalOpenBridgeAdvance20261205": "Fixed-depth and mesoscopic direct-marked proof does not give fixed positive physical spacing or reference overlap; tuned physical interaction and crossover remain open.",
-      "compactConditionalRadialAdvance20261205": "Conditional law constants fixed-J and prefix J<=eta log beta do not reach physical resolution on logarithmic bare running. Concurrent anisotropic plaquette band is finite-cutoff response, not physical crossover."
+      "compactConditionalRadialAdvance20261205": "Conditional law constants fixed-J and prefix J<=eta log beta do not reach physical resolution on logarithmic bare running. Concurrent anisotropic plaquette band is finite-cutoff response, not physical crossover.",
+      "conservedStressCharge20261206": "P.5 supplies gap-independent global stress translation matrix-element limit on precise donor, via mu00(0<E<=u)<=Cu^6 and explicit dyadic vacuum averaging. Native metric dictionary and same-family physical B remain unpaid."
     },
     {
       "id": "B01",
@@ -431,7 +433,8 @@
       "owner": "Round105/109; R427 C4; ten original metric marks",
       "route": "shared",
       "contactPrefixAdvance20261205": "Actual full-depth leading contact Gram lower bound and growing-prefix compact radial/contact equivalence in §5; all physical endpoints remain open and uniform running-scale estimates not paid.",
-      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant."
+      "radialHessianRestart20261205": "New §8 actual second-shell within-stage radial contact Gram and first conditional energy/metric score locality; not the next generated marginal or all-scale interacting invariant.",
+      "conservedStressCharge20261206": "P.5 supplies gap-independent global stress translation matrix-element limit on precise donor, via mu00(0<E<=u)<=Cu^6 and explicit dyadic vacuum averaging. Native metric dictionary and same-family physical B remain unpaid."
     },
     {
       "id": "C06",
@@ -457,7 +460,8 @@
       "owner": "YangMillsDirectSourceOSSameSystemH6Exact; R549/R77",
       "route": "shared",
       "microscopicTangentAdvance20261204": "Actual microscopic Gaussian curvature and chi-square normalized deficit limit; physical renormalized matching, joint convergence and lower gap remain open.",
-      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open."
+      "quantitativeUVMatchingAdvance20261204": "Actual growing-distance local UV matching in polynomial g^-1 window; physical distances exponentially larger on logarithmic bare-coupling trajectory. All physical terminal leaves remain open.",
+      "conservedStressCharge20261206": "P.5 supplies gap-independent global stress translation matrix-element limit on precise donor, via mu00(0<E<=u)<=Cu^6 and explicit dyadic vacuum averaging. Native metric dictionary and same-family physical B remain unpaid."
     },
     {
       "id": "C09",
@@ -465,7 +469,8 @@
       "kind": "W",
       "statement": "Finite mass threshold from nonzero centered vector and strong continuity of same H, plus positive lower gap; no isolated particle required.",
       "owner": "terminal separated curvature proof; spectral calculus",
-      "route": "shared"
+      "route": "shared",
+      "conservedStressCharge20261206": "P.5 supplies gap-independent global stress translation matrix-element limit on precise donor, via mu00(0<E<=u)<=Cu^6 and explicit dyadic vacuum averaging. Native metric dictionary and same-family physical B remain unpaid."
     },
     {
       "id": "H01",
@@ -1194,6 +1199,19 @@
     "receipt": "356fa09c7370dafb2d5c923f08eef89e8055c729",
     "scope": "Actual donor local Minkowski stress implementation and centered trace recovered; actual fractional inverse-energy domain and susceptibility; global same-H charge form conditional on B",
     "remaining": "Actual common physical exponential decrement, native source/metric/field/kernel correspondence and identification beyond reviewed/source scope. No gap claimed.",
-    "verification": "208 local exact comparator assertions PASS; executed Git blob matched; no continuous Wilson or kernel."
+    "verification": "208 local exact comparator assertions PASS; executed Git blob matched; no continuous Wilson or kernel.",
+    "supersedingGlobalChargeForm": "P.5, proof 8db0c836243f0a1830b10f5911044d222b0a0aec, removes the gap premise for compact-word matrix-element convergence; preserves stronger gapped norm decay and all actual B obligations."
+  },
+  "latestConservedStressChargeIR": {
+    "entry": "f2166087be500101e4ba6bf3d390baf5f7809373",
+    "proof": "8db0c836243f0a1830b10f5911044d222b0a0aec",
+    "paper": "dbb3b10c1ddef748fdbafa2fead4a3f533dcae5d",
+    "script": "4ab48250f8d13ca01ad07401388ac3d714a14c61",
+    "scriptBlob": "4ecb69045dab7af050cd06a79673d8868f7cc421",
+    "receipt": "200b1de53371a7b1dcc7a4f53ffb74e0b25bb708",
+    "receiptBlob": "d842824373f5ebc00ef2f5f90292e749774125a9",
+    "scope": "On the actual pinned donor's selected conserved symmetric stress, positive covariant spectral measure gives T00 variance factor |p|^4 on timelike and null shells; positive mass-squared measure locally finite. mu00(0<E<=u)<=C u^6 sigma([0,u^2]), fixed smeared T00 Dom H^-s for 0<s<3. Uniform scaled vacuum charge bound and weak convergence remove B premise from global same-H compact-word matrix-element charge limit. Explicit dyadic average squared vacuum norm <=9C/(7K), including possible null shell. Not strong convergence on all word vectors.",
+    "verification": "542 local exact SymPy/Fraction controls PASS; local and committed blob hashes matched. No continuous Wilson or physical stress spectral computation, Agda or CI.",
+    "remaining": "Actual common positive physical spectral threshold/exponential decrement B remains open; native field/metric/kernel correspondence, broader C normalization, actual nonlinear regular/exceptional forcing and signed marginal remain open. No gap from stress spectral upper bound."
   }
 }
