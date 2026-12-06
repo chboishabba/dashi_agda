@@ -2,7 +2,6 @@
 """Exact Q8 interface path, loop and signed core controls; not a Wilson gap."""
 from fractions import Fraction as Q
 from itertools import product
-from functools import lru_cache
 
 
 def mul(a,b):
@@ -51,14 +50,8 @@ def run():
             f=[x-1 for x in k]
             assert sum(path_integral(aa,bb,h,h,f) for h in range(N))/N==direct-1;checks+=1
     # Arbitrary graph: signed expansion leaves only subgraphs with no leaves.
-    # Two triangles meeting at a vertex, and a pendant edge. Q8 finite integral
-    # uses leaf elimination directly to avoid exponential enumeration of pendant data.
+    # Two triangles meeting at a vertex; leaf elimination for each subset.
     edges=[(0,1,2,4),(1,2,4,6),(2,0,6,2),(0,3,4,2),(3,4,2,6),(4,0,6,4)]
-    def weight(mask,h):
-        v=Q(1)
-        for i,(u,w,a,b) in enumerate(edges):
-            if mask>>i&1:v*=edge(a,b,h[u],h[w],k)-1
-        return v
     # For every subset, check leaf rule by exact contraction of one leaf.
     for mask in range(1<<len(edges)):
         deg=[0]*5
@@ -79,6 +72,39 @@ def run():
         ratio=a*b/(c*d)
         assert Q(49,81)<=ratio<=Q(81,49);checks+=1
         assert abs((ratio-1)/(ratio+1))<=Q(16,65);checks+=1
+    # Positive local likelihood ratios under an arbitrary correlated base law.
+    for a,b,c,d in product((Q(1,2),Q(1),Q(2)),repeat=4):
+        for lam in (Q(1,5),Q(1,2),Q(4,5)):
+            w=(lam,1-lam);r=(a,b);s=(c,d)
+            er=sum(x*y for x,y in zip(w,r));es=sum(x*y for x,y in zip(w,s))
+            ers=sum(x*y*z for x,y,z in zip(w,r,s));cv=ers/(er*es)-1
+            vr=sum(x*y*y for x,y in zip(w,r))/er**2-1
+            vs=sum(x*y*y for x,y in zip(w,s))/es**2-1
+            assert vr<= (a-b)**2/(4*a*b);checks+=1
+            assert vs<= (c-d)**2/(4*c*d);checks+=1
+            assert cv**2<=vr*vs;checks+=1
+            assert (ers/(er*es)-1)/(ers/(er*es)+1)==cv/(2+cv);checks+=1
+    # Actual noncommuting triangle with two modified chord arrays: direct overlap
+    # is kept in the likelihood-ratio product. All three relative gauges integrated.
+    aa=(2,4,6);bb=(4,6,2)
+    ap=(2,4,0);bp=(4,6,0)
+    raw=[]
+    for h in product(range(N),repeat=3):
+        def val(A,B):
+            z=Q(1)
+            for i in range(3):z*=edge(A[i],B[i],h[i],h[(i+1)%3],k)
+            return z
+        raw.append((val(aa,bb),val(ap,bb),val(aa,bp),val(ap,bp)))
+    z00,z10,z01,z11=map(sum,zip(*raw))
+    er=sum(v*(x/v) for v,x,y,z in raw)/z00
+    es=sum(v*(y/v) for v,x,y,z in raw)/z00
+    ers=sum(v*(x/v)*(y/v) for v,x,y,z in raw)/z00
+    ersd=sum(v*(x/v)*(y/v)*(z*v/(x*y)) for v,x,y,z in raw)/z00
+    assert er==z10/z00;checks+=1
+    assert es==z01/z00;checks+=1
+    assert ersd/(er*es)==z11*z00/(z10*z01);checks+=1
+    rr=[z*v/(x*y) for v,x,y,z in raw]
+    assert min(rr)*ers<=ersd<=max(rr)*ers;checks+=1
     print(f'{checks} exact assertions PASS')
 
 if __name__=='__main__':run()
