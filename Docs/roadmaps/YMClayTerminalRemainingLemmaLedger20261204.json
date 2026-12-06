@@ -1314,5 +1314,15 @@
     "verification": "11846 local exact comparator assertions PASS; blob matched; no continuous Wilson integration or kernel.",
     "reconciledProof": "f8b27f4c38be1e1cecfb8b7786e8db280292b480",
     "reconciliation": "P.13 physical Dirichlet comparison distinct from concurrent P.12 charged packing and 8164 checks."
+  },
+  "latestOptimalChargedCutPacking": {
+    "entry": "844dac0c35bc4d57c89fac4eb2bb15e90de69867",
+    "proof": "720dd774e738bd2963a2c6db1c26db508f512116",
+    "paper": "327543780ce96f8f7fb14c2a4824687b86d81f53",
+    "script": "990fb05a9c8175953f964c477fa99a2aa27ca041",
+    "scriptBlob": "c08e7ad79b531d193fce9f165b87be901f23eaed",
+    "scope": "Exact maximum disjoint original row cut count equals hyperedge distance. M disjoint temporal cylinders force >=M crossing rows per full-support switch for any tree; K<=4L, absolute witness certificate loses physical rate for M~a^-3. Literal donor C.seen full-chart pullback, joint squarefree source coefficient transport, conditional unitary Gram/time/field identification.",
+    "remaining": "Actual signed or localized physical decrement, or full same-H slab form including surviving coarse modes. Preserve P.13 marked local physical form. A/C native evaluation/selected contact and time Gram, actual independent metric family and kernel acceptance remain. Both Clay flags false.",
+    "verification": "2368 exact finite assertions passed under 90s; readback blank line matched, same blob rerun. No Wilson continuous integration or kernel."
   }
 }
