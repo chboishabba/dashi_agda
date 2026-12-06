@@ -1,0 +1,57 @@
+{
+  "source_commit": "34930de54b854a4a24a391d08137ddfdac74f832",
+  "execution": "V8 exact finite Boolean gate-list and integer controls; no CI or native kernel",
+  "tagCases": 448,
+  "tagPositive": 214,
+  "unitCases": 640,
+  "unitPositive": 367,
+  "gates": [
+    {
+      "h": 1,
+      "tagInputs": 6,
+      "tagGates": 36,
+      "unitInputs": 16,
+      "unitGates": 317
+    },
+    {
+      "h": 2,
+      "tagInputs": 24,
+      "tagGates": 288,
+      "unitInputs": 48,
+      "unitGates": 1863
+    },
+    {
+      "h": 3,
+      "tagInputs": 72,
+      "tagGates": 1546,
+      "unitInputs": 128,
+      "unitGates": 8217
+    },
+    {
+      "h": 4,
+      "tagInputs": 192,
+      "tagGates": 6562,
+      "unitInputs": 320,
+      "unitGates": 30723
+    },
+    {
+      "h": 5,
+      "tagInputs": 480,
+      "tagGates": 24034,
+      "unitInputs": 768,
+      "unitGates": 103133
+    },
+    {
+      "h": 6,
+      "tagInputs": 1152,
+      "tagGates": 79650,
+      "unitInputs": 1792,
+      "unitGates": 320855
+    }
+  ],
+  "cutPairChecks": 28,
+  "monomialChecks": 4096,
+  "monomialPasses": 682,
+  "completeGraphDegree": 96,
+  "spanningTreeDegree": 21
+}
