@@ -1,0 +1,178 @@
+{
+  "fixtures": 24,
+  "words": 984,
+  "full": 3936,
+  "entries": 27121,
+  "mutations": 55,
+  "transfers": 2092,
+  "controls": [
+    {
+      "name": "moving stationary parity",
+      "N": 4,
+      "T": 5,
+      "max": 1,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "overflow": 16
+        },
+        {
+          "cap": 1,
+          "reject": 8,
+          "overflow": 0
+        },
+        {
+          "cap": 2,
+          "reject": 8,
+          "overflow": 0
+        },
+        {
+          "cap": 60,
+          "reject": 8,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "moving stationary parity with write",
+      "N": 4,
+      "T": 5,
+      "max": 2,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "overflow": 16
+        },
+        {
+          "cap": 1,
+          "reject": 0,
+          "overflow": 16
+        },
+        {
+          "cap": 2,
+          "reject": 8,
+          "overflow": 0
+        },
+        {
+          "cap": 60,
+          "reject": 8,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "fixed aligned parity",
+      "N": 4,
+      "T": 5,
+      "max": 1,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "overflow": 16
+        },
+        {
+          "cap": 1,
+          "reject": 8,
+          "overflow": 0
+        },
+        {
+          "cap": 2,
+          "reject": 8,
+          "overflow": 0
+        },
+        {
+          "cap": 60,
+          "reject": 8,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "moving stationary parity",
+      "N": 8,
+      "T": 9,
+      "max": 1,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "overflow": 256
+        },
+        {
+          "cap": 1,
+          "reject": 128,
+          "overflow": 0
+        },
+        {
+          "cap": 2,
+          "reject": 128,
+          "overflow": 0
+        },
+        {
+          "cap": 180,
+          "reject": 128,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "moving stationary parity with write",
+      "N": 8,
+      "T": 9,
+      "max": 2,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "overflow": 256
+        },
+        {
+          "cap": 1,
+          "reject": 0,
+          "overflow": 256
+        },
+        {
+          "cap": 2,
+          "reject": 128,
+          "overflow": 0
+        },
+        {
+          "cap": 180,
+          "reject": 128,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "fixed aligned parity",
+      "N": 8,
+      "T": 9,
+      "max": 1,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "overflow": 256
+        },
+        {
+          "cap": 1,
+          "reject": 128,
+          "overflow": 0
+        },
+        {
+          "cap": 2,
+          "reject": 128,
+          "overflow": 0
+        },
+        {
+          "cap": 180,
+          "reject": 128,
+          "overflow": 0
+        }
+      ]
+    }
+  ]
+}

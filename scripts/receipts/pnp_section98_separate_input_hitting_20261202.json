@@ -1,0 +1,186 @@
+{
+  "fixtures": 36,
+  "original": 1096,
+  "full": 4384,
+  "entries": 250661,
+  "nontrivial": 3527,
+  "overflow": 1944,
+  "readWires": 7458,
+  "mutations": 94,
+  "controls": [
+    {
+      "name": "stationary parity",
+      "N": 4,
+      "T": 5,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "over": 16
+        },
+        {
+          "cap": 1,
+          "reject": 0,
+          "over": 16
+        },
+        {
+          "cap": 2,
+          "reject": 0,
+          "over": 16
+        },
+        {
+          "cap": 10,
+          "reject": 8,
+          "over": 0
+        }
+      ],
+      "maxWork": 0,
+      "maxRead": 3
+    },
+    {
+      "name": "aligned parity",
+      "N": 4,
+      "T": 5,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "over": 16
+        },
+        {
+          "cap": 1,
+          "reject": 8,
+          "over": 0
+        },
+        {
+          "cap": 2,
+          "reject": 8,
+          "over": 0
+        },
+        {
+          "cap": 10,
+          "reject": 8,
+          "over": 0
+        }
+      ],
+      "maxWork": 1,
+      "maxRead": 0
+    },
+    {
+      "name": "copy then reverse",
+      "N": 4,
+      "T": 9,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "over": 16
+        },
+        {
+          "cap": 1,
+          "reject": 0,
+          "over": 16
+        },
+        {
+          "cap": 2,
+          "reject": 0,
+          "over": 0
+        },
+        {
+          "cap": 18,
+          "reject": 0,
+          "over": 0
+        }
+      ],
+      "maxWork": 2,
+      "maxRead": 0
+    },
+    {
+      "name": "stationary parity",
+      "N": 8,
+      "T": 9,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "over": 256
+        },
+        {
+          "cap": 1,
+          "reject": 0,
+          "over": 256
+        },
+        {
+          "cap": 2,
+          "reject": 0,
+          "over": 256
+        },
+        {
+          "cap": 18,
+          "reject": 128,
+          "over": 0
+        }
+      ],
+      "maxWork": 0,
+      "maxRead": 7
+    },
+    {
+      "name": "aligned parity",
+      "N": 8,
+      "T": 9,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "over": 256
+        },
+        {
+          "cap": 1,
+          "reject": 128,
+          "over": 0
+        },
+        {
+          "cap": 2,
+          "reject": 128,
+          "over": 0
+        },
+        {
+          "cap": 18,
+          "reject": 128,
+          "over": 0
+        }
+      ],
+      "maxWork": 1,
+      "maxRead": 0
+    },
+    {
+      "name": "copy then reverse",
+      "N": 8,
+      "T": 17,
+      "rows": [
+        {
+          "cap": 0,
+          "reject": 0,
+          "over": 256
+        },
+        {
+          "cap": 1,
+          "reject": 0,
+          "over": 256
+        },
+        {
+          "cap": 2,
+          "reject": 0,
+          "over": 0
+        },
+        {
+          "cap": 34,
+          "reject": 0,
+          "over": 0
+        }
+      ],
+      "maxWork": 2,
+      "maxRead": 0
+    }
+  ]
+}

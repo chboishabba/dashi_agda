@@ -1,0 +1,14 @@
+@startuml
+title PNP Section 96 - source and proof authority
+rectangle "Original clocked tape graph" as Source
+rectangle "Exact lifted nonreject span" as Span
+rectangle "Nonzero annihilator" as Cert
+rectangle "Minimum monomial patch" as Patch
+rectangle "Original replay" as Replay
+rectangle "UNKNOWN: full span / cap" as Refusal
+Source --> Span : source-owned bit extensions
+Span --> Cert : deficient rank
+Span --> Refusal : full rank or refusal
+Cert --> Patch : minimum nonzero support
+Patch --> Replay : same original clock
+@enduml

@@ -1,0 +1,1287 @@
+{
+  "status": "PASS",
+  "scope": "bounded normalized one-way consume/no-read input, one semi-infinite work tape, finite fixtures; observed alpha inventory plus exact verifier; not asymptotic enumeration or universal lower bound",
+  "machines": 42,
+  "originalRuns": 4704,
+  "actualEvents": 28338,
+  "alphaCandidates": 372,
+  "componentComparisons": 38928,
+  "positiveReplays": 14112,
+  "ownedEvents": 85014,
+  "ownedInputBits": 29754,
+  "productChecks": 372,
+  "signedPartitionChecks": 126,
+  "negativeControls": 822,
+  "zeroIntervals": 112,
+  "nontrivialCrossings": 78,
+  "canonicalCuts": 103488,
+  "spliceChecks": 617,
+  "acceptedOutsideSupport": 11,
+  "strictSpliceFibres": 6,
+  "capacityViolationFibres": 1,
+  "accepted": 8535,
+  "rejected": 5577,
+  "rows": [
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "parity scan",
+      "components": 4,
+      "accepted": 8,
+      "localSize": 4,
+      "signedNumerator": 32,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "parity scan",
+      "components": 2,
+      "accepted": 8,
+      "localSize": 4,
+      "signedNumerator": 32,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "parity scan",
+      "components": 2,
+      "accepted": 8,
+      "localSize": 4,
+      "signedNumerator": 32,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "reverse equality",
+      "components": 3,
+      "accepted": 4,
+      "localSize": 4,
+      "signedNumerator": 16,
+      "triangleNumerator": 16
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "reverse equality",
+      "components": 3,
+      "accepted": 4,
+      "localSize": 4,
+      "signedNumerator": 16,
+      "triangleNumerator": 16
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "reverse equality",
+      "components": 3,
+      "accepted": 4,
+      "localSize": 4,
+      "signedNumerator": 16,
+      "triangleNumerator": 16
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "early exit",
+      "components": 5,
+      "accepted": 1,
+      "localSize": 4,
+      "signedNumerator": 12,
+      "triangleNumerator": 12
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "early exit",
+      "components": 5,
+      "accepted": 1,
+      "localSize": 4,
+      "signedNumerator": 12,
+      "triangleNumerator": 12
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "early exit",
+      "components": 5,
+      "accepted": 1,
+      "localSize": 4,
+      "signedNumerator": 12,
+      "triangleNumerator": 12
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "finite table 0",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "finite table 0",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "finite table 0",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "finite table 1",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 48
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "finite table 1",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 48
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "finite table 1",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 48
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "finite table 2",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 40
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "finite table 2",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 40
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "finite table 2",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 40
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "finite table 3",
+      "components": 2,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "finite table 3",
+      "components": 2,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "finite table 3",
+      "components": 2,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "finite table 4",
+      "components": 4,
+      "accepted": 8,
+      "localSize": 4,
+      "signedNumerator": 16,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "finite table 4",
+      "components": 4,
+      "accepted": 8,
+      "localSize": 4,
+      "signedNumerator": 16,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "finite table 4",
+      "components": 4,
+      "accepted": 8,
+      "localSize": 4,
+      "signedNumerator": 16,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "finite table 5",
+      "components": 2,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "finite table 5",
+      "components": 2,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "finite table 5",
+      "components": 2,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 32
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "finite table 6",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "finite table 6",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "finite table 6",
+      "components": 1,
+      "accepted": 16,
+      "localSize": 4,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 4,
+      "b": 3,
+      "machine": "finite table 7",
+      "components": 8,
+      "accepted": 13,
+      "localSize": 4,
+      "signedNumerator": -4,
+      "triangleNumerator": 44
+    },
+    {
+      "N": 4,
+      "b": 6,
+      "machine": "finite table 7",
+      "components": 8,
+      "accepted": 13,
+      "localSize": 4,
+      "signedNumerator": -4,
+      "triangleNumerator": 44
+    },
+    {
+      "N": 4,
+      "b": 9,
+      "machine": "finite table 7",
+      "components": 8,
+      "accepted": 13,
+      "localSize": 4,
+      "signedNumerator": -4,
+      "triangleNumerator": 44
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "parity scan",
+      "components": 8,
+      "accepted": 32,
+      "localSize": 5,
+      "signedNumerator": 96,
+      "triangleNumerator": 256
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "parity scan",
+      "components": 4,
+      "accepted": 32,
+      "localSize": 5,
+      "signedNumerator": 96,
+      "triangleNumerator": 128
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "parity scan",
+      "components": 2,
+      "accepted": 32,
+      "localSize": 5,
+      "signedNumerator": 96,
+      "triangleNumerator": 96
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "reverse equality",
+      "components": 4,
+      "accepted": 8,
+      "localSize": 5,
+      "signedNumerator": 152,
+      "triangleNumerator": 152
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "reverse equality",
+      "components": 4,
+      "accepted": 8,
+      "localSize": 5,
+      "signedNumerator": 152,
+      "triangleNumerator": 152
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "reverse equality",
+      "components": 4,
+      "accepted": 8,
+      "localSize": 5,
+      "signedNumerator": 152,
+      "triangleNumerator": 152
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "early exit",
+      "components": 7,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 59,
+      "triangleNumerator": 59
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "early exit",
+      "components": 7,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 59,
+      "triangleNumerator": 59
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "early exit",
+      "components": 7,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 59,
+      "triangleNumerator": 59
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "finite table 0",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "finite table 0",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "finite table 0",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "finite table 1",
+      "components": 2,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 192
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "finite table 1",
+      "components": 2,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 192
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "finite table 1",
+      "components": 2,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 192
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "finite table 2",
+      "components": 13,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 410
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "finite table 2",
+      "components": 7,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 342
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "finite table 2",
+      "components": 7,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 342
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "finite table 3",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "finite table 3",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "finite table 3",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "finite table 4",
+      "components": 5,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 280
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "finite table 4",
+      "components": 5,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 280
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "finite table 4",
+      "components": 5,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 280
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "finite table 5",
+      "components": 7,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 59,
+      "triangleNumerator": 59
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "finite table 5",
+      "components": 7,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 59,
+      "triangleNumerator": 59
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "finite table 5",
+      "components": 7,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 59,
+      "triangleNumerator": 59
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "finite table 6",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "finite table 6",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "finite table 6",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 3,
+      "machine": "finite table 7",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 6,
+      "machine": "finite table 7",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 6,
+      "b": 9,
+      "machine": "finite table 7",
+      "components": 1,
+      "accepted": 64,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "parity scan",
+      "components": 8,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": 640,
+      "triangleNumerator": 1280
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "parity scan",
+      "components": 4,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": 640,
+      "triangleNumerator": 768
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "parity scan",
+      "components": 2,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": 640,
+      "triangleNumerator": 640
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "reverse equality",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 5,
+      "signedNumerator": 432,
+      "triangleNumerator": 432
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "reverse equality",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 5,
+      "signedNumerator": 432,
+      "triangleNumerator": 432
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "reverse equality",
+      "components": 5,
+      "accepted": 16,
+      "localSize": 5,
+      "signedNumerator": 432,
+      "triangleNumerator": 432
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "two-phase delayed input",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "early exit",
+      "components": 9,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 251,
+      "triangleNumerator": 251
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "early exit",
+      "components": 9,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 251,
+      "triangleNumerator": 251
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "early exit",
+      "components": 9,
+      "accepted": 1,
+      "localSize": 5,
+      "signedNumerator": 251,
+      "triangleNumerator": 251
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "constant accept, no input",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "nonreading timeout",
+      "components": 1,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "finite table 0",
+      "components": 2,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 768
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "finite table 0",
+      "components": 2,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 768
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "finite table 0",
+      "components": 2,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 768
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "finite table 1",
+      "components": 3,
+      "accepted": 192,
+      "localSize": 5,
+      "signedNumerator": 320,
+      "triangleNumerator": 448
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "finite table 1",
+      "components": 3,
+      "accepted": 192,
+      "localSize": 5,
+      "signedNumerator": 320,
+      "triangleNumerator": 448
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "finite table 1",
+      "components": 3,
+      "accepted": 192,
+      "localSize": 5,
+      "signedNumerator": 320,
+      "triangleNumerator": 448
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "finite table 2",
+      "components": 2,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": 384,
+      "triangleNumerator": 384
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "finite table 2",
+      "components": 2,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": 384,
+      "triangleNumerator": 384
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "finite table 2",
+      "components": 2,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": 384,
+      "triangleNumerator": 384
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "finite table 3",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "finite table 3",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "finite table 3",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "finite table 4",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "finite table 4",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "finite table 4",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "finite table 5",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "finite table 5",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "finite table 5",
+      "components": 1,
+      "accepted": 256,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "finite table 6",
+      "components": 2,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": -384,
+      "triangleNumerator": 384
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "finite table 6",
+      "components": 2,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": -384,
+      "triangleNumerator": 384
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "finite table 6",
+      "components": 2,
+      "accepted": 128,
+      "localSize": 5,
+      "signedNumerator": -384,
+      "triangleNumerator": 384
+    },
+    {
+      "N": 8,
+      "b": 3,
+      "machine": "finite table 7",
+      "components": 3,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 6,
+      "machine": "finite table 7",
+      "components": 3,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    },
+    {
+      "N": 8,
+      "b": 9,
+      "machine": "finite table 7",
+      "components": 3,
+      "accepted": 0,
+      "localSize": 5,
+      "signedNumerator": 0,
+      "triangleNumerator": 0
+    }
+  ],
+  "cancelled": 37
+}

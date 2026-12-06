@@ -24,13 +24,18 @@ open import Agda.Builtin.Bool using (Bool; false; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
-open import Data.Empty using (⊥)
+open import Data.Empty using (⊥; ⊥-elim)
+open import Agda.Builtin.Maybe using (Maybe; nothing; just)
+open import Data.Product using (_×_; _,_)
+open import Relation.Binary.PropositionalEquality using (sym; trans)
 open import Data.Unit using (⊤; tt)
 import Data.Fin.Base as Fin
 
 import DASHI.Mathematics.Complexity.ConcreteTapeMachineLocalityExact as Local
 import DASHI.Mathematics.Complexity.ConcreteTapeCanonicalCellBitsExact as Canonical
 import DASHI.Mathematics.Complexity.StandardFiniteTapePresentationExact as Presented
+import DASHI.Mathematics.Complexity.StandardSingleTapeMachineExact as Standard
+import DASHI.Mathematics.Complexity.PNotEqualsNPConcreteTapeRuleTableInterpreterExact as Interpreter
 
 ------------------------------------------------------------------------
 -- Canonical Fin enumeration.
@@ -214,3 +219,131 @@ codedAcceptingExact code = refl
 -- That evaluator is the remaining representation ingredient needed to define
 -- a fully concrete standard-machine cost model inside `PolynomialCostModel`.
 ------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------
+-- Literal finite tabulation of a finite local transition function.
+-- The inverse of the already established rule-table -> standard adapter.
+-- All keys are enumerated once from finite control/symbol inventories.
+-- No oracle is stored in the returned CodedFiniteStandardTM.
+------------------------------------------------------------------------
+
+private
+  appendList : ∀ {A : Set} → List A → List A → List A
+  appendList [] ys = ys
+  appendList (x ∷ xs) ys = x ∷ appendList xs ys
+
+  leftMember : ∀ {A : Set} {x : A} {xs ys : List A} →
+    Canonical.Member x xs → Canonical.Member x (appendList xs ys)
+  leftMember Canonical.here = Canonical.here
+  leftMember (Canonical.there h) = Canonical.there (leftMember h)
+
+  rightMember : ∀ {A : Set} {x : A} (xs : List A) {ys : List A} →
+    Canonical.Member x ys → Canonical.Member x (appendList xs ys)
+  rightMember [] h = h
+  rightMember (_ ∷ xs) h = Canonical.there (rightMember xs h)
+
+  keysAt : ∀ {Q A : Set} → Q → List A → List (Q × A)
+  keysAt q [] = []
+  keysAt q (a ∷ as) = (q , a) ∷ keysAt q as
+
+  keysAtMember : ∀ {Q A : Set} (q : Q) {a : A} {as : List A} →
+    Canonical.Member a as → Canonical.Member (q , a) (keysAt q as)
+  keysAtMember q Canonical.here = Canonical.here
+  keysAtMember q (Canonical.there h) = Canonical.there (keysAtMember q h)
+
+  keys : ∀ {Q A : Set} → List Q → List A → List (Q × A)
+  keys [] as = []
+  keys (q ∷ qs) as = appendList (keysAt q as) (keys qs as)
+
+  keysMember : ∀ {Q A : Set} {q : Q} {a : A} {qs : List Q} {as : List A} →
+    Canonical.Member q qs → Canonical.Member a as →
+    Canonical.Member (q , a) (keys qs as)
+  keysMember Canonical.here ha = leftMember (keysAtMember _ ha)
+  keysMember (Canonical.there hq) ha = rightMember (keysAt _ _) (keysMember hq ha)
+
+  makeRule : ∀ {Q A : Set} → Q → A → Standard.StandardTransition Q A →
+    Local.TapeRule Q A
+  makeRule q a (Standard.standard-transition z b d) = Local.tape-rule q a z b d
+
+  ruleValue : ∀ {Q A : Set} → Local.TapeRule Q A → Standard.StandardTransition Q A
+  ruleValue (Local.tape-rule q a z b d) = Standard.standard-transition z b d
+
+  tabulate : ∀ {Q A : Set} → (Q → A → Maybe (Standard.StandardTransition Q A)) →
+    List (Q × A) → List (Local.TapeRule Q A)
+  tabulate f [] = []
+  tabulate f ((q , a) ∷ rest) with f q a
+  ... | nothing = tabulate f rest
+  ... | just t = makeRule q a t ∷ tabulate f rest
+
+  tabulateSound : ∀ {Q A : Set}
+    (f : Q → A → Maybe (Standard.StandardTransition Q A))
+    (ks : List (Q × A)) {r : Local.TapeRule Q A} →
+    Local.RuleOccurs r (tabulate f ks) →
+    f (Local.sourceState r) (Local.readSymbol r) ≡ just (ruleValue r)
+  tabulateSound f [] ()
+  tabulateSound f ((q , a) ∷ ks) h with f q a in eq
+  ... | nothing = tabulateSound f ks h
+  ... | just (Standard.standard-transition z b d) with h
+  ...   | Local.ruleHere = eq
+  ...   | Local.ruleThere rest = tabulateSound f ks rest
+
+  tabulateComplete : ∀ {Q A : Set}
+    (f : Q → A → Maybe (Standard.StandardTransition Q A))
+    {ks : List (Q × A)} {q a t} →
+    Canonical.Member (q , a) ks → f q a ≡ just t →
+    Local.RuleOccurs (makeRule q a t) (tabulate f ks)
+  tabulateComplete f Canonical.here eq rewrite eq = Local.ruleHere
+  tabulateComplete f {ks = (q , a) ∷ ks} (Canonical.there h) eq with f q a
+  ... | nothing = tabulateComplete f h eq
+  ... | just t = Local.ruleThere (tabulateComplete f h eq)
+
+  sameRule : ∀ {Q A : Set} {r s : Local.TapeRule Q A} →
+    Local.sourceState r ≡ Local.sourceState s →
+    Local.readSymbol r ≡ Local.readSymbol s →
+    just (ruleValue r) ≡ just (ruleValue s) → r ≡ s
+  sameRule {r = Local.tape-rule q a z b d}
+    {s = Local.tape-rule .q .a z′ b′ d′} refl refl refl = refl
+
+compileFiniteStandard : ∀ {q a : Nat} →
+  Standard.StandardSingleTapeMachine (Fin.Fin q) (Fin.Fin a) →
+  CodedFiniteStandardTM
+compileFiniteStandard {q} {a} m = record
+  { stateCount = q
+  ; symbolCount = a
+  ; blank = Standard.blank m
+  ; initialState = Standard.initialState m
+  ; acceptingState = Standard.acceptingState m
+  ; rules = tabulate (Standard.transition m) (keys (allFin q) (allFin a))
+  ; dispatchUnique = λ h k e f → sameRule e f
+      (trans (sym (tabulateSound (Standard.transition m) _ h))
+        (trans (cong₂Transition e f) (tabulateSound (Standard.transition m) _ k)))
+  }
+  where
+    cong₂Transition : ∀ {r s : Fin.Fin q} {x y : Fin.Fin a} →
+      r ≡ s → x ≡ y → Standard.transition m r x ≡ Standard.transition m s y
+    cong₂Transition refl refl = refl
+
+compiledTransitionExact : ∀ {q a : Nat}
+    (m : Standard.StandardSingleTapeMachine (Fin.Fin q) (Fin.Fin a))
+    (s : Fin.Fin q) (x : Fin.Fin a) →
+  Standard.transition (Presented.finitePresentedStandardMachine
+    (decodeCodedStandardTM (compileFiniteStandard m))) s x ≡
+      Standard.transition m s x
+compiledTransitionExact {q} {a} m s x with Standard.transition m s x in eq
+... | just t with Standard.listedRuleDeterminesStandardTransition
+    (Presented.finitePresentedStandardToConcrete_dispatchUnique
+      (decodeCodedStandardTM (compileFiniteStandard m)))
+    (tabulateComplete (Standard.transition m)
+      (keysMember (allFinMember s) (allFinMember x)) eq)
+    refl refl
+...   | matched , fetch , exact with t
+...     | Standard.standard-transition z b d = exact
+... | nothing with Interpreter.fetchConcreteRule
+    (Presented.finitePresentedStandardToConcrete
+      (decodeCodedStandardTM (compileFiniteStandard m))) s x in fetch
+...   | nothing = Standard.concreteControlTransition_nothing fetch
+...   | just (Interpreter.matched-rule rule occurs refl refl)
+      with trans (sym eq) (tabulateSound (Standard.transition m) _ occurs)
+...     | ()
+

@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "runtime": "local Python; timeout 90s; exact new source blob readback. Existing ED step/run/encode copied from connector source, not full donor checkout.",
+  "stats": {
+    "labels": 96,
+    "snapshots": 34,
+    "snapshot_cells": 424,
+    "crossings": 5864,
+    "candidate_replays": 18942,
+    "positive_replays": 132,
+    "balanced_capacity": 66,
+    "splices": 102,
+    "tampered_snapshots": 34,
+    "fingerprint_inputs": 3412,
+    "fingerprint_evaluations": 58004,
+    "amgm": 16384
+  },
+  "rows": [
+    {
+      "m": 2,
+      "b": 2,
+      "cap": 40
+    },
+    {
+      "m": 2,
+      "b": 4,
+      "cap": 40
+    },
+    {
+      "m": 2,
+      "b": 40,
+      "cap": 40
+    },
+    {
+      "m": 3,
+      "b": 2,
+      "cap": 167
+    },
+    {
+      "m": 3,
+      "b": 4,
+      "cap": 167
+    },
+    {
+      "m": 3,
+      "b": 167,
+      "cap": 167
+    },
+    {
+      "m": 4,
+      "b": 2,
+      "cap": 354
+    },
+    {
+      "m": 4,
+      "b": 4,
+      "cap": 354
+    },
+    {
+      "m": 4,
+      "b": 354,
+      "cap": 354
+    }
+  ],
+  "scope": "Generated accepting labels, fixed-cap and temporal snapshot replay; not arbitrary malformed-label validator, randomized ED lower bound, or MCSP lower bound"
+}
