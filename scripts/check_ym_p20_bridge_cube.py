@@ -93,4 +93,38 @@ for k in range(2, 100):
     check(eps*(1-eps)**2/nrm == 1-eps)
     check(1-eps >= Q(3,4))
 
+# Multiple possibly overlapping bad regions in one time window.
+# Condition on their common exterior once, not on each event separately.
+for weights in [(1,3),(1,31)]:
+    pi = [Q(w,sum(weights)) for w in weights]
+    for q in [Q(1,4),Q(9,10),Q(999,1000)]:
+        P = [[q*int(i==j)+(1-q)*pi[j] for j in range(2)] for i in range(2)]
+        paths = list(product(range(2), repeat=5))
+        law = {t:pi[t[0]]*P[t[0]][t[1]]*P[t[1]][t[2]]*P[t[2]][t[3]]*P[t[3]][t[4]] for t in paths}
+        f = [1-pi[0],-pi[0]]
+        nrm = sum(pi[i]*f[i]**2 for i in range(2))
+        for regions in [[(1,2),(2,3)],[(1,),(3,)],[(1,2,3),(2,)]]:
+            exts = [tuple(i for i in range(5) if i not in r) for r in regions]
+            common = tuple(i for i in range(5) if all(i not in r for r in regions))
+            def conditional(values, coords):
+                den, num = {}, {}
+                for t in paths:
+                    key = tuple(t[i] for i in coords)
+                    den[key] = den.get(key,0)+law[t]
+                    num[key] = num.get(key,0)+law[t]*values[t]
+                return {k:num[k]/den[k] for k in den}
+            bads = [{t:int(all(t[i]==0 for i in r)) for t in paths} for r in regions]
+            eps = [max(conditional(b,e).values()) for b,e in zip(bads,exts)]
+            union = {t:int(any(b[t] for b in bads)) for t in paths}
+            union_cond = conditional(union,common)
+            check(max(union_cond.values()) <= sum(eps))
+            for bad,ep in zip(bads,eps):
+                check(max(conditional(bad,common).values()) <= ep)
+            actual = sum(law[t]*union[t]*f[t[2]]**2 for t in paths)
+            check(actual <= (2*min(1,sum(eps))+2*(1-q**4))*nrm)
+            # The error from the physical projection is incurred ONCE.
+            g = conditional({t:f[t[2]] for t in paths},common)
+            err = sum(law[t]*(f[t[2]]-g[tuple(t[i] for i in common)])**2 for t in paths)
+            check(err <= (1-q**4)*nrm)
+
 print(f'{checks} exact finite assertions PASS')
