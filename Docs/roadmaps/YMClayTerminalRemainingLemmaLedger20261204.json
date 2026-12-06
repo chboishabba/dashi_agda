@@ -1335,5 +1335,17 @@
     "scope": "On actual stationary physical slab T, retained time-sum variance per sample W_N(T); limit compressed resolvent 2 S^-1-I. Whole residual floor kappa plus one finite uniform retained window M<kappa(N+1)/4 implies gap gamma=min(kappa/2,1/(2N)) by low spectral projection, not a retained Markov assumption. Actual full-parity conditional variance sum=N times two-boundary bridge variance. Existing native L_6 form amplification. Actual pinned donor Family.localO and polynomial stencil, explicit calibrated readout and coefficient column-product bound; intrinsic stress/current dictionary distinct from optional metric family.",
     "remaining": "B actual collective residual form and one finite retained variance estimate, selected stationary/periodic correspondence, or direct periodic dense-word physical decrement. A/C actual coefficient data/native scalar/Haar and selected full contact/Gram/clock and same-state field semantics; independent metric response if asserted. No physical constants or Clay completion.",
     "verification": "878 exact local SymPy assertions PASS (77 finite-window certificates), 90s cap, readback blob matched. Agda source-written arithmetic; local Agda unavailable. No continuous Wilson integration, kernel or CI."
+  },
+  "latestSelectedCalendarPeriodicLocalization": {
+    "entry": "004376ed8a18e1c4ba03884cfbfa5a7c9c9061da",
+    "proof": "3091b5f8c664fae6eb00f50e98d5cc9106115eaa",
+    "moment": "a7fd06d72f0c195dd48a3492b872e5171a001c0b",
+    "paper": "88fa41d4da9043838ba743f10b579b1fd64d6f09",
+    "agda": "545c7d5c4ba81dd71afe1117d012624b57c2aed1",
+    "script": "194465e1422044357d6054adb4f61d90c99c636a",
+    "scriptBlob": "24d4f42c41942a5a03b276e21c36e4b05b333efd",
+    "scope": "Actual donor Calendar.logCost/deep imply subpower column product; positive slope and threshold give polynomial fixed-token and fixed-order derivatives. All-even RP chessboard maximizer proof removes dyadic restriction for actual period*odd denominator; original joint sparse moment and connecting exceptional signed contribution with literal calibrated smears. Open-core periodic fixed-depth chart extension uses earlier analytic halo theorem, not a new independently accepted proof; slow internal depth preserves donor ordered limits. Native original-bond sparse complex evaluator/support congruence written.",
+    "remaining": "Actual retained normalized physical decay on selected periodic dense marks, prior halo analytical acceptance, actual group/action normalization and selected readout/coefficients, complex admitted Haar/Gram/contact/time and intrinsic same-state field semantics. Stationary complete residual/window and ordered correspondence are an alternative only. Both Clay flags false.",
+    "verification": "13928 exact local assertions PASS under 90s cap, readback blob matches. No continuous Wilson integration, analytic halo replay, coefficient export, Agda/Lean kernel or CI."
   }
 }
