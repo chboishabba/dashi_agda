@@ -14,22 +14,30 @@ module DASHI.Physics.YangMills.YMClayE1OriginalSUNFiniteCylinderLawsExact where
 -- The real arithmetic is the repository's explicit non-safe axiom socket.
 ------------------------------------------------------------------------
 
-open import Agda.Builtin.Nat using (Nat; zero)
+open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.List.Base using (List)
 open import Agda.Builtin.Sigma using (Σ; _,_)
-open import Data.Nat.Base using (_≤_)
+open import Data.Unit using (⊤; tt)
+open import Data.Nat.Base using (_≤_; _+_; _∸_)
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Relation.Binary.PropositionalEquality using (cong; sym; trans; subst)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans; subst)
+import Data.Nat.Properties as ℕP using (+-suc; +-comm; +-identityʳ; m∸n+n≡m; ≤-refl)
 open import DASHI.Foundations.RealAnalysisAxioms
-  using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_; _<ℝ_; *-comm)
+  using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; absℝ; _≤ℝ_; _<ℝ_; *-comm;
+         absZero; subSelf; strictToNonnegative; ≤ℝ-refl; ≤ℝ-trans;
+         absAddSubadditive; absSubadditive; absNeg; negℝ-sub;
+         subAddCancelMiddle; +-mono-≤; *-distribʳ-+; mulOneʳ)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarPermutationExact as Haar
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact as Ordered
 import DASHI.Physics.YangMills.YMClaySUNProductHaarGaugeFromOneLinkExact as Bilateral
 import DASHI.Physics.YangMills.YMClayOriginalWilsonFiniteTwoSourceJetExact as Original
 import DASHI.Physics.YangMills.YMClaySUNVariablePhysicalCutoffFamilyExact as Family
+import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact as CoreExp
 import DASHI.Physics.Foundations.CMP119AntigravityRealGibbsDensityPositiveExact as Exp
 import DASHI.Physics.YangMills.YMClayE1OriginalSUNDependentCylinderExact as Native
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Variable
@@ -44,40 +52,46 @@ import DASHI.Physics.YangMills.BalabanRealSequenceLimitByVanishingErrorExact as 
 import DASHI.Physics.YangMills.BalabanCanonicalRealLimitAlgebraExact as RealLimit
 import DASHI.Physics.YangMills.BalabanNormalizedExpectationConvergenceExact as Quotient
 import DASHI.Physics.YangMills.BalabanNormalizedCylinderExpectationLimitExact as Division
+import DASHI.Physics.YangMills.BalabanScalarCylinderExpectationLimitExact as SharedCylinder
+import DASHI.Physics.YangMills.BalabanClayT5PhysicalMeasureGramContinuityExact as Gram
+import DASHI.Physics.YangMills.BalabanClayT5OSGramTopologyExact as OS
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupSelectedFinite
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (beta : Nat → ℝ)
-    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
-    {sequenceLimit : Seq.RealSequenceLimitByVanishingError}
-    (limitLaws : RealLimit.CanonicalRealLimitLaws sequenceLimit)
-    (quotient :
-      Quotient.RealQuotientConvergenceAuthority
-        (RealLimit.Converges sequenceLimit))
-    (division :
-      Division.RealDivisionAlgebra
-        (RealLimit.canonicalCylinderAlgebra limitLaws) quotient)
+    (oneLink : Haar.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere oneLink)
+    (algebra : SharedCylinder.ScalarCylinderLimitAlgebra ℝ)
+    (quotient : Quotient.RealQuotientConvergenceAuthority
+      (SharedCylinder.Converges algebra))
+    (division : Division.RealDivisionAlgebra algebra quotient)
   where
+
+  coreExponential : CoreExp.StrictPositiveRealExponential
+  coreExponential = record
+    { expReal = Exp.expReal exponential
+    ; expPositive = Exp.expPositive exponential
+    }
 
   nativeMeasure :
     (n : Nat) →
     Physical.PhysicalFiniteYMMeasure
-      (Native.ActualLinks theory traceData exponential beta oneLink
+      (Native.GroupCylinder.ActualLinks groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient) n) ℝ
-  nativeMeasure = Native.actualOriginalWilsonMeasureAt
-    theory traceData exponential beta oneLink bilateral
+  nativeMeasure = Native.GroupCylinder.actualOriginalWilsonMeasureAt
+    groupHere value classValue exponential beta oneLink bilateral
     (Quotient.divide quotient)
 
   nativeExpectation :
     (n : Nat) →
-    Native.Cylinder theory traceData exponential beta oneLink
+    Native.GroupCylinder.Cylinder groupHere value classValue exponential beta oneLink
       bilateral (Quotient.divide quotient) → ℝ
-  nativeExpectation = Native.actualOriginalWilsonCylinderExpectation
-    theory traceData exponential beta oneLink bilateral
+  nativeExpectation = Native.GroupCylinder.actualOriginalWilsonCylinderExpectation
+    groupHere value classValue exponential beta oneLink bilateral
     (Quotient.divide quotient)
 
   record ActualNativeFiniteIntegration : Set₁ where
@@ -101,77 +115,64 @@ module _
   constructActualNativeFiniteIntegration ordered strictToWeak strict strictToNonzero =
     record
       { integrals = λ n →
-          Original.originalWilsonFiniteIntegrationLaws
-            theory traceData exponential beta oneLink bilateral
+          Original.GroupJet.originalWilsonFiniteIntegrationLaws
+            groupHere value classValue exponential beta oneLink bilateral
             (Quotient.divide quotient) ordered strictToWeak n
       ; nonzero = λ n →
           strictToNonzero
             (Physical.partitionFunction (nativeMeasure n))
-            (Family.physicalFinitePartitionPositive
-              theory traceData exponential beta oneLink bilateral
+            (Family.GroupFamily.physicalFinitePartitionPositive
+              groupHere value classValue coreExponential beta oneLink bilateral
               (Quotient.divide quotient) strict n)
       }
 
-  -- Existing finite-cylinder normalized laws apply at any ONE n by
-  -- making an irrelevant constant family at that fixed link carrier.
-  -- The actual source across n is STILL the varying nativeMeasure.
-  fixedCutoffFiniteLaws :
-    ActualNativeFiniteIntegration →
-    (n : Nat) →
-    Limit.FinitePhysicalNormalizedFamily
-      (Native.ActualLinks theory traceData exponential beta
-        oneLink bilateral (Quotient.divide quotient) n)
-      limitLaws quotient division
-  fixedCutoffFiniteLaws source n = record
-    { finiteMeasure = λ _ → nativeMeasure n
-    ; integrationLaws = λ _ → integrals source n
-    ; partitionNonzero = λ _ → nonzero source n
-    }
-
-  -- Notice: finiteExpectation (fixedCutoffFiniteLaws source n) zero
-  -- is definitionally the true original Wilson normalized expectation
-  -- at cutoff n, because the quotient/divide are the same function.
+  -- The finite laws use the actual varying-cutoff measure directly.
+  -- No constant-family total limit or continuum quotient theorem is used.
   nativeExpectationZero :
     (source : ActualNativeFiniteIntegration) →
     ∀ n →
     nativeExpectation n
-      (Native.zeroCylinder theory traceData exponential beta oneLink
+      (Native.GroupCylinder.zeroCylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient))
     ≡ 0ℝ
   nativeExpectationZero source n =
-    Limit.finiteExpectationZero (fixedCutoffFiniteLaws source n) zero
+    Limit.singlePhysicalFiniteExpectationZero division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
 
   nativeExpectationOne :
     (source : ActualNativeFiniteIntegration) →
     ∀ n →
     nativeExpectation n
-      (Native.oneCylinder theory traceData exponential beta oneLink
+      (Native.GroupCylinder.oneCylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient))
     ≡ 1ℝ
   nativeExpectationOne source n =
-    Limit.finiteExpectationOne (fixedCutoffFiniteLaws source n) zero
+    Limit.singlePhysicalFiniteExpectationOne division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
 
   nativeExpectationAdd :
     (source : ActualNativeFiniteIntegration) →
     ∀ n left right →
     nativeExpectation n
-      (Native.addCylinder theory traceData exponential beta oneLink
+      (Native.GroupCylinder.addCylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient) left right)
     ≡ nativeExpectation n left +ℝ nativeExpectation n right
   nativeExpectationAdd source n left right =
-    Limit.finiteExpectationAdd (fixedCutoffFiniteLaws source n)
-      zero (λ links → left n links) (λ links → right n links)
+    Limit.singlePhysicalFiniteExpectationAdd division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
+      (λ links → left n links) (λ links → right n links)
 
   nativeExpectationScale :
     (source : ActualNativeFiniteIntegration) →
     ∀ n scalar cylinder →
     nativeExpectation n
-      (Native.scaleCylinder theory traceData exponential beta oneLink
+      (Native.GroupCylinder.scaleCylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient) scalar cylinder)
     ≡ scalar *ℝ nativeExpectation n cylinder
   nativeExpectationScale source n scalar cylinder =
-    Limit.finiteExpectationScale (fixedCutoffFiniteLaws source n)
-      zero scalar (λ links → cylinder n links)
+    Limit.singlePhysicalFiniteExpectationScale division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
+      scalar (λ links → cylinder n links)
 
   nativeExpectationPositive :
     (source : ActualNativeFiniteIntegration) →
@@ -179,8 +180,9 @@ module _
     (∀ links → 0ℝ ≤ℝ cylinder n links) →
     0ℝ ≤ℝ nativeExpectation n cylinder
   nativeExpectationPositive source n cylinder positive =
-    Limit.finiteExpectationPositive (fixedCutoffFiniteLaws source n)
-      zero (λ links → cylinder n links) positive
+    Limit.singlePhysicalFiniteExpectationPositive division
+      (nativeMeasure n) (integrals source n) (nonzero source n)
+      (λ links → cylinder n links) positive
 
   ----------------------------------------------------------------------
   -- ONE ORIGINAL SOURCE: finite integration laws plus the genuinely
@@ -201,6 +203,170 @@ module _
       Σ Nat (λ threshold →
         ∀ n → threshold ≤ n →
           absℝ (sequence n -ℝ target) ≤ℝ epsilon)
+
+  -- Constructive sequential Cauchy law with the harmless factor two kept
+  -- explicit.  This is the exact conclusion supplied by a uniform vanishing
+  -- telescoping tail; it still does not manufacture a limit.
+  PhysicalRealCauchy : (Nat → ℝ) → Set
+  PhysicalRealCauchy sequence =
+    ∀ epsilon → 0ℝ <ℝ epsilon →
+      Σ Nat (λ threshold →
+        ∀ left right → threshold ≤ left → threshold ≤ right →
+          absℝ (sequence left -ℝ sequence right)
+            ≤ℝ (1ℝ +ℝ 1ℝ) *ℝ epsilon)
+
+  -- DASHI finite telescoping on the actual real carrier.  This is the
+  -- real-valued counterpart of the rational summable RG increment
+  -- owner; no assertion of a rational-valued Wilson expectation.
+  realCutoffAdvance : Nat → Nat → Nat
+  realCutoffAdvance start zero = start
+  realCutoffAdvance start (suc count) =
+    realCutoffAdvance (suc start) count
+
+  realCutoffTail : (Nat → ℝ) → Nat → Nat → ℝ
+  realCutoffTail increment start zero = 0ℝ
+  realCutoffTail increment start (suc count) =
+    realCutoffTail increment (suc start) count +ℝ increment start
+
+  realCutoffDifferenceBelowTail :
+    (sequence increment : Nat → ℝ) →
+    (∀ n → absℝ (sequence (suc n) -ℝ sequence n) ≤ℝ increment n) →
+    ∀ start count →
+    absℝ (sequence (realCutoffAdvance start count) -ℝ sequence start)
+      ≤ℝ realCutoffTail increment start count
+  realCutoffDifferenceBelowTail sequence increment step start zero =
+    subst (λ x → x ≤ℝ 0ℝ)
+      (sym (trans (cong absℝ (subSelf (sequence start))) absZero))
+      ≤ℝ-refl
+  realCutoffDifferenceBelowTail sequence increment step start (suc count) =
+    let
+      a = sequence (realCutoffAdvance (suc start) count)
+      b = sequence (suc start)
+      d = sequence start
+    in
+    ≤ℝ-trans
+      (subst (λ x → absℝ x ≤ℝ absℝ (a -ℝ b) +ℝ absℝ (b -ℝ d))
+        (subAddCancelMiddle a b d)
+        (absAddSubadditive (a -ℝ b) (b -ℝ d)))
+      (+-mono-≤
+        (realCutoffDifferenceBelowTail sequence increment step (suc start) count)
+        (step start))
+
+  realCutoffAdvanceIsAdd :
+    ∀ start count → realCutoffAdvance start count ≡ start + count
+  realCutoffAdvanceIsAdd start zero = sym (ℕP.+-identityʳ start)
+  realCutoffAdvanceIsAdd start (suc count) =
+    trans (realCutoffAdvanceIsAdd (suc start) count)
+      (sym (ℕP.+-suc start count))
+
+  realCutoffAdvanceWitness :
+    ∀ start finish → start ≤ finish →
+    realCutoffAdvance start (finish ∸ start) ≡ finish
+  realCutoffAdvanceWitness start finish start≤finish =
+    trans (realCutoffAdvanceIsAdd start (finish ∸ start))
+      (trans (ℕP.+-comm start (finish ∸ start))
+        (ℕP.m∸n+n≡m start≤finish))
+
+  absDifferenceCommute :
+    ∀ a b → absℝ (b -ℝ a) ≡ absℝ (a -ℝ b)
+  absDifferenceCommute a b =
+    trans (sym (cong absℝ (negℝ-sub a b))) (absNeg (a -ℝ b))
+
+  twoTimes :
+    ∀ a → (1ℝ +ℝ 1ℝ) *ℝ a ≡ a +ℝ a
+  twoTimes a =
+    trans (*-distribʳ-+ 1ℝ 1ℝ a)
+      (cong₂ _+ℝ_
+        (trans (*-comm 1ℝ a) (mulOneʳ a))
+        (trans (*-comm 1ℝ a) (mulOneʳ a)))
+
+  -- The E1 telescope yields a genuine constructive Cauchy sequence as soon
+  -- as the adjacent real increments have a uniform vanishing cutoff tail.
+  -- This is deliberately only the Cauchy half: no limit or completeness
+  -- theorem is assumed here.
+  physicalCauchyFromVanishingCutoffTail :
+    (sequence increment : Nat → ℝ) →
+    (∀ n → absℝ (sequence (suc n) -ℝ sequence n) ≤ℝ increment n) →
+    (∀ epsilon → 0ℝ <ℝ epsilon →
+      Σ Nat (λ threshold →
+        ∀ start count → threshold ≤ start →
+          realCutoffTail increment start count ≤ℝ epsilon)) →
+    PhysicalRealCauchy sequence
+  physicalCauchyFromVanishingCutoffTail sequence increment step tailVanishes
+      epsilon positive
+    with tailVanishes epsilon positive
+  ... | threshold , tailBound =
+    threshold , λ left right leftBeyond rightBeyond →
+      let
+        leftCount = left ∸ threshold
+        rightCount = right ∸ threshold
+        leftWitness =
+          realCutoffAdvanceWitness threshold left leftBeyond
+        rightWitness =
+          realCutoffAdvanceWitness threshold right rightBeyond
+        leftTail =
+          subst
+            (λ x → absℝ (sequence x -ℝ sequence threshold)
+              ≤ℝ realCutoffTail increment threshold leftCount)
+            leftWitness
+            (realCutoffDifferenceBelowTail
+              sequence increment step threshold leftCount)
+        rightTail' =
+          subst
+            (λ x → absℝ (sequence x -ℝ sequence threshold)
+              ≤ℝ realCutoffTail increment threshold rightCount)
+            rightWitness
+            (realCutoffDifferenceBelowTail
+              sequence increment step threshold rightCount)
+        rightTail =
+          subst
+            (λ x → x ≤ℝ realCutoffTail increment threshold rightCount)
+            (absDifferenceCommute (sequence threshold) (sequence right))
+            rightTail'
+        triangle =
+          ≤ℝ-trans
+            (subst
+              (λ x → absℝ x
+                ≤ℝ absℝ (sequence left -ℝ sequence threshold)
+                  +ℝ absℝ (sequence threshold -ℝ sequence right))
+              (subAddCancelMiddle
+                (sequence left) (sequence threshold) (sequence right))
+              (absAddSubadditive
+                (sequence left -ℝ sequence threshold)
+                (sequence threshold -ℝ sequence right)))
+            (+-mono-≤ leftTail rightTail)
+        tailsBounded =
+          +-mono-≤
+            (tailBound threshold leftCount ℕP.≤-refl)
+            (tailBound threshold rightCount ℕP.≤-refl)
+        factorTwo =
+          subst
+            (λ x → realCutoffTail increment threshold leftCount
+              +ℝ realCutoffTail increment threshold rightCount ≤ℝ x)
+            (sym (twoTimes epsilon))
+            tailsBounded
+      in
+      ≤ℝ-trans triangle factorTwo
+
+  physicalConstantConverges :
+    ∀ value → PhysicalRealConverges (λ _ → value) value
+  physicalConstantConverges value epsilon positive =
+    zero , λ n _ →
+      subst (λ x → x ≤ℝ epsilon)
+        (sym (trans (cong absℝ (subSelf value)) absZero))
+        (strictToNonnegative positive)
+
+  physicalConvergenceCongruent :
+    ∀ first second target →
+    (∀ n → first n ≡ second n) →
+    PhysicalRealConverges second target →
+    PhysicalRealConverges first target
+  physicalConvergenceCongruent first second target same converges epsilon positive
+    with converges epsilon positive
+  ... | threshold , bound =
+    threshold , λ n beyond →
+      subst (λ x → absℝ (x -ℝ target) ≤ℝ epsilon)
+        (sym (same n)) (bound n beyond)
 
   -- These are STANDARD physical-real topology theorems, not Yang--Mills
   -- convergence evidence. They must be instantiated by an actual real
@@ -285,7 +451,7 @@ module _
     field
       Observable : Set
       selectedSection : Observable →
-        Native.Cylinder theory traceData exponential beta oneLink
+        Native.GroupCylinder.Cylinder groupHere value classValue exponential beta oneLink
           bilateral (Quotient.divide quotient)
 
       zeroObservable oneObservable : Observable
@@ -320,8 +486,8 @@ module _
       -- Wilson link carrier, not a new abstract gauge-invariance token.
       gaugeInvariantSelection :
         ∀ observable →
-        OriginalWilson.OriginalGaugeInvariantSection
-          theory traceData exponential beta oneLink bilateral
+        OriginalWilson.GroupCovariance.OriginalGaugeInvariantSection
+          groupHere value classValue exponential beta oneLink bilateral
           (Quotient.divide quotient)
           (selectedSection observable)
 
@@ -330,7 +496,7 @@ module _
   selectedRealization :
     (selection : SelectedNativeCylinderAlgebra) →
     E1.CylinderRealization
-      (Native.ActualLinks theory traceData exponential beta oneLink
+      (Native.GroupCylinder.ActualLinks groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient))
       (Observable selection) ℝ
   selectedRealization selection = record
@@ -345,13 +511,13 @@ module _
   nativeExpectationExtensional :
     (n : Nat)
     (left right :
-      Native.Cylinder theory traceData exponential beta oneLink
+      Native.GroupCylinder.Cylinder groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient)) →
     (∀ links → left n links ≡ right n links) →
     nativeExpectation n left ≡ nativeExpectation n right
   nativeExpectationExtensional n left right same =
-    OriginalWilson.originalWilsonExpectationExtensional
-      theory traceData exponential beta oneLink bilateral
+    OriginalWilson.GroupCovariance.originalWilsonExpectationExtensional
+      groupHere value classValue exponential beta oneLink bilateral
       (Quotient.divide quotient)
       n (left n) (right n) same
 
@@ -365,7 +531,7 @@ module _
     trans
       (nativeExpectationExtensional n
         (selectedSection selection (zeroObservable selection))
-        (Native.zeroCylinder theory traceData exponential beta oneLink
+        (Native.GroupCylinder.zeroCylinder groupHere value classValue exponential beta oneLink
           bilateral (Quotient.divide quotient))
         (zeroMeaning selection n))
       (nativeExpectationZero finite n)
@@ -380,7 +546,7 @@ module _
     trans
       (nativeExpectationExtensional n
         (selectedSection selection (oneObservable selection))
-        (Native.oneCylinder theory traceData exponential beta oneLink
+        (Native.GroupCylinder.oneCylinder groupHere value classValue exponential beta oneLink
           bilateral (Quotient.divide quotient))
         (oneMeaning selection n))
       (nativeExpectationOne finite n)
@@ -452,10 +618,10 @@ module _
     (topology : PhysicalRealSequentialConvergenceLaws)
     (selected : ActualSelectedOriginalSUNConvergence finite selection) →
     E1.ActualVariableCutoffCylinderFamily
-      (Native.ActualLinks theory traceData exponential beta oneLink
+      (Native.GroupCylinder.ActualLinks groupHere value classValue exponential beta oneLink
         bilateral (Quotient.divide quotient))
       (λ n → Physical.PhysicalFiniteYMMeasure
-        (Native.ActualLinks theory traceData exponential beta oneLink
+        (Native.GroupCylinder.ActualLinks groupHere value classValue exponential beta oneLink
           bilateral (Quotient.divide quotient) n) ℝ)
       (Observable selection)
       ℝ
@@ -464,8 +630,11 @@ module _
   nativeSUNAsDependentE1Source finite selection topology selected = record
     { finitePhysicalMeasure =
         nativeMeasure
+    -- Historical compatibility only: this total source cannot be physical Haar.
+    ; Admitted = λ _ _ _ → ⊤
     ; originalNormalizedExpectation =
-        λ n → Physical.normalizedExpectation
+        λ n measure test _ → Physical.normalizedExpectation measure test
+    ; selectedAdmission = λ _ _ → tt
     ; finiteExpectation =
         λ n observable →
           nativeExpectation n (selectedSection selection observable)
@@ -491,6 +660,98 @@ module _
     ; originalWilsonConverges =
         originalWilsonCylinderConverges selected
     }
+
+  ------------------------------------------------------------------------
+  -- Native E1 source into the existing shared continuum consumers.
+  -- The selected producer itself has no legacy total-limit parameter.
+  ------------------------------------------------------------------------
+
+  nativeSelectedSharedCylinderData :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    SharedCylinder.ScalarCylinderExpectationLimitData
+      (Observable selection) ℝ
+      (E1.selectedAsSharedCylinderAlgebra
+        (realSelectedScalarLaws topology) _≤ℝ_
+        (λ value proof → proof) (λ value proof → proof))
+  nativeSelectedSharedCylinderData finite selection topology selected =
+    E1.variableCutoffAsSharedCylinderData
+      (nativeSUNAsDependentE1Source finite selection topology selected)
+      _≤ℝ_ (λ value proof → proof) (λ value proof → proof)
+
+  nativeSelectedSharedGramLimit :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection)
+    (reflect : Observable selection → Observable selection)
+    (product : Observable selection → Observable selection → Observable selection)
+    (TestFamily : Set)
+    (decode : TestFamily → Gram.PhysicalOSFiniteTestFamily
+      (Observable selection) ℝ) →
+    let source = nativeSUNAsDependentE1Source finite selection topology selected
+    in
+    (∀ n family → 0ℝ ≤ℝ
+      Gram.physicalReflectedGramQuadraticForm
+        (E1.selectedGramOperations source (λ value → value) reflect product)
+        (E1.finiteExpectation source n) (decode family)) →
+    OS.OSGramLimitData (Observable selection → ℝ) TestFamily ℝ
+  nativeSelectedSharedGramLimit finite selection topology selected
+      reflect product TestFamily decode finiteRP =
+    E1.selectedVariableCutoffOSGramLimit
+      (nativeSUNAsDependentE1Source finite selection topology selected)
+      (λ value → value) reflect product TestFamily decode finiteRP
+
+  -- These are identity witnesses for the actual native finite and continuum
+  -- expectation functionals. They are NOT convergence witnesses; the latter
+  -- come from originalWilsonCylinderConverges, not reflexivity.
+  nativeSelectedSharedFiniteIsOriginal :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    ∀ n observable →
+    SharedCylinder.finiteExpectation
+      (nativeSelectedSharedCylinderData finite selection topology selected)
+      n observable ≡ nativeExpectation n (selectedSection selection observable)
+  nativeSelectedSharedFiniteIsOriginal finite selection topology selected n observable =
+    refl
+
+  nativeSelectedSharedContinuumIsSelected :
+    (finite : ActualNativeFiniteIntegration)
+    (selection : SelectedNativeCylinderAlgebra)
+    (topology : PhysicalRealSequentialConvergenceLaws)
+    (selected : ActualSelectedOriginalSUNConvergence finite selection) →
+    ∀ observable →
+    SharedCylinder.limitExpectation
+      (nativeSelectedSharedCylinderData finite selection topology selected)
+      observable ≡ continuumExpectation selected observable
+  nativeSelectedSharedContinuumIsSelected finite selection topology selected observable =
+    refl
+
+
+
+-- Original matrix-specific observables and A2 adapters remain specialized.
+module SelectedFinite
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (algebra : SharedCylinder.ScalarCylinderLimitAlgebra ℝ)
+    (quotient : Quotient.RealQuotientConvergenceAuthority
+      (SharedCylinder.Converges algebra))
+    (division : Division.RealDivisionAlgebra algebra quotient)
+  where
+
+  open GroupSelectedFinite (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
+    algebra quotient division public
 
   ----------------------------------------------------------------------
   -- A CONCRETE NONEMPTY SELECTED ALGEBRA from the actual original
@@ -625,10 +886,12 @@ module _
         bilateral (Quotient.divide quotient) n)
   originalSUNFixedCutoffA2Expectation finite arithmetic n =
     let
-      family = fixedCutoffFiniteLaws finite n
-      E = Limit.finiteExpectation family zero
-      addLaw = Limit.finiteExpectationAdd family zero
-      scaleLaw = Limit.finiteExpectationScale family zero
+      measure = nativeMeasure n
+      integration = integrals finite n
+      partitionNZ = nonzero finite n
+      E = Limit.singlePhysicalFiniteExpectation quotient measure
+      addLaw = Limit.singlePhysicalFiniteExpectationAdd division measure integration partitionNZ
+      scaleLaw = Limit.singlePhysicalFiniteExpectationScale division measure integration partitionNZ
       extLaw =
         OriginalWilson.originalWilsonExpectationExtensional
           theory traceData exponential beta oneLink bilateral
@@ -636,13 +899,13 @@ module _
     in record
       { E = E
       ; EZero =
-          Limit.finiteExpectationZero family zero
+          Limit.singlePhysicalFiniteExpectationZero division measure integration partitionNZ
       ; EOne =
-          Limit.finiteExpectationOne family zero
+          Limit.singlePhysicalFiniteExpectationOne division measure integration partitionNZ
       ; EAdd = addLaw
       ; EScale = scaleLaw
       ; EPositive =
-          Limit.finiteExpectationPositive family zero
+          Limit.singlePhysicalFiniteExpectationPositive division measure integration partitionNZ
       ; EExt = extLaw
       ; ECenteredProduct =
           A2.ContinuousWilsonArithmetic.centeredProductExpectation
@@ -786,3 +1049,46 @@ module _
             (originalSUNRawPlaquetteDeficitGaugeInvariant
               n p gamma config)))
       contours links
+
+
+
+------------------------------------------------------------------------
+-- Compatibility entry points retain the old argument order and definition
+-- of fixedCutoffFiniteLaws, but all actual finite and selected proof bodies
+-- are shared with SelectedFinite. New physical callers should enter the
+-- named module with their genuine relational scalar/quotient algebra.
+------------------------------------------------------------------------
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    {sequenceLimit : Seq.RealSequenceLimitByVanishingError}
+    (limitLaws : RealLimit.CanonicalRealLimitLaws sequenceLimit)
+    (quotient :
+      Quotient.RealQuotientConvergenceAuthority
+        (RealLimit.Converges sequenceLimit))
+    (division :
+      Division.RealDivisionAlgebra
+        (RealLimit.canonicalCylinderAlgebra limitLaws) quotient)
+  where
+
+  open SelectedFinite theory traceData exponential beta oneLink bilateral
+    (RealLimit.canonicalCylinderAlgebra limitLaws) quotient division public
+
+  fixedCutoffFiniteLaws :
+    ActualNativeFiniteIntegration →
+    (n : Nat) →
+    Limit.FinitePhysicalNormalizedFamily
+      (Native.ActualLinks theory traceData exponential beta
+        oneLink bilateral (Quotient.divide quotient) n)
+      {sequenceLimit = sequenceLimit} limitLaws quotient division
+  fixedCutoffFiniteLaws source n = record
+    { finiteMeasure = λ _ → nativeMeasure n
+    ; integrationLaws = λ _ → integrals source n
+    ; partitionNonzero = λ _ → nonzero source n
+    }
+

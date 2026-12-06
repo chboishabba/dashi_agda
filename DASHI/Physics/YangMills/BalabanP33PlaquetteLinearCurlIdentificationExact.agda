@@ -128,3 +128,26 @@ record PhysicalSU2CurlControlTarget : Set₁ where
 -- The scalar discrete-Stokes identity is fully proved.  The physical target is
 -- deliberately uninhabited until the actual SU(2) logarithms, adjoint transports
 -- and Bałaban regularity estimates supply the noncommutative curvature bound.
+
+
+------------------------------------------------------------------------
+-- Terminal C weak-coupling curvature tangent: literal cube closure.
+-- x_ij is the x-edge at transverse (y,z)=(i,j);
+-- y_ij is the y-edge at (x,z)=(i,j);
+-- z_ij is the z-edge at (x,y)=(i,j).
+-- Each face uses the existing oriented plaquette curl. This is the
+-- linear incidence identity d_2 d_1=0, not a nonlinear quantum theorem.
+------------------------------------------------------------------------
+
+linearCubeBianchi :
+  (x00 x01 x10 x11 y00 y01 y10 y11 z00 z01 z10 z11 : ℚ) →
+  ((discreteCurl (scalarPlaquetteField y10 y11 z10 z11)
+    - discreteCurl (scalarPlaquetteField y00 y01 z00 z01))
+    - (discreteCurl (scalarPlaquetteField x10 x11 z01 z11)
+    - discreteCurl (scalarPlaquetteField x00 x01 z00 z10)))
+    + (discreteCurl (scalarPlaquetteField x01 x11 y01 y11)
+    - discreteCurl (scalarPlaquetteField x00 x10 y00 y10))
+    ≡ 0ℚ
+linearCubeBianchi x00 x01 x10 x11 y00 y01 y10 y11 z00 z01 z10 z11 =
+  solve (x00 ∷ x01 ∷ x10 ∷ x11 ∷ y00 ∷ y01 ∷ y10 ∷ y11 ∷
+         z00 ∷ z01 ∷ z10 ∷ z11 ∷ [])

@@ -5,7 +5,7 @@ module DASHI.Physics.YangMills.YangMillsClayPublishedFiniteOSSourceRound462Exact
 -- GOAL-1 A1/A2 / ROUND462: SOURCE-FED FINITE OS CONSTRUCTOR.
 --
 -- Preferred human-proof route:
---   * CMP119 whole-lattice Euclidean covariance: published/source authority;
+--   * CMP119 lattice-preserving symmetry plus vanishing full-action defect;
 --   * bosonic permutation symmetry: standard finite source symmetry;
 --   * Wilson reflection positivity: Osterwalder--Seiler /
 --     Menotti--Pelissetto, attached by R461;
@@ -75,8 +75,8 @@ record PublishedFiniteOSSource
 
     euclidean :
       ∀ group →
-      Euclidean.CMP119WholeLatticeEuclideanCovariance
-        Configuration EuclideanAction (family group)
+      ActionLimit.RealCylinderActionLimitInputs limitLaws
+        (Limit.asCylinderLimitData (family group)) EuclideanAction
 
     bosonic :
       ∀ group →
@@ -110,15 +110,9 @@ euclideanLimitInputs :
         {sequenceLimit = sequenceLimit}
         limitLaws quotient division S)
     group →
-  ActionLimit.CylinderActionInvariantInputs
-    (Limit.asCylinderLimitData (family source group))
-    EuclideanAction
-euclideanLimitInputs source group = record
-  { ActionLimit.CylinderActionInvariantInputs.act =
-      Euclidean.actObservable (euclidean source group)
-  ; ActionLimit.CylinderActionInvariantInputs.finiteActionInvariant =
-      Euclidean.finiteEuclideanInvariant (euclidean source group)
-  }
+  ActionLimit.RealCylinderActionLimitInputs limitLaws
+    (Limit.asCylinderLimitData (family source group)) EuclideanAction
+euclideanLimitInputs source group = euclidean source group
 
 bosonicLimitInputs :
   ∀ {G X Configuration Position CurvaturePolynomial LocalOperator
@@ -175,7 +169,7 @@ asPinnedOSAxiomInputs source = record
   ; Pinned.PinnedCMP119OSAxiomInputs.OS1EuclideanCovariance =
       λ group → ∀ action observable →
         Limit.limitExpectation (family source group)
-          (Euclidean.actObservable
+          (ActionLimit.actLimit
             (euclidean source group) action observable)
         ≡ Limit.limitExpectation (family source group) observable
   ; Pinned.PinnedCMP119OSAxiomInputs.OS3PermutationSymmetry =
@@ -194,7 +188,7 @@ asPinnedOSAxiomInputs source = record
       λ group → OS05.canonicalCMP119OS0 (os05 source group)
   ; Pinned.PinnedCMP119OSAxiomInputs.os1 =
       λ group →
-        ActionLimit.continuumActionInvariant
+        ActionLimit.continuumRealActionInvariant
           (euclideanLimitInputs source group)
   ; Pinned.PinnedCMP119OSAxiomInputs.os3 =
       λ group →

@@ -32,6 +32,7 @@ open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat)
+open import Data.List.Membership.Propositional using (_∈_)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanCMP119SourceNativeRawStateActiveBoundsExact as Raw
@@ -105,10 +106,11 @@ boundaryTermAnalytic :
       Boundary.CMP119BoundaryTermClass
         Scale Polymer BoundaryTerm AnalyticDomain)
     scale polymer term →
+  term ∈ Boundary.boundaryTerms sourceClass scale polymer →
   Boundary.AnalyticOn sourceClass term
     (Boundary.domain sourceClass scale polymer)
-boundaryTermAnalytic sourceClass scale polymer term =
-  Boundary.analyticOnInductiveDomain sourceClass scale polymer term
+boundaryTermAnalytic sourceClass scale polymer term listed =
+  Boundary.analyticOnInductiveDomain sourceClass scale polymer term listed
 
 boundaryTermGaugeInvariant :
   ∀ {Scale Polymer BoundaryTerm AnalyticDomain}
@@ -116,9 +118,10 @@ boundaryTermGaugeInvariant :
       Boundary.CMP119BoundaryTermClass
         Scale Polymer BoundaryTerm AnalyticDomain)
     scale polymer term →
+  term ∈ Boundary.boundaryTerms sourceClass scale polymer →
   Boundary.GaugeInvariant sourceClass term
-boundaryTermGaugeInvariant sourceClass scale polymer term =
-  Boundary.gaugeInvariant sourceClass scale polymer term
+boundaryTermGaugeInvariant sourceClass scale polymer term listed =
+  Boundary.gaugeInvariant sourceClass scale polymer term listed
 
 boundaryTermExponentiallyLocalized :
   ∀ {Scale Polymer BoundaryTerm AnalyticDomain}
@@ -126,9 +129,10 @@ boundaryTermExponentiallyLocalized :
       Boundary.CMP119BoundaryTermClass
         Scale Polymer BoundaryTerm AnalyticDomain)
     scale polymer term →
+  term ∈ Boundary.boundaryTerms sourceClass scale polymer →
   Boundary.ExponentiallyLocalized sourceClass scale polymer term
-boundaryTermExponentiallyLocalized sourceClass scale polymer term =
-  Boundary.exponentiallyLocalized sourceClass scale polymer term
+boundaryTermExponentiallyLocalized sourceClass scale polymer term listed =
+  Boundary.exponentiallyLocalized sourceClass scale polymer term listed
 
 ------------------------------------------------------------------------
 -- Status firewall.

@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-02",
+  "pr": "https://github.com/chboishabba/dashi_agda/pull/1557",
+  "branch_head_before_commit": "befbdbc9ed",
+  "scope": "Common E1/D1 physical refinement-budget boundary (light100), minimal Agda 2.9.0 compatibility repair of the existing RG drift compiler, and kernel acceptance of the concurrent actual native dyadic refinement-source module (light101); boundary/source construction only, not a uniform physical estimate and not Clay promotion",
+  "clay_flags": {
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "receipts": [
+    {
+      "id": "light100",
+      "path": "Artifacts/ym-kernel-receipts/20261202/light100-e1d1-common-refinement-budget-20261202.log",
+      "target": "DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda",
+      "base_accepted_head": "befbdbc9ed",
+      "revision": "PR review found samePhysicalRefinementSource was a `Set` placeholder (not a proof), was never consumed, and dyadicTrajectory was the non-iterated n |-> 2n+1 map. Corrected by bypassing the CommonPhysicalRefinementBudget record and its commonBudgetYields* lemmas, and by rebuilding dyadicTrajectory from the accepted DRef.dyadicCutoff 1 / DRef.stageBelowDyadicCutoff 1 tower. This is a bypass, not a same-source weld.",
+      "declarations": [
+        "RefinementTrajectory",
+        "nativeAdjacentTrajectory",
+        "dyadicTrajectory",
+        "ActualSelectedRealRefinementBudget",
+        "actualSelectedCauchyFromRealBudget",
+        "ActualSelectedRGInfluenceBudget",
+        "actualSelectedRGUniformUpper",
+        "actualSelectedRGStrictMargin"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL",
+      "exit_code": 0,
+      "warnings": [
+        "pre-existing PatternShadowsConstructor warning in BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40"
+      ],
+      "source_sha256": {
+        "DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda": "0216c4d7ff371c6293f3a5877012a33b331de290d89bd359af6fb5a278d27b29",
+        "DASHI/Physics/YangMills/YMClayPhysicalRGDriftToUniformInfluenceExact.agda": "97db165fb34d39e86f5d0e5cd3a0523c4845fed3848fac09b76cfacfcbfbe33b"
+      },
+      "command": "LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayE1D1CommonPhysicalRefinementBudgetExact.agda"
+    },
+    {
+      "id": "light101",
+      "path": "Artifacts/ym-kernel-receipts/20261202/light101-native-dyadic-refinement-source-20261202.log",
+      "target": "DASHI/Physics/YangMills/YMClayE1OriginalDyadicRefinementSourceExact.agda",
+      "base_accepted_head": "0340138b34",
+      "origin": "authored in concurrent commits 6f08967b5d, 78eacf7921, 56fb7c1f39, 09ffd8bab0 on the same branch; this receipt records the local kernel check at 0340138b34, it does not re-attribute the source",
+      "declarations": [
+        "nextCutoff / nextCutoffIsTowerIndex / dyadicCutoff / successorBelowNextCutoff / stageBelowDyadicCutoff",
+        "actualDyadicRefinementResidual / actualDyadicResidualSplit / exactTransportKillsObservableResidual / actualDyadicResidualBound",
+        "partitionCancellationFromExistingDivision",
+        "actualDyadicCrossNumerator / actualDyadicCrossNumeratorFactor",
+        "nativeRelativeCrossBudgetBoundsMomentDefect / actualRelativeCrossBudgetBoundsMeasureResidual",
+        "iteratedNativeCauchyFromRelativeCrossTail",
+        "actualDyadicSequence / actualDyadicCauchyFromSourceBudgets / actualDyadicConvergenceFromFullConvergence"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL",
+      "exit_code": 0,
+      "warnings": [
+        "pre-existing PatternShadowsConstructor warning in BalabanClayGate4LiteralPeriodicPlaquetteWitnessExact.agda:218.31-40"
+      ],
+      "source_sha256": {
+        "DASHI/Physics/YangMills/YMClayE1OriginalDyadicRefinementSourceExact.agda": "bfd9d2394acfd69ad1a53a646be0eb351e74a59da3e5d90568a12247a6aabfad"
+      },
+      "command": "LC_ALL=C.utf8 LANG=C.utf8 DASHI_NO_TMUX=1 AGDA_JOBS=1 AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda DASHI_AGDA_RSS_LIMIT_MB=49152 bash scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayE1OriginalDyadicRefinementSourceExact.agda"
+    }
+  ],
+  "repairs": [
+    {
+      "path": "DASHI/Physics/YangMills/YMClayPhysicalRGDriftToUniformInfluenceExact.agda",
+      "change": "renamed the let-bound name `inductive` to `ih` (Agda 2.9.0 reserved keyword) and replaced the final `ℚP.+-mono-≤ ℚP.≤-refl (...)` with `ℚP.+-monoʳ-≤ (referenceInfluence source) (...)` to pin the implicit rational addend; statement unchanged",
+      "reason": "the pre-existing module failed to parse and then failed to solve the implicit addend under the sanctioned Agda 2.9.0 binary; both edits are definitionally the same rational monotonicity step"
+    }
+  ],
+  "remaining_assumptions": [
+    "CertifiedSUNMatrixTheory and SUNMatrixRealTrace authority",
+    "StrictPositiveRealExponential and OneLinkStrictlyPositiveIntegration authority",
+    "balabanAction and oneLinkHaar authority",
+    "the legacy DASHI.Foundations.RealAnalysisAxioms real carrier and order/division laws; this is not a constructive Archimedean completion",
+    "a same-physical-source estimate controlling both the E1 actual selected adjacent real increment/tail and the D1/RG rational influence drift; the light100 samePhysicalRefinementSource field is only a type placeholder and is being corrected/bypassed, not consumed as a proof",
+    "actual normalized marked-source adjacent increment estimates and uniform tail vanishing over physical refinement and volume",
+    "light101 relative-cross numerator budgets and uniform relative-tail vanishing on the actual iterated native observable family; these are explicit premises of iteratedNativeCauchyFromRelativeCrossTail and actualDyadicCauchyFromSourceBudgets",
+    "light100 defects acknowledged: samePhysicalRefinementSource is a Set (not a proof), the trajectory field is not consumed by the E1 Cauchy conclusion, and dyadicTrajectory.cutoff n = 2n+1 is not the iterated dyadic map; to be corrected via dyadicCutoff/stageBelowDyadicCutoff or bypassed",
+    "no physical continuum, spectral gap, OS positivity, clustering, noncollapse, or Clay promotion is established by light100/101"
+  ]
+}

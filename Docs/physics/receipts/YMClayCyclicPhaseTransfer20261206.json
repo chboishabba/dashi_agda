@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "assertions": 912,
+  "script_commit": "98266e2d85ac58ed64e107d47bf72facb22cbc37",
+  "script_blob": "e03134ea69ec74797c8866612cacdefbd4acf65a",
+  "proof_commit": "e97cb574d82cd5d0fe8d02079fe7828f17bcd411",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/ym-poly/check_ym_cyclic_phase_transfer.py",
+  "stdout": "912 exact assertions PASS",
+  "exit_code": 0,
+  "scope": "Finite positive reversible C3 orbit transfer and exact phase convolution/attenuation comparators; no actual physical Wilson reset bound or kernel."
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "assertions": 208,
+  "finite_matrix_cases": 64,
+  "script_commit": "4041b1eb50b01af6b4746b4f55f03ea8118a026a",
+  "script_blob": "7c24f2276a57fe575311f546525442a860df2765",
+  "proof_commit": "d2d37e6e66d3e6f882174b13054c91f9a5e3eadc",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/check_ym_terminal_charge_cut.py",
+  "stdout": "208 exact assertions PASS",
+  "exit_code": 0,
+  "scope": "Exact finite charge commutator/vacuum defect and analytic comparator integrals; no actual Wilson gap, stress spectral measure computation, kernel or CI"
+}

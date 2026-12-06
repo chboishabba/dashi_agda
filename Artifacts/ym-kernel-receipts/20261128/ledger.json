@@ -1,0 +1,324 @@
+{
+  "date": "2026-11-28",
+  "pr": "https://github.com/chboishabba/dashi_agda/pull/1557",
+  "branch_head_before_commit": "29cef2a4e988f663778507a583cc3dc8c9a169b4",
+  "scope": "accepted W1 normalization, integrated covariance, constructive Walsh, generic four-column source-family weld, variable-scale W1 producer, actual finite-cutoff Wilson source producer, nested effective-blocking compatibility, generic finite real covariance telescope core, and source-derived one-step covariance bridge tranche; plus separate pending receipts for the non-weakening arbitrary-depth covariance repair, its previously failing upstream tower dependency, and an endpoint-directed real CMP116-to-D1 compiler",
+  "clay_flags": {
+    "YangMillsClaySolved": false,
+    "clayYangMillsPromoted": false
+  },
+  "receipts": [
+    {
+      "id": "light71",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light71-positivity.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1F19AffineCovarianceExact.agda",
+      "declarations": [
+        "sourceDensityStrictlyPositive",
+        "sourceSpectatorDensityStrictlyPositive",
+        "sourceK0StrictlyPositive",
+        "sourceCoarsePartitionStrictlyPositive",
+        "sourceFinePartitionStrictlyPositive"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light73",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light73-inverse.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1F19AffineCovarianceExact.agda",
+      "declarations": [
+        "sourceCoarseInverse",
+        "sourceCoarseInverseLaw",
+        "w1F19SourceInverseApplicationLevel"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light77",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light77-walsh.log",
+      "target": "DASHI/Physics/YangMills/BalabanBoolean4BlockPoincareExact.agda",
+      "declarations": [
+        "walshSpectralIdentityExpanded",
+        "walshSpectralIdentityRaw",
+        "boolean4CellPoincareDefinitionLevel"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light78",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light78-integrated-covariance.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1F19IntegratedCovarianceMomentWeldExact.agda",
+      "declarations": [
+        "NormalizedExpectation",
+        "quotientFromInverseAuthority",
+        "fineCovarianceEqualsCoarseCovariance",
+        "fineNormalizerStrictlyPositive",
+        "coarseNormalizerStrictlyPositive",
+        "w1F19IntegratedCovarianceMomentWeldLevel"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light80",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light80-source-family.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1SourceFamilyNormalizedCovarianceWeldExact.agda",
+      "declarations": [
+        "W1FourColumnSourceFamily",
+        "normalizedFineF",
+        "normalizedFineG",
+        "normalizedFineFG",
+        "fineCovariance",
+        "coarseCovariance",
+        "covarianceEqual",
+        "sideFourW1FourColumnSourceFamily",
+        "sideFourFamilyCovarianceIsWeldCovariance"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light81",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light81-indexed-source-family.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1SourceFamilyNormalizedCovarianceWeldExact.agda",
+      "declarations": [
+        "W1IndexedSourceFamily",
+        "covarianceEqualAt",
+        "W1FourColumnSourceFamily",
+        "sideFourW1FourColumnSourceFamily"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light82",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light82-variable-source-family.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1VariableScaleSourceFamilyExact.agda",
+      "declarations": [
+        "Variable",
+        "Test",
+        "fineCoefficient",
+        "coarseCoefficient",
+        "coefficientEqual",
+        "variableWeightIndexedSourceFamily",
+        "covarianceAt"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light90",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light90-variable-wilson-actual.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1ActualVariableWilsonSourceExact.agda",
+      "declarations": [
+        "pairCountFormula",
+        "fineCountFormula",
+        "fineCountIsSixteenPairCount",
+        "codecLength",
+        "joinSplitFineBonds",
+        "physicalWeight",
+        "actualVariableWilsonIndexedSourceFamily",
+        "actualVariableWilsonCovarianceAt"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light91",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light91-successive-core.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingCoreExact.agda",
+      "declarations": [
+        "blockingIndex",
+        "coarseSide",
+        "fineSide",
+        "BlockingArities",
+        "coarseSideAtBlockingIndex",
+        "fourLinkComposition",
+        "Test",
+        "effectiveDensity",
+        "liftEffective",
+        "SuccessiveEffectiveTower"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light92",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light92-successive-actual-tower.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingExact.agda",
+      "declarations": [
+        "actualPairCountAtBlockingIndex",
+        "actualSpectatorCountAtBlockingIndex",
+        "actualFineCountAtBlockingIndex",
+        "actualCodecLengthAtBlockingIndex",
+        "actualFineSideAtBlockingIndexIsDouble",
+        "actualArities",
+        "join",
+        "effectiveDensity",
+        "liftEffective",
+        "actualTwoStepTower"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light93",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light93-finite-rg-cov-core.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1FiniteRGRealCovarianceTelescopeExact.agda",
+      "declarations": [
+        "FiniteRGRealCovarianceStep",
+        "normalizedSub",
+        "fineExpectation",
+        "coarseExpectation",
+        "fineCovariance",
+        "coarseCovariance",
+        "conditionalFibreResidual",
+        "conditionalFibreResidualIsMomentDifference",
+        "covarianceDecomposition"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light94",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light94-finite-rg-cov-source.log",
+      "target": "DASHI/Physics/YangMills/YMClayW1FiniteRGRealCovarianceSourceExact.agda",
+      "declarations": [
+        "physicalWeightPositive",
+        "spectatorWeight",
+        "spectatorWeightPositive",
+        "effectiveDensity",
+        "effectiveDensityPositive",
+        "totalWeight",
+        "totalWeightPositive",
+        "fibreNumerator",
+        "conditional",
+        "fineMoment",
+        "coarseMoment",
+        "fineMomentConditional",
+        "coarseMomentSub",
+        "finiteCovarianceStep",
+        "actualCovarianceDecompositionAt"
+      ],
+      "status": "KERNEL_ACCEPTED_LOCAL"
+    },
+    {
+      "id": "light95",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light95-arbitrary-depth-covariance-repair.pending",
+      "target": "DASHI/Physics/YangMills/YMClayW1ActualConditionalCovarianceExact.agda",
+      "declarations": [
+        "adjacentTelescope",
+        "adjacentAbsoluteBound",
+        "trajectoryCovarianceExact",
+        "trajectoryCovarianceAbsoluteBound",
+        "actualTrajectoryCovarianceExact",
+        "actualTrajectoryCovarianceAbsoluteBound"
+      ],
+      "status": "CONSTRUCTED_PENDING_KERNEL"
+    },
+    {
+      "id": "light96",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light96-arbitrary-depth-tower-known-failure.pending",
+      "target": "DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingExact.agda",
+      "declarations": [
+        "iterateBlocking",
+        "descendWeight",
+        "EffectiveTrajectory",
+        "constructTrajectory",
+        "arbitraryDepthMassPreserved",
+        "actualTopWeight",
+        "actualTrajectory",
+        "normalizedMomentPreserved",
+        "markedCovariancePreserved"
+      ],
+      "status": "PREVIOUS_KERNEL_FAILURE_PENDING_REPAIR"
+    },
+    {
+      "id": "light97",
+      "path": "Artifacts/ym-kernel-receipts/20261128/light97-d1-real-cmp116-compiler.pending",
+      "target": "DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda",
+      "declarations": [
+        "realCMP116SelectionProvidesOriginalSmallLargeSource",
+        "realCMP116SelectionProvidesOriginalFullWilsonUniformGeometricClustering"
+      ],
+      "status": "CONSTRUCTED_PENDING_KERNEL"
+    }
+  ],
+  "remaining_assumptions": [
+    "CertifiedSUNMatrixTheory and SUNMatrixRealTrace authority",
+    "StrictPositiveRealExponential and OneLinkStrictlyPositiveIntegration authority",
+    "OneLinkProductHaar, OneLinkSUNBilateralHaar and OneLinkOrderedHaarAlgebra authority",
+    "OrderedRealInverseAuthority for reciprocal normalization",
+    "w1F19NormalizationApplicationLevel remains conditional",
+    "fixed side-four 64-pair and 896-spectator F19 geometry",
+    "legacy RealAnalysisAxioms real carrier in W1 and integrated covariance",
+    "the actual variable Wilson producer is a finite-cutoff physical-density witness; the accepted finite two-step tower transports its effective density under the actual join, but is not literal CMP98 Q, an exact coarse/fine covariance telescope, or an equality between an effective blocked density and a fresh bare Wilson action",
+    "the accepted source-derived covariance bridge is one finite step from actual fine pairs to their effective coarse links; no multi-step or whole-telescope C0 = CN + sum residual identity is claimed",
+    "source-family positivity and normalization remain inherited from SUN/Haar/exponential and W1 normalization producers",
+    "the arbitrary-depth conditional-covariance telescope repair a7ab6ee76f43d9c67b5732712c0758a80360a865350a27603ca7a711d3fa05da is CONSTRUCTED_PENDING_KERNEL; no current worker-1 endpoint was available and no kernel acceptance is claimed",
+    "the current arbitrary-depth tower b2bc8f2b55edf99869ec210b237c306a44936267ce21511f671accb11a525bc1 and core 414a035f8a5d5f3f16afac3de2435373a7b1a3d9bafb2538adf42e7a9d63a000 bytes are post-light91/92 modifications; light92 acceptance applies only to 027a593993 hashes and does not transfer",
+    "no inhabitant of OriginalSmallLargePhysicalSource or OriginalRealCMP116PhysicalSelection was found; the new D1 compiler is conditional on those hard source payments",
+    "no inhabitant or bridge for PhysicalRealSequentialConvergenceLaws and no plaquette/product convergence witness was found; interacting E1 remains source-blocked",
+    "finite OS, same-H spectrum, compact-simple continuation, Ward/H6 and literal endpoint compilers remain machineChecked adapters over conditional physical source leaves"
+  ],
+  "remaining_conditional_socket": "w1F19NormalizationApplicationLevel",
+  "downstream_consumers": {
+    "BalabanBoolean4BlockPoincareExact": [
+      "BalabanBoolean4PatchExtensionsExact",
+      "BalabanBoolean4PatchLaplacianIntertwining",
+      "BalabanBoolean4PhysicalBlockLiftExact",
+      "BalabanPath4ZeroMeanFibrePoincareExact",
+      "BalabanClayAnalyticInhabitationSpine",
+      "ConstructiveYangMillsNextSurface"
+    ],
+    "YMClayW1F19AffineCovarianceExact": [
+      "YMClayW1F19IntegratedCovarianceMomentWeldExact"
+    ],
+    "YMClayW1F19IntegratedCovarianceMomentWeldExact": [
+      "YMClayW1SourceFamilyNormalizedCovarianceWeldExact"
+    ],
+    "YMClayW1SourceFamilyNormalizedCovarianceWeldExact": [
+      "YMClayW1VariableScaleSourceFamilyExact"
+    ],
+    "YMClayW1VariableScaleSourceFamilyExact": [
+      "YMClayW1ActualVariableWilsonSourceExact"
+    ],
+    "YMClayW1ActualVariableWilsonSourceExact": [
+      "YMClayW1SuccessiveEffectiveBlockingCoreExact"
+    ],
+    "YMClayW1SuccessiveEffectiveBlockingCoreExact": [
+      "YMClayW1SuccessiveEffectiveBlockingExact"
+    ],
+    "YMClayW1SuccessiveEffectiveBlockingExact": [
+      "YMClayW1FiniteRGRealCovarianceTelescopeExact"
+    ],
+    "YMClayW1FiniteRGRealCovarianceTelescopeExact": [
+      "YMClayW1FiniteRGRealCovarianceSourceExact"
+    ],
+    "YMClayW1FiniteRGRealCovarianceSourceExact": []
+  },
+  "trust_boundary": {
+    "local_kernel_acceptance": true,
+    "transitive_axiom_free_acceptance": false,
+    "reason": "W1, the integrated covariance modules, the finite real covariance core and the source-derived one-step bridge import the legacy RealAnalysisAxioms real carrier through existing source families; Walsh is --safe and constructive but does not certify those real-analysis roots.",
+    "strict_safe_boundary_audit": "python3 scripts/audit_ym_legacy_real_safe_boundary.py --strict --json remains failing"
+  },
+  "pending_verification_queue": [
+    {
+      "order": 1,
+      "target": "DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingCoreExact.agda",
+      "sha256": "414a035f8a5d5f3f16afac3de2435373a7b1a3d9bafb2538adf42e7a9d63a000",
+      "status": "PREVIOUS_ACCEPTED_BYTES_MODIFIED_PENDING_KERNEL"
+    },
+    {
+      "order": 2,
+      "target": "DASHI/Physics/YangMills/YMClayW1SuccessiveEffectiveBlockingExact.agda",
+      "sha256": "b2bc8f2b55edf99869ec210b237c306a44936267ce21511f671accb11a525bc1",
+      "status": "PREVIOUS_KERNEL_FAILURE_PENDING_REPAIR"
+    },
+    {
+      "order": 3,
+      "target": "DASHI/Physics/YangMills/YMClayW1ActualConditionalCovarianceExact.agda",
+      "sha256": "a7ab6ee76f43d9c67b5732712c0758a80360a865350a27603ca7a711d3fa05da",
+      "status": "CONSTRUCTED_PENDING_KERNEL"
+    },
+    {
+      "order": 4,
+      "target": "DASHI/Physics/YangMills/YMClayD1OriginalFullWilsonSmallLargeFieldExact.agda",
+      "sha256": "c335ca83dbdd4fcf632aa60c5fd6fca0e9f4eca0de377d7519caac88b4cdb971",
+      "status": "CONSTRUCTED_PENDING_KERNEL"
+    }
+  ],
+  "next_cut": "Terminal-first: kernel-check the pending_verification_queue in dependency order only on worker 1 when available; do not use worker 2 or a new runtime. The selected endpoint cut is D1 originalFullWilsonUniformGeometricClustering via originalWilsonConnectedCovariance, then genuine E1 originalWilsonCylinderConverges/projective UV-IR tightness, then the literal OS/H3/gap/H6 and RG noncollapse recipients. R445 slot, historical Q/T, Eq. (1.71), and Round-indexed completion are suspended unless an audited endpoint consumer requires them."
+}

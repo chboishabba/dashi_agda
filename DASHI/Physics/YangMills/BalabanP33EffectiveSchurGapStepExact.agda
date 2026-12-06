@@ -44,8 +44,9 @@ module DASHI.Physics.YangMills.BalabanP33EffectiveSchurGapStepExact where
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Data.Rational.Base as ℚ using
-  (ℚ; _+_; _-_; -_; _≤_)
+  (ℚ; 0ℚ; 1ℚ; _+_; _-_; _*_; -_; _≤_; NonNegative)
 import Data.Rational.Properties as ℚP
 import Data.Rational.Tactic.RingSolver as ℚRing
 open import Relation.Binary.PropositionalEquality using (subst; sym)
@@ -188,3 +189,296 @@ physicalCoarseFineCouplingLossLevel = conditional
 
 physicalEffectiveRemainderLossLevel : ProofLevel
 physicalEffectiveRemainderLossLevel = conditional
+
+
+------------------------------------------------------------------------
+-- Physical slab, conditional-variance pullback at ONE physical scale.
+-- The ordinary-math proof uses the actual positive Wilson transfer and
+-- its stationary two-boundary law.  No exact Markov lumpability assumed.
+-- p,r are the orthogonal retained and residual squared norms of f.
+-- e is its actual Dirichlet energy, not an auxiliary heat-bath energy.
+-- k*r <= 2*e comes from conditional residual forgetting;
+-- d*p <= 2*(e+r) comes from the compressed coarse gap and positivity.
+-- The following denominator-cleared bound admits rational envelopes on
+-- real forms; this arithmetic alone does not prove either source bound.
+------------------------------------------------------------------------
+
+scaleNonnegativeLeft : ∀ {x y} c → 0ℚ ≤ c → x ≤ y →
+  c * x ≤ c * y
+scaleNonnegativeLeft {x} {y} c cn xy =
+  let
+    instance
+      cNN : NonNegative c
+      cNN = ℚ.nonNegative cn
+    scaled : x * c ≤ y * c
+    scaled = ℚP.*-monoʳ-≤-nonNeg c xy
+  in subst (λ lower → lower ≤ c * y) (ℚRing.solve-∀ x c)
+       (subst (λ upper → x * c ≤ upper) (ℚRing.solve-∀ y c) scaled)
+
+physicalCoarseResidualEnergyBound :
+  ∀ k d p r e →
+  0ℚ ≤ k → 0ℚ ≤ d →
+  k * r ≤ Pullback.two * e →
+  d * p ≤ Pullback.two * (e + r) →
+  (k * d) * (p + r) ≤
+    (Pullback.two * k + Pullback.two * d
+      + Pullback.two * Pullback.two) * e
+physicalCoarseResidualEnergyBound k d p r e kn dn residual coarse =
+  let
+    a : k * (d * p) ≤ k * (Pullback.two * (e + r))
+    a = scaleNonnegativeLeft k kn coarse
+    b : d * (k * r) ≤ d * (Pullback.two * e)
+    b = scaleNonnegativeLeft d dn residual
+    sumBound : k * (d * p) + d * (k * r) ≤
+      k * (Pullback.two * (e + r)) + d * (Pullback.two * e)
+    sumBound = ℚP.+-mono-≤ a b
+    middle : (k * d) * (p + r) ≤
+      (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (k * r)
+    middle = subst
+      (λ lower → lower ≤ (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (k * r))
+      (ℚRing.solve-∀ k d p r)
+      (subst
+        (λ upper → k * (d * p) + d * (k * r) ≤ upper)
+        (ℚRing.solve-∀ k d e r)
+        sumBound)
+    twoNN : 0ℚ ≤ Pullback.two
+    twoNN = ℚP.nonNegative⁻¹ Pullback.two
+    tailBound : (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (k * r) ≤
+      (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (Pullback.two * e)
+    tailBound = ℚP.+-mono-≤ ℚP.≤-refl
+      (scaleNonnegativeLeft Pullback.two twoNN residual)
+  in ℚP.≤-trans middle
+    (subst
+      (λ upper → (Pullback.two * k + Pullback.two * d) * e
+        + Pullback.two * (k * r) ≤ upper)
+      (ℚRing.solve-∀ k d e) tailBound)
+
+
+------------------------------------------------------------------------
+-- Same physical slab power amplification: denominator-cleared scalar
+-- inequality, one count = one physical microscopic time step, NOT RG depth.
+-- Real operator inverse monotonicity and actual Wilson source are separate.
+------------------------------------------------------------------------
+
+slabPowerCount : Nat → ℚ
+slabPowerCount zero = 1ℚ
+slabPowerCount (suc n) = slabPowerCount n + 1ℚ
+
+slabPowerDeficit : Nat → ℚ → ℚ
+slabPowerDeficit zero x = x
+slabPowerDeficit (suc n) x =
+  x + (1ℚ - x) * slabPowerDeficit n x
+
+slabPowerDeficitNN : ∀ n x → 0ℚ ≤ x → x ≤ 1ℚ →
+  0ℚ ≤ slabPowerDeficit n x
+slabPowerDeficitNN zero x xn xu = xn
+slabPowerDeficitNN (suc n) x xn xu =
+  let
+    scaled : (1ℚ - x) * 0ℚ ≤ (1ℚ - x) * slabPowerDeficit n x
+    scaled = scaleNonnegativeLeft (1ℚ - x)
+      (Pullback.differenceNonnegative xu)
+      (slabPowerDeficitNN n x xn xu)
+    term : 0ℚ ≤ (1ℚ - x) * slabPowerDeficit n x
+    term = subst (λ lower → lower ≤ (1ℚ - x) * slabPowerDeficit n x)
+      (ℚRing.solve-∀ x) scaled
+  in subst (λ lower → lower ≤ slabPowerDeficit (suc n) x)
+       (ℚP.+-identityˡ 0ℚ) (ℚP.+-mono-≤ xn term)
+
+slabPowerAmplificationStep : ∀ n x t →
+  0ℚ ≤ x → x ≤ 1ℚ → 0ℚ ≤ t →
+  n * x ≤ (1ℚ + (n - 1ℚ) * x) * t →
+  (n + 1ℚ) * x ≤ (1ℚ + n * x) * (x + (1ℚ - x) * t)
+slabPowerAmplificationStep n x t xn xu tn prior =
+  let
+    xt : 0ℚ ≤ x * t
+    xt = subst (λ lower → lower ≤ x * t)
+      (ℚRing.solve-∀ x) (scaleNonnegativeLeft x xn tn)
+    extended : n * x ≤ (1ℚ + n * x) * t
+    extended = subst (λ lower → lower ≤ (1ℚ + n * x) * t)
+      (ℚRing.solve-∀ n x)
+      (subst (λ upper → n * x + 0ℚ ≤ upper)
+        (ℚRing.solve-∀ n x t) (ℚP.+-mono-≤ prior xt))
+    scaled : (1ℚ - x) * (n * x) ≤ (1ℚ - x) * ((1ℚ + n * x) * t)
+    scaled = scaleNonnegativeLeft (1ℚ - x)
+      (Pullback.differenceNonnegative xu) extended
+    summed :
+      (1ℚ - x) * (n * x) + (1ℚ + n * x) * x
+      ≤ (1ℚ - x) * ((1ℚ + n * x) * t) + (1ℚ + n * x) * x
+    summed = ℚP.+-mono-≤ scaled ℚP.≤-refl
+  in subst (λ lower → lower ≤ (1ℚ + n * x) * (x + (1ℚ - x) * t))
+       (ℚRing.solve-∀ n x)
+       (subst
+         (λ upper → (1ℚ - x) * (n * x) + (1ℚ + n * x) * x ≤ upper)
+         (ℚRing.solve-∀ n x t) summed)
+
+slabPowerAmplification : ∀ n x → 0ℚ ≤ x → x ≤ 1ℚ →
+  slabPowerCount n * x
+  ≤ (1ℚ + (slabPowerCount n - 1ℚ) * x) * slabPowerDeficit n x
+slabPowerAmplification zero x xn xu =
+  subst (λ upper → 1ℚ * x ≤ upper) (ℚRing.solve-∀ x) ℚP.≤-refl
+slabPowerAmplification (suc n) x xn xu =
+  subst (λ upper → slabPowerCount (suc n) * x ≤ upper)
+    (ℚRing.solve-∀ (slabPowerCount n) x (slabPowerDeficit n x))
+    (slabPowerAmplificationStep (slabPowerCount n) x (slabPowerDeficit n x)
+      xn xu (slabPowerDeficitNN n x xn xu)
+      (slabPowerAmplification n x xn xu))
+
+
+------------------------------------------------------------------------
+-- Collective temporal channel: two-term Cauchy-Schwarz slack.
+-- x = norm(f-Pf), y = sqrt(conditional output variance), s² = H.
+-- This exact scalar identity is used only with separately proved real
+-- stationary/input and conditional/output form bounds (physical slab §11).
+------------------------------------------------------------------------
+
+collectiveTemporalCauchySlack : ∀ s x y →
+  (1ℚ + s * s) * (x * x + y * y) - (x + s * y) * (x + s * y)
+  ≡ (s * x - y) * (s * x - y)
+collectiveTemporalCauchySlack = ℚRing.solve-∀
+
+
+------------------------------------------------------------------------
+-- Retained finite physical window (P.15). Denominator-cleared part only.
+-- p = ||E f||², low = ||Pi_low E f||², w = retained window quadratic form.
+-- nPlus is the real/rational envelope of N+1 for ONE physical observation
+-- window (not UV blocking depth). The spectral projection and actual
+-- two-boundary form estimates are separate analytic obligations.
+------------------------------------------------------------------------
+
+physicalRetainedWindowLower :
+  ∀ k nPlus p low w →
+  0ℚ ≤ nPlus →
+  k * p ≤ Pullback.two * low →
+  nPlus * low ≤ Pullback.two * w →
+  (k * nPlus) * p ≤ (Pullback.two * Pullback.two) * w
+physicalRetainedWindowLower k nPlus p low w nn overlap window =
+  let
+    a : nPlus * (k * p) ≤ nPlus * (Pullback.two * low)
+    a = scaleNonnegativeLeft nPlus nn overlap
+    a' : (k * nPlus) * p ≤ Pullback.two * (nPlus * low)
+    a' = subst
+      (λ lower → lower ≤ Pullback.two * (nPlus * low))
+      (ℚRing.solve-∀ nPlus k p)
+      (subst
+        (λ upper → nPlus * (k * p) ≤ upper)
+        (ℚRing.solve-∀ nPlus low) a)
+    b : Pullback.two * (nPlus * low) ≤ Pullback.two * (Pullback.two * w)
+    b = scaleNonnegativeLeft Pullback.two
+      (ℚP.nonNegative⁻¹ Pullback.two) window
+    b' : Pullback.two * (nPlus * low) ≤ (Pullback.two * Pullback.two) * w
+    b' = subst
+      (λ upper → Pullback.two * (nPlus * low) ≤ upper)
+      (ℚRing.solve-∀ w) b
+  in ℚP.≤-trans a' b'
+
+-- Written scalar proof, pending exact-head Agda acceptance. No physical
+-- retained window bound, uniform residual floor, or continuum claim here.
+
+
+------------------------------------------------------------------------
+-- P.18 same-period relative spectral geometry.
+-- w is the nonnegative weighted matrix entry on the reference split.
+-- ratio = lambda_j / lambda_i for positive transfer eigenvalues; zero
+-- eigenvalues are handled separately by positive blank arcs.
+-- The actual reflected matrix element and its normalization are paid by
+-- the original periodic source, not by this scalar proof.
+------------------------------------------------------------------------
+
+relativePower : ℚ → Nat → ℚ
+relativePower x zero = 1ℚ
+relativePower x (suc k) = x * relativePower x k
+
+relativePowerNonnegative : ∀ x k → 0ℚ ≤ x → 0ℚ ≤ relativePower x k
+relativePowerNonnegative x zero xn = ℚP.nonNegative⁻¹ 1ℚ
+relativePowerNonnegative x (suc k) xn =
+  let
+    instance
+      xNN : NonNegative x
+      xNN = ℚ.nonNegative xn
+      pNN : NonNegative (relativePower x k)
+      pNN = ℚ.nonNegative (relativePowerNonnegative x k xn)
+    productNN : NonNegative (x * relativePower x k)
+    productNN = ℚP.nonNeg*nonNeg⇒nonNeg x (relativePower x k)
+  in ℚP.nonNegative⁻¹ (x * relativePower x k)
+
+relativePowerMonotone : ∀ x q k →
+  0ℚ ≤ x → 0ℚ ≤ q → x ≤ q →
+  relativePower x k ≤ relativePower q k
+relativePowerMonotone x q zero xn qn xq = ℚP.≤-refl
+relativePowerMonotone x q (suc k) xn qn xq =
+  let
+    a : x * relativePower x k ≤ x * relativePower q k
+    a = scaleNonnegativeLeft x xn (relativePowerMonotone x q k xn qn xq)
+    b : relativePower q k * x ≤ relativePower q k * q
+    b = scaleNonnegativeLeft (relativePower q k)
+          (relativePowerNonnegative q k qn) xq
+    b' : x * relativePower q k ≤ q * relativePower q k
+    b' = subst (λ upper → x * relativePower q k ≤ upper)
+      (ℚP.*-comm (relativePower q k) q)
+      (subst (λ lower → lower ≤ relativePower q k * q)
+        (ℚP.*-comm (relativePower q k) x) b)
+  in ℚP.≤-trans a b'
+
+samePeriodRelativeHardWeight : ∀ w x q k →
+  0ℚ ≤ w → 0ℚ ≤ x → 0ℚ ≤ q → x ≤ q →
+  w * relativePower x k ≤ w * relativePower q k
+samePeriodRelativeHardWeight w x q k wn xn qn xq =
+  scaleNonnegativeLeft w wn (relativePowerMonotone x q k xn qn xq)
+
+samePeriodSignedDecrement : ∀ w x →
+  w - w * x ≡ w * (1ℚ - x)
+samePeriodSignedDecrement = ℚRing.solve-∀
+
+-- Rational scalar controls only. No physical gap, real spectral theorem,
+-- or kernel acceptance asserted.
+
+
+------------------------------------------------------------------------
+-- P.20 actual bridge-cube energy localization: scalar budget only.
+-- The analytic source uses conditional projection onto the full frozen
+-- exterior of an original Wilson cube. B is its actual conditional
+-- mean upper bound, C a pointwise cap, e the exterior projection loss,
+-- and d the actual physical transfer defect. No vacuum-only tail
+-- estimate is used as a bound on a normalized excitation.
+------------------------------------------------------------------------
+
+spectralCubeWeightedUpper :
+  ∀ w b r B C e d n →
+  0ℚ ≤ C →
+  w ≤ Pullback.two * (b + r) →
+  b ≤ B * n →
+  r ≤ C * e →
+  e ≤ Pullback.two * (d * n) →
+  w ≤ Pullback.two * (B * n)
+        + (Pullback.two * Pullback.two) * (C * (d * n))
+spectralCubeWeightedUpper w b r B C e d n Cnn wb bb rb eb =
+  let
+    rr : r ≤ C * (Pullback.two * (d * n))
+    rr = ℚP.≤-trans rb (scaleNonnegativeLeft C Cnn eb)
+    total : w ≤ Pullback.two * (B * n + C * (Pullback.two * (d * n)))
+    total = ℚP.≤-trans wb
+      (scaleNonnegativeLeft Pullback.two
+        (ℚP.nonNegative⁻¹ Pullback.two) (ℚP.+-mono-≤ bb rr))
+  in subst
+    (λ upper → w ≤ upper)
+    (ℚRing.solve-∀ B C d n) total
+
+-- Open four-cube incidence polynomial identities. The natural counts
+-- and actual tree/temporal peeling are established in the source proof;
+-- these are only denominator-free exact arithmetic checks.
+cubeTreePeelDifference : ∀ R →
+  ((Pullback.two * Pullback.two) * (R - 1ℚ) * R * R * R - (R * R * R * R - 1ℚ))
+    - (Pullback.two + 1ℚ) * (R - 1ℚ) * (R - 1ℚ) * R * R
+  ≡ Pullback.two * R * R * R - (Pullback.two + 1ℚ) * R * R + 1ℚ
+cubeTreePeelDifference = ℚRing.solve-∀
+
+cubeBoundaryToInterior : ∀ R →
+  (R - 1ℚ) * ((Pullback.two * Pullback.two * Pullback.two * (Pullback.two + 1ℚ)) * (R - 1ℚ) * R * R)
+  ≡ (Pullback.two * Pullback.two) * ((Pullback.two * (Pullback.two + 1ℚ)) * (R - 1ℚ) * (R - 1ℚ) * R * R)
+cubeBoundaryToInterior = ℚRing.solve-∀
+
+-- No continuum, physical mass gap or Agda replay claim.

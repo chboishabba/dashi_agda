@@ -125,6 +125,36 @@ selectedExpectationConverges dataSet observable bounded =
   Gram.boundedWeakConvergenceImpliesExpectationConvergence
     dataSet observable bounded
 
+-- Shared selected three-moment proof. The Gram carrier is optional here:
+-- native varying-cutoff E1 already owns its actual moment convergence and
+-- must not manufacture boundedness or a total limit to call this argument.
+threeSelectedMomentsCovarianceConverges :
+  ∀ {Scalar} {zeroValue : Scalar} {addValue multiplyValue : Scalar → Scalar → Scalar}
+    (algebra : Gram.ScalarConvergenceAlgebra Scalar zeroValue addValue multiplyValue)
+    (neg : Scalar → Scalar)
+    (productClosed : ∀ (x y : Nat → Scalar) a b →
+      Gram.Converges algebra x a → Gram.Converges algebra y b →
+      Gram.Converges algebra (λ n → multiplyValue (x n) (y n)) (multiplyValue a b))
+    (negationClosed : ∀ (x : Nat → Scalar) a →
+      Gram.Converges algebra x a →
+      Gram.Converges algebra (λ n → neg (x n)) (neg a))
+    (left right mixed : Nat → Scalar) (l r m : Scalar) →
+  Gram.Converges algebra left l →
+  Gram.Converges algebra right r →
+  Gram.Converges algebra mixed m →
+  Gram.Converges algebra
+    (λ n → addValue (mixed n) (neg (multiplyValue (left n) (right n))))
+    (addValue m (neg (multiplyValue l r)))
+threeSelectedMomentsCovarianceConverges {multiplyValue = multiplyValue}
+    algebra neg productClosed negationClosed left right mixed l r m
+    leftConv rightConv mixedConv =
+  Gram.addConverges algebra mixed m
+    (λ n → neg (multiplyValue (left n) (right n)))
+    (neg (multiplyValue l r)) mixedConv
+    (negationClosed (λ n → multiplyValue (left n) (right n))
+      (multiplyValue l r)
+      (productClosed left right l r leftConv rightConv))
+
 selectedConnectedCovarianceConverges :
   ∀ {Measure Observable Scalar}
     {dataSet : Gram.PhysicalMeasureConvergenceData Measure Observable Scalar}
@@ -174,32 +204,13 @@ selectedConnectedCovarianceConverges
     rightConverges =
       selectedExpectationConverges dataSet rightObservable (rightBounded tests index)
 
-    productOfMeansConverges =
-      multiplyConverges extension
-        leftExpectationSequence rightExpectationSequence
-        leftExpectationLimit rightExpectationLimit
-        leftConverges rightConverges
+  in threeSelectedMomentsCovarianceConverges
+    (Gram.scalarConvergence dataSet)
+    (negate extension) (multiplyConverges extension) (negateConverges extension)
+    leftExpectationSequence rightExpectationSequence productExpectationSequence
+    leftExpectationLimit rightExpectationLimit productExpectationLimit
+    leftConverges rightConverges productObservableConverges
 
-    negativeProductOfMeansConverges =
-      negateConverges extension
-        (λ cutoff →
-          Gram.multiply operations
-            (leftExpectationSequence cutoff)
-            (rightExpectationSequence cutoff))
-        (Gram.multiply operations leftExpectationLimit rightExpectationLimit)
-        productOfMeansConverges
-  in
-  Gram.addConverges (Gram.scalarConvergence dataSet)
-    productExpectationSequence productExpectationLimit
-    (λ cutoff →
-      negate extension
-        (Gram.multiply operations
-          (leftExpectationSequence cutoff)
-          (rightExpectationSequence cutoff)))
-    (negate extension
-      (Gram.multiply operations leftExpectationLimit rightExpectationLimit))
-    productObservableConverges
-    negativeProductOfMeansConverges
 
 selectedConnectedCovarianceMagnitudeConverges :
   ∀ {Measure Observable Scalar}
@@ -226,6 +237,40 @@ selectedConnectedCovarianceMagnitudeConverges
       (Gram.continuumMeasure dataSet)
       (left tests index) (right tests index))
     (selectedConnectedCovarianceConverges extension tests index)
+
+-- Direct order transport on the actual selected scalar, including real
+-- expectations bounded by embedded rational envelopes. No rationality of
+-- the expectations, second covariance carrier, or uniform-in-test amplitude
+-- is required. The selected Index can include support pairs and all times.
+selectedConnectedCovarianceMagnitudeUpper :
+  ∀ {Measure Observable Scalar}
+    {dataSet : Gram.PhysicalMeasureConvergenceData Measure Observable Scalar}
+    (extension : ScalarCovarianceConvergenceExtension dataSet)
+    (tests : SelectedConnectedCovarianceTests dataSet)
+    (LessEqual : Scalar → Scalar → Set)
+    (upperClosed : ∀ sequence target bound →
+      Gram.Converges (Gram.scalarConvergence dataSet) sequence target →
+      (∀ cutoff → LessEqual (sequence cutoff) bound) →
+      LessEqual target bound)
+    (envelope : Index tests → Scalar) →
+    (∀ cutoff i → LessEqual
+      (connectedCovarianceMagnitude extension
+        (Gram.measureSequence dataSet cutoff) (left tests i) (right tests i))
+      (envelope i)) →
+    ∀ i → LessEqual
+      (connectedCovarianceMagnitude extension
+        (Gram.continuumMeasure dataSet) (left tests i) (right tests i))
+      (envelope i)
+selectedConnectedCovarianceMagnitudeUpper
+    {dataSet = dataSet} extension tests LessEqual upperClosed envelope finiteUpper i =
+  upperClosed
+    (λ cutoff → connectedCovarianceMagnitude extension
+      (Gram.measureSequence dataSet cutoff) (left tests i) (right tests i))
+    (connectedCovarianceMagnitude extension
+      (Gram.continuumMeasure dataSet) (left tests i) (right tests i))
+    (envelope i)
+    (selectedConnectedCovarianceMagnitudeConverges extension tests i)
+    (λ cutoff → finiteUpper cutoff i)
 
 record Round278Boundary : Set where
   constructor round278-boundary

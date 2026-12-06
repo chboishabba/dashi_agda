@@ -28,14 +28,10 @@ import DASHI.Physics.YangMills.YangMillsCMP119WilsonGibbsHaarActionRound443Exact
 -- supplying the actual exponential density.
 ------------------------------------------------------------------------
 
-record StrictPositiveRealExponential : Set₁ where
-  field
-    expReal : ℝ → ℝ
-    expPositive :
-      ∀ value →
-      0ℝ <ℝ expReal value
-
-open StrictPositiveRealExponential public
+-- Re-export the single original exponential authority. The variable
+-- periodic Wilson source and this historical CMP attachment must not
+-- use distinct nominal records with identical fields.
+open import DASHI.Physics.YangMills.YMClayStrictPositiveRealExponentialCoreExact public
 
 record WilsonGibbsExponentialDensityAttachment
     {Configuration Action : Set}

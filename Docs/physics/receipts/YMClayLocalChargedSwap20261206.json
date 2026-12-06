@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "assertions": 11846,
+  "script_commit": "8a5f7f34a8367fc3cbe581918586815988c3f139",
+  "script_blob": "7a9b1ec41700e4d9522add2cd210c04d634573ca",
+  "proof_commit": "56c206b43ef54908041ee1ff630b0b39bfda4bd7",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/ym-local-swap/check_ym_local_charged_swap.py",
+  "stdout": "11846 exact assertions PASS",
+  "exit_code": 0,
+  "scope": "Finite exact Q8 tree-chart swap and conditional orbit variance, squared chord energy, reversible transfer comparators. Not continuous Wilson integration or kernel verification."
+}

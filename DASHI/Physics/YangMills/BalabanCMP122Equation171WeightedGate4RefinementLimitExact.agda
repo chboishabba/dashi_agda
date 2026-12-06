@@ -8,8 +8,10 @@ module DASHI.Physics.YangMills.BalabanCMP122Equation171WeightedGate4RefinementLi
 --
 --   sum_C mu_Haar(C) * embed(Gate4.oneIntegrand(tag C)).
 --
--- Mass discrepancy is zero by construction.  The only asymptotic payment is
--- the common tagged-cell oscillation modulus.
+-- Mass discrepancy is zero by construction. The common tagged-cell modulus
+-- bounds BOTH literal source oscillation and executable value error, via
+-- BalabanCompactHaarMassExactTaggedApproximationExact.asExecutableTaggedPartition.
+-- Exact pointwise rational representation of the real exponential is not required.
 ------------------------------------------------------------------------
 
 open import Agda.Builtin.Equality using (_≡_)
@@ -46,6 +48,7 @@ record Equation171WeightedGate4RefinementLimit
       Slice.Equation171WeightedGate4QuadratureSlice
         (constructionAt refinement) source embedding
 
+    -- Historical field name: this is the complete executable-cell modulus.
     oscillationModulusVanishes :
       ∀ cutoff slow →
       Seq.Vanishes sequenceLimit
@@ -183,7 +186,7 @@ weightedEquation171SourceMassLimitCompilerLevel : ProofLevel
 weightedEquation171SourceMassLimitCompilerLevel = machineChecked
 
 -- Mass discrepancy is no longer a leaf.  Remaining analysis is precisely the
--- source partition/tag construction and the vanishing oscillation modulus.
+-- source partition/tag construction and the vanishing combined cell modulus.
 literalEquation171WeightedPartitionFamilyLevel : ProofLevel
 literalEquation171WeightedPartitionFamilyLevel = conditional
 

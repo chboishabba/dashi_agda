@@ -1,0 +1,65 @@
+{
+  "entry": "b68cdecb576cf85d376aab4bbc9da60c8b6456c0",
+  "scope": "Leading fixed-first-shell mixed scalar energy innovation and original rooted metric mark coefficients, per Lie algebra dimension. Exact finite source reparametrization identities tested on Gaussian comparators. Not physical renormalization or continuum proof.",
+  "owner": {
+    "commit": "fef98abc41038714f68ecf81c0d7253867c00f80",
+    "blob": "20d8fcb0b223952a7cea23d6935045aa10552fef",
+    "path": "scripts/check_ym_cross_color_contact.py",
+    "change": "Expose actual_rows, actual_gram calls it; local test used transcribed actual_rows/actual_gram bodies, not full owner blob."
+  },
+  "projection": {
+    "commit": "6b4dda6fec27cc1c602596d22dd0ecb2d04402e1",
+    "blob": "e57e88b664c190fff32ad1f4b1d768d5fc31bf4c",
+    "path": "scripts/check_ym_metric_contact_projection.py",
+    "checks": 16251,
+    "checkpointSHA256": "bfd4e182f2b923b9b371454cea36f0b988ddffff8e038eac0f0807136bc36eb3",
+    "entrywiseGramMatch": 13793,
+    "outputSHA256": "517be5412dcd6af788595e1e45d7a4d1dc86094bb7d300b4f483aaf8ccc32592",
+    "outputBytes": 510914,
+    "contactRank": 45,
+    "mixedRank": 10,
+    "localRows": 3968,
+    "columns": [
+      "energy",
+      "T00",
+      "T01",
+      "T02",
+      "T03",
+      "T11",
+      "T12",
+      "T13",
+      "T22",
+      "T23",
+      "T33"
+    ],
+    "removedDiagonalApprox": [
+      15.54186343035372,
+      2.0250840803341,
+      0.00023449221722966467,
+      0.00023894843350634934,
+      0.00024736945822824007,
+      1.9218797016012532,
+      0.00024127997367220867,
+      0.00024968411268573397,
+      1.6954926206633882,
+      0.0002540828158755629,
+      1.2025665473804406
+    ],
+    "removedEnergyExact": "13140959031937764652445089718729060674829694589634420377097902625879045746771724257669760318781947994/845520171427647655490438676183089422063394359363445560571336499306049878777352950943024121820724517",
+    "output": "Local deterministic artifact, regenerable by committed script with --checkpoint. Complete matrix not committed as large generated JSON."
+  },
+  "reparam": {
+    "commit": "1de0a388b22012fad174897de6b69263b479f286",
+    "blob": "b3ca833d4bd79d51b931d32197afbeb10f73ecb6",
+    "path": "scripts/check_ym_metric_contact_reparam.py",
+    "checks": 3168,
+    "fixtures": 96
+  },
+  "acceptance": "19419 exact local rational assertions, capped 90s per script, executed source blobs match committed. Actual Laurent Gram entrywise checkpoint comparison. No nonlinear continuous conditional Poisson solve, Agda kernel, CI, physical growth, physical rotation, gap or continuum promotion.",
+  "currentArtifactRetention": {
+    "artifact": "Artifacts/ym-metric/20261205/metric_contact.json",
+    "commit": "f292db32502e9ac68aec32fcb63d573a69dd7c06",
+    "blob": "378e2fd08b96ce2281777b856751e4d122662b2c",
+    "status": "Original executed bytes now committed; matching readback."
+  }
+}

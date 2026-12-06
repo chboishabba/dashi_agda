@@ -15,6 +15,8 @@ open import DASHI.Foundations.RealAnalysisAxioms
   using (ℝ; 0ℝ; 1ℝ; _+ℝ_; _*ℝ_; _<ℝ_; _≤ℝ_)
 
 import DASHI.Physics.YangMills.SUNMatrixCarrier as SUN
+import DASHI.Physics.YangMills.CompactLieGroupCore as Core
+import DASHI.Physics.YangMills.CompactLieLatticeGauge as Gauge
 import DASHI.Physics.YangMills.YMClaySUNMatrixWilsonTraceGaugeExact as Trace
 import DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact as Wilson
 import DASHI.Physics.YangMills.YMClayOriginalWilsonFiniteTwoSourceJetExact as Original
@@ -25,19 +27,20 @@ import DASHI.Physics.YangMills.YangMillsClayPinnedPhysicalCarriersExact as Physi
 import DASHI.Physics.YangMills.YMClayE1VariableCutoffCylinderLimitExact as E1
 import DASHI.Physics.YangMills.YMClayFiniteProductHaarOrderedAlgebraExact as Ordered
 
-module _
-    {Matrix Complex : Set} {N : Nat}
-    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
-    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+module GroupCylinder
+    {Carrier : Set}
+    (groupHere : Core.Group Carrier)
+    (value : Carrier → ℝ)
+    (classValue : Gauge.ClassFunction groupHere value)
     (exponential : Exp.StrictPositiveRealExponential)
     (beta : Nat → ℝ)
-    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
-    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (oneLink : Haar.OneLinkProductHaar Carrier)
+    (bilateral : Bilateral.OneLinkGroupBilateralHaar groupHere oneLink)
     (divide : ℝ → ℝ → ℝ)
   where
 
   ActualLinks : Nat → Set
-  ActualLinks n = Wilson.SUNPeriodicLinks theory n
+  ActualLinks n = Wilson.GroupPeriodicLinks groupHere n
 
   -- This is the FULL algebra of cutoff-dependent sections, used ONLY
   -- to identify the original finite-measure source. Not every such
@@ -66,20 +69,20 @@ module _
   originalDependentCylinderRealization :
     E1.CylinderRealization ActualLinks Cylinder ℝ
   originalDependentCylinderRealization = record
-    { E1.CylinderRealization.realization =
+    { realization =
         λ n cylinder → cylinder n
-    ; E1.CylinderRealization.zeroObservable = zeroCylinder
-    ; E1.CylinderRealization.oneObservable = oneCylinder
-    ; E1.CylinderRealization.addObservable = addCylinder
-    ; E1.CylinderRealization.scalarObservable = scaleCylinder
+    ; zeroObservable = zeroCylinder
+    ; oneObservable = oneCylinder
+    ; addObservable = addCylinder
+    ; scalarObservable = scaleCylinder
     }
 
   actualOriginalWilsonMeasureAt :
     (n : Nat) →
     Physical.PhysicalFiniteYMMeasure (ActualLinks n) ℝ
   actualOriginalWilsonMeasureAt n =
-    Original.originalWilsonMeasure
-      theory traceData exponential beta oneLink bilateral divide n
+    Original.GroupJet.originalWilsonMeasure
+      groupHere value classValue exponential beta oneLink bilateral divide n
 
   actualOriginalWilsonCylinderExpectation :
     (n : Nat) → Cylinder → ℝ
@@ -123,8 +126,8 @@ module _
     actualOriginalWilsonCylinderExpectation n oneCylinder ≡ 1ℝ
   originalWilsonUnitCylinderExpectationIsOne
     ordered strictToWeak strict divideSelf n =
-    Original.originalWilsonExpectationOfUnitIsOne
-      theory traceData exponential beta oneLink bilateral divide
+    Original.GroupJet.originalWilsonExpectationOfUnitIsOne
+      groupHere value classValue exponential beta oneLink bilateral divide
       ordered strictToWeak strict divideSelf n
 
   originalWilsonUnitCylinderConverges :
@@ -146,3 +149,21 @@ module _
       (originalWilsonUnitCylinderExpectationIsOne
         ordered strictToWeak strict divideSelf)
       (E1.constantConverges laws 1ℝ)
+
+
+-- Original matrix API specialized to the common actual-group source.
+module _
+    {Matrix Complex : Set} {N : Nat}
+    (theory : SUN.CertifiedSUNMatrixTheory N Matrix Complex)
+    (traceData : Trace.SUNMatrixRealTrace {Scalar = ℝ} theory)
+    (exponential : Exp.StrictPositiveRealExponential)
+    (beta : Nat → ℝ)
+    (oneLink : Haar.OneLinkProductHaar (SUN.SUNMatrixElement theory))
+    (bilateral : Bilateral.OneLinkSUNBilateralHaar theory oneLink)
+    (divide : ℝ → ℝ → ℝ)
+  where
+
+  open GroupCylinder (SUN.sunMatrixGroup theory)
+    (Trace.matrixWilsonValue traceData) (Trace.sunTraceClass traceData)
+    exponential beta oneLink (Bilateral.sunAsGroupBilateral theory oneLink bilateral)
+    divide public

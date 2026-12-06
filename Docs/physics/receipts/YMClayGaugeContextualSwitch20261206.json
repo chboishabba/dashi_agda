@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "assertions": 236,
+  "script_commit": "97833725917394687449945bc96e7781fa4f3822",
+  "script_blob": "42222693de556ed4e620e8b71dd8ed19cc370493",
+  "proof_commit": "c6b4f4f501070f75c38468fa1aafb6f46ca1e6c2",
+  "command": "OPENBLAS_NUM_THREADS=1 timeout 90s python /mnt/data/ym-separator/check_ym_gauge_contextual_switch.py",
+  "stdout": "236 exact assertions PASS",
+  "exit_code": 0,
+  "scope": "Exact finite signed binary and cyclic factorization; Q8 subgroup Haar interface integral, separate gauge invariance and flat pure-gauge mismatch cancellation. Not continuous SU(N) Wilson integration or a mass-gap estimate."
+}

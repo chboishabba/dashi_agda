@@ -1,0 +1,18 @@
+Checking: DASHI/Physics/YangMills/YMClayW1FiniteRGRealCovarianceTelescopeExact.agda
+
+Sanctioned wrapper: DASHI_NO_TMUX=1 AGDA_JOBS=1
+DASHI_AGDA_RSS_LIMIT_MB=49152 AGDA_RTS_HEAP=48G
+AGDA_BIN=/nix/store/jv7cagyh8wm4cw8j94z5s2ffqmjv10dq-Agda-2.9.0-bin/bin/agda
+DASHI_AGDA29_CACHE_ROOT=/content/.cache/dashi-agda29
+scripts/run_agda29_parallel_check.sh DASHI/Physics/YangMills/YMClayW1FiniteRGRealCovarianceTelescopeExact.agda
+
+stdout:
+Logging Agda output to: /content/ym-w1-finite-rg-cov-v10-20261129-20261129-055041-DASHI__Physics__YangMills__YMClayW1FiniteRGRealCovarianceTelescopeExact.agda.log
+Agda RSS guard: 49152 MiB
+Checking: DASHI/Physics/YangMills/YMClayW1FiniteRGRealCovarianceTelescopeExact.agda
+Checking DASHI.Physics.YangMills.YMClayW1FiniteRGRealCovarianceTelescopeExact (/content/.cache/dashi-agda29/dashi-shadow/DASHI/Physics/YangMills/YMClayW1FiniteRGRealCovarianceTelescopeExact.agda).
+———— All done; warnings encountered ————————————————————————
+
+Result: returncode 0; only pre-existing PatternShadowsConstructor warnings.
+Source SHA-256: a323bb7117a2e556d3e8f5792d81f7db0eeb6fb0d9cf1088ab8bf4a15799492c
+Status: KERNEL_ACCEPTED_LOCAL

@@ -23,6 +23,7 @@ module DASHI.Physics.YangMills.BalabanCMP119Section2StateToFiniteHistoryRawObjec
 
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Equality using (_≡_; refl)
+open import Agda.Builtin.Nat using (Nat)
 
 open import DASHI.Physics.YangMills.CompactLieProofLevel
 import DASHI.Physics.YangMills.BalabanYM4SourceNormalizedCouplingRecurrenceExact as Flow
@@ -32,6 +33,8 @@ import DASHI.Physics.YangMills.BalabanCMP119Section2SourceNativeStateExact as Ol
 import DASHI.Physics.YangMills.BalabanCMP119SourceNativeRawStateActiveBoundsExact as Raw
 import DASHI.Physics.YangMills.BalabanCMP119RawStateFromFiniteBetaHistoryExact as Existing
 import DASHI.Physics.YangMills.BalabanCMP119RawSourceRealizationSplitRound217Exact as R217
+import DASHI.Physics.YangMills.Balaban1989ActiveScaleTheorem1BetaBridgeExact as Active
+import DASHI.Physics.YangMills.BalabanCMP122Theorem1ToRawCMP119ActiveExact as Theorem1Raw
 
 ------------------------------------------------------------------------
 -- The two action-algebra records are the same operation with different owners.
@@ -133,6 +136,72 @@ sourceStateBuildsRound217Realization {history = history} source = record
   ; R217.LiteralCMP119RawSourceRealization.predicates =
       sourceStatePredicateVocabulary {history = history} source
   }
+
+------------------------------------------------------------------------
+-- Reuse the ACTUAL Section-2 proof fields when an old literal source
+-- is already inhabited. No second independent Theorem-1 witness is
+-- required for the same density and sector functions. The two history
+-- comparisons must be supplied before calling this a same-source weld.
+module _
+    {trajectory : Flow.SourceNormalizedCouplingTrajectory}
+    {Mode Atom : Set}
+    {betaData : FiniteBeta.FiniteModeBetaTrajectoryData trajectory Mode Atom}
+    {history : History.FiniteModeInverseSquareTerminalHistoryData
+      trajectory Mode Atom betaData}
+    {Density Background Fluctuation
+      Action WilsonTerm SmallFieldTerm RTerm BoundaryTerm Vacuum : Set}
+    (source : Old.CMP119Section2SourceNativeState
+      Density Background Fluctuation
+      Action WilsonTerm SmallFieldTerm RTerm BoundaryTerm Vacuum)
+    (sameTerminal : Old.terminalScale source ≡ History.terminalScale history)
+    (sameCoupling : ∀ k → History.ActiveScale history k →
+      Old.runningCoupling source k ≡ History.couplingAt history k)
+  where
+
+  selectedRealization :
+    R217.LiteralCMP119RawSourceRealization
+      {trajectory = trajectory} {Mode = Mode} {Atom = Atom} {betaData = betaData}
+      history Density Background Fluctuation
+      Action WilsonTerm SmallFieldTerm RTerm BoundaryTerm Vacuum
+  selectedRealization = sourceStateBuildsRound217Realization source
+
+  selectedSourceTerminalPreserved :
+    Old.terminalScale source ≡ Raw.terminalScale (R217.rawState selectedRealization)
+  selectedSourceTerminalPreserved = sameTerminal
+
+  selectedSourceActiveCouplingPreserved :
+    ∀ k → History.ActiveScale history k →
+    Old.runningCoupling source k ≡
+      Raw.runningCoupling (R217.rawState selectedRealization) k
+  selectedSourceActiveCouplingPreserved = sameCoupling
+
+  selectedSourceTheorem1Witness :
+    Active.ActiveBalaban1989Theorem1Witness
+      (Theorem1Raw.asActiveEffectiveDensityFlow
+        {trajectory = trajectory} {Mode = Mode} {Atom = Atom}
+        {betaData = betaData} {history = history}
+        (R217.predicates selectedRealization))
+  selectedSourceTheorem1Witness = record
+    { Active.ActiveBalaban1989Theorem1Witness.effectiveDensitiesPreserveSection2Form =
+        λ k active → Old.completeDensityForm source k
+    ; Active.ActiveBalaban1989Theorem1Witness.effectiveDensitiesSatisfySection2Bounds =
+        λ k active → record
+          { Theorem1Raw.SectorBoundsAtScale.eSector = Old.eSector source k
+          ; Theorem1Raw.SectorBoundsAtScale.rSector = Old.rSector source k
+          ; Theorem1Raw.SectorBoundsAtScale.bSector = Old.bSector source k
+          ; Theorem1Raw.SectorBoundsAtScale.regularBackground =
+              Old.regularBackground source k
+          }
+    }
+
+  selectedSourceActiveSection2 :
+    (k : Nat) → History.ActiveScale history k →
+    Raw.CMP119Section2AtScale (R217.predicates selectedRealization) k
+  selectedSourceActiveSection2 k active =
+    Raw.section2OnActiveScale
+      (R217.activeSection2FromPublishedTheorem selectedRealization
+        selectedSourceTheorem1Witness)
+      k active
 
 ------------------------------------------------------------------------
 -- Boundary / proof-search correction.
