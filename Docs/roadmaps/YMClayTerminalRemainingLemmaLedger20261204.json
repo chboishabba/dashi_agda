@@ -1401,11 +1401,12 @@
   "P20": {
     "proof": "eae0a02b5f3cb1671e290d750372a2150f74e743",
     "native": "d325082bc665499103e566b7f2c3226110b703ed",
-    "regression": "814e22e491ff1df691f642eede7e940d9367576c",
-    "scriptBlob": "f6e89112285cda4287b35ab6cebe0723bf009a64",
-    "result": "6703 exact finite checks PASS; arbitrary-exterior original weighted cube conditional energy moment and normalized low-spectral-state density/excess probability on stationary transfer; analytic source-written only.",
+    "regression": "1141194d6b5f394a944fb579cf5c668fdaf3d2cd",
+    "scriptBlob": "e93f390372b0bdc094b2232cd2d48c3cf4485c31",
+    "result": "6793 exact finite checks PASS; actual arbitrary-exterior cube energy and normalized low-band density; one common-exterior projection excludes dense bad cubes across fixed physical window along stationary gap-collapse sequences. Analytic proof source-written; no kernel acceptance.",
     "remainingB": "Sparse informative defect relative localization; volume-free signed connected excitation-vacuum/retained physical comparison at fixed physical scale; if stationary route, actual selected ordered limit; alternatively direct selected phase or periodic P45/P3.",
     "clayExistenceNativeComplete": false,
-    "clayMassGapComplete": false
+    "clayMassGapComplete": false,
+    "windowProof": "82a3585983116a5d4c5a57f72b48200ce6fa2e51"
   }
 }
