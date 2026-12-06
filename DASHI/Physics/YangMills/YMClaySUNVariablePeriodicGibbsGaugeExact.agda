@@ -567,6 +567,75 @@ module CalibratedEntryReadout
     ; conjugated = CoverEntry.coverConjugated s
     }
 
+  -- P.18: actual marked-word compilation, on the complete positive
+  -- bond carrier.  Keep each insertion's own scale and anchor.
+  record CompiledMark : Set where
+    field
+      markScale : Complex
+      markTerms : List Monomial
+
+  readMark : GroupPeriodicLinks groupHere n → CompiledMark → Complex
+  readMark u m = mulC (CompiledMark.markScale m)
+    (polynomialValue u (CompiledMark.markTerms m))
+
+  readWord : GroupPeriodicLinks groupHere n → List CompiledMark → Complex
+  readWord u [] = oneC
+  readWord u (m ∷ ms) = mulC (readMark u m) (readWord u ms)
+
+  -- Evaluate the original token list with its full positional multiplicity.
+  module WordReadback {Token : Set}
+      (compileToken : Token → CompiledMark)
+      (original : GroupPeriodicLinks groupHere n → Token → Complex)
+      (letterMatch : ∀ u t → readMark u (compileToken t) ≡ original u t)
+      where
+    originalWord : GroupPeriodicLinks groupHere n → List Token → Complex
+    originalWord u [] = oneC
+    originalWord u (t ∷ ts) = mulC (original u t) (originalWord u ts)
+
+    wordCommutes : ∀ u ts →
+      readWord u (Torus.map compileToken ts) ≡ originalWord u ts
+    wordCommutes u [] = refl
+    wordCommutes u (t ∷ ts) =
+      cong₂ mulC (letterMatch u t) (wordCommutes u ts)
+
+    -- The token operations below are the actual donor reflection/adjoint
+    -- and translation, including their positions.  They are not inferred
+    -- from a polynomial's engineering weight.
+    reflectedTranslatedProduct : (Token → Token) → (Token → Token) →
+      GroupPeriodicLinks groupHere n → List Token → List Token → Complex
+    reflectedTranslatedProduct mirror shift u xs ys =
+      mulC (readWord u (Torus.map compileToken (Torus.map mirror xs)))
+           (readWord u (Torus.map compileToken (Torus.map shift ys)))
+
+    pairingCommutes : ∀ mirror shift u xs ys →
+      reflectedTranslatedProduct mirror shift u xs ys ≡
+      mulC (originalWord u (Torus.map mirror xs))
+           (originalWord u (Torus.map shift ys))
+    pairingCommutes mirror shift u xs ys =
+      cong₂ mulC (wordCommutes u (Torus.map mirror xs))
+        (wordCommutes u (Torus.map shift ys))
+
+    -- No function extensionality or additional integration authority is
+    -- asserted here.  Use the existing same-law integral congruence.
+    integratedWord
+      (integral : (GroupPeriodicLinks groupHere n → Complex) → Complex)
+      (integralCong : ∀ f g → (∀ u → f u ≡ g u) → integral f ≡ integral g)
+      (ts : List Token) →
+      integral (λ u → readWord u (Torus.map compileToken ts)) ≡
+      integral (λ u → originalWord u ts)
+    integratedWord integral integralCong ts =
+      integralCong _ _ (λ u → wordCommutes u ts)
+
+    integratedPair
+      (integral : (GroupPeriodicLinks groupHere n → Complex) → Complex)
+      (integralCong : ∀ f g → (∀ u → f u ≡ g u) → integral f ≡ integral g)
+      (mirror shift : Token → Token) (xs ys : List Token) →
+      integral (λ u → reflectedTranslatedProduct mirror shift u xs ys) ≡
+      integral (λ u → mulC (originalWord u (Torus.map mirror xs))
+                            (originalWord u (Torus.map shift ys)))
+    integratedPair integral integralCong mirror shift xs ys =
+      integralCong _ _ (λ u → pairingCommutes mirror shift u xs ys)
+
   module PlacedExpansion {SourceSlot : Set}
       (place : SourceSlot → EntrySlot)
       where
@@ -620,11 +689,20 @@ module CalibratedEntryReadout
                       List SourceMonomial → Complex
     calibratedValue scale u terms = mulC scale (polynomialValue u (compile terms))
 
+    compileMark : Complex → List SourceMonomial → CompiledMark
+    compileMark scale terms = record
+      { markScale = scale ; markTerms = compile terms }
+
     calibratedCommutes : ∀ scale u read terms →
       (∀ s → value u (place s) ≡ read s) →
       calibratedValue scale u terms ≡ mulC scale (sourceSum read terms)
     calibratedCommutes scale u read terms match =
       cong (mulC scale) (sumCommutes u read terms match)
+
+    markCommutes : ∀ scale u read terms →
+      (∀ s → value u (place s) ≡ read s) →
+      readMark u (compileMark scale terms) ≡ mulC scale (sourceSum read terms)
+    markCommutes = calibratedCommutes
 
     calibratedSupport : ∀ scale u v terms →
       PolynomialAgrees u v (compile terms) →
