@@ -30,6 +30,7 @@ theorem gammaHalfBudget_mono {D A B C A' B' C' T : ℝ}
   have h2 : 0 ≤ (D+Real.log T+1)/T := by positivity
   unfold gammaHalfBudget
   apply (div_le_div_iff_of_pos_right hp).2
+  simp only [mul_div_assoc]
   exact add_le_add
     (add_le_add (mul_le_mul_of_nonneg_right ha hD)
       (mul_le_mul_of_nonneg_right hb h1))
@@ -103,7 +104,8 @@ theorem primitive_sharp_budget :
   have hκ : parity χ ≤ 1 := by unfold parity; split_ifs <;> omega
   have hZ := hzero q χ hq hp hGRH (cutoffTest x h)
     (cutoffTest_contDiff x h) L hL hs b J hb
-  have hG := cutoffGamma_integral_budget hκ (by omega : 1 ≤ q) hh T hT
+  have hG := cutoffGamma_integral_budget (x := x) (h := h)
+    hκ (by omega : 1 ≤ q) hh T hT
   have he := primitive_sharp_error χ hq hp x h hh
   let Z : ℂ := ∑' ρ : (LZeros (LSeam_of hq hp)).carrier,
     ((LZeros (LSeam_of hq hp)).mult ρ : ℂ) *
