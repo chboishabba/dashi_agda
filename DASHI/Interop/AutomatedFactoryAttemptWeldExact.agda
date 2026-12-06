@@ -145,3 +145,37 @@ transportBoundObservation refl o = o
 foreignOperationCannotTransfer : ∀ {k} {a b : StartedOperation k} →
   (a ≡ b → ⊥) → a ≡ b → BoundObservation a → ⊥
 foreignOperationCannotTransfer unequal eq _ = unequal eq
+
+
+-- A native operator workbench reads its context and residual frontier in
+-- one transaction. The factory must retain the same source scope and exact
+-- capsule coordinate rather than join independent "latest" projections.
+record ContextCoordinate : Set where
+  constructor contextCoordinate
+  field familyRef queryRef consumerRef capsuleDigest : String
+
+record ContextReadback (c : ContextCoordinate) : Set where
+  constructor contextReadback
+  field workbenchDigest : String
+
+record NativeFrontier (c : ContextCoordinate) : Set where
+  constructor nativeFrontier
+  field frontierRef : String
+
+record FactoryContextInput (c : ContextCoordinate) : Set where
+  constructor factoryContextInput
+  field
+    context : ContextReadback c
+    frontier : NativeFrontier c
+
+transportNativeFrontier : ∀ {a b : ContextCoordinate} →
+  a ≡ b → NativeFrontier a → NativeFrontier b
+transportNativeFrontier refl f = f
+
+foreignCapsuleCannotJoin : ∀ {a b : ContextCoordinate} →
+  (a ≡ b → ⊥) → a ≡ b → NativeFrontier a → ⊥
+foreignCapsuleCannotJoin unequal eq _ = unequal eq
+
+-- This is scope correspondence, not a proof of source completeness or
+-- of truth. Actual transaction provenance, replay and independent
+-- verification are external obligations at the native boundary.
