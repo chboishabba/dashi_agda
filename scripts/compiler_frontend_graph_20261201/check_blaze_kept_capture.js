@@ -6,12 +6,15 @@ const hex=x=>Buffer.from(x).toString("hex"), h=x=>crypto.createHash("sha256").up
 const g={arity:1,root:2,cells:[{kind:"input",a:0,b:0},{kind:"constant",a:42,b:0},{kind:"add",a:0,b:1}],origins:["blaze-stmt:4294967295","blaze-stmt:1","blaze-stmt:2"]};
 const rec=(name,tag,data)=>["HF_KEEP_V1","hf-u8",hex(name),"012345",hex("bb0:\n  return\n"),hex("t0 Uint(U8)\n"),tag,hex(data)].join("\t");
 const good=rec("sample","graph",JSON.stringify(g)),refused=rec("checked","refused","unsupported rvalue");
+const typedCfg={registers:1,memory:0,args:0,entry:0,origins:["blaze:halt"],rows:[{op:"halt",dst:0,a:0,b:0,literal:0,yes:{target:0,phi:[]},no:{target:0,phi:[]}}]};
+const cfgLog=["noise",rec("typed","cfg",JSON.stringify(typedCfg)),"HF_DONE_V1\t1\t1\t0"].join("\n");
 const skip=["HF_SKIP_V1","2-exit",hex("loop"),hex("unsupported")].join("\t");
 const end="HF_DONE_V1\t2\t1\t1",log=["noise",good,refused,skip,end].join("\n");
 let positives=0,negatives=0;
 const check=(a,b)=>{assert.deepEqual(a,b);positives++};
 const reject=f=>{assert.throws(f);negatives++};
 const p=C.extract(log);check(p.admitted,1);check(p.records.length,2);check(p.skips.length,1);check(p.records[0].record,Buffer.from([1,35,69]));check(p.records[1].g,null);
+const cp=C.extract(cfgLog);check(cp.admitted,1);check(cp.records[0].cfg.rows.length,1);const badCfgLog=["noise",rec("typed","cfg",JSON.stringify({...typedCfg,registers:0})),"HF_DONE_V1\t1\t1\t0"].join("\n");reject(()=>C.extract(badCfgLog));
 const source="mod tests {\n"+C.anchor+"\n    }\n}\n",hook="    // capture hook\n";
 const patched=C.inject(source,hook,C.blob(source));check(patched,source.replace(C.anchor,hook+C.anchor));
 check(C.inject(patched,hook,C.blob(source)),patched);

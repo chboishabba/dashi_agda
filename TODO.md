@@ -17321,6 +17321,8 @@ Cleanup
   graph projection is promoted. Receipt: `blaze-memory-array-integration-20261206`.
 - [ ] Promote the one-slot array adapter into the Rust exporter/manifest path
   with exact loans, bounds, and indexed-place provenance checks.
+- [x] Extend capture transport with a separately validated `cfg` projection
+  tag and `cfg.json` preservation while retaining legacy DAG/refusal records.
 - [ ] Admit general typed CFG operations, including wider checked/wrapping
   arithmetic and effects, while preserving source priority and phi semantics.
 - [ ] Compile calls and returns through an unbounded stack/tape continuation,

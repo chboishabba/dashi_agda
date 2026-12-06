@@ -628,3 +628,9 @@ exporter's graph projection or general array/borrow support. The next weld is
 to promote this observed adapter into the verified exporter/manifest path,
 then generalize array lengths, dynamic proven indices, borrow/lifetime guards,
 and calls/returns without weakening refusal boundaries.
+
+The capture transport now has a distinct validated `cfg` projection tag in
+addition to legacy DAG `graph` and explicit `refused` records. Typed-CFG
+records are serialized as `cfg.json` and pass the canonical register/memory/
+edge/phi validator; malformed CFGs remain refused. This is transport
+groundwork only until a Rust Blaze hook emits the tag from a verified body.

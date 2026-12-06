@@ -8040,3 +8040,7 @@ reported as just an unproved equality. Full NS/Clay objective remains active.
   CFG/FRACTRAN replays. This is not yet Rust exporter promotion: the original
   projection remains refused until loans, bounds, and indexed-place provenance
   are represented in the verified manifest path.
+- 2026-12-06 transport cut: capture records now accept a separately validated
+  `cfg` projection tag and preserve `cfg.json`; malformed CFGs refuse, while
+  legacy DAG graph/refusal records remain unchanged. No Rust hook emits this
+  tag yet.

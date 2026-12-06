@@ -22,6 +22,14 @@
 - Kept the Rust exporter projection refusal explicit; general array promotion,
   borrow/lifetime handling, calls/returns, and kernel acceptance remain open.
 
+## 2026-12-06 — typed-CFG capture transport
+
+- Added a distinct validated `cfg` projection tag to the Blaze capture
+  transport, preserving typed CFG JSON separately from legacy DAG graphs.
+- Added malformed-CFG refusal coverage while retaining existing graph and
+  explicit-refusal behavior.
+- This does not claim that the Rust Blaze hook emits CFG projections yet.
+
 ## 2026-09-11 — Yang–Mills Path-13 elaboration profiling and RingSolver analysis
 
 - Completed directional energy contraction profiling (`ym-path13-directional`)

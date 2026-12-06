@@ -3,6 +3,7 @@
 // unsupported records. Classical compiler prior art, Blaze D119, DASHI weld.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const frontend=require("./frontend");
+const cfgWire=require("./cfg_wire");
 const pin="a14f976814a6226ccea6475b91c1468d6374d732";
 const anchor="    #[test]\n    fn d119_ladder_kept_body_flow_and_drops_oracle() {";
 const need=(b,m)=>{if(!b)throw Error(m)};
@@ -33,6 +34,10 @@ function graph(g){
  });
  need(next===g.arity,"missing input");return g;
 }
+function cfg(g){
+ need(g&&Array.isArray(g.rows),"typed CFG");
+ return cfgWire.validate(g);
+}
 function extract(log,{allowNoGraph=false}={}){
  need(Buffer.byteLength(log)<=64*1024*1024,"capture log bound");
  const records=[],skips=[],ids=new Set();let done=null;
@@ -49,9 +54,10 @@ function extract(log,{allowNoGraph=false}={}){
    let [_,rung,fn,bytes,body,types,tag,projection]=f;
    const name=identity(rung,fn),record=unhex(bytes),text=unhex(body),table=unhex(types),data=unhex(projection);
    need(record.length>0&&text.length>0,"empty body");
-   need(tag==="graph"||tag==="refused","projection tag");
+   need(tag==="graph"||tag==="cfg"||tag==="refused","projection tag");
    let g=tag==="graph"?graph(JSON.parse(data.toString("utf8"))):null;
-   records.push({rung,name,record,text,table,tag,projection:data,g});
+   let typedCfg=tag==="cfg"?cfg(JSON.parse(data.toString("utf8"))):null;
+   records.push({rung,name,record,text,table,tag,projection:data,g,cfg:typedCfg});
   }else if(line.startsWith("HF_SKIP_V1\t")){
    need(!done,"skip after completion");const f=line.split("\t");need(f.length===4,"skip fields");
    skips.push({rung:f[1],name:identity(f[1],f[2]),reason:unhex(f[3]).toString("utf8")});
@@ -59,7 +65,7 @@ function extract(log,{allowNoGraph=false}={}){
    need(!done,"duplicate completion");let f=line.split("\t");need(f.length===4&&f.slice(1).every(v=>/^\d+$/.test(v)),"completion fields");done=f.slice(1).map(Number);
   }
  }
- const admitted=records.filter(x=>x.g).length;
+ const admitted=records.filter(x=>x.g||x.cfg).length;
  need(done&&done[0]===records.length&&done[1]===admitted&&done[2]===skips.length&&(allowNoGraph||admitted>0),"incomplete or empty capture");
  need(records.length+skips.length<=1000,"record count");
  return {records,skips,admitted};
@@ -72,6 +78,7 @@ function writeResult(parsed,out){
   const x=parsed.records[i],id=String(i).padStart(4,"0"),base=path.join(out,id);fs.mkdirSync(base);
   const files={"kept.bin":x.record,"body.txt":x.text,"types.txt":x.table,"projection.txt":x.projection};
   if(x.g){files["graph.json"]=Buffer.from(JSON.stringify(x.g,null,2)+"\n");files["graph.bin"]=Buffer.from(frontend.wire(x.g))}
+  if(x.cfg)files["cfg.json"]=Buffer.from(JSON.stringify(x.cfg,null,2)+"\n");
   const hashes={};for(const [k,v] of Object.entries(files)){fs.writeFileSync(path.join(base,k),v,{flag:"wx"});hashes[k]=sha(v)}
   entries.push({id,rung:x.rung,function:x.name,projection:x.tag,hashes});
  }
