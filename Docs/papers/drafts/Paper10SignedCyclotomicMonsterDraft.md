@@ -2,30 +2,17 @@
 
 Author: Johl Brown
 
-Revised 3 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.
+Revised 6 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.
 
 ## Abstract
 
-We investigate exact signed polarization transport for nontrivial central characters of the six-position F3 Heisenberg group. The reported original character comparison selects a faithful 12 plus dual symmetric-square 78 Hom factor in each marked phase, with involution trace 66 and selected class fusion 4D. Exact Weyl-frame, signed linear composition and original-field descent narrow the remaining proof to authentic marked source A–C and proof-bearing linear instances. Actual raw source custody, formal kernel and optional coordinate realization remain distinct; no full Monster VOA or physical claim is inferred.
+We distinguish signed, antipodal and integral cyclotomic coordinate transport from representation recognition, then investigate exact signed polarization transport for nontrivial central characters of the six-position F3 Heisenberg group. The reported original character comparison selects a faithful 12 plus dual symmetric-square 78 Hom factor in each marked phase, with involution trace 66 and selected class fusion 4D. Exact Weyl-frame, signed linear composition and original-field descent narrow the remaining proof to authentic marked source A–C and proof-bearing linear instances. Actual raw source custody, formal kernel and optional coordinate realization remain distinct; no full Monster VOA or physical claim is inferred.
 
 ## Main results and proof dependencies
 
-### Higher-base PolySign charts and factorisation (6 December)
+### Signed arithmetic prerequisites and scope
 
-[Arbitrary-base residual rechart](../PolySignArbitraryBase369RelationalResidual20261206.md) uses n-1 anchored differences or labelled adjacent gaps, and ceil((n-1)/2) original local antipodal Eisenstein charts. Actual cyclic convolution is transported, not replaced by a blockwise Eisenstein product; both common-mode shift proofs and source three-sign parity are written. For n=ab, s_ab=s_a*s_b(t^a), the factors split over Q and retain their integral common quotient mod (s_a,b) at ramified primes. Mixed-radix address carry is explicit and distinct from product group CRT. Existing Fourier, signed ramified, tetration and primorial owners retain their distinct identities. Classical attribution and acceptance boundaries remain.
-
-### Binary support, PolySign and the original antipodal five (6 December)
-
-[Directional completeness crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md) identifies the selected rational PolySign chart and Basrak/multisign observer under explicit original attribution. On the selected nine-state integral lift the ordered pair (C(x),C(-x)) is injective, unordered equality is exactly the existing five antipodal classes, and binary coordinate support factors through five to four. A single nonzero marked translation of the antipodal observer separates all remaining orientation collisions in the odd-order additive group. These are distinct from arbitrary p-adic ordering, P5 and D4 representation counts. No Monster promotion. Native finite source written, independent finite regression executed; kernel pending.
-
-### Antipodal directional recovery and valid pair carrier (6 December)
-
-[Residual algebra transport theorem](../ResidualAlgebraTransportTheorem20261206.md) shows x=C(x)-C(-x) on the ordered Eisenstein chart. Its exact encoded image consists of two nonnegative ray values with distinct directions when both are nonzero; negation exchanges them. The original common-mode S remains independent and the classical cyclotomic Milnor pullback retains its mod-3 constraint. This is not an intrinsic ordered observer on a ramified residue ring and does not change the original tensor/Monster source claims.
-
-### Directional observation and integral cyclotomic pullback (6 December)
-
-The [worked directional residual example](../DirectionalArithmeticResidualWeld20261206.md) relates the three-ray multisign observation to the existing signed coefficient carrier without confusing cyclic, tensor or ramified arithmetic. For the common-mode chart (a,b,c)->(S=a+b+c,A=a-c,B=b-c), the integral image is S=A+B mod 3 and the inverse has numerators S+2A-B, S-A+2B, S-A-B divided exactly by 3. Consequently Z[C3] is the ring pullback Z x_(F3) Z[omega], and likewise over Z3; the CRT product split is not valid at the ramified prime. This uses the existing Fourier #1576 chart and #1570 signed-digit owners by reference. The separate directional observer loses a mixed-ray residual, restored by the existing Paper 8 coarse/fine kernel. No identification of actual Monster actions or new character results is implied. The arithmetic consumer source is written, independent finite tests executed, kernel acceptance remains.
-
+Sections 1 and 3 now integrate the original binary support/sign fibre, the explicit antipodal observer, the integral cyclotomic pullback and the conductor tower. These are coordinate and arithmetic results, not new evidence for the original Monster normalizer selection. General completeness and source attribution are owned by Paper 8 and the [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md).
 
 ### Full normalizer source recovery: three distinct levels of the theorem (3 December)
 
@@ -103,10 +90,16 @@ We investigate exact polarization transport for the two nontrivial central chara
 ## 1. Signed geometry
 Binary support identifies opposite trits; the full sign fibre is lossless. The support fibre of weight k has size 2^k, yielding 3^n=sum binom(n,k)2^k. Reuse BalancedTritBitFibre, the dihedral codec and native zeta54/729 BIDI maps. Cardinality equivalence does not establish action equivalence. The 3C residual comparison is distinct from the 3B recognition problem.
 
+**Antipodal observation and orientation.** In Q(omega), the largest-minus-middle directional observer C satisfies x=C(x)-C(-x) by subtracting the middle coordinate from a labelled triple. On the chosen balanced nine-state lift, ordered antipodal probes recover x, unordered probes identify exactly {x,-x}, and binary support is a further quotient (9→5→4). The single coarse observer is not the binary support map despite equal output counts. For an additive group without nonzero 2-torsion, Q(x)={x,-x} together with Q(x+t), t≠0, separates x: if y=-x, equality of translated orbits forces 2x=0 or 2t=0. This is the precise finite ramified-orientation repair, not a statement about D4 irreducible representations or marked Monster phases. The three-phase group and conventional additive opposition remain distinct. The ordered magnitude construction is on Q(omega) or R(omega), not intrinsic to an unordered p-adic residue ring.
+
 ## 2. Selected Heisenberg and Weil model
 For c((a,b),(a',b'))=b.a', use W_s(a,b,z)e_x=zeta^(s(z+b.x))e_(x+a). A similitude A with multiplier lambda has quadratic correction q(x)=2x^T(A^T C A-lambda C)x over F3. The selected source mirror has adapted form diag(I,-I); the rotation has off-diagonal blocks U,V with UV=-I and symmetric U,V. F_s(y,x)=zeta^(s y^T V x)/27 intertwines the generators and squares to parity. Paired conjugate phases give a D4 model. These instantiate standard Weil theory, not a novelty claim for the general theory.
 
 ## 3. Coordinate change
+
+**Integral chart and common-mode gluing.** For (a,b,c) in Z[C3], set S=a+b+c, A=a-c, B=b-c. The inverse is ((S+2A-B)/3,(S-A+2B)/3,(S-A-B)/3) and the exact image condition is S=A+B mod 3. Under cyclic convolution, S is augmentation and A+B omega is evaluation at omega. Thus Z[C3] is the ring pullback Z ×_(F3) Z[omega], also over Z3, with the common quotient retaining the ramified compatibility. Over Q the factors are comaximal. For n=ab, s_n(t)=s_a(t)s_b(t^a); for f=s_a, g=s_b(t^a) we have (f)+(g)=(f,b) and (f)∩(g)=(fg) over Z or Z_l by monic division and fraction-field coprimality. The corresponding integral pullback is Z[t]/(fg) ≅ Z[t]/(f) ×_(Z[t]/(f,b)) Z[t]/(g). These are classical CRT/pullback applications. A rectangular mixed-radix address i+aj retains the carry in addition; it does not automatically identify a product group. Local Eisenstein charts encode n-1 independent differences, not a product of independent Eisenstein rings. Multiplication remains original cyclic convolution.
+
+**Conductor and history.** For n|m, coefficient folding by i mod n is multiplicative and corresponds to selecting Fourier indices (m/n)k. Common mode is DC. Over Q, P_(3^d) splits as the product of Q(zeta_(3^j)), 1≤j≤d; the limit is the product of these fields, not Q_3. Over Z_3 the ramified seams remain. The original phase history q_(k+1)=q_k+x_k, q_0 retained, has inverse x_k=q_(k+1)-q_k; terminal phase alone is insufficient. These statements preserve the original Fourier #1576 and ramified #1570 owners and are separate from the actual intertwiner. An exact coordinate bijection transports an action only by conjugating the actual source action; it does not identify an independently given target action. Native chart/product descent and phase proof bodies are written, generic full ring/spectral/topological acceptance remains separate. See [source details](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md).
 A=Pa^-1 P has reported upper-right rank5. The modulation vacuum and its translated columns give a sparse cyclotomic matrix with 243 nonzeros per column. Encode zero coefficients separately from root exponents. The normalization 1/[9(1+2 zeta^s)] has squared magnitude 1/243. See the TOE ledger and check_toe_atlas_mirror.py, check_toe_atlas_weil.py, check_toe_atlas_rechart.py. Exact dependency replay and independent composed-matrix regression remain outstanding.
 
 ## 4. Suzuki multiplicity selection
@@ -116,6 +109,8 @@ Under actual sector premises the multiplicity Hom_E(H_s,W_s) has dimension90. Th
 Canonical execution ledger: docs/superpowers/plans/2026-10-16-dashi-toe-universal-realization-ledger.md. Paper 8 cites the finite package; Paper 9 remains independent. Complete source selection, both actual linear Hom maps, actual mirror compatibility, pinned Agda acceptance, and literature novelty audit remain open. No physical realization claimed.
 
 ## References and attribution
+
+Directional sources and classical ownership are listed in the [shared mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md); Golden/von Eitzen, Basrak and Aliaga-Rojas et al. own the respective antecedent arithmetic. The specific DASHI observation and residual synthesis is attributed to Johl Brown / DASHI, subject to novelty assessment; prior JMD and other source-specific attribution is unchanged.
 Barraclough and Wilson (2007), DOI 10.1112/S1461157000001352; Nebe (2025), DOI 10.1007/s10801-025-01399-2; ATLAS/AtlasRep original matrices; DASHI #1098/#1250 source producers. JMD centralizer/North Star diagrams and smoothness observations; DASHI signed geometry and source transport; joint model/character comparison. Preserve Ibrahim and JFine source-specific ownership. Full bibliography and novelty audit pending.
 
 ## 6. Direct original-coordinate regression (2026-11-20)

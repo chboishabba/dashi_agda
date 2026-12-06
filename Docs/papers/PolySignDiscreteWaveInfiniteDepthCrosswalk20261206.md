@@ -39,6 +39,8 @@ Original balanced stream envelope Phi_lambda(d)=sum d_k lambda^k, d_k in {-1,0,1
 
 ## Acceptance and remaining cut
 
+**Supersession (6 December):** the coherent boundary-charge native consumer has been written in `PolySignBoundaryPhaseHistoryExact.agda` (see ownership correction below). It is no longer an unimplemented mathematical construction; exact-head kernel acceptance is outstanding. Full native spectral, analytic and Stone transport remain separate.
+
 New source PolySignWaveDepthTransportExact.agda integrates original owners. Independent exact local checker scripts/check_polysign_wave_depth.py passed 288 seeded fold products/common shifts, 128 fold compositions, 1089 exact Eisenstein spectral coefficients (k=1..5), 18 next-depth marginals and prefix multiplication counterexample. Executed blob 01613c934ffcd996805652c31cd726dbbe77226d. No Agda available, no CI. Existing arbitrary arity, anchored sign-orbit, wave payload, coherent end and conductor owners reclassified as inherited. New native coefficient-history/phase transport source written, mathematical divisibility/CRT and spectral support/continuous envelope derivations with explicit assumptions. Remaining: instantiate existing native arbitrary Fourier/fibre owners for full cyclic fold, factor polynomial ring laws, full wave spectral coefficient support, original Bishop term/majorant and first-difference proof transport, coherent boundary-charge native consumer, actual Stone topology and exact-head Agda acceptance. No new generic inverse-limit, hyperfabric or symbolic coding theory.
 
 ## Ownership correction: coherent boundary-phase history

@@ -93,6 +93,8 @@ Read [the consolidated live manuscript](live/Paper1NavierStokesClayDraft.md). Un
 
 ## Priority 3: Paper 8, Closure Grammar
 
+**6 December editorial revision.** The core sequencing is retained for the full conditional physics-facing manuscript, but the [self-contained mathematical note](ResidualDirectionalArithmeticManuscript20261206.md) and the new mathematical part of Paper 8 can be prepared for independent mathematical review without waiting on NS or YM. The explicit observation, antipodal reconstruction, contextual completeness, arbitrary-base charts, joint residual and phase history supply a standalone contribution candidate. No new paper number, venue commitment or external submission is authorized; independent novelty and native acceptance remain to be assessed. The earlier reason for sequencing the entire architecture after the physical papers is therefore not a mathematical dependency.
+
 Live manuscript:
 
 - `Docs/papers/live/Paper8UnificationDraft.md`

@@ -2,30 +2,17 @@
 
 Author: Johl Brown
 
-Revised 3 December 2026. Live conditional manuscript; no theorem promotion.
+Revised 6 December 2026. Live mathematical/conditional architecture manuscript; source-written proofs and executed diagnostics distinguished from kernel acceptance; no physical theorem promotion.
 
 ## Abstract
 
-We present controlled closure, conditional quotient/inner-product recovery and source-preserving consumer reductions. Finite residual examples establish exact scope and failures of full reconstruction. Existing UCT.1–4 and UCT.6–7 compilers, selected continuum recovery and classical Jordan–von Neumann downstream theorem narrow the true analytic and quotient premises. Fixed-operator terminal spectral transport preserves selected full quadratic marginal laws in its scoped finite model; it does not prove universal simulation efficiency or P versus NP. Actual physical source, gluing, action and empirical hypotheses remain unresolved.
+We give a constructive account of observation, residual reconstruction and conditional analytic closure. On a three-direction Eisenstein carrier the coarse magnitude observer reproduces selected spider/multisign arithmetic, fails additive descent, and admits exact antipodal reopening. We identify sectioned FactorsThrough with partition completeness, and contextual equivalence with intersections of syntactic congruences. Arbitrary-base residual charts, finite ternary operator compilation, joint-versus-marginal counterexamples and their diagonal Fourier modes exhibit the scope of the existing indexed hyperfabric. Coherent phase histories transport increments across arbitrary depth without assuming an infinite terminal parity. These results lead to, but do not imply, the existing null-quotient, Jordan–von Neumann and Hilbert-completion grammar. Native proof bodies and independent finite regressions are distinguished from kernel acceptance; the actual physical quotient, continuum, action and empirical hypotheses remain unresolved. No Clay, complexity or terminal unification claim is made.
 
 ## Main results and proof dependencies
 
-### Arbitrary-base residuals and joint relation recovery (6 December)
+### Mathematical reconstruction and non-descent
 
-[Higher-base and relational theorem note](../PolySignArbitraryBase369RelationalResidual20261206.md) now proves arbitrary-length anchored and adjacent-gap recovery and native common-mode quotient product congruence, using original three-sign local antipodal charts. Existing Base369TriTruthField supplies a finite all-arity polynomial operator compiler. GRS involution-shell maximality and separating joint recovery have membership-level proof bodies, with an actual false cross combination. On original 27-cell syntheses, all dyadic projections of each F3 sum-class are full yet the joint relation differs; native arbitrary-arity omission completion extends the obstruction. This consumes existing trialectic attached face, structured non-descent and pants InterfaceMatch sources. No generic semantic gluing, analytic operator universality, full Stone topology or kernel promotion.
-
-### Source-identified completeness and contextual repair (6 December)
-
-[Directional completeness crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md) attributes the spider rule to Basrak Eq.(4), the PolySign presentation to Golden/von Eitzen, and the multisign extension to Aliaga-Rojas et al. v3. The existing FactorsThrough inquiry now receives constructive saturation-completeness equivalence (sectioned observation) and contextual fibre tests. GRS pointwise partition completeness is identified, not their entire lattice or fixpoint theory. The unrestricted involution shell can preserve singleton reconstruction while losing relational set correlations. The original Stone syntactic congruence is the intersection of fibre tests; the topological clopen criterion remains separately scoped. Native source written, kernel pending.
-
-### Residual-preserving algebraic transport (6 December)
-
-[General theorem and contextual minimality](../ResidualAlgebraTransportTheorem20261206.md): an exact coarse/residual decoder transports every finitary algebra identity to the valid encoded image. Coarse-only operations descend iff observation equality is a congruence. The classical syntactic congruence is the largest congruence contained in this equality, obtained by testing all unary polynomial contexts. The native consumer reuses the existing reopening and sufficiency owners. The three-ray example has the sharper exact identity x=C(x)-C(-x): retaining a single additional antipodal observation recovers the entire directional state, and no negation-compatible lossy quotient of the original observer exists. This is a scoped information-order theorem, not a bit-optimal or physical result. See the note for proof, classical attribution and acceptance boundaries.
-
-### Directional arithmetic: coarse-zero ambiguity (6 December)
-
-A worked consumer of the existing coarse/fine reopening is given in [Directional arithmetic residual weld](../DirectionalArithmeticResidualWeld20261206.md), with the three-sign specialization of Aliaga-Rojas et al. (arXiv:2512.05421v1, Defs. 3.12 and 3.16). In Q(omega), sort a representative (a,b,0) and retain the largest-minus-middle component along the dominant phase. Distinct rays then reproduce the published magnitude-subtraction rule. The coarse collision C(1+omega)=C(0)=0 separates after translation by omega^2; thus addition cannot descend to this observer. Retain x-C(x) to reopen exactly; on the image of the complete encoding, addition and multiplication inherit the original ring laws. This is a scoped arithmetic counterexample and repair, not physical UCT nullity or a claim about an untranscribed reel. See Paper 10 for the common-mode pullback and ramified/tensor boundaries. Native proof source written, kernel pending.
-
+The main theorem sequence in Section 2.0 below is self-contained: valid-image algebra transport; partition and contextual completeness; exact antipodal observation; arbitrary-base recharting; joint versus marginal witnesses; finite operator, spectral and coherent-depth transport. See the [directional research note](../ResidualDirectionalArithmeticManuscript20261206.md) for attributed derivations and [source crosswalk](../DirectionalCompletenessSourceCrosswalk20261206.md), [higher-base note](../PolySignArbitraryBase369RelationalResidual20261206.md) and [wave/infinite-depth note](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) for detailed source provenance. This is the mathematical architecture, not a physical UCT nullity proof.
 
 ### Controlled reconstruction and non-descent
 For the centered symmetric polynomial two-slice observation, ker O=xy(x−y)² Q[x+y,xy]. Compatible observations admit a section, but higher branch jets can depend on the retained residual. The signed Hopf normal-jet example has an analogous loss mechanism, not the same physical carrier. Preserve source, indexed observation and complement; a finite bijection is not automatically equivariant or physically identical.
@@ -167,6 +154,8 @@ continuum claims.
 
 ## 1. Introduction
 
+The first mathematical question is whether a selected observation preserves enough information for its consumers. Section 2.0 answers this with an exact directional example, a general descent criterion and a higher-order obstruction, before the conditional analytic construction. The original arbitrary-arity fibre, wave and phase-history owners are reused rather than introduced as new general machinery.
+
 The previous version of Paper 8 was organized around a tower-centered walk
 through multiple frontier lanes. That made the paper useful as a governance
 summary, but it overstated the role of YM and NS inside the unification
@@ -214,6 +203,46 @@ importing the matching Carleman/unique-continuation theorem, and deriving
 cross-term nullity. The downstream `UCT.5-UCT.8` consumers remain locked until
 that frontier is promoted.
 
+## 2.0 Observation, residual and refinement theorems
+
+### 2.0.1 Observations, residuals and algebraic descent
+
+Let A be a finitary algebra, C:A→O an observer, and R a retained (possibly dependent) residual. Write E(x)=(C(x),R(x)) in the valid encoded image and let D satisfy D(E(x))=x. This is the general reconstruction law; addition of a projection and defect is only a special case.
+
+**Proposition A (transport and descent).** For each source operation f of arity k, define its encoded operation on the valid image by E(f(D(u₁),…,D(uₖ))). Every equational identity of A holds on that image, by induction on terms and D∘E=id. A coarse-only operation exists on C(A) exactly when equal C-fibres are preserved in every argument of f. Necessity follows by applying the descended operation to equal inputs; sufficiency follows by choosing representatives on the image and using fibre invariance. Constructive implementation on an arbitrary declared codomain needs a section or suitable quotient elimination. This is classical transport of structure and congruence, implemented using the existing coarse/fine reopening and FactorsThrough owners.
+
+For an admitted unary context f, define rho_C(X)=C^{-1}(C[X]). The partition-completeness equation rho_C f_* rho_C = rho_C f_* holds iff C(x)=C(y) implies C(f(x))=C(f(y)): test singletons for necessity and use witnesses in the same fibre for sufficiency. With a section, this is exactly FactorsThrough(C,C∘f). The full contextual profile (C(p(x)))_p over unary polynomial contexts has kernel equal to the largest congruence contained in ker C; equivalently intersect the syntactic congruences of every observation fibre C^{-1}(v). The profile includes identity and is closed under precomposition; replacement of arguments one at a time proves the congruence assertion. This identifies the partition-induced case of Giacobazzi–Ranzato–Scozzari completeness and the algebraic syntactic-congruence construction of Almeida–Goulet-Ouellet–Klíma, not their entire abstract-domain lattice or unrestricted topological theorem.
+
+### 2.0.2 A concrete directional reconstruction
+
+Take K=Q or R, omega²+omega+1=0, and P₃(K)=K[t]/(1+t+t²). For a labelled triple modulo common shifts, define C(x) as the largest-minus-middle coefficient gap along the maximal ray; ties at the top give zero. Subtract the middle coefficient from all three: the remaining coordinates are a nonnegative maximum gap and a nonpositive minimum gap. Hence
+
+$x=C(x)-C(-x).$
+
+On individual rays, C(x+y) gives the same-ray magnitude sum or different-ray magnitude subtraction retaining the dominant phase, exactly the selected Basrak/multisign rule. But C(1+omega)=C(0)=0 and C(1+omega+omega²)=0 differs from C(omega²)=omega². Thus addition does not descend. The ordered antipodal pair reopens the state and negation exchanges its coordinates; any refinement sufficient for both observations is injective. On the original balanced nine-state lift, unordered pair equality identifies precisely x and -x (five classes), while binary support further reduces to four classes; a one-ray observer with four outputs is not that same quotient. This does not imply binary encodings in general are lossy.
+
+For n>=2 the PolySign quotient P_n(K)=K[t]/(1+…+t^(n-1)) has n-1 independent coefficient differences relative to a retained anchor. Pair those differences into local Eisenstein charts, padding the last coordinate if necessary, or use the labelled adjacent differences. Telescoping reconstructs the entire chart; the original local antipodal proof reconstructs each paired chart. Cyclic convolution remains the original product, since (x+c1)*y=x*y+c(sum y_i)1. This is a representation, not independent blockwise ring multiplication. Two global extreme probes suffice for n=3 but not n>=4; for n=2 the signed observation is already exact.
+
+### 2.0.3 Joint witnesses and higher-order compatibility
+
+For observers C,R and a set X, the intersection rho_C(X)∩rho_R(X) allows two independent witnesses. The joint saturation instead requires a single y in X matching both observations. If (C,R) separates states, joint saturation is X, whereas independent saturation need not be. For the involution N=-id, rho_C(X)∩N^{-1}rho_C(N[X]) is the coarsest closure refining rho_C and commuting with N: intersection of the two conjugate closures is a closure and any equivariant refinement lies below both. It is not automatically complete for addition. In the directional chart X={1-omega,2-2omega}, the independent shell admits 1-2omega, which is not in X.
+
+More generally on F3^k, k>=2, the sum classes R_s={x:sum x_i=s} have 3^(k-1) states each. Every proper projection is full: fill any missing coordinate with s minus the sum of the others (set other missing coordinates to zero). All lower-order marginals can thus agree while the joint relation differs. The original 27-cell example has nine true tuples and 18 spurious tuples in the full pairwise join. This is an explicit instance of the original indexed hyperfabric, attached trialectic face and non-factorability machinery; it is not a new gluing axiom. Pants gluing still requires the original typed InterfaceMatch and actual joint compatibility. Nor does this example imply computational hardness: with s supplied, membership and completion are linear in the coordinate count (Paper 11).
+
+### 2.0.4 Finite operators, wave transport and coherent refinement
+
+Over F3 the polynomial delta_a(x)=1-(x-a)^2 selects exactly a. Therefore any f:F3^k→F3 equals the sum over a of f(a) times the product of delta_(a_i)(x_i). The source compiler recursively constructs actual field expressions; this is classical finite-field interpolation. The original recursive predicate tower has h_(j+1)=3^h_j, h_0=3, distinct from dimensional growth 3^k. No analytic single-operator universality follows.
+
+The diagonal character chi(x)=omega^(sum x_i) identifies the sum-class. With unnormalized Fourier convention exp(-2 pi i r·x/3), the Fourier transform of 1_Rs vanishes off r=(a,…,a) and equals 3^(k-1) omega^(-as) there. Substitute the final coordinate s minus the other coordinates: each remaining one-dimensional sum is 3 for equal frequencies and zero otherwise. Proper marginalization retains only frequencies whose omitted components are zero, hence loses the two nonconstant diagonal modes. This is a concrete wave residual, not a physical PDE theorem.
+
+Finite coordinate histories use the existing arbitrary-arity Address, multiscale residual codec and inverse-limit tower. Truncation of coordinates is not generally a cyclic-ring map. For n dividing m, use instead the sum over coefficient classes i mod n; convolution descends by grouping pairs with i+j congruent to the output index, and Fourier projection selects the corresponding conductor modes. The rational 3^d tower splits by cyclotomic conductor; over the 3-adic integers retain the ramified compatibility quotient (Paper 10).
+
+The fixed sum-class laws do not themselves form a coherent prefix tower: each next-depth uniform class projects to unrestricted uniform prefixes. Retain the original phase/holonomy boundary q_0 and increments x_k with q_(k+1)=q_k+x_k in F3. The inverse x_k=q_(k+1)-q_k reopens every increment and q_0 recovers the anchor. The phase groupoid and ordered-path holonomy already own the composition law. Constant unit increments give the original period-three depth wheel, not a convergent terminal phase. No continuous all-coordinate parity extends the finite-support sum on the product topology.
+
+For balanced digits d_k, the real envelope sum d_k lambda^k converges for 0<lambda<1. Agreement of the first n digits bounds differences by 2 lambda^n/(1-lambda); a first difference at n yields separation at least lambda^n(1-3lambda)/(1-lambda), positive when lambda<1/3. These follow by summing the geometric tail. The Bishop analytic donor is already present; the particular native analytic instantiation and full Stone topological criterion remain pending. Infinite histories, compact profinite rings, and physical Hilbert or continuum completion are different constructions.
+
+**Evidence and attribution.** The [self-contained directional note](../ResidualDirectionalArithmeticManuscript20261206.md) gives the primary source references and exact proof-to-source index. The original DASHI indexed fibre, trialectic, wave and holonomy machinery predates this application. New Agda proof bodies and independently executed exact finite regressions support the specified examples; no exact-head kernel result is asserted. The specific observation/reconstruction/completeness synthesis is a candidate contribution of Johl Brown / DASHI, subject to novelty review; the underlying PolySign (Golden/von Eitzen), spider (Basrak), multisign (Aliaga-Rojas et al.), GRS, syntactic-congruence, Fourier, CRT and interpolation results retain their original ownership.
+
 ## 2. Canonical closure grammar
 
 We write `ClosurePipeline` for the canonical route
@@ -232,12 +261,9 @@ The paper's core theorem is a grammar theorem.
 > on a vector space `V` together with the null-class stability needed for a
 > quotient and the parallelogram-law structure needed for Jordan-von Neumann
 > recovery. Then the closure grammar canonically produces an inner-product
-> space on `V/null`; its completion is the unique admissible base for any
-> Hilbert, C*-algebraic, or operator consumer attached to that lane.
+> space on `V/null`; its Hilbert completion is unique up to the canonical isometry fixing the dense pre-Hilbert image. A downstream C*-algebraic or operator consumer additionally requires its own multiplication, involution, representation, continuity and domain laws.
 
-Theorem 2.1 is a structural theorem about the canonical form of Hilbert-space
-construction: it establishes uniqueness of the inner-product structure on
-`V/null` under the stated hypotheses. Its force is therefore both mathematical
+Theorem 2.1 is a structural theorem about Hilbert-space construction under the stated norm, quotient and parallelogram hypotheses. It establishes the unique compatible inner product and canonical isometric completion, not the uniqueness or existence of an arbitrary C*-algebra, operator representation or physical realization. Its force is therefore both mathematical
 and governance-facing: later consumers are licensed only after the quotient and
 JvN steps have been passed. This prevents the repository from acting as if a
 consumer can be attached directly to raw bilinear data when null directions or
@@ -485,6 +511,8 @@ the first-wave submissions.
 
 ## 9. Receipt and formal-support index
 
+The expanded theorem-variable manifest identifies the actual directional, partition, arbitrary-base, relational and phase-history proof names with status `source-written-kernel-pending`. Mathematical derivations of full spectral support, cyclic conductor projection and analytic separation are explicitly prose-level until their native integration is accepted.
+
 The new receipt index is conceptual rather than archival. The paper's active
 receipts are the closure grammar, the JvN recovery step, the completion step,
 the per-lane justification surface, and the consumer sockets. Detailed archival
@@ -513,6 +541,8 @@ the terminal unification guard remains false.
 - It does not prove terminal unification.
 
 ## 11. Conclusion
+
+The concrete reconstruction theorems demonstrate the architecture without either Clay-facing programme: information loss is consumer-relative, algebraic descent is a fibre condition, and compatible lower-order marginals do not determine all higher-order relations. Canonical analytic closure still requires its own hypotheses. The mathematical note may be reviewed independently; publication sequencing is an editorial choice, not a theorem dependency.
 
 Paper 8 should now be read as the canonical closure-architecture manuscript of
 the corpus. Papers 1 and 3 carry the analytic Clay-facing narratives. The
@@ -636,7 +666,7 @@ The [Paper 2 AZ–BC development](https://github.com/chboishabba/dashi_agda/blob
 
 [Thin-path Hilbert consumer](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) makes the retained/fibre distinction quantitative: Cov(E[F|W]) <=min(1,a_B)^2 Cov(F), a_B=2delta_B/(1-delta_B) on actual joint probability law, and a_B->0 on the stated schedule. This is not a failure of exact source transport: full conditional residuals retain the missing covariance. No physical PDE nullity or quotient identification inferred.
 
-## Original arbitrary-arity, discrete-wave and infinite-depth reuse (6 December)
+## Historical source-update record — integrated in Section 2.0 (6 December)
 
 [Source crosswalk](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) identifies the already-owned arbitrary-arity hyperfabric and anchored normalization, exact symbolic wave payload, coherent end tower and Bishop majorant. New concrete coefficient history and diagonal-phase consumer source written; distinct multiplicative divisibility/conductor tower and proper marginal spectral loss derived. Infinite fixed-s sum classes fail prefix compatibility; retain boundary charge. No generic native Fourier, analytic or kernel promotion.
 

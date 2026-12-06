@@ -1,5 +1,9 @@
 # Papers Index
 
+## 6 December mathematical manuscript revision
+
+[Directional reconstruction and completeness note](ResidualDirectionalArithmeticManuscript20261206.md) is an unnumbered standalone review draft and the main mathematical case study of Paper 8. Paper 10 specializes its signed arithmetic; Paper 11's canonical owner carries the resource distinction. The full physical corpus sequence and historic integrated manuscript identity remain unchanged. No submission or promotion.
+
 ## Current TOE manuscript identity and source reconciliation — 3 December 2026
 
 The historical integrated manuscript is **DASHI: A Constructive Carrier Derivation Program for Physics-Unification Structures**, subtitle *Ultrametric Carrier Geometry, Projection-Defect Semantics, and Mechanized Closure Frontiers*, at [PaperDraftWorkingFolder/Paper1_Manuscript.md](drafts/PaperDraftWorkingFolder/Paper1_Manuscript.md). Its workspace README preserves the earlier working title *A Fail-Closed Constructive TOE Architecture With Typed Obstruction Semantics*. The historical Paper 1 name is NOT current numbered Paper 1 (Navier–Stokes). The original integrated Markdown, TeX, bibliography, source/claim ledgers and section drafts remain a distinct historical manuscript lineage, not a new numbered Paper 11 or an additional live submission by editorial fiat. Paper 7 is terminal composition; Paper 8 is the live narrower closure grammar/JvN unification manuscript. Track all three explicitly.

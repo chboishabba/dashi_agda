@@ -36,6 +36,10 @@ Four-way classifier for paper claims:
 
 ## Allowed Positive Claims
 
+### 6 December mathematical claim extension (not kernel promotion)
+
+The general typed reopening and valid-image algebra transport are mathematical statements. Exact selected three-sign antipodal reconstruction, rational arbitrary-base coordinate/product descent, partition completeness, joint-vs-marginal counterexample, finite field expression compiler and phase-history readbacks have actual source-written proof bodies. Full relational spectral support, cyclic divisibility projection and real envelope bounds have prose derivations and selected exact checks; their native integration is not accepted. These claims may be presented with precise hypotheses and evidence status, not as checked kernel theorems or physical premises. The directional note and expanded source declaration manifest supply the claim-to-owner mapping. Original JMD, classical and external antecedent attribution retained. The earlier four-way classifier remains the control; a source-written theorem body is not a checked formalized receipt.
+
 | Claim | Required surface | Paper wording |
 |---|---|---|
 | Constructive physics-unification framing | Paper-facing claim ledger plus exact receipt/blocker surfaces below | DASHI may be framed as a fail-closed constructive physics-unification architecture. Typed obstruction and promotion governance are the enforcement layer; the paper must not claim completed unification. |

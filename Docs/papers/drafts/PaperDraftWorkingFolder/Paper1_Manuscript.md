@@ -8,40 +8,15 @@ non-promoting beyond `ClaimLedger.md`.
 
 ## Abstract
 
-Background: physics-unification programs often state target equations before
-making explicit which carrier, quotient, source, and calibration obligations
-are actually inhabited. Objective: this paper constructs a typed ultrametric
-carrier geometry for staging those obligations without collapsing theorem,
-target, obstruction, and empirical receipt into one status. Methods: DASHI
-combines a ternary/refinement carrier, `FactorVec` valuation coordinates,
-projection-defect decomposition, filtered operator surfaces, local transport,
-root-shell boundaries, UFT/motif compression, and mechanized admissibility
-receipts. Results: the manuscript derives a carrier spine from unresolvedness
-through recursive refinement, ultrametric distance, tracked lane commutation,
-projection residuals, and quotient-sensitive filtration; then applies that
-spine to gauge curvature, Yang-Mills ordering defects, QFT commutator targets,
-GR curvature/Bianchi targets, measurement residuals, sector splitting,
-compression admissibility, and a P5' anomaly-candidate empirical contact
-surface: `empiricalContactReached = true` for
-`p5PrimeBorderlineAnomalyCandidate`, with residuals \(-2.8\sigma\) and
-\(-3.0\sigma\) in the \(q^2\) bins \([4,6]\) and \([6,8]\)
-\(\mathrm{GeV}^2/c^4\), under digest-bound SHA256 artifact discipline using
-`flavio 2.7.0` and the BSZ baseline. The same typed discipline blocks stronger
-readings: no new physics is claimed, no `acceptedResidualCandidate` is
-inhabited, no full covariance matrix has been found, upstream E8 completion is
-not promoted, and accepted empirical authority, sourced non-flat GR, continuum
-recovery, GRQFT closure, and completed unification remain open. Conclusion:
-DASHI proposes a
-constructive ultrametric carrier geometry in which admissible refinement,
-compression, transport, and quotient structure generate staged physics-facing
-derivation surfaces, while typed closure semantics track the residual
-obligations that block stronger promotion.
+We develop a constructive carrier architecture in which observations, residuals, refinement and controlled consumers are distinguished by their actual mathematical laws. An explicit three-direction Eisenstein observation reproduces selected spider/multisign addition and fails coarse-only additive descent, yet admits exact antipodal reconstruction. Sectioned observation completeness, contextual congruence, arbitrary-base coordinate charts, higher-order relational obstructions, diagonal wave characters and coherent phase histories provide concrete mathematical instances of the original indexed hyperfabric and multiscale residual architecture. The separate analytic and physical programme uses ultrametric refinement, FactorVec lane coordinates, filtered operators, local transport and projection-defect decompositions. Existing finite examples and bounded empirical receipts do not supply physical continuum, common action, accepted empirical authority or completed unification. Native proof bodies, mathematical derivations and executed finite checks are distinguished from proof-kernel acceptance. The contribution is a mathematical carrier and reconstruction architecture with explicit closure frontiers, not a completed theory of physics.
 
 **Keywords:** ultrametric geometry; physics unification; gauge theory; filtered
 operator algebras; projection-defect decomposition; dependent type theory;
 constructive mathematics; formal methods.
 
 ## 1. Introduction
+
+The core mathematical architecture admits a direct worked example independent of the physics targets. An observation C on the three-direction Eisenstein carrier loses mixed-ray information; the additional antipodal observation recovers it exactly, x=C(x)-C(-x). The full reconstruction law uses a typed decoder on a coarse/residual pair, and only specializes to an additive defect where the carrier supports addition. The following sections identify the exact descent condition, joint compatibility and coherent depth before attaching physical consumers.
 
 DASHI separates proved structure, target equations, empirical fits, and
 unresolved obstructions inside one constructive carrier geometry. A state
@@ -188,6 +163,8 @@ carrier, followed by the adapter still needed for a calibrated physics claim.
 | Sector splitting | projection preserves a subgroup \(H\subseteq G\), leaving residual cosets \(G/H\) | concrete SM representation, subgroup projection law, coupling/mixing calibration |
 
 ## 2. Background and Related Work
+
+The directional application credits Basrak (2010, Eq. (4)) for metric-spider addition, Golden/von Eitzen (2009 transcription) for PolySign, and Aliaga-Rojas, Landero-Sepúlveda and Inostroza-Ponta (arXiv:2512.05421v3) for multisign arithmetic. GRS (JACM 2000) owns abstract-interpretation completeness; Almeida, Goulet-Ouellet and Klíma (2023) identify Stone algebra profiniteness through syntactic congruences. Classical transport, interpolation, Fourier orthogonality and CRT remain classical. The specific observation/antipodal/completeness/phase synthesis is Johl Brown / DASHI, subject to novelty review; established JMD and other source-specific attribution remains unchanged. See [mathematical note](../../ResidualDirectionalArithmeticManuscript20261206.md) for source links and access limits.
 
 DASHI draws on standard mathematical neighborhoods including ultrametric and
 p-adic structure, lattice and gauge language, contraction and associated
@@ -350,6 +327,8 @@ claim path.
 
 
 ## 3. Derivation Spine
+
+The discrete mathematical derivation runs from arbitrary labelled coordinates and dependent fibres to residual reopening, operation descent, relational compatibility, finite polynomial operators and wave characters, then coherent boundary histories. The original indexed hyperfabric and recursive predicate tower already own arbitrary arity and tetrational predicate growth; the directional application is a concrete instance, not their origin. Analytic convergence is a subsequent theorem with separate norm and compactness hypotheses.
 
 The carrier geometry is not introduced as an inventory. It is derived from a
 small sequence of representational obligations: unresolved local state,
@@ -642,6 +621,8 @@ different projections of this same carrier.
 
 ### 4.1 Carrier Coordinates and Depth
 
+Distinguish symbolic alphabet size, arithmetic base n (the cyclic coefficient quotient), tensor arity k and refinement depth d. The original indexed Address B k allows arbitrary B and k. A trit tag is not a restriction on the retained wave-valued payload. Anchored differences and local ternary charts reconstruct arbitrary finite coefficient vectors modulo common mode, without identifying their ring as a blockwise product.
+
 States are indexed by ternary local coordinates, refinement depth, and tracked
 prime-lane valuation vectors. Prime and supersingular-prime coordinates provide
 addressable lanes. Trit and Base369-style carriers distinguish positive,
@@ -658,17 +639,11 @@ precision.
 
 ### 4.2 Projection-Defect Decomposition
 
-The central local equation is the projection-defect split:
+The general local reconstruction law is a typed encoding E(x)=(P(x),R(x)) with decoder D(E(x))=x on the valid encoded image. The residual may be dependent on the coarse observation. Only when P embeds in an additive source carrier and R=x-P(x) is defined do we write x=P(x)+R(x). Historical D(x) in that additive schema denotes the defect, not the new decoder. Authority tokens and unrelated typed obligations are not additive vectors.
 
-```text
-x = P(x) + D(x)
-```
+A finitary source operation descends to P(A) iff equal observation fibres are preserved in each argument. On the valid full encoding, operations transported by decode, apply and encode inherit all source equations. For a sectioned observer, FactorsThrough(P,P∘f) is equivalent to partition-induced completeness rho_P f_* rho_P=rho_P f_*. The intersection of syntactic congruences of all observation fibres gives the contextual kernel when all unary polynomial contexts are admitted. This does not equate all abstract domains or topological closure with the selected partition.
 
-Here `P(x)` denotes the promoted projection visible to a chosen surface, and
-`D(x)` denotes the residual defect left by that projection. Projection exposes
-the admissible component of a carrier state while retaining the unresolved
-residual. Later promotion requires a typed bridge from `D(x)` into the stronger
-surface.
+The explicit directional instance is x=C(x)-C(-x), proved in the next mathematical section. It demonstrates a computable residual rather than just an unspecified obligation. Other lanes retain their own typed defects and authority boundaries.
 
 This split is what lets the paper connect mathematical and physical layers
 without flattening them. In G3, the admissible projection is a selected
@@ -681,6 +656,8 @@ again in the cross-domain spine, where the architecture records a shared
 projection grammar without claiming domain recovery.
 
 ### 4.3 Filtration, Lane Action, and Compression
+
+Ordinary prefix truncation of anchored coordinates yields a coherent coefficient history but is not a cyclic ring homomorphism. For n dividing m, coefficient fibre sums modulo n instead preserve cyclic convolution, and Fourier transformation selects the corresponding conductor modes. Over Q the 3-power tower splits by cyclotomic conductor; over Z_3 the integral compatibility residual remains. Distinguish these algebraic limits from analytic completion.
 
 Filtrations organize limiting behavior and associated graded constructions.
 For an operator surface, the key question is whether restricted operators
@@ -725,6 +702,12 @@ surface, its first residual obligation, and no stronger reading unless the
 corresponding surface is inhabited.
 
 ## 5. Mathematical Constructions as Applications
+
+### 5.0 Directional arithmetic and exact reopening
+
+For omega²+omega+1=0, represent x by a labelled triple (a,b,c) modulo common shift. In C(x) retain only the largest-minus-middle coefficient along the maximum ray (top ties give zero). Subtracting the median from all coefficients leaves one positive and one negative gap, so x=C(x)-C(-x). On two original rays, the observed sum is exactly the selected spider/multisign magnitude rule. C(1+omega)=C(0)=0 but translating by omega² separates the two, proving failure of additive descent. The valid pair restores ordinary arithmetic by transport.
+
+For arbitrary n, n-1 anchored differences or labelled adjacent gaps recover the whole quotient K[t]/(1+…+t^(n-1)); local Eisenstein pairs reconstruct the differences but do not split the ring product. Convolution with a common shift adds only a common output shift. On the nine-state balanced lift the ordered pair recovers nine states, unordered pair gives five antipodal orbits, binary support four; these are distinct observers. With an explicit section the original FactorsThrough criterion characterizes precisely which consumers survive a reduction. Source and proof details: [directional mathematical note](../../ResidualDirectionalArithmeticManuscript20261206.md).
 
 The G2, G3, G6, and E8/LILA constructions instantiate the derivation spine on
 specific local carriers: discrete plaquette transport, finite-support
@@ -923,6 +906,8 @@ The present paper does not inhabit that target; it names the adapter from
 finite traversal to invariant cone geometry. \(\square\)
 
 ## 7. Gauge Transport from Local Sections
+
+The finite algebraic boundary-phase instance uses the original phase groupoid and CompactLieLatticeGauge ordered holonomy. For increments x_k in F3 and retained q_0, q_(k+1)=q_k+x_k; conversely x_k=q_(k+1)-q_k. A segment has transport H_ab=sum_(a≤k<b)x_k and q_b=q_a+H_ab. Under the original gauge convention H'_ab=g_a+H_ab-g_b, intermediate terms cancel. The Eisenstein phase multiplies by omega^H_ab. This is open-path algebraic transport; it supplies neither a physical Wilson loop nor a terminal infinite parity. The original unit depth wheel is periodic, not convergent.
 
 **Definition 9.1 (Local section and transition).** Let \(C\) be the finite
 carrier and let \(\pi:P\to C\) be a bundle target. A local chart over
@@ -1188,6 +1173,8 @@ and an inhabited sourced equation.
 
 ## 10. Measurement, Interference, Entropy, and Sector Splitting
 
+A finite mathematical control isolates joint information loss: R_s={x in F3^k:sum x_i=s}, k≥2, has every proper projection full, yet different s give disjoint relations. Its unnormalized Fourier transform is supported on diagonal frequencies (a,…,a) with amplitude 3^(k-1) omega^(-as). The nonconstant modes are erased by every proper marginal. This follows by eliminating the final coordinate and summing the remaining geometric characters. It exemplifies the original trialectic face residual; it is not an empirical interference result or a proof of quantum dynamics.
+
 Let \(X\) be a carrier state space and let
 \[
 \pi:X\to Q
@@ -1372,6 +1359,8 @@ calibration.
 
 ## 12. Compression and Semantic Geometry
 
+Independent marginal saturation allows different witnesses for different observations. Exact joint saturation requires the same witness and, when the joint observer is separating, recovers the original set. For C and C∘negation, a negation-complete shell can still lose set-level correlations. The dependent relation over the shared boundary is therefore part of the retained residual; matching pants interfaces is necessary, not automatically sufficient for full descent. Binary representation can be exact with sufficient sign fibres; one bit per trit and a lossy aggregate are different restrictions.
+
 UFT addresses compress repeated refinement structure. Two states may share a
 motif at grade \(\Omega\) only when the distinctions required below \(\Omega\)
 remain recoverable. A coarse address names a region of structure; descending
@@ -1471,6 +1460,8 @@ Every row identifies a residual defect: the exact bridge, authority, quotient
 law, adapter, or calibration object required for a stronger projection.
 
 ## 15. Reproducibility and Assembly
+
+The [directional note](../../ResidualDirectionalArithmeticManuscript20261206.md) indexes source-written proof bodies and the previously executed exact arithmetic, relational, Fourier and phase-history checkers. The expanded core theorem manifest records source names, not successful elaboration. Historical empirical values and authority receipts are unchanged; no new kernel or physical run is claimed by this revision.
 
 The canonical manuscript, claim ledger, source ledger, archive-topic plan, and
 relative archive-location reference are included in the accompanying
@@ -1700,6 +1691,8 @@ or domain recovery. They record the path by which stronger claims would have
 to be typed, projected, tested, and closed.
 
 ## 17. Conclusions
+
+The exact mathematical reconstruction and non-descent results now provide a standalone demonstration of the carrier architecture. The physical theorem programme remains conditional on its own common-source, quotient, action, continuum and empirical obligations. The historic integrated manuscript is distinct from numbered Paper 1 (NS) and the narrower live Paper 8.
 
 DASHI is a constructive physics-unification program centered on a coherent
 carrier geometry. Prime-coordinate structure, ultrametric refinement,
