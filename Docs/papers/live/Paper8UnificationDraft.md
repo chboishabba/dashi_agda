@@ -217,9 +217,9 @@ For an admitted unary context f, define rho_C(X)=C^{-1}(C[X]). The partition-com
 
 Take K=Q or R, omega²+omega+1=0, and P₃(K)=K[t]/(1+t+t²). For a labelled triple modulo common shifts, define C(x) as the largest-minus-middle coefficient gap along the maximal ray; ties at the top give zero. Subtract the middle coefficient from all three: the remaining coordinates are a nonnegative maximum gap and a nonpositive minimum gap. Hence
 
-$
+$$
 x=C(x)-C(-x).
-$
+$$
 
 On individual rays, C(x+y) gives the same-ray magnitude sum or different-ray magnitude subtraction retaining the dominant phase, exactly the selected Basrak/multisign rule. But C(1+omega)=C(0)=0 and C(1+omega+omega²)=0 differs from C(omega²)=omega². Thus addition does not descend. The ordered antipodal pair reopens the state and negation exchanges its coordinates; any refinement sufficient for both observations is injective. On the original balanced nine-state lift, unordered pair equality identifies precisely x and -x (five classes), while binary support further reduces to four classes; a one-ray observer with four outputs is not that same quotient. This does not imply binary encodings in general are lossy.
 
