@@ -73,3 +73,7 @@ The existing detailed [directional](DirectionalCompletenessSourceCrosswalk202612
 ## Scope and review
 
 The central candidate contribution is the explicit observer relating selected three-sign magnitude arithmetic and its associative coefficient carrier, the antipodal inverse and the identification of its consumer-relative completeness and relational/spectral residuals through original DASHI interfaces. General transport, CRT, Fourier, spider, PolySign and abstract-interpretation completeness are prior art. Independent novelty review is required. This note can be assessed on its mathematical content without the physical unification programme.
+
+## Typeset review edition
+
+[Standalone LaTeX source](ResidualDirectionalArithmeticManuscript20261206.tex) expands the main proof arguments and supplies numbered statements and references. Its exact source blob `193f8bfab5b347a3c1a2a717d9e8ebd639e1bc5f` compiled locally to five A4 pages without final log warnings or overfull boxes. The PDF build is not a kernel acceptance or a submission. The historical integrated manuscript remains a separate build.
