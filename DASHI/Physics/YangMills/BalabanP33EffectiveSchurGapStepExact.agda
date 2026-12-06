@@ -377,3 +377,61 @@ physicalRetainedWindowLower k nPlus p low w nn overlap window =
 
 -- Written scalar proof, pending exact-head Agda acceptance. No physical
 -- retained window bound, uniform residual floor, or continuum claim here.
+
+
+------------------------------------------------------------------------
+-- P.18 same-period relative spectral geometry.
+-- w is the nonnegative weighted matrix entry on the reference split.
+-- ratio = lambda_j / lambda_i for positive transfer eigenvalues; zero
+-- eigenvalues are handled separately by positive blank arcs.
+-- The actual reflected matrix element and its normalization are paid by
+-- the original periodic source, not by this scalar proof.
+------------------------------------------------------------------------
+
+relativePower : ℚ → Nat → ℚ
+relativePower x zero = 1ℚ
+relativePower x (suc k) = x * relativePower x k
+
+relativePowerNonnegative : ∀ x k → 0ℚ ≤ x → 0ℚ ≤ relativePower x k
+relativePowerNonnegative x zero xn = ℚP.nonNegative⁻¹ 1ℚ
+relativePowerNonnegative x (suc k) xn =
+  let
+    instance
+      xNN : NonNegative x
+      xNN = ℚ.nonNegative xn
+      pNN : NonNegative (relativePower x k)
+      pNN = ℚ.nonNegative (relativePowerNonnegative x k xn)
+    productNN : NonNegative (x * relativePower x k)
+    productNN = ℚP.nonNeg*nonNeg⇒nonNeg x (relativePower x k)
+  in ℚP.nonNegative⁻¹ (x * relativePower x k)
+
+relativePowerMonotone : ∀ x q k →
+  0ℚ ≤ x → 0ℚ ≤ q → x ≤ q →
+  relativePower x k ≤ relativePower q k
+relativePowerMonotone x q zero xn qn xq = ℚP.≤-refl
+relativePowerMonotone x q (suc k) xn qn xq =
+  let
+    a : x * relativePower x k ≤ x * relativePower q k
+    a = scaleNonnegativeLeft x xn (relativePowerMonotone x q k xn qn xq)
+    b : relativePower q k * x ≤ relativePower q k * q
+    b = scaleNonnegativeLeft (relativePower q k)
+          (relativePowerNonnegative q k qn) xq
+    b' : x * relativePower q k ≤ q * relativePower q k
+    b' = subst (λ upper → x * relativePower q k ≤ upper)
+      (ℚP.*-comm (relativePower q k) q)
+      (subst (λ lower → lower ≤ relativePower q k * q)
+        (ℚP.*-comm (relativePower q k) x) b)
+  in ℚP.≤-trans a b'
+
+samePeriodRelativeHardWeight : ∀ w x q k →
+  0ℚ ≤ w → 0ℚ ≤ x → 0ℚ ≤ q → x ≤ q →
+  w * relativePower x k ≤ w * relativePower q k
+samePeriodRelativeHardWeight w x q k wn xn qn xq =
+  scaleNonnegativeLeft w wn (relativePowerMonotone x q k xn qn xq)
+
+samePeriodSignedDecrement : ∀ w x →
+  w - w * x ≡ w * (1ℚ - x)
+samePeriodSignedDecrement = ℚRing.solve-∀
+
+-- Rational scalar controls only. No physical gap, real spectral theorem,
+-- or kernel acceptance asserted.
