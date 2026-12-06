@@ -8027,3 +8027,20 @@ target these literal terms, with spectator summation retained. The R589
 conditional R588 constructor alone is not a same-object proof for this row.
 R588 embeds a fully paid R284 record, so its missing witness must not be
 reported as just an unproved equality. Full NS/Clay objective remains active.
+- 2026-12-06 compiler integration checkpoint: master `4d4e2cc51b` now records
+  actual pinned Blaze branch/loop capture and replay through typed CFG and
+  native FRACTRAN, plus mutable-local/register-style memory acceptance at
+  `525de02bc8`. Control receipt is `blaze-control-integration-20261206`;
+  memory receipt is `blaze-memory-integration-20261206`. Fixed-address memory,
+  calls/returns, self-execution, self-hosting, and Agda kernel acceptance are
+  still open. Six captured bodies remain refused by the deliberately narrow
+  projection.
+- 2026-12-06 follow-up: actual Blaze `hf_memory_array` was retained as body
+  `0006`; a separate one-slot indexed-array raw-body adapter passed four native
+  CFG/FRACTRAN replays. This is not yet Rust exporter promotion: the original
+  projection remains refused until loans, bounds, and indexed-place provenance
+  are represented in the verified manifest path.
+- 2026-12-06 transport cut: capture records now accept a separately validated
+  `cfg` projection tag and preserve `cfg.json`; malformed CFGs refuse, while
+  legacy DAG graph/refusal records remain unchanged. No Rust hook emits this
+  tag yet.

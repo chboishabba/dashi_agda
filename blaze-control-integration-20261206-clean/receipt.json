@@ -1,0 +1,136 @@
+{
+  "schema": "hf-blaze-integration-v1",
+  "upstream": "a14f976814a6226ccea6475b91c1468d6374d732",
+  "rows": [
+    {
+      "name": "hf_loop",
+      "id": "0006",
+      "status": "passed",
+      "checks": [
+        {
+          "input": [
+            0
+          ],
+          "want": 0,
+          "source_steps": 8,
+          "microclock": 42,
+          "segments": 8
+        },
+        {
+          "input": [
+            1
+          ],
+          "want": 0,
+          "source_steps": 16,
+          "microclock": 86,
+          "segments": 16
+        },
+        {
+          "input": [
+            255
+          ],
+          "want": 0,
+          "source_steps": 16,
+          "microclock": 594,
+          "segments": 16
+        }
+      ]
+    },
+    {
+      "name": "hf_branch",
+      "id": "0007",
+      "status": "passed",
+      "checks": [
+        {
+          "input": [
+            0,
+            255
+          ],
+          "want": 255,
+          "source_steps": 5,
+          "microclock": 1556,
+          "segments": 5
+        },
+        {
+          "input": [
+            1,
+            42
+          ],
+          "want": 1,
+          "source_steps": 5,
+          "microclock": 32,
+          "segments": 5
+        },
+        {
+          "input": [
+            255,
+            0
+          ],
+          "want": 255,
+          "source_steps": 5,
+          "microclock": 1556,
+          "segments": 5
+        }
+      ]
+    },
+    {
+      "name": "hf_literal",
+      "id": "0008",
+      "status": "passed",
+      "checks": [
+        {
+          "input": [],
+          "want": 42,
+          "source_steps": 3,
+          "microclock": 272,
+          "segments": 3
+        }
+      ]
+    },
+    {
+      "name": "hf_identity",
+      "id": "0009",
+      "status": "passed",
+      "checks": [
+        {
+          "input": [
+            0
+          ],
+          "want": 0,
+          "source_steps": 2,
+          "microclock": 12,
+          "segments": 2
+        },
+        {
+          "input": [
+            1
+          ],
+          "want": 1,
+          "source_steps": 2,
+          "microclock": 18,
+          "segments": 2
+        },
+        {
+          "input": [
+            42
+          ],
+          "want": 42,
+          "source_steps": 2,
+          "microclock": 264,
+          "segments": 2
+        },
+        {
+          "input": [
+            255
+          ],
+          "want": 255,
+          "source_steps": 2,
+          "microclock": 1542,
+          "segments": 2
+        }
+      ]
+    }
+  ],
+  "missing": [],
+  "accepted": true
+}

@@ -580,3 +580,133 @@ Master 4233ff776b003102e6229b3a36268eeb20ed3ef2 verified. User reports six contr
 Paper 9 COMP6t inspiration (user-supplied report, head 68266a98a233abe7b7596979fdd90fa097139204): stable-address arithmetic and separate canonical trace consumers, original source binding, immutable publication and shared retention budget. Transfer to compiler: stable exporter binary is expensive producer; exact runtime fixture bytes, body/type records, admitted graph, native replay and proof consumers are distinct. Cache reuse must not replace source binding or independent replay; the reported full-trace forest was slower than canonical DAG despite 72.6% arithmetic / 28.9% trace reuse. No inferred compiler speedup. Further transfer candidate: original ordered rule-word summary as associative partial translation with retained guards and priorities, independent prefix/carry geometry for native signed lanes, device-resident execution only after hardware parity.
 Implementation: standalone fixtures baseline/control (eddfec9c/e743e0c6) preserve exact source of previous embedded fixtures; stable runtime hook d4d08c5b reads bounded UTF-8 fixture file and emits exact hex source frame before body records. Original baseline/control hooks untouched. Runtime extractor (049422a0/596b7f52) requires exact fixture bytes, one successful libtest result, framed complete counts and at least one hf-u8 body; all-refused captures allowed as diagnostic only, never as executable acceptance. Existing baseline parser remains strict by default. Executed exact fetched JS regression check_runtime_blaze.js (dba3f776) with ASCII Buffer/assert shims in isolated V8: 3 positive and 10 negative checks; not Node filesystem, Rust or native shell execution. Host patch packaging script 4a205d40 emits tracked diff excluding exact known oracle hook without changing source worktree, user reviews before use. Refuses if oracle differs beyond known hook; untracked changes are not collected. Actual compatibility patch contents unknown here, not fabricated. Capture c8ea944e supports explicit reviewed patch path, complete tracked diff equality on retries, runtime profile, build-only receipt and opt-in build seconds up to 7200 (90s default), preserving execution timeouts. Standalone run_blaze_runtime_fixture.sh a515553e reuses exact build-only receipt/binary hash and x86 ELF admission, with no Cargo invocation; captures exact source and receipts per run. Build manifest/hash does not authenticate compiler or source provenance; local trusted executable required. Shell and Rust paths source-written; actual host patch, cold build and multi-fixture reuse not executed here. No new JIT, kernel, control-flow or performance acceptance.
 Next P0 gates: review/package actual host patch, one long explicitly budgeted stable exporter build, run baseline and control fixtures on same binary, replay captured actual control CFG with positive original microclock. Measure cold/warm wall, peak RSS, executable/cache/log bytes and independent replay; retain failures. Remaining checked arithmetic, memory/borrow, calls/tape, compiler self-execution and self-hosting unchanged. No CI or master write.
+
+### 2026-12-06 — actual Blaze control-flow and mutable-local acceptance
+
+The clean host-compatible capture was rerun on the separate high-memory Blaze
+runtime using the pinned upstream body oracle
+`a14f976814a6226ccea6475b91c1468d6374d732`. The prior failures were packaging
+failures in the host patch, not semantic failures in the control fixture.
+
+The actual Blaze frontend produced seven bodies, of which four fixture bodies
+were admitted: `hf_identity`, `hf_literal`, `hf_branch`, and `hf_loop`. The
+independent integration receipt records actual branch topology, recurrent CFG
+topology, typed-CFG execution, native FRACTRAN execution, graph checkpoint
+reopening, and positive microclocks. `hf_loop` used 42, 86, and 594 microsteps
+for inputs 0, 1, and 255; `hf_branch` used 32 and 1556 microsteps on its
+selected paths. The receipt is committed as
+`blaze-control-integration-20261206/receipt.json`.
+
+The separate mutable-local fixture `hf_memory` is also accepted end-to-end for
+four additions, with microclocks 100, 180, 1612, and 7236. This demonstrates
+compiler-generated mutable-local/register-style state, not fixed-address array
+memory. Its receipt is `blaze-memory-integration-20261206/receipt.json`.
+
+This closes the actual Blaze control-flow gate and moves the controlling work
+to semantic coverage: fixed-address memory and borrow/lifetime forms, then
+unbounded calls/returns through the existing tape/continuation owners. Six
+other captured bodies remain deliberately refused and are adapter-expansion
+evidence. Compiler self-execution, self-hosting, Paper 9 acceleration, and
+Agda kernel acceptance remain downstream and unclaimed.
+
+### 2026-12-06 — fixed-address array body adapter
+
+An actual Blaze `hf_memory_array` body was captured and retained with its
+verified record, type table, and refusal reason. Blaze lowered the one-slot
+array into six CFG blocks containing `repeat`, `len`, bounds assertions,
+indexed loads/stores, checked addition, and the corresponding tuple result.
+
+The Rust exporter correctly refused this body under its scalar projection. A
+separate fail-closed raw-body adapter now lowers exactly this one-slot `u8`
+array shape to one fixed memory address and was independently replayed through
+the typed CFG interpreter and native FRACTRAN runner for four inputs. The
+receipt is `blaze-memory-array-integration-20261206/receipt.json`, with 47
+source rows and positive microclocks 284, 374, 2062, and 8438.
+
+The post-capture promotion path now admits this exact observed body as a
+validated `cfg` manifest record while retaining the original refusal text,
+body bytes, type table, and hashes. The native array receipt is
+`blaze-memory-array-promoted-20261206-full/receipt.json`: four inputs passed with
+47 source rows and microclocks 284, 374, 2062, and 8438. This promotes the
+fail-closed raw-body adapter into the capture/manifest path; the direct Rust
+BodyRef hook remains scalar-only until its assertion-target mapping is
+resolved. General array lengths, dynamic proven indices, borrow/lifetime
+guards, and calls/returns remain open and must not be inferred from this
+one-slot case.
+
+The capture transport now has a distinct validated `cfg` projection tag in
+addition to legacy DAG `graph` and explicit `refused` records. Typed-CFG
+records are serialized as `cfg.json` and pass the canonical register/memory/
+edge/phi validator; malformed CFGs remain refused. This is transport
+groundwork only until a Rust Blaze hook emits the tag from a verified body.
+
+The direct Rust `BodyRef` array-hook attempt was then executed against the
+same pinned upstream body and clean host patch. Its host Cargo build and
+exporter test completed successfully (`HF_DONE_V1 7 0 0`), but the observed
+`hf_memory_array` record remained refused as `array bounds count`; the body has
+three lowered bounds assertions, while this experimental hook still required
+four. This is a semantic admission mismatch in the narrow hook, not a host
+build or Blaze frontend failure. The attempt is retained remotely under
+`blaze-memory-array-cfg-capture-20261206-r11`; the committed post-capture
+promotion remains the accepted array boundary until the hook is corrected.
+
+The follow-up direct-hook run `r12` corrected that count assumption and reached
+the next semantic boundary. The pinned host Cargo build and exporter completed
+successfully again (`HF_DONE_V1 7 0 0`), with fixture digest
+`bd6121d5db04d1bdf6b4b8800f5408ffa38cd08f81d6b79dd628262865927403` and record
+manifest digest `624a2510fa36777391a3c2c71f8cda8fd9c6022dc49eb1794466c310881bd9b4`.
+The actual `hf_memory_array` body was refused as `array scalar type`; the six
+other refusals were retained and the baseline admitted body remained valid.
+This closes the packaging/build question for the direct hook and identifies the
+next adapter task: accept the observed array element type representation while
+preserving the fail-closed bounds and projection checks. The r12 capture is
+retained remotely under `blaze-memory-array-cfg-capture-20261206-r12`; no new
+array acceptance is claimed beyond the committed post-capture promotion.
+
+Direct-hook diagnostics `r13` and `r14` confirmed that the local-kind change
+was accepted by the host build, but the array projection still refused at its
+bounds guard. The terminal `r15` capture isolated the cause: the body contains
+four bounds assertions with `expected == true`, while the experimental hook was
+counting only `expected == false` assertions. r15 completed with
+`HF_DONE_V1 7 0 0`, fixture digest
+`bd6121d5db04d1bdf6b4b8800f5408ffa38cd08f81d6b79dd628262865927403`, and
+record manifest digest
+`4f4430c5d79769cc4c910dc3786a7d7c74992a8b4948fc734b33989076028cbe`.
+The next direct-hook run changes only that assertion-polarity match; no array
+acceptance is promoted until its native CFG receipt and replay pass.
+
+The r16 direct-hook run then passed that gate. The pinned host Cargo build and
+native exporter completed successfully with `HF_DONE_V1 7 1 0`: the actual
+`hf_memory_array` BodyRef was emitted directly as a `cfg` projection, while
+the other six bodies remained preserved refusals. Its fixture digest is
+`bd6121d5db04d1bdf6b4b8800f5408ffa38cd08f81d6b79dd628262865927403` and its
+record-manifest digest is
+`b8744df81cb3bddd35ddaf530f1b0857fdc9fad132d3c754cc10a535b430dc4c`.
+
+The downloaded r16 record was independently validated and replayed by the
+native typed-CFG runner for inputs `[0,0]`, `[1,2]`, `[42,7]`, and `[127,128]`.
+All four outputs matched the independent reference (`0`, `3`, `49`, `255`),
+with six source rows and positive FRACTRAN microclocks `60`, `114`, `1250`,
+and `5154`. The specialized receipt is
+`blaze-memory-array-direct-20261206-r16/array-replay/receipt.json`.
+
+This closes the one-slot fixed-address array gate in the native BodyRef hook,
+not general array semantics. The generic multi-fixture checker intentionally
+reports the unrelated identity/literal/branch/loop names as absent from this
+profile; that is not a failed array replay. Remaining P0 semantic coverage is
+general array lengths and proven indices, borrow/lifetime guards, and
+unbounded calls/returns through the tape/continuation construction. The
+compiler self-execution/self-hosting path, Paper 9 acceleration, and Agda
+kernel acceptance remain downstream and unclaimed.
+
+The preconditions for the next continuation weld were independently rerun on
+the current tree. The typed source-state referee passed 4,096 nested-call
+histories, 53,248 source steps, 4,096 tamper refusals, and 8 atomic trap
+checks. The durable tape/checkpoint referee passed 6,912 tape resume cases,
+6,912 serialized histories, 6,916 tamper refusals, and 1,024-step disk tape
+and FRACTRAN continuation checks. These are foundation receipts only: the
+typed CFG FRACTRAN compiler still rejects `call` and `ret` with
+`call stack requires tape weld`. The next implementation must connect these
+existing unbounded tape/checkpoint semantics to the valuation CFG state while
+preserving atomic source-step receipts; a bounded register-stack substitute
+would not satisfy this gate.

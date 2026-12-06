@@ -1,0 +1,19 @@
+{
+  "schema": "hf-blaze-memory-v1",
+  "upstream": "a14f976814a6226ccea6475b91c1468d6374d732",
+  "rows": [
+    {
+      "name": "hf_memory",
+      "id": "0006",
+      "status": "passed",
+      "checks": [
+        { "input": [0, 0], "want": 0, "source_steps": 14, "microclock": 100, "segments": 14 },
+        { "input": [1, 2], "want": 3, "source_steps": 14, "microclock": 180, "segments": 14 },
+        { "input": [42, 7], "want": 49, "source_steps": 14, "microclock": 1612, "segments": 14 },
+        { "input": [127, 128], "want": 255, "source_steps": 14, "microclock": 7236, "segments": 14 }
+      ]
+    }
+  ],
+  "missing": [],
+  "accepted": true
+}

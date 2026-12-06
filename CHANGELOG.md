@@ -1,5 +1,38 @@
 # Changelog
 
+## 2026-12-06 — actual Blaze control-flow and mutable-local replay
+
+- Captured actual pinned Blaze frontend bodies for identity, literal, branch,
+  and recurrent-loop fixtures on the host-native Rust route.
+- Accepted the actual branch and cyclic CFG projections through typed CFG,
+  native FRACTRAN execution, graph checkpoint reopening, and positive
+  microclock checks. Receipt: `blaze-control-integration-20261206`.
+- Accepted a separate compiler-generated mutable-local/register-style addition
+  fixture for four input pairs. Receipt: `blaze-memory-integration-20261206`.
+- Preserved six refused Blaze bodies as adapter-expansion evidence; fixed-
+  address memory, calls/returns, self-execution, self-hosting, and Agda kernel
+  acceptance remain open.
+
+## 2026-12-06 — observed Blaze indexed-array body adapter
+
+- Captured the real one-slot `u8` array body, including bounds checks,
+  indexed loads/stores, and checked addition.
+- Added a fail-closed raw-body adapter and independently replayed it through
+  the typed CFG and native FRACTRAN runner for four inputs.
+- Promoted the exact adapter result into a `cfg` manifest record while keeping
+  the original body/type bytes and refusal frame; the native receipt is
+  `blaze-memory-array-promoted-20261206-full/receipt.json`.
+- General array promotion, borrow/lifetime handling, calls/returns, and kernel
+  acceptance remain open.
+
+## 2026-12-06 — typed-CFG capture transport
+
+- Added a distinct validated `cfg` projection tag to the Blaze capture
+  transport, preserving typed CFG JSON separately from legacy DAG graphs.
+- Added malformed-CFG refusal coverage while retaining existing graph and
+  explicit-refusal behavior.
+- This does not claim that the Rust Blaze hook emits CFG projections yet.
+
 ## 2026-09-11 — Yang–Mills Path-13 elaboration profiling and RingSolver analysis
 
 - Completed directional energy contraction profiling (`ym-path13-directional`)

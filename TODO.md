@@ -17304,3 +17304,28 @@ Cleanup
   the conservative HH minimum-shell convention), then construct R588's record.
 - [ ] Prove physical deep-FL/deep-HH/core payments and their cutoff-uniform
   transport; the finite split alone does not close R588 or Clay.
+
+## Blaze → DASHI → FRACDASH compiler integration
+
+- [x] Capture and replay an actual Blaze identity body through the admitted
+  graph and native FRACDASH runner.
+- [x] Capture actual Blaze branch and recurrent-loop bodies; require lowered
+  branch/cycle topology, positive FRACTRAN microclocks, and independent
+  checkpoint reopening. Receipt: `blaze-control-integration-20261206`.
+- [x] Capture and replay a compiler-generated mutable-local/register-style
+  addition body. Receipt: `blaze-memory-integration-20261206`.
+- [ ] Admit fixed-address memory operations with provenance and borrow/lifetime
+  guards; do not conflate these with mutable locals.
+- [x] Demonstrate the observed one-slot `u8` array body through a separate
+  fail-closed raw-body adapter, preserving the Rust exporter refusal until its
+  graph projection is promoted. Receipt: `blaze-memory-array-integration-20261206`.
+- [ ] Promote the one-slot array adapter into the Rust exporter/manifest path
+  with exact loans, bounds, and indexed-place provenance checks.
+- [x] Extend capture transport with a separately validated `cfg` projection
+  tag and `cfg.json` preservation while retaining legacy DAG/refusal records.
+- [ ] Admit general typed CFG operations, including wider checked/wrapping
+  arithmetic and effects, while preserving source priority and phi semantics.
+- [ ] Compile calls and returns through an unbounded stack/tape continuation,
+  then connect the general path to compiler self-execution.
+- [ ] Obtain Agda kernel acceptance for the relevant typed-state/FRACTRAN
+  refinement and compiler self-hosting claims.
