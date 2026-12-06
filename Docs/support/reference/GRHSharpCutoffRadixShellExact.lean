@@ -297,4 +297,146 @@ theorem arbitrary_radix_tsum_le {r B c : ℝ} (hr : 1 < r) (hB : 0 ≤ B)
     rw [arbitrary_radix_prefix hr]
     exact sub_le_self _ (by unfold radixRemainder; positivity)
 
+
+
+theorem radixCharge_nonneg {b q J : ℕ} {A B C : ℝ}
+    (hb : 2 ≤ b) (hq : 1 ≤ q) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (k : ℕ) : 0 ≤ radixCharge b q J A B C k := by
+  have hbR : (1:ℝ) ≤ b := by exact_mod_cast (show 1 ≤ b by omega)
+  have hqR : (1:ℝ) ≤ q := by exact_mod_cast hq
+  cases k with
+  | zero =>
+    have hL : 0 ≤ Real.log (4*(q:ℝ)) := Real.log_nonneg (by linarith)
+    unfold radixCharge
+    positivity
+  | succ j =>
+    have hL := radixLog_nonneg hb hq j
+    have hb0 : (0:ℝ) ≤ (b:ℝ)-1 := by linarith
+    have hb1 : (0:ℝ) < b := by linarith
+    unfold radixCharge
+    split_ifs <;> positivity
+
+theorem radixLog_mono {b q i j : ℕ} (hb : 2 ≤ b) (hij : i ≤ j) :
+    radixLog b q i ≤ radixLog b q j := by
+  have hlog : 0 ≤ Real.log (b:ℝ) :=
+    Real.log_nonneg (by exact_mod_cast (show 1 ≤ b by omega))
+  unfold radixLog
+  exact add_le_add_left
+    (mul_le_mul_of_nonneg_right (by exact_mod_cast hij : (i:ℝ) ≤ j) hlog) _
+
+def radixTotalBudget (b q J : ℕ) (A B C : ℝ) : ℝ :=
+  3*A*Real.log (4*(q:ℝ)) +
+  2*((b:ℝ)-1)*B*(J:ℝ)*radixLog b q J +
+  2*((b:ℝ)-1)*C*
+    radixRemainder (b:ℝ) (Real.log ((q:ℝ)*((b:ℝ)+3))) (Real.log b) J
+
+theorem radix_charge_prefix_le {b q J : ℕ} {A B C : ℝ}
+    (hb : 2 ≤ b) (hq : 1 ≤ q) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (m : ℕ) :
+    (∑ k ∈ Finset.range (J+m+1), radixCharge b q J A B C k) ≤
+      radixTotalBudget b q J A B C := by
+  have hbR : (1:ℝ) < b := by exact_mod_cast (show 1 < b by omega)
+  have hb0 : 0 ≤ (b:ℝ)-1 := by linarith
+  have hqR : (1:ℝ) ≤ q := by exact_mod_cast hq
+  let L := Real.log ((q:ℝ)*((b:ℝ)+3))
+  let c := Real.log (b:ℝ)
+  have hL : 0 ≤ L := by
+    dsimp [L]
+    exact Real.log_nonneg (by nlinarith)
+  have hc : 0 ≤ c := Real.log_nonneg hbR.le
+  have hlow : (∑ j ∈ Finset.range J, radixCharge b q J A B C (j+1)) ≤
+      2*((b:ℝ)-1)*B*(J:ℝ)*radixLog b q J := by
+    calc
+      _ ≤ ∑ _j ∈ Finset.range J, 2*((b:ℝ)-1)*B*radixLog b q J := by
+        apply Finset.sum_le_sum
+        intro j hj
+        have hj' := Finset.mem_range.mp hj
+        simp only [radixCharge,if_pos hj']
+        exact mul_le_mul_of_nonneg_left (radixLog_mono hb hj'.le) (by positivity)
+      _ = _ := by simp [nsmul_eq_mul]; ring
+  have htail : (∑ j ∈ Finset.range m, radixCharge b q J A B C (J+j+1)) ≤
+      2*((b:ℝ)-1)*C*radixRemainder (b:ℝ) L c J := by
+    have he : (∑ j ∈ Finset.range m, radixCharge b q J A B C (J+j+1)) =
+        (2*((b:ℝ)-1)*C) *
+          ∑ j ∈ Finset.range m, (L+((J+j:ℕ):ℝ)*c)/(b:ℝ)^(J+j) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      simp only [radixCharge,if_neg (show ¬ J+j < J by omega),radixLog,L,c]
+      ring
+    rw [he,arbitrary_radix_prefix hbR]
+    apply mul_le_mul_of_nonneg_left
+    · apply sub_le_self
+      have hden : 0 < (b:ℝ)-1 := by linarith
+      unfold radixRemainder
+      positivity
+    · positivity
+  rw [Finset.sum_range_succ',Finset.sum_range_add]
+  unfold radixTotalBudget
+  change _ + _ + 3*A*Real.log (4*(q:ℝ)) ≤ _
+  dsimp [L,c] at htail
+  linarith
+
+theorem radix_window_total_budget {b q J : ℕ} {A B C : ℝ}
+    (hb : 2 ≤ b) (hq : 1 ≤ q) (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C)
+    (s : Finset ℤ) :
+    (∑ n ∈ s, windowCost q A B C n) ≤ radixTotalBudget b q J A B C := by
+  classical
+  let t := s.image (radixWindowKey b)
+  let m := t.sup id
+  have ht : t ⊆ Finset.range (J+m+1) := by
+    intro k hk
+    have h : id k ≤ t.sup id := Finset.le_sup hk
+    change k ≤ m at h
+    exact Finset.mem_range.mpr (by omega)
+  calc
+    _ ≤ ∑ k ∈ t, radixCharge b q J A B C k :=
+      radix_finite_window_allocation hb hq hA hB hC s
+    _ ≤ ∑ k ∈ Finset.range (J+m+1), radixCharge b q J A B C k :=
+      Finset.sum_le_sum_of_subset_of_nonneg ht
+        (fun k _ _ => radixCharge_nonneg hb hq hA hB hC k)
+    _ ≤ _ := radix_charge_prefix_le hb hq hA hB hC m
+
+open Zeta23 Zeta23.ThmE
+
+-- Compose the original finite-to-infinite receiver with the actual
+-- arbitrary-radix window budget. No remaining scalar allocation premise.
+theorem primitive_infinite_zero_radix :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+        (hq : 1 < q) (hp : χ.IsPrimitive),
+        (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
+        ∀ (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k)
+          (L : ℝ) (hL : 0 ≤ L) (hs : ∀ u, k u ≠ 0 → |u| ≤ L)
+          (b J : ℕ), 2 ≤ b →
+          ‖∑' ρ : (LZeros (LSeam_of hq hp)).carrier,
+            ((LZeros (LSeam_of hq hp)).mult ρ : ℂ) *
+              paperFT k (gammaOf ρ)‖ ≤
+            A₀ * radixTotalBudget b q J (∫ u, ‖k u‖)
+              (∫ u, ‖deriv k u‖) (∫ u, ‖deriv (deriv k) u‖) := by
+  classical
+  obtain ⟨A₀,hA,hrec⟩ := primitive_infinite_zero_of_window_budget
+  refine ⟨A₀,hA,?_⟩
+  intro q _ χ hq hp hGRH k hk L hL hs b J hb
+  apply hrec q χ hq hp hGRH k hk L hL hs
+  intro t
+  let A : ℝ := ∫ u, ‖k u‖
+  let B : ℝ := ∫ u, ‖deriv k u‖
+  let C : ℝ := ∫ u, ‖deriv (deriv k) u‖
+  have hA' : 0 ≤ A := integral_nonneg (fun u => norm_nonneg _)
+  have hB : 0 ≤ B := integral_nonneg (fun u => norm_nonneg _)
+  have hC : 0 ≤ C := integral_nonneg (fun u => norm_nonneg _)
+  have he : (∑ n ∈ t, A₀*Real.log (q*(|(n:ℝ)|+3))*windowEnvelope A B C n) =
+      A₀ * ∑ n ∈ t, windowCost q A B C n := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro n hn
+    unfold windowCost
+    ring
+  change (∑ n ∈ t, A₀*Real.log (q*(|(n:ℝ)|+3))*windowEnvelope A B C n) ≤
+    A₀ * radixTotalBudget b q J A B C
+  rw [he]
+  exact mul_le_mul_of_nonneg_left
+    (radix_window_total_budget hb (by omega) hA' hB hC t) (by linarith)
+
 end Dashi.GRHSharpCutoffExact
