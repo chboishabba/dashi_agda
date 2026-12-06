@@ -121,7 +121,7 @@ theorem clipped_inverse_identity {ι : Type*} (s : Finset ι)
     apply Finset.sum_congr rfl
     intro i hi
     rw [if_pos (hs i hi)]
-  rw [hc,he,integral_finset_sum s hterm,div_eq_mul_inv,Finset.sum_mul,← Finset.sum_add_distrib]
+  rw [hc,he,integral_finset_sum s hterm,Finset.sum_div,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i hi
   have hmax : max a (height i) ≤ U := max_le hU (hs i hi)
@@ -143,7 +143,7 @@ theorem central_outer_identity {ι : Type*} (s : Finset ι)
       (c-1/a)*cumulative s height mass a +
       cumulative s height mass U/U +
       ∫ t in Icc a U, cumulative s height mass t/t^2 := by
-  rw [← add_assoc,← clipped_inverse_identity s height mass ha hU hs]
+  rw [add_assoc,← clipped_inverse_identity s height mass ha hU hs]
   unfold cumulative
   rw [Finset.mul_sum,← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl

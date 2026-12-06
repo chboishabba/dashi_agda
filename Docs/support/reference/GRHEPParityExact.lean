@@ -72,7 +72,7 @@ theorem evenTail_bound {x : ℝ} (hx : 2 ≤ x) :
     have hn : x^2-1 ≠ 0 := by linarith
     field_simp [h0.ne',hn,show x^2 ≠ 0 by positivity] <;> ring
   rw [he] at H
-  have h1 : 1/(x^2-1) ≤ 1/3 := (div_le_div_iff_of_pos_left (by norm_num) (by linarith) (by norm_num)).2 (by nlinarith)
+  have h1 : 1/(x^2-1) ≤ 1/3 := div_le_div_of_nonneg_left (by norm_num) (by norm_num) (by nlinarith)
   linarith
 
 -- Direct orthogonality census. No enumeration and no assumption that
