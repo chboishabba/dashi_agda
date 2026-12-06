@@ -743,6 +743,18 @@ For B, pad two marks to equal intervals f, with both blank arcs r,M-r on the ide
 
 26640 exact rational finite checks passed, local/readback blob ae34f0da5511feca46628c42b01a8a5c77c8988d. Formal proof source only, no Agda/Lean or continuous Wilson/CI. November donor matching is unassessed and not the same October actor by default; neither has a gap. Both Clay flags false.
 
+
+### 6.5.34 Terminal B — arbitrary-exterior original bridge cube and normalized low-energy states (6 December)
+
+[Actual P.20](../../physics/YMClayTerminalSlabSameHCurvature20261204.md), eae0a02b5f3cb1671e290d750372a2150f74e743. On a literal lifted open four-cube of R vertices per axis, free only the original edges with both endpoints inside. Freeze every exterior link. At temporal beta and spatial coupling in [0,beta], write W_R for the weighted internal action. Tree-gauge Haar lower integration and temporal peeling upper integration of the half-action use F_R=3R^4-4R^3+1 and T_R=3(R-1)^2 R^2 non-tree/temporal factors; their difference 2R^3-3R²+1 is boundary order. Internal P_R=6(R-1)^2 R², crossing B_R=24(R-1)R². On the actual full conditional law with arbitrary frozen exterior,
+    E[exp(W_R/2)|ext] <= exp(K_R),
+    K_R/P_R <= C_G + 8 beta/(R-1)+C'_G log(beta)/(R-1).
+No good-exterior Hessian or vacuum-only normalization is needed. For the actual stationary transfer P, choose R=2b-1 with the whole past slice X_-b exterior; the exterior projection loss of f(X_0) is <=<f,(I-P^(2b))f>. For normalized f in the actual physical spectral band E<=M, the conditional tail gives
+    E[1_(W_R>=u)|f(X_0)|²] <= 2 exp(K_R-u/2)+4 a b M,
+and the action mean gives
+    E[(W_R/P_R)|f(X_0)|²] <= 4 K_R/P_R+8 beta a b M.
+In the matched actual donor beta=O(log(1/a)), R comparable beta, a beta²->0. This bounds the coupling-normalized action density of arbitrary normalized low-energy spectral states, not merely fixed bounded marks, uniformly in exterior and spatial volume containing the cube. It pays the dense-bad-cube sector of the rare-normalized-state obstruction, on the stationary transfer alternative. The cube shrinks physically; sparse localized defects, volume-free signed connected excitation-vacuum response and the positive fixed-physical-scale gap remain unpaid. Stationary-to-selected ordered passage must be proved if choosing this route; P.18 periodic/selected-phase alternative remains. A/C donor scope unchanged. Native rational scalar proof d325082b; 6703 exact finite regression assertions PASS 814e22e4, executed/readback f6e89112285cda4287b35ab6cebe0723bf009a64. No continuous Wilson execution, formal replay, or Clay promotion.
+
 ### 6.6 Common invariant and terminal proof order
 
 The outstanding common invariant must decompose the actual generated density into its vacuum normalization, complete physically normalized marginal, contracted irrelevant activities and connected exceptional activities, retaining the exact marked sources. The following are **remaining proof requirements**, not extra conclusions or new assumptions claimed to be discharged.
