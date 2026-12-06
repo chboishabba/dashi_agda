@@ -5,3 +5,6 @@ import DASHI.Geometry.SeaMeInItGovernedPipeline
 import DASHI.Geometry.SeaMeInItAuthorityInvariants
 import DASHI.Geometry.SeaMeInItGovernedPipelineTests
 import DASHI.Geometry.WetsuitSeamOptimisation
+import DASHI.Geometry.SeaMeInItMaterialFibreExact
+import DASHI.Geometry.SeaMeInItMorphologyHyperfabricExact
+import DASHI.Geometry.SeaMeInItPointwiseReductionExact
