@@ -5,7 +5,7 @@
 // No SAT oracle, no host dictionary in the physical execution, no general verifier compiler claim.
 function sparseFrameMachine(){
  const ck=(x,m)=>{if(!x)throw Error(m)};
- const bits=[0,1],tags=['B','E','_','0','1','t0','t1','v','C0','C1','Z','oB','oC','o+','o-','ou','ov','oE'];
+ const bits=[0,1],tags=['I','B','E','_','0','1','t0','t1','v','C0','C1','Z','C','+','-','u'];
  for(const b of bits){for(let flags=0;flags<16;flags++)tags.push('S'+b+':'+flags);for(let m=0;m<2;m++)tags.push('D'+b+':'+m)}
  const alphabet=new Set(tags);
  const sign=s=>/^S[01]:/.test(s),digit=s=>/^D[01]:/.test(s);
@@ -19,7 +19,7 @@ function sparseFrameMachine(){
   const emit=(v,u)=>next('append/'+v+'/'+u,1);
   const has=f=>sign(s)&&(flags(s)&f)!==0;
   switch(op){
-   case 'start':return s==='B'?next('parse/0/0',1):bad(s);
+   case 'start':return s==='I'?next('parse/0/0',1):bad(s);
    case 'parse':{
     const [a,o]=p.map(Number);
     if(s==='E')return a===0&&o===0?next('outInit',1):bad(s);
@@ -36,8 +36,8 @@ function sparseFrameMachine(){
    case 'annotate':return go('skip/'+p[1]+'/'+p[2],p[0],1);
    case 'skip':return next('parse/'+p.join('/'),1);
    case 'outInit':return s==='_'?go('append/B/mainNew','Z',0):bad(s);
-   case 'home':return s==='B'?next(p[0],1):next(q,-1);
-   case 'append':return s==='Z'?go('putZ/'+p[1],'o'+p[0],1):next(q,1);
+   case 'home':return s==='I'?next(p[0],1):next(q,-1);
+   case 'append':return s==='Z'?go('putZ/'+p[1],p[0],1):next(q,1);
    case 'putZ':return s==='_'?go('home/'+p[0],'Z',-1):bad(s);
    case 'mainNew':case 'mainOld':
     if(s==='E')return emit('E','halt');
@@ -45,7 +45,9 @@ function sparseFrameMachine(){
     if(s==='C0')return go(op==='mainNew'?'append/C/afterClause':'home/mainNew','C1',op==='mainNew'?1:-1);
     return next(q,1);
    case 'afterClause':return s==='E'?emit('E','halt'):next('mainNew');
-   case 'halt':return next('done');
+   case 'halt':return s==='E'?next('clearOutputEnd',1):next(q,1);
+   case 'clearOutputEnd':return s==='Z'?go('seekOutputB','_',-1):next(q,1);
+   case 'seekOutputB':return s==='B'?next('done'):next(q,-1);
    case 'current':
     if(has(A))return emit(s[1]==='1'?'+':'-','findRep');
     return next(q,1);
@@ -90,7 +92,7 @@ function sparseFrameMachine(){
 }
 
 function runSparse(P,w,cap=100000000){
- const tape=new Map([[0,'B'],...w.map((b,i)=>[i+1,String(b)]),[w.length+1,'E']]);
+ const tape=new Map([[0,'I'],...w.map((b,i)=>[i+1,String(b)]),[w.length+1,'E']]);
  let q='start',h=0,steps=0,extent=0;
  while(q!=='done'&&q!=='reject'&&steps<cap){
   if(h<0)throw Error('left frame escape '+q);
@@ -104,10 +106,10 @@ function runSparse(P,w,cap=100000000){
    original.push(s.startsWith('t')?Number(s[1]):s.startsWith('S')||s.startsWith('D')?1:0)
   }
   for(let i=w.length+2;i<=extent;i++){
-   const s=tape.get(i);if(s==='Z')break;if(!s?.startsWith('o'))throw Error('output gap');frame.push(s.slice(1))
+   const s=tape.get(i);if(s==='_'||s===undefined)break;frame.push(s)
   }
  }
- return {q,steps,extent,frame,original}
+ return {q,steps,extent,frame,original,head:h}
 }
 
 function sparseCampaign(compact,encode){
@@ -120,8 +122,8 @@ function sparseCampaign(compact,encode){
   const frame=['B'];for(const c of ref.out){frame.push('C');for(const l of c)frame.push(l>0?'+':'-',...Array(Math.abs(l)-1).fill('u'),'v')}frame.push('E');
   ck(JSON.stringify(frame)===JSON.stringify(r.frame),'frame '+JSON.stringify({w,frame,actual:r.frame}));
   ck(JSON.stringify(w)===JSON.stringify(r.original),'source bits retained');
-  ck(r.extent<=w.length+frame.length+2,'physical extent');
-  ck(r.steps<=100*(w.length+1)**5,'conservative work envelope control');
+  ck(r.extent<=w.length+frame.length+2&&r.head===w.length+2,'physical extent and canonical entry');
+  ck(r.steps<=200*(w.length+1)**4,'conservative work envelope control');
   valid++;sourceBits+=w.length;outputCells+=frame.length;maxSteps=Math.max(maxSteps,r.steps);maxExtent=Math.max(maxExtent,r.extent)
  }
  for(let n=0;n<=12;n++)for(let j=0;j<2**n;j++)check(Array.from({length:n},(_,i)=>j>>i&1));
@@ -134,5 +136,61 @@ function sparseCampaign(compact,encode){
  }
  return {valid,invalid,sourceBits,outputCells,maxSteps,maxExtent,states:P.states.length,symbols:P.tags.length,rules:P.rules.size}
 }
-module.exports={sparseFrameMachine,runSparse,sparseCampaign};
-if(require.main===module){const {compact,encode}=require('./check_pnp_terminal_pequalnp_sparse_word.js');console.log(JSON.stringify(sparseCampaign(compact,encode)))}
+
+/* State-disjoint composition, on the SAME physical tape. The sparse
+   phase leaves its head at the literal B of the new frame and clears Z.
+   The canonical phase starts there, with no host reserialization. */
+function sparseCallMachine(P,C){
+ const tags=[...new Set([...P.tags,'_',...C.data])],rules=new Map();
+ for(const q of P.states)for(const s of tags){
+  const z=P.rules.get(q+'|'+s);
+  rules.set('s/'+q+'|'+s,z?[z[0]==='done'?'c/'+C.entry:z[0]==='reject'?'reject':'s/'+z[0],z[1],z[2]]:['reject',s,0])
+ }
+ for(const q of C.states)for(const s of tags){
+  const z=C.rules.get(q+'|'+s);
+  rules.set('c/'+q+'|'+s,z?[z[0].startsWith('done')?z[0]:'c/'+z[0],z[1],z[2]]:['doneI',s,0])
+ }
+ return {rules,states:P.states.length+C.states.length,tags};
+}
+function sparseCallCampaign(compact,encode,canonicalStandardCall,originalCookFoldBits){
+ let seed=65002;const rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n;
+ const P=sparseFrameMachine();let checks=0,bitChecks=0,maxSteps=0,maxSparse=0,maxCall=0,counts={doneA:0,doneN:0,doneI:0};
+ const ck=(x,m)=>{if(!x)throw Error(m)};
+ for(let k=0;k<6;k++){
+  const tab=Array.from({length:3},()=>Array.from({length:3},()=>rnd(6)===0?null:[rnd(3),rnd(3),rnd(3)-1]));
+  const M={states:3,alphabet:3,zero:k%3,one:(k+1)%3,blank:(k+2)%3,initial:rnd(3),accept:rnd(3),step:(i,j)=>tab[i][j]};
+  const c=1+k%2,d=k%2,C=canonicalStandardCall(M,c,d),K=sparseCallMachine(P,C);
+  for(let z=0;z<12;z++){
+   const names=Array.from({length:1+rnd(4)},(_,i)=>Array.from({length:z<6?i:65+i},()=>rnd(2)));
+   for(const a of names)if(a.length)a[a.length-1]=1;
+   const F=Array.from({length:rnd(4)},()=>Array.from({length:rnd(3)},()=>({sign:rnd(2),digits:names[rnd(names.length)]})));
+   const w=encode(F),r=compact(w),bits=originalCookFoldBits(r.out),T=c*(bits.length+1)**d;
+   const tape=new Map([[0,'I'],...w.map((b,i)=>[i+1,String(b)]),[w.length+1,'E']]);
+   let q='s/start',h=0,t=0,sparse=0;
+   while(!q.startsWith('done')&&q!=='reject'){
+    ck(h>=0&&t<10000000,'combined bound '+q);const a=K.rules.get(q+'|'+(tape.get(h)??'_'));ck(a,'literal combined table');
+    if(q.startsWith('s/'))sparse++;
+    tape.set(h,a[1]);q=a[0];h+=a[2];t++
+   }
+   const sim=new Map(bits.map((b,i)=>[i,b?M.one:M.zero]));let v=M.initial,p=0,complete=true;
+   for(let i=0;i<T;i++){const a=tab[v][sim.get(p)??M.blank];if(!a){complete=false;break}v=a[0];sim.set(p,a[1]);p+=a[2]}
+   const want=!complete?'doneI':v===M.accept?'doneA':'doneN';
+   ck(q===want,'actual combined outcome');
+   for(let i=1;i<=w.length;i++){const s=tape.get(i);ck((s.startsWith('t')?Number(s[1]):s.startsWith('S')||s.startsWith('D')?1:0)===w[i-1],'original sparse source preserved')}
+   let frameLen=2;for(const clause of r.out){frameLen++;for(const l of clause)frameLen+=Math.abs(l)+1}
+   const start=w.length+2+frameLen-1;
+   ck(bits.every((b,i)=>tape.get(start+1+i)==='I'+b),'literal canonical word');
+   const home=start+bits.length+T+3;let vh=null;
+   for(let j=0;j<=Math.max(bits.length-1,T);j++){
+    const a=C.core.parse(tape.get(home+j)??'_');
+    if(j===0){ck(a[0]==='H'&&a[1]===(sim.get(0)??M.blank),'home');if(a[2])vh=0}
+    else{ck(a[0]==='P'&&a[1]===(sim.get(j)??M.blank)&&a[2]===(sim.get(-j)??M.blank),'paired tape');if(a[3])vh=a[3]===1?j:-j}
+   }
+   ck(vh===p,'virtual head');
+   checks++;bitChecks+=bits.length;counts[q]++;maxSteps=Math.max(maxSteps,t);maxSparse=Math.max(maxSparse,sparse);maxCall=Math.max(maxCall,t-sparse)
+  }
+ }
+ return {checks,bitChecks,counts,maxSteps,maxSparse,maxCall}
+}
+module.exports={sparseFrameMachine,runSparse,sparseCampaign,sparseCallMachine,sparseCallCampaign};
+if(require.main===module){const {compact,encode}=require('./check_pnp_terminal_pequalnp_sparse_word.js');const {canonicalStandardCall,originalCookFoldBits}=require('./check_pnp_terminal_archive_compiler.js');console.log(JSON.stringify({sparse:sparseCampaign(compact,encode),call:sparseCallCampaign(compact,encode,canonicalStandardCall,originalCookFoldBits)}))}
