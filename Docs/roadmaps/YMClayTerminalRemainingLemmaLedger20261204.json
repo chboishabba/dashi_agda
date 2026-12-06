@@ -1360,5 +1360,24 @@
     "scope": "Literal donor symbolic coefficient formula and native periodic placement/power compiler; exact periodic two-copy alternating swap-sector trace and joint weighted soft spectral cut.",
     "remaining": "A/C actual common coefficient, scalar/group/entry and normalized source-law contact/Gram/time semantics; B actual normalized marked Hilbert-Schmidt bounds and joint soft exclusion in original ordered limits (or existing alternative), independent P16 halo acceptance. Both Clay flags false.",
     "verification": "10636 exact local assertions PASS, executed blob equals committed blob; no Agda/Lean/lake, CI or continuous Wilson integration."
+  },
+  "P18": {
+    "proof": "d46bde3723e2a106b839d215b37537cdc9aaf487",
+    "native": [
+      "39d8be4c3585aa15fab4c9b1c7cee26097ceba3d",
+      "64f61b4c0909d76c043b0130dfcad6715044ec31"
+    ],
+    "donor": "820ba68880b2c228830ab798a387e807efe07",
+    "script": "82f94ef2525cf31fa876ed93eb547aa1be8a801f",
+    "scriptBlob": "ae34f0da5511feca46628c42b01a8a5c77c8988d",
+    "scope": "All-word calibrated native/donor source proofs; same-period reflected covariance pays reference normalization; relative spectral measure recovered in actual ordered limits; plateau removed by actual P3.",
+    "remaining": {
+      "A": "Actual common scalar/group/entry/coefficient and normalized measure interpretation, native extended/contact and selected reflected/translated Gram, kernel replay.",
+      "B": "P45 nonperturbative positive low-relative-frequency exclusion on actual dense words at physical scale (or equivalent P3), actual all-group source and analytic acceptance.",
+      "C": "Same actual field-word/domain/adjoint and contact correspondence, accepted Ward/trace/AF/OPE scope, kernel replay; independent of B."
+    },
+    "verification": "26640 locally executed exact rational assertions PASS; readback blob matches. No continuous Wilson integration, kernel or CI.",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
