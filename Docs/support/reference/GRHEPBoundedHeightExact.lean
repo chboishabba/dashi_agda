@@ -248,4 +248,128 @@ theorem boundedHeight_of_epCount (Z : ZeroConfig) (q : ℕ) {x U : ℝ}
     (mul_le_mul_of_nonneg_left (hcount (5/7) le_rfl) (by norm_num))
     (div_le_div_of_nonneg_right (hcount U hU) hU0.le)) hInt
 
+
+-- Literal primitive for the Bennett–Martin–O'Bryant–Rechnitzer envelope
+-- divided by height squared. Keep the negative endpoint residual.
+def epCountLog (q : ℕ) : ℝ := Real.log ((q:ℝ)/(2*Real.pi))
+
+def epCountPrimitive (q : ℕ) (t : ℝ) : ℝ :=
+  ((Real.log t)^2/2+(epCountLog q-1)*Real.log t)/Real.pi -
+    (0.247*(epCountLog q+Real.log t+1)+6.894)/t
+
+theorem epCountEnvelope_expand {q : ℕ} (hq : 0 < q) {t : ℝ} (ht : 0 < t) :
+    epCountEnvelope q t =
+      t/Real.pi*(Real.log t+epCountLog q-1)+
+        0.247*(Real.log t+epCountLog q)+6.894 := by
+  have hqR : (0:ℝ) < q := by exact_mod_cast hq
+  have hp : 0 < 2*Real.pi := by positivity
+  have h1 : Real.log ((q:ℝ)*t/(2*Real.pi)) =
+      Real.log t+epCountLog q := by
+    unfold epCountLog
+    rw [Real.log_div (mul_ne_zero hqR.ne' ht.ne') hp.ne',
+      Real.log_mul hqR.ne' ht.ne',Real.log_div hqR.ne' hp.ne']
+    ring
+  have h2 : Real.log ((q:ℝ)*t/(2*Real.pi*Real.exp 1)) =
+      Real.log t+epCountLog q-1 := by
+    have he : (q:ℝ)*t/(2*Real.pi*Real.exp 1) =
+        ((q:ℝ)*t/(2*Real.pi))/Real.exp 1 := by ring
+    rw [he,Real.log_div (div_ne_zero (mul_ne_zero hqR.ne' ht.ne') hp.ne')
+      (Real.exp_pos 1).ne',Real.log_exp,h1]
+  unfold epCountEnvelope
+  rw [h1,h2]
+
+theorem epCountPrimitive_hasDeriv {q : ℕ} (hq : 0 < q) {t : ℝ} (ht : 0 < t) :
+    HasDerivAt (epCountPrimitive q) (epCountEnvelope q t/t^2) t := by
+  let K := epCountLog q
+  have hl := Real.hasDerivAt_log ht.ne'
+  have h1 := (((hl.pow 2).div_const 2).add (hl.const_mul (K-1))).div_const Real.pi
+  have h2 := (((hl.add_const (K+1)).const_mul (0.247:ℝ)).add_const
+    (6.894:ℝ)).div (hasDerivAt_id t) ht.ne'
+  have H := h1.sub h2
+  convert H using 1
+  · funext v
+    unfold epCountPrimitive
+    dsimp [K]
+    ring
+  · rw [epCountEnvelope_expand hq ht]
+    dsimp [K]
+    field_simp [ht.ne',Real.pi_ne_zero] <;> ring
+
+theorem epCountEnvelope_div_continuousOn {q : ℕ} (hq : 0 < q)
+    {a U : ℝ} (ha : 0 < a) :
+    ContinuousOn (fun t => epCountEnvelope q t/t^2) (Icc a U) := by
+  have hlog : ContinuousOn Real.log (Icc a U) :=
+    fun t ht => (Real.continuousAt_log (ha.trans_le ht.1).ne').continuousWithinAt
+  have h1 : ContinuousOn (fun t : ℝ =>
+      (t/Real.pi*(Real.log t+epCountLog q-1)+
+      0.247*(Real.log t+epCountLog q)+6.894)/t^2) (Icc a U) := by
+    apply ContinuousOn.div
+    · exact (((continuousOn_id.div_const Real.pi).mul
+          ((hlog.add continuousOn_const).sub continuousOn_const)).add
+          (continuousOn_const.mul (hlog.add continuousOn_const))).add continuousOn_const
+    · exact continuousOn_id.pow 2
+    · intro t ht
+      exact pow_ne_zero _ (ha.trans_le ht.1).ne'
+  apply h1.congr
+  intro t ht
+  rw [epCountEnvelope_expand hq (ha.trans_le ht.1)]
+
+theorem epCountEnvelope_integral {q : ℕ} (hq : 0 < q)
+    {a U : ℝ} (ha : 0 < a) (hU : a ≤ U) :
+    (∫ t in Icc a U, epCountEnvelope q t/t^2) =
+      epCountPrimitive q U-epCountPrimitive q a := by
+  rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le hU]
+  apply intervalIntegral.integral_eq_sub_of_hasDerivAt
+  · intro t ht
+    rw [uIcc_of_le hU] at ht
+    exact epCountPrimitive_hasDeriv hq (ha.trans_le ht.1)
+  · exact (epCountEnvelope_div_continuousOn hq ha).intervalIntegrable_of_Icc hU
+
+-- The exact residual -0.247/U survives the two endpoint contributions.
+theorem epCount_endpoint_cancel {q : ℕ} (hq : 0 < q) {U : ℝ} (hU : 0 < U) :
+    epCountEnvelope q U/U+epCountPrimitive q U =
+      ((Real.log U)^2/2+epCountLog q*Real.log U+epCountLog q-1)/Real.pi
+        -0.247/U := by
+  rw [epCountEnvelope_expand hq hU]
+  unfold epCountPrimitive
+  field_simp [hU.ne',Real.pi_ne_zero] <;> ring
+
+def epHeightBudget (q : ℕ) (U : ℝ) : ℝ :=
+  (3/5:ℝ)*epCountEnvelope q (5/7)-epCountPrimitive q (5/7)+
+    ((Real.log U)^2/2+epCountLog q*Real.log U+epCountLog q-1)/Real.pi
+    -0.247/U
+
+-- Exact evaluated Lemma 30 receiver. Only the sharp count authority and
+-- GRH remain analytic premises; no integral or free scalar majorant.
+theorem boundedHeight_of_epCount_evaluated (Z : ZeroConfig) (q : ℕ)
+    {x U : ℝ} (hq : 0 < q) (hx : 0 < x) (hU : (5/7:ℝ) ≤ U)
+    (hline : ∀ ρ ∈ Z.carrier, ρ.re = 1/2)
+    (hcount : EPCountSource Z q) :
+    ‖∑ ρ ∈ closedHeightZeros Z U, (Z.mult ρ:ℂ)*((x:ℂ)^ρ/ρ)‖ ≤
+      Real.sqrt x*epHeightBudget q U := by
+  have ha : (0:ℝ) < 5/7 := by norm_num
+  have h := boundedHeight_of_epCount Z q hx hU hline hcount
+    ((epCountEnvelope_div_continuousOn hq ha).integrableOn_compact isCompact_Icc)
+  rw [epCountEnvelope_integral hq ha hU] at h
+  have he := epCount_endpoint_cancel hq (ha.trans_le hU)
+  unfold epHeightBudget
+  apply h.trans
+  apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg x)
+  linarith [he]
+
+-- Instantiate on the actual primitive L-zero configuration and actual
+-- analytic order multiplicity, without an alternate count semantics.
+theorem primitive_epHeightBudget {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1 < q) (hp : χ.IsPrimitive)
+    {x U : ℝ} (hx : 0 < x) (hU : (5/7:ℝ) ≤ U)
+    (hGRH : ∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2)
+    (hcount : EPCountSource (LZeros (LSeam_of hq hp)) q) :
+    ‖∑ ρ ∈ closedHeightZeros (LZeros (LSeam_of hq hp)) U,
+      (zeroMultL χ ρ:ℂ)*((x:ℂ)^ρ/ρ)‖ ≤ Real.sqrt x*epHeightBudget q U := by
+  apply boundedHeight_of_epCount_evaluated (LZeros (LSeam_of hq hp)) q
+    (by omega) hx hU _ hcount
+  intro ρ hρ
+  exact hGRH ρ (by simpa only [LZeros_carrier,Set.mem_setOf_eq] using hρ)
+
+
 end Dashi.GRHEPBoundedHeightExact
