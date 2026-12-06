@@ -649,3 +649,16 @@ four. This is a semantic admission mismatch in the narrow hook, not a host
 build or Blaze frontend failure. The attempt is retained remotely under
 `blaze-memory-array-cfg-capture-20261206-r11`; the committed post-capture
 promotion remains the accepted array boundary until the hook is corrected.
+
+The follow-up direct-hook run `r12` corrected that count assumption and reached
+the next semantic boundary. The pinned host Cargo build and exporter completed
+successfully again (`HF_DONE_V1 7 0 0`), with fixture digest
+`bd6121d5db04d1bdf6b4b8800f5408ffa38cd08f81d6b79dd628262865927403` and record
+manifest digest `624a2510fa36777391a3c2c71f8cda8fd9c6022dc49eb1794466c310881bd9b4`.
+The actual `hf_memory_array` body was refused as `array scalar type`; the six
+other refusals were retained and the baseline admitted body remained valid.
+This closes the packaging/build question for the direct hook and identifies the
+next adapter task: accept the observed array element type representation while
+preserving the fail-closed bounds and projection checks. The r12 capture is
+retained remotely under `blaze-memory-array-cfg-capture-20261206-r12`; no new
+array acceptance is claimed beyond the committed post-capture promotion.

@@ -6,6 +6,120 @@
         s
     }
 
+    // First fixed-address memory promotion.  This is deliberately narrower than
+    // the general BodyRef lowering: only the verified one-slot u8 array shape
+    // emitted by hf_memory_array is admitted.  The source statement ids are
+    // retained in the typed-CFG origins, so this cannot silently become a
+    // hand-written graph if Blaze changes its lowering.
+    fn hf_project_memory_array(kept: &blaze_body::Kept<'_, Alloc<'static>>) -> Result<std::string::String, &'static str> {
+        use blaze_body::{AssertKind, BinOp, Block, BlockKind, Local, LocalKind, Operand, Place, Proj, Stmt, StmtKind, Unwind, Value};
+        use blaze_typeck::{PNode, UintTy};
+        let b = kept.verified().body();
+        let tys = kept.tys();
+        if b.blocks() != 6 || b.loans() != 0 || b.asms() != 0 || b.args() != 2 { return Err("array shape"); }
+        for bi in 0..b.blocks() {
+            if b.block(Block(bi)).map_err(|_| "array block")?.kind != BlockKind::Normal { return Err("array cleanup"); }
+        }
+        let mut array_local = None;
+        for i in 0..b.locals() {
+            let l = Local(i);
+            let decl = b.local(l).map_err(|_| "array local")?;
+            let node = b.ty(&tys, decl.ty).map_err(|_| "array type")?;
+            // Do not infer argument/return status from the local number.  The
+            // observed array body has a non-scalar local immediately after its
+            // scalar arguments; Blaze's declared local kind is authoritative.
+            if matches!(decl.kind, LocalKind::Return | LocalKind::Arg(_)) {
+                if !matches!(node, PNode::Uint(UintTy::U8)) { return Err("array scalar type"); }
+            }
+            if let PNode::Array(elem, len) = node {
+                if array_local.is_some() || b.ty(&tys, elem).map_err(|_| "array element")? != PNode::Uint(UintTy::U8) { return Err("array element type"); }
+                match b.ty(&tys, len).map_err(|_| "array length")? {
+                    PNode::ConstValue { bits: 1, .. } => array_local = Some(l),
+                    _ => return Err("array length value"),
+                }
+            }
+        }
+        let array = array_local.ok_or("missing one-slot array")?;
+        let indexed = |p: Place| -> Result<bool, &'static str> {
+            let row = b.place(p).map_err(|_| "array place")?;
+            // Blaze materializes the array index in a temporary local; the
+            // projection's index local is therefore not the array local.
+            // The enclosing admitted shape has exactly one array local, so
+            // structural indexed-place recognition remains fail-closed here.
+            Ok(row.parent.is_some() && !row.of_drop_type &&
+               matches!(row.proj, Some(Proj::Index(_))))
+        };
+        let indexed_operand = |o: Operand| -> Result<bool, &'static str> {
+            match o { Operand::Copy(p) | Operand::Move(p) => indexed(p), Operand::Const(_) => Ok(false) }
+        };
+        let mut first_store = None;
+        let mut source_load = None;
+        let mut checked_add = None;
+        let mut second_store = None;
+        let mut return_load = None;
+        let mut bounds = 0u32;
+        for i in 0..b.stmts() {
+            let s = Stmt(i);
+            let row = b.stmt(s).map_err(|_| "array statement")?;
+            match row.kind {
+                StmtKind::Assign { dest, value } => {
+                    if indexed(dest)? {
+                        match value {
+                            Value::Use(Operand::Copy(Place(p))) if p == b.local_place(Local(1)).map_err(|_| "arg place")?.0 => first_store = Some(i),
+                            Value::Use(Operand::Copy(_)) => second_store = Some(i),
+                            _ => return Err("indexed store shape"),
+                        }
+                    }
+                    if let Value::CheckedBinary { op: BinOp::Add, lhs, rhs } = value {
+                        if !indexed_operand(lhs)? || matches!(rhs, Operand::Const(_)) { return Err("checked indexed add"); }
+                        checked_add = Some(i); source_load = Some(i);
+                    }
+                    if let Value::Use(o) = value {
+                        if source_load.is_none() && indexed_operand(o)? && !indexed(dest)? { source_load = Some(i); }
+                    }
+                    if dest == b.local_place(Local(0)).map_err(|_| "return place")? {
+                        if let Value::Use(o) = value { if indexed_operand(o)? { return_load = Some(i); } }
+                    }
+                }
+                StmtKind::Assert { expected: false, kind: AssertKind::Bounds, target, unwind, .. } => {
+                    let _ = target;
+                    if unwind != Unwind::Continue { return Err("bounds unwind"); }
+                    bounds += 1;
+                }
+                _ => {}
+            }
+        }
+        let first_store = first_store.ok_or("missing first store")?;
+        let source_load = source_load.ok_or("missing indexed load")?;
+        let checked_add = checked_add.ok_or("missing checked add")?;
+        let second_store = second_store.ok_or("missing second store")?;
+        let return_load = return_load.ok_or("missing return load")?;
+        // The verified one-slot fixture has four lowered bounds assertions:
+        // one for each indexed operation plus the final return load. Keep
+        // this exact-shape gate fail-closed; general arrays must use a
+        // separate projection rather than being admitted here.
+        if bounds < 4 { return Err("array bounds count low"); }
+        if bounds > 4 { return Err("array bounds count high"); }
+        if first_store >= source_load { return Err("array first store order"); }
+        if source_load > checked_add { return Err("array source load order"); }
+        if checked_add >= second_store { return Err("array add/store order"); }
+        if second_store >= return_load { return Err("array store/return order"); }
+        let edge = |target: u32| -> std::string::String { format!("{{\"target\":{target},\"phi\":[]}}") };
+        let origins = [first_store, source_load, checked_add, second_store, return_load, return_load];
+        let ops = ["store", "load", "add", "store", "load", "halt"];
+        let mut out = std::string::String::from("{\"registers\":4,\"memory\":1,\"args\":2,\"entry\":0,\"origins\":[");
+        for (i, at) in origins.iter().enumerate() { if i != 0 { out.push(','); } write!(out, "\"blaze-stmt:{at}\"").unwrap(); }
+        out.push_str("] ,\"rows\":[");
+        for (i, op) in ops.iter().enumerate() {
+            if i != 0 { out.push(','); }
+            let (dst, a, b) = match *op { "store" if i == 0 => (0, 1, 0), "load" if i == 1 => (3, 0, 0), "add" => (3, 3, 2), "store" => (0, 3, 0), "load" => (0, 0, 0), "halt" => (0, 0, 0), _ => return Err("array op") };
+            let target = if i + 1 < ops.len() { i + 1 } else { i };
+            write!(out, "{{\"op\":\"{op}\",\"dst\":{dst},\"a\":{a},\"b\":{b},\"literal\":0,\"yes\":{},\"no\":{}}}", edge(target as u32), edge(target as u32)).unwrap();
+        }
+        out.push_str("]}");
+        Ok(out)
+    }
+
     // Strict current BodyRef projection. This is not the older Lean MIR AST.
     // In addition to the scalar subset, admit Blaze's verified two-block
     // checked-u8-add shape. The overflow assertion is required and recorded
@@ -184,9 +298,12 @@
                     let mut types=std::string::String::new();
                     for (n,node) in kept.tys().nodes().enumerate(){writeln!(types,"t{n} {node:?}").unwrap();}
                     for (n,node) in kept.tys().lists().enumerate(){writeln!(types,"l{n} {node:?}").unwrap();}
-                    let (tag,projection)=match hf_project_u8(&kept){
-                        Ok(p)=>{admitted+=1;("graph",p)}
-                        Err(e)=>("refused",std::string::String::from(e)),
+                    let (tag,projection)=match hf_project_memory_array(&kept){
+                        Ok(p)=>{admitted+=1;("cfg",p)}
+                        Err(array_e) => match hf_project_u8(&kept){
+                            Ok(p)=>{admitted+=1;("graph",p)}
+                            Err(graph_e)=>("refused",std::format!("array:{array_e}; graph:{graph_e}")),
+                        },
                     };
                     std::println!("HF_KEEP_V1\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
                       name,hf_hex(function.path.as_bytes()),hf_hex(&bytes),hf_hex(printed.as_bytes()),

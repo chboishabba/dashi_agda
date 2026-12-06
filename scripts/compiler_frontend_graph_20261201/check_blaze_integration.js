@@ -8,7 +8,8 @@ const fixtures={
  hf_identity:{inputs:[[0],[1],[42],[255]],want:([a])=>a},
  hf_literal:{inputs:[[]],want:()=>42},
  hf_branch:{inputs:[[0,255],[1,42],[255,0]],want:([a,b])=>a===0?b:a},
- hf_loop:{inputs:[[0],[1],[255]],want:()=>0}
+ hf_loop:{inputs:[[0],[1],[255]],want:()=>0},
+ hf_memory_array:{inputs:[[0,0],[1,2],[42,7],[127,128]],want:([a,b])=>(a+b)&255}
 };
 const receipt={schema:"hf-blaze-integration-v1",upstream:m.source_blob,rows:[],missing:[]};
 let serial=0;
@@ -36,7 +37,7 @@ for(const entry of m.records){
  assert(/^\d{4}$/.test(entry.id));
  const dir=path.join(records,entry.id);
  for(const [name,hash] of Object.entries(entry.hashes)){
-  assert(/^(kept\.bin|body\.txt|types\.txt|projection\.txt|graph\.json|graph\.bin)$/.test(name));
+  assert(/^(kept\.bin|body\.txt|types\.txt|projection\.txt|graph\.json|graph\.bin|cfg\.json)$/.test(name));
   assert.equal(crypto.createHash("sha256").update(fs.readFileSync(path.join(dir,name))).digest("hex"),hash);
  }
  if(entry.rung!=="hf-u8")continue;
@@ -44,7 +45,7 @@ for(const entry of m.records){
  const spec=fixtures[name],row={name,id:entry.id,status:"pending",checks:[]};
  receipt.rows.push(row);
  try{
-  const g=L.lower(fs.readFileSync(path.join(dir,"body.txt"),"utf8"),fs.readFileSync(path.join(dir,"types.txt"),"utf8"));
+  const g=entry.projection==="cfg" ? C.validate(JSON.parse(fs.readFileSync(path.join(dir,"cfg.json"),"utf8"))) : L.lower(fs.readFileSync(path.join(dir,"body.txt"),"utf8"),fs.readFileSync(path.join(dir,"types.txt"),"utf8"));
   if(name==="hf_branch")assert(g.rows.some(r=>r.op==="branchZero"),"actual branch absent");
   if(name==="hf_loop")assert(hasCycle(g),"actual recurrent CFG absent");
   fs.writeFileSync(path.join(out,entry.id+"-cfg.json"),JSON.stringify(g,null,2)+"\n");
@@ -55,7 +56,7 @@ for(const entry of m.records){
    const end=call(typed,program,"1000",...input.map(String));assert(end.verified);assert.equal(end.status,"halted");assert.equal(end.registers[0],want);
    for(const k of Object.keys(js))assert.deepEqual(end[k],js[k],k);
    if(name==="hf_branch"||name==="hf_loop")assert(end.microclock>0,"no FRACTRAN transitions exercised");
-   if(entry.projection==="graph"){
+  if(entry.projection==="graph"){
     const pure=JSON.parse(fs.readFileSync(path.join(dir,"graph.json"),"utf8"));assert.equal(F.evaluate(pure,input).value,want);
     call(hf,"init","graph",stem+".graph.ck",path.join(dir,"graph.bin"),...input.map(String));
     assert.equal(call(hf,"resume","graph",stem+".graph.ck","1000").output,want);
