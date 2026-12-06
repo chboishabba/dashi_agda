@@ -1,3 +1,5 @@
 # Directional source-declaration manifest revision — 6 December 2026
 
 77 existing rows retained; 24 actual named declarations inspected in eight source owners and added to the existing generator, with status source-written-kernel-pending. Canonical and compatibility JSON/Markdown/TSV outputs updated deterministically from the same row data, preserving the old rows. Previous JSON rendering and generator row-count checked. This is source-declaration verification, not Agda elaboration; complete local generator replay and native acceptance remain pending. No CI initiated.
+
+Final consistency pass: all 101 generator row literals match the JSON rows exactly; canonical and compatibility rows match; canonical Markdown/TSV and compatibility TSV reproduce from the same rows. The historical compatibility Markdown header differed from the generator output and was normalized to the canonical rendering. This is a deterministic content check, not a local execution of the complete Python generator or an Agda kernel check.
