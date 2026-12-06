@@ -1380,5 +1380,22 @@
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false,
     "donorSignedGeometry": "363996a47f9ab97e8f4fdba0c97a85f40a2fe227"
+  },
+  "P19": {
+    "manuscript": "9d676ba156d5c8baf9bd7d8669dca2fd2ae04962",
+    "sameWitnessOPE": "ece8f7d029df2ed254f29536f1e1c42bd02367f7",
+    "reviewedDonor": {
+      "A": "Externally assessed existence on own exact witness",
+      "B": "Open: positive physical mass gap on same selected H; common phase P3/P45 sufficient not mandatory",
+      "C": "Reviewed registered fields, Ward, leading trace, same source OPE; adapter source-written, not replayed; broader matching separate"
+    },
+    "native": {
+      "A": "Open native common interpretation and selected extended Gram",
+      "B": "Open physical producer and same-H native acceptance",
+      "C": "Open native field/domain/contact correspondence"
+    },
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false,
+    "verification": "Source audit only; no new kernel execution or physical estimate."
   }
 }
