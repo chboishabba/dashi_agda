@@ -1904,3 +1904,64 @@ Extended the EXISTING original variable-periodic gauge owner YMClaySUNVariablePe
 Local exact execution scripts/check_ym_selected_periodic_calendar.py 194465e1422044357d6054adb4f61d90c99c636a: 13928 assertions PASS under 90s, executed/readback blob 24d4f42c41942a5a03b276e21c36e4b05b333efd identical. Covers every binary assignment on one-axis even cycles 4,6,8,10 and all seam reflections, 4D face dissemination at sides 4,6,10,12, integer common-base log-cost envelopes. Does not test actual continuous Haar, analytic halo localization, exported donor coefficients or physical contraction. Agda and Lean unavailable locally; no kernel acceptance or CI. Classical RP/chessboard, Wilson/Balaban, pinned donor and review, original DASHI and separate JMD attribution retained. No master write/merge. Both Clay flags false.
 
 P0: A literal source and polynomial readout/slot support implemented, actual export/selected native interpretation and acceptance open. B actual all-even periodic sparse estimate and calendar polynomial growth now established on the matched selected schedule; direct residual localization uses existing conditional proof, leaving surviving retained physical decay and analytic acceptance. Stationary route's collective residual coercivity, finite retained window and selected order weld still unpaid if choosing that alternative. C same selected intrinsic field/current and nontriviality dictionary, actual AF/OPE acceptance separate; no added metric terminal. Neither B nor literal Clay completed.
+
+
+## P.17 Terminal A/B/C — actual sparse coefficient export and periodic charged two-arc spectral cut (2026-12-06)
+
+Entry #1557 607ac29717426c8ba716012e0d0fb5a03bff001a; #1536 ec1d8d9d21bf6140a393e65d0f344e37533f487f; #1444 96f0a045b9abbacdc861fd72750a67ae1987ea62; #1567 b7519d8b77bb11dbf15c0e9c895a047f7e7dc7f5; #1576 8a36d41486f2e78555779da6ddd5181dd5d564aa. Reuse actual finite periodic transfer §2, swap-odd stationary sector §13, P.3 decrement and P.16 calibrated periodic localization. The new cut is on the original finite periodic law, not a substitution of the stationary extraction or a proof of a gap.
+
+### P.17.1 A/C — literal coefficient and cover placement compilation
+
+Reopened pinned donor 3456e5e75cf8d4cd558955a5c7638fba2d68f464 YM/Source/Local.lean (SectionData.evalC, evaluate, places, entry), YM/Source/Insertion.lean (initial, cylinder), YM/Source/Construction.lean (Family.O), YM/Extraction/LatticeFamily.lean (Family.seen) and WilsonBridge.lean (law_eq, moment_eq, smear_eq, fromWilson). For actual token t of degree d=t.1 at N,p set
+
+    P = (C.localSection d).evalC ((C.labels.level d).scaled
+          (C.path.levels.clock.threshold N)^(-1)
+          ((C.factory d N p).terminal.symm t.2)),
+    s = ((C.S.a N : Complex)^d)^(-1).
+
+No fitted coefficients, basis truncation, or reselected normalization. P is the actual finite MvPolynomial (the underlying coefficients may be noncomputable complex numbers). At anchor o, evaluate each source slot i using the actual positive edge (wrap(offset)+o, axis), matrix row/column and star bit. The actual insertion is
+    C.seen(t,o,U) = s * sum_(e in support(P)) coeff(P,e)
+                      * prod_(i in support(e)) entry(expandAt(o,U),i)^(e_i).
+Zero powers are omitted, repeated powers are repeated occurrences, and the outer s is retained. This is a finite symbolic export, NOT a claim of computable exact rational/JSON export of the noncomputable donor family. A donor-side Lean theorem source is written in Artifacts/ym-terminal-frontier/CalibratedReadoutP17.lean against the pinned donor import, using the actual MvPolynomial evaluation expansion. It must be kernel-checked in that donor environment; no change to the upstream repository.
+
+Existing YMClaySUNVariablePeriodicGibbsGaugeExact.CalibratedEntryReadout now includes PlacedExpansion.compile, productCommutes, sumCommutes, calibratedCommutes and calibratedSupport; CoverStep, walkCover, CoverEntry, placeAt use the native periodic positive/negative step constructors at every side, including non-dyadic seams. Multiplicative.expandedPowersCommute proves the exponent-list expansion equals product-of-powers using only the stated monoid laws. NativePlaced specializes to the literal placed stencil. The required cross-language entry equality is now precisely the original residue/axis conversion, bounded row/column, conjugation and group representation equality; not a new abstract physical mark. Scalar summation/product equality under permutation requires the actual commutative complex laws, and coefficient/scale values still require a common mathematical interpretation or a rigorously certified approximation transport. The full source-law/selected contact and translated Gram correspondence is still separate. Once those agree, P.14.3 transports the SAME reconstructed field and intrinsic stress charge; no independent metric deformation is inferred.
+
+### P.17.2 B — actual periodic odd-sector trace, both arcs retained
+
+Use §2's original positive self-adjoint compact Wilson transfer K, rescaled by its positive Perron eigenvalue to P (0<=P<=I). On a finite admitted spatial torus, Z=Tr(P^L) for the actual periodic time length L, with the harmless common scalar power removed. Partition the original time circle into a marked interval of f steps, blank arc r, marked interval of g steps, blank arc s, L=f+r+g+s. For actual bounded products F,G of calibrated local marks contained in the intervals (include the entire temporal support, including both translated positions when using a difference mark), let A,B be the original interval transfer kernels with those insertions. Their unmarked versions are P^f,P^g. Conditional integration of temporal/spatial link factors on the actual intervals, including endpoints in a consistent assignment, gives
+    Z EF = Tr(A P^(r+g+s)),
+    Z EG = Tr(B P^(s+f+r)),
+    Z E(FG) = Tr(A P^r B P^s).
+At fixed cutoff compact kernels and bounded insertions give the needed Hilbert-Schmidt/trace products with nonzero padded interval lengths; no assumption of uniform bounds here. The chosen intervals and arcs are on the literal periodic torus. Both arcs are essential.
+
+On two independent copies of this SAME law, put S=P tensor P and let J swap the copies, E_+=(I+J)/2, E_-=(I-J)/2. Define
+    D_F=A tensor P^f - P^f tensor A,
+    D_G=B tensor P^g - P^g tensor B.
+Then JD_F J=-D_F and JD_G J=-D_G, while S commutes with J. Expanding the four tensor trace terms gives the exact bilinear covariance (complex conjugate one input first if the Hermitian covariance is wanted):
+    2 Z^2 Cov(F,G) = Tr(D_F S^r D_G S^s).             (P.43)
+Thus the full trace splits into precisely two alternating even/odd blocks. In particular the even-start block is
+    Tr_+(D_F^{+-} S_-^r D_G^{-+} S_+^s),
+where D^{+-}=E_+ D E_- etc; the odd-start block exchanges plus/minus. No absolute sum of all crossing plaquette costs occurs. This is a global charge label on the actual doubled transfer, not a claim that microscopic C3 or a finite ternary model equals physical time.
+
+### P.17.3 B — charged two-arc weighted soft cut
+
+Choose integers r0,s0>=1 with r>=r0,s>=s0 (fixed positive physical padding on the admitted mesh), and set in the even-start block
+    X = S_+^(s0/2) D_F^{+-} S_-^(r0/2),
+    Y = S_-^(r0/2) D_G^{-+} S_+^(s0/2).
+Positive fractional powers are on this same finite transfer. The block trace is Tr(X S_-^(r-r0) Y S_+^(s-s0)). Set eta=exp(-m a), m>0. Let Q_+,Q_- be the spectral projections of S_+,S_- on (eta,1] and H_+,H_-=I-Q_+,I-Q_- respectively. Split the spectral sum into the odd-hard term, the odd-soft/even-hard term, and the joint soft-soft term. By Hilbert-Schmidt Cauchy-Schwarz and the spectral theorem,
+    |Tr(X S_-^(r-r0) Y S_+^(s-s0))|
+      <= [eta^(r-r0)+eta^(s-s0)] ||X||_2 ||Y||_2
+         + ||Q_+ X Q_-||_2 ||Q_- Y Q_+||_2.         (P.44)
+For example in the odd-hard term the operator norm of H_- S_-^(r-r0) is at most eta^(r-r0), and all remaining projectors and powers are contractions. The soft-soft term inserts the commuting Q on each side of X,Y. The other alternating block has the identical estimate with sector roles exchanged. Divide both by 2 Z^2 (same actual period, not a shortened-period partition function). This uses the full signed marked transfer, not independent edge costs, and does NOT require eliminating the entire finite-cutoff odd soft spectrum. It only requires a joint weighted soft-sector estimate for the actual marks. In a Perron eigenbasis the odd sector eigenvalues are lambda_i lambda_j for i<j; a finite positive gap at fixed cutoff alone gives no uniform physical m.
+
+A sufficient new native B payment on the ACTUAL mesh-before-volume order is: for a common m_G>0 and actual dense reflected/decrement word class, bound ||X||_2||Y||_2/Z^2 and the exchanged-sector quantity uniformly in the ordered limits by finite mark-dependent constants (with physical padding fixed), and prove the corresponding joint soft-soft products/Z^2 vanish in that order. The two arcs must grow at least like the chosen physical separation (use suitable large original periods before the prescribed volume limit). P.44 then gives a common exponential rate on actual finite marked limits, and P.3 gives the same-H spectral exclusion with actual density and time calibration. The uniform normalized marked HS estimate and joint soft exclusion are not supplied by P.16's polynomial engineering bounds, by a finite-dimensional regression or by positive compactness. They remain physical analysis. P.16 shows that at separated marked tests the retained covariance has the same selected limit as the full covariance, conditional on acceptance of its localization proof, so P.44 applies directly to that remaining B cut without substituting a stationary cylinder. This is a sufficient alternative, not an additional Clay terminal or a claim that the required m has been found.
+
+### P.17.4 Actual physical decrement on a fixed period
+
+Translate the whole right marked interval by k steps along the blank arcs (r -> r+k, s -> s-k, keeping both arcs positive). Translation invariance keeps the same interval kernels and exact normalization. In a spectral basis for S_+,S_-, the even-start trace difference between original and translated pairing has the factor
+    lambda_-^r lambda_+^(s-k) (lambda_+^k - lambda_-^k).
+Use the swapped-sector formula for the second block. This preserves the signed decrement and avoids any change of Z or source schedule. On the joint soft window (both eigenvalues>eta), the last factor has absolute value <=1-eta^k; on either hard window use the preceding two-arc bound with the shorter arcs. In particular the equal-transfer-eigenvalue terms cancel exactly, including both eigenvalues 1. For k a tending to a fixed physical shift, the soft bound is <=1-exp(-m k a), NOT zero for fixed m. It does not rule out arbitrarily small positive energies or promote the existing inverse-square donor bound to a mass gap. The actual weighted joint soft term must be excluded or quantitatively paid. This isolates the physical obstruction without treating a finite periodic decrement as a positive stationary spectral measure. The actual selected P.3 measure has positivity only after the correct source correspondence/limits.
+
+### P.17.5 Verification and attribution
+
+Executed locally with 90s timeout scripts/check_ym_p17_calibrated_odd_trace.py: 10636 exact finite assertions PASS. Committed/readback blob 0497f8deeebb6b8aa96a3cf86b363f51eb7d46ec matches executed local Git blob. Controls use signed four-coordinate paths on sides 4,6,10,12, exact Gaussian integer multiplication and conjugation with repeated factors and outer scale, rational finite spectral comparators including a degenerate unit eigenvalue, exact two-copy trace and swap-sector splitting. They are not continuous Wilson integration, donor coefficient export execution, P.44 physical norm certification or a kernel run. Agda/Lean/lake unavailable locally; source-written only. Classical transfer and swap algebra, spectral theorem and Hilbert-Schmidt Cauchy-Schwarz retain standard attribution; donor source and existing Wilson/Luscher geometry retained. Johl Brown / DASHI research direction and native weld; JMD/meta-introspector contributions remain separately credited under DistributedEpistemicFabricSourceAtlasExact. No CI, master writes, merges or upstream donor changes. Both Clay completion flags false.
