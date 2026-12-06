@@ -1,0 +1,105 @@
+{
+  "exact_controls": 3,
+  "owner_replay": false,
+  "rows": [
+    {
+      "t": 1,
+      "k": 512,
+      "sigma": [
+        1,
+        0.2
+      ],
+      "mu": [
+        0.9311869621322159,
+        0.9021186336713328
+      ],
+      "error": 0.4414487049583258,
+      "scaled_error": 3.5315896396666053,
+      "steps": 53,
+      "refinement_error": 2.0164758751661793e-11
+    },
+    {
+      "t": 1,
+      "k": 4096,
+      "sigma": [
+        1,
+        0.2
+      ],
+      "mu": [
+        0.9311869621322159,
+        0.9021186336713328
+      ],
+      "error": 0.23308510476816272,
+      "scaled_error": 3.7293616762906026,
+      "steps": 131,
+      "refinement_error": 2.565766488160648e-10
+    },
+    {
+      "t": 1,
+      "k": 32768,
+      "sigma": [
+        1,
+        0.2
+      ],
+      "mu": [
+        0.9311869621322159,
+        0.9021186336713328
+      ],
+      "error": 0.11992862759873202,
+      "scaled_error": 3.8377160831594237,
+      "steps": 502,
+      "refinement_error": 2.79692324856029e-10
+    },
+    {
+      "t": 1.05,
+      "k": 512,
+      "sigma": [
+        0.5,
+        -1
+      ],
+      "mu": [
+        1.531879015396288,
+        0.2919664176915107
+      ],
+      "error": 0.34696678799985914,
+      "scaled_error": 2.7757343039988727,
+      "steps": 52,
+      "refinement_error": 5.446189055291484e-10
+    },
+    {
+      "t": 1.05,
+      "k": 4096,
+      "sigma": [
+        0.5,
+        -1
+      ],
+      "mu": [
+        1.531879015396288,
+        0.2919664176915107
+      ],
+      "error": 0.1739771975220657,
+      "scaled_error": 2.7836351603530507,
+      "steps": 125,
+      "refinement_error": 1.7152074205384338e-10
+    },
+    {
+      "t": 1.05,
+      "k": 32768,
+      "sigma": [
+        0.5,
+        -1
+      ],
+      "mu": [
+        1.531879015396288,
+        0.2919664176915107
+      ],
+      "error": 0.08741523010225011,
+      "scaled_error": 2.797287363272003,
+      "steps": 470,
+      "refinement_error": 1.9208740154041948e-10
+    }
+  ],
+  "scope": "sampled floating Riccati comparison of coefficient transcription; no certified rate or root exclusion from samples",
+  "physical_admission": false,
+  "uniform_all_frequency": false
+}
