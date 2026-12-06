@@ -22,7 +22,7 @@ module DASHI.Physics.YangMills.YMClaySUNVariablePeriodicGibbsGaugeExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
-open import Agda.Builtin.Nat using (Nat; suc)
+open import Agda.Builtin.Nat using (Nat; zero; suc)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; trans)
 open import DASHI.Foundations.RealAnalysisAxioms using
   (ℝ; 0ℝ; 1ℝ; _+ℝ_; _-ℝ_; _*ℝ_; -ℝ_; _<ℝ_)
@@ -527,6 +527,90 @@ module CalibratedEntryReadout
       (cong (mulC (coefficient m))
         (factorsValueCong u v (factors m) (proj₁ equal)))
       (polynomialValueCong u v rest (proj₂ equal))
+
+  ----------------------------------------------------------------------
+  -- P.17: exact placement/compilation of the donor's finite polynomial
+  -- expansion.  A donor slot can be a lifted stencil edge with row,
+  -- column and conjugation.  Placement sends it to an original positive
+  -- bond (not a retained block coordinate).  Multiplicity is expanded
+  -- before evaluation and the engineering prefactor stays outside.
+  ----------------------------------------------------------------------
+
+  module PlacedExpansion {SourceSlot : Set}
+      (place : SourceSlot → EntrySlot)
+      where
+
+    record SourceMonomial : Set where
+      field
+        sourceCoefficient : Complex
+        sourceFactors : List SourceSlot
+
+    open SourceMonomial
+
+    compileMonomial : SourceMonomial → Monomial
+    compileMonomial m = record
+      { coefficient = sourceCoefficient m
+      ; factors = Torus.map place (sourceFactors m)
+      }
+
+    compile : List SourceMonomial → List Monomial
+    compile = Torus.map compileMonomial
+
+    sourceProduct : (SourceSlot → Complex) → List SourceSlot → Complex
+    sourceProduct read [] = oneC
+    sourceProduct read (s ∷ ss) = mulC (read s) (sourceProduct read ss)
+
+    sourceSum : (SourceSlot → Complex) → List SourceMonomial → Complex
+    sourceSum read [] = zeroC
+    sourceSum read (m ∷ ms) =
+      addC (mulC (sourceCoefficient m) (sourceProduct read (sourceFactors m)))
+           (sourceSum read ms)
+
+    productCommutes : ∀ u read slots →
+      (∀ s → value u (place s) ≡ read s) →
+      factorsValue u (Torus.map place slots) ≡ sourceProduct read slots
+    productCommutes u read [] match = refl
+    productCommutes u read (s ∷ ss) match =
+      cong₂ mulC (match s) (productCommutes u read ss match)
+
+    sumCommutes : ∀ u read terms →
+      (∀ s → value u (place s) ≡ read s) →
+      polynomialValue u (compile terms) ≡ sourceSum read terms
+    sumCommutes u read [] match = refl
+    sumCommutes u read (m ∷ ms) match =
+      cong₂ addC
+        (cong (mulC (sourceCoefficient m))
+          (productCommutes u read (sourceFactors m) match))
+        (sumCommutes u read ms match)
+
+    -- The exact donor initial/cylinder prefactor (a_N^d)^(-1)
+    -- is not absorbed into coefficients by an unproved scalar law.
+    calibratedValue : Complex → GroupPeriodicLinks groupHere n →
+                      List SourceMonomial → Complex
+    calibratedValue scale u terms = mulC scale (polynomialValue u (compile terms))
+
+    calibratedCommutes : ∀ scale u read terms →
+      (∀ s → value u (place s) ≡ read s) →
+      calibratedValue scale u terms ≡ mulC scale (sourceSum read terms)
+    calibratedCommutes scale u read terms match =
+      cong (mulC scale) (sumCommutes u read terms match)
+
+    calibratedSupport : ∀ scale u v terms →
+      PolynomialAgrees u v (compile terms) →
+      calibratedValue scale u terms ≡ calibratedValue scale v terms
+    calibratedSupport scale u v terms equal =
+      cong (mulC scale) (polynomialValueCong u v (compile terms) equal)
+
+    -- Powers are explicit occurrence lists; zero exponent contributes
+    -- no slots. No idempotent/coarse support compression is permitted.
+    repeatSlot : Nat → SourceSlot → List SourceSlot
+    repeatSlot zero s = []
+    repeatSlot (suc k) s = s ∷ repeatSlot k s
+
+    expandPowers : List (SourceSlot × Nat) → List SourceSlot
+    expandPowers [] = []
+    expandPowers (p ∷ ps) =
+      Torus._++_ (repeatSlot (proj₂ p) (proj₁ p)) (expandPowers ps)
 
 -- Actual donor coefficients, group representation, complex scalar laws,
 -- polynomial export agreement, gauge covariance and admitted Haar/OS
