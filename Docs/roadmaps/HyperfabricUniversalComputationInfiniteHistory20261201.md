@@ -698,3 +698,15 @@ general array lengths and proven indices, borrow/lifetime guards, and
 unbounded calls/returns through the tape/continuation construction. The
 compiler self-execution/self-hosting path, Paper 9 acceleration, and Agda
 kernel acceptance remain downstream and unclaimed.
+
+The preconditions for the next continuation weld were independently rerun on
+the current tree. The typed source-state referee passed 4,096 nested-call
+histories, 53,248 source steps, 4,096 tamper refusals, and 8 atomic trap
+checks. The durable tape/checkpoint referee passed 6,912 tape resume cases,
+6,912 serialized histories, 6,916 tamper refusals, and 1,024-step disk tape
+and FRACTRAN continuation checks. These are foundation receipts only: the
+typed CFG FRACTRAN compiler still rejects `call` and `ret` with
+`call stack requires tape weld`. The next implementation must connect these
+existing unbounded tape/checkpoint semantics to the valuation CFG state while
+preserving atomic source-step receipts; a bounded register-stack substitute
+would not satisfy this gate.
