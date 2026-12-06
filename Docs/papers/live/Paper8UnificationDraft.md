@@ -503,7 +503,7 @@ the first-wave submissions.
 | `ClosurePipeline` | canonical quotient -> JvN -> completion -> consumer grammar | structural theorem only; no analytic Clay theorem follows from grammar alone |
 | `U-1a` | closure grammar theorem on `V/null` | each lane still needs its own hypothesis verification, including quotient-domain correctness where null directions are physical |
 | `U-1a-H` | per-lane justification surface | lane compatibility is bounded and does not substitute for Paper 1 or Paper 3 proofs; nonlinear YM requires gauge-quotient semantics before JvN |
-| cross-term nullity frontier | the one live theorem-sized unification obstruction | modulo-null gluing linearity still needs the cross-term-null / unique-continuation step; 2-homogeneity alone does not supply it |
+| cross-term nullity frontier | a live theorem-sized obstruction in the selected UCT route | modulo-null gluing linearity still needs the cross-term-null / unique-continuation step; 2-homogeneity alone does not supply it |
 | JvN recovery | canonical inner-product recovery step | requires the actual parallelogram-law and null-space / quotient hypotheses |
 | DHR consumer route | legitimate post-completion illustration | controlled consumer only; not a proof of full DHR reconstruction, internal compact-group construction, or `G_DHR ~= G_SM` |
 | empirical consumers | controlled downstream interfaces | no authority, calibration, or acceptance theorem follows automatically |

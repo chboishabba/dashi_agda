@@ -10,11 +10,11 @@
 
 ## Attributed directional completeness — 6 December 2026
 
-[Source crosswalk and antipodal-five theorem](DirectionalCompletenessSourceCrosswalk20261206.md) integrates original Basrak, Golden/von Eitzen, multisign v3, Almeida/Goulet-Ouellet/Klima and Giacobazzi/Ranzato/Scozzari attribution. Original FactorsThrough and SSP orbit owners reused. Exact local finite checks, native written only, all-magnitude/native topology outstanding.
+[Source crosswalk and antipodal-five theorem](DirectionalCompletenessSourceCrosswalk20261206.md) integrates original Basrak, Golden/von Eitzen, multisign v3, Almeida/Goulet-Ouellet/Klima and Giacobazzi/Ranzato/Scozzari attribution. Original FactorsThrough and SSP orbit owners reused. Exact local finite checks; all-rational three-sign proof bodies subsequently written, real analytic/native topology and kernel acceptance outstanding.
 
 ## Residual algebra transport — 6 December 2026
 
-[Theorem note](ResidualAlgebraTransportTheorem20261206.md): classical congruence/transport priority, exact two-observation antipodal completion, native generic law consumer, and independent exact regression. Paper 8 and Paper 10 consume the same theorem. Kernel and general native ordered parity remain open.
+[Theorem note](ResidualAlgebraTransportTheorem20261206.md): classical congruence/transport priority, exact two-observation antipodal completion, native generic law consumer, and independent exact regression. Paper 8 and Paper 10 consume the same theorem. All-rational ordered parity proof source subsequently written; real extension and kernel remain open.
 
 ## Directional arithmetic worked example — 6 December 2026
 
@@ -76,7 +76,7 @@ Paper 3 includes #1536 original signed A/B/Cauchy supplements; Paper 8 includes 
 
 ## 4 December extension: Paper 11 (P versus NP)
 
-The independent [Paper 11 — Global Compatibility, Constructive Recovery and Computational Resource Bounds](https://github.com/chboishabba/dashi_agda/blob/b59a1c49ac773ad1d1c275c3c42c0ebe5028d116/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) is now a numbered working draft. Source owner #1548, native companion #119, baseline manuscript commit 27a7fd7b, current pinned revision c90e0ab8. Twelve sections include original C/H/S statements, affine and signed recovery, the one-defect full-hull reduction, exact bidirectional projection, cumulative charged acquisition, complete-language MCSP prefix recurrence, all-address symbolic merge, actual clock and magnification boundaries, and direct inhabited-miss search. Source and reported finite controls are linked; no fresh execution or native acceptance. Paper11 remains independent of physical TOE claims and is not a fourth live core submission. The historical integrated TOE manuscript is not renumbered. Keep one canonical manuscript on its proof-owner branch, with this portfolio link. Existing paper numbering/dispositions unchanged.
+The independent [Paper 11 — Global Compatibility, Constructive Recovery and Computational Resource Bounds](https://github.com/chboishabba/dashi_agda/blob/b59a1c49ac773ad1d1c275c3c42c0ebe5028d116/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md) is now a numbered working draft. Source owner #1548, native companion #119, baseline manuscript commit 27a7fd7b, current manuscript revision b59a1c49 (c90e0ab8 is the earlier baseline). Twelve sections include original C/H/S statements, affine and signed recovery, the one-defect full-hull reduction, exact bidirectional projection, cumulative charged acquisition, complete-language MCSP prefix recurrence, all-address symbolic merge, actual clock and magnification boundaries, and direct inhabited-miss search. Source and reported finite controls are linked; no fresh execution or native acceptance. Paper11 remains independent of physical TOE claims and is not a fourth live core submission. The historical integrated TOE manuscript is not renumbered. Keep one canonical manuscript on its proof-owner branch, with this portfolio link. Existing paper numbering/dispositions unchanged.
 
 ## Original arbitrary-arity, discrete-wave and infinite-depth reuse (6 December)
 

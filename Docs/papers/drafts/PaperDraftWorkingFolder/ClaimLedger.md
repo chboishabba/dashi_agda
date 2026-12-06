@@ -4,11 +4,7 @@ Status: paper-writing claim control surface; non-promoting.
 
 ## Tier A / Paper 1 Publishability Accounting
 
-Paper 1 is publishable now only as a typed receipt-system and formalized
-foundations paper. The admissible contribution is the disciplined Agda-backed
-accounting layer: named receipt surfaces, explicit blocker surfaces, typed
-promotion boundaries, and a reproducible ledger for what has and has not been
-promoted.
+The original May publishability accounting was restricted to a typed receipt-system and formalized foundations paper. The 6 December mathematical body now additionally presents explicit directional reconstruction, partition completeness and non-descent results under their own hypotheses. These are mathematical derivations with source-written proof bodies and selected prior exact checks, not newly kernel-accepted receipts. Existing named receipt surfaces, blocker surfaces, promotion boundaries and reproducible claim provenance remain the enforcement layer. Submission readiness requires the new packaging and proof-status checks.
 
 It is not publishable as a mass-gap paper, a Standard Model derivation paper,
 or a completed physics-unification paper. Paper 1 must make no terminal claim,

@@ -43,3 +43,7 @@ Native source [PolySignArbitraryBaseResidualExact](../../DASHI/Mathematics/Cross
 ## Discrete, wave and infinite-depth ownership correction
 
 [Original arbitrary-arity / wave / infinite-depth crosswalk](PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md): the existing indexed hyperfabric, arbitrary-length anchored sign-orbit normalization, original symbolic wave payload, multiscale residual and coherent-history owners precede this work. New concrete native coefficient history and diagonal-phase transport consume them. Coordinate truncation is not cyclic ring projection; divisibility fold and conductor tower are the mathematical multiplicative route. Exact spectral support of the higher-order relation and its infinite-prefix limit are identified, with retained boundary charge needed for infinite parity. Existing Bishop analytic majorant source is the genuine donor; symbolic depth-envelope tokens are not real convergence. No generic ring/kernel/continuum promotion.
+
+## Manuscript integration and latest ownership
+
+The [standalone mathematical note](ResidualDirectionalArithmeticManuscript20261206.md) is now the reader-facing theorem sequence, consumed in Paper 8 Section 2.0 and Paper 10 Sections 1/3. The later boundary history proof source is written; generic spectral and analytic transport remain outstanding. No new native or physical acceptance is asserted.
