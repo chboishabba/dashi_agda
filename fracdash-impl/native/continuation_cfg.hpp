@@ -168,6 +168,18 @@ public:
         clock_+=t->ordinals.size();tapeCells_+=t->cells;
         path_.push_back(std::move(*t));return true;
     }
+    // Reopen at an original source boundary, including live/trapped/halted.
+    // This deliberately replays the exact prefix; no free random-access claim.
+    std::optional<T::State> point(std::size_t macro)const{
+        if(macro>path_.size())return std::nullopt;
+        Session replay(bytes_);
+        for(std::size_t i=0;i<macro;++i){
+            const auto& t=path_[i];
+            require(replay.advance(t.ordinals.size(),t.cells)&&replay.path_.back()==t,
+                    "continuation prefix replay mismatch");
+        }
+        return replay.machine_.observed();
+    }
     void write(std::ostream& out)const{
         put(out,36905);put(out,1);put(out,bytes_.size());for(auto b:bytes_)put(out,b);
         put(out,path_.size());
