@@ -79,4 +79,45 @@ theorem joint_sparse_moment (N p n : ℕ) (v : Fin n → C.book.Token)
   apply MeasureTheory.integral_congr_ae
   exact Filter.Eventually.of_forall (joint_sparse C N p n v x)
 
+
+/-- Literal integrated sparse word, with the actual original token/position
+    geometry retained. -/
+def sparseNumeric (N p : ℕ) {n : ℕ} (v : Fin n → C.book.Token)
+    (x : Fin n → Site (C.side N p)) : ℂ :=
+  ∫ U, (∏ i, sparseRead C N p (v i) (x i) U)
+    ∂YM.Wilson.law G (C.side N p) (C.beta N p)
+
+theorem sparseNumeric_eq (N p : ℕ) {n : ℕ} (v : Fin n → C.book.Token)
+    (x : Fin n → Site (C.side N p)) :
+    sparseNumeric C N p v x = C.numeric N p v x :=
+  joint_sparse_moment C N p n v x
+
+/-- Preserve the actual calibrated complex conjugation law. -/
+theorem sparse_real_eval {N p n : ℕ} (H : C.Makes)
+    (v : Fin n → C.book.Token) (hv : ∀ i, C.ref (v i).1 ≤ N)
+    (x : Fin n → Site (C.side N p)) :
+    sparseNumeric C N p (C.book.conjugate ∘ v) x =
+      star (sparseNumeric C N p v x) := by
+  simp only [sparseNumeric_eq]
+  exact C.real_eval H v hv x
+
+/-- Preserve the donor's actual signed Euclidean action, including time
+    reflection when s is the corresponding signed transformation. -/
+theorem sparse_oriented {N p n : ℕ} (H : C.Makes)
+    (v : Fin n → C.book.Token) (hv : ∀ i, C.ref (v i).1 ≤ N)
+    (s : Signed) (t : Site (C.side N p))
+    (x : Fin n → Site (C.side N p)) :
+    sparseNumeric C N p (C.book.move s ∘ v) (affine s t ∘ x) =
+      sparseNumeric C N p v x := by
+  simp only [sparseNumeric_eq]
+  exact C.oriented H v hv s t x
+
+theorem sparse_anchored {N p n : ℕ} (H : C.Makes)
+    (v : Fin n → C.book.Token) (hv : C.sufficient N v)
+    (t : Site (C.side N p)) (x : Fin n → Site (C.side N p)) :
+    sparseNumeric C N p v (fun i => x i + t) =
+      sparseNumeric C N p v x := by
+  simp only [sparseNumeric_eq]
+  exact C.anchored H v hv t x
+
 end DASHI.YMCalibratedExport
