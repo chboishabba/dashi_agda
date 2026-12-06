@@ -1213,5 +1213,14 @@
     "scope": "On the actual pinned donor's selected conserved symmetric stress, positive covariant spectral measure gives T00 variance factor |p|^4 on timelike and null shells; positive mass-squared measure locally finite. mu00(0<E<=u)<=C u^6 sigma([0,u^2]), fixed smeared T00 Dom H^-s for 0<s<3. Uniform scaled vacuum charge bound and weak convergence remove B premise from global same-H compact-word matrix-element charge limit. Explicit dyadic average squared vacuum norm <=9C/(7K), including possible null shell. Not strong convergence on all word vectors.",
     "verification": "542 local exact SymPy/Fraction controls PASS; local and committed blob hashes matched. No continuous Wilson or physical stress spectral computation, Agda or CI.",
     "remaining": "Actual common positive physical spectral threshold/exponential decrement B remains open; native field/metric/kernel correspondence, broader C normalization, actual nonlinear regular/exceptional forcing and signed marginal remain open. No gap from stress spectral upper bound."
+  },
+  "latestConservedTracePhysicalTransport": {
+    "proof": "9e5cf07187691a4f79be137f55c667b200ffbc5e",
+    "concurrent": "8db0c836243f0a1830b10f5911044d222b0a0aec",
+    "script": "b62dbe0d8d9f2a54282a215b85430bbbb7587827",
+    "receipt": "c6cc04dc705625bdff99f98e45f07fbca0999317",
+    "scope": "Actual donor trace and stress soft spectral bound, same-H global charge form without B via P.5, fixed physical unit transport and mixed word decrement weld",
+    "remaining": "Actual common physical exponential decrement, physical reference and actual mixed connected forcing if using RG, native metric/field/source and kernel acceptance. No gap claimed.",
+    "verification": "11547 local exact tensor/orbit/overlap comparators PASS; blob matched; concurrent 542 checks preserved. No continuous Wilson integration or kernel."
   }
 }
