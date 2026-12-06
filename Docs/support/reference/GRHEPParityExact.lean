@@ -106,4 +106,29 @@ theorem odd_character_card {q : ℕ} [NeZero q] (hq : 3 ≤ q) :
   have H : s.card*2 = q.totient := by exact_mod_cast hsum
   simpa [s,mul_comm] using H
 
+
+-- Actual primitive induction preserves the evaluation at the unit -1.
+-- Original level, character multiplicities and conductor remain distinct.
+theorem primitive_neg_one {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) :
+    χ.primitiveCharacter (-1) = χ (-1) := by
+  have H := DirichletCharacter.changeLevel_eq_cast_of_dvd
+    χ.primitiveCharacter χ.conductor_dvd_level (-1 : Units (ZMod q))
+  rw [χ.changeLevel_primitiveCharacter] at H
+  simpa [ZMod.cast_neg, ZMod.cast_one] using H.symm
+
+theorem primitive_odd_iff {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) :
+    χ.primitiveCharacter.Odd ↔ χ.Odd := by
+  unfold DirichletCharacter.Odd
+  rw [primitive_neg_one]
+
+theorem primitive_even_iff {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) :
+    χ.primitiveCharacter.Even ↔ χ.Even := by
+  unfold DirichletCharacter.Even
+  rw [primitive_neg_one]
+
+theorem primitive_odd_census {q : ℕ} [NeZero q] (hq : 3 ≤ q) :
+    2*((Finset.univ.filter (fun χ : DirichletCharacter ℂ q =>
+      χ.primitiveCharacter.Odd)).card) = q.totient := by
+  simpa only [primitive_odd_iff] using (odd_character_card hq)
+
 end Dashi.GRHEPParityExact

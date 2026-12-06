@@ -2,6 +2,7 @@ import GRHSharpCutoffInfiniteExact
 import GRHEPScalarExact
 import Mathlib.MeasureTheory.Integral.Bochner.Set
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! EP Lemmas 17/30: boundary-retaining finite Abel receiver on actual
 zeta23 zero carriers. The sharp count input is EP Theorem 15 (Bennett,
@@ -216,9 +217,15 @@ theorem boundedHeight_zero_norm (Z : ZeroConfig) {x U : ℝ}
       rw [cumulative_closedCount Z ht.2]
 
 -- The sharp external zero-count input, stated on the same closed carrier.
+-- The published BMOR Corollary 1.2 has log(q*t), NOT log(q*t/(2*pi)).
+-- EP arXiv v4 Theorem 15 prints the latter. Preserve the exact offset
+-- in the original expansion chart, rather than silently identifying them.
+def bmorOffset : ℝ := 0.247*Real.log (2*Real.pi)
+def bmorConstant : ℝ := 6.894+bmorOffset
+
 def epCountEnvelope (q : ℕ) (t : ℝ) : ℝ :=
   t/Real.pi*Real.log ((q:ℝ)*t/(2*Real.pi*Real.exp 1))+
-    0.247*Real.log ((q:ℝ)*t/(2*Real.pi))+6.894
+    0.247*Real.log ((q:ℝ)*t/(2*Real.pi))+bmorConstant
 
 def EPCountSource (Z : ZeroConfig) (q : ℕ) : Prop :=
   ∀ t : ℝ, 5/7 ≤ t → closedCount Z t ≤ epCountEnvelope q t
@@ -255,12 +262,12 @@ def epCountLog (q : ℕ) : ℝ := Real.log ((q:ℝ)/(2*Real.pi))
 
 def epCountPrimitive (q : ℕ) (t : ℝ) : ℝ :=
   ((Real.log t)^2/2+(epCountLog q-1)*Real.log t)/Real.pi -
-    (0.247*(epCountLog q+Real.log t+1)+6.894)/t
+    (0.247*(epCountLog q+Real.log t+1)+bmorConstant)/t
 
 theorem epCountEnvelope_expand {q : ℕ} (hq : 0 < q) {t : ℝ} (ht : 0 < t) :
     epCountEnvelope q t =
       t/Real.pi*(Real.log t+epCountLog q-1)+
-        0.247*(Real.log t+epCountLog q)+6.894 := by
+        0.247*(Real.log t+epCountLog q)+bmorConstant := by
   have hqR : (0:ℝ) < q := by exact_mod_cast hq
   have hp : 0 < 2*Real.pi := by positivity
   have h1 : Real.log ((q:ℝ)*t/(2*Real.pi)) =
@@ -284,7 +291,7 @@ theorem epCountPrimitive_hasDeriv {q : ℕ} (hq : 0 < q) {t : ℝ} (ht : 0 < t) 
   have hl := Real.hasDerivAt_log ht.ne'
   have h1 := (((hl.pow 2).div_const 2).add (hl.const_mul (K-1))).div_const Real.pi
   have h2 := (((hl.add_const (K+1)).const_mul (0.247:ℝ)).add_const
-    (6.894:ℝ)).div (hasDerivAt_id t) ht.ne'
+    bmorConstant).div (hasDerivAt_id t) ht.ne'
   have H := h1.sub h2
   convert H using 1
   · funext v
@@ -302,7 +309,7 @@ theorem epCountEnvelope_div_continuousOn {q : ℕ} (hq : 0 < q)
     fun t ht => (Real.continuousAt_log (ha.trans_le ht.1).ne').continuousWithinAt
   have h1 : ContinuousOn (fun t : ℝ =>
       (t/Real.pi*(Real.log t+epCountLog q-1)+
-      0.247*(Real.log t+epCountLog q)+6.894)/t^2) (Icc a U) := by
+      0.247*(Real.log t+epCountLog q)+bmorConstant)/t^2) (Icc a U) := by
     apply ContinuousOn.div
     · exact (((continuousOn_id.div_const Real.pi).mul
           ((hlog.add continuousOn_const).sub continuousOn_const)).add
@@ -370,6 +377,122 @@ theorem primitive_epHeightBudget {q : ℕ} [NeZero q]
     (by omega) hx hU _ hcount
   intro ρ hρ
   exact hGRH ρ (by simpa only [LZeros_carrier,Set.mem_setOf_eq] using hρ)
+
+
+
+-- Distinct external authority: actual BMOR 2021 Cor. 1.2 on this
+-- closed, multiplicity-preserving carrier. No axiom or proof admission.
+def bmorMain (q : ℕ) (t : ℝ) : ℝ :=
+  t/Real.pi*Real.log ((q:ℝ)*t/(2*Real.pi*Real.exp 1))
+
+def BMORCorollarySource (Z : ZeroConfig) (q : ℕ) : Prop :=
+  ∀ t : ℝ, 5/7 ≤ t →
+    |closedCount Z t-bmorMain q t| ≤
+      min (0.247*Real.log ((q:ℝ)*t)+6.894)
+          (0.298*Real.log ((q:ℝ)*t)+4.358)
+
+theorem bmorEnvelope_eq {q : ℕ} (hq : 0 < q) {t : ℝ} (ht : 0 < t) :
+    epCountEnvelope q t = bmorMain q t+0.247*Real.log ((q:ℝ)*t)+6.894 := by
+  have hq' : (0:ℝ) < q := by exact_mod_cast hq
+  have hp : (2*Real.pi:ℝ) ≠ 0 := by positivity
+  unfold epCountEnvelope bmorMain bmorConstant bmorOffset
+  rw [Real.log_div (mul_ne_zero hq'.ne' ht.ne') hp]
+  ring
+
+theorem bmorCorollary_to_count (Z : ZeroConfig) {q : ℕ} (hq : 0 < q)
+    (h : BMORCorollarySource Z q) : EPCountSource Z q := by
+  intro t ht
+  have ht0 : 0 < t := by linarith
+  rw [bmorEnvelope_eq hq ht0]
+  have H := (h t ht).trans (min_le_left _ _)
+  linarith [le_abs_self (closedCount Z t-bmorMain q t)]
+
+-- Retain the other side of the same donor for central-mass receivers
+-- with a negative coefficient, e.g. EP Lemma 17.
+theorem bmorCorollary_lower (Z : ZeroConfig) {q : ℕ}
+    (h : BMORCorollarySource Z q) {t : ℝ} (ht : 5/7 ≤ t) :
+    bmorMain q t-min (0.247*Real.log ((q:ℝ)*t)+6.894)
+      (0.298*Real.log ((q:ℝ)*t)+4.358) ≤ closedCount Z t := by
+  have H := (abs_le.mp (h t ht)).1
+  linarith
+
+def printedEPEnvelope (q : ℕ) (t : ℝ) : ℝ :=
+  bmorMain q t+0.247*Real.log ((q:ℝ)*t/(2*Real.pi))+6.894
+
+def printedEPPrimitive (q : ℕ) (t : ℝ) : ℝ :=
+  ((Real.log t)^2/2+(epCountLog q-1)*Real.log t)/Real.pi -
+    (0.247*(epCountLog q+Real.log t+1)+6.894)/t
+
+def printedEPHeightBudget (q : ℕ) (U : ℝ) : ℝ :=
+  (3/5:ℝ)*printedEPEnvelope q (5/7)-printedEPPrimitive q (5/7)+
+    ((Real.log U)^2/2+epCountLog q*Real.log U+epCountLog q-1)/Real.pi
+    -0.247/U
+
+-- The missing allowance propagates with exact coefficient
+-- 3/5 + 7/5 = 2, independently of q or U.
+theorem epHeightBudget_printed_correction (q : ℕ) (U : ℝ) :
+    epHeightBudget q U = printedEPHeightBudget q U+2*bmorOffset := by
+  unfold epHeightBudget printedEPHeightBudget epCountEnvelope printedEPEnvelope
+    bmorMain epCountPrimitive printedEPPrimitive bmorConstant
+  ring
+
+theorem bmorOffset_positive : 0 < bmorOffset := by
+  unfold bmorOffset
+  exact mul_pos (by norm_num) (Real.log_pos (by linarith [Real.pi_gt_three]))
+
+theorem primitive_bmorHeightBudget {q : ℕ} [NeZero q]
+    (χ : DirichletCharacter ℂ q) (hq : 1 < q) (hp : χ.IsPrimitive)
+    {x U : ℝ} (hx : 0 < x) (hU : (5/7:ℝ) ≤ U)
+    (hGRH : ∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2)
+    (hcount : BMORCorollarySource (LZeros (LSeam_of hq hp)) q) :
+    ‖∑ ρ ∈ closedHeightZeros (LZeros (LSeam_of hq hp)) U,
+      (zeroMultL χ ρ:ℂ)*((x:ℂ)^ρ/ρ)‖ ≤
+        Real.sqrt x*(printedEPHeightBudget q U+2*bmorOffset) := by
+  rw [← epHeightBudget_printed_correction]
+  exact primitive_epHeightBudget χ hq hp hx hU hGRH
+    (bmorCorollary_to_count _ (by omega) hcount)
+
+-- Exact coefficient decomposition, BEFORE rational enclosures. In
+-- particular use log(q/(2*pi)), not log(q/(2*pi*e)), in the error term.
+def bmorHeightLogCoeff : ℝ :=
+  (1-Real.log (5/7)+ (3/5)*(5/7))/Real.pi+2*0.247
+
+def bmorHeightConst : ℝ := epHeightBudget 1 1+0.247
+
+theorem bmorHeight_split {q : ℕ} (hq : 0 < q) {U : ℝ} (hU : 0 < U) :
+    epHeightBudget q U =
+      (Real.log U)^2/(2*Real.pi)+
+      (Real.log q/Real.pi-Real.log (2*Real.pi)/Real.pi)*Real.log U+
+      bmorHeightLogCoeff*Real.log q+bmorHeightConst-0.247/U := by
+  have hqR : (0:ℝ) < q := by exact_mod_cast hq
+  have hp : (2*Real.pi:ℝ) ≠ 0 := by positivity
+  unfold bmorHeightConst epHeightBudget
+  rw [epCountEnvelope_expand hq (by norm_num : (0:ℝ)<5/7),
+    epCountEnvelope_expand (by norm_num : 0<(1:ℕ)) (by norm_num : (0:ℝ)<5/7)]
+  unfold epCountPrimitive epCountLog bmorHeightLogCoeff
+  rw [Real.log_div hqR.ne' hp,Real.log_div (by norm_num : (1:ℝ)≠0) hp]
+  norm_num
+  ring
+
+-- Numerical receiver separate from transcendental certificate admission.
+-- Exact rational interval checker supplies candidate caps for these
+-- three scalar constants, not a kernel proof.
+theorem bmorHeight_scalar_receiver {q : ℕ} (hq : 1 ≤ q) {U : ℝ} (hU : 1 ≤ U)
+    (hlog : bmorHeightLogCoeff ≤ 1.056)
+    (hc : bmorHeightConst ≤ 12.310)
+    (hp : 0.585 ≤ Real.log (2*Real.pi)/Real.pi) :
+    epHeightBudget q U ≤
+      (Real.log U)^2/(2*Real.pi)+(Real.log q/Real.pi-0.585)*Real.log U+
+        1.056*Real.log q+12.310 := by
+  have hU0 : 0 < U := by linarith
+  have hu := Real.log_nonneg hU
+  have hqlog := Real.log_nonneg (by exact_mod_cast hq : (1:ℝ) ≤ q)
+  rw [bmorHeight_split (by omega) hU0]
+  have h1 := mul_le_mul_of_nonneg_right
+    (sub_le_sub_left hp (Real.log q/Real.pi)) hu
+  have h2 := mul_le_mul_of_nonneg_right hlog hqlog
+  have h3 : 0 ≤ (0.247:ℝ)/U := by positivity
+  linarith
 
 
 end Dashi.GRHEPBoundedHeightExact
