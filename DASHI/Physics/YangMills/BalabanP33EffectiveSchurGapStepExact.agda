@@ -435,3 +435,50 @@ samePeriodSignedDecrement = ℚRing.solve-∀
 
 -- Rational scalar controls only. No physical gap, real spectral theorem,
 -- or kernel acceptance asserted.
+
+
+------------------------------------------------------------------------
+-- P.20 actual bridge-cube energy localization: scalar budget only.
+-- The analytic source uses conditional projection onto the full frozen
+-- exterior of an original Wilson cube. B is its actual conditional
+-- mean upper bound, C a pointwise cap, e the exterior projection loss,
+-- and d the actual physical transfer defect. No vacuum-only tail
+-- estimate is used as a bound on a normalized excitation.
+------------------------------------------------------------------------
+
+spectralCubeWeightedUpper :
+  ∀ w b r B C e d n →
+  0ℚ ≤ C →
+  w ≤ Pullback.two * (b + r) →
+  b ≤ B * n →
+  r ≤ C * e →
+  e ≤ Pullback.two * (d * n) →
+  w ≤ Pullback.two * (B * n)
+        + (Pullback.two * Pullback.two) * (C * (d * n))
+spectralCubeWeightedUpper w b r B C e d n Cnn wb bb rb eb =
+  let
+    rr : r ≤ C * (Pullback.two * (d * n))
+    rr = ℚP.≤-trans rb (scaleNonnegativeLeft C Cnn eb)
+    total : w ≤ Pullback.two * (B * n + C * (Pullback.two * (d * n)))
+    total = ℚP.≤-trans wb
+      (scaleNonnegativeLeft Pullback.two
+        (ℚP.nonNegative⁻¹ Pullback.two) (ℚP.+-mono-≤ bb rr))
+  in subst
+    (λ upper → w ≤ upper)
+    (ℚRing.solve-∀ B C d n) total
+
+-- Open four-cube incidence polynomial identities. The natural counts
+-- and actual tree/temporal peeling are established in the source proof;
+-- these are only denominator-free exact arithmetic checks.
+cubeTreePeelDifference : ∀ R →
+  (4ℚ * (R - 1ℚ) * R * R * R - (R * R * R * R - 1ℚ))
+    - 3ℚ * (R - 1ℚ) * (R - 1ℚ) * R * R
+  ≡ 2ℚ * R * R * R - 3ℚ * R * R + 1ℚ
+cubeTreePeelDifference = ℚRing.solve-∀
+
+cubeBoundaryToInterior : ∀ R →
+  (R - 1ℚ) * (24ℚ * (R - 1ℚ) * R * R)
+  ≡ 4ℚ * (6ℚ * (R - 1ℚ) * (R - 1ℚ) * R * R)
+cubeBoundaryToInterior = ℚRing.solve-∀
+
+-- No continuum, physical mass gap or Agda replay claim.
