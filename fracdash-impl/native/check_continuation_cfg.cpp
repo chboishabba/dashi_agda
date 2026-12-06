@@ -1,6 +1,7 @@
 #include "continuation_cfg.hpp"
 #include <cassert>
 #include <iostream>
+#include <cstdlib>
 namespace H=dashi::native::continuation_cfg;
 namespace T=H::T;
 T::Row row(T::Op op,std::size_t dst=0,std::size_t a=0,std::size_t b=0,
@@ -24,7 +25,7 @@ int main(){
         row(constant,0,0,0,42,{9,{}}),
         row(ret,0,0)
     };
-    std::size_t cases=0,steps=0,calls=0,returns=0,clocks=0,cells=0,refusals=0,reopens=0,points=0;
+    std::size_t cases=0,steps=0,calls=0,returns=0,clocks=0,cells=0,refusals=0,reopens=0,points=0,disk=0;
     for(unsigned depth:{0u,1u,3u,8u,16u,32u,64u}){
         x.seed.regs={T::Word(depth),T::Word(17),T::Word(9)};
         auto bytes=dashi::native::typed_cfg::encode(x); // same immutable typed CFG wire
@@ -54,6 +55,19 @@ int main(){
             assert(reopened.point(k)==sourceHistory.at(k));++points;
         }
         assert(!reopened.point(s.path().size()+1));
+        if(depth==8){
+            auto pattern=(std::filesystem::temp_directory_path()/"hf-continuation.XXXXXX").string();
+            auto* dir=::mkdtemp(pattern.data());assert(dir);
+            const auto root=std::filesystem::path(dir);
+            try{
+                auto target=root/"state",temp=root/"state.tmp";
+                s.publish(target,temp);
+                std::ifstream file(target);auto persisted=H::Session::read(file);
+                assert(persisted.machine().observed()==ref&&persisted.path()==s.path());
+                ++disk;
+            }catch(...){std::filesystem::remove_all(root);throw;}
+            std::filesystem::remove_all(root);
+        }
         auto reject=[&](const std::string& bad){
             try{std::istringstream corrupted(bad);(void)H::Session::read(corrupted);}
             catch(const std::exception&){++refusals;return;}throw std::logic_error("tamper accepted");
@@ -75,5 +89,5 @@ int main(){
     }
     std::cout<<"cases="<<cases<<" steps="<<steps<<" calls="<<calls<<" returns="<<returns
              <<" fractions="<<clocks<<" tape_cells="<<cells<<" reopens="<<reopens
-             <<" refusals="<<refusals<<" points="<<points<<" traps=2\n";
+             <<" refusals="<<refusals<<" points="<<points<<" disk="<<disk<<" traps=2\n";
 }
