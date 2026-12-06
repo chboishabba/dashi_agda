@@ -1,0 +1,14 @@
+{
+  "source_commit": "74fa59397e18c04fc76d45ed068a52eca40c20a2",
+  "execution": "V8 finite table physical two-bit relation controls; actual outer CNF guarded AST semantics host reference",
+  "cases": 16,
+  "yes": 15,
+  "no": 1,
+  "unknown": 1,
+  "calls": 46,
+  "maxSteps": 2571,
+  "maxRules": 104272,
+  "outerChecks": 9,
+  "outerBits": 213,
+  "outerClauses": 8
+}
