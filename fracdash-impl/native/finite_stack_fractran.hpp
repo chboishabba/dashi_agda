@@ -11,6 +11,7 @@ using wide::Nat;
 inline constexpr std::size_t push0=0,push1=1,push2=2,pop=3,done=4,
     digit0=5,digit1=6,digit2=7,underflow=8;
 inline bool terminal(std::size_t q){return q>=done&&q<=underflow;}
+inline bool canonical(Nat n){while(n>=3)n/=3;return n==1;}
 template<class Compiled> Compiled compile(){
     Compiled p;p.controls=9;p.scratch=1;p.halt=done;
     using Delta=typename decltype(p.rules)::value_type;
@@ -32,8 +33,8 @@ template<class Compiled> Compiled compile(){
         if(d)pair(finish,done,{{0,d,false}});else pair(finish,done);
     }
     auto divide=fresh(),residue=fresh();
-    // Empty stack refuses without consuming the sentinel. S=2 is outside
-    // the canonical sentinel chart and rejected at the source boundary.
+    // Empty stack refuses without consuming the sentinel. All leading-two
+    // ordinary ternary words are rejected at the source boundary.
     pair(pop,divide,{{0,3,true}},{{0,3,false}});
     pair(pop,underflow);
     transfer(divide,residue,0,3,1,1);
@@ -47,7 +48,7 @@ template<class Compiled> Compiled compile(){
     return p;
 }
 template<class State> State seed(std::size_t op,const Nat& n){
-    if(op>pop||n<1||n==2)throw std::invalid_argument("noncanonical stack entry");
+    if(op>pop||!canonical(n))throw std::invalid_argument("noncanonical stack entry");
     State s;s.pc=op;s.lanes.resize(2);
     using Counter=typename decltype(s.lanes)::value_type;
     s.lanes[0]=wide::counter<Counter>(n);return s;
@@ -60,7 +61,7 @@ template<class State> struct History{
 template<class P,class S,class Scan>
 History<S> run(const P& p,const S& initial,Scan scan){
     if(initial.lanes.size()!=2||initial.pc>pop||
-       wide::value(initial.lanes[0])<1||wide::value(initial.lanes[0])==2||
+       !canonical(wide::value(initial.lanes[0]))||
        !initial.lanes[1].empty())throw std::invalid_argument("stack boundary");
     History<S> h{initial,initial,{},0};
     while(!terminal(h.endpoint.pc)){
