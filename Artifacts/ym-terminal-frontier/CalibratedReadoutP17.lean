@@ -13,7 +13,7 @@ set_option autoImplicit false
 noncomputable section
 namespace DASHI.YMCalibratedExport
 open scoped BigOperators
-open YM YM.Lattice YM.Source
+open YM YM.Lattice YM.Source MeasureTheory
 
 variable {G : YM.Gauge} (C : YM.Family G)
 
@@ -46,5 +46,37 @@ theorem seen_sparse (N p : ℕ) (t : C.book.Token)
             ∏ i ∈ e.support, (YM.Source.entry (expandAt o U) i) ^ e i) := by
   rw [seen_formula, MvPolynomial.aeval_def, MvPolynomial.eval₂_eq]
   simp
+
+
+/-- A literal sparse insertion, including the original mesh factor. -/
+def sparseRead (N p : ℕ) (t : C.book.Token)
+    (o : Site (C.side N p)) (U : Config G (C.side N p)) : ℂ :=
+  prefactor C N t *
+    (∑ e ∈ (formula C N p t).support,
+      (formula C N p t).coeff e *
+        ∏ i ∈ e.support, (YM.Source.entry (expandAt o U) i) ^ e i)
+
+theorem sparseRead_eq (N p : ℕ) (t : C.book.Token)
+    (o : Site (C.side N p)) (U : Config G (C.side N p)) :
+    sparseRead C N p t o U = C.seen (N := N) (p := p) t o U :=
+  (seen_sparse C N p t o U).symm
+
+/-- All joint words, including repeated labels and arbitrary positions. -/
+theorem joint_sparse (N p n : ℕ) (v : Fin n → C.book.Token)
+    (x : Fin n → Site (C.side N p)) (U : Config G (C.side N p)) :
+    (∏ i, sparseRead C N p (v i) (x i) U) =
+    ∏ i, C.seen (N := N) (p := p) (v i) (x i) U := by
+  apply Finset.prod_congr rfl
+  intro i _
+  exact sparseRead_eq C N p (v i) (x i) U
+
+/-- The original normalized Wilson law, not a product of marginals. -/
+theorem joint_sparse_moment (N p n : ℕ) (v : Fin n → C.book.Token)
+    (x : Fin n → Site (C.side N p)) :
+    (∫ U, (∏ i, sparseRead C N p (v i) (x i) U)
+      ∂YM.Wilson.law G (C.side N p) (C.beta N p)) = C.numeric N p v x := by
+  rw [C.num]
+  apply MeasureTheory.integral_congr_ae
+  exact Filter.Eventually.of_forall (joint_sparse C N p n v x)
 
 end DASHI.YMCalibratedExport
