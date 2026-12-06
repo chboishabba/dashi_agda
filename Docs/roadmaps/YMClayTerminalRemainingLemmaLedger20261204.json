@@ -1293,5 +1293,15 @@
     "scope": "Full branching interface annealed weak-coupling-scale local finite mixed response and fixed contractible patch cost tightness",
     "remaining": "Actual admissible local charged propagation, physical support growth and common exponential physical decrement or same-H slab coercivity; native A/C correspondence and formal kernel. No gap claimed.",
     "verification": "4995 local exact rational comparator assertions PASS; blob matched; no continuous Wilson integration or kernel."
+  },
+  "latestChargedSwitchJointBudget": {
+    "entry": "3b5f6511309804746c75ae787495e7ea9071a022",
+    "proof": "c8565a25119027f90382dced651db3a0e4cb4413",
+    "paper": "1347d3b977a62729af4f3a978d0d9094f6e5443d",
+    "script": "fce7addbaa3ed651cc2441aae4210d2ab4d83f19",
+    "scriptBlob": "63c29d32297cc5ea970e9161fc040e4ad3beefe7",
+    "scope": "Actual Haar-preserving two-copy local chord swap, exact mark charge and pair action mismatch via bounded original plaquette fillings. Existing all-set joint moment gives E exp(t sum D_j)<=exp(2JM K) for disjoint crossing-row switches with witness union <=M K and multiplicity b, t=theta/(C_m b). Integrated product attenuation <=tanh(R/2)^(s K)+exp[-(tR-2JM)K], no independent refresh assumption.",
+    "verification": "8164 local exact rational assertions PASS under 90s, committed/readback blob matched. Finite Q8 and joint orbit budget comparators; no continuous Wilson integration or kernel replay.",
+    "remaining": "Actual physical charged switch packing, uniform witness complexity or adequate scale-dependent exponent and selected mark norms, or alternative direct physical slab theorem. A reviewed donor/native selected correspondence and C gap-independent charge form/native metric dictionary and acceptance remain separate. Both Clay flags false."
   }
 }
