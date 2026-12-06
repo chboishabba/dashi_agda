@@ -28,7 +28,9 @@ function resetMachine(P,C,sparseCallMachine){
  // Valid source and successfully packed call contract only: invalid input
  // reject is not routed into reset. Early compiler failure is not SAT NO.
  for(const [key,z] of K.rules)if(/^done[ANI]$/.test(z[0]))
-   rules.set(key,["r/"+z[0].at(-1)+"/seekB",z[1],z[2]]);
+   rules.set(key,key.startsWith("c/core:exit")?
+      ["r/"+z[0].at(-1)+"/seekB",z[1],z[2]]:["compilerFault",z[1],z[2]]);
+ for(const a of outcomes)rules.set("ready"+a+"|I",["s/start","I",0]);
  return {tags,rules,states:K.states+phases.length*outcomes.length,entry:"s/start"};
 }
 function campaign(archive,sparse,word){
@@ -52,7 +54,7 @@ function campaign(archive,sparse,word){
      const want=!valid?"readyI":q===M.accept?"readyA":"readyN";
      // Nonlocal prefix is deliberately nonempty and never read or modified.
      const start=13, end=start+w.length+1, tape=new Map([[start-1,"OUTSIDE"],[start,"I"],...w.map((v,i)=>[start+i+1,String(v)]),[end,"E"]]);
-     let state=K.entry,head=start,steps=0,reset=0,extent=end,round=0;
+     let state=K.entry,head=start,steps=0,reset=0,extent=end,round=0,resetCost=null;
      // Two recurrent calls on the same literal tape. No host serialization
      // or tape initialization between calls; ready states dispatch to entry.
      while(round<2){
@@ -62,13 +64,18 @@ function campaign(archive,sparse,word){
          ck(tape.get(start-1)==="OUTSIDE"&&tape.get(end)==="E","boundary preservation");
          ck(w.every((v,i)=>tape.get(start+i+1)===String(v)),"exact raw source reset");
          ck([...tape].every(([p,s])=>p<=end||s==="_"),"all scratch retired");
-         ck(reset<=4*(extent-start+2),"linear reset bound");
+         ck(reset===resetCost&&reset<=4*(extent-start+2),"exact linear reset cost");
          calls++;counts[state]++;sourceBits+=w.length;maxReset=Math.max(maxReset,reset);round++;
          if(round===2)break;
          // Direct finite-control dispatch: preserve tape and head.
-         state=K.entry;steps++;reset=0;continue;
+         reset=0;resetCost=null;
        }
-       const z=K.rules.get(state+"|"+(tape.get(head)??"_"));ck(z&&z[0]!=="broken"&&z[0]!=="reject","valid call "+state+" "+head);
+       if(state.startsWith("r/")&&reset===0){
+         const B=end+1;let R=B;while((tape.get(R)??"_")!=="_")R++;
+         ck(head>=B&&head<=R&&[...tape].every(([p,s])=>p<R||s==="_"),"completed contiguous frame");
+         resetCost=head-B+2*(R-B)+w.length+4;
+       }
+       const z=K.rules.get(state+"|"+(tape.get(head)??"_"));ck(z&&z[0]!=="broken"&&z[0]!=="reject"&&z[0]!=="compilerFault","valid call "+state+" "+head);
        if(state.startsWith("r/"))reset++;
        tape.set(head,z[1]);state=z[0];head+=z[2];steps++;extent=Math.max(extent,head);
      }
