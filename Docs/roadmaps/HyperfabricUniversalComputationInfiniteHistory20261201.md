@@ -580,3 +580,31 @@ Master 4233ff776b003102e6229b3a36268eeb20ed3ef2 verified. User reports six contr
 Paper 9 COMP6t inspiration (user-supplied report, head 68266a98a233abe7b7596979fdd90fa097139204): stable-address arithmetic and separate canonical trace consumers, original source binding, immutable publication and shared retention budget. Transfer to compiler: stable exporter binary is expensive producer; exact runtime fixture bytes, body/type records, admitted graph, native replay and proof consumers are distinct. Cache reuse must not replace source binding or independent replay; the reported full-trace forest was slower than canonical DAG despite 72.6% arithmetic / 28.9% trace reuse. No inferred compiler speedup. Further transfer candidate: original ordered rule-word summary as associative partial translation with retained guards and priorities, independent prefix/carry geometry for native signed lanes, device-resident execution only after hardware parity.
 Implementation: standalone fixtures baseline/control (eddfec9c/e743e0c6) preserve exact source of previous embedded fixtures; stable runtime hook d4d08c5b reads bounded UTF-8 fixture file and emits exact hex source frame before body records. Original baseline/control hooks untouched. Runtime extractor (049422a0/596b7f52) requires exact fixture bytes, one successful libtest result, framed complete counts and at least one hf-u8 body; all-refused captures allowed as diagnostic only, never as executable acceptance. Existing baseline parser remains strict by default. Executed exact fetched JS regression check_runtime_blaze.js (dba3f776) with ASCII Buffer/assert shims in isolated V8: 3 positive and 10 negative checks; not Node filesystem, Rust or native shell execution. Host patch packaging script 4a205d40 emits tracked diff excluding exact known oracle hook without changing source worktree, user reviews before use. Refuses if oracle differs beyond known hook; untracked changes are not collected. Actual compatibility patch contents unknown here, not fabricated. Capture c8ea944e supports explicit reviewed patch path, complete tracked diff equality on retries, runtime profile, build-only receipt and opt-in build seconds up to 7200 (90s default), preserving execution timeouts. Standalone run_blaze_runtime_fixture.sh a515553e reuses exact build-only receipt/binary hash and x86 ELF admission, with no Cargo invocation; captures exact source and receipts per run. Build manifest/hash does not authenticate compiler or source provenance; local trusted executable required. Shell and Rust paths source-written; actual host patch, cold build and multi-fixture reuse not executed here. No new JIT, kernel, control-flow or performance acceptance.
 Next P0 gates: review/package actual host patch, one long explicitly budgeted stable exporter build, run baseline and control fixtures on same binary, replay captured actual control CFG with positive original microclock. Measure cold/warm wall, peak RSS, executable/cache/log bytes and independent replay; retain failures. Remaining checked arithmetic, memory/borrow, calls/tape, compiler self-execution and self-hosting unchanged. No CI or master write.
+
+### 2026-12-06 — actual Blaze control-flow and mutable-local acceptance
+
+The clean host-compatible capture was rerun on the separate high-memory Blaze
+runtime using the pinned upstream body oracle
+`a14f976814a6226ccea6475b91c1468d6374d732`. The prior failures were packaging
+failures in the host patch, not semantic failures in the control fixture.
+
+The actual Blaze frontend produced seven bodies, of which four fixture bodies
+were admitted: `hf_identity`, `hf_literal`, `hf_branch`, and `hf_loop`. The
+independent integration receipt records actual branch topology, recurrent CFG
+topology, typed-CFG execution, native FRACTRAN execution, graph checkpoint
+reopening, and positive microclocks. `hf_loop` used 42, 86, and 594 microsteps
+for inputs 0, 1, and 255; `hf_branch` used 32 and 1556 microsteps on its
+selected paths. The receipt is committed as
+`blaze-control-integration-20261206/receipt.json`.
+
+The separate mutable-local fixture `hf_memory` is also accepted end-to-end for
+four additions, with microclocks 100, 180, 1612, and 7236. This demonstrates
+compiler-generated mutable-local/register-style state, not fixed-address array
+memory. Its receipt is `blaze-memory-integration-20261206/receipt.json`.
+
+This closes the actual Blaze control-flow gate and moves the controlling work
+to semantic coverage: fixed-address memory and borrow/lifetime forms, then
+unbounded calls/returns through the existing tape/continuation owners. Six
+other captured bodies remain deliberately refused and are adapter-expansion
+evidence. Compiler self-execution, self-hosting, Paper 9 acceleration, and
+Agda kernel acceptance remain downstream and unclaimed.

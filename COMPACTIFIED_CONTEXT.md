@@ -8027,3 +8027,11 @@ target these literal terms, with spectator summation retained. The R589
 conditional R588 constructor alone is not a same-object proof for this row.
 R588 embeds a fully paid R284 record, so its missing witness must not be
 reported as just an unproved equality. Full NS/Clay objective remains active.
+- 2026-12-06 compiler integration checkpoint: master `4d4e2cc51b` now records
+  actual pinned Blaze branch/loop capture and replay through typed CFG and
+  native FRACTRAN, plus mutable-local/register-style memory acceptance at
+  `525de02bc8`. Control receipt is `blaze-control-integration-20261206`;
+  memory receipt is `blaze-memory-integration-20261206`. Fixed-address memory,
+  calls/returns, self-execution, self-hosting, and Agda kernel acceptance are
+  still open. Six captured bodies remain refused by the deliberately narrow
+  projection.

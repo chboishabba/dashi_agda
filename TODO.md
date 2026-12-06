@@ -17304,3 +17304,21 @@ Cleanup
   the conservative HH minimum-shell convention), then construct R588's record.
 - [ ] Prove physical deep-FL/deep-HH/core payments and their cutoff-uniform
   transport; the finite split alone does not close R588 or Clay.
+
+## Blaze → DASHI → FRACDASH compiler integration
+
+- [x] Capture and replay an actual Blaze identity body through the admitted
+  graph and native FRACDASH runner.
+- [x] Capture actual Blaze branch and recurrent-loop bodies; require lowered
+  branch/cycle topology, positive FRACTRAN microclocks, and independent
+  checkpoint reopening. Receipt: `blaze-control-integration-20261206`.
+- [x] Capture and replay a compiler-generated mutable-local/register-style
+  addition body. Receipt: `blaze-memory-integration-20261206`.
+- [ ] Admit fixed-address memory operations with provenance and borrow/lifetime
+  guards; do not conflate these with mutable locals.
+- [ ] Admit general typed CFG operations, including wider checked/wrapping
+  arithmetic and effects, while preserving source priority and phi semantics.
+- [ ] Compile calls and returns through an unbounded stack/tape continuation,
+  then connect the general path to compiler self-execution.
+- [ ] Obtain Agda kernel acceptance for the relevant typed-state/FRACTRAN
+  refinement and compiler self-hosting claims.
