@@ -662,3 +662,15 @@ next adapter task: accept the observed array element type representation while
 preserving the fail-closed bounds and projection checks. The r12 capture is
 retained remotely under `blaze-memory-array-cfg-capture-20261206-r12`; no new
 array acceptance is claimed beyond the committed post-capture promotion.
+
+Direct-hook diagnostics `r13` and `r14` confirmed that the local-kind change
+was accepted by the host build, but the array projection still refused at its
+bounds guard. The terminal `r15` capture isolated the cause: the body contains
+four bounds assertions with `expected == true`, while the experimental hook was
+counting only `expected == false` assertions. r15 completed with
+`HF_DONE_V1 7 0 0`, fixture digest
+`bd6121d5db04d1bdf6b4b8800f5408ffa38cd08f81d6b79dd628262865927403`, and
+record manifest digest
+`4f4430c5d79769cc4c910dc3786a7d7c74992a8b4948fc734b33989076028cbe`.
+The next direct-hook run changes only that assertion-polarity match; no array
+acceptance is promoted until its native CFG receipt and replay pass.

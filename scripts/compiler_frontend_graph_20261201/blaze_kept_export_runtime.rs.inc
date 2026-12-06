@@ -81,7 +81,7 @@
                         if let Value::Use(o) = value { if indexed_operand(o)? { return_load = Some(i); } }
                     }
                 }
-                StmtKind::Assert { expected: false, kind: AssertKind::Bounds, target, unwind, .. } => {
+                StmtKind::Assert { expected: true, kind: AssertKind::Bounds, target, unwind, .. } => {
                     let _ = target;
                     if unwind != Unwind::Continue { return Err("bounds unwind"); }
                     bounds += 1;
@@ -98,8 +98,7 @@
         // one for each indexed operation plus the final return load. Keep
         // this exact-shape gate fail-closed; general arrays must use a
         // separate projection rather than being admitted here.
-        if bounds < 4 { return Err("array bounds count low"); }
-        if bounds > 4 { return Err("array bounds count high"); }
+        if bounds != 4 { return Err("array bounds count"); }
         if first_store >= source_load { return Err("array first store order"); }
         if source_load > checked_add { return Err("array source load order"); }
         if checked_add >= second_store { return Err("array add/store order"); }
