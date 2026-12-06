@@ -635,3 +635,7 @@ The [Paper 2 AZ–BC development](https://github.com/chboishabba/dashi_agda/blob
 ### Coarse residual necessity on actual Wilson law (4 December 2026)
 
 [Thin-path Hilbert consumer](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) makes the retained/fibre distinction quantitative: Cov(E[F|W]) <=min(1,a_B)^2 Cov(F), a_B=2delta_B/(1-delta_B) on actual joint probability law, and a_B->0 on the stated schedule. This is not a failure of exact source transport: full conditional residuals retain the missing covariance. No physical PDE nullity or quotient identification inferred.
+
+## Original arbitrary-arity, discrete-wave and infinite-depth reuse (6 December)
+
+[Source crosswalk](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) identifies the already-owned arbitrary-arity hyperfabric and anchored normalization, exact symbolic wave payload, coherent end tower and Bishop majorant. New concrete coefficient history and diagonal-phase consumer source written; distinct multiplicative divisibility/conductor tower and proper marginal spectral loss derived. Infinite fixed-s sum classes fail prefix compatibility; retain boundary charge. No generic native Fourier, analytic or kernel promotion.
