@@ -24,11 +24,12 @@ int main(){
         row(constant,0,0,0,42,{9,{}}),
         row(ret,0,0)
     };
-    std::size_t cases=0,steps=0,calls=0,returns=0,clocks=0,cells=0,refusals=0,reopens=0;
+    std::size_t cases=0,steps=0,calls=0,returns=0,clocks=0,cells=0,refusals=0,reopens=0,points=0;
     for(unsigned depth:{0u,1u,3u,8u,16u,32u,64u}){
         x.seed.regs={T::Word(depth),T::Word(17),T::Word(9)};
         auto bytes=dashi::native::typed_cfg::encode(x); // same immutable typed CFG wire
         H::Session s(bytes);auto ref=x.seed;
+        std::vector<T::State> sourceHistory{ref};
         assert(!s.advance(0));assert(s.machine().observed()==ref);
         assert(!s.advance(200000,0));assert(s.machine().observed()==ref);
         while(ref.status==T::Status::live){
@@ -41,7 +42,7 @@ int main(){
             assert(s.machine().observed()==next);
             if(tr.kind==H::Kind::call){++calls;assert(tr.cells>0&&!tr.ordinals.empty());}
             if(tr.kind==H::Kind::ret){++returns;assert(tr.cells>0&&!tr.ordinals.empty());}
-            ++steps;ref=std::move(next);
+            ++steps;ref=std::move(next);sourceHistory.push_back(ref);
         }
         assert(ref.status==T::Status::halted&&ref.regs[1]==T::Word(42)&&ref.regs[2]==T::Word(17));
         assert(s.machine().tape().empty());assert(ref.effects.size()==depth);
@@ -49,6 +50,10 @@ int main(){
         std::istringstream in(saved);auto reopened=H::Session::read(in);
         assert(reopened.machine().observed()==ref&&reopened.path()==s.path());
         assert(reopened.clock()==s.clock()&&reopened.tapeCells()==s.tapeCells());++reopens;
+        for(auto k:{std::size_t(0),std::size_t(1),s.path().size()/2,s.path().size()}){
+            assert(reopened.point(k)==sourceHistory.at(k));++points;
+        }
+        assert(!reopened.point(s.path().size()+1));
         auto reject=[&](const std::string& bad){
             try{std::istringstream corrupted(bad);(void)H::Session::read(corrupted);}
             catch(const std::exception&){++refusals;return;}throw std::logic_error("tamper accepted");
@@ -70,5 +75,5 @@ int main(){
     }
     std::cout<<"cases="<<cases<<" steps="<<steps<<" calls="<<calls<<" returns="<<returns
              <<" fractions="<<clocks<<" tape_cells="<<cells<<" reopens="<<reopens
-             <<" refusals="<<refusals<<" traps=2\n";
+             <<" refusals="<<refusals<<" points="<<points<<" traps=2\n";
 }
