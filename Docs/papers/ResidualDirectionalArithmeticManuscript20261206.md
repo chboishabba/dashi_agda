@@ -1,0 +1,79 @@
+# Residual-Preserving Directional Arithmetic: Antipodal Reconstruction, Contextual Completeness and Higher-Order Phase Transport
+
+Johl Brown / DASHI — 6 December 2026. Unnumbered mathematical review draft; no submission, peer review, novelty priority or native kernel claim. This note is the standalone mathematical part of Paper 8, with specialized ring applications in Paper 10 and resource controls in Paper 11.
+
+## Abstract
+
+We identify a selected three-sign magnitude arithmetic as an observation of associative PolySign/Eisenstein arithmetic and prove exact antipodal reopening, characterize operation descent through partition completeness and contextual congruences, and distinguish pointwise recovery from joint relational completeness. Arbitrary-base coordinate charts, an affine higher-order non-descent example, its diagonal Fourier modes and a coherent infinite boundary-phase history instantiate the original DASHI indexed residual architecture. We separate classical antecedents and proof-writing from kernel acceptance, and make no physical or complexity separation claim.
+
+## Mathematical results
+
+### 1 Observations, residuals and algebraic descent
+
+Let A be a finitary algebra, C:A→O an observer, and R a retained (possibly dependent) residual. Write E(x)=(C(x),R(x)) in the valid encoded image and let D satisfy D(E(x))=x. This is the general reconstruction law; addition of a projection and defect is only a special case.
+
+**Proposition A (transport and descent).** For each source operation f of arity k, define its encoded operation on the valid image by E(f(D(u₁),…,D(uₖ))). Every equational identity of A holds on that image, by induction on terms and D∘E=id. A coarse-only operation exists on C(A) exactly when equal C-fibres are preserved in every argument of f. Necessity follows by applying the descended operation to equal inputs; sufficiency follows by choosing representatives on the image and using fibre invariance. Constructive implementation on an arbitrary declared codomain needs a section or suitable quotient elimination. This is classical transport of structure and congruence, implemented using the existing coarse/fine reopening and FactorsThrough owners.
+
+For an admitted unary context f, define rho_C(X)=C^{-1}(C[X]). The partition-completeness equation rho_C f_* rho_C = rho_C f_* holds iff C(x)=C(y) implies C(f(x))=C(f(y)): test singletons for necessity and use witnesses in the same fibre for sufficiency. With a section, this is exactly FactorsThrough(C,C∘f). The full contextual profile (C(p(x)))_p over unary polynomial contexts has kernel equal to the largest congruence contained in ker C; equivalently intersect the syntactic congruences of every observation fibre C^{-1}(v). The profile includes identity and is closed under precomposition; replacement of arguments one at a time proves the congruence assertion. This identifies the partition-induced case of Giacobazzi–Ranzato–Scozzari completeness and the algebraic syntactic-congruence construction of Almeida–Goulet-Ouellet–Klíma, not their entire abstract-domain lattice or unrestricted topological theorem.
+
+### 2 A concrete directional reconstruction
+
+Take K=Q or R, omega²+omega+1=0, and P₃(K)=K[t]/(1+t+t²). For a labelled triple modulo common shifts, define C(x) as the largest-minus-middle coefficient gap along the maximal ray; ties at the top give zero. Subtract the middle coefficient from all three: the remaining coordinates are a nonnegative maximum gap and a nonpositive minimum gap. Hence
+
+$$x=C(x)-C(-x).$$
+
+On individual rays, C(x+y) gives the same-ray magnitude sum or different-ray magnitude subtraction retaining the dominant phase, exactly the selected Basrak/multisign rule. But C(1+omega)=C(0)=0 and C(1+omega+omega²)=0 differs from C(omega²)=omega². Thus addition does not descend. The ordered antipodal pair reopens the state and negation exchanges its coordinates; any refinement sufficient for both observations is injective. On the original balanced nine-state lift, unordered pair equality identifies precisely x and -x (five classes), while binary support further reduces to four classes; a one-ray observer with four outputs is not that same quotient. This does not imply binary encodings in general are lossy.
+
+For n>=2 the PolySign quotient P_n(K)=K[t]/(1+…+t^(n-1)) has n-1 independent coefficient differences relative to a retained anchor. Pair those differences into local Eisenstein charts, padding the last coordinate if necessary, or use the labelled adjacent differences. Telescoping reconstructs the entire chart; the original local antipodal proof reconstructs each paired chart. Cyclic convolution remains the original product, since (x+c1)*y=x*y+c(sum y_i)1. This is a representation, not independent blockwise ring multiplication. Two global extreme probes suffice for n=3 but not n>=4; for n=2 the signed observation is already exact.
+
+### 3 Joint witnesses and higher-order compatibility
+
+For observers C,R and a set X, the intersection rho_C(X)∩rho_R(X) allows two independent witnesses. The joint saturation instead requires a single y in X matching both observations. If (C,R) separates states, joint saturation is X, whereas independent saturation need not be. For the involution N=-id, rho_C(X)∩N^{-1}rho_C(N[X]) is the coarsest closure refining rho_C and commuting with N: intersection of the two conjugate closures is a closure and any equivariant refinement lies below both. It is not automatically complete for addition. In the directional chart X={1-omega,2-2omega}, the independent shell admits 1-2omega, which is not in X.
+
+More generally on F3^k, k>=2, the sum classes R_s={x:sum x_i=s} have 3^(k-1) states each. Every proper projection is full: fill any missing coordinate with s minus the sum of the others (set other missing coordinates to zero). All lower-order marginals can thus agree while the joint relation differs. The original 27-cell example has nine true tuples and 18 spurious tuples in the full pairwise join. This is an explicit instance of the original indexed hyperfabric, attached trialectic face and non-factorability machinery; it is not a new gluing axiom. Pants gluing still requires the original typed InterfaceMatch and actual joint compatibility. Nor does this example imply computational hardness: with s supplied, membership and completion are linear in the coordinate count (Paper 11).
+
+### 4 Finite operators, wave transport and coherent refinement
+
+Over F3 the polynomial delta_a(x)=1-(x-a)^2 selects exactly a. Therefore any f:F3^k→F3 equals the sum over a of f(a) times the product of delta_(a_i)(x_i). The source compiler recursively constructs actual field expressions; this is classical finite-field interpolation. The original recursive predicate tower has h_(j+1)=3^h_j, h_0=3, distinct from dimensional growth 3^k. No analytic single-operator universality follows.
+
+The diagonal character chi(x)=omega^(sum x_i) identifies the sum-class. With unnormalized Fourier convention exp(-2 pi i r·x/3), the Fourier transform of 1_Rs vanishes off r=(a,…,a) and equals 3^(k-1) omega^(-as) there. Substitute the final coordinate s minus the other coordinates: each remaining one-dimensional sum is 3 for equal frequencies and zero otherwise. Proper marginalization retains only frequencies whose omitted components are zero, hence loses the two nonconstant diagonal modes. This is a concrete wave residual, not a physical PDE theorem.
+
+Finite coordinate histories use the existing arbitrary-arity Address, multiscale residual codec and inverse-limit tower. Truncation of coordinates is not generally a cyclic-ring map. For n dividing m, use instead the sum over coefficient classes i mod n; convolution descends by grouping pairs with i+j congruent to the output index, and Fourier projection selects the corresponding conductor modes. The rational 3^d tower splits by cyclotomic conductor; over the 3-adic integers retain the ramified compatibility quotient (Paper 10).
+
+The fixed sum-class laws do not themselves form a coherent prefix tower: each next-depth uniform class projects to unrestricted uniform prefixes. Retain the original phase/holonomy boundary q_0 and increments x_k with q_(k+1)=q_k+x_k in F3. The inverse x_k=q_(k+1)-q_k reopens every increment and q_0 recovers the anchor. The phase groupoid and ordered-path holonomy already own the composition law. Constant unit increments give the original period-three depth wheel, not a convergent terminal phase. No continuous all-coordinate parity extends the finite-support sum on the product topology.
+
+For balanced digits d_k, the real envelope sum d_k lambda^k converges for 0<lambda<1. Agreement of the first n digits bounds differences by 2 lambda^n/(1-lambda); a first difference at n yields separation at least lambda^n(1-3lambda)/(1-lambda), positive when lambda<1/3. These follow by summing the geometric tail. The Bishop analytic donor is already present; the particular native analytic instantiation and full Stone topological criterion remain pending. Infinite histories, compact profinite rings, and physical Hilbert or continuum completion are different constructions.
+
+**Evidence and attribution.** The [original directional crosswalk](DirectionalCompletenessSourceCrosswalk20261206.md) gives the primary source references and exact proof-to-source index. The original DASHI indexed fibre, trialectic, wave and holonomy machinery predates this application. New Agda proof bodies and independently executed exact finite regressions support the specified examples; no exact-head kernel result is asserted. The specific observation/reconstruction/completeness synthesis is a candidate contribution of Johl Brown / DASHI, subject to novelty review; the underlying PolySign (Golden/von Eitzen), spider (Basrak), multisign (Aliaga-Rojas et al.), GRS, syntactic-congruence, Fourier, CRT and interpolation results retain their original ownership.
+
+## References and attribution
+
+- Basrak, Bojan (2010), Limit Theorems for the Inductive Mean on Metric Trees, J. Appl. Probab. 47, 1136–1149, [DOI](https://doi.org/10.1239/jap/1294170525), Eq. (4).
+- Golden, T., PolySign numbers; von Eitzen, Hagen (23 February 2009), Understanding Polysign Numbers the Standard Way, [accessible transcription](https://www.academia.edu/95859789/Understanding_Polysign_Numbers_the_Standard_Way), also credits prior Usenet contributors including R. Chapman. Original PDF custody remains outstanding.
+- Aliaga-Rojas, Sebastián; Landero-Sepúlveda, Pamela; Inostroza-Ponta, Mario (2026), The Multisign Algebra: A Generalization of the Sign Concept, [arXiv:2512.05421v3](https://arxiv.org/abs/2512.05421v3), 3 December 2026. Prior audit recovered version-three text via mirror; PDF rendering failed. The exact social-media reel arithmetic is untranscribed.
+- Giacobazzi, Roberto; Ranzato, Francesco; Scozzari, Francesca (2000), Making Abstract Interpretations Complete, JACM 47(2), 361–416, [DOI](https://doi.org/10.1145/333979.333989).
+- Almeida, Jorge; Goulet-Ouellet, Herman; Klíma, Ondřej (2023), What makes a Stone topological algebra profinite, Algebra universalis, [DOI](https://doi.org/10.1007/s00012-023-00804-w), Lemma 3.1 and Theorem 4.1. Distinct from Stone's unitary-group theorem.
+- Existing classical finite-field interpolation, character orthogonality, group rings, CRT, inverse limits and Bishop analysis retain their classical ownership. Original DASHI indexed hyperfabric, binary/sign, phase, trialectic and pants owners and source-specific JMD/other attribution are preserved in the detailed crosswalks. No first-discovery claim for these constructions.
+
+## Evidence and source status
+
+| Result | Exact owner or proof status |
+| --- | --- |
+| Three-sign observation, antipodal and source parity | BasrakPolySignThreeExact.agda: antipodalExact, spiderAddParity, chartMul; written, kernel pending |
+| Partition completeness | FactorsThroughCompletenessExact.agda: kernelToComplete, completeToKernel, completeToFactors; written, kernel pending |
+| Arbitrary finite rechart and cyclic product descent | PolySignArbitraryBaseResidualExact.agda: decodeEncode, chartMulCongruence, normalMulRawParity; written, kernel pending |
+| All-arity finite expressions and relational omission | Base369FiniteOperatorRelationalShellExact.agda: compileCorrect, sumClassCompletesEveryOmission, shellMaximal; written, kernel pending |
+| Coefficient history and diagonal phase | PolySignWaveDepthTransportExact.agda: historyRoundTrip, sumWave; written, kernel pending |
+| Boundary phase and original holonomy | PolySignBoundaryPhaseHistoryExact.agda: incrementsRoundTrip, chargeRoundTrip, endpointTransport, endpointCovariance, waveStep; written, kernel pending |
+| Full Fourier support, divisibility projection, integral pullback, real envelope | Mathematical derivations, selected exact checks; generic native integration outstanding |
+| Full Stone topological criterion and analytic operator universality | Separate native obligations; not discharged |
+
+The existing detailed [directional](DirectionalCompletenessSourceCrosswalk20261206.md), [arbitrary-base](PolySignArbitraryBase369RelationalResidual20261206.md), and [wave/history](PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) notes preserve source custody, original attribution, prior local exact checker counts and hashes. They distinguish classical mathematical results from the particular DASHI synthesis and exact-head kernel acceptance. No new run is asserted by this editorial revision. No physical gluing, actual representation recognition, empirical result or P versus NP claim follows from these examples.
+
+## Scope and review
+
+The central candidate contribution is the explicit observer relating selected three-sign magnitude arithmetic and its associative coefficient carrier, the antipodal inverse and the identification of its consumer-relative completeness and relational/spectral residuals through original DASHI interfaces. General transport, CRT, Fourier, spider, PolySign and abstract-interpretation completeness are prior art. Independent novelty review is required. This note can be assessed on its mathematical content without the physical unification programme.
+
+## Typeset review edition
+
+[Standalone LaTeX source](ResidualDirectionalArithmeticManuscript20261206.tex) expands the main proof arguments and supplies numbered statements and references. Its exact source blob `193f8bfab5b347a3c1a2a717d9e8ebd639e1bc5f` compiled locally to five A4 pages without final log warnings or overfull boxes. The PDF build is not a kernel acceptance or a submission. The historical integrated manuscript remains a separate build.
