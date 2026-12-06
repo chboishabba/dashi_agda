@@ -1,0 +1,66 @@
+{
+  "pins": {
+    "owner_slice": "db089ae2f3cc6a55b75a191f563925b6b5e07977",
+    "donor_slice": "b209d5eca0c1db7a9b868ca2789e221e54a6b55a",
+    "extracted_local_sources": true
+  },
+  "order": 128,
+  "center": [
+    "0.4884245637",
+    "18.29849587"
+  ],
+  "box_radius": "0.000001",
+  "t": "1",
+  "k": "32",
+  "rows": [
+    {
+      "outer": "incoming",
+      "frame_error": 0.001412150697901415,
+      "wall_error": 5.332912450875535e-07,
+      "operator_error": 0.00636887245887261,
+      "transfer": {
+        "majorant": 33.34698363504945,
+        "tail": 5.420165428883013e-10,
+        "round_and_interval": 0.0014121501558848717,
+        "frame_norm": 52.56367768760516
+      },
+      "frame_inverse": {
+        "delta": 0.0002104314466717581,
+        "approx_inverse_norm": 0.14901486004708347,
+        "inverse_bound": 0.14904622405963336,
+        "certified": true
+      },
+      "joint_inverse": {
+        "delta": 0.5272995201828435,
+        "approx_inverse_norm": 82.79322787298061,
+        "inverse_bound": 175.14944750004395,
+        "certified": true
+      }
+    },
+    {
+      "outer": "dirichlet",
+      "frame_error": 0.0008415052627637454,
+      "wall_error": 5.332912450875535e-07,
+      "operator_error": 0.003794169042939653,
+      "transfer": {
+        "majorant": 33.34698363504945,
+        "tail": 5.420165060346402e-10,
+        "round_and_interval": 0.0008415047207472392,
+        "frame_norm": 29.329450811088407
+      },
+      "frame_inverse": {
+        "delta": 0.00012084051836321267,
+        "approx_inverse_norm": 0.1436004252902689,
+        "inverse_bound": 0.14361778013726692,
+        "certified": true
+      },
+      "joint_inverse": {
+        "delta": 0.3133692631843332,
+        "approx_inverse_norm": 82.59232850304453,
+        "inverse_bound": 120.28638404111717,
+        "certified": true
+      }
+    }
+  ],
+  "scope": "original frozen normal and harmonic rows only; no time evolution or physical admission"
+}

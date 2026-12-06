@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-01",
+  "reference_head": "c95e6de403362e08112cb8c4f4fc6c544b243d4f",
+  "checks": [
+    {
+      "path": "scripts/check_tov_moved_material_surface_symbol.py",
+      "git_blob_sha1": "90c93bf2615e161d865e28de362edec3f25a7e01",
+      "sha256": "a7626ae938b02a6bba33696cfae89f03dd7cd9be7a002a9bb12e13b0aa70ff39",
+      "stdout_sha256": "abd673c32ac366a3c85acb1ce5ca09536179f693de7072e97a64d5c3ce818cd2",
+      "status": "PASS",
+      "exit_code": 0,
+      "local_replays": 2,
+      "timeout_seconds": 90
+    }
+  ],
+  "scope": "Exact rational/symbolic source algebra only. Both negative surface-layer matrix tests reproduced; analytic localization written, not independently verified. No constrained Einstein spectral or physical stability acceptance.",
+  "physical_paid": false
+}

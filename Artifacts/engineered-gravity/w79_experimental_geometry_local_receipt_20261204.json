@@ -1,0 +1,30 @@
+{
+  "positive_source_ratio_3m_to_1m": "753571/3618429",
+  "lateral_factor": "75",
+  "disk_radius_m": "11/80",
+  "hypothetical_W69_gap_Hz": 69401384.13435552,
+  "fundamental_3p8MHz_lambda_m": 78.89275210526316,
+  "evanescent_decay_length_2harmonic_m": 0.6916596931947175,
+  "receiver_ranks": [
+    2,
+    3,
+    4
+  ],
+  "targets": [
+    {
+      "fraction": "1/200",
+      "lateral_g": "3/8",
+      "signed_source_TV_J": "36109633163353840772555933281250/66743",
+      "asymmetry_TV_J": "4134552997204014768457654360703125/1468346",
+      "differential_clock_fraction": "84057/51357438784961008000000"
+    },
+    {
+      "fraction": "21/1000",
+      "lateral_g": "63/40",
+      "signed_source_TV_J": "151660459286086131244734919781250/66743",
+      "asymmetry_TV_J": "17365122588256862027522148314953125/1468346",
+      "differential_clock_fraction": "252171/36683884846400720000000"
+    }
+  ],
+  "raw_experimental_replay": false
+}
