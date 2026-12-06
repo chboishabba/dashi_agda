@@ -134,7 +134,8 @@ public:
         if(phis>regs)throw std::invalid_argument("phi count");
         c_.wrap=regs+mems;c_.effect=c_.wrap+1;c_.temp=c_.effect+1;
         c_.copyScratch=c_.temp+1;c_.phiBase=c_.copyScratch+1;
-        c_.rules.scratch=c_.phiBase+phis-1; // last valuation lane, incl. scratch
+        // Keep one scratch lane even when the CFG has no phi assignments.
+        c_.rules.scratch=c_.phiBase+(phis?phis:1)-1; // last valuation lane, incl. scratch
         c_.rules.controls=c_.source.size();
         c_.rules.halt=c_.source.size(); // sentinel; actual halts are source PCs
         for(std::size_t i=0;i<c_.source.size();++i)lower(i,c_.source[i]);
