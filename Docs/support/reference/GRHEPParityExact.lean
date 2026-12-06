@@ -114,7 +114,7 @@ theorem primitive_neg_one {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) :
   have H := DirichletCharacter.changeLevel_eq_cast_of_dvd
     χ.primitiveCharacter χ.conductor_dvd_level (-1 : Units (ZMod q))
   rw [χ.changeLevel_primitiveCharacter] at H
-  simpa [ZMod.cast_neg, ZMod.cast_one] using H.symm
+  simpa [ZMod.cast_neg χ.conductor_dvd_level, ZMod.cast_one χ.conductor_dvd_level] using H.symm
 
 theorem primitive_odd_iff {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) :
     χ.primitiveCharacter.Odd ↔ χ.Odd := by
