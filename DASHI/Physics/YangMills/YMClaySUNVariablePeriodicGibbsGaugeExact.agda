@@ -536,6 +536,37 @@ module CalibratedEntryReadout
   -- before evaluation and the engineering prefactor stays outside.
   ----------------------------------------------------------------------
 
+  -- The lifted cover coordinate is an explicit signed axis word from
+  -- the actual anchor. Reuse native periodic step constructors, including
+  -- seam crossing; no dyadic side assumption.
+  record CoverStep : Set where
+    field
+      stepAxis : Torus.Axis4
+      backward : Bool
+
+  walkCover : Torus.periodicTorus4Definition (suc n) →
+              List CoverStep → Torus.periodicTorus4Definition (suc n)
+  walkCover x [] = x
+  walkCover x (s ∷ ss) with CoverStep.backward s
+  ... | false = walkCover (Bond.positiveStep x (CoverStep.stepAxis s)) ss
+  ... | true = walkCover (Bond.negativeStep x (CoverStep.stepAxis s)) ss
+
+  record CoverEntry : Set where
+    field
+      offsetWord : List CoverStep
+      positiveAxis : Torus.Axis4
+      coverRow coverColumn : Torus.CyclicIndex d
+      coverConjugated : Bool
+
+  placeAt : Torus.periodicTorus4Definition (suc n) → CoverEntry → EntrySlot
+  placeAt o s = record
+    { bond = Torus.pair (walkCover o (CoverEntry.offsetWord s))
+                        (CoverEntry.positiveAxis s)
+    ; row = CoverEntry.coverRow s
+    ; column = CoverEntry.coverColumn s
+    ; conjugated = CoverEntry.coverConjugated s
+    }
+
   module PlacedExpansion {SourceSlot : Set}
       (place : SourceSlot → EntrySlot)
       where
@@ -611,6 +642,52 @@ module CalibratedEntryReadout
     expandPowers [] = []
     expandPowers (p ∷ ps) =
       Torus._++_ (repeatSlot (proj₂ p) (proj₁ p)) (expandPowers ps)
+
+    -- The exponent-list readback uses only ordinary multiplicative
+    -- monoid laws for the actual complex interpretation.
+    module Multiplicative
+        (leftUnit : ∀ x → mulC oneC x ≡ x)
+        (assoc : ∀ x y z → mulC (mulC x y) z ≡ mulC x (mulC y z))
+        where
+
+      power : Complex → Nat → Complex
+      power x zero = oneC
+      power x (suc k) = mulC x (power x k)
+
+      powerProduct : ∀ read s k →
+        sourceProduct read (repeatSlot k s) ≡ power (read s) k
+      powerProduct read s zero = refl
+      powerProduct read s (suc k) = cong (mulC (read s)) (powerProduct read s k)
+
+      productAppend : ∀ read xs ys →
+        sourceProduct read (Torus._++_ xs ys) ≡
+        mulC (sourceProduct read xs) (sourceProduct read ys)
+      productAppend read [] ys = symLocal (leftUnit (sourceProduct read ys))
+        where
+        symLocal : ∀ {x y : Complex} → x ≡ y → y ≡ x
+        symLocal refl = refl
+      productAppend read (x ∷ xs) ys =
+        trans (cong (mulC (read x)) (productAppend read xs ys))
+          (symLocal (assoc (read x) (sourceProduct read xs) (sourceProduct read ys)))
+        where
+        symLocal : ∀ {x y : Complex} → x ≡ y → y ≡ x
+        symLocal refl = refl
+
+      exponentProduct : (SourceSlot → Complex) → List (SourceSlot × Nat) → Complex
+      exponentProduct read [] = oneC
+      exponentProduct read (p ∷ ps) =
+        mulC (power (read (proj₁ p)) (proj₂ p)) (exponentProduct read ps)
+
+      expandedPowersCommute : ∀ read ps →
+        sourceProduct read (expandPowers ps) ≡ exponentProduct read ps
+      expandedPowersCommute read [] = refl
+      expandedPowersCommute read (p ∷ ps) =
+        trans (productAppend read (repeatSlot (proj₂ p) (proj₁ p)) (expandPowers ps))
+          (cong₂ mulC (powerProduct read (proj₁ p) (proj₂ p))
+            (expandedPowersCommute read ps))
+
+  module NativePlaced (o : Torus.periodicTorus4Definition (suc n)) =
+    PlacedExpansion (placeAt o)
 
 -- Actual donor coefficients, group representation, complex scalar laws,
 -- polynomial export agreement, gauge covariance and admitted Haar/OS
