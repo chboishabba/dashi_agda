@@ -202,3 +202,23 @@ foreignPanelReplayCannotTransfer unequal eq _ = unequal eq
 
 -- A replay receipt alone supplies neither manufactured assembly nor
 -- physical wear/ROM/deployment evidence.
+
+
+-- Remote provider completion is bound to both operation and conversation.
+-- The adapter can transport a returned answer only at that coordinate;
+-- it may not recover a missing answer from an arbitrary later message.
+record RemoteTurnCoordinate : Set where
+  constructor remoteTurnCoordinate
+  field conversationRef operationRef : String
+
+record CompletedRemoteTurn (c : RemoteTurnCoordinate) : Set where
+  constructor completedRemoteTurn
+  field attributableAnswer : String
+
+transportRemoteTurn : ∀ {a b : RemoteTurnCoordinate} →
+  a ≡ b → CompletedRemoteTurn a → CompletedRemoteTurn b
+transportRemoteTurn refl r = r
+
+foreignRemoteTurnCannotTransfer : ∀ {a b : RemoteTurnCoordinate} →
+  (a ≡ b → ⊥) → a ≡ b → CompletedRemoteTurn a → ⊥
+foreignRemoteTurnCannotTransfer unequal eq _ = unequal eq
