@@ -401,8 +401,8 @@ open Zeta23 Zeta23.ThmE
 
 -- Compose the original finite-to-infinite receiver with the actual
 -- arbitrary-radix window budget. No remaining scalar allocation premise.
-theorem primitive_infinite_zero_radix :
-    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+theorem primitive_infinite_zero_radix_bounded :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
         (hq : 1 < q) (hp : χ.IsPrimitive),
         (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
@@ -415,8 +415,8 @@ theorem primitive_infinite_zero_radix :
             A₀ * radixTotalBudget b q J (∫ u, ‖k u‖)
               (∫ u, ‖deriv k u‖) (∫ u, ‖deriv (deriv k) u‖) := by
   classical
-  obtain ⟨A₀,hA,hrec⟩ := primitive_infinite_zero_of_window_budget
-  refine ⟨A₀,hA,?_⟩
+  obtain ⟨A₀,hA,hcap,hrec⟩ := primitive_infinite_zero_of_window_budget_bounded
+  refine ⟨A₀,hA,hcap,?_⟩
   intro q _ χ hq hp hGRH k hk L hL hs b J hb
   apply hrec q χ hq hp hGRH k hk L hL hs
   intro t
@@ -438,5 +438,23 @@ theorem primitive_infinite_zero_radix :
   rw [he]
   exact mul_le_mul_of_nonneg_left
     (radix_window_total_budget hb (by omega) hA' hB hC t) (by linarith)
+
+
+-- Preserve the previous unbounded-existential interface.
+theorem primitive_infinite_zero_radix :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+        (hq : 1 < q) (hp : χ.IsPrimitive),
+        (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
+        ∀ (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k)
+          (L : ℝ) (hL : 0 ≤ L) (hs : ∀ u, k u ≠ 0 → |u| ≤ L)
+          (b J : ℕ), 2 ≤ b →
+          ‖∑' ρ : (LZeros (LSeam_of hq hp)).carrier,
+            ((LZeros (LSeam_of hq hp)).mult ρ : ℂ) *
+              paperFT k (gammaOf ρ)‖ ≤
+            A₀ * radixTotalBudget b q J (∫ u, ‖k u‖)
+              (∫ u, ‖deriv k u‖) (∫ u, ‖deriv (deriv k) u‖) := by
+  obtain ⟨A₀,hA,_,h⟩ := primitive_infinite_zero_radix_bounded
+  exact ⟨A₀,hA,h⟩
 
 end Dashi.GRHSharpCutoffExact

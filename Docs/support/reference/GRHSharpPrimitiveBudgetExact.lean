@@ -75,8 +75,8 @@ theorem primitiveSharpBudget_mono {A₀ : ℝ} {q x h b J : ℕ}
       (gammaHalfBudget_mono (gammaLogConstant_nonneg hq) hT ha hB hc) (by norm_num))
 
 -- Both analytical terms act on the exact same k and zero family.
-theorem primitive_sharp_budget :
-    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+theorem primitive_sharp_budget_bounded :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
         (hq : 1 < q) (hp : χ.IsPrimitive),
         (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
@@ -88,8 +88,8 @@ theorem primitive_sharp_budget :
               (∫ u, ‖deriv (cutoffTest x h) u‖)
               (∫ u, ‖deriv (deriv (cutoffTest x h)) u‖) T := by
   classical
-  obtain ⟨A₀,hA₀,hzero⟩ := primitive_infinite_zero_radix
-  refine ⟨A₀,hA₀,?_⟩
+  obtain ⟨A₀,hA₀,hcap,hzero⟩ := primitive_infinite_zero_radix_bounded
+  refine ⟨A₀,hA₀,hcap,?_⟩
   intro q _ χ hq hp hGRH x h b J hh hb T hT
   have hhR : (0:ℝ) < h := by exact_mod_cast hh
   have hxR : (0:ℝ) < (x:ℝ)+h := by positivity
@@ -132,8 +132,8 @@ theorem primitive_sharp_budget :
 
 -- Full explicit primitive estimate, with the earlier actual cutoff
 -- derivative constants and freely selected radix/depth. Choose T=sqrt x.
-theorem primitive_sharp_scaled_budget :
-    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+theorem primitive_sharp_scaled_budget_bounded :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
         (hq : 1 < q) (hp : χ.IsPrimitive),
         (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
@@ -141,8 +141,8 @@ theorem primitive_sharp_scaled_budget :
           ‖sharp (twistedCoeff χ) x‖ ≤
             primitiveSharpBudget A₀ q x h b J
               (3*Real.sqrt x) (5*Real.sqrt x) (30*(x:ℝ)) (Real.sqrt x) := by
-  obtain ⟨A₀,hA₀,hsharp⟩ := primitive_sharp_budget
-  refine ⟨A₀,hA₀,?_⟩
+  obtain ⟨A₀,hA₀,hcap,hsharp⟩ := primitive_sharp_budget_bounded
+  refine ⟨A₀,hA₀,hcap,?_⟩
   intro q _ χ hq hp hGRH x h b J hx hhlo hhhi hb
   have hxR : (2:ℝ) ≤ x := by exact_mod_cast hx
   have hhR : (h:ℝ) ≤ x := by exact_mod_cast hhhi
@@ -158,5 +158,34 @@ theorem primitive_sharp_scaled_budget :
   obtain ⟨h0,h1,h2⟩ := cutoff_global_scaled_norms hxR hhlo hhR
   exact (hsharp q χ hq hp hGRH x h b J hh hb _ hs).trans
     (primitiveSharpBudget_mono (by linarith) hb (by omega) hs h0 h1 h2)
+
+
+-- Preserve the previous unbounded-existential interface.
+theorem primitive_sharp_budget :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+        (hq : 1 < q) (hp : χ.IsPrimitive),
+        (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
+        ∀ (x h b J : ℕ), 0 < h → 2 ≤ b →
+          ∀ (T : ℝ), 1 ≤ T →
+          ‖sharp (twistedCoeff χ) x‖ ≤
+            primitiveSharpBudget A₀ q x h b J
+              (∫ u, ‖cutoffTest x h u‖)
+              (∫ u, ‖deriv (cutoffTest x h) u‖)
+              (∫ u, ‖deriv (deriv (cutoffTest x h)) u‖) T := by
+  obtain ⟨A₀,hA,_,h⟩ := primitive_sharp_budget_bounded
+  exact ⟨A₀,hA,h⟩
+
+theorem primitive_sharp_scaled_budget :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+        (hq : 1 < q) (hp : χ.IsPrimitive),
+        (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
+        ∀ (x h b J : ℕ), 2 ≤ x → Real.sqrt x ≤ (h:ℝ) → h ≤ x → 2 ≤ b →
+          ‖sharp (twistedCoeff χ) x‖ ≤
+            primitiveSharpBudget A₀ q x h b J
+              (3*Real.sqrt x) (5*Real.sqrt x) (30*(x:ℝ)) (Real.sqrt x) := by
+  obtain ⟨A₀,hA,_,h⟩ := primitive_sharp_scaled_budget_bounded
+  exact ⟨A₀,hA,h⟩
 
 end Dashi.GRHSharpCutoffExact

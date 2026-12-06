@@ -1,5 +1,5 @@
 import GRHSharpCutoffFourierExact
-import Zeta23.ThmE.LocalCountChi
+import GRHLocalCountBoundedExact
 import Zeta23.ThmE.GammaFactsChiProof
 import Zeta23.WeilEF.ZeroSummability
 
@@ -87,8 +87,8 @@ theorem paperFT_window_bound {k : ℝ → ℂ} (hk : ContDiff ℝ 2 k)
 
 -- A single uniform A0, the original primitive count, actual zero carrier and
 -- multiplicity; finite arbitrary subsets, not a fabricated model of zeros.
-theorem primitive_finite_zero_window_bound :
-    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+theorem primitive_finite_zero_window_bound_bounded :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
         (hq : 1 < q) (hp : χ.IsPrimitive),
         (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
@@ -102,8 +102,8 @@ theorem primitive_finite_zero_window_bound :
               windowEnvelope (∫ u, ‖k u‖) (∫ u, ‖deriv k u‖)
                 (∫ u, ‖deriv (deriv k) u‖) n := by
   classical
-  obtain ⟨A₀,hA,hcount⟩ := localCountChi_uniform_proof
-  refine ⟨A₀,hA,?_⟩
+  obtain ⟨A₀,hA,hcap,hcount⟩ := localCountChi_uniform_bounded
+  refine ⟨A₀,hA,hcap,?_⟩
   intro q _ χ hq hp hGRH k hk L hL hs s
   let Z := LZeros (LSeam_of hq hp)
   let κ : Z.carrier → ℤ := fun ρ => Zeta23.WeilEF.key (ρ:ℂ).im
@@ -224,5 +224,24 @@ theorem muq_global_log_bound {κ q : ℕ} (hκ : κ ≤ 1) (hq : 1 ≤ q)
     apply (muq_outer_bound hκ hq t h).trans
     apply (div_le_div_iff_of_pos_right hp).2
     linarith
+
+
+-- Preserve the previous unbounded-existential interface.
+theorem primitive_finite_zero_window_bound :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+        (hq : 1 < q) (hp : χ.IsPrimitive),
+        (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
+        ∀ (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k)
+          (L : ℝ) (hL : 0 ≤ L) (hs : ∀ u, k u ≠ 0 → |u| ≤ L)
+          (s : Finset (LZeros (LSeam_of hq hp)).carrier),
+          (∑ ρ ∈ s, ‖((LZeros (LSeam_of hq hp)).mult ρ : ℂ) *
+            paperFT k (gammaOf ρ)‖) ≤
+          ∑ n ∈ s.image (fun ρ => Zeta23.WeilEF.key (ρ:ℂ).im),
+            A₀ * Real.log (q*(|(n:ℝ)|+3)) *
+              windowEnvelope (∫ u, ‖k u‖) (∫ u, ‖deriv k u‖)
+                (∫ u, ‖deriv (deriv k) u‖) n := by
+  obtain ⟨A₀,hA,_,h⟩ := primitive_finite_zero_window_bound_bounded
+  exact ⟨A₀,hA,h⟩
 
 end Dashi.GRHSharpCutoffExact

@@ -52,15 +52,15 @@ def chosenPrimitiveBudget (A₀ : ℝ) (b q x : ℕ) : ℝ :=
   primitiveSharpBudget A₀ q x (smoothingWidth x) b (spectralDepth b x)
     (3*Real.sqrt x) (5*Real.sqrt x) (30*(x:ℝ)) (Real.sqrt x)
 
-theorem chosen_primitive_estimate :
-    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+theorem chosen_primitive_estimate_bounded :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
         (hq : 1 < q) (hp : χ.IsPrimitive),
         (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
         ∀ (b x : ℕ), 2 ≤ b → 2 ≤ x →
           ‖sharp (twistedCoeff χ) x‖ ≤ chosenPrimitiveBudget A₀ b q x := by
-  obtain ⟨A₀,hA,hp⟩ := primitive_sharp_scaled_budget
-  refine ⟨A₀,hA,?_⟩
+  obtain ⟨A₀,hA,hcap,hp⟩ := primitive_sharp_scaled_budget_bounded
+  refine ⟨A₀,hA,hcap,?_⟩
   intro q _ χ hq hprim hz b x hb hx
   obtain ⟨hl,hu,_⟩ := smoothingWidth_spec hx
   exact hp q χ hq hprim hz x (smoothingWidth x) b (spectralDepth b x)
@@ -141,16 +141,16 @@ def allCharacterBudget {q : ℕ} [NeZero q]
 
 -- All primitive nontrivial-zero line claims are explicit inputs.
 -- Principal and nonprincipal characters use disjoint branches.
-theorem all_character_sharp_estimate (hs : PrincipalSource) :
-    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+theorem all_character_sharp_estimate_bounded (hs : PrincipalSource) :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
         (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
           η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re = 1/2)
         (b x : ℕ), 2 ≤ b → 2 ≤ x →
         ‖charPsi χ x-principalTerm χ x‖ ≤ allCharacterBudget A₀ b x χ := by
   classical
-  obtain ⟨A₀,hA,hprim⟩ := chosen_primitive_estimate
-  refine ⟨A₀,hA,?_⟩
+  obtain ⟨A₀,hA,hcap,hprim⟩ := chosen_primitive_estimate_bounded
+  refine ⟨A₀,hA,hcap,?_⟩
   intro q _ χ hGRH b x hb hx
   have hcorr := primitive_difference_exact_budget χ (show 1 ≤ x by omega)
   letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero (NeZero.ne q)⟩
@@ -181,6 +181,57 @@ theorem all_character_sharp_estimate (hs : PrincipalSource) :
   unfold allCharacterBudget
   linarith
 
+theorem progression_sharp_estimate_bounded (hs : PrincipalSource) :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
+      ∀ (q : ℕ) [NeZero q] (a : ZMod q) (ha : IsUnit a)
+        (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+          η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re = 1/2)
+        (b x : ℕ), 2 ≤ b → 2 ≤ x →
+        |psi a x-(x:ℝ)/(q.totient:ℝ)| ≤
+          (∑ χ : DirichletCharacter ℂ q, allCharacterBudget A₀ b x χ)/(q.totient:ℝ) := by
+  obtain ⟨A₀,hA,hcap,hchar⟩ := all_character_sharp_estimate_bounded hs
+  exact ⟨A₀,hA,hcap,fun q _ a ha hz b x hb hx =>
+    character_error_assembly a ha x (allCharacterBudget A₀ b x)
+      (fun χ => hchar q χ hz b x hb hx)⟩
+
+theorem public_count_of_sharp_budget_bounded (hs : PrincipalSource) :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
+      ∀ (q a x b : ℕ) [NeZero q]
+        (ha : IsUnit (a : ZMod q))
+        (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+          η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re = 1/2),
+        2 ≤ b → 2 ≤ x →
+        (∑ χ : DirichletCharacter ℂ q, allCharacterBudget A₀ b x χ)/(q.totient:ℝ)
+          + Real.sqrt (x:ℝ)*Real.log x < (x:ℝ)/(q.totient:ℝ) →
+        0 < Dashi.GRHDirichletWeightedPrimeExact.publicCount q a x := by
+  obtain ⟨A₀,hA,hcap,hprog⟩ := progression_sharp_estimate_bounded hs
+  refine ⟨A₀,hA,hcap,?_⟩
+  intro q a x b _ ha hz hb hx hm
+  exact publicCount_pos_of_margin q a x (by omega) _
+    (hprog q (a:ZMod q) ha hz b x hb hx) hm
+
+
+-- Preserve the previous unbounded-existential interface.
+theorem chosen_primitive_estimate :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+        (hq : 1 < q) (hp : χ.IsPrimitive),
+        (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
+        ∀ (b x : ℕ), 2 ≤ b → 2 ≤ x →
+          ‖sharp (twistedCoeff χ) x‖ ≤ chosenPrimitiveBudget A₀ b q x := by
+  obtain ⟨A₀,hA,_,h⟩ := chosen_primitive_estimate_bounded
+  exact ⟨A₀,hA,h⟩
+
+theorem all_character_sharp_estimate (hs : PrincipalSource) :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+        (hGRH : ∀ (d : ℕ) [NeZero d] (η : DirichletCharacter ℂ d),
+          η.IsPrimitive → ∀ ρ, IsNontrivialZeroL η ρ → ρ.re = 1/2)
+        (b x : ℕ), 2 ≤ b → 2 ≤ x →
+        ‖charPsi χ x-principalTerm χ x‖ ≤ allCharacterBudget A₀ b x χ := by
+  obtain ⟨A₀,hA,_,h⟩ := all_character_sharp_estimate_bounded hs
+  exact ⟨A₀,hA,h⟩
+
 theorem progression_sharp_estimate (hs : PrincipalSource) :
     ∃ A₀ : ℝ, 1 ≤ A₀ ∧
       ∀ (q : ℕ) [NeZero q] (a : ZMod q) (ha : IsUnit a)
@@ -189,10 +240,8 @@ theorem progression_sharp_estimate (hs : PrincipalSource) :
         (b x : ℕ), 2 ≤ b → 2 ≤ x →
         |psi a x-(x:ℝ)/(q.totient:ℝ)| ≤
           (∑ χ : DirichletCharacter ℂ q, allCharacterBudget A₀ b x χ)/(q.totient:ℝ) := by
-  obtain ⟨A₀,hA,hchar⟩ := all_character_sharp_estimate hs
-  exact ⟨A₀,hA,fun q _ a ha hz b x hb hx =>
-    character_error_assembly a ha x (allCharacterBudget A₀ b x)
-      (fun χ => hchar q χ hz b x hb hx)⟩
+  obtain ⟨A₀,hA,_,h⟩ := progression_sharp_estimate_bounded hs
+  exact ⟨A₀,hA,h⟩
 
 theorem public_count_of_sharp_budget (hs : PrincipalSource) :
     ∃ A₀ : ℝ, 1 ≤ A₀ ∧
@@ -204,10 +253,7 @@ theorem public_count_of_sharp_budget (hs : PrincipalSource) :
         (∑ χ : DirichletCharacter ℂ q, allCharacterBudget A₀ b x χ)/(q.totient:ℝ)
           + Real.sqrt (x:ℝ)*Real.log x < (x:ℝ)/(q.totient:ℝ) →
         0 < Dashi.GRHDirichletWeightedPrimeExact.publicCount q a x := by
-  obtain ⟨A₀,hA,hprog⟩ := progression_sharp_estimate hs
-  refine ⟨A₀,hA,?_⟩
-  intro q a x b _ ha hz hb hx hm
-  exact publicCount_pos_of_margin q a x (by omega) _
-    (hprog q (a:ZMod q) ha hz b x hb hx) hm
+  obtain ⟨A₀,hA,_,h⟩ := public_count_of_sharp_budget_bounded hs
+  exact ⟨A₀,hA,h⟩
 
 end Dashi.GRHAllCharacterSharpBudgetExact

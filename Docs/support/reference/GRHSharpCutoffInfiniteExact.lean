@@ -62,8 +62,8 @@ open Zeta23 Zeta23.ThmE
 
 -- Reuse the actual finite primitive zero theorem, not a fictitious index.
 -- The budget premise is entirely a scalar window allocation problem.
-theorem primitive_infinite_zero_of_window_budget :
-    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+theorem primitive_infinite_zero_of_window_budget_bounded :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧ A₀ ≤ 100 ∧
       ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
         (hq : 1 < q) (hp : χ.IsPrimitive),
         (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
@@ -78,8 +78,8 @@ theorem primitive_infinite_zero_of_window_budget :
             ((LZeros (LSeam_of hq hp)).mult ρ : ℂ) *
               paperFT k (gammaOf ρ)‖ ≤ K := by
   classical
-  obtain ⟨A₀,hA,hfinite⟩ := primitive_finite_zero_window_bound
-  refine ⟨A₀,hA,?_⟩
+  obtain ⟨A₀,hA,hcap,hfinite⟩ := primitive_finite_zero_window_bound_bounded
+  refine ⟨A₀,hA,hcap,?_⟩
   intro q _ χ hq hp hGRH k hk L hL hs K hK
   let Z := LZeros (LSeam_of hq hp)
   let f : Z.carrier → ℂ := fun ρ =>
@@ -136,5 +136,25 @@ theorem log_over_second_integral (D a b : ℝ) (ha : 0 < a) (hab : a ≤ b) :
         (fun t ht => pow_ne_zero _ (hne t ht)))
   rw [h]
   ring
+
+
+-- Preserve the previous unbounded-existential interface.
+theorem primitive_infinite_zero_of_window_budget :
+    ∃ A₀ : ℝ, 1 ≤ A₀ ∧
+      ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q)
+        (hq : 1 < q) (hp : χ.IsPrimitive),
+        (∀ ρ, IsNontrivialZeroL χ ρ → ρ.re = 1/2) →
+        ∀ (k : ℝ → ℂ) (hk : ContDiff ℝ 2 k)
+          (L : ℝ) (hL : 0 ≤ L) (hs : ∀ u, k u ≠ 0 → |u| ≤ L)
+          (K : ℝ),
+          (∀ t : Finset ℤ, (∑ n ∈ t,
+            A₀*Real.log (q*(|(n:ℝ)|+3)) *
+              windowEnvelope (∫ u, ‖k u‖) (∫ u, ‖deriv k u‖)
+                (∫ u, ‖deriv (deriv k) u‖) n) ≤ K) →
+          ‖∑' ρ : (LZeros (LSeam_of hq hp)).carrier,
+            ((LZeros (LSeam_of hq hp)).mult ρ : ℂ) *
+              paperFT k (gammaOf ρ)‖ ≤ K := by
+  obtain ⟨A₀,hA,_,h⟩ := primitive_infinite_zero_of_window_budget_bounded
+  exact ⟨A₀,hA,h⟩
 
 end Dashi.GRHSharpCutoffExact
