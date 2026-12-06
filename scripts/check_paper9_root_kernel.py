@@ -7,6 +7,7 @@ Agda together with its existing imports. No CI, no proof fallback.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -77,6 +78,7 @@ def main():
     ap.add_argument("--direction",choices=("forward","inverse","both"),default="both")
     ap.add_argument("--timeout",type=int,default=90)
     ap.add_argument("--emit-only",action="store_true")
+    ap.add_argument("--output",type=Path,help="retain generated modules and incremental kernel receipts")
     args=ap.parse_args()
     if not 1<=args.timeout<=90:ap.error("timeout must be in 1..90 seconds")
     root=args.root.resolve()
@@ -90,8 +92,17 @@ def main():
     version=None if args.emit_only else subprocess.check_output([compiler,"--version"],text=True,timeout=90).strip()
     print(json.dumps(dict(status="BEGIN",selected=len(entries),compiler=version,
                           emit_only=args.emit_only)),flush=True)
-    with tempfile.TemporaryDirectory(prefix="paper9-root-kernel-") as tmp:
+    from contextlib import nullcontext
+    if args.output:
+        args.output=args.output.resolve();args.output.mkdir(parents=True,exist_ok=False)
+    with (nullcontext(str(args.output)) if args.output else tempfile.TemporaryDirectory(prefix="paper9-root-kernel-")) as tmp:
         base=Path(tmp)
+        ledger={"selected":len(entries),"compiler":version,"emit_only":args.emit_only,"entries":[],"status":"INCOMPLETE"}
+        def checkpoint():
+            t=base/"receipt.tmp";t.write_text(json.dumps(ledger,indent=2)+"\n");os.replace(t,base/"receipt.json")
+        def record(row):
+            ledger["entries"].append(row);checkpoint();print(json.dumps(row),flush=True)
+        checkpoint()
         checked=0
         for c in entries:
             name=MODULE+f".P{c['field']}N{c['order']}"+("Inverse" if c["inverse"] else "Forward")
@@ -107,14 +118,18 @@ def main():
                     run=subprocess.run(cmd+[str(path)],cwd=root,timeout=args.timeout,
                         stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
                 except subprocess.TimeoutExpired:
-                    print(json.dumps(dict(rec,status="TIMEOUT")),flush=True)
+                    record(dict(rec,status="TIMEOUT"))
                     raise SystemExit(1)
                 if run.returncode:
-                    print(json.dumps(dict(rec,status="REFUSED",output=run.stdout)),flush=True)
+                    path.with_suffix(".log").write_text(run.stdout)
+                    record(dict(rec,status="REFUSED",log=str(path.with_suffix(".log").relative_to(base))))
                     raise SystemExit(run.returncode)
+                path.with_suffix(".log").write_text(run.stdout)
                 checked+=1
-            print(json.dumps(dict(rec,status="EMITTED" if args.emit_only else "KERNEL_CHECKED")),flush=True)
-    print(json.dumps(dict(status="EMIT_ONLY" if args.emit_only else "PASS_KERNEL_SELECTED",
-                          selected=len(entries),kernel_checked=checked,full_catalog=checked==974)),flush=True)
+            record(dict(rec,status="EMITTED" if args.emit_only else "KERNEL_CHECKED"))
+        ledger.update(status="EMIT_ONLY" if args.emit_only else "PASS_KERNEL_SELECTED",
+                      kernel_checked=checked,full_catalog=checked==974)
+        checkpoint()
+        print(json.dumps({k:v for k,v in ledger.items() if k!="entries"}),flush=True)
 
 if __name__=="__main__":main()
