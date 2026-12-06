@@ -16,6 +16,7 @@ import DASHI.Foundations.SSPTritCarrier as S
 import DASHI.Foundations.BalancedTernaryAntipodalOrbitExact as O
 import DASHI.Foundations.BalancedTernaryAntipodal369OrbitHierarchyExact as H
 import DASHI.Core.QueryFactorisationSufficiency as Q
+import DASHI.Mathematics.CrossPollination.BasrakPolySignThreeExact as Source
 
 Nine : Set
 Nine = S.SSPTrit × S.SSPTrit
@@ -71,16 +72,21 @@ probeSwap x rewrite antiTwice x = refl
 reopen : Pair → E.Eisenstein
 reopen (a , b) = D.sub a b
 
+embedAnti : ∀ x → embed (anti x) ≡ Source.anti (embed x)
+embedAnti (S.sspNegOne , S.sspNegOne) = refl
+embedAnti (S.sspNegOne , S.sspZero) = refl
+embedAnti (S.sspNegOne , S.sspPosOne) = refl
+embedAnti (S.sspZero , S.sspNegOne) = refl
+embedAnti (S.sspZero , S.sspZero) = refl
+embedAnti (S.sspZero , S.sspPosOne) = refl
+embedAnti (S.sspPosOne , S.sspNegOne) = refl
+embedAnti (S.sspPosOne , S.sspZero) = refl
+embedAnti (S.sspPosOne , S.sspPosOne) = refl
+
 probeExact : ∀ x → reopen (probes x) ≡ embed x
-probeExact (S.sspNegOne , S.sspNegOne) = refl
-probeExact (S.sspNegOne , S.sspZero) = refl
-probeExact (S.sspNegOne , S.sspPosOne) = refl
-probeExact (S.sspZero , S.sspNegOne) = refl
-probeExact (S.sspZero , S.sspZero) = refl
-probeExact (S.sspZero , S.sspPosOne) = refl
-probeExact (S.sspPosOne , S.sspNegOne) = refl
-probeExact (S.sspPosOne , S.sspZero) = refl
-probeExact (S.sspPosOne , S.sspPosOne) = refl
+probeExact x = trans
+  (cong (D.sub (D.coarse (embed x))) (cong D.coarse (embedAnti x)))
+  (Source.antipodalExact (embed x))
 
 probeInjective : ∀ {x y} → probes x ≡ probes y → x ≡ y
 probeInjective {x} {y} eq = embedInjective
