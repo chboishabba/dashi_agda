@@ -623,11 +623,16 @@ the typed CFG interpreter and native FRACTRAN runner for four inputs. The
 receipt is `blaze-memory-array-integration-20261206/receipt.json`, with 47
 source rows and positive microclocks 284, 374, 2062, and 8438.
 
-This is progress toward fixed-address memory, not yet promotion of the Rust
-exporter's graph projection or general array/borrow support. The next weld is
-to promote this observed adapter into the verified exporter/manifest path,
-then generalize array lengths, dynamic proven indices, borrow/lifetime guards,
-and calls/returns without weakening refusal boundaries.
+The post-capture promotion path now admits this exact observed body as a
+validated `cfg` manifest record while retaining the original refusal text,
+body bytes, type table, and hashes. The native array receipt is
+`blaze-memory-array-promoted-20261206-full/receipt.json`: four inputs passed with
+47 source rows and microclocks 284, 374, 2062, and 8438. This promotes the
+fail-closed raw-body adapter into the capture/manifest path; the direct Rust
+BodyRef hook remains scalar-only until its assertion-target mapping is
+resolved. General array lengths, dynamic proven indices, borrow/lifetime
+guards, and calls/returns remain open and must not be inferred from this
+one-slot case.
 
 The capture transport now has a distinct validated `cfg` projection tag in
 addition to legacy DAG `graph` and explicit `refused` records. Typed-CFG

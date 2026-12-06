@@ -2,6 +2,7 @@
 // Preserve even all-refused records; exact source bytes are bound to the log.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const C=require("./blaze_kept_capture");
+const ArrayLower=require("./lower_kept_memory_array");
 const need=(b,m)=>{if(!b)throw Error(m)};
 const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
 function parse(log,source){
@@ -16,6 +17,20 @@ function parse(log,source){
  const summaries=lines.filter(s=>s.startsWith("test result: "));
  need(summaries.length===1&&/^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; \d+ filtered out;/.test(summaries[0]),"successful single test required");
  const parsed=C.extract(log,{allowNoGraph:true});
+ // Promote only the independently validated fixed-address array adapter.
+ // The Rust hook may retain the raw body as refused; this post-capture weld
+ // keeps the exact body/type bytes and makes the adapter's CFG explicit in
+ // the same manifest without broadening the Rust projection domain.
+ for(const record of parsed.records){
+  if(record.tag!=="refused"||record.rung!=="hf-u8"||record.name.split("::").at(-1)!=="hf_memory_array")continue;
+  try{
+   record.cfg=ArrayLower.lower(record.text.toString("utf8"),record.table.toString("utf8"));
+   record.tag="cfg";
+   parsed.admitted++;
+  }catch(_){
+   // Unsupported array shapes remain explicit refusals.
+  }
+ }
  need(parsed.records.some(x=>x.rung==="hf-u8"),"no runtime fixture body records");
  return parsed;
 }

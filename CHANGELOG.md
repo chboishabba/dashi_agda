@@ -19,8 +19,11 @@
   indexed loads/stores, and checked addition.
 - Added a fail-closed raw-body adapter and independently replayed it through
   the typed CFG and native FRACTRAN runner for four inputs.
-- Kept the Rust exporter projection refusal explicit; general array promotion,
-  borrow/lifetime handling, calls/returns, and kernel acceptance remain open.
+- Promoted the exact adapter result into a `cfg` manifest record while keeping
+  the original body/type bytes and refusal frame; the native receipt is
+  `blaze-memory-array-promoted-20261206-full/receipt.json`.
+- General array promotion, borrow/lifetime handling, calls/returns, and kernel
+  acceptance remain open.
 
 ## 2026-12-06 — typed-CFG capture transport
 
