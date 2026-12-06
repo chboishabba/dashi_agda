@@ -822,3 +822,7 @@ Keep original Paper 10 P0 (actual marked E action, original selected Weyl frame/
 ## Original arbitrary-arity, discrete-wave and infinite-depth reuse (6 December)
 
 [Source crosswalk](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md) identifies the already-owned arbitrary-arity hyperfabric and anchored normalization, exact symbolic wave payload, coherent end tower and Bishop majorant. New concrete coefficient history and diagonal-phase consumer source written; distinct multiplicative divisibility/conductor tower and proper marginal spectral loss derived. Infinite fixed-s sum classes fail prefix compatibility; retain boundary charge. No generic native Fourier, analytic or kernel promotion.
+
+### Original coherent boundary-phase transport (6 December)
+
+[Ownership correction and concrete consumer](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md#ownership-correction-coherent-boundary-phase-history): original wave-phase groupoid composition, inverse and restriction, depth wheel and path holonomy reused. Anchored phase/increment and compatible-history readbacks, constant-unit wheel equivalence, depth-path gauge covariance and Eisenstein wave update have native proof bodies. Not a terminal infinite parity or physical loop. Local independent exact checks passed; kernel pending.
