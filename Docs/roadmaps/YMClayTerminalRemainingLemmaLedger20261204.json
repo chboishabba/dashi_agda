@@ -1397,5 +1397,15 @@
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false,
     "verification": "Source audit only; no new kernel execution or physical estimate."
+  },
+  "P20": {
+    "proof": "eae0a02b5f3cb1671e290d750372a2150f74e743",
+    "native": "d325082bc665499103e566b7f2c3226110b703ed",
+    "regression": "814e22e491ff1df691f642eede7e940d9367576c",
+    "scriptBlob": "f6e89112285cda4287b35ab6cebe0723bf009a64",
+    "result": "6703 exact finite checks PASS; arbitrary-exterior original weighted cube conditional energy moment and normalized low-spectral-state density/excess probability on stationary transfer; analytic source-written only.",
+    "remainingB": "Sparse informative defect relative localization; volume-free signed connected excitation-vacuum/retained physical comparison at fixed physical scale; if stationary route, actual selected ordered limit; alternatively direct selected phase or periodic P45/P3.",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
