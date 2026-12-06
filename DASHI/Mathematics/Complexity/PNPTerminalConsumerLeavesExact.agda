@@ -42,6 +42,39 @@ chmy2021 = Atlas.complexitySource
   Atlas.metaComplexityContext Atlas.verifiedDOI
   "External conditional magnification only. AND/OR/NOT basis and one-way input/two-way work tape. No HAt inhabitant, threshold transfer or native machine-cost closure supplied."
 
+-- Source inventory only. These preprints do not inhabit HAt.
+-- Keep the original CHMY work-tape model and arbitrarily small exponent
+-- quantifiers. No globally exact high-to-low materializer is assumed.
+liThreshold2026 : Atlas.ComplexitySource
+liThreshold2026 = Atlas.complexitySource
+  "Hongmin Li"
+  "One-Tape Threshold Transfer and Restricted Branching-Program Lower Bounds for Exponential-Threshold MCSP"
+  2026
+  "rStation preprint v4, 2026-11-25, Theorem 3.1 and Corollary 3.3"
+  "https://rstation.ai/problems/p_vs_np/papers/2"
+  Atlas.metaComplexityContext Atlas.stableReportIdentifier
+  "AI-assisted external source, not kernel-certified here. Globally exact materializers to low-threshold MCSP require the high-threshold time exponent. Restricted branching-program results are not arbitrary-machine low-threshold lower bounds."
+
+liQuotient2026 : Atlas.ComplexitySource
+liQuotient2026 = Atlas.complexitySource
+  "Hongmin Li"
+  "Truth-Table Quotients Do Not Close One-Tape MCSP Magnification: Small Fibers, Exact Cosets, and a Defect-Inflation Dichotomy"
+  2026
+  "rStation preprint v1, 2026-10-25"
+  "https://rstation.ai/problems/p_vs_np/papers/1"
+  Atlas.metaComplexityContext Atlas.stableReportIdentifier
+  "Source context: counting and coset-fiber barriers for threshold reductions. Does not rule out all predicate-specific decisions."
+
+zhouSpectral2026 : Atlas.ComplexitySource
+zhouSpectral2026 = Atlas.complexitySource
+  "Huanyi Zhou"
+  "Asymptotic Spectral Geometry and the Complexity of Tensors"
+  2026
+  "arXiv:2611.38525v1, Lemma 2.28, Theorems 1.8 and 7.21"
+  "https://doi.org/10.48550/arXiv.2611.38525"
+  Atlas.modernCircuitLowerBoundContext Atlas.stableReportIdentifier
+  "External graph subrank/rank and logarithmic Boolean circuit bound. No calibrated all-machine MCSP failure or fixed-power circuit lower bound imported."
+
 Source : Set
 Source = Cook.BooleanFormula
 
