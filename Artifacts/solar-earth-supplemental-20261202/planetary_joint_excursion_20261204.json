@@ -1,0 +1,619 @@
+{
+  "scope": "LIN_ACTUAL_STATIC_MODEL_ROWS_SOLVED_CONDITIONAL_JOINT_EXCURSION_NOT_PHYSICAL_CONTROL",
+  "source_head": "1ff1d8597027d1746d8caef3dec0a70e19d4fb89",
+  "lin_blob": "2cdba12216bc6ad0e804a7c89554cfb6cf71f4df",
+  "rows": [
+    {
+      "S": 3,
+      "wave_W": 6561084810.974287,
+      "quasistatic_W": 8043491419.729089
+    },
+    {
+      "S": 5,
+      "wave_W": 5614449936.095215,
+      "quasistatic_W": 8107237110.958106
+    },
+    {
+      "S": 10,
+      "wave_W": 4671236904.926805,
+      "quasistatic_W": 7826604996.151381
+    },
+    {
+      "S": 20,
+      "wave_W": 4132068602.2203417,
+      "quasistatic_W": 7325664396.673518
+    }
+  ],
+  "reference_S": 5,
+  "driver_period_s": 200,
+  "delta_3_vs_5": {
+    "wave_W": 946634874.8790722,
+    "quasistatic_W": -63745691.22901726,
+    "total_W": 882889183.6500549
+  },
+  "scenarios": [
+    {
+      "fraction": 0.01,
+      "target_increment_W": 1000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "5S_only",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 8828891.836500555,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": true,
+          "drag_metric_distance_squared_per_T_squared_upper_W": 330121.8642315182,
+          "normalized_drag_budget": 0.03739108716529098,
+          "transition_fraction_at_budget_boundary": 0.38673550219906616
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -12238451.459751353,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -22639540.481594622,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 0.01,
+      "target_increment_W": 1000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "all_static",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 8828891.836500555,
+          "passive_gap_W": 8828891.836500555,
+          "hurdle_W": 10828891.836500555,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 8828891.836500555,
+          "hurdle_W": 10828891.836500555,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -12238451.459751353,
+          "passive_gap_W": 8828891.836500555,
+          "hurdle_W": 10828891.836500555,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -22639540.481594622,
+          "passive_gap_W": 8828891.836500555,
+          "hurdle_W": 10828891.836500555,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 0.01,
+      "target_increment_W": 99000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "5S_only",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 8828891.836500555,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -12238451.459751353,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -22639540.481594622,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 0.01,
+      "target_increment_W": 99000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "all_static",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 8828891.836500555,
+          "passive_gap_W": 8828891.836500555,
+          "hurdle_W": 108828891.83650056,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 8828891.836500555,
+          "hurdle_W": 108828891.83650056,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -12238451.459751353,
+          "passive_gap_W": 8828891.836500555,
+          "hurdle_W": 108828891.83650056,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -22639540.481594622,
+          "passive_gap_W": 8828891.836500555,
+          "hurdle_W": 108828891.83650056,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 0.1,
+      "target_increment_W": 1000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "5S_only",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 88288918.3650055,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": true,
+          "drag_metric_distance_squared_per_T_squared_upper_W": 5270889.010257866,
+          "normalized_drag_budget": 0.0597004596711319,
+          "transition_fraction_at_budget_boundary": 0.4886735502199066
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -122384514.59751368,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -226395404.81594634,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 0.1,
+      "target_increment_W": 1000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "all_static",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 88288918.3650055,
+          "passive_gap_W": 88288918.3650055,
+          "hurdle_W": 90288918.3650055,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 88288918.3650055,
+          "hurdle_W": 90288918.3650055,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -122384514.59751368,
+          "passive_gap_W": 88288918.3650055,
+          "hurdle_W": 90288918.3650055,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -226395404.81594634,
+          "passive_gap_W": 88288918.3650055,
+          "hurdle_W": 90288918.3650055,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 0.1,
+      "target_increment_W": 99000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "5S_only",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 88288918.3650055,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -122384514.59751368,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -226395404.81594634,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 0.1,
+      "target_increment_W": 99000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "all_static",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 88288918.3650055,
+          "passive_gap_W": 88288918.3650055,
+          "hurdle_W": 188288918.3650055,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 88288918.3650055,
+          "hurdle_W": 188288918.3650055,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -122384514.59751368,
+          "passive_gap_W": 88288918.3650055,
+          "hurdle_W": 188288918.3650055,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -226395404.81594634,
+          "passive_gap_W": 88288918.3650055,
+          "hurdle_W": 188288918.3650055,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 1,
+      "target_increment_W": 1000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "5S_only",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 882889183.6500549,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": true,
+          "drag_metric_distance_squared_per_T_squared_upper_W": 54930857.13937293,
+          "normalized_drag_budget": 0.062217159476659206,
+          "transition_fraction_at_budget_boundary": 0.49886735502199064
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -1223845145.9751358,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -2263954048.159462,
+          "passive_gap_W": 0,
+          "hurdle_W": 2000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 1,
+      "target_increment_W": 1000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "all_static",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 882889183.6500549,
+          "passive_gap_W": 882889183.6500549,
+          "hurdle_W": 884889183.6500549,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 882889183.6500549,
+          "hurdle_W": 884889183.6500549,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -1223845145.9751358,
+          "passive_gap_W": 882889183.6500549,
+          "hurdle_W": 884889183.6500549,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -2263954048.159462,
+          "passive_gap_W": 882889183.6500549,
+          "hurdle_W": 884889183.6500549,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 1,
+      "target_increment_W": 99000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "5S_only",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 882889183.6500549,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": true,
+          "drag_metric_distance_squared_per_T_squared_upper_W": 43388477.08938427,
+          "normalized_drag_budget": 0.04914374067876437,
+          "transition_fraction_at_budget_boundary": 0.443367751099533
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -1223845145.9751358,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -2263954048.159462,
+          "passive_gap_W": 0,
+          "hurdle_W": 100000000,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    },
+    {
+      "fraction": 1,
+      "target_increment_W": 99000000,
+      "extra_charge_W": 1000000,
+      "passive_scope": "all_static",
+      "candidates": [
+        {
+          "S": 3,
+          "held_gain_W": 882889183.6500549,
+          "passive_gap_W": 882889183.6500549,
+          "hurdle_W": 982889183.6500549,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 5,
+          "held_gain_W": 0,
+          "passive_gap_W": 882889183.6500549,
+          "hurdle_W": 982889183.6500549,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 10,
+          "held_gain_W": -1223845145.9751358,
+          "passive_gap_W": 882889183.6500549,
+          "hurdle_W": 982889183.6500549,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        },
+        {
+          "S": 20,
+          "held_gain_W": -2263954048.159462,
+          "passive_gap_W": 882889183.6500549,
+          "hurdle_W": 982889183.6500549,
+          "zero_drag_possible": false,
+          "drag_metric_distance_squared_per_T_squared_upper_W": null,
+          "normalized_drag_budget": null,
+          "transition_fraction_at_budget_boundary": null
+        }
+      ]
+    }
+  ],
+  "assumptions": "common useful fractions across states; transition incremental useful benefit zero, holding modeled response constant; constant drag metric straight round trip; all extra non-drag charges and best passive gap counted in hurdle; no inferred physical reachability, no interpolation; 99MW here is illustrative incremental target, not prior absolute natural funding",
+  "actual_drag_metric": null,
+  "actual_receiver_fraction": null,
+  "actual_passive_admissibility": null,
+  "actual_controller_charge": null,
+  "physical_admission": false,
+  "method": "connector arithmetic on retained Lin model values, analytic excursion optimum, native implementation unexecuted"
+}

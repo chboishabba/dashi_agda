@@ -1,0 +1,67 @@
+{
+  "scope": "RADIAL_SUBCOMPLEX_PATH_CURRENT_NOT_FULL_PLANET",
+  "initial_head": "26c6629beeeed94c106d5e13a6baa3dcaa037a75",
+  "solver": {
+    "commit": "bc3f99948e35b923f5926a718944566fee3294ed",
+    "blob": "7781910d53fb7bcc02a27dba6587af9b0142cbfb"
+  },
+  "test": {
+    "commit": "4a53339bca4f07f6606df51331ef82cece77aad8",
+    "blob": "b31498eea470d80204120e47b540afc6d9f3a5ed"
+  },
+  "checks": 468,
+  "max_commutation": 8.974817295599402e-17,
+  "max_charge": 5.492564586338992e-16,
+  "max_work_adjoint": 4.2299497238218464e-14,
+  "max_transport_energy": 5.684341886080802e-14,
+  "max_gauss_update": 1.013156048590789e-16,
+  "rows": [
+    {
+      "lmax": 1,
+      "states": 69,
+      "weak_modes": 6,
+      "vertices": 21,
+      "edges": 35,
+      "commutation_error": 8.974817295599402e-17
+    },
+    {
+      "lmax": 2,
+      "states": 184,
+      "weak_modes": 16,
+      "vertices": 21,
+      "edges": 35,
+      "commutation_error": 8.083838797033737e-17
+    },
+    {
+      "lmax": 3,
+      "states": 345,
+      "weak_modes": 30,
+      "vertices": 21,
+      "edges": 35,
+      "commutation_error": 7.562740214535049e-17
+    },
+    {
+      "lmax": 5,
+      "states": 805,
+      "weak_modes": 70,
+      "vertices": 21,
+      "edges": 35,
+      "commutation_error": 7.02742978379579e-17
+    }
+  ],
+  "formal": {
+    "commit": "6e0572e6cfa8fb6033093ce07dc60e9627d2086b",
+    "kernel_executed": false
+  },
+  "global_regression": {
+    "commit": "e8cf68bf5116aeaa07971bfa5ff11ff26d9da005",
+    "executed": false
+  },
+  "limits": [
+    "Exact new local solver and regression blobs match commits after whitespace reconciliation and rerun. Local CPU 90 s timeout.",
+    "Extracted original radial_cell and conservative_transport.kinetic/step bodies, not complete donor module replay. Three radial cell subcomplex, manufactured signed transfers, no full planetary execution.",
+    "No closed coupled Maxwell/material trajectory: work adjoint and material remap separately checked; prescribed flux has no same-state force law. Full global regression written but unrun, explicitly charges impressed work and leaves material payment open.",
+    "Compact gradient families only, no ell=0 charge mode, boundary completion, full physical current/volume support or continuum certification. No CI, Agda kernel or physical admission."
+  ],
+  "physical_admission": false
+}

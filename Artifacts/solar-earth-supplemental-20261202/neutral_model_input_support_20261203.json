@@ -1,0 +1,66 @@
+{
+  "status": "NEUTRAL_MODEL_INPUT_SUPPORT_AUDIT_NOT_MODEL_OUTPUT",
+  "source_head": "1516687d8331ca30cc35e2caf6a23f3e88865642",
+  "source_blobs": {
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_original_rows_0.csv": "c8c343db7cf0669dad35b92d1abf7d55101b3bc3",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_original_rows_2000.csv": "227a6e1e11f5bad6f5bd5d0aa2ed26e3365953d9",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_original_rows_4000.csv": "de553c34425ab43197551560c13201f8e13dfbfb",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_geometric_rows_0.csv": "6a0d73a8e1126fbeb3957282709768aea5d180b4",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_geometric_rows_2000.csv": "376ba16ada422c99c9b297449e7de9dabbf49be6",
+    "Artifacts/solar-earth-supplemental-20261202/radar_event_geometric_rows_4000.csv": "1521cec43608ceae1467bf468df6cd8eb44b492a",
+    "Artifacts/solar-earth-supplemental-20261202/gfz_event_drivers_20171218.json": "df47c9b083707f08096737fb834e0b10fcc57695"
+  },
+  "archive": {
+    "path": "Artifacts/solar-earth-inputs-20261126/nrlmsise-00-cmake-master.zip",
+    "blob": "e4a45eb8dc56c6e2df69d146fe1aab3d7e066696",
+    "encoded_bytes": 30543,
+    "expected_sha256": "660ea553cdde46e8dee05406059c5aad9791ea56bdaf0bef39c2227007e4efc5",
+    "local_runtime_verified": false
+  },
+  "raw_rows": 5187,
+  "neutral_input_rows": 2793,
+  "unique_driver_slots_utc": [
+    "2017-12-18T03:00:00.000Z"
+  ],
+  "gfz_source_rows": 81,
+  "F107_previous_day": 71,
+  "F107_81day_centered": 71.32839506172841,
+  "msis_ap_array": [
+    16,
+    22,
+    27,
+    22,
+    39,
+    16.25,
+    2.5
+  ],
+  "driver_receipt_agreement": true,
+  "model_input_ranges": {
+    "midpoint": [
+      1513566928.8,
+      1513574969.4
+    ],
+    "alt": [
+      101.5880172144598,
+      383.3547692031534
+    ],
+    "lat": [
+      71.10369899744987,
+      74.79648803508435
+    ],
+    "lon": [
+      19.036899408622077,
+      19.182287856986086
+    ],
+    "lst": [
+      4.52718168136229,
+      6.770316967795598
+    ]
+  },
+  "notes": [
+    "Inputs use candidate WGS84 geometry, not independently calibrated phase centre.",
+    "Raw GFZ receipt rows re-evaluated; original full GFZ file SHA not independently recomputed in this run.",
+    "Original archive accessible via connector only; no neutral outputs, collision predictions, wind or physical admission."
+  ],
+  "physical_admission": false
+}

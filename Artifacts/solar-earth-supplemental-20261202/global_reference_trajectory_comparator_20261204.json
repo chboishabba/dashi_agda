@@ -1,0 +1,392 @@
+{
+  "scope": "EXISTING_GLOBAL_REFERENCE_STATIC_COMPARATOR_REPLAY_NOT_DYNAMIC_OR_PHYSICAL",
+  "source_head": "dc5fe6a92b9b0fa577f519bd2ef3af25f7425a5b",
+  "source_blob": "9a8ccb37e978609ee60f4d052a1ec84175764333",
+  "profile_order": [
+    "median",
+    "day",
+    "night"
+  ],
+  "rows": [
+    {
+      "f_Hz": 0.01,
+      "boundary": "lower",
+      "receiver": [
+        0.0615389319,
+        2.62e-8,
+        0.0055677999
+      ],
+      "admission": [
+        0.4470585926,
+        0.0658876932,
+        0.3127517522
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.05597113200000001,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 0.01,
+      "boundary": "upper",
+      "receiver": [
+        0.0001346492,
+        4.61e-8,
+        0.0001345275
+      ],
+      "admission": [
+        0.18006831,
+        0.1790411138,
+        0.1801723691
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 1.2170000000000258e-7,
+      "max_admission_index": 2
+    },
+    {
+      "f_Hz": 0.1,
+      "boundary": "lower",
+      "receiver": [
+        0.0644435234,
+        6e-10,
+        0.0083728123
+      ],
+      "admission": [
+        0.4634453803,
+        0.0714469713,
+        0.3311799843
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.05607071109999999,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 0.1,
+      "boundary": "upper",
+      "receiver": [
+        0.0085194113,
+        3.726e-7,
+        0.0081109246
+      ],
+      "admission": [
+        0.2438965769,
+        0.1883344003,
+        0.2473564007
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.00040848670000000024,
+      "max_admission_index": 2
+    },
+    {
+      "f_Hz": 1,
+      "boundary": "lower",
+      "receiver": [
+        0.0846261114,
+        0,
+        0.0248988269
+      ],
+      "admission": [
+        0.5359492607,
+        0.1228461311,
+        0.4114281252
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.05972728449999999,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 1,
+      "boundary": "upper",
+      "receiver": [
+        0.0363909297,
+        0.0000016869,
+        0.0274975923
+      ],
+      "admission": [
+        0.343345367,
+        0.2130459789,
+        0.3322134645
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0088933374,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 3,
+      "boundary": "lower",
+      "receiver": [
+        0.0772635509,
+        0,
+        0.0278938264
+      ],
+      "admission": [
+        0.4795306319,
+        0.1981411505,
+        0.4397864777
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0493697245,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 3,
+      "boundary": "upper",
+      "receiver": [
+        0.0247115652,
+        0.0000024002,
+        0.0176706176
+      ],
+      "admission": [
+        0.2785581575,
+        0.197038781,
+        0.2682383166
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0070409476,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 5,
+      "boundary": "lower",
+      "receiver": [
+        0.05780665,
+        0,
+        0.0248057456
+      ],
+      "admission": [
+        0.379301037,
+        0.2295419743,
+        0.4429017375
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0330009044,
+      "max_admission_index": 2
+    },
+    {
+      "f_Hz": 5,
+      "boundary": "upper",
+      "receiver": [
+        0.0150056155,
+        0.0000020175,
+        0.0105116096
+      ],
+      "admission": [
+        0.2995172986,
+        0.2533771137,
+        0.2926641807
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0044940059000000004,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 7.83,
+      "boundary": "lower",
+      "receiver": [
+        0.0352447087,
+        0,
+        0.0197747175
+      ],
+      "admission": [
+        0.2972320187,
+        0.2546938827,
+        0.4376327481
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.015469991200000002,
+      "max_admission_index": 2
+    },
+    {
+      "f_Hz": 7.83,
+      "boundary": "upper",
+      "receiver": [
+        0.0102129684,
+        0.0000018567,
+        0.0070670322
+      ],
+      "admission": [
+        0.4465742298,
+        0.4196570907,
+        0.4420418985
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0031459361999999994,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 10,
+      "boundary": "lower",
+      "receiver": [
+        0.0230954916,
+        0,
+        0.014756999
+      ],
+      "admission": [
+        0.2814329098,
+        0.2742378763,
+        0.4418461606
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0083384926,
+      "max_admission_index": 2
+    },
+    {
+      "f_Hz": 10,
+      "boundary": "upper",
+      "receiver": [
+        0.0231955498,
+        0.0000076833,
+        0.0175813078
+      ],
+      "admission": [
+        0.50210568,
+        0.431710671,
+        0.4935776601
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0056142419999999985,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 14.3,
+      "boundary": "lower",
+      "receiver": [
+        0.0134283359,
+        0,
+        0.0109630461
+      ],
+      "admission": [
+        0.1895375984,
+        0.2209833665,
+        0.3018851974
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0024652897999999993,
+      "max_admission_index": 2
+    },
+    {
+      "f_Hz": 14.3,
+      "boundary": "upper",
+      "receiver": [
+        0.0073410182,
+        0.0000021399,
+        0.0053689503
+      ],
+      "admission": [
+        0.6312445875,
+        0.615896847,
+        0.6287294317
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0019720679,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 20,
+      "boundary": "lower",
+      "receiver": [
+        0.0066742227,
+        0,
+        0.0052871576
+      ],
+      "admission": [
+        0.1838141809,
+        0.2031791445,
+        0.1784054261
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0013870651000000003,
+      "max_admission_index": 1
+    },
+    {
+      "f_Hz": 20,
+      "boundary": "upper",
+      "receiver": [
+        0.0123595579,
+        0.0000052542,
+        0.0096611976
+      ],
+      "admission": [
+        0.677629295,
+        0.6515268399,
+        0.6742190299
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.002698360300000001,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 26,
+      "boundary": "lower",
+      "receiver": [
+        0.0034023402,
+        0,
+        0.0021025938
+      ],
+      "admission": [
+        0.2630707137,
+        0.2530478463,
+        0.2051301758
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0012997463999999998,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 26,
+      "boundary": "upper",
+      "receiver": [
+        0.037891625,
+        0.0000293278,
+        0.0323836824
+      ],
+      "admission": [
+        0.7184318238,
+        0.6158283733,
+        0.7106104766
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.005507942599999996,
+      "max_admission_index": 0
+    },
+    {
+      "f_Hz": 32,
+      "boundary": "lower",
+      "receiver": [
+        0.0026372382,
+        0,
+        0.0017008726
+      ],
+      "admission": [
+        0.0758610581,
+        0.11775609,
+        0.0620763127
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0009363656000000002,
+      "max_admission_index": 1
+    },
+    {
+      "f_Hz": 32,
+      "boundary": "upper",
+      "receiver": [
+        0.0031401647,
+        0.0000016215,
+        0.0026796453
+      ],
+      "admission": [
+        0.7197976167,
+        0.7146021662,
+        0.7192665291
+      ],
+      "static_best_index": 0,
+      "median_minus_alternative_receiver": 0.0004605194000000001,
+      "max_admission_index": 0
+    }
+  ],
+  "reference_static_bins": 22,
+  "median_best_every_bin": true,
+  "minimum_reported_median_advantage": 1.2170000000000258e-7,
+  "admission_best_differs_from_receiver_best_count": 8,
+  "any_nonnegative_reference_bin_weighting_adaptive_static_advantage": 0,
+  "limits": "Rounded isotropic unit-reference trace means from retained reconstruction, not complete source operators, no physical covariance, actual dynamics or certified numerical errors; dominance only at sampled profile endpoints and reference bins."
+}

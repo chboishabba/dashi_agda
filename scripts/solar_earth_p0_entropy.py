@@ -1,0 +1,87 @@
+"""Ideal-gas reference entropy chart; no calibrated plasma EOS or transport."""
+import numpy as np
+from numpy.polynomial.legendre import leggauss
+from scipy.sparse import bmat,csr_matrix,diags,kron
+from scipy.sparse.linalg import splu
+
+
+def energy(N,E,V,c,theta,ref):
+    if np.any(N<=0): raise ValueError('positive inventory')
+    u=c*N*theta*np.exp((np.log(N/(V[:,None]*ref))+E/N)/c)
+    if not np.isfinite(u).all() or np.any(u<=0): raise ValueError('positive EOS energy')
+    return u
+
+
+def gradient(N,E,V,c,theta,ref,dN,dE):
+    """AVF plus per-cell secant correction; use increment log ratio for stability."""
+    u=energy(N,E,V,c,theta,ref);mu=np.zeros_like(N);t=mu.copy()
+    nodes,weights=leggauss(8)
+    for a,w in zip((nodes+1)/2,weights/2):
+        n=N+a*dN;e=E+a*dE;h=energy(n,e,V,c,theta,ref)
+        mu+=w*h/n*(1+1/c-e/(c*n));t+=w*h/(c*n)
+    if np.any(N+dN<=0): raise ValueError('positive EOS endpoint')
+    delta=u*np.expm1((1+1/c)*np.log1p(dN/N)+(dE-E*dN/N)/(c*(N+dN)))
+    norm=dN*dN+dE*dE;corr=np.divide(delta-mu*dN-t*dE,norm,out=np.zeros_like(norm),where=norm>0)
+    return mu+corr*dN,t+corr*dE,delta
+
+
+def midpoint(M,A,x0,n,W,G,N,E,V,c,theta,ref,dt,external_force=None):
+    """Frozen centered specific entropy trace; exact work to nonlinear tolerance.
+    Not an entropy-stable continuum discretization. Reject failed iteration.
+    """
+    nv,k=N.shape;ne=len(G);nv3=nv*k*3
+    Z=kron(csr_matrix(G.T),csr_matrix(np.eye(k)),format='csr')@W
+    s=E/N;sedge=(s[np.argmin(G,axis=1)]+s[np.argmax(G,axis=1)])/2
+    Zs=kron(csr_matrix(G.T),csr_matrix(np.eye(k)),format='csr')@diags(sedge.ravel())@W
+    scale=diags(1/np.sqrt(M.diagonal()));Ms=(scale@M@scale).tocsc();As=(scale@A@scale).tocsc();z=x0/scale.diagonal()
+    fac=splu((Ms-dt*As/2).tocsc());rhs=(Ms+dt*As/2)@z
+    if external_force is not None:
+        external_force=np.asarray(external_force,float)
+        if external_force.shape!=x0.shape or not np.isfinite(external_force).all():
+            raise ValueError('external force support')
+        rhs+=dt*(scale@external_force)
+    dn=np.zeros_like(N);de=dn.copy()
+    for iteration in range(50):
+        mu,t,delta=gradient(N,E,V,c,theta,ref,dn,de)
+        force=np.r_[np.zeros(n),-Z.T@mu.ravel()-Zs.T@t.ravel()]
+        y=scale@fac.solve(rhs+dt*(scale@force));v=(y[n:]+x0[n:])/2
+        dn1=dt*(Z@v).reshape(nv,k);de1=dt*(Zs@v).reshape(nv,k)
+        err=max(np.linalg.norm(dn1-dn),np.linalg.norm(de1-de));size=max(np.linalg.norm(dn1),np.linalg.norm(de1),1e-30)
+        if err<=1e-11*size:
+            return y,E+de1,dict(iterations=iteration+1,relative_fixed_point=float(err/size),work=float(dt*(v@force[n:])),entropy_increment=de1,density_increment=dn1,internal_increment=float(delta.sum()))
+        dn,de=dn1,de1
+    raise ValueError('nonlinear entropy midpoint did not converge')
+
+
+def deposit_heat(N,E,V,c,theta,ref,heat):
+    """Distribute cell heat by positive species heat-capacity weights."""
+    if not np.isfinite(heat).all() or np.any(heat<0): raise ValueError('nonnegative irreversible heat')
+    u=energy(N,E,V,c,theta,ref);cap=c*N;share=heat[:,None]*cap/cap.sum(1)[:,None]
+    dE=cap*np.log1p(share/u)
+    return E+dE,dE
+
+
+def exchange_heat(N,E,V,c,theta,ref,heat):
+    """Explicit signed external heat per cell/species in this EOS chart.
+    Positive internal energy required. No actuator, reservoir or cost assumed.
+    Inverse of energy at fixed inventory, not an invented entropy sink.
+    """
+    u=energy(N,E,V,c,theta,ref);heat=np.asarray(heat,float)
+    if heat.shape!=u.shape or not np.isfinite(heat).all() or np.any(u+heat<=0):
+        raise ValueError('external heat outside EOS domain')
+    dE=c*N*np.log1p(heat/u)
+    return E+dE,dE
+
+
+def reverse_heat(N,E,target,V,c,theta,ref):
+    """Necessary and sufficient chart heat for fixed-N entropy target.
+    Does not assert attainable heat transfer, duration, or energy cost.
+    """
+    target=np.asarray(target,float)
+    if target.shape!=E.shape or not np.isfinite(target).all():
+        raise ValueError('entropy target support')
+    u=energy(N,E,V,c,theta,ref)
+    q=u*np.expm1((target-E)/(c*N))
+    if not np.isfinite(q).all() or np.any(u+q<=0):
+        raise ValueError('unresolved reverse heat')
+    return q

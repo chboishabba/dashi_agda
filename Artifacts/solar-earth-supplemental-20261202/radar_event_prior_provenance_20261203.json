@@ -1,0 +1,264 @@
+{
+  "status": "ORIGINAL_EXTRACTED_ROWS_PRIOR_PROVENANCE_AUDIT",
+  "source_head": "0896587d581a4510321b5ea6f786bc1c2bba688b",
+  "source_blobs": {
+    "radar_event_original_rows_0.csv": "c8c343db7cf0669dad35b92d1abf7d55101b3bc3",
+    "radar_event_original_rows_2000.csv": "227a6e1e11f5bad6f5bd5d0aa2ed26e3365953d9",
+    "radar_event_original_rows_4000.csv": "de553c34425ab43197551560c13201f8e13dfbfb"
+  },
+  "rows": 2793,
+  "errors": {
+    "dco": {
+      "zero": 2793,
+      "positive": 0,
+      "missing": 0,
+      "negative": 0
+    },
+    "dpm": {
+      "zero": 2793,
+      "positive": 0,
+      "missing": 0,
+      "negative": 0
+    },
+    "dpo+": {
+      "zero": 2793,
+      "positive": 0,
+      "missing": 0,
+      "negative": 0
+    },
+    "dtr": {
+      "zero": 399,
+      "positive": 2394,
+      "missing": 0,
+      "negative": 0
+    },
+    "dti": {
+      "zero": 0,
+      "positive": 2793,
+      "missing": 0,
+      "negative": 0
+    },
+    "dvo": {
+      "zero": 0,
+      "positive": 2793,
+      "missing": 0,
+      "negative": 0
+    },
+    "dne": {
+      "zero": 0,
+      "positive": 2793,
+      "missing": 0,
+      "negative": 0
+    }
+  },
+  "collision_floor": 1197,
+  "collision_below_floor": 0,
+  "bins": [
+    {
+      "altitude_km": [
+        100,
+        160
+      ],
+      "rows": 1064,
+      "collision_floor": 0,
+      "collision_below_floor": 0,
+      "errors": {
+        "dco": {
+          "zero": 1064,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dpm": {
+          "zero": 1064,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dpo+": {
+          "zero": 1064,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dtr": {
+          "zero": 399,
+          "positive": 665,
+          "missing": 0,
+          "negative": 0
+        },
+        "dti": {
+          "zero": 0,
+          "positive": 1064,
+          "missing": 0,
+          "negative": 0
+        },
+        "dvo": {
+          "zero": 0,
+          "positive": 1064,
+          "missing": 0,
+          "negative": 0
+        },
+        "dne": {
+          "zero": 0,
+          "positive": 1064,
+          "missing": 0,
+          "negative": 0
+        }
+      },
+      "electron_temperature_nominal_K": {
+        "min": 22.598900862062692,
+        "median": 524.5817907928067,
+        "max": 1068.3899682865376
+      },
+      "ion_temperature_nominal_K": {
+        "min": 105.12565612792969,
+        "median": 500.7271728515625,
+        "max": 2259.89013671875
+      }
+    },
+    {
+      "altitude_km": [
+        160,
+        250
+      ],
+      "rows": 798,
+      "collision_floor": 266,
+      "collision_below_floor": 0,
+      "errors": {
+        "dco": {
+          "zero": 798,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dpm": {
+          "zero": 798,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dpo+": {
+          "zero": 798,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dtr": {
+          "zero": 0,
+          "positive": 798,
+          "missing": 0,
+          "negative": 0
+        },
+        "dti": {
+          "zero": 0,
+          "positive": 798,
+          "missing": 0,
+          "negative": 0
+        },
+        "dvo": {
+          "zero": 0,
+          "positive": 798,
+          "missing": 0,
+          "negative": 0
+        },
+        "dne": {
+          "zero": 0,
+          "positive": 798,
+          "missing": 0,
+          "negative": 0
+        }
+      },
+      "electron_temperature_nominal_K": {
+        "min": 645.2360226788151,
+        "median": 1217.0656981033535,
+        "max": 2915.6497389912256
+      },
+      "ion_temperature_nominal_K": {
+        "min": 440.905517578125,
+        "median": 833.1300048828125,
+        "max": 1847.4432373046875
+      }
+    },
+    {
+      "altitude_km": [
+        250,
+        400
+      ],
+      "rows": 931,
+      "collision_floor": 931,
+      "collision_below_floor": 0,
+      "errors": {
+        "dco": {
+          "zero": 931,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dpm": {
+          "zero": 931,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dpo+": {
+          "zero": 931,
+          "positive": 0,
+          "missing": 0,
+          "negative": 0
+        },
+        "dtr": {
+          "zero": 0,
+          "positive": 931,
+          "missing": 0,
+          "negative": 0
+        },
+        "dti": {
+          "zero": 0,
+          "positive": 931,
+          "missing": 0,
+          "negative": 0
+        },
+        "dvo": {
+          "zero": 0,
+          "positive": 931,
+          "missing": 0,
+          "negative": 0
+        },
+        "dne": {
+          "zero": 0,
+          "positive": 931,
+          "missing": 0,
+          "negative": 0
+        }
+      },
+      "electron_temperature_nominal_K": {
+        "min": 8.786267503806926,
+        "median": 1747.394214650325,
+        "max": 5575.121672688576
+      },
+      "ion_temperature_nominal_K": {
+        "min": 374.3128662109375,
+        "median": 940.796630859375,
+        "max": 9403.857421875
+      }
+    }
+  ],
+  "sources": [
+    {
+      "doi": "10.1029/2024JA033471",
+      "section": "3.1",
+      "interpretation": "GUISDAP minimum 1 s^-1; collision and composition a priori profiles; exact 2017 config not established"
+    },
+    {
+      "doi": "10.5194/amt-16-5897-2023",
+      "interpretation": "Independent dual-frequency collision retrieval needs additional spectral analysis"
+    },
+    {
+      "doi": "10.1029/2019JA027128",
+      "section": "Appendix A and B Table B1",
+      "interpretation": "Pair-specific momentum-transfer coefficients; do not substitute effective GUISDAP CO"
+    }
+  ],
+  "physical_admission": false
+}
