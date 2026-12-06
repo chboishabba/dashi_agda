@@ -114,8 +114,8 @@ public:
         require(end.pc<layout_.source.size(),"escaped auxiliary PC");
         tr.to=end.pc;tr.ordinals=std::move(event.ordinals);
         std::optional<T::Word> effect;
-        if(event.effect){effect.emplace(*event.effect);effects_.reserve(effects_.size()+1);}
-        if(event.wrap)wraps_.reserve(wraps_.size()+1);
+        if(event.effect){effect.emplace(*event.effect);if(effects_.size()==effects_.capacity())effects_.reserve(2*effects_.size()+1);}
+        if(event.wrap&&wraps_.size()==wraps_.capacity())wraps_.reserve(2*wraps_.size()+1);
         if(event.halted){require(row.op==T::Op::halt,"unexpected halt");tr.kind=Kind::halt;}
         // All potentially failing staging precedes publication. Tape pop
         // parses again before truncating; the older cells remain untouched.
@@ -162,7 +162,7 @@ public:
         microCap=std::min({microCap,maxMicro,maxTrace-clock_});
         tapeCap=std::min({tapeCap,maxCells,maxTrace-tapeCells_});
         // Allocate the path slot before mutating the machine.
-        path_.reserve(path_.size()+1);
+        if(path_.size()==path_.capacity())path_.reserve(std::min(maxMacros,2*path_.size()+1));
         auto t=machine_.advance(microCap,tapeCap);
         if(!t)return false;
         clock_+=t->ordinals.size();tapeCells_+=t->cells;
