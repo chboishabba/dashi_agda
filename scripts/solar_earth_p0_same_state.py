@@ -281,6 +281,50 @@ def matched_pumping_history(common, arm, incident, dt, pump_off_step, off_cost_J
         best_passive_certified=False,decision="UNKNOWN")
 
 
+
+def export_reference_pumping(path):
+    """Existing radial subcomplex reference; not full planet or RF pump."""
+    import json
+    from pathlib import Path
+    from check_path_inertial import graph,fixture
+    from solar_earth_p0_path_current import chart
+    rows,S,J,K=fixture(1);n=len(S);vertices,edges,ta,tb=graph()
+    L,G,C0,C1=chart(rows,1,vertices,edges,n);nv=len(vertices)
+    N=np.full((nv,3),10.);E=N*.01
+    m=np.array([1.,2.,3.])*1e-8;q=np.array([-1.,1.,0.])*1e-4
+    v=L[:,0].toarray().reshape(n,1);v*=1e-5/max(np.linalg.norm(v),1e-300)
+    P=np.zeros((nv,3,3))
+    common=dict(base=(S,np.zeros_like(S),J),K=K,L=L,G=G,C=np.r_[C0,C1],
+        x=np.zeros(n),N=N,momentum=P,U=np.zeros(nv),other=np.zeros(K.shape[1]),
+        entropy=E,mass=m,charge=q,formation=np.zeros(3),elements=np.array([[1,0,1],[0,1,1]]),
+        volumes=np.ones(nv),tails=ta,heads=tb,area=np.ones(len(edges)),
+        fields=np.tile([0.,0.,1e-5],(nv,1)),nu=np.full((nv,2),1e4),
+        eos=(np.full(3,1.5),np.full(3,1e-8),np.full(3,10.)),source_ports=csr_matrix(v),
+        source_frame_receipt="check_path_inertial.fixture(1):edge0",
+        state_frame_receipt="check_path_current.fixture(1):graph")
+    dt=np.full(8,1e-5);force=np.zeros((len(dt),*P.shape))
+    # Manufactured regression pulse only, not physical actuator parameters.
+    force[:4,0,0,0]=1e-10
+    costs={k:[0.,0.] for k in ("pump","maintenance","heat_handling","other")}
+    arm=dict(receiver_factor=csr_matrix(v*.5),eta=.8,heat_schedule=np.zeros((len(dt),nv,3)),
+        material_force_schedule=force,cost_J=costs)
+    out=matched_pumping_history(common,arm,np.full((len(dt),1),.01),dt,2,costs)
+    out["geometry"]=dict(vertices=[dict(radial_fraction=float(t),direction=np.asarray(x).tolist())
+        for t,x in vertices],edges=[list(e) for e in edges],altitude_mid_m=float(rows[0][0]),
+        radial_width_m=float(rows[0][1]),trace="L.T @ field",spatial_scope="RADIAL_SUBCOMPLEX_REFERENCE")
+    for h in [a["history"] for a in out["arms"].values()]+[out["interaction_history"]]:
+        for frame in h:
+            frame["edge_voltage"]=(L.T@np.asarray(frame["field"])).tolist()
+    for a in out["arms"].values():
+        if abs(a["energy_balance_J"])>1e-10 or abs(a["entropy_balance"])>1e-9 or abs(a["leakage_identity_error_J"])>1e-10:
+            raise ValueError("reference ledger acceptance")
+    if not all(np.array_equal(out["arms"]["both"]["history"][i]["field"],
+                             out["arms"]["pump_off"]["history"][i]["field"]) for i in range(3)):
+        raise ValueError("pump-off prefix mismatch")
+    Path(path).write_text(json.dumps(out,allow_nan=False,separators=(",",":"))+"\n")
+    return out
+
+
 def selftest():
     # Same prior geometry fixture, not invented independent operators.
     from check_path_inertial import graph,fixture
@@ -337,4 +381,11 @@ def selftest():
     print("same-state frozen/Schur/entropy receiving and five-arm controls PASS (manufactured)")
 
 
-if __name__=="__main__":selftest()
+if __name__=="__main__":
+    import argparse
+    p=argparse.ArgumentParser()
+    p.add_argument("--export-reference")
+    a=p.parse_args()
+    if a.export_reference:
+        export_reference_pumping(a.export_reference)
+    else:selftest()
