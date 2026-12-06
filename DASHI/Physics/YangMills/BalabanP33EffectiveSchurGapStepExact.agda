@@ -471,14 +471,14 @@ spectralCubeWeightedUpper w b r B C e d n Cnn wb bb rb eb =
 -- and actual tree/temporal peeling are established in the source proof;
 -- these are only denominator-free exact arithmetic checks.
 cubeTreePeelDifference : ∀ R →
-  (4ℚ * (R - 1ℚ) * R * R * R - (R * R * R * R - 1ℚ))
-    - 3ℚ * (R - 1ℚ) * (R - 1ℚ) * R * R
-  ≡ 2ℚ * R * R * R - 3ℚ * R * R + 1ℚ
+  ((Pullback.two * Pullback.two) * (R - 1ℚ) * R * R * R - (R * R * R * R - 1ℚ))
+    - (Pullback.two + 1ℚ) * (R - 1ℚ) * (R - 1ℚ) * R * R
+  ≡ Pullback.two * R * R * R - (Pullback.two + 1ℚ) * R * R + 1ℚ
 cubeTreePeelDifference = ℚRing.solve-∀
 
 cubeBoundaryToInterior : ∀ R →
-  (R - 1ℚ) * (24ℚ * (R - 1ℚ) * R * R)
-  ≡ 4ℚ * (6ℚ * (R - 1ℚ) * (R - 1ℚ) * R * R)
+  (R - 1ℚ) * ((Pullback.two * Pullback.two * Pullback.two * (Pullback.two + 1ℚ)) * (R - 1ℚ) * R * R)
+  ≡ (Pullback.two * Pullback.two) * ((Pullback.two * (Pullback.two + 1ℚ)) * (R - 1ℚ) * (R - 1ℚ) * R * R)
 cubeBoundaryToInterior = ℚRing.solve-∀
 
 -- No continuum, physical mass gap or Agda replay claim.
