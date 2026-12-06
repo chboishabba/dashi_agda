@@ -11,7 +11,7 @@ import DASHI.Interop.SeaMeInItROMKernelFormalism as R
 -- One shared material address, with separate evidence in each stalk.
 -- Incidence is inhabited for every role; agreement is not vacuous.
 data Role : Set where
-  capture body motion field garment : Role
+  captureRole bodyRole motionRole fieldRole garmentRole : Role
 
 data Interface : Set where
   materialIdentity : Interface
@@ -175,5 +175,5 @@ data IsEmbedding {Geometry Demand : Set} :
   geometric : (g : Geometry) → IsEmbedding (embedding g)
 
 fieldIsNotEmbedding : ∀ {Geometry Demand : Set} (d : Demand) →
-  IsEmbedding (demandField {Geometry} d) → ⊥
+  IsEmbedding (demandField {Geometry = Geometry} d) → ⊥
 fieldIsNotEmbedding d ()
