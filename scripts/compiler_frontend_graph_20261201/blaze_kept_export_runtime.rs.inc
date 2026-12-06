@@ -12,7 +12,7 @@
     // in the projection; callers must still exercise only its non-overflow
     // domain until the CFG trap edge is wired into the native runner.
     fn hf_project_u8(kept: &blaze_body::Kept<'_, Alloc<'static>>) -> Result<std::string::String, &'static str> {
-        use blaze_body::{AssertKind, BinOp, Block, BlockKind, ConstKind, Local, LocalKind, Operand, Place, Proj, Stmt, StmtKind, Unwind, Value};
+        use blaze_body::{AggregateKind, AssertKind, BinOp, Block, BlockKind, ConstKind, Local, LocalKind, Operand, Place, Proj, Stmt, StmtKind, Unwind, Value};
         use blaze_typeck::{PNode, UintTy};
         let b = kept.verified().body();
         let tys = kept.tys();
@@ -25,12 +25,14 @@
         let mut cells = std::vec::Vec::<(u8,usize,usize,u32)>::new();
         let mut env = std::vec![None; b.locals() as usize];
         let mut tuple_local=None;
+        let mut tuple_locals=std::collections::BTreeSet::new();
+        let mut non_u8_locals=std::vec::Vec::new();
         if env.is_empty() || argc >= env.len() { return Err("local count"); }
         for i in 0..b.locals() {
             let l = b.local(Local(i)).map_err(|_| "local")?;
             let node=b.ty(&tys,l.ty).map_err(|_| "type")?;
             if node != PNode::Uint(UintTy::U8) {
-                if checked_shape && tuple_local.is_none() && i>b.args() && matches!(node,PNode::Tuple(_)) { tuple_local=Some(i as usize); }
+                if checked_shape && i>b.args() { non_u8_locals.push(i as usize); }
                 else { return Err("non-u8 local"); }
             }
             if i == 0 && l.kind != LocalKind::Return { return Err("return local"); }
@@ -93,7 +95,11 @@
                         Value::CheckedBinary{op:BinOp::Add,lhs,rhs} if checked_shape=>{
                             let a=operand(lhs,&mut env,&mut cells,i)?;
                             let b=operand(rhs,&mut env,&mut cells,i)?;
-                            let n=cells.len();cells.push((2,a,b,i));saw_checked=true;n
+                            let n=cells.len();cells.push((2,a,b,i));saw_checked=true;
+                            tuple_local=Some(dst);tuple_locals.insert(dst);n
+                        }
+                        Value::Aggregate{kind:AggregateKind::Tuple,..} if checked_shape=>{
+                            tuple_locals.insert(dst);cells.len()
                         }
                         _=>return Err("unsupported rvalue (checked/aggregate/etc)"),
                     };
@@ -110,6 +116,7 @@
             }
             }
         }
+        if checked_shape && non_u8_locals.iter().any(|i| !tuple_locals.contains(i)) { return Err("non-tuple local"); }
         if checked_shape && (!saw_checked || !saw_guard || tuple_local.is_none()) { return Err("checked add guard"); }
         let root=root.ok_or("uninitialized/missing return")?;
         let mut out=std::string::String::new();
