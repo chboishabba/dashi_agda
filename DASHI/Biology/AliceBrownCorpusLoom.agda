@@ -1,5 +1,6 @@
 module DASHI.Biology.AliceBrownCorpusLoom where
 
+open import Agda.Builtin.List using (List)
 open import Agda.Builtin.Bool using (Bool; true)
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.String using (String)
@@ -185,3 +186,17 @@ canonicalAliceBrownCorpusLoom =
 canonicalCorpusLoomSourceCountReading : String
 canonicalCorpusLoomSourceCountReading =
   "nine source-bound papers/items with title, authors, DOI-or-explicit-no-DOI, venue and boundary metadata"
+
+
+-- Resolve the publication index through the existing registry; no new
+-- independent evidence fibre is introduced by the journal publication.
+corpusPublicationIndex : List Sources.PaperReference
+corpusPublicationIndex = Sources.canonicalEducationCorpusPublicationIndex
+
+corpusHumourPublicationVersions : List Sources.PaperReference
+corpusHumourPublicationVersions =
+  Sources.paperPublicationVersions Sources.humourFrameworkPaper
+
+
+corpusBibliographicIndex : List Sources.PaperReference
+corpusBibliographicIndex = Sources.canonicalEducationCorpusBibliographicIndex

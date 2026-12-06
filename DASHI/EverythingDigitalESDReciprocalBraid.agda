@@ -241,6 +241,8 @@ import DASHI.Education.DigitalESDSpectralWorldGapSelectionExact
 import DASHI.Education.DigitalESDPNFSignedGraphConsumerExact
 
 import DASHI.Education.DigitalESDResearchMathematicsCompletionExact
+import DASHI.Education.DigitalESDPrincipleProjectionAuditExact
+import DASHI.Education.AliceBrownHumourPublicationRegression
 
 import DASHI.Education.DigitalESDSourceNumericEvidenceFirewallExact
 
