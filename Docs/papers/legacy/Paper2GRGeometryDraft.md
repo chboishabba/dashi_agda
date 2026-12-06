@@ -10,6 +10,10 @@ Finite DCHoTT and valuation-metric geometry stages connection, curvature and Ein
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The [joint-residual mathematical example](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes exact scalar readback from global relational compatibility. It is a supporting observation for source-preserving reduction; no physical GR, stress or Einstein closure follows. The revived independent Paper 2 retains its own original source.
+
 ### Finite and continuum source distinction
 The finite B0 and Gate 4 carrier is an antecedent, not identification of a continuum metric. The [revived Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now contains the complete independent gravity draft through BR229 and complementary W48–51 source comparison. Do not conflate finite zero-table curvature, conditional local analytic development and physical source admission.
 

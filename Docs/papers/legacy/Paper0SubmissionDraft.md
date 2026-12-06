@@ -10,6 +10,10 @@ We prove elementary strict-margin comparison, integrated and quantitative decay,
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.
+
 ### Proposition 1 — integrated strict absorption and ratio equivalence
 
 Let R be absolutely continuous on [0,T], P,A measurable real functions with P−A integrable, A>0 almost everywhere, θ<1 almost everywhere, P≤θA and R′≤P−A. Assume (1−θ)A integrable. Then R′≤−(1−θ)A and

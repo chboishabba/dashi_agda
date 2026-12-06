@@ -10,6 +10,10 @@ We study periodic three-dimensional Navier–Stokes through signed Fourier–Gal
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The [Paper 8 mathematical control](../ResidualDirectionalArithmeticManuscript20261206.md) exhibits proper marginal projections that erase nonconstant diagonal Fourier modes of a finite joint relation. This is an information-loss example, not an estimate on Navier–Stokes solutions. The actual signed Fourier–Galerkin rows, cutoff-uniform critical-time control and same-source PDE continuation hypotheses remain the controlling evidence. This paper does not depend on the general architecture theorem.
+
 ### Original-carrier conditional theorem
 For periodic B, start with the actual finite projected Fourier–Galerkin polynomial ODE, conjugate reality, transverse modes and mean preservation. Given a valid cutoff-uniform critical-time estimate or independent continuation criterion, and the original compactness/PDE hypotheses, the existing continuum/BKM compiler yields the corresponding conditional regularity conclusion. Local ODE and energy do not independently prove these hypotheses.
 

@@ -10,6 +10,10 @@ We investigate exact local CM derivative certificates via degree-41 modular diag
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The [signed arithmetic and conductor note](../ResidualDirectionalArithmeticManuscript20261206.md) supplies supporting cyclic quotient and conductor-fold constructions, with integral ramified compatibility detailed in Paper 10. They may be reused only with a proved match to the original coefficient/CM producer. They do not establish the actual modular period, independent analytic identity, native source decisions or production GMP/shader acceptance.
+
 ### Mathematical results
 
 The degree-41 diagonal/slice residuals, reduced stride norm and ramified germ consumers are distinct from the original CM root, signed reciprocal jet and hypergeometric same-real proof. The four original Machin endpoints exist under Round11.BishopCutset; global rigidity exists under the correct pole-free analytic assumptions. A cusp-zero invariant meromorphic counterexample explains why holomorphy cannot be dropped. Finite exact packet gates do not themselves identify an analytic function on the original carrier.

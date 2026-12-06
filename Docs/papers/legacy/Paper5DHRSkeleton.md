@@ -10,6 +10,10 @@ We describe selected finite sector data, conditional DR reconstruction and tenso
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The original phase-bearing groupoid composition, restriction and ordered holonomy are reused in the [boundary-history example](../ResidualDirectionalArithmeticManuscript20261206.md). Exact finite phase transport and compatible histories do not produce transportable localized endomorphisms on the actual local net, DR tensor/conjugate laws, or faithful compact gauge reconstruction. The original sector premises remain unchanged.
+
 ### Finite theorem and conditional authority
 The selected sector fibre functor and finite internal condition are inhabited. The DR/Tannaka authority is explicitly conditional. Use original Gate1 semantics and arbitrary-sector localization/transport on the same net; establish actual tensor/conjugate/naturality laws, genuine colimit and faithful carrier-functor comparison. No physical gauge group follows from matching the selected sector dimensions; low-energy breaking and global quotient remain explicit. Do not reimplement the finite sector or generic reconstruction receiver.
 

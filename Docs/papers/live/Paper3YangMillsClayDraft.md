@@ -10,6 +10,10 @@ We give conditional mass-gap reductions for the original interacting four-dimens
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The [finite relational Fourier control](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes preserved marginal data from missing joint modes. It is a mathematical non-descent example only, not an original Wilson covariance or physical clustering estimate. Coherent finite path phases do not establish gauge-theoretic continuum limits. The original interacting Wilson source, marked estimates, physical A/B and same-H continuum remain controlling; no dependency on accepting Paper 8 is introduced.
+
 ### Two sufficient routes
 Route S requires actual original Wilson marked clustering in physical units, compatible literal expectation limits and faithful same-H_OS spectral interpretation. Strong transfer/Mosco F1/F3/F4 consumes different sufficient premises. Neither is a universal requirement of the other. Both must retain original nontriviality/local-QFT and compact-simple scope for the intended claim.
 

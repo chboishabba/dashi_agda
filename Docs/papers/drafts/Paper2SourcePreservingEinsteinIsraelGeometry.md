@@ -10,6 +10,10 @@ We investigate source-preserving Hopf/KK reduction, Einstein–Israel geometry a
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The [joint-reconstruction example](../ResidualDirectionalArithmeticManuscript20261206.md) shows that matching every proper marginal need not determine a joint relation, even where individual observations are exactly recoverable. This motivates retaining the correlated material/metric residual and actual constraint-preserving boundary relation in source reduction. It does not supply the nonlinear constrained inverse, Einstein–Israel matching, physical stability or work/receiver estimates on the original family.
+
 ### Source-preserving geometric reduction
 
 BR221–224 finite-collar DAE has a rank-ten physical sector and rank-25 constraint complement. Conditional stable Green lift and positive bulk energy control existing compatible solutions, not general curved boundary solvability. BR225–229 retain the actual exterior identity, coefficient budget, magnetized constitutive inverse, storage and selected interacting operator. The common action and marked residual must remain fixed under reduction.

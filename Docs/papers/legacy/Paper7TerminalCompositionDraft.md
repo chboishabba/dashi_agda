@@ -10,6 +10,10 @@ Existing cross-gate receipts compose finite carrier witnesses and construct a pa
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The [mathematical reconstruction note](../ResidualDirectionalArithmeticManuscript20261206.md) contracts inherited representation dependencies: arbitrary finite recharting, rational cyclic product descent, sectioned completeness, joint-vs-marginal separation and coherent phase histories have written proof bodies. Native acceptance, full analytic/spectral/topological integration and physical common-source closure are still separate. The existing terminal composition remains the owner; these are not new physical inhabitants of its required fields.
+
 ### Existing cross-gate composition
 Canonical Gate1/6 DHR limit, Gate5 Stone/GNS, Gate7 mass/mixing and Gate8 term3 DHR/Yukawa receipts compose definitionally equal finite matrices and selected carrier data. The terminal module already constructs a partial physical closure inhabitant. R131/R457 wrapper debt and generic Monster classifier/isotypic assembly are not primitive source obligations.
 

@@ -10,6 +10,10 @@ Finite Hilbert staging, one-point Stone witnesses and bidirectional energy graph
 
 ## Main results and proof dependencies
 
+### Scope of inherited mathematical tools — 6 December
+
+The [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes inverse limits of finite discrete rings (profinite Stone topological algebras) from real or Hilbert norm completion. Almeida–Goulet-Ouellet–Klíma's syntactic-congruence criterion concerns Stone spaces; Stone's unitary-group theorem concerns strongly continuous one-parameter unitary groups and their self-adjoint generators. Neither implies the other. Phase histories need not converge, and finite symbolic reconstruction is not a physical positive-state GNS or strong-continuity proof.
+
 ### Existing finite construction and its actual extension
 The one-point finite Stone carrier has a concrete generator and strong-continuity witness, but not evidence of a noncollapsed physical infinite-depth quotient. The actual pre-C* multiplication and positive-state/null-ideal laws, compatible local-algebra colimit and quotient inner product must be supplied on the physical carrier. Only then can the original traversal and real-time topology, unitary group and self-adjoint operator domain be attached to the same physical H. Euclidean transfer and real-time unitary are distinct. Do not equate the source record's total-carrier symmetry field with the unbounded-operator Stone theorem.
 
