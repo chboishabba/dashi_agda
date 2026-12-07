@@ -3,14 +3,15 @@
 // admitted only within the captured manifest. No parser of arbitrary Rust.
 const {validate}=require("./cfg_wire");
 const need=(b,m)=>{if(!b)throw Error(m)};
-function lower(body,table,{linked=false}={}){
+function lower(body,table,{linked=false,guarded=false}={}){
  need(typeof body==="string"&&body.length<=1048576&&typeof table==="string"&&table.length<=1048576,"body bounds");
- const types=new Map(),locals=[],localTypes=[],constants=[],blocks=new Map();
+ const types=new Map(),typeRows=new Map(),lists=new Map(),locals=[],localTypes=[],constants=[],blocks=new Map();
  for(const l of table.split(/\r?\n/)){
   if(!l.trim())continue;
   let m=l.match(/^t(\d+) (.+)$/);
-  if(m){need(!types.has(+m[1]),"duplicate type");types.set(+m[1],m[2]==="Uint(U8)");continue}
-  need(/^l\d+ .+$/.test(l),"type table row");
+  if(m){need(!types.has(+m[1]),"duplicate type");types.set(+m[1],m[2]==="Uint(U8)");typeRows.set(+m[1],m[2]);continue}
+  m=l.match(/^l(\d+) PTy\((\d+)\)$/);if(m){need(!lists.has(+m[1]),"duplicate list entry");lists.set(+m[1],+m[2]);continue}
+  need(!guarded&&/^l\d+ .+$/.test(l),"type table row");
  }
  let current=null,args=0,header=false;
  const small=(s,cap)=>{let n=Number(s);need(Number.isSafeInteger(n)&&n>=0&&n<=cap,"index bound");return n};
@@ -27,7 +28,7 @@ function lower(body,table,{linked=false}={}){
   if(/^types t\d+ l\d+$/.test(raw)){need(!header&&!locals.length,"type header order");header=true;continue}
   if(/^tylists(?: t\d+)+$/.test(raw)){need(header&&!locals.length,"type lists order");continue}
   m=raw.match(/^ty t(\d+) = (.+)$/);
-  if(m){need(header&&!locals.length,"overlay order");let i=small(m[1],1000000);need(!types.has(i),"overlay collision");types.set(i,m[2]==="u8");continue}
+  if(m){need(header&&!locals.length,"overlay order");let i=small(m[1],1000000);need(!types.has(i),"overlay collision");types.set(i,m[2]==="u8");typeRows.set(i,m[2]);continue}
   m=raw.match(/^local _(\d+): t(\d+) (return|arg \d+|binding pat\d+|temp e\d+ value)(?: mut)?$/);
   if(m){need(+m[1]===locals.length&&locals.length<256,"local order");type(m[2]);
    let kind=m[3];if(!locals.length)need(kind==="return","return local");
@@ -41,11 +42,24 @@ function lower(body,table,{linked=false}={}){
  }
  need(locals.length&&blocks.size&&blocks.has(0),"missing body");
  for(let i=0;i<blocks.size;i++)need(blocks.has(i),"block numbering");
- if(linked){localTypes.forEach(u8)}
+ const tuples=new Map(),tupleDefs=new Set();
+ if(guarded){
+  for(let i=0;i<localTypes.length;i++){
+   const ty=localTypes[i];if(types.get(ty)===true)continue;
+   const m=typeRows.get(ty)?.match(/^Tuple\(List \{ start: (\d+), len: 2 \}\)$/);
+   need(i>args&&m,"guarded non-scalar local");
+   const start=+m[1],value=lists.get(start),flag=lists.get(start+1);
+   need(types.get(value)===true&&typeRows.get(flag)==="Bool","checked tuple type");
+   tuples.set(i,{value,flag});
+  }
+ }else if(linked){localTypes.forEach(u8)}
  const R=locals.length,parsed=new Map(),totalRef={value:0};
  const local=s=>{let i=small(s,R-1);return i};
  function operand(s){
-  let field=s.match(/^copy _([0-9]+)\.0:t\d+$/);if(field){need(!linked,"projected operand in linked body");const li=local(field[1]);return {reg:li,move:false,constant:false};}
+  let field=s.match(/^copy _([0-9]+)\.0:t(\d+)$/);if(field){const li=local(field[1]);
+   if(guarded)need(tuples.has(li)&&tuples.get(li).value===+field[2],"checked value projection");
+   else need(!linked,"projected operand in linked body");
+   return {reg:li,move:false,constant:false};}
   let m=s.match(/^(copy|move) _(\d+)$/);if(m){const li=local(m[2]);u8(localTypes[li]);return {reg:li,move:m[1]==="move",constant:false};}
   m=s.match(/^const c(\d+)$/);need(m&&constants.length,"operand");return {reg:R+small(m[1],constants.length-1),move:false,constant:true};
  }
@@ -55,14 +69,22 @@ function lower(body,table,{linked=false}={}){
    need(++totalRef.value<=4096,"statement cap");const {s,origin}=lines[i];let m,r;const o="blaze:bb"+id+":"+i+"@"+origin;
    if((m=s.match(/^(?:live|dead) _(\d+)$/)))r={op:"kill",dst:local(m[1]),reads:[]};
    else if((m=s.match(/^fakeread _(\d+)$/)))r={op:"read",reads:[{reg:local(m[1]),move:false,constant:false}]};
-   else if((m=s.match(/^_(\d+) = tuple t\d+\(\)$/))){need(!linked,"tuple in linked body");r={op:"nop",reads:[]};}
+   else if((m=s.match(/^_(\d+) = tuple t\d+\(\)$/))){need(!linked&&!guarded,"unsupported tuple initialization");r={op:"nop",reads:[]};}
    else if((m=s.match(/^_(\d+) = (checked )?add\((.+), (.+)\)$/))){
+    if(m[2]&&guarded){
+     const dst=local(m[1]),t=tuples.get(dst);need(t&&!tupleDefs.has(dst),"unique checked tuple");
+     const guard=lines[i+1]?.s.match(/^assert copy _(\d+)\.1:t(\d+) == false, overflow_add\((.+), (.+)\) then bb(\d+) unwind continue$/);
+     need(guard&&i+2===lines.length&&+guard[1]===dst&&+guard[2]===t.flag&&guard[3]===m[3]&&guard[4]===m[4],"adjacent exact checked guard");
+     need(/^copy _\d+$/.test(m[3])&&/^copy _\d+$/.test(m[4]),"checked copy operands");
+     tupleDefs.add(dst);r={op:"checkedAdd",dst,reads:[operand(m[3]),operand(m[4])],targets:[small(guard[5],blocks.size-1)]};i++;
+    }else{
     if(m[2])need(!linked,"checked arithmetic needs fault lowering");
     if(m[2])need(lines.some(x=>/^assert copy _\d+\.1:t\d+ == false, overflow_add\(copy _\d+, copy _\d+\) then bb\d+ unwind continue$/.test(x.s)),"checked add assertion");
     r={op:"add",dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
+    }
    }
    else if((m=s.match(/^assert copy _(\d+)\.1:t\d+ == false, overflow_add\(copy _(\d+), copy _(\d+)\) then bb(\d+) unwind continue$/))){
-    need(!linked,"checked assert in linked body");local(m[1]);u8(localTypes[local(m[2])]);u8(localTypes[local(m[3])]);r={op:"goto",targets:[small(m[4],blocks.size-1)],reads:[]};
+    need(!linked&&!guarded,"unmatched checked assert");local(m[1]);u8(localTypes[local(m[2])]);u8(localTypes[local(m[3])]);r={op:"goto",targets:[small(m[4],blocks.size-1)],reads:[]};
    }
    else if((m=s.match(/^_(\d+) = (.+)$/)))r={op:"copy",dst:local(m[1]),reads:[operand(m[2])]};
    else if(linked&&(m=s.match(/^call fn k(0|[1-9a-f][0-9a-f]{0,31})<\d+,0>\(([^()]*)\) -> _(\d+) then bb(\d+) unwind continue$/))){
@@ -74,19 +96,20 @@ function lower(body,table,{linked=false}={}){
    else if(s==="unreachable"){r={op:"unreachable",targets:[],reads:[]};}
    else if(s==="return")r={op:"halt",targets:[],reads:[{reg:0,move:false,constant:false}]};
    else throw Error("unsupported statement: "+s);
+   if(guarded&&r.dst!==undefined&&r.op!=="checkedAdd"&&r.op!=="kill")need(!tuples.has(r.dst),"non-checked write to tuple");
    need(Boolean(r.targets)===(i===lines.length-1),"terminator position");rs.push({...r,origin:o});
   }parsed.set(id,rs);
  }
  const reachable=new Set([0]),pred=Array.from({length:blocks.size},()=>[]);for(const [id,rs] of parsed)for(const t of rs.at(-1).targets)pred[t].push(id);
  const queue=[0];for(let k=0;k<queue.length;k++)for(const t of parsed.get(queue[k]).at(-1).targets)if(!reachable.has(t)){reachable.add(t);queue.push(t)}
  const initial=new Set(Array.from({length:args},(_,i)=>i+1)),all=new Set(Array.from({length:R},(_,i)=>i));let ins=Array.from({length:blocks.size},()=>new Set(all)),outs=Array.from({length:blocks.size},()=>new Set(all));
- function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="add"||r.op==="call")state.add(r.dst)}return state}
+ function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="add"||r.op==="checkedAdd"||r.op==="call")state.add(r.dst)}return state}
  const eq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));let changed=true,rounds=0;while(changed){need(++rounds<=R*blocks.size+2,"init fixed-point bound");changed=false;for(let i=0;i<blocks.size;i++){if(!reachable.has(i))continue;let incoming=pred[i].filter(p=>reachable.has(p)).map(p=>outs[p]);if(i===0)incoming.push(initial);need(incoming.length,"no incoming");let entry=new Set([...all].filter(x=>incoming.every(s=>s.has(x))));let exit=transfer(i,entry,false);if(!eq(ins[i],entry)||!eq(outs[i],exit))changed=true;ins[i]=entry;outs[i]=exit}}
  for(const i of reachable){need(parsed.get(i).at(-1).op!=="unreachable","reachable unreachable terminator");transfer(i,ins[i],true)}
  const starts=[];let cursor=constants.length;for(let i=0;i<blocks.size;i++){starts[i]=cursor;cursor+=parsed.get(i).length}
  const rows=[],origins=[],calls=[];const edge=(target=0,phi=[])=>({target,phi});const row=(op,dst=0,a=0,b=0,literal=0,yes=edge(),no=edge())=>({op,dst,a,b,literal,yes,no});
  for(let i=0;i<constants.length;i++){rows.push(row("constant",R+i,0,0,constants[i],edge(i+1)));origins.push("blaze:constant:"+i)}
- for(let i=0;i<blocks.size;i++)for(const r of parsed.get(i)){let next=edge(rows.length+1),x=r.reads[0]?.reg,y=r.reads[1]?.reg,out;switch(r.op){case "kill":case "nop":case "read":out=row("jump",0,0,0,0,next);break;case "copy":out=row("jump",0,0,0,0,edge(next.target,[[r.dst,x]]));break;case "add":out=row("add",r.dst,x,y,0,next);break;case "goto":out=row("jump",0,0,0,0,edge(starts[r.targets[0]]));break;case "branchZero":out=row("branchZero",0,x,0,0,edge(starts[r.targets[0]]),edge(starts[r.targets[1]]));break;case "call":calls.push({row:rows.length,key:r.callee,args:r.reads.map(o=>o.reg)});out=row("call",r.dst,x??0,0,0,edge(0),edge(starts[r.targets[0]]));break;case "unreachable":out=row("halt");break;case "halt":out=linked?row("ret",0,0):row("halt");break;default:throw Error("unreachable lowering")}rows.push(out);origins.push(r.origin)}
+ for(let i=0;i<blocks.size;i++)for(const r of parsed.get(i)){let next=edge(rows.length+1),x=r.reads[0]?.reg,y=r.reads[1]?.reg,out;switch(r.op){case "kill":case "nop":case "read":out=row("jump",0,0,0,0,next);break;case "copy":out=row("jump",0,0,0,0,edge(next.target,[[r.dst,x]]));break;case "add":out=row("add",r.dst,x,y,0,next);break;case "checkedAdd":out=row("checkedAdd",r.dst,x,y,0,edge(starts[r.targets[0]]));break;case "goto":out=row("jump",0,0,0,0,edge(starts[r.targets[0]]));break;case "branchZero":out=row("branchZero",0,x,0,0,edge(starts[r.targets[0]]),edge(starts[r.targets[1]]));break;case "call":calls.push({row:rows.length,key:r.callee,args:r.reads.map(o=>o.reg)});out=row("call",r.dst,x??0,0,0,edge(0),edge(starts[r.targets[0]]));break;case "unreachable":out=row("halt");break;case "halt":out=linked?row("ret",0,0):row("halt");break;default:throw Error("unreachable lowering")}rows.push(out);origins.push(r.origin)}
  return validate({registers:R+constants.length,memory:0,args,entry:0,rows,origins,...(linked?{calls}:{})});
 }
 module.exports={lower};
