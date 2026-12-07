@@ -76,3 +76,6 @@ import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactEditEvaluationRegress
 import DASHI.Cognition.Teleodynamics.GAISArchitectureComparisonExact
 import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactRegression
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8BracketTransportExact
+
+-- Selected T5+antipodal-five basis chart; no kernel or physical promotion.
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact
