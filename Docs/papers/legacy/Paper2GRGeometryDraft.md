@@ -18,6 +18,8 @@ The [revived source-preserving Paper 2](../drafts/Paper2SourcePreservingEinstein
 
 The actual residual-cube telescoping in the six-lane donor compares transported differences in a common target, not curvature-free physical commutation. The separate revived draft retains the literal W102 physical range and constrained scalar obligations.
 
+The separate dynamic source-preserving draft retains W102; the new shared time-dependent comparison and kinetic block arguments do not establish a scalar constrained physical symmetrizer or joint forced range. Preserve the original finite carrier and static source distinction.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [joint-residual mathematical example](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes exact scalar readback from global relational compatibility. It is a supporting observation for source-preserving reduction; no physical GR, stress or Einstein closure follows. The revived independent Paper 2 retains its own original source.

@@ -22,6 +22,8 @@ The original shared Schur row gives g||q||<=b||p||+d||f|| for p=Ef,q=(I-E)f on D
 
 The actual P25 midpoint refinement replaces B_+/2 by mathcal J<=B_+/2 and yields V>=r exp(-mathcal J/r). Under actual conditional disintegration, J_joint=J_prefix−2log E_mid exp(-J_cond/2), so 0<=increment<=E_mid J_cond. Multiplying by the fixed pair gradient weight preserves the sum of conditional bounds. This is a sharper scalar/conditional receiver, not a bound on physical scores. [Proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
 
+The exact midpoint cost has the variational identity KL(z||p)+KL(z||q)=J+2 KL(z||h), h the actual normalized geometric mixture. On the original prefix law, J increment equals E_full-mid J_cond plus twice the full/prefix midpoint KL; the Jensen upper bound differs from it by the reverse KL. [Proof §17](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). This pays an accounting identity, not the physical cost. The original NS strict margin also admits the time-integrable shell budget of §16, with a variable comparison cutoff but unchanged physical derivative.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.

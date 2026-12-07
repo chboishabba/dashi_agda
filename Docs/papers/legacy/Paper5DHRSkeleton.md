@@ -20,6 +20,8 @@ The [original master DHR owner](https://github.com/chboishabba/dashi_agda/blob/9
 
 Conditional likelihood comparison in [proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) is invariant under an actual common measure-preserving chart (or the correctly transported common density), not arbitrary sector labels. This reinforces the requirement for original localized intertwiners and the faithful physical fibre functor; the P25 gauge alignment on its first-step histories is not a DR reconstruction of the DASHI net.
 
+In the positive actual Hilbert metric, full spectral-block overlaps are invariant under a common isometric rechart and changes of orthonormal basis inside each block ([proof §18](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)). This provides a basis-independent diagnostic on admitted sectors, not the tensor/conjugate relations or a faithful DHR functor. In particular multiplicity or trace agreement alone cannot identify inequivalent actions.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The original phase-bearing groupoid composition, restriction and ordered holonomy are reused in the [boundary-history example](../ResidualDirectionalArithmeticManuscript20261206.md). Exact finite phase transport and compatible histories do not produce transportable localized endomorphisms on the actual local net, DR tensor/conjugate laws, or faithful compact gauge reconstruction. The original sector premises remain unchanged.

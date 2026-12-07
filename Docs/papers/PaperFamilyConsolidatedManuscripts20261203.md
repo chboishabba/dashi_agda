@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December sixth source-producer cut
+
+[Shared proof §§16–18](../proofs/PortfolioRelativeObservationWindowWeld20261207.md): actual time-integrable NS shell comparison, exact P25 midpoint marginal correction, degenerate kinetic block overlap. Latest native aggregate and arithmetic donors integrated, Paper11 original signed guard/index on #1548. No universal or native promotion; [roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md) retains actual P0 sources.
+
 ## 7 December fifth source-producer pass
 
 [Original midpoint, shell and productive support results](../proofs/PortfolioRelativeObservationWindowWeld20261207.md), §§14–15, integrated into current thematic manuscript bodies and matching TOE Markdown/TeX. Paper11 on #1548 actual supportDemand instrumented, exact campaign readback; no native/physical or universal endpoint promotion. See [current source roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).

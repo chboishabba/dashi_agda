@@ -20,6 +20,8 @@ The original signed row yields visibility (g-d)²/(g²+b²) on actual low-band s
 
 P25 and [proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) give a source-specific conditional visibility bound using exact affinity disintegration on the actual first-step history. Conditional Cauchy--Schwarz under marginalization and the midpoint-law increment are distinct from the orthogonal conditional expectation on the physical H. The same physical state and measure must identify those operators and the actual OS/Stone evolution; no arbitrary Hilbert quotient or new local net follows.
 
+The midpoint variational identity and exact conditional marginal correction in [proof §17](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) require the actual common probability measure and positive normalized source densities; the midpoint marginal is not the original Hilbert-state projection. For the actual positive metric carrier, orthogonal spectral blocks instead have invariant trace overlap tr(PQ), as in §18. These are distinct constructions. Neither supplies a physical state or same-H domain.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes inverse limits of finite discrete rings (profinite Stone topological algebras) from real or Hilbert norm completion. Almeida–Goulet-Ouellet–Klíma's syntactic-congruence criterion concerns Stone spaces; Stone's unitary-group theorem concerns strongly continuous one-parameter unitary groups and their self-adjoint generators. Neither implies the other. Phase histories need not converge, and finite symbolic reconstruction is not a physical positive-state GNS or strong-continuity proof.
