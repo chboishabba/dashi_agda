@@ -14,6 +14,8 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ### Original marked action, signed form and oriented arithmetic
 
+Native serialized quadratic guard readback maps existing rational-pair certificate encoding into canonical Bishop sqrt5 and original Horner order. Actual polynomial correspondence, proof-inhabitant generation and kernel pending; no new scalar semantics or authentic Monster action supplied. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/df6d323ceee5880e1678f887a12407a3ede9880b/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
+
 Original Bishop weight reality and strict margin 101/100<=Re W<=999/100 source-written from SOS, not kernel acceptance. Hodge conditional bounded-degree spread and actual native Loewner ray-meet seam do not produce authentic Monster intertwiners or generic algebraic lift. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
 
 Latest original stationary algebraic-input history proof distinguishes exact logarithm comparison and finite ray visits from synchronized native general implementation. No new marked Monster action, authentic intertwiners or general algebraic lift inferred from stationary quotient or original E8 model set. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).

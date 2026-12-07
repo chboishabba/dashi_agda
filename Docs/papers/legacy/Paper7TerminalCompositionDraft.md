@@ -14,6 +14,8 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ### Typed composition with actual metrics, domains and resource
 
+Actual PNP nonbijunctive local scope transfer uses the original no-growth/bounded frontier elimination and independent reversed port chart for mixed empty outcomes. Local and global resource costs remain typed; no arbitrary source admission or common physical realization. [Source reconciliation](https://github.com/chboishabba/dashi_agda/commit/ef7145cbf1fedf15412c30486574908c1219f6f0).
+
 Original PNP local port relation closure admits <=6 coordinates when all tuples agree with binary projection; exact refusal otherwise. Distinguish local 2^s table cost from global port enumeration. Original stationary positive-ray meet and native injectivity seam conditional on analytic producers. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
 
 The actual P.178 approximate receiver is conditional on a uniform relative cost; exact endpoint factorization does not pay it. PNP optional two-arm restart tested slower; independent sparse reverse improves a local receiver but not the complete policy. Preserve original resource and actor boundaries. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).

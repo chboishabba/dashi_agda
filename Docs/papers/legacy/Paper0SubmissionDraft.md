@@ -14,6 +14,8 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ### Strict margins on the original comparison carrier
 
+Actual multiplicity-weighted reciprocal node placement gives arbitrary-gap dimension 152 all shifts j>=1, exact relative tail <=0.484609060876. Retain previous shifted 1000/76,1536/119 and original fixed exterior inertia; no unbounded sequence. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/aab9490b53faea93dc79630d5a948f0c083fe422/Docs/proofs/PortfolioWeightedHankel15220261207.md).
+
 Actual BSD crossing-root slope now has explicit two-sided positive bounds on a fixed compact real interval from actual positive lobe mass and exponential moments. Fixed exterior RH inertia is recovered; neither supplies exact arithmetic cancellation or unrestricted positivity. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
 
 On the original P.178 transfer, uniform relative approximation by actual divergence marks with error eta<1 and cost C/a suffices for physical stationary gap (1-eta)^2/(12C). This conditional theorem is not a proof of the approximation producer. Actual infinitesimal conditional Fisher budget <=24||k||², distinct from physical margin. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).

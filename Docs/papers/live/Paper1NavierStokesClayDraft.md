@@ -39,6 +39,8 @@ The [actual lattice donor](https://github.com/chboishabba/dashi_agda/blob/2b715e
 
 ### Actual masked positive R568 trace
 
+Latest six-lane original incidence absorption: near-collinear cylinder count C L(1+L delta)^2 at delta=eps H^-1/4, and comparable majority-radius slab count C H²(1+Delta) at Delta=eps H^(2/3). Removed production <=C sqrt(E0)(eps+eps²+eps^1.5)Y, up to constants; arbitrary viscosity fraction absorbable. Actual surviving unequal-radius noncollinear mixed core not uniformly controlled; R406/R414 distinct. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/df6d323ceee5880e1678f887a12407a3ede9880b/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
+
 Latest original critical production absorption removes L<=eps H^(4/5) and low-minority L<=eps H^(6/7), costing <=C sqrt(E0)(eps^(5/2)+eps^(7/2))Y. Uniform surviving moderate/comparable joint-shell guard remains; no identification with raw mixed Gram or full global continuation. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioCrossingRootCondition20261207.md).
 
 The P.43 divergence duality illustrates the need to pay a source-specific uniform norm budget; it supplies no NS energy, time-integrated joint opposite-helicity shell estimate or original R406 normalization. The existing sharper angular masks and joint shell receiver remain controlling. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
