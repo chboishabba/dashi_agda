@@ -165,3 +165,62 @@ weightedEnclosure : ∀ {Pose Site : Set}
 weightedEnclosure w lower actual upper lo hi qs x =
   weightedSumMonotone w lower actual lo qs x ,
   weightedSumMonotone w actual upper hi qs x
+
+
+-- Hard physical admission is indexed by the original admitted roster,
+-- NOT its positive-measure support. This construction does not assume
+-- a convergent physical solve exists.
+data AllHistories {Pose : Set} (P : Pose → Set) : List Pose → Set where
+  empty : AllHistories P []
+  retain : ∀ {q qs} → P q → AllHistories P qs → AllHistories P (q ∷ qs)
+
+historyMember : ∀ {Pose : Set} {P : Pose → Set} {q qs} →
+  AllHistories P (q ∷ qs) → P q
+historyMember (retain proof rest) = proof
+
+historyTail : ∀ {Pose : Set} {P : Pose → Set} {q qs} →
+  AllHistories P (q ∷ qs) → AllHistories P qs
+historyTail (retain proof rest) = rest
+
+zeroWeightDoesNotDischarge :
+  ∀ {Pose : Set} {P : Pose → Set} (w : Pose → Nat) {q qs} →
+  w q ≡ 0 → (P q → ⊥) → AllHistories P (q ∷ qs) → ⊥
+zeroWeightDoesNotDischarge w eq refusal all = refusal (historyMember all)
+
+-- Consumer/source rechart is exact only with an actual inverse.
+-- Use the original per-history contribution pullback, including weights.
+historyReadback : ∀ {Pose Site Assembly : Set}
+  (toSource : Assembly → Site) (toAssembly : Site → Assembly)
+  (inverse : (s : Site) → toSource (toAssembly s) ≡ s)
+  (w : Pose → Nat) (v : Pose → Site → Nat)
+  (qs : List Pose) (s : Site) →
+  contributions w (λ q a → v q (toSource a)) qs (toAssembly s) ≡
+  contributions w v qs s
+historyReadback toSource toAssembly inverse w v qs s =
+  trans (pullbackCommutes toSource w v qs (toAssembly s))
+    (cong (contributions w v qs) (inverse s))
+
+-- Explicit counterexample: the weighted numerator is unchanged by
+-- a hazardous zero-measure history. Admission must not descend to it.
+data HistoryProbe : Set where
+  routine exceptional : HistoryProbe
+
+probeWeight : HistoryProbe → Nat
+probeWeight routine = 1
+probeWeight exceptional = 0
+
+probeDemand : Nat → HistoryProbe → ⊤ → Nat
+probeDemand hazard routine _ = 1
+probeDemand hazard exceptional _ = hazard
+
+zeroWeightCollision :
+  sumTerms (contributions probeWeight (probeDemand 0)
+    (routine ∷ exceptional ∷ []) tt) ≡
+  sumTerms (contributions probeWeight (probeDemand 9)
+    (routine ∷ exceptional ∷ []) tt)
+zeroWeightCollision = refl
+
+zeroWeightPeakSeparates :
+  W.romMaxOver (probeDemand 0) (routine ∷ exceptional ∷ []) tt ≡
+  W.romMaxOver (probeDemand 9) (routine ∷ exceptional ∷ []) tt → ⊥
+zeroWeightPeakSeparates ()
