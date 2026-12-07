@@ -1638,5 +1638,19 @@
     "attribution": "Johl Brown/DASHI source-specific synthesis and research direction; separate JMD/meta-introspector/donor; Wilson/Luscher/Balaban, Ligterink/Walet/Bishop maximal-tree gauge and classical topology/cumulants separately credited",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P41": {
+    "entry": "d9b2d81fffa23e657b8c47cb4d45c55f998956e9",
+    "proof": "Docs/physics/YMClayTerminalBoundaryCycleCurrent20261207.md",
+    "regression": "scripts/check_ym_endpoint_cycle_current.py",
+    "scriptBlob": "e8e9622c59f23aeccef5219484008b18c04562b6",
+    "checks": 209214,
+    "priorOwner": "P40 exact crossing graph, joint cycle tuple, local 2-cells, collective signed jets preserved",
+    "trueResidual": "common-root affine cycle consistency; actual full retained conditional score residual lower by stricter unique regular open-edge probes; collective cycle-stabilizer annealed lower and exp(-c beta) local exception",
+    "mixedMarks": "P39 L2 residual approximation controls mixed projected-score/mark covariance, not weighted absolute connected row",
+    "remainingB": "joint surviving transverse cycle correlations and actual retained physical Gibbs variance/visibility or direct P45 normalized marked exclusion; no further pinned inverse requirement",
+    "verification": "exact local finite regression passed; ordinary proof written; no independent analytic review, continuous Wilson integration or kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
