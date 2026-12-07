@@ -3,7 +3,7 @@
 // Aliaga-Rojas, Landero-Sepulveda, Inostroza-Ponta arXiv:2512.05421.
 // Independent integer audit of their scoped directional observation, not new ring
 // semantics or a claim about Snowval's untranscribed original operations.
-function audit(source,coxeterAudit){
+function audit(source,coxeterAudit,fieldSource,towerSource){
  const c=coxeterAudit(source,true),ok=(x,m)=>{if(!x)throw Error(m)};
  const key=x=>x.join(","),eq=(x,y)=>key(x)===key(y),mod=x=>((x%3)+3)%3;
  const I=Array.from({length:8},(_,i)=>Array.from({length:8},(_,j)=>+(i===j)));
@@ -91,9 +91,34 @@ function audit(source,coxeterAudit){
  ok(Object.keys(quartic).length===4,"quartic cosets");
  const h=fieldMul(mv(g,e),f);ok(eq(powers(h,40),e)&&!eq(powers(h,20),e)&&!eq(powers(h,8),e),"primitive C40 actor");
 
- return {fieldProducts:products,fieldUnits,symplecticMultipliers:mults,primitiveFieldVector:primitive,quarticShellTable:quartic,seeds,rootChecks,coarseRootClasses:obs.size,rootCollision:witness,pullChecks,quotientC40Orbits:orbitSizes,shellTransitions};
+ 
+ // Recover the existing IIT/jFine quartic and quadratic tower, not a
+ // cardinality-only F81 identification. The Python donor remains the owner.
+ const poly=JSON.parse("["+fieldSource.match(/POLY = \(([^)]+)\)/)[1]+"]");
+ const constant=k=>e.map(v=>mod(k*v)),add3=(a,b)=>add(a,b).map(mod);
+ const alpha=nz.find(x=>eq(add3(add3(powers(x,4),x),constant(poly[0])),constant(0)));
+ ok(alpha&&eq(poly,[2,1,0,0,1]),"original quartic root");
+ const sourceMap=a=>a.reduce((s,k,i)=>add3(s,powers(alpha,i).map(v=>mod(k*v))),constant(0));
+ const srcMul=(a,b)=>{let p=Array(7).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)p[i+j]=mod(p[i+j]+a[i]*b[j]);for(let i=6;i>=4;i--)for(let j=0;j<4;j++)p[i-4+j]=mod(p[i-4+j]-p[i]*poly[j]);return p.slice(0,4)};
+ const sourceImages=new Map(all.map(a=>[key(sourceMap(a)),a]));
+ ok(sourceImages.size===81,"original field chart");
+ let sourcePairs=0;for(const a of all)for(const b of all){ok(eq(sourceMap(srcMul(a,b)),fieldMul(sourceMap(a),sourceMap(b))),"original field multiplication");ok(eq(sourceMap(add3(a,b)),add3(sourceMap(a),sourceMap(b))),"original field addition");sourcePairs++}
+ const read4=name=>JSON.parse("["+towerSource.match(new RegExp(name+"=\\(([^)]+)\\)"))[1]+"]");
+ const gamma=sourceMap(read4("GAMMA")),beta=sourceMap(read4("BETA"));
+ ok(eq(fieldMul(gamma,gamma),constant(2))&&eq(fieldMul(beta,beta),add3(e,gamma)),"same original F9 tower");
+ ok(eq(powers(gamma,9),gamma)&&eq(powers(beta,9),neg(beta).map(mod)),"tower Frobenius");
+ const tr=x=>[1,3,9,27].map(n=>powers(x,n)).reduce(add3,constant(0));
+ const trScalar=x=>{const t=tr(x);ok(t.slice(1).every(v=>v===0),"trace scalar");return t[0]};
+ const sym=(a,b)=>mod(dot(a,vec(J,b)));
+ const kappa=nz.find(k=>eq(powers(k,9),neg(k).map(mod))&&I.slice(0,4).map(r=>r.slice(0,4)).every(a=>I.slice(0,4).map(r=>r.slice(0,4)).every(b=>trScalar(fieldMul(fieldMul(k,a),powers(b,9)))===sym(a,b))));
+ ok(kappa,"trace-Hermitian coefficient");
+ let tracePairs=0,normChecks=0;for(const x of all){const nx=powers(x,10);ok(eq(powers(nx,9),nx),"relative norm");normChecks++;for(const y of all){ok(trScalar(fieldMul(fieldMul(kappa,x),powers(y,9)))===sym(x,y),"literal symplectic trace identity");tracePairs++}}
+ ok(eq(powers(f,9),f),"golden F lies in original F9 subfield");
+ const srcCoord=x=>sourceImages.get(key(x));
+
+ return {originalFieldPairs:sourcePairs,traceSymplecticPairs:tracePairs,normChecks,originalQuarticGeneratorImage:alpha,originalGammaImage:gamma,originalBetaImage:beta,traceKappa:kappa,traceKappaOriginalCoefficients:srcCoord(kappa),goldenOriginalCoefficients:srcCoord(f),fieldProducts:products,fieldUnits,symplecticMultipliers:mults,primitiveFieldVector:primitive,quarticShellTable:quartic,seeds,rootChecks,coarseRootClasses:obs.size,rootCollision:witness,pullChecks,quotientC40Orbits:orbitSizes,shellTransitions};
 }
 const fs=require('node:fs'),path=require('node:path');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
-if(require.main===module)console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),coxeterAudit),null,2));
+if(require.main===module)console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),coxeterAudit,fs.readFileSync(path.join(__dirname,'iit_jfine_selected_punctured79_audit.py'),'utf8'),fs.readFileSync(path.join(__dirname,'iit_f81_f9_quadratic_tower_audit.py'),'utf8')),null,2));
 module.exports={audit};
