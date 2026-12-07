@@ -179,3 +179,6 @@ import DASHI.Physics.YangMills.YMClayR445OriginalFullWilsonFiberDensityExact as 
 
 -- P0.D supporting typed finite adjacent-swap schedule compiler. The preferred already-source-written original 1024-label permutation owner is NativeClosedThreeEqualities/M01; both require local kernel acceptance.
 import DASHI.Physics.YangMills.YMClayR445AdjacentHaarPermutationCompilerExact as AdjacentHaarSchedule
+
+-- P.80 original geometric terminal-root charge algebra; kernel replay pending.
+import DASHI.Physics.YangMills.BalabanTerminalRootWitnessChargeExact as TerminalRootWitnessCharge
