@@ -1772,5 +1772,18 @@
     "attribution": "Johl Brown/DASHI source-specific synthesis, separate JMD/meta-introspector/donors; classical Wilson/Luscher/Balaban, Creutz/Kennedy-Pendleton, Laplace and Bessel prior art separately credited",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P45GeneratedStapleResponse": {
+    "entry": "42d5c9929f30340cbcc661bd9458b9f334281b3d",
+    "proof": "Docs/physics/YMClayTerminalGeneratedStapleResponse20261207.md",
+    "regression": "scripts/check_ym_staple_generated_response.py",
+    "scriptBlob": "4727dcc28ee23787ed14feb830f73b6f12bc186f",
+    "checks": 82964,
+    "canonical": "P185-189 OneColourCurvatureAction concurrent preserved; D1/2 complementary derivations not duplicate novelty",
+    "collective": "actual conditional exterior-error l2 squared O(beta^-4), physical negative norm O(a beta^-4) for centered bridge component only",
+    "remainingB": "latent means/joint cycle connected accumulation at physical scale, strict IR or selected spectral P45; normalization/order/acceptance",
+    "verification": "local exact finite controls PASS, ordinary proof written, no continuous Wilson or kernel",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
