@@ -75,3 +75,4 @@ import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactEditEvaluationExact
 import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactEditEvaluationRegression
 import DASHI.Cognition.Teleodynamics.GAISArchitectureComparisonExact
 import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactRegression
+import DASHI.Cognition.Teleodynamics.T5E8JointPhaseActionExact
