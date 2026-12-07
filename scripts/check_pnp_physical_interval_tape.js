@@ -90,7 +90,7 @@ function run(Q,input,{start=7,cap=1000000000,width=128,observe=null,stop=null}={
 }
 function campaign(){
  let cases=0,points=0,refusals=0,writes=0;const T=new Tape(16),raw=Array(512).fill("_");
- let seed=19373;const rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n);
+ let seed=19373;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
  const delta=(q,s)=>s==="a"||s==="b"?[q,s,q==="R"?1:-1]:["halt",s,0];
  for(let r=0;r<2000;r++){
   const h=1+rnd(510),s=["a","b","c","_"][rnd(4)];T.set(h,s);raw[h]=s;writes++;
@@ -102,7 +102,7 @@ function campaign(){
    ck(!T.verify({...c,k:left+1},delta,1,left)&&T.reopen(c,k+1)===null,"refuse");refusals+=2
   }
  }
- T.audit();
+ ck(points>0&&T.work.cellWrites>0,"nonvacuous randomized campaign");T.audit();
  // Actual heterogeneous interval; first/last equality alone would miss c.
  const U=new Tape(16);for(let j=16;j<32;j++)U.set(j,j%2?"a":"b");
  ck(U.scan("R",16,1,16,1,delta)===16,"heterogeneous skip");
