@@ -914,3 +914,217 @@ Theodosiadis/classical Loewner retain source attribution.
    (interior existence now mathematical proof written).
 4. E8 reference-query actual transport and consumer cost selector;
    do not claim they are paid by a radial observation count.
+
+
+## K. Complete symmetric stationary history quotient and chordal slit boundary
+
+### Source and attribution reconciliation
+
+Rechecked Theodosiadis, published article DOI 10.1007/s40315-024-00567-y,
+Theorem 7 and Sections 4.3–4.4 (publisher HTML). The four chordal
+geometries and endpoint angles are original source results. The
+following ODE continuation proof is a separate reconstruction of the
+finite-time hull and asymptotic endpoint argument, not a novelty claim
+over Theodosiadis. Classical Lagrange inversion, Prony/Hankel,
+Vandermonde, holomorphic ODE and Denjoy–Wolff results retain credit.
+DASHI contribution is the specific consumer quotient and residual
+weld, not priority for these analytic or algebraic theorems.
+Existing PolynomialVandermondeDiscriminantExact and original
+EisensteinNineRingInterferenceExact / BasrakPolySignThreeExact inspected.
+The original norm, multiplication, chamber theorem and rational ring
+solver are consumed by LoewnerStationaryMomentExact.
+
+### Full stationary history quotient (positive m divisible by 3)
+
+Let a=0, m equally weighted root-of-unity drivers, B>0, 3|m.
+The actual global normalized h(z)=z/(1+z^m)^(2/m) commutes with
+rotation by omega and conjugation. Its inverse g shares these
+symmetries. Negative rays and all six chamber walls are invariant
+under the flow; the three negative rays collapse to one zero-history
+class with the origin, as proved in J. For a nonzero visible state,
+the future ray label j is fixed and rotate by omega^-j, then reflect
+if necessary, to select a unique folded chart point w in
+the wedge 0<=arg(w)<pi/3, with w=h(x) transformed by the same actions.
+Since h is univalent, normalized and equivariant, it takes the
+individual invariant wall rays into themselves (continuous, no zero
+away from origin); hence no extra reflection class is manufactured.
+At late times r=exp(-Bt) the state g(rw) is in the same folded chamber.
+For w=a+b omega with a>b>=0, the actual directional magnitude is
+ell(w)=a-b=Re[(1+i/sqrt(3))w], by original coarse0BA.
+Lagrange inversion gives
+  g(v)=sum_{k>=0} A_k v^(1+mk),
+  A_k=binom(2(1+mk)/m,k)/(1+mk)>0.
+Indeed g=v (1+g^m)^(2/m), so the coefficient formula is the standard
+Lagrange inverse coefficient. Thus the exact scalar future germ
+at r=0 has coefficients A_k M_k, M_k=ell(w*(w^m)^k).
+Its first four nonzero-degree slots are at 1,1+m,1+2m,1+3m.
+These are Taylor coefficients of the whole history, NOT four raw
+measurements at physical times. Divide by the known positive A_k.
+
+Set lambda=w^m=c+d omega and D=M0*M2-M1^2. Direct original
+Eisenstein multiplication yields the exact polynomial identities
+  D=-norm(w)*d^2,
+  M0*M3-M1*M2=(2c-d)*D,
+  M1*M3-M2^2=norm(lambda)*D.
+For D!=0, recover trace(lambda) and norm(lambda) by these divisions;
+in particular |w|=(norm(lambda))^(1/(2m)).
+For D=0, visible w!=0 implies d=0 and lambda=M1/M0, since M0>0.
+The same radius follows. Given s=M0=a-b>0 and b>=0,
+  norm(w)=s^2+s*b+b^2.
+Strict monotonicity in b reconstructs b, then a=s+b.
+Explicitly b=(-s+sqrt(4 norm(w)-3s^2))/2. The existing exact norm
+difference is (b-b')*(s+b+b'), so the order proof is direct.
+No branch division by a zero Hankel determinant is used.
+This algebra is also equivalent to two-mode Prony moment uniqueness
+on the conjugate pair lambda,conjugate(lambda), but requires no
+general Vandermonde matrix inverse in the new implementation.
+
+Consequently the entire future-history equivalence has exactly
+the following classes: the single invisible class containing origin
+and all three negative rays; and for each other point x, the class
+{x, omega^(2j)*conjugate(x)} where j is its positive observation ray
+(the class is singleton on that positive ray). The forward implication
+is the four Taylor moment reconstruction above; reverse implication
+is original flow/observer reflection equivariance on the selected ray.
+Hence a consumer is sufficient for the stationary whole-history
+observer precisely when it is constant on these classes. The
+canonical class label is invisible or (j,folded w), with a section
+choosing the folded inverse chart point or origin. Any such consumer
+has an explicit decoder on the realized labels by that section.
+This is strictly less than identity completeness, unlike rotating
+a!=0 full-history. A chart-adapted opposed observation completes
+identity even here. No arbitrary stationary unequal-weight full
+quotient classification or stable finite noisy Taylor extraction
+is asserted. The moment method becomes ill-conditioned near D=0
+and near the invisible rays; use the exact rank-one branch or
+retain error/branch ambiguity. Four Taylor coefficients are not a
+proved minimum count.
+
+LoewnerStationaryMomentExact.agda contains source-written rational
+ring-solver proofs of determinant, trace and norm numerators,
+rank-one identity, original folded chamber readout and fold norm
+difference. The analytic extraction, positive real roots and
+Bishop order proof still need kernel bodies. No duplicate arithmetic.
+
+### Actual finite chordal boundary and exact slit hull
+
+For each distinct real driver k_j, let local u=v-k_j and
+W(v)=-P(v)/Q(v)=-4b_j/u+w0+O(u), where
+w0=-k_j-4 sum_(i!=j) b_i/(k_j-k_i).
+Use the actual analytic local primitive K'=Q/P near k_j,
+K(v)-K(k_j)=u^2/(8b_j)+O(u^3). Factor by an analytic square
+root with positive real value at k_j to form a real-symmetric local
+coordinate chi(v) with chi(k_j)=0 and chi'(k_j)>0.
+Then the actual upper-half-plane backward solution starting at k_j
+is the unique local branch chi(v)=i sqrt(s).
+More generally for interior v near k_j,
+chi(Psi_s(v))^2=chi(v)^2-s. The unique square-root branch with
+positive imaginary part gives continuity up to k_j for small s,
+and semigroup continuation gives boundary values at every s>0.
+The physical trace is gamma_j(s)=Psi_s(k_j), with s=-log(1-t)/2.
+Its exact initial germ is
+  gamma_j(s)=k_j+i sqrt(8 b_j s)+(2/3)w0*s+O(s^(3/2)).
+The coefficient follows either from the square-root chart or direct
+ODE comparison. J proves the interior backward semigroup exists
+globally, so the trace extends for every finite s>0.
+
+Distinct arcs do not intersect, and each arc is simple: if
+gamma_i(s)=gamma_j(t), uniqueness on the positive-time interior
+parts permits backward continuation for min(s,t). Equal times
+give equal original real poles, so i=j. Unequal times would
+give an interior point equal to a real pole, contradiction.
+Each trace derivative W is nonzero at finite s>0: reaching an
+interior equilibrium at finite time would imply the whole earlier
+trajectory is constant by uniqueness. Thus arcs are smooth.
+
+For the converse hull inclusion, consider a maximal forward solution
+of V=P/Q on H. If it has finite lifetime T, it is bounded because
+V has at most linear growth outside a disk containing all poles.
+A finite-time cluster point in H would allow continuation, and a real
+nonpole cluster point would also permit analytic continuation through
+a regular real point; real ODE uniqueness would force the earlier
+trajectory to be real, impossible. Therefore every cluster point is
+one of the finitely many real poles. The cluster set of a bounded
+continuous curve at a finite terminal time is connected (intersection
+of nested compact connected tail closures); hence it is a single k_j.
+The same local square-root inverse then gives initial value
+gamma_j(T). Conversely each such trace point has forward lifetime T,
+by uniqueness and the boundary endpoint.
+Therefore for all finite s,
+  Psi_s(H)=H \ union_j gamma_j((0,s]).
+This identifies the exact whole finite-time hull, including absence
+of any additional swallowed interior components. It proves actual
+boundary start and distinct trace transport in all four root regimes
+without assuming an explicit global primitive is injective. The
+specific global conformal image descriptions in Theorem 7 remain
+original source results; the general primitive univalence and those
+image classifications still require separate kernel proofs.
+
+### Infinite-time chordal endpoint and approach laws
+
+The backward semigroup is not a group of automorphisms, by the strict
+slit hull result. Apply the classical Denjoy–Wolff theorem to its
+nonidentity positive-time maps: a common attracting point exists
+in the closed upper half-plane or infinity (semigroup common-point
+property follows from commutation and convergence of iterates).
+Large |v| has strictly inward radial drift W=-v+O(1/v), so infinity
+is excluded; a real pole cannot be an attracting endpoint because
+y'=y[-1+4 sum b_j/|v-k_j|²] is positive near that pole. Continuity
+and autonomous evolution force the common point to be a root of P
+(a regular nonzero vector field cannot have a convergent trajectory
+ending at that point). If a nonreal root exists in H, it is the
+unique interior equilibrium. The multiplier has real-part-negative
+generator derivative by the strict Schwarz lemma and nonautomorphism.
+The local linearizing chart gives exponential approach and spiral
+phase with angular rate Im W'(beta) (zero angular rate is a
+degenerate nonspiralling case).
+
+When roots are simple real, W changes sign + to - across each pole,
+and W(-infty)>0, W(+infty)<0. Counting crossings gives exactly one
+downward root crossing (stable, W'<0) and n upward crossings
+(unstable). The latter cannot be the attracting endpoint: locally
+y'=y*(W'(r)+o(1))>0 there. For the stable root r, W'(r)<0 and
+local expansion u'=W'(r)u+O(u^2) gives u~c exp(W'(r)s);
+integrating y'/y=W'(r)+O(|u|) shows Im c>0, so the approach
+is non-tangential.
+
+With one double root, all other n-1 roots are upward crossings,
+so only the double root can attract. With a triple root, all
+other n-2 roots are upward crossings, and the triple root is the
+only remaining possible endpoint. At the multiple root r,
+W(r+u)=c u^ell+O(u^(ell+1)), c real nonzero.
+For ell=2, (u^-1)'=-c+O(u), giving u~ -1/(c s) and tangential
+approach. For ell=3, c=4 sum b_j/(r-k_j)^4>0 and
+(u^-2)'=-2c+O(u), giving u~i/(sqrt(2c s)) in H, orthogonal
+approach. These are the paper's endpoint types, now obtained
+via the common dynamical proof. This use of standard Denjoy–Wolff
+and local analytic results remains classical source-mathematics,
+not machine checked. Trace-specific angles for simple roots and
+global explicit Schwarz–Christoffel images remain open here.
+
+### Actual execution this turn
+
+Local files check_loewner_radial_certified.py and
+check_loewner_physical_acquisition.py were present; git hash-object
+gave 59e9855dcd102f01011c3c72e6998ba6c6dec999 and
+f2a29a77617d15b170f53d7a2024b9a52a7cd6a0 respectively, matching
+the GitHub fetched blobs. Executed physical checker:
+PASS 24 normalized observation enclosures; 6 separated pairs;
+max numerical radius 5.722e-22; opposed bound 9.992e-09.
+New check_loewner_stationary_chordal.py executed with local hash
+0bebbcf8352ee80f98a7a1d4af42490e1c87660b:
+PASS 6724 stationary four-moment controls (1681 states each for
+m=3,6,9,12), all four inverse-series fixtures through k=4,
+5 chordal germ controls across four polynomial regimes.
+Independent SymPy ring expansion executed all three Hankel
+identities with arbitrary coefficients a,b,c,d. Integer moment
+controls are exact; the small-coordinate zero check uses exactly
+representable halves. No Agda/Lean executable found.
+No laboratory run, no native proof acceptance, no CI.
+
+Next P0: formal analytic coefficient extraction on original Bishop
+carrier; constructive order/positive norm and root branches; exact
+finite physical acquisition selector and noise-aware Taylor residual
+refusal; boundary endpoint/chart kernel proofs; global explicit
+primitive images; E8 reference-query receiver integration. Maintain
+separation of original source attribution and DASHI consumer weld.
