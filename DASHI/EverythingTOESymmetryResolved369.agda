@@ -1483,3 +1483,9 @@ import DASHI.Cognition.Teleodynamics.T5E8WeylFutureObservationExact
 import DASHI.Cognition.Teleodynamics.T5E8WeylFutureTowerExact
 import DASHI.Cognition.Teleodynamics.T5E8NormalizerCharacterExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeCyclotomicActionExact
+
+-- Original integral Coxeter chart, field residue and literal ES weld.
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterCyclotomicChartExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterTraceResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterOriginalResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterElserSloaneWeldExact
