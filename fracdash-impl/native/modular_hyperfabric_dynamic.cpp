@@ -3,6 +3,7 @@
 // Compile grh_character_graph_bridge.c as C11; link this C++20 TU with GMP.
 #include "modular_hyperfabric_field.cpp"
 #include <memory>
+#include "modular_hyperfabric_demand.hpp"
 extern "C" {
 void *dashi_graph_open(unsigned,uint64_t);
 void dashi_graph_close(void*);
@@ -28,14 +29,22 @@ class DynamicGraph {
  uint64_t prime;unsigned order;unit_chart fine;
  Builder b;std::map<uint64_t,std::size_t> constants;
  const std::vector<uint64_t> hist;Roots spectrum;
+ std::unique_ptr<demand::CT> forwardPlan;std::map<unsigned,std::unique_ptr<demand::CT>> inversePlans;
+ std::map<std::pair<unsigned,unsigned>,std::size_t> projected;
+ std::map<std::tuple<Op,std::size_t,std::size_t>,std::size_t> forks;
+ demand::Paid<Receipt> paid;std::size_t paidBits=0;bool paidAdmitted=false;
 public:
  explicit DynamicGraph(unsigned q,uint64_t B,Context c,std::vector<uint64_t> counts,Limits l={}):Q(q),bound(B),ctx(c),lim(l),field(dashi_graph_open(q,B),dashi_graph_close),prime(0),order(0),b(c,l),hist(std::move(counts)){
-  require(bool(field)&&chart_any(Q,&fine),"dynamic field/chart");prime=dashi_graph_prime(field.get());order=dashi_graph_order(field.get());require(prime>bound,"mass bound");spectrum=forward();
+  require(bool(field)&&chart_any(Q,&fine),"dynamic field/chart");prime=dashi_graph_prime(field.get());order=dashi_graph_order(field.get());require(prime>bound,"mass bound");
+  require(hist.size()==Q,"histogram shape");uint64_t mass=0;for(auto n:hist){require(n<=bound-mass,"histogram mass");mass+=n;}
+  forwardPlan=std::make_unique<demand::CT>(order,axisShape(fine),false);
  }
  static DynamicGraph fromTranscript(unsigned q,uint64_t B,Context c,const Bytes& bytes,uint64_t lo,uint64_t hi,Limits l={}){
   require(q&&q<=CRT_MAX,"histogram modulus");std::vector<uint64_t> counts(q);require(dashi_graph_histogram(bytes.data(),bytes.size(),lo,hi,q,counts.data(),counts.size()),"complete proof transcript");return DynamicGraph(q,B,c,std::move(counts),l);
  }
- const Roots& forwardRoots() const{return spectrum;}
+ const Roots& forwardRoots(){if(spectrum.empty()){Roots all;for(unsigned k=0;k<fine.n;++k)all.push_back(mode(k));spectrum=std::move(all);}return spectrum;}
+ std::size_t compiledCells() const{return b.p.tags.size();}
+ Roots selectModes(const std::vector<unsigned>& ks){for(auto k:ks)require(k<fine.n,"mode scope");Roots out;for(auto k:ks)out.push_back(mode(k));return out;}
  bool reference(uint64_t* out) const{return dashi_graph_reference(field.get(),hist.data(),out);}
  AdmissionV3 admission() const {
   auto g=std::make_unique<pock_dag>();dashi_pock_init(g.get());
@@ -49,25 +58,35 @@ private:
  std::size_t constant(uint64_t n){require(n<prime,"field constant");auto it=constants.find(n);if(it!=constants.end())return it->second;
   std::size_t r;if(n<2)r=b.atom(int(n));else{auto h=constant(n/2);r=b.fork(Op::plus,h,h);if(n&1)r=b.fork(Op::plus,r,constant(1));}constants.emplace(n,r);return r;
  }
- std::size_t multiply(std::size_t r,uint64_t p){if(p==1)return r;return b.fork(Op::times,r,constant(p));}
- uint64_t phase_at(uint64_t k) const {return dashi_graph_phase(field.get(),k);}
- Roots row(const Roots& x,unsigned step){unsigned n=x.size();if(n==1)return x;unsigned a=dashi_graph_split(field.get(),n);Roots out(n);
-  if(!a){for(unsigned k=0;k<n;++k){Roots terms;for(unsigned j=0;j<n;++j)terms.push_back(multiply(x[j],phase_at(uint64_t(step)*j*k)));out[k]=b.sum(terms);}return out;}
-  require(a>1&&a<n&&n%a==0,"CT plan");unsigned m=n/a;std::vector<Roots> rows;
-  for(unsigned j=0;j<m;++j){Roots in;for(unsigned i=0;i<a;++i)in.push_back(x[j+m*i]);rows.push_back(row(in,step*m%order));}
-  for(unsigned r=0;r<a;++r){Roots in;for(unsigned j=0;j<m;++j)in.push_back(multiply(rows[j][r],phase_at(uint64_t(step)*r*j)));auto v=row(in,step*a%order);for(unsigned t=0;t<m;++t)out[r+a*t]=v[t];}return out;
+ static std::vector<unsigned> axisShape(const unit_chart& c){return {c.radix,c.radix+c.axes};}
+ std::size_t sharedFork(Op op,std::size_t a,std::size_t c){auto key=std::make_tuple(op,a,c);auto it=forks.find(key);if(it!=forks.end())return it->second;auto r=b.fork(op,a,c);forks.emplace(key,r);return r;}
+ std::size_t multiply(std::size_t r,uint64_t p){if(p==1)return r;return sharedFork(Op::times,r,constant(p));}
+ std::size_t sum(const Roots& x){require(!x.empty(),"sum");auto r=x[0];for(std::size_t i=1;i<x.size();++i)r=sharedFork(Op::plus,r,x[i]);return r;}
+ template<class Input> std::size_t coefficient(demand::CT& plan,unsigned k,Input input){
+  return plan.get(k,input,[&](unsigned n){return dashi_graph_split(field.get(),n);},
+   [&](std::size_t r,uint64_t e){return multiply(r,dashi_graph_phase(field.get(),e));},
+   [&](const Roots& x){return sum(x);});
  }
- Roots axes(const unit_chart& c,Roots x,bool inverse){require(x.size()==c.n,"chart shape");unsigned stride=1;
-  for(unsigned a=0;a<c.axes;++a){unsigned m=c.radix[a],block=m*stride;require(order%m==0,"axis order");unsigned step=order/m;if(inverse)step=order-step;
-   auto out=x;for(unsigned base=0;base<c.n;base+=block)for(unsigned s=0;s<stride;++s){Roots in;for(unsigned j=0;j<m;++j)in.push_back(x[base+s+j*stride]);auto y=row(in,step);for(unsigned k=0;k<m;++k)out[base+s+k*stride]=y[k];}x=std::move(out);stride=block;
-  }
-  if(inverse){Z p=prime;uint64_t inv=boost::multiprecision::powm(Z(c.n),p-2,p).convert_to<uint64_t>();for(auto& r:x)r=multiply(r,inv);}return x;
- }
- Roots forward(){require(hist.size()==Q,"histogram shape");uint64_t mass=0;for(auto n:hist){require(n<=bound-mass,"histogram mass");mass+=n;}Roots x;for(unsigned i=0;i<fine.n;++i)x.push_back(constant(hist[fine.residue[i]]));return axes(fine,std::move(x),false);}
+ std::size_t mode(unsigned k){return coefficient(*forwardPlan,k,[&](unsigned i){return constant(hist[fine.residue[i]]);});}
 public:
- Roots project(unsigned q){unit_chart c;require(q&&Q%q==0&&chart_any(q,&c)&&spectrum.size()==fine.n&&hist.size()==Q,"projection scope");Roots x;
-  for(unsigned k=0;k<c.n;++k){unsigned j;require(dashi_graph_inflate(field.get(),q,k,&j)&&j<spectrum.size(),"inflate");x.push_back(spectrum[j]);}x=axes(c,std::move(x),true);
-  Roots out(q,constant(0));for(unsigned i=0;i<c.n;++i)out[c.residue[i]]=x[i];for(unsigned i=0;i<Q;++i)if(fine.index[i]<0&&hist[i])out[i%q]=b.fork(Op::plus,out[i%q],constant(hist[i]));return out;
+ Roots projectSelected(unsigned q,const std::vector<unsigned>& residues){unit_chart c;require(q&&Q%q==0&&chart_any(q,&c),"projection scope");for(auto a:residues)require(a<q,"residue scope");
+  auto& ptr=inversePlans[q];if(!ptr)ptr=std::make_unique<demand::CT>(order,axisShape(c),true);
+  Z p=prime;uint64_t inv=boost::multiprecision::powm(Z(c.n),p-2,p).convert_to<uint64_t>();Roots out;
+  for(auto a:residues){auto key=std::make_pair(q,a);auto hit=projected.find(key);if(hit!=projected.end()){out.push_back(hit->second);continue;}
+   std::size_t r=constant(0);if(c.index[a]>=0){r=coefficient(*ptr,unsigned(c.index[a]),[&](unsigned k){unsigned j;require(dashi_graph_inflate(field.get(),q,k,&j),"inflate");return mode(j);});r=multiply(r,inv);}
+   for(unsigned i=a;i<Q;i+=q)if(fine.index[i]<0&&hist[i])r=sharedFork(Op::plus,r,constant(hist[i]));
+   projected.emplace(key,r);out.push_back(r);
+  }return out;
+ }
+ Roots project(unsigned q){require(q&&q<=Q&&Q%q==0,"projection scope");std::vector<unsigned> a;for(unsigned i=0;i<q;++i)a.push_back(i);return projectSelected(q,a);}
+ // Local immutable source/compiler scope only. External wire readers still
+ // use ScopedDynamicRead and independently bind the exact V3 frame.
+ Answer readPaid(const Roots& roots){
+  if(!paidAdmitted){auto checked=admission();(void)checked;paidAdmitted=true;}
+  validate(b.p,lim);Counts cost;cost.retainedBits=paidBits;Z p=prime;
+  auto result=paid.read(b.p.tags.size(),roots,[&](std::size_t i){const auto& c=b.p.graph.cells[i];return c.atom?Roots{}:Roots{c.left,c.right};},
+   [&](std::size_t i,auto lookup){return evaluateCell(b.p,i,p,lim,cost,lookup);});
+  paidBits=cost.retainedBits;return {std::move(result.first),cost,result.second==0};
  }
  // Backwards dependency closure: full compilation is retained, only selected
  // ancestors enter the V3 execution graph. No claim of pruned planning cost.
@@ -96,11 +115,12 @@ int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric
  size_t checks=0,modes=0,counts=0,refusals=0,full=0,sparse=0;auto ck=[&](bool x){require(x,"test failure");++checks;};auto reject=[&](auto f){try{f();}catch(const std::runtime_error&){++refusals;return;}throw std::runtime_error("expected refusal");};
  const Context ctx{1,2,3};Limits lim;lim.trits=8000000;lim.cells=200000;
  for(unsigned Q:{1,8,9,49,121,343,135}){std::vector<uint64_t> hist(Q);for(unsigned n=2;n<=5000;++n){bool p=true;for(unsigned d=2;d<=n/d;++d)if(n%d==0){p=false;break;}if(p)++hist[n%Q];}
-  DynamicGraph g(Q,5000,ctx,hist,lim);auto f=g.forwardRoots();uint64_t ref[CRT_MAX];ck(g.reference(ref));
-  ScopedDynamicRead all(g,f);auto fa=all.read(all.bytes());ck(!fa.hit);for(size_t k=0;k<f.size();++k){ck(g.readback(fa.values[k].r)==ref[k]);++modes;}
+  DynamicGraph g(Q,5000,ctx,hist,lim);uint64_t ref[CRT_MAX];ck(g.reference(ref));
+  unit_chart nativeChart;ck(chart_any(Q,&nativeChart));auto initial=g.selectModes({0,nativeChart.n/2});auto firstPaid=g.readPaid(initial);ck(g.readback(firstPaid.values[0].r)==ref[0]&&g.readback(firstPaid.values[1].r)==ref[nativeChart.n/2]);ck(g.readPaid(initial).counts.cells==0);auto initialCells=g.compiledCells();auto f=g.forwardRoots();auto fullPaid=g.readPaid(f);ck(g.compiledCells()>=initialCells&&g.readPaid(f).counts.cells==0);
+  ScopedDynamicRead all(g,f);auto fa=all.read(all.bytes());ck(!fa.hit);for(size_t k=0;k<f.size();++k){ck(g.readback(fa.values[k].r)==ref[k]&&fa.values[k]==fullPaid.values[k]);++modes;}
   ck(all.read(all.bytes()).hit);auto bad=all.bytes();bad.back()^=1;reject([&]{all.read(bad);});
   Roots selected{f[0],f[f.size()/2]};ScopedDynamicRead few(g,selected);auto sa=few.read(few.bytes());ck(g.readback(sa.values[0].r)==ref[0]&&g.readback(sa.values[1].r)==ref[f.size()/2]);ck(sa.counts.cells<=fa.counts.cells);full+=fa.counts.cells;sparse+=sa.counts.cells;
-  for(unsigned q=1;q<=Q;++q)if(Q%q==0){auto r=g.project(q);ScopedDynamicRead proj(g,r);auto pa=proj.read(proj.bytes());std::vector<uint64_t> want(q);for(unsigned i=0;i<Q;++i)want[i%q]+=hist[i];for(unsigned i=0;i<q;++i){ck(g.readback(pa.values[i].r)==want[i]);++counts;}}
+  for(unsigned q=1;q<=Q;++q)if(Q%q==0){auto first=g.projectSelected(q,{q-1});auto prior=g.readPaid(first);auto r=g.project(q);auto allPaid=g.readPaid(r);ck(g.readPaid(first).counts.cells==0&&prior.values[0]==allPaid.values[q-1]);ScopedDynamicRead proj(g,r);auto pa=proj.read(proj.bytes());std::vector<uint64_t> want(q);for(unsigned i=0;i<Q;++i)want[i%q]+=hist[i];for(unsigned i=0;i<q;++i){ck(g.readback(pa.values[i].r)==want[i]&&pa.values[i]==allPaid.values[i]);++counts;}}
   auto excess=hist;excess[0]=5001;reject([&]{DynamicGraph invalid(Q,5000,ctx,excess,lim);});reject([&]{g.project(0);});
  }
  Bytes transcript(4u*1024u*1024u);size_t len=dashi_graph_fixture(transcript.data(),transcript.size(),499);ck(len>0);transcript.resize(len);
