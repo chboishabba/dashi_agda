@@ -11,23 +11,26 @@
 _Static_assert(ULONG_MAX>=UINT64_MAX,"LP64 GMP conversion required");
 #define FIELD_ATTEMPTS 4096u
 #define ROOT_ATTEMPTS 4096u
+/* Joint root authority does not require a joint-sized phase table. */
+#define DYNAMIC_ROW_MAX 8192u
+#define DYNAMIC_JOINT_MAX (1u<<26)
 typedef struct {uint64_t p,z,bound;unsigned order;} dynamic_field;
 typedef struct {uint64_t mul,add;} dynamic_cost;
-typedef struct {unsigned split[CRT_MAX+1];uint64_t cost[CRT_MAX+1];} ct_plan;
-typedef struct {dynamic_field field;uint64_t powers[CRT_MAX];ct_plan plan;} dynamic_exec;
+typedef struct {unsigned split[DYNAMIC_ROW_MAX+1];uint64_t cost[DYNAMIC_ROW_MAX+1];} ct_plan;
+typedef struct {dynamic_field field;uint64_t powers[DYNAMIC_ROW_MAX];ct_plan plan;} dynamic_exec;
 static uint64_t dm(uint64_t x,uint64_t y,uint64_t p){return (uint64_t)((__uint128_t)x*y%p);}
 static uint64_t da(uint64_t x,uint64_t y,uint64_t p){return (uint64_t)(((__uint128_t)x+y)%p);}
 static uint64_t dp(uint64_t x,uint64_t e,uint64_t p){uint64_t r=1;for(;e;e>>=1,x=dm(x,x,p))if(e&1)r=dm(r,x,p);return r;}
 static unsigned chart_order(const unit_chart *c){unsigned L=1;for(unsigned a=0;a<c->axes;++a)L=L/gcd_u(L,c->radix[a])*c->radix[a];return L;}
 static bool exact_root(uint64_t p,uint64_t z,unsigned L){
-    if(p<3||!L||L>CRT_MAX||z<1||z>=p||(p-1)%L||dp(z,L,p)!=1)return false;
-    unsigned r=L;for(unsigned d=2;d<=r;++d)if(r%d==0){if(dp(z,L/d,p)==1)return false;while(r%d==0)r/=d;}return true;
+    if(p<3||!L||L>DYNAMIC_JOINT_MAX||z<1||z>=p||(p-1)%L||dp(z,L,p)!=1)return false;
+    unsigned r=L;for(unsigned d=2;d<=r/d;++d)if(r%d==0){if(dp(z,L/d,p)==1)return false;while(r%d==0)r/=d;}return r==1||dp(z,L/r,p)!=1;
 }
 /* Search P=1+k*lcm(2,L)>bound; probable-prime screen is only a heuristic.
  * Positive result requires original Pocklington discovery and verification.
  * No mutation of output on failure; fresh owned proof on success. */
-bool dashi_dynamic_select(unsigned L,uint64_t bound,unsigned attempts,unsigned roots,dynamic_field *out,pock_dag *proof){
-    if(!out||!proof||!L||L>CRT_MAX||!attempts||attempts>FIELD_ATTEMPTS||!roots||roots>ROOT_ATTEMPTS)return false;
+bool dashi_dynamic_select_joint(unsigned L,uint64_t bound,unsigned attempts,unsigned roots,dynamic_field *out,pock_dag *proof){
+    if(!out||!proof||!L||L>DYNAMIC_JOINT_MAX||!attempts||attempts>FIELD_ATTEMPTS||!roots||roots>ROOT_ATTEMPTS)return false;
     uint64_t stride=L%2?2u*L:L,k=bound/stride;if(!k)k=1;
     mpz_t n;mpz_init(n);pock_dag *g=malloc(sizeof *g);if(!g){mpz_clear(n);return false;}bool ok=false;
     for(unsigned i=0;i<attempts;++i,++k){if(k>(UINT64_MAX-1)/stride)break;uint64_t p=1+k*stride;if(p<=bound)continue;
@@ -38,10 +41,14 @@ bool dashi_dynamic_select(unsigned L,uint64_t bound,unsigned attempts,unsigned r
         dashi_pock_clear(g);if(ok)break;
     }free(g);mpz_clear(n);return ok;
 }
+/* Preserve the original conductor selector contract. */
+bool dashi_dynamic_select(unsigned L,uint64_t bound,unsigned attempts,unsigned roots,dynamic_field *out,pock_dag *proof){
+    return L<=CRT_MAX&&dashi_dynamic_select_joint(L,bound,attempts,roots,out,proof);
+}
 /* Build an admitted immutable execution value. The caller must not mutate it
  * after construction. The root must have exact L-order, not merely z^L=1. */
 bool dashi_dynamic_begin(dynamic_exec *e,dynamic_field f,const pock_dag *proof){
-    if(!e||!proof||!proof->len||proof->len>POCK_NODES||f.p<=f.bound||!dashi_pock_verify(proof)||mpz_cmp_ui(proof->nodes[proof->len-1].n,f.p)||!exact_root(f.p,f.z,f.order))return false;
+    if(!e||!proof||!proof->len||proof->len>POCK_NODES||f.p<=f.bound||f.order>DYNAMIC_ROW_MAX||!dashi_pock_verify(proof)||mpz_cmp_ui(proof->nodes[proof->len-1].n,f.p)||!exact_root(f.p,f.z,f.order))return false;
     memset(e,0,sizeof *e);e->field=f;e->powers[0]=1;for(unsigned i=1;i<f.order;++i)e->powers[i]=dm(e->powers[i-1],f.z,f.p);
     /* Coarse cost plan: direct mul+add vs recursive CT plus n twiddles.
      * Original #1576 recurrence; no Rader/Bluestein or CRT split yet. */
