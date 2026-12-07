@@ -224,3 +224,59 @@ frameObservationCong :
   a ≡ b → m ≡ n →
   frameObservation a m ≡ frameObservation b n
 frameObservationCong a b m n refl refl = refl
+
+
+------------------------------------------------------------------------
+-- Positional superko is a set observation, not a multiplicity observation.
+-- For equal membership predicates, insertion and every finite sequence of
+-- insertions preserve equality pointwise. Pass leaves this predicate alone.
+goSeenInsert : ∀ {Key : Set} → (Key → Key → Bool) →
+  (Key → Bool) → Key → Key → Bool
+goSeenInsert eq seen next probe with eq next probe
+... | true = true
+... | false = seen probe
+
+goSeenInsertCong : ∀ {Key : Set} (eq : Key → Key → Bool)
+  (a b : Key → Bool) (next : Key) →
+  ((probe : Key) → a probe ≡ b probe) →
+  (probe : Key) → goSeenInsert eq a next probe ≡ goSeenInsert eq b next probe
+goSeenInsertCong eq a b next same probe with eq next probe
+... | true = refl
+... | false = same probe
+
+goSeenReject : Bool → Bool
+goSeenReject true = false
+goSeenReject false = true
+
+goSameMembershipSameAdmission : ∀ {Key : Set}
+  (a b : Key → Bool) (next : Key) →
+  ((probe : Key) → a probe ≡ b probe) →
+  goSeenReject (a next) ≡ goSeenReject (b next)
+goSameMembershipSameAdmission a b next same = cong goSeenReject (same next)
+
+-- Closure of a component under the same-colour adjacency relation
+-- prevents a path from escaping the retained support. This is the
+-- geometric half of the group-refresh criterion; the board-specific
+-- producer must prove edge closure from unchanged boundary occupation.
+data GoReach {Point : Set} (Edge : Point → Point → Set)
+  (start : Point) : Point → Set where
+  goHere : GoReach Edge start start
+  goExtend : ∀ {p q} → GoReach Edge start p → Edge p q → GoReach Edge start q
+
+goClosedReach : ∀ {Point : Set} {Edge : Point → Point → Set}
+  {start target : Point} (Inside : Point → Set) →
+  Inside start →
+  (∀ {p q} → Inside p → Edge p q → Inside q) →
+  GoReach Edge start target → Inside target
+goClosedReach Inside root closed goHere = root
+goClosedReach Inside root closed (goExtend path edge) =
+  closed (goClosedReach Inside root closed path) edge
+
+-- With closure and actual internal path witnesses, membership and
+-- reachability are mutually sufficient (no graph-wide recomputation).
+goInternalReach : ∀ {Point : Set} {Edge : Point → Point → Set}
+  {start target : Point} (Inside : Point → Set) →
+  ((p : Point) → Inside p → GoReach Edge start p) →
+  Inside target → GoReach Edge start target
+goInternalReach Inside witness inside = witness _ inside
+
