@@ -137,3 +137,66 @@ outstanding body, real ROM, physical fabric and manufacturing gates.
 ## 2026-12-07 whole-garment weld
 
 `DASHI.Geometry.SeaMeInItWholeGarmentWeldExact` composes local typed contact, cut-corner source invariance, 369 refinement reopening, Jacquard crossing-word preservation, actual feasibility and finite plan minimization. Existing anti-starburst, dependent pipeline and garment promotion witnesses strengthened. The original sphere benchmark's mixed assumed/measured scores no longer claim a measured winner. The [SMII synchronized phase and deliverables ledger](https://github.com/chboishabba/SeaMeInIt/blob/8e541aaf5e2facb5e538350504534fbab261dffa/docs/roadmap/whole_garment_weld_20261207.md) records exact remaining global geometry, coupled material/ROM and physical obligations; eight exact-source triadic tests and three isolated cut controls executed. Agda source not kernel-checked here. No SLR dependency or production promotion.
+
+
+## 2026-12-07 — Owner correction: independent hyperfabrics and spatial textile controls
+
+The body and personalised ROM/demand are independently structured hyperfabric
+objects, not merely vertices of a garment hyperfabric. The local contact
+section in WholeGarmentWeldExact is retained as a port-level construction.
+Earlier shared-address morphology sections apply only where the same source
+identity is intended (capture/body/material transport), never as a permanent
+body-cloth identity.
+
+- TypedHyperfabricCompositionExact (0f984d12) constructs a disjoint union of
+  independent typed hyperfabrics plus new typed interface edges. It assembles
+  actual component sections with port-agreement proofs and recovers both
+  component sections and port values, with pointwise vertex/edge round-trip
+  and port conflict obstruction. Binary composition is iteratable. No
+  vacuous interface proves a physical connection; actual applications must
+  construct nonempty incidences and the appropriate compatibility values.
+- JacquardSpatialControlExact (8a5fac06) extends the existing indexed physical
+  Jacquard realization with per-pick weft material, loom warp pitch and pick
+  advance, feed tension and distinct relaxed pitch/tension. Thread density
+  has inverse-length units and a producer-supplied reciprocal law. Identical
+  lift programs cannot determine pitch. The compiled rows remain bound to the
+  same physical program, not merely equal crossing counts.
+- User archive UV unwrapping explanation p34 and glove seam optimisation
+  papers p6 expressly target Nike Flyknit-like seam-minimal zoned support.
+  Flyknit is knit, not woven Jacquard. Nike FlyWeb is a printed TPU structure,
+  a separate realization with locally adjusted structure/density. References:
+  https://www.nike.com/flyknit/ and
+  https://about.nike.com/en/magazine/nike-new-performance-material-flyweb .
+  Woven process prior art: Effect of Weft Yarn Type and Weaving Parameters on
+  Surface Roughness and Drapeability of Woven Fabric (2024),
+  DOI 10.1080/15440478.2024.2334410. Commercial claims are not calibration.
+
+### Controlling next exact welds
+
+1. G1–G3: instantiate the independent body hyperfabric on actual material
+   addresses, tissue/geometry witnesses and uncertainty; retain capture as
+   observation, not definition of the body. Preserve source identity in
+   transport, including legitimate remesh.
+2. G4–G5: instantiate the independent ROM hyperfabric on body-site × pose
+   and, separately, histories; demand has target and achieved observables
+   distinct. Reuse three-kernel projection and consumer descent. Body/ROM
+   ports carry material address and derivative, ROM/demand ports carry
+   actual pose/history and uncertainty. Do not conflate independent pose
+   samples with a trajectory.
+3. G8: material/design hyperfabric includes yarn topology, densities, loom
+   controls, relaxed metric, anisotropic effective response and physical
+   contact. Use finite indexed ports with actual compatibility witnesses,
+   not arbitrary tags. Weave, knit, braid, printed lattice and cut/sew
+   are distinct process realizations of the same typed demand contract.
+   Establish machine feasibility (reed, take-up, tension coupling, floats,
+   yarn continuity, positivity and tolerance) and calibrated constitutive
+   response. Optimize variable structure before inserting avoidable seams;
+   allow seams where topology, opening, repair, or safety requires them.
+4. G8–G9: solve global contact and equilibrium across actual material and
+   body histories, with coarse interface state retaining nonlinear
+   consumer residuals. Validate achieved support, pressure, slip, thermal
+   transport, fatigue and manufacturing against independent specimens.
+
+These are new proof sources, not kernel-checked or physically validated.
+No actual body/ROM/material composition instance or loom program was
+executed by this tranche. No SLR dependency or CI was requested.
