@@ -69,7 +69,29 @@ function audit(source,coxeterAudit){
  for(const r of c.roots){const k=key(q(r)),m=dot(r,vec(c.G,vec(c.A,r)));ok(m===0||m===-2,"shell");if(shells.has(k))ok(shells.get(k)===m,"shell descends");shells.set(k,m)}
  let shellTransitions={};for(const v of nz){let s=shells.get(key(v)),t=shells.get(key(mv(F,v))),k=s+"->"+t;shellTransitions[k]=(shellTransitions[k]||0)+1}
  ok(shellTransitions["-2->0"]===40&&shellTransitions["0->-2"]===40,"golden swaps shells on quotient");
- return {seeds,rootChecks,coarseRootClasses:obs.size,rootCollision:witness,pullChecks,quotientC40Orbits:orbitSizes,shellTransitions};
+ 
+ const J=readMat("J"), m3=m=>m.map(r=>r.map(mod));
+ const mults={};for(const [name,m] of [["g",g],["F",F],["F2",m3(mm(F,F))]]){
+  const t=m3(mm(mm(transpose(m),J),m));const mult=[1,2].filter(k=>eq(t.flat(),J.flat().map(v=>mod(k*v))));
+  mults[name]=mult.length?mult[0]:null;
+ }
+ ok(mults.g===1&&mults.F===null&&mults.F2===2,"distinct symplectic actors");
+ // Field arithmetic on the original quotient via the actual B.
+ const e=all[1], columns=[];let x0=e;
+ for(let i=0;i<4;i++){columns.push(x0);x0=mv(g,x0)}
+ const field=new Map();
+ for(const coeff of all){const v=columns[0].map((_,j)=>mod(coeff.reduce((s,a,i)=>s+a*columns[i][j],0)));ok(!field.has(key(v)),"field basis");field.set(key(v),coeff)}
+ const fieldMul=(u,v)=>{const a=field.get(key(u));let t=v,out=[0,0,0,0];for(let i=0;i<4;i++){out=out.map((z,j)=>mod(z+a[i]*t[j]));t=mv(g,t)}return out};
+ let products=0,fieldUnits=0;for(const x of all){const seen=new Set();for(const y of all){const p=fieldMul(x,y);ok(eq(p,fieldMul(y,x)),"commutative field");seen.add(key(p));products++}if(x.some(Boolean)){ok(seen.size===81,"unit");fieldUnits++}else ok(seen.size===1,"zero")}
+ const f=mv(F,e);for(const x of all)ok(eq(fieldMul(f,x),mv(F,x)),"golden field multiplication");
+ const powers=(x,n)=>{let z=e;while(n--)z=fieldMul(x,z);return z};
+ const primitive=nz.find(x=>!eq(powers(x,40),e)&&!eq(powers(x,16),e));
+ ok(primitive&&eq(powers(primitive,80),e),"primitive field generator");
+ const quartic={};for(const v of nz){const k=key(powers(v,20)),s=shells.get(key(v));if(k in quartic)ok(quartic[k]===s,"shell is constant on C20");quartic[k]=s}
+ ok(Object.keys(quartic).length===4,"quartic cosets");
+ const h=fieldMul(mv(g,e),f);ok(eq(powers(h,40),e)&&!eq(powers(h,20),e)&&!eq(powers(h,8),e),"primitive C40 actor");
+
+ return {fieldProducts:products,fieldUnits,symplecticMultipliers:mults,primitiveFieldVector:primitive,quarticShellTable:quartic,seeds,rootChecks,coarseRootClasses:obs.size,rootCollision:witness,pullChecks,quotientC40Orbits:orbitSizes,shellTransitions};
 }
 const fs=require('node:fs'),path=require('node:path');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
