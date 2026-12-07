@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "patterns": 8,
+  "localAssignments": 32,
+  "formulas": 256,
+  "pins": 2048,
+  "positive": 255,
+  "negative": 1,
+  "actualStrong": 256,
+  "actualRefusals": 255,
+  "source": "000eed6c1ee3ab9f91d94e408b10c7ade2d4a642",
+  "originalKernel": "2ad836294797e1995f69ae7cf9788771aec89d19",
+  "execution": "V8 loaded exact original CJS module with module/require/process shim; executed new campaign before source commit; no CI or Lean kernel"
+}
