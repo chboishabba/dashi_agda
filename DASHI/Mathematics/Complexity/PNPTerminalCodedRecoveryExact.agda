@@ -2800,3 +2800,63 @@ diagonalMissesToS produce e c k L =
 
 S-to-diagonalMisses : S → ∀ e j L → Terminal.Miss e j j L
 S-to-diagonalMisses separate e j L = separate e j j L
+
+
+------------------------------------------------------------------------
+-- §90: actual inhabited diagonal misses for bounded output codes on
+-- an explicit unbounded original source family. The verifier charges
+-- occurrences, not just distinct variable names. This does NOT assume
+-- that arbitrary polynomial-time codes have bounded output.
+------------------------------------------------------------------------
+
+positiveChain : Nat → Leaves.Source
+positiveChain zero = Cook.constant true
+positiveChain (suc m) = Cook.conjunction (Cook.formulaVar zero) (positiveChain m)
+
+private
+  sucNotLeSelf : ∀ b → suc b ≤ b → ⊥
+  sucNotLeSelf zero ()
+  sucNotLeSelf (suc b) (s≤s h) = sucNotLeSelf b h
+
+  positiveChainTrue : ∀ m → Cook.evaluate (positiveChain m) (λ _ → true) ≡ true
+  positiveChainTrue zero = refl
+  positiveChainTrue (suc m) = positiveChainTrue m
+
+  positiveChainOccurrences : ∀ m → L.length (K.formulaVariables (positiveChain m)) ≡ m
+  positiveChainOccurrences zero = refl
+  positiveChainOccurrences (suc m) rewrite positiveChainOccurrences m = refl
+
+  positiveChainGradeStep : ∀ m → Leaves.grade (positiveChain (suc m)) ≡
+    9 + Leaves.grade (positiveChain m)
+  positiveChainGradeStep m = refl
+
+  positiveChainGrade : ∀ m → m ≤ Leaves.grade (positiveChain m)
+  positiveChainGrade zero = z≤n
+  positiveChainGrade (suc m) rewrite positiveChainGradeStep m =
+    s≤s (NP.≤-trans (positiveChainGrade m) (rightInSum 8 (Leaves.grade (positiveChain m))))
+
+-- The exact literal interpreter, at its diagonal clock, must produce
+-- an occurrence-length witness. Bounded output on this family gives
+-- actual S instances at every requested cutoff, without search.
+boundedChainOutputMiss : (e : SearchCode) (j B lower : Nat) →
+  (∀ m w → execute e (Clock.formulaPolynomialBudget j j (positiveChain m))
+    (positiveChain m) ≡ just w → L.length w ≤ B) →
+  Terminal.Miss e j j lower
+boundedChainOutputMiss e j B lower bound =
+  f , large , Cook.satisfyingAssignment (λ _ → true) (positiveChainTrue m) , miss
+  where
+    m = suc (B + lower)
+    f = positiveChain m
+    large : lower ≤ Leaves.grade f
+    large = NP.≤-trans (rightInSum (suc B) lower) (positiveChainGrade m)
+    miss : Terminal.observed e j j f ≡ false
+    miss with execute e (Clock.formulaPolynomialBudget j j f) f in ex
+    ... | nothing = refl
+    ... | just w with Leaves.verify f (just w) in verified
+    ...   | false = refl
+    ...   | true = ⊥-elim (sucNotLeSelf B
+      (NP.≤-trans (s≤s (leftInSum B lower))
+        (subst (λ z → z ≤ B)
+          (trans (proj₁ (OriginalVerifier.verifyCompactCookBitsSound f w verified))
+            (positiveChainOccurrences m))
+          (bound m w ex))))
