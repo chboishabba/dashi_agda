@@ -85,3 +85,46 @@ foldNormCoeff = Q.solve-∀
 -- Analytic producer: λ₀=w^m with m a positive multiple of three.
 -- Actual inverse chart coefficients, positivity/order and transport of
 -- Taylor coefficient equality remain separate from these rational identities.
+
+
+-- General chamber linear row, including different late chambers on
+-- two trajectories. No assumption that the same row was observed.
+linearRead : ℚ → ℚ → E.Eisenstein → ℚ
+linearRead u v (E.eisenstein a b) = u * a + v * b
+
+g0 g1 g2 g3 : ℚ → ℚ → E.Eisenstein → E.Eisenstein → ℚ
+g0 u v w l = linearRead u v w
+g1 u v w l = linearRead u v (E.multiply w l)
+g2 u v w l = linearRead u v (E.multiply (E.multiply w l) l)
+g3 u v w l = linearRead u v (E.multiply (E.multiply (E.multiply w l) l) l)
+
+generalHankel : ℚ → ℚ → E.Eisenstein → E.Eisenstein → ℚ
+generalHankel u v w l = g0 u v w l * g2 u v w l - g1 u v w l * g1 u v w l
+
+generalDet : (u v a b c d : ℚ) →
+  generalHankel u v (E.eisenstein a b) (E.eisenstein c d) ≡
+  0ℚ - ((u * u + u * v + v * v) * E.norm (E.eisenstein a b) * (d * d))
+generalDet = Q.solve-∀
+
+generalTrace : (u v a b c d : ℚ) →
+  g0 u v (E.eisenstein a b) (E.eisenstein c d) *
+  g3 u v (E.eisenstein a b) (E.eisenstein c d) -
+  g1 u v (E.eisenstein a b) (E.eisenstein c d) *
+  g2 u v (E.eisenstein a b) (E.eisenstein c d) ≡
+  trace (E.eisenstein c d) *
+  generalHankel u v (E.eisenstein a b) (E.eisenstein c d)
+generalTrace = Q.solve-∀
+
+generalNorm : (u v a b c d : ℚ) →
+  g1 u v (E.eisenstein a b) (E.eisenstein c d) *
+  g3 u v (E.eisenstein a b) (E.eisenstein c d) -
+  g2 u v (E.eisenstein a b) (E.eisenstein c d) *
+  g2 u v (E.eisenstein a b) (E.eisenstein c d) ≡
+  E.norm (E.eisenstein c d) *
+  generalHankel u v (E.eisenstein a b) (E.eisenstein c d)
+generalNorm = Q.solve-∀
+
+generalRankOne : (u v a b c : ℚ) →
+  g1 u v (E.eisenstein a b) (E.eisenstein c 0ℚ) ≡
+  c * g0 u v (E.eisenstein a b) (E.eisenstein c 0ℚ)
+generalRankOne = Q.solve-∀
