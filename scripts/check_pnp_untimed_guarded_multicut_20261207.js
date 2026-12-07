@@ -7,7 +7,7 @@ function campaign(){
  const ck=(p,m)=>{if(!p)throw Error(m)},N=6,Q=8,A=3,T=32,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const bit=(x,i)=>x>>i&1,block=(cuts,h)=>cuts.filter(c=>h>c).length;
  let seed=32768,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
- let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0,maxResidenceClasses:0,maxResidenceOverruns:0,maxResidenceOverrun:0,maxResidenceTotal:0,maxDonorTotal:0,independentMaxChecks:0,minimumResidenceClasses:0,strictMixedMinima:0,thresholdChecks:0,exactClockHistograms:0,clockHistogramCells:0,productInputs:0,productAccepted:0,productLate:0};
+ let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0,maxResidenceClasses:0,maxResidenceOverruns:0,maxResidenceOverrun:0,maxResidenceTotal:0,maxDonorTotal:0,independentMaxChecks:0,minimumResidenceClasses:0,strictMixedMinima:0,thresholdChecks:0,exactClockHistograms:0,clockHistogramCells:0,productInputs:0,productAccepted:0,productLate:0,clockRectanglePartitions:0,clockRectangleCount:0,clockFoolingPairs:0,clockRectangleCells:0};
  function run(D,x,cap){
   let q=0,h=0,p=0,tape=new Map(),trace=[{q,h,p}];
   while(q>=0&&trace.length-1<cap){
@@ -112,6 +112,20 @@ function campaign(){
     ck(accepted===BigInt(G.length),"exact exhaustive timed class count");
     counts.exactClockHistograms++;counts.clockHistogramCells+=hist.size;
     counts.productInputs+=seen.size;counts.productAccepted+=Number(accepted);counts.productLate+=seen.size-Number(accepted);
+    // Each bipartition of actual regional restriction coordinates
+    // has nested time-cap rows. Distinct nonempty rows give an
+    // exact disjoint rectangle partition and a matching fooling set.
+    function half(ids){let a=[{cost:0,ds:[]}];for(let i of ids){let next=[];for(let v of a)for(let r of tables[i])next.push({cost:v.cost+r.cost,ds:v.ds.concat(r.donor)});a=next}return a.sort((a,b)=>a.cost-b.cost)}
+    for(let split=1;split<(1<<(tables.length-1));split++){
+     let L=[],R=[];for(let b=0;b<tables.length;b++)((split>>b)&1?L:R).push(b);
+     let ls=half(L),rs=half(R),classes=new Map();
+     for(let l of ls){let n=rs.filter(r=>l.cost+r.cost<=cap).length;if(n){if(!classes.has(n))classes.set(n,[]);classes.get(n).push(l)}}
+     let levels=[...classes.keys()].sort((a,b)=>a-b),sum=0n;
+     for(let n of levels){sum+=BigInt(n)*BigInt(classes.get(n).length);for(let l of classes.get(n))for(let j=0;j<rs.length;j++){ck((j<n)===(l.cost+rs[j].cost<=cap),'exact nested clock rectangle');counts.clockRectangleCells++}}
+     ck(sum===accepted,'clock rectangle partition covers exactly accepted class');
+     for(let i=0;i<levels.length;i++)for(let j=i+1;j<levels.length;j++){let u=levels[i],v=levels[j],l=classes.get(u)[0],r=classes.get(v)[0];ck(l.cost+rs[u-1].cost<=cap&&r.cost+rs[v-1].cost<=cap&&l.cost+rs[v-1].cost>cap,'matching clock fooling set');counts.clockFoolingPairs++}
+     counts.clockRectanglePartitions++;counts.clockRectangleCount+=levels.length;
+    }
     const least=Array.from({length:cuts.length+1},(_,j)=>costs.reduce((i,c,k)=>c[j]<costs[i][j]?k:i,0));
     const minCost=least.reduce((v,i,j)=>v+costs[i][j],0);
     const fastest=splice(D,cuts,least.map(i=>G[i].R),least.map(i=>G[i].h));
