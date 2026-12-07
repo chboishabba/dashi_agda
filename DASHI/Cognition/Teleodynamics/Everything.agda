@@ -136,3 +136,10 @@ import DASHI.Cognition.Teleodynamics.T5E8RectangularConductorExact
 -- Original Bishop cyclotomic eigenmodes; source acceptance separate.
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCyclotomicModesExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCoxeterReadExact
+
+-- Native original Bishop inverse, trace and golden projectors.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopMetricDataExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopMatrixExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopReadbackExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopTraceExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopGoldenProjectionExact
