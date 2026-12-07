@@ -1985,5 +1985,33 @@
     "verification": "11310 finite exact comparator assertions PASS; visualization inspected; no continuous Wilson, kernel or independent analytical acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P56StructuredChebyshevMirror": {
+    "entry": "2092b5853322ab7fab7e9e24d2a81d188be2e1b1",
+    "proof": "Docs/physics/YMClayTerminalStructuredChebyshevMirror20261208.md",
+    "regression": "scripts/check_ym_structured_mirror.py",
+    "checks": 624,
+    "scriptBlob": "3d2a145d9f70faa63f9be2736a317cfcdf27a6a6a3",
+    "scope": "P240–244 square-root complementary period budget for fixed compact band and exact defect edge exponent; actual common exponent open",
+    "verification": "reported prior 144 exact and 480 high-precision controls; not rerun P57",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P57RelativeStapleContact": {
+    "entry": "6226ed8381f08b24a68f3c4a8f3567813537a19c",
+    "proof": "Docs/physics/YMClayTerminalRelativeStapleContactProjection20261208.md",
+    "regression": "scripts/check_ym_relative_staple_contact.py",
+    "checks": 7681,
+    "scriptBlob": "07f9cd212cd8ee22b16eebb252e808d1c37af95f",
+    "visualization": "scripts/visualize_ym_relative_staple_contact.py",
+    "visualizationBlob": "9b078441cca95ef82514f6a8411cd7acee1825b3",
+    "formal": "DASHI/Physics/YangMills/YMClayRelativeStaplePairContactExact.agda; source written, kernel pending",
+    "contact": "P245–246 actual original product colour orthogonal opposite-probe pair contacts and full one-colour signed residual bounds",
+    "cube": "P247 actual original cube form L_n>=I-Q via conditional ANOVA anchors; coefficient-normalized signed relative-staple energy lower on even calendar, not full variance gap",
+    "physical": "P248 exact zero contact kernel for literal admitted interior refresh on specified separated marks; coherent mean remains",
+    "remainingB": "Actual common interacting Chebyshev defect exponent or strict invariant retained physical variance margin, selected correspondence and independent acceptance",
+    "verification": "7681 exact local controls on original incidence and finite conditional Z2 fixture; not continuous Wilson or formal kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
