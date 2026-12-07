@@ -8,6 +8,13 @@ module DASHI.Mathematics.CrossPollination.LoewnerIntersectionalFutureExact where
 open import DASHI.Core.Prelude using
   (_≡_; refl; cong; sym; trans; ⊥; _×_; _,_; proj₁; proj₂; []; _∷_; ⊤; tt)
 import DASHI.Core.IntersectionalNonFactorability as I
+import DASHI.Core.FactorisationSpineCrosswalkExact as Spine
+import DASHI.Core.ObserverFactorizedRefinementExact as Factor
+import DASHI.Core.TopDownObservationCalculusExact as Top
+import DASHI.Analysis.PickoverAnalyticJHistoricalPhaseConsumerExact as Pi
+import DASHI.Foundations.BishopPowerSeriesElementaryBridgeExact as Elementary
+import DASHI.Analysis.BishopComplexSeriesConvergenceExact as Complex
+import Real as Real
 import DASHI.Core.ObserverRefinementLatticeExact as O
 import DASHI.Core.ConsumerIndexedResidualRefinementExact as R
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
@@ -21,9 +28,7 @@ import DASHI.Mathematics.CrossPollination.LoewnerPleccativeResidualExact as L
 -- The original witness simultaneously defeats all three existing
 -- factorization/completeness interfaces, not three new notions.
 intersectionalCollision : I.NonFactorabilityWitness P.coarse L.antiFuture
-intersectionalCollision = I.nonFactorabilityWitness
-  (D.left L.antiCollision) (D.right L.antiCollision)
-  (D.sameSurface L.antiCollision) (D.differentOutcome L.antiCollision)
+intersectionalCollision = Spine.nonDescentToNonFactorability L.antiCollision
 
 noRechart : ∀ {S : Set} (r : E.Eisenstein → S) →
   I.FactorsThrough (λ x → r (P.coarse x)) L.antiFuture → ⊥
@@ -41,10 +46,14 @@ collision = R.consumer-relevant-collision
   (D.left L.antiCollision) (D.right L.antiCollision)
   (D.sameSurface L.antiCollision) (D.differentOutcome L.antiCollision)
 
+-- Original positive identity factor, via the canonical crosswalk.
+antipodalIdentityFactor : D.FactorsThrough
+  (O.pairObserver P.coarse L.antiFuture) (λ x → x)
+antipodalIdentityFactor = Spine.queryFactorsToFactorized A.identityFactorsThroughAntipodes
+
 antiPairSeparating : O.Separating (O.pairObserver P.coarse L.antiFuture)
-antiPairSeparating x y same =
-  trans (sym (L.probesReopen x))
-    (trans (cong L.reopen same) (L.probesReopen y))
+antiPairSeparating = D.factorsThroughImpliesFibreConstant
+  antipodalIdentityFactor
 
 antiPairRepair : R.ResidualRepair P.coarse L.antiFuture L.antiFuture
 antiPairRepair = R.residual-repair
@@ -142,3 +151,48 @@ module CommutingActor {X Y Action : Set} (project : X → Y)
     project (fine a x) ≡ project (fine a y)
   preservesCollision a x y same =
     trans (square a x) (trans (cong (coarse a) same) (sym (square a y)))
+
+
+-- Consumer sufficiency is not the same thing as an operation descent law.
+-- Retain the original positive antipodal factor and compose, rather than
+-- rebuilding a separate decoder for each consumer.
+everyConsumerFactorsThroughAntipodes :
+  ∀ {Y : Set} (f : E.Eisenstein → Y) →
+  D.FactorsThrough (O.pairObserver P.coarse L.antiFuture) f
+everyConsumerFactorsThroughAntipodes f =
+  Factor.factorizedRefinement
+    (λ p → f (Factor.factor antipodalIdentityFactor p))
+    (λ x → cong f (Factor.factorizes antipodalIdentityFactor x))
+
+antiOperationCannotDescend : Top.OperationDescendsThrough P.coarse A.anti → ⊥
+antiOperationCannotDescend op = D.nonDescentWitnessBlocksSufficiency
+  L.antiCollision (Top.operationDescentPreservesOneStepObservationEquality op)
+
+-- The actual existing Bishop analytic phase producer pays the positive
+-- sine consumer, without treating phase as the full lifted angle.
+actualSineFactorsThroughPhase :
+  (ds : Elementary.BishopElementaryPowerSeriesData) →
+  D.FactorsThrough (Pi.actualTrigPhaseObserver ds) (Elementary.bishopSin ds)
+actualSineFactorsThroughPhase ds =
+  Factor.factorizedRefinement Complex.im
+    (λ x → sym (Pi.realSineReadoutIsActualBishopSin ds x))
+
+actualPhaseSufficientForSine :
+  (ds : Elementary.BishopElementaryPowerSeriesData) →
+  D.ConsumerSufficient (Pi.actualTrigPhaseObserver ds) (Elementary.bishopSin ds)
+actualPhaseSufficientForSine ds = Pi.actualPhaseEqualityDeterminesSine ds
+
+-- Once two time probes reconstruct the admitted state, every selected
+-- terminal query has a constructive factor map, not just fibre constancy.
+module RecoveredPair {X A B : Set} (p : X → A) (q : X → B)
+    (decode : A × B → X)
+    (readback : ∀ x → decode (O.pairObserver p q x) ≡ x) where
+
+  identityFactor : D.FactorsThrough (O.pairObserver p q) (λ x → x)
+  identityFactor = Factor.factorizedRefinement decode (λ x → sym (readback x))
+
+  allFactors : ∀ {Y : Set} (consumer : X → Y) →
+    D.FactorsThrough (O.pairObserver p q) consumer
+  allFactors consumer = Factor.factorizedRefinement
+    (λ code → consumer (decode code))
+    (λ x → cong consumer (sym (readback x)))
