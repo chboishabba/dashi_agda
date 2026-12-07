@@ -22,6 +22,7 @@ struct Layout{
     T::Program source;
     C::CompiledCFG base;
     std::vector<std::size_t> sites,trapPc;
+    std::vector<T::Fault> trapFault;
     std::size_t stack=0,work=0,arg=0,siteLane=0;
     unsigned wordRadix=256,siteRadix=1;
     Packing packing=Packing::dense;
@@ -55,6 +56,16 @@ class Builder{
         q=move(q,l_.stack,l_.work,radix,1);
         q=move(q,l_.stack,lane);return move(q,l_.work,l_.stack);
     }
+    std::size_t copyAdd(std::size_t q,std::size_t src,std::size_t dst){
+        q=drain(q,src,1,{{l_.work,1,false},{dst,1,false}});
+        return move(q,l_.work,src);
+    }
+    std::size_t assign(std::size_t q,std::size_t src,std::size_t dst){
+        return src==dst?q:copyAdd(drain(q,dst,1),src,dst);
+    }
+    std::size_t trap(std::size_t pc,T::Fault fault){
+        auto q=fresh();l_.trapPc[pc]=q;l_.trapFault[pc]=fault;return q;
+    }
     std::size_t copyArg(std::size_t q,std::size_t reg){
         q=drain(q,reg,1,{{l_.work,1,false},{l_.arg,1,false}});
         return move(q,l_.work,reg);
@@ -66,7 +77,8 @@ public:
         need(!source.empty()&&source.size()<=10000,"source size");
         l_.source=std::move(source);auto skeleton=l_.source;const auto n=skeleton.size();
         l_.trapPc.resize(n,std::numeric_limits<std::size_t>::max());
-        std::vector<std::size_t> entries,resumes;
+        l_.trapFault.resize(n,T::Fault::none);
+        std::vector<std::size_t> entries,resumes,success(n);
         auto validEdge=[&](const T::Edge& e){need(e.target<n,"source edge");};
         auto jump=[&](const T::Edge& e){
             validEdge(e);auto q=skeleton.size();T::Row row{};row.op=T::Op::jump;row.yes=e;
@@ -82,6 +94,15 @@ public:
             case T::Op::ret:
                 need(r.a<regs,"return register");
                 skeleton[i]=T::Row{T::Op::halt,0,0,0,0,{},{}};break;
+            case T::Op::checkedAdd:
+                need(r.a<regs&&r.b<regs&&r.dst<regs,"checked add registers");
+                success[i]=jump(r.yes);skeleton[i]=T::Row{T::Op::halt,0,0,0,0,{},{}};break;
+            case T::Op::loadIndexed:case T::Op::storeIndexed:{
+                const bool load=r.op==T::Op::loadIndexed;
+                const auto base=load?r.b:r.dst;
+                need(r.a<regs&&(load?r.dst:r.b)<regs,"indexed registers");
+                need(r.literal<=256&&base<=mem&&r.literal<=mem-base,"indexed extent");
+                success[i]=jump(r.yes);skeleton[i]=T::Row{T::Op::halt,0,0,0,0,{},{}};break;}
             case T::Op::halt:break;
             case T::Op::branchZero:validEdge(r.no);[[fallthrough]];
             default:validEdge(r.yes);break;
@@ -123,17 +144,45 @@ public:
                 else pair(q,next);
                 q=move(next,l_.arg,0);pair(q,entries[k]);++k;
             }else if(row.op==T::Op::ret){
-                auto q=fresh(),trap=fresh();l_.trapPc[i]=trap;
+                auto q=fresh(),failure=trap(i,T::Fault::stack);
                 // Sentinel 1 is the only empty value on admitted paths.
-                pair(i,q,{{l_.stack,3,true}},{{l_.stack,3,false}});pair(i,trap);
+                pair(i,q,{{l_.stack,3,true}},{{l_.stack,3,false}});pair(i,failure);
                 q=move(q,row.a,l_.arg);
                 for(std::size_t j=0;j<regs;++j)q=drain(q,j,1);
                 pair(q,restore);
+            }else if(row.op==T::Op::checkedAdd){
+                auto q=fresh();pair(i,q);
+                q=copyAdd(q,row.a,l_.arg);q=copyAdd(q,row.b,l_.arg);
+                auto overflow=fresh(),ok=fresh(),failure=trap(i,T::Fault::overflow);
+                pair(q,overflow,{{l_.arg,256,true}});pair(q,ok);
+                // On fault discard only private sum scratch, never dst,
+                // wrap witness, memory, effects or continuation.
+                pair(drain(overflow,l_.arg,1),failure);
+                ok=drain(ok,row.dst,1);ok=move(ok,l_.arg,row.dst);pair(ok,success[i]);
+            }else if(row.op==T::Op::loadIndexed||row.op==T::Op::storeIndexed){
+                const bool load=row.op==T::Op::loadIndexed;
+                const auto index=load?row.a:row.b,base=load?row.b:row.dst;
+                auto q=fresh(),failure=trap(i,T::Fault::memoryIndex);pair(i,q);
+                // Threshold guards in descending order, restoring the
+                // tested index in a fresh stage BEFORE the selected action.
+                // Zero extent faults unconditionally.
+                if(row.literal==0){pair(q,failure);}
+                else{
+                    if(row.literal<256)pair(q,failure,{{index,row.literal,true}},{{index,row.literal,false}});
+                    for(unsigned k=row.literal;k-->0;){
+                        auto action=fresh();
+                        if(k)pair(q,action,{{index,k,true}},{{index,k,false}});
+                        else pair(q,action);
+                        const auto address=regs+base+k;
+                        auto next=load?assign(action,address,row.dst):assign(action,row.a,address);
+                        pair(next,success[i]);
+                    }
+                }
             }else if(row.op==T::Op::halt){
-                auto trap=fresh();l_.trapPc[i]=trap;
+                auto failure=trap(i,T::Fault::stack);
                 // Empty halt has no applicable fraction. Nonempty halt
                 // traps with no change to stack/register/memory lanes.
-                pair(i,trap,{{l_.stack,3,true}},{{l_.stack,3,false}});
+                pair(i,failure,{{l_.stack,3,true}},{{l_.stack,3,false}});
             }
         }
         p().index.assign(p().controls,{});
@@ -210,7 +259,7 @@ inline std::optional<G::State> point(const Layout& l,const G::State& s,const Mac
 // comparison/replay; no whole-stack integer is used as a FRACTRAN integer.
 inline T::State observe(const Layout& l,const Macro& m,const T::State& previous){
     T::State t=previous;const auto& s=m.endpoint;t.pc=s.pc;
-    if(auto q=trapSource(l,s.pc)){t.pc=*q;t.status=T::Status::trapped;t.fault=T::Fault::stack;}
+    if(auto q=trapSource(l,s.pc)){t.pc=*q;t.status=T::Status::trapped;t.fault=l.trapFault[*q];}
     else if(m.halted)t.status=T::Status::halted;
     for(std::size_t i=0;i<t.regs.size();++i)t.regs[i]=T::Word(C::readWord(s.lanes[i]));
     for(std::size_t i=0;i<t.memory.size();++i)t.memory[i]=T::Word(C::readWord(s.lanes[t.regs.size()+i]));
