@@ -86,3 +86,5 @@ import DASHI.Cognition.Teleodynamics.T5E8GoldenQuotientExact
 
 -- Actual selected free-module bracket; finite tensor/kernel acceptance separate.
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact
