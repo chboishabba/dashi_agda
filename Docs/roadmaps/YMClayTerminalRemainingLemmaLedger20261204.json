@@ -1697,5 +1697,21 @@
     "verification": "actual local finite controls passed, no continuous integration or independent proof/kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P44": {
+    "entry": "53c354aec764b0a31e64983c8b159207578c659f",
+    "proof": "Docs/physics/YMClayTerminalStapleContactGeometry20261207.md",
+    "regression": "scripts/check_ym_staple_contact.py",
+    "scriptBlob": "b66bf321ece032bbea8b77ab6abb353607520aeb",
+    "checks": 84095,
+    "geometry": "P180 exact incident energy decomposition into actual relative-staple Wilson loops and mean-staple ambient displacement, true minimum error O(beta^-1) in fixed local Lp",
+    "thermal": "P181 conditional radial divergence on good actual exterior and admitted sparse bad event; centered thermal mark approximation O(beta^-1/2), SU2 exact virial O(beta^-1); no global exterior-field H1 claim",
+    "periodic": "P182 exact separated exterior mark substitution on original periodic law, explicit local error but only l1 growing-support budget",
+    "stationary": "P183 actual middle six-colour bridge negative norm for projected thermal part and its approximation error, no stationary-to-periodic exchange",
+    "remainingB": "actual noncontact joint relative-staple/retained curvature interaction, calibrated growing physical marks and strict IR margin OR direct P45; selected-actor/thermal as needed and independent acceptance",
+    "verification": "84095 local exact rational finite controls passed and matching Git blob verified; ordinary proof written, no continuous Haar/transfer or kernel acceptance",
+    "attribution": "Johl Brown/DASHI source-specific synthesis; distinct JMD, meta-introspector and donor provenance; classical heatbath Creutz/Kennedy–Pendleton, Wilson/Luscher/Balaban, local Laplace and Haar calculus separately credited",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
