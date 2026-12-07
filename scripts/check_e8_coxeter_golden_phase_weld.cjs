@@ -57,7 +57,47 @@ for(const x of relative){if(tOrbit.has(key(x)))continue;const o=[];let y=x;for(l
 for(const x of roots.values()){if(rOrbit.has(key(x)))continue;const o=[];let y=x;for(let i=0;i<30;i++){assert(!rOrbit.has(key(y)),"root C30 free");rOrbit.set(key(y),true);o.push(y);y=vec(w,vec(g,y)).map(v=>-v)}assert(eq(y,x),"root orbit closure");}
 assert(encode.size===8&&rOrbit.size===240&&ori.size===80,"joint C30");
 for(const x of relative){assert(eq(tau(rot(x)),rot(tau(x)))&&eq(tau(neg(x)),neg(tau(x)))&&eq(tau(tau(tau(x))),x),"twisted phase laws")}
-return {roots:roots.size,golden_shell_multiplicities:counts,ternary_nonzero_fibres:classes.size,quotient_C5_fixed_nonzero:fixed,native_affine_C3_sign_commutations:ordinaryCommutations,twisted_C30_orbits:encode.size,orientation_base_count:ori.size,quotient_C5:B};
+
+ // An independently linear base intertwiner: cyclic vector basis on mean-zero T5.
+ const tSeed=[1,2,0,0,0], uSeed=[1,0,0,0], tb=[],ub=[];
+ let t=tSeed,u=uSeed;
+ for(let i=0;i<4;i++){tb.push(t);ub.push(u);t=rot(t);u=vec(B,u).map(mod)}
+ const baseMap=new Map(),coeffs=Array.from({length:81},(_,n)=>Array.from({length:4},(_,i)=>Math.floor(n/3**i)%3));
+ for(const a of coeffs){
+  const lin=cols=>cols[0].map((_,j)=>mod(a.reduce((s,v,i)=>s+v*cols[i][j],0)));
+  const x=key(lin(tb)),y=lin(ub);
+  assert(!baseMap.has(x),"native cyclic basis");baseMap.set(x,y);
+ }
+ assert(new Set([...baseMap.values()].map(key)).size===81,"quotient linear bijection");
+ for(const [k,y] of baseMap){const x=k.split(",").map(Number);
+  assert(eq(baseMap.get(key(rot(x))),vec(B,y).map(mod)),"linear C5");
+  assert(eq(baseMap.get(key(neg(x))),neg(y)),"linear sign");
+ }
+ // Match each oriented native C30 orbit to the E8 orbit with the same quotient base.
+ const forward=new Map(),backward=new Map();
+ for(const o of encode.values()){
+  const q=baseMap.get(key(base(o[0]))),fibre=classes.get(key(q));
+  assert(fibre&&fibre.length===3,"matched fibre");
+  let r=fibre.slice().sort((a,b)=>key(a).localeCompare(key(b)))[0];
+  for(const x of o){
+   assert(!forward.has(key(x))&&!backward.has(key(r)),"joint chart injective");
+   forward.set(key(x),r);backward.set(key(r),x);
+   assert(eq(vec(U,r).map(mod),baseMap.get(key(base(x)))),"quotient commutes");
+   r=vec(w,vec(g,r)).map(v=>-v);
+  }
+ }
+ assert(forward.size===240&&backward.size===240,"joint chart bijection");
+ for(const x of relative){const r=forward.get(key(x));
+  assert(eq(forward.get(key(tau(x))),vec(w,r)),"phase intertwines");
+  assert(eq(forward.get(key(rot(x))),vec(g,r)),"rotation intertwines");
+  assert(eq(forward.get(key(neg(x))),r.map(v=>-v)),"antipode intertwines");
+  assert(eq(backward.get(key(r)),x),"inverse");
+ }
+ const D=plus(I,scale(w,-1)),F=plus(I,A);
+ assert(eq(mm(D,D),scale(w,-3)),"ramified Eisenstein square");
+ assert(eq(mm(F,A),I)&&eq(mm(F,D),mm(D,F)),"golden unit and refinement commute");
+
+return {joint_chart_bijection:forward.size,quotient_linear_bijection:baseMap.size,ramified_square:true,golden_unit_commutes:true,roots:roots.size,golden_shell_multiplicities:counts,ternary_nonzero_fibres:classes.size,quotient_C5_fixed_nonzero:fixed,native_affine_C3_sign_commutations:ordinaryCommutations,twisted_C30_orbits:encode.size,orientation_base_count:ori.size,quotient_C5:B};
 }
 const fs=require('node:fs'),path=require('node:path');
 console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8')),null,2));
