@@ -32,7 +32,7 @@ for vals in ([F(1),F(3,4),F(1,2)], [F(1),F(7,8),F(1,2),F(1,4)], [F(1),F(1),F(2,3
         # L=4f+2r+2v, t=v+L/2; choose square eigenvalues to
         # avoid irrational half powers without restricting the algebra.
         lam = [x*x for x in vals]
-        L = 4*f+2r+2v
+        L = 4*f+2*r+2*v
         t = v+L//2
         D = kernel(seed,n)
         Y = matmul(matmul(diag_pow(vals,v),D),diag_pow(vals,r))

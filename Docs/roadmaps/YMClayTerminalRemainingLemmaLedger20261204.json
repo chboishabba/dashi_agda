@@ -1517,10 +1517,11 @@
     "localScriptBlob": "b023cc0d32b46730bf2b6fe9d6df5de34e491474",
     "candidateRemoteBlob": "ccd6b0bebc61bded4e46e7d9380f6dd7ad0aaa8e",
     "checks": 15306,
-    "verification": "local exact finite controls; remote byte equivalence and replay pending; no kernel/continuous Wilson",
+    "verification": "Original local script recovered and replayed 15306 PASS; publication corrected to matching local blob; no continuous Wilson or kernel acceptance",
     "remainingB": "actual interacting split/count or direct P45",
     "clayExistenceNativeComplete": false,
-    "clayMassGapComplete": false
+    "clayMassGapComplete": false,
+    "scriptBlob": "b023cc0d32b46730bf2b6fe9d6df5de34e491474"
   },
   "P30": {
     "entry": "ae16446e241a837df2d4bf8989a6b8e1f5ca097e",
