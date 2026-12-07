@@ -397,3 +397,6 @@ Initial #1579 head 25269fab was mergeable. At that head BishopOriginalImaginaryD
 ### Reconciled next controlling cut
 
 Original two atan/Cayley terminal evaluations: SOURCE-WRITTEN via concurrent terminal owner; independent stronger finite-stage bound and outer limit also SOURCE-WRITTEN. Original Machin pi first zero, global sign and 2pi endpoint are existing consumers now supplied by original terminal proof. Do not repeat convergence or finite composition infrastructure. Next mathematical P0: consume NativePi for selected primitive third/fifth/thirtieth phases, positivity and golden root selection; exact scalar character completeness and source convergence mirror; E8 root/metric/Chevalley cross-kernel and native acceptance. Exact-head branch reconciliation remains necessary; latest inspected PR nonmergeable after concurrent updates. No CI, GPU, ESD or workstation run.
+
+## Selected original third phase
+BishopMachinSelectedCyclotomicExact consumes Terminal.NativePi, original complement, sine addition and Pythagorean, constructive strict positivity and right division. Source-written thirdCos, thirdSine and omegaCartesian at actual 2*pi_B/3, with positive canonical sqrt3 (no classical pi). Exact kernel acceptance and fifth/thirtieth receiver remain outstanding. Johl Brown/DASHI integration; classical trig and original Bishop/Machin owners retain credit.
