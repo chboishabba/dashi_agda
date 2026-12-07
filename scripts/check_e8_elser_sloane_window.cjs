@@ -2,7 +2,7 @@
 // window, not a 600-cell substitute. Elser/Sloane 1987, sections 3-4,
 // DOI 10.1088/0305-4470/20/18/016: projected E8 Voronoi, 240 inequalities.
 // Exact Q(sqrt(5)) arithmetic and checked feasibility/Farkas certificates.
-function audit(source,coxeterAudit){
+function audit(source,coxeterAudit,options=null){
  const c=coxeterAudit(source,true),{G,w,F,A,roots}=c,ok=(b,m)=>{if(!b)throw Error(m)};
  const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
  const q=(a,b=0n,d=1n)=>{a=BigInt(a);b=BigInt(b);d=BigInt(d);if(!d)throw Error("zero denominator");if(d<0n){a=-a;b=-b;d=-d}let h=gcd(gcd(a,b),d);return [a/h,b/h,d/h]};
@@ -40,6 +40,53 @@ function audit(source,coxeterAudit){
   }
   return {x};
  }
+
+ // Reusable exact source-window receiver. Input is an arbitrary point
+ // in the original cyclic chart over Q(sqrt(5)), projected internally.
+ // Closure policy: classify exterior / boundary / interior, never
+ // silently perturb a boundary point. The original exact LP is reused.
+ function classifyInternal(y){
+  ok(y.length===8&&y.every(x=>Array.isArray(x)&&x.length===3),"Q(sqrt5) vector");
+  y=y.map(t=>q(...t));ok(qv(M,y).every((x,i)=>eq(x,y[i])),"not in internal subspace");
+  const cs=rows.map((a,i)=>({a,b:sub(one,gdot(vectors[i],y))}));
+  const checkFeasible=(constraints,x)=>constraints.every(r=>sign(sub(dot(r.a,x),r.b))<=0);
+  const checkDual=(constraints,bad,strict)=>{let a=Array(4).fill(z),b=z,total=z;
+   for(const [i,t] of bad){ok(Number.isInteger(i)&&i>=0&&i<constraints.length&&sign(t)>=0,"dual weight");a=a.map((v,j)=>plus(v,mul(t,constraints[i].a[j])));b=plus(b,mul(t,constraints[i].b));total=plus(total,t)}
+   ok(a.every(v=>!sign(v))&&(strict?sign(b)<0:!sign(b)&&sign(total)>0),"invalid dual");return {b,total};
+  };
+  const encode=x=>x.map(t=>t.map(String)),weights=m=>[...m].filter(([,t])=>sign(t)).map(([i,t])=>[i,t.map(String)]);
+  const result=solve(cs,4);
+  if(result.bad){checkDual(cs,result.bad,true);return {kind:"exterior",weights:weights(result.bad)}}
+  let x=result.x;ok(checkFeasible(cs,x),"invalid initial lift");
+  const active=cs.map((r,i)=>({r,i})).filter(({r})=>!sign(sub(r.b,dot(r.a,x))));
+  if(active.length){
+   // A strict feasible lift exists iff there is a direction decreasing
+   // every active inequality. Normalize that direction to decrease by 1.
+   const tangent=active.map(({r})=>({a:r.a,b:neg(one)})),direction=solve(tangent,4);
+   if(direction.bad){
+    checkDual(tangent,direction.bad,true);
+    const dual=new Map([...direction.bad].map(([i,t])=>[active[i].i,t]));
+    checkDual(cs,dual,false);
+    return {kind:"boundary",coordinates:encode(x),weights:weights(dual)};
+   }
+   ok(checkFeasible(tangent,direction.x),"invalid inward direction");
+   let step=one;
+   for(const r of cs){const rate=dot(r.a,direction.x),slack=sub(r.b,dot(r.a,x));
+    if(sign(rate)>0){ok(sign(slack)>0,"active constraint increases");const bound=div(slack,mul(q(2),rate));if(sign(sub(bound,step))<0)step=bound;}
+   }
+   ok(sign(step)>0,"nonpositive inward step");
+   x=x.map((a,i)=>plus(a,mul(step,direction.x[i])));
+  }
+  ok(cs.every(r=>sign(sub(r.b,dot(r.a,x)))>0),"invalid strict lift");
+  return {kind:"interior",coordinates:encode(x)};
+ }
+ function classifyPoint(v){ok(v.length===8,"point dimension");return classifyInternal(qv(M,v.map(x=>Array.isArray(x)?q(...x):q(x))))}
+ // Early return before shell/hull census; same exact root constraints,
+ // same source projection and same LP, no alternate acceptance window.
+ if(options&&options.query)return classifyPoint(options.query);
+ if(options&&options.internal)return classifyInternal(options.internal);
+ if(options&&options.receiver)return {classifyPoint,classifyInternal,project:v=>qv(M,v.map(x=>Array.isArray(x)?q(...x):q(x))).map(t=>t.map(String)),physicalBasis:basis.map(v=>v.map(t=>t.map(String)))};
+
  let lpCalls=0,certificates=0;const windowReceipts=[];
  const window=v=>{const y=qv(M,v.map(x=>q(x))),cs=rows.map((a,i)=>({a,b:sub(one,gdot(vectors[i],y))}));lpCalls++;
   const s=solve(cs,4);
