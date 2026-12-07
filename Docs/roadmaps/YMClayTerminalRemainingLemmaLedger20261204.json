@@ -2134,5 +2134,16 @@
     "verification": "locally executed finite exact controls; source-written inherited spectral hypotheses; no independent analytic or kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P69PhysicalSpatialAngles": {
+    "entry": "9a526084c6e91973f05b6dabd10bcde4775e803b",
+    "proof": "Docs/physics/YMClayTerminalPhysicalSpatialAngles20261208.md",
+    "regression": "scripts/check_ym_physical_spatial_angles.py",
+    "scriptBlob": "c9817ebd916ca0fe28fe29b6ffbd1bc4c4f81934",
+    "exactChecks": 2082,
+    "scope": "actual physical fixed-grid trace spatial tail and block source span angles/relative innovation; exact quaternion observer algebra and joint-only contraction countercontrol; original spatial conditional law and strict common physical gap remain open",
+    "verification": "locally executed rational fixtures; inherited analytical spectral hypotheses, no independent kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
