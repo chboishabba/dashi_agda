@@ -33,8 +33,26 @@ function strictPC3(){
    return result("NO_REFUTATION_AT_CAP");
   }catch(e){if(e!==stop)throw e;return result("UNKNOWN")}
  }
+
+ const index=(j,n)=>Number.isSafeInteger(j)&&j>=0&&j<n;
+ function polynomialOK(p,n){return p instanceof Map&&[...p].every(([k,c])=>typeof k==="string"&&exp(k).length===n&&exp(k).every(v=>Number.isSafeInteger(v)&&v>=0)&&key(exp(k))===k&&[1,2].includes(c))}
+ function receiptHeader(n,F,B,r){ck(Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(B)&&B>=0&&Array.isArray(F)&&F.every(p=>polynomialOK(p,n)),"source");ck(r&&["EMPTY","NO_REFUTATION_AT_CAP","UNKNOWN"].includes(r.status)&&Array.isArray(r.lines)&&Array.isArray(r.basis),"receipt header");if(r.status==="EMPTY")ck(index(r.root,r.lines.length),"root");if(r.status==="NO_REFUTATION_AT_CAP")ck(r.basis.every(j=>index(j,r.lines.length)),"basis inventory")}
+ function receiptRow(n,F,a,i,quotient){ck(a&&polynomialOK(a.p,n)&&Array.isArray(a.parents)&&a.parents.every(j=>index(j,i)),"row shape");let arity={ax:0,qax:0,scale:1,add:2,mul:1,qmul:1};ck(Object.hasOwn(arity,a.rule)&&arity[a.rule]===a.parents.length,"rule arity");ck(quotient?!["ax","mul"].includes(a.rule):!["qax","qmul"].includes(a.rule),"rule system");if(a.rule==="ax"||a.rule==="qax")ck(index(a.extra,F.length),"source axiom");if(a.rule==="mul"||a.rule==="qmul")ck(index(a.extra,n),"coordinate");if(a.rule==="scale")ck([0,1,2].includes(a.extra),"field scalar")}
+ function tamperCampaign(){
+  let F=[add(mono([2]),mono([0])),field(1,0)],s=trim(saturate(1,F,3,100000)),q=trim(reducedSaturate(1,F,2,100000)),rejected=0;
+  for(let [r,B,check] of [[s,3,replay],[q,2,replayReduced]]){
+   const copy=()=>({...r,lines:r.lines.map(a=>({...a,p:new Map(a.p),parents:[...a.parents]}))});
+   let edits=[z=>{z.root=z.lines.length},z=>{z.lines[0].extra=-1},z=>{z.lines[0].parents=[0]},z=>{z.lines[0].p.set("00",1)},z=>{z.lines[0].p.set("0",0.5)},z=>{z.status="SAT"},z=>{let a=z.lines.find(a=>a.rule==="scale");a.extra=0.5}];
+   for(let i=0;i<edits.length;i++){
+    let z=copy();edits[i](z);let refused=false;try{check(1,F,B,z)}catch(e){refused=true}ck(refused,"corruption accepted "+B+":"+i);rejected++;
+   }
+  }
+  let bad=F.slice(0,1);let noField=trim(reducedSaturate(1,bad,2,100000));let refused=false;try{replayReduced(1,bad,2,noField)}catch(e){refused=true}ck(refused,"missing Frobenius premise");return {rejected:rejected+1,status:"PASS"}
+ }
+
  function replay(n,F,B,r){
-  const L=r.lines;for(let i=0;i<L.length;i++){let a=L[i];ck(a.parents.every(j=>Number.isInteger(j)&&j>=0&&j<i),"parent order");let p;
+  receiptHeader(n,F,B,r);
+  const L=r.lines;for(let i=0;i<L.length;i++){let a=L[i];receiptRow(n,F,a,i,false);let p;
    switch(a.rule){case"ax":p=F[a.extra];break;case"scale":p=scale(L[a.parents[0]].p,a.extra);break;case"add":p=add(L[a.parents[0]].p,L[a.parents[1]].p);break;case"mul":p=mul(L[a.parents[0]].p,a.extra);break;default:throw Error("rule")}
    ck(p&&eq(a.p,p)&&degree(p)<=B,"literal replay");
   }
@@ -136,7 +154,7 @@ function strictPC3(){
  // for every qax and qmul. For a closed-space result use a separate
  // unsafe-coordinate elimination for each variable on the retained basis.
  function replayReduced(n,F,B,r){
-  let L=r.lines;
+  receiptHeader(n,F,B,r);let L=r.lines;
   function payNormal(raw,want){
    ck(degree(raw)<=B+1,"strict source degree");let p=new Map(raw);
    // Replace one exponent >=3 by e-2, using a scalar monomial
@@ -146,7 +164,7 @@ function strictPC3(){
     let e=exp(k);if(e.every(v=>v<=2))continue;
     while(e.some(v=>v>=3)){
      let i=e.findIndex(v=>v>=3),a=e.slice();a[i]-=3;
-     let h=field(n,i);for(let j=0;j<n;j++)for(let z=0;z<a[j];z++)h=mul(h,j);
+     let h=field(n,i);ck(F.some(p=>eq(p,h)),"missing field axiom");for(let j=0;j<n;j++)for(let z=0;z<a[j];z++)h=mul(h,j);
      let t=key(e),co=p.get(t)||0;if(co)p=add(p,h,-co);
      ck(degree(h)<=B+1&&degree(p)<=B+1,"strict Frobenius debt");
      e[i]-=2;
@@ -154,7 +172,7 @@ function strictPC3(){
    }
    ck(eq(p,want),"strict correction result")
   }
-  for(let i=0;i<L.length;i++){let a=L[i];ck(a.parents.every(j=>Number.isInteger(j)&&j>=0&&j<i),"parent order");let p;
+  for(let i=0;i<L.length;i++){let a=L[i];receiptRow(n,F,a,i,true);let p;
    switch(a.rule){case"qax":p=normalize(F[a.extra]);payNormal(F[a.extra],p);break;
     case"qmul":{let raw=mul(L[a.parents[0]].p,a.extra);p=normalize(raw);payNormal(raw,p);break}
     case"scale":p=scale(L[a.parents[0]].p,a.extra);break;
@@ -207,6 +225,6 @@ function strictPC3(){
   ck(run("budget",4,graph(4,k4),4,1).status==="UNKNOWN");
   return {cases,checks,status:"PASS"}
  }
- return {saturate,replay,trim,campaign,graph,cnfSystem,cnfCampaign,reducedSaturate,replayReduced,reducedCampaign,projectStrict};
+ return {saturate,replay,trim,campaign,graph,cnfSystem,cnfCampaign,reducedSaturate,replayReduced,reducedCampaign,projectStrict,tamperCampaign};
 }
-if(typeof module!=="undefined"){module.exports=strictPC3();if(require.main===module)console.log(JSON.stringify({graph:module.exports.campaign(),cnf:module.exports.cnfCampaign(require("./check_pnp_mixed_source_certificate_20261129.js")),reduced:module.exports.reducedCampaign()},null,2));}
+if(typeof module!=="undefined"){module.exports=strictPC3();if(require.main===module)console.log(JSON.stringify({graph:module.exports.campaign(),cnf:module.exports.cnfCampaign(require("./check_pnp_mixed_source_certificate_20261129.js")),reduced:module.exports.reducedCampaign(),tamper:module.exports.tamperCampaign()},null,2));}
