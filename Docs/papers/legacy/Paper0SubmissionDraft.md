@@ -2,7 +2,7 @@
 
 Author: Johl Brown
 
-Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
 
 ## Abstract
 
@@ -12,17 +12,13 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
-### Positive pair action and contextual path budgets (third pass, 7 December)
-The actual P23 pair-weighted cost yields r<=exp(L/2)V+B/L for L>0, with B the gradient-weighted positive action cost, not a vacuum probability. The existing Lean scalar owner contains the denominator-cleared pair_cost_residual body; native acceptance pending. [Proof §§10–11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) also establishes exact additive cost coherence on contextual enabled diamonds and a finite accumulated error bound for nonzero local cost discrepancy.
+### Strict margins on the original comparison carrier
 
+The relative-observation results extend the elementary comparison grammar without changing its scalar owner. Let E_i be orthogonal projections, L a closed band, and Af=(sqrt(a_i)E_i f)_i. A bounded decoder R with ||I-RA||<=epsilon<1, ||R||<=K yields sum a_i||E_i f||² >= (1-epsilon)²||f||²/K²; conversely a positive floor gives a bounded inverse on the closed range. For the actual positive transfer T, W_N(T)=I+2 sum_(j=1)^(N-1)(1-j/N)T^j. The inequalities E_i W_N(T) E_i<=M_i E_i on the same operator exclude T>=t if W_N(t)(1-epsilon)²>K² sum a_i M_i. Proof: spectral calculus gives W_N(T)>=W_N(t)Pi and hence ||E_i Pi||²<=M_i/W_N(t); combine with the lower frame bound.
 
-### Band-relative signed row (7 December, second pass)
-The original shared NS/YM Schur owner supplies ordered subtraction. Its [relative row extension](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#7-reverse-the-low-band-reconstruction-through-the-original-signed-schur-row-7-december-second-pass) derives (g-d)||f||<=sqrt(g²+b²)||Ef|| from the actual signed residual row on the selected band; no inverse on all residual states. Paper0's existing Lean owner now contains denominator-cleared relative_row_norm and relative_row_window, using a rational/real upper envelope h. Source-written; kernel pending. The source inequalities and actual physical margin remain inputs.
+The original shared Schur row gives g||q||<=b||p||+d||f|| for p=Ef,q=(I-E)f on D=I-T<=d<g. The Euclidean triangle inequality gives (g-d)||f||<=sqrt(g²+b²)||p||. The same window excludes the band if W_N(1-d)(g-d)²>M(g²+b²). In the original P23 pair law, the alternative r<=exp(L/2)V+B/L follows from a gradient-weighted Markov bound; the stronger Jensen receiver yields the reverse logarithmic action threshold when the retained window has a strict margin. These are distinct sufficient routes, not physical inputs.
 
-
-### Common strict-margin receiver for relative observations (7 December)
-
-The [relative observation window theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) supplies one concrete margin expression: w(1-epsilon)^2-K² sum a_i M_i>0 excludes the selected spectral band on the same positive transfer. The proof obtains the two opposing inequalities from bounded relative reconstruction and actual retained window bounds. The existing Lean owner implements the weighted sum and denominator-cleared strict exclusion; its kernel replay remains pending. This is an application of the shared strict-margin grammar, not an assertion that a physical source satisfies those bounds. Uniform positive margin under limits must be paid on the actual band.
+[Full proof §§2–3,7,10,13](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Existing Lean owner `proofs/paper0/StrictMarginExact.lean` contains weighted_window, relative_window_exclusion, finite_relative_window_exclusion, relative_row_norm, relative_row_window and pair_cost_residual. Native elaboration/axiom output pending. The actual normed Hilbert and source-law estimates are not supplied by scalar arithmetic. The contextual finite path theorem (§11) separately bounds cumulative discrepancies by n(n-1)eta/2.
 
 ### Scope of inherited mathematical tools — 6 December
 

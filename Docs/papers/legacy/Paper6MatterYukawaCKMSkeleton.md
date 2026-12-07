@@ -2,7 +2,7 @@
 
 Author: Johl Brown
 
-Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
 
 ## Abstract
 
@@ -12,18 +12,9 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
-### Weak-basis path comparison (third pass, 7 December)
-A sequence of metric-preserving rechart maps can be compared by the [typed contextual path theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) only if the actual composite maps agree on reachable local squares. In particular independent diagonalizations do not establish a common weak basis, and endpoint eigenvalues do not identify mixing phases or intermediate eigenvectors. Retain the kinetic congruence, actual source mass matrices and complex phase. The theorem adds no new physical CKM prediction.
+### Actual cubic and kinetic-normalized mixing operators
 
-
-### Exact kinetic-metric congruence (7 December)
-The [shared metric proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#9-preservation-of-the-actual-metric-under-rechart) shows M'v=lambda G'v iff M(Uv)=lambda G(Uv), where M'=U*MU and G'=U*GU. Actual normalized overlaps obey v*G'w=(Uv)*G(Uw). Thus the two-sector mixing matrix must be built on one kinetic metric and weak basis, or an actual metric-preserving bridge, not an independently normalized coordinate comparison. The existing cubic rank/inertia and finite SVD owners are unchanged. Physical residue, metric, complex phase, calibrated action and observed mass comparison remain uninhabited. Exact finite congruence controls accompany the proof, not an empirical prediction.
-
-
-### Literal cubic Hessian and physical metric (7 December)
-
-On the [original first-Tits single-block slice](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md), rank r=rank C yields mixed Hessian rank 6r plus determinant Hessian ranks 0,4,6,9, hence total 0,10,18,27. Real inertias are (0,0,27),(5,5,17),(9,9,9), and (13,14,0) or (14,13,0) by determinant sign. This is a useful actual geometry restriction, not the Hessian of a calibrated physical scalar potential. A physical positive kinetic form G must be carried through the generalized eigenproblem Mv=lambda Gv on the actual matter source. The original [CKM diagnostic](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/Closure/CKMFromPhysicalMassMatrix.agda) explicitly marks PDG agreement and physical promotion false. Recover physical CY residue, metric and complex phase in one weak basis, then reuse existing two-sector diagonalization; no selected cubic signature or residual coordinate identity pays those inputs.
-
+The [first-Tits single-block source](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) gives rank 6r plus determinant Hessian ranks 0,4,6,9, hence total 0,10,18,27. Real inertias (0,0,27),(5,5,17),(9,9,9),(13,14,0) or (14,13,0) by determinant sign. This is not the calibrated physical scalar potential. For original positive kinetic form G use Mv=lambda Gv; under rechart G'=U*GU, M'=U*MU, this equation and normalized overlaps v*G'w=(Uv)*G(Uw) are invariant by invertibility. [Proof §§9,11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Actual mixing requires one weak carrier and metric, or a proved isometric bridge; independent diagonalization and endpoint eigenvalues do not identify phases. The [original CKM diagnostic](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/Closure/CKMFromPhysicalMassMatrix.agda) marks PDG agreement and physical promotion false. Pay actual CY residue, kinetic metric, complex phase, action and calibrated source mass matrices; reuse existing SVD.
 
 ### Existing diagnostic calculation and its failure
 The explicit down-type matrix and externally VEV-scaled PSD mass calculation already exist. Recorded masses are 0.0134, 7.148 and 59.687 GeV. The same numerical diagnostic reports |Vus|=0.0897650, |Vub|=0.7557621, |Vcb|=0.6548045 and |Vtb|=0.00739823. These do not match the intended physical targets.

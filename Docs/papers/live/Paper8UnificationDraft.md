@@ -2,7 +2,7 @@
 
 Author: Johl Brown
 
-Revised 6 December 2026. Live mathematical/conditional architecture manuscript; source-written proofs and executed diagnostics distinguished from kernel acceptance; no physical theorem promotion.
+Revised 7 December 2026. Live mathematical/conditional architecture manuscript; source-written proofs and executed diagnostics distinguished from kernel acceptance; no physical theorem promotion.
 
 ## Abstract
 
@@ -12,17 +12,11 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
-### Contextual typed coherence and actual weighted pair residual (third pass, 7 December)
-[Proof §§10–11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) extends the original independently typed cube by linear-extension normalization on finite ideals; the lifted cost carrier requires actual diamond cost equality, not just endpoint coincidence. Reversible chart transport preserves original logical cost but cannot erase new implementation costs. The normalized P23 pair gradient budget separately bounds a Hilbert residual by V>=r exp(-B/(2r)); it must be paid on the actual band. These are concrete analytic and discrete consumers of the original residual geometry, not a physical PDE/nullity or complexity closure.
+### Mathematical spine: exact descent, normed recovery and contextual composition
 
+The original sectioned FactorsThrough and residual chart govern state-level descent; the normed extension is a distinct theorem. A weighted observation A on closed L has a bounded linear exact decoder iff its frame floor is positive; a decoder defect epsilon and norm K give floor (1-epsilon)²/K². Parity on two independent signs separates jointly but not by the two marginal expectations. For the same positive T, a retained-window upper bound supplies the opposing spectral bound and a strict exclusion. Relative signed rows give the floor (g-d)²/(g²+b²) on actual low-band states. P23 actual conditional pair costs yield V>=r exp(-B/(2r)) and the reverse logarithmic threshold under the same retained margin. These require actual source and norm, not merely state labels. In the original NS source, high/high localization gives critical defect mu<=4KE0 xi for its actual dissipation excess (earlier factor 32 superseded). [Proof §§2–3,7–8,10,12–13](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
 
-### Same-operator residual row, metric and continuum defect (7 December, second pass)
-The [existing Schur owner and new relative proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) give alpha=(g-d)²/(g²+b²) from a signed row on actual band states, plus a strict same-transfer window exclusion. For a general joint forced operator the corresponding row inequalities give a norm lower bound only on its actual constraint-compatible domain; prove the full range separately. The original NS same-flow defect satisfies μ<=32 K E0 ξ, identifying the critical output residual with a measure dominated by the actual dissipation excess, not merely a finite-mode collision. Metric congruence preserves these conditional bounds only on matched carriers. These mathematical examples sharpen the physical PDE/null quotient target, not a proof of its physical inhabitant.
-
-
-### Relative analytic reopening and spectral windows (7 December)
-
-The finite FactorsThrough and contextual congruence criterion controls exact state-level descent. To extend it to the actual Hilbert carrier one needs a norm: the [relative observation window theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) proves that a positive lower frame bound for A f=(sqrt(a_i) E_i f)_i on a closed band is equivalent to bounded linear reopening there. With ||I-RA||<=epsilon<1, ||R||<=K, the lower floor is (1-epsilon)^2/K^2. If T is the same positive physical transfer, W_N(T) its additive window, and each E_i W_N(T) E_i<=M_i E_i, no nonzero band at T>=t survives when W_N(t)(1-epsilon)^2>K² sum a_i M_i. No commutation or separate Markov law is required. This derives the analytic receiver for the existing P21 window and explains why an exact joint observation may be necessary: parity on two signs separates jointly but is invisible to the two individual marginal expectations. The finite relational examples and Fourier residual reopening do not imply the band bound; derive it on the actual source. Physical PDE nullity and native acceptance remain distinct.
+Existing independently typed cube and reversible chart owners extend by linear-extension normalization on finite ideals. Reachable exact contextual diamonds imply endpoint equality; additive cost equality requires augmented diamonds, and local discrepancy eta accumulates at most n(n-1)eta/2. Physical metric is preserved by congruence on matched carriers; the joint forced row estimate gives a lower norm bound, not full range. [Proof §§7,9,11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). These are analytic/discrete consumers of the original residual geometry, not proofs of the actual physical PDE/null quotient, global action or standard-machine acquisition.
 
 ### Mathematical reconstruction and non-descent
 

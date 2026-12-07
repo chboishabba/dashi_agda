@@ -2,7 +2,7 @@
 
 Author: Johl Brown
 
-Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
 
 ## Abstract
 
@@ -12,17 +12,11 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ## Main results and proof dependencies
 
-### Contextual ideal paths and cost-bearing diamonds (third pass, 7 December)
-The original GovernedIndexedResidualCubeExact supplies independently typed vertices and six faces; its latest CommutingActions handles homogeneous permutations. The [heterogeneous ideal-path extension](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#11-contextual-typed-cubes-endpoint-cost-and-proof-path-coherence-are-distinct) proves that any two linear extensions of a finite enabled ideal path give the same endpoint from actual commuting contextual diamonds; augmented nonnegative additive costs agree iff the reachable two-edge costs agree (for all subpaths). With local discrepancy eta, total path cost difference is bounded by n(n-1)eta/2. This is not proof-path equality or a bound on finding/executing the paths. Preserve original charts, actual physical source and domain/refusal; no global physical holonomy claim.
+### Typed composition with actual metrics, domains and resource
 
+The original GovernedIndexedResidualCubeExact and IndexedCubeGeometryChartExact give eight typed vertices, six faces and reversible charts; latest homogeneous CommutingActions handles arbitrary permutations. On finite ideals of a poset, actual enabled contextual diamonds imply endpoint coherence: move the first target action left across incomparable actions and induct. Two-order admission is required, not equality on an accidentally common terminal subset. Augment the state by additive cost; equality on all subpaths is equivalent to equality of reachable cost diamonds. With local discrepancy eta the global discrepancy is <=n(n-1)eta/2. [Proof §11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). No identity of proof paths, intermediate histories, or cost of finding the schedule.
 
-### Metric-relative and forced-range composition (7 December, second pass)
-The [shared row and metric proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) gives a joint forced a priori estimate from complementary row bounds on the actual compatible domain. It does not give surjectivity without the actual range and adjoint. This is the correct composition boundary for the original F8 joint receiver, Hilbert net and action. Rechart via U with G'=U*GU and actual adjoints, rather than copying a Euclidean coefficient estimate to a different metric. The [native wide history receipt](https://github.com/chboishabba/dashi_agda/blob/c1677487f19f7b3ad8ae26c27a80897e0d3eb086/scripts/receipts/hyperfabric_dense_wide_checkpoint_20261207.json) additionally reports exact dense/padded recursive native control and byte-equal checkpoint restart; it is not a universal physical-time or arbitrary-language theorem.
-
-
-### Quantitative composition on the same source (7 December)
-
-The [relative observation window theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) supplies a composition criterion stronger than a product of state labels: a bounded approximate left inverse on the actual Hilbert band supplies a quantitative frame floor, and conversely a floor supplies exact stable linear readback. The proof distinguishes the joint observation from a sum of marginal projections and gives an explicit perturbation budget for transport from a clean subspace. This uses the original coarse/fine and indexed gluing, not a second composition carrier. Common physical state, time, source and action remain actual input proofs; the P21 stationary-to-selected-actor identification is not obtained by composition of finite receipts.
+The same-source analytic composition is quantitative: positive lower frame bound iff bounded linear reopening, with explicit relative row and clean-band angle bounds. For joint forced operators complementary row estimates yield only an a priori bound until compatible range is proved. Transport the actual kinetic metric G'=U*GU and domain, not coordinate labels. [Proof §§2–3,7,9](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Native history donor [#1560](https://github.com/chboishabba/dashi_agda/blob/54273d2e49a294aa5bfa53aae5934d21c969d522/Docs/roadmaps/HyperfabricUniversalComputationInfiniteHistory20261201.md) reports exact checkpoint restart and synthetic linked native differential (15 wires, 45 processes, 913 source steps); real keyed Blaze capture and full native gate remain open. None supplies a common physical action/clock or a universal language execution theorem.
 
 ### Scope of inherited mathematical tools — 6 December
 

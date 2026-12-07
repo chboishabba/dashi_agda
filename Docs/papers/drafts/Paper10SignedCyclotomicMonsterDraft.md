@@ -2,7 +2,7 @@
 
 Author: Johl Brown
 
-Revised 6 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.
+Revised 7 December 2026. Independent working manuscript; not submitted, peer reviewed or kernel-certified by this revision.
 
 ## Abstract
 
@@ -12,18 +12,11 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ## Main results and proof dependencies
 
-### Original oriented prime chart and typed cube transport (third pass, 7 December)
-The [actual arithmetic donor #1559](https://github.com/chboishabba/dashi_agda/blob/9eaf332b025ecf77402a2779bc7443e2b2c29bfc/Docs/roadmaps/CryptoResourceCubicComplexityP020261202.md) now contains native antipodal half representative, square-observer governed square and actual typed cube instantiation; the existing CommutingActions extension proves homogeneous endpoint equality under arbitrary permutations. The [heterogeneous ideal-path theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) preserves independently typed vertices and actual contextual diamonds. Do not infer square fibre multiplicities, parity reflection, weighted character normalization or orientation from endpoint commutation. The authentic marked Monster action, original central cocycle and actual linear intertwiners remain distinct. [Six-lane Hodge source proof §5](https://github.com/chboishabba/dashi_agda/blob/41a2561f6bb818f564daa140c74310c65a184aa5/Docs/roadmaps/ClaySixOriginalSourceQuantitativeWeld20261207.md) gives a conditional full-rank obstruction for the original generic field commutant, not an algebraic correspondence or Monster-side proof.
+### Original marked action, signed form and oriented arithmetic
 
+The [actual marked source gate #1545](https://github.com/chboishabba/dashi_agda/pull/1545) reports ATLAS C²=-I,D³=I, C^tJC=-J,D^tJD=J. Thus strict-symplectic-only admission is too narrow. For any invertible U, C'=U^-1 C U and J'=U^t J U imply C'^t J' C'=mJ' from C^tJC=mJ, preserving the same multiplier and actual central cocycle. The finite intertwiner check is not authentic Monster-side word correspondence. [Proof §9](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
 
-### Same-form congruence, CM and actual marked source (7 December)
-The [relative metric proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#9-preservation-of-the-actual-metric-under-rechart) emphasizes that a chart U transports the actual bilinear form by congruence; for an alternating J, C^tJC=mJ implies (U^-1 C U)^t(U^t J U)(U^-1 C U)=m U^t J U, with the SAME multiplier m. This is elementary algebra and preserves the original ATLAS signed similitude rather than narrowing it to strict symplecticity. The [selected BSD actual L/rank source chain](https://github.com/chboishabba/dashi_agda/blob/54d79b1a936b721c9e937ee92376fed407dfc728/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md) now records the literal selected curve local factor/global coefficient and analytic/rank-zero chain source-written, native acceptance pending; it supplies a scope-disciplined arithmetic comparison, not Monster representation recognition or universal BSD. Actual marked packet and proof-bearing same-group intertwiners remain indispensable.
-
-
-### Source-correct marked intertwiners and ramified arithmetic (7 December)
-
-The [original Monster source gate #1545](https://github.com/chboishabba/dashi_agda/pull/1545) at 0051531a reports actual ATLAS C²=-I,D³=I and C^t J C=-J,D^t J D=J, so the strict-symplectic-only interface is too narrow. Preserve the alternating form scale and Heisenberg central cocycle in the simultaneous intertwiner; the bounded synthetic search is not authentic Monster-side word correspondence. The [ramified Eisenstein/Weil donor #1570](https://github.com/chboishabba/dashi_agda/pull/1570) at b3840754 gives exact oriented chart conjugacies and pairing arithmetic; [Fourier #1576](https://github.com/chboishabba/dashi_agda/pull/1576) at 723c632e gives extension/conductor detail. These compose with the original signed polarization and residual history proofs on the actual matched carrier. The remaining source requirement is the authentic marked Monster packet and same-group action, proof-bearing intertwiners and native acceptance; no classical arithmetic proxy, finite dimension or synthetic control is sufficient.
-
+[Ramified Weil #1570](https://github.com/chboishabba/dashi_agda/pull/1570), [Fourier #1576](https://github.com/chboishabba/dashi_agda/pull/1576) and [native prime chart #1559](https://github.com/chboishabba/dashi_agda/blob/9eaf332b025ecf77402a2779bc7443e2b2c29bfc/Docs/roadmaps/CryptoResourceCubicComplexityP020261202.md) provide oriented chart conjugacies, conductor details, canonical half representative and square-observer cube. Actual endpoint commutation does not pay orbit multiplicities, parity, orientation or weighted character normalization. The heterogeneous typed path theorem preserves admitted contextual diamonds, not proof paths or histories. The [six-lane Hodge proof](https://github.com/chboishabba/dashi_agda/blob/28c7c91dfd9db4f9060bdc8b69f35af0539041ed/Docs/roadmaps/Clay369PleccativeFourierCriticalResidual20261207.md) recovers orientation coefficient from three rational field traces (trace pairing determinant 49) conditional on actual generic commutant, not an algebraic cycle or Monster recognition. Selected BSD/RH arithmetic donors stay at their actual source scope. Authenticate marked packet and same-group action, proof-bearing intertwiners and native replay; no dimension-only or synthetic promotion.
 
 ### Signed arithmetic prerequisites and scope
 

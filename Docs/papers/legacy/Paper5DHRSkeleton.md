@@ -2,7 +2,7 @@
 
 Author: Johl Brown
 
-Revised 3 December 2026. Historical/support manuscript; no promotion to live submission corpus.
+Revised 7 December 2026. Historical/support manuscript; no promotion to live submission corpus.
 
 ## Abstract
 
@@ -12,18 +12,11 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
-### Typed functorial comparison, not label commutation (third pass, 7 December)
-Use the [contextual typed ideal-path proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) on actual admitted product/sector maps only: distinct source vertices and actual two-order domains, each local diamond on the actual map. The path endpoint theorem is not identity of proof paths, braided monodromy or a construction of the localized transportable sector category. Preserve the existing tensor, conjugate, faithful fibre functor and actual physical net conditions; metric isometry under the original charts remains separate.
+### Same-product algebra and actual sector reconstruction
 
+The [first-Tits source](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) recovers trace and nondegenerate bilinear form from the cubic norm at the unit, then adjoint/square from its differential. A unit-fixing norm isometry preserves the Jordan product; conversely product automorphisms preserve trace and Newton norm. Classical cubic Jordan provenance retained. This is same-carrier algebra in characteristic zero, not a DHR gauge equivalence.
 
-### Metric and functor compatibility under rechart (7 December)
-A faithful product/sector intertwiner must preserve the actual Hilbert inner product, not just labels. For an invertible chart U and original G>0, G'=U*GU identifies the two metric spaces isometrically; adjoints and projection/Schur estimates transform accordingly. See [metric-relative proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#9-preservation-of-the-actual-metric-under-rechart). This clarifies how the original cubic/norm symmetry and Paper4 Hilbert constructions may feed the DHR/DR receiver, but does not instantiate localized transportable sectors, tensor/conjugate equations or the faithful physical fibre functor. Do not identify the adopted YM donor's local fields with a newly constructed DASHI net.
-
-
-### Same-product symmetry and sector transport (7 December)
-
-The [actual first-Tits source](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) recovers the trace and nondegenerate bilinear form from the cubic norm at the unit, and the adjoint/square from its differential. A unit-fixing linear norm isometry therefore preserves the Jordan product; the reverse follows from trace of multiplication and Newton's identity. This is an ordinary characteristic-zero same-carrier proof (classical cubic Jordan prior art), not a native physical gauge equivalence. The [master DHR owner](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) still distinguishes tensor/dual assignment, conjugate equations, actual localized transportable sectors and the fibre functor. The reviewed YM donor supplies its own local fields at assessed scope, not these category laws for the DASHI net. Use Paper4's actual net and source-preserving intertwiners before invoking original DHR/DR reconstruction; compare kernel/image/global quotient, not selected dimension. Do not infer bounded Hilbert visibility from state-level sector labels.
-
+The [original master DHR owner](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) needs actual localized transportable sectors, tensor/dual assignment, conjugate equations and a faithful fibre functor on Paper4's actual net. For invertible U, G'=U*GU preserves actual adjoints and metric, not merely labels. Contextual path coherence follows from actual commuting enabled maps on typed vertices, not dimensions, braiding or proof-path identity. [Proof §§9,11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Compare kernel/image/global quotient of the actual group; reviewed donor local fields do not supply this category for a distinct DASHI net.
 
 ### Scope of inherited mathematical tools — 6 December
 
