@@ -163,7 +163,7 @@ primeSquareOrdered d x y pr le xb yb same with x ≟ y
       ⊥-elim (<⇒≱ sumBelowDouble
         (subst (p + p ≤_) (sym eq)
           (subst (_≤ (suc (suc k) * p))
-            (sym (cong (p +_) (*-identityˡ p)))
+            (cong (p +_) (*-identityˡ p))
             (*-monoˡ-≤ p (s≤s (s≤s z≤n))))))
 
 primeSquareFibre : ∀ d x y → Prime.Prime (suc d) →
@@ -2891,7 +2891,7 @@ module AtDimension (n : Nat) where
         negativeUnitSquare : modAt (2 * t) ((2 * t) * (2 * t)) ≡ 1
         negativeUnitSquare =
           trans (squareAntipodal (2 * t) (2 * t) 1
-            (trans (+-comm (2 * t) 1) refl))
+            (+-comm (2 * t) 1))
             (DM.m<n⇒m%n≡m large)
 
         negativeUnitApart : 1 ≤ t → 2 * t ≢ 1
@@ -3932,6 +3932,31 @@ module AtDimension (n : Nat) where
   ... | FoldedMagnitude.enlarged e t order cp
     with FoldedMagnitude.oddLawMaybeComplete base t
   ...   | law , accepted rewrite accepted = _ , refl
+
+  -- Uniform prime producers: the prime-1 case is impossible.
+  nativePrimeHistogram : ∀ t → Prime.Prime (FoldedMagnitude.oddOrder t) →
+    FoldedMagnitude.PrimeHistogram.Histogram t
+  nativePrimeHistogram zero pr = ⊥-elim (Prime.¬prime[1] pr)
+  nativePrimeHistogram (suc t) pr =
+    FoldedMagnitude.PrimeHistogram.primeHistogram (suc t) pr
+      (FoldedMagnitude.primeOddLarge (suc t) pr) (s≤s z≤n)
+
+  nativePrimeHistogramComplete : ∀ t →
+    Prime.Prime (FoldedMagnitude.oddOrder t) →
+    Σ (FoldedMagnitude.PrimeHistogram.Histogram t)
+      (λ h → FoldedMagnitude.PrimeHistogram.histogram? t ≡ just h)
+  nativePrimeHistogramComplete zero pr = ⊥-elim (Prime.¬prime[1] pr)
+  nativePrimeHistogramComplete (suc t) pr =
+    FoldedMagnitude.PrimeHistogram.primeHistogramComplete (suc t) pr
+      (FoldedMagnitude.primeOddLarge (suc t) pr) (s≤s z≤n)
+
+  uniformAdmission : Admission
+  uniformAdmission = fromOddPrimeHistogram nativePrimeHistogram
+
+  uniformAdmissionComplete :
+    Σ Admission (λ a → admissionFromHistogram? ≡ just a)
+  uniformAdmissionComplete =
+    admissionFromHistogramComplete nativePrimeHistogramComplete
 
   -- Original execution uses binary Fourier order. The odd conductor
   -- is then absent: the full Gauss sum is literally the dyadic factor.
