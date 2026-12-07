@@ -8,6 +8,10 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 We prove elementary strict-margin comparison, integrated and quantitative decay, with exact counterexamples to promotion from pointwise strictness alone. The existing shared NS, Yang–Mills and Gate 3 consumers are conditional applications, not proofs of their physical estimates. The standalone mathematical contribution is independent of Clay closure; native ordered-scalar certification remains separate.
 
+### Common strict-margin receiver for relative observations (7 December)
+
+The [relative observation window theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) supplies one concrete margin expression: w(1-epsilon)^2-K² sum a_i M_i>0 excludes the selected spectral band on the same positive transfer. The proof obtains the two opposing inequalities from bounded relative reconstruction and actual retained window bounds. This is an application of the shared strict-margin grammar, not an assertion that a physical source satisfies those bounds. Uniform positive margin under limits must be paid on the actual band.
+
 ## Main results and proof dependencies
 
 ### Scope of inherited mathematical tools — 6 December

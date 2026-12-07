@@ -14,6 +14,10 @@ We develop a constructive carrier architecture in which observations, residuals,
 operator algebras; projection-defect decomposition; dependent type theory;
 constructive mathematics; formal methods.
 
+### Relative observation and same-source spectral closure (7 December)
+
+The [relative observation window proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) connects exact indexed state reopening to its distinct analytic counterpart. A bounded linear decoder on the actual closed physical band supplies a lower frame bound; conversely that bound supplies stable reopening. The same positive transfer's additive windows give an opposing upper bound and hence a strict-margin exclusion criterion. Joint observation need not equal additive marginal visibility (the two-sign parity control). This is a conditional operator result that attaches to Paper 3 P21 and Papers 4, 7 and 8; it neither reconstructs the common physical action nor proves a universal complexity lower bound. Retain the actual physical state, clock, domain and source maps.
+
 ## 1. Introduction
 
 The core mathematical architecture admits a direct worked example independent of the physics targets. An observation C on the three-direction Eisenstein carrier loses mixed-ray information; the additional antipodal observation recovers it exactly, x=C(x)-C(-x). The full reconstruction law uses a typed decoder on a coarse/residual pair, and only specializes to an additive defect where the carrier supports addition. The following sections identify the exact descent condition, joint compatibility and coherent depth before attaching physical consumers.

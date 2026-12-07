@@ -8,6 +8,10 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 Existing cross-gate receipts compose finite carrier witnesses and construct a partial TOE candidate. The preferred selected continuum recovery removes an independent diagonal-measure identity and total-limit authority from the shared pre-gap route, but the physical local net, Hilbert/action/stress, matter source, arithmetic and empirical premises remain distinct. The terminal product is already available at its stated scope; no physical closure follows from arbitrary Set-valued fields.
 
+### Quantitative composition on the same source (7 December)
+
+The [relative observation window theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) supplies a composition criterion stronger than a product of state labels: a bounded approximate left inverse on the actual Hilbert band supplies a quantitative frame floor, and conversely a floor supplies exact stable linear readback. The proof distinguishes the joint observation from a sum of marginal projections and gives an explicit perturbation budget for transport from a clean subspace. This uses the original coarse/fine and indexed gluing, not a second composition carrier. Common physical state, time, source and action remain actual input proofs; the P21 stationary-to-selected-actor identification is not obtained by composition of finite receipts.
+
 ## Main results and proof dependencies
 
 ### Scope of inherited mathematical tools — 6 December

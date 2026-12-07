@@ -8,6 +8,10 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 Finite Hilbert staging, one-point Stone witnesses and bidirectional energy graph transport are distinct from the physical continuum. Selected Wilson expectation/Gram closure provides conditional reflected positivity and same-family reconstruction without an unrestricted limit. The actual positive-state local algebra, compatible filtered colimit, GNS quotient and completion, strongly continuous real-time evolution and self-adjoint domains on the same noncollapsed physical H remain the controlling inputs.
 
+### Relative observation on the original physical carrier (7 December)
+
+The state-level reopening owner and the Hilbert observation are distinct. On the actual centered H, let Pi select a physical spectral band and E_i be orthogonal projections for admitted marks. The [relative observation theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) proves that a bounded decoder R for A f=(sqrt(a_i) E_i f)_i with ||I-RA||<=epsilon<1 and ||R||<=K gives Pi(sum a_i E_i)Pi>=(1-epsilon)^2/K^2 Pi; conversely a positive frame floor gives a bounded exact decoder. Exact joint state reopening need not give separate conditional visibility: f(x,y)=xy on two independent signs has zero marginal expectations. Retain joint marks. P21's actual two-ended projection and retained-window estimates may now consume a relative band decoder, not a new complete all-state Hilbert construction. This does not construct the physical local net, selected same-actor OS/Stone domain or native kernel receipt.
+
 ## Main results and proof dependencies
 
 ### Scope of inherited mathematical tools — 6 December
