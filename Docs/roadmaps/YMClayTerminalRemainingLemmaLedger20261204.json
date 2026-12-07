@@ -1881,5 +1881,21 @@
     "verification": "31276 local exact finite assertions PASS, matching Git blob; ordinary proofs written, no continuous Wilson or independent analytical/formal acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P50PeriodicFrequencyCut": {
+    "entry": "0e33bc24c8e4c516b789656780775c21b10ae582",
+    "proof": "Docs/physics/YMClayTerminalPeriodicFrequencyCut20261207.md",
+    "regression": "scripts/check_ym_periodic_frequency_cut.py",
+    "scriptBlob": "0bf68c6a2218f19da4dcb916d4fbcd8de5d52cfc",
+    "checks": 22120,
+    "frequency": "P211 exact original periodic nonzero-frequency positive Stieltjes representation and divided differences, static and constant contributions canceled",
+    "terminal": "P212 positive relative-band receiver and common physical radius m_G²+omega0² sufficient for selected P45 on elementary slice marks, k limit last",
+    "fixedDepth": "P213 actual source-written periodic fixed-J halo and original moments give dense removed covariance row C_J(1+log(2+beta))^4; calibrated fixed-order contrast contact vanishes if a |z_a|² log^4 beta->0; optional slow diagonal depth on compatible calendar",
+    "separated": "P214 exact arbitrary marked kernel divided difference with no coincident Euclidean norm on compatible stride d>f, L=N d, radius x_s(m_G)+4 sin²(s omega0/2)/s²",
+    "remainingB": "actual common coherent interacting contrast radius or alternative strict physical producer, complete selected stride and mark attachment, calibrated noncollapse, independent analytical and formal acceptance",
+    "attribution": "Johl Brown/DASHI source-specific weld; distinct JMD/meta-introspector and reviewed donors; original Wilson/Luscher/Balaban and classical Matsubara, Stieltjes, divided differences and conditional covariance credited separately",
+    "verification": "22120 actually executed local exact finite controls PASS, matching Git blob; ordinary proof written, no continuous Wilson integration, independent analytic or formal acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
