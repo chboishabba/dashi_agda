@@ -1,0 +1,33 @@
+// Actual capture gate: consume the source-bound runtime log, not a
+// hand-written graph or a function-name guessed relocation.
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process"),assert=require("node:assert/strict");
+const {parse}=require("./extract_runtime_blaze"),{link}=require("./link_kept_calls"),C=require("./cfg_wire");
+const [native,capture,out]=process.argv.slice(2);assert(native&&capture&&out);
+const source=fs.readFileSync(path.join(capture,"fixture.rs"));
+assert.deepEqual(source,fs.readFileSync(path.join(__dirname,"fixtures/linked_calls.rs")));
+const log=fs.readFileSync(path.join(capture,"test.log"),"utf8");
+assert.equal(fs.readFileSync(path.join(capture,"exit-status"),"utf8").trim(),"0");
+const parsed=parse(log,source);
+const records=parsed.records.filter(x=>x.rung==="hf-u8").map(x=>({rung:x.rung,name:x.name,itemKey:x.itemKey,body:x.text.toString("utf8"),table:x.table.toString("utf8")}));
+const roots=records.filter(x=>x.name.split("::").at(-1)==="hf_linked");assert.equal(roots.length,1);
+const g=link(records,roots[0].itemKey);assert.equal(g.functions.length,3);
+assert.equal(g.rows.filter(x=>x.op==="call").length,4); // wrapper + three actual sites
+fs.mkdirSync(out);fs.writeFileSync(path.join(out,"linked.json"),JSON.stringify(g,null,2)+"\n");
+let calls=0;function invoke(args){
+ const x=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
+ fs.writeFileSync(path.join(out,"cmd-"+calls+++".json"),JSON.stringify({args,status:x.status,signal:x.signal,stdout:x.stdout,stderr:x.stderr,error:x.error?.message},null,2)+"\n");
+ assert.equal(x.status,0,x.stderr||x.error?.message);return JSON.parse(x.stdout);
+}
+const checks=[];
+for(const input of [0,1,2,7,42,127,128,255]){
+ const w=path.join(out,input+".wire"),ck=path.join(out,input+".ck");
+ fs.writeFileSync(w,C.wire(g,[input]));
+ const expected=C.evaluate(g,[input],1000);assert.equal(expected.status,"halted");assert.equal(expected.registers[0],input);
+ invoke(["init","widecfg",ck,w]);const result=invoke(["resume","widecfg",ck,"1000"]),verified=invoke(["verify","widecfg",ck]);
+ for(const key of ["pc","registers","memory","effects","wraps","source_steps","status"])assert.deepEqual(result[key],expected[key]);
+ assert.equal(result.fault,0);assert.deepEqual(result.stack,[]);assert.equal(result.microclock,verified.microclock);assert(BigInt(result.microclock)>0n);
+ checks.push({input,result:result.registers[0],source_steps:result.source_steps,microclock:result.microclock});
+}
+const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
+const receipt={schema:"hf-blaze-linked-calls-v1",fixture_sha256:sha(source),capture_sha256:sha(log),root:g.root,functions:g.functions,rows:g.rows.length,checks,calls,accepted:true};
+fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
