@@ -43,8 +43,8 @@ theorem scale_right (s : K) (x y : V K) (l : I) :
 def N (i j k l : I) : K :=
   ∑ m, (C j k m : K) * (C i m l : K)
 
-def evalT (x y z : V K) (K : I → I → I → K) : K :=
-  ∑ i, ∑ j, ∑ k, x i * y j * z k * K i j k
+def evalT (x y z : V K) (T₁ : I → I → I → K) : K :=
+  ∑ i, ∑ j, ∑ k, x i * y j * z k * T₁ i j k
 
 theorem nested_expand (x y z : V K) (l : I) :
     bracket x (bracket y z) l = evalT x y z (fun i j k => N i j k l) := by
@@ -73,14 +73,14 @@ theorem nested_expand (x y z : V K) (l : I) :
         intro m hm
         ring
 
-theorem eval_rotate (x y z : V K) (K : I → I → I → K) :
-    evalT y z x (fun j k i => K i j k) = evalT x y z K := by
+theorem eval_rotate (x y z : V K) (T₁ : I → I → I → K) :
+    evalT y z x (fun j k i => T₁ i j k) = evalT x y z T₁ := by
   unfold evalT
   calc
-    (∑ j, ∑ k, ∑ i, y j * z k * x i * K i j k) =
-      ∑ j, ∑ i, ∑ k, y j * z k * x i * K i j k :=
+    (∑ j, ∑ k, ∑ i, y j * z k * x i * T₁ i j k) =
+      ∑ j, ∑ i, ∑ k, y j * z k * x i * T₁ i j k :=
         Finset.sum_congr rfl (fun j _ => Finset.sum_comm)
-    _ = ∑ i, ∑ j, ∑ k, y j * z k * x i * K i j k := Finset.sum_comm
+    _ = ∑ i, ∑ j, ∑ k, y j * z k * x i * T₁ i j k := Finset.sum_comm
     _ = _ := by
       apply Finset.sum_congr rfl
       intro i hi
@@ -90,9 +90,9 @@ theorem eval_rotate (x y z : V K) (K : I → I → I → K) :
       intro k hk
       ring
 
-theorem eval_add (x y z : V K) (K L : I → I → I → K) :
-    evalT x y z (fun i j k => K i j k + L i j k) =
-      evalT x y z K + evalT x y z L := by
+theorem eval_add (x y z : V K) (T₁ T₂ : I → I → I → K) :
+    evalT x y z (fun i j k => T₁ i j k + T₂ i j k) =
+      evalT x y z T₁ + evalT x y z T₂ := by
   simp [evalT, mul_add, Finset.sum_add_distrib]
 
 theorem tensorField (i j k l : I) :
@@ -2192,10 +2192,10 @@ theorem actionTensor (a : Fin 8) (i j l : I) :
 
 section LinearAction
 variable {K : Type*} [Field K] [CharZero K]
-abbrev Mat := I → I → K
-def linear (M : Mat (K := K)) (x : V K) (l : I) : K := ∑ i, x i * M i l
+abbrev Mat (K : Type*) := I → I → K
+def linear (M : Mat K) (x : V K) (l : I) : K := ∑ i, x i * M i l
 
-theorem contract (M : Mat (K := K)) (x v : V K) :
+theorem contract (M : Mat K) (x v : V K) :
     (∑ m, linear M x m * v m) = ∑ i, x i * ∑ m, M i m * v m := by
   calc
     _ = ∑ m, ∑ i, x i * M i m * v m := by simp [linear, Finset.sum_mul]
@@ -2208,7 +2208,7 @@ theorem contract (M : Mat (K := K)) (x v : V K) :
       intro m hm
       ring
 
-def scaledMatrix (a : Fin 8) : Mat (K := K) := fun i l => (A a i l : K)
+def scaledMatrix (a : Fin 8) : Mat K := fun i l => (A a i l : K)
 def scaled (a : Fin 8) (x : V K) : V K := linear (scaledMatrix a) x
 
 theorem scaled_post (a : Fin 8) (x y : V K) (l : I) :
@@ -2222,9 +2222,9 @@ theorem scaled_post (a : Fin 8) (x y : V K) (l : I) :
   congr 1
   exact contract (fun j m => (C i j m : K)) y (fun m => (A a m l : K))
 
-def bilinear (x y : V K) (M : Mat (K := K)) : K := ∑ i, x i * ∑ j, y j * M i j
+def bilinear (x y : V K) (M : Mat K) : K := ∑ i, x i * ∑ j, y j * M i j
 
-theorem right_contract (M N : Mat (K := K)) (x y : V K) :
+theorem right_contract (M N : Mat K) (x y : V K) :
     bilinear x (linear M y) N =
       bilinear x y (fun i j => ∑ n, M j n * N i n) := by
   unfold bilinear
@@ -2233,7 +2233,7 @@ theorem right_contract (M N : Mat (K := K)) (x y : V K) :
   congr 1
   exact contract M y (N i)
 
-theorem left_contract (M N : Mat (K := K)) (x y : V K) :
+theorem left_contract (M N : Mat K) (x y : V K) :
     bilinear (linear M x) y N =
       bilinear x y (fun i j => ∑ m, M i m * N m j) := by
   unfold bilinear
@@ -2285,10 +2285,85 @@ theorem tits_intertwines (a : Fin 8) (x y : V K) (l : I) :
   change (3 : K)⁻¹ * scaled a (bracket x y) l =
     bracket ((3 : K)⁻¹ • scaled a x) ((3 : K)⁻¹ • scaled a y) l
   rw [scale_left, scale_right, ← scaled_intertwines]
-  ring_nf
-  norm_num
+  have h : (3 : K) ≠ 0 := by norm_num
+  field_simp
+  <;> ring
 
 end LinearAction
+
+-- Independent finite fourth-power receiver. It reuses the same sparse
+-- columns and coefficient soundness, so the rational normalization is
+-- invertible on all vectors, not merely on individual root labels.
+def iterSparse (a : Fin 8) : Nat → Sparse → Sparse
+  | 0, xs => xs
+  | n+1, xs => actSparse a (iterSparse a n xs)
+
+def fourthCheck (a : Fin 8) (i : I) : Bool :=
+  checkZero (difference (iterSparse a 4 [(i, 1)]) [(i, 81)])
+
+theorem finiteFourth : ∀ (a : Fin 8) (i : I), fourthCheck a i = true := by
+  native_decide
+
+theorem fourthColumn (a : Fin 8) (i l : I) :
+    coeff (iterSparse a 4 [(i, 1)]) l = if i = l then 81 else 0 := by
+  have h := difference_sound _ _ (finiteFourth a i) l
+  simpa [coeff] using h
+
+section FourthAction
+variable {K : Type*} [Field K] [CharZero K]
+
+def iterScaled (a : Fin 8) : Nat → V K → V K
+  | 0, x => x
+  | n+1, x => scaled a (iterScaled a n x)
+
+theorem iterExpand (a : Fin 8) (n : Nat) (x : V K) (l : I) :
+    iterScaled a n x l = ∑ i, x i * (coeff (iterSparse a n [(i, 1)]) l : K) := by
+  induction n generalizing l with
+  | zero => simp [iterScaled, iterSparse, coeff, mul_ite, eq_comm]
+  | succ n ih =>
+    change (∑ m, iterScaled a n x m * (A a m l : K)) = _
+    simp_rw [ih]
+    rw [contract (fun i m => (coeff (iterSparse a n [(i, 1)]) m : K)) x
+      (fun m => (A a m l : K))]
+    apply Finset.sum_congr rfl
+    intro i hi
+    congr 1
+    have h := congrArg (fun z : ℤ => (z : K)) (coeff_act a (iterSparse a n [(i, 1)]) l)
+    simpa [iterSparse] using h.symm
+
+theorem fourthScaled (a : Fin 8) (x : V K) (l : I) :
+    iterScaled a 4 x l = 81 * x l := by
+  rw [iterExpand]
+  simp_rw [fourthColumn]
+  simp [mul_ite, eq_comm, mul_comm]
+
+theorem scaledLinear (a : Fin 8) (s : K) (x : V K) :
+    scaled a (s • x) = s • scaled a x := by
+  funext l
+  simp [scaled, linear, Finset.mul_sum, mul_assoc]
+
+def iterTits (a : Fin 8) : Nat → V K → V K
+  | 0, x => x
+  | n+1, x => tits a (iterTits a n x)
+
+theorem iterNormalize (a : Fin 8) (n : Nat) (x : V K) :
+    iterTits a n x = ((3 : K)⁻¹ ^ n) • iterScaled a n x := by
+  induction n with
+  | zero => simp [iterTits, iterScaled]
+  | succ n ih =>
+    change (3 : K)⁻¹ • scaled a (iterTits a n x) = _
+    rw [ih, scaledLinear, smul_smul]
+    simp [iterScaled, pow_succ, mul_comm]
+
+theorem titsFourth (a : Fin 8) (x : V K) : iterTits a 4 x = x := by
+  rw [iterNormalize]
+  funext l
+  change ((3 : K)⁻¹ ^ 4) * iterScaled a 4 x l = x l
+  rw [fourthScaled]
+  norm_num
+
+end FourthAction
+
 
 def grade0 : Array (Fin 3) := #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 1, 2, 0, 0, 0, 0, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0]
 def grade1 : Array (Fin 3) := #[2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0, 2, 1, 0, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0, 2, 1, 0, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0, 2, 1, 0, 2, 0, 0, 1, 2, 0, 0, 1, 2, 0, 0, 1, 0, 2, 1, 0, 2, 0, 0, 1, 2, 0, 0, 1, 0, 2, 1, 0, 2, 0, 0, 1, 0, 2, 1, 0, 0, 2, 1, 0, 0, 0, 0, 2, 0, 2, 2, 2, 0, 2, 2, 2, 2, 2, 2, 1, 0, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 1, 2, 1, 1, 1, 0, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 1, 2, 1, 1, 1, 2, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 0, 0, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 1, 2, 1, 1, 1, 2, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 0, 2, 2, 2, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 0, 2, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
@@ -2312,7 +2387,9 @@ theorem gradeSupport (a : Fin 8) (i j l : I) (h : C i j l ≠ 0) :
   apply h
   apply coeff_absent
   intro p hp eq
-  have he := List.all_eq_true.mp (finiteGrade a i j) p hp
+  have hAll : (basis i j).all (fun p => decide (grade a p.1 = grade a i + grade a j)) = true :=
+    finiteGrade a i j
+  have he := List.all_eq_true.mp hAll p hp
   exact bad (by simpa [eq] using of_decide_eq_true he)
 
 -- Existing mathlib field construction and primitive root API, from PR #3.
