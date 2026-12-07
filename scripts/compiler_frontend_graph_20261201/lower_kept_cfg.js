@@ -13,7 +13,7 @@ function lower(body,table,{linked=false,guarded=false}={}){
   m=l.match(/^l(\d+) PTy\((\d+)\)$/);if(m){need(!lists.has(+m[1]),"duplicate list entry");lists.set(+m[1],+m[2]);continue}
   need(!guarded&&/^l\d+ .+$/.test(l),"type table row");
  }
- let current=null,args=0,header=false;
+ let current=null,args=0,header=false,listBase=0,listOverlay=false;
  const small=(s,cap)=>{let n=Number(s);need(Number.isSafeInteger(n)&&n>=0&&n<=cap,"index bound");return n};
  function type(id){let k=types.get(small(id,1000000));need(k!==undefined,"unknown type")}
  function u8(id){need(types.get(small(id,1000000))===true,"not a resolved u8 type")}
@@ -25,8 +25,8 @@ function lower(body,table,{linked=false,guarded=false}={}){
    m=raw.match(/^  (.+?)(?: @(\d+)\.\.(\d+))?$/);need(m&&!m[1].includes(" ; "),"statement or lifetime annotation");
    current.push({s:m[1],origin:m[2]===undefined?"unspanned":m[2]+".."+m[3]});continue;
   }
-  if(/^types t\d+ l\d+$/.test(raw)){need(!header&&!locals.length,"type header order");header=true;continue}
-  if(/^tylists(?: t\d+)+$/.test(raw)){need(header&&!locals.length,"type lists order");continue}
+  if((m=raw.match(/^types t\d+ l(\d+)$/))){need(!header&&!locals.length,"type header order");header=true;listBase=+m[1];continue}
+  if(/^tylists(?: t\d+)+$/.test(raw)){need(header&&!locals.length&&!listOverlay,"type lists order");listOverlay=true;raw.slice(8).trim().split(/ +/).forEach((t,i)=>{need(!lists.has(listBase+i),"overlay list collision");lists.set(listBase+i,+t.slice(1))});continue}
   m=raw.match(/^ty t(\d+) = (.+)$/);
   if(m){need(header&&!locals.length,"overlay order");let i=small(m[1],1000000);need(!types.has(i),"overlay collision");types.set(i,m[2]==="u8");typeRows.set(i,m[2]);continue}
   m=raw.match(/^local _(\d+): t(\d+) (return|arg \d+|binding pat\d+|temp e\d+ value)(?: mut)?$/);
@@ -46,10 +46,10 @@ function lower(body,table,{linked=false,guarded=false}={}){
  if(guarded){
   for(let i=0;i<localTypes.length;i++){
    const ty=localTypes[i];if(types.get(ty)===true)continue;
-   const m=typeRows.get(ty)?.match(/^Tuple\(List \{ start: (\d+), len: 2 \}\)$/);
+   const m=typeRows.get(ty)?.match(/^Tuple\(List \{ start: (\d+), len: 2 \}\)$/)||typeRows.get(ty)?.match(/^tuple <(\d+),2>$/);
    need(i>args&&m,"guarded non-scalar local");
    const start=+m[1],value=lists.get(start),flag=lists.get(start+1);
-   need(types.get(value)===true&&typeRows.get(flag)==="Bool","checked tuple type");
+   need(types.get(value)===true&&["Bool","bool"].includes(typeRows.get(flag)),"checked tuple type");
    tuples.set(i,{value,flag});
   }
  }else if(linked){localTypes.forEach(u8)}
