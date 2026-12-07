@@ -38,20 +38,22 @@ Receipt compute(Op op,const Z& a,const Z& b,const Z& q){
  Z x;switch(op){case Op::plus:x=a+b;break;case Op::times:x=a*b;break;case Op::reflected:x=-(a*b);break;default:throw std::runtime_error("operation");}
  const Z h=q/2;Z r=x%q;if(r>h)r-=q;if(r< -h)r+=q;return {r,(x-r)/q};
 }
+// One authoritative cell evaluator, shared by the full table and paid closure.
+template<class Lookup> Receipt evaluateCell(const Program& p,std::size_t i,const Z& q,const Limits& l,Counts& counts,Lookup lookup){
+ const auto& c=p.graph.cells[i];Receipt r;const Z h=q/2;
+ if(c.atom){Z a=c.coefficient;require(a>=-h&&a<=h,"centered atom");r={a,0};}
+ else{const auto& a=lookup(c.left).r;const auto& b=lookup(c.right).r;const auto op=p.tags[i];const auto wa=width(a),wb=width(b);
+  const auto cap=l.value_bits;require(wa<=cap&&wb<=cap,"operand budget");
+  std::size_t rawBound=0;if(op==Op::plus){auto m=std::max(wa,wb);require(m<cap,"raw add budget");rawBound=m+1;++counts.adds;}
+  else{require(wa<=cap-wb,"raw multiply budget");rawBound=wa+wb;++counts.muls;}
+  require(std::max(rawBound,width(q))<cap,"temporary quotient bound");counts.temporaryBoundBits=std::max(counts.temporaryBoundBits,std::max(rawBound,width(q))+1);
+  r=compute(op,a,b,q);counts.reads+=2;}
+ for(const Z* v:{&r.r,&r.w}){auto k=width(*v);require(counts.retainedBits<=l.table_bits&&k<=l.value_bits&&k<=l.table_bits-counts.retainedBits,"retained budget");counts.retainedBits+=k;}
+ ++counts.cells;return r;
+}
 Table evaluate(const Program& p,const Z& q,const Limits& l={}){
- validate(p,l);require(q>=3&&q%2==1&&width(q)<=l.value_bits,"modulus");const Z h=q/2;Table t;t.values.reserve(p.graph.cells.size());
- for(std::size_t i=0;i<p.graph.cells.size();++i){const auto& c=p.graph.cells[i];Receipt r;
-  if(c.atom){Z a=c.coefficient;require(a>=-h&&a<=h,"centered atom");r={a,0};}
-  else{const auto& a=t.values[c.left].r;const auto& b=t.values[c.right].r;const auto op=p.tags[i];const auto wa=width(a),wb=width(b);
-   // Raw magnitude bound before arithmetic; quotient calculation x-r adds one bit.
-   const auto cap=l.value_bits;require(wa<=cap&&wb<=cap,"operand budget");
-   std::size_t rawBound=0;if(op==Op::plus){auto m=std::max(wa,wb);require(m<cap,"raw add budget");rawBound=m+1;++t.counts.adds;}
-   else{require(wa<=cap-wb,"raw multiply budget");rawBound=wa+wb;++t.counts.muls;}
-   require(std::max(rawBound,width(q))<cap,"temporary quotient bound");t.counts.temporaryBoundBits=std::max(t.counts.temporaryBoundBits,std::max(rawBound,width(q))+1);
-   r=compute(op,a,b,q);t.counts.reads+=2;}
-  for(const Z* v:{&r.r,&r.w}){auto k=width(*v);require(k<=l.value_bits&&k<=l.table_bits-t.counts.retainedBits,"retained budget");t.counts.retainedBits+=k;}
-  t.values.push_back(std::move(r));++t.counts.cells;
- }
+ validate(p,l);require(q>=3&&q%2==1&&width(q)<=l.value_bits,"modulus");Table t;t.values.reserve(p.graph.cells.size());
+ for(std::size_t i=0;i<p.graph.cells.size();++i)t.values.push_back(evaluateCell(p,i,q,l,t.counts,[&](std::size_t j)->const Receipt&{return t.values[j];}));
  return t;
 }
 struct Builder {
