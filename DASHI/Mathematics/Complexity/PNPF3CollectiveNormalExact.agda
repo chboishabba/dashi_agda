@@ -143,3 +143,94 @@ module DegreeFiltration where
   cancelQuadratic tri-low = refl
   cancelQuadratic tri-mid = refl
   cancelQuadratic tri-high = refl
+
+
+-- §98: consume the original graph homomorphism and proper-paint owner,
+-- not the equality-of-paint seam predicate. The signed edge difference
+-- is nonzero precisely when the original palette edge is present.
+module ColourTension where
+  open import Data.Empty using (⊥)
+  import Base369 as Base
+  import DASHI.Reasoning.Dialectic27ThreeColourPantsSeamExact as Paint
+  import DASHI.Combinatorics.Dialectic27PantsNativeGridAdjacencyExact as Grid
+  import DASHI.Combinatorics.GraphColouringHomomorphismCoreExact as Graph
+  import DASHI.Algebra.Trit as Trit
+  import DASHI.Algebra.BalancedTernaryRankReconstructionExact as Rank
+  import Data.Fin.Base as Fin
+  open import Data.Vec.Base using (Vec)
+
+  difference : Paint.Paint3 → Paint.Paint3 → TriTruth
+  difference a b = F.triAdd (Paint.paintToTri b)
+    (F.triNeg (Paint.paintToTri a))
+
+  differentNonzero : ∀ {a b} → Grid.DifferentPaint a b →
+    difference a b ≡ F.triZero → ⊥
+  differentNonzero Grid.redGreen ()
+  differentNonzero Grid.greenRed ()
+  differentNonzero Grid.redBlue ()
+  differentNonzero Grid.blueRed ()
+  differentNonzero Grid.greenBlue ()
+  differentNonzero Grid.blueGreen ()
+
+  nonzeroDifferent : (a b : Paint.Paint3) →
+    (difference a b ≡ F.triZero → ⊥) → Grid.DifferentPaint a b
+  nonzeroDifferent Paint.red Paint.red h with h refl
+  ... | ()
+  nonzeroDifferent Paint.red Paint.green h = Grid.redGreen
+  nonzeroDifferent Paint.red Paint.blue h = Grid.redBlue
+  nonzeroDifferent Paint.green Paint.red h = Grid.greenRed
+  nonzeroDifferent Paint.green Paint.green h with h refl
+  ... | ()
+  nonzeroDifferent Paint.green Paint.blue h = Grid.greenBlue
+  nonzeroDifferent Paint.blue Paint.red h = Grid.blueRed
+  nonzeroDifferent Paint.blue Paint.green h = Grid.blueGreen
+  nonzeroDifferent Paint.blue Paint.blue h with h refl
+  ... | ()
+
+  graphTensionNonzero : ∀ {G : Graph.RelGraph}
+    (h : Graph.GraphHom G Grid.paintPalette)
+    {u v : Graph.Vertex G} → Graph.Adj G u v →
+    difference (Graph.onVertex h u) (Graph.onVertex h v) ≡ F.triZero → ⊥
+  graphTensionNonzero h edge = differentNonzero (Graph.preservesAdj h edge)
+
+  -- Prime-field residue zero is tri-low, but the centered positional
+  -- zero is Trit.zer, not the least rank digit. Preserve both tags.
+  residueToBalanced : TriTruth → Trit.Trit
+  residueToBalanced tri-low = Trit.zer
+  residueToBalanced tri-mid = Trit.pos
+  residueToBalanced tri-high = Trit.neg
+
+  balancedToResidue : Trit.Trit → TriTruth
+  balancedToResidue Trit.neg = tri-high
+  balancedToResidue Trit.zer = tri-low
+  balancedToResidue Trit.pos = tri-mid
+
+  balancedWord : ∀ {n} → V n → Vec Trit.Trit n
+  balancedWord [] = []
+  balancedWord (a ∷ as) = residueToBalanced a ∷ balancedWord as
+
+  residueWord : ∀ {n} → Vec Trit.Trit n → V n
+  residueWord [] = []
+  residueWord (a ∷ as) = balancedToResidue a ∷ residueWord as
+
+  residueRoundTrip : ∀ {n} (as : V n) →
+    residueWord (balancedWord as) ≡ as
+  residueRoundTrip [] = refl
+  residueRoundTrip (tri-low ∷ as) = cong (tri-low ∷_) (residueRoundTrip as)
+  residueRoundTrip (tri-mid ∷ as) = cong (tri-mid ∷_) (residueRoundTrip as)
+  residueRoundTrip (tri-high ∷ as) = cong (tri-high ∷_) (residueRoundTrip as)
+
+  dualRank : ∀ {n} → V n → Fin.Fin (Rank.pow3Right n)
+  dualRank as = Rank.rankWord (balancedWord as)
+
+  dualUnrank : (n : Nat) → Fin.Fin (Rank.pow3Right n) → V n
+  dualUnrank n i = residueWord (Rank.unrankWord n i)
+
+  dualRankRoundTrip : ∀ {n} (as : V n) → dualUnrank n (dualRank as) ≡ as
+  dualRankRoundTrip as = trans
+    (cong residueWord (Rank.unrankRankWord (balancedWord as)))
+    (residueRoundTrip as)
+
+  centeredFourRank : Fin.toℕ
+    (dualRank (tri-low ∷ tri-low ∷ tri-low ∷ tri-low ∷ [])) ≡ 40
+  centeredFourRank = refl
