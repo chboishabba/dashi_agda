@@ -2190,5 +2190,23 @@
     "verification": "locally executed finite rational controls; inherited periodic UV analytical proof and formal verification pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P74BufferedQuotientResponse": {
+    "entry": "2d88ba84420b73bc7fd70569759322d597497cdc",
+    "proof": "Docs/physics/YMClayTerminalBufferedQuotientResponse20261208.md",
+    "regression": "scripts/check_ym_buffered_quotient.py",
+    "scriptBlob": "c0d85a37139dbda0f89032600442e10573982869",
+    "exactChecks": 5050,
+    "supplemental": {
+      "regression": "scripts/check_ym_quotient_uv_overlap.py",
+      "blob": "a7f139affb6fd483322db5c850be2e05e4213176",
+      "exactChecks": 1698,
+      "numericalReferenceChecks": 3
+    },
+    "scope": "full exterior collar-integrated W_C, actual projected-mark variance split and conditional redraw; microscopic detector O_C<=C(1+d)^16 R^-2, thin-collar full-domain obstruction conditional on inherited UV theorem",
+    "remaining": "actual calibrated weighted physical-scale full law, sufficiently renormalized/conditional local variance or direct strict common physical exponent; native correspondence and independent acceptance",
+    "verification": "finite exact controls and Gaussian-reference quadrature; no independent verification of analytical UV input, no continuous Wilson integration or kernel",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
