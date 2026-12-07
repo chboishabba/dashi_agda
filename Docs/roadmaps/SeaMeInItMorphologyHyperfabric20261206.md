@@ -200,3 +200,111 @@ body-cloth identity.
 These are new proof sources, not kernel-checked or physically validated.
 No actual body/ROM/material composition instance or loom program was
 executed by this tranche. No SLR dependency or CI was requested.
+
+
+## 2026-12-07 — Reconciled P0 terminal plan: actual three independent results
+
+Authority: JMD / DASHI mathematical constructions and SeaMeInIt product
+contract; external prior art remains attributed. This updates the existing
+G1–G9 ledger, not a new architecture. Preserve G6 representation/A-B and
+G7 return/cut obligations as well as the newer coarse-fine chart work.
+PR #1578 is the proof branch; SeaMeInIt #77 is the product branch.
+Reopened both heads and the base/master owners. PR #1291 was inspected for
+changed-file donors, but the returned list is capped at 3000 and does not
+establish exhaustive absence of a lemma elsewhere in that branch. PR #1560
+is a computation/history donor, not a physical shell solver.
+PR #690 owns proof-carrying Jacquard motifs; #838 dimensional textile
+mechanics; #842 stitch operational semantics, equilibrium, slip, bending,
+calibration and fracture. Do not recreate these owners.
+
+### Written this tranche
+
+- SeaMeInItDomainHyperfabricExact (4c9937ae, 6300533a) instantiates
+  TypedHyperfabricCompositionExact through inhabited site and site/history
+  ports. Component internal hyperedges survive; assemble and project the
+  three independent sections; actual reference/kinematic payload agreement
+  at every index. Contact is a relation over distinct body/cloth identities
+  with a history and evidence, not a shared permanent address. Actual
+  anatomical edge and history incidence, physical payloads and global
+  contact solving remain producer obligations.
+- SeaMeInItBoundaryConditionedSearchExact (b0ef6aff) supplies the exact
+  conditional minimum over a declared nonempty finite family of feasible
+  boundary states, with two independent local candidate families at each
+  boundary. Local minima lower the same-interface costs; selecting the
+  least conditioned cost gives a global bound over the declared family.
+  Reverse specimen: left costs (0,4), right (5,0); independent minima
+  cannot be joined, true admissible minimum is 4. This is NOT proof of
+  decomposition of a general contact/shell objective. For a nonseparable
+  term retain its state in the separator or explicitly evaluate it.
+- Existing validation root SeaMeInItGovernance imports both new modules,
+  named composition and spatial Jacquard controls (14ed2f1d).
+- Product #77: spatial weave patch uses positive nonuniform cell widths and
+  pick lengths, actual chart coordinate centres, feed/relaxed forces
+  independently retained; does not claim arbitrary machine-local pitch.
+  Joint finite comparison enumerates complete cut × material × rest-chart
+  designs under the same admitted motions and hard response gate. The
+  actual winning evaluation is consumed without rerunning callbacks.
+- Existing orthotropic Green-strain energy now yields reference membrane
+  resultant S=dW/dE and world-frame current resultant F S F^T/J, J =
+  sqrt(det(F^T F)), both N/m. For W=1/2(kw e11^2+kf e22^2+
+  2c e11 e22+ks gamma^2), gamma=2e12, symmetric contraction gives
+  S11=kw e11+c e22, S22=kf e22+c e11, S12=ks gamma. An objective
+  minimizing strain energy alone rewards soft materials; support/response
+  is a separate constraint. This is a source derivation and numerical
+  model, not a kernel-checked real derivative or pressure prediction.
+
+### Terminal deliverables and decisive remaining welds
+
+| Gate | Reuse / written | Exact remaining proof + product work | Acceptance artifact |
+|---|---|---|---|
+| G1 capture | PR71 cameras/Jacobian, differential response and nuisance profiling | prove/measure nonlinear consumer bound incl. camera/pose nuisance and local uncertainty; source acquisition for actual carrier | source-bound independent view/scan comparison, crown/skull checkpoints, no unauthorized fit promotion |
+| G2 baseline | actual final-byte rank/incidence validation, parent-relative rig and reference representation | geometric registration with scale/orientation and tissue uncertainty; constrain only supported anatomy, fix actual goblin root cause | accepted baseline mesh, real comparison, subcarrier coverage and explicit uncertainties |
+| G3 atlas | material fibre, ordered corner rechart, typed domain ports | actual source-face barycentric transport across remesh and inserted domains; coverage and overlap transition cocycles, tangent/normal orientation; sufficient residual bound per consumer | personal address atlas with roundtrip and source-to-target correspondence evidence |
+| G4 ROM | PDA/coupled ROM grammar, sample-vs-history and gate inversion | actual anatomical/rig/contact/task constraints, time/history where needed, continuous enclosure or measured sample scope | admitted personal L0/L1/L2 corpus and consumer-relative L3 convergence, not averaged embedding |
+| G5 demand | three kernels, pointwise reduction, new independent domain composition, dimensional textile donors | actual reference/kinematic port payloads; W-weighted projection Gram and residual, peak/tensor/history transport; target vs achieved support/thermal fields, calibrated contact response | reusable queryable body/ROM/demand operator and per-history source/readback, physical quantities only in domain of calibration |
+| G6 coarse geometry / representation | sphere BT369, exact nine-child pruning, previous A/B material transfer and rechart owners | bind actual global chart cover and orientation; vector/multichannel residual bounds, common refinement and separator states; real same-frame A/B readback, compare measured projection and map distortion | whole-carrier coarse solve with reopenable fine coordinates and bounded consumer loss, no starburst or unsupported inverse |
+| G7 topology and return | cut-corner materialization, finite oracle, ordered source paths, conditioned search theorem | generate actual whole-domain candidates via 369/PDA, preserve oriented seams and corners, complete cut-family scope and conservative history footprint; reverse selected paths and compare actual A/B | selected whole topology, valid chart cover and seams, no preset panel count, compare feasible competitors |
+| G8 material/rest geometry | membrane energy and resultant, joint design enumeration, spatial weave bind, stitch/finite equilibrium/slip/failure | connect coupon-calibrated nonlinear anisotropic law, contact balance and heat; impose support vs pressure bounds, interface traction/heat continuity, relaxation/crimp and machine feasibility; geometric shaping, ordered seam chains and allowance/notch constraints | real edit-ready 3D assembly and candidate cut/knit/weave files; P0 distortion and P2 foldover discrimination; common objective and hard gates |
+| G9 manufacturing | existing pattern model and original adaptive-suit modules | calibrated fixture and fabricated comparisons, closure/donning, pressure/friction, ROM, thermal, fatigue, module safety, cost and repair | SVG/DXF/PDF + CAD/manufacturing instructions, BOM and physical validation before deployment |
+
+Critical path for the personalized terminal: G1/G2 -> G3/G4 -> G5 ->
+G6/G7/G8 -> G9. Parallel path: use independently admitted analytic
+or measured controlled carriers to develop G3–G8 without pretending to
+repair the personal capture. Do not hold all design work hostage to a
+licensed asset. G9 cannot be promoted on synthetic controls. Do not weaken
+the owner's main-branch rejection; actual Afflec baseline, licensed model
+and full integration remain unpaid.
+
+### High-alpha prior-art calibration
+
+- Nico Pietroni, Corentin Dumery, Raphael Falque, Mark Liu, Teresa
+  Vidal-Calleja, Olga Sorkine-Hornung, Computational Pattern Making from
+  3D Garment Models (2022), DOI 10.1145/3528223.3530145: anisotropic
+  flattening, darts and seam matching baseline.
+- Katja Wolff et al., Designing Personalized Garments with Body Movement
+  (2023), DOI 10.1111/CGF.14728: movement-aware shape, then fabrication.
+- Andebet Kassaw and Million Ayele, Effect of Weft Yarn Type and Weaving
+  Parameters on Surface Roughness and Drapeability of Woven Fabric
+  (2024), DOI 10.1080/15440478.2024.2334410: interacting weave controls.
+- Krishma Singal, Michael S. Dimitriyev, Sarah E. Gonzalez, A. Patrick
+  Cachine, Sam Quinn, Elisabetta A. Matsumoto, Programming mechanics in
+  knitted materials, stitch by stitch (2024), DOI 10.1038/s41467-024-46498-z:
+  stitch topology and yarn are distinct controls, variable rigidity and
+  seamless interfaces; reuse as coupon model donor, no universal law.
+- Nikoletta Christidi, Christian Louter, Mariana Popescu, Designing
+  tailored knitted textiles using nonlinear Force Density Method (2026,
+  12 January), DOI 10.1007/s44223-025-00111-5: constrained form finding,
+  empirical architecture/force-density mapping and fabricated graded
+  textile. Load- and boundary-specific scalar force density is not a
+  general wearable stiffness tensor. Reuse inverse/forward comparator,
+  not the numerical thresholds of an architectural membrane.
+
+Local execution: exact spatial_weave.py Git blob b86550f8 (four isolated
+controls passed). Extracted MembraneLaw + metric_response source from
+joint_metric.py blob 7918ddc4 matched 4535 chars, FNV32 d35e719c: four
+isolated controls passed (resultant, derivative, objectivity, contrast).
+At extension 1.2, current resultants 0.0264 and 1.056 N/m for synthetic
+soft/stiff laws. Derivative 0.5279999999441287 vs 0.528 J per unit stretch.
+These are not an integration run or human support threshold. Agda kernel,
+full suite, real body/ROM and fabrication were not run. No SLR/CI. No
+claim of full P0 closure.
