@@ -1,5 +1,13 @@
 # Terminal Clay YM complete remaining-obligation ledger — 2026-12-04
 
+## 7 December 2026 — P.22 BBLR v7 ingress / fixed physical cube alternative
+
+[Proof and provenance](../physics/YMClayTerminalCubeSplitPhysicalSupport20261207.md). BBLR = Bhattacharjee, Bhattacharya, Lockwood, Romanov, *One Cube Estimate Implies the Yang–Mills Mass Gap*, v7, 4 Nov 2026, https://hexagonmath.org/2610.00341v7; code v4.37.0 at anaxia-research/4Y-M 0dd5192d35e17002836d6b2eda9680e599c5e013, archived DOI 10.5281/zenodo.23992883. Read actual Def.62, Thms 64,66,100,101,114, Prop.109, relevant limitations, and pinned AveragedCondition.lean. Auxiliary averaged cube refresh BP differs from physical H, P.21 internal-edge cube and stronger Dobrushin row condition. BBLR torus-first transfer theorem does not directly apply to donor mesh-first extraction.
+
+New DASHI P.60–63: exact joint orthogonal split reused; weighted exterior leakage yields E'>=Phi/2+q²/(q+2eta²) C, q=1-rho², eta=rho sqrt(R C_F)/n'^2. At matched physical cube size, uniform C_F and bounded sums rho²,eta² suffice for the coarse split product, not linear eta loss; actual tuned (F),(X),(D), coarsest H1 and incidence remain unpaid. P.64–66 direct finite-periodic auxiliary chain comparison uses schedule-only dependency events, physical-support cube counts and L² norms. This can transport BP through donor ordered limits IF actual uniformly bounded Euclidean L² calibrated word or matched replacement is established; OS norm not interchangeable. Shrinking P.21 boxes cannot have common positive global BP on the nontrivial ordered family (polynomial mark bounds + superpolynomial correlation decay would force trivial separated trace). Do not require this alternative in addition to P.59/P.15 or direct selected P.3/P.45. 18242 exact local finite checks PASS, script blob c1ccd029cc3a762f91b8b0b93d85b6ebaaf3fbf6. Agda source-written, no kernel/continuous integration, both Clay flags false. A/C reviewed donor retained; native and OPE acceptance separate.
+
+
+
 ## 7 December 2026 — controlling Clay P0: reviewed A/C, B only; P.21 surface-relative band and retained window
 
 [Actual P.21 proof, exact remaining welds and acceptance](../physics/YMClayTerminalSurfaceRelativeLowBand20261207.md). Reconciled #1557 394b6de0, master 93c2af06, #1536 4a6e4cca, #1444 9e51dfa5, #1573 6ea8bb49, #1567 bb8dd571, #1556 61bb918a, #1291 e637a9a2. This route supersedes historical ledger wording requiring independent A/C reconstruction as mandatory Clay P0: reviewed donor A and required intrinsic C at assessed scope retained on one witness, broader/native correspondence and OPE replay separate. B remains the sole new physical endpoint; no independent formal or Clay promotion.

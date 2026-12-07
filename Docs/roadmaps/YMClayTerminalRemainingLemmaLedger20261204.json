@@ -1426,5 +1426,31 @@
     "reviewedC": "retained at assessed scope; same-witness OPE replay/native separate",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P22": {
+    "entry": "1b7d95d255bd0cbd09fc61818d03425080404372",
+    "proof": "Docs/physics/YMClayTerminalCubeSplitPhysicalSupport20261207.md",
+    "donor": {
+      "paper": "https://hexagonmath.org/2610.00341v7",
+      "authors": [
+        "Deep Bhattacharjee",
+        "Ushashi Bhattacharya",
+        "James Montgomery Lockwood",
+        "Tristan Romanov"
+      ],
+      "release": "v4.37.0",
+      "commit": "0dd5192d35e17002836d6b2eda9680e599c5e013",
+      "leanBlob": "ca3fea2d79f3d6a10fb4dc916116c3fd65638dc6",
+      "archive": "10.5281/zenodo.23992883"
+    },
+    "regression": "scripts/check_ym_cube_split_physical_support.py",
+    "scriptBlob": "c1ccd029cc3a762f91b8b0b93d85b6ebaaf3fbf6",
+    "checks": 18242,
+    "verification": "local exact finite controls; Agda scalar body and analytic proof written; no kernel or continuous integration",
+    "split": "P.60–63: squared leakage tower suffices under actual F/X/D and geometry",
+    "periodic": "P.64–66: physical support and L2 schedule comparison; actual uniform Euclidean word L2 or matched replacement missing",
+    "remainingB": "actual F/X/D, coarsest fixed-physical retained BP, selected order attachment if using BBLR path; alternatives P.59/P.15 or P.3/P.45",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }

@@ -2114,3 +2114,8 @@ This is a genuine reverse-solve localization on the actual low stationary transf
 ## P.21 — surface-relative low band and retained visibility (7 December)
 
 See [the full proof and exact remaining source cut](YMClayTerminalSurfaceRelativeLowBand20261207.md). This extends P.20.5 to surface-excess sparse events, improves the two-ended projection, and weakens the residual side of P.15 to low-band visibility. No mass gap or selected stationary correspondence proved.
+
+
+## P.22 — BBLR fixed-physical-cube cross-weld (7 December)
+
+See [actual source, attribution, split and finite-periodic support comparison](YMClayTerminalCubeSplitPhysicalSupport20261207.md). The weighted joint split permits squared leakage accumulation; uniform tuned producers, retained BP and actual Euclidean L² mark or reflected/order weld still required. No positive mass or kernel promotion.

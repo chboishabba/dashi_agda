@@ -538,3 +538,59 @@ twoBoundaryLossNumerator : ∀ u v →
 twoBoundaryLossNumerator = ℚRing.solve-∀
 
 -- No positive physical margin or kernel acceptance is asserted here.
+
+------------------------------------------------------------------------
+-- P.22: BBLR, One Cube Estimate Implies the Yang–Mills Mass Gap, v7
+-- (Bhattacharjee, Bhattacharya, Lockwood, Romanov, 2026),
+-- Definition 99 and Theorems 100–101, 114. DOI archive
+-- 10.5281/zenodo.23992883; release 0dd5192d35e17002836d6b2eda9680e599c5e013.
+-- DASHI: weighted exterior-loss optimization and direct scalar weld.
+-- No BP, conditional fibre estimate, physical gap or kernel promotion.
+------------------------------------------------------------------------
+
+cubeWeightedSplitSlack : ∀ d x y →
+  d * ((y - x) * (y - x))
+    - (1ℚ - d) * d * (y * y)
+    + (1ℚ - d) * (x * x)
+  ≡ (d * y - x) * (d * y - x)
+cubeWeightedSplitSlack = ℚRing.solve-∀
+
+-- Division-free identity for the choice delta=2 eta²/(q+2 eta²).
+cubeSquaredLeakageBudget : ∀ q eta →
+  (q + Pullback.two * eta * eta) * q
+    - (Pullback.two * eta * eta) * q
+  ≡ q * q
+cubeSquaredLeakageBudget = ℚRing.solve-∀
+
+-- Reuse the existing nonnegative scaling lemma. Coarse variance lower
+-- is wc*p<=coarse; fine joint split is r*a+c*coarse<=fine.
+-- A chosen common floor w must be <=r and <=c*wc.
+cubeJointSplitPullback :
+  ∀ w r c wc a p coarse fine →
+  0ℚ ≤ a → 0ℚ ≤ p → 0ℚ ≤ c →
+  w ≤ r → w ≤ c * wc →
+  wc * p ≤ coarse →
+  r * a + c * coarse ≤ fine →
+  w * (a + p) ≤ fine
+cubeJointSplitPullback w r c wc a p coarse fine an pn cn wr ww cp joint =
+  let
+    ra : w * a ≤ r * a
+    ra = subst (λ upper → w * a ≤ upper)
+           (ℚP.*-comm a r)
+           (subst (λ lower → lower ≤ a * r)
+             (ℚP.*-comm a w) (scaleNonnegativeLeft a an wr))
+    wp : w * p ≤ c * (wc * p)
+    wp = subst (λ upper → w * p ≤ upper)
+           (ℚRing.solve-∀ p c wc)
+           (subst (λ lower → lower ≤ p * (c * wc))
+             (ℚP.*-comm p w) (scaleNonnegativeLeft p pn ww))
+    cc : w * p ≤ c * coarse
+    cc = ℚP.≤-trans wp (scaleNonnegativeLeft c cn cp)
+    joined : w * a + w * p ≤ r * a + c * coarse
+    joined = ℚP.+-mono-≤ ra cc
+  in ℚP.≤-trans
+       (subst (λ lower → lower ≤ r * a + c * coarse)
+         (sym (ℚRing.solve-∀ w a p)) joined)
+       joint
+
+-- End P.22 scalar bodies; exact-head Agda acceptance pending.
