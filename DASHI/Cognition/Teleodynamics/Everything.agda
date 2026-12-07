@@ -129,3 +129,6 @@ import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
 import DASHI.Analysis.BishopMachinFiniteHornerOuterLimitExact
 
 import DASHI.Analysis.BishopMachinSelectedCyclotomicExact
+
+-- Original normalized rectangular Fourier conductor and metric labels.
+import DASHI.Cognition.Teleodynamics.T5E8RectangularConductorExact
