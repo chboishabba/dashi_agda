@@ -2167,5 +2167,17 @@
     "verification": "local finite rational controls; inherited regular admission, independent analytical/formal verification pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P72GaugeQuotientCubeVariance": {
+    "entry": "3738c53cf8fd0b0e2ea7daebb16b7f52508543cb",
+    "proof": "Docs/physics/YMClayTerminalGaugeQuotientCubeVariance20261208.md",
+    "regression": "scripts/check_ym_gauge_quotient_cube_variance.py",
+    "scriptBlob": "67dff50a4b98a55231f7321298f2e459230360cf",
+    "exactChecks": 607,
+    "scope": "actual joint exterior orbit variance lower; raw cube gauge mismatch overlap degeneracy; exact gauge quotient variance split and finite nullspace detection; local site-RP joint exterior obstruction",
+    "remaining": "uniform physical quantitative relative lower or full-law weighted gate suppression or direct common exponential marked decay; native dense correspondence and independent acceptance",
+    "verification": "607 exact local finite controls PASS; no continuous Wilson integration or formal kernel; source-written ordinary arguments pending independent review",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
