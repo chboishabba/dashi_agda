@@ -157,8 +157,9 @@ reopenRows : ∀ l p → C.Conductor (height l) (P.depth l) p →
   Σ (H.Four R.Pair) (λ q → H.map4 (Normalized l) q ≡ p)
 reopenRows l (H.four a b c d) (ca , (cb , (cc , cd)))
   with reopenRow l a ca | reopenRow l b cb | reopenRow l c cc | reopenRow l d cd
-... | i , ei | j , ej | k , ek | m , em rewrite ei | ej | ek | em =
-  H.four i j k m , refl
+... | i , ei | j , ej | k , ek | m , em = H.four i j k m ,
+  trans (cong₂ (λ x y → H.four x y (Normalized l k) (Normalized l m)) ei ej)
+    (cong₂ (λ x y → H.four a b x y) ek em)
 
 -- The normalized character is now read as an actual original E8
 -- metric covector, not an unrelated index-space phase.
