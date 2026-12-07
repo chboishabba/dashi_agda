@@ -3553,7 +3553,7 @@ No new acoustic/Fourier native run or sibling changes.
 Current container lacks Cargo, Agda and Lean; no CI. This
 tranche did not re-execute the complete paired-history stack.
 
-## X. Resident nested acquisition and conditioned acoustic consumer
+## Acoustic P8. Resident nested acquisition and conditioned acoustic consumer
 
 [AcousticAdaptive](../../proofs/lean/AcousticAdaptive.lean) writes
 disjoint finite projection additivity, same-frame interval intersection,
