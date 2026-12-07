@@ -157,3 +157,109 @@ evalConv z a b (suc m) n sa sb =
       (transC (A.addCCongruent reflC
         (symC (L.complexMultiplyAssociative z (eval z (shift a) m) (eval z b n))))
         (symC (L.complexMultiplyDistributesRight (real (a zero)) (z *C eval z (shift a) m) (eval z b n)))))
+
+supportUnit : Support 1 unit
+supportUnit zero ()
+supportUnit (suc j) le = ≃-refl
+
+supportTruncate : ∀ a d → Support (suc d) (M.truncate a d)
+supportTruncate a zero zero ()
+supportTruncate a zero (suc j) le = ≃-refl
+supportTruncate a (suc d) zero ()
+supportTruncate a (suc d) (suc j) (s≤ le) = supportTruncate (shift a) d j le
+
+supportScale : ∀ r a k → Support k a → Support k (scale r a)
+supportScale r a k sup j le =
+  ≃-trans (RP.*-cong ≃-refl (sup j le))
+    (let open RP.ℝ-Solver in solve 1 (λ r → r ⊗ Κ 0ℚᵘ ⊜ Κ 0ℚᵘ) ≃-refl r)
+
+supportAdd : ∀ a b m n → Support m a → Support n b → Support (m + n) (add a b)
+supportAdd a b m n sa sb j le =
+  ≃-trans (RP.+-cong (sa j (leTrans (Bound.lePlusLeft m n) le))
+    (sb j (leTrans (Bound.lePlusRight m n) le))) (RP.+-identityˡ 0ℝ)
+
+powerCount : Nat → Nat → Nat
+powerCount d zero = 1
+powerCount d (suc m) = d + powerCount d m
+
+powerSupport : ∀ a d → Support d a → ∀ m → Support (powerCount d m) (D.power a m)
+powerSupport a d sa zero = supportUnit
+powerSupport a d sa (suc m) = supportConv d (powerCount d m) a (D.power a m) sa (powerSupport a d sa m)
+
+evalUnit : ∀ z → eval z unit 1 ≈C oneC
+evalUnit z =
+  transC (A.addCCongruent reflC (L.complexMultiplyRightZero z)) (L.complexAddRightIdentity oneC)
+
+evalPower : ∀ z a d → Support d a → ∀ m →
+  eval z (D.power a m) (powerCount d m) ≈C A.powC (eval z a d) m
+evalPower z a d sa zero = evalUnit z
+evalPower z a d sa (suc m) =
+  transC (evalConv z a (D.power a m) d (powerCount d m) sa (powerSupport a d sa m))
+    (A.mulCCongruent reflC (evalPower z a d sa m))
+
+dividedSupport : ∀ a d → Support d a → ∀ m → Support (powerCount d m) (D.divided a m)
+dividedSupport a d sa m = supportScale (D.factorial m) (D.power a m) (powerCount d m) (powerSupport a d sa m)
+
+evalDivided : ∀ z a d → Support d a → ∀ m →
+  eval z (D.divided a m) (powerCount d m) ≈C F.originalBishopFactorialComplexTerm (eval z a d) m
+evalDivided z a d sa m =
+  transC (evalScale z (D.factorial m) (D.power a m) (powerCount d m))
+    (transC (A.mulCCongruent reflC (evalPower z a d sa m))
+      (realScale (D.factorial m) (A.powC (eval z a d) m)))
+
+-- A conservative finite support bound, constructed by sums rather
+-- than a separate arithmetic closed formula.
+outerCount : Nat → Nat → Nat
+outerCount d zero = 1
+outerCount d (suc m) = outerCount d m + powerCount d (suc m)
+
+outerSupport : ∀ a d → Support d a → ∀ m → Support (outerCount d m) (D.outer a m)
+outerSupport a d sa zero = dividedSupport a d sa zero
+outerSupport a d sa (suc m) =
+  supportAdd (D.outer a m) (D.divided a (suc m)) (outerCount d m) (powerCount d (suc m))
+    (outerSupport a d sa m) (dividedSupport a d sa (suc m))
+
+factorialPrefix : BishopComplex → Nat → BishopComplex
+factorialPrefix z zero = zeroC
+factorialPrefix z (suc m) = factorialPrefix z m +C F.originalBishopFactorialComplexTerm z m
+
+-- Original outer factorial sum evaluated exactly, all finite inner
+-- and outer degrees. This is a finite product theorem, not a limit.
+evalOuter : ∀ z a d → Support d a → ∀ m →
+  eval z (D.outer a m) (outerCount d m) ≈C factorialPrefix (eval z a d) (suc m)
+evalOuter z a d sa zero =
+  transC (evalDivided z a d sa zero)
+    (symC (L.complexAddLeftIdentity (F.originalBishopFactorialComplexTerm (eval z a d) zero)))
+evalOuter z a d sa (suc m) =
+  let
+    p = outerCount d m
+    q = powerCount d (suc m)
+    old = D.outer a m
+    last = D.divided a (suc m)
+  in
+  transC (evalAdd z old last (p + q))
+    (transC (A.addCCongruent
+      (evalPad z old p (p + q) (Bound.lePlusLeft p q) (outerSupport a d sa m))
+      (evalPad z last q (p + q) (Bound.lePlusRight p q) (dividedSupport a d sa (suc m))))
+      (A.addCCongruent (evalOuter z a d sa m) (evalDivided z a d sa (suc m))))
+
+-- Locality of Horner reads, in the same finite coefficient chart.
+evalLocal : ∀ z a b n → (∀ j → suc j ≤ n → a j ≃ b j) → eval z a n ≈C eval z b n
+evalLocal z a b zero eq = reflC
+evalLocal z a b (suc n) eq =
+  A.addCCongruent (realCong (eq zero (s≤ z≤)))
+    (A.mulCCongruent reflC (evalLocal z (shift a) (shift b) n (λ j le → eq (suc j) (s≤ le))))
+
+evalLast : ∀ z a n → eval z a (suc n) ≈C eval z a n +C (real (a n) *C A.powC z n)
+evalLast z a zero =
+  transC (A.addCCongruent reflC (L.complexMultiplyRightZero z))
+    (transC (L.complexAddRightIdentity (real (a zero)))
+      (symC (transC (A.addCCongruent reflC (L.complexMultiplyRightIdentity (real (a zero))))
+        (L.complexAddLeftIdentity (real (a zero))))))
+evalLast z a (suc n) =
+  transC (A.addCCongruent reflC (A.mulCCongruent reflC (evalLast z (shift a) n)))
+    (transC (A.addCCongruent reflC
+      (L.complexMultiplyDistributesLeft z (eval z (shift a) n) (real (a (suc n)) *C A.powC z n)))
+      (transC (symC (L.complexAddAssociative (real (a zero)) (z *C eval z (shift a) n)
+        (z *C (real (a (suc n)) *C A.powC z n))))
+        (A.addCCongruent reflC (swapMul z (real (a (suc n))) (A.powC z n)))))
