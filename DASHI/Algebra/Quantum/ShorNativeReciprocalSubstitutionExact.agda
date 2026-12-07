@@ -5,6 +5,7 @@ module DASHI.Algebra.Quantum.ShorNativeReciprocalSubstitutionExact where
 -- All evaluation and remainder operations stay in the same reduced list.
 open import DASHI.Core.Prelude
 import DASHI.Core.GovernedDiagramCore as G
+import DASHI.Core.GovernedIndexedResidualCubeExact as Cube
 import Agda.Builtin.Bool as ChartBool
 open import Data.List.Base using (length; replicate; _++_; allFin; map; cartesianProductWith)
 import Data.List.Properties as LP
@@ -2336,6 +2337,53 @@ module AtDimension (n : Nat) where
         observe (plusIndex (Fin.toℕ (halfChart x))) ≡
         observe (plusIndex (Fin.toℕ x))
       halfChartConsumer observe x = cong observe (G.commutes squareChartWitness x)
+
+      -- A genuine cube: representative reduction, square observation,
+      -- and arbitrary downstream observation. The upper/lower square
+      -- faces use the same native halfChart; no orientation recovery
+      -- is inferred from a commuting endpoint.
+      observerCube : ∀ {Y : Set} → (Nat → Y) → Cube.Cube
+      observerCube {Y} observe = record
+        { A = Fin.Fin p ; B = Fin.Fin (suc t)
+        ; C = Nat ; D = Nat
+        ; E = Fin.Fin p ; F = Fin.Fin (suc t)
+        ; H = Y ; I = Y
+        ; x00 = halfChart ; x10 = plusIndex
+        ; x01 = halfChart ; x11 = λ y → y
+        ; y00 = Fin.toℕ ; y10 = λ y → plusIndex (Fin.toℕ y)
+        ; y01 = λ x → observe (plusIndex (Fin.toℕ x))
+        ; y11 = λ y → observe (plusIndex (Fin.toℕ y))
+        ; z00 = λ x → x ; z10 = λ y → y
+        ; z01 = λ x → observe (plusIndex x)
+        ; z11 = observe
+        }
+
+      observerFaces : ∀ {Y : Set} (observe : Nat → Y) →
+        Cube.Faces (observerCube observe)
+      observerFaces observe = record
+        { Rxy0 = λ x → Fin.Fin p ; Rxz0 = λ x → Fin.Fin p
+        ; Ryz0 = λ x → Fin.Fin p ; Rxy1 = λ x → Fin.Fin p
+        ; Rxz1 = λ x → Nat ; Ryz1 = λ x → Fin.Fin (suc t)
+        }
+
+      observerExactFaces : ∀ {Y : Set} (observe : Nat → Y) →
+        Cube.ExactFaces (observerCube observe) (observerFaces observe)
+      observerExactFaces observe = record
+        { pxy0 = squareChartWitnessForFace
+        ; pxz0 = G.commutingSquareWitness (λ x → refl)
+        ; pyz0 = G.commutingSquareWitness (λ x → refl)
+        ; pxy1 = G.commutingSquareWitness (halfChartConsumer observe)
+        ; pxz1 = G.commutingSquareWitness (λ x → refl)
+        ; pyz1 = G.commutingSquareWitness (λ x → refl)
+        }
+        where
+          squareChartWitnessForFace =
+            G.commutingSquareWitness halfChartCommutes
+
+      observerAllPaths : ∀ {Y : Set} (observe : Nat → Y) x →
+        Cube.xyz (observerCube observe) x ≡ Cube.zyx (observerCube observe) x
+      observerAllPaths observe x =
+        Cube.xyz-zyx (observerExactFaces observe) x
 
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
