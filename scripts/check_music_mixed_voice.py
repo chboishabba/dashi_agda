@@ -13,6 +13,7 @@ def corr(x, offsets):
     y=x
     for k in offsets: y &= rot(x,-k)
     return y.bit_count()
+
 def pair(x): return tuple(corr(x,(k,)) for k in range(7))
 def cover_search(masks, full, budget):
     # branch on a still-uncovered collision with fewest available separators.
@@ -59,6 +60,11 @@ def main():
     for x in T: fibres[pair(x)].append(x)
     pairs=[p for f in fibres.values() for p in combinations(f,2)]
     assert len(pairs)==189
+    triad_pairs=[(x,y) for x,y in pairs if x.bit_count()==3]
+    families=[{o for o in combinations(range(1,12),2) if corr(x,o)!=corr(y,o)} for x,y in triad_pairs]
+    assert len(families)==7 and all(len(s)==6 for s in families)
+    assert len(set.union(*families))==42
+    print('PASS seven disjoint cubic separator families, 42 distinct coordinates')
     full=(1<<len(pairs))-1
     queries={}
     for n in range(2,12):
