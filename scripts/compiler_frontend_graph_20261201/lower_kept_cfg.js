@@ -1,9 +1,10 @@
 // Strict subset of Blaze D119's actual printed, verified Kept BodyRef.
 // The raw record and its type table remain the authority; this readout is
 // admitted only within the captured manifest. No parser of arbitrary Rust.
-const {validate}=require("./cfg_wire");
+const {validate}=require("./cfg_wire"),Wide=require("./wide_scalar_chart");
 const need=(b,m)=>{if(!b)throw Error(m)};
-function lower(body,table,{linked=false,guarded=false}={}){
+function lower(body,table,{linked=false,guarded=false,wide=false,pointerBits=null}={}){
+ need(!wide||(!linked&&!guarded),"wide call/memory ABI not yet admitted");
  need(typeof body==="string"&&body.length<=1048576&&typeof table==="string"&&table.length<=1048576,"body bounds");
  const types=new Map(),typeRows=new Map(),lists=new Map(),locals=[],localTypes=[],constants=[],blocks=new Map();
  for(const l of table.split(/\r?\n/)){
@@ -17,6 +18,7 @@ function lower(body,table,{linked=false,guarded=false}={}){
  const small=(s,cap)=>{let n=Number(s);need(Number.isSafeInteger(n)&&n>=0&&n<=cap,"index bound");return n};
  function type(id){let k=types.get(small(id,1000000));need(k!==undefined,"unknown type")}
  function u8(id){need(types.get(small(id,1000000))===true,"not a resolved u8 type")}
+ function scalar(id){type(id);return Wide.scalar(typeRows.get(+id),pointerBits)}
  for(const raw of body.split(/\r?\n/)){
   if(!raw.trim())continue;
   let m=raw.match(/^bb(\d+):$/);
@@ -37,7 +39,9 @@ function lower(body,table,{linked=false,guarded=false}={}){
    locals.push(kind);localTypes.push(+m[2]);continue;
   }
   m=raw.match(/^const c(\d+) = scalar 0x([0-9a-f]+): t(\d+)$/);
-  if(m){need(+m[1]===constants.length&&constants.length<256&&m[2].length<=2,"constant row");u8(m[3]);constants.push(parseInt(m[2],16));continue}
+  if(m){need(+m[1]===constants.length&&constants.length<256&&m[2].length<=(wide?32:2),"constant row");
+   if(wide){const t=scalar(m[3]),value=BigInt("0x"+m[2]);need(value<(1n<<BigInt(t.width)),"wide constant range");constants.push({type:t,value})}
+   else{u8(m[3]);constants.push(parseInt(m[2],16))}continue}
   throw Error("unsupported declaration: "+raw);
  }
  need(locals.length&&blocks.size&&blocks.has(0),"missing body");
@@ -53,14 +57,15 @@ function lower(body,table,{linked=false,guarded=false}={}){
    tuples.set(i,{value,flag});
   }
  }else if(linked){localTypes.forEach(u8)}
+ if(wide)localTypes.forEach(scalar);
  const R=locals.length,parsed=new Map(),totalRef={value:0};
  const local=s=>{let i=small(s,R-1);return i};
  function operand(s){
-  let field=s.match(/^copy _([0-9]+)\.0:t(\d+)$/);if(field){const li=local(field[1]);
+  let field=s.match(/^copy _([0-9]+)\.0:t(\d+)$/);if(field){need(!wide,"wide projected operand");const li=local(field[1]);
    if(guarded)need(tuples.has(li)&&tuples.get(li).value===+field[2],"checked value projection");
    else need(!linked,"projected operand in linked body");
    return {reg:li,move:false,constant:false};}
-  let m=s.match(/^(copy|move) _(\d+)$/);if(m){const li=local(m[2]);u8(localTypes[li]);return {reg:li,move:m[1]==="move",constant:false};}
+  let m=s.match(/^(copy|move) _(\d+)$/);if(m){const li=local(m[2]);if(wide)scalar(localTypes[li]);else u8(localTypes[li]);return {reg:li,move:m[1]==="move",constant:false};}
   m=s.match(/^const c(\d+)$/);need(m&&constants.length,"operand");return {reg:R+small(m[1],constants.length-1),move:false,constant:true};
  }
  for(const [id,lines] of blocks){
@@ -69,8 +74,12 @@ function lower(body,table,{linked=false,guarded=false}={}){
    need(++totalRef.value<=4096,"statement cap");const {s,origin}=lines[i];let m,r;const o="blaze:bb"+id+":"+i+"@"+origin;
    if((m=s.match(/^(?:live|dead) _(\d+)$/)))r={op:"kill",dst:local(m[1]),reads:[]};
    else if((m=s.match(/^fakeread _(\d+)$/)))r={op:"read",reads:[{reg:local(m[1]),move:false,constant:false}]};
-   else if((m=s.match(/^_(\d+) = tuple t\d+\(\)$/))){need(!linked&&!guarded,"unsupported tuple initialization");r={op:"nop",reads:[]};}
+   else if((m=s.match(/^_(\d+) = tuple t\d+\(\)$/))){need(!wide&&!linked&&!guarded,"unsupported tuple initialization");r={op:"nop",reads:[]};}
+   else if(wide&&(m=s.match(/^_(\d+) = (add|sub)\((.+), (.+)\)$/))){
+    r={op:m[2],dst:local(m[1]),reads:[operand(m[3]),operand(m[4])]};
+   }
    else if((m=s.match(/^_(\d+) = (checked )?add\((.+), (.+)\)$/))){
+    need(!wide,"checked wide arithmetic requires exact fault and assertion transport");
     if(m[2]&&guarded){
      const dst=local(m[1]),t=tuples.get(dst);need(t&&!tupleDefs.has(dst),"unique checked tuple");
      const guard=lines[i+1]?.s.match(/^assert copy _(\d+)\.1:t(\d+) == false, overflow_add\((.+), (.+)\) then bb(\d+) unwind continue$/);
@@ -84,7 +93,7 @@ function lower(body,table,{linked=false,guarded=false}={}){
     }
    }
    else if((m=s.match(/^assert copy _(\d+)\.1:t\d+ == false, overflow_add\(copy _(\d+), copy _(\d+)\) then bb(\d+) unwind continue$/))){
-    need(!linked&&!guarded,"unmatched checked assert");local(m[1]);u8(localTypes[local(m[2])]);u8(localTypes[local(m[3])]);r={op:"goto",targets:[small(m[4],blocks.size-1)],reads:[]};
+    need(!wide&&!linked&&!guarded,"unmatched checked assert");local(m[1]);u8(localTypes[local(m[2])]);u8(localTypes[local(m[3])]);r={op:"goto",targets:[small(m[4],blocks.size-1)],reads:[]};
    }
    else if((m=s.match(/^_(\d+) = (.+)$/)))r={op:"copy",dst:local(m[1]),reads:[operand(m[2])]};
    else if(linked&&(m=s.match(/^call fn k(0|[1-9a-f][0-9a-f]{0,31})<\d+,0>\(([^()]*)\) -> _(\d+) then bb(\d+) unwind continue$/))){
@@ -103,9 +112,10 @@ function lower(body,table,{linked=false,guarded=false}={}){
  const reachable=new Set([0]),pred=Array.from({length:blocks.size},()=>[]);for(const [id,rs] of parsed)for(const t of rs.at(-1).targets)pred[t].push(id);
  const queue=[0];for(let k=0;k<queue.length;k++)for(const t of parsed.get(queue[k]).at(-1).targets)if(!reachable.has(t)){reachable.add(t);queue.push(t)}
  const initial=new Set(Array.from({length:args},(_,i)=>i+1)),all=new Set(Array.from({length:R},(_,i)=>i));let ins=Array.from({length:blocks.size},()=>new Set(all)),outs=Array.from({length:blocks.size},()=>new Set(all));
- function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="add"||r.op==="checkedAdd"||r.op==="call")state.add(r.dst)}return state}
+ function transfer(id,entry,check){const state=new Set(entry);for(const r of parsed.get(id)){for(const x of r.reads){if(!x.constant){if(check)need(state.has(x.reg),"uninitialized/moved local "+r.origin);if(x.move)state.delete(x.reg)}}if(r.op==="kill")state.delete(r.dst);if(r.op==="copy"||r.op==="add"||r.op==="sub"||r.op==="checkedAdd"||r.op==="call")state.add(r.dst)}return state}
  const eq=(a,b)=>a.size===b.size&&[...a].every(x=>b.has(x));let changed=true,rounds=0;while(changed){need(++rounds<=R*blocks.size+2,"init fixed-point bound");changed=false;for(let i=0;i<blocks.size;i++){if(!reachable.has(i))continue;let incoming=pred[i].filter(p=>reachable.has(p)).map(p=>outs[p]);if(i===0)incoming.push(initial);need(incoming.length,"no incoming");let entry=new Set([...all].filter(x=>incoming.every(s=>s.has(x))));let exit=transfer(i,entry,false);if(!eq(ins[i],entry)||!eq(outs[i],exit))changed=true;ins[i]=entry;outs[i]=exit}}
  for(const i of reachable){need(parsed.get(i).at(-1).op!=="unreachable","reachable unreachable terminator");transfer(i,ins[i],true)}
+ if(wide)return Wide.lowerParsed({localTypes:localTypes.map(scalar),constants,args,parsed,blocks:blocks.size});
  const starts=[];let cursor=constants.length;for(let i=0;i<blocks.size;i++){starts[i]=cursor;cursor+=parsed.get(i).length}
  const rows=[],origins=[],calls=[];const edge=(target=0,phi=[])=>({target,phi});const row=(op,dst=0,a=0,b=0,literal=0,yes=edge(),no=edge())=>({op,dst,a,b,literal,yes,no});
  for(let i=0;i<constants.length;i++){rows.push(row("constant",R+i,0,0,constants[i],edge(i+1)));origins.push("blaze:constant:"+i)}
