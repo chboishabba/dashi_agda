@@ -433,3 +433,69 @@ module FunctionalMotif where
     Golay.countWeight 12 Golay.allCodewords ≡
       Weight.coefficient12 Weight.ternaryGolayWeightEnumerator
   originalGolayFullSupport = Weight.coefficient12Computed
+
+
+-- §101: exact signed contraction in the original F3 carrier.
+-- The active coordinates are actual nonzero information-set entries.
+module PrimalSignedContraction where
+  open import Agda.Builtin.Bool using (Bool; false; true)
+  open import Data.Empty using (⊥)
+  open import Data.Unit using (⊤; tt)
+  import DASHI.Core.RecoverableQuotientCompositionExact as R
+  open FunctionalMotif using (reference; xorB)
+
+  record SignedPair (s : Bool) : Set where
+    constructor signedPair
+    field
+      left right : Bool
+      nonzero : F.triAdd (reference left)
+        (F.triMul (reference s) (reference right)) ≡ tri-low → ⊥
+  open SignedPair
+
+  -- The coefficient sign is fixed by the original linear form.
+  -- Every admitted pair has exactly one retained sign.
+  reopenPair : (s x : Bool) → SignedPair s
+  reopenPair false false = signedPair false false (λ ())
+  reopenPair false true = signedPair true true (λ ())
+  reopenPair true false = signedPair false true (λ ())
+  reopenPair true true = signedPair true false (λ ())
+
+  reopenPairExact : ∀ s (p : SignedPair s) →
+    right (reopenPair s (left p)) ≡ right p
+  reopenPairExact false (signedPair false false h) = refl
+  reopenPairExact false (signedPair false true h) with h refl
+  ... | ()
+  reopenPairExact false (signedPair true false h) with h refl
+  ... | ()
+  reopenPairExact false (signedPair true true h) = refl
+  reopenPairExact true (signedPair false false h) with h refl
+  ... | ()
+  reopenPairExact true (signedPair false true h) = refl
+  reopenPairExact true (signedPair true false h) = refl
+  reopenPairExact true (signedPair true true h) with h refl
+  ... | ()
+
+  -- Avoid equality of arbitrary proof functions: recover the actual
+  -- coordinate pair, not proof irrelevance. The generic quotient
+  -- owner can therefore be used without extra axioms.
+  PairCoordinates : Set
+  PairCoordinates = Bool
+
+  signedCoordinateProjection : (s : Bool) →
+    R.ExactRecoverableProjection PairCoordinates PairCoordinates
+  signedCoordinateProjection s = R.exactRecoverableProjection
+    ⊤ (xorB s) (λ _ → tt) (λ x _ → xorB s x) inverse
+    where
+    inverse : (x : Bool) → xorB s (xorB s x) ≡ x
+    inverse x with s | x
+    ... | false | false = refl
+    ... | false | true = refl
+    ... | true | false = refl
+    ... | true | true = refl
+
+  -- At the same chronological cut, the future is the same vector.
+  -- Matching the complete crossing residual is sufficient; matching
+  -- an unrelated scalar checksum is not.
+  sameContinuation : ∀ {n} (p q suffix : V n) →
+    p ≡ q → addV p suffix ≡ addV q suffix
+  sameContinuation p q suffix e = cong (λ t → addV t suffix) e
