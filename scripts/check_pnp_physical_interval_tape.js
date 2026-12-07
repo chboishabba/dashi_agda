@@ -88,6 +88,61 @@ function run(Q,input,{start=7,cap=1000000000,width=128,observe=null,stop=null}={
  ck(h>=start&&T.get(start-1)==="outside","outside");
  return {q,h,t,extent,dispatch,lookups,cacheHits,scanSegments,scanCells,work:T.work,T}
 }
+
+// Hierarchical union over the original block symbol summaries.
+// Exact identity scan only; every skipped logical unit is charged
+// by the caller. A write invalidates the affected ancestors.
+class HierarchicalTape extends Tape {
+ constructor(width=128){super(width);this.ids=new Map([["_",1n]]);this.names=["_"];this.tree=[0n,1n];this.size=1;this.allowedQ=null;this.allowedD=0;this.allowed=0n;this.tested=0n;this.work.treeUpdates=0;this.work.treeTests=0}
+ symbol(s){let v=this.ids.get(s);if(v===undefined){v=1n<<BigInt(this.names.length);this.ids.set(s,v);this.names.push(s)}return v}
+ set(h,s){
+  let old=this.cells[h]??"_";super.set(h,s);if(old===s)return;
+  let i=Math.floor(h/this.width);if(i>=this.size){let oldsize=this.size;while(i>=this.size)this.size*=2;
+   let t=Array(2*this.size).fill(1n);for(let j=0;j<oldsize;j++)t[this.size+j]=this.tree[oldsize+j];for(let j=this.size-1;j>=1;j--)t[j]=t[2*j]|t[2*j+1];this.tree=t;this.work.treeUpdates+=2*this.size}
+  let m=0n;for(let s of this.blocks[i].counts.keys())m|=this.symbol(s);
+  for(let j=i+this.size;j;j>>=1){if(this.tree[j]===m)break;this.tree[j]=m;this.work.treeUpdates++;if(j>1)m=this.tree[j]|this.tree[j^1]}
+ }
+ admits(m,q,d,lookup){
+  this.work.treeTests++;
+  if(this.allowedQ!==q||this.allowedD!==d){this.allowedQ=q;this.allowedD=d;this.allowed=0n;this.tested=0n}
+  // Do not examine unrelated symbols: local dispatch may only be
+  // defined for the reachable state/symbol combinations.
+  let rest=m&~this.tested;while(rest){let b=rest&-rest;rest^=b;let s=this.names[b.toString(2).length-1],z=lookup(q,s);this.tested|=b;this.work.symbolTests++;if(z[0]===q&&z[1]===s&&z[2]===d)this.allowed|=b}
+  return (m&~this.allowed)===0n
+ }
+ scan(q,h,d,left,start,lookup){
+  ck(d===1||d===-1,"direction");let k=0,limit=d===-1?Math.min(left,h-start):left;
+  const visit=(j,a,b,lo,hi)=>{
+   if(b<=lo||a>=hi)return true;
+   if(a>=lo&&b<=hi&&this.admits(this.tree[j],q,d,lookup)){let m=(b-a)*this.width;k+=m;this.work.blockSkips+=b-a;this.work.skippedCells+=m;return true}
+   if(b-a===1){let p=h+d*k,m=Math.min(limit-k,this.width);for(let n=0;n<m;n++){let s=this.get(p+d*n),z=lookup(q,s);if(z[0]!==q||z[1]!==s||z[2]!==d)return false;k++}return true}
+   let mid=(a+b)/2;return d===1?visit(2*j,a,mid,lo,hi)&&visit(2*j+1,mid,b,lo,hi):visit(2*j+1,mid,b,lo,hi)&&visit(2*j,a,mid,lo,hi)
+  };
+  while(k<limit){
+   let p=h+d*k,off=p%this.width,i=Math.floor(p/this.width),m=Math.min(limit-k,d===1?this.width-off:off+1);
+   if(m===this.width&&i<this.size){
+    let count=Math.min(Math.floor((limit-k)/this.width),d===1?this.size-i:i+1);
+    if(count>0&&!visit(1,0,this.size,d===1?i:i-count+1,d===1?i+count:i+1))return k;
+    if(count>0)continue
+   }
+   if(this.admit(i,q,d,lookup)){k+=m;this.work.blockSkips++;this.work.skippedCells+=m;continue}
+   for(let j=0;j<m;j++){let s=this.get(p+d*j),z=lookup(q,s);if(z[0]!==q||z[1]!==s||z[2]!==d)return k;k++}
+  }
+  return k
+ }
+}
+function hierarchyCampaign(){
+ let A=new Tape(16),B=new HierarchicalTape(16),seed=42463,checks=0;
+ const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
+ const delta=(q,s)=>s==="a"||s==="b"||q==="R"&&s==="_"?[q,s,q==="R"?1:-1]:["halt",s,0];
+ for(let j=0;j<5000;j++){
+  let p=rnd(2048),s=["_","a","b","c"][rnd(4)];A.set(p,s);B.set(p,s);
+  let h=rnd(2048),d=rnd(2)?1:-1,q=d===1?"R":"L",cap=1+rnd(2048);
+  ck(A.scan(q,h,d,cap,0,delta)===B.scan(q,h,d,cap,0,delta),"hierarchical exact scan");checks++;
+ }
+ A.audit();B.audit();return {checks,baseline:A.work,hierarchical:B.work}
+}
+
 function campaign(){
  let cases=0,points=0,refusals=0,writes=0;const T=new Tape(16),raw=Array(512).fill("_");
  let seed=19373;const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n};
@@ -111,5 +166,5 @@ function campaign(){
  ck(!U.verify({...c,version:U.version},delta,1,16),"interior tamper");refusals++;
  return {cases,points,refusals,writes,work:T.work,heterogeneous:U.work}
 }
-module.exports={Tape,run,campaign};
+module.exports={Tape,HierarchicalTape,hierarchyCampaign,run,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign()));
