@@ -1517,3 +1517,8 @@ Arithmetic route: for odd prime p, partition nonzero residues by involution x ->
 ## Native prime square fibre — 7 December
 
 fe14f7bea5c7b3566e71135f2fd33042f38fecef extends original ShorNativeReciprocalSubstitutionExact with candidate primeBoundedCoprime, squareDifference, primeSquareOrdered and primeSquareFibre. Uses prime irreducibility, natural ordered difference factorization, existing modDifferenceDivides and coprime-divisor, and positive multiple below 2p. Remaining reverse implication, half-carrier enumeration, parity reflection and exact count identities still require native proofs. No kernel execution; check stdlib signatures and dependent pattern elaboration. Retain all other P0 endpoints and original source attribution. No CI or merge.
+
+
+## Native antipodal BIDI and canonical half-carrier — 7 December
+
+Inspected entry 81612030ae51e4c9979f19d29ed4e53f25b8341d. 836eb8d4f03bf53d82d25eacd23d97d5745cee86 adds reverse square-fibre transport via ordered difference and existing DM periodicity, plus lower-half injectivity. e0bcb45a05ca74250d87e130d49fcd12a3c78792 adds halfRepresentative, halfResidues, halfSquareImage and candidate uniqueness proofs on the original allFin enumeration. Remaining exact payments: half-image coverage membership transport, nonzero pair multiplicities and zero singleton, Wilson/inverse pairing or equivalent supplementary minus-one law, parity reflection and full binwise count equations. Consume existing countComplete and histogramFromCounts; no new carrier. All source-written, unelaborated; verify stdlib map-compose, subtraction monotonicity and dependent proof types. No kernel, numerical regression, CI or merge in this tranche. Other original P0 endpoints retained, not advanced.
