@@ -127,3 +127,5 @@ import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
 
 -- Original Bishop finite convolution / uniform outer-cutoff certificate.
 import DASHI.Analysis.BishopMachinFiniteHornerOuterLimitExact
+
+import DASHI.Analysis.BishopMachinSelectedCyclotomicExact

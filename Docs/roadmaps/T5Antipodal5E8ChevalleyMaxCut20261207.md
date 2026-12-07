@@ -400,3 +400,5 @@ Original two atan/Cayley terminal evaluations: SOURCE-WRITTEN via concurrent ter
 
 ## Selected original third phase
 BishopMachinSelectedCyclotomicExact consumes Terminal.NativePi, original complement, sine addition and Pythagorean, constructive strict positivity and right division. Source-written thirdCos, thirdSine and omegaCartesian at actual 2*pi_B/3, with positive canonical sqrt3 (no classical pi). Exact kernel acceptance and fifth/thirtieth receiver remain outstanding. Johl Brown/DASHI integration; classical trig and original Bishop/Machin owners retain credit.
+
+Selected fifth and golden receiver: reused concurrent BishopMachinPrimitiveThirtyPhaseExact, selected actual zeta^10=omega Cartesian, derived g=2cos(pi_B/5) by original sin(3θ)=sin(2θ), strict positivity cancels sin θ, g²-g-1=0 and g>1, positive-square uniqueness against canonical sqrt5. goldenInflationSelected pays 1+2cos(2pi_B/5)=phi. Repaired missing literal Cartesian imaginary phase and addition API in BishopSetoidComplexExact, not an analytic premise. Source-written; compile and audit remaining upstream consumers before claiming acceptance. No CI.

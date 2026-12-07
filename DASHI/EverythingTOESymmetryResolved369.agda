@@ -1492,3 +1492,5 @@ import DASHI.Cognition.Teleodynamics.T5E8CoxeterElserSloaneWeldExact
 
 -- Original native Machin Cayley terminal proof; kernel acceptance separate.
 import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
+
+import DASHI.Analysis.BishopMachinSelectedCyclotomicExact

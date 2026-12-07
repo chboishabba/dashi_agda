@@ -198,3 +198,5 @@ module DASHI.Analysis.Everything where
 -- Constructive high/low completion and current frontier.
 
 -- Concrete complex algebra reused by modular/reflection lanes.
+
+import DASHI.Analysis.BishopMachinSelectedCyclotomicExact
