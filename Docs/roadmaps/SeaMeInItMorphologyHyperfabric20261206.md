@@ -53,3 +53,80 @@ At each persistent site p, retain capture contribution, local deformation, admit
 5. G8/G9: whole constrained physical garment and manufacturing solve. Existing textile/Jacquard, BT369, curvature and physical/adaptive owners retained. Need sewable boundary order, allowance geometry, exact join pairing, valid material transition, material calibration, thermal/mechanical CAD and independent fabrication/wear evidence.
 
 All new proof source is unchecked in this environment. Six differential cases executed in PyTorch CPU using exact committed helper/test blobs; four nuisance profile cases executed using the identical extracted function and test blob. Neither numerical fixtures nor source proofs authorize actual body, garment, or PPE. Runtime and detailed local evidence in SeaMeInIt PR #77 and its linked roadmap. No SLR dependency, no CI requested, no historical artifacts overwritten.
+
+## 2026-12-07 — controlling product contract: three distinct results
+
+Owner clarification: capture is a means to avoid manual measurements, not the
+garment design engine. The three independently inspectable results are:
+
+1. **Personal baseline body:** a geometrically faithful individual reference
+   mesh, with units, material/anatomical coordinates, and uncertainty. SMPL-X
+   is a bootstrap provider, not an imposed body shape or garment template.
+   Reject reconstruction artifacts, not unusual genuine physiology. The
+   owner's current goblin rejection on main remains controlling; a receipt
+   or a corrected derivative does not supersede it.
+2. **Personalized ROM/material demand:** apply the admitted, reusable ROM
+   corpus/operator to that individual's baseline, keeping body identity
+   fixed. Personalize joint ranges, anatomical topology, soft tissue,
+   assistive-device interfaces and contact conditions where supported.
+   Retain sample/task measures, local deformation, slip, friction, pressure,
+   shear, support, clearance, heat and their uncertainty on the material
+   manifold. The result is a point/field-wise design-demand object, not an
+   averaged body mesh, seam template or final garment. Keep actual material
+   response distinct from kinematic demand; evaluate fabric/weave/support
+   choices against this demand. Reopen weighted contributions and peak
+   cases, including the upstream source and operator identity.
+3. **Algorithmically derived garment:** solve seam topology, panel geometry,
+   fabric/weave/knit regime, grain, shaping, fit/standoff, and manufacture
+   jointly against the personalized demand and functional requirements.
+   No prescribed panel count, anatomical panel layout, seam location or
+   panel shape. An anatomy mask or historical layout can be a diagnostic
+   competitor, not a universal topology restriction. Preserve mandatory
+   functional openings and user-specified constraints; safety exclusion
+   regions derive from the individual's admitted fields and declared policy,
+   not an assumed average anatomy. Optional symmetry must not override
+   asymmetric physiology or accessibility.
+
+The original CONTEXT.md sections 0–1 and docs/rom_definition.md already
+separate the ROM derivation object from the body and field projection.
+docs/pattern_flattening.md describes the legacy measurement-loop route.
+scripts/solve_seams.py currently defaults to eight anchors: this is a
+search seed/cardinality heuristic, not the product's required panel count.
+Audit candidate generation, not just scoring: unrestricted variable
+cardinality within a declared manufacturing/search budget, add/remove/move
+seams, merge/split charts, darts/gussets/knit changes, and repeat the actual
+field/flattening evaluation on each materialized alternative. No universal
+named-zone exclusion or hard symmetry assumption unless justified by the
+individual's requirements. Existing BT369, PDA/MDL, operator-tree and
+material-hyperfabric owners remain the construction basis.
+
+For a candidate seam set S, cut the *face adjacency* along S; valid chart
+components and their topology determine the number of panels. Sewability
+requires valid nonoverlapping planar charts, matched oriented seam
+interfaces, feasible allowance/feature sizes, grain and process constraints.
+The seam's physical footprint, not merely its graph centerline, must avoid
+prohibited pressure/chafe/slip regions across the declared admissible ROM
+and task/load profile. Distortion is a physical/material-relative residual:
+a flat chart is not accepted merely because it has a low UV score if its
+assembled deformation causes prohibited pressure, friction or shear.
+Hard safety and manufacturing constraints are not compensated by a lower
+weighted objective. Minimize remaining distortion and risk with material,
+seam length, panel complexity and waste as declared objectives; count is a
+derived outcome, not a target. If no feasible design is found within the
+declared search, report the unresolved obstruction, do not silently relax
+risk gates. No assertion of global optimality over an incomplete search.
+
+Coarse-solve the entire garment domain before local chart refinement.
+Use the same baseline/ROM identity across iterations; re-evaluate material
+response and interface loading after cuts or shaping change. The three
+results have independent acceptance: continue solver/physics work using
+explicitly admitted controlled carriers even while actual personal capture
+is withheld. End-to-end personal manufacture requires all three. The
+pointwise explanation travels from finished chart through material
+realization and physical objective to the weighted movements; globally
+coupled choices require replayed alternatives, not invented additive
+causality.
+
+This clarification changes the acceptance target, not the user's original
+product. It does not itself change or execute the solvers or close the
+outstanding body, real ROM, physical fabric and manufacturing gates.
