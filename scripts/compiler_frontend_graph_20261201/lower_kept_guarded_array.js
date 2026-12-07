@@ -9,7 +9,7 @@ const {validate}=require("./cfg_wire");
 const need=(b,m)=>{if(!b)throw Error(m)};
 function lower(body,table){
  need(typeof body==="string"&&body.length<=1048576&&typeof table==="string"&&table.length<=1048576,"body bounds");
- const types=new Map(),lists=new Map(),locals=[],constants=[],blocks=[];
+ const types=new Map(),lists=new Map(),locals=[],mutable=[],constants=[],blocks=[];
  const lifetimeOrigins=new Set(),mentions=new Map(),subsets=[];
  const put=(m,k,v)=>{need(!m.has(k),"duplicate portable coordinate");m.set(k,v)};
  for(const l of table.split(/\r?\n/)){if(!l.trim())continue;
@@ -28,12 +28,12 @@ function lower(body,table){
   if(/^tylists(?: t\d+)+$/.test(raw)){need(listBase!==null&&!overlay&&!locals.length,"overlay lists");overlay=true;
    raw.slice(8).trim().split(/ +/).forEach((t,i)=>put(lists,listBase+i,+t.slice(1)));continue}
   if((m=raw.match(/^ty t(\d+) = (.+)$/))){need(listBase!==null&&!locals.length,"overlay type order");put(types,+m[1],m[2]);continue}
-  if((m=raw.match(/^local _(\d+): t(\d+) (return|arg \d+|binding pat\d+|temp e\d+ value)(?: mut)?$/))){
+  if((m=raw.match(/^local _(\d+): t(\d+) (return|arg \d+|binding pat\d+|temp e\d+ value)( mut)?$/))){
    need(+m[1]===locals.length&&locals.length<256&&types.has(+m[2]),"local declaration");
    if(!locals.length)need(m[3]==="return","return local");
    else if(m[3].startsWith("arg ")){need(locals.length===args+1&&m[3]==="arg "+args,"argument order");args++}
    else need(m[3]!=="return","duplicate return");
-   locals.push(+m[2]);continue}
+   locals.push(+m[2]);mutable.push(!!m[4]);continue}
   if((m=raw.match(/^const c(\d+) = scalar 0x([0-9a-f]+): t(\d+)$/))){
    need(+m[1]===constants.length&&m[2].length<=2&&constants.length<256,"bounded constant");constants.push({v:parseInt(m[2],16),ty:+m[3]});continue}
   if((m=raw.match(/^origin ('o\d+)$/))){need(!lifetimeOrigins.has(m[1]),"duplicate origin");lifetimeOrigins.add(m[1]);continue}
@@ -121,7 +121,7 @@ function lower(body,table){
     kill(i);emit("jump");continue}
    if((m=s.match(/^_(\d+) = borrow (shared|mut) _(\d+) (L\d+) ('o\d+)$/))){
     const d=local(m[1]),o=local(m[3]),ref=refs.get(d),mut=m[2]==="mut",id=m[4];
-    need(ref&&ref.mut===mut&&ref.origin===m[5]&&lifetimeOrigins.has(m[5])&&u8(locals[o])&&locals[o]===ref.target&&f.init.has(o),"direct scalar borrow type/origin");
+    need(ref&&ref.mut===mut&&(!mut||mutable[o])&&ref.origin===m[5]&&lifetimeOrigins.has(m[5])&&u8(locals[o])&&locals[o]===ref.target&&f.init.has(o),"direct scalar borrow type/origin");
     need(!loans(f.mayLoans).some(l=>l.ref===d||l.owner===o&&(mut||l.mut)),"conflicting or overwritten loan");
     const site={ref:d,owner:o,mut,at:origin};
     if(loanSites.has(id)){const old=loanSites.get(id);need(old.ref===d&&old.owner===o&&old.mut===mut&&old.at===origin,"duplicate loan identity")}
