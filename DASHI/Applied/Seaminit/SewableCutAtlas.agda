@@ -3,6 +3,7 @@ module DASHI.Applied.Seaminit.SewableCutAtlas where
 open import Agda.Builtin.Bool     using (Bool; true)
 open import Agda.Builtin.Equality using (_≡_)
 open import Agda.Builtin.Nat      using (Nat)
+open import Data.Nat using (_≤_)
 
 ------------------------------------------------------------------------
 -- Surface topology and admissible cut carriers
@@ -106,8 +107,7 @@ record ComplexityBudget : Set where
 
 record BoundedBy (actual limit : Nat) : Set₁ where
   field
-    Witness : Set
-    witness : Witness
+    witness : actual ≤ limit
 
 record AntiStarburst
   {M : SurfaceMesh}
