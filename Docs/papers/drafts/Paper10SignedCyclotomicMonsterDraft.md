@@ -8,7 +8,14 @@ Revised 6 December 2026. Independent working manuscript; not submitted, peer rev
 
 We distinguish signed, antipodal and integral cyclotomic coordinate transport from representation recognition, then investigate exact signed polarization transport for nontrivial central characters of the six-position F3 Heisenberg group. The reported original character comparison selects a faithful 12 plus dual symmetric-square 78 Hom factor in each marked phase, with involution trace 66 and selected class fusion 4D. Exact Weyl-frame, signed linear composition and original-field descent narrow the remaining proof to authentic marked source A–C and proof-bearing linear instances. Actual raw source custody, formal kernel and optional coordinate realization remain distinct; no full Monster VOA or physical claim is inferred.
 
+The oriented ramified Weil pairing and signed conductor transports provide a common arithmetic donor but not authentic Monster source recognition.
+
 ## Main results and proof dependencies
+
+### Source-correct marked intertwiners and ramified arithmetic (7 December)
+
+The [original Monster source gate #1545](https://github.com/chboishabba/dashi_agda/pull/1545) at 0051531a reports actual ATLAS C²=-I,D³=I and C^t J C=-J,D^t J D=J, so the strict-symplectic-only interface is too narrow. Preserve the alternating form scale and Heisenberg central cocycle in the simultaneous intertwiner; the bounded synthetic search is not authentic Monster-side word correspondence. The [ramified Eisenstein/Weil donor #1570](https://github.com/chboishabba/dashi_agda/pull/1570) at b3840754 gives exact oriented chart conjugacies and pairing arithmetic; [Fourier #1576](https://github.com/chboishabba/dashi_agda/pull/1576) at 723c632e gives extension/conductor detail. These compose with the original signed polarization and residual history proofs on the actual matched carrier. The remaining source requirement is the authentic marked Monster packet and same-group action, proof-bearing intertwiners and native acceptance; no classical arithmetic proxy, finite dimension or synthetic control is sufficient.
+
 
 ### Signed arithmetic prerequisites and scope
 

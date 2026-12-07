@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December source and manuscript weld
+
+[Geometry-forward closure roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md) and [relative observation proof](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) supersede the dated remaining-cut rows where W101, P21, §74, Fourier, RH/BSD or newer material/history owners have advanced. The manuscript bodies now include the corresponding source results and exact remaining estimates. Paper11 remains on #1548. Paper0 actual Lean proof exists on this portfolio, not the inspected master. No kernel or physical acceptance promotion.
+
 ## 6 December mathematical body revision
 
 [Self-contained directional note](ResidualDirectionalArithmeticManuscript20261206.md) controls the new observation, residual, relational and phase theorem exposition. Paper 8 incorporates it in the main body; Paper 10 integrates the signed and conductor arithmetic in Sections 1/3; the historical integrated manuscript now has matching mathematical updates in Markdown and TeX, bibliography and claim/source ledgers. Paper 11 remains canonical on #1548 at [b59a1c49](https://github.com/chboishabba/dashi_agda/blob/b59a1c49ac773ad1d1c275c3c42c0ebe5028d116/Docs/papers/drafts/Paper11GlobalCompatibilityResourceBounds.md), with a linear-time affine control against inferring hardness from higher-order non-descent. Original physical and empirical claims are unchanged. Source-written only, no fresh kernel/render/submission. The dated source notes below are provenance; their missing-proof statements are superseded where the later native proof sources are written.

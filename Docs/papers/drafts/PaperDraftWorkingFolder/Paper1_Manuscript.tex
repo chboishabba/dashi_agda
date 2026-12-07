@@ -53,6 +53,17 @@ theory; filtered operator algebras; projection-defect decomposition; dependent
 type theory; constructive mathematics; formal methods.
 
 \section{Introduction}
+\subsection{Relative observation and same-source spectral closure (7 December)}
+Let \(L\) be a closed Hilbert spectral band and \(E_i\) the admitted orthogonal observation projections. For positive weights \(a_i\), set \(Af=(\sqrt{a_i}E_i f)_i\). A bounded linear decoder \(R\) satisfying \(\|I_L-RA\|\leq\epsilon<1\), \(\|R\|\leq K\) gives
+\[
+ \sum_i a_i\|E_i f\|^2\geq (1-\epsilon)^2 K^{-2}\|f\|^2.
+\]
+Conversely a positive lower bound makes the restricted analysis operator injective with closed range; its inverse composed with the range projection gives stable linear recovery. For the same positive transfer \(T\), let \(W_N(T)=I+2\sum_{j=1}^{N-1}(1-j/N)T^j\), and suppose \(E_i W_N(T) E_i\leq M_i E_i\). The spectral interval \(T\geq t\) is excluded when
+\[
+ W_N(t)(1-\epsilon)^2>K^2\sum_i a_i M_i.
+\]
+Indeed \(W_N(T)\geq W_N(t)\Pi\) gives the opposing upper bound on each \(\|E_i f\|^2\). Exact joint state reopening need not imply separate marginal visibility: the product of two independent signs has zero conditional expectation given either sign. The result is a conditional operator theorem attached to Paper 3 P21 and Papers 4, 7 and 8; it neither reconstructs a common physical action nor proves a complexity lower bound. Classical fusion-frame provenance is Casazza--Kutyniok, \emph{Frames of subspaces}, arXiv:math/0311384. The source proof is \texttt{PortfolioRelativeObservationWindowWeld20261207.md}; kernel and physical acceptance are separate.
+
 
 The core mathematical architecture has a worked example independent of the physics targets: a coarse directional observation \(C\) loses mixed-ray information, but \(x=C(x)-C(-x)\) recovers it exactly. A typed decoder on the retained pair is the general law; an additive defect is a specialization. We establish descent, joint compatibility and coherent depth before attaching physical consumers.
 

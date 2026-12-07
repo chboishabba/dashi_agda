@@ -59,9 +59,53 @@ theorem cumulative_exponential (r d : ℕ → ℝ)
         rw [Finset.sum_range_succ, neg_add, Real.exp_add]
         ring
 
+/-! Relative observation/window scalar receiver. The actual real Hilbert frame
+and physical window producers are not premises supplied by this file. -/
+
+theorem weighted_window {ι : Type*} (s : Finset ι)
+    (a p m : ι → ℝ) (w n : ℝ)
+    (ha : ∀ i ∈ s, 0 ≤ a i)
+    (hrow : ∀ i ∈ s, w * p i ≤ m i * n) :
+    w * (∑ i ∈ s, a i * p i) ≤ (∑ i ∈ s, a i * m i) * n := by
+  rw [Finset.mul_sum, Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i hi
+  calc
+    w * (a i * p i) = a i * (w * p i) := by ring
+    _ ≤ a i * (m i * n) := mul_le_mul_of_nonneg_left (hrow i hi) (ha i hi)
+    _ = (a i * m i) * n := by ring
+
+theorem relative_window_exclusion {ε K w M p n : ℝ}
+    (hw : 0 ≤ w) (hn : 0 < n)
+    (hframe : (1 - ε)^2 * n ≤ K^2 * p)
+    (hwindow : w * p ≤ M * n)
+    (hmargin : K^2 * M < w * (1 - ε)^2) : False := by
+  have hb : (w * (1 - ε)^2) * n ≤ (K^2 * M) * n := by
+    calc
+      (w * (1 - ε)^2) * n = w * ((1 - ε)^2 * n) := by ring
+      _ ≤ w * (K^2 * p) := mul_le_mul_of_nonneg_left hframe hw
+      _ = K^2 * (w * p) := by ring
+      _ ≤ K^2 * (M * n) :=
+        mul_le_mul_of_nonneg_left hwindow (sq_nonneg K)
+      _ = (K^2 * M) * n := by ring
+  exact (not_lt_of_ge hb) (mul_lt_mul_of_pos_right hmargin hn)
+
+theorem finite_relative_window_exclusion {ι : Type*}
+    (s : Finset ι) (a p m : ι → ℝ) (ε K w n : ℝ)
+    (hw : 0 ≤ w) (hn : 0 < n)
+    (ha : ∀ i ∈ s, 0 ≤ a i)
+    (hframe : (1 - ε)^2 * n ≤ K^2 * (∑ i ∈ s, a i * p i))
+    (hrow : ∀ i ∈ s, w * p i ≤ m i * n)
+    (hmargin : K^2 * (∑ i ∈ s, a i * m i) < w * (1 - ε)^2) : False :=
+  relative_window_exclusion hw hn hframe (weighted_window s a p m w n ha hrow) hmargin
+
 end Paper0
 
 #print axioms Paper0.strict_absorption
 #print axioms Paper0.ratio_signed_iff
 #print axioms Paper0.cumulative_additive
 #print axioms Paper0.cumulative_exponential
+
+#print axioms Paper0.weighted_window
+#print axioms Paper0.relative_window_exclusion
+#print axioms Paper0.finite_relative_window_exclusion

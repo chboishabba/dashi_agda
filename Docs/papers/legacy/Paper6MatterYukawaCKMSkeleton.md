@@ -8,7 +8,14 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 We distinguish explicit finite mass and mixing operators and a two-sector Higgs-loading comparator from a physical prediction. The selected numerical CKM mismatch, target-dependent fits and real CM period phase obstruction remain negative controls. Actual left mixing eigenspaces in a common weak basis, physical kinetic normalization, complex source phase and independent calibrated mass operators are required; no further generic diagonalization algorithm is necessary.
 
+The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not physical kinetic-normalized masses.
+
 ## Main results and proof dependencies
+
+### Literal cubic Hessian and physical metric (7 December)
+
+On the [original first-Tits single-block slice](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md), rank r=rank C yields mixed Hessian rank 6r plus determinant Hessian ranks 0,4,6,9, hence total 0,10,18,27. Real inertias are (0,0,27),(5,5,17),(9,9,9), and (13,14,0) or (14,13,0) by determinant sign. This is a useful actual geometry restriction, not the Hessian of a calibrated physical scalar potential. A physical positive kinetic form G must be carried through the generalized eigenproblem Mv=lambda Gv on the actual matter source. The original [CKM diagnostic](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/Closure/CKMFromPhysicalMassMatrix.agda) explicitly marks PDG agreement and physical promotion false. Recover physical CY residue, metric and complex phase in one weak basis, then reuse existing two-sector diagonalization; no selected cubic signature or residual coordinate identity pays those inputs.
+
 
 ### Existing diagnostic calculation and its failure
 The explicit down-type matrix and externally VEV-scaled PSD mass calculation already exist. Recorded masses are 0.0134, 7.148 and 59.687 GeV. The same numerical diagnostic reports |Vus|=0.0897650, |Vub|=0.7557621, |Vcb|=0.6548045 and |Vtb|=0.00739823. These do not match the intended physical targets.

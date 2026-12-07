@@ -8,7 +8,14 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 We describe selected finite sector data, conditional DR reconstruction and tensor/dual consumers. The shared selected Wilson continuum path avoids an invalid total-limit authority, but does not itself produce arbitrary transportable sectors or gauge action. Actual local net, representation semantics and faithful carrier-functor equivalence, including the global gauge quotient, remain. No Standard Model equivalence is inferred from finite group labels.
 
+The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, distinct from a physical DHR category.
+
 ## Main results and proof dependencies
+
+### Same-product symmetry and sector transport (7 December)
+
+The [actual first-Tits source](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) recovers the trace and nondegenerate bilinear form from the cubic norm at the unit, and the adjoint/square from its differential. A unit-fixing linear norm isometry therefore preserves the Jordan product; the reverse follows from trace of multiplication and Newton's identity. This is an ordinary characteristic-zero same-carrier proof (classical cubic Jordan prior art), not a native physical gauge equivalence. The [master DHR owner](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/QFT/DHRTensorDualGroupReconstruction.agda) still distinguishes tensor/dual assignment, conjugate equations, actual localized transportable sectors and the fibre functor. The reviewed YM donor supplies its own local fields at assessed scope, not these category laws for the DASHI net. Use Paper4's actual net and source-preserving intertwiners before invoking original DHR/DR reconstruction; compare kernel/image/global quotient, not selected dimension. Do not infer bounded Hilbert visibility from state-level sector labels.
+
 
 ### Scope of inherited mathematical tools — 6 December
 

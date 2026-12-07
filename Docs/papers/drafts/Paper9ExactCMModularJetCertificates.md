@@ -8,7 +8,14 @@ Revised 3 December 2026. Independent working manuscript; not submitted, peer rev
 
 We investigate exact local CM derivative certificates via degree-41 modular diagonal and fixed slices, original signed Hecke rigidity and constructive Bishop-real transport. The concrete intended native endpoint now exports period, sameReal and universal raw/expanded cross bounds without free analytic premises; no kernel acceptance is inferred. Certified-prefix arithmetic separately reduces factorized receipt size and independent native replay costs. Actual finite decision normalization, authority audit, GMP/shader correspondence and integrated production acceptance remain. Classical Machin/Chudnovsky attribution is retained; no normality or record-speed claim.
 
+The extension-aware spectral implementation now has complete integer differential source inventory and concrete inverse/normalization arithmetic witnesses; execution is separate.
+
 ## Main results and proof dependencies
+
+### Original analytic terminal and source-bound native execution (7 December)
+
+The [actual original Agda terminal](https://github.com/chboishabba/dashi_agda/blob/957411f49c30560b38adafcc26b6407868ac83a9/DASHI/Moonshine/CM163BishopHecke41OriginalGlobalAcceptanceExact.agda) imports the concrete cutset, unit/diagonal/slice decisions, actual orbit and ray closure and defines period, sameReal, allRaw and allExpanded without free analytic arguments. Do not rebuild that cone until strict replay identifies an actual failure. [Paper9 native/Fourier roadmap](https://github.com/chboishabba/dashi_agda/blob/957411f49c30560b38adafcc26b6407868ac83a9/Docs/roadmaps/Paper9WholeSystemClosure20261201.md) records 49/51 exercised constructor stage kinds (two legacy direct routes, not missing active equivalents), source inventory 42/42 integer kinds, 974 inverse and 974 normalization arithmetic witnesses and content-bound 60 precision-variant compiler receipts. Compiler receipts are source-written; real compiler/validator, full integer and complex FP differential, native Rust/bridge build and formal acceptance remain. Exact residual reopening under conductor/refinement is the algebraic source; numerical operator norm, visibility/retirement and matched VkFFT/fastest-pi are separate. Retain original thresholds and strict GFX803 admission; no performance promotion from fixtures.
+
 
 ### Scope of inherited mathematical tools — 6 December
 

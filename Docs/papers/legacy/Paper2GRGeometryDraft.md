@@ -8,7 +8,14 @@ Revised 3 December 2026. Historical/support manuscript; no promotion to live sub
 
 Finite DCHoTT and valuation-metric geometry stages connection, curvature and Einstein tensors. The separate revived continuum manuscript contains numerical neutral equilibria, finite current, fixed-count monopole and coupled quadrupole diagnostics, and a restricted accessibility obstruction. Neither establishes continuum DCHoTT equivalence or physical unification. This older draft remains the finite antecedent.
 
+The revived source-preserving manuscript separately carries W101 joint Airy and tensor energy results.
+
 ## Main results and proof dependencies
+
+### Relation to the revived gravity manuscript (7 December)
+
+The finite antecedent is preserved. [Paper2 revived source-preserving Einstein–Israel manuscript](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now consumes the [W101 original proof](https://github.com/chboishabba/dashi_agda/blob/ff4c514fa7418be332ca0cd376458b7827050c1a/Docs/proofs/EngineeredGravityF8JointAiryResonancesTensorEnergyW10120261206.md) on the actual F8 source; joint Airy-pole and tensor-energy results do not establish the finite antecedent's missing physical time evolution or static accessibility. Keep the distinct source, boundary, clock and physical acceptance contracts.
+
 
 ### Scope of inherited mathematical tools — 6 December
 

@@ -8,7 +8,14 @@ Revised 3 December 2026. Live conditional manuscript; no theorem promotion.
 
 We study periodic three-dimensional Navier–Stokes through signed Fourier–Galerkin rows and critical continuation. Classical global finite flow and a cutoff/horizon-independent fixed-output signed integral are derived. Real finite Fourier witnesses refute unrestricted W2 and universal reserve, not PDE regularity. Existing continuation compilers reduce periodic B to valid uniform joint-output spacetime control or an independent continuation criterion, native transport and continuum identification. Whole-space A and forced C/D remain distinct alternatives.
 
+The original strong subcritical signed-output convergence and nonnegative critical defect isolate a single missing tail estimate on the same Leray subsequence.
+
 ## Main results and proof dependencies
+
+### Same-flow critical tail equivalence and quantitative subcritical convergence (7 December)
+
+The original [heat-Gram owner](https://github.com/chboishabba/dashi_agda/blob/be5c26ddc4dbe7e9aed85bf08f339141d4dc66cc/Docs/roadmaps/NSOriginalMixedHelicityJointOutputHeatGram20261203.md) already gives actual fixed-mode convergence and the bound 416 E0 R(R+1) delta_N + (4K E0²/nu)R^(-2epsilon), with delta_N=integral ||u_N-u||². The [common retained-limit theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#6-finite-retained-convergence-and-exact-critical-tail-weld) derives the rate O(delta_N^(epsilon/(1+epsilon))) for the squared subcritical output error when the optimized cube R=floor(delta_N^(-1/(2+2epsilon))) is admitted; otherwise use the clipped two-term bound. On the exact critical carrier, strong L² convergence is equivalent to the vanishing lim_R limsup_N of the actual weighted Fourier tails, or zero full critical norm defect on the same subsequence. Finite-mode convergence is already paid. Strong L^p for p<2 and uniform integrability of the squared norms would also suffice. This is an exact remaining estimate, not another weak-limit construction; no critical bound, regularity, or forced C/D result follows.
+
 
 ### Scope of inherited mathematical tools — 6 December
 

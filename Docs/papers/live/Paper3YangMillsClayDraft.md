@@ -2,13 +2,20 @@
 
 Author: Johl Brown
 
-Revised 6 December 2026 (portfolio cross-reference to advanced draft 7). Live conditional manuscript; no theorem promotion.
+Revised 7 December 2026 (portfolio cross-reference to specialist draft 7 and P21). Live conditional manuscript; no theorem promotion.
 
 ## Abstract
 
 We give conditional mass-gap reductions for the original interacting four-dimensional Wilson family. Nonlinear marked T, active RG history, covariance and reciprocal quartic telescope feed selected physical expectation and pre-gap OS compilers. The diagonal measure is literally the selected finite-volume measure; staged tails, reflected Gram closure, same-family R425 recovery and scalar R278 transport are available without a total scalar limit. The unrestricted positive additive total limit contradicts ordinary finite-support limits. Actual printed-Q measures, certified active-edge marginal floor, regular/exceptional decay and full-action restoration remain proof-bearing on the independent native route. The reviewed-donor route has the narrower frontier stated below.
 
+The actual surface-relative low-band projection and retained-window receiver narrow the selected-route gap to relative visibility and strict retained decay, or direct selected same-H decay.
+
 ## Main results and proof dependencies
+
+### Selected reviewed route and P21 same-transfer observability (7 December)
+
+[Paper3 specialist draft 7 and P21](https://github.com/chboishabba/dashi_agda/blob/1b7d95d255bd0cbd09fc61818d03425080404372/Docs/papers/live/Paper3YangMillsClayDraft.md) is the current full A/B/C argument. Reviewed existence and substantial registered-field/nontriviality content are available on its own exact selected Wightman actor at the documented assessed scope. The new Clay theorem on that actor is positive vacuum-orthogonal physical spectrum; an all-phase common gap is sufficient, not mandatory. Independent native A/C source and contact correspondence are separate. P21 compares actual arbitrary-exterior cube law with same-beta periodic reference at surface factor exp(2 beta S_R), S_R=36R³−30R²; two-ended exterior linear prediction at symmetric time b has band squared-error bound tanh(ab M*) for energies <=M*. This excludes surface-excess sparse events on collapsing stationary low bands under the actual schedule, not arbitrary thin or mixed events. On the same stationary transfer T, the retained window W_N(T) yields Pi E Pi<=M/W_N(t) Pi. The [portfolio relative frame proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) extends this to multiple actual marks: with A f=(sqrt(a_i)E_i f)_i and ||I-RA||<=epsilon, ||R||<=K on the true low band, exclusion follows if W_N(t)(1-epsilon)^2>K² sum a_i M_i. Do not require complete all-state residual forgetting, or infer this decoder from rare-event localization. Thin/mixed defects, actual band visibility/window and selected-actor limit remain, or use direct selected-phase decay. Original P33 scalar and Paper0 window receivers are source-written, not kernel acceptance. The historical technical supplements below describe the independent native route and are not extra prerequisites for the reviewed donor.
+
 
 ### Current route-specific theorem status — 6 December (P.19)
 

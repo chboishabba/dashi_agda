@@ -8,7 +8,14 @@ Revised 3 December 2026. Independent working manuscript; not submitted, peer rev
 
 We investigate source-preserving Hopf/KK reduction, Einstein–Israel geometry and constrained source evolution. Conditional finite-collar inverses are complemented by nonlinear neutral Einstein–scalar–Vlasov equilibria, occupation-screened KK modes, finite current and executed fixed-count monopole/coupled quadrupole diagnostics. A restricted stationary magnetic accessibility obstruction distinguishes the prepared family from smooth collisionless canonical evolution. Global constrained inverse, full stability, actual spectrum/action, preparation and same-event receiver/work remain unproved.
 
+For the separate F8 boundary problem, W101 gives pole-safe joint Airy charts and uniform tensor energy, without an all-frequency scalar/vector closure.
+
 ## Main results and proof dependencies
+
+### Joint frequency charts and original source-preserving boundary problem (7 December)
+
+The [W101 proof](https://github.com/chboishabba/dashi_agda/blob/ff4c514fa7418be332ca0cd376458b7827050c1a/Docs/proofs/EngineeredGravityF8JointAiryResonancesTensorEnergyW10120261206.md) uses the literal W100 normal system with e=k^(-1/3), x=n/e² and z=i k/t+sigma/e. The pair of actual trace matrices is F=f(0)I+e g(0)R1+O(e²), G=f'(0)I+e g'(0)R1+O(e²), with g=partial_zeta f and R1 from the original connection. At Dirichlet and Neumann zeros use the nonvanishing opposite trace, not division by the singular reduced projection. The allowed leading real-growth values at the compact clock poles are negative; no root existence is asserted. The invariant tensor equation rho f_tt=(b f_n)_n-k² c_s f-D f_t+rho S with D>0 has uniform frozen and variable-time tensor energy; strict subluminal charts have a scaled inverse for Re z>=Gamma at large k. These are actual analytic results on the F8 source, not an all-frequency theorem. Complete intermediate clock detuning, propagating/interior turning/outer glancing, unbounded ratios and finite k, original forced image and scalar/vector variable-time energy on the joint harmonic/Gauss/Israel geometry. The earlier W71 finite-energy momentum inverse pertains to the separate matched static Einstein–scalar–Vlasov family; neither result supplies its full nonlinear accessible Hessian or preparation/work. Keep the actual physical source/receiver and exact native replay distinct. The common relative-observation theorem explains why reduced-component visibility is not a full joint inverse.
+
 
 ### Scope of inherited mathematical tools — 6 December
 
