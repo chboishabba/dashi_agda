@@ -2884,6 +2884,66 @@ module AtDimension (n : Nat) where
               (trans (Reindex.removeAtLength selected)
                 (cong suc (trans (Reindex.removeAtLength selectedA) (cong suc eq))))
 
+        -- Supplementary law on the actual square image, in both directions.
+        negativeUnitBound : 2 * t < p
+        negativeUnitBound = s≤s ≤-refl
+
+        negativeUnitSquare : modAt (2 * t) ((2 * t) * (2 * t)) ≡ 1
+        negativeUnitSquare =
+          trans (squareAntipodal (2 * t) (2 * t) 1
+            (trans (+-comm (2 * t) 1) refl))
+            (DM.m<n⇒m%n≡m large)
+
+        negativeUnitApart : 1 ≤ t → 2 * t ≢ 1
+        negativeUnitApart lower eq =
+          <⇒≱ (s≤s (s≤s z≤n))
+            (subst (2 ≤_) eq
+              (subst (2 ≤_) (sym twiceIndex) (+-mono-≤ lower lower)))
+
+        parityApart : ∀ a b → a + a ≢ suc (b + b)
+        parityApart zero b ()
+        parityApart (suc a) zero eq =
+          1+n≢0 (suc-injective eq)
+        parityApart (suc a) (suc b) eq =
+          parityApart a b
+            (suc-injective (suc-injective
+              (trans (cong suc (sym (+-suc a a)))
+                (trans eq (cong (λ n → suc (suc n)) (+-suc b b))))))
+
+        noNegativeUnitOdd : (lower : 1 ≤ t) → ∀ k →
+          t ≡ suc (2 * k) → 2 * t ∈ squareImage → ⊥
+        noNegativeUnitOdd lower k odd mem
+          with twoPoleParity lower (2 * t) mem (negativeUnitApart lower)
+            (+-comm (2 * t) 1)
+            (poleFixed (2 * t) (proj₁ (imageBounds mem))
+              negativeUnitBound negativeUnitSquare)
+        ... | j , even = parityApart (suc j) k
+          (trans (cong suc (+-suc j j))
+            (trans (sym even)
+              (trans odd (cong suc (cong (k +_) (*-identityˡ k))))))
+
+        negativeUnitEven : (lower : 1 ≤ t) → ∀ k →
+          t ≡ 2 * k → 2 * t ∈ squareImage
+        negativeUnitEven lower k even with Reindex.memberDecision _≟_ (2 * t) squareImage
+        ... | yes mem = mem
+        ... | no absent with onlyUnitParity lower
+          (λ {x} mem eq → absent
+            (subst (_∈ squareImage) (+-cancelʳ-≡ 1
+              (trans eq (sym (+-comm (2 * t) 1)))) mem))
+        ...   | j , odd = ⊥-elim (parityApart k j
+          (trans (sym (cong (k +_) (*-identityˡ k)))
+            (trans (sym even) odd)))
+
+        rootFromEven : (lower : 1 ≤ t) → ∀ k → t ≡ 2 * k →
+          Σ Nat (λ i → Cp.Coprime p i ×
+            (modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t)))
+        rootFromEven lower k even with Reindex.mapMemberBack plusIndex lowerSheet
+          (negativeUnitEven lower k even)
+        ... | i , mem , eq =
+          i , primeBoundedCoprime p i pr (proj₁ (lowerMemberBound mem))
+            (≤-<-trans (proj₂ (lowerMemberBound mem)) halfBelowConductor) ,
+          trans (sym eq) (sym (DM.m<n⇒m%n≡m negativeUnitBound))
+
       quarterTurnChartSquare : ∀ i x →
         modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t) →
         plusIndex (Fin.toℕ (scalarChart i x)) ≡ minusIndex (Fin.toℕ x)
