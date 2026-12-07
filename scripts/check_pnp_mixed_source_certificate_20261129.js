@@ -1302,14 +1302,18 @@ function supportCoreIndex(n,cores,B){
 // First n variables are activation pins; last n are final assignment.
 // The result is a factored obstruction predicate, not an enumerated
 // frontier. Failure to finish projection is UNKNOWN.
-function supportObstructionProjection(n,H,x,B,order=seq(n).map(i=>i+1)){
+function supportObstructionProjection(n,H,x,B,order=seq(n).map(i=>i+1),seedDomain=null){
  ck(order.length===n&&new Set(order).size===n&&order.every(v=>Number.isSafeInteger(v)&&v>=1&&v<=n),"extension elimination order");
  const G=factorDAG(2*n,B),factors=[];
+ let allowed=null,allowedMask=0n;
+ if(seedDomain!==null){allowed=new Set(seedDomain);B.pay(1+seedDomain.length*(n+1));for(let v of allowed){ck(Number.isSafeInteger(v)&&v>=1&&v<=n,'activation domain');allowedMask|=bit(v)}}
+ function admitMask(mask){if(allowed!==null){B.pay(n+1);ck(mask>=0n&&(mask&~allowedMask)===0n,'outside projected activation domain')}}
  for(let c of H){B.pay(1+c.length);factors.push(G.any(c.map(l=>Math.sign(l)*(n+Math.abs(l)+1))))}
- for(let i=1;i<=n;i++){B.pay(n+1);let y=n+i+1;factors.push(G.or(-(i+1),x&bit(i)?-y:y))}
+ for(let i=1;i<=n;i++){if(allowed!==null){B.pay();if(!allowed.has(i))continue}B.pay(n+1);let y=n+i+1;factors.push(G.or(-(i+1),x&bit(i)?-y:y))}
  const z=G.project(factors,order.map(v=>n+v)),root=-G.all(z.factors);
  B.pay(2*n+1);ck((G.support[Math.abs(root)]>>BigInt(n))===0n,"only activation coordinates survive");
- return {G,root,peak:z.peak,obstruct:mask=>G.evaluator(mask)(root),obstructSeeds:seeds=>G.singletonBatch(root,seeds),obstructSparse:seeds=>G.singletonSparse(root,seeds,true),reopen:mask=>{
+ return {G,root,peak:z.peak,obstruct:mask=>{admitMask(mask);return G.evaluator(mask)(root)},obstructSeeds:seeds=>{for(let v of seeds)admitMask(bit(v));return G.singletonBatch(root,seeds)},obstructSparse:seeds=>{for(let v of seeds)admitMask(bit(v));return G.singletonSparse(root,seeds,true)},reopen:mask=>{
+  admitMask(mask);
   ck(!G.evaluator(mask)(root),"inhabited extension");
   let y=G.reopen(z,mask)>>BigInt(n);
   B.pay(1+n+H.reduce((a,c)=>a+1+c.length*(n+1),0));
@@ -1395,8 +1399,8 @@ function adaptiveProductiveCampaign(){
 }
 
 function projectedProductive(n,Q,x,B,packed=false){
- const H=Q.F.slice(0,-1),P=supportObstructionProjection(n,H,x,B);let seeds=0;
- const sparse=packed==='sparse'?P.obstructSparse(Q.repair.map(Math.abs)):null;
+ const H=Q.F.slice(0,-1),restricted=packed==='restricted',domain=restricted?Q.repair.map(Math.abs):null,P=supportObstructionProjection(n,H,x,B,seq(n).map(i=>i+1),domain);let seeds=0;
+ const sparse=(packed==='sparse'||restricted)?P.obstructSparse(Q.repair.map(Math.abs)):null;
  const packedDead=packed===true?P.obstructSeeds(Q.repair.map(Math.abs)):null;
  for(let l of Q.repair){B.pay(n+1);ck(!valid([[l]],x),"repair seed");let j=seeds++;let k=bit(Math.abs(l));if(!(sparse?sparse(Math.abs(l)):packed?Boolean(packedDead&(1n<<BigInt(j))):P.obstruct(k))){
   let y=P.reopen(k);ck(valid(Q.F,y),"projected original productive query");
@@ -1690,8 +1694,8 @@ function supportDemandCampaign(){
     if(cube==='support-adaptive'){
      z=adaptiveProductive(n,Q,x,B);stats.adaptiveAttempts=(stats.adaptiveAttempts??0)+z.attempts.length;stats.adaptiveWork=(stats.adaptiveWork??0)+z.work;stats.adaptiveArms=stats.adaptiveArms??{};if(z.arm)stats.adaptiveArms[z.arm]=(stats.adaptiveArms[z.arm]??0)+1;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked adaptive no productive extension',work:cap-B.left,stats}}
-    }else if(cube==='support-projected'||cube==='support-projected-packed'||cube==='support-projected-sparse'){
-     z=projectedProductive(n,Q,x,B,cube==='support-projected-sparse'?'sparse':cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
+    }else if(cube==='support-projected'||cube==='support-projected-packed'||cube==='support-projected-sparse'||cube==='support-projected-restricted'){
+     z=projectedProductive(n,Q,x,B,cube==='support-projected-restricted'?'restricted':cube==='support-projected-sparse'?'sparse':cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked projected no productive extension',work:cap-B.left,stats}}
     }else if(cube==='component'||cube==='component-incremental'){
      z=componentProductive(n,Q,x,B,componentIndex);if(componentIndex)Object.assign(stats,componentIndex.stats());stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
