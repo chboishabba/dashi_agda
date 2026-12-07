@@ -161,3 +161,7 @@ Native local receiver E8PhaseMarkedFibreReopeningExact: phase-offset de-marking 
 ## Original normalizer tail and dual frequency
 
 [Actual normalizer proof and audit](../proofs/E8NormalizerRamifiedDepth20261207.md). For conjugating A, u=-w², AD^n=D^n u^n A. The tail difference is u^n A z; the absolute tail includes section carry. Frequency pullback T_n=A^-1 u^-n and T_(n+1)D*=D*T_n. 200 matrix identities, 1600 explicit tail difference witnesses, 1600 phase numerator identities, 1600 dual inflation squares through depth 24. Original words used, no assumption that normalizer centralizes D. Native integer-history/character attachment remains; source-level algebraic theorem and executable audit committed. Attribution preserved; no CI/GPU/merge/ESD changes.
+
+## Ambient phase-complete receiver and ConsumerSufficient
+
+[Proof and exact audit](../proofs/E8AmbientPhaseReopening20261207.md). Actual 81-child local kernel, relative phase cancellation and full character Gram; 6561 actual first seam states; 240975 phase numerator checks through depth 24. Higher global phase offset outside Q(ω) observed 12122 times, so native relative marks are not automatically absolute physical marks. Original #1579 at 411ff06a has normalizer character and original Gram/window owners; #1582 at 1594cfcd supplies Bishop directional observer. Distinguish mean, energy, supported linear and full state consumers. Source-written proof and executable receipt; native tensor receiver pending. Attribution preserved.
