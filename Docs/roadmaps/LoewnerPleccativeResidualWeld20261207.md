@@ -143,3 +143,131 @@ Commands:
 python3 scripts/check_loewner_pleccative_residual.py
 agda DASHI/Mathematics/CrossPollination/LoewnerPleccativeResidualExact.agda
 (use the repository's pinned stdlib/include configuration).
+
+
+## E. Intersectional/future completeness — 7 December second tranche
+
+Existing owners inspected on this branch: IntersectionalNonFactorability,
+IntersectionalConstraintGeometryExact, ObserverRefinementLatticeExact,
+ConsumerIndexedResidualRefinementExact, FactorsThroughCompletenessExact,
+ResidualAlgebraTransportExact. The original Crenshaw (1989, 1991) sources
+are conceptual prior art for the social intersectionality problem; no
+Loewner theorem is attributed to Crenshaw. Giacobazzi–Ranzato–Scozzari
+(2000) and the already recorded syntactic congruence literature retain
+their attribution. JMD/DASHI supplies the mathematical weld.
+
+New LoewnerIntersectionalFutureExact.agda inhabits original
+NonFactorabilityWitness and ConsumerRelevantCollision, proves arbitrary
+post-chart refusal, failure of original PartitionComplete and query
+FactorsThrough, strict paired refinement, necessity/sufficiency of
+separation for both antipodal queries, and contextual equality collapse
+for a family including antipode. The generic Future module proves
+semigroup stability and conditional two-time/eventual two-time separation.
+The commuting-actor module states the contrasting kernel-preservation law.
+Source-written, kernel not checked.
+
+### Actual continuous-flow theorem: all future observations separate
+
+This proof avoids requiring a globally invertible pair of physical
+two-time observations. Extend the original real Eisenstein chart C by
+ordering the three real coefficients (a,b,0). The six chambers give
+C(x)-C(-x)=x, positive homogeneity, continuity, and 2-Lipschitz in the
+coefficient sup norm: on each chamber C is a fixed ray times a difference
+of two coordinates (one possibly zero); any segment splits into finitely
+many linear pieces. Do not infer that the difference of two nearby
+piecewise-linear compositions has small Lipschitz constant.
+
+Let h be any normalized univalent chart on a forward-invariant
+attracting domain, h(0)=0 and h'(0)=1, with
+Phi_t=h^-1(exp((-B+ia)t) h(x)), B>0, a!=0.
+For the symmetric m-driver case, h^-1(w)=w+O(w^(m+1)); for a general
+normalized chart the exponent is at least 2. Define T=2*pi/|a|,
+H=T/2, rho_t=exp(-Bt). Since h^-1 is analytic near zero,
+for any fixed state x,
+
+  rho_(nT)^(-1) C(Phi_(nT)(x))       -> C(h(x)),
+  rho_(nT+H)^(-1) C(Phi_(nT+H)(x)) -> C(-h(x)).
+
+Indeed scaled physical state differs from +/-h(x) by
+O(rho_t^m |h(x)|^(m+1)) in the symmetric case, and the Lipschitz
+observer preserves that rate (up to equivalent norms). Thus the
+difference of these two normalized observations tends to h(x).
+Applying h^-1 on the chart image gives an exact asymptotic decoder.
+
+If two states agree on all admitted future times (even only the two
+stroboscopic sequences), their limiting opposite observations agree.
+Original antipodal reopening gives h(x)=h(y), so x=y. Conversely equality
+implies all future observations agree. Hence the intersection of all
+future observation kernels is the diagonal on the admitted basin.
+Every observer sufficient for that whole readout family must separate
+the original states; no genuinely lossy quotient can be sufficient.
+In the LINEARIZED coordinate, two observations at 0,H are already
+exactly sufficient, and at physical times nT,nT+H there is uniform
+O(exp(-m B nT)) reconstruction error on any fixed compact subset.
+For each distinct pair a sufficiently late finite observation pair
+distinguishes it, but this does NOT prove a single fixed finite physical
+pair globally separates, or well-conditioned reconstruction under
+fixed absolute sensor noise (normalization amplifies noise exp(Bt)).
+The argument applies to unequal radial weights if the original
+analytic chart hypotheses hold, with generic exponent 1. No actual
+PDE/real-analysis kernel inhabitant is claimed.
+
+### E8 contrasting seam: observation-relative hidden phase and joint energy
+
+Sibling PR #1580 at d6803f313e1d908e02caab61515063a04180c0af was source
+inspected, including E8RamifiedWaveRefinementExact.actorSquare and new
+E8RamifiedDepthAverageExact (rational four-ternary-step average, residual
+codec, triad variance, jetComposition). The average module uses a digit
+address set chart; the actual E8 quotient coordinate identification is
+a separate seam. Section sampling is NOT conditional average.
+No duplicate wave tower or sibling source copied.
+
+For E averaging over uniform fibres, L inflation and P=LE,
+an invertible fibre-permuting actor U has EU=U_coarse E,
+UL=L U_coarse. Hence E U (I-P)=0: arbitrary words of these actors
+cannot reveal the hidden mean-zero residual through the same observer.
+This is the opposite of the physical spiral's changing observation
+fibres. The fine phase consumer itself still does not factor.
+For square/energy consumer J(f)=E(|f|^2), the exact identity
+J(f)=|Ef|^2+E(|f-LEf|^2) means J does not factor through E in general.
+Moreover J(h)=J(-h) and E(h)=E(-h)=0, yet the fixed-reference
+interference query J(f+h) is 4J(h) at h and 0 at -h.
+Therefore EVEN the paired observer (E,J) cannot answer this joint
+consumer. This is an actual nonlinear interaction/FactorsThrough
+collision, not an assertion of equivalence of social and wave domains.
+For real fields the polarization identity
+J(f+g)-J(f)-J(g)=2E(fg) shows what reference acquisition buys.
+If ALL point-delta reference queries are admitted, this family
+separates every fine field. A finite selected family only pays the
+particular consumer and does not imply world completeness.
+
+Actual execution in current JS runtime of the new committed checker
+function using original exceptional_e8_centralizer_transport.py U and
+edge data at pinned branch source: 240 Weyl roots, 6561 fine addresses,
+81 uniform fibres; 26244 actor squares across C3/C5/inflation/antipode;
+signed mean zero, square sum 120, 56 nonzero energy fibres;
+constructive/destructive sums 480/0; 1089 rational (integer subset)
+antipodal states and 1185921 pairwise exact sup Lipschitz controls PASS.
+All integer exact; script CLI not byte-executed from checkout.
+Normalized total energy is numerator /6561, per-fibre /81.
+Earlier reported Python script execution is not independently verified
+in this tranche; do not conflate its receipt with the observed JS run.
+Run node scripts/check_loewner_intersectional_e8.cjs.
+
+### Reconciled P0 sequence
+
+1. Kernel-check original directional owners and both Loewner modules.
+2. Real/complex analysis owner: six-chamber extension; segment Lipschitz;
+   local inverse Taylor remainder, norm transport, exponential sampled
+   limits and asymptotic decoder; this is the actual new analytic target.
+3. Preserve arbitrary-weight radial chart and all chordal branches from
+   Section D; specialize actual hitting-time estimates, not merely phase.
+4. E8 sibling: consume original U,R digit chart and average identities,
+   prove conditional expectation / actor equivariance at all depths and
+   exact polarization consumer. No assumption that the continuous complex
+   flow descends to the discrete lattice.
+5. Connect actual signed and joint reference queries to J+1 residual
+   acquisition, spectral bracket and native consumer. Retain causal
+   admission, information scope, and numerical conditioning boundaries.
+No CI or ESD modifications. Full analytic, native, or cross-PR kernel
+closure is not claimed.
