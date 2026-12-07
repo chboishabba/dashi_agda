@@ -14,6 +14,7 @@ from check_loewner_global_row_rank import (
     RowOracle,coords,complex_of,RAYS,rowset,rank,labels,opposite,active)
 from check_loewner_finite_history import field,inverse_coeff,germ,candidates
 from check_loewner_bounded_rows import bounded_rows
+from check_loewner_exact_wall import exact_wall
 
 
 def regularized(drivers,r,a,b):
@@ -78,6 +79,15 @@ def fan_bounds(drivers,factors,w,cert,max_n=128):
     upper=rowset(fan_to(drivers,factors,w,S.Rational(up),RAYS,max_n))
     lower=rowset(fan_to(drivers,factors,w,S.Rational(lo),RAYS,max_n)) if lo>0 else []
     assert set(lower)<=set(upper)
+    if lower!=upper:
+        try:
+            witness=exact_wall(factors,w,RAYS,S.Rational(lo),S.Rational(up),max_n=max_n)
+            if witness is not None:
+                exact=rowset(fan_to(drivers,factors,w,witness[0],RAYS,max_n))
+                assert set(lower)<=set(exact)<=set(upper)
+                return exact,exact
+        except Unknown:
+            pass # retain the already certified outer/inner bounds
     return lower,upper
 
 
