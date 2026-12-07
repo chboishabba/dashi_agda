@@ -115,3 +115,9 @@ import DASHI.Cognition.Teleodynamics.T5E8NativeCyclotomicActionExact
 import DASHI.Cognition.Teleodynamics.T5E8RectangularPeriodExact
 import DASHI.Cognition.Teleodynamics.T5E8UnimodularDualExact
 import DASHI.Analysis.BishopMachinOriginalAtanFiniteStageLimitExact
+
+-- Original integral Coxeter chart, field residue and literal ES weld.
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterCyclotomicChartExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterTraceResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterOriginalResidueExact
+import DASHI.Cognition.Teleodynamics.T5E8CoxeterElserSloaneWeldExact
