@@ -21,6 +21,8 @@ import Data.Bool.Properties as BP
 import Data.List.Base as L
 import DASHI.Core.ConsumerDescentMinimalObserverExact as D
 import DASHI.Core.ObserverFactorizedRefinementExact as F
+import DASHI.Core.GovernedIndexedResidualCubeExact as Cube
+import Data.List.Relation.Binary.Permutation.Propositional as Perm
 import DASHI.Mathematics.Complexity.CookLevinCircuitGCTBoundary as Cook
 import DASHI.Mathematics.Complexity.Karp21CookFiniteOccurrenceWitnessExact as K
 import DASHI.Mathematics.Complexity.Karp21CookExecutableFiniteVerifierBidiExact as Verifier
@@ -366,3 +368,69 @@ module Hitting (Machine Exponent : Set)
 
 -- No postulate, no endpoint inhabitant, no assertion that philosophical
 -- analogies or a finite counterexample family settle a universal leaf.
+
+
+------------------------------------------------------------------------
+-- §78: consume the original governed cube's arbitrary-list action
+-- theorem on the literal Cook evaluator. Source #1559 0c1ec49b.
+-- All selected axes set their coordinates to the SAME target value.
+-- No function extensionality, no new postulate, no SAT acquisition
+-- is inferred from commuting endpoint observations.
+------------------------------------------------------------------------
+module RepairActions {Axis : Set}
+  (selected : Axis → Nat → Bool)
+  (target : Cook.Assignment) where
+
+  choose : Bool → Bool → Bool → Bool
+  choose true v w = v
+  choose false v w = w
+
+  chooseCommute : ∀ a b v w →
+    choose b v (choose a v w) ≡ choose a v (choose b v w)
+  chooseCommute false false v w = refl
+  chooseCommute false true v w = refl
+  chooseCommute true false v w = refl
+  chooseCommute true true v w = refl
+
+  module At (k : Nat) where
+    act : Axis → Bool → Bool
+    act i w = choose (selected i k) (target k) w
+
+    commute : ∀ i j w → act j (act i w) ≡ act i (act j w)
+    commute i j w = chooseCommute (selected i k) (selected j k) (target k) w
+
+    module Paths = Cube.CommutingActions act commute
+
+    run : List Axis → Bool → Bool
+    run = Paths.replay
+
+    runPermutation : ∀ {is js} → is Perm.↭ js →
+      (w : Bool) → run is w ≡ run js w
+    runPermutation = Paths.permutationEndpoint
+
+  repair : List Axis → Cook.Assignment → Cook.Assignment
+  repair is x k = At.run k is (x k)
+
+  -- Avoid replacing a pointwise statement by equality of function
+  -- objects. The original formula only consumes coordinate values.
+  repairPointwise : ∀ {is js} → is Perm.↭ js → (x : Cook.Assignment) →
+    (k : Nat) → repair is x k ≡ repair js x k
+  repairPointwise p x k = At.runPermutation k p (x k)
+
+  evaluatePointwise : (f : Source) →
+    (x y : Cook.Assignment) → (∀ k → x k ≡ y k) →
+    Cook.evaluate f x ≡ Cook.evaluate f y
+  evaluatePointwise (Cook.formulaVar k) x y eq = eq k
+  evaluatePointwise (Cook.constant b) x y eq = refl
+  evaluatePointwise (Cook.negate f) x y eq
+    rewrite evaluatePointwise f x y eq = refl
+  evaluatePointwise (Cook.conjunction f g) x y eq
+    rewrite evaluatePointwise f x y eq | evaluatePointwise g x y eq = refl
+  evaluatePointwise (Cook.disjunction f g) x y eq
+    rewrite evaluatePointwise f x y eq | evaluatePointwise g x y eq = refl
+
+  originalConsumerEndpoint : ∀ {is js} → is Perm.↭ js →
+    (f : Source) → (x : Cook.Assignment) →
+    Cook.evaluate f (repair is x) ≡ Cook.evaluate f (repair js x)
+  originalConsumerEndpoint {is} {js} p f x =
+    evaluatePointwise f (repair is x) (repair js x) (repairPointwise p x)
