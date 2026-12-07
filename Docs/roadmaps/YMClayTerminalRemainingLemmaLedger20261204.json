@@ -1535,5 +1535,19 @@
     "verification": "local exact finite controls; source-written continuous proof and scalar/cochain receiver, no kernel or continuous Wilson execution",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P31": {
+    "entry": "d61d9554812ef164aacdb831937197f538ded230",
+    "proof": "Docs/physics/YMClayTerminalCollectiveHaarSchur20261207.md",
+    "regression": "scripts/check_ym_collective_haar_score.py",
+    "scriptBlob": "e7f9e7f03ef69b8af68ddb71469a528940bf1fbb",
+    "checks": 23505,
+    "collective": "actual full original compact Haar normalized score bound 24||k||²; finite likelihood positive/inverse moments and all-depth KL budget",
+    "schur": "actual retained-dependent triangular Haar lift, covariant curl and plaquette defect upper metric with adaptive Schur semidefinite infimum",
+    "central": "P30 exact flux switches for noncentral derivative jets; annealed collective missing information O(beta t_beta) with weighted face row",
+    "remainingB": "surviving projective connected forcing and physical infrared lower margin/thermal count or direct P45; upper score comparison not mass gap",
+    "verification": "actual local exact finite controls; ordinary proof and scalar Agda source-written, no kernel or continuous Wilson integration",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }

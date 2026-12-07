@@ -824,3 +824,20 @@ thermalNormalizedTraceSquare : ∀ c z w R →
 thermalNormalizedTraceSquare = ℚRing.solve-∀
 
 -- Kernel replay pending; no actual trace or physical gap asserted.
+
+
+------------------------------------------------------------------------
+-- P.31: four-leg quadratic incidence slack, rational scalar owner.
+-- Actual normalized Lie-algebra Haar source comparison is in
+-- YMClayTerminalCollectiveHaarSchur20261207.md.
+------------------------------------------------------------------------
+
+collectiveFourFaceSlack : ∀ a b c d →
+  (Pullback.two * Pullback.two) * (a * a + b * b + c * c + d * d)
+    - (a + b + c + d) * (a + b + c + d)
+  ≡ (a - b) * (a - b) + (a - c) * (a - c)
+    + (a - d) * (a - d) + (b - c) * (b - c)
+    + (b - d) * (b - d) + (c - d) * (c - d)
+collectiveFourFaceSlack = ℚRing.solve-∀
+
+-- Kernel replay pending. No continuous source bound asserted by this scalar identity.

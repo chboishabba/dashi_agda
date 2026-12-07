@@ -84,3 +84,8 @@ P.28 follow-up exact replay (same turn): retrieved P.27 script at fe250a05, reco
 
 
 P.30 receipt repair (7 December): original P.29 local file recovered, replayed with 15306 exact assertions PASS and hash-object b023cc0d32b46730bf2b6fe9d6df5de34e491474. Re-uploaded exact original bytes via base64; connector now reports identical Git blob. This supersedes earlier publication mismatch; no new continuous or formal kernel acceptance.
+
+
+## 7 December 2026 — P.31 actual collective Haar source norm and adaptive interacting Schur weld
+
+[Proof and exact controls](../physics/YMClayTerminalCollectiveHaarSchur20261207.md). P.119 actual original normalized noncentral link-shift Hessian bound 24||k||², centered sub-Gaussian score and finite positive/inverse likelihood moments with l2 (not l1) budget. P.120 existing signed F19 tower now has actual uniform PSD information and finite relative entropy budget at every depth. P.121 actual triangular retained-dependent eliminated Haar lift, covariant curl plus original plaquette defect upper metric, adaptive Schur infimum with ridge then semidefinite limit; no lower spectral floor or localized minimizer claimed. P.122 P.30 exact finite-centre switches apply to full noncentral coordinate derivative jets, annealed weighted missing-information loss <=C beta t_beta||k||||l||, no support-volume factor or repeated depth cost. P.123 remaining actual surviving projective connected forcing/localized lift and strict IR margin/thermal count OR direct P.45; upper information cannot prove gap (massless comparator). 23505 locally executed exact controls PASS, blob e7f9e7f03ef69b8af68ddb71469a528940bf1fbb. Ordinary proofs and scalar Agda source-written, no continuous integration/kernel/Clay promotion. No CI/master/merge.
