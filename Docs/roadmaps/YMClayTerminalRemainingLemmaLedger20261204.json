@@ -1864,5 +1864,22 @@
     "verification": "4168 actually executed exact finite controls PASS, matching blob; ordinary proof written, no continuous Wilson or kernel/independent analytical acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P49SignedPlaquetteSusceptibility": {
+    "entry": "97118e8f1e327459ca6fef751f5787dfb280e492",
+    "proof": "Docs/physics/YMClayTerminalSignedPlaquetteSusceptibility20261207.md",
+    "regression": "scripts/check_ym_signed_plaquette_ward.py",
+    "scriptBlob": "93d03240eafbfead22879e2e55193f57193b2dba",
+    "checks": 31276,
+    "geometry": "P205 actual opposite original plaquette edges unique shared face, transported mixed Ward contact includes signed mixed action Hessian; exactly diagonal mean floor on admitted original all-group moments",
+    "variance": "P206 arbitrary signed/complex dense plaquette normalized conditional lower AND upper on actual original independent colour; unnormalized beta^-2; exact generated negative source Hessian and positive latent covariance split",
+    "physical": "P207 same-H stationary signed elementary spatial lower form, contact coefficient reconstruction, no continuum visibility",
+    "pointwise": "P208 exact original isotropic susceptibility contact <=C, all remaining upper problem in coherent latent variance under stated calibration",
+    "average": "P209 signed spatial two-sided averaged chi <=C beta W1/(h Q) using actual all-set sparse moment and auxiliary Bernoulli Jensen, soft-band upper via P202; no isotropic pointwise bound",
+    "remainingB": "actual calibrated coherent latent susceptibility upper or strict joint physical margin or direct original selected P45; dense visibility and independent analytical/kernel acceptance",
+    "attribution": "Johl Brown/DASHI source-specific synthesis; supplied SU2 signed transverse staple result credited, distinct JMD/meta-introspector and reviewed donors, original Wilson/Luscher/Balaban and classical Ward/pressure methods separately credited",
+    "verification": "31276 local exact finite assertions PASS, matching Git blob; ordinary proofs written, no continuous Wilson or independent analytical/formal acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
