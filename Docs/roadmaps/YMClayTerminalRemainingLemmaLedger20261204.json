@@ -2145,5 +2145,16 @@
     "verification": "locally executed rational fixtures; inherited analytical spectral hypotheses, no independent kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P70SpatialHalfConditional": {
+    "entry": "48279f45f00af6260da84c3a61234c7d3ae9dd27",
+    "proof": "Docs/physics/YMClayTerminalSpatialHalfConditional20261208.md",
+    "regression": "scripts/check_ym_spatial_half_conditional.py",
+    "scriptBlob": "e5c23cd898528a6aad1d244c71e0f090f6718037",
+    "exactChecks": 292,
+    "scope": "original retained conditional half-torus spatial slab relative variance on calibrated fixed finite trace families in ordered limits; exterior arbitrary L2 tests, spatial/spacetime coefficient bounds; fixed physical cube, joint seam and strict common temporal decay open",
+    "verification": "local finite rational controls, inherited donor source hypotheses, independent analytic/kernel verification pending",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
