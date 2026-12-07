@@ -66,3 +66,34 @@ locally on this head; no CI or kernel receipt claimed.
 6. Acceptance: source-written vs finite execution vs kernel verification vs
    held-out same-object experiment separately recorded. Maya reflection defect
    from prior conversation requires exact original code replay before publication.
+
+## 2026-12-07 Cartan reconciliation: exact two-five metric and glue
+
+Recovered E8StructuredFullWeylReceiptExact (PR #1098 provenance) and
+ExceptionalE8AlbertCurrentMaxCutExact. They record the existing inverse-Cartan
+intrinsic glue, rank-eight Gram determinant one, full Coxeter action and
+companion Lean source. Direct Lean exact-head source retrieval remains incomplete
+(default code search empty and repository recursive tree truncated); do not infer
+kernel verification from Agda receipts.
+
+New finite same-Coxeter chart: use original simple-root G and c from
+exceptional_e8_centralizer_transport. Let a=c^6, w=c^10; take cyclic root
+seeds b=(-2,-3,-4,-3,-3,-2,-1,-2), d=(0,-1,-1,-1,-1,-1,0,0).
+M=[b,ab,a²b,a³b,d,ad,a²d,a³d]. Exact local SymPy calculation:
+M^T G M=A4⊕A4, det M=-5; root-coset histogram 40+50+50+50+50.
+The old A4⊕A4 E8 lattice fact is classical; DASHI contribution is the
+selected-action chart. The two A4 spaces are literal augmentation modules
+of two five-position cycles. The index-five glue generator in M coordinates
+is (1,2,3,4,3,1,4,2)/5. The same order-three operator P=M^-1 w M mixes
+the two blocks, so independent per-block phase rotations are not valid
+substitutes. Mod three the determinant five is invertible; preserve original
+quotient U through M rather than identifying glue C5 with phase C3.
+
+New donor-import runner checks Gram, determinant, C5 action, C3 metric,
+five glue cosets, 240 roots and quotient square. Generic Agda chart theorem
+composes metric with both target actions. Local independent prototype executed
+Gram/determinant/cosets; committed full runner and Agda remain to replay.
+Next: use existing structured root datum and source-attributed Chevalley
+construction to supply actual brackets and Cartan action lift; test compatible
+sign cocycle rather than assuming Weyl permutation acts on root vectors
+without signs. Intrinsic T5 pairing remains independently gated.
