@@ -547,3 +547,6 @@ T5E8NativeBishopPolynomialGuardExact supplies arbitrary-degree native Horner abs
 
 ## Serialized quadratic coefficient guard readback
 T5E8NativeBishopQuadraticGuardReadExact uses rational pairs solely as the existing certificate encoding, reads add/neg/sub/mul into canonical Bishop sqrt5, consumes exact-zero/positive bracket witnesses and absolute magnitude witnesses, and supplies encodedGuard on all scales via native guardPositive. Remaining actual root/dual polynomial coefficient correspondence and serialized proof-inhabitant generation, kernel acceptance. No additional scalar semantics or analytic oracle.
+
+## Actual native window certificate consumer
+T5E8NativeBishopWindowCertificateExact attaches encodedGuard to the literal ordered 240 doubled root rows and Table-I P- matrix. Native real finite sums, polynomial linearity, actual root slack readback, sparse normal/mass, row-fixedness and weighted Farkas bound yield primalSound, dualSound and decisionSound for the same degree-4 internal shift at every admitted Bishop scale. Root inventory matched the existing Lean and executable rows (1920 entries); projector literal from original source L (64 entries). Source-written; proof-inhabitant generation, cross-kernel root completeness and exact-head acceptance remain distinct.
