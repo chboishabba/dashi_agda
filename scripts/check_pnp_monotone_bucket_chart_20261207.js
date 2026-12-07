@@ -1,0 +1,4 @@
+'use strict';
+function arbitrary(K){let seed=369,rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n,checks=0;for(let n=1;n<=8;n++)for(let t=0;t<20;t++){let B=new K.Work(10000000),G=K.factorDAG(n,B),F=Array.from({length:10},()=>G.any(Array.from({length:1+rnd(4)},()=> (rnd(2)?1:-1)*(2+rnd(n))))),o=Array.from({length:n},(_,i)=>i+1);for(let i=n-1;i>0;i--){let j=rnd(i+1);[o[i],o[j]]=[o[j],o[i]]}let a=G.project(F,o),b=G.projectBuckets(F,o),ev=G.evaluator(0n);if(a.factors.every(ev)!==b.factors.every(ev))throw Error("order");if(b.factors.every(ev)&&!F.every(G.evaluator(G.reopen(b,0n))))throw Error("reopen");checks++}return checks}
+module.exports=arbitrary;
+if(require.main===module){const K=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify({arbitrary:arbitrary(K),campaign:require('./check_pnp_bucketed_projection_20261207.js')(K)}));}
