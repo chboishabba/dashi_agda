@@ -2103,5 +2103,25 @@
     "verification": "2713 exact geometry and finite fixture checks PASS, no independent analytic or kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P66SelectedPhysicalTraceBand": {
+    "entry": "a972476ae7e413f22134e9de8053a12b1ac07bc7",
+    "proof": "Docs/physics/YMClayTerminalSelectedPhysicalTraceBand20261208.md",
+    "regression": "scripts/check_ym_selected_physical_trace_band.py",
+    "scriptBlob": "6ffbad32656bac90fd83a01491ed94e0255ccb4a",
+    "scope": "7615 previously reported controls not rerun here; same reviewed trace physical band and noncollapsed reflection-boundary witness, not mass gap",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P67PhysicalBoundaryInnovation": {
+    "entry": "6dfef4618fc6e795dadc5cdc66f97ef55f1134c7",
+    "proof": "Docs/physics/YMClayTerminalPhysicalBoundaryInnovation20261208.md",
+    "regression": "scripts/check_ym_physical_boundary_innovation.py",
+    "scriptBlob": "c590efd1333e42ed83cfb16aa00a40183c4c8429",
+    "exactChecks": 250950,
+    "scope": "actual exterior strip prediction, ordered remote-only decay and relative near-slice conditional variance on fixed nondegenerate physical Gram family; joint innovation, spatial collective contraction and strict common physical rate open",
+    "verification": "locally executed exact finite fixtures; inherited analytical donor scope and independent acceptance pending",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
