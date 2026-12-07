@@ -2529,6 +2529,26 @@ module AtDimension (n : Nat) where
                 (cong (Reindex.foldNat (λ x → f (plusIndex x)) lowerSheet +_)
                   (sym (pairedSheetFold f))))))
 
+      upperUnique : Unique.Unique upperSheet
+      upperUnique = Reindex.uniqueMapOnMembers (p ∸_) lowerSheet
+        lowerUnique upperInjectiveOnLower
+
+      pointedPermutation : pointedSheets Perm.↭ residues
+      pointedPermutation = pointedPermutationFromUpper upperUnique
+
+      pointedWeightedExact : (f : Nat → Nat) →
+        Reindex.foldNat f positive ≡
+        f (plusIndex zero) + (Reindex.foldNat (λ x → f (plusIndex x)) lowerSheet +
+          Reindex.foldNat (λ x → f (plusIndex x)) lowerSheet)
+      pointedWeightedExact = pointedWeighted upperUnique
+
+      pointedCountExact : ∀ r →
+        Reindex.countNat _≟_ r positive ≡
+        Reindex.indicator _≟_ r (plusIndex zero) +
+          (Reindex.foldNat (λ x → Reindex.indicator _≟_ r (plusIndex x)) lowerSheet +
+           Reindex.foldNat (λ x → Reindex.indicator _≟_ r (plusIndex x)) lowerSheet)
+      pointedCountExact r = pointedWeightedExact (Reindex.indicator _≟_ r)
+
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
       evenFromCounts : (∀ r → Reindex.countNat _≟_ r positive ≡
