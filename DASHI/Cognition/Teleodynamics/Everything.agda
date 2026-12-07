@@ -88,3 +88,6 @@ import DASHI.Cognition.Teleodynamics.T5E8GoldenQuotientExact
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact
 
 import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact
+
+-- Concrete sparse Lie-law proof bodies; kernel acceptance remains separate.
+import DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact
