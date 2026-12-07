@@ -2218,3 +2218,11 @@ User-confirmed sole P0 C/H/S. Entry #1548 2a1890dcbd72da241104317a90b6bcb0e961a4
 * H2 §87 calibrated aggregate unchanged; physical emitted-row proof and total shared decision correspondence still open. Avoid hiding those under source-written arithmetic or finite regression.
 
 Acceptance: actual C/H/S inhabitant only. No new postulates, no native kernel run, no new full physical campaign or CI/merge. Targeted audit not exhaustive of historical PRs/default branches; no claim of solution. Next H1 focus on actual joint ownership/cursor-consistent ambiguity and a scale-amplified charge beating exponent .01 even for arbitrarily small mu; C1 focus on genuinely uniform accepting acquisition or a proved barrier; S1 focus on original literal code miss rather than new abstraction. 
+
+
+### Thirteenth portfolio source replay
+
+### Actual bucketed demand projection and terminal source reconciliation
+
+At 2bd32936eae7586672b39d8ed22729d1f5c44940 the original factorDAG projectBuckets owner is already integrated into optional support-projected-bucketed, including independently recomputed reverse order on the demanded domain; do not reconstruct it. Re-executed the original 480-case restricted-reverse exhaustive small SAT oracle campaign with restricted reverse as control and bucketed as candidate: {"counts":{"cases":480,"positive":132,"negative":348,"identical":480},"work":{"fullReverse":1532858,"restrictedReverse":1680175},"negativeWork":{"fullReverse":1489850,"restrictedReverse":1633457}} (legacy result labels fullReverse/restrictedReverse now mean control/bucketed). This is same source, witness and refusal comparison, logical Work not bit clock. Default unchanged. Latest terminal roadmap reconciles native C query receiver, original timed cut capacity, same-table stage envelope with arbitrary fixed exponent lowering, and direct canonical-miss S transfer. One-defect lift makes universal affordable acquisition the original SAT difficulty, not merely implementation plumbing; H still needs machine-independent charged family, S actual arbitrarily large misses. No native terminal inhabitant or polynomial SAT assumption proved.
+
