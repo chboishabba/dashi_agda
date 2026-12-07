@@ -15,29 +15,29 @@ import DASHI.Physics.YangMills.BalabanPhysicalBlockFibreSumsExact as S
 import DASHI.Physics.YangMills.BalabanP33EffectiveSchurGapStepExact as Schur
 open import DASHI.Physics.YangMills.CompactLieProofLevel using (ProofLevel; conditional)
 
-sumMono : ∀ {A : Set} (as : List A) (f g : A → ℚ) →
-  (∀ a → f a ≤ g a) → S.sumRational as f ≤ S.sumRational as g
+sumMono : ∀ {A : Set} (xs : List A) (f g : A → ℚ) →
+  (∀ a → f a ≤ g a) → S.sumRational xs f ≤ S.sumRational xs g
 sumMono [] f g le = P.≤-refl
-sumMono (a ∷ as) f g le = P.+-mono-≤ (le a) (sumMono as f g le)
+sumMono (a ∷ xs) f g le = P.+-mono-≤ (le a) (sumMono xs f g le)
 
-sumAdd : ∀ {A : Set} (as : List A) (f g : A → ℚ) →
-  S.sumRational as (λ a → f a + g a) ≡ S.sumRational as f + S.sumRational as g
+sumAdd : ∀ {A : Set} (xs : List A) (f g : A → ℚ) →
+  S.sumRational xs (λ a → f a + g a) ≡ S.sumRational xs f + S.sumRational xs g
 sumAdd [] f g = sym (P.+-identityˡ 0ℚ)
-sumAdd (a ∷ as) f g rewrite sumAdd as f g =
-  Ring.solve-∀ (f a) (g a) (S.sumRational as f) (S.sumRational as g)
+sumAdd (a ∷ xs) f g rewrite sumAdd xs f g =
+  Ring.solve-∀ (f a) (g a) (S.sumRational xs f) (S.sumRational xs g)
 
-sumConstant : ∀ {A : Set} (as : List A) c →
-  S.sumRational as (λ _ → c) ≡ S.natAsRational (length as) * c
+sumConstant : ∀ {A : Set} (xs : List A) c →
+  S.sumRational xs (λ _ → c) ≡ S.natAsRational (length xs) * c
 sumConstant [] c = sym (P.*-zeroˡ c)
-sumConstant (a ∷ as) c rewrite sumConstant as c =
-  Ring.solve-∀ c (S.natAsRational (length as))
+sumConstant (a ∷ xs) c rewrite sumConstant xs c =
+  Ring.solve-∀ c (S.natAsRational (length xs))
 
-sumSwap : ∀ {A B : Set} (as : List A) (bs : List B) (f : A → B → ℚ) →
-  S.sumRational as (λ a → S.sumRational bs (f a)) ≡
-  S.sumRational bs (λ b → S.sumRational as (λ a → f a b))
+sumSwap : ∀ {A B : Set} (xs : List A) (bs : List B) (f : A → B → ℚ) →
+  S.sumRational xs (λ a → S.sumRational bs (f a)) ≡
+  S.sumRational bs (λ b → S.sumRational xs (λ a → f a b))
 sumSwap [] bs f = sym (trans (sumConstant bs 0ℚ) (P.*-zeroʳ _))
-sumSwap (a ∷ as) bs f rewrite sumSwap as bs f =
-  sym (sumAdd bs (f a) (λ b → S.sumRational as (λ r → f r b)))
+sumSwap (a ∷ xs) bs f rewrite sumSwap xs bs f =
+  sym (sumAdd bs (f a) (λ b → S.sumRational xs (λ r → f r b)))
 
 -- The actual selected rows are normalized by their source row-mass cap.
 -- This is the column charge seen by a fine plaquette, before division by D.
