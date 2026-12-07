@@ -47,4 +47,5 @@ function jointAudit(tSource,cSource,build,coxeterAudit,liftAudit,crossAudit,grou
  const kernel=(a,b)=>(BigInt(a.order)/BigInt(b.order)).toString();
  return {loweringWitnesses,oppositeCartanWitnesses:240,root,rootWithAntipode,signGroup,full,signKernel:kernel(signGroup,root),combinedDiagonalKernel:kernel(full,root),threePhaseKernel:kernel(full,signGroup)};
 }
-console.log(JSON.stringify(jointAudit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),build,coxeterAudit,liftAudit,crossAudit,groupOrder),null,2));
+module.exports={groupOrder,jointAudit};
+if(require.main===module)console.log(JSON.stringify(jointAudit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),build,coxeterAudit,liftAudit,crossAudit,groupOrder),null,2));
