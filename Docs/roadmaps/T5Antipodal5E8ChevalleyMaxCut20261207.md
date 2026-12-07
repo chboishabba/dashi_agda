@@ -492,3 +492,6 @@ Remaining P0: native Bishop Table-I projection identification and weight positiv
 
 ## Original model-set global completeness
 Quantitative relative density by original inflation basis A^4 S and nearest integer rounding; star strictly inside original window, physical covering radius 52 doubled. Injective restrictions, dense projections, uniform discreteness and complete finite search bound derived; exact Q(sqrt5) covering fixtures executed. See Docs/proofs/E8ModelSetCovering20261207.md. Kernel proofs, finite enumeration API, native order and boundary ownership separate.
+
+## Formal three-way window policy receiver
+T5E8WindowThreeWay.lean consumes T5E8LiteralWindow, proves strict positive-margin lift iff outward radial extension, converts a feasible positive-mass exact support equality into radial-boundary classification using the existing Farkas rejection, proves disjointness and closed/strict policy equivalences. Source-written only; formal implementation-to-certificate production and topological relative-interior equivalence still separate. No boundary avoidance assumption.
