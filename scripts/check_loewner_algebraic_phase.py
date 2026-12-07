@@ -7,6 +7,7 @@ from functools import lru_cache
 from math import lcm
 import sympy as S
 from sympy.polys.numberfields import to_number_field
+from check_loewner_log_winding import phase_zero
 
 I=S.I
 class Unknown(Exception): pass
@@ -106,17 +107,16 @@ def unit(z):
     return simp(z/S.sqrt(simp(z*S.conjugate(z))))
 
 def rational_zero(terms,max_n=128):
-    den=lcm(*(int(S.Rational(c).q) for c,z in terms)); ints=[(int(c*den),z) for c,z in terms]
-    p=S.prod(unit(z)**k for k,z in ints if k)
+    den=lcm(*(int(S.Rational(c).q) for c,z in terms))
+    ints=[(int(c*den),z) for c,z in terms if c]
+    # A zero argument sum must have positive-real product direction.
+    # Retain the fast original multiplicative filter for nonzero forms.
+    p=S.prod(unit(z)**k for k,z in ints)
     if not zero(p-1):return False
-    # Exact product is 1, hence the integer sum is an integral 2pi period.
-    for n in (8,16,32,64,128,256):
-        if n>max_n:break
-        a=phase_box(ints,n);p=pi_box(n)
-        l,u=div(a,scale(p,2))
-        if l>Q(-1,2) and u<Q(1,2):return True
-        if l>0 or u<0:return False
-    raise Unknown('logarithmic period precision budget')
+    # Integer winding is exact even when an interval cannot isolate it.
+    # max_n remains in the public signature for existing callers; sg
+    # may still refuse on its separate algebraic embedding budget.
+    return phase_zero(ints,simp,sg)
 
 def combine(terms):
     out={}
@@ -289,6 +289,9 @@ def main():
            ([(1,2+I),(-1,3+I)],1),
            ([(S.sqrt(2),I),(-S.sqrt(2),I),(S.sqrt(3),-1),(-2*S.sqrt(3),I)],0)]
     for a,b in cases:assert compare(a)==b,(a,b)
+    assert rational_zero([(1,I),(1,I),(-1,-S.S.One)],max_n=1)
+    assert not rational_zero([(2,-S.S.One)],max_n=1)
+    assert rational_zero([(-1,-S.S.One),(1,-S.S.One)],max_n=1)
     # Force actual field-basis reduction (nonzero and zero), not just interval tests.
     assert exact_zero([(S.sqrt(2),I),(-S.sqrt(2)/2,-S.S.One)])
     assert not exact_zero([(S.sqrt(2),I),(-S.sqrt(3),I)])
