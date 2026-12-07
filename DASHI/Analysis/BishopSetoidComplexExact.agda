@@ -250,8 +250,8 @@ BishopSineAdditionAt : BishopSetoidComplexTranscendentals → BishopReal.ℝ →
 BishopSineAdditionAt T x y =
   BishopReal._≃_ (Elementary.bishopSin (dataSet T) (BishopReal._+_ x y))
     (BishopReal._+_
-      (BishopReal._*_ (Elementary.bishopCos (dataSet T) x) (Elementary.bishopSin (dataSet T) y))
-      (BishopReal._*_ (Elementary.bishopSin (dataSet T) x) (Elementary.bishopCos (dataSet T) y)))
+      (BishopReal._*_ (Elementary.bishopSin (dataSet T) x) (Elementary.bishopCos (dataSet T) y))
+      (BishopReal._*_ (Elementary.bishopCos (dataSet T) x) (Elementary.bishopSin (dataSet T) y)))
 
 BishopCosineAdditionAt : BishopSetoidComplexTranscendentals → BishopReal.ℝ → BishopReal.ℝ → Set
 BishopCosineAdditionAt T x y =
@@ -269,7 +269,11 @@ imaginaryExponentialProductGivesAddition T x y product =
   let
     eq = ≈C-trans (≈C-sym (imaginaryExponentialIsPhase T (BishopReal._+_ x y)))
       (≈C-trans product (mulCongruent (imaginaryExponentialIsPhase T x) (imaginaryExponentialIsPhase T y)))
-  in imEquivalent eq , reEquivalent eq
+  in BishopP.≃-trans (imEquivalent eq)
+       (BishopP.+-comm
+         (BishopReal._*_ (Elementary.bishopCos (dataSet T) x) (Elementary.bishopSin (dataSet T) y))
+         (BishopReal._*_ (Elementary.bishopSin (dataSet T) x) (Elementary.bishopCos (dataSet T) y)))
+     , reEquivalent eq
 
 piC :
   BishopSetoidComplexTranscendentals →
