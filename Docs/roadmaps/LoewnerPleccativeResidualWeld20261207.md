@@ -281,3 +281,140 @@ contractions and strict antipodal collision PASS. The remote script bytes were
 not checked out. Agda executable absent. This supersedes the earlier
 'not independently verified in this tranche' note for the equivalent Python
 reference only.
+
+
+## F. Original pi sufficiency owners; holomorphic rigidity and finite acquisition
+
+User recalled FactorsThrough / SufficientConsumer associated with pi.
+Actual recovered sources (base pinned 4bb3209d):
+- RHHyperfabricNSDyadicSelectedConsumerNonDescentExact:
+  stroboscopicPhaseFactorsThroughSign and stroboscopicPhaseConsumerSufficient
+  for the selected original time-pi P3/C3 operator, distinct from dyadic
+  multipliers and nonlinear convolution. The analytic operator correspondence
+  is a separate exact matrix calculation, not inferred from the Agda table.
+- RHFourWindowAngularC3C4SufficientConsumerExact: pi/2 angle response,
+  rhFactorsThroughAngular4, timeFactorsThroughNative3, c3AloneNotRHSufficient.
+  Original q=1 and q=4 have the same C3 label but distinct C4 quartic response.
+- PickoverAnalyticJHistoricalPhaseConsumerExact:
+  actualPhaseEqualityDeterminesSine and realSineReadoutIsActualBishopSin;
+  actual Bishop trig phase suffices for its imaginary-coordinate consumer,
+  not the entire lifted angle nor terminal Pickover sign certification.
+- BasrakPolySignThreeExact.identityFactorsThroughAntipodes already owns
+  the exact constructive identity factorization, not just a collision test.
+- FactorisationSpineCrosswalkExact and TopDownObservationCalculusExact
+  already own the translation and operation-locality distinctions.
+LoewnerIntersectionalFutureExact now consumes those canonical owners
+directly, including actualSineFactorsThroughPhase, all terminal consumers
+through the original antipodal factor, and antiOperationCannotDescend.
+The newly written Agda remains kernel pending. Real/Bishop propositional
+equality in the cited donor is not automatically the analytic real setoid.
+
+### Rigidity theorem: the entire holomorphic descent classification
+
+Let C be the original piecewise-linear three-ray observer on the real
+Eisenstein plane. Its six open order chambers have rank-one real-linear
+restrictions; the chamber boundaries form three lines. Let U be a
+connected open neighbourhood of 0 and f:U->C a holomorphic function
+with f(0)=0. If C(f(x)) factors through C(x) on U then either f=0 or
+f(z)=r*omega^j*z with r>0 and j in {0,1,2}.
+
+Proof: if f is nonconstant, open mapping allows a point outside both
+the input chamber walls and their inverse images under f. Choose a small
+open disk around it in one input chamber, mapping into one output chamber.
+There C is a fixed nonzero real linear scalar functional times a fixed
+ray. Write the input functional ell and output functional m. Pick nonzero
+v in ker ell. For nearby z and real small s, C(z+s*v)=C(z), so descent
+forces m(f(z+s*v))=m(f(z)). Differentiate: m(f'(z)*v)=0 throughout the disk.
+Thus the holomorphic function f' takes values in a fixed real line.
+The open mapping theorem forces it to be constant, and the identity
+theorem extends the resulting affine f to U. f(0)=0 eliminates translation.
+The zero fibre of C is exactly the union of the three negative rays.
+A nonzero complex multiplier preserving that fibre locally must rotate
+by a multiple of 2*pi/3 and have positive radial scale. Conversely,
+positive scaling and cyclic permutation of the original three raw
+coefficients commute with C, so every such multiplier gives an explicit
+factor map. The zero map also factors.
+
+Corollary: every positive time of a genuinely nonlinear normalized
+holomorphic attracting Loewner flow fails to descend through C.
+If h(z)=z+c*z^d+... with first nonzero c and d>=2, its conjugated step
+has coefficient c*(lambda-lambda^d). For B>0 and t>0, 0<|lambda|<1,
+so the coefficient is nonzero. This applies to the explicit symmetric
+m-driver chart with d=m+1 and to arbitrary weights with nonidentity h.
+The symmetric chart is nonidentity for B>0. Hence even the selected
+C3 stroboscopic times do not pay actual nonlinear descent. The linear
+model alone is sufficient precisely at C3 rotations. This also covers
+a=0: nonlinear contraction may expose distinctions, although the
+earlier all-future spiral reconstruction required a!=0. No claim of
+full-history separation for a=0 follows from rigidity alone.
+Classical open mapping/identity theorems retain attribution; this is
+a DASHI application. Analytic proof written, not Agda kernel checked.
+
+Exact independent Fraction execution: 3267 rational C3 linear controls
+on integer coefficient grid [-16,16]^2, plus fourth-order jet of m=3,
+a=0,B=1,lambda=1/2. The two original states x=(1/4,0) and
+y=(1/4,-1/8) have C(x)=C(y)=(1/4,0), but the jet
+J(z)=z/2-7*z^4/24 yields C(Jx)=(761/6144,0) and
+C(Jy)=(775/6144,0). This is a polynomial truncation control; the
+actual analytic non-descent is established by rigidity, not this test.
+Committed checker scripts/check_loewner_holomorphic_consumer_rigidity.py
+was written from the locally executed equivalent Fraction reference.
+
+### Finite compact-domain sufficiency, beyond the asymptotic history
+
+For a!=0, a normalized analytic chart h with an attracting inverse
+branch at 0, and any compact K in its admitted basin, a fixed finite
+family of 24 sufficiently late physical observations is separating on K.
+Proof in chart coordinates w=h(x). Choose phases theta_k=sign(a)*k*pi/12,
+k=0,...,23, with t_k=nT+k*T/24 and rho_k=exp(-B*t_k).
+Normalize F_k(w)=rho_k^-1 h^-1(rho_k*exp(i theta_k)*w).
+On a closed disk containing h(K), F_k-R_k and its derivative tend
+uniformly to zero as n increases, R_k(w)=exp(i theta_k)*w.
+Indeed the inverse is holomorphic on a neighbourhood of 0, derivative
+at 0 equals 1, and for sufficiently late n all inputs lie therein.
+Let delta bound the derivative error; F_k(0)=0 implies point error
+<=delta|w|. C is globally Lipschitz (equivalent real norms).
+For two states w,v put M=max(|w|,|v|). M=0 is trivial.
+If |w-v|>=epsilon*M, the normalized k=0,12 antipodal readouts
+approximate C(w),C(-w) with error <=L delta M per readout.
+Their ideal difference reconstructs w exactly. Therefore equality of
+both actual readouts would force |w-v|<=4 L delta M, impossible
+for delta<epsilon/(4L).
+If |w-v|<epsilon*M, take w to have modulus M. The 24 equally spaced
+rotations place at least two consecutive rotated copies of w within
+the central half (width pi/6) of one 60-degree order chamber.
+They have angular margin at least pi/12 from its boundaries.
+For sufficiently small universal epsilon and delta the whole segment
+joining w to v, after each selected F_k, stays inside that chamber:
+rotated segment deviates from the rotated w by <=epsilon*M and
+point error <=delta*M. On that chamber C is a fixed nonzero
+linear scalar functional ell times a ray. The two ideal rows
+ell R_k and ell R_(k+1) are independent (angle pi/12).
+There is a strictly positive minimum singular value sigma across
+the finite chamber/row choices. Actual two scalar differences differ
+from the ideal two-row matrix applied to w-v by at most
+sqrt(2)*||ell||*delta*|w-v|. For delta sufficiently small
+this cannot vanish when w!=v. This proves both separation and a
+positive uniform lower Lipschitz bound for the normalized vector
+of 24 observations, by the same two cases. All choices can be made
+uniform on the disk for n large; no claim that 24 is minimal.
+If K is compact, h restricted to K is a homeomorphism onto h(K);
+the inverse of the finite readout on its image supplies actual
+consumer factorization for every terminal query on K.
+This is a mathematical proof with ordinary real/complex analytic
+theorems, not a machine-certified inverse-function/compactness proof.
+Normalization still amplifies fixed absolute sensor noise at late times.
+No fabricated global two-sample separation or fixed-cost bound.
+
+### Next implementation cut
+
+Reuse actual Bishop trig/complex analytic carrier, order/setoid and
+power-series owners, not a new real number representation. Remaining:
+real six-chamber observer with tie handling (setoid-aware), proof of
+Lipschitz and antipodal reopening; analytic derivative and chamber
+rigidity; inverse chart estimate and 24-sample image decoder; actual
+general radial/chordal boundary existence and hitting-time estimates.
+Do not replace these with more abstract factorization wrappers.
+E8 compatible-actor and polarization results remain the distinct
+consumer-selected branch; no same-object continuous/lattice promotion.
+No CI or ESD changes.
