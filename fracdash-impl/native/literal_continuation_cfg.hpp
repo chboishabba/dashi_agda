@@ -1,0 +1,222 @@
+#pragma once
+// Fixed finite valuation-rule compiler for statically valid typed u8 CFGs
+// with unbounded source continuation depth (finite physical resource policy).
+// Reuse the original CFG compiler and wide_affine_transfer, not a hybrid
+// direct register write. Sentinel radix stack: S=1 empty; a frame appends
+// each saved register as a six-trit base-729 block, then a call-site block.
+// Classical radix-stack/CFG compilation, Conway FRACTRAN, FRACDASH leaps;
+// DASHI signed coordinate and original-clock integration.
+#include "typed_cfg_fractran.hpp"
+#include "wide_affine_transfer.hpp"
+
+namespace dashi::fractran::literal_continuation {
+namespace C=cfg;
+namespace G=graph;
+namespace T=typed;
+using wide::Nat;
+inline constexpr unsigned wordRadix=729;
+inline void need(bool b,const char* m){if(!b)throw std::invalid_argument(m);}
+struct Layout{
+    T::Program source;
+    C::CompiledCFG base;
+    std::vector<std::size_t> sites,trapPc;
+    std::size_t stack=0,work=0,arg=0,siteLane=0;
+    unsigned siteRadix=3;
+};
+class Builder{
+    Layout l_;
+    G::Compiled& p(){return l_.base.rules;}
+    std::size_t fresh(){
+        need(p().controls<1000000,"control cap");return p().controls++;
+    }
+    void pair(std::size_t q,std::size_t t,std::vector<G::Delta> d={},std::vector<G::Delta> e={}){
+        auto mid=fresh();p().rules.push_back({q,mid,std::move(d)});
+        p().rules.push_back({mid,t,std::move(e)});
+    }
+    std::size_t drain(std::size_t q,std::size_t from,unsigned take,std::vector<G::Delta> dst={}){
+        auto next=fresh();std::vector<G::Delta> d{{from,take,true}};
+        d.insert(d.end(),dst.begin(),dst.end());pair(q,q,std::move(d));pair(q,next);return next;
+    }
+    std::size_t move(std::size_t q,std::size_t from,std::size_t to,unsigned take=1,unsigned give=1){
+        return drain(q,from,take,{{to,give,false}});
+    }
+    std::size_t scale(std::size_t q,unsigned radix){
+        q=move(q,l_.stack,l_.work,1,radix);return move(q,l_.work,l_.stack);
+    }
+    std::size_t push(std::size_t q,std::size_t lane,unsigned radix){
+        q=scale(q,radix);return move(q,lane,l_.stack);
+    }
+    // Divide by a small fixed radix, leaving the quotient in work and
+    // remainder in stack. The receiver lane is zero on admitted paths.
+    std::size_t pop(std::size_t q,std::size_t lane,unsigned radix){
+        q=move(q,l_.stack,l_.work,radix,1);
+        q=move(q,l_.stack,lane);return move(q,l_.work,l_.stack);
+    }
+    std::size_t copyArg(std::size_t q,std::size_t reg){
+        q=drain(q,reg,1,{{l_.work,1,false},{l_.arg,1,false}});
+        return move(q,l_.work,reg);
+    }
+public:
+    Builder(T::Program source,std::size_t regs,std::size_t mem){
+        need(!source.empty()&&source.size()<=10000,"source size");
+        l_.source=std::move(source);auto skeleton=l_.source;const auto n=skeleton.size();
+        l_.trapPc.resize(n,std::numeric_limits<std::size_t>::max());
+        std::vector<std::size_t> entries,resumes;
+        auto validEdge=[&](const T::Edge& e){need(e.target<n,"source edge");};
+        auto jump=[&](const T::Edge& e){
+            validEdge(e);auto q=skeleton.size();T::Row row{};row.op=T::Op::jump;row.yes=e;
+            skeleton.push_back(std::move(row));return q;
+        };
+        for(std::size_t i=0;i<n;++i){
+            const auto& r=l_.source[i];
+            switch(r.op){
+            case T::Op::call:
+                need(r.a<regs&&r.dst<regs,"call registers");
+                l_.sites.push_back(i);entries.push_back(jump(r.yes));resumes.push_back(jump(r.no));
+                skeleton[i]=T::Row{T::Op::halt,0,0,0,0,{},{}};break;
+            case T::Op::ret:
+                need(r.a<regs,"return register");
+                skeleton[i]=T::Row{T::Op::halt,0,0,0,0,{},{}};break;
+            case T::Op::halt:break;
+            case T::Op::branchZero:validEdge(r.no);[[fallthrough]];
+            default:validEdge(r.yes);break;
+            }
+        }
+        // Code index, not an arbitrary raw PC, is the finite stack alphabet.
+        while(l_.siteRadix<l_.sites.size())l_.siteRadix*=3;
+        l_.base=C::compile(std::move(skeleton),regs,mem);
+        l_.stack=p().scratch+1;l_.work=l_.stack+1;l_.arg=l_.stack+2;l_.siteLane=l_.stack+3;
+        p().scratch=l_.siteLane;
+        // Common return body. Every ret first saves its result, clears its
+        // callee registers and enters this same finite control region.
+        auto restore=fresh(),dispatch=restore;
+        dispatch=pop(dispatch,l_.siteLane,l_.siteRadix);
+        for(std::size_t j=regs;j-->0;)dispatch=pop(dispatch,j,wordRadix);
+        // Descending exact remainder selection. Invalid site codes dead-end
+        // in a distinguished nonboundary state; unreachable from valid seed.
+        auto invalid=fresh();
+        if(!l_.sites.empty())pair(dispatch,invalid,{{l_.siteLane,static_cast<unsigned>(l_.sites.size()),true}});
+        else pair(dispatch,invalid);
+        for(std::size_t k=l_.sites.size();k-->0;){
+            auto q=fresh();
+            if(k)pair(dispatch,q,{{l_.siteLane,static_cast<unsigned>(k),true}});
+            else pair(dispatch,q);
+            q=drain(q,l_.source[l_.sites[k]].dst,1);
+            q=move(q,l_.arg,l_.source[l_.sites[k]].dst);pair(q,resumes[k]);
+        }
+        std::size_t k=0;
+        for(std::size_t i=0;i<n;++i){
+            const auto& row=l_.source[i];
+            if(row.op==T::Op::call){
+                auto q=fresh();pair(i,q);
+                q=copyArg(q,row.a);
+                for(std::size_t j=0;j<regs;++j)q=push(q,j,wordRadix);
+                q=scale(q,l_.siteRadix);
+                auto next=fresh();
+                if(k)pair(q,next,{{l_.stack,static_cast<unsigned>(k),false}});
+                else pair(q,next);
+                q=move(next,l_.arg,0);pair(q,entries[k]);++k;
+            }else if(row.op==T::Op::ret){
+                auto q=fresh(),trap=fresh();l_.trapPc[i]=trap;
+                // Sentinel 1 is the only empty value on admitted paths.
+                pair(i,q,{{l_.stack,3,true}},{{l_.stack,3,false}});pair(i,trap);
+                q=move(q,row.a,l_.arg);
+                for(std::size_t j=0;j<regs;++j)q=drain(q,j,1);
+                pair(q,restore);
+            }else if(row.op==T::Op::halt){
+                auto trap=fresh();l_.trapPc[i]=trap;
+                // Empty halt has no applicable fraction. Nonempty halt
+                // traps with no change to stack/register/memory lanes.
+                pair(i,trap,{{l_.stack,3,true}},{{l_.stack,3,false}});
+            }
+        }
+        p().index.assign(p().controls,{});
+        for(std::size_t i=0;i<p().rules.size();++i)p().index.at(p().rules[i].source).push_back(i);
+    }
+    Layout finish(){return std::move(l_);}
+};
+inline Layout compile(T::Program p,std::size_t regs,std::size_t mem){return Builder(std::move(p),regs,mem).finish();}
+inline G::State seed(const Layout& l,const T::State& s){
+    need(s.status==T::Status::live&&s.fault==T::Fault::none&&s.stack.empty()&&s.effects.empty()&&s.wraps.empty(),"seed history");
+    need(s.pc<l.source.size()&&s.regs.size()==l.base.registers&&s.memory.size()==l.base.memory,"seed layout");
+    G::State g;g.pc=s.pc;g.lanes.resize(l.base.rules.scratch+1);
+    for(std::size_t i=0;i<s.regs.size();++i)g.lanes[i]=s.regs[i].digits();
+    for(std::size_t i=0;i<s.memory.size();++i)g.lanes[s.regs.size()+i]=s.memory[i].digits();
+    g.lanes[l.stack]=wide::counter<Counter>(1);return g;
+}
+inline std::optional<std::size_t> trapSource(const Layout& l,std::size_t q){
+    for(std::size_t i=0;i<l.trapPc.size();++i)if(l.trapPc[i]==q)return i;
+    return std::nullopt;
+}
+inline bool boundary(const Layout& l,const G::State& s){
+    if(s.lanes.size()!=l.base.rules.scratch+1||(!trapSource(l,s.pc)&&s.pc>=l.source.size()))return false;
+    if(s.lanes[l.stack].empty())return false;
+    for(std::size_t i=l.base.temp;i<s.lanes.size();++i)if(i!=l.stack&&!s.lanes[i].empty())return false;
+    return true;
+}
+struct Macro{
+    std::size_t from=0;
+    G::State endpoint;
+    std::vector<wide::Segment> segments;
+    Nat clock=0;
+    bool halted=false;
+    bool operator==(const Macro&)const=default;
+};
+inline std::optional<Macro> step(const Layout& l,const G::State& s,const Nat& budget){
+    need(boundary(l,s)&&s.pc<l.source.size()&&budget>=0,"literal source boundary");
+    const auto& p=l.base.rules;
+    Macro m{s.pc,s,{},0,false};
+    // Full scan is the original semantics; wide certificates independently
+    // examine priority and shape. No indexed-only selection shortcut.
+    auto e=G::scan(p,s);
+    if(!e.second){need(l.source[s.pc].op==T::Op::halt,"unexpected source dead end");m.halted=true;return m;}
+    do{
+        need(m.segments.size()<1000000&&e.second&&e.first+1<p.rules.size(),"macro rule");
+        wide::Segment w{{e.first,e.first+1},1};
+        if(auto count=wide::count(p,m.endpoint,w);count&&*count>0)w.repeats=*count;
+        const Nat cost=2*w.repeats;
+        if(cost>budget-m.clock)return std::nullopt;
+        auto out=wide::certify(p,m.endpoint,w,G::scan);need(bool(out),"macro certificate");
+        m.clock+=cost;m.segments.push_back(std::move(w));m.endpoint=std::move(*out);
+        if(m.endpoint.pc<l.source.size()||trapSource(l,m.endpoint.pc))break;
+        e=G::scan(p,m.endpoint);
+    }while(true);
+    need(boundary(l,m.endpoint),"macro endpoint");return m;
+}
+inline bool verify(const Layout& l,const G::State& s,const Macro& m){
+    try{auto actual=step(l,s,m.clock);return actual&&*actual==m;}
+    catch(const std::exception&){return false;}
+}
+inline std::optional<G::State> point(const Layout& l,const G::State& s,const Macro& m,Nat k){
+    if(k<0||k>m.clock||!verify(l,s,m))return std::nullopt;
+    auto cur=s;
+    for(const auto& w:m.segments){
+        if(k<=2*w.repeats)return wide::reopen(l.base.rules,cur,w,k,G::scan);
+        k-=2*w.repeats;auto next=wide::certify(l.base.rules,cur,w,G::scan);
+        if(!next)return std::nullopt;cur=std::move(*next);
+    }
+    return k==0?std::optional<G::State>(cur):std::nullopt;
+}
+// Observer is separate from all rule execution. Decode only for source
+// comparison/replay; no whole-stack integer is used as a FRACTRAN integer.
+inline T::State observe(const Layout& l,const Macro& m,const T::State& previous){
+    T::State t=previous;const auto& s=m.endpoint;t.pc=s.pc;
+    if(auto q=trapSource(l,s.pc)){t.pc=*q;t.status=T::Status::trapped;t.fault=T::Fault::stack;}
+    else if(m.halted)t.status=T::Status::halted;
+    for(std::size_t i=0;i<t.regs.size();++i)t.regs[i]=T::Word(C::readWord(s.lanes[i]));
+    for(std::size_t i=0;i<t.memory.size();++i)t.memory[i]=T::Word(C::readWord(s.lanes[t.regs.size()+i]));
+    if(l.source[m.from].op==T::Op::add)t.wraps.push_back(C::readWord(s.lanes[l.base.wrap])!=0);
+    if(l.source[m.from].op==T::Op::emit)t.effects.emplace_back(C::readWord(s.lanes[l.base.effect]));
+    t.stack.clear();Nat n=wide::value(s.lanes[l.stack]);
+    while(n>1){
+        auto site=(n%l.siteRadix).convert_to<std::size_t>();n/=l.siteRadix;
+        need(site<l.sites.size(),"stack site");const auto& row=l.source[l.sites[site]];
+        T::Frame f{row.no,row.dst,{}};f.saved.resize(t.regs.size());
+        for(std::size_t j=t.regs.size();j-->0;){
+            auto v=(n%wordRadix).convert_to<unsigned>();n/=wordRadix;need(v<=255,"saved word");f.saved[j]=T::Word(v);
+        }
+        t.stack.push_back(std::move(f));
+    }
+    need(n==1,"stack sentinel");std::reverse(t.stack.begin(),t.stack.end());return t;
+}
+} // namespace dashi::fractran::literal_continuation
