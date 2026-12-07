@@ -32,7 +32,9 @@ inline void source(const T::State& s){
             if(j)std::cout<<',';
             std::cout<<'['<<f.resume.phi[j].dst<<','<<f.resume.phi[j].src<<']';
         }
-        std::cout<<"],\"saved\":";words(f.saved);std::cout<<'}';
+        std::cout<<"],\"saved\":";words(f.saved);
+        if(!f.savedMemory.empty()){std::cout<<",\"saved_memory\":";words(f.savedMemory);}
+        std::cout<<'}';
     }
     std::cout<<']';
 }
