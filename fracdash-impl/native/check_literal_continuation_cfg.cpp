@@ -1,4 +1,5 @@
 #include "literal_continuation_cfg.hpp"
+#include "graph_fractran_literal.hpp"
 #include <cassert>
 #include <iostream>
 namespace L=dashi::fractran::literal_continuation;
@@ -75,9 +76,32 @@ int main(){
         }
         assert(ref.status==T::Status::trapped&&ref.fault==T::Fault::stack);++traps;
     }
-    assert(calls==returns&&wide>0&&traps==2);
+    // Small original integer oracle: the same finite table has one prime
+    // per control/lane, independent of call depth. Compare actual n*a % b
+    // first-applicable scan at selected original microclock coordinates.
+    std::size_t literal=0;
+    const T::Program small{row(call,0,0,0,0,{2,{}},{1,{}}),row(halt),row(ret,0,0)};
+    T::State ref;ref.regs={T::Word(2)};
+    const auto l=L::compile(small,1,0);
+    const G::literal::Realization integer(l.base.rules);
+    auto state=L::seed(l,ref);
+    while(ref.status==T::Status::live){
+        auto m=L::step(l,state,budget);assert(m);
+        if(m->clock>0){
+            const std::vector<Nat> ks{Nat(0),Nat(m->clock/2),Nat(m->clock-1)};
+            for(const auto& k:ks){
+                auto x=L::point(l,state,*m,k),y=L::point(l,state,*m,k+1);assert(x&&y);
+                const auto e=G::scan(l.base.rules,*x);
+                const auto f=integer.scan(integer.encode(*x));
+                assert(e.second==y&&f.first==e.first&&f.second==integer.encode(*y));++literal;
+            }
+        }
+        auto next=T::step(small,ref);assert(L::observe(l,*m,ref)==next);
+        state=std::move(m->endpoint);ref=std::move(next);
+    }
+    assert(calls==returns&&wide>0&&traps==2&&literal==6);
     std::cout<<"seeds="<<seeds<<" macros="<<macros<<" calls="<<calls<<" returns="<<returns
       <<" rules="<<ruleCount<<" lanes="<<laneCount<<" segments="<<segments<<" points="<<points
       <<" refused="<<refused<<" wide="<<wide<<" traps="<<traps
-      <<" max_macro_clock="<<maxClock<<" total_clock="<<total<<"\n";
+      <<" literal="<<literal<<" max_macro_clock="<<maxClock<<" total_clock="<<total<<"\n";
 }
