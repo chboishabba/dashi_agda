@@ -41,27 +41,32 @@ function tension(){
  // Exact finite character sum, in the original balanced-ternary rank order.
  // y_e in {-1,+1}: omega^a+omega^-a is 2 at a=0 and -1 elsewhere.
  // No floating point, and the zero dual address is the centered rank.
- function dualCount(T,cap){
+ function fullSupportDual(C,m,cap,sourceSize=0,trackWeights=false){
   ck(Number.isSafeInteger(cap)&&cap>=0,"cap");let work=0,states=0n,anchor=null;const pay=k=>{if(k>cap-work)throw 0;work+=k};
   try{
-   const r=T.chords.length,m=T.E.length;
-   pay(1+T.n+m+r*m);
-   const d=Array(r).fill(0),phase=T.E.map((_,i)=>mod(-T.C.reduce((s,row)=>s+row[i],0)));
-   let z=phase.filter(a=>a===0).length,total=0n;const D=3n**BigInt(r),a=(D-1n)/2n;
+   const r=C.length;
+   ck(Number.isSafeInteger(m)&&m>=0&&Number.isSafeInteger(sourceSize)&&sourceSize>=0,"dimensions");
+   pay(1+sourceSize+m+r*m);ck(C.every(row=>Array.isArray(row)&&row.length===m&&row.every(a=>[0,1,2].includes(a))),"field rows");
+   const d=Array(r).fill(0),phase=Array.from({length:m},(_,i)=>mod(-C.reduce((s,row)=>s+row[i],0)));
+   let z=phase.filter(a=>a===0).length,total=0n;const D=3n**BigInt(r),a=(D-1n)/2n,weights=trackWeights?Array(m+1).fill(0n):null;
    // The chart is a rank bijection, not modular integer arithmetic on ranks.
    while(true){
-    pay(1+m);total+=(m-z)%2?- (1n<<BigInt(z)):(1n<<BigInt(z));
+    pay(1+m);if(weights){pay(1);weights[m-z]++;}total+=(m-z)%2?- (1n<<BigInt(z)):(1n<<BigInt(z));
     if(states===a){ck(phase.every(v=>v===0),"centered zero character");anchor=String(states)}
     states++;let i=0;
     while(i<r){
-     pay(1+m);for(let e=0;e<m;e++){if(phase[e]===0)z--;phase[e]=mod(phase[e]+T.C[i][e]);if(phase[e]===0)z++;}
+     pay(1+m);for(let e=0;e<m;e++){if(phase[e]===0)z--;phase[e]=mod(phase[e]+C[i][e]);if(phase[e]===0)z++;}
      d[i]++;if(d[i]<3)break;d[i]=0;i++;
     }
     if(i===r)break;
    }
    ck(states===D&&total>=0n&&total%D===0n,"exact Fourier integer count");
-   const N=total/D;return {status:"COUNT",count:String(N*3n**BigInt(T.roots.length)),tensions:String(N),states:String(states),anchor,work};
+   const N=total/D;return {status:"COUNT",count:String(N),states:String(states),anchor,work,...(weights?{weights:weights.map(String)}:{})};
   }catch(e){if(e!==0)throw e;return {status:"UNKNOWN",states:String(states),work};}
+ }
+ function dualCount(T,cap){
+  const r=fullSupportDual(T.C,T.E.length,cap,T.n);
+  return r.status==="COUNT"?{...r,tensions:r.count,count:String(BigInt(r.count)*3n**BigInt(T.roots.length))}:r;
  }
  function treeSystem(T){
   const d=T.tree.length,idx=new Map(T.tree.map((e,j)=>[e,j])),zero=Array(d).fill(0),key=e=>e.join(",");
@@ -133,6 +138,6 @@ function tension(){
   let original=A.trim(A.saturate(T.n,A.graph(T.n,T.E),4,3000000)),transported={toVertex:transport(A,T,4,treeProof,"tree-to-vertex"),toTree:transport(A,T,4,original,"vertex-to-tree")};let dual=dualCount(T,5000000);ck(dual.status==="COUNT"&&dual.count==="0","GM dual exact");ck(count(T,0).status==="UNKNOWN"&&dualCount(T,0).status==="UNKNOWN","cap");
   return {graphs,points,reopens,dpChecks,dualChecks,rankChecks,grids,fourDual:four,GM:{tree:res,rows,dual,transported},status:"PASS"};
  }
- return {chart,count,dualCount,treeSystem,transport,campaign};
+ return {chart,count,dualCount,fullSupportDual,treeSystem,transport,campaign};
 }
 if(typeof module!=="undefined"){module.exports=tension();if(require.main===module)console.log(JSON.stringify(module.exports.campaign(require('./check_pnp_strict_pc3_echelon_20261208.js')),null,2));}
