@@ -8,7 +8,7 @@ module DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact where
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Bool using (Bool; true; false)
 open import Agda.Builtin.Nat using (Nat; zero; suc; _==_)
-open import Data.Integer using (ℤ; +_; _+_; _*_)
+open import Data.Integer using (ℤ; +_; -[1+_]; _+_; _*_)
 import Data.Integer.Properties as Z
 open import Data.List.Base as L using (List; []; _∷_; _++_)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
@@ -3393,3 +3393,1075 @@ arbitraryJacobi : (f g h : F.Module) (l : Coordinate) →
   F.bracket f (F.bracket g h) l +
     (F.bracket g (F.bracket h f) l + F.bracket h (F.bracket f g) l) ≡ + 0
 arbitraryJacobi = F.jacobiFromTensor tensorLaw
+
+-- Skew is checked on the SAME sparse basis, not a second bracket.
+SkewRow : Coordinate → Set
+SkewRow i = all (λ j → checkZero (D.fast i j ++ D.fast j i)) coordinates ≡ true
+
+skew0 : SkewRow (D.coord 0)
+skew0 = refl
+
+skew1 : SkewRow (D.coord 1)
+skew1 = refl
+
+skew2 : SkewRow (D.coord 2)
+skew2 = refl
+
+skew3 : SkewRow (D.coord 3)
+skew3 = refl
+
+skew4 : SkewRow (D.coord 4)
+skew4 = refl
+
+skew5 : SkewRow (D.coord 5)
+skew5 = refl
+
+skew6 : SkewRow (D.coord 6)
+skew6 = refl
+
+skew7 : SkewRow (D.coord 7)
+skew7 = refl
+
+skew8 : SkewRow (D.coord 8)
+skew8 = refl
+
+skew9 : SkewRow (D.coord 9)
+skew9 = refl
+
+skew10 : SkewRow (D.coord 10)
+skew10 = refl
+
+skew11 : SkewRow (D.coord 11)
+skew11 = refl
+
+skew12 : SkewRow (D.coord 12)
+skew12 = refl
+
+skew13 : SkewRow (D.coord 13)
+skew13 = refl
+
+skew14 : SkewRow (D.coord 14)
+skew14 = refl
+
+skew15 : SkewRow (D.coord 15)
+skew15 = refl
+
+skew16 : SkewRow (D.coord 16)
+skew16 = refl
+
+skew17 : SkewRow (D.coord 17)
+skew17 = refl
+
+skew18 : SkewRow (D.coord 18)
+skew18 = refl
+
+skew19 : SkewRow (D.coord 19)
+skew19 = refl
+
+skew20 : SkewRow (D.coord 20)
+skew20 = refl
+
+skew21 : SkewRow (D.coord 21)
+skew21 = refl
+
+skew22 : SkewRow (D.coord 22)
+skew22 = refl
+
+skew23 : SkewRow (D.coord 23)
+skew23 = refl
+
+skew24 : SkewRow (D.coord 24)
+skew24 = refl
+
+skew25 : SkewRow (D.coord 25)
+skew25 = refl
+
+skew26 : SkewRow (D.coord 26)
+skew26 = refl
+
+skew27 : SkewRow (D.coord 27)
+skew27 = refl
+
+skew28 : SkewRow (D.coord 28)
+skew28 = refl
+
+skew29 : SkewRow (D.coord 29)
+skew29 = refl
+
+skew30 : SkewRow (D.coord 30)
+skew30 = refl
+
+skew31 : SkewRow (D.coord 31)
+skew31 = refl
+
+skew32 : SkewRow (D.coord 32)
+skew32 = refl
+
+skew33 : SkewRow (D.coord 33)
+skew33 = refl
+
+skew34 : SkewRow (D.coord 34)
+skew34 = refl
+
+skew35 : SkewRow (D.coord 35)
+skew35 = refl
+
+skew36 : SkewRow (D.coord 36)
+skew36 = refl
+
+skew37 : SkewRow (D.coord 37)
+skew37 = refl
+
+skew38 : SkewRow (D.coord 38)
+skew38 = refl
+
+skew39 : SkewRow (D.coord 39)
+skew39 = refl
+
+skew40 : SkewRow (D.coord 40)
+skew40 = refl
+
+skew41 : SkewRow (D.coord 41)
+skew41 = refl
+
+skew42 : SkewRow (D.coord 42)
+skew42 = refl
+
+skew43 : SkewRow (D.coord 43)
+skew43 = refl
+
+skew44 : SkewRow (D.coord 44)
+skew44 = refl
+
+skew45 : SkewRow (D.coord 45)
+skew45 = refl
+
+skew46 : SkewRow (D.coord 46)
+skew46 = refl
+
+skew47 : SkewRow (D.coord 47)
+skew47 = refl
+
+skew48 : SkewRow (D.coord 48)
+skew48 = refl
+
+skew49 : SkewRow (D.coord 49)
+skew49 = refl
+
+skew50 : SkewRow (D.coord 50)
+skew50 = refl
+
+skew51 : SkewRow (D.coord 51)
+skew51 = refl
+
+skew52 : SkewRow (D.coord 52)
+skew52 = refl
+
+skew53 : SkewRow (D.coord 53)
+skew53 = refl
+
+skew54 : SkewRow (D.coord 54)
+skew54 = refl
+
+skew55 : SkewRow (D.coord 55)
+skew55 = refl
+
+skew56 : SkewRow (D.coord 56)
+skew56 = refl
+
+skew57 : SkewRow (D.coord 57)
+skew57 = refl
+
+skew58 : SkewRow (D.coord 58)
+skew58 = refl
+
+skew59 : SkewRow (D.coord 59)
+skew59 = refl
+
+skew60 : SkewRow (D.coord 60)
+skew60 = refl
+
+skew61 : SkewRow (D.coord 61)
+skew61 = refl
+
+skew62 : SkewRow (D.coord 62)
+skew62 = refl
+
+skew63 : SkewRow (D.coord 63)
+skew63 = refl
+
+skew64 : SkewRow (D.coord 64)
+skew64 = refl
+
+skew65 : SkewRow (D.coord 65)
+skew65 = refl
+
+skew66 : SkewRow (D.coord 66)
+skew66 = refl
+
+skew67 : SkewRow (D.coord 67)
+skew67 = refl
+
+skew68 : SkewRow (D.coord 68)
+skew68 = refl
+
+skew69 : SkewRow (D.coord 69)
+skew69 = refl
+
+skew70 : SkewRow (D.coord 70)
+skew70 = refl
+
+skew71 : SkewRow (D.coord 71)
+skew71 = refl
+
+skew72 : SkewRow (D.coord 72)
+skew72 = refl
+
+skew73 : SkewRow (D.coord 73)
+skew73 = refl
+
+skew74 : SkewRow (D.coord 74)
+skew74 = refl
+
+skew75 : SkewRow (D.coord 75)
+skew75 = refl
+
+skew76 : SkewRow (D.coord 76)
+skew76 = refl
+
+skew77 : SkewRow (D.coord 77)
+skew77 = refl
+
+skew78 : SkewRow (D.coord 78)
+skew78 = refl
+
+skew79 : SkewRow (D.coord 79)
+skew79 = refl
+
+skew80 : SkewRow (D.coord 80)
+skew80 = refl
+
+skew81 : SkewRow (D.coord 81)
+skew81 = refl
+
+skew82 : SkewRow (D.coord 82)
+skew82 = refl
+
+skew83 : SkewRow (D.coord 83)
+skew83 = refl
+
+skew84 : SkewRow (D.coord 84)
+skew84 = refl
+
+skew85 : SkewRow (D.coord 85)
+skew85 = refl
+
+skew86 : SkewRow (D.coord 86)
+skew86 = refl
+
+skew87 : SkewRow (D.coord 87)
+skew87 = refl
+
+skew88 : SkewRow (D.coord 88)
+skew88 = refl
+
+skew89 : SkewRow (D.coord 89)
+skew89 = refl
+
+skew90 : SkewRow (D.coord 90)
+skew90 = refl
+
+skew91 : SkewRow (D.coord 91)
+skew91 = refl
+
+skew92 : SkewRow (D.coord 92)
+skew92 = refl
+
+skew93 : SkewRow (D.coord 93)
+skew93 = refl
+
+skew94 : SkewRow (D.coord 94)
+skew94 = refl
+
+skew95 : SkewRow (D.coord 95)
+skew95 = refl
+
+skew96 : SkewRow (D.coord 96)
+skew96 = refl
+
+skew97 : SkewRow (D.coord 97)
+skew97 = refl
+
+skew98 : SkewRow (D.coord 98)
+skew98 = refl
+
+skew99 : SkewRow (D.coord 99)
+skew99 = refl
+
+skew100 : SkewRow (D.coord 100)
+skew100 = refl
+
+skew101 : SkewRow (D.coord 101)
+skew101 = refl
+
+skew102 : SkewRow (D.coord 102)
+skew102 = refl
+
+skew103 : SkewRow (D.coord 103)
+skew103 = refl
+
+skew104 : SkewRow (D.coord 104)
+skew104 = refl
+
+skew105 : SkewRow (D.coord 105)
+skew105 = refl
+
+skew106 : SkewRow (D.coord 106)
+skew106 = refl
+
+skew107 : SkewRow (D.coord 107)
+skew107 = refl
+
+skew108 : SkewRow (D.coord 108)
+skew108 = refl
+
+skew109 : SkewRow (D.coord 109)
+skew109 = refl
+
+skew110 : SkewRow (D.coord 110)
+skew110 = refl
+
+skew111 : SkewRow (D.coord 111)
+skew111 = refl
+
+skew112 : SkewRow (D.coord 112)
+skew112 = refl
+
+skew113 : SkewRow (D.coord 113)
+skew113 = refl
+
+skew114 : SkewRow (D.coord 114)
+skew114 = refl
+
+skew115 : SkewRow (D.coord 115)
+skew115 = refl
+
+skew116 : SkewRow (D.coord 116)
+skew116 = refl
+
+skew117 : SkewRow (D.coord 117)
+skew117 = refl
+
+skew118 : SkewRow (D.coord 118)
+skew118 = refl
+
+skew119 : SkewRow (D.coord 119)
+skew119 = refl
+
+skew120 : SkewRow (D.coord 120)
+skew120 = refl
+
+skew121 : SkewRow (D.coord 121)
+skew121 = refl
+
+skew122 : SkewRow (D.coord 122)
+skew122 = refl
+
+skew123 : SkewRow (D.coord 123)
+skew123 = refl
+
+skew124 : SkewRow (D.coord 124)
+skew124 = refl
+
+skew125 : SkewRow (D.coord 125)
+skew125 = refl
+
+skew126 : SkewRow (D.coord 126)
+skew126 = refl
+
+skew127 : SkewRow (D.coord 127)
+skew127 = refl
+
+skew128 : SkewRow (D.coord 128)
+skew128 = refl
+
+skew129 : SkewRow (D.coord 129)
+skew129 = refl
+
+skew130 : SkewRow (D.coord 130)
+skew130 = refl
+
+skew131 : SkewRow (D.coord 131)
+skew131 = refl
+
+skew132 : SkewRow (D.coord 132)
+skew132 = refl
+
+skew133 : SkewRow (D.coord 133)
+skew133 = refl
+
+skew134 : SkewRow (D.coord 134)
+skew134 = refl
+
+skew135 : SkewRow (D.coord 135)
+skew135 = refl
+
+skew136 : SkewRow (D.coord 136)
+skew136 = refl
+
+skew137 : SkewRow (D.coord 137)
+skew137 = refl
+
+skew138 : SkewRow (D.coord 138)
+skew138 = refl
+
+skew139 : SkewRow (D.coord 139)
+skew139 = refl
+
+skew140 : SkewRow (D.coord 140)
+skew140 = refl
+
+skew141 : SkewRow (D.coord 141)
+skew141 = refl
+
+skew142 : SkewRow (D.coord 142)
+skew142 = refl
+
+skew143 : SkewRow (D.coord 143)
+skew143 = refl
+
+skew144 : SkewRow (D.coord 144)
+skew144 = refl
+
+skew145 : SkewRow (D.coord 145)
+skew145 = refl
+
+skew146 : SkewRow (D.coord 146)
+skew146 = refl
+
+skew147 : SkewRow (D.coord 147)
+skew147 = refl
+
+skew148 : SkewRow (D.coord 148)
+skew148 = refl
+
+skew149 : SkewRow (D.coord 149)
+skew149 = refl
+
+skew150 : SkewRow (D.coord 150)
+skew150 = refl
+
+skew151 : SkewRow (D.coord 151)
+skew151 = refl
+
+skew152 : SkewRow (D.coord 152)
+skew152 = refl
+
+skew153 : SkewRow (D.coord 153)
+skew153 = refl
+
+skew154 : SkewRow (D.coord 154)
+skew154 = refl
+
+skew155 : SkewRow (D.coord 155)
+skew155 = refl
+
+skew156 : SkewRow (D.coord 156)
+skew156 = refl
+
+skew157 : SkewRow (D.coord 157)
+skew157 = refl
+
+skew158 : SkewRow (D.coord 158)
+skew158 = refl
+
+skew159 : SkewRow (D.coord 159)
+skew159 = refl
+
+skew160 : SkewRow (D.coord 160)
+skew160 = refl
+
+skew161 : SkewRow (D.coord 161)
+skew161 = refl
+
+skew162 : SkewRow (D.coord 162)
+skew162 = refl
+
+skew163 : SkewRow (D.coord 163)
+skew163 = refl
+
+skew164 : SkewRow (D.coord 164)
+skew164 = refl
+
+skew165 : SkewRow (D.coord 165)
+skew165 = refl
+
+skew166 : SkewRow (D.coord 166)
+skew166 = refl
+
+skew167 : SkewRow (D.coord 167)
+skew167 = refl
+
+skew168 : SkewRow (D.coord 168)
+skew168 = refl
+
+skew169 : SkewRow (D.coord 169)
+skew169 = refl
+
+skew170 : SkewRow (D.coord 170)
+skew170 = refl
+
+skew171 : SkewRow (D.coord 171)
+skew171 = refl
+
+skew172 : SkewRow (D.coord 172)
+skew172 = refl
+
+skew173 : SkewRow (D.coord 173)
+skew173 = refl
+
+skew174 : SkewRow (D.coord 174)
+skew174 = refl
+
+skew175 : SkewRow (D.coord 175)
+skew175 = refl
+
+skew176 : SkewRow (D.coord 176)
+skew176 = refl
+
+skew177 : SkewRow (D.coord 177)
+skew177 = refl
+
+skew178 : SkewRow (D.coord 178)
+skew178 = refl
+
+skew179 : SkewRow (D.coord 179)
+skew179 = refl
+
+skew180 : SkewRow (D.coord 180)
+skew180 = refl
+
+skew181 : SkewRow (D.coord 181)
+skew181 = refl
+
+skew182 : SkewRow (D.coord 182)
+skew182 = refl
+
+skew183 : SkewRow (D.coord 183)
+skew183 = refl
+
+skew184 : SkewRow (D.coord 184)
+skew184 = refl
+
+skew185 : SkewRow (D.coord 185)
+skew185 = refl
+
+skew186 : SkewRow (D.coord 186)
+skew186 = refl
+
+skew187 : SkewRow (D.coord 187)
+skew187 = refl
+
+skew188 : SkewRow (D.coord 188)
+skew188 = refl
+
+skew189 : SkewRow (D.coord 189)
+skew189 = refl
+
+skew190 : SkewRow (D.coord 190)
+skew190 = refl
+
+skew191 : SkewRow (D.coord 191)
+skew191 = refl
+
+skew192 : SkewRow (D.coord 192)
+skew192 = refl
+
+skew193 : SkewRow (D.coord 193)
+skew193 = refl
+
+skew194 : SkewRow (D.coord 194)
+skew194 = refl
+
+skew195 : SkewRow (D.coord 195)
+skew195 = refl
+
+skew196 : SkewRow (D.coord 196)
+skew196 = refl
+
+skew197 : SkewRow (D.coord 197)
+skew197 = refl
+
+skew198 : SkewRow (D.coord 198)
+skew198 = refl
+
+skew199 : SkewRow (D.coord 199)
+skew199 = refl
+
+skew200 : SkewRow (D.coord 200)
+skew200 = refl
+
+skew201 : SkewRow (D.coord 201)
+skew201 = refl
+
+skew202 : SkewRow (D.coord 202)
+skew202 = refl
+
+skew203 : SkewRow (D.coord 203)
+skew203 = refl
+
+skew204 : SkewRow (D.coord 204)
+skew204 = refl
+
+skew205 : SkewRow (D.coord 205)
+skew205 = refl
+
+skew206 : SkewRow (D.coord 206)
+skew206 = refl
+
+skew207 : SkewRow (D.coord 207)
+skew207 = refl
+
+skew208 : SkewRow (D.coord 208)
+skew208 = refl
+
+skew209 : SkewRow (D.coord 209)
+skew209 = refl
+
+skew210 : SkewRow (D.coord 210)
+skew210 = refl
+
+skew211 : SkewRow (D.coord 211)
+skew211 = refl
+
+skew212 : SkewRow (D.coord 212)
+skew212 = refl
+
+skew213 : SkewRow (D.coord 213)
+skew213 = refl
+
+skew214 : SkewRow (D.coord 214)
+skew214 = refl
+
+skew215 : SkewRow (D.coord 215)
+skew215 = refl
+
+skew216 : SkewRow (D.coord 216)
+skew216 = refl
+
+skew217 : SkewRow (D.coord 217)
+skew217 = refl
+
+skew218 : SkewRow (D.coord 218)
+skew218 = refl
+
+skew219 : SkewRow (D.coord 219)
+skew219 = refl
+
+skew220 : SkewRow (D.coord 220)
+skew220 = refl
+
+skew221 : SkewRow (D.coord 221)
+skew221 = refl
+
+skew222 : SkewRow (D.coord 222)
+skew222 = refl
+
+skew223 : SkewRow (D.coord 223)
+skew223 = refl
+
+skew224 : SkewRow (D.coord 224)
+skew224 = refl
+
+skew225 : SkewRow (D.coord 225)
+skew225 = refl
+
+skew226 : SkewRow (D.coord 226)
+skew226 = refl
+
+skew227 : SkewRow (D.coord 227)
+skew227 = refl
+
+skew228 : SkewRow (D.coord 228)
+skew228 = refl
+
+skew229 : SkewRow (D.coord 229)
+skew229 = refl
+
+skew230 : SkewRow (D.coord 230)
+skew230 = refl
+
+skew231 : SkewRow (D.coord 231)
+skew231 = refl
+
+skew232 : SkewRow (D.coord 232)
+skew232 = refl
+
+skew233 : SkewRow (D.coord 233)
+skew233 = refl
+
+skew234 : SkewRow (D.coord 234)
+skew234 = refl
+
+skew235 : SkewRow (D.coord 235)
+skew235 = refl
+
+skew236 : SkewRow (D.coord 236)
+skew236 = refl
+
+skew237 : SkewRow (D.coord 237)
+skew237 = refl
+
+skew238 : SkewRow (D.coord 238)
+skew238 = refl
+
+skew239 : SkewRow (D.coord 239)
+skew239 = refl
+
+skew240 : SkewRow (D.coord 240)
+skew240 = refl
+
+skew241 : SkewRow (D.coord 241)
+skew241 = refl
+
+skew242 : SkewRow (D.coord 242)
+skew242 = refl
+
+skew243 : SkewRow (D.coord 243)
+skew243 = refl
+
+skew244 : SkewRow (D.coord 244)
+skew244 = refl
+
+skew245 : SkewRow (D.coord 245)
+skew245 = refl
+
+skew246 : SkewRow (D.coord 246)
+skew246 = refl
+
+skew247 : SkewRow (D.coord 247)
+skew247 = refl
+
+skewRows : AllP SkewRow coordinates
+skewRows =
+  skew0 ∷ᵃ
+  skew1 ∷ᵃ
+  skew2 ∷ᵃ
+  skew3 ∷ᵃ
+  skew4 ∷ᵃ
+  skew5 ∷ᵃ
+  skew6 ∷ᵃ
+  skew7 ∷ᵃ
+  skew8 ∷ᵃ
+  skew9 ∷ᵃ
+  skew10 ∷ᵃ
+  skew11 ∷ᵃ
+  skew12 ∷ᵃ
+  skew13 ∷ᵃ
+  skew14 ∷ᵃ
+  skew15 ∷ᵃ
+  skew16 ∷ᵃ
+  skew17 ∷ᵃ
+  skew18 ∷ᵃ
+  skew19 ∷ᵃ
+  skew20 ∷ᵃ
+  skew21 ∷ᵃ
+  skew22 ∷ᵃ
+  skew23 ∷ᵃ
+  skew24 ∷ᵃ
+  skew25 ∷ᵃ
+  skew26 ∷ᵃ
+  skew27 ∷ᵃ
+  skew28 ∷ᵃ
+  skew29 ∷ᵃ
+  skew30 ∷ᵃ
+  skew31 ∷ᵃ
+  skew32 ∷ᵃ
+  skew33 ∷ᵃ
+  skew34 ∷ᵃ
+  skew35 ∷ᵃ
+  skew36 ∷ᵃ
+  skew37 ∷ᵃ
+  skew38 ∷ᵃ
+  skew39 ∷ᵃ
+  skew40 ∷ᵃ
+  skew41 ∷ᵃ
+  skew42 ∷ᵃ
+  skew43 ∷ᵃ
+  skew44 ∷ᵃ
+  skew45 ∷ᵃ
+  skew46 ∷ᵃ
+  skew47 ∷ᵃ
+  skew48 ∷ᵃ
+  skew49 ∷ᵃ
+  skew50 ∷ᵃ
+  skew51 ∷ᵃ
+  skew52 ∷ᵃ
+  skew53 ∷ᵃ
+  skew54 ∷ᵃ
+  skew55 ∷ᵃ
+  skew56 ∷ᵃ
+  skew57 ∷ᵃ
+  skew58 ∷ᵃ
+  skew59 ∷ᵃ
+  skew60 ∷ᵃ
+  skew61 ∷ᵃ
+  skew62 ∷ᵃ
+  skew63 ∷ᵃ
+  skew64 ∷ᵃ
+  skew65 ∷ᵃ
+  skew66 ∷ᵃ
+  skew67 ∷ᵃ
+  skew68 ∷ᵃ
+  skew69 ∷ᵃ
+  skew70 ∷ᵃ
+  skew71 ∷ᵃ
+  skew72 ∷ᵃ
+  skew73 ∷ᵃ
+  skew74 ∷ᵃ
+  skew75 ∷ᵃ
+  skew76 ∷ᵃ
+  skew77 ∷ᵃ
+  skew78 ∷ᵃ
+  skew79 ∷ᵃ
+  skew80 ∷ᵃ
+  skew81 ∷ᵃ
+  skew82 ∷ᵃ
+  skew83 ∷ᵃ
+  skew84 ∷ᵃ
+  skew85 ∷ᵃ
+  skew86 ∷ᵃ
+  skew87 ∷ᵃ
+  skew88 ∷ᵃ
+  skew89 ∷ᵃ
+  skew90 ∷ᵃ
+  skew91 ∷ᵃ
+  skew92 ∷ᵃ
+  skew93 ∷ᵃ
+  skew94 ∷ᵃ
+  skew95 ∷ᵃ
+  skew96 ∷ᵃ
+  skew97 ∷ᵃ
+  skew98 ∷ᵃ
+  skew99 ∷ᵃ
+  skew100 ∷ᵃ
+  skew101 ∷ᵃ
+  skew102 ∷ᵃ
+  skew103 ∷ᵃ
+  skew104 ∷ᵃ
+  skew105 ∷ᵃ
+  skew106 ∷ᵃ
+  skew107 ∷ᵃ
+  skew108 ∷ᵃ
+  skew109 ∷ᵃ
+  skew110 ∷ᵃ
+  skew111 ∷ᵃ
+  skew112 ∷ᵃ
+  skew113 ∷ᵃ
+  skew114 ∷ᵃ
+  skew115 ∷ᵃ
+  skew116 ∷ᵃ
+  skew117 ∷ᵃ
+  skew118 ∷ᵃ
+  skew119 ∷ᵃ
+  skew120 ∷ᵃ
+  skew121 ∷ᵃ
+  skew122 ∷ᵃ
+  skew123 ∷ᵃ
+  skew124 ∷ᵃ
+  skew125 ∷ᵃ
+  skew126 ∷ᵃ
+  skew127 ∷ᵃ
+  skew128 ∷ᵃ
+  skew129 ∷ᵃ
+  skew130 ∷ᵃ
+  skew131 ∷ᵃ
+  skew132 ∷ᵃ
+  skew133 ∷ᵃ
+  skew134 ∷ᵃ
+  skew135 ∷ᵃ
+  skew136 ∷ᵃ
+  skew137 ∷ᵃ
+  skew138 ∷ᵃ
+  skew139 ∷ᵃ
+  skew140 ∷ᵃ
+  skew141 ∷ᵃ
+  skew142 ∷ᵃ
+  skew143 ∷ᵃ
+  skew144 ∷ᵃ
+  skew145 ∷ᵃ
+  skew146 ∷ᵃ
+  skew147 ∷ᵃ
+  skew148 ∷ᵃ
+  skew149 ∷ᵃ
+  skew150 ∷ᵃ
+  skew151 ∷ᵃ
+  skew152 ∷ᵃ
+  skew153 ∷ᵃ
+  skew154 ∷ᵃ
+  skew155 ∷ᵃ
+  skew156 ∷ᵃ
+  skew157 ∷ᵃ
+  skew158 ∷ᵃ
+  skew159 ∷ᵃ
+  skew160 ∷ᵃ
+  skew161 ∷ᵃ
+  skew162 ∷ᵃ
+  skew163 ∷ᵃ
+  skew164 ∷ᵃ
+  skew165 ∷ᵃ
+  skew166 ∷ᵃ
+  skew167 ∷ᵃ
+  skew168 ∷ᵃ
+  skew169 ∷ᵃ
+  skew170 ∷ᵃ
+  skew171 ∷ᵃ
+  skew172 ∷ᵃ
+  skew173 ∷ᵃ
+  skew174 ∷ᵃ
+  skew175 ∷ᵃ
+  skew176 ∷ᵃ
+  skew177 ∷ᵃ
+  skew178 ∷ᵃ
+  skew179 ∷ᵃ
+  skew180 ∷ᵃ
+  skew181 ∷ᵃ
+  skew182 ∷ᵃ
+  skew183 ∷ᵃ
+  skew184 ∷ᵃ
+  skew185 ∷ᵃ
+  skew186 ∷ᵃ
+  skew187 ∷ᵃ
+  skew188 ∷ᵃ
+  skew189 ∷ᵃ
+  skew190 ∷ᵃ
+  skew191 ∷ᵃ
+  skew192 ∷ᵃ
+  skew193 ∷ᵃ
+  skew194 ∷ᵃ
+  skew195 ∷ᵃ
+  skew196 ∷ᵃ
+  skew197 ∷ᵃ
+  skew198 ∷ᵃ
+  skew199 ∷ᵃ
+  skew200 ∷ᵃ
+  skew201 ∷ᵃ
+  skew202 ∷ᵃ
+  skew203 ∷ᵃ
+  skew204 ∷ᵃ
+  skew205 ∷ᵃ
+  skew206 ∷ᵃ
+  skew207 ∷ᵃ
+  skew208 ∷ᵃ
+  skew209 ∷ᵃ
+  skew210 ∷ᵃ
+  skew211 ∷ᵃ
+  skew212 ∷ᵃ
+  skew213 ∷ᵃ
+  skew214 ∷ᵃ
+  skew215 ∷ᵃ
+  skew216 ∷ᵃ
+  skew217 ∷ᵃ
+  skew218 ∷ᵃ
+  skew219 ∷ᵃ
+  skew220 ∷ᵃ
+  skew221 ∷ᵃ
+  skew222 ∷ᵃ
+  skew223 ∷ᵃ
+  skew224 ∷ᵃ
+  skew225 ∷ᵃ
+  skew226 ∷ᵃ
+  skew227 ∷ᵃ
+  skew228 ∷ᵃ
+  skew229 ∷ᵃ
+  skew230 ∷ᵃ
+  skew231 ∷ᵃ
+  skew232 ∷ᵃ
+  skew233 ∷ᵃ
+  skew234 ∷ᵃ
+  skew235 ∷ᵃ
+  skew236 ∷ᵃ
+  skew237 ∷ᵃ
+  skew238 ∷ᵃ
+  skew239 ∷ᵃ
+  skew240 ∷ᵃ
+  skew241 ∷ᵃ
+  skew242 ∷ᵃ
+  skew243 ∷ᵃ
+  skew244 ∷ᵃ
+  skew245 ∷ᵃ
+  skew246 ∷ᵃ
+  skew247 ∷ᵃ []ᵃ
+
+tensorSkew : (i j l : Coordinate) → F.C i j l + F.C j i l ≡ + 0
+tensorSkew i j l =
+  trans (cong₂ _+_ (sym (fastC i j l)) (sym (fastC j i l)))
+    (trans (sym (coeffAppend (D.fast i j) (D.fast j i) l))
+      (checkZeroSound (D.fast i j ++ D.fast j i)
+        (allSound (λ x → checkZero (D.fast i x ++ D.fast x i))
+          (allGet skewRows (complete i)) (complete j)) l))
+
+expandBracket : (f g : F.Module) (l : Coordinate) →
+  F.bracket f g l ≡ sum coordinates (λ i →
+    sum coordinates (λ j → f i * (g j * F.C i j l)))
+expandBracket f g l = F.sumCong coordinates _ _ (λ i →
+  sym (F.sumScale coordinates (f i) (λ j → g j * F.C i j l)))
+
+expandReverse : (f g : F.Module) (l : Coordinate) →
+  F.bracket g f l ≡ sum coordinates (λ i →
+    sum coordinates (λ j → f i * (g j * F.C j i l)))
+expandReverse f g l = trans (expandBracket g f l)
+  (trans (F.sumSwap coordinates coordinates (λ j i → g j * (f i * F.C j i l)))
+    (F.sumCong coordinates _ _ (λ i →
+      F.sumCong coordinates _ _ (λ j → F.mulSwap (g j) (f i) (F.C j i l)))))
+
+pairZero : (f g : F.Module) (i j l : Coordinate) →
+  f i * (g j * F.C i j l) + f i * (g j * F.C j i l) ≡ + 0
+pairZero f g i j l =
+  trans (sym (Z.*-distribˡ-+ (f i) (g j * F.C i j l) (g j * F.C j i l)))
+    (trans (cong (f i *_) (sym (Z.*-distribˡ-+ (g j) (F.C i j l) (F.C j i l))))
+      (trans (cong (λ z → f i * (g j * z)) (tensorSkew i j l))
+        (trans (cong (f i *_) (Z.*-zeroʳ (g j))) (Z.*-zeroʳ (f i)))))
+
+arbitrarySkew : (f g : F.Module) (l : Coordinate) →
+  F.bracket f g l + F.bracket g f l ≡ + 0
+arbitrarySkew f g l =
+  trans (cong₂ _+_ (expandBracket f g l) (expandReverse f g l))
+    (trans (sym (F.sumAdd coordinates _ _))
+      (trans (F.sumCong coordinates _ _ (λ i →
+        trans (sym (F.sumAdd coordinates _ _))
+          (trans (F.sumCong coordinates _ _ (λ j → pairZero f g i j l))
+            (F.sumZero coordinates))))
+        (F.sumZero coordinates)))
+
+-- Integer coefficients have no additive 2-torsion.
+doubleZero : (x : ℤ) → x + x ≡ + 0 → x ≡ + 0
+doubleZero (+ zero) p = refl
+doubleZero (+ (suc n)) ()
+doubleZero (-[1+ n ]) ()
+
+arbitraryAlternating : (f : F.Module) (l : Coordinate) →
+  F.bracket f f l ≡ + 0
+arbitraryAlternating f l = doubleZero (F.bracket f f l) (arbitrarySkew f f l)
+
+-- Pointwise native laws: use the actual 243+5 basis reindexing.
+nativeJacobi : (f g h : F.NativeModule) (x : Native.BasisLabel) →
+  F.nativeBracket f (F.nativeBracket g h) x +
+    (F.nativeBracket g (F.nativeBracket h f) x +
+      F.nativeBracket h (F.nativeBracket f g) x) ≡ + 0
+nativeJacobi f g h x =
+  trans (cong₂ _+_ (nativeNested f g h x)
+    (cong₂ _+_ (nativeNested g h f x) (nativeNested h f g x)))
+    (arbitraryJacobi (F.toModule f) (F.toModule g) (F.toModule h) (B.basisForward x))
+  where
+  nativeNested : (u v w : F.NativeModule) (y : Native.BasisLabel) →
+    F.nativeBracket u (F.nativeBracket v w) y ≡
+      F.bracket (F.toModule u) (F.bracket (F.toModule v) (F.toModule w)) (B.basisForward y)
+  nativeNested u v w y = F.sumCong coordinates _ _ (λ i →
+    cong (F.toModule u i *_) (F.sumCong coordinates _ _ (λ j →
+      cong (_* F.C i j (B.basisForward y))
+        (F.nativeRight (F.bracket (F.toModule v) (F.toModule w)) j))))
+
+nativeAlternating : (f : F.NativeModule) (x : Native.BasisLabel) →
+  F.nativeBracket f f x ≡ + 0
+nativeAlternating f x = arbitraryAlternating (F.toModule f) (B.basisForward x)
