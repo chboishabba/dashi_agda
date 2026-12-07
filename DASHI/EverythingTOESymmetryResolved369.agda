@@ -1470,3 +1470,6 @@ import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact
 
 -- Actual selected free-module bracket; finite tensor/kernel acceptance separate.
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact
+
+-- Concrete sparse Lie-law proof bodies; kernel acceptance remains separate.
+import DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact
