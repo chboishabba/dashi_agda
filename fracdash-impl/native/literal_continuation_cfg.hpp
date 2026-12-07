@@ -87,8 +87,9 @@ public:
         for(std::size_t i=0;i<n;++i){
             const auto& r=l_.source[i];
             switch(r.op){
-            case T::Op::call:
+            case T::Op::call:case T::Op::callLocal:
                 need(r.a<regs&&r.dst<regs,"call registers");
+                if(r.op==T::Op::callLocal)need(r.b<=mem,"local memory prefix");
                 l_.sites.push_back(i);entries.push_back(jump(r.yes));resumes.push_back(jump(r.no));
                 skeleton[i]=T::Row{T::Op::halt,0,0,0,0,{},{}};break;
             case T::Op::ret:
@@ -128,15 +129,23 @@ public:
             auto q=fresh();
             if(k)pair(dispatch,q,{{l_.siteLane,static_cast<unsigned>(k),true}});
             else pair(dispatch,q);
-            q=drain(q,l_.source[l_.sites[k]].dst,1);
+            const auto& site=l_.source[l_.sites[k]];
+            if(site.op==T::Op::callLocal){
+                for(std::size_t j=site.b;j-->0;){
+                    q=drain(q,regs+j,1);q=pop(q,regs+j,l_.wordRadix);
+                }
+            }
+            q=drain(q,site.dst,1);
             q=move(q,l_.arg,l_.source[l_.sites[k]].dst);pair(q,resumes[k]);
         }
         std::size_t k=0;
         for(std::size_t i=0;i<n;++i){
             const auto& row=l_.source[i];
-            if(row.op==T::Op::call){
+            if(row.op==T::Op::call||row.op==T::Op::callLocal){
                 auto q=fresh();pair(i,q);
                 q=copyArg(q,row.a);
+                if(row.op==T::Op::callLocal)
+                    for(std::size_t j=0;j<row.b;++j)q=push(q,regs+j,l_.wordRadix);
                 for(std::size_t j=0;j<regs;++j)q=push(q,j,l_.wordRadix);
                 if(l_.siteRadix>1)q=scale(q,l_.siteRadix);
                 auto next=fresh();
@@ -272,6 +281,13 @@ inline T::State observe(const Layout& l,const Macro& m,const T::State& previous)
         T::Frame f{row.no,row.dst,{}};f.saved.resize(t.regs.size());
         for(std::size_t j=t.regs.size();j-->0;){
             auto v=(n%l.wordRadix).convert_to<unsigned>();n/=l.wordRadix;need(v<=255,"saved word");f.saved[j]=T::Word(v);
+        }
+        if(row.op==T::Op::callLocal){
+            f.savedMemory.resize(row.b);
+            for(std::size_t j=row.b;j-->0;){
+                auto v=(n%l.wordRadix).convert_to<unsigned>();n/=l.wordRadix;
+                need(v<=255,"saved memory word");f.savedMemory[j]=T::Word(v);
+            }
         }
         t.stack.push_back(std::move(f));
     }
