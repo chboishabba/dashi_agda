@@ -41,3 +41,33 @@ Do not infer a common decay rate from one early ratio or a finite number of comp
 The time-difference route closes the divisibility/stride restriction of P.214 for this alternative positive receiver. It does not prove the P.50 coherent Stieltjes radius or supply an interacting physical rate. P.213 fixed-depth removed covariance applies to elementary normalized Fourier profiles under its original calibration, not automatically to separated general words. To finish through P.51, derive a uniform-in-physical-time exponential upper for the surviving calibrated original J using the original signed connected hierarchy (or an equivalent strict physical margin), with a common mass over the selected dense word family. A fixed-depth halo whose constants depend on depth is not such an estimate. Keep physical noncollapse and continuum existence, positivity, and vacuum identifications as their own obligations.
 
 [Exact regression](../../scripts/check_ym_periodic_time_difference.py): local 48,184 exact assertions PASS; expected git blob c5631b3ca713f0bc6f1b4523800d9f3c6e58e52c. Rational factorization and nonnegativity, strict blank arcs, nondivisible periods, actual doubled finite transfer with complex nonselfadjoint A and zero/equal eigenvalues, band upper, reverse split and early-rate negative control. [Agda scalar proof](../../DASHI/Physics/YangMills/YMClayPeriodicTimeDifferenceExact.agda) uses existing rational ring and nonnegative scaling owners; source written, kernel not run. [Visual proof generator](../../scripts/visualize_ym_periodic_time_difference.py) illustrates 17-step nondivisible geometry and long-period scalar decays; rendered and inspected locally. The plotted curves are analytical comparators, not measured Wilson data. Local Python/SymPy only; no continuous Wilson integration, independent analytical review, CI, kernel, master mutation, merge or Clay promotion.
+
+
+## P.220 — dense signed removed covariance at positive physical separation
+
+Reopened actual [all-depth averaged fibre §§27.2,36.3–36.4](YMClayAllDepthOrthogonalGeneratedWholeCut20261204.md) at the current branch. The donor already states fixed-depth removed conditional covariance decay at separated physical placements; P.50 consumes the local halo to bound its full four-dimensional row. The new specialization is a uniform dense spatial bilinear comparison with an explicit separation exponent and its use in P.51. It is not a new halo proof.
+
+On an admitted fixed periodic depth J write X_{x,o,t}=beta s(P_{x,o,t}) for actual normalized original spatial plaquette marks. The source halo for these marks gives
+    E|Cov(X_{x,o,t}, X_{y,o',t'} | Q_J)|
+       <= C_J beta² exp(-c_J d((x,t),(y,t'))).
+Use the literal fine-torus graph distance after changing fixed-J constants as in P.213. A finite plaquette/stencil displacement can be absorbed in C_J. With periodic time distance rho=min(|t-t'|,L-|t-t'|), the fine-lattice Manhattan distance splits as rho+d_spatial(x,y). If an equivalent chart metric is used, decrease c_J by its fixed-depth comparison factor. Consequently each spatial row and column of the integrated absolute conditional covariance matrix between the two slices has sum bounded by
+    R_J(rho)=C'_J beta² exp(-c'_J rho).               (220.1)
+Indeed the sum over shortest spatial representatives is at most the finite orientation count times ((1+exp(-c'_J))/(1-exp(-c'_J)))³, independent of the spatial side lengths and support sizes.
+
+For any deterministic signed/complex spatial profiles u,v (zero extend on their slices), let B_u(t)=sum u_{x,o} X_{x,o,t}, and similarly B_v. The elementary Schur argument applies without positive entries: for a nonnegative envelope M_{ij}, Cauchy–Schwarz with measure M_{ij} yields
+    (sum M_{ij}|u_i||v_j|)^2
+       <= (sum M_{ij}|u_i|²)(sum M_{ij}|v_j|²)
+       <= R_J² ||u||² ||v||².
+Therefore
+    E|Cov(B_u(t),B_v(t') | Q_J)|
+       <= R_J(rho) ||u||_2 ||v||_2.                  (220.2)
+Hermitian covariance uses conjugation on one profile. This is an annealed bound at the original isotropic law, not a supremum over retained Q or a bound on the retained covariance. No positivity of the conditional off-diagonal matrix is needed.
+
+At each of the four actual placements in the symmetrized P.51 difference for a real elementary slice mark with ||u||_2=1, use total covariance:
+    Cov(B_t,B_t') = E Cov(B_t,B_t'|Q_J)
+                      + Cov(E[B_t|Q_J],E[B_t'|Q_J]).
+This does not require Q_J invariant under time translation. Calibrate by z_a; at fixed physical placement with shortest physical separation >=tau_*>0, the difference of the full J_d and its retained conditional-mean counterpart is bounded by 2 C'_J |z_a|² beta² exp(-c'_J tau_*/a), allowing a fixed rounding margin in tau_*. Hence it vanishes for each fixed placement on the logarithmic bare calendar whenever a log(1+|z_a|² beta²)->0. This includes every fixed polynomial physical calibration, even ones for which P.213's sufficient condition a |z_a|² log^4(beta)->0 fails. The limit is taken mesh first at fixed p,T,J, then period, and only then T->infinity. The retained difference need not itself be positive at finite cutoff; full J_d is positive by P.216. This transfer does not assume full coincident L2 bounds or deduce one.
+
+The actual fixed-depth halo is still an analytical input on its admitted chart. P.220 is for dense signed elementary spatial marks. A general separated word needs its actual conditional mark geometry and calibrated local-product bounds; do not identify it with this elementary sum. The common exponential upper on the surviving retained conditional means remains the interacting P0 producer. Fixed-depth removal is now compatible with polynomial physical calibrations at separated positions, not merely small elementary frequency calibration. No bound uniform at physical blocking depth follows.
+
+[Separated halo exact regression](../../scripts/check_ym_separated_halo.py): 1,344 exact assertions PASS, git blob b08e792c0d212aaa35f32168d470e7bfff0f66b8. Arbitrarily signed rational kernels on finite 3D periodic spatial grids, exact row/column majorants, complex rational profiles and Schur inequality. Comparator only, not continuous Wilson or analytic halo verification. Ordinary proof written; independent analytical and formal acceptance pending. Both Clay flags remain false.

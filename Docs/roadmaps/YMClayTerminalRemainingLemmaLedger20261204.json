@@ -1897,5 +1897,24 @@
     "verification": "22120 actually executed local exact finite controls PASS, matching Git blob; ordinary proof written, no continuous Wilson integration, independent analytic or formal acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P51PeriodicTimeDifference": {
+    "entry": "0dcf9c7fed22bb99936ee87ad84f50359804fa9a",
+    "proof": "Docs/physics/YMClayTerminalPeriodicTimeDifference20261207.md",
+    "regression": "scripts/check_ym_periodic_time_difference.py",
+    "scriptBlob": "c5631b3ca713f0bc6f1b4523800d9f3c6e58e52c",
+    "checks": 48184,
+    "formal": "DASHI/Physics/YangMills/YMClayPeriodicTimeDifferenceExact.agda; written, kernel pending",
+    "separated": "P216–217 original positive time difference and compact band upper without stride divisibility or coincidence norm; complete selected mark attachment remains open",
+    "reverse": "P218 bounded separated reference and compact band exclusion imply common time rate; early ratio and midpoint countercontrols",
+    "fixedDepth": "P220 dense signed cross-slice fixed-J conditional covariance O_J(beta² exp(-c_J rho)); removes separated elementary conditional component under a log(1+|z_a|² beta²)->0, actual halo hypotheses retained",
+    "haloRegression": "scripts/check_ym_separated_halo.py",
+    "haloScriptBlob": "b08e792c0d212aaa35f32168d470e7bfff0f66b8",
+    "haloChecks": 1344,
+    "remainingB": "Actual common interacting retained time rate or equivalent coherent frequency radius, calibrated dense selected-word attachment, existence/noncollapse and independent acceptance",
+    "verification": "48184 + 1344 exact local assertions PASS, source-written ordinary proof, no kernel, continuous Wilson or independent analytic acceptance",
+    "attribution": "Johl Brown/DASHI source-specific synthesis, separate JMD/meta-introspector and donors; original Wilson/Luscher/Balaban, classical spectral and Schur methods credited",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
