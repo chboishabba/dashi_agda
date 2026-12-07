@@ -2179,5 +2179,16 @@
     "verification": "607 exact local finite controls PASS; no continuous Wilson integration or formal kernel; source-written ordinary arguments pending independent review",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P73QuotientSwapUVObstruction": {
+    "entry": "023a4668621754475574020d256d3d83af7778ab",
+    "proof": "Docs/physics/YMClayTerminalQuotientSwapUVObstruction20261208.md",
+    "regression": "scripts/check_ym_quotient_swap_uv.py",
+    "scriptBlob": "9515acd20dbaacae81f279aaa7ab9d88b5edeb03",
+    "exactChecks": 2164,
+    "scope": "actual gauge-invariant UV statistical test proves independent full quotient swap overlap O(R^-2) under inherited periodic UV ingress; bounded interior local invariant mark disproves full-domain uniform lower via P72 hybrid, not actual conditional cube gap; calibrated weighted gate and common exponential physical rate open",
+    "verification": "locally executed finite rational controls; inherited periodic UV analytical proof and formal verification pending",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
