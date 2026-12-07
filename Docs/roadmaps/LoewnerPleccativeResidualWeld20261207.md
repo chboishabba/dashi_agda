@@ -3601,3 +3601,260 @@ unmeasured speed claim. 8ab69803 supplies matched physical acceptance
 and optional native-host revision gate, source only. Actual GPU,
 native and kernel execution, rounding, physical calibration and corpus
 acceptance remain unpaid. No general acoustic or Clay closure.
+
+
+## Y. Continuous history metric, exact late walls, chart-magnitude cutoff and full dependency replay
+
+Starting verified #1582 e0b82c9a (includes Acoustic P8),
+#1580 67b267ab, #1576 723c632e, all mergeable. Preserve the
+independent acoustic and native owners. This tranche modifies
+only #1582; no new E8/native/kernel acceptance. Classical
+inverse differentiation, Lipschitz interval covers, algebraic
+root isolation, Baker and the original Loewner geometry retain
+credit. JMD/DASHI contribution is the actual consumer weld.
+
+### Y1. Complete continuous normalized history tolerance
+
+For an admitted chart ball W, each physical inverse lies in
+|z|<=R<1 by T2, and every contraction of every w in W remains
+inside the same disk. Let g=h^-1, |w|<=M. T2 gives
+m_R=(1-R)/(1+R)^3, H_R=(4+2R)/(1-R)^4. By the inverse
+derivative formulas |g'|<=1/m_R and |g''|<=H_R/m_R^3
+on this actual radial chart region. Define
+ u_w(r)=g(rw)/r = integral_0^1 g'(trw)*w dt, u_w(0)=w.
+Then |u'_w|<=M^2 H_R/(2m_R^3) by differentiating the
+integral, including the removable endpoint at r=0.
+Positive homogeneity of the original C gives F_w(r)=C(u_w(r)).
+Each coordinate in the original Eisenstein representation
+is at most 4-Lipschitz in Cartesian Euclidean input norm:
+C is 2-Lipschitz in coefficient sup norm and coordinate
+conversion is at most 2-Lipschitz. Thus the coefficient-sup
+history Lipschitz constant is <=2 M^2 H_R/m_R^3.
+For two independent chart balls use the sum of the two constants
+as L for d(r)=||F_w(r)-F_v(r)||_infty, uniformly over every
+represented pair. This is a pseudometric on original states
+(history equivalence identifies distinct states). It is not
+the physical Euclidean metric or exact history equality.
+
+At each sampled r, enclose both original scalar coordinates
+using the actual inverse certificate at r*w and homogeneity
+(scale its center AND error by 1/r). At r=0 directly enclose
+C(w) on the original chart ball; no fabricated inverse receipt.
+For scalar intervals [l,u],[p,q], difference magnitude is in
+[max(0,l-q,p-u), max(u-p,q-l)]. Take maxima across the two
+coordinates. A cell [a,b] has uniform upper bound
+max(U_a,U_b)+L*(b-a)/2, since every r is within half its width
+of an endpoint. The largest sampled lower bound is a global
+lower bound; the largest cell upper bound is a global upper
+bound. Both apply to all pairs in the two chart balls.
+Subdivide the largest remaining upper-bound cell. Stop only
+with lower>tolerance (distinct-at-tolerance), upper<=tolerance
+(within-tolerance), or unresolved. All sampled raw intervals,
+distance intervals, inverse certificates, cover cells and L
+retained, no approximate equality promoted to exact equality.
+A finite cover terminates with strict margins when admitted
+sample enclosures are sufficiently tight; no general noisy
+point equality oracle or fixed resource/rate guarantee.
+For exact point histories that differ, continuity ensures
+a rational contraction with nonzero readout difference; a
+fair precision/sample search supplies a distinction semidecision
+without algebraic physical input or exact wall isolation.
+This remains a separate tolerance consumer from the exact
+algebraic classifier and finite one-use acquisition optimum.
+
+b098c386 exposes directional_ball_interval by factoring
+the actual V comparison-free directional_interval. 86ca6aa7
+writes check_loewner_history_metric.py; 3c4e3a62 retains raw
+readouts and every inverse certificate. Actual fixture: two
+reflected small chart balls, centers (1/128,+/-1/512) in
+Cartesian coordinates, radius 2^-48, driver 1. Tolerance
+1/1000 admits complete history bound. Driver i gives
+distinct-at-tolerance at 10^-6 despite zero lower difference
+at r=0. This is mathematical synthetic data, not physical
+instrument performance. Four exact cover controls include a
+hidden interior peak, insufficient sample budget, identical
+histories with positive tolerance and sample admission failure.
+All actual metric controls passed with full hash-matched
+original dependency stack; final blob
+dfa219498a389e01e982795a44c2acb8ce4748cb. First excerpt
+replay 1.77 s; subsequently full repository-source dependencies
+restored, no stubs in the accepted final replay.
+
+### Y2. Exact late wall and physical rank-two optimization
+
+Original Q1/Q2 finite guard lemma gives first nonzero
+coefficient of each wall of g(rw) by order 2n, or the
+wall vanishes identically. For u=g(rw)/r the derivative order
+bound is 2n-1. Apply T3's actual regularized polynomial
+field to each of a,b,a-b at (r,u)=(0,w), with common positive
+denominator D. The time scaling has D(0)=1 and preserves
+the first nonzero sign. Exact sign of the first nonzero
+derivative selects the true late open chamber or invariant
+wall. No reliance on approximate limiting angle or testing
+only interior directions. If all three signs are already
+nonzero, no derivative calculation is needed. If actual
+late C is identically zero, analytic continuation implies
+invariant negative ray/origin and entire history is zero.
+One invisible and one visible late germ are necessarily
+distinct. Different visible labels or an exact synchronized
+row mismatch suffice for refusal without paying the fan.
+
+ce8798da factors original row_from_signs and replaces
+physical rank-two transformed-fan search by T4 rigidity.
+c0cc46ee integrates exact late_row into chart receiver.
+Five actual late-wall fixtures: drivers i,-i with chart
+w=1/8, driver i with w=-1/8, invariant invisible ray under
+driver 1, and equal antipodal drivers +/-(1+i)/sqrt(2)
+whose first transverse derivative vanishes. All passed.
+361 exact integer coefficient points compare row_from_signs
+against the literal max formula, including every wall.
+
+### Y3. Actual scaled algebraic-root defect repaired
+
+An additional chart rank-two test with physical point
+(-1+i)/2 under driver 1 exposed a backend crash. The exact
+algebraic root helper assumed that SymPy's real_roots with
+radicals=False always returned a bare CRootOf supporting
+_get_interval; in fact 2*sqrt(3)/3 can return 2*CRootOf.
+7b80d108 replaces this private API assumption: use the
+minimal polynomial and ordered real embedding selected
+by same_root, then isolate the actual minimal polynomial
+with Poly.intervals(eps=2^-bits). Minimal polynomials over QQ
+are square-free; check isolation count and multiplicity.
+This retains the actual root's scaling and rational enclosure,
+and avoids converting the algebraic value to float.
+New tests 2*sqrt(3)/3 and 4*sqrt(3)/3, positive and negative
+sign and exact square bounds at width <=2^-64. All original
+phase regressions and the added wall/rank-two regression
+passed after repair. Exact final phase blob
+790d0dd383404fe81c63852366be0bd895d523c6. SymPy's algebraic
+embedding/isolation operations remain trusted executable
+dependencies, not an internal verified number-field kernel.
+
+### Y4. Direct chart magnitude cutoff for unresolved initial walls
+
+On every fixed unit ray eta, Re(z h'/h)>0 (R1), hence
+r -> |h(r eta)| is strictly increasing for 0<r<1.
+An actual phase match to arg(w) modulo 2pi is visited in
+the original forward history iff |h(r eta)|<|w|, using
+the original contraction chart and open physical interval.
+Equality is the initial endpoint and adds no extra visited
+open sector. This uses chart magnitude, not exact event
+times or assumed algebraic physical inverse.
+
+For an algebraic radius r the comparison is sign of
+ log r - log|w| - sum gamma_j log|1-r eta/p_j|,
+which is exactly S/T's Baker real-log comparator, even
+for irrational algebraic gamma_j. At r=0 return negative.
+Within each strictly monotone phase band from original
+critical ray polynomial, a strict phase straddle isolates
+a unique crossing. If upper endpoint magnitude<=|w|,
+the crossing lies strictly before target magnitude; if
+lower endpoint magnitude>=|w| it lies strictly after.
+Otherwise bisect in the actual algebraic radius band using
+the exact phase sign. If an exact algebraic phase root
+is found, compare its magnitude, including equality.
+Critical-root crossings are compared directly; even
+tangencies do not introduce a new open sector. If the
+phase crossing and target magnitude are strictly separated,
+unbounded bisection with admitted comparisons eventually
+certifies the correct side by continuity and monotonicity.
+No general decision for exact transcendental coincidence
+is established; on budget exhaustion retain unknown.
+
+check_loewner_chart_cutoff.py at 566911bf implements
+magnitude_sign, crossing_before and refine_rows on the
+ambiguous certified physical radius band [lo,hi]. Start
+with retained lower row set, consider only adjacent rows
+allowed by upper, use original critical radii and phase
+signs, add both adjacent rows to the lower set for a
+certified interior crossing, to the upper only if possible.
+Strictly prior-to-lo crossings already in the lower set,
+critical and lo endpoint cases handled, outer hi contact
+excluded. A missing new open sector would require an
+actual sign-changing crossing, so retained bounds sound.
+If no nonzero lower radius or precision is unresolved,
+retain previous bounds. 60a8710e wires it after the W2
+rational-exponent exact wall attempt, only on disagreement.
+Final exact local module blob
+5f7adb541baa63f14ac57936c9960327029925d4; actual controls:
+driver i with physical x=1/4, exact initial wall excluded
+from extra rows, matches original physical visit;
+unequal drivers (1,1),(i,2), irrational boundary exponents,
+two exact algebraic targets w=1/8+i/32 and w=1/2+i/8
+with common phase, one crossing after target and one before;
+bounded unresolved coincidence. These latter two are
+ray-phase/magnitude cut controls, not full paired-history
+tests with irrational initial walls. General irrational
+exact initial-wall equality remains partial.
+
+### Y5. Fair constructive precision and supervised admission
+
+282cce9e implements fair_stages(max_levels): enumerate all
+triples d,p,g>=0 by sum, stage degree 2+d, precision
+64+16p, dyadic grid level 1+g. Every finite triple is
+eventually tested, and increasing precision subsequence
+suffices for V1's positive-margin existence proof.
+reconstruct_fair checks exact algebraic point chart range
+first and then calls original reconstruct_refined with
+this schedule. max_levels=None is mathematically fair
+after interior admission, not efficient or a wall-clock
+guarantee; outer exact range comparator still bounded.
+Default finite levels, and a684bfe5 exposes inverse-fair
+through the original POSIX bounded worker. Tests 35 unique
+triples in five levels, actual zero interior reconstruction,
+outside point, empty level budget; final constructive
+consumer suite passed (four high precision inverses and
+original uncertainty/action controls retained).
+83284625 adds validated history-metric dispatch with
+degree/precision gates; 11 final worker controls passed,
+including actual metric and fair inverse, timeout, memory,
+receipt and invalid admissions. Per-process RLIMIT_AS/CPU
+and wall/result limits, not aggregate cgroup or full
+descendant containment. No native worker or untrusted parser.
+
+### Y6. Actual full original dependency and paired history receipts
+
+Restored exact fetched files locally, no direct checkout
+or CI. Git blob checks:
+ phase final 790d0dd383404fe81c63852366be0bd895d523c6,
+ chart admission 3d5fcf08a27dda77f003ee85f7b1774ea94d5c2a,
+ finite history 385ad49cdd939067c453c6f4c775c250fb7c8267,
+ physical row rank d867d17707012bde671ff7bd0619f102652fa7ff,
+ chart history final 0344c7b6ec9d30c03afe78cd019652135c6fa141,
+ bounded rows f6b6aa1c647def2868407d8ab9ca211d42b34ac2,
+ exact wall bba4d9eda69ec3d40fc8f11f21931fbf548ca9fb,
+ constructive final 504165f1d9d6451b1a06fb8dc345a38e06c8590f,
+ supervisor final 7fc7fa258ab4d86bfc2cb6d1c1289bbe833b2211,
+ metric final dfa219498a389e01e982795a44c2acb8ce4748cb,
+ cutoff 5f7adb541baa63f14ac57936c9960327029925d4,
+ integration 0ed58fdeef5a66478033cb008ad5b51ac4168e9c.
+Initial chart command wrapper timed out despite final PASS
+line; reran using explicit bounded process exit capture.
+Physical 6/6 regression and chart candidate/identity/germ
+suite both exited 0, full original dependencies, before
+scaled-root repair. Final phase suite with root repair
+exited 0; final chart suite after cutoff integration exited 0.
+44aa7b5e retains actual check_loewner_history_integration.py,
+final exit 0: 361 original row controls, actual rational
+initial wall through fan_bounds, distinct rank-two chart
+pair through decide_chart, two actual supervised equality
+and two wall-budget refusals across physical/chart APIs.
+Final metric and constructive/worker suites each exited 0
+before scaled-root change; final integration exercises
+both history workers with final phase. All new source
+hashes match. This pays the previous full dependency and
+supervised history regression cut on tested inputs, not
+uniform performance or all algebraic cases.
+
+0dce3a4f extends actual LoewnerConstructiveConsumer.lean:
+interval_difference_upper, history_cell_upper,
+crossing_before_right and crossing_after_left. Scalar
+proof bodies written; actual analytic derivative and
+integration transport separate. No Lean/Agda/Cargo/GPU
+or CI execution. Remaining P0: exact irrational wall
+coincidence and broader constructive real semantics
+(partial by design), general high-degree resource
+performance, actual analytic and finite proof kernel
+acceptance (including chordal X), E8 enumeration/kernel
+minimality and native Fourier/acoustic acceptance.
