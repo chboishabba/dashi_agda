@@ -2,6 +2,7 @@ module DASHI.Geometry.SeaMeInItDifferentialTransportExact where
 
 open import DASHI.Core.Prelude
 import DASHI.Core.ReopenableConsumerInterventionKernelExact as I
+import DASHI.Core.ConsumerDescentMinimalObserverExact as C
 
 -- Exact discrete interventions, not an assertion that arbitrary finite
 -- secants equal a continuous derivative. The existing Intertwiner owns
@@ -116,3 +117,39 @@ straightOutwardNotTravel :
   sameRay (reverseRay forwardRay) forwardRay ≡
   sameRay forwardRay forwardRay → ⊥
 straightOutwardNotTravel ()
+
+-- Shape and nuisance responses may be connected but observationally aliased.
+-- Calibrating the nuisance coordinate reopens the consumer.
+aliasedObservation : Nat × Nat → Nat
+aliasedObservation (shape , nuisance) = shape + nuisance
+
+shapeNuisanceCollision :
+  C.ConsumerNonDescentWitness aliasedObservation proj₁
+shapeNuisanceCollision =
+  C.consumerNonDescentWitness (1 , 0) (0 , 1) refl (λ ())
+
+connectedDoesNotIdentifyShape :
+  C.ConsumerSufficient aliasedObservation proj₁ → ⊥
+connectedDoesNotIdentifyShape =
+  C.nonDescentWitnessBlocksSufficiency shapeNuisanceCollision
+
+calibratedObservation : Nat × Nat → Nat × Nat
+calibratedObservation (shape , nuisance) = (shape + nuisance) , nuisance
+
+calibratedShape : Nat × Nat → Nat
+calibratedShape (observed , nuisance) = observed ∸ nuisance
+
+cancelNuisance : (shape nuisance : Nat) → (shape + nuisance) ∸ nuisance ≡ shape
+cancelNuisance shape nuisance =
+  trans (cong (λ x → x ∸ nuisance) (+-comm shape nuisance))
+        (cancelOrigin nuisance shape)
+
+calibratedShapeReadback : (p : Nat × Nat) →
+  calibratedShape (calibratedObservation p) ≡ proj₁ p
+calibratedShapeReadback (shape , nuisance) = cancelNuisance shape nuisance
+
+calibratedSufficient :
+  C.ConsumerSufficient calibratedObservation proj₁
+calibratedSufficient x y eq =
+  trans (sym (calibratedShapeReadback x))
+    (trans (cong calibratedShape eq) (calibratedShapeReadback y))
