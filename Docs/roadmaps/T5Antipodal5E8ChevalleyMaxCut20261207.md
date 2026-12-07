@@ -539,3 +539,5 @@ Recovery from attached Loewner #1582 and E8 progress: finite chamber/guard certi
 
 ## Native trace weight positive SOS certificates
 Original eight weight rows and forward tables reused. Exact strict rational margins (1.01≤w≤9.99) via two scaled sum-of-norm-squares identities, 88 exact checks. New T5E8NativeBishopWeightPositiveExact native readback and scaled identities; sum-order terminal and weight reality attachment still to elaborate. See Docs/proofs/E8NativeWeightSOS20261207.md. No kernel acceptance.
+
+Native trace weight order terminal source: nonnegative norm sum, scaled margin inequalities, direct rational rescaling to 101/100 ≤ real W ≤ 999/100, strict >1 and <10, imaginary component vanishes from the same lower norm identity. Source-written, not Agda-checked. No new positivity premise.

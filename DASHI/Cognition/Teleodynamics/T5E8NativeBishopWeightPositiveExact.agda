@@ -11,6 +11,7 @@ open import Data.Integer.Base using (ℤ; +_; -[1+_])
 open import Data.Rational.Unnormalised as U using (ℚᵘ; 0ℚᵘ; 1ℚᵘ; _/_)
 import Data.Rational.Unnormalised.Properties as UP
 import Data.Rational.Base as Q
+import Data.Rational.Properties as QP
 open import Relation.Nullary.Decidable.Core using (toWitness)
 import Data.Fin.Base as Fin
 import Real as R
@@ -194,8 +195,8 @@ module Native (inputs : Round11.BishopCutset) where
     (C.reEquivalent (≈C-trans (A.evalAdd (P.real (Read.qZ a) ∷ []) (P.scaleP (P.real (Read.qZ b)) (D.weight i)) zeta)
       (addCongruent (A.evalConstant (P.real (Read.qZ a)) zeta) (A.evalScale (P.real (Read.qZ b)) (D.weight i) zeta))))
     (let open RP.ℝ-Solver in
-      solve 3 (λ a b w → a ⊕ ((b ⊗ w) ⊖ (Κ 0ℚᵘ ⊗ Κ 0ℚᵘ)) ⊜ a ⊕ (b ⊗ w))
-        RP.≃-refl (realZ a) (realZ b) (C.re (weight i)))
+      solve 4 (λ a b w v → a ⊕ ((b ⊗ w) ⊖ (Κ 0ℚᵘ ⊗ v)) ⊜ a ⊕ (b ⊗ w))
+        RP.≃-refl (realZ a) (realZ b) (C.re (weight i)) (C.im (weight i)))
 
   -- The real arithmetic identities explicitly include a positive constant,
   -- so even the smallest spectral weight has a strict rational margin.
@@ -210,3 +211,97 @@ module Native (inputs : Round11.BishopCutset) where
   upperIdentity i = RP.≃-trans (RP.≃-symm (gapRead (+ 582000) (-[1+ 58199 ]) i))
     (RP.≃-trans (C.reEquivalent (≈C-sym (M.certificate zeta _ _ _ N.root (upperCertificate i))))
       (C.reEquivalent (positiveRead (+ 582) upperTerms i)))
+
+
+  coefficientNN : ∀ t → 0ℝ ≤ Emb.embedQ (Q.fromℚᵘ (coefficient t))
+  coefficientNN t =
+    RP.≤-respʳ-≃ (RP.⋆-cong (UP.≃-sym (QP.toℚᵘ-fromℚᵘ (coefficient t))))
+      (RP.p≤q⇒p⋆≤q⋆ 0ℚᵘ (coefficient t) (nonnegative t))
+
+  termNN : ∀ t i → 0ℝ ≤ termReal t i
+  termNN t i = RP.nonNegx⇒0≤x
+    (RP.nonNegx,y⇒nonNegx*y
+      (RP.0≤x⇒nonNegx (coefficientNN t))
+      (RP.0≤x⇒nonNegx (normNN (factorValue (vector t) i))))
+
+  sumNN : ∀ ts i → 0ℝ ≤ sumReal ts i
+  sumNN [] i = RP.≤-refl
+  sumNN (t ∷ ts) i = addNN _ _ (termNN t i) (sumNN ts i)
+
+  lowerScaled : ∀ i → realZ (+ 3) ≤ realZ (-[1+ 299 ]) + realZ (+ 300) * C.re (weight i)
+  lowerScaled i = RP.≤-respʳ-≃ (RP.≃-symm (lowerIdentity i))
+    (RP.≤-respˡ-≃ (RP.+-identityʳ (realZ (+ 3))) (RP.+-monoʳ-≤ (realZ (+ 3)) (sumNN lowerTerms i)))
+
+  upperScaled : ∀ i → realZ (+ 582) ≤ realZ (+ 582000) + realZ (-[1+ 58199 ]) * C.re (weight i)
+  upperScaled i = RP.≤-respʳ-≃ (RP.≃-symm (upperIdentity i))
+    (RP.≤-respˡ-≃ (RP.+-identityʳ (realZ (+ 582))) (RP.+-monoʳ-≤ (realZ (+ 582)) (sumNN upperTerms i)))
+
+  -- Direct multiplication by a positive rational, with exact real ring
+  -- normalization, gives margins without order cancellation or root choice.
+  lowerBound : ∀ i → R._⋆ (+ 101 / 100) ≤ C.re (weight i)
+  lowerBound i =
+    RP.≤-respˡ-≃
+      (let open RP.ℝ-Solver in solve 0
+        (Κ 1ℚᵘ ⊕ (Κ (+ 1 / 300) ⊗ Κ (+ 3 / 1)) ⊜ Κ (+ 101 / 100)) RP.≃-refl)
+      (RP.≤-respʳ-≃
+        (let open RP.ℝ-Solver in solve 1 (λ w →
+          Κ 1ℚᵘ ⊕ (Κ (+ 1 / 300) ⊗ (Κ (-[1+ 299 ] / 1) ⊕ (Κ (+ 300 / 1) ⊗ w))) ⊜ w)
+          RP.≃-refl (C.re (weight i)))
+        (RP.+-monoʳ-≤ 1ℝ
+          (RP.*-monoˡ-≤-nonNeg (lowerScaled i)
+            (RP.0≤x⇒nonNegx (RP.p≤q⇒p⋆≤q⋆ 0ℚᵘ (+ 1 / 300)
+              (toWitness {a? = UP._≤?_ 0ℚᵘ (+ 1 / 300)} _))))))
+
+  upperBound : ∀ i → C.re (weight i) ≤ R._⋆ (+ 999 / 100)
+  upperBound i =
+    RP.≤-respˡ-≃
+      (let open RP.ℝ-Solver in solve 1 (λ w →
+        Κ (+ 10 / 1) ⊖ (Κ (+ 1 / 58200) ⊗ (Κ (+ 582000 / 1) ⊕ (Κ (-[1+ 58199 ] / 1) ⊗ w))) ⊜ w)
+        RP.≃-refl (C.re (weight i)))
+      (RP.≤-respʳ-≃
+        (let open RP.ℝ-Solver in solve 0
+          (Κ (+ 10 / 1) ⊖ (Κ (+ 1 / 58200) ⊗ Κ (+ 582 / 1)) ⊜ Κ (+ 999 / 100)) RP.≃-refl)
+        (RP.+-monoʳ-≤ (R._⋆ (+ 10 / 1))
+          (RP.neg-mono-≤ (RP.*-monoˡ-≤-nonNeg (upperScaled i)
+            (RP.0≤x⇒nonNegx (RP.p≤q⇒p⋆≤q⋆ 0ℚᵘ (+ 1 / 58200)
+              (toWitness {a? = UP._≤?_ 0ℚᵘ (+ 1 / 58200)} _)))))))
+
+  strictlyPositive : ∀ i → 0ℝ < C.re (weight i)
+  strictlyPositive i = RP.<-≤-trans
+    (RP.p<q⇒p⋆<q⋆ 0ℚᵘ (+ 101 / 100)
+      (toWitness {a? = UP._<?_ 0ℚᵘ (+ 101 / 100)} _)) (lowerBound i)
+
+  strictlyAboveOne : ∀ i → 1ℝ < C.re (weight i)
+  strictlyAboveOne i = RP.<-≤-trans
+    (RP.p<q⇒p⋆<q⋆ 1ℚᵘ (+ 101 / 100)
+      (toWitness {a? = UP._<?_ 1ℚᵘ (+ 101 / 100)} _)) (lowerBound i)
+
+  strictlyBelowTen : ∀ i → C.re (weight i) < R._⋆ (+ 10 / 1)
+  strictlyBelowTen i = RP.≤-<-trans (upperBound i)
+    (RP.p<q⇒p⋆<q⋆ (+ 999 / 100) (+ 10 / 1)
+      (toWitness {a? = UP._<?_ (+ 999 / 100) (+ 10 / 1)} _))
+
+  lowerComplex : ∀ i → A.eval (gapPoly (-[1+ 299 ]) (+ 300) i) zeta ≈C
+    complex (realZ (+ 3) + sumReal lowerTerms i) 0ℝ
+  lowerComplex i = ≈C-trans
+    (≈C-sym (M.certificate zeta _ _ _ N.root (lowerCertificate i)))
+    (positiveRead (+ 3) lowerTerms i)
+
+  imaginaryScaled : ∀ i → realZ (+ 300) * C.im (weight i) ≃ 0ℝ
+  imaginaryScaled i = RP.≃-trans
+    (let open RP.ℝ-Solver in solve 2 (λ a b →
+      Κ (+ 300 / 1) ⊗ b ⊜ Κ 0ℚᵘ ⊕ ((Κ (+ 300 / 1) ⊗ b) ⊕ (Κ 0ℚᵘ ⊗ a)))
+      RP.≃-refl (C.re (weight i)) (C.im (weight i)))
+    (RP.≃-trans
+      (RP.≃-symm (C.imEquivalent (≈C-trans
+        (A.evalAdd (P.real (Read.qZ (-[1+ 299 ])) ∷ []) (P.scaleP (P.real (Read.qZ (+ 300))) (D.weight i)) zeta)
+        (addCongruent (A.evalConstant (P.real (Read.qZ (-[1+ 299 ]))) zeta)
+          (A.evalScale (P.real (Read.qZ (+ 300))) (D.weight i) zeta)))))
+      (C.imEquivalent (lowerComplex i)))
+
+  weightReal : ∀ i → C.im (weight i) ≃ 0ℝ
+  weightReal i = RP.≃-trans
+    (let open RP.ℝ-Solver in solve 1 (λ b → b ⊜ Κ (+ 1 / 300) ⊗ (Κ (+ 300 / 1) ⊗ b))
+      RP.≃-refl (C.im (weight i)))
+    (RP.≃-trans (RP.*-cong RP.≃-refl (imaginaryScaled i))
+      (let open RP.ℝ-Solver in solve 0 (Κ (+ 1 / 300) ⊗ Κ 0ℚᵘ ⊜ Κ 0ℚᵘ) RP.≃-refl))
