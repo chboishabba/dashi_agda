@@ -111,12 +111,14 @@ theorem other_ne (i : Fin 8) : other i ≠ i := by
 
 /-- The doubled E8 lattice admits a norm-decreasing root step at every
 nonzero point. This supplies the missing infinite-to-240 reduction. -/
-theorem root_step (x : Z8) (hx : Lattice x) (hn : x ≠ 0) :
-    ∃ r : Z8, Root r ∧ 8 ≤ dotZ x r := by
+theorem root_step_shape (x : Z8) (hx : Lattice x) (hn : x ≠ 0) :
+    ∃ r : Z8, Root r ∧ 8 ≤ dotZ x r ∧
+      ((∃ i j : Fin 8, i ≠ j ∧ r = pairRoot x i j) ∨ ∀ i, |r i| = 1) := by
   classical
   by_cases hp : ∃ i j : Fin 8, i ≠ j ∧ 4 ≤ |x i|+|x j|
   · obtain ⟨i,j,hij,hab⟩ := hp
-    exact ⟨pairRoot x i j, pairRoot_root x i j hij, by rw [pairRoot_dot]; omega⟩
+    exact ⟨pairRoot x i j, pairRoot_root x i j hij, by rw [pairRoot_dot]; omega,
+      Or.inl ⟨i,j,hij,rfl⟩⟩
   push_neg at hp
   have pairSmall : ∀ i j : Fin 8, i ≠ j → |x i|+|x j| < 4 := hp
   have absSmall (i : Fin 8) : |x i| < 4 := by
@@ -180,7 +182,40 @@ theorem root_step (x : Z8) (hx : Lattice x) (hn : x ≠ 0) :
           have e : x i = -1 := by omega
           rw [e]; norm_num
       simp [squares]
-    exact ⟨x, ⟨hx,norm⟩, by simpa [normZ] using le_of_eq norm.symm⟩
+    exact ⟨x, ⟨hx,norm⟩, by simpa [normZ] using le_of_eq norm.symm, Or.inr absOne⟩
+
+theorem root_step (x : Z8) (hx : Lattice x) (hn : x ≠ 0) :
+    ∃ r : Z8, Root r ∧ 8 ≤ dotZ x r := by
+  obtain ⟨r,hr,hd,_⟩ := root_step_shape x hx hn
+  exact ⟨r,hr,hd⟩
+
+theorem norm_zero (x : Z8) (h : normZ x = 0) : x = 0 := by
+  funext i
+  have bound : x i*x i ≤ normZ x := by
+    unfold normZ dotZ
+    exact Finset.single_le_sum (fun j _ => mul_self_nonneg (x j)) (Finset.mem_univ i)
+  rw [h] at bound
+  change x i = 0
+  nlinarith [sq_nonneg (x i)]
+
+/-- No extra root directions beyond the two original source patterns. -/
+theorem root_shape (x : Z8) (hx : Root x) :
+    (∃ i j : Fin 8, i ≠ j ∧ x = pairRoot x i j) ∨ ∀ i, |x i| = 1 := by
+  have hn : x ≠ 0 := by
+    intro h
+    have e := hx.2
+    rw [h] at e
+    simp [normZ,dotZ] at e
+  obtain ⟨r,hr,hd,shape⟩ := root_step_shape x hx.1 hn
+  have h : normZ (x-r) = 0 := by
+    have n := norm_nonneg (x-r)
+    rw [norm_sub,hx.2,hr.2] at n ⊢
+    omega
+  have e : x = r := sub_eq_zero.mp (norm_zero (x-r) h)
+  rcases shape with ⟨i,j,hij,he⟩ | he
+  · exact Or.inl ⟨i,j,hij,e.trans he⟩
+  · exact Or.inr (fun i => by rw [e]; exact he i)
+
 
 def RootCell (u : R8) : Prop :=
   ∀ r : Z8, Root r → 2 * dot u (real r) ≤ (normZ r : ℝ)
