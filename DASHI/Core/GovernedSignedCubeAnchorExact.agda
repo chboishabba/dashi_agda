@@ -116,3 +116,51 @@ forgetSign _ = true
 anchorCollision : (e : Edges) →
   forgetSign (C.xyz (signCube e) false) ≡ forgetSign (C.xyz (signCube e) true)
 anchorCollision e = refl
+
+-- Full anchored lift, not only an endpoint assertion. Seven tree edges
+-- define the eight labels; the five remaining edges follow from faces.
+record VertexSigns : Set where
+  constructor labels
+  field
+    sA sB sC sD sE sF sH sI : Bool
+open VertexSigns
+
+recover : Edges → Bool → VertexSigns
+recover e s =
+  labels s (flip (sx00 e) s) (flip (sy00 e) s)
+    (flip (sy10 e) (flip (sx00 e) s))
+    (flip (sz00 e) s) (flip (sz10 e) (flip (sx00 e) s))
+    (flip (sz01 e) (flip (sy00 e) s))
+    (C.xyz (signCube e) s)
+
+record EdgeWitness (e : Edges) (v : VertexSigns) : Set where
+  field
+    wx00 : flip (sx00 e) (sA v) ≡ sB v
+    wx10 : flip (sx10 e) (sC v) ≡ sD v
+    wx01 : flip (sx01 e) (sE v) ≡ sF v
+    wx11 : flip (sx11 e) (sH v) ≡ sI v
+    wy00 : flip (sy00 e) (sA v) ≡ sC v
+    wy10 : flip (sy10 e) (sB v) ≡ sD v
+    wy01 : flip (sy01 e) (sE v) ≡ sH v
+    wy11 : flip (sy11 e) (sF v) ≡ sI v
+    wz00 : flip (sz00 e) (sA v) ≡ sE v
+    wz10 : flip (sz10 e) (sB v) ≡ sF v
+    wz01 : flip (sz01 e) (sC v) ≡ sH v
+    wz11 : flip (sz11 e) (sD v) ≡ sI v
+
+recoveredEdges : {e : Edges} → FlatFaces e → (s : Bool) →
+  EdgeWitness e (recover e s)
+recoveredEdges {e} p s = record
+  { wx00 = refl
+  ; wx10 = sym (G.commutes (C.pxy0 (exact p)) s)
+  ; wx01 = sym (G.commutes (C.pxz0 (exact p)) s)
+  ; wx11 = sym (C.xyz-yzx {c = signCube e} {r = signFaces e} (exact p) s)
+  ; wy00 = refl
+  ; wy10 = refl
+  ; wy01 = sym (G.commutes (C.pyz0 (exact p)) s)
+  ; wy11 = sym (C.xyz-xzy {c = signCube e} {r = signFaces e} (exact p) s)
+  ; wz00 = refl
+  ; wz10 = refl
+  ; wz01 = refl
+  ; wz11 = refl
+  }
