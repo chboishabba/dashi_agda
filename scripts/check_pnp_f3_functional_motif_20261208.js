@@ -116,18 +116,38 @@ function motifs(){
  // All free coordinates are nonzero because they are actual source columns.
  function fullSupportPrimal(H,m,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(H)&&caps&&["cells","algebra","work"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0),"primal parameters");
-  let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0,frontier=0,rankWidth=0,keySlots=0,peakKey=0,pruned=0;
+  let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0,frontier=0,rankWidth=0,keySlots=0,peakKey=0,pruned=0,chartSelected=null,charts=0;
   const keyMode=caps.keyMode??'raw',goal=caps.goal??'count';ck(['raw','rank','consumer'].includes(keyMode)&&['count','witness'].includes(goal),'mode');
   const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k};
-  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,keyMode,goal,rankWidth,keySlots,peakKey,pruned,...extra});
+  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,keyMode,goal,rankWidth,keySlots,peakKey,pruned,chartSelected,charts,...extra});
   try{
    if(BigInt(m+1)*BigInt(H.length+1)>BigInt(caps.cells))return done("UNKNOWN",{reason:"cells"});
    pay(1+H.length*(m+1));ck(H.every(a=>Array.isArray(a)&&a.length===m&&a.every(v=>[0,1,2].includes(v))),"source rows");
-   let R=rowBasis(H,m,caps.algebra);if(!R)return done("UNKNOWN",{reason:"algebra"});algebra=R.reserve;
-   const piv=R.basis.map(a=>a.findIndex(v=>v!==0)),P=new Set(piv),free=Array.from({length:m},(_,i)=>i).filter(i=>!P.has(i)),d=free.length;dimension=d;
-   if(BigInt(m+1)*BigInt(d+1)>BigInt(caps.cells))return done("UNKNOWN",{reason:"generator cells"});
-   pay((m+1)*(d+1));let fidx=new Map(free.map((v,i)=>[v,i])),pidx=new Map(piv.map((v,i)=>[v,i]));
-   const G=Array.from({length:m},(_,j)=>free.map((v,i)=>fidx.has(j)?Number(fidx.get(j)===i):mod(-R.basis[pidx.get(j)][v])));
+   const chartOrder=caps.chartOrder??"source";ck(["source","reverse","degree","auto"].includes(chartOrder),"chart order");
+   const natural=Array.from({length:m},(_,i)=>i);
+   function buildChart(order,name){
+    // Matrix inventory and linear algebra are reserved separately.
+    if(name!=="source")pay((m+1)*(H.length+1));
+    let R=rowBasis(name==="source"?H:H.map(a=>order.map(j=>a[j])),m,caps.algebra-algebra);
+    if(!R)return null;algebra+=R.reserve;
+    const piv=R.basis.map(a=>a.findIndex(v=>v!==0)),P=new Set(piv),free=natural.filter(i=>!P.has(i)),d=free.length;
+    if(BigInt(m+1)*BigInt(d+1)>BigInt(caps.cells))return null;
+    pay((m+1)*(d+1));let fidx=new Map(free.map((v,i)=>[v,i])),pidx=new Map(piv.map((v,i)=>[v,i])),G=Array(m);
+    for(let j=0;j<m;j++)G[order[j]]=free.map((v,i)=>fidx.has(j)?Number(fidx.get(j)===i):mod(-R.basis[pidx.get(j)][v]));
+    let score=0;
+    if(chartOrder==="auto"){pay((m+1)*(d+1));for(let a of G){let k=a.filter(Boolean).length;if(!k){score=-1;break}if(k>2)score+=k;}}
+    return {G,d,score,name};
+   }
+   let candidates=[];
+   if(chartOrder==="source"||chartOrder==="auto")candidates.push(buildChart(natural,"source"));
+   if(chartOrder==="reverse"||chartOrder==="auto")candidates.push(buildChart(natural.slice().reverse(),"reverse"));
+   if(chartOrder==="degree"){
+    pay((m+1)*(H.length+1)+m*m);let deg=natural.map(j=>H.reduce((s,a)=>s+Number(a[j]!==0),0));
+    candidates.push(buildChart(natural.slice().sort((i,j)=>deg[j]-deg[i]||i-j),"degree"));
+   }
+   let admitted=candidates.filter(Boolean);if(!admitted.length)return done("UNKNOWN",{reason:"chart budget"});
+   let selectedChart=admitted.reduce((a,b)=>b.score<a.score?b:a),{G,d}=selectedChart;dimension=d;
+   chartSelected=selectedChart.name;charts=admitted.length;
    let A=G.map(a=>a.slice()),active=Array.from({length:d},(_,i)=>i),history=[];
    // Normalize projectively (nonzero scalar multiples impose identical
    // nonvanishing conditions). Keep G unchanged for original publication.
@@ -344,6 +364,25 @@ function motifs(){
   for(let k of ["work","algebra","cells"]){let a=primalAcquire(compile(3,[[1,2,3]]),{...caps,[k]:0});ck(a.status==="UNKNOWN","decision refusal");refused++}
   return {cases,positive,negative,states,countStates,work,countWork,refused,status:"PASS"}
  }
+
+ function chartCampaign(V){
+  let caps={cells:200000,algebra:100000000,work:20000000,keyMode:"consumer",goal:"witness"},cases=0,autoSource=0,autoReverse=0,sourceWork=0,autoWork=0,sourceStates=0,autoStates=0,sourceAlgebra=0,autoAlgebra=0;
+  let C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
+  for(let mask=0;mask<256;mask++){
+   let F=C.filter((_,i)=>mask>>i&1),S=compile(3,F),yes=Array.from({length:8},(_,x)=>V.valid(F,BigInt(x))).some(Boolean);
+   let [a,b,c,d]=["source","reverse","degree","auto"].map(chartOrder=>primalAcquire(S,{...caps,chartOrder}));
+   ck([a,b,c,d].every(r=>r.status===(yes?"WITNESS":"EMPTY")),"chart decision parity");
+   if(yes)for(let q of [a,b,c,d])ck(V.valid(F,q.model.reduce((s,v,i)=>s+(BigInt(v)<<BigInt(i)),0n)),"chart original reopen");
+   autoSource+=Number(d.chartSelected==="source");autoReverse+=Number(d.chartSelected==="reverse");sourceWork+=a.work;autoWork+=d.work;sourceStates+=a.states;autoStates+=d.states;sourceAlgebra+=a.algebra;autoAlgebra+=d.algebra;cases++;
+  }
+  let counts=0;
+  for(let mask=0;mask<16;mask++){
+   let F=C.slice(0,4).filter((_,i)=>mask>>i&1),S=compile(3,F),N=Array.from({length:8},(_,x)=>Number(V.valid(F,BigInt(x)))).reduce((s,a)=>s+a,0);
+   for(let chartOrder of ["source","reverse","degree","auto"])ck(BigInt(primalAcquire(S,{...caps,goal:"count",chartOrder}).count)===BigInt(N),"chart count parity");
+   counts++;
+  }
+  return {cases,counts,autoSource,autoReverse,sourceWork,autoWork,sourceStates,autoStates,sourceAlgebra,autoAlgebra,status:"PASS"}
+ }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
   for(let k=0;k<32;k++){let [a,b,z,w,s]=Array.from({length:5},(_,i)=>k>>i&1);let h=mod(a+b-z-2*w)===0&&mod(z+w+s-1)===0;ck(h===(z===(a^b)&&w===a*b&&s===1-z-w),"local unique");local++;localModels+=Number(h)}
@@ -363,6 +402,6 @@ function motifs(){
   ck(periods===1,"no nonzero period");
   return {local,localModels,formulas,pins,lifts,full,fullPoints,refusals,motif:{ambient:27,support:support.length,periods},status:"PASS"}
  }
- return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign,witnessCampaign}
+ return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign,witnessCampaign,chartCampaign}
 }
-if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G)},null,2));}}
+if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),observer:module.exports.observerCampaign(require('./check_pnp_colour_tension_20261208.js'),V),witness:module.exports.witnessCampaign(V),charts:module.exports.chartCampaign(V)},null,2));}}
