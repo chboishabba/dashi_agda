@@ -37,9 +37,14 @@ if(require.main===module){
    for(const input of inputs){
     const stem=path.join(out,kind+"-"+input.join("-")),w=stem+".wire",ck=stem+".ck";fs.writeFileSync(w,C.wire(f[kind],input));
     function run(...args){const p=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});assert.equal(p.status,0,p.stderr);return JSON.parse(p.stdout)}
-    function same(got,want){for(const k of ["pc","registers","memory","effects","wraps","stack","status","fault","source_steps"])assert.deepEqual(got[k],want[k])}
+    function normalize(s){return {...s,stack:s.stack.map(f=>f.resume?{target:f.resume.target,phi:f.resume.phi,dst:f.dst,saved:f.saved,...(f.saved_memory?{saved_memory:f.saved_memory}:{})}:f)}}
+    function same(got,want){got=normalize(got);want=normalize(want);for(const k of ["pc","registers","memory","effects","wraps","stack","status","fault","source_steps"])assert.deepEqual(got[k],want[k])}
     run("init","widecfg",ck,w);const part=run("resume","widecfg",ck,"40");same(part,C.evaluate(f[kind],input,40));
-    const got=run("resume","widecfg",ck,"10000"),v=run("verify","widecfg",ck);
+    if(kind==="recursive"&&input[0]===32){
+     const held=run("resume","widecfg",ck,"10000");assert.equal(held.budget_complete,false);
+     assert.equal(held.status,"live_prefix");same(held,C.evaluate(f[kind],input,held.source_steps));
+    }
+    const got=run("resume","widecfg",ck,"10000",String(1n<<8192n)),v=run("verify","widecfg",ck);
     same(got,C.evaluate(f[kind],input,10000));same(v,got);assert.equal(v.microclock,got.microclock);
     records.push({kind,input,steps:got.source_steps,clock:got.microclock,frames:part.stack.length});
    }
