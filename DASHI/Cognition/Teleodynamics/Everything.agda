@@ -77,3 +77,5 @@ import DASHI.Cognition.Teleodynamics.GAISArchitectureComparisonExact
 import DASHI.Cognition.Teleodynamics.ScopedVerifierArtifactRegression
 import DASHI.Cognition.Teleodynamics.T5E8JointPhaseActionExact
 import DASHI.Cognition.Teleodynamics.T5E8CartanAugmentationWeldExact
+
+import DASHI.Cognition.Teleodynamics.E8RamifiedWaveRefinementExact
