@@ -723,3 +723,7 @@ Paper 9 PR #1546 now supplies exact finite integer two-slice checks for the orig
 ### All-rank original cubic Hessian, not physical mass stability (4 December 2026)
 
 [All-rank literal first-Tits proof](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) generalizes previous rank-one slice to rank r of the single nonzero matrix C: AB Hessian rank 6r, determinant block ranks 0,4,6,9, total 0,10,18,27. Real inertia (positive,negative,zero) is (0,0,27),(5,5,17),(9,9,9),(13,14,0) for positive determinant at r=3 and (14,13,0) for negative determinant. Cubic critical slice precisely rank<=1, from adj(C)=0. Existing [checker extended](https://github.com/chboishabba/dashi_agda/commit/3c2918ed66adb1acc274d22be237cde4881d4450); five canonical inertia and five dense transformed rank/gradient local SymPy controls passed; not full committed checker replay. Cubic Hessian is not Hessian of |dN|², actual scalar potential, calibrated fermion mass or physical tachyon diagnosis. Same-source CY overlap, normalization and nonidentity weak action remain.
+
+## 8 December 2026 — portfolio pass 21
+
+Selected stress-trace noncollapse and normalized finite field algebra do not pay physical matter/Yukawa calibration. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).

@@ -861,3 +861,7 @@ Keep original Paper 10 P0 (actual marked E action, original selected Weyl frame/
 ### Original coherent boundary-phase transport (6 December)
 
 [Ownership correction and concrete consumer](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md#ownership-correction-coherent-boundary-phase-history): original wave-phase groupoid composition, inverse and restriction, depth wheel and path holonomy reused. Anchored phase/increment and compatible-history readbacks, constant-unit wheel equivalence, depth-path gauge covariance and Eisenstein wave update have native proof bodies. Not a terminal infinite parity or physical loop. Local independent exact checks passed; kernel pending.
+
+## 8 December 2026 — portfolio pass 21
+
+Actual Field/Fin ordinary sum and conductor-tail parallelogram extend normalized signed geometry, not an authentic Monster action, kernel acceptance or complete real-coordinate construction. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).

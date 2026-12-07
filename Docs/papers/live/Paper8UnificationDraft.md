@@ -715,3 +715,7 @@ The [Paper 2 AZ–BC development](https://github.com/chboishabba/dashi_agda/blob
 ### Original coherent boundary-phase transport (6 December)
 
 [Ownership correction and concrete consumer](../PolySignDiscreteWaveInfiniteDepthCrosswalk20261206.md#ownership-correction-coherent-boundary-phase-history): original wave-phase groupoid composition, inverse and restriction, depth wheel and path holonomy reused. Anchored phase/increment and compatible-history readbacks, constant-unit wheel equivalence, depth-path gauge covariance and Eisenstein wave update have native proof bodies. Not a terminal infinite parity or physical loop. Local independent exact checks passed; kernel pending.
+
+## 8 December 2026 — portfolio pass 21
+
+Native conductor-tail algebra and observer-relative graph quotient share the retain/reopen contract without identifying their source semantics. Common physical realization remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).

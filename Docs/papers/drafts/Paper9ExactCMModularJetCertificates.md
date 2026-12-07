@@ -2305,3 +2305,6 @@ The general modular identity theorem is **already source-written on Lean**, rath
 
 \`Paper9HeckeFiniteRemainder\` already owns the actual \`Rem(n,f,g)\` continuous germ and its product, subtraction, monomial, and weakening transports. Newly written \`bothActualHeckeIdentitiesFromRamifiedGerms\` and \`actualCMPolynomialRootFromRamifiedGerms\` directly compose actual \(t^{3362}\) and \(t^{1722}\) normalized residual readouts with \`Rem 3363\` / \`Rem 1723\`, then consume existing global Hecke and root constructors. The Agda \`CM163BishopHecke41PacketPrefixWeldExact.At.UnitGate/DiagonalGate/SliceGate\` are still precisely typed finite packet **premises**, and its \`LiteralResidualReflectionExact.At.diagonalZero/sliceZero\` are conditional on them. These are not automatically inhabited by an external finite test. A proof of the same modular statement *on the original Bishop carrier* also requires explicitly justified transport. The Lean and Agda new modules are source-written, not kernel-checked.
 
+## 8 December 2026 — portfolio pass 21
+
+Arithmetic owner metadata refreshed only; graph and conductor controls do not establish a new pi, modular jet, BSD or RH result. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).

@@ -482,3 +482,7 @@ The original [dedicated TOE manuscript](../drafts/PaperDraftWorkingFolder/Paper1
 ### Actual source transport is not bare-retained reconstruction (4 December 2026)
 
 [Wilson thin-path source](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) proves under the stated schedule that a centered spectator mark loses almost all variance under optimal retained-only reconstruction. Same-source all-word transport requires actual mark factorization or conditional joint residual retention; it cannot identify original full state with bare thin Haar. Covariance loss in Loewner order supplies an explicit finite negative consumer, not a universal quantum or continuum result.
+
+## 8 December 2026 — portfolio pass 21
+
+The signed-colour residual admits exact diamond identification and low-degree reopening with replayable graph steps. A surviving core requires a separate certified decision; graph replay is not LRUP ABI or a universal resource bound. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).

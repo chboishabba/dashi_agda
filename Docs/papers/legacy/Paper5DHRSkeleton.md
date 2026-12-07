@@ -630,3 +630,7 @@ reconstruction should pass the following checks:
 ### Additional same-carrier cubic diagnostic (4 December 2026)
 
 [Original cubic all-rank Hessian proof](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md) retains same literal carrier and shows rank strata on the one-block slice and its critical rank<=1 locus, rather than an unrelated quadratic comparison. This does not pay global E6/F4 classification, native acceptance or physical DHR category.
+
+## 8 December 2026 — portfolio pass 21
+
+Selected spatial half-torus conditional estimates do not supply general DHR sector transport. Remote joint exterior and localization remain open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
