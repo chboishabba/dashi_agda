@@ -104,3 +104,10 @@ import DASHI.Cognition.Teleodynamics.T5E8OriginalWeylActionExact
 
 import DASHI.Cognition.Teleodynamics.T5E8ElserSloaneSourceChartExact
 import DASHI.Analysis.BishopMachinCayleyCoefficientReceiverExact
+
+-- Original normalizer history, joint Weyl observation, dual and scalar receivers.
+import DASHI.Cognition.Teleodynamics.T5E8NormalizerHistoryExact
+import DASHI.Cognition.Teleodynamics.T5E8WeylFutureObservationExact
+import DASHI.Cognition.Teleodynamics.T5E8WeylFutureTowerExact
+import DASHI.Cognition.Teleodynamics.T5E8NormalizerCharacterExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeCyclotomicActionExact
