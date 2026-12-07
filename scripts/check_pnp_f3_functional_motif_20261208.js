@@ -116,9 +116,10 @@ function motifs(){
  // All free coordinates are nonzero because they are actual source columns.
  function fullSupportPrimal(H,m,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(H)&&caps&&["cells","algebra","work"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0),"primal parameters");
-  let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0,frontier=0;
+  let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0,frontier=0,rankWidth=0,keySlots=0,peakKey=0,pruned=0;
+  const keyMode=caps.keyMode??'raw';ck(['raw','rank','consumer'].includes(keyMode),'key mode');
   const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k};
-  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,...extra});
+  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,keyMode,rankWidth,keySlots,peakKey,pruned,...extra});
   try{
    if(BigInt(m+1)*BigInt(H.length+1)>BigInt(caps.cells))return done("UNKNOWN",{reason:"cells"});
    pay(1+H.length*(m+1));ck(H.every(a=>Array.isArray(a)&&a.length===m&&a.every(v=>[0,1,2].includes(v))),"source rows");
@@ -168,17 +169,60 @@ function motifs(){
      const live=order.map((_,j)=>{pay(1+rows.length);return last.map((v,k)=>first[k]<j&&v>=j?k:-1).filter(k=>k>=0)});
      return {order,first,last,live,width:live.reduce((s,a)=>Math.max(s,a.length),0),volume:live.reduce((s,a)=>s+a.length,0)};
     }
-    const plans=orders.map(plan),best=plans.reduce((a,b)=>b.width<a.width||b.width===a.width&&b.volume<a.volume?b:a);
+    const plans=orders.map(plan),best=caps.sourceOrder?plans[0]:plans.reduce((a,b)=>b.width<a.width||b.width===a.width&&b.volume<a.volume?b:a);
     vars=best.order;frontier=Math.max(frontier,best.width);
     let pos=new Map(vars.map((i,j)=>[i,j])),touch=vars.map(()=>[]),last=best.last,live=best.live;
     for(let k=0;k<rows.length;k++)for(let [i,v] of rows[k]){pay(1);touch[pos.get(i)].push([k,v])}
+    // Rank observer: choose actual independent crossing rows. Equality
+    // on these coordinates implies equality on all crossing partial sums.
+    // Consumer observer: combine projectively equal remaining forms by
+    // their forbidden-value masks, including not-yet-started forms.
+    let selected=[],suffixGroups=[];
+    if(keyMode==="rank"){
+     for(let j=0;j<vars.length;j++){
+      let basis=new Map(),keep=[];
+      for(let k of live[j]){
+       pay(1+j+rows[k].length);let a=Array(j).fill(0);
+       for(let [i,v] of rows[k])if(pos.get(i)<j)a[pos.get(i)]=v;
+       for(let p=0;p<j;p++){pay(1);if(!a[p])continue;
+        if(basis.has(p)){pay(j);let b=basis.get(p),s=a[p];a=a.map((v,i)=>mod(v-s*b[i]))}
+        else{pay(j);let s=a[p];basis.set(p,a.map(v=>mod(v*s)));keep.push(k);break}
+       }
+      }selected.push(keep);rankWidth=Math.max(rankWidth,keep.length);
+     }
+    }
+    if(keyMode==="consumer"){
+     for(let j=0;j<vars.length;j++){
+      let groups=new Map();
+      for(let k=0;k<rows.length;k++){
+       pay(1+rows[k].length);if(last[k]<j)continue;
+       let tail=rows[k].filter(([i])=>pos.get(i)>=j).map(([i,v])=>[pos.get(i),v]).sort((a,b)=>a[0]-b[0]);
+       let s=tail[0][1],key=tail.map(([i,v])=>i+":"+mod(s*v)).join(",");
+       if(!groups.has(key))groups.set(key,{arity:tail.length,members:[]});
+       groups.get(key).members.push([k,s]);
+      }suffixGroups.push([...groups.values()]);
+     }
+    }
     let memo=new Map(),sums=Array(rows.length).fill(0);
     function search(j){
      pay(1);if(j===vars.length){leaves++;return {N:1n,word:[]}}
-     pay(1+live[j].length);let key=j+":"+live[j].map(k=>sums[k]).join(",");
+     let coords;
+     if(keyMode==="consumer"){
+      coords=[];
+      for(let g of suffixGroups[j]){
+       pay(1+g.members.length);let mask=0;
+       for(let [k,s] of g.members)mask|=1<<mod(-s*sums[k]);
+       if(g.arity===1)mask&=6; // zero cannot be a nonzero sign
+       if(mask===(g.arity===1?6:7)){pruned++;return {N:0n,word:null}}
+       coords.push(mask);
+      }
+     }else{let ids=keyMode==="rank"?selected[j]:live[j];pay(1+ids.length);coords=ids.map(k=>sums[k])}
+     keySlots+=coords.length;peakKey=Math.max(peakKey,coords.length);
+     let key=j+":"+coords.join(",");
      if(memo.has(key)){hits++;return memo.get(key)}states++;
      let N=0n,word=null;
-     for(let v of j===0?[1]:[1,2]){
+     for(let bit of j===0?[0]:[0,1]){
+      const v=1+bit; // original active sign fibre, not the support mask
       pay(1+2*touch[j].length);let ok=true;
       for(let [k,a] of touch[j]){sums[k]=mod(sums[k]+a*v);if(last[k]===j&&sums[k]===0)ok=false}
       if(ok){let q=search(j+1);if(q.N){N+=q.N;if(!word){pay(1+q.word.length);word=[v,...q.word]}}}
@@ -251,6 +295,38 @@ function motifs(){
   let retained=[[1]],source=compile(1,retained);retained[0][0]=-1;ck(originalWitness(source,[1])&&!originalWitness(source,[0]),"immutable original inventory");
   return {cases,points,positive,negative,codeCases,work,algebra,merges,hits,maxComponent,comparison,Golay:G,chain,forced,interacting,contrad,duplicate,independent:{...independent,word:undefined},refusals:3,sourceReadback:1,status:"PASS"}
  }
+
+ function observerCampaign(K,V){
+  let caps={cells:200000,algebra:100000000,work:20000000},cases=0,points=0,rank=0,consumer=0,raw=0,rankSlots=0,rawSlots=0,consumerSlots=0,prunes=0,rankWork=0,consumerWork=0,rawWork=0;
+  function compare(H,m,expected){
+   let a=fullSupportPrimal(H,m,{...caps,keyMode:"raw",sourceOrder:true}),b=fullSupportPrimal(H,m,{...caps,keyMode:"rank",sourceOrder:true}),q=fullSupportPrimal(H,m,{...caps,keyMode:"consumer",sourceOrder:true});
+   ck([a,b,q].every(r=>r.status!=="UNKNOWN"&&BigInt(r.count)===expected),"observer parity "+JSON.stringify({H,m,a,b,q}));
+   ck(a.states===b.states&&a.hits===b.hits,"rank observer exact state identity");
+   cases++;raw+=a.states;rank+=b.states;consumer+=q.states;rawSlots+=a.keySlots;rankSlots+=b.keySlots;consumerSlots+=q.keySlots;prunes+=q.pruned;rawWork+=a.work;rankWork+=b.work;consumerWork+=q.work;
+   return [a,b,q]
+  }
+  let seed=369102,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
+  for(let m=0;m<=8;m++)for(let t=0;t<40;t++){
+   let H=Array.from({length:rnd(6)},()=>Array.from({length:m},()=>rnd(3))),N=0n;
+   for(let i=0;i<2**m;i++){let y=Array.from({length:m},(_,j)=>1+(i>>j&1));if(H.every(a=>mod(a.reduce((s,v,j)=>s+v*y[j],0))===0))N++;points++}
+   compare(H,m,N)
+  }
+  let formulas=0;let C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
+  for(let mask=0;mask<256;mask++){
+   let F=C.filter((_,i)=>mask>>i&1),S=compile(3,F),H=codeRows(S,caps.cells),N=0n;
+   for(let x=0;x<8;x++)N+=BigInt(V.valid(F,BigInt(x)));
+   compare(H.H,H.m,2n*N);let a=primalAcquire(S,{...caps,keyMode:"consumer"});ck(BigInt(a.count)===N,"original source consumer");formulas++
+  }
+  // Common suffix z. Every pair of prefix signs plus z must be NAE.
+  // With fixed z this is independent sets of a path. Exactly 2 F_(d+2).
+  let family=[];
+  for(let d of [4,8,12,16]){
+   let r=d-1,m=r+d+1,H=Array.from({length:r},(_,i)=>Array.from({length:m},(_,j)=>j===i?2:j===r+i||j===r+i+1||j===m-1?1:0));
+   let a=0n,b=1n;for(let i=0;i<d+2;i++)[a,b]=[b,a+b];
+   let q=compare(H,m,2n*a);family.push({d,raw:q[0],rank:q[1],consumer:q[2]});
+  }
+  return {cases,points,formulas,raw,rank,consumer,rawSlots,rankSlots,consumerSlots,prunes,rawWork,rankWork,consumerWork,family,status:"PASS"}
+ }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
   for(let k=0;k<32;k++){let [a,b,z,w,s]=Array.from({length:5},(_,i)=>k>>i&1);let h=mod(a+b-z-2*w)===0&&mod(z+w+s-1)===0;ck(h===(z===(a^b)&&w===a*b&&s===1-z-w),"local unique");local++;localModels+=Number(h)}
@@ -270,6 +346,6 @@ function motifs(){
   ck(periods===1,"no nonzero period");
   return {local,localModels,formulas,pins,lifts,full,fullPoints,refusals,motif:{ambient:27,support:support.length,periods},status:"PASS"}
  }
- return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness}
+ return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign}
 }
 if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G)},null,2));}}
