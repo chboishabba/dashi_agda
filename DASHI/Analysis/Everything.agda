@@ -179,6 +179,10 @@ import DASHI.Analysis.RiemannQuarticSignedPoleVerticalRvMHorizontalRecutExact
 
 import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
 
+import DASHI.Analysis.BishopMachinPrimitiveThirtyPhaseExact
+import DASHI.Analysis.BishopMachinThirdFifthAngleExact
+import DASHI.Analysis.BishopRationalPolynomialEvaluationExact
+
 module DASHI.Analysis.Everything where
 
 -- Analysis domain ownership spine.
