@@ -1,6 +1,6 @@
 {
-  "source": "7559bd3b6c0ee2969c85b3e33590615c2609df56",
-  "method": "local V8 exact source, prepared A/tableau, synthetic decisions; expanded and contracted replay",
+  "source": "bdeaba8d904740c054b9408897f51b5f710e32c3",
+  "method": "local V8 exact source, prepared A/tableau, synthetic decisions; expanded and contracted replay; dispatch counts actual transition lookups; cell inspections charged",
   "cases": 4,
   "calls": 5,
   "bits": 375,
