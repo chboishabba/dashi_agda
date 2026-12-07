@@ -82,17 +82,23 @@ def normalized_history_diameter(cert):
     return 8*cert['target'].e/m
 
 
-def directional_interval(cert,coordinate,noise=Q(0),bits=128):
-    """Original C(a,b) in Eisenstein coordinates, with physical ball error."""
+def directional_ball_interval(center,radius,coordinate,noise=Q(0),bits=128):
+    """Original homogeneous C(a,b) on a Cartesian uncertainty ball."""
     from math import isqrt
-    if coordinate not in (0,1) or noise<0 or cert['margin']<=0:raise ValueError('readout admission')
+    if coordinate not in (0,1) or noise<0 or radius<0:raise ValueError('readout admission')
     d=1<<bits;t=isqrt(3*d*d)
-    lo,hi=Q(d,t+1),Q(d,t) # bounds for 1/sqrt(3)
-    k=(lo+hi)/2;x,y=cert['center'];a,b=x+k*y,2*k*y
-    err=2*cert['radius']+abs(y)*(hi-lo)
+    lo,hi=Q(d,t+1),Q(d,t)
+    k=(lo+hi)/2;x,y=center;a,b=x+k*y,2*k*y
+    err=2*radius+abs(y)*(hi-lo)
     center=max(a,b)-max(b if coordinate==0 else a,0)
     error=2*err+noise
     return center-error,center+error
+
+
+def directional_interval(cert,coordinate,noise=Q(0),bits=128):
+    """Original physical inverse receipt to directional report interval."""
+    if cert['margin']<=0:raise ValueError('readout admission')
+    return directional_ball_interval(cert['center'],cert['radius'],coordinate,noise,bits)
 
 
 def action_from_chart_balls(A,h,targets,r,coordinate,cost,noise,epsilon,certificate):
