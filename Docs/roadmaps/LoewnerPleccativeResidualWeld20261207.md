@@ -1128,3 +1128,129 @@ finite physical acquisition selector and noise-aware Taylor residual
 refusal; boundary endpoint/chart kernel proofs; global explicit
 primitive images; E8 reference-query receiver integration. Maintain
 separation of original source attribution and DASHI consumer weld.
+
+
+## L. Musical 3:2, signed beat, stationary and E8 reference closure
+
+Recovery at original #1582 head c9c692de: Music/MusicalSymmetryDynamicsCore
+(involution, fixed class, repair), archived AntifascisticBoundaryAndMusic
+and MusicalAttractorTheorem, IbrahimPhysicsMusicSpectralParetoCrossPollinationExact
+(representation first, no automatic domain semantics), SmithFilsingerRatioSourceBidiExact
+and check_smith_filsinger_three_two_exact.py (literal 2+3 carrier with
+difference/sum tones, separate synthetic/physical geometry). Classical
+just fifth 3/2, equal tempered +7 mod 12 and C3 phase symmetry are distinct.
+The equal tempered shift has order 12, CRT C12=C3 x C4, and the exact
+just-fifth/octave mismatch is (3/2)^12/2^7=531441/524288 (Pythagorean comma).
+No claim that a musical chord is a chordal Loewner slit, nor that a
+frequency ratio implies spatial aspect ratio or E8 physical modes.
+
+### Exact synthetic 3:2 signal and three-phase observation
+
+For arbitrary complex p,q define analytic two-harmonic signal
+s(t)=p exp(2it)+q exp(3it). Intensity is
+|s(t)|²=|p|²+|q|²+2 Re(B exp(it)), B=q conjugate(p).
+This is the complex analytic-signal variant of the existing real
+Smith/Filsinger synthetic 2+3 square (the latter also has sum and
+double-frequency terms). The difference frequency 3-2=1, not the
+power-spectrum magnitudes alone, carries relative phase.
+On exact Eisenstein carrier let omega=-1/2+i sqrt(3)/2,
+I_j=norm(p+omega^j q). If B=a+b omega, the signed interference
+coefficients are 2a-b, -a-b, -a+2b. Thus
+  B=(I_0-I_1)/3 + ((I_2-I_1)/3) omega,
+  DC=(I_0+I_1+I_2)/3.
+These are three exact intensity measurements at relative phase
+0,120,240 degrees. They recover the beat, NOT arbitrary independent
+p and q: common phase remains unobservable. Source module
+LoewnerMusicBeatReferenceExact imports original E norm, multiplication,
+conjugation and P.ext, ring-solver proofs of both coordinate decoders.
+
+For linked source p=z², q=z³, rather than independent amplitudes,
+B=z³ conjugate(z²)=|z|⁴ z, norm(B)=norm(z)^5.
+Consequently z=B/|B|^(4/5) for B!=0 and z=0 for B=0. This is
+identity sufficiency for this admitted real/complex carrier (not a
+rational fifth-root closure assumption). The two individual harmonic
+power observations lose phase, and either harmonic alone has a
+root-of-unity collision; the joint linked beat repairs it. This is
+a synthetic active probe on the original state (or h-chart state if
+accessible), not produced by merely waiting in stationary Loewner flow.
+For visible stationary reflection pairs, a signed imaginary component
+in the local ray frame separates the two candidates, including equality
+on the fixed ray. For the invisible class, any continuous real scalar
+probe fails globally: the compact three-arm star is connected, its
+continuous injection into R would be a homeomorphism onto an interval;
+removing its central point leaves three components vs at most two.
+Two real components of B suffice, so two is minimal in continuous
+scalar-coordinate count on the invisible star, not necessarily number
+of instrument exposures. If error per intensity <=epsilon, each beat
+Eisenstein coordinate error <=2 epsilon/3, Euclidean <=2 sqrt(3) epsilon/3.
+The inverse has global Holder exponent 1/5:
+  |B(x)-B(y)| >= |x-y|^5 / 16.
+Proof: with d=x-y, unit e=d/|d|, derivative of B(v)=|v|^4 v
+has directional quadratic form >=5 |d|² (v dot e)^4; integrate along
+v=y+t d and use min_c int_0^1(t+c)^4 dt=1/80, then Cauchy.
+Thus |x-y|<=(16|B(x)-B(y)|)^(1/5). Exact exponent is sharp at zero;
+the beat is poorly conditioned there. A direct signed reference or
+adaptive gain may be cheaper; no universal acoustic preference or
+physical transduction inferred. Three intensity samples solve general
+DC+two beat coordinates; no claim of minimal exposure count in linked
+nonlinear family.
+
+### Actual E8 field reference consumer (sibling #1580)
+
+Recovered sibling at d41a2c313ff20c15d6d2ea19dd0509469ec73df5:
+E8RamifiedDepthAverageExact now owns exact normalized inner, energyAdd,
+adjoint81, wavePythagoras, C3 orbit transform/inverse. No copy of owner
+into #1582. New sibling module E8RamifiedReferenceReadbackExact at
+115ae14d0a1d3d421568182e03fc3160b98ce3fb uses original Field,
+innerZero, energyAdd. Recursively builds measure-compensated point
+reference at any depth; inner(f,ref_x)=f(x). Polarization
+  contrast(f,g)=(energy(f+g)-energy(f)-energy(g))/2
+gives exact inner, every point readback and allReferencesSeparate
+by structural field extensionality, no function extensionality.
+This is on original ternary Field carrier; the set-chart vs additive
+E8 lattice carry distinction remains intact.
+
+For actual quotient U: F3^8->F3^4 (original matrix), each of the
+81 fibres has 81 cells. Let f_i real and mean mu retained. Pick
+anchor 0 and references g_i=delta_i-delta_0 (i=1,...,80). For normalized
+per-fibre intensity J, polarization gives
+  d_i=f_i-f_0 = (81/2)[J(f+g_i)-J(f)-J(g_i)].
+Then f_0=mu-(sum_i d_i)/81, f_i=f_0+d_i. This needs exactly 80
+signed linear contrast coordinates per fibre, 6480 total for whole
+6561-address carrier. For arbitrary real fields, if fewer than 80
+fixed scalar linear references per fibre, a nonzero mean-zero h
+lies in their common kernel. h and -h have identical mean, energy
+and every admitted referenced energy. Hence no identity-consumer
+closure, even with retained energy. More generally at least 6480
+scalar linear contrasts if global references mix all fibres and all
+81 means retained; rank-nullity on total residual space, h/-h
+collision also preserves per-fibre energies. Counts refer to scalar
+readouts, not instrument calls (80 multiplexed per-fibre outputs
+could run across all fibres). This is not a universal bound on
+nonlinear/adaptive queries or sparse fields. On selected consumer
+restrict to its relevant subspace, not necessarily whole residual.
+Source written arbitrary-depth point reference proof; 80-difference
+basis reconstruction/minimality mathematical proof, not kernel checked.
+
+### Observed execution and remaining gates
+
+Local container ran check_loewner_music_reference.py, final blob
+9e3a9ed57bbabf5ed8f41f38ea2737d38e6192b7 matching commit content sha:
+289 linked states, 2401 independent harmonic pairs, 81 original U
+fibres, 6480 signed difference reference coordinates, all 6561
+values recovered for one deterministic signed test field. Joined
+energies independently summed from actual reference-shifted values,
+not generated solely from the polarization identity. Exact integer
+and Fraction arithmetic. C12, CRT and comma passed. Local independent
+replay of previous stationary/chordal script at blob
+0bebbcf8352ee80f98a7a1d4af42490e1c87660b passed 6724 moment
+controls, 4 inverse series and 5 chordal germs. No Agda/Lean installed.
+The music weld is representation-level synthetic, not measured
+acoustics, cognition or new physics. Prior art: original music theory
+and phase-shifting interferometry, classical Fourier and polarization,
+Theodosiadis, original directional authors and Bishop/Murray;
+JMD/DASHI contributes the linked consumer and exact cross-domain
+residual transport. Next: constructive real norm/root and Holder
+proof bodies, actual stationary finite noisy extraction, arbitrary
+unequal stationary quotient, global chordal chart images, selected
+E8 reference basis proof and kernel acceptance. No CI or ESD changes.
