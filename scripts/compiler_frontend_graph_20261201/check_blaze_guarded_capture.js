@@ -2,7 +2,7 @@
 // consume the verified kept body text and portable table instead.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process"),assert=require("node:assert/strict");
 const Coordinates=require("./bodyref_coordinates");
-const {parse}=require("./extract_runtime_blaze"),S=require("./lower_kept_cfg"),A=require("./lower_kept_guarded_array"),C=require("./cfg_wire");
+const {parse}=require("./extract_runtime_blaze"),S=require("./lower_kept_cfg"),A=require("./lower_kept_guarded_array"),C=require("./cfg_wire"),W=require("./wide_scalar_chart");
 const [native,capture,out]=process.argv.slice(2);assert(native&&capture&&out);
 const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
 const checked=cp.spawnSync("sha256sum",["--check","--strict","SHA256SUMS"],{cwd:capture,encoding:"utf8",timeout:90000});assert.equal(checked.status,0,checked.stderr);
@@ -12,6 +12,7 @@ assert.match(fs.readFileSync(path.join(capture,"instrumented-oracle-blob"),"utf8
 const source=fs.readFileSync(path.join(capture,"fixture.rs")),log=fs.readFileSync(path.join(capture,"test.log"),"utf8");
 const profiles=[
  {file:"arithmetic.rs",fn:"hf_add",scalar:true},
+ {file:"wide_arithmetic.rs",fn:"hf_wide_add",wide:true},
  {file:"memory_array.rs",fn:"hf_memory_array",scalar:false},
  {file:"dynamic_array.rs",fn:"hf_indexed",scalar:false,dynamic:true},
  {file:"memory_join.rs",fn:"hf_memory_join",join:true},
@@ -21,30 +22,32 @@ const profile=profiles[0],parsed=parse(log,source,{requireKeys:true,requireTable
 const bodies=parsed.records.filter(x=>x.rung==="hf-u8"&&x.name.split("::").at(-1)===profile.fn);assert.equal(bodies.length,1);
 const record=bodies[0],body=record.text.toString("utf8"),table=record.table.toString("utf8");
 Coordinates.crossCheck(Coordinates.parse(record.coordinates.toString("utf8")),body);
-const g=profile.scalar?S.lower(body,table,{guarded:true}):A.lower(body,table);
-assert.equal(g.args,profile.join?3:2);
-if(profile.loan){assert.match(body,/borrow mut /);assert.match(body,/\.\* = /);assert.match(body,/dead _/)}
+const g=profile.wide?S.lower(body,table,{wide:true}):profile.scalar?S.lower(body,table,{guarded:true}):A.lower(body,table);
+assert.equal(g.args,profile.wide?32:profile.join?3:2);
+if(profile.wide)assert(g.sourceIntervals.some(r=>r.operation==="checkedAddWide"),"missing checked wide operation");
+else if(profile.loan){assert.match(body,/borrow mut /);assert.match(body,/\.\* = /);assert.match(body,/dead _/)}
 else assert(g.rows.some(r=>r.op===(profile.dynamic||profile.join?"storeIndexed":"checkedAdd")),"guarded operation absent");
 if(profile.join)assert(g.rows.some(r=>r.op==="branchZero")&&g.memory===4,"joined object geometry absent");
 fs.mkdirSync(out);fs.writeFileSync(path.join(out,"lowered.json"),JSON.stringify(g,null,2)+"\n");
-const inputs=profile.join?[[0,0,7],[1,2,255],[0,2,42],[0,3,42],[255,255,1]]:profile.loan?[[0,0],[1,42],[255,0],[0,255]]:profile.dynamic?[[0,7],[1,42],[2,255],[3,42],[255,1]]:[[0,0],[42,7],[127,128],[255,0],[255,1],[128,128],[255,255]];
+const inputs=profile.wide?[[0,0],[255,1],[65535,0],[65535,1],[32768,32768]]:profile.join?[[0,0,7],[1,2,255],[0,2,42],[0,3,42],[255,255,1]]:profile.loan?[[0,0],[1,42],[255,0],[0,255]]:profile.dynamic?[[0,7],[1,42],[2,255],[3,42],[255,1]]:[[0,0],[42,7],[127,128],[255,0],[255,1],[128,128],[255,255]];
 const checks=[];let commands=0;
 function run(...args){const p=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
  fs.writeFileSync(path.join(out,"cmd-"+commands+++".json"),JSON.stringify({args,status:p.status,signal:p.signal,stdout:p.stdout,stderr:p.stderr},null,2)+"\n");
  assert.equal(p.status,0,p.stderr);return JSON.parse(p.stdout)}
 for(const x of inputs){
- const [a,b,c]=x,expectedFault=profile.join?(b>=3?3:0):profile.loan?0:profile.dynamic?(a>=3?3:0):(a+b>255?8:0),expectedValue=profile.join?(a===0?c:0):profile.loan||profile.dynamic?b:a+b;
- const want=C.evaluate(g,x,1000);assert.equal(want.status,expectedFault?"trapped":"halted");assert.equal(want.fault??0,expectedFault);
- if(!expectedFault)assert.equal(want.registers[0],expectedValue);
+ const [a,b,c]=x,expectedFault=profile.join?(b>=3?3:0):profile.loan?0:profile.dynamic?(a>=3?3:0):(a+b>(profile.wide?65535:255)?8:0),expectedValue=profile.join?(a===0?c:0):profile.loan||profile.dynamic?b:a+b;
+ const flat=profile.wide?W.inputs(g,x.map(BigInt)):x;
+ const want=C.evaluate(g,flat,1000);assert.equal(want.status,expectedFault?"trapped":"halted");assert.equal(want.fault??0,expectedFault);
+ if(!expectedFault){if(profile.wide)assert.equal(W.decode(want.registers,g.wordLayout[0]),BigInt(expectedValue));else assert.equal(want.registers[0],expectedValue);}
  if(profile.join){const m=[0,0,0,0];if(!expectedFault){m[b]=expectedValue;m[3]=expectedValue}assert.deepEqual(want.memory,m)}
  else if(profile.loan)assert.deepEqual(want.memory,[]);
  else if(profile.dynamic){const m=[0,0,0];if(!expectedFault)m[a]=b;assert.deepEqual(want.memory,m)}
- else if(!profile.scalar)assert.deepEqual(want.memory,[expectedFault?a:a+b]);
- const stem=path.join(out,x.join("-")),w=stem+".wire",ck=stem+".ck";fs.writeFileSync(w,C.wire(g,x));
+ else if(!profile.scalar&&!profile.wide)assert.deepEqual(want.memory,[expectedFault?a:a+b]);
+ const stem=path.join(out,x.join("-")),w=stem+".wire",ck=stem+".ck";fs.writeFileSync(w,C.wire(g,flat));
  run("init","widecfg",ck,w);run("resume","widecfg",ck,"5");const got=run("resume","widecfg",ck,"1000"),v=run("verify","widecfg",ck);
  for(const k of ["pc","registers","memory","effects","wraps","stack","status","fault","source_steps"])assert.deepEqual(got[k],k==="fault"?(want[k]??0):k==="stack"?(want[k]??[]):want[k]);
  assert.equal(got.microclock,v.microclock);assert.equal(run("source-point","widecfg",ck,String(got.source_steps)).status,got.status);
- checks.push({input:x,status:got.status,fault:got.fault,steps:got.source_steps,clock:got.microclock});
+ checks.push({input:x,status:got.status,fault:got.fault,steps:got.source_steps,clock:got.microclock,wire_sha256:hash(fs.readFileSync(w))});
 }
-const receipt={schema:"hf-blaze-guarded-capture-v1",profile:profile.file,source_sha256:hash(source),capture_sha256:hash(log),itemKey:record.itemKey,body_sha256:hash(record.text),table_sha256:hash(record.table),checks,commands,accepted:true};
+const receipt={schema:"hf-blaze-guarded-capture-v1",profile:profile.file,source_sha256:hash(source),capture_sha256:hash(log),itemKey:record.itemKey,body_sha256:hash(record.text),table_sha256:hash(record.table),coordinates_sha256:hash(record.coordinates),checks,commands,accepted:true};
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
