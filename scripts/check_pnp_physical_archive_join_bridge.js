@@ -71,7 +71,8 @@ function compose(A,D,DP,B,T,J,dregs,jregs){
  for(const s of aout)emit("_",[s],"aOutNext");
  for(const s of cnf)emit("_",[s],"tOutNext");
  const count=actions.length;
- return {entry:"A/"+A.entry,delta(q,s){let z=delta(q,s);if(actions.length!==count)throw Error("uncompiled recipe");return z},recipeCount:count}
+ const controlStates=[...A.states.map(s=>"A/"+s),...DP.controlStates.map(s=>"D/"+s),...B.states.map(s=>"B/"+s),...T.states.map(s=>"T/"+s),...J.states.map(s=>"J/"+s),"markA","findAO","findAZ","aEnd","aHome","findAI","copyInput","inputNext","dRetire","dHome","markT","findTO","findTZ","tEnd","joinHome","aOutNext","aOut","seekTO","tOut","tOutNext","jRetire","jHome",...actions.flatMap((r,i)=>["seek/"+i,"back/"+i,...Array.from({length:r.a.length+1},(_,j)=>"write/"+i+"/"+j)])];
+ return {entry:"A/"+A.entry,controlStates,delta(q,s){let z=delta(q,s);if(actions.length!==count)throw Error("uncompiled recipe");return z},recipeCount:count}
 }
 function campaign(V,J,G,Tab,P,Arc,GB,CB,K,Mix){
  const ck=(b,m)=>{if(!b)throw Error(m)};
