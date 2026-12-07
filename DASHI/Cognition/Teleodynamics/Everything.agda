@@ -83,3 +83,6 @@ import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact
 -- Concrete E8 lattice and original quotient arithmetic; source-written.
 import DASHI.Cognition.Teleodynamics.T5E8DirectionalLatticeExact
 import DASHI.Cognition.Teleodynamics.T5E8GoldenQuotientExact
+
+-- Actual selected free-module bracket; finite tensor/kernel acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact
