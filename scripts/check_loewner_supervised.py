@@ -16,6 +16,9 @@ def dispatch(kind,*args,**kwargs):
     if kind=='inverse':
         from check_loewner_constructive_consumer import reconstruct_refined
         return reconstruct_refined(*args,**kwargs)
+    if kind=='inverse-fair':
+        from check_loewner_constructive_consumer import reconstruct_fair
+        return reconstruct_fair(*args,**kwargs)
     if kind=='chart-history':
         from check_loewner_chart_history import decide_chart
         return decide_chart(*args,**kwargs)
@@ -101,7 +104,7 @@ def bounded_call(fn,args=(),kwargs=None,seconds=30,memory_mb=1024,receipt_bytes=
 
 
 def supervised(kind,*args,seconds=30,memory_mb=1024,receipt_bytes=2**20,**kwargs):
-    if kind not in ('inverse','chart-history','physical-history','history-metric','cost-plan'):
+    if kind not in ('inverse','inverse-fair','chart-history','physical-history','history-metric','cost-plan'):
         return 'invalid','unsupported operation'
     return bounded_call(dispatch,(kind,)+args,kwargs,seconds,memory_mb,receipt_bytes)
 
@@ -131,5 +134,7 @@ def main():
     w=Ball((Q(1,128),Q(1,512)),Q(1,2**48));v=Ball((w.c[0],-w.c[1]),w.e)
     result=supervised('history-metric',D,w,v,Q(1,1000),N=32,bits=128,budget=17,seconds=10)
     assert result[0]=='within-tolerance',result[0]
-    print('PASS 9 worker controls including actual metric dispatch')
+    assert supervised('inverse-fair',D,S.S.Zero,Q(1,10**6),max_levels=1,seconds=10)[0]=='inside'
+    assert supervised('inverse-fair',D,S.Rational(1,8),max_levels=None,seconds=.01)[0]=='unknown'
+    print('PASS 11 worker controls including actual metric and fair inverse dispatch')
 if __name__=='__main__':main()
