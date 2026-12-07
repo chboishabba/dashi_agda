@@ -23,7 +23,7 @@ module Personal
   (demandKinematics : (i : Site × History) →
     H.vertexStalk Demand i → Kinematic i) where
 
-  module BR = C {P = Site} Body Motion
+  module BR = C.Composition {P = Site} Body Motion
 
   referencePorts : BR.Ports
   referencePorts = record
@@ -36,7 +36,7 @@ module Personal
     ; salience = λ _ → 1
     }
 
-  module BM = BR referencePorts
+  module BM = BR.WithPorts referencePorts
 
   -- Every body site and every site/history sample has an inhabited port.
   referenceAgreement : (s : H.GlobalSection BM.joined)
@@ -61,7 +61,7 @@ module Personal
     ; rightAgrees = λ { {v} refl → sym (agrees v) }
     }
 
-  module MD = C {P = Site × History} BM.joined Demand
+  module MD = C.Composition {P = Site × History} BM.joined Demand
 
   data MotionInc : BM.V → Site × History → Set where
     atMotion : ∀ {i} → MotionInc (inj₂ i) i
@@ -77,7 +77,7 @@ module Personal
     ; salience = λ _ → 1
     }
 
-  module Whole = MD kinematicPorts
+  module Whole = MD.WithPorts kinematicPorts
 
   bodySection : H.GlobalSection Whole.joined → H.GlobalSection Body
   bodySection s = BM.projectLeft (Whole.projectLeft s)
