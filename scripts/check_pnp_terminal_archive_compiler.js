@@ -525,7 +525,7 @@ function polynomialClockCampaign(){
    ck(S.get(0)===P.tag('B',2**d-1)&&word.every((v,i)=>S.get(i+1)===P.tag(v,0)),'clock source and wrap invariant');
    for(let i=0;i<T;i++)ck(S.get(L+2+i)==='U','literal unary clock');
    ck(S.get(L+2+T)==='Z','exact clock delimiter');
-   ck(t<=20*(d+1)*(L+T+2)*(T+1),'clock physical bound');checks++;markers+=T;
+   ck(t<=20*(d+1)*(L+T+2)*(T+1),'clock physical bound');ck(BigInt(t)===polynomialClockExactSteps(c,d,L),'exact row-derived transition formula');checks++;markers+=T;
    if(c===3&&d===3)rows.push({L,T,steps:t,states:P.states.length,alphabet:P.data.length+1})
   }
  }
@@ -633,6 +633,15 @@ function canonicalStandardCallCampaign(){
 }
 
 
+// Exact logical transition formula for admitted fixed-clock inputs.
+// One overflow at digit j per (L+1)^(j+1) tuples, including final wrap.
+// This is arithmetic on the emitted rows; never used to skip execution.
+function polynomialClockExactSteps(c,d,L){
+ const r=BigInt(L)+1n,p=BigInt(d),a=BigInt(c),ell=BigInt(L),J=r**p;
+ let wraps=0n,v=J;
+ for(let j=0;j<d;j++){v/=r;wraps+=v}
+ return ell+3n+J*(a+ell+3n)+(J-1n)*(ell+5n)+a*J*J+(2n*ell+3n)*wraps
+}
 function unrestrictedFixedClockCampaign(){
  const rows=[];
  for(const [c,d,L] of [[1,9,0],[2,9,1],[1,10,0],[1,10,1]]){
@@ -649,10 +658,11 @@ function unrestrictedFixedClockCampaign(){
   ck(word.every((v,i)=>S.get(i+1)===P.tag(v,0))&&S.get(L+1)==='E','source preserved');
   for(let i=0;i<T;i++)ck(S.get(L+2+i)==='U','exact unary output');
   ck(S.get(L+T+2)==='Z'&&extent===L+T+2,'exact delimiter/extent');
+  ck(BigInt(t)===polynomialClockExactSteps(c,d,L),'exact row-derived transition formula');
   rows.push({c,d,L,T,steps:t,extent,states:P.states.length,alphabet:P.data.length+1});
  }
  return {rows,checks:rows.length};
 }
 
-module.exports={unrestrictedFixedClockCampaign,originalCookFoldBits,canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+module.exports={polynomialClockExactSteps,unrestrictedFixedClockCampaign,originalCookFoldBits,canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
 if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--unrestricted-fixed-clock'?unrestrictedFixedClockCampaign():process.argv[2]==='--canonical-standard-call'?canonicalStandardCallCampaign():process.argv[2]==='--polynomial-clock'?polynomialClockCampaign():process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
