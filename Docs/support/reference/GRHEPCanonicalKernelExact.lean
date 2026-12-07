@@ -264,4 +264,21 @@ theorem reflected_pair_square_coordinate (z r : ℂ)
 
 #print axioms reflected_pair_square_coordinate
 
+
+/-- For the original normalized even central Taylor coefficients, the
+classical strict Turan inequality for gamma_n=n! e_n pays the second
+reciprocal power sum. The actual xi kernel inequality is external
+analytic input, not inferred from this algebra. -/
+theorem second_reciprocal_moment_of_turan (e1 e2 : ℝ)
+    (h : 2*e2 < e1^2) : 0 < e1^2-2*e2 := sub_pos.mpr h
+
+/-- The first nontrivial two by two reciprocal moment determinant.
+The Turan input above does not by itself control this expression. -/
+theorem first_hankel_minor_taylor (e1 e2 e3 : ℝ) :
+    e1*(e1^3-3*e1*e2+3*e3)-(e1^2-2*e2)^2 =
+      e1^2*e2+3*e1*e3-4*e2^2 := by ring
+
+#print axioms second_reciprocal_moment_of_turan
+#print axioms first_hankel_minor_taylor
+
 end Dashi.GRHEPCanonicalKernelExact
