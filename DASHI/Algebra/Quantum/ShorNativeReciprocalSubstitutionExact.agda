@@ -3108,6 +3108,80 @@ module AtDimension (n : Nat) where
             ... | inj₁ m = residueMember _ (proj₂ (I.imageBounds m))
             ... | inj₂ m = residueMember _ (proj₂ (negImageBounds m))
 
+        -- Both weighted sheets retain the same pointed source list.
+        negativeWeighted : (f : Nat → Nat) →
+          Reindex.foldNat f negative ≡
+          f zero + (Reindex.foldNat f negativeImage + Reindex.foldNat f negativeImage)
+        negativeWeighted f =
+          trans (Reindex.foldMap f minusIndex residues)
+            (trans (Reindex.foldPointwise _ _ residues
+              (λ x → cong f (modMulReduceRight (2 * t) (2 * t) (x * x))))
+              (trans (sym (Reindex.foldMap (λ x → f (negScalar x)) plusIndex residues))
+                (trans (pointedWeightedExact (λ x → f (negScalar x)))
+                  (cong (f zero +_)
+                    (cong₂ _+_ (sym imageFold) (sym imageFold))))))
+          where
+            imageFold : Reindex.foldNat f negativeImage ≡
+              Reindex.foldNat (λ x → f (negScalar (plusIndex x))) lowerSheet
+            imageFold = trans (Reindex.foldMap f negScalar I.squareImage)
+              (Reindex.foldMap (λ x → f (negScalar x)) plusIndex lowerSheet)
+
+        positiveWeighted : (f : Nat → Nat) →
+          Reindex.foldNat f positive ≡
+          f zero + (Reindex.foldNat f I.squareImage + Reindex.foldNat f I.squareImage)
+        positiveWeighted f = trans (pointedWeightedExact f)
+          (cong (f zero +_) (cong₂ _+_ (sym imageFold) (sym imageFold)))
+          where
+            imageFold = Reindex.foldMap f plusIndex lowerSheet
+
+        residueWeighted : (f : Nat → Nat) →
+          Reindex.foldNat f residues ≡
+          f zero + (Reindex.foldNat f I.squareImage + Reindex.foldNat f negativeImage)
+        residueWeighted f =
+          trans (Reindex.foldPermutationInvariant f (Perm.↭-sym complementPermutation))
+            (cong (f zero +_) (Reindex.foldAppend f I.squareImage negativeImage))
+
+        oddWeighted : (f : Nat → Nat) →
+          Reindex.foldNat f (positive ++ negative) ≡
+          Reindex.foldNat f (residues ++ residues)
+        oddWeighted f =
+          trans (Reindex.foldAppend f positive negative)
+            (trans (cong₂ _+_ (positiveWeighted f) (negativeWeighted f))
+              (trans shuffle
+                (trans (cong₂ _+_ (sym (residueWeighted f)) (sym (residueWeighted f)))
+                  (sym (Reindex.foldAppend f residues residues)))))
+          where
+            z = f zero
+            a = Reindex.foldNat f I.squareImage
+            b = Reindex.foldNat f negativeImage
+            shuffle : (z + (a + a)) + (z + (b + b)) ≡
+              (z + (a + b)) + (z + (a + b))
+            shuffle = natSolve 3 (λ z a b →
+              (z :+N (a :+N a)) :+N (z :+N (b :+N b)) :=N
+              (z :+N (a :+N b)) :+N (z :+N (a :+N b))) refl z a b
+
+        oddHistogram : OddHistogram
+        oddHistogram = Reindex.countComplete _≟_ (positive ++ negative)
+          (residues ++ residues) (λ r → oddWeighted (Reindex.indicator _≟_ r))
+
+      primeHistogram : Prime.Prime p → 1 < p → 1 ≤ t → Histogram
+      primeHistogram pr large lower with parityWitness t
+      ... | inj₁ (k , even) with PrimeInverse.rootFromEven pr large lower k even
+      ...   | i , cp , root = evenH k even (evenHistogramFromRoot i cp root)
+      primeHistogram pr large lower | inj₂ (k , odd) =
+        oddH k odd (OddComplement.oddHistogram pr large lower k odd)
+
+      primeHistogramComplete : (pr : Prime.Prime p) → (large : 1 < p) →
+        (lower : 1 ≤ t) → Σ Histogram (λ h → histogram? ≡ just h)
+      primeHistogramComplete pr large lower =
+        histogramComplete even odd
+        where
+          even : ∀ k → t ≡ 2 * k → EvenHistogram
+          even k eq with PrimeInverse.rootFromEven pr large lower k eq
+          ... | i , cp , root = evenHistogramFromRoot i cp root
+          odd : ∀ k → t ≡ suc (2 * k) → OddHistogram
+          odd k eq = OddComplement.oddHistogram pr large lower k eq
+
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
       evenFromCounts : (∀ r → Reindex.countNat _≟_ r positive ≡
