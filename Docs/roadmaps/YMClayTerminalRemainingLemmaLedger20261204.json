@@ -1606,5 +1606,21 @@
     "verification": "local exact finite controls; analytical and scalar proof bodies written, no kernel or continuous Wilson",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P39": {
+    "entry": "f7dde89168548a5ecceb5527161512125350f146",
+    "proof": "Docs/physics/YMClayTerminalFoldedNetworkDual20261207.md",
+    "regression": "scripts/check_ym_folded_network.py",
+    "scriptBlob": "43f6e6ca2958be4e83c869f1cf3a6e7c5b3271ba",
+    "checks": 207800,
+    "calendar": "literal endpoint cells, admitted all-set original sparse moment, log(max(2,n_max)) <= C_cal beta; deterministic collective sources, arbitrary total volume",
+    "weakFloor": "P157 distinct active plaquette Haar supports and P130 give exponentially weak active block lower bound, used only for distant remainder",
+    "network": "P158 cellwise clean planes and line routes, coarse Green compression; P159 irregular seam/short-face principal comparison and exponential truncation",
+    "fullPinned": "P160 actual all-frequency localized score-lift energy error and full normalized ultra-soft feedback O(beta^-1/16(1+log beta)^2) plus superpolynomial exceptional term, proof written on admitted calendar",
+    "connected": "P161 signed finite-range quadratic feedback G_app, PSD small excess and two-source bound; not full retained C_RR or higher generated contact/mark forcing",
+    "remainingB": "actual generated retained covariance/contact/mark forcing and strict physical retained margin/visibility OR direct P45, normalized thermal or marked exclusion, selected actor and independent acceptance",
+    "verification": "local exact finite controls PASS, committed script blob verified; ordinary proof written, independent analytic and formal kernel acceptance pending; no continuous Wilson integration, CI or master mutation",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
