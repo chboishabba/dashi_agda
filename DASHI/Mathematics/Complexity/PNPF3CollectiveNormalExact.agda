@@ -284,3 +284,37 @@ module ColourTension where
   finiteColouringEdgeNonzero G cs proper u v distinct edge =
     differentNonzero (finiteDifferent (VecBase.lookup cs u)
       (VecBase.lookup cs v) (proper u v distinct edge))
+
+
+-- §99: the same-neighbourhood representative is a graph endomorphism
+-- on the original source, not an assumed palette equivalence.
+-- The executable quotient checks complete/empty class incidence.
+module NeighbourhoodRetraction where
+  import DASHI.Combinatorics.GraphColouringHomomorphismCoreExact as Graph
+
+  module Source (G : Graph.RelGraph)
+    (reverseEdge : ∀ {u v} → Graph.Adj G u v → Graph.Adj G v u)
+    (representative : Graph.Vertex G → Graph.Vertex G)
+    (sameNeighbours : ∀ {u v} →
+      Graph.Adj G u v → Graph.Adj G (representative u) v)
+    where
+
+    preserve : ∀ {u v} → Graph.Adj G u v →
+      Graph.Adj G (representative u) (representative v)
+    preserve edge =
+      reverseEdge (sameNeighbours (reverseEdge (sameNeighbours edge)))
+
+    representativeHom : Graph.GraphHom G G
+    representativeHom = Graph.graphHom representative preserve
+
+    recolour : ∀ {Palette : Graph.RelGraph} →
+      Graph.GraphHom G Palette → Graph.GraphHom G Palette
+    recolour h = Graph.composeHom representativeHom h
+
+    -- The original witness receiver can check each lifted edge.
+    reopenEdge : ∀ {Palette : Graph.RelGraph}
+      (h : Graph.GraphHom G Palette) {u v : Graph.Vertex G} →
+      Graph.Adj G u v →
+      Graph.Adj Palette (Graph.onVertex h (representative u))
+        (Graph.onVertex h (representative v))
+    reopenEdge h edge = Graph.preservesAdj h (preserve edge)
