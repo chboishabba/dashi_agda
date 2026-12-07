@@ -37,8 +37,16 @@ function receiver(data){
  const normal=weights=>[...weights].reduce((v,[i,a])=>vadd(v,vs(roots[i],a)),zeros(8));
  const total=weights=>[...weights].reduce((s,[i,a])=>plus(s,a),z);
  const margin=u=>roots.map(r=>sub(four,dot(r,u))).reduce((a,b)=>sign(sub(a,b))<=0?a:b);
+ // Canonical exact field values and dimensions at the trust boundary.
+ const scalarValid=t=>Array.isArray(t)&&t.length===3&&t.every(x=>typeof x==="bigint")&&t[2]>0n&&gcd(gcd(t[0],t[1]),t[2])===1n;
+ const vectorValid=v=>Array.isArray(v)&&v.length===8&&v.every(scalarValid);
  function verify(y,c){
+  ok(vectorValid(y),"invalid internal coordinate encoding");
+  ok(c&&["interior","boundary","outside"].includes(c.kind),"kind");
   ok(veq(mv(M,y),y),"not internal");
+  if(c.kind!=="outside")ok(vectorValid(c.lift),"invalid lift encoding");
+  if(c.kind==="interior")ok(scalarValid(c.margin),"invalid margin encoding");
+  else ok(c.weights instanceof Map&&[...c.weights].every(([,t])=>scalarValid(t)),"invalid weight encoding");
   if(c.kind!=="outside"){
    ok(veq(mv(M,c.lift),y),"wrong lift");ok(sign(margin(c.lift))>=0,"invalid feasible lift");
   }
@@ -50,7 +58,7 @@ function receiver(data){
   return true;
  }
  function classify(y){
-  ok(veq(mv(M,y),y),"input must be internal");
+  ok(vectorValid(y)&&veq(mv(M,y),y),"input must be a canonical internal vector");
   const cs=rows.map((a,i)=>({a,b:sub(four,dot(roots[i],y))})),s=solve(cs,4);
   let out;
   if(s.bad)out={kind:"outside",weights:s.bad};
@@ -71,7 +79,35 @@ function receiver(data){
   verify(y,out);return out;
  }
  function serialize(c){const out={kind:c.kind};if(c.lift)out.lift=c.lift.map(t=>t.map(String));if(c.margin)out.margin=c.margin.map(String);if(c.weights)out.weights=[...c.weights].map(([i,t])=>[i,t.map(String)]);return out}
- return {q,sign,eq,dot,vs,vadd,mv,M,P,source,classify,verify,serialize,roots};
+ // Explicit parser for untrusted JSON receipts: reject noncanonical
+ // encodings, duplicate root indices, unknown fields and mixed branches.
+ function deserializePoint(v){
+  const scalar=t=>{
+   ok(Array.isArray(t)&&t.length===3&&t.every(x=>typeof x==="string"&&/^(0|-?[1-9][0-9]*)$/.test(x)),"integer decimal encoding");
+   const a=t.map(BigInt);ok(scalarValid(a),"noncanonical field triple");return a;
+  };
+  ok(Array.isArray(v)&&v.length===8,"point dimension");return v.map(scalar);
+ }
+ function deserialize(c){
+  ok(c&&typeof c==="object"&&!Array.isArray(c),"receipt object");
+  const fields={interior:["kind","lift","margin"],boundary:["kind","lift","weights"],outside:["kind","weights"]};
+  const wanted=fields[c.kind];ok(Array.isArray(wanted)&&Object.keys(c).length===wanted.length&&wanted.every(k=>Object.hasOwn(c,k)),"receipt shape");
+  const scalar=t=>deserializePoint(Array(8).fill(t))[0],out={kind:c.kind};
+  if(c.kind!=="outside")out.lift=deserializePoint(c.lift);
+  if(c.kind==="interior")out.margin=scalar(c.margin);
+  else{
+   ok(Array.isArray(c.weights)&&c.weights.length>0&&c.weights.length<=5,"support size");
+   out.weights=new Map();
+   for(const item of c.weights){
+    ok(Array.isArray(item)&&item.length===2,"weight pair");const [i,t]=item;
+    ok(Number.isInteger(i)&&i>=0&&i<240&&!out.weights.has(i),"invalid or repeated root index");
+    out.weights.set(i,scalar(t));
+   }
+  }
+  return out;
+ }
+ function verifySerialized(y,c){return verify(deserializePoint(y),deserialize(c))}
+ return {q,sign,eq,dot,vs,vadd,mv,M,P,source,classify,verify,serialize,deserializePoint,deserialize,verifySerialized,roots};
 }
 function audit(data){
  const a=receiver(data),{q,sign,eq,dot,vs,mv,M,source,classify,serialize,verify}=a,ok=(b,m)=>{if(!b)throw Error(m)},receipts=[],counts={interior:0,boundary:0,outside:0};
