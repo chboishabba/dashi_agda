@@ -1,5 +1,76 @@
 'use strict';
 // Johl Brown / DASHI, ChatGPT assisted. Local syndrome overlap forest/cycle acquisition.
+function affineResidual(tables,r,m,rows,caps,pay,reserve,done){
+ const mod=x=>(x%3+3)%3,ck=(b,s)=>{if(!b)throw Error(s)};
+ const cap=caps.affineWidth??10;ck(Number.isSafeInteger(cap)&&cap>=0&&cap<=12,"affine width");
+ let rank=0,ambient=0,saturated=0,nonlinear=0,free=0,active=0,components=0,peak=0,trials=0;
+ const stats=()=>({rank,ambient,saturated,nonlinear,free,active,components,peak,trials});
+ const finish=(status,extra={})=>done(status,{affine:stats(),...extra});
+ // The homogeneous reachable image is centrally symmetric and spans the
+ // original columns. Construct its literal subspace chart, not its hull alone.
+ const equations=Array.from({length:r},()=>new Map()),blocks=[];reserve(r);
+ for(const T of tables){
+  const start=ambient, basis=[],states=[0],seen=new Set([0]);reserve(2);
+  for(const v of T.vectors){
+   pay(1+T.d);const t=T.step(0,v,1);if(seen.has(t))continue;
+   const n=states.length;reserve(4*n+T.d);basis.push(v);
+   for(let s=1;s<=2;s++)for(let j=0;j<n;j++){pay(1+T.d);const x=T.step(states[j],v,s);ck(!seen.has(x),"basis independence");seen.add(x);states.push(x)}
+  }
+  pay(T.N+states.length);let size=T.R.reduce((a,b)=>a+b,0);ck(states.reduce((a,t)=>a+T.R[t],0)===size,"local image inside span");
+  const full=size===states.length;ambient+=basis.length;if(full)saturated++;else nonlinear++;
+  for(let j=0;j<basis.length;j++)for(let l=0;l<T.d;l++){pay(1);if(basis[j][l]){reserve(1);equations[T.scope[l]].set(start+j,basis[j][l])}}
+  blocks.push({T,start,states,d:basis.length,full});
+ }
+ // Sparse row echelon with fixed column order. All equations are homogeneous.
+ const piv=Array(ambient).fill(null);reserve(ambient);
+ const minKey=M=>{let k=Infinity;for(const j of M.keys()){pay(1);if(j<k)k=j}return k};
+ function subtract(A,B,s){
+  for(const [j,b] of B){pay(1);const t=mod((A.get(j)??0)-s*b);if(t){if(!A.has(j))reserve(1);A.set(j,t)}else A.delete(j)}
+ }
+ for(let M of equations){while(M.size){pay(1);let j=minKey(M),a=M.get(j);if(piv[j])subtract(M,piv[j],a);
+   else{for(const [k,b] of M){pay(1);M.set(k,mod(a*b))}piv[j]=M;rank++;break}
+ }}
+ // Each local coordinate becomes an exact sparse linear form of free parameters.
+ const forms=Array(ambient),freeIds=[];reserve(ambient);
+ for(let i=ambient-1;i>=0;i--){pay(1);if(!piv[i]){reserve(2);forms[i]=new Map([[i,1]]);freeIds.push(i);free++;continue}
+  const M=new Map();for(const [j,a] of piv[i])if(j!==i)subtract(M,forms[j],a);forms[i]=M;
+ }
+ // Only parameters actually observed by a nonfull local image are demanded.
+ // Split their hypergraph into independent nonlinear residual components.
+ const parent=Array(ambient).fill(-1),size=Array(ambient).fill(1),domains=new Uint8Array(ambient).fill(7);reserve(3*ambient);
+ function find(i){while(parent[i]!==i){pay(1);parent[i]=parent[parent[i]];i=parent[i]}return i}
+ function join(i,j){i=find(i);j=find(j);if(i===j)return;if(size[i]<size[j])[i,j]=[j,i];parent[j]=i;size[i]+=size[j]}
+ const factors=[];
+ const value=new Uint8Array(ambient);reserve(ambient);
+ function target(B){let t=0,p=1;for(let j=0;j<B.d;j++){let a=0;for(const [i,b] of forms[B.start+j]){pay(1);a=mod(a+b*value[i])}pay(1);t+=p*a;p*=3}return B.states[t]}
+ for(const B of blocks){if(B.full)continue;const S=new Set();for(let j=0;j<B.d;j++)for(const i of forms[B.start+j].keys()){pay(1);S.add(i)}
+  const ids=[...S];reserve(ids.length+1);if(!ids.length){if(!B.T.R[0])return finish("EMPTY");continue}
+  // Unary residuals become exact three-state masks, not graph edges.
+  if(ids.length===1){const i=ids[0];let mask=0;for(let a=0;a<3;a++){value[i]=a;pay(1);if(B.T.R[target(B)])mask|=1<<a}value[i]=0;domains[i]&=mask;if(!domains[i])return finish("EMPTY");if(parent[i]<0){parent[i]=i;active++}continue}
+  for(const i of ids){if(parent[i]<0){parent[i]=i;active++}join(ids[0],i)}factors.push({B,ids});
+ }
+ const by=new Map();for(let i of freeIds){pay(1);if(parent[i]<0)continue;const j=find(i);if(!by.has(j)){reserve(1);by.set(j,{ids:[],factors:[]})}reserve(1);by.get(j).ids.push(i)}
+ for(const F of factors){pay(1);reserve(1);by.get(find(F.ids[0])).factors.push(F.B)}
+ components=by.size;
+ for(const {ids,factors:Fs} of by.values()){
+  // Singleton-domain pins cost no exponential dimension.
+  const varying=[];for(const i of ids){pay(1);let allowed=[];for(let a=0;a<3;a++)if(domains[i]>>a&1)allowed.push(a);ck(allowed.length>0,"domain");value[i]=allowed[0];if(allowed.length>1){reserve(allowed.length+1);varying.push([i,allowed])}}
+  if(!Fs.length)continue;
+  peak=Math.max(peak,varying.length);if(varying.length>cap)return finish("UNKNOWN",{reason:"nonlinear width"});
+  const n=varying.reduce((a,[,v])=>a*v.length,1);let ok=false;
+  for(let t=0;t<n;t++){trials++;pay(1+varying.length);let k=t;for(const [i,v] of varying){value[i]=v[k%v.length];k=Math.floor(k/v.length)}let valid=true;
+   for(const B of Fs){pay(1);if(!B.T.R[target(B)]){valid=false;break}}if(valid){ok=true;break}}
+  if(!ok)return finish("EMPTY");
+ }
+ // Reverse local sections and replay the original signed source.
+ reserve(m);const word=Array(m).fill(1);
+ for(const B of blocks){let t=target(B);ck(B.T.R[t],"local target");const T=B.T;
+  for(let j=T.ids.length-1;j>=0;j--){pay(1+T.d);let s=T.hist[j][t];ck(s===1||s===2,"local section");word[T.ids[j]]=s;t=T.step(t,T.vectors[j],-s)}ck(t===0,"local origin");
+ }
+ for(const row of rows){pay(1+row.length);ck(mod(row.reduce((s,[j,a])=>s+a*word[j],0))===0,"original replay")}
+ return finish("WITNESS",{word})
+}
+
 function overlapAcquire(m,rows,caps,partition=null){
  const mod=x=>(x%3+3)%3,ck=(b,s)=>{if(!b)throw Error(s)},stop={};
  ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(rows)&&["work","cells"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0)&&(caps.goal??"witness")==="witness","parameters");
@@ -42,6 +113,7 @@ function overlapAcquire(m,rows,caps,partition=null){
    }
    tables.push({ids,scope,d,N,R,hist,vectors,step})
   }
+  if(caps.affine===true)return affineResidual(tables,r,m,rows,caps,pay,reserve,done);
   // A bipartite incidence graph: block contribution factors, original row conservation factors.
   const V=blocks+r,adj=Array.from({length:V},()=>[]),edges=[];reserve(V);
   for(let b=0;b<blocks;b++)for(let l=0;l<tables[b].d;l++){const v=blocks+tables[b].scope[l],e=edges.length;pay(1);reserve(5);edges.push({b,v,l});adj[b].push(e);adj[v].push(e)}
@@ -122,5 +194,39 @@ function campaign(P,K,Span,C){
 function overlapSource(S,caps,P,K,Span,C){
  return P.projectiveSource(S,caps,{...K,hyperfabricAcquire:(n,R,c)=>{let q=overlapAcquire(n,R,c);if(q.status!=="UNKNOWN")return q;let t=Span.spanAcquire(n,R,{...c,work:c.work-q.work,cells:c.cells-q.cells},P,K,C);return {...t,work:q.work+t.work,cells:q.cells+t.cells}}})
 }
-module.exports={overlapAcquire,overlapSource,campaign};
+function affineCampaign(P,K,Span,C,O){
+ const ck=(b,s)=>{if(!b)throw Error(s)},mod=x=>(x%3+3)%3,caps={work:3e7,cells:5e6,width:10,overlapCycles:0,affine:true,affineWidth:10,goal:"witness"};
+ let seed=369109,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n),cases=0,points=0,refused=0,mixed=0,empty=0;
+ for(let m=0;m<=10;m++)for(let t=0;t<45;t++){
+  const H=Array.from({length:rnd(7)},()=>Array.from({length:m},()=>rnd(3))),R=H.map(row=>row.flatMap((v,j)=>v?[[j,v]]:[]));let yes=false;
+  for(let b=0;b<2**m;b++){points++;if(H.every(row=>mod(row.reduce((s,v,j)=>s+v*(1+((b>>j)&1)),0))===0))yes=true}
+  const q=O.overlapAcquire(m,R,caps);if(q.status==="UNKNOWN")refused++;else{ck(q.status===(yes?"WITNESS":"EMPTY"),"code oracle");if(q.affine.saturated&&q.affine.nonlinear)mixed++;if(q.status==="EMPTY")empty++}cases++
+ }
+ // Connected circular ladder: every variable has three distinct incidences.
+ // Its graph cycle rank grows, but affine transport reduces all signs to one parameter.
+ function ladder(n,twist,duplicate=false){
+  const rows=[];for(let i=0;i<n;i++)for(let k of [0,1]){let j=(i+1)%n+n*k,h=i+n*k;rows.push([[h,1],[j,2]].sort((a,b)=>a[0]-b[0]))}
+  for(let i=0;i<n;i++)rows.push([[i,1],[i+n,i===0&&twist?1:2]]);
+  return duplicate?rows.map(row=>row.flatMap(([j,a])=>[[2*j,a],[2*j+1,a]])):rows
+ }
+ const family=[];
+ for(let n of [4,16,64,256])for(let twist of [false,true]){
+  let R=ladder(n,twist),m=2*n,q=O.overlapAcquire(m,R,caps),old=O.overlapAcquire(m,R,{...caps,affine:false});
+  ck(old.status==="UNKNOWN"&&q.status===(twist?"EMPTY":"WITNESS"),"high cycle "+JSON.stringify(q));family.push({m,twist,status:q.status,old:old.status,work:q.work,free:q.affine.free,active:q.affine.active,peak:q.affine.peak,trials:q.affine.trials})
+ }
+ let q=O.overlapAcquire(128,ladder(32,true,true),caps);ck(q.status==="WITNESS"&&q.affine.nonlinear===0&&q.affine.trials===0,"saturated counterpart");
+ // Three nonzero distinct local sign parameters constrained by one sum.
+ // Two free coordinates, genuinely nonlinear residual; zero-width must refuse.
+ let R=[[[0,1],[1,1],[2,1]]],partition=[[0],[1],[2]];
+ let a=O.overlapAcquire(3,R,{...caps,affineWidth:0},partition),b=O.overlapAcquire(3,R,caps,partition);
+ ck(a.status==="UNKNOWN"&&b.status==="WITNESS"&&b.affine.peak===2,"nonlinear residual");
+ // Homogeneous affine hull includes zero; original nonzero domain forbids it.
+ ck(O.overlapAcquire(1,[[[0,1]]],caps).status==="EMPTY","zero forbidden");
+ for(let key of ["work","cells"])ck(O.overlapAcquire(1,[],{...caps,[key]:0}).status==="UNKNOWN","cap");
+ let cnfs=0,F=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
+ for(let mask=0;mask<256;mask++){let S=K.compile(3,F.filter((_,i)=>mask>>i&1)),yes=false;for(let b=0;b<8;b++)if(K.originalWitness(S,[b&1,b>>1&1,b>>2&1]))yes=true;
+  let q=O.overlapSource(S,caps,P,K,Span,C);ck(q.status===(yes?"WITNESS":"EMPTY"),"CNF");cnfs++}
+ return {cases,points,refused,mixed,empty,cnfs,family,saturated:q.affine,nonlinear:{status:b.status,peak:b.affine.peak,trials:b.affine.trials}};
+}
+module.exports={overlapAcquire,overlapSource,campaign,affineCampaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js'),require('./check_pnp_kernel_span_saturation_20261208.js'),require('./check_pnp_binary_cube_saturation_20261208.js')),null,2));
