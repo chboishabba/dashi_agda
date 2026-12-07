@@ -3,7 +3,7 @@
 // Aliaga-Rojas, Landero-Sepulveda, Inostroza-Ponta arXiv:2512.05421.
 // Independent integer audit of their scoped directional observation, not new ring
 // semantics or a claim about Snowval's untranscribed original operations.
-function audit(source,coxeterAudit,fieldSource,towerSource){
+function audit(source,coxeterAudit,fieldSource,towerSource,nativeSource){
  const c=coxeterAudit(source,true),ok=(x,m)=>{if(!x)throw Error(m)};
  const key=x=>x.join(","),eq=(x,y)=>key(x)===key(y),mod=x=>((x%3)+3)%3;
  const I=Array.from({length:8},(_,i)=>Array.from({length:8},(_,j)=>+(i===j)));
@@ -116,9 +116,42 @@ function audit(source,coxeterAudit,fieldSource,towerSource){
  ok(eq(powers(f,9),f),"golden F lies in original F9 subfield");
  const srcCoord=x=>sourceImages.get(key(x));
 
- return {originalFieldPairs:sourcePairs,traceSymplecticPairs:tracePairs,normChecks,originalQuarticGeneratorImage:alpha,originalGammaImage:gamma,originalBetaImage:beta,traceKappa:kappa,traceKappaOriginalCoefficients:srcCoord(kappa),goldenOriginalCoefficients:srcCoord(f),fieldProducts:products,fieldUnits,symplecticMultipliers:mults,primitiveFieldVector:primitive,quarticShellTable:quartic,seeds,rootChecks,coarseRootClasses:obs.size,rootCollision:witness,pullChecks,quotientC40Orbits:orbitSizes,shellTransitions};
+ 
+ // Independent arithmetic translation of the original Agda Tower81
+ // constructor/formulas, guarded by the source chart definitions.
+ ok(nativeSource.includes("toOriginalKernel4 (tower81 (Ogg.f9 a0 a1) (Ogg.f9 b0 b1))")&&nativeSource.includes("times9 delta9 (times9 b d)")&&nativeSource.includes("fromTrit ((c1 +₃ c2) −₃ c3)"),"original native tower formula source");
+ const toTower=([a,b,c,d])=>[a,mod(b+c-d),mod(b+d),mod(d-c)];
+ const fromTower=([a,b,c,d])=>[a,mod(b+d),mod(-b+c+d),mod(-b+c-d)];
+ const m9=([a,b],[c,d])=>[mod(a*c-b*d),mod(a*d+b*c)];
+ const p9=(a,b)=>a.map((v,i)=>mod(v+b[i]));
+ const towerMul=(x,y)=>{let a=x.slice(0,2),b=x.slice(2),c=y.slice(0,2),d=y.slice(2);return [...p9(m9(a,c),m9([1,1],m9(b,d))),...p9(m9(a,d),m9(b,c))]};
+ let nativePairs=0,traceNativePairs=0,nativeActorChecks=0;
+ const nativeMul=(x,y)=>fromTower(towerMul(toTower(x),toTower(y)));
+ const nativeConj=x=>{let t=toTower(x);return fromTower([t[0],t[1],mod(-t[2]),mod(-t[3])])};
+ const nativeCube=x=>nativeMul(nativeMul(x,x),x);
+ const nativeTrace=x=>add3(add3(x,nativeCube(x)),add3(nativeConj(x),nativeCube(nativeConj(x))));
+ const gold=srcCoord(f),pent=srcCoord(mv(g,e)),kap=srcCoord(kappa);
+ for(const a of all){
+  ok(eq(fromTower(toTower(a)),a)&&eq(nativeTrace(a),[nativeTrace(a)[0],0,0,0]),"native trace and chart");
+  ok(eq(sourceMap(nativeMul(gold,a)),mv(F,sourceMap(a)))&&eq(sourceMap(nativeMul(pent,a)),mv(g,sourceMap(a))),"native actors");nativeActorChecks+=2;
+  for(const b of all){
+   ok(eq(nativeMul(a,b),srcMul(a,b)),"native tower vs original quartic");
+   ok(eq(sourceMap(fromTower(add3(toTower(a),toTower(b)))),add3(sourceMap(a),sourceMap(b))),"native sum vs E8");nativePairs+=2;
+   ok(nativeTrace(nativeMul(nativeMul(kap,a),nativeConj(b)))[0]===sym(sourceMap(a),sourceMap(b)),"native trace receiver");traceNativePairs++;
+  }
+ }
+ // Independent table audit of ring laws; not an Agda kernel receipt.
+ const ix=x=>x.reduce((s,v,i)=>s+v*3**i,0);
+ const mulTable=all.map(a=>all.map(b=>ix(nativeMul(a,b)))),addTable=all.map(a=>all.map(b=>ix(add3(a,b))));
+ let ringTriples=0;for(let a=0;a<81;a++)for(let b=0;b<81;b++)for(let d=0;d<81;d++){
+  ok(mulTable[mulTable[a][b]][d]===mulTable[a][mulTable[b][d]],"mul associativity");
+  ok(mulTable[a][addTable[b][d]]===addTable[mulTable[a][b]][mulTable[a][d]],"distributivity");
+  ringTriples++;
+ }
+
+ return {nativePairs,traceNativePairs,nativeActorChecks,ringTriples,originalFieldPairs:sourcePairs,traceSymplecticPairs:tracePairs,normChecks,originalQuarticGeneratorImage:alpha,originalGammaImage:gamma,originalBetaImage:beta,traceKappa:kappa,traceKappaOriginalCoefficients:srcCoord(kappa),goldenOriginalCoefficients:srcCoord(f),fieldProducts:products,fieldUnits,symplecticMultipliers:mults,primitiveFieldVector:primitive,quarticShellTable:quartic,seeds,rootChecks,coarseRootClasses:obs.size,rootCollision:witness,pullChecks,quotientC40Orbits:orbitSizes,shellTransitions};
 }
 const fs=require('node:fs'),path=require('node:path');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
-if(require.main===module)console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),coxeterAudit,fs.readFileSync(path.join(__dirname,'iit_jfine_selected_punctured79_audit.py'),'utf8'),fs.readFileSync(path.join(__dirname,'iit_f81_f9_quadratic_tower_audit.py'),'utf8')),null,2));
+if(require.main===module)console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),coxeterAudit,fs.readFileSync(path.join(__dirname,'iit_jfine_selected_punctured79_audit.py'),'utf8'),fs.readFileSync(path.join(__dirname,'iit_f81_f9_quadratic_tower_audit.py'),'utf8'),fs.readFileSync(path.join(__dirname,'../DASHI/Biology/IITF81F9ConcreteQuarticTowerExact.agda'),'utf8')),null,2));
 module.exports={audit};
