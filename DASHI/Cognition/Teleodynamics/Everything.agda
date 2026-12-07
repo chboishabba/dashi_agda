@@ -91,3 +91,6 @@ import DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact
 
 -- Concrete sparse Lie-law proof bodies; kernel acceptance remains separate.
 import DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RamifiedCharacterExact
+import DASHI.Cognition.Teleodynamics.T5E8SignedRamifiedHistoryExact
