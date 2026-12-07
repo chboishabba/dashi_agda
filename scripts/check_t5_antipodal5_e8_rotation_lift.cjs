@@ -6,7 +6,7 @@
 // This tests the actual selected DASHI chart, not a native M81 product.
 const fs=require('node:fs'),path=require('node:path');
 const {build}=require('./check_t5_antipodal5_e8_chevalley.cjs');
-function liftAudit(source,build){
+function liftAudit(source,build,details=false){
  const {assert:ok,mod,key,dot,prod,G1,G2,roots,labels,grades,eisenstein,index,labelIndex,S,sc,H,hc,epsilon,N,T}=build(source);
  const zidx=new Map(eisenstein.map((z,i)=>[key(z.flat()),i]));
  const rotate=(z,d)=>z.map(([a,b],i)=>i===d?[-b,a-b]:[a,b]);
@@ -56,6 +56,7 @@ function liftAudit(source,build){
  }
  for(const g of prod(2).slice(1)){let ids=grades.flatMap((v,i)=>key(v)===key(g)?[i]:[]),c=G1.map((v,d)=>mod(g[0]*v+g[1]*G2[d])),active=c.flatMap((v,d)=>v?[d]:[]);ok(ids.length===27&&active.length===3,"mixed fibre");
  const orbit=prod(3).map(e=>e.reduce((i,n,k)=>{for(let t=0;t<n;t++)i=perms[active[k]][i];return i},ids[0]));ok(new Set(orbit).size===27&&orbit.every(i=>ids.includes(i)),"regular selector fibre");regularFibres++}
+ if(details)return {actions,antipode,perms};
  return {rootRotationGroup:81,cocycleBasisInvariance:4*64,gaugePairChecks:240*240,fullBracketChecks:bracketChecks,orderChecks,commutingChecks,phaseChecks,antipodalPhaseChecks,selectorChecks,regularMixedFibres:regularFibres,combinedC3Group:729,withAntipodeSemidirect:1458};
 }
 if(require.main===module)console.log(JSON.stringify(liftAudit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),build),null,2));
