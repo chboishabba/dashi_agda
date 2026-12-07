@@ -12,7 +12,7 @@ import Data.Nat.Base as N
 import Data.Nat.Properties as NP
 open import Data.Integer using (ℤ; +_; _+_; _*_)
 open import Data.Product using (_×_; _,_; proj₁; proj₂; Σ)
-open import Relation.Binary.PropositionalEquality using (cong; sym; trans)
+open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
 open import Data.Integer.Solver using (module +-*-Solver)
 open +-*-Solver using (solve; con; _:+_; _:*_; _:=_)
 import DASHI.Analysis.GeometricFourierKernelNormalFormExact as K
@@ -45,14 +45,11 @@ rectMultiple m l (u , v) ((a , ae) , (b , be)) (x , y) =
       u :* (w :* x) :+ v :* (h :* y) :=
       (u :* w) :* x :+ (v :* h) :* y)
       refl u v (width l) (height l) x y)
-      (trans (cong₂Local ae be)
+      (trans (cong₂ (λ s t → s * x + t * y) ae be)
         (solve 5 (λ m a b x y →
           (m :* a) :* x :+ (m :* b) :* y :=
           m :* (a :* x :+ b :* y)) refl m a b x y)))
-  where
-  cong₂Local : u * width l ≡ m * a → v * height l ≡ m * b →
-    (u * width l) * x + (v * height l) * y ≡ (m * a) * x + (m * b) * y
-  cong₂Local refl refl = refl
+
 
 rectNecessary : ∀ m l p →
   (∀ q → C.Divides m (C.pair p (P.rectangle l q))) →
@@ -102,8 +99,9 @@ positivePow (suc j) rewrite positivePow j |
   NP.*-suc 3 (predSize j) = refl
 
 cancelPow : ∀ j x y → x * P.pow3 j ≡ y * P.pow3 j → x ≡ y
-cancelPow j x y eq rewrite positivePow j =
-  K.cancelPositive (predSize j) x y eq
+cancelPow j x y eq = K.cancelPositive (predSize j) x y
+  (trans (cong (λ s → x * s) (sym (positivePow j)))
+    (trans eq (cong (λ s → y * s) (positivePow j))))
 
 selfMultiple : ∀ a s → C.Divides s (a * s)
 selfMultiple a s = a , solve 2 (λ a s → a :* s := s :* a) refl a s
