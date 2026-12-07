@@ -112,3 +112,14 @@ Next exact acquisition: masked left-nullspace certificates, full phase/
 kernel-coordinate constraints, row-box/column-box matching transport,
 then genuinely joint separator certificates. Rust/Agda unavailable.
 Earlier arithmetic counts independently reproduced in this turn.
+
+
+## Masked spectral acquisition
+See SudokuSpectralEnergy.md for the exact affine and C3^6 phase cut.
+New: masked F2/F3 original-weight certificates, Boolean residue receiver,
+centered integer dual admission, standalone wire, bounded seed reopening,
+exact Eisenstein character forward/inverse and relative toggle receiver.
+Independent local controls executed; Rust/Agda toolchains unavailable.
+Remaining: actual native/kernel acceptance, full trace replay, sparse
+incremental elimination, actual phase-driven acquisition/search producer,
+real dual completeness, stronger joint separator, fully charged comparisons.
