@@ -284,3 +284,52 @@ romTotalPullback : ∀ {Pose Body Cloth : Set}
 romTotalPullback f map [] x = refl
 romTotalPullback f map (p ∷ ps) x =
   cong (λ n → f p (map x) + n) (romTotalPullback f map ps x)
+
+-- Decomposable coarse/fine plan algebra: a node either stays coarse or
+-- chooses the independent product of its nine child decisions. The product
+-- is represented by repeated binary conjunction; coupled seam/cloth choices
+-- require their actual shared interface state, not a false independence.
+data Plan : Set where
+  atomic : Nat → Plan
+  alternative together : Plan → Plan → Plan
+
+data Realise : Plan → Set where
+  atom : ∀ {n} → Realise (atomic n)
+  useLeft : ∀ {a b} → Realise a → Realise (alternative a b)
+  useRight : ∀ {a b} → Realise b → Realise (alternative a b)
+  combine : ∀ {a b} → Realise a → Realise b → Realise (together a b)
+
+planCost : ∀ {p} → Realise p → Nat
+planCost (atom {n}) = n
+planCost (useLeft a) = planCost a
+planCost (useRight b) = planCost b
+planCost (combine a b) = planCost a + planCost b
+
+record BestPlan (p : Plan) : Set where
+  constructor bestPlan
+  field
+    choice : Realise p
+    noLarger : (other : Realise p) → planCost choice ≤ planCost other
+
+solvePlan : (p : Plan) → BestPlan p
+solvePlan (atomic n) = bestPlan atom (λ { atom → ≤-refl })
+solvePlan (alternative a b) with solvePlan a | solvePlan b
+... | bestPlan x lx | bestPlan y ly with ≤-total (planCost x) (planCost y)
+...   | inj₁ x≤y =
+  bestPlan (useLeft x) (λ { (useLeft q) → lx q ; (useRight q) → ≤-trans x≤y (ly q) })
+...   | inj₂ y≤x =
+  bestPlan (useRight y) (λ { (useLeft q) → ≤-trans y≤x (lx q) ; (useRight q) → ly q })
+solvePlan (together a b) with solvePlan a | solvePlan b
+... | bestPlan x lx | bestPlan y ly =
+  bestPlan (combine x y) (λ { (combine u v) → +-mono-≤ (lx u) (ly v) })
+
+-- Exact bound transport: a coarse lower bound may prune only if it bounds
+-- every actual descendant. A retained physical approximation residual must
+-- be accounted for BEFORE comparison against the hard cap.
+pruningSound : ∀ {incumbent bound descendant : Nat} →
+  incumbent ≤ bound → bound ≤ descendant → incumbent ≤ descendant
+pruningSound = ≤-trans
+
+residualSafe : ∀ {actual estimate residual cap : Nat} →
+  actual ≤ estimate + residual → estimate + residual ≤ cap → actual ≤ cap
+residualSafe = ≤-trans
