@@ -12,6 +12,10 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ## Main results and proof dependencies
 
+### Conditional pair norm and stable physical visibility (third pass, 7 December)
+The actual P23 posterior variance on the original source gives a gradient-weighted overlap floor V>=r exp(-B/(2r)); bounded B on low physical states with V→0 forces the actual residual squared norm r→0. See [proof §10](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). This is not a construction of the physical state, net or OS/Stone evolution. The contextual typed-cube theorem in §11 transports endpoints through reversible charts only on the actual admitted domain; include metric and state in the source rather than treating coordinate labels as a Hilbert isometry.
+
+
 ### Quantitative spectral visibility from the actual residual row (7 December, second pass)
 The [relative Schur row proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#7-reverse-the-low-band-reconstruction-through-the-original-signed-schur-row-7-december-second-pass) gives stable observation of a low band by estimating Qf for actual band states only, without a global inverse on QH. This contracts the Hilbert visibility input for YM while retaining same-state domain, vacuum and physical clock. A positive kinetic metric must be transported by congruence; state-coordinate injectivity alone is not an orthogonal projection or a physical energy identity.
 

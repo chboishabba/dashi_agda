@@ -12,6 +12,10 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ## Main results and proof dependencies
 
+### Contextual typed coherence and actual weighted pair residual (third pass, 7 December)
+[Proof §§10–11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) extends the original independently typed cube by linear-extension normalization on finite ideals; the lifted cost carrier requires actual diamond cost equality, not just endpoint coincidence. Reversible chart transport preserves original logical cost but cannot erase new implementation costs. The normalized P23 pair gradient budget separately bounds a Hilbert residual by V>=r exp(-B/(2r)); it must be paid on the actual band. These are concrete analytic and discrete consumers of the original residual geometry, not a physical PDE/nullity or complexity closure.
+
+
 ### Same-operator residual row, metric and continuum defect (7 December, second pass)
 The [existing Schur owner and new relative proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) give alpha=(g-d)²/(g²+b²) from a signed row on actual band states, plus a strict same-transfer window exclusion. For a general joint forced operator the corresponding row inequalities give a norm lower bound only on its actual constraint-compatible domain; prove the full range separately. The original NS same-flow defect satisfies μ<=32 K E0 ξ, identifying the critical output residual with a measure dominated by the actual dissipation excess, not merely a finite-mode collision. Metric congruence preserves these conditional bounds only on matched carriers. These mathematical examples sharpen the physical PDE/null quotient target, not a proof of its physical inhabitant.
 

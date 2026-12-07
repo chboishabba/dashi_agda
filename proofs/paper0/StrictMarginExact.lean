@@ -149,6 +149,23 @@ theorem relative_row_window {g d b h p q n w M : ℝ}
   have hbad := mul_lt_mul_of_pos_right hmargin (sq_pos_of_pos hn)
   nlinarith only [ha, hc, hbad]
 
+/-! P23 denominator-free positive pair-cost / tail receiver.
+Actual probability/overlap and spectral window hypotheses remain external. -/
+theorem pair_cost_residual {r V B L t : ℝ}
+    (hL : 0 < L) (ht : 0 < t)
+    (h : t * (L*r-B) ≤ L*V) :
+    r ≤ V/t+B/L := by
+  have h' : L*r-B ≤ (L*V)/t := (le_div_iff₀ ht).2 (by
+    calc
+      (L*r-B)*t = t*(L*r-B) := by ring
+      _ ≤ L*V := h)
+  have hB : (B/L)*L = B := div_mul_cancel₀ B (ne_of_gt hL)
+  have hV : (L*V)/t = (V/t)*L := by ring
+  apply (mul_le_mul_right hL).mp
+  rw [add_mul, hB]
+  rw [hV] at h'
+  linarith
+
 end Paper0
 
 #print axioms Paper0.strict_absorption
@@ -162,3 +179,5 @@ end Paper0
 
 #print axioms Paper0.relative_row_norm
 #print axioms Paper0.relative_row_window
+
+#print axioms Paper0.pair_cost_residual

@@ -12,6 +12,10 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ## Main results and proof dependencies
 
+### Positive pair action and contextual path budgets (third pass, 7 December)
+The actual P23 pair-weighted cost yields r<=exp(L/2)V+B/L for L>0, with B the gradient-weighted positive action cost, not a vacuum probability. The existing Lean scalar owner contains the denominator-cleared pair_cost_residual body; native acceptance pending. [Proof §§10–11](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) also establishes exact additive cost coherence on contextual enabled diamonds and a finite accumulated error bound for nonzero local cost discrepancy.
+
+
 ### Band-relative signed row (7 December, second pass)
 The original shared NS/YM Schur owner supplies ordered subtraction. Its [relative row extension](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#7-reverse-the-low-band-reconstruction-through-the-original-signed-schur-row-7-december-second-pass) derives (g-d)||f||<=sqrt(g²+b²)||Ef|| from the actual signed residual row on the selected band; no inverse on all residual states. Paper0's existing Lean owner now contains denominator-cleared relative_row_norm and relative_row_window, using a rational/real upper envelope h. Source-written; kernel pending. The source inequalities and actual physical margin remain inputs.
 
