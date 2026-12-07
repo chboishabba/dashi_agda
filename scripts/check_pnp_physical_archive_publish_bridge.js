@@ -5,7 +5,7 @@
 // DONE, never by interpreting UNKNOWN or a malformed receipt as false.
 function retirement(){
  const go=(q,s,d=0)=>[q,s,d],bad=s=>go("FAULT",s),symbols=new Set(["G","A","R","N","u","e","o"]);
- return {entry:"seekO",delta(q,s){
+ return {entry:"seekO",controlStates:["seekO","seekLeft","init","source","read","append","return","finishLeft","clear","home",...[...symbols].map(s=>"copy/"+s)],delta(q,s){
   if(q.startsWith("copy/")){
    const v=q.slice(5);
    if(s==="Q/new")return go("append",v,1);
@@ -31,7 +31,7 @@ function retirement(){
 }
 function compose(Q,B,D,R){
  const go=(q,s,d=0)=>[q,s,d],terms=new Set(["EMPTY","UNKNOWN","FAULT","REJECT"]);
- return {entry:"outer/"+Q.entry,delta(q,s){
+ return {entry:"outer/"+Q.entry,controlStates:Q.controlStates&&R.controlStates?[...Q.controlStates.map(s=>"outer/"+s),...B.states.map(s=>"decodeBridge/"+s),...D.states.map(s=>"decode/"+s),...R.controlStates.map(s=>"retire/"+s)]:null,delta(q,s){
   if(q.startsWith("outer/")){
    const z=Q.delta(q.slice(6),s);
    return go(z[0]==="WITNESS"?"decodeBridge/"+B.entry:terms.has(z[0])?z[0]:"outer/"+z[0],z[1],z[2])
