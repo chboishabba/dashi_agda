@@ -21,6 +21,7 @@ The Bishop-real identification is separate from this classical complex
 receiver. Source-written, not Lean-kernel executed.
 -/
 namespace DASHI.T5E8ComplexEigen
+noncomputable section
 open scoped BigOperators Matrix
 abbrev V := Fin 8 → ℂ
 
@@ -130,7 +131,9 @@ theorem modeRead_actual (x : V) (m : Fin 8) :
   unfold modeRead eval modePhase powerMode
   apply Finset.sum_congr rfl
   intro i hi
-  rw [← pow_mul, power_reduce primitivePhase primitivePhase_spec.pow_eq_one]
+  rw [← pow_mul]
+  exact congrArg (fun w : ℂ => x i * w)
+    (power_reduce primitivePhase primitivePhase_spec.pow_eq_one (exponent m * i.val)).symm
 
 def momentEntry (z : ℂ) (i j : Fin 8) : ℂ :=
   ∑ m : Fin 8, weight z m * powerMode z m i * inverseMode z m j
@@ -164,7 +167,7 @@ theorem moment_read (z : ℂ) (h : phi30 z = 0) (x : V) (j : Fin 8) :
     ring
   rw [hh]
   simp_rw [momentExact z h]
-  simp only [Finset.sum_mul, Finset.mul_sum]
+  simp [Fin.sum_univ_succ]
   ring
 
 theorem gramInvExact (i j : Fin 8) :
@@ -193,6 +196,7 @@ theorem actualComplexModesInjective : Function.Injective (modeRead primitivePhas
   have hh := congrArg (reconstruct primitivePhase) h
   simpa only [reconstruct_read _ primitivePhase_phi] using hh
 
+end
 end DASHI.T5E8ComplexEigen
 `;
  return {lean,rows:rows.length,gramInv:Hi};
