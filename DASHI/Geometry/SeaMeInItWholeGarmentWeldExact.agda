@@ -239,3 +239,48 @@ riskBlocks {h = h} {p = p} inside risk safe = safe h p inside risk
 
 -- This source supplies finite exact welds, not the continuous fabric PDE,
 -- a complete search family, empirical calibration or global isometry.
+
+-- Bind the original sphere benchmark's actual unwrap map to the existing
+-- exact residual reopening owner. The recovery law must be paid by the
+-- particular producer; a rectangle image cannot imply it.
+sphereReopening : ∀ {candidate : Sphere.SphereUnwrapCandidate}
+  {Residual : Set}
+  (fine : Sphere.Atlas candidate → Residual)
+  (recover : Sphere.Rect candidate → Residual → Sphere.Atlas candidate)
+  (law : (p : Sphere.Atlas candidate) →
+     recover (Sphere.unwrap candidate p) (fine p) ≡ p) →
+  F.CoarseFineReopening (Sphere.Atlas candidate)
+sphereReopening {candidate} {Residual} fine recover law =
+  F.coarseFineReopening (Sphere.Rect candidate) Residual
+    (Sphere.unwrap candidate) fine recover law
+
+sphereConsumerReadback : ∀ {candidate : Sphere.SphereUnwrapCandidate}
+  {Residual Outcome : Set}
+  (fine : Sphere.Atlas candidate → Residual)
+  (recover : Sphere.Rect candidate → Residual → Sphere.Atlas candidate)
+  (law : (p : Sphere.Atlas candidate) →
+     recover (Sphere.unwrap candidate p) (fine p) ≡ p)
+  (q : Sphere.Atlas candidate → Outcome) →
+  C.ConsumerSufficient
+    (F.coarseFineObserver (sphereReopening fine recover law)) q
+sphereConsumerReadback fine recover law q a b eq =
+  cong q (F.coarseFineObserverSeparating (sphereReopening fine recover law) a b eq)
+
+-- The pre-existing SewableCutAtlas now requires the actual inequality.
+-- A lower objective cannot authorize a cut outside its declared budget.
+seamBudgetReadback : ∀ {mesh : Cut.SurfaceMesh}
+  {atlas : Cut.CutAtlas mesh} {budget : Cut.ComplexityBudget} →
+  Cut.AntiStarburst atlas budget →
+  Cut.CutAtlas.seamCount atlas ≤ Cut.ComplexityBudget.maxSeams budget
+seamBudgetReadback proof = Cut.BoundedBy.witness (Cut.AntiStarburst.seamBudget proof)
+
+-- The existing ROM reduction is evaluated pointwise on the same body
+-- address used by contact. Transport through a chart is ordinary pullback.
+romTotalPullback : ∀ {Pose Body Cloth : Set}
+  (f : Pose → Body → Nat) (map : Cloth → Body)
+  (poses : List Pose) (x : Cloth) →
+  W.romSumOver (λ p c → f p (map c)) poses x ≡
+  W.romSumOver f poses (map x)
+romTotalPullback f map [] x = refl
+romTotalPullback f map (p ∷ ps) x =
+  cong (λ n → f p (map x) + n) (romTotalPullback f map ps x)
