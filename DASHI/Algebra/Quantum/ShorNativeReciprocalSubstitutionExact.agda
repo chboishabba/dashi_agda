@@ -2694,6 +2694,115 @@ module AtDimension (n : Nat) where
         primeSquareFibre (2 * t) x 1 prime bound large
           (trans eq (sym (DM.m<n⇒m%n≡m large)))
 
+      -- Native total inverse, admitted only on the bounded nonzero
+      -- carrier. No proof of global invertibility is required.
+      module PrimeInverse (pr : Prime.Prime p) (large : 1 < p) where
+        inverse : Nat → Nat
+        inverse x with x ≟ zero | x <? p
+        ... | yes _ | _ = zero
+        ... | no nz | no _ = zero
+        ... | no nz | yes bound =
+          proj₁ (inverseWitness x
+            (primeBoundedCoprime p x pr (m≢0⇒0<m nz) bound) large)
+
+        inverseLaw : ∀ x → 0 < x → x < p →
+          (inverse x < p) × (modAt (2 * t) (x * inverse x) ≡ 1)
+        inverseLaw x positive bound with x ≟ zero | x <? p
+        ... | yes eq | _ = ⊥-elim (<-irrefl eq positive)
+        ... | no nz | no apart = ⊥-elim (apart bound)
+        ... | no nz | yes xb =
+          proj₂ (inverseWitness x
+            (primeBoundedCoprime p x pr (m≢0⇒0<m nz) xb) large)
+
+        productNonzeroRight : ∀ x y →
+          modAt (2 * t) (x * y) ≡ 1 → 0 < y
+        productNonzeroRight x zero eq =
+          ⊥-elim (zero≢suc (trans (sym (cong (modAt (2 * t)) (*-zeroʳ x))) eq))
+        productNonzeroRight x (suc y) eq = s≤s z≤n
+
+        inversePositive : ∀ x → 0 < x → x < p → 0 < inverse x
+        inversePositive x positive bound =
+          productNonzeroRight x (inverse x) (proj₂ (inverseLaw x positive bound))
+
+        inverseInvolutive : ∀ x → 0 < x → x < p → inverse (inverse x) ≡ x
+        inverseInvolutive x positive bound =
+          inverseUnique (inverse x) (inverse (inverse x)) x
+            (primeBoundedCoprime p (inverse x) pr positiveInv boundInv)
+            (proj₁ (inverseLaw (inverse x) positiveInv boundInv)) bound
+            (proj₂ (inverseLaw (inverse x) positiveInv boundInv))
+            (trans (cong (modAt (2 * t)) (*-comm (inverse x) x))
+              (proj₂ (inverseLaw x positive bound)))
+          where
+            positiveInv = inversePositive x positive bound
+            boundInv = proj₁ (inverseLaw x positive bound)
+
+        squareImage : List Nat
+        squareImage = map plusIndex lowerSheet
+
+        squareImageLength : length squareImage ≡ t
+        squareImageLength = trans (LP.length-map plusIndex lowerSheet)
+          (trans (LP.length-map _ (allFin t)) (lengthAllFin t))
+
+        squareImageUnique : Unique.Unique squareImage
+        squareImageUnique = Reindex.uniqueMapOnMembers plusIndex lowerSheet
+          lowerUnique (λ {x} {y} mx my →
+            halfSquareInjective t x y pr
+              (proj₂ (lowerMemberBound mx)) (proj₂ (lowerMemberBound my)))
+
+        squareNonzero : ∀ x → 0 < x → x < p → 0 < plusIndex x
+        squareNonzero x positive bound with plusIndex x ≟ zero
+        ... | no nz = m≢0⇒0<m nz
+        ... | yes eq with primeSquareFibre (2 * t) x zero pr bound
+          (s≤s z≤n) eq
+        ...   | inj₁ same = ⊥-elim (<-irrefl same positive)
+        ...   | inj₂ sum = ⊥-elim (<-irrefl (trans (sym (+-identityʳ x)) sum) bound)
+
+        imageBounds : ∀ {x} → x ∈ squareImage → (0 < x) × (x < p)
+        imageBounds mem with Reindex.mapMemberBack plusIndex lowerSheet mem
+        ... | y , member , refl =
+          squareNonzero y (proj₁ (lowerMemberBound member))
+            (≤-<-trans (proj₂ (lowerMemberBound member)) halfBelowConductor) ,
+          DM.m%n<n (y * y) p
+
+        lowerMember : ∀ x → 0 < x → x ≤ t → x ∈ lowerSheet
+        lowerMember zero () bound
+        lowerMember (suc x) positive bound =
+          subst (_∈ lowerSheet) (cong suc (FinP.toℕ-fromℕ< bound))
+            (MemP.∈-map⁺ (λ i → suc (Fin.toℕ i))
+              (MemP.∈-allFin (Fin.fromℕ< bound)))
+
+        inverseImageClosed : ∀ {x} → x ∈ squareImage → inverse x ∈ squareImage
+        inverseImageClosed mem with Reindex.mapMemberBack plusIndex lowerSheet mem
+        ... | y , member , refl with squareInverseHalfWitness y
+          (primeBoundedCoprime p y pr (proj₁ (lowerMemberBound member))
+            (≤-<-trans (proj₂ (lowerMemberBound member)) halfBelowConductor)) large
+        ...   | z , lower , product =
+          subst (_∈ squareImage) (sym same)
+            (MemP.∈-map⁺ plusIndex (lowerMember z positiveZ lower))
+          where
+            positiveZ : 0 < z
+            positiveZ with z ≟ zero
+            ... | no nz = m≢0⇒0<m nz
+            ... | yes refl = productNonzeroRight (plusIndex y) zero product
+            bounds = imageBounds (MemP.∈-map⁺ plusIndex member)
+            same : inverse (plusIndex y) ≡ plusIndex z
+            same = inverseUnique (plusIndex y) (inverse (plusIndex y)) (plusIndex z)
+              (primeBoundedCoprime p (plusIndex y) pr (proj₁ bounds) (proj₂ bounds))
+              (proj₁ (inverseLaw (plusIndex y) (proj₁ bounds) (proj₂ bounds)))
+              (DM.m%n<n (z * z) p)
+              (proj₂ (inverseLaw (plusIndex y) (proj₁ bounds) (proj₂ bounds))) product
+
+        imageInvolutive : ∀ {x} → x ∈ squareImage → inverse (inverse x) ≡ x
+        imageInvolutive {x} mem =
+          inverseInvolutive x (proj₁ (imageBounds mem)) (proj₂ (imageBounds mem))
+
+        fixedPole : ∀ {x} → x ∈ squareImage → inverse x ≡ x →
+          (x ≡ 1) ⊎ (x + 1 ≡ p)
+        fixedPole {x} mem fixed = selfInversePoles pr large x (proj₂ bounds)
+          (trans (cong (λ y → modAt (2 * t) (x * y)) (sym fixed))
+            (proj₂ (inverseLaw x (proj₁ bounds) (proj₂ bounds))))
+          where bounds = imageBounds mem
+
       quarterTurnChartSquare : ∀ i x →
         modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t) →
         plusIndex (Fin.toℕ (scalarChart i x)) ≡ minusIndex (Fin.toℕ x)
