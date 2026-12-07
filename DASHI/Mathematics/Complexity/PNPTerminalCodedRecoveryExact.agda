@@ -2735,3 +2735,37 @@ codedTailToC paid (p , c , k , n , tail) =
 -- caller oracle. Kernel acceptance remains a separate receipt.
 codedTailToCCandidate : CodedTailC → C
 codedTailToCCandidate = codedTailToC patchStepPaidCandidate
+
+
+------------------------------------------------------------------------
+-- §88: terminal S versus actual patched C for a FIXED coded candidate.
+-- Use the existing complete finite miss finder and literal patch fold.
+-- No excluded middle over an unbounded search, no new postulate.
+-- Johl Brown / DASHI, agent-assisted; original owners retained.
+------------------------------------------------------------------------
+
+noBoundedMissGivesTail : (p : SearchCode) (c k lower : Nat) →
+  (∀ upper → Σ (Terminal.Miss p c k lower)
+    (λ m → Leaves.grade (proj₁ m) ≤ upper) → ⊥) →
+  CodedTailComplete p c k lower
+noBoundedMissGivesTail p c k lower exhausted f large sat
+  with Terminal.observed p c k f in eq
+... | true = refl
+... | false = ⊥-elim
+  (exhausted (Leaves.grade f) ((f , large , sat , eq) , NP.≤-refl))
+
+noBoundedMissGivesC : (p : SearchCode) (c k lower : Nat) →
+  (∀ upper → Σ (Terminal.Miss p c k lower)
+    (λ m → Leaves.grade (proj₁ m) ≤ upper) → ⊥) → C
+noBoundedMissGivesC p c k lower exhausted =
+  codedTailToCCandidate
+    (p , c , k , lower , noBoundedMissGivesTail p c k lower exhausted)
+
+-- An actual S inhabitant defeats each fixed candidate's finite patch
+-- alternative. This is a constructive contradiction, not extraction
+-- of a witness from the negation of an infinite search.
+S-blocks-noBoundedMiss : S → (p : SearchCode) (c k lower : Nat) →
+  (∀ upper → Σ (Terminal.Miss p c k lower)
+    (λ m → Leaves.grade (proj₁ m) ≤ upper) → ⊥) → ⊥
+S-blocks-noBoundedMiss separate p c k lower exhausted =
+  S-blocks-C separate (noBoundedMissGivesC p c k lower exhausted)
