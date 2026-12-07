@@ -308,4 +308,19 @@ theorem verified_polynomial_form_positive (low tail c : ℝ)
 
 #print axioms verified_polynomial_form_positive
 
+
+/-- The nonnegative-coefficient Schur factor in a generalized
+Vandermonde comparison only decreases when one positive coordinate
+is replaced by a smaller modulus. This finite receiver takes the
+individual monomial bounds from the actual tableau expansion. -/
+theorem positive_monomial_sum_bound {ι : Type*}
+    (s : Finset ι) (c a b : ι → ℝ)
+    (hc : ∀ i ∈ s, 0 ≤ c i)
+    (hab : ∀ i ∈ s, a i ≤ b i) :
+    ∑ i ∈ s, c i*a i ≤ ∑ i ∈ s, c i*b i := by
+  exact Finset.sum_le_sum fun i hi =>
+    mul_le_mul_of_nonneg_left (hab i hi) (hc i hi)
+
+#print axioms positive_monomial_sum_bound
+
 end Dashi.GRHEPCanonicalKernelExact
