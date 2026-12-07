@@ -127,10 +127,40 @@ function checkpoint(r,word){
  for(let i=0;i<=extent;i++){let s=T.get(i),last=runs.at(-1);if(last&&last[1]===s)last[0]++;else runs.push([1,s])}
  return {q,h,t,cursor,extent,dispatch,lookups,skips,shifts,word:word.join(''),runs};
 }
+
+ // Freeze ONE total deterministic table before either compiler sees it.
+ // Accept must be absorbing so exact-clock acceptance is equivalent to
+ // acceptance by that clock. This validates shape, NOT SAT correctness.
+function freezeDecision(M){
+ const {states,alphabet,blank,zero,one,initial,accept}=M;
+ ck(Number.isSafeInteger(states)&&states>0&&Number.isSafeInteger(alphabet)&&alphabet>=3,"decision dimensions");
+ const inRange=(v,n)=>Number.isSafeInteger(v)&&v>=0&&v<n;
+ ck([blank,zero,one].every(v=>inRange(v,alphabet))&&new Set([blank,zero,one]).size===3&&[initial,accept].every(v=>inRange(v,states)),"decision ABI");
+ const rows=[];
+ for(let q=0;q<states;q++){
+  const row=[];for(let a=0;a<alphabet;a++){
+   const z=M.step(q,a);ck(Array.isArray(z)&&z.length===3&&inRange(z[0],states)&&inRange(z[1],alphabet)&&[-1,0,1].includes(z[2]),"total decision rule");
+   ck(q!==accept||z[0]===accept&&z[1]===a&&z[2]===0,"absorbing acceptance");
+   row.push(Object.freeze([...z]))
+  }rows.push(Object.freeze(row))
+ }
+ Object.freeze(rows);
+ return Object.freeze({states,alphabet,blank,zero,one,initial,accept,step(q,a){return rows[q]?.[a]??null}})
+}
+function decisionFreezeCampaign(){
+ let reads=0;const M={states:3,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){reads++;return [q===0?2:q,a,0]}};
+ let F=freezeDecision(M);ck(reads===9,"one table materialization");
+ M.step=()=>null;let checks=0;for(let r=0;r<10;r++)for(let q=0;q<3;q++)for(let a=0;a<3;a++){ck(JSON.stringify(F.step(q,a))===JSON.stringify([q===0?2:q,a,0]),"frozen decision");checks++}
+ let refused=0;for(let bad of [{...M,step:()=>null},{...M,step(q,a){return [3,a,0]}},{...M,step(q,a){return [q,a,2]}},{...M,step(q,a){return [0,a,0]}},{...M,zero:2,step(q,a){return [q,a,0]}}]){
+  try{freezeDecision(bad)}catch(e){refused++;continue}throw Error("bad table admitted")
+ }
+ return {reads,checks,refused}
+}
+
 function buildRecurrent(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Decode,Publish,mode="success",options={}){
  const a=G.gateProgram(J.assembler,false,false,true),A=V.compiler(a.program,a.regs,a.io);
  const d=G.gateProgram(J.assembler,true,true),D=V.compiler(d.program,d.regs,d.io),IP=P.producer(Arc.cookCNFLocal(),false),DP=GB.compose(D,IP);
- const shared=options.machine??null,clock=options.clock??{c:1,d:0};
+ const shared=options.machine?freezeDecision(options.machine):null,clock=options.clock??{c:1,d:0};
  ck(!shared||options.b!==undefined,"shared decision table requires calibrated mode");
  const inner=shared??{states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return q===0?[0,a,0]:null}};
  const td=Tab.tableauProgram(J.assembler,inner),T=V.compiler(td.program,td.regs,td.io),B=CB.bridge(Arc.polynomialClockLocal(clock.c,clock.d),td.regs);
@@ -171,7 +201,7 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
   function circuit(view){let p=view.indexOf(enc("W/old"))+1,gates=[];const take=()=>view[p++]?.slice(6),unary=()=>{let i=0,a;while((a=take())==="u")i++;ck(a==="e","incumbent unary");return i};let a;while((a=take())==="G"){let op=take(),x=unary(),y=unary();ck(["A","R","N"].includes(op)&&x<n+gates.length&&y<n+gates.length,"incumbent gate");gates.push([op,x,y])}ck(a==="o","incumbent output");let out=unary();ck(out<n+gates.length&&gates.length<=s&&view[p]===enc("W/end"),"incumbent bound");return {gates,out}}
   let checked=0;for(let i=0;i<reads.length;i++){let a=reads[i].view,C=circuit(a),address=a.slice(1,n+1).reduce((v,z,j)=>v+(z===enc("W/1")?2**j:0),0);ck(address===(i%word.length)&&a[0]===enc(i===word.length?"W/full":"W/H"),"prefix address");for(let k=0;k<i;k++){let v=Array.from({length:n},(_,j)=>(k>>j)&1);for(let [op,x,y] of C.gates)v.push(op==="A"?v[x]&v[y]:op==="R"?v[x]|v[y]:1-v[x]);ck(v[C.out]===word[k],"original prefix circuit");checked++}}
   if(r.q==="-1")ck(reads.length===word.length+1&&r.shifts===word.length,"complete recurrence");
-  return {...r,mode,reads,stages,fixture:{n,s,b:options.b,word,synthetic:!shared,decisionTable:shared?"shared supplied table":"distinct diagnostic tables",clock},checked,complete:r.q==="-1",bounded:r.t===(options.cap??10000000000),...(options.checkpoint?{checkpoint:checkpoint(result,word)}:{})};
+  return {...r,mode,reads,stages,fixture:{n,s,b:options.b,word,synthetic:!shared,decisionCorrectness:"not established by this diagnostic",decisionTable:shared?"shared frozen supplied table":"distinct diagnostic tables",clock},checked,complete:r.q==="-1",bounded:r.t===(options.cap??10000000000),...(options.checkpoint?{checkpoint:checkpoint(result,word)}:{})};
  }
  ck(r.q===(mode==="success"?"-1":mode==="empty"?"-2":"-3"),"archive result "+JSON.stringify(r));
  ck(r.cursor===2&&reads.length===(mode==="success"?3:1),"archive read count");
@@ -189,5 +219,5 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
  if(mode==="success"){ck(r.shifts===2,"original relocation twice");mem.audit()}
  return {...r,mode,reads,fixture:{n:1,s:0,word,synthetic:true}}
 }
-module.exports={local,run,checkpoint,buildRecurrent,campaign};
+module.exports={local,run,checkpoint,freezeDecision,decisionFreezeCampaign,buildRecurrent,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_physical_archive_join_bridge.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_physical_template_clock_tableau_bridge.js"),require("./check_pnp_physical_guarded_selector.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_archive_outer_bridge.js"),require("./check_pnp_physical_interval_tape.js"),require("./check_pnp_physical_selector_decode_bridge.js"),require("./check_pnp_physical_archive_publish_bridge.js"),process.argv[2]??"success")));
