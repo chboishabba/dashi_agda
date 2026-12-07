@@ -8,18 +8,46 @@ from collections import defaultdict
 from check_pnp_f3_syndrome_boundary import chart,span,orth,dot,convolve,ZERO,Refusal
 
 
-def normal_fold(F,cols,target,offset,R,leaf_width=6,boundary_width=3,work_cap=16384):
+def normal_fold(F,cols,target,offset,R,leaf_width=6,boundary_width=3,work_cap=16384,algebra_cap=None):
     R=tuple(sorted(R));n=len(R);stats=dict(work=0,width=0,leaf_labels=0,join_pairs=0,factors=0)
     def pay(k):
         if stats['work']+k>work_cap:raise Refusal('work')
         stats['work']+=k
-    def value(A,z):return tuple(dot(a,z) for a in A)
-    def intersection(A,B,d):return span(orth(span(orth(A,d)+orth(B,d),d),d),d)
+    # The historical logical meter counts labels/cuts/joins, not dense
+    # elimination. Optional separate conservative F3 scalar-slot admission.
+    # This is neither a bit-cost meter nor a physical tape clock.
+    if algebra_cap is not None:
+        if type(algebra_cap) is not int or algebra_cap<0:raise ValueError("algebra cap")
+        stats['algebra_work']=0
+    def alg_pay(k):
+        if algebra_cap is None:return
+        if k>algebra_cap-stats['algebra_work']:raise Refusal('algebra')
+        stats['algebra_work']+=k
+    def dense_charge(rows,d):
+        # RREF: at most min(rows,d) pivot stages, each scanning rows
+        # and updating at most rows*(d+1) augmented entries.
+        # Include construction, output chart and nullspace storage.
+        alg_pay(8*(rows+1)*(d+1)*(min(rows,d)+1)+4*(d+1)**2)
+    def paid_chart(A,b,d):
+        dense_charge(len(A),d)
+        return chart(A,b,d)
+    def paid_span(A,d):
+        dense_charge(len(A),d)
+        return span(A,d)
+    def paid_orth(A,d):
+        dense_charge(len(A),d)
+        return orth(A,d)
+    def value(A,z):
+        alg_pay((len(A)+1)*(len(z)+1))
+        return tuple(dot(a,z) for a in A)
+    def intersection(A,B,d):
+        return paid_span(paid_orth(paid_span(paid_orth(A,d)+paid_orth(B,d),d),d),d)
     try:
         pay(1+n+len(target)+sum(1+len(c) for c in F))
+        dense_charge(len(target),n)
         q=chart(tuple(tuple(cols[v][i] for v in R) for i in range(len(target))),target,n)
         if q is None:return ZERO,stats
-        u,V=q;d=len(V);pos={v:i for i,v in enumerate(R)}
+        u,V=q;d=len(V);alg_pay((n+1)*(d+1));pos={v:i for i,v in enumerate(R)}
         N=tuple(tuple(v[i] for v in V) for i in range(n))
         if any(a==2 and not any(b) for a,b in zip(u,N)) or () in F:return ZERO,stats
         factors=[]
@@ -37,15 +65,16 @@ def normal_fold(F,cols,target,offset,R,leaf_width=6,boundary_width=3,work_cap=16
         m=len(factors);stats['factors']=m;full=(1<<m)-1
         @lru_cache(None)
         def U(mask):
-            pay(1);return span((a for i,(A,_,_) in enumerate(factors) if mask>>i&1 for a in A),d)
+            pay(1);alg_pay((m+1)*(d+1)+sum(len(A) for A,_,_ in factors)*(d+1))
+            return paid_span(tuple(a for i,(A,_,_) in enumerate(factors) if mask>>i&1 for a in A),d)
         @lru_cache(None)
         def D(mask):
             pay(1);return intersection(U(mask),U(full^mask),d)
         def maps(A,B):
             # Express each row of B as linear combination of rows of A.
-            pay(1+len(B));eq=tuple(tuple(a[i] for a in A) for i in range(d));out=[]
+            pay(1+len(B));alg_pay((len(A)+1)*(d+1));eq=tuple(tuple(a[i] for a in A) for i in range(d));out=[]
             for b in B:
-                q=chart(eq,b,len(A));assert q is not None
+                q=paid_chart(eq,b,len(A));assert q is not None
                 out.append(q[0])
             return tuple(out)
         assert len(U(full))==d # free original coordinates were guarded
