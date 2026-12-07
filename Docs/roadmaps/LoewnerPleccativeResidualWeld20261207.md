@@ -2880,3 +2880,40 @@ are deliberately tied. Actual acoustic code/roadmap:
 https://github.com/chboishabba/dashiCORE/blob/c81d24ed027e9bb00f352f81fd09cde724cd567e/docs/DASHI_AUDIO_CHORD_P0.md .
 Remaining physical/corpus/native obligations unchanged. No universal
 acoustic identifiability, SOTA or Clay closure claim.
+
+## V. Acoustic 369, real Fourier and classical NNLS
+
+The original C3CubeCyclotomicFourierExact, PhaseResidualProjection and
+Docs/support/reference/GielisBase369Cut.md are the phase owners.
+[AcousticPhase369Exact](../../DASHI/Music/AcousticPhase369Exact.agda)
+uses both directions of the original exact C3 transform. Its normalized
+inverse observation convention is distinct from an unnormalized scan.
+For a complex phase field h=0..17, normalized 6- and 9-point DFTs
+collect h mod6 and h mod9. Shared mod3 totals impose three constraints.
+h=r+3k, k=(3i+4j) mod6 identifies three 2x3 grids. Each rank-four
+margin system has two free complex coordinates. Retain two cells
+of the second row, recover the third from its sum and first row
+from column sums. Rank 12, nullity 6 for arbitrary complex
+coefficients; real conjugacy may alter the dimension. A 60-degree
+fundamental shift of one controlled source reverses its third partial;
+40 degrees gives a ternary phase. A whole-mixture time shift is not
+independent acquisition. Passive exact cancellation remains a barrier.
+
+[Acoustic369NNLS](../../proofs/lean/Acoustic369NNLS.lean) writes
+block reconstruction/kernel, antipodal readback, real packing,
+coordinate optimality, weak duality and geometric partial recurrence.
+Classical Fourier packing, phase cycling, Lawson-Hanson and
+Mauch-Dixon 2010 retain attribution. The latter uses log-frequency
+mapping, tuning correction, local standardisation, geometric harmonic
+decay and temporal inference; the current linear-bin power-law bank
+is not a literal reproduction. Original paper:
+https://ismir2010.ismir.net/proceedings/ismir2010-25.pdf .
+Native dashiCORE #5 commit 00e07dbf0a6a5b23ee375ccc613480d84ac821c2
+uses half-length original-plan real FFT, exact signed phase18 margins,
+floating NNLS dual diagnostics. Independent SymPy rank, 1018 readbacks,
+81 antipodal pairs, 1000 complex C3 roundtrips, 400 NNLS dual/coordinate
+checks (including duplicate columns), 252 real transforms/900760 bins
+against NumPy. No Agda/Lean/Cargo, CI, microphone or GPU acceptance.
+Remaining: faithful log-chroma comparator, physical bands, GPU fused
+real packing and projections, contextual inference and corpus evaluation.
+No general physical or Clay closure claim.
