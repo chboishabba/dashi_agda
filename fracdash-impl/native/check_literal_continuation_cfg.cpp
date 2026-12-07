@@ -2,6 +2,7 @@
 #include "graph_fractran_literal.hpp"
 #include <cassert>
 #include <iostream>
+#include <string_view>
 namespace L=dashi::fractran::literal_continuation;
 namespace T=L::T;
 namespace G=L::G;
@@ -10,7 +11,9 @@ T::Row row(T::Op op,std::size_t d=0,std::size_t a=0,std::size_t b=0,
            unsigned literal=0,T::Edge yes={},T::Edge no={}){
     return {op,d,a,b,literal,std::move(yes),std::move(no)};
 }
-int main(){
+int main(int argc,char** argv){
+    assert(argc==1||(argc==2&&std::string_view(argv[1])=="padded"));
+    const auto packing=argc==1?L::Packing::dense:L::Packing::padded;
     using enum T::Op;
     // Same recursive source fixture as the compact hybrid gate, with
     // distinct call sites and return phi; arithmetic, effects and memory
@@ -27,11 +30,12 @@ int main(){
         row(constant,0,0,0,42,{9,{}}),
         row(ret,0,0)
     };
-    const auto layout=L::compile(program,3,1);
+    const auto layout=L::compile(program,3,1,packing);
     const auto ruleCount=layout.base.rules.rules.size();
     const auto laneCount=layout.base.rules.scratch+1;
     std::size_t seeds=0,macros=0,calls=0,returns=0,segments=0,points=0,refused=0,wide=0,traps=0;
     Nat total=0,maxClock=0;
+    std::size_t maxStackTrits=0;
     const Nat budget=Nat(1)<<4096;
     for(unsigned depth:{0u,1u,3u,8u,16u,32u,64u}){
         T::State ref;ref.regs={T::Word(depth),T::Word(17),T::Word(9)};
@@ -59,6 +63,7 @@ int main(){
             if(m->clock>maxClock)maxClock=m->clock;
             total+=m->clock;segments+=m->segments.size();++macros;
             s=std::move(m->endpoint);ref=std::move(expected);
+            maxStackTrits=std::max(maxStackTrits,s.lanes[layout.stack].digits().size());
             assert(s.lanes.size()==laneCount&&layout.base.rules.rules.size()==ruleCount);
         }
         assert(ref.status==T::Status::halted&&ref.stack.empty()&&ref.effects.size()==depth);
@@ -68,7 +73,7 @@ int main(){
     for(bool inside:{false,true}){
         const T::Program p=inside?T::Program{row(call,0,0,0,0,{1,{}},{1,{}}),row(halt)}:
                                     T::Program{row(ret,0,0)};
-        T::State ref;ref.regs={T::Word(7)};auto l=L::compile(p,1,0);auto s=L::seed(l,ref);
+        T::State ref;ref.regs={T::Word(7)};auto l=L::compile(p,1,0,packing);auto s=L::seed(l,ref);
         while(ref.status==T::Status::live){
             auto m=L::step(l,s,budget);assert(m);
             auto next=T::step(p,ref);assert(L::observe(l,*m,ref)==next);
@@ -82,7 +87,7 @@ int main(){
     std::size_t literal=0;
     const T::Program small{row(call,0,0,0,0,{2,{}},{1,{}}),row(halt),row(ret,0,0)};
     T::State ref;ref.regs={T::Word(2)};
-    const auto l=L::compile(small,1,0);
+    const auto l=L::compile(small,1,0,packing);
     const G::literal::Realization integer(l.base.rules);
     auto state=L::seed(l,ref);
     while(ref.status==T::Status::live){
@@ -100,7 +105,8 @@ int main(){
         state=std::move(m->endpoint);ref=std::move(next);
     }
     assert(calls==returns&&wide>0&&traps==2&&literal==6);
-    std::cout<<"seeds="<<seeds<<" macros="<<macros<<" calls="<<calls<<" returns="<<returns
+    std::cout<<"packing="<<(packing==L::Packing::dense?"dense":"padded")<<" word_radix="<<layout.wordRadix
+      <<" site_radix="<<layout.siteRadix<<" max_stack_trits="<<maxStackTrits<<" seeds="<<seeds<<" macros="<<macros<<" calls="<<calls<<" returns="<<returns
       <<" rules="<<ruleCount<<" lanes="<<laneCount<<" segments="<<segments<<" points="<<points
       <<" refused="<<refused<<" wide="<<wide<<" traps="<<traps
       <<" literal="<<literal<<" max_macro_clock="<<maxClock<<" total_clock="<<total<<"\n";
