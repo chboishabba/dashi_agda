@@ -543,3 +543,7 @@ The diagonal-only description is superseded on the TOE branch by [actual Matrix2
 ### Actual finite observation obstruction (4 December 2026)
 
 [Original Wilson thin-path information loss](https://github.com/chboishabba/dashi_agda/blob/ac7ae3d3902627a7f7d37b6de50dec20341e2258/Docs/physics/YMClayThinPathActualConditionalHaarObstruction20261204.md) gives a quantitative counterexample to replacing the full finite state by bare retained-only observables: centered spectator L² conditional expectation has norm <=min(1,2delta_B/(1-delta_B)); every retained-only decoder loses at least 1-min(1,a_B)^2 of spectator variance. On stated schedule a_B->0. This is the actual probability-law Hilbert projection, not a quantum physical net or OS identification. Preserve original all-word conditional residuals for marks that do not factor, or use the actual averaged/nonlinear observation. No new physical Stone claim.
+
+## 8 December 2026 — portfolio pass 21
+
+The actual sumThread and arbitrary-depth conductor-tail parallelogram now have native algebraic bodies. Rational order Budget construction and real-coordinate completion remain open; the rational Thread is incomplete. No physical Hilbert realization follows. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).

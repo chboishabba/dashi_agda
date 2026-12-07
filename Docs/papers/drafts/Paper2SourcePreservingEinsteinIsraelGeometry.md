@@ -1002,3 +1002,7 @@ The original [centre](https://github.com/chboishabba/dashi_agda/blob/90f57229754
 ### W71 finite-energy all-angular momentum admission (4 December 2026)
 
 [Original W55/W70 weld](https://github.com/chboishabba/dashi_agda/blob/059627f771def2fcb5cd382f49ed859336e867dd/Docs/proofs/EngineeredGravityCenteredRadialCertificate20261204.md) now bounds the orthonormal-frame particle current j_k=int p d dp using the existing occupied kinetic norm K=int d²/C dp dSigma, pointwise weight A_*=ess sup int C e² dp and finite matter volume V_*. Thus ||j_k||_(6/5)<=V_*^(1/3) sqrt(A_* K). Scalar current j_s=±pi grad_h q has norm <=||pi||₂||grad_h q||₃ by actual regular center and decaying exterior. Isotropic coordinate conversion costs at most (1.002)^(3/2); W70 gives bounded all-angular minimum-norm weak momentum solution for these current variations and fixed constraint normalization constants. Additional terms in actual canonical variables, nonspherical Hamiltonian and accessible dynamics remain; no complete stability or new numerical/kernel execution.
+
+## 8 December 2026 — portfolio pass 21
+
+The conductor identity is a compatible quadratic-form identity, not the accessible constrained physical Einstein Hessian. The latter remains open. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).

@@ -869,3 +869,7 @@ Lean #123 59eafe9b67d5 / c515e2aa71e6 constructs the actual cutoff Banach carrie
 ### Full subcritical weighted signed limit on the actual original flow (4 December 2026)
 
 [Same-source proof](https://github.com/chboishabba/dashi_agda/blob/be5c26ddc4dbe7e9aed85bf08f339141d4dc66cc/Docs/roadmaps/NSOriginalMixedHelicityJointOutputHeatGram20261203.md) identifies S_N strongly in L²_t H^(-1/2-epsilon) for every epsilon>0, with squared error <=416 E0 R(R+1) delta_N+4K E0² R^(-2epsilon)/nu for retained cube radius R and delta_N=integral ||u_N-u||². Exact critical output converges strongly in L^p_t, p<2; full subcritical signed forcing distribution is (Q_epsilon'+|| |grad|^(-1/2-epsilon) S||²)/2. Critical signed limit differs from the identified output identity by a nonnegative measure mu/2, eliminated if critical squared outputs are uniformly integrable. Neither uniform integrability nor arbitrary-data unweighted XD or regularity follows. No kernel or numerical flow run.
+
+## 8 December 2026 — portfolio pass 21
+
+Six-lane head e11b8377 unchanged. Preserve the surviving joint angular/radial core obligation; nonlinear graph contraction elsewhere does not pay the NS high-frequency estimate. [Proof and scope](https://github.com/chboishabba/dashi_agda/blob/6e172f51dbb4ffdf45cfe400ff73f4c68507916e/Docs/proofs/PortfolioColourConductorWeld20261208.md).
