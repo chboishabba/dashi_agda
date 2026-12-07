@@ -293,3 +293,36 @@ Original moving observer actual F3^8: reindex field by forward inverse, conjugat
 Runtime: SLR #80 9ffbff0e exact pair signed permutation view, canonical Arc packets and commitments, actual sparse writes. LeechTransformer #5 67fbf613 thin native transport/write commands. General C30 roots are NOT bitwise signed permutations; independent E8 address and four-pair runtime audit domains must not be conflated. Existing actual learned-route observation still pays full snapshots; production authoritative learning writer, resident Fourier, full Hilbert completion and kernel acceptance remain. No CI/GPU/Rust/Agda execution.
 
 Independent exact replay receipt: Docs/receipts/E8TransportedInnovationScore20261208.json. Original E8 moving field replay and exhaustive signed pair actors; no claimed compiler acceptance.
+
+
+## Ordinary finite sum and actual centered reference transport
+
+JMD/DASHI; classical finite sum reindexing retained. Starting head
+18504cd4 already had moving-observer transported residual authority.
+New E8RamifiedOrdinarySumExact.agda 355474a5 consumes the actual previous
+Field/rank/normalization proofs and stdlib Fin.combine block recursion:
+sumSplit, sumProduct, sumThree, sumRadix3 and rankSumOrdinary identify
+the rank-partition fold with an ordinary ascending Fin sum at every
+depth. innerOrdinary, meanOrdinary, energyOrdinary and fibre versions
+transport the actual normalized field observations. Source included
+in Everything at e296b056. Stdlib API checked against Data.Fin.Base:
+combine zero j injects into the first block, combine (suc i) j raises
+the preceding block rank by its width. No additional enumeration.
+
+2d5db1d6 extends the existing Lean E8RamifiedReferenceMinimality owner
+with permutation sum/inner/energy preservation, literal 0/40 swap
+and centered_reopen_exact, centered_separates. The original centered
+anchor is rank 40; this permutation explicitly connects it to the
+previous rank-zero reconstruction. Existing fixed-linear lower
+theorem remains anchor-independent. The ordinary ascending Fin sum
+has the same mathematical meaning as Lean's ordinary Finset sum;
+no cross-language definitional equality claimed.
+
+Actual exact standalone Python controls: 169 contiguous block
+decompositions, 36 radix groups (mean, pair product, square sum),
+81 basis fields and centered reconstruction/metric invariance.
+1.49 seconds, exit 0, script at 3fc303ed, local blob
+445d78541e7f6fa956e3b3ed36aacb077081f6f2 verified against remote.
+No Agda/Lean/Cargo/GPU execution or CI. Proof bodies written, kernel
+acceptance remains, along with the other original analytic and
+native gates. Ordinary finite-sum discovery no longer outstanding.
