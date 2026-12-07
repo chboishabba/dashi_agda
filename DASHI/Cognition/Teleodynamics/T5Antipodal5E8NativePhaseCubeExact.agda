@@ -119,6 +119,94 @@ cartanGrade (inj₁ zer) = refl
 cartanGrade (inj₁ pos) = refl
 cartanGrade (inj₂ q) = refl
 
+------------------------------------------------------------------------
+-- Actual 243 <-> original Torus3x3 × Ternary27Point rechart.
+-- Consume Griess1990OriginalKernel5M81243240ChartExact's existing
+-- two-sided carrier map, not its nonassociative multiplication.
+------------------------------------------------------------------------
+
+fromResidue : Torus.Residue3 → Trit
+fromResidue Torus.residueMinus = neg
+fromResidue Torus.residueZero = zer
+fromResidue Torus.residuePlus = pos
+
+tritResidueLeft : (x : Trit) → fromResidue (toResidue x) ≡ x
+tritResidueLeft neg = refl
+tritResidueLeft zer = refl
+tritResidueLeft pos = refl
+
+tritResidueRight : (x : Torus.Residue3) → toResidue (fromResidue x) ≡ x
+tritResidueRight Torus.residueMinus = refl
+tritResidueRight Torus.residueZero = refl
+tritResidueRight Torus.residuePlus = refl
+
+sspResidue : SSP.SSPTrit → Torus.Residue3
+sspResidue x = toResidue (SSP.toTrit x)
+
+residueSSP : Torus.Residue3 → SSP.SSPTrit
+residueSSP x = SSP.fromTrit (fromResidue x)
+
+sspResidueLeft : (x : SSP.SSPTrit) → residueSSP (sspResidue x) ≡ x
+sspResidueLeft x rewrite tritResidueLeft (SSP.toTrit x)
+  = SSP.fromTrit-toTrit x
+
+sspResidueRight : (x : Torus.Residue3) → sspResidue (residueSSP x) ≡ x
+sspResidueRight x rewrite SSP.toTrit-fromTrit (fromResidue x)
+  = tritResidueRight x
+
+NineByTwentySeven : Set
+NineByTwentySeven = Torus.Torus3x3 × Native27.Ternary27Point
+
+splitRelative : Relative.M81TimesF3 → NineByTwentySeven
+splitRelative ((Native27.ternary27Point u v a , b) , t) =
+  Torus.torusPoint (sspResidue u) (sspResidue v) ,
+  Native27.ternary27Point a b (SSP.fromTrit t)
+
+joinRelative : NineByTwentySeven → Relative.M81TimesF3
+joinRelative (Torus.torusPoint u v , Native27.ternary27Point a b t) =
+  (Native27.ternary27Point (residueSSP u) (residueSSP v) a , b) ,
+  SSP.toTrit t
+
+splitRelativeLeft : (x : Relative.M81TimesF3) →
+  joinRelative (splitRelative x) ≡ x
+splitRelativeLeft ((Native27.ternary27Point u v a , b) , t)
+  rewrite sspResidueLeft u | sspResidueLeft v
+        | SSP.toTrit-fromTrit t = refl
+
+splitRelativeRight : (x : NineByTwentySeven) →
+  splitRelative (joinRelative x) ≡ x
+splitRelativeRight (Torus.torusPoint u v , Native27.ternary27Point a b t)
+  rewrite sspResidueRight u | sspResidueRight v
+        | SSP.fromTrit-toTrit t = refl
+
+toNineByTwentySeven : T5.Kernel5 → NineByTwentySeven
+toNineByTwentySeven x = splitRelative (Relative.kernel5ToM81 x)
+
+fromNineByTwentySeven : NineByTwentySeven → T5.Kernel5
+fromNineByTwentySeven x = Relative.m81ToKernel5 (joinRelative x)
+
+nativeChartLeft : (x : T5.Kernel5) →
+  fromNineByTwentySeven (toNineByTwentySeven x) ≡ x
+nativeChartLeft x rewrite splitRelativeLeft (Relative.kernel5ToM81 x)
+  = Relative.kernel5LeftRoundTrip x
+
+nativeChartRight : (x : NineByTwentySeven) →
+  toNineByTwentySeven (fromNineByTwentySeven x) ≡ x
+nativeChartRight x rewrite Relative.m81RightRoundTrip (joinRelative x)
+  = splitRelativeRight x
+
+nativeChart : Bracket.Chart T5.Kernel5 NineByTwentySeven
+nativeChart = record
+  { forward = toNineByTwentySeven ; backward = fromNineByTwentySeven
+  ; left = nativeChartLeft ; right = nativeChartRight }
+
+diagonalChart : (t : Trit) →
+  toNineByTwentySeven (T5.diagonalKernel5 t) ≡
+    (zeroGrade , Native27.ternary27Point SSP.sspZero SSP.sspZero (SSP.fromTrit t))
+diagonalChart neg = refl
+diagonalChart zer = refl
+diagonalChart pos = refl
+
 -- Reuse the original X369 two-axis torus character theorem.
 -- This is the phase-coefficient weld at a nonzero homogeneous bracket
 -- term, not a claim that a concrete Agda E8 bracket table is checked.
