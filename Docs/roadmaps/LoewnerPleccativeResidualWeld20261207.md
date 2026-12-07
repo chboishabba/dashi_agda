@@ -1824,3 +1824,38 @@ minimality kernel and native Fourier runtime acceptance on
 original sibling. Do not infer these from the current finite
 checks. No claim of all music/physics or general nonlinear
 observation completeness.
+
+
+## P. Fifths coordinate weld and temporal music controls (2026-12-07)
+
+Recover the prior archive MusicalSymmetryMDL, MusicalAttractorTheorem and
+AntifascisticBoundaryAndMusic. The fifth generator has order twelve,
+not three. For pitch p, q=7p mod 12 is an involution, and the actual
+CRT shift is (+1,-1). Major third (+4) moves only C3, minor third
+(+3) only C4. On the existing Mask, ChordFifthsCoordinateExact
+writes the explicit inverse and shift conjugacy by reduction.
+This is not a new carrier. Transport the existing correlation offsets
+d to 7d mod 12 and Fourier character k to 7k mod 12; hence original
+sufficiency/minimality transport by bijection of the query family.
+Do not treat untransported signatures as unchanged or fifths distance
+as chromatic voice-leading. All binary masks and twenty query
+coordinates per mask checked independently with exact Python integers.
+The seven-note major scale rooted at p is the fifth-coordinate arc
+q(p)+[-1,5]. Symmetric difference of two major-scale pitch sets is
+2 min(d_fifths,5), since the complementary arcs have length five.
+Relative natural minor shares the same arc: tonic and modal context
+remain residuals. Twelve relative-mode and 144 scale-pair checks pass.
+Signed shortest fifths steps on the declared Autumn Leaves harmonic
+reduction: -1,-1,-1,antipodal,-1,-1. Bach BWV 846 opening harmonic
+reduction: +2,-1,-1. Giant Steps tonal-centre control B,G,Eb,B:
+-4,-4,-4. These are diagnostic reductions, not full score/audio
+ingestion or evidence of universal tonal classification. Antipodal
+direction remains ambiguous absent another observer. Closed paths
+without antipodal steps have integer winding. Next: actual temporal
+event carrier (onset/duration/register/voice), corpus-grounded labels,
+contextual tonic/mode, spelling and directional winding, reuse
+check_music_mixed_voice transport and native C3/C4 Fourier. Measure
+ablation versus chroma/Tonnetz/standard key profiles. Preserve
+classical music theory, Fourier, CRT and optimal transport attribution;
+new residual application JMD/DASHI. Agda source not kernel accepted.
+No CI. Executed checker local git blob c4e33b745051381a13a1b8eaa1b424ab1464078a.
