@@ -2123,5 +2123,16 @@
     "verification": "locally executed exact finite fixtures; inherited analytical donor scope and independent acceptance pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P68QuarterTraceFourier": {
+    "entry": "7eaaa5521f0f58b73b2db4c8baa6ea40a789536d",
+    "proof": "Docs/physics/YMClayTerminalQuarterTraceFourier20261208.md",
+    "regression": "scripts/check_ym_quarter_trace_fourier.py",
+    "scriptBlob": "98a9e7cc94334137191c601b8dd65cb9f1a3c3c7",
+    "exactChecks": 18344,
+    "scope": "actual dihedral antipodal noncollapse; selected and averaged continuum spatial grid Riesz bounds, collective physical polynomial soft and heat estimates, spacetime grid Bessel upper; joint seam/strict physical exponent/growing finite-cutoff families/native correspondence open",
+    "verification": "locally executed finite exact controls; source-written inherited spectral hypotheses; no independent analytic or kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
