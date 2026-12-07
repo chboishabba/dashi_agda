@@ -28,6 +28,7 @@ andRight {false} ()
 andRight {true} p = p
 
 orLeft : ∀ {a b} → a ≡ true → or a b ≡ true
+orLeft {false} ()
 orLeft {true} refl = refl
 
 orRight : ∀ {a b} → b ≡ true → or a b ≡ true
@@ -64,14 +65,14 @@ module Facts (K : Set) where
   exact m = covers (λ k p → p) (λ k p → p)
 
   leftPath : ∀ {a b actual} → Covers a actual → Covers (join a b) actual
-  leftPath c = covers
-    (λ k p → mustSound c k (andLeft p))
-    (λ k p → orLeft (maySound c k p))
+  leftPath {a} {b} c = covers
+    (λ k p → mustSound c k (andLeft {must a k} {must b k} p))
+    (λ k p → orLeft {may a k} {may b k} (maySound c k p))
 
   rightPath : ∀ {a b actual} → Covers b actual → Covers (join a b) actual
-  rightPath c = covers
-    (λ k p → mustSound c k (andRight p))
-    (λ k p → orRight (maySound c k p))
+  rightPath {a} {b} c = covers
+    (λ k p → mustSound c k (andRight {must a k} {must b k} p))
+    (λ k p → orRight {may a k} {may b k} (maySound c k p))
 
   -- A dereference permission must hold on the actual path.
   present : ∀ {e actual} → Covers e actual → (k : K) →
@@ -97,9 +98,9 @@ module Facts (K : Set) where
 
   removeSound : ∀ {e actual} (killed : Mask) →
     Covers e actual → Covers (remove killed e) (keep killed actual)
-  removeSound killed c = covers
-    (λ k p → keepSound (mustSound c k) p)
-    (λ k p → keepSound (maySound c k) p)
+  removeSound {e} {actual} killed c = covers
+    (λ k p → keepSound {must e k} {actual k} {not (killed k)} (mustSound c k) p)
+    (λ k p → keepSound {actual k} {may e k} {not (killed k)} (maySound c k) p)
 
   add : Mask → Mask → Mask
   add issued m k = or (issued k) (m k)
@@ -114,9 +115,9 @@ module Facts (K : Set) where
 
   introduceSound : ∀ {e actual} (issued : Mask) →
     Covers e actual → Covers (introduce issued e) (add issued actual)
-  introduceSound issued c = covers
-    (λ k p → addSound (mustSound c k) p)
-    (λ k p → addSound (maySound c k) p)
+  introduceSound {e} {actual} issued c = covers
+    (λ k p → addSound {must e k} {actual k} {issued k} (mustSound c k) p)
+    (λ k p → addSound {actual k} {may e k} {issued k} (maySound c k) p)
 
   -- The caller supplies the actual per-path semantic transfer and its
   -- soundness, not a guessed join representative. This composes local
