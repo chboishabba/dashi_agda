@@ -75,13 +75,16 @@ struct Builder {
 };
 struct Answer { std::vector<Receipt> values; Counts counts; bool hit; };
 class AdmissionV2 {
- const Context expected; const Limits limits; std::optional<std::pair<Bytes,Table>> cache;
-public: explicit AdmissionV2(Context c,Limits l={}):expected(std::move(c)),limits(l){}
+ const Context expected; const Limits limits; const Z modulus; std::optional<std::pair<Bytes,Table>> cache;
+public: explicit AdmissionV2(Context c,Limits l={}):AdmissionV2(std::move(c),Z(5),l){}
+ AdmissionV2(Context c,Z q,Limits l={}):expected(std::move(c)),limits(l),modulus(std::move(q)){require(modulus>=3&&modulus%2==1&&width(modulus)<=limits.value_bits,"modulus");}
+ const Z& admittedModulus() const {return modulus;}
  Answer read(const Bytes& bytes,const View& v){auto p=decodeV2(unpack(bytes,limits),limits);require(p.graph.context==expected,"context");validateView(v,p.tags.size(),limits);Counts cost;bool hit=cache&&cache->first.size()==bytes.size();if(hit)for(std::size_t i=0;i<bytes.size();++i){++cost.compares;if(cache->first[i]!=bytes[i]){hit=false;break;}}
-  if(!hit){auto t=evaluate(p,5,limits);auto compare=cost.compares;cost=t.counts;cost.compares=compare;cache=std::make_pair(bytes,std::move(t));}else cost.retainedBits=cache->second.counts.retainedBits;
+  if(!hit){auto t=evaluate(p,modulus,limits);auto compare=cost.compares;cost=t.counts;cost.compares=compare;cache=std::make_pair(bytes,std::move(t));}else cost.retainedBits=cache->second.counts.retainedBits;
   std::vector<Receipt> values;for(auto i:v.roots)values.push_back(cache->second.values[i]);return {std::move(values),cost,hit};}
 };
 } // namespace
+#ifndef DASHI_HYPERFABRIC_OPERATIONS_LIBRARY
 int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric::operations;std::size_t checks=0;auto ck=[&](bool b){require(b,"test failure");++checks;};auto reject=[&](auto f){bool refused=false;try{f();}catch(const std::runtime_error&){refused=true;}ck(refused);};
  Context ctx{1,2,3};std::uint32_t seed=12597;auto rnd=[&](int n){seed=1664525u*seed+1013904223u;return int(seed%unsigned(n));};
  auto reference=[](const std::vector<int>& a,const std::vector<int>& b,int q){std::vector<Z> conv(2*a.size()-1);for(std::size_t i=0;i<a.size();++i)for(std::size_t j=0;j<b.size();++j)conv[i+j]+=Z(a[i])*b[j];std::vector<Z> out;for(std::size_t k=0;k<a.size();++k){Z z=conv[k];if(k+a.size()<conv.size())z-=conv[k+a.size()];z%=q;if(z>q/2)z-=q;if(z< -q/2)z+=q;out.push_back(z);}return out;};
@@ -92,3 +95,5 @@ int main(){using namespace dashi::hyperfabric;using namespace dashi::hyperfabric
  Builder build(ctx);auto a=build.atom(2),root=build.fork(Op::plus,a,a);View view{{1},{root}};auto bytes=pack(encodeV2(build.p));AdmissionV2 cache(ctx);ck(cache.read(bytes,view).values[0].r==-1);build.p.tags[root]=Op::reflected;auto changed=pack(encodeV2(build.p));auto ans=cache.read(changed,view);ck(!ans.hit&&ans.values[0].r==1);reject([&]{cache.read(pack(encode(build.p.graph)),view);});reject([&]{cache.read(changed,View{{2},{root}});});reject([&]{cache.read(changed,View{{1},{999}});});auto truncated=changed;truncated.pop_back();reject([&]{cache.read(truncated,view);});auto stale=build.p;stale.graph.context.consumer=4;reject([&]{cache.read(pack(encodeV2(stale)),view);});Word bad{1,1};putWord(bad,encode(build.p.graph),{});putWord(bad,{},{});reject([&]{decodeV2(bad);});bad={1,1};putWord(bad,encode(build.p.graph),{});putWord(bad,{0,1},{});reject([&]{decodeV2(bad);});Limits tiny;tiny.value_bits=3;reject([&]{evaluate(build.p,5,tiny);});
  std::cout<<"PASS "<<checks<<" checks; 720 polynomial fixtures, 180 rectangular module fixtures; v2 cache and refusal controls\n";return 0;
 }
+
+#endif
