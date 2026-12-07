@@ -540,13 +540,19 @@ function motifs(){
    // Reserve schoolbook bit operations separately from item work.
    function mul(a,b){if(goal==="witness")return a&&b?1n:0n;bitReserve+=BigInt(m+1)**2n;return a*b}
    function plus(a,b){if(goal==="witness")return a||b?1n:0n;bitReserve+=BigInt(m+1);return a+b}
-   function insert(scope,table){let id=serial++;factors.set(id,{scope,table});for(let i of scope){pay(1);adj[i].add(id)}}
-   function remove(id){let f=factors.get(id);for(let i of f.scope){pay(1);adj[i].delete(id)}factors.delete(id)}
-   function boundary(i){let s=new Set([i]);for(let id of adj[i]){let f=factors.get(id);pay(1+f.scope.length);for(let j of f.scope)s.add(j)}return [...s].sort((a,b)=>{pay(1);return a-b})}
+   // Maintain exact pair-incidence multiplicity, rather than recompute
+   // the whole hub neighbourhood after every local synthesis.
+   const neighbours=Array.from({length:m},()=>new Map());
+   function change(scope,delta){
+    for(let i of scope)for(let j of scope)if(i!==j){pay(1);let a=neighbours[i],v=(a.get(j)??0)+delta;ck(v>=0,"incidence");if(v)a.set(j,v);else a.delete(j)}
+   }
+   function insert(scope,table){let id=serial++;factors.set(id,{scope,table});for(let i of scope){pay(1);adj[i].add(id)}change(scope,1)}
+   function remove(id){let f=factors.get(id);for(let i of f.scope){pay(1);adj[i].delete(id)}change(f.scope,-1);factors.delete(id)}
+   function boundary(i){pay(1+neighbours[i].size);return [i,...neighbours[i].keys()].sort((a,b)=>{pay(1);return a-b})}
    const less=(a,b)=>{pay(1);return a.w<b.w||a.w===b.w&&a.i<b.i};
    function push(q){let j=heap.length;heap.push(q);while(j){let p=(j-1)>>1;if(!less(q,heap[p]))break;heap[j]=heap[p];j=p;heap[j]=q}}
    function pop(){let q=heap[0],v=heap.pop();if(heap.length){let j=0;heap[0]=v;while(2*j+1<heap.length){let k=2*j+1;if(k+1<heap.length&&less(heap[k+1],heap[k]))k++;if(!less(heap[k],v))break;heap[j]=heap[k];j=k;heap[j]=v}}return q}
-   function schedule(i){if(live[i])push({i,w:boundary(i).length-1,version:++versions[i]})}
+   function schedule(i){pay(1);if(live[i])push({i,w:neighbours[i].size,version:++versions[i]})}
    function get(table,positions,bits){let k=0;for(let p=0;p<positions.length;p++){pay(1);k|=((bits>>positions[p])&1)<<p}return table.val[k]}
    for(let row of rows){
     ck(Array.isArray(row),"row");pay(1+row.length);let last=-1;
