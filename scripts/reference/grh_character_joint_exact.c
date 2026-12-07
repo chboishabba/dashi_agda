@@ -125,7 +125,12 @@ int main(void){
     /* Explicit root-cap refusal and nonexpanded reference lane. */
     memset(hist,0,sizeof hist);hist[1]=1;assert(!dashi_joint_open(1543,hist,0,JP_L,true,FIELD_ATTEMPTS));assert(!dashi_joint_open(1543,hist,1,8,true,FIELD_ATTEMPTS));
     joint_consumer *c=dashi_joint_open(1543,hist,5000,JP_L,false,FIELD_ATTEMPTS);assert(c&&c->joint.order==c->primary.field.order);joint_stats s;assert(dashi_joint_forward(c,v,&s)&&dashi_joint_project(c,1543,projected,&s)&&!memcmp(hist,projected,1543*sizeof *hist));dashi_joint_close(c);
-    assert(selected&&rader&&warm<=cold&&cold<=model);
-    printf("PASS modes=%"PRIu64" counts=%"PRIu64" expanded=%u rader_rows=%"PRIu64" bluestein_rows=%"PRIu64" cold=%"PRIu64" warm=%"PRIu64" model=%"PRIu64"\n",modes,counts,selected,rader,blue,cold,warm,model);
+    /* For Q=1543 the enlarged order is 197376. With one attempt and
+     * B=1542 the enlarged candidate 197377 is composite, while base
+     * candidate 1543 is prime. Exercise actual bounded-search fallback. */
+    c=dashi_joint_open(1543,hist,1542,JP_L,true,1);assert(c&&c->fallback&&c->joint.p==1543&&c->joint.order==1542);
+    assert(dashi_joint_forward(c,v,&s)&&dashi_joint_project(c,1543,projected,&s)&&!memcmp(hist,projected,1543*sizeof *hist));dashi_joint_close(c);
+    assert(selected&&rader&&blue&&warm<=cold&&cold<=model);
+    printf("PASS modes=%"PRIu64" counts=%"PRIu64" expanded=%u rader_rows=%"PRIu64" bluestein_rows=%"PRIu64" cold=%"PRIu64" warm=%"PRIu64" model=%"PRIu64" fallback=1\n",modes,counts,selected,rader,blue,cold,warm,model);
 }
 #endif
