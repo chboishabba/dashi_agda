@@ -1,0 +1,38 @@
+{
+  "source": "955f48c6c59f3fe18b8e2db5c1aa1698ae6369c3",
+  "status": "PASS",
+  "scope": "finite source-bound projected witness and original comparison; no worst-case polynomial acquisition proof",
+  "cases": 180,
+  "positive": 44,
+  "negative": 136,
+  "points": 3780,
+  "work": 68646,
+  "baseline": 54614,
+  "refusals": 180,
+  "rows": [
+    {
+      "n": 8,
+      "work": 2146,
+      "liftedWork": 2386,
+      "originalWork": 393
+    },
+    {
+      "n": 16,
+      "work": 7274,
+      "liftedWork": 9146,
+      "originalWork": 929
+    },
+    {
+      "n": 32,
+      "work": 26362,
+      "liftedWork": 48010,
+      "originalWork": 2385
+    },
+    {
+      "n": 64,
+      "work": 99866,
+      "liftedWork": 313130,
+      "originalWork": 6833
+    }
+  ]
+}
