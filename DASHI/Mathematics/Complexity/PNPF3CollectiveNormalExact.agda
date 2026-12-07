@@ -115,3 +115,31 @@ module PrimeFrobenius where
   carry-zero x =
     trans (cong (λ z → F.triAdd z (F.triNeg x)) (cube-id x))
       (F.triAdd-inverseʳ x)
+
+
+-- §97: a normalized leading coefficient exposes the row weight.
+-- Lower-pivot rows have zero at that coordinate. A vanishing high
+-- coordinate therefore forces the weight of the leading row to zero.
+module DegreeFiltration where
+  pivotWeight : ∀ w p t →
+    p ≡ F.triOne → t ≡ F.triZero →
+    F.triAdd (F.triMul w p) t ≡ w
+  pivotWeight w .F.triOne .F.triZero refl refl =
+    trans (F.triAdd-identityʳ (F.triMul w F.triOne))
+      (F.triMul-identityʳ w)
+
+  vanishingWeight : ∀ w p t →
+    p ≡ F.triOne → t ≡ F.triZero →
+    F.triAdd (F.triMul w p) t ≡ F.triZero →
+    w ≡ F.triZero
+  vanishingWeight w p t hp ht hz =
+    trans (sym (pivotWeight w p t hp ht)) hz
+
+  -- Exact cancellation example in the original ternary carrier.
+  cancelQuadratic : ∀ x →
+    F.triAdd (F.triAdd (F.triMul x x) x)
+      (F.triNeg (F.triAdd (F.triMul x x) F.triOne))
+      ≡ F.triAdd x (F.triNeg F.triOne)
+  cancelQuadratic tri-low = refl
+  cancelQuadratic tri-mid = refl
+  cancelQuadratic tri-high = refl
