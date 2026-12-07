@@ -649,3 +649,40 @@ pairRiskRetainedWindowBudget t w p r d risk M tn wn residual window =
 
 -- Written rational proofs; actual tuned overlap and window constants
 -- and exact-head kernel acceptance remain open.
+
+------------------------------------------------------------------------
+-- P.24: literal separator-closure refresh comparison and positive
+-- second spectral decrement. Existing joint split receiver reused.
+-- Analytic conditional product / incidence proof in
+-- YMClayTerminalSeparatorRefreshRelativeMoment20261207.md.
+------------------------------------------------------------------------
+
+separatorJointRefreshBound :
+  ∀ fine modified fibre exterior retained →
+  modified ≤ fine →
+  modified ≡ fibre + exterior →
+  retained ≤ exterior →
+  fibre + retained ≤ fine
+separatorJointRefreshBound fine modified fibre exterior retained mf split re =
+  ℚP.≤-trans
+    (subst (λ upper → fibre + retained ≤ upper)
+      (sym split) (ℚP.+-mono-≤ ℚP.≤-refl re))
+    mf
+
+separatorWidthSlack : ∀ n h →
+  (n - h + 1ℚ) - (n - Pullback.two * h) ≡ h + 1ℚ
+separatorWidthSlack = ℚRing.solve-∀
+
+separatorIncidenceProduct : ∀ u v →
+  (u * v) * (u * v) * (u * v) * (u * v)
+  ≡ (u * u * u * u) * (v * v * v * v)
+separatorIncidenceProduct = ℚRing.solve-∀
+
+relativeSecondDecrementTerm : ∀ w x power →
+  w * power - Pullback.two * (w * power * x)
+    + w * power * x * x
+  ≡ w * power * (1ℚ - x) * (1ℚ - x)
+relativeSecondDecrementTerm = ℚRing.solve-∀
+
+-- No actual retained BP margin, normalized mark bound, or kernel
+-- acceptance is asserted by these scalar proof bodies.

@@ -2124,3 +2124,8 @@ See [actual source, attribution, split and finite-periodic support comparison](Y
 ## P.23 — normalized conditional-pair overlap into the physical retained window (7 December)
 
 See [the actual pair action proof and joint cut](YMClayTerminalConditionalPairOverlap20261207.md). Two-ended conditional posterior refresh admits a normalized same-retained pair overlap bound with exact conditional normalizer cancellation; the actual signed middle temporal cost, relative tail and strict retained window identify the remaining source estimates. No mass gap, selected order or kernel acceptance.
+
+
+## P.24 — exact separator refresh ascent and growing-period positive spectral test (7 December)
+
+See [actual separator law and positive moment proof](YMClayTerminalSeparatorRefreshRelativeMoment20261207.md). The closure-compatible periodic separator pays the auxiliary fibre and exterior leakage terms exactly, with telescoping geometric erosion. Actual retained physical cube margin and normalized periodic mark/direct spectral estimate still open. P.23 stationary route separate; no mass gap or kernel acceptance.

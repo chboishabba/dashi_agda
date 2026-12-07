@@ -1466,5 +1466,19 @@
     "remainingB": "Actual thin/mixed optimized relative pair transport/weighted tail or equivalent form, strict actual retained window, selected order or direct P.45",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P24": {
+    "entry": "513dec774c79e915e8f83e1ef5a94161a8d83617",
+    "proof": "Docs/physics/YMClayTerminalSeparatorRefreshRelativeMoment20261207.md",
+    "regression": "scripts/check_ym_separator_exact_refresh.py",
+    "scriptBlob": "6e5f71a8e49a0c8e88f02aa635d75f739606e2ee",
+    "checks": 98336,
+    "verification": "local exact finite controls PASS; ordinary proof and rational Agda bodies written, no kernel or continuous Wilson evaluation",
+    "separator": "literal original raw-coordinate interaction separator, exact conditional product, closure-compatible subrefresh with Xp=Gp and zero mixed term",
+    "ascent": "P.81-83: actual uniform fibre and telescoping geometric erosion; final retained BP still open, not original averaged map or physical transfer",
+    "periodic": "P.84-85 positive second decrement at growing fraction of period; subexponential prefactors allowed, actual normalized temporally localized mark or direct signed estimate open",
+    "remainingB": "strict induced separator physical cube margin and normalized periodic marked transport, or alternative stationary P23 weighted risk/window with selected order, or direct P45",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
