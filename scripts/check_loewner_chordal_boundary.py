@@ -59,6 +59,33 @@ def boundary_certificate(drivers):
     return domain,gaps
 
 
+def complex_boundary_certificate(drivers):
+    P,Q=source(drivers);rows=residues(P,Q)
+    assert all(len(c)==1 for c in rows.values())
+    beta,=tuple(r for r in rows if S.im(r)>0)
+    B=rows[beta][0];assert S.simplify(rows[S.conjugate(beta)][0]-S.conjugate(B))==0
+    rs=sorted(r for r in rows if r.is_real)
+    assert len(rs)==len(drivers)-1 and all(rows[r][0]<0 for r in rs)
+    A=S.simplify(S.re(B));assert A>=S.Rational(1,2)
+    # Imaginary levels modulo pi, relative to the first gap.
+    levels=[S.S.Zero]
+    for r in rs:levels.append(S.simplify(levels[-1]-rows[r][0]))
+    assert levels[-1]==2*A-1 and levels[-1]<2*A
+    assert all(a<b for a,b in zip(levels,levels[1:]))
+    gaps=[]
+    for l,r,Y in zip([-S.oo]+rs,rs+[S.oo],levels):
+        k,=tuple(k for k,b in drivers if l<k<r)
+        b=dict(drivers)[k];Kp=S.cancel(Q.as_expr()/P.as_expr())
+        assert Kp.subs(z,k)==0 and S.simplify(S.diff(Kp,z).subs(z,k)-1/(4*b))==0
+        gaps.append((Y,k))
+    # h=exp(K/B) extends at beta; its rotation per log radius is Im(1/B)/Re(1/B).
+    lam=S.simplify(1/B)
+    assert S.re(lam)>0
+    twist=S.simplify(S.im(lam)/S.re(lam))
+    assert S.simplify(twist+S.im(B)/A)==0
+    return B,twist,gaps
+
+
 def main():
     q=S.Rational
     fixtures=[([(5,q(1))],('strip',)), ([(4,q(1))],('half-plane',)),
@@ -72,4 +99,9 @@ def main():
         assert domain[:1]==expected
         print(domain,[(g[2],g[3]) for g in gaps],flush=True)
     print('PASS 7 real-root boundary fans, common transformed derivative, signed half-plane orientations')
+    for drivers in ([(3,q(1))],[(-2,q(1)),(2,q(1))],
+                    [(-1,q(1,2)),(3,q(3,2))],
+                    [(-2,q(51,64)),(0,q(5,48)),(6,q(595,192))]):
+        print('complex',complex_boundary_certificate(drivers),flush=True)
+    print('PASS 4 complex boundary fans and strict spiral-period separations')
 if __name__=='__main__':main()
