@@ -109,3 +109,59 @@ designChangeReopens : ∀ {Artifact : Set}
   E.ChangeInvalidates depends field garment →
   E.ChangeInvalidates depends source garment
 designChangeReopens = E.invalidationIsTransitive
+
+
+-- Finite nonnegative ordered codes: the same source ROM reductions
+-- preserve pointwise enclosure. Real/signed interval arithmetic and
+-- weighted standard-deviation estimates require their scalar producers.
+maxMonotone : ∀ {Pose Site : Set}
+  (lower upper : Pose → Site → Nat)
+  (bound : (q : Pose) (x : Site) → lower q x ≤ upper q x)
+  (qs : List Pose) (x : Site) →
+  W.romMaxOver lower qs x ≤ W.romMaxOver upper qs x
+maxMonotone lower upper bound [] x = ≤-refl
+maxMonotone lower upper bound (q ∷ qs) x =
+  ⊔-mono-≤ (bound q x) (maxMonotone lower upper bound qs x)
+
+sumMonotone : ∀ {Pose Site : Set}
+  (lower upper : Pose → Site → Nat)
+  (bound : (q : Pose) (x : Site) → lower q x ≤ upper q x)
+  (qs : List Pose) (x : Site) →
+  W.romSumOver lower qs x ≤ W.romSumOver upper qs x
+sumMonotone lower upper bound [] x = ≤-refl
+sumMonotone lower upper bound (q ∷ qs) x =
+  +-mono-≤ (bound q x) (sumMonotone lower upper bound qs x)
+
+weightedSumMonotone : ∀ {Pose Site : Set}
+  (w : Pose → Nat) (lower upper : Pose → Site → Nat)
+  (bound : (q : Pose) (x : Site) → lower q x ≤ upper q x)
+  (qs : List Pose) (x : Site) →
+  W.romSumOver (λ q s → w q * lower q s) qs x ≤
+  W.romSumOver (λ q s → w q * upper q s) qs x
+weightedSumMonotone w lower upper bound =
+  sumMonotone (λ q s → w q * lower q s)
+    (λ q s → w q * upper q s)
+    (λ q s → *-mono-≤ ≤-refl (bound q s))
+
+peakEnclosure : ∀ {Pose Site : Set}
+  (lower actual upper : Pose → Site → Nat)
+  (lo : (q : Pose) (x : Site) → lower q x ≤ actual q x)
+  (hi : (q : Pose) (x : Site) → actual q x ≤ upper q x)
+  (qs : List Pose) (x : Site) →
+  (W.romMaxOver lower qs x ≤ W.romMaxOver actual qs x) ×
+  (W.romMaxOver actual qs x ≤ W.romMaxOver upper qs x)
+peakEnclosure lower actual upper lo hi qs x =
+  maxMonotone lower actual lo qs x , maxMonotone actual upper hi qs x
+
+weightedEnclosure : ∀ {Pose Site : Set}
+  (w : Pose → Nat) (lower actual upper : Pose → Site → Nat)
+  (lo : (q : Pose) (x : Site) → lower q x ≤ actual q x)
+  (hi : (q : Pose) (x : Site) → actual q x ≤ upper q x)
+  (qs : List Pose) (x : Site) →
+  (W.romSumOver (λ q s → w q * lower q s) qs x ≤
+   W.romSumOver (λ q s → w q * actual q s) qs x) ×
+  (W.romSumOver (λ q s → w q * actual q s) qs x ≤
+   W.romSumOver (λ q s → w q * upper q s) qs x)
+weightedEnclosure w lower actual upper lo hi qs x =
+  weightedSumMonotone w lower actual lo qs x ,
+  weightedSumMonotone w actual upper hi qs x
