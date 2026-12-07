@@ -114,12 +114,82 @@ function motifs(){
 
  // Primal hyperplane complement, preserving the original code coordinates.
  // All free coordinates are nonzero because they are actual source columns.
+
+ // Situated residual consumer. Every recursive context has its own
+ // local ordered coordinates. Cache words are in that order, never
+ // in the original global IDs. Identical blocks share acquisition.
+ function situatedReceiver(pay,goal,stats){
+  const memo=new Map();
+  function normalize(rows,n){
+   const groups=new Map();
+   for(let [a,mask] of rows){
+    pay(1+a.length);
+    const lead=a.find(v=>v!==0);
+    if(lead===undefined){if(mask&1)return null;continue}
+    let b=a.map(v=>mod(v*lead)),f=0;
+    for(let t=0;t<3;t++)if(mask>>t&1)f|=1<<mod(lead*t);
+    if(b.filter(Boolean).length===1)f&=6;
+    if(!f)continue;
+    let key=b.join(","),g=groups.get(key);
+    if(g)g[1]|=f;else groups.set(key,[b,f]);
+   }
+   let out=[...groups.values()];pay(1+out.length*out.length*(n+1));
+   out.sort((a,b)=>{for(let i=0;i<n;i++)if(a[0][i]!==b[0][i])return a[0][i]-b[0][i];return a[1]-b[1]});
+   for(let [a,f] of out)if(f===7||(f===6&&a.filter(Boolean).length===1))return null;
+   return out
+  }
+  function restrict(rows,i,v){
+   return rows.map(([a,mask])=>{pay(1+a.length);let f=0;
+    for(let t=0;t<3;t++)if(mask>>t&1)f|=1<<mod(t-a[i]*v);
+    return [a.filter((_,j)=>j!==i),f]})
+  }
+  const zero=()=>({N:0n,word:null});
+  function solve(input,n){
+   pay(1+n);stats.calls++;
+   let rows=normalize(input,n);if(rows===null){stats.pruned++;return zero()}
+   let key=n+":"+rows.map(([a,f])=>a.join("")+":"+f).join(";");pay(1+key.length);
+   stats.keySlots+=key.length;
+   if(memo.has(key)){stats.hits++;return memo.get(key)}
+   stats.states++;
+   const publish=q=>{pay(1+(q.word?.length??0));memo.set(key,q);return q};
+   if(!rows.length)return publish({N:goal==="count"?2n**BigInt(n):1n,word:Array(n).fill(1)});
+   // Unary bans are exact forced sign assignments, not heuristic branching.
+   for(let [a,f] of rows){
+    pay(1+n);let ids=a.map((v,i)=>v?i:-1).filter(i=>i>=0);
+    if(ids.length===1){let i=ids[0],v=f===2?2:1;stats.forced++;
+     let q=solve(restrict(rows,i,v),n-1);if(!q.N)return publish(zero());
+     let word=q.word.slice();word.splice(i,0,v);return publish({N:q.N,word})
+    }
+   }
+   // Restrict the actual residual support hypergraph, not the initial one.
+   let parent=Array.from({length:n},(_,i)=>i),root=i=>{while(parent[i]!==i){pay(1);i=parent[i]}return i};
+   let degree=Array(n).fill(0);
+   for(let [a] of rows){pay(1+n);let ids=a.map((v,i)=>v?i:-1).filter(i=>i>=0),r=root(ids[0]);for(let i of ids){parent[root(i)]=r;degree[i]++}}
+   let parts=new Map();for(let i=0;i<n;i++){let p=root(i);if(!parts.has(p))parts.set(p,{ids:[],rows:[]});parts.get(p).ids.push(i)}
+   for(let row of rows){pay(1+n);parts.get(root(row[0].findIndex(Boolean))).rows.push(row)}
+   if(parts.size>1){stats.splits++;let N=1n,word=Array(n).fill(0);
+    for(let {ids,rows:rs} of parts.values()){
+     pay(1+rs.length*(n+1));let q=solve(rs.map(([a,f])=>[ids.map(i=>a[i]),f]),ids.length);
+     if(!q.N)return publish(zero());if(goal==="count")N*=q.N;
+     ids.forEach((i,j)=>word[i]=q.word[j])
+    }return publish({N,word})
+   }
+   let i=0;for(let j=1;j<n;j++)if(degree[j]>degree[i])i=j;
+   let N=0n,word=null;stats.branches++;
+   for(let v of [1,2]){
+    let q=solve(restrict(rows,i,v),n-1);
+    if(q.N){N+=q.N;if(!word){word=q.word.slice();word.splice(i,0,v)}if(goal==="witness")break}
+   }return publish({N,word})
+  }
+  return solve
+ }
  function fullSupportPrimal(H,m,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(H)&&caps&&["cells","algebra","work"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0),"primal parameters");
   let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0,frontier=0,rankWidth=0,keySlots=0,peakKey=0,pruned=0,chartSelected=null,charts=0;
-  const keyMode=caps.keyMode??'raw',goal=caps.goal??'count';ck(['raw','rank','consumer'].includes(keyMode)&&['count','witness'].includes(goal),'mode');
+  const situated={calls:0,states:0,hits:0,keySlots:0,pruned:0,forced:0,splits:0,branches:0};
+  const keyMode=caps.keyMode??'raw',goal=caps.goal??'count';ck(['raw','rank','consumer','situated'].includes(keyMode)&&['count','witness'].includes(goal),'mode');
   const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k};
-  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,keyMode,goal,rankWidth,keySlots,peakKey,pruned,chartSelected,charts,...extra});
+  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,keyMode,goal,rankWidth,keySlots,peakKey,pruned,chartSelected,charts,situated,...extra});
   try{
    if(BigInt(m+1)*BigInt(H.length+1)>BigInt(caps.cells))return done("UNKNOWN",{reason:"cells"});
    pay(1+H.length*(m+1));ck(H.every(a=>Array.isArray(a)&&a.length===m&&a.every(v=>[0,1,2].includes(v))),"source rows");
@@ -174,8 +244,17 @@ function motifs(){
    let groups=new Map();for(let i of active){let r=root(i);if(!groups.has(r))groups.set(r,{vars:[],rows:[]});groups.get(r).vars.push(i)}
    for(let a of sparse)groups.get(root(a[0][0])).rows.push(a);
    components=groups.size;let count=1n,x=Array(d).fill(0);
+   const solveSituated=keyMode==="situated"?situatedReceiver(pay,goal,situated):null;
    for(let {vars,rows} of groups.values()){
     maxComponent=Math.max(maxComponent,vars.length);
+    if(solveSituated){
+     pay(1+vars.length*(rows.length+1));
+     let index=new Map(vars.map((v,i)=>[v,i]));
+     let q=solveSituated(rows.map(a=>{let b=Array(vars.length).fill(0);for(let [i,v] of a)b[index.get(i)]=v;return [b,1]}),vars.length);
+     states=situated.states;hits=situated.hits;keySlots=situated.keySlots;pruned=situated.pruned;
+     if(!q.N)return done("EMPTY",{count:"0",reason:"situated component"});
+     if(goal==="count")count*=q.N;vars.forEach((i,j)=>x[i]=q.word[j]);continue
+    }
     // Global negation acts freely on each nonempty independent component.
     // Fix the first sign, count the half, and multiply by two.
     const inc=new Map(vars.map(i=>[i,0]));for(let a of rows)for(let [i] of a){pay(1);inc.set(i,inc.get(i)+1)}
@@ -383,6 +462,41 @@ function motifs(){
   }
   return {cases,counts,autoSource,autoReverse,sourceWork,autoWork,sourceStates,autoStates,sourceAlgebra,autoAlgebra,status:"PASS"}
  }
+
+ function situatedCampaign(V){
+  let caps={cells:200000,algebra:100000000,work:40000000},cases=0,points=0,oldStates=0,newStates=0,oldWork=0,newWork=0,hits=0,splits=0,forced=0;
+  function compare(H,m,N){
+   let a=fullSupportPrimal(H,m,{...caps,keyMode:"consumer"}),b=fullSupportPrimal(H,m,{...caps,keyMode:"situated"});
+   ck(a.status!=="UNKNOWN"&&b.status!=="UNKNOWN"&&BigInt(a.count)===N&&BigInt(b.count)===N,"situated parity "+JSON.stringify({H,m,a,b}));
+   let w=fullSupportPrimal(H,m,{...caps,keyMode:"situated",goal:"witness"});
+   ck(w.status===(N?"WITNESS":"EMPTY")&&(!N||w.count===undefined),"situated witness");
+   cases++;oldStates+=a.states;newStates+=b.states;oldWork+=a.work;newWork+=b.work;hits+=b.situated.hits;splits+=b.situated.splits;forced+=b.situated.forced;
+   return [a,b,w]
+  }
+  let seed=369103,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
+  for(let m=0;m<=8;m++)for(let k=0;k<40;k++){
+   let H=Array.from({length:rnd(6)},()=>Array.from({length:m},()=>rnd(3))),N=0n;
+   for(let i=0;i<2**m;i++){let y=Array.from({length:m},(_,j)=>1+(i>>j&1));if(H.every(a=>mod(a.reduce((s,v,j)=>s+v*y[j],0))===0))N++;points++}
+   compare(H,m,N)
+  }
+  let C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
+  for(let mask=0;mask<256;mask++){
+   let F=C.filter((_,i)=>mask>>i&1),S=compile(3,F),H=codeRows(S,caps.cells),N=0n;for(let x=0;x<8;x++)N+=BigInt(V.valid(F,BigInt(x)));
+   compare(H.H,H.m,2n*N);let q=primalAcquire(S,{...caps,keyMode:"situated",goal:"witness"});
+   ck(q.status===(N?"WITNESS":"EMPTY")&&(!N||originalWitness(S,q.model)),"source witness")
+  }
+  // Each NAE triple contains a common hub. Once fixed, the residual
+  // splits into identical two-coordinate blocks with 3 choices each.
+  let family=[];
+  for(let k of [2,4,8,16,32,64]){
+   let m=3*k+1,H=Array.from({length:k},(_,i)=>Array.from({length:m},(_,j)=>j===i?2:j===k+2*i||j===k+2*i+1||j===m-1?1:0));
+   let b=fullSupportPrimal(H,m,{...caps,keyMode:"situated"});ck(b.count===String(2n*3n**BigInt(k)),"hub count");
+   let a=fullSupportPrimal(H,m,{...caps,keyMode:"consumer"});ck(a.status==="UNKNOWN"||a.count===b.count,"hub comparison");
+   family.push({k,old:{status:a.status,states:a.states,work:a.work},situated:{states:b.states,work:b.work,algebra:b.algebra,...b.situated}})
+  }
+  let q=fullSupportPrimal([[1,1,1]],3,{...caps,keyMode:"situated",work:0});ck(q.status==="UNKNOWN","cap");
+  return {cases,points,oldStates,newStates,oldWork,newWork,hits,splits,forced,family,status:"PASS"}
+ }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
   for(let k=0;k<32;k++){let [a,b,z,w,s]=Array.from({length:5},(_,i)=>k>>i&1);let h=mod(a+b-z-2*w)===0&&mod(z+w+s-1)===0;ck(h===(z===(a^b)&&w===a*b&&s===1-z-w),"local unique");local++;localModels+=Number(h)}
@@ -402,6 +516,6 @@ function motifs(){
   ck(periods===1,"no nonzero period");
   return {local,localModels,formulas,pins,lifts,full,fullPoints,refusals,motif:{ambient:27,support:support.length,periods},status:"PASS"}
  }
- return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign,witnessCampaign,chartCampaign}
+ return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign,witnessCampaign,chartCampaign,situatedCampaign}
 }
-if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),observer:module.exports.observerCampaign(require('./check_pnp_colour_tension_20261208.js'),V),witness:module.exports.witnessCampaign(V),charts:module.exports.chartCampaign(V)},null,2));}}
+if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),observer:module.exports.observerCampaign(require('./check_pnp_colour_tension_20261208.js'),V),witness:module.exports.witnessCampaign(V),charts:module.exports.chartCampaign(V),situated:module.exports.situatedCampaign(V)},null,2));}}
