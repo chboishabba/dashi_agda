@@ -471,10 +471,13 @@ function cookCNFPhysicalCampaign(){
    (B and each bit); coefficient and degree are CODE constants.
    No unbounded arithmetic in a local instruction. */
 function polynomialClockLocal(c,d){
- ck(Number.isSafeInteger(c)&&c>0&&Number.isSafeInteger(d)&&d>=0&&d<=8,'diagnostic code size');
- const width=2**d,full=width-1,tag=(s,m)=>s+':'+m;
- const data=['E','Z','U'];for(let s of ['B','0','1'])for(let m=0;m<width;m++)data.push(tag(s,m));
- const parse=s=>s.includes(':')?[s[0],Number(s.slice(2))]:[s,0];
+ ck(Number.isSafeInteger(c)&&c>0&&Number.isSafeInteger(d)&&d>=0,'fixed clock parameters');
+ // Fixed degree is a code parameter, not an input size. BigInt avoids
+ // the old 32-bit mask truncation and arbitrary degree-eight gate.
+ // Eager finite alphabet/table construction still consumes host memory.
+ const width=1n<<BigInt(d),full=width-1n,tag=(s,m)=>s+':'+BigInt(m);
+ const data=['E','Z','U'];for(let s of ['B','0','1'])for(let m=0n;m<width;m++)data.push(tag(s,m));
+ const parse=s=>s.includes(':')?[s[0],BigInt(s.slice(2))]:[s,0n];
  const entry='init';
  function delta(q,s){
   let [v,m]=parse(s);const go=(q,w=s,j=0)=>[q,w,j],bad=()=>go('reject');
@@ -490,12 +493,12 @@ function polynomialClockLocal(c,d){
    case 'back':return v==='B'?go(d===0?'done':'digit:0'):go(q,s,-1);
    case 'digit':
     if(v==='E')return bad();
-    return (m&(1<<j))?go('advance:'+j,tag(v,m^(1<<j)),1):go(q,s,1);
+    return (m&(1n<<BigInt(j)))?go('advance:'+j,tag(v,m^(1n<<BigInt(j))),1):go(q,s,1);
    case 'advance':
-    return v==='E'?go('carry:'+j,s,-1):go('startEmit',tag(v,m|(1<<j)),-1);
+    return v==='E'?go('carry:'+j,s,-1):go('startEmit',tag(v,m|(1n<<BigInt(j))),-1);
    case 'carry':
     if(v!=='B')return go(q,s,-1);
-    return go(j+1===d?'done':'digit:'+(j+1),tag(v,m|(1<<j)));
+    return go(j+1===d?'done':'digit:'+(j+1),tag(v,m|(1n<<BigInt(j))));
    case 'startEmit':return s==='Z'?go('emit:0'):go(q,s,1);
    default:return bad()
   }
@@ -506,7 +509,7 @@ function polynomialClockLocal(c,d){
   if(z[0]!=='done'&&z[0]!=='reject'&&!seen.has(z[0])){seen.add(z[0]);states.push(z[0])}
   rules.set(states[i]+'|'+s,z)
  }
- return {states,data,entry,tag,delta:(q,s)=>rules.get(q+'|'+s)}
+ return {states,data,entry,tag,fullTag:tag('B',full),delta:(q,s)=>rules.get(q+'|'+s)}
 }
 function polynomialClockCampaign(){
  let checks=0,markers=0,rows=[];
@@ -566,7 +569,7 @@ function canonicalStandardCall(M,c,d){
    case 'homeEmit':return s==='Z'?go('homeWrite:'+v,s,1):go(q,s,1);
    case 'homeWrite':return go('initJ',C.H(v,1),1);
    case 'initJ':return go('packBack','J',-1);
-   case 'packBack':return s===K.tag('B',2**d-1)?go('readBit',s,1):go(q,s,-1);
+   case 'packBack':return s===K.fullTag?go('readBit',s,1):go(q,s,-1);
    case 'readBit':
     if(s==='I0'||s==='I1')return go(q,s,1);
     if(s==='E')return go('readClock:'+M.blank+':0',s,1);
@@ -629,5 +632,27 @@ function canonicalStandardCallCampaign(){
  return {checks,bitChecks,counts,maxSteps,maxPhase,maxExtent,rows}
 }
 
-module.exports={originalCookFoldBits,canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
-if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--canonical-standard-call'?canonicalStandardCallCampaign():process.argv[2]==='--polynomial-clock'?polynomialClockCampaign():process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
+
+function unrestrictedFixedClockCampaign(){
+ const rows=[];
+ for(const [c,d,L] of [[1,9,0],[2,9,1],[1,10,0],[1,10,1]]){
+  const P=polynomialClockLocal(c,d),word=seq(L).map(i=>String(i%2)),T=c*(L+1)**d;
+  const S=new Map([[0,P.tag('B',0)],...word.map((v,i)=>[i+1,P.tag(v,0)]),[L+1,'E']]);
+  let h=0,q=P.entry,t=0,extent=0;
+  const cap=20*(d+1)*(L+T+2)*(T+1);
+  while(q!=='done'&&q!=='reject'){
+   ck(h>=0&&t<cap,'fixed-degree emitter cap');
+   const z=P.delta(q,S.get(h)??'_');ck(z,'finite row');
+   q=z[0];S.set(h,z[1]);h+=z[2];t++;extent=Math.max(extent,h);
+  }
+  ck(q==='done'&&h===0&&S.get(0)===P.fullTag,'exact wrapped home');
+  ck(word.every((v,i)=>S.get(i+1)===P.tag(v,0))&&S.get(L+1)==='E','source preserved');
+  for(let i=0;i<T;i++)ck(S.get(L+2+i)==='U','exact unary output');
+  ck(S.get(L+T+2)==='Z'&&extent===L+T+2,'exact delimiter/extent');
+  rows.push({c,d,L,T,steps:t,extent,states:P.states.length,alphabet:P.data.length+1});
+ }
+ return {rows,checks:rows.length};
+}
+
+module.exports={unrestrictedFixedClockCampaign,originalCookFoldBits,canonicalStandardCall,canonicalStandardCallCampaign,polynomialClockLocal,polynomialClockCampaign,cookCNFLocal,cookCNFPhysicalCampaign,standardScratchArchiveProgram,standardScratchArchiveCampaign,standardScratchCore,standardScratchCampaign,projectionCampaign,projectionMCSP,phaseCampaign,compile,run,sweepProgram,tinyMCSP,campaign};
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='--unrestricted-fixed-clock'?unrestrictedFixedClockCampaign():process.argv[2]==='--canonical-standard-call'?canonicalStandardCallCampaign():process.argv[2]==='--polynomial-clock'?polynomialClockCampaign():process.argv[2]==='--cook-cnf-physical'?cookCNFPhysicalCampaign():process.argv[2]==='--standard-scratch-archive'?standardScratchArchiveCampaign():process.argv[2]==='--standard-scratch'?standardScratchCampaign():process.argv[2]==='--projection'?projectionCampaign():process.argv[2]==='--phases'?phaseCampaign():campaign()));
