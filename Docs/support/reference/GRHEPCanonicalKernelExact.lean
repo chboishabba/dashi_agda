@@ -195,4 +195,29 @@ theorem reflected_center_pair_remainder (z r : ℂ) (n : ℕ) (q : ℝ)
 #print axioms reflected_center_pair_exact
 #print axioms reflected_center_pair_remainder
 
+
+/-- Finite Hausdorff difference test on the actual centered reciprocal
+square coordinate. The infinite positive moment and pole-exclusion
+argument is separate; this is its exact local refinement algebra. -/
+def pointedMomentWeight {F : Type*} [CommRing F]
+    (w x : F) (n k : ℕ) : F := w*x^n*(1-x)^k
+
+theorem pointedMomentWeight_refine {F : Type*} [CommRing F]
+    (w x : F) (n k : ℕ) :
+    pointedMomentWeight w x n k =
+      pointedMomentWeight w x (n+1) k +
+      pointedMomentWeight w x n (k+1) := by
+  simp only [pointedMomentWeight, pow_succ]
+  ring
+
+theorem pointedMomentWeight_nonneg (w x : ℝ) (n k : ℕ)
+    (hw : 0 ≤ w) (hx : 0 ≤ x) (hx1 : x ≤ 1) :
+    0 ≤ pointedMomentWeight w x n k := by
+  unfold pointedMomentWeight
+  exact mul_nonneg (mul_nonneg hw (pow_nonneg hx _))
+    (pow_nonneg (sub_nonneg.mpr hx1) _)
+
+#print axioms pointedMomentWeight_refine
+#print axioms pointedMomentWeight_nonneg
+
 end Dashi.GRHEPCanonicalKernelExact
