@@ -60,6 +60,7 @@ export AGDA_RTS_HEAP="${HF_AGDA_HEAP:-6G}"
 unset AGDA_TARGETS_FILE AGDA_PROFILE AGDA_PROFILE_VERBOSITY
 printf '%s\n' "jobs=$AGDA_JOBS" "rss_mb=$DASHI_AGDA_RSS_LIMIT_MB" "heap=$AGDA_RTS_HEAP" "target_seconds=$target_seconds" > "$out/policy"
 targets=(
+ DASHI/ComputerScience/HyperfabricActivationAddressExact.agda
  DASHI/ComputerScience/HyperfabricFinitePrimeRuleExact.agda
  DASHI/ComputerScience/HyperfabricVariableClockSimulationExact.agda
  DASHI/ComputerScience/HyperfabricOwnedContinuationExact.agda
