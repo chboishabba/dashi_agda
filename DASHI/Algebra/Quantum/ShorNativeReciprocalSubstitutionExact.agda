@@ -11,6 +11,7 @@ open import Data.List.Base using (length; replicate; _++_; allFin; map; cartesia
 import Data.List.Properties as LP
 open import Data.List.Membership.Propositional using (_∈_)
 import Data.List.Membership.Propositional.Properties as MemP
+import Data.List.Relation.Unary.AllPairs.Core as AllPairs
 import Data.List.Relation.Unary.Unique.Propositional as Unique
 import Data.List.Relation.Unary.Unique.Propositional.Properties as UniqueP
 import Data.List.Relation.Unary.Any as Any
@@ -2450,6 +2451,83 @@ module AtDimension (n : Nat) where
               (λ i → suc (Fin.toℕ i)) (allFin t)))
               (sym (Reindex.foldMap (λ x → f (plusIndex x))
                 (p ∸_) lowerSheet))))
+
+      -- Boundedness and separation of the actual two sheets.
+      lowerMemberBound : ∀ {x} → x ∈ lowerSheet → (0 < x) × (x ≤ t)
+      lowerMemberBound mem with Reindex.mapMemberBack
+        (λ i → suc (Fin.toℕ i)) (allFin t) mem
+      ... | i , member , refl = s≤s z≤n , lowerSheetBound i
+
+      upperMemberBound : ∀ {x} → x ∈ upperSheet → (t < x) × (x < p)
+      upperMemberBound mem with Reindex.mapMemberBack (p ∸_) lowerSheet mem
+      ... | y , member , refl with lowerMemberBound member
+      ...   | positive , lower = upper , small
+        where
+          yBound : y < p
+          yBound = ≤-<-trans lower halfBelowConductor
+          pair : (p ∸ y) + y ≡ p
+          pair = m∸n+n≡m (<⇒≤ yBound)
+          upper : t < p ∸ y
+          upper with p ∸ y ≤? t
+          ... | no apart = ≰⇒> apart
+          ... | yes le = ⊥-elim (<⇒≱ (s≤s (≤-refl {2 * t}))
+            (subst (_≤ 2 * t) pair
+              (subst ((p ∸ y) + y ≤_) (sym twiceIndex) (+-mono-≤ le lower))))
+          small : p ∸ y < p
+          small = subst (p ∸ y <_) pair (m<m+n (p ∸ y) positive)
+
+      lowerUnique : Unique.Unique lowerSheet
+      lowerUnique = UniqueP.map⁺
+        (λ eq → FinP.toℕ-injective (suc-injective eq)) (UniqueP.allFin⁺ t)
+
+      -- Use bounded subtraction cancellation at actual members,
+      -- rather than requiring subtraction to be globally injective.
+      upperInjectiveOnLower : ∀ {x y} → x ∈ lowerSheet → y ∈ lowerSheet →
+        p ∸ x ≡ p ∸ y → x ≡ y
+      upperInjectiveOnLower {x} {y} mx my eq =
+        +-cancelˡ-≡ (p ∸ x)
+          (trans (m∸n+n≡m (<⇒≤ (≤-<-trans (proj₂ (lowerMemberBound mx)) halfBelowConductor)))
+            (trans (sym (m∸n+n≡m (<⇒≤ (≤-<-trans (proj₂ (lowerMemberBound my)) halfBelowConductor))))
+              (cong (_+ y) (sym eq))))
+
+      lowerUpperApart : ∀ {x} → x ∈ lowerSheet → x ∈ upperSheet → ⊥
+      lowerUpperApart l u = <⇒≱ (proj₁ (upperMemberBound u)) (proj₂ (lowerMemberBound l))
+
+      pointedBound : ∀ {x} → x ∈ pointedSheets → x < p
+      pointedBound (Any.here refl) = s≤s z≤n
+      pointedBound (Any.there mem) with Reindex.appendMemberSplit lowerSheet upperSheet mem
+      ... | inj₁ l = ≤-<-trans (proj₂ (lowerMemberBound l)) halfBelowConductor
+      ... | inj₂ u = proj₂ (upperMemberBound u)
+
+      pointedUniqueFromUpper : Unique.Unique upperSheet → Unique.Unique pointedSheets
+      pointedUniqueFromUpper uniqueU = AllPairs._∷_
+        (Reindex.allFromMembers (lowerSheet ++ upperSheet) centreApart)
+        (Reindex.uniqueAppendSeparated lowerSheet upperSheet lowerUnique uniqueU lowerUpperApart)
+        where
+          centreApart : ∀ {x} → x ∈ (lowerSheet ++ upperSheet) → zero ≢ x
+          centreApart mem refl with Reindex.appendMemberSplit lowerSheet upperSheet mem
+          ... | inj₁ l = <-irrefl refl (proj₁ (lowerMemberBound l))
+          ... | inj₂ u = <⇒≱ (proj₁ (upperMemberBound u)) z≤n
+
+      pointedPermutationFromUpper : Unique.Unique upperSheet → pointedSheets Perm.↭ residues
+      pointedPermutationFromUpper uniqueU =
+        Reindex.subsetSameLengthToPermutation (pointedUniqueFromUpper uniqueU)
+          (trans pointedSheetsLength
+            (sym (trans (LP.length-map Fin.toℕ (allFin p)) (lengthAllFin p))))
+          (λ mem → residueMember _ (pointedBound mem))
+
+      pointedWeighted : Unique.Unique upperSheet → (f : Nat → Nat) →
+        Reindex.foldNat f positive ≡
+        f (plusIndex zero) + (Reindex.foldNat (λ x → f (plusIndex x)) lowerSheet +
+          Reindex.foldNat (λ x → f (plusIndex x)) lowerSheet)
+      pointedWeighted uniqueU f =
+        trans (Reindex.foldMap f plusIndex residues)
+          (trans (Reindex.foldPermutationInvariant (λ x → f (plusIndex x))
+            (Perm.↭-sym (pointedPermutationFromUpper uniqueU)))
+            (cong (f (plusIndex zero) +_)
+              (trans (Reindex.foldAppend (λ x → f (plusIndex x)) lowerSheet upperSheet)
+                (cong (Reindex.foldNat (λ x → f (plusIndex x)) lowerSheet +_)
+                  (sym (pairedSheetFold f))))))
 
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
