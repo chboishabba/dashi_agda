@@ -123,7 +123,7 @@ cellReopening = F.coarseFineReopening Nat (Fin.Fin 9)
 
 fineCellDetermined : (a b : CellAddress) →
   proj₁ a ≡ proj₁ b → proj₂ a ≡ proj₂ b → a ≡ b
-fineCellDetermined a b = F.coarseAndRelativeFineDetermineState cellReopening
+fineCellDetermined a b = F.coarseAndRelativeFineDetermineState cellReopening {left = a} {right = b}
 
 -- Integer rectangle witness, equal area but different directional length.
 -- Therefore equal-area serialization cannot discharge material distortion.
@@ -262,9 +262,10 @@ sphereConsumerReadback : ∀ {candidate : Sphere.SphereUnwrapCandidate}
      recover (Sphere.unwrap candidate p) (fine p) ≡ p)
   (q : Sphere.Atlas candidate → Outcome) →
   C.ConsumerSufficient
-    (F.coarseFineObserver (sphereReopening fine recover law)) q
-sphereConsumerReadback fine recover law q a b eq =
-  cong q (F.coarseFineObserverSeparating (sphereReopening fine recover law) a b eq)
+    (F.coarseFineObserver (sphereReopening {candidate = candidate} fine recover law)) q
+sphereConsumerReadback {candidate} fine recover law q a b eq =
+  cong q (F.coarseFineObserverSeparating
+    (sphereReopening {candidate = candidate} fine recover law) a b eq)
 
 -- The pre-existing SewableCutAtlas now requires the actual inequality.
 -- A lower objective cannot authorize a cut outside its declared budget.
