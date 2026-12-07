@@ -45,7 +45,7 @@ function selectorMachine(P){
  const terminal=new Set(["FAULT","EMPTY","UNKNOWN","WITNESS"]),queue=[P.entry];states.add(P.entry);
  for(let j=0;j<queue.length;j++)for(const a of symbols){let pos=a.lastIndexOf("@"),s=a.slice(0,pos),m=a.slice(pos+1),z=input(queue[j],s,m);rules.set(queue[j]+"|"+a,z);
   if(!terminal.has(z[0])&&!states.has(z[0])){states.add(z[0]);queue.push(z[0])}}
- return {rules,entry:P.entry,states:states.size,symbols:symbols.length}
+ return {rules,entry:P.entry,states:states.size,controlStates:[...states],symbols:symbols.length}
 }
 function campaign(archive,K,Mix,T){
  const ck=(v,m)=>{if(!v)throw Error(m)};
