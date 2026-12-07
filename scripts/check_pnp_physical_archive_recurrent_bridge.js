@@ -6,10 +6,12 @@
 const ck=(x,m)=>{if(!x)throw Error(m)};
 const enc=s=>s==="_"?"_":"D:"+s;
 function local(F,header,alphabet,sBudget=0){
- ck(Number.isSafeInteger(sBudget)&&sBudget>=0,"fixed diagnostic s");
+ const calibrated=typeof sBudget==='object'&&sBudget!==null;
+ const K=calibrated?require('./check_pnp_physical_threshold_init.js').threshold(sBudget.b):null;
+ ck(calibrated||Number.isSafeInteger(sBudget)&&sBudget>=0,"fixed diagnostic s or fixed denominator");
  const go=(q,s,d=0)=>[q,s,d],bad=s=>go("unknown",s),Z="W/Z",M="W/M:";
  const circ=["G","A","R","N","u","e","o"],ct=circ.map(x=>"W/c:"+x);
- const init=["W/e",...Array(sBudget).fill("W/S"),"W/e","W/old","W/c:o","W/c:e","W/end"];
+ const init=["W/e",...Array(calibrated?0:sBudget).fill("W/S"),"W/e","W/old","W/c:o","W/c:e","W/end"];
  const recipes=[],ids=new Map();
  function add(a,next){const k=JSON.stringify([a,next]);if(!ids.has(k)){ids.set(k,recipes.length);recipes.push({a,next})}return ids.get(k)}
  add(header,"nStart");add(["u"],"nNext");add(["e"],"sStart");add(["u"],"sNext");add(["e"],"addressHome");
@@ -17,11 +19,12 @@ function local(F,header,alphabet,sBudget=0){
  for(const c of circ)add([c],"oldNext");add(["O","Z"],"dispatch");
  const emit=(s,a,next)=>{const id=ids.get(JSON.stringify([a,next]));ck(id!==undefined,"fixed recipe");return go("seek/"+id,M+s,1)};
  const ws=["W/H","W/full","W/0","W/1","W/e","W/S","W/old","W/end",Z,"W/sourceHome","W/dest","W/src","W/clearEnd",...ct];
- const tags=[...new Set(["_",...alphabet,...header,...ws,...ws.map(x=>M+x)])];
+ const tags=[...new Set(["_",...alphabet,...header,...ws,...ws.map(x=>M+x),...(K?.tags??[])])];
  const data=tags.filter(x=>x!=="_").map(enc);
  const fixed=new Set(["init","initN","prepare","prepBlank","prepHome","nStart","nNext","n","sStart","sNext","s","addressHome","addr","addrNext","findOld","old","oldNext","dispatch","chainHome","commitLeft","commitDest","commitSource","sourceRead","commitAppend","returnSource","clearLeft","clear","incHome","carry","back","overflow"]);
  function raw(q,s,b){
   const n=(q,d=0)=>go(q,s,d);
+  if(q.startsWith('threshold/')){const z=K.delta(q.slice(10),s);return go(z[0]==='done'||z[0]==='unknown'?z[0]:'threshold/'+z[0],z[1],z[2])}
   if(q.startsWith("initWrite/")){const i=Number(q.slice(10));return s==="_"?go(i+1===init.length?"back":"initWrite/"+(i+1),init[i],i+1===init.length?-1:1):bad(s)}
   if(q.startsWith("chain/")){
    const z=F.delta(q.slice(6),s);
@@ -71,8 +74,9 @@ function local(F,header,alphabet,sBudget=0){
    default:return bad(s)
   }
  }
- return {data,init:"init",update:"prepare",eof:s=>s===enc("W/full"),abortSafe:q=>q.startsWith("chain/"),abortBoundary:s=>s===enc("W/end"),hasState(q){
+ return {data,init:K?'threshold/'+K.entry:'init',update:"prepare",eof:s=>s===enc("W/full"),abortSafe:q=>q.startsWith("chain/"),abortBoundary:s=>s===enc("W/end"),hasState(q){
   if(fixed.has(q)||q.startsWith("chain/"))return true;
+  if(q.startsWith('threshold/'))return !!K&&K.states.includes(q.slice(10));
   let [p,i,j]=q.split("/");i=Number(i);j=Number(j);
   return p==="initWrite"&&i>=0&&i<init.length||p==="copy"&&i>=0&&i<circ.length||
    ["seek","write","return"].includes(p)&&i>=0&&i<recipes.length&&(p!=="write"||j>=0&&j<=recipes[i].a.length)
@@ -86,7 +90,7 @@ function local(F,header,alphabet,sBudget=0){
 }
 // Interpret the ORIGINAL symbolic archive dispatch on the indexed product
 // tape. Input take is never contracted. No host-side per-bit frame writes.
-function run(M,word,Index,cap=10000000000,observe=null){
+function run(M,word,Index,cap=10000000000,observe=null,stop=null){
  const T=new Index.Tape(128),blank=JSON.stringify(M.blank);
  const cell=s=>s===blank?"_":s,uncell=s=>s==="_"?M.blank:JSON.parse(s);
  let q=JSON.stringify(M.entry),h=0,t=0,cursor=0,extent=0,dispatch=0,lookups=0,rowQ=null,rowInput=-1,row=new Map(),skips=0,shifts=0;
@@ -100,6 +104,7 @@ function run(M,word,Index,cap=10000000000,observe=null){
  const guard=(q,s)=>{const z=lookup(q,s);return z[3]?["input-take",z[1],z[2]]:z};
  while(!["-1","-2","-3"].includes(q)&&t<cap){
   ck(h>=0,"archive left");const phase=JSON.parse(q)[0];
+  if(stop&&stop({q:JSON.parse(q),h,t,cursor,T,uncell}))break;
   if(observe&&(phase==="read"||phase==="sub"&&JSON.parse(q)[1]==="prepare"))observe({q:JSON.parse(q),h,t,cursor,T,uncell});
   if(phase==="clearOldL")shifts++;
   const s=T.get(h),z=lookup(q,s);dispatch++;
