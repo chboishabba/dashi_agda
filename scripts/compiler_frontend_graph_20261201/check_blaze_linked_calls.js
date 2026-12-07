@@ -14,7 +14,9 @@ const source=fs.readFileSync(path.join(capture,"fixture.rs"));
 const profiles=[
  {name:"identity",file:"linked_calls.rs",arity:1,want:([x])=>x},
  {name:"branch",file:"linked_calls_branch.rs",arity:1,want:([x])=>x===0?42:x},
- {name:"pair",file:"linked_calls_pair.rs",arity:2,want:([a,b])=>b||a}
+ {name:"pair",file:"linked_calls_pair.rs",arity:2,want:([a,b])=>b||a},
+ {name:"frame",file:"linked_memory.rs",arity:2,owned:true,functions:1,sites:2,want:([a,b])=>a===0?b:b===0?0:a},
+ {name:"frame-loan",file:"linked_memory_loan.rs",arity:2,owned:true,loan:true,functions:2,sites:3,want:([a,b])=>a===0?b:b===0?0:a}
 ].filter(p=>source.equals(fs.readFileSync(path.join(__dirname,"fixtures",p.file))));
 assert.equal(profiles.length,1,"unknown exact linked fixture");const profile=profiles[0];
 const log=fs.readFileSync(path.join(capture,"test.log"),"utf8");
@@ -23,8 +25,10 @@ const parsed=parse(log,source,{requireKeys:true,requireTables:true});
 const records=parsed.records.filter(x=>x.rung==="hf-u8").map(x=>({rung:x.rung,name:x.name,itemKey:x.itemKey,body:x.text.toString("utf8"),table:x.table.toString("utf8")}));
 const roots=records.filter(x=>x.name.split("::").at(-1)==="hf_linked");assert.equal(roots.length,1);
 const g=link(records,roots[0].itemKey);
-for(const f of g.functions){const raw=parsed.records.find(x=>x.rung==="hf-u8"&&x.itemKey===f.key);Coordinates.crossCheck(Coordinates.parse(raw.coordinates.toString("utf8")),raw.text.toString("utf8"));}assert.equal(g.functions.length,3);
-assert.equal(g.rows.filter(x=>x.op==="call").length,4); // wrapper + three actual sites
+for(const f of g.functions){const raw=parsed.records.find(x=>x.rung==="hf-u8"&&x.itemKey===f.key);Coordinates.crossCheck(Coordinates.parse(raw.coordinates.toString("utf8")),raw.text.toString("utf8"));}assert.equal(g.functions.length,profile.functions??3);
+assert.equal(g.rows.filter(x=>x.op==="call"||x.op==="callLocal").length,profile.sites??4);
+if(profile.owned){assert.equal(g.ownedMemory,1);assert.equal(g.mailbox,1);assert(g.rows.some(x=>x.op==="callLocal"));}
+if(profile.loan)assert(records.some(x=>x.itemKey===g.root&&/borrow mut /.test(x.body)));
 assert.equal(g.args,profile.arity);
 if(profile.name!=="identity")assert(g.rows.some(r=>r.op==="branchZero"),"actual branch absent");
 fs.mkdirSync(out);fs.writeFileSync(path.join(out,"linked.json"),JSON.stringify(g,null,2)+"\n");
@@ -41,10 +45,11 @@ for(const input of inputs){
  const expected=C.evaluate(g,input,1000);assert.equal(expected.status,"halted");assert.equal(expected.registers[0],profile.want(input));
  invoke(["init","widecfg",ck,w]);const result=invoke(["resume","widecfg",ck,"1000"]),verified=invoke(["verify","widecfg",ck]);
  for(const key of ["pc","registers","memory","effects","wraps","source_steps","status"])assert.deepEqual(result[key],expected[key]);
- assert.equal(result.fault,0);assert.deepEqual(result.stack,[]);assert(result.memory.every(x=>x===0),"ABI mailbox not cleared");assert.equal(result.microclock,verified.microclock);assert(BigInt(result.microclock)>0n);
+ assert.equal(result.fault,0);assert.deepEqual(result.stack,[]);assert(result.memory.slice(g.ownedMemory).every(x=>x===0),"ABI mailbox not cleared");
+ if(profile.owned)assert.equal(result.memory[0],profile.loan?0:input[0],"caller region restored");assert.equal(result.microclock,verified.microclock);assert(BigInt(result.microclock)>0n);
  for(const key of ["pc","registers","memory","effects","wraps","source_steps","status","fault","stack"])assert.deepEqual(verified[key],result[key]);
  const point=invoke(["source-point","widecfg",ck,String(result.source_steps)]);assert.equal(point.status,"halted");assert.deepEqual(point.registers,result.registers);
- checks.push({input,result:result.registers[0],source_steps:result.source_steps,microclock:result.microclock});
+ checks.push({input,result:result.registers[0],source_steps:result.source_steps,microclock:result.microclock,wire_sha256:sha(fs.readFileSync(w)),checkpoint_sha256:sha(fs.readFileSync(ck))});
 }
-const receipt={schema:"hf-blaze-linked-calls-v1",profile:profile.name,fixture_sha256:sha(source),capture_sha256:sha(log),root:g.root,functions:g.functions,rows:g.rows.length,checks,calls,accepted:true};
+const receipt={schema:"hf-blaze-linked-calls-v1",profile:profile.name,fixture_sha256:sha(source),capture_sha256:sha(log),root:g.root,functions:g.functions,rows:g.rows.length,linked_sha256:sha(fs.readFileSync(path.join(out,"linked.json"))),body_records:g.functions.map(f=>{const raw=parsed.records.find(x=>x.itemKey===f.key&&x.rung==="hf-u8");return {key:f.key,kept_sha256:sha(raw.record),body_sha256:sha(raw.text),types_sha256:sha(raw.table),coordinates_sha256:sha(raw.coordinates)}}),checks,calls,accepted:true};
 fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
