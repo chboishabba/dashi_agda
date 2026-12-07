@@ -1859,3 +1859,235 @@ ablation versus chroma/Tonnetz/standard key profiles. Preserve
 classical music theory, Fourier, CRT and optimal transport attribution;
 new residual application JMD/DASHI. Agda source not kernel accepted.
 No CI. Executed checker local git blob c4e33b745051381a13a1b8eaa1b424ab1464078a.
+
+
+## Q. Arbitrary stationary finite-candidate theorem, local Lie guards and end-to-end bounded consumer (7 Dec 2026)
+
+Starting verified #1582 1cc10fb7 (includes P fifths weld),
+#1580 07cda3bb, #1576 723c632e, #1579 9bc73b53, #1291 e637a9a2:
+all reported mergeable at check. No duplicate Fourier/E8 owners.
+Prior art: classical Koenigs inverse and finite moments; Liu/Zhan/Zhao,
+Computing Semi-algebraic Invariants for Polynomial Dynamical Systems
+(APLAS 2010, arXiv:1102.0705); Ghorbal/Platzer differential radical
+invariants; Platzer/Tan differential equation invariance axiomatization,
+JACM 2020 doi:10.1145/3380825; exact polynomial ideals and Cauchy bounds.
+These precede our particular Loewner directional-consumer application.
+A local differential-invariant decision is NOT a general orbit
+reachability decision.
+
+### Q1. Original inverse-series producer and at most 4n candidate states
+
+For stationary n distinct positive unit drivers, alpha=-B,
+q(z)=alpha+sum_(k>=1) q_k z^k, q_k=-2 sum_j b_j conjugate(zeta_j)^k.
+The original normalized inverse chart g(w)=sum_(k>=1) g_k w^k, g_1=1,
+satisfies alpha w g'(w)=g(w) q(g(w)).
+Thus
+  alpha (l-1) g_l = sum_(k=1..l-1) q_k [w^l] g(w)^(k+1).
+The right side only uses coefficients below l, and alpha != 0.
+This is the actual inverse of H's normalized chart by the original
+Schroeder ODE, not a fitted power series. Executable exact Q(omega)
+coefficient producer independently checks the whole truncated ODE.
+
+Every stationary interior orbit has a fixed late chamber, or an
+invariant ray, by O2. For a visible late label eta=omega^j there are
+two scalar row functionals ell (rotate by omega^-j, then a or a-b).
+For chart state w=h(z), r=exp(-Bt), late observation magnitude is
+Y(r)=sum_(k>=1) ell(g_k w^k) r^k. Retain its first 2n Taylor coefficients
+y_1,...,y_(2n) and visible label; these are exact history-germ data,
+not 2n noisy physical readings.
+
+For each of the two candidate rows write w on its line ell(w)=y_1.
+If y_1 != 0, the first nonzero nonlinear g_l occurs at l<=n+1:
+otherwise the first n driver moments would vanish, contradicting
+invertibility of the n-by-n Vandermonde matrix of distinct nonzero
+conjugate sites with powers 1,...,n and positive nonzero weights.
+The inverse coefficient recurrence transfers the first nonzero q_k
+to g_(k+1). Rotate and rescale the line so ell(w)=Re(v) and
+v=y_1+i t (with harmless positive scaling). Then ell(g_l w^l)
+has form Re(A(y_1+i t)^l), A nonzero. It is nonconstant in t:
+if the coefficient of t^l vanishes, that of t^(l-1) is nonzero
+since y_1 !=0. Hence a polynomial of degree <=n+1 restricts
+the candidate line to finitely many roots.
+
+If y_1=0, w lies on the kernel line of ell. Choose unit direction eta0
+on that line and write w=t eta0. In that rotated frame the first
+nonreal q coefficient occurs at k<=2n-1 unless the line is invariant:
+O2's angular numerator has degree <=2(n-1), positive denominator
+with nonzero constant term, and the prefactor r. If all first
+2n-1 angular moments vanish, the numerator is identically zero.
+The inverse coefficient recurrence with real alpha transfers the
+first nonreal q_k to the first nonreal rotated g_(k+1), as all
+earlier coefficients are real. Thus the first nonzero observation
+coefficient on the kernel line occurs by degree 2n unless the
+line is invariant and its scalar row is identically zero.
+In the invariant case a nonzero history germ cannot match this row.
+Consequently any nonzero actual visible history gives at least one
+nonconstant candidate restriction (or an inconsistent constant) on
+each row. Each row contributes at most 2n roots, hence at most 4n
+chart states before filtering the chart range, actual late chamber
+and whole history. This is a finite candidate bound, not a uniform
+finite physical sampling theorem or proof of unique identification.
+The all-zero history still has the exact J invariant negative-ray
+classification. If a trajectory is eventually identically invisible,
+ODE uniqueness and the invariant-ray criterion give invisibility
+for its whole history. An invariant positive ray is handled by
+either adjacent row (both agree on that ray).
+
+check_loewner_finite_history.py computes exact coefficients, forms
+univariate candidate polynomials and gcds all constraints, uses exact
+real-root isolation (SymPy) for rational Taylor data in Q(omega)
+coordinates. The roots may be algebraic; arbitrary algebraic or
+transcendental input Taylor data is not implemented by its QQ
+polynomial backend. Late row candidates may include states outside
+the actual chamber or chart range; never promote them to full
+history equivalence without those guards. Executed 120 candidate
+and kernel-line controls over 5 driver families, max six candidates
+on the visible fixtures. Positive/negative-side and boundary row
+controls are scalar germs, not all independently certified actual
+late histories.
+
+### Q2. Explicit finite late-tail guard and exact local right-germ test
+
+For any of the three coefficient chamber walls ell=a,b,a-b, the same
+kernel-line argument proves either all coefficients of ell(g(rw))
+vanish identically, or a first nonzero c_k occurs by k<=2n.
+The universal local inverse of H is analytic on |v|<3/128 and
+|g(v)|<=4|v|/3. On R=1/64, Cauchy gives |g_l|<=4R/(3R^l).
+For M>=|w|>0 and u=r M/R<=1/2, norm(ell)<=2, the absolute
+wall-readout tail after degree k is <=(8R/3) u^(k+1)/(1-u).
+Therefore choose
+  r_cap=min(1, R/(2M), 3 |c_k| R^k/(32 M^(k+1))).
+For every 0<r<=r_cap the tail is <=|c_k| r^k/2, hence the wall
+has exactly sign(c_k); if all first 2n coefficients vanish its
+wall is invariant and it has sign zero. Taking the minimum of
+the three positive caps certifies the entire late chamber,
+including exact invariant-wall cases. Executed 270 rational
+late-guard controls using exact dominant-tail inequalities.
+This yields a finite prefix [0, -log(r_cap)/B] for an admitted
+chart state with exact coefficient decisions. It is conservative,
+not a numerical estimate of the last switching event. General
+irrational chart enclosure and undecidable zero comparisons
+need partial/refusal semantics.
+
+For exact local guards at physical states, multiply the rational
+vector field V(z)=z q(z) by its strictly positive denominator D(z).
+For synchronized pairs use the common positive factor D(x)D(y);
+polynomial vector field (N(x)D(y), N(y)D(x)) preserves the original
+joint curve and synchrony under a common increasing time change.
+Independent clocks would invalidate the equality test.
+For a polynomial guard p, compute L^j p, L the polynomial Lie
+derivative. At the initial point the first nonzero derivative
+fixes the sign in a sufficiently short forward interval, with
+backward sign multiplied by (-1)^j. If all computed derivatives
+vanish and the next derivative lies in the ideal of the preceding
+ones, then the ideal is derivation-invariant by the product rule,
+and the analytic p is identically zero on the trajectory. The
+ascending ideal chain stabilizes by Noetherianity. Thus the
+unbounded mathematical procedure decides local guard signs at
+exact algebraic inputs; the actual script uses rational inputs
+and bounded derivative depth, returns unknown on exhaustion.
+A supplied invariant ideal is accepted only if its generators
+vanish at the given pair and their Lie derivatives reduce to zero.
+This reuses the established differential radical invariant method,
+not a claim of novelty for Lie ideal stabilization.
+
+Select actual directional branches using the signs of a-b,a,b
+in the comparison-free max formula from G. Then compare the two
+coordinate difference rows on the synchronized pair field via the
+same Lie test. A zero certificate for a fixed row pair is global
+analytic equality of those rows by identity continuation, not
+automatically equality of the piecewise original observer.
+Executed invariant, transverse and exact order-two tangency;
+the backward and forward tangency signs agree as expected.
+Executed equal reflection pair and non-descent pair.
+Explicit local-not-global counterexample: stationary single driver
+-1, z=(3/4)+(1/4)omega, conjugate partner. Initially both reflected
+states have equal local observation germs. Their original chart
+h(z)=z/(1-z)^2=(8/3)+4 omega lies outside the initial positive
+ray visible sector, so eventual ray labels differ. This proves
+why local equality and fixed branch analytic identities alone
+cannot close the global history.
+
+Remaining global cut: finite prefix guard isolation/synchronization
+for all candidate pairs, including simultaneous and tangent events
+at generally nonalgebraic states/times. Uniform tail and finite
+crossing bound are paid mathematically; local sign certification
+and finite candidates implemented. For global equality one may
+cover the prefix by certified chamber-pair regions whose selected
+row identities hold, with local certificates across boundary events.
+Non-equality can be certified by disjoint readout enclosures at a
+single rational time. No general terminating exact reachability
+procedure or arbitrary multi-driver whole-quotient classification
+is claimed. Do not use numerical approximate equality of event
+times as an exact synchronization certificate.
+
+### Q3. End-to-end original symmetric physical-state receiver
+
+check_loewner_stationary_pipeline.py consumes the original
+check_music_joint_stationary.estimate/coeff/tail and
+check_loewner_rank_guard_basis.candidates/intersects, not a parallel
+moment or subdivision implementation. It starts with rational
+physical z in the actual invariant folded chamber (m=3,6,9,12),
+computes h(z)=z(1+z^m)^(-2/m) via the binomial series, uses
+|binom(-2/m,k)|<=1 and an explicit geometric remainder, rounds
+to dyadic 400-bit center with error retained. At physical
+contractions r=1/128,2/128,3/128,4/128 (times -log(r)/B),
+computes original scalar ell(g(r h(z))) from the inverse series.
+With admitted chart radius M=1/2, R=rM and xi=4R^m<1,
+the inverse-series derivative bound is
+  Lip(g) <= 2/(1-xi)+2m xi/(1-xi)^2
+by A_k<=2*4^k. Propagate chart uncertainty using 2 Lip(g) r e_w
+and include the inverse-series tail and injected reading error.
+Receiver uses only (m,M,contractions,reading centers/radii), not
+the hidden physical z. Scale contractions by M to estimate
+moments of w/M, outward-round to 96-bit intervals, then use the
+original rank-independent candidate subdivision. Retain the full
+outer union of b-cells, the moment intervals, all observations
+and cost. Admit closure only when each normalized folded-coordinate
+width <=1/32 (declared illustrative consumer tolerance).
+Unit cost per reading, fixed four-sample policy; insufficient
+budget retains acquired readings and returns no recovered state.
+No minimal cost or adaptive optimum claim. For high noise
+retain evidence and refuse closure, not guess a point. Inconsistent
+outer set is model-relative refusal. The receiver is implemented
+for this symmetric folded carrier; reflection orientation and
+invisible class require their distinct references as before.
+
+Executed exact local 12 low-noise closures (error 10^-110),
+12 high-noise refusals (error 10^-3), one three-reading budget
+refusal with all three observations retained. Initial high-noise
+test used 10^-5; one m=3 fixture legitimately closed, so changed
+refusal fixture to 10^-3 rather than artificially rejecting a
+sufficient observation. These are synthetic high-precision
+mathematical readouts, no laboratory precision claim. Actual
+declarations and noise were chosen for diagnostic tests, not
+specified by user. Model analytic tails are part of the proof,
+not established by the fixture count.
+
+### Q4. Actual execution, provenance and remaining proof cut
+
+Local exact scripts matched repository Git blobs:
+check_loewner_finite_history.py 385ad49cdd939067c453c6f4c775c250fb7c8267
+(120 finite candidate controls, 270 tail guards, local guard and
+pair certificates, local-not-global counterexample).
+check_loewner_stationary_pipeline.py 85198f10237011dbd3444558f90a0bb297e57a14
+(12 closures, 12 noise refusals, one retained budget refusal).
+Its local dependency files matched original repository blobs
+4ec9810ee07523d2a4b188381f6a5231ebd6c8d0 and
+b714e160c8d4262670001597fd0df73e9df1b41e. The initial checker
+copy had a single blank-line difference; exact committed version
+was then replayed and verified. Python/SymPy/Fraction only.
+No Agda/Lean/Cargo in environment, no CI or native runtime
+acceptance. New mathematical proofs written above, executable
+producers committed; no new Agda kernel proof claimed this tranche.
+
+Remaining: global finite-prefix guard certification and arbitrary
+multi-driver complete equivalence; interval uncertainty for
+general chart and algebraic input admission; formal analytic
+inverse/primitive/Cauchy/order and Lie polynomial transport;
+original chordal explicit conformal images; chord catalogue,
+voice-leading and mixed DFT kernel acceptance; E8 basis
+minimality and native Fourier runtime on sibling; actual
+costed BIDI experiment selector (the fixed budget policy is
+not a least-cost proof). Existing P fifths and O E8 owners retained.
+No universal music or physics interpretation implied.
