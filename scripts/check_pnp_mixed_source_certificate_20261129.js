@@ -3399,6 +3399,7 @@ function globalAcquire(n,input,cap,frontierFirst=false){
 function unitGeometrySolve(n,input,cap,mode="compact"){
  if(mode==='cube-support-archive-indexed')return exactProductiveAcquire(n,input,cap,0n,'support-archive-indexed');
  if(mode==='cube-support-archive')return exactProductiveAcquire(n,input,cap,0n,'support-archive');
+ if(mode==='cube-support-adaptive-projections')return exactProductiveAcquire(n,input,cap,0n,'support-adaptive-projections');
  if(mode==='cube-support-adaptive')return exactProductiveAcquire(n,input,cap,0n,'support-adaptive');
  if(mode==='cube-support-projected')return exactProductiveAcquire(n,input,cap,0n,'support-projected');
  if(mode==='cube-support-learn')return exactProductiveAcquire(n,input,cap,0n,'support-learn');
@@ -3907,6 +3908,7 @@ if(typeof module!=="undefined"){
   else if(process.argv[2]==="--support-archive")console.log(JSON.stringify(module.exports.supportArchiveCampaign()));
   else if(process.argv[2]==="--support-core")console.log(JSON.stringify(module.exports.supportCoreCampaign()));
   else if(process.argv[2]==="--support-demand")console.log(JSON.stringify(module.exports.supportDemandCampaign()));
+  else if(process.argv[2]==="--projection-race")console.log(JSON.stringify(module.exports.adaptiveProjectionRaceCampaign()));
   else if(process.argv[2]==="--support-adaptive")console.log(JSON.stringify(module.exports.adaptiveProductiveCampaign()));
   else if(process.argv[2]==="--support-projected-policy")console.log(JSON.stringify(module.exports.projectedProductiveCampaign()));
   else if(process.argv[2]==="--support-projection")console.log(JSON.stringify(module.exports.supportProjectionCampaign()));
