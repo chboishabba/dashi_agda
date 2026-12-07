@@ -1427,7 +1427,7 @@ function adaptiveProductiveCampaign(){
 }
 
 function projectedProductive(n,Q,x,B,packed=false){
- const H=Q.F.slice(0,-1),bucketed=packed==='bucketed',restricted=packed==='restricted'||packed==='restricted-reverse'||bucketed,domain=restricted?Q.repair.map(Math.abs):null,P=supportObstructionProjection(n,H,x,B,seq(n).map(i=>i+1),domain,bucketed);let seeds=0;
+ const H=Q.F.slice(0,-1),bulkReverse=packed==='bucketed-sparse-reverse',bucketed=packed==='bucketed'||bulkReverse,restricted=packed==='restricted'||packed==='restricted-reverse'||bucketed,domain=restricted?Q.repair.map(Math.abs):null,P=supportObstructionProjection(n,H,x,B,seq(n).map(i=>i+1),domain,bucketed);let seeds=0;
  const sparse=(packed==='sparse'||restricted)?P.obstructSparse(Q.repair.map(Math.abs)):null;
  const packedDead=packed===true?P.obstructSeeds(Q.repair.map(Math.abs)):null;
  for(let l of Q.repair){B.pay(n+1);ck(!valid([[l]],x),"repair seed");let j=seeds++;let k=bit(Math.abs(l));if(!(sparse?sparse(Math.abs(l)):packed?Boolean(packedDead&(1n<<BigInt(j))):P.obstruct(k))){
@@ -1437,7 +1437,8 @@ function projectedProductive(n,Q,x,B,packed=false){
  // Negative replay recomputes the source projection with reverse
  // elimination order, not producer-supplied factors or a bare flag.
  const R=supportObstructionProjection(n,H,x,B,seq(n).map(i=>n-i),(packed==='restricted-reverse'||bucketed)?domain:null,bucketed);
- for(let l of Q.repair){B.pay(n+1);ck(R.obstruct(bit(Math.abs(l))),"independent reverse elimination")}
+ const reverseSparse=bulkReverse?R.obstructSparse(Q.repair.map(Math.abs)):null;
+ for(let l of Q.repair){B.pay(n+1);ck(reverseSparse?reverseSparse(Math.abs(l)):R.obstruct(bit(Math.abs(l))),"independent reverse elimination")}
  return {status:"NO_PRODUCTIVE",seeds,peak:Math.max(P.peak,R.peak)}
 }
 function projectedProductiveCampaign(){
@@ -1722,8 +1723,8 @@ function supportDemandCampaign(){
     if(cube==='support-adaptive'){
      z=adaptiveProductive(n,Q,x,B);stats.adaptiveAttempts=(stats.adaptiveAttempts??0)+z.attempts.length;stats.adaptiveWork=(stats.adaptiveWork??0)+z.work;stats.adaptiveArms=stats.adaptiveArms??{};if(z.arm)stats.adaptiveArms[z.arm]=(stats.adaptiveArms[z.arm]??0)+1;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked adaptive no productive extension',work:cap-B.left,stats}}
-    }else if(cube==='support-projected'||cube==='support-projected-packed'||cube==='support-projected-sparse'||cube==='support-projected-restricted'||cube==='support-projected-restricted-reverse'||cube==='support-projected-bucketed'){
-     z=projectedProductive(n,Q,x,B,cube==='support-projected-bucketed'?'bucketed':cube==='support-projected-restricted-reverse'?'restricted-reverse':cube==='support-projected-restricted'?'restricted':cube==='support-projected-sparse'?'sparse':cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
+    }else if(cube==='support-projected'||cube==='support-projected-packed'||cube==='support-projected-sparse'||cube==='support-projected-restricted'||cube==='support-projected-restricted-reverse'||cube==='support-projected-bucketed'||cube==='support-projected-bucketed-sparse-reverse'){
+     z=projectedProductive(n,Q,x,B,cube==='support-projected-bucketed-sparse-reverse'?'bucketed-sparse-reverse':cube==='support-projected-bucketed'?'bucketed':cube==='support-projected-restricted-reverse'?'restricted-reverse':cube==='support-projected-restricted'?'restricted':cube==='support-projected-sparse'?'sparse':cube==='support-projected-packed');stats.projectionSeeds=(stats.projectionSeeds??0)+z.seeds;stats.projectionPeak=Math.max(stats.projectionPeak??0,z.peak);
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked projected no productive extension',work:cap-B.left,stats}}
     }else if(cube==='component'||cube==='component-incremental'){
      z=componentProductive(n,Q,x,B,componentIndex);if(componentIndex)Object.assign(stats,componentIndex.stats());stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
