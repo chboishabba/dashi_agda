@@ -102,5 +102,59 @@ function campaign(K,Mix){
  }
  return {cases,invalid,maxSteps,maxExtent,states:P.states.length,alphabet:P.tags.length,rules:P.rules.size,program:d.program.length}
 }
-module.exports={compiler,decoderProgram,execute,campaign};
+
+// Admitted primitive ABI: exact row count and independent frame update.
+// All relative positions include H at zero and Z at the last cell.
+function primitiveExpectation(op,frame,regs,io){
+ const z=frame.length-1,a=frame.slice(),k=op[0];
+ if(k==="jmp"||k==="halt")return {frame:a,steps:1,next:k==="jmp"?"exec/"+op[1]:op[1]};
+ const header=k==="read"?"I":k==="emit"?"O":"R/"+op[1];
+ let j=a.indexOf(header)+1;
+ if(j===0)throw Error("missing header");
+ if(k==="inc"||k==="dec"){
+  while(a[j]==="U")j++;
+  if(k==="inc"){
+   if(a[j]==="."){a[j]="U";return {frame:a,steps:2*j+1,next:"exec/"+op[2]}}
+   a.splice(j,0,"U");return {frame:a,steps:2*z+3,next:"exec/"+op[2]}
+  }
+  if(a[j-1]===header)return {frame:a,steps:2*j+1,next:"exec/"+op[2]};
+  a[j-1]=".";return {frame:a,steps:2*j+1,next:"exec/"+op[3]}
+ }
+ if(k==="read"){
+  while(a[j].startsWith("M")&&io.includes(a[j].slice(1)))j++;
+  const symbol=a[j]==="O"?"EOF":a[j],next=op[1][symbol];
+  if(next===undefined)throw Error("inadmissible read");
+  if(symbol!=="EOF")a[j]="M"+a[j];
+  return {frame:a,steps:2*j+1,next:"exec/"+next}
+ }
+ if(k==="emit"){a[z]=op[1];a.push("Z");return {frame:a,steps:2*z+3,next:"exec/"+op[2]}}
+ throw Error("unknown primitive")
+}
+function primitiveRowCampaign(){
+ const ck=(x,m)=>{if(!x)throw Error(m)},regs=["a","b"],io=["0","1","e"],ops=[
+  ["inc","a",1],["inc","b",1],["dec","a",1,2],["dec","b",1,2],
+  ["read",{"0":1,"1":2,e:1,EOF:2}],["emit","e",1],["jmp",1],["halt","DONE"]
+ ];
+ let cases=0,steps=0,maxExtent=0,counts={};
+ for(const op of ops){
+  const P=compiler([op,["halt","DONE"],["halt","REJECT"]],regs,io);
+  for(let a=0;a<=3;a++)for(let ad=0;ad<=2;ad++)for(let b=0;b<=3;b++)for(let bd=0;bd<=2;bd++)
+  for(const input of [[],["0"],["M0","1"],["M1","Me"],["M0","M1","e"]])
+  for(const output of [[],["e","1"]]){
+   const frame=["H","R/a",...Array(a).fill("U"),...Array(ad).fill("."),"R/b",...Array(b).fill("U"),...Array(bd).fill("."),"I",...input,"O",...output,"Z"];
+   const want=primitiveExpectation(op,frame,regs,io),tape=frame.slice();let q="exec/0",h=0,t=0,extent=frame.length-1;
+   do{
+    const rule=P.rules.get(q+"|"+(tape[h]??"_"));ck(!!rule,"missing emitted row");
+    tape[h]=rule[1];q=rule[0];h+=rule[2];t++;extent=Math.max(extent,h);
+    ck(h>=0&&t<=2*want.frame.length+2,"primitive escaped admitted bound");
+   }while(!q.startsWith("exec/")&&!["DONE","REJECT","FAULT"].includes(q));
+   ck(q===want.next&&h===0&&t===want.steps&&JSON.stringify(tape)===JSON.stringify(want.frame),"primitive exact correspondence "+JSON.stringify({op,frame,q,h,t,want,tape}));
+   ck(extent===want.frame.length-1&&t<=2*extent+1,"exact high-water bound");
+   cases++;steps+=t;maxExtent=Math.max(maxExtent,extent);counts[op[0]]=(counts[op[0]]||0)+1;
+  }
+ }
+ return {cases,steps,maxExtent,counts}
+}
+
+module.exports={compiler,decoderProgram,execute,campaign,primitiveExpectation,primitiveRowCampaign};
 if(require.main===module){const M=require('./check_pnp_mixed_source_certificate_20261129.js');console.log(JSON.stringify(campaign(require('./check_pnp_section103_full_circuit_hit_20261202.js')(M),M)))}
