@@ -29,6 +29,17 @@ def dispatch(kind,*args,**kwargs):
         if any(sg(S.simplify(1-z*S.conjugate(z)))<=0 for z in (x,y)):
             raise ValueError('physical open-disk admission')
         return decide(drivers,chart_factors(drivers,boundary_roots(drivers)),x,y,**kwargs)
+    if kind=='history-metric':
+        from check_loewner_chart_admission import validate,chart_coefficients
+        from check_loewner_history_metric import compare_balls
+        drivers,left,right,tolerance=args
+        drivers=validate(drivers)
+        N=kwargs.pop('N',64);bits=kwargs.pop('bits',192)
+        if not isinstance(N,int) or not 2<=N<=512 or not isinstance(bits,int) or not 64<=bits<=2048:
+            raise ValueError('metric coefficient budget')
+        A,h=chart_coefficients(drivers,N,bits)
+        result=compare_balls(A,h,left,right,tolerance,**kwargs)
+        return result['status'],result
     if kind=='cost-plan':
         from check_loewner_constructive_consumer import plan
         result=plan(*args,**kwargs)
@@ -90,7 +101,7 @@ def bounded_call(fn,args=(),kwargs=None,seconds=30,memory_mb=1024,receipt_bytes=
 
 
 def supervised(kind,*args,seconds=30,memory_mb=1024,receipt_bytes=2**20,**kwargs):
-    if kind not in ('inverse','chart-history','physical-history','cost-plan'):
+    if kind not in ('inverse','chart-history','physical-history','history-metric','cost-plan'):
         return 'invalid','unsupported operation'
     return bounded_call(dispatch,(kind,)+args,kwargs,seconds,memory_mb,receipt_bytes)
 
@@ -113,5 +124,12 @@ def main():
     assert bounded_call(fixture,('invalid',),seconds=5)[0]=='invalid'
     assert supervised('bad')[0]=='invalid'
     assert supervised('cost-plan',[(0,0),(1,1)],[(1,[(0,0),(1,1)])],0,seconds=5)[0]=='plan'
-    print('PASS 8 worker normal, memory, wall, receipt, crash, invalid and actual cost-plan controls')
+    import sympy as S
+    from fractions import Fraction as Q
+    from check_loewner_chart_admission import Ball
+    D=[(S.S.One,S.S.One)]
+    w=Ball((Q(1,128),Q(1,512)),Q(1,2**48));v=Ball((w.c[0],-w.c[1]),w.e)
+    result=supervised('history-metric',D,w,v,Q(1,1000),N=32,bits=128,budget=17,seconds=10)
+    assert result[0]=='within-tolerance',result[0]
+    print('PASS 9 worker controls including actual metric dispatch')
 if __name__=='__main__':main()
