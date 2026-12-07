@@ -1,5 +1,6 @@
 import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.DigammaSeries
 import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 
 /-! Actual reflected Gamma phase derivative, using the already proved
 PNT+ all-nonpole digamma series (pin 471f10c8). Classical digamma series
@@ -62,5 +63,26 @@ theorem digamma_reflected_im_nonneg (x y d : ℝ) (hx : 0 ≤ x)
     (fun n => imagTerm_compare x y d hx hy hd n) h1.summable)
   rw [h1.tsum_eq,h2.tsum_eq] at H
   linarith
+
+-- Once the actual continuous log-Gamma phase is connected to its
+-- derivative, the reflected defect is nonnegative and increasing.
+-- The phase derivative is the explicit remaining analytic seam.
+theorem reflected_phase_mono (x y : ℝ) (hx : 0 ≤ x) (hy : 0 < y)
+    (G : ℝ → ℝ)
+    (hG : ∀ t : ℝ, HasDerivAt G
+      (digamma ((t:ℂ)+(y:ℂ)*I)).im t) :
+    MonotoneOn (fun d : ℝ => 2*G x-G (x+d)-G (x-d)) (Set.Ici 0) := by
+  have H (d : ℝ) : HasDerivAt (fun d : ℝ => 2*G x-G (x+d)-G (x-d))
+      ((digamma (((x-d:ℝ):ℂ)+(y:ℂ)*I)).im -
+        (digamma (((x+d:ℝ):ℂ)+(y:ℂ)*I)).im) d := by
+    have h1 := (hG (x+d)).comp d ((hasDerivAt_id d).const_add x)
+    have h2 := (hG (x-d)).comp d ((hasDerivAt_id d).const_sub x)
+    convert (((hasDerivAt_const d (2*G x)).sub h1).sub h2) using 1 <;> ring
+  apply monotoneOn_of_deriv_nonneg (convex_Ici 0)
+  · exact (fun d => (H d).differentiableAt : Differentiable ℝ _).continuous.continuousOn
+  · exact (fun d => (H d).differentiableAt : Differentiable ℝ _).differentiableOn
+  · intro d hd
+    rw [(H d).deriv]
+    exact digamma_reflected_im_nonneg x y d hx hy (interior_subset hd)
 
 end Dashi.GRHEPBMORGammaDefectExact
