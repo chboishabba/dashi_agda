@@ -863,3 +863,19 @@ adaptiveQuadraticExcess = ℚRing.solve-∀
 trueScoreContactSquare : ∀ a b →
   (a + b) * (a + b) ≡ a * a + Pullback.two * a * b + b * b
 trueScoreContactSquare = ℚRing.solve-∀
+
+
+------------------------------------------------------------------------
+-- P.34: soft feedback numerator and positive-contraction energy slack.
+-- Actual compact Wilson covariance and annealed estimates are in the
+-- P.34 ordinary mathematical source; these are scalar algebra only.
+------------------------------------------------------------------------
+
+softRidgeFeedbackNumerator : ∀ a b d →
+  b * b * (a + d) - b * b * a ≡ b * b * d
+softRidgeFeedbackNumerator = ℚRing.solve-∀
+
+colourContractionEnergySlack : ∀ x t →
+  x * x - (x - t * x) * (x - t * x) - (t * x) * (t * x)
+  ≡ Pullback.two * t * (1ℚ - t) * x * x
+colourContractionEnergySlack = ℚRing.solve-∀

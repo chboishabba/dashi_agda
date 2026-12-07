@@ -1577,5 +1577,20 @@
     "verification": "local exact finite controls passed; ordinary proof and scalar Agda source-written only",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P34": {
+    "entry": "aafd91968925463ee35285146c870858fc7c31c2",
+    "proof": "Docs/physics/YMClayTerminalColourSoftFeedback20261207.md",
+    "regression": "scripts/check_ym_colour_soft_feedback.py",
+    "scriptBlob": "351ca69673589ab1906cc8d8d1015606c22c5360",
+    "checks": 344935,
+    "obstruction": "actual SU2 one-link near-null normalized feedback beta m does not vanish on all frozen boundaries; original sparse-action frustration estimate",
+    "colour": "actual independent-colour good true-score floor, annealed soft/ridge feedback and fixed-order contact rows; includes stationary six colours",
+    "fullPinned": "annealed gauge block reduction to local unit directions; fixed microscopic cells and compact beta only",
+    "lift": "growing local nonlinear Haar-preserving ridge sweeps, Euclidean approximate normal equations on same original law",
+    "remainingB": "full growing physical-cell inverse-weighted feedback; generated multi-contact rows; physical retained variance/IR and thermal or direct P45",
+    "verification": "exact matching local regression passed; ordinary proofs and scalar Agda written, not independently or kernel accepted",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
