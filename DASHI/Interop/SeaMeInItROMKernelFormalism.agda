@@ -54,6 +54,14 @@ data FieldKind : Set where
   pressureField : FieldKind
   shearField : FieldKind
   supportField : FieldKind
+  strainField : FieldKind
+  slipField : FieldKind
+  frictionField : FieldKind
+  clearanceField : FieldKind
+  thermalField : FieldKind
+  dynamicStandoffField : FieldKind
+  softTissueField : FieldKind
+  silhouetteField : FieldKind
 
 data CompressionKind : Set where
   hypervoxel : CompressionKind
@@ -267,19 +275,33 @@ record SeaMeInItROMKernelSurface : Set₁ where
 
 open SeaMeInItROMKernelSurface public
 
+-- The surface already indexes each result by the actual predecessor.
+-- Do not accept a parallel collection of unrelated copies as a witness.
 record PipelineOrderWitness
     (surface : SeaMeInItROMKernelSurface) : Set₁ where
-  field
-    carrierToBasis : BodyCarrier
-    basisToROM : KernelBasis carrierToBasis
-    romToFields : ROMOperator carrierToBasis basisToROM
-    fieldsToSeams : SeamGraph carrierToBasis
-    seamsToPanels : SeamCutPanelization carrierToBasis fieldsToSeams
-    panelsToManufacturing :
-      ManufacturingReceipt carrierToBasis fieldsToSeams seamsToPanels
-    sameBody : carrierToBasis ≡ body surface
+  constructor pipelineOrderWitness
 
-open PipelineOrderWitness public
+  carrierToBasis : BodyCarrier
+  carrierToBasis = body surface
+
+  basisToROM : KernelBasis carrierToBasis
+  basisToROM = basis surface
+
+  romToFields : ROMOperator carrierToBasis basisToROM
+  romToFields = rom surface
+
+  fieldsToSeams : SeamGraph carrierToBasis
+  fieldsToSeams = seamGraph surface
+
+  seamsToPanels : SeamCutPanelization carrierToBasis fieldsToSeams
+  seamsToPanels = panelization surface
+
+  panelsToManufacturing :
+    ManufacturingReceipt carrierToBasis fieldsToSeams seamsToPanels
+  panelsToManufacturing = manufacturing surface
+
+  sameBody : carrierToBasis ≡ body surface
+  sameBody = refl
 
 record NonPromotionCertificate
     (surface : SeaMeInItROMKernelSurface) : Set where
