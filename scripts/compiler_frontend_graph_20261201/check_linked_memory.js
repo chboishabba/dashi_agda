@@ -45,6 +45,7 @@ if(require.main===module){
      assert.equal(held.status,"live_prefix");same(held,C.evaluate(f[kind],input,held.source_steps));
     }
     const got=run("resume","widecfg",ck,"10000",String(1n<<8192n)),v=run("verify","widecfg",ck);
+    if(kind==="recursive"&&input[0]===32){const direct=stem+".direct.ck";run("init","widecfg",direct,w);run("resume","widecfg",direct,"10000",String(1n<<8192n));assert.deepEqual(fs.readFileSync(direct),fs.readFileSync(ck));}
     same(got,C.evaluate(f[kind],input,10000));same(v,got);assert.equal(v.microclock,got.microclock);
     records.push({kind,input,steps:got.source_steps,clock:got.microclock,frames:part.stack.length});
    }
