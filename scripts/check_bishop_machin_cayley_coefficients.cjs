@@ -1,0 +1,33 @@
+// Johl Brown / DASHI: original Machin atan coefficients and imaginary
+// signed-factorial composition. Classical formal power series identity.
+// Independent exact rational composition, not a Bishop kernel receipt.
+function audit(){
+ const gcd=(a,b)=>{a=a<0n?-a:a;while(b){[a,b]=[b,a%b]}return a<0n?-a:a};
+ const q=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(!b)throw Error("zero denominator");if(b<0n){a=-a;b=-b}const g=gcd(a,b);return [a/g,b/g]};
+ const add=(a,b)=>q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),neg=a=>q(-a[0],a[1]),mul=(a,b)=>q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>q(a[0]*b[1],a[1]*b[0]),sub=(a,b)=>add(a,neg(b));
+ const equal=(a,b)=>a[0]===b[0]&&a[1]===b[1],le=(a,b)=>a[0]*b[1]<=b[0]*a[1],abs=a=>a[0]<0n?neg(a):a;
+ const zero=[q(0),q(0)],one=[q(1),q(0)],i=[q(0),q(1)],plus=(a,b)=>[add(a[0],b[0]),add(a[1],b[1])],times=(a,b)=>[sub(mul(a[0],b[0]),mul(a[1],b[1])),add(mul(a[0],b[1]),mul(a[1],b[0]))],scale=(a,r)=>a.map(x=>mul(x,r)),eq=(a,b)=>a.every((x,j)=>equal(x,b[j]));
+ const ok=(b,m)=>{if(!b)throw Error(m)},N=64;
+ const atan=Array.from({length:N+1},(_,j)=>j%2?scale(i,q((j%4===1?2:-2),j)):zero);
+ const convolution=(a,b)=>a.map((_,n)=>{let t=zero;for(let j=0;j<=n;j++)t=plus(t,times(a[j],b[n-j]));return t});
+ let power=Array.from({length:N+1},(_,j)=>j?zero:one),composed=power.slice(),factorial=1n;
+ for(let k=1;k<=N;k++){power=convolution(power,atan);factorial*=BigInt(k);composed=composed.map((x,j)=>plus(x,scale(power[j],q(1,factorial))))}
+ let c=one;const expected=[c];for(let n=1;n<=N;n++){c=times(i,c);expected.push(scale(c,q(2)))}
+ for(let n=0;n<=N;n++)ok(eq(composed[n],expected[n]),"literal composition degree "+n);
+ let recurrence=0;for(let n=0;n<N-1;n++){ok(eq(plus(scale(composed[n+2],q(n+2)),scale(composed[n],q(n))),scale(times(i,composed[n+1]),q(2))),"cleared recurrence");recurrence++}
+ const pow=(x,n)=>{let a=q(1);while(n--)a=mul(a,x);return a};
+ const evalPoly=(c,x)=>c.reduceRight((a,b)=>plus(scale(a,x),b),zero);
+ const bounds=[];for(const d of [5,239]){
+  const t=q(1,d),t2=mul(t,t),den=add(q(1),t2),target=[div(sub(q(1),t2),den),div(mul(q(2),t),den)];
+  const value=evalPoly(composed,t),tail=div(mul(q(2),pow(t,N+1)),sub(q(1),t));
+  ok(value.every((x,j)=>le(abs(sub(x,target[j])),tail)),"exact geometric tail");
+  // Uniform absolute majorant at radius R=1/2:
+  // 2 sum R^(2j+1)/(2j+1) <= 4/3 < 2, exp(2) < 9.
+  // Hence absolute-composition tail at t <= 9*(2t)^(N+1).
+  const majorant=mul(q(9),pow(mul(q(2),t),N+1));
+  bounds.push({denominator:d,degree:N,geometricTail:tail.map(String),compositionTail:majorant.map(String)});
+ }
+ return {coefficients:N+1,recurrence,bounds};
+}
+if(require.main===module)console.log(JSON.stringify(audit(),null,2));
+module.exports={audit};
