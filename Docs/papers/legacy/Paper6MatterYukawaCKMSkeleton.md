@@ -12,6 +12,10 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Weak-basis path comparison (third pass, 7 December)
+A sequence of metric-preserving rechart maps can be compared by the [typed contextual path theorem](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) only if the actual composite maps agree on reachable local squares. In particular independent diagonalizations do not establish a common weak basis, and endpoint eigenvalues do not identify mixing phases or intermediate eigenvectors. Retain the kinetic congruence, actual source mass matrices and complex phase. The theorem adds no new physical CKM prediction.
+
+
 ### Exact kinetic-metric congruence (7 December)
 The [shared metric proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#9-preservation-of-the-actual-metric-under-rechart) shows M'v=lambda G'v iff M(Uv)=lambda G(Uv), where M'=U*MU and G'=U*GU. Actual normalized overlaps obey v*G'w=(Uv)*G(Uw). Thus the two-sector mixing matrix must be built on one kinetic metric and weak basis, or an actual metric-preserving bridge, not an independently normalized coordinate comparison. The existing cubic rank/inertia and finite SVD owners are unchanged. Physical residue, metric, complex phase, calibrated action and observed mass comparison remain uninhabited. Exact finite congruence controls accompany the proof, not an empirical prediction.
 

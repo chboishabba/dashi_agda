@@ -12,6 +12,10 @@ The revived source-preserving manuscript separately carries W101 joint Airy and 
 
 ## Main results and proof dependencies
 
+### Finite chart versus actual source dynamics (third pass, 7 December)
+The [contextual chart proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) distinguishes reversible coordinate change, admitted local square and physical evolution. The revived gravity manuscript retains W102 and its scalar/turning/forced-range obligations; a finite cube does not prove those physical estimates.
+
+
 ### W102 independent gravity receiver (7 December)
 The revived Paper2 now includes W102 localized outer flux and original vector energy/non-turning forced estimates. Preserve the original finite GR carrier and the distinct F8 source/clock; a conditional joint a priori bound is not an actual nonlinear compatible evolution. See [revived draft](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) and [relative row proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
 

@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December third manuscript pass
+
+[Shared P23 weighted action and typed path proof §§10–11](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) integrated into numbered manuscript bodies and TOE Markdown/TeX. Latest actual selected CPU, periodic-pressure, prime/cube and six-lane source results integrated at inspected scope. No native/physical promotion. Paper11 canonical owner stays #1548.
+
 ## 7 December second whole-family cut
 
 The [relative-row, dissipation-defect and metric proof](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) and [current roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md) contract the shared physical analytic inputs; original NS/YM Schur owner retained. Paper2 W102, Paper3 selected plan, Paper9 CPU acceptance, Papers5/6/10 metric and selected arithmetic source, Papers7/8 wide history, and the dedicated integrated Markdown/TeX manuscript consume the new material. Paper11 remains canonical on #1548. No kernel, physical or universal theorem promotion.

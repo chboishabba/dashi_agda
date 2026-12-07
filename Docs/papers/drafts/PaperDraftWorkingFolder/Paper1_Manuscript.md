@@ -18,6 +18,11 @@ The relative observation theorem supplies a quantitative analytic receiver, cond
 
 ## 1. Introduction
 
+### Actual pair budget and contextual typed coherence (third pass, 7 December)
+
+On the actual P23 pair source, W=|f(x)-f(y)|²/2, r=E W and B=E[W Delta_+] give V>=r exp(-B/(2r)) by normalized weighted Jensen. A uniform B on actual collapsing low states forces r→0 when the two-ended prediction loss tends to zero; the same retained strict window and selected physical correspondence remain necessary. On the existing typed cube, finite ideal paths normalize by adjacent swaps of simultaneously enabled incomparable actions. Actual endpoint diamonds give endpoint equality; add the actual edge cost as an extra coordinate to derive cost equality exactly when each reachable cost diamond agrees. With local cost discrepancy eta the global discrepancy is bounded by n(n-1)eta/2. This does not identify intermediate histories, proof paths or the cost of finding the path. Preserve the original metric, phase, domain, action and clock, and the independent standard-machine acquisition cost. [Source proof §§10–11](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). No new physical TOE or Clay promotion.
+
+
 ### Relative signed row and same-source defects (7 December, second pass)
 
 The existing NS/YM Schur owner and the [new relative-row proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) derive visibility alpha=(g-d)^2/(g^2+b^2) from the actual residual and mixed row bounds on the spectral band D<=d<g. Combined with the same-transfer window, this gives a conditional exclusion without demanding an all-residual inverse. The original NS signed critical-output defect is dominated by the actual dissipation excess, mu<=32 K E0 xi. This ties the analytic residual to the actual continuum source rather than a formal quotient alone. On matched kinetic carriers, G'=U*GU, M'=U*MU preserve generalized eigenvalues and normalized overlaps; the source map must be an actual isometry for the transported metrics. On the GR joint forced receiver an a priori complementary-row estimate does not establish surjectivity. The same-source physical net, action, domain and clock, actual row producers and universal computational cost are still independent obligations. No physical TOE promotion.

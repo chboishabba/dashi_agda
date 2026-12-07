@@ -12,6 +12,10 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ## Main results and proof dependencies
 
+### Typed functorial comparison, not label commutation (third pass, 7 December)
+Use the [contextual typed ideal-path proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) on actual admitted product/sector maps only: distinct source vertices and actual two-order domains, each local diamond on the actual map. The path endpoint theorem is not identity of proof paths, braided monodromy or a construction of the localized transportable sector category. Preserve the existing tensor, conjugate, faithful fibre functor and actual physical net conditions; metric isometry under the original charts remains separate.
+
+
 ### Metric and functor compatibility under rechart (7 December)
 A faithful product/sector intertwiner must preserve the actual Hilbert inner product, not just labels. For an invertible chart U and original G>0, G'=U*GU identifies the two metric spaces isometrically; adjoints and projection/Schur estimates transform accordingly. See [metric-relative proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#9-preservation-of-the-actual-metric-under-rechart). This clarifies how the original cubic/norm symmetry and Paper4 Hilbert constructions may feed the DHR/DR receiver, but does not instantiate localized transportable sectors, tensor/conjugate equations or the faithful physical fibre functor. Do not identify the adopted YM donor's local fields with a newly constructed DASHI net.
 
