@@ -43,8 +43,8 @@ inline Input decode(const W::Bytes& bytes){
         return e;
     };
     for(std::size_t i=0;i<len;++i){
-        T::Row row{};row.op=static_cast<T::Op>(n(static_cast<unsigned>(T::Op::halt)));
-        row.dst=n(1000000);row.a=n(1000000);row.b=n(1000000);row.literal=static_cast<unsigned>(n(255));
+        T::Row row{};row.op=static_cast<T::Op>(n(static_cast<unsigned>(T::Op::storeIndexed)));
+        row.dst=n(1000000);row.a=n(1000000);row.b=n(1000000);row.literal=static_cast<unsigned>(n(256));
         row.yes=edge();row.no=edge();x.program.push_back(std::move(row));
     }
     require(c.p==w.size()&&encode(x)==bytes,"noncanonical CFG wire");
