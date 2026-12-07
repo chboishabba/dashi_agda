@@ -182,7 +182,7 @@ function buildRecurrent(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Decode,Publish,
  const tags=[...extra,...DB.tags,...DC.tags,...TP.tags.flatMap(s=>["U","T","D"].map(m=>s+"@"+m)),"Q/inc","Q/incEnd","Q/source","Q/new","Q/copied","Q/right",
  ...[...extra,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ"].map(s=>"Q/mark:"+s)];
  ck(Array.isArray(F.controlStates)&&F.controlStates.includes(F.entry),"finite composed inventory");
- const L=local(F,A.frame([]).slice(0,-2),tags,options.b===undefined?0:{b:options.b}),M=Arc.compile(L,{symbolic:true});
+ const L=local(F,A.frame([]).slice(0,-2),tags,options.b===undefined?0:{b:options.b}),M=options.indexed?Arc.compileIndexed(L):Arc.compile(L,{symbolic:true});
  return {L,M,shared:!!shared,clock};
 }
 function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,mode="success",options={}){
@@ -243,5 +243,33 @@ function localInventoryCampaign(){
  }return rows
 }
 
-module.exports={local,run,checkpoint,freezeDecision,decisionFreezeCampaign,localInventoryCampaign,buildRecurrent,campaign};
+
+ // §92: exact indexed dispatch on ONE original composed local table.
+ // Sample global rows, then compare actual physical prefix and
+ // checkpoint through the first prepared gate entry. No full recurrence.
+ function indexedRecurrentEntryCampaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish){
+  const M={states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return [1,a,0]}};
+  const {L,M:A}=buildRecurrent(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Decode,Publish,"success",
+    {machine:M,b:101,clock:{c:1,d:0}});
+  const I=Arc.compileIndexed(L),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  let stateRoundtrips=0,rowChecks=0;
+  const states=[0,1,2,3,4,5,8,12,17,20,24,28,I.stateCount-1];
+  for(let q=0;q<I.stateCount;q+=7919)states.push(q);
+  for(const q of new Set(states)){
+   const Q=I.decodeState(q);ck(I.encodeState(Q)===q,"actual state roundtrip");stateRoundtrips++;
+   for(const w of [0,1,2,3,4,5,7,11,17,31,I.symbolCount-1])for(let b of [0,1,2]){
+    let r=I.step(q,w,b),x=A.dispatch(Q,I.decodeSymbol(w),b);
+    ck(eq(x,[I.decodeState(r[0]),I.decodeSymbol(r[1]),r[2],r[3]]),"actual numeric product row");rowChecks++
+   }
+  }
+  const word=[0,1],stop=({q})=>q[0]==="sub"&&q[1].startsWith("chain/outer/base/A/");
+  const x=run(A,word,Index,2000000,null,stop),y=run(I,word,Index,2000000,null,stop);
+  ck(stop({q:JSON.parse(x.q)})&&stop({q:JSON.parse(y.q)}),"original prepared gate entry");
+  ck(eq(checkpoint(x,word),checkpoint(y,word)),"original numeric/symbolic checkpoint");
+  return {localStates:L.states.length,localSymbols:L.data.length+2,productStates:I.stateCount,productSymbols:I.symbolCount,
+   possibleRows:String(BigInt(I.stateCount)*BigInt(I.symbolCount)*3n),stateRoundtrips,rowChecks,
+   entry:{q:JSON.parse(x.q),t:x.t,h:x.h,cursor:x.cursor,extent:x.extent,checkpointRuns:checkpoint(x,word).runs.length}};
+ }
+
+module.exports={indexedRecurrentEntryCampaign,local,run,checkpoint,freezeDecision,decisionFreezeCampaign,localInventoryCampaign,buildRecurrent,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require("./check_pnp_physical_archive_join_bridge.js"),require("./check_pnp_physical_gate_cnf.js"),require("./check_pnp_physical_selector_decode.js"),require("./check_pnp_physical_tableau_join.js"),require("./check_pnp_physical_clocked_tableau.js"),require("./check_pnp_physical_nested_template_producer.js"),require("./check_pnp_terminal_archive_compiler.js"),require("./check_pnp_physical_gate_template_bridge.js"),require("./check_pnp_physical_template_clock_tableau_bridge.js"),require("./check_pnp_physical_guarded_selector.js"),require("./check_pnp_physical_mismatch_template.js"),require("./check_pnp_physical_archive_outer_bridge.js"),require("./check_pnp_physical_interval_tape.js"),require("./check_pnp_physical_selector_decode_bridge.js"),require("./check_pnp_physical_archive_publish_bridge.js"),process.argv[2]??"success")));
