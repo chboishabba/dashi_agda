@@ -399,3 +399,37 @@ module FunctionalMotif where
     w ≡ andB a b
   gateOutputExact a b z w s h k with gateUnique a b z w s h k
   ... | _ , (e , _) = e
+
+
+  -- Full support is a signed Boolean fibre. The same reference sign
+  -- is kept across all gates and all coordinates.
+  reference : Bool → TriTruth
+  reference false = tri-mid
+  reference true = tri-high
+
+  signedBit : Bool → Bool → TriTruth
+  signedBit h b = F.triMul (reference h) (F.triAdd tri-mid (bit b))
+
+  open import Data.Empty using (⊥)
+  signedBitNonzero : ∀ h b → signedBit h b ≡ tri-low → ⊥
+  signedBitNonzero false false ()
+  signedBitNonzero false true ()
+  signedBitNonzero true false ()
+  signedBitNonzero true true ()
+
+  signedBitReopen : ∀ h b →
+    F.triAdd (F.triMul (reference h) (signedBit h b)) tri-high ≡ bit b
+  signedBitReopen false false = refl
+  signedBitReopen false true = refl
+  signedBitReopen true false = refl
+  signedBitReopen true true = refl
+
+  import DASHI.Foundations.TernaryGolay.ExplicitCode729 as Golay
+  import DASHI.Foundations.TernaryGolay.TernaryGolayWeightEnumerator as Weight
+
+  -- Consume the original actual weight enumerator, not an assumed
+  -- general MacWilliams theorem or identification with arbitrary codes.
+  originalGolayFullSupport :
+    Golay.countWeight 12 Golay.allCodewords ≡
+      Weight.coefficient12 Weight.ternaryGolayWeightEnumerator
+  originalGolayFullSupport = Weight.coefficient12Computed
