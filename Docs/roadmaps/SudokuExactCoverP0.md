@@ -43,3 +43,54 @@ constraint is not an uncovered zero-support contradiction.
 
 Native counterpart: chboishabba/slr branch agent/dashi-sudoku-native-20261208.
 No Rust or Agda execution, no CI, no theorem promotion.
+
+
+## Collective/joint contraction cut (2026-12-08)
+
+Source-written:
+- SudokuHallContraction: finite deficiency and tight-set outside exclusion;
+  derive the injection from the completion's all-different assignment and
+  enumerated membership in a neighbourhood. Concrete native mask→enumeration
+  correspondence remains open.
+- SudokuExactCoverContraction.includedFibreExcludesOutside: if support(q)
+  is nonempty and included in support(p), any p-only candidate is excluded.
+  This includes box-line locked candidates and general exact-cover incidences.
+- Native SLR #88: balanced matching producer, checked Hall cuts, bitset
+  alternating reachability, dirty units, four-incidence intersection,
+  common rollback journal, reverse destination neighbourhood reopening.
+  Three separate modes retain baseline, Hall-only and combined comparators.
+
+Independent local arithmetic controls actually executed this turn:
+- 331776 row-permutation boards, 288 valid, exact incidence equivalence.
+- 65536 bipartite 4x4 graphs: 37823 feasible, 27713 deficient, 30380
+  feasible graphs contracted, 89088 unsupported edges removed; exact
+  agreement with all perfect matching supports.
+- 1024 seeded arbitrary candidate masks over all 288 Sudoku completions:
+  690 feasible, 334 infeasible, 917 productive, 17818 removed.
+  No completion set changed; reverse neighbourhood coverage checked on
+  each productive inclusion. These are not real puzzle performance data.
+
+Mathematical proof of alternating characterization: given a perfect
+matching M, an edge i→M(j) extends to a perfect matching iff i=j or j can
+reach i in the directed cell graph. A cycle rotates M; any alternative
+perfect matching decomposes relative to M into cycles. If j cannot reach
+i, the set reachable from j is closed and its neighbourhood is exactly
+its matched digits, giving a tight Hall exclusion certificate. On failed
+augmentation, reached digits have distinct matched predecessors and the
+unmatched root adds one extra cell. Thus the receiver needs only a
+verified cardinality cut, not trust in the matching producer.
+
+Reverse reopening: a restored candidate dirties each incident fibre p.
+Any nonempty unchanged q with support(q) included in support(p) has a
+live candidate in p incident to q. Enumerating these incident q therefore
+reopens every relevant predecessor; changed q are directly dirtied.
+Native sorting, allocations, mask-to-proof transfer, and exact transition
+simulation are still separate acceptance/cost obligations.
+
+Formal state mapping must use Allowed = native live candidates UNION
+already selected candidates; the live bitset alone omits fixed selections.
+The zero-support rule only applies to uncovered constraints.
+No global sufficiency claim: unit matchability and inclusion closure can
+leave interacting cores without a global completion. Next: multi-unit
+separator/joint matching cuts, independent serialized certificate replay,
+native test execution, then real DLX/SAT and bitset performance comparisons.
