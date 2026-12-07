@@ -14,6 +14,8 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ### Same-product algebra and actual sector reconstruction
 
+Original P.42 rooted forest and gauge-redundant auxiliary sector now have a uniform margin, leaving invariant physical cycle sector; this is not an authentic localized DHR category or the generic nonzero algebraic determinant lift. Conditional refresh does not supply a sector intertwiner. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
+
 The original special CM Pfaffian orientation is already recovered. Algebraicity is sign-invariant; the missing generic producer is a nonzero algebraic lift rather than choosing its conventional sign. Conditional triple/pair contraction requires those actual algebraic tensors. Finite anchored sign cubes and original E8 source windows do not produce localized physical sectors. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).
 
 The [six-lane relative determinant square](https://github.com/chboishabba/dashi_agda/blob/4a13daf23b6cb3f75e3f8f20a0239d99d3ef3868/Docs/roadmaps/ClaySixAngularHankel119DenseVariance20261207.md) recovers omega(x,y)omega(x',y') by det(A^T q B)/det q on the actual F-relative middle exterior carrier. Orientation sign is lost, so the square and an abstract Chevalley chart do not provide the orientation-sensitive algebraic correspondence or authentic localized DHR sector. Latest E8 #1579 99659349 and #1580 07cda3bb are separate finite source donors.

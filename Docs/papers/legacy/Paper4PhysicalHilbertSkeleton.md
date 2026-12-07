@@ -14,6 +14,8 @@ A relative Hilbert frame criterion separates bounded band reopening from exact j
 
 ### Relative reconstruction on the actual physical Hilbert space
 
+Actual same-stationary Wilson divergence approximation yields low-band and long-time bounds by spectral projection triangle, and a dense-family relative error/cost sufficient gap receiver. No assertion of density, same physical GNS/OS/Stone or a noncollapsed continuum mark family. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
+
 P.41 exact conditional projection of actual fixed-stencil curvature marks gives local approximants with annealed squared error O(e_beta) and separated projected contact O(e_beta). This is probability-law conditional Hilbert geometry; no physical GNS/OS/Stone transport, arbitrary projection high moments, or full orthogonal correlation decay inferred. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).
 
 The [signed incidence lower comparison](https://github.com/chboishabba/dashi_agda/blob/cfa7821b4329e01b0c4146073a41353e82ac2d60/Docs/proofs/PortfolioShiftSignedIncidence20261207.md) applies to the original conditional probability Hilbert space of selected Wilson marks; incidence-visible vectors have a quantitative norm floor while the incidence kernel needs finer observation. This is not GNS cyclicity for the original physical algebra, OS reflection positivity or Stone dynamics. Retain the original norm, star operation and state and actual completion gates.

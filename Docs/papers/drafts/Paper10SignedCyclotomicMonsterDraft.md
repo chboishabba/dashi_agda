@@ -14,6 +14,8 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ### Original marked action, signed form and oriented arithmetic
 
+Latest original stationary algebraic-input history proof distinguishes exact logarithm comparison and finite ray visits from synchronized native general implementation. No new marked Monster action, authentic intertwiners or general algebraic lift inferred from stationary quotient or original E8 model set. [Original proof and source reconciliation](https://github.com/chboishabba/dashi_agda/blob/research/paper-family-master-endpoint-reconciliation-20261203/Docs/proofs/PortfolioApproximateDivergenceFisher20261207.md).
+
 Latest #1579 fae2f434 recovers original spectral/source matrix transport, three-way exact window and written model-set completeness with 285 cross-coordinate controls. Native scalar order, topology, authentic marked Monster action and intertwiners remain. Exact anchor/cube sign recovery and special CM orientation do not give an algebraic lift in general. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).
 
 Latest #1579 99659349 and #1580 07cda3bb supply finite transported Chevalley/root and joint phase-action source; these are not authentic marked Monster intertwiners. The [relative exterior square](https://github.com/chboishabba/dashi_agda/blob/4a13daf23b6cb3f75e3f8f20a0239d99d3ef3868/Docs/roadmaps/ClaySixAngularHankel119DenseVariance20261207.md) is orientation-even; a sign-sensitive determinant generator and original source action must be retained. No classification or VOA closure inferred.
