@@ -34,6 +34,8 @@ The [actual P32 upper metric](https://github.com/chboishabba/dashi_agda/blob/493
 
 Actual finite conductor coarse-product residual (§34 of [proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) bounds a quadratic projected source only under an actual conditional projection and certified L² tails. It does not apply automatically to F8 differential constraints, gradient products or boundary trace geometry. Keep original scalar/longitudinal joint compatible range and W71 accessible Hessian as independent payments.
 
+The actual separated-mark Gram comparison (§36 of [shared proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) is annealed on Wilson eliminated-link coordinates; it must not substitute for the gravity constrained physical Hessian. No new specialist GR endpoint recovered; original F8 scalar/turning joint range and W71 accessible Hamiltonian/Hessian remain.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [joint-reconstruction example](../ResidualDirectionalArithmeticManuscript20261206.md) shows that matching every proper marginal need not determine a joint relation, even where individual observations are exactly recoverable. This motivates retaining the correlated material/metric residual and actual constraint-preserving boundary relation in source reduction. It does not supply the nonlinear constrained inverse, Einstein–Israel matching, physical stability or work/receiver estimates on the original family.

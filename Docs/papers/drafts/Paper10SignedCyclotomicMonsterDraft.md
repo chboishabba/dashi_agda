@@ -32,6 +32,8 @@ Actual [E8 ambient native first seam chart](https://github.com/chboishabba/dashi
 
 Actual E8 cyclotomic finite evolution and normalizer spectral reversal are source-written, with continuous Hilbert completion at ordinary scope. Coarse products of bounded coefficient pairings admit residual product tolerance (§34), not a Lie automorphism or authentic Monster action. Latest Hodge skew-square trace detects orientation presence, not sign or actual correspondence; keep original marked source.
 
+Latest E8 independent exact algorithm translation receipt and original finite histogram phase marks distinguish actual signed reconstruction from unsigned masses. Actual F-relative determinant-minus reflection filters orientation-free tensor expressions, not actual algebraic correspondence or authentic Monster marked action. No native proof or authentic intertwiner inferred.
+
 ### Signed arithmetic prerequisites and scope
 
 Sections 1 and 3 now integrate the original binary support/sign fibre, the explicit antipodal observer, the integral cyclotomic pullback and the conductor tower. These are coordinate and arithmetic results, not new evidence for the original Monster normalizer selection. General completeness and source attribution are owned by Paper 8 and the [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md).

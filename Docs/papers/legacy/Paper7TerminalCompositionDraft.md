@@ -32,6 +32,8 @@ Latest [Loewner radial chart](https://github.com/chboishabba/dashi_agda/blob/9f5
 
 The actual E8 continuous completion and normalizer reversal preserve conductor energies (unitary only; damping not reversed). Coarse quadratic consumer closes at product tail tolerance (§34), distinct from full state recovery. Latest Loewner #1582 20456350 gives certified rational inverse and clamped optimal opposed sampling, not arbitrary analytic kernel. Preserve native stack reopen/restore and common physical clock.
 
+Latest actual Loewner stationary symmetric future quotient has invisible and reflected classes; chordal finite slit hull and endpoint laws source-written ordinary proof, rotating compact recovery distinct. [E8 algorithm receipt](https://github.com/chboishabba/dashi_agda/blob/d41a2c313ff20c15d6d2ea19dd0509469ec73df5/Docs/receipts/E8NativeSpectralAlgorithms20261207.json) verifies independent translated dyadic decisions, not deployed native acceptance. PNP independent restricted reverse exact source replay; native stack and common clock remain.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [mathematical reconstruction note](../ResidualDirectionalArithmeticManuscript20261206.md) contracts inherited representation dependencies: arbitrary finite recharting, rational cyclic product descent, sectioned completeness, joint-vs-marginal separation and coherent phase histories have written proof bodies. Native acceptance, full analytic/spectral/topological integration and physical common-source closure are still separate. The existing terminal composition remains the owner; these are not new physical inhabitants of its required fields.

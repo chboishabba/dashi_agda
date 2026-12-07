@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December twelfth source pass
+
+[Actual sparse moment and joint mark proofs §§35–37](../proofs/PortfolioRelativeObservationWindowWeld20261207.md); [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md); canonical Paper11 on #1548. Original source and acceptance boundaries retained.
+
 ## 7 December eleventh source pass
 
 [Actual consumer proofs §§31–34](../proofs/PortfolioRelativeObservationWindowWeld20261207.md), new finite-order xi positivity and source-specific residuals, canonical Paper11 actual sparse implementation. See [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md); no terminal promotion.

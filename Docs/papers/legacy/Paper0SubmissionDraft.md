@@ -34,6 +34,8 @@ P32 now removes the regulator for the actual literal raw-link upper Schur metric
 
 [Proof §§31–34](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) extends actual non-grazing correction across scales, exact repeated-score Haar cluster reduction, three-node xi weighted interpolation, and coarse quadratic product tolerance on the actual conductor tower. The latter uses product of certified residual norms rather than sum for the coarse bilinear consumer; no free tail acquisition or physical margin.
 
+The [sparse principal moment and joint variance proofs §§35–36](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) give exact source-specific lower comparisons: generalized Vandermonde cardinal factors bounded by the original Lagrange constants and a disjoint eliminated-coordinate annealed Gram floor. Neither is a uniform all-order or physical transfer theorem.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.
