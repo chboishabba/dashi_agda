@@ -1666,5 +1666,21 @@
     "verification": "executed exact finite incidence/algebra; ordinary analytical proofs source-written, no kernel or continuous Wilson",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P42": {
+    "entry": "ca5d257e02d112a440e6e207697677edca50ba44",
+    "proof": "Docs/physics/YMClayTerminalRelativeCycleRefresh20261207.md",
+    "regression": "scripts/check_ym_relative_cycle_refresh.py",
+    "scriptBlob": "8ff09164a23c838a86f355204ec995407352eb14",
+    "checks": 92966,
+    "gauge": "P171 actual auxiliary cube gap on gauge-redundant sector >= ((n-1)/n)^4 >=1/16, no physical H identification",
+    "relativeRefresh": "P172 exact boundary-rooted forest conditional law and common exterior orbit projections, relative root transports preserved",
+    "pair": "P173 conditional invariant pair angle criterion and finite-cutoff strictness only; actual uniform row sum open",
+    "connected": "P174 cross-connected cumulants controlled by actual quotient pair angle and conditional mark norms",
+    "remainingB": "strict invariant cycle-sector physical variance/mixing margin with calibrated marks and selected actor OR primary direct normalized P45; independent acceptance and order retained",
+    "verification": "local exact finite controls executed and matching blob verified; ordinary proof written, no continuous Wilson or formal kernel",
+    "attribution": "Johl Brown/DASHI source-specific weld; separate JMD/meta-introspector/donor; classical forest gauge and projection methods, original Wilson/Luscher/Balaban, BBLR separately credited",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
