@@ -17,18 +17,21 @@ function cubeAcquire(m,rows,caps,P,K){
   const by=new Map(),reps=[];
   for(let j=0;j<m;j++){let v=norm(cols[j]);if(v&&!by.has(v.key)){reserve(1+r);by.set(v.key,{j,s:v.s});reps.push(j)}}
   // Canonical projective lookup, with original signed orientation retained.
-  const sum=(a,b)=>{pay(1+r);return a.map((v,i)=>mod(v+b[i]))};
+  const sum=(a,b,s,t)=>{pay(1+r);return a.map((v,i)=>mod(s*v+t*b[i]))};
   const lookup=v=>{let n=norm(v);return n?by.get(n.key)?.j:undefined};
   let ids=null;
   outer:for(let a=0;a<reps.length;a++)for(let b=a+1;b<reps.length;b++){
-   let i=reps[a],j=reps[b],ij=lookup(sum(cols[i],cols[j]));if(ij===undefined)continue;
-   for(let c=b+1;c<reps.length;c++){
-    pay(1);let k=reps[c],ik=lookup(sum(cols[i],cols[k])),jk=lookup(sum(cols[j],cols[k]));
-    if(ik===undefined||jk===undefined)continue;
-    let q=[i,j,k,ij,ik,jk];if(new Set(q).size!==6)continue;
-    // Six distinct directions in F3 force rank >=3 (a plane has four).
-    // The sum directions lie in the span of the first three, so rank=3.
-    ids=q;break outer;
+   let i=reps[a],j=reps[b];
+   for(let sj of [1,2]){
+    let ij=lookup(sum(cols[i],cols[j],1,sj));if(ij===undefined)continue;
+    for(let c=b+1;c<reps.length;c++)for(let sk of [1,2]){
+     pay(1);let k=reps[c],ik=lookup(sum(cols[i],cols[k],1,sk)),jk=lookup(sum(cols[j],cols[k],sj,sk));
+     if(ik===undefined||jk===undefined)continue;
+     let q=[i,j,k,ij,ik,jk];if(new Set(q).size!==6)continue;
+     // Six distinct directions in F3 force rank >=3 (a plane has four).
+     // All consistent signed sums are in the span of the first three.
+     ids=q;break outer;
+    }
    }
   }
   if(!ids){
@@ -86,8 +89,16 @@ function campaign(P,K){
  // Rediscovery: after the repeated e1 directions disappear, e2 and e1+e2 coalesce.
  let R=rows([[1,1,0,1,0],[0,0,1,1,0],[0,0,0,0,1]]);
  let q=cubeAcquire(5,R,caps,P,K);ck(q.status==="EMPTY","repeated quotient with contradictory singleton");
+ let R2=rows([[1,1,0,1],[0,0,1,1]]);
+ let t2=cubeAcquire(4,R2,{...caps,width:0},P,K);
+ ck(t2.status==="WITNESS"&&t2.projectiveRounds===2,"positive repeated quotient rediscovery");
+ for(let mask=0;mask<64;mask++){
+  let H=fixture.map(a=>a.map((v,i)=>mod(v*(1+((mask>>i)&1)))));
+  let t=cubeAcquire(6,rows(H),{...caps,width:0},P,K);
+  ck(t.status==="WITNESS"&&t.blocks===1,"sign orientation invariance");
+ }
  for(let k of ["work","cells"])ck(cubeAcquire(6,rows(fixture),{...caps,[k]:0},P,K).status==="UNKNOWN","cap");
- return {cases,points,cnfs,blocks,family};
+ return {cases,points,cnfs,blocks,signOrientations:64,rediscoveryRounds:t2.projectiveRounds,family};
 }
 module.exports={cubeAcquire,campaign};
 if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js')),null,2));
