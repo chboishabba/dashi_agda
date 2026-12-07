@@ -60,7 +60,7 @@ for L in (8,12):
                 test=[int(x[0]==a and x[-j%L]==b) for x in states]
                 assert ip(U,test)==ip(v,test); checks+=1
             prev=v
-        near=Q(U,(0,)); far=Q(U,(h,))
+        near=Q(U,(0,)); far=Q(U,(h,));
         assert total==nr-ip(near,near); checks+=1
         diff=[a-b for a,b in zip(m,far)]
         assert ip(diff,diff)==nr-ip(far,far); checks+=1
