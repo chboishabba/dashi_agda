@@ -1,0 +1,42 @@
+// Actual new capture admission. Ignore legacy nonoverflow projection;
+// consume the verified kept body text and portable table instead.
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),cp=require("node:child_process"),assert=require("node:assert/strict");
+const {parse}=require("./extract_runtime_blaze"),S=require("./lower_kept_cfg"),A=require("./lower_kept_guarded_array"),C=require("./cfg_wire");
+const [native,capture,out]=process.argv.slice(2);assert(native&&capture&&out);
+const hash=b=>crypto.createHash("sha256").update(b).digest("hex");
+const checked=cp.spawnSync("sha256sum",["--check","--strict","SHA256SUMS"],{cwd:capture,encoding:"utf8",timeout:90000});assert.equal(checked.status,0,checked.stderr);
+assert.equal(fs.readFileSync(path.join(capture,"exit-status"),"utf8").trim(),"0");
+assert.equal(fs.readFileSync(path.join(capture,"export-hook-sha256"),"utf8").trim(),hash(fs.readFileSync(path.join(__dirname,"blaze_kept_export_runtime.rs.inc"))));
+assert.match(fs.readFileSync(path.join(capture,"instrumented-oracle-blob"),"utf8").trim(),/^[a-f0-9]{40}$/);
+const source=fs.readFileSync(path.join(capture,"fixture.rs")),log=fs.readFileSync(path.join(capture,"test.log"),"utf8");
+const profiles=[
+ {file:"arithmetic.rs",fn:"hf_add",scalar:true},
+ {file:"memory_array.rs",fn:"hf_memory_array",scalar:false},
+ {file:"dynamic_array.rs",fn:"hf_indexed",scalar:false,dynamic:true}
+].filter(p=>source.equals(fs.readFileSync(path.join(__dirname,"fixtures",p.file))));assert.equal(profiles.length,1);
+const profile=profiles[0],parsed=parse(log,source,{requireKeys:true});
+const bodies=parsed.records.filter(x=>x.rung==="hf-u8"&&x.name.split("::").at(-1)===profile.fn);assert.equal(bodies.length,1);
+const record=bodies[0],body=record.text.toString("utf8"),table=record.table.toString("utf8");
+const g=profile.scalar?S.lower(body,table,{guarded:true}):A.lower(body,table);
+assert.equal(g.args,2);
+assert(g.rows.some(r=>r.op===(profile.dynamic?"storeIndexed":"checkedAdd")),"guarded operation absent");
+fs.mkdirSync(out);fs.writeFileSync(path.join(out,"lowered.json"),JSON.stringify(g,null,2)+"\n");
+const inputs=profile.dynamic?[[0,7],[1,42],[2,255],[3,42],[255,1]]:[[0,0],[42,7],[127,128],[255,0],[255,1],[128,128],[255,255]];
+const checks=[];let commands=0;
+function run(...args){const p=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});
+ fs.writeFileSync(path.join(out,"cmd-"+commands+++".json"),JSON.stringify({args,status:p.status,signal:p.signal,stdout:p.stdout,stderr:p.stderr},null,2)+"\n");
+ assert.equal(p.status,0,p.stderr);return JSON.parse(p.stdout)}
+for(const x of inputs){
+ const [a,b]=x,expectedFault=profile.dynamic?(a>=3?3:0):(a+b>255?8:0),expectedValue=profile.dynamic?b:a+b;
+ const want=C.evaluate(g,x,1000);assert.equal(want.status,expectedFault?"trapped":"halted");assert.equal(want.fault,expectedFault);
+ if(!expectedFault)assert.equal(want.registers[0],expectedValue);
+ if(profile.dynamic){const m=[0,0,0];if(!expectedFault)m[a]=b;assert.deepEqual(want.memory,m)}
+ else if(!profile.scalar)assert.deepEqual(want.memory,[expectedFault?a:a+b]);
+ const stem=path.join(out,x.join("-")),w=stem+".wire",ck=stem+".ck";fs.writeFileSync(w,C.wire(g,x));
+ run("init","widecfg",ck,w);run("resume","widecfg",ck,"5");const got=run("resume","widecfg",ck,"1000"),v=run("verify","widecfg",ck);
+ for(const k of ["pc","registers","memory","effects","wraps","stack","status","fault","source_steps"])assert.deepEqual(got[k],want[k]);
+ assert.equal(got.microclock,v.microclock);assert.equal(run("source-point","widecfg",ck,String(got.source_steps)).status,got.status);
+ checks.push({input:x,status:got.status,fault:got.fault,steps:got.source_steps,clock:got.microclock});
+}
+const receipt={schema:"hf-blaze-guarded-capture-v1",profile:profile.file,source_sha256:hash(source),capture_sha256:hash(log),itemKey:record.itemKey,body_sha256:hash(record.text),table_sha256:hash(record.table),checks,commands,accepted:true};
+fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify(receipt,null,2)+"\n");console.log(JSON.stringify(receipt));
