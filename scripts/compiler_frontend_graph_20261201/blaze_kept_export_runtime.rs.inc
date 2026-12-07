@@ -304,6 +304,7 @@
                             Err(graph_e)=>("refused",std::format!("array:{array_e}; graph:{graph_e}")),
                         },
                     };
+                    std::println!("HF_KEY_V1\t{}\t{}\t{:x}", name, hf_hex(function.path.as_bytes()), function.key.0);
                     std::println!("HF_KEEP_V1\t{}\t{}\t{}\t{}\t{}\t{}\t{}",
                       name,hf_hex(function.path.as_bytes()),hf_hex(&bytes),hf_hex(printed.as_bytes()),
                       hf_hex(types.as_bytes()),tag,hf_hex(projection.as_bytes()));
