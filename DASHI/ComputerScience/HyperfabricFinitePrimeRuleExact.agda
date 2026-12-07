@@ -14,6 +14,7 @@ import Data.Nat.Primality as P
 import Data.Nat.ListAction as Prod
 import Data.List.Relation.Unary.All as All
 import DASHI.ComputerScience.HyperfabricPrimeMultiplicityExact as V
+import DASHI.ComputerScience.HyperfabricWideAffineRadixExact as A
 
 swapAdd : (a b c : Nat) → a + (b + c) ≡ b + (a + c)
 swapAdd a b c = trans (sym (+-assoc a b c))
@@ -192,3 +193,30 @@ sameValuations : (s t : State) → raw s ≡ raw t →
   (p : Nat) → V.count p (factors s) ≡ V.count p (factors t)
 sameValuations s t eq p =
   V.sameProductCount p (factors s) (factors t) (certified s) (certified t) eq
+
+-- Compose with the existing original-clock recursion, retaining failure.
+strip : ∀ {S : Set} → Maybe (Nat × S) → Maybe S
+strip nothing = nothing
+strip (just (i , s)) = just s
+
+stripMap : (e : Maybe (Nat × State)) → strip (mapEvent e) ≡ mapRaw (strip e)
+stripMap nothing = refl
+stripMap (just (i , s)) = refl
+
+nativeStep : List Rule → State → Maybe State
+nativeStep rs s = strip (scan nativeTry rs zero s)
+
+literalStep : List Rule → Nat → Maybe Nat
+literalStep rs n = strip (scan literalTry rs zero n)
+
+stepExact : (rs : List Rule) (s : State) →
+  literalStep rs (raw s) ≡ mapRaw (nativeStep rs s)
+stepExact rs s = trans (cong strip (scanExact rs zero s))
+  (stripMap (scan nativeTry rs zero s))
+
+runExact : (rs : List Rule) (n : Nat) (s : State) →
+  A.run n (literalStep rs) (raw s) ≡ mapRaw (A.run n (nativeStep rs) s)
+runExact rs zero s = refl
+runExact rs (suc n) s rewrite stepExact rs s with nativeStep rs s
+... | nothing = refl
+... | just t = runExact rs n t
