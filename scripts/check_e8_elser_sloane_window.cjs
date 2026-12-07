@@ -66,7 +66,52 @@ function audit(source,coxeterAudit){
  // Check exact closure under inflation for representative accepted points:
  // the general proof is central symmetry + convexity of projected Voronoi.
  for(const o of orbits.filter(x=>x.accepted))ok(window(mv(F,o.representative)),"inflated accepted representative");
- return {physicalBasis:4,pairedReflectionLifts:lifts.length,shells:{2:roots.length,4:shell4.size},accepted,orbits,lpCalls,certificates};
+ 
+ // Literal source Table I: doubled orthonormal coordinates of 1 and sigma
+ // on the four quaternion axes. Multiplication by tau=1-sigma is
+ // (a,b)->(a-b,-a), since sigma*tau=-1.
+ const tab=I.slice(0,4).map((_,i)=>I[i].map((v,j)=>2*(v+I[i+4][j]))).concat([
+ [-1,1,1,1,1,-1,-1,-1],[-1,-1,1,-1,1,1,-1,1],
+ [-1,-1,-1,1,1,1,1,-1],[-1,1,-1,-1,1,-1,1,1]]);
+ const transpose=m=>m[0].map((_,i)=>m.map(r=>r[i]));
+ const inv=m=>{let t=m.map((r,i)=>[...r.map(x=>q(x)),...I[i].map(x=>q(x))]);for(let j=0;j<8;j++){let k=t.findIndex((r,i)=>i>=j&&sign(r[j]));ok(k>=0,"invert");[t[k],t[j]]=[t[j],t[k]];let d=t[j][j];t[j]=t[j].map(x=>div(x,d));for(let i=0;i<8;i++)if(i!==j){let a=t[i][j];t[i]=t[i].map((x,l)=>sub(x,mul(a,t[j][l])))}}return t.map(r=>r.slice(8))};
+ const tabM=transpose(tab),tabAct=I.map((r,i)=>r.map((_,j)=>i<4?(j===i?1:j===i+4?-1:0):(j===i-4?-1:0)));
+ const origF=qm(qm(tabM.map(r=>r.map(x=>q(x))),tabAct.map(r=>r.map(x=>q(x)))),inv(tabM));
+ const orig2=origF.map(r=>r.map(x=>{const t=mul(x,q(2));ok(t[1]===0n&&t[2]===1n,"original S denominator");return Number(t[0])}));
+ const origRoots=[];for(let i=0;i<8;i++)for(let j=i+1;j<8;j++)for(const a of [-2,2])for(const b of [-2,2])origRoots.push(I[i].map((_,k)=>k===i?a:k===j?b:0));
+ for(let m=0;m<256;m++){const v=I.map((_,j)=>(m>>j)&1?-1:1);if(v.filter(x=>x<0).length%2===0)origRoots.push(v)}
+ const origSet=new Set(origRoots.map(key)),origAct=v=>mv(orig2,v).map(x=>x/2);
+ const eligible=origRoots.filter(v=>id(v,origAct(v))===0);
+ ok(eligible.length===120&&eligible.every(v=>origSet.has(key(origAct(v)))),"literal source small roots");
+ // Select four paired roots spanning rank eight, then reverse-solve
+ // matching Gram including cross terms. Match does not depend on labels.
+ const chosen=[];for(const r of small){const v=[r,mv(F,r)];if(rank([...chosen.flatMap(x=>[x,mv(F,x)]),...v].map(r=>r.map(x=>q(x))))===2*(chosen.length+1))chosen.push(r);if(chosen.length===4)break}
+ ok(chosen.length===4,"paired basis");
+ const target=chosen.flatMap(x=>[x,mv(F,x)]),metric=(x,y)=>id(x,mv(G,y));
+ const match=[];
+ function search(i){if(i===4)return true;for(const x of eligible){const y=origAct(x),a=[x,y],b=match.flatMap(x=>[x,origAct(x)]);if(a.every((v,j)=>b.every((u,k)=>id(v,u)===4*metric(target[2*i+j],target[k])))){match.push(x);if(search(i+1))return true;match.pop()}}return false}
+ ok(search(0),"source H4 paired basis match");
+ const sourceBasis=transpose(match.flatMap(x=>[x,origAct(x)])),targetBasis=transpose(target);
+ const chart=qm(sourceBasis.map(r=>r.map(x=>q(x))),inv(targetBasis));
+ const chartInt=chart.map(r=>r.map(x=>{ok(x[1]===0n&&x[2]===1n,"integral doubled chart");return Number(x[0])}));
+ ok(equal(mm(transpose(chartInt),chartInt),G.map(r=>r.map(x=>4*x))),"original metric intertwiner");
+ ok(equal(mm(orig2,chartInt),mm(chartInt,F).map(r=>r.map(x=>2*x))),"literal source inflation intertwiner");
+ ok(new Set(roots.map(r=>key(mv(chartInt,r)))).size===240&&roots.every(r=>origSet.has(key(mv(chartInt,r)))),"literal root set bijection");
+ // Table II (all permutations, specified sign parity), scale coordinates
+ // by 12; exact root half-space test uses doubled roots, bound 24.
+ const patterns=[[[12,0,0,0,0,0,0,0],null,16],[[6,6,6,6,0,0,0,0],null,1120],[[9,3,3,3,3,3,3,3],1,1024],[[4,4,4,4,4,4,4,4],1,128],[[8,4,4,4,4,0,0,0],null,8960],[[6,6,6,2,2,2,2,2],1,7168],[[10,2,2,2,2,2,2,2],0,1024]];
+ function perms(a){let out=[];function go(v,rest){if(!rest.length){out.push(v);return}let seen=new Set();for(let i=0;i<rest.length;i++)if(!seen.has(rest[i])){seen.add(rest[i]);go([...v,rest[i]],rest.filter((_,j)=>j!==i))}}go([],a);return out}
+ const vertexMap=new Map(),norms={};let inequalities=0;
+ for(const [pattern,parity,count] of patterns){const start=vertexMap.size;for(const a of perms(pattern)){const nz=a.map((x,i)=>x?i:-1).filter(i=>i>=0);for(let m=0;m<2**nz.length;m++){const v=a.slice();let bits=0;for(let j=0;j<nz.length;j++)if(m>>j&1){v[nz[j]]*=-1;bits++}if(parity!==null&&bits%2!==parity)continue;
+  ok(origRoots.every(r=>id(v,r)<=24),"source Table II Voronoi inequality");inequalities+=240;
+  const b=v.map((x,i)=>x-mv(orig2,v)[i]); // projection (5v+sqrt5*(I-2S)v)/120
+  const p=[...v,...b],k=key(p);ok(!vertexMap.has(k),"rational projection injective");vertexMap.set(k,p);
+  const sq=q(5*id(v,v),id(v,b),1440); // ||Pminus(v/12)||²
+  const nk=sq.map(String).join(",");norms[nk]=(norms[nk]||0)+1;
+ }}ok(vertexMap.size-start===count,"source Table II count")}
+ ok(vertexMap.size===19440,"literal projected Voronoi hull generators");
+
+ return {sourceChart:chartInt,originalInflationTwice:orig2,voronoiGenerators:vertexMap.size,voronoiInequalities:inequalities,projectedNormDistribution:norms,physicalBasis:4,pairedReflectionLifts:lifts.length,shells:{2:roots.length,4:shell4.size},accepted,orbits,lpCalls,certificates};
 }
 const fs=require('node:fs'),path=require('node:path');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
