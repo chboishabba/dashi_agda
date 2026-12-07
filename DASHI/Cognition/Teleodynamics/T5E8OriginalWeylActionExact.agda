@@ -5,12 +5,13 @@ module DASHI.Cognition.Teleodynamics.T5E8OriginalWeylActionExact where
 -- the existing sparse Jacobi receiver. No claim to classical authorship.
 -- Source-written; no Agda acceptance implied.
 open import Agda.Builtin.Equality using (_≡_; refl)
-open import Agda.Builtin.Bool using (true)
-open import Agda.Builtin.Nat using (Nat)
-open import Data.Integer using (ℤ; +_; -_; _+_; _*_)
+open import Agda.Builtin.Bool using (Bool; true; false)
+open import Agda.Builtin.Nat using (Nat; zero; suc; _==_)
+open import Data.Integer using (ℤ; +_; -_; _+_; _*_; ∣_∣)
 import Data.Integer.Properties as Z
 open import Data.List.Base using (List; []; _∷_; _++_)
 open import Data.Product using (_,_)
+open import Data.Sum.Base using (inj₁; inj₂)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact as F
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact as B
@@ -8221,8 +8222,398 @@ nativeScaledIntertwining a f g x =
           (F.nativeRight (action3 a (F.toModule f)) i)
           (F.sumCong coordinates _ _ (λ j →
             cong (_* F.C i j (B.basisForward x))
-              (F.nativeRight (action3 a (F.toModule g)) j))))))))
+              (F.nativeRight (action3 a (F.toModule g)) j)))))))
 
 -- Original receipt retained as the provenance/diagnostic owner only.
 originalWeylOrder : Nat
 originalWeylOrder = Original.fullWeylDiagnosticOrder Original.canonicalStructuredE8WeylReceipt
+
+-- Concrete nonempty words. Composition is ordinary function composition:
+-- push a w represents a after w; there is no hidden phase normalization.
+data Word : Set where
+  one : Simple → Word
+  push : Simple → Word → Word
+
+wordColumn : Word → Coordinate → Sparse
+wordColumn (one a) i = column a i
+wordColumn (push a w) i = actSparse a (wordColumn w i)
+
+wordMatrix : Word → Matrix
+wordMatrix w i l = coefficient (wordColumn w i) l
+
+wordAction : Word → Module → Module
+wordAction (one a) f = action3 a f
+wordAction (push a w) f = action3 a (wordAction w f)
+
+wordExpand : (w : Word) (f : Module) (l : Coordinate) →
+  wordAction w f l ≡ linear (wordMatrix w) f l
+wordExpand (one a) f l = refl
+wordExpand (push a w) f l =
+  trans (F.sumCong coordinates _ _ (λ m →
+    cong (_* matrix a m l) (wordExpand w f m)))
+    (trans (contract f (wordMatrix w) (λ m → matrix a m l))
+      (F.sumCong coordinates _ _ (λ i →
+        cong (f i *_) (trans
+          (weightedSum (wordColumn w i) (λ m → matrix a m l))
+          (sym (coeffAction a (wordColumn w i) l))))))
+
+WordRow : Word → Word → Set
+WordRow w v = J.all (λ i → checkZero (difference (wordColumn w i) (wordColumn v i)))
+  coordinates ≡ true
+
+wordRelation : (w v : Word) → WordRow w v →
+  (f : Module) (l : Coordinate) → wordAction w f l ≡ wordAction v f l
+wordRelation w v h f l =
+  trans (wordExpand w f l)
+    (trans (F.sumCong coordinates _ _ (λ i →
+      cong (f i *_) (differenceSound (wordColumn w i) (wordColumn v i)
+        (J.allSound (λ k → checkZero (difference (wordColumn w k) (wordColumn v k)))
+          h (complete i)) l)))
+      (sym (wordExpand v f l)))
+
+two : Simple → Simple → Word
+two a b = push a (one b)
+
+three : Simple → Simple → Simple → Word
+three a b c = push a (two b c)
+
+four : Simple → Word
+four a = push a (three a a a)
+
+-- The seven edges are the literal e8_data() source graph:
+-- (0,1),(1,2),(2,3),(3,4),(4,5),(5,6),(2,7).
+-- All 28 unordered simple-generator pairs are paid below.
+braid01Check : WordRow (three s0 s1 s0) (three s1 s0 s1)
+braid01Check = refl
+
+braid01 : (f : Module) (l : Coordinate) →
+  wordAction (three s0 s1 s0) f l ≡ wordAction (three s1 s0 s1) f l
+braid01 = wordRelation (three s0 s1 s0) (three s1 s0 s1) braid01Check
+
+braid02Check : WordRow (two s0 s2) (two s2 s0)
+braid02Check = refl
+
+braid02 : (f : Module) (l : Coordinate) →
+  wordAction (two s0 s2) f l ≡ wordAction (two s2 s0) f l
+braid02 = wordRelation (two s0 s2) (two s2 s0) braid02Check
+
+braid03Check : WordRow (two s0 s3) (two s3 s0)
+braid03Check = refl
+
+braid03 : (f : Module) (l : Coordinate) →
+  wordAction (two s0 s3) f l ≡ wordAction (two s3 s0) f l
+braid03 = wordRelation (two s0 s3) (two s3 s0) braid03Check
+
+braid04Check : WordRow (two s0 s4) (two s4 s0)
+braid04Check = refl
+
+braid04 : (f : Module) (l : Coordinate) →
+  wordAction (two s0 s4) f l ≡ wordAction (two s4 s0) f l
+braid04 = wordRelation (two s0 s4) (two s4 s0) braid04Check
+
+braid05Check : WordRow (two s0 s5) (two s5 s0)
+braid05Check = refl
+
+braid05 : (f : Module) (l : Coordinate) →
+  wordAction (two s0 s5) f l ≡ wordAction (two s5 s0) f l
+braid05 = wordRelation (two s0 s5) (two s5 s0) braid05Check
+
+braid06Check : WordRow (two s0 s6) (two s6 s0)
+braid06Check = refl
+
+braid06 : (f : Module) (l : Coordinate) →
+  wordAction (two s0 s6) f l ≡ wordAction (two s6 s0) f l
+braid06 = wordRelation (two s0 s6) (two s6 s0) braid06Check
+
+braid07Check : WordRow (two s0 s7) (two s7 s0)
+braid07Check = refl
+
+braid07 : (f : Module) (l : Coordinate) →
+  wordAction (two s0 s7) f l ≡ wordAction (two s7 s0) f l
+braid07 = wordRelation (two s0 s7) (two s7 s0) braid07Check
+
+braid12Check : WordRow (three s1 s2 s1) (three s2 s1 s2)
+braid12Check = refl
+
+braid12 : (f : Module) (l : Coordinate) →
+  wordAction (three s1 s2 s1) f l ≡ wordAction (three s2 s1 s2) f l
+braid12 = wordRelation (three s1 s2 s1) (three s2 s1 s2) braid12Check
+
+braid13Check : WordRow (two s1 s3) (two s3 s1)
+braid13Check = refl
+
+braid13 : (f : Module) (l : Coordinate) →
+  wordAction (two s1 s3) f l ≡ wordAction (two s3 s1) f l
+braid13 = wordRelation (two s1 s3) (two s3 s1) braid13Check
+
+braid14Check : WordRow (two s1 s4) (two s4 s1)
+braid14Check = refl
+
+braid14 : (f : Module) (l : Coordinate) →
+  wordAction (two s1 s4) f l ≡ wordAction (two s4 s1) f l
+braid14 = wordRelation (two s1 s4) (two s4 s1) braid14Check
+
+braid15Check : WordRow (two s1 s5) (two s5 s1)
+braid15Check = refl
+
+braid15 : (f : Module) (l : Coordinate) →
+  wordAction (two s1 s5) f l ≡ wordAction (two s5 s1) f l
+braid15 = wordRelation (two s1 s5) (two s5 s1) braid15Check
+
+braid16Check : WordRow (two s1 s6) (two s6 s1)
+braid16Check = refl
+
+braid16 : (f : Module) (l : Coordinate) →
+  wordAction (two s1 s6) f l ≡ wordAction (two s6 s1) f l
+braid16 = wordRelation (two s1 s6) (two s6 s1) braid16Check
+
+braid17Check : WordRow (two s1 s7) (two s7 s1)
+braid17Check = refl
+
+braid17 : (f : Module) (l : Coordinate) →
+  wordAction (two s1 s7) f l ≡ wordAction (two s7 s1) f l
+braid17 = wordRelation (two s1 s7) (two s7 s1) braid17Check
+
+braid23Check : WordRow (three s2 s3 s2) (three s3 s2 s3)
+braid23Check = refl
+
+braid23 : (f : Module) (l : Coordinate) →
+  wordAction (three s2 s3 s2) f l ≡ wordAction (three s3 s2 s3) f l
+braid23 = wordRelation (three s2 s3 s2) (three s3 s2 s3) braid23Check
+
+braid24Check : WordRow (two s2 s4) (two s4 s2)
+braid24Check = refl
+
+braid24 : (f : Module) (l : Coordinate) →
+  wordAction (two s2 s4) f l ≡ wordAction (two s4 s2) f l
+braid24 = wordRelation (two s2 s4) (two s4 s2) braid24Check
+
+braid25Check : WordRow (two s2 s5) (two s5 s2)
+braid25Check = refl
+
+braid25 : (f : Module) (l : Coordinate) →
+  wordAction (two s2 s5) f l ≡ wordAction (two s5 s2) f l
+braid25 = wordRelation (two s2 s5) (two s5 s2) braid25Check
+
+braid26Check : WordRow (two s2 s6) (two s6 s2)
+braid26Check = refl
+
+braid26 : (f : Module) (l : Coordinate) →
+  wordAction (two s2 s6) f l ≡ wordAction (two s6 s2) f l
+braid26 = wordRelation (two s2 s6) (two s6 s2) braid26Check
+
+braid27Check : WordRow (three s2 s7 s2) (three s7 s2 s7)
+braid27Check = refl
+
+braid27 : (f : Module) (l : Coordinate) →
+  wordAction (three s2 s7 s2) f l ≡ wordAction (three s7 s2 s7) f l
+braid27 = wordRelation (three s2 s7 s2) (three s7 s2 s7) braid27Check
+
+braid34Check : WordRow (three s3 s4 s3) (three s4 s3 s4)
+braid34Check = refl
+
+braid34 : (f : Module) (l : Coordinate) →
+  wordAction (three s3 s4 s3) f l ≡ wordAction (three s4 s3 s4) f l
+braid34 = wordRelation (three s3 s4 s3) (three s4 s3 s4) braid34Check
+
+braid35Check : WordRow (two s3 s5) (two s5 s3)
+braid35Check = refl
+
+braid35 : (f : Module) (l : Coordinate) →
+  wordAction (two s3 s5) f l ≡ wordAction (two s5 s3) f l
+braid35 = wordRelation (two s3 s5) (two s5 s3) braid35Check
+
+braid36Check : WordRow (two s3 s6) (two s6 s3)
+braid36Check = refl
+
+braid36 : (f : Module) (l : Coordinate) →
+  wordAction (two s3 s6) f l ≡ wordAction (two s6 s3) f l
+braid36 = wordRelation (two s3 s6) (two s6 s3) braid36Check
+
+braid37Check : WordRow (two s3 s7) (two s7 s3)
+braid37Check = refl
+
+braid37 : (f : Module) (l : Coordinate) →
+  wordAction (two s3 s7) f l ≡ wordAction (two s7 s3) f l
+braid37 = wordRelation (two s3 s7) (two s7 s3) braid37Check
+
+braid45Check : WordRow (three s4 s5 s4) (three s5 s4 s5)
+braid45Check = refl
+
+braid45 : (f : Module) (l : Coordinate) →
+  wordAction (three s4 s5 s4) f l ≡ wordAction (three s5 s4 s5) f l
+braid45 = wordRelation (three s4 s5 s4) (three s5 s4 s5) braid45Check
+
+braid46Check : WordRow (two s4 s6) (two s6 s4)
+braid46Check = refl
+
+braid46 : (f : Module) (l : Coordinate) →
+  wordAction (two s4 s6) f l ≡ wordAction (two s6 s4) f l
+braid46 = wordRelation (two s4 s6) (two s6 s4) braid46Check
+
+braid47Check : WordRow (two s4 s7) (two s7 s4)
+braid47Check = refl
+
+braid47 : (f : Module) (l : Coordinate) →
+  wordAction (two s4 s7) f l ≡ wordAction (two s7 s4) f l
+braid47 = wordRelation (two s4 s7) (two s7 s4) braid47Check
+
+braid56Check : WordRow (three s5 s6 s5) (three s6 s5 s6)
+braid56Check = refl
+
+braid56 : (f : Module) (l : Coordinate) →
+  wordAction (three s5 s6 s5) f l ≡ wordAction (three s6 s5 s6) f l
+braid56 = wordRelation (three s5 s6 s5) (three s6 s5 s6) braid56Check
+
+braid57Check : WordRow (two s5 s7) (two s7 s5)
+braid57Check = refl
+
+braid57 : (f : Module) (l : Coordinate) →
+  wordAction (two s5 s7) f l ≡ wordAction (two s7 s5) f l
+braid57 = wordRelation (two s5 s7) (two s7 s5) braid57Check
+
+braid67Check : WordRow (two s6 s7) (two s7 s6)
+braid67Check = refl
+
+braid67 : (f : Module) (l : Coordinate) →
+  wordAction (two s6 s7) f l ≡ wordAction (two s7 s6) f l
+braid67 = wordRelation (two s6 s7) (two s7 s6) braid67Check
+
+-- Recover the original simple-root indices directly from the generated
+-- data (which checks the unique Dynkin identification).
+simpleCoordinate : Simple → Coordinate
+simpleCoordinate a = D.coord (FIndex (actorCode a) A.simpleRootCodes)
+  where
+  FIndex : Nat → List Nat → Nat
+  FIndex n [] = zero
+  FIndex zero (x ∷ xs) = x
+  FIndex (suc n) (x ∷ xs) = FIndex n xs
+
+squareSign9 : Simple → Coordinate → ℤ
+squareSign9 a (inj₂ h) = + 9
+squareSign9 a (inj₁ i) with simpleCoordinate a
+... | inj₂ h = + 9
+... | inj₁ j with ∣ F.dot (F.root i) (F.root j) ∣ == 4
+...   | true = - (+ 9)
+...   | false = + 9
+
+diagonal : (Coordinate → ℤ) → Coordinate → Sparse
+diagonal d i = (i , d i) ∷ []
+
+DiagonalRow : Word → (Coordinate → ℤ) → Set
+DiagonalRow w d = J.all (λ i →
+  checkZero (difference (wordColumn w i) (diagonal d i))) coordinates ≡ true
+
+natSym : (m n : Nat) → (m == n) ≡ (n == m)
+natSym zero zero = refl
+natSym zero (suc n) = refl
+natSym (suc m) zero = refl
+natSym (suc m) (suc n) = natSym m n
+
+diagonalContribution : (d : Coordinate → ℤ) (i l : Coordinate) →
+  coefficient (diagonal d i) l ≡ F.contribution i (l , d i)
+diagonalContribution d i l =
+  trans (Z.+-identityʳ (F.contribution l (i , d i)))
+    (trans (J.contributionSelect l (i , d i))
+      (trans (cong (λ b → J.select b (d i)) (natSym (F.code l) (F.code i)))
+        (sym (J.contributionSelect i (l , d i)))))
+
+diagonalMove : (d f : Coordinate → ℤ) (i l : Coordinate) →
+  f i * F.contribution i (l , d i) ≡
+    F.contribution i (l , + 1) * (d i * f i)
+diagonalMove d f i l with F.code i == F.code l
+... | true = trans (Z.*-comm (f i) (d i)) (sym (Z.*-identityˡ (d i * f i)))
+... | false = trans (Z.*-zeroʳ (f i)) (sym (Z.*-zeroˡ (d i * f i)))
+
+diagonalLaw : (w : Word) (d : Coordinate → ℤ) → DiagonalRow w d →
+  (f : Module) (l : Coordinate) → wordAction w f l ≡ d l * f l
+diagonalLaw w d h f l =
+  trans (wordExpand w f l)
+    (trans (F.sumCong coordinates _ _ (λ i →
+      trans (cong (f i *_) (trans
+        (differenceSound (wordColumn w i) (diagonal d i)
+          (J.allSound (λ k → checkZero (difference (wordColumn w k) (diagonal d k)))
+            h (complete i)) l)
+        (diagonalContribution d i l)))
+        (diagonalMove d f i l)))
+      (trans (J.sumDelta coordinates l (+ 1) (λ i → d i * f i)
+        (complete l) J.inventoryUnique)
+        (Z.*-identityˡ (d l * f l))))
+
+square0Check : DiagonalRow (two s0 s0) (squareSign9 s0)
+square0Check = refl
+
+fourth0Check : DiagonalRow (four s0) (λ _ → + 81)
+fourth0Check = refl
+
+square1Check : DiagonalRow (two s1 s1) (squareSign9 s1)
+square1Check = refl
+
+fourth1Check : DiagonalRow (four s1) (λ _ → + 81)
+fourth1Check = refl
+
+square2Check : DiagonalRow (two s2 s2) (squareSign9 s2)
+square2Check = refl
+
+fourth2Check : DiagonalRow (four s2) (λ _ → + 81)
+fourth2Check = refl
+
+square3Check : DiagonalRow (two s3 s3) (squareSign9 s3)
+square3Check = refl
+
+fourth3Check : DiagonalRow (four s3) (λ _ → + 81)
+fourth3Check = refl
+
+square4Check : DiagonalRow (two s4 s4) (squareSign9 s4)
+square4Check = refl
+
+fourth4Check : DiagonalRow (four s4) (λ _ → + 81)
+fourth4Check = refl
+
+square5Check : DiagonalRow (two s5 s5) (squareSign9 s5)
+square5Check = refl
+
+fourth5Check : DiagonalRow (four s5) (λ _ → + 81)
+fourth5Check = refl
+
+square6Check : DiagonalRow (two s6 s6) (squareSign9 s6)
+square6Check = refl
+
+fourth6Check : DiagonalRow (four s6) (λ _ → + 81)
+fourth6Check = refl
+
+square7Check : DiagonalRow (two s7 s7) (squareSign9 s7)
+square7Check = refl
+
+fourth7Check : DiagonalRow (four s7) (λ _ → + 81)
+fourth7Check = refl
+
+squareCheck : (a : Simple) → DiagonalRow (two a a) (squareSign9 a)
+squareCheck s0 = square0Check
+squareCheck s1 = square1Check
+squareCheck s2 = square2Check
+squareCheck s3 = square3Check
+squareCheck s4 = square4Check
+squareCheck s5 = square5Check
+squareCheck s6 = square6Check
+squareCheck s7 = square7Check
+
+fourthCheck : (a : Simple) → DiagonalRow (four a) (λ _ → + 81)
+fourthCheck s0 = fourth0Check
+fourthCheck s1 = fourth1Check
+fourthCheck s2 = fourth2Check
+fourthCheck s3 = fourth3Check
+fourthCheck s4 = fourth4Check
+fourthCheck s5 = fourth5Check
+fourthCheck s6 = fourth6Check
+fourthCheck s7 = fourth7Check
+
+-- A=3n; A²=9 times the coroot parity and A⁴=81I.
+-- Therefore n has an inverse over Q, not over the integral module.
+squareLaw : (a : Simple) (f : Module) (l : Coordinate) →
+  wordAction (two a a) f l ≡ squareSign9 a l * f l
+squareLaw a = diagonalLaw (two a a) (squareSign9 a) (squareCheck a)
+
+fourthLaw : (a : Simple) (f : Module) (l : Coordinate) →
+  wordAction (four a) f l ≡ (+ 81) * f l
+fourthLaw a = diagonalLaw (four a) (λ _ → + 81) (fourthCheck a)
