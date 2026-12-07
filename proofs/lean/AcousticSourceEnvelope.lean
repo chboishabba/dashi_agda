@@ -3,6 +3,8 @@ import Mathlib
 /-! JMD/DASHI: acoustic row-envelope mathematics.
     Linear superposition and interval propagation are classical.
     Source written; kernel acceptance remains pending. -/
+open scoped BigOperators
+
 namespace DASHI.Acoustic
 
 -- Universal cancellation of a shared partial, pointwise for all t.
@@ -48,5 +50,30 @@ theorem disjoint_reference (l₁ u₁ l₂ u₂ z : ℝ)
     (h : u₁ < l₂) (h₁ : l₁ ≤ z ∧ z ≤ u₁)
     (h₂ : l₂ ≤ z ∧ z ≤ u₂) : False := by
   linarith [h₁.2, h₂.1]
+
+-- The actual finite endpoint sweep: every nonempty family of intervals
+-- active at z remains active at one of its own lower endpoints.
+-- Hence counting distinct labels cannot decrease when moving there.
+theorem active_at_endpoint {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) (hs : s.Nonempty) (l u : ι → ℝ) (z : ℝ)
+    (h : ∀ i ∈ s, l i ≤ z ∧ z ≤ u i) :
+    ∃ k ∈ s, ∀ i ∈ s, l i ≤ l k ∧ l k ≤ u i := by
+  obtain ⟨k, hk, hm⟩ := Finset.exists_max_image s l hs
+  refine ⟨k, hk, ?_⟩
+  intro i hi
+  exact ⟨hm i hi, (h k hk).1.trans (h i hi).2⟩
+
+-- Bounds are rounded outward, even for nonintegral physical amplitudes.
+theorem outward_grid (lo x hi : ℝ) (hl : lo ≤ x) (hu : x ≤ hi) :
+    (⌊lo⌋ : ℝ) ≤ x ∧ x ≤ (⌈hi⌉ : ℝ) := by
+  exact ⟨(Int.floor_le lo).trans hl, hu.trans (Int.le_ceil hi)⟩
+
+-- Closed observation intervals can be represented by widened predictions
+-- of the reported centre. Merely counting point overlaps without widening
+-- would be an invalid guarantee for a nonzero report radius.
+theorem report_overlap (l u z left right : ℝ) :
+    (l ≤ z + right ∧ z - left ≤ u) ↔
+    (l - right ≤ z ∧ z ≤ u + left) := by
+  constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
 
 end DASHI.Acoustic

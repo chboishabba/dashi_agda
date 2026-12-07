@@ -2858,3 +2858,25 @@ Remaining music P0: actual calibrated observation bands, independent
 reference selection with declared cost, native spectrum/capture hookup,
 contextual harmonic labels, corpus/real audio acceptance. No change to
 other Loewner/E8 endpoints or Clay controlling proof obligations.
+
+### U1. Actual acquisition, streaming and chord label integration
+
+[AcousticSourceCollisionExact](../../DASHI/Music/AcousticSourceCollisionExact.agda)
+and [AcousticSourceEnvelope](../../proofs/lean/AcousticSourceEnvelope.lean)
+are the formal owners; active_at_endpoint supplies the finite sweep
+endpoint witness, outward_grid the real-to-integer outer rounding,
+report_overlap the exact widening required for nonzero report width.
+Kernel checks remain unpaid.
+
+Native dashiCORE #5 now contains reference selection ac5d994d
+(3000 decision controls, 13564 overlap comparisons, 237790 retained-label
+checks), causal PCM and original-plan CPU backend 374e222e
+(340 schedules/21010 outputs, 14270 causal window readbacks), and
+two-family no-oracle chord rank c81d24ed (204 template controls,
+96/96 matched and 86/96 strong-overtone top-mask exact; ordinary
+single dictionary only 2/96 strong-overtone exact). All are independent
+executed Python controls, not native acceptance. Musical root aliases
+are deliberately tied. Actual acoustic code/roadmap:
+https://github.com/chboishabba/dashiCORE/blob/c81d24ed027e9bb00f352f81fd09cde724cd567e/docs/DASHI_AUDIO_CHORD_P0.md .
+Remaining physical/corpus/native obligations unchanged. No universal
+acoustic identifiability, SOTA or Clay closure claim.
