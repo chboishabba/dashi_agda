@@ -36,6 +36,32 @@ function tension(){
    return {status:N?"WITNESS":"EMPTY",count:String(N*3n**BigInt(T.roots.length)),tensions:String(N),model,work,peak,mode};
   }catch(e){if(e!==0)throw e;return {status:"UNKNOWN",work,peak,mode}}
  }
+
+ // Exact finite character sum, in the original balanced-ternary rank order.
+ // y_e in {-1,+1}: omega^a+omega^-a is 2 at a=0 and -1 elsewhere.
+ // No floating point, and the zero dual address is the centered rank.
+ function dualCount(T,cap){
+  ck(Number.isSafeInteger(cap)&&cap>=0,"cap");let work=0,states=0n,anchor=null;const pay=k=>{if(k>cap-work)throw 0;work+=k};
+  try{
+   const r=T.chords.length,m=T.E.length;
+   pay(1+T.n+m+r*m);
+   const d=Array(r).fill(0),phase=T.E.map((_,i)=>mod(-T.C.reduce((s,row)=>s+row[i],0)));
+   let z=phase.filter(a=>a===0).length,total=0n;const D=3n**BigInt(r),a=(D-1n)/2n;
+   // The chart is a rank bijection, not modular integer arithmetic on ranks.
+   while(true){
+    pay(1+m);total+=(m-z)%2?- (1n<<BigInt(z)):(1n<<BigInt(z));
+    if(states===a){ck(phase.every(v=>v===0),"centered zero character");anchor=String(states)}
+    states++;let i=0;
+    while(i<r){
+     pay(1+m);for(let e=0;e<m;e++){if(phase[e]===0)z--;phase[e]=mod(phase[e]+T.C[i][e]);if(phase[e]===0)z++;}
+     d[i]++;if(d[i]<3)break;d[i]=0;i++;
+    }
+    if(i===r)break;
+   }
+   ck(states===D&&total>=0n&&total%D===0n,"exact Fourier integer count");
+   const N=total/D;return {status:"COUNT",count:String(N*3n**BigInt(T.roots.length)),tensions:String(N),states:String(states),anchor,work};
+  }catch(e){if(e!==0)throw e;return {status:"UNKNOWN",states:String(states),work};}
+ }
  function treeSystem(T){
   const d=T.tree.length,idx=new Map(T.tree.map((e,j)=>[e,j])),zero=Array(d).fill(0),key=e=>e.join(",");
   const mono=(i,k)=>{let e=zero.slice();e[i]=k;return key(e)},F=[];
@@ -46,10 +72,10 @@ function tension(){
   }return F
  }
  function campaign(A){
-  let graphs=0,points=0,reopens=0,dpChecks=0,rankChecks=0;
+  let graphs=0,points=0,reopens=0,dpChecks=0,rankChecks=0,dualChecks=0;
   for(let n=1;n<=5;n++){let pairs=[];for(let u=0;u<n;u++)for(let v=u+1;v<n;v++)pairs.push([u,v]);
    for(let mask=0;mask<2**pairs.length;mask++){let E=pairs.filter((_,i)=>mask>>i&1),T=chart(n,E),N=0;for(let k=0;k<3**n;k++){let j=k,x=Array.from({length:n},()=>{let a=j%3;j=Math.floor(j/3);return a}),y=T.diff(x),a=T.roots.map(i=>x[i]);ck(T.lift(y,a).every((v,i)=>v===x[i]),"ranked gradient reconstruction");ck(T.consistent(y)===T.valid(x),"exact proper colour");if(T.valid(x)){N++;reopens++;}points++}
-    for(let mode of ["tree","syndrome"]){let r=count(T,3000000,mode);ck(r.status!=="UNKNOWN"&&BigInt(r.count)===BigInt(N),"exact count");dpChecks++}graphs++;
+    for(let mode of ["tree","syndrome"]){let r=count(T,3000000,mode);ck(r.status!=="UNKNOWN"&&BigInt(r.count)===BigInt(N),"exact count");dpChecks++}let dual=dualCount(T,3000000);ck(dual.status==="COUNT"&&BigInt(dual.count)===BigInt(N),"dual character parity");dualChecks++;graphs++;
    }}
   // Actual E8 address convention, centered digit 1, LST first.
   for(let n=0;n<=8;n++)for(let i=0;i<3**n;i++){let k=i,t=Array.from({length:n},()=>{let a=k%3-1;k=Math.floor(k/3);return a});ck(t.reduce((s,a,j)=>s+(a+1)*3**j,0)===i,"rank roundtrip");rankChecks++}
@@ -58,9 +84,9 @@ function tension(){
   let c5=Array.from({length:5},(_,i)=>[i,(i+1)%5]),gm=[...c5,...c5.flatMap(([i,j])=>[[i,j+5],[j,i+5]]),...Array.from({length:5},(_,i)=>[i+5,10])],T=chart(11,gm),res=count(T,3000000,"tree");ck(res.status==="EMPTY","GM");
   const rows=[];for(let B of [2,3,4]){let F=treeSystem(T),r=A.saturate(T.tree.length,F,B,5000000);A.replay(T.tree.length,F,B,A.trim(r));rows.push({B,status:r.status,rank:r.rank,work:r.work,lines:r.lines.length,retained:A.trim(r).lines.length})}
   ck(rows[1].status==="NO_REFUTATION_AT_CAP"&&rows[2].status==="EMPTY","strict degree invariance");
-  ck(count(T,0).status==="UNKNOWN","cap");
-  return {graphs,points,reopens,dpChecks,rankChecks,grid:{vertices:27,edges:grid.length,cycleRank:G.chords.length},GM:{tree:res,rows},status:"PASS"};
+  let dual=dualCount(T,5000000);ck(dual.status==="COUNT"&&dual.count==="0","GM dual exact");ck(count(T,0).status==="UNKNOWN"&&dualCount(T,0).status==="UNKNOWN","cap");
+  return {graphs,points,reopens,dpChecks,dualChecks,rankChecks,grid:{vertices:27,edges:grid.length,cycleRank:G.chords.length},GM:{tree:res,rows,dual},status:"PASS"};
  }
- return {chart,count,treeSystem,campaign};
+ return {chart,count,dualCount,treeSystem,campaign};
 }
 if(typeof module!=="undefined"){module.exports=tension();if(require.main===module)console.log(JSON.stringify(module.exports.campaign(require('./check_pnp_strict_pc3_echelon_20261208.js')),null,2));}
