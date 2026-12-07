@@ -1494,3 +1494,7 @@ import DASHI.Cognition.Teleodynamics.T5E8CoxeterElserSloaneWeldExact
 import DASHI.Analysis.BishopMachinOriginalCayleyTerminalExact
 
 import DASHI.Analysis.BishopMachinSelectedCyclotomicExact
+
+-- Original Bishop cyclotomic eigenmodes; source acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCyclotomicModesExact
+import DASHI.Cognition.Teleodynamics.T5E8NativeBishopCoxeterReadExact
