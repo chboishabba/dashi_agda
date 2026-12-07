@@ -1,0 +1,127 @@
+{
+  "scope": "Actual native execution of synthetic linked BodyRef-text fixture wires, not Blaze-produced bodies or aggregate hf_run",
+  "linker_source_blobs": {
+    "cfg_wire.js": "74ab3f1ae45f58f8cabdcab329bf0d85d5f21cd0",
+    "lower_kept_cfg.js": "dd614e0f4f25c5d55781716767a71246c2c2e60c",
+    "link_kept_calls.js": "db28f61498f99a81dc8a8fddbcc223e8fd81f72e",
+    "check_link_kept_calls.js": "38f05b801b947791f9017d99aed36594bbf7b111"
+  },
+  "wire_generation": "Exact fetched JS executed in V8 using Uint8Array Buffer.alloc/writeUInt32BE adapter; generated hex transcribed to local temporary wire files. Rechecked synthetic JS 256 nested + 256 recursive + 9 refusals.",
+  "native_binary": "Previously compiled check_wide exact shared widecfg CLI from c1677487 receipt; checked current 12 source blobs against that receipt before execution.",
+  "native_binary_sha256": "29e8f95c83a2c7dcae13850ec2cb21199f3781ae88b5f55ce2378845ec714430",
+  "execution": "Each wire: separate check_wide init, resume 5000, verify processes; compare full registers, empty memory/effects/stack, wrap sequence, status/fault/pc, source steps, clock equality. Local test orchestration, no CI.",
+  "rows": [
+    {
+      "kind": "nested",
+      "input": 0,
+      "steps": 15,
+      "clock_bits": 81,
+      "checkpoint_bytes": 6268
+    },
+    {
+      "kind": "nested",
+      "input": 1,
+      "steps": 15,
+      "clock_bits": 81,
+      "checkpoint_bytes": 6666
+    },
+    {
+      "kind": "nested",
+      "input": 2,
+      "steps": 15,
+      "clock_bits": 81,
+      "checkpoint_bytes": 6701
+    },
+    {
+      "kind": "nested",
+      "input": 7,
+      "steps": 15,
+      "clock_bits": 81,
+      "checkpoint_bytes": 6728
+    },
+    {
+      "kind": "nested",
+      "input": 42,
+      "steps": 15,
+      "clock_bits": 81,
+      "checkpoint_bytes": 6783
+    },
+    {
+      "kind": "nested",
+      "input": 127,
+      "steps": 15,
+      "clock_bits": 81,
+      "checkpoint_bytes": 6827
+    },
+    {
+      "kind": "nested",
+      "input": 128,
+      "steps": 15,
+      "clock_bits": 81,
+      "checkpoint_bytes": 6834
+    },
+    {
+      "kind": "nested",
+      "input": 255,
+      "steps": 15,
+      "clock_bits": 81,
+      "checkpoint_bytes": 6802
+    },
+    {
+      "kind": "recursive",
+      "input": 0,
+      "steps": 7,
+      "clock_bits": 36,
+      "checkpoint_bytes": 3403
+    },
+    {
+      "kind": "recursive",
+      "input": 1,
+      "steps": 13,
+      "clock_bits": 69,
+      "checkpoint_bytes": 4424
+    },
+    {
+      "kind": "recursive",
+      "input": 3,
+      "steps": 25,
+      "clock_bits": 135,
+      "checkpoint_bytes": 7099
+    },
+    {
+      "kind": "recursive",
+      "input": 8,
+      "steps": 55,
+      "clock_bits": 300,
+      "checkpoint_bytes": 17165
+    },
+    {
+      "kind": "recursive",
+      "input": 16,
+      "steps": 103,
+      "clock_bits": 564,
+      "checkpoint_bytes": 43230
+    },
+    {
+      "kind": "recursive",
+      "input": 32,
+      "steps": 199,
+      "clock_bits": 1092,
+      "checkpoint_bytes": 132064
+    },
+    {
+      "kind": "recursive",
+      "input": 64,
+      "steps": 391,
+      "clock_bits": 2148,
+      "checkpoint_bytes": 456466
+    }
+  ],
+  "passes": 15,
+  "source_steps": 913,
+  "process_calls": 45,
+  "actual_blaze": false,
+  "aggregate_cli": false,
+  "kernel": false,
+  "retained_reproducer": "check_link_kept_calls_native.js source written; local executed equivalent wire/CLI test, not Node wrapper invocation"
+}
