@@ -8,7 +8,7 @@ build=$(realpath -- "$1"); native=$(realpath -- "$2"); out=$(realpath -m -- "$3"
 [[ $(cat "$build/export-hook-sha256") == "$(sha256sum "$here/blaze_kept_export_runtime.rs.inc" | cut -d ' ' -f 1)" ]] || exit 2
 mkdir -- "$out"
 sha256sum "$native" > "$out/native.sha256"
-for profile in arithmetic memory_array dynamic_array; do
+for profile in arithmetic memory_array dynamic_array memory_join local_loan; do
     bash "$here/run_blaze_runtime_fixture.sh" "$build" "$here/fixtures/$profile.rs" "$out/$profile-capture"
     node "$here/check_blaze_guarded_capture.js" "$native" "$out/$profile-capture" "$out/$profile-native"
 done
