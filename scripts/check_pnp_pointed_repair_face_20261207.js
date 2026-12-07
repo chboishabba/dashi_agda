@@ -132,15 +132,54 @@ function pointedRepairFace(K){
    ck(BigInt(gain)===after.numerator,"indexed original synthesis gain");
    return {trits:a,vertex,gain};
   }
+  // Joint reference consumer: exact second coverage moment on a
+  // fixed-cardinality face. Pair occurrences, including diagonal and
+  // duplicates, by support union. No independence assumption.
+  function moments(trits,k,B){
+   let {m,rows}=face(trits,B);
+   ck(Number.isSafeInteger(k)&&k>=0&&k<=m,"invalid moment cardinality");
+   let den=choose(m,k,B),cache=new Map();
+   function misses(r){B.pay();if(!cache.has(r))cache.set(r,choose(m-r,k,B));return cache.get(r)}
+   let miss=rows.map(r=>r.hit?0n:misses(r.neutral.length)),first=0n,second=0n;
+   for(let i=0;i<rows.length;i++){
+    B.pay(1+d);first+=den-miss[i];
+    for(let j=i;j<rows.length;j++){
+     B.pay(1+d+rows[i].neutral.length+rows[j].neutral.length);
+     let both=rows[i].hit||rows[j].hit?0n:misses(new Set([...rows[i].neutral,...rows[j].neutral]).size);
+     second+=(i===j?1n:2n)*(den-miss[i]-miss[j]+both);
+    }
+   }
+   ck(second*den>=first*first,"negative exact variance");
+   return {denominator:den,first,second};
+  }
+  function selectSizeBiased(trits,k,B){
+   let a=trits.slice(),start=moments(a,k,B),remaining=k;
+   if(start.first===0n)return selectIndexed(trits,k,B);
+   for(let i=0;i<d;i++)if(a[i]===0){
+    B.pay(1+d);let m=a.filter(t=>t===0).length;
+    if(remaining===0){a[i]=-1;continue}
+    if(remaining===m){a[i]=1;remaining--;continue}
+    a[i]=-1;let no=moments(a,remaining,B);
+    a[i]=1;let yes=moments(a,remaining-1,B);
+    B.pay(1+d*d);
+    ck(no.first>0n||yes.first>0n,"lost positive gain");
+    if(yes.first>0n&&(no.first===0n||yes.second*no.first>=no.second*yes.first))remaining--;
+    else a[i]=-1;
+   }
+   ck(remaining===0,"moment cardinality debt");
+   let after=selectIndexed(a,0,B);
+   ck(BigInt(after.gain)*start.first>=start.second,"size-biased gain regression");
+   return after;
+  }
   // Bind immutable copies of the actual source/masks at admission:
   // callers cannot mutate the verification source after admission.
   F=F.map(c=>c.slice());masks=masks.slice();
   B.pay(1+d+F.reduce((s,c)=>s+1+c.length,0));
-  return {dimension:d,evaluate,walsh,select,selectIndexed};
+  return {dimension:d,evaluate,walsh,select,selectIndexed,moments,selectSizeBiased};
  }
  function campaign(){
   let seed=913369,rnd=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>8)%n;
-  let cases=0,faces=0,slices=0,walshChecks=0,syntheses=0,unsafe=0,duplicates=0;
+  let cases=0,faces=0,slices=0,walshChecks=0,syntheses=0,unsafe=0,duplicates=0,momentChecks=0,strictImprovement=0;
   for(let n=1;n<=7;n++)for(let trial=0;trial<32;trial++){
    let F=Array.from({length:rnd(3*n+1)},()=>Array.from({length:rnd(5)},()=> (rnd(2)?1:-1)*(1+rnd(n))));
    if(trial%4===0&&F.length){F.push(F[0].slice());duplicates++}
@@ -160,7 +199,7 @@ function pointedRepairFace(K){
     for(let k=0;k<=m;k++){
      let ss=verts.filter(S=>Z.filter(i=>S>>i&1).length===k),g=ss.map(gain),v=A.evaluate(trits,k,B);
      ck(v.completions===BigInt(ss.length)&&v.numerator===BigInt(g.reduce((a,b)=>a+b,0))&&v.lower<=Math.min(...g)&&v.upper>=Math.max(...g),"slice exact");slices++;
-     let a=A.select(trits,k,B);ck(a.gain>=v.lower&&a.trits.filter((t,i)=>trits[i]===0&&t===1).length===k,"synthesis slice");let b=A.selectIndexed(trits,k,B);ck(a.vertex===b.vertex&&a.gain===b.gain,"indexed synthesis differential");syntheses++;
+     let a=A.select(trits,k,B);ck(a.gain>=v.lower&&a.trits.filter((t,i)=>trits[i]===0&&t===1).length===k,"synthesis slice");let b=A.selectIndexed(trits,k,B);ck(a.vertex===b.vertex&&a.gain===b.gain,"indexed synthesis differential");let mom=A.moments(trits,k,B),sb=A.selectSizeBiased(trits,k,B);ck(mom.first===v.numerator&&mom.second===BigInt(g.reduce((s,x)=>s+x*x,0)),"exact joint moment");ck(BigInt(sb.gain)*mom.denominator>=mom.first&&BigInt(sb.gain)*mom.first>=mom.second,"size-biased certificate");if(sb.gain>a.gain)strictImprovement++;momentChecks++;syntheses++;
     }
     for(let J=0;J<1<<m;J++){
      let I=Z.filter((_,j)=>J>>j&1),w=A.walsh(trits,I,B);
@@ -178,7 +217,7 @@ function pointedRepairFace(K){
   ck(BigInt(w.gain)*v.denominator>=v.numerator,"wide synthesis");
   let rejected=false;try{admit(2,[[1,2]],1n,2n,[1n,2n],new K.Work(10000))}catch(e){rejected=String(e).includes("unsafe")}
   ck(rejected,"unsafe refusal");
-  return {cases,unsafe,duplicates,faces,slices,walshChecks,syntheses,wide:{axes:n,budget:24,gain:w.gain,expectedNumerator:String(v.numerator),expectedDenominator:String(v.denominator),work:B.cap-B.left,baselineSelectionWork:b0.cap-b0.left,indexedSelectionWork:b1.cap-b1.left},rejected};
+  return {cases,unsafe,duplicates,faces,slices,walshChecks,syntheses,momentChecks,strictImprovement,wide:{axes:n,budget:24,gain:w.gain,expectedNumerator:String(v.numerator),expectedDenominator:String(v.denominator),work:B.cap-B.left,baselineSelectionWork:b0.cap-b0.left,indexedSelectionWork:b1.cap-b1.left},rejected};
  }
  return {admit,campaign};
 }
