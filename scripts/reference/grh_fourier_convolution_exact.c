@@ -51,7 +51,7 @@ bool dashi_conv_prepare(conv_plan *out,unsigned n,conv_kind kind,bool inv,dynami
 /* Execute original CT cyclic convolution with cached transformed kernel.
  * Warm counters include all actual modular products/additions in the row
  * kernels, not field/certificate/phase setup or memory movement. */
-bool dashi_conv_run(const conv_plan *p,const uint64_t *x,uint64_t *out,dynamic_cost *cost){
+static bool dashi_conv_run_mode(const conv_plan *p,const uint64_t *x,uint64_t *out,dynamic_cost *cost,bool normalize){
     if(!p||!x||!out||!cost)return false;
     unsigned n=p->n,m=p->m;uint64_t P=p->primary.field.p;
     for(unsigned j=0;j<n;++j)if(x[j]>=P)return false;
@@ -65,9 +65,12 @@ bool dashi_conv_run(const conv_plan *p,const uint64_t *x,uint64_t *out,dynamic_c
     if(p->kind==CONV_RADER){uint64_t dc=x[0];for(unsigned j=1;j<n;++j)dc=ca(&t,dc,x[j],P);result[0]=dc;
         for(unsigned j=0;j<m;++j)result[p->permutation[j]]=ca(&t,x[0],c[j],P);}
     else for(unsigned j=0;j<n;++j)result[j]=cm(&t,c[j],p->chirp[j],P);
-    if(p->inverse){scale=dp(n,P-2,P);for(unsigned j=0;j<n;++j)result[j]=cm(&t,result[j],scale,P);}
+    if(p->inverse&&normalize){scale=dp(n,P-2,P);for(unsigned j=0;j<n;++j)result[j]=cm(&t,result[j],scale,P);}
     memcpy(out,result,n*sizeof *out);*cost=t;return true;
 }
+/* Tensor consumers normalize once after all cyclic axes. */
+bool dashi_conv_run_raw(const conv_plan *p,const uint64_t *x,uint64_t *out,dynamic_cost *cost){return dashi_conv_run_mode(p,x,out,cost,false);}
+bool dashi_conv_run(const conv_plan *p,const uint64_t *x,uint64_t *out,dynamic_cost *cost){return dashi_conv_run_mode(p,x,out,cost,true);}
 #ifdef DASHI_CONV_TEST
 int main(void){
     const unsigned ns[]={2,3,5,7,11,17,29,47,61,97,127,257,509,16,27,63,90,256,1000,2049,4096};
