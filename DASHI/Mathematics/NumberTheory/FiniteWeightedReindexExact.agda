@@ -24,7 +24,9 @@ open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.List using (List; []; _∷_)
 open import Agda.Builtin.Nat using (Nat; suc; _+_)
 open import Data.Empty using (⊥; ⊥-elim)
-open import Data.List.Base using (map; length)
+open import Data.Product using (Σ; _×_; _,_)
+open import Data.Sum using (_⊎_; inj₁; inj₂)
+open import Data.List.Base using (map; length; _++_)
 open import Data.List.Membership.Propositional using (_∈_; _∉_)
 import Data.List.Relation.Unary.All as All
 import Data.List.Relation.Unary.AllPairs.Core as AllPairs
@@ -429,3 +431,47 @@ countComplete eq? (x ∷ xs) ys same =
     tailSame z = NatP.+-cancelˡ-≡ (indicator eq? z x)
       (trans (same z)
         (foldPermutationInvariant (indicator eq? z) (removeAtPermutation selected)))
+
+
+-- Append and occurrence-level separation, used by pointed orbit charts.
+foldAppend : ∀ {A : Set} (f : A → Nat) (xs ys : List A) →
+  foldNat f (xs ++ ys) ≡ foldNat f xs + foldNat f ys
+foldAppend f [] ys = refl
+foldAppend f (x ∷ xs) ys =
+  trans (cong (f x +_) (foldAppend f xs ys))
+    (sym (NatP.+-assoc (f x) (foldNat f xs) (foldNat f ys)))
+
+mapMemberBack : ∀ {A B : Set} (f : A → B) {z : B} (xs : List A) →
+  z ∈ map f xs → Σ A (λ x → (x ∈ xs) × (z ≡ f x))
+mapMemberBack f [] ()
+mapMemberBack f (x ∷ xs) (Any.here eq) = x , Any.here refl , eq
+mapMemberBack f (x ∷ xs) (Any.there mem) with mapMemberBack f xs mem
+... | y , member , eq = y , Any.there member , eq
+
+appendMemberSplit : ∀ {A : Set} {z : A} (xs ys : List A) →
+  z ∈ (xs ++ ys) → (z ∈ xs) ⊎ (z ∈ ys)
+appendMemberSplit [] ys mem = inj₂ mem
+appendMemberSplit (x ∷ xs) ys (Any.here eq) = inj₁ (Any.here eq)
+appendMemberSplit (x ∷ xs) ys (Any.there mem) with appendMemberSplit xs ys mem
+... | inj₁ left = inj₁ (Any.there left)
+... | inj₂ right = inj₂ right
+
+allFromMembers : ∀ {A : Set} {P : A → Set} (xs : List A) →
+  (∀ {x} → x ∈ xs → P x) → All.All P xs
+allFromMembers [] f = All.[]
+allFromMembers (x ∷ xs) f =
+  All._∷_ (f (Any.here refl)) (allFromMembers xs (λ m → f (Any.there m)))
+
+uniqueAppendSeparated : ∀ {A : Set} (xs ys : List A) →
+  Unique.Unique xs → Unique.Unique ys →
+  (∀ {z} → z ∈ xs → z ∈ ys → ⊥) →
+  Unique.Unique (xs ++ ys)
+uniqueAppendSeparated [] ys uniqueX uniqueY disjoint = uniqueY
+uniqueAppendSeparated (x ∷ xs) ys (AllPairs._∷_ fresh rest) uniqueY disjoint =
+  AllPairs._∷_ (allFromMembers (xs ++ ys) apart)
+    (uniqueAppendSeparated xs ys rest uniqueY (λ l r → disjoint (Any.there l) r))
+  where
+    apart : ∀ {z} → z ∈ (xs ++ ys) → x ≢ z
+    apart mem eq with appendMemberSplit xs ys mem
+    ... | inj₁ left = All.lookup fresh left eq
+    ... | inj₂ right = disjoint (Any.here (sym eq)) right
