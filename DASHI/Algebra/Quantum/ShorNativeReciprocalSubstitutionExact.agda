@@ -2676,6 +2676,24 @@ module AtDimension (n : Nat) where
       squareInverseWitness x cp large with inverseWitness x cp large
       ... | y , bound , inv = y , bound , squareInverseProduct x y large inv
 
+      -- The actual inverse of a square has a canonical half witness.
+      squareInverseHalfWitness : ∀ x → Cp.Coprime p x → 1 < p →
+        Σ Nat (λ y → (y ≤ t) ×
+          (modAt (2 * t) (plusIndex x * plusIndex y) ≡ 1))
+      squareInverseHalfWitness x cp large with squareInverseWitness x cp large
+      ... | y , bound , inv with halfRepresentative y bound
+      ...   | z , lower , same = z , lower ,
+        trans (cong (λ v → modAt (2 * t) (plusIndex x * v)) (sym same)) inv
+
+      -- Self-inverse residues are exactly the two poles, by the
+      -- already constructed square fibre theorem at the unit.
+      selfInversePoles : Prime.Prime p → 1 < p → ∀ x → x < p →
+        modAt (2 * t) (x * x) ≡ 1 →
+        (x ≡ 1) ⊎ (x + 1 ≡ p)
+      selfInversePoles prime large x bound eq =
+        primeSquareFibre (2 * t) x 1 prime bound large
+          (trans eq (sym (DM.m<n⇒m%n≡m large)))
+
       quarterTurnChartSquare : ∀ i x →
         modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t) →
         plusIndex (Fin.toℕ (scalarChart i x)) ≡ minusIndex (Fin.toℕ x)
