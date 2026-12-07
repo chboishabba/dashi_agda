@@ -2818,3 +2818,43 @@ remain. Original chordal global explicit conformal images,
 music catalogue/Fourier/voice-leading kernel acceptance,
 E8 rank minimality and native Fourier acceptance independently
 retained. No modifications to sibling branches in this tranche.
+
+## U. Acoustic source identifiability and native bounded receiver (2026-12-07)
+
+The original Music chord catalogue identifies binary pitch classes, not
+physical source configurations. New AcousticSourceCollisionExact uses
+the actual finite Mask and original ConsumerNonDescentWitness. On two
+pressure-basis coefficients (fundamental and third partial), a pure C
+source and C with third harmonic plus opposite-phase just-tuned G have
+identical summed coefficients but different source supports. Therefore
+neither sufficiency nor factorization holds for this declared observer.
+Pointwise waveform cancellation in proofs/lean/AcousticSourceEnvelope.lean
+extends the same algebra to arbitrary real functions. Exact 3f is
+approximately 1.955 cents sharp relative to 12-TET G; this is not a
+universal model of recorded instruments. No FFT precision or longer
+window distinguishes an exact full-signal collision. Separate physical
+acquisition (e.g. spatial channels, source onset or timbre assumptions)
+from derived views of identical samples.
+
+Same Lean module supplies row_envelope and nonnegative_row_sum_bounds
+for arbitrary real nonnegative sources in an admitted additive model,
+two_row_unique and disjoint_reference. Native consumer dashiCORE #5
+commit d723bf7bcfa3c157339214bd0ff29310ece6e7c3 uses exact integer
+coefficient/band inputs and outward floor/ceil enclosures, no float
+confidence inference. See its docs/DASHI_AUDIO_CHORD_P0.md section P1
+for actual runtime model and boundaries. The finite observation
+counterexample is distinct from an additive nonnegative magnitude model;
+the latter is not exact under arbitrary phase cancellation.
+
+Executed independent Python rational controls: 2000 instances,
+6923 coordinate containments and 3506 feasible integer-point
+containments; cancellation waveform discrepancy 1.11e-16 and FFT
+discrepancy 4.55e-13. Visual inspection confirmed same pressure and
+line-to-point independent acquisition. Agda and Lean source written,
+kernel acceptance unpaid; no CI or GPU run. Attribution: classical
+superposition, interval propagation and Mauch/Dixon 2010 NNLS Chroma
+(https://ismir2010.ismir.net/proceedings/ismir2010-25.pdf).
+Remaining music P0: actual calibrated observation bands, independent
+reference selection with declared cost, native spectrum/capture hookup,
+contextual harmonic labels, corpus/real audio acceptance. No change to
+other Loewner/E8 endpoints or Clay controlling proof obligations.
