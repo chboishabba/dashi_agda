@@ -318,3 +318,84 @@ module NeighbourhoodRetraction where
       Graph.Adj Palette (Graph.onVertex h (representative u))
         (Graph.onVertex h (representative v))
     reopenEdge h edge = Graph.preservesAdj h (preserve edge)
+
+
+-- §100: a functional Boolean gate in the ORIGINAL prime field.
+-- z = xor, w = and, s = neither; the field relation alone is not enough.
+module FunctionalMotif where
+  open import Agda.Builtin.Bool using (Bool; true; false)
+  open import Data.Product using (_×_; _,_)
+  bit : Bool → TriTruth
+  bit false = tri-low
+  bit true = tri-mid
+
+  xorB : Bool → Bool → Bool
+  xorB false b = b
+  xorB true false = true
+  xorB true true = false
+
+  andB : Bool → Bool → Bool
+  andB false b = false
+  andB true b = b
+
+  neitherB : Bool → Bool → Bool
+  neitherB false false = true
+  neitherB false true = false
+  neitherB true b = false
+
+  eq₁ : Bool → Bool → Bool → Bool → Set
+  eq₁ a b z w =
+    F.triAdd (bit a) (bit b) ≡
+      F.triAdd (bit z) (F.triMul tri-high (bit w))
+
+  eq₂ : Bool → Bool → Bool → Set
+  eq₂ z w s = F.triAdd (F.triAdd (bit z) (bit w)) (bit s) ≡ tri-mid
+
+  gateLift : ∀ a b → eq₁ a b (xorB a b) (andB a b) ×
+    eq₂ (xorB a b) (andB a b) (neitherB a b)
+  gateLift false false = refl , refl
+  gateLift false true = refl , refl
+  gateLift true false = refl , refl
+  gateLift true true = refl , refl
+
+  gateUnique : ∀ a b z w s → eq₁ a b z w → eq₂ z w s →
+    (z ≡ xorB a b) × ((w ≡ andB a b) × (s ≡ neitherB a b))
+  gateUnique false false false false false _ ()
+  gateUnique false false false false true refl refl = refl , (refl , refl)
+  gateUnique false false false true false () _
+  gateUnique false false false true true () _
+  gateUnique false false true false false () _
+  gateUnique false false true false true () _
+  gateUnique false false true true false _ ()
+  gateUnique false false true true true _ ()
+  gateUnique false true false false false () _
+  gateUnique false true false false true () _
+  gateUnique false true false true false () _
+  gateUnique false true false true true () _
+  gateUnique false true true false false refl refl = refl , (refl , refl)
+  gateUnique false true true false true _ ()
+  gateUnique false true true true false () _
+  gateUnique false true true true true () _
+  gateUnique true false false false false () _
+  gateUnique true false false false true () _
+  gateUnique true false false true false () _
+  gateUnique true false false true true () _
+  gateUnique true false true false false refl refl = refl , (refl , refl)
+  gateUnique true false true false true _ ()
+  gateUnique true false true true false () _
+  gateUnique true false true true true () _
+  gateUnique true true false false false () _
+  gateUnique true true false false true () _
+  gateUnique true true false true false refl refl = refl , (refl , refl)
+  gateUnique true true false true true _ ()
+  gateUnique true true true false false () _
+  gateUnique true true true false true () _
+  gateUnique true true true true false () _
+  gateUnique true true true true true () _
+
+  -- A fixed motif shape can be reused at each source occurrence;
+  -- its actual coordinates are retained in the original source ABI.
+  gateOutputExact : ∀ a b z w s → eq₁ a b z w → eq₂ z w s →
+    w ≡ andB a b
+  gateOutputExact a b z w s h k with gateUnique a b z w s h k
+  ... | _ , (e , _) = e
