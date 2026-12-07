@@ -2,6 +2,7 @@
 #include "indexed_checkpoint.hpp"
 #include "compiler_graph_checkpoint.hpp"
 #include "typed_cfg_checkpoint.hpp"
+#include "wide_cfg_cli.hpp"
 #include <chrono>
 #include <iostream>
 namespace N=dashi::native;
@@ -99,10 +100,11 @@ int cfgRun(int argc,char** argv,Clock::time_point start){
     cfgReport(h,old,start,complete);return 0;
 }
 int main(int argc,char** argv){try{
-    N::require(argc>=4,"usage: hf_run init|resume|verify|point tape|frac|graph|cfg checkpoint [seed-file|budget|wire inputs...]");
+    N::require(argc>=4,"usage: hf_run init|resume|verify|point tape|frac|graph|cfg|widecfg checkpoint [seed-file|budget|wire inputs...]");
     std::string_view command(argv[1]),kind(argv[2]);std::filesystem::path path(argv[3]);auto tmp=tempFor(path);auto start=Clock::now();
     if(kind=="graph")return graphRun(argc,argv,start);
     if(kind=="cfg")return cfgRun(argc,argv,start);
+    if(kind=="widecfg")return N::wide_cfg::cli::run(argc,argv);
     N::require(kind=="tape"||kind=="frac","invalid machine kind");
     if(command=="init"){
         N::require(argc==5,"init requires seed-file");N::require(!std::filesystem::exists(path),"checkpoint already exists");std::ifstream in(argv[4]);N::require(bool(in),"seed file open failed");N::Reader r{in};
