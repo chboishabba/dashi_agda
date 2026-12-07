@@ -1,0 +1,23 @@
+@startuml
+title Exact primal contraction with original reopening
+skinparam monochrome true
+skinparam shadowing false
+start
+:Retain original matrix and signed source;
+:Compute systematic information set;
+while (Two-term nonzero form remains?) is (yes)
+  :Normalize projective forms and remove duplicates;
+  :Force signed equality and retain inverse;
+  if (Zero form?) then (yes)
+    :Exact empty;
+    stop
+  endif
+endwhile (no)
+:Split disconnected supports;
+:Select source-indexed crossing order;
+:Reuse complete continuation residuals;
+:Multiply component counts;
+:Reverse signed substitutions;
+:Recover and verify original codeword and CNF;
+stop
+@enduml
