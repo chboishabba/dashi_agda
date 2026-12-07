@@ -1916,5 +1916,22 @@
     "attribution": "Johl Brown/DASHI source-specific synthesis, separate JMD/meta-introspector and donors; original Wilson/Luscher/Balaban, classical spectral and Schur methods credited",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P52RetainedCollarLocalization": {
+    "entry": "72fa5686e444f1ee7b8c254683969f42b9e637ef",
+    "proof": "Docs/physics/YMClayTerminalRetainedCollarLocalization20261207.md",
+    "regression": "scripts/check_ym_retained_collar.py",
+    "scriptBlob": "670d42054693b2344bc6386d26f4f7a2b767dba0",
+    "checks": 268591,
+    "sourceRecovery": "P16.2–3 already supplies literal pinned donor polynomial calibration and separated conditional removal for fixed finite smeared words on admitted original calendar; P18.2/P29 same-period separated reference on selected fixed-width moment hypotheses",
+    "partialReplica": "P221 exact conditional replica pair sharing only local retained readout Q_B tests m-m_B against arbitrary bounded G(Q)",
+    "boundaryBit": "P222 exact joint orientation disintegration with entire exterior as one bit; mixed interior/exterior orientation differences bounded by actual localized good-box boundary response; inherited analytic halo hypotheses",
+    "locality": "P223–224 boundary-connected cancellation gives annealed L1 local retained mean approximation C_J (M+L_F)(1+|X|)^2 exp(-lambda_J R), L2 squared <=2M times L1, including growing support with polynomial budgets and log² microscopic collar",
+    "physical": "P224 exact surviving local retained word covariance reduction on same original induced law after separated conditional removal; no mixing claim or physical-depth constants",
+    "remainingB": "P225 actual common strict interacting physical decay of calibrated local retained word differences, or equivalent selected terminal P45/strict physical producer, complete same-source admission, noncollapse and independent analytical/formal acceptance",
+    "attribution": "Johl Brown/DASHI source-specific exterior-bit weld; separate JMD/meta-introspector and reviewed donor provenance, classical Wilson/Luscher/Balaban, Neumann, replica and conditional expectation methods credited",
+    "verification": "268591 local exact finite assertions PASS, matching Git blob; ordinary proof written, analytic halo and new extension not independently verified, no continuous Wilson integration or formal kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
