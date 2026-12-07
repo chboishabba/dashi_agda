@@ -38,6 +38,20 @@ function functionalPortCampaign(K) {
  // Scaling control: all private coordinates forced; no source constraint.
  let scale=[];
  for(let n of [8,16,32,64]){let E=encode(n,[]),z=K.componentPortBinaryAcquire(E.N,E.G,10000000,true);ck(z.status==="WITNESS"&&z.stats.width===n&&z.stats.components===n,"padding scaling");scale.push({n,work:z.work});}
- return {status:"PASS",local,patterns,formulas,pins,actual,refusals,positive,negative,fourier,scale,scope:"exact pinned original mixed-source JS module; finite controls, not a polynomial SAT or native kernel claim"};
+
+ // Algorithm-specific exponential enumeration control, despite trivially
+ // factored original solution and deterministic private fibre.
+ let enumeration=[];
+ for(let n of [3,6,9,12]){
+  let F=[];
+  for(let p=1;p<=n;p+=3)for(let k=0;k<7;k++)
+    F.push([p,p+1,p+2].map((v,i)=>(k>>i&1)?-v:v));
+  let E=encode(n,F),z=K.strongBinaryAcquire(E.N,E.G,1000000000);
+  let x=(1n<<BigInt(n))-1n;
+  ck(z.status==="WITNESS"&&z.stats.width===n&&z.stats.candidates===2**n,"exact final-key enumeration");
+  ck(K.valid(F,x)&&lift(E,x)===BigInt(z.witness),"unique original factored witness");
+  enumeration.push({n,candidates:z.stats.candidates,work:z.work});
+ }
+ return {status:"PASS",local,patterns,formulas,pins,actual,refusals,positive,negative,fourier,scale,enumeration,scope:"exact pinned original mixed-source JS module; finite controls, not a polynomial SAT or native kernel claim"};
 }
 if(typeof module!=="undefined"){module.exports=functionalPortCampaign;if(require.main===module)console.log(JSON.stringify(functionalPortCampaign(require('./check_pnp_mixed_source_certificate_20261129.js')),null,2));}
