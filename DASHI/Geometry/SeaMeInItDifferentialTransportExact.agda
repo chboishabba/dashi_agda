@@ -81,3 +81,38 @@ translationGauge origin offset shift =
       (trans (cong (λ x → x ∸ (origin + shift)) (sym (+-assoc origin shift offset)))
         (trans (cancelOrigin (origin + shift) offset)
                (sym (cancelOrigin origin offset)))))
+
+-- The target outgoing direction must be pulled back through the actual
+-- parent transform. A direction observed in a world chart is not itself
+-- a local rotation. No twist is inferred from a single direction.
+parentRelativeReadback :
+  ∀ {Direction : Set} (parent inverse : Direction → Direction) →
+  ((x : Direction) → parent (inverse x) ≡ x) →
+  (world : Direction) → parent (inverse world) ≡ world
+parentRelativeReadback parent inverse rightInverse world = rightInverse world
+
+-- Straight travel along a limb: incoming and outgoing travel agree,
+-- but the outward vector towards the previous joint has the opposite sign.
+data Ray : Set where
+  forwardRay backwardRay : Ray
+
+reverseRay : Ray → Ray
+reverseRay forwardRay = backwardRay
+reverseRay backwardRay = forwardRay
+
+sameRay : Ray → Ray → Nat
+sameRay forwardRay forwardRay = 1
+sameRay forwardRay backwardRay = 0
+sameRay backwardRay forwardRay = 0
+sameRay backwardRay backwardRay = 1
+
+straightTravel : sameRay forwardRay forwardRay ≡ 1
+straightTravel = refl
+
+outwardConventionDiffers : sameRay (reverseRay forwardRay) forwardRay ≡ 0
+outwardConventionDiffers = refl
+
+straightOutwardNotTravel :
+  sameRay (reverseRay forwardRay) forwardRay ≡
+  sameRay forwardRay forwardRay → ⊥
+straightOutwardNotTravel ()
