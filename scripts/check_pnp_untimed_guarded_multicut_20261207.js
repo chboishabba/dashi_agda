@@ -7,7 +7,7 @@ function campaign(){
  const ck=(p,m)=>{if(!p)throw Error(m)},N=6,Q=8,A=3,T=32,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const bit=(x,i)=>x>>i&1,block=(cuts,h)=>cuts.filter(c=>h>c).length;
  let seed=32768,rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed/4294967296*n)};
- let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0,maxResidenceClasses:0,maxResidenceOverruns:0,maxResidenceOverrun:0,maxResidenceTotal:0,maxDonorTotal:0,independentMaxChecks:0};
+ let counts={machines:0,originalRuns:0,classes:0,pairs:0,hybrids:0,unequalTimes:0,unequalSegmentTimes:0,mixedClockOverruns:0,threeBlockHybrids:0,guardedReads:0,ownedReads:0,events:0,timeoutOrHighControls:0,maxResidenceClasses:0,maxResidenceOverruns:0,maxResidenceOverrun:0,maxResidenceTotal:0,maxDonorTotal:0,independentMaxChecks:0,minimumResidenceClasses:0,strictMixedMinima:0,thresholdChecks:0};
  function run(D,x,cap){
   let q=0,h=0,p=0,tape=new Map(),trace=[{q,h,p}];
   while(q>=0&&trace.length-1<cap){
@@ -80,6 +80,11 @@ function campaign(){
      let c=Array(cuts.length+1).fill(0);for(const v of h.segments)c[v.owner]+=v.end-v.start;
      return c
     });
+    const least=Array.from({length:cuts.length+1},(_,j)=>costs.reduce((i,c,k)=>c[j]<costs[i][j]?k:i,0));
+    const minCost=least.reduce((v,i,j)=>v+costs[i][j],0);
+    const fastest=splice(D,cuts,least.map(i=>G[i].R),least.map(i=>G[i].h));
+    ck(fastest.time===minCost&&minCost<=cap,'independent regional minima');
+    counts.minimumResidenceClasses++;if(minCost<Math.min(...G.map(x=>x.R.time)))counts.strictMixedMinima++;
     const best=Array.from({length:cuts.length+1},(_,j)=>costs.reduce((i,c,k)=>c[j]>costs[i][j]?k:i,0));
     const choice=best.map(i=>G[i]);
     const maxCost=best.reduce((v,i,j)=>v+costs[i][j],0);
@@ -91,7 +96,8 @@ function campaign(){
      let c=costs[k],d=costs[(k+1)%G.length];
      for(let mask=0;mask<1<<(cuts.length+1);mask++){
       let total=c.reduce((v,u,j)=>v+((mask>>j&1)?u:d[j]),0);
-      ck(total<=maxCost,"maximum dominates donor selection");counts.independentMaxChecks++
+      ck(minCost<=total&&total<=maxCost,"exact donor cost interval");counts.independentMaxChecks++;
+      if(k===0){const ds=Array.from({length:cuts.length+1},(_,j)=>(mask>>j&1)?G[k]:G[(k+1)%G.length]);let z=splice(D,cuts,ds.map(x=>x.R),ds.map(x=>x.h));ck(z.time===total&&run(D,z.z,cap).accept===(total<=cap),'actual additive clock sublevel');counts.thresholdChecks++}
      }
     }
     counts.maxResidenceClasses++;
