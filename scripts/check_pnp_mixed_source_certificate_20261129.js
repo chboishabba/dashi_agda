@@ -1163,12 +1163,12 @@ function supportDemandCampaign(){
     let Q=productiveSource(n,F,x,B);stats.remaining=Q.defect;
     if(!Q.defect){B.pay(V);ck(valid(input,x),'original exact productive witness');return {status:'WITNESS',witness:String(x),work:cap-B.left,stats}}
     stats.queries++;
-    let z;
+    let z,rootedSupport=false;
     if(cube==='component'){
      z=componentProductive(n,Q,x,B);stats.componentCalls+=z.calls;stats.maxComponentWidth=Math.max(stats.maxComponentWidth,z.maxWidth);stats.maxPartitionWidth=Math.max(stats.maxPartitionWidth,z.partitionWidth);stats.componentEmpty+=z.empties;
      if(z.status==='NO_PRODUCTIVE'){stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive component',work:cap-B.left,stats}}
     }else if(cube==='support'){
-     z=supportDemand(n,Q,x,B);stats.supportNodes+=z.stats.visited;stats.supportForced+=z.stats.forced;stats.supportBranches+=z.stats.branched;stats.maxSupportActive=Math.max(stats.maxSupportActive,z.stats.maxActive);
+     z=supportDemand(n,Q,x,B);rootedSupport=z.status==='WITNESS';stats.supportNodes+=z.stats.visited;stats.supportForced+=z.stats.forced;stats.supportBranches+=z.stats.branched;stats.maxSupportActive=Math.max(stats.maxSupportActive,z.stats.maxActive);
      if(z.status==='EMPTY'){ck(verifySupportDemand(n,Q,x,z.receipt,B),'support negative replay');stats.empty=true;return {status:'UNKNOWN',reason:'checked no productive support',work:cap-B.left,stats}}
      if(z.status==='UNKNOWN'){stats.supportFallbacks++;z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
     }else{z=unitGeometrySolve(n,Q.F,Math.floor(B.left/2),'watched');B.pay(z.work)}
@@ -1182,7 +1182,12 @@ function supportDemandCampaign(){
     let made=0,broken=0;
     for(let c of F){let a=valid([c],x),b=valid([c],y);made+=Number(!a&&b);broken+=Number(a&&!b)}
     ck(!broken&&made>0,'original strict productive step');
-    if(cube){let C=coarsenRepairCube(n,input,x,y,B);ck(C&&C.repair.length===made,'original occurrence cube');stats.cubes++;stats.axes+=C.masks.length;stats.joins+=C.joins}
+    if(cube){
+     // A demand-rooted repair is already one atomic causal block.
+     // Check every original occurrence, but do not repartition it.
+     let C=rootedSupport?{...repairCubeLedger(n,input,x,y,[x^y],B),masks:[x^y],joins:0}:coarsenRepairCube(n,input,x,y,B);
+     ck(C&&C.obstruction===null&&C.repair.length===made,'original occurrence cube');stats.cubes++;stats.axes+=C.masks.length;stats.joins+=C.joins
+    }
     x=y;stats.moves++;
    }
   }catch(e){if(e instanceof Refusal||e instanceof RangeError)return {status:'UNKNOWN',work:cap-B.left,stats};throw e}
