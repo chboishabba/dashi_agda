@@ -1,0 +1,18 @@
+{
+  "exact_controls": 8,
+  "outer_group_weights": [
+    4096,
+    64,
+    1
+  ],
+  "outer_U_margin": "55/512",
+  "outer_tangential_margin": "23/128",
+  "vector_flux_cancellation": true,
+  "scalar_ansatz_DB": [
+    "8K",
+    "-6w"
+  ],
+  "normal_split_identity": true,
+  "full_scalar_vector_admission": false,
+  "physical_admission": false
+}
