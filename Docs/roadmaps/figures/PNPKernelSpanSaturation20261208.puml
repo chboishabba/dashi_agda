@@ -1,0 +1,32 @@
+@startuml
+title PNP §107 — fixed-rank missing-set contraction
+skinparam monochrome true
+start
+:Read original columns and choose independent chart;
+:Reindex actual source occurrences in Kernel d;
+:Start with all targets missing except zero;
+repeat
+  :Intersect two translated missing sets;
+  :Record a legal predecessor sign for each reachable target;
+repeat while (More local columns?) is (yes)
+if (All targets reached?) then (yes)
+  :Eliminate the entire unrestricted span;
+  :Recursively solve remaining original signs;
+  :Recover local target by reverse substitution;
+else (no)
+  if (Entire source covered by chart?) then (yes)
+    if (Zero reachable?) then (yes)
+      :Select zero target;
+    else (no)
+      :Return exact EMPTY;
+      stop
+    endif
+  else (no)
+    :Try another paid chart or delegate to existing receiver;
+    stop
+  endif
+endif
+:Reopen all original signs through predecessor history;
+:Verify original source;
+stop
+@enduml
