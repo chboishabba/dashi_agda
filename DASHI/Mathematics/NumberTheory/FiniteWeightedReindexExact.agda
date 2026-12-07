@@ -498,18 +498,19 @@ uniqueMapOnMembers f (x ∷ xs) (AllPairs._∷_ fresh rest) injective =
 -- Fuel is the exact list length; each recursive step removes two
 -- occurrences. No termination override or choice principle.
 module InvolutionPairs {A : Set}
-  (flip : A → A) (involutive : ∀ x → flip (flip x) ≡ x) where
+  (flip : A → A) where
 
   pairParity : ∀ (n : Nat) (xs : List A) → length xs ≡ n →
     Unique.Unique xs →
     (∀ {x} → x ∈ xs → flip x ∈ xs) →
+    (∀ {x} → x ∈ xs → flip (flip x) ≡ x) →
     (∀ {x} → x ∈ xs → flip x ≢ x) →
     Σ Nat (λ k → n ≡ k + k)
-  pairParity zero [] refl unique closed free = 0 , refl
-  pairParity zero (x ∷ xs) () unique closed free
-  pairParity (suc n) [] () unique closed free
+  pairParity zero [] refl unique closed involutive free = 0 , refl
+  pairParity zero (x ∷ xs) () unique closed involutive free
+  pairParity (suc n) [] () unique closed involutive free
   pairParity (suc n) (x ∷ xs) count
-    (AllPairs._∷_ fresh rest) closed free =
+    (AllPairs._∷_ fresh rest) closed involutive free =
     step n (NatP.suc-injective count)
     where
       selected : flip x ∈ xs
@@ -528,25 +529,27 @@ module InvolutionPairs {A : Set}
         where
           notX : flip z ≢ x
           notX eq = remainderMemberDifferent rest selected m
-            (trans (sym (involutive z)) (cong flip eq))
+            (trans (sym (involutive (original m))) (cong flip eq))
           notPartner : flip z ≢ flip x
           notPartner eq = All.lookup fresh (removeAtMemberOriginal selected m)
             (sym (trans (sym (involutive z))
-              (trans (cong flip eq) (involutive x))))
+              (trans (cong flip eq) (involutive (Any.here refl)))))
 
       step : ∀ m → length xs ≡ m → Σ Nat (λ k → suc m ≡ k + k)
       step zero eq with trans (sym eq) (removeAtLength selected)
       ... | ()
       step (suc m) eq with pairParity m remaining
         (NatP.suc-injective (trans (sym (removeAtLength selected)) eq))
-        (removeAtUnique rest selected) closedRemaining (λ mem → free (original mem))
+        (removeAtUnique rest selected) closedRemaining
+        (λ mem → involutive (original mem)) (λ mem → free (original mem))
       ... | k , even =
         suc k , trans (cong (λ v → suc (suc v)) even)
           (sym (cong suc (NatP.+-suc k k)))
 
   evenCardinality : (xs : List A) → Unique.Unique xs →
     (∀ {x} → x ∈ xs → flip x ∈ xs) →
+    (∀ {x} → x ∈ xs → flip (flip x) ≡ x) →
     (∀ {x} → x ∈ xs → flip x ≢ x) →
     Σ Nat (λ k → length xs ≡ k + k)
-  evenCardinality xs unique closed free =
-    pairParity (length xs) xs refl unique closed free
+  evenCardinality xs unique closed involutive free =
+    pairParity (length xs) xs refl unique closed involutive free
