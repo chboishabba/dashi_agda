@@ -71,7 +71,7 @@ function local(F,header,alphabet,sBudget=0){
    default:return bad(s)
   }
  }
- return {data,init:"init",update:"prepare",eof:s=>s===enc("W/full"),hasState(q){
+ return {data,init:"init",update:"prepare",eof:s=>s===enc("W/full"),abortSafe:q=>q.startsWith("chain/"),abortBoundary:s=>s===enc("W/end"),hasState(q){
   if(fixed.has(q)||q.startsWith("chain/"))return true;
   let [p,i,j]=q.split("/");i=Number(i);j=Number(j);
   return p==="initWrite"&&i>=0&&i<init.length||p==="copy"&&i>=0&&i<circ.length||
@@ -140,7 +140,11 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
  }
  for(let i=0;i<word.length;i++)ck(uncell(mem.get(i+1))[0]===String(word[i]),"archive immutability");
  ck(uncell(mem.get(3))[0]===">","exact EOF");
- if(mode!=="success")for(let i=0;i<8;i++)ck(uncell(mem.get(i+1))[2]===reads[0].view[i],"failed incumbent retained");
+ if(mode!=="success"){
+  for(let i=0;i<8;i++)ck(uncell(mem.get(i+1))[2]===reads[0].view[i],"failed incumbent retained");
+  ck(r.h===8,"abort returns to persistent end");
+  for(let i=9;i<=r.extent;i++)ck(["_","R"].includes(uncell(mem.get(i))[2]),"failed scratch retired");
+ }
  if(mode==="success"){ck(r.shifts===2,"original relocation twice");mem.audit()}
  return {...r,mode,reads,fixture:{n:1,s:0,word,synthetic:true}}
 }
