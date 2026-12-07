@@ -2081,5 +2081,27 @@
     "verification": "33528 exact local geometry/finite correlated fixture assertions PASS; ordinary analytical proof pending independent review; no full Wilson integration or kernel",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P64SeparatorL2BoundaryResponse": {
+    "entry": "6637b57b1b437f577b8c497108acf6edca449730",
+    "proof": "Docs/physics/YMClayTerminalSeparatorL2BoundaryResponse20261208.md",
+    "regression": "scripts/check_ym_separator_boundary_response.py",
+    "scriptBlob": "079faed6c6a31abc94e7aee9c3de9f7c7f8c2340",
+    "scope": "44316 reported controls not rerun; L2 deterministic-direction response and Gaussian relative-contraction obstruction",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P65CoherentSecondRing": {
+    "entry": "2f6a8d4da99cb5a71d8df2d052edce2115260621",
+    "proof": "Docs/physics/YMClayTerminalCoherentSecondRing20261208.md",
+    "regression": "scripts/check_ym_coherent_second_ring.py",
+    "scriptBlob": "14c4b12231c36bda2bc0aff153cefc00e777872a",
+    "exactChecks": 2713,
+    "source": "P285–287 exact second-ring isolation, inherited Hodge moment diagonal pairing, signed coherent variance lower on actual one-colour generated law",
+    "projection": "P288 actual averaged full L2 separator norm upper and relative projection loss for sparse sources; physical retained mixing not derived",
+    "remainingB": "actual calibrated terminal mean covariance/relative interaction, physical decay or physical retained block margin, noncollapse and selected continuum",
+    "verification": "2713 exact geometry and finite fixture checks PASS, no independent analytic or kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
