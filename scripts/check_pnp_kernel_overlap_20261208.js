@@ -264,4 +264,7 @@ function affineCampaign(P,K,Span,C,O){
  return {cases,points,refused,mixed,empty,cnfs,family,demand,saturated:q.affine,nonlinear:{status:b.status,peak:b.affine.peak,trials:b.affine.trials}};
 }
 module.exports={overlapAcquire,overlapSource,campaign,affineCampaign};
-if(require.main===module)console.log(JSON.stringify(campaign(require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js'),require('./check_pnp_kernel_span_saturation_20261208.js'),require('./check_pnp_binary_cube_saturation_20261208.js')),null,2));
+if(require.main===module){
+ const deps=[require('./check_pnp_projective_column_witness_20261208.js'),require('./check_pnp_f3_functional_motif_20261208.js'),require('./check_pnp_kernel_span_saturation_20261208.js'),require('./check_pnp_binary_cube_saturation_20261208.js')];
+ console.log(JSON.stringify(process.argv.includes('--affine')?affineCampaign(...deps,module.exports):campaign(...deps),null,2));
+}
