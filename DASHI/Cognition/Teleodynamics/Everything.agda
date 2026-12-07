@@ -111,3 +111,7 @@ import DASHI.Cognition.Teleodynamics.T5E8WeylFutureObservationExact
 import DASHI.Cognition.Teleodynamics.T5E8WeylFutureTowerExact
 import DASHI.Cognition.Teleodynamics.T5E8NormalizerCharacterExact
 import DASHI.Cognition.Teleodynamics.T5E8NativeCyclotomicActionExact
+
+import DASHI.Cognition.Teleodynamics.T5E8RectangularPeriodExact
+import DASHI.Cognition.Teleodynamics.T5E8UnimodularDualExact
+import DASHI.Analysis.BishopMachinOriginalAtanFiniteStageLimitExact
