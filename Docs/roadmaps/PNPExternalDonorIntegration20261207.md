@@ -1,0 +1,48 @@
+# PNP external donor integration, 7 December 2026
+
+Parent: [terminal three-leaf roadmap](PNPTerminalThreeLeavesConsumerExact20261203.md). All external owners retain original authorship. Johl Brown/DASHI: source ABI and cross-system proof boundaries. No donor kernel or CI run.
+
+## Pinned source bodies inspected
+
+CSLib Frontier pin [eb60e0d5](https://github.com/cslib-community/cslib-frontier/tree/eb60e0d5ae69374769ea3bbdb1f4424f6f8ba535). Apache-2.0, author names in source. Relative upstream paths below (not vendored).
+
+| Path within CslibFrontier | Blob | Consumed interface / limit |
+|---|---|---|
+| Algorithms/WordRAM/ClauseCode.lean | 2985a8e115906eecf012a32c1dda07f189a0401b | litCodeBy, encodeClauseBy, injectivity, low-bit negation |
+| Algorithms/WordRAM/DPLL/Program.lean | 121cfdea3154b2f1aa28d08826be2e055b27f14e | encode, answerWords, program |
+| Algorithms/WordRAM/DPLL/Scan.lean | 1053dc6003448308e04b430b90af2587ece98a76 | scan_spec, 23 E_clause+9, memory unchanged |
+| Algorithms/WordRAM/DPLL/Steps.lean | e20fdb5357ff6826658ee8a09d1a1ada03a419d8 | MemAt, TrailOK, StateAt, stepBody_spec |
+| Algorithms/WordRAM/DPLL/Solver.lean | 4c319c366a26c7e87dc45fd7a4687d73290bad54 | program_spec, exponential search, fit condition |
+| Algorithms/WordRAM/DPLL/Refutation.lean | 50f3e1d681a4377a7c6e9d30386286e6c398da9b | treeWords, decodeTree, programLog_spec, algorithm-specific pigeonhole expenditure |
+| Algorithms/WordRAM/LRAT/Checker.lean | da9576e5c1718e53453ed06eaa14b11298db9b93 | program_spec, LRUP only, 60L+20W+21 instructions |
+| Logics/Propositional/CNF/LRATKernel.lean | d02fd0ce58b5891a8113770f45a93375072fa4b5 | checkLRATKernel_eq_checkLRATRat, trie/bitmask; full RAT distinct from word-RAM LRUP |
+| Computability/WordRAM/Turing.lean | bdc50d765c770bbc9735fb14f33d87555e52e644 | polynomial multitape simulation given charged width/input/time schedules |
+| Computability/WordRAM/Turing/Overhead.lean | 58dcc3c298bec0ff288b9df9185250906eb128b0 | explicit degree max(3,d), sparse-memory cost, not near-linear one-tape |
+| Computability/WordRAM/Turing/ListOutput.lean | 9c976b3c42e95c9c3dba1d85ee1030eea4faebbc | parked halts and output read; separate polynomial output-length hypothesis |
+| Computability/Complexity/Problems/SAT/PolyTime.lean | 7b628a33572b6010986b040fd5d878bc90f369d2 | actual framed verifier, distinct variable occurrences, NP membership |
+| Computability/Circuit/Boolean/NaturalProof/SelfReducible.lean | 583529fa8cac024d81a98c18058dd32cb9530ea1 | one-sided self-certifying SAT characterization; not circuit separation |
+| Computability/Circuit/Boolean/IncidenceCNF/Dichotomy.lean | d4a00c724e473368eaf3ea793dd2f775bfce298a | conditional PortsHCBound or NoPortsCutBound; syntactically multilinear/read-once models |
+| Computability/MCSP/SharpMagnification.lean | 557c284e81e3bda9060cadf6cb41d2e083bd7343 | Chen–Li–Yang CCC2022, finite explicit obstructions, probabilistic full B2, hash bootstrapping |
+| Computability/MCSP/CommunicationCut.lean | 1e2beb780bf4525eea1a3f295b8bfb44f3e1b49c | equality restriction at quadratic cutoff, balanced fixed cut and crossing wires |
+| Computability/MCSP/AdaptiveWitnesses.lean | aa560931a47e884c2b6b693c354daff0a813082d | quadratic-cutoff YES completions after pins, 159 at arity 32; outside pair may differ |
+| Logics/Propositional/Algebraic/PolynomialCalculus/MultilinearPCR.lean | c037e3796ed1d9c91763af23eca0f9bc3a1a396e | explicit squarefree literal quotient, 3-point local algebra, restriction degree; distinct from strict PC3 |
+
+PEqualNP [4db4bf95](https://github.com/open-goat/pequalnp-proofs/tree/4db4bf951404b36631eab8311508cfb712268273): actual path lean/PEqualNP/Defs/ProofComplexityPC3.lean (blob 1d5228e2a0fb95c60c26f72778362bb838766b12), PC3Derivable strict unreduced degree, field and edge axioms, generalized Mycielski. Outside/L_clb_256.lean (blob 07753b08b2eb9d0bcf7b36715f8839df0010f39c) is a finite circuit minimum with packed tree receipts, not asymptotic separation. Original compare returned 293 Outside paths (218 L_clb, 74 L_lib, 1 L_gct) and seven other paths. Ancestor range comparisons of 50 commits are still capped at 300; recursive census attempt hit connector tool-call limit. Full changed-path census and proof-body ingestion remain OPEN.
+
+Anthropic [6bb031d7](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b): isp-hilbert-spaces/Minimal/Main.lean (3d2e98aacf4a9f2d23d56b464c68e822aefcf7b5), Minimal/Tower.lean (6416c740f4040674cbdf41d1b4fa95e1cc82d5f2) expose bounded operator invariant-subspace statement and reach/split tower; theorem bodies source-inspected only, no independent validation or complexity transfer. lattices/ConsistencyDefs/Turing.lean (d1ff80d268a9ba15e8a362a44e64f3e1b77d3597) uses Mathlib TM2 multi-stack and time/space outputs; not CHMY's machine. lattices/PaperDetails/Common/Alg/Logged.lean (10a277923aafc682787741f6fcc12c7303956cc5) logs actual calls/answers across bind/loop, reverse chronological; CoherentCalls.lean (64f16d369f8a5c8945dd429b189dd6edafad8a40) has explicit state, oracle calls and per-register Once restriction. Nine-commit compare from 16a5ce41 still capped at 300. No lattice-wide proof audit. Six other pins remain as §93, no rollback or external writes.
+
+## Executable weld: exact literal source and negative log
+
+[ABI and replay campaign](../../scripts/check_pnp_cslib_wordram_abi_20261207.js), commit 2790e8d0. Original input words are N :: flatten(length :: literalCodes). Literal l maps to 2(abs(l)-1)+sign. Original unary bitstream decoding preserves all syntax and rejects malformed streams. Every positive answer is independently validated. Bare [0] remains UNKNOWN. Refutation words [0, preorder...] have original clause starts at physical address 2; T=word-count+1. Leaf must address an actual original clause and every literal must be falsified by the current path. Branch word T+2v+b tries polarity b first, opposite second; reject repeated path variables, out-of-range variables, truncation, extra words and missing addresses. Do not import the donor's internal total clauseAt fallback [] into an untrusted parser. Soundness: induction on full binary tree, every assignment compatible with path extends exactly one child and reaches a falsified original clause; root pins empty. Logical cap refuses without publishing EMPTY.
+
+Executed V8 against actual fetched original mixed-source K.valid: 640 ABI formulas, 20400 witness comparisons (3551 accepted,16849 rejected),6400 malformed controls. Independent exhaustive tree producer (not external DPLL run) checked 616 source formulas,239 negative trees,377 inhabited,331 tree nodes,485 malformed controls and239 zero-budget refusals; true-first polarity and real versus missing empty clause explicit. Lean original encoded owner at https://github.com/chboishabba/dashi_lean4/commit/5d846808e385ac7c1ed756718d60a6a92a201316 and original tree semantic proof at https://github.com/chboishabba/dashi_lean4/commit/f4ae65cd0bfd6babb41f2b49044eafce1591435d. Native proof bodies unrun; not yet an end-to-end verified binary decoder or actual donor execution.
+
+DPLL program_spec has 2^(d+1)(37E+62)+10N+14 instructions, fit E+5N+3. Logging variant 2^(d+1)(60E+78)+10N+15 with larger fit. PHP lower bound only for programLog. List output model length <=N+1; explicit-inventory grade counts N, unlike compressed arbitrary binary IDs. Negative logs may be exponential; cannot claim polynomial output. Multitape word simulation costs O((T+1)((n+T+1)(w+1))^max(3,d)) plus conversion/budget; do not transport to near-linear one-tape CHMY. Need actual linked dependency build and proof of typed CNF equality to donor, LRUP proof adapter and literal physical compiler. No Lean kernel execution.
+
+## Strict PC3 versus quotient arithmetic
+
+[SymPy fixed-point test](../../scripts/check_pnp_strict_pc3_boundary_20261207.py) ecd6dee8, independent local equivalent code executed. Over F3, f=x²+1 and g=x³-x are inconsistent; strict cap2 excludes g, and all lines are scalar f, since nonzero f multiples cannot be multiplied by x within cap. Strict cap3 derives x*f-g=2x, then x², then 1. Reduced cap2 silently uses g when reducing x³ to x. Exhaustive closure sizes 3 and 81; no cap2 refutation, cap3 and reduced cap2 refute. Native coefficient rule proof in original Lean F3 owner https://github.com/chboishabba/dashi_lean4/commit/b336daaf49387c75ea0c04d8deabb2059dd003a7, no native run, full external PC3Derivable theorem transport remains open. The existing DASHI reduced geometry remains legitimate, but strict degree or size lower bounds cannot be transferred without paying unreduced operations.
+
+## P0 decision and acceptance
+
+C1: retain §94 exact functional hard carrier, no solver-wide polynomial guarantee. C2: literal word ABI and negative receiver implemented; actual donor dependency integration, clock and ordinary-machine lowering remain. H1: use CommunicationCut equality restriction, AdaptiveWitnesses pins/pair and sharp magnification as source-family candidates; quadratic threshold and fixed-cut / full B2 conditions do not pay CHMY small-threshold, adaptive all-machine theorem. H2: reuse word-RAM step induction, list-output wrapper and bounded conversion; physical one-tape clock open. S1: programLog and §94 enumeration bounds only on selected algorithms. Native statuses partialPaid/sourceBacked, terminal leaves open. No external proof submission. Next: pull full donor source inventory in manageable ranges, inspect remaining relevant changed proof bodies, bind dependency versions, test actual donor-to-original replay with native kernels when authorized.
