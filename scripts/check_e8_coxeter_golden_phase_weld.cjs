@@ -1,0 +1,63 @@
+// DASHI / Johl Brown: common Coxeter golden projection and phase-action audit.
+// Classical E8/Coxeter and Elser-Sloane model-set geometry retain prior art.
+// Reuses existing exceptional_e8_centralizer_transport.py matrices. Finite checks only.
+function audit(source){
+const assert=(x,msg)=>{if(!x)throw Error(msg)}, mod=x=>((x%3)+3)%3;
+const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+const mm=(a,b)=>a.map(row=>b[0].map((_,j)=>row.reduce((s,v,k)=>s+v*b[k][j],0)));
+const plus=(a,b)=>a.map((r,i)=>r.map((v,j)=>v+b[i][j]));
+const scale=(a,k)=>a.map(r=>r.map(v=>v*k));
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const pow=(a,n)=>{let x=eye(a.length);while(n--)x=mm(a,x);return x};
+const tr=a=>a.map((r,i)=>r[i]).reduce((a,b)=>a+b,0);
+const m3=a=>a.map(r=>r.map(mod));
+const vec=(a,v)=>mm(a,v.map(x=>[x])).map(r=>r[0]);
+const key=v=>v.join(",");
+const edges=Array.from(source.match(/edges = \((.*)\)/)[1].matchAll(/\((\d+),(\d+)\)/g),m=>[+m[1],+m[2]]);
+assert(edges.length===7,"source edges");
+const readMat=name=>JSON.parse(source.match(new RegExp(name+" = np.array\\((\\[[\\s\\S]*?\\])\\s*,\\s*dtype=int\\)"))[1].replace(/,\s*\]/g,"]"));
+const U=readMat("U"),R=readMat("R"),I=eye(8),G=scale(I,2);
+for(const [i,j] of edges)G[i][j]=G[j][i]=-1;
+const S=I.map((_,i)=>I.map((r,j)=>r.map((v,k)=>v-(i===j?G[i][k]:0))));
+const c=S.reduce((x,s)=>mm(s,x),I),w=pow(c,10),g=pow(c,6),A=plus(g,pow(g,4));
+assert(eq(pow(c,30),I)&&eq(plus(plus(pow(w,2),w),I),scale(I,0)),"C30/C3");
+assert(eq(plus(plus(mm(A,A),A),scale(I,-1)),scale(I,0)),"golden polynomial");
+assert(tr(A)===-4,"4+4 eigenspaces");
+assert(eq(mm(A,w),mm(w,A)),"C3 commutes");
+assert(eq(m3(mm(U,R)),eye(4))&&eq(m3(mm(U,w)),U),"quotient");
+const B=m3(mm(mm(U,g),R));
+assert(eq(m3(mm(U,g)),m3(mm(B,U))),"C5 quotient");
+assert(eq(m3(pow(B,5)),eye(4)),"quotient order 5");
+const roots=new Map(),seed=I[0],queue=[seed];roots.set(key(seed),seed);
+for(let k=0;k<queue.length;k++)for(const s of S){let v=vec(s,queue[k]);if(!roots.has(key(v))){roots.set(key(v),v);queue.push(v)}}
+assert(roots.size===240,"root count");
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const counts={},classes=new Map();
+for(const r of roots.values()){
+ assert(dot(r,vec(G,r))===2,"norm");
+ const m=dot(r,vec(G,vec(A,r)));counts[m]=(counts[m]||0)+1;
+ let q=key(vec(U,r).map(mod));if(!classes.has(q))classes.set(q,[]);classes.get(q).push(r);
+}
+assert(Object.keys(counts).length===2&&counts[0]===120&&counts[-2]===120,"golden shells");
+assert(classes.size===80&&[...classes.values()].every(a=>a.length===3),"ternary fibres");
+let fixed=0;for(const q of classes.keys()){const v=q.split(",").map(Number);if(key(vec(B,v).map(mod))===q)fixed++}
+assert(fixed===0,"C5 no fixed nonzero quotient");
+const native=Array.from({length:243},(_,n)=>Array.from({length:5},(_,i)=>Math.floor(n/3**i)%3)), diag=x=>x.every(v=>v===x[0]), rot=x=>[...x.slice(1),x[0]], neg=x=>x.map(v=>mod(-v)), shift=x=>x.map(v=>mod(v+1));
+let ordinaryCommutations=0;
+for(const x of native)if(key(neg(shift(x)))===key(shift(neg(x))))ordinaryCommutations++;
+assert(ordinaryCommutations===0,"native affine C3 obstruction");
+const relative=native.filter(x=>!diag(x)), byNative=new Map(relative.map(x=>[key(x),x]));
+// Mean-centred base; C5 and sign commute. C10 orbit gives an oriented phase.
+const mean=x=>mod(2*x.reduce((a,b)=>a+b,0)), base=x=>x.map(v=>mod(v-mean(x)));
+const bases=new Map(relative.map(x=>[key(base(x)),base(x)])), ori=new Map();
+for(const v of bases.values()){if(ori.has(key(v)))continue;let z=v;for(let i=0;i<5;i++){assert(!ori.has(key(z))&&!ori.has(key(neg(z))),"free C10 base");ori.set(key(z),1);ori.set(key(neg(z)),2);z=rot(z)}assert(eq(z,v),"rotation")}
+const tau=x=>x.map(v=>mod(v+ori.get(key(base(x)))));
+const tOrbit=new Map(),rOrbit=new Map(),encode=new Map();
+for(const x of relative){if(tOrbit.has(key(x)))continue;const o=[];let y=x;for(let i=0;i<30;i++){assert(!tOrbit.has(key(y)),"native C30 free");tOrbit.set(key(y),true);o.push(y);y=neg(rot(tau(y)))}assert(eq(y,x),"native orbit closure");encode.set(key(x),o)}
+for(const x of roots.values()){if(rOrbit.has(key(x)))continue;const o=[];let y=x;for(let i=0;i<30;i++){assert(!rOrbit.has(key(y)),"root C30 free");rOrbit.set(key(y),true);o.push(y);y=vec(w,vec(g,y)).map(v=>-v)}assert(eq(y,x),"root orbit closure");}
+assert(encode.size===8&&rOrbit.size===240&&ori.size===80,"joint C30");
+for(const x of relative){assert(eq(tau(rot(x)),rot(tau(x)))&&eq(tau(neg(x)),neg(tau(x)))&&eq(tau(tau(tau(x))),x),"twisted phase laws")}
+return {roots:roots.size,golden_shell_multiplicities:counts,ternary_nonzero_fibres:classes.size,quotient_C5_fixed_nonzero:fixed,native_affine_C3_sign_commutations:ordinaryCommutations,twisted_C30_orbits:encode.size,orientation_base_count:ori.size,quotient_C5:B};
+}
+const fs=require('node:fs'),path=require('node:path');
+console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8')),null,2));
