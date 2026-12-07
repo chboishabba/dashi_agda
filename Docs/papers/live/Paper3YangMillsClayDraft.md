@@ -45,6 +45,9 @@ On the adopted reviewed witness, A (existence) is available at the assessed scop
 
 **P.38 (7 December):** [regular anchored probe and endpoint separator ascent](../../physics/YMClayTerminalRegularAnchorProbe20261207.md) proves a true conditional lower form for unique original probes, local anchored relative comparison and normalized ultra-soft suppression on admitted regular upper-anchor collars. It also completes the alternate endpoint separator nested auxiliary refresh geometry. Lower seams/deep transverse excess, generated forcing, physical retained margin and marked decay remain open; no gap or kernel claim.
 
+
+**P.41 companion (7 December):** [retained Fisher and projected curvature marks](../../physics/YMClayTerminalRetainedFisherMarkCorollaries20261207.md) uses canonical P.40–41 cycle proof, adds strict annealed coordinate Fisher floor, local cycle rank lower corollary, signed covariance subtraction and fixed-stencil projected mark contacts. No physical gap or kernel claim.
+
 ## 1. Problem and conventions
 
 We follow Jaffe and Witten, [Quantum Yang–Mills Theory](https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf), §§3–5, especially printed pp. 6–7. Their problem concerns pure quantum gauge theory on \(\mathbb R^4\), every compact simple gauge group, an accepted axiomatic QFT, local gauge-invariant curvature and covariant-derivative operators with the predicted short-distance structure, and a strictly positive finite mass threshold. Isolated one-particle states, confinement, other matter theories and arbitrary four-manifolds are not additional completion targets.

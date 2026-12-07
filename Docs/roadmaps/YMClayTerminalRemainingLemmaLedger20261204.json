@@ -1652,5 +1652,19 @@
     "verification": "exact local finite regression passed; ordinary proof written; no independent analytic review, continuous Wilson integration or kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P41RetainedMarkCorollaries": {
+    "entry": "1fb8f3707bcc7290d5810ca82d16726ab235b922",
+    "proof": "Docs/physics/YMClayTerminalRetainedFisherMarkCorollaries20261207.md",
+    "regression": "scripts/check_ym_retained_probe.py",
+    "scriptBlob": "724bd380dbe6c2fd328d5fd7bc60a29f16352ea8",
+    "checks": 272898,
+    "fisher": "C1 original retained-only probe strict annealed marginal Fisher lower; C2 signed variance subtraction",
+    "cycle": "C3 explicit rank corollary of canonical P169 (not duplicate collective proof)",
+    "marks": "C4 actual fixed-stencil projected mark and one-projected-insertion Ward contacts",
+    "remainingB": "joint relative-cycle connected forcing and strict physical margin or P45, selected normalized transport and independent acceptance",
+    "verification": "executed exact finite incidence/algebra; ordinary analytical proofs source-written, no kernel or continuous Wilson",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
