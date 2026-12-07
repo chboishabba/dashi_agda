@@ -2,8 +2,8 @@
 // No alternate runtime: emit ONLY the existing constant/jump/branchZero/halt
 // wire operations. Classical binary ripple arithmetic; DASHI valuation weld.
 // Explicit bit lanes retain every input/output coordinate and source interval.
-// This tranche admits modular add/sub, copies and zero branches only. No
-// checked signed operations, calls, memory, generic or effect admission.
+// Modular and checked add/sub, copies and zero branches. Checked signed
+// overflow uses the sign chart; calls/memory/generics/effects remain refused.
 const {validate}=require("./cfg_wire");
 const need=(b,m)=>{if(!b)throw Error(m)};
 function scalar(name,pointerBits=null){
@@ -53,7 +53,7 @@ function lowerParsed({localTypes,constants,args,parsed,blocks}){
  const inputBits=count-1;
  allocate(0);for(let i=args+1;i<all.length;i++)allocate(i);
  const width=Math.max(...localTypes.map(t=>t.width)),carry=count++;
- const scratch=Array.from({length:width},()=>count++);
+ const scratch=Array.from({length:width},()=>count++),overflow=count++,faultA=count++,faultB=count++;
  need(count<=4096,"wide register capacity");
  const rows=[],origins=[],sourceIntervals=[],relocations=[],starts=[];
  const edge=(target=0,phi=[])=>({target,phi});
@@ -94,11 +94,38 @@ function lowerParsed({localTypes,constants,args,parsed,blocks}){
     case "copy":
      need(sameType(dest,left),"wide copy type mismatch");
      jump(o,dest.lanes.map((j,k)=>[j,left.lanes[k]]));break;
-    case "add":case "sub":
+    case "add":case "sub":case "checkedAddWide":case "checkedSubWide":{
+     const op=r.op==="add"||r.op==="checkedAddWide"?"add":"sub",checked=r.op.startsWith("checked");
      need(!dest.bool&&sameType(dest,left)&&sameType(dest,right),"wide arithmetic type mismatch");
      set(carry,0,o+":initial-carry");
-     for(let j=0;j<dest.width;j++)digit(r.op,left.lanes[j],right.lanes[j],carry,scratch[j],o+":bit:"+j);
-     jump(o+":publish",dest.lanes.map((v,j)=>[v,scratch[j]]));flag=carry;break;
+     for(let j=0;j<dest.width;j++)digit(op,left.lanes[j],right.lanes[j],carry,scratch[j],o+":bit:"+j);
+     const phi=dest.lanes.map((v,j)=>[v,scratch[j]]);
+     flag=carry;
+     if(!checked){jump(o+":publish",phi);break}
+     if(dest.signed){
+      // Sign overflow is not the unsigned carry/borrow. Preserve both.
+      const last=dest.width-1,regs=[left.lanes[last],right.lanes[last],scratch[last]],ends=[];
+      function sign(level,values){
+       if(level===3){
+        const [a,b,c]=values,at=set(overflow,Number((op==="add"?a===b:a!==b)&&c!==a),o+":signed-overflow");
+        ends.push(rows[at].yes);return at;
+       }
+       const at=emit(row("branchZero",0,regs[level]),o+":signed-overflow");
+       rows[at].yes.target=sign(level+1,[...values,0]);
+       rows[at].no.target=sign(level+1,[...values,1]);return at;
+      }
+      sign(0,[]);for(const e of ends)e.target=rows.length;flag=overflow;
+     }
+     const decision=emit(row("branchZero",0,flag),r.guardOrigin);
+     rows[decision].yes.target=rows.length;
+     emit(row("jump",0,0,0,relocate(edge(0,phi),r.targets[0])),o+":publish");
+     rows[decision].no.target=rows.length;
+     // Use the EXISTING actual fault opcode. Only private scratch is
+     // touched on the failure arm; no original word is published.
+     set(faultA,255,r.guardOrigin);set(faultB,1,r.guardOrigin);
+     const trap=row("checkedAdd",faultA,faultA,0,edge(0));trap.b=faultB;
+     emit(trap,r.guardOrigin);break;
+    }
     case "goto":emit(row("jump",0,0,0,relocate(edge(),r.targets[0])),o);break;
     case "branchZero":
      left.lanes.forEach((reg,j)=>{
@@ -108,7 +135,7 @@ function lowerParsed({localTypes,constants,args,parsed,blocks}){
     case "halt":case "unreachable":emit(row("halt"),o);break;
     default:throw Error("unsupported wide operation: "+r.op);
    }
-   sourceIntervals.push({origin:o,start,end:rows.length,operation:r.op,...(flag===null?{}:{carryOrBorrow:flag})});
+   sourceIntervals.push({origin:o,start,end:rows.length,operation:r.op,...(flag===null?{}:{carryOrBorrow:carry,overflowRegister:flag}),...(r.guardOrigin?{guardOrigin:r.guardOrigin}: {})});
   }
  }
  for(const [e,b] of relocations){need(Number.isInteger(starts[b]),"wide relocation");e.target=starts[b]}
