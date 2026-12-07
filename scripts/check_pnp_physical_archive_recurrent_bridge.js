@@ -115,7 +115,7 @@ function run(M,word,Index,cap=10000000000,observe=null,stop=null){
  }
  return {q,h,t,cursor,extent,dispatch,lookups,skips,shifts,work:T.work,T,uncell}
 }
-function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,mode="success"){
+function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,mode="success",options={}){
  const a=G.gateProgram(J.assembler,false,false,true),A=V.compiler(a.program,a.regs,a.io);
  const d=G.gateProgram(J.assembler,true,true),D=V.compiler(d.program,d.regs,d.io),IP=P.producer(Arc.cookCNFLocal(),false),DP=GB.compose(D,IP);
  const inner={states:2,alphabet:3,blank:2,zero:0,one:1,initial:0,accept:1,step(q,a){return q===0?[0,a,0]:null}};
@@ -129,14 +129,26 @@ function campaign(Base,G,V,J,Tab,P,Arc,GB,CB,Sel,Tem,Outer,Index,Decode,Publish,
  const F=Publish.compose(Q,DB,DC,Publish.retirement());
  const tags=[...extra,...DB.tags,...DC.tags,...TP.tags.flatMap(s=>["U","T","D"].map(m=>s+"@"+m)),"Q/inc","Q/incEnd","Q/source","Q/new","Q/copied","Q/right",
  ...[...extra,"Q/AH","Q/AO","Q/AZ","Q/TH","Q/TO","Q/TZ"].map(s=>"Q/mark:"+s)];
- const L=local(F,A.frame([]).slice(0,-2),tags,0),M=Arc.compile(L,{symbolic:true}),reads=[];
- const word=[0,1];
- const result=run(M,word,Index,10000000000,({q,h,t,cursor,T,uncell})=>{
+ const L=local(F,A.frame([]).slice(0,-2),tags,options.b===undefined?0:{b:options.b}),M=Arc.compile(L,{symbolic:true}),reads=[],stages=[];
+ const word=options.word??[0,1],seen=new Set(),stageNames=["outer/base/A/","outer/base/D/","outer/base/B/","outer/base/T/","outer/base/J/","outer/outer/","outer/sel/","decodeBridge/","decode/","retire/"];
+ const result=run(M,word,Index,options.cap??10000000000,({q,h,t,cursor,T,uncell})=>{
   if(q[0]!=="read")return;
-  const view=[];for(let i=h;i<h+8;i++)view.push(uncell(T.get(i))[2]);
+  const view=[];for(let i=h;i<h+10000;i++){let s=uncell(T.get(i))[2];view.push(s);if(s===enc("W/end"))break}
   reads.push({h,t,cursor,view});
+ },options.b===undefined?null:({q,h,t,cursor,T,uncell})=>{
+  if(q[0]!=="sub"||!q[1].startsWith("chain/"))return false;
+  const name=stageNames.find(p=>q[1].slice(6).startsWith(p));if(name&&!seen.has(cursor+":"+name)){seen.add(cursor+":"+name);stages.push({name,q:q[1],h,t,cursor})}
+  return !!options.stopStage&&name===options.stopStage;
  });
  const {T:mem,uncell,...r}=result;
+ if(options.b!==undefined){
+  const n=Math.log2(word.length);ck(Number.isInteger(n)&&n>=1,"positive threshold fixture");
+  const initial=reads[0]?.view;ck(initial?.[0]===enc("W/H"),"calibrated initial frame");
+  let s=initial.filter(v=>v===enc("W/S")).length;ck(BigInt(s)**BigInt(options.b)<=1n<<BigInt(n)&&BigInt(s+1)**BigInt(options.b)>1n<<BigInt(n),"original threshold");
+  for(let i=0;i<word.length;i++)ck(uncell(mem.get(i+1))[0]===String(word[i]),"original archive immutable");
+  mem.audit();
+  return {...r,mode,reads,stages,fixture:{n,s,b:options.b,word,synthetic:true},complete:r.q==="-1",bounded:r.t===(options.cap??10000000000)};
+ }
  ck(r.q===(mode==="success"?"-1":mode==="empty"?"-2":"-3"),"archive result "+JSON.stringify(r));
  ck(r.cursor===2&&reads.length===(mode==="success"?3:1),"archive read count");
  for(let i=0;i<reads.length;i++){
