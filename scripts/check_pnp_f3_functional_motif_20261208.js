@@ -107,6 +107,127 @@ function motifs(){
   ck(codeAcquire(compile(2,[[1,2]]),K,{cells:0,algebra:0,dual:0}).status==="UNKNOWN","cap");
   return {cases:count,points,codeWords,dualCalls,dualWork,algebra,Golay:r,status:"PASS"}
  }
+
+ // Primal hyperplane complement, preserving the original code coordinates.
+ // All free coordinates are nonzero because they are actual source columns.
+ function fullSupportPrimal(H,m,caps){
+  ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(H)&&caps&&["cells","algebra","work"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0),"primal parameters");
+  let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0;
+  const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k};
+  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,...extra});
+  try{
+   if(BigInt(m+1)*BigInt(H.length+1)>BigInt(caps.cells))return done("UNKNOWN",{reason:"cells"});
+   pay(1+H.length*(m+1));ck(H.every(a=>Array.isArray(a)&&a.length===m&&a.every(v=>[0,1,2].includes(v))),"source rows");
+   let R=rowBasis(H,m,caps.algebra);if(!R)return done("UNKNOWN",{reason:"algebra"});algebra=R.reserve;
+   const piv=R.basis.map(a=>a.findIndex(v=>v!==0)),P=new Set(piv),free=Array.from({length:m},(_,i)=>i).filter(i=>!P.has(i)),d=free.length;dimension=d;
+   if(BigInt(m+1)*BigInt(d+1)>BigInt(caps.cells))return done("UNKNOWN",{reason:"generator cells"});
+   pay((m+1)*(d+1));let fidx=new Map(free.map((v,i)=>[v,i])),pidx=new Map(piv.map((v,i)=>[v,i]));
+   const G=Array.from({length:m},(_,j)=>free.map((v,i)=>fidx.has(j)?Number(fidx.get(j)===i):mod(-R.basis[pidx.get(j)][v])));
+   let A=G.map(a=>a.slice()),active=Array.from({length:d},(_,i)=>i),history=[];
+   // Normalize projectively (nonzero scalar multiples impose identical
+   // nonvanishing conditions). Keep G unchanged for original publication.
+   while(true){
+    let seen=new Set(),B=[],pair=null;
+    for(let a of A){
+     pay(1+2*d);let ids=active.filter(i=>a[i]!==0);
+     if(!ids.length)return done("EMPTY",{count:"0",reason:"zero form"});
+     if(ids.length===1)continue;
+     let scale=a[ids[0]],b=a.map(v=>mod(v*scale)),key=b.join(",");
+     if(seen.has(key)){duplicates++;continue}seen.add(key);B.push(b);
+     if(!pair&&ids.length===2)pair=[ids[0],ids[1],b[ids[1]]];
+    }
+    A=B;if(!pair)break;
+    const [i,j,s]=pair; // x_i=s*x_j, hence x_j=s*x_i
+    pay(1+active.length+A.length*(d+1));history.push([j,i,s]);merges++;
+    active=active.filter(v=>v!==j);
+    A=A.map(a=>{let b=a.slice();b[i]=mod(b[i]+s*b[j]);b[j]=0;return b});
+   }
+   // Connected components of the residual support hypergraph.
+   pay((d+1)*(A.length+1));const parent=Array.from({length:d},(_,i)=>i),root=i=>{while(parent[i]!==i){pay(1);i=parent[i]}return i};
+   let sparse=A.map(a=>active.filter(i=>a[i]).map(i=>[i,a[i]]));
+   for(let a of sparse){let r=root(a[0][0]);for(let [i] of a){pay(1);parent[root(i)]=r}}
+   let groups=new Map();for(let i of active){let r=root(i);if(!groups.has(r))groups.set(r,{vars:[],rows:[]});groups.get(r).vars.push(i)}
+   for(let a of sparse)groups.get(root(a[0][0])).rows.push(a);
+   components=groups.size;let count=1n,x=Array(d).fill(0);
+   for(let {vars,rows} of groups.values()){
+    maxComponent=Math.max(maxComponent,vars.length);
+    // Global negation acts freely on each nonempty independent component.
+    // Fix the first sign, count the half, and multiply by two.
+    const inc=new Map(vars.map(i=>[i,0]));for(let a of rows)for(let [i] of a){pay(1);inc.set(i,inc.get(i)+1)}
+    pay(1+vars.length*vars.length);vars.sort((a,b)=>inc.get(b)-inc.get(a)||a-b);
+    let pos=new Map(vars.map((i,j)=>[i,j])),touch=vars.map(()=>[]),last=[];
+    for(let a of rows){let k=last.length;last.push(Math.max(...a.map(([i])=>pos.get(i))));for(let [i,v] of a){pay(1);touch[pos.get(i)].push([k,v])}}
+    const live=vars.map((_,j)=>{pay(rows.length+1);return last.map((v,k)=>v>=j?k:-1).filter(k=>k>=0)});
+    let memo=new Map(),sums=Array(rows.length).fill(0);
+    function search(j){
+     pay(1);if(j===vars.length){leaves++;return {N:1n,word:[]}}
+     pay(1+live[j].length);let key=j+":"+live[j].map(k=>sums[k]).join(",");
+     if(memo.has(key)){hits++;return memo.get(key)}states++;
+     let N=0n,word=null;
+     for(let v of j===0?[1]:[1,2]){
+      pay(1+2*touch[j].length);let ok=true;
+      for(let [k,a] of touch[j]){sums[k]=mod(sums[k]+a*v);if(last[k]===j&&sums[k]===0)ok=false}
+      if(ok){let q=search(j+1);if(q.N){N+=q.N;if(!word){pay(1+q.word.length);word=[v,...q.word]}}}
+      for(let [k,a] of touch[j])sums[k]=mod(sums[k]-a*v);
+     }
+     let q={N,word};memo.set(key,q);return q
+    }
+    let q=search(0);if(!q.N)return done("EMPTY",{count:"0",reason:"component"});
+    count*=2n*q.N;vars.forEach((i,j)=>x[i]=q.word[j]);
+   }
+   for(let [j,i,s] of history.reverse()){pay(1);x[j]=mod(s*x[i])}
+   pay(1+(m+1)*(d+1)+(m+1)*(H.length+1));
+   const y=G.map(a=>mod(a.reduce((s,v,i)=>s+v*x[i],0)));
+   ck(x.every(v=>v===1||v===2)&&y.every(v=>v===1||v===2)&&H.every(a=>mod(a.reduce((s,v,i)=>s+v*y[i],0))===0),"original full support replay");
+   return done("WITNESS",{count:String(count),word:y});
+  }catch(e){if(e!==stop&&!(e instanceof RangeError))throw e;return done("UNKNOWN",{reason:"resource"})}
+ }
+ function primalAcquire(S,caps){
+  let C=codeRows(S,caps.cells);if(!C)return {status:"UNKNOWN",reason:"source cells"};
+  let q=fullSupportPrimal(C.H,C.m,caps);
+  if(q.status==="UNKNOWN")return q;
+  let count=BigInt(q.count);ck(count%2n===0n,"sign multiplicity");
+  if(q.status==="EMPTY")return q;
+  let x=codeReopen(S,q.word),bits=x.slice(0,S.n);ck(lift(S,bits).every((v,i)=>v===x[i]),"functional reopening");
+  return {...q,count:String(count/2n),codeCount:q.count,model:bits}
+ }
+ function primalCampaign(K,V,golay){
+  let cases=0,points=0,work=0,algebra=0,merges=0,hits=0,positive=0,negative=0,maxComponent=0,codeCases=0;
+  let caps={cells:100000,algebra:100000000,work:20000000};
+  function test(n,F){
+   let S=compile(n,F),N=0n;for(let j=0;j<2**n;j++){N+=BigInt(V.valid(F,BigInt(j)));points++}
+   let q=primalAcquire(S,caps);ck(q.status===(N?"WITNESS":"EMPTY")&&BigInt(q.count)===N,"primal source parity "+JSON.stringify({F,q}));
+   if(q.model)ck(V.valid(F,q.model.reduce((s,b,i)=>s+(BigInt(b)<<BigInt(i)),0n)),"original witness");
+   work+=q.work;algebra+=q.algebra;merges+=q.merges;hits+=q.hits;maxComponent=Math.max(maxComponent,q.maxComponent);positive+=Number(!!N);negative+=Number(!N);cases++;return q
+  }
+  let baseline=[];for(let [n,F] of [[0,[]],[0,[[]]],[2,[[1,2]]],[2,[[1],[-1]]],[3,[[1,-2,3]]]])baseline.push(test(n,F));
+  let C=Array.from({length:4},(_,i)=>[1,2].map((v,j)=>(i>>j&1)?-v:v));
+  for(let mask=0;mask<16;mask++)baseline.push(test(2,C.filter((_,i)=>mask>>i&1)));
+  let comparison={cases:baseline.length,work:baseline.reduce((s,q)=>s+q.work,0),algebra:baseline.reduce((s,q)=>s+q.algebra,0),merges:baseline.reduce((s,q)=>s+q.merges,0),states:baseline.reduce((s,q)=>s+q.states,0)};
+  C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
+  for(let mask=0;mask<256;mask++)test(3,C.filter((_,i)=>mask>>i&1));
+  let seed=369101,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
+  for(let n=1;n<=5;n++)for(let t=0;t<32;t++)test(n,Array.from({length:rnd(6)},()=>Array.from({length:rnd(4)},()=> (rnd(2)?1:-1)*(rnd(n)+1))));
+  // Arbitrary small codes, including zero columns, duplicate rows,
+  // empty matrix and the zero-length carrier. Independent exact dual.
+  for(let m=0;m<=6;m++)for(let t=0;t<40;t++){
+   let H=Array.from({length:rnd(5)},()=>Array.from({length:m},()=>rnd(3))),q=fullSupportPrimal(H,m,caps),z=K.fullSupportDual(H,m,1000000);
+   ck(q.status!=="UNKNOWN"&&z.status==="COUNT"&&q.count===z.count,"generic code parity");codeCases++
+  }
+  let G=fullSupportPrimal(golay,12,caps);ck(G.count==="24","original Golay");
+  let chain=[];for(let m of [8,16,32,64,128]){
+   let H=Array.from({length:m-1},(_,i)=>Array.from({length:m},(_,j)=>j===i?1:j===i+1?2:0)),q=fullSupportPrimal(H,m,caps);ck(q.count==="2","equality chain");chain.push({m,...q,word:undefined})
+  }
+  // Parity-check rows x_i+x_j-x_aux=0: full support forces all
+  // original signs equal, but the free dimension is still large.
+  let forced=[];for(let d of [4,8,16,32,64]){
+   let m=2*d-1,H=Array.from({length:d-1},(_,i)=>Array.from({length:m},(_,j)=>j===i||j===i+1?1:j===d+i?2:0));
+   let q=fullSupportPrimal(H,m,caps);ck(q.count==="2"&&q.merges===d-1,"signed collapse");forced.push({d,...q,word:undefined})
+  }
+  let independent=fullSupportPrimal([],64,caps);ck(independent.count===String(2n**64n)&&independent.components===64,"independent factorization");
+  for(let k of ["cells","algebra","work"]){let z=fullSupportPrimal([[1,1,2]],3,{...caps,[k]:0});ck(z.status==="UNKNOWN","refusal "+k)}
+  return {cases,points,positive,negative,codeCases,work,algebra,merges,hits,maxComponent,comparison,Golay:G,chain,forced,independent:{...independent,word:undefined},refusals:3,status:"PASS"}
+ }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
   for(let k=0;k<32;k++){let [a,b,z,w,s]=Array.from({length:5},(_,i)=>k>>i&1);let h=mod(a+b-z-2*w)===0&&mod(z+w+s-1)===0;ck(h===(z===(a^b)&&w===a*b&&s===1-z-w),"local unique");local++;localModels+=Number(h)}
@@ -126,6 +247,6 @@ function motifs(){
   ck(periods===1,"no nonzero period");
   return {local,localModels,formulas,pins,lifts,full,fullPoints,refusals,motif:{ambient:27,support:support.length,periods},status:"PASS"}
  }
- return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign}
+ return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign}
 }
-if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G)},null,2));}}
+if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G)},null,2));}}
