@@ -183,3 +183,68 @@ incremental sparse factorization and phase/row-coordinate transport;
 real dual completeness and true phase/convolution producer; stronger
 joint three-way separator beyond pairwise matching; costed comparison
 with DLX/SAT and generalized hard cores. No uniform polynomial claim.
+
+
+## Constructive affine projection and signed box dual (2026-12-08)
+
+Let P_T average on the complement of retained mask T. P_T P_U=P_{T∩U}
+by product averaging. Therefore K=∏(I-P_T) is self-adjoint and idempotent,
+with range equal to the joint nullspace, and Q=I-K projects onto the
+observable space. The affine nearest-point map is x0+K(x-x0), x0=1/m.
+The eleven distinct nonzero inclusion-exclusion terms (mask, sign) are
+(15,+),(51,+),(3,-),(60,+),(12,-),(53,+),(5,-),(49,-),(1,+),(52,-),(4,+).
+This is an exact spectral projector without a numerical eigensolver.
+
+For integer fixed-point z=S*x-S/m, the numerator N Qz is computed as
+Σ sign*n^|T| marginal_T(z), N=n^6. Every intersection T is contained
+in an original observer U; replicating its term onto the U rows gives
+an explicit integer row weight w with N Qz=A^T w. Zero weights on
+covered rows before using the current residual. No spectral magnitude
+is promoted to a proof. For live coordinates a=A_R^T w, b'=w^T b,
+any Boolean or real-box completion must satisfy
+L=Σ min(a_i,0) ≤ b' ≤ U=Σ max(a_i,0).
+Fixing y_i to v replaces its interval by the singleton a_i*v.
+If the opposite value is impossible, the Boolean value is forced.
+If b' is outside [L,U], gap=dist(b',[L,U])>0, and Cauchy-Schwarz
+gives ||A_R y-b||² ≥ gap²/||w||² for every y in [0,1]^R.
+This is stronger in scope than requiring an exact left-null witness:
+a may be nonzero. It is not an unconstrained-real inconsistency claim.
+SudokuSpectralBoxReceiver supplies the oriented finite offset-width
+proof body; the signed integer adapter and full projector theorem
+still need kernel formalization.
+
+Native fixed-point producer alternates this projection (rounded at
+S=4096*m) with clipping and the authoritative live/fixed mask. It
+independently checks signed integer interval deductions, then proposes
+a per-cell Boolean maximum, checked against original Sudoku and fixed
+selections. Stagnation or budget exhaustion is unresolved, not UNSAT.
+construct_projected is a branch-free witness/contradiction/unresolved
+API; solve_projected retains exhaustive alternatives and orders them
+by scores or a verified proposed board. No uniqueness from a proposal.
+Current native producer uses one deduction at a time and caps order at
+4 and each projection call at 64 rounds; not a complete phase solver.
+
+Actual independent local NumPy controls executed:
+- 24 integer projector idempotence, kernel annihilation and original
+  row-weight identities (8 each at orders 2,3,4).
+- 512 seeded fixed/live masks, 308 with compatible completions;
+  139 certified contradiction, 300 coordinate-contraction outcomes
+  (235 feasible), 16 verified complete proposals, 57 unresolved.
+  1661 coordinate events over these masks; 2785 projection rounds.
+  Every admitted deduction checked against all 288 4x4 solutions.
+- Classic 9x9 puzzle: batched certified deductions and a verified final
+  proposal, no search branches, 27 calls/611 rounds, 44 selections and
+  29 explicit exclusions (besides conflict removal). Single-deduction
+  independent variant: 60 calls/988 rounds, 32 selections/27 exclusions.
+- Hard 9x9 control: no certified deduction or witness after 64 rounds.
+The retained probe reproduces the batched campaign; single-deduction
+variant was separately executed locally. No Rust compiler, Agda kernel
+or exact committed-byte probe execution receipt. No performance claim:
+ordinary singleton closure solves the classic fixture more cheaply.
+
+Next controlling cut: sparse shared marginal contraction and incremental
+reopening of projected fields; retain true joint phase constraints beyond
+the convex relaxation; measure productive acquisition on hard cases,
+prove signed integer/native correspondence and independent full trace
+replay. The fixed-point loop is not a convergence proof or a uniform
+polynomial solver.
