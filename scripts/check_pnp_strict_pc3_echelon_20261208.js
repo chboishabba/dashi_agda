@@ -1,7 +1,7 @@
 // Johl Brown / DASHI; literal strict PC3 rules from PEqualNP pin 4db4bf95. Degree-first echelon saturation, fail-closed cap, proof replay.
 function strictPC3(){
  const mod=x=>((x%3)+3)%3, ck=(b,m)=>{if(!b)throw Error(m)}, key=e=>e.join(","), exp=k=>k.split(",").map(Number);
- const deg=k=>exp(k).reduce((a,b)=>a+b,0), degree=p=>Math.max(0,...[...p.keys()].map(deg));
+ const deg=k=>exp(k).reduce((a,b)=>a+b,0), degree=p=>[...p.keys()].reduce((a,k)=>Math.max(a,deg(k)),0);
  const mono=(e,c=1)=>new Map(mod(c)?[[key(e),mod(c)]]:[]);
  function add(p,q,c=1){let r=new Map(p);for(let [k,v] of q){let z=mod((r.get(k)||0)+c*v);if(z)r.set(k,z);else r.delete(k)}return r}
  const scale=(p,c)=>add(new Map(),p,c);
@@ -48,8 +48,20 @@ function strictPC3(){
    ck(!contains(mono(Array(n).fill(0))),"no unit in closed space");
   }return true
  }
+
+ // Only ancestry of the unit or the final certified basis is retained.
+ // Search work is unchanged; publication proof size is counted separately.
+ function trim(r){
+  const roots=r.status==="EMPTY"?[r.root]:r.status==="NO_REFUTATION_AT_CAP"?r.basis:[];
+  const seen=new Set(),stack=[...roots];
+  while(stack.length){let id=stack.pop();if(seen.has(id))continue;seen.add(id);stack.push(...r.lines[id].parents)}
+  const ids=[...seen].sort((a,b)=>a-b),remap=new Map(ids.map((id,j)=>[id,j]));
+  const lines=ids.map(i=>({...r.lines[i],parents:r.lines[i].parents.map(j=>remap.get(j))}));
+  return {...r,lines,root:r.status==="EMPTY"?remap.get(r.root):null,basis:r.status==="NO_REFUTATION_AT_CAP"?r.basis.map(i=>remap.get(i)):[],
+   retainedOccurrences:lines.reduce((a,l)=>a+l.p.size,0),searchLines:r.lines.length};
+ }
  function campaign(){
-  let cases=[],checks=0;function run(name,n,F,B,cap=3000000){let r=saturate(n,F,B,cap);replay(n,F,B,r);checks++;cases.push({name,n,B,status:r.status,rank:r.rank,lines:r.lines.length,work:r.work,products:r.products,occ:r.occ});return r}
+  let cases=[],checks=0;function run(name,n,F,B,cap=3000000){let r=saturate(n,F,B,cap);replay(n,F,B,r);let t=trim(r);replay(n,F,B,t);checks++;cases.push({name,n,B,status:r.status,rank:r.rank,lines:r.lines.length,work:r.work,products:r.products,occ:r.occ,retained:t.lines.length,retainedOccurrences:t.retainedOccurrences});return r}
   let f=add(mono([2]),mono([0])),F=[f,field(1,0)];ck(run("Frobenius boundary",1,F,2).status==="NO_REFUTATION_AT_CAP");ck(run("Frobenius boundary",1,F,3).status==="EMPTY");
   // Cancellation is essential: both degree-two axioms produce a degree-one line.
   let g=[add(mono([2]),mono([1])),add(mono([2]),mono([0]))];ck(run("cancel high terms",1,g,2).status==="EMPTY");
@@ -62,6 +74,6 @@ function strictPC3(){
   ck(run("budget",4,graph(4,k4),4,1).status==="UNKNOWN");
   return {cases,checks,status:"PASS"}
  }
- return {saturate,replay,campaign,graph};
+ return {saturate,replay,trim,campaign,graph};
 }
 if(typeof module!=="undefined"){module.exports=strictPC3();if(require.main===module)console.log(JSON.stringify(module.exports.campaign(),null,2));}
