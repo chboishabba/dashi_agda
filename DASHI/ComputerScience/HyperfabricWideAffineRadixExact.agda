@@ -67,12 +67,15 @@ pairRun (suc n) f s with f s
 ...   | nothing = refl
 ...   | just u = pairRun n f u
 
-module Transfer (a b : Nat) (scanPair : Nat × Nat → Maybe (Nat × Nat))
-  (fire : (s d : Nat) → scanPair (a + s , d) ≡ just (s , b + d)) where
+-- The embedding includes the actual control tag, unchanged lanes and
+-- the two varying valuations; intermediate microstates need not be pairs.
+module Transfer (S : Set) (embed : Nat → Nat → S)
+  (a b : Nat) (scanPair : S → Maybe S)
+  (fire : (s d : Nat) → scanPair (embed (a + s) d) ≡ just (embed s (b + d))) where
 
   -- The whole repeated word is constructive; no machine-word bound.
   transfer : (n r d : Nat) →
-    run n scanPair (n * a + r , d) ≡ just (r , n * b + d)
+    run n scanPair (embed (n * a + r) d) ≡ just (embed r (n * b + d))
   transfer zero r d = refl
   transfer (suc n) r d rewrite +-assoc a (n * a) r | fire (n * a + r) d
     | transfer n r (b + d) | sym (+-assoc (n * b) b d)
@@ -81,23 +84,46 @@ module Transfer (a b : Nat) (scanPair : Nat × Nat → Maybe (Nat × Nat))
   -- Exact reopening after any chosen prefix: the unexecuted repetition
   -- count is retained rather than replaced by a rounded endpoint.
   prefix : (n m r d : Nat) →
-    run n scanPair ((n + m) * a + r , d) ≡
-    just (m * a + r , n * b + d)
+    run n scanPair (embed ((n + m) * a + r) d) ≡
+    just (embed (m * a + r) (n * b + d))
   prefix n m r d rewrite *-distribʳ-+ a n m
     | +-assoc (n * a) (m * a) r = transfer n (m * a + r) d
 
-module OriginalPair (a b : Nat) (scan : Nat × Nat → Maybe (Nat × Nat))
-  (fire : (s d : Nat) → pair scan (a + s , d) ≡ just (s , b + d)) where
+next : ∀ {S : Set} → (S → Maybe S) → Maybe S → Maybe S
+next f nothing = nothing
+next f (just s) = f s
 
-  module T = Transfer a b (pair scan) fire
+runNext : ∀ {S : Set} (n : Nat) (f : S → Maybe S) (s : S) →
+  run (suc n) f s ≡ next f (run n f s)
+runNext zero f s with f s
+... | nothing = refl
+... | just t = refl
+runNext (suc n) f s with f s
+... | nothing = refl
+... | just t = runNext n f t
+
+module OriginalPair (S : Set) (embed : Nat → Nat → S)
+  (a b : Nat) (scan : S → Maybe S)
+  (fire : (s d : Nat) → pair scan (embed (a + s) d) ≡ just (embed s (b + d))) where
+
+  module T = Transfer S embed a b (pair scan) fire
 
   originalClock : (n r d : Nat) →
-    run (double n) scan (n * a + r , d) ≡ just (r , n * b + d)
-  originalClock n r d = trans (pairRun n scan (n * a + r , d))
+    run (double n) scan (embed (n * a + r) d) ≡ just (embed r (n * b + d))
+  originalClock n r d = trans (pairRun n scan (embed (n * a + r) d))
     (T.transfer n r d)
 
   originalPrefix : (n m r d : Nat) →
-    run (double n) scan ((n + m) * a + r , d) ≡
-    just (m * a + r , n * b + d)
+    run (double n) scan (embed ((n + m) * a + r) d) ≡
+    just (embed (m * a + r) (n * b + d))
   originalPrefix n m r d =
-    trans (pairRun n scan ((n + m) * a + r , d)) (T.prefix n m r d)
+    trans (pairRun n scan (embed ((n + m) * a + r) d)) (T.prefix n m r d)
+
+  -- Odd original clocks reopen the actual intermediate control state,
+  -- not a fabricated pair-boundary interpolation.
+  originalOddPrefix : (n m r d : Nat) →
+    run (suc (double n)) scan (embed ((n + m) * a + r) d) ≡
+    scan (embed (m * a + r) (n * b + d))
+  originalOddPrefix n m r d =
+    trans (runNext (double n) scan (embed ((n + m) * a + r) d))
+      (cong (next scan) (originalPrefix n m r d))
