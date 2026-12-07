@@ -616,3 +616,98 @@ module SituatedResidual where
     activeRead b (shift d (shift c m)) ≡
     activeRead b (shift (F.triAdd d c) m)
   readAfterTwoRestrictions c d m b = shiftCompose c d m (reference b)
+
+
+-- §104: actual finite-field synthesis rule on the existing 27-cell.
+-- The selected additive face is a relation, not the bare pair boundary.
+module RecursiveHyperfabricSynthesis where
+  open import Data.Product using (Σ; _×_; _,_)
+  open import Data.Empty using (⊥)
+  import DASHI.Reasoning.TernaryComparisonSynthesisExact as Syn
+  import DASHI.Reasoning.TrialecticEdgeSynthesisCompatibilityExact as Edge
+  import DASHI.Foundations.TernaryGolay.GolaySelfDualSubspace as Golay
+
+  additiveRule : Syn.TotalSynthesisRule
+  additiveRule = Syn.totalSynthesisRule F.triAdd
+
+  synthesizeCell : TriTruth → TriTruth → Syn.SynthesisChoice27
+  synthesizeCell a b = Syn.applySynthesisRule additiveRule (a , b)
+
+  cellBoundary : ∀ a b →
+    Syn.comparisonOfSynthesis (synthesizeCell a b) ≡ (a , b)
+  cellBoundary a b = Syn.everyComparisonReceivesSynthesis additiveRule (a , b)
+
+  cellFace : ∀ a b →
+    Syn.synthesisCoordinate (synthesizeCell a b) ≡ F.triAdd a b
+  cellFace a b = refl
+
+  -- Existence and unique readback for the selected joint face.
+  Face : TriTruth → TriTruth → TriTruth → Set
+  Face a b c = c ≡ F.triAdd a b
+
+  faceLift : ∀ a b → Σ TriTruth (Face a b)
+  faceLift a b = F.triAdd a b , refl
+
+  faceUnique : ∀ a b c d → Face a b c → Face a b d → c ≡ d
+  faceUnique a b c d h k = trans h (sym k)
+
+  -- All three pair projections are surjective, but the full face is
+  -- not the full 27-cell. This is a literal pairwise-gluing countermodel.
+  leftOutputCompletion : ∀ a c → Σ TriTruth (λ b → Face a b c)
+  leftOutputCompletion a c = F.triAdd (F.triNeg a) c , proof a c
+    where
+    proof : ∀ x y → y ≡ F.triAdd x (F.triAdd (F.triNeg x) y)
+    proof tri-low tri-low = refl
+    proof tri-low tri-mid = refl
+    proof tri-low tri-high = refl
+    proof tri-mid tri-low = refl
+    proof tri-mid tri-mid = refl
+    proof tri-mid tri-high = refl
+    proof tri-high tri-low = refl
+    proof tri-high tri-mid = refl
+    proof tri-high tri-high = refl
+
+  rightOutputCompletion : ∀ b c → Σ TriTruth (λ a → Face a b c)
+  rightOutputCompletion b c = F.triAdd c (F.triNeg b) , proof b c
+    where
+    proof : ∀ x y → y ≡ F.triAdd (F.triAdd y (F.triNeg x)) x
+    proof tri-low tri-low = refl
+    proof tri-low tri-mid = refl
+    proof tri-low tri-high = refl
+    proof tri-mid tri-low = refl
+    proof tri-mid tri-mid = refl
+    proof tri-mid tri-high = refl
+    proof tri-high tri-low = refl
+    proof tri-high tri-mid = refl
+    proof tri-high tri-high = refl
+
+  faceNotAll : Face tri-low tri-low tri-mid → ⊥
+  faceNotAll ()
+
+  -- Two compatible recursive parenthesizations give exactly the same
+  -- root value. Their source occurrence maps remain distinct.
+  reassociate : ∀ a b c →
+    F.triAdd (F.triAdd a b) c ≡ F.triAdd a (F.triAdd b c)
+  reassociate a b c = sym (F.triAdd-assoc a b c)
+
+  data SumTree : Set where
+    leaf : TriTruth → SumTree
+    join : SumTree → SumTree → SumTree
+
+  evaluate : SumTree → TriTruth
+  evaluate (leaf a) = a
+  evaluate (join a b) = F.triAdd (evaluate a) (evaluate b)
+
+  record Lift (tree : SumTree) (root : TriTruth) : Set where
+    constructor lifted
+    field rootExact : root ≡ evaluate tree
+
+  liftTree : (t : SumTree) → Σ TriTruth (Lift t)
+  liftTree t = evaluate t , lifted refl
+
+  liftRootUnique : ∀ t a b → Lift t a → Lift t b → a ≡ b
+  liftRootUnique t a b (lifted p) (lifted q) = trans p (sym q)
+
+  treeReassociate : ∀ a b c →
+    evaluate (join (join a b) c) ≡ evaluate (join a (join b c))
+  treeReassociate a b c = reassociate (evaluate a) (evaluate b) (evaluate c)
