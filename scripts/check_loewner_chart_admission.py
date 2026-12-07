@@ -184,7 +184,7 @@ def proposal(h,w):
 
 
 def eval_chart(A,h,z):
-    r=normup(z)
+    r=normup(z,A.bits)
     if r>=1:raise Unknown('chart disk gate')
     v=Z
     for c in reversed(h):v=A.add(A.mul(v,Ball(z)),c)
@@ -195,12 +195,12 @@ def eval_chart(A,h,z):
 
 def certify(A,h,w,z,epsilon):
     """All targets in w's Euclidean ball have one preimage in B(z,epsilon)."""
-    R=normup(z)+epsilon
+    R=normup(z,A.bits)+epsilon
     if R>=1 or epsilon<=0:return None
     H=(4+2*R)/(1-R)**4
     m=(1-R)/(1+R)**3
     v=eval_chart(A,h,z)
-    residual=normup(cadd(v.c,cscale(w.c,-1)))+v.e+w.e
+    residual=normup(cadd(v.c,cscale(w.c,-1)),A.bits)+v.e+w.e
     margin=m*epsilon-H*epsilon**2/2-residual
     if margin<=0:return None
     return {'center':z,'radius':epsilon,'margin':margin,'target':w}
