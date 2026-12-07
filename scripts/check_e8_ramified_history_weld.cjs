@@ -118,7 +118,36 @@ function audit(source,coxeterAudit){
   }
  }
 
- return {firstCharacterPairs,periodChecks,conductorChecks,actorDualChecks,spectralChecks,maskChecks,roundtripCells,samples:samples.length,depths:9,rounds,shifts,witnesses,actions,firstChecks,signedChecks,probeChecks,quotientMatrix:Q,integerCarryMatrix:K};
+ 
+ // Independent constructive rectangular preimage, not just index or
+ // pair divisibility. BigInt exact at depths beyond safe Number powers.
+ const W=([x,y])=>[y-x,-3n*x+2n*y],Wi=([x,y])=>[2n*x-y,3n*x-y];
+ const U0=([x,y])=>[y,y-x],Ui=([x,y])=>[x-y,x];
+ const l=([x,y])=>[y,3n*(y-x)];
+ const iter=(f,n,p)=>{while(n--)p=f(p);return p};
+ const per=(n,p)=>[p[0]*3n**BigInt(Math.floor(n/2)),p[1]*3n**BigInt(Math.ceil(n/2))];
+ const forward=(n,p)=>n%2?U0(iter(W,Math.floor(n/2),p)):iter(W,n/2,p);
+ const backward=(n,p)=>iter(Wi,Math.floor(n/2),n%2?Ui(p):p);
+ let rectangularWitnessChecks=0;
+ for(let n=0;n<=64;n++)for(const a of [-7n,-1n,0n,1n,7n])for(const b of [-7n,-1n,0n,1n,7n]){
+  const p=[a,b];ok(key(iter(l,n,p))===key(per(n,forward(n,p))),"rectangular constructive factor");
+  ok(key(iter(l,n,backward(n,p)))===key(per(n,p)),"rectangular constructive preimage");
+  ok(key(forward(n,backward(n,p)))===key(p)&&key(backward(n,forward(n,p)))===key(p),"unimodular witness");
+  rectangularWitnessChecks+=4;
+ }
+ // Actual metric covectors: P=H^-T G and P^-1=G^-1 H^T.
+ const gramInv=[[4,7,10,8,6,4,2,5],[7,14,20,16,12,8,4,10],[10,20,30,24,18,12,6,15],[8,16,24,20,15,10,5,12],[6,12,18,15,12,8,4,9],[4,8,12,10,8,6,3,6],[2,4,6,5,4,3,2,3],[5,10,15,12,9,6,3,8]];
+ const dualChart=mm(T(Hi),c.G),dualUnchart=mm(gramInv,T(H));
+ ok(eq(mm(c.G,gramInv),I)&&eq(mm(gramInv,c.G),I),"unimodular metric");
+ ok(eq(mm(dualChart,dualUnchart),I)&&eq(mm(dualUnchart,dualChart),I),"dual chart inverses");
+ ok(eq(mm(dualChart,adjD),mm(T(L),dualChart)),"adjoint receiver");
+ let metricPairs=0,dualDepthChecks=0;
+ for(const k of samples){const d=mv(dualChart,k);ok(eq(mv(dualUnchart,d),k),"dual roundtrip");
+  for(const x of samples){ok(dot(d,mv(H,x))===dot(k,mv(c.G,x)),"metric phase equivalence");metricPairs++}
+  for(let n=0;n<=8;n++){ok(eq(mv(dualChart,mv(pow(adjD,n),k)),mv(pow(T(L),n),d)),"all-depth adjoint parity");dualDepthChecks++}
+ }
+
+ return {rectangularWitnessChecks,metricPairs,dualDepthChecks,dualChart,dualUnchart,firstCharacterPairs,periodChecks,conductorChecks,actorDualChecks,spectralChecks,maskChecks,roundtripCells,samples:samples.length,depths:9,rounds,shifts,witnesses,actions,firstChecks,signedChecks,probeChecks,quotientMatrix:Q,integerCarryMatrix:K};
 }
 const fs=require('node:fs'),path=require('node:path');
 const {audit:coxeterAudit}=require('./check_e8_coxeter_golden_phase_weld.cjs');
