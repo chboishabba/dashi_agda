@@ -52,6 +52,7 @@ import DASHI.Algebra.Quantum.ShorNormalizedCharacterMatrixExact as M
 import DASHI.Physics.Closure.R2P227729BilinearCyclotomicPadCutExact as B
 import DASHI.Physics.Closure.R2P227729FourierObserverIncidenceExact as Pairs
 import Data.List.Relation.Binary.Permutation.Propositional as Perm
+import Data.List.Relation.Binary.Permutation.Propositional.Properties as PermP
 import DASHI.Mathematics.NumberTheory.FiniteWeightedReindexExact as Reindex
 import DASHI.Crypto.ShorFiniteVectorBornWeightsExact as W
 
@@ -2630,6 +2631,50 @@ module AtDimension (n : Nat) where
       scalarWeighted c cp f =
         Reindex.mappedPermutationPreservesFold f (scalarChart c)
           (allFin p) (scalarPermutation c cp)
+
+      -- Surjectivity is extracted from the actual finite permutation.
+      scalarPreimage : ∀ c → Cp.Coprime p c → (y : Fin.Fin p) →
+        Σ (Fin.Fin p) (λ x → scalarChart c x ≡ y)
+      scalarPreimage c cp y with Reindex.mapMemberBack (scalarChart c) (allFin p)
+        (PermP.∈-resp-↭ (Perm.↭-sym (scalarPermutation c cp)) (MemP.∈-allFin y))
+      ... | x , member , eq = x , sym eq
+
+      inverseWitness : ∀ c → Cp.Coprime p c → 1 < p →
+        Σ Nat (λ x → (x < p) × (modAt (2 * t) (c * x) ≡ 1))
+      inverseWitness c cp large with scalarPreimage c cp (Fin.fromℕ< large)
+      ... | x , eq = Fin.toℕ x , FinP.toℕ<n x ,
+        trans (sym (scalarChartValue c x))
+          (trans (cong Fin.toℕ eq) (FinP.toℕ-fromℕ< large))
+
+      inverseUnique : ∀ c x y → Cp.Coprime p c → x < p → y < p →
+        modAt (2 * t) (c * x) ≡ 1 →
+        modAt (2 * t) (c * y) ≡ 1 → x ≡ y
+      inverseUnique c x y cp xb yb left right =
+        coprimeScaledInjective (2 * t) c x y cp xb yb (trans left (sym right))
+
+      -- Squaring an inverse gives the inverse of the original square.
+      -- This identity is on the literal natural residue carrier.
+      squareInverseProduct : ∀ x y → 1 < p →
+        modAt (2 * t) (x * y) ≡ 1 →
+        modAt (2 * t) (plusIndex x * plusIndex y) ≡ 1
+      squareInverseProduct x y large inv =
+        trans (modMulCong (2 * t) (plusIndex x) (x * x)
+          (plusIndex y) (y * y)
+          (DM.m<n⇒m%n≡m (DM.m%n<n (x * x) p))
+          (DM.m<n⇒m%n≡m (DM.m%n<n (y * y) p)))
+          (trans (cong (modAt (2 * t)) (natSolve 2 (λ a b →
+            (a :*N a) :*N (b :*N b) :=N (a :*N b) :*N (a :*N b))
+            refl x y))
+            (trans (modMulCong (2 * t) (x * y) 1 (x * y) 1
+              (trans inv (sym (DM.m<n⇒m%n≡m large)))
+              (trans inv (sym (DM.m<n⇒m%n≡m large))))
+              (DM.m<n⇒m%n≡m large)))
+
+      squareInverseWitness : ∀ x → Cp.Coprime p x → 1 < p →
+        Σ Nat (λ y → (y < p) ×
+          (modAt (2 * t) (plusIndex x * plusIndex y) ≡ 1))
+      squareInverseWitness x cp large with inverseWitness x cp large
+      ... | y , bound , inv = y , bound , squareInverseProduct x y large inv
 
       quarterTurnChartSquare : ∀ i x →
         modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t) →
