@@ -2917,3 +2917,20 @@ against NumPy. No Agda/Lean/Cargo, CI, microphone or GPU acceptance.
 Remaining: faithful log-chroma comparator, physical bands, GPU fused
 real packing and projections, contextual inference and corpus evaluation.
 No general physical or Clay closure claim.
+
+### V1. Controlled power and projected NNLS
+
+The C3 power expansion yields S total and q=a conj(b). The
+discriminant S^2-4|q|^2 is the squared difference of individual
+powers; roots unordered, equal powers ill-conditioned. New Lean
+ternary_power_readback, interference_discriminant and projected_gap
+bodies. Independent SymPy checked five identities exactly.
+Native dashiCORE #5 64fa0035 supplies controlled power receiver
+(10006 independent cases); 502f4f1c supplies projected NNLS
+(1000 objective/dual comparisons). For fixed dictionary A,
+z=A^T y and energy y^T y suffice for its objective, coordinate
+solver and shifted dual diagnostics in exact arithmetic.
+At N=16384, two 45-note banks need 91 equal-width values rather
+than 8193 magnitude bins (90.03x smaller transfer target, not
+measured speed). No GPU producer or physical calibration claim.
+Formal/native acceptance unpaid. No CI or Clay closure claim.

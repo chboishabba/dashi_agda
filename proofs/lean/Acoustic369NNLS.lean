@@ -100,4 +100,34 @@ theorem partial_succ (s : ℝ) (h : ℕ) :
 theorem partial_nonnegative (s : ℝ) (hs : 0 ≤ s) (h : ℕ) :
     0 ≤ partial s h := pow_nonneg hs _
 
+-- Controlled real power readings, k = sqrt(3) for C3.
+theorem ternary_power_readback (S r i k : ℝ) (hk : k ≠ 0) :
+    let p0 := S+2*r
+    let p1 := S-r-k*i
+    let p2 := S-r+k*i
+    (p0+p1+p2)/3=S ∧ (2*p0-p1-p2)/6=r ∧ (p2-p1)/(2*k)=i := by
+  dsimp
+  constructor
+  · ring
+  constructor
+  · ring
+  · apply (div_eq_iff (mul_ne_zero (by norm_num) hk)).2
+    ring
+
+theorem interference_discriminant (ar ai br bi : ℝ) :
+    let S := ar^2+ai^2+br^2+bi^2
+    let qr := ar*br+ai*bi
+    let qi := ai*br-ar*bi
+    S^2-4*(qr^2+qi^2)=(ar^2+ai^2-br^2-bi^2)^2 := by
+  dsimp
+  ring
+
+-- q=||y||^2, z=<A^Ty,x>, g=<Gx,x>, c=<A^T1,x>.
+theorem projected_gap (q z g t c m sy : ℝ) :
+    let r2 := q-2*z+g
+    let dual := q-z-t*sy-(r2-2*t*(sy-c)+m*t^2)/2
+    r2/2-dual=g-z+t*c+m*t^2/2 := by
+  dsimp
+  ring
+
 end DASHI.Acoustic369
