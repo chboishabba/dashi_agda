@@ -118,58 +118,71 @@ function motifs(){
  // Situated residual consumer. Every recursive context has its own
  // local ordered coordinates. Cache words are in that order, never
  // in the original global IDs. Identical blocks share acquisition.
- function situatedReceiver(pay,goal,stats){
+ function situatedReceiver(pay,goal,stats,remaining,K){
   const memo=new Map();
-  function normalize(rows,n){
+  function normalize(rows){
    const groups=new Map();
    for(let [a,mask] of rows){
     pay(1+a.length);
-    const lead=a.find(v=>v!==0);
-    if(lead===undefined){if(mask&1)return null;continue}
-    let b=a.map(v=>mod(v*lead)),f=0;
+    if(!a.length){if(mask&1)return null;continue}
+    let lead=a[0][1],b=a.map(([i,v])=>[i,mod(v*lead)]),f=0;
     for(let t=0;t<3;t++)if(mask>>t&1)f|=1<<mod(lead*t);
-    if(b.filter(Boolean).length===1)f&=6;
+    if(b.length===1)f&=6;
     if(!f)continue;
-    let key=b.join(","),g=groups.get(key);
-    if(g)g[1]|=f;else groups.set(key,[b,f]);
+    let key=b.map(([i,v])=>i+":"+v).join(","),g=groups.get(key);
+    if(g)g.f|=f;else groups.set(key,{a:b,f,key});
    }
-   let out=[...groups.values()];pay(1+out.length*out.length*(n+1));
-   out.sort((a,b)=>{for(let i=0;i<n;i++)if(a[0][i]!==b[0][i])return a[0][i]-b[0][i];return a[1]-b[1]});
-   for(let [a,f] of out)if(f===7||(f===6&&a.filter(Boolean).length===1))return null;
+   let out=[...groups.values()];pay(1+out.length);
+   // Charge the actual comparison calls, including their string lengths.
+   out.sort((a,b)=>{pay(1+a.key.length+b.key.length);return a.key<b.key?-1:a.key>b.key?1:0});
+   for(let {a,f} of out)if(f===7||(f===6&&a.length===1))return null;
    return out
   }
   function restrict(rows,i,v){
-   return rows.map(([a,mask])=>{pay(1+a.length);let f=0;
-    for(let t=0;t<3;t++)if(mask>>t&1)f|=1<<mod(t-a[i]*v);
-    return [a.filter((_,j)=>j!==i),f]})
+   return rows.map(({a,f:mask})=>{pay(1+a.length);let f=0,c=0,b=[];
+    for(let [j,s] of a){if(j===i)c=s;else b.push([j>i?j-1:j,s])}
+    for(let t=0;t<3;t++)if(mask>>t&1)f|=1<<mod(t-c*v);
+    return [b,f]})
   }
   const zero=()=>({N:0n,word:null});
   function solve(input,n){
    pay(1+n);stats.calls++;
-   let rows=normalize(input,n);if(rows===null){stats.pruned++;return zero()}
-   let key=n+":"+rows.map(([a,f])=>a.join("")+":"+f).join(";");pay(1+key.length);
+   let rows=normalize(input);if(rows===null){stats.pruned++;return zero()}
+   let key=n+":"+rows.map(({key,f})=>key+":"+f).join(";");pay(1+key.length);
    stats.keySlots+=key.length;
    if(memo.has(key)){stats.hits++;return memo.get(key)}
    stats.states++;
    const publish=q=>{pay(1+(q.word?.length??0));memo.set(key,q);return q};
    if(!rows.length)return publish({N:goal==="count"?2n**BigInt(n):1n,word:Array(n).fill(1)});
-   // Unary bans are exact forced sign assignments, not heuristic branching.
-   for(let [a,f] of rows){
-    pay(1+n);let ids=a.map((v,i)=>v?i:-1).filter(i=>i>=0);
-    if(ids.length===1){let i=ids[0],v=f===2?2:1;stats.forced++;
+   for(let {a,f} of rows){
+    pay(1);if(a.length===1){let i=a[0][0],v=f===2?2:1;stats.forced++;
      let q=solve(restrict(rows,i,v),n-1);if(!q.N)return publish(zero());
      let word=q.word.slice();word.splice(i,0,v);return publish({N:q.N,word})
     }
    }
-   // Restrict the actual residual support hypergraph, not the initial one.
+   // Existing binary implication chart, for witness mode only. Each
+   // forbidden pair assignment contributes one literal 2-CNF clause.
+   if(goal==="witness"&&K&&rows.every(r=>r.a.length<=2)){
+    let F=[];for(let {a,f} of rows){pay(5);
+     let [[i,u],[j,v]]=a;
+     for(let x of [1,2])for(let y of [1,2])if(f>>mod(u*x+v*y)&1)F.push([x===1?i+1:-i-1,y===1?j+1:-j-1])
+    }
+    const budget=remaining(),B=new K.Work(budget);let I;
+    try{I=K.implicationChart(n,F,B)}catch(e){if(e instanceof K.Refusal||e instanceof RangeError){pay(budget-B.left);pay(remaining()+1)}throw e}
+    pay(budget-B.left);stats.binary++;
+    if(I.bad)return publish(zero());
+    ck(I.binary,"situated binary chart");pay(1+n+F.length*3);ck(K.valid(F,I.x),"situated SCC witness");
+    const word=Array.from({length:n},(_,i)=>1+Number((I.x>>BigInt(i))&1n));return publish({N:1n,word})
+   }
    let parent=Array.from({length:n},(_,i)=>i),root=i=>{while(parent[i]!==i){pay(1);i=parent[i]}return i};
    let degree=Array(n).fill(0);
-   for(let [a] of rows){pay(1+n);let ids=a.map((v,i)=>v?i:-1).filter(i=>i>=0),r=root(ids[0]);for(let i of ids){parent[root(i)]=r;degree[i]++}}
+   for(let {a} of rows){pay(1+a.length);let r=root(a[0][0]);for(let [i] of a){parent[root(i)]=r;degree[i]++}}
    let parts=new Map();for(let i=0;i<n;i++){let p=root(i);if(!parts.has(p))parts.set(p,{ids:[],rows:[]});parts.get(p).ids.push(i)}
-   for(let row of rows){pay(1+n);parts.get(root(row[0].findIndex(Boolean))).rows.push(row)}
+   for(let row of rows){pay(1);parts.get(root(row.a[0][0])).rows.push(row)}
    if(parts.size>1){stats.splits++;let N=1n,word=Array(n).fill(0);
     for(let {ids,rows:rs} of parts.values()){
-     pay(1+rs.length*(n+1));let q=solve(rs.map(([a,f])=>[ids.map(i=>a[i]),f]),ids.length);
+     pay(1+ids.length);let ix=new Map(ids.map((i,j)=>[i,j]));
+     let q=solve(rs.map(({a,f})=>{pay(1+a.length);return [a.map(([i,v])=>[ix.get(i),v]),f]}),ids.length);
      if(!q.N)return publish(zero());if(goal==="count")N*=q.N;
      ids.forEach((i,j)=>word[i]=q.word[j])
     }return publish({N,word})
@@ -186,7 +199,7 @@ function motifs(){
  function fullSupportPrimal(H,m,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(H)&&caps&&["cells","algebra","work"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0),"primal parameters");
   let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0,frontier=0,rankWidth=0,keySlots=0,peakKey=0,pruned=0,chartSelected=null,charts=0;
-  const situated={calls:0,states:0,hits:0,keySlots:0,pruned:0,forced:0,splits:0,branches:0};
+  const situated={calls:0,states:0,hits:0,keySlots:0,pruned:0,forced:0,splits:0,branches:0,binary:0};
   const keyMode=caps.keyMode??'raw',goal=caps.goal??'count';ck(['raw','rank','consumer','situated'].includes(keyMode)&&['count','witness'].includes(goal),'mode');
   const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k};
   const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,keyMode,goal,rankWidth,keySlots,peakKey,pruned,chartSelected,charts,situated,...extra});
@@ -244,13 +257,13 @@ function motifs(){
    let groups=new Map();for(let i of active){let r=root(i);if(!groups.has(r))groups.set(r,{vars:[],rows:[]});groups.get(r).vars.push(i)}
    for(let a of sparse)groups.get(root(a[0][0])).rows.push(a);
    components=groups.size;let count=1n,x=Array(d).fill(0);
-   const solveSituated=keyMode==="situated"?situatedReceiver(pay,goal,situated):null;
+   const solveSituated=keyMode==="situated"?situatedReceiver(pay,goal,situated,()=>caps.work-work,caps.binaryKernel):null;
    for(let {vars,rows} of groups.values()){
     maxComponent=Math.max(maxComponent,vars.length);
     if(solveSituated){
-     pay(1+vars.length*(rows.length+1));
+     pay(1+vars.length);
      let index=new Map(vars.map((v,i)=>[v,i]));
-     let q=solveSituated(rows.map(a=>{let b=Array(vars.length).fill(0);for(let [i,v] of a)b[index.get(i)]=v;return [b,1]}),vars.length);
+     let q=solveSituated(rows.map(a=>{pay(1+a.length);return [a.map(([i,v])=>[index.get(i),v]),1]}),vars.length);
      states=situated.states;hits=situated.hits;keySlots=situated.keySlots;pruned=situated.pruned;
      if(!q.N)return done("EMPTY",{count:"0",reason:"situated component"});
      if(goal==="count")count*=q.N;vars.forEach((i,j)=>x[i]=q.word[j]);continue
@@ -468,7 +481,7 @@ function motifs(){
   function compare(H,m,N){
    let a=fullSupportPrimal(H,m,{...caps,keyMode:"consumer"}),b=fullSupportPrimal(H,m,{...caps,keyMode:"situated"});
    ck(a.status!=="UNKNOWN"&&b.status!=="UNKNOWN"&&BigInt(a.count)===N&&BigInt(b.count)===N,"situated parity "+JSON.stringify({H,m,a,b}));
-   let w=fullSupportPrimal(H,m,{...caps,keyMode:"situated",goal:"witness"});
+   let w=fullSupportPrimal(H,m,{...caps,keyMode:"situated",goal:"witness",binaryKernel:V});
    ck(w.status===(N?"WITNESS":"EMPTY")&&(!N||w.count===undefined),"situated witness");
    cases++;oldStates+=a.states;newStates+=b.states;oldWork+=a.work;newWork+=b.work;hits+=b.situated.hits;splits+=b.situated.splits;forced+=b.situated.forced;
    return [a,b,w]
