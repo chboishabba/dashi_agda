@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December second whole-family cut
+
+The [relative-row, dissipation-defect and metric proof](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) and [current roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md) contract the shared physical analytic inputs; original NS/YM Schur owner retained. Paper2 W102, Paper3 selected plan, Paper9 CPU acceptance, Papers5/6/10 metric and selected arithmetic source, Papers7/8 wide history, and the dedicated integrated Markdown/TeX manuscript consume the new material. Paper11 remains canonical on #1548. No kernel, physical or universal theorem promotion.
+
 ## 7 December source and manuscript weld
 
 [Geometry-forward closure roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md) and [relative observation proof](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) supersede the dated remaining-cut rows where W101, P21, §74, Fourier, RH/BSD or newer material/history owners have advanced. The manuscript bodies now include the corresponding source results and exact remaining estimates. Paper11 remains on #1548. Paper0 actual Lean proof exists on this portfolio, not the inspected master. No kernel or physical acceptance promotion.

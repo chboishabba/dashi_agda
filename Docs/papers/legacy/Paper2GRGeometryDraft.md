@@ -12,6 +12,10 @@ The revived source-preserving manuscript separately carries W101 joint Airy and 
 
 ## Main results and proof dependencies
 
+### W102 independent gravity receiver (7 December)
+The revived Paper2 now includes W102 localized outer flux and original vector energy/non-turning forced estimates. Preserve the original finite GR carrier and the distinct F8 source/clock; a conditional joint a priori bound is not an actual nonlinear compatible evolution. See [revived draft](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) and [relative row proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
+
+
 ### Relation to the revived gravity manuscript (7 December)
 
 The finite antecedent is preserved. [Paper2 revived source-preserving Einstein–Israel manuscript](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) now consumes the [W101 original proof](https://github.com/chboishabba/dashi_agda/blob/ff4c514fa7418be332ca0cd376458b7827050c1a/Docs/proofs/EngineeredGravityF8JointAiryResonancesTensorEnergyW10120261206.md) on the actual F8 source; joint Airy-pole and tensor-energy results do not establish the finite antecedent's missing physical time evolution or static accessibility. Keep the distinct source, boundary, clock and physical acceptance contracts.

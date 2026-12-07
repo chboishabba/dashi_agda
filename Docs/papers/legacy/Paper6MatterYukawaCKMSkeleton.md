@@ -12,6 +12,10 @@ The all-rank cubic Hessian gives explicit rank and inertia diagnostics, not phys
 
 ## Main results and proof dependencies
 
+### Exact kinetic-metric congruence (7 December)
+The [shared metric proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md#9-preservation-of-the-actual-metric-under-rechart) shows M'v=lambda G'v iff M(Uv)=lambda G(Uv), where M'=U*MU and G'=U*GU. Actual normalized overlaps obey v*G'w=(Uv)*G(Uw). Thus the two-sector mixing matrix must be built on one kinetic metric and weak basis, or an actual metric-preserving bridge, not an independently normalized coordinate comparison. The existing cubic rank/inertia and finite SVD owners are unchanged. Physical residue, metric, complex phase, calibrated action and observed mass comparison remain uninhabited. Exact finite congruence controls accompany the proof, not an empirical prediction.
+
+
 ### Literal cubic Hessian and physical metric (7 December)
 
 On the [original first-Tits single-block slice](https://github.com/chboishabba/dashi_agda/blob/38fb2a8240bf904cca46087aa2a7df488f11f68f/Docs/proofs/FirstTitsLiteralCubicUnitStabilizer20261204.md), rank r=rank C yields mixed Hessian rank 6r plus determinant Hessian ranks 0,4,6,9, hence total 0,10,18,27. Real inertias are (0,0,27),(5,5,17),(9,9,9), and (13,14,0) or (14,13,0) by determinant sign. This is a useful actual geometry restriction, not the Hessian of a calibrated physical scalar potential. A physical positive kinetic form G must be carried through the generalized eigenproblem Mv=lambda Gv on the actual matter source. The original [CKM diagnostic](https://github.com/chboishabba/dashi_agda/blob/93c2af06b69397a9791666b99d539d7b6485a124/DASHI/Physics/Closure/CKMFromPhysicalMassMatrix.agda) explicitly marks PDG agreement and physical promotion false. Recover physical CY residue, metric and complex phase in one weak basis, then reuse existing two-sector diagonalization; no selected cubic signature or residual coordinate identity pays those inputs.

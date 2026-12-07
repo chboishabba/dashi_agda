@@ -18,6 +18,11 @@ The relative observation theorem supplies a quantitative analytic receiver, cond
 
 ## 1. Introduction
 
+### Relative signed row and same-source defects (7 December, second pass)
+
+The existing NS/YM Schur owner and the [new relative-row proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) derive visibility alpha=(g-d)^2/(g^2+b^2) from the actual residual and mixed row bounds on the spectral band D<=d<g. Combined with the same-transfer window, this gives a conditional exclusion without demanding an all-residual inverse. The original NS signed critical-output defect is dominated by the actual dissipation excess, mu<=32 K E0 xi. This ties the analytic residual to the actual continuum source rather than a formal quotient alone. On matched kinetic carriers, G'=U*GU, M'=U*MU preserve generalized eigenvalues and normalized overlaps; the source map must be an actual isometry for the transported metrics. On the GR joint forced receiver an a priori complementary-row estimate does not establish surjectivity. The same-source physical net, action, domain and clock, actual row producers and universal computational cost are still independent obligations. No physical TOE promotion.
+
+
 ### Relative observation and same-source spectral closure (7 December)
 
 The [relative observation window proof](../../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) connects exact indexed state reopening to its distinct analytic counterpart. A bounded linear decoder on the actual closed physical band supplies a lower frame bound; conversely that bound supplies stable reopening. The same positive transfer's additive windows give an opposing upper bound and hence a strict-margin exclusion criterion. Joint observation need not equal additive marginal visibility (the two-sign parity control). This is a conditional operator result that attaches to Paper 3 P21 and Papers 4, 7 and 8; it neither reconstructs the common physical action nor proves a universal complexity lower bound. Retain the actual physical state, clock, domain and source maps.
