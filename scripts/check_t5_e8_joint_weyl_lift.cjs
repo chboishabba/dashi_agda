@@ -20,10 +20,21 @@ function jointAudit(tSource,cSource,build,coxeterAudit,liftAudit,crossAudit,grou
  const t=build(tSource),r=liftAudit(tSource,build,true),c=crossAudit(tSource,cSource,build,coxeterAudit,true);
  const ok=t.assert,rootGens=[...r.perms,...c.perms.slice(0,2)],all=[...rootGens,c.perms[2]];
  // Odd-order Weyl actors have determinant +1; -I in rank eight too.
- const power=(p,n)=>p.map((_,i)=>{while(n--)i=p[i];return i}); // use explicit loop below
  for(let i=0;i<all.length;i++){let n=[3,3,3,3,3,5,2][i],p=all[i];ok(p.every((_,j)=>{let x=j;for(let k=0;k<n;k++)x=p[x];return x===j}),"actor order bound")}
  const root=groupOrder(rootGens),rootWithAntipode=groupOrder(all);
  ok(root.order==="348364800"&&rootWithAntipode.order===root.order,"even Weyl order");
+ // A diagonal kernel element is determined by its eight simple-root phases:
+ // all positive roots have a descending simple-root bracket witness, and
+ // negatives are fixed by opposite-root brackets (Cartan action is identity).
+ const simple=t.S.map(a=>t.index.get(t.key(a))),positive=t.sc.flatMap((a,i)=>a.every(v=>v>=0)?[i]:[]);
+ ok(positive.length===120&&simple.every(i=>i!==undefined),"positive simple root system");
+ let loweringWitnesses=0;
+ for(const i of positive){const a=t.sc[i];if(a.reduce((x,y)=>x+y,0)===1){ok(simple.includes(i),"height-one simple");continue}
+  let found=false;for(let j=0;j<8;j++){if(!a[j])continue;const lower=t.roots[i].map((v,k)=>v-t.S[j][k]),r=t.index.get(t.key(lower));if(r!==undefined&&t.sc[r].every(x=>x>=0)&&t.T[simple[j]][r].some(([k,v])=>k===i&&v!==0)){found=true;break}}
+  ok(found,"positive-root lowering witness");loweringWitnesses++;
+ }
+ for(let i=0;i<240;i++){const j=t.index.get(t.key(t.roots[i].map(v=>-v)));ok(t.T[i][j].some(([k,v])=>k>=240&&v!==0),"opposite Cartan witness")}
+ ok(loweringWitnesses===112,"all nonsimple positives");
  const actions=[...r.actions,...c.actions.slice(0,2),r.antipode],scales=[1,1,1,1,3,3,1];
  // Faithful action on signed root vectors: Cartan determined by opposite brackets.
  const signed=actions.map((A,d)=>Array.from({length:480},(_,i)=>{let root=i%240,s=Math.floor(i/240),[[j,a]]=A[root];ok(Math.abs(a)===scales[d],"root sign");return j+240*(s^(a<0?1:0))}));
@@ -34,6 +45,6 @@ function jointAudit(tSource,cSource,build,coxeterAudit,liftAudit,crossAudit,grou
  for(const mode of [[1,0],[0,1]])phasePerms.push(Array.from({length:1440},(_,i)=>{let root=i%240,s=Math.floor(i/240);return root+240*((s+2*t.mod(t.dot(mode,t.grades[root])))%6)}));
  const full=groupOrder(phasePerms);
  const kernel=(a,b)=>(BigInt(a.order)/BigInt(b.order)).toString();
- return {root,rootWithAntipode,signGroup,full,signKernel:kernel(signGroup,root),combinedDiagonalKernel:kernel(full,root),threePhaseKernel:kernel(full,signGroup)};
+ return {loweringWitnesses,oppositeCartanWitnesses:240,root,rootWithAntipode,signGroup,full,signKernel:kernel(signGroup,root),combinedDiagonalKernel:kernel(full,root),threePhaseKernel:kernel(full,signGroup)};
 }
 console.log(JSON.stringify(jointAudit(fs.readFileSync(path.join(__dirname,'check_tetracode_e8_explicit_map.py'),'utf8'),fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8'),build,coxeterAudit,liftAudit,crossAudit,groupOrder),null,2));
