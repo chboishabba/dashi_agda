@@ -3,7 +3,7 @@
 // unsupported records. Classical compiler prior art, Blaze D119, DASHI weld.
 const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
 const frontend=require("./frontend");
-const cfgWire=require("./cfg_wire");
+const cfgWire=require("./cfg_wire"),Coordinates=require("./bodyref_coordinates");
 const pin="a14f976814a6226ccea6475b91c1468d6374d732";
 const anchor="    #[test]\n    fn d119_ladder_kept_body_flow_and_drops_oracle() {";
 const need=(b,m)=>{if(!b)throw Error(m)};
@@ -65,6 +65,10 @@ function extract(log,{allowNoGraph=false}={}){
    let g=tag==="graph"?graph(JSON.parse(data.toString("utf8"))):null;
    let typedCfg=tag==="cfg"?cfg(JSON.parse(data.toString("utf8"))):null;
    records.push({rung,name,record,text,table,tag,projection:data,g,cfg:typedCfg,itemKey:keys.get(rung+"\0"+name)});
+   }else if(line.startsWith("HF_TABLE_V1\t")){
+   need(!done,"table after completion");const f=line.split("\t"),last=records.at(-1);
+   need(f.length===4&&last&&last.itemKey!==undefined&&!last.coordinates&&last.rung===f[1]&&last.name===unhex(f[2],4096).toString("utf8"),"table/body identity");
+   last.coordinates=unhex(f[3]);Coordinates.parse(last.coordinates.toString("utf8"));
   }else if(line.startsWith("HF_SKIP_V1\t")){
    need(!done,"skip after completion");const f=line.split("\t");need(f.length===4,"skip fields");
    skips.push({rung:f[1],name:identity(f[1],f[2]),reason:unhex(f[3]).toString("utf8")});
@@ -86,6 +90,7 @@ function writeResult(parsed,out){
  for(let i=0;i<parsed.records.length;i++){
   const x=parsed.records[i],id=String(i).padStart(4,"0"),base=path.join(out,id);fs.mkdirSync(base);
   const files={"kept.bin":x.record,"body.txt":x.text,"types.txt":x.table,"projection.txt":x.projection};
+  if(x.coordinates)files["coordinates.tsv"]=x.coordinates;
   if(x.g){files["graph.json"]=Buffer.from(JSON.stringify(x.g,null,2)+"\n");files["graph.bin"]=Buffer.from(frontend.wire(x.g))}
   if(x.cfg)files["cfg.json"]=Buffer.from(JSON.stringify(x.cfg,null,2)+"\n");
   const hashes={};for(const [k,v] of Object.entries(files)){fs.writeFileSync(path.join(base,k),v,{flag:"wx"});hashes[k]=sha(v)}
