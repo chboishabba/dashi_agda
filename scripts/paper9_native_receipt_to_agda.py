@@ -70,7 +70,7 @@ def parse_native(text, trace=None):
     original.require(re.fullmatch(r"[0-9a-f]{64}", rows["sha"][0]) is not None, "digest syntax")
 
     def ints(key):
-        original.require(all(re.fullmatch(r"-?(0|[1-9][0-9]*)", x) for x in rows[key]), "integer syntax: " + key)
+        original.require(all(x != "-0" and re.fullmatch(r"-?(0|[1-9][0-9]*)", x) for x in rows[key]), "integer syntax: " + key)
         return tuple(map(int, rows[key]))
 
     d, = ints("digits")

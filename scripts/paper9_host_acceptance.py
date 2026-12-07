@@ -229,7 +229,7 @@ def plan(root, work, cxx):
     script("endpoint-modes", "check_paper9_replay_endpoint_modes.py", work / "replay")
     script("factorized-reference", "check_paper9_factorized_receipt.py", work / "replay", "--reference", "--fixtures", work, "--reps", 3)
     add("factorized-writer", [work / "test", work / "factorized"], fixtures("factorized/"), (("PAPER9_RECEIPT_FORMAT", "factorized"),))
-    script("factorized-expansion", "check_paper9_receipt_fixtures.py", work, "factorized")
+    script("factorized-expansion", "check_paper9_receipt_fixtures.py", work, "factorized", "--native-replay", work / "replay")
     script("factorized-publication", "check_paper9_factorized_publication.py", work / "replay")
     build("build-cut", "check_paper9_native_replay_cut.cpp", strict, gmp, "cut")
     add("cut", [work / "cut"])
