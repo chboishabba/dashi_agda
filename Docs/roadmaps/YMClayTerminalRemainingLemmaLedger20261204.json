@@ -1933,5 +1933,21 @@
     "verification": "268591 local exact finite assertions PASS, matching Git blob; ordinary proof written, analytic halo and new extension not independently verified, no continuous Wilson integration or formal kernel acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P53CoherentResponseTail": {
+    "entry": "584e5a2395570a97ffe9327d610381b15a4ad923",
+    "proof": "Docs/physics/YMClayTerminalCoherentResponseTail20261207.md",
+    "regression": "scripts/check_ym_coherent_response_tail.py",
+    "scriptBlob": "f1c307901c423a15fe5d2e44bf9c03b9322f1a7e",
+    "checks": 18259,
+    "formal": "DASHI/Physics/YangMills/YMClayCoherentResponseTailExact.agda; written, kernel pending",
+    "periodic": "P226 sharp positive time-difference polynomial bound and monotone telescope; arbitrary admitted periods",
+    "loewner": "P227 complex signed common-width word family positive reference-form comparison",
+    "physical": "P228 actual admitted moment limits yield summability and o(1/n) fixed-word response; P16/P52 localization hypotheses retained",
+    "obstruction": "P229 localized colour-singlet linearized free curvature square has nonzero variance and gapless E^7 infrared density, J~t^-9; not nonlinear Wilson counterexample",
+    "remainingB": "Actual common interacting retained exponential rate/physical-scale contraction; native correspondence and calibrated noncollapse, independent analytical and formal acceptance",
+    "verification": "18259 exact finite checks PASS; visual inspected; Agda source written; no kernel, continuous Wilson, CI or independent analytical acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
