@@ -3158,3 +3158,169 @@ precision schedule with resource receipts, further initial
 wall case and general uncertainty action/cost integration,
 original chordal image proof transport, analytic and
 finite/music/E8 kernel and native acceptance.
+
+
+## W. Exact initial wall for rational boundary powers, original chordal normalization, reference rank and dependency replay
+
+Starting verified #1582 b7d01681, #1580 07cda3bb, #1576 723c632e
+mergeable; #1579 a1abcdfd reported nonmergeable. dashiCORE #5
+502f4f1c mergeable. Native source now includes real-input packing,
+phase18 and controlled ternary power, projected NNLS sufficient
+statistics; see docs/DASHI_AUDIO_CHORD_P0.md P5-P5.2 on that head.
+Independent numerical controls are not native Rust or GPU acceptance.
+No duplicate native pipeline or new audio-identifiability claim.
+
+### W1. Exact centered chordal primitive and source correction
+
+Original Theodosiadis, Explicit Multi-slit Loewner Flows and Their
+Geometry, DOI 10.1007/s40315-024-00567-y, §4. Equations (4.2)-(4.6),
+(4.17)-(4.23), (4.25)-(4.35), Propositions 16,21,23.
+Q=prod(z-k_j), P=z Q+4 sum b_j Q/(z-k_j), p=P/Q.
+Autonomous backward flow solves dz/dtau=-p(z) with
+tau=-log(1-t)/2; f(z,t)=Psi_tau(exp(tau)z).
+Centered partial fractions: at root rho of order m, S=P/(z-rho)^m,
+A_j=(Q/S)^(m-j)(rho)/(m-j)!, for j=1..m.
+K=sum over roots [A_1 log(z-rho) -
+sum_(j>=2) A_j/((j-1)(z-rho)^(j-1))].
+Hence K'=Q/P and dK/dtau=-1 off roots, with continued
+logarithmic branches. Sum of first-order residues=1 by infinity.
+For complex beta let B=Q(beta)/P'(beta); h=exp(K/B)
+extends at beta with a simple zero and matches (4.8) up to
+nonzero constant and branch normalization. Then h(Psi_tau z)
+=exp(-tau/B)h(z). For distinct real roots choose rho with
+positive residue B1; all others negative, B1>=1. Source h=exp(-K/B1)
+up to constant, h(Psi_tau z)=exp(tau/B1)h(z), matching (4.23).
+For double/triple use K directly and translation by -tau.
+These equations preserve the actual original scaling of the
+physical input; do not use forward time for the inverse.
+
+For repeated root rho let A1,A2,A3 be centered coefficients
+(A3=0 in double), and a_i negative residues at other real
+roots lambda_i. They are negative since each remaining simple
+root crosses p from positive to negative in its inter-driver
+gap (a double zero changes no sign). In triple case
+A3=1/(p'''(rho)/6)<0 since p'''(rho)=-24 sum b_j/(rho-k_j)^4.
+Apply the same Mobius transform T(z)=1/(rho-z) in both
+multiple regimes, avoiding source ordering subcases:
+  (K composed T^-1)'(u)=sum_i a_i/(u-T(lambda_i))-1/u+A2-A3*u.
+Its imaginary part is strictly positive for u in H since a_i<0,
+A3<=0, and Im(-1/u)>0. Integrating along straight line segments
+in the convex upper half-plane proves univalence (divide the
+difference by the endpoint difference; integral has positive
+imaginary part). This is a direct corrected transport of the
+original classical proof, including rho=0. Source (4.33) as
+displayed lacks a factor 1/2 on its last term: differentiating
+it doubles the cubic pole coefficient from (4.30); the following
+transformed formula uses the factor 1/2. The centered term
+-A3/(2(z-rho)^2) follows directly from (4.30) and is valid
+even when rho=0 (the source notation B3*rho^2 cannot be used
+to divide by rho there). This is an algebraic correction, not
+a claim that the original theorem is false. Source image types
+remain classical; full boundary/image proof and analytic kernel
+transport outstanding.
+
+scripts/check_loewner_chordal_transport.py commit 7142ddcb,
+local hash 646f06b717591aa34225254b1806785504e8489e matches remote.
+Executed 6 exact SymPy controls (2.33 s): complex and simple
+real, double at 2 and at 0, triple at 0 and at 1. In particular
+drivers (-1,1/6),(2,1/3) give P=z^2(z-1); drivers (-2,1/2),
+(2,1/2) give P=z^3 with A3=-4 and K=log z+2/z^2;
+drivers (-1,2/5),(4,27/20) give P=(z-1)^3, A3=-6.
+All source identity, residues, primitive derivative, transformed
+multiple-root derivative, and driver-tip K''=1/(4b_j) controls
+passed. Triple literal missing-factor expression rejected.
+No global conformal image kernel run.
+
+### W2. Exact initial wall with rational boundary exponents
+
+For actual stationary factors h(z)=z prod(1-z/p_j)^(-gamma_j),
+sum gamma=2, and rational gamma_j, set L=lcm of denominators.
+On a unit wall eta, h(r eta)=w implies
+  r^(2L)=|w|^(2L) prod_j(1-2 Re(eta conj(p_j))r+r²)^(L gamma_j).
+This is a real algebraic polynomial of degree at most 4L,
+nonzero for w!=0 (constant term negative). All factors
+positive on 0<r<1. Exact real-root isolation and original
+branch-aware phase comparison against arg(w) mod 2pi are
+necessary and sufficient: modulus equality alone is not
+admitted. Univalence ensures the resulting point is the unique
+physical inverse. With actual algebraic w and rational gamma
+one can also recover the whole inverse algebraically by
+solving h(z)^L=w^L and selecting original phase, but the
+implemented producer only solves the needed wall.
+Thus at a true initial wall, return exact radius and use
+original fan_to on the open radial interval, excluding a mere
+outer endpoint contact. For a nonwall inverse, sufficiently
+fine radius enclosures eventually exclude all finitely many
+crossings at the initial radius (except invariant rays, already
+handled). Hence rational powers remove the exact initial-wall
+obstruction in the unbounded admitted refinement/degree case.
+Irrational powers not assumed to have algebraic wall radii.
+
+scripts/check_loewner_exact_wall.py commit 483f90e0, blob
+bba4d9eda69ec3d40fc8f11f21931fbf548ca9fb matches local.
+Executed 7 controls (3.81 s) with original phase dependency:
+one-driver exact radius, excluded radius interval, nonwall,
+actual equal non-antipodal drivers at exp(±i*pi/3) with
+gamma=1/2,3/2, wrong-sign branch rejection, polynomial-degree
+cap and irrational exponent refusal. Default max polynomial
+degree 64; None is not a global nonwall certificate outside
+admitted exponent/degree domain.
+e432e35f integrates into fan_bounds: only when lower/upper
+row sets differ, attempt exact wall inside the certified
+radius interval; on success compute exact rows at witness
+radius, on Unknown retain original bounds. Full paired history
+integration replay was not completed (see W4).
+
+### W3. Fixed linear reference minimality written on original E8 sibling
+
+#1580 new proofs/lean/E8RamifiedReferenceMinimality.lean at
+67b267ab, consumes mathematical normalized counting mean
+and signed inner-product readouts on enumerated Fin 81 fibre
+(the four-trit evaluation carrier from existing Agda Field;
+formal cross-language enumeration weld separate).
+If fixed linear observations L and even energy separate all
+fields, any h in ker L satisfies Lh=L(-h), J(h)=J(-h), hence
+h=-h and h=0. Therefore L is injective. In particular one
+retained mean plus m fixed real/rational scalar contrasts
+forces 81<=m+1 by finite rank, so m>=80. The source writes
+linear_injective_of_energy_separation, coordinate_lower_bound,
+mean_read, reference_read and eighty_necessary. This matches
+the existing arbitrary-depth signed anchor sufficient proof;
+no arbitrary nonlinear or adaptive reference lower bound,
+no cost equivalence with physical optical measurements.
+Across C fibres the same dimension argument with C retained
+means gives 81C<=C+m, i.e. m>=80C even for global linear
+references; fixed contrasts, retained even total energy.
+Lean source written, no kernel acceptance; Mathlib current
+dimension constructions checked, pinned API compile still unpaid.
+
+### W4. Actual dependency replay and remaining cut
+
+Container network/DNS unavailable, so restored exact fetched
+source text locally and verified Git blobs rather than rely
+on a direct checkout. Exact actual algebraic phase script
+2bb43b55b1702dae8a771fdb91fb31b3f687bd3e ran all original
+9 phase, 2 basis, 3 chart, 3 roots, 6 fan, quartic and refusal
+controls. Restored patched original full chart admission
+3d5fcf08a27dda77f003ee85f7b1774ea94d5c2a; original suite
+passed 10.02 s, including algebraic driver inverse controls.
+Re-executed exact constructive consumer
+2eb5943dfcfb044535ebd326432ac464668f82aa with those actual
+dependencies (no rational-only stubs): all four high precision
+inverses, uncertainty envelope, wide refusal, four cost
+controls and four actual report intervals passed 12.50 s.
+Exact worker 201a11b104865ff4b92bab10c51c4a7a080e4502
+8 controls passed 7.26 s; exact bounded rows
+f6b6aa1c647def2868407d8ab9ca211d42b34ac2 8 controls passed.
+All new checker hashes verified against repository. Full
+paired chart/physical history stack local restoration attempt
+failed before running because interactive streaming execution
+was unavailable; no claim of its replay, nor actual full
+history dispatch acceptance. No Agda/Lean/Cargo or GPU run.
+The remaining P0 is full paired-history regression, arbitrary
+irrational initial wall/partial semantics, fair schedule
+implementation and broad performance, actual chordal global
+boundary/image kernel transport, analytic proofs, music/DFT/
+voice-leading kernel acceptance, E8 enumeration/kernel
+minimality acceptance, native Fourier/acoustic execution.
+No new physics or music universal identification claim.
