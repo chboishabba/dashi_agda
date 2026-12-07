@@ -2270,5 +2270,32 @@
     "verification": "finite local Python/SymPy checks, visual inspection, Agda source-written pending kernel; inherited analysis not independently accepted",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P81QuadraticWardClusters": {
+    "proof": "Docs/physics/YMClayTerminalQuadraticWardClusters20261208.md",
+    "regression": "scripts/check_ym_quadratic_ward_clusters.py",
+    "scriptBlob": "0460b043cac258f27cf1522fafdafef1a6e55a80",
+    "exactChecks": 49315,
+    "status": "conditional",
+    "scope": "exact separated quadratic Ward cluster substitution and original raw Casimir energy response",
+    "remaining": "actual retained calibrated energy correlation and physical exponent",
+    "verification": "concurrent local checker reported, not rerun",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P82FiniteHorizontalTransport": {
+    "proof": "Docs/physics/YMClayTerminalFiniteHorizontal20261208.md",
+    "formal": "DASHI/Physics/YangMills/BalabanFiniteHorizontalTransportExact.agda",
+    "regression": "scripts/check_ym_finite_horizontal_transport.py",
+    "scriptBlob": "c9311803bbf318518ca4e2f1e2c9cbf79ad1da28",
+    "formalBlob": "5018966b0d0a4534b22ccfc68f249af0c131879f",
+    "exactChecks": 3289,
+    "numericalChecks": 72,
+    "status": "conditional",
+    "scope": "finite compensated full compact conditional-law Hellinger bound along admitted tree-fixed directions, fixed depth",
+    "remaining": "collective physical-scale transport, growing calibrated norms, actual retained energy interaction or common annular exclusion, native correspondence",
+    "verification": "local exact symbolic/integer and numerical torus comparator, inspected diagram; Agda source-written pending kernel, analytic source hypotheses not independently accepted",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
