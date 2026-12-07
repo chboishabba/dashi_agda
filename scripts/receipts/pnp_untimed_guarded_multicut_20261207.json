@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "source": "26ccb5de3ed5b61303c002c6b6326bdfa791beca",
+  "scope": "bounded JS model of original Lean online machine, not uniform native proof or MCSP lower bound",
+  "machines": 11,
+  "originalRuns": 704,
+  "classes": 261,
+  "pairs": 30670,
+  "hybrids": 61468,
+  "unequalTimes": 10236,
+  "unequalSegmentTimes": 11004,
+  "mixedClockOverruns": 384,
+  "threeBlockHybrids": 128,
+  "guardedReads": 99407,
+  "ownedReads": 306347,
+  "events": 3408,
+  "timeoutOrHighControls": 384
+}
