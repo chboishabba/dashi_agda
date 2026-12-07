@@ -1949,5 +1949,23 @@
     "verification": "18259 exact finite checks PASS; visual inspected; Agda source written; no kernel, continuous Wilson, CI or independent analytical acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P54FixedWindowGram": {
+    "entry": "489c4f25adbb2bca945663dc56682a1b3640148e",
+    "proof": "Docs/physics/YMClayTerminalFixedWindowGram20261208.md",
+    "regression": "scripts/check_ym_fixed_window_gram.py",
+    "scriptBlob": "29c8fda0220c14bdbc6b58ba50f129a631547f37",
+    "checks": 31023,
+    "visualization": "scripts/visualize_ym_fixed_window_gram.py",
+    "visualizationBlob": "bb37e005746a35617f2cb21b89946a7775b14dd5",
+    "periodic": "P231 actual finite-period translated Hankel direct-minus-mirror PSD decomposition; mirror quadratic error <=K(t0) d/(L-2t0-2W_a-r) ||c||_1², correct midpoint and blank arcs; finite matrix can be indefinite",
+    "retained": "P232 actual admitted P18.3 positive measure and P16/P52 local retained finite-window pairings; fixed finite coefficients before limits",
+    "window": "P233 Laplace density of arbitrary finite time filters in any fixed positive interval, one-shift strict relative Loewner bound equivalent to positive subgap exclusion for this measure, common across actual dense words sufficient for terminal P45",
+    "obstruction": "P234 uniform relative lower comparison to matched gapless quadratic free Gram iff spectral domination, incompatible with gap; necessary relative deformation at least one, no actual Wilson comparator identification asserted",
+    "remainingB": "Actual strict interacting fixed-window relative Gram comparison uniformly over all finite filters, or actual physical-scale retained contraction/direct selected P45; native calibrated correspondence/noncollapse and independent analytic/formal acceptance",
+    "attribution": "Johl Brown/DASHI source-specific weld, distinct JMD/meta-introspector and reviewed donors; Wilson/Luscher/Balaban and classical spectral, Hankel, Laplace, Vandermonde mathematics separately credited",
+    "verification": "31023 exact local assertions PASS, checker and visualization generator blobs match; visualization rendered, inspected and labels corrected; proof written, no new formal module/postulates, continuous Wilson integration, independent analytic or kernel acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
