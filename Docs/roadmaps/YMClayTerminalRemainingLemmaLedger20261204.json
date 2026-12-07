@@ -1622,5 +1622,21 @@
     "verification": "local exact finite controls PASS, committed script blob verified; ordinary proof written, independent analytic and formal kernel acceptance pending; no continuous Wilson integration, CI or master mutation",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P40": {
+    "entry": "2b88775d10255660d9a1678ef54e7391542095b8",
+    "proof": "Docs/physics/YMClayTerminalCrossingCycleResponse20261207.md",
+    "regression": "scripts/check_ym_crossing_cycle.py",
+    "scriptBlob": "b3afb641da8bacf98a7fe674ab23a8bd33a9ec92",
+    "checks": 296083,
+    "graph": "P162 original both-sign crossing graph and independent Haar path gauge of each cell factor",
+    "cycle": "P163 complete rooted chord tuple modulo simultaneous conjugation; local based retained plaquette generators through convex boundary cell complex",
+    "covariance": "P164 full retained conditional covariance J_full* C_Q J_full; exact full crossing quotient and signed all-order path-gauge orbit cancellation; no raw covariance vanishing claimed",
+    "jets": "P165 volume/depth-uniform Lp fixed-order signed collective log-likelihood derivatives for bounded deterministic original l2 directions",
+    "remainingB": "joint relative-cycle physical interaction, weighted connected forcing and strict actual retained margin/visibility OR direct P45; thermal/selected-order and independent acceptance",
+    "verification": "local exact finite geometry/S3 tests PASS, committed blob verified; ordinary analytical proof written, no continuous Wilson integration or Agda/Lean kernel acceptance",
+    "attribution": "Johl Brown/DASHI source-specific synthesis and research direction; separate JMD/meta-introspector/donor; Wilson/Luscher/Balaban, Ligterink/Walet/Bishop maximal-tree gauge and classical topology/cumulants separately credited",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
