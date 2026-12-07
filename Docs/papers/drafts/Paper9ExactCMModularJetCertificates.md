@@ -36,6 +36,8 @@ The [actual xi moment extension §33](../../proofs/PortfolioRelativeObservationW
 
 [Actual xi §35](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) uses existing 22-node donor certificate c<24/25 and classical Schur alternants to prove all arbitrary sparse shifted principal blocks of size<=22 positive, without maximum index constraint. External zero verification and count are admitted published inputs, not a new census or RH. BSD infinite other-moment sufficiency under entire transform still not finite exact cancellation. Latest Bishop Machin positive composition source and native fixed-width prime progression/receipt/histogram phase cache recovered; original CM period and full Paper9 acceptance independent.
 
+[Sparse Hankel33 §38](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) uses full published T=3e12, sharper partial summation tail <5/T and 17 short HSW-count intervals plus 16 original Odlyzko atoms, exact rational c33<.95. Arbitrary sparse principal sets size<=33, not RH. BishopMachinOriginalCayleyTerminalExact originalFive/original239/NativePi and finite Horner outer comparison source-written; do not rebuild. Selected angles, cross-prover and native/complete original Paper9 acceptance distinct.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [signed arithmetic and conductor note](../ResidualDirectionalArithmeticManuscript20261206.md) supplies supporting cyclic quotient and conductor-fold constructions, with integral ramified compatibility detailed in Paper 10. They may be reused only with a proved match to the original coefficient/CM producer. They do not establish the actual modular period, independent analytic identity, native source decisions or production GMP/shader acceptance.
