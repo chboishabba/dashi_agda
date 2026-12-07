@@ -4,7 +4,9 @@
  * certified by the existing Pocklington receiver. Counts < field required.
  * Build: cc -std=c11 -O2 -Wall -Wextra -Werror -DDASHI_CRT_TEST grh_character_crt_exact.c -lgmp
  */
+#ifndef DASHI_CHARACTER_EXTERNAL_POCK
 #include "grh_pocklington_gmp.c"
+#endif
 #include <string.h>
 #define CRT_MAX 4096u
 #define AXES 16u
@@ -16,12 +18,12 @@ static unsigned gcd_u(unsigned a,unsigned b){while(b){unsigned r=a%b;a=b;b=r;}re
 static bool field_admit(void){pock_dag g;dashi_pock_init(&g);mpz_t n;mpz_init_set_ui(n,2);bool ok=dashi_pock_append(&g,n,NULL,0,0);mpz_set_ui(n,FIELD);pock_factor f={0,24,0};ok=ok&&dashi_pock_append(&g,n,&f,1,64)&&dashi_pock_verify(&g);dashi_pock_clear(&g);mpz_clear(n);return ok&&fpow(GENERATOR,FIELD-1)==1&&fpow(GENERATOR,(FIELD-1)/2)!=1&&fpow(GENERATOR,(FIELD-1)/3)!=1&&fpow(GENERATOR,(FIELD-1)/5)!=1;}
 static bool axis(unit_chart *c,unsigned m,unsigned g,unsigned order){
     if(order==1)return true;
-    if(c->axes==AXES||(FIELD-1)%order||c->n>CRT_MAX/order)return false;
+    if(c->axes==AXES||c->n>CRT_MAX/order)return false;
     unsigned lifted=0;for(unsigned r=g;r<c->q;r+=m)if(r%(c->q/m)==1%(c->q/m)){lifted=r;break;}
     if(!lifted)return false;
     unsigned a=c->axes++;c->radix[a]=order;c->gen[a]=lifted;c->n*=order;return true;
 }
-static bool chart(unsigned q,unit_chart *c){
+static bool chart_any(unsigned q,unit_chart *c){
     if(!q||q>CRT_MAX)return false;
     memset(c,0,sizeof *c);c->q=q;c->n=1;unsigned remaining=q;
     for(unsigned p=2;p<=remaining;++p)if(remaining%p==0){unsigned m=1,k=0;while(remaining%p==0){remaining/=p;m*=p;++k;}
@@ -35,6 +37,11 @@ static bool chart(unsigned q,unit_chart *c){
         if(c->index[r]!=-1||gcd_u(r,q)!=1)return false;
         c->residue[i]=r;c->index[r]=(int)i;}
     for(unsigned r=0;r<q;++r)if((c->index[r]>=0)!=(gcd_u(r,q)==1))return false;
+    return true;
+}
+static bool chart(unsigned q,unit_chart *c){
+    if(!chart_any(q,c))return false;
+    for(unsigned a=0;a<c->axes;++a)if((FIELD-1)%c->radix[a])return false;
     return true;
 }
 /* Separable DFT. Counts in the auxiliary field; no floating point. */
