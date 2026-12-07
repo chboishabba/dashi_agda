@@ -1848,5 +1848,21 @@
     "verification": "85273 actually executed exact finite checks PASS, matching Git blob; ordinary proof written, no continuous Wilson integration, formal kernel or independent analytic acceptance",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P48PeriodicSusceptibility": {
+    "entry": "67a70c10aac63c20d8c9dcc8607891f6d4c04383",
+    "proof": "Docs/physics/YMClayTerminalPeriodicSusceptibility20261207.md",
+    "regression": "scripts/check_ym_periodic_susceptibility.py",
+    "scriptBlob": "0f4fb073dbb29a8c282eaabbb84e4e80f7d71140",
+    "checks": 4168,
+    "source": "P200 actual positive spatial plaquette source tilt b>=0, integral susceptibility <=C beta W/Q using original isotropic energy moment",
+    "upper": "P201 positive periodic time covariance and arbitrary signed temporal coefficient form; coupling-averaged bound, not full spatial row",
+    "spectral": "P202 exact doubled replica soft relative band <=exp(tau E) chi_b/(J+1), averaged O(a beta W/(h Q)); h=1/beta gives O(a beta²), calibration explicit",
+    "obstruction": "P203 narrow source susceptibility peak; no pointwise isotropic or selected continuum identification from vanishing local perturbation",
+    "remainingB": "actual calibrated isotropic pointwise susceptibility or direct marked estimate, signed spatial noncontact synthesis, strict physical margin and selected all-word P45/visibility, independent acceptance",
+    "attribution": "Johl Brown/DASHI source-specific synthesis; separate JMD/meta-introspector and donor provenance; Wilson/Luscher/Balaban, classical pressure and transfer calculus separately credited",
+    "verification": "4168 actually executed exact finite controls PASS, matching blob; ordinary proof written, no continuous Wilson or kernel/independent analytical acceptance",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
