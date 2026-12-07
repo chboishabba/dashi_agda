@@ -117,9 +117,9 @@ function motifs(){
  function fullSupportPrimal(H,m,caps){
   ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(H)&&caps&&["cells","algebra","work"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0),"primal parameters");
   let work=0,algebra=0,dimension=0,merges=0,duplicates=0,components=0,states=0,hits=0,maxComponent=0,leaves=0,frontier=0,rankWidth=0,keySlots=0,peakKey=0,pruned=0;
-  const keyMode=caps.keyMode??'raw';ck(['raw','rank','consumer'].includes(keyMode),'key mode');
+  const keyMode=caps.keyMode??'raw',goal=caps.goal??'count';ck(['raw','rank','consumer'].includes(keyMode)&&['count','witness'].includes(goal),'mode');
   const stop={},pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k};
-  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,keyMode,rankWidth,keySlots,peakKey,pruned,...extra});
+  const done=(status,extra={})=>({status,work,algebra,dimension,merges,duplicates,components,states,hits,maxComponent,leaves,frontier,keyMode,goal,rankWidth,keySlots,peakKey,pruned,...extra});
   try{
    if(BigInt(m+1)*BigInt(H.length+1)>BigInt(caps.cells))return done("UNKNOWN",{reason:"cells"});
    pay(1+H.length*(m+1));ck(H.every(a=>Array.isArray(a)&&a.length===m&&a.every(v=>[0,1,2].includes(v))),"source rows");
@@ -227,27 +227,28 @@ function motifs(){
       for(let [k,a] of touch[j]){sums[k]=mod(sums[k]+a*v);if(last[k]===j&&sums[k]===0)ok=false}
       if(ok){let q=search(j+1);if(q.N){N+=q.N;if(!word){pay(1+q.word.length);word=[v,...q.word]}}}
       for(let [k,a] of touch[j])sums[k]=mod(sums[k]-a*v);
+      if(goal==='witness'&&N)break;
      }
      let q={N,word};memo.set(key,q);return q
     }
     let q=search(0);if(!q.N)return done("EMPTY",{count:"0",reason:"component"});
-    count*=2n*q.N;vars.forEach((i,j)=>x[i]=q.word[j]);
+    if(goal==='count')count*=2n*q.N;vars.forEach((i,j)=>x[i]=q.word[j]);
    }
    for(let [j,i,s] of history.reverse()){pay(1);x[j]=mod(s*x[i])}
    pay(1+(m+1)*(d+1)+(m+1)*(H.length+1));
    const y=G.map(a=>mod(a.reduce((s,v,i)=>s+v*x[i],0)));
    ck(x.every(v=>v===1||v===2)&&y.every(v=>v===1||v===2)&&H.every(a=>mod(a.reduce((s,v,i)=>s+v*y[i],0))===0),"original full support replay");
-   return done("WITNESS",{count:String(count),word:y});
+   return done("WITNESS",{...(goal==="count"?{count:String(count)}:{}),word:y});
   }catch(e){if(e!==stop&&!(e instanceof RangeError))throw e;return done("UNKNOWN",{reason:"resource"})}
  }
  function primalAcquire(S,caps){
   let C=codeRows(S,caps.cells);if(!C)return {status:"UNKNOWN",reason:"source cells"};
   let q=fullSupportPrimal(C.H,C.m,caps);
   if(q.status==="UNKNOWN")return q;
-  let count=BigInt(q.count);ck(count%2n===0n,"sign multiplicity");
   if(q.status==="EMPTY")return q;
+  let count=q.goal==="count"?BigInt(q.count):null;if(count!==null)ck(count%2n===0n,"sign multiplicity");
   let x=codeReopen(S,q.word),bits=x.slice(0,S.n);ck(lift(S,bits).every((v,i)=>v===x[i])&&originalWitness(S,bits),"functional and original reopening");
-  return {...q,count:String(count/2n),codeCount:q.count,model:bits}
+  return {...q,...(count===null?{}:{count:String(count/2n),codeCount:q.count}),model:bits}
  }
  function primalCampaign(K,V,golay){
   let cases=0,points=0,work=0,algebra=0,merges=0,hits=0,positive=0,negative=0,maxComponent=0,codeCases=0;
@@ -327,6 +328,22 @@ function motifs(){
   }
   return {cases,points,formulas,raw,rank,consumer,rawSlots,rankSlots,consumerSlots,prunes,rawWork,rankWork,consumerWork,family,status:"PASS"}
  }
+
+ function witnessCampaign(V){
+  const caps={cells:200000,algebra:100000000,work:20000000,keyMode:"consumer",goal:"witness"};
+  let cases=0,positive=0,negative=0,states=0,countStates=0,work=0,countWork=0,refused=0;
+  let C=Array.from({length:8},(_,i)=>[1,2,3].map((v,j)=>(i>>j&1)?-v:v));
+  for(let mask=0;mask<256;mask++){
+   let F=C.filter((_,i)=>mask>>i&1),S=compile(3,F),expected=Array.from({length:8},(_,x)=>V.valid(F,BigInt(x))).some(Boolean);
+   let a=primalAcquire(S,caps),b=primalAcquire(S,{...caps,goal:"count"});
+   ck(a.status===(expected?"WITNESS":"EMPTY")&&a.status===b.status,"decision parity");
+   if(expected)ck(a.count===undefined&&V.valid(F,a.model.reduce((s,v,i)=>s+(BigInt(v)<<BigInt(i)),0n)),"decision original witness");
+   else ck(a.count==="0","exact exhaustive zero");
+   states+=a.states;countStates+=b.states;work+=a.work;countWork+=b.work;positive+=Number(expected);negative+=Number(!expected);cases++;
+  }
+  for(let k of ["work","algebra","cells"]){let a=primalAcquire(compile(3,[[1,2,3]]),{...caps,[k]:0});ck(a.status==="UNKNOWN","decision refusal");refused++}
+  return {cases,positive,negative,states,countStates,work,countWork,refused,status:"PASS"}
+ }
  function campaign(K){
   let local=0,localModels=0,formulas=0,pins=0,lifts=0,full=0,fullPoints=0,refusals=0;
   for(let k=0;k<32;k++){let [a,b,z,w,s]=Array.from({length:5},(_,i)=>k>>i&1);let h=mod(a+b-z-2*w)===0&&mod(z+w+s-1)===0;ck(h===(z===(a^b)&&w===a*b&&s===1-z-w),"local unique");local++;localModels+=Number(h)}
@@ -346,6 +363,6 @@ function motifs(){
   ck(periods===1,"no nonzero period");
   return {local,localModels,formulas,pins,lifts,full,fullPoints,refusals,motif:{ambient:27,support:support.length,periods},status:"PASS"}
  }
- return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign}
+ return {compile,lift,accepts,dense,campaign,codeRows,codeLift,codeReopen,codeAcquire,codeCampaign,fullSupportPrimal,primalAcquire,primalCampaign,originalWitness,observerCampaign,witnessCampaign}
 }
 if(typeof module!=="undefined"){module.exports=motifs();if(require.main===module){const V=require('./check_pnp_mixed_source_certificate_20261129.js');const G=[[1,0,0,0,0,0,2,0,2,1,1,2],[0,1,0,0,0,0,2,1,1,2,0,2],[0,0,1,0,0,0,2,2,0,2,1,1],[0,0,0,1,0,0,2,2,1,1,2,0],[0,0,0,0,1,0,2,1,2,0,2,1],[0,0,0,0,0,1,0,1,1,1,1,1]];console.log(JSON.stringify({motif:module.exports.campaign(V),code:module.exports.codeCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G),primal:module.exports.primalCampaign(require('./check_pnp_colour_tension_20261208.js'),V,G)},null,2));}}
