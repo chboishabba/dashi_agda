@@ -2369,3 +2369,203 @@ chordal explicit global images; costed BIDI admission; chord
 catalogue/Fourier/voice-leading kernel acceptance; E8 reference
 rank minimality and native Fourier runtime on original sibling.
 This tranche did not modify those independent branches.
+
+
+## S. Executable algebraic phase, original six-ray fan and bounded paired global decision
+
+Starting verified heads #1582 bba57016 (nonmergeable), #1580
+07cda3bb and #1576 723c632e (mergeable at that check). This tranche
+modifies only #1582. Consume Q's field/lie and R's rank proof, not
+a new dynamics. Classical Baker theorem including 1 confirmed in
+the LMS memoir of Alan Baker, doi:10.1112/blms.12553, and Baker
+1975 Theorem 2.1. It is an external classical mathematical
+dependency, not a new DASHI theorem or an internal proof kernel.
+
+### S1. Original stationary boundary factors simplify R2
+
+Let zeta_j be n distinct unit driver sites, b_j>0, B=sum b_j.
+On the circle away from a pole, q(exp(i theta)) is
+-i sum b_j cot((theta-arg zeta_j)/2). Its imaginary part
+has derivative (1/2) sum b_j csc²((theta-arg zeta_j)/2)>0.
+It ranges from negative infinity to positive infinity on each
+successive pole gap. Thus exactly one simple zero p_j in each
+gap. The rational numerator has degree n, since q tends to B
+at infinity, and the poles are distinct and uncancelled; there
+are no remaining zeros. At p_j, p_j q'(p_j) is real positive
+and equals sum 2 b_k/|p_j-zeta_k|², either by differentiating
+the boundary formula or direct substitution in q'.
+
+The normalized primitive I'=(alpha-q)/(z q) with alpha=-B
+has removable singularity at zero, no poles at the driver
+sites, and only the simple p_j poles, with residues
+-gamma_j=-B/(p_j q'(p_j))<0. At infinity I'=-2/z+O(1/z²),
+so sum gamma_j=2 and there is no polynomial part. Consequently
+  h(z)=z product_j (1-z/p_j)^(-gamma_j)
+with each normalized log branch log(1-z/p_j) vanishing at
+zero. Every factor has positive real part on |z|<1, so
+there is no branch tracking ambiguity. These are actual
+boundary factors of the original stationary chart, not a
+substitute approximation. This proves the stronger positive
+source primitive reduction for arbitrary finite positive sites;
+Bishop/Lean boundary roots, partial fraction, log and analytic
+transport still need proof bodies.
+
+The lifted chart phase on an arbitrary ray is
+  A_eta(r)=arg eta - sum gamma_j arg(1-r eta/p_j).
+At r=0 use arg eta. For physical x nonzero use
+arg x - sum gamma_j arg(1-x/p_j). Each lifted phase has
+absolute value <2pi (principal argument of initial direction
+in (-pi,pi], each boundary argument in (-pi/2,pi/2), sum
+gamma=2). Therefore only finitely many periods need checking;
+the implementation includes k=-2,-1,0,1,2. No transcendental
+event times are required. This is the actual R1 producer.
+
+### S2. Executable algebraic argument comparator and fan
+
+scripts/check_loewner_algebraic_phase.py at 68b21b85 implements:
+- Boundary root generation using p=(1+i*t)/(1-i*t), an exact
+  real algebraic polynomial in t, explicit handling of p=-1;
+  supplied root lists can also be validated. Checks n distinct
+  roots, unit norms, no collisions with sites, q(p)=0,
+  positive gamma and sum gamma=2.
+- Real algebraic coefficient and critical-root isolation:
+  SymPy algebraic field and minimal-polynomial root isolation
+  with same_root embedding selection. Norm polynomial via
+  resultant for algebraic coefficient polynomials; filter
+  extraneous conjugate roots by exact evaluation in the
+  original embedding. SymPy is a trusted executable dependency,
+  not a formally verified algebraic-number kernel.
+- Principal argument boxes: exact rational alternating atan
+  series, reciprocal and pi/4 range reductions, Machin pi,
+  quadrant selection and algebraic interval refinement.
+- Exact zero test for real algebraic sums c_j arg(z_j).
+  Combine identical terms first. For rational coefficients clear
+  denominators, multiply normalized algebraic unit arguments
+  (exp(i arg(z_j))), test exact product=1. When it equals 1,
+  the sum is a 2pi integer; rational enclosures determine
+  whether that integer is zero. For algebraic coefficients
+  use common number-field basis coordinates, invoke Baker's
+  linear-independence theorem to reduce zero to all coordinate
+  rational tests. Nonzero signs via enclosing intervals.
+- Exact R1 fan visitation using critical radii, lifted endpoint
+  signs, strict straddles, interior tangent vs crossing, and
+  initial endpoint sign. Invariant ray admitted separately;
+  no isolated tangency counted as a visit to an open sector.
+  The initial sector and every adjacent sector at actual
+  interior crossing suffice to recover visited open sectors.
+  Works on refined finite algebraic fans, including original
+  six-ray Eisenstein fan. Does not compute event times.
+
+Bounded argument precision raises Unknown on exhaustion; no
+uniform complexity or all-input wall-clock bound. Algebraic
+backend errors outside supported domains are not yet normalized
+into a public receipt. In particular callers must supply exact
+algebraic (not floating) data satisfying the open-disk/unit
+driver/positive-weight admissions; robust external input validation
+and resource supervisor remain outstanding.
+
+Actual unequal non-antipodal two-driver example (1,1),(i,2):
+p=(1-i +/- sqrt(17)(1+i))/6 and residue weights
+1 +/- 3/sqrt(17). Three driver example (1,1),(i,1),(-i,1):
+p=-1,(2 +/- i sqrt(5))/3, weights 6/5,2/5,2/5.
+Original six-ray example isolates a quartic critical radius of
+r^4-2r^3+r²-2r+1 exactly. A first attempt used an incorrect
+three-driver root formula, rejected by q(p)=0 validation;
+corrected to above. Larger unequal-driver sweep timed out;
+cached algebraic bounds and exact term combining were added.
+Original six-ray test exposed SymPy expand_complex on CRootOf;
+replaced with real/imag split and real algebraic simplification.
+Crossing test initially chose a point not crossing the imaginary
+axis; corrected to 7/8+i/8 for driver -1. All final fixtures
+actually executed, 18.74 s, 9 phase signs, 2 Baker-basis tests,
+3 chart comparisons, 3 validated root families, 6 exact fan
+visits, one quartic critical radius and one precision refusal.
+Exact local blob 2bb43b55b1702dae8a771fdb91fb31b3f687bd3e,
+verified matching repository at 68b21b85. No kernel acceptance.
+
+### S3. Whole-history composition on original physical field
+
+scripts/check_loewner_global_row_rank.py at 6c073292 imports
+the actual field and lie from check_loewner_finite_history.py
+(blob 385ad49cdd939067c453c6f4c775c250fb7c8267) and the new
+algebraic phase/fan producer. Explicit Cartesian to original
+Eisenstein coordinate conversion a=Re(z)+Im(z)/sqrt(3),
+b=2 Im(z)/sqrt(3). Literal six scalar rows and output labels
+from DirectionalMultisignResidualExact, no alternate observer.
+
+RowOracle builds synchronized joint polynomial field with the
+common positive D(x)D(y) denominator, as Q2. Extends ideal
+membership from QQ to a common exact algebraic coefficient
+field. At each Lie derivative evaluate at actual initial pair:
+nonzero is a refusal; zero polynomial or ideal stabilization
+is an analytic identity certificate; bounded exhaustion unknown.
+An optional verified graph T can shortcut the derivative ideal:
+  y0=T x0,
+  F(Tx)D(x)=T F(x)D(Tx)
+as exact polynomial identities. Since actual disk trajectories
+are unique, the graph is invariant along the admitted pair.
+No symmetry accepted solely because the initial points reflect.
+For initial open chambers, current-readout mismatch or local
+analytic row mismatch is already whole-history refusal. This
+cheap exact filter is placed before costly fan sweeps after a
+larger asymmetric pair sweep exceeded the 90 s diagnostic limit.
+It is not sufficient evidence for positive global equality.
+
+Otherwise use R3 rank decision: compute original visited row
+sets; unequal ranks refuse; rank zero is invisible; rank one
+tests sign-labelled analytic scalar identities. Rank two chooses
+independent rows in first set, enumerates matching labelled
+independent rows in second, forces rational T=B^-1 A, verifies
+actual pair graph or both analytic identities, then checks
+matrix equality on all visited sectors of the original fan
+refined by T^-1 of its rays. Boundary equality by continuity.
+Unknown evidence remains pending; distinct only when every
+necessary candidate is excluded. The mathematical unbounded
+route is R3; the implementation is bounded and may return
+unknown. Actual SymPy algebraic/root/ideal operations themselves
+are not yet uniformly time-supervised.
+
+Actual final replay (31.96 s) six decisions:
+- non-antipodal three-driver reflected pair 1/4+i/8 and
+  its conjugate: equal by rank one, verified graph;
+- two distinct negative-axis radii: equal invisible;
+- unequal non-antipodal drivers 1 and i, weights 1 and 2,
+  same current scalar for the reflected pair: distinct by
+  initial analytic row mismatch;
+- single driver -1, z=15/16+i/8, identical pair: equal by
+  rank two, actual crossing geometry and refined fan exercised;
+- reflected counterpart of that rank-two state: distinct;
+- insufficient phase precision on positive equality fixture:
+  unknown, not a guessed decision.
+The rank-two positive fixture is an identical-state pair,
+not a distinct nontrivial T equivalence, and general nontrivial
+T fan plus broader algebraic drivers still need adversarial
+coverage. These are finite fixtures for the conditional
+mathematical algorithm, not universal runtime acceptance.
+Local full dependency reconstructed byte-for-byte; Git hashes
+91b9a33be75a89da63210372097cda3b139a930a (paired),
+2bb43b55b1702dae8a771fdb91fb31b3f687bd3e (phase),
+385ad49cdd939067c453c6f4c775c250fb7c8267 (prior field)
+all verified against fetched repository blobs. No CI, Agda,
+Lean or Cargo execution here; no native/runtime proof claimed.
+
+### S4. Remaining controlling P0 cut
+
+General algebraic phase, fan and row-rank composition now have
+actual executable bounded implementations, not merely an
+implementation plan. Remaining: explicit public algebraic
+input/factor admission, resource-bounded exact arithmetic
+supervision, unbounded mathematical backend vs partial receipt
+contract, broader high-degree and nontrivial refined-fan
+adversarial acceptance, chart-range/candidate-to-physical
+reconstruction (Q's exact chart candidates need not yield
+algebraic physical points), constructive real-input interval
+and refusal semantics, costed BIDI selection. Formal actual
+analytic boundary factors/log/primitive/inverse, Cauchy and
+Baker transport, Lie ideal and fan proof bodies remain; R's
+row adjugate proof already written. Chordal explicit global
+conformal image proof transport, chord catalogue/voice-leading/
+Fourier acceptance, E8 reference rank minimality and native
+Fourier execution remain independently controlled. Preserve
+existing musical and E8 consumer scope, no duplicate runtime
+or unsupported physical interpretation.
