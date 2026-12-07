@@ -87,3 +87,31 @@ module Glue {n : Nat}
       evalEq : L.apply f (minusV a c) ≡ L.apply g (minusV d b)
       evalEq = trans (agree (minusV a c) (differenceMember U ha hc) inW)
         (cong (L.apply g) diffEq)
+
+
+-- §96: the prime-field Frobenius is identity, not an extension-field
+-- rotation. Use the original Base369 field and vector carrier.
+module PrimeFrobenius where
+  cube : TriTruth → TriTruth
+  cube x = F.triMul x (F.triMul x x)
+
+  cube-id : ∀ x → cube x ≡ x
+  cube-id tri-low = refl
+  cube-id tri-mid = refl
+  cube-id tri-high = refl
+
+  cubeV : ∀ {n} → V n → V n
+  cubeV [] = []
+  cubeV (x ∷ xs) = cube x ∷ cubeV xs
+
+  cubeV-id : ∀ {n} (v : V n) → cubeV v ≡ v
+  cubeV-id [] = refl
+  cubeV-id (x ∷ xs) = cong₂ _∷_ (cube-id x) (cubeV-id xs)
+
+  carry : TriTruth → TriTruth
+  carry x = F.triAdd (cube x) (F.triNeg x)
+
+  carry-zero : ∀ x → carry x ≡ F.triZero
+  carry-zero x =
+    trans (cong (λ z → F.triAdd z (F.triNeg x)) (cube-id x))
+      (F.triAdd-inverseʳ x)
