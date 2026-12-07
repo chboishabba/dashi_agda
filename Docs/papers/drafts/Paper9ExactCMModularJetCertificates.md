@@ -26,6 +26,8 @@ The latest actual [BMOR analytic source](https://github.com/chboishabba/dashi_ag
 
 Latest [active six-lane reflected-pair source](https://github.com/chboishabba/dashi_agda/blob/ec8a59bdd44a058c081f928892b9a37eb996d856/Docs/roadmaps/ClaySixActivePhysicalResidualClosure20261207.md) recovers exact paired kernel 2z/(z²-r²), geometric far-pair remainder relative q^(2n) for |z/r|<=q, actual multiplicities, near pairs and central pole separate. Nonselfdual inverse-character union is not one L. This informs exact analytic spectral evaluation, not CM period premises or actual EP/BMOR zero exclusion. Native source-written; full original Paper9 acceptance still open at inspected specialist head.
 
+[Future completeness §22](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) distinguishes complete finite coordinate observation from an actual inverse on amplitude fields. For exact spectral certificates retain original operator, normalization and reference/phase queries; latest RH signed cutoff mass/ray source 730ffc44 and finite Hankel negative-square witness are separate conditional arithmetic tests, not RH exclusion. Original full producer/native acceptance remains controlling.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [signed arithmetic and conductor note](../ResidualDirectionalArithmeticManuscript20261206.md) supplies supporting cyclic quotient and conductor-fold constructions, with integral ramified compatibility detailed in Paper 10. They may be reused only with a proved match to the original coefficient/CM producer. They do not establish the actual modular period, independent analytic identity, native source decisions or production GMP/shader acceptance.

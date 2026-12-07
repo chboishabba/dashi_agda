@@ -22,6 +22,8 @@ For full degenerate mass eigenspaces on the SAME admitted weak metric, let P,Q b
 
 Actual spectral-block mixing from the previous kinetic theorem must be computed on the full common physical weak carrier; lossy marginal observation cannot substitute for its metric. The [thin-path variance-loss example §19](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) is a separate physical-law countercontrol, not a CKM estimate. Calibrated particle mass source, complex phase, degeneracy splitting and normalization remain distinct.
 
+The actual E8 field rank obstruction ([§22](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) supplies an independent countercontrol to identifying point-label separation with spectral amplitude recovery. Kinetic block overlap and physical complex mass operators remain on the full common weak carrier; neither unsigned root average nor future directional point recovery pays CKM phase or degeneracy splitting.
+
 ### Existing diagnostic calculation and its failure
 The explicit down-type matrix and externally VEV-scaled PSD mass calculation already exist. Recorded masses are 0.0134, 7.148 and 59.687 GeV. The same numerical diagnostic reports |Vus|=0.0897650, |Vub|=0.7557621, |Vcb|=0.6548045 and |Vtb|=0.00739823. These do not match the intended physical targets.
 

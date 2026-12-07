@@ -26,6 +26,8 @@ The exact midpoint cost has the variational identity KL(z||p)+KL(z||q)=J+2 KL(z|
 
 The [centered-kernel and conditional-chain proof §§19–21](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) gives an actual thin-path explained variance bound c(delta)=min(delta,delta²/(1-delta)), with successive residual floor prod(1-c_i). Its independent signed NS estimate charges actual active production to the weighted dissipation, not unsigned occupancy. These are source-specific inequalities, not new scalar assumptions.
 
+[Future-observation theorem §22](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) separates exact linear future-kernel stabilization from its quantitative frame floor: in finite dimension d, full future kernel occurs by word length d-rank C, but a uniform inverse or cheap acquisition does not follow. The actual E8 orbit has point separation and rank232/240, eight residual dimensions. The actual Loewner decoder has compact chart error O(eta^(p/(p+1))) with opposed noisy samples, p=m symmetric or p=1 generic, not globally uniform finite-time injectivity.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.

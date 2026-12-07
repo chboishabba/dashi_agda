@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December eighth source pass
+
+[Future observation and actual field repair proof §§22–23](../proofs/PortfolioRelativeObservationWindowWeld20261207.md), original E8 specialist proof at 468a11a7 and canonical Paper11 #1548. Point completeness, field completeness, stable inversion, actual physical realization and resource acquisition are kept distinct. See [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
+
 ## 7 December seventh source pass
 
 [Proof §§19–21](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) and [whole-family roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md) integrate sharper actual spectator loss, P28 grouped anchor and active NS, original factored seed evaluation and recent specialist source. Native/physical/publication boundaries retained. Canonical Paper11 #1548.

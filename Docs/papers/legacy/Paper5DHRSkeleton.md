@@ -24,6 +24,8 @@ In the positive actual Hilbert metric, full spectral-block overlaps are invarian
 
 The actual spectator loss proof (§19 of the [shared source](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md)) supplies a negative control for bare retained fields as sector labels. A faithful sector realization cannot infer all-word recovery from an observation that loses actual spectator variance. This is not a theorem about the full localized sector category or arbitrary quantum channels. Preserve the actual original local algebra, conjugates, faithful functor and same group.
 
+The original moving Weyl E8 root field audit ([proof](https://github.com/chboishabba/dashi_agda/blob/468a11a71c736413a1bf2668beb91f58a8a94afd/Docs/proofs/E8FutureFieldGram20261207.md)) has all root pairs separating but eight-dimensional unsigned amplitude kernel. Faithfulness on individual labels is not faithfulness on linear morphism/field combinations. The signed lifted projector must be conjugated in the actual gauge. This does not identify a DHR category or authentic localized intertwiners.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The original phase-bearing groupoid composition, restriction and ordered holonomy are reused in the [boundary-history example](../ResidualDirectionalArithmeticManuscript20261206.md). Exact finite phase transport and compatible histories do not produce transportable localized endomorphisms on the actual local net, DR tensor/conjugate laws, or faithful compact gauge reconstruction. The original sector premises remain unchanged.

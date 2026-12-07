@@ -24,6 +24,8 @@ The actual reciprocal source now includes squareInverseHalfWitness and selfInver
 
 Latest [native reciprocal substitution source](https://github.com/chboishabba/dashi_agda/blob/52b0a6ca50ce25be67f77738008923aac8f11f3b/DASHI/Algebra/Quantum/ShorNativeReciprocalSubstitutionExact.agda) adds supplementary minus-one parity and actual even-root extraction on its admitted arithmetic carrier. The reflected-pair and three-trace orientation donors retain their actual divisor/field hypotheses; no authentic marked Monster source or intertwiner follows. No new kernel acceptance asserted.
 
+The actual E8 selected/full unsigned moving partition audit ([proof](https://github.com/chboishabba/dashi_agda/blob/468a11a71c736413a1bf2668beb91f58a8a94afd/Docs/proofs/E8FutureFieldGram20261207.md)) gives exact rank232 on the 240-root amplitude carrier despite complete point separation. Keep signed conjugated action and faithful linear representation distinct from an unsigned permutation. No transfer to authentic Monster marked action or its original intertwiners.
+
 ### Signed arithmetic prerequisites and scope
 
 Sections 1 and 3 now integrate the original binary support/sign fibre, the explicit antipodal observer, the integral cyclotomic pullback and the conductor tower. These are coordinate and arithmetic results, not new evidence for the original Monster normalizer selection. General completeness and source attribution are owned by Paper 8 and the [directional mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md).
