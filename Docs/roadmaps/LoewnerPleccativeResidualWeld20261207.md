@@ -1254,3 +1254,129 @@ residual transport. Next: constructive real norm/root and Holder
 proof bodies, actual stationary finite noisy extraction, arbitrary
 unequal stationary quotient, global chordal chart images, selected
 E8 reference basis proof and kernel acceptance. No CI or ESD changes.
+
+
+## M. Complete C12 chord quotient, cyclic k-decks and harmonic residual
+
+Prior art: Allen Forte, The Structure of Atonal Music (1973);
+Tymoczko, The Geometry of Musical Chords (Science 2006,
+doi:10.1126/science.1126287); Callender/Quinn/Tymoczko OPTIC spaces;
+cyclic k-deck reconstruction doi:10.61091/ojac-104 (2006), completing
+the earlier Grünbaum/Moore triple-deck work; Kakarala arXiv:0902.0196
+(group-theoretic bispectrum); Amiot/Baroin, Old and New Isometries
+between Pc sets in the Planet-4D Model (2015),
+https://mtosmt.org/issues/mto.15.21.3/mto.15.21.3.amiot-baroin.html
+(the literal C3 x C4 musical torus of thirds and affine transformations).
+No priority claim for set classes, homometry, k-decks or Tonnetz.
+The new work is the specific DASHI consumer/fibre audit and selected
+coordinate acquisition certificate. Music semantics, temperament,
+voicing, register, key and acoustics are distinct from binary pc sets.
+
+Original source owners retained: Music/MusicalSymmetryDynamicsCore
+and archived music notes; RHFourWindowAngularC3C4SufficientConsumerExact
+provides literal JointPhase and iterateJoint (no RH analytic authority
+transport); ConsumerDescentMinimalObserverExact supplies witnesses.
+Source ChordCorrelationConsumerExact.agda computes the actual 12-site
+pair/cubic profiles and quartic residual, uses refl for the selected
+collision and proves refusal with original ConsumerSufficient and
+FactorsThrough. Its generic List Nat representation is not yet
+restricted to length-12 binary values; only actual fixtures admitted.
+Kernel pending. The Python audit is explicitly restricted to all
+4096 binary masks.
+
+### Exact finite quotient audit
+
+For f:Z12->{0,1}, T canonical cyclic shift, TI also inversion.
+All 4096 masks including empty: 352 T, 224 TI, 201 cardinality-plus-
+interval profiles. Excluding empty leaves 351 T, 223 TI.
+Pair profile A(d)=sum_x f(x)f(x+d), d=0..6; A(0)=cardinality,
+A(6)=twice tritone count. Fourier transform |F(k)|^2.
+Major/minor same TI and pair, not T. Classical Z-related sets
+{0,1,4,6} and {0,1,3,7} share interval vector but not TI.
+Do not infer a perception/consonance theorem from interval counts.
+
+Third correlation T(a,b)=sum_x f(x)f(x+a)f(x+b), its Fourier
+transform F(k) F(l) conjugate(F(k+l)), with negative exponential
+forward convention. Full pair + all 55 distinct anchored triples
+has exactly 351 classes among the 352 T representatives. Exactly
+one unordered T-class pair survives:
+  A={0,3,4,5,7,8}, B={0,1,3,4,5,8}.
+A and B are inversion-related by x->8-x, but not translates.
+A fourth-order query with offsets {0,1,2,4} counts 1 for A, 0 for B.
+All up-to-order-four correlations are therefore T-complete.
+This is a finite exhaustive verification, not a new general k-deck
+reconstruction theorem. The 351 cubic profiles are NOT identical to
+the 351 nonempty T classes; they include the empty class and merge
+one distinct nonempty pair.
+
+### Geometric explanation: antipodal parity kills cubic phase
+
+Both exceptional sets choose exactly one member of every pair {x,x+6}.
+Thus f(x+6)=1-f(x). The centered signal g=f-1/2 satisfies
+g(x+6)=-g(x); F(k)=0 at every nonzero even frequency, and F(0)=6.
+Every bispectrum term with three nonzero odd frequencies vanishes:
+the sum of two odd indices is even. The only nonzero terms reduce
+to DC times power, or pure DC. Hence on the whole antipodal selector
+family the third deck adds no distinctions beyond the pair deck.
+The two exceptional masks have equal pair profiles (6,3,2,3,4,3,0),
+so the equality of cubic profiles is forced by parity geometry.
+Fourth-order can couple four odd modes, so the quartic repair has
+an actual spectral explanation rather than arbitrary extra features.
+The Fourier zero pattern is independently checked by exact
+cyclotomic polynomial divisibility.
+
+### Restricted minimum acquisition certificate
+
+There are 189 unordered pairs of distinct T classes with equal pair
+profile. The 55 anchored cubic coordinates induce just 18 distinct
+nonempty pair-separation masks on the 188 cubic-resolvable pairs.
+Exhaust all subsets of 1..6 of these 18 masks: 31179 combinations,
+none cover the 188 pairs. Seven cubic coordinates
+(9,10),(8,9),(7,8),(6,7),(7,9),(6,10),(5,8) do cover all 188.
+Then the quartic (1,2,4) resolves the unique remaining pair.
+Thus seven is the exact minimum among fixed individual cubic
+coordinates for reproducing the full cubic partition, conditional on
+the original pair profile. Seven plus one quartic is a sufficient
+T-complete signature, NOT a global eight-query minimum over mixed
+orders or arbitrary/adaptive measurements. Decoder: precomputed
+signature -> unique canonical cyclic representative, on realized image.
+Any translation-invariant consumer factors through this profile.
+To recover absolute root/placement, retain an additional selected
+transposition coset relative to stabilizer; voicing and tonal context
+require other source data.
+
+### Actual Tonnetz joint versus marginals
+
+By CRT n -> (n mod3,n mod4), inverse 4r-3s mod12.
+C3 fixed-C4 movements are major thirds (+4), C4 fixed-C3 movements
+are minor thirds (+3). Equal-tempered fifth +7 advances both;
+its order is twelve, not three. The actual C3 x C4 occupation matrix
+retains all 12 cells, whereas separate marginals lose coupling.
+For 4096 masks there are 1856 marginal profiles, or 3152 when joined
+with the complete pair profile. Even these joined profiles are not
+identity-complete. For example {0,2} and {6,8} share marginals and
+pair profile but differ as absolute pitch sets (they are translates).
+The full 3x4 field is an exact representation; for real fields,
+row/column sums have rank 3+4-1=6 and a six-dimensional zero-margin
+residual. Rectangle basis (e_i-e_0) tensor (e_j-e_0) i=1,2 j=1..3
+spans it. Consumer-specific mixed Fourier modes or signed references
+are the direct repair, as in the original E8 fibre readback. No
+identity of C12 and E8, acoustic frequencies or RH dynamics.
+The 3:2 linked beat of section L is a particular complex harmonic
+phase-repair mechanism, not a universal chord-classification map.
+
+### Executed and pending
+
+Executed local exact Python checker, matching committed blob
+e6821189ed29b9a58fe40bb67cd100bd7d430327: 4096 masks, 352 T,
+224 TI, 201 pair, 351 pair+cubic, 352 pair+cubic+quartic; 189
+collision pairs; 31179 smaller cubic subsets excluded; 1856/3152
+CRT profiles; exception quartic counts 1/0. Local independent
+SymPy factorizations verified Fourier zeros 2,4,6,8,10 for both
+exceptions. Agda/Lean absent, no CI. Source body and numerical
+audit are distinct. Next: actual finite proof certificate replay
+in Agda/Lean; mixed-order optimal acquisition and stabilizer
+decoder; reuse original C3 and C4 transforms for joint mixed
+spectra; original music voice-leading and multiset/voicing
+carrier (OPTIC), consumer cost and noisy acquisition. Loewner
+analytic and E8 basis kernel gates retained.
