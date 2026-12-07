@@ -3858,3 +3858,139 @@ coincidence and broader constructive real semantics
 performance, actual analytic and finite proof kernel
 acceptance (including chordal X), E8 enumeration/kernel
 minimality and native Fourier/acoustic acceptance.
+
+
+## Z. Irrational-exponent algebraic exceptional locus and original E8 finite-rank weld
+
+Starting #1582 cb6c68da, #1580 32a3995b, #1576 723c632e,
+#1579 a1abcdfd, dashiCORE #5 8ab69803, all reported mergeable.
+Y already records full original dependency, physical/chart history
+and supervised regression receipts; do not duplicate or demote them.
+Preserve latest acoustic and native owners. This tranche adds actual
+algebraic witness capability and the E8 finite-rank transport.
+
+### Z1. Baker finite exceptional locus in the entire physical disk
+
+Let p_j distinct algebraic unit sites of the original stationary
+boundary-factor chart, gamma_j positive real algebraic with sum 2.
+Assume at least one gamma_j irrational. Write them in a common
+number-field Q-basis 1,theta,...,theta^(d-1).
+For any nonzero algebraic physical z in D and algebraic w=h(z),
+the chosen normalized logarithms L_j=log(1-z/p_j) satisfy
+sum gamma_j L_j + log(w/z) - 2pi*i*k = 0 for some integer k.
+All logarithm arguments are nonzero algebraic. By classical Baker
+linear independence of a Q-independent family of logarithms over
+algebraic numbers, each rational-coordinate linear form in this
+identity vanishes separately: choose a Q-basis of their logarithm
+span, collect each algebraic coefficient, then use independence
+of the number-field basis. In particular for every nonconstant
+basis coordinate k, sum_j c_(k,j) L_j=0, since the target log
+and period have rational coefficients. Clearing denominators gives
+integer row m_j, not all zero for at least one k, sum m_j=0.
+Exponentiating this necessary relation yields
+  P(z)=prod_(m_j>0)(1-z/p_j)^m_j
+       -prod_(m_j<0)(1-z/p_j)^(-m_j)=0.
+This is a NONZERO polynomial: distinct p_j and disjoint positive
+and negative supports give different zero divisors, since m
+is nonzero. Thus the set of nonzero algebraic physical points
+with algebraic chart image is finite, contained in roots of any
+one admitted nonconstant coordinate polynomial. Its degree is
+at most sum positive m_j, with z=0 already a root. The bound
+depends on the coefficient row; no uniform small degree asserted.
+If two boundary factors have irrational exponents, gamma_1+
+gamma_2=2 makes the primitive row (1,-1), up to sign, so P
+is a nonzero linear multiple of z. In that family every nonzero
+algebraic chart target has a NONALGEBRAIC physical inverse.
+This sharpens the admission boundary rather than assuming the
+wall is impossible. It does not exclude a transcendental physical
+point on a wall, nor prove any general algebraic-independence
+conjecture. Baker classical dependency: LMS memoir doi:
+10.1112/blms.12553, Baker 1975 Theorem 2.1. JMD/DASHI contribution
+is application to the actual normalized Loewner chart.
+
+### Z2. Actual noninvariant irrational wall and finite receiver
+
+For a requested algebraic ray eta, substitute z=r eta in P and
+take any nonzero real or imaginary coefficient polynomial.
+Enumerate exact real roots in the certified radius interval.
+Each is only a candidate: verify BOTH the original algebraic
+phase comparison modulo 2pi and the original log-magnitude
+comparison, including correct logarithm branches. If both zero,
+univalence proves actual physical inverse; otherwise reject
+candidate. No candidates means no admitted algebraic witness,
+not a global wall exclusion. Rational exponent route unchanged.
+The existing chart-history fan_bounds already invokes exact_wall
+before Y4's magnitude cutoff, so this extends the original path
+without adding a duplicate fan receiver.
+
+Construct actual positive four-factor boundary chart:
+p=(1,-1,exp(i*pi/3),exp(-i*pi/3)),
+k=sqrt(2)/10,
+gamma=(1/2+k,1/2+k,1/4-k,3/4-k).
+All positive, sum 2; logarithmic derivative F=z h'/h is
+sum gamma_j/2*(p_j+z)/(p_j-z), positive real in D with F(0)=1.
+Conversely q=-B/F is a rational positive-weight stationary
+source: along each boundary gap Im F strictly decreases
+from +infinity to -infinity, giving one simple boundary zero
+zeta (driver); no interior zero by positivity, total degree n,
+so reciprocal has exactly those simple poles. At each zeta, the strictly decreasing boundary imaginary
+part gives real zeta F'(zeta)<0, so residue of -q/B=1/F
+matches Herglotz atom gamma'_j=-1/(2 zeta F'(zeta))>0.
+The partial fractions have no further polynomial part
+and value at zero 1; their weights sum 1. Thus it is an
+admitted finite positive driver source with algebraic sites
+and weights (explicit driver root list not numerically built).
+The real ray is noninvariant because Im F'(0)!=0
+from unequal conjugate exponents. At r=1/2,
+(1-r)(1+r)=(1-r/p_3)(1-r/p_4)=3/4.
+Principal logarithms of the two products agree (right
+half-plane factors, conjugate pair), so irrational k
+terms cancel exactly and the rational factors give
+w=h(1/2)=(2/3) exp(i*pi/12), algebraic.
+The necessary polynomial is proportional to r-2r².
+Both original phase and magnitude verifiers accept this witness;
+wrong phase (-w) and wrong magnitude (w/2) refuse.
+
+scripts/check_loewner_wall_baker.py at 1a4fca56 computes common
+number-field coordinates, primitive integer rows, a bounded
+necessary polynomial and real/imaginary ray restriction.
+Exact local checker passes four-factor noninvariant witness,
+two-factor degree-one obstruction, rational and degree admission.
+Blob 9e1e45912b53daac897edbe4e95ddcd006f71543.
+6febbdea5 extends existing check_loewner_exact_wall.py to the
+new irrational route. All 10 exact-wall regression controls
+passed in 5.05 seconds, exact executed changed script blob
+761ba458703ca2519107679b436c13bdde54ecdd. Both changed blobs
+match repository. Local restored original phase and log
+comparator function excerpts were used, not full-file
+dependency replay or full chart-history/worker suite this turn.
+This is an actual four-factor positive-source chart and
+algebraic wall certificate; full inverse driver construction
+and paired fan fixture for it remain independent test gates.
+Irrational transcendental coincidence remains partial.
+
+### Z3. E8 original finite-rank transport, sibling #1580
+
+New E8RamifiedFiniteRankExact.agda 546ab8d0 -> 2dc5b689
+uses actual existing BalancedTernaryRankReconstructionExact
+rankWord/unrankWord, F.Field, R.at and A.anchor/read.
+Writes build/atBuild, inflateFlatten and pointwise
+flattenInflate, rank-partition finite sum and normalized
+innerFlat, meanFlat, energyFlat, literal 81 and 1/81
+specializations. Original zer^4 anchor rank is 40, not 0;
+referenceFlat transports actual f(i)-f(40). E8 Everything
+imports it at 5c40ce62. Ordinary Fin sum is mathematically
+the same as rank-partition sum by existing bijection; for
+Lean's rank-zero anchor upper, swap ranks 0 and 40, preserving
+dot/energy/mean. Lower bound is anchor-independent.
+Formal ordinary Fin-sum reindexing and kernel cross-language
+transport remain (no new Lean acceptance).
+Independent exact checker at 68d0f29c, blob
+f213cceb75e7a82e0fc5fb5d6dff31ec2e93337f, matches executed
+local source; 9841 address roundtrip groups through eight
+trits, 27 field mean/inner/energy groups, 80 signed contrasts,
+rank-40 reconstruction/swap and ordering negative control.
+Sibling roadmap at 43278665 records scope.
+No Agda/Lean/Cargo/GPU or CI execution. Native Fourier and
+acoustic acceptance, analytic kernel and remaining general
+transcendental wall/constructive real input all retained.
