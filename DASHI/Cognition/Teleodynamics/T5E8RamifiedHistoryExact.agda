@@ -6,6 +6,8 @@ module DASHI.Cognition.Teleodynamics.T5E8RamifiedHistoryExact where
 
 open import Agda.Builtin.Equality using (_≡_; refl)
 open import Agda.Builtin.Nat using (Nat; zero; suc)
+open import Data.Integer.DivMod using (_/ℕ_)
+import DASHI.Analysis.GeometricFourierTriangularQuotientExact as T
 open import Data.Integer using (ℤ; +_; -[1+_]; _+_; _*_)
 open import Data.Product using (_×_; _,_; proj₁; proj₂)
 open import Data.Vec using (Vec; []; _∷_)
@@ -17,6 +19,7 @@ import DASHI.Analysis.GeometricFourierRamifiedDigitInductionExact as R
 import DASHI.Analysis.GeometricFourierPackedAlgebraExact as A
 
 open E using (V8; v8; v8Cong)
+Lattice : Set
 Lattice = V8 ℤ
 
 smith : Lattice → Lattice
@@ -293,3 +296,86 @@ equalDigitsGiveShift : ∀ n x y → digits4 n x ≡ digits4 n y →
   Shift n x (tailWitness n x y) ≡ y
 equalDigitsGiveShift n x y eq =
   trans (cong fromPairs (fourWitness n (toPairs x) (toPairs y) eq)) (pairLeft y)
+
+------------------------------------------------------------------------
+-- Original quotient U on the same Smith chart. U = Q times the four
+-- second coordinates + 3 K. Carry witnesses are integral, not divided
+-- in the finite field.
+------------------------------------------------------------------------
+
+record V4 (A : Set) : Set where
+  constructor v4
+  field first4 second4 third4 fourth4 : A
+
+v4Cong : ∀ {A : Set} {x y : V4 A} →
+  V4.first4 x ≡ V4.first4 y → V4.second4 x ≡ V4.second4 y →
+  V4.third4 x ≡ V4.third4 y → V4.fourth4 x ≡ V4.fourth4 y → x ≡ y
+v4Cong {x = v4 a b c d} {y = v4 .a .b .c .d} refl refl refl refl = refl
+
+secondCoordinates : Lattice → V4 ℤ
+secondCoordinates (v8 a b c d e f g h) = v4 b d f h
+
+originalU : Lattice → V4 ℤ
+originalU (v8 a b c d e f g h) = v4
+  (a + (+ 2) * b + f + h)
+  ((+ 2) * c + (+ 2) * d + e + (+ 2) * f + g)
+  ((+ 2) * a + (+ 2) * b + (+ 2) * c + d + f)
+  (b + d + e)
+
+quotientQ : V4 ℤ → V4 ℤ
+quotientQ (v4 a b c d) = v4
+  (a + (+ 2) * b)
+  ((+ 2) * c + (+ 2) * d)
+  ((+ 2) * a + (+ 2) * b + (+ 2) * c + d)
+  (b + d)
+
+carryK : Lattice → V4 ℤ
+carryK (v8 a b c d e f g h) = v4
+  (f + g + h)
+  ((+ 3) * e + g)
+  ((+ 2) * e + f + g + h)
+  (e + g)
+
+addCarry : V4 ℤ → V4 ℤ → V4 ℤ
+addCarry (v4 a b c d) (v4 e f g h) = v4
+  (a + (+ 3) * e) (b + (+ 3) * f) (c + (+ 3) * g) (d + (+ 3) * h)
+
+-- Exact scalar congruence using original triangular quotient uniqueness.
+residue : ℤ → R.Digit
+residue y = proj₁ (R.split ((+ 0) , y))
+
+residueCarry : ∀ y k → residue (y + (+ 3) * k) ≡ residue y
+residueCarry y k = T.commonResidue 2 (residue (y + (+ 3) * k)) (residue y)
+  ((y + (+ 3) * k) /ℕ 3) ((y /ℕ 3) + k)
+  (trans (sym (R.residueEquation (y + (+ 3) * k)))
+    (trans (cong (λ a → a + (+ 3) * k) (R.residueEquation y))
+      (solve 3 (λ t q k → (t :+ q :* con (+ 3)) :+ con (+ 3) :* k
+        := t :+ (q :+ k) :* con (+ 3)) refl (T.emb (residue y)) (y /ℕ 3) k)))
+
+residue4 : V4 ℤ → V4 R.Digit
+residue4 (v4 a b c d) = v4 (residue a) (residue b) (residue c) (residue d)
+
+residue4Carry : ∀ x k → residue4 (addCarry x k) ≡ residue4 x
+residue4Carry (v4 a b c d) (v4 e f g h) = v4Cong
+  (residueCarry a e) (residueCarry b f) (residueCarry c g) (residueCarry d h)
+uCarry0 : ∀ (a b c d e f g h : ℤ) → (((a + ((+ 2) * b)) + f) + h) ≡ ((((a + ((-[1+ 1 ]) * f)) + g) + ((+ 2) * ((b + ((-[1+ 1 ]) * g)) + ((-[1+ 0 ]) * h)))) + (+ 3) * ((f + g) + h))
+uCarry0 a b c d e f g h = solve 8 (λ a b c d e f g h → (((a :+ (con (+ 2) :* b)) :+ f) :+ h) := ((((a :+ (con (-[1+ 1 ]) :* f)) :+ g) :+ (con (+ 2) :* ((b :+ (con (-[1+ 1 ]) :* g)) :+ (con (-[1+ 0 ]) :* h)))) :+ con (+ 3) :* ((f :+ g) :+ h))) refl a b c d e f g h
+
+uCarry1 : ∀ (a b c d e f g h : ℤ) → ((((((+ 2) * c) + ((+ 2) * d)) + e) + ((+ 2) * f)) + g) ≡ ((((+ 2) * (((c + ((-[1+ 1 ]) * e)) + f) + ((-[1+ 0 ]) * h))) + ((+ 2) * (((d + ((-[1+ 1 ]) * e)) + ((-[1+ 0 ]) * g)) + h))) + (+ 3) * (((+ 3) * e) + g))
+uCarry1 a b c d e f g h = solve 8 (λ a b c d e f g h → (((((con (+ 2) :* c) :+ (con (+ 2) :* d)) :+ e) :+ (con (+ 2) :* f)) :+ g) := (((con (+ 2) :* (((c :+ (con (-[1+ 1 ]) :* e)) :+ f) :+ (con (-[1+ 0 ]) :* h))) :+ (con (+ 2) :* (((d :+ (con (-[1+ 1 ]) :* e)) :+ (con (-[1+ 0 ]) :* g)) :+ h))) :+ con (+ 3) :* ((con (+ 3) :* e) :+ g))) refl a b c d e f g h
+
+uCarry2 : ∀ (a b c d e f g h : ℤ) → ((((((+ 2) * a) + ((+ 2) * b)) + ((+ 2) * c)) + d) + f) ≡ ((((((+ 2) * ((a + ((-[1+ 1 ]) * f)) + g)) + ((+ 2) * ((b + ((-[1+ 1 ]) * g)) + ((-[1+ 0 ]) * h)))) + ((+ 2) * (((c + ((-[1+ 1 ]) * e)) + f) + ((-[1+ 0 ]) * h)))) + (((d + ((-[1+ 1 ]) * e)) + ((-[1+ 0 ]) * g)) + h)) + (+ 3) * (((((+ 2) * e) + f) + g) + h))
+uCarry2 a b c d e f g h = solve 8 (λ a b c d e f g h → (((((con (+ 2) :* a) :+ (con (+ 2) :* b)) :+ (con (+ 2) :* c)) :+ d) :+ f) := (((((con (+ 2) :* ((a :+ (con (-[1+ 1 ]) :* f)) :+ g)) :+ (con (+ 2) :* ((b :+ (con (-[1+ 1 ]) :* g)) :+ (con (-[1+ 0 ]) :* h)))) :+ (con (+ 2) :* (((c :+ (con (-[1+ 1 ]) :* e)) :+ f) :+ (con (-[1+ 0 ]) :* h)))) :+ (((d :+ (con (-[1+ 1 ]) :* e)) :+ (con (-[1+ 0 ]) :* g)) :+ h)) :+ con (+ 3) :* ((((con (+ 2) :* e) :+ f) :+ g) :+ h))) refl a b c d e f g h
+
+uCarry3 : ∀ (a b c d e f g h : ℤ) → ((b + d) + e) ≡ ((((b + ((-[1+ 1 ]) * g)) + ((-[1+ 0 ]) * h)) + (((d + ((-[1+ 1 ]) * e)) + ((-[1+ 0 ]) * g)) + h)) + (+ 3) * (e + g))
+uCarry3 a b c d e f g h = solve 8 (λ a b c d e f g h → ((b :+ d) :+ e) := ((((b :+ (con (-[1+ 1 ]) :* g)) :+ (con (-[1+ 0 ]) :* h)) :+ (((d :+ (con (-[1+ 1 ]) :* e)) :+ (con (-[1+ 0 ]) :* g)) :+ h)) :+ con (+ 3) :* (e :+ g))) refl a b c d e f g h
+
+uCarry : (x : Lattice) → originalU x ≡ addCarry (quotientQ (secondCoordinates (smith x))) (carryK x)
+uCarry (v8 a b c d e f g h) = v4Cong
+  (uCarry0 a b c d e f g h)
+  (uCarry1 a b c d e f g h)
+  (uCarry2 a b c d e f g h)
+  (uCarry3 a b c d e f g h)
+
+originalResidueSquare : (x : Lattice) → residue4 (originalU x) ≡ residue4 (quotientQ (secondCoordinates (smith x)))
+originalResidueSquare x = trans (cong residue4 (uCarry x)) (residue4Carry (quotientQ (secondCoordinates (smith x))) (carryK x))
