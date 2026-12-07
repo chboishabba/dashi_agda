@@ -640,3 +640,47 @@ goTrajectoryRelation :
 goTrajectoryRelation R GL.[] goRelatedNil related = related
 goTrajectoryRelation R (f GL.∷ fs) (goRelatedCons preserve later) related =
   goTrajectoryRelation R fs later (preserve related)
+
+
+------------------------------------------------------------------------
+-- Binary capture objective: existential success at an attacker node,
+-- universal success at a defender node, with polarity reversed for
+-- non-capture. These are fold-level proof bodies; the legal inventory
+-- and the native producer/receiver correspondence remain separate.
+goOr : Bool → Bool → Bool
+goOr true x = true
+goOr false x = x
+
+goAny : GL.List Bool → Bool
+goAny GL.[] = false
+goAny (x GL.∷ xs) = goOr x (goAny xs)
+
+goAll : GL.List Bool → Bool
+goAll GL.[] = true
+goAll (x GL.∷ xs) = goAnd x (goAll xs)
+
+data GoSome (v : Bool) : GL.List Bool → Set where
+  goSomeHere : ∀ {x xs} → x ≡ v → GoSome v (x GL.∷ xs)
+  goSomeLater : ∀ {x xs} → GoSome v xs → GoSome v (x GL.∷ xs)
+
+data GoEvery (v : Bool) : GL.List Bool → Set where
+  goEveryNil : GoEvery v GL.[]
+  goEveryCons : ∀ {x xs} → x ≡ v → GoEvery v xs → GoEvery v (x GL.∷ xs)
+
+goSomeTrueSound : ∀ {xs} → GoSome true xs → goAny xs ≡ true
+goSomeTrueSound (goSomeHere refl) = refl
+goSomeTrueSound (goSomeLater {x = true} witness) = refl
+goSomeTrueSound (goSomeLater {x = false} witness) = goSomeTrueSound witness
+
+goSomeFalseSound : ∀ {xs} → GoSome false xs → goAll xs ≡ false
+goSomeFalseSound (goSomeHere refl) = refl
+goSomeFalseSound (goSomeLater {x = false} witness) = refl
+goSomeFalseSound (goSomeLater {x = true} witness) = goSomeFalseSound witness
+
+goEveryTrueSound : ∀ {xs} → GoEvery true xs → goAll xs ≡ true
+goEveryTrueSound goEveryNil = refl
+goEveryTrueSound (goEveryCons refl rest) = goEveryTrueSound rest
+
+goEveryFalseSound : ∀ {xs} → GoEvery false xs → goAny xs ≡ false
+goEveryFalseSound goEveryNil = refl
+goEveryFalseSound (goEveryCons refl rest) = goEveryFalseSound rest
