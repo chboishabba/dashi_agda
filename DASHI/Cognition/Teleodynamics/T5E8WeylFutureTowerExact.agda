@@ -329,17 +329,23 @@ oddTripleLift k x = trans (oddLift k (E.refineZ (unitInverse x)))
   (trans (cong (triplePower k) (refineDouble (unitInverse x)))
     (trans (cong (λ q → triplePower k (triple q)) (unitLeft x)) (tripleStep k x)))
 
+cancelAdd : ∀ a b c → a + b ≡ a + c → b ≡ c
+cancelAdd a b c eq =
+  trans (sym (solve 2 (λ a b → con (-[1+ 0 ]) :* a :+ (a :+ b) := b) refl a b))
+    (trans (cong (λ q → (-[1+ 0 ]) * a + q) eq)
+      (solve 2 (λ a c → con (-[1+ 0 ]) :* a :+ (a :+ c) := c) refl a c))
+
 addLeftCancel : (x y z : Lattice) → H.addZ x y ≡ H.addZ x z → y ≡ z
 addLeftCancel (v8 a b c d e f g h) (v8 i j k l m n o p) (v8 q r s t u v w x) eq =
   v8Cong
-    (Z.+-cancelˡ-≡ a (cong a₀ eq))
-    (Z.+-cancelˡ-≡ b (cong b₀ eq))
-    (Z.+-cancelˡ-≡ c (cong c₀ eq))
-    (Z.+-cancelˡ-≡ d (cong d₀ eq))
-    (Z.+-cancelˡ-≡ e (cong e₀ eq))
-    (Z.+-cancelˡ-≡ f (cong f₀ eq))
-    (Z.+-cancelˡ-≡ g (cong g₀ eq))
-    (Z.+-cancelˡ-≡ h (cong h₀ eq))
+    (cancelAdd a i q (cong a₀ eq))
+    (cancelAdd b j r (cong b₀ eq))
+    (cancelAdd c k s (cong c₀ eq))
+    (cancelAdd d l t (cong d₀ eq))
+    (cancelAdd e m u (cong e₀ eq))
+    (cancelAdd f n v (cong f₀ eq))
+    (cancelAdd g o w (cong g₀ eq))
+    (cancelAdd h p x (cong h₀ eq))
 
 -- Stdlib integer cancellation at the literal positive multiplier 3.
 cancel3 : ∀ x y → (+ 3) * x ≡ (+ 3) * y → x ≡ y
