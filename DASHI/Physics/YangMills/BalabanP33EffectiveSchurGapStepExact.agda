@@ -752,3 +752,30 @@ mixedCornerAdditive = ℚRing.solve-∀
 
 -- Actual signed response and uniform retained margin are not asserted
 -- by these scalar identities; exact-head kernel replay pending.
+
+
+------------------------------------------------------------------------
+-- P.27: reciprocal spectral ratios for disjoint source insertions.
+-- Actual tensor spectral proof: YMClayTerminalConnectedAnchorResponse20261207.md.
+-- The resonant case is excluded by the analytic reduced projection.
+-- These rational identities do not supply an interacting spectral bound.
+------------------------------------------------------------------------
+
+disjointSecondResponseNumerator : ∀ q x y →
+  (q + x) * (q - y) + (q + y) * (q - x)
+  ≡ Pullback.two * (q * q - x * y)
+disjointSecondResponseNumerator = ℚRing.solve-∀
+
+disjointSecondResponseCancel : ∀ q x y →
+  x * y ≡ q * q →
+  (q + x) * (q - y) + (q + y) * (q - x) ≡ 0ℚ
+disjointSecondResponseCancel q x y xy =
+  subst
+    (λ z → (q + x) * (q - y) + (q + y) * (q - x) ≡ z)
+    (ℚRing.solve-∀ q)
+    (subst
+      (λ z → (q + x) * (q - y) + (q + y) * (q - x)
+             ≡ Pullback.two * (q * q - z))
+      xy (disjointSecondResponseNumerator q x y))
+
+-- Source-written only; kernel replay pending.
