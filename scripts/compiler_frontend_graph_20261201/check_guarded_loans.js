@@ -28,9 +28,27 @@ function check(){
  reject(recurrent.replace("  dead _4\n","")); // loan survives back edge
  reject(mut.replace("L0 'o0","L0 'o1"));
  reject(mut.replace("borrow mut","borrow 2ph"));
+ reject(mut.replace("binding pat0 mut","binding pat0"));
  reject(mut.replace("_0 = copy _4.*","_5 = copy _4\n  _0 = copy _4.*"));
  reject(mut.replace("origin 'o0","origin 'o0 placeholder"));
  return {cases,refused,scope:"synthetic nonescaping scalar loans with conservative may/must CFG analysis"};
 }
 module.exports={check,fixtures};
-if(require.main===module)console.log(JSON.stringify(check()));
+if(require.main===module){
+ const report=check();console.log(JSON.stringify(report));
+ const [native,out]=process.argv.slice(2);
+ if(native&&out){
+  const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict");
+  fs.mkdirSync(out);const f=fixtures(),records=[];
+  for(const [kind,input] of [["mut",[7,42]],["shared",[255,17]],["join",[0,7]],["join",[1,42]],["recurrent",[32,42]]]){
+   const stem=path.join(out,kind+"-"+input.join("-")),w=stem+".wire",ck=stem+".ck";
+   fs.writeFileSync(w,C.wire(f[kind],input));const want=C.evaluate(f[kind],input,5000);
+   function run(...args){const p=cp.spawnSync(native,args,{encoding:"utf8",timeout:90000,maxBuffer:8*1024*1024});assert.equal(p.status,0,p.stderr);return JSON.parse(p.stdout)}
+   run("init","widecfg",ck,w);run("resume","widecfg",ck,"3");const got=run("resume","widecfg",ck,"5000"),v=run("verify","widecfg",ck);
+   for(const k of ["pc","status","registers","memory","effects","wraps","source_steps"])assert.deepEqual(got[k],want[k]);
+   assert.equal(got.fault,0);assert.deepEqual(got.stack,[]);assert.equal(v.microclock,got.microclock);
+   records.push({kind,input,steps:got.source_steps,clock:got.microclock});
+  }
+  fs.writeFileSync(path.join(out,"receipt.json"),JSON.stringify({report,records},null,2)+"\n");
+ }
+}
