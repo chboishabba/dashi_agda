@@ -28,7 +28,10 @@ struct Realization {
     std::vector<std::size_t> primes;
     std::vector<Fraction> fractions;
     std::size_t controls;
-    explicit Realization(const Compiled& c):primes(atlas(c.controls+c.scratch+1)),controls(c.controls){
+    static std::vector<std::size_t> checkedAtlas(const Compiled& c){
+        validateLiteralTable(c);return atlas(c.controls+c.scratch+1);
+    }
+    explicit Realization(const Compiled& c):primes(checkedAtlas(c)),controls(c.controls){
         for(const auto& r:c.rules){
             Integer a=primes.at(r.target),b=primes.at(r.source);
             for(auto d:r.delta){
