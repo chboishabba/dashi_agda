@@ -2,13 +2,13 @@
 
 Author: Johl Brown
 
-Revised 7 December 2026 (portfolio cross-reference to specialist P19–23). Live conditional manuscript; no theorem promotion.
+Revised 7 December 2026 (portfolio cross-reference to specialist P19–25). Live conditional manuscript; no theorem promotion.
 
 ## Abstract
 
 We give conditional mass-gap reductions for the original interacting four-dimensional Wilson family. Nonlinear marked T, active RG history, covariance and reciprocal quartic telescope feed selected physical expectation and pre-gap OS compilers. The diagonal measure is literally the selected finite-volume measure; staged tails, reflected Gram closure, same-family R425 recovery and scalar R278 transport are available without a total scalar limit. The unrestricted positive additive total limit contradicts ordinary finite-support limits. Actual printed-Q measures, certified active-edge marginal floor, regular/exceptional decay and full-action restoration remain proof-bearing on the independent native route. The reviewed-donor route has the narrower frontier stated below.
 
-P21–23 yield normalized pair-overlap and retained-window criteria on the actual stationary source; a collapsing band with strict retained margin requires a logarithmically growing gradient-weighted action cost. Actual source bounds and selected correspondence, or direct selected same-H decay, remain.
+P21–25 yield normalized midpoint conditional costs and explicit nested separator geometry; a collapsing band with strict retained margin requires a logarithmically growing actual midpoint cost. Actual source bounds and selected correspondence, or direct selected same-H decay, remain.
 
 ## Main results and proof dependencies
 
@@ -21,6 +21,12 @@ The [specialist draft and selected-actor plan](https://github.com/chboishabba/da
 ### Conditional overlap and the reverse action threshold
 
 [P23](https://github.com/chboishabba/dashi_agda/blob/513dec774c79e915e8f83e1ef5a94161a8d83617/Docs/physics/YMClayTerminalConditionalPairOverlap20261207.md) disintegrates the original stationary Wilson histories given retained C and uses the same normalized conditional pair with endpoint exchange. With W=|f(x)-f(y)|²/2, r=E W=||(I-E)f||², B(f)=E[W Delta_+], original posterior variance V satisfies V>=E[W exp(-Delta_+/2)]>=r exp(-B(f)/(2r)) by weighted Jensen. Also V<=v=tanh(abm). Thus if A=1-M/w>v>0, r>=A and B(f)>=2A log(A/v). With ab<=tau_0, a Btime bounded, fixed M<N, collapsing m→0 would force liminf B(f)/log(1/(tau_0 m))>=2(1-M/N). A strict smaller uniform limsup (in particular sublogarithmic growth) suffices for exclusion; bounded B is not required. See [proof §§10,13](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). The fixed P74 weighted-tail route remains an alternative. P72 local pair action costs, P21 rarity and exterior-measurable second-copy bound do not alone prove the aggregate gradient-weighted cost. Actual thin/mixed normalized transport and a strict retained physical M<N are unpaid. No full pointwise minorization or autonomous coarse law needed.
+
+### Midpoint action cost and explicit separator ascent on the actual history
+
+[P25](https://github.com/chboishabba/dashi_agda/blob/f73b8d4d437d53c8265e75b09f4168c94bb3348b/Docs/physics/YMClayTerminalGradientMidpointNestedSeparator20261207.md) uses the same normalized P23 pair and aligned first-step histories p,q. For F(t)=log int w_x^(1-t)w_y^t, J=F(0)+F(1)-2F(1/2)=int min(t,1-t) Var_t(score) dt, and mathcal J=E[W J]<=B_+/2. The exact P86 receiver is V>=r exp(-mathcal J/r). One-ended microscopic observation V<=2am is an alternative to two-ended physical prediction; the retained-window clock remains physical. [Proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) derives the necessary slope liminf mathcal J/log(1/(am_a))>=1-M/N for collapsing a,m_a, fixed strict M<N and bounded retained duration. P25's uniform a-only sufficient slope chi+M/N<1 follows. For actual nested first-step readouts, H_joint=H_prefix E_mid H_cond and J increments are nonnegative and bounded by E_mid J_cond, under the actual midpoint marginal not either endpoint law. Thus sum of original gradient-weighted conditional costs is a sufficient producer; induced factors, multiplicity and signed covariances must be paid, not bare local row counts. The actual aggregate cost and retained window are still open.
+
+P24–25 also establish explicit nested periodic midpoint plane separators, with sum h_j<=3d and n_J>=n_0/2, yielding auxiliary BP ascent >=min(1,w_*)/16 for the actual retained-law margin w_*. The eliminated conditional fibres/geometry are paid at stated scope; actual induced retained IR margin and normalized growing-period marks remain. Do not conflate auxiliary refresh with stationary transfer or impose both routes. P25 reports 212638 finite exact controls and source-written scalar Agda; no continuous Wilson or kernel acceptance.
 
 ### Alternative relative band rows and retained frame
 

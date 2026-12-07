@@ -16,6 +16,8 @@ The revived source-preserving manuscript separately carries W101–W102 joint Ai
 
 The [revived source-preserving Paper 2](../drafts/Paper2SourcePreservingEinsteinIsraelGeometry.md) consolidates W101 joint Airy poles and W102 tensor/vector energy, non-turning forced estimates and the remaining scalar/turning/joint-range obligations. The finite DCHoTT carrier is distinct from the F8 dynamic and W71 static physical sources. [Relative row and contextual chart proof](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md) distinguishes reversible rechart, exact admitted local squares, joint a priori norm estimates and full physical compatible evolution. Do not infer the latter from the former.
 
+The actual residual-cube telescoping in the six-lane donor compares transported differences in a common target, not curvature-free physical commutation. The separate revived draft retains the literal W102 physical range and constrained scalar obligations.
+
 ### Scope of inherited mathematical tools — 6 December
 
 The [joint-residual mathematical example](../ResidualDirectionalArithmeticManuscript20261206.md) distinguishes exact scalar readback from global relational compatibility. It is a supporting observation for source-preserving reduction; no physical GR, stress or Einstein closure follows. The revived independent Paper 2 retains its own original source.

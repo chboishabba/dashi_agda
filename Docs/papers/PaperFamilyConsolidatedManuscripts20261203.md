@@ -1,5 +1,9 @@
 # Consolidated publication manuscripts — 3 December 2026
 
+## 7 December fifth source-producer pass
+
+[Original midpoint, shell and productive support results](../proofs/PortfolioRelativeObservationWindowWeld20261207.md), §§14–15, integrated into current thematic manuscript bodies and matching TOE Markdown/TeX. Paper11 on #1548 actual supportDemand instrumented, exact campaign readback; no native/physical or universal endpoint promotion. See [current source roadmap](../roadmaps/PaperFamilyGeometryForwardWeld20261207.md).
+
 ## 7 December fourth pass: current theorem-led bodies
 
 The numbered main-results sections and integrated TOE Section 4.5 now group results by dependency, not research date. [Prior tranches](PaperFamilySupersededPresentationTranches20261207.md) are preserved verbatim; original historical derivation records remain. [Shared proof §§12–13](../proofs/PortfolioRelativeObservationWindowWeld20261207.md) sharpens the NS dissipation comparison to 4KE0 and gives the necessary logarithmic P23 action threshold. The TOE Markdown and LaTeX have matched theorem statements and typed decoder notation; full publication rendering, native replay and physical authority are not inferred. Paper11 remains on its original branch.

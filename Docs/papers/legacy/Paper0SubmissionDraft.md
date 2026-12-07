@@ -20,6 +20,8 @@ The original shared Schur row gives g||q||<=b||p||+d||f|| for p=Ef,q=(I-E)f on D
 
 [Full proof §§2–3,7,10,13](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md). Existing Lean owner `proofs/paper0/StrictMarginExact.lean` contains weighted_window, relative_window_exclusion, finite_relative_window_exclusion, relative_row_norm, relative_row_window and pair_cost_residual. Native elaboration/axiom output pending. The actual normed Hilbert and source-law estimates are not supplied by scalar arithmetic. The contextual finite path theorem (§11) separately bounds cumulative discrepancies by n(n-1)eta/2.
 
+The actual P25 midpoint refinement replaces B_+/2 by mathcal J<=B_+/2 and yields V>=r exp(-mathcal J/r). Under actual conditional disintegration, J_joint=J_prefix−2log E_mid exp(-J_cond/2), so 0<=increment<=E_mid J_cond. Multiplying by the fixed pair gradient weight preserves the sum of conditional bounds. This is a sharper scalar/conditional receiver, not a bound on physical scores. [Proof §14](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
+
 ### Scope of inherited mathematical tools — 6 December
 
 The balanced-digit envelope has a separate mathematical geometric-tail estimate: agreement of n digits gives error at most 2 lambda^n/(1-lambda), and first-difference separation is positive below lambda=1/3. See [the mathematical note](../ResidualDirectionalArithmeticManuscript20261206.md). The original Bishop majorant is a donor, but native instantiation is pending. This is not the physical edge law or an accepted new shared-margin receipt.
