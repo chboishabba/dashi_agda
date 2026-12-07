@@ -182,3 +182,6 @@ import DASHI.Physics.YangMills.YMClayR445AdjacentHaarPermutationCompilerExact as
 
 -- P.80 original geometric terminal-root charge algebra; kernel replay pending.
 import DASHI.Physics.YangMills.BalabanTerminalRootWitnessChargeExact as TerminalRootWitnessCharge
+
+-- P.82 finite horizontal transport rational identities, local kernel replay pending.
+import DASHI.Physics.YangMills.BalabanFiniteHorizontalTransportExact as FiniteHorizontalTransport
