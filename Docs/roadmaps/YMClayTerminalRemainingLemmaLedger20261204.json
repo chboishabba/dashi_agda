@@ -2231,5 +2231,16 @@
     "verification": "12648 local exact finite controls; inherited analytic bounds not independently verified; no continuous Wilson integration or kernel",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P77MassShellAnnulus": {
+    "entry": "c4e4bbe4c4ee68bd1704ef799e6bd70f4fc02903",
+    "proof": "Docs/physics/YMClayTerminalMassShellAnnulus20261208.md",
+    "regression": "scripts/check_ym_mass_shell_annulus.py",
+    "scriptBlob": "adc6bd8e3b8bfbe5da78ac9861a41987f403974c",
+    "exactChecks": 47131,
+    "scope": "actual trace alias-isolated mass window and Lorentz transport of full spectral cut; AF-matched finite analytic spectral countercontrols; actual interacting exclusion and physical cube remain open",
+    "verification": "local rational controls; inherited analytical hypotheses, independent formal acceptance pending",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
