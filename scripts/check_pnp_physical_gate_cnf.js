@@ -3,7 +3,8 @@
 // symbolic prefix mismatch producer. Original standard basis, selector
 // numbering/clamping and semantic source owner §103 at f1c8e9e2.
 // Dense clauses equivalent on fixed selectors/address, not hash-cons identity.
-function gateProgram(assembler,symbolic,preparedTemplate=false){
+function gateProgram(assembler,symbolic,preparedTemplate=false,paired=false){
+ if(paired&&symbolic)throw Error('paired header belongs to A');
  if(preparedTemplate&&!symbolic)throw Error('mismatch template requires symbolic input');
  const a=assembler(["n","s","m","gleft","q","w","pow","dbl","base","gate","a","b","out","sel","code","fleft","target","work","half","bitvar","bitsLeft","var","input","left","flag","prev","nextLess","oldbase","oldgate","oldinput","oldmax","oa","ob","tmp","x","y"],["u","e","0","1","G","A","R","N","o","C","+","-","v",...(preparedTemplate?["P/I","P/R0","P/u","P/v","P/S","B","E"]:[])]);
  const {label,read,inc,emit,jump,dec,copy,loop,clear,add,lt,consume,put,fresh}=a;
@@ -40,6 +41,8 @@ function gateProgram(assembler,symbolic,preparedTemplate=false){
  copy("n","m");copy("s","gleft");loop("gleft",()=>{width();add("w","q");add("w","q");plus("q",2);inc("m")});width();add("w","q");
  copy("q","base");inc("base");copy("base","gate");add("n","gate");copy("gate","a");add("s","a");copy("a","b");inc("b");copy("a","out");add("s","out");add("s","out");
  if(symbolic){copy("out","nextLess");inc("nextLess");copy("nextLess","oldbase");add("n","oldbase");copy("oldbase","oldinput");copy("oldbase","oldgate");add("n","oldgate");copy("n","oldmax")}
+ // Actual reserved upper variable ID and shared selector count.
+ if(paired){copy("out","var");inc("var");loop("var",()=>emit("u"));emit("e");copy("q","var");loop("var",()=>emit("u"));emit("e")}
  // q is the actual physically computed selector count; IDs are 2..q+1.
  if(preparedTemplate){
   emit("P/I");copy("q","left");set("input",1);
@@ -73,7 +76,7 @@ function gateProgram(assembler,symbolic,preparedTemplate=false){
   label("oldNext");inc("oldgate");inc("oldmax");jump("old");
   label("oldOut");readUnary("oa","oldOutCheck");label("oldOutCheck");lt("oa","oldmax","oldOutMap","bad");label("oldOutMap");add("oldbase","oa");clause([["+","oa"],["+","out"]]);clause([["-","oa"],["-","out"]]);jump("finish")
  }
- label("finish");read({EOF:"done"});label("done");if(preparedTemplate)emit("E");put("halt","DONE");label("bad");put("halt","REJECT");return a.finish()
+ label("finish");if(paired){read({G:"finish",A:"finish",R:"finish",N:"finish",o:"finish",u:"finish",e:"finish",EOF:"done"})}else read({EOF:"done"});label("done");if(preparedTemplate)emit("E");put("halt","DONE");label("bad");put("halt","REJECT");return a.finish()
 }
 function gateInput(n,s,k,b,old=null){let a=[...Array(n).fill("u"),"e",...Array(s).fill("u"),"e",...Array.from({length:n},(_,i)=>String(Number(k>>BigInt(i)&1n))),String(b)];if(old)a.push(...old.gates.flatMap(([op,x,y])=>["G",op===8?"A":op===14?"R":"N",...Array(x).fill("u"),"e",...Array(y).fill("u"),"e"]),"o",...Array(old.out).fill("u"),"e");return a}
 function campaign(V,J,T,K,Mix){
