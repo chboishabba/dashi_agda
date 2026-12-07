@@ -10,7 +10,7 @@ function campaign(){
   for(let x=-2*L;x<=2*L;x++)for(let y=-2*L;y<=2*L;y++)for(let z=-2*L;z<=2*L;z++){
    let p=[x,y,z],ps=sq(p);if(ps<L*L||ps>4*L*L)continue;
    if(n*n*(ps*ks-dot(p,k)**2)<=ps*ks)N++;
-   if(Math.abs(2*dot(p,k)+ks)<=2*D*Math.sqrt(ks))S++;
+   if((2*dot(p,k)+ks)**2<=4*D*D*ks)S++;
   }
   // Loose universal cube-enlargement comparators, no optimized constants.
   ck("NS",N*n*n<=256*L*(n+L)**2,"angular incidence cube covering");
