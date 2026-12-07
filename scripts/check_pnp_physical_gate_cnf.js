@@ -3,8 +3,9 @@
 // symbolic prefix mismatch producer. Original standard basis, selector
 // numbering/clamping and semantic source owner §103 at f1c8e9e2.
 // Dense clauses equivalent on fixed selectors/address, not hash-cons identity.
-function gateProgram(assembler,symbolic){
- const a=assembler(["n","s","m","gleft","q","w","pow","dbl","base","gate","a","b","out","sel","code","fleft","target","work","half","bitvar","bitsLeft","var","input","left","flag","prev","nextLess","oldbase","oldgate","oldinput","oldmax","oa","ob","tmp","x","y"],["u","e","0","1","G","A","R","N","o","C","+","-","v"]);
+function gateProgram(assembler,symbolic,preparedTemplate=false){
+ if(preparedTemplate&&!symbolic)throw Error('mismatch template requires symbolic input');
+ const a=assembler(["n","s","m","gleft","q","w","pow","dbl","base","gate","a","b","out","sel","code","fleft","target","work","half","bitvar","bitsLeft","var","input","left","flag","prev","nextLess","oldbase","oldgate","oldinput","oldmax","oa","ob","tmp","x","y"],["u","e","0","1","G","A","R","N","o","C","+","-","v",...(preparedTemplate?["P/I","P/R0","P/u","P/v","P/S","B","E"]:[])]);
  const {label,read,inc,emit,jump,dec,copy,loop,clear,add,lt,consume,put,fresh}=a;
  const plus=(r,n)=>{for(let i=0;i<n;i++)inc(r)},set=(r,n)=>{clear(r);plus(r,n)};
  const lit=(sign,r,offset=0)=>{emit(sign);copy(r,"var");plus("var",offset);loop("var",()=>emit("u"));emit("v")};
@@ -39,6 +40,12 @@ function gateProgram(assembler,symbolic){
  copy("n","m");copy("s","gleft");loop("gleft",()=>{width();add("w","q");add("w","q");plus("q",2);inc("m")});width();add("w","q");
  copy("q","base");inc("base");copy("base","gate");add("n","gate");copy("gate","a");add("s","a");copy("a","b");inc("b");copy("a","out");add("s","out");add("s","out");
  if(symbolic){copy("out","nextLess");inc("nextLess");copy("nextLess","oldbase");add("n","oldbase");copy("oldbase","oldinput");copy("oldbase","oldgate");add("n","oldgate");copy("n","oldmax")}
+ // q is the actual physically computed selector count; IDs are 2..q+1.
+ if(preparedTemplate){
+  emit("P/I");copy("q","left");set("input",1);
+  loop("left",()=>{emit("P/R0");copy("input","var");loop("var",()=>emit("P/u"));emit("P/v");inc("input")});
+  emit("P/S");emit("B")
+ }
  emit("C");emit("-");emit("v");copy("base","input");copy("n","left");
  label("kLoop");dec("left","readB","kRead");label("kRead");read({"0":"k0","1":"k1",EOF:"bad"});
  for(let bit=0;bit<2;bit++){
@@ -66,7 +73,7 @@ function gateProgram(assembler,symbolic){
   label("oldNext");inc("oldgate");inc("oldmax");jump("old");
   label("oldOut");readUnary("oa","oldOutCheck");label("oldOutCheck");lt("oa","oldmax","oldOutMap","bad");label("oldOutMap");add("oldbase","oa");clause([["+","oa"],["+","out"]]);clause([["-","oa"],["-","out"]]);jump("finish")
  }
- label("finish");read({EOF:"done"});label("done");put("halt","DONE");label("bad");put("halt","REJECT");return a.finish()
+ label("finish");read({EOF:"done"});label("done");if(preparedTemplate)emit("E");put("halt","DONE");label("bad");put("halt","REJECT");return a.finish()
 }
 function gateInput(n,s,k,b,old=null){let a=[...Array(n).fill("u"),"e",...Array(s).fill("u"),"e",...Array.from({length:n},(_,i)=>String(Number(k>>BigInt(i)&1n))),String(b)];if(old)a.push(...old.gates.flatMap(([op,x,y])=>["G",op===8?"A":op===14?"R":"N",...Array(x).fill("u"),"e",...Array(y).fill("u"),"e"]),"o",...Array(old.out).fill("u"),"e");return a}
 function campaign(V,J,T,K,Mix){
