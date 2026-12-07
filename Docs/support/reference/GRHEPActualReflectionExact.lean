@@ -46,29 +46,34 @@ theorem completed_ne_of_re_outside {q : ℕ} [NeZero q]
 theorem reflected_kernel_eq (r : ℂ) (h : ℝ) (hr : r.re = 1/2) :
     1/((2:ℂ)+(h:ℂ)*I-r)-1/((-1:ℂ)+(h:ℂ)*I-r) =
       ((3/(9/4+(r.im-h)^2):ℝ):ℂ) := by
-  have e : r = (1/2:ℂ)+(r.im:ℂ)*I := by
-    apply Complex.ext <;> simp [hr]
-  have h1 : (2:ℂ)+(h:ℂ)*I-r ≠ 0 := by
+  let a : ℂ := 2+(h:ℂ)*I-r
+  let b : ℂ := -1+(h:ℂ)*I-r
+  let t : ℂ := ((h-r.im:ℝ):ℂ)
+  have ha : a = (3/2:ℂ)+t*I := by
+    apply Complex.ext <;> simp [a,t,hr] <;> ring
+  have hb : b = (-3/2:ℂ)+t*I := by
+    apply Complex.ext <;> simp [b,t,hr] <;> ring
+  have ha0 : a ≠ 0 := by
     intro H
-    have H' := congrArg Complex.re H
-    simp [hr] at H'
+    have H' := congrArg Complex.re (ha.symm.trans H)
+    simp [t] at H'
     norm_num at H'
-  have h2 : (-1:ℂ)+(h:ℂ)*I-r ≠ 0 := by
+  have hb0 : b ≠ 0 := by
     intro H
-    have H' := congrArg Complex.re H
-    simp [hr] at H'
+    have H' := congrArg Complex.re (hb.symm.trans H)
+    simp [t] at H'
     norm_num at H'
-  have h3 : (9/4+(r.im-h)^2:ℝ) ≠ 0 := by positivity
-  rw [Complex.ofReal_div]
-  push_cast
-  field_simp [h1,h2,show ((9/4+(r.im-h)^2:ℝ):ℂ) ≠ 0 by exact_mod_cast h3]
-  nth_rw 1 [e]
-  simp only [Complex.add_im,Complex.mul_im,Complex.ofReal_re,Complex.ofReal_im,
-    Complex.I_re,Complex.I_im,Complex.div_im,Complex.re_ofNat,Complex.im_ofNat,
-    zero_mul,mul_zero,mul_one,zero_add,add_zero] at *
-  ring_nf
-  simp [Complex.I_sq]
-  ring
+  have hprod : a*b = -((9/4+(r.im-h)^2:ℝ):ℂ) := by
+    rw [ha,hb]
+    calc
+      _ = -(9/4:ℂ)+t^2*I^2 := by ring
+      _ = _ := by rw [Complex.I_sq]; dsimp [t]; push_cast; ring
+  have hdiff : b-a = (-3:ℂ) := by dsimp [a,b]; ring
+  change 1/a-1/b = _
+  calc
+    _ = (b-a)/(a*b) := by field_simp [ha0,hb0] <;> ring
+    _ = _ := by rw [hdiff,hprod,neg_div_neg_eq,Complex.ofReal_div]; norm_num
+
 
 -- The actual completed pair is a sum of nonnegative real kernels.
 -- Inverse character is kept, so no conjugation theorem is required for
