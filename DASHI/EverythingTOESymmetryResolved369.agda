@@ -1473,3 +1473,6 @@ import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact
 
 -- Concrete sparse Lie-law proof bodies; kernel acceptance remains separate.
 import DASHI.Cognition.Teleodynamics.T5E8SparseJacobiCertificateExact
+
+-- Original Weyl/Tits lift on the native coefficient bracket; source acceptance separate.
+import DASHI.Cognition.Teleodynamics.T5E8OriginalWeylActionExact
