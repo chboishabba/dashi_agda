@@ -121,7 +121,7 @@ rc=0
         # Only library test harness; do not run upstream's AArch64 JIT tests.
         # Keep target cache per capture. Locked dependency resolution, no
         # automatic changes to source checkout or toolchain installation.
-        export CARGO_TARGET_DIR="$out/cargo-target"
+        export CARGO_TARGET_DIR="${HF_BLAZE_CARGO_TARGET_DIR:-$out/cargo-target}"
         mkdir -p "$CARGO_TARGET_DIR"
         echo "Host Cargo manifest preflight" >&2
         timeout --kill-after=5s 90s rustup run "$nightly" cargo metadata --locked --no-deps --format-version 1 > "$attempt/cargo-metadata.json" || exit $?
