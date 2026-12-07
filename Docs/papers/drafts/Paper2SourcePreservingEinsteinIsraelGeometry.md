@@ -14,6 +14,8 @@ For the separate F8 boundary problem, W101–W102 give pole-safe joint Airy char
 
 ### Separate original boundary and static source problems
 
+Exact 81-child reference rank and stable reopening concern a finite normalized conductor carrier, not accessible constrained scalar/longitudinal physical Hessian. Preserve original same-clock GR receiver and separate source obligations. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/32a3995b9708f2b9ca6f44bd2bb199e2cdd1dc3a/Docs/proofs/E8RamifiedReferenceSufficiency20261207.md).
+
 Original conductor real-coordinate Hilbert completion uses normalized finite orthogonal projections and explicit tail data; it is not the constrained Einstein–Israel physical Hessian or scalar/longitudinal coercivity producer. The same-clock GR adjoint and accessible constrained sector remain separate. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/ca1a58bbe462e1c6e00bde50de0405a716d3336e/Docs/proofs/PortfolioConductorTailCompletion20261207.md).
 
 Latest P47 diagonal mixed Ward probe concerns original Wilson signed relative-staple frame, not the constrained gravitational Hessian. Original accessible scalar/longitudinal coercivity remains, weighted adjoint and same-clock receiver retained. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/aab9490b53faea93dc79630d5a948f0c083fe422/Docs/proofs/PortfolioWeightedHankel15220261207.md).

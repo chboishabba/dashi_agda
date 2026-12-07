@@ -14,6 +14,8 @@ A stable joint relative reconstruction criterion adds a quantitative composition
 
 ### Typed composition with actual metrics, domains and resource
 
+Original bounded frontier now emits explicit two-parent LRUP hints and exact pinned CSLib Nat-ID word ABI; two independent local replays, strict budget refusal, actual donor instruction bound conditional on fit and correspondence, native linkage and proof-finding cost distinct. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/commit/99dd395b3565551f667ab02d3149ec6035e90c5d).
+
 PNP functional private-port parsimonious lift of arbitrary distinct-variable 3-SAT has unique affine private fibre; no universal local-width/entropy theorem. Optional actual factored frontier uses original unit ingress/replay and disjoint projected incidence components, tested slightly slower, no default change. Conductor tail-budget algebra retains explicit input moduli. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/commit/ac9da633019f34244d0d505de18a2aca4199df1a).
 
 Actual PNP nonbijunctive local scope transfer uses the original no-growth/bounded frontier elimination and independent reversed port chart for mixed empty outcomes. Local and global resource costs remain typed; no arbitrary source admission or common physical realization. [Source reconciliation](https://github.com/chboishabba/dashi_agda/commit/ef7145cbf1fedf15412c30486574908c1219f6f0).

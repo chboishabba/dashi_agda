@@ -14,6 +14,8 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ### Original marked action, signed form and oriented arithmetic
 
+Actual fixed 81-child carrier admits exactly 80 signed linear references plus mean; rational hierarchical contrasts reconstruct orthogonally and energy is redundant for reconstruction. Lean anchored upper and finite energy-difference leaf written; native Field/Fin correspondence and authentic Monster marked action remain. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/32a3995b9708f2b9ca6f44bd2bb199e2cdd1dc3a/Docs/proofs/E8RamifiedReferenceSufficiency20261207.md).
+
 Original E8 complete shifted window proof inhabitants generated, normalization cost and Agda acceptance pending. Actual conductor real-coordinate extension with rational cylinders dense and automatic difference budgets is ordinary proof; does not supply authentic marked Monster action or common physical Hilbert realization. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/ca1a58bbe462e1c6e00bde50de0405a716d3336e/Docs/proofs/PortfolioConductorTailCompletion20261207.md).
 
 Native serialized quadratic guard readback maps existing rational-pair certificate encoding into canonical Bishop sqrt5 and original Horner order. Actual polynomial correspondence, proof-inhabitant generation and kernel pending; no new scalar semantics or authentic Monster action supplied. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/df6d323ceee5880e1678f887a12407a3ede9880b/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).

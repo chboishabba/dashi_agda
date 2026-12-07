@@ -39,6 +39,8 @@ The [actual lattice donor](https://github.com/chboishabba/dashi_agda/blob/2b715e
 
 ### Actual masked positive R568 trace
 
+Same normalized finite reference geometry now has exact orthogonal contrast reconstruction, but is not a bound for the actual surviving joint angular/radial NS production. Preserve original joint mask and remaining comparable-core guard; no new PDE estimate this pass. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/32a3995b9708f2b9ca6f44bd2bb199e2cdd1dc3a/Docs/proofs/E8RamifiedReferenceSufficiency20261207.md).
+
 Latest original six-lane joint angular/radial incidence on comparable mixed triads gives coefficient <=C h² s d and joint fibre occupancy <=C(1+hu)^2(1+hv). Product mask sd<=eps h^-1/3 has unconditional removed production <=C sqrt(E0)(sqrt(eps)+eps^1.5)Y. Actual surviving comparable guard, R406/R414 and whole-space transport remain. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/e11b8377907cda460a38e8c36d1b62164c0efd25/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
 
 Latest six-lane original incidence absorption: near-collinear cylinder count C L(1+L delta)^2 at delta=eps H^-1/4, and comparable majority-radius slab count C H²(1+Delta) at Delta=eps H^(2/3). Removed production <=C sqrt(E0)(eps+eps²+eps^1.5)Y, up to constants; arbitrary viscosity fraction absorbable. Actual surviving unequal-radius noncollinear mixed core not uniformly controlled; R406/R414 distinct. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/df6d323ceee5880e1678f887a12407a3ede9880b/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).

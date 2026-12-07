@@ -14,6 +14,8 @@ Extension-aware spectral source inventory and exact arithmetic witnesses are com
 
 ### Original analytic terminal and source-bound execution
 
+Latest crypto source reconciles executed EP scheduling/native handoff and paid receipt integration, no unconditional external GRH acceptance. Prior RH152 all-shift and selected BSD cluster/cancellation boundary unchanged; E8 finite reference orthogonality is not a new arithmetic theorem. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/723382186e1fe6b65e5eeff4a453a47722d9add7/Docs/roadmaps/CryptoWholeSystemCompletion20261202.md).
+
 Original BSD central cluster has zero-free closed annulus to |h|=1/100 and reduced root displacement |y*+12M1/M2|<4e-24 per specialist proof, no exact cancellation. Original RH 152 all-shift result retained. E8 pinned Bishop real scalar completion feeds automatic tail modulus proof, not new analytic pi acceptance. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/e11b8377907cda460a38e8c36d1b62164c0efd25/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
 
 Original actual weighted Hankel 152 all-shift certificate ratio <=0.484609060876. Selected BSD specialist interval quadrature yields M1 in [-13,13]e-12, M2 in [8270.793387711404,8270.793387716678]; four zeros counted with multiplicity inside |s-1|<1/7000000 by original Rouche argument, not exact central vanishing. Native serialized Q(sqrt5) guard readback source-written, actual root/dual coefficient correspondence and kernel pending. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/aab9490b53faea93dc79630d5a948f0c083fe422/Docs/proofs/PortfolioWeightedHankel15220261207.md).

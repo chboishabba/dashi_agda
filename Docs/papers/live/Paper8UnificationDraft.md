@@ -14,6 +14,8 @@ The analytic relative frame/window exclusion and finite-projection/critical-tail
 
 ### Mathematical spine: exact descent, normed recovery and contextual composition
 
+Original finite 81-child contrast basis gives sharp signed-reference count and stable energy readback; original frontier LRUP gives proof-receipt composition with explicit parent IDs. Supervised Loewner history metric dispatch and native arithmetic integration retain separate source gates. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/32a3995b9708f2b9ca6f44bd2bb199e2cdd1dc3a/Docs/proofs/E8RamifiedReferenceSufficiency20261207.md).
+
 Original conductor same-real-scalar extension completion and automatic difference budgets remove a separate budget input in ordinary proof, not a new geometric carrier. Native generated window inhabitants and algebraic initial Loewner wall radius recovered at actual source scope, kernel/physical acceptance pending. PNP functional affine lift preserves global difficulty. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/ca1a58bbe462e1c6e00bde50de0405a716d3336e/Docs/proofs/PortfolioConductorTailCompletion20261207.md).
 
 Actual weighted reciprocal interpolation, original signed P47 Ward coefficient analysis and bounded nonbijunctive frontier projection retain independent source and admission hypotheses. Exact Loewner inverse norm enclosure now uses current precision, not fixed 64-bit floor; native and moving-source acceptance remain. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/aab9490b53faea93dc79630d5a948f0c083fe422/Docs/proofs/PortfolioWeightedHankel15220261207.md).

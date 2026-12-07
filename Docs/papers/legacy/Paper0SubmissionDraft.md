@@ -14,6 +14,8 @@ The existing portfolio Lean owner now also contains the finite weighted-window a
 
 ### Strict margins on the original comparison carrier
 
+Actual 81-child fixed linear reference lower 80 now has matching anchored reconstruction and orthogonal ternary contrast basis; normalized weighted analysis is isometric. Even energy cannot substitute for a missing signed reference. Prior RH152 and conductor tail completion remain separate. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/32a3995b9708f2b9ca6f44bd2bb199e2cdd1dc3a/Docs/proofs/E8RamifiedReferenceSufficiency20261207.md).
+
 Actual original E8 compatible conductor difference budget follows from the two input tail moduli by q=4p+3 and max cutoff. Literal rational Thread is not complete; real-coefficient same normalized tower has an ordinary constructive completion proof. This does not pay physical Hilbert completeness, RH unbounded positivity or independent proof-kernel acceptance. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/ca1a58bbe462e1c6e00bde50de0405a716d3336e/Docs/proofs/PortfolioConductorTailCompletion20261207.md).
 
 Actual multiplicity-weighted reciprocal node placement gives arbitrary-gap dimension 152 all shifts j>=1, exact relative tail <=0.484609060876. Retain previous shifted 1000/76,1536/119 and original fixed exterior inertia; no unbounded sequence. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/aab9490b53faea93dc79630d5a948f0c083fe422/Docs/proofs/PortfolioWeightedHankel15220261207.md).

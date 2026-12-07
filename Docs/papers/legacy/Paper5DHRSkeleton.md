@@ -14,6 +14,8 @@ The literal first-Tits cubic/unit stabilizer is a same-carrier algebraic donor, 
 
 ### Same-product algebra and actual sector reconstruction
 
+P51 positive relative-energy detector includes separated nonselfadjoint words and high-high pairs on the original doubled transfer. Dense calibrated selected-word attachment and actual localized sector construction not supplied by elementary halo comparison. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/72fa5686e444f1ee7b8c254683969f42b9e637ef/Docs/physics/YMClayTerminalPeriodicTimeDifference20261207.md).
+
 Latest original Dickson branch-open regular inverse and finite free etale rank14^5 recovered; no proper cycle on original surface product after forgetting base. Odd algebraic relative determinant producer and localized physical DHR sectors remain distinct. [Original source reconciliation](https://github.com/chboishabba/dashi_agda/blob/e11b8377907cda460a38e8c36d1b62164c0efd25/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
 
 Latest six-lane odd relative tensor contraction under algebraic F/projector/metric inverse gives a sufficient generator on determinant motive scope; no actual odd algebraic tensor or Chow lift supplied. Generic Hodge lift and authentic DHR localized sectors distinct. [Source reconciliation](https://github.com/chboishabba/dashi_agda/blob/df6d323ceee5880e1678f887a12407a3ede9880b/Docs/roadmaps/ClayBSDYMRHOriginalSourceReverseSolve20261129.md).
