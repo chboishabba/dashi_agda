@@ -1,7 +1,7 @@
 // DASHI / Johl Brown: common Coxeter golden projection and phase-action audit.
 // Classical E8/Coxeter and Elser-Sloane model-set geometry retain prior art.
 // Reuses existing exceptional_e8_centralizer_transport.py matrices. Finite checks only.
-function audit(source){
+function audit(source,details=false){
 const assert=(x,msg)=>{if(!x)throw Error(msg)}, mod=x=>((x%3)+3)%3;
 const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
 const mm=(a,b)=>a.map(row=>b[0].map((_,j)=>row.reduce((s,v,k)=>s+v*b[k][j],0)));
@@ -149,7 +149,9 @@ for(const x of relative){assert(eq(tau(rot(x)),rot(tau(x)))&&eq(tau(neg(x)),neg(
  let shellWeld=0;
  for(const r of small){const fr=vec(F,r);assert(large.some(l=>eq(l,fr)),"golden inflation root shell");shellWeld++}
 
+if(details)return {forward,backward,roots:[...roots.values()],G,w,g,A,D,F};
 return {fibonacci_orders_mod_3k:orders,imaginary_structure:true,cyclotomic_rank:8,h4_reflection_checks:reflChecks,h4_generated:generated.size,golden_shell_weld:shellWeld,joint_chart_bijection:forward.size,quotient_linear_bijection:baseMap.size,ramified_square:true,golden_unit_commutes:true,roots:roots.size,golden_shell_multiplicities:counts,ternary_nonzero_fibres:classes.size,quotient_C5_fixed_nonzero:fixed,native_affine_C3_sign_commutations:ordinaryCommutations,twisted_C30_orbits:encode.size,orientation_base_count:ori.size,quotient_C5:B};
 }
 const fs=require('node:fs'),path=require('node:path');
-console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8')),null,2));
+module.exports={audit};
+if(require.main===module)console.log(JSON.stringify(audit(fs.readFileSync(path.join(__dirname,'exceptional_e8_centralizer_transport.py'),'utf8')),null,2));
