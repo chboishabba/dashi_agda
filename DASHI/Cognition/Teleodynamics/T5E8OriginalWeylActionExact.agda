@@ -12,6 +12,7 @@ import Data.Integer.Properties as Z
 open import Data.List.Base using (List; []; _∷_; _++_)
 open import Data.Product using (_,_)
 open import Data.Sum.Base using (inj₁; inj₂)
+open import Data.Maybe.Base using (just; nothing)
 open import Relation.Binary.PropositionalEquality using (cong; cong₂; sym; trans)
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8FreeModuleExact as F
 import DASHI.Cognition.Teleodynamics.T5Antipodal5E8IndexedBasisExact as B
@@ -8617,3 +8618,141 @@ squareLaw a = diagonalLaw (two a a) (squareSign9 a) (squareCheck a)
 fourthLaw : (a : Simple) (f : Module) (l : Coordinate) →
   wordAction (four a) f l ≡ (+ 81) * f l
 fourthLaw a = diagonalLaw (four a) (λ _ → + 81) (fourthCheck a)
+
+-- Literal Tits construction from the previously certified bracket:
+-- ad_T is three times ad for the unscaled Chevalley algebra.
+-- E18 = 18 I + 6 ad_T + ad_T², with ad_T³=0.
+-- epsilon(alpha,-alpha)=-1, so the middle exponential uses e_-alpha.
+negRoot : List ℤ → List ℤ
+negRoot [] = []
+negRoot (x ∷ xs) = (- x) ∷ negRoot xs
+
+oppositeCoordinate : Coordinate → Coordinate
+oppositeCoordinate (inj₂ h) = inj₂ h
+oppositeCoordinate (inj₁ i) with F.findRoot (negRoot (F.root i)) F.rootIndices
+... | just j = inj₁ j
+... | nothing = inj₁ i
+
+unitColumn : Coordinate → Sparse
+unitColumn i = (i , + 1) ∷ []
+
+ad3 : Coordinate → Sparse → Sparse
+ad3 = J.nested
+
+adCube : Coordinate → Coordinate → Sparse
+adCube a i = ad3 a (ad3 a (ad3 a (unitColumn i)))
+
+exp18 : Coordinate → Sparse → Sparse
+exp18 a xs = scaleSparse (+ 18) xs ++
+  (scaleSparse (+ 6) (ad3 a xs) ++ ad3 a (ad3 a xs))
+
+titsNumerator : Simple → Coordinate → Sparse
+titsNumerator a i = exp18 (simpleCoordinate a)
+  (exp18 (oppositeCoordinate (simpleCoordinate a))
+    (exp18 (simpleCoordinate a) (unitColumn i)))
+
+TitsRow : Simple → Set
+TitsRow a = J.all (λ i →
+  checkZero (difference (titsNumerator a i) (scaleSparse (+ 1944) (column a i))))
+    coordinates ≡ true
+
+NilpotentRow : Simple → Set
+NilpotentRow a = J.all (λ i →
+  J._and_ (checkZero (adCube (simpleCoordinate a) i))
+    (checkZero (adCube (oppositeCoordinate (simpleCoordinate a)) i)))
+      coordinates ≡ true
+
+tits0Check : TitsRow s0
+tits0Check = refl
+
+nilpotent0Check : NilpotentRow s0
+nilpotent0Check = refl
+
+tits1Check : TitsRow s1
+tits1Check = refl
+
+nilpotent1Check : NilpotentRow s1
+nilpotent1Check = refl
+
+tits2Check : TitsRow s2
+tits2Check = refl
+
+nilpotent2Check : NilpotentRow s2
+nilpotent2Check = refl
+
+tits3Check : TitsRow s3
+tits3Check = refl
+
+nilpotent3Check : NilpotentRow s3
+nilpotent3Check = refl
+
+tits4Check : TitsRow s4
+tits4Check = refl
+
+nilpotent4Check : NilpotentRow s4
+nilpotent4Check = refl
+
+tits5Check : TitsRow s5
+tits5Check = refl
+
+nilpotent5Check : NilpotentRow s5
+nilpotent5Check = refl
+
+tits6Check : TitsRow s6
+tits6Check = refl
+
+nilpotent6Check : NilpotentRow s6
+nilpotent6Check = refl
+
+tits7Check : TitsRow s7
+tits7Check = refl
+
+nilpotent7Check : NilpotentRow s7
+nilpotent7Check = refl
+
+titsCheck : (a : Simple) → TitsRow a
+titsCheck s0 = tits0Check
+titsCheck s1 = tits1Check
+titsCheck s2 = tits2Check
+titsCheck s3 = tits3Check
+titsCheck s4 = tits4Check
+titsCheck s5 = tits5Check
+titsCheck s6 = tits6Check
+titsCheck s7 = tits7Check
+
+nilpotentCheck : (a : Simple) → NilpotentRow a
+nilpotentCheck s0 = nilpotent0Check
+nilpotentCheck s1 = nilpotent1Check
+nilpotentCheck s2 = nilpotent2Check
+nilpotentCheck s3 = nilpotent3Check
+nilpotentCheck s4 = nilpotent4Check
+nilpotentCheck s5 = nilpotent5Check
+nilpotentCheck s6 = nilpotent6Check
+nilpotentCheck s7 = nilpotent7Check
+
+titsExact : (a : Simple) (i l : Coordinate) →
+  coefficient (titsNumerator a i) l ≡ (+ 1944) * matrix a i l
+titsExact a i l =
+  trans (differenceSound (titsNumerator a i) (scaleSparse (+ 1944) (column a i))
+    (J.allSound (λ k →
+      checkZero (difference (titsNumerator a k) (scaleSparse (+ 1944) (column a k))))
+      (titsCheck a) (complete i)) l)
+    (coeffScale (+ 1944) (column a i) l)
+
+nilpotentPositive : (a : Simple) (i l : Coordinate) →
+  coefficient (adCube (simpleCoordinate a) i) l ≡ + 0
+nilpotentPositive a i l =
+  checkZeroSound (adCube (simpleCoordinate a) i)
+    (J.andL (J.allSound (λ k →
+      J._and_ (checkZero (adCube (simpleCoordinate a) k))
+        (checkZero (adCube (oppositeCoordinate (simpleCoordinate a)) k)))
+      (nilpotentCheck a) (complete i))) l
+
+nilpotentNegative : (a : Simple) (i l : Coordinate) →
+  coefficient (adCube (oppositeCoordinate (simpleCoordinate a)) i) l ≡ + 0
+nilpotentNegative a i l =
+  checkZeroSound (adCube (oppositeCoordinate (simpleCoordinate a)) i)
+    (J.andR (J.allSound (λ k →
+      J._and_ (checkZero (adCube (simpleCoordinate a) k))
+        (checkZero (adCube (oppositeCoordinate (simpleCoordinate a)) k)))
+      (nilpotentCheck a) (complete i))) l
