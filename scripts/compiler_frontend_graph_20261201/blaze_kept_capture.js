@@ -40,7 +40,7 @@ function cfg(g){
 }
 function extract(log,{allowNoGraph=false}={}){
  need(Buffer.byteLength(log)<=64*1024*1024,"capture log bound");
- const records=[],skips=[],ids=new Set(),keys=new Map(),usedKeys=new Set();let done=null,pending=null;
+ const records=[],skips=[],ids=new Set(),keys=new Map(),usedKeys=new Set();let done=null,pending=null,lastFrame=null;
  function identity(rung,encoded){
   need(rung==="2-exit"||rung==="hf-u8","unexpected fixture");
   const name=unhex(encoded,4096).toString("utf8");
@@ -67,7 +67,7 @@ function extract(log,{allowNoGraph=false}={}){
    records.push({rung,name,record,text,table,tag,projection:data,g,cfg:typedCfg,itemKey:keys.get(rung+"\0"+name)});
    }else if(line.startsWith("HF_TABLE_V1\t")){
    need(!done,"table after completion");const f=line.split("\t"),last=records.at(-1);
-   need(f.length===4&&last&&last.itemKey!==undefined&&!last.coordinates&&last.rung===f[1]&&last.name===unhex(f[2],4096).toString("utf8"),"table/body identity");
+   need(lastFrame==="keep"&&f.length===4&&last&&last.itemKey!==undefined&&!last.coordinates&&last.rung===f[1]&&last.name===unhex(f[2],4096).toString("utf8"),"table/body identity");
    last.coordinates=unhex(f[3]);Coordinates.parse(last.coordinates.toString("utf8"));
   }else if(line.startsWith("HF_SKIP_V1\t")){
    need(!done,"skip after completion");const f=line.split("\t");need(f.length===4,"skip fields");
@@ -75,6 +75,7 @@ function extract(log,{allowNoGraph=false}={}){
   }else if(line.startsWith("HF_DONE_V1\t")){
    need(!done,"duplicate completion");let f=line.split("\t");need(f.length===4&&f.slice(1).every(v=>/^\d+$/.test(v)),"completion fields");done=f.slice(1).map(Number);
   }
+  if(line.startsWith("HF_"))lastFrame=line.startsWith("HF_KEEP_V1\t")?"keep":"other";
  }
  need(pending===null,"unpaired item key");
  need(keys.size===0||records.every(x=>x.itemKey!==undefined)&&keys.size===records.length,"incomplete same-run item keys");
