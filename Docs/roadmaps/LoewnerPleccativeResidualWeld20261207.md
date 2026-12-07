@@ -662,3 +662,132 @@ integrate original J+1 acquisition using the four-query consumer.
 Classical theory, Theodosiadis, Bishop/Murray and original directional
 authors retain separate attribution; DASHI contributes the observer
 weld and quantitative consumer acquisition. No ESD/CI changes.
+
+
+## I. Actual radial coefficient producer, certified inverse and J+1 receiver
+
+Reconciled actual original owners: BishopFactorDerivativeExact,
+BishopFactorDerivativeChainExact and BishopFactorDerivativeProductExact
+provide REAL division-free derivative operations; BishopPowerSeriesLocalChartExact
+keeps classical derivative transport separate. Do not falsely promote these
+to a complete complex primitive / inverse-function theorem.
+JPlusOne369FibreCarryHyperformalismExact, TriadicResidualRechartDynamics,
+BidiResidualApproximationExact and LeastCostConsumerClosingExperimentBidiExact
+already own chart succession, retained compatible fibres and consumer
+closure before cost comparison. Physical time is not chart depth.
+
+### Executable analytic producer on rational unit drivers
+
+For q(z)=alpha+sum_{k>=1} q_k z^k, q_k=-2 sum_j b_j ζ_j^(-k),
+and h(z)=sum_{n>=1} h_n z^n, h_1=1, the exact original equation
+q(z) z h'(z)=alpha h(z) gives
+
+  h_n = -sum_{k=1}^{n-1} (n-k) q_k h_(n-k) / ((n-1) alpha), n>=2.
+
+Since Re alpha=-B<0 the denominator never vanishes. The recurrence
+produces the Taylor coefficients of the actual unique normalized chart
+from Section H, not a fitted analytic surrogate. For Gaussian-rational
+unit drivers, positive rational weights and rational angular speed,
+each coefficient is exactly Gaussian-rational. General irrational inputs
+need interval or Bishop arithmetic transport, not rationalization.
+On |z|<=R=1/8 the bound |I(z)|<=2/5 yields |h(z)|<=5R/3.
+Cauchy estimates imply |h_n|<= (5R/3)/R^n. If u=|z|/R<1,
+for the degree-N truncation H_N,
+
+  |h(z)-H_N(z)| <= (5R/3) u^(N+1)/(1-u).
+
+The implemented producer uses |Re z|+|Im z| in place of |z| as an
+explicit rational upper bound. Evaluate H_N by exact Horner arithmetic.
+For |w|<3/128, the inverse g exists on the r0=1/32 chart as in Section H.
+For any candidate z in the closed r0 disk, the lower Lipschitz constant
+3/4 of h yields the a posteriori inverse certificate
+
+  |z-g(w)| <= (4/3)(|H_N(z)-w| + (5R/3)u^(N+1)/(1-u)).
+
+The producer uses bounded, dyadically rounded Picard iterations and
+checks every iterate remains inside the r0 disk. Certification depends
+on the final residual and domain, not a claim that a fixed number of
+iterations always suffices. Refuse inadmissible inputs; the returned
+error can be too large for a declared consumer. No false convergence
+promotion from two mutually agreeing truncations.
+
+Committed scripts/check_loewner_radial_certified.py: exact Fraction
+Gaussian-complex arithmetic and analytic remainder bound. ACTUAL local
+container Python execution of the same source in this turn:
+four source families (single stationary driver; two unequal opposite
+drivers; three unequal including (3+4i)/5; four equal axis drivers);
+96 degree-25 recurrence identities plus 92 degree-24 identities;
+12 inverse targets with certified error <10^-14 and overlapping
+independent degree-24/25 enclosures; symmetric m=4 support n=1 mod 4.
+The degree-24 and degree-25 evaluations share the same recurrence
+(they are not independent analytic proof systems).
+Independent local replay also actually executed 4225 original sorting
+parity/antipodal cases, 1185921 Lipschitz controls, both chart matrix
+products and induced metric. Earlier turn execution assertions are
+not retroactive receipts; these are the actually observed checks.
+No Agda or Lean executable in this container. No CI.
+
+### Actual consumer and residual receiver
+
+LoewnerJPlusOneAcquisitionExact.agda consumes the ORIGINAL Bidi.MeasuredFibre
+and Bidi.TwoMeasurementFibre, with prior=unit and the literal rational
+directional and antipodal consumers. It proves the first fibre can fail
+consumer closure using the original antiCollision, that the second
+measurement refines the first, and that the original paired separation
+closes every deterministic rational consumer. The retained acquired pair
+has its original chart index and uses J.nextChart; no semantic identity
+of depth and physical time.
+
+For real chart-adapted opposed readings with bounded errors e,f
+in coefficient sup norm, the actual Bishop receiver proves
+Near(x,u-v,e+f), by scalar triangle, differenceBound, and the original
+setoid antipodal exact readback. Its boundedSecond is an intersection
+of membership predicates in the original ResidualFibre owner, and
+boundedReceiver yields a Bidi.FibreRefines proof of the error ball.
+This is source-written without a compiler receipt. It does not identify
+the continuous Bishop setoid with propositional equality. No promotion
+of a bounded fibre to exact Bidi.PointIdentifies.
+
+### Noise-optimal opposed physical acquisition, rather than maximal waiting
+
+For any admitted w=h(x) with |w|<=M, let rho=exp(-Bt) and
+gamma=exp(-BH), H=pi/|a|. Take two actual physical observations
+at t and t+H, using the Cartesian directional observer Ctilde=M C N
+(where M in that notation is the coordinate matrix, not the radius).
+The estimate is
+
+  w_hat=R_t^-1 [ rho^-1 y_t - (gamma rho)^-1 y_(t+H) ].
+
+Using g-id bound A_d |w|^(d+1) from Section H, positive homogeneity
+and L<=4, if each physical observation has Euclidean error <=epsilon,
+
+  |w_hat-w| <= A rho^d + D/rho,
+  A=L A_d M^(d+1)(1+gamma^d),
+  D=epsilon(1+gamma^-1).
+
+This is a two-sample approximate inverse, not exact two-sample
+injectivity. It differs from the four-time exact separating theorem.
+For A,D>0 the unique unrestricted optimum on rho>0 is
+rho*=(D/(d A))^(1/(d+1)), obtained by differentiating the explicit bound.
+Restrict to rho<=1 and rho M<3r0/4; use an admitted smaller cap
+and clamp the optimum to that cap. If epsilon=0, the bound improves
+as rho decreases, without a finite exactness claim. If M=0 the state
+is already known. For a consumer Lipschitz constant Lq in chart
+coordinates, error <=Lq times this bound; for a threshold consumer,
+an interval separated from the threshold suffices. When a consumer
+cannot close, retain both measurements and use four-probe acquisition
+or additional warranted evidence. No cost claim without a declared
+measurement/time cost and comparison, per original costed owner.
+
+### Remaining controlling P0
+
+Actual complex primitive and Cauchy estimate kernel construction
+(including original radial boundary chart, not just numerical samples);
+formal real order and norm Lipschitz proof, rational-to-Bishop parity;
+machine acceptance of new chart and BIDI receiver modules;
+general irrational driver interval inputs and actual time exponential
+enclosures; physical four-observation runtime and original E8 selected
+reference-query integration; chordal global branches and boundary traces.
+The rational certified inverse now has a concrete source-specific
+producer and numerical error receipt; it is not a completed whole
+analytic theorem in Agda. No ESD changes or CI. Attribution as above.
