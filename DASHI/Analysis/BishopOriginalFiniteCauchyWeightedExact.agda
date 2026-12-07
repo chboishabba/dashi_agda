@@ -227,3 +227,61 @@ convLocal a a′ b b′ zero ea eb = *-cong (ea zero z≤) (eb zero z≤)
 convLocal a a′ b b′ (suc n) ea eb =
   +-cong (*-cong (ea zero z≤) (eb (suc n) (leRefl (suc n))))
     (convLocal (shift a) (shift a′) b b′ n (λ j p → ea (suc j) (s≤ p)) (λ j p → eb j (leStep p)))
+
+-- The second-head form is derived, rather than a second convolution.
+lastHead : ∀ a b n → conv a b (suc n) ≃ a (suc n) * b zero + conv a (shift b) n
+lastHead a b zero =
+  let open RP.ℝ-Solver in solve 4
+    (λ a b c d → a ⊗ d ⊕ b ⊗ c ⊜ b ⊗ c ⊕ a ⊗ d)
+    ≃-refl (a zero) (a 1) (b zero) (b 1)
+lastHead a b (suc n) =
+  ≃-trans (+-cong ≃-refl (lastHead (shift a) b n))
+    (let open RP.ℝ-Solver in solve 3
+      (λ x y z → x ⊕ (y ⊕ z) ⊜ y ⊕ (x ⊕ z))
+      ≃-refl (a zero * b (suc (suc n))) (a (suc (suc n)) * b zero)
+      (conv (shift a) (shift b) n))
+
+convComm : ∀ a b → conv a b ≈ conv b a
+convComm a b zero = RP.*-comm (a zero) (b zero)
+convComm a b (suc n) =
+  ≃-trans (+-cong (RP.*-comm (a zero) (b (suc n))) (convComm (shift a) b n))
+    (≃-symm (lastHead b a n))
+
+weightScale : ∀ r a → weight (scale r a) ≈ scale r (weight a)
+weightScale r a n = let open RP.ℝ-Solver in solve 3
+  (λ k r a → k ⊗ (r ⊗ a) ⊜ r ⊗ (k ⊗ a))
+  ≃-refl (N.natReal n) r (a n)
+
+weightUnit : weight unit ≈ nil
+weightUnit zero = weightZero unit
+weightUnit (suc n) = RP.*-zeroʳ (N.natReal (suc n))
+
+scaleZero : ∀ a → scale 0ℝ a ≈ nil
+scaleZero a n = RP.*-zeroˡ (a n)
+
+scaleOne : ∀ a → scale 1ℝ a ≈ a
+scaleOne a n = RP.*-identityˡ (a n)
+
+scaleScale : ∀ r s a → scale r (scale s a) ≈ scale (r * s) a
+scaleScale r s a n = let open RP.ℝ-Solver in solve 3
+  (λ r s x → r ⊗ (s ⊗ x) ⊜ (r ⊗ s) ⊗ x) ≃-refl r s (a n)
+
+-- Zero below the given degree. A positive-degree input cannot
+-- contribute to an outer power beyond the requested degree.
+BelowZero : Nat → Series → Set
+BelowZero k a = ∀ j → suc j ≤ k → a j ≃ 0ℝ
+
+convRaise : ∀ a b k → a zero ≃ 0ℝ → BelowZero k b → BelowZero (suc k) (conv a b)
+convRaise a b k a0 bz zero proof =
+  ≃-trans (*-cong a0 ≃-refl) (RP.*-zeroˡ (b zero))
+convRaise a b zero a0 bz (suc j) (s≤ ())
+convRaise a b (suc k) a0 bz (suc j) (s≤ (s≤ p)) =
+  ≃-trans (+-cong (*-cong a0 ≃-refl)
+    (convLocal (shift a) (shift a) b nil j
+      (λ _ _ → ≃-refl) (λ l l≤j → bz l (s≤ (leTrans l≤j p)))))
+    (≃-trans (+-cong (RP.*-zeroˡ (b (suc j))) (convZeroR (shift a) j))
+      (RP.+-identityˡ 0ℝ))
+  where
+  leTrans : ∀ {a b c} → a ≤ b → b ≤ c → a ≤ c
+  leTrans z≤ q = z≤
+  leTrans (s≤ p) (s≤ q) = s≤ (leTrans p q)
