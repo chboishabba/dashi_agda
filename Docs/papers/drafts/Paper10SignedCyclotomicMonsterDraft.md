@@ -14,6 +14,8 @@ The oriented ramified Weil pairing and signed conductor transports provide a com
 
 ### Original marked action, signed form and oriented arithmetic
 
+Latest #1579 fae2f434 recovers original spectral/source matrix transport, three-way exact window and written model-set completeness with 285 cross-coordinate controls. Native scalar order, topology, authentic marked Monster action and intertwiners remain. Exact anchor/cube sign recovery and special CM orientation do not give an algebraic lift in general. [Original source proof and reconciliation](https://github.com/chboishabba/dashi_agda/blob/d336eca539f3707036d09d625090bfde5067cf43/Docs/proofs/PortfolioShiftRowBilateral20261207.md).
+
 Latest #1579 99659349 and #1580 07cda3bb supply finite transported Chevalley/root and joint phase-action source; these are not authentic marked Monster intertwiners. The [relative exterior square](https://github.com/chboishabba/dashi_agda/blob/4a13daf23b6cb3f75e3f8f20a0239d99d3ef3868/Docs/roadmaps/ClaySixAngularHankel119DenseVariance20261207.md) is orientation-even; a sign-sensitive determinant generator and original source action must be retained. No classification or VOA closure inferred.
 
 The [actual marked source gate #1545](https://github.com/chboishabba/dashi_agda/pull/1545) reports ATLAS C²=-I,D³=I, C^tJC=-J,D^tJD=J. Thus strict-symplectic-only admission is too narrow. For any invertible U, C'=U^-1 C U and J'=U^t J U imply C'^t J' C'=mJ' from C^tJC=mJ, preserving the same multiplier and actual central cocycle. The finite intertwiner check is not authentic Monster-side word correspondence. [Proof §9](../../proofs/PortfolioRelativeObservationWindowWeld20261207.md).
