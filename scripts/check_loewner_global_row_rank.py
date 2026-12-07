@@ -67,11 +67,11 @@ class RowOracle:
         # Verify a global graph certificate using the original rational field.
         # No equivariance is assumed solely from the initial pair.
         if any(not zero(v) for v in T*S.Matrix(self.x)-S.Matrix(self.y)):return False
-        a,b=self.vs[:2];tx=T*S.Matrix([a,b]);sub=dict(zip((a,b),tx))
+        a,b=self.vs[-4:-2];tx=T*S.Matrix([a,b]);sub=dict(zip((a,b),tx))
         FD=S.Matrix([f.subs(sub,simultaneous=True) for f in self.F])
         DD=self.D.subs(sub,simultaneous=True)
         diff=FD*self.D-T*S.Matrix(self.F)*DD
-        if not all(S.Poly(S.expand(f),a,b,domain=self.K).is_zero for f in diff):return False
+        if not all(S.Poly(S.expand(f),*self.vs[:-4],a,b,domain=self.K).is_zero for f in diff):return False
         if T not in self.graphs:self.graphs.append(T)
         return True
 
@@ -80,7 +80,7 @@ class RowOracle:
         if key in self.memo:return self.memo[key]
         if any(row_matrix(A)==row_matrix(B)*T for T in self.graphs):
             self.memo[key]=True;return True
-        a,b,c,d=self.vs;p=A[0]*a+A[1]*b-B[0]*c-B[1]*d;L=[]
+        a,b,c,d=self.vs[-4:];p=A[0]*a+A[1]*b-B[0]*c-B[1]*d;L=[]
         for k in range(self.depth+1):
             p=S.Poly(p,*self.vs,domain=self.K).as_expr()
             if not zero(p.subs(self.pt)):self.memo[key]=False;return False
