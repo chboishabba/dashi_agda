@@ -2242,5 +2242,33 @@
     "verification": "local rational controls; inherited analytical hypotheses, independent formal acceptance pending",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P78MixedRoughHalo": {
+    "proof": "Docs/physics/YMClayTerminalMixedRoughHalo20261208.md",
+    "status": "conditional",
+    "remaining": "same-law regular/retained activation and physical exponent",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P79CoherentDualCuts": {
+    "proof": "Docs/physics/YMClayTerminalCoherentDualCuts20261208.md",
+    "status": "conditional",
+    "remaining": "actual low-order coherent cut violations, physical scale",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P80TerminalRootWitness": {
+    "proof": "Docs/physics/YMClayTerminalRootWitness20261208.md",
+    "formal": "DASHI/Physics/YangMills/BalabanTerminalRootWitnessChargeExact.agda",
+    "regression": "scripts/check_ym_terminal_root_witness.py",
+    "scriptBlob": "eb37298326681ddcf659b6536f648dec7fb09259",
+    "formalBlob": "b8a97590c3b4ba38e0cfcb7f359c678e44bab849",
+    "exactChecks": 591,
+    "status": "conditional",
+    "scope": "distinct terminal-root geometric witness charging and same-law higher-relative joint events at admitted depth",
+    "remaining": "actual low-order coherent rows, nongeometric chart failures, physical-scale running, growing Gram, common annular exclusion, native correspondence",
+    "verification": "finite local Python/SymPy checks, visual inspection, Agda source-written pending kernel; inherited analysis not independently accepted",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
