@@ -51,3 +51,47 @@ tightExcludesOutside {n} assign extra inj fresh =
 -- enumerations of distinct cells and distinct digits, and transport the
 -- completion's all-different condition to the indexed injection above.
 -- The cardinality theorem alone does not manufacture that native adapter.
+
+-- Concrete receiver from an all-different completion and an enumerated cut.
+-- The neighbourhood membership witness is supplied for each enumerated
+-- cell by the live-graph adapter. It is not a separate matching oracle.
+module CutReceiver (Cell Digit : Set)
+  (assign : Cell → Digit)
+  (allDifferent : Injective _≡_ _≡_ assign) where
+
+  module Enumerated {m k : Nat}
+    (cellAt : Fin m → Cell)
+    (cellDistinct : Injective _≡_ _≡_ cellAt)
+    (digitAt : Fin k → Digit)
+    (member : (i : Fin m) → Σ (Fin k) (λ d → assign (cellAt i) ≡ digitAt d))
+    where
+
+    encoded : Fin m → Fin k
+    encoded i = proj₁ (member i)
+
+    encodedInjective : Injective _≡_ _≡_ encoded
+    encodedInjective {i} {j} same =
+      cellDistinct (allDifferent
+        (trans (proj₂ (member i))
+          (trans (cong digitAt same) (sym (proj₂ (member j))))))
+
+    deficiency : k < m → ⊥
+    deficiency fewer = deficientImpossible fewer encoded encodedInjective
+
+  module Tight {m : Nat}
+    (cellAt : Fin m → Cell)
+    (cellDistinct : Injective _≡_ _≡_ cellAt)
+    (digitAt : Fin m → Digit)
+    (member : (i : Fin m) → Σ (Fin m) (λ d → assign (cellAt i) ≡ digitAt d))
+    where
+
+    module E = Enumerated cellAt cellDistinct digitAt member
+
+    outsideExclusion : (outside : Cell) →
+      (∀ i → outside ≡ cellAt i → ⊥) →
+      (d : Fin m) → assign outside ≡ digitAt d → ⊥
+    outsideExclusion outside distinct d assigned =
+      tightExcludesOutside E.encoded d E.encodedInjective
+        (λ i equal → distinct i (allDifferent
+          (trans assigned
+            (trans (cong digitAt equal) (sym (proj₂ (member i)))))))
