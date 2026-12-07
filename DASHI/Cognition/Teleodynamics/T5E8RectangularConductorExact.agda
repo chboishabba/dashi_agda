@@ -144,3 +144,36 @@ normalizedPhaseFactors : ∀ l p x y → H.digits4 (P.depth l) x ≡ H.digits4 (
     C.phase (H.map4 (Normalized l) p) x + height l * k)
 normalizedPhaseFactors l p x y eq = C.phaseFactors (height l) (P.depth l)
   (H.map4 (Normalized l) p) (normalizedConductor l p) x y eq
+
+-- Every admitted common-modulus covector has an actual rectangular
+-- label, including the odd-depth horizontal divisibility constraint.
+reopenRow : ∀ l p → C.RowConductor (height l) (P.depth l) p →
+  Σ R.Pair (λ q → Normalized l q ≡ p)
+reopenRow (P.even j) p condition = p , refl
+reopenRow (P.odd j) (a , b) condition with oddNecessary j a b condition
+... | k , eq = (k , b) , cong (λ x → x , b) (sym eq)
+
+reopenRows : ∀ l p → C.Conductor (height l) (P.depth l) p →
+  Σ (H.Four R.Pair) (λ q → H.map4 (Normalized l) q ≡ p)
+reopenRows l (H.four a b c d) (ca , (cb , (cc , cd)))
+  with reopenRow l a ca | reopenRow l b cb | reopenRow l c cc | reopenRow l d cd
+... | i , ei | j , ej | k , ek | m , em rewrite ei | ej | ek | em =
+  H.four i j k m , refl
+
+-- The normalized character is now read as an actual original E8
+-- metric covector, not an unrelated index-space phase.
+metricLabel : P.Level → H.Four R.Pair → H.Lattice
+metricLabel l p = D.labelLattice (H.map4 (Normalized l) p)
+
+metricLabelPhase : ∀ l p x →
+  D.metric (metricLabel l p) x ≡ C.phase (H.map4 (Normalized l) p) x
+metricLabelPhase l p x =
+  trans (sym (D.metricPhase (metricLabel l p) x))
+    (cong (λ q → C.phase q x) (D.labelsRight (H.map4 (Normalized l) p)))
+
+metricLabelFactors : ∀ l p x y → H.digits4 (P.depth l) x ≡ H.digits4 (P.depth l) y →
+  Σ ℤ (λ k → D.metric (metricLabel l p) y ≡
+    D.metric (metricLabel l p) x + height l * k)
+metricLabelFactors l p x y eq with normalizedPhaseFactors l p x y eq
+... | k , proof = k , trans (metricLabelPhase l p y)
+  (trans proof (cong (λ z → z + height l * k) (sym (metricLabelPhase l p x))))
