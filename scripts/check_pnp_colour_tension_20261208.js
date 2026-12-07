@@ -1,11 +1,12 @@
 // Johl Brown / DASHI: graph colouring -> nowhere-zero F3 tension -> original signed syndrome. Classical chromatic/tension correspondence; source rank convention inherited.
 function tension(){
  const ck=(p,m)=>{if(!p)throw Error(m)},mod=x=>(x%3+3)%3;
- function chart(n,E){
+ function chart(n,E,preferredRoots=[]){
   ck(Number.isSafeInteger(n)&&n>=1&&E.every(e=>Array.isArray(e)&&e.length===2&&e.every(v=>Number.isSafeInteger(v)&&v>=0&&v<n)&&e[0]!==e[1]),"graph");
+  ck(Array.isArray(preferredRoots)&&preferredRoots.every(v=>Number.isSafeInteger(v)&&v>=0&&v<n),"root inventory");
   const adj=Array.from({length:n},()=>[]);E.forEach(([u,v],i)=>{adj[u].push([v,i,1]);adj[v].push([u,i,-1])});
   const root=Array(n).fill(-1),P=Array.from({length:n},()=>new Map()),tree=[],roots=[];
-  for(let s=0;s<n;s++)if(root[s]<0){root[s]=s;roots.push(s);let Q=[s];for(let j=0;j<Q.length;j++){let u=Q[j];for(let [v,i,d] of adj[u])if(root[v]<0){root[v]=s;P[v]=new Map(P[u]);P[v].set(i,d);tree.push(i);Q.push(v)}}}
+  for(let s of [...preferredRoots,...Array.from({length:n},(_,i)=>i)])if(root[s]<0){root[s]=s;roots.push(s);let Q=[s];for(let j=0;j<Q.length;j++){let u=Q[j];for(let [v,i,d] of adj[u])if(root[v]<0){root[v]=s;P[v]=new Map(P[u]);P[v].set(i,d);tree.push(i);Q.push(v)}}}
   const ts=new Set(tree),chords=E.map((_,i)=>i).filter(i=>!ts.has(i));
   const C=chords.map(i=>{let [u,v]=E[i],r=Array(E.length).fill(0);r[i]=1;for(let [j,d] of P[v])r[j]=mod(r[j]-d);for(let [j,d] of P[u])r[j]=mod(r[j]+d);return r});
   const diff=x=>E.map(([u,v])=>mod(x[v]-x[u]));
@@ -118,13 +119,19 @@ function tension(){
    }}
   // Actual E8 address convention, centered digit 1, LST first.
   for(let n=0;n<=8;n++)for(let i=0;i<3**n;i++){let k=i,t=Array.from({length:n},()=>{let a=k%3-1;k=Math.floor(k/3);return a});ck(t.reduce((s,a,j)=>s+(a+1)*3**j,0)===i,"rank roundtrip");rankChecks++}
-  let grid=[];for(let i=0;i<27;i++)for(let j=0;j<3;j++)if(Math.floor(i/3**j)%3<2)grid.push([i,i+3**j]);
-  let G=chart(27,grid),x=Array.from({length:27},(_,i)=>mod(i%3+Math.floor(i/3)%3+Math.floor(i/9)));ck(G.valid(x)&&G.consistent(G.diff(x)),"original 27 grid colouring");
+  let grids=[];for(let depth of [3,4]){let size=3**depth,anchor=(size-1)/2,grid=[];
+   for(let i=0;i<size;i++)for(let j=0;j<depth;j++)if(Math.floor(i/3**j)%3<2)grid.push([i,i+3**j]);
+   let G=chart(size,grid,[anchor]),x=Array.from({length:size},(_,i)=>mod(Array.from({length:depth},(_,j)=>Math.floor(i/3**j)%3).reduce((s,a)=>s+a,0)));
+   ck(G.roots.length===1&&G.roots[0]===anchor&&G.valid(x)&&G.consistent(G.diff(x)),"original centered grid colouring");
+   ck(G.lift(G.diff(x),[x[anchor]]).every((v,i)=>v===x[i]),"centered anchor readback");
+   grids.push({depth,vertices:size,edges:grid.length,anchor,cycleRank:G.chords.length});
+  }
+  let e4=[];for(let u=0;u<5;u++)for(let v=u+1;v<5;v++)e4.push([u,v]);let four=dualCount(chart(5,e4.slice(0,8)),100000);ck(four.status==="COUNT"&&four.states==="81"&&four.anchor==="40","four dual trit anchor");
   let c5=Array.from({length:5},(_,i)=>[i,(i+1)%5]),gm=[...c5,...c5.flatMap(([i,j])=>[[i,j+5],[j,i+5]]),...Array.from({length:5},(_,i)=>[i+5,10])],T=chart(11,gm),res=count(T,3000000,"tree");ck(res.status==="EMPTY","GM");
   const rows=[];let treeProof;for(let B of [2,3,4]){let F=treeSystem(T),r=A.saturate(T.tree.length,F,B,5000000);A.replay(T.tree.length,F,B,A.trim(r));rows.push({B,status:r.status,rank:r.rank,work:r.work,lines:r.lines.length,retained:A.trim(r).lines.length});if(r.status==="EMPTY")treeProof=A.trim(r)}
   ck(rows[1].status==="NO_REFUTATION_AT_CAP"&&rows[2].status==="EMPTY","strict degree invariance");
   let original=A.trim(A.saturate(T.n,A.graph(T.n,T.E),4,3000000)),transported={toVertex:transport(A,T,4,treeProof,"tree-to-vertex"),toTree:transport(A,T,4,original,"vertex-to-tree")};let dual=dualCount(T,5000000);ck(dual.status==="COUNT"&&dual.count==="0","GM dual exact");ck(count(T,0).status==="UNKNOWN"&&dualCount(T,0).status==="UNKNOWN","cap");
-  return {graphs,points,reopens,dpChecks,dualChecks,rankChecks,grid:{vertices:27,edges:grid.length,cycleRank:G.chords.length},GM:{tree:res,rows,dual,transported},status:"PASS"};
+  return {graphs,points,reopens,dpChecks,dualChecks,rankChecks,grids,fourDual:four,GM:{tree:res,rows,dual,transported},status:"PASS"};
  }
  return {chart,count,dualCount,treeSystem,transport,campaign};
 }
