@@ -4,6 +4,8 @@ module DASHI.Algebra.Quantum.ShorNativeReciprocalSubstitutionExact where
 -- on the ACTUAL modulus, not from finite sampling of coefficient pairs.
 -- All evaluation and remainder operations stay in the same reduced list.
 open import DASHI.Core.Prelude
+import DASHI.Core.GovernedDiagramCore as G
+import Agda.Builtin.Bool as ChartBool
 open import Data.List.Base using (length; replicate; _++_; allFin; map; cartesianProductWith)
 import Data.List.Properties as LP
 open import Data.List.Membership.Propositional using (_∈_)
@@ -2277,6 +2279,63 @@ module AtDimension (n : Nat) where
             pr (predLe (FinP.toℕ<n a)) (predLe (FinP.toℕ<n b)) eq))
           (UniqueP.allFin⁺ (suc t)))
 
+
+      -- Reuse the canonical governed-square owner, with actual bounded
+      -- residue input and the already constructed half representative.
+      -- The bottom path is the original square index, not a new observer.
+      halfChart : Fin.Fin p → Fin.Fin (suc t)
+      halfChart x with halfRepresentative (Fin.toℕ x) (FinP.toℕ<n x)
+      ... | y , bound , same = Fin.fromℕ< (s≤s bound)
+
+      halfChartCommutes : ∀ x →
+        plusIndex (Fin.toℕ (halfChart x)) ≡ plusIndex (Fin.toℕ x)
+      halfChartCommutes x with halfRepresentative (Fin.toℕ x) (FinP.toℕ<n x)
+      ... | y , bound , same =
+        trans (cong plusIndex (FinP.toℕ-fromℕ< (s≤s bound))) (sym same)
+
+      squareChart : G.GovernedSquare
+      squareChart = record
+        { A = Fin.Fin p
+        ; B = Fin.Fin (suc t)
+        ; C = Nat
+        ; D = Nat
+        ; top = halfChart
+        ; left = Fin.toℕ
+        ; right = λ y → plusIndex (Fin.toℕ y)
+        ; bottom = plusIndex
+        ; Commutes = λ x → plusIndex (Fin.toℕ (halfChart x)) ≡ plusIndex (Fin.toℕ x)
+        ; Residual = λ x → Fin.Fin p
+        ; comparisonNeverMeansTruth = ChartBool.true
+        ; residualPromotesTruth = ChartBool.false
+        }
+
+      squareChartWitness : G.CommutingSquareWitness squareChart
+      squareChartWitness = G.commutingSquareWitness halfChartCommutes
+
+      squareChartBoundary : G.CanonicalGovernanceBoundary squareChart
+      squareChartBoundary = G.canonicalGovernanceBoundary refl refl
+
+      -- Reverse path: equality of square observations determines the
+      -- exact same lower representative, by prime half-injectivity.
+      halfChartReflects : Prime.Prime p → ∀ x y →
+        plusIndex (Fin.toℕ x) ≡ plusIndex (Fin.toℕ y) →
+        halfChart x ≡ halfChart y
+      halfChartReflects pr x y same = FinP.toℕ-injective
+        (halfSquareInjective t _ _ pr
+          (predLe (FinP.toℕ<n (halfChart x)))
+          (predLe (FinP.toℕ<n (halfChart y)))
+          (trans (halfChartCommutes x) (trans same (sym (halfChartCommutes y)))))
+
+      halfChartPreserves : ∀ x y → halfChart x ≡ halfChart y →
+        plusIndex (Fin.toℕ x) ≡ plusIndex (Fin.toℕ y)
+      halfChartPreserves x y same = trans (sym (halfChartCommutes x))
+        (trans (cong (λ k → plusIndex (Fin.toℕ k)) same) (halfChartCommutes y))
+
+      -- Every downstream weighted observer follows the same square.
+      halfChartConsumer : ∀ {Y : Set} (observe : Nat → Y) x →
+        observe (plusIndex (Fin.toℕ (halfChart x))) ≡
+        observe (plusIndex (Fin.toℕ x))
+      halfChartConsumer observe x = cong observe (G.commutes squareChartWitness x)
 
       -- The pure arithmetic residual can now be supplied binwise;
       -- no separate permutation or decision-completeness premise.
