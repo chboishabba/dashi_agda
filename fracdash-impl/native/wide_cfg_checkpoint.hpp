@@ -38,7 +38,7 @@ class Session{
     // before publication. Do not serialize an unverified endpoint.
     void accept(L::Macro m){
         require(records_.size()<maxMacros&&m.segments.size()<=maxSegments-segments_,"wide path limit");
-        const Nat nextClock=clock_+m.clock;
+        Nat nextClock=clock_+m.clock;
         require(width(nextClock),"wide clock limit");
         for(const auto& w:m.segments)require(w.repeats>0&&width(w.repeats),"wide repeat limit");
         for(const auto& v:m.endpoint.lanes)require(v.digits().size()<=maxDigits,"wide valuation limit");
@@ -47,7 +47,7 @@ class Session{
         const auto count=m.segments.size();
         records_.emplace_back(std::move(m.segments),m.halted);
         state_=std::move(m.endpoint);observed_=std::move(next);
-        clock_=nextClock;segments_+=count;
+        clock_=std::move(nextClock);segments_+=count;
     }
     L::Macro replay(const G::State& s,const Record& r)const{
         Nat cost=0;for(const auto& w:r.first)cost+=2*w.repeats;
@@ -102,6 +102,14 @@ public:
     }
     W::Bytes encode()const{
         auto lim=limits();W::Word w{0,1,-1};auto n=[&](const Nat& x){nat(w,x,lim);};
+        // Retain the literal ordered rule table, not just a compiler label.
+        // A changed unused rule must also invalidate this checkpoint.
+        const auto& table=layout_.base.rules;
+        n(table.controls);n(table.scratch+1);n(table.rules.size());
+        for(const auto& rule:table.rules){
+            n(rule.source);n(rule.target);n(rule.delta.size());
+            for(const auto& d:rule.delta){n(d.lane);n(d.count);n(d.consume?1:0);}
+        }
         n(records_.size());
         for(const auto& r:records_){
             w.push_back(r.second?1:0);n(r.first.size());
@@ -132,6 +140,13 @@ public:
                   bytes[5]?L::Packing::padded:L::Packing::dense);
         auto lim=limits();auto w=W::unpack(W::Bytes(bytes.begin()+10+len,bytes.end()),lim);
         W::Cursor c{w,lim};require(c.take()==0&&c.take()==1&&c.take()==-1,"wide trace schema");
+        const auto& table=h.layout_.base.rules;
+        require(c.nat()==table.controls&&c.nat()==table.scratch+1&&c.nat()==table.rules.size(),"wide rule table shape");
+        for(const auto& rule:table.rules){
+            require(c.nat()==rule.source&&c.nat()==rule.target&&c.nat()==rule.delta.size(),"wide rule identity");
+            for(const auto& d:rule.delta)
+                require(c.nat()==d.lane&&c.nat()==d.count&&c.nat()==(d.consume?1:0),"wide delta identity");
+        }
         auto count=small(c,maxMacros);
         while(count--){
             require(!h.stopped(),"trace after terminal");
