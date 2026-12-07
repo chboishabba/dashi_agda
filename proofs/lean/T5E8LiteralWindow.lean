@@ -77,16 +77,14 @@ theorem K_physical (x : R8) : K (physical x) = s • physical x := by
   funext i
   simp [physical]
   have hn : s ≠ 0 := ne_of_gt s_pos
-  field_simp
-  <;> nlinarith [s_sq]
+  field_simp [hn] <;> nlinarith [congrArg (fun t : ℝ => t * x i) s_sq]
 
 theorem K_internal (x : R8) : K (internal x) = (-s) • internal x := by
   rw [internal,K_smul,K_sub,K_smul,K_square]
   funext i
   simp [internal]
   have hn : s ≠ 0 := ne_of_gt s_pos
-  field_simp
-  <;> nlinarith [s_sq]
+  field_simp [hn] <;> nlinarith [congrArg (fun t : ℝ => t * x i) s_sq]
 
 theorem internal_fixed (x : R8) (h : K x = (-s) • x) : internal x = x := by
   unfold internal
@@ -139,8 +137,7 @@ theorem internal_inflate (x : R8) :
     rw [K_square]
     funext i
     simp
-    field_simp [ne_of_gt s_pos]
-    <;> nlinarith [s_sq]
+    field_simp [ne_of_gt s_pos] <;> nlinarith [congrArg (fun t : ℝ => t * x i) s_sq]
   rw [h]
   funext i
   simp
@@ -156,6 +153,14 @@ theorem window_iff_original (y : R8) :
     exact ⟨u,(rootCell_iff_voronoi u).mp h,e⟩
   · rintro ⟨u,h,e⟩
     exact ⟨u,(rootCell_iff_voronoi u).mpr h,e⟩
+
+theorem window_iff_finite (y : R8) :
+    Window y ↔ ∃ u : R8, FiniteCell u ∧ internal u = y := by
+  constructor
+  · rintro ⟨u,h,e⟩
+    exact ⟨u,(finiteCell_iff_rootCell u).mpr h,e⟩
+  · rintro ⟨u,h,e⟩
+    exact ⟨u,(finiteCell_iff_rootCell u).mp h,e⟩
 
 theorem window_internal (y : R8) (h : Window y) : internal y = y := by
   obtain ⟨u,hu,rfl⟩ := h
