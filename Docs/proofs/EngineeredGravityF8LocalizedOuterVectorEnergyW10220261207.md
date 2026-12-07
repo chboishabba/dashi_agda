@@ -1,4 +1,4 @@
-# W102 — Localized outer multiplier, uniform transverse material energy and non-turning normal charts (2026-1207)
+# W102 — Localized outer multiplier, uniform transverse material energy and non-turning normal charts (2026-12-07)
 
 Entry #1547 ff4c514fa7418be332ca0cd376458b7827050c1a. Reopened original material/boundary/divtrace 02de72db39ea27abb598d0f586399f9d1ce3e839, W97 outer/subsidiary proof 3c84f69aaceb2b613ca080abf1986e778c7da835, W101 0982d280d43223e0ee70370bb9fd494b0f32c430. Original normal operator W95/W100 retained. Prior art: Kreiss–Winicour, Problems which are well posed in a generalized sense with applications to the Einstein equations, CQG 23 (2006), doi:10.1088/0264-9381/23/16/S07; Kreiss–Reula–Sarbach–Winicour, Well-posed initial-boundary value problem for the harmonic Einstein equations using energy estimates, CQG 24 (2007), doi:10.1088/0264-9381/24/23/017; same authors, Boundary Conditions for Coupled Quasilinear Wave Equations with Application to Isolated Systems, CMP (2009), doi:10.1007/s00220-009-0788-2; Babiuc–Kreiss–Winicour, Constraint-preserving Sommerfeld conditions for the harmonic Einstein equations, PRD 75 (2007), doi:10.1103/PhysRevD.75.044002. Literature metadata/abstracts inspected, not a claim to import a theorem about this material wall. Localized multiplier, triangular hierarchy, ODE flux correction and exponential dichotomy are classical. New work is explicit F8 coupling/coefficients and boundary signs. Written analysis not formalized.
 
@@ -43,11 +43,11 @@ Exact D Bm=diag(8K,-6w). Here w,K>0 on slab. To extend the simple shifted wall c
 
 Let W=|z|+k, k>=0, gamma=Re z, frozen t in [1,1.05]. Consider any of these regions with fixed separation eta>0:
  (a) gamma>=eta W; or
- (b) |Im z| >= (max_[0,d] N/a+eta) k, k>0,
+ (b) |Im z| >= (max_[0,d] N/a+eta) k, including k=0 directly,
 with gamma>=Gamma>0, W sufficiently large. Region (b) includes the strictly propagating whole collar and, together with (a), |z|/k sufficiently large and k=0. On these regions
  lambda(n)=sqrt(z²/N²+k²/a²), Re lambda>0,
  c W<=|lambda|<=C W, Re lambda>=c gamma, |lambda'/lambda|<=C.
-Proof: for (a) use product (z/N+i k/a)(z/N-i k/a), each factor >=gamma/N; for (b) use the positive speed separation in imaginary parts and compare |z|+k. Re lambda>=gamma/N since adding a nonnegative real number to (z/N)^2 increases the real part of its square root in the right branch (or by the explicit formula); derivative by differentiating lambda². The original normal equation is P_nn=lambda² P+R P+D_n P_n+f with ||R||<=C W, ||D_n||<=C. Set a_+=(P+P_n/lambda)/2, a_-=(P-P_n/lambda)/2. Direct derivative yields
+Proof: for (a) use product (z/N+i k/a)(z/N-i k/a), each factor >=gamma/N; for (b) with k>0 use the positive speed separation in imaginary parts and compare |z|+k; for k=0 lambda=z/N exactly. Re lambda>=gamma/N since adding a nonnegative real number to (z/N)^2 increases the real part of its square root in the right branch (or by the explicit formula); derivative by differentiating lambda². The original normal equation is P_nn=lambda² P+R P+D_n P_n+f with ||R||<=C W, ||D_n||<=C. Set a_+=(P+P_n/lambda)/2, a_-=(P-P_n/lambda)/2. Direct derivative yields
  a_+'=lambda a_++C_+(a_+,a_-)+f/(2lambda),
  a_-'=-lambda a_-+C_-(a_+,a_-)-f/(2lambda),
 where coefficients C_± bounded independently of W by the estimates above. This uses literal normal equation, not replace curved transfer by a flat dispersion relation.
