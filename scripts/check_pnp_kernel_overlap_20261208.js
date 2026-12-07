@@ -5,10 +5,10 @@ function overlapAcquire(m,rows,caps,partition=null){
  ck(Number.isSafeInteger(m)&&m>=0&&Array.isArray(rows)&&["work","cells"].every(k=>Number.isSafeInteger(caps[k])&&caps[k]>=0)&&(caps.goal??"witness")==="witness","parameters");
  const dmax=caps.overlapRank??4,cmax=caps.overlapCycles??3;
  ck(Number.isInteger(dmax)&&dmax>=1&&dmax<=5&&Number.isInteger(cmax)&&cmax>=0&&cmax<=12,"limits");
- let work=0,cells=0,blocks=0,cycles=0,trials=0,maxChart=0;
+ let work=0,cells=0,blocks=0,cycles=0,peakCycles=0,trials=0,maxChart=0;
  const pay=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.work-work)throw stop;work+=k};
  const reserve=k=>{if(!Number.isSafeInteger(k)||k<0||k>caps.cells-cells)throw stop;cells+=k};
- const done=(status,extra={})=>({status,work,cells,blocks,cycles,trials,maxChart,...extra});
+ const done=(status,extra={})=>({status,work,cells,blocks,cycles,peakCycles,trials,maxChart,...extra});
  try{
   const r=rows.length;pay(1+m+r);reserve(m+r);
   const cols=Array.from({length:m},()=>[]);
@@ -20,9 +20,11 @@ function overlapAcquire(m,rows,caps,partition=null){
    const by=new Map();for(let j=0;j<m;j++){const scope=cols[j].map(t=>t[0]),key=scope.join(",");pay(1+key.length+scope.length);reserve(1+key.length+scope.length);if(!by.has(key))by.set(key,{scope,ids:[]});by.get(key).ids.push(j)}
    // Process maximal supports first. A smaller support may be absorbed into
    // a containing chart without changing its coordinate carrier or duplicating occurrences.
-   const types=[...by.values()].sort((a,b)=>{pay(1);return b.scope.length-a.scope.length}),charts=[];
-   for(const t of types){let parent=null;for(const g of charts){pay(1+t.scope.length*(g.scope.length+1));if(t.scope.every(i=>g.scope.includes(i))){parent=g;break}}
-    if(parent){pay(t.ids.length);for(const j of t.ids)parent.ids.push(j)}else charts.push(t)}
+   const types=[...by.values()].sort((a,b)=>{pay(1);return b.scope.length-a.scope.length}),charts=[],index=new Map();
+   for(const t of types){let candidates=null;
+    for(let i of t.scope){pay(1);let a=index.get(i)??[];if(candidates===null||a.length<candidates.length)candidates=a}
+    let parent=null;for(const g of candidates??charts.slice(0,1)){pay(1+t.scope.length*(g.scope.length+1));if(t.scope.every(i=>g.scope.includes(i))){parent=g;break}}
+    if(parent){pay(t.ids.length);for(const j of t.ids)parent.ids.push(j)}else{charts.push(t);for(const i of t.scope){pay(1);reserve(1);if(!index.has(i))index.set(i,[]);index.get(i).push(t)}}}
    groups=charts.map(g=>g.ids)
   }
   blocks=groups.length;
@@ -45,14 +47,16 @@ function overlapAcquire(m,rows,caps,partition=null){
   for(let b=0;b<blocks;b++)for(let l=0;l<tables[b].d;l++){const v=blocks+tables[b].scope[l],e=edges.length;pay(1);reserve(5);edges.push({b,v,l});adj[b].push(e);adj[v].push(e)}
   const other=(u,e)=>edges[e].b===u?edges[e].v:edges[e].b;
   // Iterative DFS forest; cut precisely the non-tree incidences. No recursion stack dependency.
-  const par=Array(V).fill(-2),pe=Array(V).fill(-1),order=[],roots=[],cut=[],tree=new Uint8Array(edges.length);reserve(4*V+edges.length);
-  for(let u=0;u<V;u++){pay(1);if(par[u]!==-2)continue;par[u]=-1;roots.push(u);let stack=[u];while(stack.length){let x=stack.pop();order.push(x);for(let e of adj[x]){pay(1);let y=other(x,e);if(par[y]!==-2)continue;par[y]=x;pe[y]=e;tree[e]=1;stack.push(y)}}}
-  for(let e=0;e<edges.length;e++){pay(1);if(!tree[e])cut.push(e)}cycles=cut.length;if(cycles>cmax)return done("UNKNOWN",{reason:"cycle budget"});
-  const children=Array.from({length:V},()=>[]);reserve(V+edges.length);for(let u of order)if(par[u]>=0)children[par[u]].push(u);
-  const digit=(t,l)=>Math.floor(t/3**l)%3;
-  for(let trial=0;trial<3**cycles;trial++){trials++;pay(1+V+edges.length);reserve(3*V+edges.length);
-   const val=new Int8Array(edges.length).fill(-1);let code=trial;for(let e of cut){val[e]=code%3;code=Math.floor(code/3)}
-   const msg=Array(V),witness=Array(V);let ok=true;
+  const par=Array(V).fill(-2),pe=Array(V).fill(-1),owner=Array(V).fill(-1),components=[],tree=new Uint8Array(edges.length);reserve(5*V+edges.length);
+  for(let u=0;u<V;u++){pay(1);if(par[u]!==-2)continue;par[u]=-1;const c={order:[],cut:[],edges:[]},id=components.length;components.push(c);let stack=[u];while(stack.length){let x=stack.pop();owner[x]=id;c.order.push(x);for(let e of adj[x]){pay(1);let y=other(x,e);if(par[y]!==-2)continue;par[y]=x;pe[y]=e;tree[e]=1;stack.push(y)}}}
+  for(let e=0;e<edges.length;e++){pay(1);const c=components[owner[edges[e].b]];c.edges.push(e);if(!tree[e]){c.cut.push(e);cycles++}}
+  const children=Array.from({length:V},()=>[]);reserve(V+edges.length);for(let u=0;u<V;u++){pay(1);if(par[u]>=0)children[par[u]].push(u)}
+  const digit=(t,l)=>Math.floor(t/3**l)%3,word=Array(m).fill(1);reserve(m+2*V+edges.length);
+  const val=new Int8Array(edges.length).fill(-1),msg=Array(V),witness=Array(V);
+  for(const {order,cut,edges:ce} of components){peakCycles=Math.max(peakCycles,cut.length);if(cut.length>cmax)return done("UNKNOWN",{reason:"cycle budget"});let solved=false;
+  for(let trial=0;trial<3**cut.length;trial++){trials++;pay(1+order.length+ce.length);reserve(3*order.length+ce.length);
+   for(let e of ce)val[e]=-1;let code=trial;for(let e of cut){val[e]=code%3;code=Math.floor(code/3)}
+   let ok=true;
    for(let z=order.length-1;z>=0;z--){let u=order[z],p=pe[u],child=children[u];pay(1+adj[u].length);
     let M=new Uint8Array(3),W=Array(3).fill(null);reserve(6);
     if(u<blocks){const T=tables[u];
@@ -71,16 +75,17 @@ function overlapAcquire(m,rows,caps,partition=null){
     msg[u]=M;witness[u]=W;if(p<0&&!M[0]){ok=false;break}
    }
    if(!ok)continue;
-   const word=Array(m).fill(1);reserve(m);
    for(let u of order){pay(1+adj[u].length);let a=pe[u]<0?0:val[pe[u]],w=witness[u][a];ck(w!==null,"forest reopen");
     if(u<blocks){const T=tables[u];for(let v of children[u]){let e=pe[v];val[e]=digit(w,edges[e].l)}
      let t=w;for(let j=T.ids.length-1;j>=0;j--){pay(1+2*T.d);let s=T.hist[j][t];ck(s===1||s===2,"local section");word[T.ids[j]]=s;t=T.step(t,T.vectors[j],-s)}ck(t===0,"local origin");
     }else{let t=w.target;for(let j=children[u].length-1;j>=0;j--){pay(1);let v=children[u][j],b=w.hist[j][t];ck(b>=0,"row section");val[pe[v]]=b;t=mod(t-b)}}
    }
-   for(const row of rows){pay(1+row.length);ck(mod(row.reduce((s,[j,a])=>s+a*word[j],0))===0,"original replay")}
-   return done("WITNESS",{word})
+   solved=true;break
   }
-  return done("EMPTY")
+  if(!solved)return done("EMPTY")
+  }
+  for(const row of rows){pay(1+row.length);ck(mod(row.reduce((s,[j,a])=>s+a*word[j],0))===0,"original replay")}
+  return done("WITNESS",{word})
  }catch(e){if(e!==stop)throw e;return done("UNKNOWN",{reason:"budget"})}
 }
 
@@ -104,13 +109,15 @@ function campaign(P,K,Span,C){
   const partition=Array.from({length:n},(_,i)=>Array.from({length:5},(_,j)=>5*i+j)),p=overlapAcquire(m,H,caps,partition);
   ck(q.status==="WITNESS"&&q.maxChart===81&&q.cycles===1&&p.status==="WITNESS"&&p.cycles===1,"automatic Kernel4 cycle");local.push({n,m,work:q.work,cells:q.cells,cycles:q.cycles,maxChart:q.maxChart})
  }
+ const many=Array.from({length:60},(_,i)=>loop(3,false)[i%3].map(([j,a])=>[3*Math.floor(i/3)+j,a]));
+ let multi=overlapAcquire(60,many,{...caps,overlapCycles:1});ck(multi.status==="WITNESS"&&multi.cycles===20&&multi.peakCycles===1,"independent cycle cuts");
  for(let k of ["work","cells"])ck(overlapAcquire(3,loop(3,false),{...caps,[k]:0}).status==="UNKNOWN","budget");
  ck(overlapAcquire(3,loop(3,false),{...caps,overlapCycles:0}).status==="UNKNOWN","cycle refusal");
  // Existing Boolean source adapter; admitted result or paid fallback to §107.
  let cnfs=0;const F=Array.from({length:8},(_,i)=>[1,2,3].map((a,j)=>(i>>j&1)?-a:a));
  const receiver=(n,R,c)=>{let q=overlapAcquire(n,R,c);if(q.status!=="UNKNOWN")return q;let t=Span.spanAcquire(n,R,{...c,work:c.work-q.work,cells:c.cells-q.cells},P,K,C);return {...t,work:q.work+t.work,cells:q.cells+t.cells}};
  for(let mask=0;mask<256;mask++){let A=F.filter((_,i)=>mask>>i&1),S=K.compile(3,A),yes=false;for(let b=0;b<8;b++)if(K.originalWitness(S,[b&1,b>>1&1,b>>2&1]))yes=true;let q=P.projectiveSource(S,{...caps,width:10},{...K,hyperfabricAcquire:receiver});ck(q.status===(yes?"WITNESS":"EMPTY"),"CNF oracle");cnfs++}
- return {cases,points,refused,cnfs,family,local}
+ return {cases,points,refused,cnfs,family,local,multi:{cycles:multi.cycles,peakCycles:multi.peakCycles,trials:multi.trials,work:multi.work}}
 }
 function overlapSource(S,caps,P,K,Span,C){
  return P.projectiveSource(S,caps,{...K,hyperfabricAcquire:(n,R,c)=>{let q=overlapAcquire(n,R,c);if(q.status!=="UNKNOWN")return q;let t=Span.spanAcquire(n,R,{...c,work:c.work-q.work,cells:c.cells-q.cells},P,K,C);return {...t,work:q.work+t.work,cells:q.cells+t.cells}}})
