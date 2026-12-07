@@ -58,7 +58,8 @@ def main():
         ds=[]
         for i in range(1,len(f)):
             # Literal intensity difference, with reference energy 2.
-            joined=energy+2+2*(f[i]-f[0])
+            joined=sum((v+(j==i)-(j==0))**2 for j,v in enumerate(f))
+            assert joined==energy+2+2*(f[i]-f[0])
             ds.append(Q(joined-energy-2,2))
         anchor=Q(S-sum(ds),len(f))
         assert [anchor]+[anchor+d for d in ds]==f
