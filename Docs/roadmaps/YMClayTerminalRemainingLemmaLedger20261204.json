@@ -2059,5 +2059,27 @@
     "verification": "4864 exact controls, 72 local SU2 numerical probes PASS; ordinary proofs written, inherited analytic transport and new bounds not independently verified; no full Wilson integration or kernel",
     "clayExistenceNativeComplete": false,
     "clayMassGapComplete": false
+  },
+  "P62CollectiveHodgeLift": {
+    "entry": "f633faf1028f636d94b204526fe61ff98b75eeb7",
+    "proof": "Docs/physics/YMClayTerminalCollectiveHodgeLift20261208.md",
+    "regression": "scripts/check_ym_collective_hodge_lift.py",
+    "scriptBlob": "997f438ec3288e1fe096451a66f1bb52343d418c",
+    "scope": "5044 reported exact controls not rerun; exact residual inverse-integral correction, uniform collective microscopic lift under stronger admission, exact separated divergence removal; physical residual open",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
+  },
+  "P63PhysicalSeparatorResidual": {
+    "entry": "386f00543b6abea23d6596166dda2346351ccf57",
+    "proof": "Docs/physics/YMClayTerminalPhysicalSeparatorResidual20261208.md",
+    "regression": "scripts/check_ym_physical_separator_residual.py",
+    "scriptBlob": "d233f67fa48b7c168eeaf8506e92134e79b91a3e",
+    "exactChecks": 33528,
+    "transport": "P274–275 exact calibrated separated pairing on actual fixed-physical-spacing raw separator, zero mixed conditional Hessians through compatible nested raw tower",
+    "residual": "P276 eliminated residual cell-mass synthesis and depth budget; P277 actual annealed normalized directional and finite-shift interior-source response; P278 averaged sparse retained lift in adjoint norm",
+    "remainingB": "terminal generated separator coherent covariance, arbitrary physical-support calibrated normalization, actual physical decay exponent or physical retained block margin; selected continuum correspondence/noncollapse and independent acceptance",
+    "verification": "33528 exact local geometry/finite correlated fixture assertions PASS; ordinary analytical proof pending independent review; no full Wilson integration or kernel",
+    "clayExistenceNativeComplete": false,
+    "clayMassGapComplete": false
   }
 }
