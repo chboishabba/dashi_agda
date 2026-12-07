@@ -10,7 +10,43 @@ function adapter(){
  // Raw zero output is not a checked negative certificate. Never publish it as EMPTY.
  const receive=(W,A)=>{const d=dec(W);if(!d||!Array.isArray(A))return {status:"REJECTED"};if(A.length===1&&A[0]===0)return {status:"UNKNOWN",reason:"negative-certificate-required"};if(A.length!==d.n+1||A[0]!==1||!A.slice(1).every(v=>v===0||v===1)||!evaluate(d.F,A.slice(1)))return {status:"REJECTED"};return {status:"WITNESS",bits:A.slice(1)};};
  const bound=W=>{let d=dec(W);check(d!==null,"invalid words");let E=BigInt(W.length),N=BigInt(d.n),D=BigInt(new Set(d.F.flat().map(Math.abs)).size);return (1n<<(D+1n))*(37n*E+62n)+10n*N+14n;};
- return {enc,dec,unary,fromUnary,evaluate,receive,bound};
+
+ // CSLib Refutation.lean: address 2 starts original clauses; T=W.length+1.
+ // Strict untrusted receiver: unlike the donor's internal total clauseAt,
+ // reject non-addresses, never interpret a missing clause as empty.
+ const receiveLog=(W,A,cap)=>{
+  if(!natural(cap)||!Array.isArray(W)||!Array.isArray(A))return {status:"REJECTED"};
+  let work=0;const exhausted=()=>({status:"UNKNOWN",reason:"cap",work});
+  const reject=()=>({status:"REJECTED",work});
+  const pay=n=>{if(n>cap-work)return false;work+=n;return true};
+  if(!pay(W.length+A.length))return exhausted();
+  const d=dec(W);if(!d||!A.every(natural)||!A.length)return reject();
+  if(A[0]===1){if(!pay(W.length+d.n))return exhausted();return {...receive(W,A),work};}
+  if(A[0]!==0)return reject();
+  if(A.length===1)return {status:"UNKNOWN",reason:"negative-certificate-required",work};
+  const T=W.length+1,db=new Map();let addr=2;
+  for(let c of d.F){db.set(addr,c);addr+=1+c.length;}
+  const assigned=new Map(),stack=[{tag:0}];let i=1;
+  while(stack.length){
+   if(!pay(1))return exhausted();
+   let e=stack.pop();
+   if(e.tag===1){assigned.set(e.v,e.b);continue;}
+   if(e.tag===2){assigned.delete(e.v);continue;}
+   if(i===A.length)return reject();
+   let a=A[i++];
+   if(a<T){
+    let c=db.get(a);if(c===undefined)return reject();
+    for(let l of c){if(!pay(1))return exhausted();let v=Math.abs(l);if(!assigned.has(v)||assigned.get(v)===(l>0))return reject();}
+   }else{
+    let u=a-T,v=Math.floor(u/2)+1,b=Boolean(u%2);
+    if(v>d.n||assigned.has(v))return reject();
+    assigned.set(v,b);
+    stack.push({tag:2,v},{tag:0},{tag:1,v,b:!b},{tag:0});
+   }
+  }
+  return i===A.length?{status:"EMPTY",work}:reject();
+ };
+ return {enc,dec,unary,fromUnary,evaluate,receive,receiveLog,bound};
 }
 function campaign(A,K){
  let seed=952369,rnd=n=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n,forms=0,points=0,positive=0,negative=0,malformed=0;
@@ -27,4 +63,45 @@ function campaign(A,K){
  }
  return {forms,points,positive,negative,malformed,status:"PASS"};
 }
-if(typeof module!=="undefined"){module.exports=adapter();if(require.main===module)console.log(JSON.stringify(campaign(module.exports,require('./check_pnp_mixed_source_certificate_20261129.js')),null,2));}
+
+function treeCampaign(A,K){
+ let cases=0,trees=0,positive=0,negative=0,malformed=0,refused=0,nodes=0;
+ const ck=(p,m)=>{if(!p)throw Error(m)};
+ function test(n,F){
+  let W=A.enc(n,F),T=W.length+1,db=[],addr=2;
+  for(let c of F){db.push([addr,c]);addr+=1+c.length;}
+  const assignment=new Map();
+  // Independent exhaustive tree producer; it is not CSLib execution.
+  function build(v){
+   let dead=db.find(([_,c])=>c.every(l=>assignment.has(Math.abs(l))&&assignment.get(Math.abs(l))!==(l>0)));
+   if(dead)return [dead[0]];
+   if(v>n)return null;
+   assignment.set(v,false);let a=build(v+1);
+   assignment.set(v,true);let b=build(v+1);
+   assignment.delete(v);
+   return a&&b?[T+2*(v-1),...a,...b]:null;
+  }
+  let yes=false;for(let x=0;x<2**n;x++)yes||=K.valid(F,BigInt(x));
+  let log=build(1);ck(Boolean(log)===!yes,"exhaustive tree parity");
+  if(log){
+   let A0=[0,...log];ck(A.receiveLog(W,A0,1000000).status==="EMPTY","verified donor-format tree");
+   ck(A.receiveLog(W,[...A0,2],1000000).status==="REJECTED","trailing word");
+   ck(A.receiveLog(W,A0.slice(0,-1),1000000).status!=="EMPTY","truncated tree");
+   ck(A.receiveLog(W,A0,0).status==="UNKNOWN","cap refusal");
+   trees++;nodes+=log.length;malformed+=2;refused++;negative++;
+  }else positive++;
+  cases++;
+ }
+ let clauses=Array.from({length:8},(_,k)=>[1,2,3].map((v,j)=>k>>j&1?-v:v));
+ for(let k=0;k<256;k++)test(3,clauses.filter((_,i)=>k>>i&1));
+ let seed=952369,rnd=n=>Math.floor(((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32)*n);
+ for(let n=0;n<=5;n++)for(let i=0;i<60;i++)test(n,Array.from({length:rnd(10)},()=>Array.from({length:n?rnd(5):0},()=> (rnd(2)?1:-1)*(rnd(n)+1))));
+ let W=A.enc(1,[[1],[-1]]),T=W.length+1;
+ ck(A.receiveLog(W,[0,T+1,4,2],100).status==="EMPTY","donor true-first branch order");
+ for(let bad of [[0,0],[0,3],[0,2],[0,T+2,4,2],[0,T,T,4,2,4],[0,T+1,2,4]]){ck(A.receiveLog(W,bad,100).status==="REJECTED","strict malformed tree");malformed++;}
+ ck(A.receiveLog(A.enc(0,[[]]),[0,2],100).status==="EMPTY","actual empty clause");
+ ck(A.receiveLog(A.enc(0,[]),[0,2],100).status==="REJECTED","absent clause not empty");
+ malformed++;
+ return {cases,trees,positive,negative,nodes,malformed,refused,status:"PASS"};
+}
+if(typeof module!=="undefined"){module.exports=adapter();if(require.main===module)console.log(JSON.stringify({abi:campaign(module.exports,require('./check_pnp_mixed_source_certificate_20261129.js')),tree:treeCampaign(module.exports,require('./check_pnp_mixed_source_certificate_20261129.js'))},null,2));}
