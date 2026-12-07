@@ -2803,6 +2803,87 @@ module AtDimension (n : Nat) where
             (proj₂ (inverseLaw x (proj₁ bounds) (proj₂ bounds))))
           where bounds = imageBounds mem
 
+        -- Remove the unit, and optionally its antipode, from the
+        -- actual image list. Both are fixed by the same inverse.
+        unitMember : 1 ≤ t → 1 ∈ squareImage
+        unitMember lower =
+          subst (_∈ squareImage) (DM.m<n⇒m%n≡m large)
+            (MemP.∈-map⁺ plusIndex (lowerMember 1 (s≤s z≤n) lower))
+
+        unitFixed : inverse 1 ≡ 1
+        unitFixed = inverseUnique 1 (inverse 1) 1
+          (primeBoundedCoprime p 1 pr (s≤s z≤n) large)
+          (proj₁ (inverseLaw 1 (s≤s z≤n) large)) large
+          (proj₂ (inverseLaw 1 (s≤s z≤n) large))
+          (DM.m<n⇒m%n≡m large)
+
+        poleFixed : ∀ x → 0 < x → x < p →
+          modAt (2 * t) (x * x) ≡ 1 → inverse x ≡ x
+        poleFixed x positive bound self =
+          inverseUnique x (inverse x) x
+            (primeBoundedCoprime p x pr positive bound)
+            (proj₁ (inverseLaw x positive bound)) bound
+            (proj₂ (inverseLaw x positive bound)) self
+
+        -- A single fixed point leaves an even remainder.
+        onlyUnitParity : (lower : 1 ≤ t) →
+          (∀ {x} → x ∈ squareImage → x + 1 ≢ p) →
+          Σ Nat (λ k → t ≡ suc (k + k))
+        onlyUnitParity lower noAntipode =
+          finish (Reindex.InvolutionPairs.evenCardinality inverse remainder
+            (Reindex.removeAtUnique squareImageUnique selected)
+            (Reindex.fixedRemovalClosed inverse selected squareImageUnique
+              inverseImageClosed imageInvolutive unitFixed)
+            (λ mem → imageInvolutive (Reindex.removeAtMemberOriginal selected mem))
+            free)
+          where
+            selected = unitMember lower
+            remainder = Reindex.removeAt selected
+            free : ∀ {x} → x ∈ remainder → inverse x ≢ x
+            free mem fixed with fixedPole (Reindex.removeAtMemberOriginal selected mem) fixed
+            ... | inj₁ eq = Reindex.remainderMemberDifferent squareImageUnique selected mem eq
+            ... | inj₂ eq = noAntipode (Reindex.removeAtMemberOriginal selected mem) eq
+            finish : Σ Nat (λ k → length remainder ≡ k + k) →
+              Σ Nat (λ k → t ≡ suc (k + k))
+            finish (k , eq) = k , trans (sym squareImageLength)
+              (trans (Reindex.removeAtLength selected) (cong suc eq))
+
+        -- Two known distinct fixed points leave an even remainder.
+        twoPoleParity : (lower : 1 ≤ t) → ∀ a →
+          (mem : a ∈ squareImage) → a ≢ 1 → a + 1 ≡ p →
+          inverse a ≡ a → Σ Nat (λ k → t ≡ suc (suc (k + k)))
+        twoPoleParity lower a mem apart pole fixed =
+          finish (Reindex.InvolutionPairs.evenCardinality inverse remainder
+            (Reindex.removeAtUnique uniqueTail selectedA)
+            (Reindex.fixedRemovalClosed inverse selectedA uniqueTail
+              tailClosed tailInv fixed)
+            (λ m → tailInv (Reindex.removeAtMemberOriginal selectedA m))
+            free)
+          where
+            selected = unitMember lower
+            tail = Reindex.removeAt selected
+            uniqueTail = Reindex.removeAtUnique squareImageUnique selected
+            selectedA : a ∈ tail
+            selectedA = Reindex.otherMemberSurvivesRemoval selected mem apart
+            remainder = Reindex.removeAt selectedA
+            tailClosed : ∀ {x} → x ∈ tail → inverse x ∈ tail
+            tailClosed = Reindex.fixedRemovalClosed inverse selected squareImageUnique
+              inverseImageClosed imageInvolutive unitFixed
+            tailInv : ∀ {x} → x ∈ tail → inverse (inverse x) ≡ x
+            tailInv m = imageInvolutive (Reindex.removeAtMemberOriginal selected m)
+            free : ∀ {x} → x ∈ remainder → inverse x ≢ x
+            free m eq with fixedPole (Reindex.removeAtMemberOriginal selected
+              (Reindex.removeAtMemberOriginal selectedA m)) eq
+            ... | inj₁ one = Reindex.remainderMemberDifferent squareImageUnique selected
+              (Reindex.removeAtMemberOriginal selectedA m) one
+            ... | inj₂ other = Reindex.remainderMemberDifferent uniqueTail selectedA m
+              (+-cancelʳ-≡ 1 (trans other (sym pole)))
+            finish : Σ Nat (λ k → length remainder ≡ k + k) →
+              Σ Nat (λ k → t ≡ suc (suc (k + k)))
+            finish (k , eq) = k , trans (sym squareImageLength)
+              (trans (Reindex.removeAtLength selected)
+                (cong suc (trans (Reindex.removeAtLength selectedA) (cong suc eq))))
+
       quarterTurnChartSquare : ∀ i x →
         modAt (2 * t) (i * i) ≡ modAt (2 * t) (2 * t) →
         plusIndex (Fin.toℕ (scalarChart i x)) ≡ minusIndex (Fin.toℕ x)
